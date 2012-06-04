@@ -1,60 +1,77 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] Add tkabber dependency tcltls v1.6.
-Date: Mon, 04 Jun 2012 19:50:46 +0000
-Message-ID: <3.patch.6d0c540ec1ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] Add tkabber v0.11.1.
+Date: Mon, 04 Jun 2012 19:50:47 +0000
+Message-ID: <3.patch.d8abea0b49cf@nixpkgs.nixlore.dev>
 In-Reply-To: <3@nixpkgs.nixlore.dev>
 References: <3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3/commits/6d0c540ec1ee48c8bf4cd56d87f708b8282bc8e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3/commits/d8abea0b49cfdc20db7c15378e239b6b2f1b8d4f
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/tcltls/default.nix | 21 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/libraries/tcltls/default.nix
+ .../instant-messengers/tkabber/default.nix    | 38 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/applications/networking/instant-messengers/tkabber/default.nix
 
-diff --git a/pkgs/development/libraries/tcltls/default.nix b/pkgs/development/libraries/tcltls/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/tkabber/default.nix b/pkgs/applications/networking/instant-messengers/tkabber/default.nix
 new file mode 100644
-index 000000000000..dbbfc3d38556
+index 000000000000..30c91d3d905b
 --- /dev/null
-+++ b/pkgs/development/libraries/tcltls/default.nix
-@@ -0,0 +1,21 @@
-+{ stdenv, fetchurl, tcl, openssl }:
++++ b/pkgs/applications/networking/instant-messengers/tkabber/default.nix
+@@ -0,0 +1,38 @@
++{ stdenv, fetchurl, tcl, tk, tcllib, tcltls, bwidget, cacert, makeWrapper, x11 }:
 +
 +stdenv.mkDerivation rec {
-+  name = "tcltls-${version}";
-+  version = "1.6";
-+
-+  configureFlags = "--with-tcl=" + tcl + "/lib "
-+                 + "--with-tclinclude=" + tcl + "/include "
-+                 + "--with-ssl-dir=" + openssl;
-+
-+  preConfigure = ''
-+    configureFlags="--exec_prefix=$prefix $configureFlags"
-+  '';
++  name = "tkabber-0.11.1";
 +
 +  src = fetchurl {
-+    url = "mirror://sourceforge/tls/tls${version}-src.tar.gz";
-+    sha256 = "adec50143a9ad634a671d24f7c7bbf2455487eb5f12d290f41797c32a98b93f3";
++    url = "http://files.jabber.ru/tkabber/tkabber-0.11.1.tar.gz";
++    sha256 = "19xv555cm7a2gczdalf9srxm39hmsh0fbidhwxa74a89nqkbf4lv";
 +  };
 +
-+  buildInputs = [tcl openssl];
++  defaultTheme = "ocean-deep";
++
++  patchPhase = ''
++    substituteInPlace login.tcl --replace \
++      "custom::defvar loginconf(sslcacertstore) \"\"" \
++      "custom::defvar loginconf(sslcacertstore) \"${cacert}/etc/ca-bundle.crt\""
++
++    sed -i '/^if.*load_default_xrdb/,/^}$/ {
++        s@option readfile \(\[fullpath [^]]*\]\)@option readfile "'"$out/share/doc/tkabber/examples/xrdb/${defaultTheme}.xrdb"'"@
++    }' tkabber.tcl
++  '';
++
++  configurePhase = ''
++    mkdir -p $out/bin
++    sed -e "s@/usr/local@$out@" -i Makefile
++  '';
++
++  postInstall = ''
++    wrapProgram $out/bin/tkabber --set TCLLIBPATH "${bwidget}/tcltk\ ${tcllib}/lib/tcllib${tcllib.version}\ ${tcltls}/lib/tls${tcltls.version}"
++  '';
++
++  buildInputs = [tcl tk tcllib tcltls bwidget x11 makeWrapper];
++
++  meta = {
++    homepage = "http://tkabber.jabber.ru/";
++    description = "A GUI client for the XMPP (Jabber) instant messaging protocol";
++  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d0f024cd40e0..066a398fcd8b 100644
+index 066a398fcd8b..e3e791a5665c 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4708,6 +4708,8 @@ let
+@@ -1557,6 +1557,8 @@ let
  
-   tcllib = callPackage ../development/libraries/tcllib { };
+   time = callPackage ../tools/misc/time { };
  
-+  tcltls = callPackage ../development/libraries/tcltls { };
++  tkabber = callPackage ../applications/networking/instant-messengers/tkabber { };
 +
-   tcp_wrappers = callPackage ../development/libraries/tcp-wrappers {};
+   tm = callPackage ../tools/system/tm { };
  
-   tdb = callPackage ../development/libraries/tdb { };
+   trang = callPackage ../tools/text/xml/trang { };
