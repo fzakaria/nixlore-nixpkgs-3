@@ -1,59 +1,52 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] Add tkabber dependency bwidget v1.9.5.
-Date: Mon, 04 Jun 2012 19:50:44 +0000
-Message-ID: <3.patch.101aa99b7273@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] Add tkabber dependency tcllib v1.14.
+Date: Mon, 04 Jun 2012 19:50:45 +0000
+Message-ID: <3.patch.5c8d91b0e582@nixpkgs.nixlore.dev>
 In-Reply-To: <3@nixpkgs.nixlore.dev>
 References: <3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3/commits/101aa99b72735cbbf60713d04fada868b1424d4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3/commits/5c8d91b0e582092d4277dba16bc1d2cdf5bd2148
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/libraries/bwidget/default.nix | 20 +++++++++++++++++++
+ pkgs/development/libraries/tcllib/default.nix | 13 +++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/development/libraries/bwidget/default.nix
+ 2 files changed, 15 insertions(+)
+ create mode 100644 pkgs/development/libraries/tcllib/default.nix
 
-diff --git a/pkgs/development/libraries/bwidget/default.nix b/pkgs/development/libraries/bwidget/default.nix
+diff --git a/pkgs/development/libraries/tcllib/default.nix b/pkgs/development/libraries/tcllib/default.nix
 new file mode 100644
-index 000000000000..693e0587a0b2
+index 000000000000..fcfbbe19d949
 --- /dev/null
-+++ b/pkgs/development/libraries/bwidget/default.nix
-@@ -0,0 +1,20 @@
++++ b/pkgs/development/libraries/tcllib/default.nix
+@@ -0,0 +1,13 @@
 +{ stdenv, fetchurl, tcl }:
 +
 +stdenv.mkDerivation rec {
-+  name = "bwidget-${version}";
-+  version = "1.9.5";
++  name = "tcllib-${version}";
++  version = "1.14";
 +
 +  src = fetchurl {
-+    url = "mirror://sourceforge/tcllib/bwidget-${version}.tar.gz";
-+    sha256 = "1njssjjvfalsfh37prkxwqi4hf0zj1d54qzggvjwpzkm424jjcii";
++    url = "mirror://sourceforge/tcllib/tcllib-${version}.tar.gz";
++    sha256 = "11052fgfmv9vyswzjjgfvh3pi0k3fnfnl9ri6nl4vc6f6z5ry56x";
 +  };
-+
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    ensureDir "$out/tcltk"
-+    cp -R *.tcl lang images "$out/tcltk/"
-+  '';
 +
 +  buildInputs = [tcl];
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5526d33f1a33..cee6f7a97fe3 100644
+index cee6f7a97fe3..d0f024cd40e0 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3222,6 +3222,8 @@ let
+@@ -4706,6 +4706,8 @@ let
  
-   buddy = callPackage ../development/libraries/buddy { };
+   tclap = callPackage ../development/libraries/tclap {};
  
-+  bwidget = callPackage ../development/libraries/bwidget { };
++  tcllib = callPackage ../development/libraries/tcllib { };
 +
-   caelum = callPackage ../development/libraries/caelum { };
+   tcp_wrappers = callPackage ../development/libraries/tcp-wrappers {};
  
-   cairomm = callPackage ../development/libraries/cairomm { };
+   tdb = callPackage ../development/libraries/tdb { };
