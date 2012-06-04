@@ -1,32 +1,18 @@
-From: "aszlig" <aszlig@redmoonstudios.org>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Work around SSP build failure in glibc214, too.
-Date: Mon, 04 Jun 2012 17:58:07 +0000
-Message-ID: <1.patch.f5a5915f6e3e@nixpkgs.nixlore.dev>
-In-Reply-To: <1@nixpkgs.nixlore.dev>
-References: <1@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] A small set of package updates
+Date: Mon, 04 Jun 2012 17:59:18 +0000
+Message-ID: <2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1/commits/f5a5915f6e3e1756b4ce78d38c2655a912e156c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Glibc 2.14 also produces a build failure in Hydra, so we need to apply the same
-fix here, too.
----
- pkgs/development/libraries/glibc/2.14/common.nix | 1 +
- 1 file changed, 1 insertion(+)
+This should fix a few build failures with those packages, especially VirtualBox with newer kernels.
+In addition some updates to quite old versions of a few packages.
 
-diff --git a/pkgs/development/libraries/glibc/2.14/common.nix b/pkgs/development/libraries/glibc/2.14/common.nix
-index a8d0f661b72f..ab3ef7c42f49 100644
---- a/pkgs/development/libraries/glibc/2.14/common.nix
-+++ b/pkgs/development/libraries/glibc/2.14/common.nix
-@@ -97,6 +97,7 @@ stdenv.mkDerivation ({
-     "--enable-add-ons"
-     "--sysconfdir=/etc"
-     "--localedir=/var/run/current-system/sw/lib/locale"
-+    "libc_cv_ssp=no"
-     (if kernelHeaders != null
-      then "--with-headers=${kernelHeaders}/include"
-      else "--without-headers")
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2
+base-commit: 27bef25b17953d9749d50b6917d712172ab8e6ea
