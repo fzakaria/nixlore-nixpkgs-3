@@ -1,76 +1,56 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] Add tkabber v0.11.1.
-Date: Mon, 04 Jun 2012 19:50:47 +0000
-Message-ID: <3.patch.d8abea0b49cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] Add tkabber plugins v0.11.1.
+Date: Mon, 04 Jun 2012 19:50:48 +0000
+Message-ID: <3.patch.35682470711a@nixpkgs.nixlore.dev>
 In-Reply-To: <3@nixpkgs.nixlore.dev>
 References: <3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3/commits/d8abea0b49cfdc20db7c15378e239b6b2f1b8d4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3/commits/35682470711a81cd4ff5117f625c8d8c6d33443a
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../instant-messengers/tkabber/default.nix    | 38 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/applications/networking/instant-messengers/tkabber/default.nix
+ .../tkabber-plugins/default.nix                | 18 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix                |  2 ++
+ 2 files changed, 20 insertions(+)
+ create mode 100644 pkgs/applications/networking/instant-messengers/tkabber-plugins/default.nix
 
-diff --git a/pkgs/applications/networking/instant-messengers/tkabber/default.nix b/pkgs/applications/networking/instant-messengers/tkabber/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/tkabber-plugins/default.nix b/pkgs/applications/networking/instant-messengers/tkabber-plugins/default.nix
 new file mode 100644
-index 000000000000..30c91d3d905b
+index 000000000000..c361f3270e65
 --- /dev/null
-+++ b/pkgs/applications/networking/instant-messengers/tkabber/default.nix
-@@ -0,0 +1,38 @@
-+{ stdenv, fetchurl, tcl, tk, tcllib, tcltls, bwidget, cacert, makeWrapper, x11 }:
++++ b/pkgs/applications/networking/instant-messengers/tkabber-plugins/default.nix
+@@ -0,0 +1,18 @@
++{stdenv, fetchurl, tkabber}:
 +
 +stdenv.mkDerivation rec {
-+  name = "tkabber-0.11.1";
++  name = "tkabber-plugins-${version}";
++  version = "0.11.1";
 +
 +  src = fetchurl {
-+    url = "http://files.jabber.ru/tkabber/tkabber-0.11.1.tar.gz";
-+    sha256 = "19xv555cm7a2gczdalf9srxm39hmsh0fbidhwxa74a89nqkbf4lv";
++    url = "http://files.jabber.ru/tkabber/tkabber-plugins-${version}.tar.gz";
++    sha256 = "0jxriqvsckbih5a4lpisxy6wjw022wsz5j5n171gz0q3xw19dbgz";
 +  };
-+
-+  defaultTheme = "ocean-deep";
-+
-+  patchPhase = ''
-+    substituteInPlace login.tcl --replace \
-+      "custom::defvar loginconf(sslcacertstore) \"\"" \
-+      "custom::defvar loginconf(sslcacertstore) \"${cacert}/etc/ca-bundle.crt\""
-+
-+    sed -i '/^if.*load_default_xrdb/,/^}$/ {
-+        s@option readfile \(\[fullpath [^]]*\]\)@option readfile "'"$out/share/doc/tkabber/examples/xrdb/${defaultTheme}.xrdb"'"@
-+    }' tkabber.tcl
-+  '';
 +
 +  configurePhase = ''
 +    mkdir -p $out/bin
 +    sed -e "s@/usr/local@$out@" -i Makefile
 +  '';
 +
-+  postInstall = ''
-+    wrapProgram $out/bin/tkabber --set TCLLIBPATH "${bwidget}/tcltk\ ${tcllib}/lib/tcllib${tcllib.version}\ ${tcltls}/lib/tls${tcltls.version}"
-+  '';
-+
-+  buildInputs = [tcl tk tcllib tcltls bwidget x11 makeWrapper];
-+
-+  meta = {
-+    homepage = "http://tkabber.jabber.ru/";
-+    description = "A GUI client for the XMPP (Jabber) instant messaging protocol";
-+  };
++  buildInputs = [tkabber];
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 066a398fcd8b..e3e791a5665c 100644
+index e3e791a5665c..0e3152f1d2cc 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1557,6 +1557,8 @@ let
+@@ -1559,6 +1559,8 @@ let
  
-   time = callPackage ../tools/misc/time { };
+   tkabber = callPackage ../applications/networking/instant-messengers/tkabber { };
  
-+  tkabber = callPackage ../applications/networking/instant-messengers/tkabber { };
++  tkabber_plugins = callPackage ../applications/networking/instant-messengers/tkabber-plugins { };
 +
    tm = callPackage ../tools/system/tm { };
  
