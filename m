@@ -1,36 +1,46 @@
 From: "Kirill Elagin" <kirelagin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Do not use old way of setting `url` and `rev`
-Date: Thu, 07 Jun 2012 14:08:42 +0000
-Message-ID: <8.patch.7d786f3b7b41@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Handle invalid references
+Date: Thu, 07 Jun 2012 14:08:43 +0000
+Message-ID: <8.patch.61a640d13ca0@nixpkgs.nixlore.dev>
 In-Reply-To: <8@nixpkgs.nixlore.dev>
 References: <8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8/commits/7d786f3b7b41d1a417cde496cc002e5fa6f2352e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8/commits/61a640d13ca0a1beeba738989716bfa5fb0ee92f
 X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was breaking `nix-prefetch-git --url smth --ref smth` (when
-expected hash is not specified)
 ---
- pkgs/build-support/fetchgit/nix-prefetch-git | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/build-support/fetchgit/nix-prefetch-git | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/build-support/fetchgit/nix-prefetch-git b/pkgs/build-support/fetchgit/nix-prefetch-git
-index 979aa531092d..e5ee43a138c0 100755
+index e5ee43a138c0..00cd7d3129b3 100755
 --- a/pkgs/build-support/fetchgit/nix-prefetch-git
 +++ b/pkgs/build-support/fetchgit/nix-prefetch-git
-@@ -1,8 +1,8 @@
- #! /bin/sh -e
+@@ -189,21 +189,19 @@ clone(){
+ clone_user_rev() {
+     local dir="$1"
+     local url="$2"
+-    local rev="$3"
++    local rev="${3:-HEAD}"
  
--url=$1
--rev=$2
--expHash=$3
-+url=
-+rev=
-+expHash=
- hashType=$NIX_HASH_ALGO
- deepClone=$NIX_PREFETCH_GIT_DEEP_CLONE
- leaveDotGit=$NIX_PREFETCH_GIT_LEAVE_DOT_GIT
+     # Perform the checkout.
+     case "$rev" in
+         HEAD|refs/*)
+             clone "$dir" "$url" "" "$rev" 1>&2;;
+-        [0-9a-f]*)
++        *)
+             if test -z "$(echo $rev | tr -d 0123456789abcdef)"; then
+                 clone "$dir" "$url" "$rev" "" 1>&2;
+             else
+                 echo 1>&2 "Bad commit hash or bad reference.";
+                 exit 1;
+             fi;;
+-        "")
+-            clone "$dir" "$url" "" "HEAD" 1>&2;;
+     esac
+ 
+     # Allow doing additional processing before .git removal
