@@ -1,15 +1,15 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] Merge branch 'master' of https://github.com/NixOS/nixpkgs
-Date: Fri, 08 Jun 2012 16:45:31 +0000
-Message-ID: <9.patch.ce34049fc150@nixpkgs.nixlore.dev>
-In-Reply-To: <9@nixpkgs.nixlore.dev>
-References: <9@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] afew and alot updates
+Date: Sun, 10 Jun 2012 10:20:49 +0000
+Message-ID: <10@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9/commits/ce34049fc1507ae6d16bf506b969011df1edc8ad
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/10
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit ce34049fc1507ae6d16bf506b969011df1edc8ad is a merge and has no patch of its own.]
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/10
+base-commit: b36fce8040bdb73d065792c3ef95bf17720ad3fb
