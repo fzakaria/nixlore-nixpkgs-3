@@ -1,16 +1,15 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gimp 2.8
-Date: Mon, 11 Jun 2012 16:06:51 +0000
-Message-ID: <11.c6248518@nixpkgs.nixlore.dev>
-In-Reply-To: <11@nixpkgs.nixlore.dev>
-References: <11@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix xfontsel to find the app defaults file.
+Date: Mon, 11 Jun 2012 19:00:23 +0000
+Message-ID: <7.closed.1339441223@nixpkgs.nixlore.dev>
+In-Reply-To: <7@nixpkgs.nixlore.dev>
+References: <7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11#issuecomment-6248518
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upgrading gegl (and maybe babl too?) seems to be related to the gimp 2.6 build failure:
-http://hydra.nixos.org/build/2692351/log/tail-reload
+Closed without merging.
