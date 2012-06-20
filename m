@@ -1,77 +1,56 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/22] chromium: Allow to switch off openssl support.
-Date: Wed, 20 Jun 2012 11:04:28 +0000
-Message-ID: <14.patch.498f59821d2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/22] chromium: Add flag to disable Gnome support.
+Date: Wed, 20 Jun 2012 11:04:29 +0000
+Message-ID: <14.patch.93abd07c0c46@nixpkgs.nixlore.dev>
 In-Reply-To: <14@nixpkgs.nixlore.dev>
 References: <14@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14/commits/498f59821d2f65e09542c127ad8210963454f954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14/commits/93abd07c0c46fab76362c9c37bfe73f012170700
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently building fails with NSS, so we're using OpenSSL by default. And that's
-why we want to make this configurable so if we manage to fix that build failure,
-we could switch to using NSS by default.
+This also separates gcrypt and gconf from the basic dependencies.
+Unfortunately we cannot get rid of dbus_glib altogether, but maybe we want to
+work on a patch to get rid of it? On the other hand it seems to be a TODO of the
+chromium project itself, so let's wait and see.
 ---
- .../networking/browsers/chromium/default.nix           | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ .../applications/networking/browsers/chromium/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
-index 7b71df6f715f..57f07385df37 100644
+index 57f07385df37..90c146f8e3b6 100644
 --- a/pkgs/applications/networking/browsers/chromium/default.nix
 +++ b/pkgs/applications/networking/browsers/chromium/default.nix
-@@ -8,7 +8,7 @@
- , v8, xdg_utils, yasm, zlib
- 
- , python, perl, pkgconfig
--, nspr, udev
-+, nspr, nss, udev
- , utillinux, alsaLib
- , gcc, bison, gperf
- , krb5
-@@ -17,6 +17,7 @@
- 
+@@ -18,6 +18,7 @@
  , useSELinux ? false
  , naclSupport ? false
-+, useOpenSSL ? true
+ , useOpenSSL ? true
++, enableGnomeSupport ? false
  , gnomeKeyringSupport ? false
  , useProprietaryCodecs ? false
  }:
-@@ -59,7 +60,7 @@ let
-     bzip2 ffmpeg flac # harfbuzz
-     icu libevent expat libjpeg
-     libpng libwebp libxml2 libxslt # skia
--    speex sqlite openssl # stlport
-+    speex sqlite # stlport
-     v8 xdg_utils yasm zlib
-   ];
- 
-@@ -78,6 +79,7 @@ in stdenv.mkDerivation rec {
-     which makeWrapper
-     python perl pkgconfig
-     nspr udev
-+    (if useOpenSSL then openssl else nss)
+@@ -83,9 +84,10 @@ in stdenv.mkDerivation rec {
      utillinux alsaLib
      gcc bison gperf
      krb5
-@@ -85,7 +87,7 @@ in stdenv.mkDerivation rec {
+-    glib gtk gconf libgcrypt dbus_glib
++    glib gtk dbus_glib
      libXScrnSaver libXcursor
-   ] ++ stdenv.lib.optional gnomeKeyringSupport libgnome_keyring;
+-  ] ++ stdenv.lib.optional gnomeKeyringSupport libgnome_keyring;
++  ] ++ stdenv.lib.optional gnomeKeyringSupport libgnome_keyring
++    ++ stdenv.lib.optionals enableGnomeSupport [ gconf libgcrypt ];
  
--  opensslPatches = openssl.patches;
-+  opensslPatches = stdenv.lib.optional useOpenSSL openssl.patches;
+   opensslPatches = stdenv.lib.optional useOpenSSL openssl.patches;
  
-   prePatch = "patchShebangs .";
- 
-@@ -101,7 +103,7 @@ in stdenv.mkDerivation rec {
+@@ -102,6 +104,8 @@ in stdenv.mkDerivation rec {
+     linux_use_gold_flags = false;
      proprietary_codecs = false;
      use_gnome_keyring = gnomeKeyringSupport;
++    use_gconf = enableGnomeSupport;
++    use_gio = enableGnomeSupport;
      disable_nacl = !naclSupport;
--    use_openssl = true;
-+    use_openssl = useOpenSSL;
+     use_openssl = useOpenSSL;
      selinux = useSELinux;
-     use_cups = false;
-   } // stdenv.lib.optionalAttrs (stdenv.system == "x86_64-linux") {
