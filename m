@@ -1,137 +1,92 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/22] chromium: Use system libraries whenever possible.
-Date: Wed, 20 Jun 2012 11:04:25 +0000
-Message-ID: <14.patch.8df530cfb544@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/22] chromium: Rename "chrome" binary to "chromium".
+Date: Wed, 20 Jun 2012 11:04:26 +0000
+Message-ID: <14.patch.82cb39f7d5a3@nixpkgs.nixlore.dev>
 In-Reply-To: <14@nixpkgs.nixlore.dev>
 References: <14@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14/commits/8df530cfb54450beac2234c9d71733dd8f45f34d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14/commits/82cb39f7d5a39e2c6b31f201ba7590ddfb2ce6b3
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are still some libraries left, which we either need to patch or provide
-more recent versions. Plus we're going to use openssl, as libnss doesn't want to
-do proper SSL (let's debug this later).
+This is to make it more consistent with the naming of the package file and also
+consistent with the build, as we're not using the Google branded version.
+
+In addition the derivation attribute set now has a packageName value which can
+be used to easily switch the binary names and paths, just in case we want to
+switch to using "chrome" (or something entirely different) again.
 ---
- .../networking/browsers/chromium/default.nix  | 71 ++++++++++++-------
- 1 file changed, 44 insertions(+), 27 deletions(-)
+ .../networking/browsers/chromium/default.nix    | 17 +++++++++--------
+ pkgs/top-level/all-packages.nix                 |  6 +++---
+ 2 files changed, 12 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
-index 24de7bc2e91d..872c2230acdf 100644
+index 872c2230acdf..fe7f62d157ba 100644
 --- a/pkgs/applications/networking/browsers/chromium/default.nix
 +++ b/pkgs/applications/networking/browsers/chromium/default.nix
-@@ -1,6 +1,14 @@
- { stdenv, fetchurl, fetchsvn, makeWrapper, which
-+
-+# default dependencies
-+, bzip2, ffmpeg, flac #, harfbuzz
-+, icu, libevent, expat, libjpeg
-+, libpng, libwebp, libxml2, libxslt #, skia
-+, speex, sqlite, openssl #, stlport
-+, v8, xdg_utils, yasm, zlib
-+
- , python, perl, pkgconfig
--, nspr, nss, udev, bzip2
-+, nspr, udev
- , utillinux, alsaLib
- , gcc, bison, gperf
- , krb5
-@@ -24,6 +32,37 @@ let
-     toFlag = key: value: "-D${key}=${sanitize value}";
-   in attrs: concatStringsSep " " (attrValues (mapAttrs toFlag attrs));
+@@ -64,7 +64,8 @@ let
+   ];
  
-+  gypFlagsUseSystemLibs = {
-+    use_system_bzip2 = true;
-+    use_system_ffmpeg = false; # FIXME: libavformat...
-+    use_system_flac = true;
-+    use_system_harfbuzz = false; # TODO
-+    use_system_icu = false; # FIXME: wrong version!
-+    use_system_libevent = true;
-+    use_system_libexpat = true;
-+    use_system_libjpeg = true;
-+    use_system_libpng = true;
-+    use_system_libwebp = false; # See chromium issue #133161
-+    use_system_libxml = true;
-+    use_system_skia = false; # TODO
-+    use_system_speex = true;
-+    use_system_sqlite = false; # FIXME
-+    use_system_ssl = true;
-+    use_system_stlport = true;
-+    use_system_v8 = false; # TODO...
-+    use_system_xdg_utils = true;
-+    use_system_yasm = true;
-+    use_system_zlib = true;
-+  };
-+
-+  defaultDependencies = [
-+    bzip2 ffmpeg flac # harfbuzz
-+    icu libevent expat libjpeg
-+    libpng libwebp libxml2 libxslt # skia
-+    speex sqlite openssl # stlport
-+    v8 xdg_utils yasm zlib
-+  ];
-+
  in stdenv.mkDerivation rec {
-   name = "chromium-${version}";
+-  name = "chromium-${version}";
++  name = "${packageName}-${version}";
++  packageName = "chromium";
  
-@@ -34,10 +73,10 @@ in stdenv.mkDerivation rec {
-     sha256 = sourceInfo.sha256;
+   version = sourceInfo.version;
+ 
+@@ -119,24 +120,24 @@ in stdenv.mkDerivation rec {
+   '';
+ 
+   installPhase = ''
+-    mkdir -vp "$out/libexec/chrome"
+-    cp -v "out/${buildType}/"*.pak "$out/libexec/chrome/"
+-    cp -vR "out/${buildType}/locales" "out/${buildType}/resources" "$out/libexec/chrome/"
++    mkdir -vp "$out/libexec/${packageName}"
++    cp -v "out/${buildType}/"*.pak "$out/libexec/${packageName}/"
++    cp -vR "out/${buildType}/locales" "out/${buildType}/resources" "$out/libexec/${packageName}/"
+ 
+-    cp -v "out/${buildType}/chrome" "$out/libexec/chrome/chrome"
++    cp -v "out/${buildType}/chrome" "$out/libexec/${packageName}/${packageName}"
+ 
+     mkdir -vp "$out/bin"
+-    makeWrapper "$out/libexec/chrome/chrome" "$out/bin/chrome"
++    makeWrapper "$out/libexec/${packageName}/${packageName}" "$out/bin/${packageName}"
+ 
+     mkdir -vp "$out/share/man/man1"
+-    cp -v "out/${buildType}/chrome.1" "$out/share/man/man1/chrome.1"
++    cp -v "out/${buildType}/chrome.1" "$out/share/man/man1/${packageName}.1"
+ 
+     for icon_file in chrome/app/theme/chromium/product_logo_*[0-9].png; do
+       num_and_suffix="''${icon_file##*logo_}"
+       icon_size="''${num_and_suffix%.*}"
+       logo_output_path="$out/share/icons/hicolor/''${icon_size}x''${icon_size}/apps"
+       mkdir -vp "$logo_output_path"
+-      cp -v "$icon_file" "$logo_output_path/chrome.png"
++      cp -v "$icon_file" "$logo_output_path/${packageName}.png"
+     done
+   '';
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index aff5b2cdf345..d5f113076f66 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6328,13 +6328,13 @@ let
+     xulrunner = firefox36Pkgs.xulrunner;
    };
  
--  buildInputs = [
-+  buildInputs = defaultDependencies ++ [
-     which makeWrapper
-     python perl pkgconfig
--    nspr nss udev bzip2
-+    nspr udev
-     utillinux alsaLib
-     gcc bison gperf
-     krb5
-@@ -49,12 +88,13 @@ in stdenv.mkDerivation rec {
+-  chrome = lowPrio (callPackage ../applications/networking/browsers/chromium {
++  chromium = lowPrio (callPackage ../applications/networking/browsers/chromium {
+     gconf = gnome.GConf;
+   });
  
-   patches = stdenv.lib.optional (!useSELinux) ./enable_seccomp.patch;
+   chromeWrapper = wrapFirefox
+-    { browser = chrome; browserName = "chrome"; desktopName = "Chrome";
+-      icon = "${chrome}/libexec/chrome/product_logo_48.png";
++    { browser = chromium; browserName = chromium.packageName; desktopName = "Chromium";
++      icon = "${chromium}/share/icons/hicolor/48x48/apps/${chromium.packageName}.png";
+     };
  
--  gypFlags = mkGypFlags ({
-+  gypFlags = mkGypFlags (gypFlagsUseSystemLibs // {
-     linux_use_gold_binary = false;
-     linux_use_gold_flags = false;
-     proprietary_codecs = false;
-     use_gnome_keyring = gnomeKeyringSupport;
-     disable_nacl = !naclSupport;
-+    use_openssl = true;
-     selinux = useSELinux;
-     use_cups = false;
-   } // stdenv.lib.optionalAttrs (stdenv.system == "x86_64-linux") {
-@@ -65,29 +105,6 @@ in stdenv.mkDerivation rec {
- 
-   buildType = "Release";
- 
--  /* TODO:
--  use_system_bzip2 = true;
--  use_system_ffmpeg = true;
--  use_system_flac = true;
--  use_system_harfbuzz = true;
--  use_system_icu = true;
--  use_system_libevent = true;
--  use_system_libexpat = true;
--  use_system_libjpeg = true;
--  use_system_libpng = true;
--  use_system_libwebp = true;
--  use_system_libxml = true;
--  use_system_skia = true;
--  use_system_speex = true;
--  use_system_sqlite = true;
--  use_system_ssl = true;
--  use_system_stlport = true;
--  use_system_v8 = true;
--  use_system_xdg_utils = true;
--  use_system_yasm = true;
--  use_system_zlib = true;
--  */
--
-   configurePhase = ''
-     python build/gyp_chromium --depth "$(pwd)" ${gypFlags}
-   '';
+   cinelerra = callPackage ../applications/video/cinelerra { };
