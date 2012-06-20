@@ -1,75 +1,120 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/22] chromium: Use bundled versions of some libraries.
-Date: Wed, 20 Jun 2012 11:04:36 +0000
-Message-ID: <14.patch.8e3be3790d4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/22] chromium: Simplify names of getConfig options.
+Date: Wed, 20 Jun 2012 11:04:37 +0000
+Message-ID: <14.patch.3ca9701a9723@nixpkgs.nixlore.dev>
 In-Reply-To: <14@nixpkgs.nixlore.dev>
 References: <14@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14/commits/8e3be3790d4da45a3bea87dc182ddd676f3be638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14/commits/3ca9701a9723a5b4e3739a6c01ce9d6b18a094d0
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These libraries are heavily patched by the chromium project itself, so let's use
-the bundled versions as those won't build anyway and also don't break functional
-purity.
+This makes it easier to remember, as so far the naming wasn't quite consistent,
+sometimes "use*", sometimes "enable*". So in using just use the feature name
+itself, it should be pretty clear.
 ---
- .../networking/browsers/chromium/default.nix  | 25 ++++++++-----------
- 1 file changed, 11 insertions(+), 14 deletions(-)
+ .../networking/browsers/chromium/default.nix  | 58 +++++++++----------
+ 1 file changed, 29 insertions(+), 29 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
-index 641395723948..b297a3a257f2 100644
+index b297a3a257f2..1b5b6a54f0f6 100644
 --- a/pkgs/applications/networking/browsers/chromium/default.nix
 +++ b/pkgs/applications/networking/browsers/chromium/default.nix
-@@ -1,17 +1,15 @@
--{ stdenv, getConfig, fetchurl, fetchsvn, makeWrapper, which
-+{ stdenv, getConfig, fetchurl, makeWrapper, which
- 
- # default dependencies
--, bzip2, ffmpeg, flac
-+, bzip2, flac, speex
- , libevent, expat, libjpeg
- , libpng, libxml2, libxslt
--, speex, sqlite
--, v8, xdg_utils, yasm, zlib
-+, xdg_utils, yasm, zlib
- 
- , python, perl, pkgconfig
--, nspr, udev
-+, nspr, udev, krb5
- , utillinux, alsaLib
- , gcc, bison, gperf
--, krb5
- , glib, gtk, dbus_glib
+@@ -14,24 +14,24 @@
  , libXScrnSaver, libXcursor, mesa
  
-@@ -61,20 +59,19 @@ let
-     use_system_yasm = true;
-     use_system_zlib = true;
+ # optional dependencies
+-, libgnome_keyring # gnomeKeyringSupport
+-, gconf # enableGnomeSupport
+-, libgcrypt # enableGnomeSupport || enableCUPS
+-, nss, openssl # useOpenSSL
+-, libselinux # useSELinux
++, libgnome_keyring # config.gnomeKeyring
++, gconf # config.gnome
++, libgcrypt # config.gnome || config.cups
++, nss, openssl # config.openssl
++, libselinux # config.selinux
+ }:
  
--    use_system_harfbuzz = false; # TODO
--    use_system_icu = false; # FIXME: wrong version!
-+    use_system_harfbuzz = false;
-+    use_system_icu = false;
-     use_system_libwebp = false; # See chromium issue #133161
--    use_system_skia = false; # TODO
--    use_system_sqlite = false; # FIXME
--    use_system_v8 = false; # TODO...
-+    use_system_skia = false;
-+    use_system_sqlite = false; # See chromium issue #22208
-+    use_system_v8 = false;
+ let
+   mkConfigurable = stdenv.lib.mapAttrs (flag: default: getConfig ["chromium" flag] default);
+ 
+   config = mkConfigurable {
+-    useSELinux = false;
+-    naclSupport = false;
+-    useOpenSSL = true;
+-    enableGnomeSupport = false;
+-    gnomeKeyringSupport = false;
+-    useProprietaryCodecs = true;
+-    enableCUPS = false;
++    selinux = false;
++    nacl = false;
++    openssl = true;
++    gnome = false;
++    gnomeKeyring = false;
++    proprietaryCodecs = true;
++    cups = false;
    };
  
-   defaultDependencies = [
--    bzip2 flac
-+    bzip2 flac speex
-     libevent expat libjpeg
-     libpng libxml2 libxslt
--    speex sqlite
--    v8 xdg_utils yasm zlib
-+    xdg_utils yasm zlib
-   ];
+   sourceInfo = import ./source.nix;
+@@ -89,25 +89,25 @@ in stdenv.mkDerivation rec {
+     which makeWrapper
+     python perl pkgconfig
+     nspr udev
+-    (if config.useOpenSSL then openssl else nss)
++    (if config.openssl then openssl else nss)
+     utillinux alsaLib
+     gcc bison gperf
+     krb5
+     glib gtk dbus_glib
+     libXScrnSaver libXcursor mesa
+-  ] ++ stdenv.lib.optional config.gnomeKeyringSupport libgnome_keyring
+-    ++ stdenv.lib.optionals config.enableGnomeSupport [ gconf libgcrypt ]
+-    ++ stdenv.lib.optional config.useSELinux libselinux
+-    ++ stdenv.lib.optional config.enableCUPS libgcrypt;
++  ] ++ stdenv.lib.optional config.gnomeKeyring libgnome_keyring
++    ++ stdenv.lib.optionals config.gnome [ gconf libgcrypt ]
++    ++ stdenv.lib.optional config.selinux libselinux
++    ++ stdenv.lib.optional config.cups libgcrypt;
  
- in stdenv.mkDerivation rec {
+-  opensslPatches = stdenv.lib.optional config.useOpenSSL openssl.patches;
++  opensslPatches = stdenv.lib.optional config.openssl openssl.patches;
+ 
+   prePatch = "patchShebangs .";
+ 
+-  patches = stdenv.lib.optional (!config.useSELinux) ./enable_seccomp.patch
+-         ++ stdenv.lib.optional config.enableCUPS ./cups_allow_deprecated.patch;
++  patches = stdenv.lib.optional (!config.selinux) ./enable_seccomp.patch
++         ++ stdenv.lib.optional config.cups ./cups_allow_deprecated.patch;
+ 
+-  postPatch = stdenv.lib.optionalString config.useOpenSSL ''
++  postPatch = stdenv.lib.optionalString config.openssl ''
+     cat $opensslPatches | patch -p1 -d third_party/openssl/openssl
+   '';
+ 
+@@ -115,14 +115,14 @@ in stdenv.mkDerivation rec {
+     linux_use_gold_binary = false;
+     linux_use_gold_flags = false;
+     proprietary_codecs = false;
+-    use_gnome_keyring = config.gnomeKeyringSupport;
+-    use_gconf = config.enableGnomeSupport;
+-    use_gio = config.enableGnomeSupport;
+-    disable_nacl = !config.naclSupport;
+-    use_openssl = config.useOpenSSL;
+-    selinux = config.useSELinux;
+-    use_cups = config.enableCUPS;
+-  } // stdenv.lib.optionalAttrs config.useProprietaryCodecs {
++    use_gnome_keyring = config.gnomeKeyring;
++    use_gconf = config.gnome;
++    use_gio = config.gnome;
++    disable_nacl = !config.nacl;
++    use_openssl = config.openssl;
++    selinux = config.selinux;
++    use_cups = config.cups;
++  } // stdenv.lib.optionalAttrs config.proprietaryCodecs {
+     # enable support for the H.264 codec
+     proprietary_codecs = true;
+     ffmpeg_branding = "Chrome";
