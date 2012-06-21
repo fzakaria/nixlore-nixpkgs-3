@@ -1,33 +1,37 @@
 From: =?utf-8?q?Llu=C3=ADs_Batlle?= <viriketo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Making 'npm' work from commandline (fix interpreter).
-Date: Thu, 21 Jun 2012 21:30:25 +0000
-Message-ID: <17.patch.b293ced9a85d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Updating nodejs to 0.6.19.
+Date: Thu, 21 Jun 2012 21:30:26 +0000
+Message-ID: <17.patch.d12ff528ea8b@nixpkgs.nixlore.dev>
 In-Reply-To: <17@nixpkgs.nixlore.dev>
 References: <17@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17/commits/b293ced9a85de9d48a1e2b600e218e26ad94c018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17/commits/d12ff528ea8bd3432bc3e551b09f47f529eb39a1
 X-GitHub-Login: viric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/web/nodejs/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/web/nodejs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/web/nodejs/default.nix b/pkgs/development/web/nodejs/default.nix
-index cff2a5e2b11a..043ab36c93f4 100644
+index 043ab36c93f4..98e4736b4f1d 100644
 --- a/pkgs/development/web/nodejs/default.nix
 +++ b/pkgs/development/web/nodejs/default.nix
-@@ -23,7 +23,9 @@ stdenv.mkDerivation rec {
-     sed -e 's|^#!/usr/bin/env python$|#!${python}/bin/python|g' -i tools/{*.py,waf-light,node-waf}
-   '';
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, openssl, python, zlib, v8 }:
  
--  postInstall = stdenv.lib.optionalString stdenv.isDarwin ''
-+  postInstall = ''
-+    sed -e 's|^#!/usr/bin/env node$|#!'$out'/bin/node|' -i $out/lib/node_modules/npm/bin/npm-cli.js
-+  '' + stdenv.lib.optionalString stdenv.isDarwin ''
-     install_name_tool -change libv8.dylib ${v8}/lib/libv8.dylib $out/bin/node
-   '';
+ stdenv.mkDerivation rec {
+-  version = "0.6.18";
++  version = "0.6.19";
+   name = "nodejs-${version}";
  
+   src = fetchurl {
+     url = "http://nodejs.org/dist/v${version}/node-v${version}.tar.gz";
+-    sha256 = "6cf4311ecbc1700e88f4382a31b3a7017c1572cd641fd06e653fc1692c2cffff";
++    sha256 = "1frgnl7i111b8x3fr43lh3zybwsszn0daa661gszq7dhfwj2jcsf";
+   };
+ 
+   configureFlags = [
