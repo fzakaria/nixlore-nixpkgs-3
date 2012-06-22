@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add Tkabber package.
-Date: Fri, 22 Jun 2012 18:49:23 +0000
-Message-ID: <3.closed.1340390963@nixpkgs.nixlore.dev>
-In-Reply-To: <3@nixpkgs.nixlore.dev>
-References: <3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Compile glibc without -fstack-protector.
+Date: Fri, 22 Jun 2012 19:43:55 +0000
+Message-ID: <1.c6516568@nixpkgs.nixlore.dev>
+In-Reply-To: <1@nixpkgs.nixlore.dev>
+References: <1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1#issuecomment-6516568
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+No one that I know of. If you think you could put something together go for it.
