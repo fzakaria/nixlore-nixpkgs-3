@@ -1,52 +1,59 @@
 From: =?utf-8?q?Cillian_de_R=C3=B3iste?= <goibhniu@fsfe.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Upgrading sonic-visualiser to 1.9 and adding pkgconfig so that it finds rasqal.h successfully
-Date: Sun, 24 Jun 2012 15:01:22 +0000
-Message-ID: <23.patch.c6457c322ba2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Tidy up
+Date: Sun, 24 Jun 2012 15:01:23 +0000
+Message-ID: <23.patch.1afe86a7b7da@nixpkgs.nixlore.dev>
 In-Reply-To: <23@nixpkgs.nixlore.dev>
 References: <23@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23/commits/c6457c322ba2af31686d503274375908e51b3fb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23/commits/1afe86a7b7da36cc98a2547b3f2f4da08bba7132
 X-GitHub-Login: cillianderoiste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/sonic-visualiser/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ .../audio/sonic-visualiser/default.nix            | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/applications/audio/sonic-visualiser/default.nix b/pkgs/applications/audio/sonic-visualiser/default.nix
-index 3a2beff04133..aabddef8eac5 100644
+index aabddef8eac5..aeb90c09455b 100644
 --- a/pkgs/applications/audio/sonic-visualiser/default.nix
 +++ b/pkgs/applications/audio/sonic-visualiser/default.nix
-@@ -2,15 +2,16 @@
+@@ -1,8 +1,9 @@
+ # TODO add plugins having various licenses, see http://www.vamp-plugins.org/download.html
  
- { stdenv, fetchurl, alsaLib, bzip2, fftw, jackaudio, libX11, liblo,
- libmad, libogg, librdf, librdf_raptor, librdf_rasqal, libsamplerate,
--libsndfile, makeWrapper, pulseaudio, qt4, redland, rubberband, vampSDK
-+libsndfile, makeWrapper, pkgconfig, pulseaudio, qt4, redland, rubberband, vampSDK
+-{ stdenv, fetchurl, alsaLib, bzip2, fftw, jackaudio, libX11, liblo,
+-libmad, libogg, librdf, librdf_raptor, librdf_rasqal, libsamplerate,
+-libsndfile, makeWrapper, pkgconfig, pulseaudio, qt4, redland, rubberband, vampSDK
++{ stdenv, fetchurl, alsaLib, bzip2, fftw, jackaudio, libX11, liblo
++, libmad, libogg, librdf, librdf_raptor, librdf_rasqal, libsamplerate
++, libsndfile, makeWrapper, pkgconfig, pulseaudio, qt4, redland
++, rubberband, vampSDK 
  }:
  
--stdenv.mkDerivation {
--  name = "sonic-visualiser-1.8";
-+stdenv.mkDerivation rec {
-+  name = "sonic-visualiser-${version}";
-+  version = "1.9";
- 
-   src = fetchurl {
--    url = http://downloads.sourceforge.net/sv1/sonic-visualiser-1.8.tar.gz;
--    sha256 = "16ik6q9n92wljvnqcv7hyzb9v3yp3ixxp6df9kasf53fii973dh7";
-+    url = "http://code.soundsoftware.ac.uk/attachments/download/194/${name}.tar.gz";
-+    sha256 = "00igf7j6s8xfyxnlkbqma0yby9pknxqzy8cmh0aw95ix80cw56fq";
-   };
- 
+ stdenv.mkDerivation rec {
+@@ -17,9 +18,9 @@ stdenv.mkDerivation rec {
    buildInputs =
-@@ -18,6 +19,7 @@ stdenv.mkDerivation {
+     [ libsndfile qt4 fftw /* should be fftw3f ??*/ bzip2 librdf rubberband
        libsamplerate vampSDK alsaLib librdf_raptor librdf_rasqal redland
++      pkgconfig
        # optional
        jackaudio
-+      pkgconfig
+-      pkgconfig
        # portaudio
        pulseaudio
        libmad
+@@ -48,8 +49,10 @@ stdenv.mkDerivation rec {
+     description = "View and analyse contents of music audio files";
+     homepage = http://www.sonicvisualiser.org/;
+     license = "GPLv2";
+-    maintainers = [ stdenv.lib.maintainers.marcweber 
+-      stdenv.lib.maintainers.goibhniu ];
++    maintainers = 
++      [ stdenv.lib.maintainers.marcweber 
++        stdenv.lib.maintainers.goibhniu 
++      ];
+     platforms = stdenv.lib.platforms.linux;
+   };
+ }
