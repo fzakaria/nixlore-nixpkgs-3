@@ -1,15 +1,15 @@
 From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Sonic visualiser fix
-Date: Wed, 27 Jun 2012 03:40:01 +0000
-Message-ID: <23.merged.1340768401@nixpkgs.nixlore.dev>
-In-Reply-To: <23@nixpkgs.nixlore.dev>
-References: <23@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualbox: Fix build for kernel 3.5.0.
+Date: Wed, 27 Jun 2012 03:42:35 +0000
+Message-ID: <15.c6594019@nixpkgs.nixlore.dev>
+In-Reply-To: <15@nixpkgs.nixlore.dev>
+References: <15@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15#issuecomment-6594019
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aecc8b64ed60859578884d393fa357491024687c.
+No need to force a rebuild until 3.5 is released and packaged, IMO. Please ping me when 3.5 is packaged.
