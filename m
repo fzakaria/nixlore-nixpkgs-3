@@ -1,15 +1,15 @@
-From: "rbvermaa" <rbvermaa@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot install ncompress
-Date: Mon, 25 Jun 2012 16:03:35 +0000
-Message-ID: <21.closed.1340640215@nixpkgs.nixlore.dev>
-In-Reply-To: <21@nixpkgs.nixlore.dev>
-References: <21@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Vala 15, 16, 17. Default is 17 now
+Date: Wed, 27 Jun 2012 03:23:47 +0000
+Message-ID: <25.c6593821@nixpkgs.nixlore.dev>
+In-Reply-To: <25@nixpkgs.nixlore.dev>
+References: <25@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21
-X-GitHub-Login: rbvermaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25#issuecomment-6593821
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Built vala 17, I'm assuming the others build successfully as well.
