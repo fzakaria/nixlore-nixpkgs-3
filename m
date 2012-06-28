@@ -1,15 +1,17 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Compile glibc without -fstack-protector.
-Date: Wed, 27 Jun 2012 15:14:38 +0000
-Message-ID: <1.merged.1340810078@nixpkgs.nixlore.dev>
-In-Reply-To: <1@nixpkgs.nixlore.dev>
-References: <1@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] boost: delete unused versions 1.42.0, 1.48.0, and 1.49.0 as well as 1.49.0-headers
+Date: Thu, 28 Jun 2012 16:06:02 +0000
+Message-ID: <27@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5a5915f6e3e1756b4ce78d38c2655a912e156c4.
+Subject says it all.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27
+base-commit: 6e936640b0251c01d615b8f10f4c5693de5ee7cb
