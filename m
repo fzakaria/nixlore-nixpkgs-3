@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix Ardour 3
-Date: Mon, 02 Jul 2012 04:14:35 +0000
-Message-ID: <29.c6700209@nixpkgs.nixlore.dev>
-In-Reply-To: <29@nixpkgs.nixlore.dev>
-References: <29@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Curl bug makes nix all mental. One-line fix.
+Date: Mon, 02 Jul 2012 04:17:43 +0000
+Message-ID: <28.c6700235@nixpkgs.nixlore.dev>
+In-Reply-To: <28@nixpkgs.nixlore.dev>
+References: <28@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29#issuecomment-6700209
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28#issuecomment-6700235
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Committed, thanks.
+Ah, for some reason I assumed curl was part of the stdenv standard $PATH. Makes sense that it wouldn't be. I'll test the patch then merge  if all is well.
