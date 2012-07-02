@@ -1,15 +1,20 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cabal2nix install failure
-Date: Mon, 02 Jul 2012 14:17:02 +0000
-Message-ID: <30.c6709289@nixpkgs.nixlore.dev>
-In-Reply-To: <30@nixpkgs.nixlore.dev>
-References: <30@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Extend compiler wrapper scripts to allow compilation of "/dev/null" input.
+Date: Mon, 02 Jul 2012 15:06:20 +0000
+Message-ID: <31@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30#issuecomment-6709289
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, traced the problem to https://github.com/NixOS/nix/blob/master/src/nix-env/nix-env.cc#L194 . Basically, due to lack of laziness in GetDrvs.cc all of meta gets evaluated to evaluate meta.priority. So I see three solutions in nix itself: a) Make queryMetaInfo more lazy (already implemented as part of PR 31 on nix), so that only if meta.priority tripped a failed assertion would this issue occur, b) handle the AssertionError in queryMetaInfo (presumably just not adding that attribute to the set), or c) handle the AssertionError in getPriority (presumably acting as if the meta attribute weren't set). @edolstra: Thoughts?
+This feature sounds crazy, but it is used in some configure scripts (e.g. xbmc).
+This patch causes an almost complete rebuild of Nixpkgs.
+
+Patch submitted by Jan Malakhovski oxij@oxij.org.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/31
+base-commit: f9d9a0c4ca6a0ac2630d49a1dd4f1cc4ac3131e7
