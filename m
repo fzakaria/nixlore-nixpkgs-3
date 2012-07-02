@@ -1,15 +1,15 @@
 From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Curl bug makes nix all mental. One-line fix.
-Date: Mon, 02 Jul 2012 04:23:13 +0000
-Message-ID: <28.merged.1341202993@nixpkgs.nixlore.dev>
-In-Reply-To: <28@nixpkgs.nixlore.dev>
-References: <28@nixpkgs.nixlore.dev>
+Subject: Re: cabal2nix install failure
+Date: Mon, 02 Jul 2012 04:32:53 +0000
+Message-ID: <30.c6700332@nixpkgs.nixlore.dev>
+In-Reply-To: <30@nixpkgs.nixlore.dev>
+References: <30@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30#issuecomment-6700332
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d068dbb933d5c5285031b8fc080a7e15aaf988b7.
+@peti: Any idea here?
