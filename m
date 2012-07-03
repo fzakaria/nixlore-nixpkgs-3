@@ -1,36 +1,31 @@
 From: =?utf-8?q?Llu=C3=ADs_Batlle_i_Rossell?= <viric@viric.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/24] octave: disabling parallel building
-Date: Tue, 03 Jul 2012 23:03:07 +0000
-Message-ID: <35.patch.40b91ced4024@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/24] blackshadeselite: fix build in gcc 4.6
+Date: Tue, 03 Jul 2012 23:03:08 +0000
+Message-ID: <35.patch.bda2b3ca5a6c@nixpkgs.nixlore.dev>
 In-Reply-To: <35@nixpkgs.nixlore.dev>
 References: <35@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35/commits/40b91ced4024152328e32ebbd19a849f62da993c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35/commits/bda2b3ca5a6cab6ea9a02fbcea77cb5e84c390c0
 X-GitHub-Login: cillianderoiste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The error http://hydra.nixos.org/build/2748254/log/tail-reload
-makes me think there are concurrency problems in the octave build.
-In my computer it builds fine.
+I simply added '-fpermissive', and it went on.
 ---
- pkgs/development/interpreters/octave/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/games/blackshadeselite/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/interpreters/octave/default.nix b/pkgs/development/interpreters/octave/default.nix
-index dbbb0324d144..4293e0112991 100644
---- a/pkgs/development/interpreters/octave/default.nix
-+++ b/pkgs/development/interpreters/octave/default.nix
-@@ -15,7 +15,9 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/games/blackshadeselite/default.nix b/pkgs/games/blackshadeselite/default.nix
+index 63139872cf9c..0f4904bfed97 100644
+--- a/pkgs/games/blackshadeselite/default.nix
++++ b/pkgs/games/blackshadeselite/default.nix
+@@ -9,6 +9,7 @@ stdenv.mkDerivation rec {
+   };
  
-   doCheck = true;
+   NIX_LDFLAGS = "-lSDL_image";
++  NIX_CFLAGS_COMPILE = "-fpermissive";
  
--  enableParallelBuilding = true;
-+  /* The build failed with a missing libranlib.la in hydra,
-+     but worked on my computer. I think they have concurrency problems */
-+  enableParallelBuilding = false;
- 
-   configureFlags = [ "--enable-readline" "--enable-dl" ];
+   buildInputs = [ SDL SDL_image mesa openal libvorbis freealut popt ];
  
