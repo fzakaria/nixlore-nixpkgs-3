@@ -1,107 +1,185 @@
-From: =?utf-8?q?Llu=C3=ADs_Batlle_i_Rossell?= <viric@viric.name>
+From: =?utf-8?q?Ludovic_Court=C3=A8s?= <ludo@gnu.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/24] cinepaint: updating, and making it build
-Date: Tue, 03 Jul 2012 23:03:12 +0000
-Message-ID: <35.patch.dcdea9d2b8a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/24] viking: Update to 1.3.
+Date: Tue, 03 Jul 2012 23:03:13 +0000
+Message-ID: <35.patch.cb0d79e60f1c@nixpkgs.nixlore.dev>
 In-Reply-To: <35@nixpkgs.nixlore.dev>
 References: <35@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35/commits/dcdea9d2b8a68b66ed3844fd9adce20d30f4f925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35/commits/cb0d79e60f1c9bf843f5e677bc1a57be8ecc4fb1
 X-GitHub-Login: cillianderoiste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wrote a little patch for the cmake files, or it
-didn't install.
-
-I also used the NIX_LDFLAGS trick; they are not doing proper linking somehow.
 ---
- .../graphics/cinepaint/default.nix            | 12 ++++++----
- .../graphics/cinepaint/install.patch          | 24 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  5 +++-
- 3 files changed, 36 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/applications/graphics/cinepaint/install.patch
+ pkgs/applications/misc/viking/default.nix     | 26 ++++++----
+ .../applications/misc/viking/gpsdclient.patch | 51 -------------------
+ .../misc/viking/implicit-declaration.patch    | 13 -----
+ pkgs/applications/misc/viking/test-bc.patch   | 22 --------
+ pkgs/top-level/all-packages.nix               |  4 +-
+ 5 files changed, 20 insertions(+), 96 deletions(-)
+ delete mode 100644 pkgs/applications/misc/viking/gpsdclient.patch
+ delete mode 100644 pkgs/applications/misc/viking/implicit-declaration.patch
+ delete mode 100644 pkgs/applications/misc/viking/test-bc.patch
 
-diff --git a/pkgs/applications/graphics/cinepaint/default.nix b/pkgs/applications/graphics/cinepaint/default.nix
-index 2f1af0f89dd4..bea04f6dc2c3 100644
---- a/pkgs/applications/graphics/cinepaint/default.nix
-+++ b/pkgs/applications/graphics/cinepaint/default.nix
-@@ -2,7 +2,7 @@
-   flex, libtiff, libjpeg, libpng, libexif, zlib, perl, libX11,
-   perlXMLParser, python, pygtk, gettext, intltool, babl, gegl,
-   glib, makedepend, xf86vidmodeproto, xineramaproto, libXmu, openexr,
--  mesa, libXext, libXpm, libXxf86vm, pixman, libpthreadstubs } :
-+  mesa, libXext, libXpm, libXau, libXxf86vm, pixman, libpthreadstubs, fltk } :
+diff --git a/pkgs/applications/misc/viking/default.nix b/pkgs/applications/misc/viking/default.nix
+index a98ed2aa5ff5..70ac055db098 100644
+--- a/pkgs/applications/misc/viking/default.nix
++++ b/pkgs/applications/misc/viking/default.nix
+@@ -1,19 +1,27 @@
+ { fetchurl, stdenv, pkgconfig, intltool, gettext, gtk, expat, curl
+-, gpsd, bc, file }:
++, gpsd, bc, file, gnome_doc_utils, libexif, libxml2, libxslt, scrollkeeper
++, docbook_xml_dtd_412 }:
  
- stdenv.mkDerivation rec {
-   name = "cinepaint-1.0";
-@@ -12,15 +12,19 @@ stdenv.mkDerivation rec {
-     sha256 = "02mbpsykd7sfr9h6c6gxld6i3bdwnsgvm70b5yff01gwi69w2wi7";
+-stdenv.mkDerivation rec {
+-  name = "viking-0.9.8";
++let version = "1.3"; in
++stdenv.mkDerivation {
++  name = "viking-${version}";
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/viking/${name}.tar.gz";
+-    sha256 = "1is8g6ld5pd13iiv9qm8526q1cblg01pqyakg52sd6k7fys7dz2d";
++    url = "mirror://sourceforge/viking/viking/${version}/viking-${version}.tar.gz";
++    sha256 = "1psgy1myx9xn7zgpvqrpricsv041sz41mm82hj5i28k72fq47p2l";
    };
  
--  buildInputs = [ gtk freetype fontconfig lcms flex libtiff libjpeg libpng
-+  buildInputs = [ libpng gtk freetype fontconfig lcms flex libtiff libjpeg
-     libexif zlib perl libX11 perlXMLParser python pygtk gettext intltool babl
-     gegl glib makedepend xf86vidmodeproto xineramaproto libXmu openexr mesa
--    libXext libXpm libXxf86vm pixman libpthreadstubs
-+    libXext libXpm libXau libXxf86vm pixman libpthreadstubs fltk
-   ];
+-  patches = [
+-    ./test-bc.patch ./gpsdclient.patch ./implicit-declaration.patch
+-  ];
++  buildInputs =
++   [ pkgconfig intltool gettext gtk expat curl gpsd bc file gnome_doc_utils
++     libexif libxml2 libxslt scrollkeeper docbook_xml_dtd_412
++   ];
  
-+  patches = [ ./install.patch ];
+-  buildInputs = [ pkgconfig intltool gettext gtk expat curl gpsd bc file ];
++  configureFlags = [ "--disable-scrollkeeper" ];
 +
-   buildNativeInputs = [ cmake pkgconfig ];
++  preBuild =
++    '' sed -i help/Makefile \
++           -e 's|--noout|--noout --nonet --path "${scrollkeeper}/share/xml/scrollkeeper/dtds"|g'
++    '';
  
--  NIX_CFLAGS_COMPILE = "-I.";
-+  NIX_LDFLAGS = "-llcms -ljpeg";
-+
-+  # NIX_CFLAGS_COMPILE = "-I.";
+   doCheck = true;
  
-   meta = {
-     homepage = http://www.cinepaint.org/;
-diff --git a/pkgs/applications/graphics/cinepaint/install.patch b/pkgs/applications/graphics/cinepaint/install.patch
-new file mode 100644
-index 000000000000..f15ff1c4414d
---- /dev/null
-+++ b/pkgs/applications/graphics/cinepaint/install.patch
-@@ -0,0 +1,24 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index dfb182f..5adaaa5 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -138,7 +138,7 @@ STRING(REPLACE "/" "\\/" ESCAPEDPREFIX ${PREFIX})
-+ # Note that for MacOS this needs to be revised 
-+ # for the @OSX_ICC...@ variables
-+ ADD_CUSTOM_COMMAND(
-+-   OUTPUT ${CMAKE_CURRENT_SOURCE_DIR}/gimprc
-++   OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/gimprc
-+    COMMAND  sed -e s/\@platform\@//g
-+ 		-e s/\@prefix\@/${ESCAPEDPREFIX}/g 
-+ 	        -e s/\@exec_prefix\@/\${prefix}/g
-+@@ -155,8 +155,8 @@ ADD_CUSTOM_COMMAND(
-+ 
-+ ADD_CUSTOM_TARGET(RCFile ALL echo
-+       ""
-+-      DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/user_install 
-+-              ${CMAKE_CURRENT_SOURCE_DIR}/gimprc
-++      DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/user_install 
-++              ${CMAKE_CURRENT_BINARY_DIR}/gimprc
-+    )
-+ 
-+ 
+diff --git a/pkgs/applications/misc/viking/gpsdclient.patch b/pkgs/applications/misc/viking/gpsdclient.patch
+deleted file mode 100644
+index 417226322600..000000000000
+--- a/pkgs/applications/misc/viking/gpsdclient.patch
++++ /dev/null
+@@ -1,51 +0,0 @@
+-Debian patch that allows compilation with libgps (from `gpsd').
+-Failing to apply this patch, we get the following error:
+-
+-  vikgpslayer.c:237: error: field 'realtime_gpsd_unit' has incomplete type
+-  vikgpslayer.c: In function 'vik_gps_layer_new':
+-  vikgpslayer.c:473: warning: implicit declaration of function 'gpsd_units'
+-  vikgpslayer.c: In function 'rt_gpsd_try_connect':
+-  vikgpslayer.c:1321: warning: passing argument 2 of 'gps_set_raw_hook' from incompatible pointer type
+-
+-diff -urNad trunk~/src/gpsdclient.h trunk/src/gpsdclient.h
+---- trunk~/src/gpsdclient.h	1970-01-01 01:00:00.000000000 +0100
+-+++ trunk/src/gpsdclient.h	2009-04-15 14:30:22.000000000 +0200
+-@@ -0,0 +1,25 @@
+-+/* $Id: gpsdclient.h 5330 2009-03-03 04:05:42Z ckuethe $ */
+-+/* gpsdclient.h -- common functions for GPSD clients */
+-+
+-+#ifndef _GPSD_GPSDCLIENT_H_
+-+#define _GPSD_GPSDCLIENT_H_
+-+struct fixsource_t 
+-+/* describe a data source */
+-+{
+-+    char *spec;		/* pointer to actual storage */
+-+    char *server;
+-+    char *port;
+-+    char *device;
+-+};
+-+
+-+enum unit {unspecified, imperial, nautical, metric};
+-+enum unit gpsd_units(void);
+-+enum deg_str_type { deg_dd, deg_ddmm, deg_ddmmss };
+-+
+-+extern /*@observer@*/ char *deg_to_str( enum deg_str_type type,  double f);
+-+
+-+extern void gpsd_source_spec(/*@null@*/const char *fromstring, 
+-+			     /*@out@*/struct fixsource_t *source);
+-+
+-+#endif /* _GPSDCLIENT_H_ */
+-+/* gpsdclient.h ends here */
+-diff -urNad trunk~/src/vikgpslayer.c trunk/src/vikgpslayer.c
+---- trunk~/src/vikgpslayer.c	2009-02-08 14:47:01.000000000 +0100
+-+++ trunk/src/vikgpslayer.c	2009-04-15 14:30:55.000000000 +0200
+-@@ -39,6 +39,9 @@
+- #include <glib/gi18n.h>
+- #ifdef VIK_CONFIG_REALTIME_GPS_TRACKING
+- #include <gps.h>
+-+#ifndef gpsd_units
+-+#include "gpsdclient.h"
+-+#endif
+- #endif
+- 
+- #if ! GLIB_CHECK_VERSION(2,14,0)
+diff --git a/pkgs/applications/misc/viking/implicit-declaration.patch b/pkgs/applications/misc/viking/implicit-declaration.patch
+deleted file mode 100644
+index 60f8ad1177ff..000000000000
+--- a/pkgs/applications/misc/viking/implicit-declaration.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-Debian patch that fixes an implicat declaration.
+-
+-diff -urNad trunk~/src/util.c trunk/src/util.c
+---- trunk~/src/util.c	2009-02-08 14:47:01.000000000 +0100
+-+++ trunk/src/util.c	2009-04-15 17:23:44.000000000 +0200
+-@@ -26,6 +26,7 @@
+- #endif
+- 
+- #include <glib/gi18n.h>
+-+#include <glib/gprintf.h>
+- 
+- #include "dialog.h"
+- 
+diff --git a/pkgs/applications/misc/viking/test-bc.patch b/pkgs/applications/misc/viking/test-bc.patch
+deleted file mode 100644
+index fc0c91eec522..000000000000
+--- a/pkgs/applications/misc/viking/test-bc.patch
++++ /dev/null
+@@ -1,22 +0,0 @@
+-For some reason, `bc -l' yields no output.
+-
+---- viking-0.9.8/test/check_degrees_conversions.sh	2008-03-15 23:01:48.000000000 +0100
+-+++ viking-0.9.8/test/check_degrees_conversions.sh	2009-05-30 23:23:27.000000000 +0200
+-@@ -7,7 +7,7 @@ function check_success()
+-   for value in "$@"
+-   do
+-     result=`./degrees_converter "$value" | cut -d' ' -f3`
+--    diff=`echo "$result - $expected" | bc -l`
+-+    diff=`echo "$result - $expected" | bc`
+-     if [ $diff != 0 ]
+-     then
+-       echo "$value -> $result != $expected"
+-@@ -23,7 +23,7 @@ function check_failure()
+-   for value in "$@"
+-   do
+-     result=`./degrees_converter "$value" | cut -d' ' -f3`
+--    diff=`echo "$result - $expected" | bc -l`
+-+    diff=`echo "$result - $expected" | bc`
+-     if [ $diff = 0 ]
+-     then
+-       echo "$value -> $result = $expected"
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a18dc54cfe70..2bc9d10b2bcd 100644
+index 2bc9d10b2bcd..c59993528ce9 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -6402,7 +6402,10 @@ let
+@@ -1533,7 +1533,9 @@ let
  
-   compiz_plugins_extra = callPackage ../applications/window-managers/compiz/plugins-extra.nix { };
+   vifm = callPackage ../applications/misc/vifm {};
  
--  cinepaint = callPackage ../applications/graphics/cinepaint { };
-+  cinepaint = callPackage ../applications/graphics/cinepaint {
-+    fltk = fltk13;
-+    libpng = libpng12;
+-  viking = callPackage ../applications/misc/viking { };
++  viking = callPackage ../applications/misc/viking {
++    inherit (gnome) scrollkeeper;
 +  };
  
-   codeville = builderDefsPackage (import ../applications/version-management/codeville/0.8.0.nix) {
-     inherit makeWrapper;
+   vncrec = builderDefsPackage ../tools/video/vncrec {
+     inherit (xlibs) imake libX11 xproto gccmakedep libXt
