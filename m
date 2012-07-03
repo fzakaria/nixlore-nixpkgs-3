@@ -1,54 +1,78 @@
 From: =?utf-8?q?Llu=C3=ADs_Batlle_i_Rossell?= <viric@viric.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/24] eaglemode: update to 0.84.0
-Date: Tue, 03 Jul 2012 23:03:16 +0000
-Message-ID: <35.patch.5592b1f9b181@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/24] xine-lib: removing a now unused patch
+Date: Tue, 03 Jul 2012 23:03:17 +0000
+Message-ID: <35.patch.ef1d8eb91540@nixpkgs.nixlore.dev>
 In-Reply-To: <35@nixpkgs.nixlore.dev>
 References: <35@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35/commits/5592b1f9b181fa5872b2e75c5ca8fcbd6e023b24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35/commits/ef1d8eb915404ee55a5edbf6636228f5ab337dc6
 X-GitHub-Login: cillianderoiste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It failds to build with xine-lib, but it goes on as it's
-not a strong requirement. Then, the final path is not dependant
-on xine anymore. I hope next releases fix this.
+I forgot that in a previous commit.
 ---
- pkgs/applications/misc/eaglemode/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ .../libraries/xine-lib/zlib126.patch          | 52 -------------------
+ 1 file changed, 52 deletions(-)
+ delete mode 100644 pkgs/development/libraries/xine-lib/zlib126.patch
 
-diff --git a/pkgs/applications/misc/eaglemode/default.nix b/pkgs/applications/misc/eaglemode/default.nix
-index f027588c5dc6..519db53ea18f 100644
---- a/pkgs/applications/misc/eaglemode/default.nix
-+++ b/pkgs/applications/misc/eaglemode/default.nix
-@@ -2,11 +2,11 @@
- librsvg, glib, gtk, libXext, libXxf86vm, poppler }:
- 
- stdenv.mkDerivation {
--  name = "eaglemode-0.83.0";
-+  name = "eaglemode-0.84.0";
-  
-   src = fetchurl {
--    url = mirror://sourceforge/eaglemode/eaglemode-0.83.0.tar.bz2;
--    sha256 = "0rlvi9ljf3ml2l4ydkcgjjja8wk9c7h5qlpdr4x4ghh6sqq0q2x3";
-+    url = mirror://sourceforge/eaglemode/eaglemode-0.84.0.tar.bz2;
-+    sha256 = "0n20b419j0l7h7jr4s3f3n09ka0ysg9nqs8mcwsrx24rcq7nv0cs";
-   };
-  
-   buildInputs = [ perl libX11 xineLib libjpeg libpng libtiff pkgconfig 
-@@ -14,9 +14,12 @@ stdenv.mkDerivation {
-  
-   # The program tries to dlopen both Xxf86vm and Xext, so we use the
-   # trick on NIX_LDFLAGS and dontPatchELF to make it find them.
-+  # I use 'yes y' to skip a build error linking with xineLib, 
-+  # because xine stopped exporting "_x_vo_new_port"
-+  #  http://sourceforge.net/projects/eaglemode/forums/forum/808824/topic/5115261
-   buildPhase = ''
-     export NIX_LDFLAGS="$NIX_LDFLAGS -lXxf86vm -lXext"
--    yes n | perl make.pl build
-+    yes y | perl make.pl build
-   '';
- 
-   dontPatchELF = true;
+diff --git a/pkgs/development/libraries/xine-lib/zlib126.patch b/pkgs/development/libraries/xine-lib/zlib126.patch
+deleted file mode 100644
+index f48063e038b5..000000000000
+--- a/pkgs/development/libraries/xine-lib/zlib126.patch
++++ /dev/null
+@@ -1,52 +0,0 @@
+-http://anonscm.debian.org/hg/xine-lib/xine-lib/rev/24d09421ed09
+-
+-# HG changeset patch
+-# User Ulrich Müller <ulm@gentoo.org>
+-# Date 1327945720 0
+-# Node ID 24d09421ed09d3a78efeab5c9b8ab31daaaba4fd
+-# Parent  da296856c52e654cf599248de3a01bb754363c79
+-Compile failure in osd.c with sys-libs/zlib-1.2.6
+-
+-diff -r da296856c52e -r 24d09421ed09 misc/xine-fontconv.c
+---- a/misc/xine-fontconv.c	Wed Jan 18 22:01:28 2012 +0000
+-+++ b/misc/xine-fontconv.c	Mon Jan 30 17:48:40 2012 +0000
+-@@ -109,7 +109,7 @@
+- osd_font_t     font;
+- 
+- 
+--static int gzwrite_i16(gzFile *fp, uint16_t number) {
+-+static int gzwrite_i16(gzFile fp, uint16_t number) {
+-   return gzputc(fp, number & 0xFF) != -1 &&
+-          gzputc(fp, (number >> 8) & 0xFF) != -1;
+- }
+-@@ -341,7 +341,7 @@
+- 
+-   char                filename[1024];
+-   FT_Bitmap          *out_bitmap;
+--  gzFile             *fp;
+-+  gzFile              fp;
+-   int                 error;
+-   int                 error_counter;
+-   int                 glyph_index;
+-diff -r da296856c52e -r 24d09421ed09 src/xine-engine/osd.c
+---- a/src/xine-engine/osd.c	Wed Jan 18 22:01:28 2012 +0000
+-+++ b/src/xine-engine/osd.c	Mon Jan 30 17:48:40 2012 +0000
+-@@ -650,7 +650,7 @@
+-   osd->display_y = y;
+- }
+- 
+--static uint16_t gzread_i16(gzFile *fp) {
+-+static uint16_t gzread_i16(gzFile fp) {
+-   uint16_t ret;
+-   ret = gzgetc(fp);
+-   ret |= (gzgetc(fp)<<8);
+-@@ -663,7 +663,7 @@
+- 
+- static int osd_renderer_load_font(osd_renderer_t *this, char *filename) {
+- 
+--  gzFile      *fp;
+-+  gzFile       fp;
+-   osd_font_t  *font = NULL;
+-   int          i, ret = 0;
+- 
+-
