@@ -1,49 +1,33 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] chromium: Fix build for versions older than 21.x.
-Date: Wed, 04 Jul 2012 14:21:28 +0000
-Message-ID: <36.patch.834d8be46e04@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] chromium: Remove obsolete source.nix.
+Date: Wed, 04 Jul 2012 14:21:29 +0000
+Message-ID: <36.patch.950c73271ae3@nixpkgs.nixlore.dev>
 In-Reply-To: <36@nixpkgs.nixlore.dev>
 References: <36@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36/commits/834d8be46e0469d80bd9e208793991694d4d6ec2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36/commits/950c73271ae35d4211f4f64d834c059f941084b7
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The current stable version won't build if gyp can't use svnversion from the
-subversion package, so let's provide it for versions below 21.x.
+As already promised, the old single-channel source.nix is now obsolete as we're
+using Omahaproxy now and the build of the stable version finishes successful and
+the browser runs fine.
 ---
- pkgs/applications/networking/browsers/chromium/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/applications/networking/browsers/chromium/source.nix | 5 -----
+ 1 file changed, 5 deletions(-)
+ delete mode 100644 pkgs/applications/networking/browsers/chromium/source.nix
 
-diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
-index 751aaf8ee67d..4c3a02dcecc2 100644
---- a/pkgs/applications/networking/browsers/chromium/default.nix
-+++ b/pkgs/applications/networking/browsers/chromium/default.nix
-@@ -1,5 +1,8 @@
- { stdenv, getConfig, fetchurl, makeWrapper, which
- 
-+# this is needed in order to build the versions older than 21.x
-+, subversion
-+
- # default dependencies
- , bzip2, flac, speex
- , libevent, expat, libjpeg
-@@ -70,12 +73,14 @@ let
-     use_system_v8 = false;
-   };
- 
-+  needsSubversion = stdenv.lib.versionOlder sourceInfo.version "21.0.0.0";
-+
-   defaultDependencies = [
-     bzip2 flac speex
-     libevent expat libjpeg
-     libpng libxml2 libxslt
-     xdg_utils yasm zlib
--  ];
-+  ] ++ stdenv.lib.optional needsSubversion subversion;
- 
- in stdenv.mkDerivation rec {
-   name = "${packageName}-${version}";
+diff --git a/pkgs/applications/networking/browsers/chromium/source.nix b/pkgs/applications/networking/browsers/chromium/source.nix
+deleted file mode 100644
+index 2dc94ea29436..000000000000
+--- a/pkgs/applications/networking/browsers/chromium/source.nix
++++ /dev/null
+@@ -1,5 +0,0 @@
+-{
+-  version = "21.0.1179.1";
+-  url = "http://commondatastorage.googleapis.com/chromium-browser-official/chromium-21.0.1179.1.tar.bz2";
+-  sha256 = "1ynm1dv8nwjg6a0absid1g3r62y0mpb74pmal8g9nmqb92rlkdnc";
+-}
