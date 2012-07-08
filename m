@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Sbcl 1.0.57
-Date: Sat, 07 Jul 2012 20:19:19 +0000
-Message-ID: <39.c6826193@nixpkgs.nixlore.dev>
-In-Reply-To: <39@nixpkgs.nixlore.dev>
-References: <39@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] TPTP: update to 5.4.0
+Date: Sun, 08 Jul 2012 00:37:57 +0000
+Message-ID: <40.merged.1341707877@nixpkgs.nixlore.dev>
+In-Reply-To: <40@nixpkgs.nixlore.dev>
+References: <40@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39#issuecomment-6826193
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested the new compiler with Maxima, and it worked fine.
+Merged into master as 2331ea4ec29db3a024e8ba7c5e4f86f692e62ac2.
