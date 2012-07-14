@@ -1,52 +1,54 @@
 From: "Dmitry Malikov" <color404051h@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/13] Add haskell/show
-Date: Sat, 14 Jul 2012 23:21:55 +0000
-Message-ID: <49.patch.0e8b4cd7addc@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/13] Add haskell/unlambda
+Date: Sat, 14 Jul 2012 23:21:56 +0000
+Message-ID: <49.patch.d16ef6d18221@nixpkgs.nixlore.dev>
 In-Reply-To: <49@nixpkgs.nixlore.dev>
 References: <49@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49/commits/0e8b4cd7addcb54325e4401a9d560084f5b7c1eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49/commits/d16ef6d18221e22392236d31eea1c495ac7d1e53
 X-GitHub-Login: dmalikov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/haskell/show/default.nix | 13 +++++++++++++
- pkgs/top-level/haskell-packages.nix                 |  2 ++
- 2 files changed, 15 insertions(+)
- create mode 100644 pkgs/development/libraries/haskell/show/default.nix
+ .../libraries/haskell/unlambda/default.nix        | 15 +++++++++++++++
+ pkgs/top-level/haskell-packages.nix               |  2 ++
+ 2 files changed, 17 insertions(+)
+ create mode 100644 pkgs/development/libraries/haskell/unlambda/default.nix
 
-diff --git a/pkgs/development/libraries/haskell/show/default.nix b/pkgs/development/libraries/haskell/show/default.nix
+diff --git a/pkgs/development/libraries/haskell/unlambda/default.nix b/pkgs/development/libraries/haskell/unlambda/default.nix
 new file mode 100644
-index 000000000000..4700a8c17c88
+index 000000000000..4bdc11835864
 --- /dev/null
-+++ b/pkgs/development/libraries/haskell/show/default.nix
-@@ -0,0 +1,13 @@
-+{ cabal, QuickCheck, random, smallcheck, syb }:
++++ b/pkgs/development/libraries/haskell/unlambda/default.nix
+@@ -0,0 +1,15 @@
++{ cabal, mtl }:
 +
 +cabal.mkDerivation (self: {
-+  pname = "show";
-+  version = "0.4.1.2";
-+  sha256 = "1qaphxjaxng7d0kcn3vvxbvqljzzs1hvmsrdsm3pbi19qlsavd5w";
-+  buildDepends = [ QuickCheck random smallcheck syb ];
++  pname = "unlambda";
++  version = "0.1";
++  sha256 = "0xmn5w5vza6z2i3fs2hv2jgmb1lyk918viknsx3lk36i1dbyivgi";
++  isLibrary = true;
++  isExecutable = true;
++  buildDepends = [ mtl ];
 +  meta = {
-+    description = "'Show' instances for Lambdabot";
++    description = "Unlambda interpreter";
 +    license = "GPL";
 +    platforms = self.ghc.meta.platforms;
 +  };
 +})
 diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index b1fef22aff59..975871ec4124 100644
+index 975871ec4124..e6c01fa40f93 100644
 --- a/pkgs/top-level/haskell-packages.nix
 +++ b/pkgs/top-level/haskell-packages.nix
-@@ -1357,6 +1357,8 @@ let result = let callPackage = x : y : modifyPrio (newScope result.final x y);
+@@ -1471,6 +1471,8 @@ let result = let callPackage = x : y : modifyPrio (newScope result.final x y);
  
-   ShellacReadline = callPackage ../development/libraries/haskell/Shellac/Shellac-readline.nix {};
+   unixCompat = callPackage ../development/libraries/haskell/unix-compat {};
  
-+  show = callPackage ../development/libraries/haskell/show {};
++  unlambda = callPackage ../development/libraries/haskell/unlambda {};
 +
-   SMTPClient = callPackage ../development/libraries/haskell/SMTPClient {};
+   unorderedContainers = callPackage ../development/libraries/haskell/unordered-containers {};
  
-   split = callPackage ../development/libraries/haskell/split {};
+   url = callPackage ../development/libraries/haskell/url {};
