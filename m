@@ -1,44 +1,58 @@
 From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/23] xorg: evdev and fbdev need pixman
-Date: Sat, 14 Jul 2012 18:43:32 +0000
-Message-ID: <48.patch.65ac9694c723@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/23] xf86-input-mtrack: Update, use pixman
+Date: Sat, 14 Jul 2012 18:43:33 +0000
+Message-ID: <48.patch.a47ba7a6f7b1@nixpkgs.nixlore.dev>
 In-Reply-To: <48@nixpkgs.nixlore.dev>
 References: <48@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48/commits/65ac9694c723fdc34f0402e02bd26b2edebb200f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48/commits/a47ba7a6f7b19cda1e013405c8e95f25cba45f76
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/x11/xorg/overrides.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/xf86-input-mtrack/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index 0a4d8d307535..4492ea84afae 100644
---- a/pkgs/servers/x11/xorg/overrides.nix
-+++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -152,7 +152,8 @@ in
+diff --git a/pkgs/os-specific/linux/xf86-input-mtrack/default.nix b/pkgs/os-specific/linux/xf86-input-mtrack/default.nix
+index 405f722f70f7..4f74ce57ea84 100644
+--- a/pkgs/os-specific/linux/xf86-input-mtrack/default.nix
++++ b/pkgs/os-specific/linux/xf86-input-mtrack/default.nix
+@@ -10,10 +10,11 @@
+ , xorgserver
+ , xproto
+ , inputproto
++, pixman
+ }:
  
-   xf86inputevdev = attrs: attrs // {
-     preBuild = "sed -e '/motion_history_proc/d; /history_size/d;' -i src/*.c";
--    buildInputs = attrs.buildInputs ++ [xorg.kbproto xorg.libxkbfile xorg.randrproto];
-+    NIX_CFLAGS_COMPILE = "-I${xorg.pixman}/include/pixman-1";
-+    buildInputs = attrs.buildInputs ++ [xorg.kbproto xorg.libxkbfile xorg.randrproto xorg.pixman];
-     installFlags = "sdkdir=\${out}/include/xorg";
-   };
+ stdenv.mkDerivation {
+-  name = "xf86-input-mtrack-0.2.0";
++  name = "xf86-input-mtrack-0.3.0";
  
-@@ -172,6 +173,11 @@ in
-     buildInputs = attrs.buildInputs ++ [xorg.glproto args.mesa];
-   };
+   preConfigure = "autoreconf -vfi";
  
-+  xf86videofbdev = attrs: attrs // {
-+    NIX_CFLAGS_COMPILE = "-I${xorg.pixman}/include/pixman-1";
-+    buildInputs = attrs.buildInputs ++ [xorg.pixman];
-+  };
+@@ -27,12 +28,15 @@ stdenv.mkDerivation {
+     xorgserver
+     xproto
+     inputproto
++    pixman
+   ];
+ 
++  CFLAGS = "-I${pixman}/include/pixman-1";
 +
-   xf86videoopenchrome = attrs: attrs // rec {
-     name = "xf86-video-openchrome-0.2.905";
-     src = args.fetchurl {
+   src = fetchurl {
+     name = "xf86-input-mtrack.tar.gz";
+-    url = "https://github.com/BlueDragonX/xf86-input-mtrack/tarball/v0.2.0";
+-    sha256 = "1zvd68dxpjn44ys7ysi3yc95xdjw1rz0s3xwlh3fzpw1ib3wrr3x";
++    url = "https://github.com/BlueDragonX/xf86-input-mtrack/tarball/v0.3.0";
++    sha256 = "174rdw7gv0wsnjgmwpx4pgjn1zfbylflda4k2dzff6phzxj9yl6v";
+   };
+ 
+   meta = {
+@@ -45,3 +49,4 @@ stdenv.mkDerivation {
+     maintainers = [ stdenv.lib.maintainers.shlevy ];
+   };
+ }
++
