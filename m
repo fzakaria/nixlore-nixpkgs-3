@@ -1,15 +1,17 @@
 From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] x.org: Update to 7.7
-Date: Sat, 14 Jul 2012 18:07:58 +0000
-Message-ID: <47.closed.1342289278@nixpkgs.nixlore.dev>
-In-Reply-To: <47@nixpkgs.nixlore.dev>
-References: <47@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/23] X updates
+Date: Sat, 14 Jul 2012 18:43:10 +0000
+Message-ID: <48@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged from master and updated x.org to 7.7, not sure if I should push this kind of thing directly when it's just a branch.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48
+base-commit: 8ff20e5b77b7aea77b5bd22da3d2c10a99481b74
