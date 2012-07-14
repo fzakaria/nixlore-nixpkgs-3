@@ -1,32 +1,47 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/23] * Remove obsolete flag.
-Date: Sat, 14 Jul 2012 18:43:17 +0000
-Message-ID: <48.patch.3fb08e0150b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/23] * Cairo updated to 1.12.2.
+Date: Sat, 14 Jul 2012 18:43:18 +0000
+Message-ID: <48.patch.21bf5ef509dc@nixpkgs.nixlore.dev>
 In-Reply-To: <48@nixpkgs.nixlore.dev>
 References: <48@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48/commits/3fb08e0150b3a1c7e75a30b7f3900f3c1b53e9b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48/commits/21bf5ef509dcadebab10de0ba142d55776a961f1
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-svn path=/nixpkgs/branches/x-updates/; revision=34141
+svn path=/nixpkgs/branches/x-updates/; revision=34142
 ---
- pkgs/development/libraries/libdrm/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/cairo/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/libdrm/default.nix b/pkgs/development/libraries/libdrm/default.nix
-index 9a79a6e6ee5b..96a8198645eb 100644
---- a/pkgs/development/libraries/libdrm/default.nix
-+++ b/pkgs/development/libraries/libdrm/default.nix
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-   preConfigure = stdenv.lib.optionalString stdenv.isDarwin
-     "echo : \\\${ac_cv_func_clock_gettime=\'yes\'} > config.cache";
+diff --git a/pkgs/development/libraries/cairo/default.nix b/pkgs/development/libraries/cairo/default.nix
+index fe3fe1e251ca..d3b51811a954 100644
+--- a/pkgs/development/libraries/cairo/default.nix
++++ b/pkgs/development/libraries/cairo/default.nix
+@@ -13,11 +13,11 @@ assert pngSupport -> libpng != null;
+ assert xcbSupport -> libxcb != null && xcbutil != null;
  
--  configureFlags = [ "--enable-nouveau-experimental-api" "--enable-udev" ]
-+  configureFlags = [ "--enable-udev" ]
-     ++ stdenv.lib.optional stdenv.isDarwin "-C";
+ stdenv.mkDerivation rec {
+-  name = "cairo-1.10.2";
++  name = "cairo-1.12.2";
+   
+   src = fetchurl {
+-    url = "http://cairographics.org/releases/${name}.tar.gz";
+-    sha1 = "ccce5ae03f99c505db97c286a0c9a90a926d3c6e";
++    url = "http://cairographics.org/releases/${name}.tar.xz";
++    sha1 = "bc2ee50690575f16dab33af42a2e6cdc6451e3f9";
+   };
  
-   crossAttrs.configureFlags = configureFlags ++ [ "--disable-intel" ];
+   buildInputs =
+@@ -45,6 +45,8 @@ stdenv.mkDerivation rec {
+         -es'|^Cflags:\(.*\)$|Cflags: \1 -I${freetype}/include/freetype2 -I${freetype}/include|g'
+   '';
+ 
++  enableParallelBuilding = true;
++
+   # The default `--disable-gtk-doc' is ignored.
+   postInstall = "rm -rf $out/share/gtk-doc";
+ 
