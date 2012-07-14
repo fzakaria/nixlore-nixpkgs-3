@@ -1,71 +1,49 @@
 From: "Petr Rockai" <me@mornfall.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] Use switch_root instead of chroot in VM init stage1.
-Date: Sat, 14 Jul 2012 06:13:27 +0000
-Message-ID: <46.patch.f2a080ba1cf3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] Create all /dev nodes in VMs, not just a handful.
+Date: Sat, 14 Jul 2012 06:13:28 +0000
+Message-ID: <46.patch.ceff6ca94fbb@nixpkgs.nixlore.dev>
 In-Reply-To: <46@nixpkgs.nixlore.dev>
 References: <46@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46/commits/f2a080ba1cf38510659515ea9e663688c07d6070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46/commits/ceff6ca94fbb34ff86472bc725e781e4b098662f
 X-GitHub-Login: mornfall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/vm/default.nix | 21 ++++++++++++---------
- 1 file changed, 12 insertions(+), 9 deletions(-)
+ pkgs/build-support/vm/default.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
-index 79d8a8bd7ccf..31530a940a45 100644
+index 31530a940a45..10ea4a0e0b1e 100644
 --- a/pkgs/build-support/vm/default.nix
 +++ b/pkgs/build-support/vm/default.nix
-@@ -43,6 +43,7 @@ rec {
+@@ -49,6 +49,7 @@ rec {
  
-       # Copy some utillinux stuff.
-       cp ${utillinux}/bin/mount ${utillinux}/bin/umount $out/bin
-+      cp ${utillinux}/sbin/switch_root $out/bin
-       cp -pd ${utillinux}/lib/libblkid*.so.* $out/lib
-       cp -pd ${utillinux}/lib/libuuid*.so.* $out/lib
- 
-@@ -81,6 +82,14 @@ rec {
+       # Copy some coreutils.
+       cp ${coreutils}/bin/basename $out/bin
++      cp ${coreutils}/bin/dirname $out/bin
+       cp ${coreutils}/bin/mkdir $out/bin
+       cp ${coreutils}/bin/mknod $out/bin
+       cp ${coreutils}/bin/cat $out/bin
+@@ -74,11 +75,13 @@ rec {
+     
+   createDeviceNodes = dev:
+     ''
+-      mknod ${dev}/null c 1 3
+-      mknod ${dev}/zero c 1 5
+-      mknod ${dev}/tty  c 5 0
+-      . /sys/class/block/${hd}/uevent
+-      mknod ${dev}/${hd} b $MAJOR $MINOR
++      for type in b c; do
++        for f in /sys/dev/$type*/*; do
++          (. $f/uevent
++           mkdir -p `dirname "${dev}/$DEVNAME"`
++           mknod ${dev}/$DEVNAME $type $MAJOR $MINOR)
++        done
++      done
      '';
- 
-   
-+  teardown = writeScript "vm-teardown" ''
-+    #! ${initrdUtils}/bin/bash
-+    echo $1 > ./tmp/xchg/in-vm-exit
-+    mount -o remount,ro dummy .
-+    echo DONE
-+    halt -d -p -f
-+  '';
-+
-   stage1Init = writeScript "vm-run-stage1" ''
-     #! ${initrdUtils}/bin/bash -e
-     echo START
-@@ -134,7 +143,7 @@ rec {
-     fi
- 
-     mkdir -p /fs/dev
--    mount -o bind /dev /fs/dev
-+    mount --move /dev /fs/dev
- 
-     echo "mounting Nix store..."
-     mkdir -p /fs/nix/store
-@@ -159,14 +168,8 @@ rec {
-     echo "Now running: $command"
-     test -n "$command"
- 
--    set +e
--    chroot /fs $command $out
--    echo $? > /fs/tmp/xchg/in-vm-exit
--
--    mount -o remount,ro dummy /fs
--
--    echo DONE
--    halt -d -p -f
-+    exec switch_root /fs ${initrdUtils}/bin/bash -c "cd / ; $command $out ; ${teardown} \$?"
-+    ${teardown} $?
-   '';
  
    
