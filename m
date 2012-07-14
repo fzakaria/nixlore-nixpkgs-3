@@ -1,53 +1,61 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/23] * Fontconfig updated to 2.9.0.
-Date: Sat, 14 Jul 2012 18:43:14 +0000
-Message-ID: <48.patch.8846bef01343@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/23] * FreeType updated to 2.4.9.
+Date: Sat, 14 Jul 2012 18:43:15 +0000
+Message-ID: <48.patch.6e6e5a0dde4e@nixpkgs.nixlore.dev>
 In-Reply-To: <48@nixpkgs.nixlore.dev>
 References: <48@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48/commits/8846bef01343963021300d4d4089ab3031197df6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48/commits/6e6e5a0dde4e66f63638bb5a557ac9bfa4138a51
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-svn path=/nixpkgs/branches/x-updates/; revision=34130
+svn path=/nixpkgs/branches/x-updates/; revision=34131
 ---
- pkgs/development/libraries/fontconfig/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ .../development/libraries/freetype/default.nix | 18 ++++++++----------
+ 1 file changed, 8 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/libraries/fontconfig/default.nix b/pkgs/development/libraries/fontconfig/default.nix
-index 8e016401e3de..5ab3bf2e235f 100644
---- a/pkgs/development/libraries/fontconfig/default.nix
-+++ b/pkgs/development/libraries/fontconfig/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, freetype, expat }:
+diff --git a/pkgs/development/libraries/freetype/default.nix b/pkgs/development/libraries/freetype/default.nix
+index e53a3c297ff1..975366a79613 100644
+--- a/pkgs/development/libraries/freetype/default.nix
++++ b/pkgs/development/libraries/freetype/default.nix
+@@ -5,12 +5,12 @@
+   useEncumberedCode ? false
+ }:
  
- stdenv.mkDerivation rec {
--  name = "fontconfig-2.8.0";
-+  name = "fontconfig-2.9.0";
+-stdenv.mkDerivation (rec {
+-  name = "freetype-2.4.4";
++stdenv.mkDerivation rec {
++  name = "freetype-2.4.9";
    
    src = fetchurl {
-     url = "http://fontconfig.org/release/${name}.tar.gz";
--    sha256 = "0d9370qnn1qzq0jidbycin2frkcr1kqj04jbgb79ykb5x9p1qaps";
-+    sha256 = "06ml04gyfacasxmrqdjfkckbj5f18d988j3wmz6vsi7h3h3jazna";
+     url = "mirror://sourceforge/freetype/${name}.tar.bz2";
+-    sha256 = "1vqg93473j6jma1bxms7mczk32j8is0g9inkcmmmqdsdvk3q30jb";
++    sha256 = "1far9006qbw5gvjn8ph1kyfhly4j7x7vycigb8vx96cfsk0ll864";
    };
-   
-   buildInputs = [ freetype ];
-@@ -17,13 +17,14 @@ stdenv.mkDerivation rec {
-   crossArch = if (stdenv ? cross && stdenv.cross != null)
-     then stdenv.cross.arch else null;
  
--
-   preConfigure = ''
-     if test -n "$crossConfig"; then
-       configureFlags="$configureFlags --with-arch=$crossArch";
-     fi
-   '';
+   configureFlags = "--disable-static";
+@@ -21,16 +21,14 @@ stdenv.mkDerivation (rec {
+   # The asm for armel is written with the 'asm' keyword.
+   CFLAGS = stdenv.lib.optionalString stdenv.isArm "-std=gnu99";
  
++  # FreeType requires GNU Make, which is not part of stdenv on FreeBSD.
++  buildInputs = stdenv.lib.optional (stdenv.system == "i686-freebsd") gnumake;
++
 +  enableParallelBuilding = true;
 +
-   # Don't try to write to /etc/fonts or /var/cache/fontconfig at install time.
-   installFlags = "CONFDIR=$(out)/etc/fonts RUN_FC_CACHE_TEST=false fc_cachedir=$(TMPDIR)/dummy";
- 
+   meta = {
+     description = "A font rendering engine";
+     homepage = http://www.freetype.org/;
+     license = "GPLv2+"; # or the FreeType License (BSD + advertising clause)
+   };
+ }
+-
+-//
+-
+-# FreeType requires GNU Make, which is not part of stdenv on FreeBSD.
+-(if stdenv.system == "i686-freebsd"
+- then { buildInputs = [ gnumake ]; }
+- else {}))
