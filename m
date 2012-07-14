@@ -1,47 +1,53 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/23] * xkeyboard-config updated to 2.5.1.
-Date: Sat, 14 Jul 2012 18:43:13 +0000
-Message-ID: <48.patch.1a4d1facda6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/23] * Fontconfig updated to 2.9.0.
+Date: Sat, 14 Jul 2012 18:43:14 +0000
+Message-ID: <48.patch.8846bef01343@nixpkgs.nixlore.dev>
 In-Reply-To: <48@nixpkgs.nixlore.dev>
 References: <48@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48/commits/1a4d1facda6c0686449acb2bc55a3299219aa133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48/commits/8846bef01343963021300d4d4089ab3031197df6
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-svn path=/nixpkgs/branches/x-updates/; revision=34127
+svn path=/nixpkgs/branches/x-updates/; revision=34130
 ---
- pkgs/data/misc/xkeyboard-config/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/fontconfig/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/data/misc/xkeyboard-config/default.nix b/pkgs/data/misc/xkeyboard-config/default.nix
-index fbe8e7ce1f5b..d4d5437e89f4 100644
---- a/pkgs/data/misc/xkeyboard-config/default.nix
-+++ b/pkgs/data/misc/xkeyboard-config/default.nix
+diff --git a/pkgs/development/libraries/fontconfig/default.nix b/pkgs/development/libraries/fontconfig/default.nix
+index 8e016401e3de..5ab3bf2e235f 100644
+--- a/pkgs/development/libraries/fontconfig/default.nix
++++ b/pkgs/development/libraries/fontconfig/default.nix
 @@ -1,11 +1,11 @@
- { stdenv, fetchurl, perl, perlXMLParser, xkbcomp, gettext, intltool  }:
+ { stdenv, fetchurl, freetype, expat }:
  
  stdenv.mkDerivation rec {
--  name = "xkeyboard-config-2.1";
-+  name = "xkeyboard-config-2.5.1";
- 
+-  name = "fontconfig-2.8.0";
++  name = "fontconfig-2.9.0";
+   
    src = fetchurl {
--    url = "mirror://xorg/individual/data/xkeyboard-config/${name}.tar.bz2";
--    sha256 = "0x9hkb4iqz64gcabzkdcfy4p78sdhnpjwh54g8wx5bdgy9087vpr";
-+    url = "mirror://xorg/individual/data/${name}.tar.bz2";
-+    sha256 = "14ncsbzi8l1dw0ypd36az9kxvrsqfspl3w51zj5p52f373ffi07b";
+     url = "http://fontconfig.org/release/${name}.tar.gz";
+-    sha256 = "0d9370qnn1qzq0jidbycin2frkcr1kqj04jbgb79ykb5x9p1qaps";
++    sha256 = "06ml04gyfacasxmrqdjfkckbj5f18d988j3wmz6vsi7h3h3jazna";
    };
+   
+   buildInputs = [ freetype ];
+@@ -17,13 +17,14 @@ stdenv.mkDerivation rec {
+   crossArch = if (stdenv ? cross && stdenv.cross != null)
+     then stdenv.cross.arch else null;
  
-   buildInputs = [ gettext ];
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
-   patches = [ ./eo.patch ];
- 
+-
    preConfigure = ''
--    configureFlags="--with-xkb-base=$out/etc/X11/xkb -with-xkb-rules-symlink=xorg,xfree86"
-+    configureFlags="--with-xkb-base=$out/etc/X11/xkb -with-xkb-rules-symlink=xorg,xfree86 --disable-runtime-deps"
-     sed -e 's@#!\s*/bin/bash@#! /bin/sh@' -i rules/merge.sh
+     if test -n "$crossConfig"; then
+       configureFlags="$configureFlags --with-arch=$crossArch";
+     fi
    '';
+ 
++  enableParallelBuilding = true;
++
+   # Don't try to write to /etc/fonts or /var/cache/fontconfig at install time.
+   installFlags = "CONFDIR=$(out)/etc/fonts RUN_FC_CACHE_TEST=false fc_cachedir=$(TMPDIR)/dummy";
  
