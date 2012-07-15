@@ -1,27 +1,20 @@
-From: "dmalikov" <dmalikov@users.noreply.github.com>
+From: "dstcruz" <dstcruz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Add haskell-lambdabot
-Date: Sun, 15 Jul 2012 15:55:15 +0000
-Message-ID: <49.c6992599@nixpkgs.nixlore.dev>
-In-Reply-To: <49@nixpkgs.nixlore.dev>
-References: <49@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Packages needed for Yesod + Postgresql development
+Date: Sun, 15 Jul 2012 19:18:37 +0000
+Message-ID: <50@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49#issuecomment-6992599
-X-GitHub-Login: dmalikov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50
+X-GitHub-Login: dstcruz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I create `default.nix` with cabal2nix and add lambdabot to `haskell-packages.nix`.
+Please let me know if there is a preferred way to submit these type of patches to nixpkgs.  Also, since this is my first pull request, let me know if there are better ways to do things.
 
-```
-$ nix-build -A haskellPackages.lambdabot --show-trace
-error: while evaluating the function at `/home/dmalikov/git/nixpkgs-fork/pkgs/top-level/haskell-packages.nix:67:36':
-while evaluating the function at `/home/dmalikov/git/nixpkgs-fork/pkgs/top-level/haskell-defaults.nix:125:74':
-while evaluating the function at `/home/dmalikov/git/nixpkgs-fork/pkgs/lib/customisation.nix:98:35':
-while evaluating the function at `/home/dmalikov/git/nixpkgs-fork/pkgs/lib/customisation.nix:59:24':
-while evaluating the builtin function `isAttrs':
-function at `/home/dmalikov/git/nixpkgs-fork/pkgs/development/libraries/haskell/lambdabot/default.nix:1:1' called without required argument `brainfuck'
-```
+Thanks,
+Daniel
 
-What is `isAttr`? Where `brainfuck` coming from?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50
+base-commit: 039b70904193091cc894e47491010343f5cefebb
