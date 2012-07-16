@@ -1,17 +1,18 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "mornfall" <mornfall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] build-support/release changes
-Date: Mon, 16 Jul 2012 09:35:38 +0000
-Message-ID: <46.c7001995@nixpkgs.nixlore.dev>
+Date: Mon, 16 Jul 2012 10:27:05 +0000
+Message-ID: <46.c7002852@nixpkgs.nixlore.dev>
 In-Reply-To: <46@nixpkgs.nixlore.dev>
 References: <46@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46#issuecomment-7001995
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46#issuecomment-7002852
+X-GitHub-Login: mornfall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I find it hard to judge whether to merge this patch or not because there is no description of what it does. I'm no VM expert, though, so maybe others don't have that problem.
+1) haskell-defaults are not part of this request
+2) the commits have comments and should be reasonably obvious
 
-Also, it's not clear to me how the change to `haskell-defaults.nix` fits in with the rest of the patches.
+(Hmh. Apparently, github changes existing pull requests after the fact. That wasn't at all clear. So I am supposed to freeze a branch while a pull request is active? That seems quite silly...)
