@@ -1,15 +1,15 @@
-From: "6e441f9c" <6e441f9c@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Xml catalogs
-Date: Mon, 16 Jul 2012 07:42:33 +0000
-Message-ID: <51.c7000131@nixpkgs.nixlore.dev>
-In-Reply-To: <51@nixpkgs.nixlore.dev>
-References: <51@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Packages needed for Yesod + Postgresql development
+Date: Mon, 16 Jul 2012 08:19:49 +0000
+Message-ID: <50.merged.1342426789@nixpkgs.nixlore.dev>
+In-Reply-To: <50@nixpkgs.nixlore.dev>
+References: <50@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51#issuecomment-7000131
-X-GitHub-Login: 6e441f9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks nice, in my opinion
+Merged into master as e97fd3491afaec7d2e79e3a20bea4b8dcf74b78c.
