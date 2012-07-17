@@ -1,17 +1,17 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Xml catalogs
-Date: Tue, 17 Jul 2012 06:54:29 +0000
-Message-ID: <51.c7028034@nixpkgs.nixlore.dev>
-In-Reply-To: <51@nixpkgs.nixlore.dev>
-References: <51@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Add haskell-lambdabot
+Date: Tue, 17 Jul 2012 10:00:21 +0000
+Message-ID: <49.c7031221@nixpkgs.nixlore.dev>
+In-Reply-To: <49@nixpkgs.nixlore.dev>
+References: <49@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51#issuecomment-7028034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49#issuecomment-7031221
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I could put a generic `setup_hooks.sh` in `pkgs/build_support/xml_catalogs`, and find a clever way to reference it?
+The build errors you got indicate that `lambdabot-4.2.3.2` doesn't compile with GHC version 7.4.1. This problem is not related to NixOS, I'm afraid, that's a problem with lambdabot that needs to be fixed upstream.
 
-Yes, that would be a good solution, IMHO. It's fine to refer to it using relative paths, i.e. `../../../build-support/xml-catalogs` or something.
+If you have a version of lambdabot that's been fixed, then you should lobby for that version to be uploaded to Hackage, IMHO, so that everyone can benefit from it.
