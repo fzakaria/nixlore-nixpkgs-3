@@ -1,15 +1,15 @@
-From: "dmalikov" <dmalikov@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Add haskell-lambdabot
-Date: Wed, 18 Jul 2012 06:58:35 +0000
-Message-ID: <49.c7058271@nixpkgs.nixlore.dev>
-In-Reply-To: <49@nixpkgs.nixlore.dev>
-References: <49@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yafc: update to 1.2.0
+Date: Wed, 18 Jul 2012 08:22:43 +0000
+Message-ID: <53.merged.1342599763@nixpkgs.nixlore.dev>
+In-Reply-To: <53@nixpkgs.nixlore.dev>
+References: <53@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49#issuecomment-7058271
-X-GitHub-Login: dmalikov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`Lambdabot` version is bumped, `nix-build` is working now.
+Merged into master as 10682e5377ef02e5bffcf138fee10b97628c4cca.
