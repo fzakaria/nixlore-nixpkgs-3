@@ -1,17 +1,15 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ffmpeg: Add option to enable x11grab support.
-Date: Wed, 18 Jul 2012 13:36:04 +0000
-Message-ID: <54.c7068889@nixpkgs.nixlore.dev>
-In-Reply-To: <54@nixpkgs.nixlore.dev>
-References: <54@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] TeXLive: update to 2012 snapshot from Debian
+Date: Wed, 18 Jul 2012 13:48:23 +0000
+Message-ID: <45.c7069255@nixpkgs.nixlore.dev>
+In-Reply-To: <45@nixpkgs.nixlore.dev>
+References: <45@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/54#issuecomment-7068889
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45#issuecomment-7069255
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome! Can we also add alsa support by including alsaLib? 
-
-EDIT: I should mention why. For screencasts, with alsa support you can capture audio at the same time and even using pulse loopback devices to capture the (monitor) output of the sound device along with the input (e.g. microphone). I'm sure there are other uses too.
+Sorry, but I was wrong. The package fails to compile because `buildDefsPackage` has been broken. I saw the error on a machine that used chroot builds, and assumed that chroot builds were to blame, but in fact the original Tex expression fails to compile, too, so clearly this update didn't cause any trouble. Another commit did.
