@@ -1,61 +1,50 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] Add new package netrw, version 1.3.2.
-Date: Thu, 19 Jul 2012 23:54:49 +0000
-Message-ID: <56.patch.8ded076ac0ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] netrw: Allow to specify checksum hash library.
+Date: Thu, 19 Jul 2012 23:54:50 +0000
+Message-ID: <56.patch.8bd81bc3d619@nixpkgs.nixlore.dev>
 In-Reply-To: <56@nixpkgs.nixlore.dev>
 References: <56@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56/commits/8ded076ac0ff9a76d870d75befb53dbb9d9cf5ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56/commits/8bd81bc3d6191b8176f95dd68e9013bc8e02704a
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The upstream URL unfortunately wasn't available at this time, so I provided an
-alternate mirror. I checksummed the file against the hashes from various
-distributions in order to make sure it's the right one.
+Within netrw the only checksum algorithm that is available is MD5. We thus make
+it possible for users to override this, so algorithms from other libraries such
+as OpenSSL and MHash can used.
 ---
- pkgs/tools/networking/netrw/default.nix | 19 +++++++++++++++++++
- pkgs/top-level/all-packages.nix         |  2 ++
- 2 files changed, 21 insertions(+)
- create mode 100644 pkgs/tools/networking/netrw/default.nix
+ pkgs/tools/networking/netrw/default.nix | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/networking/netrw/default.nix b/pkgs/tools/networking/netrw/default.nix
-new file mode 100644
-index 000000000000..c90546393598
---- /dev/null
+index c90546393598..eb03377fc52f 100644
+--- a/pkgs/tools/networking/netrw/default.nix
 +++ b/pkgs/tools/networking/netrw/default.nix
-@@ -0,0 +1,19 @@
-+{ stdenv, fetchurl }:
+@@ -1,9 +1,23 @@
+-{ stdenv, fetchurl }:
++{ stdenv, fetchurl
++, checksumType ? "built-in"
++, libmhash ? null
++, openssl ? null
++}:
 +
-+stdenv.mkDerivation rec {
-+  name = "netrw-${version}";
-+  version = "1.3.2";
-+
-+  src = fetchurl {
-+    urls = [
-+      "http://mamuti.net/files/netrw/netrw-${version}.tar.bz2"
-+      "http://www.sourcefiles.org/Networking/FTP/Other/netrw-${version}.tar.bz2"
-+    ];
-+    sha256 = "1gnl80i5zkyj2lpnb4g0q0r5npba1x6cnafl2jb3i3pzlfz1bndr";
-+  };
-+
-+  meta = {
-+    description = "A simple tool for transporting data over the network.";
-+    homepage = "http://mamuti.net/netrw/index.en.html";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 64d2b986cc1c..46ee8c6bbbc9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1120,6 +1120,8 @@ let
++assert checksumType == "mhash" -> libmhash != null;
++assert checksumType == "openssl" -> openssl != null;
  
-   netpbm = callPackage ../tools/graphics/netpbm { };
+ stdenv.mkDerivation rec {
+   name = "netrw-${version}";
+   version = "1.3.2";
  
-+  netrw = callPackage ../tools/networking/netrw { };
++  configureFlags = [
++    "--with-checksum=${checksumType}"
++  ];
 +
-   netselect = callPackage ../tools/networking/netselect { };
- 
-   networkmanager = callPackage ../tools/networking/network-manager { };
++  buildInputs = stdenv.lib.optional (checksumType == "mhash") libmhash
++             ++ stdenv.lib.optional (checksumType == "openssl") openssl;
++
+   src = fetchurl {
+     urls = [
+       "http://mamuti.net/files/netrw/netrw-${version}.tar.bz2"
