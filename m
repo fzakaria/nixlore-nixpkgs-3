@@ -1,30 +1,19 @@
-From: "aszlig" <aszlig@redmoonstudios.org>
+From: "dstcruz" <dstcruz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] netrw: Add missing license to meta attributes.
-Date: Thu, 19 Jul 2012 23:54:51 +0000
-Message-ID: <56.patch.172f29cc3cd3@nixpkgs.nixlore.dev>
-In-Reply-To: <56@nixpkgs.nixlore.dev>
-References: <56@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Haskell libraries required for Snap development
+Date: Fri, 20 Jul 2012 02:40:10 +0000
+Message-ID: <57@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56/commits/172f29cc3cd39f4a3ef5bad0d7cb072b08573c02
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57
+X-GitHub-Login: dstcruz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/netrw/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+I hope I did this right. I tried to rebase with the latest from the master branch @ NixOS. Let me know if I should do things differently.
 
-diff --git a/pkgs/tools/networking/netrw/default.nix b/pkgs/tools/networking/netrw/default.nix
-index eb03377fc52f..23ff6ddba55a 100644
---- a/pkgs/tools/networking/netrw/default.nix
-+++ b/pkgs/tools/networking/netrw/default.nix
-@@ -28,6 +28,7 @@ stdenv.mkDerivation rec {
- 
-   meta = {
-     description = "A simple tool for transporting data over the network.";
-+    license = stdenv.lib.licenses.gpl2;
-     homepage = "http://mamuti.net/netrw/index.en.html";
-   };
- }
+Daniel
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/57
+base-commit: bfc2de46d1cf4f765e5772f3a33884b3d335ee99
