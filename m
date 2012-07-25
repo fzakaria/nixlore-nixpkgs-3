@@ -1,16 +1,17 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: apr has unnecessary packages in its closure
-Date: Wed, 25 Jul 2012 16:02:22 +0000
-Message-ID: <70@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ipython: Update to 0.13
+Date: Wed, 25 Jul 2012 16:05:45 +0000
+Message-ID: <71@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apr installs a directory "$out/build-1" that includes a copy of libtool. This causes apr to have packages such as binutils in its closure. Deleting build-1 causes the apr-util build to fail, however.
+Should be trivial (i hope :smile:)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/70
+GitHub: https://github.com/NixOS/nixpkgs/pull/71
+base-commit: 3a37f47fd41763dd405482ba04b759ebe36a6660
