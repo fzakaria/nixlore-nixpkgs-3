@@ -1,15 +1,19 @@
-From: "chaoflow" <chaoflow@users.noreply.github.com>
+From: "aforemny" <aforemny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipython: Update to 0.13
-Date: Wed, 25 Jul 2012 16:53:10 +0000
-Message-ID: <71.merged.1343235190@nixpkgs.nixlore.dev>
-In-Reply-To: <71@nixpkgs.nixlore.dev>
-References: <71@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] Haskell snap
+Date: Thu, 26 Jul 2012 10:37:12 +0000
+Message-ID: <72@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71
-X-GitHub-Login: chaoflow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72
+X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 044e43a5383f205efce063c734111e1053c015be.
+Added the haskell-snap package along with some missing dependencies using cabal2nix. Merged with upstream.
+
+haskell-snap built locally without any problems.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/72
+base-commit: da63b3d2e7da3e21c4dccefa5bf6c580c1372318
