@@ -1,83 +1,196 @@
 From: "Alexander Foremny" <alexanderforemny@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] Removed bogus XBMC build not belonging here
-Date: Thu, 26 Jul 2012 10:49:14 +0000
-Message-ID: <74.patch.a992abd00c3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] Fix naming convention for haskell-packages.nix
+Date: Thu, 26 Jul 2012 10:49:15 +0000
+Message-ID: <74.patch.8ea5b1aeaa92@nixpkgs.nixlore.dev>
 In-Reply-To: <74@nixpkgs.nixlore.dev>
 References: <74@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74/commits/a992abd00c3b65adb784b5f8a3fc1d13acb5a744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74/commits/8ea5b1aeaa927dd2606555a0c402cc9fcf8aaeca
 X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/multimedia/xbmc/default.nix | 58 -------------------
- 1 file changed, 58 deletions(-)
- delete mode 100644 pkgs/applications/multimedia/xbmc/default.nix
+ .../haskell/comonad-transformers/3.0.nix      | 19 +++++++++++++++++++
+ .../haskell/comonad-transformers/default.nix  | 19 -------------------
+ .../libraries/haskell/comonad/3.0.0.1.nix     | 14 ++++++++++++++
+ .../libraries/haskell/comonad/default.nix     | 14 --------------
+ .../libraries/haskell/semigroupoids/3.0.nix   | 14 ++++++++++++++
+ .../haskell/semigroupoids/default.nix         | 14 --------------
+ pkgs/top-level/haskell-packages.nix           | 12 +++++++++---
+ 7 files changed, 56 insertions(+), 50 deletions(-)
+ create mode 100644 pkgs/development/libraries/haskell/comonad-transformers/3.0.nix
+ delete mode 100644 pkgs/development/libraries/haskell/comonad-transformers/default.nix
+ create mode 100644 pkgs/development/libraries/haskell/comonad/3.0.0.1.nix
+ delete mode 100644 pkgs/development/libraries/haskell/comonad/default.nix
+ create mode 100644 pkgs/development/libraries/haskell/semigroupoids/3.0.nix
+ delete mode 100644 pkgs/development/libraries/haskell/semigroupoids/default.nix
 
-diff --git a/pkgs/applications/multimedia/xbmc/default.nix b/pkgs/applications/multimedia/xbmc/default.nix
+diff --git a/pkgs/development/libraries/haskell/comonad-transformers/3.0.nix b/pkgs/development/libraries/haskell/comonad-transformers/3.0.nix
+new file mode 100644
+index 000000000000..bc378235b91a
+--- /dev/null
++++ b/pkgs/development/libraries/haskell/comonad-transformers/3.0.nix
+@@ -0,0 +1,19 @@
++{ cabal, comonad, contravariant, distributive, semigroupoids
++, semigroups, transformers
++}:
++
++cabal.mkDerivation (self: {
++  pname = "comonad-transformers";
++  version = "3.0";
++  sha256 = "1bjix61rdzmqcd1irh6p91jwy4sz1617sj4zic07p7ng9h7fsz24";
++  buildDepends = [
++    comonad contravariant distributive semigroupoids semigroups
++    transformers
++  ];
++  meta = {
++    homepage = "http://github.com/ekmett/comonad-transformers/";
++    description = "Comonad transformers";
++    license = self.stdenv.lib.licenses.bsd3;
++    platforms = self.ghc.meta.platforms;
++  };
++})
+diff --git a/pkgs/development/libraries/haskell/comonad-transformers/default.nix b/pkgs/development/libraries/haskell/comonad-transformers/default.nix
 deleted file mode 100644
-index 0647652f2c4a..000000000000
---- a/pkgs/applications/multimedia/xbmc/default.nix
+index bc378235b91a..000000000000
+--- a/pkgs/development/libraries/haskell/comonad-transformers/default.nix
 +++ /dev/null
-@@ -1,58 +0,0 @@
--{
--  stdenv, fetchurl, boost, mesa, glew, mysql, libass, libmpeg2, libmad,
--  libjpeg, libsamplerate, libogg, libvorbis, libmodplug, curl, flac, libgcrypt,
--  bzip2, libtiff, lzo, yajl, pkgconfig, fontconfig, fribidi, sqlite, libpng,
--  pcre, libcdio, freetype, jasper, SDL, SDL_mixer, SDL_image, alsaLib, dbus,
--  libbluray, libmicrohttpd, libXmu, samba, udev, libusb, python, cmake, hal,
--  gperf, unzip, avahi, zip, nasm, pulseaudio, ftgl,
--
--  # TODO: Check which of these are actually necessary.
--  
--  autoconf, automake, libtool, gettext
+@@ -1,19 +0,0 @@
+-{ cabal, comonad, contravariant, distributive, semigroupoids
+-, semigroups, transformers
 -}:
 -
--# TODO: Check whether unzip is actually needed.
--
--stdenv.mkDerivation {
--  name = "xbmc-11.0";
--
--  src = fetchurl {
--    url = http://mirrors.xbmc.org/releases/source/xbmc-11.0.tar.gz;
--    sha256 = "068bgg6h593xwwinyqy8wsn4hpz90ib59g0k5dpg4f31q48d7r8z";
--  };
--
--  buildInputs = [
--    boost mesa glew mysql libass libmpeg2 libmad libjpeg libsamplerate libogg
--    libvorbis libmodplug curl flac libgcrypt bzip2 libtiff lzo yajl pkgconfig
--    fontconfig fribidi sqlite libpng pcre libcdio freetype jasper SDL SDL_mixer
--    SDL_image alsaLib dbus libbluray libmicrohttpd libXmu samba udev libusb
--    python cmake hal gperf unzip avahi zip nasm pulseaudio ftgl
--
--    autoconf automake libtool gettext
+-cabal.mkDerivation (self: {
+-  pname = "comonad-transformers";
+-  version = "3.0";
+-  sha256 = "1bjix61rdzmqcd1irh6p91jwy4sz1617sj4zic07p7ng9h7fsz24";
+-  buildDepends = [
+-    comonad contravariant distributive semigroupoids semigroups
+-    transformers
 -  ];
+-  meta = {
+-    homepage = "http://github.com/ekmett/comonad-transformers/";
+-    description = "Comonad transformers";
+-    license = self.stdenv.lib.licenses.bsd3;
+-    platforms = self.ghc.meta.platforms;
+-  };
+-})
+diff --git a/pkgs/development/libraries/haskell/comonad/3.0.0.1.nix b/pkgs/development/libraries/haskell/comonad/3.0.0.1.nix
+new file mode 100644
+index 000000000000..b73e29fc1e0c
+--- /dev/null
++++ b/pkgs/development/libraries/haskell/comonad/3.0.0.1.nix
+@@ -0,0 +1,14 @@
++{ cabal, semigroups, transformers }:
++
++cabal.mkDerivation (self: {
++  pname = "comonad";
++  version = "3.0.0.1";
++  sha256 = "03xslpfil96v1qgk2g29vi46mb7l0fafy446ng1p4xgq9ddb2yaz";
++  buildDepends = [ semigroups transformers ];
++  meta = {
++    homepage = "http://github.com/ekmett/comonad/";
++    description = "Haskell 98 compatible comonads";
++    license = self.stdenv.lib.licenses.bsd3;
++    platforms = self.ghc.meta.platforms;
++  };
++})
+diff --git a/pkgs/development/libraries/haskell/comonad/default.nix b/pkgs/development/libraries/haskell/comonad/default.nix
+deleted file mode 100644
+index b73e29fc1e0c..000000000000
+--- a/pkgs/development/libraries/haskell/comonad/default.nix
++++ /dev/null
+@@ -1,14 +0,0 @@
+-{ cabal, semigroups, transformers }:
 -
--  # TODO: Can we leave out some of these options?
+-cabal.mkDerivation (self: {
+-  pname = "comonad";
+-  version = "3.0.0.1";
+-  sha256 = "03xslpfil96v1qgk2g29vi46mb7l0fafy446ng1p4xgq9ddb2yaz";
+-  buildDepends = [ semigroups transformers ];
+-  meta = {
+-    homepage = "http://github.com/ekmett/comonad/";
+-    description = "Haskell 98 compatible comonads";
+-    license = self.stdenv.lib.licenses.bsd3;
+-    platforms = self.ghc.meta.platforms;
+-  };
+-})
+diff --git a/pkgs/development/libraries/haskell/semigroupoids/3.0.nix b/pkgs/development/libraries/haskell/semigroupoids/3.0.nix
+new file mode 100644
+index 000000000000..4ffc3c2badce
+--- /dev/null
++++ b/pkgs/development/libraries/haskell/semigroupoids/3.0.nix
+@@ -0,0 +1,14 @@
++{ cabal, comonad, contravariant, semigroups, transformers }:
++
++cabal.mkDerivation (self: {
++  pname = "semigroupoids";
++  version = "3.0";
++  sha256 = "0wsax14ck363nby0xrhcpvdzf0pzspayl7gsm0br0lr6ipmpcrag";
++  buildDepends = [ comonad contravariant semigroups transformers ];
++  meta = {
++    homepage = "http://github.com/ekmett/semigroupoids";
++    description = "Haskell 98 semigroupoids: Category sans id";
++    license = self.stdenv.lib.licenses.bsd3;
++    platforms = self.ghc.meta.platforms;
++  };
++})
+diff --git a/pkgs/development/libraries/haskell/semigroupoids/default.nix b/pkgs/development/libraries/haskell/semigroupoids/default.nix
+deleted file mode 100644
+index 4ffc3c2badce..000000000000
+--- a/pkgs/development/libraries/haskell/semigroupoids/default.nix
++++ /dev/null
+@@ -1,14 +0,0 @@
+-{ cabal, comonad, contravariant, semigroups, transformers }:
 -
--  dontFixCmake = true;
--  dontUseCmakeBuildDir = true;
--  dontUseCmakeConfigure = true;
--
--  # configure performs a SONAME check for some libraries by
--  #
--  # > $CC -nostdlib -o /dev/null $LDFLAGS -l$2 -Wl,-M 2>/dev/null
--  #
--  # The $2 is the library name under inspection, e.g. bluray. However, the
--  # option -o /dev/null raises an error.  Since this doesn't appear to be
--  # necessary, we can simply remove this option. Note that ./configure is
--  # generated by ./bootstrap.
--
--  patchPhase = ''
--    sed -i 's@CC -nostdlib -o /dev/null@CC -nostdlib@g' configure.in
--  '';
--
--  configurePhase = ''
--    ./bootstrap
--    ./configure --prefix="$out"
--  '';
--}
--
+-cabal.mkDerivation (self: {
+-  pname = "semigroupoids";
+-  version = "3.0";
+-  sha256 = "0wsax14ck363nby0xrhcpvdzf0pzspayl7gsm0br0lr6ipmpcrag";
+-  buildDepends = [ comonad contravariant semigroups transformers ];
+-  meta = {
+-    homepage = "http://github.com/ekmett/semigroupoids";
+-    description = "Haskell 98 semigroupoids: Category sans id";
+-    license = self.stdenv.lib.licenses.bsd3;
+-    platforms = self.ghc.meta.platforms;
+-  };
+-})
+diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+index c8ec5b2bad15..2660ff784e3c 100644
+--- a/pkgs/top-level/haskell-packages.nix
++++ b/pkgs/top-level/haskell-packages.nix
+@@ -534,14 +534,18 @@ let result = let callPackage = x : y : modifyPrio (newScope result.final x y);
+ 
+   comonad_1_1_1_6 = callPackage ../development/libraries/haskell/comonad/1.1.1.6.nix {};
+ 
+-  comonad = callPackage ../development/libraries/haskell/comonad {};
++  comonad_3_0_0_1 = callPackage ../development/libraries/haskell/comonad/3.0.0.1.nix {};
++
++  comonad = self.comonad_3_0_0_1;
+ 
+   comonadTransformers_2_1_2 = callPackage ../development/libraries/haskell/comonad-transformers/2.1.2.nix {
+     comonad = self.comonad_1_1_1_6;
+     semigroupoids = self.semigroupoids_1_3_4;
+   };
+ 
+-  comonadTransformers = callPackage ../development/libraries/haskell/comonad-transformers {};
++  comonadTransformers_3_0 = callPackage ../development/libraries/haskell/comonad-transformers/3.0.nix {};
++
++  comonadTransformers = self.comonadTransformers_3_0;
+ 
+   compactStringFix = callPackage ../development/libraries/haskell/compact-string-fix {};
+ 
+@@ -1321,7 +1325,9 @@ let result = let callPackage = x : y : modifyPrio (newScope result.final x y);
+     comonad = self.comonad_1_1_1_6;
+   };
+ 
+-  semigroupoids = callPackage ../development/libraries/haskell/semigroupoids {};
++  semigroupoids_3_0 = callPackage ../development/libraries/haskell/semigroupoids/3.0.nix {};
++
++  semigroupoids = self.semigroupoids_3_0;
+ 
+   shelly = callPackage ../development/libraries/haskell/shelly {};
+ 
