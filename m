@@ -1,40 +1,51 @@
 From: "Arie Middelkoop" <amiddelk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/15] update of ocaml-makefile to version 6.37.0.
-Date: Tue, 31 Jul 2012 16:20:38 +0000
-Message-ID: <76.patch.b8647717d8c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/15] compatibility fix of ocaml-extlib for ocaml 4.00.0.
+Date: Tue, 31 Jul 2012 16:20:39 +0000
+Message-ID: <76.patch.d7bfe10a487e@nixpkgs.nixlore.dev>
 In-Reply-To: <76@nixpkgs.nixlore.dev>
 References: <76@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76/commits/b8647717d8c6effdbd3ca722b248a263ae0837c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76/commits/d7bfe10a487e24e421b232614f50de3f961695f8
 X-GitHub-Login: rizsotto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/ocamlmake/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/extlib/default.nix    |  1 +
+ .../extlib/hashtable-ocaml4-compat.patch             | 12 ++++++++++++
+ 2 files changed, 13 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/extlib/hashtable-ocaml4-compat.patch
 
-diff --git a/pkgs/development/ocaml-modules/ocamlmake/default.nix b/pkgs/development/ocaml-modules/ocamlmake/default.nix
-index 23858576efd5..0170119d94e0 100644
---- a/pkgs/development/ocaml-modules/ocamlmake/default.nix
-+++ b/pkgs/development/ocaml-modules/ocamlmake/default.nix
-@@ -2,14 +2,14 @@
- 
- let
- 
--  version = "6.36.0";
--  sha256 = "7c9a771d79bf945050dc7530957f4b61669976177818185e64c002cbfd75e3a2";
-+  version = "6.37.0";
-+  sha256 = "99ff58080ed154cc4bd70f915fe4760dffb026a1c0447caa0b3bdb982b24b0a8";
- 
- in stdenv.mkDerivation {
-   name = "ocaml-make-${version}";
- 
-   src = fetchurl {
--    url = "http://hg.ocaml.info/release/ocaml-make/archive/release-${version}.tar.bz2";
-+    url = "http://bitbucket.org/mmottl/ocaml-makefile/downloads/ocaml-makefile-${version}.tar.gz";
-     inherit sha256;
+diff --git a/pkgs/development/ocaml-modules/extlib/default.nix b/pkgs/development/ocaml-modules/extlib/default.nix
+index 55e1c8418305..a520f8196d8a 100644
+--- a/pkgs/development/ocaml-modules/extlib/default.nix
++++ b/pkgs/development/ocaml-modules/extlib/default.nix
+@@ -8,6 +8,7 @@ stdenv.mkDerivation {
+     sha256 = "ca6d69adeba4242ce41c02a23746ba1e464c0bbec66e2d16b02c3c6e85dc10aa";
    };
  
++  patches = [ ./hashtable-ocaml4-compat.patch ];
+   buildInputs = [ocaml findlib];
+ 
+   createFindlibDestdir = true;
+diff --git a/pkgs/development/ocaml-modules/extlib/hashtable-ocaml4-compat.patch b/pkgs/development/ocaml-modules/extlib/hashtable-ocaml4-compat.patch
+new file mode 100644
+index 000000000000..c587f2b6cd3b
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/extlib/hashtable-ocaml4-compat.patch
+@@ -0,0 +1,12 @@
++Revision 396 from the official extlib repository.
++
++--- extlib/extHashtbl.ml	(revision 395)
+++++ extlib/extHashtbl.ml	(working copy)
++@@ -32,6 +32,7 @@
++ 	}
++ 
++ 	include Hashtbl
+++	let create n = Hashtbl.create (* no seed *) n
++ 
++ 	external h_conv : ('a, 'b) t -> ('a, 'b) h_t = "%identity"
++ 	external h_make : ('a, 'b) h_t -> ('a, 'b) t = "%identity"
+\ No newline at end of file
