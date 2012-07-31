@@ -1,46 +1,35 @@
-From: "Rickard Nilsson" <rickynils@gmail.com>
+From: =?utf-8?q?Llu=C3=ADs_Batlle_i_Rossell?= <viric@viric.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/15] dovecot_2: Enable LDAP support.
-Date: Tue, 31 Jul 2012 16:20:29 +0000
-Message-ID: <76.patch.18b12b553aaf@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/15] btar: update to 1.1.1 (bugfix)
+Date: Tue, 31 Jul 2012 16:20:30 +0000
+Message-ID: <76.patch.e3f83631300f@nixpkgs.nixlore.dev>
 In-Reply-To: <76@nixpkgs.nixlore.dev>
 References: <76@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76/commits/18b12b553aaf33bfe5c7df3b6e7be11e7cfbecf3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76/commits/e3f83631300ffdb9cb460b2734bcf08664ac90e7
 X-GitHub-Login: rizsotto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/mail/dovecot/2.x.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/tools/backup/btar/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/mail/dovecot/2.x.nix b/pkgs/servers/mail/dovecot/2.x.nix
-index d500e5c9bd5d..1b4fbe7c7cc2 100644
---- a/pkgs/servers/mail/dovecot/2.x.nix
-+++ b/pkgs/servers/mail/dovecot/2.x.nix
-@@ -1,9 +1,9 @@
--{stdenv, fetchurl, openssl, pam, bzip2, zlib}:
-+{stdenv, fetchurl, openssl, pam, bzip2, zlib, inotifyTools, openldap}:
+diff --git a/pkgs/tools/backup/btar/default.nix b/pkgs/tools/backup/btar/default.nix
+index 528bb05bb0cb..0258edb8a194 100644
+--- a/pkgs/tools/backup/btar/default.nix
++++ b/pkgs/tools/backup/btar/default.nix
+@@ -1,10 +1,10 @@
+ { stdenv, fetchurl, librsync }:
  
  stdenv.mkDerivation rec {
-   name = "dovecot-2.1.8";
- 
--  buildInputs = [openssl pam bzip2 zlib];
-+  buildInputs = [openssl pam bzip2 zlib inotifyTools openldap];
- 
+-  name = "btar-1.1";
++  name = "btar-1.1.1";
    src = fetchurl {
-     url = "http://dovecot.org/releases/2.1/${name}.tar.gz";
-@@ -12,7 +12,10 @@ stdenv.mkDerivation rec {
+     url = "http://vicerveza.homeunix.net/~viric/soft/btar/${name}.tar.gz";
+-    sha256 = "17vkccv2b7mz1pj5zmnapjkx9aykzb6xf5wibwhn8da6kn7qwnnj";
++    sha256 = "0miklk4bqblpyzh1bni4x6lqn88fa8fjn15x1k1n8bxkx60nlymd";
+   };
  
-   # It will hardcode this for /var/lib/dovecot.
-   # http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=626211
--  configureFlags = [ "--localstatedir=/var" ];
-+  configureFlags = [
-+    "--localstatedir=/var"
-+    "--with-ldap"
-+  ];
- 
-   meta = {
-     homepage = http://dovecot.org/;
+   buildInputs = [ librsync ];
