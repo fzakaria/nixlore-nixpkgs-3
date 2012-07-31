@@ -1,8 +1,8 @@
 From: "rizsotto" <rizsotto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] w3m package fix
-Date: Tue, 31 Jul 2012 20:27:58 +0000
-Message-ID: <76.closed.1343766478@nixpkgs.nixlore.dev>
+Date: Tue, 31 Jul 2012 20:32:51 +0000
+Message-ID: <76.reopened.1343766771@nixpkgs.nixlore.dev>
 In-Reply-To: <76@nixpkgs.nixlore.dev>
 References: <76@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
