@@ -1,51 +1,42 @@
-From: "Arie Middelkoop" <amiddelk@gmail.com>
+From: "Rickard Nilsson" <rickynils@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/15] compatibility fix of ocaml-extlib for ocaml 4.00.0.
-Date: Tue, 31 Jul 2012 16:20:39 +0000
-Message-ID: <76.patch.d7bfe10a487e@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/15] mobile-broadband-provider-info: Update to 20120614
+Date: Tue, 31 Jul 2012 16:20:40 +0000
+Message-ID: <76.patch.ac7006ce536c@nixpkgs.nixlore.dev>
 In-Reply-To: <76@nixpkgs.nixlore.dev>
 References: <76@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76/commits/d7bfe10a487e24e421b232614f50de3f961695f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76/commits/ac7006ce536c8665146c4fff3bfe02d67c0e5abe
 X-GitHub-Login: rizsotto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/extlib/default.nix    |  1 +
- .../extlib/hashtable-ocaml4-compat.patch             | 12 ++++++++++++
- 2 files changed, 13 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/extlib/hashtable-ocaml4-compat.patch
+ pkgs/data/misc/mobile-broadband-provider-info/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/extlib/default.nix b/pkgs/development/ocaml-modules/extlib/default.nix
-index 55e1c8418305..a520f8196d8a 100644
---- a/pkgs/development/ocaml-modules/extlib/default.nix
-+++ b/pkgs/development/ocaml-modules/extlib/default.nix
-@@ -8,6 +8,7 @@ stdenv.mkDerivation {
-     sha256 = "ca6d69adeba4242ce41c02a23746ba1e464c0bbec66e2d16b02c3c6e85dc10aa";
+diff --git a/pkgs/data/misc/mobile-broadband-provider-info/default.nix b/pkgs/data/misc/mobile-broadband-provider-info/default.nix
+index 830e0ffa68a4..52e9ebf0617c 100644
+--- a/pkgs/data/misc/mobile-broadband-provider-info/default.nix
++++ b/pkgs/data/misc/mobile-broadband-provider-info/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchurl }:
+ 
+ let
+-  version = "20110511";
++  version = "20120614";
+   pname = "mobile-broadband-provider-info";
+   name = "${pname}-${version}";
+ in
+@@ -9,8 +9,8 @@ stdenv.mkDerivation rec {
+   inherit name;
+ 
+   src = fetchurl {
+-    url = "mirror://gnome/sources/${pname}/${version}/${name}.tar.bz2";
+-    sha256 = "0cny8bd6kdwvabnwdr00f4wp4xjbc8ynp0kcdg72c1q9186kdikj";
++    url = "mirror://gnome/sources/${pname}/${version}/${name}.tar.xz";
++    sha256 = "72507a732e0cd16cf27424bb094b1c7a03e2206c119ad124722a283e587755f1";
    };
  
-+  patches = [ ./hashtable-ocaml4-compat.patch ];
-   buildInputs = [ocaml findlib];
- 
-   createFindlibDestdir = true;
-diff --git a/pkgs/development/ocaml-modules/extlib/hashtable-ocaml4-compat.patch b/pkgs/development/ocaml-modules/extlib/hashtable-ocaml4-compat.patch
-new file mode 100644
-index 000000000000..c587f2b6cd3b
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/extlib/hashtable-ocaml4-compat.patch
-@@ -0,0 +1,12 @@
-+Revision 396 from the official extlib repository.
-+
-+--- extlib/extHashtbl.ml	(revision 395)
-++++ extlib/extHashtbl.ml	(working copy)
-+@@ -32,6 +32,7 @@
-+ 	}
-+ 
-+ 	include Hashtbl
-++	let create n = Hashtbl.create (* no seed *) n
-+ 
-+ 	external h_conv : ('a, 'b) t -> ('a, 'b) h_t = "%identity"
-+ 	external h_make : ('a, 'b) h_t -> ('a, 'b) t = "%identity"
-\ No newline at end of file
+   meta = {
