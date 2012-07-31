@@ -1,96 +1,163 @@
 From: "Arie Middelkoop" <amiddelk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/15] ocamlgraph: update to 1.8.2
-Date: Tue, 31 Jul 2012 16:20:34 +0000
-Message-ID: <76.patch.88be47f961d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/15] frama-c: add version 20111001
+Date: Tue, 31 Jul 2012 16:20:35 +0000
+Message-ID: <76.patch.00feaa6728c4@nixpkgs.nixlore.dev>
 In-Reply-To: <76@nixpkgs.nixlore.dev>
 References: <76@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76/commits/88be47f961d4cb5116db6e99fa601d496cc0a033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76/commits/00feaa6728c4f304282c815fb7ea9ef2944b8931
 X-GitHub-Login: rizsotto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also added the dependency on lablgtk, so that it builds the 'dgraph' module,
-which is needed for packaging frama-c. This dependency can be made optional.
 ---
- .../ocaml-modules/ocamlgraph/default.nix      | 14 ++++++---
- .../tools/misc/frama-c/default.nix            | 29 +++++++++++++++++++
- 2 files changed, 39 insertions(+), 4 deletions(-)
- create mode 100644 pkgs/development/tools/misc/frama-c/default.nix
+ .../0007-Port-to-OCamlgraph-1.8.2.patch       | 64 +++++++++++++++++++
+ .../tools/misc/frama-c/default.nix            | 42 +++++++++++-
+ pkgs/top-level/all-packages.nix               |  2 +
+ 3 files changed, 106 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/tools/misc/frama-c/0007-Port-to-OCamlgraph-1.8.2.patch
 
-diff --git a/pkgs/development/ocaml-modules/ocamlgraph/default.nix b/pkgs/development/ocaml-modules/ocamlgraph/default.nix
-index 92a465731174..2e109f1d6210 100644
---- a/pkgs/development/ocaml-modules/ocamlgraph/default.nix
-+++ b/pkgs/development/ocaml-modules/ocamlgraph/default.nix
-@@ -1,8 +1,8 @@
--{stdenv, fetchurl, ocaml, findlib }:
-+{stdenv, fetchurl, ocaml, findlib, ocamlPackages }:
+diff --git a/pkgs/development/tools/misc/frama-c/0007-Port-to-OCamlgraph-1.8.2.patch b/pkgs/development/tools/misc/frama-c/0007-Port-to-OCamlgraph-1.8.2.patch
+new file mode 100644
+index 000000000000..1c16e1794abc
+--- /dev/null
++++ b/pkgs/development/tools/misc/frama-c/0007-Port-to-OCamlgraph-1.8.2.patch
+@@ -0,0 +1,64 @@
++From: Mehdi Dogguy <mehdi@debian.org>
++Date: Wed, 16 May 2012 14:48:40 +0200
++Subject: Port to OCamlgraph 1.8.2
++
++ o Graph.Topological: as of OCamlgraph 1.8.2, the input graph must
++   implement Sig.COMPARABLE instead of Sig.HASHABLE
++---
++ src/misc/service_graph.ml           |    2 +-
++ src/misc/service_graph.mli          |    2 +-
++ src/semantic_callgraph/register.ml  |    1 +
++ src/syntactic_callgraph/register.ml |    1 +
++ 4 files changed, 4 insertions(+), 2 deletions(-)
++
++diff --git a/src/misc/service_graph.ml b/src/misc/service_graph.ml
++index f30a1be..567698f 100644
++--- a/src/misc/service_graph.ml
+++++ b/src/misc/service_graph.ml
++@@ -24,7 +24,7 @@ module Make
++   (G: sig
++      type t
++      module V: sig
++-       include Graph.Sig.HASHABLE
+++       include Graph.Sig.COMPARABLE
++        val id: t -> int
++        val name: t -> string
++        val attributes: t -> Graph.Graphviz.DotAttributes.vertex list
++diff --git a/src/misc/service_graph.mli b/src/misc/service_graph.mli
++index 5ebb570..8006977 100644
++--- a/src/misc/service_graph.mli
+++++ b/src/misc/service_graph.mli
++@@ -28,7 +28,7 @@ module Make
++   (G: sig
++      type t
++      module V: sig
++-       include Graph.Sig.HASHABLE
+++       include Graph.Sig.COMPARABLE
++        val id: t -> int
++          (** assume is >= 0 and unique for each vertices of the graph *)
++        val name: t -> string
++diff --git a/src/semantic_callgraph/register.ml b/src/semantic_callgraph/register.ml
++index 0b3b4df..064dca8 100644
++--- a/src/semantic_callgraph/register.ml
+++++ b/src/semantic_callgraph/register.ml
++@@ -107,6 +107,7 @@ module Service =
++                (if Kernel_function.is_definition v then `Bold
++                 else `Dotted) ]
++          let equal = Kernel_function.equal
+++         let compare v1 v2 = Datatype.Int.compare (id v1) (id v2)
++          let hash = Kernel_function.hash
++          let entry_point () =
++            try Some (fst (Globals.entry_point ()))
++diff --git a/src/syntactic_callgraph/register.ml b/src/syntactic_callgraph/register.ml
++index 4efb594..d9d78b9 100644
++--- a/src/syntactic_callgraph/register.ml
+++++ b/src/syntactic_callgraph/register.ml
++@@ -41,6 +41,7 @@ module Service =
++              | NIVar (_,b) when not !b -> `Style `Dotted
++              | _ -> `Style `Bold ]
++          let equal v1 v2 = id v1 = id v2
+++         let compare v1 v2 = Datatype.Int.compare (id v1) (id v2)
++          let hash = id
++          let entry_point () = !entry_point_ref
++        end
++-- 
+diff --git a/pkgs/development/tools/misc/frama-c/default.nix b/pkgs/development/tools/misc/frama-c/default.nix
+index 2f597d29c75b..ede316b4b7b8 100644
+--- a/pkgs/development/tools/misc/frama-c/default.nix
++++ b/pkgs/development/tools/misc/frama-c/default.nix
+@@ -1,4 +1,12 @@
+-{ stdenv, fetchurl, ocamlPackages }:
++# Note on a potential dependency-bloat:
++# Frama-c ships with several plugins that have dependencies on other
++# software. Not providing the dependencies has as effect that certain
++# plugins will not be available.
++# I've included the dependencies that are well-supported by nixpkgs
++# and seem useful in general. Not included are:
++#   alt-ergo, ltl2ba, otags, why-dp
++
++{ stdenv, fetchurl, ncurses, ocamlPackages, coq, graphviz }:
  
  let
-   ocaml_version = (builtins.parseDrvName ocaml.name).version;
--  version = "1.8.1";
-+  version = "1.8.2";
- in
  
- stdenv.mkDerivation {
-@@ -10,15 +10,21 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "http://ocamlgraph.lri.fr/download/ocamlgraph-${version}.tar.gz";
--    sha256 = "0hrba69wvw9b42irkvjf6q7zzw12v5nyyc33yaq3jlf1qbzqhqxs";
-+    sha256 = "e54ae60cd977a032854166dad56348d0fb76c6cd8e03e960af455268f0c8b5a6";
+@@ -14,9 +22,39 @@ in stdenv.mkDerivation {
    };
  
--  buildInputs = [ ocaml findlib ];
-+  buildInputs = [ ocaml findlib ocamlPackages.lablgtk ];
- 
-   patches = ./destdir.patch;
- 
-+  # some patching is required so that the lablgtk2 library is taken into account. It
-+  # does not reside in a subdirectory of the default library path, hence:
-+  # * configure looked in the wrong path
-+  # * ocaml needs that directory and the stubs directory as -I flag
-   postPatch = ''
-     sed -i 's@$(DESTDIR)$(OCAMLLIB)/ocamlgraph@$(DESTDIR)/lib/ocaml/${ocaml_version}/site-lib/ocamlgraph@' Makefile.in
-+    sed -i 's@$OCAMLLIB/lablgtk2@${ocamlPackages.lablgtk}/lib/ocaml/${ocaml_version}/site-lib/lablgtk2@' configure Makefile.in
-+    sed -i 's@-I +lablgtk2@-I ${ocamlPackages.lablgtk}/lib/ocaml/${ocaml_version}/site-lib/lablgtk2 -I ${ocamlPackages.lablgtk}/lib/ocaml/${ocaml_version}/site-lib/stublibs@' configure Makefile.in editor/Makefile
-   '';
- 
-   createFindlibDestdir = true;
-diff --git a/pkgs/development/tools/misc/frama-c/default.nix b/pkgs/development/tools/misc/frama-c/default.nix
-new file mode 100644
-index 000000000000..2f597d29c75b
---- /dev/null
-+++ b/pkgs/development/tools/misc/frama-c/default.nix
-@@ -0,0 +1,29 @@
-+{ stdenv, fetchurl, ocamlPackages }:
-+
-+let
-+
-+  version = "20111001";
-+  sha256 = "8afad848321c958fab265045cd152482e77ce7c175ee7c9af2d4bec57a1bc671";
-+
-+in stdenv.mkDerivation {
-+  name = "frama-c-${version}";
-+
-+  src = fetchurl {
-+    url = "http://frama-c.com/download/frama-c-Nitrogen-${version}.tar.gz";
-+    inherit sha256;
-+  };
-+
-+  buildInputs = with ocamlPackages; [
-+    ocaml findlib
+   buildInputs = with ocamlPackages; [
+-    ocaml findlib
++    ncurses ocaml findlib ocamlgraph
++    lablgtk coq graphviz  # optional dependencies
 +  ];
 +
-+  meta = {
-+    description = "Frama-C is an extensible tool for source-code analysis of C software";
++  patches = [
++    # this patch comes from the debian frama-c package, and was
++    # posted on the frama-c issue tracker.
++    ./0007-Port-to-OCamlgraph-1.8.2.patch
+   ];
+ 
++  postPatch = ''
++    # strip absolute paths to /usr/bin
++    for file in ./configure ./share/Makefile.common ./src/*/configure; do
++      substituteInPlace $file  --replace '/usr/bin/' ""
++    done
 +
-+    homepage = http://frama-c.com/;
-+    license = "GPLv2";
++    # find library paths
++    OCAMLGRAPH_HOME=`ocamlfind query ocamlgraph`
++    LABLGTK_HOME=`ocamlfind query lablgtk2`
 +
-+    maintainers = [ stdenv.lib.maintainers.amiddelk ];
-+    platforms = stdenv.lib.platforms.gnu;
-+  };
-+}
++    # patch search paths
++    # ensure that the tests against the ocamlgraph version succeeds
++    # filter out the additional search paths from ocamldep
++    substituteInPlace ./configure \
++      --replace '$OCAMLLIB/ocamlgraph' "$OCAMLGRAPH_HOME" \
++      --replace '$OCAMLLIB/lablgtk2' "$LABLGTK_HOME" \
++      --replace '+ocamlgraph' "$OCAMLGRAPH_HOME" \
++      --replace '1.8)' '*)'
++    substituteInPlace ./Makefile --replace '+lablgtk2' "$LABLGTK_HOME" \
++      --replace '$(patsubst +%,.,$(INCLUDES) $(GUI_INCLUDES))' \
++                '$(patsubst /%,.,$(patsubst +%,.,$(INCLUDES) $(GUI_INCLUDES)))'
++  '';
++
+   meta = {
+     description = "Frama-C is an extensible tool for source-code analysis of C software";
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0c127b49d340..ad80feb12729 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2964,6 +2964,8 @@ let
+ 
+   coccinelle = callPackage ../development/tools/misc/coccinelle { };
+ 
++  framac = callPackage ../development/tools/misc/frama-c { };
++
+   cppi = callPackage ../development/tools/misc/cppi { };
+ 
+   cproto = callPackage ../development/tools/misc/cproto { };
