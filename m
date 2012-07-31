@@ -1,163 +1,130 @@
 From: "Arie Middelkoop" <amiddelk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/15] frama-c: add version 20111001
-Date: Tue, 31 Jul 2012 16:20:35 +0000
-Message-ID: <76.patch.00feaa6728c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/15] Adds Ocaml 4.00.0 (first attempt) Bumps Findlib to 1.3.3 (required for ocaml 4.00)
+Date: Tue, 31 Jul 2012 16:20:36 +0000
+Message-ID: <76.patch.ce9a3856ddcf@nixpkgs.nixlore.dev>
 In-Reply-To: <76@nixpkgs.nixlore.dev>
 References: <76@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76/commits/00feaa6728c4f304282c815fb7ea9ef2944b8931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76/commits/ce9a3856ddcfadeeef5abcb52c12ad83955a560e
 X-GitHub-Login: rizsotto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../0007-Port-to-OCamlgraph-1.8.2.patch       | 64 +++++++++++++++++++
- .../tools/misc/frama-c/default.nix            | 42 +++++++++++-
- pkgs/top-level/all-packages.nix               |  2 +
- 3 files changed, 106 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/development/tools/misc/frama-c/0007-Port-to-OCamlgraph-1.8.2.patch
+ pkgs/development/compilers/ocaml/4.00.0.nix   | 63 +++++++++++++++++++
+ .../tools/ocaml/findlib/default.nix           |  6 +-
+ pkgs/top-level/all-packages.nix               |  3 +
+ 3 files changed, 69 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/development/compilers/ocaml/4.00.0.nix
 
-diff --git a/pkgs/development/tools/misc/frama-c/0007-Port-to-OCamlgraph-1.8.2.patch b/pkgs/development/tools/misc/frama-c/0007-Port-to-OCamlgraph-1.8.2.patch
+diff --git a/pkgs/development/compilers/ocaml/4.00.0.nix b/pkgs/development/compilers/ocaml/4.00.0.nix
 new file mode 100644
-index 000000000000..1c16e1794abc
+index 000000000000..da065356e851
 --- /dev/null
-+++ b/pkgs/development/tools/misc/frama-c/0007-Port-to-OCamlgraph-1.8.2.patch
-@@ -0,0 +1,64 @@
-+From: Mehdi Dogguy <mehdi@debian.org>
-+Date: Wed, 16 May 2012 14:48:40 +0200
-+Subject: Port to OCamlgraph 1.8.2
++++ b/pkgs/development/compilers/ocaml/4.00.0.nix
+@@ -0,0 +1,63 @@
++{ stdenv, fetchurl, ncurses, x11 }:
 +
-+ o Graph.Topological: as of OCamlgraph 1.8.2, the input graph must
-+   implement Sig.COMPARABLE instead of Sig.HASHABLE
-+---
-+ src/misc/service_graph.ml           |    2 +-
-+ src/misc/service_graph.mli          |    2 +-
-+ src/semantic_callgraph/register.ml  |    1 +
-+ src/syntactic_callgraph/register.ml |    1 +
-+ 4 files changed, 4 insertions(+), 2 deletions(-)
++let
++   useX11 = !stdenv.isArm && !stdenv.isMips;
++   useNativeCompilers = !stdenv.isArm && !stdenv.isMips;
++   inherit (stdenv.lib) optionals optionalString;
++in
 +
-+diff --git a/src/misc/service_graph.ml b/src/misc/service_graph.ml
-+index f30a1be..567698f 100644
-+--- a/src/misc/service_graph.ml
-++++ b/src/misc/service_graph.ml
-+@@ -24,7 +24,7 @@ module Make
-+   (G: sig
-+      type t
-+      module V: sig
-+-       include Graph.Sig.HASHABLE
-++       include Graph.Sig.COMPARABLE
-+        val id: t -> int
-+        val name: t -> string
-+        val attributes: t -> Graph.Graphviz.DotAttributes.vertex list
-+diff --git a/src/misc/service_graph.mli b/src/misc/service_graph.mli
-+index 5ebb570..8006977 100644
-+--- a/src/misc/service_graph.mli
-++++ b/src/misc/service_graph.mli
-+@@ -28,7 +28,7 @@ module Make
-+   (G: sig
-+      type t
-+      module V: sig
-+-       include Graph.Sig.HASHABLE
-++       include Graph.Sig.COMPARABLE
-+        val id: t -> int
-+          (** assume is >= 0 and unique for each vertices of the graph *)
-+        val name: t -> string
-+diff --git a/src/semantic_callgraph/register.ml b/src/semantic_callgraph/register.ml
-+index 0b3b4df..064dca8 100644
-+--- a/src/semantic_callgraph/register.ml
-++++ b/src/semantic_callgraph/register.ml
-+@@ -107,6 +107,7 @@ module Service =
-+                (if Kernel_function.is_definition v then `Bold
-+                 else `Dotted) ]
-+          let equal = Kernel_function.equal
-++         let compare v1 v2 = Datatype.Int.compare (id v1) (id v2)
-+          let hash = Kernel_function.hash
-+          let entry_point () =
-+            try Some (fst (Globals.entry_point ()))
-+diff --git a/src/syntactic_callgraph/register.ml b/src/syntactic_callgraph/register.ml
-+index 4efb594..d9d78b9 100644
-+--- a/src/syntactic_callgraph/register.ml
-++++ b/src/syntactic_callgraph/register.ml
-+@@ -41,6 +41,7 @@ module Service =
-+              | NIVar (_,b) when not !b -> `Style `Dotted
-+              | _ -> `Style `Bold ]
-+          let equal v1 v2 = id v1 = id v2
-++         let compare v1 v2 = Datatype.Int.compare (id v1) (id v2)
-+          let hash = id
-+          let entry_point () = !entry_point_ref
-+        end
-+-- 
-diff --git a/pkgs/development/tools/misc/frama-c/default.nix b/pkgs/development/tools/misc/frama-c/default.nix
-index 2f597d29c75b..ede316b4b7b8 100644
---- a/pkgs/development/tools/misc/frama-c/default.nix
-+++ b/pkgs/development/tools/misc/frama-c/default.nix
-@@ -1,4 +1,12 @@
--{ stdenv, fetchurl, ocamlPackages }:
-+# Note on a potential dependency-bloat:
-+# Frama-c ships with several plugins that have dependencies on other
-+# software. Not providing the dependencies has as effect that certain
-+# plugins will not be available.
-+# I've included the dependencies that are well-supported by nixpkgs
-+# and seem useful in general. Not included are:
-+#   alt-ergo, ltl2ba, otags, why-dp
++stdenv.mkDerivation rec {
++  
++  name = "ocaml-4.00.0";
++  
++  src = fetchurl {
++    url = "http://caml.inria.fr/pub/distrib/ocaml-4.00/${name}.tar.bz2";
++    sha256 = "ec886d7bc587ce472fcbdf294feb4b1fa2d8e7ef78ab6a4e66551699435d5cd7";
++  };
 +
-+{ stdenv, fetchurl, ncurses, ocamlPackages, coq, graphviz }:
- 
- let
- 
-@@ -14,9 +22,39 @@ in stdenv.mkDerivation {
-   };
- 
-   buildInputs = with ocamlPackages; [
--    ocaml findlib
-+    ncurses ocaml findlib ocamlgraph
-+    lablgtk coq graphviz  # optional dependencies
-+  ];
-+
-+  patches = [
-+    # this patch comes from the debian frama-c package, and was
-+    # posted on the frama-c issue tracker.
-+    ./0007-Port-to-OCamlgraph-1.8.2.patch
-   ];
- 
-+  postPatch = ''
-+    # strip absolute paths to /usr/bin
-+    for file in ./configure ./share/Makefile.common ./src/*/configure; do
-+      substituteInPlace $file  --replace '/usr/bin/' ""
-+    done
-+
-+    # find library paths
-+    OCAMLGRAPH_HOME=`ocamlfind query ocamlgraph`
-+    LABLGTK_HOME=`ocamlfind query lablgtk2`
-+
-+    # patch search paths
-+    # ensure that the tests against the ocamlgraph version succeeds
-+    # filter out the additional search paths from ocamldep
-+    substituteInPlace ./configure \
-+      --replace '$OCAMLLIB/ocamlgraph' "$OCAMLGRAPH_HOME" \
-+      --replace '$OCAMLLIB/lablgtk2' "$LABLGTK_HOME" \
-+      --replace '+ocamlgraph' "$OCAMLGRAPH_HOME" \
-+      --replace '1.8)' '*)'
-+    substituteInPlace ./Makefile --replace '+lablgtk2' "$LABLGTK_HOME" \
-+      --replace '$(patsubst +%,.,$(INCLUDES) $(GUI_INCLUDES))' \
-+                '$(patsubst /%,.,$(patsubst +%,.,$(INCLUDES) $(GUI_INCLUDES)))'
++  prefixKey = "-prefix ";
++  configureFlags = ["-no-tk"] ++ optionals useX11 [ "-x11lib" x11 ];
++  buildFlags = "world" + optionalString useNativeCompilers " bootstrap world.opt";
++  buildInputs = [ncurses] ++ optionals useX11 [ x11 ];
++  installTargets = "install" + optionalString useNativeCompilers " installopt";
++  preConfigure = ''
++    CAT=$(type -tp cat)
++    sed -e "s@/bin/cat@$CAT@" -i config/auto-aux/sharpbang
++  '';
++  postBuild = ''
++    mkdir -p $out/include
++    ln -sv $out/lib/ocaml/caml $out/include/caml
 +  '';
 +
-   meta = {
-     description = "Frama-C is an extensible tool for source-code analysis of C software";
++  passthru = {
++    nativeCompilers = useNativeCompilers;
++  };
++
++  meta = {
++    homepage = http://caml.inria.fr/ocaml;
++    licenses = [ "QPL" /* compiler */ "LGPLv2" /* library */ ];
++    description = "OCaml, the most popular variant of the Caml language";
++
++    longDescription =
++      ''
++        OCaml is the most popular variant of the Caml language.  From a
++        language standpoint, it extends the core Caml language with a
++        fully-fledged object-oriented layer, as well as a powerful module
++        system, all connected by a sound, polymorphic type system featuring
++        type inference.
++
++        The OCaml system is an industrial-strength implementation of this
++        language, featuring a high-performance native-code compiler (ocamlopt)
++        for 9 processor architectures (IA32, PowerPC, AMD64, Alpha, Sparc,
++        Mips, IA64, HPPA, StrongArm), as well as a bytecode compiler (ocamlc)
++        and an interactive read-eval-print loop (ocaml) for quick development
++        and portability.  The OCaml distribution includes a comprehensive
++        standard library, a replay debugger (ocamldebug), lexer (ocamllex) and
++        parser (ocamlyacc) generators, a pre-processor pretty-printer (camlp4)
++        and a documentation generator (ocamldoc).
++      '';
++
++    platforms = stdenv.lib.platforms.linux ++ stdenv.lib.platforms.darwin;
++  };
++
++}
+diff --git a/pkgs/development/tools/ocaml/findlib/default.nix b/pkgs/development/tools/ocaml/findlib/default.nix
+index c89af03097d7..3170712b9baf 100644
+--- a/pkgs/development/tools/ocaml/findlib/default.nix
++++ b/pkgs/development/tools/ocaml/findlib/default.nix
+@@ -5,11 +5,11 @@ let
+ in
  
+ stdenv.mkDerivation {
+-  name = "ocaml-findlib-1.2.7";
++  name = "ocaml-findlib-1.3.3";
+ 
+   src = fetchurl {
+-    url = http://download.camlcity.org/download/findlib-1.2.7.tar.gz;
+-    sha256 = "16q2avr48hd7vwz3bwvjw39dva86mdwa05drcwz32fwbwhlv2869";
++    url = http://download.camlcity.org/download/findlib-1.3.3.tar.gz;
++    sha256 = "981f5c67118a2be015efa79f3af3cb0063376b93123b5d695e7cb5c586b1d45c";
+   };
+ 
+   buildInputs = [m4 ncurses ocaml];
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0c127b49d340..ad80feb12729 100644
+index ad80feb12729..e07069587b18 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2964,6 +2964,8 @@ let
+@@ -2396,6 +2396,8 @@ let
  
-   coccinelle = callPackage ../development/tools/misc/coccinelle { };
+   ocaml_3_12_1 = callPackage ../development/compilers/ocaml/3.12.1.nix { };
  
-+  framac = callPackage ../development/tools/misc/frama-c { };
++  ocaml_4_00_0 = callPackage ../development/compilers/ocaml/4.00.0.nix { };
 +
-   cppi = callPackage ../development/tools/misc/cppi { };
+   metaocaml_3_09 = callPackage ../development/compilers/ocaml/metaocaml-3.09.nix { };
  
-   cproto = callPackage ../development/tools/misc/cproto { };
+   ber_metaocaml_003 = callPackage ../development/compilers/ocaml/ber-metaocaml-003.nix { };
+@@ -2491,6 +2493,7 @@ let
+   ocamlPackages_3_10_0 = mkOcamlPackages ocaml_3_10_0 pkgs.ocamlPackages_3_10_0;
+   ocamlPackages_3_11_2 = mkOcamlPackages ocaml_3_11_2 pkgs.ocamlPackages_3_11_2;
+   ocamlPackages_3_12_1 = mkOcamlPackages ocaml_3_12_1 pkgs.ocamlPackages_3_12_1;
++  ocamlPackages_4_00_0 = mkOcamlPackages ocaml_4_00_0 pkgs.ocamlPackages_4_00_0;
+ 
+   ocaml_make = callPackage ../development/ocaml-modules/ocamlmake { };
+ 
