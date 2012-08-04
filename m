@@ -1,44 +1,100 @@
 From: "Corey O'Connor" <coreyoconnor@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] add eclipse 4.2
-Date: Sat, 04 Aug 2012 18:29:08 +0000
-Message-ID: <85.patch.a79dd881c71a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Add IntelliJ IDEA CE version 11. The source distribution static binaries of fsnotifier and fsnotifier64 are patched. I'm not sure of the best way to fetch patch both the 32bit and 64bit versions. Only the one that is assumed to be picked by the idea.sh is patched.
+Date: Sat, 04 Aug 2012 18:29:09 +0000
+Message-ID: <85.patch.f8a2ac554462@nixpkgs.nixlore.dev>
 In-Reply-To: <85@nixpkgs.nixlore.dev>
 References: <85@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85/commits/a79dd881c71a49de35fb99990e4751027ed06fa4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85/commits/f8a2ac5544624ab88e6743717979792f08468a06
 X-GitHub-Login: coreyoconnor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/eclipse/default.nix | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+ .../editors/intellij-idea/builder.sh          | 22 +++++++++++++
+ .../editors/intellij-idea/default.nix         | 31 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 3 files changed, 55 insertions(+)
+ create mode 100755 pkgs/applications/editors/intellij-idea/builder.sh
+ create mode 100644 pkgs/applications/editors/intellij-idea/default.nix
 
-diff --git a/pkgs/applications/editors/eclipse/default.nix b/pkgs/applications/editors/eclipse/default.nix
-index 801efc166daa..af71e89a4166 100644
---- a/pkgs/applications/editors/eclipse/default.nix
-+++ b/pkgs/applications/editors/eclipse/default.nix
-@@ -158,6 +158,20 @@ in {
-         };
+diff --git a/pkgs/applications/editors/intellij-idea/builder.sh b/pkgs/applications/editors/intellij-idea/builder.sh
+new file mode 100755
+index 000000000000..e5d7bb8b8cb2
+--- /dev/null
++++ b/pkgs/applications/editors/intellij-idea/builder.sh
+@@ -0,0 +1,22 @@
++source $stdenv/setup
++
++export PATH=$ant/bin:$jdk/bin:$PATH
++
++set -e 
++
++tar -jxvf $src
++cd ideaIC-111.69
++
++ant build
++
++mkdir -p $out
++
++tar --strip-components=1 -zxvf out/artifacts/ideaIC-111.SNAPSHOT.tar.gz -C $out
++
++patchelf --set-interpreter "$(cat $NIX_GCC/nix-support/dynamic-linker)" $out/bin/${notifierToPatch}
++
++# Create desktop item.
++mkdir -p $out/share/applications
++cp $out/bin/idea_CE128.png $out/share/applications/
++cp ${desktopItem}/share/applications/* $out/share/applications/
++
+diff --git a/pkgs/applications/editors/intellij-idea/default.nix b/pkgs/applications/editors/intellij-idea/default.nix
+new file mode 100644
+index 000000000000..014a73c39234
+--- /dev/null
++++ b/pkgs/applications/editors/intellij-idea/default.nix
+@@ -0,0 +1,31 @@
++{ stdenv, fetchurl, patchelf, makeDesktopItem, ant, jdk } :
++
++stdenv.mkDerivation rec {
++    name = "intellij-idea-ce-11";
++    description = "IntelliJ IDEA Community Edition version 11.1.69";
++    
++    src = fetchurl {
++            url = http://download.jetbrains.com/idea/ideaIC-11-src.tar.bz2;
++            sha256 = "0wyq4n8gz473kvxz9n8l16c0chscqvj95k4jdbga9b60n59987vr";
++          };
++    
++    builder = ./builder.sh;
++
++    desktopItem = makeDesktopItem {
++                    name = "IntelliJ-IDEA-CE";
++                    exec = "idea.sh";
++                    icon = "idea_CE128.png";
++                    comment = "IntelliJ IDEA Community Edition";
++                    desktopName = "IntelliJ IDEA CE";
++                    genericName = "IntelliJ IDEA Community Edition";
++                    categories = "Application;Development;";
++                  };
++
++    # TODO(corey): I'm confused on how to provide both the architecture's dynamic linker path.
++    notifierToPatch = if stdenv.system == "x86_64-linux" 
++                        then "fsnotifier64" 
++                        else "fsnotifier";
++
++    inherit ant jdk;
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6dfa3ac87484..780bee2ab349 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7060,6 +7060,8 @@ let
+     inherit (pythonPackages) lxml;
    };
  
--
-+  eclipse_sdk_42 = buildEclipse {
-+    name = "eclipse-sdk-4.2";
-+    description = "Eclipse Classic";
-+    src =
-+      if stdenv.system == "x86_64-linux" then
-+        fetchurl {
-+          url = http://eclipse.ialto.com/eclipse/downloads/drops4/R-4.2-201206081400/eclipse-SDK-4.2-linux-gtk-x86_64.tar.gz;
-+          sha256 = "1vcr49qm6rsbgzi9d43ggmby68pdigqcy55l5vy1gmixqks3g6s0";
-+        }
-+      else
-+        fetchurl {
-+          url = http://eclipse.ialto.com/eclipse/downloads/drops4/R-4.2-201206081400/eclipse-SDK-4.2-linux-gtk.tar.gz;
-+          sha256 = "1zlv80idkkdda05ks4biknbkczp24b2xki81ik5nygrjg29jqgnz";
-+        };
-+    };
- }
- 
++  intellij_idea_ce_11 = callPackage ../applications/editors/intellij-idea { };
++
+   ion3 = callPackage ../applications/window-managers/ion-3 {
+     lua = lua5;
+   };
