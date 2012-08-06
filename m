@@ -1,15 +1,15 @@
-From: "viric" <viric@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awesome: update to 3.4.13
-Date: Mon, 06 Aug 2012 15:59:32 +0000
-Message-ID: <88.merged.1344268772@nixpkgs.nixlore.dev>
-In-Reply-To: <88@nixpkgs.nixlore.dev>
-References: <88@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Adds Eclipse 4.2 to editors/eclipse
+Date: Mon, 06 Aug 2012 17:28:38 +0000
+Message-ID: <85.c7529733@nixpkgs.nixlore.dev>
+In-Reply-To: <85@nixpkgs.nixlore.dev>
+References: <85@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/88
-X-GitHub-Login: viric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85#issuecomment-7529733
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0eb1b30947d477fc289f01fb587a1c755ee61440.
+I've merged in the eclipse commit. Please open a second request for the IntelliJ commit if desired.
