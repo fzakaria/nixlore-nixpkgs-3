@@ -1,15 +1,18 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "coreyoconnor" <coreyoconnor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Adds Eclipse 4.2 to editors/eclipse
-Date: Mon, 06 Aug 2012 17:28:38 +0000
-Message-ID: <85.closed.1344274118@nixpkgs.nixlore.dev>
-In-Reply-To: <85@nixpkgs.nixlore.dev>
-References: <85@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] Add IntelliJ IDEA CE version 11.
+Date: Tue, 07 Aug 2012 04:58:40 +0000
+Message-ID: <89@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89
+X-GitHub-Login: coreyoconnor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+The source distribution static binaries of fsnotifier and fsnotifier64 are patched.
+This can be improved: I'm not sure of the best way to fetch patch both the 32bit and 64bit versions. Only the one that is assumed to be picked by the idea.sh is patched.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/89
+base-commit: ad057db2d61aa1013a7b06a26d7e2167d8224be8
