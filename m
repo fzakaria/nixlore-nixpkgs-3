@@ -1,50 +1,51 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/14] gst-ffmpeg: Use libav instead of ffmpeg.
-Date: Tue, 07 Aug 2012 10:32:29 +0000
-Message-ID: <90.patch.5269048ca79f@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/14] libav: Update to version 0.8.3.
+Date: Tue, 07 Aug 2012 10:32:30 +0000
+Message-ID: <90.patch.98738b2f7f40@nixpkgs.nixlore.dev>
 In-Reply-To: <90@nixpkgs.nixlore.dev>
 References: <90@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90/commits/5269048ca79f2ff5849bff5b7bb03a7caefb495f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90/commits/98738b2f7f40cb7428c49db852d8acec79c4c9e2
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The reason is because GStreamer seems to prefer libav, rather than ffmpeg and
-doesn't build with ffmpeg at all, so we're switching to libav aswell. But we
-don't change the name of gst-ffmpeg into gst-libav yet, as the name wasn't
-changed in upstream either.
+gst-ffmpeg requires the 0.8 branch of libav, so we're updating it aswell,
+looking forward for even more builds to break badly.
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- pkgs/development/libraries/gstreamer/gst-ffmpeg/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/libav/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/gst-ffmpeg/default.nix b/pkgs/development/libraries/gstreamer/gst-ffmpeg/default.nix
-index 1cfa3fcc957b..00f0180ae091 100644
---- a/pkgs/development/libraries/gstreamer/gst-ffmpeg/default.nix
-+++ b/pkgs/development/libraries/gstreamer/gst-ffmpeg/default.nix
-@@ -1,6 +1,6 @@
- { fetchgit, stdenv, autoconf, automake, libtool, pkgconfig
- , gst_plugins_base, bzip2, yasm
--, useInternalFfmpeg ? false, ffmpeg ? null }:
-+, useInternalLibAV ? false, libav ? null }:
+diff --git a/pkgs/development/libraries/libav/default.nix b/pkgs/development/libraries/libav/default.nix
+index 3fb1650bf46f..649eff911527 100644
+--- a/pkgs/development/libraries/libav/default.nix
++++ b/pkgs/development/libraries/libav/default.nix
+@@ -17,11 +17,11 @@ assert x264Support -> x264 != null;
+ assert xvidSupport -> xvidcore != null;
  
  stdenv.mkDerivation rec {
-   name = "gst-ffmpeg-${version}";
-@@ -17,11 +17,11 @@ stdenv.mkDerivation rec {
-   # Upstream strongly recommends against using --with-system-ffmpeg,
-   # but we do it anyway because we're so hardcore (and we don't want
-   # multiple copies of ffmpeg).
--  configureFlags = stdenv.lib.optionalString (!useInternalFfmpeg) "--with-system-ffmpeg";
-+  configureFlags = stdenv.lib.optionalString (!useInternalLibAV) "--with-system-libav";
+-  name = "libav-0.7";
++  name = "libav-0.8.3";
+   
+   src = fetchurl {
+     url = "http://libav.org/releases/${name}.tar.xz";
+-    sha256 = "04pl6y53xh6xmwzz0f12mg5vh62ylp5zwwinj6dxzd8pnbjg4lsz";
++    sha256 = "37a9fc8bb5e56dcb0487afbb013f745a14addff61cea08a6009e2fd01251f080";
+   };
  
-   buildInputs =
-     [ autoconf automake libtool pkgconfig bzip2 gst_plugins_base ]
--    ++ (if useInternalFfmpeg then [ yasm ] else [ ffmpeg ]);
-+    ++ (if useInternalLibAV then [ yasm ] else [ libav ]);
- 
-   meta = {
-     homepage = "http://gstreamer.freedesktop.org/releases/gst-ffmpeg";
+   # `--enable-gpl' (as well as the `postproc' and `swscale') mean that
+@@ -31,8 +31,8 @@ stdenv.mkDerivation rec {
+     "--enable-gpl"
+     "--enable-postproc"
+     "--enable-swscale"
+-    "--disable-ffserver"
+-    "--disable-ffplay"
++    "--disable-avserver"
++    "--disable-avplay"
+     "--enable-shared"
+     "--enable-runtime-cpudetect"
+   ]
