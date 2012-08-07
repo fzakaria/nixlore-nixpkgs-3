@@ -1,46 +1,65 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/14] gobject-introspection: Update to v1.33.4.
-Date: Tue, 07 Aug 2012 10:32:33 +0000
-Message-ID: <90.patch.9220bad237a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/14] pygobject: Update to version 3.0.4.
+Date: Tue, 07 Aug 2012 10:32:34 +0000
+Message-ID: <90.patch.7f1cddcad33f@nixpkgs.nixlore.dev>
 In-Reply-To: <90@nixpkgs.nixlore.dev>
 References: <90@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90/commits/9220bad237a682910ecc2ba2f92d99f0b6e9cc39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90/commits/7f1cddcad33fd3fcfb67fd2e260cca79e2a0ddc0
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We will need this in order to properly build the newer version of pygobject with
-introspection.
+This replaces the former gst-python derivation and is the way how GStreamer
+should be used in API version 1.0, for reference please see:
 
+https://wiki.ubuntu.com/Novacut/GStreamer1.0#Python_Porting_Guide
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- .../development/libraries/gobject-introspection/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/pygobject/default.nix      | 28 ++++++-------------
+ 1 file changed, 9 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/development/libraries/gobject-introspection/default.nix b/pkgs/development/libraries/gobject-introspection/default.nix
-index de9059dbd153..38669200063f 100644
---- a/pkgs/development/libraries/gobject-introspection/default.nix
-+++ b/pkgs/development/libraries/gobject-introspection/default.nix
-@@ -2,7 +2,7 @@
- 
- let
-   baseName = "gobject-introspection";
--  v = "0.10.8";
-+  v = "1.33.4";
- in
+diff --git a/pkgs/development/python-modules/pygobject/default.nix b/pkgs/development/python-modules/pygobject/default.nix
+index 4ef851f5b3ed..300ec4b0fc1c 100644
+--- a/pkgs/development/python-modules/pygobject/default.nix
++++ b/pkgs/development/python-modules/pygobject/default.nix
+@@ -1,28 +1,18 @@
+-{ stdenv, fetchurl, python, pkgconfig, glib }:
++{ stdenv, fetchurl, python, pkgconfig, glib, gobjectIntrospection
++, cairo, pycairo, expat }:
  
  stdenv.mkDerivation rec {
-@@ -16,8 +16,8 @@ stdenv.mkDerivation rec {
-   configureFlags = "--disable-tests";
- 
+-  name = "pygobject-2.27.0";
++  name = "pygobject-3.0.4";
+   
    src = fetchurl {
--    url = "mirror://gnome/sources/${baseName}/0.10/${name}.tar.bz2";
--    sha256 = "5b1387ff37f03db880a2b1cbd6c6b6dfb923a29468d4d8367c458abf7704c61e";
-+    url = "mirror://gnome/sources/${baseName}/1.33/${name}.tar.xz";
-+    sha256 = "f8daf7d1bc76bd19062408c6f31caca452596a184df9f3ddd74d595f52068959";
+-    url = "http://ftp.gnome.org/pub/GNOME/sources/pygobject/2.27/${name}.tar.bz2";
+-    sha256 = "18mq4mj9s9sw12m6gbbc4iffrq993c7q09v9yahlnamrqn3bv53m";
++    url = "http://ftp.gnome.org/pub/GNOME/sources/pygobject/3.0/${name}.tar.xz";
++    sha256 = "f457b1d7f6b8bfa727593c3696d2b405da66b4a8d34cd7d3362ebda1221f0661";
    };
  
-   postInstall = "rm -rf $out/share/gtk-doc";
+-  configureFlags = "--disable-introspection";
+-
+-  buildInputs = [ python pkgconfig glib ];
+-
+-  postInstall = ''
+-    # All python code is installed into a "gtk-2.0" sub-directory. That
+-    # sub-directory may be useful on systems which share several library
+-    # versions in the same prefix, i.e. /usr/local, but on Nix that directory
+-    # is useless. Furthermore, its existence makes it very hard to guess a
+-    # proper $PYTHONPATH that allows "import gtk" to succeed.
+-    cd $(toPythonPath $out)/gtk-2.0
+-    for n in *; do
+-      ln -s "gtk-2.0/$n" "../$n"
+-    done
+-  '';
++  buildInputs = [
++    python pkgconfig glib gobjectIntrospection
++    cairo pycairo expat
++  ];
+ 
+   meta = {
+     homepage = http://live.gnome.org/PyGObject;
