@@ -1,43 +1,68 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] xen: Support PCI passthrough.
-Date: Wed, 08 Aug 2012 00:30:37 +0000
-Message-ID: <93.patch.da7408e105d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Add package enca 1.13 to tools/text
+Date: Wed, 08 Aug 2012 00:30:38 +0000
+Message-ID: <93.patch.179b1bd2943e@nixpkgs.nixlore.dev>
 In-Reply-To: <93@nixpkgs.nixlore.dev>
 References: <93@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93/commits/da7408e105d605596ac926dd990d2c2e7aee2bc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93/commits/179b1bd2943edb2be18c67813e1f4af7dd21cf87
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previous commit reverted Xen back to 4.0.3 because xend from 4.1.* and newer
-hangs for unknown reasons.
-The new "xl" toolstack from 4.1.* and unstable works, yet PCI passthrough is not
-supported by xl in 4.1.* and is broken in the unstable.
-
-With this patch I was able to passthrough ATI Radeon HD 6950 without 3D
-acceleration, though, to both Linux and Windows guests. Which is the best
-archived result with Xen PCI passthrough on NixOS after trying out all possible
-Xen versions.
-Same VGA card works fine if passed through into a guest with KVM (acceleration,
-GPGPU, everything works). I should have tried KVM from the start.
 ---
- pkgs/applications/virtualization/xen/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/tools/text/enca/default.nix | 29 +++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix  |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/tools/text/enca/default.nix
 
-diff --git a/pkgs/applications/virtualization/xen/default.nix b/pkgs/applications/virtualization/xen/default.nix
-index ce799242e12e..3cb16a6b4425 100644
---- a/pkgs/applications/virtualization/xen/default.nix
-+++ b/pkgs/applications/virtualization/xen/default.nix
-@@ -79,6 +79,9 @@ stdenv.mkDerivation {
-       substituteInPlace tools/xenstat/Makefile \
-         --replace /usr/include/curses.h ${ncurses}/include/curses.h
- 
-+      substituteInPlace tools/ioemu-qemu-xen/xen-hooks.mak \
-+        --replace /usr/include/pci ${pciutils}/include/pci
+diff --git a/pkgs/tools/text/enca/default.nix b/pkgs/tools/text/enca/default.nix
+new file mode 100644
+index 000000000000..ce1c7401a4e0
+--- /dev/null
++++ b/pkgs/tools/text/enca/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv, fetchurl, libiconv ? null }:
 +
-       # Work around a bug in our GCC wrapper: `gcc -MF foo -v' doesn't
-       # print the GCC version number properly.
-       substituteInPlace xen/Makefile \
++stdenv.mkDerivation rec {
++  name = "enca-1.13";
++
++  src = fetchurl {
++    url = "http://dl.cihar.com/enca/${name}.tar.bz2";
++    sha256 = "6c091455d524b3ddae3533fe9bb375092f60ad6fe252e0777c873bd7869c7432";
++  };
++
++  buildInputs = (stdenv.lib.optional (libiconv != null) libiconv);
++
++  meta = {
++    homepage = http://freecode.com/projects/enca;
++    description = "Detects the encoding of text files and reencodes them";
++
++    longDescription = ''
++        Enca detects the encoding of text files, on the basis of knowledge
++        of their language. It can also convert them to other encodings,
++        allowing you to recode files without knowing their current encoding.
++        It supports most of Central and East European languages, and a few
++        Unicode variants, independently on language.
++    '';
++
++    license = "GPLv2";
++
++    platforms = stdenv.lib.platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 79bd75833174..356384e95cb3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -447,6 +447,8 @@ let
+ 
+   eggdrop = callPackage ../tools/networking/eggdrop { };
+ 
++  enca = callPackage ../tools/text/enca { };
++
+   mcrl = callPackage ../tools/misc/mcrl { };
+ 
+   mcrl2 = callPackage ../tools/misc/mcrl2 { };
