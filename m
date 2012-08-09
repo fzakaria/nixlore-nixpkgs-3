@@ -1,36 +1,54 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] boomerang: Fix endless loop in createDirectory().
-Date: Thu, 09 Aug 2012 17:06:23 +0000
-Message-ID: <94.patch.a6e266306f58@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] boomerang: Fix prefix in dlopen().
+Date: Thu, 09 Aug 2012 17:06:24 +0000
+Message-ID: <94.patch.d10772ec8a4d@nixpkgs.nixlore.dev>
 In-Reply-To: <94@nixpkgs.nixlore.dev>
 References: <94@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94/commits/a6e266306f5852a850ce4838dc1634622ad6122b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94/commits/d10772ec8a4d3f2bd24f663d4c317429c46389a8
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix is on GitHub, so changing the git URL to point to the commit ID of my fix.
+We already have the correct library dir in our search path, so we don't need to
+prepend lib/ again.
 ---
- pkgs/development/tools/boomerang/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/boomerang/default.nix       |  2 ++
+ pkgs/development/tools/boomerang/dlopen_path.patch | 13 +++++++++++++
+ 2 files changed, 15 insertions(+)
+ create mode 100644 pkgs/development/tools/boomerang/dlopen_path.patch
 
 diff --git a/pkgs/development/tools/boomerang/default.nix b/pkgs/development/tools/boomerang/default.nix
-index 3cfa5e8eb5bc..0f9035f9d391 100644
+index 0f9035f9d391..eadeb51d1b39 100644
 --- a/pkgs/development/tools/boomerang/default.nix
 +++ b/pkgs/development/tools/boomerang/default.nix
-@@ -15,9 +15,9 @@ stdenv.mkDerivation {
+@@ -14,6 +14,8 @@ stdenv.mkDerivation {
+     install -vD boomerang "$out/bin/boomerang"
    '';
  
++  patches = [ ./dlopen_path.patch ];
++
    src = fetchgit {
--    url = "git://github.com/andrew-aladev/boomerang.git";
--    rev = "c0ad5c1f64091725b4ca7f63c57edd3d3bc74a57";
--    sha256 = "76d8512db672bad1322943172046e4b450c5fa509e4141457b3dc60493852fcc";
-+    url = "git://github.com/aszlig/boomerang.git";
-+    rev = "d0b147a5dfc915a5fa8fe6c517e66a049a37bf22";
-+    sha256 = "6cfd95a3539ff45c18b17de76407568b0d0c17fde4e45dda54486c7eac113969";
-   };
- 
-   meta = {
+     url = "git://github.com/aszlig/boomerang.git";
+     rev = "d0b147a5dfc915a5fa8fe6c517e66a049a37bf22";
+diff --git a/pkgs/development/tools/boomerang/dlopen_path.patch b/pkgs/development/tools/boomerang/dlopen_path.patch
+new file mode 100644
+index 000000000000..1e4bf3c75a30
+--- /dev/null
++++ b/pkgs/development/tools/boomerang/dlopen_path.patch
+@@ -0,0 +1,13 @@
++diff --git a/loader/BinaryFileFactory.cpp b/loader/BinaryFileFactory.cpp
++index 889a4ed..ca86765 100644
++--- a/loader/BinaryFileFactory.cpp
+++++ b/loader/BinaryFileFactory.cpp
++@@ -109,7 +109,7 @@ BinaryFile* BinaryFileFactory::getInstanceFor( const char *sName ) {
++ 	
++ // Load the specific loader library
++ #ifndef _WIN32		// Cygwin, Unix/Linux
++-	libName = std::string("lib/lib") + libName;
+++	libName = std::string("lib") + libName;
++ #ifdef	__CYGWIN__
++ 	libName += ".dll";		// Cygwin wants .dll, but is otherwise like Unix
++ #else
