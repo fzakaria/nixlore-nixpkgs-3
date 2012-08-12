@@ -1,15 +1,18 @@
-From: "bluescreen303" <bluescreen303@users.noreply.github.com>
+From: "MarcWeber" <MarcWeber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-talk-plugin: Prefer Debian package.
-Date: Sat, 11 Aug 2012 05:58:04 +0000
-Message-ID: <96.merged.1344664684@nixpkgs.nixlore.dev>
-In-Reply-To: <96@nixpkgs.nixlore.dev>
-References: <96@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] openssl: fix mingw cross build by disabling patch
+Date: Sun, 12 Aug 2012 16:30:50 +0000
+Message-ID: <97@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96
-X-GitHub-Login: bluescreen303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97
+X-GitHub-Login: MarcWeber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eaeb0a41b64439de6b11e3c2b2a7602a50d0ca71.
+improve exception message, comment that parallel building seems to work
+but doesn't yield much faster builds
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/97
+base-commit: 4f7917ac62bb27543053056a6e4a3288ecb1809f
