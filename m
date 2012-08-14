@@ -1,15 +1,18 @@
-From: "dgroenewegen" <dgroenewegen@users.noreply.github.com>
+From: "noahl" <noahl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: problems when restoring or restarting old builds
-Date: Mon, 13 Aug 2012 09:07:57 +0000
-Message-ID: <98.closed.1344848877@nixpkgs.nixlore.dev>
-In-Reply-To: <98@nixpkgs.nixlore.dev>
-References: <98@nixpkgs.nixlore.dev>
+Subject: autobuild: can't download sources
+Date: Tue, 14 Aug 2012 18:54:32 +0000
+Message-ID: <99@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98
-X-GitHub-Login: dgroenewegen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99
+X-GitHub-Login: noahl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Installing 'autobuild-3.5' fails on my system with the message "error: cannot download autobuild-3.5.tar.gz from any mirror".
+
+Looking at the autobuild website, it appears that the tarballs have moved to savannah.gnu.org.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/99
