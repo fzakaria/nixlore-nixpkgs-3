@@ -1,30 +1,38 @@
 From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Perl package need to set DYLD_LIBRARY_PATH on OS X
-Date: Wed, 15 Aug 2012 19:04:00 +0000
-Message-ID: <102@nixpkgs.nixlore.dev>
+Subject: Can't install wget on OS X due to nettle failing to compile
+Date: Wed, 15 Aug 2012 21:02:44 +0000
+Message-ID: <103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103
 X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried this command on OS X 10.7 today:
+I see this output:
 
 ```
-sudo nix-env -iA nixpkgs.perlPackages.CompressRawZlib
+gcc -I.  -DHAVE_CONFIG_H -g -O2 -ggdb3 -Wno-pointer-sign -Wall -W   -Wmissing-prototypes -Wmissing-declarations -Wstrict-prototypes   -Wpointer-arith -Wbad-function-cast -Wnested-externs -fPIC  -fPIC -c aes-decrypt-internal.s
+aes-decrypt-internal.asm:109:suffix or operands invalid for `push'
+aes-decrypt-internal.asm:110:suffix or operands invalid for `push'
+aes-decrypt-internal.asm:111:suffix or operands invalid for `push'
+aes-decrypt-internal.asm:112:suffix or operands invalid for `push'
+aes-decrypt-internal.asm:328:suffix or operands invalid for `pop'
+aes-decrypt-internal.asm:329:suffix or operands invalid for `pop'
+aes-decrypt-internal.asm:330:suffix or operands invalid for `pop'
+aes-decrypt-internal.asm:331:suffix or operands invalid for `pop'
+make[1]: *** [aes-decrypt-internal.o] Error 1
+make[1]: Leaving directory `/private/tmp/nix-build-8l97dzcxdpi6ra3wry8rkkyv4mnbz5kc-nettle-2.4.drv-0/nettle-2.4'
+make: *** [all] Error 2
+builder for `/nix/store/8l97dzcxdpi6ra3wry8rkkyv4mnbz5kc-nettle-2.4.drv' failed with exit code 2
+cannot build derivation `/nix/store/cvvzb3hhs3g9948md0ghw9p532ggnr6a-gnutls-3.0.22.drv': 1 dependencies couldn't be built
+cannot build derivation `/nix/store/4kswdvkcns1j7ck7lgrd3r2gzf38zhzj-wget-1.13.4.drv': 1 dependencies couldn't be built
+error: build of `/nix/store/4kswdvkcns1j7ck7lgrd3r2gzf38zhzj-wget-1.13.4.drv' failed
 ```
 
-It fails all of the tests, because the version of zlib it built with (Nix: 1.2.7) is not the version of zlib the tests find (OS: 1.2.5).
-
-The hack was easy: I added the following to nixpkgs/pkgs/development/perl-modules/generic/build.sh, right before the call to perl Makefile.PL:
-
-```
-export DYLD_LIBRARY_PATH=/nix/store/8lb441lznfdn92aj8jl5gwq0xsg2kxmw-zlib-1.2.7/lib
-```
-
-However, this is something the package should be declaring.  I just don't know what that syntax should look like.
+Note that this exact some compiler error happens when I try to install
+nixpkgs.haskellPackages_ghc742.ghcMod too.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/102
+GitHub: https://github.com/NixOS/nixpkgs/issues/103
