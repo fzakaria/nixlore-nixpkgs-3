@@ -1,111 +1,18 @@
-From: "Sergey Mironov" <ierton@gmail.com>
+From: "6e441f9c" <6e441f9c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zathura: fix broken links in meta information
-Date: Thu, 16 Aug 2012 14:39:49 +0000
-Message-ID: <105.patch.51ccf1f21355@nixpkgs.nixlore.dev>
-In-Reply-To: <105@nixpkgs.nixlore.dev>
-References: <105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zathura: version 0.1.2 with plugins
+Date: Thu, 16 Aug 2012 14:48:54 +0000
+Message-ID: <101.c7787610@nixpkgs.nixlore.dev>
+In-Reply-To: <101@nixpkgs.nixlore.dev>
+References: <101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105/commits/51ccf1f21355bbf610679bd035f35b2beb204e16
-X-GitHub-Login: ierton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101#issuecomment-7787610
+X-GitHub-Login: 6e441f9c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/girara/default.nix              | 2 +-
- pkgs/applications/misc/zathura/core/default.nix        | 4 ++--
- pkgs/applications/misc/zathura/default.nix             | 2 +-
- pkgs/applications/misc/zathura/djvu/default.nix        | 2 +-
- pkgs/applications/misc/zathura/pdf-poppler/default.nix | 2 +-
- pkgs/applications/misc/zathura/ps/default.nix          | 8 ++++----
- 6 files changed, 10 insertions(+), 10 deletions(-)
+FYI: you can a) push a new commit into the same branch and GitHub will update the pull request
+b) "push -f" a replacement series of commits under the same branch name and Github will quietly replace the pull request with the new one (preserving all the comments.
 
-diff --git a/pkgs/applications/misc/girara/default.nix b/pkgs/applications/misc/girara/default.nix
-index 074f70448cd2..2fa36b33eb06 100644
---- a/pkgs/applications/misc/girara/default.nix
-+++ b/pkgs/applications/misc/girara/default.nix
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
-   makeFlags = "PREFIX=$(out)";
- 
-   meta = {
--    homepage = https://pwmt.org/girara/;
-+    homepage = http://pwmt.org/projects/girara/;
-     description = "User interface library";
-     longDescription = ''
-       girara is a library that implements a GTK+ based VIM-like user interface
-diff --git a/pkgs/applications/misc/zathura/core/default.nix b/pkgs/applications/misc/zathura/core/default.nix
-index 8b23fba5e270..0c58965fc19f 100644
---- a/pkgs/applications/misc/zathura/core/default.nix
-+++ b/pkgs/applications/misc/zathura/core/default.nix
-@@ -16,8 +16,8 @@ stdenv.mkDerivation rec {
-   makeFlags = "PREFIX=$(out)";
- 
-   meta = {
--    homepage = https://pwmt.org/zathura/;
--	description = "A core component for zathura PDF viewer";
-+    homepage = http://pwmt.org/projects/zathura/;
-+    description = "A core component for zathura PDF viewer";
-     license = "free";
-     platforms = stdenv.lib.platforms.linux;
- 
-diff --git a/pkgs/applications/misc/zathura/default.nix b/pkgs/applications/misc/zathura/default.nix
-index 17ce88a82031..b5ba4f9ada75 100644
---- a/pkgs/applications/misc/zathura/default.nix
-+++ b/pkgs/applications/misc/zathura/default.nix
-@@ -26,7 +26,7 @@ rec {
-     builder = ./builder.sh;
- 
-     meta = {
--      homepage = https://pwmt.org/zathura/;
-+      homepage = http://pwmt.org/projects/zathura/;
-       description = "A highly customizable and functional PDF viewer";
-       longDescription = ''
-         Zathura is a highly customizable and functional PDF viewer based on the
-diff --git a/pkgs/applications/misc/zathura/djvu/default.nix b/pkgs/applications/misc/zathura/djvu/default.nix
-index 9d3ff5da4822..c4656e732364 100644
---- a/pkgs/applications/misc/zathura/djvu/default.nix
-+++ b/pkgs/applications/misc/zathura/djvu/default.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
-   makeFlags = "PREFIX=$(out) PLUGINDIR=$(out)/lib";
- 
-   meta = {
--    homepage = https://pwmt.org/zathura/;
-+    homepage = http://pwmt.org/projects/zathura/;
-     description = "A zathura DJVU plugin";
-     longDescription = ''
- 	  The zathura-djvu plugin adds DjVu support to zathura by using the
-diff --git a/pkgs/applications/misc/zathura/pdf-poppler/default.nix b/pkgs/applications/misc/zathura/pdf-poppler/default.nix
-index 0d7b4cc830f8..17e00b4e6220 100644
---- a/pkgs/applications/misc/zathura/pdf-poppler/default.nix
-+++ b/pkgs/applications/misc/zathura/pdf-poppler/default.nix
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
-   makeFlags = "PREFIX=$(out) PLUGINDIR=$(out)/lib";
- 
-   meta = {
--    homepage = https://pwmt.org/zathura/;
-+    homepage = http://pwmt.org/projects/zathura/;
-     description = "A zathura PDF plugin";
-     longDescription = ''
-       The zathura-pdf-poppler plugin adds PDF support to zathura by 
-diff --git a/pkgs/applications/misc/zathura/ps/default.nix b/pkgs/applications/misc/zathura/ps/default.nix
-index 7c733e5380d4..ae9aeee7715e 100644
---- a/pkgs/applications/misc/zathura/ps/default.nix
-+++ b/pkgs/applications/misc/zathura/ps/default.nix
-@@ -15,12 +15,12 @@ stdenv.mkDerivation rec {
-   makeFlags = "PREFIX=$(out) PLUGINDIR=$(out)/lib";
- 
-   meta = {
--    homepage = https://pwmt.org/zathura/;
-+    homepage = http://pwmt.org/projects/zathura/;
-     description = "A zathura PS plugin";
-     longDescription = ''
--	  The zathura-ps plugin adds PS support to zathura by using the
--	  libspectre library.
--    '';
-+      The zathura-ps plugin adds PS support to zathura by using the
-+      libspectre library.
-+      '';
-     license = "free";
-     platforms = stdenv.lib.platforms.linux;
-   };
+Yes, this means that if you comment in a pull request you cannot be sure that the code is the same as you read last time unless you check the hashes.
