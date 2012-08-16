@@ -1,15 +1,20 @@
 From: "noahl" <noahl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't install wget on OS X due to nettle failing to compile
-Date: Thu, 16 Aug 2012 21:21:20 +0000
-Message-ID: <103.c7799950@nixpkgs.nixlore.dev>
-In-Reply-To: <103@nixpkgs.nixlore.dev>
-References: <103@nixpkgs.nixlore.dev>
+Subject: Missing dependency in groff
+Date: Thu, 16 Aug 2012 21:33:26 +0000
+Message-ID: <106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103#issuecomment-7799950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106
 X-GitHub-Login: noahl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've seen exactly the same error on OS X 10.6.8.
+When I tried to install groff, the builder failed and complained that the program 'makeinfo' was missing.
+
+Then I tried installing the 'texinfo' package and building again. Magically, it worked! I believe two things are happening: 1) the groff package has an undeclared dependency and 2) it is not being built with proper isolation, for whatever reason.
+
+I'm building on OS X 10.6.8.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/106
