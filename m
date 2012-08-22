@@ -1,15 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "bluescreen303" <bluescreen303@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncdu: New package, starting at version 1.8.
-Date: Wed, 22 Aug 2012 08:07:04 +0000
-Message-ID: <113.merged.1345622824@nixpkgs.nixlore.dev>
-In-Reply-To: <113@nixpkgs.nixlore.dev>
-References: <113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Fix NSS library not finding root CA certificates.
+Date: Wed, 22 Aug 2012 10:19:36 +0000
+Message-ID: <112.c7930117@nixpkgs.nixlore.dev>
+In-Reply-To: <112@nixpkgs.nixlore.dev>
+References: <112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112#issuecomment-7930117
+X-GitHub-Login: bluescreen303
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc3c71cb044ac3fc847ba0493aeee75283bca644.
+I've been waiting for some time to get my ssl client certificates working in chromium (and shared with firefox).
+I tried this pull request, built it locally on linux x86_64, and tried both firefox and chromium.
+Works like a charm.
+I was about to merge this request, but I see there's still some discussion.
+So let's just say +1 from me :)
