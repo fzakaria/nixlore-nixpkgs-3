@@ -1,23 +1,47 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] Fix NSS library not finding root CA certificates.
-Date: Wed, 22 Aug 2012 06:38:57 +0000
-Message-ID: <112@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] nss: Update NSS to version 3.13.6.
+Date: Wed, 22 Aug 2012 06:38:58 +0000
+Message-ID: <112.patch.0e768ba98d96@nixpkgs.nixlore.dev>
+In-Reply-To: <112@nixpkgs.nixlore.dev>
+References: <112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112/commits/0e768ba98d96148b0f1630e8712234be8b9300fc
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This now uses more or less hardcoded CA certificates from Mozilla, which is the case on Debian and Gentoo aswell. And it fixes the root CA loading issue, as i discovered that firefox builds with the bundled version of NSS. With this branch this is no longer the case.
-
-My long-term plans are to integrate an automatic chainloader for OPENSSL_X509_CERT_FILE, but I'm not sure if this is really a good idea (hence not included in this branch), as the nss-pem module is still somewhat experimental. Regardless of it's experimental nature i'm still including it in order to make it possible for users to load custom PEM encoded certificates into the NSS database.
-
-This fixups also makes it possible to enable FIPS mode, in case someone might be interested in that.
-
-And finally, we have a Chromium without quirky bugs from the experimental OpenSSL integration, which was my original motivation to do this.
-
+So to begin with fixing NSS let's get to the latest upstream release and start
+fixing, so we won't carry around historic crap we then will throw away anyway.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/112
-base-commit: d7fc07705a1465b4a54e73130c7b7fb020fa8e02
+ pkgs/development/libraries/nss/default.nix | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/libraries/nss/default.nix b/pkgs/development/libraries/nss/default.nix
+index 3b4d10eaa089..2a4ebbfc4318 100644
+--- a/pkgs/development/libraries/nss/default.nix
++++ b/pkgs/development/libraries/nss/default.nix
+@@ -9,12 +9,16 @@ let
+ 
+ in
+ 
+-stdenv.mkDerivation {
+-  name = "nss-3.13.3";
+-
+-  src = fetchurl {
+-    url = http://ftp.mozilla.org/pub/mozilla.org/security/nss/releases/NSS_3_13_3_RTM/src/nss-3.13.3.tar.gz;
+-    sha256 = "efa10f2c70da4bddabf1a6081964969bb23359b93d6eadbf4739274a77bc3587";
++stdenv.mkDerivation rec {
++  name = "nss-${version}";
++  version = "3.13.6";
++
++  src = let
++    uscoreVersion = stdenv.lib.replaceChars ["."] ["_"] version;
++    releasePath = "releases/NSS_${uscoreVersion}_RTM/src/nss-${version}.tar.gz";
++  in fetchurl {
++    url = "http://ftp.mozilla.org/pub/mozilla.org/security/nss/${releasePath}";
++    sha256 = "f7e90727e0ecc1c29de10da39a79bc9c53b814ccfbf40720e053b29c683d43a0";
+   };
+ 
+   buildInputs = [nspr perl zlib];
