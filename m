@@ -1,31 +1,17 @@
-From: =?utf-8?q?Cillian_de_R=C3=B3iste?= <goibhniu@fsfe.org>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] Add key-mon, a utility to show live keyboard and mouse status for teaching and screencasts
-Date: Fri, 24 Aug 2012 22:09:18 +0000
-Message-ID: <115.patch.81e946c3037f@nixpkgs.nixlore.dev>
-In-Reply-To: <115@nixpkgs.nixlore.dev>
-References: <115@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Default 'jdk' and 'jre' to openjdk and openjre, respectively, on supporting systems
+Date: Sun, 26 Aug 2012 17:39:52 +0000
+Message-ID: <116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115/commits/81e946c3037f0b00d06a8bed21636d8d3f5fcb14
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+With this change, java packages will build with openjdk by default. The primary driver for this is legal: The build farm is not allowed to distribute the proprietary Oracle jdk6, and so it is not allowed to distribute any packages that depend on it. In my view, this is a purely beneficial change: from the perspective of the build farm, packages will go from undistributable due to licensing to either distributable or undistributable due to failed build (if the package doesn't build properly with openjdk), and from the perspective of the end user it is very easy to override the jdk on a package-by-package basis or for all of nixpkgs in the nixpkgs configuration.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2ee6dc66b2d6..5d25d0c85ea2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7141,6 +7141,8 @@ let
- 
-   kermit = callPackage ../tools/misc/kermit { };
- 
-+  keymon = callPackage ../applications/video/key-mon { };
-+
-   kino = callPackage ../applications/video/kino {
-     inherit (gnome) libglade;
-   };
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/116
+base-commit: 84e1da4b09e2332447e5a2d9fc4e45b2499d7cc0
