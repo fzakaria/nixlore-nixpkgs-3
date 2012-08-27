@@ -1,37 +1,21 @@
-From: "Shea Levy" <shea@shealevy.com>
+From: "aforemny" <aforemny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Default 'jdk' and 'jre' to openjdk and openjre, respectively, on supporting systems
-Date: Sun, 26 Aug 2012 17:39:53 +0000
-Message-ID: <116.patch.016b66540280@nixpkgs.nixlore.dev>
-In-Reply-To: <116@nixpkgs.nixlore.dev>
-References: <116@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] Add package: plowshare-git20120807
+Date: Mon, 27 Aug 2012 09:01:22 +0000
+Message-ID: <117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116/commits/016b665402807c7c4f54622cce75fd94c13aa55e
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117
+X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+This commit adds plowshare to Nixpkgs. I built and tested it locally and it is working fine for me. However, I am wondering if the Nix expression is correct.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 36ec708e8ca6..b09de3fe16ea 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2363,8 +2363,12 @@ let
-     jreOnly = true;
-   };
- 
--  jdk = if stdenv.isDarwin then openjdk else jdkdistro true false;
--  jre = jdkdistro false false;
-+  jdk = if (stdenv.isDarwin || stdenv.system == "i686-linux" || stdenv.system == "x86_64-linux")
-+    then openjdk
-+    else jdkdistro true false;
-+  jre = if (stdenv.system == "i686-linux" || stdenv.system == "x86_64-linux")
-+    then openjre
-+    else jdkdistro false false;
- 
-   jrePlugin = lowPrio (jdkdistro false true);
- 
+plowshare is just a bunch of Bash scripts which call other programs, e.g. curl. Mind that curl is _not_ mentioned in plowshare's dependencies. I didn't perform any wrapping of the shell scripts. Does this make the Nix expression impure? What is the recommended way to improve this?
+
+I was expecting that plowshare wouldn't work at all, but even after removing curl from my user account in NixOS it apparently picked up the right binaries. So I am a little confused if I should patch anything at all.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/117
+base-commit: 66bb38cce3c8498ff9135a46566f7b645953e53d
