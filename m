@@ -1,55 +1,54 @@
 From: "Dmitry Malikov" <color404051h@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] haskellPackages.urlencoded: initial
-Date: Sat, 01 Sep 2012 23:54:32 +0000
-Message-ID: <119.patch.38a844e0e9ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] haskellPackages.liblastfm: initial
+Date: Sat, 01 Sep 2012 23:54:33 +0000
+Message-ID: <119.patch.d4145f4f7dcb@nixpkgs.nixlore.dev>
 In-Reply-To: <119@nixpkgs.nixlore.dev>
 References: <119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119/commits/38a844e0e9ae256c41185e818b1af38ea7cc3840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119/commits/d4145f4f7dcbda697cb4cad37f46ab194c2f2d29
 X-GitHub-Login: dmalikov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/haskell/urlencoded/default.nix     | 16 ++++++++++++++++
- pkgs/top-level/haskell-packages.nix              |  2 ++
- 2 files changed, 18 insertions(+)
- create mode 100644 pkgs/development/libraries/haskell/urlencoded/default.nix
+ .../libraries/haskell/liblastfm/default.nix       | 15 +++++++++++++++
+ pkgs/top-level/haskell-packages.nix               |  2 ++
+ 2 files changed, 17 insertions(+)
+ create mode 100644 pkgs/development/libraries/haskell/liblastfm/default.nix
 
-diff --git a/pkgs/development/libraries/haskell/urlencoded/default.nix b/pkgs/development/libraries/haskell/urlencoded/default.nix
+diff --git a/pkgs/development/libraries/haskell/liblastfm/default.nix b/pkgs/development/libraries/haskell/liblastfm/default.nix
 new file mode 100644
-index 000000000000..f0a786e55f09
+index 000000000000..c625fc444796
 --- /dev/null
-+++ b/pkgs/development/libraries/haskell/urlencoded/default.nix
-@@ -0,0 +1,16 @@
-+{ cabal, mtl, network, split }:
++++ b/pkgs/development/libraries/haskell/liblastfm/default.nix
+@@ -0,0 +1,15 @@
++{ cabal, aeson, curl, mtl, pureMD5, urlencoded, utf8String, xml }:
 +
 +cabal.mkDerivation (self: {
-+  pname = "urlencoded";
-+  version = "0.3.0.1";
-+  sha256 = "1i6r05d5libcilngsa6illcazfv6g4rhibzgk8c2jsjq9cg53ihz";
-+  isLibrary = true;
-+  isExecutable = true;
-+  buildDepends = [ mtl network split ];
++  pname = "liblastfm";
++  version = "0.0.3.4";
++  sha256 = "1d8fypl9s64jpsr8hygyfqq6jzv1bvd22zq4f93xsffpvv7nqnyk";
++  buildDepends = [
++    aeson curl mtl pureMD5 urlencoded utf8String xml
++  ];
 +  meta = {
-+    homepage = "https://github.com/pheaver/urlencoded";
-+    description = "Generate or process x-www-urlencoded data";
-+    license = self.stdenv.lib.licenses.bsd3;
++    description = "Wrapper to Lastfm API";
++    license = self.stdenv.lib.licenses.mit;
 +    platforms = self.ghc.meta.platforms;
 +  };
 +})
 diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index 6df630f62d5f..10d925aea42a 100644
+index 10d925aea42a..61f1a86deec5 100644
 --- a/pkgs/top-level/haskell-packages.nix
 +++ b/pkgs/top-level/haskell-packages.nix
-@@ -1524,6 +1524,8 @@ let result = let callPackage = x : y : modifyPrio (newScope result.final x y);
+@@ -1016,6 +1016,8 @@ let result = let callPackage = x : y : modifyPrio (newScope result.final x y);
  
-   url = callPackage ../development/libraries/haskell/url {};
+   libmpd = callPackage ../development/libraries/haskell/libmpd {};
  
-+  urlencoded = callPackage ../development/libraries/haskell/urlencoded { split = self.split_0_1_4_3; };
++  liblastfm = callPackage ../development/libraries/haskell/liblastfm {};
 +
-   utf8Light = callPackage ../development/libraries/haskell/utf8-light {};
+   liftedBase = callPackage ../development/libraries/haskell/lifted-base {};
  
-   utf8String = callPackage ../development/libraries/haskell/utf8-string {};
+   ListLike = callPackage ../development/libraries/haskell/ListLike {};
