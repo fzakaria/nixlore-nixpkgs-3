@@ -1,15 +1,22 @@
-From: "rbvermaa" <rbvermaa@users.noreply.github.com>
+From: "perestoronin" <perestoronin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Zathura
-Date: Sun, 02 Sep 2012 11:10:30 +0000
-Message-ID: <105.merged.1346584230@nixpkgs.nixlore.dev>
-In-Reply-To: <105@nixpkgs.nixlore.dev>
-References: <105@nixpkgs.nixlore.dev>
+Subject: Can't install worked rails for nixos with ruby-1.9 from nixpkgs
+Date: Sun, 02 Sep 2012 14:55:56 +0000
+Message-ID: <120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105
-X-GitHub-Login: rbvermaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120
+X-GitHub-Login: perestoronin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c9f46b2d4088122c32465b20d2e5e2b8cf504fc9.
+gem install rails -  failed
+
+how to install rails on NixOS with Ruby 1.9 (not 1.8) ?
+
+and how to update installed gems - gem update - also failed ?
+
+PS. all gem commands failed due to nix store is protected
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/120
