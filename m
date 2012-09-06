@@ -1,58 +1,47 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] haskell-jailbreak-cabal: add version 1.0
-Date: Thu, 06 Sep 2012 15:20:28 +0000
-Message-ID: <124.patch.2ccd0238cb57@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] Add support for jailbreak-cabal utility to the Cabal builder.
+Date: Thu, 06 Sep 2012 15:20:29 +0000
+Message-ID: <124.patch.470ade254e73@nixpkgs.nixlore.dev>
 In-Reply-To: <124@nixpkgs.nixlore.dev>
 References: <124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124/commits/2ccd0238cb578d5b3a142b1e784485e31cc7f0c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124/commits/470ade254e73e280b0ec9e1a1ef081926e0d1371
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/haskell/jailbreak-cabal/default.nix   | 17 +++++++++++++++++
- pkgs/top-level/haskell-packages.nix             |  4 ++++
- 2 files changed, 21 insertions(+)
- create mode 100644 pkgs/development/tools/haskell/jailbreak-cabal/default.nix
+Jailbreaks-cabal allows Nixpkgs maintainers to quick-fix builds of packages
+that over-specify their version requirements by removing the version
+restrictions of all dependencies from the Cabal file. Set
 
-diff --git a/pkgs/development/tools/haskell/jailbreak-cabal/default.nix b/pkgs/development/tools/haskell/jailbreak-cabal/default.nix
-new file mode 100644
-index 000000000000..303e7ceb2c30
---- /dev/null
-+++ b/pkgs/development/tools/haskell/jailbreak-cabal/default.nix
-@@ -0,0 +1,17 @@
-+{ cabal, Cabal }:
-+
-+cabal.mkDerivation (self: {
-+  pname = "jailbreak-cabal";
-+  version = "1.0";
-+  sha256 = "10vq592fx1i3fdqiij7daf3dmqq5c8c29ihr2y1rn2pjhkyiy4kk";
-+  isLibrary = false;
-+  isExecutable = true;
-+  buildDepends = [ Cabal ];
-+  meta = {
-+    homepage = "http://github.com/peti/jailbreak-cabal";
-+    description = "Strip version restrictions from build dependencies in Cabal files";
-+    license = self.stdenv.lib.licenses.bsd3;
-+    platforms = self.ghc.meta.platforms;
-+    maintainers = [ self.stdenv.lib.maintainers.simons ];
-+  };
-+})
-diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index b45db385e59c..30c7bfc58c1a 100644
---- a/pkgs/top-level/haskell-packages.nix
-+++ b/pkgs/top-level/haskell-packages.nix
-@@ -1788,6 +1788,10 @@ let result = let callPackage = x : y : modifyPrio (newScope result.final x y);
-   cabalInstall_0_14_0 = callPackage ../tools/package-management/cabal-install/0.14.0.nix {};
-   cabalInstall = self.cabalInstall_0_14_0;
+  jailbreak = true
+
+in the build expression to activate this feature.
+---
+ pkgs/build-support/cabal/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/build-support/cabal/default.nix b/pkgs/build-support/cabal/default.nix
+index 8ae8c06d5132..42392aff60c4 100644
+--- a/pkgs/build-support/cabal/default.nix
++++ b/pkgs/build-support/cabal/default.nix
+@@ -1,6 +1,6 @@
+ # generic builder for Cabal packages
  
-+  jailbreakCabal = callPackage ../development/tools/haskell/jailbreak-cabal {
-+    Cabal = self.Cabal_1_14_0;
-+  };
-+
-   lhs2tex = callPackage ../tools/typesetting/lhs2tex {};
+-{stdenv, fetchurl, lib, pkgconfig, ghc, Cabal, enableLibraryProfiling ? false} :
++{ stdenv, fetchurl, lib, pkgconfig, ghc, Cabal, jailbreakCabal, enableLibraryProfiling ? false }:
+ {
+   mkDerivation =
+     args : # arguments for the individual package, can modify the defaults
+@@ -86,7 +86,8 @@
+             configurePhase = ''
+               eval "$preConfigure"
  
-   myhasktags = callPackage ../tools/misc/myhasktags {};
+-              for i in Setup.hs Setup.lhs; do
++              ${lib.optionalString (lib.attrByPath ["jailbreak"] false self) "${jailbreakCabal}/bin/jailbreak-cabal ${self.pname}.cabal && "
++              }for i in Setup.hs Setup.lhs; do
+                 test -f $i && ghc --make $i
+               done
+ 
