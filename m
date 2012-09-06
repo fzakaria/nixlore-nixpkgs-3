@@ -1,15 +1,17 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Isabelle2012
-Date: Thu, 06 Sep 2012 13:50:36 +0000
-Message-ID: <122.merged.1346939436@nixpkgs.nixlore.dev>
-In-Reply-To: <122@nixpkgs.nixlore.dev>
-References: <122@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Use jailbreak to deal with over-specified version restrictions in Cabal builds
+Date: Thu, 06 Sep 2012 15:20:25 +0000
+Message-ID: <124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c31c9c9cbb1d14090ccb34a37604f3aeb5ad8a21.
+`jailbreak` is a tool to drop all versions restrictions on build dependencies from Cabal files. Use of that tool makes it a lot easier to perform updates. Until now, I've manually patched Cabal files with `sed` to achieve the same effect. Please provide feedback whether you like this solution or not.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124
+base-commit: 1037089c55bd73a74cd21f71f99b03794b356515
