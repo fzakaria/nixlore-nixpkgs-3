@@ -1,48 +1,33 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] ghc-7.6.1: parallel builds of this package fail
-Date: Thu, 06 Sep 2012 15:20:26 +0000
-Message-ID: <124.patch.15df3d131acc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] haskell-cabal2nix: update to version 1.39
+Date: Thu, 06 Sep 2012 15:20:27 +0000
+Message-ID: <124.patch.11111c7d018f@nixpkgs.nixlore.dev>
 In-Reply-To: <124@nixpkgs.nixlore.dev>
 References: <124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124/commits/15df3d131accbbc926a0d64b419b28a5485480cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124/commits/11111c7d018f7297ed878b1b51584a404e1bda17
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got the following error in 4 consecutive attempts:
-
-  building rts/dist/build/AutoApply.debug_o
-  building rts/dist/build/AutoApply.thr_o
-    rts_dist_HC rts/dist/build/AutoApply.debug_o
-  /nix/store/1iigiim5855m8j7pmwf5xrnpf705s4dh-binutils-2.21.1a/bin/ld: cannot find libraries/integer-gmp/dist-install/build/cbits/gmp-wrappers_o_split/gmp-wrappers__1.o
-  collect2: ld returned 1 exit status
-  make[1]: *** [libraries/integer-gmp/dist-install/build/cbits/gmp-wrappers.p_o] Error 1
 ---
- pkgs/development/compilers/ghc/7.6.1.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ pkgs/development/tools/haskell/cabal2nix/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/ghc/7.6.1.nix b/pkgs/development/compilers/ghc/7.6.1.nix
-index 77eeacb6a66b..335befb6c125 100644
---- a/pkgs/development/compilers/ghc/7.6.1.nix
-+++ b/pkgs/development/compilers/ghc/7.6.1.nix
-@@ -12,7 +12,16 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/tools/haskell/cabal2nix/default.nix b/pkgs/development/tools/haskell/cabal2nix/default.nix
+index b5983dec6fb5..72c032342d91 100644
+--- a/pkgs/development/tools/haskell/cabal2nix/default.nix
++++ b/pkgs/development/tools/haskell/cabal2nix/default.nix
+@@ -2,8 +2,8 @@
  
-   buildInputs = [ ghc perl gmp ncurses ];
- 
--  enableParallelBuilding = true;
-+  # My attempts to compile GHC with parallel build support enabled, failed
-+  # 4 consecutive times with the following error:
-+  #
-+  #    building rts/dist/build/AutoApply.debug_o
-+  #    building rts/dist/build/AutoApply.thr_o
-+  #      rts_dist_HC rts/dist/build/AutoApply.debug_o
-+  #    /nix/store/1iigiim5855m8j7pmwf5xrnpf705s4dh-binutils-2.21.1a/bin/ld: cannot find libraries/integer-gmp/dist-install/build/cbits/gmp-wrappers_o_split/gmp-wrappers__1.o
-+  #    collect2: ld returned 1 exit status
-+  #    make[1]: *** [libraries/integer-gmp/dist-install/build/cbits/gmp-wrappers.p_o] Error 1
-+  enableParallelBuilding = false;
- 
-   buildMK = ''
-     libraries/integer-gmp_CONFIGURE_OPTS += --configure-option=--with-gmp-libraries="${gmp}/lib"
+ cabal.mkDerivation (self: {
+   pname = "cabal2nix";
+-  version = "1.38";
+-  sha256 = "1kybxrkddbzr1cqpqplbflhakf9njb9hvamhdwvlanlk8985h8jg";
++  version = "1.39";
++  sha256 = "0q2kgzjbcrqxml12hncsrkjdwjiq52dp00v6i3qdgiyj460iy60d";
+   isLibrary = false;
+   isExecutable = true;
+   buildDepends = [ Cabal filepath hackageDb HTTP mtl regexPosix ];
