@@ -1,15 +1,19 @@
-From: "viric" <viric@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yafc: update to 1.2.3
-Date: Thu, 06 Sep 2012 19:42:48 +0000
-Message-ID: <125.merged.1346960568@nixpkgs.nixlore.dev>
-In-Reply-To: <125@nixpkgs.nixlore.dev>
-References: <125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Use jailbreak to deal with over-specified version restrictions in Cabal builds
+Date: Sat, 08 Sep 2012 12:55:36 +0000
+Message-ID: <124.c8387312@nixpkgs.nixlore.dev>
+In-Reply-To: <124@nixpkgs.nixlore.dev>
+References: <124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125
-X-GitHub-Login: viric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124#issuecomment-8387312
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ffba00b0b7dc583de91972255d0600026e3bf27a.
+@aszlig,
+
+> maybe it would make more sense to explicitly specify, from which dependency you want to remove the version, or even going further, and being able to change the version boundary instead of removing it completely?
+
+why do you think that feature would be useful? I wrote the jailbreak program specifically so that I _don't_ have to specify those dependencies individually. If anyone wants to do that, then using `sed` works just fine, IMHO.
