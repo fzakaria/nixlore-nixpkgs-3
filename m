@@ -1,96 +1,80 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/14] bwidget/tcllib/tcltls: Add libPrefix attributes.
-Date: Sun, 09 Sep 2012 05:39:16 +0000
-Message-ID: <127.patch.28a725fcbed7@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/14] tclgpg: New package, pre-1.0 release.
+Date: Sun, 09 Sep 2012 05:39:17 +0000
+Message-ID: <127.patch.882289a583c1@nixpkgs.nixlore.dev>
 In-Reply-To: <127@nixpkgs.nixlore.dev>
 References: <127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127/commits/28a725fcbed7e6360734e1701d76d2e294b742f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127/commits/882289a583c11ec38d64d4509431e81a42b95177
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is what I forgot in the packages I have added a few months ago, so it's
-time to revisit them and improve things, like for example set the right
-libPrefix in order to stay consistent with other TCL libraries.
-
-In addition this fixes some whitespace ugliness in the affected packages.
+The library has not been released so far, but it is used by Tkabber and some
+other software in Tcl (none of them is in nixpkgs so far).
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- .../networking/instant-messengers/tkabber/default.nix  |  4 ++--
- pkgs/development/libraries/bwidget/default.nix         | 10 +++++++---
- pkgs/development/libraries/tcllib/default.nix          |  6 +++++-
- pkgs/development/libraries/tcltls/default.nix          |  6 +++++-
- 4 files changed, 19 insertions(+), 7 deletions(-)
+ pkgs/development/libraries/tclgpg/default.nix | 37 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/libraries/tclgpg/default.nix
 
-diff --git a/pkgs/applications/networking/instant-messengers/tkabber/default.nix b/pkgs/applications/networking/instant-messengers/tkabber/default.nix
-index 30c91d3d905b..6014f582467a 100644
---- a/pkgs/applications/networking/instant-messengers/tkabber/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/tkabber/default.nix
-@@ -26,10 +26,10 @@ stdenv.mkDerivation rec {
-   '';
- 
-   postInstall = ''
--    wrapProgram $out/bin/tkabber --set TCLLIBPATH "${bwidget}/tcltk\ ${tcllib}/lib/tcllib${tcllib.version}\ ${tcltls}/lib/tls${tcltls.version}"
-+    wrapProgram $out/bin/tkabber --set TCLLIBPATH "${bwidget}/lib/${bwidget.libPrefix}\ ${tcllib}/lib/${tcllib.libPrefix}\ ${tcltls}/lib/${tcltls.libPrefix}"
-   '';
- 
--  buildInputs = [tcl tk tcllib tcltls bwidget x11 makeWrapper];
-+  buildInputs = [ tcl tk tcllib tcltls bwidget x11 makeWrapper ];
- 
-   meta = {
-     homepage = "http://tkabber.jabber.ru/";
-diff --git a/pkgs/development/libraries/bwidget/default.nix b/pkgs/development/libraries/bwidget/default.nix
-index 693e0587a0b2..b8aed94bb0be 100644
---- a/pkgs/development/libraries/bwidget/default.nix
-+++ b/pkgs/development/libraries/bwidget/default.nix
-@@ -12,9 +12,13 @@ stdenv.mkDerivation rec {
-   dontBuild = true;
- 
-   installPhase = ''
--    ensureDir "$out/tcltk"
--    cp -R *.tcl lang images "$out/tcltk/"
-+    ensureDir "$out/lib/${passthru.libPrefix}"
-+    cp -R *.tcl lang images "$out/lib/${passthru.libPrefix}"
-   '';
- 
--  buildInputs = [tcl];
-+  passthru = {
-+    libPrefix = "bwidget${version}";
+diff --git a/pkgs/development/libraries/tclgpg/default.nix b/pkgs/development/libraries/tclgpg/default.nix
+new file mode 100644
+index 000000000000..d8bea7f14e3e
+--- /dev/null
++++ b/pkgs/development/libraries/tclgpg/default.nix
+@@ -0,0 +1,37 @@
++{ stdenv, fetchsvn, autoconf, automake, tcl, tcllib, gnupg }:
++
++stdenv.mkDerivation rec {
++  name = "tclgpg-${version}";
++  version = "1.0pre";
++
++  src = fetchsvn {
++    url = "http://tclgpg.googlecode.com/svn/trunk";
++    rev = 74;
++    sha256 = "5207b1d246fea6d4527e8c044579dae45a2e31eeaa5633f4f97c7e7b54ec27c5";
 +  };
 +
-+  buildInputs = [ tcl ];
- }
-diff --git a/pkgs/development/libraries/tcllib/default.nix b/pkgs/development/libraries/tcllib/default.nix
-index fcfbbe19d949..6aec229f5295 100644
---- a/pkgs/development/libraries/tcllib/default.nix
-+++ b/pkgs/development/libraries/tcllib/default.nix
-@@ -9,5 +9,9 @@ stdenv.mkDerivation rec {
-     sha256 = "11052fgfmv9vyswzjjgfvh3pi0k3fnfnl9ri6nl4vc6f6z5ry56x";
-   };
- 
--  buildInputs = [tcl];
++  configureFlags = "--with-tcl=" + tcl + "/lib "
++                 + "--with-tclinclude=" + tcl + "/include ";
++
++  preConfigure = ''
++    configureFlags="--exec_prefix=$prefix $configureFlags"
++    sed -i -e 's|dtplite|TCLLIBPATH="${tcllib}/lib/tcllib${tcllib.version}" &|' Makefile.in
++    autoreconf -vfi
++  '';
++
++  prePatch = ''
++    sed -i -e 's|\[auto_execok gpg\]|"${gnupg}/bin/gpg2"|' tclgpg.tcl
++  '';
++
 +  passthru = {
-+    libPrefix = "tcllib${version}";
++    libPrefix = "gpg1.0";
 +  };
 +
-+  buildInputs = [ tcl ];
- }
-diff --git a/pkgs/development/libraries/tcltls/default.nix b/pkgs/development/libraries/tcltls/default.nix
-index dbbfc3d38556..3f984c377dd1 100644
---- a/pkgs/development/libraries/tcltls/default.nix
-+++ b/pkgs/development/libraries/tcltls/default.nix
-@@ -17,5 +17,9 @@ stdenv.mkDerivation rec {
-     sha256 = "adec50143a9ad634a671d24f7c7bbf2455487eb5f12d290f41797c32a98b93f3";
-   };
- 
--  buildInputs = [tcl openssl];
-+  passthru = {
-+    libPrefix = "tls${version}";
-+  };
++  buildInputs = [ autoconf automake tcl tcllib ];
 +
-+  buildInputs = [ tcl openssl ];
- }
++  meta = {
++    homepage = http://code.google.com/p/tclgpg/;
++    description = "A Tcl interface to GNU Privacy Guard";
++    license = stdenv.lib.licenses.bsd2;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4c6f65ff841f..4201d879ac85 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4867,6 +4867,8 @@ let
+ 
+   tclap = callPackage ../development/libraries/tclap {};
+ 
++  tclgpg = callPackage ../development/libraries/tclgpg { };
++
+   tcllib = callPackage ../development/libraries/tcllib { };
+ 
+   tcltls = callPackage ../development/libraries/tcltls { };
