@@ -1,80 +1,47 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/14] tclgpg: New package, pre-1.0 release.
-Date: Sun, 09 Sep 2012 05:39:17 +0000
-Message-ID: <127.patch.882289a583c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/14] tkabber: Add tclgpg to TCLLIBPATH.
+Date: Sun, 09 Sep 2012 05:39:18 +0000
+Message-ID: <127.patch.d058ae5b0baf@nixpkgs.nixlore.dev>
 In-Reply-To: <127@nixpkgs.nixlore.dev>
 References: <127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127/commits/882289a583c11ec38d64d4509431e81a42b95177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127/commits/d058ae5b0bafd2aa7a4075c9f09409b5a9a7329e
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The library has not been released so far, but it is used by Tkabber and some
-other software in Tcl (none of them is in nixpkgs so far).
+This ensures that Tkabber can now be used with GPG support, though as of gnupg
+version 2, this requires gpg-agent as well. Only if all conditions are met, an
+option to actually use GPG will show up in Tkabber's settings.
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- pkgs/development/libraries/tclgpg/default.nix | 37 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/libraries/tclgpg/default.nix
+ .../networking/instant-messengers/tkabber/default.nix      | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/tclgpg/default.nix b/pkgs/development/libraries/tclgpg/default.nix
-new file mode 100644
-index 000000000000..d8bea7f14e3e
---- /dev/null
-+++ b/pkgs/development/libraries/tclgpg/default.nix
-@@ -0,0 +1,37 @@
-+{ stdenv, fetchsvn, autoconf, automake, tcl, tcllib, gnupg }:
-+
-+stdenv.mkDerivation rec {
-+  name = "tclgpg-${version}";
-+  version = "1.0pre";
-+
-+  src = fetchsvn {
-+    url = "http://tclgpg.googlecode.com/svn/trunk";
-+    rev = 74;
-+    sha256 = "5207b1d246fea6d4527e8c044579dae45a2e31eeaa5633f4f97c7e7b54ec27c5";
-+  };
-+
-+  configureFlags = "--with-tcl=" + tcl + "/lib "
-+                 + "--with-tclinclude=" + tcl + "/include ";
-+
-+  preConfigure = ''
-+    configureFlags="--exec_prefix=$prefix $configureFlags"
-+    sed -i -e 's|dtplite|TCLLIBPATH="${tcllib}/lib/tcllib${tcllib.version}" &|' Makefile.in
-+    autoreconf -vfi
-+  '';
-+
-+  prePatch = ''
-+    sed -i -e 's|\[auto_execok gpg\]|"${gnupg}/bin/gpg2"|' tclgpg.tcl
-+  '';
-+
-+  passthru = {
-+    libPrefix = "gpg1.0";
-+  };
-+
-+  buildInputs = [ autoconf automake tcl tcllib ];
-+
-+  meta = {
-+    homepage = http://code.google.com/p/tclgpg/;
-+    description = "A Tcl interface to GNU Privacy Guard";
-+    license = stdenv.lib.licenses.bsd2;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4c6f65ff841f..4201d879ac85 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4867,6 +4867,8 @@ let
+diff --git a/pkgs/applications/networking/instant-messengers/tkabber/default.nix b/pkgs/applications/networking/instant-messengers/tkabber/default.nix
+index 6014f582467a..8bf7b44de9c0 100644
+--- a/pkgs/applications/networking/instant-messengers/tkabber/default.nix
++++ b/pkgs/applications/networking/instant-messengers/tkabber/default.nix
+@@ -1,4 +1,5 @@
+-{ stdenv, fetchurl, tcl, tk, tcllib, tcltls, bwidget, cacert, makeWrapper, x11 }:
++{ stdenv, fetchurl, tcl, tk, tcllib, tcltls, tclgpg
++, bwidget, cacert, makeWrapper, x11 }:
  
-   tclap = callPackage ../development/libraries/tclap {};
+ stdenv.mkDerivation rec {
+   name = "tkabber-0.11.1";
+@@ -26,10 +27,10 @@ stdenv.mkDerivation rec {
+   '';
  
-+  tclgpg = callPackage ../development/libraries/tclgpg { };
-+
-   tcllib = callPackage ../development/libraries/tcllib { };
+   postInstall = ''
+-    wrapProgram $out/bin/tkabber --set TCLLIBPATH "${bwidget}/lib/${bwidget.libPrefix}\ ${tcllib}/lib/${tcllib.libPrefix}\ ${tcltls}/lib/${tcltls.libPrefix}"
++    wrapProgram $out/bin/tkabber --set TCLLIBPATH "${bwidget}/lib/${bwidget.libPrefix}\ ${tcllib}/lib/${tcllib.libPrefix}\ ${tcltls}/lib/${tcltls.libPrefix}\ ${tclgpg}/lib/${tclgpg.libPrefix}"
+   '';
  
-   tcltls = callPackage ../development/libraries/tcltls { };
+-  buildInputs = [ tcl tk tcllib tcltls bwidget x11 makeWrapper ];
++  buildInputs = [ tcl tk tcllib tcltls tclgpg bwidget x11 makeWrapper ];
+ 
+   meta = {
+     homepage = "http://tkabber.jabber.ru/";
