@@ -1,57 +1,44 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/14] tkabber: Clean up TCLLIBPATH generation.
-Date: Sun, 09 Sep 2012 05:39:19 +0000
-Message-ID: <127.patch.5d159722787e@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/14] tkabber-plugins: Remove dependency on tkabber.
+Date: Sun, 09 Sep 2012 05:39:20 +0000
+Message-ID: <127.patch.5b59bb4d2850@nixpkgs.nixlore.dev>
 In-Reply-To: <127@nixpkgs.nixlore.dev>
 References: <127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127/commits/5d159722787ea2fab471e427306ed4b371e95576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127/commits/5b59bb4d2850e09272d653020ff9efe681b41d57
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should make things a lot more DRY as we now can generalize library paths by
-using the libPrefix attribute of each library. In addition this also cuts the
-line length in wrapProgram.
+The tkabber plugins really do not require a dependency on tkabber itself, so
+let's drop it. In addition, this also removes creating a $out/bin dir, which was
+left back then when creating the tkabber-plugins derivation by copy & pasting
+stuff from the main tkabber derivation.
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- .../instant-messengers/tkabber/default.nix         | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ .../instant-messengers/tkabber-plugins/default.nix           | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/tkabber/default.nix b/pkgs/applications/networking/instant-messengers/tkabber/default.nix
-index 8bf7b44de9c0..56672dee33f0 100644
---- a/pkgs/applications/networking/instant-messengers/tkabber/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/tkabber/default.nix
-@@ -1,7 +1,15 @@
- { stdenv, fetchurl, tcl, tk, tcllib, tcltls, tclgpg
- , bwidget, cacert, makeWrapper, x11 }:
+diff --git a/pkgs/applications/networking/instant-messengers/tkabber-plugins/default.nix b/pkgs/applications/networking/instant-messengers/tkabber-plugins/default.nix
+index c361f3270e65..236f03ffba64 100644
+--- a/pkgs/applications/networking/instant-messengers/tkabber-plugins/default.nix
++++ b/pkgs/applications/networking/instant-messengers/tkabber-plugins/default.nix
+@@ -1,4 +1,4 @@
+-{stdenv, fetchurl, tkabber}:
++{ stdenv, fetchurl }:
  
--stdenv.mkDerivation rec {
-+let
-+  tclLibraries = [ bwidget tcllib tcltls tclgpg ];
-+
-+  getTclLibPath = p: "${p}/lib/${p.libPrefix}";
-+
-+  tclLibPaths = stdenv.lib.concatStringsSep " "
-+    (map getTclLibPath tclLibraries);
-+
-+in stdenv.mkDerivation rec {
-   name = "tkabber-0.11.1";
+ stdenv.mkDerivation rec {
+   name = "tkabber-plugins-${version}";
+@@ -10,9 +10,6 @@ stdenv.mkDerivation rec {
+   };
  
-   src = fetchurl {
-@@ -27,10 +35,10 @@ stdenv.mkDerivation rec {
+   configurePhase = ''
+-    mkdir -p $out/bin
+     sed -e "s@/usr/local@$out@" -i Makefile
    '';
- 
-   postInstall = ''
--    wrapProgram $out/bin/tkabber --set TCLLIBPATH "${bwidget}/lib/${bwidget.libPrefix}\ ${tcllib}/lib/${tcllib.libPrefix}\ ${tcltls}/lib/${tcltls.libPrefix}\ ${tclgpg}/lib/${tclgpg.libPrefix}"
-+    wrapProgram $out/bin/tkabber --set TCLLIBPATH '"${tclLibPaths}"'
-   '';
- 
--  buildInputs = [ tcl tk tcllib tcltls tclgpg bwidget x11 makeWrapper ];
-+  buildInputs = [ tcl tk x11 makeWrapper ] ++ tclLibraries;
- 
-   meta = {
-     homepage = "http://tkabber.jabber.ru/";
+-
+-  buildInputs = [tkabber];
+ }
