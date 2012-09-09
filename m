@@ -1,55 +1,59 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] haskel-vector-space-points: New package.
-Date: Sun, 09 Sep 2012 05:27:40 +0000
-Message-ID: <126.patch.18612952fb19@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] haskell-diagrams-lib: New package, v0.5.0.1.
+Date: Sun, 09 Sep 2012 05:27:41 +0000
+Message-ID: <126.patch.7d744663e61d@nixpkgs.nixlore.dev>
 In-Reply-To: <126@nixpkgs.nixlore.dev>
 References: <126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126/commits/18612952fb19dd9c4d967b6a2cccbfe1faa1d380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126/commits/7d744663e61d93ba66f5ec466606934ae5689f6d
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Starting with version 0.1.1.1, required by diagrams-core.
-
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- .../haskell/vector-space-points/default.nix         | 13 +++++++++++++
- pkgs/top-level/haskell-packages.nix                 |  2 ++
- 2 files changed, 15 insertions(+)
- create mode 100644 pkgs/development/libraries/haskell/vector-space-points/default.nix
+ .../haskell/diagrams-lib/default.nix          | 19 +++++++++++++++++++
+ pkgs/top-level/haskell-packages.nix           |  2 ++
+ 2 files changed, 21 insertions(+)
+ create mode 100644 pkgs/development/libraries/haskell/diagrams-lib/default.nix
 
-diff --git a/pkgs/development/libraries/haskell/vector-space-points/default.nix b/pkgs/development/libraries/haskell/vector-space-points/default.nix
+diff --git a/pkgs/development/libraries/haskell/diagrams-lib/default.nix b/pkgs/development/libraries/haskell/diagrams-lib/default.nix
 new file mode 100644
-index 000000000000..7497ed59c4f9
+index 000000000000..d5c386c1e1f7
 --- /dev/null
-+++ b/pkgs/development/libraries/haskell/vector-space-points/default.nix
-@@ -0,0 +1,13 @@
-+{ cabal, newtype, vectorSpace }:
++++ b/pkgs/development/libraries/haskell/diagrams-lib/default.nix
+@@ -0,0 +1,19 @@
++{ cabal, active, colour, dataDefault, diagramsCore, newtype
++, NumInstances, semigroups, vectorSpace
++}:
 +
 +cabal.mkDerivation (self: {
-+  pname = "vector-space-points";
-+  version = "0.1.1.1";
-+  sha256 = "08lar9ydni87w79y86xk2blddsgx5n6gwz3262w8z32dgy9lrmwx";
-+  buildDepends = [ newtype vectorSpace ];
++  pname = "diagrams-lib";
++  version = "0.5.0.1";
++  sha256 = "0spfsllr2z064cxkdqcij02f0ikxxmll2dqj7rfikp4738wj21dy";
++  buildDepends = [
++    active colour dataDefault diagramsCore newtype NumInstances
++    semigroups vectorSpace
++  ];
 +  meta = {
-+    description = "A type for points, as distinct from vectors";
++    homepage = "http://projects.haskell.org/diagrams";
++    description = "Embedded domain-specific language for declarative graphics";
 +    license = self.stdenv.lib.licenses.bsd3;
 +    platforms = self.ghc.meta.platforms;
 +  };
 +})
 diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index 724cf50084a2..8a7898d66570 100644
+index 8a7898d66570..378f0a5e25df 100644
 --- a/pkgs/top-level/haskell-packages.nix
 +++ b/pkgs/top-level/haskell-packages.nix
-@@ -1556,6 +1556,8 @@ let result = let callPackage = x : y : modifyPrio (newScope result.final x y);
+@@ -627,6 +627,8 @@ let result = let callPackage = x : y : modifyPrio (newScope result.final x y);
  
-   vectorSpace = callPackage ../development/libraries/haskell/vector-space {};
+   derp = callPackage ../development/libraries/haskell/derp {};
  
-+  vectorSpacePoints = callPackage ../development/libraries/haskell/vector-space-points {};
++  diagramsLib = callPackage ../development/libraries/haskell/diagrams-lib {};
 +
-   void = callPackage ../development/libraries/haskell/void {};
+   Diff = callPackage ../development/libraries/haskell/Diff {};
  
-   vty = callPackage ../development/libraries/haskell/vty {};
+   digest = callPackage ../development/libraries/haskell/digest {
