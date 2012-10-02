@@ -1,34 +1,15 @@
-From: "Joachim Schiele" <js@lastlog.de>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fixes the build error for 4.7 and 4.8 with both don't work with boost 1.50
-Date: Mon, 01 Oct 2012 19:47:21 +0000
-Message-ID: <135.patch.dd10a8cc6912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fixes the build error for 4.7 and 4.8 with both don't work with boost 1....
+Date: Tue, 02 Oct 2012 13:59:11 +0000
+Message-ID: <135.c9071617@nixpkgs.nixlore.dev>
 In-Reply-To: <135@nixpkgs.nixlore.dev>
 References: <135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135/commits/dd10a8cc6912c080a6d9b0f7a06997c1afaa2f3b
-X-GitHub-Login: qknight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135#issuecomment-9071617
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 88effa9ccdf3..0d2a0c8009b0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8094,9 +8094,9 @@ let
- 
-   kde4 = recurseIntoAttrs pkgs.kde47;
- 
--  kde47 = kdePackagesFor pkgs.kde47 "4.7";
-+  kde47 = kdePackagesFor (pkgs.kde47 // {boost = boost149;}) "4.7";
- 
--  kde48 = kdePackagesFor pkgs.kde48 "4.8";
-+  kde48 = kdePackagesFor (pkgs.kde48 // {boost = boost149;}) "4.8";
- 
-   kdePackagesFor = self: version:
-     let callPackageOrig = callPackage; in
+What build error is that? KDE 4.7 works fine for me.
