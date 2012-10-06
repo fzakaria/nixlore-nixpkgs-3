@@ -1,15 +1,17 @@
-From: "jcumming" <jcumming@users.noreply.github.com>
+From: "surr" <surr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Games updates
-Date: Fri, 05 Oct 2012 16:38:33 +0000
-Message-ID: <136.c9181682@nixpkgs.nixlore.dev>
-In-Reply-To: <136@nixpkgs.nixlore.dev>
-References: <136@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Update haskell tar and stringsearch
+Date: Sat, 06 Oct 2012 07:04:42 +0000
+Message-ID: <137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136#issuecomment-9181682
-X-GitHub-Login: jcumming
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137
+X-GitHub-Login: surr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay. Descriptions cleaned up, and zfs/spl moved to a new branch.
+These two packages are required to compile yesod with GHC 7.6.1.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/137
+base-commit: a4cd5afd0318ca8f9c653472b6ada664994da3cb
