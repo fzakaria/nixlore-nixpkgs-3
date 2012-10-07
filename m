@@ -1,15 +1,17 @@
-From: "aforemny" <aforemny@users.noreply.github.com>
+From: "MarcWeber" <MarcWeber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge remote-tracking branch 'upstream/master' into jhc
-Date: Sun, 07 Oct 2012 15:57:39 +0000
-Message-ID: <139.patch.471ceb6dbb6c@nixpkgs.nixlore.dev>
-In-Reply-To: <139@nixpkgs.nixlore.dev>
-References: <139@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] making ati dirvers compile again
+Date: Sun, 07 Oct 2012 16:05:47 +0000
+Message-ID: <140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139/commits/471ceb6dbb6cd99039d4fdcc0459406e1aedcb6a
-X-GitHub-Login: aforemny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140
+X-GitHub-Login: MarcWeber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 471ceb6dbb6cd99039d4fdcc0459406e1aedcb6a is a merge and has no patch of its own.]
+See comments on the nixos patch
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140
+base-commit: 4454e45955e665f955e1176541bb8d195dfcb40c
