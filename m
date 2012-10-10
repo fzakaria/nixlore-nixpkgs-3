@@ -1,15 +1,17 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "falsifian" <falsifian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Ocaml updates
-Date: Tue, 09 Oct 2012 18:04:12 +0000
-Message-ID: <141.closed.1349805852@nixpkgs.nixlore.dev>
-In-Reply-To: <141@nixpkgs.nixlore.dev>
-References: <141@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] upgrade firmware-linux-nonfree to 0.36
+Date: Wed, 10 Oct 2012 06:20:05 +0000
+Message-ID: <143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143
+X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Upgrade firmware-linux-nonfree to 0.36, because the last version disappeared from the Debian mirrors.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143
+base-commit: b949359a140df37586a29b9f8f1d0ffe1bd91c0d
