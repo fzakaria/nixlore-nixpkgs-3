@@ -1,27 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "jcumming" <jcumming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adding taskwarrior
-Date: Thu, 11 Oct 2012 12:55:56 +0000
-Message-ID: <144.c9338678@nixpkgs.nixlore.dev>
-In-Reply-To: <144@nixpkgs.nixlore.dev>
-References: <144@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] ZFS in kernel support.
+Date: Thu, 11 Oct 2012 20:59:55 +0000
+Message-ID: <145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144#issuecomment-9338678
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145
+X-GitHub-Login: jcumming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Excerpts from viric's message of Thu Oct 11 08:29:56 +0200 2012:
-> 
-> > And /applications/misc/taskwarrior ?
-> > Sorry, Lack of sleep.
-> > Would you mind reviewing the changelog to find out whether an update
-> > makes sense?
-> > http://taskwarrior.org/projects/taskwarrior/wiki/Prior_versions
-> > Eg 2.1.0 introduces
-> - Support for the 'scheduled' date for a task, which represent the earliest
->   opportunity to work on a task.
+http://zfsonlinux.org in-kernel ZFS. 
 
-Given that the old version did not build, I did a merge by putting new
-epxression under the old name.
+This is the kernel modules and utilities needed to create zfs pools and zfs filesystems, and mount them.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/145
+base-commit: 168a5f6ec2bb926f8877c7789b29e3feae9b5d5e
