@@ -1,15 +1,15 @@
-From: "jcumming" <jcumming@users.noreply.github.com>
+From: "MarcWeber" <MarcWeber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge branch 'master' into gamin_fixes
-Date: Thu, 11 Oct 2012 21:50:09 +0000
-Message-ID: <146.patch.fc4fa6139239@nixpkgs.nixlore.dev>
-In-Reply-To: <146@nixpkgs.nixlore.dev>
-References: <146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adding pygame.patch
+Date: Thu, 11 Oct 2012 23:11:16 +0000
+Message-ID: <134.c9361543@nixpkgs.nixlore.dev>
+In-Reply-To: <134@nixpkgs.nixlore.dev>
+References: <134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146/commits/fc4fa613923962c0b1eaeb9e43695f5fc806d8a0
-X-GitHub-Login: jcumming
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134#issuecomment-9361543
+X-GitHub-Login: MarcWeber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit fc4fa613923962c0b1eaeb9e43695f5fc806d8a0 is a merge and has no patch of its own.]
+Yes - it works. It got removed by Peter within 2 hours or such. Probably I should resubmit it along with plover after having done some more testing on plover (still waiting for a new keyboard ..)
