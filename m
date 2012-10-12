@@ -1,15 +1,17 @@
-From: "falsifian" <falsifian@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update Firefox 16.0 to 16.0.1, and switch to the high-bandwidth releases.mozilla.org for the source.
-Date: Fri, 12 Oct 2012 18:00:57 +0000
-Message-ID: <149.c9384933@nixpkgs.nixlore.dev>
-In-Reply-To: <149@nixpkgs.nixlore.dev>
-References: <149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Fix xfce4 panel plugins
+Date: Fri, 12 Oct 2012 18:14:02 +0000
+Message-ID: <150.c9385324@nixpkgs.nixlore.dev>
+In-Reply-To: <150@nixpkgs.nixlore.dev>
+References: <150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/149#issuecomment-9384933
-X-GitHub-Login: falsifian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150#issuecomment-9385324
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good suggestions.  I've switched to the published sha1 and told fetchurl about both urls.
+Well, the plugin solution still isn't ideal, because the user profile isn't searched, but I can't see any better quick solution (I believe the macro can only define one path).
+
+Nice work, thanks. One day I want to find some time, finally polish my Xfce 4.10 work, merge it and make it a pull request. The old state is in the meantime here: https://github.com/vcunat/nixpkgs/tree/vlada/xfce
