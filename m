@@ -1,58 +1,58 @@
 From: "Eduard Carreras" <ecarreras@gisce.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] Adding gigolo app
-Date: Fri, 12 Oct 2012 07:57:53 +0000
-Message-ID: <150.patch.4261b8a8ea01@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] Adding xfce4 task manager
+Date: Fri, 12 Oct 2012 07:57:54 +0000
+Message-ID: <150.patch.d73a3f618ab4@nixpkgs.nixlore.dev>
 In-Reply-To: <150@nixpkgs.nixlore.dev>
 References: <150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150/commits/4261b8a8ea011f7c2c4274622ebd70bb7c74cdb9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150/commits/d73a3f618ab4e96096e3d80486136d48a4945342
 X-GitHub-Login: ecarreras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/xfce-4.8/applications/gigolo.nix | 18 ++++++++++++++++++
+ .../applications/xfce4-taskmanager.nix         | 18 ++++++++++++++++++
  pkgs/desktops/xfce-4.8/default.nix             |  2 ++
  2 files changed, 20 insertions(+)
- create mode 100644 pkgs/desktops/xfce-4.8/applications/gigolo.nix
+ create mode 100644 pkgs/desktops/xfce-4.8/applications/xfce4-taskmanager.nix
 
-diff --git a/pkgs/desktops/xfce-4.8/applications/gigolo.nix b/pkgs/desktops/xfce-4.8/applications/gigolo.nix
+diff --git a/pkgs/desktops/xfce-4.8/applications/xfce4-taskmanager.nix b/pkgs/desktops/xfce-4.8/applications/xfce4-taskmanager.nix
 new file mode 100644
-index 000000000000..1353546bcc1b
+index 000000000000..cffaa6bfe09b
 --- /dev/null
-+++ b/pkgs/desktops/xfce-4.8/applications/gigolo.nix
++++ b/pkgs/desktops/xfce-4.8/applications/xfce4-taskmanager.nix
 @@ -0,0 +1,18 @@
-+{ stdenv, fetchurl, python, gettext, intltool, pkgconfig, gtk, gvfs}:
++{ stdenv, fetchurl, intltool, pkgconfig, gtk }:
 +
 +stdenv.mkDerivation rec {
-+  name = "gigolo-0.4.1";
++  name = "xfce4-taskmanager-1.0.0";
 +  
 +  src = fetchurl {
-+    url = "http://archive.xfce.org/src/apps/gigolo/0.4/${name}.tar.bz2";
-+    sha256 = "1y8p9bbv1a4qgbxl4vn6zbag3gb7gl8qj75cmhgrrw9zrvqbbww2";
++    url = "http://archive.xfce.org/src/apps/xfce4-taskmanager/1.0/${name}.tar.bz2";
++    sha256 = "1vm9gw7j4ngjlpdhnwdf7ifx6xrrn21011almx2vwidhk2f9zvy0";
 +  };
 +
-+  buildInputs = [ python gettext intltool gtk pkgconfig gvfs];
++  buildInputs = [ intltool pkgconfig gtk ];
 +
 +  meta = {
-+    homepage = http://goodies.xfce.org/projects/applications/gigolo;
-+    description = "Gigolo is a frontend to easily manage connections to remote filesystems";
++    homepage = http://goodies.xfce.org/projects/applications/xfce4-taskmanager;
++    description = "Easy to use task manager for XFCE";
 +    platforms = stdenv.lib.platforms.linux;
 +  };
 +}
 \ No newline at end of file
 diff --git a/pkgs/desktops/xfce-4.8/default.nix b/pkgs/desktops/xfce-4.8/default.nix
-index ab1285770681..53b7c79fde6a 100644
+index 53b7c79fde6a..0788b00a2a0d 100644
 --- a/pkgs/desktops/xfce-4.8/default.nix
 +++ b/pkgs/desktops/xfce-4.8/default.nix
-@@ -67,6 +67,8 @@ rec {
-     inherit (pkgs.gnome) vte;
-   };
+@@ -77,6 +77,8 @@ rec {
  
-+  gigolo = callPackage ./applications/gigolo.nix { };
+   xfce4mixer = callPackage ./applications/xfce4-mixer.nix { };
+ 
++  xfce4_taskmanager = callPackage ./applications/xfce4-taskmanager.nix { };
 +
-   mousepad = callPackage ./applications/mousepad.nix { };
+   
+   #### ART
  
-   ristretto = callPackage ./applications/ristretto.nix { };
