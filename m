@@ -1,25 +1,19 @@
-From: "bluescreen303" <bluescreen303@users.noreply.github.com>
+From: "ecarreras" <ecarreras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ZFS in kernel support.
-Date: Mon, 15 Oct 2012 17:33:51 +0000
-Message-ID: <145.c9453912@nixpkgs.nixlore.dev>
-In-Reply-To: <145@nixpkgs.nixlore.dev>
-References: <145@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Synergy foss
+Date: Mon, 15 Oct 2012 18:04:05 +0000
+Message-ID: <154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145#issuecomment-9453912
-X-GitHub-Login: bluescreen303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154
+X-GitHub-Login: ecarreras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fine with me,
+New synergy-foss v1.4.10.
 
-I was just responding to the assumption that building an (external) module
-does not count as a derived work, which seems to be criticized by some.
+The old one doesn't work because patch to apply couldn't be downloaded.
 
-On Mon, Oct 15, 2012 at 7:28 PM, Richard Yao notifications@github.comwrote:
-
-> I think we can agree what Nvidia is doing has nothing to do with ZFS.
-> 
-> —
-> Reply to this email directly or view it on GitHubhttps://github.com/NixOS/nixpkgs/pull/145#issuecomment-9453712.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/154
+base-commit: 3c2f28c67e8f5c580810b56001165b551cf0fc0c
