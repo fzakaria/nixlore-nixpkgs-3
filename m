@@ -1,17 +1,15 @@
-From: "bluescreen303" <bluescreen303@users.noreply.github.com>
+From: "ryao" <ryao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] ZFS in kernel support.
-Date: Mon, 15 Oct 2012 17:14:30 +0000
-Message-ID: <145.c9453177@nixpkgs.nixlore.dev>
+Date: Mon, 15 Oct 2012 17:21:00 +0000
+Message-ID: <145.c9453462@nixpkgs.nixlore.dev>
 In-Reply-To: <145@nixpkgs.nixlore.dev>
 References: <145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145#issuecomment-9453177
-X-GitHub-Login: bluescreen303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145#issuecomment-9453462
+X-GitHub-Login: ryao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alan Cox does not seem to agree on the module part.
-He recently warned nvidia about this. As nvidia does not build their driver into the kernel, but distribute a separate module, I guess this is similar and still counts as a derived work.
-http://linux.slashdot.org/story/12/10/11/1918251/alan-cox-to-nvidia-you-cant-use-dma-buf
+That involves something known as a GPL exported symbol. ZFS does not use any of these. Nvidia wanted to use one and requested that the GPL restriction be removed. Alan Cox did not like that.
