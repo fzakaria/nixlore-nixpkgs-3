@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jcumming" <jcumming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] flactag-2.0.4, unac-1.7.0, libmusicbrainz-5.0.1, and asciidoc-8.6.7
-Date: Sun, 14 Oct 2012 11:41:40 +0000
-Message-ID: <152.c9418659@nixpkgs.nixlore.dev>
-In-Reply-To: <152@nixpkgs.nixlore.dev>
-References: <152@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] - icecast-2.3.3, libshout-2.3.1
+Date: Mon, 15 Oct 2012 06:52:16 +0000
+Message-ID: <153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152#issuecomment-9418659
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153
+X-GitHub-Login: jcumming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The expressions look nice. Only for easier maintenance I would prefer sources in style url = "mirror://sourceforge/asciidoc/${name}.tar.gz";
+icecast streaming media server. 
+
+I use this as a transport for mpd, as it has a nice burst cache-filling mode.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/153
+base-commit: 29980e0d547ad814fa252ffec7fd8ce8ab79596d
