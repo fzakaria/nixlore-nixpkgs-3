@@ -1,16 +1,28 @@
-From: "behlendorf" <behlendorf@users.noreply.github.com>
+From: "bbenoist" <bbenoist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ZFS in kernel support.
-Date: Mon, 15 Oct 2012 22:14:30 +0000
-Message-ID: <145.c9463868@nixpkgs.nixlore.dev>
-In-Reply-To: <145@nixpkgs.nixlore.dev>
-References: <145@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] New pkgs: qtcreator fox xfe gmrun geany
+Date: Tue, 16 Oct 2012 16:21:56 +0000
+Message-ID: <155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145#issuecomment-9463868
-X-GitHub-Login: behlendorf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155
+X-GitHub-Login: bbenoist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's hard to make a legitimate case that ZFS is a derivative work of Linux.  But don't take my word for it, here's what Linus had to say about AFS when similar concerns were raised.
-- It would be rather preposterous to call the Andrew FileSystem a "derived work" of Linux, for example, so I think it's perfectly OK to have a AFS module, for example.   (http://linuxmafia.com/faq/Kernel/proprietary-kernel-modules.html)
+Hello from a new NixOS user!
+Here are some packages I had to write while managing my nix configuration.
+Let me know if something is wrong...
+
+Package list : 
+qtcreator
+fox
+xfe
+gmrun
+geany
+
+Regards,
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/155
+base-commit: 5679ad6964de1db649cc02ac7ba762d99bbb4d35
