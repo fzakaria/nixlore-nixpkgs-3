@@ -1,31 +1,19 @@
-From: "Eduard Carreras" <ecarreras@gisce.net>
+From: "bbenoist" <bbenoist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Changing copy files to symbolic links to them
-Date: Tue, 16 Oct 2012 17:38:11 +0000
-Message-ID: <157.patch.febe086bba7f@nixpkgs.nixlore.dev>
-In-Reply-To: <157@nixpkgs.nixlore.dev>
-References: <157@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vtk: latest version + useQt4 option
+Date: Tue, 16 Oct 2012 21:24:11 +0000
+Message-ID: <158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157/commits/febe086bba7f7f1ad718b57adc3c966eb2567935
-X-GitHub-Login: ecarreras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158
+X-GitHub-Login: bbenoist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/virtualbox/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+- Updated vtk to v5.10.0 (latest tagged release)
+- Introduced a useQt4 option which allows to set the VTK_USE_QT option to true
+- Added a package named vtkWithQt4 in the all-packages list
 
-diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
-index 1c5063fc034b..ba01d8c4d41e 100644
---- a/pkgs/applications/virtualization/virtualbox/default.nix
-+++ b/pkgs/applications/virtualization/virtualbox/default.nix
-@@ -114,7 +114,7 @@ in stdenv.mkDerivation {
-     mkdir -p $out/share/icons/hicolor
-     for size in `ls -1 $libexec/icons`; do
-       mkdir -p $out/share/icons/hicolor/$size/apps
--      cp $libexec/icons/$size/*.png $out/share/icons/hicolor/$size/apps
-+      ln -s $libexec/icons/$size/*.png $out/share/icons/hicolor/$size/apps
-     done
-   '';
- 
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/158
+base-commit: ae7044a0010fa3fe0f88d937226a7463a0a7750f
