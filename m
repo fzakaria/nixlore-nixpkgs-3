@@ -1,8 +1,8 @@
 From: "bbenoist" <bbenoist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vtk: latest version + useQt4 option
-Date: Wed, 17 Oct 2012 11:47:52 +0000
-Message-ID: <158.closed.1350474472@nixpkgs.nixlore.dev>
+Date: Wed, 17 Oct 2012 11:47:59 +0000
+Message-ID: <158.reopened.1350474479@nixpkgs.nixlore.dev>
 In-Reply-To: <158@nixpkgs.nixlore.dev>
 References: <158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
