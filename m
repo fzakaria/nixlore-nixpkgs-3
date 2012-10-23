@@ -1,29 +1,15 @@
-From: "ecarreras" <ecarreras@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Fix xfce4 panel plugins
-Date: Mon, 22 Oct 2012 21:53:29 +0000
-Message-ID: <150.c9682269@nixpkgs.nixlore.dev>
-In-Reply-To: <150@nixpkgs.nixlore.dev>
-References: <150@nixpkgs.nixlore.dev>
+Subject: Re: Mostly blank screen after x-updates merge.
+Date: Tue, 23 Oct 2012 10:44:52 +0000
+Message-ID: <163.c9697581@nixpkgs.nixlore.dev>
+In-Reply-To: <163@nixpkgs.nixlore.dev>
+References: <163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150#issuecomment-9682269
-X-GitHub-Login: ecarreras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163#issuecomment-9697581
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok I'll fix it tomorrow.
-
-Sorry for this error.
-El 22/10/2012 22:25, "Vladimír Čunát" notifications@github.com va
-escriure:
-
-> gigolo fails to configure, because of a reference to /usr/bin/env. You
-> might have it on your system but here it's seen as a source of impurity.
-> The usual solution just to patch it easily: replace by something like
-> ${pkgs.coreutils}/bin/env.
-> 
-> http://hydra.nixos.org/job/nixpkgs/trunk/xfce48.gigolo
-> 
-> —
-> Reply to this email directly or view it on GitHubhttps://github.com/NixOS/nixpkgs/pull/150#issuecomment-9679143.
+Not having an ATI card, I can't really help here, but you could try if you have more luck with the proprietary driver (services.xserver.videoDriver = "ati_unfree"). Alternatively, as a workaround, you can try the VESA driver (services.xserver.videoDriver = "vesa").
