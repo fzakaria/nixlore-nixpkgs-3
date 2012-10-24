@@ -1,15 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update libdrm and mesa to fix https://github.com/NixOS/nixpkgs/issues/163
-Date: Wed, 24 Oct 2012 10:02:45 +0000
-Message-ID: <171.c9734120@nixpkgs.nixlore.dev>
-In-Reply-To: <171@nixpkgs.nixlore.dev>
-References: <171@nixpkgs.nixlore.dev>
+Subject: mysql and mariadb are bloated, probably due to static linking
+Date: Wed, 24 Oct 2012 11:25:19 +0000
+Message-ID: <172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171#issuecomment-9734120
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I at least merged the other part of ati-unfree patch https://github.com/NixOS/nixos/pull/39 from @MarcWeber. That one shouldn't be able to break other things.
+Our MySQL 5.1 build is 50 MiB, while 5.5 is 152 MiB. It's mostly in the bin directory, which is 110 MiB.  Apparently MySQL does some very bad static linking (for instance, the trivial MySQL utilities "replace" and "resolveip" are both almost 3 MiB).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/172
