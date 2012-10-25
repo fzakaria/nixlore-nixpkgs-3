@@ -1,19 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "falsifian" <falsifian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update libdrm and mesa to fix https://github.com/NixOS/nixpkgs/issues/163
-Date: Thu, 25 Oct 2012 12:17:11 +0000
-Message-ID: <171.c9775269@nixpkgs.nixlore.dev>
-In-Reply-To: <171@nixpkgs.nixlore.dev>
-References: <171@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Rolled back xf86-video-ati to 6.14.4.
+Date: Thu, 25 Oct 2012 18:23:42 +0000
+Message-ID: <175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171#issuecomment-9775269
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175
+X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I believe it's best to revert xf86-video-ati to the working version **in trunk** and apply this in the new x-updates.
+See https://github.com/NixOS/nixpkgs/issues/163 .
 
-The llvm dependency is really big. Perhaps only part is needed, otherwise the closures really grow a lot. And it seems real, some more text was on phoronix http://www.phoronix.com/scan.php?page=news_item&px=OTkwOQ
+6.14.6 requires a newer version of libdrm, which in turn requires a newer
+version of mesa.  I cheated and edited the generated default.nix file instead of
+re-generating it, since generate-expr-from-tarballs.pl complained of a collision
+between two tarballs providing different versions of xorg-server.
 
-Perhaps we could split it and only add llvm if it's needed (only the Gallium3D drivers AFAIK), but that's for the future updates... I don't believe llvm will become soon a hard dependency for any X apps in mainstream distros.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/175
+base-commit: 989a9f86361e3cd5907634f078f0e65cd110117d
