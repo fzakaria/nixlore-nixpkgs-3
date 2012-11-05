@@ -1,15 +1,17 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "pcapriotti" <pcapriotti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update google talk plugin to 3.10.2.0
-Date: Sun, 04 Nov 2012 09:40:09 +0000
-Message-ID: <179.merged.1352022009@nixpkgs.nixlore.dev>
-In-Reply-To: <179@nixpkgs.nixlore.dev>
-References: <179@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] new cabal packages
+Date: Mon, 05 Nov 2012 13:54:18 +0000
+Message-ID: <180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180
+X-GitHub-Login: pcapriotti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d23c7564c7eb0095d4f14c4a882b2e1c3bc8e507.
+Added optparse-applicative and its test dependency test-framework-th-prime.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/180
+base-commit: 234b4affa381b1900fadec83aca42b9211777ccc
