@@ -1,15 +1,17 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] new cabal packages
-Date: Mon, 05 Nov 2012 15:16:34 +0000
-Message-ID: <180.merged.1352128594@nixpkgs.nixlore.dev>
-In-Reply-To: <180@nixpkgs.nixlore.dev>
-References: <180@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] Update default Haskell environment to Haskell Platform 2012.4.0.0.
+Date: Tue, 06 Nov 2012 17:08:57 +0000
+Message-ID: <182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f252c7ffce611dec7b20fbc14130eb3b4141e26.
+The most significant change brought by this update is that we now use GHC version 7.4.2 by default.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/182
+base-commit: 4ab06e5c24de4c0cabbdc9dfc11f81eae912f94f
