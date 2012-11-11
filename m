@@ -1,69 +1,70 @@
 From: =?utf-8?q?Cillian_de_R=C3=B3iste?= <goibhniu@fsfe.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] Add python-rsvg
-Date: Sun, 11 Nov 2012 17:23:18 +0000
-Message-ID: <186.patch.d900c8630240@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] Add key-mon
+Date: Sun, 11 Nov 2012 17:23:19 +0000
+Message-ID: <186.patch.27f3a417540c@nixpkgs.nixlore.dev>
 In-Reply-To: <186@nixpkgs.nixlore.dev>
 References: <186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186/commits/d900c8630240ceb80b225939f8b750cd3bc2276b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186/commits/27f3a417540c368eee9fcfbb35233897b255acc3
 X-GitHub-Login: cillianderoiste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this is required by solfrege, key-mon, and probably many more gtk applications
+a utility to show live keyboard and mouse status for teaching and screencasts
 ---
- .../gnome-2/bindings/python-rsvg/default.nix  | 29 +++++++++++++++++++
- pkgs/desktops/gnome-2/default.nix             |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/desktops/gnome-2/bindings/python-rsvg/default.nix
+ pkgs/applications/video/key-mon/default.nix | 30 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/applications/video/key-mon/default.nix
 
-diff --git a/pkgs/desktops/gnome-2/bindings/python-rsvg/default.nix b/pkgs/desktops/gnome-2/bindings/python-rsvg/default.nix
+diff --git a/pkgs/applications/video/key-mon/default.nix b/pkgs/applications/video/key-mon/default.nix
 new file mode 100644
-index 000000000000..c09ed74a97c0
+index 000000000000..7d0256ae455d
 --- /dev/null
-+++ b/pkgs/desktops/gnome-2/bindings/python-rsvg/default.nix
-@@ -0,0 +1,29 @@
-+{ stdenv, fetchurl, gnome, librsvg, pkgconfig, pygtk, python }:
++++ b/pkgs/applications/video/key-mon/default.nix
+@@ -0,0 +1,30 @@
++{ stdenv, fetchurl, buildPythonPackage, gnome, librsvg, makeWrapper, pygtk
++, pythonPackages }:
 +
-+stdenv.mkDerivation rec {
-+  version = "2.32";
-+  name = "python-rsvg-${version}";
++buildPythonPackage rec {
++  name = "key-mon-${version}";
++  version = "1.13";
++  namePrefix = "";
 +
 +  src = fetchurl {
-+    url = "mirror://gnome/sources/gnome-python-desktop/${version}/gnome-python-desktop-${version}.0.tar.gz";
-+    sha256 = "1xhh3h1qdnimydvv55pmqwyzjchhjwfvp951sjlq0180kskqrlj5";
++    url = "http://key-mon.googlecode.com/files/${name}.tar.gz";
++    sha256 = "02h7lcnyqwyqsycd1vlvl11ms81v0zmr9p0pfyl5gmzry9dj7imj";
 +  };
 +
-+  configurePhase = ''
-+    sed -e "s@{PYTHONDIR}/gtk-2.0@{PYTHONDIR}/@" -i rsvg/wscript 
-+    python waf configure --enable-modules=rsvg --prefix=$out 
-+  '';
++  propagatedBuildInputs =
++    [ gnome.python_rsvg librsvg makeWrapper pygtk pythonPackages.xlib ];
 +
-+  buildPhase = "python waf build";
++  doCheck = false;
 +
-+  installPhase = "python waf install";
-+
-+  buildInputs = [ gnome.gnome_python librsvg pkgconfig pygtk python ];
++  postInstall = ''
++      wrapProgram $out/bin/key-mon --prefix GDK_PIXBUF_MODULE_FILE : \
++      ${librsvg}/lib/gdk-pixbuf/loaders.cache
++    '';
 +
 +  meta = with stdenv.lib; {
-+    homepage = "http://www.pygtk.org";
-+    description = "The rsvg python module";
-+    license = licenses.lgpl21;
++    homepage = http://code.google.com/p/key-mon;
++    description = "Utility to show live keyboard and mouse status for teaching and screencasts";
++    license = licenses.asl20;
 +    maintainers = [ maintainers.goibhniu ];
 +  };
 +}
-diff --git a/pkgs/desktops/gnome-2/default.nix b/pkgs/desktops/gnome-2/default.nix
-index 36d0860caa5d..38ae4c015342 100644
---- a/pkgs/desktops/gnome-2/default.nix
-+++ b/pkgs/desktops/gnome-2/default.nix
-@@ -58,6 +58,8 @@
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 77f7e77dfe1c..779ba16f4206 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7295,6 +7295,8 @@ let
  
-   libbonoboui = callPackage ./platform/libbonoboui { };
+   kermit = callPackage ../tools/misc/kermit { };
  
-+  python_rsvg = callPackage ./bindings/python-rsvg { };
++  keymon = callPackage ../applications/video/key-mon { };
 +
-   at_spi = callPackage ./platform/at-spi { };
- 
-   gtkhtml = callPackage ./platform/gtkhtml { };
+   kino = callPackage ../applications/video/kino {
+     inherit (gnome) libglade;
+   };
