@@ -1,23 +1,41 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: =?utf-8?q?Cillian_de_R=C3=B3iste?= <goibhniu@fsfe.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Pure Python Proposal: add --no-deps to builder and set allow-hosts=None
-Date: Sun, 11 Nov 2012 15:42:24 +0000
-Message-ID: <185@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Add system distutils.cfg to disallow all hosts
+Date: Sun, 11 Nov 2012 15:42:25 +0000
+Message-ID: <185.patch.766e6b26b255@nixpkgs.nixlore.dev>
+In-Reply-To: <185@nixpkgs.nixlore.dev>
+References: <185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185/commits/766e6b26b255fba995c7ffc4cc25cc188a845be4
 X-GitHub-Login: cillianderoiste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently the default python builder calls easy_install, which will download the dependencies for the package on the fly. This is impure. Also @garbas mentioned that this makes it impossible to deal with circular dependencies e.g. Zope2 and Products.StandardCacheManagers.
-
-Adding --no-deps to the easy_install command stops it from trying to resolve dependencies. The package will be installed on its own. Dependencies will need to be explicitly specified in the nix expression for it to work correctly (this will break loads of the python packages currently in nixpkgs).
-
-Setting "allow_hosts = None" has a similar effect except that the package will fail to install with an error which shows the missing dependency. This does not help in cases where there are circular dependencies.
-
-Neither of these settings should have any effect on python developers who use virtualenv to install packages outside of nixpkgs for development.
-
+Prevent distutils, easy_install etc. from downloading dependencies
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/185
-base-commit: 5406e025943ef1db716cd14b08836f21a01621ef
+ pkgs/development/interpreters/python/2.7/default.nix   | 1 +
+ pkgs/development/interpreters/python/2.7/distutils.cfg | 2 ++
+ 2 files changed, 3 insertions(+)
+ create mode 100644 pkgs/development/interpreters/python/2.7/distutils.cfg
+
+diff --git a/pkgs/development/interpreters/python/2.7/default.nix b/pkgs/development/interpreters/python/2.7/default.nix
+index 098603105410..95630809b9fc 100644
+--- a/pkgs/development/interpreters/python/2.7/default.nix
++++ b/pkgs/development/interpreters/python/2.7/default.nix
+@@ -74,6 +74,7 @@ let
+     postInstall =
+       ''
+         rm -rf "$out/lib/python${majorVersion}/test"
++        cp ${./distutils.cfg} "$out/lib/python${majorVersion}/distutils/distutils.cfg"
+       '';
+ 
+     passthru = {
+diff --git a/pkgs/development/interpreters/python/2.7/distutils.cfg b/pkgs/development/interpreters/python/2.7/distutils.cfg
+new file mode 100644
+index 000000000000..3bcb95066a0b
+--- /dev/null
++++ b/pkgs/development/interpreters/python/2.7/distutils.cfg
+@@ -0,0 +1,2 @@
++[easy_install]
++allow_hosts = None
