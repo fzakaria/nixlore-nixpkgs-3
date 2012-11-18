@@ -1,30 +1,15 @@
-From: "Alexander Foremny" <alexanderforemny@gmail.com>
+From: "viric" <viric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix xf86-video-sis
-Date: Sun, 18 Nov 2012 19:21:55 +0000
-Message-ID: <189.patch.58d68427c668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix xf86-video-sis
+Date: Sun, 18 Nov 2012 19:24:27 +0000
+Message-ID: <189.merged.1353266667@nixpkgs.nixlore.dev>
 In-Reply-To: <189@nixpkgs.nixlore.dev>
 References: <189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189/commits/58d68427c6680ee576b26a9c8421a1a8e1d27407
-X-GitHub-Login: aforemny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189
+X-GitHub-Login: viric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/x11/xorg/overrides.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index d34ccce7fe99..71a40d871bef 100644
---- a/pkgs/servers/x11/xorg/overrides.nix
-+++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -158,6 +158,7 @@ in
-   };
- 
-   xf86videosis = attrs: attrs // {
-+    NIX_CFLAGS_COMPILE = "-I${xorg.pixman}/include/pixman-1";
-     buildInputs = attrs.buildInputs ++ [xorg.glproto args.mesa];
-   };
- 
+Merged into master as 6b5c3ad453ba6ae6cbbf1ffb7f0e33bc38c5155d.
