@@ -1,43 +1,28 @@
-From: "Malcolm Matalka" <malcolm.matalka@klarna.com>
+From: "aforemny" <aforemny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Support installing findlib
-Date: Fri, 16 Nov 2012 12:42:42 +0000
-Message-ID: <187.patch.5ff6be922416@nixpkgs.nixlore.dev>
-In-Reply-To: <187@nixpkgs.nixlore.dev>
-References: <187@nixpkgs.nixlore.dev>
+Subject: xf86-video-sis broken
+Date: Sun, 18 Nov 2012 19:07:16 +0000
+Message-ID: <188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187/commits/5ff6be922416a738eed6480c24c75309fdb07ef3
-X-GitHub-Login: orbitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188
+X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ocaml/findlib/default.nix           | 1 -
- pkgs/development/tools/ocaml/findlib/install_topfind.patch | 4 ++--
- 2 files changed, 2 insertions(+), 3 deletions(-)
+I just noticed that the `xf86-video-sis` package is broken due to a relocation of the file `pixman.h` which is now in `${pixman}/include/pixman-1/pixman.h` instead of `${pixman}/include/pixman.h`.
 
-diff --git a/pkgs/development/tools/ocaml/findlib/default.nix b/pkgs/development/tools/ocaml/findlib/default.nix
-index 0291e47f6127..aee0040f8159 100644
---- a/pkgs/development/tools/ocaml/findlib/default.nix
-+++ b/pkgs/development/tools/ocaml/findlib/default.nix
-@@ -15,7 +15,6 @@ stdenv.mkDerivation {
-   buildInputs = [m4 ncurses ocaml];
- 
-   patches = [ ./ldconf.patch ./install_topfind.patch ];
--  patchFlags = "-p0";
- 
-   dontAddPrefix=true;
- 
-diff --git a/pkgs/development/tools/ocaml/findlib/install_topfind.patch b/pkgs/development/tools/ocaml/findlib/install_topfind.patch
-index 03eefb54cb14..4729885bcefe 100644
---- a/pkgs/development/tools/ocaml/findlib/install_topfind.patch
-+++ b/pkgs/development/tools/ocaml/findlib/install_topfind.patch
-@@ -1,5 +1,5 @@
----- src/findlib/Makefile
--+++ src/findlib/Makefile
-+--- findlib-1.3.3/src/findlib/Makefile
-++++ findlib-1.3.3/src/findlib/Makefile
- @@ -82,7 +82,7 @@ clean:
-  install: all
-  	mkdir -p "$(prefix)$(OCAML_SITELIB)/$(NAME)"
+I was able to fix the build by adding the environment variable
+```
+XORG_CFLAGS="-I${xorgserver}/include/xorg -I${pixman}/include/pixman-1"
+```
+to the xf86videosis attribute set in `<nixpkgs>/pkgs/servers/x11/xorg/default.nix`, however I feel that this is not really a solution but rather a work-around.
+
+I hope this proves useful in resolving the issue because I'd be very interested in seeing how to fix this the right way.
+
+I tried not only with the versions of `pixman` and `xf86-video-sis` in master but also with `pixman-0.28.0` and `xf86-video-sis-0.10.7`, but the work-around described above still is required.
+
+In case I can help by supplying additional information please let me know.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/188
