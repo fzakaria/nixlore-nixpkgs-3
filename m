@@ -1,30 +1,21 @@
-From: "mpashton" <mpashton@users.noreply.github.com>
+From: "jcumming" <jcumming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Updated version of abcde to 2.5.4
-Date: Tue, 20 Nov 2012 21:53:34 +0000
-Message-ID: <178.c10574899@nixpkgs.nixlore.dev>
-In-Reply-To: <178@nixpkgs.nixlore.dev>
-References: <178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Make the gamin patches local.
+Date: Tue, 20 Nov 2012 22:46:10 +0000
+Message-ID: <146.c10577331@nixpkgs.nixlore.dev>
+In-Reply-To: <146@nixpkgs.nixlore.dev>
+References: <146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178#issuecomment-10574899
-X-GitHub-Login: mpashton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146#issuecomment-10577331
+X-GitHub-Login: jcumming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cheers!
+> @jcumming, this patch cannot be merged automatically. I guess, someone else messed with the expression in the meantime. Can you check whether the patch is still necessary and re-base it to the current version of Nixpkgs if that's the case?
 
-abcde is a program for ripping CDs. It's especially good at whole-CD rips
-to FLAC.
+Heh. The conflict comes from commit 7dd1e71c
 
-On Tue, Nov 20, 2012 at 12:41 PM, Peter Simons notifications@github.comwrote:
+I'm not sure if the right thing is to take a local copy of the one patch, or to keep the infrastructure around to track a patch series, should the need arise. 
 
-> This patch looks good to me. Not sure what that's worth, though, since I
-> don't know much about abcdef. I guess, I'll just take a leap of faith.
-> 
-> —
-> Reply to this email directly or view it on GitHubhttps://github.com/NixOS/nixpkgs/pull/178#issuecomment-10572025.
-
-## 
-
-Quidquid latine dictum sit, altum viditur.
+It works now, so I'm happy to close.
