@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix sort in lists.nix
-Date: Thu, 22 Nov 2012 05:34:43 +0000
-Message-ID: <190.merged.1353562483@nixpkgs.nixlore.dev>
-In-Reply-To: <190@nixpkgs.nixlore.dev>
-References: <190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Pure Python Proposal: add --no-deps to builder and set allow-hosts=None
+Date: Thu, 22 Nov 2012 10:45:29 +0000
+Message-ID: <185.c10630423@nixpkgs.nixlore.dev>
+In-Reply-To: <185@nixpkgs.nixlore.dev>
+References: <185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185#issuecomment-10630423
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cae78ef3e3fd60315fead62da9ef7939039203fc.
+clearly there are going to be bugs, but mostly because we didn't define dependencies in the first place. so its pure luck that this things are working now. 
+
+should i press merge button? :)
