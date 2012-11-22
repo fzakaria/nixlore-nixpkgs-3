@@ -1,20 +1,22 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Pure Python Proposal: add --no-deps to builder and set allow-hosts=None
-Date: Thu, 22 Nov 2012 15:56:35 +0000
-Message-ID: <185.c10638445@nixpkgs.nixlore.dev>
+Date: Thu, 22 Nov 2012 16:27:05 +0000
+Message-ID: <185.c10639334@nixpkgs.nixlore.dev>
 In-Reply-To: <185@nixpkgs.nixlore.dev>
 References: <185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185#issuecomment-10638445
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185#issuecomment-10639334
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- offline distutils:
+tnx for clearing it up to me.
 
-For the record @shlevy clarified the situation on IRC, if I understand correctly: unless you have explicitly enabled chroot builds in your configuration it is possible for builders to download stuff on your local system, but Hydra will not do this. This means the risk of breaking things is considerably reduced. It also makes the distutils patch less interesting. I guess it's better to have it though, since it is a cross platform way to prevent easy_install from downloading dependencies.
-- X with mesa: 
+next steps: 
+- merge chaoflow/py/pdb and chaoflow/py/pth-create into python-pure
+- remove --no-deps and create buildPythonPkgWithoutDeps builder which uses --no-deps
+- check if mesa builds
 
-Mesa depends on python (for building, I think), so if we get something wrong we could potentially break Xorg, so we definitely want to avoid that.
+would that be it to get this merged in?
