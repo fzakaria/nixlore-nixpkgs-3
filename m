@@ -1,27 +1,21 @@
-From: "chaoflow" <chaoflow@users.noreply.github.com>
+From: "aforemny" <aforemny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Pure Python Proposal: add --no-deps to builder and set allow-hosts=None
-Date: Sat, 24 Nov 2012 17:00:48 +0000
-Message-ID: <185.c10679608@nixpkgs.nixlore.dev>
-In-Reply-To: <185@nixpkgs.nixlore.dev>
-References: <185@nixpkgs.nixlore.dev>
+Subject: Re: Spotify broken
+Date: Sat, 24 Nov 2012 18:34:34 +0000
+Message-ID: <195.c10682100@nixpkgs.nixlore.dev>
+In-Reply-To: <195@nixpkgs.nixlore.dev>
+References: <195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185#issuecomment-10679608
-X-GitHub-Login: chaoflow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195#issuecomment-10682100
+X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The python-rework jobset is here:
-http://hydra.nixos.org/jobset/nixpkgs/python-rework
+I am assuming that `libnss3.so.1d` is loaded by the spotify program instead of the dynamic linker, because this doesn't change the error message.
 
-I just merged channel-nixos again, which reflects what is currently
-available in the nixos-unstable channel. Therefore there are running
-builds again.
+```
+$ LD_PRELOAD=/nix/store/.../lib/libnss3.so.1d spotify
+```
 
-## 
-
-Florian Friesdorf flo@chaoflow.net
-  GPG FPR: 7A13 5EEE 1421 9FC2 108D  BAAF 38F8 99A3 0C45 F083
-Jabber/XMPP: flo@chaoflow.net
-IRC: chaoflow on freenode,ircnet,blafasel,OFTC
+Is this correct? Then it would be necessary to replace dlopen by a wrapper function I guess. Is this what you suggested?
