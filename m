@@ -1,18 +1,17 @@
-From: "chaoflow" <chaoflow@users.noreply.github.com>
+From: "aforemny" <aforemny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Pure Python Proposal: add --no-deps to builder and set allow-hosts=None
-Date: Sat, 24 Nov 2012 22:42:19 +0000
-Message-ID: <185.c10684729@nixpkgs.nixlore.dev>
-In-Reply-To: <185@nixpkgs.nixlore.dev>
-References: <185@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Despotify
+Date: Sun, 25 Nov 2012 12:58:20 +0000
+Message-ID: <196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185#issuecomment-10684729
-X-GitHub-Login: chaoflow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196
+X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I messed up the inclusion of offlineDistutils in buildPythonPackage, fixed now:
-https://github.com/chaoflow/nixpkgs/commit/326c525a527af41242dc2035f32c46df4df32380
+This adds the despotify library along with some proof-of-concept clients which are already quite useful. A Spotify premium account is necessary for using the clients, but the library and program is open source.
 
-We are down to 290 failing packages.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/196
+base-commit: 4199b9e80a0cbdfba039e4fa311035e6bbdeb8ed
