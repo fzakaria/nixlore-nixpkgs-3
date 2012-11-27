@@ -1,17 +1,20 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "bbenoist" <bbenoist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Pure Python Proposal: add --no-deps to builder and set allow-hosts=None
-Date: Tue, 27 Nov 2012 23:26:59 +0000
-Message-ID: <185.c10782581@nixpkgs.nixlore.dev>
-In-Reply-To: <185@nixpkgs.nixlore.dev>
-References: <185@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Fixes and updates on qt-4.8, qtcreator, opera, dia and geany
+Date: Tue, 27 Nov 2012 23:37:47 +0000
+Message-ID: <199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185#issuecomment-10782581
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199
+X-GitHub-Login: bbenoist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In four packages we needed to add pythonPackages.setuptools as an additional buildInput. I'm afraid I don't understand what has changed here, or even how adding setuptools fixes the errors.
+This pull request contains some fixes for the following packages:
+- qt-4.8: I simply added an option allowing to build qt with the -developer-build configure argument.
+- qtcreator: I updated it to 2.6.0 and fixed the QmlDesigner plugin build.
+- opera, dia and geany: Removed the obsolete $out/share/icons/hicolor/icon-theme.cache file. This file creates collisions between multiple packages when used together.
 
-PyCurl builds after moving the preConfigure command into the installCommand, I suppose we lost preConfigure and postConfigure in 74d963c6, do we need them?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/199
+base-commit: d00afb644fc5bf3e8038fe817e181b85e53a285a
