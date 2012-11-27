@@ -1,26 +1,19 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing dependency in groff
-Date: Tue, 27 Nov 2012 14:17:08 +0000
-Message-ID: <106.c10759277@nixpkgs.nixlore.dev>
-In-Reply-To: <106@nixpkgs.nixlore.dev>
-References: <106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Pure Python Proposal: add --no-deps to builder and set allow-hosts=None
+Date: Tue, 27 Nov 2012 22:29:31 +0000
+Message-ID: <185.c10780513@nixpkgs.nixlore.dev>
+In-Reply-To: <185@nixpkgs.nixlore.dev>
+References: <185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106#issuecomment-10759277
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185#issuecomment-10780513
+X-GitHub-Login: cillianderoiste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@noahl, when you say that the builder "complained", do you mean that the build actually failed? Or did it just issue a warning? If at all possible, could you please provide a log of the exact build output? 
+I made a better attempt to figure out what was broken in python-rework compared to nixpkgs trunk: 
 
-I'm asking because the build of `groff` should succeed without having makenfo installed. The source tarball contains pre-compiled info files:
+https://gist.github.com/4157564
 
-```
-groff-1.20.1/doc/groff.info-2
-groff-1.20.1/doc/groff.info-1
-groff-1.20.1/doc/groff.info
-groff-1.20.1/doc/groff.info-3
-```
-
-When makeinfo isn't available, these files are just copied into place without being rebuilt. The build issuses a warning about this, but it will succeed anyway.
+Unless I made a mistake there, once we have python27Packages.pycurl and salut_a_toi fixed, I'm happy to merge.
