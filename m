@@ -1,31 +1,47 @@
-From: "Jack Cummings" <jack@mudshark.org>
+From: "chaoflow" <chaoflow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Need pthread_cancel for zdb to work properly. Add -lgcc_s.
-Date: Tue, 27 Nov 2012 05:35:57 +0000
-Message-ID: <198.patch.4775e71049fc@nixpkgs.nixlore.dev>
-In-Reply-To: <198@nixpkgs.nixlore.dev>
-References: <198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Pure Python Proposal: add --no-deps to builder and set allow-hosts=None
+Date: Tue, 27 Nov 2012 10:14:55 +0000
+Message-ID: <185.c10752350@nixpkgs.nixlore.dev>
+In-Reply-To: <185@nixpkgs.nixlore.dev>
+References: <185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198/commits/4775e71049fc1e69a06d91aa48bfb148bfa8b2c0
-X-GitHub-Login: jcumming
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185#issuecomment-10752350
+X-GitHub-Login: chaoflow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/zfs/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+cillianderoiste notifications@github.com writes:
 
-diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
-index 1768581d8f96..19f9a5d40ec9 100644
---- a/pkgs/os-specific/linux/zfs/default.nix
-+++ b/pkgs/os-specific/linux/zfs/default.nix
-@@ -11,6 +11,8 @@ stdenv.mkDerivation {
- 
-   buildInputs = [ kernel spl perl autoconf automake libtool zlib libuuid coreutils ];
- 
-+  # for zdb to get the rpath to libgcc_s, needed for pthread_cancel to work
-+  NIX_CFLAGS_LINK = "-lgcc_s";
-   NIX_CFLAGS_COMPILE = "-I${kernel}/lib/modules/${kernel.modDirVersion}/build/include/generated";
- 
-   preConfigure = ''
+> I think that the vast majority of the packages are also failing (or
+> not being built) by hydra in trunk. I tried to work out which packages
+> are being built from trunk and are not breaking in trunk and I ended
+> up with only the following breakages:
+> 
+> bittorrent-5.2.2 calibre-0.8.51 python-pycurl-7.19.0 XtreemFS-1.3.0 
+> 
+> This is also not right, XtreemFS breaks in trunk too and there must be
+> more, but I had a look at some of these. We could dump bittorrent
+> anyway since upstream has changed to a non-free license and the
+> tarball is also no longer available.
+
+I upgraded XtreemFS to 1.4 which builds again.
+
+> Calibre is very interesting:
+> 
+> http://hydra.nixos.org/build/3374297
+> (..)
+> Any ideas how to fix that? Should we be using the recursive-pth loader
+> to fix up the python module paths before running `python setup.py
+> install`?
+
+Pretty sure that you only need to include setuptools in the build
+dependencies.
+
+## 
+
+Florian Friesdorf flo@chaoflow.net
+  GPG FPR: 7A13 5EEE 1421 9FC2 108D  BAAF 38F8 99A3 0C45 F083
+Jabber/XMPP: flo@chaoflow.net
+IRC: chaoflow on freenode,ircnet,blafasel,OFTC
