@@ -1,65 +1,67 @@
 From: "Baptist BENOIST" <return_0@live.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] qtcreator: Build QmlDesigner Plugin
-Date: Tue, 27 Nov 2012 23:37:50 +0000
-Message-ID: <199.patch.876b1c1cac74@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] opera|dia|geany: remove the obsolete share/icons/hicolor/icon-theme.cache file
+Date: Tue, 27 Nov 2012 23:37:51 +0000
+Message-ID: <199.patch.82bdf7c8d9e5@nixpkgs.nixlore.dev>
 In-Reply-To: <199@nixpkgs.nixlore.dev>
 References: <199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199/commits/876b1c1cac74f5c247c29e91a012fc8315f604dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199/commits/82bdf7c8d9e537b18a06a4acaf1edd400112e846
 X-GitHub-Login: bbenoist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building of this plugin required qt's private headers.
-See http://qt.gitorious.org/qt-creator/qt-creator/blobs/master/README for more.
+This file should normally require a gtk-update-icon-cache -q /usr/share/icons/hicolor command
+It have no reasons to exist in a redistribuable package
 ---
- pkgs/development/qtcreator/default.nix | 9 ++++++---
- pkgs/top-level/all-packages.nix        | 4 ++++
- 2 files changed, 10 insertions(+), 3 deletions(-)
+ pkgs/applications/editors/geany/default.nix             | 4 ++++
+ pkgs/applications/graphics/dia/default.nix              | 4 ++++
+ pkgs/applications/networking/browsers/opera/default.nix | 4 ++++
+ 3 files changed, 12 insertions(+)
 
-diff --git a/pkgs/development/qtcreator/default.nix b/pkgs/development/qtcreator/default.nix
-index 2713070ecb4c..60ff5ede75a0 100644
---- a/pkgs/development/qtcreator/default.nix
-+++ b/pkgs/development/qtcreator/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, qt4 }:
-+{ stdenv, fetchurl, qt4_for_qtcreator }:
- 
- let
-   version = "2.6.0";
-@@ -12,13 +12,16 @@ stdenv.mkDerivation rec {
-     md5 = "9bf01098f84a0fe930b2718d11124204";
-   };
- 
--  buildInputs = [ qt4 ];
-+  buildInputs = [ qt4_for_qtcreator ];
- 
-   doCheck = false;
+diff --git a/pkgs/applications/editors/geany/default.nix b/pkgs/applications/editors/geany/default.nix
+index 1c08dc6db8d7..289cf7ff8d63 100644
+--- a/pkgs/applications/editors/geany/default.nix
++++ b/pkgs/applications/editors/geany/default.nix
+@@ -18,6 +18,10 @@ stdenv.mkDerivation rec {
  
    enableParallelBuilding = true;
  
--  preConfigure = "qmake";
-+  preConfigure = ''
-+    qmake -spec linux-g++ "QT_PRIVATE_HEADERS=${qt4_for_qtcreator}/include" qtcreator.pro
-+  '';
++  # This file should normally require a gtk-update-icon-cache -q /usr/share/icons/hicolor command
++  # It have no reasons to exist in a redistribuable package
++  postInstall = "rm $out/share/icons/hicolor/icon-theme.cache";
 +
-   installFlags = "INSTALL_ROOT=$(out)";
+   meta = {
+     description = "A GTK2 small and ligthweight IDE.";
+     longDescription = ''
+diff --git a/pkgs/applications/graphics/dia/default.nix b/pkgs/applications/graphics/dia/default.nix
+index 7662d64e9de7..769acd2a3b6f 100644
+--- a/pkgs/applications/graphics/dia/default.nix
++++ b/pkgs/applications/graphics/dia/default.nix
+@@ -22,6 +22,10 @@ stdenv.mkDerivation rec {
+ 
+   patches = [ ./glib-top-level-header.patch ];
+ 
++  # This file should normally require a gtk-update-icon-cache -q /usr/share/icons/hicolor command
++  # It have no reasons to exist in a redistribuable package
++  postInstall = "rm $out/share/icons/hicolor/icon-theme.cache";
++
+   meta = {
+     description = "Gnome Diagram drawing software";
+     homepage = http://live.gnome.org/Dia;
+diff --git a/pkgs/applications/networking/browsers/opera/default.nix b/pkgs/applications/networking/browsers/opera/default.nix
+index d7a8ac51a061..e03f07c1e23a 100644
+--- a/pkgs/applications/networking/browsers/opera/default.nix
++++ b/pkgs/applications/networking/browsers/opera/default.nix
+@@ -73,6 +73,10 @@ stdenv.mkDerivation rec {
+   postFixup = ''
+     oldRPATH=`patchelf --print-rpath $out/lib/opera/opera`
+     patchelf --set-rpath $oldRPATH:${cups}/lib $out/lib/opera/opera
++
++    # This file should normally require a gtk-update-icon-cache -q /usr/share/icons/hicolor command
++    # It have no reasons to exist in a redistribuable package
++    rm $out/share/icons/hicolor/icon-theme.cache
+     '';
  
    meta = {
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e5945703c6c9..df5b806de85c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4795,6 +4795,10 @@ let
-     gst_plugins_base = null;
-   };
- 
-+  qt4_for_qtcreator = qt48.override {
-+    developerBuild = true;
-+  };
-+
-   qtscriptgenerator = callPackage ../development/libraries/qtscriptgenerator { };
- 
-   quesoglc = callPackage ../development/libraries/quesoglc { };
