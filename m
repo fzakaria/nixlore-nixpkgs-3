@@ -1,15 +1,20 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] flactag-2.0.4, unac-1.7.0, libmusicbrainz-5.0.1, and asciidoc-8.6.7
-Date: Wed, 28 Nov 2012 09:20:24 +0000
-Message-ID: <152.c10795613@nixpkgs.nixlore.dev>
-In-Reply-To: <152@nixpkgs.nixlore.dev>
-References: <152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Pure Python Proposal: add --no-deps to builder and set allow-hosts=None
+Date: Wed, 28 Nov 2012 09:53:49 +0000
+Message-ID: <185.c10796577@nixpkgs.nixlore.dev>
+In-Reply-To: <185@nixpkgs.nixlore.dev>
+References: <185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152#issuecomment-10795613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185#issuecomment-10796577
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jcumming, I wonder what the state of this pull request is? Would you still like those changes merged?
+> PyCurl builds after moving the preConfigure command into the
+> install-Command, I suppose we lost preConfigure and postConfigure
+> in 74d963c, do we need them?
+
+I think we do. All other builders in Nixpkgs (that I know of) support
+these mechanisms. It would be bad for Python to be the only exception.
