@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "antono" <antono@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update plowshare to plowshare4-git20121126.e7e4480
-Date: Fri, 30 Nov 2012 11:45:28 +0000
-Message-ID: <200.closed.1354275928@nixpkgs.nixlore.dev>
-In-Reply-To: <200@nixpkgs.nixlore.dev>
-References: <200@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] Arduino-core + inotool.org
+Date: Sat, 01 Dec 2012 02:02:15 +0000
+Message-ID: <205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205
+X-GitHub-Login: antono
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/205
+base-commit: 4b2e8aa30eea3a7f8d58014146c1d8cf0d7df6d8
