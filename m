@@ -1,15 +1,15 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Preparing for GStreamer 1.0
-Date: Mon, 03 Dec 2012 13:51:01 +0000
-Message-ID: <90.closed.1354542661@nixpkgs.nixlore.dev>
-In-Reply-To: <90@nixpkgs.nixlore.dev>
-References: <90@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Pure Python Proposal: add --no-deps to builder and set allow-hosts=None
+Date: Tue, 04 Dec 2012 10:14:54 +0000
+Message-ID: <185.c10991062@nixpkgs.nixlore.dev>
+In-Reply-To: <185@nixpkgs.nixlore.dev>
+References: <185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185#issuecomment-10991062
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+lets merge! :100:
