@@ -1,12 +1,12 @@
 From: "Florian Friesdorf" <flo@chaoflow.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/47] fix python module builder
-Date: Wed, 05 Dec 2012 10:59:33 +0000
-Message-ID: <206.patch.ccb5d0fc1972@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/47] fix python module builder
+Date: Wed, 05 Dec 2012 10:59:34 +0000
+Message-ID: <206.patch.bdccb5417bc5@nixpkgs.nixlore.dev>
 In-Reply-To: <206@nixpkgs.nixlore.dev>
 References: <206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206/commits/ccb5d0fc19729a0b25cd550086320e76e6b1da69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206/commits/bdccb5417bc50831ded45d0a7d56729caae0c828
 X-GitHub-Login: chaoflow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
