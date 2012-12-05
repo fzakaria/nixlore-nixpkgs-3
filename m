@@ -1,31 +1,39 @@
 From: =?utf-8?q?Cillian_de_R=C3=B3iste?= <goibhniu@fsfe.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/47] #185 fix salut_a_toi
-Date: Wed, 05 Dec 2012 10:59:40 +0000
-Message-ID: <206.patch.a5d55021002b@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/47] #185 Fix pycurl
+Date: Wed, 05 Dec 2012 10:59:41 +0000
+Message-ID: <206.patch.671bf5b4d706@nixpkgs.nixlore.dev>
 In-Reply-To: <206@nixpkgs.nixlore.dev>
 References: <206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206/commits/a5d55021002ba23028949e09e4e7ce3c2a152c9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206/commits/671bf5b4d706b95db4059abe19ac99178326830e
 X-GitHub-Login: chaoflow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Moving the preConfigure command into the installCommand 'fixes' pycurl.
 ---
- .../networking/instant-messengers/salut-a-toi/default.nix       | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/python-packages.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/salut-a-toi/default.nix b/pkgs/applications/networking/instant-messengers/salut-a-toi/default.nix
-index c35101bb874f..98a3ac55fad0 100644
---- a/pkgs/applications/networking/instant-messengers/salut-a-toi/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/salut-a-toi/default.nix
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
-   buildInputs = with pythonPackages; 
-     [
-       python twisted urwid beautifulsoup wxPython distribute pygobject
--      wokkel pythonDBus pyfeed wrapPython
-+      wokkel pythonDBus pyfeed pythonPackages.setuptools wrapPython
-     ];
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 22fc3ac5b69c..aa41bb54d66f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1852,12 +1852,11 @@ let pythonPackages = python.modules // rec {
  
-   configurePhase = ''
+     doCheck = false;
+ 
+-    preConfigure = ''
+-      substituteInPlace setup.py --replace '--static-libs' '--libs'
++    installCommand = ''
++       substituteInPlace setup.py --replace '--static-libs' '--libs'
++       python setup.py install --prefix=$out
+     '';
+ 
+-    installCommand = "python setup.py install --prefix=$out";
+-
+     meta = {
+       homepage = http://pycurl.sourceforge.net/;
+       description = "Python wrapper for libcurl";
