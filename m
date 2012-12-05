@@ -1,34 +1,59 @@
-From: "chaoflow" <chaoflow@users.noreply.github.com>
+From: "Florian Friesdorf" <flo@chaoflow.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/47] python pureness, cleanup, and enable pth loaders (setuptoolsSite, recursivePthLoader)
-Date: Wed, 05 Dec 2012 10:59:12 +0000
-Message-ID: <206@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/47] python: make pdb.py available as bin/pdb and bin/pdb${python.majorVersion}
+Date: Wed, 05 Dec 2012 10:59:13 +0000
+Message-ID: <206.patch.3665e0290175@nixpkgs.nixlore.dev>
+In-Reply-To: <206@nixpkgs.nixlore.dev>
+References: <206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206/commits/3665e02901759cb584b383306cbba867a25918ff
 X-GitHub-Login: chaoflow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request targets changes discussed at and supersedes https://github.com/NixOS/nixpkgs/pull/185:
-- always-unzip eggs 
-- make installCommand easily overridable for circular dependencies
-- make distutils offline during installation, provide this offlineDistutils for optional later usage
-
-beyond that a summary of changes:
-- cleanup of python packages: enable more tests, some updates, switch more packages to buildPythonPackage
-- pdb available as bin/pdb and bin/pdb2.7|6
-- preserve easy_install.pth file to enable nix' runtime dependency detection and make them available to be used with a pth loader (see next two)
-- remove colliding site.py files, packaged separately instead setuptoolsSite
-- recursive pth loader as optional replacement for setuptools' site.py
-- create pth file for propagated build inputs
-- pil and pycrypto now for python2.6 and python2.7
-- checkPhase after installPhase for python modules to test properly installed modules
-
-Hydra builts a [python-rework](http://hydra.nixos.org/jobset/nixpkgs/python-rework) jobset. It uses the [python branch](https://github.com/chaoflow/nixpkgs/tree/python) which is this python-merge branch + hydra-specific patches.
-
-The 273 failing builts also fail in master and are not python related.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/206
-base-commit: f2ca98c0981e01c7b7b4aa9d0046ec7d9148d177
+ pkgs/development/interpreters/python/2.6/default.nix | 2 ++
+ pkgs/development/interpreters/python/2.7/default.nix | 2 ++
+ pkgs/development/interpreters/python/wrapper.nix     | 2 +-
+ 3 files changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/interpreters/python/2.6/default.nix b/pkgs/development/interpreters/python/2.6/default.nix
+index f87e1e3810f0..6fa27c23525c 100644
+--- a/pkgs/development/interpreters/python/2.6/default.nix
++++ b/pkgs/development/interpreters/python/2.6/default.nix
+@@ -60,6 +60,8 @@ let
+     postInstall =
+       ''
+         rm -rf "$out/lib/python${majorVersion}/test"
++        ln -s $out/lib/python${majorVersion}/pdb.py $out/bin/pdb
++        ln -s $out/lib/python${majorVersion}/pdb.py $out/bin/pdb${majorVersion}
+       '';
+ 
+     passthru = {
+diff --git a/pkgs/development/interpreters/python/2.7/default.nix b/pkgs/development/interpreters/python/2.7/default.nix
+index 098603105410..7e28cdc1db74 100644
+--- a/pkgs/development/interpreters/python/2.7/default.nix
++++ b/pkgs/development/interpreters/python/2.7/default.nix
+@@ -74,6 +74,8 @@ let
+     postInstall =
+       ''
+         rm -rf "$out/lib/python${majorVersion}/test"
++        ln -s $out/lib/python${majorVersion}/pdb.py $out/bin/pdb
++        ln -s $out/lib/python${majorVersion}/pdb.py $out/bin/pdb${majorVersion}
+       '';
+ 
+     passthru = {
+diff --git a/pkgs/development/interpreters/python/wrapper.nix b/pkgs/development/interpreters/python/wrapper.nix
+index e8e343976bc3..f4892f92b417 100644
+--- a/pkgs/development/interpreters/python/wrapper.nix
++++ b/pkgs/development/interpreters/python/wrapper.nix
+@@ -11,7 +11,7 @@ stdenv.mkDerivation {
+   unpackPhase = "true";
+   installPhase = ''
+     mkdir -p "$out/bin"
+-    for prg in 2to3 idle pydoc python python-config python${python.majorVersion} python${python.majorVersion}-config smtpd.py; do
++    for prg in 2to3 idle pdb pdb${python.majorVersion} pydoc python python-config python${python.majorVersion} python${python.majorVersion}-config smtpd.py; do
+       makeWrapper "$python/bin/$prg" "$out/bin/$prg" --suffix PYTHONPATH : "$PYTHONPATH"
+     done
+     ensureDir "$out/share"
