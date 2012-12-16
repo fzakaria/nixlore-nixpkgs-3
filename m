@@ -1,15 +1,15 @@
-From: "aristidb" <aristidb@users.noreply.github.com>
+From: "kosmikus" <kosmikus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Perhaps ghcWithPackages should change the GHC.Paths module
-Date: Sun, 16 Dec 2012 14:17:58 +0000
-Message-ID: <213.c11418073@nixpkgs.nixlore.dev>
+Date: Sun, 16 Dec 2012 16:12:38 +0000
+Message-ID: <213.c11419245@nixpkgs.nixlore.dev>
 In-Reply-To: <213@nixpkgs.nixlore.dev>
 References: <213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213#issuecomment-11418073
-X-GitHub-Login: aristidb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213#issuecomment-11419245
+X-GitHub-Login: kosmikus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apart from the technical problem that prevents it from working on GHC <7.6, this patch requires setting these environment variables by hand whenever I try to run a program that uses GHC.Paths, right? Not exactly satisfying. :/
+Why does it not work for older GHCs, and why do you have to set the variables by hand? I have nothing to test it right now, but I cannot see why it would not work. Can you tell me where and why it fails?
