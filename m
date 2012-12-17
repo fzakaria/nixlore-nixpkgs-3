@@ -1,15 +1,17 @@
-From: "maggesi" <maggesi@users.noreply.github.com>
+From: "ppietrasa" <ppietrasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] Upgrade HOL Light (which automatically fix a compilation problem).
-Date: Mon, 17 Dec 2012 12:48:44 +0000
-Message-ID: <216.merged.1355748524@nixpkgs.nixlore.dev>
-In-Reply-To: <216@nixpkgs.nixlore.dev>
-References: <216@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kadu version bump
+Date: Mon, 17 Dec 2012 19:50:26 +0000
+Message-ID: <217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216
-X-GitHub-Login: maggesi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217
+X-GitHub-Login: ppietrasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as faf821e501df62058b122c04ee0ad829620d8227.
+Bumped kadu to v0.12.2 and its dependency libgadu to v1.11.2. Thanks for accepting.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/217
+base-commit: 59c9f406fd3df8fd266c4428538068d57afaf836
