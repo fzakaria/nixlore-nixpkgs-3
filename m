@@ -1,15 +1,15 @@
-From: "Davorak" <Davorak@users.noreply.github.com>
+From: "aristidb" <aristidb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hidden state with vim_configurable package
-Date: Mon, 17 Dec 2012 22:30:38 +0000
-Message-ID: <220.c11464856@nixpkgs.nixlore.dev>
-In-Reply-To: <220@nixpkgs.nixlore.dev>
-References: <220@nixpkgs.nixlore.dev>
+Subject: Re: Omit OpenGL packages from haskell-platform on OS X?
+Date: Tue, 18 Dec 2012 00:13:22 +0000
+Message-ID: <219.c11468369@nixpkgs.nixlore.dev>
+In-Reply-To: <219@nixpkgs.nixlore.dev>
+References: <219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/220#issuecomment-11464856
-X-GitHub-Login: Davorak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219#issuecomment-11468369
+X-GitHub-Login: aristidb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will document here as I did on irc that I could not get my test of :python print "hi", or a pandoc extension that called on python, to work before either adding "python" to the flags in all-packages or setting vim.python=true; in .nixpkgs/config.nix. on nixos 1.1pre2714... or on my ubuntu nix 1.1 install.
+Nevermind, I now believe this is not a good idea. The reason being that such a system would "lie" to other packages that depend on haskell-platform that the platform is installed, potentially breaking assumptions. Didn't realize that at first.
