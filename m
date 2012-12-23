@@ -1,15 +1,15 @@
-From: "antono" <antono@users.noreply.github.com>
+From: "maggesi" <maggesi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Arduino-core + inotool.org
-Date: Sun, 23 Dec 2012 16:25:26 +0000
-Message-ID: <205.merged.1356279926@nixpkgs.nixlore.dev>
-In-Reply-To: <205@nixpkgs.nixlore.dev>
-References: <205@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update HOL Light (and fix installation)
+Date: Sun, 23 Dec 2012 17:49:45 +0000
+Message-ID: <226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205
-X-GitHub-Login: antono
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226
+X-GitHub-Login: maggesi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43e12fb25272d35577213e6a60d05fd281fcea9e.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/226
+base-commit: 43e12fb25272d35577213e6a60d05fd281fcea9e
