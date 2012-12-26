@@ -1,15 +1,19 @@
 From: "viric" <viric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Changing setup.sh so it can load impure things from the fs
-Date: Wed, 26 Dec 2012 20:43:21 +0000
-Message-ID: <228.c11693940@nixpkgs.nixlore.dev>
-In-Reply-To: <228@nixpkgs.nixlore.dev>
-References: <228@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Allow /niximpure/impure.sh impurity, only for users wanting it
+Date: Wed, 26 Dec 2012 21:28:45 +0000
+Message-ID: <229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228#issuecomment-11693940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229
 X-GitHub-Login: viric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've a branch with a different approach: https://github.com/viric/nixpkgs/commit/635880a17aa3efb14869ba80a5785f8663dee6e9
+Coming from my previous pull request about this (https://github.com/NixOS/nixpkgs/pull/228), niksnut was against it because it introduces a big source of impurity for everyone.
+
+This new approach makes a 'setup.sh' considering /niximpure/impure.sh only if it has been set in the platform, and the impure derivations coming from that stdenv will all have a different hash compared to the canonical setup.sh.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/229
+base-commit: 1af2ada7d4c61e79356a0f3f8bcced6159a6e751
