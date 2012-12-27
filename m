@@ -1,15 +1,15 @@
-From: "ierton" <ierton@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Xkb switch
-Date: Thu, 27 Dec 2012 13:51:11 +0000
-Message-ID: <232.c11708173@nixpkgs.nixlore.dev>
+Date: Thu, 27 Dec 2012 14:05:12 +0000
+Message-ID: <232.merged.1356617112@nixpkgs.nixlore.dev>
 In-Reply-To: <232@nixpkgs.nixlore.dev>
 References: <232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232#issuecomment-11708173
-X-GitHub-Login: ierton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-typo was fixed, license and platforms were added
+Merged into master as 15d69893226f73654537b75de46328d0181be1ff.
