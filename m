@@ -1,18 +1,15 @@
 From: "viric" <viric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Ensure stdenv-updates works in mips+arm
-Date: Thu, 27 Dec 2012 15:23:40 +0000
-Message-ID: <235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openssl: fix mingw cross build by disabling patch
+Date: Thu, 27 Dec 2012 15:42:53 +0000
+Message-ID: <97.c11710478@nixpkgs.nixlore.dev>
+In-Reply-To: <97@nixpkgs.nixlore.dev>
+References: <97@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97#issuecomment-11710478
 X-GitHub-Login: viric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At least the fuloong and sheevaplug platforms should work fine, as they worked fine in master.
-
-I'm currently testing 636303797fa55c6c99de11d3c5a6ff3657fe4ecd in both platforms.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/235
+The patch can be disabled for cross-builds only, using crossAttrs. And in any case, the comment shouldn't be left intact.
