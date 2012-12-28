@@ -1,19 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "viric" <viric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Set CONFIG_SHELL to stdenv.shell in default builder
-Date: Fri, 28 Dec 2012 11:19:51 +0000
-Message-ID: <233.c11729901@nixpkgs.nixlore.dev>
-In-Reply-To: <233@nixpkgs.nixlore.dev>
-References: <233@nixpkgs.nixlore.dev>
+Subject: Re: Ensure stdenv-updates works in mips+arm
+Date: Fri, 28 Dec 2012 12:04:34 +0000
+Message-ID: <235.c11730527@nixpkgs.nixlore.dev>
+In-Reply-To: <235@nixpkgs.nixlore.dev>
+References: <235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233#issuecomment-11729901
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235#issuecomment-11730527
+X-GitHub-Login: viric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> iirc, you try to bootstraps from nixpkgs master with armv5tel... it may be that there is some impurity I unnoticed; the 'stdenv' in nixpkgs master has been built by me only in NixOS. So I had no /usr, and only /bin/sh.
-
-And this is exactly what I am trying to do.
-
-I am waiting to see whether I will get succesful build with two changes, before unrolling either
+095db9fe3f221b7ed91df5a426b42df172f69420 builds fine in the fuloong+niximpure. And now its stdenv closure has 170MB.
