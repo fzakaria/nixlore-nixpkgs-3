@@ -1,20 +1,17 @@
 From: "viric" <viric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update to gcc 4.7
-Date: Sun, 30 Dec 2012 14:24:15 +0000
-Message-ID: <237@nixpkgs.nixlore.dev>
+Subject: Re: Update to gcc 4.7
+Date: Sun, 30 Dec 2012 15:03:24 +0000
+Message-ID: <237.c11765279@nixpkgs.nixlore.dev>
+In-Reply-To: <237@nixpkgs.nixlore.dev>
+References: <237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237#issuecomment-11765279
 X-GitHub-Login: viric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Even if we don't do that for this stdenv-updates (I'd like to), we could test at least a branch with that.
+I think that gcc 4.7 has much better gdwarf4 support, which I'd like to use in my system when debugging things.
 
-The branch is already at https://github.com/NixOS/nixpkgs/tree/stdenv-updates-gcc47
-
-Now it'd be nice for hydra people to set up testing for this.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/237
+I've also been told that gcc until 4.7.2 has important issues for the mips platform. I've had some kernels built in 4.6 not booting, I think related to this. I've no solid proof though.
