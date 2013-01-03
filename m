@@ -1,15 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "rszibele" <rszibele@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Adding the ipe editor.
-Date: Thu, 03 Jan 2013 13:12:18 +0000
-Message-ID: <242.c11843135@nixpkgs.nixlore.dev>
+Date: Thu, 03 Jan 2013 14:38:13 +0000
+Message-ID: <242.c11845471@nixpkgs.nixlore.dev>
 In-Reply-To: <242@nixpkgs.nixlore.dev>
 References: <242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242#issuecomment-11843135
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242#issuecomment-11845471
+X-GitHub-Login: rszibele
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RSzibele: thanks for the homepage typo, should be fixed now (I collapse the updates for simplicity, so it is non-fast-forward).
+It seems to take latex from the current PATH.
+
+If I try to add "Mathematical symbols" I get:
+"An error occured during the Pdflatex run
+There was an error trying to run Pdflatex"
+
+It also writes in the terminal:
+"sh: pdflatex: command not found"
