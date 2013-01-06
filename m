@@ -1,15 +1,18 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "aristidb" <aristidb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add XBMC version 11
-Date: Sun, 06 Jan 2013 16:23:04 +0000
-Message-ID: <246.c11930418@nixpkgs.nixlore.dev>
-In-Reply-To: <246@nixpkgs.nixlore.dev>
-References: <246@nixpkgs.nixlore.dev>
+Subject: bup: Impure dependency on par2
+Date: Sun, 06 Jan 2013 16:38:47 +0000
+Message-ID: <248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246#issuecomment-11930418
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248
+X-GitHub-Login: aristidb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You're welcome :)
+bup uses par2 if it is available in PATH. Isn't that a nasty impurity? Not sure how to fix that though...
+
+CC @bluescreen303
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/248
