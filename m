@@ -1,31 +1,33 @@
 From: "Florian Friesdorf" <flo@chaoflow.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/38] remove old inactive pth file creation for buildInputs
-Date: Fri, 11 Jan 2013 12:45:06 +0000
-Message-ID: <258.patch.bfa0495344d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/38] add comment
+Date: Fri, 11 Jan 2013 12:45:07 +0000
+Message-ID: <258.patch.f5df5847bd7c@nixpkgs.nixlore.dev>
 In-Reply-To: <258@nixpkgs.nixlore.dev>
 References: <258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258/commits/bfa0495344d4236edc51ca3e3d065e6d7c98d5ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258/commits/f5df5847bd7c4cfe4b16af4efdb0257210fb8d44
 X-GitHub-Login: chaoflow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/generic/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/generic/default.nix b/pkgs/development/python-modules/generic/default.nix
-index c7157110758a..8a70741c36b3 100644
---- a/pkgs/development/python-modules/generic/default.nix
-+++ b/pkgs/development/python-modules/generic/default.nix
-@@ -90,8 +90,6 @@ python.stdenv.mkDerivation (attrs // {
-     ''
-       wrapPythonPrograms
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fdd27b4628c6..3bb41a94bd61 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5291,6 +5291,10 @@ let
  
--      # these should already be in $name.pth
--      #createBuildInputsPth build-inputs "$buildInputStrings"
-       for inputsfile in propagated-build-inputs propagated-build-native-inputs; do
-         if test -e $out/nix-support/$inputsfile; then
-             createBuildInputsPth $inputsfile "$(cat $out/nix-support/$inputsfile)"
+   pythonPackages = python27Packages;
+ 
++  # `nix-env -i python-nose` installs for 2.7, the default python.
++  # Therefore we do not recurse into attributes here, in contrast to
++  # python27Packages. `nix-env -iA python26Packages.nose` works
++  # regardless.
+   python26Packages = import ./python-packages.nix {
+     inherit pkgs;
+     python = python26;
