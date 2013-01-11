@@ -1,36 +1,33 @@
 From: "Florian Friesdorf" <flo@chaoflow.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/38] fix python-2.6 build: purity for systems with stdenv.gcc.libc
-Date: Fri, 11 Jan 2013 12:44:42 +0000
-Message-ID: <258.patch.723d5a5581a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/38] for some reason the python2.6 manpage is not gzipped
+Date: Fri, 11 Jan 2013 12:44:43 +0000
+Message-ID: <258.patch.ee0204d2c882@nixpkgs.nixlore.dev>
 In-Reply-To: <258@nixpkgs.nixlore.dev>
 References: <258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258/commits/723d5a5581a1ec4dc32eec3b197abb49def666e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258/commits/ee0204d2c882815e15e18d3e374c0341c9e7aced
 X-GitHub-Login: chaoflow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On other systems python26 will continue to look for
-/usr/include/netinet/in.h among others. I don't know whether/what to
-do about that.
 ---
- pkgs/development/interpreters/python/2.6/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/interpreters/python/2.6/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/interpreters/python/2.6/default.nix b/pkgs/development/interpreters/python/2.6/default.nix
-index 6e7f01c0c923..30acdb3624e2 100644
+index 30acdb3624e2..f264e4179e70 100644
 --- a/pkgs/development/interpreters/python/2.6/default.nix
 +++ b/pkgs/development/interpreters/python/2.6/default.nix
-@@ -53,6 +53,10 @@ let
-         for i in /usr /sw /opt /pkg; do
-           substituteInPlace ./setup.py --replace $i /no-such-path
-         done
-+      '' + optionalString (stdenv ? gcc && stdenv.gcc.libc != null) ''
-+        for i in Lib/plat-*/regen; do
-+          substituteInPlace $i --replace /usr/include/ ${stdenv.gcc.libc}/include/
-+        done
+@@ -68,8 +68,8 @@ let
+         rm -rf "$out/lib/python${majorVersion}/test"
+         ln -s $out/lib/python${majorVersion}/pdb.py $out/bin/pdb
+         ln -s $out/lib/python${majorVersion}/pdb.py $out/bin/pdb${majorVersion}
+-        mv $out/share/man/man1/{python.1.gz,python2.6.1.gz}
+-        ln -s $out/share/man/man1/{python2.6.1.gz,python.1.gz}
++        mv $out/share/man/man1/{python.1,python2.6.1}
++        ln -s $out/share/man/man1/{python2.6.1,python.1}
        '';
  
-     NIX_CFLAGS_COMPILE = optionalString stdenv.isDarwin "-msse2";
+     passthru = {
