@@ -1,15 +1,15 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "dysinger" <dysinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] urxvt-9.16
-Date: Fri, 11 Jan 2013 20:30:53 +0000
-Message-ID: <259.merged.1357936253@nixpkgs.nixlore.dev>
-In-Reply-To: <259@nixpkgs.nixlore.dev>
-References: <259@nixpkgs.nixlore.dev>
+Subject: Re: GHC 7.4.x & 7.6.x & possibly older are broken wrt static compilation
+Date: Fri, 11 Jan 2013 20:46:53 +0000
+Message-ID: <249.c12162705@nixpkgs.nixlore.dev>
+In-Reply-To: <249@nixpkgs.nixlore.dev>
+References: <249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/259
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249#issuecomment-12162705
+X-GitHub-Login: dysinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a210e346dcaacef14a39f6e956d5540f600ea859.
+I realized this later poking around.  I tried enabling static on a few packages and, since it's gmp, it wanted to recompile the world.  I also realized that by compiling in gmp, I'd have to change my license.  So nevermind.  we should close this.
