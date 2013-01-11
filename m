@@ -1,76 +1,38 @@
 From: "Florian Friesdorf" <flo@chaoflow.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/38] pythonPackages: introduce sections, no functional change
-Date: Fri, 11 Jan 2013 12:44:58 +0000
-Message-ID: <258.patch.b4f84e3b1eed@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/38] pythonPackages: use unversioned to blend into pkgs, no functional change
+Date: Fri, 11 Jan 2013 12:44:59 +0000
+Message-ID: <258.patch.01f142296ab7@nixpkgs.nixlore.dev>
 In-Reply-To: <258@nixpkgs.nixlore.dev>
 References: <258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258/commits/b4f84e3b1eed301a1bf9ce4f53b33a08bd67f05e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/258/commits/01f142296ab78e2dd57bc6dc83faa3ec91b2aeea
 X-GitHub-Login: chaoflow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+ pkgs/top-level/all-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6827337dde40..5e93f22ed647 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3,22 +3,28 @@
- let pythonPackages = python.modules // rec {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 06707363b368..cb7996fc02e7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5295,13 +5295,13 @@ let
  
-   inherit python;
--
-   inherit (pkgs) fetchurl fetchsvn fetchgit stdenv;
+   numeric = callPackage ../development/python-modules/numeric { };
  
-+  # helpers
+-  pil = python27Packages.pil;
++  pil = pythonPackages.pil;
  
-   buildPythonPackage = import ../development/python-modules/generic {
-     inherit (pkgs) lib;
-     inherit python wrapPython setuptools recursivePthLoader offlineDistutils;
-   };
+   psyco = callPackage ../development/python-modules/psyco { };
  
-+  wrapPython = pkgs.makeSetupHook
-+    { deps = pkgs.makeWrapper;
-+      substitutions.libPrefix = python.libPrefix;
-+    }
-+    ../development/python-modules/generic/wrap.sh;
-+
-+  # specials
+   pycairo = callPackage ../development/python-modules/pycairo { };
  
-   recursivePthLoader = import ../development/python-modules/recursive-pth-loader {
-     inherit (pkgs) stdenv;
-     inherit python;
-   };
+-  pycrypto = python27Packages.pycrypto;
++  pycrypto = pythonPackages.pycrypto;
  
--
-   setuptools = import ../development/python-modules/setuptools {
-     inherit (pkgs) stdenv fetchurl;
-     inherit python wrapPython;
-@@ -34,6 +40,8 @@ let pythonPackages = python.modules // rec {
-     inherit python;
-   };
+   pycups = callPackage ../development/python-modules/pycups { };
  
-+  # packages defined elsewhere
-+
-   ipython = import ../shells/ipython {
-     inherit (pkgs) stdenv fetchurl;
-     inherit buildPythonPackage pythonPackages;
-@@ -49,12 +57,8 @@ let pythonPackages = python.modules // rec {
-     inherit python buildPythonPackage;
-   };
- 
--  wrapPython = pkgs.makeSetupHook
--    { deps = pkgs.makeWrapper;
--      substitutions.libPrefix = python.libPrefix;
--    }
--    ../development/python-modules/generic/wrap.sh;
- 
-+  # packages defined here
- 
-   afew = buildPythonPackage rec {
-     rev = "6bb3915636aaf86f046a017ffffd9a4ef395e199";
