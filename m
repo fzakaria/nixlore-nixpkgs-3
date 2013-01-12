@@ -1,15 +1,19 @@
-From: "dysinger" <dysinger@users.noreply.github.com>
+From: "aforemny" <aforemny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GHC 7.4.x & 7.6.x & possibly older are broken wrt static compilation
-Date: Fri, 11 Jan 2013 20:46:53 +0000
-Message-ID: <249.closed.1357937213@nixpkgs.nixlore.dev>
-In-Reply-To: <249@nixpkgs.nixlore.dev>
-References: <249@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix mit-scheme
+Date: Sat, 12 Jan 2013 11:47:52 +0000
+Message-ID: <261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249
-X-GitHub-Login: dysinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261
+X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+These changes are necessary for me to use mit-scheme on i686 NixOS.
+mit-scheme in the current state should be broken on x86_64 either and
+these changes should fix, too. I however did not test this.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/261
+base-commit: 96a834d42a1eaf663d5ba6a77fd3045554a77157
