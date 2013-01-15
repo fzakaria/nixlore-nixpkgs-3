@@ -1,16 +1,19 @@
 From: "chaoflow" <chaoflow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wrapPython suffix vs prefix
-Date: Tue, 15 Jan 2013 18:25:20 +0000
-Message-ID: <264@nixpkgs.nixlore.dev>
+Subject: Re: check virtualenv behaviour
+Date: Tue, 15 Jan 2013 18:56:47 +0000
+Message-ID: <62.c12283039@nixpkgs.nixlore.dev>
+In-Reply-To: <62@nixpkgs.nixlore.dev>
+References: <62@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62#issuecomment-12283039
 X-GitHub-Login: chaoflow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently, the wrappers for python programs prefix PYTHONPATH and PATH set in the environment running the wrapper. If we would suffix, it would be possible to override.
+`--no-site-packages` removes only the anyway empty `site-packages` of the python store path and therefore has no real effect, basically `virtualenv` always behaves as if run with `--no-site-packages` on non-nix systems.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/264
+`--distribute` correctly includes `distribute` instead of `setuptools`.
+
+`pip` and `easy_install` and sourcing `activate` (with zsh) work.
