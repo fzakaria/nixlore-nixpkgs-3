@@ -1,15 +1,17 @@
-From: "chaoflow" <chaoflow@users.noreply.github.com>
+From: "errge" <errge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document how to customize modules available to virtualenv
-Date: Tue, 15 Jan 2013 23:02:02 +0000
-Message-ID: <66.c12294721@nixpkgs.nixlore.dev>
-In-Reply-To: <66@nixpkgs.nixlore.dev>
-References: <66@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Added jbig2enc.
+Date: Wed, 16 Jan 2013 10:46:09 +0000
+Message-ID: <265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66#issuecomment-12294721
-X-GitHub-Login: chaoflow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265
+X-GitHub-Login: errge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Normally virtualenv toggle inclusion of `site-packages` via `--no-site-packages`. However, with nix, the toggled `site-packages` are always empty. Do we have a way to supply packages to a virtualenv, except installing them into the virtualenv?
+This binary is needed by some shell scripts, that I use to generate highly compressed PDF 1.4 documents.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/265
+base-commit: 33db3fb3bb27acec162413fed64ff9e25c465adf
