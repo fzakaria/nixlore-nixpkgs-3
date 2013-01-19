@@ -1,15 +1,16 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Dropbox 1.4.21
-Date: Fri, 18 Jan 2013 11:21:01 +0000
-Message-ID: <266.merged.1358508061@nixpkgs.nixlore.dev>
-In-Reply-To: <266@nixpkgs.nixlore.dev>
-References: <266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tinc: A VPN daemon with full mesh routing.
+Date: Sat, 19 Jan 2013 16:15:47 +0000
+Message-ID: <269.c12456788@nixpkgs.nixlore.dev>
+In-Reply-To: <269@nixpkgs.nixlore.dev>
+References: <269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269#issuecomment-12456788
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70cb502ab9d1a82edcdefe68522adb13b74bd065.
+Yes, that sounds good.
+Is "gpl2Plus" the thing we usually call "GPLv2+"?
