@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "chaoflow" <chaoflow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tinc: A VPN daemon with full mesh routing.
-Date: Sat, 19 Jan 2013 21:57:43 +0000
-Message-ID: <269.c12461918@nixpkgs.nixlore.dev>
-In-Reply-To: <269@nixpkgs.nixlore.dev>
-References: <269@nixpkgs.nixlore.dev>
+Subject: Re: Document how to customize modules available to virtualenv
+Date: Sun, 20 Jan 2013 01:09:01 +0000
+Message-ID: <66.c12464271@nixpkgs.nixlore.dev>
+In-Reply-To: <66@nixpkgs.nixlore.dev>
+References: <66@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269#issuecomment-12461918
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66#issuecomment-12464271
+X-GitHub-Login: chaoflow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've got no preference. Maybe there's one preferred way but I don't know which. Often the licenses are just written as a string...
+@cillianderoiste: I'm also surprised and couldn't reproduce. Could you post your environment definition and the exact commands your are running?
