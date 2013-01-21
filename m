@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "rbvermaa" <rbvermaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix mit-scheme
-Date: Mon, 21 Jan 2013 11:07:02 +0000
-Message-ID: <263.merged.1358766422@nixpkgs.nixlore.dev>
-In-Reply-To: <263@nixpkgs.nixlore.dev>
-References: <263@nixpkgs.nixlore.dev>
+Subject: Re: Update to gcc 4.7
+Date: Mon, 21 Jan 2013 11:08:40 +0000
+Message-ID: <237.c12493298@nixpkgs.nixlore.dev>
+In-Reply-To: <237@nixpkgs.nixlore.dev>
+References: <237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237#issuecomment-12493298
+X-GitHub-Login: rbvermaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa8e19e8793a1cc08a62ccdbb16d45051bab4cf3.
+You request it at either me or Eelco, telling us what is the branch name, purpose of the branch, and the release.nix expression that should be used (which has the smaller subset in it).
