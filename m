@@ -1,83 +1,58 @@
 From: "bbenoist" <return_0@live.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] php: Add mcrypt optional support
-Date: Sat, 26 Jan 2013 15:10:08 +0000
-Message-ID: <276.patch.8fd5fcbda5dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] php: Add zip and optional bz2 support
+Date: Sat, 26 Jan 2013 15:10:09 +0000
+Message-ID: <276.patch.99934eb36378@nixpkgs.nixlore.dev>
 In-Reply-To: <276@nixpkgs.nixlore.dev>
 References: <276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276/commits/8fd5fcbda5dd87966265813c08ab19d28bb9723a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276/commits/99934eb36378d22d793cc86103544278a25922f6
 X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use an override with mcrypt = true to enable libmcrypt support in php.
-The --disable-posix-threadsds mcrypt build option was required by php.
+Use the overload bz2 = true to enable bz2 support for php.
+zip support is enabled by default as it doesn't require any library.
 ---
- pkgs/development/interpreters/php/5.3.nix        | 12 +++++++++++-
- pkgs/development/libraries/libmcrypt/default.nix |  9 ++++++++-
- 2 files changed, 19 insertions(+), 2 deletions(-)
+ pkgs/development/interpreters/php/5.3.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/interpreters/php/5.3.nix b/pkgs/development/interpreters/php/5.3.nix
-index ff136329d607..7d51a74020fb 100644
+index 7d51a74020fb..7a243e889719 100644
 --- a/pkgs/development/interpreters/php/5.3.nix
 +++ b/pkgs/development/interpreters/php/5.3.nix
-@@ -1,7 +1,11 @@
+@@ -1,7 +1,7 @@
  { stdenv, fetchurl, composableDerivation, autoconf, automake, flex, bison
  , apacheHttpd, mysql, libxml2, readline, zlib, curl, gd, postgresql, gettext
  , openssl, pkgconfig, sqlite, config, libiconv, libjpeg, libpng, freetype
--, libxslt }:
-+, libxslt, libmcrypt }:
-+
-+let
-+  libmcryptOverride = libmcrypt.override { disablePosixThreads = true; };
-+in
+-, libxslt, libmcrypt }:
++, libxslt, libmcrypt, bzip2 }:
  
- composableDerivation.composableDerivation {} ( fixed : let inherit (fixed.fixed) version; in {
- 
-@@ -116,6 +120,11 @@ composableDerivation.composableDerivation {} ( fixed : let inherit (fixed.fixed)
-         buildInputs = [libxslt];
+ let
+   libmcryptOverride = libmcrypt.override { disablePosixThreads = true; };
+@@ -125,6 +125,15 @@ composableDerivation.composableDerivation {} ( fixed : let inherit (fixed.fixed)
+         buildInputs = [libmcryptOverride];
        };
  
-+      mcrypt = {
-+        configureFlags = ["--with-mcrypt=${libmcrypt}"];
-+        buildInputs = [libmcryptOverride];
++      bz2 = {
++        configureFlags = ["--with-bz2=${bzip2}"];
++        buildInputs = [bzip2];
++      };
++
++      zip = {
++        configureFlags = ["--enable-zip"];
 +      };
 +
        /*
           php is build within this derivation in order to add the xdebug lines to the php.ini.
           So both Apache and command line php both use xdebug without having to configure anything.
-@@ -148,6 +157,7 @@ composableDerivation.composableDerivation {} ( fixed : let inherit (fixed.fixed)
-     mbstringSupport = config.php.mbstring or true;
+@@ -158,6 +167,8 @@ composableDerivation.composableDerivation {} ( fixed : let inherit (fixed.fixed)
      gdSupport = config.php.gd or true;
      xslSupport = config.php.xsl or false;
-+    mcryptSupport = config.php.mcrypt or false;
+     mcryptSupport = config.php.mcrypt or false;
++    bz2Support = config.php.bz2 or false;
++    zipSupport = config.php.zip or true;
    };
  
    configurePhase = ''
-diff --git a/pkgs/development/libraries/libmcrypt/default.nix b/pkgs/development/libraries/libmcrypt/default.nix
-index eac577869e29..79019cbc4891 100644
---- a/pkgs/development/libraries/libmcrypt/default.nix
-+++ b/pkgs/development/libraries/libmcrypt/default.nix
-@@ -1,4 +1,6 @@
--{ stdenv, fetchurl }:
-+{ stdenv, fetchurl, disablePosixThreads ? false }:
-+
-+with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   name = "libmcrypt-2.5.8";
-@@ -10,7 +12,12 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [];
- 
-+  configureFlags = optional disablePosixThreads
-+    [ "--disable-posix-threads" ];
-+
-   meta = {
-+    description = "MCrypt is a replacement for the old crypt() package and crypt(1) command, with extensions.";
-     homepage = http://mcrypt.sourceforge.net;
-+    license = "GPL";
-   };
- }
