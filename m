@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "viric" <viric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Update ufo-ai
-Date: Sun, 27 Jan 2013 10:22:08 +0000
-Message-ID: <278.c12752307@nixpkgs.nixlore.dev>
+Date: Sun, 27 Jan 2013 11:40:03 +0000
+Message-ID: <278.merged.1359286803@nixpkgs.nixlore.dev>
 In-Reply-To: <278@nixpkgs.nixlore.dev>
 References: <278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278#issuecomment-12752307
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278
+X-GitHub-Login: viric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At first I did, there was some rebase error. I fixed the problem after a few minutes. It's just 1 commit now, isn't it?
+Merged into master as 83366b484f3068ccdef21d312c95cb3697b0f980.
