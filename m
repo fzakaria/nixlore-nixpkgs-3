@@ -1,15 +1,15 @@
 From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add alsa-oss program
+Subject: Re: [PATCH 0/2] Minecraft
 Date: Mon, 28 Jan 2013 02:08:08 +0000
-Message-ID: <281.merged.1359338888@nixpkgs.nixlore.dev>
-In-Reply-To: <281@nixpkgs.nixlore.dev>
-References: <281@nixpkgs.nixlore.dev>
+Message-ID: <282.merged.1359338888@nixpkgs.nixlore.dev>
+In-Reply-To: <282@nixpkgs.nixlore.dev>
+References: <282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4534699938f3bf84c90acd8d94e823c6799dcec0.
+Merged into master as d596180cf8a7be4f208d746a253abfc598b218ea.
