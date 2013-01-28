@@ -1,15 +1,17 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "aristidb" <aristidb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hplip: "ImportError: No module named hpmudext"
-Date: Mon, 28 Jan 2013 01:31:34 +0000
-Message-ID: <279.c12765674@nixpkgs.nixlore.dev>
-In-Reply-To: <279@nixpkgs.nixlore.dev>
-References: <279@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add alsa-oss program
+Date: Mon, 28 Jan 2013 01:51:28 +0000
+Message-ID: <281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279#issuecomment-12765674
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281
+X-GitHub-Login: aristidb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You should be able to use makeWrapper to set PYTHONPATH for hp-setup to include the path to hpmudext and pythonDbus and you could also replace the /usr/bin/env python line with ${python}/bin/python in the prePatch phase. With a bit of luck, that's all you need.
+alsa-oss is an emulation layer to let OSS programs use proper ALSA sound. This is especially useful to get sound mixing, or run Minecraft in parallel with watching Youtube videos (gotta keep your priorities straight).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/281
+base-commit: 3b34b3610ef3d811cd03f937de366685160f68d5
