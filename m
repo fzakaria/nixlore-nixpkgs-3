@@ -1,17 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "aristidb" <aristidb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome3 improvements
-Date: Tue, 29 Jan 2013 16:45:39 +0000
-Message-ID: <247.c12844199@nixpkgs.nixlore.dev>
-In-Reply-To: <247@nixpkgs.nixlore.dev>
-References: <247@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] GHC 7.6.2
+Date: Tue, 29 Jan 2013 19:44:36 +0000
+Message-ID: <291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247#issuecomment-12844199
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291
+X-GitHub-Login: aristidb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A few more gnome3 pieces are now in https://github.com/vcunat/nixpkgs/tree/vlada/gtk3 .
+It compiles fine, parallel build active, on my x86_64 NixOS machine.
 
-Most notably it seems that evince-3.6\* works. I'm not yet sure what to do with the work. Maybe it won't break anything and can go to master, but x-updates might be more suitable.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/291
+base-commit: 675679f450ff1f1e6b11a011ac59e5ac6d50730d
