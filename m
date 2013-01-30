@@ -1,28 +1,22 @@
-From: "johnnyangle" <johnnyangle@users.noreply.github.com>
+From: "cpages" <cpages@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ghc-7.0.4-binary build failure: ghc-cabal unsupported operation
-Date: Wed, 30 Jan 2013 19:08:38 +0000
-Message-ID: <286.c12906549@nixpkgs.nixlore.dev>
-In-Reply-To: <286@nixpkgs.nixlore.dev>
-References: <286@nixpkgs.nixlore.dev>
+Subject: Broken pkg-config patch for Requires.private
+Date: Wed, 30 Jan 2013 22:48:48 +0000
+Message-ID: <292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286#issuecomment-12906549
-X-GitHub-Login: johnnyangle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292
+X-GitHub-Login: cpages
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## code:
+As a result of an error trying to package wayland and weston for nixpkgs, I discovered that the pkg-config in nixpkgs is built with a patch to change the behaviour for Requires.private recursion.
 
-$ cat /proc/version
-Linux version 2.6.18-348.el5 (mockbuild@x86-002.build.bos.redhat.com) (gcc
-version 4.1.2 20080704 (Red Hat 4.1.2-54)) #1 SMP Wed Nov 28 21:22:00 EST
+The patch in nixpkgs prevents cflags from Requires.private libs to be output when calling pkg-config --cflags, which was the problem I hit. Other packages rely on this behaviour, as commented in [c6d9ead04755d35decd4051c2667ca9f9a440f89].
 
-## 2012
+I don't understand the comment from Eelco in [1e6622f4d5d500d6e701bd81dd4a22977d10637d] where he says that not using the patch would result in additional runtime dependencies. Calling vanilla pkg-config --libs doesn't recurse into Requires.private. If I understand correctly, what the (current version) patch from the bug mentioned on that commit does is allow --exists to succeed even when Requires.private libs are not found (which only makes sense if you use --libs but not --cflags).
 
-On Wed, Jan 30, 2013 at 1:17 AM, Peter Simons notifications@github.comwrote:
+Am I missing something or could we drop the patch?
 
-> What version of the Linux kernel are you running?
-> 
-> —
-> Reply to this email directly or view it on GitHubhttps://github.com/NixOS/nixpkgs/issues/286#issuecomment-12882939.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/292
