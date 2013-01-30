@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] GHC 7.6.2
-Date: Tue, 29 Jan 2013 22:44:31 +0000
-Message-ID: <291.merged.1359499471@nixpkgs.nixlore.dev>
-In-Reply-To: <291@nixpkgs.nixlore.dev>
-References: <291@nixpkgs.nixlore.dev>
+Subject: Re: plone2nix.py, and generating expressions for other large python programs
+Date: Wed, 30 Jan 2013 00:21:23 +0000
+Message-ID: <283.c12866925@nixpkgs.nixlore.dev>
+In-Reply-To: <283@nixpkgs.nixlore.dev>
+References: <283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283#issuecomment-12866925
+X-GitHub-Login: cillianderoiste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a68505c6e03a526d4ee020c2608c18d6f7438f3.
+I started working on an in-between solution, only using the --no-deps option for packages which have a direct circular dependency. I've disabled tests and quite a lot of packages are installed successfully e.g. accesscontrol and dependencies. Some packages are also missing dependencies.
