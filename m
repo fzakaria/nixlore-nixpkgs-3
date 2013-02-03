@@ -1,42 +1,26 @@
-From: "Marc Weber" <marco-oweber@gmx.de>
+From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] for whatever reason -DKBD* was ignored. systmed has --with-kbd-* options which work
-Date: Sun, 03 Feb 2013 00:23:21 +0000
-Message-ID: <295.patch.e5fa67f99d9c@nixpkgs.nixlore.dev>
-In-Reply-To: <295@nixpkgs.nixlore.dev>
-References: <295@nixpkgs.nixlore.dev>
+Subject: Re: plone2nix.py, and generating expressions for other large python programs
+Date: Sun, 03 Feb 2013 10:34:06 +0000
+Message-ID: <283.c13045103@nixpkgs.nixlore.dev>
+In-Reply-To: <283@nixpkgs.nixlore.dev>
+References: <283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295/commits/e5fa67f99d9c96a7f6ae4e45281b9410b51189f3
-X-GitHub-Login: MarcWeber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283#issuecomment-13045103
+X-GitHub-Login: cillianderoiste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/systemd/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I can start an instance now using this env, although there is something weird happening. I need to add the following paths to the list in ./bin/instance:
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index e331b86872eb..0bf5e8a61ddf 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -31,6 +31,8 @@ stdenv.mkDerivation rec {
-     [ "--localstatedir=/var"
-       "--sysconfdir=/etc"
-       "--with-rootprefix=$(out)"
-+      "--with-kbd-loadkeys=${kbd}/bin/loadkeys"
-+      "--with-kbd-setfont=${kbd}/bin/setfont"
-       "--with-rootprefix=$(out)"
-       "--with-dbusinterfacedir=$(out)/share/dbus-1/interfaces"
-       "--with-dbuspolicydir=$(out)/etc/dbus-1/system.d"
-@@ -63,9 +65,7 @@ stdenv.mkDerivation rec {
-   PYTHON_BINARY = "${coreutils}/bin/env python"; # don't want a build time dependency on Python
- 
-   NIX_CFLAGS_COMPILE =
--    [ "-DKBD_LOADKEYS=\"${kbd}/bin/loadkeys\""
--      "-DKBD_SETFONT=\"${kbd}/bin/setfont\""
--      # Can't say ${polkit}/bin/pkttyagent here because that would
-+    [ # Can't say ${polkit}/bin/pkttyagent here because that would
-       # lead to a cyclic dependency.
-       "-DPOLKIT_AGENT_BINARY_PATH=\"/run/current-system/sw/bin/pkttyagent\""
-       "-fno-stack-protector"
+```
+    '/home/goibhniu/Projects/Haxoring/Plone/plonenixtest/eggs/plone.recipe.zope2instance-4.2.8-py2.7.egg',
+    '/home/goibhniu/Projects/Haxoring/Plone/plonenixtest/eggs/zc.recipe.egg-1.3.2-py2.7.egg',
+    '/nix/store/hi1f1j8y92acli04ar726xq36za50m54-python-setuptools-0.6c11/lib/python2.7/site-packages/setuptools-0.6c11-py2.7.egg',
+    '/nix/store/n0apg8vlqcd6hwdl76nd4p1c8yzjcrij-python-buildout-1.7.0/lib/python2.7/site-packages/zc.buildout-1.7.0-py2.7.egg',
+```
+
+otherwise it fails to import plone.recipe.zope2instance.ctl
+
+The eggdeps listing seems to not be entirely complete either, 91 extra packages are installed by buildout (compared to about 300 with a normal buildout). These additional packages don't appear in the output of eggdeps. Perhaps dumppickedversions would do the job for plone. I'll try that out.
