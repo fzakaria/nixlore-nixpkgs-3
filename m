@@ -1,15 +1,28 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ghc-7.0.4-binary build failure: ghc-cabal unsupported operation
-Date: Mon, 04 Feb 2013 19:21:11 +0000
-Message-ID: <286.c13094016@nixpkgs.nixlore.dev>
-In-Reply-To: <286@nixpkgs.nixlore.dev>
-References: <286@nixpkgs.nixlore.dev>
+Subject: Xfce refactoring and update
+Date: Mon, 04 Feb 2013 19:44:47 +0000
+Message-ID: <296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286#issuecomment-13094016
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One option (based on the thread @edolstra linked) would be to add a package for linux kernel headers from your version and set the kernelHeaders in nixpkgs to that. It will require rebuilding everything, but it will guarantee that your packages don't use syscalls they don't have.
+Hi,
+for a long time I've been trying updates to some Xfce packages. Now I cleaned up the expressions, so they might be merged. It's an almost complete rewrite, so diffs won't be probably much helpful.
+
+The resulting diff: https://github.com/vcunat/nixpkgs/tree/vlada/xfce-notg
+Many commits via TopGit: https://github.com/vcunat/nixpkgs/tree/vlada/xfce (unfortunately GitHub can't display properly but hopefully you can checkout and use "tg log")
+
+To use on login you also need this minor nixos patch https://github.com/vcunat/nixos/commit/580c0ccbf7b3c9aabbd89c286ac8071d2eef10fc
+
+**Testing**: I've been using some of the packages for many months. Now I briefly tried 4.10 on a clean $HOME and the only issue I found was that most icons aren't  displayed until one chooses an icon theme. I don't know yet where the problem is and I expect to have little time this week for such things.
+
+Also I plan to look into showing unmounted mountable media in Thunar.
+
+Any comments welcome.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/296
