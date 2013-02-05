@@ -1,22 +1,23 @@
-From: "viric" <viric@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome3 improvements
-Date: Tue, 05 Feb 2013 07:45:53 +0000
-Message-ID: <247.c13118139@nixpkgs.nixlore.dev>
-In-Reply-To: <247@nixpkgs.nixlore.dev>
-References: <247@nixpkgs.nixlore.dev>
+Subject: libjpeg-turbo
+Date: Tue, 05 Feb 2013 10:00:26 +0000
+Message-ID: <299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247#issuecomment-13118139
-X-GitHub-Login: viric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Mon, Feb 04, 2013 at 04:31:50PM -0800, Vladimír Čunát wrote:
+https://github.com/NixOS/nixpkgs/commit/5e28bf0bdefc502ed041bf36bcaeb8681804815e
 
-> @viric: I can only see the gtk-3 dependency http://packages.ubuntu.com/quantal/gnunet-gtk
-> 
-> ... which was already there, in some older version.
+I started testing libjpeg-turbo on hydra as system-wide default in the x-updates branch. If you know about any reasons why this might not be suitable into trunk, please comment. I also read several discussion and found nothing that should be a problem for us.
 
-I already tried to package it, and got stuck at some gnome 3 requirement (no
-gtk3, of course). I can't remember now. I'll look at it in a few days.
+Basic info: http://en.wikipedia.org/wiki/Libjpeg#libjpeg-turbo
+There's some FUD but probably not serious: http://www.libjpeg-turbo.org/About/FUD
+
+We can revert per-package in case of problems (contrary to other distros). I don't expect many, as e.g. Fedora uses it system-wide. Also Firefox and Chrome use it.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/299
