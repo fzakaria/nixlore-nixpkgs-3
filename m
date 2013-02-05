@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cannot download atlas3.9.67.tar.bz2 from any mirror
-Date: Tue, 05 Feb 2013 01:32:52 +0000
-Message-ID: <297.closed.1360027972@nixpkgs.nixlore.dev>
-In-Reply-To: <297@nixpkgs.nixlore.dev>
-References: <297@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] add swfmill-0.3.2
+Date: Tue, 05 Feb 2013 03:44:05 +0000
+Message-ID: <298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I Find it useful with Haxe flash development.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/298
+base-commit: 76cc4e760b35b1836c281494e463dedccefd42fa
