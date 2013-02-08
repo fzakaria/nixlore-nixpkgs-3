@@ -1,18 +1,17 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "maggesi" <maggesi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Per package CPU optimized CFLAGS
-Date: Fri, 08 Feb 2013 14:23:26 +0000
-Message-ID: <305.c13292184@nixpkgs.nixlore.dev>
-In-Reply-To: <305@nixpkgs.nixlore.dev>
-References: <305@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] HOL light updates
+Date: Fri, 08 Feb 2013 14:29:45 +0000
+Message-ID: <306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305#issuecomment-13292184
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306
+X-GitHub-Login: maggesi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please see the answer from @edolstra from the ML thread you mentioned:
-http://lists.science.uu.nl/pipermail/nix-dev/2013-February/010605.html
+Update HOL Light to revision 155
 
-The benchmark actually came to a different conclusion than your comment, wrong URL maybe?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/306
+base-commit: 265fea5788eb8ba21244263081064c5c306fe386
