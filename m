@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "kosmikus" <kosmikus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: GHC: Optional dependency on llvm?
-Date: Tue, 12 Feb 2013 19:47:08 +0000
-Message-ID: <312.c13452348@nixpkgs.nixlore.dev>
+Date: Wed, 13 Feb 2013 10:53:36 +0000
+Message-ID: <312.c13484460@nixpkgs.nixlore.dev>
 In-Reply-To: <312@nixpkgs.nixlore.dev>
 References: <312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312#issuecomment-13452348
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312#issuecomment-13484460
+X-GitHub-Login: kosmikus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, IMO such runtime-only dependencies should only be included in the "wrapping phase". It can save much pointless rebuilding.
+I'm afraid I don't have time to do anything about this issue right now. It works for me in practice. Doing what @peti suggests might make sense. I don't have a strong opinion about this. (Is there any good reason why one would want an llvm-disabled GHC?)
