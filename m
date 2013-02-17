@@ -1,41 +1,31 @@
 From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] Disabling ppl and cloog on gcc for raspberrypi. Shorter stdenv builds.
-Date: Sun, 17 Feb 2013 22:58:13 +0000
-Message-ID: <321.patch.a30086c8d520@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] Making gcc use some extra flags to build the proper hardfp gcc.
+Date: Sun, 17 Feb 2013 22:58:14 +0000
+Message-ID: <321.patch.32c061146de6@nixpkgs.nixlore.dev>
 In-Reply-To: <321@nixpkgs.nixlore.dev>
 References: <321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321/commits/a30086c8d520cf9e0725a7dea74895f92c152078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321/commits/32c061146de6a5241cea9d710457f5c04040d3ae
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This commit breaks non-raspberrypi; just testing.
 ---
- pkgs/stdenv/linux/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/gcc/4.6/builder.sh | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
-index 6a202951c7c1..d8b404cc7761 100644
---- a/pkgs/stdenv/linux/default.nix
-+++ b/pkgs/stdenv/linux/default.nix
-@@ -239,7 +239,8 @@ rec {
-       inherit (stdenvLinuxBoot3Pkgs) binutils;
-       coreutils = bootstrapTools;
-       libc = stdenvLinuxGlibc;
--      gcc = stdenvLinuxBoot3Pkgs.gcc.gcc;
-+      gcc = stdenvLinuxBoot3Pkgs.gcc.gcc.override (if platform.name == "raspberrypi" then
-+	{ ppl = null; cloog = null; } else {});
-       name = "";
-     };
-     extraPath = [ stdenvLinuxBoot3Pkgs.xz ];
-@@ -278,7 +279,7 @@ rec {
-       inherit (stdenvLinuxBoot3Pkgs) binutils;
-       inherit (stdenvLinuxBoot4Pkgs) coreutils;
-       libc = stdenvLinuxGlibc;
--      gcc = stdenvLinuxBoot3Pkgs.gcc.gcc;
-+      gcc = stdenvLinuxBoot4.gcc.gcc;
-       shell = stdenvLinuxBoot4Pkgs.bash + "/bin/bash";
-       name = "";
-     };
+diff --git a/pkgs/development/compilers/gcc/4.6/builder.sh b/pkgs/development/compilers/gcc/4.6/builder.sh
+index 2f655ece1703..f4b3758c7c13 100644
+--- a/pkgs/development/compilers/gcc/4.6/builder.sh
++++ b/pkgs/development/compilers/gcc/4.6/builder.sh
+@@ -97,6 +97,7 @@ if test "$noSysDirs" = "1"; then
+             glibc_libdir="$(cat $NIX_GCC_CROSS/nix-support/orig-libc)/lib"
+ 
+             extraFlags="-I$NIX_FIXINC_DUMMY_CROSS $extraFlags"
++            extraFlags="-mcpu=armv6 -mfpu=vfp -mhard-float -marm $extraFlags"
+             extraLDFlags="-L$glibc_libdir -rpath $glibc_libdir $extraLDFlags"
+ 
+             EXTRA_TARGET_CFLAGS="$extraFlags"
