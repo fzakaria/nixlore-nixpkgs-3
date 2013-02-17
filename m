@@ -1,92 +1,135 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] automake: Update to 1.12.4
-Date: Sun, 17 Feb 2013 22:57:32 +0000
-Message-ID: <321.patch.6c75d07e65ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] net-tools: Update to 1.60_p20120127084908
+Date: Sun, 17 Feb 2013 22:57:33 +0000
+Message-ID: <321.patch.ca298b5fe68e@nixpkgs.nixlore.dev>
 In-Reply-To: <321@nixpkgs.nixlore.dev>
 References: <321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321/commits/6c75d07e65ff2b3d11326c98d9c9482d0f1de8ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321/commits/ca298b5fe68ebee7f4a419e9278ffe6cf5931b69
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also disable tests, they're really way too slow.
+Apparently token ring support is gone in the kernel.
 
-http://hydra.nixos.org/build/3082076
+http://hydra.nixos.org/build/3081969
 ---
- .../tools/misc/automake/automake-1.11.x.nix       |  4 +---
- .../tools/misc/automake/automake-1.12.x.nix       |  6 +++---
- pkgs/top-level/all-packages.nix                   | 15 ++-------------
- 3 files changed, 6 insertions(+), 19 deletions(-)
+ pkgs/os-specific/linux/net-tools/config.h     |  9 ++++-
+ pkgs/os-specific/linux/net-tools/default.nix  | 12 +++---
+ .../linux/net-tools/net-tools-labels.patch    | 38 -------------------
+ 3 files changed, 12 insertions(+), 47 deletions(-)
+ delete mode 100644 pkgs/os-specific/linux/net-tools/net-tools-labels.patch
 
-diff --git a/pkgs/development/tools/misc/automake/automake-1.11.x.nix b/pkgs/development/tools/misc/automake/automake-1.11.x.nix
-index 7c9d06baa543..91c27deb8b82 100644
---- a/pkgs/development/tools/misc/automake/automake-1.11.x.nix
-+++ b/pkgs/development/tools/misc/automake/automake-1.11.x.nix
-@@ -1,4 +1,4 @@
--{stdenv, fetchurl, perl, autoconf, makeWrapper, doCheck ? true}:
-+{ stdenv, fetchurl, perl, autoconf, makeWrapper }:
+diff --git a/pkgs/os-specific/linux/net-tools/config.h b/pkgs/os-specific/linux/net-tools/config.h
+index b060bea12c2c..860233ae684a 100644
+--- a/pkgs/os-specific/linux/net-tools/config.h
++++ b/pkgs/os-specific/linux/net-tools/config.h
+@@ -38,6 +38,7 @@
+ #define HAVE_AFECONET 0
+ #define HAVE_AFDECnet 0
+ #define HAVE_AFASH 0
++#define HAVE_AFBLUETOOTH 0
  
- stdenv.mkDerivation rec {
-   name = "automake-1.11.6";
-@@ -19,8 +19,6 @@ stdenv.mkDerivation rec {
+ /* 
+  * 
+@@ -50,19 +51,22 @@
+ #define HAVE_HWPPP 1
+ #define HAVE_HWTUNNEL 1
+ #define HAVE_HWSTRIP 1
+-#define HAVE_HWTR 1
++#define HAVE_HWTR 0
+ #define HAVE_HWAX25 0
+ #define HAVE_HWROSE 0
+ #define HAVE_HWNETROM 1
+ #define HAVE_HWX25 0
+ #define HAVE_HWFR 1
+-#define HAVE_HWSIT 0
++#define HAVE_HWSIT 1
+ #define HAVE_HWFDDI 0
+ #define HAVE_HWHIPPI 0
+ #define HAVE_HWASH 0
+ #define HAVE_HWHDLCLAPB 0
+ #define HAVE_HWIRDA 1
+ #define HAVE_HWEC 0
++#define HAVE_HWEC 0
++#define HAVE_HWEUI64 1
++#define HAVE_HWIB 1
  
-   buildInputs = [perl autoconf makeWrapper];
+ /* 
+  * 
+@@ -72,3 +76,4 @@
+ #define HAVE_FW_MASQUERADE 0
+ #define HAVE_IP_TOOLS 0
+ #define HAVE_MII 0
++#define HAVE_SELINUX 0
+diff --git a/pkgs/os-specific/linux/net-tools/default.nix b/pkgs/os-specific/linux/net-tools/default.nix
+index 59af976a71b4..9386b50969fd 100644
+--- a/pkgs/os-specific/linux/net-tools/default.nix
++++ b/pkgs/os-specific/linux/net-tools/default.nix
+@@ -1,15 +1,13 @@
+ { stdenv, fetchurl }:
  
--  inherit doCheck;
--
-   # Disable indented log output from Make, otherwise "make.test" will
-   # fail.
-   preCheck = "unset NIX_INDENT_MAKE";
-diff --git a/pkgs/development/tools/misc/automake/automake-1.12.x.nix b/pkgs/development/tools/misc/automake/automake-1.12.x.nix
-index e2db84d2fc34..bd609c4a40d3 100644
---- a/pkgs/development/tools/misc/automake/automake-1.12.x.nix
-+++ b/pkgs/development/tools/misc/automake/automake-1.12.x.nix
-@@ -1,7 +1,7 @@
--{stdenv, fetchurl, perl, autoconf, makeWrapper, doCheck ? true}:
-+{ stdenv, fetchurl, perl, autoconf, makeWrapper, doCheck ? false }:
- 
- stdenv.mkDerivation rec {
--  name = "automake-1.12.2";
-+  name = "automake-1.12.4";
- 
-   # TODO: Remove the `aclocal' wrapper when $ACLOCAL_PATH support is
-   # available upstream; see
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
- 
+-stdenv.mkDerivation {
+-  name = "net-tools-1.60";
+-  
++stdenv.mkDerivation rec {
++  name = "net-tools-1.60_p20120127084908";
++
    src = fetchurl {
-     url = "mirror://gnu/automake/${name}.tar.xz";
--    sha256 = "5fb56e918189b377a22368e19baaf70252bd85a9969ed5f8a8373f49e8faf07f";
-+    sha256 = "0wppdm0wfizs6nmiwlkigcmh2pn33dywdkl7b407j3pvwn622vsi";
+-    url = http://www.tazenda.demon.co.uk/phil/net-tools/net-tools-1.60.tar.bz2;
+-    md5 = "888774accab40217dde927e21979c165";
++    url = "mirror://gentoo/distfiles/${name}.tar.xz";
++    sha256 = "408a51964aa142a4f45c4cffede2478abbd5630a7c7346ba0d3611059a2a3c94";
    };
  
-   buildInputs = [perl autoconf makeWrapper];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 648adad62163..b6037799ac0f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2912,20 +2912,9 @@ let
- 
-   automake110x = callPackage ../development/tools/misc/automake/automake-1.10.x.nix { };
- 
--  automake111x = callPackage ../development/tools/misc/automake/automake-1.11.x.nix {
--    doCheck = !stdenv.isArm && !stdenv.isCygwin && !stdenv.isMips
--      # Some of the parallel tests seem to hang on `i386-pc-solaris2.11'.
--      && stdenv.system != "i686-solaris"
-+  automake111x = callPackage ../development/tools/misc/automake/automake-1.11.x.nix { };
- 
--      # One test fails to terminate on FreeBSD: <http://bugs.gnu.org/8788>.
--      && !stdenv.isFreeBSD;
--  };
--
--  automake112x = callPackage ../development/tools/misc/automake/automake-1.12.x.nix {
--    doCheck = !stdenv.isArm && !stdenv.isCygwin && !stdenv.isMips
--      # Some of the parallel tests seem to hang on `i386-pc-solaris2.11'.
--      && stdenv.system != "i686-solaris";
--  };
-+  automake112x = callPackage ../development/tools/misc/automake/automake-1.12.x.nix { };
- 
-   automoc4 = callPackage ../development/tools/misc/automoc4 { };
- 
+-  patches = [ ./net-tools-labels.patch ];
+-  
+   preBuild =
+     ''
+       cp ${./config.h} config.h
+diff --git a/pkgs/os-specific/linux/net-tools/net-tools-labels.patch b/pkgs/os-specific/linux/net-tools/net-tools-labels.patch
+deleted file mode 100644
+index 82c3a27d9c67..000000000000
+--- a/pkgs/os-specific/linux/net-tools/net-tools-labels.patch
++++ /dev/null
+@@ -1,38 +0,0 @@
+-diff -ruN net-tools-1.60/hostname.c net-tools-1.60-new/hostname.c
+---- net-tools-1.60/hostname.c	2001-04-08 19:04:23.000000000 +0200
+-+++ net-tools-1.60-new/hostname.c	2004-12-17 14:48:15.624174382 +0100
+-@@ -98,6 +98,7 @@
+- 	    fprintf(stderr, _("%s: name too long\n"), program_name);
+- 	    break;
+- 	default:
+-+	    break;
+- 	}
+- 	exit(1);
+-     };
+-@@ -117,6 +118,7 @@
+- 	    fprintf(stderr, _("%s: name too long\n"), program_name);
+- 	    break;
+- 	default:
+-+	    break;
+- 	}
+- 	exit(1);
+-     };
+-@@ -174,6 +176,7 @@
+- 	printf("%s\n", hp->h_name);
+- 	break;
+-     default:
+-+	break;
+-     }
+- }
+- 
+-diff -ruN net-tools-1.60/lib/inet_sr.c net-tools-1.60-new/lib/inet_sr.c
+---- net-tools-1.60/lib/inet_sr.c	2000-02-20 22:46:45.000000000 +0100
+-+++ net-tools-1.60-new/lib/inet_sr.c	2004-12-17 14:37:15.416349441 +0100
+-@@ -105,6 +105,7 @@
+-     case 2:
+-        isnet = 0; break;
+-     default:
+-+	break;
+-     }
+- 
+-     /* Fill in the other fields. */
