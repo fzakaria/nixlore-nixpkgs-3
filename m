@@ -1,60 +1,53 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] gcc: Fix building on 32-bit Glibc 2.16
-Date: Sun, 17 Feb 2013 22:57:16 +0000
-Message-ID: <321.patch.6d27c9d5c3f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] inetutils: Update to 1.9.1 and fix compilation
+Date: Sun, 17 Feb 2013 22:57:17 +0000
+Message-ID: <321.patch.4952fa98eed1@nixpkgs.nixlore.dev>
 In-Reply-To: <321@nixpkgs.nixlore.dev>
 References: <321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321/commits/6d27c9d5c3f00e35c8532130121c1463c220f59f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321/commits/4952fa98eed104e66798663008a648c5b9e8162e
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-http://hydra.nixos.org/build/3046633
+http://hydra.nixos.org/build/3052788
 ---
- pkgs/development/compilers/gcc/4.6/default.nix   |  5 ++++-
- .../compilers/gcc/4.6/siginfo_t_fix.patch        | 16 ++++++++++++++++
- 2 files changed, 20 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/compilers/gcc/4.6/siginfo_t_fix.patch
+ pkgs/tools/networking/inetutils/default.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/gcc/4.6/default.nix b/pkgs/development/compilers/gcc/4.6/default.nix
-index c94a9285b29b..ec229a46a546 100644
---- a/pkgs/development/compilers/gcc/4.6/default.nix
-+++ b/pkgs/development/compilers/gcc/4.6/default.nix
-@@ -51,7 +51,10 @@ let version = "4.6.3";
-     # Whether building a cross-compiler for GNU/Hurd.
-     crossGNU = cross != null && cross.config == "i586-pc-gnu";
+diff --git a/pkgs/tools/networking/inetutils/default.nix b/pkgs/tools/networking/inetutils/default.nix
+index 6734465dbba5..24d73ff4d6fe 100644
+--- a/pkgs/tools/networking/inetutils/default.nix
++++ b/pkgs/tools/networking/inetutils/default.nix
+@@ -1,18 +1,26 @@
+ { stdenv, fetchurl, ncurses }:
  
--    patches = [ ]
-+    patches =
-+      [ # Fix building on Glibc 2.16.
-+        ./siginfo_t_fix.patch
-+      ]
-       ++ optional (cross != null) ./libstdc++-target.patch
-       ++ optional noSysDirs ./no-sys-dirs.patch
-       # The GNAT Makefiles did not pay attention to CFLAGS_FOR_TARGET for its
-diff --git a/pkgs/development/compilers/gcc/4.6/siginfo_t_fix.patch b/pkgs/development/compilers/gcc/4.6/siginfo_t_fix.patch
-new file mode 100644
-index 000000000000..5b5898196564
---- /dev/null
-+++ b/pkgs/development/compilers/gcc/4.6/siginfo_t_fix.patch
-@@ -0,0 +1,16 @@
-+From http://pastebin.com/VkgE27Pd
+ stdenv.mkDerivation rec {
+-  name = "inetutils-1.8";
++  name = "inetutils-1.9.1";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/inetutils/${name}.tar.gz";
+-    sha256 = "1iqihfv54nzjmclivys2dpcyfhavgynj8pp6r44a97jbw2p0nl68";
++    sha256 = "0azzg6njgq79byl6960kb0wihfhhzf49snslhxgvi30ribgfpa82";
+   };
+ 
+   buildInputs = [ ncurses /* for `talk' */ ];
+ 
+   configureFlags = "--with-ncurses-include-dir=${ncurses}/include";
+ 
+-  doCheck = true;
++  preConfigure = ''
++     # Fix for building on Glibc 2.16.  Won't be needed once the
++     # gnulib in inetutils is updated.
++     sed -i '/gets is a security hole/d' lib/stdio.in.h
++  '';
 +
-+--- a/gcc/config/i386/linux-unwind.h	2011-01-03 20:52:22.000000000 +0000
-++++ b/gcc/config/i386/linux-unwind.h	2012-07-06 12:23:51.562859470 +0100
-+@@ -133,9 +133,9 @@
-+     {
-+       struct rt_sigframe {
-+ 	int sig;
-+-	struct siginfo *pinfo;
-++	siginfo_t *pinfo;
-+ 	void *puc;
-+-	struct siginfo info;
-++	siginfo_t info;
-+ 	struct ucontext uc;
-+       } *rt_ = context->cfa;
-+       /* The void * cast is necessary to avoid an aliasing warning.
-\ No newline at end of file
++  # Test fails with "UNIX socket name too long", probably because our
++  # $TMPDIR is too long.
++  #doCheck = true;
+ 
+   postInstall = ''
+     # XXX: These programs are normally installed setuid but since it
