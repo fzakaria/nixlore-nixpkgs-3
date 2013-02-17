@@ -1,33 +1,34 @@
 From: =?utf-8?q?Llu=C3=ADs_Batlle_i_Rossell?= <viric@viric.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] glibc: fixing the glibcLocales build
-Date: Sun, 17 Feb 2013 22:56:51 +0000
-Message-ID: <321.patch.93a7450c6a39@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] release: Disabling hydra builds of now non-existant bison versions
+Date: Sun, 17 Feb 2013 22:56:52 +0000
+Message-ID: <321.patch.d8fbcb7903fb@nixpkgs.nixlore.dev>
 In-Reply-To: <321@nixpkgs.nixlore.dev>
 References: <321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321/commits/93a7450c6a3987cee67a28efc3e1e51318a8d166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321/commits/d8fbcb7903fb933c6cd0620d2f132433220c2b14
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was stopping hydra from evaluating further, I think. I broke it
-in my previous commit.
+It breaks the evaluation of stdenv-updates by hydra.
 ---
- pkgs/development/libraries/glibc/2.13/common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/release.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/glibc/2.13/common.nix b/pkgs/development/libraries/glibc/2.13/common.nix
-index 5db9e08e3f92..6e409158f0b8 100644
---- a/pkgs/development/libraries/glibc/2.13/common.nix
-+++ b/pkgs/development/libraries/glibc/2.13/common.nix
-@@ -110,7 +110,7 @@ stdenv.mkDerivation ({
-     (if profilingLibraries
-      then "--enable-profile"
-      else "--disable-profile")
--  ] ++ stdenv.lib.optionals (cross == null) [
-+  ] ++ stdenv.lib.optionals (cross == null && kernelHeaders != null) [
-     "--enable-kernel=${kernelHeaders.versionForGlibc}"
-   ] ++ stdenv.lib.optionals (cross != null) [
-     (if cross.withTLS then "--with-tls" else "--without-tls")
+diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
+index 18bad093294c..5e0aeea2da68 100644
+--- a/pkgs/top-level/release.nix
++++ b/pkgs/top-level/release.nix
+@@ -34,9 +34,7 @@ with (import ./release-lib.nix);
+   bc = all;
+   binutils = linux;
+   bind = linux;
+-  bison23 = all;
+-  bison24 = all;
+-  bison25 = all;
++  bison26 = all;
+   bitlbee = linux;
+   bittorrent = linux;
+   blender = linux;
