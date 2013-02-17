@@ -1,56 +1,67 @@
 From: =?utf-8?q?Llu=C3=ADs_Batlle_i_Rossell?= <viric@viric.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] Setting some kind of cross-compiler situation, for armv6l gnueabihf.
-Date: Sun, 17 Feb 2013 22:58:17 +0000
-Message-ID: <321.patch.9fdd9d51bd18@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] Get gccs understand 'fpu'
+Date: Sun, 17 Feb 2013 22:58:18 +0000
+Message-ID: <321.patch.fc51895afecc@nixpkgs.nixlore.dev>
 In-Reply-To: <321@nixpkgs.nixlore.dev>
 References: <321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321/commits/9fdd9d51bd183bf5deeb26dd3490590b7022674e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321/commits/fc51895afecc50327353f273351f8c46f88433a2
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/gcc/4.6/builder.sh  | 14 +++++++-------
- pkgs/development/compilers/gcc/4.6/default.nix |  2 +-
- 2 files changed, 8 insertions(+), 8 deletions(-)
+ pkgs/development/compilers/gcc/4.6/default.nix | 3 +++
+ pkgs/development/compilers/gcc/4.7/default.nix | 3 +++
+ 2 files changed, 6 insertions(+)
 
-diff --git a/pkgs/development/compilers/gcc/4.6/builder.sh b/pkgs/development/compilers/gcc/4.6/builder.sh
-index b596e0edbd7f..e6e7542b6ac6 100644
---- a/pkgs/development/compilers/gcc/4.6/builder.sh
-+++ b/pkgs/development/compilers/gcc/4.6/builder.sh
-@@ -248,12 +248,12 @@ postInstall() {
- }
- 
- 
--if test -z "$targetConfig" && test -z "$crossConfig"; then
--    if test -z "$profiledCompiler"; then
--        buildFlags="bootstrap $buildFlags"
--    else    
--        buildFlags="profiledbootstrap $buildFlags"
--    fi
--fi
-+#if test -z "$targetConfig" && test -z "$crossConfig"; then
-+#    if test -z "$profiledCompiler"; then
-+#        buildFlags="bootstrap $buildFlags"
-+#    else    
-+#        buildFlags="profiledbootstrap $buildFlags"
-+#    fi
-+#fi
- 
- genericBuild
 diff --git a/pkgs/development/compilers/gcc/4.6/default.nix b/pkgs/development/compilers/gcc/4.6/default.nix
-index bcdde3ec8701..52cc1f9ec94f 100644
+index 52cc1f9ec94f..38773fba973d 100644
 --- a/pkgs/development/compilers/gcc/4.6/default.nix
 +++ b/pkgs/development/compilers/gcc/4.6/default.nix
-@@ -295,7 +295,7 @@ stdenv.mkDerivation ({
-     ${if (cross == null && stdenv.isi686) then "--with-arch=i686" else ""}
-     ${if cross != null then crossConfigureFlags else ""}
-   " + (if (cross == null && stdenv.platform.name == "raspberrypi") then
--      "--with-arch=armv6 --with-fpu=vfp --with-float=hard --with-mode=arm" else "");
-+      "--with-arch=armv6 --with-fpu=vfp --with-float=hard --with-mode=arm --build=armv6l-linux-gnueabi --host=armv6l-linux-gnueabihf" else "");
-   # ^ This above is out of "" because we don't want to rebuild stdenv in other archs
+@@ -91,9 +91,11 @@ let version = "4.6.3";
+     gccArch = stdenv.lib.attrByPath [ "gcc" "arch" ] null cross;
+     gccCpu = stdenv.lib.attrByPath [ "gcc" "cpu" ] null cross;
+     gccAbi = stdenv.lib.attrByPath [ "gcc" "abi" ] null cross;
++    gccFpu = stdenv.lib.attrByPath [ "gcc" "fpu" ] null cross;
+     withArch = if gccArch != null then " --with-arch=${gccArch}" else "";
+     withCpu = if gccCpu != null then " --with-cpu=${gccCpu}" else "";
+     withAbi = if gccAbi != null then " --with-abi=${gccAbi}" else "";
++    withFpu = if gccFpu != null then " --with-fpu=${gccFpu}" else "";
+     crossMingw = (cross != null && cross.libc == "msvcrt");
  
-   targetConfig = if (cross != null) then cross.config else null;
+     crossConfigureFlags =
+@@ -101,6 +103,7 @@ let version = "4.6.3";
+       withArch +
+       withCpu +
+       withAbi +
++      withFpu +
+       (if (crossMingw && crossStageStatic) then
+         " --with-headers=${libcCross}/include" +
+         " --with-gcc" +
+diff --git a/pkgs/development/compilers/gcc/4.7/default.nix b/pkgs/development/compilers/gcc/4.7/default.nix
+index 60ef44f2a901..0d24f19e3c30 100644
+--- a/pkgs/development/compilers/gcc/4.7/default.nix
++++ b/pkgs/development/compilers/gcc/4.7/default.nix
+@@ -89,9 +89,11 @@ let version = "4.7.2";
+     gccArch = stdenv.lib.attrByPath [ "gcc" "arch" ] null cross;
+     gccCpu = stdenv.lib.attrByPath [ "gcc" "cpu" ] null cross;
+     gccAbi = stdenv.lib.attrByPath [ "gcc" "abi" ] null cross;
++    gccFpu = stdenv.lib.attrByPath [ "gcc" "fpu" ] null cross;
+     withArch = if gccArch != null then " --with-arch=${gccArch}" else "";
+     withCpu = if gccCpu != null then " --with-cpu=${gccCpu}" else "";
+     withAbi = if gccAbi != null then " --with-abi=${gccAbi}" else "";
++    withFpu = if gccFpu != null then " --with-fpu=${gccFpu}" else "";
+     crossMingw = (cross != null && cross.libc == "msvcrt");
+ 
+     crossConfigureFlags =
+@@ -99,6 +101,7 @@ let version = "4.7.2";
+       withArch +
+       withCpu +
+       withAbi +
++      withFpu +
+       (if (crossMingw && crossStageStatic) then
+         " --with-headers=${libcCross}/include" +
+         " --with-gcc" +
