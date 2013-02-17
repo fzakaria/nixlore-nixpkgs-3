@@ -1,40 +1,47 @@
-From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
+From: =?utf-8?q?Llu=C3=ADs_Batlle_i_Rossell?= <viric@viric.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] bash: Update to 4.2-p37
-Date: Sun, 17 Feb 2013 22:56:49 +0000
-Message-ID: <321.patch.fcdfc1c50c18@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] glibc: setting --enable-kernel=2.6.35
+Date: Sun, 17 Feb 2013 22:56:50 +0000
+Message-ID: <321.patch.3694b0f89286@nixpkgs.nixlore.dev>
 In-Reply-To: <321@nixpkgs.nixlore.dev>
 References: <321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321/commits/fcdfc1c50c18e2107b72998e69b1d0bc1c3daa47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321/commits/3694b0f892867a7b5d714eb7efa6532683a4bdc4
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It was taking 2.4.0 as default, therefore, not using syscalls over 2.4.0
+We may see performance improvements (openat, ...)
 ---
- pkgs/shells/bash/bash-4.2-patches.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ pkgs/development/libraries/glibc/2.13/common.nix  | 2 ++
+ pkgs/os-specific/linux/kernel-headers/default.nix | 4 ++++
+ 2 files changed, 6 insertions(+)
 
-diff --git a/pkgs/shells/bash/bash-4.2-patches.nix b/pkgs/shells/bash/bash-4.2-patches.nix
-index 8d2a74e95b0b..073ad106a7c3 100644
---- a/pkgs/shells/bash/bash-4.2-patches.nix
-+++ b/pkgs/shells/bash/bash-4.2-patches.nix
-@@ -25,4 +25,17 @@ patch: [
- (patch "022" "0sswp2c63pclvdwi2hbkwbqf9ysmiw6mmi0qinl2pkgqyyfzdkcx")
- (patch "023" "1gzhcmwj0741libjqwln4r4h9k7lskprc4q87hvqgj56y6a17hax")
- (patch "024" "1rlrdfk67g8as6pr076ldhjhnkd2c86mb4ci18fjivivsfyjdj4r")
-+(patch "025" "05am4w789v630x0a6a9wrxhvrjvs73fjn68i55qdand5sxpn9c0d")
-+(patch "026" "1li3sd3hpdxhh257hdwzzn2g18m4ksflx6crqswv9qxwmgx0rsg7")
-+(patch "027" "0hpdywvny6vihls2qqlwwxkvps7q710vp6szq117zhgwarr6n7qc")
-+(patch "028" "0ypdn590h5f8y7kvk2sk93vcjbh5vrcwsaasvprsm0ds77g2chi0")
-+(patch "029" "10gm73rvfhr42v7i70qqc56wl8l459i2frs6ifrcsnmw2w48rc6h")
-+(patch "030" "1bmg8iz95jijxp89czwaw9msppgj220233nbrn66s4qsb5k46n8j")
-+(patch "031" "1yfrz093hghhlrj8na48dzc8v6ax34mj5i0h6l3bnpvp6i6qrwsm")
-+(patch "032" "1vci8xh1r8f59j6d95iljw9i555jm1fm2lssm1ycprdivdivba73")
-+(patch "033" "0js38r5gmlyz70zjfw0m2j08h26c3vma2vy8gbsb5pwzss82glgm")
-+(patch "034" "1f213qpvqnv2bm79a01r44xjlwk65483cxvw6kgwx28k20rg7h81")
-+(patch "035" "1pvqxpm7m1y7ab5srq3s7r095z34nbcr62gz6nb89d1qn1iy9kff")
-+(patch "036" "1yma0m9wrk6a15x36libb8a0cz7gmzihv6lvmrrd5i1ar4dklagy")
-+(patch "037" "0x0niqv7zwqvz4l8n9nivhk0g0036jh5h3vlkil3095vsgfqqmy7")
- ]
+diff --git a/pkgs/development/libraries/glibc/2.13/common.nix b/pkgs/development/libraries/glibc/2.13/common.nix
+index 535fb373e04e..5db9e08e3f92 100644
+--- a/pkgs/development/libraries/glibc/2.13/common.nix
++++ b/pkgs/development/libraries/glibc/2.13/common.nix
+@@ -110,6 +110,8 @@ stdenv.mkDerivation ({
+     (if profilingLibraries
+      then "--enable-profile"
+      else "--disable-profile")
++  ] ++ stdenv.lib.optionals (cross == null) [
++    "--enable-kernel=${kernelHeaders.versionForGlibc}"
+   ] ++ stdenv.lib.optionals (cross != null) [
+     (if cross.withTLS then "--with-tls" else "--without-tls")
+     (if cross.float == "soft" then "--without-fp" else "--with-fp")
+diff --git a/pkgs/os-specific/linux/kernel-headers/default.nix b/pkgs/os-specific/linux/kernel-headers/default.nix
+index 3fb5ef8ef2df..f6004ccb1513 100644
+--- a/pkgs/os-specific/linux/kernel-headers/default.nix
++++ b/pkgs/os-specific/linux/kernel-headers/default.nix
+@@ -59,4 +59,8 @@ stdenv.mkDerivation {
+       ln -s asm $out/include/asm-x86
+     fi
+   '';
++
++  passthru = {
++    versionForGlibc = "2.6.35";
++  };
+ }
