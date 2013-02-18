@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update openssl to 1.0.0k (security fix)
-Date: Mon, 18 Feb 2013 17:57:08 +0000
-Message-ID: <317.c13734333@nixpkgs.nixlore.dev>
-In-Reply-To: <317@nixpkgs.nixlore.dev>
-References: <317@nixpkgs.nixlore.dev>
+Subject: Re: Stabilizing the updates
+Date: Mon, 18 Feb 2013 22:30:09 +0000
+Message-ID: <314.c13746724@nixpkgs.nixlore.dev>
+In-Reply-To: <314@nixpkgs.nixlore.dev>
+References: <314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317#issuecomment-13734333
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314#issuecomment-13746724
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, we'll merge the stdenv branch very soon anyway, so we can probably skip this for now.
+I tested 64bit NixOS, anything else I can do?
