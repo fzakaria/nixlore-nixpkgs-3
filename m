@@ -1,101 +1,54 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/26] gnome3.libgweather: update
-Date: Thu, 21 Feb 2013 21:47:48 +0000
-Message-ID: <331.patch.4e5fe00a1f29@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/26] libcanberra: update, streamline dependencies
+Date: Thu, 21 Feb 2013 21:47:49 +0000
+Message-ID: <331.patch.74e0c25ec887@nixpkgs.nixlore.dev>
 In-Reply-To: <331@nixpkgs.nixlore.dev>
 References: <331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331/commits/4e5fe00a1f29fd17b1a8caf0b3315dd1576ef634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331/commits/74e0c25ec887be4f3594a489e73603c8def9bf6e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Still some ToDos but should be OK, tested building some
+reverse-dependencies.
 ---
- pkgs/desktops/gnome-3/core/libgweather/default.nix | 14 ++++++++++++++
- pkgs/desktops/gnome-3/default.nix                  |  2 ++
- pkgs/development/libraries/libgweather/default.nix | 13 -------------
- pkgs/top-level/all-packages.nix                    |  2 --
- pkgs/top-level/release-python.nix                  |  1 -
- 5 files changed, 16 insertions(+), 16 deletions(-)
- create mode 100644 pkgs/desktops/gnome-3/core/libgweather/default.nix
- delete mode 100644 pkgs/development/libraries/libgweather/default.nix
+ .../libraries/libcanberra/default.nix            | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/libgweather/default.nix b/pkgs/desktops/gnome-3/core/libgweather/default.nix
-new file mode 100644
-index 000000000000..78ae94c1a33a
---- /dev/null
-+++ b/pkgs/desktops/gnome-3/core/libgweather/default.nix
-@@ -0,0 +1,14 @@
-+{ stdenv, fetchurl, pkgconfig, libxml2, gtk, intltool, libsoup, gconf
-+, pango, gdk_pixbuf, atk }:
-+
-+stdenv.mkDerivation rec {
-+  name = "libgweather-3.6.2";
-+
-+  src = fetchurl {
-+    url = "mirror://gnome/sources/libgweather/3.6/${name}.tar.xz";
-+    sha256 = "1c50m0zrnfh4g58rzf33dfw8ggslj38c61p8a75905bmj3rfyahg";
-+  };
-+  configureFlags = if stdenv ? glibc then "--with-zoneinfo-dir=${stdenv.glibc}/share/zoneinfo" else "";
-+  propagatedBuildInputs = [ libxml2 gtk libsoup gconf pango gdk_pixbuf atk ];
-+  nativeBuildInputs = [ pkgconfig intltool ];
-+}
-diff --git a/pkgs/desktops/gnome-3/default.nix b/pkgs/desktops/gnome-3/default.nix
-index 9f9ca123fa19..ce22aa0b8503 100644
---- a/pkgs/desktops/gnome-3/default.nix
-+++ b/pkgs/desktops/gnome-3/default.nix
-@@ -32,6 +32,8 @@ rec {
+diff --git a/pkgs/development/libraries/libcanberra/default.nix b/pkgs/development/libraries/libcanberra/default.nix
+index 691294d4a85d..b57ea63fde75 100644
+--- a/pkgs/development/libraries/libcanberra/default.nix
++++ b/pkgs/development/libraries/libcanberra/default.nix
+@@ -1,21 +1,21 @@
+ { stdenv, fetchurl, pkgconfig, libtool, gtk ? null
+-, alsaLib, pulseaudio, gstreamer ? null, libvorbis, libcap }:
++, alsaLib, pulseaudio, gstreamer, gst_plugins_base, libvorbis }:
  
-   gvfs = callPackage ./core/gvfs { };
+ stdenv.mkDerivation rec {
+-  name = "libcanberra-0.28";
++  name = "libcanberra-0.30";
  
-+  libgweather = callPackage ./core/libgweather { };
-+
-   vte = callPackage ./core/vte { };
+   src = fetchurl {
+-    url = "http://0pointer.de/lennart/projects/libcanberra/${name}.tar.gz";
+-    sha256 = "1346d2y24wiyanyr5bvdnjjgq7iysy8nlq2dwjv0fzxdmcn8n7zb";
++    url = "http://0pointer.de/lennart/projects/libcanberra/${name}.tar.xz";
++    sha256 = "0wps39h8rx2b00vyvkia5j40fkak3dpipp1kzilqla0cgvk73dn2";
+   };
  
-   zenity = callPackage ./core/zenity { };
-diff --git a/pkgs/development/libraries/libgweather/default.nix b/pkgs/development/libraries/libgweather/default.nix
-deleted file mode 100644
-index 5e7a4cff741f..000000000000
---- a/pkgs/development/libraries/libgweather/default.nix
-+++ /dev/null
-@@ -1,13 +0,0 @@
--{ stdenv, fetchurl, pkgconfig, libxml2, gtk3, intltool, libsoup, GConf3 }:
--
--stdenv.mkDerivation {
--  name = "libgweather-3.4.1";
--
--  src = fetchurl {
--    url = mirror://gnome/sources/libgweather/3.4/libgweather-3.4.1.tar.xz;
--    sha256 = "0q0vkggrbvy2ihwcsfynlv5qk9l3wjinls8yvmkb1qisyc4lv77f";
--  };
--  configureFlags = if stdenv ? glibc then "--with-zoneinfo-dir=${stdenv.glibc}/share/zoneinfo" else "";
--  propagatedBuildInputs = [ libxml2 gtk3 libsoup GConf3 ];
--  nativeBuildInputs = [ pkgconfig intltool ];
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fcfb7ffa65c6..d5f75d98d73e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4150,8 +4150,6 @@ let
+-  buildInputs =
+-    [ pkgconfig libtool alsaLib pulseaudio gstreamer libvorbis libcap gtk ];
++  buildInputs = # ToDo: gstreamer not found (why?), add (g)udev?
++    [ pkgconfig libtool alsaLib pulseaudio /*gstreamer gst_plugins_base*/ libvorbis gtk ];
  
-   libgtop = callPackage ../development/libraries/libgtop {};
+-  configureFlags = "--disable-oss --disable-schemas-install";
++  configureFlags = "--disable-oss";
  
--  libgweather = callPackage ../development/libraries/libgweather {};
--
-   liblo = callPackage ../development/libraries/liblo { };
+   meta = {
+-    description = "libcanberra, an implementation of the XDG Sound Theme and Name Specifications";
++    description = "An implementation of the XDG Sound Theme and Name Specifications";
  
-   liblrdf = librdf;
-diff --git a/pkgs/top-level/release-python.nix b/pkgs/top-level/release-python.nix
-index 3641005dc74b..ce6d40c42467 100644
---- a/pkgs/top-level/release-python.nix
-+++ b/pkgs/top-level/release-python.nix
-@@ -1033,7 +1033,6 @@ in
-   libgpod = { type = "job"; systems = ["x86_64-linux"]; schedulingPriority = 4; };
-   libgsf = { type = "job"; systems = ["x86_64-linux"]; schedulingPriority = 4; };
-   libgtop = { type = "job"; systems = ["x86_64-linux"]; schedulingPriority = 4; };
--  libgweather = { type = "job"; systems = ["x86_64-linux"]; schedulingPriority = 4; };
-   libimobiledevice = { type = "job"; systems = ["x86_64-linux"]; schedulingPriority = 4; };
-   libinfinity = { type = "job"; systems = ["x86_64-linux"]; schedulingPriority = 4; };
-   liblapack = { type = "job"; systems = ["x86_64-linux"]; schedulingPriority = 4; };
+     longDescription = ''
+       libcanberra is an implementation of the XDG Sound Theme and Name
