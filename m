@@ -1,60 +1,65 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/26] port gvfs from gnome2
-Date: Thu, 21 Feb 2013 21:47:41 +0000
-Message-ID: <331.patch.52461be8c549@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/26] gnome3: fix more nativeBuildInputs
+Date: Thu, 21 Feb 2013 21:47:42 +0000
+Message-ID: <331.patch.99b95f9e7591@nixpkgs.nixlore.dev>
 In-Reply-To: <331@nixpkgs.nixlore.dev>
 References: <331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331/commits/52461be8c54948b2e90de39ed7ec314debf36398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331/commits/99b95f9e75911dff4108359c5e434e54e3cfc598
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/core/gvfs/default.nix | 21 +++++++++++++++++++++
- pkgs/desktops/gnome-3/default.nix           |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/desktops/gnome-3/core/gvfs/default.nix
+ pkgs/desktops/gnome-3/core/gnome-terminal/default.nix           | 2 +-
+ .../desktops/gnome-3/core/gsettings-desktop-schemas/default.nix | 2 +-
+ pkgs/desktops/gnome-3/core/zenity/default.nix                   | 2 +-
+ pkgs/desktops/gnome-3/desktop/gnome-dictionary/default.nix      | 2 +-
+ 4 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/gvfs/default.nix b/pkgs/desktops/gnome-3/core/gvfs/default.nix
-new file mode 100644
-index 000000000000..1eea518c4b7f
---- /dev/null
-+++ b/pkgs/desktops/gnome-3/core/gvfs/default.nix
-@@ -0,0 +1,21 @@
-+{ stdenv, fetchurl, pkgconfig, dbus_libs, samba, libarchive, fuse, libgphoto2
-+, libcdio, libxml2, libtool, glib, intltool, gconf, libgnome_keyring, libsoup
-+, udev, avahi, libxslt, docbook_xsl }:
-+
-+stdenv.mkDerivation rec {
-+  name = "gvfs-1.14.2";
-+
-+  src = fetchurl {
-+    url = "mirror://gnome/sources/gvfs/1.14/${name}.tar.xz";
-+    sha256 = "1g4ghyf45jg2ajdkv2d972hbckyjh3d9jdrppai85pl9pk2dmfy3";
-+  };
-+
-+  buildInputs =
-+    [ glib dbus_libs udev samba libarchive fuse libgphoto2 libcdio libxml2 gconf
-+      libgnome_keyring libsoup avahi libtool libxslt docbook_xsl
-+    ];
-+
-+  nativeBuildInputs = [ pkgconfig intltool ];
-+
-+  enableParallelBuilding = true;
-+}
-diff --git a/pkgs/desktops/gnome-3/default.nix b/pkgs/desktops/gnome-3/default.nix
-index cdf44142c90c..cfd6b73065d6 100644
---- a/pkgs/desktops/gnome-3/default.nix
-+++ b/pkgs/desktops/gnome-3/default.nix
-@@ -21,6 +21,8 @@ rec {
+diff --git a/pkgs/desktops/gnome-3/core/gnome-terminal/default.nix b/pkgs/desktops/gnome-3/core/gnome-terminal/default.nix
+index 9d2ecdba476b..41fdcc8086b1 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-terminal/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-terminal/default.nix
+@@ -16,5 +16,5 @@ stdenv.mkDerivation rec {
+   configureFlags = "--disable-scrollkeeper";
+   buildInputs = [ gnome3.gtk gnome3.gsettings_desktop_schemas gnome3.vte gconf ];
  
-   gsettings_desktop_schemas = lib.lowPrio (callPackage ./core/gsettings-desktop-schemas { });
+-  buildNativeInputs = [ pkgconfig intltool gnome_doc_utils which ];
++  nativeBuildInputs = [ pkgconfig intltool gnome_doc_utils which ];
+ }
+diff --git a/pkgs/desktops/gnome-3/core/gsettings-desktop-schemas/default.nix b/pkgs/desktops/gnome-3/core/gsettings-desktop-schemas/default.nix
+index 4de69511fd16..97c4fe336b2b 100644
+--- a/pkgs/desktops/gnome-3/core/gsettings-desktop-schemas/default.nix
++++ b/pkgs/desktops/gnome-3/core/gsettings-desktop-schemas/default.nix
+@@ -17,5 +17,5 @@ stdenv.mkDerivation rec {
+   configureFlags = "--disable-scrollkeeper";
+   buildInputs = [ gnome3.glib libxml2 libxslt libX11 ];
  
-+  gvfs = callPackage ./core/gvfs { };
-+
-   vte = callPackage ./core/vte { };
+-  buildNativeInputs = [ pkgconfig intltool gnome_doc_utils which ];
++  nativeBuildInputs = [ pkgconfig intltool gnome_doc_utils which ];
+ }
+diff --git a/pkgs/desktops/gnome-3/core/zenity/default.nix b/pkgs/desktops/gnome-3/core/zenity/default.nix
+index 3a7aac08da64..18b91d4f61e8 100644
+--- a/pkgs/desktops/gnome-3/core/zenity/default.nix
++++ b/pkgs/desktops/gnome-3/core/zenity/default.nix
+@@ -16,5 +16,5 @@ stdenv.mkDerivation rec {
+   configureFlags = "--disable-scrollkeeper";
+   buildInputs = [ gnome3.gtk libxml2 libxslt libX11 ];
  
-   zenity = callPackage ./core/zenity { };
+-  buildNativeInputs = [ pkgconfig intltool gnome_doc_utils which ];
++  nativeBuildInputs = [ pkgconfig intltool gnome_doc_utils which ];
+ }
+diff --git a/pkgs/desktops/gnome-3/desktop/gnome-dictionary/default.nix b/pkgs/desktops/gnome-3/desktop/gnome-dictionary/default.nix
+index 2c3efcf3a076..7a1ab5b1505a 100644
+--- a/pkgs/desktops/gnome-3/desktop/gnome-dictionary/default.nix
++++ b/pkgs/desktops/gnome-3/desktop/gnome-dictionary/default.nix
+@@ -11,5 +11,5 @@ stdenv.mkDerivation rec {
+   };
+ 
+   buildInputs = [ gnome3.gtk ];
+-  buildNativeInputs = [ pkgconfig intltool gnome_doc_utils which libxml2 libxslt gnome3.scrollkeeper ];
++  nativeBuildInputs = [ pkgconfig intltool gnome_doc_utils which libxml2 libxslt gnome3.scrollkeeper ];
+ }
