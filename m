@@ -1,54 +1,83 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/26] libcanberra: update, streamline dependencies
-Date: Thu, 21 Feb 2013 21:47:49 +0000
-Message-ID: <331.patch.74e0c25ec887@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/26] libcroco: move to gnome-3, minor update
+Date: Thu, 21 Feb 2013 21:47:50 +0000
+Message-ID: <331.patch.dbe8a69a362a@nixpkgs.nixlore.dev>
 In-Reply-To: <331@nixpkgs.nixlore.dev>
 References: <331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331/commits/74e0c25ec887be4f3594a489e73603c8def9bf6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331/commits/dbe8a69a362a13cf3b097a699cb34c9e8f3a6ad5
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still some ToDos but should be OK, tested building some
-reverse-dependencies.
 ---
- .../libraries/libcanberra/default.nix            | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ pkgs/desktops/gnome-3/core/libcroco/default.nix | 11 +++++++++++
+ pkgs/desktops/gnome-3/default.nix               |  2 ++
+ pkgs/development/libraries/libcroco/default.nix | 11 -----------
+ pkgs/top-level/all-packages.nix                 |  2 +-
+ 4 files changed, 14 insertions(+), 12 deletions(-)
+ create mode 100644 pkgs/desktops/gnome-3/core/libcroco/default.nix
+ delete mode 100644 pkgs/development/libraries/libcroco/default.nix
 
-diff --git a/pkgs/development/libraries/libcanberra/default.nix b/pkgs/development/libraries/libcanberra/default.nix
-index 691294d4a85d..b57ea63fde75 100644
---- a/pkgs/development/libraries/libcanberra/default.nix
-+++ b/pkgs/development/libraries/libcanberra/default.nix
-@@ -1,21 +1,21 @@
- { stdenv, fetchurl, pkgconfig, libtool, gtk ? null
--, alsaLib, pulseaudio, gstreamer ? null, libvorbis, libcap }:
-+, alsaLib, pulseaudio, gstreamer, gst_plugins_base, libvorbis }:
+diff --git a/pkgs/desktops/gnome-3/core/libcroco/default.nix b/pkgs/desktops/gnome-3/core/libcroco/default.nix
+new file mode 100644
+index 000000000000..70c1db8c0275
+--- /dev/null
++++ b/pkgs/desktops/gnome-3/core/libcroco/default.nix
+@@ -0,0 +1,11 @@
++{stdenv, fetchurl, pkgconfig, libxml2, glib}:
++
++stdenv.mkDerivation rec {
++  name = "libcroco-0.6.6"; # 3.6.2 release
++
++  src = fetchurl {
++    url = "mirror://gnome/sources/libcroco/0.6/${name}.tar.xz";
++    sha256 = "1nbb12420v1zacn6jwa1x4ixikkcqw66sg4j5dgs45nhygiarv3j";
++  };
++  buildInputs = [ pkgconfig libxml2 glib ];
++}
+diff --git a/pkgs/desktops/gnome-3/default.nix b/pkgs/desktops/gnome-3/default.nix
+index ce22aa0b8503..5d517da82b39 100644
+--- a/pkgs/desktops/gnome-3/default.nix
++++ b/pkgs/desktops/gnome-3/default.nix
+@@ -32,6 +32,8 @@ rec {
  
- stdenv.mkDerivation rec {
--  name = "libcanberra-0.28";
-+  name = "libcanberra-0.30";
+   gvfs = callPackage ./core/gvfs { };
  
-   src = fetchurl {
--    url = "http://0pointer.de/lennart/projects/libcanberra/${name}.tar.gz";
--    sha256 = "1346d2y24wiyanyr5bvdnjjgq7iysy8nlq2dwjv0fzxdmcn8n7zb";
-+    url = "http://0pointer.de/lennart/projects/libcanberra/${name}.tar.xz";
-+    sha256 = "0wps39h8rx2b00vyvkia5j40fkak3dpipp1kzilqla0cgvk73dn2";
-   };
++  libcroco = callPackage ./core/libcroco {};
++
+   libgweather = callPackage ./core/libgweather { };
  
--  buildInputs =
--    [ pkgconfig libtool alsaLib pulseaudio gstreamer libvorbis libcap gtk ];
-+  buildInputs = # ToDo: gstreamer not found (why?), add (g)udev?
-+    [ pkgconfig libtool alsaLib pulseaudio /*gstreamer gst_plugins_base*/ libvorbis gtk ];
+   vte = callPackage ./core/vte { };
+diff --git a/pkgs/development/libraries/libcroco/default.nix b/pkgs/development/libraries/libcroco/default.nix
+deleted file mode 100644
+index 99604475e625..000000000000
+--- a/pkgs/development/libraries/libcroco/default.nix
++++ /dev/null
+@@ -1,11 +0,0 @@
+-{stdenv, fetchurl, pkgconfig, libxml2, glib}:
+-
+-stdenv.mkDerivation {
+-  name = "libcroco-0.6.4";
+-
+-  src = fetchurl {
+-    url = mirror://gnome/sources/libcroco/0.6/libcroco-0.6.4.tar.xz;
+-    sha256 = "1sij88na1skd4d5dx75l803fww3v9872q8m2hj6sjlkc839vl5n8";
+-  };
+-  buildInputs = [ pkgconfig libxml2 glib ];
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d5f75d98d73e..6327afb73239 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4076,7 +4076,7 @@ let
  
--  configureFlags = "--disable-oss --disable-schemas-install";
-+  configureFlags = "--disable-oss";
+   libcm = callPackage ../development/libraries/libcm { };
  
-   meta = {
--    description = "libcanberra, an implementation of the XDG Sound Theme and Name Specifications";
-+    description = "An implementation of the XDG Sound Theme and Name Specifications";
+-  libcroco = callPackage ../development/libraries/libcroco {};
++  inherit (gnome3) libcroco;
  
-     longDescription = ''
-       libcanberra is an implementation of the XDG Sound Theme and Name
+   libctemplate = callPackage ../development/libraries/libctemplate { };
+ 
