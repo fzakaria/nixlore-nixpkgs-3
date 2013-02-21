@@ -1,83 +1,77 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/26] libcroco: move to gnome-3, minor update
-Date: Thu, 21 Feb 2013 21:47:50 +0000
-Message-ID: <331.patch.dbe8a69a362a@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/26] libgsf: update, streamline dependencies, drop obsolete patch
+Date: Thu, 21 Feb 2013 21:47:51 +0000
+Message-ID: <331.patch.bc1e83aa1c2d@nixpkgs.nixlore.dev>
 In-Reply-To: <331@nixpkgs.nixlore.dev>
 References: <331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331/commits/dbe8a69a362a13cf3b097a699cb34c9e8f3a6ad5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331/commits/bc1e83aa1c2d12c23b6939ae3cfc0ba75a988fd3
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/core/libcroco/default.nix | 11 +++++++++++
- pkgs/desktops/gnome-3/default.nix               |  2 ++
- pkgs/development/libraries/libcroco/default.nix | 11 -----------
- pkgs/top-level/all-packages.nix                 |  2 +-
- 4 files changed, 14 insertions(+), 12 deletions(-)
- create mode 100644 pkgs/desktops/gnome-3/core/libcroco/default.nix
- delete mode 100644 pkgs/development/libraries/libcroco/default.nix
+Tried to build some affected packages, seems OK.
 
-diff --git a/pkgs/desktops/gnome-3/core/libcroco/default.nix b/pkgs/desktops/gnome-3/core/libcroco/default.nix
-new file mode 100644
-index 000000000000..70c1db8c0275
---- /dev/null
-+++ b/pkgs/desktops/gnome-3/core/libcroco/default.nix
-@@ -0,0 +1,11 @@
-+{stdenv, fetchurl, pkgconfig, libxml2, glib}:
-+
-+stdenv.mkDerivation rec {
-+  name = "libcroco-0.6.6"; # 3.6.2 release
-+
-+  src = fetchurl {
-+    url = "mirror://gnome/sources/libcroco/0.6/${name}.tar.xz";
-+    sha256 = "1nbb12420v1zacn6jwa1x4ixikkcqw66sg4j5dgs45nhygiarv3j";
-+  };
-+  buildInputs = [ pkgconfig libxml2 glib ];
-+}
-diff --git a/pkgs/desktops/gnome-3/default.nix b/pkgs/desktops/gnome-3/default.nix
-index ce22aa0b8503..5d517da82b39 100644
---- a/pkgs/desktops/gnome-3/default.nix
-+++ b/pkgs/desktops/gnome-3/default.nix
-@@ -32,6 +32,8 @@ rec {
+Conflicts (buildNativeInputs):
+	pkgs/development/libraries/libgsf/default.nix
+---
+ pkgs/development/libraries/libgsf/default.nix | 21 +++++++------------
+ pkgs/top-level/all-packages.nix               |  4 +---
+ 2 files changed, 9 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/development/libraries/libgsf/default.nix b/pkgs/development/libraries/libgsf/default.nix
+index 56f6242c09e8..c6d46643ba97 100644
+--- a/pkgs/development/libraries/libgsf/default.nix
++++ b/pkgs/development/libraries/libgsf/default.nix
+@@ -1,26 +1,21 @@
+-{ fetchurl, stdenv, perl, perlXMLParser, pkgconfig, libxml2
+-, gettext, intltool, bzip2, glib, python
+-, gnomeSupport ? true,  gdk_pixbuf ? null
+-, gnome_vfs ? null, libbonobo ? null }:
++{ fetchurl, stdenv, pkgconfig, intltool, gettext, glib, libxml2, zlib, bzip2
++, python
++}:
  
-   gvfs = callPackage ./core/gvfs { };
+-assert gnomeSupport -> gdk_pixbuf != null && gnome_vfs != null && libbonobo != null
+-  && glib != null;
++with { inherit (stdenv.lib) optionals; };
  
-+  libcroco = callPackage ./core/libcroco {};
-+
-   libgweather = callPackage ./core/libgweather { };
+ stdenv.mkDerivation rec {
+   name = "libgsf-1.14.25";
  
-   vte = callPackage ./core/vte { };
-diff --git a/pkgs/development/libraries/libcroco/default.nix b/pkgs/development/libraries/libcroco/default.nix
-deleted file mode 100644
-index 99604475e625..000000000000
---- a/pkgs/development/libraries/libcroco/default.nix
-+++ /dev/null
-@@ -1,11 +0,0 @@
--{stdenv, fetchurl, pkgconfig, libxml2, glib}:
--
--stdenv.mkDerivation {
--  name = "libcroco-0.6.4";
--
--  src = fetchurl {
--    url = mirror://gnome/sources/libcroco/0.6/libcroco-0.6.4.tar.xz;
--    sha256 = "1sij88na1skd4d5dx75l803fww3v9872q8m2hj6sjlkc839vl5n8";
--  };
--  buildInputs = [ pkgconfig libxml2 glib ];
--}
+   src = fetchurl {
+     url = "mirror://gnome/sources/libgsf/1.14/${name}.tar.xz";
+-    sha256 = "127548f07e07951984fb139c3f89d65b9e471aefe6555387de03e1113944d1a2";
++    sha256 = "18ni8hwi3q83vs3m6mg6xwd4g7jvss4kz70kzf21k587gvq4hx8j";
+   };
+ 
+-  nativeBuildInputs = [ intltool pkgconfig ];
+-  buildInputs =
+-    [ perl perlXMLParser gettext bzip2 python ]
+-    ++ stdenv.lib.optionals gnomeSupport [ gnome_vfs gdk_pixbuf ];
++  nativeBuildInputs = [ pkgconfig intltool ];
++  buildInputs = [ gettext bzip2 zlib python ];
+ 
+-  propagatedBuildInputs = [ libxml2 glib ]
+-    ++ stdenv.lib.optionals gnomeSupport [ libbonobo ];
++  propagatedBuildInputs = [ libxml2 glib ];
+ 
+   doCheck = true;
+ 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d5f75d98d73e..6327afb73239 100644
+index 6327afb73239..b6a1feff6bd3 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4076,7 +4076,7 @@ let
+@@ -4240,9 +4240,7 @@ let
  
-   libcm = callPackage ../development/libraries/libcm { };
+   libspectre = callPackage ../development/libraries/libspectre { };
  
--  libcroco = callPackage ../development/libraries/libcroco {};
-+  inherit (gnome3) libcroco;
+-  libgsf = callPackage ../development/libraries/libgsf {
+-    inherit (gnome) gnome_vfs libbonobo;
+-  };
++  libgsf = callPackage ../development/libraries/libgsf { };
  
-   libctemplate = callPackage ../development/libraries/libctemplate { };
+   libiconv = callPackage ../development/libraries/libiconv { };
  
