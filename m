@@ -1,17 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] gnome 3 progress
-Date: Fri, 22 Feb 2013 20:04:01 +0000
-Message-ID: <331.c13968440@nixpkgs.nixlore.dev>
-In-Reply-To: <331@nixpkgs.nixlore.dev>
-References: <331@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bacula: fix version mismatch between name and src attribute
+Date: Fri, 22 Feb 2013 20:11:17 +0000
+Message-ID: <332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331#issuecomment-13968440
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is only a small part, much left to do. From applications there is only evince, I think.
+Commit 207443b1849e7b1ce65059d2fdad81db04cc75d8 ("upgrade bacula")
+updated the backula version in the src attribute but forgot to update
+the version number in the name attribute.
 
-I don't know about any reason to wait, gtk3 update hopefully won't break many packages.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/332
+base-commit: 07bd695e455248d37405498b5d8c6baf3e2757ec
