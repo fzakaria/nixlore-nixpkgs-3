@@ -1,15 +1,15 @@
 From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Xfce
-Date: Fri, 22 Feb 2013 20:21:05 +0000
-Message-ID: <328.c13969208@nixpkgs.nixlore.dev>
-In-Reply-To: <328@nixpkgs.nixlore.dev>
-References: <328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bacula: fix version mismatch between name and src attribute
+Date: Fri, 22 Feb 2013 20:24:34 +0000
+Message-ID: <332.merged.1361564674@nixpkgs.nixlore.dev>
+In-Reply-To: <332@nixpkgs.nixlore.dev>
+References: <332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328#issuecomment-13969208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was this all done by hand or were some updater scripts involved?
+Merged into master as 2c4d695a1bde57ed6be5af24eebf8ab0ce988678.
