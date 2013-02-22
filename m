@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] experimental/multiple-versions-in-one-file
-Date: Fri, 22 Feb 2013 20:27:32 +0000
-Message-ID: <310.c13969532@nixpkgs.nixlore.dev>
-In-Reply-To: <310@nixpkgs.nixlore.dev>
-References: <310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Xfce
+Date: Fri, 22 Feb 2013 20:40:09 +0000
+Message-ID: <328.c13970088@nixpkgs.nixlore.dev>
+In-Reply-To: <328@nixpkgs.nixlore.dev>
+References: <328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310#issuecomment-13969532
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328#issuecomment-13970088
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm tentatively in favor of this. Can you show some examples that show how/when this improves over the current "separate file for each version" approach?
+By hand. Updates are quite infrequent and the dependencies were also changed in some cases (which probably can't be well done automatically).
