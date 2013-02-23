@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update XBMC to 12.0
-Date: Sat, 23 Feb 2013 09:26:09 +0000
-Message-ID: <319.c13987471@nixpkgs.nixlore.dev>
-In-Reply-To: <319@nixpkgs.nixlore.dev>
-References: <319@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] my-env/default.nix: fix "sdl-env" vs "env-sdl" topo
+Date: Sat, 23 Feb 2013 11:40:35 +0000
+Message-ID: <333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319#issuecomment-13987471
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The hash of taglib was correct (I re-fetched it), but I updated it again (the hash changed now).
+my-env/default.nix lists an example on how to create an SDL environment
+that can be installed with "nix-env -i sdl-env". That is actually wrong
+and will not work. The correct command is "nix-env -i env-sdl".
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/333
+base-commit: 7d5056f8a3cf76b20d9b24e6644f2fc7fdf4a0f8
