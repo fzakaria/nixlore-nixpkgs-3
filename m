@@ -1,15 +1,23 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "torkins" <torkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] SELinux fixes and updates to 2012-09-24
-Date: Mon, 25 Feb 2013 14:16:55 +0000
-Message-ID: <336.c14043196@nixpkgs.nixlore.dev>
-In-Reply-To: <336@nixpkgs.nixlore.dev>
-References: <336@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Upgrade to uglify/optimist/source-map, add amdefine
+Date: Tue, 26 Feb 2013 03:45:58 +0000
+Message-ID: <337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336#issuecomment-14043196
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337
+X-GitHub-Login: torkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @aszlig who I think knows about SELinux and might be able to review this.
+Added:
+uglify-2.2.5
+optimist-0.3.5
+source-map-0.1.7
+amdefine-0.0.4
+
+also upgraded the unversion labels, e.g. "uglify" to point to the newest versions.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/337
+base-commit: f7e619617e548554d3a853f7a2550617bc218852
