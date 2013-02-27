@@ -1,37 +1,74 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/75] fontconfig: minor update
-Date: Wed, 27 Feb 2013 22:51:11 +0000
-Message-ID: <343.patch.944171bcf317@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/75] cairo: update, use xcb by default (no longer experimental)
+Date: Wed, 27 Feb 2013 22:51:12 +0000
+Message-ID: <343.patch.ec77a957784e@nixpkgs.nixlore.dev>
 In-Reply-To: <343@nixpkgs.nixlore.dev>
 References: <343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343/commits/944171bcf31776aa63dbecaaf4dea7d7881dab7e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343/commits/ec77a957784e193af5bdd26a75066627a02a37f3
 X-GitHub-Login: ierton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/fontconfig/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/cairo/default.nix | 23 +++++++-------------
+ 1 file changed, 8 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/libraries/fontconfig/default.nix b/pkgs/development/libraries/fontconfig/default.nix
-index 116fe3c0c20f..b3b96b35bf11 100644
---- a/pkgs/development/libraries/fontconfig/default.nix
-+++ b/pkgs/development/libraries/fontconfig/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, pkgconfig, freetype, expat }:
+diff --git a/pkgs/development/libraries/cairo/default.nix b/pkgs/development/libraries/cairo/default.nix
+index f079acd6616e..4104f20c543a 100644
+--- a/pkgs/development/libraries/cairo/default.nix
++++ b/pkgs/development/libraries/cairo/default.nix
+@@ -1,27 +1,26 @@
+ { postscriptSupport ? true
+ , pdfSupport ? true
+ , pngSupport ? true
+-, xcbSupport ? false
++, xcbSupport ? true # no longer experimental since 1.12
+ , gobjectSupport ? true, glib
+ , stdenv, fetchurl, pkgconfig, x11, fontconfig, freetype, xlibs
+-, zlib, libpng, pixman, libxcb ? null, xcbutil ? null
++, zlib, libpng, pixman
+ , gettext, libiconvOrEmpty
+ }:
+ 
+ assert postscriptSupport -> zlib != null;
+ assert pngSupport -> libpng != null;
+-assert xcbSupport -> libxcb != null && xcbutil != null;
  
  stdenv.mkDerivation rec {
--  name = "fontconfig-2.10.1";
-+  name = "fontconfig-2.10.2";
+-  name = "cairo-1.12.6";
++  name = "cairo-1.12.10";
  
    src = fetchurl {
--    url = "http://fontconfig.org/release/${name}.tar.gz";
--    sha256 = "08h252crb3aqciwdk81jypmz2i7618dzqn3zlr87w1f017wjp4f3";
-+    url = "http://fontconfig.org/release/${name}.tar.bz2";
-+    sha256 = "0llraqw86jmw4vzv7inskp3xxm2gc64my08iwq5mzncgfdbfza4f";
+     url = "http://cairographics.org/releases/${name}.tar.xz";
+-    sha1 = "a383c6cb4495e18848ea43e1031c294aa9417a43";
++    sha256 = "0fxh6i8bv6rvj6lxyss3p4ns6irvmdkgnx98yjfalv0g47piln7i";
    };
  
-   buildInputs = [ pkgconfig freetype ];
+-  buildInputs =
+-    [ pkgconfig x11 fontconfig xlibs.libXrender ]
++  buildInputs = with xlibs;
++    [ pkgconfig x11 fontconfig libXrender ]
+     ++ stdenv.lib.optionals xcbSupport [ libxcb xcbutil ]
+ 
+     # On non-GNU systems we need GNU Gettext for libintl.
+@@ -40,15 +39,9 @@ stdenv.mkDerivation rec {
+     ++ stdenv.lib.optional xcbSupport "--enable-xcb"
+     ++ stdenv.lib.optional pdfSupport "--enable-pdf";
+ 
+-  preConfigure = ''
+-    # Work around broken `Requires.private' that prevents Freetype
+-    # `-I' flags to be propagated.
+-    sed -i "src/cairo.pc.in" \
+-        -es'|^Cflags:\(.*\)$|Cflags: \1 -I${freetype}/include/freetype2 -I${freetype}/include|g'
+-  ''
+-
++  preConfigure =
+   # On FreeBSD, `-ldl' doesn't exist.
+-  + (stdenv.lib.optionalString stdenv.isFreeBSD
++    (stdenv.lib.optionalString stdenv.isFreeBSD
+        '' for i in "util/"*"/Makefile.in" boilerplate/Makefile.in
+           do
+             cat "$i" | sed -es/-ldl//g > t
