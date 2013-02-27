@@ -1,17 +1,39 @@
-From: "ierton" <ierton@users.noreply.github.com>
+From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/75] improve zathura package
-Date: Wed, 27 Feb 2013 22:50:57 +0000
-Message-ID: <343@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/75] mesa: Update to 8.0.5
+Date: Wed, 27 Feb 2013 22:50:58 +0000
+Message-ID: <343.patch.fe25e15009dd@nixpkgs.nixlore.dev>
+In-Reply-To: <343@nixpkgs.nixlore.dev>
+References: <343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343/commits/fe25e15009dd97a969bd15bd2c94a89f0c9301d5
 X-GitHub-Login: ierton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Zathura is a lightweight pdf/ps/djvu viewer.  My changes fix manpages and add .desktop icon.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/343
-base-commit: 5509f3beec75054dc1d0dcdbfdc6c4c417eb2e37
+ pkgs/development/libraries/mesa/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index f72638677d1c..373542afbeb4 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -7,14 +7,14 @@ if ! stdenv.lib.lists.elem stdenv.system stdenv.lib.platforms.mesaPlatforms then
+   throw "unsupported platform for Mesa"
+ else
+ 
+-let version = "8.0.4"; in
++let version = "8.0.5"; in
+ 
+ stdenv.mkDerivation {
+   name = "mesa-${version}";
+ 
+   src = fetchurl {
+     url = "ftp://ftp.freedesktop.org/pub/mesa/${version}/MesaLib-${version}.tar.bz2";
+-    md5 = "d546f988adfdf986cff45b1efa2d8a46";
++    md5 = "01305591073a76b65267f69f27d635a3";
+   };
+ 
+   patches =
