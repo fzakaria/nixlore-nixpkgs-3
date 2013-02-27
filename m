@@ -1,38 +1,59 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/75] gtkglext: fix by using pangox_compat
-Date: Wed, 27 Feb 2013 22:51:34 +0000
-Message-ID: <343.patch.94cc7c5c8352@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/75] libvdpau: update
+Date: Wed, 27 Feb 2013 22:51:35 +0000
+Message-ID: <343.patch.97a39c3b54a5@nixpkgs.nixlore.dev>
 In-Reply-To: <343@nixpkgs.nixlore.dev>
 References: <343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343/commits/94cc7c5c835217524c1a2169fc8ea4a208ed3e00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343/commits/97a39c3b54a55acab23c3ec748a7666c652514aa
 X-GitHub-Login: ierton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-2/platform/gtkglext/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libvdpau/default.nix | 12 ++++++------
+ pkgs/top-level/all-packages.nix                 |  2 +-
+ 2 files changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-2/platform/gtkglext/default.nix b/pkgs/desktops/gnome-2/platform/gtkglext/default.nix
-index 4eab4b8213c6..903387f50b14 100644
---- a/pkgs/desktops/gnome-2/platform/gtkglext/default.nix
-+++ b/pkgs/desktops/gnome-2/platform/gtkglext/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgconfig, gtk, mesa, pango }:
-+{ stdenv, fetchurl, pkgconfig, glib, gtk, mesa, pango, pangox_compat, xlibs }:
+diff --git a/pkgs/development/libraries/libvdpau/default.nix b/pkgs/development/libraries/libvdpau/default.nix
+index 92ab8d67c91e..158106247055 100644
+--- a/pkgs/development/libraries/libvdpau/default.nix
++++ b/pkgs/development/libraries/libvdpau/default.nix
+@@ -1,16 +1,16 @@
+-{ stdenv, fetchurl, pkgconfig, libX11 }:
++{ stdenv, fetchurl, pkgconfig, xlibs }:
  
  stdenv.mkDerivation rec {
-   name = "gtkglext-1.2.0";
-@@ -8,7 +8,8 @@ stdenv.mkDerivation rec {
-     sha256 = "0lbz96jwz57hnn52b8rfj54inwpwcc9fkdq6ya043cgnfih77g8n";
+-  name = "libvdpau-0.5";
+-  
++  name = "libvdpau-0.6";
++
+   src = fetchurl {
+     url = "http://people.freedesktop.org/~aplattner/vdpau/${name}.tar.gz";
+-    sha256 = "0k2ydz4yp7zynlkpd1llfwax30xndwbca36z83ah1i4ldjw2gfhx";
++    sha256 = "0x9dwxzw0ilsy88kqlih3170z1zfrrsx1dr9jbwbn0cbkpnbwmcv";
    };
  
--  buildInputs = [ pkgconfig gtk mesa pango ];
-+  buildInputs = with xlibs;
-+    [ pkgconfig glib gtk mesa pango pangox_compat libX11 libXmu ];
+-  buildInputs = [ pkgconfig libX11 ];
++  buildInputs = with xlibs; [ pkgconfig dri2proto libXext ];
  
-   # The library uses `GTK_WIDGET_REALIZED', `GTK_WIDGET_TOPLEVEL', and
-   # `GTK_WIDGET_NO_WINDOW', all of which appear to be deprecated nowadays.
+-  propagatedBuildInputs = [ libX11 ];
++  propagatedBuildInputs = [ xlibs.libX11 ];
+ 
+   meta = {
+     homepage = http://people.freedesktop.org/~aplattner/vdpau/;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 72fe61ee5a74..c51bd9e05ec8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4499,7 +4499,7 @@ let
+ 
+   libva = callPackage ../development/libraries/libva { };
+ 
+-  libvdpau = callPackage ../development/libraries/libvdpau { inherit (xlibs) libX11; };
++  libvdpau = callPackage ../development/libraries/libvdpau { };
+ 
+   libvirt = callPackage ../development/libraries/libvirt { };
+ 
