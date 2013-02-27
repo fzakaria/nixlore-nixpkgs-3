@@ -1,62 +1,50 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 67/75] libpng: reintroduce 1.5, some pkgs need older
-Date: Wed, 27 Feb 2013 22:52:04 +0000
-Message-ID: <343.patch.64fd0379c8b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 68/75] libpng15: use it by some packages to fix build
+Date: Wed, 27 Feb 2013 22:52:05 +0000
+Message-ID: <343.patch.2f8616cc2eaf@nixpkgs.nixlore.dev>
 In-Reply-To: <343@nixpkgs.nixlore.dev>
 References: <343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343/commits/64fd0379c8b19d823c17c40fe545136f6377e2d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343/commits/2f8616cc2eafd1c5235fdc1011ac381b670eb81d
 X-GitHub-Login: ierton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libpng/15.nix | 24 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  1 +
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/libraries/libpng/15.nix
+ pkgs/top-level/all-packages.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/libpng/15.nix b/pkgs/development/libraries/libpng/15.nix
-new file mode 100644
-index 000000000000..b2a09254782e
---- /dev/null
-+++ b/pkgs/development/libraries/libpng/15.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, fetchurl, zlib }:
-+
-+assert zlib != null;
-+
-+stdenv.mkDerivation rec {
-+  name = "libpng-1.5.14";
-+
-+  src = fetchurl {
-+    url = "mirror://sourceforge/libpng/${name}.tar.xz";
-+    sha256 = "0m3vz3gig7s63zanq5b1dgb5ph12qm0cylw4g4fbxlsq3f74hn8l";
-+  };
-+
-+  propagatedBuildInputs = [ zlib ];
-+
-+  doCheck = true;
-+
-+  passthru = { inherit zlib; };
-+
-+  meta = {
-+    description = "The official reference implementation for the PNG file format";
-+    homepage = http://www.libpng.org/pub/png/libpng.html;
-+    license = "free-non-copyleft"; # http://www.libpng.org/pub/png/src/libpng-LICENSE.txt
-+  };
-+}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a13794cd9d41..ad6abc474305 100644
+index ad6abc474305..36b8a9e584e9 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4431,6 +4431,7 @@ let
-   libpng = callPackage ../development/libraries/libpng { };
-   libpng_apng = callPackage ../development/libraries/libpng/libpng-apng.nix { };
-   libpng12 = callPackage ../development/libraries/libpng/12.nix { };
-+  libpng15 = callPackage ../development/libraries/libpng/15.nix { };
+@@ -4579,13 +4579,14 @@ let
  
-   libpaper = callPackage ../development/libraries/libpaper { };
+   liquidwar = builderDefsPackage ../games/liquidwar {
+     inherit (xlibs) xproto libX11 libXrender;
+-    inherit gmp mesa libjpeg libpng
++    inherit gmp mesa libjpeg
+       expat gettext perl
+       SDL SDL_image SDL_mixer SDL_ttf
+       curl sqlite
+       libogg libvorbis
+       ;
+-   guile = guile_1_8;
++    guile = guile_1_8;
++    libpng = libpng15; # 0.0.13 needs libpng 1.2--1.5
+   };
+ 
+   log4cxx = callPackage ../development/libraries/log4cxx { };
+@@ -6212,7 +6213,9 @@ let
+ 
+   nettools = callPackage ../os-specific/linux/net-tools { };
+ 
+-  neverball = callPackage ../games/neverball { };
++  neverball = callPackage ../games/neverball {
++    libpng = libpng15;
++  };
+ 
+   numactl = callPackage ../os-specific/linux/numactl { };
  
