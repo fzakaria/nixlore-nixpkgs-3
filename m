@@ -1,78 +1,44 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 49/75] fix the problem of missing expat in a few packages
-Date: Wed, 27 Feb 2013 22:51:46 +0000
-Message-ID: <343.patch.684f215b4f4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 50/75] Revert "openjpeg: major update": not good yet (mupdf)
+Date: Wed, 27 Feb 2013 22:51:47 +0000
+Message-ID: <343.patch.b874124d85f2@nixpkgs.nixlore.dev>
 In-Reply-To: <343@nixpkgs.nixlore.dev>
 References: <343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343/commits/684f215b4f4bb1a9850f9b0682ad4aa1069e4f2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343/commits/b874124d85f2562023eaf5e83f836a19ee482d62
 X-GitHub-Login: ierton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This reverts commit b2a07ce1894ac8180cfe214ff65ac5ead328c065.
 ---
- pkgs/applications/graphics/rawtherapee/default.nix      | 4 ++--
- pkgs/applications/version-management/kdesvn/default.nix | 4 ++--
- pkgs/development/libraries/dbus-cplusplus/default.nix   | 4 ++--
- 3 files changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/libraries/openjpeg/default.nix | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/graphics/rawtherapee/default.nix b/pkgs/applications/graphics/rawtherapee/default.nix
-index 328181790ac1..67723dd58183 100644
---- a/pkgs/applications/graphics/rawtherapee/default.nix
-+++ b/pkgs/applications/graphics/rawtherapee/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, pkgconfig, gtk, cmake, pixman, libpthreadstubs, gtkmm, libXau
--, libXdmcp, lcms2, libiptcdata
-+, libXdmcp, lcms2, libiptcdata, expat
- , mercurial  # Not really needed for anything, but it fails if it does not find 'hg'
- }:
- 
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
-   };
-   
-   buildInputs = [ pkgconfig gtk cmake pixman libpthreadstubs gtkmm libXau libXdmcp
--    lcms2 libiptcdata mercurial ];
-+    lcms2 libiptcdata expat mercurial ];
- 
-   # Disable the use of the RAWZOR propietary libraries
-   cmakeFlags = [ "-DWITH_RAWZOR=OFF" ];
-diff --git a/pkgs/applications/version-management/kdesvn/default.nix b/pkgs/applications/version-management/kdesvn/default.nix
-index 7761c45850ec..c466102c2035 100644
---- a/pkgs/applications/version-management/kdesvn/default.nix
-+++ b/pkgs/applications/version-management/kdesvn/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, gettext, apr, aprutil, subversion, db4, kdelibs }:
-+{ stdenv, fetchurl, gettext, apr, aprutil, subversion, db4, kdelibs, expat }:
+diff --git a/pkgs/development/libraries/openjpeg/default.nix b/pkgs/development/libraries/openjpeg/default.nix
+index 4885c31a61de..6024456652c6 100644
+--- a/pkgs/development/libraries/openjpeg/default.nix
++++ b/pkgs/development/libraries/openjpeg/default.nix
+@@ -1,17 +1,13 @@
+-{ stdenv, fetchurl, cmake, libpng, libtiff, lcms2 }:
++{ stdenv, fetchurl }:
  
  stdenv.mkDerivation rec {
-   name = "kdesvn-1.5.5";
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
-   patches = [ ./docbook.patch ./virtual_inheritance.patch ];
-   
+-  name = "openjpeg-2.0.0";
++  name = "openjpeg-1.5.1";
  
--  buildInputs = [ apr aprutil subversion db4 kdelibs ];
-+  buildInputs = [ apr aprutil subversion db4 kdelibs expat ];
- 
-   buildNativeInputs = [ gettext ];
- 
-diff --git a/pkgs/development/libraries/dbus-cplusplus/default.nix b/pkgs/development/libraries/dbus-cplusplus/default.nix
-index 2704b9586b1a..0a4b80d3f3ea 100644
---- a/pkgs/development/libraries/dbus-cplusplus/default.nix
-+++ b/pkgs/development/libraries/dbus-cplusplus/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, dbus, glib, gtkmm, pkgconfig }:
-+{ stdenv, fetchurl, dbus, glib, gtkmm, pkgconfig, expat }:
- 
- stdenv.mkDerivation rec {
-   name = "dbus-cplusplus-${version}";
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
-     sha256 = "0qafmy2i6dzx4n1dqp6pygyy6gjljnb7hwjcj2z11c1wgclsq4dw";
+   src = fetchurl {
+     url = "http://openjpeg.googlecode.com/files/${name}.tar.gz";
+-    sha256 = "1n05yrmscpgksrh2kfh12h18l0lw9j03mgmvwcg3hm8m0lwgak9k";
++    sha256 = "13dbyf3jwr4h2dn1k11zph3jgx17z7d66xmi640mbsf8l6bk1yvc";
    };
  
--  buildInputs = [ dbus glib gtkmm pkgconfig ];
-+  buildInputs = [ dbus glib gtkmm pkgconfig expat ];
- 
-   configureFlags = "--disable-ecore";
- 
+-  configurePhase = "cmake";
+-
+-  buildInputs = [ cmake libpng libtiff lcms2 ];
+-
+   meta = {
+     homepage = http://www.openjpeg.org/;
+     description = "Open-source JPEG 2000 codec written in C language";
