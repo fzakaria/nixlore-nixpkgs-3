@@ -1,15 +1,17 @@
-From: "vizanto" <vizanto@users.noreply.github.com>
+From: "ierton" <ierton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Make nix build gcc and nix on Illumos (tested in SmartOS zone)
-Date: Wed, 27 Feb 2013 21:16:44 +0000
-Message-ID: <342.closed.1361999804@nixpkgs.nixlore.dev>
-In-Reply-To: <342@nixpkgs.nixlore.dev>
-References: <342@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/75] improve zathura package
+Date: Wed, 27 Feb 2013 22:50:57 +0000
+Message-ID: <343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342
-X-GitHub-Login: vizanto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343
+X-GitHub-Login: ierton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Zathura is a lightweight pdf/ps/djvu viewer.  My changes fix manpages and add .desktop icon.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/343
+base-commit: 5509f3beec75054dc1d0dcdbfdc6c4c417eb2e37
