@@ -1,32 +1,35 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/75] fix bad merge
-Date: Wed, 27 Feb 2013 22:51:37 +0000
-Message-ID: <343.patch.7943a3c648f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/75] Use libjpeg-turbo as the system-wide default.
+Date: Wed, 27 Feb 2013 22:51:38 +0000
+Message-ID: <343.patch.5e28bf0bdefc@nixpkgs.nixlore.dev>
 In-Reply-To: <343@nixpkgs.nixlore.dev>
 References: <343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343/commits/7943a3c648f54a4a9b73e5eed627dbb030e2ea79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343/commits/5e28bf0bdefc502ed041bf36bcaeb8681804815e
 X-GitHub-Login: ierton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+ToDo: open an issue for discussion (testing, easy to revert).
 ---
- pkgs/top-level/all-packages.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/top-level/all-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b5ffabd80aed..68a46f64a88b 100644
+index 68a46f64a88b..33503f65b3dc 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4606,9 +4606,6 @@ let
-     else callPackage ../development/libraries/mesa-glu { }; # mesa *with* GL/glu.h
-   darwinX11AndOpenGL = callPackage ../os-specific/darwin/native-x11-and-opengl { };
+@@ -4339,9 +4339,9 @@ let
  
--  mesa = if stdenv.isDarwin then darwinX11AndOpenGL else
--    callPackage ../development/libraries/mesa { };
+   libiptcdata = callPackage ../development/libraries/libiptcdata { };
+ 
+-  libjpeg = callPackage ../development/libraries/libjpeg { };
 -
-   metaEnvironment = recurseIntoAttrs (let callPackage = newScope pkgs.metaEnvironment; in rec {
-     sdfLibrary    = callPackage ../development/libraries/sdf-library { aterm = aterm28; };
-     toolbuslib    = callPackage ../development/libraries/toolbuslib { aterm = aterm28; inherit (windows) w32api; };
++  libjpeg_original = callPackage ../development/libraries/libjpeg { };
+   libjpeg_turbo = callPackage ../development/libraries/libjpeg-turbo { };
++  libjpeg = libjpeg_turbo;
+ 
+   libjpeg62 = callPackage ../development/libraries/libjpeg/62.nix {
+     libtool = libtool_1_5;
