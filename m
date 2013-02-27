@@ -1,79 +1,108 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/75] cairo: minor bugfix update, depend on new pixman now
-Date: Wed, 27 Feb 2013 22:51:29 +0000
-Message-ID: <343.patch.d85a587fdd6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/75] mesa: make the attribute include the GL/glu.h
+Date: Wed, 27 Feb 2013 22:51:30 +0000
+Message-ID: <343.patch.aa0fb7306430@nixpkgs.nixlore.dev>
 In-Reply-To: <343@nixpkgs.nixlore.dev>
 References: <343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343/commits/d85a587fdd6aa031afa1dd1c71a8d4c518606464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343/commits/aa0fb7306430be2222aa89b88a060f80d7a023c0
 X-GitHub-Login: ierton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Packages expect it and it used to be true until mesa-9*.
+This seems to be the easiest fix, otherwise many changes would be needed.
 ---
- pkgs/development/libraries/cairo/default.nix  |  4 ++--
- pkgs/development/libraries/pixman/default.nix | 18 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  5 ++++-
- 3 files changed, 24 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/development/libraries/pixman/default.nix
+ pkgs/development/libraries/SDL/default.nix      | 6 +++---
+ pkgs/development/libraries/freeglut/default.nix | 4 ++--
+ pkgs/development/libraries/mesa-glu/default.nix | 7 +++++--
+ pkgs/top-level/all-packages.nix                 | 5 ++---
+ 4 files changed, 12 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/libraries/cairo/default.nix b/pkgs/development/libraries/cairo/default.nix
-index 4104f20c543a..694662e794d6 100644
---- a/pkgs/development/libraries/cairo/default.nix
-+++ b/pkgs/development/libraries/cairo/default.nix
-@@ -12,11 +12,11 @@ assert postscriptSupport -> zlib != null;
- assert pngSupport -> libpng != null;
+diff --git a/pkgs/development/libraries/SDL/default.nix b/pkgs/development/libraries/SDL/default.nix
+index 888502b1e648..a2847bac884a 100644
+--- a/pkgs/development/libraries/SDL/default.nix
++++ b/pkgs/development/libraries/SDL/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, pkgconfig, audiofile
+-, openglSupport ? false, mesa ? null, mesa_glu ? null
++, openglSupport ? false, mesa ? null
+ , alsaSupport ? true, alsaLib ? null
+ , x11Support ? true, x11 ? null, libXrandr ? null
+ , pulseaudioSupport ? true, pulseaudio ? null
+@@ -9,7 +9,7 @@
+ # PulseAudio.
+ assert alsaSupport || pulseaudioSupport;
+ 
+-assert openglSupport -> (mesa != null && mesa_glu != null && x11Support);
++assert openglSupport -> (mesa != null && x11Support);
+ assert x11Support -> (x11 != null && libXrandr != null);
+ assert alsaSupport -> alsaLib != null;
+ assert pulseaudioSupport -> pulseaudio != null;
+@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
+     stdenv.lib.optional pulseaudioSupport pulseaudio;
+ 
+   buildInputs = [ pkgconfig audiofile ] ++
+-    stdenv.lib.optional openglSupport [ mesa mesa_glu ] ++
++    stdenv.lib.optional openglSupport [ mesa ] ++
+     stdenv.lib.optional alsaSupport alsaLib;
+ 
+   # XXX: By default, SDL wants to dlopen() PulseAudio, in which case
+diff --git a/pkgs/development/libraries/freeglut/default.nix b/pkgs/development/libraries/freeglut/default.nix
+index 09d6eda45ef2..9d599560fc80 100644
+--- a/pkgs/development/libraries/freeglut/default.nix
++++ b/pkgs/development/libraries/freeglut/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, libXi, libXrandr, libXxf86vm, mesa, mesa_glu, x11 }:
++{ stdenv, fetchurl, libXi, libXrandr, libXxf86vm, mesa, x11 }:
+ 
+ stdenv.mkDerivation {
+   name = "freeglut-2.8.0";
+@@ -10,6 +10,6 @@ stdenv.mkDerivation {
+ 
+   configureFlags = "--" + (if stdenv.isDarwin then "disable" else "enable") + "-warnings";
+ 
+-  buildInputs = [ libXi libXrandr libXxf86vm mesa mesa_glu x11 ];
++  buildInputs = [ libXi libXrandr libXxf86vm mesa x11 ];
+   patches = [ ./0001-remove-typedefs-now-living-in-mesa.patch ];
+ }
+diff --git a/pkgs/development/libraries/mesa-glu/default.nix b/pkgs/development/libraries/mesa-glu/default.nix
+index 2bb0047da4a6..3a166b90e190 100644
+--- a/pkgs/development/libraries/mesa-glu/default.nix
++++ b/pkgs/development/libraries/mesa-glu/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, pkgconfig, mesa }:
++{ stdenv, fetchurl, pkgconfig, mesa_noglu }:
  
  stdenv.mkDerivation rec {
--  name = "cairo-1.12.10";
-+  name = "cairo-1.12.12";
- 
-   src = fetchurl {
-     url = "http://cairographics.org/releases/${name}.tar.xz";
--    sha256 = "0fxh6i8bv6rvj6lxyss3p4ns6irvmdkgnx98yjfalv0g47piln7i";
-+    sha256 = "06nq0pzk2hyknp8cy1xn12s7i18sfcs0r3xfalilg1yckrsr7xhl";
+   name = "glu-9.0.0";
+@@ -8,7 +8,10 @@ stdenv.mkDerivation rec {
+     sha256 = "04nzlil3a6fifcmb95iix3yl8mbxdl66b99s62yzq8m7g79x0yhz";
    };
  
-   buildInputs = with xlibs;
-diff --git a/pkgs/development/libraries/pixman/default.nix b/pkgs/development/libraries/pixman/default.nix
-new file mode 100644
-index 000000000000..fd12ceb9fe8a
---- /dev/null
-+++ b/pkgs/development/libraries/pixman/default.nix
-@@ -0,0 +1,18 @@
-+{ fetchurl, stdenv, pkgconfig, perl }:
+-  buildInputs = [ pkgconfig mesa ];
++  buildInputs = [ pkgconfig ];
++  propagatedBuildInputs = [ mesa_noglu ];
 +
-+stdenv.mkDerivation rec {
-+  name = "pixman-0.28.2";
-+
-+  src = fetchurl {
-+    url = "http://cairographics.org/releases/${name}.tar.gz";
-+    sha256 = "0mcvxd5gx3w1wzgph91l2vaiic91jmx7s01hi2igphyvd80ckyia";
-+  };
-+
-+  buildInputs = [ pkgconfig perl ];
-+
-+  meta = {
-+    homepage = http://pixman.org;
-+    description = "A low-level library for pixel manipulation";
-+    license = "MIT";
-+  };
-+}
++  passthru = { inherit (mesa_noglu) libdrm; };
+ 
+   meta = {
+     description = "OpenGL utility library";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index eec9d9e17897..be5e50d4def6 100644
+index be5e50d4def6..5270e445122e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3944,7 +3944,10 @@ let
+@@ -4598,9 +4598,8 @@ let
  
-   atkmm = callPackage ../development/libraries/atkmm/2.22.x.nix { };
+   mesaSupported = lib.elem system lib.platforms.mesaPlatforms;
  
--  cairo = callPackage ../development/libraries/cairo { };
-+  cairo = callPackage ../development/libraries/cairo {
-+    pixman = pixman_cairo; # it's recommended to be in sync
-+  };
-+  pixman_cairo = callPackage ../development/libraries/pixman { };
+-  mesa = callPackage ../development/libraries/mesa { };
+-
+-  mesa_glu = callPackage ../development/libraries/mesa-glu { };
++  mesa_noglu = callPackage ../development/libraries/mesa { };
++  mesa = callPackage ../development/libraries/mesa-glu { }; # mesa *with* GL/glu.h
  
-   pango = callPackage ../development/libraries/pango/1.30.x.nix { };
- 
+   metaEnvironment = recurseIntoAttrs (let callPackage = newScope pkgs.metaEnvironment; in rec {
+     sdfLibrary    = callPackage ../development/libraries/sdf-library { aterm = aterm28; };
