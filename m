@@ -1,40 +1,79 @@
-From: "Peter Simons" <simons@cryp.to>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/75] mesa: add 'enableR600LlvmCompiler' flag to switch on r600-llvm-compiler support (defaults to off)
-Date: Wed, 27 Feb 2013 22:51:03 +0000
-Message-ID: <343.patch.86f8d4bfa231@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/75] libpng minor update
+Date: Wed, 27 Feb 2013 22:51:04 +0000
+Message-ID: <343.patch.3a2daeee0b0f@nixpkgs.nixlore.dev>
 In-Reply-To: <343@nixpkgs.nixlore.dev>
 References: <343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343/commits/86f8d4bfa2317826f18d47192b9e877f4b78699a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343/commits/3a2daeee0b0ff793298886981dabbf4f8fe29326
 X-GitHub-Login: ierton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/mesa/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libpng/default.nix  |  4 ++--
+ .../libraries/libpng/libpng-apng.nix           | 18 ++++++++----------
+ 2 files changed, 10 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-index e9e46d0c26e2..a5110d0b45ef 100644
---- a/pkgs/development/libraries/mesa/default.nix
-+++ b/pkgs/development/libraries/mesa/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchurl, flex, bison, pkgconfig, libdrm, file, expat, makedepend
- , libXxf86vm, libXfixes, libXdamage, glproto, dri2proto, libX11, libxcb, libXext
--, libXt, udev, enableTextureFloats ? false
-+, libXt, udev, enableTextureFloats ? false, enableR600LlvmCompiler ? false
- , python, libxml2Python, autoconf, automake, libtool, llvm, writeText }:
+diff --git a/pkgs/development/libraries/libpng/default.nix b/pkgs/development/libraries/libpng/default.nix
+index ce23cf48587a..179c87005b01 100644
+--- a/pkgs/development/libraries/libpng/default.nix
++++ b/pkgs/development/libraries/libpng/default.nix
+@@ -3,11 +3,11 @@
+ assert zlib != null;
  
- if ! stdenv.lib.lists.elem stdenv.system stdenv.lib.platforms.mesaPlatforms then
-@@ -25,8 +25,8 @@ stdenv.mkDerivation {
-   configureFlags =
-     ""
-     + " --enable-gles1 --enable-gles2 --enable-gallium-egl"
--#    + " --enable-r600-llvm-compiler"
-     + " --with-gallium-drivers=i915,nouveau,r300,r600,svga,swrast"
-+    + stdenv.lib.optionalString enableR600LlvmCompiler " --enable-r600-llvm-compiler"
-     # Texture floats are patented, see docs/patents.txt
-     + stdenv.lib.optionalString enableTextureFloats " --enable-texture-float";
+ stdenv.mkDerivation rec {
+-  name = "libpng-1.5.13";
++  name = "libpng-1.5.14";
  
+   src = fetchurl {
+     url = "mirror://sourceforge/libpng/${name}.tar.xz";
+-    sha256 = "1vks4mqv4140b10kp53qrywsx9m4xan5ibwsrlmf42ni075zjhxq";
++    sha256 = "0m3vz3gig7s63zanq5b1dgb5ph12qm0cylw4g4fbxlsq3f74hn8l";
+   };
+ 
+   propagatedBuildInputs = [ zlib ];
+diff --git a/pkgs/development/libraries/libpng/libpng-apng.nix b/pkgs/development/libraries/libpng/libpng-apng.nix
+index 534b0ae5a45f..bc6a773dba3b 100644
+--- a/pkgs/development/libraries/libpng/libpng-apng.nix
++++ b/pkgs/development/libraries/libpng/libpng-apng.nix
+@@ -1,29 +1,27 @@
+ { stdenv, fetchurl, zlib }:
+ 
+-assert zlib != null;
+-
+ stdenv.mkDerivation rec {
+-  version = "1.4.4";
++  version = "1.5.14";
+   name = "libpng-apng-${version}";
+-  
++
+   patch_src = fetchurl {
+-    url = "mirror://sourceforge/project/libpng-apng/libpng-master/${version}/libpng-${version}-apng.patch.gz";
+-    sha256 = "d729a2feacfd80547e06c30343d598302f4417cf2e6f649e4ee617690987bd24";
++    url = "mirror://sourceforge/libpng-apng/libpng15/${version}/libpng-${version}-apng.patch.gz";
++    sha256 = "1vcqbkdssy4srm8jqyzaipdc70xzanilqssypmwqyngp8ph0m45p";
+   };
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/libpng/libpng-${version}.tar.gz";
+-    sha256 = "d07616ba1e9c161017384feb3b576d70c160b970abfd9549ad39a622284b574a";
++    url = "mirror://sourceforge/libpng/libpng-${version}.tar.xz";
++    sha256 = "0m3vz3gig7s63zanq5b1dgb5ph12qm0cylw4g4fbxlsq3f74hn8l";
+   };
+ 
+   preConfigure = ''
+     gunzip < ${patch_src} | patch -Np1
+   '';
+-  
++
+   propagatedBuildInputs = [ zlib ];
+ 
+   passthru = { inherit zlib; };
+-  
++
+   meta = {
+     description = "The official reference implementation for the PNG file format with animation patch";
+     homepage = http://www.libpng.org/pub/png/libpng.html;
