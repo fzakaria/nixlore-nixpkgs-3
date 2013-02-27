@@ -1,46 +1,79 @@
 From: "Danny Wilson" <danny@prime.vc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] Update CPIO to 2.11
-Date: Wed, 27 Feb 2013 17:00:32 +0000
-Message-ID: <342.patch.92ffdbfdb0fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] Fix GZip build on Illumos
+Date: Wed, 27 Feb 2013 17:00:33 +0000
+Message-ID: <342.patch.efd3c3134a05@nixpkgs.nixlore.dev>
 In-Reply-To: <342@nixpkgs.nixlore.dev>
 References: <342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342/commits/92ffdbfdb0fcd2580d47138b3774a28eca212486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342/commits/efd3c3134a05602468fcd21eaffb8e70aa2ce638
 X-GitHub-Login: vizanto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/archivers/cpio/default.nix | 11 +----------
- 1 file changed, 1 insertion(+), 10 deletions(-)
+ pkgs/tools/compression/gzip/default.nix       |  2 +-
+ .../gzip/skip-perl-requiring-tests.patch      | 11 ----------
+ .../compression/gzip/skip-some-tests.patch    | 21 +++++++++++++++++++
+ 3 files changed, 22 insertions(+), 12 deletions(-)
+ delete mode 100644 pkgs/tools/compression/gzip/skip-perl-requiring-tests.patch
+ create mode 100644 pkgs/tools/compression/gzip/skip-some-tests.patch
 
-diff --git a/pkgs/tools/archivers/cpio/default.nix b/pkgs/tools/archivers/cpio/default.nix
-index 525a64f9b821..919484fa915e 100644
---- a/pkgs/tools/archivers/cpio/default.nix
-+++ b/pkgs/tools/archivers/cpio/default.nix
-@@ -1,22 +1,13 @@
- {stdenv, fetchurl}:
+diff --git a/pkgs/tools/compression/gzip/default.nix b/pkgs/tools/compression/gzip/default.nix
+index 89c4400a79f8..d10b998dcf2d 100644
+--- a/pkgs/tools/compression/gzip/default.nix
++++ b/pkgs/tools/compression/gzip/default.nix
+@@ -10,7 +10,7 @@ stdenv.mkDerivation (rec {
  
- stdenv.mkDerivation {
--  name = "cpio-2.9";
-+  name = "cpio-2.11";
-   
-   src = fetchurl {
-     url = mirror://gnu/cpio/cpio-2.11.tar.bz2;
-     sha256 = "bb820bfd96e74fc6ce43104f06fe733178517e7f5d1cdee553773e8eff7d5bbd";
-   };
+   doCheck = true;
  
--  patches = [
--    # Make it compile on GCC 4.3.
--    (fetchurl {
--      name = "cpio-2.9-gnu-inline.patch";
--      url = "http://sources.gentoo.org/viewcvs.py/*checkout*/gentoo-x86/app-arch/cpio/files/cpio-2.9-gnu-inline.patch?rev=1.1";
--      sha256 = "1167hrq64h9lh3qhgasm2rivfzkkgx6fik92b017qfa0q61ff8c3";
--    })
--  ];
--
+-  patches = [ ./skip-perl-requiring-tests.patch ];
++  patches = [ ./skip-some-tests.patch ];
+ 
    meta = {
-     homepage = http://www.gnu.org/software/cpio/;
-     description = "A program to create or extract from cpio archives";
+     homepage = http://www.gnu.org/software/gzip/;
+diff --git a/pkgs/tools/compression/gzip/skip-perl-requiring-tests.patch b/pkgs/tools/compression/gzip/skip-perl-requiring-tests.patch
+deleted file mode 100644
+index 70d83f3a3ac2..000000000000
+--- a/pkgs/tools/compression/gzip/skip-perl-requiring-tests.patch
++++ /dev/null
+@@ -1,11 +0,0 @@
+-zgrep-signal skipping fails with weird Bad file number error on illumos
+---- gzip-1.5/tests/Makefile.in.orig	2012-06-17 17:07:08.000000000 +0000
+-+++ gzip-1.5/tests/Makefile.in	2013-02-15 22:33:59.727976217 +0000
+-@@ -1421,7 +1421,6 @@
+-   trailing-nul				\
+-   zdiff					\
+-   zgrep-f				\
+--  zgrep-signal				\
+-   znew-k
+- 
+- EXTRA_DIST = \
+diff --git a/pkgs/tools/compression/gzip/skip-some-tests.patch b/pkgs/tools/compression/gzip/skip-some-tests.patch
+new file mode 100644
+index 000000000000..ebcda684ef70
+--- /dev/null
++++ b/pkgs/tools/compression/gzip/skip-some-tests.patch
+@@ -0,0 +1,21 @@
++Skip tests requiring Perl and less (more).
++Also zgrep-signal skipping fails with weird Bad file number error on illumos.
++--- gzip-1.5/tests/Makefile.in.orig	2013-02-23 15:15:08.017048868 +0000
+++++ gzip-1.5/tests/Makefile.in	2013-02-23 15:15:32.756197039 +0000
++@@ -1421,7 +1421,6 @@
++   trailing-nul				\
++   zdiff					\
++   zgrep-f				\
++-  zgrep-signal				\
++   znew-k
++ 
++ EXTRA_DIST = \
++@@ -1441,8 +1440,6 @@
++   zfgrep	\
++   zforce	\
++   zgrep		\
++-  zless		\
++-  zmore		\
++   znew
++ 
++ TESTS_ENVIRONMENT = \
