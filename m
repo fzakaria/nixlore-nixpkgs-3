@@ -1,70 +1,82 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/75] SDL: minor update, fix OpenGL support, change some flags from Gentoo
-Date: Wed, 27 Feb 2013 22:51:23 +0000
-Message-ID: <343.patch.f02e061313d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/75] Hide package sets for GHC 6.10.4, 6.12.3, 7.0.4, 7.4.1, and 7.6.1 from nix-env (and from Hydra). It is still possible to install any of those packages by referring to them by attribute:
+Date: Wed, 27 Feb 2013 22:51:24 +0000
+Message-ID: <343.patch.a1cc25d5301f@nixpkgs.nixlore.dev>
 In-Reply-To: <343@nixpkgs.nixlore.dev>
 References: <343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343/commits/f02e061313d2e7f118b376322b700a402b581450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343/commits/a1cc25d5301f7c071dffea8b0ac1681241571d86
 X-GitHub-Login: ierton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/SDL/default.nix | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+ | $ nix-env -iA haskellPackages_ghc6104.hopenssl --dry-run
+ | (dry run; not doing anything)
+ | installing `haskell-hopenssl-ghc6.10.4-1.6.1'
+ | these paths will be fetched (50.61 MiB download, 450.34 MiB unpacked):
+ |   /nix/store/rjsgga1fdqin47n2rkfn9l7v9ncsfh9l-haskell-hopenssl-ghc6.10.4-1.6.1
+ |   /nix/store/y567qhqbjxbkldg3kq2clzn52a56cmdn-haskell-mtl-ghc6.10.4-1.1.0.2
+ |   /nix/store/zbn24z1443fbrx6ch1nn2vnss9bdw1g0-ghc-6.10.4
 
-diff --git a/pkgs/development/libraries/SDL/default.nix b/pkgs/development/libraries/SDL/default.nix
-index 7205e0fa7ea8..888502b1e648 100644
---- a/pkgs/development/libraries/SDL/default.nix
-+++ b/pkgs/development/libraries/SDL/default.nix
-@@ -1,5 +1,5 @@
--{ stdenv, fetchurl, pkgconfig
--, openglSupport ? false, mesa ? null
-+{ stdenv, fetchurl, pkgconfig, audiofile
-+, openglSupport ? false, mesa ? null, mesa_glu ? null
- , alsaSupport ? true, alsaLib ? null
- , x11Support ? true, x11 ? null, libXrandr ? null
- , pulseaudioSupport ? true, pulseaudio ? null
-@@ -9,32 +9,33 @@
- # PulseAudio.
- assert alsaSupport || pulseaudioSupport;
+It's no longer possible to install those by name anymore, though:
+
+ | $ nix-env -i haskell-hopenssl-ghc6.10.4
+ | error: selector `haskell-hopenssl-ghc6.10.4' matches no derivations
+
+That style works only for active GHC versions 7.4.2 and 7.6.2:
+
+ | $ nix-env -qaP \* | grep  haskell-hopenssl
+ | haskellPackages.hopenssl                          haskell-hopenssl-ghc7.4.2-1.6.1
+ | haskellPackages_ghc742_no_profiling.hopenssl      haskell-hopenssl-ghc7.4.2-1.6.1
+ | haskellPackages_ghc742_profiling.hopenssl         haskell-hopenssl-ghc7.4.2-1.6.1-profiling
+ | haskellPackages_ghc762.hopenssl                   haskell-hopenssl-ghc7.6.2-1.6.1
+
+These changes intend to ease the load on Hydra. If you desperately need
+pre-build binaries of any of those old versions, please post a short note
+on the nix-dev mailing list.
+
+Now in x-updates as well.
+
+Conflicts (auto-solved):
+	pkgs/top-level/all-packages.nix
+---
+ pkgs/top-level/all-packages.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f0ef38fe8d65..eec9d9e17897 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2389,25 +2389,25 @@ let
+   # Current Haskell Platform: 2012.4.0.0
+   haskellPlatform = haskellPackages.haskellPlatform;
  
--assert openglSupport -> (mesa != null && x11Support);
-+assert openglSupport -> (mesa != null && mesa_glu != null && x11Support);
- assert x11Support -> (x11 != null && libXrandr != null);
- assert alsaSupport -> alsaLib != null;
- assert pulseaudioSupport -> pulseaudio != null;
+-  haskellPackages_ghc6104             = recurseIntoAttrs (haskell.packages_ghc6104);
++  haskellPackages_ghc6104             =                   haskell.packages_ghc6104;
+   haskellPackages_ghc6121             =                   haskell.packages_ghc6121;
+   haskellPackages_ghc6122             =                   haskell.packages_ghc6122;
+-  haskellPackages_ghc6123             = recurseIntoAttrs (haskell.packages_ghc6123);
++  haskellPackages_ghc6123             =                   haskell.packages_ghc6123;
+   haskellPackages_ghc701              =                   haskell.packages_ghc701;
+   haskellPackages_ghc702              =                   haskell.packages_ghc702;
+   haskellPackages_ghc703              =                   haskell.packages_ghc703;
+-  haskellPackages_ghc704              = recurseIntoAttrs (haskell.packages_ghc704);
++  haskellPackages_ghc704              =                   haskell.packages_ghc704;
+   haskellPackages_ghc721              =                   haskell.packages_ghc721;
+   haskellPackages_ghc722              =                   haskell.packages_ghc722;
+   # For the default version, we build profiling versions of the libraries, too.
+   # The following three lines achieve that: the first two make Hydra build explicit
+   # profiling and non-profiling versions; the final respects the user-configured
+   # default setting.
+-  haskellPackages_ghc741              = recurseIntoAttrs (haskell.packages_ghc741);
++  haskellPackages_ghc741              =                   haskell.packages_ghc741;
+   haskellPackages_ghc742_no_profiling = recurseIntoAttrs (haskell.packages_ghc741.noProfiling);
+   haskellPackages_ghc742_profiling    = recurseIntoAttrs (haskell.packages_ghc741.profiling);
+   haskellPackages_ghc742              = recurseIntoAttrs (haskell.packages_ghc742.highPrio);
+-  haskellPackages_ghc761              = recurseIntoAttrs (haskell.packages_ghc761);
++  haskellPackages_ghc761              =                   haskell.packages_ghc761;
+   # Reasonably current HEAD snapshot.
+   haskellPackages_ghcHEAD             =                   haskell.packages_ghcHEAD;
  
- let
-   configureFlagsFun = attrs: ''
--        --disable-oss
-+        --disable-oss --disable-video-x11-xme
-         --disable-x11-shared --disable-alsa-shared --enable-rpath --disable-pulseaudio-shared
-+        --disable-osmesa-shared
-         ${if alsaSupport then "--with-alsa-prefix=${attrs.alsaLib}/lib" else ""}
-       '';
- in
- stdenv.mkDerivation rec {
--  name = "SDL-1.2.14";
-+  name = "SDL-1.2.15";
- 
-   src = fetchurl {
-     url = "http://www.libsdl.org/release/${name}.tar.gz";
--    sha256 = "1dnrxr18cyar0xd13dca7h8wp1fin4n3iyncxfq6pjrlf0l7x4jx";
-+    sha256 = "005d993xcac8236fpvd1iawkz4wqjybkpn8dbwaliqz5jfkidlyn";
-   };
- 
-   # Since `libpulse*.la' contain `-lgdbm', PulseAudio must be propagated.
-   propagatedBuildInputs = stdenv.lib.optionals x11Support [ x11 libXrandr ] ++
-     stdenv.lib.optional pulseaudioSupport pulseaudio;
- 
--  buildInputs = [ pkgconfig ] ++
--    stdenv.lib.optional openglSupport mesa ++
-+  buildInputs = [ pkgconfig audiofile ] ++
-+    stdenv.lib.optional openglSupport [ mesa mesa_glu ] ++
-     stdenv.lib.optional alsaSupport alsaLib;
- 
-   # XXX: By default, SDL wants to dlopen() PulseAudio, in which case
