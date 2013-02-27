@@ -1,36 +1,15 @@
-From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
+From: "ierton" <ierton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/75] cairo: Update to 1.12.6
-Date: Wed, 27 Feb 2013 22:50:59 +0000
-Message-ID: <343.patch.d11ca5166cba@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/75] Merge remote-tracking branch 'origin/master' into x-updates.
+Date: Wed, 27 Feb 2013 22:51:00 +0000
+Message-ID: <343.patch.ad242d38f011@nixpkgs.nixlore.dev>
 In-Reply-To: <343@nixpkgs.nixlore.dev>
 References: <343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343/commits/d11ca5166cba08ce743bf3a48dab055cb34924ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343/commits/ad242d38f0116af11fa4057321ef3fae54ccb733
 X-GitHub-Login: ierton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/cairo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/cairo/default.nix b/pkgs/development/libraries/cairo/default.nix
-index d21f303e7412..f079acd6616e 100644
---- a/pkgs/development/libraries/cairo/default.nix
-+++ b/pkgs/development/libraries/cairo/default.nix
-@@ -13,11 +13,11 @@ assert pngSupport -> libpng != null;
- assert xcbSupport -> libxcb != null && xcbutil != null;
- 
- stdenv.mkDerivation rec {
--  name = "cairo-1.12.4";
-+  name = "cairo-1.12.6";
- 
-   src = fetchurl {
-     url = "http://cairographics.org/releases/${name}.tar.xz";
--    sha1 = "f4158981ed01e73c94fb8072074b17feee61a68b";
-+    sha1 = "a383c6cb4495e18848ea43e1031c294aa9417a43";
-   };
- 
-   buildInputs =
+[nixlore: commit ad242d38f0116af11fa4057321ef3fae54ccb733 is a merge and has no patch of its own.]
