@@ -1,15 +1,21 @@
-From: "bbenoist" <bbenoist@users.noreply.github.com>
+From: "vizanto" <vizanto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix xorg-server on vmware - was: Fix to make xlibs.xf86videovmware build
-Date: Thu, 28 Feb 2013 09:42:01 +0000
-Message-ID: <338.c14224900@nixpkgs.nixlore.dev>
-In-Reply-To: <338@nixpkgs.nixlore.dev>
-References: <338@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/24] Illumos compatible stdenv-updates
+Date: Thu, 28 Feb 2013 19:10:18 +0000
+Message-ID: <345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338#issuecomment-14224900
-X-GitHub-Login: bbenoist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345
+X-GitHub-Login: vizanto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice! Did you get 3d acceleration working? I sadly can't get it on my virtualbox vm...
+Cherry picked from my earlier master and re-tested on stdenv-updates.
+
+Fixes non-standard (bash) shell usage in gnupatch tests, which fixes them for ksh. Should also work on FreeBSD but untested by me.
+
+Also updates a few packages to their latest version.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/345
+base-commit: 3c472d53aaa1bc11e3f927364cd0cdde0df0f50f
