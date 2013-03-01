@@ -1,65 +1,76 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/21] pygobject: Update to version 3.0.4.
-Date: Fri, 01 Mar 2013 22:42:00 +0000
-Message-ID: <350.patch.3c0f23db177b@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/21] transmageddon: New package, as it uses pygobject.
+Date: Fri, 01 Mar 2013 22:42:01 +0000
+Message-ID: <350.patch.21ef8f2d8b0f@nixpkgs.nixlore.dev>
 In-Reply-To: <350@nixpkgs.nixlore.dev>
 References: <350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350/commits/3c0f23db177b37ac08ed65661167045dc2824ee1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350/commits/21ef8f2d8b0fe775efe025fa41b6c2848e66fb87
 X-GitHub-Login: jcumming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This replaces the former gst-python derivation and is the way how GStreamer
-should be used in API version 1.0, for reference please see:
+Mainly this is added so we have an example to test if pygobject integration
+works. Unfortunately the version seems to be for pygi before it has been merged
+into pygobject. So we will set all pointers to prepare for this, so that we only
+have to change the git revision to some later version in order to get it running
+(build is running fine, which doesn't come as a surprise for a project using
+Python).
 
-https://wiki.ubuntu.com/Novacut/GStreamer1.0#Python_Porting_Guide
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- .../python-modules/pygobject/default.nix      | 28 ++++++-------------
- 1 file changed, 9 insertions(+), 19 deletions(-)
+ .../video/transmageddon/default.nix           | 29 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/applications/video/transmageddon/default.nix
 
-diff --git a/pkgs/development/python-modules/pygobject/default.nix b/pkgs/development/python-modules/pygobject/default.nix
-index 4ef851f5b3ed..300ec4b0fc1c 100644
---- a/pkgs/development/python-modules/pygobject/default.nix
-+++ b/pkgs/development/python-modules/pygobject/default.nix
-@@ -1,28 +1,18 @@
--{ stdenv, fetchurl, python, pkgconfig, glib }:
-+{ stdenv, fetchurl, python, pkgconfig, glib, gobjectIntrospection
-+, cairo, pycairo, expat }:
- 
- stdenv.mkDerivation rec {
--  name = "pygobject-2.27.0";
-+  name = "pygobject-3.0.4";
-   
-   src = fetchurl {
--    url = "http://ftp.gnome.org/pub/GNOME/sources/pygobject/2.27/${name}.tar.bz2";
--    sha256 = "18mq4mj9s9sw12m6gbbc4iffrq993c7q09v9yahlnamrqn3bv53m";
-+    url = "http://ftp.gnome.org/pub/GNOME/sources/pygobject/3.0/${name}.tar.xz";
-+    sha256 = "f457b1d7f6b8bfa727593c3696d2b405da66b4a8d34cd7d3362ebda1221f0661";
+diff --git a/pkgs/applications/video/transmageddon/default.nix b/pkgs/applications/video/transmageddon/default.nix
+new file mode 100644
+index 000000000000..76f1401afde0
+--- /dev/null
++++ b/pkgs/applications/video/transmageddon/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv, fetchgit, autoconf, automake, libtool, makeWrapper
++, python, pygobject, intltool }:
++
++stdenv.mkDerivation rec {
++  name = "transmageddon-0.22";
++
++  preConfigure = "autoreconf -vfi";
++
++  src = fetchgit {
++    url = git://git.gnome.org/transmageddon;
++    rev = "8b1eedadae484b3fb6599d27ff4cbe9ec5e3a3b9";
++    sha256 = "97567a3e26e54d10f28374b514fdee5d87776d185b56c6b74c1eb0dae11bc5a8";
++  };
++
++  pythonPath = [ pygobject ];
++
++  postInstall = ''
++    wrapProgram "$out/bin/transmageddon" \
++      --set PYTHONPATH $(toPythonPath "${pygobject}"):$PYTHONPATH
++  '';
++
++  buildInputs = [ autoconf automake libtool makeWrapper intltool python ];
++
++  meta = {
++    homepage = http://www.linuxrising.org;
++    license = stdenv.lib.licenses.lgpl21;
++    description = "A video transcoder using GStreamer";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8932554b7991..9e4d274ac163 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7802,6 +7802,8 @@ let
+     wrapPython = pythonPackages.wrapPython;
    };
  
--  configureFlags = "--disable-introspection";
--
--  buildInputs = [ python pkgconfig glib ];
--
--  postInstall = ''
--    # All python code is installed into a "gtk-2.0" sub-directory. That
--    # sub-directory may be useful on systems which share several library
--    # versions in the same prefix, i.e. /usr/local, but on Nix that directory
--    # is useless. Furthermore, its existence makes it very hard to guess a
--    # proper $PYTHONPATH that allows "import gtk" to succeed.
--    cd $(toPythonPath $out)/gtk-2.0
--    for n in *; do
--      ln -s "gtk-2.0/$n" "../$n"
--    done
--  '';
-+  buildInputs = [
-+    python pkgconfig glib gobjectIntrospection
-+    cairo pycairo expat
-+  ];
++  transmageddon = callPackage ../applications/video/transmageddon { };
++
+   transmission = callPackage ../applications/networking/p2p/transmission { };
  
-   meta = {
-     homepage = http://live.gnome.org/PyGObject;
+   transmission_remote_gtk = callPackage ../applications/networking/p2p/transmission-remote-gtk {};
