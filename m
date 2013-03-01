@@ -1,41 +1,17 @@
-From: "Sergey Mironov" <ierton@gmail.com>
+From: "Davorak" <Davorak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mplayer: install desktop icon when X11 is enabled
-Date: Thu, 28 Feb 2013 20:22:55 +0000
-Message-ID: <346.patch.bd49c22ea10c@nixpkgs.nixlore.dev>
-In-Reply-To: <346@nixpkgs.nixlore.dev>
-References: <346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix xorg-server on vmware - was: Fix to make xlibs.xf86videovmware build
+Date: Fri, 01 Mar 2013 01:27:33 +0000
+Message-ID: <338.c14268543@nixpkgs.nixlore.dev>
+In-Reply-To: <338@nixpkgs.nixlore.dev>
+References: <338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346/commits/bd49c22ea10c0ae26d342e0105d3651c535e3791
-X-GitHub-Login: ierton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338#issuecomment-14268543
+X-GitHub-Login: Davorak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/mplayer/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+@bbenoist I glanced at some guides and I think most of kernel modules are there to get 3d acceleration working, but no it was not working for me after this patch alone, it is just a step in that direction.
 
-diff --git a/pkgs/applications/video/mplayer/default.nix b/pkgs/applications/video/mplayer/default.nix
-index 357c6eec6e7e..a04079c8de29 100644
---- a/pkgs/applications/video/mplayer/default.nix
-+++ b/pkgs/applications/video/mplayer/default.nix
-@@ -152,6 +152,8 @@ stdenv.mkDerivation rec {
- 
-   NIX_LDFLAGS = stdenv.lib.optionalString x11Support "-lX11 -lXext";
- 
-+  installTargets = [ "install" ] ++ stdenv.lib.optional x11Support "install-gui";
-+
-   enableParallelBuilding = true;
- 
-   # Provide a reasonable standard font.  Maybe we should symlink here.
-@@ -159,6 +161,9 @@ stdenv.mkDerivation rec {
-     ''
-       mkdir -p $out/share/mplayer
-       cp ${freefont_ttf}/share/fonts/truetype/FreeSans.ttf $out/share/mplayer/subfont.ttf
-+      if test -f $out/share/applications/mplayer.desktop ; then
-+        echo "NoDisplay=True" >> $out/share/applications/mplayer.desktop
-+      fi
-     '';
- 
-   crossAttrs = {
+This patch was my attempt to fix xorg-server on vmware, but I did not know how to test it with `services.xserver.videoDrivers` in `<nixos-config>`.  I ended up mounting the store and mutating it temporarily to test it out. I was successful it fixed the problem.  There is probably a better way, which I am eager to learn, but I do not know it yet.
