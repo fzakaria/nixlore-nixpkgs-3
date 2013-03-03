@@ -1,15 +1,25 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "chaoflow" <chaoflow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mplayer: install desktop icon when X11 is enabled
-Date: Sat, 02 Mar 2013 09:22:44 +0000
-Message-ID: <346.merged.1362216164@nixpkgs.nixlore.dev>
-In-Reply-To: <346@nixpkgs.nixlore.dev>
-References: <346@nixpkgs.nixlore.dev>
+Subject: nix-env ignores NIX_PATH and -I
+Date: Sun, 03 Mar 2013 05:47:21 +0000
+Message-ID: <352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352
+X-GitHub-Login: chaoflow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70ac286bf85d8bd1c8ccbb753003f9c8de96fffa.
+`nix-env (Nix) 1.5.1`
+
+The following does not work anymore:
+
+```
+% nix-env -iA nixos.pkgs.someattr -I dev/nixos
+% NIX_PATH=dev/nixos nix-env -iA nixos.pkgs.someattr
+```
+
+In `dev/nixos` I have checkouts of `nixos` and `nixpkgs`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/352
