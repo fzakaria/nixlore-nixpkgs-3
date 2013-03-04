@@ -1,26 +1,23 @@
-From: "viric" <viric@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-env ignores NIX_PATH and -I
-Date: Mon, 04 Mar 2013 08:57:45 +0000
-Message-ID: <352.c14370382@nixpkgs.nixlore.dev>
-In-Reply-To: <352@nixpkgs.nixlore.dev>
-References: <352@nixpkgs.nixlore.dev>
+Subject: systemd cannot find `systemd-ask-password` executable
+Date: Mon, 04 Mar 2013 10:45:23 +0000
+Message-ID: <353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352#issuecomment-14370382
-X-GitHub-Login: viric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Mon, Mar 04, 2013 at 12:54:38AM -0800, Florian Friesdorf wrote:
+I saw the following error message on my NixOS machine a minute ago:
 
-> Thx. I solved it now with a symlink in ~/.nix-defexpr
->
-> Still confused what cli argument I used. It feels that nixos-rebuild, nix-build and nix-env should accept and listen to the same parameters for the same things.
+```
+# mount -t cifs //bfnfs02/MapDataDelivery /mnt/MapDataDelivery -o user=foo,uid=1000
+sh: /bin/systemd-ask-password: No such file or directory
+```
 
-You can achieve that, if you remove anything at ~/.nix-defexpr, and then you
-create a single file "nixpkgs_path" containing only this line:
-import <nixpkgs>
+That seems to me like systemd is looking for the `systemd-ask-password` in the wrong place?
 
-Regards,
-Lluís.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/353
