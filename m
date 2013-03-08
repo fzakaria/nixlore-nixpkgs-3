@@ -1,12 +1,12 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Stabilizing the updates
-Date: Fri, 08 Mar 2013 07:58:08 +0000
-Message-ID: <314.closed.1362729488@nixpkgs.nixlore.dev>
-In-Reply-To: <314@nixpkgs.nixlore.dev>
-References: <314@nixpkgs.nixlore.dev>
+Subject: Re: Xfce refactoring and update
+Date: Fri, 08 Mar 2013 07:58:52 +0000
+Message-ID: <296.closed.1362729532@nixpkgs.nixlore.dev>
+In-Reply-To: <296@nixpkgs.nixlore.dev>
+References: <296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
