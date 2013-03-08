@@ -1,28 +1,28 @@
 From: "orbitz" <orbitz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] Add opam 0.9.4
-Date: Fri, 08 Mar 2013 21:44:37 +0000
-Message-ID: <365.patch.6da29419e418@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] Add opam 0.9.5
+Date: Fri, 08 Mar 2013 21:44:38 +0000
+Message-ID: <365.patch.fd48192018f1@nixpkgs.nixlore.dev>
 In-Reply-To: <365@nixpkgs.nixlore.dev>
 References: <365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365/commits/6da29419e41839822b59a6d766766531f0cd6adb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365/commits/fd48192018f1ef14fd2eec6820e7d5f9deb15dce
 X-GitHub-Login: orbitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/ocaml/opam/0.9.4.nix | 59 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 +
- 2 files changed, 61 insertions(+)
- create mode 100644 pkgs/development/tools/ocaml/opam/0.9.4.nix
+ pkgs/development/tools/ocaml/opam/default.nix | 59 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 60 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/tools/ocaml/opam/default.nix
 
-diff --git a/pkgs/development/tools/ocaml/opam/0.9.4.nix b/pkgs/development/tools/ocaml/opam/0.9.4.nix
+diff --git a/pkgs/development/tools/ocaml/opam/default.nix b/pkgs/development/tools/ocaml/opam/default.nix
 new file mode 100644
-index 000000000000..c69d4d836261
+index 000000000000..670c37a4e937
 --- /dev/null
-+++ b/pkgs/development/tools/ocaml/opam/0.9.4.nix
++++ b/pkgs/development/tools/ocaml/opam/default.nix
 @@ -0,0 +1,59 @@
 +{ stdenv, fetchgit, fetchurl, ocaml, unzip, ncurses, curl }:
 +
@@ -53,13 +53,13 @@ index 000000000000..c69d4d836261
 +      sha256 = "5421559aa12b4debffef947f7e1039c22e9dffd87a4aa68445a687a20764ae81";
 +    };
 +    opam = fetchurl {
-+      url = "https://github.com/OCamlPro/opam/archive/0.9.4.zip";
-+      sha256 = "6d86e9a64d1a1217cd81fc65ec5c41d1c1e0ff888237d819a0b17a4d3096c316";
++      url = "https://github.com/OCamlPro/opam/archive/0.9.5.zip";
++      sha256 = "2ec706330a3283b4d057abc562c6078351988d0ae98ad507fe51cae598b43afd";
 +    };
 +  };
 +in
 +stdenv.mkDerivation rec {
-+  name = "opam-0.9.4";
++  name = "opam-0.9.5";
 +
 +  buildInputs = [unzip curl ncurses ocaml];
 +
@@ -84,15 +84,15 @@ index 000000000000..c69d4d836261
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4bb08128798d..00ecacc12451 100644
+index 00ecacc12451..0fd838763dce 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2624,6 +2624,8 @@ let
-     ocaml_extlib = callPackage ../development/ocaml-modules/extlib { };
+@@ -2625,7 +2625,7 @@ let
  
      pycaml = callPackage ../development/ocaml-modules/pycaml { };
-+
-+    opam = callPackage ../development/tools/ocaml/opam/0.9.4.nix { };
+ 
+-    opam = callPackage ../development/tools/ocaml/opam/0.9.4.nix { };
++    opam = callPackage ../development/tools/ocaml/opam { };
    };
  
    ocamlPackages = recurseIntoAttrs ocamlPackages_3_12_1;
