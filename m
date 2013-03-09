@@ -1,15 +1,15 @@
 From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update mysql-workbench version
-Date: Sat, 09 Mar 2013 00:01:29 +0000
-Message-ID: <356.merged.1362787289@nixpkgs.nixlore.dev>
-In-Reply-To: <356@nixpkgs.nixlore.dev>
-References: <356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pygobject: update to 2.28.6
+Date: Sat, 09 Mar 2013 00:06:36 +0000
+Message-ID: <357.merged.1362787596@nixpkgs.nixlore.dev>
+In-Reply-To: <357@nixpkgs.nixlore.dev>
+References: <357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d4d40e82bd7f1ad49dbc92950a82a2edfc14a9d.
+Merged into master as e42e498e60680ad2f71e6989c1eed3e2560d19bf.
