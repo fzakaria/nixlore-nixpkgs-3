@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "viric" <viric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: recent problems with nvidia-settings
-Date: Sat, 09 Mar 2013 09:34:53 +0000
-Message-ID: <339.c14660518@nixpkgs.nixlore.dev>
-In-Reply-To: <339@nixpkgs.nixlore.dev>
-References: <339@nixpkgs.nixlore.dev>
+Subject: Re: Broken pkg-config patch for Requires.private
+Date: Sat, 09 Mar 2013 10:48:54 +0000
+Message-ID: <292.c14661161@nixpkgs.nixlore.dev>
+In-Reply-To: <292@nixpkgs.nixlore.dev>
+References: <292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339#issuecomment-14660518
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292#issuecomment-14661161
+X-GitHub-Login: viric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I is not, AFAIK. I considered to try the short-lived release if it still has the bug, but I haven't tried it yet (however, one can use one of the workarounds above).
+On Fri, Mar 08, 2013 at 04:30:09PM -0800, Shea Levy wrote:
+
+> @edolstra Any comments on this?
+
+It looks like testing for the next stdenv-updates, for me.
