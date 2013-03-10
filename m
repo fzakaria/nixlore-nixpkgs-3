@@ -1,18 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Fix reviewboard build
-Date: Sun, 10 Mar 2013 12:38:58 +0000
-Message-ID: <367@nixpkgs.nixlore.dev>
+Subject: Re: Dropbox seems to have a runtime dependency on "which"
+Date: Sun, 10 Mar 2013 12:57:00 +0000
+Message-ID: <267.c14680924@nixpkgs.nixlore.dev>
+In-Reply-To: <267@nixpkgs.nixlore.dev>
+References: <267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267#issuecomment-14680924
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-http://hydra.nixos.org/build/4324031/log/raw
-
-We need to add `dateutil_15`.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/367
+@vcunat: Ok, I understand now.
