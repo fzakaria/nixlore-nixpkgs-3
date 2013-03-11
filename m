@@ -1,15 +1,23 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphviz: fix vimdot program
-Date: Mon, 11 Mar 2013 02:07:59 +0000
-Message-ID: <366.merged.1362967679@nixpkgs.nixlore.dev>
-In-Reply-To: <366@nixpkgs.nixlore.dev>
-References: <366@nixpkgs.nixlore.dev>
+Subject: gcc 3.x broken by glibc update
+Date: Mon, 11 Mar 2013 10:57:52 +0000
+Message-ID: <369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74d631502439ec4e17182e0e812eb030e729dc6c.
+Both gcc 3.3.6 and 3.4.6 fail to compile after the recent glibc update:
+
+```
+../../gcc-3.4.6/gcc/unwind-dw2.c: In function `uw_frame_state_for':
+../../gcc-3.4.6/gcc/unwind-dw2.c:1031: error: field `info' has incomplete type
+```
+
+Building gcc 3.3.6 is important, because it provides the ancient `libstdc++.so.5` library that some software still needs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/369
