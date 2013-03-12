@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "ierton" <ierton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upgrade xbmc to 12.0
-Date: Tue, 12 Mar 2013 01:23:06 +0000
-Message-ID: <374.merged.1363051386@nixpkgs.nixlore.dev>
-In-Reply-To: <374@nixpkgs.nixlore.dev>
-References: <374@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] viewnior: Add viewnior, GTK image viewer program
+Date: Tue, 12 Mar 2013 19:48:12 +0000
+Message-ID: <375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375
+X-GitHub-Login: ierton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as acf4697a5f17d460295b5eff3a2b119a35ea46d2.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/375
+base-commit: 8d1ff12cdcb2d714515517417b9f3a4d4bdb2171
