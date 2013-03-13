@@ -1,145 +1,61 @@
 From: =?utf-8?q?Carles_Pag=C3=A8s?= <page@cubata.homelinux.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/21] Add mesa 9.0.x and corresponding libdrm.
-Date: Wed, 13 Mar 2013 22:06:14 +0000
-Message-ID: <378.patch.5e5b676b4d46@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/21] Add libxkbcommon 0.2.0.
+Date: Wed, 13 Mar 2013 22:06:15 +0000
+Message-ID: <378.patch.22f4b5c63712@nixpkgs.nixlore.dev>
 In-Reply-To: <378@nixpkgs.nixlore.dev>
 References: <378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378/commits/5e5b676b4d46db2b087f00b293257d377f7afc1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378/commits/22f4b5c637125f8ba9a89a9d991dbc923f278e42
 X-GitHub-Login: cpages
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I took most of the changes from falsifian's repo, but I want to keep mesa 9.0
-as a separate expression. For now I added wayland as a mandatory dependency,
-will have to fix that.
+This is needed as a dependency for the Weston compositor.
 ---
- pkgs/development/libraries/libdrm/2.4.39.nix | 33 +++++++++++++
- pkgs/development/libraries/mesa/9.0.x.nix    | 50 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  7 +++
- 3 files changed, 90 insertions(+)
- create mode 100644 pkgs/development/libraries/libdrm/2.4.39.nix
- create mode 100644 pkgs/development/libraries/mesa/9.0.x.nix
+ .../libraries/libxkbcommon/default.nix        | 21 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/development/libraries/libxkbcommon/default.nix
 
-diff --git a/pkgs/development/libraries/libdrm/2.4.39.nix b/pkgs/development/libraries/libdrm/2.4.39.nix
+diff --git a/pkgs/development/libraries/libxkbcommon/default.nix b/pkgs/development/libraries/libxkbcommon/default.nix
 new file mode 100644
-index 000000000000..4d05c25955d8
+index 000000000000..4a1327778d47
 --- /dev/null
-+++ b/pkgs/development/libraries/libdrm/2.4.39.nix
-@@ -0,0 +1,33 @@
-+{ stdenv, fetchurl, pkgconfig, libpthreadstubs, libpciaccess, udev }:
++++ b/pkgs/development/libraries/libxkbcommon/default.nix
+@@ -0,0 +1,21 @@
++{ stdenv, fetchurl, yacc, flex, xkeyboard_config }:
 +
 +stdenv.mkDerivation rec {
-+  name = "libdrm-2.4.39";
-+  
-+  src = fetchurl {
-+    url = "http://dri.freedesktop.org/libdrm/${name}.tar.bz2";
-+    sha256 = "0gbk598li3nlyjvyqilg931i4yy7skp1rs7d2v54nl40i4w1fsrq";
-+  };
-+
-+  buildNativeInputs = [ pkgconfig ];
-+  buildInputs = [ libpthreadstubs libpciaccess udev ];
-+
-+  patches = stdenv.lib.optional stdenv.isDarwin ./libdrm-apple.patch;
-+
-+  preConfigure = stdenv.lib.optionalString stdenv.isDarwin
-+    "echo : \\\${ac_cv_func_clock_gettime=\'yes\'} > config.cache";
-+
-+  configureFlags = [ "--enable-nouveau-experimental-api"
-+                     "--enable-radeon-experimental-api"
-+                     "--enable-udev" ]
-+    ++ stdenv.lib.optional stdenv.isDarwin "-C";
-+
-+  crossAttrs.configureFlags = configureFlags ++ [ "--disable-intel" ];
-+
-+  meta = {
-+    homepage = http://dri.freedesktop.org/libdrm/;
-+    description = "Library for accessing the kernel's Direct Rendering Manager";
-+    license = "bsd";
-+    maintainers = [ stdenv.lib.maintainers.urkud ];
-+    platforms = stdenv.lib.platforms.linux;
-+  };
-+}
-diff --git a/pkgs/development/libraries/mesa/9.0.x.nix b/pkgs/development/libraries/mesa/9.0.x.nix
-new file mode 100644
-index 000000000000..97874a258f56
---- /dev/null
-+++ b/pkgs/development/libraries/mesa/9.0.x.nix
-@@ -0,0 +1,50 @@
-+{ stdenv, fetchurl, autoconf, automake, autoreconfHook, libtool
-+, flex, bison, pkgconfig, libdrm2_4_39, file, expat, makedepend, llvm
-+, libXxf86vm, libXfixes, libXdamage, glproto, dri2proto, libX11, libxcb, libXext
-+, libXt, udev, enableTextureFloats ? false
-+, python, libxml2Python, wayland }:
-+
-+if ! stdenv.lib.lists.elem stdenv.system stdenv.lib.platforms.mesaPlatforms then
-+  throw "unsupported platform for Mesa"
-+else
-+
-+let version = "9.0.1"; in
-+
-+stdenv.mkDerivation {
-+  name = "mesa-${version}";
++  name = "libxkbcommon-0.2.0";
 +
 +  src = fetchurl {
-+    url = "ftp://ftp.freedesktop.org/pub/mesa/${version}/MesaLib-${version}.tar.bz2";
-+    md5 = "97d6554c05ea7449398afe3a0ede7018";
++    url = "http://xkbcommon.org/download/${name}.tar.bz2";
++    sha256 = "0hpvfa8p4bhvhc1gcb578m354p5idd192xb8zlaq16d33h90msvl";
 +  };
 +
-+  patches =
-+    stdenv.lib.optional (stdenv.system == "mips64el-linux") ./mips_wmb.patch;
++  buildInputs = [ yacc flex xkeyboard_config ];
 +
-+  prePatch = "patchShebangs .";
-+
-+  configureFlags =
-+      " --enable-gles1 --enable-gles2 --disable-gallium-egl"
-+    + " --with-egl-platforms=x11,wayland,drm --enable-gbm --enable-shared-glapi"
-+    + " --with-gallium-drivers=i915,nouveau,r600,svga,swrast"
-+    # Texture floats are patented, see docs/patents.txt
-+    + stdenv.lib.optionalString enableTextureFloats " --enable-texture-float";
-+
-+  buildInputs = [ autoconf automake autoreconfHook libtool
-+    expat libdrm2_4_39 libXxf86vm libXfixes libXdamage glproto dri2proto llvm
-+    libxml2Python libX11 libXext libxcb libXt udev wayland ];
-+
-+  buildNativeInputs = [ pkgconfig python makedepend file flex bison ];
-+
-+  enableParallelBuilding = true;
-+
-+  passthru = { inherit libdrm2_4_39; };
++  configureFlags = ''
++    --with-xkb-config-root=${xkeyboard_config}/etc/X11/xkb
++  '';
 +
 +  meta = {
-+    description = "An open source implementation of OpenGL";
-+    homepage = http://www.mesa3d.org/;
-+    license = "bsd";
-+    platforms = stdenv.lib.platforms.mesaPlatforms;
-+    maintainers = [ stdenv.lib.maintainers.simons ];
++    description = "A library to handle keyboard descriptions";
++    homepage = http://xkbcommon.org;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cf10695d24b9..fa6ba6575480 100644
+index fa6ba6575480..bbee4ceea326 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4126,6 +4126,11 @@ let
-     inherit (xorg) libpthreadstubs;
-   };
+@@ -4475,6 +4475,8 @@ let
  
-+  libdrm2_4_39 = callPackage ../development/libraries/libdrm/2.4.39.nix {
-+    inherit fetchurl stdenv pkgconfig;
-+    inherit (xorg) libpthreadstubs;
-+  };
+   libxdg_basedir = callPackage ../development/libraries/libxdg-basedir { };
+ 
++  libxkbcommon = callPackage ../development/libraries/libxkbcommon { };
 +
-   libdv = callPackage ../development/libraries/libdv { };
+   libxklavier = callPackage ../development/libraries/libxklavier { };
  
-   libdvbpsi = callPackage ../development/libraries/libdvbpsi { };
-@@ -4535,6 +4540,8 @@ let
- 
-   mesa = callPackage ../development/libraries/mesa { };
- 
-+  mesa90x = callPackage ../development/libraries/mesa/9.0.x.nix { };
-+
-   metaEnvironment = recurseIntoAttrs (let callPackage = newScope pkgs.metaEnvironment; in rec {
-     sdfLibrary    = callPackage ../development/libraries/sdf-library { aterm = aterm28; };
-     toolbuslib    = callPackage ../development/libraries/toolbuslib { aterm = aterm28; inherit (windows) w32api; };
+   libxmi = callPackage ../development/libraries/libxmi { };
