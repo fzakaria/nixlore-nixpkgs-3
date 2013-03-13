@@ -1,21 +1,59 @@
-From: "cpages" <cpages@users.noreply.github.com>
+From: =?utf-8?q?Carles_Pag=C3=A8s?= <page@cubata.homelinux.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/21] wayland: add weston and dependencies
-Date: Wed, 13 Mar 2013 22:06:12 +0000
-Message-ID: <378@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/21] Add wayland 1.0.2.
+Date: Wed, 13 Mar 2013 22:06:13 +0000
+Message-ID: <378.patch.4b87cc958382@nixpkgs.nixlore.dev>
+In-Reply-To: <378@nixpkgs.nixlore.dev>
+References: <378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378/commits/4b87cc95838246c05f3025e52ff71e6aa853a9f9
 X-GitHub-Login: cpages
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds weston, the reference implementation of a compositor/wm for wayland.
-
-I base it on x-updates as it needs mesa-9. I added wayland as a dependency for mesa, to enable the corresponding backend. Other than that, there are no relevant changes.
-
-For now it does not support running x apps, as this depends on packaging a -dev version of Xorg.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/378
-base-commit: dc5c4917a5568c0fb28b97d0cf2d5c0dbfe246ca
+ .../development/libraries/wayland/default.nix | 20 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/development/libraries/wayland/default.nix
+
+diff --git a/pkgs/development/libraries/wayland/default.nix b/pkgs/development/libraries/wayland/default.nix
+new file mode 100644
+index 000000000000..79576569e19e
+--- /dev/null
++++ b/pkgs/development/libraries/wayland/default.nix
+@@ -0,0 +1,20 @@
++{ stdenv, fetchurl, pkgconfig, libffi, expat, doxygen }:
++
++let version = "1.0.2"; in
++
++stdenv.mkDerivation rec {
++  name = "wayland-${version}";
++
++  src = fetchurl {
++    url = "http://wayland.freedesktop.org/releases/${name}.tar.xz";
++    sha256 = "0q2p83s2c7l5n6yzii3f2r6wrl3bd99d0v0fai21pb4jwijmxq71";
++  };
++
++  buildInputs = [ pkgconfig libffi expat doxygen ];
++
++  meta = {
++    description = "Reference implementation of the wayland protocol";
++    homepage = http://wayland.freedesktop.org/;
++    license = stdenv.lib.licenses.mit;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e5945703c6c9..cf10695d24b9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5023,6 +5023,8 @@ let
+     libpng = libpng12;
+   };
+ 
++  wayland = callPackage ../development/libraries/wayland { };
++
+   webkit =
+     builderDefsPackage ../development/libraries/webkit {
+       inherit (gnome) gtkdoc libsoup;
