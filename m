@@ -1,19 +1,16 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "MarcWeber" <MarcWeber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: google talk plugin screensharing
-Date: Thu, 14 Mar 2013 17:29:06 +0000
-Message-ID: <383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Feed upstream/lib improvements
+Date: Thu, 14 Mar 2013 17:31:19 +0000
+Message-ID: <382.c14916687@nixpkgs.nixlore.dev>
+In-Reply-To: <382@nixpkgs.nixlore.dev>
+References: <382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382#issuecomment-14916687
+X-GitHub-Login: MarcWeber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like we may just need to pull some more stuff from the deb to get screensharing working:
-
-https://bugs.gentoo.org/show_bug.cgi?id=397463
-https://397463.bugs.gentoo.org/attachment.cgi?id=297757
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/383
+this patch replaces list by listOf in nixos
+https://github.com/NixOS/nixos/pull/123
