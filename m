@@ -1,37 +1,28 @@
-From: =?utf-8?q?Carles_Pag=C3=A8s?= <page@cubata.homelinux.net>
+From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/21] mesa: revert to using gallium drivers.
-Date: Wed, 13 Mar 2013 22:06:33 +0000
-Message-ID: <378.patch.8f77bc2024c7@nixpkgs.nixlore.dev>
-In-Reply-To: <378@nixpkgs.nixlore.dev>
-References: <378@nixpkgs.nixlore.dev>
+Subject: wicd failure
+Date: Thu, 14 Mar 2013 00:57:04 +0000
+Message-ID: <379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378/commits/8f77bc2024c7f735e59c83686c605872a0567bd8
-X-GitHub-Login: cpages
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379
+X-GitHub-Login: cillianderoiste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had copied the config flags for mesa from the building wayland page, but
-after asking in the channel it turns out there is no technical reason for not
-using the gallium drivers.
----
- pkgs/development/libraries/mesa/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+As reported by @cpages on the mailing list, wicd is currently broken. wicd-daemon.py and other wicd tools fail to import gobject. This was caused by a recent update to pygobject in which the python code for gobject has moved to a different location (I pushed that change >_>). I will push a fix for that to a branch shortly, but wicd then fails with another error which causes my wireless interface to stop working. The wicd client reports that it authenticates and associates with an access point correctly, but fails after that. 
 
-diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-index 1a8ca9c94750..e6f67b3455e9 100644
---- a/pkgs/development/libraries/mesa/default.nix
-+++ b/pkgs/development/libraries/mesa/default.nix
-@@ -25,9 +25,9 @@ stdenv.mkDerivation {
- 
-   configureFlags =
-     ""
--    + " --enable-gles1 --enable-gles2 --disable-gallium-egl"
-+    + " --enable-gles1 --enable-gles2 --enable-gallium-egl"
-+    + " --with-gallium-drivers=i915,nouveau,r300,r600,svga,swrast"
-     + " --with-egl-platforms=x11,wayland,drm --enable-gbm --enable-shared-glapi"
--    + " --with-gallium-drivers=nouveau,r300,r600,svga,swrast"
-     + stdenv.lib.optionalString enableR600LlvmCompiler " --enable-r600-llvm-compiler"
-     # Texture floats are patented, see docs/patents.txt
-     + stdenv.lib.optionalString enableTextureFloats " --enable-texture-float";
+The error I get is as follows, although this looks more like a symptom of another error:
+
+```
+ERROR:dbus.connection:Exception in handler for D-Bus signal:
+Traceback (most recent call last):
+  File "/nix/store/zk8666hkj4gr8vqr851bw3xdbs6bsjvm-dbus-python-0.84.0/lib/python2.7/site-packages/dbus/connection.py", line 214, in maybe_handle_message
+    self._handler(*args, **kwargs)
+  File "/nix/store/pri7in6jwhlhxrkiwf96gjzx9dh1y2af-wicd-1.7.1-beta2/share/gtk/gui.py", line 242, in handle_connection_results
+    error(self.window, language[results], block=False)
+KeyError: dbus.String(u'Failed') 
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/379
