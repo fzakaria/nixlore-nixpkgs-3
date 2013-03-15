@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: wicd failure
-Date: Fri, 15 Mar 2013 17:22:41 +0000
-Message-ID: <379.c14973715@nixpkgs.nixlore.dev>
+Date: Fri, 15 Mar 2013 17:59:43 +0000
+Message-ID: <379.c14975752@nixpkgs.nixlore.dev>
 In-Reply-To: <379@nixpkgs.nixlore.dev>
 References: <379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379#issuecomment-14973715
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379#issuecomment-14975752
+X-GitHub-Login: cillianderoiste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cillianderoiste: I was writing too subtle. The thing is that packages certainly _should_ run without any PYTHONPATH in your environment, but setting it can make such errors disappear (when a package is missing in wrapper but is in your env's PYTHONPATH). I suspect this was the reason why you get no errors and I do. You can try running the commands with cleared environment. Our closures should be binary equal, so the only thing that can cause this is some kind of impurity.
+@vcunat I understood that alright, but I think I did test with a clear PYTHONPATH (I'm on a different machine now and can't be 100% sure). I noticed afterwards that you mentioned you also tried without the python-dbus changes and got the same error, although you didn't have the daemon running. The traceback looks like it tries to send a notification ... just a guess, but perhaps I didn't run into this error because I did have the daemon running? At any rate, I will try to see if gio is available for import and also try without the daemon running and see what happens.
