@@ -1,17 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wicd failure
-Date: Sat, 16 Mar 2013 09:53:07 +0000
-Message-ID: <379.c15002291@nixpkgs.nixlore.dev>
-In-Reply-To: <379@nixpkgs.nixlore.dev>
-References: <379@nixpkgs.nixlore.dev>
+Subject: Re: perl-5.16.2: configure fails
+Date: Sat, 16 Mar 2013 10:08:47 +0000
+Message-ID: <386.c15002451@nixpkgs.nixlore.dev>
+In-Reply-To: <386@nixpkgs.nixlore.dev>
+References: <386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379#issuecomment-15002291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386#issuecomment-15002451
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good :-)
-
-I believe it shouldn't be hard to write an automatic tool that checks for python import errors, or even says which packages are missing.
+HOW did you try to install tig? I would expect just something like `nix-env -i tig`, but I see lots of things that doesn't seem to be connected in any way. Moreover, due to striving for purity nix packages won't (shouldn't attempt to) use anything in /usr/*.
