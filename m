@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "aforemny" <aforemny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add haskell-netwire
-Date: Mon, 18 Mar 2013 11:20:23 +0000
-Message-ID: <388.merged.1363605623@nixpkgs.nixlore.dev>
-In-Reply-To: <388@nixpkgs.nixlore.dev>
-References: <388@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add haskell-authenticate-oauth
+Date: Mon, 18 Mar 2013 12:30:15 +0000
+Message-ID: <393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393
+X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e4b863c62c0f1759ff5544dfcfde6f6419e83a3.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/393
+base-commit: 3e4b863c62c0f1759ff5544dfcfde6f6419e83a3
