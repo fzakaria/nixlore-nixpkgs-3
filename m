@@ -1,22 +1,26 @@
-From: "viric" <viric@users.noreply.github.com>
+From: "Davorak" <Davorak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] Illumos compatible stdenv-updates
-Date: Mon, 18 Mar 2013 20:04:39 +0000
-Message-ID: <345.c15078201@nixpkgs.nixlore.dev>
-In-Reply-To: <345@nixpkgs.nixlore.dev>
-References: <345@nixpkgs.nixlore.dev>
+Subject: Wrapper package needed for haskell package hint
+Date: Mon, 18 Mar 2013 23:14:59 +0000
+Message-ID: <395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345#issuecomment-15078201
-X-GitHub-Login: viric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395
+X-GitHub-Login: Davorak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Mon, Mar 18, 2013 at 12:45:40PM -0700, Vladimír Čunát wrote:
+The hint library is a wrapper around the GHC api and allows the evaluation of Haskell expressions at run time. Just like ghc and ghci need a wrapper[1] package to correctly access other installed Haskell packages at runtime so does the hint package and its dependancies.
 
-> Oh, my bad, gmp needs to use bz2 sources, because it's used for bootstraping pure stdenv (on linux). The bootstrapping is very minimalistic, so there's no xz. I corrected it.
+A few of the dependent packages effected include
+- diagrams-builder
+- BlogLiterately-diagrams -- markdown system with inline diagrams
+- mueval -- Sandbox haskell expressions to evaluate
 
-Right, I hit that today in the raspberry pi :)
+Other reverse dependancies can be found at:
+http://packdeps.haskellers.com/reverse/hint
 
-So your letter made me notice I was building stdenv-updates, where I meant
-master.
+[1] https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/compilers/ghc/wrapper.nix
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/395
