@@ -1,42 +1,36 @@
 From: "modulistic" <modulistic@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] i3 window manager: enable Pango support for antialiased fonts
-Date: Tue, 19 Mar 2013 23:21:57 +0000
-Message-ID: <397.patch.f976962d7b70@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] i3 window manager: version bump from 4.5 to 4.5.1
+Date: Tue, 19 Mar 2013 23:21:58 +0000
+Message-ID: <397.patch.ae9b33ac51de@nixpkgs.nixlore.dev>
 In-Reply-To: <397@nixpkgs.nixlore.dev>
 References: <397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397/commits/f976962d7b7087920a6635ca90f07b06e8a44202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397/commits/ae9b33ac51dee8b24479cbdb54fe8d752a912ce4
 X-GitHub-Login: modulistic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/window-managers/i3/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/applications/window-managers/i3/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/window-managers/i3/default.nix b/pkgs/applications/window-managers/i3/default.nix
-index f8e4e16655aa..b977a6af50df 100644
+index b977a6af50df..4173660f542d 100644
 --- a/pkgs/applications/window-managers/i3/default.nix
 +++ b/pkgs/applications/window-managers/i3/default.nix
-@@ -1,6 +1,6 @@
- { fetchurl, stdenv, which, pkgconfig, libxcb, xcbutilkeysyms, xcbutil,
-   xcbutilwm, libstartup_notification, libX11, pcre, libev, yajl,
--  libXcursor, coreutils, perl }:
-+  libXcursor, coreutils, perl, pango }:
+@@ -4,11 +4,11 @@
  
  stdenv.mkDerivation rec {
    name = "i3-${version}";
-@@ -12,10 +12,9 @@ stdenv.mkDerivation rec {
+-  version = "4.5";
++  version = "4.5.1";
+ 
+   src = fetchurl {
+     url = "http://i3wm.org/downloads/${name}.tar.bz2";
+-    sha256 = "1kiffcbvvjljqchw9ffgy9s8f9z06i8805jvjas58q5i2yxl5kcy";
++    sha256 = "bae55f1c7c4a21d71aae182e4fab6038ba65ba4be5d1ceff9e269f4f74b823f2";
    };
  
    buildInputs = [ which pkgconfig libxcb xcbutilkeysyms xcbutil xcbutilwm
--    libstartup_notification libX11 pcre libev yajl libXcursor perl ];
-+    libstartup_notification libX11 pcre libev yajl libXcursor perl pango ];
- 
-   patchPhase = ''
--    sed -i -e '/^# Pango/,/^$/d' common.mk
-     patchShebangs .
-   '';
- 
