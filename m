@@ -1,17 +1,17 @@
-From: "Davorak" <Davorak@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wrapper package needed for haskell package hint
-Date: Mon, 18 Mar 2013 23:35:47 +0000
-Message-ID: <395.c15089066@nixpkgs.nixlore.dev>
-In-Reply-To: <395@nixpkgs.nixlore.dev>
-References: <395@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] chicken-4.8.1
+Date: Tue, 19 Mar 2013 15:07:59 +0000
+Message-ID: <396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395#issuecomment-15089066
-X-GitHub-Login: Davorak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Created gist with an example program that can not run.  It is just the example code from the hint package with a one line modification:
+Hi! I've added Chicken Scheme 4.8.1.
 
-https://gist.github.com/Davorak/5192020
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/396
+base-commit: f8fb55b4cc2809dc02c9ca392802716d78d5f4c3
