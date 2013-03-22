@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: switch from setuptools to distribute
-Date: Fri, 22 Mar 2013 00:58:54 +0000
-Message-ID: <273.c15275703@nixpkgs.nixlore.dev>
-In-Reply-To: <273@nixpkgs.nixlore.dev>
-References: <273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bacula: add postgresql support, add myself as maintainer and set meta.platforms
+Date: Fri, 22 Mar 2013 12:14:37 +0000
+Message-ID: <400.merged.1363954477@nixpkgs.nixlore.dev>
+In-Reply-To: <400@nixpkgs.nixlore.dev>
+References: <400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273#issuecomment-15275703
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Distribute will merge into setuptools (soon?), so we should just wait a bit more, probably.
+Merged into master as fb1f25e5328c8de7fe48bf5235f23455140d4028.
