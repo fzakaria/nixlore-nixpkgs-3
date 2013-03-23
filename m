@@ -1,36 +1,216 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] pngcrush: update to fix compilation with libpng-1.6.*
-Date: Sat, 23 Mar 2013 20:03:35 +0000
-Message-ID: <404.patch.f91bb489e468@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] gnucash: fix for new intltool
+Date: Sat, 23 Mar 2013 20:03:36 +0000
+Message-ID: <404.patch.60e52fd8db30@nixpkgs.nixlore.dev>
 In-Reply-To: <404@nixpkgs.nixlore.dev>
 References: <404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404/commits/f91bb489e468239907ba52e918f54c5efa414202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404/commits/60e52fd8db30e536a0881517316ebcdd2523eacc
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/graphics/pngcrush/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/office/gnucash/default.nix  |   8 +-
+ .../office/gnucash/potfiles-skip.patch        | 147 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   4 +-
+ 3 files changed, 155 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/applications/office/gnucash/potfiles-skip.patch
 
-diff --git a/pkgs/tools/graphics/pngcrush/default.nix b/pkgs/tools/graphics/pngcrush/default.nix
-index 7293c0db66d6..60301b9b164e 100644
---- a/pkgs/tools/graphics/pngcrush/default.nix
-+++ b/pkgs/tools/graphics/pngcrush/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, libpng }:
+diff --git a/pkgs/applications/office/gnucash/default.nix b/pkgs/applications/office/gnucash/default.nix
+index 26879a6f660f..1654aa880046 100644
+--- a/pkgs/applications/office/gnucash/default.nix
++++ b/pkgs/applications/office/gnucash/default.nix
+@@ -1,6 +1,7 @@
+ { fetchurl, stdenv, pkgconfig, libxml2, gconf, glib, gtk, libgnomeui, libofx
+ , libgtkhtml, gtkhtml, libgnomeprint, goffice, enchant, gettext, libbonoboui
+-, intltool, perl, guile, slibGuile, swig, isocodes, bzip2, makeWrapper
++, intltool, perl, guile, slibGuile, swig, isocodes, bzip2, makeWrapper, libglade
++, libgsf, libart_lgpl
+ }:
  
- stdenv.mkDerivation rec {
--  name = "pngcrush-1.7.22";
-+  name = "pngcrush-1.7.50";
+ /* If you experience GConf errors when running GnuCash on NixOS, see
+@@ -19,9 +20,12 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     pkgconfig libxml2 gconf glib gtk libgnomeui libgtkhtml gtkhtml
+     libgnomeprint goffice enchant gettext intltool perl guile slibGuile
+-    swig isocodes bzip2 makeWrapper libofx
++    swig isocodes bzip2 makeWrapper libofx libglade libgsf libart_lgpl
+   ];
  
-   src = fetchurl {
-     url = "mirror://sourceforge/pmt/${name}-nolib.tar.xz";
--    sha256 = "1sngz34cssni4j7hvqhq5ms6h4ydb3b0s5y7fidv3kjms9g1xcsp";
-+    sha256 = "1xabqjgvwsyazs0hw7bzzm256zbd7v33alwzp0lbawm521m3m651";
++  # fix a problem with new intltool versions, taken from Gentoo
++  patchPhase = "patch -p3 < ${./potfiles-skip.patch}";
++
+   configureFlags = "CFLAGS=-O3 CXXFLAGS=-O3 --disable-dbi --enable-ofx";
+ 
+   postInstall = ''
+diff --git a/pkgs/applications/office/gnucash/potfiles-skip.patch b/pkgs/applications/office/gnucash/potfiles-skip.patch
+new file mode 100644
+index 000000000000..6fef3a1dcd38
+--- /dev/null
++++ b/pkgs/applications/office/gnucash/potfiles-skip.patch
+@@ -0,0 +1,147 @@
++Index: gnucash/branches/2.4/po/POTFILES.skip
++===================================================================
++--- gnucash/branches/2.4/po/POTFILES.skip	(revision 18623)
+++++ gnucash/branches/2.4/po/POTFILES.skip	(revision 22300)
++@@ -19,2 +19,142 @@
++ src/libqof/qof/qofquery-serialize.c
++ src/libqof/qof/qofsql.c
+++
+++# The scheme files are handled by intl-scm/guile-strings.c because
+++# intltool wouldn't scan scheme files. They're here now because
+++# intltool 0.50 *does* scan them, and it creates an error during make
+++# check. Once the whole world has upgraded to intltool 0.50, intl-scm
+++# can be deleted and these files added to POTFILES.in.
+++
+++src/app-utils/date-utilities.scm
+++src/app-utils/prefs.scm
+++src/business/business-utils/business-prefs.scm
+++src/business/business-utils/business-utils.scm
+++src/business/business-utils/gnucash/business-utils.scm
+++src/import-export/qif-import/qif-dialog-utils.scm
+++src/import-export/qif-import/qif-file.scm
+++src/import-export/qif-import/qif-import/qif-dialog-utils.scm
+++src/import-export/qif-import/qif-import/qif-file.scm
+++src/import-export/qif-import/qif-import/qif-merge-groups.scm
+++src/import-export/qif-import/qif-import/qif-parse.scm
+++src/import-export/qif-import/qif-import/qif-to-gnc.scm
+++src/import-export/qif-import/qif-merge-groups.scm
+++src/import-export/qif-import/qif-parse.scm
+++src/import-export/qif-import/qif-to-gnc.scm
+++src/report/business-reports/aging.scm
+++src/report/business-reports/balsheet-eg.eguile.scm
+++src/report/business-reports/balsheet-eg.scm
+++src/report/business-reports/business-reports.scm
+++src/report/business-reports/customer-summary.scm
+++src/report/business-reports/easy-invoice.scm
+++src/report/business-reports/fancy-invoice.scm
+++src/report/business-reports/gnucash/report/aging.scm
+++src/report/business-reports/gnucash/report/balsheet-eg.eguile.scm
+++src/report/business-reports/gnucash/report/balsheet-eg.scm
+++src/report/business-reports/gnucash/report/business-reports.scm
+++src/report/business-reports/gnucash/report/customer-summary.scm
+++src/report/business-reports/gnucash/report/easy-invoice.scm
+++src/report/business-reports/gnucash/report/fancy-invoice.scm
+++src/report/business-reports/gnucash/report/invoice.scm
+++src/report/business-reports/gnucash/report/job-report.scm
+++src/report/business-reports/gnucash/report/owner-report.scm
+++src/report/business-reports/gnucash/report/payables.scm
+++src/report/business-reports/gnucash/report/receivables.scm
+++src/report/business-reports/gnucash/report/taxinvoice.eguile.scm
+++src/report/business-reports/gnucash/report/taxinvoice.scm
+++src/report/business-reports/invoice.scm
+++src/report/business-reports/job-report.scm
+++src/report/business-reports/owner-report.scm
+++src/report/business-reports/payables.scm
+++src/report/business-reports/receivables.scm
+++src/report/business-reports/taxinvoice.eguile.scm
+++src/report/business-reports/taxinvoice.scm
+++src/report/locale-specific/us/gnucash/report/taxtxf-de_DE.scm
+++src/report/locale-specific/us/gnucash/report/taxtxf.scm
+++src/report/locale-specific/us/taxtxf-de_DE.scm
+++src/report/locale-specific/us/taxtxf.scm
+++src/report/report-gnome/gnucash/report/report-gnome.scm
+++src/report/report-gnome/report-gnome.scm
+++src/report/report-system/eguile-gnc.scm
+++src/report/report-system/gnucash/report/eguile-gnc.scm
+++src/report/report-system/html-acct-table.scm
+++src/report/report-system/html-fonts.scm
+++src/report/report-system/html-style-sheet.scm
+++src/report/report-system/html-utilities.scm
+++src/report/report-system/options-utilities.scm
+++src/report/report-system/report-utilities.scm
+++src/report/report-system/report.scm
+++src/report/standard-reports/account-piecharts.scm
+++src/report/standard-reports/account-summary.scm
+++src/report/standard-reports/advanced-portfolio.scm
+++src/report/standard-reports/average-balance.scm
+++src/report/standard-reports/balance-sheet.scm
+++src/report/standard-reports/budget-balance-sheet.scm
+++src/report/standard-reports/budget-barchart.scm
+++src/report/standard-reports/budget-flow.scm
+++src/report/standard-reports/budget-income-statement.scm
+++src/report/standard-reports/budget.scm
+++src/report/standard-reports/cash-flow.scm
+++src/report/standard-reports/category-barchart.scm
+++src/report/standard-reports/daily-reports.scm
+++src/report/standard-reports/equity-statement.scm
+++src/report/standard-reports/general-journal.scm
+++src/report/standard-reports/general-ledger.scm
+++src/report/standard-reports/gnucash/report/standard-reports/account-piecharts.scm
+++src/report/standard-reports/gnucash/report/standard-reports/account-summary.scm
+++src/report/standard-reports/gnucash/report/standard-reports/advanced-portfolio.scm
+++src/report/standard-reports/gnucash/report/standard-reports/average-balance.scm
+++src/report/standard-reports/gnucash/report/standard-reports/balance-sheet.scm
+++src/report/standard-reports/gnucash/report/standard-reports/budget-balance-sheet.scm
+++src/report/standard-reports/gnucash/report/standard-reports/budget-barchart.scm
+++src/report/standard-reports/gnucash/report/standard-reports/budget-flow.scm
+++src/report/standard-reports/gnucash/report/standard-reports/budget-income-statement.scm
+++src/report/standard-reports/gnucash/report/standard-reports/budget.scm
+++src/report/standard-reports/gnucash/report/standard-reports/cash-flow.scm
+++src/report/standard-reports/gnucash/report/standard-reports/category-barchart.scm
+++src/report/standard-reports/gnucash/report/standard-reports/daily-reports.scm
+++src/report/standard-reports/gnucash/report/standard-reports/equity-statement.scm
+++src/report/standard-reports/gnucash/report/standard-reports/general-journal.scm
+++src/report/standard-reports/gnucash/report/standard-reports/general-ledger.scm
+++src/report/standard-reports/gnucash/report/standard-reports/income-statement.scm
+++src/report/standard-reports/gnucash/report/standard-reports/net-barchart.scm
+++src/report/standard-reports/gnucash/report/standard-reports/net-linechart.scm
+++src/report/standard-reports/gnucash/report/standard-reports/portfolio.scm
+++src/report/standard-reports/gnucash/report/standard-reports/price-scatter.scm
+++src/report/standard-reports/gnucash/report/standard-reports/register.scm
+++src/report/standard-reports/gnucash/report/standard-reports/sx-summary.scm
+++src/report/standard-reports/gnucash/report/standard-reports/transaction.scm
+++src/report/standard-reports/gnucash/report/standard-reports/trial-balance.scm
+++src/report/standard-reports/income-statement.scm
+++src/report/standard-reports/net-barchart.scm
+++src/report/standard-reports/net-linechart.scm
+++src/report/standard-reports/portfolio.scm
+++src/report/standard-reports/price-scatter.scm
+++src/report/standard-reports/register.scm
+++src/report/standard-reports/sx-summary.scm
+++src/report/standard-reports/transaction.scm
+++src/report/standard-reports/trial-balance.scm
+++src/report/stylesheets/gnucash/report/stylesheet-easy.scm
+++src/report/stylesheets/gnucash/report/stylesheet-fancy.scm
+++src/report/stylesheets/gnucash/report/stylesheet-footer.scm
+++src/report/stylesheets/gnucash/report/stylesheet-plain.scm
+++src/report/stylesheets/stylesheet-easy.scm
+++src/report/stylesheets/stylesheet-fancy.scm
+++src/report/stylesheets/stylesheet-footer.scm
+++src/report/stylesheets/stylesheet-plain.scm
+++src/report/utility-reports/gnucash/report/hello-world.scm
+++src/report/utility-reports/gnucash/report/view-column.scm
+++src/report/utility-reports/gnucash/report/welcome-to-gnucash.scm
+++src/report/utility-reports/hello-world.scm
+++src/report/utility-reports/view-column.scm
+++src/report/utility-reports/welcome-to-gnucash.scm
+++src/scm/build-config.scm
+++src/scm/build-config.scm.in
+++src/scm/command-line.scm
+++src/scm/gnucash/price-quotes.scm
+++src/scm/main-window.scm
+++src/scm/price-quotes.scm
+++src/tax/us/de_DE.scm
+++src/tax/us/gnucash/tax/de_DE.scm
+++src/tax/us/txf-de_DE.scm
+++src/tax/us/txf.scm
+++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2fefd2eeafba..a13794cd9d41 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7167,8 +7167,8 @@ let
+   gmrun = callPackage ../applications/misc/gmrun {};
+ 
+   gnucash = callPackage ../applications/office/gnucash {
+-    inherit (gnome) libgnomeui libgtkhtml gtkhtml libbonoboui libgnomeprint;
+-    gconf = gnome.GConf;
++    inherit (gnome2) libgnomeui libgtkhtml gtkhtml libbonoboui libgnomeprint libglade libart_lgpl;
++    gconf = gnome2.GConf;
+     guile = guile_1_8;
+     slibGuile = slibGuile.override { scheme = guile_1_8; };
    };
- 
-   configurePhase = ''
