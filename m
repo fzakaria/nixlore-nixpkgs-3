@@ -1,36 +1,43 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] gtk2: minor bugfix update
-Date: Sat, 23 Mar 2013 20:03:18 +0000
-Message-ID: <404.patch.55bf1376af7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] openjpeg: major update
+Date: Sat, 23 Mar 2013 20:03:19 +0000
+Message-ID: <404.patch.b2a07ce1894a@nixpkgs.nixlore.dev>
 In-Reply-To: <404@nixpkgs.nixlore.dev>
 References: <404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404/commits/55bf1376af7bc8de9e7fa7d68f413441edaa15e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404/commits/b2a07ce1894ac8180cfe214ff65ac5ead328c065
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gtk+/2.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/openjpeg/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/gtk+/2.x.nix b/pkgs/development/libraries/gtk+/2.x.nix
-index 032075fd80f1..f35031fa071d 100644
---- a/pkgs/development/libraries/gtk+/2.x.nix
-+++ b/pkgs/development/libraries/gtk+/2.x.nix
-@@ -8,11 +8,11 @@ assert xineramaSupport -> xlibs.libXinerama != null;
- assert cupsSupport -> cups != null;
+diff --git a/pkgs/development/libraries/openjpeg/default.nix b/pkgs/development/libraries/openjpeg/default.nix
+index 6024456652c6..4885c31a61de 100644
+--- a/pkgs/development/libraries/openjpeg/default.nix
++++ b/pkgs/development/libraries/openjpeg/default.nix
+@@ -1,13 +1,17 @@
+-{ stdenv, fetchurl }:
++{ stdenv, fetchurl, cmake, libpng, libtiff, lcms2 }:
  
  stdenv.mkDerivation rec {
--  name = "gtk+-2.24.14";
-+  name = "gtk+-2.24.15";
+-  name = "openjpeg-1.5.1";
++  name = "openjpeg-2.0.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gtk+/2.24/${name}.tar.xz";
--    sha256 = "8bd1b8b511a3004e8972badf467ce829e6855cdff15540b9344dc934c68008ac";
-+    sha256 = "06vpryqaz6q4kganfj34cf3h1dhg7fvm5zj1hk44iakbmvbcdqfp";
+     url = "http://openjpeg.googlecode.com/files/${name}.tar.gz";
+-    sha256 = "13dbyf3jwr4h2dn1k11zph3jgx17z7d66xmi640mbsf8l6bk1yvc";
++    sha256 = "1n05yrmscpgksrh2kfh12h18l0lw9j03mgmvwcg3hm8m0lwgak9k";
    };
  
-   enableParallelBuilding = true;
++  configurePhase = "cmake";
++
++  buildInputs = [ cmake libpng libtiff lcms2 ];
++
+   meta = {
+     homepage = http://www.openjpeg.org/;
+     description = "Open-source JPEG 2000 codec written in C language";
