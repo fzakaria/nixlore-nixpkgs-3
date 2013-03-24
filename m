@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "cpages" <cpages@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: perl-5.16.2: configure fails
-Date: Sun, 24 Mar 2013 11:45:40 +0000
-Message-ID: <386.c15355143@nixpkgs.nixlore.dev>
-In-Reply-To: <386@nixpkgs.nixlore.dev>
-References: <386@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] mesa: use buildEnv to join mesa(noglu) and glu
+Date: Sun, 24 Mar 2013 11:54:56 +0000
+Message-ID: <405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386#issuecomment-15355143
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405
+X-GitHub-Login: cpages
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Really proper solution can only work by **disabling** access to unwanted paths. On NixOS we don't have /usr, when building as root one can switch to nix using chroot builds. For the other cases, I know only the dirty way through LD_PRELOADing some sandboxing libc wrapper (which we don't have AFAIK).
+We had a brief discussion in https://github.com/NixOS/nixpkgs/commit/aa0fb7306430be2222aa89b88a060f80d7a023c0 and @peti suggested what I think was the best solution to the upstream split of mesa and glu.
+
+From the (little) tests I did, it seems to work (for example, SDL GL apps do work again) and I found no more references of mesa_noglu in nixpkgs besides the wxGTK one that I already fixed.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/405
+base-commit: 3a157d2c6cf0696ab1138e8100105abb8d8b3f83
