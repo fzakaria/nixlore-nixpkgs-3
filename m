@@ -1,32 +1,45 @@
 From: =?utf-8?q?Carles_Pag=C3=A8s?= <page@cubata.homelinux.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] wxGTK: remove reference to mesa_noglu
-Date: Sun, 24 Mar 2013 11:54:58 +0000
-Message-ID: <405.patch.33798a9a087a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] mesa: append version of mesa_noglu to mesa buildEnv name.
+Date: Sun, 24 Mar 2013 11:54:59 +0000
+Message-ID: <405.patch.ceacc508dcb8@nixpkgs.nixlore.dev>
 In-Reply-To: <405@nixpkgs.nixlore.dev>
 References: <405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405/commits/33798a9a087ac0fa82200a36793368f4bd0ae373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405/commits/ceacc508dcb8d4456ab2b0cf860e991fbda073ee
 X-GitHub-Login: cpages
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is no longer needed since unifying mesa(noglu) and glu in a mesa buildEnv.
 ---
- pkgs/development/libraries/wxGTK-2.8/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/mesa/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix             | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/wxGTK-2.8/default.nix b/pkgs/development/libraries/wxGTK-2.8/default.nix
-index a73638dc478a..e11de87415d0 100644
---- a/pkgs/development/libraries/wxGTK-2.8/default.nix
-+++ b/pkgs/development/libraries/wxGTK-2.8/default.nix
-@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
-     "${libXinerama}/include ${libSM}/include ${libXxf86vm}/include";
-   SEARCH_LIB =
-     "${libXinerama}/lib ${libSM}/lib ${libXxf86vm}/lib "
--    + optionalString withMesa "${mesa.mesa_noglu}/lib ${mesa}/lib ";
-+    + optionalString withMesa "${mesa}/lib ";
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index cb874f8e8201..a3945d776566 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -42,7 +42,7 @@ stdenv.mkDerivation {
  
-   # Work around a bug in configure.
-   NIX_CFLAGS_COMPILE = "-DHAVE_X11_XLIB_H=1";
+   enableParallelBuilding = true;
+ 
+-  passthru = { inherit libdrm; };
++  passthru = { inherit libdrm; inherit version; };
+ 
+   meta = {
+     description = "An open source implementation of OpenGL";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 60e99962d5e5..2ac0d2fc5bd7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4568,7 +4568,7 @@ let
+   mesa_glu = callPackage ../development/libraries/mesa-glu { };
+   mesa = if stdenv.isDarwin then darwinX11AndOpenGL
+     else buildEnv {
+-      name = "mesa";
++      name = "mesa-${mesa_noglu.version}";
+       paths = [ mesa_glu mesa_noglu ];
+     };
+   darwinX11AndOpenGL = callPackage ../os-specific/darwin/native-x11-and-opengl { };
