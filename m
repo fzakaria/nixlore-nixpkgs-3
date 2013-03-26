@@ -1,49 +1,55 @@
 From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/41] cryptodev: Use kernel.dev instead of kernelDev
-Date: Tue, 26 Mar 2013 01:51:09 +0000
-Message-ID: <412.patch.2139d779ae25@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/41] e1000e: Use kernel.dev instead of kernelDev
+Date: Tue, 26 Mar 2013 01:51:10 +0000
+Message-ID: <412.patch.9ce23dfa6830@nixpkgs.nixlore.dev>
 In-Reply-To: <412@nixpkgs.nixlore.dev>
 References: <412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412/commits/2139d779ae2565768f312e110a39d9c356a9277b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412/commits/9ce23dfa6830e7b7dd8bbe3c3fcd16ec08385ee4
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Doesn't build, due to outdated header expectations
+
 Signed-off-by: Shea Levy <shea@shealevy.com>
 ---
- pkgs/os-specific/linux/cryptodev/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/os-specific/linux/e1000e/default.nix | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/cryptodev/default.nix b/pkgs/os-specific/linux/cryptodev/default.nix
-index e80256f7299f..a8d8d29435fd 100644
---- a/pkgs/os-specific/linux/cryptodev/default.nix
-+++ b/pkgs/os-specific/linux/cryptodev/default.nix
-@@ -1,8 +1,8 @@
--{ fetchurl, stdenv, kernelDev, onlyHeaders ? false }:
-+{ fetchurl, stdenv, kernel, onlyHeaders ? false }:
+diff --git a/pkgs/os-specific/linux/e1000e/default.nix b/pkgs/os-specific/linux/e1000e/default.nix
+index 8d1320afc681..a04dc84f0523 100644
+--- a/pkgs/os-specific/linux/e1000e/default.nix
++++ b/pkgs/os-specific/linux/e1000e/default.nix
+@@ -1,24 +1,21 @@
+-{ stdenv, fetchurl, kernelDev }:
++{ stdenv, fetchurl, kernel }:
  
- stdenv.mkDerivation rec {
-   pname = "cryptodev-linux-1.5";
--  name = "${pname}-${kernelDev.version}";
-+  name = "${pname}-${kernel.version}";
+ stdenv.mkDerivation {
+-  name = "e1000e-1.5.1-${kernelDev.version}";
++  name = "e1000e-1.5.1-${kernel.version}";
  
    src = fetchurl {
-     url = "http://download.gna.org/cryptodev-linux/${pname}.tar.gz";
-@@ -10,12 +10,12 @@ stdenv.mkDerivation rec {
+     url = "http://downloads.sourceforge.net/e1000/e1000e-1.5.1.tar.gz";
+     sha256 = "0nzjlarpqcpm5y112n3vzra4qv32hiygpfkk10y8g4nln4adhqsw";
    };
  
-   buildPhase = if !onlyHeaders then ''
--    make -C ${kernelDev}/lib/modules/${kernelDev.modDirVersion}/build \
-+    make -C ${kernel.dev}/lib/modules/${kernel.modDirVersion}/build \
-       SUBDIRS=`pwd` INSTALL_PATH=$out
-   '' else ":";
+-  buildInputs = [ kernelDev ];
+-
+   configurePhase = ''
+     cd src
+-    kernel_version=$( cd ${kernelDev}/lib/modules && echo * )
+-    sed -i -e 's|/lib/modules|${kernelDev}/lib/modules|' Makefile
+-    export makeFlags="BUILD_KERNEL=$kernel_version"
++    sed -i -e 's|/lib/modules|${kernel.dev}/lib/modules|' Makefile
++    export makeFlags="BUILD_KERNEL=${kernel.modDirVersion}"
+   '';
  
-   installPhase = stdenv.lib.optionalString (!onlyHeaders) ''
--    make -C ${kernelDev}/lib/modules/${kernelDev.modDirVersion}/build \
-+    make -C ${kernel.dev}/lib/modules/${kernel.modDirVersion}/build \
-       INSTALL_MOD_PATH=$out SUBDIRS=`pwd` modules_install
-   '' + ''
-     mkdir -p $out/include/crypto
+   installPhase = ''
+-    install -v -D -m 644 e1000e.ko "$out/lib/modules/$kernel_version/kernel/drivers/net/e1000e/e1000e.ko"
++    install -v -D -m 644 e1000e.ko "$out/lib/modules/${kernel.modDirVersion}/kernel/drivers/net/e1000e/e1000e.ko"
+   '';
+ 
+   dontStrip = true;
