@@ -1,12 +1,12 @@
 From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/41] spl: Use kernel.dev instead of kernelDev
-Date: Tue, 26 Mar 2013 01:51:01 +0000
-Message-ID: <412.patch.2e73ec6cbe85@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/41] tp_smapi: Use kernel.dev instead of kernelDev
+Date: Tue, 26 Mar 2013 01:51:02 +0000
+Message-ID: <412.patch.88c32c9cf9b2@nixpkgs.nixlore.dev>
 In-Reply-To: <412@nixpkgs.nixlore.dev>
 References: <412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412/commits/2e73ec6cbe85f399e50edbb96f8f5c146a92049f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412/commits/88c32c9cf9b2fb311ab21ba5df7c3a6ea8df0259
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,42 +14,39 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Shea Levy <shea@shealevy.com>
 ---
- pkgs/os-specific/linux/spl/default.nix | 12 +++++-------
+ pkgs/os-specific/linux/tp_smapi/default.nix | 12 +++++-------
  1 file changed, 5 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/spl/default.nix b/pkgs/os-specific/linux/spl/default.nix
-index 3d949511af0a..9b896fade8e1 100644
---- a/pkgs/os-specific/linux/spl/default.nix
-+++ b/pkgs/os-specific/linux/spl/default.nix
-@@ -1,7 +1,7 @@
--{ stdenv, fetchurl, kernelDev, perl, autoconf, automake, libtool, coreutils, gawk }:
-+{ stdenv, fetchurl, kernel, perl, autoconf, automake, libtool, coreutils, gawk }:
+diff --git a/pkgs/os-specific/linux/tp_smapi/default.nix b/pkgs/os-specific/linux/tp_smapi/default.nix
+index 140021605eaf..40d9e7c10682 100644
+--- a/pkgs/os-specific/linux/tp_smapi/default.nix
++++ b/pkgs/os-specific/linux/tp_smapi/default.nix
+@@ -1,23 +1,21 @@
+-{stdenv, fetchurl, kernelDev}:
++{stdenv, fetchurl, kernel}:
  
  stdenv.mkDerivation {
--  name = "spl-0.6.0-rc14-${kernelDev.version}";
-+  name = "spl-0.6.0-rc14-${kernel.version}";
+-  name = "tp_smapi-0.41-${kernelDev.version}";
++  name = "tp_smapi-0.41-${kernel.version}";
+ 
    src = fetchurl {
-     url = http://archive.zfsonlinux.org/downloads/zfsonlinux/spl/spl-0.6.0-rc14.tar.gz;
-     sha256 = "00wyamf13z8ins4s14xf0b3hfjfz4w084mr17hs3k5xifb5jxa8g";
-@@ -9,9 +9,7 @@ stdenv.mkDerivation {
+     url = "https://github.com/downloads/evgeni/tp_smapi/tp_smapi-0.41.tar.gz";
+     sha256 = "6aef02b92d10360ac9be0db29ae390636be55017990063a092a285c70b54e666";
+   };
  
-   patches = [ ./install_prefix.patch ./install_prefix_2.patch ./module_prefix.patch ];
- 
--  buildInputs = [ perl kernelDev autoconf automake libtool ];
+-  buildInputs = [ kernelDev ];
 -
--  NIX_CFLAGS_COMPILE = "-I${kernelDev}/lib/modules/${kernelDev.modDirVersion}/build/include/generated";
-+  buildInputs = [ perl autoconf automake libtool ];
+   makeFlags = [
+-    "KBASE=${kernelDev}/lib/modules/${kernelDev.modDirVersion}"
++    "KBASE=${kernel.dev}/lib/modules/${kernel.modDirVersion}"
+     "SHELL=/bin/sh"
+   ];
  
-   preConfigure = ''
-     ./autogen.sh
-@@ -25,8 +23,8 @@ stdenv.mkDerivation {
+   installPhase = ''
+-    install -v -D -m 644 thinkpad_ec.ko "$out/lib/modules/${kernelDev.modDirVersion}/kernel/drivers/firmware/thinkpad_ec.ko"
+-    install -v -D -m 644 tp_smapi.ko "$out/lib/modules/${kernelDev.modDirVersion}/kernel/drivers/firmware/tp_smapi.ko"
++    install -v -D -m 644 thinkpad_ec.ko "$out/lib/modules/${kernel.modDirVersion}/kernel/drivers/firmware/thinkpad_ec.ko"
++    install -v -D -m 644 tp_smapi.ko "$out/lib/modules/${kernel.modDirVersion}/kernel/drivers/firmware/tp_smapi.ko"
    '';
  
-   configureFlags = ''
--     --with-linux=${kernelDev}/lib/modules/${kernelDev.modDirVersion}/build
--     --with-linux-obj=${kernelDev}/lib/modules/${kernelDev.modDirVersion}/build
-+     --with-linux=${kernel.dev}/lib/modules/${kernel.modDirVersion}/source
-+     --with-linux-obj=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build
-   '';
- 
-   meta = {
+   dontStrip = true;
