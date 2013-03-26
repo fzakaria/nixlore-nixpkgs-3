@@ -1,53 +1,57 @@
 From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/41] exmap: Use kernel.dev instead of kernelDev
-Date: Tue, 26 Mar 2013 01:51:11 +0000
-Message-ID: <412.patch.34b7fb5027f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/41] frandom: Use kernel.dev instead of kernelDev
+Date: Tue, 26 Mar 2013 01:51:12 +0000
+Message-ID: <412.patch.33df5c54d96d@nixpkgs.nixlore.dev>
 In-Reply-To: <412@nixpkgs.nixlore.dev>
 References: <412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412/commits/34b7fb5027f5f2a973d8c5a6fbda0b05c79f5336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412/commits/33df5c54d96daf2fe262e59ecf26b842f4eb4c3d
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't build, tarball 404s
-
 Signed-off-by: Shea Levy <shea@shealevy.com>
 ---
- pkgs/os-specific/linux/exmap/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/os-specific/linux/frandom/default.nix | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/exmap/default.nix b/pkgs/os-specific/linux/exmap/default.nix
-index 1b372ca3dbfc..adeb2075bedf 100644
---- a/pkgs/os-specific/linux/exmap/default.nix
-+++ b/pkgs/os-specific/linux/exmap/default.nix
-@@ -1,7 +1,7 @@
--{ fetchurl, stdenv, kernelDev, pkgconfig, gtkmm, boost, pcre }:
-+{ fetchurl, stdenv, kernel, pkgconfig, gtkmm, boost, pcre }:
+diff --git a/pkgs/os-specific/linux/frandom/default.nix b/pkgs/os-specific/linux/frandom/default.nix
+index 10876e96fc82..8562a9f6ae13 100644
+--- a/pkgs/os-specific/linux/frandom/default.nix
++++ b/pkgs/os-specific/linux/frandom/default.nix
+@@ -1,10 +1,10 @@
+-{ stdenv, fetchurl, kernelDev }:
++{ stdenv, fetchurl, kernel }:
+ 
+ let baseName = "frandom-1.1";
+ in
  
  stdenv.mkDerivation rec {
--  name = "exmap-0.10-${kernelDev.version}";
-+  name = "exmap-0.10-${kernel.version}";
+-  name = "${baseName}-${kernelDev.version}";
++  name = "${baseName}-${kernel.version}";
  
    src = fetchurl {
-     url = "http://www.berthels.co.uk/exmap/download/${name}.tgz";
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
-   patchPhase = ''
-     substituteInPlace "kernel/Makefile" \
-       --replace '/lib/modules/$(shell uname -r)/build' \
--                ${kernelDev}/lib/modules/*/build
-+                ${kernel.dev}/lib/modules/${kernel.modDirVersion}/build
+     url = "http://sourceforge.net/projects/frandom/files/${baseName}.tar.gz";
+@@ -12,16 +12,14 @@ stdenv.mkDerivation rec {
+   };
  
-     # The `proc_root' variable (the root of `/proc') is no longer exported
-     # since 2.6.26.  Fortunately, one can pass `NULL' instead of `&proc_root'.
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
-     substituteInPlace "src/Makefile" --replace "-Werror" ""
+   preBuild = ''
+-    kernelVersion=$(cd ${kernelDev}/lib/modules && ls)
+     substituteInPlace Makefile \
+-      --replace "\$(shell uname -r)" "$kernelVersion" \
+-      --replace "/lib/modules" "${kernelDev}/lib/modules"
++      --replace "\$(shell uname -r)" "${kernel.modDirVersion}" \
++      --replace "/lib/modules" "${kernel.dev}/lib/modules"
    '';
+  
+   installPhase = ''
+-    kernelVersion=$(cd ${kernelDev}/lib/modules && ls)
+-    ensureDir $out/lib/modules/$kernelVersion/misc
+-    cp frandom.ko $out/lib/modules/$kernelVersion/misc
++    ensureDir $out/lib/modules/${kernel.modDirVersion}/misc
++    cp frandom.ko $out/lib/modules/${kernel.modDirVersion}/misc
  
--  buildInputs = [ kernelDev pkgconfig gtkmm boost pcre ];
-+  buildInputs = [ pkgconfig gtkmm boost pcre ];
- 
-   buildPhase = "make build";
- 
+     ensureDir $out/lib/udev/rules.d
+     tee $out/lib/udev/rules.d/10-frandom.rules <<-EOF
