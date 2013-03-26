@@ -1,55 +1,53 @@
 From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/41] e1000e: Use kernel.dev instead of kernelDev
-Date: Tue, 26 Mar 2013 01:51:10 +0000
-Message-ID: <412.patch.9ce23dfa6830@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/41] exmap: Use kernel.dev instead of kernelDev
+Date: Tue, 26 Mar 2013 01:51:11 +0000
+Message-ID: <412.patch.34b7fb5027f5@nixpkgs.nixlore.dev>
 In-Reply-To: <412@nixpkgs.nixlore.dev>
 References: <412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412/commits/9ce23dfa6830e7b7dd8bbe3c3fcd16ec08385ee4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412/commits/34b7fb5027f5f2a973d8c5a6fbda0b05c79f5336
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't build, due to outdated header expectations
+Doesn't build, tarball 404s
 
 Signed-off-by: Shea Levy <shea@shealevy.com>
 ---
- pkgs/os-specific/linux/e1000e/default.nix | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+ pkgs/os-specific/linux/exmap/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/e1000e/default.nix b/pkgs/os-specific/linux/e1000e/default.nix
-index 8d1320afc681..a04dc84f0523 100644
---- a/pkgs/os-specific/linux/e1000e/default.nix
-+++ b/pkgs/os-specific/linux/e1000e/default.nix
-@@ -1,24 +1,21 @@
--{ stdenv, fetchurl, kernelDev }:
-+{ stdenv, fetchurl, kernel }:
+diff --git a/pkgs/os-specific/linux/exmap/default.nix b/pkgs/os-specific/linux/exmap/default.nix
+index 1b372ca3dbfc..adeb2075bedf 100644
+--- a/pkgs/os-specific/linux/exmap/default.nix
++++ b/pkgs/os-specific/linux/exmap/default.nix
+@@ -1,7 +1,7 @@
+-{ fetchurl, stdenv, kernelDev, pkgconfig, gtkmm, boost, pcre }:
++{ fetchurl, stdenv, kernel, pkgconfig, gtkmm, boost, pcre }:
  
- stdenv.mkDerivation {
--  name = "e1000e-1.5.1-${kernelDev.version}";
-+  name = "e1000e-1.5.1-${kernel.version}";
+ stdenv.mkDerivation rec {
+-  name = "exmap-0.10-${kernelDev.version}";
++  name = "exmap-0.10-${kernel.version}";
  
    src = fetchurl {
-     url = "http://downloads.sourceforge.net/e1000/e1000e-1.5.1.tar.gz";
-     sha256 = "0nzjlarpqcpm5y112n3vzra4qv32hiygpfkk10y8g4nln4adhqsw";
-   };
+     url = "http://www.berthels.co.uk/exmap/download/${name}.tgz";
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+   patchPhase = ''
+     substituteInPlace "kernel/Makefile" \
+       --replace '/lib/modules/$(shell uname -r)/build' \
+-                ${kernelDev}/lib/modules/*/build
++                ${kernel.dev}/lib/modules/${kernel.modDirVersion}/build
  
--  buildInputs = [ kernelDev ];
--
-   configurePhase = ''
-     cd src
--    kernel_version=$( cd ${kernelDev}/lib/modules && echo * )
--    sed -i -e 's|/lib/modules|${kernelDev}/lib/modules|' Makefile
--    export makeFlags="BUILD_KERNEL=$kernel_version"
-+    sed -i -e 's|/lib/modules|${kernel.dev}/lib/modules|' Makefile
-+    export makeFlags="BUILD_KERNEL=${kernel.modDirVersion}"
+     # The `proc_root' variable (the root of `/proc') is no longer exported
+     # since 2.6.26.  Fortunately, one can pass `NULL' instead of `&proc_root'.
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+     substituteInPlace "src/Makefile" --replace "-Werror" ""
    '';
  
-   installPhase = ''
--    install -v -D -m 644 e1000e.ko "$out/lib/modules/$kernel_version/kernel/drivers/net/e1000e/e1000e.ko"
-+    install -v -D -m 644 e1000e.ko "$out/lib/modules/${kernel.modDirVersion}/kernel/drivers/net/e1000e/e1000e.ko"
-   '';
+-  buildInputs = [ kernelDev pkgconfig gtkmm boost pcre ];
++  buildInputs = [ pkgconfig gtkmm boost pcre ];
  
-   dontStrip = true;
+   buildPhase = "make build";
+ 
