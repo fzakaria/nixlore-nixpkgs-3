@@ -1,65 +1,49 @@
 From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/41] systemtap: Remove from linuxPackagesFor
-Date: Tue, 26 Mar 2013 01:50:57 +0000
-Message-ID: <412.patch.94c3363e7b9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/41] acpi-call: Use kernel.dev instead of kernelDev
+Date: Tue, 26 Mar 2013 01:50:58 +0000
+Message-ID: <412.patch.1d11a4b6d3e9@nixpkgs.nixlore.dev>
 In-Reply-To: <412@nixpkgs.nixlore.dev>
 References: <412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412/commits/94c3363e7b9a13355a135adbcb8346c668a29be6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412/commits/1d11a4b6d3e92c361a4ccf43a06f2b6c87360d11
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It doesn't seem to depend on the kernel in any way.
-
 Signed-off-by: Shea Levy <shea@shealevy.com>
 ---
- pkgs/development/tools/profiling/systemtap/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix                        | 9 ++++-----
- 2 files changed, 6 insertions(+), 7 deletions(-)
+ pkgs/os-specific/linux/acpi-call/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/tools/profiling/systemtap/default.nix b/pkgs/development/tools/profiling/systemtap/default.nix
-index c611764cc012..55177694115d 100644
---- a/pkgs/development/tools/profiling/systemtap/default.nix
-+++ b/pkgs/development/tools/profiling/systemtap/default.nix
-@@ -1,9 +1,9 @@
--{ fetchurl, stdenv, linux, elfutils, latex2html, xmlto, docbook_xml_dtd_412
-+{ fetchurl, stdenv, elfutils, latex2html, xmlto, docbook_xml_dtd_412
- , libxml2, docbook_xsl, libxslt, texLive, texLiveExtra, ghostscript, pkgconfig
- , gtkmm, libglademm, boost, perl, sqlite }:
+diff --git a/pkgs/os-specific/linux/acpi-call/default.nix b/pkgs/os-specific/linux/acpi-call/default.nix
+index 43902aded673..5d7ccd852b0b 100644
+--- a/pkgs/os-specific/linux/acpi-call/default.nix
++++ b/pkgs/os-specific/linux/acpi-call/default.nix
+@@ -1,7 +1,7 @@
+-{ stdenv, fetchgit, kernelDev }:
++{ stdenv, fetchgit, kernel }:
  
- stdenv.mkDerivation rec {
--  name = "systemtap-1.2-${linux.version}";
-+  name = "systemtap-1.2";
+ stdenv.mkDerivation {
+-  name = "acpi-call-${kernelDev.version}";
++  name = "acpi-call-${kernel.version}";
  
-   src = fetchurl {
-     url = "http://sources.redhat.com/systemtap/ftp/releases/${name}.tar.gz";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 913232177b1b..b9b6c4d826f6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6043,11 +6043,6 @@ let
-       inherit (gnome) libglade;
-     };
- 
--    systemtap = callPackage ../development/tools/profiling/systemtap {
--      linux = self.kernelDev;
--      inherit (gnome) libglademm;
--    };
--
-     tp_smapi = callPackage ../os-specific/linux/tp_smapi { };
- 
-     v86d = callPackage ../os-specific/linux/v86d { };
-@@ -6254,6 +6249,10 @@ let
- 
-   systemd = callPackage ../os-specific/linux/systemd { };
- 
-+  systemtap = callPackage ../development/tools/profiling/systemtap {
-+    inherit (gnome) libglademm;
-+  };
-+
-   sysvinit = callPackage ../os-specific/linux/sysvinit { };
- 
-   sysvtools = callPackage ../os-specific/linux/sysvinit {
+   src = fetchgit {
+     url = "git://github.com/mkottman/acpi_call.git";
+@@ -12,12 +12,12 @@ stdenv.mkDerivation {
+   preBuild = ''
+     sed -e 's/break/true/' -i test_off.sh
+     sed -e 's@/bin/bash@.bin/sh@' -i test_off.sh
+-    sed -e "s@/lib/modules/\$(.*)@${kernelDev}/lib/modules/${kernelDev.modDirVersion}@" -i Makefile
++    sed -e "s@/lib/modules/\$(.*)@${kernel.dev}/lib/modules/${kernel.modDirVersion}@" -i Makefile
+   '';
+  
+   installPhase = ''
+-    mkdir -p $out/lib/modules/${kernelDev.modDirVersion}/misc
+-    cp acpi_call.ko $out/lib/modules/${kernelDev.modDirVersion}/misc
++    mkdir -p $out/lib/modules/${kernel.modDirVersion}/misc
++    cp acpi_call.ko $out/lib/modules/${kernel.modDirVersion}/misc
+     mkdir -p $out/bin
+     cp test_off.sh $out/bin/test_discrete_video_off.sh
+     chmod a+x $out/bin/test_discrete_video_off.sh
