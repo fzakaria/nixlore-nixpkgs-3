@@ -1,12 +1,12 @@
 From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/41] tp_smapi: Use kernel.dev instead of kernelDev
-Date: Tue, 26 Mar 2013 01:51:02 +0000
-Message-ID: <412.patch.88c32c9cf9b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/41] virtualbox: Use kernel.dev instead of kernelDev
+Date: Tue, 26 Mar 2013 01:51:03 +0000
+Message-ID: <412.patch.e9d6a3ff3e89@nixpkgs.nixlore.dev>
 In-Reply-To: <412@nixpkgs.nixlore.dev>
 References: <412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412/commits/88c32c9cf9b2fb311ab21ba5df7c3a6ea8df0259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412/commits/e9d6a3ff3e89a252a00e9bc4493eb856fa68c7a3
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,39 +14,47 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Shea Levy <shea@shealevy.com>
 ---
- pkgs/os-specific/linux/tp_smapi/default.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ pkgs/applications/virtualization/virtualbox/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/tp_smapi/default.nix b/pkgs/os-specific/linux/tp_smapi/default.nix
-index 140021605eaf..40d9e7c10682 100644
---- a/pkgs/os-specific/linux/tp_smapi/default.nix
-+++ b/pkgs/os-specific/linux/tp_smapi/default.nix
-@@ -1,23 +1,21 @@
--{stdenv, fetchurl, kernelDev}:
-+{stdenv, fetchurl, kernel}:
- 
- stdenv.mkDerivation {
--  name = "tp_smapi-0.41-${kernelDev.version}";
-+  name = "tp_smapi-0.41-${kernel.version}";
- 
-   src = fetchurl {
-     url = "https://github.com/downloads/evgeni/tp_smapi/tp_smapi-0.41.tar.gz";
-     sha256 = "6aef02b92d10360ac9be0db29ae390636be55017990063a092a285c70b54e666";
+diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
+index d385d431fa39..5633e89c8cb6 100644
+--- a/pkgs/applications/virtualization/virtualbox/default.nix
++++ b/pkgs/applications/virtualization/virtualbox/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, lib, iasl, dev86, pam, libxslt, libxml2, libX11, xproto, libXext
+-, libXcursor, libXmu, qt4, libIDL, SDL, libcap, zlib, libpng, glib, kernelDev, lvm2
++, libXcursor, libXmu, qt4, libIDL, SDL, libcap, zlib, libpng, glib, kernel, lvm2
+ , which, alsaLib, curl, gawk
+ , xorriso, makeself, perl, pkgconfig
+ , javaBindings ? false, jdk ? null
+@@ -40,7 +40,7 @@ let
    };
  
--  buildInputs = [ kernelDev ];
--
-   makeFlags = [
--    "KBASE=${kernelDev}/lib/modules/${kernelDev.modDirVersion}"
-+    "KBASE=${kernel.dev}/lib/modules/${kernel.modDirVersion}"
-     "SHELL=/bin/sh"
+ in stdenv.mkDerivation {
+-  name = "virtualbox-${version}-${kernelDev.version}";
++  name = "virtualbox-${version}-${kernel.version}";
+ 
+   src = fetchurl {
+     url = "http://download.virtualbox.org/virtualbox/${version}/VirtualBox-${version}.tar.bz2";
+@@ -49,7 +49,7 @@ in stdenv.mkDerivation {
+ 
+   buildInputs =
+     [ iasl dev86 libxslt libxml2 xproto libX11 libXext libXcursor qt4 libIDL SDL
+-      libcap glib kernelDev lvm2 python alsaLib curl pam xorriso makeself perl
++      libcap glib lvm2 python alsaLib curl pam xorriso makeself perl
+       pkgconfig which libXmu ]
+     ++ optional javaBindings jdk
+     ++ optional pythonBindings python;
+@@ -59,9 +59,10 @@ in stdenv.mkDerivation {
+     ./build_fix_3.9.0.patch
    ];
  
-   installPhase = ''
--    install -v -D -m 644 thinkpad_ec.ko "$out/lib/modules/${kernelDev.modDirVersion}/kernel/drivers/firmware/thinkpad_ec.ko"
--    install -v -D -m 644 tp_smapi.ko "$out/lib/modules/${kernelDev.modDirVersion}/kernel/drivers/firmware/tp_smapi.ko"
-+    install -v -D -m 644 thinkpad_ec.ko "$out/lib/modules/${kernel.modDirVersion}/kernel/drivers/firmware/thinkpad_ec.ko"
-+    install -v -D -m 644 tp_smapi.ko "$out/lib/modules/${kernel.modDirVersion}/kernel/drivers/firmware/tp_smapi.ko"
-   '';
- 
-   dontStrip = true;
++  MODULES_BUILD_DIR = "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build";
++
+   prePatch = ''
+     set -x
+-    MODULES_BUILD_DIR=`echo ${kernelDev}/lib/modules/*/build`
+     sed -e 's@/lib/modules/`uname -r`/build@'$MODULES_BUILD_DIR@ \
+         -e 's@MKISOFS --version@MKISOFS -version@' \
+         -e 's@PYTHONDIR=.*@PYTHONDIR=${if pythonBindings then python else ""}@' \
