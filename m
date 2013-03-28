@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] mesa: use buildEnv to join mesa(noglu) and glu
-Date: Thu, 28 Mar 2013 08:06:39 +0000
-Message-ID: <405.c15572840@nixpkgs.nixlore.dev>
+Date: Thu, 28 Mar 2013 09:02:27 +0000
+Message-ID: <405.c15574521@nixpkgs.nixlore.dev>
 In-Reply-To: <405@nixpkgs.nixlore.dev>
 References: <405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405#issuecomment-15572840
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405#issuecomment-15574521
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I am running a full rebuild, but it is slow (because Hydra is not used and I have a big configuration), so I wondered whether I already see it doesn't work or I jut haven't rebuit enough.
+For getting such builds from Hydra I use `sudo nix-pull http://hydra.nixos.org/job/nixpkgs/xorg-test/evince/channel/latest/MANIFEST` or other jobs that depend on packages I need. I still don't understand why hydra's binary cache doesn't contain all that Hydra builds.
+
+EDIT: sorry, I didn't realize it hasn't been merged yet, so I'll do it now to simplify testing :-)
