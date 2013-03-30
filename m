@@ -1,46 +1,29 @@
-From: "Jaka Hudoklin" <jakahudoklin@gmail.com>
+From: "viric" <viric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Add xf86videodummy and xf86inputvoid to xorg overrides (pixman fix)
-Date: Sat, 30 Mar 2013 10:56:55 +0000
-Message-ID: <423.patch.83afbf45caa4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add xf86videodummy and xf86inputvoid to xorg overrides (pixman fix)
+Date: Sat, 30 Mar 2013 11:20:27 +0000
+Message-ID: <423.c15673012@nixpkgs.nixlore.dev>
 In-Reply-To: <423@nixpkgs.nixlore.dev>
 References: <423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423/commits/83afbf45caa4f6f06556a867b3e48218fb9ea2e1
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423#issuecomment-15673012
+X-GitHub-Login: viric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/x11/xorg/overrides.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+On Sat, Mar 30, 2013 at 03:56:55AM -0700, Jaka Hudoklin wrote:
 
-diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index cba6a6d0cf4b..e9c310b84f17 100644
---- a/pkgs/servers/x11/xorg/overrides.nix
-+++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -153,6 +153,11 @@ in
-     installFlags = "sdkdir=\${out}/include/xorg configdir=\${out}/include/xorg";
-   };
- 
-+  xf86inputvoid = attrs: attrs // {
-+    NIX_CFLAGS_COMPILE = "-I${xorg.pixman}/include/pixman-1";
-+    buildInputs = attrs.buildInputs ++ [xorg.pixman];
-+  };
-+
-   xf86videointel = attrs: attrs // {
-     buildInputs = attrs.buildInputs ++ [xorg.glproto args.mesa];
-   };
-@@ -172,6 +177,11 @@ in
-     buildInputs = attrs.buildInputs ++ [xorg.pixman];
-   };
- 
-+  xf86videodummy = attrs: attrs // {
-+    NIX_CFLAGS_COMPILE = "-I${xorg.pixman}/include/pixman-1";
-+    buildInputs = attrs.buildInputs ++ [xorg.pixman];
-+  };
-+
-   xf86videofbdev = attrs: attrs // {
-     NIX_CFLAGS_COMPILE = "-I${xorg.pixman}/include/pixman-1";
-     buildInputs = attrs.buildInputs ++ [xorg.pixman];
+> Now xf86videodummy and xf86inputvoid compiles and we can run dummy xorgserver as non root user (usefull for vnc, xpra, nx,...)
+> You can merge this Pull Request by running:
+> 
+>   git pull https://github.com/offlinehacker/nixpkgs xf86videodummy
+> 
+> Or you can view, comment on it, or merge it online at:
+> 
+>   https://github.com/NixOS/nixpkgs/pull/423
+> 
+> -- Commit Summary --
+> - Add xf86videodummy and xf86inputvoid to xorg overrides (pixman fix)
+
+Somehow unrelated, it'd be nice if someone made xnest work. (blink, blink) :)
