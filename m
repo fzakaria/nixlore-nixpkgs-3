@@ -1,37 +1,44 @@
 From: "ierton" <ierton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Xfce
-Date: Sat, 30 Mar 2013 11:46:36 +0000
-Message-ID: <328.c15673317@nixpkgs.nixlore.dev>
-In-Reply-To: <328@nixpkgs.nixlore.dev>
-References: <328@nixpkgs.nixlore.dev>
+Subject: wicd - dhclient interaction is broken
+Date: Sat, 30 Mar 2013 11:58:27 +0000
+Message-ID: <424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328#issuecomment-15673317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424
 X-GitHub-Login: ierton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've managed to do the system update, Xfce-4.10 works just as well as 4.8,
-issues also the same:
-- thunar doesn't automount usb devices, looks like volume management is
-  broken
-- reboot button in xfce session dialog doesn't reboot the system ('$ sudo
-  reboot' does the job), same with poweroff. Sleep mode works fine.
-- wallpaper dialog can't remember wallpapers I've added into it using '+'
-  button
+Hi, looks like it doesn't work as well as it did before the 0037e518b06ac491cc19b6fcbd6e143c28f2d5de
+Looks like it tries to change dhclient's config, which is in nix store and thus, immutable. 
 
-Probably, the most annoying is the first one. Hope I will have more time to
-dig further into it.
+Here is wicd-gtk console output after pressing 'cancel' button on stalled connection:
 
-Sergey
+```
+(wicd-client.py:3525): gtk-xfce-engine-CRITICAL **: draw_box: assertion `height >= -1' failed
+Traceback (most recent call last):
+  File "/nix/store/1cqdqldjr66277i4lih0bmk4mj8h780w-wicd-1.7.2.4/share/gtk/gui.py", line 376, in cancel_connect
+    daemon.CancelConnect()
+  File "/nix/store/c44jmaqi6qydl8dakhbiq60qr8pifw1w-dbus-python-1.1.1/lib/python2.7/site-packages/dbus/proxies.py", line 145, in __call__
+    **keywords)
+  File "/nix/store/c44jmaqi6qydl8dakhbiq60qr8pifw1w-dbus-python-1.1.1/lib/python2.7/site-packages/dbus/connection.py", line 651, in call_blocking
+    message, timeout)
+dbus.exceptions.DBusException: org.freedesktop.DBus.Python.IOError: Traceback (most recent call last):
+  File "/nix/store/c44jmaqi6qydl8dakhbiq60qr8pifw1w-dbus-python-1.1.1/lib/python2.7/site-packages/dbus/service.py", line 707, in _message_cb
+    retval = candidate_method(self, *args, **keywords)
+  File "/nix/store/1cqdqldjr66277i4lih0bmk4mj8h780w-wicd-1.7.2.4/share/daemon/wicd-daemon.py", line 407, in CancelConnect
+    self.wifi.ReleaseDHCP()
+  File "/nix/store/1cqdqldjr66277i4lih0bmk4mj8h780w-wicd-1.7.2.4/lib/python2.7/site-packages/wicd/networking.py", line 238, in ReleaseDHCP
+    return self.iface.ReleaseDHCP()
+  File "/nix/store/1cqdqldjr66277i4lih0bmk4mj8h780w-wicd-1.7.2.4/lib/python2.7/site-packages/wicd/wnettools.py", line 195, in newfunc
+    return func(self, *args, **kwargs)
+  File "/nix/store/1cqdqldjr66277i4lih0bmk4mj8h780w-wicd-1.7.2.4/lib/python2.7/site-packages/wicd/wnettools.py", line 628, in ReleaseDHCP
+    cmd = self._get_dhcp_command("release")
+  File "/nix/store/1cqdqldjr66277i4lih0bmk4mj8h780w-wicd-1.7.2.4/lib/python2.7/site-packages/wicd/wnettools.py", line 323, in _get_dhcp_command
+    output_conf = open(dhclient_conf_path, 'w')
+IOError: [Errno 30] Read-only file system: '/nix/store/1cqdqldjr66277i4lih0bmk4mj8h780w-wicd-1.7.2.4/var/lib/dhclient.conf'
+```
 
-2013/3/14 Vladimír Čunát notifications@github.com
-
-> Report any issues you encounter, please. Most components were only roughly
-> tested by me as I only use a few daily (panel, session and notification
-> daemon).
-> 
-> —
-> Reply to this email directly or view it on GitHubhttps://github.com/NixOS/nixpkgs/pull/328#issuecomment-14897079
-> .
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/424
