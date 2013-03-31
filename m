@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mpashton" <mpashton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Xfce
-Date: Sat, 30 Mar 2013 22:15:00 +0000
-Message-ID: <328.c15682889@nixpkgs.nixlore.dev>
-In-Reply-To: <328@nixpkgs.nixlore.dev>
-References: <328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Upgrade kicad to stable 20130325
+Date: Sun, 31 Mar 2013 01:27:37 +0000
+Message-ID: <427.c15685060@nixpkgs.nixlore.dev>
+In-Reply-To: <427@nixpkgs.nixlore.dev>
+References: <427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328#issuecomment-15682889
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427#issuecomment-15685060
+X-GitHub-Login: mpashton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My applets don't move by themselves (but I don't use brightness applet). Or do you mean that the brightness isn't preserved?
+No problem, I can do that; but without the bzr changes, the kicad build breaks. Should I still make a separate commit?
