@@ -1,15 +1,15 @@
-From: "ierton" <ierton@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wicd - dhclient interaction is broken
-Date: Sun, 31 Mar 2013 09:13:29 +0000
-Message-ID: <424.c15688956@nixpkgs.nixlore.dev>
-In-Reply-To: <424@nixpkgs.nixlore.dev>
-References: <424@nixpkgs.nixlore.dev>
+Subject: Re: networkmanagerapplet: doesn't work with i3 as window manager and no desktop manager
+Date: Sun, 31 Mar 2013 12:57:58 +0000
+Message-ID: <425.c15691012@nixpkgs.nixlore.dev>
+In-Reply-To: <425@nixpkgs.nixlore.dev>
+References: <425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424#issuecomment-15688956
-X-GitHub-Login: ierton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425#issuecomment-15691012
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, Thanks, varlib is really related to the issue. I've requested merge that should fix it without moving /var/lib/wicd back to mutable. See https://github.com/NixOS/nixpkgs/pull/429
+@rickynils so currently user needs to be in `networkmanager` group to have permissions to use nm-applet. How should that be handled (automatically)?
