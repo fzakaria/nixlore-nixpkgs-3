@@ -1,15 +1,17 @@
-From: "ierton" <ierton@users.noreply.github.com>
+From: "cmatheson" <cmatheson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Xfce
-Date: Mon, 01 Apr 2013 21:17:23 +0000
-Message-ID: <328.c15737889@nixpkgs.nixlore.dev>
-In-Reply-To: <328@nixpkgs.nixlore.dev>
-References: <328@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] update tmux to version 1.8
+Date: Mon, 01 Apr 2013 22:28:34 +0000
+Message-ID: <437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328#issuecomment-15737889
-X-GitHub-Login: ierton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437
+X-GitHub-Login: cmatheson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, got it, thanks! Yes, udisks really seems to be dbus-oriented and gvfs probably needs to gain access to some .service files or whatever..
+Hi, this just updates tmux to the latest version.  Let me know if I'm missing anything.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/437
+base-commit: 62d7abf42ab21aed07e30a1833ef32be6c2d57a0
