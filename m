@@ -1,10 +1,12 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tig: enable bash completion
-Date: Mon, 01 Apr 2013 16:41:55 +0000
-Message-ID: <436@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tig: enable bash completion
+Date: Mon, 01 Apr 2013 16:41:56 +0000
+Message-ID: <436.patch.e21c53c21130@nixpkgs.nixlore.dev>
+In-Reply-To: <436@nixpkgs.nixlore.dev>
+References: <436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436/commits/e21c53c21130d245812e267b3c3dee0d8e43f663
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,7 +17,20 @@ $out/etc/bash_completion.d/.
 
 Note: to enable bash completion in NixOS, set
 environment.enableBashCompletion = true;
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/436
-base-commit: 2fe5c12d35b21188e47c2abf9f7449eed750a848
+ .../version-management/git-and-tools/tig/default.nix            | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/tig/default.nix b/pkgs/applications/version-management/git-and-tools/tig/default.nix
+index 8d5c2baa7a50..ea9ce97be161 100644
+--- a/pkgs/applications/version-management/git-and-tools/tig/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/tig/default.nix
+@@ -10,6 +10,8 @@ stdenv.mkDerivation rec {
+   installPhase = ''
+     make install
+     make install-doc
++    mkdir -p $out/etc/bash_completion.d/
++    cp contrib/tig-completion.bash $out/etc/bash_completion.d/
+   '';
+   meta = {
+     homepage = "http://jonas.nitro.dk/tig/";
