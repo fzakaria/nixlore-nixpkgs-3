@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "jcumming" <jcumming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge remote-tracking branch 'upstream/master'
-Date: Tue, 02 Apr 2013 03:45:38 +0000
-Message-ID: <438.patch.8eeca92e9218@nixpkgs.nixlore.dev>
-In-Reply-To: <438@nixpkgs.nixlore.dev>
-References: <438@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] recoll-1.18.1
+Date: Tue, 02 Apr 2013 06:14:55 +0000
+Message-ID: <439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438/commits/8eeca92e921880d5d23577577f205e9686813b57
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439
+X-GitHub-Login: jcumming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 8eeca92e921880d5d23577577f205e9686813b57 is a merge and has no patch of its own.]
+Recoll is a handy xapian based desktop search engine.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/439
+base-commit: 48e87d617e11eb2315ceeac8126a5c3b451bb305
