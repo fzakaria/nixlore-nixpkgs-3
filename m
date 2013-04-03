@@ -1,27 +1,17 @@
-From: "jcumming" <jcumming@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] recoll-1.18.1
-Date: Wed, 03 Apr 2013 22:20:43 +0000
-Message-ID: <439.c15869142@nixpkgs.nixlore.dev>
-In-Reply-To: <439@nixpkgs.nixlore.dev>
-References: <439@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nvidia_x11: update to short-lived, with security update
+Date: Wed, 03 Apr 2013 22:39:41 +0000
+Message-ID: <443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439#issuecomment-15869142
-X-GitHub-Login: jcumming
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh Bother. 
+Built on both platforms, running 64-bit now without problems, also seems to fix #339.
 
-I should have closed this pull request. I wasn't happy with where this approach was going. 
-
-Indexing/lookup works, and some of the filters work, but most don't. 
-
-I reworked it into something better by pushing a lot of the filter hacking upstream: https://bitbucket.org/medoc/recoll/pull-request/2/use-autoconf-to-find-helper-programs-for .
-
-I'll submit a new pull request when I'm happy with it. 
-
---Jack 
-
-P.S. what is the best way to get ahold of iconv?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/443
+base-commit: 69ad5c5c04f253bed29750636f1bd3a099575200
