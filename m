@@ -1,171 +1,62 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] udisks: split to udisks1 (stays default) and udisks2
-Date: Wed, 03 Apr 2013 14:49:08 +0000
-Message-ID: <441.patch.7ce97cc44348@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] libgphoto2: update and add libxml2
+Date: Wed, 03 Apr 2013 14:49:09 +0000
+Message-ID: <441.patch.dd2cd2785e95@nixpkgs.nixlore.dev>
 In-Reply-To: <441@nixpkgs.nixlore.dev>
 References: <441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441/commits/7ce97cc443485c8d455312652dc0765f08107cf2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441/commits/dd2cd2785e957471331f1fa5e2a4bb9d25d50297
 X-GitHub-Login: ierton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/udisks/1-default.nix | 38 +++++++++++++++++++++
- pkgs/os-specific/linux/udisks/2-default.nix | 38 +++++++++++++++++++++
- pkgs/os-specific/linux/udisks/default.nix   | 38 ---------------------
- pkgs/top-level/all-packages.nix             |  4 ++-
- 4 files changed, 79 insertions(+), 39 deletions(-)
- create mode 100644 pkgs/os-specific/linux/udisks/1-default.nix
- create mode 100644 pkgs/os-specific/linux/udisks/2-default.nix
- delete mode 100644 pkgs/os-specific/linux/udisks/default.nix
+ .../libraries/libgphoto2/default.nix           | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/udisks/1-default.nix b/pkgs/os-specific/linux/udisks/1-default.nix
-new file mode 100644
-index 000000000000..b53af52755fa
---- /dev/null
-+++ b/pkgs/os-specific/linux/udisks/1-default.nix
-@@ -0,0 +1,38 @@
-+{ stdenv, fetchurl, pkgconfig, sg3_utils, udev, glib, dbus, dbus_glib
-+, polkit, parted, lvm2, libatasmart, intltool, libuuid, mdadm
-+, libxslt, docbook_xsl, utillinux }:
-+
-+stdenv.mkDerivation rec {
-+  name = "udisks-1.0.4";
-+
-+  src = fetchurl {
-+    url = "http://hal.freedesktop.org/releases/${name}.tar.gz";
-+    sha256 = "1xgqifddwaavmjc8c30i0mdffyirsld7c6qhfyjw7f9khwv8jjw5";
-+  };
-+
-+  patches = [ ./purity.patch ./no-pci-db.patch ];
-+
-+  postPatch =
-+    ''
-+      sed -e 's,/sbin/mdadm,${mdadm}&,g' -e "s,@slashlibdir@,$out/lib,g" -i data/80-udisks.rules
-+
-+      substituteInPlace src/main.c --replace \
-+        "/sbin:/bin:/usr/sbin:/usr/bin" \
-+        "${utillinux}/bin:${mdadm}/sbin:/var/run/current-system/sw/bin:/var/run/current-system/sw/sbin"
-+    '';
-+
-+  buildInputs =
-+    [ sg3_utils udev glib dbus dbus_glib polkit parted
-+      lvm2 libatasmart intltool libuuid libxslt docbook_xsl
-+    ];
-+
-+  nativeBuildInputs = [ pkgconfig ];
-+
-+  configureFlags = "--localstatedir=/var --enable-lvm2";
-+
-+  meta = {
-+    homepage = http://www.freedesktop.org/wiki/Software/udisks;
-+    description = "A daemon and command-line utility for querying and manipulating storage devices";
-+    platforms = stdenv.lib.platforms.linux;
-+  };
-+}
-diff --git a/pkgs/os-specific/linux/udisks/2-default.nix b/pkgs/os-specific/linux/udisks/2-default.nix
-new file mode 100644
-index 000000000000..b7be51c56fcc
---- /dev/null
-+++ b/pkgs/os-specific/linux/udisks/2-default.nix
-@@ -0,0 +1,38 @@
-+{ stdenv, fetchurl, pkgconfig, intltool
-+, expat, acl, udev, glib, libatasmart, polkit
-+, libxslt, docbook_xsl, utillinux, mdadm
-+}:
-+
-+stdenv.mkDerivation rec {
-+  name = "udisks-2.1.0";
-+
-+  src = fetchurl {
-+    url = "http://udisks.freedesktop.org/releases/${name}.tar.bz2";
-+    sha256 = "1a0mipihilscv9jwy59xrqn2kkri9p12a09anpjdld83l7jhh0ii";
-+  };
-+
-+  postPatch =
-+    ''
-+      substituteInPlace src/main.c --replace \
-+        "/sbin:/bin:/usr/sbin:/usr/bin" \
-+        "${utillinux}/bin:${mdadm}/sbin:/var/run/current-system/sw/bin:/var/run/current-system/sw/sbin"
-+    '';
-+
-+  nativeBuildInputs = [ pkgconfig intltool ];
-+
-+  propagatedBuildInputs = [ expat acl udev glib libatasmart polkit ]; # in closure anyway
-+
-+  buildInputs = [ libxslt docbook_xsl ];
-+
-+  configureFlags = [
-+    "--localstatedir=/var"
-+    "--with-systemdsystemunitdir=$(out)/etc/systemd/systemd"
-+    "--with-udevdir=$(out)/lib/udev"
-+  ];
-+
-+  meta = {
-+    homepage = http://www.freedesktop.org/wiki/Software/udisks;
-+    description = "A daemon and command-line utility for querying and manipulating storage devices";
-+    platforms = stdenv.lib.platforms.linux;
-+  };
-+}
-diff --git a/pkgs/os-specific/linux/udisks/default.nix b/pkgs/os-specific/linux/udisks/default.nix
-deleted file mode 100644
-index b53af52755fa..000000000000
---- a/pkgs/os-specific/linux/udisks/default.nix
-+++ /dev/null
-@@ -1,38 +0,0 @@
--{ stdenv, fetchurl, pkgconfig, sg3_utils, udev, glib, dbus, dbus_glib
--, polkit, parted, lvm2, libatasmart, intltool, libuuid, mdadm
--, libxslt, docbook_xsl, utillinux }:
--
--stdenv.mkDerivation rec {
--  name = "udisks-1.0.4";
--
--  src = fetchurl {
--    url = "http://hal.freedesktop.org/releases/${name}.tar.gz";
--    sha256 = "1xgqifddwaavmjc8c30i0mdffyirsld7c6qhfyjw7f9khwv8jjw5";
--  };
--
--  patches = [ ./purity.patch ./no-pci-db.patch ];
--
--  postPatch =
--    ''
--      sed -e 's,/sbin/mdadm,${mdadm}&,g' -e "s,@slashlibdir@,$out/lib,g" -i data/80-udisks.rules
--
--      substituteInPlace src/main.c --replace \
--        "/sbin:/bin:/usr/sbin:/usr/bin" \
--        "${utillinux}/bin:${mdadm}/sbin:/var/run/current-system/sw/bin:/var/run/current-system/sw/sbin"
--    '';
--
--  buildInputs =
--    [ sg3_utils udev glib dbus dbus_glib polkit parted
--      lvm2 libatasmart intltool libuuid libxslt docbook_xsl
--    ];
--
--  nativeBuildInputs = [ pkgconfig ];
--
--  configureFlags = "--localstatedir=/var --enable-lvm2";
--
--  meta = {
--    homepage = http://www.freedesktop.org/wiki/Software/udisks;
--    description = "A daemon and command-line utility for querying and manipulating storage devices";
--    platforms = stdenv.lib.platforms.linux;
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c75a98a6f24d..3e0c04b035ce 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6254,7 +6254,9 @@ let
-   udev145 = callPackage ../os-specific/linux/udev/145.nix { };
-   udev = pkgs.systemd;
+diff --git a/pkgs/development/libraries/libgphoto2/default.nix b/pkgs/development/libraries/libgphoto2/default.nix
+index 3edc8d0ac6ca..e1feda6abd4a 100644
+--- a/pkgs/development/libraries/libgphoto2/default.nix
++++ b/pkgs/development/libraries/libgphoto2/default.nix
+@@ -1,18 +1,20 @@
+-{stdenv, fetchurl, pkgconfig, libusb, libtool, libexif, libjpeg, gettext}:
++{ stdenv, fetchurl, pkgconfig, libusb1, libtool, libexif, libjpeg, gettext, libxml2 }:
  
--  udisks = callPackage ../os-specific/linux/udisks { };
-+  udisks1 = callPackage ../os-specific/linux/udisks/1-default.nix { };
-+  udisks2 = callPackage ../os-specific/linux/udisks/2-default.nix { };
-+  udisks = udisks1;
+ stdenv.mkDerivation rec {
+-  name = "libgphoto2-2.4.14";
++  name = "libgphoto2-2.5.1.1";
  
-   untie = callPackage ../os-specific/linux/untie { };
+   src = fetchurl {
+     url = "mirror://sourceforge/gphoto/${name}.tar.bz2";
+-    sha256 = "14h20s0kwqr1nsj90dgjwzs0r3h7z1cpmnivrikd0rrg4m2jvcsr";
++    sha256 = "057dnyrxr0vy2zs4fhscpig42kvlsy9fg4gj20fhvjcvp3pak8xl";
+   };
+-  
++
+   nativeBuildInputs = [ pkgconfig gettext ];
+-  buildInputs = [ libtool libjpeg ];
++  buildInputs = [ libtool libjpeg libxml2 ];
  
+   # These are mentioned in the Requires line of libgphoto's pkg-config file.
+-  propagatedBuildInputs = [ libusb libexif ];
++  propagatedBuildInputs = [ libusb1 libexif ];
++
++  NIX_CFLAGS_COMPILE = "-I${libxml2}/include/libxml2"; # bogus detection again
+ 
+   meta = {
+     homepage = http://www.gphoto.org/proj/libgphoto2/;
+@@ -20,10 +22,10 @@ stdenv.mkDerivation rec {
+     longDescription = ''
+       This is the library backend for gphoto2. It contains the code for PTP,
+       MTP, and other vendor specific protocols for controlling and transferring data
+-      from digital cameras. 
++      from digital cameras.
+     '';
+     # XXX: the homepage claims LGPL, but several src files are lgpl21Plus
+-    license = stdenv.lib.licenses.lgpl21Plus; 
++    license = stdenv.lib.licenses.lgpl21Plus;
+     platforms = with stdenv.lib.platforms; unix;
+     maintainers = with stdenv.lib.maintainers; [ jcumming ];
+   };
