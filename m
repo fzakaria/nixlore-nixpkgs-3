@@ -1,62 +1,73 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] libgphoto2: update and add libxml2
-Date: Wed, 03 Apr 2013 14:49:09 +0000
-Message-ID: <441.patch.dd2cd2785e95@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] gvfs: add globally, lightWeight by default
+Date: Wed, 03 Apr 2013 14:49:10 +0000
+Message-ID: <441.patch.94c741c7ad69@nixpkgs.nixlore.dev>
 In-Reply-To: <441@nixpkgs.nixlore.dev>
 References: <441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441/commits/dd2cd2785e957471331f1fa5e2a4bb9d25d50297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441/commits/94c741c7ad69615862fdcf77c08ad313f069efc5
 X-GitHub-Login: ierton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+HeavyWeight will be fixed after gnome3 from x-updates.
 ---
- .../libraries/libgphoto2/default.nix           | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+ pkgs/development/libraries/gvfs/default.nix | 33 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/libraries/gvfs/default.nix
 
-diff --git a/pkgs/development/libraries/libgphoto2/default.nix b/pkgs/development/libraries/libgphoto2/default.nix
-index 3edc8d0ac6ca..e1feda6abd4a 100644
---- a/pkgs/development/libraries/libgphoto2/default.nix
-+++ b/pkgs/development/libraries/libgphoto2/default.nix
-@@ -1,18 +1,20 @@
--{stdenv, fetchurl, pkgconfig, libusb, libtool, libexif, libjpeg, gettext}:
-+{ stdenv, fetchurl, pkgconfig, libusb1, libtool, libexif, libjpeg, gettext, libxml2 }:
- 
- stdenv.mkDerivation rec {
--  name = "libgphoto2-2.4.14";
-+  name = "libgphoto2-2.5.1.1";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/gphoto/${name}.tar.bz2";
--    sha256 = "14h20s0kwqr1nsj90dgjwzs0r3h7z1cpmnivrikd0rrg4m2jvcsr";
-+    sha256 = "057dnyrxr0vy2zs4fhscpig42kvlsy9fg4gj20fhvjcvp3pak8xl";
-   };
--  
+diff --git a/pkgs/development/libraries/gvfs/default.nix b/pkgs/development/libraries/gvfs/default.nix
+new file mode 100644
+index 000000000000..3940e90c310e
+--- /dev/null
++++ b/pkgs/development/libraries/gvfs/default.nix
+@@ -0,0 +1,33 @@
++{ stdenv, fetchurl, pkgconfig, intltool, libtool
++, glib, dbus, udev, udisks2, libgcrypt
++, libgphoto2, avahi, libarchive, fuse, libcdio
++, libxml2, libxslt, docbook_xsl
++, lightWeight ? true, gnome, samba }:
 +
-   nativeBuildInputs = [ pkgconfig gettext ];
--  buildInputs = [ libtool libjpeg ];
-+  buildInputs = [ libtool libjpeg libxml2 ];
- 
-   # These are mentioned in the Requires line of libgphoto's pkg-config file.
--  propagatedBuildInputs = [ libusb libexif ];
-+  propagatedBuildInputs = [ libusb1 libexif ];
++stdenv.mkDerivation rec {
++  name = "gvfs-1.14.2";
 +
-+  NIX_CFLAGS_COMPILE = "-I${libxml2}/include/libxml2"; # bogus detection again
++  src = fetchurl {
++    url = "mirror://gnome/sources/gvfs/1.14/${name}.tar.xz";
++    sha256 = "1g4ghyf45jg2ajdkv2d972hbckyjh3d9jdrppai85pl9pk2dmfy3";
++  };
++
++  nativeBuildInputs = [ pkgconfig intltool libtool ];
++
++  buildInputs =
++    [ glib dbus.libs udev udisks2 libgcrypt
++      libgphoto2 avahi libarchive fuse libcdio
++      libxml2 libxslt docbook_xsl
++      # ToDo: a ligther version of libsoup to have FTP/HTTP support?
++    ] ++ stdenv.lib.optionals (!lightWeight) (with gnome; [
++      gtk libsoup libgnome_keyring gconf samba
++      # ToDo: not working and probably useless until gnome3 from x-updates
++    ]);
++
++  enableParallelBuilding = true;
++
++  meta = {
++    description = "Virtual Filesystem support library" + stdenv.lib.optionalString lightWeight " (light-weight)";
++    platforms = stdenv.lib.platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3e0c04b035ce..ef0e1bef2247 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3960,6 +3960,8 @@ let
  
-   meta = {
-     homepage = http://www.gphoto.org/proj/libgphoto2/;
-@@ -20,10 +22,10 @@ stdenv.mkDerivation rec {
-     longDescription = ''
-       This is the library backend for gphoto2. It contains the code for PTP,
-       MTP, and other vendor specific protocols for controlling and transferring data
--      from digital cameras. 
-+      from digital cameras.
-     '';
-     # XXX: the homepage claims LGPL, but several src files are lgpl21Plus
--    license = stdenv.lib.licenses.lgpl21Plus; 
-+    license = stdenv.lib.licenses.lgpl21Plus;
-     platforms = with stdenv.lib.platforms; unix;
-     maintainers = with stdenv.lib.maintainers; [ jcumming ];
-   };
+   gts = callPackage ../development/libraries/gts { };
+ 
++  gvfs = callPackage ../development/libraries/gvfs { };
++
+   gwenhywfar = callPackage ../development/libraries/gwenhywfar { };
+ 
+   # TODO : Add MIT Kerberos and let admin choose.
