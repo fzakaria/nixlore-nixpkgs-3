@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] recoll-1.18.1
-Date: Wed, 03 Apr 2013 21:43:03 +0000
-Message-ID: <439.c15867183@nixpkgs.nixlore.dev>
-In-Reply-To: <439@nixpkgs.nixlore.dev>
-References: <439@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] New: keter, Yesod deployment manager.
+Date: Wed, 03 Apr 2013 21:55:49 +0000
+Message-ID: <442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439#issuecomment-15867183
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti: that's very stange, as recoll builds on my machine on the same platform and I see no reason why some of the attributes should evaluate to null.
+Including the dependencies: unix-process-conduit and networkConduitTls.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/442
+base-commit: 69ad5c5c04f253bed29750636f1bd3a099575200
