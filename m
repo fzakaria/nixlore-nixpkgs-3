@@ -1,15 +1,15 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Wicd fixes
-Date: Wed, 03 Apr 2013 21:27:48 +0000
-Message-ID: <429.c15866444@nixpkgs.nixlore.dev>
-In-Reply-To: <429@nixpkgs.nixlore.dev>
-References: <429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] recoll-1.18.1
+Date: Wed, 03 Apr 2013 21:32:53 +0000
+Message-ID: <439.c15866700@nixpkgs.nixlore.dev>
+In-Reply-To: <439@nixpkgs.nixlore.dev>
+References: <439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429#issuecomment-15866444
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439#issuecomment-15866700
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah! The path to ping has changed from ${iputils}/sbin to ${iputils}/bin so this is unrelated, I'll fix that in master for now.
+I think this patch broke the nixpkgs tarbal: http://hydra.nixos.org/build/4635913
