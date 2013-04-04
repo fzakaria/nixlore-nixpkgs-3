@@ -1,15 +1,17 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] dbus modularization
-Date: Thu, 04 Apr 2013 20:03:18 +0000
-Message-ID: <404.closed.1365105798@nixpkgs.nixlore.dev>
-In-Reply-To: <404@nixpkgs.nixlore.dev>
-References: <404@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] dbus modularization
+Date: Thu, 04 Apr 2013 20:06:28 +0000
+Message-ID: <448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+The same as #404, but without systemd update and in x-updates now.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/448
+base-commit: eb2e46aab26600484bfabb3c242bdd069279bdb1
