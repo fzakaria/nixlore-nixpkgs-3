@@ -1,35 +1,20 @@
-From: "Peter Simons" <simons@cryp.to>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gmp-4.3.2.nix: disable test suite to fix the build
-Date: Thu, 04 Apr 2013 14:00:00 +0000
-Message-ID: <445.patch.e4f9d6b396b5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Switch stdenv to GCC 4.8.0.
+Date: Thu, 04 Apr 2013 14:28:41 +0000
+Message-ID: <445.c15900392@nixpkgs.nixlore.dev>
 In-Reply-To: <445@nixpkgs.nixlore.dev>
 References: <445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445/commits/e4f9d6b396b57ff0d9f918e252195e84d81faf48
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445#issuecomment-15900392
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test t-lucnum_ui fails (on Linux/x86_64) when built with GCC 4.8.
-Newer versions of GMP don't have that issue anymore.
----
- pkgs/development/libraries/gmp/4.3.2.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Well, after reading some references I believe it's a very good idea. Broken builds should be only a tiny fraction in comparison with what 4.7 broke (except if one uses -Werror, but that's rare).
 
-diff --git a/pkgs/development/libraries/gmp/4.3.2.nix b/pkgs/development/libraries/gmp/4.3.2.nix
-index df7bd0ea3b96..f003979c701c 100644
---- a/pkgs/development/libraries/gmp/4.3.2.nix
-+++ b/pkgs/development/libraries/gmp/4.3.2.nix
-@@ -23,7 +23,9 @@ stdenv.mkDerivation rec {
- 
-   configureFlags = if cxx then "--enable-cxx" else "--disable-cxx";
- 
--  doCheck = true;
-+  # The test t-lucnum_ui fails (on Linux/x86_64) when built with GCC 4.8.
-+  # Newer versions of GMP don't have that issue anymore.
-+  doCheck = false;
- 
-   meta = {
-     description = "GMP, the GNU multiple precision arithmetic library";
+http://gcc.gnu.org/gcc-4.7/porting_to.html
+http://gcc.gnu.org/gcc-4.8/porting_to.html
+https://lists.fedoraproject.org/pipermail/devel/2013-January/175876.html
+http://openbenchmarking.org/result/1303255-FO-GCC48INTE29
