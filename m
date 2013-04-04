@@ -1,59 +1,36 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/85] ppl: update to version 0.12.1
-Date: Thu, 04 Apr 2013 13:57:31 +0000
-Message-ID: <444.patch.c77946fa70ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/85] mpfr: update to version 3.1.1
+Date: Thu, 04 Apr 2013 13:57:32 +0000
+Message-ID: <444.patch.0728c65af686@nixpkgs.nixlore.dev>
 In-Reply-To: <444@nixpkgs.nixlore.dev>
 References: <444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444/commits/c77946fa70ec3a6a8c7fb3f28e15e230ed55e915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444/commits/0728c65af6860052dcd25365559283aecfef36ee
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/ppl/default.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ pkgs/development/libraries/mpfr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/ppl/default.nix b/pkgs/development/libraries/ppl/default.nix
-index b24b4e06cb94..ca37881ae95f 100644
---- a/pkgs/development/libraries/ppl/default.nix
-+++ b/pkgs/development/libraries/ppl/default.nix
-@@ -1,13 +1,13 @@
- { fetchurl, stdenv, gmpxx, perl, gnum4 }:
+diff --git a/pkgs/development/libraries/mpfr/default.nix b/pkgs/development/libraries/mpfr/default.nix
+index faa2e1b1a71e..db5af11a6702 100644
+--- a/pkgs/development/libraries/mpfr/default.nix
++++ b/pkgs/development/libraries/mpfr/default.nix
+@@ -1,11 +1,11 @@
+ {stdenv, fetchurl, gmp}:
  
--let version = "0.11.2"; in
-+let version = "0.12.1"; in
- 
- stdenv.mkDerivation rec {
-   name = "ppl-${version}";
+ stdenv.mkDerivation (rec {
+-  name = "mpfr-3.1.0";
++  name = "mpfr-3.1.1";
  
    src = fetchurl {
-     url = "http://bugseng.com/products/ppl/download/ftp/releases/${version}/ppl-${version}.tar.bz2";
--    sha256 = "1sxviip4yk6gp453pid5scy1ba66dzdpr02i1416yk7lkv0x3yz3";
-+    sha256 = "165iy8bmkgszs0v8lkb1mzwp53x4vkcc7m1xdpv8w77qf93ya8j0";
+     url = "mirror://gnu/mpfr/${name}.tar.bz2";
+-    sha256 = "105nx8qqx5x8f4rlplr2wk4cyv61iw5j3jgi2k21rpb8s6xbp9vl";
++    sha256 = "1zfmmk4p26b67qpmh787p3dfxa71yd9mi02c4q45yf687pqw6rkv";
    };
  
-   nativeBuildInputs = [ perl gnum4 ];
-@@ -23,7 +23,9 @@ stdenv.mkDerivation rec {
-   enableParallelBuilding = true;
- 
-   meta = {
-+    homepage = "http://www.cs.unipr.it/ppl/";
-     description = "PPL: The Parma Polyhedra Library";
-+    license = "GPLv3+";
- 
-     longDescription = ''
-       The Parma Polyhedra Library (PPL) provides numerical abstractions
-@@ -40,10 +42,6 @@ stdenv.mkDerivation rec {
-       version of the simplex algorithm.
-     '';
- 
--    homepage = http://www.cs.unipr.it/ppl/;
--
--    license = "GPLv3+";
--
-     maintainers = [ stdenv.lib.maintainers.ludo ];
-   };
- }
+   buildInputs = [ gmp ];
