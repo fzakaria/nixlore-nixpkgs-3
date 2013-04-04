@@ -1,76 +1,40 @@
-From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 84/85] perl: Update to 5.16.3, 5.14.4
-Date: Thu, 04 Apr 2013 13:58:44 +0000
-Message-ID: <444.patch.e12e62001bef@nixpkgs.nixlore.dev>
+Subject: [PATCH 85/85] Switch stdenv to GCC 4.8.0.
+Date: Thu, 04 Apr 2013 13:58:45 +0000
+Message-ID: <444.patch.212b2da9efbc@nixpkgs.nixlore.dev>
 In-Reply-To: <444@nixpkgs.nixlore.dev>
 References: <444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444/commits/e12e62001bef98b4983579c505d772e8362a590b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444/commits/212b2da9efbc858ca66e3aa5cade9e52f92fd174
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CVE-2013-1667
 ---
- pkgs/development/interpreters/perl/5.14/default.nix | 4 ++--
- pkgs/development/interpreters/perl/5.16/default.nix | 8 +++++---
- 2 files changed, 7 insertions(+), 5 deletions(-)
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/interpreters/perl/5.14/default.nix b/pkgs/development/interpreters/perl/5.14/default.nix
-index 70a030e03080..dd4e7acf71f3 100644
---- a/pkgs/development/interpreters/perl/5.14/default.nix
-+++ b/pkgs/development/interpreters/perl/5.14/default.nix
-@@ -7,11 +7,11 @@ let
- in
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c3af959ac48d..b23f400705d7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1998,7 +1998,7 @@ let
  
- stdenv.mkDerivation rec {
--  name = "perl-5.14.2";
-+  name = "perl-5.14.4";
+   gambit = callPackage ../development/compilers/gambit { };
  
-   src = fetchurl {
-     url = "mirror://cpan/src/${name}.tar.gz";
--    sha256 = "1ls8cpbgnlaxfydyyqgr7pxj1hkxh9pzcdgr3dv42zdxffakb234";
-+    sha256 = "1js47zzna3v38fjnirf2vq6y0rjp8m86ysj5vagzgkig956d8gw0";
-   };
+-  gcc = gcc47;
++  gcc = gcc48;
  
-   patches = 
-diff --git a/pkgs/development/interpreters/perl/5.16/default.nix b/pkgs/development/interpreters/perl/5.16/default.nix
-index de2839e82edf..2e9540f0006f 100644
---- a/pkgs/development/interpreters/perl/5.16/default.nix
-+++ b/pkgs/development/interpreters/perl/5.16/default.nix
-@@ -7,11 +7,11 @@ let
- in
+   gcc33 = wrapGCC (import ../development/compilers/gcc/3.3 {
+     inherit fetchurl stdenv noSysDirs;
+@@ -2051,6 +2051,8 @@ let
  
- stdenv.mkDerivation rec {
--  name = "perl-5.16.2";
-+  name = "perl-5.16.3";
+   gcc47 = gcc47_real;
  
-   src = fetchurl {
-     url = "mirror://cpan/src/${name}.tar.gz";
--    sha256 = "03nh8bqnjsdd5izjv3n2yfcxw4ck0llwww36jpbjbjgixwpqpy4f";
-+    sha256 = "1dpd9lhc4723wmsn4dsn4m320qlqgyw28bvcbhnfqp2nl3f0ikv9";
-   };
- 
-   patches =
-@@ -61,16 +61,18 @@ stdenv.mkDerivation rec {
-   setupHook = ./setup-hook.sh;
- 
-   doCheck = true;
++  gcc48 = gcc48_real;
 +
-   # some network-related tests don't work, mostly probably due to our sandboxing
-   testsToSkip = ''
-     lib/Net/hostent.t \
-     dist/IO/t/{io_multihomed.t,io_sock.t} \
-     t/porting/{maintainers.t,regen.t} \
-     cpan/Socket/t/getnameinfo.t \
--  '' + stdenv.lib.optionalString (stdenv.isFreeBSD) ''
-+  '' + stdenv.lib.optionalString stdenv.isFreeBSD ''
-     cpan/CPANPLUS/t/04_CPANPLUS-Module.t \
-     cpan/CPANPLUS/t/20_CPANPLUS-Dist-MM.t \
-   '' + " ";
-+
-   postPatch = ''
-     for test in ${testsToSkip}; do
-       echo "Removing test" $test
+   gcc45_realCross = lib.addMetaAttrs { platforms = []; }
+     (makeOverridable (import ../development/compilers/gcc/4.5) {
+       inherit fetchurl stdenv texinfo gmp mpfr mpc libelf zlib
