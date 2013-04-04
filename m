@@ -1,74 +1,15 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/85] sword: fix build with gcc47 via a patch from Gentoo
-Date: Thu, 04 Apr 2013 13:58:07 +0000
-Message-ID: <444.patch.3c472d53aaa1@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/85] Merge remote-tracking branch 'origin/stdenv-updates' into illumos
+Date: Thu, 04 Apr 2013 13:58:08 +0000
+Message-ID: <444.patch.d007a78ccbcb@nixpkgs.nixlore.dev>
 In-Reply-To: <444@nixpkgs.nixlore.dev>
 References: <444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444/commits/3c472d53aaa1bc11e3f927364cd0cdde0df0f50f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444/commits/d007a78ccbcbe2148a9bf57aa64f9daac6ca0248
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/sword/default.nix |  2 +-
- pkgs/development/libraries/sword/gcc47.patch | 35 ++++++++++++++++++++
- 2 files changed, 36 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/libraries/sword/gcc47.patch
-
-diff --git a/pkgs/development/libraries/sword/default.nix b/pkgs/development/libraries/sword/default.nix
-index 3486981463f3..f62bc2eb11da 100644
---- a/pkgs/development/libraries/sword/default.nix
-+++ b/pkgs/development/libraries/sword/default.nix
-@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [ pkgconfig icu cluceneCore curl ];
- 
-   # because curl/types.h disappeared since at least curl 7.21.7
--  patches = [ ./dont_include_curl_types_h.patch ];
-+  patches = [ ./dont_include_curl_types_h.patch ./gcc47.patch ];
- 
-   prePatch = ''
-     patchShebangs .;
-diff --git a/pkgs/development/libraries/sword/gcc47.patch b/pkgs/development/libraries/sword/gcc47.patch
-new file mode 100644
-index 000000000000..7b55de75b646
---- /dev/null
-+++ b/pkgs/development/libraries/sword/gcc47.patch
-@@ -0,0 +1,35 @@
-+https://bugs.gentoo.org/419505
-+
-+
-+--- a/include/multimapwdef.h
-++++ b/include/multimapwdef.h
-+@@ -12,21 +12,21 @@ class multimapwithdefault : public std::multimap<Key, T, Compare> {
-+ public:
-+ 	typedef std::pair<const Key, T> value_type;
-+ 	T& getWithDefault(const Key& k, const T& defaultValue) {
-+-		if (find(k) == this->end()) {
-+-			insert(value_type(k, defaultValue));
-++		if (this->find(k) == this->end()) {
-++			this->insert(value_type(k, defaultValue));
-+ 		}
-+-		return (*(find(k))).second;
-++		return (*(this->find(k))).second;
-+ 	}
-+ 
-+ 	T& operator[](const Key& k) {
-+-		if (find(k) == this->end()) {
-+-			insert(value_type(k, T()));
-++		if (this->find(k) == this->end()) {
-++			this->insert(value_type(k, T()));
-+ 		}
-+-		return (*(find(k))).second;
-++		return (*(this->find(k))).second;
-+ 	}
-+ 	bool has(const Key& k, const T &val) const {
-+-		typename std::multimap<Key, T, Compare>::const_iterator start = lower_bound(k);
-+-		typename std::multimap<Key, T, Compare>::const_iterator end = upper_bound(k);
-++		typename std::multimap<Key, T, Compare>::const_iterator start = this->lower_bound(k);
-++		typename std::multimap<Key, T, Compare>::const_iterator end = this->upper_bound(k);
-+ 		for (; start!=end; start++) {
-+ 			if (start->second == val)
-+ 				return true;
+[nixlore: commit d007a78ccbcbe2148a9bf57aa64f9daac6ca0248 is a merge and has no patch of its own.]
