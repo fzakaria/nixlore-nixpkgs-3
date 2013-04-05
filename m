@@ -1,102 +1,68 @@
 From: "Jaka Hudoklin" <jakahudoklin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/25] Add amdappsdk 2.5
-Date: Fri, 05 Apr 2013 18:24:48 +0000
-Message-ID: <450.patch.d8a5155f0e96@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/25] amdappsdk: fix x86 once again
+Date: Fri, 05 Apr 2013 18:24:49 +0000
+Message-ID: <450.patch.d0c318ac030a@nixpkgs.nixlore.dev>
 In-Reply-To: <450@nixpkgs.nixlore.dev>
 References: <450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450/commits/d8a5155f0e96f749be34e3913c710c17bc2ea05f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450/commits/d0c318ac030a9a87374cf9a18fbf8cf477f50f28
 X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/misc/amdapp-sdk/2.5.nix | 77 ++++++++++++++++++++++++
- 1 file changed, 77 insertions(+)
- create mode 100644 pkgs/development/misc/amdapp-sdk/2.5.nix
+ pkgs/development/misc/amdapp-sdk/2.6.nix | 4 ++--
+ pkgs/development/misc/amdapp-sdk/2.7.nix | 4 ++--
+ pkgs/development/misc/amdapp-sdk/2.8.nix | 4 ++--
+ 3 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/misc/amdapp-sdk/2.5.nix b/pkgs/development/misc/amdapp-sdk/2.5.nix
-new file mode 100644
-index 000000000000..d54a4a7d2642
---- /dev/null
-+++ b/pkgs/development/misc/amdapp-sdk/2.5.nix
-@@ -0,0 +1,77 @@
-+
-+{ stdenv, fetchurl, makeWrapper, perl, mesa, freeglut, ati_drivers_x11, xorg }:
-+
-+stdenv.mkDerivation rec {
-+  version = "2.5";
-+  name = "amdapp-sdk-${version}";
-+
-+  src = if stdenv.system == "x86_64-linux" then fetchurl {
-+    url = "http://download2-developer.amd.com/amd/APPSDK/AMD-APP-SDK-v${version}-lnx64.tgz";
-+    sha256 = "0xa8rg1k8nhmzcm8ad023chcz794x4izsb2613zn9vgwq3qzcj9r";
-+  } else if stdenv.system == "i686-linux" then fetchurl {
-+    url = "http://download2-developer.amd.com/amd/APPSDK/AMD-APP-SDK-v${version}-lnx32.tgz";
-+    sha256 = "99610737f21b2f035e0eac4c9e776446cc4378a614c7667de03a82904ab2d35a";
-+  } else
-+    throw "System not supported";
-+
-+  bits = if stdenv.system == "x86_64-linux" then "64"
-+         else "32";
-+
-+  arch = if stdenv.system == "x86_64-linux" then "x86_64"
-+         else "x86";
-+
-+  # TODO: Add optional aparapi support
-+  # patches = [ ./01-remove-aparapi-samples.patch ];
-+
-+  patchFlags = "-p0";
-+  buildInputs = [ makeWrapper perl mesa freeglut ati_drivers_x11 xorg.libX11 xorg.libXext xorg.libXaw xorg.libXi ];
-+  propagatedBuildInputs = [ stdenv.gcc ];
-+  NIX_LDFLAGS = "-lGL -lGLU -lX11 -lXext -lXmu -lXi";
-+  doCheck = false;
-+
-+  unpackPhase = ''
-+    tar xvzf $src
-+    tar xf AMD-APP-SDK-v${version}-RC2-lnx${bits}.tgz
-+    cd AMD-APP-SDK-v${version}-RC2-lnx${bits}
-+  '';
-+
-+  installPhase = ''
-+    #Install SDK
-+    mkdir -p $out
-+    cp -r {docs,include} "$out/"
-+    mkdir -p "$out/"{bin,lib,samples/opencl/bin}
-+    cp -r "./bin/${arch}/clinfo" "$out/bin/clinfo"
-+    cp -r "./lib/${arch}/"* "$out/lib/"
-+    find ./samples/opencl/ -mindepth 1 -maxdepth 1 -type d -not -name bin -exec cp -r {} "$out/samples/opencl" \;
-+    cp -r "./samples/opencl/bin/${arch}/"* "$out/samples/opencl/bin"
-+
-+    #Register ICD
-+    mkdir -p "$out/etc/OpenCL/vendors"
-+    echo "$out/lib/libamdocl${bits}.so" > "$out/etc/OpenCL/vendors/amd.icd"
-+    # The OpenCL ICD specifications: http://www.khronos.org/registry/cl/extensions/khr/cl_khr_icd.txt
-+
-+    #Install includes
-+    mkdir -p $out/usr/include/CAL
-+
-+    #Create wrappers
-+    patchelf --set-interpreter "$(cat $NIX_GCC/nix-support/dynamic-linker)" $out/bin/clinfo
-+    patchelf --set-rpath ${stdenv.gcc.gcc}/lib64:${stdenv.gcc.gcc}/lib $out/bin/clinfo
-+    for f in $(find "$out/samples/opencl/bin/" -type f -not -name "*.*");
-+    do
-+      wrapProgram "$f" --prefix PATH ":" "${stdenv.gcc}/bin"
-+    done
-+
-+    #Fix modes
-+    find "$out/" -type f -exec chmod 644 {} \;
-+    chmod -R 755 "$out/bin/"
-+    find "$out/samples/opencl/bin/" -type f -name ".*" -exec chmod 755 {} \;
-+    find "$out/samples/opencl/bin/" -type f -not -name "*.*" -exec chmod 755 {} \;
-+  '';
-+
-+  meta = {
-+    description = "AMD Accelerated Parallel Processing (APP) SDK, with OpenCL 1.2 support";
-+    homepage = http://developer.amd.com/tools/heterogeneous-computing/amd-accelerated-parallel-processing-app-sdk/;
-+    license = stdenv.lib.licenses.amd;
-+    platforms = [ "i686-linux" "x86_64-linux" ];
-+  };
-+}
+diff --git a/pkgs/development/misc/amdapp-sdk/2.6.nix b/pkgs/development/misc/amdapp-sdk/2.6.nix
+index bff5767a4caa..b11d72ff6606 100644
+--- a/pkgs/development/misc/amdapp-sdk/2.6.nix
++++ b/pkgs/development/misc/amdapp-sdk/2.6.nix
+@@ -24,9 +24,9 @@ stdenv.mkDerivation rec {
+   # patches = [ ./01-remove-aparapi-samples.patch ];
+ 
+   patchFlags = "-p0";
+-  buildInputs = [ makeWrapper perl mesa xorg.libX11 xorg.libXext xorg.libXaw xorg.libXi ];
++  buildInputs = [ makeWrapper perl mesa xorg.libX11 xorg.libXext xorg.libXaw xorg.libXi xorg.libXxf86vm ];
+   propagatedBuildInputs = [ stdenv.gcc ];
+-  NIX_LDFLAGS = "-lX11 -lXext -lXmu -lXi";
++  NIX_LDFLAGS = "-lX11 -lXext -lXmu -lXi -lXxf86vm";
+   doCheck = false;
+ 
+   unpackPhase = ''
+diff --git a/pkgs/development/misc/amdapp-sdk/2.7.nix b/pkgs/development/misc/amdapp-sdk/2.7.nix
+index 24f3fcfd6c5b..a78d870241fe 100644
+--- a/pkgs/development/misc/amdapp-sdk/2.7.nix
++++ b/pkgs/development/misc/amdapp-sdk/2.7.nix
+@@ -24,9 +24,9 @@ stdenv.mkDerivation rec {
+   #patches = [ ./01-remove-aparapi-samples.patch ];
+ 
+   patchFlags = "-p0";
+-  buildInputs = [ makeWrapper perl mesa xorg.libX11 xorg.libXext xorg.libXaw xorg.libXi ];
++  buildInputs = [ makeWrapper perl mesa xorg.libX11 xorg.libXext xorg.libXaw xorg.libXi xorg.libXxf86vm ];
+   propagatedBuildInputs = [ stdenv.gcc ];
+-  NIX_LDFLAGS = "-lX11 -lXext -lXmu -lXi";
++  NIX_LDFLAGS = "-lX11 -lXext -lXmu -lXi -lXxf86vm";
+   doCheck = false;
+ 
+   unpackPhase = ''
+diff --git a/pkgs/development/misc/amdapp-sdk/2.8.nix b/pkgs/development/misc/amdapp-sdk/2.8.nix
+index a0b9748a7266..bad3683df201 100644
+--- a/pkgs/development/misc/amdapp-sdk/2.8.nix
++++ b/pkgs/development/misc/amdapp-sdk/2.8.nix
+@@ -24,9 +24,9 @@ stdenv.mkDerivation rec {
+   patches = [ ./01-remove-aparapi-samples.patch ];
+ 
+   patchFlags = "-p0";
+-  buildInputs = [ makeWrapper perl mesa xorg.libX11 xorg.libXext xorg.libXaw xorg.libXi ];
++  buildInputs = [ makeWrapper perl mesa xorg.libX11 xorg.libXext xorg.libXaw xorg.libXi xorg.libXxf86vm ];
+   propagatedBuildInputs = [ stdenv.gcc ];
+-  NIX_LDFLAGS = "-lX11 -lXext -lXmu -lXi";
++  NIX_LDFLAGS = "-lX11 -lXext -lXmu -lXi -lXxf86vm";
+   doCheck = false;
+ 
+   unpackPhase = ''
