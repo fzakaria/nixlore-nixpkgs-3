@@ -1,20 +1,17 @@
-From: "viric" <viric@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Teeworlds segfaults
-Date: Fri, 05 Apr 2013 10:39:14 +0000
-Message-ID: <447.c15949125@nixpkgs.nixlore.dev>
-In-Reply-To: <447@nixpkgs.nixlore.dev>
-References: <447@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/25] Add firmware for more radeon graphic cards
+Date: Fri, 05 Apr 2013 18:24:27 +0000
+Message-ID: <450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447#issuecomment-15949125
-X-GitHub-Login: viric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Fri, Apr 05, 2013 at 03:34:52AM -0700, Domen Kožar wrote:
+Here are some more radeon firmware nix files for all of the binaries from http://people.freedesktop.org/~agd5f/radeon_ucode/. I wrote script to generate those files avalible on https://gist.github.com/offlinehacker/5321446 , so it should be pretty easy to update in the future.
 
-> Hmm, didn't use gdb for ages. CFLAGS="-g" and then just "gdb teeworlds"?
-
-Ok don't worry, I'll try to reproduce it. Maybe others can help reproducing it
-in gdb too.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/450
+base-commit: 8fee4ad060069b1b4cf1e7571356197ab5fe7785
