@@ -1,90 +1,102 @@
 From: "Jaka Hudoklin" <jakahudoklin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/25] Add reaper
-Date: Fri, 05 Apr 2013 18:24:47 +0000
-Message-ID: <450.patch.15f73ec8aa1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/25] Add amdappsdk 2.5
+Date: Fri, 05 Apr 2013 18:24:48 +0000
+Message-ID: <450.patch.d8a5155f0e96@nixpkgs.nixlore.dev>
 In-Reply-To: <450@nixpkgs.nixlore.dev>
 References: <450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450/commits/15f73ec8aa1b74bbbaaa72b7d12eaca7171f9d8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450/commits/d8a5155f0e96f749be34e3913c710c17bc2ea05f
 X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/reaper/default.nix | 49 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  4 ++
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/applications/misc/reaper/default.nix
+ pkgs/development/misc/amdapp-sdk/2.5.nix | 77 ++++++++++++++++++++++++
+ 1 file changed, 77 insertions(+)
+ create mode 100644 pkgs/development/misc/amdapp-sdk/2.5.nix
 
-diff --git a/pkgs/applications/misc/reaper/default.nix b/pkgs/applications/misc/reaper/default.nix
+diff --git a/pkgs/development/misc/amdapp-sdk/2.5.nix b/pkgs/development/misc/amdapp-sdk/2.5.nix
 new file mode 100644
-index 000000000000..339dbeb33336
+index 000000000000..d54a4a7d2642
 --- /dev/null
-+++ b/pkgs/applications/misc/reaper/default.nix
-@@ -0,0 +1,49 @@
-+{ stdenv, fetchurl, makeWrapper, cmake, unzip, curl, amdappsdk }:
++++ b/pkgs/development/misc/amdapp-sdk/2.5.nix
+@@ -0,0 +1,77 @@
++
++{ stdenv, fetchurl, makeWrapper, perl, mesa, freeglut, ati_drivers_x11, xorg }:
 +
 +stdenv.mkDerivation rec {
-+  version = "v13beta4";
-+  name = "reaper-${version}";
++  version = "2.5";
++  name = "amdapp-sdk-${version}";
 +
-+  src = fetchurl {
-+    url = "http://zerosignalgame.com/reaper${version}_src.zip";
-+    sha256  = "1l42n3y9wb4manay35k7p3fn3ybiid3dhf0q2wdq7fxp63498ypk";
-+  };
++  src = if stdenv.system == "x86_64-linux" then fetchurl {
++    url = "http://download2-developer.amd.com/amd/APPSDK/AMD-APP-SDK-v${version}-lnx64.tgz";
++    sha256 = "0xa8rg1k8nhmzcm8ad023chcz794x4izsb2613zn9vgwq3qzcj9r";
++  } else if stdenv.system == "i686-linux" then fetchurl {
++    url = "http://download2-developer.amd.com/amd/APPSDK/AMD-APP-SDK-v${version}-lnx32.tgz";
++    sha256 = "99610737f21b2f035e0eac4c9e776446cc4378a614c7667de03a82904ab2d35a";
++  } else
++    throw "System not supported";
 +
-+  buildInputs = [ stdenv makeWrapper cmake unzip curl amdappsdk ];
-+  #configureScript = "./autogen.sh";
-+  #configureFlags = "--enable-scrypt";
-+  NIX_LDFLAGS = "-lgcc_s";
++  bits = if stdenv.system == "x86_64-linux" then "64"
++         else "32";
 +
-+  sourceRoot = ".";
++  arch = if stdenv.system == "x86_64-linux" then "x86_64"
++         else "x86";
 +
-+  #preConfigure = ''
-+  #  ln -s ${amdadlsdk}/include/* ADL_SDK/
-+  #'';
++  # TODO: Add optional aparapi support
++  # patches = [ ./01-remove-aparapi-samples.patch ];
 +
-+  #postBuild = ''
-+  #  gcc api-example.c -I compat/jansson -o cgminer-api
-+  #'';
++  patchFlags = "-p0";
++  buildInputs = [ makeWrapper perl mesa freeglut ati_drivers_x11 xorg.libX11 xorg.libXext xorg.libXaw xorg.libXi ];
++  propagatedBuildInputs = [ stdenv.gcc ];
++  NIX_LDFLAGS = "-lGL -lGLU -lX11 -lXext -lXmu -lXi";
++  doCheck = false;
 +
-+  #postInstall = ''
-+  #  cp cgminer-api $out/bin/
-+  #  chmod 444 $out/bin/*.cl
-+  #'';
++  unpackPhase = ''
++    tar xvzf $src
++    tar xf AMD-APP-SDK-v${version}-RC2-lnx${bits}.tgz
++    cd AMD-APP-SDK-v${version}-RC2-lnx${bits}
++  '';
 +
 +  installPhase = ''
-+    mkdir -p $out/bin
-+    cp reaper $out/bin
-+    wrapProgram "$out/bin/reaper" --prefix PATH ":" "${stdenv.gcc}/bin"
++    #Install SDK
++    mkdir -p $out
++    cp -r {docs,include} "$out/"
++    mkdir -p "$out/"{bin,lib,samples/opencl/bin}
++    cp -r "./bin/${arch}/clinfo" "$out/bin/clinfo"
++    cp -r "./lib/${arch}/"* "$out/lib/"
++    find ./samples/opencl/ -mindepth 1 -maxdepth 1 -type d -not -name bin -exec cp -r {} "$out/samples/opencl" \;
++    cp -r "./samples/opencl/bin/${arch}/"* "$out/samples/opencl/bin"
++
++    #Register ICD
++    mkdir -p "$out/etc/OpenCL/vendors"
++    echo "$out/lib/libamdocl${bits}.so" > "$out/etc/OpenCL/vendors/amd.icd"
++    # The OpenCL ICD specifications: http://www.khronos.org/registry/cl/extensions/khr/cl_khr_icd.txt
++
++    #Install includes
++    mkdir -p $out/usr/include/CAL
++
++    #Create wrappers
++    patchelf --set-interpreter "$(cat $NIX_GCC/nix-support/dynamic-linker)" $out/bin/clinfo
++    patchelf --set-rpath ${stdenv.gcc.gcc}/lib64:${stdenv.gcc.gcc}/lib $out/bin/clinfo
++    for f in $(find "$out/samples/opencl/bin/" -type f -not -name "*.*");
++    do
++      wrapProgram "$f" --prefix PATH ":" "${stdenv.gcc}/bin"
++    done
++
++    #Fix modes
++    find "$out/" -type f -exec chmod 644 {} \;
++    chmod -R 755 "$out/bin/"
++    find "$out/samples/opencl/bin/" -type f -name ".*" -exec chmod 755 {} \;
++    find "$out/samples/opencl/bin/" -type f -not -name "*.*" -exec chmod 755 {} \;
 +  '';
 +
 +  meta = {
-+    description = "CPU/GPU miner in c for bitcoin";
-+    longDescription= ''
-+      This is a multi-threaded multi-pool GPU, FPGA and ASIC miner with ATI GPU
-+      monitoring, (over)clocking and fanspeed support for bitcoin and derivative
-+      coins. Do not use on multiple block chains at the same time!
-+    '';
-+    homepage = "https://github.com/ckolivas/cgminer";
-+    license = stdenv.lib.licenses.gpl3;
++    description = "AMD Accelerated Parallel Processing (APP) SDK, with OpenCL 1.2 support";
++    homepage = http://developer.amd.com/tools/heterogeneous-computing/amd-accelerated-parallel-processing-app-sdk/;
++    license = stdenv.lib.licenses.amd;
 +    platforms = [ "i686-linux" "x86_64-linux" ];
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f3ea6f48fbf9..30ae8c493e7b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6631,6 +6631,10 @@ let
-     amdappsdk = amdappsdk28;
-   };
- 
-+  reaper = callPackage ../applications/misc/reaper {
-+    amdappsdk = amdappsdk26;
-+  };
-+
-   bitlbee = callPackage ../applications/networking/instant-messengers/bitlbee {
-     # For some reason, TLS support is broken when using GnuTLS 3.0 (can't
-     # connect to jabber.org, for instance.)
