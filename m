@@ -1,120 +1,89 @@
 From: "Jaka Hudoklin" <jakahudoklin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/13] Add amdapp-sdk
-Date: Sat, 06 Apr 2013 16:42:26 +0000
-Message-ID: <452.patch.e95adc40d8a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/13] amdapp-sdk: Add support for x86
+Date: Sat, 06 Apr 2013 16:42:27 +0000
+Message-ID: <452.patch.c328e0d91bb0@nixpkgs.nixlore.dev>
 In-Reply-To: <452@nixpkgs.nixlore.dev>
 References: <452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452/commits/e95adc40d8a7616ddb2b19fd0eb4c1b7f49352eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452/commits/c328e0d91bb01c9de533e2f1bfaedbfa06538fb1
 X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../01-remove-aparapi-samples.patch           | 10 +++
- pkgs/development/misc/amdapp-sdk/default.nix  | 63 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 3 files changed, 75 insertions(+)
- create mode 100644 pkgs/development/misc/amdapp-sdk/01-remove-aparapi-samples.patch
- create mode 100644 pkgs/development/misc/amdapp-sdk/default.nix
+ pkgs/development/misc/amdapp-sdk/default.nix | 31 ++++++++++++--------
+ 1 file changed, 19 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/misc/amdapp-sdk/01-remove-aparapi-samples.patch b/pkgs/development/misc/amdapp-sdk/01-remove-aparapi-samples.patch
-new file mode 100644
-index 000000000000..f474f76f01e4
---- /dev/null
-+++ b/pkgs/development/misc/amdapp-sdk/01-remove-aparapi-samples.patch
-@@ -0,0 +1,10 @@
-+--- samples/Makefile	2012-11-29 05:58:48.000000000 +0100
-++++ samples/Makefile	2012-12-30 20:13:30.926576277 +0100
-+@@ -3,7 +3,6 @@
-+ include $(DEPTH)/make/openclsdkdefs.mk 
-+ 
-+ SUBDIRS = opencl 
-+-SUBDIRS += aparapi 
-+ ifneq ($(OS), lnx)
-+ SUBDIRS += C++Amp
-+ ifeq ($(BITS), 64)
 diff --git a/pkgs/development/misc/amdapp-sdk/default.nix b/pkgs/development/misc/amdapp-sdk/default.nix
-new file mode 100644
-index 000000000000..69fbbf60e381
---- /dev/null
+index 69fbbf60e381..52b910f95750 100644
+--- a/pkgs/development/misc/amdapp-sdk/default.nix
 +++ b/pkgs/development/misc/amdapp-sdk/default.nix
-@@ -0,0 +1,63 @@
-+{ fetchurl, stdenv, makeWrapper, perl, mesa, xorg }:
-+
-+# TODO: Add support for x86
-+assert stdenv.system == "x86_64-linux";
-+
-+stdenv.mkDerivation rec {
-+  version = "2.8";
-+  name = "amdapp-sdk-${version}";
-+
-+  src = fetchurl {
-+    url = "http://developer.amd.com/wordpress/media/2012/11/AMD-APP-SDK-v${version}-lnx64.tgz";
-+    sha256 = "d9c120367225bb1cd21abbcf77cb0a69cfb4bb6932d0572990104c566aab9681";
-+  };
-+
-+  # TODO: Add optional aparapi support
-+  patches = [ ./01-remove-aparapi-samples.patch ];
-+
-+  patchFlags = "-p0";
-+  buildInputs = [ makeWrapper perl mesa xorg.libX11 xorg.libXext xorg.libXaw xorg.libXi ];
-+  NIX_LDFLAGS = "-lX11 -lXext -lXmu -lXi";
-+  doCheck = false;
-+
-+  unpackPhase = ''
-+    tar xvzf $src
-+    tar xf AMD-APP-SDK-v${version}-RC-lnx64.tgz
-+    cd AMD-APP-SDK-v${version}-RC-lnx64
-+  '';
-+
-+  installPhase = ''
-+    #Install SDK
-+    mkdir -p $out
-+    cp -r {docs,include} "$out/"
-+    mkdir -p "$out/"{bin,lib,samples/opencl/bin}
-+    cp -r "./bin/x86_64/clinfo" "$out/bin/clinfo"
-+    cp -r "./lib/x86_64/"* "$out/lib/"
-+    find ./samples/opencl/ -mindepth 1 -maxdepth 1 -type d -not -name bin -exec cp -r {} "$out/samples/opencl" \;
-+    cp -r "./samples/opencl/bin/x86_64/"* "$out/samples/opencl/bin"
-+
-+    #Register ICD
-+    mkdir -p "$out/etc/OpenCL/vendors"
-+    echo "$out/lib/libamdocl64.so" > "$out/etc/OpenCL/vendors/amd.icd"
-+    # The OpenCL ICD specifications: http://www.khronos.org/registry/cl/extensions/khr/cl_khr_icd.txt
-+
-+    #Install includes
-+    mkdir -p "$out/usr/include/"{CAL,OpenVideo}
-+    install -m644 './include/OpenVideo/'{OVDecode.h,OVDecodeTypes.h} "$out/usr/include/OpenVideo/"
-+
-+    #Create wrappers
-+    wrapProgram "$out/bin/clinfo" --prefix LD_LIBRARY_PATH ":" "$out/lib"
-+
-+    #Fix modes
-+    find "$out/" -type f -exec chmod 644 {} \;
-+    chmod -R 755 "$out/bin/"
-+    find "$out/samples/opencl/bin" -type f -not -name "*.*" -exec chmod 755 {} \;
-+  '';
-+
-+  meta = {
-+    description = "AMD Accelerated Parallel Processing (APP) SDK, with OpenCL 1.2 support";
-+    homepage = http://developer.amd.com/tools/heterogeneous-computing/amd-accelerated-parallel-processing-app-sdk/;
-+    license = "unfree";
-+    platforms = [ "x86_64-linux" ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8e4bf193a958..2c79b7cc4987 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3047,6 +3047,8 @@ let
-       inherit fetchurl stdenv cabextract;
-     });
+@@ -1,16 +1,23 @@
+ { fetchurl, stdenv, makeWrapper, perl, mesa, xorg }:
  
-+  amdappsdk = callPackage ../development/misc/amdapp-sdk { };
+-# TODO: Add support for x86
+-assert stdenv.system == "x86_64-linux";
+-
+ stdenv.mkDerivation rec {
+   version = "2.8";
+   name = "amdapp-sdk-${version}";
+ 
+-  src = fetchurl {
++  src = if stdenv.system == "x86_64-linux" then fetchurl {
+     url = "http://developer.amd.com/wordpress/media/2012/11/AMD-APP-SDK-v${version}-lnx64.tgz";
+     sha256 = "d9c120367225bb1cd21abbcf77cb0a69cfb4bb6932d0572990104c566aab9681";
+-  };
++  } else if stdenv.system == "i686-linux" then fetchurl {
++    url = "http://developer.amd.com/wordpress/media/2012/11/AMD-APP-SDK-v${version}-lnx32.tgz";
++    sha256 = "99610737f21b2f035e0eac4c9e776446cc4378a614c7667de03a82904ab2d356";
++  } else
++    throw "System not supported";
 +
++  bits = if stdenv.system == "x86_64-linux" then "64"
++         else "32";
++
++  arch = if stdenv.system == "x86_64-linux" then "x86_64"
++         else "i686";
  
-   ### DEVELOPMENT / TOOLS
+   # TODO: Add optional aparapi support
+   patches = [ ./01-remove-aparapi-samples.patch ];
+@@ -22,8 +29,8 @@ stdenv.mkDerivation rec {
  
+   unpackPhase = ''
+     tar xvzf $src
+-    tar xf AMD-APP-SDK-v${version}-RC-lnx64.tgz
+-    cd AMD-APP-SDK-v${version}-RC-lnx64
++    tar xf AMD-APP-SDK-v${version}-RC-lnx${bits}.tgz
++    cd AMD-APP-SDK-v${version}-RC-lnx${bits}
+   '';
+ 
+   installPhase = ''
+@@ -31,14 +38,14 @@ stdenv.mkDerivation rec {
+     mkdir -p $out
+     cp -r {docs,include} "$out/"
+     mkdir -p "$out/"{bin,lib,samples/opencl/bin}
+-    cp -r "./bin/x86_64/clinfo" "$out/bin/clinfo"
+-    cp -r "./lib/x86_64/"* "$out/lib/"
++    cp -r "./bin/${arch}/clinfo" "$out/bin/clinfo"
++    cp -r "./lib/${arch}/"* "$out/lib/"
+     find ./samples/opencl/ -mindepth 1 -maxdepth 1 -type d -not -name bin -exec cp -r {} "$out/samples/opencl" \;
+-    cp -r "./samples/opencl/bin/x86_64/"* "$out/samples/opencl/bin"
++    cp -r "./samples/opencl/bin/${arch}/"* "$out/samples/opencl/bin"
+ 
+     #Register ICD
+     mkdir -p "$out/etc/OpenCL/vendors"
+-    echo "$out/lib/libamdocl64.so" > "$out/etc/OpenCL/vendors/amd.icd"
++    echo "$out/lib/libamdocl${bits}.so" > "$out/etc/OpenCL/vendors/amd.icd"
+     # The OpenCL ICD specifications: http://www.khronos.org/registry/cl/extensions/khr/cl_khr_icd.txt
+ 
+     #Install includes
+@@ -58,6 +65,6 @@ stdenv.mkDerivation rec {
+     description = "AMD Accelerated Parallel Processing (APP) SDK, with OpenCL 1.2 support";
+     homepage = http://developer.amd.com/tools/heterogeneous-computing/amd-accelerated-parallel-processing-app-sdk/;
+     license = "unfree";
+-    platforms = [ "x86_64-linux" ];
++    platforms = [ "i686-linux" "x86_64-linux" ];
+   };
+ }
