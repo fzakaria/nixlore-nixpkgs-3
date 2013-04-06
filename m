@@ -1,38 +1,31 @@
 From: "Jaka Hudoklin" <jakahudoklin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] cgminer: add cgminera-api command line util to build
-Date: Sat, 06 Apr 2013 16:42:31 +0000
-Message-ID: <452.patch.d24f596d1205@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/13] amdapp-sdk: fix x86 arch typo
+Date: Sat, 06 Apr 2013 16:42:32 +0000
+Message-ID: <452.patch.3bb28d5be243@nixpkgs.nixlore.dev>
 In-Reply-To: <452@nixpkgs.nixlore.dev>
 References: <452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452/commits/d24f596d1205aa8834993339d55abd478182fee6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452/commits/3bb28d5be2433de0a01cd5251d5d3c4f34fb3902
 X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/cgminer/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/development/misc/amdapp-sdk/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/misc/cgminer/default.nix b/pkgs/applications/misc/cgminer/default.nix
-index 3c22f61cdc9b..8eafe55e4040 100644
---- a/pkgs/applications/misc/cgminer/default.nix
-+++ b/pkgs/applications/misc/cgminer/default.nix
-@@ -20,6 +20,15 @@ stdenv.mkDerivation rec {
-     ln -s ${amdadlsdk}/include/* ADL_SDK/
-   '';
+diff --git a/pkgs/development/misc/amdapp-sdk/default.nix b/pkgs/development/misc/amdapp-sdk/default.nix
+index 34140a900462..f47a8983f017 100644
+--- a/pkgs/development/misc/amdapp-sdk/default.nix
++++ b/pkgs/development/misc/amdapp-sdk/default.nix
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+          else "32";
  
-+  postBuild = ''
-+    gcc api-example.c -I compat/jansson -o cgminer-api
-+  '';
-+
-+  postInstall = ''
-+    cp cgminer-api $out/bin/
-+    chmod 444 $out/bin/*.cl
-+  '';
-+
-   meta = {
-     description = "CPU/GPU miner in c for bitcoin";
-     longDescription= ''
+   arch = if stdenv.system == "x86_64-linux" then "x86_64"
+-         else "i686";
++         else "x86";
+ 
+   # TODO: Add optional aparapi support
+   patches = [ ./01-remove-aparapi-samples.patch ];
