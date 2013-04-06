@@ -1,98 +1,73 @@
 From: "Jaka Hudoklin" <jakahudoklin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/13] Add amdadl-sdk
-Date: Sat, 06 Apr 2013 16:42:29 +0000
-Message-ID: <452.patch.ca6b6d00a2c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] Add cgminer
+Date: Sat, 06 Apr 2013 16:42:30 +0000
+Message-ID: <452.patch.910fdc29f8db@nixpkgs.nixlore.dev>
 In-Reply-To: <452@nixpkgs.nixlore.dev>
 References: <452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452/commits/ca6b6d00a2c65cb706c6ad917950f64caa684286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452/commits/910fdc29f8db07aa66615a236dd4f236128c0b66
 X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/misc/amdadl-sdk/default.nix | 43 ++++++++++++++++++++
- pkgs/lib/licenses.nix                        |  6 +++
- pkgs/top-level/all-packages.nix              |  1 +
- 3 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/misc/amdadl-sdk/default.nix
+ pkgs/applications/misc/cgminer/default.nix | 34 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/applications/misc/cgminer/default.nix
 
-diff --git a/pkgs/development/misc/amdadl-sdk/default.nix b/pkgs/development/misc/amdadl-sdk/default.nix
+diff --git a/pkgs/applications/misc/cgminer/default.nix b/pkgs/applications/misc/cgminer/default.nix
 new file mode 100644
-index 000000000000..8b5271296ddf
+index 000000000000..3c22f61cdc9b
 --- /dev/null
-+++ b/pkgs/development/misc/amdadl-sdk/default.nix
-@@ -0,0 +1,43 @@
-+{ fetchurl, stdenv, unzip }:
++++ b/pkgs/applications/misc/cgminer/default.nix
+@@ -0,0 +1,34 @@
++{ fetchgit, stdenv, pkgconfig, libtool, autoconf, automake, 
++  curl, ncurses, amdappsdk, amdadlsdk }:
 +
 +stdenv.mkDerivation rec {
-+  version = "4.0";
-+  name = "amdadl-sdk-${version}";
++  version = "2.11.4";
++  name = "cgminer-${version}";
 +
-+  src = fetchurl {
-+    url = "http://download2-developer.amd.com/amd/GPU/zip/ADL_SDK_${version}.zip";
-+    sha256 = "4265ee2f265b69cc39b61e10f79741c1d799f4edb71dce14a7d88509fbec0efa";
++  src = fetchgit {
++    url = "https://github.com/ckolivas/cgminer.git";
++    rev = "96c8ff5f10f2d8f0cf4d1bd889e8eeac2e4aa715";
++    sha256  = "1vf9agy4vw50cap03qig2y65hdrsdy7cknkzyagv89w5xb230r9a";
 +  };
 +
-+  buildInputs = [ unzip ];
++  buildInputs = [ autoconf automake pkgconfig libtool curl ncurses amdappsdk amdadlsdk ];
++  configureScript = "./autogen.sh";
++  configureFlags = "--enable-scrypt";
++  NIX_LDFLAGS = "-lgcc_s";
 +
-+  doCheck = false;
-+
-+  unpackPhase = ''
-+    unzip $src
-+  '';
-+
-+  buildPhase = ''
-+    #Build adlutil
-+    cd adlutil
-+    gcc main.c -o adlutil -DLINUX -ldl -I ../include/ 
-+    cd ..
-+  '';
-+
-+  installPhase = ''
-+    #Install SDK
-+    mkdir -p $out/bin
-+    cp -r include "$out/"
-+    cp "adlutil/adlutil" "$out/bin/adlutil"
-+
-+    #Fix modes
-+    chmod -R 755 "$out/bin/"
++  preConfigure = ''
++    ln -s ${amdadlsdk}/include/* ADL_SDK/
 +  '';
 +
 +  meta = {
-+    description = "API to access display driver functionality for ATI graphics cards";
-+    homepage = http://developer.amd.com/tools/graphics-development/display-library-adl-sdk/;
-+    license = stdenv.lib.licenses.amdadl;
++    description = "CPU/GPU miner in c for bitcoin";
++    longDescription= ''
++      This is a multi-threaded multi-pool GPU, FPGA and ASIC miner with ATI GPU
++      monitoring, (over)clocking and fanspeed support for bitcoin and derivative
++      coins. Do not use on multiple block chains at the same time!
++    '';
++    homepage = "https://github.com/ckolivas/cgminer";
++    license = stdenv.lib.licenses.gpl3;
 +    platforms = [ "i686-linux" "x86_64-linux" ];
 +  };
 +}
-diff --git a/pkgs/lib/licenses.nix b/pkgs/lib/licenses.nix
-index c41a0ee38339..b3804032a09f 100644
---- a/pkgs/lib/licenses.nix
-+++ b/pkgs/lib/licenses.nix
-@@ -209,5 +209,11 @@
-     fullName = "AMD License Agreement";
-     url = "http://developer.amd.com/amd-license-agreement/";
-   };
-+
-+  amdadl = {
-+    shortName = "amd-adl";
-+    fullName = "amd-adl license";
-+    url = "http://sources.gentoo.org/cgi-bin/viewvc.cgi/gentoo-x86/licenses/AMD-ADL?revision=1.1";
-+  };
- }
- 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2c79b7cc4987..c5b3bd9940e7 100644
+index c5b3bd9940e7..289bf9dfe5ef 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3048,6 +3048,7 @@ let
-     });
+@@ -6731,6 +6731,8 @@ let
+     db4 = db48;
+   };
  
-   amdappsdk = callPackage ../development/misc/amdapp-sdk { };
-+  amdadlsdk = callPackage ../development/misc/amdadl-sdk { };
- 
- 
-   ### DEVELOPMENT / TOOLS
++  cgminer = callPackage ../applications/misc/cgminer { };
++
+   bitlbee = callPackage ../applications/networking/instant-messengers/bitlbee {
+     # For some reason, TLS support is broken when using GnuTLS 3.0 (can't
+     # connect to jabber.org, for instance.)
