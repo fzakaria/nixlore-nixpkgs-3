@@ -1,15 +1,15 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] (Does not work yet) Build wxMac 2.8.12 on OS X Snow Leopard (10.6.8).
-Date: Tue, 09 Apr 2013 11:09:48 +0000
-Message-ID: <453.c16106590@nixpkgs.nixlore.dev>
-In-Reply-To: <453@nixpkgs.nixlore.dev>
-References: <453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Add amdapp-sdk, amdadl-sdk and cgminer
+Date: Tue, 09 Apr 2013 11:28:58 +0000
+Message-ID: <452.c16107295@nixpkgs.nixlore.dev>
+In-Reply-To: <452@nixpkgs.nixlore.dev>
+References: <452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453#issuecomment-16106590
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452#issuecomment-16107295
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i'll try to build this today on 10.8 and report back to you ... is there any 10.6 nix user out there who can help @fulv ?
+Wait, do not merge yet, it worked on debian using nix, but have to fix it for nixos ;)
