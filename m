@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "viric" <viric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Switch stdenv to GCC 4.8.0.
-Date: Wed, 10 Apr 2013 07:16:15 +0000
-Message-ID: <445.c16158951@nixpkgs.nixlore.dev>
-In-Reply-To: <445@nixpkgs.nixlore.dev>
-References: <445@nixpkgs.nixlore.dev>
+Subject: Re: Teeworlds segfaults
+Date: Wed, 10 Apr 2013 17:26:42 +0000
+Message-ID: <447.c16188949@nixpkgs.nixlore.dev>
+In-Reply-To: <447@nixpkgs.nixlore.dev>
+References: <447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445#issuecomment-16158951
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447#issuecomment-16188949
+X-GitHub-Login: viric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I feel that's the biggest disadvantage of PGO at the moment as it further slows down gcc's build. OTOH we should only rebuild it very rarely.
+@vcunat or @page , can you test with an intel card if it segfaults with mesa 9? I tested it with mesa 8.0.5 (newer than nixpkgs' master), and it crashes too.
+
+I wonder if it's an X ddx problem, or a mesa problem.
