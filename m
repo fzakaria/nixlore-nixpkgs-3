@@ -1,17 +1,21 @@
-From: "viric" <viric@users.noreply.github.com>
+From: "comonoid" <comonoid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Teeworlds segfaults
-Date: Wed, 10 Apr 2013 17:26:42 +0000
-Message-ID: <447.c16188949@nixpkgs.nixlore.dev>
-In-Reply-To: <447@nixpkgs.nixlore.dev>
-References: <447@nixpkgs.nixlore.dev>
+Subject: fusermount dependence (setuid?) for sshfs-fuse
+Date: Wed, 10 Apr 2013 17:29:58 +0000
+Message-ID: <458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447#issuecomment-16188949
-X-GitHub-Login: viric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458
+X-GitHub-Login: comonoid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat or @page , can you test with an intel card if it segfaults with mesa 9? I tested it with mesa 8.0.5 (newer than nixpkgs' master), and it crashes too.
+If i install a "sshfs-fuse" package without explicitly installing "fuse", i will get
+fusermount: cannot run `/nix/var/nix/profiles/default/bin/fusermount': No such file or directory
+when i try to use it.
+When i install "fuse" by hands — it can run fusermount and all works fine as it should.
 
-I wonder if it's an X ddx problem, or a mesa problem.
+jack_c says: Well, the problem is that fusermount _needs_ to be setuid.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/458
