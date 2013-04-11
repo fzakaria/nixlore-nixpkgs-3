@@ -1,17 +1,17 @@
-From: "comonoid" <comonoid@users.noreply.github.com>
+From: "cpages" <cpages@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fusermount dependence (setuid?) for sshfs-fuse
-Date: Thu, 11 Apr 2013 07:15:28 +0000
-Message-ID: <458.c16219993@nixpkgs.nixlore.dev>
-In-Reply-To: <458@nixpkgs.nixlore.dev>
-References: <458@nixpkgs.nixlore.dev>
+Subject: Re: Teeworlds segfaults
+Date: Thu, 11 Apr 2013 10:21:33 +0000
+Message-ID: <447.c16226715@nixpkgs.nixlore.dev>
+In-Reply-To: <447@nixpkgs.nixlore.dev>
+References: <447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458#issuecomment-16219993
-X-GitHub-Login: comonoid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447#issuecomment-16226715
+X-GitHub-Login: cpages
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What about adding fuse by default in nixos?
+As I commented on irc, it works for me in x-updates branch (mesa-9.1). I tested with master (from channel) and it indeed segfaults there. All this tested on an intel laptop.
 
-I don't know if it's a good decision. But at least it's not bad ;-)
+@viric I'm cpages here, not page ;) (so I didn't see you citing me until now)
