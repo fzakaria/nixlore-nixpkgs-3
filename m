@@ -1,15 +1,24 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "MarcWeber" <MarcWeber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dbus modularization
-Date: Thu, 11 Apr 2013 13:20:44 +0000
-Message-ID: <448.merged.1365686444@nixpkgs.nixlore.dev>
-In-Reply-To: <448@nixpkgs.nixlore.dev>
-References: <448@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] make useradd -m create ~/.bashrc as file, not as symlink pointing to the store
+Date: Thu, 11 Apr 2013 14:25:49 +0000
+Message-ID: <459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459
+X-GitHub-Login: MarcWeber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into x-updates as f9c5bd7a48e0fd53fa3f4c6d024ef91ac3c2799a.
+For /etc/skel/\* files put file contents into user directories rather than
+"symlinks". This way users can edit their .bashrc files.
+
+This small patch works fine with the multi-shell-support topic branch found on
+my github page which rewrites .bashrc and similar files to source /etc/ files.
+Thus users can opt-out or set options - still following system updates.
+
+Signed-off-by: Marc Weber marco-oweber@gmx.de
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/459
+base-commit: 7f8ecc65ac5d1950bf23147c5096b104c7c13992
