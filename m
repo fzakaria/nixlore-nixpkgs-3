@@ -1,28 +1,20 @@
-From: "chaoflow" <chaoflow@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: make pythonPackages self-referential
-Date: Sat, 13 Apr 2013 06:53:13 +0000
-Message-ID: <463@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add cleanupCmds option to pkgs.myEnvFun
+Date: Sat, 13 Apr 2013 17:13:32 +0000
+Message-ID: <464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463
-X-GitHub-Login: chaoflow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-in python-packages.nix:
+This option allows the user to specify commands to run when the shell
+exits. This can be used to cleanup operations done in `extraCmds'.
 
-```
-buildInputs = [ pythonPackages.nose ];
-```
-
-instead of:
-
-```
-buildInputs = [ nose ];
-```
-
-I think this was suggested by @shlevy a while ago and to my knowledge offers greater flexibility in changing what dependencies are used after pythonPackages has been assembled.
+Please notice that the 'trap' approach required me to remove the `exec' in front of @shell@ in loadenv.sh. I don't think this is a problem, but it might be for special use cases.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/463
+GitHub: https://github.com/NixOS/nixpkgs/pull/464
+base-commit: 50f3625f7024b6115c531ea8a9b850ceeb6e4220
