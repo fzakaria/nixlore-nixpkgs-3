@@ -1,24 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "MarcWeber" <MarcWeber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Plymouth: Work in Progress (not ready to be merged)
-Date: Fri, 12 Apr 2013 11:25:34 +0000
-Message-ID: <460.c16287910@nixpkgs.nixlore.dev>
-In-Reply-To: <460@nixpkgs.nixlore.dev>
-References: <460@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] experimental/ati
+Date: Sat, 13 Apr 2013 01:16:28 +0000
+Message-ID: <462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460#issuecomment-16287910
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462
+X-GitHub-Login: MarcWeber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Cool :-)
->
-> Indeed.
-> But if I remember correctly, systemd was supposed to make waiting-screens
-> obsolete. No need to see a percentage bar _or_ the CLI [FAIL/DONE] stuff
-> if it takes < 2sec, you wouldn't be able to read it anyway.
+ati-proprietary patches update, eg making blender run without failing due to missing libXext
 
-I have no idea about SSDs, but on a HDD Systemd gave me no improvement
-in performance. I woun't use plymouth anyway, but boot sequence is still
-not quick.
+one one line patch by Jaka Hudoklin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/462
+base-commit: 23a53b8dfa6e5e5173f8650e68b7593a3af6e6c6
