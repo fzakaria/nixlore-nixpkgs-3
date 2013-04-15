@@ -1,15 +1,21 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Davorak" <Davorak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] premake: bump to version 4.3
-Date: Mon, 15 Apr 2013 21:19:08 +0000
-Message-ID: <456.c16412052@nixpkgs.nixlore.dev>
-In-Reply-To: <456@nixpkgs.nixlore.dev>
-References: <456@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Addded support for ./doc, ./lib files, added (pre|post)Install support.
+Date: Mon, 15 Apr 2013 21:21:45 +0000
+Message-ID: <466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456#issuecomment-16412052
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466
+X-GitHub-Login: Davorak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Premake is a build system generator. It creates makefiles++. All examples on their homepage uses "premake4",  so I guess that is the name the author(s) meant for it. Maybe they changed much from 3 to 4 and want users to be aware of the change?
+With this commit ghc-wrappers will add ghc's documentation to
+./nix-profile. ${ghc.version} is appended to the default documenation
+folder so multiple ghc versions will not clobber each other.
+
+Added support for preInstall and postInstall hooks.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/466
+base-commit: e60cb1713f85b8fba7034a04ee25c1fc95ce7636
