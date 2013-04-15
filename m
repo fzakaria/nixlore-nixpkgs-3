@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: make pythonPackages self-referential
-Date: Sun, 14 Apr 2013 19:09:39 +0000
-Message-ID: <463.c16357271@nixpkgs.nixlore.dev>
-In-Reply-To: <463@nixpkgs.nixlore.dev>
-References: <463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Upgrade bitlbee to 3.2
+Date: Mon, 15 Apr 2013 06:02:39 +0000
+Message-ID: <461.merged.1366005759@nixpkgs.nixlore.dev>
+In-Reply-To: <461@nixpkgs.nixlore.dev>
+References: <461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463#issuecomment-16357271
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In haskell-packages.nix, we use the name `self` to refer to the final package set. I would suggest that name for python-packages.nix, too, because it's much shorter than "pythonPackage" while still being quite expressive.
+Merged into master as 2974309fbdd5ecfb03f14e33b73a406bf09f410f.
