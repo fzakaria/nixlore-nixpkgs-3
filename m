@@ -1,51 +1,56 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] librsvg: major update
-Date: Thu, 18 Apr 2013 03:07:51 +0000
-Message-ID: <469.patch.57248e25e6e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] add libpaper
+Date: Thu, 18 Apr 2013 03:07:52 +0000
+Message-ID: <469.patch.a4709b8cd6a4@nixpkgs.nixlore.dev>
 In-Reply-To: <469@nixpkgs.nixlore.dev>
 References: <469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469/commits/57248e25e6e51256e34a8e816987a4047bee853b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469/commits/a4709b8cd6a43f7b816e1fc3cea46d6e79d60bea
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/librsvg/default.nix | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+ pkgs/development/libraries/libpaper/default.nix | 17 +++++++++++++++++
+ pkgs/top-level/all-packages.nix                 |  2 ++
+ 2 files changed, 19 insertions(+)
+ create mode 100644 pkgs/development/libraries/libpaper/default.nix
 
-diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
-index 3f84a69e3f46..772bae24dabe 100644
---- a/pkgs/development/libraries/librsvg/default.nix
-+++ b/pkgs/development/libraries/librsvg/default.nix
-@@ -1,16 +1,22 @@
--{stdenv, fetchurl, pkgconfig, libxml2, libgsf, bzip2, glib, gtk, libcroco}:
-+{ stdenv, fetchurl, pkgconfig, libxml2, libgsf, bzip2, glib, gtk, libcroco
-+, gdk_pixbuf, gobjectIntrospection?null, enableIntrospection?false }:
- 
--stdenv.mkDerivation {
--  name = "librsvg-2.34.2";
-+# no introspection by default, it's too big
+diff --git a/pkgs/development/libraries/libpaper/default.nix b/pkgs/development/libraries/libpaper/default.nix
+new file mode 100644
+index 000000000000..9505a6cf052f
+--- /dev/null
++++ b/pkgs/development/libraries/libpaper/default.nix
+@@ -0,0 +1,17 @@
++{ stdenv, fetchurl }:
 +
 +stdenv.mkDerivation rec {
-+  name = "librsvg-2.36.4";
- 
-   src = fetchurl {
--    url = mirror://gnome/sources/librsvg/2.34/librsvg-2.34.2.tar.xz;
--    sha256 = "0r24xr10chmz4l3ka2zy9c2245s7svzljbw9nrda3h44bcr03rsx";
-+    url = "mirror://gnome/sources/librsvg/2.36/${name}.tar.xz";
-+    sha256 = "1hp6325gdkzx8yqn2d2r915ak3k6hfshjjh0sc54z3vr0i99688h";
-   };
--  buildInputs = [ libxml2 libgsf bzip2 libcroco ];
-+  buildInputs = [ libxml2 libgsf bzip2 libcroco gdk_pixbuf ]
-+    ++ stdenv.lib.optional enableIntrospection [gobjectIntrospection];
-   propagatedBuildInputs = [ glib gtk ];
-   buildNativeInputs = [ pkgconfig ];
- 
-+  configureFlags = ["--enable-introspection=auto"];
++  version = "1.1.24";
++  name = "libpaper-${version}";
 +
-   # It wants to add loaders and update the loaders.cache in gdk-pixbuf
-   # Patching the Makefiles to it creates rsvg specific loaders and the
-   # relevant loader.cache here.
++  src = fetchurl {
++    url = "mirror://debian/pool/main/libp/libpaper/libpaper_${version}.tar.gz";
++    sha256 = "0zhcx67afb6b5r936w5jmaydj3ks8zh83n9rm5sv3m3k8q8jib1q";
++  };
++
++  meta = {
++    description = "Library for handling paper characteristics";
++    homepage = "http://packages.debian.org/unstable/source/libpaper";
++    license = "GPLv2";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f78b3d8669ee..e6f538fe873e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4427,6 +4427,8 @@ let
+   libpng_apng = callPackage ../development/libraries/libpng/libpng-apng.nix { };
+   libpng12 = callPackage ../development/libraries/libpng/12.nix { };
+ 
++  libpaper = callPackage ../development/libraries/libpaper { };
++
+   libproxy = callPackage ../development/libraries/libproxy { };
+ 
+   libpseudo = callPackage ../development/libraries/libpseudo { };
