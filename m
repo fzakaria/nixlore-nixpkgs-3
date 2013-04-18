@@ -1,87 +1,46 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] unify intltool
-Date: Thu, 18 Apr 2013 03:08:00 +0000
-Message-ID: <469.patch.38ee738b8a39@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] intltool: add propagated gettext
+Date: Thu, 18 Apr 2013 03:08:01 +0000
+Message-ID: <469.patch.efd432e86263@nixpkgs.nixlore.dev>
 In-Reply-To: <469@nixpkgs.nixlore.dev>
 References: <469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469/commits/38ee738b8a39950bc4b2429daee0deb93134a0be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469/commits/efd432e8626314646a30300bf3e91920fc35b817
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IMHO:
-	- It's no longer GNOME package.
-	- It seems best for everyone to use the newest version.
 ---
- pkgs/desktops/gnome-2/default.nix                   |  2 --
- pkgs/desktops/gnome-2/platform/intltool/default.nix | 13 -------------
- .../tools/misc/intltool/default.upstream            |  2 +-
- pkgs/top-level/all-packages.nix                     |  4 +---
- 4 files changed, 2 insertions(+), 19 deletions(-)
- delete mode 100644 pkgs/desktops/gnome-2/platform/intltool/default.nix
+ pkgs/development/tools/misc/intltool/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-2/default.nix b/pkgs/desktops/gnome-2/default.nix
-index 38ae4c015342..3d76ba72daeb 100644
---- a/pkgs/desktops/gnome-2/default.nix
-+++ b/pkgs/desktops/gnome-2/default.nix
-@@ -29,8 +29,6 @@
- 
-   libgtkhtml = callPackage ./platform/libgtkhtml { };
- 
--  intltool = callPackage ./platform/intltool { };
--
-   GConf = callPackage ./platform/GConf { };
- 
-   gconfmm = callPackage ./platform/gconfmm { };
-diff --git a/pkgs/desktops/gnome-2/platform/intltool/default.nix b/pkgs/desktops/gnome-2/platform/intltool/default.nix
-deleted file mode 100644
-index 51eaa4a2cf48..000000000000
---- a/pkgs/desktops/gnome-2/platform/intltool/default.nix
-+++ /dev/null
-@@ -1,13 +0,0 @@
--{stdenv, fetchurl, pkgconfig, perl, perlXMLParser, gettext}:
--
+diff --git a/pkgs/development/tools/misc/intltool/default.nix b/pkgs/development/tools/misc/intltool/default.nix
+index 0ca8b6eb0714..b2a400a61891 100644
+--- a/pkgs/development/tools/misc/intltool/default.nix
++++ b/pkgs/development/tools/misc/intltool/default.nix
+@@ -1,4 +1,4 @@
+-{stdenv, fetchurl, perl, perlXMLParser}:
++{ stdenv, fetchurl, perl, perlXMLParser, gettext }:
+ let
+   s = # Generated upstream information
+   rec {
+@@ -12,12 +12,15 @@ let
+   propagatedBuildInputs = [perl perlXMLParser];
+   buildInputs = [];
+   in
 -stdenv.mkDerivation rec {
--  name = "intltool-0.40.6";
--
--  src = fetchurl {
--    url = mirror://gnome/sources/intltool/0.40/intltool-0.40.6.tar.bz2;
--    sha256 = "0r1vkvy5xzqk01yl6a0xlrry39bra24alkrx6279b77hc62my7jd";
--  };
--
--  buildInputs = [ pkgconfig ];
--  propagatedBuildInputs = [ perl perlXMLParser gettext ];
--}
-diff --git a/pkgs/development/tools/misc/intltool/default.upstream b/pkgs/development/tools/misc/intltool/default.upstream
-index 4a2965b036af..323bf21f45a1 100644
---- a/pkgs/development/tools/misc/intltool/default.upstream
-+++ b/pkgs/development/tools/misc/intltool/default.upstream
-@@ -1,2 +1,2 @@
--attribute_name intltool_standalone
-+attribute_name intltool
- url https://launchpad.net/intltool/+download
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index eec9d9e17897..499a8bf5c0b5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4043,8 +4043,7 @@ let
- 
-   inteltbb = callPackage ../development/libraries/intel-tbb { };
- 
--  intltool = gnome.intltool;
--  intltool_standalone = callPackage ../development/tools/misc/intltool {};
-+  intltool = callPackage ../development/tools/misc/intltool { };
- 
-   irrlicht3843 = callPackage ../development/libraries/irrlicht { };
- 
-@@ -6772,7 +6771,6 @@ let
- 
-   compiz = callPackage ../applications/window-managers/compiz {
-     inherit (gnome) GConf ORBit2;
--    intltool = intltool_standalone;
++stdenv.mkDerivation {
+   inherit (s) name version;
+   src = fetchurl {
+     inherit (s) url sha256;
    };
+-  inherit propagatedBuildInputs buildInputs;
++  inherit buildInputs;
++
++  # not needed by intltool itself but (probably) needed for its usage
++  propagatedBuildInputs = propagatedBuildInputs ++ [ gettext ];
  
-   coriander = callPackage ../applications/video/coriander {
+   meta = {
+     description = "Translation helper tool";
