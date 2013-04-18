@@ -1,37 +1,36 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] glib: minor update
-Date: Thu, 18 Apr 2013 03:07:48 +0000
-Message-ID: <469.patch.efc28fb18e5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] gtk2: minor update
+Date: Thu, 18 Apr 2013 03:07:49 +0000
+Message-ID: <469.patch.515f2af7d6d6@nixpkgs.nixlore.dev>
 In-Reply-To: <469@nixpkgs.nixlore.dev>
 References: <469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469/commits/efc28fb18e5a5b8612aedca617cfb168ae30db95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469/commits/515f2af7d6d6ab1e3bea169e2b89d9f686df9106
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also needed for the updated cairo
 ---
- pkgs/development/libraries/glib/2.34.x.nix | 4 ++--
+ pkgs/development/libraries/gtk+/2.24.x.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/glib/2.34.x.nix b/pkgs/development/libraries/glib/2.34.x.nix
-index 7fb61ac20e23..2c5028427f87 100644
---- a/pkgs/development/libraries/glib/2.34.x.nix
-+++ b/pkgs/development/libraries/glib/2.34.x.nix
-@@ -12,11 +12,11 @@
- #       $out/bin/gtester-report' to postInstall if this is solved
+diff --git a/pkgs/development/libraries/gtk+/2.24.x.nix b/pkgs/development/libraries/gtk+/2.24.x.nix
+index 2bf657e04e77..032075fd80f1 100644
+--- a/pkgs/development/libraries/gtk+/2.24.x.nix
++++ b/pkgs/development/libraries/gtk+/2.24.x.nix
+@@ -8,11 +8,11 @@ assert xineramaSupport -> xlibs.libXinerama != null;
+ assert cupsSupport -> cups != null;
  
- stdenv.mkDerivation (rec {
--  name = "glib-2.34.0";
-+  name = "glib-2.34.3";
+ stdenv.mkDerivation rec {
+-  name = "gtk+-2.24.13";
++  name = "gtk+-2.24.14";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/glib/2.34/${name}.tar.xz";
--    sha256 = "f69b112f8848be35139d9099b62bc81649241f78f6a775516f0d4c9b47f65144";
-+    sha256 = "19sq4rhl2vr8ikjvl8qh51vr38yqfhbkb3imi2s6ac5rgkwcnpw5";
+     url = "mirror://gnome/sources/gtk+/2.24/${name}.tar.xz";
+-    sha256 = "35e1a01e46b02970b02ee9f299390d0aa57c1215ad2667bcd584b72f4ea6513d";
++    sha256 = "8bd1b8b511a3004e8972badf467ce829e6855cdff15540b9344dc934c68008ac";
    };
  
-   # configure script looks for d-bus but it is only needed for tests
+   enableParallelBuilding = true;
