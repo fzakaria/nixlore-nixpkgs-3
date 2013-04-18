@@ -1,53 +1,43 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] meshlab: fix forgotten qt47
-Date: Thu, 18 Apr 2013 03:08:32 +0000
-Message-ID: <469.patch.4c4e3f0ada5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] libpng: major update to 1.6, enable the check phase
+Date: Thu, 18 Apr 2013 03:08:33 +0000
+Message-ID: <469.patch.364a853c9994@nixpkgs.nixlore.dev>
 In-Reply-To: <469@nixpkgs.nixlore.dev>
 References: <469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469/commits/4c4e3f0ada5f876dd79703a7beafc01b24e7839d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469/commits/364a853c999404241710da19fc2957fd30861fcc
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It builds on my machine, we'll see what other packages say on it.
 ---
- pkgs/applications/graphics/meshlab/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix                | 4 +---
- 2 files changed, 3 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/libpng/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/graphics/meshlab/default.nix b/pkgs/applications/graphics/meshlab/default.nix
-index a811d759f7eb..7151fc7af5c4 100644
---- a/pkgs/applications/graphics/meshlab/default.nix
-+++ b/pkgs/applications/graphics/meshlab/default.nix
-@@ -1,4 +1,4 @@
--{stdenv, fetchurl, qt, bzip2, lib3ds, levmar, muparser, unzip}:
-+{stdenv, fetchurl, qt4, bzip2, lib3ds, levmar, muparser, unzip}:
+diff --git a/pkgs/development/libraries/libpng/default.nix b/pkgs/development/libraries/libpng/default.nix
+index 179c87005b01..db43f27e5af2 100644
+--- a/pkgs/development/libraries/libpng/default.nix
++++ b/pkgs/development/libraries/libpng/default.nix
+@@ -3,15 +3,17 @@
+ assert zlib != null;
  
  stdenv.mkDerivation rec {
-   name = "meshlab-1.3.2";
-@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
+-  name = "libpng-1.5.14";
++  name = "libpng-1.6.0";
  
-   sourceRoot = ".";
+   src = fetchurl {
+     url = "mirror://sourceforge/libpng/${name}.tar.xz";
+-    sha256 = "0m3vz3gig7s63zanq5b1dgb5ph12qm0cylw4g4fbxlsq3f74hn8l";
++    sha256 = "0yxr8hwmj57krqm14k636nnsgdzsryx9iwjzdfah6fq8449w64sy";
+   };
  
--  buildInputs = [ qt unzip ];
-+  buildInputs = [ qt4 unzip ];
+   propagatedBuildInputs = [ zlib ];
+ 
++  doCheck = true;
++
+   passthru = { inherit zlib; };
  
    meta = {
-     description = "System for the processing and editing of unstructured 3D triangular meshes";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fbc7e31e0e36..72db87de9e9c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7482,9 +7482,7 @@ let
- 
-   merkaartor = callPackage ../applications/misc/merkaartor { };
- 
--  meshlab = callPackage ../applications/graphics/meshlab {
--    qt = qt47;
--  };
-+  meshlab = callPackage ../applications/graphics/meshlab { };
- 
-   mhwaveedit = callPackage ../applications/audio/mhwaveedit {};
- 
