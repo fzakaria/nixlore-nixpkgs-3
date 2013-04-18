@@ -1,50 +1,31 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] libpng15: use it by some packages to fix build
-Date: Thu, 18 Apr 2013 03:08:39 +0000
-Message-ID: <469.patch.2f8616cc2eaf@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] python3: fix libPrefix passthru
+Date: Thu, 18 Apr 2013 03:08:40 +0000
+Message-ID: <469.patch.dbcdc27e03b7@nixpkgs.nixlore.dev>
 In-Reply-To: <469@nixpkgs.nixlore.dev>
 References: <469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469/commits/2f8616cc2eafd1c5235fdc1011ac381b670eb81d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469/commits/dbcdc27e03b7f44a48519fc9a3530e42032719c4
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/development/interpreters/python/3.2/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ad6abc474305..36b8a9e584e9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4579,13 +4579,14 @@ let
- 
-   liquidwar = builderDefsPackage ../games/liquidwar {
-     inherit (xlibs) xproto libX11 libXrender;
--    inherit gmp mesa libjpeg libpng
-+    inherit gmp mesa libjpeg
-       expat gettext perl
-       SDL SDL_image SDL_mixer SDL_ttf
-       curl sqlite
-       libogg libvorbis
-       ;
--   guile = guile_1_8;
-+    guile = guile_1_8;
-+    libpng = libpng15; # 0.0.13 needs libpng 1.2--1.5
+diff --git a/pkgs/development/interpreters/python/3.2/default.nix b/pkgs/development/interpreters/python/3.2/default.nix
+index 64442f2e35b6..8600c5b9c820 100644
+--- a/pkgs/development/interpreters/python/3.2/default.nix
++++ b/pkgs/development/interpreters/python/3.2/default.nix
+@@ -58,7 +58,7 @@ stdenv.mkDerivation {
+     readlineSupport = readline != null;
+     opensslSupport = openssl != null;
+     tkSupport = (tk != null) && (tcl != null) && (libX11 != null) && (xproto != null);
+-    libPrefix = "python${majorVersion}";
++    libPrefix = "python${majorVersion}m";
    };
  
-   log4cxx = callPackage ../development/libraries/log4cxx { };
-@@ -6212,7 +6213,9 @@ let
- 
-   nettools = callPackage ../os-specific/linux/net-tools { };
- 
--  neverball = callPackage ../games/neverball { };
-+  neverball = callPackage ../games/neverball {
-+    libpng = libpng15;
-+  };
- 
-   numactl = callPackage ../os-specific/linux/numactl { };
- 
+   enableParallelBuilding = true;
