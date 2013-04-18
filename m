@@ -1,48 +1,62 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] tulip: update to fix compilation with libpng-1.6
-Date: Thu, 18 Apr 2013 03:08:37 +0000
-Message-ID: <469.patch.c55f5ae19d7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] libpng: reintroduce 1.5, some pkgs need older
+Date: Thu, 18 Apr 2013 03:08:38 +0000
+Message-ID: <469.patch.64fd0379c8b1@nixpkgs.nixlore.dev>
 In-Reply-To: <469@nixpkgs.nixlore.dev>
 References: <469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469/commits/c55f5ae19d7a616dece853e4988812d37496c0c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469/commits/64fd0379c8b19d823c17c40fe545136f6377e2d5
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/misc/tulip/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/libpng/15.nix | 24 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  1 +
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/libraries/libpng/15.nix
 
-diff --git a/pkgs/applications/science/misc/tulip/default.nix b/pkgs/applications/science/misc/tulip/default.nix
-index 52b93c8e1742..0ea871260fda 100644
---- a/pkgs/applications/science/misc/tulip/default.nix
-+++ b/pkgs/applications/science/misc/tulip/default.nix
-@@ -1,13 +1,13 @@
- { fetchurl, stdenv, libxml2, freetype, mesa, glew, qt4
- , cmake, makeWrapper, libjpeg }:
+diff --git a/pkgs/development/libraries/libpng/15.nix b/pkgs/development/libraries/libpng/15.nix
+new file mode 100644
+index 000000000000..b2a09254782e
+--- /dev/null
++++ b/pkgs/development/libraries/libpng/15.nix
+@@ -0,0 +1,24 @@
++{ stdenv, fetchurl, zlib }:
++
++assert zlib != null;
++
++stdenv.mkDerivation rec {
++  name = "libpng-1.5.14";
++
++  src = fetchurl {
++    url = "mirror://sourceforge/libpng/${name}.tar.xz";
++    sha256 = "0m3vz3gig7s63zanq5b1dgb5ph12qm0cylw4g4fbxlsq3f74hn8l";
++  };
++
++  propagatedBuildInputs = [ zlib ];
++
++  doCheck = true;
++
++  passthru = { inherit zlib; };
++
++  meta = {
++    description = "The official reference implementation for the PNG file format";
++    homepage = http://www.libpng.org/pub/png/libpng.html;
++    license = "free-non-copyleft"; # http://www.libpng.org/pub/png/src/libpng-LICENSE.txt
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a13794cd9d41..ad6abc474305 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4431,6 +4431,7 @@ let
+   libpng = callPackage ../development/libraries/libpng { };
+   libpng_apng = callPackage ../development/libraries/libpng/libpng-apng.nix { };
+   libpng12 = callPackage ../development/libraries/libpng/12.nix { };
++  libpng15 = callPackage ../development/libraries/libpng/15.nix { };
  
--let version = "3.7.0"; in
-+let version = "4.1.0"; in
- stdenv.mkDerivation rec {
-   name = "tulip-${version}";
+   libpaper = callPackage ../development/libraries/libpaper { };
  
-   src = fetchurl {
--    url = "mirror://sourceforge/auber/tulip/tulip-3.7.0/${name}-src.tar.gz";
--    sha256 = "150fj9pdxblvl5sby61cb2kq98r6h8yljk3vq5xizn198d3fz4jq";
-+    url = "mirror://sourceforge/auber/${name}_src.tar.gz";
-+    sha256 = "1js1f8xdm9g2m66xbhfxa8ixzw6h4gjynxsm83p54l3i0hs3biig";
-   };
- 
-   buildInputs = [ libxml2 freetype glew mesa qt4 libjpeg ];
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
-   doCheck = false;
- 
-   meta = {
--    description = "Tulip, a visualization framework for the analysis and visualization of relational data";
-+    description = "A visualization framework for the analysis and visualization of relational data";
- 
-     longDescription =
-       '' Tulip is an information visualization framework dedicated to the
