@@ -1,15 +1,35 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] Merge branch stdenv-updates into x-updates
-Date: Thu, 18 Apr 2013 03:08:50 +0000
-Message-ID: <469.patch.0d72174dbd7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] mesa: add some missing buildInputs (failed in new stdenv)
+Date: Thu, 18 Apr 2013 03:08:51 +0000
+Message-ID: <469.patch.ed740f4c95e5@nixpkgs.nixlore.dev>
 In-Reply-To: <469@nixpkgs.nixlore.dev>
 References: <469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469/commits/0d72174dbd7b3d8f01f7c369059854eee9d1346f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469/commits/ed740f4c95e5b806623198db1ee674adbf083c31
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 0d72174dbd7b3d8f01f7c369059854eee9d1346f is a merge and has no patch of its own.]
+---
+ pkgs/development/libraries/mesa/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index 374fd7ffbc9a..4516f1aa977e 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -30,8 +30,10 @@ stdenv.mkDerivation {
+     # Texture floats are patented, see docs/patents.txt
+     + stdenv.lib.optionalString enableTextureFloats " --enable-texture-float";
+ 
+-  buildInputs = [ expat libdrm libXxf86vm libXfixes libXdamage glproto dri2proto
+-    libxml2Python libX11 libXext libxcb libXt udev llvm ];
++  buildInputs = [
++    autoconf automake libtool expat libxml2Python udev llvm
++    libdrm libXxf86vm libXfixes libXdamage glproto dri2proto libX11 libXext libxcb libXt
++  ];
+ 
+   nativeBuildInputs = [ pkgconfig python makedepend file flex bison ];
+ 
