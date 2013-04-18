@@ -1,44 +1,63 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] minor poppler-data update
-Date: Thu, 18 Apr 2013 03:07:40 +0000
-Message-ID: <469.patch.319b6f77ca4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] libtiff: major update to 4.*
+Date: Thu, 18 Apr 2013 03:07:41 +0000
+Message-ID: <469.patch.570b0f8c549b@nixpkgs.nixlore.dev>
 In-Reply-To: <469@nixpkgs.nixlore.dev>
 References: <469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469/commits/319b6f77ca4a27f5df6d041480b012891b2b841e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469/commits/570b0f8c549b7989a838081fc7d3515cd9be16e0
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also minor modification of ghostscript to work with it.
 ---
- pkgs/data/misc/poppler-data/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libtiff/default.nix | 6 +++---
+ pkgs/misc/ghostscript/default.nix              | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/data/misc/poppler-data/default.nix b/pkgs/data/misc/poppler-data/default.nix
-index 14a41cf84fc9..9e2679c04380 100644
---- a/pkgs/data/misc/poppler-data/default.nix
-+++ b/pkgs/data/misc/poppler-data/default.nix
-@@ -1,11 +1,11 @@
- { fetchurl, stdenv, cmake }:
+diff --git a/pkgs/development/libraries/libtiff/default.nix b/pkgs/development/libraries/libtiff/default.nix
+index ba5966d13d4b..e073717de568 100644
+--- a/pkgs/development/libraries/libtiff/default.nix
++++ b/pkgs/development/libraries/libtiff/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchurl, zlib, libjpeg }:
+ 
+-let version = "3.9.7"; in
++let version = "4.0.3"; in
  
  stdenv.mkDerivation rec {
--  name = "poppler-data-0.4.5";
-+  name = "poppler-data-0.4.6";
- 
-   src = fetchurl {
-     url = "http://poppler.freedesktop.org/${name}.tar.gz";
--    sha256 = "1zbh1zd083wfwrcw7vxc2bn32h42y6iyh24syxcb3r5ggd2vr41i";
-+    sha256 = "1yhaz74b50hjkz3ii077kmq3qg3p3kdyxm33cv6r1njvz8fr01pk";
+   name = "libtiff-${version}";
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+       [ "ftp://ftp.remotesensing.org/pub/libtiff/tiff-${version}.tar.gz"
+         "http://download.osgeo.org/libtiff/tiff-${version}.tar.gz"
+       ];
+-    sha256 = "0spg1hr5rsrmg88sfzb05qnf0haspq7r5hvdkxg5zib1rva4vmpm";
++    sha256 = "0wj8d1iwk9vnpax2h29xqc2hwknxg3s0ay2d5pxkg59ihbifn6pa";
    };
  
-   buildInputs = [ cmake ];
-@@ -23,6 +23,7 @@ stdenv.mkDerivation rec {
-     homepage = http://poppler.freedesktop.org/;
-     description = "Encoding files for Poppler, a PDF rendering library";
-     platforms = stdenv.lib.platforms.all;
-+    license = "free"; # more free licenses combined
-     maintainers = [ stdenv.lib.maintainers.urkud ];
+   propagatedBuildInputs = [ zlib libjpeg ];
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = {
+     description = "Library and utilities for working with the TIFF image file format";
+-    homepage = http://www.libtiff.org/;
++    homepage = http://www.remotesensing.org/libtiff/;
+     license = "bsd";
    };
  }
+diff --git a/pkgs/misc/ghostscript/default.nix b/pkgs/misc/ghostscript/default.nix
+index ac171b2ff814..8a7b32fcf975 100644
+--- a/pkgs/misc/ghostscript/default.nix
++++ b/pkgs/misc/ghostscript/default.nix
+@@ -92,7 +92,7 @@ stdenv.mkDerivation rec {
+     makeFlagsArray=(CUPSSERVERBIN=$out/lib/cups CUPSSERVERROOT=$out/etc/cups CUPSDATA=$out/share/cups)
+   '' + stdenv.lib.optionalString (variant ? preConfigure) variant.preConfigure;
+ 
+-  configureFlags =
++  configureFlags = [ "--with-system-libtiff" ] ++
+     (if x11Support then [ "--with-x" ] else [ "--without-x" ]) ++
+     (if cupsSupport then [ "--enable-cups" "--with-install-cups" ] else [ "--disable-cups" ]);
+ 
