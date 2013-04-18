@@ -1,46 +1,31 @@
 From: "Antono Vasiljev" <self@antono.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] GNOME3: at-spi2-atk (TODO: deal with gschemas.compiled conflict)
-Date: Thu, 18 Apr 2013 03:07:15 +0000
-Message-ID: <469.patch.cd7027bdaecd@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] GNOME3: Low prio for atk
+Date: Thu, 18 Apr 2013 03:07:16 +0000
+Message-ID: <469.patch.9df88a047238@nixpkgs.nixlore.dev>
 In-Reply-To: <469@nixpkgs.nixlore.dev>
 References: <469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469/commits/cd7027bdaecda32b83805b0f336bbfee0f2fadc2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469/commits/9df88a047238b253ddfbfdace2c9f76712b8941a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../desktops/gnome-3/core/at-spi2-atk/default.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ pkgs/desktops/gnome-3/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/at-spi2-atk/default.nix b/pkgs/desktops/gnome-3/core/at-spi2-atk/default.nix
-index a26928fadf71..12b4c08cc6d1 100644
---- a/pkgs/desktops/gnome-3/core/at-spi2-atk/default.nix
-+++ b/pkgs/desktops/gnome-3/core/at-spi2-atk/default.nix
-@@ -1,14 +1,17 @@
- { stdenv, fetchurl, python, pkgconfig, popt, atk, libX11, libICE, xlibs, libXi
--, intltool, dbus_glib }:
-+, intltool, dbus_glib, gnome3, libSM }:
+diff --git a/pkgs/desktops/gnome-3/default.nix b/pkgs/desktops/gnome-3/default.nix
+index b9558fa7ec69..f35a4f40d91f 100644
+--- a/pkgs/desktops/gnome-3/default.nix
++++ b/pkgs/desktops/gnome-3/default.nix
+@@ -8,7 +8,7 @@
  
--stdenv.mkDerivation {
--  name = "at-spi2-atk-2.5.3";
-+stdenv.mkDerivation rec {
-+  versionMajor = "2.5";
-+  versionMinor = "4";
-+  moduleName   = "at-spi2-atk";
-+  name = "${moduleName}-${versionMajor}.${versionMinor}";
+ #### Core (http://ftp.acc.umu.se/pub/GNOME/core/)
  
-   src = fetchurl {
--    url = mirror://gnome/sources/at-spi2-atk/2.5/at-spi2-atk-2.5.3.tar.xz;
--    sha256 = "16y6q0v3va7r77ns1r6w4mg3rvyxmnyzx1b3n0wqjzmqkd8avgmx";
-+    url = "mirror://gnome/sources/${moduleName}/${versionMajor}/${name}.tar.xz";
-+    sha256 = "1bl5jl644slf5mmnr4z7xj433prvjjpgmv9rdmxdny23j08qa8vs";
-   };
+-  at_spi2_atk = callPackage ./core/at-spi2-atk { };
++  at_spi2_atk = lib.lowPrio (callPackage ./core/at-spi2-atk { });
  
-   buildInputs = [ python pkgconfig popt atk libX11 libICE xlibs.libXtst libXi
--                  intltool dbus_glib ];
-+                  intltool dbus_glib gnome3.at_spi2_core libSM ];
- }
+   at_spi2_core = callPackage ./core/at-spi2-core { };
+ 
