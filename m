@@ -1,58 +1,70 @@
 From: =?utf-8?q?Carles_Pag=C3=A8s?= <page@cubata.homelinux.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] Add support for gl backend to cairo.
-Date: Thu, 18 Apr 2013 03:07:25 +0000
-Message-ID: <469.patch.660c96b6dfd2@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] Add Weston 1.0.2.
+Date: Thu, 18 Apr 2013 03:07:26 +0000
+Message-ID: <469.patch.b60d016a0ad5@nixpkgs.nixlore.dev>
 In-Reply-To: <469@nixpkgs.nixlore.dev>
 References: <469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469/commits/660c96b6dfd2248175523e593f9b91ac91e9cddb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469/commits/b60d016a0ad58566381dd331c75a83dd8914fbd0
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is also needed for the Weston compositor.
+Currently doesn't build. I have to further investigate but there seems to be a
+missing file from the tarball.
 ---
- pkgs/development/libraries/cairo/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ .../window-managers/weston/default.nix        | 24 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  7 ++++++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/applications/window-managers/weston/default.nix
 
-diff --git a/pkgs/development/libraries/cairo/default.nix b/pkgs/development/libraries/cairo/default.nix
-index d21f303e7412..4a4810cbbe3c 100644
---- a/pkgs/development/libraries/cairo/default.nix
-+++ b/pkgs/development/libraries/cairo/default.nix
-@@ -2,15 +2,17 @@
- , pdfSupport ? true
- , pngSupport ? true
- , xcbSupport ? false
-+, glSupport ? false
- , gobjectSupport ? true, glib
- , stdenv, fetchurl, pkgconfig, x11, fontconfig, freetype, xlibs
--, zlib, libpng, pixman, libxcb ? null, xcbutil ? null
-+, zlib, libpng, pixman, libxcb ? null, xcbutil ? null, mesa ? null
- , gettext, libiconvOrEmpty
- }:
+diff --git a/pkgs/applications/window-managers/weston/default.nix b/pkgs/applications/window-managers/weston/default.nix
+new file mode 100644
+index 000000000000..ddc4020d5480
+--- /dev/null
++++ b/pkgs/applications/window-managers/weston/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, fetchurl, pkgconfig, wayland, mesa90x, libxkbcommon, pixman
++, cairo, libxcb, libXcursor, x11, udev, libdrm2_4_39, mtdev
++, libjpeg, pam }:
++
++let version = "1.0.2"; in
++
++stdenv.mkDerivation rec {
++  name = "weston-${version}";
++
++  src = fetchurl {
++    url = "http://wayland.freedesktop.org/releases/${name}.tar.xz";
++    sha256 = "1496l8hmpxx7pivdpp14pv0hi30q18dmnaxz471v9jiqsnnrr11k";
++  };
++
++  buildInputs = [ pkgconfig wayland mesa90x libxkbcommon pixman
++    cairo libxcb libXcursor x11 udev libdrm2_4_39 mtdev
++    libjpeg pam ];
++
++  meta = {
++    description = "Reference implementation of a Wayland compositor";
++    homepage = http://wayland.freedesktop.org/;
++    license = stdenv.lib.licenses.mit;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bbee4ceea326..da5f8ad98b84 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7969,6 +7969,13 @@ let
  
- assert postscriptSupport -> zlib != null;
- assert pngSupport -> libpng != null;
- assert xcbSupport -> libxcb != null && xcbutil != null;
-+assert glSupport -> mesa != null;
+   weechat = callPackage ../applications/networking/irc/weechat { };
  
- stdenv.mkDerivation rec {
-   name = "cairo-1.12.4";
-@@ -23,6 +25,7 @@ stdenv.mkDerivation rec {
-   buildInputs =
-     [ pkgconfig x11 fontconfig xlibs.libXrender ]
-     ++ stdenv.lib.optionals xcbSupport [ libxcb xcbutil ]
-+    ++ stdenv.lib.optionals glSupport [ mesa ]
++  weston = callPackage ../applications/window-managers/weston {
++    cairo = cairo.override {
++      xcbSupport = true;
++      glSupport = true;
++    };
++  };
++
+   wings = callPackage ../applications/graphics/wings { };
  
-     # On non-GNU systems we need GNU Gettext for libintl.
-     ++ stdenv.lib.optional (!stdenv.isLinux) gettext
-@@ -38,6 +41,7 @@ stdenv.mkDerivation rec {
-   configureFlags =
-     [ "--enable-tee" ]
-     ++ stdenv.lib.optional xcbSupport "--enable-xcb"
-+    ++ stdenv.lib.optional glSupport "--enable-gl"
-     ++ stdenv.lib.optional pdfSupport "--enable-pdf";
- 
-   preConfigure = ''
+   wmname = callPackage ../applications/misc/wmname { };
