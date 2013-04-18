@@ -1,36 +1,36 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] cairo: bugfix update
-Date: Thu, 18 Apr 2013 03:08:17 +0000
-Message-ID: <469.patch.ab963aa78963@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] gtk2: minor bugfix update
+Date: Thu, 18 Apr 2013 03:08:18 +0000
+Message-ID: <469.patch.55bf1376af7b@nixpkgs.nixlore.dev>
 In-Reply-To: <469@nixpkgs.nixlore.dev>
 References: <469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469/commits/ab963aa7896391bda1624df885a5ff9c7b6638ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469/commits/55bf1376af7bc8de9e7fa7d68f413441edaa15e6
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/cairo/default.nix | 4 ++--
+ pkgs/development/libraries/gtk+/2.x.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/cairo/default.nix b/pkgs/development/libraries/cairo/default.nix
-index a70559f7469e..f31a3a06e3ac 100644
---- a/pkgs/development/libraries/cairo/default.nix
-+++ b/pkgs/development/libraries/cairo/default.nix
-@@ -13,11 +13,11 @@ assert postscriptSupport -> zlib != null;
- assert pngSupport -> libpng != null;
+diff --git a/pkgs/development/libraries/gtk+/2.x.nix b/pkgs/development/libraries/gtk+/2.x.nix
+index 032075fd80f1..f35031fa071d 100644
+--- a/pkgs/development/libraries/gtk+/2.x.nix
++++ b/pkgs/development/libraries/gtk+/2.x.nix
+@@ -8,11 +8,11 @@ assert xineramaSupport -> xlibs.libXinerama != null;
+ assert cupsSupport -> cups != null;
  
  stdenv.mkDerivation rec {
--  name = "cairo-1.12.12";
-+  name = "cairo-1.12.14";
+-  name = "gtk+-2.24.14";
++  name = "gtk+-2.24.15";
  
    src = fetchurl {
-     url = "http://cairographics.org/releases/${name}.tar.xz";
--    sha256 = "06nq0pzk2hyknp8cy1xn12s7i18sfcs0r3xfalilg1yckrsr7xhl";
-+    sha256 = "04xcykglff58ygs0dkrmmnqljmpjwp2qgwcz8sijqkdpz7ix3l4n";
+     url = "mirror://gnome/sources/gtk+/2.24/${name}.tar.xz";
+-    sha256 = "8bd1b8b511a3004e8972badf467ce829e6855cdff15540b9344dc934c68008ac";
++    sha256 = "06vpryqaz6q4kganfj34cf3h1dhg7fvm5zj1hk44iakbmvbcdqfp";
    };
  
-   buildInputs = with xlibs;
+   enableParallelBuilding = true;
