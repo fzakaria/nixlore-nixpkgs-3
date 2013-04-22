@@ -1,15 +1,20 @@
-From: "viric" <viric@users.noreply.github.com>
+From: "jcumming" <jcumming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Autocutsel
-Date: Mon, 22 Apr 2013 17:32:37 +0000
-Message-ID: <474.merged.1366651957@nixpkgs.nixlore.dev>
-In-Reply-To: <474@nixpkgs.nixlore.dev>
-References: <474@nixpkgs.nixlore.dev>
+Subject: Merging gstreamer-1.0 branch?
+Date: Mon, 22 Apr 2013 17:38:59 +0000
+Message-ID: <479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474
-X-GitHub-Login: viric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479
+X-GitHub-Login: jcumming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4311ba66e0448faf26bd7bc65443e9ffbbfe12ad.
+It looks as if gstreamer-1.0 is the way of the future. 
+
+I've been using the gstreamer-1.0 branch for quite some time now, without any issues. But I don't really use gstreamer. 
+
+Perhaps we could bring it up to date, get some kde testers to try it out, and then merge it?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/479
