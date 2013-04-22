@@ -1,46 +1,19 @@
-From: "Jonas Hoersch" <coroa@online.de>
+From: "coroa" <coroa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Add python-epc-0.0.3: EPC implementation in Python
-Date: Mon, 22 Apr 2013 09:38:24 +0000
-Message-ID: <476.patch.ea3dc7a6eada@nixpkgs.nixlore.dev>
-In-Reply-To: <476@nixpkgs.nixlore.dev>
-References: <476@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] offlineimap: enable support for the sqlite status backend
+Date: Mon, 22 Apr 2013 09:56:28 +0000
+Message-ID: <477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476/commits/ea3dc7a6eada4db1ce66b5985496f11750b691f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477
 X-GitHub-Login: coroa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+... for it speeds things up considerably. if preferred i would also be able to add it as an option.
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d6759f94c7cf..1ee1482c0cb9 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1507,6 +1507,23 @@ pythonPackages = python.modules // rec {
-   };
- 
- 
-+  epc = buildPythonPackage rec {
-+    name = "epc-0.0.3";
-+    src = fetchurl {
-+      url = "http://pypi.python.org/packages/source/e/epc/${name}.tar.gz";
-+      md5 = "04a93c0cd32b496969ead09f414dac74";
-+    };
-+
-+    propagatedBuildInputs = [ sexpdata ];
-+    doCheck = false;
-+
-+    meta = {
-+      description = "EPC (RPC stack for Emacs Lisp) implementation in Python";
-+      homepage = "https://github.com/tkf/python-epc";
-+    };
-+  };
-+
-+
-   eventlet = buildPythonPackage rec {
-     name = "eventlet-0.9.16";
- 
+enabling doesn't change the behaviour of offlineimap at once. instead it has to be activated in the configuration file .offlineimaprc by an entry of "status_backend = sqlite" in the account section.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/477
+base-commit: b6c87f9f29aa1d6445ee6bce995757bc95ba85a9
