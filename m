@@ -1,37 +1,45 @@
 From: "Jonas Hoersch" <coroa@online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python-argparse: update to 1.2.1
-Date: Mon, 22 Apr 2013 09:38:22 +0000
-Message-ID: <476.patch.dbe6dcd8af23@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] Add python-sexpdata-0.0.2: S-expression parser for Python
+Date: Mon, 22 Apr 2013 09:38:23 +0000
+Message-ID: <476.patch.85d2971a2e85@nixpkgs.nixlore.dev>
 In-Reply-To: <476@nixpkgs.nixlore.dev>
 References: <476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476/commits/dbe6dcd8af23f5156a9ec905b7db3e4b13f3d7d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476/commits/85d2971a2e8528e615be2d3207c656b029956feb
 X-GitHub-Login: coroa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/python-packages.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1823c3791b09..a62bb16fe74b 100644
+index a62bb16fe74b..d6759f94c7cf 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -301,11 +301,11 @@ pythonPackages = python.modules // rec {
+@@ -3996,6 +3996,22 @@ pythonPackages = python.modules // rec {
+   });
  
  
-   argparse = buildPythonPackage (rec {
--    name = "argparse-1.1";
-+    name = "argparse-1.2.1";
++  sexpdata = buildPythonPackage rec {
++    name = "sexpdata-0.0.2";
++    src = fetchurl {
++      url = "http://pypi.python.org/packages/source/s/sexpdata/${name}.tar.gz";
++      md5 = "efc44265bc27cb3d6ffed4fbf5733fc1";
++    };
++
++    doCheck = false;
++
++    meta = {
++      description = "S-expression parser for Python";
++      homepage = "https://github.com/tkf/sexpdata";
++    };
++  };
++
++
+   six = buildPythonPackage rec {
+     name = "six-1.1.0";
  
-     src = fetchurl {
--      url = "http://pypi.python.org/packages/source/a/argparse/${name}.zip";
--      sha256 = "ee6da1aaad8b08a74a33eb82264b1a2bf12a7d5aefc7e9d7d40a8f8fa9912e62";
-+      url = "http://argparse.googlecode.com/files/${name}.tar.gz";
-+      sha256 = "192174mys40m0bwk6l5jlfnzps0xi81sxm34cqms6dc3c454pbyx";
-     };
- 
-     buildInputs = [ pkgs.unzip ];
