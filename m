@@ -1,45 +1,46 @@
 From: "Jonas Hoersch" <coroa@online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Add python-sexpdata-0.0.2: S-expression parser for Python
-Date: Mon, 22 Apr 2013 09:38:23 +0000
-Message-ID: <476.patch.85d2971a2e85@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Add python-epc-0.0.3: EPC implementation in Python
+Date: Mon, 22 Apr 2013 09:38:24 +0000
+Message-ID: <476.patch.ea3dc7a6eada@nixpkgs.nixlore.dev>
 In-Reply-To: <476@nixpkgs.nixlore.dev>
 References: <476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476/commits/85d2971a2e8528e615be2d3207c656b029956feb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476/commits/ea3dc7a6eada4db1ce66b5985496f11750b691f3
 X-GitHub-Login: coroa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ pkgs/top-level/python-packages.nix | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a62bb16fe74b..d6759f94c7cf 100644
+index d6759f94c7cf..1ee1482c0cb9 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3996,6 +3996,22 @@ pythonPackages = python.modules // rec {
-   });
+@@ -1507,6 +1507,23 @@ pythonPackages = python.modules // rec {
+   };
  
  
-+  sexpdata = buildPythonPackage rec {
-+    name = "sexpdata-0.0.2";
++  epc = buildPythonPackage rec {
++    name = "epc-0.0.3";
 +    src = fetchurl {
-+      url = "http://pypi.python.org/packages/source/s/sexpdata/${name}.tar.gz";
-+      md5 = "efc44265bc27cb3d6ffed4fbf5733fc1";
++      url = "http://pypi.python.org/packages/source/e/epc/${name}.tar.gz";
++      md5 = "04a93c0cd32b496969ead09f414dac74";
 +    };
 +
++    propagatedBuildInputs = [ sexpdata ];
 +    doCheck = false;
 +
 +    meta = {
-+      description = "S-expression parser for Python";
-+      homepage = "https://github.com/tkf/sexpdata";
++      description = "EPC (RPC stack for Emacs Lisp) implementation in Python";
++      homepage = "https://github.com/tkf/python-epc";
 +    };
 +  };
 +
 +
-   six = buildPythonPackage rec {
-     name = "six-1.1.0";
+   eventlet = buildPythonPackage rec {
+     name = "eventlet-0.9.16";
  
