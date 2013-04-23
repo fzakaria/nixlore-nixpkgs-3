@@ -1,17 +1,21 @@
-From: "bbenoist" <bbenoist@users.noreply.github.com>
+From: "viric" <viric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] experimental/multiple-versions-in-one-file
-Date: Tue, 23 Apr 2013 18:23:10 +0000
-Message-ID: <310.c16876751@nixpkgs.nixlore.dev>
-In-Reply-To: <310@nixpkgs.nixlore.dev>
-References: <310@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Python-gobject update to 3.0.4, for bluez-simple-agent to work
+Date: Tue, 23 Apr 2013 19:45:25 +0000
+Message-ID: <486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310#issuecomment-16876751
-X-GitHub-Login: bbenoist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486
+X-GitHub-Login: viric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't really understand why these kind of problems cannot be resolved with a version option and appropriate conditions above the .nix file only when necessary. :confused: 
-I have previously managed to handle different builds of a same package with differing buildInputs and configuration options by simply toggling a boolean in all-packages.nix, why can't the version information act the same way with current code?
-If this is specific to the version information (I thinked it was an optional one), what makes it more or less valuable in terms of consequences than any other information making a package differ from it's default build?
+This makes 'bluez' python programs work (they import gi.repository, iirc), like bluez-simple-agent. But I don't know if it breaks things.
+
+bluez-simple-agent is what I use to authenticate bluetooth devices, so for me it is important to have it working.
+
+It'd be nice if some python maintainer could take a look; if it breaks things, we can have two pygobject.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/486
+base-commit: d44ffc533826532f1d874d7cba55a204598927c1
