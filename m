@@ -1,15 +1,15 @@
-From: "falsifian" <falsifian@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] offlineimap: enable support for the sqlite status backend
-Date: Tue, 23 Apr 2013 04:32:10 +0000
-Message-ID: <477.c16838834@nixpkgs.nixlore.dev>
-In-Reply-To: <477@nixpkgs.nixlore.dev>
-References: <477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php: add FTP support by default
+Date: Tue, 23 Apr 2013 05:31:57 +0000
+Message-ID: <440.merged.1366695117@nixpkgs.nixlore.dev>
+In-Reply-To: <440@nixpkgs.nixlore.dev>
+References: <440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477#issuecomment-16838834
-X-GitHub-Login: falsifian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For what it's worth, I can confirm that this doesn't break my non-sqlite offlineimap setup.
+Merged into master as f328c45b251af54831a757291ef58341ebedeaa0.
