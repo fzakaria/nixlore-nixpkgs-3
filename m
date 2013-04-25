@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "viric" <viric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: patch hardcoded "/bin/cat" in systemd-cat
-Date: Thu, 25 Apr 2013 07:04:00 +0000
-Message-ID: <488.merged.1366873440@nixpkgs.nixlore.dev>
-In-Reply-To: <488@nixpkgs.nixlore.dev>
-References: <488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openscad: version bump + small fixes
+Date: Thu, 25 Apr 2013 07:05:20 +0000
+Message-ID: <489.merged.1366873520@nixpkgs.nixlore.dev>
+In-Reply-To: <489@nixpkgs.nixlore.dev>
+References: <489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489
+X-GitHub-Login: viric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e66fda4bbae4a1ba50d53d8587c3008f1e5e2151.
+Merged into master as c278f25c1835cca2eaf48c82372b839d59a58b8b.
