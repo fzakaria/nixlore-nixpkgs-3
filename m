@@ -1,19 +1,38 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "viric" <viric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Merging x-updates
-Date: Thu, 25 Apr 2013 21:46:02 +0000
-Message-ID: <490.c17042487@nixpkgs.nixlore.dev>
-In-Reply-To: <490@nixpkgs.nixlore.dev>
-References: <490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lightdm: Add lightdm and lightdm-gtk-greeter
+Date: Fri, 26 Apr 2013 07:12:33 +0000
+Message-ID: <420.c17058608@nixpkgs.nixlore.dev>
+In-Reply-To: <420@nixpkgs.nixlore.dev>
+References: <420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490#issuecomment-17042487
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420#issuecomment-17058608
+X-GitHub-Login: viric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There seems to be a problem in new glib+ld-linux https://bugs.archlinux.org/task/34630#comment108896 . AFAIK it probably causes:
-- skype crashes and
-- occasional xfce4session crashes.
+I think I didn't mention it, but at every logout/login I do, there is a new line
+in "systemctl suspend" that tells me:
 
-There's a probable work-around which I'm testing now. Also, in a few days the guys working on this may find out more, we'll see...
+```
+User lightdm is logged in on seat0.
+User lightdm is logged in on seat0.
+User lightdm is logged in on seat0.
+Please retry operation after closing inhibitors and logging out other users.
+Alternatively, ignore inhibitors and users with 'systemctl suspend -i'.
+```
+
+Suspending with '-i' works fine.
+
+I'm interested in lightdm to allow doing multiple launches of X servers (in vc8,
+vc9, ...). If anyone does any progress in that direction, great!
+
+On Thu, Apr 25, 2013 at 11:56:22AM -0700, Vladimír Čunát wrote:
+
+> I tried to fix it by updating https://github.com/vcunat/nixpkgs/tree/vlada/lightdm (there was a commit that should fix it), but somehow lightdm still can't find logind and it's the same... I don't know what's the problem.
+> 
+> ---
+> 
+> Reply to this email directly or view it on GitHub:
+> https://github.com/NixOS/nixpkgs/pull/420#issuecomment-17033621
