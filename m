@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "MarcWeber" <MarcWeber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: slim: Blank screen after logging in and out twice
-Date: Sun, 28 Apr 2013 10:53:27 +0000
-Message-ID: <483.c17132186@nixpkgs.nixlore.dev>
-In-Reply-To: <483@nixpkgs.nixlore.dev>
-References: <483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Python-gobject update to 3.0.4, for bluez-simple-agent to work
+Date: Sun, 28 Apr 2013 12:48:18 +0000
+Message-ID: <486.c17133532@nixpkgs.nixlore.dev>
+In-Reply-To: <486@nixpkgs.nixlore.dev>
+References: <486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483#issuecomment-17132186
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486#issuecomment-17133532
+X-GitHub-Login: MarcWeber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the meantime I suggest to use lightdm, it seems to be more reliable now.
+Trying to package git versions of mypaint I hit additional problems, such as GI_TYPELIB_PATH must be set and similar.  I'll contribute those changes to x-updates
