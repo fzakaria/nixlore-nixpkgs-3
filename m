@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "falsifian" <falsifian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] New package: g500-control
-Date: Sat, 27 Apr 2013 18:50:08 +0000
-Message-ID: <417.c17121211@nixpkgs.nixlore.dev>
-In-Reply-To: <417@nixpkgs.nixlore.dev>
-References: <417@nixpkgs.nixlore.dev>
+Subject: Re: slim: Blank screen after logging in and out twice
+Date: Sun, 28 Apr 2013 01:09:00 +0000
+Message-ID: <483.c17126355@nixpkgs.nixlore.dev>
+In-Reply-To: <483@nixpkgs.nixlore.dev>
+References: <483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417#issuecomment-17121211
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483#issuecomment-17126355
+X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, I just stumbled on a tool for logitech wireless devices... posting just for reference. http://pwr.github.io/Solaar/
+I tried updating slim to 1.3.5 (falsifian@07f178f034041050e1973fa6006dc2bb0b50c303) but it didn't fix the bug.
