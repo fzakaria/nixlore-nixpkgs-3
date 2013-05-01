@@ -1,19 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "lennartcl" <lennartcl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Merging x-updates
-Date: Wed, 01 May 2013 06:18:25 +0000
-Message-ID: <490.c17270149@nixpkgs.nixlore.dev>
-In-Reply-To: <490@nixpkgs.nixlore.dev>
-References: <490@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lftp: use a download location that keeps old versions around
+Date: Wed, 01 May 2013 09:01:29 +0000
+Message-ID: <493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490#issuecomment-17270149
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493
+X-GitHub-Login: lennartcl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just pushed a mesa bugfix update. I suppose we should merge in a few days, after Hydra builds the branch.
+This changes the mirror for LFTP from ftp://ftp.cs.tu-berlin.de/pub/net/ftp/lftp/ to ftp://ftp.tuwien.ac.at/infosys/browsers/ftp/lftp/. The old mirror only had the latest version of lftp and would break every time a new version was released.
 
-I expect no more feature changes now (unless someones steps in), I'll only look into the Infinality stuff and default font rendering configuration.
-
-Edit: more info for anyone interested: http://google-opensource.blogspot.cz/2013/05/got-cff.html
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/493
+base-commit: b8eaa5d3eb7e23628c3856e3ee4d302e6fe8ee97
