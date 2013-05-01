@@ -1,17 +1,18 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] experimental/multiple-versions-in-one-file
-Date: Wed, 01 May 2013 11:14:47 +0000
-Message-ID: <310.c17277146@nixpkgs.nixlore.dev>
-In-Reply-To: <310@nixpkgs.nixlore.dev>
-References: <310@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix clisp 2.44.1 (needed by stumpwm).
+Date: Wed, 01 May 2013 12:33:34 +0000
+Message-ID: <494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310#issuecomment-17277146
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`foo_1_0 = callPackage ../foo/bar { version = "1.0"; sha256 = "abcdef"; };`
+This fix applies the patch used for the newest clisp to the old,
+fixing errors with new glibc.
 
-This looks very nice and readable. Is it possible to use that in current nix/nixpkgs? I.e. does it it work out-of-the-box or does it require ../foo/bar/default.nix to do some tricks?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/494
+base-commit: 900a28e06dad28f55231728a9eb7f41881f46f53
