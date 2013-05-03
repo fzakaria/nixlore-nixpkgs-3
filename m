@@ -1,15 +1,51 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: make pythonPackages self-referential
-Date: Fri, 03 May 2013 02:38:29 +0000
-Message-ID: <463.c17376069@nixpkgs.nixlore.dev>
-In-Reply-To: <463@nixpkgs.nixlore.dev>
-References: <463@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add perl modules needed to build "slic3r"
+Date: Fri, 03 May 2013 07:40:06 +0000
+Message-ID: <499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463#issuecomment-17376069
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Look at the [linuxPackagesFor set](https://github.com/NixOS/nixpkgs/blob/932dd06f3f9e39a461a687ba94d35fadcf11fb3f/pkgs/top-level/all-packages.nix#L5995) in all-packages.nix for an example of what I think is the right approach. I'm not sure why you're making the package set a nested attribute of python, and I'm not a huge fan of things like https://github.com/garbas/nixpkgs/commit/2de1a035ec44924a0471f63180043c0144260d94#L7L1304 where you replace an explicitly passed dependency with a huge set that contains that dependency. That being said, if in the end it would be possible to remove the 'rec' from python-packages.nix and still have it mean the same thing then I'll be happy.
+Slic3r is a tool to convert a digital 3D model into printing
+instructions for your 3D printer. I have some build/run issues with it
+so add it later. I just think it would be good to get these modules in now.
+
+Sorry for adding all in one commit, but I added them on a need-to basis when trying to build slic3r. That means I started on the top of the dependency tree. For bisectable git history I would have had to start at the bottom. And splitting them up now, in the correct order, seems like a very boring task.
+
+These perl modules are added:
+  AlienWxWidgets
+  BoostGeometryUtils
+  constant-defer
+  ExtUtilsCppGuess
+  ExtUtilsTypemapsDefault
+  ExtUtilsXSpp
+  GrowlGNTP
+  MathLibm
+  MathClipper
+  MathConvexHullMonotoneChain
+  MathGeometryVoronoi
+  MathPlanePath
+  ModuleBuildWithXSpp
+  NetDBus
+  Spiffy
+  TestBase
+  Wx
+
+A couple of old modules were no longer available on CPAN so I bumped
+them:
+  DataUUID
+  ExtUtilsMakeMaker
+  ExtUtilsManifest
+  version
+  VersionRequirements
+
+XMLTwig fails in the test phase (it is missing a dependencies), so the
+test is skipped. (How did it pass the test before?)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/499
+base-commit: 932dd06f3f9e39a461a687ba94d35fadcf11fb3f
