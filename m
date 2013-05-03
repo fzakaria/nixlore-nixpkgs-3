@@ -1,15 +1,15 @@
 From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mirrors.nix: add http://backpan.perl.org/ for old CPAN modules
-Date: Fri, 03 May 2013 08:59:53 +0000
-Message-ID: <500.closed.1367571593@nixpkgs.nixlore.dev>
-In-Reply-To: <500@nixpkgs.nixlore.dev>
-References: <500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update spotify to 0.9.0.133
+Date: Fri, 03 May 2013 09:03:12 +0000
+Message-ID: <498.c17384741@nixpkgs.nixlore.dev>
+In-Reply-To: <498@nixpkgs.nixlore.dev>
+References: <498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498#issuecomment-17384741
 X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Unfortunately, this is outdated already, as there is now a version 0.9.0.133 (and 0.9.0.132 is gone).
