@@ -1,15 +1,15 @@
-From: "Phreedom" <Phreedom@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] experimental/multiple-versions-in-one-file
-Date: Sun, 05 May 2013 14:49:50 +0000
-Message-ID: <310.c17452792@nixpkgs.nixlore.dev>
-In-Reply-To: <310@nixpkgs.nixlore.dev>
-References: <310@nixpkgs.nixlore.dev>
+Subject: Re: make pythonPackages self-referential
+Date: Sun, 05 May 2013 14:50:48 +0000
+Message-ID: <463.c17452813@nixpkgs.nixlore.dev>
+In-Reply-To: <463@nixpkgs.nixlore.dev>
+References: <463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310#issuecomment-17452792
-X-GitHub-Login: Phreedom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/463#issuecomment-17452813
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lets see if developers put this to good use. Any objections? @MarcWeber how about my suggestion "replacing mkDerivation (mergeAttrsByVersion $PARAMS) with versionedDerivation $PARAMS" to make it look nicer and more self-descriptive?
+@shlevy tnx for the tips ... please keep up comming. i'll see how much time i have to dig into this today, but i'll try get it done.
