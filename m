@@ -1,15 +1,15 @@
 From: "Phreedom" <Phreedom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update spotify to 0.9.0.133
-Date: Sun, 05 May 2013 12:53:46 +0000
-Message-ID: <498.merged.1367758426@nixpkgs.nixlore.dev>
-In-Reply-To: <498@nixpkgs.nixlore.dev>
-References: <498@nixpkgs.nixlore.dev>
+Subject: Re: [spotify] spotify-client_0.8.3.278.g21c7566.632-1_amd64.deb not found
+Date: Sun, 05 May 2013 13:14:32 +0000
+Message-ID: <83.c17451554@nixpkgs.nixlore.dev>
+In-Reply-To: <83@nixpkgs.nixlore.dev>
+References: <83@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83#issuecomment-17451554
 X-GitHub-Login: Phreedom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b06c46e67623c525d40cd5e167d58f21fdba1b52.
+This is obsolete. Spotify is working now.
