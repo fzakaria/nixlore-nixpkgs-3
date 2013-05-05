@@ -1,29 +1,36 @@
-From: "modulistic" <modulistic@users.noreply.github.com>
+From: "modulistic" <modulistic@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pstree: version bump from 2.33 to 2.36
-Date: Sun, 05 May 2013 20:02:25 +0000
-Message-ID: <504@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pstree: version bump from 2.33 to 2.36
+Date: Sun, 05 May 2013 20:02:26 +0000
+Message-ID: <504.patch.185d102b665b@nixpkgs.nixlore.dev>
+In-Reply-To: <504@nixpkgs.nixlore.dev>
+References: <504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504/commits/185d102b665b4f57681038ef08f34c91311523a8
 X-GitHub-Login: modulistic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tarball for 2.33 is no longer downloadable.
-
-changelog (excerpt from pstree.c):
-- Revision 2.36  2013-04-12 11:47:03+02  fred
-- Some processes like apache under a recent Linux were listed with UID
-- root instead of the correct UID, as they use setuid(). We now read the
-- UID from the owner of /proc/PID instead of /proc/PID/stat, as this
-- seems to be updated correctly. Thanks to Tom Schmidt
-- <tschmidt AT micron.com> for pointing out this bug.
-- Revision 2.35  2013-02-28 08:33:02+01  fred
-- Added Stan Sieler's fix to my adaption of snprintf fix by Stan Sieler :-)
-- Revision 2.34  2013-02-27 16:57:25+01  fred
-- Added snprintf fix by Stan Sieler
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/504
-base-commit: e39ddf321c0966fa6a740c2fddef87eef97a13ca
+ pkgs/applications/misc/pstree/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/pstree/default.nix b/pkgs/applications/misc/pstree/default.nix
+index 6f5c775cfb33..0d61d3d74cfb 100644
+--- a/pkgs/applications/misc/pstree/default.nix
++++ b/pkgs/applications/misc/pstree/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "pstree-2.33";
++  name = "pstree-2.36";
+ 
+   src = fetchurl {
+     url = "http://www.sfr-fresh.com/unix/misc/${name}.tar.gz";
+-    sha256 = "1469lrhpy6wghlvbjx6lmvh27rakq00x11cpz4n965fg11i121hg";
++    sha256 = "1vx4fndmkkx3bmcv71rpzjjbn24hlfs10pl99dsfhbx16a2d41cx";
+   };
+ 
+   unpackPhase = "unpackFile \$src; sourceRoot=.";
