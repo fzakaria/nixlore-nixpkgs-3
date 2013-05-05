@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Set default kernel to 3.8
-Date: Sat, 04 May 2013 21:49:23 +0000
-Message-ID: <501.c17442070@nixpkgs.nixlore.dev>
-In-Reply-To: <501@nixpkgs.nixlore.dev>
-References: <501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update spotify to 0.9.0.133
+Date: Sun, 05 May 2013 10:24:52 +0000
+Message-ID: <498.c17449737@nixpkgs.nixlore.dev>
+In-Reply-To: <498@nixpkgs.nixlore.dev>
+References: <498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501#issuecomment-17442070
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498#issuecomment-17449737
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-+1 for 3.4
+`git push -f`'d for 0.9.0.133. Ready to merge.
