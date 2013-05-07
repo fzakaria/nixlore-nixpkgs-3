@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Spyder: add dependencies to make it more full-featured and make desktop item
-Date: Mon, 06 May 2013 20:54:23 +0000
-Message-ID: <507.c17507492@nixpkgs.nixlore.dev>
-In-Reply-To: <507@nixpkgs.nixlore.dev>
-References: <507@nixpkgs.nixlore.dev>
+Subject: Re: Merging x-updates
+Date: Tue, 07 May 2013 10:13:13 +0000
+Message-ID: <490.c17534072@nixpkgs.nixlore.dev>
+In-Reply-To: <490@nixpkgs.nixlore.dev>
+References: <490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507#issuecomment-17507492
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490#issuecomment-17534072
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, it is tested and works. Thanks for merging.
+Is infinality considered stable? Or put differently, why doesn't upstream freetype have this patch? Do other distributions use it?
