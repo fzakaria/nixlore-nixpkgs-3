@@ -1,17 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add latest libssh2
-Date: Wed, 08 May 2013 20:02:52 +0000
-Message-ID: <510.c17630191@nixpkgs.nixlore.dev>
-In-Reply-To: <510@nixpkgs.nixlore.dev>
-References: <510@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Buildbot version bump and add buildbot-slave
+Date: Wed, 08 May 2013 20:25:51 +0000
+Message-ID: <511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510#issuecomment-17630191
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That changes stdenv through curl, doesn't it?
+Bump buildbot to latest stable version (0.8.7p1) and add buildbot-slave, the component that does the actual builds.
 
-EDIT: I got corrected, stdenv doesn't depend on curl (except for fixed-output derivations). Many packages still do, but that's not really a problem.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/511
+base-commit: 0223566f6ee116168818bd3c8d1dfd604991f703
