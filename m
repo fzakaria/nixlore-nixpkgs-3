@@ -1,15 +1,17 @@
-From: "orbitz" <orbitz@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add latest libssh2
-Date: Thu, 09 May 2013 07:50:10 +0000
-Message-ID: <510.c17653418@nixpkgs.nixlore.dev>
-In-Reply-To: <510@nixpkgs.nixlore.dev>
-References: <510@nixpkgs.nixlore.dev>
+Subject: Re: Merging x-updates
+Date: Thu, 09 May 2013 11:13:11 +0000
+Message-ID: <490.c17659345@nixpkgs.nixlore.dev>
+In-Reply-To: <490@nixpkgs.nixlore.dev>
+References: <490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510#issuecomment-17653418
-X-GitHub-Login: orbitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490#issuecomment-17659345
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cleared up with @vcunat on IRC, waiting incase anyone else sees an issue with this pull.
+Is it possible to revert the x-updates merge in master? That way we don't need to stress out :-)
+
+However I'm worried that Git will get horribly confused if you revert a merge (in particular if you later sync master into x-updates...).
