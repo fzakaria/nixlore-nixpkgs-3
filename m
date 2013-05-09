@@ -1,15 +1,15 @@
-From: "Phreedom" <Phreedom@users.noreply.github.com>
+From: "orbitz" <orbitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add libcello (libcello.org)
-Date: Thu, 09 May 2013 03:16:12 +0000
-Message-ID: <512.merged.1368069372@nixpkgs.nixlore.dev>
-In-Reply-To: <512@nixpkgs.nixlore.dev>
-References: <512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add latest libssh2
+Date: Thu, 09 May 2013 07:12:06 +0000
+Message-ID: <510.c17652549@nixpkgs.nixlore.dev>
+In-Reply-To: <510@nixpkgs.nixlore.dev>
+References: <510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512
-X-GitHub-Login: Phreedom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510#issuecomment-17652549
+X-GitHub-Login: orbitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d63a9277bfeafc40380095adc44a286b105d3a71.
+Does it?  I just modified the version  and hash in the package, how does  it change anything else?
