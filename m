@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dysinger" <dysinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Merging x-updates
-Date: Wed, 08 May 2013 22:59:12 +0000
-Message-ID: <490.c17639376@nixpkgs.nixlore.dev>
-In-Reply-To: <490@nixpkgs.nixlore.dev>
-References: <490@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add libcello (libcello.org)
+Date: Thu, 09 May 2013 02:12:58 +0000
+Message-ID: <512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490#issuecomment-17639376
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512
+X-GitHub-Login: dysinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I forgot to mention that I setup the mesa driver search path to `/run/current-system/sw/lib/dri/` so I hope it should be enough to add `mesa_drivers` to the system packages and they should be found.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/512
+base-commit: 7a4b06e0e8ab039f61dbcbd3e3b1e6bb278470fd
