@@ -1,144 +1,207 @@
 From: "Marc Weber" <marco-oweber@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] tmp/colord
-Date: Fri, 10 May 2013 17:29:54 +0000
-Message-ID: <517.patch.52efa388a709@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] adding dispcalgui, and mypaint git version
+Date: Fri, 10 May 2013 17:29:55 +0000
+Message-ID: <517.patch.0a4ee33832cf@nixpkgs.nixlore.dev>
 In-Reply-To: <517@nixpkgs.nixlore.dev>
 References: <517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517/commits/52efa388a70929771105fe4a77d117603eb13538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517/commits/0a4ee33832cf9c319ade3d74d3785cdd51ee4ec8
 X-GitHub-Login: MarcWeber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-adding colord
 ---
- pkgs/development/libraries/gusb/default.nix | 30 +++++++++++
- pkgs/tools/misc/colord/default.nix          | 55 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  6 +++
- 3 files changed, 91 insertions(+)
- create mode 100644 pkgs/development/libraries/gusb/default.nix
- create mode 100644 pkgs/tools/misc/colord/default.nix
+ .../applications/graphics/mypaint/default.nix | 68 +++++++++++++++----
+ .../libraries/wxGTK-2.8/default.nix           |  1 +
+ pkgs/tools/graphics/dispcalgui/default.nix    | 53 +++++++++++++++
+ pkgs/top-level/all-packages.nix               |  3 +
+ 4 files changed, 112 insertions(+), 13 deletions(-)
+ create mode 100644 pkgs/tools/graphics/dispcalgui/default.nix
 
-diff --git a/pkgs/development/libraries/gusb/default.nix b/pkgs/development/libraries/gusb/default.nix
-new file mode 100644
-index 000000000000..5dfd07ceeda0
---- /dev/null
-+++ b/pkgs/development/libraries/gusb/default.nix
-@@ -0,0 +1,30 @@
-+{stdenv, fetchurl, fetchgit
-+, automake, autoconf, libtool, which, gtkdoc, gettext, pkgconfig, gobjectIntrospection, libxslt
-+, glib, systemd, libusb1
-+}:
-+stdenv.mkDerivation {
-+  name = "gusb-git";
-+  enableParallelBuilding = true;
+diff --git a/pkgs/applications/graphics/mypaint/default.nix b/pkgs/applications/graphics/mypaint/default.nix
+index a59498b8f141..4414f6402904 100644
+--- a/pkgs/applications/graphics/mypaint/default.nix
++++ b/pkgs/applications/graphics/mypaint/default.nix
+@@ -1,28 +1,70 @@
+-{ stdenv, fetchurl, gettext, glib, gtk, json_c, lcms2, libpng
+-, makeWrapper, pkgconfig, pygtk, python, pythonPackages, scons, swig
++{ stdenv, fetchurl, fetchgit, gettext, glib, gtk, gtk3, json_c, lcms2, libpng
++, makeWrapper, pkgconfig, pygtk, python, scons, swig
 +
-+  src = fetchgit {
-+    url = git://gitorious.org/gusb/gusb.git;
-+    rev = "01daf09f663e27bdd92532e3e2a3e87de895e9cc1f150d4e0fc75b0dc489fccf";
-+    sha256 = "01daf09f663e27bdd92532e3e2a3e87de895e9cc1f150d4e0fc75b0dc489fccf";
-+  };
++, pythonPackages, protobuf, gobjectIntrospection, cairo
++, version ? "1.1.0"
+ }:
+ 
+-stdenv.mkDerivation rec {
+-  name = "mypaint-${version}";
+-  version = "1.1.0";
++let
++  gtk_libs_old = [ glib gtk pygtk ];
++  gtk_libs_new = [ glib gtk3 pythonPackages.pygobject3 gobjectIntrospection ];
++in
 +
-+  preConfigure = "./autogen.sh";
++stdenv.mkDerivation (stdenv.lib.mergeAttrsByVersion "mypaint" version
++{
++  "1.1.0" = rec {
++    name = "mypaint-${version}";
++    version = "1.1.0";
 +
-+  buildInputs = [
-+    pkgconfig autoconf automake libtool which gtkdoc gettext gobjectIntrospection libxslt
-+    systemd libusb1
-+    glib
-+  ];
-+
-+  meta = {
-+    description = "GLib libusb wrapper";
-+    homepage = http://gitorious.org/gusb;
-+    license = stdenv.lib.licenses.lgpl21;
-+    maintainers = [stdenv.lib.maintainers.marcweber];
-+    platforms = stdenv.lib.platforms.linux;
-+  };
-+}
-diff --git a/pkgs/tools/misc/colord/default.nix b/pkgs/tools/misc/colord/default.nix
-new file mode 100644
-index 000000000000..a98c7ebeb5b6
---- /dev/null
-+++ b/pkgs/tools/misc/colord/default.nix
-@@ -0,0 +1,55 @@
-+{stdenv, fetchurl
-+, glib, polkit, pkgconfig, intltool, gusb, libusb1, lcms2, sqlite, systemd, dbus
-+
-+, automake, autoconf, libtool, gtk_doc, which, gobjectIntrospection
-+, version ? "git"
-+}:
-+
-+# colord wants to write to the etc/colord.conf and var/run/colord/mapping.db
-+# thus they get symlinked to /etc and /var
-+
-+stdenv.mkDerivation (stdenv.lib.mergeAttrsByVersion "colord" version {
-+  "0.1.33" = {
-+    name = "colord-0.1.33";
 +    src = fetchurl {
-+      url = http://www.freedesktop.org/software/colord/releases/colord-0.1.32.tar.xz;
-+      sha256 = "1smbkh4z1c2jjwxg626f12sslv7ff3yzak1zqrc493cl467ll0y7";
++      url = "http://download.gna.org/mypaint/${name}.tar.bz2";
++      sha256 = "0f7848hr65h909c0jkcx616flc0r4qh53g3kd1cgs2nr1pjmf3bq";
 +    };
++    buildInputs = gtk_libs_old;
 +  };
++
 +  "git" = {
-+    # REGION AUTO UPDATE: { name="colord"; type="git"; url="git://github.com/hughsie/colord.git"; }
-+    src = (fetchurl { url = "http://mawercer.de/~nix/repos/colord-git-11dca.tar.bz2"; sha256 = "218152dcfb326e0739dc5cd2d815f0238df64b526bdfca006b6a4c3e563c385a"; });
-+    name = "colord-git-11dca";
++    # REGION AUTO UPDATE: { name="my-paint-git"; type="git"; url="git://gitorious.org/mypaint/mypaint.git"; groups = "mypaint"; }
++    src = (fetchurl { url = "http://mawercer.de/~nix/repos/my-paint-git-git-6993d.tar.bz2"; sha256 = "958eb83efbf2b18d5b26b850f416657d081d76008c80ef811352c94c991ca05d"; });
++    name = "my-paint-git-git-6993d";
 +    # END
 +
-+    preConfigure = ''
-+      ./autogen.sh
++    buildInputs = gtk_libs_new ++ [ pythonPackages.pycairo ];
+ 
+-  src = fetchurl {
+-    url = "http://download.gna.org/mypaint/${name}.tar.bz2";
+-    sha256 = "0f7848hr65h909c0jkcx616flc0r4qh53g3kd1cgs2nr1pjmf3bq";
++    postInstall = ''
 +    '';
-+    buildInputs = [ automake autoconf libtool gtk_doc which gobjectIntrospection ];
+   };
++  "git-animation" = {
++    # while it works its based on a very old mypaint version ..
+ 
+-  buildInputs = [ 
+-    gettext glib gtk json_c lcms2 libpng makeWrapper pkgconfig pygtk
++    # REGION AUTO UPDATE: { name="my-paint-git-animation"; type="git"; url="git://gitorious.org/~charbelinho/mypaint/charbelinho-mypaint.git"; branch = "animation"; groups = "mypaint"; }
++    src = (fetchurl { url = "http://mawercer.de/~nix/repos/my-paint-git-animation-git-29a88.tar.bz2"; sha256 = "e36a5f843b7391a3a5f149a89b6f516f3c678d69eb855f59ad8fb612fc0efd01"; });
++    name = "my-paint-git-animation-git-29a88";
++    # END
++
++    buildInputs = gtk_libs_old ++ [ protobuf pythonPackages.pygobject pythonPackages.protobuf pythonPackages.setuptools ];
++
++    preConfigure = "sed -e 's/-WAll//' -e 's/-Wstrict-prototypes//' -i SConstruct";
 +  };
++
 +} {
 +
-+  enableParallelBuilding = true;
++  buildInputs = [
++    gettext json_c lcms2 libpng makeWrapper pkgconfig
+     python scons swig
+   ];
+- 
++
+   propagatedBuildInputs = [ pythonPackages.numpy ];
+ 
+   buildPhase = "scons prefix=$out";
+ 
++  # 1.1.0 does not require XDG_DATA_DIRS, does not hurt either
+   installPhase = ''
+     scons prefix=$out install
+-    wrapProgram $out/bin/mypaint --prefix PYTHONPATH : $PYTHONPATH
++    wrapProgram $out/bin/mypaint \
++      --prefix PYTHONPATH : "$PYTHONPATH" \
++      --prefix XDG_DATA_DIRS : "$XDG_DATA_DIRS" \
++      --prefix GI_TYPELIB_PATH : "$GI_TYPELIB_PATH"
+   '';
+ 
+   meta = with stdenv.lib; {
+@@ -32,4 +74,4 @@ stdenv.mkDerivation rec {
+     platforms = platforms.linux;
+     maintainers = [ maintainers.goibhniu ];
+   };
+-}
++})
+diff --git a/pkgs/development/libraries/wxGTK-2.8/default.nix b/pkgs/development/libraries/wxGTK-2.8/default.nix
+index e11de87415d0..62d2de0238f1 100644
+--- a/pkgs/development/libraries/wxGTK-2.8/default.nix
++++ b/pkgs/development/libraries/wxGTK-2.8/default.nix
+@@ -28,6 +28,7 @@ stdenv.mkDerivation rec {
+     "--disable-precomp-headers"
+     (if unicode then "--enable-unicode" else "")
+     "--enable-mediactrl"
++    "--enable-graphics_ctx"
+   ] ++ optional withMesa "--with-opengl";
+ 
+   # These variables are used by configure to find some dependencies.
+diff --git a/pkgs/tools/graphics/dispcalgui/default.nix b/pkgs/tools/graphics/dispcalgui/default.nix
+new file mode 100644
+index 000000000000..2771e5f4068d
+--- /dev/null
++++ b/pkgs/tools/graphics/dispcalgui/default.nix
+@@ -0,0 +1,53 @@
++{stdenv, fetchsvn, pythonPackages, xorg, pkgconfig, makeWrapper, argyllcms}:
++
++/* is known to segfault when calibrating on ati proprietary hardware */
++
++pythonPackages.buildPythonPackage {
++
++  name = "dispcal-gui";
++
++  src = fetchsvn {
++    url = "svn://svn.code.sf.net/p/dispcalgui/code/trunk";
++    rev = "HEAD";
++    sha256 = "1ky6iq2mddlz5bav9py45fcjmmh1d52sgk8974b2pngjm5ryamrp";
++  };
++
++  doCheck = false;
 +
 +  preConfigure = ''
-+    configureFlags="$configureFlags --with-udevrulesdir=$out/lib/udev/rules.d --with-systemdsystemunitdir=$out/lib/udev/rules.d"
++    mkdir home
++    export HOME=`pwd`/home
++    sed -i 's@X11/extensions/dpms.h@xcb/dpms.h@' dispcalGUI/RealDisplaySizeMM.c
++    sed -i "s@/etc/udev/rules.d@$out/etc/udev/rules.d@" setup.py dispcalGUI/setup.py
++
++    # make it always look for argyllcms binaries in the argyllcms/bin store path
++    sed -i 's@""" Find a single Argyll utility. Return the full path. """@return "'${argyllcms}'/bin/%s" % name@' dispcalGUI/worker.py
 +  '';
 +
-+  buildInputs = [glib polkit pkgconfig intltool gusb libusb1 lcms2 sqlite systemd dbus];
++  buildInputs = [
++    pkgconfig
++    xorg.libX11
++    xorg.libXxf86vm
++    xorg.libxcb
++    xorg.libXinerama
++    xorg.libXrandr
++    xorg.libXrender
++
++    makeWrapper
++    pythonPackages.numpy
++    pythonPackages.wxPython
++  ];
 +
 +  postInstall = ''
-+    sed -i '/usb_id\|usb-db/d' $out/lib/udev/rules.d/69-cd-sensors.rules
-+    mv $out/etc/colord.conf{,.default}
-+    ln -s /etc/colord.conf $out/etc/colord.conf
-+    rm -fr $out/var/lib/colord
-+    ln -s /var/lib/colord $out/var/lib/colord
++    wrapProgram $out/bin/dispcalGUI \
++      --prefix PYTHONPATH ":" $PYTHONPATH
 +  '';
 +
-+  meta = {
-+    description = "system service that makes it easy to manage, install and generate color profiles to accurately color manage input and output devices";
-+    homepage = http://www.freedesktop.org/software/colord/intro.html;
-+    license = stdenv.lib.licenses.lgpl2Plus;
-+    maintainers = [stdenv.lib.maintainers.marcweber];
-+    platforms = stdenv.lib.platforms.linux;
-+  };
-+})
++  # meta = {
++  #   description = "<++>";
++  #   homepage = <++>;
++  #   license = stdenv.lib.licenses.;
++  #   maintainers = [stdenv.lib.maintainers.marcweber];
++  #   platforms = stdenv.lib.platforms.linux;
++  # };
++}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d39d23a0b3a2..5b62abe42b69 100644
+index 5b62abe42b69..99623f85edc5 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -584,6 +584,8 @@ let
+@@ -3182,6 +3182,8 @@ let
  
-   ciopfs = callPackage ../tools/filesystems/ciopfs { };
+   ddd = callPackage ../development/tools/misc/ddd { };
  
-+  colord = callPackage ../tools/misc/colord { };
++  dispcalgui = callPackage ../tools/graphics/dispcalgui { };
 +
-   colordiff = callPackage ../tools/text/colordiff { };
+   distcc = callPackage ../development/tools/misc/distcc { };
  
-   connect = callPackage ../tools/networking/connect { };
-@@ -3922,6 +3924,10 @@ let
+   # distccWrapper: wrapper that works as gcc or g++
+@@ -7629,6 +7631,7 @@ let
+   mupdf = callPackage ../applications/misc/mupdf { };
  
-   gnonlin = callPackage ../development/libraries/gstreamer/gnonlin {};
+   mypaint = callPackage ../applications/graphics/mypaint { };
++  mypaintGit = (mypaint.override { version = "git"; }).deepOverride { gtk = gtk3; };
  
-+  gusb = callPackage ../development/libraries/gusb {
-+    inherit (gnome) gtkdoc;
-+  };
-+
-   qt_gstreamer = callPackage ../development/libraries/gstreamer/qt-gstreamer {};
+   mythtv = callPackage ../applications/video/mythtv { };
  
-   gnet = callPackage ../development/libraries/gnet { };
