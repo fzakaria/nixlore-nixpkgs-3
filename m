@@ -1,82 +1,144 @@
 From: "Marc Weber" <marco-oweber@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] experimental/multiple-versions-in-one-file
-Date: Fri, 10 May 2013 17:29:53 +0000
-Message-ID: <517.patch.550fbeb02d73@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] tmp/colord
+Date: Fri, 10 May 2013 17:29:54 +0000
+Message-ID: <517.patch.52efa388a709@nixpkgs.nixlore.dev>
 In-Reply-To: <517@nixpkgs.nixlore.dev>
 References: <517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517/commits/550fbeb02d73bc89417d7f5020e6cf7036f670c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517/commits/52efa388a70929771105fe4a77d117603eb13538
 X-GitHub-Login: MarcWeber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch introduces mergeAttrsByVersion to lib.
-
-In some cases it does make sense to keep "experimental" and "older" versions of
-the same package in one file because it follows the "do it once only" principle.
-Very often many versions share their build instructions - so even though I
-understand Eelcos opinion that different versions should be put into their own
-.nix files - its my feeling telling me that this is fastest for most cases.
-
-I agree with Eelco that if tweaks for individual versions become too much they
-should be split into individual files.
-
-See comments above mergeAttrsByVersion learn about its usage.
-
-Signed-off-by: Marc Weber <marco-oweber@gmx.de>
-
-Conflicts:
-	pkgs/lib/misc.nix
+adding colord
 ---
- pkgs/lib/misc.nix | 36 +++++++++++++++++++++++++++++++++++-
- 1 file changed, 35 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/gusb/default.nix | 30 +++++++++++
+ pkgs/tools/misc/colord/default.nix          | 55 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  6 +++
+ 3 files changed, 91 insertions(+)
+ create mode 100644 pkgs/development/libraries/gusb/default.nix
+ create mode 100644 pkgs/tools/misc/colord/default.nix
 
-diff --git a/pkgs/lib/misc.nix b/pkgs/lib/misc.nix
-index 32390b0d192f..93e711e9eea9 100644
---- a/pkgs/lib/misc.nix
-+++ b/pkgs/lib/misc.nix
-@@ -317,7 +317,41 @@ rec {
-   mergeAttrsByFuncDefaults = foldl mergeAttrByFunc { inherit mergeAttrBy; };
-   mergeAttrsByFuncDefaultsClean = list: removeAttrs (mergeAttrsByFuncDefaults list) ["mergeAttrBy"];
+diff --git a/pkgs/development/libraries/gusb/default.nix b/pkgs/development/libraries/gusb/default.nix
+new file mode 100644
+index 000000000000..5dfd07ceeda0
+--- /dev/null
++++ b/pkgs/development/libraries/gusb/default.nix
+@@ -0,0 +1,30 @@
++{stdenv, fetchurl, fetchgit
++, automake, autoconf, libtool, which, gtkdoc, gettext, pkgconfig, gobjectIntrospection, libxslt
++, glib, systemd, libusb1
++}:
++stdenv.mkDerivation {
++  name = "gusb-git";
++  enableParallelBuilding = true;
++
++  src = fetchgit {
++    url = git://gitorious.org/gusb/gusb.git;
++    rev = "01daf09f663e27bdd92532e3e2a3e87de895e9cc1f150d4e0fc75b0dc489fccf";
++    sha256 = "01daf09f663e27bdd92532e3e2a3e87de895e9cc1f150d4e0fc75b0dc489fccf";
++  };
++
++  preConfigure = "./autogen.sh";
++
++  buildInputs = [
++    pkgconfig autoconf automake libtool which gtkdoc gettext gobjectIntrospection libxslt
++    systemd libusb1
++    glib
++  ];
++
++  meta = {
++    description = "GLib libusb wrapper";
++    homepage = http://gitorious.org/gusb;
++    license = stdenv.lib.licenses.lgpl21;
++    maintainers = [stdenv.lib.maintainers.marcweber];
++    platforms = stdenv.lib.platforms.linux;
++  };
++}
+diff --git a/pkgs/tools/misc/colord/default.nix b/pkgs/tools/misc/colord/default.nix
+new file mode 100644
+index 000000000000..a98c7ebeb5b6
+--- /dev/null
++++ b/pkgs/tools/misc/colord/default.nix
+@@ -0,0 +1,55 @@
++{stdenv, fetchurl
++, glib, polkit, pkgconfig, intltool, gusb, libusb1, lcms2, sqlite, systemd, dbus
++
++, automake, autoconf, libtool, gtk_doc, which, gobjectIntrospection
++, version ? "git"
++}:
++
++# colord wants to write to the etc/colord.conf and var/run/colord/mapping.db
++# thus they get symlinked to /etc and /var
++
++stdenv.mkDerivation (stdenv.lib.mergeAttrsByVersion "colord" version {
++  "0.1.33" = {
++    name = "colord-0.1.33";
++    src = fetchurl {
++      url = http://www.freedesktop.org/software/colord/releases/colord-0.1.32.tar.xz;
++      sha256 = "1smbkh4z1c2jjwxg626f12sslv7ff3yzak1zqrc493cl467ll0y7";
++    };
++  };
++  "git" = {
++    # REGION AUTO UPDATE: { name="colord"; type="git"; url="git://github.com/hughsie/colord.git"; }
++    src = (fetchurl { url = "http://mawercer.de/~nix/repos/colord-git-11dca.tar.bz2"; sha256 = "218152dcfb326e0739dc5cd2d815f0238df64b526bdfca006b6a4c3e563c385a"; });
++    name = "colord-git-11dca";
++    # END
++
++    preConfigure = ''
++      ./autogen.sh
++    '';
++    buildInputs = [ automake autoconf libtool gtk_doc which gobjectIntrospection ];
++  };
++} {
++
++  enableParallelBuilding = true;
++
++  preConfigure = ''
++    configureFlags="$configureFlags --with-udevrulesdir=$out/lib/udev/rules.d --with-systemdsystemunitdir=$out/lib/udev/rules.d"
++  '';
++
++  buildInputs = [glib polkit pkgconfig intltool gusb libusb1 lcms2 sqlite systemd dbus];
++
++  postInstall = ''
++    sed -i '/usb_id\|usb-db/d' $out/lib/udev/rules.d/69-cd-sensors.rules
++    mv $out/etc/colord.conf{,.default}
++    ln -s /etc/colord.conf $out/etc/colord.conf
++    rm -fr $out/var/lib/colord
++    ln -s /var/lib/colord $out/var/lib/colord
++  '';
++
++  meta = {
++    description = "system service that makes it easy to manage, install and generate color profiles to accurately color manage input and output devices";
++    homepage = http://www.freedesktop.org/software/colord/intro.html;
++    license = stdenv.lib.licenses.lgpl2Plus;
++    maintainers = [stdenv.lib.maintainers.marcweber];
++    platforms = stdenv.lib.platforms.linux;
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d39d23a0b3a2..5b62abe42b69 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -584,6 +584,8 @@ let
  
--  # sane defaults (same name as attr name so that inherit can be used)
-+  # merge attrs based on version key into mkDerivation args, see mergeAttrBy to learn about smart merge defaults
-+  #
-+  # This function is best explained by an example:
-+  #
-+  #     {version ? "2.0"} :
-+  #
-+  #     mkDerivation (mergeAttrsByVersion "package-name" version 
-+  #       { # version specific settings
-+  #         "git" = { src = ..; preConfigre = "autogen.sh"; buildInputs = [automake autoconf libtool];  };
-+  #         "2.0" = { src = ..; };
-+  #       }
-+  #       {  // shared settings
-+  #          buildInputs = [ common build inputs ];
-+  #          meta = { .. }
-+  #       }
-+  #     )
-+  #
-+  # Please note that e.g. Eelco Dolstra usually prefers having one file for
-+  # each version. On the other hand there are valuable additional design goals
-+  #  - readability
-+  #  - do it once only
-+  #  - try to avoid duplication
-+  #
-+  # Marc Weber and Michael Raskin sometimes prefer keeping older
-+  # versions around for testing and regression tests - as long as its cheap to
-+  # do so.
-+  #
-+  # Very often it just happens that the "shared" code is the bigger part.
-+  # Then using this function might be appropriate.
-+  #
-+  # Be aware that its easy to cause recompilations in all versions when using this function
-+  mergeAttrsByVersion = name: version: attrsByVersion: base:
-+    mergeAttrsByFuncDefaultsClean [ { name = "${name}-${version}"; } base (maybeAttr version (throw "bad version ${version} for ${name}") attrsByVersion)];
+   ciopfs = callPackage ../tools/filesystems/ciopfs { };
+ 
++  colord = callPackage ../tools/misc/colord { };
 +
+   colordiff = callPackage ../tools/text/colordiff { };
+ 
+   connect = callPackage ../tools/networking/connect { };
+@@ -3922,6 +3924,10 @@ let
+ 
+   gnonlin = callPackage ../development/libraries/gstreamer/gnonlin {};
+ 
++  gusb = callPackage ../development/libraries/gusb {
++    inherit (gnome) gtkdoc;
++  };
 +
-   mergeAttrBy = # { buildInputs = concatList; [...]; passthru = mergeAttr; [..]; }
-     listToAttrs (map (n : nameValuePair n lib.concat)
-       [ "nativeBuildInputs" "buildInputs" "propagatedBuildInputs" "configureFlags" "prePhases" "postAll" "patches" ])
+   qt_gstreamer = callPackage ../development/libraries/gstreamer/qt-gstreamer {};
+ 
+   gnet = callPackage ../development/libraries/gnet { };
