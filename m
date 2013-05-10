@@ -1,41 +1,48 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] libftdi: bump to version 0.20
-Date: Fri, 10 May 2013 13:32:54 +0000
-Message-ID: <515.patch.d67fc9d6049c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] openocd: bump to version 0.7.0
+Date: Fri, 10 May 2013 13:32:55 +0000
+Message-ID: <515.patch.6ad413668e54@nixpkgs.nixlore.dev>
 In-Reply-To: <515@nixpkgs.nixlore.dev>
 References: <515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515/commits/d67fc9d6049c3c432014cb65cbf865cd678cc316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515/commits/6ad413668e5465de75c627ccf3949250d19c0881
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needed for openocd 0.7.0 (added in the next commit).
-
-NOTE: There is also a libftdi 1.0 version, but openocd only needs 0.20
-so I didn't bother. (libftdi 1.0 uses CMake build system and has lots of
-changes.)
+OpenOCD 0.7.0 has grown a dependency on libusb1.
 ---
- pkgs/development/libraries/libftdi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/misc/openocd/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/libftdi/default.nix b/pkgs/development/libraries/libftdi/default.nix
-index 6805434dcecf..ef7a67b7fcd4 100644
---- a/pkgs/development/libraries/libftdi/default.nix
-+++ b/pkgs/development/libraries/libftdi/default.nix
-@@ -1,11 +1,11 @@
- {stdenv, fetchurl, libusb}:
+diff --git a/pkgs/development/tools/misc/openocd/default.nix b/pkgs/development/tools/misc/openocd/default.nix
+index 5c0b1a3b101e..ef9fa0afaced 100644
+--- a/pkgs/development/tools/misc/openocd/default.nix
++++ b/pkgs/development/tools/misc/openocd/default.nix
+@@ -1,12 +1,12 @@
+-{stdenv, fetchurl, libftdi}:
++{stdenv, fetchurl, libftdi, libusb1 }:
  
  stdenv.mkDerivation rec {
--  name = "libftdi-0.17";
-+  name = "libftdi-0.20";
-   
+   name = "openocd-${version}";
+-  version = "0.6.1";
++  version = "0.7.0";
+ 
    src = fetchurl {
-     url = "http://www.intra2net.com/en/developer/libftdi/download/${name}.tar.gz";
--    sha256 = "1w5bzq4h4v9qah9dx0wbz6w7ircr91ack0sh6wqs8s5b4m8jgh6m";
-+    sha256 = "13l39f6k6gff30hsgh0wa2z422g9pyl91rh8a8zz6f34k2sxaxii";
+     url = "http://downloads.sourceforge.net/project/openocd/openocd/${version}/openocd-${version}.tar.bz2";
+-    sha256 = "0argjhff9x4ilgycics61kfgkvb6kkkhhhmj3fxcyydd8mscri7l";
++    sha256 = "0qwfyd821sy5p0agz0ybgn5nd7vplipw4mhm485ldj1hcmw7n8sj";
    };
  
-   buildInputs = [ libusb ];
+   configureFlags = [ "--enable-ft2232_libftdi"
+@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+                      "--enable-ulink"
+                      "--enable-stlink" ];
+ 
+-  buildInputs = [ libftdi ];
++  buildInputs = [ libftdi libusb1 ];
+ 
+   meta = {
+     homepage = http://openocd.berlios.de;
