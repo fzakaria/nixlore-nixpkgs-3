@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Phreedom" <Phreedom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefoxWrapper: Add libcanberra gtk module to firefox
-Date: Sun, 12 May 2013 11:20:57 +0000
-Message-ID: <513.c17776392@nixpkgs.nixlore.dev>
-In-Reply-To: <513@nixpkgs.nixlore.dev>
-References: <513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Udisks2 xfce
+Date: Sun, 12 May 2013 11:44:57 +0000
+Message-ID: <441.c17776684@nixpkgs.nixlore.dev>
+In-Reply-To: <441@nixpkgs.nixlore.dev>
+References: <441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513#issuecomment-17776392
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441#issuecomment-17776684
+X-GitHub-Login: Phreedom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. It's strange that I wasn't getting this warning on NixOS. Maybe the search behavior changes when /usr/\* is found.
+@vcunat: grep udisk -ir pkgs/desktops/kde\* is empty, and that probably means that kde picks up whatever is available on the system. kdelibs is the package which contains the udisks code(99% chance or so). So when nixos kde module makes core kde apackages available, it can check for this passthru and pick the most appriate udisks verion.
