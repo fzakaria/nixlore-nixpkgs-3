@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unset livecd root password prevents automatic deployments
-Date: Sat, 11 May 2013 23:52:07 +0000
-Message-ID: <514.closed.1368316327@nixpkgs.nixlore.dev>
-In-Reply-To: <514@nixpkgs.nixlore.dev>
-References: <514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Udisks2 xfce
+Date: Sun, 12 May 2013 07:24:46 +0000
+Message-ID: <441.c17773944@nixpkgs.nixlore.dev>
+In-Reply-To: <441@nixpkgs.nixlore.dev>
+References: <441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441#issuecomment-17773944
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@Phreedom: I would expect the whole kde SC to switch udisks version at once (that's probably the way it's done in most distros), but the option can't hurt.
