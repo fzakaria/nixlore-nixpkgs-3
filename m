@@ -1,22 +1,18 @@
-From: "coroa" <coroa@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python-scipy doesn't register properly in python's searchpatch
-Date: Sun, 12 May 2013 15:13:28 +0000
-Message-ID: <528@nixpkgs.nixlore.dev>
+Subject: Stripping in multiple-output derivations
+Date: Sun, 12 May 2013 15:40:46 +0000
+Message-ID: <529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528
-X-GitHub-Login: coroa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-installing python-scipy with nix-env, it properly shows up in ~/.nix-profile/lib/python2.7/site-packages/scipy. but in ipython i see the following:
+I believe the stripping (in fixupPhase) doesn't work as intended in mutliple-output derivations. It is **only run on $out**, not on other outputs (I wondered why the mesa's split $drivers were getting so big).
 
-In [1]: import scipy
-...
-ImportError: No module named scipy
-
-if i set PYTHONPATH=~/.nix-profile/lib/python2.7/site-packages, it works as expected. is this how it's supposed to work?
+I'm not sure how to resolve this. The problem is in the default builder https://github.com/NixOS/nixpkgs/blob/master/pkgs/stdenv/generic/setup.sh, but the overall design seems to have asserted that there's only the $out output (see e.g. around the line 235).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/528
+GitHub: https://github.com/NixOS/nixpkgs/issues/529
