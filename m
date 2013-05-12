@@ -1,15 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Udisks2 xfce
-Date: Sun, 12 May 2013 11:48:15 +0000
-Message-ID: <441.c17776721@nixpkgs.nixlore.dev>
-In-Reply-To: <441@nixpkgs.nixlore.dev>
-References: <441@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tcptrack: new package
+Date: Sun, 12 May 2013 12:07:34 +0000
+Message-ID: <526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441#issuecomment-17776721
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Phreedom: I probably didn't really get your intentions... so you mean to check this attribute in NixOS module to include udisks2 when one chooses kde >= 4.10?
+tcptrack is a small libpcap based program (with ncurses UI) for live TCP
+connection monitoring.
+
+It seems upstream homepage is down, so download the source code from a
+fedora server instead.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/526
+base-commit: 2162794b68a38b92f52ab333c164044f138ad6b0
