@@ -1,35 +1,24 @@
-From: "Gergely Risko" <gergely@risko.hu>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Download git-annex from github instead of git.kitenet.net
-Date: Mon, 13 May 2013 16:20:41 +0000
-Message-ID: <531.patch.972b1a7d508a@nixpkgs.nixlore.dev>
-In-Reply-To: <531@nixpkgs.nixlore.dev>
-References: <531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Add amdapp-sdk, amdadl-sdk and cgminer
+Date: Mon, 13 May 2013 17:06:42 +0000
+Message-ID: <452.c17825527@nixpkgs.nixlore.dev>
+In-Reply-To: <452@nixpkgs.nixlore.dev>
+References: <452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531/commits/972b1a7d508ae36524850759157911d1f4e9eafb
-X-GitHub-Login: errge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452#issuecomment-17825527
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-git.kitenet.net doesn't allow snapshot downloads anymore, the url
-just returns 403 Forbidden.
----
- .../version-management/git-and-tools/git-annex/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Well no, they are reminder from TopGit from MarcWeber commits and must be
+removed by merge. I was not using topgit so it was not updated
+automatically.
+On May 13, 2013 3:58 PM, "Rok Garbas" notifications@github.com wrote:
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git-annex/default.nix b/pkgs/applications/version-management/git-and-tools/git-annex/default.nix
-index 1a2e637bff06..f8809d27cc47 100644
---- a/pkgs/applications/version-management/git-and-tools/git-annex/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git-annex/default.nix
-@@ -16,8 +16,8 @@ stdenv.mkDerivation {
-   name = "git-annex-${version}";
- 
-   src = fetchurl {
--    url = "http://git.kitenet.net/?p=git-annex.git;a=snapshot;sf=tgz;h=${version}";
--    sha256 = "0g89lmkrs02qdb1k1bfq9gz3j4yv35320vb8ddmj99f4nnhqc6vv";
-+    url = "https://github.com/joeyh/git-annex/tarball/${version}";
-+    sha256 = "1280sdj3d3s3k5a1znzl7xzzyncv9kz522bprhwb9if03v6xh2kl";
-     name = "git-annex-${version}.tar.gz";
-   };
- 
+> are .topdeps and .topmsg files really needed?
+> 
+> —
+> Reply to this email directly or view it on GitHubhttps://github.com/NixOS/nixpkgs/pull/452#issuecomment-17813014
+> .
