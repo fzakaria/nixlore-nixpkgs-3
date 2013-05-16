@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "errge" <errge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add curlOpts to fetchurl
-Date: Thu, 16 May 2013 08:26:50 +0000
-Message-ID: <535.c17988031@nixpkgs.nixlore.dev>
-In-Reply-To: <535@nixpkgs.nixlore.dev>
-References: <535@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Use requireFile instead of fetchurl for jdk6-linux
+Date: Thu, 16 May 2013 08:37:46 +0000
+Message-ID: <537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535#issuecomment-17988031
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537
+X-GitHub-Login: errge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would give the $curlOpts to the end of curl's argument list, so one can override even things that are already specified by default.
+The user has to accept the EULA nowadays on the oracle website.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/537
+base-commit: 951f5be7d9fede86904047e9922c9c4517b5ce18
