@@ -1,15 +1,15 @@
-From: "Phreedom" <Phreedom@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add parcellite-1.1.4
-Date: Sat, 18 May 2013 06:33:49 +0000
-Message-ID: <541.merged.1368858829@nixpkgs.nixlore.dev>
-In-Reply-To: <541@nixpkgs.nixlore.dev>
-References: <541@nixpkgs.nixlore.dev>
+Subject: Re: Merging x-updates
+Date: Sat, 18 May 2013 06:49:26 +0000
+Message-ID: <490.c18096166@nixpkgs.nixlore.dev>
+In-Reply-To: <490@nixpkgs.nixlore.dev>
+References: <490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541
-X-GitHub-Login: Phreedom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490#issuecomment-18096166
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf847b2e157f91c94d1c3865d5b5c1f209f6547f.
+@jcumming: and that is needed? I did check linking of all executables by ldd (before committing).
