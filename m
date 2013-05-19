@@ -1,67 +1,79 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] freepats: new package
-Date: Sun, 19 May 2013 12:38:17 +0000
-Message-ID: <543.patch.ab7d500f36fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] wildmidi: new package
+Date: Sun, 19 May 2013 12:38:18 +0000
+Message-ID: <543.patch.512f0874a169@nixpkgs.nixlore.dev>
 In-Reply-To: <543@nixpkgs.nixlore.dev>
 References: <543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543/commits/ab7d500f36fb432760cb313782c3f5c45b90fb98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543/commits/512f0874a16902ef05796d5cae5d124dfd6b0624
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-freepats is a project to create a free and open set of instrument
-patches, in any format, that can be used with softsynths.
+WildMIDI is a simple software midi player which has a core softsynth
+library that can be use with other applications.
 
-I'm adding it because it is needed for WildMIDI, which is needed for
-MIDI support in Qmmp (audio player). I'll add WildMIDI and Qmmp in the
-next commit(s).
+I have tested the wildmidi executable with a MIDI file. It works.
 ---
- pkgs/data/misc/freepats/default.nix | 22 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix     |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/data/misc/freepats/default.nix
+ .../libraries/wildmidi/default.nix            | 36 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/libraries/wildmidi/default.nix
 
-diff --git a/pkgs/data/misc/freepats/default.nix b/pkgs/data/misc/freepats/default.nix
+diff --git a/pkgs/development/libraries/wildmidi/default.nix b/pkgs/development/libraries/wildmidi/default.nix
 new file mode 100644
-index 000000000000..356041bf761f
+index 000000000000..0c51bd2d38b5
 --- /dev/null
-+++ b/pkgs/data/misc/freepats/default.nix
-@@ -0,0 +1,22 @@
-+{ stdenv, fetchurl }:
++++ b/pkgs/development/libraries/wildmidi/default.nix
+@@ -0,0 +1,36 @@
++{ stdenv, fetchurl, alsaLib, freepats }:
 +
 +stdenv.mkDerivation rec {
-+  name = "freepats-20060219";
++  name = "wildmidi-0.2.3.5";
 +
 +  src = fetchurl {
-+    url = "http://freepats.zenvoid.org/${name}.tar.bz2";
-+    sha256 = "12iw36rd94zirll96cd5k0va7p5hxmf2shvjlhzihcmjaw8flq82";
++    url = "mirror://sourceforge/project/wildmidi/wildmidi/${name}.tar.gz";
++    sha256 = "0m75753mn0rbwja180c2qk53s149wp4k35dijr2i6pa7sc12fr00";
 +  };
 +
-+  installPhase = ''mkdir "$out"; cp -r . "$out"'';
++  # NOTE: $out in configureFlags, like this:
++  #   configureFlags = "--disable-werror --with-wildmidi-cfg=$out/etc/wildmidi.cfg";
++  # is not expanded, so use this workaround:
++  preConfigure = ''
++    configureFlags="--disable-werror --with-wildmidi-cfg=$out/etc/wildmidi.cfg"
++  '';
++
++  buildInputs = [ alsaLib ];
++
++  postInstall = ''
++    mkdir "$out"/etc
++    echo "dir ${freepats}" > "$out"/etc/wildmidi.cfg
++    echo "source ${freepats}/freepats.cfg" >> "$out"/etc/wildmidi.cfg
++  '';
 +
 +  meta = {
-+    description = "Instrument patches, for MIDI synthesizers";
++    description = "Software MIDI player and library";
 +    longDescription = ''
-+      Freepats is a project to create a free and open set of instrument
-+      patches, in any format, that can be used with softsynths.
++      WildMIDI is a simple software midi player which has a core softsynth
++      library that can be use with other applications.
 +    '';
-+    homepage = http://freepats.zenvoid.org/;
-+    license = stdenv.lib.licenses.gpl2;
++    homepage = http://wildmidi.sourceforge.net/;
++    # The library is LGPLv3, the wildmidi executable is GPLv3
++    license = stdenv.lib.licenses.lgpl3;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c2c2dacecead..96ca1807be4b 100644
+index 96ca1807be4b..51915ae3a53c 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -6573,6 +6573,8 @@ let
+@@ -5204,6 +5204,8 @@ let
+       inherit libpng;
+     };
  
-   freefont_ttf = callPackage ../data/fonts/freefont-ttf { };
- 
-+  freepats = callPackage ../data/misc/freepats { };
++  wildmidi = callPackage ../development/libraries/wildmidi { };
 +
-   gentium = callPackage ../data/fonts/gentium {};
+   wvstreams = callPackage ../development/libraries/wvstreams { };
  
-   gnome_user_docs = callPackage ../data/documentation/gnome-user-docs { };
+   wxGTK = wxGTK28;
