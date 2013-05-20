@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] munin: add missing dependencies
-Date: Mon, 20 May 2013 17:27:24 +0000
-Message-ID: <546.merged.1369070844@nixpkgs.nixlore.dev>
-In-Reply-To: <546@nixpkgs.nixlore.dev>
-References: <546@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_Add_myself_(Bj=C3=B8rn_Forsman)_as_maintainer_of_so?= =?utf-8?q?me_packages?=
+Date: Mon, 20 May 2013 18:40:34 +0000
+Message-ID: <547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e84929801d5345465cf641799ac88ccdf271260a.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/547
+base-commit: e84929801d5345465cf641799ac88ccdf271260a
