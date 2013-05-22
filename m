@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "MarcWeber" <MarcWeber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Merging x-updates
-Date: Wed, 22 May 2013 14:37:23 +0000
-Message-ID: <490.c18282652@nixpkgs.nixlore.dev>
-In-Reply-To: <490@nixpkgs.nixlore.dev>
-References: <490@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] adding alchemy painting application
+Date: Wed, 22 May 2013 17:06:00 +0000
+Message-ID: <551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490#issuecomment-18282652
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551
+X-GitHub-Login: MarcWeber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bluescreen303: I don't see into internals, but I think I read it's also used for JIT optimizing shaders for the hardware you're running.
-
-xatracker also seemed to depend on llvm, so it's in drivers. I'll fix the vmware driver to find it there. I'm also currently testing a bugfix-only mesa update (9.1.2 -> 9.1.3)... I suppose it should be included, I'll push it soon.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/551
+base-commit: 229661eed38a95f2f29095b1f8837d5731d6752c
