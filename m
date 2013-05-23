@@ -1,27 +1,22 @@
-From: "dmfrpro" <dmfrpro@users.noreply.github.com>
+From: "jcumming" <jcumming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Package QTEE minkipc stack
-Date: Mon, 14 Dec 2026 21:03:22 +0000
-Message-ID: <602453.rc4920185059@nixpkgs.nixlore.dev>
-In-Reply-To: <602453.patch.b0fd5fbe517f@nixpkgs.nixlore.dev>
-References: <602453@nixpkgs.nixlore.dev> <602453.patch.b0fd5fbe517f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] update to 2013Q1 Intel Graphics Stack Release
+Date: Thu, 23 May 2013 23:29:50 +0000
+Message-ID: <556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602453#discussion_r4920185059
-X-GitHub-Login: dmfrpro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556
+X-GitHub-Login: jcumming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qc/qcomtee/package.nix b/pkgs/by-name/qc/qcomtee/package.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +
-> +  cmakeFlags = [
-> +    (lib.cmakeBool "BUILD_UNITTEST" true)
-> +    (lib.cmakeFeature "QCBOR_DIR_HINT" "${qcbor}")
-> +  ];
-> +
-> +  postInstall = ''
-> +    install -Dm755 tests/qcomteetest "$out/bin/qcomteetest"
+This changeset updates to all of the versions in
+https://01.org/linuxgraphics/downloads/2013/2013q1-intel-graphics-stack-release
+(but does not regression from newer version).
 
-Idk should we carry this test package? At least it helped me to ensure QTEE works
+I tried generating 'servers/x11/xorg/default.nix' with the perl script,
+but unrelated packges changed, so I just manually updated the file.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/556
+base-commit: d9acff2128faf27bf2b75c70c293b97a8b4db0b5
