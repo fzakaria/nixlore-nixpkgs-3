@@ -1,51 +1,61 @@
 From: "Zef Hemel" <zef@zef.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Upgrade to node 0.10 and fix Mac support.
-Date: Fri, 24 May 2013 12:29:15 +0000
-Message-ID: <558.patch.d2541e5965a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] No longer use external v8, causes too much trouble for too little gain.
+Date: Fri, 24 May 2013 12:29:16 +0000
+Message-ID: <558.patch.1b5ddacc887e@nixpkgs.nixlore.dev>
 In-Reply-To: <558@nixpkgs.nixlore.dev>
 References: <558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558/commits/d2541e5965a0e51ba1710673ce3621efdd7dd01b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558/commits/1b5ddacc887e953e4cb641cbdda75def70a21c60
 X-GitHub-Login: zefhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/web/nodejs/default.nix | 12 ++++--------
- 1 file changed, 4 insertions(+), 8 deletions(-)
+ pkgs/development/web/nodejs/default.nix | 19 +++++--------------
+ 1 file changed, 5 insertions(+), 14 deletions(-)
 
 diff --git a/pkgs/development/web/nodejs/default.nix b/pkgs/development/web/nodejs/default.nix
-index f9c3d9d27d3e..d501f16cca6c 100644
+index d501f16cca6c..1bae2ee3e7fe 100644
 --- a/pkgs/development/web/nodejs/default.nix
 +++ b/pkgs/development/web/nodejs/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, openssl, python, zlib, v8, utillinux }:
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, openssl, python, zlib, v8, utillinux }:
++{ stdenv, fetchurl, openssl, python, zlib, utillinux }:
  
  stdenv.mkDerivation rec {
--  version = "0.8.23";
-+  version = "0.10.7";
-   name = "nodejs-${version}";
- 
-   src = fetchurl {
--    url = "http://nodejs.org/dist/v${version}/node-v${version}.tar.gz";
--    sha256 = "17gdvv0q95v5dn9mbwrm3pxcchfgmlwa7pamwsam9hpdi9ik491q";
-+    url = http://nodejs.org/dist/v0.10.7/node-v0.10.7.tar.gz;
-+    sha256 = "1q15siga6b3rxgrmy42310cdya1zcc2dpsrchidzl396yl8x5l92";
-   };
- 
+   version = "0.10.7";
+@@ -12,14 +12,7 @@ stdenv.mkDerivation rec {
    configureFlags = [
-@@ -24,11 +24,7 @@ stdenv.mkDerivation rec {
+     "--openssl-includes=${openssl}/include"
+     "--openssl-libpath=${openssl}/lib"
+-  ]
+-  ++ (if !stdenv.isDarwin then [ # Shared V8 is broken on Mac OS X. Who can fix V8 on Darwin makes me very happy, but I gave up studying python-gyp.
+-    "--shared-v8"
+-    "--shared-v8-includes=${v8}/includes"
+-    "--shared-v8-libpath=${v8}/lib"
+-  ] else []);
+-
+-  #patches = stdenv.lib.optional stdenv.isDarwin ./no-arch-flag.patch;
++  ];
+ 
    # Expose the host compiler on darwin, which is the only compiler capable of building it
    preConfigure = stdenv.lib.optionalString stdenv.isDarwin ''
-     export OLDPATH=$PATH
--    export PATH=/usr/bin:$PATH
--  '';
--
--  prePatch = ''
--    sed -e 's|^#!/usr/bin/env python$|#!${python}/bin/python|g' -i tools/{*.py,waf-light,node-waf} configure
-+    export PATH=/usr/bin:/usr/sbin:$PATH
-   '';
+@@ -31,13 +24,11 @@ stdenv.mkDerivation rec {
+     export PATH=$OLDPATH
+   '' + ''
+     sed -e 's|^#!/usr/bin/env node$|#!'$out'/bin/node|' -i $out/lib/node_modules/npm/bin/npm-cli.js
+-  '' /*+ stdenv.lib.optionalString stdenv.isDarwin ''
+-    install_name_tool -change libv8.dylib ${v8}/lib/libv8.dylib $out/bin/node
+-  ''*/;
++  '';
  
-   postInstall = stdenv.lib.optionalString stdenv.isDarwin ''
+   buildInputs = [ python openssl zlib ]
+-    ++ stdenv.lib.optional stdenv.isLinux utillinux
+-    ++ stdenv.lib.optional (!stdenv.isDarwin) v8;
++    ++ stdenv.lib.optional stdenv.isLinux utillinux;
++
+   setupHook = ./setup-hook.sh;
+ 
+   meta = with stdenv.lib; {
