@@ -1,15 +1,19 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eagle: new package
-Date: Sun, 26 May 2013 10:03:10 +0000
-Message-ID: <560.merged.1369562590@nixpkgs.nixlore.dev>
-In-Reply-To: <560@nixpkgs.nixlore.dev>
-References: <560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] st: Update to 0.4.1 and add support for custom config
+Date: Sun, 26 May 2013 12:20:28 +0000
+Message-ID: <561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e6878aae7b5889e03d094acc77ddda0d07539cbf.
+Simple terminal, doesn't have support for runtime configs(which is good, because it makes it super fast), but config is set in compile time, with header file. This commit adds support for setting custom config(for example to change theme).
+
+I also updated it, because it now supports fontconfig, so you don't have to patch your fonts anymore like you do in uxrvt and similar ;)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/561
+base-commit: d31b8b2988993d70aa88d02eed77d63430ab7de7
