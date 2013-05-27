@@ -1,15 +1,19 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "errge" <errge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] experimental/ati
-Date: Mon, 27 May 2013 18:52:47 +0000
-Message-ID: <462.c18510791@nixpkgs.nixlore.dev>
-In-Reply-To: <462@nixpkgs.nixlore.dev>
-References: <462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add ncursesw compatibility link also for includes
+Date: Mon, 27 May 2013 20:59:55 +0000
+Message-ID: <555.c18514574@nixpkgs.nixlore.dev>
+In-Reply-To: <555@nixpkgs.nixlore.dev>
+References: <555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462#issuecomment-18510791
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555#issuecomment-18514574
+X-GitHub-Login: errge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just to let you know, sha256 sum seems like to be not correct anymore, because ati seems like to have changed something in archive, so i made pull request to this pull request.
+Sorry, I didn't know that I have to pay attention to changing stdenv, newbie alert...
+
+Thanks for fixing up this and including this change in stdenv-updates.  May I ask how frequently is that branch merged to master?  What is the ETA of this change coming to master?
+
+Thanks again!
