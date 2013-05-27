@@ -1,17 +1,21 @@
-From: "MarcWeber" <MarcWeber@users.noreply.github.com>
+From: "errge" <errge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim_configurable: change source to mercurial and update to 7.3-999
-Date: Mon, 27 May 2013 20:32:02 +0000
-Message-ID: <563.c18513726@nixpkgs.nixlore.dev>
-In-Reply-To: <563@nixpkgs.nixlore.dev>
-References: <563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add vboot_reference: tools needed for installing custom OS on Chromebooks
+Date: Mon, 27 May 2013 21:08:14 +0000
+Message-ID: <565.c18514803@nixpkgs.nixlore.dev>
+In-Reply-To: <565@nixpkgs.nixlore.dev>
+References: <565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563#issuecomment-18513726
-X-GitHub-Login: MarcWeber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565#issuecomment-18514803
+X-GitHub-Login: errge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@offlinehacker - usually you're right. Right now in 994 or such the new NFA regex engine has been introduced. But you can opt-out easily by :set regexpengine=1. Vim usually is very stable. Bram really takes care about this AFAIK. Because many updates happen, we could update Vim once a day at the moment.
+Hmm, interesting.  If I'm reading the build logs correctly, this is happening on i686-freebsd.  Am I right?
 
-Please have a look at that alternative commit #568 and comment on it
+In that case, my system check at the top of the file is broken somehow, because on i686-freebsd this package is not supposed to build  (libuuid is part of util-linux, which is linux specific).
+
+I admit to have copy pasted that check from bittorrentsync/default.nix...
+
+Unfortunately I don't really have a freebsd at hand.  Can someone give me a hand in debugging and fixing this?  Can I somehow use nix command line on linux to evaluate the build input as if my system were i686-freebsd?
