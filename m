@@ -1,15 +1,15 @@
-From: "zefhemel" <zefhemel@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Upgrade node.js 0.8 -> 0.10, fix Mac build
-Date: Wed, 29 May 2013 05:40:15 +0000
-Message-ID: <558.c18597136@nixpkgs.nixlore.dev>
-In-Reply-To: <558@nixpkgs.nixlore.dev>
-References: <558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell: add pop3-client and smtp-mail (by cabal2nix)
+Date: Wed, 29 May 2013 09:16:20 +0000
+Message-ID: <571.merged.1369818980@nixpkgs.nixlore.dev>
+In-Reply-To: <571@nixpkgs.nixlore.dev>
+References: <571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558#issuecomment-18597136
-X-GitHub-Login: zefhemel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Verified. Indeed it works. Thanks!
+Merged into master as b1781a1876ad93400b0e793c310593b292e79e19.
