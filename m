@@ -1,15 +1,24 @@
-From: "Phreedom" <Phreedom@users.noreply.github.com>
+From: "aragnon" <aragnon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] licenses: Add AGPLv3 and fix links to BSD licenses
-Date: Fri, 31 May 2013 07:54:32 +0000
-Message-ID: <576.merged.1369986872@nixpkgs.nixlore.dev>
-In-Reply-To: <576@nixpkgs.nixlore.dev>
-References: <576@nixpkgs.nixlore.dev>
+Subject: obnam benchmark does not function
+Date: Fri, 31 May 2013 13:57:41 +0000
+Message-ID: <578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576
-X-GitHub-Login: Phreedom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/578
+X-GitHub-Login: aragnon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 30d7981874616e3f7594e2ea01b115e5edd941a7.
+```
+nix-env -i obnam && mkdir -p "$HOME"/test/obnam && \
+TMPDIR="$HOME"/test/obnam  obnam-benchmark                                           
+```
+
+replacing old `obnam-1.4'
+installing`obnam-1.4'
+bzr: ERROR: Not a branch: "/home/aragnon/".
+ERROR: bzr failed
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/578
