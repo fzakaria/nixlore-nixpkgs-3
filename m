@@ -1,66 +1,77 @@
 From: "Christophe Raffalli" <raffalli@univ-savoie.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] Added openconnect
-Date: Sat, 01 Jun 2013 09:38:00 +0000
-Message-ID: <582.patch.fa256e4f9f4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] Added heimdal 1.5.2, keeping version 1.3.3
+Date: Sat, 01 Jun 2013 09:38:01 +0000
+Message-ID: <582.patch.da791b76901e@nixpkgs.nixlore.dev>
 In-Reply-To: <582@nixpkgs.nixlore.dev>
 References: <582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582/commits/fa256e4f9f4fe05f77467f08a51402850f07f6ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582/commits/da791b76901e2feb02a42ab0df1473db97097f5c
 X-GitHub-Login: craff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/openconnect.nix | 27 +++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix       |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/tools/networking/openconnect.nix
+ .../libraries/kerberos/heimdal-1.5.2.nix      | 27 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  8 ++++--
+ 2 files changed, 33 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/libraries/kerberos/heimdal-1.5.2.nix
 
-diff --git a/pkgs/tools/networking/openconnect.nix b/pkgs/tools/networking/openconnect.nix
+diff --git a/pkgs/development/libraries/kerberos/heimdal-1.5.2.nix b/pkgs/development/libraries/kerberos/heimdal-1.5.2.nix
 new file mode 100644
-index 000000000000..d15b4cb59df3
+index 000000000000..19d4a7893f22
 --- /dev/null
-+++ b/pkgs/tools/networking/openconnect.nix
++++ b/pkgs/development/libraries/kerberos/heimdal-1.5.2.nix
 @@ -0,0 +1,27 @@
-+{ stdenv, fetchurl, pkgconfig, vpnc, openssl, libxml2 } :
++{ stdenv, fetchurl, openldap, readline, db4, openssl, cyrus_sasl, sqlite} :
 +
 +stdenv.mkDerivation rec {
-+  name = "openconnect-5.00";
++  name = "heimdal-1.5.2";
 +
 +  src = fetchurl {
 +    urls = [
-+      "ftp://ftp.infradead.org/pub/openconnect/${name}.tar.gz"
++      "http://www.h5l.org/dist/src/${name}.tar.gz"
++      "http://ftp.pdc.kth.se/pub/heimdal/src/${name}.tar.gz"
 +    ];
-+    sha256 = "8bacd8d00b2c0ecf35594a8417e695b5ed3a7757467f22f980134de81ee7713a";
++    sha256 = "22603f282f31173533b939d289f3374258aa1ccccbe51ee088d7568d321279ec";
 +  };
 +
-+  preConfigure = ''
-+      export PKG_CONFIG=${pkgconfig}/bin/pkg-config
-+      export LIBXML2_CFLAGS="-I ${libxml2}/include/libxml2"
-+      export LIBXML2_LIBS="-L${libxml2}/lib -lxml2"
-+      export CFLAGS="-D NO_BROKEN_DTLS_CHECK $CFLAGS"
-+    '';
-+
++  ## ugly, X should be made an option
 +  configureFlags = [
-+    "--with-vpnc-script=${vpnc}/etc/vpnc/vpnc-script"
-+    "--disable-nls"
-+
++    "--with-openldap=${openldap}"
++    "--with-sqlite3=${sqlite}"
++    "--without-x"
 +  ];
++  # dont succeed with --libexec=$out/sbin, so
++  postInstall = ''
++    mv $out/libexec/* $out/sbin/
++    rmdir $out/libexec
++  '';
 +
-+  propagatedBuildInputs = [ vpnc openssl libxml2 ];
++  propagatedBuildInputs = [ readline db4 openssl openldap cyrus_sasl sqlite];
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7e5cfaf35784..624539ba7f10 100644
+index 624539ba7f10..babbad9109b8 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1784,6 +1784,8 @@ let
+@@ -4087,13 +4087,17 @@ let
+   gwenhywfar = callPackage ../development/libraries/gwenhywfar { };
  
-   vpnc = callPackage ../tools/networking/vpnc { };
- 
-+  openconnect = callPackage ../tools/networking/openconnect.nix { };
+   # TODO : Add MIT Kerberos and let admin choose.
+-  kerberos = heimdal;
++  kerberos = heimdal_1_5_2;
 +
-   vtun = callPackage ../tools/networking/vtun { };
++  heimdal = heimdal_1_5_2;
  
-   wbox = callPackage ../tools/networking/wbox {};
+   harfbuzz = callPackage ../development/libraries/harfbuzz { };
+ 
+   hawknl = callPackage ../development/libraries/hawknl { };
+ 
+-  heimdal = callPackage ../development/libraries/kerberos/heimdal.nix { };
++  heimdal_1_3_3 = callPackage ../development/libraries/kerberos/heimdal.nix { };
++
++  heimdal_1_5_2 = callPackage ../development/libraries/kerberos/heimdal-1.5.2.nix { };
+ 
+   herqq = callPackage ../development/libraries/herqq { };
+ 
