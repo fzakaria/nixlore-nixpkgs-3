@@ -1,15 +1,19 @@
-From: "Phreedom" <Phreedom@users.noreply.github.com>
+From: "orbitz" <orbitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php-5.4: Reintroduce the ftpSupport build option
-Date: Mon, 03 Jun 2013 22:40:44 +0000
-Message-ID: <581.merged.1370299244@nixpkgs.nixlore.dev>
-In-Reply-To: <581@nixpkgs.nixlore.dev>
-References: <581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add Riak 1.3.1
+Date: Tue, 04 Jun 2013 02:13:41 +0000
+Message-ID: <587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581
-X-GitHub-Login: Phreedom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587
+X-GitHub-Login: orbitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b41d8029c9ede267b9569b671b0265aad6bd725a.
+This modifies how the `riak` and `riak-admin` scripts work such that one has to specify environment variables for where the data, log, and etc directories live.
+
+This should be reviewed to make sure these are the kind of changes to how one operates Riak that we want.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587
+base-commit: 8d167adaf43ae850a0473035c6bffea67dabc9c1
