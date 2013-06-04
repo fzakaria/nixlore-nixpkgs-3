@@ -1,15 +1,15 @@
-From: "Phreedom" <Phreedom@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] adding alchemy painting application
-Date: Mon, 03 Jun 2013 22:45:12 +0000
-Message-ID: <551.merged.1370299512@nixpkgs.nixlore.dev>
-In-Reply-To: <551@nixpkgs.nixlore.dev>
-References: <551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Default builder fixes
+Date: Tue, 04 Jun 2013 20:36:31 +0000
+Message-ID: <554.c18937230@nixpkgs.nixlore.dev>
+In-Reply-To: <554@nixpkgs.nixlore.dev>
+References: <554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551
-X-GitHub-Login: Phreedom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554#issuecomment-18937230
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d167adaf43ae850a0473035c6bffea67dabc9c1.
+Anyone against merging this?
