@@ -1,41 +1,15 @@
-From: "Christophe Raffalli" <raffalli@univ-savoie.fr>
+From: "craff" <craff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] grouped heimdal versions in all_packages.nix
-Date: Tue, 04 Jun 2013 18:55:51 +0000
-Message-ID: <590.patch.bacf63bd9d20@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Ocaml modules/upgrade and new
+Date: Tue, 04 Jun 2013 18:59:49 +0000
+Message-ID: <590.closed.1370372389@nixpkgs.nixlore.dev>
 In-Reply-To: <590@nixpkgs.nixlore.dev>
 References: <590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590/commits/bacf63bd9d201a05f9249e7f861dce3f29f40343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590
 X-GitHub-Login: craff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 47095fb84ee3..855f8d4b8bfa 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4091,14 +4091,14 @@ let
- 
-   heimdal = heimdal_1_5_2;
- 
--  harfbuzz = callPackage ../development/libraries/harfbuzz { };
--
--  hawknl = callPackage ../development/libraries/hawknl { };
--
-   heimdal_1_3_3 = callPackage ../development/libraries/kerberos/heimdal.nix { };
- 
-   heimdal_1_5_2 = callPackage ../development/libraries/kerberos/heimdal-1.5.2.nix { };
- 
-+  harfbuzz = callPackage ../development/libraries/harfbuzz { };
-+
-+  hawknl = callPackage ../development/libraries/hawknl { };
-+
-   herqq = callPackage ../development/libraries/herqq { };
- 
-   hspell = callPackage ../development/libraries/hspell { };
+Closed without merging.
