@@ -1,15 +1,21 @@
-From: "orbitz" <orbitz@users.noreply.github.com>
+From: "craff" <craff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add Riak 1.3.1
-Date: Tue, 04 Jun 2013 15:21:04 +0000
-Message-ID: <587.c18916340@nixpkgs.nixlore.dev>
-In-Reply-To: <587@nixpkgs.nixlore.dev>
-References: <587@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] Ocaml modules/upgrade and new
+Date: Tue, 04 Jun 2013 18:55:45 +0000
+Message-ID: <590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587#issuecomment-18916340
-X-GitHub-Login: orbitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590
+X-GitHub-Login: craff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cleaned up the description a little bit based on response from @Phreedom
+Upgraded some ocaml packages and added three new ocaml packages.
+
+All this packages now compile une ocaml 3.12.1 and 4.00.1.
+
+Also added patoline typesetting system (the above modification where needed for this).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590
+base-commit: 6509d2cb2c717803d8a442e40c92aaf214cf48e4
