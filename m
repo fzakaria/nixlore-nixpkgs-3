@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "zefhemel" <zefhemel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gmvault: New package
-Date: Wed, 05 Jun 2013 07:27:12 +0000
-Message-ID: <591.merged.1370417232@nixpkgs.nixlore.dev>
-In-Reply-To: <591@nixpkgs.nixlore.dev>
-References: <591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Bump to node v0.10.10
+Date: Wed, 05 Jun 2013 18:40:19 +0000
+Message-ID: <592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592
+X-GitHub-Login: zefhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3761e6acc61325263ebb25499949efb54ce608e.
+That is all.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/592
+base-commit: d2807428ebfc9886ca87f0800e12c3607dcca29d
