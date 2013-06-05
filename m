@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] gmvault: New package
-Date: Wed, 05 Jun 2013 22:54:59 +0000
-Message-ID: <591.c19014731@nixpkgs.nixlore.dev>
+Date: Wed, 05 Jun 2013 22:55:03 +0000
+Message-ID: <591.c19014735@nixpkgs.nixlore.dev>
 In-Reply-To: <591@nixpkgs.nixlore.dev>
 References: <591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591#issuecomment-19014731
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591#issuecomment-19014735
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, it does build on BSD a darwin, but that probably aren't main intended platforms :-)
+It's a network connection error
