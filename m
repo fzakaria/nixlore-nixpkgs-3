@@ -1,25 +1,17 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] saleae-logic: new package
-Date: Thu, 06 Jun 2013 15:21:37 +0000
-Message-ID: <593.c19052619@nixpkgs.nixlore.dev>
-In-Reply-To: <593@nixpkgs.nixlore.dev>
-References: <593@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add Solfege, an ear training program
+Date: Thu, 06 Jun 2013 17:41:15 +0000
+Message-ID: <597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593#issuecomment-19052619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Den 6. juni 2013 16:48 skrev "Vladimír Čunát" notifications@github.com
-følgende:
+@mornfall: I hope you don't mind that I took your solfege patch from https://github.com/NixOS/nixpkgs/pull/583. In addition to your patch, I've fixed a few instances of /usr/bin/ and bumped solfege to the latest version. The latest version needs the txt2man utility, so I've added that too.
 
-> Ah, yes, C++ does this
-> http://en.cppreference.com/w/cpp/language/zero_initialization. I think in C
-> it's undefined by norms, but here it is no important thing anyway... never
-> mind.
-
-It is initialized to zero inn C too.
-
-I'm glad patches get reviewed :-)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597
+base-commit: bc409a6e00c5ac691d5e632402fd06bb70a8f24a
