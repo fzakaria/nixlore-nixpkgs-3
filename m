@@ -1,15 +1,15 @@
-From: "Phreedom" <Phreedom@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Upgraded openconnect to 5.01.
-Date: Sat, 08 Jun 2013 21:20:28 +0000
-Message-ID: <602.merged.1370726428@nixpkgs.nixlore.dev>
-In-Reply-To: <602@nixpkgs.nixlore.dev>
-References: <602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Added tuareg emacs mode and fixed some other emacs mode.
+Date: Sat, 08 Jun 2013 21:21:44 +0000
+Message-ID: <603.merged.1370726504@nixpkgs.nixlore.dev>
+In-Reply-To: <603@nixpkgs.nixlore.dev>
+References: <603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602
-X-GitHub-Login: Phreedom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/603
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce1c0f98775e10a4da6d408362e9f91318cb37f6.
+Merged into master as 3c05bb799fcd90373c0e54b4a66d7ea8d327827e.
