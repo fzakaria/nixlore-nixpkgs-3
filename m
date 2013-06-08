@@ -1,35 +1,74 @@
 From: "Christophe Raffalli" <raffalli@univ-savoie.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] Forgotten to add wanr.patch for omake.
-Date: Sat, 08 Jun 2013 07:38:17 +0000
-Message-ID: <601.patch.356983074eb4@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] simplify env-patoline and circumvert the bug with libgcc_s.so.1
+Date: Sat, 08 Jun 2013 07:38:18 +0000
+Message-ID: <601.patch.d7223f3a3e9b@nixpkgs.nixlore.dev>
 In-Reply-To: <601@nixpkgs.nixlore.dev>
 References: <601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601/commits/356983074eb4ad4711262a5b32091332ba2a1d51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601/commits/d7223f3a3e9b06468be0d71d3dd1c2bc48fd196c
 X-GitHub-Login: craff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/ocaml/omake/warn.patch | 10 ++++++++++
- 1 file changed, 10 insertions(+)
- create mode 100644 pkgs/development/tools/ocaml/omake/warn.patch
+ pkgs/top-level/all-packages.nix | 38 +++++++++++++++++++--------------
+ 1 file changed, 22 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/tools/ocaml/omake/warn.patch b/pkgs/development/tools/ocaml/omake/warn.patch
-new file mode 100644
-index 000000000000..4459e89d7f9c
---- /dev/null
-+++ b/pkgs/development/tools/ocaml/omake/warn.patch
-@@ -0,0 +1,10 @@
-+diff -p1 -aur ../omake-0.9.8.6.ori/lib/build/OCaml.om ./lib/build/OCaml.om
-+--- ../omake-0.9.8.6.ori/lib/build/OCaml.om	2008-03-05 01:07:25.000000000 +0000
-++++ ./lib/build/OCaml.om	2013-06-01 15:52:37.000000000 +0000
-+@@ -178,3 +178,3 @@ declare OCAMLDEPFLAGS
-+ public.OCAMLPPFLAGS  =
-+-public.OCAMLFLAGS    = -warn-error A
-++public.OCAMLFLAGS    =
-+ public.OCAMLCFLAGS   = -g
-+Seulement dans ./lib/build: OCaml.om~
-+Seulement dans .: warn.patch
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 067f074bdc0e..63b1e37fb959 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2786,22 +2786,6 @@ let
+ 
+   ocamlnat = let callPackage = newScope pkgs.ocamlPackages_3_12_1; in callPackage ../development/ocaml-modules/ocamlnat { };
+ 
+-  # patoline requires a rather large ocaml compilation environment.
+-  # this is why it is build as an environment and not just a normal package.
+-  # remark : the emacs mode is also installed, but you have to adjust your load-path.
+-  mkPatolineEnv = pack: pkgs.myEnvFun {
+-      name = "patoline";
+-      buildInputs = [ stdenv ncurses mesa freeglut libzip
+-                                   pack.ocaml pack.findlib pack.camomile 
+-	                           pack.dypgen pack.ocaml_sqlite3 pack.camlzip 
+-				   pack.lablgtk pack.camlimages pack.ocaml_cairo
+-				   pack.lablgl pack.ocamlnet pack.cryptokit
+-				   pack.ocaml_pcre pack.patoline
+-				   ];
+-   };
+-
+-   patoline = mkPatolineEnv ocamlPackages_4_00_1;
+-
+   opencxx = callPackage ../development/compilers/opencxx {
+     gcc = gcc33;
+   };
+@@ -9448,6 +9432,28 @@ let
+     inherit (stdenv) mkDerivation;
+   };
+ 
++  # patoline requires a rather large ocaml compilation environment.
++  # this is why it is build as an environment and not just a normal package.
++  # remark : the emacs mode is also installed, but you have to adjust your load-path.
++  PatolineEnv = pack: myEnvFun {
++      name = "patoline";
++      buildInputs = [ stdenv ncurses mesa freeglut libzip gcc
++                                   pack.ocaml pack.findlib pack.camomile 
++	                           pack.dypgen pack.ocaml_sqlite3 pack.camlzip 
++				   pack.lablgtk pack.camlimages pack.ocaml_cairo
++				   pack.lablgl pack.ocamlnet pack.cryptokit
++				   pack.ocaml_pcre pack.patoline
++				   ];
++    # this is to circumvent the bug with libgcc_s.so.1 which is
++    # not found when using thread				   
++    extraCmds = ''
++       LD_LIBRARY_PATH=\$LD_LIBRARY_PATH:${gcc.gcc}/lib
++       export LD_LIBRARY_PATH
++    '';
++   };
++
++   patoline = PatolineEnv ocamlPackages_4_00_1;
++
+   znc = callPackage ../applications/networking/znc { };
+ 
+   zsnes = callPackage_i686 ../misc/emulators/zsnes {
