@@ -1,24 +1,17 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "bencahill" <bencahill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Add pianobar, a command-line Pandora client
-Date: Sat, 08 Jun 2013 14:41:28 +0000
-Message-ID: <600.c19149747@nixpkgs.nixlore.dev>
+Date: Sat, 08 Jun 2013 14:48:17 +0000
+Message-ID: <600.c19149851@nixpkgs.nixlore.dev>
 In-Reply-To: <600@nixpkgs.nixlore.dev>
 References: <600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600#issuecomment-19149747
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600#issuecomment-19149851
+X-GitHub-Login: bencahill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW, from section 9 of the [Pandora terms of service](http://www.pandora.com/legal):
+@shlevy Thanks, but I don't really know how to read/understand legal stuff. "You will not...modify or create...a Pandora application...except as expressly allowed under applicable law;" Except as expressly allowed under applicable law? I have no idea what that means, or what applicable law would apply. ??
 
-> ANY USE OF THE PANDORA SERVICES NOT SPECIFICALLY PERMITTED UNDER THIS AGREEMENT IS STRICTLY PROHIBITED.
-> 
-> You agree that you will not:
-
-&lt;snip>
-
-> (iv) translate, reverse engineer, decompile, disassemble, modify or create derivative works based on the Pandora Service, a Pandora application or any portion thereof except as expressly allowed under applicable law;
-> (v)   circumvent any technology used by Pandora or its licensors to protect content accessible via the Pandora Service;
+I would think that if Pandora didn't like these clients, they would pursue action against them, but then again, I'm not a lawyer. ;-)
