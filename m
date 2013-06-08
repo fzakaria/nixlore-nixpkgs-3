@@ -1,55 +1,76 @@
 From: "Christophe Raffalli" <raffalli@univ-savoie.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] upgraded lablgtk to version 2.16 to allow compilation with ocaml-4.00.1
-Date: Sat, 08 Jun 2013 07:38:11 +0000
-Message-ID: <601.patch.b3fa714f1fc7@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] Upgraded omake to 0.9.8.6_rc1. kept the previous version as default because this is a rc1.
+Date: Sat, 08 Jun 2013 07:38:12 +0000
+Message-ID: <601.patch.87e10894981e@nixpkgs.nixlore.dev>
 In-Reply-To: <601@nixpkgs.nixlore.dev>
 References: <601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601/commits/b3fa714f1fc7d550199404332a21e11ad2ab6f84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601/commits/87e10894981e4a07f8c320c8ece7100f26fd96ca
 X-GitHub-Login: craff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is necessary to compile the latest camlimages
 ---
- pkgs/development/ocaml-modules/lablgtk/default.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ .../tools/ocaml/omake/0.9.8.6-rc1.nix         | 37 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/tools/ocaml/omake/0.9.8.6-rc1.nix
 
-diff --git a/pkgs/development/ocaml-modules/lablgtk/default.nix b/pkgs/development/ocaml-modules/lablgtk/default.nix
-index 8a51c216ab40..a62f4ab9ae96 100644
---- a/pkgs/development/ocaml-modules/lablgtk/default.nix
-+++ b/pkgs/development/ocaml-modules/lablgtk/default.nix
-@@ -3,25 +3,26 @@
- let
-   ocaml_version = (builtins.parseDrvName ocaml.name).version;
-   pname = "lablgtk";
--  version = "2.14.2";
-+  version = "2.16.0";
- in
+diff --git a/pkgs/development/tools/ocaml/omake/0.9.8.6-rc1.nix b/pkgs/development/tools/ocaml/omake/0.9.8.6-rc1.nix
+new file mode 100644
+index 000000000000..48a6b3c1f64d
+--- /dev/null
++++ b/pkgs/development/tools/ocaml/omake/0.9.8.6-rc1.nix
+@@ -0,0 +1,37 @@
++{stdenv, fetchurl, makeWrapper, ocaml, ncurses}:
++let
++  pname = "omake";
++  version = "0.9.8.6-0.rc1";
++  webpage = "http://omake.metaprl.org";
++in
++stdenv.mkDerivation {
++
++  name = "${pname}-${version}";
++
++  src = fetchurl {
++    url = "${webpage}/downloads/${pname}-${version}.tar.gz";
++    sha256 = "1sas02pbj56m7wi5vf3vqrrpr4ynxymw2a8ybvfj2dkjf7q9ii13";
++  };
++  patchFlags = "-p0";
++  patches = [ ./warn.patch ];
++
++  buildInputs = [ ocaml makeWrapper ncurses ];
++
++  phases = "unpackPhase patchPhase buildPhase";
++  buildPhase = ''
++    make bootstrap
++    make PREFIX=$out all
++    make PREFIX=$out install
++  '';
++#  prefixKey = "-prefix ";
++#
++#  configureFlags = if transitional then "--transitional" else "--strict";
++#
++#  buildFlags = "world.opt";		
++
++  meta = {
++    description = "Omake build system";
++    homepage = "${webpage}";
++    license = "GPL";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 89d265c99cfa..4bc2875b8f14 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3385,6 +3385,7 @@ let
+   noweb = callPackage ../development/tools/literate-programming/noweb { };
  
- stdenv.mkDerivation (rec {
-   name = "${pname}-${version}";
-   src = fetchurl {
--    url = "http://wwwfun.kurims.kyoto-u.ac.jp/soft/olabl/dist/${name}.tar.gz";
--    sha256 = "1fnh0amm7lwgyjdhmlqgsp62gwlar1140425yc1j6inwmgnsp0a9";
-+    url = "https://forge.ocamlcore.org/frs/download.php/979/${name}.tar.gz";
-+    sha256 = "a0ea9752eb257dadcfc2914408fff339d4c34357802f02c63329dd41b777de2f";
-   };
+   omake = callPackage ../development/tools/ocaml/omake { };
++  omake_rc1 = callPackage ../development/tools/ocaml/omake/0.9.8.6-rc1.nix { };
  
-   buildInputs = [ocaml findlib pkgconfig gtk libgnomecanvas libglade gtksourceview];
+   openocd = callPackage ../development/tools/misc/openocd { };
  
--  patches = [ ./META.patch ];
-+  # patches = [ ./META.patch ];
- 
-   configureFlags = "--with-libdir=$(out)/lib/ocaml/${ocaml_version}/site-lib";
-   buildFlags = "world";
- 
--  postInstall = ''
--    ocamlfind install lablgtk2 META
-+  preInstall = ''
-+    mkdir -p $out/lib/ocaml/${ocaml_version}/site-lib
-+    export OCAMLPATH=$out/lib/ocaml/${ocaml_version}/site-lib/:$OCAMLPATH
-   '';
- 
-   meta = {
