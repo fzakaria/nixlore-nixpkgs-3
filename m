@@ -1,61 +1,41 @@
 From: "Oliver Charles" <ollie@ocharles.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/57] perlPackages.CatalystAuthenticationCredentialHttp: new expression
-Date: Mon, 10 Jun 2013 22:09:35 +0000
-Message-ID: <607.patch.2fc669c8a581@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/57] perlPackages.DigestHMAC_SHA1: new expression
+Date: Mon, 10 Jun 2013 22:09:36 +0000
+Message-ID: <607.patch.cd33c93a5bb2@nixpkgs.nixlore.dev>
 In-Reply-To: <607@nixpkgs.nixlore.dev>
 References: <607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607/commits/2fc669c8a58122f6fb99d726839ffc40fcfb8dd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607/commits/cd33c93a5bb212b8ffc3057e02f2e57dcb6f0b7c
 X-GitHub-Login: ocharles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 25 +++++++++++++++++++++++++
- 1 file changed, 25 insertions(+)
+ pkgs/top-level/perl-packages.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index b39790e65516..aa9b03f6918b 100644
+index aa9b03f6918b..814ec5660180 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -391,6 +391,20 @@ rec {
+@@ -1816,6 +1816,18 @@ rec {
      };
    };
  
-+  CatalystAuthenticationCredentialHTTP = buildPerlPackage {
-+    name = "Catalyst-Authentication-Credential-HTTP-1.015";
++  DigestHMAC_SHA1 = buildPerlPackage {
++    name = "Digest-HMAC_SHA1-1.03";
 +    src = fetchurl {
-+      url = mirror://cpan/authors/id/B/BO/BOBTFISH/Catalyst-Authentication-Credential-HTTP-1.015.tar.gz;
-+      sha256 = "02gyq0vkhj2psd7hvw4b095mvsz7vbq8kv4k8lq748jnx5kmnfrq";
++      url = mirror://cpan/authors/id/G/GA/GAAS/Digest-HMAC-1.03.tar.gz;
++      sha256 = "0naavabbm1c9zgn325ndy66da4insdw9l3mrxwxdfi7i7xnjrirv";
 +    };
-+    buildInputs = [ TestException TestMockObject ];
-+    propagatedBuildInputs = [ CatalystPluginAuthentication CatalystRuntime ClassAccessorFast DataUUID StringEscape URI ];
 +    meta = {
-+      description = "HTTP Basic and Digest authentication";
++      description = "Keyed-Hashing for Message Authentication";
 +      license = "perl";
 +    };
 +  };
 +
-   CatalystAuthenticationStoreHtpasswd = buildPerlPackage rec {
-     name = "Catalyst-Authentication-Store-Htpasswd-1.003";
-     src = fetchurl {
-@@ -806,6 +820,17 @@ rec {
-     propagatedBuildInputs = [ClassAccessor];
-   };
- 
-+  ClassAccessorFast = buildPerlPackage {
-+    name = "Class-Accessor-Fast-0.34";
-+    src = fetchurl {
-+      url = mirror://cpan/authors/id/K/KA/KASEI/Class-Accessor-0.34.tar.gz;
-+      sha256 = "1z6fqg0yz8gay15r1iasslv8f1n1mzjkrhs47fvbj3rqz36y1cfd";
-+    };
-+    meta = {
-+      license = "perl";
-+    };
-+  };
-+
-   ClassAccessorGrouped = buildPerlPackage {
-     name = "Class-Accessor-Grouped-0.10009";
+   DigestMD4 = buildPerlPackage rec {
+     name = "Digest-MD4-1.5";
      src = fetchurl {
