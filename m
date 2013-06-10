@@ -1,59 +1,37 @@
 From: "Oliver Charles" <ollie@ocharles.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/57] perlPackages.DBIxConnector: new expression
-Date: Mon, 10 Jun 2013 22:10:05 +0000
-Message-ID: <607.patch.9130659599ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/57] perlPackages.StringShellQuote: new expression
+Date: Mon, 10 Jun 2013 22:10:06 +0000
+Message-ID: <607.patch.ac45df073d87@nixpkgs.nixlore.dev>
 In-Reply-To: <607@nixpkgs.nixlore.dev>
 References: <607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607/commits/9130659599cab1341ae96f8e09e26db753e0f1d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607/commits/ac45df073d8738657db77053adb19e6fa19f643b
 X-GitHub-Login: ocharles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 23 +++++++++++++++++++++++
- 1 file changed, 23 insertions(+)
+ pkgs/top-level/perl-packages.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 809612bcac85..81897b0376ad 100644
+index 81897b0376ad..9d534054b796 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -1873,6 +1873,21 @@ rec {
+@@ -5306,6 +5306,14 @@ rec {
      };
    };
  
-+  DBIxConnector = buildPerlModule {
-+    name = "DBIx-Connector-0.53";
++  StringShellQuote = buildPerlPackage {
++    name = "String-ShellQuote-1.04";
 +    src = fetchurl {
-+      url = mirror://cpan/authors/id/D/DW/DWHEELER/DBIx-Connector-0.53.tar.gz;
-+      sha256 = "198qbi97rnq6zbh5vgy437vlca8hns1b995fm4w896m0v7zgjjiw";
-+    };
-+    buildInputs = [ TestMockModule ];
-+    propagatedBuildInputs = [ DBI ];
-+    meta = {
-+      homepage = http://search.cpan.org/dist/DBIx-Connector/;
-+      description = "Fast, safe DBI connection and transaction management";
-+      license = "perl5";
++      url = mirror://cpan/authors/id/R/RO/ROSCH/String-ShellQuote-1.04.tar.gz;
++      sha256 = "0dfxhr6hxc2majkkrm0qbx3qcbykzpphbj2ms93dc86f7183c1p6";
 +    };
 +  };
 +
-   DevelCycle = buildPerlPackage {
-     name = "Devel-Cycle-1.11";
-     src = fetchurl {
-@@ -5688,6 +5703,14 @@ rec {
-     };
-   };
- 
-+  TestMockModule = buildPerlPackage {
-+    name = "Test-MockModule-0.05";
-+    src = fetchurl {
-+      url = mirror://cpan/authors/id/S/SI/SIMONFLK/Test-MockModule-0.05.tar.gz;
-+      sha256 = "01vf75higpap5mwm5fyas08b3qcmy5bfq1c3wl4h0y3nihjibib7";
-+    };
-+  };
-+
-   TestMockObject = buildPerlPackage {
-     name = "Test-MockObject-1.09";
+   StringToIdentifierEN = buildPerlPackage rec {
+     name = "String-ToIdentifier-EN-0.06";
      src = fetchurl {
