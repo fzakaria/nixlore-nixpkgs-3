@@ -1,38 +1,37 @@
 From: "Oliver Charles" <ollie@ocharles.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/57] perlPackages.MooseXSingleton: new expression
-Date: Mon, 10 Jun 2013 22:09:26 +0000
-Message-ID: <607.patch.21c4299c337e@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/57] perlPackages.libintl_perl: new expression
+Date: Mon, 10 Jun 2013 22:09:27 +0000
+Message-ID: <607.patch.599c3b5f07fd@nixpkgs.nixlore.dev>
 In-Reply-To: <607@nixpkgs.nixlore.dev>
 References: <607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607/commits/21c4299c337e383b7f30dfd80d0ee5d891c47b11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607/commits/599c3b5f07fdd1ee819df97d1f80241b119eaa32
 X-GitHub-Login: ocharles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/top-level/perl-packages.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 0d9de7d3e6ad..430878a6a99c 100644
+index 430878a6a99c..6a9098983280 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -3578,6 +3578,15 @@ rec {
-     propagatedBuildInputs = [ Moose ];
+@@ -2922,6 +2922,14 @@ rec {
+     };
    };
  
-+  MooseXSingleton = buildPerlPackage rec {
-+    name = "MooseX-Singleton-0.29";
++  libintl_perl = buildPerlPackage rec {
++    name = "libintl-perl-1.23";
 +    src = fetchurl {
-+        url = http://cpan.metacpan.org/authors/id/K/KA/KAARE/MooseX-Singleton-0.29.tar.gz;
-+        sha256 = "0103f0hi7fp3mc0y0ydnz4ghcnag5gwgn2160y2zp6rnydx2p2sc";
++        url = http://cpan.metacpan.org/authors/id/G/GU/GUIDO/libintl-perl-1.23.tar.gz;
++        sha256 = "1ylz6yhjifblhmnva0k05ch12a4cdii5v0icah69ma1gdhsidnk0";
 +    };
-+    buildInputs = [ Moose TestFatal TestRequires ];
 +  };
 +
-   MooseXTraits = buildPerlPackage rec {
-     name = "MooseX-Traits-0.11";
+   libxml_perl = buildPerlPackage rec {
+     name = "libxml-perl-0.08";
      src = fetchurl {
