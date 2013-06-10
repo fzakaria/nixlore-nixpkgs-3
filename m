@@ -1,52 +1,35 @@
 From: "Oliver Charles" <ollie@ocharles.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/57] perlPackages.CacheMemcached: new expression
-Date: Mon, 10 Jun 2013 22:09:24 +0000
-Message-ID: <607.patch.dfe33f6e20df@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/57] perlPackages.StringEscape: new package
+Date: Mon, 10 Jun 2013 22:09:25 +0000
+Message-ID: <607.patch.d1f04fe92c70@nixpkgs.nixlore.dev>
 In-Reply-To: <607@nixpkgs.nixlore.dev>
 References: <607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607/commits/dfe33f6e20dfbe7dd8aecbc242c6c8643ad05f14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607/commits/d1f04fe92c70bf60c90fc697b314e471b410d3c1
 X-GitHub-Login: ocharles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ pkgs/top-level/perl-packages.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 347a94497633..a1cd3798659e 100644
+index a1cd3798659e..0d9de7d3e6ad 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -289,6 +289,16 @@ rec {
-     };
+@@ -4624,6 +4624,14 @@ rec {
+       };
    };
  
-+  CacheMemcached = buildPerlPackage rec {
-+    name = "Cache-Memcached-1.30";
++  StringEscape = buildPerlPackage rec {
++    name = "String-Escape-2010.002";
 +    src = fetchurl {
-+      url =
-+      mirror://cpan/authors/id/D/DO/DORMANDO/Cache-Memcached-1.30.tar.gz;
-+      sha256 = "1aa2mjn5767b13063nnsrwcikrnbspby7j1c5q007bzaq0gcbcri";
++        url = mirror://cpan/authors/id/E/EV/EVO/String-Escape-2010.002.tar.gz;
++        sha256 = "12ls7f7847i4qcikkp3skwraqvjphjiv2zxfhl5d49326f5myr7x";
 +    };
-+    propagatedBuildInputs = [ StringCRC32 ];
-+  };
-+
-   cam_pdf = buildPerlPackage rec {
-     name = "CAM-PDF-1.52";
-     src = fetchurl {
-@@ -4606,6 +4616,14 @@ rec {
-     };
-   };
- 
-+  StringCRC32 = buildPerlPackage rec {
-+      name = "String-CRC32-1.4";
-+      src = fetchurl {
-+        url = mirror://cpan/authors/id/S/SO/SOENKE/String-CRC32-1.4.tar.gz;
-+        sha256 = "0lc3d4szxagwzcw6pxq3mmkvdlrz2zkw4i13crf42nvivv7gda8l";
-+      };
 +  };
 +
    StringFormat = buildPerlPackage rec {
