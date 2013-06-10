@@ -1,62 +1,41 @@
 From: "Oliver Charles" <ollie@ocharles.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/57] perlPackages.StringTT: new expression
-Date: Mon, 10 Jun 2013 22:10:01 +0000
-Message-ID: <607.patch.c20fa8b209ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/57] perlPackages.DigestMD5File: new expression
+Date: Mon, 10 Jun 2013 22:10:02 +0000
+Message-ID: <607.patch.746b9fdaca12@nixpkgs.nixlore.dev>
 In-Reply-To: <607@nixpkgs.nixlore.dev>
 References: <607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607/commits/c20fa8b209ce79e212b2da7ceacb54b7193520b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607/commits/746b9fdaca1264ac193404cce8cb06673e35cf16
 X-GitHub-Login: ocharles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 26 ++++++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
+ pkgs/top-level/perl-packages.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 8eb55032ef3e..eaaf7aacf0cd 100644
+index eaaf7aacf0cd..0c3e50121d6a 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -5262,6 +5262,20 @@ rec {
-       [ LinguaENInflectPhrase TextUnidecode namespaceclean ];
+@@ -1991,6 +1991,18 @@ rec {
+     };
    };
  
-+  StringTT = buildPerlPackage {
-+    name = "String-TT-0.03";
++  DigestMD5File = buildPerlPackage {
++    name = "Digest-MD5-File-0.08";
 +    src = fetchurl {
-+      url = mirror://cpan/authors/id/B/BO/BOBTFISH/String-TT-0.03.tar.gz;
-+      sha256 = "1asjr79wqcl9wk96afxrm1yhpj8lk9bk8kyz78yi5ypr0h55yq7p";
++      url = mirror://cpan/authors/id/D/DM/DMUEY/Digest-MD5-File-0.08.tar.gz;
++      sha256 = "060jzf45dlwysw5wsm7av1wvpl06xgk415kwwpvv89r6wda3md5d";
 +    };
-+    buildInputs = [ TestUseOk TestException TestTableDriven ];
-+    propagatedBuildInputs = [ PadWalker SubExporter TemplateToolkit ];
++    propagatedBuildInputs = [ LWP ];
 +    meta = {
-+      description = "Use TT to interpolate lexical variables";
-+      license = "perl";
++      description = "Perl extension for getting MD5 sums for files and urls.";
 +    };
 +  };
 +
-   StringUtil = buildPerlPackage {
-     name = "String-Util-1.21";
-     src = fetchurl {
-@@ -5772,6 +5786,18 @@ rec {
-     propagatedBuildInputs = [ HookLexWrap ];
-   };
+   DigestSHA = null;
  
-+  TestTableDriven = buildPerlPackage {
-+    name = "Test-TableDriven-0.02";
-+    src = fetchurl {
-+      url = mirror://cpan/authors/id/J/JR/JROCKWAY/Test-TableDriven-0.02.tar.gz;
-+      sha256 = "16l5n6sx3yqdir1rqq21d41znpwzbs8v34gqr93y051arypphn22";
-+    };
-+    meta = {
-+      description = "Write tests, not scripts that run them";
-+      license = "perl";
-+    };
-+  };
-+
-   TestTCP = buildPerlPackage {
-     name = "Test-TCP-1.18";
-     src = fetchurl {
+   DigestSHA1 = buildPerlPackage {
