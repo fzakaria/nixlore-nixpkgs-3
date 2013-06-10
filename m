@@ -1,38 +1,40 @@
 From: "Oliver Charles" <ollie@ocharles.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/57] perlPackages.NetAmazonS3Policy: new expression
-Date: Mon, 10 Jun 2013 22:09:58 +0000
-Message-ID: <607.patch.3cbfa75086fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/57] perlPackages.NetCoverArtArchive: new expression
+Date: Mon, 10 Jun 2013 22:09:59 +0000
+Message-ID: <607.patch.2aa2fff2d9ae@nixpkgs.nixlore.dev>
 In-Reply-To: <607@nixpkgs.nixlore.dev>
 References: <607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607/commits/3cbfa75086fdad36d63538c83bc44628a63aaae2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607/commits/2aa2fff2d9aeb03efade5d7ffd9a55d9fef3b9fd
 X-GitHub-Login: ocharles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ pkgs/top-level/perl-packages.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 375b21321da5..351595bc4d98 100644
+index 351595bc4d98..830a3d951243 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -4176,6 +4176,19 @@ rec {
-     buildInputs = [ DBI DBDSQLite ];
+@@ -4189,6 +4189,21 @@ rec {
+     };
    };
  
-+  NetAmazonS3Policy = buildPerlPackage {
-+    name = "Net-Amazon-S3-Policy-0.001002";
++  NetCoverArtArchive = buildPerlPackage {
++    name = "Net-CoverArtArchive-1.02";
 +    src = fetchurl {
-+      url = mirror://cpan/authors/id/P/PO/POLETTIX/Net-Amazon-S3-Policy-0.1.2.tar.gz;
-+      sha256 = "1kkzimvxwxx0mypf75dalksxmvwsb8b575yx2nzmvjkvjg3j9na0";
++      url = mirror://cpan/authors/id/C/CY/CYCLES/Net-CoverArtArchive-1.02.tar.gz;
++      sha256 = "1lfx8lrjgb3s11fcm243jp5sghngd9svkgmg7xmssmj34q4f49ap";
 +    };
-+    propagatedBuildInputs = [ JSON ];
++    buildInputs = [ FileFindRule TryTiny ];
++    propagatedBuildInputs = [ JSONAny LWP Moose namespaceautoclean ];
 +    meta = {
-+      description = "Manage Amazon S3 policies for HTTP POST forms";
++      homepage = https://github.com/metabrainz/CoverArtArchive;
++      description = "Query the coverartarchive.org";
 +      license = "perl";
 +    };
 +  };
