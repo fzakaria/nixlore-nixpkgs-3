@@ -1,107 +1,54 @@
 From: "Oliver Charles" <ollie@ocharles.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/57] perlPackages.AlgorithmMerge: new expression
-Date: Mon, 10 Jun 2013 22:09:23 +0000
-Message-ID: <607.patch.4a517e4487ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/57] perlPackages.CacheMemcached: new expression
+Date: Mon, 10 Jun 2013 22:09:24 +0000
+Message-ID: <607.patch.dfe33f6e20df@nixpkgs.nixlore.dev>
 In-Reply-To: <607@nixpkgs.nixlore.dev>
 References: <607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607/commits/4a517e4487ca4949f4ecaeddddbc433305d170e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607/commits/dfe33f6e20dfbe7dd8aecbc242c6c8643ad05f14
 X-GitHub-Login: ocharles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 39 ++++++++++++++++++++------------
- 1 file changed, 24 insertions(+), 15 deletions(-)
+ pkgs/top-level/perl-packages.nix | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 8fe62df82202..347a94497633 100644
+index 347a94497633..a1cd3798659e 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -72,6 +72,15 @@ rec {
-     buildInputs = [ pkgs.unzip ];
+@@ -289,6 +289,16 @@ rec {
+     };
    };
  
-+  AlgorithmMerge = buildPerlPackage rec {
-+    name = "Algorithm-Merge-0.08";
++  CacheMemcached = buildPerlPackage rec {
++    name = "Cache-Memcached-1.30";
 +    src = fetchurl {
-+      url = mirror://cpan/authors/id/J/JS/JSMITH/Algorithm-Merge-0.08.tar.gz;
-+      sha256 = "1kqn13wd0lfjrf6h19b9kgdqqwp7k2d9yfq5i0wvii0xi8jqh1lw";
++      url =
++      mirror://cpan/authors/id/D/DO/DORMANDO/Cache-Memcached-1.30.tar.gz;
++      sha256 = "1aa2mjn5767b13063nnsrwcikrnbspby7j1c5q007bzaq0gcbcri";
 +    };
-+    propagatedBuildInputs = [ AlgorithmDiff ];
++    propagatedBuildInputs = [ StringCRC32 ];
 +  };
 +
-   aliased = buildPerlPackage rec {
-     name = "aliased-0.30";
+   cam_pdf = buildPerlPackage rec {
+     name = "CAM-PDF-1.52";
      src = fetchurl {
-@@ -230,10 +239,10 @@ rec {
+@@ -4606,6 +4616,14 @@ rec {
+     };
    };
  
-   BitVector = buildPerlPackage {
--    name = "Bit-Vector-6.4";
-+    name = "Bit-Vector-7.3";
++  StringCRC32 = buildPerlPackage rec {
++      name = "String-CRC32-1.4";
++      src = fetchurl {
++        url = mirror://cpan/authors/id/S/SO/SOENKE/String-CRC32-1.4.tar.gz;
++        sha256 = "0lc3d4szxagwzcw6pxq3mmkvdlrz2zkw4i13crf42nvivv7gda8l";
++      };
++  };
++
+   StringFormat = buildPerlPackage rec {
+     name = "String-Format-1.16";
      src = fetchurl {
--      url = mirror://cpan/authors/id/S/ST/STBEY/Bit-Vector-6.4.tar.gz;
--      sha256 = "146vr78r6w3cxrm0ji491ylaa1abqh7fs81qhg15g3gzzxfg33bp";
-+      url = http://cpan.metacpan.org/authors/id/S/ST/STBEY/Bit-Vector-7.3.tar.gz;
-+      sha256 = "0gcg1173i1bsx2qvyw77kw90xbf03b861jc42hvq744vzc5k6xjs";
-     };
-     propagatedBuildInputs = [CarpClan];
-   };
-@@ -291,10 +300,10 @@ rec {
-   };
- 
-   CaptchaReCAPTCHA = buildPerlPackage rec {
--    name = "Captcha-reCAPTCHA-0.94";
-+    name = "Captcha-reCAPTCHA-0.97";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/A/AN/ANDYA/${name}.tar.gz";
--      sha256 = "01rnyqsd9b446b2wa1mycrfyiaigqdsjb3kbf7f3rrjgw3rwbf4d";
-+      url = http://cpan.metacpan.org/authors/id/P/PH/PHRED/Captcha-reCAPTCHA-0.97.tar.gz;
-+      sha256 = "12f2yh89aji6mnkrqxjcllws5dlg545wvz0j7wamy149xyqi12wq";
-     };
-     propagatedBuildInputs = [HTMLTiny LWP];
-     buildInputs = [TestPod];
-@@ -1450,10 +1459,10 @@ rec {
-   };
- 
-   DateCalc = buildPerlPackage {
--    name = "Date-Calc-5.4";
-+    name = "Date-Calc-6.3";
-     src = fetchurl {
--      url = mirror://cpan/authors/id/S/ST/STBEY/Date-Calc-5.4.tar.gz;
--      sha256 = "1q7d1sy9ka1akpbysgwj673i7wiwb48yjv6wx1v5dhxllyxlxqc8";
-+      url = http://cpan.metacpan.org/authors/id/S/ST/STBEY/Date-Calc-6.3.tar.gz;
-+      sha256 = "14yvbgy9n8icwlm5zi86lskvxd6nsl42i1g9f5dwdaw9my463diy";
-     };
-     propagatedBuildInputs = [CarpClan BitVector];
-   };
-@@ -3596,20 +3605,20 @@ rec {
-   };
- 
-   MooseXTypesCommon = buildPerlPackage rec {
--    name = "MooseX-Types-Common-0.001002";
-+    name = "MooseX-Types-Common-0.001008";
-     src = fetchurl {
-       url = "mirror://cpan/modules/by-module/MooseX/${name}.tar.gz";
--      sha256 = "0mddl25gkb3qggdfx9fjzs321bj89y8dr4bw307l1dr3zr082xkr";
-+      sha256 = "0s0z6v32vyykni8an6jzyvl0icr5d5b8kbi4qqp4vwc5438jrpdz";
-     };
--    buildInputs = [ TestException ];
-+    buildInputs = [ TestFatal ];
-     propagatedBuildInputs = [ Moose MooseXTypes ];
-   };
- 
-   MooseXTypesLoadableClass = buildPerlPackage rec {
--    name = "MooseX-Types-LoadableClass-0.006";
-+    name = "MooseX-Types-LoadableClass-0.008";
-     src = fetchurl {
--      url = "mirror://cpan/modules/by-module/MooseX/${name}.tar.gz";
--      sha256 = "035d2gzq1j60skn39jav2jr6sbx1hq9vqmmfjfc3cvhahfzrygs4";
-+      url = http://cpan.metacpan.org/authors/id/B/BO/BOBTFISH/MooseX-Types-LoadableClass-0.008.tar.gz;
-+      sha256 = "0wh4zxknqv98nrmsp6yg6mazjyl3vacrgywarzjg5gks78c84i8g";
-     };
-     propagatedBuildInputs = [ ClassLoad Moose MooseXTypes namespaceclean ];
-   };
