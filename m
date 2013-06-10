@@ -1,43 +1,60 @@
 From: "Oliver Charles" <ollie@ocharles.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/57] perlPackages.IOAll: new expression
-Date: Mon, 10 Jun 2013 22:10:03 +0000
-Message-ID: <607.patch.32829201a44a@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/57] perlPackages.HTMLTreeBuilderXPath: new expression
+Date: Mon, 10 Jun 2013 22:10:04 +0000
+Message-ID: <607.patch.51e8ad1c2ba0@nixpkgs.nixlore.dev>
 In-Reply-To: <607@nixpkgs.nixlore.dev>
 References: <607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607/commits/32829201a44a2fd81208afb23160920a9e7d5b1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607/commits/51e8ad1c2ba032cfbee6ac81d673cd05b2cf606b
 X-GitHub-Login: ocharles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ pkgs/top-level/perl-packages.nix | 24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 0c3e50121d6a..9dd4dce20ffb 100644
+index 9dd4dce20ffb..809612bcac85 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -2941,6 +2941,20 @@ rec {
+@@ -2784,6 +2784,19 @@ rec {
      };
    };
  
-+  IOAll = buildPerlPackage {
-+    name = "IO-All-0.46";
++  HTMLTreeBuilderXPath = buildPerlPackage {
++    name = "HTML-TreeBuilder-XPath-0.14";
 +    src = fetchurl {
-+      url = mirror://cpan/authors/id/I/IN/INGY/IO-All-0.46.tar.gz;
-+      sha256 = "0rqv270gi7x4sjicfwf1hiqvicwlj3s0zyi2cxqwrc8q9hs2pdya";
++      url = mirror://cpan/authors/id/M/MI/MIROD/HTML-TreeBuilder-XPath-0.14.tar.gz;
++      sha256 = "1wx4i1scng20n405fp3a4vrwvvq9bvbmg977wnd5j2ja8jrbvsr5";
 +    };
-+    propagatedBuildInputs = [ IOString ];
++    propagatedBuildInputs = [ HTMLTree XMLXPathEngine ];
 +    meta = {
-+      homepage = https://github.com/ingydotnet/io-all-pm/tree;
-+      description = "IO::All of it to Graham and Damian!";
-+      license = "perl";
++      description = "Add XPath support to HTML::TreeBuilder";
++      license = "perl5";
 +    };
 +  };
 +
-   IOCaptureOutput = buildPerlPackage rec {
-     name = "IO-CaptureOutput-1.1102";
+   HTMLWidget = buildPerlPackage {
+     name = "HTML-Widget-1.11";
+     src = fetchurl {
+@@ -6473,6 +6486,17 @@ rec {
+     propagatedBuildInputs = [XMLParser];
+   };
+ 
++  XMLXPathEngine = buildPerlPackage {
++    name = "XML-XPathEngine-0.14";
++    src = fetchurl {
++      url = mirror://cpan/authors/id/M/MI/MIROD/XML-XPathEngine-0.14.tar.gz;
++      sha256 = "0r72na14bmsxfd16s9nlza155amqww0k8wsa9x2a3sqbpp5ppznj";
++    };
++    meta = {
++      description = "A re-usable XPath engine for DOM-like trees";
++    };
++  };
++
+   XMLRegExp = buildPerlPackage {
+     name = "XML-RegExp-0.03";
      src = fetchurl {
