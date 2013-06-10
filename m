@@ -1,60 +1,59 @@
 From: "Oliver Charles" <ollie@ocharles.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/57] perlPackages.HTMLTreeBuilderXPath: new expression
-Date: Mon, 10 Jun 2013 22:10:04 +0000
-Message-ID: <607.patch.51e8ad1c2ba0@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/57] perlPackages.DBIxConnector: new expression
+Date: Mon, 10 Jun 2013 22:10:05 +0000
+Message-ID: <607.patch.9130659599ca@nixpkgs.nixlore.dev>
 In-Reply-To: <607@nixpkgs.nixlore.dev>
 References: <607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607/commits/51e8ad1c2ba032cfbee6ac81d673cd05b2cf606b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607/commits/9130659599cab1341ae96f8e09e26db753e0f1d0
 X-GitHub-Login: ocharles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 24 ++++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
+ pkgs/top-level/perl-packages.nix | 23 +++++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 9dd4dce20ffb..809612bcac85 100644
+index 809612bcac85..81897b0376ad 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -2784,6 +2784,19 @@ rec {
+@@ -1873,6 +1873,21 @@ rec {
      };
    };
  
-+  HTMLTreeBuilderXPath = buildPerlPackage {
-+    name = "HTML-TreeBuilder-XPath-0.14";
++  DBIxConnector = buildPerlModule {
++    name = "DBIx-Connector-0.53";
 +    src = fetchurl {
-+      url = mirror://cpan/authors/id/M/MI/MIROD/HTML-TreeBuilder-XPath-0.14.tar.gz;
-+      sha256 = "1wx4i1scng20n405fp3a4vrwvvq9bvbmg977wnd5j2ja8jrbvsr5";
++      url = mirror://cpan/authors/id/D/DW/DWHEELER/DBIx-Connector-0.53.tar.gz;
++      sha256 = "198qbi97rnq6zbh5vgy437vlca8hns1b995fm4w896m0v7zgjjiw";
 +    };
-+    propagatedBuildInputs = [ HTMLTree XMLXPathEngine ];
++    buildInputs = [ TestMockModule ];
++    propagatedBuildInputs = [ DBI ];
 +    meta = {
-+      description = "Add XPath support to HTML::TreeBuilder";
++      homepage = http://search.cpan.org/dist/DBIx-Connector/;
++      description = "Fast, safe DBI connection and transaction management";
 +      license = "perl5";
 +    };
 +  };
 +
-   HTMLWidget = buildPerlPackage {
-     name = "HTML-Widget-1.11";
+   DevelCycle = buildPerlPackage {
+     name = "Devel-Cycle-1.11";
      src = fetchurl {
-@@ -6473,6 +6486,17 @@ rec {
-     propagatedBuildInputs = [XMLParser];
+@@ -5688,6 +5703,14 @@ rec {
+     };
    };
  
-+  XMLXPathEngine = buildPerlPackage {
-+    name = "XML-XPathEngine-0.14";
++  TestMockModule = buildPerlPackage {
++    name = "Test-MockModule-0.05";
 +    src = fetchurl {
-+      url = mirror://cpan/authors/id/M/MI/MIROD/XML-XPathEngine-0.14.tar.gz;
-+      sha256 = "0r72na14bmsxfd16s9nlza155amqww0k8wsa9x2a3sqbpp5ppznj";
-+    };
-+    meta = {
-+      description = "A re-usable XPath engine for DOM-like trees";
++      url = mirror://cpan/authors/id/S/SI/SIMONFLK/Test-MockModule-0.05.tar.gz;
++      sha256 = "01vf75higpap5mwm5fyas08b3qcmy5bfq1c3wl4h0y3nihjibib7";
 +    };
 +  };
 +
-   XMLRegExp = buildPerlPackage {
-     name = "XML-RegExp-0.03";
+   TestMockObject = buildPerlPackage {
+     name = "Test-MockObject-1.09";
      src = fetchurl {
