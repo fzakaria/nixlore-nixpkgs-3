@@ -1,17 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Merging x-updates
-Date: Tue, 11 Jun 2013 10:04:30 +0000
-Message-ID: <490.c19252488@nixpkgs.nixlore.dev>
-In-Reply-To: <490@nixpkgs.nixlore.dev>
-References: <490@nixpkgs.nixlore.dev>
+Subject: Re: Python 2.7 Full: sqlite3 module doesn't work in virtualenv
+Date: Tue, 11 Jun 2013 22:55:51 +0000
+Message-ID: <492.c19297812@nixpkgs.nixlore.dev>
+In-Reply-To: <492@nixpkgs.nixlore.dev>
+References: <492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490#issuecomment-19252488
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/492#issuecomment-19297812
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I finally got around to testing this on my Asus eeePC, which has an Intel 915 graphics card. (All my other systems have NVIDIA.)  Everything (meaning Xfce) seems to work fine. I'm +1 on merging this (together with the stdenv-fixes branch).
-
-StumpWM and Torcs work fine here on Intel video card, too
+What about providing virtualenv a python with all modules available?
