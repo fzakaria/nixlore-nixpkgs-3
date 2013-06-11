@@ -1,38 +1,17 @@
-From: "Jonas Hoersch" <coroa@online.de>
+From: "lovek323" <lovek323@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ppp: enable ipv6 support
-Date: Mon, 10 Jun 2013 23:12:46 +0000
-Message-ID: <609.patch.b39a6ef532ed@nixpkgs.nixlore.dev>
-In-Reply-To: <609@nixpkgs.nixlore.dev>
-References: <609@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] Add sup expression
+Date: Tue, 11 Jun 2013 04:04:07 +0000
+Message-ID: <610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/609/commits/b39a6ef532ed8739218e045b4fcf51a047b3c2a2
-X-GitHub-Login: coroa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610
+X-GitHub-Login: lovek323
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-networkmanager requires pppd to have ipv6 support for managing mobile
-connections since version 0.9.5.95, ref. to commit 7575f4d.
----
- pkgs/tools/networking/ppp/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+This is the first time I've contributed to nixpkgs, so bear with me if I've made some horrible mistakes. :)
 
-diff --git a/pkgs/tools/networking/ppp/default.nix b/pkgs/tools/networking/ppp/default.nix
-index 2ca22fb1da7c..6f6f2a0da554 100644
---- a/pkgs/tools/networking/ppp/default.nix
-+++ b/pkgs/tools/networking/ppp/default.nix
-@@ -18,7 +18,12 @@ stdenv.mkDerivation rec {
-       ./nonpriv.patch
-     ];
- 
--  postPatch = "rm -v include/linux/if_pppol2tp.h";
-+  postPatch = ''
-+    # enable ipv6
-+    substituteInPlace pppd/Makefile.linux \
-+      --replace "#HAVE_INET6=y" "HAVE_INET6=y"
-+    rm -v include/linux/if_pppol2tp.h
-+  '';
- 
-   buildInputs = [ libpcap ];
- 
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/610
+base-commit: 4970ec637ed634c2ea4d7c4bc953f69bd276c2f0
