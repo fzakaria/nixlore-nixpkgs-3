@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "lovek323" <lovek323@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/57] Add lots more Perl packages
-Date: Tue, 11 Jun 2013 09:22:48 +0000
-Message-ID: <607.merged.1370942568@nixpkgs.nixlore.dev>
-In-Reply-To: <607@nixpkgs.nixlore.dev>
-References: <607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Add sup expression
+Date: Tue, 11 Jun 2013 22:52:27 +0000
+Message-ID: <610.c19297689@nixpkgs.nixlore.dev>
+In-Reply-To: <610@nixpkgs.nixlore.dev>
+References: <610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/607
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610#issuecomment-19297689
+X-GitHub-Login: lovek323
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c662109f8a14bf09aa847fcf9f9bfb18c531d71b.
+I decided to keep the old version around only so I was affecting as few things as possible.
