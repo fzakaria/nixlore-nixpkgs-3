@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "lovek323" <lovek323@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim: supporting multiple sources & complicated plugins
-Date: Tue, 11 Jun 2013 06:06:56 +0000
-Message-ID: <568.merged.1370930816@nixpkgs.nixlore.dev>
-In-Reply-To: <568@nixpkgs.nixlore.dev>
-References: <568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Add sup expression
+Date: Tue, 11 Jun 2013 06:27:39 +0000
+Message-ID: <610.c19245050@nixpkgs.nixlore.dev>
+In-Reply-To: <610@nixpkgs.nixlore.dev>
+References: <610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/610#issuecomment-19245050
+X-GitHub-Login: lovek323
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46cd2d0d683c881a893ee8d503b803e9b941c474.
+I realised I needed a newer rake version than is in master, so I've added an expression for this too.
