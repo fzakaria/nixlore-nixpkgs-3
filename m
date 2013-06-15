@@ -1,31 +1,17 @@
-From: "Christophe Raffalli" <raffalli@univ-savoie.fr>
+From: "craff" <craff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Added lowPrio to openssh-with-kerberos
-Date: Sat, 15 Jun 2013 07:10:52 +0000
-Message-ID: <627.patch.802a817450ee@nixpkgs.nixlore.dev>
-In-Reply-To: <627@nixpkgs.nixlore.dev>
-References: <627@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Pgf tikz/update
+Date: Sat, 15 Jun 2013 07:12:18 +0000
+Message-ID: <628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/627/commits/802a817450ee5f803b9cca23b977b80e42453053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/628
 X-GitHub-Login: craff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+updated to version 2.10 (current version was rather old)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dd64928bb4a5..194951c5e291 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1372,7 +1372,7 @@ let
-       etcDir = "/etc/ssh";
-       pam = if stdenv.isLinux then pam else null;
-     };
--  openssh_with_kerberos = pkgs.appendToName "with-kerberos" (openssh.override { withKerberos = true; });
-+  openssh_with_kerberos = lowPrio (pkgs.appendToName "with-kerberos" (openssh.override { withKerberos = true; }));
- 
-   opensp = callPackage ../tools/text/sgml/opensp { };
- 
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/628
+base-commit: 74d7c12e3a55a4b87b8840ac44303933007f9aee
