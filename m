@@ -1,22 +1,19 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "lovek323" <lovek323@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kerberos in openssh
-Date: Sat, 15 Jun 2013 11:54:39 +0000
-Message-ID: <627.c19495384@nixpkgs.nixlore.dev>
-In-Reply-To: <627@nixpkgs.nixlore.dev>
-References: <627@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] apacheHttpd: fix build on darwin
+Date: Sat, 15 Jun 2013 12:00:25 +0000
+Message-ID: <633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/627#issuecomment-19495384
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/633
+X-GitHub-Login: lovek323
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just set $NIXPKGS_CONFIG in /etc/profile to point to a system-wide path.
+- remove the gcc_s library from NIX_LDFLAGS (not available on darwin)
 
-If you run NixOS, then you can also configure system overrides in
-/etc/nixos/configuration.nix.
+Fixes issue in this build: http://hydra.nixos.org/build/5158596
 
-Generally speaking, though, you cannot control what packages Nix users
-install. If someone wants to install OpenSSH without Kerberos
-extensions, then there is no way to prevent him from doing so.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/633
+base-commit: ccda14879efd818b17a0b85bb0c3a512c1ebf84d
