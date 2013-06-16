@@ -1,91 +1,57 @@
 From: "Christophe Raffalli" <raffalli@univ-savoie.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] Added OCaml gmp bindings mlgmp
-Date: Sun, 16 Jun 2013 20:38:15 +0000
-Message-ID: <636.patch.fc36c198342d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] upgraded ocaml-mysql to 1.1.1
+Date: Sun, 16 Jun 2013 20:38:16 +0000
+Message-ID: <636.patch.27bf590d3c04@nixpkgs.nixlore.dev>
 In-Reply-To: <636@nixpkgs.nixlore.dev>
 References: <636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/636/commits/fc36c198342d06cc8f64d27cc493188a477fa9b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/636/commits/27bf590d3c0467a6993caa0d17835f19d1e68aef
 X-GitHub-Login: craff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/mlgmp/META     |  7 ++++
- .../ocaml-modules/mlgmp/default.nix           | 37 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 3 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/mlgmp/META
- create mode 100644 pkgs/development/ocaml-modules/mlgmp/default.nix
+ pkgs/development/ocaml-modules/mysql/default.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/mlgmp/META b/pkgs/development/ocaml-modules/mlgmp/META
-new file mode 100644
-index 000000000000..e132e179b33f
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/mlgmp/META
-@@ -0,0 +1,7 @@
-+name="gmp"
-+version="@VERSION@"
-+description="bindings to GNU MP library"
-+archive(byte)="gmp.cma"
-+archive(native)="gmp.cmxa"
-+requires=""
-+
-diff --git a/pkgs/development/ocaml-modules/mlgmp/default.nix b/pkgs/development/ocaml-modules/mlgmp/default.nix
-new file mode 100644
-index 000000000000..78447796025a
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/mlgmp/default.nix
-@@ -0,0 +1,37 @@
-+{stdenv, fetchurl, ocaml, findlib, gmp, mpfr, ncurses }:
-+
-+let
-+  ocaml_version = (builtins.parseDrvName ocaml.name).version;
-+  pname = "mlgmp";
-+  version = "20120224";
-+in
-+
-+stdenv.mkDerivation {
-+  name = "${pname}-${version}";
-+
-+  src = fetchurl {
-+    url = "http://www-verimag.imag.fr/~monniaux/download/${pname}_${version}.tar.gz";
-+    sha256 = "3ce1a53fa452ff5a9ba618864d3bc46ef32190b57202d1e996ca7df837ad4f24";
-+  };
-+
-+  makeFlags = [ 
-+    "DESTDIR=$(out)/lib/ocaml/${ocaml_version}/site-lib/gmp"
+diff --git a/pkgs/development/ocaml-modules/mysql/default.nix b/pkgs/development/ocaml-modules/mysql/default.nix
+index 32455fb4310c..ed70d1b9c3ee 100644
+--- a/pkgs/development/ocaml-modules/mysql/default.nix
++++ b/pkgs/development/ocaml-modules/mysql/default.nix
+@@ -7,17 +7,22 @@
+ let
+   ocaml_version = (builtins.parseDrvName ocaml.name).version;
+   pname = "ocaml-mysql";
+-  version = "1.0.4";
++  version = "1.1.1";
+ in
+ 
+ stdenv.mkDerivation {
+   name = "${pname}-${version}";
+ 
+   src = fetchurl {
+-    url = "http://raevnos.pennmush.org/code/${pname}/${pname}-${version}.tar.gz";
+-    sha256 = "17i5almar8qrhc9drq0cvlprxf9wi9szj5kh4gnz11l9al8i3lar";
++    url = "https://forge.ocamlcore.org/frs/download.php/870/${pname}-${version}.tar.gz";
++    sha256 = "f896fa101a05d81b85af8122fe1c2809008a5e5fdca00f9ceeb7eec356369e3a";
+   };
+ 
++  configureFlags = [ 
++     "--prefix=$out" 
++     "--libdir=$out/lib/ocaml/${ocaml_version}/site-lib/mysql"
 +  ];
 +
-+  preConfigure = "make clean";
-+  buildInputs = [ocaml findlib gmp mpfr ncurses];
-+
-+  createFindlibDestdir = true;
-+
-+  propagatedbuildInputs = [gmp mpfr ncurses];
-+
-+  postInstall  = ''
-+     cp ${./META} $out/lib/ocaml/${ocaml_version}/site-lib/gmp/META
-+  '';
-+
-+  meta = {
-+    homepage = http://opam.ocamlpro.com/pkg/mlgmp.20120224.html;
-+    description = "OCaml bindings to GNU MP library";
-+    license = "Free software ?";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 60e18a4847a5..fbd55303fd45 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2736,6 +2736,8 @@ let
+   buildInputs = [ocaml findlib mysql];
  
-     mldonkey = callPackage ../applications/networking/p2p/mldonkey { };
+   createFindlibDestdir = true;
+@@ -34,7 +39,7 @@ stdenv.mkDerivation {
+   '';
  
-+    mlgmp =  callPackage ../development/ocaml-modules/mlgmp { };
-+
-     ocaml_batteries = callPackage ../development/ocaml-modules/batteries {
-       camomile = camomile_0_8_2;
-     };
+   meta = {
+-    homepage = http://raevnos.pennmush.org/code/ocaml-mysql/;
++    homepage = http://ocaml-mysql.forge.ocamlcore.org;
+     description = "Bindings for interacting with MySQL databases from ocaml";
+     license = "LGPLv2.1+";
+     maintainers = [ stdenv.lib.maintainers.roconnor ];
