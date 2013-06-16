@@ -1,40 +1,73 @@
 From: "Christophe Raffalli" <raffalli@univ-savoie.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] fixed dependencies of camlimages
-Date: Sun, 16 Jun 2013 20:38:18 +0000
-Message-ID: <636.patch.ce2efd0b5b99@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] added glsurf package
+Date: Sun, 16 Jun 2013 20:38:19 +0000
+Message-ID: <636.patch.cb980d97d73a@nixpkgs.nixlore.dev>
 In-Reply-To: <636@nixpkgs.nixlore.dev>
 References: <636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/636/commits/ce2efd0b5b99449f59f1f17f09cbde181072ab7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/636/commits/cb980d97d73a7059fdad1ec93746fa8de78f68ea
 X-GitHub-Login: craff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/camlimages/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../science/math/glsurf/default.nix           | 32 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 +++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/applications/science/math/glsurf/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/camlimages/default.nix b/pkgs/development/ocaml-modules/camlimages/default.nix
-index 00168d46c3f1..db11fc4fb8b2 100644
---- a/pkgs/development/ocaml-modules/camlimages/default.nix
-+++ b/pkgs/development/ocaml-modules/camlimages/default.nix
-@@ -1,4 +1,4 @@
--{stdenv, fetchurl, omake, ocaml, omake_rc1, libtiff, libjpeg, libpng_apng, giflib, findlib, libXpm, freetype, graphicsmagick, ghostscript }:
-+{stdenv, fetchurl, omake, ocaml, omake_rc1, libtiff, libjpeg, libpng_apng, giflib, findlib, libXpm, freetype, graphicsmagick, ghostscript, lablgtk }:
+diff --git a/pkgs/applications/science/math/glsurf/default.nix b/pkgs/applications/science/math/glsurf/default.nix
+new file mode 100644
+index 000000000000..30ed454f61ab
+--- /dev/null
++++ b/pkgs/applications/science/math/glsurf/default.nix
+@@ -0,0 +1,32 @@
++
++{ stdenv, fetchdarcs, ocaml, findlib,  lablgl, camlimages, mesa, freeglut, ocaml_mysql, mlgmp, mpfr, gmp, libtiff, libjpeg, libpng_apng, giflib, freetype, libXpm }:
++
++let
++  ocaml_version = (builtins.parseDrvName ocaml.name).version;
++in
++
++stdenv.mkDerivation {
++  name = "glsurf-3.3";
++
++  src = fetchdarcs {
++    url = "http://lama.univ-savoie.fr/~raffalli/GlSurf";
++    tag = "3.3";
++    sha256 = ""; md5="";
++  };
++
++  buildInputs = [ ocaml findlib freeglut mesa
++  	          lablgl camlimages ocaml_mysql mlgmp mpfr gmp
++		  libtiff libjpeg libpng_apng giflib freetype libXpm ];
++
++  installPhase = ''
++    mkdir -p $out/bin $out/share/doc/glsurf
++    cp ./src/glsurf.opt $out/bin/glsurf
++    cp ./doc/doc.pdf $out/share/doc/glsurf
++    cp -r ./examples $out/share/doc/glsurf
++  '';
++
++  meta = {
++    homepage = http://www.lama.univ-savoie.fr/~raffalli/glsurf;
++    description = "GlSurf: a program to draw implicit surfaces and curves";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fbd55303fd45..0d947cfeb6e5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3979,6 +3979,10 @@ let
  
- let
-   ocaml_version = (builtins.parseDrvName ocaml.name).version;
-@@ -14,9 +14,9 @@ stdenv.mkDerivation {
-     sha256 = "b40237c1505487049799a7af296eb3996b3fa08eab94415546f46d61355747c4";
-   };
+   glpk = callPackage ../development/libraries/glpk { };
  
--  buildInputs = [ocaml omake_rc1 findlib graphicsmagick ghostscript ];
-+  buildInputs = [ocaml omake_rc1 findlib graphicsmagick ghostscript libtiff libjpeg libpng_apng giflib freetype libXpm lablgtk];
++  glsurf = callPackage ../applications/science/math/glsurf { 
++    inherit (ocamlPackages) lablgl findlib camlimages ocaml_mysql mlgmp;
++  };
++
+   gmime = callPackage ../development/libraries/gmime { };
  
--  propagatedbuildInputs = [libtiff libjpeg libpng_apng giflib freetype libXpm ];
-+  propagatedbuildInputs = [libtiff libjpeg libpng_apng giflib freetype libXpm lablgtk ];
- 
-   createFindlibDestdir = true;
- 
+   gmm = callPackage ../development/libraries/gmm { };
