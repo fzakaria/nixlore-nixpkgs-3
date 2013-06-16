@@ -1,42 +1,40 @@
 From: "Christophe Raffalli" <raffalli@univ-savoie.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] upgraded freeglut to 2.8.1 (menu are broken in 2.8.0)
-Date: Sun, 16 Jun 2013 20:38:17 +0000
-Message-ID: <636.patch.c205449003ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] fixed dependencies of camlimages
+Date: Sun, 16 Jun 2013 20:38:18 +0000
+Message-ID: <636.patch.ce2efd0b5b99@nixpkgs.nixlore.dev>
 In-Reply-To: <636@nixpkgs.nixlore.dev>
 References: <636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/636/commits/c205449003eeb2ac23265946167e91c51d79f598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/636/commits/ce2efd0b5b99449f59f1f17f09cbde181072ab7c
 X-GitHub-Login: craff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/freeglut/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/ocaml-modules/camlimages/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/freeglut/default.nix b/pkgs/development/libraries/freeglut/default.nix
-index 9d599560fc80..6e556a144ce2 100644
---- a/pkgs/development/libraries/freeglut/default.nix
-+++ b/pkgs/development/libraries/freeglut/default.nix
-@@ -1,15 +1,15 @@
- { stdenv, fetchurl, libXi, libXrandr, libXxf86vm, mesa, x11 }:
+diff --git a/pkgs/development/ocaml-modules/camlimages/default.nix b/pkgs/development/ocaml-modules/camlimages/default.nix
+index 00168d46c3f1..db11fc4fb8b2 100644
+--- a/pkgs/development/ocaml-modules/camlimages/default.nix
++++ b/pkgs/development/ocaml-modules/camlimages/default.nix
+@@ -1,4 +1,4 @@
+-{stdenv, fetchurl, omake, ocaml, omake_rc1, libtiff, libjpeg, libpng_apng, giflib, findlib, libXpm, freetype, graphicsmagick, ghostscript }:
++{stdenv, fetchurl, omake, ocaml, omake_rc1, libtiff, libjpeg, libpng_apng, giflib, findlib, libXpm, freetype, graphicsmagick, ghostscript, lablgtk }:
  
- stdenv.mkDerivation {
--  name = "freeglut-2.8.0";
-+  name = "freeglut-2.8.1";
- 
-   src = fetchurl {
--    url = mirror://sourceforge/freeglut/freeglut-2.8.0.tar.gz;
--    sha256 = "197293ff886abe613bc9eb4a762d9161b0c9e64b3e8e613ed7c5e353974fba05";
-+    url = mirror://sourceforge/freeglut/freeglut-2.8.1.tar.gz;
-+    sha256 = "16lrxxxd9ps9l69y3zsw6iy0drwjsp6m26d1937xj71alqk6dr6x";
+ let
+   ocaml_version = (builtins.parseDrvName ocaml.name).version;
+@@ -14,9 +14,9 @@ stdenv.mkDerivation {
+     sha256 = "b40237c1505487049799a7af296eb3996b3fa08eab94415546f46d61355747c4";
    };
  
-   configureFlags = "--" + (if stdenv.isDarwin then "disable" else "enable") + "-warnings";
+-  buildInputs = [ocaml omake_rc1 findlib graphicsmagick ghostscript ];
++  buildInputs = [ocaml omake_rc1 findlib graphicsmagick ghostscript libtiff libjpeg libpng_apng giflib freetype libXpm lablgtk];
  
-   buildInputs = [ libXi libXrandr libXxf86vm mesa x11 ];
--  patches = [ ./0001-remove-typedefs-now-living-in-mesa.patch ];
-+  # patches = [ ./0001-remove-typedefs-now-living-in-mesa.patch ];
- }
+-  propagatedbuildInputs = [libtiff libjpeg libpng_apng giflib freetype libXpm ];
++  propagatedbuildInputs = [libtiff libjpeg libpng_apng giflib freetype libXpm lablgtk ];
+ 
+   createFindlibDestdir = true;
+ 
