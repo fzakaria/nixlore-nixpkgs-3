@@ -1,17 +1,15 @@
-From: "craff" <craff@users.noreply.github.com>
+From: "lovek323" <lovek323@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kerberos in openssh
-Date: Sat, 15 Jun 2013 18:15:41 +0000
-Message-ID: <627.c19500901@nixpkgs.nixlore.dev>
-In-Reply-To: <627@nixpkgs.nixlore.dev>
-References: <627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cairo-1.12.2: fix pixman include path
+Date: Sun, 16 Jun 2013 02:07:09 +0000
+Message-ID: <631.c19506657@nixpkgs.nixlore.dev>
+In-Reply-To: <631@nixpkgs.nixlore.dev>
+References: <631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/627#issuecomment-19500901
-X-GitHub-Login: craff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/631#issuecomment-19506657
+X-GitHub-Login: lovek323
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, I simplified according to your comment.
-
-By the way, I changed my personnal configuration for /etc/sudoers to transmit $NIXPKGS_CONFIG
+I'm happy to look into this at some point, but shouldn't stop this PR being merged.
