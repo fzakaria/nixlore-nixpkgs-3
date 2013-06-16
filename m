@@ -1,101 +1,85 @@
 From: "Jaka Hudoklin" <jakahudoklin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Add amdadl-sdk: amd display library sdk, usefull for ati gpu statistics
-Date: Sun, 16 Jun 2013 21:48:47 +0000
-Message-ID: <638.patch.a826c359c2cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Add cgminer: gpu, fpga and asic crypto currencies mining application
+Date: Sun, 16 Jun 2013 21:48:48 +0000
+Message-ID: <638.patch.4d76f87c13e9@nixpkgs.nixlore.dev>
 In-Reply-To: <638@nixpkgs.nixlore.dev>
 References: <638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/638/commits/a826c359c2cb9e5531faaf77c93b543ec32f1758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/638/commits/4d76f87c13e949b938f58560b59a6931644b6e69
 X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/misc/amdadl-sdk/default.nix | 44 ++++++++++++++++++++
- pkgs/lib/licenses.nix                        |  6 +++
- pkgs/top-level/all-packages.nix              |  2 +
- 3 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/misc/amdadl-sdk/default.nix
+ pkgs/applications/misc/cgminer/default.nix | 44 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  4 ++
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/applications/misc/cgminer/default.nix
 
-diff --git a/pkgs/development/misc/amdadl-sdk/default.nix b/pkgs/development/misc/amdadl-sdk/default.nix
+diff --git a/pkgs/applications/misc/cgminer/default.nix b/pkgs/applications/misc/cgminer/default.nix
 new file mode 100644
-index 000000000000..d311b6b722a9
+index 000000000000..4ae404a002f1
 --- /dev/null
-+++ b/pkgs/development/misc/amdadl-sdk/default.nix
++++ b/pkgs/applications/misc/cgminer/default.nix
 @@ -0,0 +1,44 @@
-+{ fetchurl, stdenv, unzip }:
++{ fetchgit, stdenv, pkgconfig, libtool, autoconf, automake,
++  curl, ncurses, amdappsdk, amdadlsdk, xorg }:
 +
 +stdenv.mkDerivation rec {
-+  version = "4.0";
-+  name = "amdadl-sdk-${version}";
++  version = "2.11.4";
++  name = "cgminer-${version}";
 +
-+  src = fetchurl {
-+    url = "http://download2-developer.amd.com/amd/GPU/zip/ADL_SDK_${version}.zip";
-+    sha256 = "4265ee2f265b69cc39b61e10f79741c1d799f4edb71dce14a7d88509fbec0efa";
++  src = fetchgit {
++    url = "https://github.com/ckolivas/cgminer.git";
++    rev = "96c8ff5f10f2d8f0cf4d1bd889e8eeac2e4aa715";
++    sha256  = "1vf9agy4vw50cap03qig2y65hdrsdy7cknkzyagv89w5xb230r9a";
 +  };
 +
-+  buildInputs = [ unzip ];
++  buildInputs = [ autoconf automake pkgconfig libtool curl ncurses amdappsdk amdadlsdk xorg.libX11 xorg.libXext xorg.libXinerama ];
++  configureScript = "./autogen.sh";
++  configureFlags = "--enable-scrypt";
++  NIX_LDFLAGS = "-lgcc_s -lX11 -lXext -lXinerama";
 +
-+  doCheck = false;
-+
-+  unpackPhase = ''
-+    unzip $src
++  preConfigure = ''
++    ln -s ${amdadlsdk}/include/* ADL_SDK/
 +  '';
 +
-+  buildPhase = ''
-+    #Build adlutil
-+    cd adlutil
-+    gcc main.c -o adlutil -DLINUX -ldl -I ../include/ 
-+    cd ..
++  postBuild = ''
++    gcc api-example.c -I compat/jansson -o cgminer-api
 +  '';
 +
-+  installPhase = ''
-+    #Install SDK
-+    mkdir -p $out/bin
-+    cp -r include "$out/"
-+    cp "adlutil/adlutil" "$out/bin/adlutil"
-+
-+    #Fix modes
-+    chmod -R 755 "$out/bin/"
++  postInstall = ''
++    cp cgminer-api $out/bin/
++    chmod 444 $out/bin/*.cl
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "API to access display driver functionality for ATI graphics cards";
-+    homepage = http://developer.amd.com/tools/graphics-development/display-library-adl-sdk/;
-+    license = licenses.amdadl;
++    description = "CPU/GPU miner in c for bitcoin";
++    longDescription= ''
++      This is a multi-threaded multi-pool GPU, FPGA and ASIC miner with ATI GPU
++      monitoring, (over)clocking and fanspeed support for bitcoin and derivative
++      coins. Do not use on multiple block chains at the same time!
++    '';
++    homepage = "https://github.com/ckolivas/cgminer";
++    license = licenses.gpl3;
 +    maintainers = [ maintainers.offline ];
 +    platforms = [ "i686-linux" "x86_64-linux" ];
 +  };
 +}
-diff --git a/pkgs/lib/licenses.nix b/pkgs/lib/licenses.nix
-index cf414f7cdc3f..0669bc3f5c30 100644
---- a/pkgs/lib/licenses.nix
-+++ b/pkgs/lib/licenses.nix
-@@ -22,6 +22,12 @@
-     url = "http://developer.amd.com/amd-license-agreement/";
-   };
- 
-+  amdadl = {
-+    shortName = "amd-adl";
-+    fullName = "amd-adl license";
-+    url = "http://sources.gentoo.org/cgi-bin/viewvc.cgi/gentoo-x86/licenses/AMD-ADL?revision=1.1";
-+  };
-+
-   asl20 = {
-     shortName = "ASL2.0";
-     fullName = "Apache Software License 2.0";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e6c041c7a6c4..c9b40f1cf5ce 100644
+index c9b40f1cf5ce..9ba1d2515633 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3094,6 +3094,8 @@ let
+@@ -6941,6 +6941,10 @@ let
  
-   ### DEVELOPMENT / MISC
+   cgit = callPackage ../applications/version-management/git-and-tools/cgit { };
  
-+  amdadlsdk = callPackage ../development/misc/amdadl-sdk { };
++  cgminer = callPackage ../applications/misc/cgminer {
++    amdappsdk = amdappsdk28;
++  };
 +
-   amdappsdk26 = callPackage ../development/misc/amdapp-sdk {
-     version = "2.6";
+   chatzilla = callPackage ../applications/networking/irc/chatzilla {
+     xulrunner = firefox36Pkgs.xulrunner;
    };
