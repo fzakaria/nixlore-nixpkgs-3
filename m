@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Phreedom" <Phreedom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby19: fix on darwin
-Date: Mon, 17 Jun 2013 17:39:42 +0000
-Message-ID: <635.c19561321@nixpkgs.nixlore.dev>
-In-Reply-To: <635@nixpkgs.nixlore.dev>
-References: <635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdcv: add expression
+Date: Mon, 17 Jun 2013 23:29:54 +0000
+Message-ID: <619.merged.1371511794@nixpkgs.nixlore.dev>
+In-Reply-To: <619@nixpkgs.nixlore.dev>
+References: <619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/635#issuecomment-19561321
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/619
+X-GitHub-Login: Phreedom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This shouldn't change any hash except for darwin, so I merged.
+Merged into master as 88eff1efac1f848089df11422192e3b0cc3447b5.
