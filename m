@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Add amdapp-sdk, amdadl-sdk and cgminer
-Date: Sun, 16 Jun 2013 21:49:40 +0000
-Message-ID: <452.closed.1371419380@nixpkgs.nixlore.dev>
-In-Reply-To: <452@nixpkgs.nixlore.dev>
-References: <452@nixpkgs.nixlore.dev>
+Subject: Re: Merging x-updates
+Date: Mon, 17 Jun 2013 20:47:54 +0000
+Message-ID: <490.c19573634@nixpkgs.nixlore.dev>
+In-Reply-To: <490@nixpkgs.nixlore.dev>
+References: <490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490#issuecomment-19573634
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+True, I forgot hydra provides a whole channel for each jobset.
