@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "MarcWeber" <MarcWeber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cairo-1.12.2: fix pixman include path
-Date: Mon, 17 Jun 2013 12:15:06 +0000
-Message-ID: <631.closed.1371471306@nixpkgs.nixlore.dev>
-In-Reply-To: <631@nixpkgs.nixlore.dev>
-References: <631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocaml adding deriving
+Date: Mon, 17 Jun 2013 12:42:18 +0000
+Message-ID: <639.c19542217@nixpkgs.nixlore.dev>
+In-Reply-To: <639@nixpkgs.nixlore.dev>
+References: <639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/631
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/639#issuecomment-19542217
+X-GitHub-Login: MarcWeber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+please wait with merging. WIll provide an updated patch soon
