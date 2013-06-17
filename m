@@ -1,15 +1,25 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Add cgminer, crypto currency mining application and all relevant dependecies
-Date: Mon, 17 Jun 2013 06:51:59 +0000
-Message-ID: <638.c19528754@nixpkgs.nixlore.dev>
+Date: Mon, 17 Jun 2013 07:29:57 +0000
+Message-ID: <638.c19529886@nixpkgs.nixlore.dev>
 In-Reply-To: <638@nixpkgs.nixlore.dev>
 References: <638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/638#issuecomment-19528754
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/638#issuecomment-19529886
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some versions wont build: http://hydra.nixos.org/build/5346684 http://hydra.nixos.org/job/nixpkgs/trunk/amdappsdk27.x86_64-linux
+Ah yes while rewriting i forgot that different versions are located on
+different servers goddammit amd! Will fix that and re-test all versions in
+a few hours.
+On Jun 17, 2013 8:52 AM, "Domen Kožar" notifications@github.com wrote:
+
+> Some versions wont build: http://hydra.nixos.org/build/5346684
+> http://hydra.nixos.org/job/nixpkgs/trunk/amdappsdk27.x86_64-linux
+> 
+> —
+> Reply to this email directly or view it on GitHubhttps://github.com/NixOS/nixpkgs/pull/638#issuecomment-19528754
+> .
