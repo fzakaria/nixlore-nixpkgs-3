@@ -1,15 +1,15 @@
-From: "Phreedom" <Phreedom@users.noreply.github.com>
+From: "lovek323" <lovek323@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdcv: add expression
-Date: Mon, 17 Jun 2013 23:29:54 +0000
-Message-ID: <619.merged.1371511794@nixpkgs.nixlore.dev>
-In-Reply-To: <619@nixpkgs.nixlore.dev>
-References: <619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby19: fix on darwin
+Date: Tue, 18 Jun 2013 01:04:23 +0000
+Message-ID: <635.c19585097@nixpkgs.nixlore.dev>
+In-Reply-To: <635@nixpkgs.nixlore.dev>
+References: <635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/619
-X-GitHub-Login: Phreedom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/635#issuecomment-19585097
+X-GitHub-Login: lovek323
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88eff1efac1f848089df11422192e3b0cc3447b5.
+What's the purpose of the stdenv-fixes branch?
