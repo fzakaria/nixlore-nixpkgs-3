@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Phreedom" <Phreedom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eclipse: add latest stable eclipse (sdk), fix 3.7 urls, introducing more...
-Date: Tue, 18 Jun 2013 21:21:48 +0000
-Message-ID: <533.c19643088@nixpkgs.nixlore.dev>
-In-Reply-To: <533@nixpkgs.nixlore.dev>
-References: <533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix versionedDerivation by providing mergeAttrsByFuncDefaultsClean, adding xsbt
+Date: Tue, 18 Jun 2013 23:48:04 +0000
+Message-ID: <532.c19651181@nixpkgs.nixlore.dev>
+In-Reply-To: <532@nixpkgs.nixlore.dev>
+References: <532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533#issuecomment-19643088
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532#issuecomment-19651181
+X-GitHub-Login: Phreedom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some "helios" stuff is probably stale, won't even download... but the core eclipses do build.
+Cherry-picked and fixed: ccb2e9a8328097283cfb0c9866c34c3abb7813dd
