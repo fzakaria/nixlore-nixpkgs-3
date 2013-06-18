@@ -1,15 +1,15 @@
-From: "Phreedom" <Phreedom@users.noreply.github.com>
+From: "errge" <errge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unison: fix build on darwin
-Date: Tue, 18 Jun 2013 07:48:28 +0000
-Message-ID: <643.c19596003@nixpkgs.nixlore.dev>
-In-Reply-To: <643@nixpkgs.nixlore.dev>
-References: <643@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update xpra to 0.9.5
+Date: Tue, 18 Jun 2013 13:37:37 +0000
+Message-ID: <645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/643#issuecomment-19596003
-X-GitHub-Login: Phreedom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/645
+X-GitHub-Login: errge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-there's some experimental native mac ui which requires this dependency but for x11, it's probably just a buildsystem bug...
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/645
+base-commit: a8f153267c4f1c2fa7428096cf626b2a631033f8
