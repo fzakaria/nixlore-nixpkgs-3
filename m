@@ -1,15 +1,19 @@
-From: "Phreedom" <Phreedom@users.noreply.github.com>
+From: "ocharles" <ocharles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add sha256 for python-obfsproxy.
-Date: Tue, 18 Jun 2013 23:08:29 +0000
-Message-ID: <646.merged.1371596909@nixpkgs.nixlore.dev>
-In-Reply-To: <646@nixpkgs.nixlore.dev>
-References: <646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages: vector-0.9.1 fix 'primitive' dependency
+Date: Tue, 18 Jun 2013 23:27:52 +0000
+Message-ID: <647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/646
-X-GitHub-Login: Phreedom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/647
+X-GitHub-Login: ocharles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 38b0ed377674b36e90188ede3bd97527664d78c1.
+Vector 0.9.1 specifies primitive < 0.5, so I have packaged the maximum compatible version.
+
+This should fix http://hydra.nixos.org/job/nixpkgs/trunk/haskellPackages.vector_0_9_1.x86_64-linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/647
+base-commit: 38b0ed377674b36e90188ede3bd97527664d78c1
