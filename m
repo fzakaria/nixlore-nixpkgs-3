@@ -1,15 +1,15 @@
-From: "Phreedom" <Phreedom@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pygit: add DYLD_LIBRARY_PATH to compile on darwin
-Date: Tue, 18 Jun 2013 05:40:45 +0000
-Message-ID: <640.merged.1371534045@nixpkgs.nixlore.dev>
-In-Reply-To: <640@nixpkgs.nixlore.dev>
-References: <640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby19: fix on darwin
+Date: Tue, 18 Jun 2013 06:00:55 +0000
+Message-ID: <635.c19592394@nixpkgs.nixlore.dev>
+In-Reply-To: <635@nixpkgs.nixlore.dev>
+References: <635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/640
-X-GitHub-Login: Phreedom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/635#issuecomment-19592394
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5de6c726381d3828230a499cb58b1f97e3766d64.
+@lovek323: that was work of @edolstra -- a selection of stdenv-changing security fixes, I merged it with x-updates into master yesterday.
