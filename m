@@ -1,15 +1,23 @@
-From: "craff" <craff@users.noreply.github.com>
+From: "lovek323" <lovek323@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Glsurf (3D drawing of implicit surfaces and curves)
-Date: Wed, 19 Jun 2013 02:40:58 +0000
-Message-ID: <636.c19659384@nixpkgs.nixlore.dev>
-In-Reply-To: <636@nixpkgs.nixlore.dev>
-References: <636@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] php53: fix on darwin
+Date: Wed, 19 Jun 2013 04:16:33 +0000
+Message-ID: <650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/636#issuecomment-19659384
-X-GitHub-Login: craff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/650
+X-GitHub-Login: lovek323
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, I was compiling with not all library enabled. It seems it only works with png1.2. Please confirm that now it is ok.
+- add libssh2 to build inputs (configure fails without this)
+- link with stdc++
+- add icu/lib directory to DYLD_LIBRARY_PATH (and wrap binaries with this
+  environment variable
+- add libiconv to build inputs
+- fix --with-iconv configure flag (was --with-iconv-dir which is not a valid
+  flag)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/650
+base-commit: a80642ccbf31a6e790cdd89fb77031216466fc1f
