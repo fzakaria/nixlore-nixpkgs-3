@@ -1,17 +1,15 @@
-From: "ocharles" <ocharles@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: vector-0.9.1 fix 'primitive' dependency
-Date: Wed, 19 Jun 2013 10:40:19 +0000
-Message-ID: <647.c19675987@nixpkgs.nixlore.dev>
-In-Reply-To: <647@nixpkgs.nixlore.dev>
-References: <647@nixpkgs.nixlore.dev>
+Subject: Re: coq-8.4: coqide fontconfig pango warning
+Date: Wed, 19 Jun 2013 18:07:10 +0000
+Message-ID: <620.c19702237@nixpkgs.nixlore.dev>
+In-Reply-To: <620@nixpkgs.nixlore.dev>
+References: <620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/647#issuecomment-19675987
-X-GitHub-Login: ocharles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/620#issuecomment-19702237
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't, I just had free time so I thought I'd help fix the errors on
-Hydra. Low hanging fruit and that. I'd the solution is to delete the
-expression entirely, even better!
+You can try again now, new versions are in the binary cache.
