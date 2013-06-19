@@ -1,79 +1,53 @@
-From: "Jason \"Don\" O'Conal" <lovek323@gmail.com>
+From: "craff" <craff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vim_configurable: fix python on darwin
-Date: Wed, 19 Jun 2013 02:08:22 +0000
-Message-ID: <648.patch.719b488b102a@nixpkgs.nixlore.dev>
-In-Reply-To: <648@nixpkgs.nixlore.dev>
-References: <648@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] weston now compiles ! but I could not run it
+Date: Wed, 19 Jun 2013 02:18:20 +0000
+Message-ID: <649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/648/commits/719b488b102ac5bfa501cb5a64aca097efcda5c2
-X-GitHub-Login: lovek323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/649
+X-GitHub-Login: craff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* was not linking to the correct python library on darwin (using the OS
-  X framework, which is not what we want)
----
- .../applications/editors/vim/configurable.nix | 27 ++++++++++++++++---
- 1 file changed, 24 insertions(+), 3 deletions(-)
+Weston did not compile ... after this patch it does.
 
-diff --git a/pkgs/applications/editors/vim/configurable.nix b/pkgs/applications/editors/vim/configurable.nix
-index d9211203cadc..066c8fddd960 100644
---- a/pkgs/applications/editors/vim/configurable.nix
-+++ b/pkgs/applications/editors/vim/configurable.nix
-@@ -40,6 +40,15 @@ composableDerivation {
-       }.src;
-     };
- 
-+    # if darwin support is enabled, we want to make sure we're not building with
-+    # OS-installed python framework
-+    preConfigure
-+      = stdenv.lib.optionalString
-+        (stdenv.isDarwin && (config.vim.darwin or true)) ''
-+          sed -i "5387,5390d" src/auto/configure
-+          sed -i "5394d" src/auto/configure
-+        '';
-+
-     configureFlags
-       = [ "--enable-gui=${args.gui}" "--with-features=${args.features}" ];
- 
-@@ -58,7 +67,19 @@ composableDerivation {
-       // edf { name = "xsmp_interact"; } #Disable XSMP interaction
-       // edf { name = "mzscheme"; } #Include MzScheme interpreter.
-       // edf { name = "perl"; feat = "perlinterp"; enable = { nativeBuildInputs = [perl]; };} #Include Perl interpreter.
--      // edf { name = "python"; feat = "pythoninterp"; enable = { nativeBuildInputs = [python]; }; } #Include Python interpreter.
-+
-+      // edf {
-+        name = "python";
-+        feat = "pythoninterp";
-+        enable = {
-+          nativeBuildInputs = [ python ];
-+        } // lib.optionalAttrs stdenv.isDarwin {
-+          configureFlags
-+            = [ "--enable-pythoninterp=yes"
-+                "--with-python-config-dir=${python}/lib" ];
-+        };
-+      }
-+
-       // edf { name = "tcl"; enable = { nativeBuildInputs = [tcl]; }; } #Include Tcl interpreter.
-       // edf { name = "ruby"; feat = "rubyinterp"; enable = { nativeBuildInputs = [ruby]; };} #Include Ruby interpreter.
-       // edf { name = "lua" ; feat = "luainterp"; enable = { nativeBuildInputs = [lua]; configureFlags = ["--with-lua-prefix=${args.lua}"];};}
-@@ -104,7 +125,7 @@ composableDerivation {
-       // edf "gtktest" "gtktest" { } #Do not try to compile and run a test GTK program
-     */
- 
--  postInstall = if stdenv.isLinux then ''
-+  postInstall = stdenv.lib.optionalString stdenv.isLinux ''
-     rpath=`patchelf --print-rpath $out/bin/vim`;
-     for i in $nativeBuildInputs; do
-       echo adding $i/lib
-@@ -113,7 +134,7 @@ composableDerivation {
-     echo $nativeBuildInputs
-     echo $rpath
-     patchelf --set-rpath $rpath $out/bin/{vim,gvim}
--  '' else "";
-+  '';
- 
-   dontStrip = 1;
- 
+However, more work need to run it.
+Still it is not worst than before so it could probably be merged
+
+Here are what I think should be done:
+- the preConfigure phase is ugly and pkg_config should do better
+- the chmod +s weston-lauch in postInstall can/should be avoided
+- still I could not run it, here is one of my try with sudo:
+
+raffalli@delli7:~$ sudo weston-launch --tty /dev/tty9
+Password: 
+Date: 2013-06-19 CEST
+[04:16:11.724] weston 1.1.1
+               http://wayland.freedesktop.org/
+               Bug reports to: https://bugs.freedesktop.org/enter_bug.cgi?product=Wayland&component=weston&version=1.1.1
+               Build:  
+[04:16:11.724] OS: Linux, 3.9.6, #1 SMP Sun Jun 16 21:44:09 UTC 2013, x86_64
+[04:16:11.724] warning: XDG_RUNTIME_DIR "/run/user/1000" is not configured
+correctly.  Unix access mode must be 0700 but is 700,
+and XDG_RUNTIME_DIR must be owned by the user, but is
+owned by UID 1000.
+Refer to your distribution on how to get it, or
+http://www.freedesktop.org/wiki/Specifications/basedir-spec
+on how to implement it.
+couldn't open /root/.config/weston.ini
+[04:16:11.724] Loading module '/nix/store/j52vj6ac60pa43dfc3v8bk80hndglsa9-weston-1.1.1/lib/weston/drm-backend.so'
+couldn't open /root/.config/weston.ini
+[04:16:11.726] initializing drm backend
+couldn't open /root/.config/weston.ini
+couldn't open /root/.config/weston.ini
+[04:16:13.514] using /dev/dri/card0
+failed to open /run/opengl-driver/lib/dri/nouveau_dri.so: /run/opengl-driver/lib/dri/nouveau_dri.so: cannot open shared object file: No such file or directory
+gbm: failed to open any driver (search paths /run/opengl-driver/lib/dri)failed to load driver: nouveau
+failed to load module: libgallium.so.0: cannot open shared object file: No such file or directory
+[04:16:13.515] failed to initialize egl
+[04:16:13.523] fatal: failed to create compositor
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/649
+base-commit: d8b0c942a1ec2101e0b74044aea01c9b281dce03
