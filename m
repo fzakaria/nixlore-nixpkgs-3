@@ -1,22 +1,18 @@
-From: "Phreedom" <Phreedom@users.noreply.github.com>
+From: "lovek323" <lovek323@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: vector-0.9.1 fix 'primitive' dependency
-Date: Wed, 19 Jun 2013 01:45:50 +0000
-Message-ID: <647.c19656840@nixpkgs.nixlore.dev>
-In-Reply-To: <647@nixpkgs.nixlore.dev>
-References: <647@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vim_configurable: fix python on darwin
+Date: Wed, 19 Jun 2013 02:08:21 +0000
+Message-ID: <648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/647#issuecomment-19656840
-X-GitHub-Login: Phreedom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/648
+X-GitHub-Login: lovek323
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-can't get this to build:
-unpacking source archive /nix/store/5ay084y910p7waj80p9x9ssvvfh24gv9-primitive-0.4.1.tar.gz
-source root is primitive-0.4.1
-patching sources
-configuring
-[1 of 1] Compiling Main             ( Setup.hs, Setup.o )
-Linking Setup ...
-collect2: ld returned 1 exit status
+- was not linking to the correct python library on darwin (using the OS
+  X framework, which is not what we want)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/648
+base-commit: f5f76e6446788af7b4cdbdaac3b0142d3a786488
