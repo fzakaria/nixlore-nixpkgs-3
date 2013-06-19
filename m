@@ -1,15 +1,15 @@
 From: "Phreedom" <Phreedom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update xpra to 0.9.5
-Date: Wed, 19 Jun 2013 00:16:30 +0000
-Message-ID: <645.merged.1371600990@nixpkgs.nixlore.dev>
-In-Reply-To: <645@nixpkgs.nixlore.dev>
-References: <645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: vector-0.9.1 fix 'primitive' dependency
+Date: Wed, 19 Jun 2013 00:18:12 +0000
+Message-ID: <647.merged.1371601092@nixpkgs.nixlore.dev>
+In-Reply-To: <647@nixpkgs.nixlore.dev>
+References: <647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/647
 X-GitHub-Login: Phreedom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bfd5bc0ba71ab036a29f8bd62095a104d29c10b4.
+Merged into master as ec349e58b7f2c8ff1456ce0cb74340ff5824239e.
