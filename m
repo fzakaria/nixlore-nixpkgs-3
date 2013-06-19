@@ -1,15 +1,18 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "craff" <craff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: coq-8.4: coqide fontconfig pango warning
-Date: Wed, 19 Jun 2013 18:07:10 +0000
-Message-ID: <620.c19702237@nixpkgs.nixlore.dev>
-In-Reply-To: <620@nixpkgs.nixlore.dev>
-References: <620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] weston now compiles ! but I could not run it
+Date: Wed, 19 Jun 2013 19:13:04 +0000
+Message-ID: <649.c19707103@nixpkgs.nixlore.dev>
+In-Reply-To: <649@nixpkgs.nixlore.dev>
+References: <649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/620#issuecomment-19702237
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/649#issuecomment-19707103
+X-GitHub-Login: craff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can try again now, new versions are in the binary cache.
+weston issus, late in the buildPhase a grep command (at least the error message if from grep) on libgdm.la.
+Moving it from $out to $drivers breaks the compilation process. 
+
+Il will look if I can solve this, at worst with a patch.
