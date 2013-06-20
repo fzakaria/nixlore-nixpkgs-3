@@ -1,15 +1,19 @@
-From: "ocharles" <ocharles@users.noreply.github.com>
+From: "aristidb" <aristidb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: vector-0.9.1 fix 'primitive' dependency
-Date: Thu, 20 Jun 2013 13:47:08 +0000
-Message-ID: <647.c19753277@nixpkgs.nixlore.dev>
-In-Reply-To: <647@nixpkgs.nixlore.dev>
-References: <647@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Pulseaudio 4.0 (and sbc 1.1)
+Date: Thu, 20 Jun 2013 20:53:06 +0000
+Message-ID: <658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/647#issuecomment-19753277
-X-GitHub-Login: ocharles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/658
+X-GitHub-Login: aristidb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok! And no problem, I want to help get the number of failures down, so there will probably be more pull requests of a similar nature :)
+I'm not sure whether making sbc and libcap optional would be worth it.
+
+I also wanted to update pavucontrol to 2.0, but I couldn't get that to build.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/658
+base-commit: 01bc9204e004a517a93d07e6f5790e0d5a094fcd
