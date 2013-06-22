@@ -1,12 +1,12 @@
 From: "Moritz Ulrich" <moritz@tarn-vedra.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/47] Fix download uri in generate-emacs-packages.el.
-Date: Sat, 22 Jun 2013 00:04:36 +0000
-Message-ID: <664.patch.3d8cb999978a@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/47] Clean generate-emacs-packages.el, add shell script to run it.
+Date: Sat, 22 Jun 2013 00:04:37 +0000
+Message-ID: <664.patch.dcdb380cf6a9@nixpkgs.nixlore.dev>
 In-Reply-To: <664@nixpkgs.nixlore.dev>
 References: <664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/664/commits/3d8cb999978ae2a2f51dc15188711f142de94938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/664/commits/dcdb380cf6a958704d0912465d7330b8300dd108
 X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,13 +14,108 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Moritz Ulrich <moritz@tarn-vedra.de>
 ---
- .../scripts/generate-emacs-packages.el        |    7 +-
- pkgs/top-level/emacs-packages-generated.nix   | 3706 ++++++++---------
- 2 files changed, 1857 insertions(+), 1856 deletions(-)
-
-[nixlore: this patch is 337569 bytes, so its hunks are left out. The file headers below are complete.]
+ .../scripts/generate-emacs-packages.el        | 42 +++++++++----------
+ .../scripts/generate-emacs-packages.sh        |  3 ++
+ 2 files changed, 22 insertions(+), 23 deletions(-)
+ create mode 100755 maintainers/scripts/generate-emacs-packages.sh
 
 diff --git a/maintainers/scripts/generate-emacs-packages.el b/maintainers/scripts/generate-emacs-packages.el
-diff --git a/pkgs/top-level/emacs-packages-generated.nix b/pkgs/top-level/emacs-packages-generated.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/3d8cb999978ae2a2f51dc15188711f142de94938.patch
+index 82207fd28ad0..5760118d6a7d 100644
+--- a/maintainers/scripts/generate-emacs-packages.el
++++ b/maintainers/scripts/generate-emacs-packages.el
+@@ -1,6 +1,21 @@
++;;; This script generates the nix expressions for pkgs.emacsPackages.
++;;; Please DO NOT run it in an Emacs with your own configuration -
++;;; this script isn't entirely pure (it setq's package-archives).
++
++;;; If you run it, please take not that it will first fetch all
++;;; packages to /tmp/nix-emacs-packages and then run
++;;; `nix-prefetch-url' to add them to the nix-store. You can safely
++;;; delete /tmp/nix-emacs-packages afterwards.
++
+ (require 'package)
+ (require 'cl-lib)
+ 
++(defconst nix-package-repositories
++  '(("gnu" . "http://elpa.gnu.org/packages/")
++    ("marmalade" . "http://marmalade-repo.org/packages/")
++    ;; ("org" . "http://orgmode.org/elpa/")
++    ))
++
+ (defconst nix-emacs-included-packages '(emacs cl erc)
+   "Packages which are included in Emacs and shouldn't be listed
+   in the deps argument.")
+@@ -41,8 +56,6 @@
+                           filename))))
+                   filenames))))
+ 
+-(nix-prefetch-packages "http://orgmode.org/elpa/" '("nhexl-mode-0.1.el"))
+-
+ (defun nix-get-sha256 (url)
+   (message "Getting sha256 of %s" url)
+   (let* ((output (shell-command-to-string (concat "nix-prefetch-url " url)))
+@@ -52,13 +65,6 @@
+     (when (= (length sha256) 52)
+       sha256)))
+ 
+-;; (nix-generate-package-expression 'ob-sml
+-;;                                  '[(0 2)
+-;;                                    ((sml-mode
+-;;                                      (6 4)))
+-;;                                    "org-babel functions for template evaluation" single]
+-;;                                  "http://elpa.gnu.org/packages/")
+-
+ (defun nix-generate-package-expression (name package-spec base-url)
+   (let* ((url (nix-make-package-url base-url name package-spec))
+          (sha256 (nix-get-sha256 (nix-make-package-url "file:///tmp/nix-emacs-packages/" name package-spec))))
+@@ -75,7 +81,6 @@
+     deps = %s;
+   };
+ "
+-
+      (package-desc-doc package-spec)
+      (symbol-name (nix-normalize-package-name name))
+      (symbol-name (nix-normalize-package-name name))
+@@ -84,8 +89,6 @@
+      sha256
+      (nix-make-deps-string (package-desc-reqs package-spec)))))
+ 
+-;; (nix-get-sha256 "http://marmalade-repo.org/packages/php-extras-0.4.4.20130612.tar")
+-;; (nix-get-sha256 "http://marmalade-repo.org/packages/php-extras-0.4.4.20130612.tarbdd")
+ 
+ (defun nix-remove-duplicate-packages (package-list)
+   "Removes duplicate and older packages."
+@@ -100,20 +103,13 @@
+         (setq lst (cons p lst))))
+     lst))
+ 
+-;; (nix-remove-duplicate-packages '((ack .
+-;;                                       [(1 2)
+-;;                                        nil "Interface to ack-like source code search tools" tar])
+-;;                                  (ack . [(1 4)
+-;;                                          nil "Interface to ack-like source code search tools" tar])))
+-
+ (defun nix-generate-emacs-packages (&optional write-files)
+-  (setq package-archives '(("gnu" . "http://elpa.gnu.org/packages/")
+-                           ("marmalade" . "http://marmalade-repo.org/packages/")
+-                           ;; ("org" . "http://orgmode.org/elpa/")
+-                           ))
+-
++  (setq package-archives nix-package-repositories)
+   (let ((out-buffer (get-buffer-create "generated-emacs-packages.nix")))
+     (with-current-buffer out-buffer
++      ;; Insert preamble and nix-lambda, 
++      (insert "# This file is generated by nixpkgs/maintainers/scripts/generate-emacs-packages.el.\n")
++      (insert "# DO NOT EDIT THIS FILE.\n")
+       (insert "{ buildEmacsPackage, fetchurl, otherPackages }:\n")
+       (insert "with otherPackages; rec {")
+       ;; Add all packages to a list
+diff --git a/maintainers/scripts/generate-emacs-packages.sh b/maintainers/scripts/generate-emacs-packages.sh
+new file mode 100755
+index 000000000000..9d88d53fd3df
+--- /dev/null
++++ b/maintainers/scripts/generate-emacs-packages.sh
+@@ -0,0 +1,3 @@
++#!/usr/bin/env bash
++
++emacs --batch --load generate-emacs-packages.el --eval '(nix-generate-emacs-packages)'
