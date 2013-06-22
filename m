@@ -1,32 +1,72 @@
 From: "Moritz Ulrich" <moritz@tarn-vedra.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/47] Fix a bug where the src was copied in `installationPhase'.
-Date: Sat, 22 Jun 2013 00:04:50 +0000
-Message-ID: <664.patch.a211ed596695@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/47] Update release-emacs.nix for nicer display in hydra.
+Date: Sat, 22 Jun 2013 00:04:51 +0000
+Message-ID: <664.patch.0035dbdaca72@nixpkgs.nixlore.dev>
 In-Reply-To: <664@nixpkgs.nixlore.dev>
 References: <664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/664/commits/a211ed596695cdc9778e649c461f5eab644beffe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/664/commits/0035dbdaca7204879598c449a4ef979ddacf64b0
 X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- Don't display the -${system} prefix
+- Map lowPrio over all legacy emacs packages
+
 Signed-off-by: Moritz Ulrich <moritz@tarn-vedra.de>
 ---
- pkgs/applications/editors/emacs-modes/package-el/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/top-level/emacs-packages.nix |  8 ++++----
+ pkgs/top-level/release-emacs.nix  | 20 ++++----------------
+ 2 files changed, 8 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs-modes/package-el/default.nix b/pkgs/applications/editors/emacs-modes/package-el/default.nix
-index 31f1d9fe507d..255e2b806174 100644
---- a/pkgs/applications/editors/emacs-modes/package-el/default.nix
-+++ b/pkgs/applications/editors/emacs-modes/package-el/default.nix
-@@ -60,6 +60,8 @@ stdenv.mkDerivation ({
+diff --git a/pkgs/top-level/emacs-packages.nix b/pkgs/top-level/emacs-packages.nix
+index 2e9a2fb4719e..8df5bb276c64 100644
+--- a/pkgs/top-level/emacs-packages.nix
++++ b/pkgs/top-level/emacs-packages.nix
+@@ -7,10 +7,10 @@ let
+     inherit stdenv;
+     inherit emacs;
+   };
+-  # Legacy emacs packages (not yet built via package.el)
+-  otherPackages = rec {
+-    inherit (pkgs.lib) lowPrio hiPrio;
+-
++  # Legacy emacs packages (not yet built via package.el). lowPrio
++  # because there might be newer releases in the generated package
++  # list.
++  otherPackages = pkgs.lib.mapAttrs (name: value: pkgs.lib.lowPrio value) {
+     autoComplete = callPackage ../applications/editors/emacs-modes/auto-complete { };
+     bbdb = callPackage ../applications/editors/emacs-modes/bbdb { };
+     cedet = callPackage ../applications/editors/emacs-modes/cedet { };
+diff --git a/pkgs/top-level/release-emacs.nix b/pkgs/top-level/release-emacs.nix
+index 24eae1d9142b..ede0ecfda317 100644
+--- a/pkgs/top-level/release-emacs.nix
++++ b/pkgs/top-level/release-emacs.nix
+@@ -7,21 +7,9 @@
  
-   installPhase = ''
-     runHook preInstall
-+    # Remove the installation file we copied overin the unpackPhase.
-+    rm ${packageFile};
-     cp -r * $out/
-     runHook postInstall
-   '';
+   Hydra can be installed with "nix-env -i hydra".
+ */
+-{ supportedSystems ? [ "x86_64-linux" "i686-linux" "x86_64-darwin" "x86_64-freebsd" "i686-freebsd" ]
+-, nixpkgs ? { outPath = (import ./all-packages.nix {}).lib.cleanSource ../..; revCount = 1234; shortRev = "abcdef"; }}:
+ 
+-with (import ./release-lib.nix { inherit supportedSystems;});
+ let
+-  jobsForDerivations = attrset: pkgs.lib.attrsets.listToAttrs
+-    (map
+-      (name: { inherit name;
+-               value = { type = "job"; systems = ["x86_64-linux"]; schedulingPriority = 4; };})
+-      (builtins.attrNames
+-        (pkgs.lib.attrsets.filterAttrs
+-          (n: v: (v.type or null) == "derivation")
+-          attrset)));
+-
+-in
+-(mapTestOn rec {
+-  emacs24Packages = jobsForDerivations pkgs.emacs24Packages;
+-})
++  pkgs = import <nixpkgs> {};
++in {
++  emacs24 = pkgs.emacs24Packages;
++}
