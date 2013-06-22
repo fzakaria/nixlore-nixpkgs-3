@@ -1,49 +1,47 @@
 From: "Moritz Ulrich" <moritz@tarn-vedra.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/47] Add default 'emacsPackages' attribute set, default to emacs24.
-Date: Sat, 22 Jun 2013 00:04:52 +0000
-Message-ID: <664.patch.fe3461baa815@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/47] Add namePrefix to emacs packages.
+Date: Sat, 22 Jun 2013 00:04:53 +0000
+Message-ID: <664.patch.017e8adca90e@nixpkgs.nixlore.dev>
 In-Reply-To: <664@nixpkgs.nixlore.dev>
 References: <664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/664/commits/fe3461baa815905c35f83b1d73c89c65d1df184b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/664/commits/017e8adca90e61013228ed70535f06f3d0586939
 X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Will default to emacs${majorVersion}-${package}.
+
 Signed-off-by: Moritz Ulrich <moritz@tarn-vedra.de>
 ---
- pkgs/top-level/all-packages.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ .../editors/emacs-modes/package-el/default.nix            | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index afb0e7e639a4..50a523d9a528 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7102,6 +7102,7 @@ let
-   elvis = callPackage ../applications/editors/elvis { };
+diff --git a/pkgs/applications/editors/emacs-modes/package-el/default.nix b/pkgs/applications/editors/emacs-modes/package-el/default.nix
+index 255e2b806174..46046301e02d 100644
+--- a/pkgs/applications/editors/emacs-modes/package-el/default.nix
++++ b/pkgs/applications/editors/emacs-modes/package-el/default.nix
+@@ -1,8 +1,10 @@
+ { stdenv, emacs }:
  
-   emacs = emacs24;
-+  emacsPackages = recurseIntoAttrs emacs24Packages;
+-args @ { name, src, deps ? [], ... }:
+-
+ with stdenv.lib;
++let
++  emacsMajorVersion = head (splitString "." emacs.version);
++in
++args @ { name, namePrefix ? "emacs"+emacsMajorVersion+"-", src, deps ? [], ... }:
  
-   emacs23 = callPackage ../applications/editors/emacs-23 {
-     stdenv =
-@@ -7131,14 +7132,14 @@ let
-     imagemagick = null;
-   };
+ let
+   packageElSupported = if (versionOlder emacs.version "24")
+@@ -27,7 +29,7 @@ let
+   '';
+ in
+ stdenv.mkDerivation ({
+-  name = args.name;
++  name = namePrefix+args.name;
  
--  emacsPackages = emacs: self: import ./emacs-packages.nix {
-+  makeEmacsPackages = emacs: self: import ./emacs-packages.nix {
-     inherit pkgs;
-     inherit emacs;
-     callPackage = newScope self;
-   };
- 
--  emacs23Packages = (emacsPackages emacs23 pkgs.emacs23Packages);
--  emacs24Packages = (emacsPackages emacs24 pkgs.emacs24Packages);
-+  emacs23Packages = (makeEmacsPackages emacs23 pkgs.emacs23Packages);
-+  emacs24Packages = (makeEmacsPackages emacs24 pkgs.emacs24Packages);
- 
-   epdfview = callPackage ../applications/misc/epdfview { };
- 
+   # Run the emacs setup hook when this package is a build input
+   propagatedBuildInputs = (args.propagatedBuildInputs or []) ++ deps ++ [ emacs ];
