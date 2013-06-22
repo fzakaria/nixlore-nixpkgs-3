@@ -1,35 +1,32 @@
 From: "Moritz Ulrich" <moritz@tarn-vedra.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/47] emacsPackages: Don't copy everything to $out.
-Date: Sat, 22 Jun 2013 00:04:55 +0000
-Message-ID: <664.patch.9f03472cd6e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/47] Fix generate-emacs-packages.sh when called outside of the directory.
+Date: Sat, 22 Jun 2013 00:04:56 +0000
+Message-ID: <664.patch.32557d987886@nixpkgs.nixlore.dev>
 In-Reply-To: <664@nixpkgs.nixlore.dev>
 References: <664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/664/commits/9f03472cd6e1d423ac31f4db1f10ab4a4bf42095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/664/commits/32557d987886860b8d9db78763e5a603f95ce727
 X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes a bug where the env-vars file was copied, generating
-collisions.
-
 Signed-off-by: Moritz Ulrich <moritz@tarn-vedra.de>
 ---
- pkgs/applications/editors/emacs-modes/package-el/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ maintainers/scripts/generate-emacs-packages.sh | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/editors/emacs-modes/package-el/default.nix b/pkgs/applications/editors/emacs-modes/package-el/default.nix
-index b9f255e762ff..5f10abebda8c 100644
---- a/pkgs/applications/editors/emacs-modes/package-el/default.nix
-+++ b/pkgs/applications/editors/emacs-modes/package-el/default.nix
-@@ -64,7 +64,7 @@ stdenv.mkDerivation ({
-     runHook preInstall
-     # Remove the installation file we copied overin the unpackPhase.
-     rm ${packageFile};
--    cp -r * $out/
-+    cp -rv share $out/
-     runHook postInstall
-   '';
+diff --git a/maintainers/scripts/generate-emacs-packages.sh b/maintainers/scripts/generate-emacs-packages.sh
+index 9d88d53fd3df..8ec8aebea374 100755
+--- a/maintainers/scripts/generate-emacs-packages.sh
++++ b/maintainers/scripts/generate-emacs-packages.sh
+@@ -1,3 +1,7 @@
+ #!/usr/bin/env bash
  
+-emacs --batch --load generate-emacs-packages.el --eval '(nix-generate-emacs-packages)'
++DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
++
++pushd $DIR
++emacs --batch --load "$DIR/generate-emacs-packages.el" --eval '(nix-generate-emacs-packages)'
++popd
