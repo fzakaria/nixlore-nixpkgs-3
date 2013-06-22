@@ -1,49 +1,17 @@
-From: "Moritz Ulrich" <moritz@tarn-vedra.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/47] generated-emacs-packages: Fix package dir env-var usage.
-Date: Sat, 22 Jun 2013 00:05:14 +0000
-Message-ID: <664.patch.cefc0bc3dcd2@nixpkgs.nixlore.dev>
-In-Reply-To: <664@nixpkgs.nixlore.dev>
-References: <664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] weston now compiles ! but I could not run it
+Date: Sat, 22 Jun 2013 05:05:09 +0000
+Message-ID: <649.c19851315@nixpkgs.nixlore.dev>
+In-Reply-To: <649@nixpkgs.nixlore.dev>
+References: <649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/664/commits/cefc0bc3dcd2293f99553ac6cd0228fdbdb2c1b6
-X-GitHub-Login: the-kenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/649#issuecomment-19851315
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Moritz Ulrich <moritz@tarn-vedra.de>
----
- maintainers/scripts/generate-emacs-packages.el | 5 +++--
- maintainers/scripts/generate-emacs-packages.sh | 2 +-
- 2 files changed, 4 insertions(+), 3 deletions(-)
+@craff: then main reason why mesa is split is the size of the closure. I described the sizes within the file. Note that many people _never_ need the drivers (e.g. using proprietary libGL). Adding gles libs is an easy thing, they are small and so can easily be in the default mesa_noglu derivation.
 
-diff --git a/maintainers/scripts/generate-emacs-packages.el b/maintainers/scripts/generate-emacs-packages.el
-index c9829f2bf91d..9ff27e643a23 100644
---- a/maintainers/scripts/generate-emacs-packages.el
-+++ b/maintainers/scripts/generate-emacs-packages.el
-@@ -16,8 +16,9 @@
-     ;; ("org" . "http://orgmode.org/elpa/")
-     ))
- 
--(defvar tmpdir (or (concat (getenv "NIX_EMACS_PACKAGE_CACHE_DIR") "/")
--                   "/tmp/nix-emacs-packages/"))
-+(defvar tmpdir (concat (or (getenv "NIX_EMACS_PACKAGE_CACHE_DIR")
-+                           "/tmp/nix-emacs-packages/")
-+                       ""))
- 
- (require 'finder-inf)
- (defconst nix-emacs-included-packages
-diff --git a/maintainers/scripts/generate-emacs-packages.sh b/maintainers/scripts/generate-emacs-packages.sh
-index 768607c2fcad..1df06899be3e 100755
---- a/maintainers/scripts/generate-emacs-packages.sh
-+++ b/maintainers/scripts/generate-emacs-packages.sh
-@@ -6,7 +6,7 @@ OUTPUT="../../pkgs/top-level/emacs-packages-generated.nix"
- 
- if [ -z "$NIX_EMACS_PACKAGE_CACHE_DIR" ]
- then
--  export NIX_EMACS_PACKAGE_CACHE_DIR="/tmp/"
-+  export NIX_EMACS_PACKAGE_CACHE_DIR="/tmp/nix-emacs-packages/"
- fi
- 
- pushd $DIR
+I strongly believe that with some _slight_ modification the current mesa (in master) will work fine even for wayland/weston. This currently makes everyone pull LLVM and the drivers (enableExtraFeatures is minor, splitting is the major difference).
