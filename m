@@ -1,17 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kmplayer: update to 0.11.3d
-Date: Mon, 24 Jun 2013 14:12:10 +0000
-Message-ID: <669.c19909120@nixpkgs.nixlore.dev>
-In-Reply-To: <669@nixpkgs.nixlore.dev>
-References: <669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: add certificate package
+Date: Mon, 24 Jun 2013 14:15:19 +0000
+Message-ID: <659.c19909344@nixpkgs.nixlore.dev>
+In-Reply-To: <659@nixpkgs.nixlore.dev>
+References: <659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/669#issuecomment-19909120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/659#issuecomment-19909344
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It needs kdelibs and gtk? Unusual combination.
-
-Does it need mplayer on PATH? If yes, then it would be better to wrap it in.
+Are you sure postInstall is parenthesized well? I would think that function application has a higher precedence than the `or` operator.
