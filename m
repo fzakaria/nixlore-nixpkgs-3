@@ -1,15 +1,15 @@
-From: "lovek323" <lovek323@users.noreply.github.com>
+From: "errge" <errge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: add certificate package
-Date: Tue, 25 Jun 2013 08:32:40 +0000
-Message-ID: <659.c19960554@nixpkgs.nixlore.dev>
-In-Reply-To: <659@nixpkgs.nixlore.dev>
-References: <659@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add regex-tdfa-text
+Date: Tue, 25 Jun 2013 11:02:17 +0000
+Message-ID: <676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/659#issuecomment-19960554
-X-GitHub-Login: lovek323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/676
+X-GitHub-Login: errge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat Excellent. I am just a poor fool then making a mistake. :)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/676
+base-commit: 0dbb2fdcfe68de0b231e5007a104cd92c7c417c0
