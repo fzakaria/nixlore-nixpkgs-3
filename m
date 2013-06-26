@@ -1,27 +1,36 @@
-From: "falsifian" <falsifian@users.noreply.github.com>
+From: "James Cook" <james.cook@utoronto.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] curl: update to version 7.31.0
-Date: Wed, 26 Jun 2013 05:22:46 +0000
-Message-ID: <678@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] curl: update to version 7.31.0
+Date: Wed, 26 Jun 2013 05:22:47 +0000
+Message-ID: <678.patch.fafbd6452c80@nixpkgs.nixlore.dev>
+In-Reply-To: <678@nixpkgs.nixlore.dev>
+References: <678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/678/commits/fafbd6452c8037bced07f942a7ffe9e385432747
 X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Curl recently fixed a security vulnerability (CVE-2013-2174).
-
-The curl website considers the vulnerability relatively mild [0].
-
-I haven't tested this yet; I just started re-building everything.
-
-[0] http://curl.haxx.se/docs/adv_20130622.html
-
-I am providing this patch to you under an open source license.  Because I have done this work with my own personal resources, the license you receive to my code is from me and not from my employer (Facebook).
-
-Since I'm not sure what licence nixpgs uses, I release all patches attached to this pull request under the CC0 licence; feel free to include them anywhere at all and with any modifications.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/678
-base-commit: 83ec7aa92fab68b44f6e8a27b7398c19e49a307d
+ pkgs/tools/networking/curl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
+index f9439f1b42aa..612db0cf3c5c 100644
+--- a/pkgs/tools/networking/curl/default.nix
++++ b/pkgs/tools/networking/curl/default.nix
+@@ -11,11 +11,11 @@ assert sslSupport -> openssl != null;
+ assert scpSupport -> libssh2 != null;
+ 
+ stdenv.mkDerivation rec {
+-  name = "curl-7.30.0";
++  name = "curl-7.31.0";
+ 
+   src = fetchurl {
+     url = "http://curl.haxx.se/download/${name}.tar.bz2";
+-    sha256 = "04dgm9aqvplsx43n8xin5rkr8mwmc6mdd1gcp80jda5yhw1l273b";
++    sha256 = "021ygqk4gn24iqm0i0xvzldfgqdg18fmvwqia7i5vzzcxj712fx7";
+   };
+ 
+   # Zlib and OpenSSL must be propagated because `libcurl.la' contains
