@@ -1,66 +1,273 @@
-From: "Song Wenwu" <iyzsong@gmail.com>
+From: "mor1" <mor1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] add retroarch 0.9.9
-Date: Wed, 26 Jun 2013 11:28:50 +0000
-Message-ID: <679.patch.1e7e9c583d2a@nixpkgs.nixlore.dev>
-In-Reply-To: <679@nixpkgs.nixlore.dev>
-References: <679@nixpkgs.nixlore.dev>
+Subject: `binutils` package bug?
+Date: Wed, 26 Jun 2013 21:48:04 +0000
+Message-ID: <680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/679/commits/1e7e9c583d2aaecbe0e6e0c6eb4ed20755e07190
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/680
+X-GitHub-Login: mor1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/retroarch/default.nix | 27 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/misc/emulators/retroarch/default.nix
+following a clean install from binary package on osx, there seems to be a bug in the `binutils` package.
 
-diff --git a/pkgs/misc/emulators/retroarch/default.nix b/pkgs/misc/emulators/retroarch/default.nix
-new file mode 100644
-index 000000000000..a98e6db2db4b
---- /dev/null
-+++ b/pkgs/misc/emulators/retroarch/default.nix
-@@ -0,0 +1,27 @@
-+{ stdenv, fetchurl, pkgconfig, which
-+, SDL, mesa, alsaLib
-+}:
-+
-+stdenv.mkDerivation rec {
-+  name = "retroarch-0.9.9";
-+
-+  src = fetchurl {
-+    url = "http://themaister.net/retroarch-dl/${name}.tar.gz";
-+    sha256 = "08xlndpl14c4ccgp752ixx3a7ajf3xp93nawhinwxq0cw801prda";
-+  };
-+
-+  buildInputs = [
-+    pkgconfig which SDL mesa alsaLib
-+  ];
-+
-+  preConfigure = ''
-+    configureFlags="--global-config-dir=$out/etc"
-+  '';
-+
-+  meta = {
-+    description = "A cross-platform multi-system emulator";
-+    homepage = "http://themaister.net/retroarch.html";
-+    license = stdenv.lib.licenses.gpl3Plus;
-+    platform = stdenv.lib.platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 058833a13a8f..bf19d3e01c1a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9474,6 +9474,8 @@ let
- 
-   putty = callPackage ../applications/networking/remote/putty { };
- 
-+  retroarch = callPackage ../misc/emulators/retroarch { };
-+
-   rssglx = callPackage ../misc/screensavers/rss-glx { };
- 
-   xlockmore = callPackage ../misc/screensavers/xlockmore { };
+```
+$ git clone git://github.com/NixOS/nixpkgs.git
+$ cd nixpkgs
+$ nix-env -f . -qa \*
+error: attribute `override' missing
+```
+
+if i checkout to the previous commit to the last to modify anything in the `binutils` directory, all seems fine:
+
+```
+$ git checkout f22880
+$ nix-env -f . -qa \* | head -1
+3dpong-0.5.0
+```
+
+i suspect the `binutils` package because when i turn on trace output, i see
+
+```
+: mort@greyjay:nixpkgs$; nix-env -v --show-trace -f . -qa \*
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/top-level/all-packages.nix'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/stdenv/adapters.nix'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/build-support/trivial-builders.nix'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/lib'
+|   evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/lib/trivial.nix'
+|   evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/lib/lists.nix'
+|   evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/lib/strings.nix'
+|   evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/lib/strings-with-deps.nix'
+|   |   evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/lib/attrsets.nix'
+|   evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/lib/sources.nix'
+|   evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/lib/properties.nix'
+|   |   evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/lib/misc.nix'
+|   evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/lib/options.nix'
+|   evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/lib/types.nix'
+|   evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/lib/meta.nix'
+|   evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/lib/debug.nix'
+|   evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/lib/modules.nix'
+|   evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/lib/systems.nix'
+|   evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/lib/customisation.nix'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/stdenv'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/stdenv/nix'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/stdenv/generic'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/tools/package-management/disnix/DisnixWebService'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/servers/x11/xorg/default.nix'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/stdenv/native'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/applications/virtualization/OVMF'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/compilers/edk2'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/applications/science/math/R'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/libraries/SDL'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/lib/platforms.nix'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/os-specific/darwin/native-x11-and-opengl'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/servers/x11/xorg/overrides.nix'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/os-specific/linux/alsa-lib'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/libraries/SDL_gfx'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/libraries/SDL_image'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/libraries/SDL_mixer'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/libraries/SDL_net'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/libraries/SDL_sound'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/libraries/SDL_ttf'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/misc/emulators/VisualBoyAdvance'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/libraries/Xaw3d'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/top-level/python-packages.nix'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/interpreters/python/2.7'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/libraries/zlib'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/python-modules/generic'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/os-specific/linux/915resolution'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/applications/audio/a2jmidid'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/libraries/a52dec'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/libraries/aacskeys'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/libraries/aalib'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/applications/taxes/aangifte-2005'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/stdenv/linux'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/applications/taxes/aangifte-2006'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/applications/taxes/aangifte-2007'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/applications/taxes/aangifte-2008'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/applications/taxes/aangifte-2009'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/applications/taxes/aangifte-2010'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/applications/taxes/aangifte-2011'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/applications/taxes/aangifte-2012'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/compilers/abc/default.nix'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/applications/audio/abcde'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/applications/office/abiword'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/tools/system/acct'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/top-level/perl-packages.nix'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/perl-modules/generic'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/interpreters/perl/5.16'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/libraries/acl'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/build-support/builder-defs/builder-defs.nix'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/interpreters/acl2'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/os-specific/linux/acpi'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/os-specific/linux/acpid'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/os-specific/linux/acpitool'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/libraries/apache-activemq'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/libraries/adns'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/applications/misc/adobe-reader'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/compilers/adobe-flex-sdk'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/tools/filesystems/aefs'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/tools/security/aespipe'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/applications/editors/aewan'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/libraries/afflib'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/os-specific/linux/afuse'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/libraries/agg'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/tools/networking/ahcpd'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/tools/networking/aircrack-ng'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/applications/graphics/alchemy'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/games/alienarena'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/libraries/allegro'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/libraries/allegro/5.nix'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/applications/science/electronics/alliance'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/os-specific/linux/alsa-oss'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/os-specific/linux/alsa-plugins/wrapper.nix'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/os-specific/linux/alsa-plugins'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/os-specific/linux/alsa-utils'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/tools/networking/altermime'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/os-specific/linux/firmware/amd-ucode'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/misc/amdadl-sdk'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/misc/amdapp-sdk'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/libraries/amrnb'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/libraries/amrwb'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/applications/networking/instant-messengers/amsn'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/tools/networking/p2p/amule'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/tools/admin/analog'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/data/fonts/andagii'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/mobile/androidenv'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/mobile/androidenv/androidsdk.nix'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/interpreters/angelscript'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/games/anki'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/data/fonts/anonymous-pro'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/tools/build-managers/apache-ant'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/compilers/openjdk-darwin'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/applications/office/antiword'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/tools/parsing/antlr/2.7.7.nix'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/tools/parsing/antlr'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/tools/build-managers/apache-ant/from-source.nix'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/servers/http/apache-httpd/2.2.nix'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/libraries/openssl'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/libraries/apr-util'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/libraries/db4/db4-4.5.nix'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/libraries/openldap'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/servers/http/apache-httpd/2.4.nix'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/tools/security/apg'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/os-specific/linux/apparmor'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/libraries/apr'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/libraries/aqbanking'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/applications/science/biology/arb'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/applications/science/electronics/archimedes'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/tools/filesystems/archivemount'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/applications/audio/ardour'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/applications/audio/ardour/ardour3.nix'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/arduino/arduino-core'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/tools/graphics/argyllcms'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/tools/networking/aria'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/tools/networking/aria2'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/data/fonts/arkpandora'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/applications/networking/browsers/arora'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/games/asc'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/tools/text/ascii'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/tools/typesetting/asciidoc'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/libraries/asio'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/compilers/aspectj'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/libraries/aspell'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/libraries/aspell/dictionaries.nix'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/tools/misc/astyle'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/tools/graphics/asymptote'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/tools/system/at'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/games/atanks'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/misc/emulators/atari800'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/misc/emulators/atari++'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/libraries/aterm/2.5.nix'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/libraries/aterm/2.8.nix'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/libraries/java/aterm'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/tools/networking/atftp'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/libraries/atk'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/libraries/atkmm'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/libraries/science/math/atlas'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/tools/archivers/atool'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/os-specific/linux/atop'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/libraries/attica'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/libraries/attr'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/libraries/aubio'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/tools/typesetting/tex/auctex'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/applications/audio/audacious'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/applications/audio/audacity'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/libraries/audiofile'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/applications/audio/aumix'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/tools/misc/autobuild'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/tools/misc/autoconf'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/tools/misc/autoconf/2.13.nix'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/tools/X11/autocutsel'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/os-specific/linux/autofs/autofs-v5.nix'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/tools/misc/autogen'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/tools/misc/autojump'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/tools/misc/automake/automake-1.12.x.nix'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/tools/misc/automake/automake-1.10.x.nix'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/tools/misc/automake/automake-1.11.x.nix'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/tools/misc/automake/automake-1.13.x.nix'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/tools/misc/automoc4'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/applications/graphics/autopanosiftc'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/tools/networking/autossh'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/libraries/avahi'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/applications/video/avidemux'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/applications/science/chemistry/avogadro'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/misc/avr8-burn-omat'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/tools/misc/avrdude'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/lib/composable-derivation.nix'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/lib/default.nix'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/misc/avr-gcc-with-avr-libc'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/applications/video/avxsynth'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/applications/window-managers/awesome'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/tools/virtualization/aws'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/tools/misc/aws-mturk-clt'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/tools/networking/axel'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/libraries/axis'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/servers/http/tomcat/axis2'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/tools/networking/p2p/azureus'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/os-specific/linux/firmware/b43-firmware-cutter'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/os-specific/linux/firmware/b43-firmware/5.1.138.nix'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/tools/networking/babeld'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/libraries/babl'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/libraries/babl/0_0_22.nix'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/tools/backup/bacula'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/data/fonts/bakoma-ttf'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/games/ball-and-paddle'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/tools/build-managers/bam'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/games/banner'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/tools/graphics/barcode'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/applications/networking/instant-messengers/baresip'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/shells/bash'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/shells/bash/bash-4.2-patches.nix'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/shells/bash-completion'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/libraries/readline/readline6.nix'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/os-specific/linux/batman-adv/batctl.nix'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/applications/graphics/batik'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/applications/version-management/bazaar'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/applications/version-management/bazaar/tools.nix'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/tools/misc/bc'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/tools/cd-dvd/bchunk'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/os-specific/linux/firmware/bcm43xx'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/applications/audio/beast'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/libraries/beecrypt'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/compilers/ocaml/ber-metaocaml-003.nix'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/games/beret'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/tools/misc/bfr'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/applications/misc/bibletime'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/tools/typesetting/bibtex-tools'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/compilers/bigloo'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/servers/dns/bind'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/build-support/gcc-wrapper'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/compilers/gcc/4.6'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/libraries/libelf'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/tools/text/gnused'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/libraries/gtk+/2.x.nix'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/build-support/native-darwin-cctools-wrapper'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/tools/misc/coreutils/8.19.nix'
+evaluating file `/Users/mort/research/projects/mirage/src/v2/nixos/nixpkgs/pkgs/development/tools/misc/binutils'
+error: attribute `override' missing
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/680
