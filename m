@@ -1,15 +1,47 @@
-From: "sergei-mironov" <sergei-mironov@users.noreply.github.com>
+From: "Sergey Mironov" <grrwlf@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wicd: obtain dhclinet's config template from shares correctly
-Date: Thu, 27 Jun 2013 10:08:16 +0000
-Message-ID: <683@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wicd: fix copying dhclient's config to it's initial location
+Date: Thu, 27 Jun 2013 10:08:17 +0000
+Message-ID: <683.patch.6afd6588d3ac@nixpkgs.nixlore.dev>
+In-Reply-To: <683@nixpkgs.nixlore.dev>
+References: <683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/683/commits/6afd6588d3ac34e8d292b4f58b85c2791a6af200
 X-GitHub-Login: sergei-mironov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/683
-base-commit: 43130a432d3cb1bec6d22aa6abbaffcbf7862325
+ pkgs/tools/networking/wicd/dhclient.patch | 21 ++++++++++++++++++++-
+ 1 file changed, 20 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/networking/wicd/dhclient.patch b/pkgs/tools/networking/wicd/dhclient.patch
+index 52d91846518f..fbda1caacb7a 100644
+--- a/pkgs/tools/networking/wicd/dhclient.patch
++++ b/pkgs/tools/networking/wicd/dhclient.patch
+@@ -1,4 +1,23 @@
+-diff -ruN wicd-1.7.2.4.orig/wicd/wnettools.py wicd-1.7.2.4/wicd/wnettools.py
++diff -ruN wicd-1.7.2.4.orig/wicd/wicd-daemon.py wicd-1.7.2.4/wicd/wicd-daemon.py
++--- wicd-1.7.2.4.orig/wicd/wicd-daemon.py	2013-06-22 18:55:02.641242947 +0000
+++++ wicd-1.7.2.4/wicd/wicd-daemon.py	2013-06-22 18:58:33.990244153 +0000
++@@ -69,6 +69,7 @@
++ wireless_conf = os.path.join(wpath.etc, "wireless-settings.conf")
++ wired_conf = os.path.join(wpath.etc, "wired-settings.conf")
++ dhclient_conf = os.path.join(wpath.etc, "dhclient.conf.template")
+++dhclient_conf_default = os.path.join(wpath.share, "other", "dhclient.conf.template.default")
++ 
++ class WicdDaemon(dbus.service.Object):
++     """ The main wicd daemon class.
++@@ -910,7 +911,7 @@
++ 
++         if not os.path.isfile(dhclient_conf):
++             print "dhclient.conf.template not found, copying..."
++-            shutil.copy(dhclient_conf + ".default", dhclient_conf)            
+++            shutil.copy(dhclient_conf_default, dhclient_conf)
++         # Hide the files, so the keys aren't exposed.
++         print "chmoding configuration files 0600..."
++         os.chmod(app_conf.get_config(), 0600)diff -ruN wicd-1.7.2.4.orig/wicd/wnettools.py wicd-1.7.2.4/wicd/wnettools.py
+ --- wicd-1.7.2.4.orig/wicd/wnettools.py	2013-03-30 21:47:19.804907552 +0000
+ +++ wicd-1.7.2.4/wicd/wnettools.py	2013-03-31 08:44:37.572792110 +0000
+ @@ -37,6 +37,7 @@
