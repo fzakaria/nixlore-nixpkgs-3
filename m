@@ -1,15 +1,15 @@
-From: "ocharles" <ocharles@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Disable exec symlink resolution for PostgreSQL 9.2
-Date: Thu, 27 Jun 2013 13:49:57 +0000
-Message-ID: <686.c20120247@nixpkgs.nixlore.dev>
-In-Reply-To: <686@nixpkgs.nixlore.dev>
-References: <686@nixpkgs.nixlore.dev>
+Subject: Re: Infinality breaks some fonts in Firefox
+Date: Thu, 27 Jun 2013 14:12:15 +0000
+Message-ID: <663.c20122160@nixpkgs.nixlore.dev>
+In-Reply-To: <663@nixpkgs.nixlore.dev>
+References: <663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/686#issuecomment-20120247
-X-GitHub-Login: ocharles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/663#issuecomment-20122160
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A `git grep` showed it's only called by `exec.c`, if that's what you mean - so it's only ever used transitively.
+FWIW this font doesn't correctly render in KDE (kfontview) or gtk-demo either with the infinality patch enabled (text does appear, but some characters are screwed up). So it's not exclusively a Firefox issue.
