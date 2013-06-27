@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "lovek323" <lovek323@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python-mrbob: Make it work, update to 0.1a9 and update python-six to 1.3.0
-Date: Wed, 26 Jun 2013 22:40:50 +0000
-Message-ID: <681.c20085508@nixpkgs.nixlore.dev>
-In-Reply-To: <681@nixpkgs.nixlore.dev>
-References: <681@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vim-xdebug: add expression
+Date: Thu, 27 Jun 2013 02:34:59 +0000
+Message-ID: <682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/681#issuecomment-20085508
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/682
+X-GitHub-Login: lovek323
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay that's it ;)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/682
+base-commit: 5ff3d841370f66c3f6099a4ed1961786dba38b35
