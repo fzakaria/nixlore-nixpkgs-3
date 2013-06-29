@@ -1,15 +1,15 @@
-From: "falsifian" <falsifian@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: update to version 7.31.0
-Date: Sat, 29 Jun 2013 03:04:05 +0000
-Message-ID: <678.c20223480@nixpkgs.nixlore.dev>
-In-Reply-To: <678@nixpkgs.nixlore.dev>
-References: <678@nixpkgs.nixlore.dev>
+Subject: Re: ATI driver trouble
+Date: Sat, 29 Jun 2013 08:38:22 +0000
+Message-ID: <687.c20226547@nixpkgs.nixlore.dev>
+In-Reply-To: <687@nixpkgs.nixlore.dev>
+References: <687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/678#issuecomment-20223480
-X-GitHub-Login: falsifian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/687#issuecomment-20226547
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libunique and openjdk fail to build.  I'll file bugs and try building a smaller system.
+What HW is that? I believe the X log usually has the most useful info.
