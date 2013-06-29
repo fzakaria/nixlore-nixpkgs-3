@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "lovek323" <lovek323@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python-demjson: add missing license (LGPLv3 or later)
-Date: Sat, 29 Jun 2013 18:37:57 +0000
-Message-ID: <691.merged.1372531077@nixpkgs.nixlore.dev>
-In-Reply-To: <691@nixpkgs.nixlore.dev>
-References: <691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php53-xdebug: add expression
+Date: Sat, 29 Jun 2013 21:49:26 +0000
+Message-ID: <661.c20237833@nixpkgs.nixlore.dev>
+In-Reply-To: <661@nixpkgs.nixlore.dev>
+References: <661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/691
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/661#issuecomment-20237833
+X-GitHub-Login: lovek323
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1360b695f8cd4a1801c52f4405586fdae33ea0c.
+Not sure how to deal with the first one -- just gives "cached failure"? Also, the linux one has been failing for 2 months. I'm still happy to look into fixing them.
