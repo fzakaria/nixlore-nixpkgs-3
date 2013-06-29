@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "lovek323" <lovek323@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlite: set meta.platforms so that Hydra will build it
-Date: Sat, 29 Jun 2013 11:45:03 +0000
-Message-ID: <689.merged.1372506303@nixpkgs.nixlore.dev>
-In-Reply-To: <689@nixpkgs.nixlore.dev>
-References: <689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] newsbeuter: add expression
+Date: Sat, 29 Jun 2013 12:05:04 +0000
+Message-ID: <655.c20228836@nixpkgs.nixlore.dev>
+In-Reply-To: <655@nixpkgs.nixlore.dev>
+References: <655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/689
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/655#issuecomment-20228836
+X-GitHub-Login: lovek323
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b1d65f894bf472cc40d6318f1eec3c1b34d681e.
+Dang. Clearly, it requires `libintl` on all systems. I will fix this.
