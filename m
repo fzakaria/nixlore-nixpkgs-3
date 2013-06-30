@@ -1,18 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "MarcWeber" <MarcWeber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GCC versions to keep
-Date: Sun, 30 Jun 2013 21:03:55 +0000
-Message-ID: <699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] refactor vim plugins: provide a function which can be used to install
+Date: Sun, 30 Jun 2013 21:10:23 +0000
+Message-ID: <698.c20255506@nixpkgs.nixlore.dev>
+In-Reply-To: <698@nixpkgs.nixlore.dev>
+References: <698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/699
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/698#issuecomment-20255506
+X-GitHub-Login: MarcWeber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been fixing some older gcc versions on stdenv-updates, but do we really need so many of them? Most don't have any explicit reference anywhere (also holds for gcj, gnat, gfortran).
+Excerpts from lovek323's message of Sun Jun 30 05:17:35 +0200 2013:
 
-The default is 4.8 there and I'm sure some others do have use cases, but it seems to me that it's unlikely to be so for all of them.
+> Can you provide me with a quick overview of what an overlay is, what
+> the purpose/rationale behind them is, and how to use them?
+> overlay: same as nixpkgs, but put things into its own reposiotry.
+> Why? 1) only some peole may be interested in it 2) at the beginning its
+> unstable 3) huge amount of .nix expressions - of which only some will be
+> used.
+> 
+> But I think I may be in over my head here.
+> Keep asking and let me show you if you have questions
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/699
+You can ping me on irc any time
