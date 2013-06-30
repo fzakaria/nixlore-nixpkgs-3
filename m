@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] (Does not work yet) Build wxMac 2.8.12 on OS X Snow Leopard (10.6.8).
-Date: Sat, 29 Jun 2013 10:37:25 +0000
-Message-ID: <453.c20227810@nixpkgs.nixlore.dev>
-In-Reply-To: <453@nixpkgs.nixlore.dev>
-References: <453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Default builder fixes
+Date: Sun, 30 Jun 2013 07:59:24 +0000
+Message-ID: <554.c20243745@nixpkgs.nixlore.dev>
+In-Reply-To: <554@nixpkgs.nixlore.dev>
+References: <554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453#issuecomment-20227810
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554#issuecomment-20243745
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do we have any NixOS users now on darwin that would care enough to tackle this?
+I tested this again, fixed the case when e.g. /lib is a link to another store path, and pushed. Reopen if you still feel this was wrong (it no longer seemed to me so and I got no reply in a long time).
