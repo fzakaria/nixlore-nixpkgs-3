@@ -1,35 +1,15 @@
-From: "Jason \"Don\" O'Conal" <lovek323@gmail.com>
+From: "errge" <errge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] asymptote: fix build on darwin
-Date: Mon, 01 Jul 2013 04:21:10 +0000
-Message-ID: <700.patch.7a3065e64d12@nixpkgs.nixlore.dev>
-In-Reply-To: <700@nixpkgs.nixlore.dev>
-References: <700@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update hflags to 0.2
+Date: Mon, 01 Jul 2013 09:41:36 +0000
+Message-ID: <701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/700/commits/7a3065e64d12d848957e8fadddbf5b332e9cef0a
-X-GitHub-Login: lovek323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/701
+X-GitHub-Login: errge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 12d2a9c98eed..62757432fd90 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -417,9 +417,9 @@ let
-       mesa ncurses readline gsl libsigsegv python zlib perl
-       texinfo lzma;
-     texLive = texLiveAggregationFun {
--      paths = [
--        texLive texLiveExtra
--      ];
-+      paths = [ texLive texLiveExtra ];
-+
-+      inherit makeWrapper poppler;
-     };
-   };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/701
+base-commit: 9cf9b24dc44290db591fca1fd4c60e25ffef0d03
