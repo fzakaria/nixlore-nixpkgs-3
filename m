@@ -1,15 +1,17 @@
-From: "qknight" <qknight@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] added AES crypt
-Date: Tue, 02 Jul 2013 08:02:28 +0000
-Message-ID: <685.merged.1372752148@nixpkgs.nixlore.dev>
-In-Reply-To: <685@nixpkgs.nixlore.dev>
-References: <685@nixpkgs.nixlore.dev>
+Subject: Re: GCC versions to keep
+Date: Tue, 02 Jul 2013 15:43:24 +0000
+Message-ID: <699.c20354190@nixpkgs.nixlore.dev>
+In-Reply-To: <699@nixpkgs.nixlore.dev>
+References: <699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/685
-X-GitHub-Login: qknight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/699#issuecomment-20354190
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e6bf2413efb08779b5392c6640e58f8b5e876ae0.
+I removed 2.95, 4.0 and 4.1 a while back. Probably some others can be removed as well. But please don't remove 4.4 since we need it at LB :-)
+
+All those unused gcj/gnat/gfortran instances can go IMHO.
