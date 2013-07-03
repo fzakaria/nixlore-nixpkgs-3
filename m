@@ -1,69 +1,57 @@
 From: "Jason \"Don\" O'Conal" <lovek323@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/14] gst-plugins-base: fix build on darwin
-Date: Wed, 03 Jul 2013 22:54:49 +0000
-Message-ID: <711.patch.3e14bb6fdf3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/14] llvm: fix build on darwin
+Date: Wed, 03 Jul 2013 22:54:50 +0000
+Message-ID: <711.patch.67e5eb909ba6@nixpkgs.nixlore.dev>
 In-Reply-To: <711@nixpkgs.nixlore.dev>
 References: <711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/711/commits/3e14bb6fdf3e079e58e8b3556a7cf751a79e8835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/711/commits/67e5eb909ba6e5cf59d88dd7310b0a193ebabf82
 X-GitHub-Login: lovek323
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* remove alsaLib and cdparanoia from build inputs
-* add cairo to build inputs
+* add DYLD_LIBRARY_PATH
+* don't build with shared libs
 ---
- .../gstreamer/gst-plugins-base/default.nix    | 27 ++++++++++---------
- 1 file changed, 14 insertions(+), 13 deletions(-)
+ pkgs/development/compilers/llvm/default.nix | 22 ++++++++++++---------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/gst-plugins-base/default.nix b/pkgs/development/libraries/gstreamer/gst-plugins-base/default.nix
-index 2ac325dc2822..e29be91c34b2 100644
---- a/pkgs/development/libraries/gstreamer/gst-plugins-base/default.nix
-+++ b/pkgs/development/libraries/gstreamer/gst-plugins-base/default.nix
-@@ -1,7 +1,5 @@
--{ fetchurl, stdenv, pkgconfig, python, gstreamer
--, xlibs, alsaLib, cdparanoia, libogg
--, libtheora, libvorbis, freetype, pango
--, liboil, glib
-+{ fetchurl, stdenv, pkgconfig, python, gstreamer, xlibs, alsaLib, cdparanoia
-+, libogg, libtheora, libvorbis, freetype, pango, liboil, glib, cairo
- , # Whether to build no plugins that have external dependencies
-   # (except the ALSA plugin).
-   minimalDeps ? false
-@@ -25,22 +23,25 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/compilers/llvm/default.nix b/pkgs/development/compilers/llvm/default.nix
+index 59e2bdc5509a..2385332e05cb 100644
+--- a/pkgs/development/compilers/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/default.nix
+@@ -18,19 +18,23 @@ stdenv.mkDerivation {
+   propagatedBuildInputs = [ libffi ];
+   buildInputs = [ perl groff cmake python ]; # ToDo: polly, libc++; enable cxx11?
  
-   # TODO : v4l, libvisual
-   buildInputs =
--    [ pkgconfig glib alsaLib ]
-+    [ pkgconfig glib cairo ]
-+    # can't build alsaLib on darwin
-+    ++ stdenv.lib.optional (!stdenv.isDarwin) alsaLib
-     ++ stdenv.lib.optionals (!minimalDeps)
--      [ xlibs.xlibs xlibs.libXv cdparanoia libogg libtheora libvorbis
--        freetype pango liboil
--      ];
-+      [ xlibs.xlibs xlibs.libXv libogg libtheora libvorbis freetype pango
-+        liboil ]
-+    # can't build cdparanoia on darwin
-+    ++ stdenv.lib.optional (!minimalDeps && !stdenv.isDarwin) cdparanoia;
+-  # created binaries need to be run before installation... I coudn't find a better way
+-  preBuild = ''export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:"`pwd`/lib'';
++  # created binaries need to be run before installation... I coudn't find a
++  # better way
++  preBuild = ( if stdenv.isDarwin
++               then "export DYLD_LIBRARY_PATH='$DYLD_LIBRARY_PATH:'`pwd`/lib"
++               else "export LD_LIBRARY_PATH='$LD_LIBRARY_PATH:'`pwd`/lib" );
  
-   propagatedBuildInputs = [ gstreamer ];
-  
-   postInstall = "rm -rf $out/share/gtk-doc";
-   
+-  cmakeFlags = [ "-DCMAKE_BUILD_TYPE=Release" "-DBUILD_SHARED_LIBS=ON" ];
++  cmakeFlags = [ "-DCMAKE_BUILD_TYPE=Release" ]
++    ++ stdenv.lib.optional (!stdenv.isDarwin) [ "-DBUILD_SHARED_LIBS=ON" ];
+ 
+   enableParallelBuilding = true;
+-  #doCheck = true; # tests are broken, don't know why
++  doCheck = true; # tests are broken, don't know why
+ 
 -  meta = {
--    homepage = http://gstreamer.freedesktop.org;
--
+-    homepage = http://llvm.org/;
 +  meta = with stdenv.lib; {
-+    homepage    = http://gstreamer.freedesktop.org;
-     description = "Base plug-ins for GStreamer";
--
--    license = "LGPLv2+";
-+    license     = licences.lgpl2Plus;
-+    maintainers = with maintainers; [ lovek323 ];
-+    platforms   = platforms.unix;
+     description = "Collection of modular and reusable compiler and toolchain technologies";
+-    license = "BSD";
+-    maintainers = with stdenv.lib.maintainers; [viric shlevy raskin];
+-    platforms = with stdenv.lib.platforms; all;
++    homepage    = http://llvm.org/;
++    license     = licenses.bsd;
++    maintainers = with maintainers; [ lovek323 raskin shlevy viric ];
++    platforms   = platforms.all;
    };
  }
- 
