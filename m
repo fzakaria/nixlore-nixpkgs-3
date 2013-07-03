@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "sergei-mironov" <sergei-mironov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openjdk doesn't compile on stdenv-updates
-Date: Wed, 03 Jul 2013 05:25:00 +0000
-Message-ID: <707.c20396326@nixpkgs.nixlore.dev>
-In-Reply-To: <707@nixpkgs.nixlore.dev>
-References: <707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pic32-gcc: add cross-compiler for pic32mx processors
+Date: Wed, 03 Jul 2013 08:09:05 +0000
+Message-ID: <705.c20401221@nixpkgs.nixlore.dev>
+In-Reply-To: <705@nixpkgs.nixlore.dev>
+References: <705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/707#issuecomment-20396326
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/705#issuecomment-20401221
+X-GitHub-Login: sergei-mironov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had tried to fix this, but no success.
+Looks like this one needs more work to be usable, so I'll better close the request for now.
