@@ -1,15 +1,15 @@
-From: "sergei-mironov" <sergei-mironov@users.noreply.github.com>
+From: "lovek323" <lovek323@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pic32-gcc: add cross-compiler for pic32mx processors
-Date: Wed, 03 Jul 2013 08:09:05 +0000
-Message-ID: <705.closed.1372838945@nixpkgs.nixlore.dev>
-In-Reply-To: <705@nixpkgs.nixlore.dev>
-References: <705@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] heroku gem: add expression
+Date: Wed, 03 Jul 2013 09:21:32 +0000
+Message-ID: <708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/705
-X-GitHub-Login: sergei-mironov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/708
+X-GitHub-Login: lovek323
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/708
+base-commit: e84ba407f9ca49320d50e1a4db60923fb4062dfd
