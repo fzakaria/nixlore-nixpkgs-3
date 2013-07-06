@@ -1,25 +1,17 @@
-From: "MarcWeber" <MarcWeber@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Submit/php fpm
-Date: Sat, 06 Jul 2013 17:01:08 +0000
-Message-ID: <487.c20557348@nixpkgs.nixlore.dev>
+Date: Sat, 06 Jul 2013 17:39:35 +0000
+Message-ID: <487.c20557919@nixpkgs.nixlore.dev>
 In-Reply-To: <487@nixpkgs.nixlore.dev>
 References: <487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487#issuecomment-20557348
-X-GitHub-Login: MarcWeber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487#issuecomment-20557919
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I know git and github well enough to understand you.
-And I was clear.
+To be honest, I've wanted to review this for a long time. I looked over it when you first posted it, but it was (and still is) a bit over my head. I've looked at it again now and the code seems clean and I do agree with merging the expressions for increased code reuse.
 
-Changing a message takes exactly 10secs (even you could do it by curl
-patch | git am my-patch -> git commit -amend)
-
-Thus instead of discussing the "single comment line" you could discuss
-the patch's content.
-
-The point is: Do people care enough about this patch?
-Has anybody but me reviewed the code and is fine with it?
+I didn't mean to pick on the commit message and _not_ talk about the code, but I didn't really feel I could contribute much on the code part. Also, I think that commit messages should describe what the patch does (typically "what" + "why"). In this case the commit message has gotten out of sync with the commit after a rebase and I don't think it's right to expect others to rewrite commit messages just because it doesnt take a long time to do. It is the job of the submitter to have the correct commit message.
