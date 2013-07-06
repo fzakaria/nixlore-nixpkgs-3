@@ -1,137 +1,83 @@
 From: "Jason \"Don\" O'Conal" <lovek323@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] libspotify: add darwin library
-Date: Sat, 06 Jul 2013 09:15:38 +0000
-Message-ID: <719.patch.cf3364bdb634@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] install_name_tool: add expression
+Date: Sat, 06 Jul 2013 09:15:39 +0000
+Message-ID: <719.patch.2da7f32b2527@nixpkgs.nixlore.dev>
 In-Reply-To: <719@nixpkgs.nixlore.dev>
 References: <719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/719/commits/cf3364bdb634380ad7f190e085946874f4f16064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/719/commits/2da7f32b2527df7f8535c6502588da8b35460b68
 X-GitHub-Login: lovek323
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libspotify/default.nix          | 83 ++++++++++++-------
- 1 file changed, 53 insertions(+), 30 deletions(-)
+ .../darwin/install_name_tool/default.nix      | 29 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ pkgs/top-level/python-packages.nix            |  3 +-
+ 3 files changed, 33 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/os-specific/darwin/install_name_tool/default.nix
 
-diff --git a/pkgs/development/libraries/libspotify/default.nix b/pkgs/development/libraries/libspotify/default.nix
-index 1972a4be6536..86007920d0e1 100644
---- a/pkgs/development/libraries/libspotify/default.nix
-+++ b/pkgs/development/libraries/libspotify/default.nix
-@@ -1,25 +1,56 @@
--{ stdenv, fetchurl, libspotify, alsaLib, readline, pkgconfig, apiKey }:
-+{ stdenv, fetchurl, libspotify, alsaLib, readline, pkgconfig, apiKey, unzip }:
- 
- let version = "12.1.51"; in
- 
--if stdenv.system != "x86_64-linux" then throw ''
--  Check https://developer.spotify.com/technologies/libspotify/ for a tarball for your system and add it here
--'' else stdenv.mkDerivation {
-+if (stdenv.system == "x86_64-linux" && stdenv.system != "x86_64-darwin")
-+then throw "Check https://developer.spotify.com/technologies/libspotify/ for a tarball for your system and add it here"
-+else stdenv.mkDerivation {
-   name = "libspotify-${version}";
- 
--  src = fetchurl {
--    url = "https://developer.spotify.com/download/libspotify/libspotify-${version}-Linux-x86_64-release.tar.gz";
--
--    sha256 = "0n0h94i4xg46hfba95n3ypah93crwb80bhgsg00f6sms683lx8a3";
--  };
--
-+  src =
-+    if stdenv.system == "x86_64-linux" then
-+      fetchurl {
-+        url    = "https://developer.spotify.com/download/libspotify/libspotify-${version}-Linux-x86_64-release.tar.gz";
-+        sha256 = "0n0h94i4xg46hfba95n3ypah93crwb80bhgsg00f6sms683lx8a3";
-+      }
-+    else if stdenv.system == "x86_64-darwin" then
-+      fetchurl {
-+        url    = "https://developer.spotify.com/download/libspotify/libspotify-${version}-Darwin-universal.zip";
-+        sha256 = "1gcgrc8arim3hnszcc886lmcdb4iigc08abkaa02l6gng43ky1c0";
-+      }
-+    else
-+      null;
+diff --git a/pkgs/os-specific/darwin/install_name_tool/default.nix b/pkgs/os-specific/darwin/install_name_tool/default.nix
+new file mode 100644
+index 000000000000..6a7e6caaa262
+--- /dev/null
++++ b/pkgs/os-specific/darwin/install_name_tool/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv }:
 +
-+  # common
-   buildPhase = "true";
--
--  installFlags = "prefix=$(out)";
--
--  postInstall = "mv -v share $out";
--
--  patchPhase = "sed -i 's/ldconfig//' Makefile";
-+  # no patch or build phase for darwin
-+  phases = [ "unpackPhase" "installPhase" ]
-+    ++ stdenv.lib.optionals (stdenv.system == "x86_64-linux")
-+      [ "patchPhase" "buildPhase" ];
-+  installPhase = if (stdenv.system == "x86_64-linux")
-+    then "installPhase"
-+    else ''
-+      mkdir -p "$out"/include/libspotify
-+      mv -v libspotify.framework/Versions/Current/Headers/api.h \
-+        "$out"/include/libspotify
-+      mkdir -p "$out"/lib
-+      mv -v libspotify.framework/Versions/Current/libspotify \
-+        "$out"/lib/libspotify.dylib
-+      mkdir -p "$out"/share/man
-+      mv -v man3 "$out"/share/man
-+    '';
-+ 
++assert stdenv.isDarwin;
 +
-+  # darwin-specific
-+  buildInputs = stdenv.lib.optional (stdenv.system == "x86_64-darwin") unzip;
++stdenv.mkDerivation {
++  name = "install_name_tool";
++  src = "/usr/bin/install_name_tool";
++  unpackPhase = "true";
++  configurePhase = "true";
++  buildPhase = "true";
 +
-+  # linux-specific
-+  installFlags = stdenv.lib.optionalString (stdenv.system == "x86_64-linux")
-+    "prefix=$(out)";
-+  patchPhase = stdenv.lib.optionalString (stdenv.system == "x86_64-linux")
-+    "sed -i 's/ldconfig//' Makefile";
-+  postInstall = stdenv.lib.optionalString (stdenv.system == "x86_64-linux")
-+    "mv -v share $out";
- 
-   passthru = {
-     samples = if apiKey == null
-@@ -27,35 +58,27 @@ if stdenv.system != "x86_64-linux" then throw ''
-         Please visit ${libspotify.meta.homepage} to get an api key then set config.libspotify.apiKey accordingly
-       '' else stdenv.mkDerivation {
-         name = "libspotify-samples-${version}";
--
-         src = libspotify.src;
--
--        buildInputs = [ pkgconfig libspotify alsaLib readline ];
--
-+        buildInputs = [ pkgconfig libspotify readline ]
-+          ++ stdenv.lib.optional (!stdenv.isDarwin) alsaLib;
-         postUnpack = "sourceRoot=$sourceRoot/share/doc/libspotify/examples";
--
-         patchPhase = "cp ${apiKey} appkey.c";
--
-         installPhase = ''
-           mkdir -p $out/bin
-           install -m 755 jukebox/jukebox $out/bin
-           install -m 755 spshell/spshell $out/bin
-           install -m 755 localfiles/posix_stu $out/bin
-         '';
--
-         meta = libspotify.meta // { description = "Spotify API library samples"; };
-       };
- 
-     inherit apiKey;
-   };
- 
--  meta = {
++  installPhase = ''
++    mkdir -p "$out"/bin
++    ln -s "$src" "$out"/bin
++  '';
++
 +  meta = with stdenv.lib; {
-     description = "Spotify API library";
--
--    homepage = https://developer.spotify.com/technologies/libspotify;
--
--    maintainers = [ stdenv.lib.maintainers.shlevy ];
--
--    license = stdenv.lib.licenses.unfree;
-+    homepage    = https://developer.spotify.com/technologies/libspotify;
-+    maintainers = with maintainers; [ lovek323 shlevy ];
-+    license     = licenses.unfree;
-   };
- }
++    description = "Change dynamic shared library install names";
++    homepage    = https://developer.apple.com/library/mac/documentation/Darwin/Reference/Manpages/man1/install_name_tool.1.html;
++    maintainers = with maintainers; [ lovek323 ];
++    platforms   = platforms.darwin;
++
++    longDescription = ''
++      Install_name_tool changes the dynamic shared library install names and or
++      adds, changes or deletes the rpaths recorded in a Mach-O binary.
++    '';
++  };
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6a85db38225b..e7ff0d7b0475 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -444,6 +444,8 @@ let
+ 
+   apg = callPackage ../tools/security/apg { };
+ 
++  install_name_tool = callPackage ../os-specific/darwin/install_name_tool { };
++
+   xcodeenv = callPackage ../development/mobile/xcodeenv { };
+ 
+   titaniumenv_2_1 = import ../development/mobile/titaniumenv {
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index cba57b16739b..9f4a27803015 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6190,7 +6190,8 @@ pythonPackages = python.modules // rec {
+       sha256 = "1rvgrviwn6f037m8vq395chz6a1119dbsdhfwdbv5ambi0bak6ll";
+     };
+   
+-    buildInputs = [ pkgs.libspotify ];
++    buildInputs = [ pkgs.libspotify ]
++      ++ stdenv.lib.optional stdenv.isDarwin pkgs.install_name_tool;
+   
+     # python zip complains about old timestamps
+     preConfigure = ''
