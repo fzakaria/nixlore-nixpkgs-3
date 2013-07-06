@@ -1,15 +1,15 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libspotify: add darwin library
-Date: Sat, 06 Jul 2013 11:52:28 +0000
-Message-ID: <719.c20553269@nixpkgs.nixlore.dev>
-In-Reply-To: <719@nixpkgs.nixlore.dev>
-References: <719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] refactor vim plugins: provide a function which can be used to install
+Date: Sat, 06 Jul 2013 20:29:25 +0000
+Message-ID: <698.c20560517@nixpkgs.nixlore.dev>
+In-Reply-To: <698@nixpkgs.nixlore.dev>
+References: <698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/719#issuecomment-20553269
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/698#issuecomment-20560517
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-manually merged
++1 for merging this.
