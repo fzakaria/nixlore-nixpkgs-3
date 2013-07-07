@@ -1,33 +1,23 @@
-From: "James Cook" <james.cook@utoronto.ca>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openjdk: Don't statically link C++ runtime.
-Date: Sun, 07 Jul 2013 22:02:11 +0000
-Message-ID: <730.patch.0599c523d9b1@nixpkgs.nixlore.dev>
-In-Reply-To: <730@nixpkgs.nixlore.dev>
-References: <730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Add slic3r, tool used in 3d printing
+Date: Sun, 07 Jul 2013 22:35:38 +0000
+Message-ID: <614.c20578952@nixpkgs.nixlore.dev>
+In-Reply-To: <614@nixpkgs.nixlore.dev>
+References: <614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/730/commits/0599c523d9b1cd3dab8f8446ddbae3be8ea8dda3
-X-GitHub-Login: falsifian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/614#issuecomment-20578952
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes a build error (https://github.com/NixOS/nixpkgs/issues/707).
-Thanks to
-http://mail.openjdk.java.net/pipermail/build-dev/2012-January/005349.html
----
- pkgs/development/compilers/openjdk/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Slic3r has a new release, 0.9.10b. Unfortunately, that fails during tests too. But the errors are different (the tests aren't even run because of uninitialized variable, this happens for all tests):
 
-diff --git a/pkgs/development/compilers/openjdk/default.nix b/pkgs/development/compilers/openjdk/default.nix
-index 0be36379f33a..d7e42d38948f 100644
---- a/pkgs/development/compilers/openjdk/default.nix
-+++ b/pkgs/development/compilers/openjdk/default.nix
-@@ -108,6 +108,7 @@ stdenv.mkDerivation rec {
-     "DEVTOOLS_PATH="
-     "UNIXCOMMAND_PATH="
-     "BOOTDIR=${jdk}"
-+    "STATIC_CXX=false"
-   ];
- 
-   configurePhase = ''
+```
+Running Slic3r under Perl >= 5.16 is not supported nor recommended
+Use of uninitialized value $deg in numeric eq (==) at /tmp/nix-build-perl-slic3r-0.9.10b.drv-0/git-export/t/../lib/Slic3r/TriangleMesh.pm line 328.
+# Looks like your test exited with 255 before it could output anything.
+```
+
+I'll try perl 5.14 again and see if that works now (it didn't work in slic3r 0.9.9).
