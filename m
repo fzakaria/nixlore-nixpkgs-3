@@ -1,24 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add slic3r, tool used in 3d printing
-Date: Sun, 07 Jul 2013 22:59:15 +0000
-Message-ID: <614.c20579308@nixpkgs.nixlore.dev>
-In-Reply-To: <614@nixpkgs.nixlore.dev>
-References: <614@nixpkgs.nixlore.dev>
+Subject: Re: GCC versions to keep
+Date: Mon, 08 Jul 2013 05:28:05 +0000
+Message-ID: <699.c20586279@nixpkgs.nixlore.dev>
+In-Reply-To: <699@nixpkgs.nixlore.dev>
+References: <699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/614#issuecomment-20579308
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/699#issuecomment-20586279
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, it's exactly the same errors with perl 5.14 (except no "Perl >= 5.16 is not supported" warnings :-)).
+I knew about that... recent gcc versions seem to depend on exact versions of these libraries. Thanks for fixing, @jcumming.
 
-For reference, here are some upstream issue URLs related to to decimal/comma issue:
-
-https://github.com/alexrj/Slic3r/issues/538
-https://github.com/alexrj/Slic3r/pull/936
-
-Searching for issues related to the new errors returns ~3 reports from about a year ago. All of them have been closed. I've opened up a new one:
-
-https://github.com/alexrj/Slic3r/issues/1303
+As for 4.7, currently I didn't make fortran-4.8 compile (some strange c++ linking errors), but I hope we will solve that in time. EDIT: same for jdk.
