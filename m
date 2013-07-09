@@ -1,55 +1,50 @@
 From: "Jason \"Don\" O'Conal" <lovek323@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/19] qt48: fix build on darwin
-Date: Tue, 09 Jul 2013 02:03:45 +0000
-Message-ID: <733.patch.e21349ccd114@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/19] sip: fix build on darwin
+Date: Tue, 09 Jul 2013 02:03:46 +0000
+Message-ID: <733.patch.7f0c9af5ca75@nixpkgs.nixlore.dev>
 In-Reply-To: <733@nixpkgs.nixlore.dev>
 References: <733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/733/commits/e21349ccd1144f9b910ffc4aa8473d4b7c95fdb8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/733/commits/7f0c9af5ca75466f537d1d9f37e2a1d2fa2bccf3
 X-GitHub-Login: lovek323
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* build with clang
+* prevent complaints about python not being built as a framework
 ---
- pkgs/development/libraries/qt-4.x/4.8/default.nix | 8 ++++----
- pkgs/top-level/all-packages.nix                   | 5 +++++
- 2 files changed, 9 insertions(+), 4 deletions(-)
+ .../python-modules/python-sip/default.nix       | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/qt-4.x/4.8/default.nix b/pkgs/development/libraries/qt-4.x/4.8/default.nix
-index b797f631b8e7..29116d0eb118 100644
---- a/pkgs/development/libraries/qt-4.x/4.8/default.nix
-+++ b/pkgs/development/libraries/qt-4.x/4.8/default.nix
-@@ -147,10 +147,10 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/python-modules/python-sip/default.nix b/pkgs/development/python-modules/python-sip/default.nix
+index fa958971cf38..fa2bae7ae27c 100644
+--- a/pkgs/development/python-modules/python-sip/default.nix
++++ b/pkgs/development/python-modules/python-sip/default.nix
+@@ -10,14 +10,21 @@ stdenv.mkDerivation rec {
+     ];
+     sha256 = "1bwdd5xhrx8dx8rr86r043ddlbg7gd1vh0pm2nxw5l1yprwa7paa";
    };
- 
-   meta = {
--    homepage = http://qt-project.org/;
-+    homepage    = http://qt-project.org/;
-     description = "A cross-platform application framework for C++";
--    license = "GPL/LGPL";
--    maintainers = with maintainers; [ urkud sander phreedom ];
--    platforms = platforms.all;
-+    license     = "GPL/LGPL";
-+    maintainers = with maintainers; [ lovek323 phreedom sander urkud ];
+-  
+-  configurePhase = "python ./configure.py -d $out/lib/${python.libPrefix}/site-packages -b $out/bin -e $out/include";
++
++  configurePhase = stdenv.lib.optionalString stdenv.isDarwin ''
++    # prevent sip from complaining about python not being built as a framework
++    sed -i -e 1564,1565d siputils.py
++  '' + ''
++    python ./configure.py -d $out/lib/${python.libPrefix}/site-packages \
++      -b $out/bin -e $out/include
++  '';
+   
+   buildInputs = [ python ];
+   
+-  meta = {
++  meta = with stdenv.lib; {
+     description = "Creates C++ bindings for Python modules";
+-    license = "GPL";
+-    maintainers = with stdenv.lib.maintainers; [ urkud sander ];
++    license     = licenses.gpl;
++    maintainers = with maintainers; [ lovek323 sander urkud ];
 +    platforms   = platforms.all;
    };
  }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 58bdd8665fd8..aaf682702f51 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5208,6 +5208,11 @@ let
-     # GNOME dependencies are not used unless gtkStyle == true
-     inherit (pkgs.gnome) libgnomeui GConf gnome_vfs;
-     cups = if stdenv.isLinux then cups else null;
-+
-+    # resolve unrecognised flag '-fconstant-cfstrings' errors
-+    stdenv = if stdenv.isDarwin
-+      then clangStdenv
-+      else stdenv;
-   };
- 
-   qt48Full = callPackage ../development/libraries/qt-4.x/4.8 {
