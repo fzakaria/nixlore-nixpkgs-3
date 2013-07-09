@@ -1,49 +1,32 @@
 From: "Jason \"Don\" O'Conal" <lovek323@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/19] libsoup: fix build on darwin
-Date: Tue, 09 Jul 2013 02:03:38 +0000
-Message-ID: <733.patch.d2eb5de445c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/19] libvdpau: fix build on drawin
+Date: Tue, 09 Jul 2013 02:03:39 +0000
+Message-ID: <733.patch.28a3fa41156f@nixpkgs.nixlore.dev>
 In-Reply-To: <733@nixpkgs.nixlore.dev>
 References: <733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/733/commits/d2eb5de445c482381cb0f6447bc900c707555672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/733/commits/28a3fa41156f6ce5e3c410d1beb85d3cd634f7b0
 X-GitHub-Login: lovek323
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* add libintlOrEmpty to build inputs
-* add -lintl to LDFLAGS
+* force x86_64 arch
 ---
- pkgs/development/libraries/libsoup/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/libvdpau/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/libraries/libsoup/default.nix b/pkgs/development/libraries/libsoup/default.nix
-index 08784a0f2574..a5ce0fda2704 100644
---- a/pkgs/development/libraries/libsoup/default.nix
-+++ b/pkgs/development/libraries/libsoup/default.nix
-@@ -1,5 +1,6 @@
- { stdenv, fetchurl, glib, libxml2, pkgconfig
--, gnomeSupport ? true, libgnome_keyring, sqlite, glib_networking }:
-+, gnomeSupport ? true, libgnome_keyring, sqlite, glib_networking
-+, libintlOrEmpty }:
+diff --git a/pkgs/development/libraries/libvdpau/default.nix b/pkgs/development/libraries/libvdpau/default.nix
+index 158106247055..835e2711a776 100644
+--- a/pkgs/development/libraries/libvdpau/default.nix
++++ b/pkgs/development/libraries/libvdpau/default.nix
+@@ -11,6 +11,8 @@ stdenv.mkDerivation rec {
+   buildInputs = with xlibs; [ pkgconfig dri2proto libXext ];
  
- stdenv.mkDerivation {
-   name = "libsoup-2.38.1";
-@@ -10,6 +11,7 @@ stdenv.mkDerivation {
-   };
+   propagatedBuildInputs = [ xlibs.libX11 ];
++  
++  configureFlags = stdenv.lib.optional stdenv.isDarwin [ "--build=x86_64" ];
  
- 
-+  buildInputs = libintlOrEmpty;
-   nativeBuildInputs = [ pkgconfig ];
-   propagatedBuildInputs = [ glib libxml2 ]
-     ++ stdenv.lib.optionals gnomeSupport [ libgnome_keyring sqlite ];
-@@ -18,6 +20,8 @@ stdenv.mkDerivation {
-   # glib_networking is a runtime dependency, not a compile-time dependency
-   configureFlags = "--disable-tls-check";
- 
-+  NIX_CFLAGS_COMPILE = stdenv.lib.optionalString stdenv.isDarwin "-lintl";
-+
    meta = {
-     inherit (glib.meta) maintainers platforms;
-   };
+     homepage = http://people.freedesktop.org/~aplattner/vdpau/;
