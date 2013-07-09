@@ -1,60 +1,55 @@
 From: "Jason \"Don\" O'Conal" <lovek323@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/19] gtk++: fix build on darwin
-Date: Tue, 09 Jul 2013 02:03:33 +0000
-Message-ID: <733.patch.9baa2bd04b3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/19] libmad: fix build on darwin
+Date: Tue, 09 Jul 2013 02:03:34 +0000
+Message-ID: <733.patch.18fec19ed6b0@nixpkgs.nixlore.dev>
 In-Reply-To: <733@nixpkgs.nixlore.dev>
 References: <733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/733/commits/9baa2bd04b3a52ba01f8b66c105b204fa2fa221a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/733/commits/18fec19ed6b01f1c85b7d49c8b6e1702cbce92a2
 X-GitHub-Login: lovek323
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* add -lintl to CFLAGS
----
- pkgs/development/libraries/gtk+/2.x.nix | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+* stop building with an i486 architecture
 
-diff --git a/pkgs/development/libraries/gtk+/2.x.nix b/pkgs/development/libraries/gtk+/2.x.nix
-index c7dc45aa462c..6b889f76ca59 100644
---- a/pkgs/development/libraries/gtk+/2.x.nix
-+++ b/pkgs/development/libraries/gtk+/2.x.nix
-@@ -17,7 +17,8 @@ stdenv.mkDerivation rec {
+Conflicts:
+	pkgs/development/libraries/libmad/default.nix
+---
+ pkgs/development/libraries/libmad/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/libmad/default.nix b/pkgs/development/libraries/libmad/default.nix
+index 6e2e2c949cca..883ad072c7b9 100644
+--- a/pkgs/development/libraries/libmad/default.nix
++++ b/pkgs/development/libraries/libmad/default.nix
+@@ -1,10 +1,10 @@
+ {stdenv, fetchurl, autoconf}:
  
-   enableParallelBuilding = true;
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   name = "libmad-0.15.1b";
+   
+   src = fetchurl {
+-    url = mirror://sourceforge/mad/libmad-0.15.1b.tar.gz;
++    url = "mirror://sourceforge/mad/${name}.tar.gz";
+     sha256 = "bbfac3ed6bfbc2823d3775ebb931087371e142bb0e9bb1bee51a76a6e0078690";
+   };
  
--  NIX_CFLAGS_COMPILE = "-I${cairo}/include/cairo";
-+  NIX_CFLAGS_COMPILE = "-I${cairo}/include/cairo"
-+    + stdenv.lib.optionalString (libintlOrEmpty != null) " -lintl";
- 
-   nativeBuildInputs = [ perl pkgconfig gettext ];
- 
-@@ -34,8 +35,12 @@ stdenv.mkDerivation rec {
- 
-   postInstall = "rm -rf $out/share/gtk-doc";
+@@ -16,10 +16,13 @@ stdenv.mkDerivation {
+   preConfigure = ''
+     autoconf
+     substituteInPlace configure --replace "-fforce-mem" ""
++    substituteInPlace configure --replace "arch=\"-march=i486\"" ""
+   '';
  
 -  meta = {
+-    homepage = http://sourceforge.net/projects/mad/;
 +  meta = with stdenv.lib; {
-     description = "A multi-platform toolkit for creating graphical user interfaces";
-+    homepage    = http://www.gtk.org/;
-+    license     = licenses.lgpl2Plus;
-+    maintainers = with maintainers; [ lovek323 raskin ];
-+    platforms   = platforms.all;
- 
-     longDescription = ''
-       GTK+ is a highly usable, feature rich toolkit for creating
-@@ -47,12 +52,5 @@ stdenv.mkDerivation rec {
-       proprietary software with GTK+ without any license fees or
-       royalties.
-     '';
--
--    homepage = http://www.gtk.org/;
--
--    license = "LGPLv2+";
--
--    maintainers = [stdenv.lib.maintainers.raskin];
--    platforms = stdenv.lib.platforms.all;
++    homepage    = http://sourceforge.net/projects/mad/;
+     description = "A high-quality, fixed-point MPEG audio decoder supporting MPEG-1 and MPEG-2";
++    maintainers = with maintainers; [ lovek323 ];
++    platforms   = platforms.unix;
    };
  }
