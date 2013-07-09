@@ -1,50 +1,65 @@
 From: "Jason \"Don\" O'Conal" <lovek323@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/19] sip: fix build on darwin
-Date: Tue, 09 Jul 2013 02:03:46 +0000
-Message-ID: <733.patch.7f0c9af5ca75@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/19] xvidcore: fix build on darwin
+Date: Tue, 09 Jul 2013 02:03:47 +0000
+Message-ID: <733.patch.3c3e8e65f86a@nixpkgs.nixlore.dev>
 In-Reply-To: <733@nixpkgs.nixlore.dev>
 References: <733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/733/commits/7f0c9af5ca75466f537d1d9f37e2a1d2fa2bccf3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/733/commits/3c3e8e65f86a36e7864b74b2ebee2a619ea6f18d
 X-GitHub-Login: lovek323
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* prevent complaints about python not being built as a framework
+* remove unnecessary gcc flag
+* add --enable-macosx_module configure flag
+* add --disable-assembly configure flag
+* fix postInstall phase
 ---
- .../python-modules/python-sip/default.nix       | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+ .../libraries/xvidcore/default.nix            | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-sip/default.nix b/pkgs/development/python-modules/python-sip/default.nix
-index fa958971cf38..fa2bae7ae27c 100644
---- a/pkgs/development/python-modules/python-sip/default.nix
-+++ b/pkgs/development/python-modules/python-sip/default.nix
-@@ -10,14 +10,21 @@ stdenv.mkDerivation rec {
-     ];
-     sha256 = "1bwdd5xhrx8dx8rr86r043ddlbg7gd1vh0pm2nxw5l1yprwa7paa";
+diff --git a/pkgs/development/libraries/xvidcore/default.nix b/pkgs/development/libraries/xvidcore/default.nix
+index 4ddbc5484ba3..df7404e1faf6 100644
+--- a/pkgs/development/libraries/xvidcore/default.nix
++++ b/pkgs/development/libraries/xvidcore/default.nix
+@@ -1,4 +1,4 @@
+-{stdenv, fetchurl, nasm}:
++{ stdenv, fetchurl, nasm, autoconf, automake, libtool }:
+ 
+ stdenv.mkDerivation rec {
+   name = "xvidcore-1.3.2";
+@@ -8,9 +8,14 @@ stdenv.mkDerivation rec {
+     sha256 = "1x0b2rq6fv99ramifhkakycd0prjc93lbzrffbjgjwg7w4s17hfn";
    };
--  
--  configurePhase = "python ./configure.py -d $out/lib/${python.libPrefix}/site-packages -b $out/bin -e $out/include";
-+
-+  configurePhase = stdenv.lib.optionalString stdenv.isDarwin ''
-+    # prevent sip from complaining about python not being built as a framework
-+    sed -i -e 1564,1565d siputils.py
-+  '' + ''
-+    python ./configure.py -d $out/lib/${python.libPrefix}/site-packages \
-+      -b $out/bin -e $out/include
+ 
+-  preConfigure = "cd build/generic";
++  preConfigure = ''
++    cd build/generic
++  '' + stdenv.lib.optionalString stdenv.isDarwin ''
++    substituteInPlace configure --replace "-no-cpp-precomp" ""
 +  '';
-   
-   buildInputs = [ python ];
+ 
+-  buildInputs = [ nasm ];
++  configureFlags = stdenv.lib.optionals stdenv.isDarwin
++    [ "--enable-macosx_module" "--disable-assembly" ];
+ 
+   buildInputs = [ nasm ]
+     ++ stdenv.lib.optionals stdenv.isDarwin [ autoconf automake libtool ];
+@@ -27,10 +32,12 @@ stdenv.mkDerivation rec {
+     fi
+   '';
    
 -  meta = {
 +  meta = with stdenv.lib; {
-     description = "Creates C++ bindings for Python modules";
--    license = "GPL";
--    maintainers = with stdenv.lib.maintainers; [ urkud sander ];
-+    license     = licenses.gpl;
-+    maintainers = with maintainers; [ lovek323 sander urkud ];
+     description = "MPEG-4 video codec for PC";
+-    homepage = http://www.xvid.org/;
+-    license = "GPLv2+";
++    homepage    = http://www.xvid.org/;
++    license     = licenses.gplv2Plus;
++    maintainers = with maintainers; [ lovek323 ];
 +    platforms   = platforms.all;
    };
  }
+ 
