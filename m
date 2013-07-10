@@ -1,83 +1,53 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] ExtUtilsTypemapsDefault: fix for perl < 5.16
-Date: Wed, 10 Jul 2013 23:54:24 +0000
-Message-ID: <737.patch.e9bee7d9cb3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] perlPackages: compatibility with perl <= 5.10
+Date: Wed, 10 Jul 2013 23:54:25 +0000
+Message-ID: <737.patch.f094996e9cb2@nixpkgs.nixlore.dev>
 In-Reply-To: <737@nixpkgs.nixlore.dev>
 References: <737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/737/commits/e9bee7d9cb3c7289570738d694ae25ca42c1d5fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/737/commits/f094996e9cb2709034d6205225941626ca28be6f
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add missing dependencies for ExtUtilsTypemapsDefault, needed when
-building with perl < 5.16. This works for perl 5.16 too.
+This is just a small dependency fix for ExtUtils::CBuilder and
+Module::Build to make them build with perl 5.10.
 
-ExtUtils-ParseXS 3.15 has disappeared from the mirrors, so I had to bump
-it to something available from CPAN; version 3.18.
+It seems that perl gradually adds CPAN modules into its core. So when
+using older perl there typically some more dependencies to take care of.
 
-See note from CPAN[1]:
-  This module [ExtUtilsTypemap] exists merely as a compatibility
-  wrapper around ExtUtils::Typemaps. In a nutshell, ExtUtils::Typemap
-  was renamed to ExtUtils::Typemaps because the Typemap directory in
-  lib/ could collide with the typemap file on case-insensitive file
-  systems.
-
-  The ExtUtils::Typemaps module is part of the ExtUtils::ParseXS
-  distribution and ships with the standard library of perl starting with
-  perl version 5.16.
-
-[1] http://search.cpan.org/~smueller/ExtUtils-Typemap-1.00/lib/ExtUtils/Typemap.pm:
+ExtUtils-CBuilder 0.280202 is not available anymore, so I had to bump it
+to 0.280205.
 ---
- pkgs/top-level/perl-packages.nix | 25 +++++++++++++++++++++++--
- 1 file changed, 23 insertions(+), 2 deletions(-)
+ pkgs/top-level/perl-packages.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 2139341f3b50..7b113cadd4bd 100644
+index 7b113cadd4bd..1697ad5be941 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -2569,19 +2569,40 @@ rec {
+@@ -2472,11 +2472,12 @@ rec {
    };
  
-   ExtUtilsParseXS = buildPerlPackage rec {
--    name = "ExtUtils-ParseXS-3.15";
-+    name = "ExtUtils-ParseXS-3.18";
+   ExtUtilsCBuilder = buildPerlPackage rec {
+-    name = "ExtUtils-CBuilder-0.280202";
++    name = "ExtUtils-CBuilder-0.280205";
      src = fetchurl {
        url = "mirror://cpan/modules/by-module/ExtUtils/${name}.tar.gz";
--      sha256 = "06baf0nsmdkfk50p4x9kss4ncm8h49gkzy8hl5cxbxdsab65gmrb";
-+      sha256 = "0kvbx66vncgk2c72994z31bgh2w3rsrlnx0z7cmxqa7w3hlc4741";
+-      sha256 = "13qjdz1kmrp5mp404by94cdsyydjadg974ykinqga450djjaqpbq";
++      sha256 = "0nfrr3zd71gnsbp5xacdb70n17slrzj421s4nyr11zg5cqsj3ngs";
      };
++    buildInputs = [ PerlOSType ];
    };
  
-+  # From CPAN[1]:
-+  #   This module exists merely as a compatibility wrapper around
-+  #   ExtUtils::Typemaps. In a nutshell, ExtUtils::Typemap was renamed to
-+  #   ExtUtils::Typemaps because the Typemap directory in lib/ could collide with
-+  #   the typemap file on case-insensitive file systems.
-+  #
-+  #   The ExtUtils::Typemaps module is part of the ExtUtils::ParseXS distribution
-+  #   and ships with the standard library of perl starting with perl version
-+  #   5.16.
-+  #
-+  # [1] http://search.cpan.org/~smueller/ExtUtils-Typemap-1.00/lib/ExtUtils/Typemap.pm:
-+  ExtUtilsTypemap = buildPerlPackage rec {
-+    name = "ExtUtils-Typemap-1.00";
-+    src = fetchurl {
-+      url = "mirror://cpan/modules/by-module/ExtUtils/${name}.tar.gz";
-+      sha256 = "1iqz0xlscg655gnwb2h1wrjj70llblps1zznl29qn1mv5mvibc5i";
-+    };
-+    buildInputs = [ ExtUtilsParseXS ];
-+  };
-+
-   ExtUtilsTypemapsDefault = buildPerlModule rec {
-     name = "ExtUtils-Typemaps-Default-1.01";
-     src = fetchurl {
-       url = "mirror://cpan/modules/by-module/ExtUtils/${name}.tar.gz";
-       sha256 = "0k03rr7bmhnn6j0505w9id5apss85yvqnx76hxf3javn3klj1m5z";
+   ExtUtilsConfig = buildPerlPackage {
+@@ -4064,6 +4065,7 @@ rec {
+       url = mirror://cpan/authors/id/L/LE/LEONT/Module-Build-0.4005.tar.gz;
+       sha256 = "eb2522507251550f459c11223ea6d86b34f1dee9b3e3928d0d6a0497505cb7ef";
      };
-+    propagatedBuildInputs = [ ExtUtilsTypemap ExtUtilsParseXS ];
-   };
- 
-   ExtUtilsXSpp = buildPerlModule rec {
++    buildInputs = [ CPANMeta ExtUtilsCBuilder ];
+     meta = {
+       description = "Build and install Perl modules";
+       license = "perl";
