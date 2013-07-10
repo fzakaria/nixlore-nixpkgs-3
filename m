@@ -1,26 +1,83 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Add Slic3r, a 3D printer tool
-Date: Wed, 10 Jul 2013 23:54:23 +0000
-Message-ID: <737@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ExtUtilsTypemapsDefault: fix for perl < 5.16
+Date: Wed, 10 Jul 2013 23:54:24 +0000
+Message-ID: <737.patch.e9bee7d9cb3c@nixpkgs.nixlore.dev>
+In-Reply-To: <737@nixpkgs.nixlore.dev>
+References: <737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/737/commits/e9bee7d9cb3c7289570738d694ae25ca42c1d5fe
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@the-kenny: I hope you don't mind that I post this pull request now that you have posted yours :-) I am just eager to get the slic3r branch merged. It feels like I've had it in my tree forever... well, according to git, since 28th of april.
+Add missing dependencies for ExtUtilsTypemapsDefault, needed when
+building with perl < 5.16. This works for perl 5.16 too.
 
-I have
-- bumped Slic3r to the latest 0.9.10b release (which according to the author works fine, even if the tests don't work[1])
-- added desktop item
-- cleaned up my branch so it's easy to review
+ExtUtils-ParseXS 3.15 has disappeared from the mirrors, so I had to bump
+it to something available from CPAN; version 3.18.
 
-Slic3r has issues with perl 5.16 (nixpkgs default), so I use perl 5.14. I have also made a commit that enables building of some modules against perl 5.10 (I tried to use perl 5.10 with slic3r for a while).
+See note from CPAN[1]:
+  This module [ExtUtilsTypemap] exists merely as a compatibility
+  wrapper around ExtUtils::Typemaps. In a nutshell, ExtUtils::Typemap
+  was renamed to ExtUtils::Typemaps because the Typemap directory in
+  lib/ could collide with the typemap file on case-insensitive file
+  systems.
 
-[1] https://github.com/alexrj/Slic3r/issues/1303
+  The ExtUtils::Typemaps module is part of the ExtUtils::ParseXS
+  distribution and ships with the standard library of perl starting with
+  perl version 5.16.
 
+[1] http://search.cpan.org/~smueller/ExtUtils-Typemap-1.00/lib/ExtUtils/Typemap.pm:
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/737
-base-commit: 2efe295e9258cf0783126a7a9abef0733ec4117d
+ pkgs/top-level/perl-packages.nix | 25 +++++++++++++++++++++++--
+ 1 file changed, 23 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 2139341f3b50..7b113cadd4bd 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -2569,19 +2569,40 @@ rec {
+   };
+ 
+   ExtUtilsParseXS = buildPerlPackage rec {
+-    name = "ExtUtils-ParseXS-3.15";
++    name = "ExtUtils-ParseXS-3.18";
+     src = fetchurl {
+       url = "mirror://cpan/modules/by-module/ExtUtils/${name}.tar.gz";
+-      sha256 = "06baf0nsmdkfk50p4x9kss4ncm8h49gkzy8hl5cxbxdsab65gmrb";
++      sha256 = "0kvbx66vncgk2c72994z31bgh2w3rsrlnx0z7cmxqa7w3hlc4741";
+     };
+   };
+ 
++  # From CPAN[1]:
++  #   This module exists merely as a compatibility wrapper around
++  #   ExtUtils::Typemaps. In a nutshell, ExtUtils::Typemap was renamed to
++  #   ExtUtils::Typemaps because the Typemap directory in lib/ could collide with
++  #   the typemap file on case-insensitive file systems.
++  #
++  #   The ExtUtils::Typemaps module is part of the ExtUtils::ParseXS distribution
++  #   and ships with the standard library of perl starting with perl version
++  #   5.16.
++  #
++  # [1] http://search.cpan.org/~smueller/ExtUtils-Typemap-1.00/lib/ExtUtils/Typemap.pm:
++  ExtUtilsTypemap = buildPerlPackage rec {
++    name = "ExtUtils-Typemap-1.00";
++    src = fetchurl {
++      url = "mirror://cpan/modules/by-module/ExtUtils/${name}.tar.gz";
++      sha256 = "1iqz0xlscg655gnwb2h1wrjj70llblps1zznl29qn1mv5mvibc5i";
++    };
++    buildInputs = [ ExtUtilsParseXS ];
++  };
++
+   ExtUtilsTypemapsDefault = buildPerlModule rec {
+     name = "ExtUtils-Typemaps-Default-1.01";
+     src = fetchurl {
+       url = "mirror://cpan/modules/by-module/ExtUtils/${name}.tar.gz";
+       sha256 = "0k03rr7bmhnn6j0505w9id5apss85yvqnx76hxf3javn3klj1m5z";
+     };
++    propagatedBuildInputs = [ ExtUtilsTypemap ExtUtilsParseXS ];
+   };
+ 
+   ExtUtilsXSpp = buildPerlModule rec {
