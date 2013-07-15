@@ -1,17 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bbenoist" <bbenoist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lightdm updates
-Date: Mon, 15 Jul 2013 09:04:40 +0000
-Message-ID: <574.c20958398@nixpkgs.nixlore.dev>
-In-Reply-To: <574@nixpkgs.nixlore.dev>
-References: <574@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qtcreator: Update to version 2.8.0
+Date: Mon, 15 Jul 2013 09:20:11 +0000
+Message-ID: <756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574#issuecomment-20958398
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/756
+X-GitHub-Login: bbenoist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not mergeable yet. I fixed the problem with overwriting store paths.
+See http://blog.qt.digia.com/blog/2013/07/11/qt-creator-2-8-0-released/ for more information.
 
-However, some versions do an infinite X restart cycle, which I was unable to break without reboot (because X gets focus too often to do anything with terminal). Notably, the newest stable version do this. And the icons don't show yet, but that's minor. Soon I might choose some version combination that doesn't do this, it should be better than what's currently in master.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/756
+base-commit: ac1803f42494811072983e55cc6ccb24a5f981f2
