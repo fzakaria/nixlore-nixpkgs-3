@@ -1,15 +1,17 @@
-From: "the-kenny" <the-kenny@users.noreply.github.com>
+From: "bbenoist" <bbenoist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add stm32flash, flash program for stm32 bootloader.
-Date: Mon, 15 Jul 2013 13:07:13 +0000
-Message-ID: <673.c20968033@nixpkgs.nixlore.dev>
-In-Reply-To: <673@nixpkgs.nixlore.dev>
-References: <673@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cmake: Update to 2.8.11.2
+Date: Mon, 15 Jul 2013 14:35:20 +0000
+Message-ID: <758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/673#issuecomment-20968033
-X-GitHub-Login: the-kenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/758
+X-GitHub-Login: bbenoist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any update on this? It's a small but useful addition if you do stm32 stuff :)
+The changelog is available at http://www.cmake.org/files/v2.8/CMakeChangeLog-2.8.11
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/758
+base-commit: c382681b1bbf3e81528f8136f8ac1092c164e35d
