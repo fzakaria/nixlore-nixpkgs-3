@@ -1,26 +1,17 @@
-From: "coreyoconnor" <coreyoconnor@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: opening libreoffice writer's open dialog causes an immediate quit of the application
-Date: Mon, 15 Jul 2013 21:22:24 +0000
-Message-ID: <759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] weston now compiles ! but I could not run it
+Date: Tue, 16 Jul 2013 00:09:19 +0000
+Message-ID: <649.c21013094@nixpkgs.nixlore.dev>
+In-Reply-To: <649@nixpkgs.nixlore.dev>
+References: <649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/759
-X-GitHub-Login: coreyoconnor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/649#issuecomment-21013094
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(still investigating details)
-1. Installed libreoffice from the binary cache using "nix-env -i libreoffice". 
-2. executed "swriter"
-3. opened the "open document" dialog
+It appears to be a PAM thing. The solution is apparently to delete the line "session required pam_loginuid.so" from /etc/pam.d/login. Or whatever that means for NixOS :-)
 
-What I'd expect is for the open dialog to appear. Instead swriter immediately exits.
-
-todo:
-- fault or normal exit?
-- backtrace if fault?
-- are my local nixos/nixpkgs modifications responsible?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/759
+https://ask.fedoraproject.org/question/25453/weston-launch-start-problem/
