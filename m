@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Set default kernel to 3.8
-Date: Mon, 15 Jul 2013 12:46:28 +0000
-Message-ID: <501.closed.1373892388@nixpkgs.nixlore.dev>
-In-Reply-To: <501@nixpkgs.nixlore.dev>
-References: <501@nixpkgs.nixlore.dev>
+Subject: Re: test matplotlib with gtk gui (pygtk)
+Date: Tue, 16 Jul 2013 19:55:18 +0000
+Message-ID: <59.c21068846@nixpkgs.nixlore.dev>
+In-Reply-To: <59@nixpkgs.nixlore.dev>
+References: <59@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59#issuecomment-21068846
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I'm closing this because the issue is very old (~1 year). Re-open if needed, or continue discussion in https://github.com/NixOS/nixpkgs/issues/223
