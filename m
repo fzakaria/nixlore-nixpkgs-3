@@ -1,19 +1,31 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "viric" <viric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] weston now compiles ! but I could not run it
-Date: Tue, 16 Jul 2013 00:29:21 +0000
-Message-ID: <649.c21013843@nixpkgs.nixlore.dev>
-In-Reply-To: <649@nixpkgs.nixlore.dev>
-References: <649@nixpkgs.nixlore.dev>
+Subject: Re: opening libreoffice writer's open dialog causes an immediate quit of the application
+Date: Tue, 16 Jul 2013 07:45:16 +0000
+Message-ID: <759.c21026238@nixpkgs.nixlore.dev>
+In-Reply-To: <759@nixpkgs.nixlore.dev>
+References: <759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/649#issuecomment-21013843
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/759#issuecomment-21026238
+X-GitHub-Login: viric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Huh, I can start weston (not weston-launch) inside my KDE session (don't remember if I tried this before):
+On Mon, Jul 15, 2013 at 02:22:25PM -0700, coreyoconnor wrote:
 
-$ ./result/bin/weston
+> (still investigating details)
+> 1. Installed libreoffice from the binary cache using "nix-env -i libreoffice". 
+> 2. executed "swriter"
+> 3. opened the "open document" dialog
+> 
+> What I'd expect is for the open dialog to appear. Instead swriter immediately exits.
+> 
+> todo:
+> - fault or normal exit?
+> - backtrace if fault?
+> - are my local nixos/nixpkgs modifications responsible?
 
-That opens up a weston compositor window with a minimal "desktop". It has a terminal icon in the upper left corner (clicking it starts a terminal) and textual clock in the upper right corner.
+I wonder if it can be caused by the usual "_PLUGIN_" kind of env vars, that
+might load a crashing shared object at the time of dialog open. Can you try
+clearing them, for soffice?
