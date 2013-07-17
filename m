@@ -1,15 +1,15 @@
-From: "bbenoist" <bbenoist@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtcreator: Update to version 2.8.0
-Date: Wed, 17 Jul 2013 15:35:43 +0000
-Message-ID: <756.c21121660@nixpkgs.nixlore.dev>
-In-Reply-To: <756@nixpkgs.nixlore.dev>
-References: <756@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] add herbstluftwm 0.5.2
+Date: Wed, 17 Jul 2013 16:05:09 +0000
+Message-ID: <766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/756#issuecomment-21121660
-X-GitHub-Login: bbenoist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/766
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor Thanks for merging it :smiley:
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/766
+base-commit: 66021f9cd8b3076dc1d6d4be705850c32a2fe8d4
