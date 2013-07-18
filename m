@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome3 improvements
-Date: Tue, 16 Jul 2013 20:39:26 +0000
-Message-ID: <247.c21071820@nixpkgs.nixlore.dev>
-In-Reply-To: <247@nixpkgs.nixlore.dev>
-References: <247@nixpkgs.nixlore.dev>
+Subject: Re: properly handle filenames with spaces in patchShebangs (stdenv)
+Date: Thu, 18 Jul 2013 00:57:58 +0000
+Message-ID: <274.c21156289@nixpkgs.nixlore.dev>
+In-Reply-To: <274@nixpkgs.nixlore.dev>
+References: <274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247#issuecomment-21071820
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274#issuecomment-21156289
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor and me are interested, anyone else?
+Ok, so everyone start quoting those shell variables! No excuses :-)
