@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gimp_2_8: update to 2.8.6, enable xpm support
-Date: Tue, 23 Jul 2013 19:04:36 +0000
-Message-ID: <775.closed.1374606276@nixpkgs.nixlore.dev>
-In-Reply-To: <775@nixpkgs.nixlore.dev>
-References: <775@nixpkgs.nixlore.dev>
+Subject: Re: opening libreoffice writer's open dialog causes an immediate quit of the application
+Date: Tue, 23 Jul 2013 23:55:29 +0000
+Message-ID: <759.c21454959@nixpkgs.nixlore.dev>
+In-Reply-To: <759@nixpkgs.nixlore.dev>
+References: <759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/775
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/759#issuecomment-21454959
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+What platform? This works for me on nixos/x64.
