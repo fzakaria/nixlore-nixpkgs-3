@@ -1,32 +1,19 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Calibre is broken
-Date: Wed, 24 Jul 2013 22:21:27 +0000
-Message-ID: <777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/47] Add package.el builder & packages
+Date: Wed, 24 Jul 2013 22:39:38 +0000
+Message-ID: <664.c21521877@nixpkgs.nixlore.dev>
+In-Reply-To: <664@nixpkgs.nixlore.dev>
+References: <664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/777
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/664#issuecomment-21521877
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After installing Calibre:
-```
-$ calibre --version
-Traceback (most recent call last):
-  File "/nix/store/vz682gbmgmqjabk9c4idwkv70wn9fl4h-calibre-0.8.70/bin/.calibre-wrapped", line 19, in <module>
-    from calibre.gui2.main import main
-  File "/nix/store/vz682gbmgmqjabk9c4idwkv70wn9fl4h-calibre-0.8.70/lib/calibre/calibre/gui2/main.py", line 16, in <module>
-    from calibre.gui2.main_window import option_parser as _option_parser
-  File "/nix/store/vz682gbmgmqjabk9c4idwkv70wn9fl4h-calibre-0.8.70/lib/calibre/calibre/gui2/main_window.py", line 12, in <module>
-    from calibre.gui2.dialogs.conversion_error import ConversionErrorDialog
-  File "/nix/store/vz682gbmgmqjabk9c4idwkv70wn9fl4h-calibre-0.8.70/lib/calibre/calibre/gui2/dialogs/conversion_error.py", line 5, in <module>
-    from calibre.gui2.dialogs.conversion_error_ui import Ui_ConversionErrorDialog
-  File "/nix/store/vz682gbmgmqjabk9c4idwkv70wn9fl4h-calibre-0.8.70/lib/calibre/calibre/gui2/dialogs/conversion_error_ui.py", line 21
-    return _("ERROR"))
-                     ^
-SyntaxError: invalid syntax
-```
+I just pushed a final update to the automatically generated package list. 
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/777
+This should be ready for merge now. Sorry for the long (10 days) delay from my last communication. I just lost some focus...
+
+One thing to mention is that I added a `recurseIntoAttrs` to the emacs24Packages stuff, so they appear in `nix-env -qa '*'`. I'm not sure if this causes other side effects (will hydra try to build the packages?). If it does, I'm totally fine with removing that call and forcing the user to use `nix-env -iA pkgs.emacs24Packages.${bla}`
