@@ -1,15 +1,29 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Added httrack, website copier tool
-Date: Thu, 25 Jul 2013 08:30:29 +0000
-Message-ID: <779.merged.1374741029@nixpkgs.nixlore.dev>
-In-Reply-To: <779@nixpkgs.nixlore.dev>
-References: <779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/47] Add package.el builder & packages
+Date: Thu, 25 Jul 2013 08:41:09 +0000
+Message-ID: <664.c21540431@nixpkgs.nixlore.dev>
+In-Reply-To: <664@nixpkgs.nixlore.dev>
+References: <664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/779
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/664#issuecomment-21540431
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce6aa791a9b914b3d5ad5ab5d975a7f17f5f8bcb.
+That's because someone uploaded a very old version to Marmalade:
+http://marmalade-repo.org/packages/ess
+
+This is kind of problemaic - I hoped that packages people upload there are
+pretty recent.
+
+On Thu, Jul 25, 2013 at 10:25 AM, Peter Simons notifications@github.comwrote:
+
+> The package ess is at version 13.05 at http://ess.r-project.org/, but the
+> package you've generated claims to be version 5.14. How is it possible that
+> these two versions differ so significantly?
+> 
+> —
+> Reply to this email directly or view it on GitHubhttps://github.com/NixOS/nixpkgs/pull/664#issuecomment-21539679
+> .
