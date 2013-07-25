@@ -1,15 +1,17 @@
-From: "jcumming" <jcumming@users.noreply.github.com>
+From: "zefhemel" <zefhemel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gcc-4.8.1 build failure on stdenv-updates.
-Date: Thu, 25 Jul 2013 07:23:14 +0000
-Message-ID: <778.c21537376@nixpkgs.nixlore.dev>
-In-Reply-To: <778@nixpkgs.nixlore.dev>
-References: <778@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Added httrack, website copier tool
+Date: Thu, 25 Jul 2013 08:23:28 +0000
+Message-ID: <779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/778#issuecomment-21537376
-X-GitHub-Login: jcumming
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/779
+X-GitHub-Login: zefhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixStore != /nix, so I can't use the hydra outputs.
+'nuff said.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/779
+base-commit: fa6314a955477d1865a730b304da8ba4441fe24d
