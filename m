@@ -1,25 +1,15 @@
 From: "jcumming" <jcumming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gcc-4.8.1 build failure on stdenv-updates.
-Date: Thu, 25 Jul 2013 05:16:36 +0000
-Message-ID: <778@nixpkgs.nixlore.dev>
+Subject: Re: gcc-4.8.1 build failure on stdenv-updates.
+Date: Thu, 25 Jul 2013 05:17:07 +0000
+Message-ID: <778.c21533731@nixpkgs.nixlore.dev>
+In-Reply-To: <778@nixpkgs.nixlore.dev>
+References: <778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/778#issuecomment-21533731
 X-GitHub-Login: jcumming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I'm building with stdenv-updates, and came across the following build failure in gcc:
-```
-/tmp/nix-build-gcc-4.8.1.drv-0/build/./prev-gcc/xg++ -B/tmp/nix-build-gcc-4.8.1.drv-0/build/./prev-gcc/ -B/tmp/localdisk/jcumming/nix/s1a6cd5133hq2s565vyapas7nb827acx-gcc-4.8.1/x86_64-unknown-linux-gnu/bin/ -nostdinc++ -B/tmp/nix-build-gcc-4.8.1.drv-0/build/prev-x86_64-unknown-linux-gnu/libstdc++-v3/src/.libs -B/tmp/nix-build-gcc-4.8.1.drv-0/build/prev-x86_64-unknown-linux-gnu/libstdc++-v3/libsupc++/.libs -I/tmp/nix-build-gcc-4.8.1.drv-0/build/prev-x86_64-unknown-linux-gnu/libstdc++-v3/include/x86_64-unknown-linux-gnu -I/tmp/nix-build-gcc-4.8.1.drv-0/build/prev-x86_64-unknown-linux-gnu/libstdc++-v3/include -I/tmp/nix-build-gcc-4.8.1.drv-0/gcc-4.8.1/libstdc++-v3/libsupc++ -L/tmp/nix-build-gcc-4.8.1.drv-0/build/prev-x86_64-unknown-linux-gnu/libstdc++-v3/src/.libs -L/tmp/nix-build-gcc-4.8.1.drv-0/build/prev-x86_64-unknown-linux-gnu/libstdc++-v3/libsupc++/.libs   -O2 -I/tmp/localdisk/jcumming/nix/7zqsknpgfqmgl8xybazvqcx6xdx9j6rn-glibc-2.17/include -B/tmp/localdisk/jcumming/nix/7zqsknpgfqmgl8xybazvqcx6xdx9j6rn-glibc-2.17/lib/ -idirafter /tmp/localdisk/jcumming/nix/7zqsknpgfqmgl8xybazvqcx6xdx9j6rn-glibc-2.17/include -idirafter /tmp/localdisk/jcumming/nix/5idd1nvg5p9c5n4aysbggdm7q85vmb4g-gcc-4.8.1/lib/gcc/*/*/include-fixed  -Wl,-L/tmp/localdisk/jcumming/nix/7zqsknpgfqmgl8xybazvqcx6xdx9j6rn-glibc-2.17/lib -Wl,-rpath -Wl,/tmp/localdisk/jcumming/nix/7zqsknpgfqmgl8xybazvqcx6xdx9j6rn-glibc-2.17/lib -Wl,-L/tmp/localdisk/jcumming/nix/7zqsknpgfqmgl8xybazvqcx6xdx9j6rn-glibc-2.17/lib -Wl,-dynamic-linker -Wl,/tmp/localdisk/jcumming/nix/7zqsknpgfqmgl8xybazvqcx6xdx9j6rn-glibc-2.17/lib/ld-linux-x86-64.so.2 -gtoggle -fprofile-generate -DIN_GCC   -fno-exceptions -fno-rtti -fasynchronous-unwind-tables -W -Wall -Wno-narrowing -Wwrite-strings -Wcast-qual -Wmissing-format-attribute -pedantic -Wno-long-long -Wno-variadic-macros -Wno-overlength-strings   -DHAVE_CONFIG_H -static-libstdc++ -static-libgcc -O2 -I/tmp/localdisk/jcumming/nix/7zqsknpgfqmgl8xybazvqcx6xdx9j6rn-glibc-2.17/include -B/tmp/localdisk/jcumming/nix/7zqsknpgfqmgl8xybazvqcx6xdx9j6rn-glibc-2.17/lib/ -idirafter /tmp/localdisk/jcumming/nix/7zqsknpgfqmgl8xybazvqcx6xdx9j6rn-glibc-2.17/include -idirafter /tmp/localdisk/jcumming/nix/5idd1nvg5p9c5n4aysbggdm7q85vmb4g-gcc-4.8.1/lib/gcc/*/*/include-fixed  -Wl,-L/tmp/localdisk/jcumming/nix/7zqsknpgfqmgl8xybazvqcx6xdx9j6rn-glibc-2.17/lib -Wl,-rpath -Wl,/tmp/localdisk/jcumming/nix/7zqsknpgfqmgl8xybazvqcx6xdx9j6rn-glibc-2.17/lib -Wl,-L/tmp/localdisk/jcumming/nix/7zqsknpgfqmgl8xybazvqcx6xdx9j6rn-glibc-2.17/lib -Wl,-dynamic-linker -Wl,/tmp/localdisk/jcumming/nix/7zqsknpgfqmgl8xybazvqcx6xdx9j6rn-glibc-2.17/lib/ld-linux-x86-64.so.2 -o cc1 c/c-lang.o c-family/stub-objc.o attribs.o c/c-errors.o c/c-decl.o c/c-typeck.o c/c-convert.o c/c-aux-info.o c/c-objc-common.o c/c-parser.o c-family/c-common.o c-family/c-cppbuiltin.o c-family/c-dump.o c-family/c-format.o c-family/c-gimplify.o c-family/c-lex.o c-family/c-omp.o c-family/c-opts.o c-family/c-pch.o c-family/c-ppoutput.o c-family/c-pragma.o c-family/c-pretty-print.o c-family/c-semantics.o c-family/c-ada-spec.o tree-mudflap.o i386-c.o glibc-c.o   cc1-checksum.o libbackend.a main.o  libcommon-target.a libcommon.a ../libcpp/libcpp.a ../libdecnumber/libdecnumber.a libcommon.a ../libcpp/libcpp.a   ../libbacktrace/.libs/libbacktrace.a ../libiberty/libiberty.a ../libdecnumber/libdecnumber.a  -L/tmp/localdisk/jcumming/nix/jsqca16q9hc0dd8zs3ida3y304jyrd24-cloog-0.18.0/lib -lcloog-isl -L/tmp/localdisk/jcumming/nix/ljij1yxygmb74rwyvikwivwywg0afdys-isl-0.11.1/lib -lisl -L/tmp/localdisk/jcumming/nix/68948gfp6rh85k4y6bd32w9gxwvdzkh0-gmp-5.1.2/lib -L/tmp/localdisk/jcumming/nix/mfm4af745ckf7v82pnaik77igphbmc53-mpfr-3.1.2/lib -L/tmp/localdisk/jcumming/nix/3nxmx7akc57s6p2qvgbqcyha0waca4vr-mpc-1.0.1/lib -L/tmp/localdisk/jcumming/nix/x5w0cjl9cj2qkxj4674bbx5qmlwjnpbg-zlib-1.2.8/lib -lmpc -lmpfr -lgmp -rdynamic -ldl  -lz             
-/tmp/nix-build-gcc-4.8.1.drv-0/build/prev-x86_64-unknown-linux-gnu/libstdc++-v3/src/.libs/libstdc++.a(istream.o): In function `std::istream::ignore(long, int)':
-istream.cc:(.text._ZNSi6ignoreEli+0x211): undefined reference to `std::istream::ignore(long)'
-/tmp/nix-build-gcc-4.8.1.drv-0/build/prev-x86_64-unknown-linux-gnu/libstdc++-v3/src/.libs/libstdc++.a(istream.o): In function `std::basic_istream<wchar_t, std::char_traits<wchar_t> >::ignore(long, unsigned int)':
-istream.cc:(.text._ZNSt13basic_istreamIwSt11char_traitsIwEE6ignoreElj+0x221): undefined reference to `std::basic_istream<wchar_t, std::char_traits<wchar_t> >::ignore(long)'
-collect2: error: ld returned 1 exit status
-```
-I don't even know where to start on this.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/778
+... this is with non-chroot builds on a non-NixOS linux system.
