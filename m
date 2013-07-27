@@ -1,30 +1,22 @@
-From: "Alexander Foremny" <alexanderforemny@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Add jailbreak to Elm server
-Date: Sat, 27 Jul 2013 08:30:06 +0000
-Message-ID: <782.patch.828b1de8f48b@nixpkgs.nixlore.dev>
-In-Reply-To: <782@nixpkgs.nixlore.dev>
-References: <782@nixpkgs.nixlore.dev>
+Subject: Re: gcc-4.8.1 build failure on stdenv-updates.
+Date: Sat, 27 Jul 2013 08:47:07 +0000
+Message-ID: <778.c21661975@nixpkgs.nixlore.dev>
+In-Reply-To: <778@nixpkgs.nixlore.dev>
+References: <778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/782/commits/828b1de8f48b1bc9371c2bf787e0d333ccbee922
-X-GitHub-Login: aforemny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/778#issuecomment-21661975
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/elm/elm-server.nix | 1 +
- 1 file changed, 1 insertion(+)
+I don't know... I'm getting `configure: error: -with-host-libstdcxx needs an argument` with gcj48. It should probably look more like what we already have there
 
-diff --git a/pkgs/development/compilers/elm/elm-server.nix b/pkgs/development/compilers/elm/elm-server.nix
-index 1750213ac8af..bce0e933732f 100644
---- a/pkgs/development/compilers/elm/elm-server.nix
-+++ b/pkgs/development/compilers/elm/elm-server.nix
-@@ -3,6 +3,7 @@
- }:
- 
- cabal.mkDerivation (self: {
-+  jailbreak = true;
-   pname = "elm-server";
-   version = "0.8";
-   sha256 = "0mnxayfg54f5mr27sd1zw3xrdijppgvrz2yzzmhp07qc1jiyfald";
+```
+${stdenv.lib.optionalString (ppl != null && ppl ? dontDisableStatic && ppl.dontDisableStatic)
+    "'--with-host-libstdcxx=-lstdc++ -lgcc_s'"}
+```
+
+only it is no longer activated, as the current ppl don't have the dontDisableStatic argument at all.
