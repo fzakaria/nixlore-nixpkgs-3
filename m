@@ -1,17 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: boost 1.53 multithreaded
-Date: Sat, 27 Jul 2013 16:23:58 +0000
-Message-ID: <784.c21668096@nixpkgs.nixlore.dev>
-In-Reply-To: <784@nixpkgs.nixlore.dev>
-References: <784@nixpkgs.nixlore.dev>
+Subject: Teamviewer 8 doesn't start
+Date: Sat, 27 Jul 2013 17:36:23 +0000
+Message-ID: <785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/784#issuecomment-21668096
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/785
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's a parameter and it's enabled by default.
+it says daemon is not running, it think it's even not packaged. cc @viric
 
-EDIT: for muti-threading. Adding an option for c++11 will be easy and non-intrusive.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/785
