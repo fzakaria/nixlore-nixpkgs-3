@@ -1,26 +1,27 @@
 From: "viric" <viric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Teamviewer 8 doesn't start
-Date: Sat, 27 Jul 2013 21:34:19 +0000
-Message-ID: <785.c21672916@nixpkgs.nixlore.dev>
-In-Reply-To: <785@nixpkgs.nixlore.dev>
-References: <785@nixpkgs.nixlore.dev>
+Subject: Re: boost 1.53 multithreaded
+Date: Sat, 27 Jul 2013 21:37:15 +0000
+Message-ID: <784.c21672966@nixpkgs.nixlore.dev>
+In-Reply-To: <784@nixpkgs.nixlore.dev>
+References: <784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/785#issuecomment-21672916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/784#issuecomment-21672966
 X-GitHub-Login: viric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Sat, Jul 27, 2013 at 10:36:24AM -0700, Domen Kožar wrote:
+On Sat, Jul 27, 2013 at 01:00:21PM -0700, Stewart Mackenzie wrote:
 
-> it says daemon is not running, it think it's even not packaged. cc @viric 
+> after using cmake and passing in the Boost_INCLUDEDIR and BOOST_LIBRARYDIR the debug output complains that the boost libs needed are not found, despite the LIBRARYDIR being correct. I recall building boost by the jam method and it generating a number of different files for one item (say threading) they had different appended bits. whereas these nix builds don't seem to conform. 
+> 
+> please try build github.com/mozart/mozart2 I'd love to know how you can get that to build
 
-Auhm, maybe I forgot writing a note about that; when I discovered that
-Teamviewer 8 requires a process from them running as root account even to use
-teamviewer as a client, I decided to stop.
+Maybe this package has a bad check for boost.
 
-But I pushed what I had.
+Boost can be installed so the libs have a pattern in the lib name showing how it
+is built ("-gd-mt-gcc48-..."), or without any pattern at all. We use the last
+approach; maybe your package expects boost installed with the pattern?
 
-Regards,
-Lluís.
+Because I'm also quite sure we build them with mt.
