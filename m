@@ -1,17 +1,26 @@
-From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
+From: "viric" <viric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: boost 1.53 multithreaded
-Date: Sat, 27 Jul 2013 20:00:20 +0000
-Message-ID: <784.c21671560@nixpkgs.nixlore.dev>
-In-Reply-To: <784@nixpkgs.nixlore.dev>
-References: <784@nixpkgs.nixlore.dev>
+Subject: Re: Teamviewer 8 doesn't start
+Date: Sat, 27 Jul 2013 21:34:19 +0000
+Message-ID: <785.c21672916@nixpkgs.nixlore.dev>
+In-Reply-To: <785@nixpkgs.nixlore.dev>
+References: <785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/784#issuecomment-21671560
-X-GitHub-Login: sjmackenzie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/785#issuecomment-21672916
+X-GitHub-Login: viric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-after using cmake and passing in the Boost_INCLUDEDIR and BOOST_LIBRARYDIR the debug output complains that the boost libs needed are not found, despite the LIBRARYDIR being correct. I recall building boost by the jam method and it generating a number of different files for one item (say threading) they had different appended bits. whereas these nix builds don't seem to conform. 
+On Sat, Jul 27, 2013 at 10:36:24AM -0700, Domen Kožar wrote:
 
-please try build github.com/mozart/mozart2 I'd love to know how you can get that to build
+> it says daemon is not running, it think it's even not packaged. cc @viric 
+
+Auhm, maybe I forgot writing a note about that; when I discovered that
+Teamviewer 8 requires a process from them running as root account even to use
+teamviewer as a client, I decided to stop.
+
+But I pushed what I had.
+
+Regards,
+Lluís.
