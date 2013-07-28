@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] add python3 support to pythonPackages
-Date: Sun, 28 Jul 2013 16:18:36 +0000
-Message-ID: <786.c21685962@nixpkgs.nixlore.dev>
-In-Reply-To: <786@nixpkgs.nixlore.dev>
-References: <786@nixpkgs.nixlore.dev>
+Subject: Re: boost 1.53 multithreaded
+Date: Sun, 28 Jul 2013 17:53:02 +0000
+Message-ID: <784.c21687629@nixpkgs.nixlore.dev>
+In-Reply-To: <784@nixpkgs.nixlore.dev>
+References: <784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/786#issuecomment-21685962
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/784#issuecomment-21687629
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also added Python wiki: http://nixos.org/wiki/Python
+I often find useful tricks in package sources from other distros -- mainly Gentoo, Fedora, Arch, and Ubuntu/Debian. Most things can be done the same way, also one gets inspiration for some useful patches not accepted upstream.
