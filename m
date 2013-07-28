@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyqt4: fix build on darwin
-Date: Sun, 28 Jul 2013 07:51:28 +0000
-Message-ID: <751.closed.1374997888@nixpkgs.nixlore.dev>
-In-Reply-To: <751@nixpkgs.nixlore.dev>
-References: <751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add jailbreak to Elm server
+Date: Sun, 28 Jul 2013 08:16:10 +0000
+Message-ID: <782.merged.1374999370@nixpkgs.nixlore.dev>
+In-Reply-To: <782@nixpkgs.nixlore.dev>
+References: <782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/751
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/782
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as a33ba64c666d672bb0a550cd8be3c31292cb29cf.
