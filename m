@@ -1,15 +1,27 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] add python3 support to pythonPackages
-Date: Mon, 29 Jul 2013 08:52:57 +0000
-Message-ID: <786.c21706798@nixpkgs.nixlore.dev>
-In-Reply-To: <786@nixpkgs.nixlore.dev>
-References: <786@nixpkgs.nixlore.dev>
+Subject: Re: boost 1.53 multithreaded
+Date: Mon, 29 Jul 2013 08:55:03 +0000
+Message-ID: <784.c21706876@nixpkgs.nixlore.dev>
+In-Reply-To: <784@nixpkgs.nixlore.dev>
+References: <784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/786#issuecomment-21706798
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/784#issuecomment-21706876
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll also add recurseIntoAttrs for python33 packages. We will probably need a way to say what python versions a package supports.
+I tried to find any documentation about that flag, but I could not. Does anyone know which part of the boost build supports it?
+
+```
+/tmp/boost_1_54_0 $ ./bootstrap.sh --with-c++11
+error: unrecognized option: --with-c++11
+Try `./bootstrap.sh --help' for more information.
+
+/tmp/boost_1_54_0 $ grep -R -- '--with-c++11' .
+
+/tmp/boost_1_54_0 $ grep -R -- 'with-c++11' .
+
+/tmp/boost_1_54_0 $ 
+```
