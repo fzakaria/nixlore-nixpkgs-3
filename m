@@ -1,19 +1,34 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "viric" <viric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lightdm updates
-Date: Sun, 28 Jul 2013 20:45:38 +0000
-Message-ID: <574.c21690676@nixpkgs.nixlore.dev>
-In-Reply-To: <574@nixpkgs.nixlore.dev>
-References: <574@nixpkgs.nixlore.dev>
+Subject: Double free corruption exiting skype
+Date: Mon, 29 Jul 2013 07:57:12 +0000
+Message-ID: <787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574#issuecomment-21690676
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/787
+X-GitHub-Login: viric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, my restarts seem to be for different reasons, as I don't change available/default sessions, only greeter versions.
+When I exit skype (without pulseaudio in configuration.nix), it spits a long glibc problem (nixpkgs 2e57a16):
 
-Now it seems fine. With gtk3 the icons work as before, so I made it the default, as it seems better supported anyway. I don't know where it takes the icons from, otherwise I would add them via an XDG wrapper (it isn't in the standard hicolor_icon_theme).
+```
+*** Error in `/nix/store/r5h1w51vyr279fwb4ch6yrf6f3ca4j7r-skype-4.2.0.11/libexec/skype/skype': free(): invalid pointer: 0xf7efa748 ***
+======= Backtrace: =========
+/nix/store/zfmwbfy3a609d2y5fp3bgnx7q510bv41-glibc-2.17/lib/libc.so.6(+0x74391)[0xf2cbb391]
+/nix/store/zfmwbfy3a609d2y5fp3bgnx7q510bv41-glibc-2.17/lib/libc.so.6(+0x75ea6)[0xf2cbcea6]
+[0xf5e35352]
+[0xf5b12404]
+[0xf6e5cae0]
+/nix/store/zfmwbfy3a609d2y5fp3bgnx7q510bv41-glibc-2.17/lib/ld-linux.so.2(+0xf54d)[0xf770d54d]
+/nix/store/zfmwbfy3a609d2y5fp3bgnx7q510bv41-glibc-2.17/lib/libc.so.6(+0x2e59f)[0xf2c7559f]
+/nix/store/zfmwbfy3a609d2y5fp3bgnx7q510bv41-glibc-2.17/lib/libc.so.6(+0x2e5ff)[0xf2c755ff]
+/nix/store/zfmwbfy3a609d2y5fp3bgnx7q510bv41-glibc-2.17/lib/libc.so.6(__libc_start_main+0xee)[0xf2c5e44e]
+[0xf5b123c9]
+======= Memory map: ========
+e0c88000-e0def000 r-xp 00000000 00:0f 58559034                           /nix/store/yz2qfya5b3lkhgwvm52ql4x98s3xi4vl-libvorbis-1.3.3/lib/libvorbisenc.so.2.0.9
+.......
+```
 
-I think this can be merged. It certainly isn't perfect, but probably it's an improvement/update.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/787
