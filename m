@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Double free corruption exiting skype
-Date: Mon, 29 Jul 2013 08:27:46 +0000
-Message-ID: <787.c21705578@nixpkgs.nixlore.dev>
-In-Reply-To: <787@nixpkgs.nixlore.dev>
-References: <787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] add python3 support to pythonPackages
+Date: Mon, 29 Jul 2013 08:37:02 +0000
+Message-ID: <786.c21706006@nixpkgs.nixlore.dev>
+In-Reply-To: <786@nixpkgs.nixlore.dev>
+References: <786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/787#issuecomment-21705578
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/786#issuecomment-21706006
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, it did this to me since 4.2.*.
+Hey, thanks for this initiative. Id would be great to get Python 3.x supported properly in NixOS!
