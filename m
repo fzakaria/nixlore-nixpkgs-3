@@ -1,15 +1,15 @@
-From: "viric" <viric@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Skype with pulseaudio has no sound
-Date: Mon, 29 Jul 2013 08:50:25 +0000
-Message-ID: <788.c21706669@nixpkgs.nixlore.dev>
-In-Reply-To: <788@nixpkgs.nixlore.dev>
-References: <788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] add python3 support to pythonPackages
+Date: Mon, 29 Jul 2013 08:52:57 +0000
+Message-ID: <786.c21706798@nixpkgs.nixlore.dev>
+In-Reply-To: <786@nixpkgs.nixlore.dev>
+References: <786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/788#issuecomment-21706669
-X-GitHub-Login: viric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/786#issuecomment-21706798
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Similar discussion, in Spanish: http://www.esdebian.org/foro/49496/sonido-distorsionado-skype
+I'll also add recurseIntoAttrs for python33 packages. We will probably need a way to say what python versions a package supports.
