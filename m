@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matplotlib: fix build on darwin
-Date: Tue, 30 Jul 2013 07:54:39 +0000
-Message-ID: <752.merged.1375170879@nixpkgs.nixlore.dev>
-In-Reply-To: <752@nixpkgs.nixlore.dev>
-References: <752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/47] Add package.el builder & packages
+Date: Tue, 30 Jul 2013 14:01:29 +0000
+Message-ID: <664.c21792660@nixpkgs.nixlore.dev>
+In-Reply-To: <664@nixpkgs.nixlore.dev>
+References: <664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/752
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/664#issuecomment-21792660
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af98eb8de0e06b86a07d8267fb52b4d07b65d5b9.
+@peti Above commits contains some logic to automatically use the more recent version (as determined by `versionOlder`) of emacs packages. Thanks for uncovering this bug for me.
