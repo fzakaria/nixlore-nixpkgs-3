@@ -1,35 +1,36 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: how to customize modules available to ipython?
-Date: Tue, 30 Jul 2013 11:50:11 +0000
-Message-ID: <64.c21785472@nixpkgs.nixlore.dev>
+Date: Tue, 30 Jul 2013 13:42:12 +0000
+Message-ID: <64.c21791320@nixpkgs.nixlore.dev>
 In-Reply-To: <64@nixpkgs.nixlore.dev>
 References: <64@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64#issuecomment-21785472
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64#issuecomment-21791320
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor 
+@cillianderoiste: Sorry for not making myself clear. I'll try again.
 
-> I mean, we could use myEnvFun things for tons of things, for example:
-> 
->    python stuff: python, ipython, with custom modules
->    browsing web: chromium, firefox
->    photo stuff: gimp, gwenview
->    scm stuff: git and mercurial
->    ...
+What I meant was that if the idea of "activating" things in the profile (by default) is considered dangerous, then the solution would be (to take it to the extreme) to say that the shell doesn't have access to any other commands either, other than load-env-foo commands. So, to use SCM tools, you'd have to make your own environment for e.g. git and mercurial and load-env-scm to use them. And if you want to look at photos or listen to music, you'd have to load-env-music or load-env-photo.
 
-I'm not quite sure I understand, so I'm trying to think of a concrete example. If I remember correctly, Kdenlive looks for command line tools on the PATH e.g. for creating DVDs. I suspect that it also resolves paths to the nix store so you have to reconfigure it after upgrading. Maybe I'm wrong about the details, but I hope it serves as an example.
+But I think we can both agree that this is pretty cumbersome!
 
-Ideally (IMO), these optional run time dependencies should be specified in a wrapper, and the fact that it can find them on the PATH is a bug. When you talk about using myEnvFun for the applications above is this the kind of thing you have in mind? I guess you are also talking about plugins, e.g. for chromium and firefox which aren't found on PATH but from looking up other environment variables.
+NixOS currently "activates" lots of stuff, for example bin/_, lib/mozilla/plugins/_ and lib/perl5/site_perl/\* (see <nixos>/modules/programs/bash/profile.sh). But all (wrapped) programs have the ability to put these paths first, last or be completely ignored. We don't need to do anything special, it's already possible to do that. So, to some extent, I think we can say that if a program breaks because of something being installed in a user profile, it is a bug in that program/wrapper (because the wrapper _can_ ignore those paths, if it wants to, or it can put those extra paths at the very end of its search path so that all non-optional dependencies are found in the right place and not overridden with stuff from the environment).
 
-In my mind, the worst that can happen in these cases is that a particular capability of the application will disappear or fail. That's a pain, but it should be possible to fix in the wrapper.
+I think the main issue with these global environment variables is that they are not versioned. For example, GST_PLUGIN_PATH is probably read by both gstreamer-0.10.x and 1.0.x. And I'm pretty sure that a plugin written for 0.10.x will crash in 1.0.x.
 
-When it comes to python, my fear is that someone installs a random module and things totally unrelated break. Perhaps wicd or pavucontrol fail to start and they can no longer connect to the network or use audio.
+But at least with Python I think we can do better. I'm currently experimenting with loading paths from PYTHON<VERSION>PATH, by extending sitecustomize.py in the recursive-pth-loader thing.
+```
+# Append paths from PYTHON<VERSION>PATH environment variable to sys.path
+pythonpath = os.getenv("PYTHON%d%dPATH" % (sys.version_info.major, sys.version_info.minor))
+if pythonpath:
+    sys.path.extend(pythonpath.split(os.pathsep))
+```
+AFAIK, normal wrapped python programs use pkgs.python and that python doesn't use recursive-pth-loader. But pkgs.pythonFull and pkgs.ipython do use it, so they will automatically pick up the python modules from the profile. (Of course, a wrapped python program can use pkgs.pythonFull if it wants.)
 
-On the other hand, it would be nice if the python interpreter (ipython, IDE's and other tools) could see python modules installed in the user profile.
+For NixOS, I'm thinking of exporting PYTHON{26,27,32,33}PATH with value $PROFILE/lib/pythonVERSION/site-packages, for PROFILE in system_profile, default_profile and user_profile, similarly to what is done with PATH, PERL5LIB and all other environment variables used to "activate" stuff from profiles.
 
-Perhaps we should add an option to the python wrapper which allows some things to explicitly ignore PYTHONPATH e.g. wicd, and others to take it into account?
+What do you think of PYTHON<VERSION>PATH?
