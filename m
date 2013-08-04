@@ -1,15 +1,15 @@
-From: "chaoflow" <chaoflow@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: append paths from PYTHON<VERSION>PATH env var to sys.path
-Date: Sat, 03 Aug 2013 13:25:47 +0000
-Message-ID: <792.c22054868@nixpkgs.nixlore.dev>
-In-Reply-To: <792@nixpkgs.nixlore.dev>
-References: <792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lightdm updates
+Date: Sun, 04 Aug 2013 17:19:14 +0000
+Message-ID: <574.c22075172@nixpkgs.nixlore.dev>
+In-Reply-To: <574@nixpkgs.nixlore.dev>
+References: <574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/792#issuecomment-22054868
-X-GitHub-Login: chaoflow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574#issuecomment-22075172
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`recursivePthLoader` is used by `buildPythonPackage` to load a dependency's dependencies, i.e. it is needed.
+Reopen in case of problems. I believe this shouldn't be worse in any aspect.
