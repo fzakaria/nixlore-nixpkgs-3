@@ -1,52 +1,55 @@
-From: "Ricardo M. Correia" <rcorreia@wizy.org>
+From: "aristidb" <aristidb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] linux: update grsecurity patch
-Date: Mon, 05 Aug 2013 18:34:27 +0000
-Message-ID: <802.patch.36c2711f8b09@nixpkgs.nixlore.dev>
-In-Reply-To: <802@nixpkgs.nixlore.dev>
-References: <802@nixpkgs.nixlore.dev>
+Subject: NVidia patch for 3.10 changed and no longer applies cleanly against the kernel
+Date: Mon, 05 Aug 2013 21:24:44 +0000
+Message-ID: <803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/802/commits/36c2711f8b09ee76b58ed2e6067655776dc981d5
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/803
+X-GitHub-Login: aristidb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/patches.nix | 8 ++++----
- pkgs/top-level/all-packages.nix           | 2 +-
- 2 files changed, 5 insertions(+), 5 deletions(-)
+The kernel310patch from projects.archlinux.org has changed its hash, and when I update the hash, it no longer applies cleanly.
 
-diff --git a/pkgs/os-specific/linux/kernel/patches.nix b/pkgs/os-specific/linux/kernel/patches.nix
-index c77785167cc1..561cdc8f9576 100644
---- a/pkgs/os-specific/linux/kernel/patches.nix
-+++ b/pkgs/os-specific/linux/kernel/patches.nix
-@@ -131,11 +131,11 @@ rec {
-       patch = ./mips-ext3-n32.patch;
-     };
- 
--  grsecurity_2_9_1_3_2_48 =
--    { name = "grsecurity-2.9.1-3.2.48";
-+  grsecurity_2_9_1_3_2_50 =
-+    { name = "grsecurity-2.9.1-3.2.50";
-       patch = fetchurl {
--        url = http://grsecurity.net/stable/grsecurity-2.9.1-3.2.48-201307212241.patch;
--        sha256 = "1llgrcd7ynxx60dn05bcbysd6a1091wwxkck4d15gvp71s9r6scm";
-+        url = http://grsecurity.net/stable/grsecurity-2.9.1-3.2.50-201308052151.patch;
-+        sha256 = "178y68bx4h4r9gq1p4izbjah8vhjmb3yvr3sfjglz8blxxahgd6n";
-       };
-     };
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index effaf77680c3..6701d2ba1b93 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6388,7 +6388,7 @@ let
+```
+   kernel310patch = fetchurl {
+     url = "https://projects.archlinux.org/svntogit/packages.git/plain/trunk/nvidia-linux-3.10.patch?h=packages/nvidia";
+-    sha256 = "0nhzg6jdk9sf1vzj519gqi8a2n9xydhz2bcz472pss2cfgbc1ahb";
++    sha256 = "178aj87r8jijdfv227y8dc4zngsj1rszxdgpvixlg6dv7xlfl6j2";
    };
- 
-   linux_3_2_grsecurity = lowPrio (lib.overrideDerivation (linux_3_2.override (args: {
--    kernelPatches = args.kernelPatches ++ [ kernelPatches.grsecurity_2_9_1_3_2_48 ];
-+    kernelPatches = args.kernelPatches ++ [ kernelPatches.grsecurity_2_9_1_3_2_50 ];
-   })) (args: { makeFlags = "DISABLE_PAX_PLUGINS=y";}));
- 
-   linux_3_2_apparmor = lowPrio (linux_3_2.override {
+```
+
+```
+applying patch /nix/store/izf0va3hdk7wgbm9r46cvwjmbx8h5rd5-nvidia
+can't find file to patch at input line 5
+Perhaps you used the wrong -p or --strip option?
+The text leading up to this was:
+--------------------------
+|diff --git a/modules/nvidia-kernel/nv-i2c.c b/modules/nvidia-kernel/nv-i2c.c
+|index a702506..ece9c3c 100644
+|--- a/modules/nvidia-kernel/nv-i2c.c
+|+++ b/modules/nvidia-kernel/nv-i2c.c
+--------------------------
+File to patch: 
+Skip this patch? [y] 
+Skipping patch.
+1 out of 1 hunk ignored
+can't find file to patch at input line 26
+Perhaps you used the wrong -p or --strip option?
+The text leading up to this was:
+--------------------------
+|diff --git a/modules/nvidia-kernel/nv-procfs.c b/modules/nvidia-kernel/nv-procfs.c
+|index 3e05ef5..75fc7e0 100644
+|--- a/modules/nvidia-kernel/nv-procfs.c
+|+++ b/modules/nvidia-kernel/nv-procfs.c
+--------------------------
+File to patch: 
+Skip this patch? [y] 
+Skipping patch.
+patch unexpectedly ends in middle of line
+1 out of 1 hunk ignored
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/803
