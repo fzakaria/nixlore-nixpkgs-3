@@ -1,12 +1,12 @@
 From: "Moritz Ulrich" <moritz@tarn-vedra.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] Add meta for elixir & rebar.
-Date: Fri, 09 Aug 2013 14:34:56 +0000
-Message-ID: <811.patch.dbfcdc9066df@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] Add myself as a maintainer to erlang R16B1 and elixir.
+Date: Fri, 09 Aug 2013 14:34:57 +0000
+Message-ID: <811.patch.31083cd226cb@nixpkgs.nixlore.dev>
 In-Reply-To: <811@nixpkgs.nixlore.dev>
 References: <811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/811/commits/dbfcdc9066df81257097985ec7eff318dc6c803f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/811/commits/31083cd226cb4663983858fc773d67ef30637372
 X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,57 +14,45 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Moritz Ulrich <moritz@tarn-vedra.de>
 ---
- .../development/interpreters/elixir/default.nix | 15 +++++++++++++++
- .../tools/build-managers/rebar/default.nix      | 17 +++++++++++++++++
- 2 files changed, 32 insertions(+)
+ pkgs/development/interpreters/elixir/default.nix        | 2 ++
+ pkgs/development/interpreters/erlang/R16B01.nix         | 4 +++-
+ pkgs/development/tools/build-managers/rebar/default.nix | 1 +
+ 3 files changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/interpreters/elixir/default.nix b/pkgs/development/interpreters/elixir/default.nix
-index a368e99ff384..760182406d53 100644
+index 760182406d53..ffa4402a72a7 100644
 --- a/pkgs/development/interpreters/elixir/default.nix
 +++ b/pkgs/development/interpreters/elixir/default.nix
-@@ -17,4 +17,19 @@ stdenv.mkDerivation {
-       --replace '$(shell echo `pwd`/rebar)' ${rebar}/bin/rebar \
-       --replace "/usr/local" $out
-   '';
+@@ -31,5 +31,7 @@ stdenv.mkDerivation {
+     '';
+ 
+     platforms = stdenv.lib.platforms.linux;
 +
-+  meta = {
-+    homepage = "http://elixir-lang.org/";
-+    description = "Elixir is a functional, meta-programming aware language built on top of the Erlang VM.";
-+
-+    longDescription = ''
-+      Elixir is a functional, meta-programming
-+      aware language built on top of the Erlang VM. It is a dynamic
-+      language with flexible syntax and macro support that leverages
-+      Erlang's abilities to build concurrent, distributed and
-+      fault-tolerant applications with hot code upgrades.p
-+    '';
-+
-+    platforms = stdenv.lib.platforms.linux;
-+  };
++    maintainers = [ stdenv.lib.maintainers.the-kenny ];
+   };
+ }
+diff --git a/pkgs/development/interpreters/erlang/R16B01.nix b/pkgs/development/interpreters/erlang/R16B01.nix
+index 7f41a2258593..902af75d4949 100644
+--- a/pkgs/development/interpreters/erlang/R16B01.nix
++++ b/pkgs/development/interpreters/erlang/R16B01.nix
+@@ -40,6 +40,8 @@ stdenv.mkDerivation {
+     '';
+ 
+     platforms = stdenv.lib.platforms.linux;
+-    maintainers = [ stdenv.lib.maintainers.simons ];
++    # Note: Maintainer of prev. erlang version was simons. If he wants
++    # to continue maintaining erlang I'm totally ok with that.
++    maintainers = [ stdenv.lib.maintainers.the-kenny ];
+   };
  }
 diff --git a/pkgs/development/tools/build-managers/rebar/default.nix b/pkgs/development/tools/build-managers/rebar/default.nix
-index 9f9e73a03d86..bb230304496b 100644
+index bb230304496b..68eacf8d2ea4 100644
 --- a/pkgs/development/tools/build-managers/rebar/default.nix
 +++ b/pkgs/development/tools/build-managers/rebar/default.nix
-@@ -15,4 +15,21 @@ stdenv.mkDerivation {
-     mkdir -p $out/bin
-     cp rebar $out/bin/rebar
-   '';
-+
-+  meta = {
-+    homepage = "https://github.com/rebar/rebar";
-+    description = "Erlang build tool that makes it easy to compile and test Erlang applications, port drivers and releases.";
-+
-+    longDescription = ''
-+      rebar is a self-contained Erlang script, so it's easy to
-+      distribute or even embed directly in a project. Where possible,
-+      rebar uses standard Erlang/OTP conventions for project
-+      structures, thus minimizing the amount of build configuration
-+      work. rebar also provides dependency management, enabling
-+      application writers to easily re-use common libraries from a
-+      variety of locations (git, hg, etc).
-+      '';
-+
-+    platforms = stdenv.lib.platforms.linux;
-+  };
+@@ -31,5 +31,6 @@ stdenv.mkDerivation {
+       '';
+ 
+     platforms = stdenv.lib.platforms.linux;
++    maintainers = [ stdenv.lib.maintainers.the-kenny ];
+   };
  }
