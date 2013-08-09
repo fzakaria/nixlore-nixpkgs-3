@@ -1,12 +1,12 @@
 From: "Moritz Ulrich" <moritz@tarn-vedra.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] Package elixir and rebar.
-Date: Fri, 09 Aug 2013 14:34:55 +0000
-Message-ID: <811.patch.ceb96b73124d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] Add meta for elixir & rebar.
+Date: Fri, 09 Aug 2013 14:34:56 +0000
+Message-ID: <811.patch.dbfcdc9066df@nixpkgs.nixlore.dev>
 In-Reply-To: <811@nixpkgs.nixlore.dev>
 References: <811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/811/commits/ceb96b73124ddd996066525c5133b4ceb60e4fa0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/811/commits/dbfcdc9066df81257097985ec7eff318dc6c803f
 X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,75 +14,57 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Moritz Ulrich <moritz@tarn-vedra.de>
 ---
- .../interpreters/elixir/default.nix           | 20 +++++++++++++++++++
- .../tools/build-managers/rebar/default.nix    | 18 +++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 ++++
- 3 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/interpreters/elixir/default.nix
- create mode 100644 pkgs/development/tools/build-managers/rebar/default.nix
+ .../development/interpreters/elixir/default.nix | 15 +++++++++++++++
+ .../tools/build-managers/rebar/default.nix      | 17 +++++++++++++++++
+ 2 files changed, 32 insertions(+)
 
 diff --git a/pkgs/development/interpreters/elixir/default.nix b/pkgs/development/interpreters/elixir/default.nix
-new file mode 100644
-index 000000000000..a368e99ff384
---- /dev/null
+index a368e99ff384..760182406d53 100644
+--- a/pkgs/development/interpreters/elixir/default.nix
 +++ b/pkgs/development/interpreters/elixir/default.nix
-@@ -0,0 +1,20 @@
-+{ stdenv, fetchurl, erlang, rebar }:
+@@ -17,4 +17,19 @@ stdenv.mkDerivation {
+       --replace '$(shell echo `pwd`/rebar)' ${rebar}/bin/rebar \
+       --replace "/usr/local" $out
+   '';
 +
-+stdenv.mkDerivation {
-+  name = "elixir-0.10.1";
++  meta = {
++    homepage = "http://elixir-lang.org/";
++    description = "Elixir is a functional, meta-programming aware language built on top of the Erlang VM.";
 +
-+  src = fetchurl {
-+    url = "https://github.com/elixir-lang/elixir/archive/v0.10.1.tar.gz";
-+    sha256 = "0gfr2bz3mw7ag9z2wb2g22n2vlyrp8dwy78fj9zi52kzl5w3vc3w";
++    longDescription = ''
++      Elixir is a functional, meta-programming
++      aware language built on top of the Erlang VM. It is a dynamic
++      language with flexible syntax and macro support that leverages
++      Erlang's abilities to build concurrent, distributed and
++      fault-tolerant applications with hot code upgrades.p
++    '';
++
++    platforms = stdenv.lib.platforms.linux;
 +  };
-+
-+  buildInputs = [ erlang rebar ];
-+
-+  preBuild = ''
-+    substituteInPlace rebar \
-+      --replace "/usr/bin/env escript" ${erlang}/bin/escript
-+    substituteInPlace Makefile \
-+      --replace '$(shell echo `pwd`/rebar)' ${rebar}/bin/rebar \
-+      --replace "/usr/local" $out
-+  '';
-+}
+ }
 diff --git a/pkgs/development/tools/build-managers/rebar/default.nix b/pkgs/development/tools/build-managers/rebar/default.nix
-new file mode 100644
-index 000000000000..9f9e73a03d86
---- /dev/null
+index 9f9e73a03d86..bb230304496b 100644
+--- a/pkgs/development/tools/build-managers/rebar/default.nix
 +++ b/pkgs/development/tools/build-managers/rebar/default.nix
-@@ -0,0 +1,18 @@
-+{ stdenv, fetchurl, erlang }:
+@@ -15,4 +15,21 @@ stdenv.mkDerivation {
+     mkdir -p $out/bin
+     cp rebar $out/bin/rebar
+   '';
 +
-+stdenv.mkDerivation {
-+  name = "rebar-2.1.0-pre";
++  meta = {
++    homepage = "https://github.com/rebar/rebar";
++    description = "Erlang build tool that makes it easy to compile and test Erlang applications, port drivers and releases.";
 +
-+  src = fetchurl {
-+    url = "https://github.com/basho/rebar/archive/2.1.0-pre.tar.gz";
-+    sha256 = "0dsbk9ssvk1hx9275900dg4bz79kpwcid4gsz09ziiwzv0jjbrjn";
++    longDescription = ''
++      rebar is a self-contained Erlang script, so it's easy to
++      distribute or even embed directly in a project. Where possible,
++      rebar uses standard Erlang/OTP conventions for project
++      structures, thus minimizing the amount of build configuration
++      work. rebar also provides dependency management, enabling
++      application writers to easily re-use common libraries from a
++      variety of locations (git, hg, etc).
++      '';
++
++    platforms = stdenv.lib.platforms.linux;
 +  };
-+
-+  buildInputs = [ erlang ];
-+
-+  buildPhase = "escript bootstrap";
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp rebar $out/bin/rebar
-+  '';
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4b7162866e7d..530b49f35a1b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3035,6 +3035,10 @@ let
-   erlangR16B01 = callPackage ../development/interpreters/erlang/R16B01.nix { };
-   erlang = erlangR16B01;
- 
-+  rebar = callPackage ../development/tools/build-managers/rebar { };
-+
-+  elixir = callPackage ../development/interpreters/elixir { };
-+
-   groovy = callPackage ../development/interpreters/groovy { };
- 
-   guile_1_8 = callPackage ../development/interpreters/guile/1.8.nix { };
+ }
