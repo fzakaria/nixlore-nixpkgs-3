@@ -1,15 +1,15 @@
-From: "Phreedom" <Phreedom@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update leiningen to 2.3.0.
-Date: Sun, 11 Aug 2013 04:46:42 +0000
-Message-ID: <812.merged.1376196402@nixpkgs.nixlore.dev>
-In-Reply-To: <812@nixpkgs.nixlore.dev>
-References: <812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add pycurl2, a Python interface to libcurl
+Date: Sun, 11 Aug 2013 05:59:35 +0000
+Message-ID: <816.c22453016@nixpkgs.nixlore.dev>
+In-Reply-To: <816@nixpkgs.nixlore.dev>
+References: <816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/812
-X-GitHub-Login: Phreedom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/816#issuecomment-22453016
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b0224637388680788123dd3d3070a5643024f6e.
+Two tests want to use network and fail: http://hydra.nixos.org/build/5672766
