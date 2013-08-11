@@ -1,16 +1,15 @@
-From: "ocharles" <ocharles@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: hakellPackages_ghcHEAD doesn't build
-Date: Sun, 11 Aug 2013 10:27:29 +0000
-Message-ID: <822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages: fix graphite_web, make it usable
+Date: Sun, 11 Aug 2013 11:21:41 +0000
+Message-ID: <821.c22456204@nixpkgs.nixlore.dev>
+In-Reply-To: <821@nixpkgs.nixlore.dev>
+References: <821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/822
-X-GitHub-Login: ocharles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/821#issuecomment-22456204
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If I build with Hydra binary caches it fails to find the binary substitution, and if I build without Hydra the URL to the source is a 404.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/822
+Awesome! :beers:
