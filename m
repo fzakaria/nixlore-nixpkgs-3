@@ -1,15 +1,17 @@
-From: "aristidb" <aristidb@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NVidia patch for 3.10 changed and no longer applies cleanly against the kernel
-Date: Tue, 13 Aug 2013 19:30:25 +0000
-Message-ID: <803.closed.1376422225@nixpkgs.nixlore.dev>
-In-Reply-To: <803@nixpkgs.nixlore.dev>
-References: <803@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update leiningen to 2.3.1.
+Date: Tue, 13 Aug 2013 21:49:23 +0000
+Message-ID: <827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/803
-X-GitHub-Login: aristidb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/827
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+2.3.0 included an annoying bug affecting uberjars (jars with all dependencies packaged).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/827
+base-commit: b0031380816d5b1f9767bc62a799083790e69a7e
