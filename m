@@ -1,15 +1,16 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Disable tests in Elm
-Date: Wed, 14 Aug 2013 08:03:19 +0000
-Message-ID: <824.closed.1376467399@nixpkgs.nixlore.dev>
-In-Reply-To: <824@nixpkgs.nixlore.dev>
-References: <824@nixpkgs.nixlore.dev>
+Subject: During shutdown systemd hangs: Stopping Permit User Sessions
+Date: Wed, 14 Aug 2013 12:54:58 +0000
+Message-ID: <829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/824
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/829
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Happens only sometimes, haven't figured out yet when.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/829
