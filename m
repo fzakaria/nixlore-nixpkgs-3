@@ -1,15 +1,20 @@
-From: "Phreedom" <Phreedom@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] p7zip: fix build on darwin
-Date: Thu, 15 Aug 2013 04:22:08 +0000
-Message-ID: <833.merged.1376540528@nixpkgs.nixlore.dev>
-In-Reply-To: <833@nixpkgs.nixlore.dev>
-References: <833@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Re-implement python-wrapper with buildEnv.
+Date: Thu, 15 Aug 2013 07:54:49 +0000
+Message-ID: <834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/833
-X-GitHub-Login: Phreedom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/834
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 857cfb4c03759c9ebe08e24df62137964f87ba79.
+The new wrapper creates an environment that contains all files from
+Python and the extra libraries that have been specified. All files are
+found at run-time by means of the $PYTHONHOME variable; the wrapper no
+longer uses $PYTHONPATH.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/834
+base-commit: 1d03574722bd01338f9052b458829f31925f4d21
