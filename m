@@ -1,21 +1,17 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "lovek323" <lovek323@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pypi2nix - generating packages from pypi
-Date: Thu, 15 Aug 2013 01:25:10 +0000
-Message-ID: <815.c22679708@nixpkgs.nixlore.dev>
-In-Reply-To: <815@nixpkgs.nixlore.dev>
-References: <815@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gobjectIntrospection: fix build on darwin
+Date: Thu, 15 Aug 2013 03:40:39 +0000
+Message-ID: <832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/815#issuecomment-22679708
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/832
+X-GitHub-Login: lovek323
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this broke the Nixpkgs channel: http://hydra.nixos.org/build/5713172
+As far as I can tell, d374527509657cfeb8499118b26e7605fab8f4d2 re-introduced some old changes made when building on darwin that are no longer needed.
 
-```
-attribute `Distutils2-1.0a4' missing
-```
-
-Could you run `nix-env -f /my/nixpkgs -qa '*' --drv-path` (or nixpkgs-lint, which also does that) to discover these problems before pushing?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/832
+base-commit: 11c8ca0a1a48e645825504a0ef78b1d0d6c7052a
