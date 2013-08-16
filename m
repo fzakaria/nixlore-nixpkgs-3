@@ -1,17 +1,15 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Re-implement python-wrapper with buildEnv.
-Date: Fri, 16 Aug 2013 13:43:03 +0000
-Message-ID: <834.c22766669@nixpkgs.nixlore.dev>
+Date: Fri, 16 Aug 2013 14:03:52 +0000
+Message-ID: <834.c22767470@nixpkgs.nixlore.dev>
 In-Reply-To: <834@nixpkgs.nixlore.dev>
 References: <834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/834#issuecomment-22766669
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/834#issuecomment-22767470
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-by impure i mean that you will install pythonFull and at first everything is going to work. until something is added to pythonhome and then its stops working or worse it works differently then when you install it.
-
-i agree with @iElectric here. we should avoid picking up modules automatically from the system.
+Python does never pick up any modules from the system because of this patch. There is no reason to worry about that.
