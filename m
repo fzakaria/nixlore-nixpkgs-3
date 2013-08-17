@@ -1,42 +1,31 @@
 From: "Petr Rockai" <me@mornfall.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] llvm: Build the LLVMgold.so plugin for ld.gold &c.
-Date: Sat, 17 Aug 2013 17:36:03 +0000
-Message-ID: <840.patch.79b4282c0bee@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] binutils: Also enable plugins when building with gold.
+Date: Sat, 17 Aug 2013 17:36:04 +0000
+Message-ID: <840.patch.d81cd81d39fd@nixpkgs.nixlore.dev>
 In-Reply-To: <840@nixpkgs.nixlore.dev>
 References: <840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/840/commits/79b4282c0bee14890da8eb2ea34b81e29609fed6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/840/commits/d81cd81d39fd37f6c2aea8e1e9b98b0d9b796f49
 X-GitHub-Login: vlstill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/llvm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/misc/binutils/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/llvm/default.nix b/pkgs/development/compilers/llvm/default.nix
-index 1e53256a2405..b0925d49bf01 100644
---- a/pkgs/development/compilers/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/default.nix
-@@ -1,8 +1,8 @@
--{ stdenv, fetchurl, perl, groff, cmake, python, libffi }:
-+{ stdenv, fetchurl, perl, groff, cmake, python, libffi, binutils_gold }:
- 
- let version = "3.2"; in
- 
--stdenv.mkDerivation {
-+stdenv.mkDerivation rec {
-   name = "llvm-${version}";
- 
-   src = fetchurl {
-@@ -24,7 +24,7 @@ stdenv.mkDerivation {
-                then "export DYLD_LIBRARY_PATH='$DYLD_LIBRARY_PATH:'`pwd`/lib"
-                else "export LD_LIBRARY_PATH='$LD_LIBRARY_PATH:'`pwd`/lib" );
- 
--  cmakeFlags = [ "-DCMAKE_BUILD_TYPE=Release" ]
-+  cmakeFlags = [ "-DCMAKE_BUILD_TYPE=Release" "-DLLVM_BINUTILS_INCDIR=${binutils_gold}/include" ]
-     ++ stdenv.lib.optional (!stdenv.isDarwin) [ "-DBUILD_SHARED_LIBS=ON" ];
+diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
+index ca763a5e1fb3..6b93240ba057 100644
+--- a/pkgs/development/tools/misc/binutils/default.nix
++++ b/pkgs/development/tools/misc/binutils/default.nix
+@@ -50,7 +50,7 @@ stdenv.mkDerivation rec {
+       + stdenv.lib.optionalString (stdenv.system == "mips64el-linux")
+         " --enable-fix-loongson2f-nop"
+       + stdenv.lib.optionalString (cross != null) " --target=${cross.config}"
+-      + stdenv.lib.optionalString gold " --enable-gold"
++      + stdenv.lib.optionalString gold " --enable-gold --enable-plugins"
+       + stdenv.lib.optionalString deterministic " --enable-deterministic-archives";
  
    enableParallelBuilding = true;
