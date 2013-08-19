@@ -1,15 +1,19 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.ghc-mod: Wrap and use ghc-get-packages to allow the use of all available modules
-Date: Mon, 19 Aug 2013 14:14:35 +0000
-Message-ID: <842.c22874633@nixpkgs.nixlore.dev>
-In-Reply-To: <842@nixpkgs.nixlore.dev>
-References: <842@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Remove taskjuggler 2.x package (old, unmaintained)
+Date: Mon, 19 Aug 2013 19:57:30 +0000
+Message-ID: <845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/842#issuecomment-22874633
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/845
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to fix this in the past, but failed. It you can figure out a way to remedy this issue with ghc-mod and the ghc-wrapper, that would be really great.
+Taskjuggler 3.x has been re-written in Ruby and is available as a gem:
+
+  nix-env -i ruby-taskjuggler
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/845
+base-commit: 2badada2bea972110001f6a6c9dee0190ef1a692
