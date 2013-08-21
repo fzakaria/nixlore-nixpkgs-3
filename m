@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add modular-arithmetic haskell library
-Date: Wed, 21 Aug 2013 08:28:42 +0000
-Message-ID: <847.merged.1377073722@nixpkgs.nixlore.dev>
-In-Reply-To: <847@nixpkgs.nixlore.dev>
-References: <847@nixpkgs.nixlore.dev>
+Subject: Re: During shutdown systemd hangs: Stopping Permit User Sessions
+Date: Wed, 21 Aug 2013 08:30:29 +0000
+Message-ID: <829.c23002446@nixpkgs.nixlore.dev>
+In-Reply-To: <829@nixpkgs.nixlore.dev>
+References: <829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/847
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/829#issuecomment-23002446
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4750167e747120f5d9ad4be05a6a831b605e696.
+Check your journal, you might see a systemd crash that you can report upstream.  The one I get consistently is https://github.com/NixOS/nixos/issues/207
