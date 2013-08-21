@@ -1,23 +1,16 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "bbenoist" <bbenoist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Add ruby bundler support
-Date: Wed, 21 Aug 2013 10:37:52 +0000
-Message-ID: <852@nixpkgs.nixlore.dev>
+Subject: Re: liblapack (and other packages) fails to build with cmake 2.8.11.2
+Date: Wed, 21 Aug 2013 15:43:02 +0000
+Message-ID: <762.c23026724@nixpkgs.nixlore.dev>
+In-Reply-To: <762@nixpkgs.nixlore.dev>
+References: <762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/852
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/762#issuecomment-23026724
+X-GitHub-Login: bbenoist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be nice to have an option to generate nix packages from ruby bundler like packages and add relevant support in nixpkgs. I want to make some nixos modules for packages which use bundler.
-
-I would like to implement this. I know @MarcWeber was working on this, but i don't know what is the state of his work.
-
-What do you think is the best approach here? There are two ways I can think of, which all involves first parsing of Gemfile.lock and then:
-- Use gem nix to add dependencies, but this would mess up generated ruby packages with speciffic version of pacakges, which is not nice.
-- Generate dependecies using gem nix in some other file and somehow include them in generated nix expression.
-- Add bundler support in gem nix
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/852
+Fixed by the CMake developers on the official git repository, it will be available in the next CMake version.
+A fix for the current CMake version (2.8.11.2) has been added to the stdenv-updates branch.
