@@ -1,15 +1,15 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Graphite needs an update or patch for CVE-2013-5093
-Date: Wed, 21 Aug 2013 08:28:09 +0000
-Message-ID: <850.closed.1377073689@nixpkgs.nixlore.dev>
-In-Reply-To: <850@nixpkgs.nixlore.dev>
-References: <850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add modular-arithmetic haskell library
+Date: Wed, 21 Aug 2013 08:28:42 +0000
+Message-ID: <847.merged.1377073722@nixpkgs.nixlore.dev>
+In-Reply-To: <847@nixpkgs.nixlore.dev>
+References: <847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/847
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as b4750167e747120f5d9ad4be05a6a831b605e696.
