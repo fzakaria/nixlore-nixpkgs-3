@@ -1,15 +1,15 @@
-From: "bbenoist" <bbenoist@users.noreply.github.com>
+From: "errge" <errge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: liblapack (and other packages) fails to build with cmake 2.8.11.2
-Date: Wed, 21 Aug 2013 15:43:02 +0000
-Message-ID: <762.closed.1377099782@nixpkgs.nixlore.dev>
-In-Reply-To: <762@nixpkgs.nixlore.dev>
-References: <762@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add ncurses haskell library
+Date: Wed, 21 Aug 2013 21:40:34 +0000
+Message-ID: <853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/762
-X-GitHub-Login: bbenoist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/853
+X-GitHub-Login: errge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/853
+base-commit: 61822435fd2fc4262ee4c513cc7a95abd8740c0f
