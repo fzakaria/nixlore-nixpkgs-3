@@ -1,32 +1,18 @@
-From: "Gergely Risko" <gergely@risko.hu>
+From: "matejc" <matejc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] binutils: add amd64 as additional target when on i686-linux
-Date: Thu, 22 Aug 2013 16:48:17 +0000
-Message-ID: <857.patch.d46c17075bba@nixpkgs.nixlore.dev>
-In-Reply-To: <857@nixpkgs.nixlore.dev>
-References: <857@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vte: patch for alt key
+Date: Thu, 22 Aug 2013 20:06:40 +0000
+Message-ID: <858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/857/commits/d46c17075bba1f06c16b4730d4d662111bebaec4
-X-GitHub-Login: errge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/858
+X-GitHub-Login: matejc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/binutils/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Patch for vte: fixes so that key combinations with ALT key actually work.
+Vte package is used in many terminal emulators: xfce4-terminal, gnome-terminal, ...
 
-diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
-index ca763a5e1fb3..3d1ca2044814 100644
---- a/pkgs/development/tools/misc/binutils/default.nix
-+++ b/pkgs/development/tools/misc/binutils/default.nix
-@@ -51,7 +51,8 @@ stdenv.mkDerivation rec {
-         " --enable-fix-loongson2f-nop"
-       + stdenv.lib.optionalString (cross != null) " --target=${cross.config}"
-       + stdenv.lib.optionalString gold " --enable-gold"
--      + stdenv.lib.optionalString deterministic " --enable-deterministic-archives";
-+      + stdenv.lib.optionalString deterministic " --enable-deterministic-archives"
-+      + (if stdenv.system == "i686-linux" then " --enable-targets=x86_64-linux-gnu" else "");
- 
-   enableParallelBuilding = true;
-       
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/858
+base-commit: 3f928466df1b03735e6bf44ed63847c5718f317b
