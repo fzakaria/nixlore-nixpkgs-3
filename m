@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vte: patch for alt key
-Date: Thu, 22 Aug 2013 20:26:15 +0000
-Message-ID: <858.c23122543@nixpkgs.nixlore.dev>
-In-Reply-To: <858@nixpkgs.nixlore.dev>
-References: <858@nixpkgs.nixlore.dev>
+Subject: Re: During shutdown systemd hangs: Stopping Permit User Sessions
+Date: Fri, 23 Aug 2013 09:36:49 +0000
+Message-ID: <829.c23153216@nixpkgs.nixlore.dev>
+In-Reply-To: <829@nixpkgs.nixlore.dev>
+References: <829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/858#issuecomment-23122543
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/829#issuecomment-23153216
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Or do the new version still support gtk2 and we should unify the expressions?
+will check, thanks!
