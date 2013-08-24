@@ -1,15 +1,17 @@
-From: "Phreedom" <Phreedom@users.noreply.github.com>
+From: "jcumming" <jcumming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add emacs24-nox: emacs built without X (or GTK) libraries.
-Date: Sat, 24 Aug 2013 04:39:46 +0000
-Message-ID: <830.closed.1377319186@nixpkgs.nixlore.dev>
-In-Reply-To: <830@nixpkgs.nixlore.dev>
-References: <830@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zfs-0.6.2 and spl-0.6.2
+Date: Sat, 24 Aug 2013 06:24:15 +0000
+Message-ID: <862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/830
-X-GitHub-Login: Phreedom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/862
+X-GitHub-Login: jcumming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Enable parallelBuilding, too.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/862
+base-commit: a10812f7921d1f9aa4d0329ead7d861a79785141
