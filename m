@@ -1,15 +1,18 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "matejc" <matejc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add emacs24-nox: emacs built without X (or GTK) libraries.
-Date: Sat, 24 Aug 2013 10:36:47 +0000
-Message-ID: <830.c23206640@nixpkgs.nixlore.dev>
-In-Reply-To: <830@nixpkgs.nixlore.dev>
-References: <830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vte: patch for alt key
+Date: Sun, 25 Aug 2013 16:31:16 +0000
+Message-ID: <858.c23230743@nixpkgs.nixlore.dev>
+In-Reply-To: <858@nixpkgs.nixlore.dev>
+References: <858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/830#issuecomment-23206640
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/858#issuecomment-23230743
+X-GitHub-Login: matejc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, the `--with-x-toolkit=gtk --with-xft` bit is now hard-coded. That is not ideal.
+As far as I know:
+1. this patch works only for gtk2,
+2. new version of vte works only for gtk3
+I was trying to build pkgs.gnome3.gnome_terminal to test if alt key works there (and to fix it with this patch if it does not) but I get errors, mostly by missing packages in buildInputs, but I guess that is for another topic.
