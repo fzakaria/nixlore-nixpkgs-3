@@ -1,15 +1,19 @@
-From: "Phreedom" <Phreedom@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE versions
-Date: Tue, 27 Aug 2013 08:34:37 +0000
-Message-ID: <657.closed.1377592477@nixpkgs.nixlore.dev>
-In-Reply-To: <657@nixpkgs.nixlore.dev>
-References: <657@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update CUDA Toolkit to 5.5
+Date: Tue, 27 Aug 2013 10:57:33 +0000
+Message-ID: <870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/657
-X-GitHub-Login: Phreedom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/870
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Hello,
+
+The old expression used cuda-toolkit 4.2.9 which is now very old.  I have updated the expression to the latest cuda-toolkit 5.5.22.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/870
+base-commit: c44d8970ea61f898d59d44ed0c78bd8b3a049daa
