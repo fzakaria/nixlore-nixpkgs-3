@@ -1,15 +1,15 @@
 From: "Phreedom" <Phreedom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add meta attributes for jbig2enc
-Date: Wed, 28 Aug 2013 21:57:03 +0000
-Message-ID: <885.closed.1377727023@nixpkgs.nixlore.dev>
-In-Reply-To: <885@nixpkgs.nixlore.dev>
-References: <885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix texLiveFull on darwin
+Date: Wed, 28 Aug 2013 21:58:18 +0000
+Message-ID: <700.c23451375@nixpkgs.nixlore.dev>
+In-Reply-To: <700@nixpkgs.nixlore.dev>
+References: <700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/700#issuecomment-23451375
 X-GitHub-Login: Phreedom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+oh so ruby 1.8 has an optional dep but doesn't have a flag to force-disable it? cool :)
