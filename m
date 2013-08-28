@@ -1,20 +1,19 @@
-From: "viric" <viric@users.noreply.github.com>
+From: "aristidb" <aristidb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Skype with pulseaudio has no sound
-Date: Wed, 28 Aug 2013 12:36:08 +0000
-Message-ID: <788.c23410603@nixpkgs.nixlore.dev>
-In-Reply-To: <788@nixpkgs.nixlore.dev>
-References: <788@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] Bluez 5.8 and other packages that required upgrading
+Date: Wed, 28 Aug 2013 17:21:53 +0000
+Message-ID: <881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/788#issuecomment-23410603
-X-GitHub-Login: viric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/881
+X-GitHub-Login: aristidb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Wed, Aug 28, 2013 at 05:11:49AM -0700, Domen Kožar wrote:
+The goal was just a system using Bluez5, which did not work out of the box. I fixed all the dependencies, and upgraded bluez5 to 5.8.
 
-> Also getting this one. @viric should I try `default.pa` patch?
+It is also compatible with the NixOS bluetooth service, to use set a packageOverride for bluez = pkgs.bluez5;
 
-uh? I don't know much about pulseaudio. Go on fixing, and if something breaks,
-I'll catch up later. :)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/881
+base-commit: 8bcfcac0c1b203de5d3c4fd66c38e3a5d017a2a7
