@@ -1,42 +1,36 @@
 From: "Aristid Breitkreuz" <aristidb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] update obexftp, required for new openobex
-Date: Wed, 28 Aug 2013 17:21:55 +0000
-Message-ID: <881.patch.551513de5a46@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] update bluez to 5.8
+Date: Wed, 28 Aug 2013 17:21:56 +0000
+Message-ID: <881.patch.538d7585fe3a@nixpkgs.nixlore.dev>
 In-Reply-To: <881@nixpkgs.nixlore.dev>
 References: <881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/881/commits/551513de5a4697742d6b4a9bbb921d8103390fa4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/881/commits/538d7585fe3afd88b9071472930ef044ed41a89c
 X-GitHub-Login: aristidb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/bluetooth/obexftp/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/os-specific/linux/bluez/bluez5.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/bluetooth/obexftp/default.nix b/pkgs/tools/bluetooth/obexftp/default.nix
-index 7326b1b40752..4a40b4393c37 100644
---- a/pkgs/tools/bluetooth/obexftp/default.nix
-+++ b/pkgs/tools/bluetooth/obexftp/default.nix
-@@ -1,14 +1,14 @@
--{stdenv, fetchurl, pkgconfig, openobex, bluez}:
-+{stdenv, fetchurl, pkgconfig, openobex, bluez, cmake}:
+diff --git a/pkgs/os-specific/linux/bluez/bluez5.nix b/pkgs/os-specific/linux/bluez/bluez5.nix
+index 561f2d8e1e70..8a0a42f10092 100644
+--- a/pkgs/os-specific/linux/bluez/bluez5.nix
++++ b/pkgs/os-specific/linux/bluez/bluez5.nix
+@@ -9,11 +9,11 @@ let
+ in
     
  stdenv.mkDerivation rec {
--  name = "obexftp-0.23";
-+  name = "obexftp-0.24";
+-  name = "bluez-5.3";
++  name = "bluez-5.8";
     
    src = fetchurl {
--    url = "mirror://sourceforge/openobex/${name}.tar.bz2";
--    sha256 = "0djv239b14p221xjxzza280w3pnnwzpw4ssd6mshz36ki3r4z9s4";
-+    url = "mirror://sourceforge/openobex/${name}-Source.tar.gz";
-+    sha256 = "0szy7p3y75bd5h4af0j5kf0fpzx2w560fpy4kg3603mz11b9c1xr";
+     url = "mirror://kernel/linux/bluetooth/${name}.tar.xz";
+-    sha256 = "41b0559e3a8436a739eb7cc79156ca91daf8c115f57971b6bcb422ee0213db42";
++    sha256 = "1l33lq1lpg7hy26138ir5dj4gl3mql2qxpj20rjnnwyckc3jk700";
    };
  
--  buildInputs = [pkgconfig bluez];
-+  buildInputs = [pkgconfig bluez cmake];
- 
-   propagatedBuildInputs = [openobex];
- 
+   buildInputs =
