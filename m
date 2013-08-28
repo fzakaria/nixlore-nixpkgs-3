@@ -1,15 +1,15 @@
-From: "aristidb" <aristidb@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Bluez 5.8 and other packages that required upgrading
-Date: Wed, 28 Aug 2013 17:24:07 +0000
-Message-ID: <881.c23432158@nixpkgs.nixlore.dev>
+Date: Wed, 28 Aug 2013 19:22:24 +0000
+Message-ID: <881.c23440384@nixpkgs.nixlore.dev>
 In-Reply-To: <881@nixpkgs.nixlore.dev>
 References: <881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/881#issuecomment-23432158
-X-GitHub-Login: aristidb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/881#issuecomment-23440384
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested that my system builds with both bluez4 and bluez5 now.
+Merged, rebased (and squashed the last commit into the first) and pushed to master. Thanks!
