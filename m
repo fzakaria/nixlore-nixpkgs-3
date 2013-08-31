@@ -1,15 +1,15 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "MarcWeber" <MarcWeber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add mirror for amd-ucode package
-Date: Sat, 31 Aug 2013 20:04:40 +0000
-Message-ID: <891.c23612948@nixpkgs.nixlore.dev>
-In-Reply-To: <891@nixpkgs.nixlore.dev>
-References: <891@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] adding store-backup
+Date: Sat, 31 Aug 2013 20:17:11 +0000
+Message-ID: <892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/891#issuecomment-23612948
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/892
+X-GitHub-Login: MarcWeber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm new to git, thanks.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/892
+base-commit: cf762c8f58529849d373b5007d9b5ff73ae16172
