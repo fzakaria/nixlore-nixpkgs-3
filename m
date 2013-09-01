@@ -1,34 +1,19 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Chromium is not adequately sandboxed on Linux 3.4
-Date: Sun, 01 Sep 2013 12:42:10 +0000
-Message-ID: <895.c23624160@nixpkgs.nixlore.dev>
+Date: Sun, 01 Sep 2013 12:42:27 +0000
+Message-ID: <895.c23624165@nixpkgs.nixlore.dev>
 In-Reply-To: <895@nixpkgs.nixlore.dev>
 References: <895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/895#issuecomment-23624160
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/895#issuecomment-23624165
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I used chromium from nixpkgs before i had nixos installed.
-On Sep 1, 2013 2:28 PM, "Mathijs Kwik" notifications@github.com wrote:
+Well, if you have XFS enabled or as module in the kernel config, you simply cannot activate `CONFIG_USER_NS` (depends on `CONFIG_UIDGID_CONVERTED` which in turn depends on `CONFIG_XFS_FS = n`).
 
-> I don't fully understand the XFS part. What happens if you turn on
-> USER_NS? Will it break XFS? Or just work for everyone, except for XFS
-> users? I mean I'm pretty sure vfat will not be supporting user namespaces
-> either :)
-> 
-> Seccomp is probably not very invasive, so I'm all for adding it to the
-> standard kernel.
-> 
-> The sandbox path hacking to get setuid going sounds like a lot of work,
-> but if you need it for chromium 30 anyway, I guess there's no reason not
-> to. Of course by pointing to paths outside the store (for setuid) it will
-> break for non-nixos users. But I'm not sure any of them use nixpkgs
-> chromium anyway.
-> 
-> —
-> Reply to this email directly or view it on GitHubhttps://github.com/NixOS/nixpkgs/issues/895#issuecomment-23623953
-> .
+The hackery on the sandbox path is just for the userns-sandbox, which obviously shouldn't be setuid. But my appreach would be that the userns-sandbox just attempts to start the SUID sandbox wrapper if the cloning should fail. We could also getenv() something like `CHROMIUM_SANDBOX_BINARY` to find the correct path if we are on non-NixOS.
+
+**edit:** A downside of the wrapper approach would be that we need to have the sandbox in the system profile.
