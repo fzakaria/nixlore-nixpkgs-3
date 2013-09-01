@@ -1,15 +1,17 @@
-From: "Phreedom" <Phreedom@users.noreply.github.com>
+From: "danieroux" <danieroux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add Swedish dictionary for aspell
-Date: Sun, 01 Sep 2013 13:10:29 +0000
-Message-ID: <896.merged.1378041029@nixpkgs.nixlore.dev>
-In-Reply-To: <896@nixpkgs.nixlore.dev>
-References: <896@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacs24: Let -nox be a whole lot less X than it was
+Date: Sun, 01 Sep 2013 14:37:22 +0000
+Message-ID: <897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/896
-X-GitHub-Login: Phreedom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/897
+X-GitHub-Login: danieroux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 569d5063901d3e5718f52446575afe4650e8fa6f.
+--with-x-toolkit=no still wants to -lX11 when checking for ncurses
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/897
+base-commit: 8a9999e2bb37d06562e0fdd8fd73583a521b7e7c
