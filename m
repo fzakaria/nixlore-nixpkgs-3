@@ -1,26 +1,15 @@
-From: "qknight" <qknight@users.noreply.github.com>
+From: "danieroux" <danieroux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fusermount dependence (setuid?) for sshfs-fuse
-Date: Fri, 30 Aug 2013 12:16:36 +0000
-Message-ID: <458.c23557165@nixpkgs.nixlore.dev>
-In-Reply-To: <458@nixpkgs.nixlore.dev>
-References: <458@nixpkgs.nixlore.dev>
+Subject: Re: On OSX, `nix-env -Ki guile-2.0.9` fails with "C compiler cannot create executables".
+Date: Sun, 01 Sep 2013 18:41:08 +0000
+Message-ID: <522.closed.1378060868@nixpkgs.nixlore.dev>
+In-Reply-To: <522@nixpkgs.nixlore.dev>
+References: <522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/458#issuecomment-23557165
-X-GitHub-Login: qknight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/522
+X-GitHub-Login: danieroux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sshfs myremotecomputer:/tmp mydir
-
-fusermount: cannot run `/nix/var/nix/profiles/default/bin/fusermount': No such file or directory  
-
-but i've also seen: 
-                     https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/linux/fuse/builder.sh
-
-this error was caused since i was installing using:
-  nix-env -i fuse sshfsFuse
-
-but instead one must install like this:
-   environment.systemPackages = [fuse sshfsFuse ], and load fuse module
+Closed.
