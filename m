@@ -1,16 +1,17 @@
-From: "vizanto" <vizanto@users.noreply.github.com>
+From: "danieroux" <danieroux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Storm
-Date: Mon, 02 Sep 2013 16:49:19 +0000
-Message-ID: <901.c23670041@nixpkgs.nixlore.dev>
-In-Reply-To: <901@nixpkgs.nixlore.dev>
-References: <901@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Make coreutils build on osx 10.0.8
+Date: Mon, 02 Sep 2013 17:00:29 +0000
+Message-ID: <902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/901#issuecomment-23670041
-X-GitHub-Login: vizanto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/902
+X-GitHub-Login: danieroux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, take 3.
-How about that rhyme!?
+Take patch from: https://lists.gnu.org/archive/html/bug-coreutils/2013-01/msg00119.html
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/902
+base-commit: 3031968b0c9da8517b9e3acf9b9c520e4d08f5ee
