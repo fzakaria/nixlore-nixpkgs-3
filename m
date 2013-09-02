@@ -1,76 +1,74 @@
 From: "Danny Wilson" <danny@onlinetouch.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] Add jzmq package.
-Date: Mon, 02 Sep 2013 11:54:28 +0000
-Message-ID: <901.patch.c5750ea3e9b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] Add storm package.
+Date: Mon, 02 Sep 2013 11:54:29 +0000
+Message-ID: <901.patch.04a232f28b1f@nixpkgs.nixlore.dev>
 In-Reply-To: <901@nixpkgs.nixlore.dev>
 References: <901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/901/commits/c5750ea3e9b5bb0f746f3a78d9d4ebdeb26f28ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/901/commits/04a232f28b1f22b01da157f8d09e2f56fafa1cbc
 X-GitHub-Login: vizanto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/java/jzmq/default.nix           | 24 +++++++++++++++++++
- pkgs/lib/maintainers.nix                      |  1 +
- pkgs/top-level/all-packages.nix               |  2 ++
- 3 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/libraries/java/jzmq/default.nix
+ pkgs/servers/computing/storm/default.nix | 35 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/servers/computing/storm/default.nix
 
-diff --git a/pkgs/development/libraries/java/jzmq/default.nix b/pkgs/development/libraries/java/jzmq/default.nix
+diff --git a/pkgs/servers/computing/storm/default.nix b/pkgs/servers/computing/storm/default.nix
 new file mode 100644
-index 000000000000..9130e02e1d76
+index 000000000000..083ad5e64391
 --- /dev/null
-+++ b/pkgs/development/libraries/java/jzmq/default.nix
-@@ -0,0 +1,24 @@
-+{stdenv, fetchgit, automake, autoconf, libtool, pkgconfig, zeromq2, jdk}:
++++ b/pkgs/servers/computing/storm/default.nix
+@@ -0,0 +1,35 @@
++{ stdenv, fetchurl, unzip, jzmq, jdk, lib, python}:
 +
-+stdenv.mkDerivation rec {
-+  name = "jzmq-2.1.0";
-+
-+  src = fetchgit {
-+    url = git://github.com/zeromq/jzmq.git;
-+    rev = "946fd39780423b2df6e5efd9fa2cd863fd79c9db";
++stdenv.mkDerivation {
++  name = "storm-0.8.2";
++  src = fetchurl {
++    url = https://dl.dropbox.com/u/133901206/storm-0.8.2.zip;
++    sha256 = "8761aea0b54e5bab4a68b259bbe6b5b2f8226204488b5559eba57a0c458b2bbc";
 +  };
 +
-+  buildInputs = [ automake autoconf libtool pkgconfig zeromq2 jdk ];
++  buildInputs = [ unzip jzmq ];
 +
-+  preConfigurePhases = ["./autogen.sh"];
-+  preConfigure = if stdenv.system == "x86_64-darwin" then ''
-+    sed -i -e 's~/Headers~/include~' -e 's~_JNI_INC_SUBDIRS=\".*\"~_JNI_INC_SUBDIRS=\"darwin\"~' configure
-+  '' else "";
++  installPhase = ''
++    # Remove junk
++    rm -f lib/jzmq*
++    mkdir -p /var/log/storm
++    mv bin/storm $out/bin/
++    rm -R bin
 +
++    # Fix shebang header for python scripts
++    sed -i -e "s|#!/usr/bin/.*python|#!${python}/bin/python|" bin/storm;
 +
-+  maintainers = [ stdenv.lib.maintainers.blue ];
++    mkdir -p $out
++    cp -av * $out
++    ln -s /var/log/storm $out/logs
++  '';
++
++  dontStrip = true;
++
 +  meta = {
-+    homepage = "http://www.zeromq.org";
-+    description = "Java bindings for ZeroMQ";
++    homepage = "http://storm-project.net";
++    description = "Storm, free and open source distributed realtime computation system.";
++    license = "Eclipse Public License 1.0";
++    maintainers = [ lib.maintainers.blue ];
 +  };
 +}
-diff --git a/pkgs/lib/maintainers.nix b/pkgs/lib/maintainers.nix
-index 78c77f61f4e5..fa1cbe947999 100644
---- a/pkgs/lib/maintainers.nix
-+++ b/pkgs/lib/maintainers.nix
-@@ -17,6 +17,7 @@
-   bjornfor = "Bjørn Forsman <bjorn.forsman@gmail.com>";
-   bluescreen303 = "Mathijs Kwik <mathijs@bluescreen303.nl>";
-   bodil = "Bodil Stokke <nix@bodil.org>";
-+  blue = "Danny Wilson <danny@prime.vc>";
-   chaoflow = "Florian Friesdorf <flo@chaoflow.net>";
-   coconnor = "Corey O'Connor <coreyoconnor@gmail.com>";
-   eelco = "Eelco Dolstra <eelco.dolstra@logicblox.com>";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a0d79b1aefad..884caf161d92 100644
+index 884caf161d92..2710098375a3 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -5736,6 +5736,8 @@ let
+@@ -6170,6 +6170,8 @@ let
  
-   junit = callPackage ../development/libraries/java/junit { };
+   thttpd = callPackage ../servers/http/thttpd { };
  
-+  jzmq = callPackage ../development/libraries/java/jzmq { };
++  storm = callPackage ../servers/computing/storm { };
 +
-   lucene = callPackage ../development/libraries/java/lucene { };
+   tomcat5 = callPackage ../servers/http/tomcat/5.0.nix { };
  
-   mockobjects = callPackage ../development/libraries/java/mockobjects { };
+   tomcat6 = callPackage ../servers/http/tomcat/6.0.nix { };
