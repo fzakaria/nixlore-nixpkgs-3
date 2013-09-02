@@ -1,15 +1,15 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wrapPython suffix vs prefix
-Date: Mon, 02 Sep 2013 17:50:22 +0000
-Message-ID: <264.c23672299@nixpkgs.nixlore.dev>
-In-Reply-To: <264@nixpkgs.nixlore.dev>
-References: <264@nixpkgs.nixlore.dev>
+Subject: Re: perl-5.16.2: configure fails
+Date: Mon, 02 Sep 2013 18:47:04 +0000
+Message-ID: <386.c23674130@nixpkgs.nixlore.dev>
+In-Reply-To: <386@nixpkgs.nixlore.dev>
+References: <386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264#issuecomment-23672299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386#issuecomment-23674130
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree with @edolstra. I think wrappers should preferably use --set, to catch all dependencies. But if a program can gain some extra features at runtime (if it finds certain programs/modules), the wrapper can use --prefix, which allows extra stuff to be found after the needed dependencies.
+I'm closing this; it's been 5 months of no activity and @vcunat has added a commit that should fix it. The issue can be re-opened if the issue still remains.
