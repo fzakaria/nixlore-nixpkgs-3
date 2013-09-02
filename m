@@ -1,51 +1,40 @@
-From: "Danie Roux" <danie@danieroux.com>
+From: "Davorak" <Davorak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] gettext: Make it build on OSX
-Date: Mon, 02 Sep 2013 17:00:33 +0000
-Message-ID: <902.patch.e371dc097490@nixpkgs.nixlore.dev>
-In-Reply-To: <902@nixpkgs.nixlore.dev>
-References: <902@nixpkgs.nixlore.dev>
+Subject: Can not install nixos.pkgs.rake
+Date: Mon, 02 Sep 2013 20:04:07 +0000
+Message-ID: <903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/902/commits/e371dc097490f4eb7a9e92ba42c723daf2ced7b0
-X-GitHub-Login: danieroux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/903
+X-GitHub-Login: Davorak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The same story as for coreutils: https://lists.gnu.org/archive/html/bug-coreutils/2013-01/msg00119.html
----
- pkgs/development/libraries/gettext/default.nix   |  2 +-
- pkgs/development/libraries/gettext/stpncpy.patch | 11 +++++++++++
- 2 files changed, 12 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/libraries/gettext/stpncpy.patch
+This was right after and update and rebuild on nixos, running on vmware fusion 4.1.4.
 
-diff --git a/pkgs/development/libraries/gettext/default.nix b/pkgs/development/libraries/gettext/default.nix
-index 5468c9f2336d..0ec1e75f8ec4 100644
---- a/pkgs/development/libraries/gettext/default.nix
-+++ b/pkgs/development/libraries/gettext/default.nix
-@@ -8,7 +8,7 @@ stdenv.mkDerivation (rec {
-     sha256 = "1sa3ch12qxa4h3ya6hkz119yclcccmincl9j20dhrdx5mykp3b4k";
-   };
- 
--  patches = [ ./no-gets.patch ];
-+  patches = [ ./no-gets.patch ./stpncpy.patch ];
- 
-   configureFlags = [ "--disable-csharp" ]
-      ++ (stdenv.lib.optionals stdenv.isCygwin
-diff --git a/pkgs/development/libraries/gettext/stpncpy.patch b/pkgs/development/libraries/gettext/stpncpy.patch
-new file mode 100644
-index 000000000000..781b3014e9a5
---- /dev/null
-+++ b/pkgs/development/libraries/gettext/stpncpy.patch
-@@ -0,0 +1,11 @@
-+--- gettext-0.18.1.1/gettext-tools/gnulib-lib/stpncpy.c.orig	2013-09-03 22:40:19.000000000 +0200
-++++ gettext-0.18.1.1/gettext-tools/gnulib-lib/stpncpy.c	2013-09-03 22:40:50.000000000 +0200
-+@@ -31,7 +31,7 @@
-+ /* Copy no more than N bytes of SRC to DST, returning a pointer past the
-+    last non-NUL byte written into DST.  */
-+ char *
-+-__stpncpy (char *dest, const char *src, size_t n)
-++(__stpncpy) (char *dest, const char *src, size_t n)
-+ {
-+   char c;
-+   char *s = dest;
+My goal was to install vagrant and if possible make a package for it.
+
+Error:
+
+ nix-env -iA nixos.pkgs.rake
+installing `rake-0.8.1'
+these derivations will be built:
+  /nix/store/20pmaxb77c7x5l34h84qmpzcxr5507ix-rake-0.8.1.drv
+building path(s)`/nix/store/7hsaslrh92k3ss351zibxjl25lx308af-rake-0.8.1'
+building /nix/store/7hsaslrh92k3ss351zibxjl25lx308af-rake-0.8.1
+unpacking sources
+unpacking source archive /nix/store/wcw3r8sqcj64a43d3xv6xs8xcsnla81a-rake-0.8.1.tgz
+source root is rake-0.8.1
+patching sources
+configuring
+no configure script, doing nothing
+building
+installing
+/nix/store/m1mgqmkx23hyqr8sp1533x4mhcv6fpqf-ruby-1.9.3-p429/lib/ruby/1.9.1/rubygems/custom_require.rb:36:in `require': cannot load such file -- ftools (LoadError)
+        from /nix/store/m1mgqmkx23hyqr8sp1533x4mhcv6fpqf-ruby-1.9.3-p429/lib/ruby/1.9.1/rubygems/custom_require.rb:36:in`require'
+        from install.rb:3:in `<main>'
+builder for`/nix/store/20pmaxb77c7x5l34h84qmpzcxr5507ix-rake-0.8.1.drv' failed with exit code 1
+error: build of `/nix/store/20pmaxb77c7x5l34h84qmpzcxr5507ix-rake-0.8.1.drv' failed
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/903
