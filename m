@@ -1,15 +1,15 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix broken perl packages
-Date: Tue, 03 Sep 2013 10:04:21 +0000
-Message-ID: <906.c23701602@nixpkgs.nixlore.dev>
-In-Reply-To: <906@nixpkgs.nixlore.dev>
-References: <906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scrypt: New package
+Date: Tue, 03 Sep 2013 10:06:24 +0000
+Message-ID: <905.merged.1378202784@nixpkgs.nixlore.dev>
+In-Reply-To: <905@nixpkgs.nixlore.dev>
+References: <905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/906#issuecomment-23701602
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/905
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I used YAML-Tiny-1.53 instead of the latest YAML-Tiny-1.54 because 1.54 switched to distzilla and removed `Makefile.PL`.  The default perl builder (?) aborts after it fails to find a `Makefile.PL`.
+Merged into master as 17c33c668e2b5a3f08504e47a0e7b714428f9dac.
