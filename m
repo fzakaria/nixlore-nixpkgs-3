@@ -1,32 +1,24 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "falsifian" <falsifian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libffi: Does not build on OSX 10.7.5
-Date: Tue, 03 Sep 2013 19:36:19 +0000
-Message-ID: <907.c23740517@nixpkgs.nixlore.dev>
-In-Reply-To: <907@nixpkgs.nixlore.dev>
-References: <907@nixpkgs.nixlore.dev>
+Subject: binutils update to 2.23.2 breaks builds
+Date: Tue, 03 Sep 2013 19:48:05 +0000
+Message-ID: <909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/907#issuecomment-23740517
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/909
+X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would you try if the following patch solves this problem? It should make the resulting binaries portable, at least...
+15f96c8 (updating binutils 2.23.1 -> 2.23.2 on the stdenv-updates branch) causes gnuplot to fail to build with libX11.so.6 not found:
 
-``` diff
-diff --git a/pkgs/development/libraries/libffi/default.nix b/pkgs/development/libraries/libffi/default.nix
-index 27c3e9f..3e71663 100644
---- a/pkgs/development/libraries/libffi/default.nix
-+++ b/pkgs/development/libraries/libffi/default.nix
-@@ -8,6 +8,9 @@ stdenv.mkDerivation (rec {
-     sha256 = "077ibkf84bvcd6rw1m6jb107br63i2pp301rkmsbgg6300adxp8x";
-   };
-
-+  # no detection of -march= or -mtune=
-+  configureFlags = [ "--enable-portable-binary" "--with-gcc-arch=generic" ];
-+
-   doCheck = true;
-
-   postInstall =
 ```
+/nix/store/1nn46zq5b4mv6m8krjffzbrpzjngkviq-binutils-2.23.2/bin/ld: warning: libX11.so.6, needed by /nix/store/qykvkm3k35frzzfmhhgqhingvrpnmq8x-wxGTK-2.8.12.1/lib/libwx_gtk2u_adv-2.8.so, not found (try using -rpath or -rpath-link)
+```
+
+Full build output: https://gist.github.com/falsifian/6428621
+
+I'll look into this later if I have time.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/909
