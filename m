@@ -1,24 +1,23 @@
-From: "falsifian" <falsifian@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: binutils update to 2.23.2 breaks builds
-Date: Tue, 03 Sep 2013 19:48:05 +0000
-Message-ID: <909@nixpkgs.nixlore.dev>
+Subject: Re: binutils update to 2.23.2 breaks builds
+Date: Tue, 03 Sep 2013 19:56:00 +0000
+Message-ID: <909.c23741908@nixpkgs.nixlore.dev>
+In-Reply-To: <909@nixpkgs.nixlore.dev>
+References: <909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/909
-X-GitHub-Login: falsifian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/909#issuecomment-23741908
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-15f96c8 (updating binutils 2.23.1 -> 2.23.2 on the stdenv-updates branch) causes gnuplot to fail to build with libX11.so.6 not found:
+When we're mentioning this... there are similar linking errors (or consequent configure errors) in many packages. I don't have a clue why this happens. As I wrote in e-mail:
 
-```
-/nix/store/1nn46zq5b4mv6m8krjffzbrpzjngkviq-binutils-2.23.2/bin/ld: warning: libX11.so.6, needed by /nix/store/qykvkm3k35frzzfmhhgqhingvrpnmq8x-wxGTK-2.8.12.1/lib/libwx_gtk2u_adv-2.8.so, not found (try using -rpath or -rpath-link)
-```
+There are also some other very strange linking regressions against master, e.g.:
 
-Full build output: https://gist.github.com/falsifian/6428621
+http://hydra.nixos.org/job/nixpkgs/stdenv/popplerQt4.x86_64-linux
+http://hydra.nixos.org/job/nixpkgs/stdenv/amule.x86_64-linux
+(I've seen some others IIRC.)
 
-I'll look into this later if I have time.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/909
+I checked the poppler case, and the requested libraries _are_ found by ldd (as they are on RPATH), and interestingly they're reported as unused by ldd -u.
