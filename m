@@ -1,15 +1,15 @@
-From: "lovek323" <lovek323@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix texLiveFull on darwin
-Date: Wed, 04 Sep 2013 05:33:29 +0000
-Message-ID: <700.c23766969@nixpkgs.nixlore.dev>
-In-Reply-To: <700@nixpkgs.nixlore.dev>
-References: <700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Ledger 3: Update to latest git & fixes
+Date: Wed, 04 Sep 2013 09:08:36 +0000
+Message-ID: <911.merged.1378285716@nixpkgs.nixlore.dev>
+In-Reply-To: <911@nixpkgs.nixlore.dev>
+References: <911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/700#issuecomment-23766969
-X-GitHub-Login: lovek323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/911
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti: that's right, all fixed in 1.9
+Merged into master as e55c0bcaaa80cb0588563acc9c793a2d723e8eb7.
