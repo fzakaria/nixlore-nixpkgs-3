@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libreoffice: split help/translation files into separate derivation
-Date: Wed, 04 Sep 2013 18:05:13 +0000
-Message-ID: <899.c23810720@nixpkgs.nixlore.dev>
-In-Reply-To: <899@nixpkgs.nixlore.dev>
-References: <899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix broken perl packages
+Date: Wed, 04 Sep 2013 18:24:45 +0000
+Message-ID: <906.c23812155@nixpkgs.nixlore.dev>
+In-Reply-To: <906@nixpkgs.nixlore.dev>
+References: <906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/899#issuecomment-23810720
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/906#issuecomment-23812155
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bluescreen303: you can't do separate builds with multiple-output derivations... it's all or nothing. Unfortunately, the only advantage of multiple-outputs is that you can GC some parts afterwards, or when using substitutes.
+@ivan: backpan.perl.org claims to have all the old modules (and it is in our mirror list). I guess they don't keep their promise?
+
+Visiting backpan.perl.org... maybe only "authors/id/" is supported, not "modules/by-module"?
+
+http://www.cpan.org/misc/cpan-faq.html#Where_older_Perl
