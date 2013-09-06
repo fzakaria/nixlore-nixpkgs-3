@@ -1,21 +1,17 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Adding FriBID browser plugin
-Date: Fri, 06 Sep 2013 04:34:02 +0000
-Message-ID: <918.c23918316@nixpkgs.nixlore.dev>
-In-Reply-To: <918@nixpkgs.nixlore.dev>
-References: <918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Make coreutils build on osx 10.0.8
+Date: Fri, 06 Sep 2013 07:55:59 +0000
+Message-ID: <902.c23924594@nixpkgs.nixlore.dev>
+In-Reply-To: <902@nixpkgs.nixlore.dev>
+References: <902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/918#issuecomment-23918316
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/902#issuecomment-23924594
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since I don't expect any of the nixpkgs:ers to have a BankID, the easiest way
-to verify that it is working is to install and restart your browser and point
-it to the Swedish tax agency common login:
+Oh, I somehow missed this request. It looks like some impurity (some compilers/libs going through OK). It was accepted upstream, so I see no problem with it. It's a stdenv rebuild for darwin, but I agree it's fit for master straightaway (I'll restrict it to cause no rebuilds on other platforms).
 
-https://ssop1.skatteverket.se/za/za_ssofront/d/login/action
-
-And if you get a little window it means it's working. Just press cancel.
+One more thing before pushing: is it still the case that coreutils-8.21 don't build on darwin and we have to use 8.19?
