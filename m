@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Phreedom" <Phreedom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Make coreutils build on osx 10.0.8
-Date: Fri, 06 Sep 2013 07:55:59 +0000
-Message-ID: <902.c23924594@nixpkgs.nixlore.dev>
-In-Reply-To: <902@nixpkgs.nixlore.dev>
-References: <902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.ack: fix build on darwin
+Date: Fri, 06 Sep 2013 08:02:43 +0000
+Message-ID: <921.merged.1378454563@nixpkgs.nixlore.dev>
+In-Reply-To: <921@nixpkgs.nixlore.dev>
+References: <921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/902#issuecomment-23924594
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/921
+X-GitHub-Login: Phreedom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I somehow missed this request. It looks like some impurity (some compilers/libs going through OK). It was accepted upstream, so I see no problem with it. It's a stdenv rebuild for darwin, but I agree it's fit for master straightaway (I'll restrict it to cause no rebuilds on other platforms).
-
-One more thing before pushing: is it still the case that coreutils-8.21 don't build on darwin and we have to use 8.19?
+Merged into master as c3ab563e477dfe941ce3137db7aa752e0cd9ba2d.
