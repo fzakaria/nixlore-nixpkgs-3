@@ -1,17 +1,19 @@
-From: "the-kenny" <the-kenny@users.noreply.github.com>
+From: "lovek323" <lovek323@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dwarf-fortress does not run
-Date: Sat, 07 Sep 2013 00:16:23 +0000
-Message-ID: <710.c23977188@nixpkgs.nixlore.dev>
-In-Reply-To: <710@nixpkgs.nixlore.dev>
-References: <710@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacs24: fix build on darwin
+Date: Sat, 07 Sep 2013 00:29:10 +0000
+Message-ID: <932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/710#issuecomment-23977188
-X-GitHub-Login: the-kenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/932
+X-GitHub-Login: lovek323
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I implemented a workaround (and updated to the latest version) in https://github.com/the-kenny/nixpkgs/tree/dwarves
+Fixes http://hydra.nixos.org/build/5782192
 
-Can you try if it works for you?
+Probably fixes the `emacs24Packages` builds too.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/932
+base-commit: 138c42b5e3c32197981b0d5331703ea6088f981c
