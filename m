@@ -1,38 +1,41 @@
 From: "Danie Roux" <danie@danieroux.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] coreutils: 8.20 does build on Darwin
-Date: Sat, 07 Sep 2013 14:46:18 +0000
-Message-ID: <939.patch.535ce1318cf7@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] gettext: Guard against compiler not supporting __builtin_stpncpy
+Date: Sat, 07 Sep 2013 14:46:19 +0000
+Message-ID: <939.patch.22d29b2ace19@nixpkgs.nixlore.dev>
 In-Reply-To: <939@nixpkgs.nixlore.dev>
 References: <939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/939/commits/535ce1318cf76df7abfffcfbd09060c009b57b66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/939/commits/22d29b2ace19282235b95b706a46c0fb6fd6bf2a
 X-GitHub-Login: danieroux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Where gcc is:
+From https://lists.macosforge.org/pipermail/macports-dev/2011-July/015263.html:
 
-i686-apple-darwin11-llvm-gcc-4.2 (GCC) 4.2.1 (Based on Apple Inc. build 5658) (LLVM build 2336.11.00)
+5) Building with a compiler that doesn't support newer __builtins
+
+If your port uses MacPorts compilers rather than the default compiler,
+you may run into trouble with string functions.  You'll see errors at
+link time about undefined __builtin_* functions.  If this happens, you
+may want to compile with -D_FORTIFY_SOURCE=0 to tell the headers to
+use unfortified versions which do not use compiler builtins.
 ---
- pkgs/top-level/all-packages.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+ pkgs/development/libraries/gettext/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 21a3a3c87d00..949c6ff77c92 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -657,11 +657,7 @@ let
+diff --git a/pkgs/development/libraries/gettext/default.nix b/pkgs/development/libraries/gettext/default.nix
+index 5468c9f2336d..dbc17ffa1bb2 100644
+--- a/pkgs/development/libraries/gettext/default.nix
++++ b/pkgs/development/libraries/gettext/default.nix
+@@ -19,6 +19,9 @@ stdenv.mkDerivation (rec {
+             "--config-cache"
+           ]);
  
-   convmv = callPackage ../tools/misc/convmv { };
- 
--  coreutils = (if stdenv.isDarwin then
--      # 8.20 doesn't build on Darwin
--      callPackage ../tools/misc/coreutils/8.19.nix
--    else
--      callPackage ../tools/misc/coreutils)
-+  coreutils = callPackage ../tools/misc/coreutils
-     {
-       # TODO: Add ACL support for cross-Linux.
-       aclSupport = crossSystem == null && stdenv.isLinux;
++  makeFlags = stdenv.lib.optionalString stdenv.isDarwin
++    "CFLAGS=-D_FORTIFY_SOURCE=0";
++
+   # On cross building, gettext supposes that the wchar.h from libc
+   # does not fulfill gettext needs, so it tries to work with its
+   # own wchar.h file, which does not cope well with the system's
