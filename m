@@ -1,57 +1,42 @@
 From: "Jason \"Don\" O'Conal" <lovek323@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.powerline: update to latest develop
-Date: Sun, 08 Sep 2013 01:18:47 +0000
-Message-ID: <945.patch.d3d09337979b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vimPlugins.syntastic: update to 3.1.0
+Date: Sun, 08 Sep 2013 01:18:48 +0000
+Message-ID: <945.patch.b240ac3eea02@nixpkgs.nixlore.dev>
 In-Reply-To: <945@nixpkgs.nixlore.dev>
 References: <945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/945/commits/d3d09337979b6ede1d0f921647eb7688e033a3cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/945/commits/b240ac3eea022f38293c22c1753e829bcc975651
 X-GitHub-Login: lovek323
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+ pkgs/misc/vim-plugins/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fc54f79ebb3e..5104adb80427 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3890,13 +3890,13 @@ pythonPackages = modules // import ./python-packages-generated.nix {
+diff --git a/pkgs/misc/vim-plugins/default.nix b/pkgs/misc/vim-plugins/default.nix
+index 8758475f347e..9e81b898e667 100644
+--- a/pkgs/misc/vim-plugins/default.nix
++++ b/pkgs/misc/vim-plugins/default.nix
+@@ -145,12 +145,15 @@ in
+     };
+   };
  
- 
-   powerline = buildPythonPackage rec {
--    rev = "72ea6730ead85fc19b983bd70173d15e6caa4965";
-+    rev  = "db80fc95ed01d2c559c4bdc7da8514ed3cc7fcd9";
-     name = "powerline-beta_${rev}";
- 
+-  syntastic = simpleDerivation {
+-    name = "vim-syntastic-3.0.0";
++  syntastic = simpleDerivation rec {
++    version = "3.1.0";
++    name    = "vim-syntastic-${version}";
++
      src = fetchurl {
--      url = "https://github.com/Lokaltog/powerline/tarball/${rev}";
--      name = "${name}.tar.bz";
--      sha256 = "08sr8ymhphh7rsn2gcmpdz3kzd04b7w3k4pc35h8w60jvg9i449s";
-+      url    = "https://github.com/Lokaltog/powerline/tarball/${rev}";
-+      name   = "${name}.tar.bz";
-+      sha256 = "1csd4vasy0avwfxrpdr61plj6k1nzf36f6qvd9kl15s3lnspsfaz";
+-      url = "https://github.com/scrooloose/syntastic/archive/3.0.0.tar.gz";
+-      sha256 = "0nf69wpa8qa7xcfvywy2khmazs4dn1i2nal9qwjh2bzrbwbbkdyl";
++      url    = "https://github.com/scrooloose/syntastic/archive/${version}.tar.gz";
++      sha256 = "155zfb5z0gmd1xrpna4varqf502lq0cr41gmxq5v71r6kmb7ql82";
      };
- 
-     propagatedBuildInputs = [ pkgs.git pkgs.mercurial pkgs.bazaar pythonPackages.psutil pythonPackages.pygit2 ];
-@@ -3920,11 +3920,12 @@ pythonPackages = modules // import ./python-packages-generated.nix {
-       install -m644 "powerline/bindings/tmux/powerline.conf" "$out/share/tmux/powerline.conf"
-     '';
- 
--    meta = {
--      homepage = https://github.com/Lokaltog/powerline;
-+    meta = with stdenv.lib; {
-+      homepage    = https://github.com/Lokaltog/powerline;
-       description = "The ultimate statusline/prompt utility.";
--      license = with stdenv.lib.licenses; mit;
--      platforms = with stdenv.lib.platforms; all;
-+      license     = licenses.mit;
-+      maintainers = with maintainers; [ lovek323 ];
-+      platforms   = platforms.all;
-     };
++
+     path = "syntastic";
    };
  
