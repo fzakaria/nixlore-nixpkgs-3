@@ -1,15 +1,15 @@
-From: "bluescreen303" <bluescreen303@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghc-mod: Wrap to call ghc-get-packages.sh first
-Date: Sun, 08 Sep 2013 13:53:14 +0000
-Message-ID: <910.merged.1378648394@nixpkgs.nixlore.dev>
-In-Reply-To: <910@nixpkgs.nixlore.dev>
-References: <910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Upower local libusb revert
+Date: Sun, 08 Sep 2013 14:38:36 +0000
+Message-ID: <942.c24021894@nixpkgs.nixlore.dev>
+In-Reply-To: <942@nixpkgs.nixlore.dev>
+References: <942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/910
-X-GitHub-Login: bluescreen303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/942#issuecomment-24021894
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa41e13ccf856a48d481850af35af7a38768369a.
+Pushed.
