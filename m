@@ -1,17 +1,41 @@
-From: "lovek323" <lovek323@users.noreply.github.com>
+From: "falsifian" <falsifian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Coreutils/gettext on darwin take 2
-Date: Wed, 11 Sep 2013 00:53:24 +0000
-Message-ID: <939.c24206076@nixpkgs.nixlore.dev>
-In-Reply-To: <939@nixpkgs.nixlore.dev>
-References: <939@nixpkgs.nixlore.dev>
+Subject: Re: binutils update to 2.23.2 breaks builds
+Date: Wed, 11 Sep 2013 06:47:11 +0000
+Message-ID: <909.c24216510@nixpkgs.nixlore.dev>
+In-Reply-To: <909@nixpkgs.nixlore.dev>
+References: <909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/939#issuecomment-24206076
-X-GitHub-Login: lovek323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/909#issuecomment-24216510
+X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat, @danieroux: Sorry I forgot to comment on this before. Everything works for me on this code, so let's merge it. :+1: 
+Reverting makes sense; if there was a good reason to update binutils, I guess we'll find out :-)
 
-EDIT: For clarity. I can get `gettext` compiling, but I'm still having trouble recompiling `gccApple`. This may be because I'm attempting to build nix 1.6. I'll comment when I know more.
+Here's the difference in the binutils ChangeLog between vesrions 2.23.1 and 2.23.2, if anyone finds it useful.
+```
+diff -r binutils_2.23.1/ChangeLog binutils_2.23.2/ChangeLog
+0a1,21
+> 2013-01-22  Alan Modra  <amodra@gmail.com>
+> 
+>       Apply mainline patches
+>       2012-09-04  H.J. Lu  <hongjiu.lu@intel.com>
+>       PR binutils/14493
+>       * readelf.c (get_symbol_index_type): Check bad section index.
+> 
+> 2013-01-07  Roland McGrath  <mcgrathr@google.com>
+> 
+>       * objcopy.c (deterministic): Make int rather than bfd_boolean,
+>       initialize to -1.
+>       (strip_options, copy_options): Add -U/--disable-deterministic-archives.
+>       (default_deterministic): New function.
+>       (strip_main, copy_main): Handle -U.  Call default_deterministic.
+>       (copy_usage, strip_usage): Describe -U.  Cite whether -D or -U is
+>       the default based on DEFAULT_AR_DETERMINISTIC.
+>       * doc/binutils.texi (objcopy, strip): Describe -U and effect of
+>       configure options on -D.
+> 
+>       * ar.c (default_deterministic): Comment fix.
+```
