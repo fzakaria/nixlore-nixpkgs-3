@@ -1,15 +1,15 @@
-From: "lovek323" <lovek323@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esniper: fix build on darwin
-Date: Thu, 12 Sep 2013 22:48:34 +0000
-Message-ID: <934.c24361851@nixpkgs.nixlore.dev>
-In-Reply-To: <934@nixpkgs.nixlore.dev>
-References: <934@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tinc: Update to 1.0.22
+Date: Fri, 13 Sep 2013 03:15:59 +0000
+Message-ID: <957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/934#issuecomment-24361851
-X-GitHub-Login: lovek323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/957
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti: Yeah, it's a bit confusing, but curl only needed to be rebuilt with `libssh2` for `esniper` (didn't fail this way on anything else).
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/957
+base-commit: 45b8a1b1ff447e7f8aff7e616ed480544bbd51c5
