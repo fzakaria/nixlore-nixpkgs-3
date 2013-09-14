@@ -1,30 +1,19 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "svanderburg" <svanderburg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] fhs-chrootenv: XDG_RUNTIME_DIR needed for pulseaudio
-Date: Sat, 14 Sep 2013 09:17:01 +0000
-Message-ID: <962.c24441491@nixpkgs.nixlore.dev>
+Date: Sat, 14 Sep 2013 11:45:08 +0000
+Message-ID: <962.c24443598@nixpkgs.nixlore.dev>
 In-Reply-To: <962@nixpkgs.nixlore.dev>
 References: <962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/962#issuecomment-24441491
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/962#issuecomment-24443598
+X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I like the build-fhs-chrootenv, but in the future we could run this in
-linux container and use systemd nspawn to start it. If systemd's nspawn is
-going to support user namespaces you could even run without your rootfs
-being root and only setuid set on nspawn. And you would't need that much
-code, because linux cointainers basiclly do what you did only in more
-secure manner.
+@aristidb The place where you put that environment variable is meant for "inheriting" stuff from the host system.
 
-On Sat, Sep 14, 2013 at 11:03 AM, Aristid Breitkreuz <
-notifications@github.com> wrote:
+If you need to set arbitrary environment variables, then there are two options. If they should be general to all generated chroot environments then add them to the profilePkg local variable in pkgs/build-support/build-fhs-chrootenv/default.nix
 
-> @edolstra https://github.com/edolstra
-> http://sandervanderburg.blogspot.nl/2013/09/composing-fhs-compatible-chroot.html:)
->
-> —
-> Reply to this email directly or view it on GitHubhttps://github.com/NixOS/nixpkgs/pull/962#issuecomment-24440964
-> .
+If an environment variable is application specific, the buildFHSChrootEnv{} function provides the 'profile' parameter that can be used for this. In pkgs/games/steam/chrootenv.nix, I use this to set stuff like the OpenGL driver paths and the location of fontconfig configuration file.
