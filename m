@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ocharles" <ocharles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] add mathematica version 9.0.0
-Date: Sun, 15 Sep 2013 15:23:11 +0000
-Message-ID: <968.c24473401@nixpkgs.nixlore.dev>
-In-Reply-To: <968@nixpkgs.nixlore.dev>
-References: <968@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.esqueleto: New expression
+Date: Sun, 15 Sep 2013 16:25:10 +0000
+Message-ID: <971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/968#issuecomment-24473401
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/971
+X-GitHub-Login: ocharles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At our school library they offered borrowing Mathematica for Win, Mac and Linux (it was 7.x, IIRC).
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/971
+base-commit: e5e3d47a68996c33fe7a56a20870d56b93efa6c4
