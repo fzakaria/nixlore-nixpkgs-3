@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvirt: update to 1.1.2
-Date: Sun, 15 Sep 2013 10:38:05 +0000
-Message-ID: <963.closed.1379241485@nixpkgs.nixlore.dev>
-In-Reply-To: <963@nixpkgs.nixlore.dev>
-References: <963@nixpkgs.nixlore.dev>
+Subject: Re: More purity in native stdenvs?
+Date: Sun, 15 Sep 2013 10:54:02 +0000
+Message-ID: <874.c24469323@nixpkgs.nixlore.dev>
+In-Reply-To: <874@nixpkgs.nixlore.dev>
+References: <874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/963
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/874#issuecomment-24469323
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I suspect that on darwin/freebsd it would be enough to take the generic non-native stdenv, only with native libc. That should be easy to try, but I don't have a clue if there is some other part which needs to be native on those platforms.
