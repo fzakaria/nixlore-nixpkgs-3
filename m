@@ -1,15 +1,16 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python-ipdbplugin: update to version 1.14
-Date: Sun, 15 Sep 2013 13:52:19 +0000
-Message-ID: <969.merged.1379253139@nixpkgs.nixlore.dev>
-In-Reply-To: <969@nixpkgs.nixlore.dev>
-References: <969@nixpkgs.nixlore.dev>
+Subject: Teamviewer 8: url doesn't include version and updates break the hash
+Date: Sun, 15 Sep 2013 14:30:46 +0000
+Message-ID: <970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/969
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/970
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5e3d47a68996c33fe7a56a20870d56b93efa6c4.
+I haven't found an url that contains version that is officially supported, no idea how we should handle that. Also need to check if it's redistributable.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/970
