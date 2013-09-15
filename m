@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] add mathematica version 9.0.0
-Date: Sun, 15 Sep 2013 12:49:33 +0000
-Message-ID: <968.c24470867@nixpkgs.nixlore.dev>
-In-Reply-To: <968@nixpkgs.nixlore.dev>
-References: <968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python-ipdbplugin: update to version 1.14
+Date: Sun, 15 Sep 2013 13:52:19 +0000
+Message-ID: <969.merged.1379253139@nixpkgs.nixlore.dev>
+In-Reply-To: <969@nixpkgs.nixlore.dev>
+References: <969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/968#issuecomment-24470867
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/969
+X-GitHub-Login: cillianderoiste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@coroa: Thanks for this pull! I don't have mathematica myself, but I appreciate your effort.
+Merged into master as e5e3d47a68996c33fe7a56a20870d56b93efa6c4.
