@@ -1,15 +1,15 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-* tools print "FOO" on stdenv-updates branch for no apparent reason
-Date: Mon, 16 Sep 2013 09:53:14 +0000
-Message-ID: <977.closed.1379325194@nixpkgs.nixlore.dev>
-In-Reply-To: <977@nixpkgs.nixlore.dev>
-References: <977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simple backup test suite, bup: enable make test
+Date: Mon, 16 Sep 2013 09:54:16 +0000
+Message-ID: <967.c24499352@nixpkgs.nixlore.dev>
+In-Reply-To: <967@nixpkgs.nixlore.dev>
+References: <967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/967#issuecomment-24499352
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I am sorry, but I don't think that this expression is particularly "easy to read".
