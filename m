@@ -1,25 +1,17 @@
-From: "MarcWeber" <MarcWeber@users.noreply.github.com>
+From: "ocharles" <ocharles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simple backup test suite, bup: enable make test
-Date: Mon, 16 Sep 2013 12:22:03 +0000
-Message-ID: <967.c24505808@nixpkgs.nixlore.dev>
-In-Reply-To: <967@nixpkgs.nixlore.dev>
-References: <967@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages: Add ocharles to maintainers for all packages he's contributed
+Date: Mon, 16 Sep 2013 12:23:32 +0000
+Message-ID: <979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/967#issuecomment-24505808
-X-GitHub-Login: MarcWeber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/979
+X-GitHub-Login: ocharles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@offlinehacker: Take the time and implement it. and submit a patch request.
-The way I implemented it test fails early.
-If the test fails it will not install. And that's a nice property, isn't it?
-Moreover the overhead in maintaining it might
-be bigger, because you have to run/test multiple things.
+I wrote all these expressions - it's only fair I maintain them! I've also added a 'platforms' attribute so this builds on Hydra. I have a fairly large environment that I use with `nix-shell` which I periodically end up garbage collecting - so I'd like to run from a binary cache if possible.
 
-I'm getting tired. If you think differently close this issue.
-You can always get the code from my github page.
-Its not important enough to me. I just thought other people
-might have the same desire:
-Be more certain about having a working backup system.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/979
+base-commit: 72c42d898738a29e2f132bc9eff6d6178457e2f7
