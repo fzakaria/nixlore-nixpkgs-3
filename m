@@ -1,104 +1,67 @@
-From: "Jason \"Don\" O'Conal" <lovek323@gmail.com>
+From: "MarcWeber" <MarcWeber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.vimshell: add expression
-Date: Mon, 16 Sep 2013 11:42:17 +0000
-Message-ID: <978.patch.0ab8f80d9bfe@nixpkgs.nixlore.dev>
-In-Reply-To: <978@nixpkgs.nixlore.dev>
-References: <978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simple backup test suite, bup: enable make test
+Date: Mon, 16 Sep 2013 11:47:18 +0000
+Message-ID: <967.c24504294@nixpkgs.nixlore.dev>
+In-Reply-To: <967@nixpkgs.nixlore.dev>
+References: <967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/978/commits/0ab8f80d9bfe722a0d67741464509775f4073070
-X-GitHub-Login: lovek323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/967#issuecomment-24504294
+X-GitHub-Login: MarcWeber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/default.nix | 60 +++++++++++++++++++++++++++++--
- 1 file changed, 57 insertions(+), 3 deletions(-)
+Excerpts from Peter Simons's message of Mon Sep 16 11:54:19 +0200 2013:
 
-diff --git a/pkgs/misc/vim-plugins/default.nix b/pkgs/misc/vim-plugins/default.nix
-index af4363f9217e..4fc807acbe9e 100644
---- a/pkgs/misc/vim-plugins/default.nix
-+++ b/pkgs/misc/vim-plugins/default.nix
-@@ -1,4 +1,4 @@
--{ fetchurl, stdenv, python, cmake, vim, perl, ruby, unzip }:
-+{ fetchurl, stdenv, python, cmake, vim, perl, ruby, unzip, which }:
- 
- /*
- About Vim and plugins
-@@ -90,14 +90,13 @@ let vimHelpTags = ''
-     installPhase = ''
-       target=$out/vim-plugins/$path
-       ensureDir $out/vim-plugins
--      ls -l
-       cp -r . $target
-       ${vimHelpTags}
-       vimHelpTags $target
-     '';
-   });
- 
--in
-+in rec
- 
- {
- 
-@@ -251,4 +250,59 @@ in
-     path = "xdebug";
-     postInstall = false;
-   };
-+
-+  vimshell = simpleDerivation rec {
-+    version = "9.2";
-+    name = "vimshell-${version}";
-+
-+    meta = with stdenv.lib; {
-+      description = "";
-+      homepage    = "https://github.com/Shougo/vimshell.vim";
-+      license     = licenses.gpl3;
-+      maintainers = with maintainers; [ lovek323 ];
-+      platforms   = platforms.unix;
-+    };
-+
-+    src = fetchurl {
-+      url    = "https://github.com/Shougo/vimshell.vim/archive/ver.${version}.tar.gz";
-+      sha256 = "1pbwxdhpv6pr09b6hwkgy7grpmpwlqpsgsawl38r40q6yib8zb4a";
-+    };
-+
-+    buildInputs = [ vimproc ];
-+
-+    preBuild = ''
-+      sed -ie '1 i\
-+      set runtimepath+=${vimproc}/vim-plugins/vimproc\
-+      ' autoload/vimshell.vim
-+    '';
-+
-+    path = "vimshell";
-+  };
-+
-+  vimproc = simpleDerivation rec {
-+    version = "5cf4c6bfe9bf0649159b5648d736d54c96e99b3e";
-+    name    = "vimproc-${version}";
-+
-+    meta = with stdenv.lib; {
-+      description = "An asynchronous execution library for vim";
-+      homepage    = "https://github.com/Shougo/vimproc.vim";
-+      license     = licenses.gpl3;
-+      maintainers = with maintainers; [ lovek323 ];
-+      platforms   = platforms.unix;
-+    };
-+
-+    src = fetchurl {
-+      url    = "${meta.homepage}/archive/${version}.tar.gz";
-+      sha256 = "0f76mc7v3656sf9syaq1rxzk3dqz6i5w190wgj15sjjnapzd956p";
-+    };
-+
-+    buildInputs = [ which ];
-+
-+    buildPhase = ''
-+      sed -i 's/vimproc_mac\.so/vimproc_unix\.so/' autoload/vimproc.vim
-+      make -f make_unix.mak
-+    '';
-+
-+    path = "vimproc";
-+  };
- }
+> I am sorry, but I don't think that this expression is particularly
+> "easy to read".
+> AGAIN. I didn't ask you to judge the easiness of reading of this
+> expression. Once you understand the concept once it is easy to read:
+
+{ 
+  ver1 = {
+    items
+  }
+  ver2 = {
+    items  such as buildInputs
+  }
+{
+  // shared items such as buildInputs, meta, and the like
+}
+
+names like preConfigure, buildInputs etc get merged automatically.
+
+But I'm not up to discsussing this again. I've been agreeing on
+this running the risk getting out of control in complicated cases.
+And I commented it accordingly. Having duplicate code can also become a
+mess.
+
+Everybody new to this topic can read up details here:
+(start by reading at "Its still true" which is probably the most
+complete write up):
+https://github.com/NixOS/nixpkgs/pull/310
+
+Opninions are different, some people think C is easier than Haskell.
+Other think something else. I don't care.
+
+I asked you to compile it once on your machine to test the 
+"make check" which was the cause you asked for reverting my first
+commit.
+
+I'd like to focus on this common sense:
+- running one or two test suites is better than running none.
+
+And I'd like to limit my collaboration to this topic.
+I've talked that you can discuss the style with me.
+But _first_ stop blocking improvements and do your task:
+Compile it once and see whether you have a problem because it was
+you requesting that this gets resolved - but you in fact
+prevented me from doing so be causing the revert without
+making it possible to cause one rebuild on hydra first.
+
+I hope that everybody agrees that having a test case is more important
+than a minor style detail.
+
+Thanks
+Marc Weber
