@@ -1,15 +1,19 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "lovek323" <lovek323@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simple backup test suite, bup: enable make test
-Date: Mon, 16 Sep 2013 14:52:14 +0000
-Message-ID: <967.c24515686@nixpkgs.nixlore.dev>
-In-Reply-To: <967@nixpkgs.nixlore.dev>
-References: <967@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] expect: fix build on freebsd
+Date: Mon, 16 Sep 2013 23:38:10 +0000
+Message-ID: <981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/967#issuecomment-24515686
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/981
+X-GitHub-Login: lovek323
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The best way to move on is for you to submit that test case code upstream so that it's integrated into the bup regression test suite.
+I am not sure if this will resolve any of the builds that are failing on hydra, but I couldn't get `expect` to build on FreeBSD 9.1 (x86_64). It was a simple library naming problem.
+
+If anyone wants me to try building something that depends on `expect`, let me know.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/981
+base-commit: 1d8a998c691bc8df2409b21e04e7956ba741e076
