@@ -1,15 +1,19 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Adding FriBID browser plugin
-Date: Tue, 17 Sep 2013 07:30:31 +0000
-Message-ID: <918.c24568933@nixpkgs.nixlore.dev>
-In-Reply-To: <918@nixpkgs.nixlore.dev>
-References: <918@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages: add list-tries
+Date: Tue, 17 Sep 2013 13:34:37 +0000
+Message-ID: <983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/918#issuecomment-24568933
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/983
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think you also need to modify `wrapFirefox` in `all-packages.nix` to include the plugin. Did you test yourself?
+via cabal2nix
+
+I'm not sure if there's some naming convention for the haskell attributes.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/983
+base-commit: 0b351e964ec98785ac1b1ee481f41836df0e8140
