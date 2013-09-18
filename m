@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vim_configurable (7.4): fix build on darwin
-Date: Wed, 18 Sep 2013 20:02:59 +0000
-Message-ID: <912.c24694689@nixpkgs.nixlore.dev>
-In-Reply-To: <912@nixpkgs.nixlore.dev>
-References: <912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Disable tests for perlPackages.ack
+Date: Wed, 18 Sep 2013 23:34:19 +0000
+Message-ID: <973.merged.1379547259@nixpkgs.nixlore.dev>
+In-Reply-To: <973@nixpkgs.nixlore.dev>
+References: <973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/912#issuecomment-24694689
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/973
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested the build. Squashed and pushed.
+Merged into master as 42c2a579a79e75b06f134a546bef5063b8fc4c2d.
