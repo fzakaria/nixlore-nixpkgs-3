@@ -1,41 +1,47 @@
 From: "Jaka Hudoklin" <jakahudoklin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/14] pythonPackages.psutil: update to 1.0.1
-Date: Fri, 20 Sep 2013 16:31:11 +0000
-Message-ID: <994.patch.eefb56ffbf33@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/14] pythonPackages: add wand, ctypes-based simple MagickWand API binding for Python
+Date: Fri, 20 Sep 2013 16:31:12 +0000
+Message-ID: <994.patch.cf6ff3a8a3fd@nixpkgs.nixlore.dev>
 In-Reply-To: <994@nixpkgs.nixlore.dev>
 References: <994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/994/commits/eefb56ffbf339b8d55bc464fd6c76013c8761b91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/994/commits/cf6ff3a8a3fdb36864c10e85a9a964ef331db025
 X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/top-level/python-packages.nix | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 224b551d86e5..aaefcc0830fd 100644
+index aaefcc0830fd..e3c635ea7b4b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4223,13 +4223,16 @@ pythonPackages = modules // import ./python-packages-generated.nix {
+@@ -6233,6 +6233,24 @@ pythonPackages = modules // import ./python-packages-generated.nix {
+   };
  
  
-   psutil = buildPythonPackage rec {
--    name = "psutil-0.6.1";
-+    name = "psutil-1.0.1";
- 
-     src = fetchurl {
-       url = "http://psutil.googlecode.com/files/${name}.tar.gz";
--      sha256 = "0vqarv63jqzghr4fi1fqdbvg847fq2gqdj8dzc3x59f9b36a8rfn";
-+      sha256 = "1zrzh7hi0f79sf9axwrw3c2kl86qs72kvx8xbbrdwlp39rfa1i1f";
-     };
- 
-+    # failed tests: https://code.google.com/p/psutil/issues/detail?id=434
-+    doCheck = false;
++  wand = buildPythonPackage rec {
++    name = "Wand-0.3.5";
 +
-     meta = {
-       description = "Process and system utilization information interface for python";
-       homepage = http://code.google.com/p/psutil/;
++    src = fetchurl {
++      url = "https://pypi.python.org/packages/source/W/Wand/${name}.tar.gz";
++      md5 = "10bab03bf86ce8da2a95a3b15197ae2e";
++    };
++
++    buildInputs = [ pkgs.imagemagick pytest psutil memory_profiler pytest_xdist ];
++
++    meta = {
++      description = "Ctypes-based simple MagickWand API binding for Python";
++      homepage = http://wand-py.org/;
++      platforms = stdenv.lib.platforms.all;
++    };
++  };
++
++
+   webob = buildPythonPackage rec {
+     version = "1.2.3";
+     name = "webob-${version}";
