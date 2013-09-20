@@ -1,43 +1,41 @@
 From: "Jaka Hudoklin" <jakahudoklin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/14] pythonPackages: add sphinxcontrib_http
-Date: Fri, 20 Sep 2013 16:31:18 +0000
-Message-ID: <994.patch.9aa2a1651808@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/14] pythonPackages: add sphinx_pypi_upload
+Date: Fri, 20 Sep 2013 16:31:19 +0000
+Message-ID: <994.patch.675f293a81fc@nixpkgs.nixlore.dev>
 In-Reply-To: <994@nixpkgs.nixlore.dev>
 References: <994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/994/commits/9aa2a1651808ed3af500723718afddf2b50a8f42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/994/commits/675f293a81fccceaa94161d1fa09134033b89338
 X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
+ pkgs/top-level/python-packages.nix | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1fa5154102b9..cc7298e31ba6 100644
+index cc7298e31ba6..f9d25087535e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5787,6 +5787,26 @@ pythonPackages = modules // import ./python-packages-generated.nix {
+@@ -5807,6 +5807,24 @@ pythonPackages = modules // import ./python-packages-generated.nix {
    });
  
  
-+  sphinxcontrib_httpdomain = buildPythonPackage (rec {
-+    name = "sphinxcontrib-httpdomain-1.1.9";
++  sphinx_pypi_upload = buildPythonPackage (rec {
++    name = "Sphinx-PyPI-upload-0.2.1";
 +
 +    src = fetchurl {
-+      url = "https://pypi.python.org/packages/source/s/sphinxcontrib-httpdomain/${name}.tar.gz";
-+      md5 = "0f63aea612cc9e0b55a6c39e5b0f87b7";
++      url = "https://pypi.python.org/packages/source/S/Sphinx-PyPI-upload/${name}.tar.gz";
++      md5 = "b9f1df5c8443197e4d49abbba1cfddc4";
 +    };
 +
-+    propagatedBuildInputs = [sphinx];
-+
 +    meta = {
-+      description = "Provides a Sphinx domain for describing RESTful HTTP APIs";
++      description = "Setuptools command for uploading Sphinx documentation to PyPI";
 +
-+      homepage = http://bitbucket.org/birkenfeld/sphinx-contrib;
++      homepage = http://bitbucket.org/jezdez/sphinx-pypi-upload/;
 +
 +      license = "BSD";
 +    };
