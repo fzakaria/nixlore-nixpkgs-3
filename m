@@ -1,48 +1,46 @@
 From: "Jaka Hudoklin" <jakahudoklin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/14] pythonPackages: add alembic, database migration tool for SQLAlchemy
-Date: Fri, 20 Sep 2013 16:31:07 +0000
-Message-ID: <994.patch.9b55a4ebe14e@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/14] pythonPackages: add execnet, rapid multi-Python deployment
+Date: Fri, 20 Sep 2013 16:31:08 +0000
+Message-ID: <994.patch.e830be665b98@nixpkgs.nixlore.dev>
 In-Reply-To: <994@nixpkgs.nixlore.dev>
 References: <994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/994/commits/9b55a4ebe14e63fe232276c50b96995100790cf5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/994/commits/e830be665b989243514059444e697f65d9889bac
 X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+ pkgs/top-level/python-packages.nix | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index eae050f0b86d..073f11628579 100644
+index 073f11628579..56ed411f8976 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -214,6 +214,25 @@ pythonPackages = modules // import ./python-packages-generated.nix {
+@@ -1345,6 +1345,23 @@ pythonPackages = modules // import ./python-packages-generated.nix {
    };
  
  
-+  alembic = buildPythonPackage rec {
-+    name = "alembic-0.6.0";
++  execnet = buildPythonPackage rec {
++    name = "execnet-1.1";
 +
 +    src = fetchurl {
-+      url = "https://pypi.python.org/packages/source/a/alembic/${name}.tar.gz";
-+      md5 = "084fe81b48ebae43b0f6031af68a03d6";
++      url = "https://pypi.python.org/packages/source/e/execnet/${name}.zip";
++      md5 = "be885ccd9612966bb81839670d2da099";
 +    };
 +
-+    buildInputs = [ nose ];
-+    propagatedBuildInputs = [ Mako sqlalchemy ];
++    buildInputs = [ pkgs.unzip ];
 +
 +    meta = {
-+      homepage = http://bitbucket.org/zzzeek/alembic;
-+      description = "A database migration tool for SQLAlchemy.";
-+      license = stdenv.lib.licenses.mit;
++      description = "rapid multi-Python deployment";
++      license = stdenv.lib.licenses.gpl2;
 +    };
 +  };
 +
 +
-   almir = buildPythonPackage rec {
-     name = "almir-0.1.8";
- 
+   fabric = buildPythonPackage rec {
+     name = "fabric-1.6.1";
+     src = fetchurl {
