@@ -1,15 +1,15 @@
-From: "rickynils" <rickynils@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkpasswd: Update to 5.0.26
-Date: Fri, 20 Sep 2013 09:55:08 +0000
-Message-ID: <993.merged.1379670908@nixpkgs.nixlore.dev>
-In-Reply-To: <993@nixpkgs.nixlore.dev>
-References: <993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Re-implement python-wrapper with buildEnv.
+Date: Fri, 20 Sep 2013 13:58:09 +0000
+Message-ID: <834.c24811990@nixpkgs.nixlore.dev>
+In-Reply-To: <834@nixpkgs.nixlore.dev>
+References: <834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/993
-X-GitHub-Login: rickynils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/834#issuecomment-24811990
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db17b115efa31c0ab0f35db87a480caf8a40b902.
+FYI: I plan to merge this patch in a day or two.
