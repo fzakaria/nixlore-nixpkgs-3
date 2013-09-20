@@ -1,40 +1,94 @@
 From: "Marc Weber" <marco-oweber@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] gnome-autogen.sh: make check_m4macros aware of ACLOCAL_PATH
-Date: Fri, 20 Sep 2013 20:04:48 +0000
-Message-ID: <996.patch.89866597cc27@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] Adding dispcalgui. one GUI for colorhug
+Date: Fri, 20 Sep 2013 20:04:49 +0000
+Message-ID: <996.patch.450d28cbc867@nixpkgs.nixlore.dev>
 In-Reply-To: <996@nixpkgs.nixlore.dev>
 References: <996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/996/commits/89866597cc271c26ff4897b8e8f1725ed8fa460d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/996/commits/450d28cbc867d9b4b21fc1a18c298b270b32225c
 X-GitHub-Login: MarcWeber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-2/platform/gnome-common/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/tools/graphics/dispcalgui/default.nix | 55 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 +
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/tools/graphics/dispcalgui/default.nix
 
-diff --git a/pkgs/desktops/gnome-2/platform/gnome-common/default.nix b/pkgs/desktops/gnome-2/platform/gnome-common/default.nix
-index 548783abf793..929ed44b7529 100644
---- a/pkgs/desktops/gnome-2/platform/gnome-common/default.nix
-+++ b/pkgs/desktops/gnome-2/platform/gnome-common/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl_gnome }:
-+{ stdenv, fetchurl, fetchurl_gnome, which }:
+diff --git a/pkgs/tools/graphics/dispcalgui/default.nix b/pkgs/tools/graphics/dispcalgui/default.nix
+new file mode 100644
+index 000000000000..4c60dac8953c
+--- /dev/null
++++ b/pkgs/tools/graphics/dispcalgui/default.nix
+@@ -0,0 +1,55 @@
++{stdenv, fetchurl, fetchsvn, pythonPackages, xorg, pkgconfig, makeWrapper, argyllcms}:
++
++pythonPackages.buildPythonPackage {
++
++  # REGION AUTO UPDATE: { name="dispcalgui"; type="svn"; url="svn://svn.code.sf.net/p/dispcalgui/code/trunk"; }
++  src = (fetchurl { url = "http://mawercer.de/~nix/repos/dispcalgui-svn-1425.tar.bz2"; sha256 = "9e07c59c9d6bc6162eddad44bd5c6241ea46136e48683183d57d8cc00ee78d87"; });
++  name = "dispcalgui-svn-1425";
++  # END
++
++  # name = "dispcal-gui";
++  # src = fetchsvn {
++  #   url = "svn://svn.code.sf.net/p/dispcalgui/code/trunk";
++  #   rev = "HEAD";
++  #   sha256 = "1ky6iq2mddlz5bav9py45fcjmmh1d52sgk8974b2pngjm5ryamrp";
++  # };
++
++  doCheck = false;
++
++  preConfigure = ''
++    mkdir home
++    export HOME=`pwd`/home
++    sed -i 's@X11/extensions/dpms.h@xcb/dpms.h@' dispcalGUI/RealDisplaySizeMM.c
++    sed -i "s@/etc/udev/rules.d@$out/etc/udev/rules.d@" setup.py dispcalGUI/setup.py
++
++    # make it always look for argyllcms binaries in the argyllcms/bin store path
++    sed -i 's@""" Find a single Argyll utility. Return the full path. """@return "'${argyllcms}'/bin/%s" % name@' dispcalGUI/worker.py
++  '';
++
++  buildInputs = [
++    pkgconfig
++    xorg.libX11
++    xorg.libXxf86vm
++    xorg.libxcb
++    xorg.libXinerama
++    xorg.libXrandr
++    xorg.libXrender
++
++    makeWrapper
++    pythonPackages.numpy
++    pythonPackages.wxPython
++  ];
++
++  postInstall = ''
++    wrapProgram $out/bin/dispcalGUI \
++      --prefix PYTHONPATH ":" $PYTHONPATH
++  '';
++
++  meta = {
++    description = "Open Source Display Calibration and Characterization powered by Argyll CMS";
++    homepage = http://dispcalgui.hoech.net/;
++    license = stdenv.lib.licenses.gpl3Plus;
++    maintainers = [stdenv.lib.maintainers.marcweber];
++    platforms = stdenv.lib.platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2db066ac23db..ac54067cc22e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3473,6 +3473,8 @@ let
  
- stdenv.mkDerivation rec {
-   name = src.pkgname;
-@@ -8,4 +8,11 @@ stdenv.mkDerivation rec {
-     major = "2"; minor = "34"; patchlevel = "0";
-     sha256 = "1pz13mpp09q5s3bikm8ml92s1g0scihsm4iipqv1ql3mp6d4z73s";
-   };
+   ddd = callPackage ../development/tools/misc/ddd { };
+ 
++  dispcalgui = callPackage ../tools/graphics/dispcalgui { };
 +
-+  propagatedBuildInputs = [ which ]; # autogen.sh which is using gnome_common tends to require which
-+
-+  patches = [(fetchurl {
-+    url = "https://bug697543.bugzilla-attachments.gnome.org/attachment.cgi?id=240935";
-+    sha256 = "17abp7czfzirjm7qsn2czd03hdv9kbyhk3lkjxg2xsf5fky7z7jl";
-+  })];
- }
+   distcc = callPackage ../development/tools/misc/distcc { };
+ 
+   # distccWrapper: wrapper that works as gcc or g++
