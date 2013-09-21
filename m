@@ -1,67 +1,64 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] blockdiag: new package
-Date: Sat, 21 Sep 2013 19:20:52 +0000
-Message-ID: <999.patch.2f238d82a017@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] seqdiag: new package
+Date: Sat, 21 Sep 2013 19:20:53 +0000
+Message-ID: <999.patch.d048685af587@nixpkgs.nixlore.dev>
 In-Reply-To: <999@nixpkgs.nixlore.dev>
 References: <999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/999/commits/2f238d82a0172ab2bcc15ac03cee9085f93c22a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/999/commits/d048685af58795e9ee7ea5a636eb26b310ad9979
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Blockdiag generates block-diagram image from spec-text file (similar to
+Seqdiag generates sequence-diagram image from spec-text file (similar to
 Graphviz).
-
-Also add its needed dependencies, funcparserlib and webcolors.
 ---
- pkgs/top-level/all-packages.nix    |  2 +
- pkgs/top-level/python-packages.nix | 67 ++++++++++++++++++++++++++++++
- 2 files changed, 69 insertions(+)
+ pkgs/top-level/all-packages.nix    |  2 ++
+ pkgs/top-level/python-packages.nix | 27 +++++++++++++++++++++++++++
+ 2 files changed, 29 insertions(+)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 872ce6020358..bd22812316b7 100644
+index bd22812316b7..2cc690ff59c5 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -519,6 +519,8 @@ let
- 
-   bfr = callPackage ../tools/misc/bfr { };
- 
-+  blockdiag = pythonPackages.blockdiag;
-+
-   bmon = callPackage ../tools/misc/bmon { };
- 
-   boomerang = callPackage ../development/tools/boomerang {
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7c02e5c1f991..3c6d8b842797 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -491,6 +491,34 @@ pythonPackages = modules // import ./python-packages-generated.nix {
-     };
+@@ -1709,6 +1709,8 @@ let
+     inherit groff;
    };
  
++  seqdiag = pythonPackages.seqdiag;
 +
-+  blockdiag = buildPythonPackage rec {
-+    name = "blockdiag-1.2.4";
+   sg3_utils = callPackage ../tools/system/sg3_utils { };
+ 
+   sharutils = callPackage ../tools/archivers/sharutils { };
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3c6d8b842797..5c6354d6e3af 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5165,6 +5165,33 @@ pythonPackages = modules // import ./python-packages-generated.nix {
+   };
+ 
+ 
++  seqdiag = buildPythonPackage rec {
++    name = "seqdiag-0.8.2";
 +
 +    src = fetchurl {
-+      url = "https://pypi.python.org/packages/source/b/blockdiag/${name}.tar.gz";
-+      md5 = "244334f60cc10b0cb73b5df5279bcdd1";
++      url = "https://pypi.python.org/packages/source/s/seqdiag/${name}.tar.gz";
++      md5 = "61b3da29b5efaa89701b4db6d2d4d5fa";
 +    };
 +
 +    buildInputs = [ pep8 nose unittest2 docutils ];
 +
-+    propagatedBuildInputs = [ pil webcolors funcparserlib ];
++    propagatedBuildInputs = [ blockdiag ];
 +
-+    # One test fails:
++    # Some tests fail (because of missing input files?):
 +    #   ...
-+    #   FAIL: test_auto_font_detection (blockdiag.tests.test_boot_params.TestBootParams)
++    #   IOError: [Errno 2] No such file or directory: '/tmp/nix-build-python2.7-seqdiag-0.8.2.drv-0/seqdiag-0.8.2/src/seqdiag/tests/diagrams/separators.diag'
 +    doCheck = false;
 +
 +    meta = with stdenv.lib; {
-+      description = "Generate block-diagram image from spec-text file (similar to Graphviz)";
++      description = "Generate sequence-diagram image from spec-text file (similar to Graphviz)";
 +      homepage = http://blockdiag.com/;
 +      license = licenses.asl20;
 +      platforms = platforms.linux;
@@ -70,59 +67,6 @@ index 7c02e5c1f991..3c6d8b842797 100644
 +  };
 +
 +
-   bpython = buildPythonPackage rec {
-      name = "bpython-0.12";
-      src = fetchurl {
-@@ -1259,6 +1287,24 @@ pythonPackages = modules // import ./python-packages-generated.nix {
-     propagatedBuildInputs = [ sphinx ];
-   };
+   scipy = buildPythonPackage rec {
+     name = "scipy-0.9.0";
  
-+
-+  funcparserlib = buildPythonPackage rec {
-+    name = "funcparserlib-0.3.6";
-+
-+    src = fetchurl {
-+      url = "https://pypi.python.org/packages/source/f/funcparserlib/${name}.tar.gz";
-+      md5 = "3aba546bdad5d0826596910551ce37c0";
-+    };
-+
-+    meta = with stdenv.lib; {
-+      description = "Recursive descent parsing library based on functional combinators";
-+      homepage = https://code.google.com/p/funcparserlib/;
-+      license = licenses.mit;
-+      platforms = platforms.linux;
-+    };
-+  };
-+
-+
-   googlecl = buildPythonPackage rec {
-     version = "0.9.14";
-     name    = "googlecl-${version}";
-@@ -5975,6 +6021,27 @@ pythonPackages = modules // import ./python-packages-generated.nix {
-     };
-   };
- 
-+
-+  webcolors = buildPythonPackage rec {
-+    name = "webcolors-1.4";
-+
-+    src = fetchurl {
-+      url = "https://pypi.python.org/packages/source/w/webcolors/${name}.tar.gz";
-+      md5 = "35de9d785b5c04a9cc66a2eae0519254";
-+    };
-+
-+    # error: invalid command 'test'
-+    doCheck = false;
-+
-+    meta = with stdenv.lib; {
-+      description = "Library for working with color names/values defined by the HTML and CSS specifications";
-+      homepage = https://bitbucket.org/ubernostrum/webcolors/overview/;
-+      license = licenses.bsd3;
-+      platforms = platforms.linux;
-+    };
-+  };
-+
-+
-   webob = buildPythonPackage rec {
-     version = "1.2.3";
-     name = "webob-${version}";
