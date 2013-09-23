@@ -1,18 +1,18 @@
-From: "MarcWeber" <MarcWeber@users.noreply.github.com>
+From: "DriesVanDaele" <DriesVanDaele@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] expect: fix build on freebsd
-Date: Mon, 23 Sep 2013 11:33:59 +0000
-Message-ID: <981.c24913591@nixpkgs.nixlore.dev>
-In-Reply-To: <981@nixpkgs.nixlore.dev>
-References: <981@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] add the mpc (mpd cli client) package
+Date: Mon, 23 Sep 2013 13:50:49 +0000
+Message-ID: <1002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/981#issuecomment-24913591
-X-GitHub-Login: MarcWeber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1002
+X-GitHub-Login: DriesVanDaele
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Excerpts from Vladimír Čunát's message of Mon Sep 23 13:17:39 +0200 2013:
+- the package name 'mpc' was already spoken for in all-packages.nix, so I settled on 'mpc_cli'.
+- I suspect the preConfigure expression can be written in a better manner, but it's currently beyond my capabilities to do so myself. That expression is necessary in order to successfully compile the package, so it can't simply be omitted.
 
-> Ouch, my and @MarcWeber's commit styles are co-creating quite a spam in github PRs :-)
-> Should I change tg merge settings ? I'll think about it.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1002
+base-commit: 6fc9f0ee91f13e0614b99d7ef2e2aaaa5a864510
