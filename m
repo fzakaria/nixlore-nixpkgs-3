@@ -1,12 +1,12 @@
 From: "Dries Van Daele" <dries_van_daele@telenet.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] add the mpc (mpd cli client) package
-Date: Mon, 23 Sep 2013 13:50:50 +0000
-Message-ID: <1002.patch.3e4511b93382@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] add the mpc (mpd cli client) package
+Date: Mon, 23 Sep 2013 13:50:51 +0000
+Message-ID: <1002.patch.6b5cbfb310c9@nixpkgs.nixlore.dev>
 In-Reply-To: <1002@nixpkgs.nixlore.dev>
 References: <1002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1002/commits/3e4511b933820f1e90072e6873f973024788ea07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1002/commits/6b5cbfb310c967c71a2b2aed8de1e66199d7b325
 X-GitHub-Login: DriesVanDaele
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,8 +14,9 @@ Content-Transfer-Encoding: 8bit
 
 ---
  pkgs/applications/audio/mpc/default.nix | 26 +++++++++++++++++++++++++
+ pkgs/servers/mpd/clientlib.nix          | 10 +++++++++-
  pkgs/top-level/all-packages.nix         |  2 ++
- 2 files changed, 28 insertions(+)
+ 3 files changed, 37 insertions(+), 1 deletion(-)
  create mode 100755 pkgs/applications/audio/mpc/default.nix
 
 diff --git a/pkgs/applications/audio/mpc/default.nix b/pkgs/applications/audio/mpc/default.nix
@@ -51,6 +52,35 @@ index 000000000000..3a7571e38073
 +  };
 +}
 \ No newline at end of file
+diff --git a/pkgs/servers/mpd/clientlib.nix b/pkgs/servers/mpd/clientlib.nix
+index b10239e1b772..36d8a73df511 100644
+--- a/pkgs/servers/mpd/clientlib.nix
++++ b/pkgs/servers/mpd/clientlib.nix
+@@ -1,8 +1,11 @@
+ { stdenv, fetchurl, doxygen }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "2.8";
++
++
++  version = "${passthru.majorVersion}.${passthru.minorVersion}";
+   name = "libmpdclient-${version}";
++
+   src = fetchurl {
+     url = "http://www.musicpd.org/download/libmpdclient/2/${name}.tar.bz2";
+     sha256 = "1qwjkb56rsbk0hwhg7fl15d6sf580a19gh778zcdg374j4yym3hh";
+@@ -10,6 +13,11 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ doxygen ];
+ 
++  passthru = {
++    majorVersion = "2";
++    minorVersion = "8";
++  };
++
+   meta = {
+     description = "Client library for MPD (music player daemon)";
+     homepage = http://mpd.wikia.com/wiki/Music_Player_Daemon_Wiki;
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
 index 38dd85a22527..d577267fa6e5 100644
 --- a/pkgs/top-level/all-packages.nix
