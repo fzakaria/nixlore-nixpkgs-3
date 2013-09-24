@@ -1,15 +1,17 @@
-From: "DriesVanDaele" <DriesVanDaele@users.noreply.github.com>
+From: "cessationoftime" <cessationoftime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] add the mpc (mpd cli client) package
-Date: Mon, 23 Sep 2013 22:19:01 +0000
-Message-ID: <1002.c24960151@nixpkgs.nixlore.dev>
-In-Reply-To: <1002@nixpkgs.nixlore.dev>
-References: <1002@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix broken links
+Date: Tue, 24 Sep 2013 03:02:24 +0000
+Message-ID: <1004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1002#issuecomment-24960151
-X-GitHub-Login: DriesVanDaele
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1004
+X-GitHub-Login: cessationoftime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added myself as maintainer. I had to split the version number up into major and minor, as the version is 2.8, but the shared object had suffix 2.0.8
+Fix links to Nix expressions for: GMP, Apache HTTPD, Thunderbird
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1004
+base-commit: 8f7545c45b0f48313e122fef16de4a5900b9cb7e
