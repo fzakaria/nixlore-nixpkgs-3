@@ -1,15 +1,17 @@
 From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernel: move XFS_FS to extra kernel config, add additional platform with USER_NS support
-Date: Tue, 24 Sep 2013 16:16:22 +0000
-Message-ID: <1006.closed.1380039382@nixpkgs.nixlore.dev>
-In-Reply-To: <1006@nixpkgs.nixlore.dev>
-References: <1006@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Python packages/fixes
+Date: Tue, 24 Sep 2013 19:48:01 +0000
+Message-ID: <1007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1007
 X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This fixes two of my old python packages
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1007
+base-commit: 81d8c3c6f99fd012e8cb17a26bbc3e502045d1bf
