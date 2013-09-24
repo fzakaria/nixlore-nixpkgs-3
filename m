@@ -1,49 +1,21 @@
-From: "Chris Van Vranken" <cessationoftime@gmail.com>
+From: "lovek323" <lovek323@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix broken links
-Date: Tue, 24 Sep 2013 03:02:25 +0000
-Message-ID: <1004.patch.e5b89fc601dd@nixpkgs.nixlore.dev>
-In-Reply-To: <1004@nixpkgs.nixlore.dev>
-References: <1004@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pytest: fix `py` not found error, add selenium
+Date: Tue, 24 Sep 2013 07:01:28 +0000
+Message-ID: <1005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1004/commits/e5b89fc601ddbf589b2e5900574679cb91dea2c6
-X-GitHub-Login: cessationoftime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1005
+X-GitHub-Login: lovek323
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/quick-start.xml | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I've fixed a `pkg_resources.DistributionNotFound: py>=1.4.13dev6` error and added selenium as an optional propagated input so people can use the selenium web driver with this.
 
-diff --git a/doc/quick-start.xml b/doc/quick-start.xml
-index a14de4077dbd..46578619e1f4 100644
---- a/doc/quick-start.xml
-+++ b/doc/quick-start.xml
-@@ -71,7 +71,7 @@ $ git add pkgs/development/libraries/libfoo/default.nix</screen>
- 
-         <listitem>
-           <para>GNU Multiple Precision arithmetic library (GMP): <link
--          xlink:href="https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/gmp/default.nix"><filename>pkgs/development/libraries/gmp/default.nix</filename></link>.
-+          xlink:href="https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/gmp/5.1.1.nix"><filename>pkgs/development/libraries/gmp/5.1.1.nix</filename></link>.
-           Also done by the generic builder, but has a dependency on
-           <varname>m4</varname>.</para>
-         </listitem>
-@@ -86,7 +86,7 @@ $ git add pkgs/development/libraries/libfoo/default.nix</screen>
- 
-         <listitem>
-           <para>Apache HTTPD: <link
--          xlink:href="https://github.com/NixOS/nixpkgs/blob/master/pkgs/servers/http/apache-httpd/default.nix"><filename>pkgs/servers/http/apache-httpd/default.nix</filename></link>.
-+          xlink:href="https://github.com/NixOS/nixpkgs/blob/master/pkgs/servers/http/apache-httpd/2.4.nix"><filename>pkgs/servers/http/apache-httpd/2.4.nix</filename></link>.
-           A bunch of optional features, variable substitutions in the
-           configure flags, a post-install hook, and miscellaneous
-           hackery.</para>
-@@ -105,7 +105,7 @@ $ git add pkgs/development/libraries/libfoo/default.nix</screen>
- 
-         <listitem>
-           <para>Thunderbird: <link
--          xlink:href="https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/mailreaders/thunderbird/3.x.nix"><filename>pkgs/applications/networking/mailreaders/thunderbird/3.x.nix</filename></link>.
-+          xlink:href="https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/mailreaders/thunderbird/default.nix"><filename>pkgs/applications/networking/mailreaders/thunderbird/default.nix</filename></link>.
-           Lots of dependencies.</para>
-         </listitem>
- 
+I've also fixed the `selenium` builder on darwin.
+
+If there's a better way to get this happening, I'm happy to hear it.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1005
+base-commit: c6b98faa34c665f7f5221740c2c69a0319e9b369
