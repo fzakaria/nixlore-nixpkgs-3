@@ -1,15 +1,15 @@
-From: "DriesVanDaele" <DriesVanDaele@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] add the mpc (mpd cli client) package
-Date: Tue, 24 Sep 2013 22:41:23 +0000
-Message-ID: <1002.reopened.1380062483@nixpkgs.nixlore.dev>
-In-Reply-To: <1002@nixpkgs.nixlore.dev>
-References: <1002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Add a few python packages
+Date: Tue, 24 Sep 2013 23:01:25 +0000
+Message-ID: <994.c25049575@nixpkgs.nixlore.dev>
+In-Reply-To: <994@nixpkgs.nixlore.dev>
+References: <994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1002
-X-GitHub-Login: DriesVanDaele
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/994#issuecomment-25049575
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Tnx, fixed!
