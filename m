@@ -1,37 +1,32 @@
 From: "Jaka Hudoklin" <jakahudoklin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.pudb: fix with update
-Date: Tue, 24 Sep 2013 19:48:02 +0000
-Message-ID: <1007.patch.9878890a722e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.pycurl2: fix with disabling tests
+Date: Tue, 24 Sep 2013 19:48:03 +0000
+Message-ID: <1007.patch.514eb7dd59cc@nixpkgs.nixlore.dev>
 In-Reply-To: <1007@nixpkgs.nixlore.dev>
 References: <1007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1007/commits/9878890a722e30e535e159e36d98f3a593462e67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1007/commits/514eb7dd59cc812e6f4a8a1e16adef07dcd2cce8
 X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/python-packages.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index dea65b5fe513..0b58a1a225e5 100644
+index 0b58a1a225e5..98e70e6ba2a2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1337,11 +1337,11 @@ pythonPackages = modules // import ./python-packages-generated.nix {
- 
- 
-   pudb = buildPythonPackage rec {
--    name = "pudb-2013.1";
-+    name = "pudb-2013.3.6";
- 
-     src = fetchurl {
--      url = "http://pypi.python.org/packages/source/p/pudb/${name}.tar.gz";
--      md5 = "f94922aba7f862f13886457dc3fadc6a";
-+      url = "https://pypi.python.org/packages/source/p/pudb/${name}.tar.gz";
-+      md5 = "063030763bf914166a0b2bc8c011143b";
+@@ -4202,6 +4202,9 @@ pythonPackages = modules // import ./python-packages-generated.nix {
+       sha256 = "0mhg7f9y5zl0m2xgz3rf1yqjd6l8n0qhfk7bpf36r44jfnhj75ld";
      };
  
-     propagatedBuildInputs = [ pythonPackages.pygments pythonPackages.urwid ];
++    # error: (6, "Couldn't resolve host 'h.wrttn.me'")
++    doCheck = false;
++
+     buildInputs = [ pkgs.curl simplejson unittest2 nose ];
+ 
+     meta = {
