@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "kevinfish" <kevinfish@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Add a few python packages
-Date: Tue, 24 Sep 2013 23:01:25 +0000
-Message-ID: <994.c25049575@nixpkgs.nixlore.dev>
-In-Reply-To: <994@nixpkgs.nixlore.dev>
-References: <994@nixpkgs.nixlore.dev>
+Subject: Re: aspell dictionary
+Date: Wed, 25 Sep 2013 00:37:22 +0000
+Message-ID: <1000.c25054364@nixpkgs.nixlore.dev>
+In-Reply-To: <1000@nixpkgs.nixlore.dev>
+References: <1000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/994#issuecomment-25049575
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1000#issuecomment-25054364
+X-GitHub-Login: kevinfish
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tnx, fixed!
+logging out and back in didn't help.   It was installed globally.  I'll try it with nix-env.
