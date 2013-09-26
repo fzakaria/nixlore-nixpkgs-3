@@ -1,22 +1,21 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "MarcWeber" <MarcWeber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins.YouCompleteMe: update to ee12530df0
-Date: Thu, 26 Sep 2013 15:13:41 +0000
-Message-ID: <1012.c25175906@nixpkgs.nixlore.dev>
+Date: Thu, 26 Sep 2013 15:24:21 +0000
+Message-ID: <1012.c25176798@nixpkgs.nixlore.dev>
 In-Reply-To: <1012@nixpkgs.nixlore.dev>
 References: <1012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1012#issuecomment-25175906
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1012#issuecomment-25176798
+X-GitHub-Login: MarcWeber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I understand how nix-repository-manager work, but i don't like these things:
-- inline code comments, can't you use some other way to store that meta data outside of nixpkgs repo or in some other file? (for a way how this could be done look in next paragraph)
-- dependecy on maintainers server -> i can't update package, because i don't have access to your servers -> if supposedly something goes wrong on your side and i/we can't afford to host files -> no updated packages.
-- I can't update by hand, or the only way is that i install nix-repository-manager, that requires haskell, and i don't have an idea about haskell.
+You can simply replace it with whatever way fits your workflow best. In the end it only sets name and src.
+Even if you drop it won't care that much. I will keep local branches.
+I just worked on vim plugins to provide a starting point so that others can do what they have to do - but get it right (eg create helptags).
 
-Nix would badly need lexical rules for someting like augeas, so updates would be possible without code generation. I think if you generate whole file, it's somehow fine, but generating only some parts is ugly. Nix expression files should be clean and readable.
+The most simple solution would be create some viml code creating all those vim derivations and get packages from VAM-kr.
 
-Besides that i really like vim-addon-manager and i use it myself. It's great that you are able to submit all vim plugins. It would be nice to create general clean solution to automaticly update packages that would still allow updating by hand.
+The general clean solution would also mean rewrite vim.sf.net. There _is_ a lot to fix. But not only on the website, in Vim itself. But without funding I cannot work on it :(
