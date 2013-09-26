@@ -1,19 +1,19 @@
-From: "jcumming" <jcumming@users.noreply.github.com>
+From: "ocharles" <ocharles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Gratuitous Space Battles. Needs libcurl.so.3, so put an old version curl
-Date: Wed, 25 Sep 2013 22:38:52 +0000
-Message-ID: <975.c25130709@nixpkgs.nixlore.dev>
-In-Reply-To: <975@nixpkgs.nixlore.dev>
-References: <975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Disable exec symlink resolution for PostgreSQL 9.2
+Date: Thu, 26 Sep 2013 08:06:43 +0000
+Message-ID: <686.c25150221@nixpkgs.nixlore.dev>
+In-Reply-To: <686@nixpkgs.nixlore.dev>
+References: <686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/975#issuecomment-25130709
-X-GitHub-Login: jcumming
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/686#issuecomment-25150221
+X-GitHub-Login: ocharles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Turns out that the tarball has both i686 and x86_64. 
+@falsifian If you link `psql` then things are fine, because that binary isn't used to determine where plugins are. However, if you symlink the server itself, then I imagine yes - plugins and the like won't work. But this seems unlikely.
 
-I didn't put the switch in; my 5 year old was bouncing on my lap wondering why it was taking so long. :)
+I'm afraid I'm not quite understanding the `@MYPATH@` stuff - is that something specific to Nix?
 
-I'll clean it up and update the pull request.
+I should note as a data point, I've been running with these patches for months and have had no problems. I use a variety of plugins - both in nixpkgs and outside.
