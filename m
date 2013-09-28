@@ -1,23 +1,15 @@
-From: "coroa" <coroa@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: systemd out-of-date
-Date: Sat, 28 Sep 2013 07:44:53 +0000
-Message-ID: <1021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Disable introspection for gcr.
+Date: Sat, 28 Sep 2013 11:06:19 +0000
+Message-ID: <1018.merged.1380366379@nixpkgs.nixlore.dev>
+In-Reply-To: <1018@nixpkgs.nixlore.dev>
+References: <1018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1021
-X-GitHub-Login: coroa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1018
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-please tackle an upgrade to a newer systemd version. 207 is the last one out.
-
-i'm recently experiencing segfaults of systemd about every second time i wake my machine up from sleep. i'd like to try if a newer version of systemd solves this issue, before i start collecting coredumps, but i haven't been able to update it on my own.
-
-thanks,
-jonas
-
-@edolstra @peti
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/1021
+Merged into master as b0bf894b432c66fc1f707542a353375996b5dab5.
