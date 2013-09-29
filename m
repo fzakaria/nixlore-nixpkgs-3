@@ -1,57 +1,73 @@
 From: "Jonas Hoersch" <coroa@online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] libunibreak: Add libunibreak-1.0 a unicode line breaking library
-Date: Sun, 29 Sep 2013 00:45:17 +0000
-Message-ID: <1026.patch.69221b604603@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Add fbreader, an e-book reader for Linux
+Date: Sun, 29 Sep 2013 00:45:18 +0000
+Message-ID: <1026.patch.b260d7111aa7@nixpkgs.nixlore.dev>
 In-Reply-To: <1026@nixpkgs.nixlore.dev>
 References: <1026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1026/commits/69221b604603eed95f979fe0c332792a8978eed5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1026/commits/b260d7111aa776e2c2e436d3443590c22c3d758f
 X-GitHub-Login: coroa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libunibreak/default.nix          | 18 ++++++++++++++++++
- pkgs/top-level/all-packages.nix                |  2 ++
- 2 files changed, 20 insertions(+)
- create mode 100644 pkgs/development/libraries/libunibreak/default.nix
+ pkgs/applications/misc/fbreader/default.nix | 34 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/applications/misc/fbreader/default.nix
 
-diff --git a/pkgs/development/libraries/libunibreak/default.nix b/pkgs/development/libraries/libunibreak/default.nix
+diff --git a/pkgs/applications/misc/fbreader/default.nix b/pkgs/applications/misc/fbreader/default.nix
 new file mode 100644
-index 000000000000..e5e7f5ff0ae8
+index 000000000000..fa361308ff1a
 --- /dev/null
-+++ b/pkgs/development/libraries/libunibreak/default.nix
-@@ -0,0 +1,18 @@
-+{ stdenv, fetchurl }:
++++ b/pkgs/applications/misc/fbreader/default.nix
+@@ -0,0 +1,34 @@
++{ stdenv, fetchurl, pkgconfig, bzip2, curl, expat, fribidi
++, libunibreak, qt4, sqlite, zlib }:
 +
-+stdenv.mkDerivation rec {
-+  name = "libunibreak-${version}";
-+  version = "1.0";
++stdenv.mkDerivation {
++  name = "fbreader-0.99.4";
 +
 +  src = fetchurl {
-+    url = "mirror://sourceforge/vimgadgets/libunibreak/${version}/${name}.tar.gz";
-+    sha256 = "0rsivyxnp9nfngf83fiy4v58s5mgdhcjz75nv5nyhxwxnjq35d25";
++    url = http://fbreader.org/files/desktop/fbreader-sources-0.99.4.tgz;
++    sha256 = "1sdq3vvwkq4bkyrvh0p884d66gaddz8hlab3m798ji9ixbak2z1x";
 +  };
++
++  buildInputs = [
++    pkgconfig bzip2 curl expat fribidi libunibreak
++    qt4 sqlite zlib
++  ];
++
++  makeFlags = "INSTALLDIR=$(out)";
++
++  patchPhase = ''
++    # don't try to use ccache
++    substituteInPlace makefiles/arch/desktop.mk \
++      --replace "CCACHE = " "# CCACHE = "
++  
++    substituteInPlace fbreader/desktop/Makefile \
++      --replace "/usr/share" "$out/share"
++  '';
 +
 +  meta = {
-+    homepage = http://vimgadgets.sourceforge.net/libunibreak/;
-+    description = "A library implementing a line breaking algorithm as described in Unicode 6.0.0 Standard";
-+    license = "ZLIB";
++    description = "An e-book reader for Linux";
++    homepage = http://www.fbreader.org/;
++    license = "GPL";
 +    maintainer = [ stdenv.lib.maintainers.coroa ];
-+  };
++  }; 
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3e3f9798d5c5..a97feae496e9 100644
+index a97feae496e9..1c6b3789c252 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4970,6 +4970,8 @@ let
+@@ -7636,6 +7636,8 @@ let
  
-   libungif = callPackage ../development/libraries/giflib/libungif.nix { };
+   fbpanel = callPackage ../applications/window-managers/fbpanel { };
  
-+  libunibreak = callPackage ../development/libraries/libunibreak/default.nix { };
++  fbreader = callPackage ../applications/misc/fbreader { };
 +
-   libunique = callPackage ../development/libraries/libunique/default.nix { };
- 
-   liburcu = callPackage ../development/libraries/liburcu { };
+   fetchmail = import ../applications/misc/fetchmail {
+     inherit stdenv fetchurl openssl;
+   };
