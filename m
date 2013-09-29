@@ -1,18 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add Fbreader, an e-book reader for Linux
-Date: Sun, 29 Sep 2013 15:33:19 +0000
-Message-ID: <1026.c25322330@nixpkgs.nixlore.dev>
-In-Reply-To: <1026@nixpkgs.nixlore.dev>
-References: <1026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gradle: update to 1.8
+Date: Sun, 29 Sep 2013 20:15:20 +0000
+Message-ID: <1023.merged.1380485720@nixpkgs.nixlore.dev>
+In-Reply-To: <1023@nixpkgs.nixlore.dev>
+References: <1023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1026#issuecomment-25322330
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1023
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> is this fine or shall i push a rewritten history to a further pull request?
-
-Technically, github allows force-pushing rewritten history to the same
-pull request…
+Merged into master as baf4920be832cb9db61f74b8e7412a6e8b995a3d.
