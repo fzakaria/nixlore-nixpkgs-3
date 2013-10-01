@@ -1,22 +1,18 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: chromium: can not find VDPAU
-Date: Tue, 01 Oct 2013 13:26:58 +0000
-Message-ID: <1030@nixpkgs.nixlore.dev>
+Subject: Re: chromium: can not find VDPAU
+Date: Tue, 01 Oct 2013 13:46:55 +0000
+Message-ID: <1030.c25450149@nixpkgs.nixlore.dev>
+In-Reply-To: <1030@nixpkgs.nixlore.dev>
+References: <1030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1030
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1030#issuecomment-25450149
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Problem:
-- some websites weren't opening
-- chromium emitting `Failed to open VDPAU backend libvdpau_nvidia.so: cannot open shared object file: No such file or directory`
+Hm, could it be that your env was out of sync with the system profile somehow?
+Got this error as well, but didn't have the time to look further into the issue.
 
-Solution:
-
-Once I set `xserver.vaapiDrivers = [ pkgs.vaapiIntel ];`, the problem was gone. We should probably handle this more transparent or write down a good wiki article. Suggestions?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/1030
+I think this could be an issue with `LIBVA_DRIVERS_PATH`, so I'm not sure whether it is a Chromium-specific issue.
