@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Re-implement python-wrapper with buildEnv.
-Date: Wed, 02 Oct 2013 20:48:14 +0000
-Message-ID: <834.c25575306@nixpkgs.nixlore.dev>
-In-Reply-To: <834@nixpkgs.nixlore.dev>
-References: <834@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add ettercap, a comprehensive suite for man in the middle attacks
+Date: Thu, 03 Oct 2013 13:37:15 +0000
+Message-ID: <1036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/834#issuecomment-25575306
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1036
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@garbas, do you still have concerns about this update?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1036
+base-commit: 85e912be63f11c7535bafa3e1ce4dfbe411bd5e3
