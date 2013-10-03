@@ -1,15 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gfortran on stdenv-updates broken by strange link-time error
-Date: Thu, 03 Oct 2013 15:40:15 +0000
-Message-ID: <1038.c25631492@nixpkgs.nixlore.dev>
-In-Reply-To: <1038@nixpkgs.nixlore.dev>
-References: <1038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Re-implement python-wrapper with buildEnv.
+Date: Thu, 03 Oct 2013 15:50:14 +0000
+Message-ID: <834.c25632429@nixpkgs.nixlore.dev>
+In-Reply-To: <834@nixpkgs.nixlore.dev>
+References: <834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1038#issuecomment-25631492
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/834#issuecomment-25632429
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related: #778 (most likely).
+not sure why it was not working for me that day. works now.
+just to be sure i'm also testing zope2 service which i added yesterday. will report on this but it will take some time to finish, but will report back asap
