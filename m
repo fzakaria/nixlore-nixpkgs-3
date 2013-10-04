@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Merge NixOS into Nixpkgs
-Date: Fri, 04 Oct 2013 12:27:00 +0000
-Message-ID: <1041.c25694862@nixpkgs.nixlore.dev>
+Date: Fri, 04 Oct 2013 12:42:53 +0000
+Message-ID: <1041.c25695653@nixpkgs.nixlore.dev>
 In-Reply-To: <1041@nixpkgs.nixlore.dev>
 References: <1041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1041#issuecomment-25694862
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1041#issuecomment-25695653
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is a script to move issues to another GitHub project, but it doesn't keep comment authorship: https://github.com/collective/collective.developermanual/blob/master/gh-issues-import.py
+I just wrote a mail to Github asking if they know a way to merge projects while keeping all issues with comments.
