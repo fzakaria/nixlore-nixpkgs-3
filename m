@@ -1,29 +1,20 @@
-From: "Jonas Hoersch" <coroa@online.de>
+From: "coroa" <coroa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] autorandr: add coroa as a maintainer
-Date: Fri, 04 Oct 2013 07:38:08 +0000
-Message-ID: <1039.patch.47a05b9aecc7@nixpkgs.nixlore.dev>
-In-Reply-To: <1039@nixpkgs.nixlore.dev>
-References: <1039@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] my-env: pull --norc shell flag out into shell parameter
+Date: Fri, 04 Oct 2013 08:09:59 +0000
+Message-ID: <1040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1039/commits/47a05b9aecc7ea7c8efbd554f3e9aa0ea1e5dd98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1040
 X-GitHub-Login: coroa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/autorandr/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+as zsh's corresponding flag is called --no-rcs, the build environment
+couldn't be configured to use zsh at all.
 
-diff --git a/pkgs/tools/misc/autorandr/default.nix b/pkgs/tools/misc/autorandr/default.nix
-index d9a727e8a09d..4a95e0890e9e 100644
---- a/pkgs/tools/misc/autorandr/default.nix
-+++ b/pkgs/tools/misc/autorandr/default.nix
-@@ -35,5 +35,6 @@ in
-     meta = {
-       description = "Autorandr, automatic display configuration selector based on connected devices";
-       homepage = https://github.com/wertarbyte/autorandr;
-+      maintainer = [ stdenv.lib.maintainers.coroa ];
-     };
-   }
+even then the custom PS1 won't work on zsh, but it's usable enough.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1040
+base-commit: 81ef604ae037925ae23133df140a2c38026f530a
