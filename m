@@ -1,110 +1,162 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dblatex: purify and add dblatexFull attribute
-Date: Fri, 04 Oct 2013 21:18:33 +0000
-Message-ID: <1043.patch.83c9a264bff5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] asciidoc: purify and add asciidocFull attribute
+Date: Fri, 04 Oct 2013 21:18:34 +0000
+Message-ID: <1043.patch.9d7086f17375@nixpkgs.nixlore.dev>
 In-Reply-To: <1043@nixpkgs.nixlore.dev>
 References: <1043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1043/commits/83c9a264bff56c56bcf8c7ca0ba3a5d4e13e7dc1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1043/commits/9d7086f173754aa3ba8cc8bcbeedbb01afca223e
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-imagemagick, transfig, inkscape, fontconfig and ghostscript are missing
-dependencies of dblatex. Instead of adding all those dependencies to the
-existing dblatex attribute, make a new dblatexFull attribute for that.
+The current asciidoc expression is impure; it relies on several tools to
+be found in PATH at runtime. This commit adds a enableStandardFeatures
+parameter that, if true, pulls in all dependencies and patches asciidoc
+to contain full paths to the tools.
 
-Also pass --use-python-path at install time so that script shebangs end
-up with #!/path/to/python instead of #!/path/to/env python (which is
-impure when not run in a wrapper).
+I've set enableStandardFeatures = false for the existing asciidoc
+attribute so that the closure size stays unchanged, at 255 MiB. The new
+asciidocFull attribute (with enableStandardFeatures = true) has a
+closure size of 1.5 GiB.
 ---
- .../tools/typesetting/tex/dblatex/default.nix | 45 ++++++++++++++++---
- pkgs/top-level/all-packages.nix               |  8 +++-
- 2 files changed, 47 insertions(+), 6 deletions(-)
+ pkgs/tools/typesetting/asciidoc/default.nix | 80 ++++++++++++++++++++-
+ pkgs/top-level/all-packages.nix             |  6 ++
+ 2 files changed, 85 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/typesetting/tex/dblatex/default.nix b/pkgs/tools/typesetting/tex/dblatex/default.nix
-index fa4746a562ea..6993158291c2 100644
---- a/pkgs/tools/typesetting/tex/dblatex/default.nix
-+++ b/pkgs/tools/typesetting/tex/dblatex/default.nix
-@@ -1,4 +1,15 @@
--{ stdenv, fetchurl, python, libxslt, tetex }:
-+{ stdenv, fetchurl, python, libxslt, tetex
-+, enableAllFeatures ? false, imagemagick ? null, transfig ? null, inkscape ? null, fontconfig ? null, ghostscript ? null }:
+diff --git a/pkgs/tools/typesetting/asciidoc/default.nix b/pkgs/tools/typesetting/asciidoc/default.nix
+index 986d0d7a69c0..cd3e651801f9 100644
+--- a/pkgs/tools/typesetting/asciidoc/default.nix
++++ b/pkgs/tools/typesetting/asciidoc/default.nix
+@@ -1,4 +1,25 @@
+ { fetchurl, stdenv, python
 +
-+# NOTE: enableAllFeatures just purifies the expression, it doesn't actually
-+# enable any extra features.
++, enableStandardFeatures ? false
++, sourceHighlight ? null
++, highlight ? null
++, pygments ? null
++, graphviz ? null
++, tetex ? null
++, dblatexFull ? null
++, libxslt ? null
++, w3m ? null
++, lynx ? null
++, imagemagick ? null
++, lilypond ? null
++, libxml2 ? null
++, docbook_xml_dtd_45 ? null
++, docbook5_xsl ? null
++, docbook_xsl ? null
++, fop ? null
++# TODO: Package this:
++#, epubcheck ? null
 +
-+assert enableAllFeatures ->
-+  imagemagick != null &&
-+  transfig != null &&
-+  inkscape != null &&
-+  fontconfig != null &&
-+  ghostscript != null;
+ , unzip ? null
+ # filters
+ , enableDitaaFilter ? false, jre ? null
+@@ -12,6 +33,26 @@
+ , enableOdfBackend ? false
+ }:
  
- stdenv.mkDerivation rec {
-   name = "dblatex-0.3.4";
-@@ -8,15 +19,39 @@ stdenv.mkDerivation rec {
-     sha256 = "120w3wm07qx0k1grgdhjwm2vpwil71icshjvqznskp1f6ggch290";
++assert enableStandardFeatures ->
++  sourceHighlight != null &&
++  highlight != null &&
++  pygments != null &&
++  graphviz != null &&
++  tetex != null &&
++  dblatexFull != null &&
++  libxslt != null &&
++  w3m != null &&
++  lynx != null &&
++  imagemagick != null &&
++  lilypond != null &&
++  libxml2 != null &&
++  docbook_xml_dtd_45 != null &&
++  docbook5_xsl != null &&
++  docbook_xsl != null &&
++  fop != null;
++# TODO: Package this:
++#  epubcheck != null;
++
+ # filters
+ assert (enableDitaaFilter || enableMscgenFilter || enableDiagFilter || enableQrcodeFilter || enableAafigureFilter) -> unzip != null;
+ assert enableDitaaFilter -> jre != null;
+@@ -49,7 +90,7 @@ let
+     sha256 = "0h4bql1nb4y4fmg2yvlpfjhvy22ln8jsaxdr10f8bfcg5lr0zkxs";
    };
  
-+  buildInputs = [ python libxslt tetex ]
-+    ++ stdenv.lib.optionals enableAllFeatures [ imagemagick transfig ];
+-  # latest commit in master branch as per 2013-09-22
++  # there are no archives or tags, using latest commit in master branch as per 2013-09-22
+   matplotlibFilterSrc = let commit = "75f0d009629f93f33fab04b83faca20cc35dd358"; in fetchurl rec {
+     name = "mplw-${commit}.tar.gz";
+     url = "https://api.github.com/repos/lvv/mplw/tarball/${commit}";
+@@ -151,11 +192,48 @@ stdenv.mkDerivation rec {
+     # the odp backend already has that fix. Copy it here until fixed upstream.
+     sed -i "s|'/etc/asciidoc/backends/odt/asciidoc.ott'|os.path.dirname(__file__),'asciidoc.ott'|" \
+         "$out/etc/asciidoc/backends/odt/a2x-backend.py"
++  '' + optionalString enableStandardFeatures ''
++    sed -e "s|dot|${graphviz}/bin/dot|g" \
++        -e "s|neato|${graphviz}/bin/neato|g" \
++        -e "s|twopi|${graphviz}/bin/circo|g" \
++        -e "s|circo|${graphviz}/bin/circo|g" \
++        -e "s|fdp|${graphviz}/bin/fdp|g" \
++        -i "filters/graphviz/graphviz2png.py"
 +
-+  # TODO: dblatex tries to execute texindy command, but nixpkgs doesn't have
-+  # that yet. In Ubuntu, texindy is a part of the xindy package.
-+  preConfigure = ''
-+    sed -i 's|self.install_layout == "deb"|False|' setup.py
-+  '' + stdenv.lib.optionalString enableAllFeatures ''
-+    for file in $(find -name "*.py"); do
-+        sed -e 's|cmd = \["xsltproc|cmd = \["${libxslt}/bin/xsltproc|g' \
-+            -e 's|Popen(\["xsltproc|Popen(\["${libxslt}/bin/xsltproc|g' \
-+            -e 's|cmd = \["texindy|cmd = ["nixpkgs_is_missing_texindy|g' \
-+            -e 's|cmd = "epstopdf|cmd = "${tetex}/bin/epstopdf|g' \
-+            -e 's|cmd = \["makeindex|cmd = ["${tetex}/bin/makeindex|g' \
-+            -e 's|doc.program = "pdflatex"|doc.program = "${tetex}/bin/pdflatex"|g' \
-+            -e 's|self.program = "latex"|self.program = "${tetex}/bin/latex"|g' \
-+            -e 's|Popen("pdflatex|Popen("${tetex}/bin/pdflatex|g' \
-+            -e 's|"fc-match"|"${fontconfig}/bin/fc-match"|g' \
-+            -e 's|"fc-list"|"${fontconfig}/bin/fc-list"|g' \
-+            -e 's|cmd = "inkscape|cmd = "${inkscape}/bin/inkscape|g' \
-+            -e 's|cmd = "fig2dev|cmd = "${transfig}/bin/fig2dev|g' \
-+            -e 's|cmd = \["ps2pdf|cmd = ["${ghostscript}/bin/ps2pdf|g' \
-+            -e 's|cmd = "convert|cmd = "${imagemagick}/bin/convert|g' \
-+            -i "$file"
-+    done
-+  '';
++    sed -e "s|run('latex|run('${tetex}/bin/latex|g" \
++        -e "s|cmd = 'dvipng'|cmd = '${tetex}/bin/dvipng'|g" \
++        -i "filters/latex/latex2png.py"
 +
-   buildPhase = "true";
-   
-   installPhase = ''
--    sed -i 's|self.install_layout == "deb"|False|' setup.py
--    python ./setup.py install --prefix=$out
-+    python ./setup.py install --prefix="$out" --use-python-path --verbose
++    sed -e "s|run('abc2ly|run('${lilypond}/bin/abc2ly|g" \
++        -e "s|run('lilypond|run('${lilypond}/bin/lilypond|g" \
++        -e "s|run('convert|run('${imagemagick}/bin/convert|g" \
++        -i "filters/music/music2png.py"
++
++    sed -e 's|filter="source-highlight|filter="${sourceHighlight}/bin/source-highlight|' \
++        -e 's|filter="highlight|filter="${highlight}/bin/highlight|' \
++        -e 's|filter="pygmentize|filter="${pygments}/bin/pygmentize|' \
++        -i "filters/source/source-highlight-filter.conf"
++
++    # ENV is custom environment passed to programs that a2x invokes. Here we
++    # use it to work around an impurity in the tetex package; tetex tools
++    # cannot find their neighbours (e.g. pdflatex doesn't find mktextfm).
++    # We can remove PATH= when those impurities are fixed.
++    sed -e "s|^ENV =.*|ENV = dict(XML_CATALOG_FILES='${docbook_xml_dtd_45}/xml/dtd/docbook/catalog.xml ${docbook5_xsl}/xml/xsl/docbook/catalog.xml ${docbook_xsl}/xml/xsl/docbook/catalog.xml', PATH='${tetex}/bin')|" \
++        -e "s|^ASCIIDOC =.*|ASCIIDOC = '$out/bin/asciidoc'|" \
++        -e "s|^XSLTPROC =.*|XSLTPROC = '${libxslt}/bin/xsltproc'|" \
++        -e "s|^DBLATEX =.*|DBLATEX = '${dblatexFull}/bin/dblatex'|" \
++        -e "s|^FOP =.*|FOP = '${fop}/bin/fop'|" \
++        -e "s|^W3M =.*|W3M = '${w3m}/bin/w3m'|" \
++        -e "s|^LYNX =.*|LYNX = '${lynx}/bin/lynx'|" \
++        -e "s|^XMLLINT =.*|XMLLINT = '${libxml2}/bin/xmllint'|" \
++        -e "s|^EPUBCHECK =.*|EPUBCHECK = 'nixpkgs_is_missing_epubcheck'|" \
++        -i a2x.py
+   '' + ''
+     for n in $(find "$out" . -name \*.py); do
+       sed -i -e "s,^#![[:space:]]*.*/bin/env python,#!${python}/bin/python,g" "$n"
+       chmod +x "$n"
+     done
++
+     sed -i -e "s,/etc/vim,,g" Makefile.in
    '';
  
--  buildInputs = [ python libxslt tetex ];
--
-   meta = {
-     description = "A program to convert DocBook to DVI, PostScript or PDF via LaTeX or ConTeXt";
-     homepage = http://dblatex.sourceforge.net/;
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 957eadbb8c10..a567c0b88d16 100644
+index a567c0b88d16..b64dbc92753e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9784,7 +9784,13 @@ let
+@@ -572,8 +572,14 @@ let
  
-   dbacl = callPackage ../tools/misc/dbacl { };
+   asciidoc = callPackage ../tools/typesetting/asciidoc {
+     inherit (pythonPackages) matplotlib numpy aafigure recursivePthLoader;
++    enableStandardFeatures = false;
+   };
  
--  dblatex = callPackage ../tools/typesetting/tex/dblatex { };
-+  dblatex = callPackage ../tools/typesetting/tex/dblatex {
-+    enableAllFeatures = false;
-+  };
-+
-+  dblatexFull = appendToName "full" (dblatex.override {
-+    enableAllFeatures = true;
++  asciidocFull = appendToName "full" (asciidoc.override {
++    inherit (pythonPackages) pygments;
++    enableStandardFeatures = true;
 +  });
++
+   autossh = callPackage ../tools/networking/autossh { };
  
-   dosbox = callPackage ../misc/emulators/dosbox { };
- 
+   bacula = callPackage ../tools/backup/bacula { };
