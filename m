@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "aristidb" <aristidb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Upgrade polkit
-Date: Sat, 05 Oct 2013 20:30:46 +0000
-Message-ID: <1027.closed.1381005046@nixpkgs.nixlore.dev>
-In-Reply-To: <1027@nixpkgs.nixlore.dev>
-References: <1027@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rsnapshot 1.3.1
+Date: Sat, 05 Oct 2013 21:08:12 +0000
+Message-ID: <1047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1027
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1047
+X-GitHub-Login: aristidb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1047
+base-commit: 003c93eef3df6b8134af5f15c9d98dee0cb4ddc5
