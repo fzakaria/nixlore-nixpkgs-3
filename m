@@ -1,19 +1,19 @@
-From: "MarcWeber" <MarcWeber@users.noreply.github.com>
+From: "falsifian" <falsifian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Merge NixOS into Nixpkgs
-Date: Sat, 05 Oct 2013 23:22:23 +0000
-Message-ID: <1041.c25759182@nixpkgs.nixlore.dev>
-In-Reply-To: <1041@nixpkgs.nixlore.dev>
-References: <1041@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefox: add an option to build with debugging enabled.
+Date: Sun, 06 Oct 2013 04:38:26 +0000
+Message-ID: <1048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1041#issuecomment-25759182
-X-GitHub-Login: MarcWeber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1048
+X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm fine with this change, too.
+This was useful in filing a [bug report](https://bugzilla.mozilla.org/show_bug.cgi?id=923889) so I thought I'd share.
 
-There are more reasons to merge: Eg should "creating an iso or an usb image of nixos" be a nixpkgs or a nixos project?
+Would it be better to change the derivation names from "firefox" to "firefox-debug", "xulrunner" to "xulrunner-debug", etc, when this is enabled?
 
-The more I think about it the earlier this should be done.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1048
+base-commit: 9db68de9e616bbc64182847eae79a398ccc3e885
