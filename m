@@ -1,27 +1,15 @@
-From: "dmfrpro" <dmfrpro@users.noreply.github.com>
+From: "lovek323" <lovek323@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Package QTEE minkipc stack
-Date: Mon, 14 Dec 2026 20:59:50 +0000
-Message-ID: <602453.rc4920142226@nixpkgs.nixlore.dev>
-In-Reply-To: <602453.patch.1c3d14dee771@nixpkgs.nixlore.dev>
-References: <602453@nixpkgs.nixlore.dev> <602453.patch.1c3d14dee771@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] googleMusicmanager: add expression
+Date: Thu, 10 Oct 2013 03:39:38 +0000
+Message-ID: <1056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602453#discussion_r4920142226
-X-GitHub-Login: dmfrpro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1056
+X-GitHub-Login: lovek323
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/minkipc.nix b/nixos/modules/services/hardware/minkipc.nix
-> @@ -0,0 +1,109 @@
-> [...]
-> +    clientPackage = mkPackageOption pkgs "qcomtee" {
-> +      extraDescription = "Installed alongside MinkIPC to provide QTEE client libraries and diagnostics.";
-> +    };
-> +
-> +    extraPackages = mkOption {
-> +      type = types.listOf types.package;
-> +      default = [ ];
-> +      description = "Additional client or diagnostic packages to install.";
-
-This is kept mostly for testing utils like xtest_qtee (however, xtest doesn't pass any of built-in tests because of inexistence of test TAs, and qualcomm's upstream `qtee-tas` package provides only TAs signed by **test keys**, which release QTEE rejects to load)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1056
+base-commit: c51e6c75a6b43e99e00d308986dfc1acfebe7aec
