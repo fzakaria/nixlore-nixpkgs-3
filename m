@@ -1,15 +1,15 @@
-From: "falsifian" <falsifian@users.noreply.github.com>
+From: "Phreedom" <Phreedom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: apr has unnecessary packages in its closure
-Date: Mon, 30 Sep 2013 19:12:43 +0000
-Message-ID: <70.c25394311@nixpkgs.nixlore.dev>
-In-Reply-To: <70@nixpkgs.nixlore.dev>
-References: <70@nixpkgs.nixlore.dev>
+Subject: Re: Dropbox seems to have a runtime dependency on "which"
+Date: Thu, 10 Oct 2013 11:31:37 +0000
+Message-ID: <267.closed.1381404697@nixpkgs.nixlore.dev>
+In-Reply-To: <267@nixpkgs.nixlore.dev>
+References: <267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70#issuecomment-25394311
-X-GitHub-Login: falsifian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267
+X-GitHub-Login: Phreedom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cool, now I understand what all this multiple-outputs buzz is about :-)
+Closed.
