@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Dropbox seems to have a runtime dependency on "which"
-Date: Thu, 10 Oct 2013 15:50:38 +0000
-Message-ID: <267.reopened.1381420238@nixpkgs.nixlore.dev>
-In-Reply-To: <267@nixpkgs.nixlore.dev>
-References: <267@nixpkgs.nixlore.dev>
+Subject: Re: perl-5.16.2: configure fails
+Date: Thu, 10 Oct 2013 20:54:46 +0000
+Message-ID: <386.c26090897@nixpkgs.nixlore.dev>
+In-Reply-To: <386@nixpkgs.nixlore.dev>
+References: <386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386#issuecomment-26090897
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+reproduced again by osmano807 (IRC) on master, x86_64-linux
