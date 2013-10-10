@@ -1,15 +1,17 @@
-From: "the-kenny" <the-kenny@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dwarf-fortress does not run
-Date: Wed, 09 Oct 2013 23:23:36 +0000
-Message-ID: <710.closed.1381361016@nixpkgs.nixlore.dev>
-In-Reply-To: <710@nixpkgs.nixlore.dev>
-References: <710@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nginx: Add optional patch for syslog support
+Date: Thu, 10 Oct 2013 00:42:23 +0000
+Message-ID: <1055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/710
-X-GitHub-Login: the-kenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1055
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This enables systemd journal to capture nginx access and error log messages, and you don't have to write to separate files.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1055
+base-commit: 282b5ac5f0c3928defcad02e04c4a6c592dd6a80
