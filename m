@@ -1,15 +1,17 @@
-From: "the-kenny" <the-kenny@users.noreply.github.com>
+From: "MarcWeber" <MarcWeber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] googleMusicmanager: add expression
-Date: Thu, 10 Oct 2013 16:55:28 +0000
-Message-ID: <1056.c26071010@nixpkgs.nixlore.dev>
-In-Reply-To: <1056@nixpkgs.nixlore.dev>
-References: <1056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] remove manualNixMachines. Change target name if you want to maintain it ...
+Date: Fri, 11 Oct 2013 02:29:45 +0000
+Message-ID: <1059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1056#issuecomment-26071010
-X-GitHub-Login: the-kenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1059
+X-GitHub-Login: MarcWeber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, is there any reason not to include support for 32bit too? Google seems to provide a package for it too.
+...manually
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1059
+base-commit: 79b7f8dc4516ae0167f9d0c2fd644c7013cba18d
