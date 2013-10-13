@@ -1,15 +1,23 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "silverhook" <silverhook@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Re-implement python-wrapper with buildEnv.
-Date: Fri, 11 Oct 2013 12:25:59 +0000
-Message-ID: <834.c26133135@nixpkgs.nixlore.dev>
-In-Reply-To: <834@nixpkgs.nixlore.dev>
-References: <834@nixpkgs.nixlore.dev>
+Subject: Re: Akonadi should include MySQL as BuildInput
+Date: Sun, 13 Oct 2013 14:07:30 +0000
+Message-ID: <1053.c26218477@nixpkgs.nixlore.dev>
+In-Reply-To: <1053@nixpkgs.nixlore.dev>
+References: <1053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/834#issuecomment-26133135
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1053#issuecomment-26218477
+X-GitHub-Login: silverhook
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess we should fix wrapPythonPrograms to do this for all python console scripts then, or perhaps there is some way to convince `type -P python` to pick up the wrapped python? I'm OK with exporting PYTHONHOME for now, unless you happen to know of a nice solution.
+Currently Akonadi Nix package states:
+
+>  buildInputs = [ qt4 soprano libxslt boost sqlite ];
+
+I propose to change it to:
+
+>  buildInputs = [ qt4 soprano libxslt boost mysql ];
+
+Especially as MySQL is the upstream preferred back-end and also in practice it works a lot better then the current SQLite.
