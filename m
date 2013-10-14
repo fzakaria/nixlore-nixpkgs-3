@@ -1,126 +1,24 @@
-From: "Jaka Hudoklin" <jakahudoklin@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/graphite: carbon, use syslog for logging
-Date: Sun, 13 Oct 2013 21:21:19 +0000
-Message-ID: <1073.patch.63539b2844fc@nixpkgs.nixlore.dev>
-In-Reply-To: <1073@nixpkgs.nixlore.dev>
-References: <1073@nixpkgs.nixlore.dev>
+Subject: [nixos] Login prompt appears over the status text while loading
+Date: Mon, 14 Oct 2013 08:12:36 +0000
+Message-ID: <1074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1073/commits/63539b2844fc62fa004854807d205be9847fe638
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1074
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Twisted provides option to log with syslog, this enables nicer logging.
-Imagine what happens in a case of exception. If logs are written to stdout,
-traceback won't be merged thus giving ugly logs. This commit fixes that.
-This is also one of the official ways of starting carbon, so no worries.
----
- .../modules/services/monitoring/graphite.nix  | 50 ++++++++-----------
- 1 file changed, 20 insertions(+), 30 deletions(-)
+Hi. First I want to express my delight with NixOS. After trying the VirtualBox image (it was just flying fast, the fastest distro I've tried) I installed it, again on VirtualBox from the minimal image. This is the first Linux installation I do without graphical installer (successfully) and it was so easy and fast. I like it very much so far, the only sane package management I've seen in a Linux system besides GoboLinux.
 
-diff --git a/nixos/modules/services/monitoring/graphite.nix b/nixos/modules/services/monitoring/graphite.nix
-index ec36db7b21c3..7326f1e73a03 100644
---- a/nixos/modules/services/monitoring/graphite.nix
-+++ b/nixos/modules/services/monitoring/graphite.nix
-@@ -5,7 +5,18 @@ with pkgs.lib;
- let
-   cfg = config.services.graphite;
-   writeTextOrNull = f: t: if t == null then null else pkgs.writeText f t;
-+
-   dataDir = "/var/db/graphite";
-+  carbonOpts = name: with config.ids; ''
-+    --nodaemon --syslog --prefix=${name} \
-+    --uid ${toString uids.graphite} --gid ${toString uids.graphite} ${name}
-+  '';
-+  carbonEnv = {
-+    PYTHONPATH = "${pkgs.python27Packages.carbon}/lib/python2.7/site-packages";
-+    GRAPHITE_ROOT = dataDir;
-+    GRAPHITE_CONF_DIR = "/etc/graphite/";
-+  };
-+
- in {
- 
-   ###### interface
-@@ -52,7 +63,7 @@ in {
-           [all_min]
-           pattern = \.min$
-           xFilesFactor = 0.1
--         aggregationMethod = min
-+          aggregationMethod = min
-         '';
-       };
- 
-@@ -153,15 +164,8 @@ in {
-       description = "Graphite data storage backend";
-       wantedBy = [ "multi-user.target" ];
-       after = [ "network-interfaces.target" ];
--      environment = {
--        GRAPHITE_CONF_DIR = "/etc/graphite/";
--        GRAPHITE_STORAGE_DIR = "/var/db/graphite/";
--      };
--      serviceConfig = {
--        ExecStart = "${pkgs.pythonPackages.carbon}/bin/carbon-cache.py --pidfile /tmp/carbonCache.pid start";
--        User = "graphite";
--        Group = "graphite";
--      };
-+      environment = carbonEnv;
-+      serviceConfig.ExecStart = "${pkgs.twisted}/bin/twistd ${carbonOpts "carbon-cache"}";
-       restartTriggers = [
-         pkgs.pythonPackages.carbon
-         cfg.carbon.config
-@@ -178,15 +182,8 @@ in {
-       description = "Carbon data aggregator";
-       wantedBy = [ "multi-user.target" ];
-       after = [ "network-interfaces.target" ];
--      environment = {
--        GRAPHITE_CONF_DIR = "/etc/graphite/";
--        GRAPHITE_STORAGE_DIR = "${dataDir}";
--      };
--      serviceConfig = {
--        ExecStart = "${pkgs.pythonPackages.carbon}/bin/carbon-aggregator.py --pidfile /tmp/carbonAggregator.pid start";
--        User = "graphite";
--        Group = "graphite";
--      };
-+      environment = carbonEnv;
-+      serviceConfig.ExecStart = "${pkgs.twisted}/bin/twistd ${carbonOpts "carbon-aggregator"}";
-       restartTriggers = [
-         pkgs.pythonPackages.carbon cfg.carbon.config cfg.carbon.aggregationRules
-       ];
-@@ -196,15 +193,8 @@ in {
-       description = "Carbon data relay";
-       wantedBy = [ "multi-user.target" ];
-       after = [ "network-interfaces.target" ];
--      environment = {
--        GRAPHITE_CONF_DIR = "/etc/graphite/";
--        GRAPHITE_STORAGE_DIR = "${dataDir}";
--      };
--      serviceConfig = {
--        ExecStart = "${pkgs.pythonPackages.carbon}/bin/carbon-relay.py --pidfile /tmp/carbonRelay.pid start";
--        User = "graphite";
--        Group = "graphite";
--      };
-+      environment = carbonEnv;
-+      serviceConfig.ExecStart = "${pkgs.twisted}/bin/twistd ${carbonOpts "carbon-relay"}";
-       restartTriggers = [
-         pkgs.pythonPackages.carbon cfg.carbon.config cfg.carbon.relayRules
-       ];
-@@ -218,7 +208,7 @@ in {
-         PYTHONPATH = "${pkgs.python27Packages.graphite_web}/lib/python2.7/site-packages";
-         DJANGO_SETTINGS_MODULE = "graphite.settings";
-         GRAPHITE_CONF_DIR = "/etc/graphite/";
--        GRAPHITE_STORAGE_DIR = "${dataDir}";
-+        GRAPHITE_STORAGE_DIR = dataDir;
-       };
-       serviceConfig = {
-         ExecStart = ''
-@@ -257,7 +247,7 @@ in {
-       name = "graphite";
-       uid = config.ids.uids.graphite;
-       description = "Graphite daemon user";
--      home = "${dataDir}";
-+      home = dataDir;
-       createHome = true;
-     };
-     users.extraGroups.graphite.gid = config.ids.gids.graphite;
+Anyway, so much for the praise. Here is a little thing. While booting the login prompt appears before the booting is finished so it get mixed with the booting texts and looks ugly:
+
+![nixos bug](https://f.cloud.github.com/assets/902901/1324093/88fa663c-34a7-11e3-85d1-51030a6e3256.png)
+
+This is my newly installed system on its first reboot.
+
+Regards.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/1074
