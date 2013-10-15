@@ -1,26 +1,26 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [nixos] Login prompt appears over the status text while loading
-Date: Mon, 14 Oct 2013 15:05:51 +0000
-Message-ID: <1074.c26261651@nixpkgs.nixlore.dev>
-In-Reply-To: <1074@nixpkgs.nixlore.dev>
-References: <1074@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] skype: add workaround for pulseaudio glitches
+Date: Tue, 15 Oct 2013 20:46:54 +0000
+Message-ID: <1077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1074#issuecomment-26261651
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1077
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@shlevy The following works:
+See http://arunraghavan.net/2013/08/pulseaudio-4-0-and-skype/
 
-```
-    systemd.units."getty@tty1.service".text =
-      ''
-        .include /etc/systemd/system/getty@.service
-        [Unit]
-        After=multi-user.target
-      '';
-```
+Relevant bug reports:
+  https://github.com/NixOS/nixpkgs/issues/788
+  https://bugs.archlinux.org/task/35690
+  https://bugs.freedesktop.org/show_bug.cgi?id=50510
 
-However, it does cause systemd to warn about a cyclic dependency (since getty.target is ordered _before_ multi-user.target).
+We don't want to disable pulseaudio timer-based scheduling (tsched=0)
+because that affects everyone. It seems this is the proper distro "fix"
+for skype + pulseaudio at the moment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1077
+base-commit: 84854877270823cad9b8be0331c92cc90425d123
