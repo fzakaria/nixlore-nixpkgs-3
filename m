@@ -1,31 +1,18 @@
-From: "Jaka Hudoklin" <jakahudoklin@gmail.com>
+From: "zefhemel" <zefhemel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/libvirtd: fix remote ssh managment by adding netcat-openbsd in system packages
-Date: Thu, 17 Oct 2013 12:26:27 +0000
-Message-ID: <1087.patch.d0640afab580@nixpkgs.nixlore.dev>
-In-Reply-To: <1087@nixpkgs.nixlore.dev>
-References: <1087@nixpkgs.nixlore.dev>
+Subject: Docker support
+Date: Thu, 17 Oct 2013 13:04:21 +0000
+Message-ID: <1088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1087/commits/d0640afab5809a94c78e2793f2ecc3e105a74af8
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1088
+X-GitHub-Login: zefhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/virtualisation/libvirtd.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+NixOS should have [docker](http://docker.io) support. Because NixOS is cool and so is Docker. Docker requires a 3.8+ kernel and as of [0.7 no longer requires AuFS](http://blog.docker.io/2013/11/docker-0-7-docker-now-runs-on-any-linux-distribution/).
 
-diff --git a/nixos/modules/virtualisation/libvirtd.nix b/nixos/modules/virtualisation/libvirtd.nix
-index 52dab153094d..5759bd3bd92c 100644
---- a/nixos/modules/virtualisation/libvirtd.nix
-+++ b/nixos/modules/virtualisation/libvirtd.nix
-@@ -61,7 +61,7 @@ in
-   config = mkIf cfg.enable {
- 
-     environment.systemPackages =
--      [ pkgs.libvirt ]
-+      [ pkgs.libvirt pkgs.netcat_openbsd ]
-        ++ optional cfg.enableKVM pkgs.qemu_kvm;
- 
-     boot.kernelModules = [ "tun" ];
+To be clear: this issue is about supporting running and building Docker containers with NixOS as a host, not about running NixOS inside of a Docker container.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/1088
