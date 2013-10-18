@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remove manualNixMachines. Change target name if you want to maintain it ...
-Date: Wed, 16 Oct 2013 09:00:37 +0000
-Message-ID: <1059.closed.1381914037@nixpkgs.nixlore.dev>
-In-Reply-To: <1059@nixpkgs.nixlore.dev>
-References: <1059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.meat: add expression
+Date: Fri, 18 Oct 2013 16:58:02 +0000
+Message-ID: <1057.c26611939@nixpkgs.nixlore.dev>
+In-Reply-To: <1057@nixpkgs.nixlore.dev>
+References: <1057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1059
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1057#issuecomment-26611939
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+If you rebase your pull request and ping me I'll merge before next conflicts :)
