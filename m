@@ -1,36 +1,37 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LaTeX update broke texinfo support
-Date: Sat, 19 Oct 2013 13:57:53 +0000
-Message-ID: <1093.c26650200@nixpkgs.nixlore.dev>
-In-Reply-To: <1093@nixpkgs.nixlore.dev>
-References: <1093@nixpkgs.nixlore.dev>
+Subject: Re: Docker support
+Date: Sat, 19 Oct 2013 15:38:36 +0000
+Message-ID: <1088.c26652142@nixpkgs.nixlore.dev>
+In-Reply-To: <1088@nixpkgs.nixlore.dev>
+References: <1088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1093#issuecomment-26650200
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1088#issuecomment-26652142
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think the LaTeX update 776adb5704262ecc884fc2d003988ffb23f4df0a broke texinfo support. The following error message now shows up in http://hydra.cryp.to/build/18389/log/raw, after the commit:
+I think current priority is getting nixos running in linux containers.
+Libvirt can already nicely and securely(using 12.4 kernel and user_ns) run
+linux containers. I just don't see why would i use docker. I would rather
+see better support for openstack, which already uses libvirt.
+On Oct 19, 2013 3:42 PM, "Zef Hemel" notifications@github.com wrote:
+
+> Upgrading the kernel is not an issue, you can configure that in your
+> configuration.nix, the tricky part would be AuFS support, although that
+> may no longer be required in future Docker versions (and be replaced by
+> some copy-on-write LVM thing -- does that make any sense?), and perhaps
+> LXC, although I think that's already in nixpkgs.
 > 
->    Generating dvi... (env LANG= LC_MESSAGES= LC_ALL= LANGUAGE= texi2dvi -t @finalout  "/tmp/nix-build-autoconf-archive-tarball-v2013.06.09-38-ga6dc414.drv-0/git-export/doc/autoconf-archive.texi")
->    /nix/store/k06adx8ya5zqhch6q2wz9jylw2dwnrwx-texinfo-5.1/bin/texi2dvi: texinfo.tex appears to be broken:
->    This is pdfTeX, Version 3.1415926-2.5-1.40.14 (TeX Live 2013)
->     restricted \write18 enabled.
->    entering extended mode
->    (./txiversion.tex
->    ! I can't find file `texinfo.tex'.
->    l.1 \input texinfo.tex 
->                           @bye
->    (Press Enter to retry, or Control-D to exit)
->    Please type another input file name: 
->    ! Emergency stop.
-
-Hm. On my notebook there are many texinfo.tex files in program 
-repositories (like Grub2), not in TeXLive. 
-
-What repository should I clone and what versions of Nixpkgs and this 
-repository should I build to see «good» and «bad» build?
-
-Thanks.
+> As for what I mean with support, I mean I'd like a Docker module to start
+> the Docker daemon (services.docker.enable = true;) and a package to
+> install the docker command line tool. In addition it would be nice to
+> declaratively specify which docker applications to run, but that can be
+> added later. Installing Nix inside of a docker container is a whole
+> different issue and already possible (as I demonstrate in the Docker image
+> you're pointing too).
+> 
+> —
+> Reply to this email directly or view it on GitHubhttps://github.com/NixOS/nixpkgs/issues/1088#issuecomment-26649915
+> .
