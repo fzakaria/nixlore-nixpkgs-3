@@ -1,15 +1,15 @@
-From: "rbvermaa" <rbvermaa@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux 3.11.6
-Date: Sun, 20 Oct 2013 09:58:50 +0000
-Message-ID: <1097.merged.1382263130@nixpkgs.nixlore.dev>
-In-Reply-To: <1097@nixpkgs.nixlore.dev>
-References: <1097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] munin: refactor package and add nixos service
+Date: Sun, 20 Oct 2013 10:12:51 +0000
+Message-ID: <1090.c26670208@nixpkgs.nixlore.dev>
+In-Reply-To: <1090@nixpkgs.nixlore.dev>
+References: <1090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1097
-X-GitHub-Login: rbvermaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1090#issuecomment-26670208
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81ef604ae037925ae23133df140a2c38026f530a.
+Oh, and please rebase and squash the commits together before merging so that each commit in nixpkgs is working.
