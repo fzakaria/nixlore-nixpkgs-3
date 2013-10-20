@@ -1,31 +1,21 @@
-From: "kevinfish" <kevinfish@users.noreply.github.com>
+From: "falsifian" <falsifian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: alien arena bad url
-Date: Sun, 20 Oct 2013 01:41:15 +0000
-Message-ID: <1095@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] e2fsprogs: Update to 1.42.8.
+Date: Sun, 20 Oct 2013 06:01:58 +0000
+Message-ID: <1096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1095
-X-GitHub-Login: kevinfish
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1096
+X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-$ nix-env -i alienarena
-installing `alienarena-7.52'
-these derivations will be built:
-  /nix/store/2jawh9145kq186wz05y06ri8n3hxjwg7-alienarena-7.52.drv
-  /nix/store/mgzc378hxjhlc6anrck679swj2l6l4ik-alienarena-7_52-linux20110929.tar.gz.drv
-building path(s)`/nix/store/iw56yr1jfqki8w26rj20v69wddpd8vq7-alienarena-7_52-linux20110929.tar.gz'
+This pull request inspired by a resize2fs near-disaster that wouldn't have happened with this version.
 
-trying http://icculus.org/alienarena/Files/alienarena-7_52-linux20110929.tar.gz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-curl: (22) The requested URL returned error: 404 Not Found
-error: cannot download alienarena-7_52-linux20110929.tar.gz from any mirror
-builder for `/nix/store/mgzc378hxjhlc6anrck679swj2l6l4ik-alienarena-7_52-linux20110929.tar.gz.drv' failed with exit code 1
-cannot build derivation`/nix/store/2jawh9145kq186wz05y06ri8n3hxjwg7-alienarena-7.52.drv': 1 dependencies couldn't be built
-error: build of `/nix/store/2jawh9145kq186wz05y06ri8n3hxjwg7-alienarena-7.52.drv' failed
+EDIT: ignore what's below this line; I couldn't reproduce it
+
+I noticed that this caused many things to rebuild, including e.g. the X.Org server, which I wouldn't have expected to depend on filesystem tools.  Full list at https://gist.github.com/falsifian/7065503 .
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/1095
+GitHub: https://github.com/NixOS/nixpkgs/pull/1096
+base-commit: f6a96f71127b031590e1e50e311af7f1da6a4de5
