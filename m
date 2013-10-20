@@ -1,19 +1,18 @@
-From: "Phreedom" <Phreedom@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: allow to specify which package to use
-Date: Sun, 20 Oct 2013 23:00:04 +0000
-Message-ID: <1099.c26685239@nixpkgs.nixlore.dev>
-In-Reply-To: <1099@nixpkgs.nixlore.dev>
-References: <1099@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add Grub Development Version / Update Grub Configuration Module
+Date: Sun, 20 Oct 2013 23:04:53 +0000
+Message-ID: <1101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1099#issuecomment-26685239
-X-GitHub-Login: Phreedom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1101
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Being able to specify which package to use for a module may be a good idea. 
-For example we let users override pulseaudio like this.
+The current version of grub2 doesn't have the same level of boot support for btrfs / zfs that the bazaar version does. This patch adds the option to use a development version of grub which tracks a similar version to that of archlinux / gentoo.
+Additionally, update the grub configuration scripts to handle more complex setups such as full zfs on root.
 
-Forcing users to use overrides is definitely a bad approach because we are 
-losing documentation and discoverability.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1101
+base-commit: 9726dded2745e98387b5472119fd67202bf4c8c6
