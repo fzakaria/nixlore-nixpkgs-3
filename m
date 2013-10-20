@@ -1,17 +1,23 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Update QtCreator to 2.8.1, add Qt 5.1.1 and QtSDK
-Date: Sun, 20 Oct 2013 13:02:53 +0000
-Message-ID: <1082.c26672610@nixpkgs.nixlore.dev>
-In-Reply-To: <1082@nixpkgs.nixlore.dev>
-References: <1082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] munin: refactor package and add nixos service
+Date: Sun, 20 Oct 2013 13:11:43 +0000
+Message-ID: <1090.c26672739@nixpkgs.nixlore.dev>
+In-Reply-To: <1090@nixpkgs.nixlore.dev>
+References: <1090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1082#issuecomment-26672610
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1090#issuecomment-26672739
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bbenoist: This looks nice! Thanks! I'm testing your changes locally now.
+- Why do you extract "family" and "capabilities" from the plugins and then append that info back into the plugin? Or did I misunderstand that code? I saw a few "sh: sed: command not found" in the build log. Related?
 
-As you say, the mesa change doesn't really change any functionality, so I'm OK with integrating it directly to master. But I don't know what the policy is on large rebuilds in master. If noone objects, maybe we can merge this in a week or so?
+Because we wrap plugins, `munin-node-configure` inspecs plugin files for magic markers, so I extract them from original file and place them into the wrappers.
+- I think it is better to wrap the plugins when building the munin package instead of doing it in the nixos module. IMHO, the nixos module should just copy plugins to munin-available-plugins. The way it looks now, munin package is "incomplete" as it depends on nixos module to fix its plugins.
+
+I'm quite happy how it works now, since when someone later adds `munin-cron.extraPlugins`, those will be wrapped in the same way. Also, we wrap with some NixOS specific PATHs. I'm fine if someone decides to tackle this sometime later.
+- Your pull includes "add ike: IPSec client". Is that intentional?
+
+Bleh, I removed all other things you have noticed and squashed commits and force pushed. Ready for review!
