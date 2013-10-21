@@ -1,15 +1,15 @@
-From: "wkennington" <wkennington@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add Grub Development Version / Update Grub Configuration Module
-Date: Mon, 21 Oct 2013 09:33:57 +0000
-Message-ID: <1101.c26703447@nixpkgs.nixlore.dev>
-In-Reply-To: <1101@nixpkgs.nixlore.dev>
-References: <1101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] e2fsprogs: Update to 1.42.8.
+Date: Mon, 21 Oct 2013 09:45:45 +0000
+Message-ID: <1096.c26704139@nixpkgs.nixlore.dev>
+In-Reply-To: <1096@nixpkgs.nixlore.dev>
+References: <1096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1101#issuecomment-26703447
-X-GitHub-Login: wkennington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1096#issuecomment-26704139
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was my original intention but someone in IRC voted against it. I can revert that modification if you would like (I originally just updated 2.0x.nix).
+Applied, thanks.
