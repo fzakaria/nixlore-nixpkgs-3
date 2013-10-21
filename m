@@ -1,22 +1,18 @@
-From: "Phreedom" <Phreedom@users.noreply.github.com>
+From: "linuxfood" <linuxfood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: allow to specify which package to use
-Date: Mon, 21 Oct 2013 17:05:07 +0000
-Message-ID: <1099.c26735837@nixpkgs.nixlore.dev>
-In-Reply-To: <1099@nixpkgs.nixlore.dev>
-References: <1099@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update fossil to 1.27, and enable the JSON API.
+Date: Mon, 21 Oct 2013 18:22:33 +0000
+Message-ID: <1107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1099#issuecomment-26735837
-X-GitHub-Login: Phreedom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1107
+X-GitHub-Login: linuxfood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the current approach of overriding the provided package is good and is 
-how things are done in other packages. If you want to add syslog support, add 
-another option and another override. If there's a real need for users to 
-change the package used by the nixos module while NOT overriding pkgs.nginx, 
-then having an option for this makes sense. Eg pulseaudio allows such an 
-override because lots of packages depend on pkgs.pulseaudio and sometimes you 
-want to make a tiny tweak without all the rebuilds, but of course at the 
-expense of purity.
+Fossil 1.24 is pretty ancient, this updates to 1.27, and enables a new feature by default.
+The new feature adds one new command, and no new dependencies. I'm not sure what the policy here is, exactly, in nixpkgs, so I can make it off-by-default if that's the way of things.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1107
+base-commit: a917b7b0112ddb8473bb27eae16f943ef63ba9f2
