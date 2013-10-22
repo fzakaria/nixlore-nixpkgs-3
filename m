@@ -1,17 +1,15 @@
-From: "Phreedom" <Phreedom@users.noreply.github.com>
+From: "lovek323" <lovek323@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: allow to specify which package to use
-Date: Tue, 22 Oct 2013 02:06:12 +0000
-Message-ID: <1099.c26772244@nixpkgs.nixlore.dev>
-In-Reply-To: <1099@nixpkgs.nixlore.dev>
-References: <1099@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spotify: update to latest version
+Date: Tue, 22 Oct 2013 02:37:27 +0000
+Message-ID: <1111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1099#issuecomment-26772244
-X-GitHub-Login: Phreedom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1111
+X-GitHub-Login: lovek323
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-not at all. I mean if package has enableModuleX=true and you override this 
-again with enableModuleX=true, it stays the same derivation with identical 
-hash.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1111
+base-commit: fc687b393f24e3a014d935b04e5860fb19bb36e4
