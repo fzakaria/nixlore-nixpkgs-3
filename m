@@ -1,25 +1,23 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "bbenoist" <bbenoist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotify: update to latest version
-Date: Tue, 22 Oct 2013 17:23:20 +0000
-Message-ID: <1111.c26823336@nixpkgs.nixlore.dev>
-In-Reply-To: <1111@nixpkgs.nixlore.dev>
-References: <1111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Update QtCreator to 2.8.1, add Qt 5.1.1 and QtSDK
+Date: Tue, 22 Oct 2013 17:41:53 +0000
+Message-ID: <1082.c26824732@nixpkgs.nixlore.dev>
+In-Reply-To: <1082@nixpkgs.nixlore.dev>
+References: <1082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1111#issuecomment-26823336
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1082#issuecomment-26824732
+X-GitHub-Login: bbenoist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-First time trying spotify on NixOS (using this updated version):
+@bjornfor:
 
-```
-$ nix-build -A spotify
-/nix/store/yx05s6irqil8a24ilyvjvhnjljmm8f15-spotify-0.9.4.183
+I am ok to wait for potential objections.
 
-$ ./result/bin/spotify 
-/nix/store/yx05s6irqil8a24ilyvjvhnjljmm8f15-spotify-0.9.4.183/bin/.spotify-wrapped: error while loading shared libraries: libcef.so: cannot open shared object file: No such file or directory
-```
+About the qt4SDK build issue I simply forgot to add the changes for the qt4 definition in my commits. Sorry for that :no_mouth:
 
-Any ideas?
+As you remarked it is now fixed, I was waiting to re-test everything before notifying it to you.
+
+Thanks for the feedback.
