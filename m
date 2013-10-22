@@ -1,15 +1,15 @@
-From: "Phreedom" <Phreedom@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] my-env: pull --norc shell flag out into shell parameter
-Date: Mon, 21 Oct 2013 18:01:30 +0000
-Message-ID: <1040.closed.1382378490@nixpkgs.nixlore.dev>
-In-Reply-To: <1040@nixpkgs.nixlore.dev>
-References: <1040@nixpkgs.nixlore.dev>
+Subject: Re: Audacious is broken
+Date: Tue, 22 Oct 2013 20:11:31 +0000
+Message-ID: <1037.closed.1382472691@nixpkgs.nixlore.dev>
+In-Reply-To: <1037@nixpkgs.nixlore.dev>
+References: <1037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1040
-X-GitHub-Login: Phreedom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1037
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
