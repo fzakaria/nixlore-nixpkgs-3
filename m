@@ -1,71 +1,78 @@
 From: "Arvin Moezzi" <moezzia@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] add residualvm (v0.1.1)
-Date: Fri, 25 Oct 2013 17:07:46 +0000
-Message-ID: <1118.patch.63b1ded5b919@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] add urlview (v0.9-19)
+Date: Fri, 25 Oct 2013 17:07:47 +0000
+Message-ID: <1118.patch.e3b24366f429@nixpkgs.nixlore.dev>
 In-Reply-To: <1118@nixpkgs.nixlore.dev>
 References: <1118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1118/commits/63b1ded5b919f121082718eb4ead35d9b6e0b3d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1118/commits/e3b24366f429c596788b2bf16e4b57e3543ee4fc
 X-GitHub-Login: urv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ResidualVM is a interpreter for LucasArts' Lua-based 3D adventure
-games like Grim Fandango.
+urlview extracts URLs from text.
 ---
- pkgs/games/residualvm/default.nix | 28 ++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  4 ++++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/games/residualvm/default.nix
+ pkgs/applications/misc/urlview/default.nix | 38 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/applications/misc/urlview/default.nix
 
-diff --git a/pkgs/games/residualvm/default.nix b/pkgs/games/residualvm/default.nix
+diff --git a/pkgs/applications/misc/urlview/default.nix b/pkgs/applications/misc/urlview/default.nix
 new file mode 100644
-index 000000000000..ea2e77d2e9e8
+index 000000000000..d60c77d8601e
 --- /dev/null
-+++ b/pkgs/games/residualvm/default.nix
-@@ -0,0 +1,28 @@
-+{ stdenv, fetchurl, SDL, zlib, libmpeg2, libmad, libogg, libvorbis, flac, alsaLib
-+, openglSupport ? false, mesa ? null
-+}:
-+
-+assert openglSupport -> mesa != null;
-+
-+with stdenv.lib;
++++ b/pkgs/applications/misc/urlview/default.nix
+@@ -0,0 +1,38 @@
++{ stdenv, fetchurl, ncurses, automake111x, autoreconfHook }:
 +
 +stdenv.mkDerivation rec { 
-+  version = "0.1.1";
-+  name = "residualvm-${version}";
++  version    = "0.9"; 
++  patchLevel = "19";
++
++  name = "urlview-${version}-${patchLevel}";
++
++  urlBase = "http://ftp.debian.org/debian/pool/main/u/urlview/";
 +
 +  src = fetchurl { 
-+    url = "http://prdownloads.sourceforge.net/residualvm/residualvm-${version}-sources.tar.bz2";
-+    sha256 = "99c419b13885a49bdfc10a50a3a6000fd1ba9504f6aae04c74b840ec6f57a963";
++    url = urlBase + "urlview_${version}.orig.tar.gz";
++    sha256 = "746ff540ccf601645f500ee7743f443caf987d6380e61e5249fc15f7a455ed42";
 +  };
 +
-+  buildInputs = [ stdenv SDL zlib libmpeg2 libmad libogg libvorbis flac alsaLib ] ++ 
-+     optional openglSupport [ mesa ]; 
++  buildInputs = [ stdenv ncurses automake111x autoreconfHook ];
 +
-+  configureFlags="--enable-all-engines";
++  preAutoreconf = ''
++    touch NEWS
++  '';
++
++  preConfigure = ''
++    mkdir -p $out/share/man/man1
++  '';
++
++  debianPatches = fetchurl { 
++    url = urlBase + "urlview_${version}-${patchLevel}.diff.gz";
++    sha256 = "056883c17756f849fb9235596d274fbc5bc0d944fcc072bdbb13d1e828301585";
++  };
++
++  patches = debianPatches;
 +
 +  meta = {
-+    description = "ResidualVM is a interpreter for LucasArts' Lua-based 3D adventure games.";
-+    homepage = http://residualvm.org/;
-+    licencse = licenses.gpl2;
++    description = "Extracts URLs from text";
++    homepage = http://packages.qa.debian.org/u/urlview.html;
++    licencse = stdenv.lib.licenses.gpl2;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 54e7359722a5..fc42a42901c6 100644
+index fc42a42901c6..957bae02198c 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9287,6 +9287,10 @@ let
+@@ -1912,6 +1912,8 @@ let
+   unoconv = callPackage ../tools/text/unoconv { };
  
-   racer = callPackage ../games/racer { };
+   upx = callPackage ../tools/compression/upx { };
++ 
++  urlview = callPackage ../applications/misc/urlview {};
  
-+  residualvm = callPackage ../games/residualvm { 
-+    openglSupport = mesaSupported; 
-+  };
-+
-   rigsofrods = callPackage ../games/rigsofrods {
-     mygui = myguiSvn;
-   };
+   usbmuxd = callPackage ../tools/misc/usbmuxd {};
+ 
