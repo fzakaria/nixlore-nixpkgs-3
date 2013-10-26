@@ -1,15 +1,20 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add text-format haskell library
-Date: Sat, 26 Oct 2013 16:20:05 +0000
-Message-ID: <1110.merged.1382804405@nixpkgs.nixlore.dev>
-In-Reply-To: <1110@nixpkgs.nixlore.dev>
-References: <1110@nixpkgs.nixlore.dev>
+Subject: Fedora 20 support
+Date: Sat, 26 Oct 2013 16:38:22 +0000
+Message-ID: <1121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1110
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1121
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1c9c133b0fc244794194bbf5bcee32c6d777dee.
+I was running nix on Fedora, but now the machine got updated to F20 (alpha ATM), and nothing is doable due to perl version mismatch:
+
+```
+Perl API version v5.16.0 of Nix::Store does not match v5.18.0 at /usr/share/perl5/XSLoader.pm line 92.
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/1121
