@@ -1,78 +1,51 @@
-From: "Arvin Moezzi" <moezzia@gmail.com>
+From: "chexxor" <chexxor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] add urlview (v0.9-19)
-Date: Fri, 25 Oct 2013 17:07:47 +0000
-Message-ID: <1118.patch.e3b24366f429@nixpkgs.nixlore.dev>
-In-Reply-To: <1118@nixpkgs.nixlore.dev>
-References: <1118@nixpkgs.nixlore.dev>
+Subject: virt-manager package: Error launching. "Missing or misconfigured D-Bus session bus daemon"
+Date: Sat, 26 Oct 2013 04:16:21 +0000
+Message-ID: <1119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1118/commits/e3b24366f429c596788b2bf16e4b57e3543ee4fc
-X-GitHub-Login: urv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1119
+X-GitHub-Login: chexxor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-urlview extracts URLs from text.
----
- pkgs/applications/misc/urlview/default.nix | 38 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/applications/misc/urlview/default.nix
+Using Xubuntu 13.10.
 
-diff --git a/pkgs/applications/misc/urlview/default.nix b/pkgs/applications/misc/urlview/default.nix
-new file mode 100644
-index 000000000000..d60c77d8601e
---- /dev/null
-+++ b/pkgs/applications/misc/urlview/default.nix
-@@ -0,0 +1,38 @@
-+{ stdenv, fetchurl, ncurses, automake111x, autoreconfHook }:
-+
-+stdenv.mkDerivation rec { 
-+  version    = "0.9"; 
-+  patchLevel = "19";
-+
-+  name = "urlview-${version}-${patchLevel}";
-+
-+  urlBase = "http://ftp.debian.org/debian/pool/main/u/urlview/";
-+
-+  src = fetchurl { 
-+    url = urlBase + "urlview_${version}.orig.tar.gz";
-+    sha256 = "746ff540ccf601645f500ee7743f443caf987d6380e61e5249fc15f7a455ed42";
-+  };
-+
-+  buildInputs = [ stdenv ncurses automake111x autoreconfHook ];
-+
-+  preAutoreconf = ''
-+    touch NEWS
-+  '';
-+
-+  preConfigure = ''
-+    mkdir -p $out/share/man/man1
-+  '';
-+
-+  debianPatches = fetchurl { 
-+    url = urlBase + "urlview_${version}-${patchLevel}.diff.gz";
-+    sha256 = "056883c17756f849fb9235596d274fbc5bc0d944fcc072bdbb13d1e828301585";
-+  };
-+
-+  patches = debianPatches;
-+
-+  meta = {
-+    description = "Extracts URLs from text";
-+    homepage = http://packages.qa.debian.org/u/urlview.html;
-+    licencse = stdenv.lib.licenses.gpl2;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fc42a42901c6..957bae02198c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1912,6 +1912,8 @@ let
-   unoconv = callPackage ../tools/text/unoconv { };
- 
-   upx = callPackage ../tools/compression/upx { };
-+ 
-+  urlview = callPackage ../applications/misc/urlview {};
- 
-   usbmuxd = callPackage ../tools/misc/usbmuxd {};
- 
+I have many Apt packages installed, which work fine.
+I installed a few Nix packages before, and they are fine.
+
+Now, I install virt-manager Nix package. It downloads, builds, and installs with no errors. However, when I run "virt-manager" from terminal, I get a window with an error message (pasted below).
+
+It seems that the GConf / D-Bus inside Nix store can't talk to the one outside the Nix store.
+
+In the ["virt-manager" Nix code](https://github.com/NixOS/nixpkgs/blob/9653d9bbbd3b3744683a78e8e822e70f61fab2e0/pkgs/applications/virtualization/virt-manager/default.nix), the following wiki page is linked:
+http://nixos.org/wiki/Solve_GConf_errors_when_running_GNOME_applications
+However, the audience of this wiki page seems to be NixOS users, not Nix on other Linux distros.
+
+Anyone familiar with this issue?
+Can we fix the package? Looking at the package code, I see an attempt to depend on a "gconf" package, but commented out.
+
+Comment 3 in this thread says to look at user mismatch: https://bugs.launchpad.net/ubuntu/+source/gconf/+bug/336660
+
+This issue seems related:
+https://bugzilla.redhat.com/show_bug.cgi?id=598200
+## Error Paste:
+
+> Error starting Virtual Machine Manager: Failed to contact configuration server; the > most common cause is a missing or misconfigured D-Bus session bus daemon. > See http://projects.gnome.org/gconf/ for information. (Details -  1: GetIOR failed: > GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: Method "GetIOR" with > signature "" on interface "org.gnome.GConf" doesn't exist
+> )
+>
+> Traceback (most recent call last):
+>   File "/nix/store/nw68ny9jdc1knixs9yix2iwpxv11mpm8-virt-manager-0.9.1/share/virt-manager/virt-manager.py", line 383, in <module>
+>     main()
+>   File "/nix/store/nw68ny9jdc1knixs9yix2iwpxv11mpm8-virt-manager-0.9.1/share/virt-manager/virt-manager.py", line 315, in main
+>     config = virtManager.config.vmmConfig(appname, appversion, glade_dir)
+>   File "/nix/store/nw68ny9jdc1knixs9yix2iwpxv11mpm8-virt-manager-0.9.1/share/virt-manager/virtManager/config.py", line 98, in **init**
+>     self.conf.add_dir(self.conf_dir, gconf.CLIENT_PRELOAD_NONE)
+> GError: Failed to contact configuration server; the most common cause is a missing or misconfigured D-Bus session bus daemon. See http://projects.gnome.org/gconf/ for information. (Details -  1: GetIOR failed: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: Method "GetIOR" with signature "" on interface "org.gnome.GConf" doesn't exist
+> )
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/1119
