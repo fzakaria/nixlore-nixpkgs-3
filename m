@@ -1,15 +1,16 @@
-From: "Phreedom" <Phreedom@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix the btrfs compile process so that pthread_cancel is linked
-Date: Sun, 27 Oct 2013 18:21:42 +0000
-Message-ID: <1127.closed.1382898102@nixpkgs.nixlore.dev>
-In-Reply-To: <1127@nixpkgs.nixlore.dev>
-References: <1127@nixpkgs.nixlore.dev>
+Subject: Package to install nix-prefetch-git, nix-prefetch-bzr, ...
+Date: Sun, 27 Oct 2013 20:49:32 +0000
+Message-ID: <1130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1127
-X-GitHub-Login: Phreedom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1130
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+For development purposes, it would be convenient to have all of those commands installable, maybe under a package `nix-dev-tools`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/1130
