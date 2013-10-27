@@ -1,15 +1,16 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package to install nix-prefetch-git, nix-prefetch-bzr, ...
-Date: Sun, 27 Oct 2013 21:05:54 +0000
-Message-ID: <1130.c27179314@nixpkgs.nixlore.dev>
-In-Reply-To: <1130@nixpkgs.nixlore.dev>
-References: <1130@nixpkgs.nixlore.dev>
+Subject: Provide `buildGoPackage` function with $GOPATH setuphook
+Date: Sun, 27 Oct 2013 22:00:17 +0000
+Message-ID: <1131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1130#issuecomment-27179314
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1131
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-+1
+Currently packaging Go software is ugly, see https://github.com/NixOS/nixpkgs/commit/f4aaced654579a3e795793189558302daca95ccb
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/1131
