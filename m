@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "lovek323" <lovek323@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Teamviewer7 won't start after system update
-Date: Mon, 28 Oct 2013 20:44:41 +0000
-Message-ID: <1136.c27254523@nixpkgs.nixlore.dev>
-In-Reply-To: <1136@nixpkgs.nixlore.dev>
-References: <1136@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.ipython: add expression
+Date: Mon, 28 Oct 2013 21:39:46 +0000
+Message-ID: <1141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1136#issuecomment-27254523
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1141
+X-GitHub-Login: lovek323
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did see `c_drive/Program Files/Teamviewer/Version7/*` symlinks were pointed to the old derivation of teamviewer
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1141
+base-commit: df4a3cc9f94ff21e20f64206c47c2f2e354ed299
