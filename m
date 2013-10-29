@@ -1,15 +1,15 @@
-From: "Phreedom" <Phreedom@users.noreply.github.com>
+From: "urv" <urv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] optipng: update to 0.7.4
-Date: Tue, 29 Oct 2013 03:21:55 +0000
-Message-ID: <1138.closed.1383016915@nixpkgs.nixlore.dev>
-In-Reply-To: <1138@nixpkgs.nixlore.dev>
-References: <1138@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] upgrade autofs (old 5.0.5 nix expression could not be evaluated any more) and calibre
+Date: Tue, 29 Oct 2013 11:22:52 +0000
+Message-ID: <1144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1138
-X-GitHub-Login: Phreedom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1144
+X-GitHub-Login: urv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1144
+base-commit: 60f1afe1995f56246ea132ea06f267b4f70f1c45
