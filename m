@@ -1,36 +1,55 @@
 From: "Ricardo M. Correia" <rcorreia@wizy.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] linux: Update to 3.2.52
-Date: Tue, 29 Oct 2013 12:23:19 +0000
-Message-ID: <1145.patch.cda7c0e15c6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] grsecurity: Update to 2.9.1-3.2.52-201310271550
+Date: Tue, 29 Oct 2013 12:23:20 +0000
+Message-ID: <1145.patch.0f0dd8b2fced@nixpkgs.nixlore.dev>
 In-Reply-To: <1145@nixpkgs.nixlore.dev>
 References: <1145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1145/commits/cda7c0e15c6c02526db6c1c517b38d44a0f51457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1145/commits/0f0dd8b2fcedbf6b7bede5b1efaa0a03e197332e
 X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-3.2.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/patches.nix | 10 +++++-----
+ pkgs/top-level/all-packages.nix           |  2 +-
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-3.2.nix b/pkgs/os-specific/linux/kernel/linux-3.2.nix
-index 46c9108ec08a..ae065499c658 100644
---- a/pkgs/os-specific/linux/kernel/linux-3.2.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-3.2.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, ... } @ args:
+diff --git a/pkgs/os-specific/linux/kernel/patches.nix b/pkgs/os-specific/linux/kernel/patches.nix
+index 5bda5b1f263c..613f40c6fc96 100644
+--- a/pkgs/os-specific/linux/kernel/patches.nix
++++ b/pkgs/os-specific/linux/kernel/patches.nix
+@@ -131,13 +131,13 @@ rec {
+       patch = ./mips-ext3-n32.patch;
+     };
  
- import ./generic.nix (args // rec {
--  version = "3.2.51";
-+  version = "3.2.52";
+-  grsecurity_2_9_1_3_2_51 =
+-    { name = "grsecurity-2.9.1-3.2.51";
++  grsecurity_2_9_1_3_2_52 =
++    { name = "grsecurity-2.9.1-3.2.52";
+       patch = fetchurl {
+-        url = http://grsecurity.net/stable/grsecurity-2.9.1-3.2.51-201309281102.patch;
+-        sha256 = "0mwwdmccihzhl25c9q92x0k33c5kxbz6mikid9diramvki7sk0l8";
++        url = http://grsecurity.net/stable/grsecurity-2.9.1-3.2.52-201310271550.patch;
++        sha256 = "08y4y323y2lfvdj67gmg3ca8gaf3snhr3pyrmgvj877avaz0475m";
+       };
+-      # The grsec kernel patch seems to include the apparmor patches as of 2.9.1-3.2.51
++      # The grsec kernel patch seems to include the apparmor patches as of 2.9.1-3.2.52
+       features.apparmor = true;
+     };
  
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v3.x/linux-${version}.tar.xz";
--    sha256 = "1x1yk07ihfbrhsycmd44h9fn6ajg6akwgsxxdi2rk5cs8g706s63";
-+    sha256 = "1wpr5xs6vg0xjlzrlbkv7bjvv34psw57crkdh4lybghi4rgrmkzl";
-   };
- 
-   features.iwlwifi = true;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dc46e5c8002a..223f346cb120 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6607,7 +6607,7 @@ let
+   # config options you need (e.g. by overriding extraConfig). See list of options here:
+   # https://en.wikibooks.org/wiki/Grsecurity/Appendix/Grsecurity_and_PaX_Configuration_Options
+   linux_3_2_grsecurity = lowPrio (lib.overrideDerivation (linux_3_2.override (args: {
+-    kernelPatches = args.kernelPatches ++ [ kernelPatches.grsecurity_2_9_1_3_2_51 ];
++    kernelPatches = args.kernelPatches ++ [ kernelPatches.grsecurity_2_9_1_3_2_52 ];
+   })) (args: {
+     # Install gcc plugins. These are needed for compiling dependant packages.
+     postInstall = ''
