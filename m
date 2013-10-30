@@ -1,15 +1,15 @@
-From: "Chaddai" <Chaddai@users.noreply.github.com>
+From: "lovek323" <lovek323@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Adding KVIrc : a IRC Client for Qt and KDE. in kde4.kvirc
-Date: Tue, 29 Oct 2013 22:46:46 +0000
-Message-ID: <1146.c27350979@nixpkgs.nixlore.dev>
-In-Reply-To: <1146@nixpkgs.nixlore.dev>
-References: <1146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] faker, fake_factory: add expressions
+Date: Wed, 30 Oct 2013 01:14:02 +0000
+Message-ID: <1125.c27358103@nixpkgs.nixlore.dev>
+In-Reply-To: <1125@nixpkgs.nixlore.dev>
+References: <1125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1146#issuecomment-27350979
-X-GitHub-Login: Chaddai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1125#issuecomment-27358103
+X-GitHub-Login: lovek323
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that it is also pretty stable, so it should not require too much attention. ;-)
+@Phreedom: Metadata added.
