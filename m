@@ -1,16 +1,16 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "Chaddai" <Chaddai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Add support for multiple licenses
-Date: Wed, 30 Oct 2013 09:41:03 +0000
-Message-ID: <1150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Adding KVIrc : a IRC Client for Qt and KDE. in kde4.kvirc
+Date: Wed, 30 Oct 2013 09:41:08 +0000
+Message-ID: <1146.c27375666@nixpkgs.nixlore.dev>
+In-Reply-To: <1146@nixpkgs.nixlore.dev>
+References: <1146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1150
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1146#issuecomment-27375666
+X-GitHub-Login: Chaddai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be nice if multiple licenses could be provided in list and meta argument licenses.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/1150
+Ok, I just took examples from some other irc clients though I wondered about the with stdenv.lib.platforms when there already was a with stdenv.lib.
+Do I resubmit another pull request with that corrected or something ?
