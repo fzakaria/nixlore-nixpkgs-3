@@ -1,15 +1,17 @@
-From: "Phreedom" <Phreedom@users.noreply.github.com>
+From: "msackman" <msackman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Updated Agda to 2.3.2.2.
-Date: Wed, 30 Oct 2013 21:31:08 +0000
-Message-ID: <1153.closed.1383168668@nixpkgs.nixlore.dev>
-In-Reply-To: <1153@nixpkgs.nixlore.dev>
-References: <1153@nixpkgs.nixlore.dev>
+Subject: Re: go does not play nice with x509
+Date: Wed, 30 Oct 2013 23:00:47 +0000
+Message-ID: <1152.c27447425@nixpkgs.nixlore.dev>
+In-Reply-To: <1152@nixpkgs.nixlore.dev>
+References: <1152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1153
-X-GitHub-Login: Phreedom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1152#issuecomment-27447425
+X-GitHub-Login: msackman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Huh, I've just come across https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/compilers/go/cacert.patch
+
+I think this is a non-bug then - I was running go-binaries compiled elsewhere (docker). Sadly compiling docker requires running docker it would seem, hence coming across this issue. Given the above, I'm sure this bug is invalid. Closing.
