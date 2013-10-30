@@ -1,15 +1,15 @@
-From: "Phreedom" <Phreedom@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] faker, fake_factory: add expressions
-Date: Wed, 30 Oct 2013 12:17:58 +0000
-Message-ID: <1125.closed.1383135478@nixpkgs.nixlore.dev>
-In-Reply-To: <1125@nixpkgs.nixlore.dev>
-References: <1125@nixpkgs.nixlore.dev>
+Subject: Re: fetchgit and other should raise and error if no sha256 or similar was specified
+Date: Wed, 30 Oct 2013 12:35:10 +0000
+Message-ID: <1140.c27385028@nixpkgs.nixlore.dev>
+In-Reply-To: <1140@nixpkgs.nixlore.dev>
+References: <1140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1125
-X-GitHub-Login: Phreedom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1140#issuecomment-27385028
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I'm not sure I follow. What problem might be masked if there is no hash specified?
