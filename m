@@ -1,15 +1,15 @@
-From: "falsifian" <falsifian@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: upgrade to 25.0
-Date: Wed, 30 Oct 2013 07:24:05 +0000
-Message-ID: <1147.closed.1383117845@nixpkgs.nixlore.dev>
-In-Reply-To: <1147@nixpkgs.nixlore.dev>
-References: <1147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] znc: add support for modules, add fish and push module
+Date: Wed, 30 Oct 2013 09:16:27 +0000
+Message-ID: <1148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1147
-X-GitHub-Login: falsifian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1148
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1148
+base-commit: 09fa7304ae740f2e2003db6bd186e0de1ced604e
