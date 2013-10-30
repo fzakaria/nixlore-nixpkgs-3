@@ -1,15 +1,17 @@
-From: "lovek323" <lovek323@users.noreply.github.com>
+From: "falsifian" <falsifian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] faker, fake_factory: add expressions
-Date: Wed, 30 Oct 2013 01:14:02 +0000
-Message-ID: <1125.c27358103@nixpkgs.nixlore.dev>
-In-Reply-To: <1125@nixpkgs.nixlore.dev>
-References: <1125@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefox: upgrade to 25.0
+Date: Wed, 30 Oct 2013 07:23:15 +0000
+Message-ID: <1147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1125#issuecomment-27358103
-X-GitHub-Login: lovek323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1147
+X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Phreedom: Metadata added.
+Compiled and briefly tested.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1147
+base-commit: 8150f1a36222bfd93e8bd42a94a6839794599d43
