@@ -1,21 +1,18 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Inline documentation of functions
-Date: Fri, 01 Nov 2013 12:46:59 +0000
-Message-ID: <1158@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fetchsvn: handle redirect(s)
+Date: Fri, 01 Nov 2013 21:56:53 +0000
+Message-ID: <1159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1158
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1159
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-13:40 < iElectric> niksnut: what is the best way to document functions and to get that into manual?
-13:43 < __Sander__> iElectric: create an island grammar yourself and modify doxygen
-13:44 < __Sander__> I believe doxygen also uses GNU bison
-13:44 < __Sander__> so it's just a matter of taking nix's grammar and port it
-```
+Instead of failing if the server redirects us to a new URL, accept up to
+2 redirects by printing 2 extra p's to subversion.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/1158
+GitHub: https://github.com/NixOS/nixpkgs/pull/1159
+base-commit: 576058fe0e6d2188a5f3ed9bc2506dd1a09f6ad4
