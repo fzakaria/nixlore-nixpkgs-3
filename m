@@ -1,30 +1,17 @@
-From: "Eric Kow" <eric.kow@gmail.com>
+From: "nougad" <nougad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell-wxc: noHaddock
-Date: Sat, 02 Nov 2013 18:11:24 +0000
-Message-ID: <1163.patch.d1e8f9c047ea@nixpkgs.nixlore.dev>
-In-Reply-To: <1163@nixpkgs.nixlore.dev>
-References: <1163@nixpkgs.nixlore.dev>
+Subject: Re: ld on MacOS X 10.9 doesn't accept -E and -rpath options anymore
+Date: Sat, 02 Nov 2013 19:46:27 +0000
+Message-ID: <1157.c27630821@nixpkgs.nixlore.dev>
+In-Reply-To: <1157@nixpkgs.nixlore.dev>
+References: <1157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1163/commits/d1e8f9c047ead008c5b0de487d61ca3d68616f98
-X-GitHub-Login: kowey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1157#issuecomment-27630821
+X-GitHub-Login: nougad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/haskell/wxHaskell/wxc.nix | 1 +
- 1 file changed, 1 insertion(+)
+I run newest Mac os x. I have installed brew in parallel with gcc/ghc/.. but I take care that this doesn't affect nix. I tried to delete whole nix but no success. Build still fails.
 
-diff --git a/pkgs/development/libraries/haskell/wxHaskell/wxc.nix b/pkgs/development/libraries/haskell/wxHaskell/wxc.nix
-index b89b39acb50a..d95b07121af1 100644
---- a/pkgs/development/libraries/haskell/wxHaskell/wxc.nix
-+++ b/pkgs/development/libraries/haskell/wxHaskell/wxc.nix
-@@ -10,6 +10,7 @@ cabal.mkDerivation (self: {
-     cp -v dist/build/libwxc.so.${self.version} $out/lib/libwxc.so
-   '';
-   patches = [ ./fix-bogus-pointer-assignment.patch ];
-+  noHaddock = true;
-   meta = {
-     homepage = "http://haskell.org/haskellwiki/WxHaskell";
-     description = "wxHaskell C++ wrapper";
+I have no idea what I can try. I think I rebuild ghc 20 times with all modifications. But no idea. Anyway thanks for your help. If you have no problems then I's maybe me environment and you can close the ticket.
