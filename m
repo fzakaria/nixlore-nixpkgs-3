@@ -1,15 +1,15 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ghcWithPackages fails due to 094edba
-Date: Sat, 02 Nov 2013 15:00:57 +0000
-Message-ID: <1161.c27623611@nixpkgs.nixlore.dev>
-In-Reply-To: <1161@nixpkgs.nixlore.dev>
-References: <1161@nixpkgs.nixlore.dev>
+Subject: Re: ld on MacOS X 10.9 doesn't accept -E and -rpath options anymore
+Date: Sat, 02 Nov 2013 15:07:49 +0000
+Message-ID: <1157.c27623758@nixpkgs.nixlore.dev>
+In-Reply-To: <1157@nixpkgs.nixlore.dev>
+References: <1157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1161#issuecomment-27623611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1157#issuecomment-27623758
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`haskellPlatform` exports ghc binaries that collide with the ones provided by the wrapper. If you remove that attribute and replace it with the list of packages that you're actually interested in, then the error will disappear. See the discussion at https://github.com/NixOS/nixpkgs/commit/d64917ad17277b8e16893ee31533ec2e33446fa7#commitcomment-4478148 for further details about this issue.
+Something about your MacOS machine is different from the boxes we normally use to build Nixpkgs. Neither of these errors occurs when Hydra builds ghc or lua. I'm not a Darwin expert, I'm afraid, so I can't help much resolving this.
