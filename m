@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "MarcWeber" <MarcWeber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: boost 1.53 multithreaded
-Date: Sat, 02 Nov 2013 09:45:56 +0000
-Message-ID: <784.closed.1383385556@nixpkgs.nixlore.dev>
-In-Reply-To: <784@nixpkgs.nixlore.dev>
-References: <784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simple backup test suite, bup: enable make test
+Date: Sat, 02 Nov 2013 13:30:51 +0000
+Message-ID: <967.c27621968@nixpkgs.nixlore.dev>
+In-Reply-To: <967@nixpkgs.nixlore.dev>
+References: <967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/784
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/967#issuecomment-27621968
+X-GitHub-Login: MarcWeber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Yes, close it. I still recommend looking at the bup code which at least runs the test suite. Maybe somebody has time to fix it one day. At least some of the work has been done by me.
