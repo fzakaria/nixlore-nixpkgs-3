@@ -1,36 +1,17 @@
-From: "Jonas Hoersch" <coroa@online.de>
+From: "kowey" <kowey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mathematica: fix x86 build of mathematica
-Date: Sat, 02 Nov 2013 17:08:32 +0000
-Message-ID: <1162.patch.177075eba37b@nixpkgs.nixlore.dev>
-In-Reply-To: <1162@nixpkgs.nixlore.dev>
-References: <1162@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell-wxc: noHaddock
+Date: Sat, 02 Nov 2013 18:11:23 +0000
+Message-ID: <1163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1162/commits/177075eba37b6c1d053ccfce2a2de333e463f23e
-X-GitHub-Login: coroa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1163
+X-GitHub-Login: kowey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the MathInstaller doesn't distinguish between 64bit and 32bit linux
-platforms.
----
- pkgs/applications/science/math/mathematica/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+wxc provides a C wrapper around the wxWidgets C++ code.  No haddock docs to be found.
 
-diff --git a/pkgs/applications/science/math/mathematica/default.nix b/pkgs/applications/science/math/mathematica/default.nix
-index cedb491cc8b9..997080ee303c 100644
---- a/pkgs/applications/science/math/mathematica/default.nix
-+++ b/pkgs/applications/science/math/mathematica/default.nix
-@@ -18,10 +18,8 @@
- 
- let
-   platform =
--    if stdenv.system == "i686-linux" then
-+    if stdenv.system == "i686-linux" || stdenv.system == "x86_64-linux" then
-       "Linux"
--    else if stdenv.system == "x86_64-linux" then
--      "Linux-x86-64"
-     else
-       throw "Mathematica requires i686-linux or x86_64 linux";
- in
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1163
+base-commit: b15bbdfa17b364f13fae408876941ec419c6597f
