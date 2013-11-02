@@ -1,17 +1,15 @@
-From: "nougad" <nougad@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ld on MacOS X 10.9 doesn't accept -E and -rpath options anymore
-Date: Sat, 02 Nov 2013 19:46:27 +0000
-Message-ID: <1157.c27630821@nixpkgs.nixlore.dev>
-In-Reply-To: <1157@nixpkgs.nixlore.dev>
-References: <1157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Avoid --no-cpp-precomp for Perl on darwin
+Date: Sat, 02 Nov 2013 20:15:16 +0000
+Message-ID: <1160.c27631469@nixpkgs.nixlore.dev>
+In-Reply-To: <1160@nixpkgs.nixlore.dev>
+References: <1160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1157#issuecomment-27630821
-X-GitHub-Login: nougad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1160#issuecomment-27631469
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I run newest Mac os x. I have installed brew in parallel with gcc/ghc/.. but I take care that this doesn't affect nix. I tried to delete whole nix but no success. Build still fails.
-
-I have no idea what I can try. I think I rebuild ghc 20 times with all modifications. But no idea. Anyway thanks for your help. If you have no problems then I's maybe me environment and you can close the ticket.
+In fact it doesn't send any notification and just silently changes the pull request.
