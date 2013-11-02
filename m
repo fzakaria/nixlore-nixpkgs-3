@@ -1,17 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: virt-manager package: Error launching. "Missing or misconfigured D-Bus session bus daemon"
-Date: Sat, 02 Nov 2013 14:49:06 +0000
-Message-ID: <1119.c27623397@nixpkgs.nixlore.dev>
-In-Reply-To: <1119@nixpkgs.nixlore.dev>
-References: <1119@nixpkgs.nixlore.dev>
+Subject: Re: ghcWithPackages fails due to 094edba
+Date: Sat, 02 Nov 2013 15:00:57 +0000
+Message-ID: <1161.c27623611@nixpkgs.nixlore.dev>
+In-Reply-To: <1161@nixpkgs.nixlore.dev>
+References: <1161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1119#issuecomment-27623397
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1161#issuecomment-27623611
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes and no.
-
-All dependencies that doesn't cause _system-wide side effects_ will be brought in. Nix is a multi-user package system and it wouldn't be safe if any user could install a package that changed the state of the overall system (like starting a service listening on a privileged port). Users can only install packages that affect themselves and not anyone else. System-wide changes is what we have NixOS modules for.
+`haskellPlatform` exports ghc binaries that collide with the ones provided by the wrapper. If you remove that attribute and replace it with the list of packages that you're actually interested in, then the error will disappear. See the discussion at https://github.com/NixOS/nixpkgs/commit/d64917ad17277b8e16893ee31533ec2e33446fa7#commitcomment-4478148 for further details about this issue.
