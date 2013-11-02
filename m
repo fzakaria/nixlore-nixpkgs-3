@@ -1,21 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: virt-manager package: Error launching. "Missing or misconfigured D-Bus session bus daemon"
-Date: Sat, 02 Nov 2013 10:23:54 +0000
-Message-ID: <1119.c27619241@nixpkgs.nixlore.dev>
-In-Reply-To: <1119@nixpkgs.nixlore.dev>
-References: <1119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Avoid --no-cpp-precomp for Perl on darwin
+Date: Sat, 02 Nov 2013 10:57:44 +0000
+Message-ID: <1160.c27619682@nixpkgs.nixlore.dev>
+In-Reply-To: <1160@nixpkgs.nixlore.dev>
+References: <1160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1119#issuecomment-27619241
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1160#issuecomment-27619682
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-virt-manager needs libvirtd running. On NixOS libvirtd is enabled with `virtualization.libvirtd.enable = true;`. I guess missing libvirtd daemon is the reason for you error. Since you're not on NixOS, try to start libvirtd manually and see if it works.
-
-About upgrading to 0.10.x, I made an attempt at that some time ago, you can find info here
-
-http://comments.gmane.org/gmane.linux.distributions.nixos/11376
-
-Maybe you can fix it?
+I put it into stdenv-updates straight away (I only renamed the patch). It only affects darwin, so maybe we can cherry-pick to master soon, too?
