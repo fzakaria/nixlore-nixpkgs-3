@@ -1,53 +1,52 @@
-From: "Kirill Elagin" <kirelagin@gmail.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Make touchpad button mapping configurable
-Date: Sun, 03 Nov 2013 09:04:37 +0000
-Message-ID: <1164.patch.fce38e454ba8@nixpkgs.nixlore.dev>
-In-Reply-To: <1164@nixpkgs.nixlore.dev>
-References: <1164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quodlibet: update to version 2.6.3
+Date: Sun, 03 Nov 2013 12:59:11 +0000
+Message-ID: <1155.c27644143@nixpkgs.nixlore.dev>
+In-Reply-To: <1155@nixpkgs.nixlore.dev>
+References: <1155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1164/commits/fce38e454ba86b5ef3aff2f3be926033112bfa62
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1155#issuecomment-27644143
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../modules/services/x11/hardware/synaptics.nix  | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+I get eval error:
 
-diff --git a/nixos/modules/services/x11/hardware/synaptics.nix b/nixos/modules/services/x11/hardware/synaptics.nix
-index 5884e9aa31c8..91e01f2e30b1 100644
---- a/nixos/modules/services/x11/hardware/synaptics.nix
-+++ b/nixos/modules/services/x11/hardware/synaptics.nix
-@@ -57,6 +57,13 @@ let cfg = config.services.xserver.synaptics; in
-         description = "Whether to enable tap buttons.";
-       };
- 
-+      buttonsMap = mkOption {
-+        default = [1 2 3];
-+        example = [1 3 2];
-+        description = "Remap touchpad buttons.";
-+        apply = map toString;
-+      };
-+
-       palmDetect = mkOption {
-         default = false;
-         example = true;
-@@ -104,10 +111,13 @@ let cfg = config.services.xserver.synaptics; in
-           Option "MinSpeed" "${cfg.minSpeed}"
-           Option "MaxSpeed" "${cfg.maxSpeed}"
-           Option "AccelFactor" "${cfg.accelFactor}"
--          Option "TapButton1" "${if cfg.tapButtons then "1" else "0"}"
--          Option "TapButton2" "${if cfg.tapButtons then "2" else "0"}"
--          Option "TapButton3" "${if cfg.tapButtons then "3" else "0"}"
-           ${if cfg.tapButtons then "" else ''Option "MaxTapTime" "0"''}
-+          Option "TapButton1" "${builtins.elemAt cfg.buttonsMap 0}"
-+          Option "TapButton2" "${builtins.elemAt cfg.buttonsMap 1}"
-+          Option "TapButton3" "${builtins.elemAt cfg.buttonsMap 2}"
-+          Option "ClickFinger1" "${builtins.elemAt cfg.buttonsMap 0}"
-+          Option "ClickFinger2" "${builtins.elemAt cfg.buttonsMap 1}"
-+          Option "ClickFinger3" "${builtins.elemAt cfg.buttonsMap 2}"
-           Option "VertTwoFingerScroll" "${if cfg.twoFingerScroll then "1" else "0"}"
-           Option "HorizTwoFingerScroll" "${if cfg.twoFingerScroll then "1" else "0"}"
-           Option "VertEdgeScroll" "${if cfg.vertEdgeScroll then "1" else "0"}"
+```
+$ nix-env -f . -qa '*' --meta --xml --drv-path --show-trace
+error: while evaluating the attribute `postInstall' of the derivation `quodlibet-2.6.3-with-gst-plugins' at `/home/bfo/nixpkgs2/pkgs/development/python-modules/generic/default.nix:51:3':
+while evaluating `optionalString' at `/home/bfo/nixpkgs2/lib/strings.nix:55:26':
+while evaluating `concatStringsSep' at `/home/bfo/nixpkgs2/lib/strings.nix:33:33':
+while evaluating `fold' at `/home/bfo/nixpkgs2/lib/lists.nix:24:19':
+while evaluating `fold'' at `/home/bfo/nixpkgs2/lib/lists.nix:27:15':
+while evaluating an anonymous function at `/home/bfo/nixpkgs2/lib/strings.nix:14:32':
+while evaluating `fold'' at `/home/bfo/nixpkgs2/lib/lists.nix:27:15':
+while evaluating an anonymous function at `/home/bfo/nixpkgs2/lib/strings.nix:14:32':
+while evaluating `fold'' at `/home/bfo/nixpkgs2/lib/lists.nix:27:15':
+while evaluating an anonymous function at `/home/bfo/nixpkgs2/lib/strings.nix:14:32':
+while evaluating `fold'' at `/home/bfo/nixpkgs2/lib/lists.nix:27:15':
+while evaluating an anonymous function at `/home/bfo/nixpkgs2/lib/strings.nix:14:32':
+while evaluating `fold'' at `/home/bfo/nixpkgs2/lib/lists.nix:27:15':
+while evaluating an anonymous function at `/home/bfo/nixpkgs2/lib/strings.nix:14:32':
+while evaluating `fold'' at `/home/bfo/nixpkgs2/lib/lists.nix:27:15':
+while evaluating an anonymous function at `/home/bfo/nixpkgs2/lib/strings.nix:14:32':
+while evaluating `fold'' at `/home/bfo/nixpkgs2/lib/lists.nix:27:15':
+while evaluating an anonymous function at `/home/bfo/nixpkgs2/lib/strings.nix:14:32':
+while evaluating an anonymous function at `/home/bfo/nixpkgs2/pkgs/applications/audio/quodlibet/default.nix:53:16':
+cannot coerce a boolean to a string
+```
+
+Line 53 is `map (s: s + "/lib/gstreamer-0.10")` from this block:
+
+```
+      ${ stdenv.lib.concatStringsSep ":"
+         (map (s: s + "/lib/gstreamer-0.10")
+           (stdenv.lib.filter (s: s != null) [
+             gst_plugins_base gst_plugins_good gst_plugins_ugly gst_plugins_bad
+           ])) }
+
+```
+
+I don't understand why nix sees the types as booleans, I thought they were packages/paths/strings.
