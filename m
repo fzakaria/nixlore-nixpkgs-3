@@ -1,50 +1,34 @@
-From: "Eric Kow" <eric.kow@gmail.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] darwin gnuplot: configure --without-x
-Date: Sun, 03 Nov 2013 17:45:40 +0000
-Message-ID: <1166.patch.608a4c206c40@nixpkgs.nixlore.dev>
-In-Reply-To: <1166@nixpkgs.nixlore.dev>
-References: <1166@nixpkgs.nixlore.dev>
+Subject: Re: virt-manager package: Error launching. "Missing or misconfigured D-Bus session bus daemon"
+Date: Sun, 03 Nov 2013 20:04:49 +0000
+Message-ID: <1119.c27652752@nixpkgs.nixlore.dev>
+In-Reply-To: <1119@nixpkgs.nixlore.dev>
+References: <1119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1166/commits/608a4c206c40849831320d1e8cefcd5648a59529
-X-GitHub-Login: kowey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1119#issuecomment-27652752
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use the native aqua driver on Mac, and avoid depending on X11-related
-libs.
+I got past that error (was missing GI_TYPELIB_PATH env var).
 
-Also do not depend on Emacs. It's not clear to me why Emacs is needed
-to build gnuplot, and including it seems to make us pull in gtk+
----
- pkgs/tools/graphics/gnuplot/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+But there is (at least) one more issue:
+```
+$ ./result/bin/virt-manager --debug
+2013-11-03 21:00:58,332 (cliutils:75): virt-manager startup
+2013-11-03 21:00:58,332 (.virt-manager-wrapped:199): Launched as: ['/nix/store/gcd4wbaz1l1b4bf80b0drw8c1xd9m28j-virt-manager-0.10.0/share/virt-manager/.virt-manager-wrapped', '--debug']
+2013-11-03 21:00:58,332 (.virt-manager-wrapped:200): virt-manager version: 0.10.0
+2013-11-03 21:00:58,333 (.virt-manager-wrapped:201): virtManager import: <module 'virtManager' from '/nix/store/gcd4wbaz1l1b4bf80b0drw8c1xd9m28j-virt-manager-0.10.0/share/virt-manager/virtManager/__init__.py'>
 
-diff --git a/pkgs/tools/graphics/gnuplot/default.nix b/pkgs/tools/graphics/gnuplot/default.nix
-index 23d57f5b6521..ce055c61f5aa 100644
---- a/pkgs/tools/graphics/gnuplot/default.nix
-+++ b/pkgs/tools/graphics/gnuplot/default.nix
-@@ -24,15 +24,19 @@ stdenv.mkDerivation rec {
-     sha256 = "1xd7gqdhlk7k1p9yyqf9vkk811nadc7m4si0q3nb6cpv4pxglpyz";
-   };
- 
-+  withX = libX11 != null && !stdenv.isDarwin;
-+
-   buildInputs =
--    [ zlib gd texinfo readline emacs lua texLive libX11 libXt libXpm libXaw
-+    [ zlib gd texinfo readline lua texLive
-       pango cairo pkgconfig makeWrapper ]
-+    ++ stdenv.lib.optionals (!stdenv.isDarwin) [ emacs ]
-+    ++ stdenv.lib.optionals withX              [ libX11 libXpm libXt libXaw ]
-     # compiling with wxGTK causes a malloc (double free) error on darwin
-     ++ stdenv.lib.optional (!stdenv.isDarwin) wxGTK;
- 
--  configureFlags = if libX11 != null then ["--with-x"] else ["--without-x"];
-+  configureFlags = if withX then ["--with-x"] else ["--without-x"];
- 
--  postInstall = stdenv.lib.optionalString (libX11 != null) ''
-+  postInstall = stdenv.lib.optionalString withX ''
-     wrapProgram $out/bin/gnuplot \
-        --prefix PATH : '${gnused}/bin' \
-        --prefix PATH : '${coreutils}/bin' \
+** (.virt-manager-wrapped:17077): WARNING **: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+2013-11-03 21:00:58,557 (.virt-manager-wrapped:247): GTK version: 3.8.4
+
+(.virt-manager-wrapped:17077): GLib-GIO-ERROR **: Settings schema 'org.virt-manager.virt-manager' is not installed
+
+Trace/breakpoint trap
+```
+I have tried to make it find the schema file by setting XDG_DATA_DIRS and GSETTINGS_SCHEMA_DIR but it doesn't work. Maybe I did a typo?
+
+Anyway, my branch is here: https://github.com/bjornfor/nixpkgs/tree/virt-manager-version-bump
