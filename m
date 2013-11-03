@@ -1,10 +1,12 @@
-From: "kowey" <kowey@users.noreply.github.com>
+From: "Eric Kow" <eric.kow@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] darwin x11/opengl: only copy subset of pkgconfigs
-Date: Sun, 03 Nov 2013 16:47:06 +0000
-Message-ID: <1165@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] darwin x11/opengl: only copy subset of pkgconfigs
+Date: Sun, 03 Nov 2013 16:47:07 +0000
+Message-ID: <1165.patch.963cb182a5f0@nixpkgs.nixlore.dev>
+In-Reply-To: <1165@nixpkgs.nixlore.dev>
+References: <1165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1165/commits/963cb182a5f0534d5bb67e54ea612a1ee5861b3e
 X-GitHub-Login: kowey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,23 +22,23 @@ Before this patch if we `dyldinfo -dylibs libpangocairo` we can
 see that it was dynamically linked against the OS X (but seemingly
 built against include files from the nix one, as we would get a
 runtime complaint about missing symbols)
-
 ---
+ pkgs/os-specific/darwin/native-x11-and-opengl/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-This fixes an issues I was experiencing where if I ran graphviz from a GUI app (but not when I ran it from the terminal), I would get a complaint like this:
-
-```
-dyld: lazy symbol binding failed: Symbol not found: _cairo_quartz_font_face_create_for_cgfont
-Referenced from: /nix/store/xbbaz0qyjcqp0pgnhw6akdwnws74b2yr-pango-1.32.5/lib/libpangocairo-1.0.0.dylib
-Expected in: flat namespace
-
-dyld: Symbol not found: _cairo_quartz_font_face_create_for_cgfont
-Referenced from: /nix/store/xbbaz0qyjcqp0pgnhw6akdwnws74b2yr-pango-1.32.5/lib/libpangocairo-1.0.0.dylib
-Expected in: flat namespace
-```
-
-And further inspection of that dylib would reveal /usr/X11/lib/libcairo…
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/1165
-base-commit: 795753bbc6ceece3fabcdcaca24010f62538b77c
+diff --git a/pkgs/os-specific/darwin/native-x11-and-opengl/default.nix b/pkgs/os-specific/darwin/native-x11-and-opengl/default.nix
+index cee03741dce6..3844912f6ba3 100644
+--- a/pkgs/os-specific/darwin/native-x11-and-opengl/default.nix
++++ b/pkgs/os-specific/darwin/native-x11-and-opengl/default.nix
+@@ -7,6 +7,10 @@ stdenv.mkDerivation rec {
+ 
+   builder = writeScript "${name}-builder.sh" ''
+     /bin/mkdir -p $out
+-    /bin/ln -sv /usr/X11/{bin,lib,include,share} $out/
++    /bin/mkdir $out/lib
++    /bin/ln -sv /usr/X11/lib/{*.dylib,X11,xorg} $out/lib
++    /bin/mkdir $out/lib/pkgconfig
++    /bin/ln -sv /usr/X11/lib/pkgconfig/{x*.pc,gl*.pc} $out/lib/pkgconfig
++    /bin/ln -sv /usr/X11/{bin,include,share} $out/
+   '';
+ }
