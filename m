@@ -1,15 +1,15 @@
-From: "coroa" <coroa@users.noreply.github.com>
+From: "sergei-mironov" <sergei-mironov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Emacs: Fix TRAMP and enable nix-mode
-Date: Mon, 04 Nov 2013 12:53:30 +0000
-Message-ID: <1094.c27682654@nixpkgs.nixlore.dev>
-In-Reply-To: <1094@nixpkgs.nixlore.dev>
-References: <1094@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add serverFlagsSection option to the xserver config
+Date: Mon, 04 Nov 2013 15:00:53 +0000
+Message-ID: <1167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1094#issuecomment-27682654
-X-GitHub-Login: coroa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1167
+X-GitHub-Login: sergei-mironov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti: cool, no, i wasn't aware of that. then let's leave the commit in the current form and revert it after the next merge with stdenv-updates
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1167
+base-commit: ddbb72c34d03d7d25781d27b97fa209f495639c5
