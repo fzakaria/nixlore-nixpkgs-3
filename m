@@ -1,15 +1,17 @@
 From: "rickynils" <rickynils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: Update to 1.6.1
-Date: Tue, 05 Nov 2013 15:07:27 +0000
-Message-ID: <1175.c27779589@nixpkgs.nixlore.dev>
-In-Reply-To: <1175@nixpkgs.nixlore.dev>
-References: <1175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbt: Update to 0.13.0
+Date: Tue, 05 Nov 2013 15:09:08 +0000
+Message-ID: <1174.c27779754@nixpkgs.nixlore.dev>
+In-Reply-To: <1174@nixpkgs.nixlore.dev>
+References: <1174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1175#issuecomment-27779589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1174#issuecomment-27779754
 X-GitHub-Login: rickynils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra OK. 1.6.0 was the first version with this problem. Is there a simple way to verify that is also happens in 1.6.1?
+@MarcWeber OK. In sbt it is also possible to specify which version of sbt that should be used for building. So even if you use the 0.13.0 launcher, I think you can build with 0.12.3 for example.
+
+I'll merge this then.
