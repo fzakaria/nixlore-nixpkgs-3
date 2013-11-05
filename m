@@ -1,15 +1,23 @@
-From: "rickynils" <rickynils@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbt: Update to 0.13.0
-Date: Tue, 05 Nov 2013 15:10:03 +0000
-Message-ID: <1174.merged.1383664203@nixpkgs.nixlore.dev>
-In-Reply-To: <1174@nixpkgs.nixlore.dev>
-References: <1174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: Update to 1.6.1
+Date: Tue, 05 Nov 2013 15:45:17 +0000
+Message-ID: <1175.c27783561@nixpkgs.nixlore.dev>
+In-Reply-To: <1175@nixpkgs.nixlore.dev>
+References: <1175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1174
-X-GitHub-Login: rickynils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1175#issuecomment-27783561
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5af6de819a387229cd70a8026cc4b0320af78d70.
+You can test it as follows:
+
+```
+$ echo 'with import ./. {}; vmTools.runInLinuxVM (runCommand "foo" {} "date; exit 1")' | nix-build -
+Thu Oct 31 10:17:59 UTC 2013
+[    0.400772] Power down.
+```
+
+This is with 1.6.1, so the problem still occurs. I'm using Linux 3.4.67 as the host kernel btw, that might matter.
