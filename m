@@ -1,15 +1,18 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "cpages" <cpages@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix remmina the FreeRDP GUI frontend
-Date: Wed, 06 Nov 2013 22:00:26 +0000
-Message-ID: <1173.closed.1383775226@nixpkgs.nixlore.dev>
-In-Reply-To: <1173@nixpkgs.nixlore.dev>
-References: <1173@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] SDL2: some improvements to the expression.
+Date: Wed, 06 Nov 2013 22:24:42 +0000
+Message-ID: <1179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1173
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1179
+X-GitHub-Login: cpages
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Based on comments in the pull request from @edolstra and @peti. I also added
+missing metadata, setting myself as maintainer.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1179
+base-commit: 82dedd9cada0f7fd607b8bf9de30051510704a22
