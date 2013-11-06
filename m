@@ -1,47 +1,36 @@
-From: "Jaka Hudoklin" <jakahudoklin@gmail.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages: Add ipaddr, Google's IP address manipulation library
-Date: Wed, 06 Nov 2013 00:14:25 +0000
-Message-ID: <1177.patch.2402b3f95bf9@nixpkgs.nixlore.dev>
-In-Reply-To: <1177@nixpkgs.nixlore.dev>
-References: <1177@nixpkgs.nixlore.dev>
+Subject: Re: virt-manager package: Error launching. "Missing or misconfigured D-Bus session bus daemon"
+Date: Wed, 06 Nov 2013 00:15:46 +0000
+Message-ID: <1119.c27827081@nixpkgs.nixlore.dev>
+In-Reply-To: <1119@nixpkgs.nixlore.dev>
+References: <1119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1177/commits/2402b3f95bf9ca6a948befe4dce9670ce911570b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1119#issuecomment-27827081
 X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+It is now :) https://github.com/NixOS/nixpkgs/pull/1177
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e0ff73db94c9..c0854b6dcd32 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2908,6 +2908,24 @@ pythonPackages = modules // import ./python-packages-generated.nix {
-     };
-   };
- 
-+
-+  ipaddr = buildPythonPackage {
-+    name = "ipaddr-2.1.7";
-+    src = fetchurl {
-+      url = "http://ipaddr-py.googlecode.com/files/ipaddr-2.1.7.tar.gz";
-+      md5 = "71a2be9f1d528d9a945ef555de312685";
-+    };
-+
-+    # error: invalid command 'test'
-+    doCheck = false;
-+
-+    meta = {
-+      description = "Google's IP address manipulation library";
-+      homepage = http://code.google.com/p/ipaddr-py/;
-+      license = pkgs.lib.licenses.asl20;
-+    };
-+  };
-+
-   ipdb = buildPythonPackage {
-     name = "ipdb-0.7";
-     src = fetchurl {
+On Tue, Nov 5, 2013 at 10:52 PM, Bjørn Forsman notifications@github.comwrote:
+
+> @vcunat https://github.com/vcunat: Thanks!
+> gnome3.gsettings_desktop_schemas.doCompileSchemas fixed the last schema
+> issue!
+> 
+> But there is yet another thing virt-manager needs to be able to run; the
+> "ipaddr" python module (not in nixpkgs):
+> 
+> 2013-11-05 22:43:13,230 (.virt-manager-wrapped:55): Error starting virt-manager
+> Traceback (most recent call last):
+> [....]
+> ImportError: No module named ipaddr
+> 
+> Updated branch:
+> https://github.com/bjornfor/nixpkgs/tree/virt-manager-version-bump
+> 
+> —
+> Reply to this email directly or view it on GitHubhttps://github.com/NixOS/nixpkgs/issues/1119#issuecomment-27816072
+> .
