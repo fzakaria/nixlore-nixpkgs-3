@@ -1,19 +1,15 @@
-From: "nougad" <nougad@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ld on MacOS X 10.9 doesn't accept -E and -rpath options anymore
-Date: Wed, 06 Nov 2013 10:31:24 +0000
-Message-ID: <1157.c27860635@nixpkgs.nixlore.dev>
-In-Reply-To: <1157@nixpkgs.nixlore.dev>
-References: <1157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update SDL2 to v2.0.1
+Date: Wed, 06 Nov 2013 10:39:04 +0000
+Message-ID: <1171.c27861504@nixpkgs.nixlore.dev>
+In-Reply-To: <1171@nixpkgs.nixlore.dev>
+References: <1171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1157#issuecomment-27860635
-X-GitHub-Login: nougad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1171#issuecomment-27861504
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nope. =10.9 leads to the same error:
-
-```
-ld: -rpath can only be used when creating a dynamic final linked image
-```
+Maybe add a postInstall to remove the static libraries?
