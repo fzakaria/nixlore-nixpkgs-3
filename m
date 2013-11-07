@@ -1,36 +1,83 @@
 From: "Ricardo M. Correia" <rcorreia@wizy.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/26] spidermonkey-17: Add support for grsecurity
-Date: Thu, 07 Nov 2013 11:01:50 +0000
-Message-ID: <1187.patch.72b711bb1f5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/26] libffi: Add support for grsecurity
+Date: Thu, 07 Nov 2013 11:01:51 +0000
+Message-ID: <1187.patch.1074a3143e24@nixpkgs.nixlore.dev>
 In-Reply-To: <1187@nixpkgs.nixlore.dev>
 References: <1187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1187/commits/72b711bb1f5e4032d849ac9f1ef38a901b8c6a62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1187/commits/1074a3143e2404194c11a9b8a065c427df54d197
 X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Patch taken from Hardened Gentoo
 ---
- pkgs/development/interpreters/spidermonkey/17.0.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/libffi/default.nix |  6 ++-
+ .../libffi-3.0.13-emutramp_pax_proc.patch     | 37 +++++++++++++++++++
+ 2 files changed, 42 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/libraries/libffi/libffi-3.0.13-emutramp_pax_proc.patch
 
-diff --git a/pkgs/development/interpreters/spidermonkey/17.0.nix b/pkgs/development/interpreters/spidermonkey/17.0.nix
-index 3f484426a106..fc4546bc09e2 100644
---- a/pkgs/development/interpreters/spidermonkey/17.0.nix
-+++ b/pkgs/development/interpreters/spidermonkey/17.0.nix
-@@ -28,7 +28,12 @@ stdenv.mkDerivation rec {
-   enableParallelBuilding = true;
+diff --git a/pkgs/development/libraries/libffi/default.nix b/pkgs/development/libraries/libffi/default.nix
+index 9db9b801952e..da5a080521c6 100644
+--- a/pkgs/development/libraries/libffi/default.nix
++++ b/pkgs/development/libraries/libffi/default.nix
+@@ -8,9 +8,13 @@ stdenv.mkDerivation rec {
+     sha256 = "077ibkf84bvcd6rw1m6jb107br63i2pp301rkmsbgg6300adxp8x";
+   };
  
-   doCheck = true;
--  preCheck = "rm jit-test/tests/sunspider/check-date-format-tofte.js"; # https://bugzil.la/600522
-+  preCheck = ''
-+    rm jit-test/tests/sunspider/check-date-format-tofte.js    # https://bugzil.la/600522
++  patches = stdenv.lib.optional (stdenv.needsPax) ./libffi-3.0.13-emutramp_pax_proc.patch;
 +
-+    paxmark m shell/js17
-+    paxmark mr jsapi-tests/jsapi-tests
-+  '';
+   buildInputs = stdenv.lib.optional doCheck dejagnu;
  
-   meta = with stdenv.lib; {
-     description = "Mozilla's JavaScript engine written in C/C++";
+-  configureFlags = [ "--with-gcc-arch=generic" ]; # no detection of -march= or -mtune=
++  configureFlags = [
++    "--with-gcc-arch=generic" # no detection of -march= or -mtune=
++  ] ++ stdenv.lib.optional (stdenv.needsPax) "--enable-pax_emutramp";
+ 
+   doCheck = stdenv.isLinux; # until we solve dejagnu problems on darwin and expect on BSD
+ 
+diff --git a/pkgs/development/libraries/libffi/libffi-3.0.13-emutramp_pax_proc.patch b/pkgs/development/libraries/libffi/libffi-3.0.13-emutramp_pax_proc.patch
+new file mode 100644
+index 000000000000..c27bd9bf8893
+--- /dev/null
++++ b/pkgs/development/libraries/libffi/libffi-3.0.13-emutramp_pax_proc.patch
+@@ -0,0 +1,37 @@
++2013-05-22  Magnus Granberg  <zorry@gentoo.org>
++
++	#457194
++	* src/closuer.c (emutramp_enabled_check): Check with /proc.
++
++--- a/src/closures.c	2013-03-17 23:27:11.000000000 +0100
+++++ b/src/closures.c	2013-04-29 23:26:02.279022022 +0200
++@@ -181,10 +181,26 @@ static int emutramp_enabled = -1;
++ static int
++ emutramp_enabled_check (void)
++ {
++-  if (getenv ("FFI_DISABLE_EMUTRAMP") == NULL)
++-    return 1;
++-  else
+++  char *buf = NULL;
+++  size_t len = 0;
+++  FILE *f;
+++  int ret;
+++  f = fopen ("/proc/self/status", "r");
+++  if (f == NULL)
++     return 0;
+++  ret = 0;
+++
+++  while (getline (&buf, &len, f) != -1)
+++    if (!strncmp (buf, "PaX:", 4))
+++      {
+++        char emutramp;
+++        if (sscanf (buf, "%*s %*c%c", &emutramp) == 1)
+++          ret = (emutramp == 'E');
+++        break;
+++      }
+++  free (buf);
+++  fclose (f);
+++  return ret;
++ }
++ 
++ #define is_emutramp_enabled() (emutramp_enabled >= 0 ? emutramp_enabled \
