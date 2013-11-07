@@ -1,37 +1,37 @@
 From: "Ricardo M. Correia" <rcorreia@wizy.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/26] spidermonkey: Add support for grsecurity
-Date: Thu, 07 Nov 2013 11:01:40 +0000
-Message-ID: <1187.patch.2ef09b10b4f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/26] gstreamer: Add support for grsecurity
+Date: Thu, 07 Nov 2013 11:01:41 +0000
+Message-ID: <1187.patch.1380bdfb1614@nixpkgs.nixlore.dev>
 In-Reply-To: <1187@nixpkgs.nixlore.dev>
 References: <1187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1187/commits/2ef09b10b4f976ae09ad4db77f7af9c3912f9ea0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1187/commits/1380bdfb16141c558423092a1911282765c7934a
 X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/spidermonkey/185-1.0.0.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ .../libraries/gstreamer/legacy/gstreamer/default.nix      | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/spidermonkey/185-1.0.0.nix b/pkgs/development/interpreters/spidermonkey/185-1.0.0.nix
-index d4af39ea16bd..6fc4bcb9dea8 100644
---- a/pkgs/development/interpreters/spidermonkey/185-1.0.0.nix
-+++ b/pkgs/development/interpreters/spidermonkey/185-1.0.0.nix
-@@ -28,7 +28,13 @@ stdenv.mkDerivation rec {
-   enableParallelBuilding = true;
+diff --git a/pkgs/development/libraries/gstreamer/legacy/gstreamer/default.nix b/pkgs/development/libraries/gstreamer/legacy/gstreamer/default.nix
+index 392e8e31f436..cadef6802728 100644
+--- a/pkgs/development/libraries/gstreamer/legacy/gstreamer/default.nix
++++ b/pkgs/development/libraries/gstreamer/legacy/gstreamer/default.nix
+@@ -22,8 +22,12 @@ stdenv.mkDerivation rec {
+     --disable-examples --enable-failing-tests --localstatedir=/var --disable-gtk-doc --disable-docbook
+   '';
  
-   doCheck = true;
--  preCheck = "rm jit-test/tests/sunspider/check-date-format-tofte.js"; # https://bugzil.la/600522
+-  # Hm, apparently --disable-gtk-doc is ignored...
+-  postInstall = "rm -rf $out/share/gtk-doc";
++  postInstall = ''
++    # Hm, apparently --disable-gtk-doc is ignored...
++    rm -rf $out/share/gtk-doc
 +
-+  preCheck = ''
-+    rm jit-test/tests/sunspider/check-date-format-tofte.js    # https://bugzil.la/600522
-+
-+    paxmark mr shell/js
-+    paxmark mr jsapi-tests/jsapi-tests
++    paxmark m $out/bin/gst-launch* $out/libexec/gstreamer-*/gst-plugin-scanner
 +  '';
  
-   meta = with stdenv.lib; {
-     description = "Mozilla's JavaScript engine written in C/C++";
+   setupHook = ./setup-hook.sh;
+ 
