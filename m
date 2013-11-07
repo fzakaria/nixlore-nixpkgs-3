@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/network-interfaces: add support for static ipv6 addresses
-Date: Thu, 07 Nov 2013 10:34:41 +0000
-Message-ID: <1185.c27952321@nixpkgs.nixlore.dev>
-In-Reply-To: <1185@nixpkgs.nixlore.dev>
-References: <1185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add qvim - an experimental Qt gui for Vim
+Date: Thu, 07 Nov 2013 10:48:22 +0000
+Message-ID: <1170.merged.1383821302@nixpkgs.nixlore.dev>
+In-Reply-To: <1170@nixpkgs.nixlore.dev>
+References: <1170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1185#issuecomment-27952321
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1170
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess this needs updated test, please just review if implementation is ok
+Merged into master as 2d1121c4543b4041b1372999c37666106af289c7.
