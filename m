@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flashplayer: Update to 11.2.202.310 (fixes 4 critical security vulnerabi...
-Date: Thu, 07 Nov 2013 11:31:31 +0000
-Message-ID: <1186.merged.1383823891@nixpkgs.nixlore.dev>
-In-Reply-To: <1186@nixpkgs.nixlore.dev>
-References: <1186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] grsecurity improvements
+Date: Thu, 07 Nov 2013 11:31:38 +0000
+Message-ID: <1187.c27955565@nixpkgs.nixlore.dev>
+In-Reply-To: <1187@nixpkgs.nixlore.dev>
+References: <1187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1186
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1187#issuecomment-27955565
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a8712328d63219b4e6fd1cfc374fa0cbb1be37b.
+What does enabling grsecurity in Firefox and Chromium do? And what's the effect on systems that don't have grsecurity enabled?
