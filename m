@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ld on MacOS X 10.9 doesn't accept -E and -rpath options anymore
-Date: Thu, 07 Nov 2013 17:13:53 +0000
-Message-ID: <1157.c27985236@nixpkgs.nixlore.dev>
-In-Reply-To: <1157@nixpkgs.nixlore.dev>
-References: <1157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] grsecurity improvements
+Date: Thu, 07 Nov 2013 18:17:59 +0000
+Message-ID: <1187.c27991695@nixpkgs.nixlore.dev>
+In-Reply-To: <1187@nixpkgs.nixlore.dev>
+References: <1187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1157#issuecomment-27985236
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1187#issuecomment-27991695
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did **not** take it as offending -- I was just explaining my view why it's in this state. But a few people does seem to use nix on Macs lately, submitting pull requests, so I hope it's slowly getting better.
+Added a new patch, which allows some KDE applications to run as well.
