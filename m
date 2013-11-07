@@ -1,15 +1,22 @@
-From: "cpages" <cpages@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update SDL2 to v2.0.1
-Date: Wed, 06 Nov 2013 22:27:51 +0000
-Message-ID: <1171.c27920293@nixpkgs.nixlore.dev>
-In-Reply-To: <1171@nixpkgs.nixlore.dev>
-References: <1171@nixpkgs.nixlore.dev>
+Subject: Systemd/journalctl: support for multiline messages
+Date: Thu, 07 Nov 2013 02:41:11 +0000
+Message-ID: <1180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1171#issuecomment-27920293
-X-GitHub-Login: cpages
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1180
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think there is no way to reopen a merged pull request, so I opened a new one (#1179) with those improvements. Thanks for the suggestions!
+Multiline messages still does not get properly displayed and this breaks stack traces and similar multiline messages and makes them unreadable.
+
+Looks like we need this commit: https://github.com/systemd/systemd/commit/31f7bf1994523f5b8fd014c69b97e09d7043d9ff
+
+I would really appreciate if this gets included.
+
+Thanks!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/1180
