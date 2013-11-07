@@ -1,65 +1,36 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "Ricardo M. Correia" <rcorreia@wizy.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/26] fix paxmark on non-linux (a bug in grsecurity PR #1187)
-Date: Thu, 07 Nov 2013 11:01:49 +0000
-Message-ID: <1187.patch.3d3aea09b9da@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/26] spidermonkey-17: Add support for grsecurity
+Date: Thu, 07 Nov 2013 11:01:50 +0000
+Message-ID: <1187.patch.72b711bb1f5e@nixpkgs.nixlore.dev>
 In-Reply-To: <1187@nixpkgs.nixlore.dev>
 References: <1187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1187/commits/3d3aea09b9da4cfc30faa6e145f4117d0cf4859f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1187/commits/72b711bb1f5e4032d849ac9f1ef38a901b8c6a62
 X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/stdenv/generic/builder.sh  |  1 +
- pkgs/stdenv/generic/default.nix | 11 ++++++++---
- 2 files changed, 9 insertions(+), 3 deletions(-)
+ pkgs/development/interpreters/spidermonkey/17.0.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/stdenv/generic/builder.sh b/pkgs/stdenv/generic/builder.sh
-index fd4c17ca2519..60360e7b8256 100644
---- a/pkgs/stdenv/generic/builder.sh
-+++ b/pkgs/stdenv/generic/builder.sh
-@@ -12,6 +12,7 @@ cat "$setup" >> $out/setup
- sed -e "s^@initialPath@^$initialPath^g" \
-     -e "s^@gcc@^$gcc^g" \
-     -e "s^@shell@^$shell^g" \
-+    -e "s^@needsPax@^$needsPax^g" \
-     < $out/setup > $out/setup.tmp
- mv $out/setup.tmp $out/setup
+diff --git a/pkgs/development/interpreters/spidermonkey/17.0.nix b/pkgs/development/interpreters/spidermonkey/17.0.nix
+index 3f484426a106..fc4546bc09e2 100644
+--- a/pkgs/development/interpreters/spidermonkey/17.0.nix
++++ b/pkgs/development/interpreters/spidermonkey/17.0.nix
+@@ -28,7 +28,12 @@ stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
  
-diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
-index 1e2d76bb9810..cba456313f39 100644
---- a/pkgs/stdenv/generic/default.nix
-+++ b/pkgs/stdenv/generic/default.nix
-@@ -31,11 +31,19 @@ let
-       builder = shell;
- 
-       args = ["-e" ./builder.sh];
-+      /* TODO: special-cased @var@ substitutions are ugly.
-+          However, using substituteAll* from setup.sh seems difficult,
-+          as setup.sh can't be directly sourced.
-+          Suggestion: split similar utility functions into a separate script.
-+      */
- 
-       setup = setupScript;
- 
-       inherit preHook initialPath gcc shell;
- 
-+      # Whether we should run paxctl to pax-mark binaries
-+      needsPax = result.isLinux && !skipPaxMarking;
+   doCheck = true;
+-  preCheck = "rm jit-test/tests/sunspider/check-date-format-tofte.js"; # https://bugzil.la/600522
++  preCheck = ''
++    rm jit-test/tests/sunspider/check-date-format-tofte.js    # https://bugzil.la/600522
 +
-       propagatedUserEnvPkgs = [gcc] ++
-         lib.filter lib.isDerivation initialPath;
++    paxmark m shell/js17
++    paxmark mr jsapi-tests/jsapi-tests
++  '';
  
-@@ -159,9 +167,6 @@ let
-            || system == "armv6l-linux"
-            || system == "armv7l-linux";
- 
--      # Whether we should run paxctl to pax-mark binaries
--      needsPax = isLinux && !skipPaxMarking;
--
-       # For convenience, bring in the library functions in lib/ so
-       # packages don't have to do that themselves.
-       inherit lib;
+   meta = with stdenv.lib; {
+     description = "Mozilla's JavaScript engine written in C/C++";
