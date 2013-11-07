@@ -1,17 +1,15 @@
-From: "Shados" <Shados@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Improve Python 3 support
-Date: Tue, 05 Nov 2013 07:38:29 +0000
-Message-ID: <789.c27752451@nixpkgs.nixlore.dev>
-In-Reply-To: <789@nixpkgs.nixlore.dev>
-References: <789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Disable exec symlink resolution for PostgreSQL 9.2
+Date: Thu, 07 Nov 2013 10:53:38 +0000
+Message-ID: <686.merged.1383821618@nixpkgs.nixlore.dev>
+In-Reply-To: <686@nixpkgs.nixlore.dev>
+References: <686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/789#issuecomment-27752451
-X-GitHub-Login: Shados
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/686
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at the unittest2 issue, it appears to be searching for the 'unittest2' PyPi project, whereas the Python 3 version is under the 'unittest2py3k' PyPi project. The Python package name for both is still 'unittest2', though. 
-
-Possibly more an issue with mock than with unittest2, as it's not specifying the correct PyPi package name in tests_require when using Python 3?
+Merged into master as 2b8cdc843406cbdce05a2d17eec12f2c9709110e.
