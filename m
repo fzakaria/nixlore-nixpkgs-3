@@ -1,15 +1,15 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] New application: Milkytracker v0.90.85
-Date: Thu, 07 Nov 2013 10:54:32 +0000
-Message-ID: <1181.merged.1383821672@nixpkgs.nixlore.dev>
-In-Reply-To: <1181@nixpkgs.nixlore.dev>
-References: <1181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: allow to specify which package to use
+Date: Thu, 07 Nov 2013 10:59:09 +0000
+Message-ID: <1099.merged.1383821949@nixpkgs.nixlore.dev>
+In-Reply-To: <1099@nixpkgs.nixlore.dev>
+References: <1099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1181
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1099
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed67672aac525c7b703963a84f277e8d9c267bbe.
+Merged into master as f8ddc0cbd47e1f1eb456a74b58b52fb18e3753e4.
