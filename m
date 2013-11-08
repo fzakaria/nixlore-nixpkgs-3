@@ -1,19 +1,23 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "kowey" <kowey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] grsecurity improvements
-Date: Fri, 08 Nov 2013 11:21:21 +0000
-Message-ID: <1187.c28056150@nixpkgs.nixlore.dev>
-In-Reply-To: <1187@nixpkgs.nixlore.dev>
-References: <1187@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gnuplot on MacOS X (2nd attempt at #1166)
+Date: Fri, 08 Nov 2013 16:23:07 +0000
+Message-ID: <1190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1187#issuecomment-28056150
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1190
+X-GitHub-Login: kowey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti There should be no noticeable negative impact for systems that don't use grsecurity. 
+#1166 removed the emacs dependency and built with the aqua driver by default on Mac.  But there are two problems:
+1. we need emacs for the Gnuplot Lisp code
+2. this aqua driver thing seems to require that AquaTerm be installed on compile time
 
-As for Firefox and Chromium, paxctl is only ran when nixpkgs.config.grsecurity is true. If it's false (the default) we don't modify the binaries. 
+So this version sticks with the X11 version by default, but offers a top-level gnuplot_aquaterm that you can use to build a more Mac-y gnuplot.
 
-As for the qimageblitz patch, it's just declaring that the stack does not contain executable code. On non-grsecurity systems, it should behave the same in terms of performance and functionality, except you may have better protection against exploits on programs that use this library if your CPU supports the NX bit (as most x64 CPUs do).
+I haven't yet dared contribute an Aquaterm derivation because I don't really know what I'm doing.  It's currently installed as a “framework” (/Library/Frameworks/AquaTerm.framework) which I dimly understand to be self-contained collections of libraries.  I imagine some future nixpkgs will be able to install frameworks too so you get something like ~/.nix-profile/Frameworks.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1190
+base-commit: b9f5b880e7893227b13c707d03bbafaf0f620855
