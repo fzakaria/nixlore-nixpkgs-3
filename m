@@ -1,15 +1,19 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Generate /etc/passwd and /etc/group statically
-Date: Fri, 08 Nov 2013 10:25:12 +0000
-Message-ID: <1076.c28053387@nixpkgs.nixlore.dev>
-In-Reply-To: <1076@nixpkgs.nixlore.dev>
-References: <1076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] grsecurity improvements
+Date: Fri, 08 Nov 2013 11:21:21 +0000
+Message-ID: <1187.c28056150@nixpkgs.nixlore.dev>
+In-Reply-To: <1187@nixpkgs.nixlore.dev>
+References: <1187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1076#issuecomment-28053387
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1187#issuecomment-28056150
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In my experience, the problem with this kind of "intrusive" patch is that it's very hard to judge the consequences until it has been merged. NixOS is far too complex to test all possible configurations beforehand, and only a fraction of NixOS users are going to participate in testing in the first place. Personally, I think the patch should be merged, even if it means that we have to fix some issues afterwards.
+@peti There should be no noticeable negative impact for systems that don't use grsecurity. 
+
+As for Firefox and Chromium, paxctl is only ran when nixpkgs.config.grsecurity is true. If it's false (the default) we don't modify the binaries. 
+
+As for the qimageblitz patch, it's just declaring that the stack does not contain executable code. On non-grsecurity systems, it should behave the same in terms of performance and functionality, except you may have better protection against exploits on programs that use this library if your CPU supports the NX bit (as most x64 CPUs do).
