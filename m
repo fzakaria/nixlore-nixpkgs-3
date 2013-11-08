@@ -1,15 +1,15 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] grsecurity improvements
-Date: Fri, 08 Nov 2013 16:52:44 +0000
-Message-ID: <1187.c28078076@nixpkgs.nixlore.dev>
-In-Reply-To: <1187@nixpkgs.nixlore.dev>
-References: <1187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mongodb: set static uid to work with #1076
+Date: Fri, 08 Nov 2013 20:56:00 +0000
+Message-ID: <1182.merged.1383944160@nixpkgs.nixlore.dev>
+In-Reply-To: <1182@nixpkgs.nixlore.dev>
+References: <1182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1187#issuecomment-28078076
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1182
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added the grsecurity patch for 3.11.x kernels (the latest stable).
+Merged into master as b3ea42462cfcc35c8de949277c93b01fe77e812e.
