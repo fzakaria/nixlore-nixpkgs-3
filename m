@@ -1,37 +1,17 @@
-From: "Jonas Hoersch" <coroa@online.de>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fbreader: add meta.platforms attribute
-Date: Sat, 09 Nov 2013 16:50:12 +0000
-Message-ID: <1195.patch.48dd1fa781a1@nixpkgs.nixlore.dev>
-In-Reply-To: <1195@nixpkgs.nixlore.dev>
-References: <1195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.mpmath: add expression
+Date: Sat, 09 Nov 2013 17:03:13 +0000
+Message-ID: <1143.c28131524@nixpkgs.nixlore.dev>
+In-Reply-To: <1143@nixpkgs.nixlore.dev>
+References: <1143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1195/commits/48dd1fa781a1e6a1aa1cd6b8da4729111a07ad82
-X-GitHub-Login: coroa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1143#issuecomment-28131524
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/fbreader/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+I added a comment about why the tests fail ("error: invalid command 'test'") and changed the license attribute from licenses.bsd (which doesn't exist) to licenses.bsd3 (as the homepage suggests).
 
-diff --git a/pkgs/applications/misc/fbreader/default.nix b/pkgs/applications/misc/fbreader/default.nix
-index fa361308ff1a..612285c697c6 100644
---- a/pkgs/applications/misc/fbreader/default.nix
-+++ b/pkgs/applications/misc/fbreader/default.nix
-@@ -25,10 +25,11 @@ stdenv.mkDerivation {
-       --replace "/usr/share" "$out/share"
-   '';
- 
--  meta = {
-+  meta = with stdenv.lib; {
-     description = "An e-book reader for Linux";
-     homepage = http://www.fbreader.org/;
--    license = "GPL";
--    maintainer = [ stdenv.lib.maintainers.coroa ];
-+    license = licenses.gpl3;
-+    platforms = platforms.linux; # possibly also on unix general
-+    maintainer = [ maintainers.coroa ];
-   }; 
- }
+And then I pushed it master.
