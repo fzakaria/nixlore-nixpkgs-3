@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "coroa" <coroa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubyLibs.resque_web: add expression
-Date: Sat, 09 Nov 2013 16:49:35 +0000
-Message-ID: <1133.closed.1384015775@nixpkgs.nixlore.dev>
-In-Reply-To: <1133@nixpkgs.nixlore.dev>
-References: <1133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add meta.platforms attribute to fbreader and libunibreak
+Date: Sat, 09 Nov 2013 16:50:10 +0000
+Message-ID: <1195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1133
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1195
+X-GitHub-Login: coroa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Tell hydra to build fbreader.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1195
+base-commit: 62ebdd7a6adbc40c0ab92c9126ac0ed77045f0df
