@@ -1,15 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnuplot on MacOS X (2nd attempt at #1166)
-Date: Sat, 09 Nov 2013 13:58:50 +0000
-Message-ID: <1190.c28127610@nixpkgs.nixlore.dev>
-In-Reply-To: <1190@nixpkgs.nixlore.dev>
-References: <1190@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Libvirtd fixes
+Date: Sat, 09 Nov 2013 16:19:10 +0000
+Message-ID: <1194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1190#issuecomment-28127610
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1194
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, that's true. That would be even nicer.
+Two small fixes for libvirtd + libvirtd-service that makes virt-manager work again.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1194
+base-commit: 0c555809d15342f31e8e67217c0d15d016835473
