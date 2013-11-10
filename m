@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "coroa" <coroa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Disable exec symlink resolution for PostgreSQL 9.2
-Date: Thu, 07 Nov 2013 10:53:38 +0000
-Message-ID: <686.merged.1383821618@nixpkgs.nixlore.dev>
-In-Reply-To: <686@nixpkgs.nixlore.dev>
-References: <686@nixpkgs.nixlore.dev>
+Subject: Re: systemd out-of-date
+Date: Sun, 10 Nov 2013 09:21:38 +0000
+Message-ID: <1021.c28147015@nixpkgs.nixlore.dev>
+In-Reply-To: <1021@nixpkgs.nixlore.dev>
+References: <1021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/686
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1021#issuecomment-28147015
+X-GitHub-Login: coroa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2b8cdc843406cbdce05a2d17eec12f2c9709110e.
+well, we have got a release branch now. any chance for systemd 208, soon?
