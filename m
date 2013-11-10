@@ -1,13 +1,13 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "kowey" <kowey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Libvirtd fixes
-Date: Sun, 10 Nov 2013 13:12:42 +0000
-Message-ID: <1194.closed.1384089162@nixpkgs.nixlore.dev>
-In-Reply-To: <1194@nixpkgs.nixlore.dev>
-References: <1194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnuplot on MacOS X (2nd attempt at #1166)
+Date: Sun, 10 Nov 2013 13:47:48 +0000
+Message-ID: <1190.closed.1384091268@nixpkgs.nixlore.dev>
+In-Reply-To: <1190@nixpkgs.nixlore.dev>
+References: <1190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1194
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1190
+X-GitHub-Login: kowey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
