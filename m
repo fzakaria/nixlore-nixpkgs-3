@@ -1,15 +1,25 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Add meta.platforms attribute to fbreader and libunibreak
-Date: Sun, 10 Nov 2013 21:37:24 +0000
-Message-ID: <1195.c28161531@nixpkgs.nixlore.dev>
+Date: Sun, 10 Nov 2013 22:03:01 +0000
+Message-ID: <1195.c28162170@nixpkgs.nixlore.dev>
 In-Reply-To: <1195@nixpkgs.nixlore.dev>
 References: <1195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1195#issuecomment-28161531
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1195#issuecomment-28162170
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see no problem, it's just to keep the history easier to read, and someone can always squeeze in other commits before the PR gets merged. Rebase-applying e.g. just via `curl https://github.com/NixOS/nixpkgs/pull/1195.patch | git am` is very easy.
+Yes, it's just to have a linear history. (And maybe save the merge commits for more significant changes, like merging stdenv-branch?)
+
+I run `git merge origin/pr/PULL_NUM` and then `git pull --rebase` before push. Very easy.
+
+To get pull requests under origin/pr/\* I use this little trick that I found on the net. Add this to ~/.gitconfig under the [alias] section:
+
+```
+pullify = config --add remote.origin.fetch '+refs/pull/*/head:refs/remotes/origin/pr/*'
+```
+
+Then run `git pullify` once in a repo that is forked from github. Then, whenever you fetch, git will also retrieve pull requests under origin/pr/*. Quite neat.
