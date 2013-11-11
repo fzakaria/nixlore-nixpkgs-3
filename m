@@ -1,25 +1,28 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "kowey" <kowey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add meta.platforms attribute to fbreader and libunibreak
-Date: Sun, 10 Nov 2013 22:03:01 +0000
-Message-ID: <1195.c28162170@nixpkgs.nixlore.dev>
-In-Reply-To: <1195@nixpkgs.nixlore.dev>
-References: <1195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] more Mac-friendly gnuplot
+Date: Mon, 11 Nov 2013 02:46:27 +0000
+Message-ID: <1197.c28169324@nixpkgs.nixlore.dev>
+In-Reply-To: <1197@nixpkgs.nixlore.dev>
+References: <1197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1195#issuecomment-28162170
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1197#issuecomment-28169324
+X-GitHub-Login: kowey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, it's just to have a linear history. (And maybe save the merge commits for more significant changes, like merging stdenv-branch?)
+It looks like a default
 
-I run `git merge origin/pr/PULL_NUM` and then `git pull --rebase` before push. Very easy.
+On Sunday, 10 November 2013, Vladimír Čunát wrote:
 
-To get pull requests under origin/pr/\* I use this little trick that I found on the net. Add this to ~/.gitconfig under the [alias] section:
+> How will gnuplot know to use aquaterm? I see no option-passing, or any
+> additional buildInput...
+> 
+> —
+> Reply to this email directly or view it on GitHubhttps://github.com/NixOS/nixpkgs/pull/1197#issuecomment-28160868
+> .
 
-```
-pullify = config --add remote.origin.fetch '+refs/pull/*/head:refs/remotes/origin/pr/*'
-```
+## 
 
-Then run `git pullify` once in a repo that is forked from github. Then, whenever you fetch, git will also retrieve pull requests under origin/pr/*. Quite neat.
+Eric Kow http://erickow.com
