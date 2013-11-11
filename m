@@ -1,17 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "chexxor" <chexxor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] more Mac-friendly gnuplot
-Date: Mon, 11 Nov 2013 06:57:05 +0000
-Message-ID: <1197.c28178021@nixpkgs.nixlore.dev>
-In-Reply-To: <1197@nixpkgs.nixlore.dev>
-References: <1197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] HTTPD: Check for SSL Cert value before building with SSL support.
+Date: Mon, 11 Nov 2013 07:19:42 +0000
+Message-ID: <1178.c28178614@nixpkgs.nixlore.dev>
+In-Reply-To: <1178@nixpkgs.nixlore.dev>
+References: <1178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1197#issuecomment-28178021
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1178#issuecomment-28178614
+X-GitHub-Login: chexxor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, so then people will automagically get different versions of gnuplot from the same derivation, based on whether the **builder** was run on a machine with aquaterm. I know we do have impurities in darwin, but this seems it could cause problems.
+If the "httpd.globalRedirect" option is an empty string, it renders the "RedirectPermanent" option in the httpd conf file with only one argument. This error message appears in my systemd journal:
 
-If there is a configure option available for it, IMO we would better make sure the build fails if the requested stuff isn't available, or something. People here expect to get (almost) the same thing when building the same thing on another machine. (It almost looks like we're trying to stop your contributions, but that's certainly not intentional.)
+```
+httpd[3294]: Syntax error on line 169 of /nix/store/bv3xf0fzhjld68ml2spz2r2djx
+httpd[3294]: RedirectPermanent takes two arguments, a document to be redirecte
+```
+
+Can I include this fix in this patch?
