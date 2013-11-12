@@ -1,36 +1,15 @@
-From: "Ricardo M. Correia" <rcorreia@wizy.org>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] xfce4-session: Don't set $PATH in xflock4 script
-Date: Tue, 12 Nov 2013 02:40:30 +0000
-Message-ID: <1205.patch.fa52e4620383@nixpkgs.nixlore.dev>
-In-Reply-To: <1205@nixpkgs.nixlore.dev>
-References: <1205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: capitalize a bunch of service descriptions
+Date: Tue, 12 Nov 2013 09:25:18 +0000
+Message-ID: <1196.merged.1384248318@nixpkgs.nixlore.dev>
+In-Reply-To: <1196@nixpkgs.nixlore.dev>
+References: <1196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1205/commits/fa52e46203837f9d81f561b4ea92c1e4702040ad
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1196
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes Xfce4's "Lock Screen" action button actually work when xscreensaver
-is installed and the daemon is running.
----
- pkgs/desktops/xfce/core/xfce4-session.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/desktops/xfce/core/xfce4-session.nix b/pkgs/desktops/xfce/core/xfce4-session.nix
-index 2f05f521e013..a419f076b6e0 100644
---- a/pkgs/desktops/xfce/core/xfce4-session.nix
-+++ b/pkgs/desktops/xfce/core/xfce4-session.nix
-@@ -21,6 +21,11 @@ stdenv.mkDerivation rec {
-       polkit
-     ];
- 
-+  preBuild = ''
-+    sed '/^PATH=/d'        -i scripts/xflock4
-+    sed '/^export PATH$/d' -i scripts/xflock4
-+  '';
-+
-   configureFlags = [ "--with-xsession-prefix=$(out)" ];
- 
-   preFixup = "rm $out/share/icons/hicolor/icon-theme.cache";
+Merged into master as cee0f6c7088587a7d26334e4de666de498a228b7.
