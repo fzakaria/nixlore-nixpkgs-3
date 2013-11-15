@@ -1,31 +1,47 @@
 From: "Ricardo M. Correia" <rcorreia@wizy.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] systemd: Change services.logind.extraConfig type to types.lines
-Date: Fri, 15 Nov 2013 18:52:43 +0000
-Message-ID: <1221.patch.23cc86831648@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] systemd: Add systemd.extraConfig option for /etc/systemd/system.conf
+Date: Fri, 15 Nov 2013 18:52:44 +0000
+Message-ID: <1221.patch.fb6f3cb567c6@nixpkgs.nixlore.dev>
 In-Reply-To: <1221@nixpkgs.nixlore.dev>
 References: <1221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1221/commits/23cc86831648b99bfadbce0f45a76b015bec9545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1221/commits/fb6f3cb567c6c7e900b535ada31cf65c239c5257
 X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/system/boot/systemd.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/system/boot/systemd.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
 diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index 7c6807340fd3..a21280414342 100644
+index a21280414342..8895f9bf727f 100644
 --- a/nixos/modules/system/boot/systemd.nix
 +++ b/nixos/modules/system/boot/systemd.nix
-@@ -518,7 +518,7 @@ in
+@@ -486,6 +486,16 @@ in
+       '';
+     };
  
-     services.logind.extraConfig = mkOption {
-       default = "";
--      type = types.str;
++    systemd.extraConfig = mkOption {
++      default = "";
 +      type = types.lines;
-       example = "HandleLidSwitch=ignore";
-       description = ''
-         Extra config options for systemd-logind. See man logind.conf for
++      example = "DefaultLimitCORE=infinity";
++      description = ''
++        Extra config options for systemd. See man systemd-system.conf for
++        available options.
++      '';
++    };
++
+     services.journald.console = mkOption {
+       default = "";
+       type = types.str;
+@@ -555,6 +565,7 @@ in
+     environment.etc."systemd/system.conf".text =
+       ''
+         [Manager]
++        ${config.systemd.extraConfig}
+       '';
+ 
+     environment.etc."systemd/journald.conf".text =
