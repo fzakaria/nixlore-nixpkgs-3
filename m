@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "chaoflow" <chaoflow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: make libxml2 python binding reuse libxml2
-Date: Tue, 12 Nov 2013 09:22:49 +0000
-Message-ID: <358.c28278771@nixpkgs.nixlore.dev>
+Date: Fri, 15 Nov 2013 14:23:50 +0000
+Message-ID: <358.c28572024@nixpkgs.nixlore.dev>
 In-Reply-To: <358@nixpkgs.nixlore.dev>
 References: <358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358#issuecomment-28278771
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358#issuecomment-28572024
+X-GitHub-Login: chaoflow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe he meant sharing between `libxml2` and `libxml2Python`.
+Exactly, libxml2Python compiles libxml2, but can easily be built against the usual libxml2 derivation.
