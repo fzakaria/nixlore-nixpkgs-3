@@ -1,15 +1,20 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Adding configuration.nix to the Nix store
-Date: Sat, 16 Nov 2013 08:12:23 +0000
-Message-ID: <1223.c28622051@nixpkgs.nixlore.dev>
-In-Reply-To: <1223@nixpkgs.nixlore.dev>
-References: <1223@nixpkgs.nixlore.dev>
+Subject: live cd chrashes when trying to install NixOS (live dvd version nixos-graphical-13.10.35450.912f584-x86_64-linux)
+Date: Sat, 16 Nov 2013 09:53:45 +0000
+Message-ID: <1224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1223#issuecomment-28622051
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1224
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, that option doesn't allow to handle includes from your configuration…
+When I try to install NixOs with the above dvd I see stage 1 completes then stage 2 I see a lot of text and at one moment the screen becomes green and the last sentence I see is that the udev database is generated. 
+
+After that my computer gives no respons at all. 
+
+Roelof
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/1224
