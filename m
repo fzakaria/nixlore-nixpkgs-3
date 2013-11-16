@@ -1,8 +1,8 @@
 From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Use Git Version of Grub
-Date: Sat, 16 Nov 2013 20:39:40 +0000
-Message-ID: <1213.closed.1384634380@nixpkgs.nixlore.dev>
+Date: Sat, 16 Nov 2013 20:39:42 +0000
+Message-ID: <1213.reopened.1384634382@nixpkgs.nixlore.dev>
 In-Reply-To: <1213@nixpkgs.nixlore.dev>
 References: <1213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
