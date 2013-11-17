@@ -1,20 +1,17 @@
-From: "lovek323" <lovek323@users.noreply.github.com>
+From: "sergei-mironov" <sergei-mironov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Awesome: fix issue with awesome-client, add expression for 3.5
-Date: Sun, 17 Nov 2013 10:45:11 +0000
-Message-ID: <1212.c28646253@nixpkgs.nixlore.dev>
-In-Reply-To: <1212@nixpkgs.nixlore.dev>
-References: <1212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfce: enable tumbler the thumbnail manager
+Date: Sun, 17 Nov 2013 10:54:36 +0000
+Message-ID: <1206.c28646364@nixpkgs.nixlore.dev>
+In-Reply-To: <1206@nixpkgs.nixlore.dev>
+References: <1206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1212#issuecomment-28646253
-X-GitHub-Login: lovek323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1206#issuecomment-28646364
+X-GitHub-Login: sergei-mironov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Excerpts from viric's message of 2013-11-17 10:39:17 +0000:
+No, I havn't seen random crashes, but I have not got any really big photo dir. I'll have a chance to check it soon on another machine.
 
-> Maybe the best is to make the 3.5 default, and allow to set 3.4 apart?
-> Otherwise new people may now start using the 3.4.
-
-Yes, I agree. I have made those changes.
+Still there is a tricky thing about tumbler: When I compiled tumbler without libpng support it decided not to ship tumbler-xdg-cache.so and later segfaulted on accessing it (dumbass). Adding all possible dependencies fixed it.
