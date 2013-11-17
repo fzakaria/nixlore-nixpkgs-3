@@ -1,36 +1,15 @@
-From: "Jason \"Don\" O'Conal" <lovek323@gmail.com>
+From: "lovek323" <lovek323@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpd: update to latest version
-Date: Sun, 17 Nov 2013 23:03:45 +0000
-Message-ID: <1234.patch.311a25648b4d@nixpkgs.nixlore.dev>
-In-Reply-To: <1234@nixpkgs.nixlore.dev>
-References: <1234@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.goobook: add expression
+Date: Sun, 17 Nov 2013 23:03:55 +0000
+Message-ID: <1235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1234/commits/311a25648b4d2f9b938d0e6d862c4a6114305fe2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1235
 X-GitHub-Login: lovek323
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/mpd/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/mpd/default.nix b/pkgs/servers/mpd/default.nix
-index 238176aadff9..67a11e01651a 100644
---- a/pkgs/servers/mpd/default.nix
-+++ b/pkgs/servers/mpd/default.nix
-@@ -27,10 +27,10 @@ let
-   mkFlag = c: f: if c then "--enable-${f}" else "--disable-${f}";
- 
- in stdenv.mkDerivation rec {
--  name = "mpd-0.17.4";
-+  name = "mpd-0.18.3";
-   src = fetchurl {
--    url = "http://www.musicpd.org/download/mpd/stable/${name}.tar.gz";
--    sha256 = "06diyprg65xx0c0bgxdwlgrc5bhwy6cf39rabwnv9ikhimh94ir3";
-+    url    = "http://www.musicpd.org/download/mpd/stable/${name}.tar.gz";
-+    sha256 = "177h23vqa59lm1fid883z9y5qn7kfb57yda6p44zva5hh85xczgh";
-   };
- 
-   buildInputs = [ pkgconfig glib ]
+GitHub: https://github.com/NixOS/nixpkgs/pull/1235
+base-commit: 99c09eacb4f73a5c302b3449fb9ccd295dd72f40
