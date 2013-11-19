@@ -1,40 +1,26 @@
-From: "Jason \"Don\" O'Conal" <lovek323@gmail.com>
+From: "viric" <viric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] newsbeuter-dev: update to latest master
-Date: Mon, 18 Nov 2013 21:00:25 +0000
-Message-ID: <1242.patch.3e3bbd5e84a4@nixpkgs.nixlore.dev>
-In-Reply-To: <1242@nixpkgs.nixlore.dev>
-References: <1242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Awesome: fix issue with awesome-client, add expression for 3.5
+Date: Tue, 19 Nov 2013 09:18:42 +0000
+Message-ID: <1212.c28775562@nixpkgs.nixlore.dev>
+In-Reply-To: <1212@nixpkgs.nixlore.dev>
+References: <1212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1242/commits/3e3bbd5e84a4e2a6536bdc41398c5ac0d4093c97
-X-GitHub-Login: lovek323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1212#issuecomment-28775562
+X-GitHub-Login: viric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/feedreaders/newsbeuter/dev.nix          | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+On Sun, Nov 17, 2013 at 02:45:12AM -0800, lovek323 wrote:
 
-diff --git a/pkgs/applications/networking/feedreaders/newsbeuter/dev.nix b/pkgs/applications/networking/feedreaders/newsbeuter/dev.nix
-index df98e7568684..17e97d92b897 100644
---- a/pkgs/applications/networking/feedreaders/newsbeuter/dev.nix
-+++ b/pkgs/applications/networking/feedreaders/newsbeuter/dev.nix
-@@ -1,12 +1,12 @@
--{ stdenv, fetchurl, sqlite, curl, pkgconfig, libxml2, stfl, json-c-0-11, ncurses
-+{ stdenv, fetchgit, sqlite, curl, pkgconfig, libxml2, stfl, json-c-0-11, ncurses
- , gettext, libiconvOrEmpty, makeWrapper, perl }:
- 
- stdenv.mkDerivation rec {
--  name = "newsbeuter-dev-20131103";
-+  name = "newsbeuter-dev-20131118";
- 
--  src = fetchurl {
--    url    = "https://github.com/akrennmair/newsbeuter/archive/8abefa3efb5e6d70c32bac9e068248e98616d6ec.tar.gz";
--    sha256 = "1pfkr4adm7rxwq44hpxwblw6gg8vd0frsi6szvhmzkpn5qmnpwpg";
-+  src = fetchgit {
-+    url = "https://github.com/akrennmair/newsbeuter.git";
-+    rev = "18b73f7d44a99a698d4878fe7d226f55842132c2";
-   };
- 
-   buildInputs
+> Excerpts from viric's message of 2013-11-17 10:39:17 +0000:
+> 
+> > Maybe the best is to make the 3.5 default, and allow to set 3.4 apart?
+> > Otherwise new people may now start using the 3.4.
+> 
+> Yes, I agree. I have made those changes.
+
+I think the best is to have a 3.4 file, and default.nix with 3.5.
+Additionaly, I'd leave only the awesome nixos module. People can set awesome 3.4
+via packageOverrides easily.
