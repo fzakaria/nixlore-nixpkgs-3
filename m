@@ -1,59 +1,67 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] Date::Manip: Update to 6.41
-Date: Wed, 20 Nov 2013 15:47:23 +0000
-Message-ID: <1250.patch.ee5d4614716d@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] gnucash: Enable support for Finance::Quote
+Date: Wed, 20 Nov 2013 15:47:24 +0000
+Message-ID: <1250.patch.359e2e3addff@nixpkgs.nixlore.dev>
 In-Reply-To: <1250@nixpkgs.nixlore.dev>
 References: <1250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1250/commits/ee5d4614716db137fcc2088d913c58f8f68126bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1250/commits/359e2e3addff559f711ab62b47511cf83a725c8d
 X-GitHub-Login: evelant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 22 +++++++++++++++++++---
- 1 file changed, 19 insertions(+), 3 deletions(-)
+ pkgs/applications/office/gnucash/default.nix | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 6fff03c8b51a..05a6aec35a22 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -1925,10 +1925,14 @@ rec {
-   };
+diff --git a/pkgs/applications/office/gnucash/default.nix b/pkgs/applications/office/gnucash/default.nix
+index eddaf8f33e7c..b399c80ebff9 100644
+--- a/pkgs/applications/office/gnucash/default.nix
++++ b/pkgs/applications/office/gnucash/default.nix
+@@ -1,7 +1,7 @@
+ { fetchurl, stdenv, pkgconfig, libxml2, gconf, glib, gtk, libgnomeui, libofx
+ , libgtkhtml, gtkhtml, libgnomeprint, goffice, enchant, gettext, libbonoboui
+ , intltool, perl, guile, slibGuile, swig, isocodes, bzip2, makeWrapper, libglade
+-, libgsf, libart_lgpl
++, libgsf, libart_lgpl, perlPackages
+ }:
  
-   DateManip = buildPerlPackage {
--    name = "DateManip-5.54";
-+    name = "Date-Manip-6.41";
-     src = fetchurl {
--      url = mirror://cpan/authors/id/S/SB/SBECK/Date-Manip-5.54.tar.gz;
--      sha256 = "0ap2jgqx7yvjsyph9zsvadsih41cj991j3jwgz5261sq7q74y7xn";
-+      url = mirror://cpan/authors/id/S/SB/SBECK/Date-Manip-6.41.tar.gz;
-+      sha256 = "f7f654d8a85836bfbb248e21dd2ad39e592aa259f247bf77ef791ff19360de09";
-+    };
-+    propagatedBuildInputs = [ TestInter ];
-+    meta = {
-+      description = "Date manipulation routines";
-     };
-   };
+ /* If you experience GConf errors when running GnuCash on NixOS, see
+@@ -21,23 +21,31 @@ stdenv.mkDerivation rec {
+     pkgconfig libxml2 gconf glib gtk libgnomeui libgtkhtml gtkhtml
+     libgnomeprint goffice enchant gettext intltool perl guile slibGuile
+     swig isocodes bzip2 makeWrapper libofx libglade libgsf libart_lgpl
++    perlPackages.DateManip perlPackages.FinanceQuote
+   ];
  
-@@ -8600,6 +8604,18 @@ rec {
-     };
-   };
+   configureFlags = "CFLAGS=-O3 CXXFLAGS=-O3 --disable-dbi --enable-ofx";
  
-+  TestInter = buildPerlPackage {
-+    name = "Test-Inter-1.05";
-+    src = fetchurl {
-+      url = mirror://cpan/authors/id/S/SB/SBECK/Test-Inter-1.05.tar.gz;
-+      sha256 = "bda95ef503f1c1b39a5cd1ea686d18a67a63b56a8eb458f0614fc2acc51f7988";
-+    };
-+    meta = {
-+      description = "Framework for more readable interactive test scripts";
-+      license = "perl";
-+    };
-+  };
+   postInstall = ''
+-    sed -i $out/bin/update-gnucash-gconf                                \
++    # Auto-updaters don't make sense in Nix.
++    rm $out/bin/gnc-fq-update
 +
-   TextMarkdown = buildPerlPackage rec {
-     name = "Text-Markdown-1.0.26";
-     src = fetchurl {
++    sed -i $out/bin/update-gnucash-gconf \
+        -e 's|--config-source=[^ ]* --install-schema-file|--makefile-install-rule|'
+-    for prog in "$out/bin/"*
++
++    for prog in $(echo "$out/bin/"*)
+     do
++      # Don't wrap the gnc-fq-* scripts, since gnucash calls them as
++      # "perl <script>', i.e. they must be Perl scripts.
++      if [[ $prog =~ gnc-fq ]]; then continue; fi
+       wrapProgram "$prog"                                               \
+         --set SCHEME_LIBRARY_PATH "$SCHEME_LIBRARY_PATH"                \
+         --prefix GUILE_LOAD_PATH ":" "$GUILE_LOAD_PATH"                 \
+         --prefix LD_LIBRARY_PATH ":" "${libgnomeui}/lib/libglade/2.0"   \
+         --prefix LD_LIBRARY_PATH ":" "${libbonoboui}/lib/libglade/2.0"  \
++        --prefix PERL5LIB ":" "$PERL5LIB"                               \
+         --set GCONF_CONFIG_SOURCE 'xml::~/.gconf'                       \
+-        --prefix PATH ":" "${gconf}/bin"                                \
+-        --suffix PATH ":" "$out/bin"
++        --prefix PATH ":" "$out/bin:${perl}/bin:${gconf}/bin"
+     done
+   '';
+ 
