@@ -1,31 +1,19 @@
-From: "cpages" <cpages@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Android NDK
-Date: Wed, 20 Nov 2013 21:06:22 +0000
-Message-ID: <1252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell: Propagate cabal dependencies to user env
+Date: Wed, 20 Nov 2013 21:45:58 +0000
+Message-ID: <1240.c28934394@nixpkgs.nixlore.dev>
+In-Reply-To: <1240@nixpkgs.nixlore.dev>
+References: <1240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1252
-X-GitHub-Login: cpages
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1240#issuecomment-28934394
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building on top of @svanderburg's android work, I have since a while an expression for android's ndk. Until I find the time to polish it to a mergeable state, I thought at least I would let people know of its existence in my branch (https://github.com/cpages/nixpkgs/compare/master...android).
+> Using ghcWithPackages: I can only see modules from xmonad 
 
-I use it together with an env in this form:
-
-```
-      droidEnv = myEnvFun {
-          name = "droid";
-          buildInputs = [ jdk ant androidsdk_4_1 androidndk which gnumake ];
-          extraCmds = ''
-            export ANDROID_HOME=${androidenv.androidsdk_4_1}/libexec/android-sdk-linux
-            export PATH=\$PATH:${androidndk}
-            export GNUMAKE=${gnumake}/bin/make
-            export NDK_HOST_AWK=${gawk}/bin/gawk
-          '';
-      };
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/1252
+ghcWithPackages should see exactly those packages that you pass as
+arguments to the expression (and their dependencies). How did you create
+the ghcWithPackages environment?
