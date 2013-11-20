@@ -1,86 +1,38 @@
-From: "Shea Levy" <shea@shealevy.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] Put /efi and /loader on the main livecd partition for efi booting with unetbootin
-Date: Wed, 20 Nov 2013 15:46:59 +0000
-Message-ID: <1250.patch.cc69da4314d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] lttv: update 1.5-beta1 -> 1.5
+Date: Wed, 20 Nov 2013 15:47:00 +0000
+Message-ID: <1250.patch.04ce6241ac0d@nixpkgs.nixlore.dev>
 In-Reply-To: <1250@nixpkgs.nixlore.dev>
 References: <1250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1250/commits/cc69da4314d4f315f5b178f0796efdc80e0141d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1250/commits/04ce6241ac0dda3a9528ec23730ca5f3fc2d5987
 X-GitHub-Login: evelant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #248, mostly
-
-Signed-off-by: Shea Levy <shea@shealevy.com>
+This makes lttv build again with the new GTK+ version that was recently
+updated in nixpkgs.
 ---
- nixos/modules/installer/cd-dvd/iso-image.nix | 40 +++++++++++---------
- 1 file changed, 22 insertions(+), 18 deletions(-)
+ pkgs/development/tools/misc/lttv/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
-index b803a3f188b9..00a9e91c7338 100644
---- a/nixos/modules/installer/cd-dvd/iso-image.nix
-+++ b/nixos/modules/installer/cd-dvd/iso-image.nix
-@@ -44,31 +44,29 @@ let
+diff --git a/pkgs/development/tools/misc/lttv/default.nix b/pkgs/development/tools/misc/lttv/default.nix
+index df9f81d02e63..5cf8b6649418 100644
+--- a/pkgs/development/tools/misc/lttv/default.nix
++++ b/pkgs/development/tools/misc/lttv/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, pkgconfig, glib, gtk2, popt, babeltrace }:
  
+ stdenv.mkDerivation rec {
+-  name = "lttv-1.5-beta1";
++  name = "lttv-1.5";
  
-   # The efi boot image
-+  efiDir = pkgs.runCommand "efi-directory" {} ''
-+    mkdir -p $out/efi/boot
-+    cp -v ${pkgs.gummiboot}/lib/gummiboot/gummiboot${targetArch}.efi $out/efi/boot/boot${targetArch}.efi
-+    mkdir -p $out/loader/entries
-+    echo "title NixOS LiveCD" > $out/loader/entries/nixos-livecd.conf
-+    echo "linux /boot/bzImage" >> $out/loader/entries/nixos-livecd.conf
-+    echo "initrd /boot/initrd" >> $out/loader/entries/nixos-livecd.conf
-+    echo "options init=${config.system.build.toplevel}/init ${toString config.boot.kernelParams}" >> $out/loader/entries/nixos-livecd.conf
-+    echo "default nixos-livecd" > $out/loader/loader.conf
-+    echo "timeout 5" >> $out/loader/loader.conf
-+  '';
-+
-   efiImg = pkgs.runCommand "efi-image_eltorito" { buildInputs = [ pkgs.mtools ]; }
-     ''
-       #Let's hope 10M is enough
-       dd bs=2048 count=5120 if=/dev/zero of="$out"
-       ${pkgs.dosfstools}/sbin/mkfs.vfat "$out"
--      mmd -i "$out" efi
--      mmd -i "$out" efi/boot
--      mmd -i "$out" efi/nixos
--      mmd -i "$out" loader
--      mmd -i "$out" loader/entries
--      mcopy -v -i "$out" \
--        ${pkgs.gummiboot}/lib/gummiboot/gummiboot${targetArch}.efi \
--        ::efi/boot/boot${targetArch}.efi
-+      mcopy -svi "$out" ${efiDir}/* ::
-+      mmd -i "$out" boot
-       mcopy -v -i "$out" \
--        ${config.boot.kernelPackages.kernel}/bzImage ::bzImage
-+        ${config.boot.kernelPackages.kernel}/bzImage ::boot/bzImage
-       mcopy -v -i "$out" \
--        ${config.system.build.initialRamdisk}/initrd ::efi/nixos/initrd
--      echo "title NixOS LiveCD" > boot-params
--      echo "linux /bzImage" >> boot-params
--      echo "initrd /efi/nixos/initrd" >> boot-params
--      echo "options init=${config.system.build.toplevel}/init ${toString config.boot.kernelParams}" >> boot-params
--      mcopy -v -i "$out" boot-params ::loader/entries/nixos-livecd.conf
--      echo "default nixos-livecd" > boot-params
--      echo "timeout 5" >> boot-params
--      mcopy -v -i "$out" boot-params ::loader/loader.conf
-+        ${config.system.build.initialRamdisk}/initrd ::boot/initrd
-     '';
+   src = fetchurl {
+     url = "http://lttng.org/files/packages/${name}.tar.bz2";
+-    sha256 = "0cz69q189wndwpvic0l6wvzl1nsfqadbrigaaxgzij72r7n89sfc";
++    sha256 = "1faldxnh9dld5k0vxckwpqw241ya1r2zv286l6rpgqr500zqw7r1";
+   };
  
-   targetArch = if pkgs.stdenv.isi686 then
-@@ -263,6 +261,12 @@ in
-         { source = efiImg;
-           target = "/boot/efi.img";
-         }
-+        { source = "${efiDir}/efi";
-+          target = "/efi";
-+        }
-+        { source = "${efiDir}/loader";
-+          target = "/loader";
-+        }
-       ] ++ mapAttrsToList (n: v: { source = v; target = "/boot/${n}"; }) config.boot.loader.grub.extraFiles;
- 
-     # The Grub menu.
+   buildInputs = [ pkgconfig glib gtk2 popt babeltrace ];
