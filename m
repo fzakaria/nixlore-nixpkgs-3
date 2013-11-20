@@ -1,45 +1,30 @@
-From: "Shea Levy" <shea@shealevy.com>
+From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] nss: Bump
-Date: Wed, 20 Nov 2013 15:48:07 +0000
-Message-ID: <1250.patch.2909634cacd9@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] prey: specify sha256 for fetchgit
+Date: Wed, 20 Nov 2013 15:48:08 +0000
+Message-ID: <1250.patch.9fc575367d31@nixpkgs.nixlore.dev>
 In-Reply-To: <1250@nixpkgs.nixlore.dev>
 References: <1250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1250/commits/2909634cacd987550c626176c0ef4684a0f0f93a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1250/commits/9fc575367d31455434295656725b1534c38aabbf
 X-GitHub-Login: evelant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Shea Levy <shea@shealevy.com>
 ---
- pkgs/development/libraries/nss/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/tools/security/prey/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/libraries/nss/default.nix b/pkgs/development/libraries/nss/default.nix
-index 49f3754bc140..bc361b39dd65 100644
---- a/pkgs/development/libraries/nss/default.nix
-+++ b/pkgs/development/libraries/nss/default.nix
-@@ -11,17 +11,17 @@ let
- 
-   secLoadPatch = fetchurl {
-     name = "security_load.patch";
--    urls = http://patch-tracker.debian.org/patch/series/dl/nss/2:3.15.1-1/85_security_load.patch;
-+    urls = http://patch-tracker.debian.org/patch/series/dl/nss/2:3.15.3-1/85_security_load.patch;
-     sha256 = "041c6v4cxwsy14qr5m9qs0gkv3w24g632cwpz27kacxpa886r1ds";
+diff --git a/pkgs/tools/security/prey/default.nix b/pkgs/tools/security/prey/default.nix
+index fe71806301dd..0333e931858c 100644
+--- a/pkgs/tools/security/prey/default.nix
++++ b/pkgs/tools/security/prey/default.nix
+@@ -10,6 +10,7 @@ let
+   modulesSrc = fetchgit {
+     url = "git://github.com/prey/prey-bash-client-modules.git";
+     rev = "aba260ef110834cb2e92923a31f50c15970639ee";
++    sha256 = "9cb1ad813d052a0a3e3bbdd329a8711ae3272e340379489511f7dd578d911e30";
    };
- 
  in stdenv.mkDerivation rec {
-   name = "nss-${version}";
--  version = "3.15.2";
-+  version = "3.15.3";
- 
-   src = fetchurl {
--    url = "http://ftp.mozilla.org/pub/mozilla.org/security/nss/releases/NSS_3_15_2_RTM/src/${name}.tar.gz";
--    sha1 = "2d900c296bf11deabbf833ebd6ecdea549c97a5f";
-+    url = "http://ftp.mozilla.org/pub/mozilla.org/security/nss/releases/NSS_3_15_3_RTM/src/${name}.tar.gz";
-+    sha1 = "1d0f6707eda35f6c7be92fe2b0537dc090a8f203";
-   };
- 
-   buildInputs = [ nspr perl zlib sqlite ];
+   name = "prey-bash-client-${version}";
