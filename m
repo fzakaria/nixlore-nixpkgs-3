@@ -1,61 +1,91 @@
-From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
+From: "Rob Vermaas" <rob.vermaas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] teamviewer8: wrap daemon so teamviewer actually works
-Date: Wed, 20 Nov 2013 15:48:01 +0000
-Message-ID: <1250.patch.3343716c7f5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] Add Fuze for Linux 1.0.5
+Date: Wed, 20 Nov 2013 15:48:02 +0000
+Message-ID: <1250.patch.368ce9b70b1f@nixpkgs.nixlore.dev>
 In-Reply-To: <1250@nixpkgs.nixlore.dev>
 References: <1250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1250/commits/3343716c7f5f060effa5c7aa46d627d339070070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1250/commits/368ce9b70b1fa78b5d83735c587ec12e4e957e1d
 X-GitHub-Login: evelant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/remote/teamviewer/8.nix         | 18 ++++++++----------
- 1 file changed, 8 insertions(+), 10 deletions(-)
+ .../instant-messengers/fuze/default.nix       | 52 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/applications/networking/instant-messengers/fuze/default.nix
 
-diff --git a/pkgs/applications/networking/remote/teamviewer/8.nix b/pkgs/applications/networking/remote/teamviewer/8.nix
-index 8113e33e0a72..f580b6ae7a99 100644
---- a/pkgs/applications/networking/remote/teamviewer/8.nix
-+++ b/pkgs/applications/networking/remote/teamviewer/8.nix
-@@ -1,12 +1,6 @@
--{ stdenv, fetchurl, libX11, libXtst, libXext, libXdamage, libXfixes, wine, makeWrapper
--, bash }:
-+{ stdenv, fetchurl, libX11, libXtst, libXext, libXdamage, libXfixes, wine, makeWrapper, libXau
-+, bash, patchelf }:
- 
--# Work in progress.
--
--# It doesn't want to start unless teamviewerd is running as root.
--# I haven't tried to make the daemon run.
--
--assert stdenv.system == "i686-linux";
- let
-   topath = "${wine}/bin";
- 
-@@ -17,10 +11,10 @@ stdenv.mkDerivation {
-   name = "teamviewer-8.0.17147";
-   src = fetchurl {
-     url = "http://download.teamviewer.com/download/teamviewer_linux_x64.deb";
--    sha256 = "01iynk954pphl5mq4avs843xyzvdfzng1lpsy7skgwvw0k9cx5ab";
-+    sha256 = "0s5m15f99rdmspzwx3gb9mqd6jx1bgfm0d6rfd01k9rf7gi7qk0k";
+diff --git a/pkgs/applications/networking/instant-messengers/fuze/default.nix b/pkgs/applications/networking/instant-messengers/fuze/default.nix
+new file mode 100644
+index 000000000000..61b440a26dc1
+--- /dev/null
++++ b/pkgs/applications/networking/instant-messengers/fuze/default.nix
+@@ -0,0 +1,52 @@
++{ stdenv, fetchurl, dpkg, openssl, alsaLib, libXext, libXfixes, libXrandr
++, libjpeg, curl, libX11, libXmu, libXv, libXtst, qt4, mesa, zlib
++, gnome, libidn, rtmpdump, c-ares, openldap, makeWrapper, cacert
++}:
++let
++  curl_custom =
++    stdenv.lib.overrideDerivation curl (args: { 
++      configureFlags = args.configureFlags ++ ["--with-ca-bundle=${cacert}/etc/ca-bundle.crt"] ; 
++    } );
++in
++stdenv.mkDerivation {
++  name = "fuze-1.0.5";
++  src = fetchurl {
++    url = http://apt.fuzebox.com/apt/pool/lucid/main/f/fuzelinuxclient/fuzelinuxclient_1.0.5.lucid_amd64.deb;
++    sha256 = "0gvxc8qj526cigr1lif8vdn1aawj621camkc8kvps23r7zijhnqv";
++  };
++  buildInputs = [ dpkg makeWrapper ];
++  libPath =
++    stdenv.lib.makeLibraryPath [
++      openssl alsaLib libXext libXfixes libXrandr libjpeg curl_custom
++      libX11 libXmu libXv qt4 libXtst mesa stdenv.gcc.gcc zlib
++      gnome.GConf libidn rtmpdump c-ares openldap
++    ];
++  buildCommand = ''
++    dpkg-deb -x $src .
++    mkdir -p $out/lib $out/bin
++    cp -R usr/lib/fuzebox $out/lib
++
++    patchelf \
++      --set-interpreter "$(cat $NIX_GCC/nix-support/dynamic-linker)" \
++      --set-rpath $out/lib/fuzebox:$libPath \
++      $out/lib/fuzebox/FuzeLinuxApp
++
++    wrapProgram $out/lib/fuzebox/FuzeLinuxApp --prefix LD_LIBRARY_PATH : $libPath
++    for f in $out/lib/fuzebox/*.so.*; do
++      patchelf \
++        --set-rpath $out/lib/fuzebox:$libPath \
++        $f
++    done
++
++    ln -s ${openssl}/lib/libssl.so.1.0.0 $out/lib/fuzebox/libssl.so.0.9.8
++    ln -s ${openssl}/lib/libcrypto.so.1.0.0 $out/lib/fuzebox/libcrypto.so.0.9.8
++
++    ln -s $out/lib/fuzebox/FuzeLinuxApp $out/bin/fuze
++  '';
++
++  meta = {
++    description = "Fuze for Linux";
++    homepage = http://www.fuzebox.com;
++    license = "unknown";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fd1fbe2c4000..bc6c4f4e8581 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7922,6 +7922,8 @@ let
+     gtksharp = gtksharp1;
    };
  
--  buildInputs = [ makeWrapper ];
-+  buildInputs = [ makeWrapper patchelf ];
- 
-   unpackPhase = ''
-     ar x $src
-@@ -39,6 +33,10 @@ stdenv.mkDerivation {
-     $out/share/teamviewer8/tv_bin/script/teamviewer
-     EOF
-     chmod +x $out/bin/teamviewer
++  fuze = callPackage ../applications/networking/instant-messengers/fuze {};
 +
-+    patchelf --set-rpath "${stdenv.gcc.gcc}/lib64:${stdenv.gcc.gcc}/lib:${libX11}/lib:${libXext}/lib:${libXau}/lib:${libXdamage}/lib:${libXfixes}/lib" $out/share/teamviewer8/tv_bin/teamviewerd
-+    patchelf --set-interpreter "$(cat $NIX_GCC/nix-support/dynamic-linker)" $out/share/teamviewer8/tv_bin/teamviewerd
-+    ln -s $out/share/teamviewer8/tv_bin/teamviewerd $out/bin/
-   '';
+   get_iplayer = callPackage ../applications/misc/get_iplayer {};
  
-   meta = {
+   gimp_2_6 = callPackage ../applications/graphics/gimp {
