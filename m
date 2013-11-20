@@ -1,65 +1,43 @@
 From: "Oliver Charles" <ollie@ocharles.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] haskellPackages.tasty*: Add ocharles to the list of maintainers
-Date: Wed, 20 Nov 2013 15:47:43 +0000
-Message-ID: <1250.patch.db8c22c6d38f@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] haskellPackages.smallcheck: Update to 1.1
+Date: Wed, 20 Nov 2013 15:47:44 +0000
+Message-ID: <1250.patch.9d51b03053d1@nixpkgs.nixlore.dev>
 In-Reply-To: <1250@nixpkgs.nixlore.dev>
 References: <1250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1250/commits/db8c22c6d38fea72318bd30027c8cbfa89ab4248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1250/commits/9d51b03053d15ed4ee421d88c1af0d4bc6554742
 X-GitHub-Login: evelant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/haskell/tasty-ant-xml/default.nix    | 1 +
- pkgs/development/libraries/haskell/tasty-hunit/default.nix      | 1 +
- pkgs/development/libraries/haskell/tasty-smallcheck/default.nix | 1 +
- pkgs/development/libraries/haskell/tasty/default.nix            | 1 +
- 4 files changed, 4 insertions(+)
+ .../development/libraries/haskell/smallcheck/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/haskell/tasty-ant-xml/default.nix b/pkgs/development/libraries/haskell/tasty-ant-xml/default.nix
-index e8a8abe31596..baabf323723c 100644
---- a/pkgs/development/libraries/haskell/tasty-ant-xml/default.nix
-+++ b/pkgs/development/libraries/haskell/tasty-ant-xml/default.nix
-@@ -14,5 +14,6 @@ cabal.mkDerivation (self: {
-     description = "A tasty ingredient to output test results in XML, using the Ant schema. This XML can be consumed by the Jenkins continuous integration framework.";
+diff --git a/pkgs/development/libraries/haskell/smallcheck/default.nix b/pkgs/development/libraries/haskell/smallcheck/default.nix
+index bf4ba55e751e..df2517a01ace 100644
+--- a/pkgs/development/libraries/haskell/smallcheck/default.nix
++++ b/pkgs/development/libraries/haskell/smallcheck/default.nix
+@@ -2,14 +2,17 @@
+ 
+ cabal.mkDerivation (self: {
+   pname = "smallcheck";
+-  version = "1.0.4";
+-  sha256 = "0zqssw7r56k7gi1lxdss3f4piqa692y728rli9p81q9rbcvi3x7z";
++  version = "1.1";
++  sha256 = "167dhi0j4mfmf9idjcfx0x1y1jajx4qmgcpiia93vjpmv8ha56j8";
+   buildDepends = [ logict mtl ];
+   meta = {
+     homepage = "https://github.com/feuerbach/smallcheck";
+     description = "A property-based testing library";
      license = self.stdenv.lib.licenses.bsd3;
      platforms = self.ghc.meta.platforms;
-+    maintainers = [ self.stdenv.lib.maintainers.ocharles ];
-   };
- })
-diff --git a/pkgs/development/libraries/haskell/tasty-hunit/default.nix b/pkgs/development/libraries/haskell/tasty-hunit/default.nix
-index 8bfaf3e43656..92ab3cd99b24 100644
---- a/pkgs/development/libraries/haskell/tasty-hunit/default.nix
-+++ b/pkgs/development/libraries/haskell/tasty-hunit/default.nix
-@@ -9,5 +9,6 @@ cabal.mkDerivation (self: {
-     description = "HUnit support for the Tasty test framework";
-     license = self.stdenv.lib.licenses.mit;
-     platforms = self.ghc.meta.platforms;
-+    maintainers = [ self.stdenv.lib.maintainers.ocharles ];
-   };
- })
-diff --git a/pkgs/development/libraries/haskell/tasty-smallcheck/default.nix b/pkgs/development/libraries/haskell/tasty-smallcheck/default.nix
-index b5b718cf04e9..36a9c4280af9 100644
---- a/pkgs/development/libraries/haskell/tasty-smallcheck/default.nix
-+++ b/pkgs/development/libraries/haskell/tasty-smallcheck/default.nix
-@@ -10,5 +10,6 @@ cabal.mkDerivation (self: {
-     description = "SmallCheck support for the Tasty test framework";
-     license = self.stdenv.lib.licenses.bsd3;
-     platforms = self.ghc.meta.platforms;
-+    maintainers = [ self.stdenv.lib.maintainers.ocharles ];
-   };
- })
-diff --git a/pkgs/development/libraries/haskell/tasty/default.nix b/pkgs/development/libraries/haskell/tasty/default.nix
-index 556ee2b65bf9..41fa16b916df 100644
---- a/pkgs/development/libraries/haskell/tasty/default.nix
-+++ b/pkgs/development/libraries/haskell/tasty/default.nix
-@@ -13,5 +13,6 @@ cabal.mkDerivation (self: {
-     description = "Modern and extensible testing framework";
-     license = self.stdenv.lib.licenses.mit;
-     platforms = self.ghc.meta.platforms;
-+    maintainers = [ self.stdenv.lib.maintainers.ocharles ];
+-    maintainers = [ self.stdenv.lib.maintainers.andres ];
++    maintainers = [
++      self.stdenv.lib.maintainers.andres
++      self.stdenv.lib.maintainers.ocharles
++    ];
    };
  })
