@@ -1,15 +1,17 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "lovek323" <lovek323@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] grsecurity improvements
-Date: Tue, 19 Nov 2013 15:57:44 +0000
-Message-ID: <1187.c28801687@nixpkgs.nixlore.dev>
-In-Reply-To: <1187@nixpkgs.nixlore.dev>
-References: <1187@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ttmkfdir: update URL
+Date: Wed, 20 Nov 2013 00:07:56 +0000
+Message-ID: <1244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1187#issuecomment-28801687
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1244
+X-GitHub-Login: lovek323
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to latest grsec patches
+The old URL was no longer valid
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1244
+base-commit: a0a068060b3875cb9eea7ae09c75597cc416d450
