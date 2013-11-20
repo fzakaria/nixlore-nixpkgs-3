@@ -1,40 +1,53 @@
-From: "Nathaniel Baxter" <nathaniel.baxter@gmail.com>
+From: "Oliver Charles" <ollie@ocharles.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] openbox: Update to 3.5.2
-Date: Wed, 20 Nov 2013 15:48:18 +0000
-Message-ID: <1250.patch.2bf530ab4b3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] haskellPackages.digits: New expression
+Date: Wed, 20 Nov 2013 15:48:19 +0000
+Message-ID: <1250.patch.1bf33cf08394@nixpkgs.nixlore.dev>
 In-Reply-To: <1250@nixpkgs.nixlore.dev>
 References: <1250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1250/commits/2bf530ab4b3bd9949949777bd913c81f4e1e4294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1250/commits/1bf33cf08394e42f9c828f85ad6fffae879c898b
 X-GitHub-Login: evelant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/window-managers/openbox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../libraries/haskell/digits/default.nix           | 14 ++++++++++++++
+ pkgs/top-level/haskell-packages.nix                |  2 ++
+ 2 files changed, 16 insertions(+)
+ create mode 100644 pkgs/development/libraries/haskell/digits/default.nix
 
-diff --git a/pkgs/applications/window-managers/openbox/default.nix b/pkgs/applications/window-managers/openbox/default.nix
-index e8314ef1b433..487a8a5b387a 100644
---- a/pkgs/applications/window-managers/openbox/default.nix
-+++ b/pkgs/applications/window-managers/openbox/default.nix
-@@ -3,7 +3,7 @@
- , imlib2, pango, libstartup_notification }:
+diff --git a/pkgs/development/libraries/haskell/digits/default.nix b/pkgs/development/libraries/haskell/digits/default.nix
+new file mode 100644
+index 000000000000..3c7c08cd2968
+--- /dev/null
++++ b/pkgs/development/libraries/haskell/digits/default.nix
+@@ -0,0 +1,14 @@
++{ cabal, QuickCheck }:
++
++cabal.mkDerivation (self: {
++  pname = "digits";
++  version = "0.2";
++  sha256 = "18s9k7kj0qvd4297msl0k6ziwfb5bl1gwnxlrl8b4rkqda4kf17l";
++  buildDepends = [ QuickCheck ];
++  meta = {
++    description = "Converts integers to lists of digits and back";
++    license = self.stdenv.lib.licenses.bsd3;
++    platforms = self.ghc.meta.platforms;
++    maintainers = [ self.stdenv.lib.maintainers.ocharles ];
++  };
++})
+diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+index 7ff91204b94c..482bee40a374 100644
+--- a/pkgs/top-level/haskell-packages.nix
++++ b/pkgs/top-level/haskell-packages.nix
+@@ -895,6 +895,8 @@ let result = let callPackage = x : y : modifyPrio (newScope result.finalReturn x
  
- stdenv.mkDerivation rec {
--  name = "openbox-3.5.0";
-+  name = "openbox-3.5.2";
+   digestiveFunctorsSnap = callPackage ../development/libraries/haskell/digestive-functors-snap {};
  
-   buildInputs = [
-     pkgconfig libxml2
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
++  digits = callPackage ../development/libraries/haskell/digits {};
++
+   dimensional = callPackage ../development/libraries/haskell/dimensional {};
  
-   src = fetchurl {
-     url = "http://openbox.org/dist/openbox/${name}.tar.gz";
--    sha256 = "02pa1wa2rzvnq1z3xchzafc96hvp3537jh155q8acfhbacb01abg";
-+    sha256 = "0cxgb334zj6aszwiki9g10i56sm18i7w1kw52vdnwgzq27pv93qj";
-   };
- 
-   meta = {
+   dimensionalTf = callPackage ../development/libraries/haskell/dimensional-tf {};
