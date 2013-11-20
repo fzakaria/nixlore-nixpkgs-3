@@ -1,69 +1,72 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "Tom Ridge" <tom.j.ridge@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] robotframework-ride: new package
-Date: Wed, 20 Nov 2013 15:47:07 +0000
-Message-ID: <1250.patch.d4b3a7d68571@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] HOL: update to k.8
+Date: Wed, 20 Nov 2013 15:47:08 +0000
+Message-ID: <1250.patch.f13bcf6463b9@nixpkgs.nixlore.dev>
 In-Reply-To: <1250@nixpkgs.nixlore.dev>
 References: <1250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1250/commits/d4b3a7d68571a347719c9c9423833ea1fedbc418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1250/commits/f13bcf6463b98d79a6d419850facc3c9187424a1
 X-GitHub-Login: evelant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Robot Framework RIDE is a light-weight and intuitive editor for Robot
-Framework test case files. (It's more like an IDE.)
 ---
- pkgs/top-level/python-packages.nix | 38 ++++++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
+ .../science/logic/hol/default.nix             | 23 ++++---------------
+ 1 file changed, 5 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 156bbc46faa0..75dd2bc12f0a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5517,6 +5517,44 @@ pythonPackages = modules // import ./python-packages-generated.nix {
+diff --git a/pkgs/applications/science/logic/hol/default.nix b/pkgs/applications/science/logic/hol/default.nix
+index 2e1647b6c71d..52a3129fec0a 100644
+--- a/pkgs/applications/science/logic/hol/default.nix
++++ b/pkgs/applications/science/logic/hol/default.nix
+@@ -1,5 +1,4 @@
+-{stdenv, fetchurl, polyml, graphviz, fontconfig, liberation_ttf,
+- experimentalKernel ? true}:
++{stdenv, fetchurl, polyml, graphviz, experimentalKernel ? true}:
+ 
+ let
+   pname = "hol4";
+@@ -16,18 +15,9 @@ stdenv.mkDerivation {
+     sha256 = "5ce4c1e37301dbc38772694e98f1c7eabf69255908de204b280d8b2b1709e9d0";
    };
  
+-  buildInputs = [polyml graphviz fontconfig liberation_ttf];
++  buildInputs = [polyml graphviz];
  
-+  robotframework-ride = buildPythonPackage rec {
-+    version = "1.2.2";
-+    name = "robotframework-ride-${version}";
-+
-+    src = fetchurl {
-+      url = "https://robotframework-ride.googlecode.com/files/${name}.tar.gz";
-+      sha256 = "1yfvl0hdjjkwk90w3f3i23dxxk3yiyv4pbvnp4l7yd6cmxsia8f3";
-+    };
-+
-+    propagatedBuildInputs = [ pygments wxPython modules.sqlite3 ];
-+
-+    # Stop copying (read-only) permission bits from the nix store into $HOME,
-+    # because that leads to this:
-+    #   IOError: [Errno 13] Permission denied: '/home/bfo/.robotframework/ride/settings.cfg'
-+    postPatch = ''
-+      sed -i "s|shutil\.copy(|shutil.copyfile(|" src/robotide/preferences/settings.py
-+    '';
-+
-+    # ride_postinstall.py checks that needed deps are installed and creates a
-+    # desktop shortcut. We don't really need it and it clutters up bin/ so
-+    # remove it.
-+    postInstall = ''
-+      rm -f "$out/bin/ride_postinstall.py"
-+    '';
-+
-+    # error: invalid command 'test'
-+    doCheck = false;
-+
-+    meta = with stdenv.lib; {
-+      description = "Light-weight and intuitive editor for Robot Framework test case files";
-+      homepage = https://code.google.com/p/robotframework-ride/;
-+      license = licenses.asl20;
-+      platforms = platforms.linux;
-+      maintainers = [ maintainers.bjornfor ];
-+    };
-+  };
-+
-+
-   rope = buildPythonPackage rec {
-     version = "0.9.4";
-     name = "rope-${version}";
+   buildCommand = ''
+-
+-    mkdir chroot-fontconfig
+-    cat ${fontconfig}/etc/fonts/fonts.conf > chroot-fontconfig/fonts.conf
+-    sed -e 's@</fontconfig>@@' -i chroot-fontconfig/fonts.conf
+-    echo "<dir>${liberation_ttf}</dir>" >> chroot-fontconfig/fonts.conf
+-    echo "</fontconfig>" >> chroot-fontconfig/fonts.conf
+-
+-    export FONTCONFIG_FILE=$(pwd)/chroot-fontconfig/fonts.conf
+-
+     mkdir -p "$out/src"
+     cd  "$out/src"
+ 
+@@ -38,19 +28,16 @@ stdenv.mkDerivation {
+       --replace "\"/bin/mv\"" "\"mv\"" \
+       --replace "\"/bin/cp\"" "\"cp\""
+ 
+-    for f in tools/buildutils.sml help/src-sml/DOT;
+-    do
+-      substituteInPlace $f --replace "\"/usr/bin/dot\"" "\"${graphviz}/bin/dot\""
+-    done
++    substituteInPlace tools/buildutils.sml --replace "\"/usr/bin/dot\"" "\"dot\""
+ 
+     #sed -ie "/compute/,999 d" tools/build-sequence # for testing
+ 
+     poly < tools/smart-configure.sml
+-
++    
+     bin/build ${kernelFlag} -symlink
+ 
+     mkdir -p "$out/bin"
+-    ln -st $out/bin  "$out/src/${holsubdir}/bin/"*
++    ln -st $out/bin  $out/src/${holsubdir}/bin/*
+     # ln -s $out/src/hol4.${version}/bin $out/bin
+   '';
+ 
