@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: live cd chrashes when trying to install NixOS (live dvd version nixos-graphical-13.10.35450.912f584-x86_64-linux)
-Date: Wed, 20 Nov 2013 22:09:55 +0000
-Message-ID: <1224.c28936528@nixpkgs.nixlore.dev>
-In-Reply-To: <1224@nixpkgs.nixlore.dev>
-References: <1224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] grsecurity improvements
+Date: Wed, 20 Nov 2013 22:20:30 +0000
+Message-ID: <1187.c28937429@nixpkgs.nixlore.dev>
+In-Reply-To: <1187@nixpkgs.nixlore.dev>
+References: <1187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1224#issuecomment-28936528
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1187#issuecomment-28937429
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oke, but  I cannot see what the problem really is.
-and I do not have a clue how to find out what the problem is and how it can be solved.
-And I really like to try NixOs but now no Nixos for me.
+I think that the PaX marking phases should be run always (regardless of the option). It's supposed just to set some flags in ELF and have no effect if you don't run a supporting kernel. Now most of X-depending stuff has a changed hash if you specify the option (e.g. through polkit).
