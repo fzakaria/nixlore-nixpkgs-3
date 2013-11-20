@@ -1,40 +1,36 @@
-From: "Jason \"Don\" O'Conal" <lovek323@gmail.com>
+From: "Ricardo M. Correia" <rcorreia@wizy.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] ttmkfdir: update URL (close #1244)
-Date: Wed, 20 Nov 2013 15:48:23 +0000
-Message-ID: <1250.patch.c987f5c14c5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] linux: Update to 3.11.8 (close #1243)
+Date: Wed, 20 Nov 2013 15:48:24 +0000
+Message-ID: <1250.patch.a65ecb6382aa@nixpkgs.nixlore.dev>
 In-Reply-To: <1250@nixpkgs.nixlore.dev>
 References: <1250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1250/commits/c987f5c14c5abe692432372fce576d8317f2adba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1250/commits/a65ecb6382aaa518c6bdd31729100f69068f7721
 X-GitHub-Login: evelant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/ttmkfdir/default.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-3.11.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/ttmkfdir/default.nix b/pkgs/tools/misc/ttmkfdir/default.nix
-index 12adb5318a89..3583b5b8f302 100644
---- a/pkgs/tools/misc/ttmkfdir/default.nix
-+++ b/pkgs/tools/misc/ttmkfdir/default.nix
-@@ -4,7 +4,7 @@ stdenv.mkDerivation {
-   name = "ttf-mkfontdir-3.0.9-6";
+diff --git a/pkgs/os-specific/linux/kernel/linux-3.11.nix b/pkgs/os-specific/linux/kernel/linux-3.11.nix
+index 52e2032daabd..5167a4263101 100644
+--- a/pkgs/os-specific/linux/kernel/linux-3.11.nix
++++ b/pkgs/os-specific/linux/kernel/linux-3.11.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, ... } @ args:
+ 
+ import ./generic.nix (args // rec {
+-  version = "3.11.7";
++  version = "3.11.8";
  
    src = fetchurl {
--    url = http://ftp.de.debian.org/debian/pool/main/t/ttmkfdir/ttmkfdir_3.0.9.orig.tar.gz;
-+    url = http://mirror.fsf.org/trisquel/pool/main/t/ttmkfdir/ttmkfdir_3.0.9.orig.tar.gz;
-     sha256 = "0n6bmmndmp4c1myisvv7cby559gzgvwsw4rfw065a3f92m87jxiq";
+     url = "mirror://kernel/linux/kernel/v3.x/linux-${version}.tar.xz";
+-    sha256 = "1nb93pchv72c7jibv1kvkmgkg2556gb9a0xx21nf9mclf46a9dx9";
++    sha256 = "0g2c7zzgsrwg6y6j8rn3sn7nx464857i7w0575b1lz24493cgdna";
    };
-     
-@@ -12,7 +12,7 @@ stdenv.mkDerivation {
-   # who knows more about C/C++ ..
-   patches =
-     [ (fetchurl {
--        url = http://ftp.de.debian.org/debian/pool/main/t/ttmkfdir/ttmkfdir_3.0.9-6.diff.gz;
-+        url = http://mirror.fsf.org/trisquel/pool/main/t/ttmkfdir/ttmkfdir_3.0.9-6.diff.gz;
-         sha256 = "141kxaf2by8nf87hqyszaxi0n7nnmswr1nh2i5r5bsvxxmaj9633";
-       })
-     
+ 
+   features.iwlwifi = true;
