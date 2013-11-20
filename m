@@ -1,95 +1,33 @@
-From: "Sergey Mironov" <grrwlf@gmail.com>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] yandex-disk: add the Yandex.Disk cloud storage client
-Date: Wed, 20 Nov 2013 15:47:45 +0000
-Message-ID: <1250.patch.1fa1dd24ad1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] haskell-language-ecmascript: fix build
+Date: Wed, 20 Nov 2013 15:47:46 +0000
+Message-ID: <1250.patch.2df5e8122b8f@nixpkgs.nixlore.dev>
 In-Reply-To: <1250@nixpkgs.nixlore.dev>
 References: <1250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1250/commits/1fa1dd24ad1c27b7f3aeaf822b09f205f83c4cd4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1250/commits/2df5e8122b8f508128edc1ddbb6a554258563851
 X-GitHub-Login: evelant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Details:
-http://help.yandex.com/disk/cli-clients.xml
+The test suite fails because of <https://github.com/jswebtools/language-ecmascript/issues/7>.
+Jailbreak to support current versions of QuickCheck: <https://github.com/jswebtools/language-ecmascript/issues/49>.
 ---
- .../tools/filesystems/yandex-disk/default.nix | 54 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/tools/filesystems/yandex-disk/default.nix
+ .../libraries/haskell/language-ecmascript/default.nix           | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/tools/filesystems/yandex-disk/default.nix b/pkgs/tools/filesystems/yandex-disk/default.nix
-new file mode 100644
-index 000000000000..31b1471fb7fc
---- /dev/null
-+++ b/pkgs/tools/filesystems/yandex-disk/default.nix
-@@ -0,0 +1,54 @@
-+{ stdenv, fetchurl, writeText, zlib, rpm, cpio, patchelf, which }:
-+let
-+  p = if stdenv.is64bit then {
-+      arch = "x86_64";
-+      gcclib = "${stdenv.gcc.gcc}/lib64";
-+      sha256 = "1fmmlvvh97d60n9k08bn4k6ghwr3yhs8sib82025nwpw1sq08vim";
-+    }
-+    else {
-+      arch = "i386";
-+      gcclib = "${stdenv.gcc.gcc}/lib";
-+      sha256 = "3940420bd9d1fe1ecec1a117bfd9d21d545bca59f5e0a4364304ab808c976f7f";
-+    };
-+in 
-+stdenv.mkDerivation rec {
-+
-+  name = "yandex-disk-0.1.2.481";
-+
-+  src = fetchurl {
-+    url = "http://repo.yandex.ru/yandex-disk/rpm/stable/${p.arch}/${name}-1.fedora.${p.arch}.rpm";
-+    sha256 = p.sha256;
-+  };
-+
-+  builder = writeText "builder.sh" ''
-+    . $stdenv/setup
-+    mkdir -pv $out/bin
-+    mkdir -pv $out/share
-+    mkdir -pv $out/etc
-+
-+    mkdir -pv unpacked
-+    cd unpacked
-+    ${rpm}/bin/rpm2cpio $src | ${cpio}/bin/cpio -imd
-+
-+    cp -r -t $out/bin usr/bin/*
-+    cp -r -t $out/share usr/share/*
-+    cp -r -t $out/etc etc/*
-+
-+    sed -i 's@have@${which}/bin/which >/dev/null 2>&1@' \
-+      $out/etc/bash_completion.d/yandex-disk-completion.bash
-+
-+    ${patchelf}/bin/patchelf \
-+      --set-interpreter "$(cat $NIX_GCC/nix-support/dynamic-linker)" \
-+      --set-rpath "${zlib}/lib:${p.gcclib}" \
-+      $out/bin/yandex-disk
-+  '';
-+
-+  meta = {
-+    homepage = http://help.yandex.com/disk/cli-clients.xml;
-+    description = "Yandex.Disk is a free cloud file storage service";
-+    maintainers = with stdenv.lib.maintainers; [smironov];
-+    platforms = ["i686-linux" "x86_64-linux"];
-+    license = stdenv.lib.licenses.unfree;
-+  };
-+}
-+
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 23612638ceb2..75e51b5a1f2b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10250,6 +10250,8 @@ let
- 
-   yafc = callPackage ../applications/networking/yafc { };
- 
-+  yandex-disk = callPackage ../tools/filesystems/yandex-disk { };
-+
-   myEnvFun = import ../misc/my-env {
-     inherit substituteAll pkgs;
-     inherit (stdenv) mkDerivation;
+diff --git a/pkgs/development/libraries/haskell/language-ecmascript/default.nix b/pkgs/development/libraries/haskell/language-ecmascript/default.nix
+index 8fc147191ada..7e78800a7f5f 100644
+--- a/pkgs/development/libraries/haskell/language-ecmascript/default.nix
++++ b/pkgs/development/libraries/haskell/language-ecmascript/default.nix
+@@ -14,6 +14,8 @@ cabal.mkDerivation (self: {
+     dataDefaultClass Diff filepath HUnit mtl parsec QuickCheck
+     testFramework testFrameworkHunit testFrameworkQuickcheck2
+   ];
++  jailbreak = true;
++  doCheck = false;
+   meta = {
+     homepage = "http://github.com/jswebtools/language-ecmascript";
+     description = "JavaScript parser and pretty-printer library";
