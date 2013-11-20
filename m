@@ -1,47 +1,51 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] firefox: Update to 25.0.1
-Date: Wed, 20 Nov 2013 15:47:57 +0000
-Message-ID: <1250.patch.678bcc6d4d3f@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] polkit: The rule file needs to end in .rules
+Date: Wed, 20 Nov 2013 15:47:58 +0000
+Message-ID: <1250.patch.1ce709ee005a@nixpkgs.nixlore.dev>
 In-Reply-To: <1250@nixpkgs.nixlore.dev>
 References: <1250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1250/commits/678bcc6d4d3f02ad738d408816c00091edd9d874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1250/commits/1ce709ee005a3310b7fab8ee4b5de824474252bf
 X-GitHub-Login: evelant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Otherwise it's ignored.
 ---
- .../applications/networking/browsers/firefox/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ nixos/modules/security/polkit.nix | 21 +++++++++------------
+ 1 file changed, 9 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/default.nix b/pkgs/applications/networking/browsers/firefox/default.nix
-index 45606c9af825..1f37911b8327 100644
---- a/pkgs/applications/networking/browsers/firefox/default.nix
-+++ b/pkgs/applications/networking/browsers/firefox/default.nix
-@@ -15,12 +15,11 @@
+diff --git a/nixos/modules/security/polkit.nix b/nixos/modules/security/polkit.nix
+index 940e87e0b024..614e10cd8f36 100644
+--- a/nixos/modules/security/polkit.nix
++++ b/nixos/modules/security/polkit.nix
+@@ -58,18 +58,15 @@ in
+     # The polkit daemon reads action/rule files
+     environment.pathsToLink = [ "/share/polkit-1" ];
  
- assert stdenv.gcc ? libc && stdenv.gcc.libc != null;
+-    # PolKit rules for NixOS
+-    environment.etc = [ {
+-      source = pkgs.writeText "10-nixos.conf"
+-        ''
+-          polkit.addAdminRule(function(action, subject) {
+-            return ["${cfg.adminIdentities}"];
+-          });
+-
+-          ${cfg.extraConfig}
+-        ''; #TODO: validation on compilation (at least against typos)
+-      target = "polkit-1/rules.d/10-nixos.conf";
+-    } ];
++    # PolKit rules for NixOS.
++    environment.etc."polkit-1/rules.d/10-nixos.rules".text =
++      ''
++        polkit.addAdminRule(function(action, subject) {
++          return ["${cfg.adminIdentities}"];
++        });
++
++        ${cfg.extraConfig}
++      ''; #TODO: validation on compilation (at least against typos)
  
--let optional = stdenv.lib.optional;
--in rec {
-+rec {
+     services.dbus.packages = [ pkgs.polkit ];
  
--  firefoxVersion = "25.0";
-+  firefoxVersion = "25.0.1";
- 
--  xulVersion = "25.0"; # this attribute is used by other packages
-+  xulVersion = "25.0.1"; # this attribute is used by other packages
- 
- 
-   src = fetchurl {
-@@ -30,7 +29,7 @@ in rec {
-         # Fall back to this url for versions not available at releases.mozilla.org.
-         "http://ftp.mozilla.org/pub/mozilla.org/firefox/releases/${firefoxVersion}/source/firefox-${firefoxVersion}.source.tar.bz2"
-     ];
--    sha1 = "854722e283659d2b6b2eacd38f757b3c5b63a448";
-+    sha1 = "592ebd242c4839ef0e18707a7e959d8bed2a98f3";
-   };
- 
-   commonConfigureFlags =
