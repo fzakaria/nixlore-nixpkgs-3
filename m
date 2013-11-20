@@ -1,38 +1,45 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] qmmp: update 0.7.0 -> 0.7.3
-Date: Wed, 20 Nov 2013 15:48:04 +0000
-Message-ID: <1250.patch.522275f29793@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] xmlrpc-c: update 1.25.25 -> 1.25.26
+Date: Wed, 20 Nov 2013 15:48:05 +0000
+Message-ID: <1250.patch.c41cf22b623a@nixpkgs.nixlore.dev>
 In-Reply-To: <1250@nixpkgs.nixlore.dev>
 References: <1250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1250/commits/522275f2979369da4b196aecf3705b3eef93a553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1250/commits/c41cf22b623ace09919600b6baf7f21536a95c7e
 X-GitHub-Login: evelant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The included changes seems to be only fixes, see
-http://qmmp.ylsoftware.com/
+From http://xmlrpc-c.sourceforge.net/change_super_stable.html:
+
+  Release 1.25.26, released September 29, 2013.
+
+  Fix interpretation of dateTime.iso8601 variant with timezone
+  information. As broken, it would add up to a second to the correct
+  datetime or reject the message claiming that it has invalid syntax.
+  Always broken (recognition of the timezone variant was introduced in
+  Xmlrpc-c 1.20 (September 2009).
 ---
- pkgs/applications/audio/qmmp/default.nix | 4 ++--
+ pkgs/development/libraries/xmlrpc-c/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/qmmp/default.nix b/pkgs/applications/audio/qmmp/default.nix
-index 6a1e4e7ea830..8cb64820295c 100644
---- a/pkgs/applications/audio/qmmp/default.nix
-+++ b/pkgs/applications/audio/qmmp/default.nix
-@@ -28,11 +28,11 @@
- # handle that.
+diff --git a/pkgs/development/libraries/xmlrpc-c/default.nix b/pkgs/development/libraries/xmlrpc-c/default.nix
+index 4a208dbc64e0..ef7a65599a92 100644
+--- a/pkgs/development/libraries/xmlrpc-c/default.nix
++++ b/pkgs/development/libraries/xmlrpc-c/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, curl }:
  
  stdenv.mkDerivation rec {
--  name = "qmmp-0.7.0";
-+  name = "qmmp-0.7.3";
+-  name = "xmlrpc-c-1.25.25";
++  name = "xmlrpc-c-1.25.26";
  
    src = fetchurl {
-     url = "http://qmmp.ylsoftware.com/files/${name}.tar.bz2";
--    sha256 = "0g8qcs82y3dy06lsgam2w6gh2ccx0frlw9fp4xg947vi3a16g6ig";
-+    sha256 = "0qjmnyq3qmrm510g3lsa6vd80nmbz0859pwhnaaa19ah0jhf3r2p";
+     url = "mirror://sourceforge/xmlrpc-c/${name}.tgz";
+-    sha256 = "1sk33q4c6liza920rp4w803cfq0a79saq7fg1yjsp8hks7q011ml";
++    sha256 = "1f82vsdkldhk1sfqyh6z0ylp5769x4fx3rnd2hw0c6fhx8swcmgj";
    };
  
-   buildInputs =
+   buildInputs = [ curl ];
