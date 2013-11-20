@@ -1,17 +1,40 @@
-From: "lovek323" <lovek323@users.noreply.github.com>
+From: "Jason \"Don\" O'Conal" <lovek323@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ttmkfdir: update URL
-Date: Wed, 20 Nov 2013 00:07:56 +0000
-Message-ID: <1244@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ttmkfdir: update URL
+Date: Wed, 20 Nov 2013 00:07:57 +0000
+Message-ID: <1244.patch.bc0f6999ffdc@nixpkgs.nixlore.dev>
+In-Reply-To: <1244@nixpkgs.nixlore.dev>
+References: <1244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1244/commits/bc0f6999ffdcb776d56a82acc3146897e1426966
 X-GitHub-Login: lovek323
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The old URL was no longer valid
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/1244
-base-commit: a0a068060b3875cb9eea7ae09c75597cc416d450
+ pkgs/tools/misc/ttmkfdir/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/ttmkfdir/default.nix b/pkgs/tools/misc/ttmkfdir/default.nix
+index 12adb5318a89..3583b5b8f302 100644
+--- a/pkgs/tools/misc/ttmkfdir/default.nix
++++ b/pkgs/tools/misc/ttmkfdir/default.nix
+@@ -4,7 +4,7 @@ stdenv.mkDerivation {
+   name = "ttf-mkfontdir-3.0.9-6";
+ 
+   src = fetchurl {
+-    url = http://ftp.de.debian.org/debian/pool/main/t/ttmkfdir/ttmkfdir_3.0.9.orig.tar.gz;
++    url = http://mirror.fsf.org/trisquel/pool/main/t/ttmkfdir/ttmkfdir_3.0.9.orig.tar.gz;
+     sha256 = "0n6bmmndmp4c1myisvv7cby559gzgvwsw4rfw065a3f92m87jxiq";
+   };
+     
+@@ -12,7 +12,7 @@ stdenv.mkDerivation {
+   # who knows more about C/C++ ..
+   patches =
+     [ (fetchurl {
+-        url = http://ftp.de.debian.org/debian/pool/main/t/ttmkfdir/ttmkfdir_3.0.9-6.diff.gz;
++        url = http://mirror.fsf.org/trisquel/pool/main/t/ttmkfdir/ttmkfdir_3.0.9-6.diff.gz;
+         sha256 = "141kxaf2by8nf87hqyszaxi0n7nnmswr1nh2i5r5bsvxxmaj9633";
+       })
+     
