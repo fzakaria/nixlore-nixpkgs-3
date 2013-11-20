@@ -1,45 +1,56 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] xmlrpc-c: update 1.25.25 -> 1.25.26
-Date: Wed, 20 Nov 2013 15:48:05 +0000
-Message-ID: <1250.patch.c41cf22b623a@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] nspr: Bump to 4.10.2
+Date: Wed, 20 Nov 2013 15:48:06 +0000
+Message-ID: <1250.patch.b09f8110dbcb@nixpkgs.nixlore.dev>
 In-Reply-To: <1250@nixpkgs.nixlore.dev>
 References: <1250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1250/commits/c41cf22b623ace09919600b6baf7f21536a95c7e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1250/commits/b09f8110dbcb8bc8a1fcdb3e9a5dddb0956aba96
 X-GitHub-Login: evelant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From http://xmlrpc-c.sourceforge.net/change_super_stable.html:
-
-  Release 1.25.26, released September 29, 2013.
-
-  Fix interpretation of dateTime.iso8601 variant with timezone
-  information. As broken, it would add up to a second to the correct
-  datetime or reject the message claiming that it has invalid syntax.
-  Always broken (recognition of the timezone variant was introduced in
-  Xmlrpc-c 1.20 (September 2009).
+Signed-off-by: Shea Levy <shea@shealevy.com>
 ---
- pkgs/development/libraries/xmlrpc-c/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/interpreters/python/wrapper.nix | 5 +++++
+ pkgs/development/libraries/nspr/default.nix      | 4 ++--
+ 2 files changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/xmlrpc-c/default.nix b/pkgs/development/libraries/xmlrpc-c/default.nix
-index 4a208dbc64e0..ef7a65599a92 100644
---- a/pkgs/development/libraries/xmlrpc-c/default.nix
-+++ b/pkgs/development/libraries/xmlrpc-c/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, curl }:
+diff --git a/pkgs/development/interpreters/python/wrapper.nix b/pkgs/development/interpreters/python/wrapper.nix
+index 34af23740d5d..a408397ef89a 100644
+--- a/pkgs/development/interpreters/python/wrapper.nix
++++ b/pkgs/development/interpreters/python/wrapper.nix
+@@ -22,6 +22,11 @@
+       rm -f "$out/bin/$prg"
+       makeWrapper "${python}/bin/$prg" "$out/bin/$prg" --set PYTHONHOME "$out"
+     done
++
++    if [ -f ${python}/nix-support/setup-hook ]; then
++        mkdir -p $out/nix-support/
++        ln -sv ${python}/nix-support/setup-hook $out/nix-support
++    fi
+   '' + postBuild;
+ }) // {
+   inherit python;
+diff --git a/pkgs/development/libraries/nspr/default.nix b/pkgs/development/libraries/nspr/default.nix
+index 803680313493..2b6f952696cd 100644
+--- a/pkgs/development/libraries/nspr/default.nix
++++ b/pkgs/development/libraries/nspr/default.nix
+@@ -1,13 +1,13 @@
+ { stdenv, fetchurl }:
  
- stdenv.mkDerivation rec {
--  name = "xmlrpc-c-1.25.25";
-+  name = "xmlrpc-c-1.25.26";
+-let version = "4.10.1"; in
++let version = "4.10.2"; in
+ 
+ stdenv.mkDerivation {
+   name = "nspr-${version}";
  
    src = fetchurl {
-     url = "mirror://sourceforge/xmlrpc-c/${name}.tgz";
--    sha256 = "1sk33q4c6liza920rp4w803cfq0a79saq7fg1yjsp8hks7q011ml";
-+    sha256 = "1f82vsdkldhk1sfqyh6z0ylp5769x4fx3rnd2hw0c6fhx8swcmgj";
+     url = "http://ftp.mozilla.org/pub/mozilla.org/nspr/releases/v${version}/src/nspr-${version}.tar.gz";
+-    sha1 = "bd1cdf5e7e107846ffe431c5c62b81a560e8c3f7";
++    sha1 = "650e4aa35d58624bc1083ed585c81c4af09cf23c";
    };
  
-   buildInputs = [ curl ];
+   preConfigure = "cd nspr";
