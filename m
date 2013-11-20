@@ -1,61 +1,36 @@
-From: "Karn Kallio" <kkallio@skami.org>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] Fix HOL documentation build
-Date: Wed, 20 Nov 2013 15:47:09 +0000
-Message-ID: <1250.patch.6c32416a31c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] haskell-system-posix-redirect: update to version 1.1.0.1
+Date: Wed, 20 Nov 2013 15:47:10 +0000
+Message-ID: <1250.patch.17fd8d562755@nixpkgs.nixlore.dev>
 In-Reply-To: <1250@nixpkgs.nixlore.dev>
 References: <1250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1250/commits/6c32416a31c3cc1dd7069ec12d4bcd1f6e1159c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1250/commits/17fd8d562755611e9dab408f37ebd6cd51189f61
 X-GitHub-Login: evelant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/logic/hol/default.nix             | 19 ++++++++++++++++---
- 1 file changed, 16 insertions(+), 3 deletions(-)
+ .../libraries/haskell/system-posix-redirect/default.nix     | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/science/logic/hol/default.nix b/pkgs/applications/science/logic/hol/default.nix
-index 52a3129fec0a..dc8e975ce1d1 100644
---- a/pkgs/applications/science/logic/hol/default.nix
-+++ b/pkgs/applications/science/logic/hol/default.nix
-@@ -1,4 +1,5 @@
--{stdenv, fetchurl, polyml, graphviz, experimentalKernel ? true}:
-+{stdenv, fetchurl, polyml, graphviz, fontconfig, liberation_ttf,
-+ experimentalKernel ? true}:
+diff --git a/pkgs/development/libraries/haskell/system-posix-redirect/default.nix b/pkgs/development/libraries/haskell/system-posix-redirect/default.nix
+index b8a65e41fd8e..b0ccd4b4d848 100644
+--- a/pkgs/development/libraries/haskell/system-posix-redirect/default.nix
++++ b/pkgs/development/libraries/haskell/system-posix-redirect/default.nix
+@@ -2,10 +2,10 @@
  
- let
-   pname = "hol4";
-@@ -15,9 +16,18 @@ stdenv.mkDerivation {
-     sha256 = "5ce4c1e37301dbc38772694e98f1c7eabf69255908de204b280d8b2b1709e9d0";
+ cabal.mkDerivation (self: {
+   pname = "system-posix-redirect";
+-  version = "1.1";
+-  sha256 = "08l8n671ypmharmkm9s8wv5ipcznn7hv5zadf96liml3v16d8fcr";
++  version = "1.1.0.1";
++  sha256 = "1wkfz898d3607xnx779l1k1qc8i2k63ixg47542r45scwq8m0lsk";
+   meta = {
+-    description = "A toy module that allows you to temporarily redirect a program's stdout";
++    description = "A toy module to temporarily redirect a program's stdout";
+     license = self.stdenv.lib.licenses.bsd3;
+     platforms = self.ghc.meta.platforms;
    };
- 
--  buildInputs = [polyml graphviz];
-+  buildInputs = [polyml graphviz fontconfig liberation_ttf];
- 
-   buildCommand = ''
-+
-+    mkdir chroot-fontconfig
-+    cat ${fontconfig}/etc/fonts/fonts.conf > chroot-fontconfig/fonts.conf
-+    sed -e 's@</fontconfig>@@' -i chroot-fontconfig/fonts.conf
-+    echo "<dir>${liberation_ttf}</dir>" >> chroot-fontconfig/fonts.conf
-+    echo "</fontconfig>" >> chroot-fontconfig/fonts.conf
-+
-+    export FONTCONFIG_FILE=$(pwd)/chroot-fontconfig/fonts.conf
-+
-     mkdir -p "$out/src"
-     cd  "$out/src"
- 
-@@ -28,7 +38,10 @@ stdenv.mkDerivation {
-       --replace "\"/bin/mv\"" "\"mv\"" \
-       --replace "\"/bin/cp\"" "\"cp\""
- 
--    substituteInPlace tools/buildutils.sml --replace "\"/usr/bin/dot\"" "\"dot\""
-+    for f in tools/buildutils.sml help/src-sml/DOT;
-+    do
-+      substituteInPlace $f --replace "\"/usr/bin/dot\"" "\"${graphviz}/bin/dot\""
-+    done
- 
-     #sed -ie "/compute/,999 d" tools/build-sequence # for testing
- 
