@@ -1,12 +1,12 @@
 From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] nspr: Bump to 4.10.2
-Date: Wed, 20 Nov 2013 15:48:06 +0000
-Message-ID: <1250.patch.b09f8110dbcb@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] nss: Bump
+Date: Wed, 20 Nov 2013 15:48:07 +0000
+Message-ID: <1250.patch.2909634cacd9@nixpkgs.nixlore.dev>
 In-Reply-To: <1250@nixpkgs.nixlore.dev>
 References: <1250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1250/commits/b09f8110dbcb8bc8a1fcdb3e9a5dddb0956aba96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1250/commits/2909634cacd987550c626176c0ef4684a0f0f93a
 X-GitHub-Login: evelant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,43 +14,32 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Shea Levy <shea@shealevy.com>
 ---
- pkgs/development/interpreters/python/wrapper.nix | 5 +++++
- pkgs/development/libraries/nspr/default.nix      | 4 ++--
- 2 files changed, 7 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/nss/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/interpreters/python/wrapper.nix b/pkgs/development/interpreters/python/wrapper.nix
-index 34af23740d5d..a408397ef89a 100644
---- a/pkgs/development/interpreters/python/wrapper.nix
-+++ b/pkgs/development/interpreters/python/wrapper.nix
-@@ -22,6 +22,11 @@
-       rm -f "$out/bin/$prg"
-       makeWrapper "${python}/bin/$prg" "$out/bin/$prg" --set PYTHONHOME "$out"
-     done
-+
-+    if [ -f ${python}/nix-support/setup-hook ]; then
-+        mkdir -p $out/nix-support/
-+        ln -sv ${python}/nix-support/setup-hook $out/nix-support
-+    fi
-   '' + postBuild;
- }) // {
-   inherit python;
-diff --git a/pkgs/development/libraries/nspr/default.nix b/pkgs/development/libraries/nspr/default.nix
-index 803680313493..2b6f952696cd 100644
---- a/pkgs/development/libraries/nspr/default.nix
-+++ b/pkgs/development/libraries/nspr/default.nix
-@@ -1,13 +1,13 @@
- { stdenv, fetchurl }:
+diff --git a/pkgs/development/libraries/nss/default.nix b/pkgs/development/libraries/nss/default.nix
+index 49f3754bc140..bc361b39dd65 100644
+--- a/pkgs/development/libraries/nss/default.nix
++++ b/pkgs/development/libraries/nss/default.nix
+@@ -11,17 +11,17 @@ let
  
--let version = "4.10.1"; in
-+let version = "4.10.2"; in
- 
- stdenv.mkDerivation {
-   name = "nspr-${version}";
- 
-   src = fetchurl {
-     url = "http://ftp.mozilla.org/pub/mozilla.org/nspr/releases/v${version}/src/nspr-${version}.tar.gz";
--    sha1 = "bd1cdf5e7e107846ffe431c5c62b81a560e8c3f7";
-+    sha1 = "650e4aa35d58624bc1083ed585c81c4af09cf23c";
+   secLoadPatch = fetchurl {
+     name = "security_load.patch";
+-    urls = http://patch-tracker.debian.org/patch/series/dl/nss/2:3.15.1-1/85_security_load.patch;
++    urls = http://patch-tracker.debian.org/patch/series/dl/nss/2:3.15.3-1/85_security_load.patch;
+     sha256 = "041c6v4cxwsy14qr5m9qs0gkv3w24g632cwpz27kacxpa886r1ds";
    };
  
-   preConfigure = "cd nspr";
+ in stdenv.mkDerivation rec {
+   name = "nss-${version}";
+-  version = "3.15.2";
++  version = "3.15.3";
+ 
+   src = fetchurl {
+-    url = "http://ftp.mozilla.org/pub/mozilla.org/security/nss/releases/NSS_3_15_2_RTM/src/${name}.tar.gz";
+-    sha1 = "2d900c296bf11deabbf833ebd6ecdea549c97a5f";
++    url = "http://ftp.mozilla.org/pub/mozilla.org/security/nss/releases/NSS_3_15_3_RTM/src/${name}.tar.gz";
++    sha1 = "1d0f6707eda35f6c7be92fe2b0537dc090a8f203";
+   };
+ 
+   buildInputs = [ nspr perl zlib sqlite ];
