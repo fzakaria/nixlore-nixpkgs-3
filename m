@@ -1,46 +1,40 @@
 From: "Jason \"Don\" O'Conal" <lovek323@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/19] rubyLibs.syntax: add expression
-Date: Thu, 21 Nov 2013 03:55:33 +0000
-Message-ID: <1253.patch.5913758aedd0@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/19] rubyLibs.coderay: add expression
+Date: Thu, 21 Nov 2013 03:55:34 +0000
+Message-ID: <1253.patch.7d2637637d0d@nixpkgs.nixlore.dev>
 In-Reply-To: <1253@nixpkgs.nixlore.dev>
 References: <1253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1253/commits/5913758aedd0b57195129234d320fab63a8b947d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1253/commits/7d2637637d0d8ddb09d4f475862b30cefe3b84e7
 X-GitHub-Login: lovek323
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/ruby/generated.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/development/interpreters/ruby/generated.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
 diff --git a/pkgs/development/interpreters/ruby/generated.nix b/pkgs/development/interpreters/ruby/generated.nix
-index c106b6cbfaa4..374b679e43db 100644
+index 374b679e43db..fe2ec936ddea 100644
 --- a/pkgs/development/interpreters/ruby/generated.nix
 +++ b/pkgs/development/interpreters/ruby/generated.nix
-@@ -142,6 +142,7 @@ g: # Get dependencies from patched gems
-     slop = g.slop_3_4_6;
-     sprockets = g.sprockets_2_10_0;
-     sprockets_rails = g.sprockets_rails_2_0_1;
-+    syntax = g.syntax_1_0_0;
-     syslog_protocol = g.syslog_protocol_0_9_2;
-     systemu = g.systemu_2_5_2;
-     taskjuggler = g.taskjuggler_3_5_0;
-@@ -2364,6 +2365,15 @@ interpreters.'';
-       requiredGems = [ g.sprockets_2_10_0 g.actionpack_4_0_0 g.activesupport_4_0_0 ];
-       sha256 = ''170llk1qsvzhhslmasqk4hp5lrv9ibwy44q32yg6kn9s7sh0c1wy'';
+@@ -536,6 +536,17 @@ for those one-off tasks, with a language that's a joy to use.
+       requiredGems = [  ];
+       sha256 = ''1pbjsvd6r2daxd6aicp19fnb1j5z7fxadflsm1h0r33cy3vi7iy8'';
      };
-+    syntax_1_0_0 = {
-+      basename = ''syntax'';
++    coderay_1_1_0 = {
++      basename = ''coderay'';
 +      meta = {
-+        description = ''Syntax is Ruby library for performing simple syntax highlighting.'';
++        description = ''Fast syntax highlighting for selected languages.'';
++        homepage = ''http://coderay.rubychan.de'';
++        longDescription = ''Fast and easy syntax highlighting for selected languages, written in Ruby. Comes with RedCloth integration and LOC counter.'';
 +      };
-+      name = ''syntax-1.0.0'';
++      name = ''coderay-1.1.0'';
 +      requiredGems = [  ];
-+      sha256 = ''1z93kkhdq55vq3fg9wljhm591cj59qis58dk97l09b8bfxi2ypk0'';
++      sha256 = ''059wkzlap2jlkhg460pkwc1ay4v4clsmg1bp4vfzjzkgwdckr52s'';
 +    };
-     syslog_protocol_0_9_2 = {
-       basename = ''syslog_protocol'';
+     coffee_rails_4_0_1 = {
+       basename = ''coffee_rails'';
        meta = {
