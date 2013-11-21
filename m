@@ -1,15 +1,15 @@
-From: "ocharles" <ocharles@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: Update to 2.1.0
-Date: Thu, 21 Nov 2013 08:51:29 +0000
-Message-ID: <1261.c28966512@nixpkgs.nixlore.dev>
-In-Reply-To: <1261@nixpkgs.nixlore.dev>
-References: <1261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.digits: New expression
+Date: Thu, 21 Nov 2013 09:21:47 +0000
+Message-ID: <1247.merged.1385025707@nixpkgs.nixlore.dev>
+In-Reply-To: <1247@nixpkgs.nixlore.dev>
+References: <1247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1261#issuecomment-28966512
-X-GitHub-Login: ocharles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1247
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a note about testing, I've been running this for a few weeks with no problems.
+Merged into master as 2d1304e86d717db076c80a72fbd64f1be5af5d06.
