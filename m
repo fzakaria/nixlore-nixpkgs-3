@@ -1,54 +1,54 @@
 From: "Oliver Charles" <ollie@ocharles.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] haskellPackages.socketActivation: New expression
-Date: Thu, 21 Nov 2013 08:48:42 +0000
-Message-ID: <1259.patch.fe3253355d63@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] haskellPackages.quickcheckInstances: New expression
+Date: Thu, 21 Nov 2013 08:48:43 +0000
+Message-ID: <1259.patch.d93d7c645c34@nixpkgs.nixlore.dev>
 In-Reply-To: <1259@nixpkgs.nixlore.dev>
 References: <1259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1259/commits/fe3253355d6343cfc5be8f999ba328336cfd12a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1259/commits/d93d7c645c34c2a0b7064a237c7ae44ba2c345a9
 X-GitHub-Login: ocharles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell/socket-activation/default.nix         | 15 +++++++++++++++
+ .../haskell/quickcheck-instances/default.nix      | 15 +++++++++++++++
  pkgs/top-level/haskell-packages.nix               |  2 ++
  2 files changed, 17 insertions(+)
- create mode 100644 pkgs/development/libraries/haskell/socket-activation/default.nix
+ create mode 100644 pkgs/development/libraries/haskell/quickcheck-instances/default.nix
 
-diff --git a/pkgs/development/libraries/haskell/socket-activation/default.nix b/pkgs/development/libraries/haskell/socket-activation/default.nix
+diff --git a/pkgs/development/libraries/haskell/quickcheck-instances/default.nix b/pkgs/development/libraries/haskell/quickcheck-instances/default.nix
 new file mode 100644
-index 000000000000..4309e2d34563
+index 000000000000..647e08718a8c
 --- /dev/null
-+++ b/pkgs/development/libraries/haskell/socket-activation/default.nix
++++ b/pkgs/development/libraries/haskell/quickcheck-instances/default.nix
 @@ -0,0 +1,15 @@
-+{ cabal, network, transformers }:
++{ cabal, QuickCheck, text, time }:
 +
 +cabal.mkDerivation (self: {
-+  pname = "socket-activation";
-+  version = "0.1.0.0";
-+  sha256 = "1w10i9a10lq5gscwm1vf1w7pqkfyx3n108jw8dx4zdqhrh82lmwv";
-+  buildDepends = [ network transformers ];
++  pname = "quickcheck-instances";
++  version = "0.3.3";
++  sha256 = "0l5rck5sh3cplqqkkasm00phy962y3wa9l8a44843grp3flnpv72";
++  buildDepends = [ QuickCheck text time ];
 +  meta = {
-+    homepage = "https://github.com/sakana/haskell-socket-activation";
-+    description = "systemd socket activation library";
++    homepage = "https://github.com/aslatter/qc-instances";
++    description = "Common quickcheck instances";
 +    license = self.stdenv.lib.licenses.bsd3;
 +    platforms = self.ghc.meta.platforms;
 +    maintainers = [ self.stdenv.lib.maintainers.ocharles ];
 +  };
 +})
 diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index 7ff91204b94c..85a038f82807 100644
+index 85a038f82807..8c289ad9bb11 100644
 --- a/pkgs/top-level/haskell-packages.nix
 +++ b/pkgs/top-level/haskell-packages.nix
-@@ -1994,6 +1994,8 @@ let result = let callPackage = x : y : modifyPrio (newScope result.finalReturn x
+@@ -1769,6 +1769,8 @@ let result = let callPackage = x : y : modifyPrio (newScope result.finalReturn x
+   QuickCheck2 = self.QuickCheck_2_6;
+   QuickCheck  = self.QuickCheck2;
  
-   SMTPClient = callPackage ../development/libraries/haskell/SMTPClient {};
- 
-+  socketActivation = callPackage ../development/libraries/haskell/socket-activation {};
++  quickcheckInstances = callPackage ../development/libraries/haskell/quickcheck-instances {};
 +
-   split_0_2_1_1 = callPackage ../development/libraries/haskell/split/0.2.1.1.nix {};
-   split_0_2_2 = callPackage ../development/libraries/haskell/split/0.2.2.nix {};
-   split = self.split_0_2_2;
+   quickcheckIo = callPackage ../development/libraries/haskell/quickcheck-io {};
+ 
+   qrencode = callPackage ../development/libraries/haskell/qrencode {
