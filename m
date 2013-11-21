@@ -1,38 +1,15 @@
-From: "Jason \"Don\" O'Conal" <lovek323@gmail.com>
+From: "lovek323" <lovek323@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] texlive: update to latest version
-Date: Thu, 21 Nov 2013 03:56:55 +0000
-Message-ID: <1254.patch.635ce5df8896@nixpkgs.nixlore.dev>
-In-Reply-To: <1254@nixpkgs.nixlore.dev>
-References: <1254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby-2.0.0p247
+Date: Thu, 21 Nov 2013 04:01:20 +0000
+Message-ID: <1229.c28956474@nixpkgs.nixlore.dev>
+In-Reply-To: <1229@nixpkgs.nixlore.dev>
+References: <1229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1254/commits/635ce5df889678e48aea2d23b43d4206e8a52c9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1229#issuecomment-28956474
 X-GitHub-Login: lovek323
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/typesetting/tex/texlive/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
-index 57f7424dc2da..8cb64f9ec423 100644
---- a/pkgs/tools/typesetting/tex/texlive/default.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/default.nix
-@@ -6,8 +6,8 @@ rec {
-   };
- 
-   texmfSrc = fetchurl {
--    url = mirror://debian/pool/main/t/texlive-base/texlive-base_2013.20130918.orig.tar.xz;
--    sha256 = "0h7x49zsd2gs8fr28f4h04dv5m8p2mpgqxk2vvl5xlf4wwxxbm2p";
-+    url = mirror://debian/pool/main/t/texlive-base/texlive-base_2013.20131112.orig.tar.xz;
-+    sha256 = "1zak95xh35bnzr3hjrjaxg0yisyw8g3xcym0ywsspc4dxpn1qgk1";
-   };
- 
-   langTexmfSrc = fetchurl {
-@@ -133,4 +133,3 @@ rec {
-     platforms   = platforms.unix;
-   };
- }
--
+:+1:
