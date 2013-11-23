@@ -1,15 +1,15 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] TuxOnIce: Add a 3.10 linux kernel with the TuxOnIce hibernation patch
-Date: Sat, 23 Nov 2013 16:33:36 +0000
-Message-ID: <1268.merged.1385224416@nixpkgs.nixlore.dev>
-In-Reply-To: <1268@nixpkgs.nixlore.dev>
-References: <1268@nixpkgs.nixlore.dev>
+Subject: Re: live cd chrashes when trying to install NixOS (live dvd version nixos-graphical-13.10.35450.912f584-x86_64-linux)
+Date: Sat, 23 Nov 2013 17:24:53 +0000
+Message-ID: <1224.c29136757@nixpkgs.nixlore.dev>
+In-Reply-To: <1224@nixpkgs.nixlore.dev>
+References: <1224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1268
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1224#issuecomment-29136757
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0ce0f836f11b85f9dc3a07e5f80e7996b371938.
+I tried noacpi with no change. After I did system.target = rescue the booting went on a little bit but then the system freezes again.
