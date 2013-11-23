@@ -1,31 +1,47 @@
 From: "Danny Wilson" <danny@decube.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/15] SmartOS: Fix w3m build
-Date: Sat, 23 Nov 2013 23:30:01 +0000
-Message-ID: <1270.patch.64ae7582f890@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/15] Add missing patch
+Date: Sat, 23 Nov 2013 23:30:02 +0000
+Message-ID: <1270.patch.b88f97cf1848@nixpkgs.nixlore.dev>
 In-Reply-To: <1270@nixpkgs.nixlore.dev>
 References: <1270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1270/commits/64ae7582f890136674837aa21064ec4163caf0ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1270/commits/b88f97cf1848a29a557f901f073d122b4947756c
 X-GitHub-Login: vizanto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Forgot to add this in: 55665448a91b86a77ed0cb6112bf7c342395689e
 ---
- pkgs/applications/networking/browsers/w3m/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../libraries/glib/patch-gio_glocalfile.c     | 21 +++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+ create mode 100644 pkgs/development/libraries/glib/patch-gio_glocalfile.c
 
-diff --git a/pkgs/applications/networking/browsers/w3m/default.nix b/pkgs/applications/networking/browsers/w3m/default.nix
-index 5953111fad59..8ce54f4f4cc9 100644
---- a/pkgs/applications/networking/browsers/w3m/default.nix
-+++ b/pkgs/applications/networking/browsers/w3m/default.nix
-@@ -19,6 +19,8 @@ stdenv.mkDerivation rec {
-     sha256 = "1qx9f0kprf92r1wxl3sacykla0g04qsi0idypzz24b7xy9ix5579";
-   };
- 
-+  NIX_LDFLAGS = "-lsocket -lnsl";
+diff --git a/pkgs/development/libraries/glib/patch-gio_glocalfile.c b/pkgs/development/libraries/glib/patch-gio_glocalfile.c
+new file mode 100644
+index 000000000000..3dc04e2bce35
+--- /dev/null
++++ b/pkgs/development/libraries/glib/patch-gio_glocalfile.c
+@@ -0,0 +1,21 @@
++$NetBSD: patch-gio_glocalfile.c,v 1.1 2013/04/19 22:21:41 prlw1 Exp $
 +
-   patches = [ ./glibc214.patch ]
-     # Patch for the newer unstable boehm-gc 7.2alpha. Not all platforms use that
-     # alpha. At the time of writing this, boehm-gc-7.1 is the last stable.
++In is_remote_fs(), statfs_result is also used in the USE_STATVFS
++case.
++    
++https://bugzilla.gnome.org/show_bug.cgi?id=698348
++
++--- glib-2.36.4/gio/glocalfile.c.orig	2013-03-25 17:02:43.000000000 +0000
+++++ glib-2.36.4/gio/glocalfile.c
++@@ -2422,10 +2422,10 @@ static gboolean
++ is_remote_fs (const gchar *filename)
++ {
++   const char *fsname = NULL;
+++  int statfs_result = 0;
++ 
++ #ifdef USE_STATFS
++   struct statfs statfs_buffer;
++-  int statfs_result = 0;
++ 
++ #if STATFS_ARGS == 2
++   statfs_result = statfs (filename, &statfs_buffer);
