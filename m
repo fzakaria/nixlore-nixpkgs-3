@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "aristidb" <aristidb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: Update to 2.1.0
-Date: Sat, 23 Nov 2013 10:10:29 +0000
-Message-ID: <1261.c29129602@nixpkgs.nixlore.dev>
-In-Reply-To: <1261@nixpkgs.nixlore.dev>
-References: <1261@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xmobar: add support for wireless
+Date: Sat, 23 Nov 2013 10:24:14 +0000
+Message-ID: <1267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1261#issuecomment-29129602
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1267
+X-GitHub-Login: aristidb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, fixing these seems even a separate issue from the update.
+This is unconditional here, with a little bit of effort I could make it optional I guess but I don't see that being worth much right now.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1267
+base-commit: b97e4a1ac6443cf3a7661615be2766e57c9c95b5
