@@ -1,15 +1,15 @@
-From: "the-kenny" <the-kenny@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmobar: add support for wireless
-Date: Sat, 23 Nov 2013 14:51:10 +0000
-Message-ID: <1267.closed.1385218270@nixpkgs.nixlore.dev>
-In-Reply-To: <1267@nixpkgs.nixlore.dev>
-References: <1267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add alienfx.
+Date: Sat, 23 Nov 2013 15:13:18 +0000
+Message-ID: <1257.c29134058@nixpkgs.nixlore.dev>
+In-Reply-To: <1257@nixpkgs.nixlore.dev>
+References: <1257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1267
-X-GitHub-Login: the-kenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1257#issuecomment-29134058
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@iElectric @Phreedom @7c6f434c : thanks for the help. Hopefully this is closer to the standard.
