@@ -1,32 +1,18 @@
-From: "Ian-Woo Kim" <ianwookim@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] make installation of glibc-locales possible for arbitrary nix-store path
-Date: Sun, 24 Nov 2013 20:32:14 +0000
-Message-ID: <1273.patch.4c4e75be2407@nixpkgs.nixlore.dev>
-In-Reply-To: <1273@nixpkgs.nixlore.dev>
-References: <1273@nixpkgs.nixlore.dev>
+Subject: Re: live cd chrashes when trying to install NixOS (live dvd version nixos-graphical-13.10.35450.912f584-x86_64-linux)
+Date: Sun, 24 Nov 2013 20:48:41 +0000
+Message-ID: <1224.c29165595@nixpkgs.nixlore.dev>
+In-Reply-To: <1224@nixpkgs.nixlore.dev>
+References: <1224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1273/commits/4c4e75be2407ae66b5b6df8b66285ce1e4a42e21
-X-GitHub-Login: wavewave
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1224#issuecomment-29165595
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-previously, $TMPDIR/nix/store is hard-coded so that only building and installing is correct with /nix/store
----
- pkgs/development/libraries/glibc/2.17/locales.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I could try the cd on computer from someone I know with a ati-card and there are no problems.
+So from my point of vieuw its a nvidia kernel problem I think because it chrashes just after the kernel modules are loaded. 
 
-diff --git a/pkgs/development/libraries/glibc/2.17/locales.nix b/pkgs/development/libraries/glibc/2.17/locales.nix
-index b7eae50ca385..680a1ced3dee 100644
---- a/pkgs/development/libraries/glibc/2.17/locales.nix
-+++ b/pkgs/development/libraries/glibc/2.17/locales.nix
-@@ -40,7 +40,7 @@ in
-     installPhase =
-       ''
-         mkdir -p "$out/lib/locale"
--        cp -v "$TMPDIR/nix/store/"*"/lib/locale/locale-archive" "$out/lib/locale"
-+        cp -v $TMPDIR/"$(dirname $(readlink -f $(type -p localedef)))/../lib/locale/locale-archive" "$out/lib/locale"
-       '';
- 
-     meta.description = "Locale information for the GNU C Library";
+Is there a way Nouveau is being used instead of the nvidia-driver.
