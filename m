@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add alienfx.
-Date: Sun, 24 Nov 2013 13:59:55 +0000
-Message-ID: <1257.c29155878@nixpkgs.nixlore.dev>
-In-Reply-To: <1257@nixpkgs.nixlore.dev>
-References: <1257@nixpkgs.nixlore.dev>
+Subject: Re: live cd chrashes when trying to install NixOS (live dvd version nixos-graphical-13.10.35450.912f584-x86_64-linux)
+Date: Sun, 24 Nov 2013 14:06:03 +0000
+Message-ID: <1224.c29156111@nixpkgs.nixlore.dev>
+In-Reply-To: <1224@nixpkgs.nixlore.dev>
+References: <1224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1257#issuecomment-29155878
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1224#issuecomment-29156111
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iElectric : ok, back to two space. I was unsure if the quoted scripts should be indented or not.
+It's the last message I see on the screen and the system really hang. Only hitting the reboot button works.
