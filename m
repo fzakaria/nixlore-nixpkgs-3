@@ -1,16 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: live cd chrashes when trying to install NixOS (live dvd version nixos-graphical-13.10.35450.912f584-x86_64-linux)
-Date: Sun, 24 Nov 2013 12:10:07 +0000
-Message-ID: <1224.c29154065@nixpkgs.nixlore.dev>
-In-Reply-To: <1224@nixpkgs.nixlore.dev>
-References: <1224@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dnsmasq: bump 2.63 -> 2.67
+Date: Sun, 24 Nov 2013 12:48:45 +0000
+Message-ID: <1271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1224#issuecomment-29154065
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1271
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yep, I think my hardware is oke. I work now on a dualboot Windows 7 with Crux Linux.
-AndI have run several other distros on this computer.
+See changelog at http://www.thekelleys.org.uk/dnsmasq/CHANGELOG
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1271
+base-commit: 8347ff8a2152b80df1923b4c1a54e2197dc10046
