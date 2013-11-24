@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.goobook: add expression
-Date: Sun, 24 Nov 2013 13:01:59 +0000
-Message-ID: <1235.closed.1385298119@nixpkgs.nixlore.dev>
-In-Reply-To: <1235@nixpkgs.nixlore.dev>
-References: <1235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell: Propagate cabal dependencies to user env
+Date: Sun, 24 Nov 2013 13:07:23 +0000
+Message-ID: <1240.c29154980@nixpkgs.nixlore.dev>
+In-Reply-To: <1240@nixpkgs.nixlore.dev>
+References: <1240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1235
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1240#issuecomment-29154980
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I found a problem with this approach: cabal install "package" without using a sandbox no longer works: http://lpaste.net/96132
