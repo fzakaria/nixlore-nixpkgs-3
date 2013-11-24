@@ -1,8 +1,8 @@
 From: "evelant" <evelant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] Add robomongo, a GUI for exploring mongodb data and building queries.
-Date: Sun, 24 Nov 2013 22:02:26 +0000
-Message-ID: <1250.reopened.1385330546@nixpkgs.nixlore.dev>
+Date: Sun, 24 Nov 2013 22:03:36 +0000
+Message-ID: <1250.closed.1385330616@nixpkgs.nixlore.dev>
 In-Reply-To: <1250@nixpkgs.nixlore.dev>
 References: <1250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
