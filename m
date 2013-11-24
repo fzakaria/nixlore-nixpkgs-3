@@ -1,15 +1,17 @@
-From: "lovek323" <lovek323@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vagrant: add expression
-Date: Sun, 24 Nov 2013 22:36:21 +0000
-Message-ID: <1269.c29168407@nixpkgs.nixlore.dev>
-In-Reply-To: <1269@nixpkgs.nixlore.dev>
-References: <1269@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Adds beanstalkd v1.9
+Date: Sun, 24 Nov 2013 22:44:21 +0000
+Message-ID: <1274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1269#issuecomment-29168407
-X-GitHub-Login: lovek323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1274
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iElectric: Yes, I didn't see that wiki article. I will look into it.
+A simple and useful job processing scheduler
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1274
+base-commit: 18685b7d449e25750fa924142ca192445b18dd25
