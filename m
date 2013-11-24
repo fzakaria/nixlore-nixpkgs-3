@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add alienfx.
-Date: Sun, 24 Nov 2013 13:15:41 +0000
-Message-ID: <1257.c29155099@nixpkgs.nixlore.dev>
-In-Reply-To: <1257@nixpkgs.nixlore.dev>
-References: <1257@nixpkgs.nixlore.dev>
+Subject: Re: live cd chrashes when trying to install NixOS (live dvd version nixos-graphical-13.10.35450.912f584-x86_64-linux)
+Date: Sun, 24 Nov 2013 13:24:45 +0000
+Message-ID: <1224.c29155274@nixpkgs.nixlore.dev>
+In-Reply-To: <1224@nixpkgs.nixlore.dev>
+References: <1224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1257#issuecomment-29155099
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1224#issuecomment-29155274
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I was unclear. Nix uses 2 spaces, but for example your "patchPhase" doesn't have any indentation (it should have 4 spaces).
+I tried 14.0.2 and still problems on FUSE. See a earlier remark.
