@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: virt-manager package: Error launching. "Missing or misconfigured D-Bus session bus daemon"
-Date: Mon, 25 Nov 2013 20:40:32 +0000
-Message-ID: <1119.c29239815@nixpkgs.nixlore.dev>
-In-Reply-To: <1119@nixpkgs.nixlore.dev>
-References: <1119@nixpkgs.nixlore.dev>
+Subject: Re: live cd chrashes when trying to install NixOS (live dvd version nixos-graphical-13.10.35450.912f584-x86_64-linux)
+Date: Mon, 25 Nov 2013 21:05:17 +0000
+Message-ID: <1224.c29242027@nixpkgs.nixlore.dev>
+In-Reply-To: <1224@nixpkgs.nixlore.dev>
+References: <1224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1119#issuecomment-29239815
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1224#issuecomment-29242027
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@chexxor: Thanks for the info. I haven't made any progress myself. Can it be other inputs to the virt-manager expression that pulls in gtk2?
+I'm for blacklisting by default. Today I coincidentally installed NixOS on an older machine with nv44-generation card, and X wouldn't start with nouveau until I blacklisted nvidiafb.
