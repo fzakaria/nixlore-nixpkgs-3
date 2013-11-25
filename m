@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fix broken perl build due to impurity and glibc-locales build with arbitrary nix store path
-Date: Mon, 25 Nov 2013 02:34:28 +0000
-Message-ID: <1273.c29174095@nixpkgs.nixlore.dev>
-In-Reply-To: <1273@nixpkgs.nixlore.dev>
-References: <1273@nixpkgs.nixlore.dev>
+Subject: Re: live cd chrashes when trying to install NixOS (live dvd version nixos-graphical-13.10.35450.912f584-x86_64-linux)
+Date: Mon, 25 Nov 2013 06:16:56 +0000
+Message-ID: <1224.c29179986@nixpkgs.nixlore.dev>
+In-Reply-To: <1224@nixpkgs.nixlore.dev>
+References: <1224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1273#issuecomment-29174095
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1224#issuecomment-29179986
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This changes `stdenv`, right? If so this should be opened against the stdenv-updates branch.
+Does the install disk use nouveau. I assumed that it uses the nvidia driver because of nvidiafb who looks like the culprit. I will test disable the nouveau driver and the nvidia driver.
