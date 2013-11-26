@@ -1,27 +1,23 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add robomongo, a GUI for exploring mongodb data and building queries.
-Date: Tue, 26 Nov 2013 20:31:53 +0000
-Message-ID: <1276.c29331093@nixpkgs.nixlore.dev>
-In-Reply-To: <1276@nixpkgs.nixlore.dev>
-References: <1276@nixpkgs.nixlore.dev>
+Subject: Re: spidermonkey build problem
+Date: Tue, 26 Nov 2013 20:51:01 +0000
+Message-ID: <1279.c29332611@nixpkgs.nixlore.dev>
+In-Reply-To: <1279@nixpkgs.nixlore.dev>
+References: <1279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1276#issuecomment-29331093
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1279#issuecomment-29332611
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @fignuts,
+yep, the only thing I changed it that i add 
 
-Some comments.
+configureFlags=[" --enable-threadsafe --with-system-nspr"] 
 
-I think you can remove the custom buildPhase and installPhase if you just patch out the erroneous '}' at line 142 in CMakeLists.txt. (And then move "rm robomongo.sh" to postFixup?)
+because otherwise cjs ( a part of cinnamon) cannot be build.
 
-Can you write a comment in the expression about why you remove robomongo.sh?
+I added pthread in the buildinputs and dependencies but I see a error that pthread cannot be found.
 
-A part of the patch seems to be build fixes. Is the patch submitted upstream? (Also the '}' typo should be reported upstream.) And a comment on top of the patch file would be nice.
-
-When is the final version expected to be released? Packaging releases is preferred over release candidates, but if the release not arriving soon I think we can add this rc.
-
-Nitpick: meta.description should begin with upper case.
+This is a nixos 14.02 box
