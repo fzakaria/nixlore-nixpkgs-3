@@ -1,17 +1,19 @@
-From: "chexxor" <chexxor@users.noreply.github.com>
+From: "MarcWeber" <MarcWeber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: virt-manager package: Error launching. "Missing or misconfigured D-Bus session bus daemon"
-Date: Tue, 26 Nov 2013 01:30:26 +0000
-Message-ID: <1119.c29260144@nixpkgs.nixlore.dev>
-In-Reply-To: <1119@nixpkgs.nixlore.dev>
-References: <1119@nixpkgs.nixlore.dev>
+Subject: We must renable nested configurations for grub
+Date: Tue, 26 Nov 2013 02:02:24 +0000
+Message-ID: <1278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1119#issuecomment-29260144
-X-GitHub-Login: chexxor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1278
+X-GitHub-Login: MarcWeber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I quickly looked and found a few other dependencies which use the `gtk` package, which is Gtk 2 - `python-packages.pyGtkGlade` which uses `gnome` and its `libglade` package.
+Blacklisting some modules as alternative boot option is one reason:
+https://github.com/NixOS/nixpkgs/issues/1224
 
-We have to upgrade that package, too? I'll look at this more closely later. I didn't look at all dependencies, so there could be others besides `pyGtkGlade`.
+Unfortunately this feature was dropped when the grub builder scripts were updated from .sh to .pl. Its' on my TODO list for a while, but I haven't had time yet.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/1278
