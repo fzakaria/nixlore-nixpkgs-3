@@ -1,16 +1,18 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jcumming" <jcumming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: live cd chrashes when trying to install NixOS (live dvd version nixos-graphical-13.10.35450.912f584-x86_64-linux)
-Date: Mon, 25 Nov 2013 22:41:28 +0000
-Message-ID: <1224.c29250192@nixpkgs.nixlore.dev>
-In-Reply-To: <1224@nixpkgs.nixlore.dev>
-References: <1224@nixpkgs.nixlore.dev>
+Subject: Re: Investigate replacing makeWrapper shell script with an executable
+Date: Tue, 26 Nov 2013 00:31:46 +0000
+Message-ID: <1263.c29257160@nixpkgs.nixlore.dev>
+In-Reply-To: <1263@nixpkgs.nixlore.dev>
+References: <1263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1224#issuecomment-29250192
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1263#issuecomment-29257160
+X-GitHub-Login: jcumming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I looked into the code and the only blacklisting reference seems when you use nvidia (or for optimus):
-https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/x11/xserver.nix#L453
+I've previously looked briefly at using binary wrappers, and there are a few advantages;
+- removes the dependency on bash/dash  
+- a binary wrapper can be used as an interpreter (so you can wrap things like the perl interpreter and it will still work in #! lines)
+- provide a convenient hook for tracing
