@@ -1,10 +1,12 @@
-From: "ocharles" <ocharles@users.noreply.github.com>
+From: "Oliver Charles" <ollie@ocharles.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.HDBCodbc: Do not build Haddocks
-Date: Wed, 27 Nov 2013 12:38:34 +0000
-Message-ID: <1286@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.HDBCodbc: Do not build Haddocks
+Date: Wed, 27 Nov 2013 12:38:35 +0000
+Message-ID: <1286.patch.82265ee89d7a@nixpkgs.nixlore.dev>
+In-Reply-To: <1286@nixpkgs.nixlore.dev>
+References: <1286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1286/commits/82265ee89d7a83d4ad53b2bffc12d2216e44b6fc
 X-GitHub-Login: ocharles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,9 +14,28 @@ Content-Transfer-Encoding: 8bit
 
 The Haddocks currently fail to build, which means that HDBC-ODBC
 cannot be install.
-
-Planning to submit a patch upstream, but going by the last commit 11 months ago, I'm not very hopefully it will be merged quickly.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/1286
-base-commit: 9d02e36ec759ddf79667e7b20b91c6a373ef7d82
+ pkgs/development/libraries/haskell/HDBC/HDBC-odbc.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/haskell/HDBC/HDBC-odbc.nix b/pkgs/development/libraries/haskell/HDBC/HDBC-odbc.nix
+index 50994384c966..ae08eb8940b1 100644
+--- a/pkgs/development/libraries/haskell/HDBC/HDBC-odbc.nix
++++ b/pkgs/development/libraries/haskell/HDBC/HDBC-odbc.nix
+@@ -8,11 +8,15 @@ cabal.mkDerivation (self: {
+   isExecutable = true;
+   buildDepends = [ HDBC mtl time utf8String ];
+   extraLibraries = [ odbc ];
++  noHaddock = true; # Haddocks currently fail to build
+   meta = {
+     homepage = "https://github.com/hdbc/hdbc-odbc";
+     description = "ODBC driver for HDBC";
+     license = self.stdenv.lib.licenses.bsd3;
+     platforms = self.ghc.meta.platforms;
+-    maintainers = [ self.stdenv.lib.maintainers.andres ];
++    maintainers = [
++      self.stdenv.lib.maintainers.andres
++      self.stdenv.lib.maintainers.ocharles
++    ];
+   };
+ })
