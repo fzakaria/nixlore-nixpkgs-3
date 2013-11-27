@@ -1,18 +1,15 @@
-From: "brodul" <brodul@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: mumble-1.2.4 and speech-dispatcher-0.7.1: speech-dispatcher can not find modules
-Date: Wed, 27 Nov 2013 15:00:30 +0000
-Message-ID: <1287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.HDBCodbc: Do not build Haddocks
+Date: Wed, 27 Nov 2013 15:18:30 +0000
+Message-ID: <1286.merged.1385565510@nixpkgs.nixlore.dev>
+In-Reply-To: <1286@nixpkgs.nixlore.dev>
+References: <1286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1287
-X-GitHub-Login: brodul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1286
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When I start mumble the dummy module starts speaking that speech-dispatcher can't find any other modules that the dummy module. Which makes mumble unusable.
-
-I think that the problem is that the speech-dispatcher module bins are missing.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/1287
+Merged into master as 469ce846c34acb34d06a36bf33bf9b95e36cf591.
