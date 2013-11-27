@@ -1,20 +1,16 @@
-From: "chexxor" <chexxor@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Docker support
-Date: Wed, 27 Nov 2013 05:59:47 +0000
-Message-ID: <1088.c29362106@nixpkgs.nixlore.dev>
-In-Reply-To: <1088@nixpkgs.nixlore.dev>
-References: <1088@nixpkgs.nixlore.dev>
+Subject: Re: spidermonkey build problem
+Date: Wed, 27 Nov 2013 08:12:17 +0000
+Message-ID: <1279.c29366601@nixpkgs.nixlore.dev>
+In-Reply-To: <1279@nixpkgs.nixlore.dev>
+References: <1279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1088#issuecomment-29362106
-X-GitHub-Login: chexxor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1279#issuecomment-29366601
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You are correct, this issue is ambiguous.
-
-The creator of this issue created one answer, which uses only Nix package management. Instead of using Puppet or some other configuration management tool to provision the contents of a Docker container, he uses Nix to provision its contents.
-
-Here's a blog post which introduces his product.
-http://zef.me/6049/nix-docker
+I did a little research myself andit looks like the library is not installed at all.
+find / -name "pthread.so.*" did not give any output.
