@@ -1,36 +1,37 @@
 From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] Upgrade kmod from 12 -> 15
-Date: Fri, 29 Nov 2013 05:59:38 +0000
-Message-ID: <1297.patch.06f92d07e78b@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] Upgrade libatasmart from 0.17 -> 0.19
+Date: Fri, 29 Nov 2013 05:59:39 +0000
+Message-ID: <1297.patch.c1b2ce2f703c@nixpkgs.nixlore.dev>
 In-Reply-To: <1297@nixpkgs.nixlore.dev>
 References: <1297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1297/commits/06f92d07e78b641089e2020c16b17bce996b3c3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1297/commits/c1b2ce2f703cd2af1989ea97e9792578b31769d1
 X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kmod/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/libatasmart/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kmod/default.nix b/pkgs/os-specific/linux/kmod/default.nix
-index 96d756bc7d2a..acea2e4435cc 100644
---- a/pkgs/os-specific/linux/kmod/default.nix
-+++ b/pkgs/os-specific/linux/kmod/default.nix
+diff --git a/pkgs/os-specific/linux/libatasmart/default.nix b/pkgs/os-specific/linux/libatasmart/default.nix
+index 86dffde4b557..7fe0a2be10f5 100644
+--- a/pkgs/os-specific/linux/libatasmart/default.nix
++++ b/pkgs/os-specific/linux/libatasmart/default.nix
 @@ -1,11 +1,11 @@
- { stdenv, fetchurl, xz, zlib, pkgconfig, libxslt }:
+ { stdenv, fetchurl, pkgconfig, udev }:
  
  stdenv.mkDerivation rec {
--  name = "kmod-12";
-+  name = "kmod-15";
+-  name = "libatasmart-0.17";
++  name = "libatasmart-0.19";
  
    src = fetchurl {
-     url = "mirror://kernel/linux/utils/kernel/kmod/${name}.tar.xz";
--    sha256 = "c6189dd8c5a1e8d9224e8506bd188c0cd5dfa119fd6b7e5869b3640cbe8bf92f";
-+    sha256 = "17nasn7kpbmbcgyfn9lh50k00bg6qmccxrhzd2m4d6wjw6khxvz8";
+-    url = "http://0pointer.de/public/${name}.tar.gz";
+-    sha256 = "1zazxnqsirlv9gkzij6z31b21gv2nv7gkpja0wpxwb7kfh9a2qid";
++    url = "http://0pointer.de/public/${name}.tar.xz";
++    sha256 = "138gvgdwk6h4ljrjsr09pxk1nrki4b155hqdzyr8mlk3bwsfmw31";
    };
  
-   # Disable xz/zlib support to prevent needing them in the initrd.
+   buildInputs = [ pkgconfig udev ];
