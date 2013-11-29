@@ -1,15 +1,15 @@
-From: "the-kenny" <the-kenny@users.noreply.github.com>
+From: "lovek323" <lovek323@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Update chicken from 4.8.1 to 4.8.2.
-Date: Fri, 29 Nov 2013 01:18:40 +0000
-Message-ID: <1291.closed.1385687920@nixpkgs.nixlore.dev>
-In-Reply-To: <1291@nixpkgs.nixlore.dev>
-References: <1291@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dico: fix build
+Date: Fri, 29 Nov 2013 02:40:59 +0000
+Message-ID: <1295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1291
-X-GitHub-Login: the-kenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1295
+X-GitHub-Login: lovek323
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1295
+base-commit: 78cb479f73cff37ddd6a214d6a8d726f703fd2d1
