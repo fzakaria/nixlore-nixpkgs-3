@@ -1,50 +1,36 @@
 From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] Upgrade keyutils from 1.2 -> 1.5.8
-Date: Fri, 29 Nov 2013 05:59:37 +0000
-Message-ID: <1297.patch.f35381595cd9@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] Upgrade kmod from 12 -> 15
+Date: Fri, 29 Nov 2013 05:59:38 +0000
+Message-ID: <1297.patch.06f92d07e78b@nixpkgs.nixlore.dev>
 In-Reply-To: <1297@nixpkgs.nixlore.dev>
 References: <1297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1297/commits/f35381595cd9f85e95a11a3d0c9e72665feaa1f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1297/commits/06f92d07e78b641089e2020c16b17bce996b3c3f
 X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/keyutils/default.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ pkgs/os-specific/linux/kmod/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/keyutils/default.nix b/pkgs/os-specific/linux/keyutils/default.nix
-index 43c580c2528f..8673981ecd50 100644
---- a/pkgs/os-specific/linux/keyutils/default.nix
-+++ b/pkgs/os-specific/linux/keyutils/default.nix
-@@ -1,18 +1,22 @@
--{stdenv, fetchurl}:
-+{ stdenv, fetchurl, gnumake, file }:
+diff --git a/pkgs/os-specific/linux/kmod/default.nix b/pkgs/os-specific/linux/kmod/default.nix
+index 96d756bc7d2a..acea2e4435cc 100644
+--- a/pkgs/os-specific/linux/kmod/default.nix
++++ b/pkgs/os-specific/linux/kmod/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, xz, zlib, pkgconfig, libxslt }:
  
  stdenv.mkDerivation rec {
--  name = "keyutils-1.2";
-+  name = "keyutils-1.5.8";
-   
+-  name = "kmod-12";
++  name = "kmod-15";
+ 
    src = fetchurl {
--    url = http://people.redhat.com/dhowells/keyutils/keyutils-1.2.tar.bz2;
--    sha256 = "0gcv47crbaw6crgn02j1w75mknhnwgkhmfcmwq2qi9iwiwprnv9h";
-+    url = "http://people.redhat.com/dhowells/keyutils/${name}.tar.bz2";
-+    sha256 = "17419fr7mph8wlhxpqb1bdrghz0db15bmjdgxg1anfgbf9ra6zbc";
+     url = "mirror://kernel/linux/utils/kernel/kmod/${name}.tar.xz";
+-    sha256 = "c6189dd8c5a1e8d9224e8506bd188c0cd5dfa119fd6b7e5869b3640cbe8bf92f";
++    sha256 = "17nasn7kpbmbcgyfn9lh50k00bg6qmccxrhzd2m4d6wjw6khxvz8";
    };
  
-+  buildInputs = [ file ];
-+
-   patchPhase = ''
--    sed -i -e "s, /etc, $out/etc," \
-+    sed -i -e "s,/usr/bin/make,${gnumake}/bin/make," \
-+        -e "s, /etc, $out/etc," \
-         -e "s, /bin, $out/bin," \
-         -e "s, /sbin, $out/sbin," \
-         -e "s, /lib, $out/lib," \
-+        -e "s, /lib64, $out/lib64," \
-         -e "s,/usr,$out," \
-         Makefile
-   '';
+   # Disable xz/zlib support to prevent needing them in the initrd.
