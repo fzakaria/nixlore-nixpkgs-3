@@ -1,15 +1,26 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bittorrentsync: upgrade 1.1.70 -> 1.2.82
-Date: Sat, 30 Nov 2013 19:20:11 +0000
-Message-ID: <1308.merged.1385839211@nixpkgs.nixlore.dev>
-In-Reply-To: <1308@nixpkgs.nixlore.dev>
-References: <1308@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] new package : cjs. Part 1 of the Cinnamon desktop
+Date: Sat, 30 Nov 2013 19:44:31 +0000
+Message-ID: <1309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1308
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1309
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc69caf617ce6d5fe42246769cbdba56ded9c876.
+This is part 1 of the Cinnamon desktop. 
+
+This one is blocked by bug 1284.
+
+Issues still of this pacakage:
+
+ m4 warnings :  made a upstream bug report : https://github.com/linuxmint/cjs/issues/3
+not checking if mozjs is compiled with the right parameters: https://github.com/linuxmint/cjs/issues/4
+
+Roelof
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1309
+base-commit: c06361a1fcfb7844a2a12cc700edbcb539e27c19
