@@ -1,31 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "rickynils" <rickynils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: opening libreoffice writer's open dialog causes an immediate quit of the application
-Date: Mon, 18 Nov 2013 21:06:56 +0000
-Message-ID: <759.c28737942@nixpkgs.nixlore.dev>
-In-Reply-To: <759@nixpkgs.nixlore.dev>
-References: <759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add nix-run and myEnvRun
+Date: Sun, 01 Dec 2013 09:07:12 +0000
+Message-ID: <1019.c29569930@nixpkgs.nixlore.dev>
+In-Reply-To: <1019@nixpkgs.nixlore.dev>
+References: <1019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/759#issuecomment-28737942
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1019#issuecomment-29569930
+X-GitHub-Login: rickynils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm almost sure that this way. Maybe do the same for libreOffice, to be sure, as you will need to rebuild it anyway.
-
-``` diff
-diff --git a/pkgs/desktops/kde-4.10/kdelibs/kdelibs.nix b/pkgs/desktops/kde-4.10/kdelibs/kdelibs.nix
-index 4386317..69c6f90 100644
---- a/pkgs/desktops/kde-4.10/kdelibs/kdelibs.nix
-+++ b/pkgs/desktops/kde-4.10/kdelibs/kdelibs.nix
-@@ -28,6 +28,8 @@ kde {
-
-   # cmake fails to find acl.h because of C++-style comment
-
-+  dontStrip = true;
-+
-   cmakeFlags = [
-     "-DDOCBOOKXML_CURRENTDTD_DIR=${docbook_xml_dtd_42}/xml/dtd/docbook"
-     "-DDOCBOOKXSL_DIR=${docbook_xsl}/xml/xsl/docbook"
-```
+I've moved `myEnvRun.nix` to `build-support/my-env-run/default.nix` and added meta information.
