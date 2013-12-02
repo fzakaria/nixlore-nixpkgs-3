@@ -1,16 +1,15 @@
-From: "wkennington" <wkennington@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: services.mysql.port does nothing
-Date: Mon, 02 Dec 2013 10:59:23 +0000
-Message-ID: <1315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patchShebangs: rewrite ".../bin/env python" to /nix/store/.../python
+Date: Mon, 02 Dec 2013 12:03:24 +0000
+Message-ID: <1302.c29612519@nixpkgs.nixlore.dev>
+In-Reply-To: <1302@nixpkgs.nixlore.dev>
+References: <1302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1315
-X-GitHub-Login: wkennington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1302#issuecomment-29612519
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is an option for specifying the port mysqld listens on. If you read the module it doesn't actually reference the value set in the field when it generates my.cnf. This value, and potentially others, need to be referenced in the config.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/1315
+Merged to stdenv-updates in commit 7bf209db50be1ce57298320e596e8c8fd817c927.
