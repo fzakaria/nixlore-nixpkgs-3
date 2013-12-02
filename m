@@ -1,15 +1,15 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] patchShebangs: rewrite ".../bin/env python" to /nix/store/.../python
-Date: Mon, 02 Dec 2013 12:03:24 +0000
-Message-ID: <1302.closed.1385985804@nixpkgs.nixlore.dev>
-In-Reply-To: <1302@nixpkgs.nixlore.dev>
-References: <1302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.pipesPostgresqlSimple: New expression
+Date: Mon, 02 Dec 2013 12:04:31 +0000
+Message-ID: <1306.merged.1385985871@nixpkgs.nixlore.dev>
+In-Reply-To: <1306@nixpkgs.nixlore.dev>
+References: <1306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1306
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 3feea3413344fcf79ec717e4453720cb5c2fb735.
