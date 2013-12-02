@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Ruby security updates
-Date: Mon, 02 Dec 2013 18:36:24 +0000
-Message-ID: <1272.c29644448@nixpkgs.nixlore.dev>
-In-Reply-To: <1272@nixpkgs.nixlore.dev>
-References: <1272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix ntrack for latest libnl release
+Date: Mon, 02 Dec 2013 18:46:43 +0000
+Message-ID: <1319.c29645294@nixpkgs.nixlore.dev>
+In-Reply-To: <1319@nixpkgs.nixlore.dev>
+References: <1319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1272#issuecomment-29644448
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1319#issuecomment-29645294
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There seem little risk in merging, and security updates are important (I'll just test it builds, together with texLive and munin). Thanks!
-
-If there isn't a reason to keep ruby18, then it should be removed IMHO. I don't know/use ruby, so I'm leaving it for others to decide, but it seems clear as it's unsupported and vulnerable...
+Doesn't a comment on ntrack bugtracker say this patch is not enough?
