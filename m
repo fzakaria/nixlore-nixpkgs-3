@@ -1,15 +1,20 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.cassava: New expression
-Date: Mon, 02 Dec 2013 12:05:31 +0000
-Message-ID: <1304.merged.1385985931@nixpkgs.nixlore.dev>
-In-Reply-To: <1304@nixpkgs.nixlore.dev>
-References: <1304@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] new pakage: Cinnamon translations
+Date: Mon, 02 Dec 2013 12:31:29 +0000
+Message-ID: <1316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1304
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1316
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 82da6e6c0484b9736e49e9bba9ce7310c28cc15a.
+Part 3 out of 10 of the Cinnamon desktop. 
+This contains the language settings and translations.
+
+Roelof
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1316
+base-commit: 38418526e0348658c14065bd6d1639b5c5e7097d
