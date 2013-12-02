@@ -1,15 +1,17 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] grsecurity improvements
-Date: Mon, 02 Dec 2013 18:24:32 +0000
-Message-ID: <1187.c29643430@nixpkgs.nixlore.dev>
-In-Reply-To: <1187@nixpkgs.nixlore.dev>
-References: <1187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Ruby security updates
+Date: Mon, 02 Dec 2013 18:36:24 +0000
+Message-ID: <1272.c29644448@nixpkgs.nixlore.dev>
+In-Reply-To: <1272@nixpkgs.nixlore.dev>
+References: <1272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1187#issuecomment-29643430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1272#issuecomment-29644448
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bootstrap-tools inclusion: I haven't investigated deeper, but I think we won't need that (apart from the fact that bootstrapping on PaX-enabled systems doesn't seem a priority). It should be enough to mark the needed files from bootstrap-tools by paxctl (i.e. update gcc in bootstrap-utils). Then this version of gcc can be used to build paxctl and use it in the bootstrapping process. I would also think that there is a catch in compiling gcc on PaX-enabled kernel -- maybe it will be necessary to mark files **during** the build process.
+There seem little risk in merging, and security updates are important (I'll just test it builds, together with texLive and munin). Thanks!
+
+If there isn't a reason to keep ruby18, then it should be removed IMHO. I don't know/use ruby, so I'm leaving it for others to decide, but it seems clear as it's unsupported and vulnerable...
