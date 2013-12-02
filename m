@@ -1,37 +1,47 @@
 From: "Jason \"Don\" O'Conal" <lovek323@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] sup: use specific version of mime types
-Date: Mon, 02 Dec 2013 21:54:44 +0000
-Message-ID: <1320.patch.214b2fa6a623@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sup: update to latest version, use better version number
+Date: Mon, 02 Dec 2013 21:54:45 +0000
+Message-ID: <1320.patch.969c8b43a8aa@nixpkgs.nixlore.dev>
 In-Reply-To: <1320@nixpkgs.nixlore.dev>
 References: <1320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1320/commits/214b2fa6a62323f8d843cbaf4b4474e030e4d248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1320/commits/969c8b43a8aa00d6580c8da7dc34f65cf88d14ad
 X-GitHub-Login: lovek323
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ .../networking/mailreaders/sup/default.nix             | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 89e9e7a53e88..6eb44d42a880 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8491,11 +8491,12 @@ let
-       cursesSupport = true;
-     };
+diff --git a/pkgs/applications/networking/mailreaders/sup/default.nix b/pkgs/applications/networking/mailreaders/sup/default.nix
+index dd2837da40a6..af019e322087 100644
+--- a/pkgs/applications/networking/mailreaders/sup/default.nix
++++ b/pkgs/applications/networking/mailreaders/sup/default.nix
+@@ -1,9 +1,9 @@
+-{ stdenv, fetchurl, ruby, rake, rubygems, makeWrapper, ncursesw_sup
++{ stdenv, fetchgit, ruby, rake, rubygems, makeWrapper, ncursesw_sup
+ , xapian_ruby, gpgme, libiconvOrEmpty, mime_types, chronic, trollop, lockfile
+ , gettext, iconv, locale, text, highline, rmail_sup, unicode, gnupg, which }:
  
--    inherit gettext highline iconv locale lockfile mime_types rmail_sup text
--      trollop unicode xapian_ruby which;
-+    inherit gettext highline iconv locale lockfile rmail_sup
-+      text trollop unicode xapian_ruby which;
+ stdenv.mkDerivation rec {
+-  version = "f27661b1656ae1f0d28fd89595b5a16f268d8d3d";
++  version = "20131130";
+   name    = "sup-${version}";
+   
+   meta = {
+@@ -16,9 +16,9 @@ stdenv.mkDerivation rec {
  
-     chronic      = chronic_0_9_1;
-     gpgme        = ruby_gpgme;
-+    mime_types   = mime_types_1_25;
-     ncursesw_sup = ruby_ncursesw_sup;
-     rake         = rake_10_1_0;
+   dontStrip = true;
+ 
+-  src = fetchurl {
+-    url    = "https://github.com/sup-heliotrope/sup/archive/${version}.tar.gz";
+-    sha256 = "08fxf1knji3260d0mrp86x6yayp43iq7kc5rfay3hga8i2sckdia";
++  src = fetchgit {
++    url = git://github.com/sup-heliotrope/sup.git;
++    rev = "a5a1e39034204ac4b05c9171a71164712690b010";
    };
+ 
+   buildInputs =
