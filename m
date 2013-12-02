@@ -1,15 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove caches from liferea, evince and network-manager-applet
-Date: Sun, 01 Dec 2013 20:34:36 +0000
-Message-ID: <1313.merged.1385930076@nixpkgs.nixlore.dev>
-In-Reply-To: <1313@nixpkgs.nixlore.dev>
-References: <1313@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] new package : cinnamon-desktop.
+Date: Mon, 02 Dec 2013 08:02:10 +0000
+Message-ID: <1314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1313
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1314
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42437555fe29356be48e5123d60c55509fe80193.
+This is part 2 out of 10 of the cinnamon desktop.
+
+Roelof
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1314
+base-commit: 3b94410d866c44e8fdd92dbfea25e2a6eb5db4c2
