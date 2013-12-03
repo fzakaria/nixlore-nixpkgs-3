@@ -1,35 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] patchShebangs: rewrite ".../bin/env python" to /nix/store/.../python
-Date: Tue, 03 Dec 2013 07:12:46 +0000
-Message-ID: <1302.c29688010@nixpkgs.nixlore.dev>
-In-Reply-To: <1302@nixpkgs.nixlore.dev>
-References: <1302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Ruby security updates
+Date: Tue, 03 Dec 2013 10:57:47 +0000
+Message-ID: <1272.c29700333@nixpkgs.nixlore.dev>
+In-Reply-To: <1272@nixpkgs.nixlore.dev>
+References: <1272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1302#issuecomment-29688010
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1272#issuecomment-29700333
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat: Thanks for the log!
-
-So we have
-
-```
-++++ basename /nix/store/5ljdhjx0klxwjm04g7pza3agvivb9ad5-perl-5.16.3/bin/perl
-+++ command -v perl
-++ newPath=
-+ exitHandler
-+ exitCode=1
-```
-
-and the relevant code snippet:
-
-```
-newPath="$(command -v "$(basename "$oldPath")")"
-```
-
-The only reason for failure I can see at this point must be that `command -v perl` had no output and exited with status != 0. I guess there is no perl in PATH _when building_ perl :-)
-
-Ah, I see my bug. The old code had `local newPath=$(type -P $(basename $oldPath) || true)` to silence errors. Somehow I managed to remove that. Sorry.
+I looked at the latest tarball release and there seem to be no mention of ruby in the source. Weird. http://klinkstatus.kdewebdev.org/releases/klinkstatus-0.3.1.tar.bz2 . Maybe it would compile without the ruby18 derivation.
