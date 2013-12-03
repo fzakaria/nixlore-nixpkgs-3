@@ -1,53 +1,73 @@
 From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] Properly configure mumble to build without the server and libopus
-Date: Tue, 03 Dec 2013 02:17:11 +0000
-Message-ID: <1321.patch.7aa292a069e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] Add Build Script for Murmur
+Date: Tue, 03 Dec 2013 02:17:12 +0000
+Message-ID: <1321.patch.ff1d97f3a48b@nixpkgs.nixlore.dev>
 In-Reply-To: <1321@nixpkgs.nixlore.dev>
 References: <1321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1321/commits/7aa292a069e52e23682477c990199c87d1ad303f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1321/commits/ff1d97f3a48bc66441e09602803676d6e170ed46
 X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/mumble/default.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ .../applications/networking/mumble/murmur.nix | 30 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  6 ++++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/applications/networking/mumble/murmur.nix
 
-diff --git a/pkgs/applications/networking/mumble/default.nix b/pkgs/applications/networking/mumble/default.nix
-index 0981ab394496..a00837000541 100644
---- a/pkgs/applications/networking/mumble/default.nix
-+++ b/pkgs/applications/networking/mumble/default.nix
-@@ -1,5 +1,5 @@
--{ stdenv, fetchurl, qt4, libvorbis, boost, speechd, protobuf, libsndfile,
-- avahi, dbus, libcap, pkgconfig,
-+{ stdenv, fetchurl, qt4, boost, speechd, protobuf, libsndfile,
-+ speex, libopus, avahi, pkgconfig
- jackSupport ? false, 
- jackaudio ? null }:
+diff --git a/pkgs/applications/networking/mumble/murmur.nix b/pkgs/applications/networking/mumble/murmur.nix
+new file mode 100644
+index 000000000000..b40632384c2b
+--- /dev/null
++++ b/pkgs/applications/networking/mumble/murmur.nix
+@@ -0,0 +1,30 @@
++{ stdenv, fetchurl, qt4, boost, protobuf, avahi, libcap, pkgconfig }:
++
++stdenv.mkDerivation rec {
++  name = "murmur-" + version;
++  version = "1.2.4";
++
++  src = fetchurl {
++    url = "mirror://sourceforge/mumble/mumble-${version}.tar.gz";
++    sha256 = "16wwj6gwcnyjlnzh7wk0l255ldxmbwx0wi652sdp20lsv61q7kx1";
++  };
++
++  configurePhase = ''
++    qmake CONFIG+=no-client CONFIG+=no-ice CONFIG+=no-embed-qt
++  '';
++
++  buildInputs = [ qt4 boost protobuf avahi libcap pkgconfig ];
++
++  installPhase = ''
++    mkdir -p $out
++    cp -r ./release $out/bin
++  '';
++
++  meta = { 
++    homepage = http://mumble.sourceforge.net/;
++    description = "Low-latency, high quality voice chat software";
++    license = "BSD";
++    platforms = with stdenv.lib.platforms; linux;
++    maintainers = with stdenv.lib.maintainers; [viric];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fe4f83ccb04f..4e85ea8d52f9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8454,6 +8454,12 @@ let
+     jackSupport = config.mumble.jackSupport or false;
+   };
  
-@@ -18,16 +18,18 @@ stdenv.mkDerivation rec {
-   '';
++  murmur = callPackage ../applications/networking/mumble/murmur.nix { 
++    avahi = avahi.override {
++      withLibdnssdCompat = true;
++    };
++  };
++
+   mutt = callPackage ../applications/networking/mailreaders/mutt { };
  
-   configurePhase = ''
--    qmake CONFIG+=no-g15 CONFIG+=no-update \
--      CONFIG+=no-embed-qt-translations CONFIG+=no-ice \
-+    qmake CONFIG+=no-g15 CONFIG+=no-update CONFIG+=no-server \
-+      CONFIG+=no-embed-qt-translations CONFIG+=packaged \
-+      CONFIG+=bundled-celt CONFIG+=no-bundled-opus \
-+      CONFIG+=no-bundled-speex
-   '' 
-   + stdenv.lib.optionalString jackSupport ''
-     CONFIG+=no-oss CONFIG+=no-alsa CONFIG+=jackaudio
-   '';
- 
- 
--  buildInputs = [ qt4 libvorbis boost speechd protobuf libsndfile avahi dbus
--    libcap pkgconfig ]
-+  buildInputs = [ qt4 boost speechd protobuf libsndfile speex
-+    libopus avahi pkgconfig ]
-     ++ (stdenv.lib.optional jackSupport jackaudio);
- 
-   installPhase = ''
+   ruby_gpgme = callPackage ../development/libraries/ruby_gpgme {
