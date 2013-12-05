@@ -1,15 +1,15 @@
-From: "rickynils" <rickynils@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add nix-run and myEnvRun
-Date: Sun, 01 Dec 2013 09:07:12 +0000
-Message-ID: <1019.c29569930@nixpkgs.nixlore.dev>
-In-Reply-To: <1019@nixpkgs.nixlore.dev>
-References: <1019@nixpkgs.nixlore.dev>
+Subject: Re: binutils update to 2.23.2 breaks builds
+Date: Thu, 05 Dec 2013 21:13:23 +0000
+Message-ID: <909.c29938576@nixpkgs.nixlore.dev>
+In-Reply-To: <909@nixpkgs.nixlore.dev>
+References: <909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1019#issuecomment-29569930
-X-GitHub-Login: rickynils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/909#issuecomment-29938576
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've moved `myEnvRun.nix` to `build-support/my-env-run/default.nix` and added meta information.
+I tried binutils-2.24: still the same problems with gnuplot (and probably others too).
