@@ -1,15 +1,17 @@
-From: "codename68" <codename68@users.noreply.github.com>
+From: "ktosiek" <ktosiek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add ocaml packages for version 4.01.0
-Date: Fri, 06 Dec 2013 15:12:42 +0000
-Message-ID: <1337.c30001147@nixpkgs.nixlore.dev>
-In-Reply-To: <1337@nixpkgs.nixlore.dev>
-References: <1337@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Rename quassel packages
+Date: Fri, 06 Dec 2013 17:57:21 +0000
+Message-ID: <1338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1337#issuecomment-30001147
-X-GitHub-Login: codename68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1338
+X-GitHub-Login: ktosiek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have no idea, I am not the maintainer for OCaml. If it were me I would remove 3.11 and previous.
+With -daemon and -client added at the end of the name they were used as part of version, so quassel-X-daemon was considered an upgrade to quassel-X-client.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1338
+base-commit: d643418edddaa2dcebb3be9a9292e90d722bfe9e
