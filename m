@@ -1,25 +1,15 @@
-From: "himikof" <himikof@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vlc is built without samba support (contrary to build deps)
-Date: Sat, 07 Dec 2013 21:58:51 +0000
-Message-ID: <1341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add ntopng package and nixos service module
+Date: Sat, 07 Dec 2013 21:59:58 +0000
+Message-ID: <1340.c30066007@nixpkgs.nixlore.dev>
+In-Reply-To: <1340@nixpkgs.nixlore.dev>
+References: <1340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1341
-X-GitHub-Login: himikof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1340#issuecomment-30066007
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Samba is a build input for vlc, but the smb module fails to build:
-
-```
-checking for SMBCLIENT... no
-configure: WARNING: Library smbclient needed for smbclient was not found
-```
-
-(from http://hydra.nixos.org/build/6960894/log/raw)
-
-Because of this, the VLC media player fails to play any files from Samba shares.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/1341
+I had to write two small patches to make it run on nixos.
