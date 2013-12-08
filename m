@@ -1,62 +1,70 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] ctl: fix build with gcc47
-Date: Sun, 08 Dec 2013 20:15:47 +0000
-Message-ID: <1343.patch.111c8db50038@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] cpio: fix build without gets
+Date: Sun, 08 Dec 2013 20:15:48 +0000
+Message-ID: <1343.patch.32a503a5d34d@nixpkgs.nixlore.dev>
 In-Reply-To: <1343@nixpkgs.nixlore.dev>
 References: <1343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1343/commits/111c8db50038341b09c8561f750c6d56e46de869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1343/commits/32a503a5d34d22987d4c2a723a0155da543043bb
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/ctl/default.nix |  8 ++++----
- pkgs/development/libraries/ctl/gcc47.patch | 15 +++++++++++++++
- 2 files changed, 19 insertions(+), 4 deletions(-)
- create mode 100644 pkgs/development/libraries/ctl/gcc47.patch
+ pkgs/tools/archivers/cpio/default.nix   |  4 +++-
+ pkgs/tools/archivers/cpio/no-gets.patch | 24 ++++++++++++++++++++++++
+ 2 files changed, 27 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/tools/archivers/cpio/no-gets.patch
 
-diff --git a/pkgs/development/libraries/ctl/default.nix b/pkgs/development/libraries/ctl/default.nix
-index 950fe1baf089..1020ba3502e4 100644
---- a/pkgs/development/libraries/ctl/default.nix
-+++ b/pkgs/development/libraries/ctl/default.nix
-@@ -8,12 +8,12 @@ stdenv.mkDerivation {
-     sha256 = "16lzgbpxdyhykdwndj1i9vx3h4bfkxqqcrvasvgg70gb5raxj0mj";
+diff --git a/pkgs/tools/archivers/cpio/default.nix b/pkgs/tools/archivers/cpio/default.nix
+index 919484fa915e..ec873507c85e 100644
+--- a/pkgs/tools/archivers/cpio/default.nix
++++ b/pkgs/tools/archivers/cpio/default.nix
+@@ -2,12 +2,14 @@
+ 
+ stdenv.mkDerivation {
+   name = "cpio-2.11";
+-  
++
+   src = fetchurl {
+     url = mirror://gnu/cpio/cpio-2.11.tar.bz2;
+     sha256 = "bb820bfd96e74fc6ce43104f06fe733178517e7f5d1cdee553773e8eff7d5bbd";
    };
  
--  patches = [ ./patch.patch ];
--  
-+  patches = [ ./patch.patch ./gcc47.patch ];
++  patches = [ ./no-gets.patch ];
 +
-   propagatedBuildInputs = [ ilmbase ];
--  
-+
-   configureFlags = "--with-ilmbase-prefix=${ilmbase}";
--  
-+
-   #configurePhase = "
-     #export CXXFLAGS=\"-I${ilmbase}/include -L${ilmbase}/lib\"
-     #echo $CXXFLAGS
-diff --git a/pkgs/development/libraries/ctl/gcc47.patch b/pkgs/development/libraries/ctl/gcc47.patch
+   meta = {
+     homepage = http://www.gnu.org/software/cpio/;
+     description = "A program to create or extract from cpio archives";
+diff --git a/pkgs/tools/archivers/cpio/no-gets.patch b/pkgs/tools/archivers/cpio/no-gets.patch
 new file mode 100644
-index 000000000000..1aa4be4fe6d0
+index 000000000000..f7a9be324df4
 --- /dev/null
-+++ b/pkgs/development/libraries/ctl/gcc47.patch
-@@ -0,0 +1,15 @@
-+ https://bugs.gentoo.org/426368
-+ 
-+ IlmCtl/CtlInterpreter.cpp | 1 +
-+ 1 file changed, 1 insertion(+)
++++ b/pkgs/tools/archivers/cpio/no-gets.patch
+@@ -0,0 +1,24 @@
++https://bugs.gentoo.org/424974
 +
-+--- a/IlmCtl/CtlInterpreter.cpp
-++++ b/IlmCtl/CtlInterpreter.cpp
-+@@ -64,6 +64,7 @@
-+ #include <fstream>
-+ #include <algorithm>
-+ #include <cassert>
-++#include <unistd.h>
++hack until gzip pulls a newer gnulib version
++
++From 66712c23388e93e5c518ebc8515140fa0c807348 Mon Sep 17 00:00:00 2001
++From: Eric Blake <eblake@redhat.com>
++Date: Thu, 29 Mar 2012 13:30:41 -0600
++Subject: [PATCH] stdio: don't assume gets any more
++
++Gnulib intentionally does not have a gets module, and now that C11
++and glibc have dropped it, we should be more proactive about warning
++any user on a platform that still has a declaration of this dangerous
++interface.
++
++--- a/gnu/stdio.in.h
+++++ b/gnu/stdio.in.h
++@@ -125,7 +125,6 @@
++    so any use of gets warrants an unconditional warning.  Assume it is
++    always declared, since it is required by C89.  */
++ #undef gets
++-_GL_WARN_ON_USE (gets, "gets is a security hole - use fgets instead");
 + 
-+ #ifdef WIN32
-+     #include <io.h>
++ #if @GNULIB_FOPEN@
++ # if @REPLACE_FOPEN@
