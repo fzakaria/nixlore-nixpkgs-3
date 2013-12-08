@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "lovek323" <lovek323@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: enhancement issue : Can spidermonkey 185 be with these flags
-Date: Sun, 08 Dec 2013 21:03:49 +0000
-Message-ID: <1284.closed.1386536629@nixpkgs.nixlore.dev>
-In-Reply-To: <1284@nixpkgs.nixlore.dev>
-References: <1284@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spotify: fix finding libXdamage.so.1
+Date: Sun, 08 Dec 2013 22:28:37 +0000
+Message-ID: <1345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1284
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1345
+X-GitHub-Login: lovek323
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1345
+base-commit: 799062bcb624e65c39ec6c876d1ea45d4c66bfce
