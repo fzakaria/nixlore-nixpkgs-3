@@ -1,38 +1,22 @@
-From: "Peter Simons" <simons@cryp.to>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] groff: explicitly disable X11 support in configure to avoid impure builds
-Date: Sun, 08 Dec 2013 20:16:51 +0000
-Message-ID: <1343.patch.a3cc98019306@nixpkgs.nixlore.dev>
-In-Reply-To: <1343@nixpkgs.nixlore.dev>
-References: <1343@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] new package : Cinnamon-session
+Date: Sun, 08 Dec 2013 20:43:12 +0000
+Message-ID: <1344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1343/commits/a3cc98019306d017452379899d784a6037a537c1
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1344
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this flag, the configure script will find /usr/X11 on host system and
-assume that it can build with X11 support.
----
- pkgs/tools/text/groff/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+This is 3 / 10 packages for the cinnamon-desktop.
 
-diff --git a/pkgs/tools/text/groff/default.nix b/pkgs/tools/text/groff/default.nix
-index 90c5ef0ba819..6a11882fdc93 100644
---- a/pkgs/tools/text/groff/default.nix
-+++ b/pkgs/tools/text/groff/default.nix
-@@ -11,6 +11,13 @@ stdenv.mkDerivation rec {
-   buildInputs = [ ghostscript ];
-   nativeBuildInputs = [ perl ];
- 
-+  # Builds running without a chroot environment may detect the presence
-+  # of /usr/X11 in the host system, leading to an impure build of the
-+  # package. To avoid this issue, X11 support is explicitly disabled.
-+  # Note: If we ever want to *enable* X11 support, then we'll probably
-+  # have to pass "--with-appresdir", too.
-+  configureFlags = "--without-x";
-+
-   doCheck = true;
- 
-   crossAttrs = {
+I have used this :  ${glib}/bin/glib-compile-schemas $out/share/glib-2.0/schemas/ 
+because otherwise I cannot take care that the schemes are compiled which Cinnamon need. 
+
+Roelof
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1344
+base-commit: b36ed39f2ea78227719505189bd90ebf11a63165
