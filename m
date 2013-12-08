@@ -1,75 +1,49 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] amule: update and fix build on gcc47
-Date: Sun, 08 Dec 2013 20:15:37 +0000
-Message-ID: <1343.patch.7cb4d92bec10@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] elfutils: fix build via update
+Date: Sun, 08 Dec 2013 20:15:38 +0000
+Message-ID: <1343.patch.99da34c204eb@nixpkgs.nixlore.dev>
 In-Reply-To: <1343@nixpkgs.nixlore.dev>
 References: <1343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1343/commits/7cb4d92bec10e893574507d0b6afcd367ac74c05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1343/commits/99da34c204eba62a66e111e4b92b38053cd49162
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/p2p/amule/default.nix |  8 +++++---
- pkgs/tools/networking/p2p/amule/gcc47.patch | 21 +++++++++++++++++++++
- 2 files changed, 26 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/tools/networking/p2p/amule/gcc47.patch
+ pkgs/development/tools/misc/elfutils/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/tools/networking/p2p/amule/default.nix b/pkgs/tools/networking/p2p/amule/default.nix
-index eafa51fb4f25..3347ad010c7a 100644
---- a/pkgs/tools/networking/p2p/amule/default.nix
-+++ b/pkgs/tools/networking/p2p/amule/default.nix
-@@ -12,17 +12,19 @@ let
-   edf = enabled: flag: if enabled then "--enable-" + flag else "--disable-" + flag;
- in 
- mkDerivation rec {
--  name = "aMule-2.2.6";
-+  name = "aMule-2.3.1";
- 
+diff --git a/pkgs/development/tools/misc/elfutils/default.nix b/pkgs/development/tools/misc/elfutils/default.nix
+index 5a1a19068a7e..ef1e7e781fa7 100644
+--- a/pkgs/development/tools/misc/elfutils/default.nix
++++ b/pkgs/development/tools/misc/elfutils/default.nix
+@@ -3,20 +3,20 @@
+ # TODO: Look at the hardcoded paths to kernel, modules etc.
+ stdenv.mkDerivation rec {
+   name = "elfutils-${version}";
+-  version = "0.152";
+-  
++  version = "0.155";
++
    src = fetchurl {
--    url = "mirror://sourceforge/amule/${name}.tar.bz2";
--    sha256 = "08l1931hcg1ia8yvhgx70hx64mknjnfn6l78m0ja44w13mgjpqvc";
-+    url = "mirror://sourceforge/amule/${name}.tar.xz";
-+    sha256 = "0hvpx3c005nvxsfand5bwfxxiq3mv0mpykajfm2lkygjh1rw2383";
+     urls = [
+-      "https://fedorahosted.org/releases/e/l/elfutils/${version}/${name}.tar.bz2"
++      "http://fedorahosted.org/releases/e/l/elfutils/${version}/${name}.tar.bz2"
+       "mirror://gentoo/distfiles/${name}.tar.bz2"
+       ];
+-    sha256 = "19mlgxyzcwiv64ynj2cibgkiw4qkm3n37kizvy6555dsmlaqfybq";
++    sha256 = "1n0fsg2q961i0lj355w2ad3cmp7d1jjcdhrfhmlgsvs14r2lli38";
    };
  
-   buildInputs =
-     [ zlib wxGTK perl cryptopp libupnp gettext pkgconfig makeWrapper ]
-     ++ lib.optional httpServer libpng;
+   patches = [
+     (fetchurl {
+-      url = https://fedorahosted.org/releases/e/l/elfutils/0.152/elfutils-portability.patch;
+-      sha256 = "0q318w4cvvqv9ps4xcwphapj1gl31isgjyya4y9sm72qj68n61p0";
++      url = "http://fedorahosted.org/releases/e/l/elfutils/${version}/elfutils-portability.patch";
++      sha256 = "0w8i94x9hqirgs2lwcd1g36s77r5svh4j1fgcrd6lx5w18vch0di";
+     }) ];
  
-+  patches = [ ./gcc47.patch ]; # from Gentoo
-+
-   configureFlags = ''
-     --with-crypto-prefix=${cryptopp}
-     --disable-debug
-diff --git a/pkgs/tools/networking/p2p/amule/gcc47.patch b/pkgs/tools/networking/p2p/amule/gcc47.patch
-new file mode 100644
-index 000000000000..e776dda3240e
---- /dev/null
-+++ b/pkgs/tools/networking/p2p/amule/gcc47.patch
-@@ -0,0 +1,21 @@
-+# http://code.google.com/p/amule/source/detail?r=10772
-+diff -ur aMule-2.3.1.orig//src/ObservableQueue.h aMule-2.3.1/src/ObservableQueue.h
-+--- aMule-2.3.1.orig//src/ObservableQueue.h	2012-04-22 19:40:05.560084120 +0200
-++++ aMule-2.3.1/src/ObservableQueue.h	2012-04-22 19:40:32.479085322 +0200
-+@@ -331,14 +331,14 @@
-+ template <typename ValueType>
-+ void CObservableQueue<ValueType>::ObserverAdded( ObserverType* o )
-+ {
-+-	NotifyObservers( EventType( EventType::STARTING ), o );
-++	this->NotifyObservers( EventType( EventType::STARTING ), o );
-+ }
-+ 
-+ 
-+ template <typename ValueType>
-+ void CObservableQueue<ValueType>::ObserverRemoved( ObserverType* o )
-+ {
-+-	NotifyObservers( EventType( EventType::STOPPING ), o );
-++	this->NotifyObservers( EventType( EventType::STOPPING ), o );
-+ }
-+ 
-+ 
-\ No newline at end of file
+   # We need bzip2 in NativeInputs because otherwise we can't unpack the src,
