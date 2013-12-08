@@ -1,50 +1,36 @@
 From: "Danny Wilson" <danny@onlinetouch.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] Update Git to 1.8.1.3 and fix build on Illumos.
-Date: Sun, 08 Dec 2013 20:15:26 +0000
-Message-ID: <1343.patch.ecba7e947eb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] Update gettext to 0.18.2
+Date: Sun, 08 Dec 2013 20:15:27 +0000
+Message-ID: <1343.patch.5436ca4d87dd@nixpkgs.nixlore.dev>
 In-Reply-To: <1343@nixpkgs.nixlore.dev>
 References: <1343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1343/commits/ecba7e947eb8cc1500dd1a91b544567d595a37e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1343/commits/5436ca4d87dda0687435147b5657bd0540b9f668
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../version-management/git-and-tools/git/default.nix       | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/gettext/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
-index 87fa119252c1..62880424b596 100644
---- a/pkgs/applications/version-management/git-and-tools/git/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/development/libraries/gettext/default.nix b/pkgs/development/libraries/gettext/default.nix
+index e88308bb2e9c..074c1b9c49f7 100644
+--- a/pkgs/development/libraries/gettext/default.nix
++++ b/pkgs/development/libraries/gettext/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, libiconv }:
  
- let
- 
--  version = "1.8.1";
-+  version = "1.8.1.3";
- 
-   svn = subversionClient.override { perlBindings = true; };
- 
-@@ -21,7 +21,7 @@ stdenv.mkDerivation {
- 
+ stdenv.mkDerivation (rec {
+-  name = "gettext-0.18.1.1";
++  name = "gettext-0.18.2";
+   
    src = fetchurl {
-     url = "http://git-core.googlecode.com/files/git-${version}.tar.gz";
--    sha1 = "wfj2pbqf9l56014dm330wb13qgcwx3dc";
-+    sha256 = "1waz35cwgcwhgmgzmc4s00yd2vivhy77p49crgqsl0nqpxyj8lrp";
+     url = "mirror://gnu/gettext/${name}.tar.gz";
+-    sha256 = "1sa3ch12qxa4h3ya6hkz119yclcccmincl9j20dhrdx5mykp3b4k";
++    sha256 = "516a6370b3b3f46e2fc5a5e222ff5ecd76f3089bc956a7587a6e4f89de17714c";
    };
  
-   patches = [ ./docbook2texi.patch ];
-@@ -32,7 +32,8 @@ stdenv.mkDerivation {
-     ++ stdenv.lib.optionals guiSupport [tcl tk];
- 
-   makeFlags = "prefix=\${out} PERL_PATH=${perl}/bin/perl SHELL_PATH=${stdenv.shell} "
--      + (if pythonSupport then "PYTHON_PATH=${python}/bin/python" else "NO_PYTHON=1");
-+      + (if pythonSupport then "PYTHON_PATH=${python}/bin/python" else "NO_PYTHON=1")
-+      + (if stdenv.isSunOS then " INSTALL=install NO_INET_NTOP= NO_INET_PTON=" else "");
- 
-   # FIXME: "make check" requires Sparse; the Makefile must be tweaked
-   # so that `SPARSE_FLAGS' corresponds to the current architecture...
+   patches = [ ./no-gets.patch ];
