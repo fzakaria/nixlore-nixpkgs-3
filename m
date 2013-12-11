@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Infinality breaks some fonts in Firefox
-Date: Tue, 10 Dec 2013 11:20:59 +0000
-Message-ID: <663.c30217676@nixpkgs.nixlore.dev>
-In-Reply-To: <663@nixpkgs.nixlore.dev>
-References: <663@nixpkgs.nixlore.dev>
+Subject: Re: hakellPackages_ghcHEAD doesn't build
+Date: Wed, 11 Dec 2013 15:24:48 +0000
+Message-ID: <822.c30329101@nixpkgs.nixlore.dev>
+In-Reply-To: <822@nixpkgs.nixlore.dev>
+References: <822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/663#issuecomment-30217676
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/822#issuecomment-30329101
+X-GitHub-Login: Mathnerd314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure if anything was committed to fix this, but I can't reproduce it anyway. Anyone else can?
+This appears to have been fixed: http://hydra.cryp.to:8080/job/nixpkgs/haskell-updates/ghc.ghcHEAD.x86_64-linux ?
