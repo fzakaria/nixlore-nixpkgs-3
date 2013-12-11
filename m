@@ -1,17 +1,23 @@
-From: "ktosiek" <ktosiek@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] make stdenv build on Debian Squeeze
-Date: Wed, 11 Dec 2013 13:28:32 +0000
-Message-ID: <1354.c30319899@nixpkgs.nixlore.dev>
-In-Reply-To: <1354@nixpkgs.nixlore.dev>
-References: <1354@nixpkgs.nixlore.dev>
+Subject: gvfs/gio modules, e.g. in Xfce + LibreOffice
+Date: Wed, 11 Dec 2013 14:10:59 +0000
+Message-ID: <1357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1354#issuecomment-30319899
-X-GitHub-Login: ktosiek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1357
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just adding "SHELL=${stdenv.shell} CONFIG_SHELL=${stdenv.shell}" to configureFlags seems to have no effect.
+I'm getting _/nix/store/ybnvr2kfcshxmzrxnlap0mkggcljd6ha-libreoffice-4.0.5.2/lib/libreoffice/program/soffice.bin: symbol lookup error: /nix/store/s6h5058hmjphcdr5nn4jlrh12vc9krgb-gvfs-1.18.3/lib/libgvfscommon.so.0: undefined symbol: g_type_add_instance_private_
 
-Grepping through the build dir, I've found some hardcoded dependencies in configure script: `/usr/bin/file` and things like `uname`, `arch`, `getsysinfo` etc. `file` is probably not used on linux, and the rest seems to be only used for logging - I can change them with sed, but I'm not sure if it's necessary.
+That's for master and other versions that used to work. The reference can only come from the system environment setting `GIO_EXTRA_MODULES=/nix/store/s6h5058hmjphcdr5nn4jlrh12vc9krgb-gvfs-1.18.3/lib/gio/modules/` which contains so-files linking to that mentioned libgvfscommon.
+
+There might appear more such errors for people running Xfce (1.16 -> 1.18 update is staged in x-updates), but passing system-wide modules to all executables seems a bad thing in the first place (you can't hope the whole nix store should conform to the same ABI).
+CC @edolstra 8d8c250
+
+I would personally not set this variable globally, just perhaps create a configurable package with separately built modules that could be supplied individually via standard wrappers. Any thoughts? (Yes, many similar problems recur a lot, but so far I don't know any better solution.)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/1357
