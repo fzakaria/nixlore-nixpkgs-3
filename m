@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fixed wrapper to include a path to sqlite3 python bindings.
-Date: Thu, 12 Dec 2013 00:31:14 +0000
-Message-ID: <1359.c30379178@nixpkgs.nixlore.dev>
-In-Reply-To: <1359@nixpkgs.nixlore.dev>
-References: <1359@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] add ranger 1.6.1
+Date: Thu, 12 Dec 2013 03:06:12 +0000
+Message-ID: <1361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1359#issuecomment-30379178
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1361
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe we should pass it `pythonFull`, did you try that?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1361
+base-commit: 233118579400d89af0674ac11aa0bb9f920734e7
