@@ -1,47 +1,29 @@
-From: "Chong Li" <chongli@gmail.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Switched xbmc to pythonFull. Fixes python plugin errors.
-Date: Wed, 11 Dec 2013 20:18:02 +0000
-Message-ID: <1359.patch.0e18b7cd9707@nixpkgs.nixlore.dev>
-In-Reply-To: <1359@nixpkgs.nixlore.dev>
-References: <1359@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add shellinabox
+Date: Thu, 12 Dec 2013 00:29:34 +0000
+Message-ID: <1360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1359/commits/0e18b7cd9707240287f17b530c99aa5368c14b0b
-X-GitHub-Login: tarsierscripter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1360
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/xbmc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Add shellinabox.
 
-diff --git a/pkgs/applications/video/xbmc/default.nix b/pkgs/applications/video/xbmc/default.nix
-index 59537c7dce02..691b41dc6e30 100644
---- a/pkgs/applications/video/xbmc/default.nix
-+++ b/pkgs/applications/video/xbmc/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, lib, fetchurl, makeWrapper
--, pkgconfig, cmake, gnumake, yasm, python
-+, pkgconfig, cmake, gnumake, yasm, pythonFull
- , boost, avahi, libdvdcss, lame
- , gettext, pcre, yajl, fribidi
- , openssl, gperf, tinyxml2, taglib, libssh, swig, jre
-@@ -43,7 +43,7 @@ stdenv.mkDerivation rec {
- 
-     buildInputs = [
-       makeWrapper
--      pkgconfig cmake gnumake yasm python
-+      pkgconfig cmake gnumake yasm pythonFull
-       boost libmicrohttpd
-       gettext pcre yajl fribidi
-       openssl gperf tinyxml2 taglib libssh swig jre
-@@ -84,7 +84,7 @@ stdenv.mkDerivation rec {
-     postInstall = ''
-       for p in $(ls $out/bin/) ; do
-         wrapProgram $out/bin/$p \
--          --prefix PATH ":" "${python}/bin" \
-+          --prefix PATH ":" "${pythonFull}/bin" \
-           --prefix PATH ":" "${glxinfo}/bin" \
-           --prefix PATH ":" "${xdpyinfo}/bin" \
-           --prefix LD_LIBRARY_PATH ":" "${curl}/lib" \
+Currently I run this with the following service. Should I add this into nixos/modules/services/web-servers/shellinabox.nix  Add some options for the configuration? If yes, what are some good examples to crib off of?
+
+ systemd.services = {
+      shellinaboxd = {
+        description = "shellinabox web server.";
+        path = [ pkgs.shellinabox pkgs.openssh];
+        script = ''shellinaboxd --css ${pkgs.shellinabox}/share/doc/shellinabox/white-on-black.css --no-beep --disable-ssl  --localhost-only -s /:SSH'';
+        wantedBy = [ "multi-user.target" ];
+        requires = [ "network.target" ];
+      };
+    };
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1360
+base-commit: 3e06d3da1db823a598925aee0f94180bbff73029
