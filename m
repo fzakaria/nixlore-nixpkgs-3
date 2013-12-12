@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "tarsierscripter" <tarsierscripter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 'etc.environment' Is that typo? or ...
-Date: Thu, 12 Dec 2013 09:39:00 +0000
-Message-ID: <1363.closed.1386841140@nixpkgs.nixlore.dev>
-In-Reply-To: <1363@nixpkgs.nixlore.dev>
-References: <1363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fixed wrapper to include a path to sqlite3 python bindings.
+Date: Thu, 12 Dec 2013 13:47:47 +0000
+Message-ID: <1359.c30421939@nixpkgs.nixlore.dev>
+In-Reply-To: <1359@nixpkgs.nixlore.dev>
+References: <1359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1363
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1359#issuecomment-30421939
+X-GitHub-Login: tarsierscripter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I did not. However, it would still need a change in the wrapper.
