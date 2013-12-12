@@ -1,15 +1,19 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nm-applet doesn't run due to missing schema
-Date: Thu, 12 Dec 2013 16:58:07 +0000
-Message-ID: <1355.c30440376@nixpkgs.nixlore.dev>
-In-Reply-To: <1355@nixpkgs.nixlore.dev>
-References: <1355@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] enabled introspection for clutter,cogl and json-glib
+Date: Thu, 12 Dec 2013 18:47:40 +0000
+Message-ID: <1365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1355#issuecomment-30440376
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1365
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same issue here - I just rolled back for the moment.
+I need this because otherwise muffin , a part of Cinnamon , will not build.
+
+Roelof
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1365
+base-commit: a42508a8ba3f0cba2b62c138f242461e302e96df
