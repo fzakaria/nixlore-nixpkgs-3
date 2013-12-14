@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add webkitgtk-2.2.3
-Date: Sat, 14 Dec 2013 20:57:32 +0000
-Message-ID: <1332.c30588506@nixpkgs.nixlore.dev>
-In-Reply-To: <1332@nixpkgs.nixlore.dev>
-References: <1332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] MPV: new package
+Date: Sat, 14 Dec 2013 23:04:05 +0000
+Message-ID: <1381.c30593559@nixpkgs.nixlore.dev>
+In-Reply-To: <1381@nixpkgs.nixlore.dev>
+References: <1381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1332#issuecomment-30588506
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1381#issuecomment-30593559
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And pushed.
+Now the git pollution was solved!
+
+Also: even if I consider it production-stable, my perfectionist mind can't live with the problems listed at TODO flags.
