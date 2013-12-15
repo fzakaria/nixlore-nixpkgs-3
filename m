@@ -1,17 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] MPV: new package
-Date: Sat, 14 Dec 2013 23:04:05 +0000
-Message-ID: <1381.c30593559@nixpkgs.nixlore.dev>
-In-Reply-To: <1381@nixpkgs.nixlore.dev>
-References: <1381@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] add love-0.9.0
+Date: Sun, 15 Dec 2013 06:26:34 +0000
+Message-ID: <1383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1381#issuecomment-30593559
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1383
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now the git pollution was solved!
+I also patch luajit.
 
-Also: even if I consider it production-stable, my perfectionist mind can't live with the problems listed at TODO flags.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1383
+base-commit: e5e30f9ec96b2a33b810f0989a181bf79d0db169
