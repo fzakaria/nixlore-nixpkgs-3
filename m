@@ -1,45 +1,60 @@
 From: =?utf-8?q?Carles_Pag=C3=A8s?= <cpages@aqsense.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] rabbitmq-server: update to 3.2.1
-Date: Mon, 16 Dec 2013 08:18:12 +0000
-Message-ID: <1388.patch.3dd9f61d0d81@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] rabbitmq-c: add version 0.4.1
+Date: Mon, 16 Dec 2013 08:18:13 +0000
+Message-ID: <1388.patch.e794dc6a2080@nixpkgs.nixlore.dev>
 In-Reply-To: <1388@nixpkgs.nixlore.dev>
 References: <1388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1388/commits/3dd9f61d0d81fd40c24f5a97e3cd66bc2d808250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1388/commits/e794dc6a2080e84339c0610d23f36fd517812491
 X-GitHub-Login: cpages
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/amqp/rabbitmq-server/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../libraries/rabbitmq-c/default.nix          | 21 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/development/libraries/rabbitmq-c/default.nix
 
-diff --git a/pkgs/servers/amqp/rabbitmq-server/default.nix b/pkgs/servers/amqp/rabbitmq-server/default.nix
-index 59788be15d11..c404a56aef23 100644
---- a/pkgs/servers/amqp/rabbitmq-server/default.nix
-+++ b/pkgs/servers/amqp/rabbitmq-server/default.nix
-@@ -4,11 +4,11 @@
- stdenv.mkDerivation rec {
-   name = "rabbitmq-server-${version}";
+diff --git a/pkgs/development/libraries/rabbitmq-c/default.nix b/pkgs/development/libraries/rabbitmq-c/default.nix
+new file mode 100644
+index 000000000000..84a7a9b4ccf7
+--- /dev/null
++++ b/pkgs/development/libraries/rabbitmq-c/default.nix
+@@ -0,0 +1,21 @@
++{ stdenv, fetchurl, cmake, openssl, popt, xmlto }:
++
++stdenv.mkDerivation rec {
++  version = "0.4.1";
++  name = "rabbitmq-c-${version}";
++
++  src = fetchurl {
++    name = "${name}.tar.gz";
++    url = "https://github.com/alanxz/rabbitmq-c/releases/download/v${version}/${name}.tar.gz";
++    sha256 = "01m4n043hzhhxky8z67zj3r4gbg3mwcqbwqr9nms9lqbfaa70x93";
++  };
++
++  buildInputs = [ cmake openssl popt xmlto ];
++
++  meta = {
++    description = "RabbitMQ C AMQP client library";
++    homepage = https://github.com/alanxz/rabbitmq-c;
++    license = with stdenv.lib.licenses; mit;
++    platforms = with stdenv.lib.platforms; linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index be875c2a88e9..129d9364de94 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5575,6 +5575,8 @@ let
  
--  version = "3.0.3";
-+  version = "3.2.1";
+   qwt = callPackage ../development/libraries/qwt {};
  
-   src = fetchurl {
-     url = "http://www.rabbitmq.com/releases/rabbitmq-server/v${version}/${name}.tar.gz";
--    sha256 = "07mp57xvszdrlgw8rgn9r9dpa6vdqdjk7f1dyh6a9sdg8s9fby38";
-+    sha256 = "0j9yx64sdgkv0h20zjs65aa2ag6wwv50i6hd3x69m0cc6shzcc0f";
-   };
++  rabbitmq-c = callPackage ../development/libraries/rabbitmq-c {};
++
+   readline = readline6;
  
-   buildInputs =
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
-       patchShebangs .
-     '';
- 
--  installFlags = "TARGET_DIR=$(out)/libexec/rabbitmq SBIN_DIR=$(out)/sbin MAN_DIR=$(out)/share/man";
-+  installFlags = "TARGET_DIR=$(out)/libexec/rabbitmq SBIN_DIR=$(out)/sbin MAN_DIR=$(out)/share/man DOC_INSTALL_DIR=$(out)/doc";
- 
-   preInstall =
-     ''
+   readline4 = callPackage ../development/libraries/readline/readline4.nix { };
