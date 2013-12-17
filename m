@@ -1,54 +1,40 @@
 From: "Arseniy Seroka" <ars.seroka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/13] Add haskell alsa-mixer lib
-Date: Tue, 17 Dec 2013 17:34:51 +0000
-Message-ID: <1392.patch.99e7215907e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/13] xmobar alsa support
+Date: Tue, 17 Dec 2013 17:34:52 +0000
+Message-ID: <1392.patch.68efd1a33263@nixpkgs.nixlore.dev>
 In-Reply-To: <1392@nixpkgs.nixlore.dev>
 References: <1392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1392/commits/99e7215907e046bc31aceeeba3efdbb51b418ff2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1392/commits/68efd1a33263d8b286d3beca52cc47f69bf052e5
 X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/haskell/alsa-mixer/default.nix      | 15 +++++++++++++++
- pkgs/top-level/haskell-packages.nix               |  2 ++
- 2 files changed, 17 insertions(+)
- create mode 100644 pkgs/development/libraries/haskell/alsa-mixer/default.nix
+ pkgs/applications/misc/xmobar/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/haskell/alsa-mixer/default.nix b/pkgs/development/libraries/haskell/alsa-mixer/default.nix
-new file mode 100644
-index 000000000000..4f9bd6f65d65
---- /dev/null
-+++ b/pkgs/development/libraries/haskell/alsa-mixer/default.nix
-@@ -0,0 +1,15 @@
-+{ cabal, alsaLib, alsaCore, extensibleExceptions, c2hs }:
-+
-+cabal.mkDerivation (self: {
-+  pname = "alsa-mixer";
-+  version = "0.1.2";
-+  sha256 = "081f3a62f83a269d72e0b0fac8bae8c81e9ec342d592fa25abe57f7206cf4414";
-+  buildDepends = [ extensibleExceptions alsaCore c2hs ];
-+  pkgconfigDepends = [ alsaLib ];
-+  meta = {
-+    homepage = "http://hackage.haskell.org/package/alsa-mixer";
-+    description = "This package provides bindings to the ALSA simple mixer API.";
-+    license = self.stdenv.lib.licenses.bsd3;
-+    platforms = self.stdenv.lib.platforms.linux;
-+  };
-+})
-diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index f00ac2465462..7efc0848c580 100644
---- a/pkgs/top-level/haskell-packages.nix
-+++ b/pkgs/top-level/haskell-packages.nix
-@@ -530,6 +530,8 @@ let result = let callPackage = x : y : modifyPrio (newScope result.finalReturn x
+diff --git a/pkgs/applications/misc/xmobar/default.nix b/pkgs/applications/misc/xmobar/default.nix
+index 7d4d2715d04a..8ea034227d28 100644
+--- a/pkgs/applications/misc/xmobar/default.nix
++++ b/pkgs/applications/misc/xmobar/default.nix
+@@ -1,5 +1,5 @@
+ { cabal, filepath, libXrandr, mtl, parsec, regexCompat, stm, time
+-, utf8String, wirelesstools, X11, X11Xft
++, utf8String, wirelesstools, X11, X11Xft, alsaCore, alsaMixer
+ }:
  
-   alsaCore = callPackage ../development/libraries/haskell/alsa-core {};
- 
-+  alsaMixer = callPackage ../development/libraries/haskell/alsa-mixer {};
-+
-   alsaPcm = callPackage ../development/libraries/haskell/alsa-pcm {};
- 
-   amqp = callPackage ../development/libraries/haskell/amqp {};
+ cabal.mkDerivation (self: {
+@@ -11,8 +11,8 @@ cabal.mkDerivation (self: {
+   buildDepends = [
+     filepath mtl parsec regexCompat stm time utf8String X11 X11Xft
+   ];
+-  extraLibraries = [ libXrandr wirelesstools ];
+-  configureFlags = "-fwith_xft -fwith_iwlib";
++  extraLibraries = [ libXrandr wirelesstools alsaCore alsaMixer ];
++  configureFlags = "-fwith_xft -fwith_iwlib -fwith_alsa";
+   meta = {
+     homepage = "http://projects.haskell.org/xmobar/";
+     description = "A Minimalistic Text Based Status Bar";
