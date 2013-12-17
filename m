@@ -1,51 +1,23 @@
-From: "Jonas Hoersch" <jonas@chaoflow.net>
+From: "coroa" <coroa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] network-manager-applet: re-do schema generation
-Date: Tue, 17 Dec 2013 10:21:11 +0000
-Message-ID: <1391.patch.5125b986021a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] network-manager-applet: re-do schema generation
+Date: Tue, 17 Dec 2013 10:28:31 +0000
+Message-ID: <1391.c30740203@nixpkgs.nixlore.dev>
 In-Reply-To: <1391@nixpkgs.nixlore.dev>
 References: <1391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1391/commits/5125b986021a01e36a77af13bf1b61c07246e3c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1391#issuecomment-30740203
 X-GitHub-Login: coroa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes #1355. partial revert of f4d4e12c (introduced by #1313).
+don't apply yet. the issue is a bit deeper than that. 
 
-meta.priority is set to 6 (lower priority than standard) to resolve the
-conflict of an exported gschemas.compiled for evince as for nm-applet.
-this linked file is NOT consulted, as both binaries are wrapped to look
-for their schemas in their nix store path first.
+i now get a collision:
+building path(s) `/nix/store/i171cakbqz8a2rr98pi84z2gan4dmmxd-user-environment'
+collision between`/nix/store/mnr99pk7xa35dngrc4psh5kb1qq7f9h5-network-manager-applet-0.9.8.4/share/glib-2.0/schemas/gschemas.compiled' and `/nix/store/7zsxr8n0qifnnsfaqqza8rq1xk87ncm0-evince-3.6.1/share/glib-2.0/schemas/gschemas.compiled'; use`nix-env --set-flag priority NUMBER PKGNAME' to change the priority of one of the conflicting packages
+builder for `/nix/store/iixa4ja5w6nf7sak8lhm75rn1cnnwf7x-user-environment.drv' failed with exit code 255
+error: build of`/nix/store/iixa4ja5w6nf7sak8lhm75rn1cnnwf7x-user-environment.drv' failed
 
-a better fix would avoid already avoid linking those gschemas.compiled
-files into the environment.
----
- pkgs/tools/networking/network-manager-applet/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/networking/network-manager-applet/default.nix b/pkgs/tools/networking/network-manager-applet/default.nix
-index 4f72c0e294f2..511a69a858d8 100644
---- a/pkgs/tools/networking/network-manager-applet/default.nix
-+++ b/pkgs/tools/networking/network-manager-applet/default.nix
-@@ -33,9 +33,6 @@ stdenv.mkDerivation rec {
-     ''CFLAGS=-DMOBILE_BROADBAND_PROVIDER_INFO=\"${mobile_broadband_provider_info}/share/mobile-broadband-provider-info/serviceproviders.xml\"''
-   ];
- 
--  preFixup = ''
--    rm $out/share/glib-2.0/schemas/gschemas.compiled'';
--
-   postInstall = ''
-     mkdir -p $out/etc/NetworkManager/VPN
-     ln -s ${networkmanager_openvpn}/etc/NetworkManager/VPN/nm-openvpn-service.name $out/etc/NetworkManager/VPN/nm-openvpn-service.name
-@@ -62,5 +59,9 @@ stdenv.mkDerivation rec {
-     license = licenses.gpl2;
-     maintainers = with maintainers; [ phreedom urkud rickynils ];
-     platforms = platforms.linux;
-+
-+    # resolve collision between evince and nm-applet for
-+    # gschemas.compiled
-+    priority = 6;
-   };
- }
+how can i switch off linking the schemas in the environment?? it is not necessary, as both apps evince and nm-applet are wrapped with an appropriate setting of XDG_DATA_DIRS anyway.
