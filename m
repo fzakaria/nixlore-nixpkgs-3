@@ -1,15 +1,17 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "orbitz" <orbitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] Merge branch 'master' of https://github.com/NixOS/nixpkgs
-Date: Tue, 17 Dec 2013 17:35:03 +0000
-Message-ID: <1392.patch.0232f83ef279@nixpkgs.nixlore.dev>
-In-Reply-To: <1392@nixpkgs.nixlore.dev>
-References: <1392@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] Add opam 1.1.0
+Date: Tue, 17 Dec 2013 22:22:50 +0000
+Message-ID: <1393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1392/commits/0232f83ef2790ad2765f1964ab8241209c0fdb4e
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1393
+X-GitHub-Login: orbitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 0232f83ef2790ad2765f1964ab8241209c0fdb4e is a merge and has no patch of its own.]
+This updates to 1.1.0, the latest version of opam.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1393
+base-commit: 7129ba057bf7e3e5e8e19df4538934d63e1fd895
