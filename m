@@ -1,39 +1,38 @@
 From: "Dries Van Daele" <dries_van_daele@telenet.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] swi prolog version bump
-Date: Wed, 18 Dec 2013 13:51:33 +0000
-Message-ID: <1396.patch.fa56c60fe91b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] brought mpc up to date
+Date: Wed, 18 Dec 2013 13:51:34 +0000
+Message-ID: <1396.patch.d1eb4c9c5ac4@nixpkgs.nixlore.dev>
 In-Reply-To: <1396@nixpkgs.nixlore.dev>
 References: <1396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1396/commits/fa56c60fe91b4b350e8c00e50f15bd7d80e2178c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1396/commits/d1eb4c9c5ac4d226eda0a7289725b2ddeb0c7b3e
 X-GitHub-Login: DriesVanDaele
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/swi-prolog/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/audio/mpc/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/swi-prolog/default.nix b/pkgs/development/compilers/swi-prolog/default.nix
-index a2dae290f447..77069a8c02b3 100644
---- a/pkgs/development/compilers/swi-prolog/default.nix
-+++ b/pkgs/development/compilers/swi-prolog/default.nix
-@@ -3,14 +3,14 @@
-    fontconfig }:
+diff --git a/pkgs/applications/audio/mpc/default.nix b/pkgs/applications/audio/mpc/default.nix
+index bd21550a64cf..08cc53a3242d 100755
+--- a/pkgs/applications/audio/mpc/default.nix
++++ b/pkgs/applications/audio/mpc/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, mpd_clientlib }:
  
- let
--  version = "6.4.1";
-+  version = "6.6.1";
- in
- stdenv.mkDerivation {
-   name = "swi-prolog-${version}";
+ stdenv.mkDerivation rec {
+-  version = "0.23";
++  version = "0.25";
+   name = "mpc-${version}";
  
    src = fetchurl {
-     url = "http://www.swi-prolog.org/download/stable/src/pl-${version}.tar.gz";
--    sha256 = "1szqqwypqfd0qr3sk0qlip1ar22kpqgba6b44klmr1aag0lrahs8";
-+    sha256 = "033b7z60jd1907p9idaa3xzbid2aadhqcdwsa2g9c1c7q8fj1gy8";
+-    url = "http://www.musicpd.org/download/mpc/0/${name}.tar.bz2";
+-    sha256 = "1ir96wfgq5qfdd2s06zfycv38g3bhn3bpndwx9hwf1w507rvifi9";
++    url = "http://www.musicpd.org/download/mpc/0/${name}.tar.xz";
++    sha256 = "095gmik5vrnab5a1g92qiznn48w7499fr0gldp3s6xd26kvs9kvh";
    };
- 
-   buildInputs = [gmp readline openssl libjpeg unixODBC libXinerama
+ 	
+   buildInputs = [ mpd_clientlib ]; 
