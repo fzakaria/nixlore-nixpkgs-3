@@ -1,15 +1,18 @@
-From: "ocharles" <ocharles@users.noreply.github.com>
+From: "DriesVanDaele" <DriesVanDaele@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PostgreSQL service overrides 'authentication' option
-Date: Wed, 18 Dec 2013 10:54:24 +0000
-Message-ID: <1395.c30832583@nixpkgs.nixlore.dev>
-In-Reply-To: <1395@nixpkgs.nixlore.dev>
-References: <1395@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] added package dsharp
+Date: Wed, 18 Dec 2013 13:51:31 +0000
+Message-ID: <1396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1395#issuecomment-30832583
-X-GitHub-Login: ocharles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1396
+X-GitHub-Login: DriesVanDaele
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Aha, I didn't know about that! What do you think about adding a mention of that to the documentation for this option?
+dsharp is a CNF to d-DNNF compiler
+also version bumped swi-prolog.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1396
+base-commit: 5729457d50350fae4c2a0426e7e7574cc6a2b5d4
