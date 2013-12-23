@@ -1,81 +1,175 @@
 From: "Song Wenwu" <iyzsong@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] add parole 0.5.4
-Date: Mon, 23 Dec 2013 15:51:45 +0000
-Message-ID: <1403.patch.0596f3074bb2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] gstreamer: update to 1.2.2, add myself as maintainer
+Date: Mon, 23 Dec 2013 15:51:46 +0000
+Message-ID: <1403.patch.9a3e183080e0@nixpkgs.nixlore.dev>
 In-Reply-To: <1403@nixpkgs.nixlore.dev>
 References: <1403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1403/commits/0596f3074bb27f1473b3a2b0492ce9143fc308c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1403/commits/9a3e183080e0dee9ad9b4d55ddc4aaffba395436
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/xfce/applications/parole.nix | 43 ++++++++++++++++++++++
- pkgs/desktops/xfce/default.nix             |  1 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/desktops/xfce/applications/parole.nix
+ pkgs/development/libraries/gstreamer/bad/default.nix   | 5 +++--
+ pkgs/development/libraries/gstreamer/base/default.nix  | 5 +++--
+ pkgs/development/libraries/gstreamer/core/default.nix  | 5 +++--
+ pkgs/development/libraries/gstreamer/good/default.nix  | 5 +++--
+ pkgs/development/libraries/gstreamer/libav/default.nix | 5 +++--
+ pkgs/development/libraries/gstreamer/ugly/default.nix  | 5 +++--
+ 6 files changed, 18 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/desktops/xfce/applications/parole.nix b/pkgs/desktops/xfce/applications/parole.nix
-new file mode 100644
-index 000000000000..c1a4ecd787d8
---- /dev/null
-+++ b/pkgs/desktops/xfce/applications/parole.nix
-@@ -0,0 +1,43 @@
-+{ stdenv, fetchurl, makeWrapper, pkgconfig, intltool, gst_all_1
-+, gtk, dbus_glib, libxfce4ui, libxfce4util, xfconf
-+, taglib, libnotify
-+, withGstPlugins ? true
-+}:
-+
-+stdenv.mkDerivation rec {
-+  p_name  = "parole";
-+  ver_maj = "0.5";
-+  ver_min = "4";
-+
-+  src = fetchurl {
-+    url = "mirror://xfce/src/apps/${p_name}/${ver_maj}/${name}.tar.bz2";
-+    sha256 = "1hxzqg9dfghrhvmnnccwwa4278fh2awkcqy89sla05m08mxvvx60";
-+  };
-+  name = "${p_name}-${ver_maj}.${ver_min}";
-+
-+  nativeBuildInputs = [ pkgconfig intltool ];
-+
-+  buildInputs = [
-+    makeWrapper gst_all_1.gst-plugins-base
-+    gtk dbus_glib libxfce4ui libxfce4util xfconf
-+    taglib libnotify
-+  ];
-+
-+  configureFlags = [ "--with-gstreamer=1.0" ];
-+
-+  postInstall = stdenv.lib.optionalString withGstPlugins ''
-+    wrapProgram "$out/bin/parole" --prefix \
-+      GST_PLUGIN_PATH ":" ${stdenv.lib.concatStringsSep ":"
-+        (map (s: s+"/lib/gstreamer-1.0") (with gst_all_1; [
-+          gst-plugins-base gst-plugins-good
-+          gst-plugins-bad gst-plugins-ugly
-+          gst-libav
-+        ])) }
-+  '';
-+
-+  meta = {
-+    homepage = "http://goodies.xfce.org/projects/applications/${p_name}";
-+    description = "Modern simple media player";
-+    platforms = stdenv.lib.platforms.linux;
-+  };
-+}
-diff --git a/pkgs/desktops/xfce/default.nix b/pkgs/desktops/xfce/default.nix
-index ede7ffb6c49c..b9c84cf95e28 100644
---- a/pkgs/desktops/xfce/default.nix
-+++ b/pkgs/desktops/xfce/default.nix
-@@ -41,6 +41,7 @@ xfce_self = rec { # the lines are very long but it seems better than the even-od
+diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
+index 02f1cf89a5fd..f05408767a74 100644
+--- a/pkgs/development/libraries/gstreamer/bad/default.nix
++++ b/pkgs/development/libraries/gstreamer/bad/default.nix
+@@ -7,17 +7,18 @@
+ }:
  
-   gigolo          = callPackage ./applications/gigolo.nix { };
-   mousepad        = callPackage ./applications/mousepad.nix { };
-+  parole          = callPackage ./applications/parole.nix { };
-   ristretto       = callPackage ./applications/ristretto.nix { };
-   terminal        = xfce4terminal; # it has changed its name
-   xfce4mixer      = callPackage ./applications/xfce4-mixer.nix { };
+ stdenv.mkDerivation rec {
+-  name = "gst-plugins-bad-1.2.1";
++  name = "gst-plugins-bad-1.2.2";
+ 
+   meta = {
+     homepage = "http://gstreamer.freedesktop.org";
+     license = stdenv.lib.licenses.gpl2Plus;
+     platforms = stdenv.lib.platforms.linux;
++    maintainers = with stdenv.lib.maintainers; [ iyzsong ];
+   };
+ 
+   src = fetchurl {
+     url = "${meta.homepage}/src/gst-plugins-bad/${name}.tar.xz";
+-    sha256 = "f33e7c81fcb742fe50b73ad87ef8a4baa7d6b59c5002a10bf63c8dee22404929";
++    sha256 = "63e78db11b482d0529a0bde01e2ac23fd32c7cb99a5508b53ee4ca1051871b2c";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig python ];
+diff --git a/pkgs/development/libraries/gstreamer/base/default.nix b/pkgs/development/libraries/gstreamer/base/default.nix
+index fa5e7696c1ac..01a75ce52112 100644
+--- a/pkgs/development/libraries/gstreamer/base/default.nix
++++ b/pkgs/development/libraries/gstreamer/base/default.nix
+@@ -4,18 +4,19 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "gst-plugins-base-1.2.1";
++  name = "gst-plugins-base-1.2.2";
+ 
+   meta = {
+     description = "Base plugins and helper libraries";
+     homepage = "http://gstreamer.freedesktop.org";
+     license = stdenv.lib.licenses.lgpl2Plus;
+     platforms = stdenv.lib.platforms.linux;
++    maintainers = with stdenv.lib.maintainers; [ iyzsong ];
+   };
+ 
+   src = fetchurl {
+     url = "${meta.homepage}/src/gst-plugins-base/${name}.tar.xz";
+-    sha256 = "de2444a5c150d4e4b680364d7c0414cd8b015d95b305ff65d65a17683379532f";
++    sha256 = "fa90cf21eac0a77f9393100356aef99ae42072c31dc218d3ae2e7f86cd5ced69";
+   };
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/development/libraries/gstreamer/core/default.nix b/pkgs/development/libraries/gstreamer/core/default.nix
+index 6c33b91d6ee6..5e7548627fe2 100644
+--- a/pkgs/development/libraries/gstreamer/core/default.nix
++++ b/pkgs/development/libraries/gstreamer/core/default.nix
+@@ -3,18 +3,19 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "gstreamer-1.2.1";
++  name = "gstreamer-1.2.2";
+ 
+   meta = {
+     description = "Open source multimedia framework";
+     homepage = "http://gstreamer.freedesktop.org";
+     license = stdenv.lib.licenses.lgpl2Plus;
+     platforms = stdenv.lib.platforms.linux;
++    maintainers = with stdenv.lib.maintainers; [ iyzsong ];
+   };
+ 
+   src = fetchurl {
+     url = "${meta.homepage}/src/gstreamer/${name}.tar.xz";
+-    sha256 = "a4523d2471bca6cd0059a32e3b042f50faa4dadc6439852af8b43ca3f17d1fc9";
++    sha256 = "b9f12137ab663edc6c37429b38ca7911074b9c2a829267fe855d4e57d916a0b6";
+   };
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/development/libraries/gstreamer/good/default.nix b/pkgs/development/libraries/gstreamer/good/default.nix
+index 75af280b0afc..616f63d7da7f 100644
+--- a/pkgs/development/libraries/gstreamer/good/default.nix
++++ b/pkgs/development/libraries/gstreamer/good/default.nix
+@@ -7,17 +7,18 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "gst-plugins-good-1.2.1";
++  name = "gst-plugins-good-1.2.2";
+ 
+   meta = {
+     homepage = "http://gstreamer.freedesktop.org";
+     license = stdenv.lib.licenses.gpl2Plus;
+     platforms = stdenv.lib.platforms.linux;
++    maintainers = with stdenv.lib.maintainers; [ iyzsong ];
+   };
+ 
+   src = fetchurl {
+     url = "${meta.homepage}/src/gst-plugins-good/${name}.tar.xz";
+-    sha256 = "660fa02dbe01086fcf702d87acc0ba5dde2559d6a11ecf438874afe504c50517";
++    sha256 = "6c090f00e8e4588f12807bd9fbb06a03b84a512c93e84d928123ee4a42228a81";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig python ];
+diff --git a/pkgs/development/libraries/gstreamer/libav/default.nix b/pkgs/development/libraries/gstreamer/libav/default.nix
+index 72556d968029..956058227877 100644
+--- a/pkgs/development/libraries/gstreamer/libav/default.nix
++++ b/pkgs/development/libraries/gstreamer/libav/default.nix
+@@ -3,17 +3,18 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "gst-libav-1.2.1";
++  name = "gst-libav-1.2.2";
+ 
+   meta = {
+     homepage = "http://gstreamer.freedesktop.org";
+     license = stdenv.lib.licenses.lgpl2Plus;
+     platforms = stdenv.lib.platforms.linux;
++    maintainers = with stdenv.lib.maintainers; [ iyzsong ];
+   };
+ 
+   src = fetchurl {
+     url = "${meta.homepage}/src/gst-libav/${name}.tar.xz";
+-    sha256 = "fd152b7aec56ae76ad58b9759913a8bfe1792bdf64f260d0acaba75b75076676";
++    sha256 = "585eb7971006100ad771a852e07bd2f3e23bcc6eb0b1253a40b5a0e40e4e7418";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig python yasm ];
+diff --git a/pkgs/development/libraries/gstreamer/ugly/default.nix b/pkgs/development/libraries/gstreamer/ugly/default.nix
+index 60bf519a76c7..8dafbf013f37 100644
+--- a/pkgs/development/libraries/gstreamer/ugly/default.nix
++++ b/pkgs/development/libraries/gstreamer/ugly/default.nix
+@@ -5,17 +5,18 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "gst-plugins-ugly-1.2.1";
++  name = "gst-plugins-ugly-1.2.2";
+ 
+   meta = {
+     homepage = "http://gstreamer.freedesktop.org";
+     license = stdenv.lib.licenses.lgpl2Plus;
+     platforms = stdenv.lib.platforms.linux;
++    maintainers = with stdenv.lib.maintainers; [ iyzsong ];
+   };
+ 
+   src = fetchurl {
+     url = "${meta.homepage}/src/gst-plugins-ugly/${name}.tar.xz";
+-    sha256 = "35ae5d45de54827604e24f57f54ab30a5ab2245b4c4120977273eb11d19c2395";
++    sha256 = "4b6aac272a5be0d68f365ef6fba0f829fc5c1d1d601bb4dd9e85f5289b2b56c3";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig python ];
