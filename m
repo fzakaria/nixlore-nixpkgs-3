@@ -1,40 +1,31 @@
-From: "bluescreen303" <bluescreen303@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Keyboard stopped working in init ramdisk
-Date: Mon, 23 Dec 2013 17:37:34 +0000
-Message-ID: <1405.c31132454@nixpkgs.nixlore.dev>
+Date: Mon, 23 Dec 2013 18:34:28 +0000
+Message-ID: <1405.c31135795@nixpkgs.nixlore.dev>
 In-Reply-To: <1405@nixpkgs.nixlore.dev>
 References: <1405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1405#issuecomment-31132454
-X-GitHub-Login: bluescreen303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1405#issuecomment-31135795
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-since kernel 3.5, I needed the hid-generic module instead of usbhid
+I have hid_generic in my module list already because I need hid_microsoft for my keyboard, too:
 
-Peter Simons notifications@github.com writes:
+```
+# nixos-option boot.initrd.kernelModules
+[ "xhci_hcd" "ehci_pci" "ahci" "hid_microsoft" "dm_mod" ]
 
-> I use a LUKS-encrypted root partition, which means that the init ram
-> disk asks me for a pass phrase to mount the root disk for
-> booting. Unfortunately, my keyboard no longer works in the init ram
-> disk. This happened within the last 100 commits or so, but I'm not
-> sure what caused it. The symptons are easy to describe: the machine
-> boots just fine up to the point where it asks for my pass phrase, and
-> then no amount of typing and/or hitting Enter does have any effect.
-> 
-> I observed this with both an external USB keyboard (on my workstation)
-> and a built-in keyboard (on my laptop).
-> 
-> Does anyone have any idea how to debug this? My `hardware-configuration.nix` file says:
-> 
-> ```
->   boot.initrd.kernelModules = [ "xhci_hcd" "ehci_pci" "ahci" "usb_storage" ];
->   boot.kernelModules = [ "kvm-intel" ];
-> ```
-> 
-> ---
-> 
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/issues/1405
+# nixos-option boot.initrd.availableKernelModules
+[ "md_mod" "raid0" "raid1" "raid456" "ext2" "ext3" "ext4" "dm_mod"
+"dm_crypt" "cryptd" "aes" "aes_generic" "blowfish" "twofish"
+"serpent" "cbc" "xts" "lrw" "sha1" "sha256" "sha512" "aes_x86_64"
+"ahci" "sata_nv" "sata_via" "sata_sis" "sata_uli" "ata_piix"
+"pata_marvell" "sd_mod" "sr_mod" "ide_cd" "ide_disk" "ide_generic"
+"uhci_hcd" "ehci_hcd" "ehci_pci" "ohci_hcd" "xhci_hcd" "usbhid"
+"hid_generic" "unix" "pcips2" "xtkbd" "scsi_wait_scan" ]
+```
+
+I know for sure that the systems still works with Nixpkgs version 9131b45db45c2a2807f92a52f6cb23ea59c22578. At some point after that, it broke for me.
