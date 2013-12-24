@@ -1,19 +1,22 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Change pmount download address and add platforms
-Date: Tue, 24 Dec 2013 10:29:06 +0000
-Message-ID: <1406.c31166712@nixpkgs.nixlore.dev>
-In-Reply-To: <1406@nixpkgs.nixlore.dev>
-References: <1406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Aegisub: New Package
+Date: Tue, 24 Dec 2013 10:30:36 +0000
+Message-ID: <1400.c31166760@nixpkgs.nixlore.dev>
+In-Reply-To: <1400@nixpkgs.nixlore.dev>
+References: <1400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1406#issuecomment-31166712
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1400#issuecomment-31166760
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @edolstra old habits, thanks for the tip about udisks. Pmount seems to be used by pam_usb, so this commit may still be useful for someone.
+Hi. About your TODOs:
 
-pmount is also simpler…
+```
+# TODO: parametrize lua version
+# TODO: parametrize wxGTK version
+```
 
-After all, neither of two udisks services is on-by-default in NixOS.
+That is generally handled by not taking a version specific input such as "lua5_1" as function parameter, but instead take "lua" and then pass "lua = lua5_1" (or whatever) to the function when called from all-packages.nix.
