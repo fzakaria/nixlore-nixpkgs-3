@@ -1,17 +1,17 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Adding IntelliJ IDEA13 Community and Ultimate
-Date: Wed, 25 Dec 2013 19:19:44 +0000
-Message-ID: <1336.c31204018@nixpkgs.nixlore.dev>
-In-Reply-To: <1336@nixpkgs.nixlore.dev>
-References: <1336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windowManager.xmonad: Make it configurable and extensible.
+Date: Wed, 25 Dec 2013 19:24:40 +0000
+Message-ID: <1366.c31204080@nixpkgs.nixlore.dev>
+In-Reply-To: <1366@nixpkgs.nixlore.dev>
+References: <1366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1336#issuecomment-31204018
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1366#issuecomment-31204080
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor, doh! Of course they should be in the wrapper PATH.
+Looks good to me.
 
-The only thing I can add to the system attribute discussion is that this expr doesn't care about windows or osx, which it could since it uses the binary releases for both community and ultimate.
+Maybe add a "type = types.bool" for "enableContribAndExtras" option?
