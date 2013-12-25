@@ -1,21 +1,26 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Aegisub: New Package
-Date: Wed, 25 Dec 2013 16:03:57 +0000
-Message-ID: <1400.c31201350@nixpkgs.nixlore.dev>
-In-Reply-To: <1400@nixpkgs.nixlore.dev>
-References: <1400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add kippo SSH honeypot service.
+Date: Wed, 25 Dec 2013 18:22:01 +0000
+Message-ID: <1407.c31203218@nixpkgs.nixlore.dev>
+In-Reply-To: <1407@nixpkgs.nixlore.dev>
+References: <1407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1400#issuecomment-31201350
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1407#issuecomment-31203218
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh boy! I have forget testing and including PulseAudio.
+On Wed, Dec 25, 2013 at 3:58 PM, Bjørn Forsman notifications@github.comwrote:
 
-In fact, the Aegisub wikipage (http://devel.aegisub.org/wiki/Build/Deps) just says that at least one of Alsa, OpenAL, Portaudio, PulseAudio is needed to audio support.
-
-I will test that things here, too.
-
-UPDATE: OK, now it has all possible audio support.
+> Maybe use "${pkgs.iptables}/sbin/iptables" instead of just "iptables" so
+> that the services doesn't depend on iptables being in PATH?
+> 
+> Reply to this email directly or view it on GitHubhttps://github.com/NixOS/nixpkgs/pull/1407#issuecomment-31200509
+> .
+> 
+> This is just an example. There's no need using ${iptables}/sbin/iptables in
+> 
+> ``` services.firewall.extraCommands```.
+> ```
