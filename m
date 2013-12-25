@@ -1,15 +1,15 @@
-From: "the-kenny" <the-kenny@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] windowManager.xmonad: Make it configurable and extensible.
-Date: Wed, 25 Dec 2013 20:29:20 +0000
-Message-ID: <1366.c31204848@nixpkgs.nixlore.dev>
-In-Reply-To: <1366@nixpkgs.nixlore.dev>
-References: <1366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add targetcli-fb as well as necessary dependencies
+Date: Wed, 25 Dec 2013 20:30:51 +0000
+Message-ID: <1394.c31204863@nixpkgs.nixlore.dev>
+In-Reply-To: <1394@nixpkgs.nixlore.dev>
+References: <1394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1366#issuecomment-31204848
-X-GitHub-Login: the-kenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1394#issuecomment-31204863
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wait, another small addition suggested by @aristidb is incoming...
+Right
