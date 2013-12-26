@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] New package : cinnamons-settings-daemon and dependencies
-Date: Thu, 26 Dec 2013 11:41:15 +0000
-Message-ID: <1358.c31218797@nixpkgs.nixlore.dev>
-In-Reply-To: <1358@nixpkgs.nixlore.dev>
-References: <1358@nixpkgs.nixlore.dev>
+Subject: Re: XFCE auto mounting stopped working
+Date: Thu, 26 Dec 2013 11:55:51 +0000
+Message-ID: <1398.c31219089@nixpkgs.nixlore.dev>
+In-Reply-To: <1398@nixpkgs.nixlore.dev>
+References: <1398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1358#issuecomment-31218797
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1398#issuecomment-31219089
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, sure. The author seems to have abandoned Nix(OS) (looks like after a few other distros with similar stories), but I think some people here are still interested in Cinnamon. I just recently had very little time/energy for nix-related stuff, unfortunately.
+I'll try with recent master, need to fix #1355 first and upgrade. Probably in begining of 2014.
