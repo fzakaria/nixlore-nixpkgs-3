@@ -1,36 +1,40 @@
 From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] Update python-dateutil from 2.1 -> 2.2
-Date: Sat, 28 Dec 2013 07:50:49 +0000
-Message-ID: <1415.patch.09f97f0304d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] Update python3 from 3.3.2 -> 3.3.3
+Date: Sat, 28 Dec 2013 07:50:50 +0000
+Message-ID: <1415.patch.7c90a40225c7@nixpkgs.nixlore.dev>
 In-Reply-To: <1415@nixpkgs.nixlore.dev>
 References: <1415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1415/commits/09f97f0304d93873816210f52cecb59d1acdda53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1415/commits/7c90a40225c796affa04a6df6a104920b4519157
 X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 4 ++--
+ pkgs/development/interpreters/python/3.3/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 74eef17950f2..c16ddb17a659 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1273,11 +1273,11 @@ pythonPackages = modules // import ./python-packages-generated.nix {
+diff --git a/pkgs/development/interpreters/python/3.3/default.nix b/pkgs/development/interpreters/python/3.3/default.nix
+index 509249b7f240..36cb8158506f 100644
+--- a/pkgs/development/interpreters/python/3.3/default.nix
++++ b/pkgs/development/interpreters/python/3.3/default.nix
+@@ -17,7 +17,7 @@ with stdenv.lib;
  
+ let
+   majorVersion = "3.3";
+-  version = "${majorVersion}.2";
++  version = "${majorVersion}.3";
  
-   dateutil = buildPythonPackage (rec {
--    name = "dateutil-2.1";
-+    name = "dateutil-2.2";
+   buildInputs = filter (p: p != null) [
+     zlib bzip2 gdbm sqlite db4 readline ncurses openssl tcl tk libX11 xproto
+@@ -29,7 +29,7 @@ stdenv.mkDerivation {
  
-     src = fetchurl {
-       url = "http://pypi.python.org/packages/source/p/python-dateutil/python-${name}.tar.gz";
--      sha256 = "1vlx0lpsxjxz64pz87csx800cwfqznjyr2y7nk3vhmzhkwzyqi2c";
-+      sha256 = "0s74ad6r789810s10dxgvaf48ni6adac2icrdad34zxygqq6bj7f";
-     };
+   src = fetchurl {
+     url = "http://www.python.org/ftp/python/${version}/Python-${version}.tar.bz2";
+-    sha256 = "16myvina7nakyyg7r5gnjyydk8bzar988vmxsw2k485w5gz04wpp";
++    sha256 = "1jwd9pw7vx6xpjyi7iv5j3rwwkf3vzrwj36kcj1qh8zn2avfj9p5";
+   };
  
-     propagatedBuildInputs = [ pythonPackages.six ];
+   NIX_LDFLAGS = stdenv.lib.optionalString stdenv.isLinux "-lgcc_s";
