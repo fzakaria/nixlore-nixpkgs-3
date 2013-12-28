@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Update python libraries so ipython3 works
-Date: Sat, 28 Dec 2013 20:06:01 +0000
-Message-ID: <1415.closed.1388261161@nixpkgs.nixlore.dev>
-In-Reply-To: <1415@nixpkgs.nixlore.dev>
-References: <1415@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update matplotlib to use buildPythonPackage
+Date: Sat, 28 Dec 2013 20:41:20 +0000
+Message-ID: <1416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1415
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1416
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I don't have a darwin machine so I wasn't able to test if this works under clang on OSX
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1416
+base-commit: 96a51da0828a0b997c2ad0e69c28db5b7dcf795e
