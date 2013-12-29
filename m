@@ -1,17 +1,17 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add kippo SSH honeypot service.
-Date: Sat, 28 Dec 2013 23:55:52 +0000
-Message-ID: <1407.c31307764@nixpkgs.nixlore.dev>
-In-Reply-To: <1407@nixpkgs.nixlore.dev>
-References: <1407@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Update kernels 3.10 and 3.11
+Date: Sun, 29 Dec 2013 00:38:38 +0000
+Message-ID: <1418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1407#issuecomment-31307764
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1418
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@offlinehacker : the config can be done like that, but the weird stuff is the filesystem (fs.pickle), data, utils, txtcmds, etc. It ends up being a lot of files and directories that should be editable and not in the read-only store.  That's why I decided to put much of it into /var/log and /var/lib, editable by the kippo user and group.
+Push the kernel minor version forward.
 
-Or were you talking about just moving kippo.cfg to etc?  That should be much easier.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1418
+base-commit: e860eef8f3ea3c340cc4598f8f47bb6354f15fe6
