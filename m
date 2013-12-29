@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hakellPackages_ghcHEAD doesn't build
-Date: Wed, 11 Dec 2013 15:35:44 +0000
-Message-ID: <822.closed.1386776144@nixpkgs.nixlore.dev>
-In-Reply-To: <822@nixpkgs.nixlore.dev>
-References: <822@nixpkgs.nixlore.dev>
+Subject: Re: Improve Python 3 support
+Date: Sun, 29 Dec 2013 09:13:38 +0000
+Message-ID: <789.c31313913@nixpkgs.nixlore.dev>
+In-Reply-To: <789@nixpkgs.nixlore.dev>
+References: <789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/822
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/789#issuecomment-31313913
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Yeah - those need to be fixed
