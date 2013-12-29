@@ -1,8 +1,8 @@
 From: "bluescreen303" <bluescreen303@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Updated btrfsprogs from 0.20-git -> 3.12
-Date: Sun, 29 Dec 2013 01:26:55 +0000
-Message-ID: <1419.closed.1388280415@nixpkgs.nixlore.dev>
+Date: Sun, 29 Dec 2013 01:27:03 +0000
+Message-ID: <1419.reopened.1388280423@nixpkgs.nixlore.dev>
 In-Reply-To: <1419@nixpkgs.nixlore.dev>
 References: <1419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
