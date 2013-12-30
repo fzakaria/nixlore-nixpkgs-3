@@ -1,16 +1,17 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Investigate system(3) without /bin/sh
-Date: Mon, 30 Dec 2013 16:21:22 +0000
-Message-ID: <1434@nixpkgs.nixlore.dev>
+Subject: Re: `cacert` package does not provide the CAcert root certificate
+Date: Mon, 30 Dec 2013 16:24:19 +0000
+Message-ID: <1429.c31353508@nixpkgs.nixlore.dev>
+In-Reply-To: <1429@nixpkgs.nixlore.dev>
+References: <1429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1434
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1429#issuecomment-31353508
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As can be seen in in #1424, there are occasional problems caused by the `/bin/sh` impurity. While removing it from the chroot or system completely would be a lot of work because of shebang scripts, it should be doable to at least make `system(3)` not rely on `/bin/sh`. I'll come up with an implementation and hopefully it will be acceptable to merge.
+The certificates are automatically extracted from the Firefox source tree (http://mxr.mozilla.org/mozilla-central/source/security/nss/lib/ckfw/builtins/certdata.txt?raw=1) using the mk-ca-bundle.pl utility in the curl source tree.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/1434
+There is little advantage to using https over http in fetchurl calls.
