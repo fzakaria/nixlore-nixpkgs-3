@@ -1,21 +1,15 @@
 From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] subversion: Update from 1.7.14 -> 1.8.5
-Date: Mon, 30 Dec 2013 16:28:14 +0000
-Message-ID: <1427.c31353738@nixpkgs.nixlore.dev>
-In-Reply-To: <1427@nixpkgs.nixlore.dev>
-References: <1427@nixpkgs.nixlore.dev>
+Subject: Re: Investigate system(3) without /bin/sh
+Date: Mon, 30 Dec 2013 16:35:55 +0000
+Message-ID: <1434.c31354182@nixpkgs.nixlore.dev>
+In-Reply-To: <1434@nixpkgs.nixlore.dev>
+References: <1434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1427#issuecomment-31353738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1434#issuecomment-31354182
 X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Subversion 1.8.x release notes say:
-
-```
-    * require serf as client-side http library (neon support removed) (r1349694)
-```
-
-So shouldn't this commit add a dependency on serf and drop the dependency on neon?
+Before you reinvent the wheel: https://gitorious.org/guix/guix/commit/5d4fd2671aaadc5b0b7e0c331fa5e2a1d7e5c4d8
