@@ -1,15 +1,21 @@
-From: "bluescreen303" <bluescreen303@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] network-interfaces: Add mtu setting support
-Date: Mon, 30 Dec 2013 08:53:45 +0000
-Message-ID: <1430.merged.1388393625@nixpkgs.nixlore.dev>
-In-Reply-To: <1430@nixpkgs.nixlore.dev>
-References: <1430@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] network-interfaces: Add the ability to create bond devices
+Date: Mon, 30 Dec 2013 11:44:35 +0000
+Message-ID: <1432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1430
-X-GitHub-Login: bluescreen303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1432
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3668970f7fb8c900d1210be28c90c44e0ef430eb.
+This patch adds support for the creations of new bond devices, aggregate
+pipes of physical devices for extra throughput or failover.
+
+Additionally, add better correction at the startup of a bridge
+of vlan interface (delete old, stale interfaces).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1432
+base-commit: 9203b12d2cea4667c969fd2896f94bb97b753b1a
