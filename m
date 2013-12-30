@@ -1,15 +1,16 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add chunksync package
-Date: Mon, 30 Dec 2013 14:08:01 +0000
-Message-ID: <1433.merged.1388412481@nixpkgs.nixlore.dev>
-In-Reply-To: <1433@nixpkgs.nixlore.dev>
-References: <1433@nixpkgs.nixlore.dev>
+Subject: Investigate system(3) without /bin/sh
+Date: Mon, 30 Dec 2013 16:21:22 +0000
+Message-ID: <1434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1433
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1434
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c9c52ee4f4294694d6778ee9006188d839735537.
+As can be seen in in #1424, there are occasional problems caused by the `/bin/sh` impurity. While removing it from the chroot or system completely would be a lot of work because of shebang scripts, it should be doable to at least make `system(3)` not rely on `/bin/sh`. I'll come up with an implementation and hopefully it will be acceptable to merge.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/1434
