@@ -1,16 +1,17 @@
-From: "bluescreen303" <bluescreen303@users.noreply.github.com>
+From: "DerGuteMoritz" <DerGuteMoritz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] network-interfaces: Add the ability to create bond devices
-Date: Mon, 30 Dec 2013 13:24:00 +0000
-Message-ID: <1432.c31345451@nixpkgs.nixlore.dev>
-In-Reply-To: <1432@nixpkgs.nixlore.dev>
-References: <1432@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add chunksync package
+Date: Mon, 30 Dec 2013 13:27:01 +0000
+Message-ID: <1433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1432#issuecomment-31345451
-X-GitHub-Login: bluescreen303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1433
+X-GitHub-Login: DerGuteMoritz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't really like the dependency on busybox here. (ifenslave)
-Aren't all busybox utilities just simplified copies of "real" utils?
+This adds a derivation for [ChunkSync](http://chunksync.florz.de/). Note that this is my very first Nix package so I hope I didn't do anything stupid!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1433
+base-commit: 5aa6c546dc445450aea72e6f7b1109e97f1af4d7
