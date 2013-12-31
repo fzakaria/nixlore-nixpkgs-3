@@ -1,18 +1,15 @@
-From: "bluescreen303" <bluescreen303@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] network-interfaces: Add the ability to create bond devices
-Date: Tue, 31 Dec 2013 08:08:51 +0000
-Message-ID: <1432.c31387212@nixpkgs.nixlore.dev>
-In-Reply-To: <1432@nixpkgs.nixlore.dev>
-References: <1432@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Adds happstack-fastcgi with patches. Upstream developer has been contacted
+Date: Tue, 31 Dec 2013 09:43:37 +0000
+Message-ID: <1436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1432#issuecomment-31387212
-X-GitHub-Login: bluescreen303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1436
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can probably use nix's multiple-outputs feature for this.
-That way you don't need a new derivation. Building the kernel will then give some kernel-3.x.y-tools output as a byproduct, which seems the nicest solution.
-
-Of course there's nothing wrong with busybox, but I only need that on an initrd, not on my normal system :)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1436
+base-commit: 5729457d50350fae4c2a0426e7e7574cc6a2b5d4
