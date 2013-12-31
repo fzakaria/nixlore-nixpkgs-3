@@ -1,15 +1,25 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ghcWithPackages collision with haskellPlatform
-Date: Tue, 31 Dec 2013 17:26:08 +0000
-Message-ID: <1438.c31403106@nixpkgs.nixlore.dev>
-In-Reply-To: <1438@nixpkgs.nixlore.dev>
-References: <1438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add fastcgi Haskell package
+Date: Tue, 31 Dec 2013 20:10:45 +0000
+Message-ID: <1435.c31409492@nixpkgs.nixlore.dev>
+In-Reply-To: <1435@nixpkgs.nixlore.dev>
+References: <1435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1438#issuecomment-31403106
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1435#issuecomment-31409492
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is a long and detailed discussion of this issue at: https://github.com/NixOS/nixpkgs/commit/d64917ad17277b8e16893ee31533ec2e33446fa7. The short answer is: replace ghcWithPackages with ghcWithPackagesOld for the time being.
+@peti  I've gotten several emails:
+'''
+Hi,
+
+The status of Hydra job nixpkgs:trunk:haskellPackages_ghc763_profiling.fastcgi.i686-linux is "Dependency failed".  For details, see
+
+  http://hydra.nixos.org/build/7570864
+
+Go forth and fix it.
+'''
+It seems the problem is in the ghc build (but if I'm reading that wrong, let me know). Should I remove the affected platforms from the package or just wait?
