@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Added Nexuiz-2.5.2.
-Date: Wed, 01 Jan 2014 14:58:41 +0000
-Message-ID: <1440.c31424068@nixpkgs.nixlore.dev>
-In-Reply-To: <1440@nixpkgs.nixlore.dev>
-References: <1440@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vim: enable support for Lua
+Date: Wed, 01 Jan 2014 15:33:33 +0000
+Message-ID: <1442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1440#issuecomment-31424068
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1442
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:beers:
+This patch makes Lua support in vim configurable by the option `config.vim.lua`, similar to the other supported interpreters.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1442
+base-commit: 506a30418125d69b22a7e52c1d9dbe5f3bb7450c
