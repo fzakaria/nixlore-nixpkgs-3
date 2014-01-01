@@ -1,17 +1,17 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] grsecurity improvements
-Date: Wed, 01 Jan 2014 20:48:42 +0000
-Message-ID: <1187.c31429941@nixpkgs.nixlore.dev>
-In-Reply-To: <1187@nixpkgs.nixlore.dev>
-References: <1187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add kippo SSH honeypot service.
+Date: Wed, 01 Jan 2014 21:27:01 +0000
+Message-ID: <1407.c31430642@nixpkgs.nixlore.dev>
+In-Reply-To: <1407@nixpkgs.nixlore.dev>
+References: <1407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1187#issuecomment-31429941
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1407#issuecomment-31430642
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat It's not a problem to compile gcc on a PaX-enabled kernel, that's what I did before it was properly PaX-marked.
+@offlinehacker: I had some git merge/re-merge problems, but I think it should be ok now. The kippo.cfg has been moved to /etc/kippo.cfg
 
-If not properly marked, gcc only segfaults under a PaX kernel when using precompiled headers, and AFAICT gcc does not use that feature when compiling itself.
+I had similar problems trying to make it a "standard" python package. I know this is not ideal, but should work for now. As I get more time, I'll move more of the path substitutions (/var/lib/kippo, /var/log/kippo, et. al.) into options and defaults.
