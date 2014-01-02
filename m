@@ -1,21 +1,19 @@
-From: "viric" <viric@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: pull a bug work-around from Arch (i686-only ATM)
-Date: Thu, 02 Jan 2014 09:33:07 +0000
-Message-ID: <1446.c31443336@nixpkgs.nixlore.dev>
-In-Reply-To: <1446@nixpkgs.nixlore.dev>
-References: <1446@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Allow the user to execute commands at the beginning of the X session.
+Date: Thu, 02 Jan 2014 10:41:09 +0000
+Message-ID: <1447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1446#issuecomment-31443336
-X-GitHub-Login: viric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1447
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Thu, Jan 02, 2014 at 01:29:57AM -0800, Eelco Dolstra wrote:
+The difference between xsession and xprofile is that xsession is exec'd and xprofile is sourced.
+So with xprofile all commands after sourcing will still be exectued. This allows for instance
+autostarting of applications while configuring the start of a window manager via configuration.nix.
 
-> Are you sure this only affects i686? The patch applies to sysdeps/x86_64...
-> 
-> I would just drop the conditional.
-
-I think they have some code shared for i686/x86_64, especially that of SIMD. :)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1447
+base-commit: fd343dc0c6a738df4e8faba1924c7c199e57737b
