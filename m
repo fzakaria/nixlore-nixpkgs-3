@@ -1,48 +1,31 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] networkmanager: register PPTP service
-Date: Thu, 02 Jan 2014 17:04:43 +0000
-Message-ID: <1452.patch.6f768bf47c75@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] networkmanager-pptp: fix checksum
+Date: Thu, 02 Jan 2014 17:04:44 +0000
+Message-ID: <1452.patch.28a593469f80@nixpkgs.nixlore.dev>
 In-Reply-To: <1452@nixpkgs.nixlore.dev>
 References: <1452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1452/commits/6f768bf47c754b8d4a484a443fbcaf33911faf93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1452/commits/28a593469f80ce8b5ee9f305fbc398cdb94849fa
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/networkmanager.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/tools/networking/network-manager/pptp.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
-index 62bf38e4e708..40c20aae4ef0 100644
---- a/nixos/modules/services/networking/networkmanager.nix
-+++ b/nixos/modules/services/networking/networkmanager.nix
-@@ -146,6 +146,9 @@ in {
-       { source = "${networkmanager_openconnect}/etc/NetworkManager/VPN/nm-openconnect-service.name";
-         target = "NetworkManager/VPN/nm-openconnect-service.name";
-       }
-+      { source = "${networkmanager_pptp}/etc/NetworkManager/VPN/nm-pptp-service.name";
-+        target = "NetworkManager/VPN/nm-pptp-service.name";
-+      }
-     ] ++ pkgs.lib.optional (cfg.appendNameservers == [] || cfg.insertNameservers == [])
-            { source = overrideNameserversScript;
-              target = "NetworkManager/dispatcher.d/02overridedns";
-@@ -155,6 +158,7 @@ in {
-         networkmanager_openvpn
-         networkmanager_vpnc
-         networkmanager_openconnect
-+        networkmanager_pptp
-         ];
+diff --git a/pkgs/tools/networking/network-manager/pptp.nix b/pkgs/tools/networking/network-manager/pptp.nix
+index dc2c800e7971..72180d95d0cc 100644
+--- a/pkgs/tools/networking/network-manager/pptp.nix
++++ b/pkgs/tools/networking/network-manager/pptp.nix
+@@ -8,7 +8,7 @@ stdenv.mkDerivation rec {
  
-     users.extraGroups = singleton {
-@@ -199,6 +203,7 @@ in {
-         networkmanager_openvpn
-         networkmanager_vpnc
-         networkmanager_openconnect
-+        networkmanager_pptp
-         ];
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/0.9/${pname}-${version}.tar.xz";
+-    sha256 = "7f46ea61376d13d03685eca3f26a26e0022f6e92e6f1fc356034ca9717eb6daa";
++    sha256 = "1s6wmznd6azvg028x8y3syniqy9j7nmx5j71w2wc6mk0f9pqzflp";
+   };
  
-     services.udev.packages = cfg.packages;
+   buildInputs = [ networkmanager pptp ppp ]
