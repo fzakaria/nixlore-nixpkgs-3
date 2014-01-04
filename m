@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: pull a bug work-around from Arch (i686-only ATM)
-Date: Sat, 04 Jan 2014 10:56:18 +0000
-Message-ID: <1446.closed.1388832978@nixpkgs.nixlore.dev>
-In-Reply-To: <1446@nixpkgs.nixlore.dev>
-References: <1446@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] add SuperCollider 3.6.6
+Date: Sat, 04 Jan 2014 13:48:48 +0000
+Message-ID: <1457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1446
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1457
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+build fine, but not tested
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1457
+base-commit: f6d51f7717cffd8b220ce02498db8b8359b5964c
