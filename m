@@ -1,35 +1,21 @@
-From: "Thomas Tuegel" <ttuegel@gmail.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] texlive-beamer: bump to version 3.24
-Date: Sun, 05 Jan 2014 15:02:37 +0000
-Message-ID: <1460.patch.17d02b49e31c@nixpkgs.nixlore.dev>
-In-Reply-To: <1460@nixpkgs.nixlore.dev>
-References: <1460@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Configurable FFmpeg expression, fdk-aac library, license fixes
+Date: Sun, 05 Jan 2014 15:10:40 +0000
+Message-ID: <1461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1460/commits/17d02b49e31c96600aada208f5ca68c191d58956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1461
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/typesetting/tex/texlive/beamer.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+These commits do several things:
+- Add `ffmpeg_configurable`, a configurable expression for FFmpeg styled after `vim_configurable`. Otherwise, it's difficult to configure an FFmpeg expression for users who want the command line tool in their environment.
+- Add the `fdk-aac` library, a high-quality AAC codec implementation from Android.
+- Allow `ffmpeg_2` and `ffmpeg_configurable` to use the `fdk-aac` library. This is disabled by default because:
+- FFmpeg is GPLv2+ unless `fdk-aac` or `faac` are enabled, in which case it is non-free and unredistributable.
 
-diff --git a/pkgs/tools/typesetting/tex/texlive/beamer.nix b/pkgs/tools/typesetting/tex/texlive/beamer.nix
-index bf9079ab1046..4cb03e7d2c54 100644
---- a/pkgs/tools/typesetting/tex/texlive/beamer.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/beamer.nix
-@@ -1,9 +1,9 @@
- args: with args;
- rec {
--  name = "texlive-beamer-2012";
-+  name = "texlive-beamer-2013";
-   src = fetchurl {
--    url = mirror://debian/pool/main/l/latex-beamer/latex-beamer_3.10.orig.tar.gz;
--    sha256 = "1vk7nr1lxinyj941nz5xzcpzircd60s8sgmq7jd2gqmf5ynd27nx";
-+    url = mirror://debian/pool/main/l/latex-beamer/latex-beamer_3.24.orig.tar.gz;
-+    sha256 = "0rzjlbs67kzmvlh7lwga4yxgddvrvfkkhhx1ajdn4lqy2w9zxiv8";
-   };
- 
-   buildInputs = [texLive];
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1461
+base-commit: 1d11a242b3b6ecc7698483891f4c8b72124bf148
