@@ -1,88 +1,85 @@
 From: "Tomasz Kontusz" <tomasz.kontusz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] Bump libwnck3 and pygobject3, and enable introspection
-Date: Sun, 05 Jan 2014 23:05:39 +0000
-Message-ID: <1462.patch.14eba9f3f923@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] Add d-feet, a DBus debugger
+Date: Sun, 05 Jan 2014 23:05:40 +0000
+Message-ID: <1462.patch.a504b97e3e02@nixpkgs.nixlore.dev>
 In-Reply-To: <1462@nixpkgs.nixlore.dev>
 References: <1462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1462/commits/14eba9f3f9231a4a4656e66826bc5fdeb9224bc1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1462/commits/a504b97e3e02f9a19cc45724709b9c4d71e3f2b8
 X-GitHub-Login: ktosiek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libwnck/3.x.nix           | 10 +++++-----
- .../libwnck/install_introspection_to_prefix.patch    | 12 ++++++++++++
- pkgs/development/python-modules/pygobject/3.nix      | 10 ++++------
- 3 files changed, 21 insertions(+), 11 deletions(-)
- create mode 100644 pkgs/development/libraries/libwnck/install_introspection_to_prefix.patch
+ .../development/tools/misc/d-feet/default.nix | 43 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  5 +++
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/d-feet/default.nix
 
-diff --git a/pkgs/development/libraries/libwnck/3.x.nix b/pkgs/development/libraries/libwnck/3.x.nix
-index 17393fab0745..6c6c0812c43c 100644
---- a/pkgs/development/libraries/libwnck/3.x.nix
-+++ b/pkgs/development/libraries/libwnck/3.x.nix
-@@ -1,15 +1,15 @@
- {stdenv, fetchurl, pkgconfig, libX11, gtk3, intltool}:
- 
- stdenv.mkDerivation {
--  name = "libwnck-3.2.1";
-+  name = "libwnck-3.4.7";
- 
-   src = fetchurl {
--    url = mirror://gnome/sources/libwnck/3.2/libwnck-3.2.1.tar.xz;
--    sha256 = "1nm34rpr0n559x1ba4kmxbhqclvvnlz0g8xqbbj709q9irnmifpa";
-+    url = mirror://gnome/sources/libwnck/3.4/libwnck-3.4.7.tar.xz;
-+    sha256 = "d48ac9c7f50c0d563097f63d07bcc83744c7d92a1b4ef65e5faeab32b5ccb723";
-   };
- 
-+  patches = [ ./install_introspection_to_prefix.patch ];
-+
-   buildInputs = [ pkgconfig intltool ];
-   propagatedBuildInputs = [ libX11 gtk3 ];
--
--  configureFlags = [ "--disable-introspection" ];
- }
-diff --git a/pkgs/development/libraries/libwnck/install_introspection_to_prefix.patch b/pkgs/development/libraries/libwnck/install_introspection_to_prefix.patch
+diff --git a/pkgs/development/tools/misc/d-feet/default.nix b/pkgs/development/tools/misc/d-feet/default.nix
 new file mode 100644
-index 000000000000..1bcf4a12ea31
+index 000000000000..b6a7920c5ba8
 --- /dev/null
-+++ b/pkgs/development/libraries/libwnck/install_introspection_to_prefix.patch
-@@ -0,0 +1,12 @@
-+--- libwnck-3.4.7/configure	2013-08-20 14:46:14.000000000 +0000
-++++ libwnck-3.4.7-fix/configure	2014-01-05 17:18:56.665427787 +0000
-+@@ -16150,7 +16150,7 @@ $as_echo "$found_introspection" >&6; }
-+        INTROSPECTION_COMPILER=`$PKG_CONFIG --variable=g_ir_compiler gobject-introspection-1.0`
-+        INTROSPECTION_GENERATE=`$PKG_CONFIG --variable=g_ir_generate gobject-introspection-1.0`
-+-       INTROSPECTION_GIRDIR=`$PKG_CONFIG --variable=girdir gobject-introspection-1.0`
-++       INTROSPECTION_GIRDIR="${datadir}/gir-1.0"
-+-       INTROSPECTION_TYPELIBDIR="$($PKG_CONFIG --variable=typelibdir gobject-introspection-1.0)"
-++       INTROSPECTION_TYPELIBDIR="${libdir}/girepository-1.0"
-+        INTROSPECTION_CFLAGS=`$PKG_CONFIG --cflags gobject-introspection-1.0`
-+        INTROSPECTION_LIBS=`$PKG_CONFIG --libs gobject-introspection-1.0`
-+        INTROSPECTION_MAKEFILE=`$PKG_CONFIG --variable=datadir gobject-introspection-1.0`/gobject-introspection-1.0/Makefile.introspection
-diff --git a/pkgs/development/python-modules/pygobject/3.nix b/pkgs/development/python-modules/pygobject/3.nix
-index ffbe906a9007..903db3e252cc 100644
---- a/pkgs/development/python-modules/pygobject/3.nix
-+++ b/pkgs/development/python-modules/pygobject/3.nix
-@@ -1,15 +1,13 @@
- { stdenv, fetchurl, python, pkgconfig, glib, gobjectIntrospection, pycairo, cairo }:
-  
- stdenv.mkDerivation rec {
--  name = "pygobject-3.0.4";
--   
-+  name = "pygobject-3.10.2";
++++ b/pkgs/development/tools/misc/d-feet/default.nix
+@@ -0,0 +1,43 @@
++{ stdenv, pkgconfig, fetchurl, itstool, intltool, libxml2, glib, gtk3
++, pango, gdk_pixbuf, atk, pep8, python, makeWrapper
++, pygobject3, gobjectIntrospection, libwnck3
++, gnome_icon_theme }:
 +
-   src = fetchurl {
--    url = "mirror://gnome/sources/pygobject/3.0/${name}.tar.xz";
--    sha256 = "f457b1d7f6b8bfa727593c3696d2b405da66b4a8d34cd7d3362ebda1221f0661";
-+    url = "mirror://gnome/sources/pygobject/3.10/${name}.tar.xz";
-+    sha256 = "75608f2c4052f0277508fc79debef026d9e84cb9261de2b922387c093d32c326";
-   };
++let
++  version = "${major}.8";
++  major = "0.3";
++in
++
++stdenv.mkDerivation rec {
++  name = "d-feet-${version}";
++
++  src = fetchurl {
++    url = "mirror://gnome/sources/d-feet/${major}/d-feet-${version}.tar.xz";
++    sha256 = "e8423feb18fdff9b1465bf8442b78994ba13c12f8fa3b08e6a2f05768b4feee5";
++  };
++
++  buildInputs = [
++    pkgconfig libxml2 itstool intltool glib gtk3 pep8 python
++    makeWrapper pygobject3 libwnck3
++  ];
++
++  postInstall =
++    ''
++      wrapProgram $out/bin/d-feet \
++        --prefix PYTHONPATH : "$(toPythonPath $out):$(toPythonPath ${pygobject3})" \
++        --prefix GI_TYPELIB_PATH : "$GI_TYPELIB_PATH" \
++        --prefix LD_LIBRARY_PATH : "${gtk3}/lib:${atk}/lib:${libwnck3}/lib" \
++        --prefix XDG_DATA_DIRS : "${gnome_icon_theme}/share:$out/share"
++    '';
++
++  meta = {
++    description = "D-Feet is an easy to use D-Bus debugger";
++
++    longDescription = ''
++      D-Feet can be used to inspect D-Bus interfaces of running programs
++      and invoke methods on those interfaces.
++    '';
++
++    homepage = https://wiki.gnome.org/action/show/Apps/DFeet;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4b76f4b02368..6dc2ce8d9e5f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3613,6 +3613,11 @@ let
  
--  configureFlags = "--disable-introspection";
--
-   buildInputs = [ python pkgconfig glib gobjectIntrospection pycairo cairo ];
+   dejagnu = callPackage ../development/tools/misc/dejagnu { };
  
-   meta = {
++  dfeet = callPackage ../development/tools/misc/d-feet {
++    inherit (pythonPackages) pep8;
++    inherit (gnome3) gnome_icon_theme;
++  };
++
+   ddd = callPackage ../development/tools/misc/ddd { };
+ 
+   distcc = callPackage ../development/tools/misc/distcc { };
