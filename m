@@ -1,31 +1,35 @@
 From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/16] miro: keep quotes
-Date: Mon, 06 Jan 2014 22:49:27 +0000
-Message-ID: <1467.patch.dfa8ac64ad35@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/16] fix eval
+Date: Mon, 06 Jan 2014 22:49:28 +0000
+Message-ID: <1467.patch.fa98edf2b13a@nixpkgs.nixlore.dev>
 In-Reply-To: <1467@nixpkgs.nixlore.dev>
 References: <1467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1467/commits/dfa8ac64ad35cb8525d441f7ae92911b4b367074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1467/commits/fa98edf2b13a568735e7098a0f1156e8975eaad5
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/miro/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/generic/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/video/miro/default.nix b/pkgs/applications/video/miro/default.nix
-index 516f12f20511..14aeca62a710 100644
---- a/pkgs/applications/video/miro/default.nix
-+++ b/pkgs/applications/video/miro/default.nix
-@@ -54,7 +54,7 @@ buildPythonPackage rec {
-   '';
+diff --git a/pkgs/development/python-modules/generic/default.nix b/pkgs/development/python-modules/generic/default.nix
+index 5253c52df42a..f95278b5e997 100644
+--- a/pkgs/development/python-modules/generic/default.nix
++++ b/pkgs/development/python-modules/generic/default.nix
+@@ -143,10 +143,10 @@ python.stdenv.mkDerivation (attrs // {
+       done
+     '';
  
-   postInstall = ''
--    mv $out/bin/miro.real $out/bin/miro
-+    mv "$out/bin/miro.real" "$out/bin/miro"
-   '';
- 
-   buildInputs = [
+-  meta = {
++  meta = with lib.maintainers; {
+     # default to python's platforms
+     platforms = python.meta.platforms;
+-  } // meta // with lib.maintainers; {
++  } // meta // {
+     # add extra maintainer(s) to every package
+     maintainers = (meta.maintainers or []) ++ [ chaoflow iElectric ];
+   };
