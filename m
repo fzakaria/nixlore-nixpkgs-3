@@ -1,15 +1,17 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "wavewave" <wavewave@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Don't set $TZ
-Date: Mon, 06 Jan 2014 17:07:01 +0000
-Message-ID: <1463.c31665628@nixpkgs.nixlore.dev>
-In-Reply-To: <1463@nixpkgs.nixlore.dev>
-References: <1463@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Haskell poppler
+Date: Mon, 06 Jan 2014 17:29:53 +0000
+Message-ID: <1464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1463#issuecomment-31665628
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1464
+X-GitHub-Login: wavewave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Turns out this is because openjdk expects /etc/localtime to be a symlink to the timezone file, but on NixOS it's a symlink to a symlink.
+Add haskell-poppler library, which is a binding of poppler library to haskell using gtk2hs. This is based on the pull-request #1458 which has a patch for poppler-glib library.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1464
+base-commit: 9d3d42406ba9919b67a7d7f8172afc454b040ee3
