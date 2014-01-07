@@ -1,15 +1,16 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "chaoflow" <chaoflow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: versioned pythonX.Y- prefix
-Date: Tue, 07 Jan 2014 10:23:11 +0000
-Message-ID: <1468.c31726682@nixpkgs.nixlore.dev>
-In-Reply-To: <1468@nixpkgs.nixlore.dev>
-References: <1468@nixpkgs.nixlore.dev>
+Subject: prefix for node packages
+Date: Tue, 07 Jan 2014 12:43:55 +0000
+Message-ID: <1471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1468#issuecomment-31726682
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1471
+X-GitHub-Login: chaoflow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is still somewhat undocumented, packages in `python-packages.nix` are versioned and others are not. I agree - all packages should be versioned and separatation should be based on app/module use case (which is also not always easy to determine)
+For perl and python we prefix packages. This should also be done for node packages. An exception might be applications written in node that are installed for the sake of having the application instead of the node package available. See #1466
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/1471
