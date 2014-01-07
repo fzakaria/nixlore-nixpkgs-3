@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Configurable FFmpeg expression, fdk-aac library, license fixes
-Date: Tue, 07 Jan 2014 14:06:49 +0000
-Message-ID: <1461.c31739468@nixpkgs.nixlore.dev>
+Date: Tue, 07 Jan 2014 14:09:48 +0000
+Message-ID: <1461.c31739711@nixpkgs.nixlore.dev>
 In-Reply-To: <1461@nixpkgs.nixlore.dev>
 References: <1461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1461#issuecomment-31739468
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1461#issuecomment-31739711
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, I planned to make a configurable ffmpeg/libav switch, so this will be a very nice base. Also for supporting multiple versions inside one expression. When I get to it... there are higher-priority issues right now (e.g. stdenv-updates).
+Hm, we already have 5 variants of ffmpeg in Nixpkgs, do we really want another one?  In particular, why do we need both ffmpeg/2.x.nix and ffmpeg/configurable.nix, given that they both build version 2.1.1?
