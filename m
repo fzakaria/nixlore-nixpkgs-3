@@ -1,15 +1,20 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "chaoflow" <chaoflow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Generate /etc/passwd and /etc/group statically
-Date: Tue, 07 Jan 2014 01:17:35 +0000
-Message-ID: <1076.c31705098@nixpkgs.nixlore.dev>
-In-Reply-To: <1076@nixpkgs.nixlore.dev>
-References: <1076@nixpkgs.nixlore.dev>
+Subject: versioned pythonX.Y- prefix
+Date: Tue, 07 Jan 2014 02:50:52 +0000
+Message-ID: <1468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1076#issuecomment-31705098
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1468
+X-GitHub-Login: chaoflow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's the status of this? @edolstra ?
+Most python packages seem to use a versioned prefix, e.g. python2.7-. Some modules don't, e.g. python-tkinter, python-pyaudio.
+
+I think all packages should use a versioned prefix (in contrast to apps, that should not use a prefix, see #1466).
+
+Having all packages use a versioned prefix we could also enable recursion for python2.6 and python3.2 though this might be a separate discussion.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/1468
