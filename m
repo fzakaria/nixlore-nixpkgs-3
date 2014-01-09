@@ -1,17 +1,17 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] add gstreamer 1.2.1
-Date: Thu, 09 Jan 2014 12:39:24 +0000
-Message-ID: <1403.c31926835@nixpkgs.nixlore.dev>
-In-Reply-To: <1403@nixpkgs.nixlore.dev>
-References: <1403@nixpkgs.nixlore.dev>
+Subject: Re: Adding `xcodebuild` to stdenv on Darwin?
+Date: Thu, 09 Jan 2014 18:14:53 +0000
+Message-ID: <1183.c31960310@nixpkgs.nixlore.dev>
+In-Reply-To: <1183@nixpkgs.nixlore.dev>
+References: <1183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1403#issuecomment-31926835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1183#issuecomment-31960310
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably. I don't know from memory if there were any other useful changes in the gstreamer-1.0 branch, but I suppose we can merge/cherry-pick them later.
+There seems quite a lot impurity already, so I suppose it won't make such a difference.
 
-As for `withSystemLibav`, I'm sure it's very unlikely to cause problems. Even ABI breakage doesn't matter with nix rebuilding everything anyway.
+As nix usage grows on Macs, however, I think similar impurities will bite the users more frequently, until someone constructs a purer stdenv for Macs #874. But so far it doesn't seem to cause enough trouble for them to do it :-) Anyway, it probably isn't worse than other ways like homebrew/macports.
