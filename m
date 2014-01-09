@@ -1,31 +1,35 @@
-From: "Sergey Mironov" <grrwlf@gmail.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] yad: fix (remove) icon-theme.cache
-Date: Thu, 09 Jan 2014 21:06:32 +0000
-Message-ID: <1480.patch.aa1a4e8ba964@nixpkgs.nixlore.dev>
-In-Reply-To: <1480@nixpkgs.nixlore.dev>
-References: <1480@nixpkgs.nixlore.dev>
+Subject: fetchgit: fails when a submodule is not a uri but relative path
+Date: Thu, 09 Jan 2014 21:26:42 +0000
+Message-ID: <1481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1480/commits/aa1a4e8ba964964cc91d3469c51dbddd84eec37f
-X-GitHub-Login: sergei-mironov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1481
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/yad/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+To reproduce:
 
-diff --git a/pkgs/tools/misc/yad/default.nix b/pkgs/tools/misc/yad/default.nix
-index ed22f1a43a42..fcdf5095d70f 100644
---- a/pkgs/tools/misc/yad/default.nix
-+++ b/pkgs/tools/misc/yad/default.nix
-@@ -17,6 +17,8 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ pkgconfig intltool ];
- 
-+  preFixup = "rm $out/share/icons/hicolor/icon-theme.cache";
-+
-   meta = {
-     homepage = "http://code.google.com/p/yad/";
-     description = "Yad (yet another dialog) is a GUI dialog tool for shell scripts";
+```
+nix-prefetch-git https://git.gnome.org/browse/gitg
+Initialized empty Git repository in /tmp/git-checkout-tmp-29838/git-export/.git/
+remote: Counting objects: 229, done.
+remote: Compressing objects: 100% (223/223), done.
+remote: Total 229 (delta 52), reused 10 (delta 0)
+Receiving objects: 100% (229/229), 449.71 KiB | 80.00 KiB/s, done.
+Resolving deltas: 100% (52/52), done.
+From https://git.gnome.org/browse/gitg
+ * branch            HEAD       -> FETCH_HEAD
+Switched to a new branch 'fetchgit'
+Submodule 'libgd' (https://git.gnome.org/browse/libgd) registered for path 'libgd'
+Initialized empty Git repository in /tmp/git-checkout-tmp-29838/git-export/libgd/.git/
+fatal: reference is not a tree: 0a9a80e4d38cd9a9e75e5438c7585d765689065f
+Unable to checkout 0a9a80e4d38cd9a9e75e5438c7585d765689065f from ../libgd.
+```
+
+We don't use `git submodule init && git submodule update --recursive` to save bandwidth. We'd need to further enhance current function to get around that or just use the git api.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/1481
