@@ -1,15 +1,19 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Submit/php fpm
-Date: Tue, 07 Jan 2014 07:13:10 +0000
-Message-ID: <487.c31717621@nixpkgs.nixlore.dev>
-In-Reply-To: <487@nixpkgs.nixlore.dev>
-References: <487@nixpkgs.nixlore.dev>
+Subject: Re: gnome3 improvements
+Date: Fri, 10 Jan 2014 10:51:44 +0000
+Message-ID: <247.c32018293@nixpkgs.nixlore.dev>
+In-Reply-To: <247@nixpkgs.nixlore.dev>
+References: <247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487#issuecomment-31717621
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247#issuecomment-32018293
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@offlinehacker @lovek323 @MarcWeber @bjornfor : I can confirm it works well. I have PHP 5.4 served with nginx with PHP-FPM and also running OPcache (i'll send a PR with that package soon)
+I have started to package gnome3 3.10 packages, see http://hydra.nixos.org/eval/1052217
+
+There are two issues currently:
+- glib schemas conflicts (see #1455). I have a prototype solution, still needs some tinkering
+- theme/icons are missing: this is driving me nuts
