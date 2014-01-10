@@ -1,91 +1,68 @@
 From: "Vladimir Still" <xstill@fi.muni.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dmd: Add (D language compiler).
-Date: Fri, 10 Jan 2014 19:13:52 +0000
-Message-ID: <1490.patch.3acf3d8ace4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rdmd: Add (D language compiler helper).
+Date: Fri, 10 Jan 2014 19:13:53 +0000
+Message-ID: <1490.patch.014f1bbf5ba0@nixpkgs.nixlore.dev>
 In-Reply-To: <1490@nixpkgs.nixlore.dev>
 References: <1490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1490/commits/3acf3d8ace4c8980f74946d4a86d7382e3370ca1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1490/commits/014f1bbf5ba0bc07920a76b74daa61634921de31
 X-GitHub-Login: vlstill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/dmd/default.nix | 52 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/compilers/dmd/default.nix
+ pkgs/development/compilers/rdmd/default.nix | 29 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/compilers/rdmd/default.nix
 
-diff --git a/pkgs/development/compilers/dmd/default.nix b/pkgs/development/compilers/dmd/default.nix
+diff --git a/pkgs/development/compilers/rdmd/default.nix b/pkgs/development/compilers/rdmd/default.nix
 new file mode 100644
-index 000000000000..96a3d2abfc66
+index 000000000000..9177ad5e25b5
 --- /dev/null
-+++ b/pkgs/development/compilers/dmd/default.nix
-@@ -0,0 +1,52 @@
-+{ stdenv, fetchurl, gcc, unzip, curl }:
++++ b/pkgs/development/compilers/rdmd/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv, fetchurl, writeText, lib, dmd }:
 +
 +stdenv.mkDerivation {
-+  name = "dmd-2.064.2";
++  name = "rdmd-2.064";
 +
 +  src = fetchurl {
-+    url = http://downloads.dlang.org/releases/2013/dmd.2.064.2.zip;
-+    sha256 = "1i0jdybigffwyb7c43j0c4aayxx3b93zzqrjxyw6zgp06yhi06pm";
++    url = https://raw2.github.com/D-Programming-Language/tools/2.064/rdmd.d;
++    sha256 = "0b1g3ng6bkanvg00r6xb4ycpbh9x8b9dw589av665azxbcraqrs1";
++    name = "rdmd-src";
 +  };
 +
-+  buildInputs = [ gcc unzip curl ];
++  buildInputs = [ dmd ];
 +
-+  configurePhase = "";
-+  patchPhase = ''
-+      cp src/VERSION src/dmd/
-+      cp license.txt src/phobos/LICENSE_1_0.txt
-+  '';
-+  buildPhase = ''
-+      cd src/dmd
-+      make -f posix.mak INSTALL_DIR=$out
-+      export DMD=$PWD/dmd
-+      cd ../druntime 
-+      make -f posix.mak INSTALL_DIR=$out DMD=$DMD
-+      cd ../phobos
-+      make -f posix.mak INSTALL_DIR=$out DMD=$DMD
-+      cd ../..
-+  '';
-+
-+  installPhase = ''
-+      cd src/dmd
-+      tee dmd.conf.default << EOF
-+          [Environment]
-+          DFLAGS=-I$out/import -L-L$out/lib
-+      EOF
-+
-+      make -f posix.mak INSTALL_DIR=$out install
-+      export DMD=$PWD/dmd
-+      cd ../druntime 
-+      make -f posix.mak INSTALL_DIR=$out install
-+      cd ../phobos
-+      make -f posix.mak INSTALL_DIR=$out install
-+      cd ../..
++  builder = writeText "drmd-builder.sh" ''
++      source $stdenv/setup
++      cp $src rdmd.d
++      dmd rdmd.d
++      mkdir -p $out/bin
++      cp rdmd $out/bin/
 +  '';
 +
 +  meta = {
-+    description = "D language compiler";
-+    homepage = http://dlang.org/;
-+    license = "open source, see included files";
++    description = "rdmd wrapper for D language compiler";
++    homepage = http://dlang.org/rdmd.html;
++    license = lib.licenses.boost;
 +    maintainers = with stdenv.lib.maintainers; [ vlstill ];
 +    platforms = stdenv.lib.platforms.unix;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e612e05bfdd1..f91078a960c9 100644
+index f91078a960c9..98d520cfad94 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -802,6 +802,8 @@ let
+@@ -1744,6 +1744,8 @@ let
  
-   disper = callPackage ../tools/misc/disper { };
+   rdiff_backup = callPackage ../tools/backup/rdiff-backup { };
  
-+  dmd = callPackage ../development/compilers/dmd { };
++  rdmd = callPackage ../development/compilers/rdmd { };
 +
-   dmg2img = callPackage ../tools/misc/dmg2img { };
+   ripmime = callPackage ../tools/networking/ripmime {};
  
-   docbook2odf = callPackage ../tools/typesetting/docbook2odf {
+   rmlint = callPackage ../tools/misc/rmlint {};
