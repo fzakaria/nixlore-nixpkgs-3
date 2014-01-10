@@ -1,15 +1,19 @@
-From: "nougad" <nougad@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ld on MacOS X 10.9 doesn't accept -E and -rpath options anymore
-Date: Fri, 10 Jan 2014 00:10:39 +0000
-Message-ID: <1157.c31991229@nixpkgs.nixlore.dev>
-In-Reply-To: <1157@nixpkgs.nixlore.dev>
-References: <1157@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix-prefetch-git: Convert relative submodule URLS to absolute URLS
+Date: Fri, 10 Jan 2014 05:14:41 +0000
+Message-ID: <1482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1157#issuecomment-31991229
-X-GitHub-Login: nougad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1482
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I currently have no access to any mac os x. I will try it again when I got a mac again.
+nix-prefetch-git does not convert relative submodule urls into absolute
+urls based on the parent's origin. This patch adds support for
+repositories which are using the relative url syntax.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1482
+base-commit: 153b4ccf7148aaaa3761f546d43743775ea143ca
