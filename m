@@ -1,15 +1,17 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] virt-manager: Fix 'ImportError: No module named libvirt' and add Spice support
-Date: Fri, 10 Jan 2014 19:53:13 +0000
-Message-ID: <1475.c32059632@nixpkgs.nixlore.dev>
-In-Reply-To: <1475@nixpkgs.nixlore.dev>
-References: <1475@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] installation-cd: add wget
+Date: Fri, 10 Jan 2014 19:55:01 +0000
+Message-ID: <1491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1475#issuecomment-32059632
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1491
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased and added a missing Spice widget for virt-manager, it allows graphical interaction with VMs much faster than VNC.
+wget adds 420K of additional space usage on minimal cd in exchange for comfort: everyone expects it to be there. Fixes #1489
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1491
+base-commit: 153b4ccf7148aaaa3761f546d43743775ea143ca
