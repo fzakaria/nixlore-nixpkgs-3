@@ -1,16 +1,16 @@
 From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Purer darwin stdenv
-Date: Fri, 10 Jan 2014 15:38:09 +0000
-Message-ID: <1485@nixpkgs.nixlore.dev>
+Subject: Investigate the possibility of different values of `system` on different OSX versions
+Date: Fri, 10 Jan 2014 15:41:57 +0000
+Message-ID: <1486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1486
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently, we have issues with builds on darwin due to impurities, especially because there are some significant differences between OSX versions. We should strive to make our darwin stdenv as pure as possible, even up to the libc if possible (it is open-source)
+Unlike Linux, different major versions of OSX seem to come with huge changes that often break backwards compatibility. We should investigate whether these can be eliminated with properly pure builds, and if not we should consider giving each version a different value of `system` if a better solution can't be found.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/1485
+GitHub: https://github.com/NixOS/nixpkgs/issues/1486
