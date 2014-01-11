@@ -1,15 +1,15 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] connman: new packages ConnMan v1.20 and connman-ui
-Date: Sat, 11 Jan 2014 20:21:08 +0000
-Message-ID: <1456.closed.1389471668@nixpkgs.nixlore.dev>
-In-Reply-To: <1456@nixpkgs.nixlore.dev>
-References: <1456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gupnp-tools and releated packages: fix and update
+Date: Sat, 11 Jan 2014 20:27:01 +0000
+Message-ID: <1496.c32106012@nixpkgs.nixlore.dev>
+In-Reply-To: <1496@nixpkgs.nixlore.dev>
+References: <1496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1456
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1496#issuecomment-32106012
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thanks, I fixed the issues you mentioned.
