@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: More purity in native stdenvs?
-Date: Fri, 10 Jan 2014 15:43:34 +0000
-Message-ID: <874.c32037709@nixpkgs.nixlore.dev>
-In-Reply-To: <874@nixpkgs.nixlore.dev>
-References: <874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] weston now compiles ! but I could not run it
+Date: Sat, 11 Jan 2014 19:13:13 +0000
+Message-ID: <649.c32104252@nixpkgs.nixlore.dev>
+In-Reply-To: <649@nixpkgs.nixlore.dev>
+References: <649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/874#issuecomment-32037709
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/649#issuecomment-32104252
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI, I've started https://github.com/NixOS/nixpkgs/issues/1484 targeted for our second 2014 release cycle
+closing this PL since it is obsolete. weston is now 1.3.1 in master
