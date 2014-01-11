@@ -1,15 +1,15 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snd: update to 14.3
-Date: Sat, 11 Jan 2014 18:47:35 +0000
-Message-ID: <1476.closed.1389466055@nixpkgs.nixlore.dev>
-In-Reply-To: <1476@nixpkgs.nixlore.dev>
-References: <1476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Removed confnotify-6.0.patch.
+Date: Sat, 11 Jan 2014 18:50:29 +0000
+Message-ID: <1448.c32103722@nixpkgs.nixlore.dev>
+In-Reply-To: <1448@nixpkgs.nixlore.dev>
+References: <1448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1476
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1448#issuecomment-32103722
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@viric you added that patch :)
