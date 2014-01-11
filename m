@@ -1,36 +1,46 @@
 From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] pycryptopp: Upgrade from 0.5.29 -> 0.6.0.1206569328141510525648634803928199668821045408958
-Date: Sat, 11 Jan 2014 01:00:09 +0000
-Message-ID: <1492.patch.888c0116de88@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] twisted: Upgrade from 10.2.0 -> 13.2.0
+Date: Sat, 11 Jan 2014 01:00:10 +0000
+Message-ID: <1492.patch.6b8aaab78a99@nixpkgs.nixlore.dev>
 In-Reply-To: <1492@nixpkgs.nixlore.dev>
 References: <1492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1492/commits/888c0116de8840ccaaae9d86e6584a8e737720f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1492/commits/6b8aaab78a99de2935b91f292bf797e276e04345
 X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/python-packages.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b7e5589fd438..4b7b1232a3ab 100644
+index 4b7b1232a3ab..7d6e867388f4 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4765,11 +4765,11 @@ pythonPackages = modules // import ./python-packages-generated.nix {
+@@ -6784,11 +6784,11 @@ pythonPackages = modules // import ./python-packages-generated.nix {
+   });
  
- 
-   pycryptopp = buildPythonPackage (rec {
--    name = "pycryptopp-0.5.29";
-+    name = "pycryptopp-0.6.0.1206569328141510525648634803928199668821045408958";
+   twisted = buildPythonPackage rec {
+-    name = "twisted-10.2.0";
++    name = "twisted-13.2.0";
  
      src = fetchurl {
-       url = "http://pypi.python.org/packages/source/p/pycryptopp/${name}.tar.gz";
--      sha256 = "d504775b73d30fb05a3237f83c4e9e1ff3312cbba90a4a23e6cbb7d32219502b";
-+      sha256 = "0n90h1yg7bfvlbhnc54xb6dbqm286ykaksyg04kxlhyjgf8mhq8i";
+-      url = http://tmrc.mit.edu/mirror/twisted/Twisted/10.2/Twisted-10.2.0.tar.bz2;
+-      sha256 = "110c30z622jn14yany1sxfaqj5qx20n9rc9zqacxlwma30fdcbjn";
++      url = "https://pypi.python.org/packages/source/T/Twisted/Twisted-13.2.0.tar.bz2";
++      sha256 = "1wrcqv5lvgwk2aq83qb2s2ng2vx14hbjjk2gc30cg6h1iiipal89";
      };
  
-     # Prefer crypto++ library from the Nix store over the one that's included
+     propagatedBuildInputs = [ zope_interface ];
+@@ -6809,7 +6809,7 @@ pythonPackages = modules // import ./python-packages-generated.nix {
+         and licensed under the MIT license.
+       '';
+ 
+-      license = "MIT";
++      license = pkgs.lib.licenses.mit;
+ 
+       maintainers = [ ];
+     };
