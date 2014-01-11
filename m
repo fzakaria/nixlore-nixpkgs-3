@@ -1,46 +1,36 @@
 From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] twisted: Upgrade from 10.2.0 -> 13.2.0
-Date: Sat, 11 Jan 2014 01:00:10 +0000
-Message-ID: <1492.patch.6b8aaab78a99@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] zfec: Upgrade from 1.4.7 -> 1.4.24
+Date: Sat, 11 Jan 2014 01:00:11 +0000
+Message-ID: <1492.patch.f9c97afff874@nixpkgs.nixlore.dev>
 In-Reply-To: <1492@nixpkgs.nixlore.dev>
 References: <1492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1492/commits/6b8aaab78a99de2935b91f292bf797e276e04345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1492/commits/f9c97afff87421e8370b2d5ac3cf4a911c96e441
 X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4b7b1232a3ab..7d6e867388f4 100644
+index 7d6e867388f4..8426581cf18d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6784,11 +6784,11 @@ pythonPackages = modules // import ./python-packages-generated.nix {
-   });
+@@ -7222,11 +7222,11 @@ pythonPackages = modules // import ./python-packages-generated.nix {
  
-   twisted = buildPythonPackage rec {
--    name = "twisted-10.2.0";
-+    name = "twisted-13.2.0";
+ 
+   zfec = buildPythonPackage (rec {
+-    name = "zfec-1.4.7";
++    name = "zfec-1.4.24";
  
      src = fetchurl {
--      url = http://tmrc.mit.edu/mirror/twisted/Twisted/10.2/Twisted-10.2.0.tar.bz2;
--      sha256 = "110c30z622jn14yany1sxfaqj5qx20n9rc9zqacxlwma30fdcbjn";
-+      url = "https://pypi.python.org/packages/source/T/Twisted/Twisted-13.2.0.tar.bz2";
-+      sha256 = "1wrcqv5lvgwk2aq83qb2s2ng2vx14hbjjk2gc30cg6h1iiipal89";
+       url = "http://pypi.python.org/packages/source/z/zfec/${name}.tar.gz";
+-      sha256 = "3335c9054f45e2c59188400e892634b68761b29d06f3cafe525c60484902d379";
++      sha256 = "1ks94zlpy7n8sb8380gf90gx85qy0p9073wi1wngg6mccxp9xsg3";
      };
  
-     propagatedBuildInputs = [ zope_interface ];
-@@ -6809,7 +6809,7 @@ pythonPackages = modules // import ./python-packages-generated.nix {
-         and licensed under the MIT license.
-       '';
- 
--      license = "MIT";
-+      license = pkgs.lib.licenses.mit;
- 
-       maintainers = [ ];
-     };
+     buildInputs = [ setuptoolsDarcs ];
