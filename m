@@ -1,17 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add opcache
-Date: Sat, 11 Jan 2014 19:08:16 +0000
-Message-ID: <1487.c32104140@nixpkgs.nixlore.dev>
-In-Reply-To: <1487@nixpkgs.nixlore.dev>
-References: <1487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] buildPythonPackage refactoring
+Date: Sat, 11 Jan 2014 19:16:28 +0000
+Message-ID: <1467.c32104330@nixpkgs.nixlore.dev>
+In-Reply-To: <1467@nixpkgs.nixlore.dev>
+References: <1467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1487#issuecomment-32104140
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1467#issuecomment-32104330
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
--1
-
-This patch includes massive and seemingly unrelated changes to PHP! I don't like this.
+I fixed all issues that I could address. I still want to update manual documention with this PR, but the rest is finished. Any further comments?
