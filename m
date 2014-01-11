@@ -1,17 +1,17 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] update: xmobar, moc; add: lastfmsubmitd, haskell-alsa-mixer
-Date: Sat, 11 Jan 2014 11:34:40 +0000
-Message-ID: <1392.c32093580@nixpkgs.nixlore.dev>
-In-Reply-To: <1392@nixpkgs.nixlore.dev>
-References: <1392@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] direnv 2.2.0
+Date: Sat, 11 Jan 2014 14:34:22 +0000
+Message-ID: <1495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1392#issuecomment-32093580
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1495
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, but why no accept of lastfmsubmitd and moc?
+Just a version bump.
 
-oh, @peti, I'm sorry. Saw, you've merged it to your repo.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1495
+base-commit: 066abcc047e8fc67bf9c7a714594ebe6258f8140
