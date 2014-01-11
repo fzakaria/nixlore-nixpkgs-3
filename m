@@ -1,15 +1,15 @@
 From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PostgreSQL service overrides 'authentication' option
-Date: Sat, 11 Jan 2014 22:37:12 +0000
-Message-ID: <1395.closed.1389479832@nixpkgs.nixlore.dev>
-In-Reply-To: <1395@nixpkgs.nixlore.dev>
-References: <1395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services.postgresql: Hint to use mkForce for authentication
+Date: Sat, 11 Jan 2014 22:37:29 +0000
+Message-ID: <1500.merged.1389479849@nixpkgs.nixlore.dev>
+In-Reply-To: <1500@nixpkgs.nixlore.dev>
+References: <1500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1500
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as d409a8fefcb95c4f09a00607c276abea8d798d0d.
