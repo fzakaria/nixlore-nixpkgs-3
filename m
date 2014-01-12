@@ -1,15 +1,17 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add kippo SSH honeypot service.
-Date: Sun, 12 Jan 2014 14:36:28 +0000
-Message-ID: <1407.c32123798@nixpkgs.nixlore.dev>
-In-Reply-To: <1407@nixpkgs.nixlore.dev>
-References: <1407@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] direnv 2.2.1
+Date: Sun, 12 Jan 2014 15:32:31 +0000
+Message-ID: <1501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1407#issuecomment-32123798
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1501
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Marking options as experimental is an easy thing to do, just look at how we do to mark them as obsolete in NixOS sources.
+Just another release of direnv
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1501
+base-commit: e1bb4b4091bc3ea55d25fea26cca928cdedc7d19
