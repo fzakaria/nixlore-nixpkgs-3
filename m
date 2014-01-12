@@ -1,91 +1,118 @@
 From: "Ricardo M. Correia" <rcorreia@wizy.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/15] virt-manager: Fix error: 'ImportError: No module named libvirt'
-Date: Sun, 12 Jan 2014 22:40:44 +0000
-Message-ID: <1506.patch.87896128861e@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/15] virt-manager: Add graphical support for the Spice protocol
+Date: Sun, 12 Jan 2014 22:40:45 +0000
+Message-ID: <1506.patch.5a1706393804@nixpkgs.nixlore.dev>
 In-Reply-To: <1506@nixpkgs.nixlore.dev>
 References: <1506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1506/commits/87896128861eacf032a03b352f3037c307612fad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1506/commits/5a1706393804591557a05d3e45be2e45cd095e67
 X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem was that libvirt 1.2.0 no longer includes the python bindings; it is
-a separate package now.
 ---
- .../virtualization/virt-manager/default.nix   |  8 +++----
- pkgs/top-level/python-packages.nix            | 24 ++++++++++++++++++-
- 2 files changed, 27 insertions(+), 5 deletions(-)
+ .../virtualization/virt-manager/default.nix   |  8 ++-
+ .../libraries/spice-gtk/default.nix           | 55 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 3 files changed, 62 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/development/libraries/spice-gtk/default.nix
 
 diff --git a/pkgs/applications/virtualization/virt-manager/default.nix b/pkgs/applications/virtualization/virt-manager/default.nix
-index 99628eeecb21..c205a09baf4b 100644
+index c205a09baf4b..9eee8c2ca4ea 100644
 --- a/pkgs/applications/virtualization/virt-manager/default.nix
 +++ b/pkgs/applications/virtualization/virt-manager/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pythonPackages, intltool, libvirt, libxml2Python, curl,
-+{ stdenv, fetchurl, pythonPackages, intltool, libxml2Python, curl,
-   python, makeWrapper, virtinst, pyGtkGlade, pythonDBus, gnome_python, gtkvnc, vte}:
+@@ -1,5 +1,7 @@
+-{ stdenv, fetchurl, pythonPackages, intltool, libxml2Python, curl,
+-  python, makeWrapper, virtinst, pyGtkGlade, pythonDBus, gnome_python, gtkvnc, vte}:
++{ stdenv, fetchurl, pythonPackages, intltool, libxml2Python, curl, python
++, makeWrapper, virtinst, pyGtkGlade, pythonDBus, gnome_python, gtkvnc, vte
++, spiceSupport ? true, spice_gtk
++}:
  
  with stdenv.lib;
-@@ -18,13 +18,13 @@ stdenv.mkDerivation rec {
-       paste_deploy m2crypto ipy boto_1_9 twisted sqlalchemy_migrate
-       distutils_extra simplejson readline glance cheetah lockfile httplib2
-       # !!! should libvirt be a build-time dependency?  Note that
--      # libxml2Python is a dependency of libvirt.py. 
-+      # libxml2Python is a dependency of libvirt.py.
+ 
+@@ -21,7 +23,7 @@ stdenv.mkDerivation rec {
+       # libxml2Python is a dependency of libvirt.py.
        libvirt libxml2Python urlgrabber virtinst pyGtkGlade pythonDBus gnome_python
        gtkvnc vte
-     ];
+-    ];
++    ] ++ optional spiceSupport spice_gtk;
  
    buildInputs =
--    [ pythonPackages.python 
-+    [ pythonPackages.python
-       pythonPackages.wrapPython
-       pythonPackages.mox
-       pythonPackages.urlgrabber
-@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
-     ] ++ pythonPath;
- 
-   buildPhase = "make";
--  
+     [ pythonPackages.python
+diff --git a/pkgs/development/libraries/spice-gtk/default.nix b/pkgs/development/libraries/spice-gtk/default.nix
+new file mode 100644
+index 000000000000..60bf24dfd784
+--- /dev/null
++++ b/pkgs/development/libraries/spice-gtk/default.nix
+@@ -0,0 +1,55 @@
++{ stdenv, fetchurl, pkgconfig, gtk, spice_protocol, intltool, celt_0_5_1
++, openssl, pulseaudio, pixman, gobjectIntrospection, libjpeg_turbo, zlib
++, cyrus_sasl, python, pygtk, autoconf, automake, libtool }:
 +
-   nativeBuildInputs = [ makeWrapper pythonPackages.wrapPython ];
- 
-   # patch the runner script in order to make wrapPythonPrograms work and run the program using a syscall
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 60b7e00f019d..18d323111739 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8195,7 +8195,29 @@ pythonPackages = modules // import ./python-packages-generated.nix {
-       description = "A logging replacement for Python";
-       license = pkgs.lib.licenses.bsd3;
-     };
-- };
++with stdenv.lib;
++
++stdenv.mkDerivation rec {
++  name = "spice-gtk-0.22";
++
++  src = fetchurl {
++    url = "http://www.spice-space.org/download/gtk/${name}.tar.bz2";
++    sha256 = "0fpsn6qhy9a701lmd4yym6qz6zhpp8xp6vw42al0b4592pcybs85";
 +  };
 +
-+  libvirt = pkgs.stdenv.mkDerivation rec {
-+    name = "libvirt-python-${version}";
-+    version = "1.2.0";
++  buildInputs = [
++    gtk spice_protocol celt_0_5_1 openssl pulseaudio pixman gobjectIntrospection
++    libjpeg_turbo zlib cyrus_sasl python pygtk
++  ];
 +
-+    src = fetchurl {
-+      url = "http://libvirt.org/sources/python/${name}.tar.gz";
-+      sha256 = "0azml1yv9iqnpj4sdg1wwsa70q7kb06lv85p63qwyd8vrd0y7rrg";
-+    };
++  nativeBuildInputs = [ pkgconfig intltool libtool autoconf automake ];
 +
-+    buildInputs = [ python pkgs.pkgconfig pkgs.libvirt lxml ];
++  NIX_CFLAGS_COMPILE = "-fno-stack-protector";
 +
-+    buildPhase = "python setup.py build";
++  preConfigure = ''
++    substituteInPlace gtk/Makefile.am \
++      --replace '=codegendir pygtk-2.0' '=codegendir pygobject-2.0'
 +
-+    installPhase = "python setup.py install --prefix=$out";
++    autoreconf -v --force --install
++    intltoolize -f
++  '';
 +
-+    meta = {
-+      homepage = http://www.libvirt.org/;
-+      description = "libvirt Python bindings";
-+      license = "LGPLv2";
-+    };
++  configureFlags = [
++    "--disable-maintainer-mode"
++    "--with-gtk=2.0"
++  ];
++
++  dontDisableStatic = true; # Needed by the coroutine test
++
++  enableParallelBuilding = true;
++
++  meta = {
++    description = "A GTK+2 and GTK+3 SPICE widget";
++    longDescription = ''
++      spice-gtk is a GTK+2 and GTK+3 SPICE widget. It features glib-based
++      objects for SPICE protocol parsing and a gtk widget for embedding
++      the SPICE display into other applications such as virt-manager.
++      Python bindings are available too.
++    '';
++
++    homepage = http://www.spice-space.org/;
++    license = licenses.lgpl21;
++
++    platforms = platforms.linux;
 +  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ac8ef80eec8c..5d450aff88db 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5741,6 +5741,8 @@ let
+     inherit (pythonPackages) pyparsing;
+   };
  
- # python2.7 specific eggs
- } // pkgs.lib.optionalAttrs (python.majorVersion == "2.7") {
++  spice_gtk = callPackage ../development/libraries/spice-gtk { };
++
+   spice_protocol = callPackage ../development/libraries/spice-protocol { };
+ 
+   sratom = callPackage ../development/libraries/audio/sratom { };
