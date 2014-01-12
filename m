@@ -1,15 +1,50 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] direnv 2.2.1
-Date: Sun, 12 Jan 2014 16:18:41 +0000
-Message-ID: <1501.closed.1389543521@nixpkgs.nixlore.dev>
-In-Reply-To: <1501@nixpkgs.nixlore.dev>
-References: <1501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add kippo SSH honeypot service.
+Date: Sun, 12 Jan 2014 16:29:50 +0000
+Message-ID: <1407.c32126332@nixpkgs.nixlore.dev>
+In-Reply-To: <1407@nixpkgs.nixlore.dev>
+References: <1407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1501
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1407#issuecomment-32126332
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+From the author;
+
+'''
+Indeed, specifying kippo.cfg as an argument would be nice. For now,
+however, a packaged version of kippo could just change the config
+location in kippo/core/config.py.
+
+All other paths should be editable in the .cfg file for easy packaging.
+
+As for easy_install.. I haven't really setup easy_install myself, and
+have no idea so far how a twisted application (along with all the
+data) should be organized for that.
+'''
+That is what I have attempted to do.
+
+He also states;
+'''
+These days I consider kippo something that should not be "installed"
+or even largely distributed, since it's a very special user case - and
+should only be used by someone who knows network security well.
+'''
+There is no upstream patch being worked on at this time to simplify the
+configuration.
+
+I will mark this as experimental.
+
+@peti I could not figure out how to pass the paths at build time so for now
+they are on defaults. The need for that is because of a lack of support for
+run time path configuration that the author will not fix.
+
+For a more complicated question: how can I change the service so this is
+run inside of a virtual machine? I would imagine create a vm with build-vm
+and running kippo inside it would be mich safer.
+
+—
+Reply to this email directly or view it on GitHub.
