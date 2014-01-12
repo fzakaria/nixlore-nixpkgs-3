@@ -1,37 +1,36 @@
-From: "Rob Vermaas" <rob.vermaas@gmail.com>
+From: "Oliver Charles" <ollie@ocharles.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/15] Gnome1: add gobjectIntrospection to rest
-Date: Sun, 12 Jan 2014 22:40:46 +0000
-Message-ID: <1506.patch.2731c5967b5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/15] services.postgresql: Hint to use mkForce for authentication
+Date: Sun, 12 Jan 2014 22:40:47 +0000
+Message-ID: <1506.patch.9854ca2b25fa@nixpkgs.nixlore.dev>
 In-Reply-To: <1506@nixpkgs.nixlore.dev>
 References: <1506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1506/commits/2731c5967b5f517152de54f2c0deb121442aa0ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1506/commits/9854ca2b25fa7ec10ff198106fbfe469b1bdfc0f
 X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This fixes #1395
 ---
- pkgs/desktops/gnome-3/core/rest/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/databases/postgresql.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/rest/default.nix b/pkgs/desktops/gnome-3/core/rest/default.nix
-index 6c12353d0367..f543f8e13b82 100644
---- a/pkgs/desktops/gnome-3/core/rest/default.nix
-+++ b/pkgs/desktops/gnome-3/core/rest/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgconfig, glib, libsoup }:
-+{ stdenv, fetchurl, pkgconfig, glib, libsoup, gobjectIntrospection }:
- 
- stdenv.mkDerivation rec {
-   name = "rest-0.7.90";
-@@ -8,7 +8,7 @@ stdenv.mkDerivation rec {
-     sha256 = "08n0cvz44l4b1gkmjryap3ysd0wcbbbdjbcar73nr52dmk52ls0x";
-   };
- 
--  buildInputs = [ pkgconfig glib libsoup ];
-+  buildInputs = [ pkgconfig glib libsoup gobjectIntrospection];
- 
-   configureFlags = "--with-ca-certificates=/etc/ssl/certs/ca-bundle.crt";
+diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+index 1563858887e6..265d26e8ce98 100644
+--- a/nixos/modules/services/databases/postgresql.nix
++++ b/nixos/modules/services/databases/postgresql.nix
+@@ -82,7 +82,11 @@ in
+         type = types.lines;
+         default = "";
+         description = ''
+-          Defines how users authenticate themselves to the server.
++          Defines how users authenticate themselves to the server. By
++          default, "trust" access to local users will always be granted
++          along with any other custom options. If you do not want this,
++          set this option using "pkgs.lib.mkForce" to override this
++          behaviour.
+         '';
+       };
  
