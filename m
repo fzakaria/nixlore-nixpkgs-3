@@ -1,15 +1,16 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add node-webkit, app runtime based on Chromium and node.js
-Date: Mon, 13 Jan 2014 21:56:06 +0000
-Message-ID: <1507.c32215933@nixpkgs.nixlore.dev>
-In-Reply-To: <1507@nixpkgs.nixlore.dev>
-References: <1507@nixpkgs.nixlore.dev>
+Subject: error: no required argument
+Date: Mon, 13 Jan 2014 22:22:41 +0000
+Message-ID: <1517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1507#issuecomment-32215933
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1517
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@offlinehacker nice. What are you packaging?
+error: an anonymous function at https://github.com/NixOS/nixpkgs/commit/6e04eb3d5411f2da5ad84fe9316d031a3535e8ba called without required argument `interlude'
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/1517
