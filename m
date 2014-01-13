@@ -1,15 +1,20 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] installation-cd: add wget
-Date: Mon, 13 Jan 2014 19:06:37 +0000
-Message-ID: <1491.c32199973@nixpkgs.nixlore.dev>
-In-Reply-To: <1491@nixpkgs.nixlore.dev>
-References: <1491@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Don't split paths with spaces
+Date: Mon, 13 Jan 2014 20:18:57 +0000
+Message-ID: <1516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1491#issuecomment-32199973
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1516
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only dependencies not included already are interesting, but that's more difficult to find out.
+setup.sh uses the anti-pattern `for f in $(find ...); do` in several
+places. `find` returns one path per line, but `for` splits its arguments
+by words, so paths which contain spaces are incorrectly split! The
+correct way is `find ... | while read f; do`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1516
+base-commit: 033374d60187442e55644002f20db7fd7111753d
