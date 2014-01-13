@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "ocharles" <ocharles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] experimental/ati
-Date: Sun, 12 Jan 2014 23:58:37 +0000
-Message-ID: <1494.c32138711@nixpkgs.nixlore.dev>
-In-Reply-To: <1494@nixpkgs.nixlore.dev>
-References: <1494@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.websockets: New expression
+Date: Mon, 13 Jan 2014 00:01:56 +0000
+Message-ID: <1511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1494#issuecomment-32138711
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1511
+X-GitHub-Login: ocharles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Besides these changes, i will try this on my hardware tomorrow. @vcunat commit seems cleaner to me. The best would be to merge good and bad of both.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1511
+base-commit: 119257fabd05d588a35bffcf56a059c0abb864ee
