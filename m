@@ -1,15 +1,19 @@
-From: "MarcWeber" <MarcWeber@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix tigervnc ctrl-* keys, eg ctrl-c ctrl-v ctrl-d by applying patch to fltk
-Date: Mon, 13 Jan 2014 13:58:00 +0000
-Message-ID: <1498.c32170951@nixpkgs.nixlore.dev>
-In-Reply-To: <1498@nixpkgs.nixlore.dev>
-References: <1498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] installation-cd: add wget
+Date: Mon, 13 Jan 2014 19:01:36 +0000
+Message-ID: <1491.c32199485@nixpkgs.nixlore.dev>
+In-Reply-To: <1491@nixpkgs.nixlore.dev>
+References: <1491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1498#issuecomment-32170951
-X-GitHub-Login: MarcWeber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1491#issuecomment-32199485
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thinking about it again probably the update is not necessary, only patches for fltk are. (I didn't test). So eventually just think about merging that part. The difference is time: Using my system is a lot faster when updating for instance.
+`nix-store -qR  /nix/store/5dmrca1pm536hn42qp6j4gw2sy1f0ww5-subversion-1.7.14|xargs du -shc` is 285MB total
+
+`nix-store -qR  /nix/store/rgs7fr1knh4m7mqw91ylgw169m4nalbh-git-1.8.5.2/|xargs du -shc` is 406MB total
+
+right.
