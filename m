@@ -1,61 +1,38 @@
 From: "Song Wenwu" <iyzsong@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] puredata: update to 0.45-4
-Date: Mon, 13 Jan 2014 12:40:00 +0000
-Message-ID: <1515.patch.a2dddb90dc05@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] tcl: update to 8.5.15
+Date: Mon, 13 Jan 2014 12:40:01 +0000
+Message-ID: <1515.patch.b6cc97758052@nixpkgs.nixlore.dev>
 In-Reply-To: <1515@nixpkgs.nixlore.dev>
 References: <1515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1515/commits/a2dddb90dc056ddd8b8fd56ef3272c301580307b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1515/commits/b6cc977580526918f8c1abe74985efec14dccbbf
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/puredata/default.nix | 25 ++++++++++++--------
- 1 file changed, 15 insertions(+), 10 deletions(-)
+ pkgs/development/interpreters/tcl/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/audio/puredata/default.nix b/pkgs/applications/audio/puredata/default.nix
-index b1df008398db..d0394b72eddc 100644
---- a/pkgs/applications/audio/puredata/default.nix
-+++ b/pkgs/applications/audio/puredata/default.nix
-@@ -1,23 +1,28 @@
--{ stdenv, fetchurl, alsaLib, autoconf, automake, fftw, gettext, glib
--, jackaudio, libX11, libtool, makeWrapper, pkgconfig, tcl, tk
-+{ stdenv, fetchurl, autoreconfHook, gettext, makeWrapper
-+, alsaLib, jackaudio, tk
- }:
+diff --git a/pkgs/development/interpreters/tcl/default.nix b/pkgs/development/interpreters/tcl/default.nix
+index 48755065b992..c9a0fd7546fa 100644
+--- a/pkgs/development/interpreters/tcl/default.nix
++++ b/pkgs/development/interpreters/tcl/default.nix
+@@ -1,11 +1,11 @@
+-{stdenv, fetchurl}:
++{ stdenv, fetchurl }:
  
- stdenv.mkDerivation  rec {
-   name = "puredata-${version}";
--  version = "0.44-0";
-+  version = "0.45-4";
+ stdenv.mkDerivation {
+-  name = "tcl-8.5.7";
++  name = "tcl-8.5.15";
  
    src = fetchurl {
-     url = "mirror://sourceforge/pure-data/pd-${version}.src.tar.gz";
--    sha256 = "031bvqfnlpfx0y5n0l5rmslziqc6jgmk99x1prgh1rmhjhjdnijw";
-+    sha256 = "1ls2ap5yi2zxvmr247621g4jx0hhfds4j5704a050bn2n3l0va2p";
+-    url = mirror://sourceforge/tcl/tcl8.5.7-src.tar.gz;
+-    sha256 = "1wk67qq12bdbaqsi6cxwj6ra8nc8ph1na9rh808kfk6hm18qvlk7";
++    url = mirror://sourceforge/tcl/tcl8.5.15-src.tar.gz;
++    sha256 = "0kl8lbfwy4v4q4461wjmva95h0pgiprykislpw4nnpkrc7jalkpj";
    };
  
--  buildInputs = [
--    alsaLib autoconf automake fftw gettext glib jackaudio libX11
--    libtool makeWrapper pkgconfig tcl tk
--  ];
-+  patchPhase = ''
-+    rm portaudio/configure.in
-+  '';
-+
-+  nativeBuildInputs = [ autoreconfHook gettext makeWrapper ];
-+
-+  buildInputs = [ alsaLib jackaudio ];
- 
--  preConfigure = ''
--    ./autogen.sh
-+  configureFlags = ''
-+    --enable-alsa
-+    --enable-jack
-+    --disable-portaudio
-   '';
- 
-   postInstall = ''
+   preConfigure = "cd unix";
