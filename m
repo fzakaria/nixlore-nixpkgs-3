@@ -1,15 +1,15 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc build fix attempt
-Date: Tue, 14 Jan 2014 12:41:00 +0000
-Message-ID: <1518.c32261229@nixpkgs.nixlore.dev>
-In-Reply-To: <1518@nixpkgs.nixlore.dev>
-References: <1518@nixpkgs.nixlore.dev>
+Subject: Re: error: no required argument
+Date: Tue, 14 Jan 2014 12:42:04 +0000
+Message-ID: <1517.c32261289@nixpkgs.nixlore.dev>
+In-Reply-To: <1517@nixpkgs.nixlore.dev>
+References: <1517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1518#issuecomment-32261229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1517#issuecomment-32261289
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, right. So there's nothing to unify, I guess.
+Fixed in 3c593249164affbcbebb132b1f1b4eebbae6190b.
