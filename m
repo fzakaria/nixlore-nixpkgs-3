@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add kippo SSH honeypot service.
-Date: Tue, 14 Jan 2014 04:29:48 +0000
-Message-ID: <1407.c32238017@nixpkgs.nixlore.dev>
-In-Reply-To: <1407@nixpkgs.nixlore.dev>
-References: <1407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add node-webkit, app runtime based on Chromium and node.js
+Date: Tue, 14 Jan 2014 09:39:39 +0000
+Message-ID: <1507.c32250431@nixpkgs.nixlore.dev>
+In-Reply-To: <1507@nixpkgs.nixlore.dev>
+References: <1507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1407#issuecomment-32238017
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1507#issuecomment-32250431
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@garbas: Should be good now.
+I was giving lighttable a try
