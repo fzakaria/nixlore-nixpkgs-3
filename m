@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "maggesi" <maggesi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] installation-cd: add wget
-Date: Tue, 14 Jan 2014 13:50:59 +0000
-Message-ID: <1491.c32265579@nixpkgs.nixlore.dev>
-In-Reply-To: <1491@nixpkgs.nixlore.dev>
-References: <1491@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Update Io lang to version 2013.12.04
+Date: Tue, 14 Jan 2014 14:10:29 +0000
+Message-ID: <1521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1491#issuecomment-32265579
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1521
+X-GitHub-Login: maggesi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suppose we need to wait for multiple-output goodies ;-)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1521
+base-commit: 017a91257bf372192594956e32c0045ca5b6c652
