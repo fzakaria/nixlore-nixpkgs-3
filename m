@@ -1,37 +1,41 @@
 From: "Marco Maggesi" <maggesi@math.unifi.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] Update HOL Light to revision 179
-Date: Tue, 14 Jan 2014 14:10:31 +0000
-Message-ID: <1521.patch.b504b1b4cb21@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] Update PolyML to version 5.5.1
+Date: Tue, 14 Jan 2014 14:10:32 +0000
+Message-ID: <1521.patch.aa8f36e23841@nixpkgs.nixlore.dev>
 In-Reply-To: <1521@nixpkgs.nixlore.dev>
 References: <1521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1521/commits/b504b1b4cb2150f0d20c5e6c03e0f526ae76d31e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1521/commits/aa8f36e23841e59a15e2c7c548921edfb7032286
 X-GitHub-Login: maggesi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/logic/hol_light/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/polyml/default.nix | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/science/logic/hol_light/default.nix b/pkgs/applications/science/logic/hol_light/default.nix
-index d6c1c0c18781..54c7174bde7f 100644
---- a/pkgs/applications/science/logic/hol_light/default.nix
-+++ b/pkgs/applications/science/logic/hol_light/default.nix
-@@ -9,11 +9,11 @@ let
- in
+diff --git a/pkgs/development/compilers/polyml/default.nix b/pkgs/development/compilers/polyml/default.nix
+index dfdc50cd827c..b243b7e7a396 100644
+--- a/pkgs/development/compilers/polyml/default.nix
++++ b/pkgs/development/compilers/polyml/default.nix
+@@ -1,15 +1,11 @@
+ {stdenv, fetchurl}:
  
+-let
+-  version = "5.4.1";
+-in
+-
  stdenv.mkDerivation {
--  name = "hol_light-20130324";
-+  name = "hol_light-20140112";
-   src = fetchsvn {
-     url = http://hol-light.googlecode.com/svn/trunk;
--    rev = "157";
--    sha256 = "0d0pbnkw2gb11dn30ggfl91lhdxv86kd1fyiqn170w08n0gi805f";
-+    rev = "179";
-+    sha256 = "1j402s7142fj09bjijrkargwx03fvbdwmn0hgzzmi6s4p1y7gww0";
+-  name = "polyml-${version}";
++  name = "polyml-5.5.1";
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/polyml/polyml.${version}.tar.gz";
+-    sha256 = "514d1d07be487b783d4dfa29dbd550b3396640579ce135a9eb5a61f08e7f9cac";
++    url = "mirror://sourceforge/polyml/polyml.5.5.1.tar.gz";
++    sha256 = "16i0ir5mydl7381aijihkll19khp3z8dq0g2ja6k0pcbpkd0k06g";
    };
  
-   buildInputs = [ ocaml findlib camlp5 ];
+   meta = {
