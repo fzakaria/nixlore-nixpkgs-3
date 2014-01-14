@@ -1,16 +1,21 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: error: no required argument
-Date: Mon, 13 Jan 2014 22:22:41 +0000
-Message-ID: <1517@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gcc build fix attempt
+Date: Tue, 14 Jan 2014 00:36:33 +0000
+Message-ID: <1518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1517
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1518
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-error: an anonymous function at https://github.com/NixOS/nixpkgs/commit/6e04eb3d5411f2da5ad84fe9316d031a3535e8ba called without required argument `interlude'
+Specifically, I am trying to fix the following error seen on Hydra:
+
+../../gcc-4.7.3/gcc/gengtype-lex.c:1:21: fatal error: bconfig.h: No such file or directory
+
+The patch is taken from gcc's SVN revision 193691.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/1517
+GitHub: https://github.com/NixOS/nixpkgs/pull/1518
+base-commit: f1766c252f7572fce9f4f6150dafda4dba211387
