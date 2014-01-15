@@ -1,37 +1,37 @@
 From: "Marco Maggesi" <maggesi@math.unifi.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] Update OCaml OUnit to version 2.0.0
-Date: Wed, 15 Jan 2014 17:03:20 +0000
-Message-ID: <1529.patch.6f53765ca4c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] Update camlp5 to version 6.11
+Date: Wed, 15 Jan 2014 17:03:21 +0000
+Message-ID: <1529.patch.e52ccfab72ea@nixpkgs.nixlore.dev>
 In-Reply-To: <1529@nixpkgs.nixlore.dev>
 References: <1529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1529/commits/6f53765ca4c985a1ac1cd3bd2e175992b10730da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1529/commits/e52ccfab72ea35f2afea350c1e4a9ed41ca8992d
 X-GitHub-Login: maggesi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/ounit/default.nix | 6 +++---
+ pkgs/development/tools/ocaml/camlp5/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/ounit/default.nix b/pkgs/development/ocaml-modules/ounit/default.nix
-index 533f1ec8d1cd..43ec474cf5e7 100644
---- a/pkgs/development/ocaml-modules/ounit/default.nix
-+++ b/pkgs/development/ocaml-modules/ounit/default.nix
-@@ -5,11 +5,11 @@ let
- in
+diff --git a/pkgs/development/tools/ocaml/camlp5/default.nix b/pkgs/development/tools/ocaml/camlp5/default.nix
+index 74b3368293c1..8691e1b9d111 100644
+--- a/pkgs/development/tools/ocaml/camlp5/default.nix
++++ b/pkgs/development/tools/ocaml/camlp5/default.nix
+@@ -7,11 +7,11 @@ in
  
  stdenv.mkDerivation {
--  name = "ounit-1.1.2";
-+  name = "ounit-2.0.0";
+ 
+-  name = "camlp5${if transitional then "_transitional" else ""}-6.06";
++  name = "camlp5${if transitional then "_transitional" else ""}-6.11";
  
    src = fetchurl {
--    url = http://forge.ocamlcore.org/frs/download.php/886/ounit-1.1.2.tar.gz;
--    sha256 = "e6bc1b0cdbb5b5552d85bee653e23aafe20bb97fd7cd229c867d01ff999888e3";
-+    url = http://forge.ocamlcore.org/frs/download.php/886/ounit-2.0.0.tar.gz;
-+    sha256 = "1qw8k2czy0bxhsf25kfpgywhpqmg7bi57rmyhlnmbddmvc61pg76";
+-    url = http://pauillac.inria.fr/~ddr/camlp5/distrib/src/camlp5-6.06.tgz;
+-    sha256 = "763f89ee6cde4ca063a50708c3fe252d55ea9f8037e3ae9801690411ea6180c5";
++    url = http://pauillac.inria.fr/~ddr/camlp5/distrib/src/camlp5-6.11.tgz;
++    sha256 = "0dxb5id6imq502sic75l786q94dhplqx6yyhjkkw19kf64fiqlk5";
    };
  
-   buildInputs = [ocaml findlib];
+   buildInputs = [ ocaml ];
