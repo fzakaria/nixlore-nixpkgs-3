@@ -1,33 +1,46 @@
 From: "Roger Mason" <rmason@mun.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] updated url for source code
-Date: Wed, 15 Jan 2014 19:43:36 +0000
-Message-ID: <1531.patch.5fa63946a495@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] New package: math/fricas, a computer algebra system
+Date: Wed, 15 Jan 2014 19:43:37 +0000
+Message-ID: <1531.patch.94faa81b7642@nixpkgs.nixlore.dev>
 In-Reply-To: <1531@nixpkgs.nixlore.dev>
 References: <1531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1531/commits/5fa63946a495cb519ffda9305abfbac93133f385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1531/commits/94faa81b76424b76e89ba30b0ffd56eaa3761029
 X-GitHub-Login: sprock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/pmount/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../science/math/fricas/default.nix           | 21 +++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+ create mode 100644 pkgs/applications/science/math/fricas/default.nix
 
-diff --git a/pkgs/os-specific/linux/pmount/default.nix b/pkgs/os-specific/linux/pmount/default.nix
-index f966180a8b69..bcc523c12de3 100644
---- a/pkgs/os-specific/linux/pmount/default.nix
-+++ b/pkgs/os-specific/linux/pmount/default.nix
-@@ -12,8 +12,8 @@ stdenv.mkDerivation rec {
-   version = "0.9.23";
- 
-   src = fetchurl {
--    url = "mirror://debian/pool/main/p/pmount/pmount_${version}.orig.tar.bz2";
--    sha256 = "db38fc290b710e8e9e9d442da2fb627d41e13b3ee80326c15cc2595ba00ea036";
-+    url = "https://launchpad.net/ubuntu/trusty/+source/pmount/0.9.23-2/+files/pmount_${version}.orig.tar.bz2";
-+    sha256 = "0dm01sh5nnf2bk0jc0z87qxy2hbxcbxs4ba4kng8w3ki1clzqf6v";
-   };
- 
-   buildInputs = [ intltool utillinux ];
+diff --git a/pkgs/applications/science/math/fricas/default.nix b/pkgs/applications/science/math/fricas/default.nix
+new file mode 100644
+index 000000000000..42cac4af169b
+--- /dev/null
++++ b/pkgs/applications/science/math/fricas/default.nix
+@@ -0,0 +1,21 @@
++{ stdenv, fetchurl, sbcl, libX11, libXpm, libICE, libSM, libXt, libXau, libXdmcp }:
++
++stdenv.mkDerivation rec {
++  name = "fricas-1.2.2";
++
++  src = fetchurl {
++    url    = "http://sourceforge.net/projects/fricas/files/fricas/1.2.2/${name}-full.tar.bz2";
++    sha256 = "87db64a1fd4211f3b776793acea931b4271d2e7a28396414c7d7397d833defe1";
++  };
++
++  buildInputs = [ sbcl libX11 libXpm libICE libSM libXt libXau libXdmcp ];
++
++  dontStrip = true;
++
++  meta = with stdenv.lib; {
++    description = "Fricas CAS";
++    homepage    = http://fricas.sourceforge.net/;
++    license     = "bsd";
++    platforms   = platforms.all;
++  };
++}
