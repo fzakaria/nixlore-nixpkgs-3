@@ -1,48 +1,54 @@
 From: "Marco Maggesi" <maggesi@math.unifi.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] Update menhir to version 20130115
-Date: Wed, 15 Jan 2014 17:03:23 +0000
-Message-ID: <1529.patch.e200bb3b6f38@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] Update OCaml library Camomile to version 0.8.5
+Date: Wed, 15 Jan 2014 17:03:24 +0000
+Message-ID: <1529.patch.c452e800f70c@nixpkgs.nixlore.dev>
 In-Reply-To: <1529@nixpkgs.nixlore.dev>
 References: <1529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1529/commits/e200bb3b6f380665b41b7048e8201526fccb612a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1529/commits/c452e800f70c77ad50c3ebd8ed766fae7917548d
 X-GitHub-Login: maggesi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/menhir/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/development/ocaml-modules/camomile/default.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/menhir/default.nix b/pkgs/development/ocaml-modules/menhir/default.nix
-index d02516e410a3..249ddc1cf568 100644
---- a/pkgs/development/ocaml-modules/menhir/default.nix
-+++ b/pkgs/development/ocaml-modules/menhir/default.nix
-@@ -2,14 +2,13 @@
+diff --git a/pkgs/development/ocaml-modules/camomile/default.nix b/pkgs/development/ocaml-modules/camomile/default.nix
+index 1d4b98bf0e57..332230615d15 100644
+--- a/pkgs/development/ocaml-modules/camomile/default.nix
++++ b/pkgs/development/ocaml-modules/camomile/default.nix
+@@ -2,16 +2,14 @@
  
  let
    ocaml_version = (builtins.parseDrvName ocaml.name).version;
--  version = "20120123";
+-  version = "0.8.3";
  in
  
  stdenv.mkDerivation {
--  name = "menhir-${version}";
-+  name = "menhir-20130116";
+-  name = "camomile-${version}";
++  name = "camomile-0.8.5";
  
    src = fetchurl {
--    url = "http://pauillac.inria.fr/~fpottier/menhir/menhir-${version}.tar.gz";
-+    url = http://pauillac.inria.fr/~fpottier/menhir/menhir-20130116.tar.gz;
-     sha256 = "65cd9e4f813c62697c60c344963ca11bd461169f574ba3a866c2691541cb4682";
+-    url = "mirror://sourceforge/camomile/camomile-${version}.tar.bz2";
+-    #sha256 = "0x43pjxx70kgip86mmdn08s97k4qzdqc8i79xfyyx28smy1bsa00";
+-    sha256 = "0yzj6j88aqrkbcynqh1d7r54670m1sqf889vdcgk143w85fxdj4l";
++    url = https://github.com/yoriyuki/Camomile/releases/download/rel-0.8.5/camomile-0.8.5.tar.bz2;
++    sha256 = "003ikpvpaliy5hblhckfmln34zqz0mk3y2m1fqvbjngh3h2np045";
    };
  
-@@ -42,7 +41,7 @@ stdenv.mkDerivation {
-       to OCaml code.  Menhir was designed and implemented by François Pottier
-       and Yann Régis-Gianas.
-     '';
--    license = "QPL,LGPL+linking exceptions";
-+    licenses = [ "QPL" /* generator */ "LGPLv2" /* library */ ];
+   buildInputs = [ocaml findlib];
+@@ -19,9 +17,9 @@ stdenv.mkDerivation {
+   createFindlibDestdir = true;
+ 
+   meta = {
+-    homepage = http://camomile.sourceforge.net/;
++    homepage = https://github.com/yoriyuki/Camomile/tree/master/Camomile;
+     description = "A comprehensive Unicode library for OCaml";
+-    license = "LGPL";
++    license = stdenv.lib.licenses.lgpl21;
      platforms = ocaml.meta.platforms;
      maintainers = [
        stdenv.lib.maintainers.z77z
