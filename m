@@ -1,33 +1,17 @@
-From: "Roger Mason" <rmason@mun.ca>
+From: "sprock" <sprock@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] updated url for source code
-Date: Wed, 15 Jan 2014 19:14:59 +0000
-Message-ID: <1530.patch.5fa63946a495@nixpkgs.nixlore.dev>
-In-Reply-To: <1530@nixpkgs.nixlore.dev>
-References: <1530@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Submit/fricas
+Date: Wed, 15 Jan 2014 19:43:34 +0000
+Message-ID: <1531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1530/commits/5fa63946a495cb519ffda9305abfbac93133f385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1531
 X-GitHub-Login: sprock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/pmount/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+New package.  Builds and runs on i686, other platforms untested.
 
-diff --git a/pkgs/os-specific/linux/pmount/default.nix b/pkgs/os-specific/linux/pmount/default.nix
-index f966180a8b69..bcc523c12de3 100644
---- a/pkgs/os-specific/linux/pmount/default.nix
-+++ b/pkgs/os-specific/linux/pmount/default.nix
-@@ -12,8 +12,8 @@ stdenv.mkDerivation rec {
-   version = "0.9.23";
- 
-   src = fetchurl {
--    url = "mirror://debian/pool/main/p/pmount/pmount_${version}.orig.tar.bz2";
--    sha256 = "db38fc290b710e8e9e9d442da2fb627d41e13b3ee80326c15cc2595ba00ea036";
-+    url = "https://launchpad.net/ubuntu/trusty/+source/pmount/0.9.23-2/+files/pmount_${version}.orig.tar.bz2";
-+    sha256 = "0dm01sh5nnf2bk0jc0z87qxy2hbxcbxs4ba4kng8w3ki1clzqf6v";
-   };
- 
-   buildInputs = [ intltool utillinux ];
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1531
+base-commit: 93b9b7a39f4553d289ae6fef1ef81fce1258bbb2
