@@ -1,37 +1,42 @@
 From: "Marco Maggesi" <maggesi@math.unifi.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] Update camlp5 to version 6.11
-Date: Wed, 15 Jan 2014 17:03:21 +0000
-Message-ID: <1529.patch.e52ccfab72ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] Update cryptokit to version 1.9
+Date: Wed, 15 Jan 2014 17:03:22 +0000
+Message-ID: <1529.patch.a124ad5b4486@nixpkgs.nixlore.dev>
 In-Reply-To: <1529@nixpkgs.nixlore.dev>
 References: <1529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1529/commits/e52ccfab72ea35f2afea350c1e4a9ed41ca8992d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1529/commits/a124ad5b4486621ac8e4f69250ecc87b5b6bbcc2
 X-GitHub-Login: maggesi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/ocaml/camlp5/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/cryptokit/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/tools/ocaml/camlp5/default.nix b/pkgs/development/tools/ocaml/camlp5/default.nix
-index 74b3368293c1..8691e1b9d111 100644
---- a/pkgs/development/tools/ocaml/camlp5/default.nix
-+++ b/pkgs/development/tools/ocaml/camlp5/default.nix
-@@ -7,11 +7,11 @@ in
+diff --git a/pkgs/development/ocaml-modules/cryptokit/default.nix b/pkgs/development/ocaml-modules/cryptokit/default.nix
+index 94b36fb66513..1f9e2b44e00c 100644
+--- a/pkgs/development/ocaml-modules/cryptokit/default.nix
++++ b/pkgs/development/ocaml-modules/cryptokit/default.nix
+@@ -2,16 +2,14 @@
+ 
+ let
+   ocaml_version = (builtins.parseDrvName ocaml.name).version;
+-  version = "1.7";
+ in
  
  stdenv.mkDerivation {
- 
--  name = "camlp5${if transitional then "_transitional" else ""}-6.06";
-+  name = "camlp5${if transitional then "_transitional" else ""}-6.11";
+-  name = "cryptokit-${version}";
++  name = "cryptokit-1.9";
  
    src = fetchurl {
--    url = http://pauillac.inria.fr/~ddr/camlp5/distrib/src/camlp5-6.06.tgz;
--    sha256 = "763f89ee6cde4ca063a50708c3fe252d55ea9f8037e3ae9801690411ea6180c5";
-+    url = http://pauillac.inria.fr/~ddr/camlp5/distrib/src/camlp5-6.11.tgz;
-+    sha256 = "0dxb5id6imq502sic75l786q94dhplqx6yyhjkkw19kf64fiqlk5";
+-    url = "http://forge.ocamlcore.org/frs/download.php/1166/" +
+-          "cryptokit-${version}.tar.gz";
+-    sha256 = "56a8c0339c47ca3cf43c8881d5b519d3bff68bc8a53267e9c5c9cbc9239600ca";
++    url = http://forge.ocamlcore.org/frs/download.php/1166/cryptokit-1.9.tar.gz;
++    sha256 = "1jh0jqiwkjy9qplnfcm5r25zdgyk36sxb0c87ks3rjj7khrw1a2n";
    };
  
-   buildInputs = [ ocaml ];
+   buildInputs = [zlib ocaml findlib ncurses];
