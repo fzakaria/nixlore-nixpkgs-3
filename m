@@ -1,36 +1,54 @@
 From: "James Cook" <james.cook@utoronto.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] graphviz: update to version 2.36.0.
-Date: Wed, 15 Jan 2014 08:01:52 +0000
-Message-ID: <1526.patch.ec02963c5f40@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] graphviz: Remove obsolete patch.
+Date: Wed, 15 Jan 2014 08:01:53 +0000
+Message-ID: <1526.patch.badf966b7806@nixpkgs.nixlore.dev>
 In-Reply-To: <1526@nixpkgs.nixlore.dev>
 References: <1526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1526/commits/ec02963c5f40743c3b7885683dceeac44602c055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1526/commits/badf966b78066a8dbba886f27e7cedc5ae91742a
 X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/graphics/graphviz/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/graphics/graphviz/default.nix          |  2 --
+ .../graphviz/fix-broken-memcp-signature.patch     | 15 ---------------
+ 2 files changed, 17 deletions(-)
+ delete mode 100644 pkgs/tools/graphics/graphviz/fix-broken-memcp-signature.patch
 
 diff --git a/pkgs/tools/graphics/graphviz/default.nix b/pkgs/tools/graphics/graphviz/default.nix
-index 171a6202e738..b125e2df2245 100644
+index b125e2df2245..27883ca60376 100644
 --- a/pkgs/tools/graphics/graphviz/default.nix
 +++ b/pkgs/tools/graphics/graphviz/default.nix
-@@ -3,11 +3,11 @@
- }:
+@@ -16,8 +16,6 @@ stdenv.mkDerivation rec {
+     ] ++ stdenv.lib.optionals (xlibs != null) [ xlibs.xlibs xlibs.libXrender ]
+     ++ stdenv.lib.optional (stdenv.system == "x86_64-darwin") gettext;
  
- stdenv.mkDerivation rec {
--  name = "graphviz-2.28.0";
-+  name = "graphviz-2.36.0";
+-  patches = [ ./fix-broken-memcp-signature.patch ];
+-
+   CPPFLAGS = stdenv.lib.optionalString (stdenv.system == "x86_64-darwin") "-I${cairo}/include/cairo";
  
-   src = fetchurl {
-     url = "http://www.graphviz.org/pub/graphviz/ARCHIVE/${name}.tar.gz";
--    sha256 = "0xpwg99cd8sp0c6r8klsmc66h1pday64kmnr4v6f9jkqqmrpkank";
-+    sha256 = "0qb30z5sxlbjni732ndad3j4x7l36vsxpxn4fmf5fn7ivvc6dz9p";
-   };
- 
-   buildInputs =
+   configureFlags =
+diff --git a/pkgs/tools/graphics/graphviz/fix-broken-memcp-signature.patch b/pkgs/tools/graphics/graphviz/fix-broken-memcp-signature.patch
+deleted file mode 100644
+index e93728d4850e..000000000000
+--- a/pkgs/tools/graphics/graphviz/fix-broken-memcp-signature.patch
++++ /dev/null
+@@ -1,15 +0,0 @@
+-diff -ubr graphviz-2.28.0-orig/lib/cdt/cdt.h graphviz-2.28.0-new/lib/cdt/cdt.h
+---- graphviz-2.28.0-orig/lib/cdt/cdt.h	2012-11-11 20:05:55.674397100 +0100
+-+++ graphviz-2.28.0-new/lib/cdt/cdt.h	2012-11-11 20:06:28.069511092 +0100
+-@@ -238,11 +238,6 @@
+- extern int		dtstat _ARG_((Dt_t*, Dtstat_t*, int));
+- extern unsigned int	dtstrhash _ARG_((unsigned int, Void_t*, int));
+- 
+--#if !_PACKAGE_ast
+--extern int		memcmp _ARG_((const Void_t*, const Void_t*, size_t));
+--extern int		strcmp _ARG_((const char*, const char*));
+--#endif
+--
+- #undef extern
+- _END_EXTERNS_
+- 
