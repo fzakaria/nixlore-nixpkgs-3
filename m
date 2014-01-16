@@ -1,23 +1,17 @@
-From: "aristidb" <aristidb@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Gnucash does not build
-Date: Thu, 16 Jan 2014 18:47:36 +0000
-Message-ID: <1533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add CERN's 'root' Application Framework
+Date: Thu, 16 Jan 2014 19:27:57 +0000
+Message-ID: <1520.c32520420@nixpkgs.nixlore.dev>
+In-Reply-To: <1520@nixpkgs.nixlore.dev>
+References: <1520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1533
-X-GitHub-Login: aristidb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1520#issuecomment-32520420
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-checking the html engine... webkit
-checking for webkit-1.0 >= "1.2"... no
-Package webkit-1.0 was not found in the pkg-config search path. Perhaps you should add the directory containing `webkit-1.0.pc' to the PKG_CONFIG_PATH environment variable No package 'webkit-1.0' found
-configure: error: Library requirements (webkit-1.0 >= "1.2") not met; consider adjusting the PKG_CONFIG_PATH environment variable if your libraries are in a nonstandard prefix so pkg-config can find them.
-```
+Hi Roger / @sprock,
 
-May be related to @peti upgrading gnucash to 2.6.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/1533
+You must do git-push from your machine. The github pull request will be automatically updated.
