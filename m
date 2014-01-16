@@ -1,41 +1,23 @@
-From: "sprock" <sprock@users.noreply.github.com>
+From: "aristidb" <aristidb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add CERN's 'root' Application Framework
-Date: Thu, 16 Jan 2014 14:30:44 +0000
-Message-ID: <1520.c32473112@nixpkgs.nixlore.dev>
-In-Reply-To: <1520@nixpkgs.nixlore.dev>
-References: <1520@nixpkgs.nixlore.dev>
+Subject: Gnucash does not build
+Date: Thu, 16 Jan 2014 18:47:36 +0000
+Message-ID: <1533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1520#issuecomment-32473112
-X-GitHub-Login: sprock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1533
+X-GitHub-Login: aristidb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello Bjørn,
+```
+checking the html engine... webkit
+checking for webkit-1.0 >= "1.2"... no
+Package webkit-1.0 was not found in the pkg-config search path. Perhaps you should add the directory containing `webkit-1.0.pc' to the PKG_CONFIG_PATH environment variable No package 'webkit-1.0' found
+configure: error: Library requirements (webkit-1.0 >= "1.2") not met; consider adjusting the PKG_CONFIG_PATH environment variable if your libraries are in a nonstandard prefix so pkg-config can find them.
+```
 
-On 01/15/2014 06:35 PM, Bjørn Forsman wrote:
+May be related to @peti upgrading gnucash to 2.6.
 
-> "cmake.patch: don't use rpath during build." is a misleading patch 
-> subject when what your're doing is adding a new package. Please change 
-> it to something like "root: new package" or "add the 'root' package", 
-> with optionally a separate paragraph with a short description of what 
-> the package is/does.
-> 
-> And please add meta.homepage.
-> 
-> —
-> Reply to this email directly or view it on GitHub 
-> https://github.com/NixOS/nixpkgs/pull/1520#issuecomment-32420467.
-> 
-> Please either add yourself as maintainer or remove the commented out 
-> maintainers line.
-> 
-> I think |name = "root_v5.34.14"| confuses the version parsing logic 
-> in nix. Please change it to...
-
-Of course I'm happy to meke these changes.  I'm new to this: should i do 
-this on git-hub directly, or git-push from my machine.
-
-Cheers,
-Roger
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/1533
