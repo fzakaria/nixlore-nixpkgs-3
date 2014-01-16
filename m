@@ -1,15 +1,15 @@
 From: "aristidb" <aristidb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Gnucash does not build
-Date: Thu, 16 Jan 2014 21:48:27 +0000
-Message-ID: <1533.closed.1389908907@nixpkgs.nixlore.dev>
+Date: Thu, 16 Jan 2014 21:48:49 +0000
+Message-ID: <1533.c32550666@nixpkgs.nixlore.dev>
 In-Reply-To: <1533@nixpkgs.nixlore.dev>
 References: <1533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1533#issuecomment-32550666
 X-GitHub-Login: aristidb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+4664108f8ed10ab03ce9ca7c63733a33f73613c1
