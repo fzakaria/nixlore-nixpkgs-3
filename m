@@ -1,28 +1,19 @@
-From: "bluescreen303" <bluescreen303@users.noreply.github.com>
+From: "Shados" <Shados@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OpenJDK cannot be installed because of strange file collision
-Date: Fri, 17 Jan 2014 11:17:47 +0000
-Message-ID: <1535.c32597876@nixpkgs.nixlore.dev>
-In-Reply-To: <1535@nixpkgs.nixlore.dev>
-References: <1535@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Adds a service for haveged, the entropy daemon
+Date: Fri, 17 Jan 2014 11:24:00 +0000
+Message-ID: <1536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1535#issuecomment-32597876
-X-GitHub-Login: bluescreen303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1536
+X-GitHub-Login: Shados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Vladimír Čunát notifications@github.com writes:
+Includes configuration option for the threshold beneath which to refill
+the entropy pool - defaults to 1024 bits as this is the number used in
+other distro's existing service files (that I looked at).
 
-> That's a multiple-output problem. The derivation creates two of them,
-> both containing the file. When installing into user profiles,
-> currently the semantics is that **all** outputs are installed, so this
-> creates the collision.
-
-What's the reason for these semantics?
-I would expect only 'out' to get installed by default.
-
-> ---
-> 
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/issues/1535#issuecomment-32597727
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1536
+base-commit: 0915582af9c8d7d38cc8a6cfa33c95cb15022be8
