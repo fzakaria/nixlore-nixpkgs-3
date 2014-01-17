@@ -1,15 +1,15 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Update Io lang to version 2013.12.04
-Date: Fri, 17 Jan 2014 10:47:05 +0000
-Message-ID: <1521.merged.1389955625@nixpkgs.nixlore.dev>
-In-Reply-To: <1521@nixpkgs.nixlore.dev>
-References: <1521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add CERN's 'root' Application Framework
+Date: Fri, 17 Jan 2014 10:50:31 +0000
+Message-ID: <1520.c32596133@nixpkgs.nixlore.dev>
+In-Reply-To: <1520@nixpkgs.nixlore.dev>
+References: <1520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1520#issuecomment-32596133
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3f00d61f8ccbb1efaf61948a1c7924725cb49ea.
+@sprock, you created a branch called `submit/root` for this pull request in your repository. That is the brach you need to push to to update the pull request, too. Updating the `master` branch won't have any effect on this pull request.
