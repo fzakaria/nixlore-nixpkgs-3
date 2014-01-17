@@ -1,468 +1,285 @@
 From: "Ricardo M. Correia" <rcorreia@wizy.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] spl: Fix compilation on 3.12 and later kernels
-Date: Fri, 17 Jan 2014 14:34:29 +0000
-Message-ID: <1537.patch.17073197e903@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] spl: Fix compilation on 3.13 and later kernels
+Date: Fri, 17 Jan 2014 14:34:30 +0000
+Message-ID: <1537.patch.c5b3257388cf@nixpkgs.nixlore.dev>
 In-Reply-To: <1537@nixpkgs.nixlore.dev>
 References: <1537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1537/commits/17073197e903782d32d265072326eaaf9bfe82af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1537/commits/c5b3257388cf303122cbac7a6ef2d2d7fef716ed
 X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/spl/3_12-compat.patch | 429 +++++++++++++++++++
- pkgs/os-specific/linux/spl/default.nix       |   2 +-
- 2 files changed, 430 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/os-specific/linux/spl/3_12-compat.patch
+ .../os-specific/linux/spl/3_13-compat-1.patch |  61 +++++++
+ .../os-specific/linux/spl/3_13-compat-2.patch | 168 ++++++++++++++++++
+ pkgs/os-specific/linux/spl/default.nix        |   4 +-
+ 3 files changed, 231 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/os-specific/linux/spl/3_13-compat-1.patch
+ create mode 100644 pkgs/os-specific/linux/spl/3_13-compat-2.patch
 
-diff --git a/pkgs/os-specific/linux/spl/3_12-compat.patch b/pkgs/os-specific/linux/spl/3_12-compat.patch
+diff --git a/pkgs/os-specific/linux/spl/3_13-compat-1.patch b/pkgs/os-specific/linux/spl/3_13-compat-1.patch
 new file mode 100644
-index 000000000000..b196098b7df2
+index 000000000000..40946931c802
 --- /dev/null
-+++ b/pkgs/os-specific/linux/spl/3_12-compat.patch
-@@ -0,0 +1,429 @@
-+commit c3d9c0df3ee8d43db22815ebbfbe8b803fa46e46
-+Author: Richard Yao <ryao@gentoo.org>
-+Date:   Tue Nov 5 11:35:54 2013 -0500
++++ b/pkgs/os-specific/linux/spl/3_13-compat-1.patch
+@@ -0,0 +1,61 @@
++From 3e96de17d723d6f6c9e2fd04b059b50d4e0bbef0 Mon Sep 17 00:00:00 2001
++From: Richard Yao <ryao@gentoo.org>
++Date: Thu, 8 Aug 2013 04:30:55 -0400
++Subject: [PATCH] Linux 3.13 compat: Remove unused flags variable from
++ __cv_init()
++MIME-Version: 1.0
++Content-Type: text/plain; charset=UTF-8
++Content-Transfer-Encoding: 8bit
 +
-+    Linux 3.12 compat: New shrinker API
-+    
-+    torvalds/linux@24f7c6 introduced a new shrinker API while
-+    torvalds/linux@a0b021 dropped support for the old shrinker API.
-+    This patch adds support for the new shrinker API by wrapping
-+    the old one with the new one.
-+    
-+    This change also reorganizes the autotools checks on the shrinker
-+    API such that the configure script will fail early if an unknown
-+    API is encountered in the future.
-+    
-+    Support for the set_shrinker() API which was used by Linux 2.6.22
-+    and older has been dropped.  As a general rule compatibility is
-+    only maintained back to Linux 2.6.26.
-+    
-+    Signed-off-by: Richard Yao <ryao@gentoo.org>
-+    Signed-off-by: Brian Behlendorf <behlendorf1@llnl.gov>
-+    Closes zfsonlinux/zfs#1732
-+    Closes zfsonlinux/zfs#1822
-+    Closes #293
-+    Closes #307
++GCC 4.8.1 complained about an unused flags variable when building
++against Linux 2.6.26.8:
++
++/var/tmp/portage/sys-kernel/spl-9999/work/spl-9999/module/spl/../../module/spl/spl-condvar.c:
++In function ‘__cv_init’:
++/var/tmp/portage/sys-kernel/spl-9999/work/spl-9999/module/spl/../../module/spl/spl-condvar.c:39:6:
++error: variable ‘flags’ set but not used
++[-Werror=unused-but-set-variable]
++  int flags = KM_SLEEP;
++        ^
++	cc1: all warnings being treated as errors
++
++Additionally, the superfluous code uses a preempt_count variable that is
++no longer available on Linux 3.13. Deleting the unnecessary code fixes a
++Linux 3.13 compatibility issue.
++
++Signed-off-by: Richard Yao <ryao@gentoo.org>
++Signed-off-by: Brian Behlendorf <behlendorf1@llnl.gov>
++Closes #312
++---
++ module/spl/spl-condvar.c | 8 --------
++ 1 file changed, 8 deletions(-)
++
++diff --git a/module/spl/spl-condvar.c b/module/spl/spl-condvar.c
++index 283648a..8236412 100644
++--- a/module/spl/spl-condvar.c
+++++ b/module/spl/spl-condvar.c
++@@ -36,8 +36,6 @@
++ void
++ __cv_init(kcondvar_t *cvp, char *name, kcv_type_t type, void *arg)
++ {
++-	int flags = KM_SLEEP;
++-
++ 	SENTRY;
++ 	ASSERT(cvp);
++ 	ASSERT(name == NULL);
++@@ -51,12 +49,6 @@
++ 	atomic_set(&cvp->cv_refs, 1);
++ 	cvp->cv_mutex = NULL;
++ 
++-        /* We may be called when there is a non-zero preempt_count or
++-	 * interrupts are disabled is which case we must not sleep.
++-	 */
++-        if (current_thread_info()->preempt_count || irqs_disabled())
++-		flags = KM_NOSLEEP;
++-
++ 	SEXIT;
++ }
++ EXPORT_SYMBOL(__cv_init);
++-- 
++1.8.5.5
++
+diff --git a/pkgs/os-specific/linux/spl/3_13-compat-2.patch b/pkgs/os-specific/linux/spl/3_13-compat-2.patch
+new file mode 100644
+index 000000000000..1f487f042f81
+--- /dev/null
++++ b/pkgs/os-specific/linux/spl/3_13-compat-2.patch
+@@ -0,0 +1,168 @@
++From 50a0749eba31e821a7edf286f1e3b149f7d13c59 Mon Sep 17 00:00:00 2001
++From: Richard Yao <ryao@gentoo.org>
++Date: Mon, 25 Nov 2013 11:22:33 -0500
++Subject: [PATCH] Linux 3.13 compat: Pass NULL for new delegated inode argument
++
++This check was originally added for SLES10, a093c6a, to check for
++a 'struct vfsmount *' argument which they added.  However, since
++SLES10 is based on a 2.6.16 kernel which is no longer supported
++this functionality was dropped.  The checks were refactored to
++support Linux 3.13 without concern for historical versions.
++
++Signed-off-by: Richard Yao <ryao@gentoo.org>
++Signed-off-by: Brian Behlendorf <behlendorf1@llnl.gov>
++Closes #312
++---
++ config/spl-build.m4    | 52 ++++++++++++++++++++++++++++++++++++++++----------
++ module/spl/spl-vnode.c | 22 ++++++++++++---------
++ 2 files changed, 55 insertions(+), 19 deletions(-)
 +
 +diff --git a/config/spl-build.m4 b/config/spl-build.m4
-+index b0e3348..7d744db 100644
++index 7d744db..8426780 100644
 +--- a/config/spl-build.m4
 ++++ b/config/spl-build.m4
-+@@ -27,8 +27,7 @@ AC_DEFUN([SPL_AC_CONFIG_KERNEL], [
-+ 	SPL_AC_TYPE_ATOMIC64_XCHG
-+ 	SPL_AC_TYPE_UINTPTR_T
-+ 	SPL_AC_2ARGS_REGISTER_SYSCTL
-+-	SPL_AC_SET_SHRINKER
-+-	SPL_AC_3ARGS_SHRINKER_CALLBACK
-++	SPL_AC_SHRINKER_CALLBACK
-+ 	SPL_AC_PATH_IN_NAMEIDATA
-+ 	SPL_AC_TASK_CURR
-+ 	SPL_AC_CTL_UNNUMBERED
-+@@ -885,37 +884,18 @@ AC_DEFUN([SPL_AC_2ARGS_REGISTER_SYSCTL],
-+ 	])
++@@ -1842,41 +1842,73 @@ AC_DEFUN([SPL_AC_SET_FS_PWD_WITH_CONST],
++ 	EXTRA_KCFLAGS="$tmp_flags"
 + ])
 + 
 +-dnl #
-+-dnl # 2.6.23 API change
-+-dnl # Old set_shrinker API replaced with register_shrinker
++-dnl # SLES API change, never adopted in mainline,
++-dnl # Third 'struct vfsmount *' argument removed.
 +-dnl #
-+-AC_DEFUN([SPL_AC_SET_SHRINKER], [
-+-	AC_MSG_CHECKING([whether set_shrinker() available])
-+-	SPL_LINUX_TRY_COMPILE([
-+-		#include <linux/mm.h>
-+-	],[
-+-		return set_shrinker(DEFAULT_SEEKS, NULL);
-+-	],[
-+-		AC_MSG_RESULT([yes])
-+-		AC_DEFINE(HAVE_SET_SHRINKER, 1,
-+-		          [set_shrinker() available])
-+-	],[
-+-		AC_MSG_RESULT([no])
-+-	])
-+-])
-+-
-+-dnl #
-+-dnl # 2.6.35 API change,
-+-dnl # Add context to shrinker callback
-+-dnl #
-+-AC_DEFUN([SPL_AC_3ARGS_SHRINKER_CALLBACK],
-+-	[AC_MSG_CHECKING([whether shrinker callback wants 3 args])
-++AC_DEFUN([SPL_AC_SHRINKER_CALLBACK],[
-+ 	tmp_flags="$EXTRA_KCFLAGS"
-+ 	EXTRA_KCFLAGS="-Werror"
-++	dnl #
-++	dnl # 2.6.23 to 2.6.34 API change
-++	dnl # ->shrink(int nr_to_scan, gfp_t gfp_mask)
-++	dnl #
-++	AC_MSG_CHECKING([whether old 2-argument shrinker exists])
++ AC_DEFUN([SPL_AC_2ARGS_VFS_UNLINK],
++ 	[AC_MSG_CHECKING([whether vfs_unlink() wants 2 args])
 + 	SPL_LINUX_TRY_COMPILE([
-+ 		#include <linux/mm.h>
-+ 
-+-		int shrinker_cb(struct shrinker *, int, unsigned int);
-++		int shrinker_cb(int nr_to_scan, gfp_t gfp_mask);
++ 		#include <linux/fs.h>
 + 	],[
-+ 		struct shrinker cache_shrinker = {
-+ 			.shrink = shrinker_cb,
-+@@ -924,10 +904,86 @@ AC_DEFUN([SPL_AC_3ARGS_SHRINKER_CALLBACK],
-+ 		register_shrinker(&cache_shrinker);
++-		vfs_unlink(NULL, NULL);
+++		vfs_unlink((struct inode *) NULL, (struct dentry *) NULL);
 + 	],[
 + 		AC_MSG_RESULT(yes)
-+-		AC_DEFINE(HAVE_3ARGS_SHRINKER_CALLBACK, 1,
-+-		          [shrinker callback wants 3 args])
-++		AC_DEFINE(HAVE_2ARGS_OLD_SHRINKER_CALLBACK, 1,
-++			[old shrinker callback wants 2 args])
++ 		AC_DEFINE(HAVE_2ARGS_VFS_UNLINK, 1,
++ 		          [vfs_unlink() wants 2 args])
 + 	],[
 + 		AC_MSG_RESULT(no)
 ++		dnl #
-++		dnl # 2.6.35 - 2.6.39 API change
-++		dnl # ->shrink(struct shrinker *,
-++		dnl #          int nr_to_scan, gfp_t gfp_mask)
+++		dnl # Linux 3.13 API change
+++		dnl # Added delegated inode
 ++		dnl #
-++		AC_MSG_CHECKING([whether old 3-argument shrinker exists])
+++		AC_MSG_CHECKING([whether vfs_unlink() wants 3 args])
 ++		SPL_LINUX_TRY_COMPILE([
-++			#include <linux/mm.h>
-++
-++			int shrinker_cb(struct shrinker *, int nr_to_scan,
-++					gfp_t gfp_mask);
+++			#include <linux/fs.h>
 ++		],[
-++			struct shrinker cache_shrinker = {
-++				.shrink = shrinker_cb,
-++				.seeks = DEFAULT_SEEKS,
-++			};
-++			register_shrinker(&cache_shrinker);
+++			vfs_unlink((struct inode *) NULL,
+++				(struct dentry *) NULL,
+++				(struct inode **) NULL);
 ++		],[
 ++			AC_MSG_RESULT(yes)
-++			AC_DEFINE(HAVE_3ARGS_SHRINKER_CALLBACK, 1,
-++				[old shrinker callback wants 3 args])
+++			AC_DEFINE(HAVE_3ARGS_VFS_UNLINK, 1,
+++				  [vfs_unlink() wants 3 args])
 ++		],[
-++			AC_MSG_RESULT(no)
-++			dnl #
-++			dnl # 3.0 - 3.11 API change
-++			dnl # ->shrink(struct shrinker *,
-++			dnl #          struct shrink_control *sc)
-++			dnl #
-++			AC_MSG_CHECKING(
-++				[whether new 2-argument shrinker exists])
-++			SPL_LINUX_TRY_COMPILE([
-++				#include <linux/mm.h>
+++			AC_MSG_ERROR(no)
+++		])
 ++
-++				int shrinker_cb(struct shrinker *,
-++						struct shrink_control *sc);
-++			],[
-++				struct shrinker cache_shrinker = {
-++					.shrink = shrinker_cb,
-++					.seeks = DEFAULT_SEEKS,
-++				};
-++				register_shrinker(&cache_shrinker);
-++			],[
-++				AC_MSG_RESULT(yes)
-++				AC_DEFINE(HAVE_2ARGS_NEW_SHRINKER_CALLBACK, 1,
-++					[new shrinker callback wants 2 args])
-++			],[
-++				AC_MSG_RESULT(no)
-++				dnl #
-++				dnl # 3.12 API change,
-++				dnl # ->shrink() is logically split in to
-++				dnl # ->count_objects() and ->scan_objects()
-++				dnl #
-++				AC_MSG_CHECKING(
-++				    [whether ->count_objects callback exists])
-++				SPL_LINUX_TRY_COMPILE([
-++					#include <linux/mm.h>
-++
-++					unsigned long shrinker_cb(
-++						struct shrinker *,
-++						struct shrink_control *sc);
-++				],[
-++					struct shrinker cache_shrinker = {
-++						.count_objects = shrinker_cb,
-++						.scan_objects = shrinker_cb,
-++						.seeks = DEFAULT_SEEKS,
-++					};
-++					register_shrinker(&cache_shrinker);
-++				],[
-++					AC_MSG_RESULT(yes)
-++					AC_DEFINE(HAVE_SPLIT_SHRINKER_CALLBACK,
-++						1, [->count_objects exists])
-++				],[
-++					AC_MSG_ERROR(error)
-++				])
-++			])
++ 	])
++ ])
++ 
++-dnl #
++-dnl # SLES API change, never adopted in mainline,
++-dnl # Third and sixth 'struct vfsmount *' argument removed.
++-dnl #
++ AC_DEFUN([SPL_AC_4ARGS_VFS_RENAME],
++ 	[AC_MSG_CHECKING([whether vfs_rename() wants 4 args])
++ 	SPL_LINUX_TRY_COMPILE([
++ 		#include <linux/fs.h>
++ 	],[
++-		vfs_rename(NULL, NULL, NULL, NULL);
+++		vfs_rename((struct inode *) NULL, (struct dentry *) NULL,
+++			(struct inode *) NULL, (struct dentry *) NULL);
++ 	],[
++ 		AC_MSG_RESULT(yes)
++ 		AC_DEFINE(HAVE_4ARGS_VFS_RENAME, 1,
++ 		          [vfs_rename() wants 4 args])
++ 	],[
++ 		AC_MSG_RESULT(no)
+++		dnl #
+++		dnl # Linux 3.13 API change
+++		dnl # Added delegated inode
+++		dnl #
+++		AC_MSG_CHECKING([whether vfs_rename() wants 5 args])
+++		SPL_LINUX_TRY_COMPILE([
+++			#include <linux/fs.h>
+++		],[
+++			vfs_rename((struct inode *) NULL,
+++				(struct dentry *) NULL,
+++				(struct inode *) NULL,
+++				(struct dentry *) NULL,
+++				(struct inode **) NULL);
+++		],[
+++			AC_MSG_RESULT(yes)
+++			AC_DEFINE(HAVE_5ARGS_VFS_RENAME, 1,
+++				  [vfs_rename() wants 5 args])
+++		],[
+++			AC_MSG_ERROR(no)
 ++		])
 + 	])
-+ 	EXTRA_KCFLAGS="$tmp_flags"
 + ])
-+diff --git a/include/linux/mm_compat.h b/include/linux/mm_compat.h
-+index cb1bef9..37c9b08 100644
-+--- a/include/linux/mm_compat.h
-++++ b/include/linux/mm_compat.h
-+@@ -148,107 +148,167 @@ extern shrink_icache_memory_t shrink_icache_memory_fn;
-+ #endif /* HAVE_SHRINK_ICACHE_MEMORY */
 + 
-+ /*
-+- * Linux 2.6. - 2.6. Shrinker API Compatibility.
-++ * Due to frequent changes in the shrinker API the following
-++ * compatibility wrappers should be used.  They are as follows:
-++ *
-++ * SPL_SHRINKER_DECLARE is used to declare the shrinker which is
-++ * passed to spl_register_shrinker()/spl_unregister_shrinker().  Use
-++ * shrinker_name to set the shrinker variable name, shrinker_callback
-++ * to set the callback function, and seek_cost to define the cost of
-++ * reclaiming an object.
-++ *
-++ *   SPL_SHRINKER_DECLARE(shrinker_name, shrinker_callback, seek_cost);
-++ *
-++ * SPL_SHRINKER_CALLBACK_FWD_DECLARE is used when a forward declaration
-++ * of the shrinker callback function is required.  Only the callback
-++ * function needs to be passed.
-++ *
-++ *   SPL_SHRINKER_CALLBACK_FWD_DECLARE(shrinker_callback);
-++ *
-++ * SPL_SHRINKER_CALLBACK_WRAPPER is used to declare the callback function
-++ * which is registered with the shrinker.  This function will call your
-++ * custom shrinker which must use the following prototype.  Notice the
-++ * leading __'s, these must be appended to the callback_function name.
-++ *
-++ *   int  __shrinker_callback(struct shrinker *, struct shrink_control *)
-++ *   SPL_SHRINKER_CALLBACK_WRAPPER(shrinker_callback);a
-++ *
-++ *
-++ * Example:
-++ *
-++ * SPL_SHRINKER_CALLBACK_FWD_DECLARE(my_shrinker_fn);
-++ * SPL_SHRINKER_DECLARE(my_shrinker, my_shrinker_fn, 1);
-++ *
-++ * static int
-++ * __my_shrinker_fn(struct shrinker *shrink, struct shrink_control *sc)
-++ * {
-++ *	if (sc->nr_to_scan) {
-++ *		...scan objects in the cache and reclaim them...
-++ *	}
-++ *
-++ *	...calculate number of objects in the cache...
-++ *
-++ *	return (number of objects in the cache);
-++ * }
-++ * SPL_SHRINKER_CALLBACK_WRAPPER(my_shrinker_fn);
-+  */
-+-#ifdef HAVE_SET_SHRINKER
-+-typedef struct spl_shrinker {
-+-	struct shrinker *shrinker;
-+-	shrinker_t fn;
-+-	int seeks;
-+-} spl_shrinker_t;
-+-
-+-static inline void
-+-spl_register_shrinker(spl_shrinker_t *ss)
-+-{
-+-	ss->shrinker = set_shrinker(ss->seeks, ss->fn);
-+-}
++diff --git a/module/spl/spl-vnode.c b/module/spl/spl-vnode.c
++index 0784ff2..5496067 100644
++--- a/module/spl/spl-vnode.c
+++++ b/module/spl/spl-vnode.c
++@@ -334,7 +334,11 @@
++ 		if (inode)
++ 			ihold(inode);
 + 
-+-static inline void
-+-spl_unregister_shrinker(spl_shrinker_t *ss)
-+-{
-+-	remove_shrinker(ss->shrinker);
-+-}
-++#define	spl_register_shrinker(x)	register_shrinker(x)
-++#define	spl_unregister_shrinker(x)	unregister_shrinker(x)
-+ 
-+-# define SPL_SHRINKER_DECLARE(s, x, y)                                 \
-+-	static spl_shrinker_t s = {                                    \
-+-		.shrinker = NULL,                                      \
-+-		.fn = x,                                               \
-+-		.seeks = y                                             \
-+-	}
-+-
-+-# define SPL_SHRINKER_CALLBACK_FWD_DECLARE(fn)                         \
-+-	static int fn(int, unsigned int)
-+-# define SPL_SHRINKER_CALLBACK_WRAPPER(fn)                             \
-+-static int                                                             \
-+-fn(int nr_to_scan, unsigned int gfp_mask)                              \
-+-{                                                                      \
-+-	struct shrink_control sc;                                      \
-+-                                                                       \
-+-        sc.nr_to_scan = nr_to_scan;                                    \
-+-        sc.gfp_mask = gfp_mask;                                        \
-+-                                                                       \
-+-	return __ ## fn(NULL, &sc);                                    \
-++/*
-++ * Linux 2.6.23 - 2.6.34 Shrinker API Compatibility.
-++ */
-++#if defined(HAVE_2ARGS_OLD_SHRINKER_CALLBACK)
-++#define	SPL_SHRINKER_DECLARE(s, x, y)					\
-++static struct shrinker s = {						\
-++	.shrink = x,							\
-++	.seeks = y							\
-+ }
-+ 
-+-#else
-++#define	SPL_SHRINKER_CALLBACK_FWD_DECLARE(fn)				\
-++static int fn(int nr_to_scan, unsigned int gfp_mask)
-+ 
-+-# define spl_register_shrinker(x)	register_shrinker(x)
-+-# define spl_unregister_shrinker(x)	unregister_shrinker(x)
-+-# define SPL_SHRINKER_DECLARE(s, x, y)                                 \
-+-	static struct shrinker s = {                                   \
-+-		.shrink = x,                                           \
-+-		.seeks = y                                             \
-+-	}
-++#define	SPL_SHRINKER_CALLBACK_WRAPPER(fn)				\
-++static int								\
-++fn(int nr_to_scan, unsigned int gfp_mask)				\
-++{									\
-++	struct shrink_control sc;					\
-++									\
-++	sc.nr_to_scan = nr_to_scan;					\
-++	sc.gfp_mask = gfp_mask;						\
-++									\
-++	return (__ ## fn(NULL, &sc));					\
-++}
-+ 
-+ /*
-+- * Linux 2.6. - 2.6. Shrinker API Compatibility.
-++ * Linux 2.6.35 to 2.6.39 Shrinker API Compatibility.
-+  */
-+-# if defined(HAVE_SHRINK_CONTROL_STRUCT)
-+-#  define SPL_SHRINKER_CALLBACK_FWD_DECLARE(fn)                        \
-+-	static int fn(struct shrinker *, struct shrink_control *)
-+-#  define SPL_SHRINKER_CALLBACK_WRAPPER(fn)                            \
-+-static int                                                             \
-+-fn(struct shrinker *shrink, struct shrink_control *sc) {               \
-+-	return __ ## fn(shrink, sc);                                   \
-++#elif defined(HAVE_3ARGS_SHRINKER_CALLBACK)
-++#define	SPL_SHRINKER_DECLARE(s, x, y)					\
-++static struct shrinker s = {						\
-++	.shrink = x,							\
-++	.seeks = y							\
-++}
-++
-++#define	SPL_SHRINKER_CALLBACK_FWD_DECLARE(fn)				\
-++static int fn(struct shrinker *, int, unsigned int)
-++
-++#define	SPL_SHRINKER_CALLBACK_WRAPPER(fn)				\
-++static int								\
-++fn(struct shrinker *shrink, int nr_to_scan, unsigned int gfp_mask)	\
-++{									\
-++	struct shrink_control sc;					\
-++									\
-++	sc.nr_to_scan = nr_to_scan;					\
-++	sc.gfp_mask = gfp_mask;						\
-++									\
-++	return (__ ## fn(shrink, &sc));					\
-+ }
-+ 
-+ /*
-+- * Linux 2.6. - 2.6. Shrinker API Compatibility.
-++ * Linux 3.0 to 3.11 Shrinker API Compatibility.
-+  */
-+-# elif defined(HAVE_3ARGS_SHRINKER_CALLBACK)
-+-#  define SPL_SHRINKER_CALLBACK_FWD_DECLARE(fn)                       \
-+-	static int fn(struct shrinker *, int, unsigned int)
-+-#  define SPL_SHRINKER_CALLBACK_WRAPPER(fn)                           \
-+-static int                                                            \
-+-fn(struct shrinker *shrink, int nr_to_scan, unsigned int gfp_mask)    \
-+-{                                                                     \
-+-	struct shrink_control sc;                                     \
-+-                                                                      \
-+-        sc.nr_to_scan = nr_to_scan;                                   \
-+-        sc.gfp_mask = gfp_mask;                                       \
-+-                                                                      \
-+-	return __ ## fn(shrink, &sc);                                 \
-++#elif defined(HAVE_2ARGS_NEW_SHRINKER_CALLBACK)
-++#define	SPL_SHRINKER_DECLARE(s, x, y)					\
-++static struct shrinker s = {						\
-++	.shrink = x,							\
-++	.seeks = y							\
-++}
-++
-++#define	SPL_SHRINKER_CALLBACK_FWD_DECLARE(fn)				\
-++static int fn(struct shrinker *, struct shrink_control *)
-++
-++#define	SPL_SHRINKER_CALLBACK_WRAPPER(fn)				\
-++static int								\
-++fn(struct shrinker *shrink, struct shrink_control *sc)			\
-++{									\
-++	return (__ ## fn(shrink, sc));					\
-+ }
-+ 
-+ /*
-+- * Linux 2.6. - 2.6. Shrinker API Compatibility.
-++ * Linux 3.12 and later Shrinker API Compatibility.
-+  */
-+-# else
-+-#  define SPL_SHRINKER_CALLBACK_FWD_DECLARE(fn)                       \
-+-	static int fn(int, unsigned int)
-+-#  define SPL_SHRINKER_CALLBACK_WRAPPER(fn)                           \
-+-static int                                                            \
-+-fn(int nr_to_scan, unsigned int gfp_mask)                             \
-+-{                                                                     \
-+-	struct shrink_control sc;                                     \
-+-                                                                      \
-+-        sc.nr_to_scan = nr_to_scan;                                   \
-+-        sc.gfp_mask = gfp_mask;                                       \
-+-                                                                      \
-+-	return __ ## fn(NULL, &sc);                                   \
-++#elif defined(HAVE_SPLIT_SHRINKER_CALLBACK)
-++#define	SPL_SHRINKER_DECLARE(s, x, y)					\
-++static struct shrinker s = {						\
-++	.count_objects = x ## _count_objects,				\
-++	.scan_objects = x ## _scan_objects,				\
-++	.seeks = y							\
-+ }
-+ 
-+-# endif
-+-#endif /* HAVE_SET_SHRINKER */
-++#define	SPL_SHRINKER_CALLBACK_FWD_DECLARE(fn)				\
-++static unsigned long fn ## _count_objects(struct shrinker *,		\
-++    struct shrink_control *);						\
-++static unsigned long fn ## _scan_objects(struct shrinker *,		\
-++    struct shrink_control *)
-++
-++#define	SPL_SHRINKER_CALLBACK_WRAPPER(fn)				\
-++static unsigned long							\
-++fn ## _count_objects(struct shrinker *shrink, struct shrink_control *sc)\
-++{									\
-++	int __ret__;							\
-++									\
-++	sc->nr_to_scan = 0;						\
-++	__ret__ = __ ## fn(NULL, sc);					\
-++									\
-++	/* Errors may not be returned and must be converted to zeros */	\
-++	return ((__ret__ < 0) ? 0 : __ret__);				\
-++}									\
-++									\
-++static unsigned long							\
-++fn ## _scan_objects(struct shrinker *shrink, struct shrink_control *sc)	\
-++{									\
-++	int __ret__;							\
-++									\
-++	__ret__ = __ ## fn(NULL, sc);					\
-++	return ((__ret__ < 0) ? SHRINK_STOP : __ret__);			\
-++}
+++#ifdef HAVE_2ARGS_VFS_UNLINK
++ 		rc = vfs_unlink(parent.dentry->d_inode, dentry);
 ++#else
-++/*
-++ * Linux 2.x to 2.6.22, or a newer shrinker API has been introduced.
-++ */
-++#error "Unknown shrinker callback"
-++#endif
+++		rc = vfs_unlink(parent.dentry->d_inode, dentry, NULL);
+++#endif /* HAVE_2ARGS_VFS_UNLINK */
++ exit1:
++ 		dput(dentry);
++ 	} else {
++@@ -412,10 +416,10 @@
 + 
-+ #endif /* SPL_MM_COMPAT_H */
++ #ifdef HAVE_4ARGS_VFS_RENAME
++ 	rc = vfs_rename(old_dir->d_inode, old_dentry,
++-			new_dir->d_inode, new_dentry);
+++	    new_dir->d_inode, new_dentry);
++ #else
++-	rc = vfs_rename(old_dir->d_inode, old_dentry, oldnd.nd_mnt,
++-			new_dir->d_inode, new_dentry, newnd.nd_mnt);
+++	rc = vfs_rename(old_dir->d_inode, old_dentry,
+++	    new_dir->d_inode, new_dentry, NULL);
++ #endif /* HAVE_4ARGS_VFS_RENAME */
++ exit4:
++ 	unlock_rename(new_dir, old_dir);
++@@ -478,9 +482,9 @@
++                 if (inode)
++                         atomic_inc(&inode->i_count);
++ #ifdef HAVE_2ARGS_VFS_UNLINK
++-                rc = vfs_unlink(nd.nd_dentry->d_inode, dentry);
+++		rc = vfs_unlink(nd.nd_dentry->d_inode, dentry);
++ #else
++-                rc = vfs_unlink(nd.nd_dentry->d_inode, dentry, nd.nd_mnt);
+++		rc = vfs_unlink(nd.nd_dentry->d_inode, dentry, NULL);
++ #endif /* HAVE_2ARGS_VFS_UNLINK */
++ exit2:
++                 dput(dentry);
++@@ -571,11 +575,11 @@
++                 SGOTO(exit5, rc);
++ 
++ #ifdef HAVE_4ARGS_VFS_RENAME
++-        rc = vfs_rename(old_dir->d_inode, old_dentry,
++-                        new_dir->d_inode, new_dentry);
+++	rc = vfs_rename(old_dir->d_inode, old_dentry,
+++	    new_dir->d_inode, new_dentry);
++ #else
++-        rc = vfs_rename(old_dir->d_inode, old_dentry, oldnd.nd_mnt,
++-                        new_dir->d_inode, new_dentry, newnd.nd_mnt);
+++	rc = vfs_rename(old_dir->d_inode, old_dentry,
+++	    new_dir->d_inode, new_dentry, NULL);
++ #endif /* HAVE_4ARGS_VFS_RENAME */
++ exit5:
++         dput(new_dentry);
++-- 
++1.8.5.5
++
 diff --git a/pkgs/os-specific/linux/spl/default.nix b/pkgs/os-specific/linux/spl/default.nix
-index ee264f67127a..9309804d0070 100644
+index 9309804d0070..56c417987802 100644
 --- a/pkgs/os-specific/linux/spl/default.nix
 +++ b/pkgs/os-specific/linux/spl/default.nix
 @@ -7,7 +7,7 @@ stdenv.mkDerivation {
      sha256 = "196scl8q0bkkak6m0p1l1fz254cgsizqm73bf9wk3iynamq7qmrw";
    };
  
--  patches = [ ./install_prefix.patch ];
-+  patches = [ ./install_prefix.patch ./3_12-compat.patch ];
+-  patches = [ ./install_prefix.patch ./3_12-compat.patch ];
++  patches = [ ./install_prefix.patch ./3_12-compat.patch ./3_13-compat-1.patch ./3_13-compat-2.patch ];
  
    buildInputs = [ perl autoconf automake libtool ];
  
+@@ -15,7 +15,7 @@ stdenv.mkDerivation {
+     ./autogen.sh
+ 
+     substituteInPlace ./module/spl/spl-generic.c --replace /usr/bin/hostid hostid
+-    substituteInPlace ./module/spl/spl-module.c  --replace /bin/mknod mknod 
++    substituteInPlace ./module/spl/spl-module.c  --replace /bin/mknod mknod
+ 
+     substituteInPlace ./module/spl/spl-generic.c --replace "PATH=/sbin:/usr/sbin:/bin:/usr/bin" "PATH=${coreutils}:${gawk}:/bin"
+     substituteInPlace ./module/splat/splat-vnode.c --replace "PATH=/sbin:/usr/sbin:/bin:/usr/bin" "PATH=${coreutils}:/bin"
