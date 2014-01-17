@@ -1,49 +1,39 @@
 From: "Rok Garbas" <rok@garbas.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] removing unused couchdb files
-Date: Fri, 17 Jan 2014 00:42:53 +0000
-Message-ID: <1534.patch.f8bad33b7c65@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] couchdb(nixos): removing whitespace and line that was commented
+Date: Fri, 17 Jan 2014 00:42:54 +0000
+Message-ID: <1534.patch.c506a5ed5752@nixpkgs.nixlore.dev>
 In-Reply-To: <1534@nixpkgs.nixlore.dev>
 References: <1534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1534/commits/f8bad33b7c65d9a95a7d2b9a7cce14d54ddfd064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1534/commits/c506a5ed5752f410f5dde733e36e9722609237bd
 X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/http/couchdb/src-for-default.nix      | 9 ---------
- pkgs/servers/http/couchdb/src-info-for-default.nix | 7 -------
- 2 files changed, 16 deletions(-)
- delete mode 100644 pkgs/servers/http/couchdb/src-for-default.nix
- delete mode 100644 pkgs/servers/http/couchdb/src-info-for-default.nix
+ nixos/modules/services/databases/couchdb.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/http/couchdb/src-for-default.nix b/pkgs/servers/http/couchdb/src-for-default.nix
-deleted file mode 100644
-index 6e07077d3332..000000000000
---- a/pkgs/servers/http/couchdb/src-for-default.nix
-+++ /dev/null
-@@ -1,9 +0,0 @@
--rec {
--   version="1.2.0";
--   name="couchdb-1.2.0";
--   hash="0dswinmg32zn217049dkbx3pab3qwihzmlbc7i6vq7a7lbg4s98g";
--   url="mirror://apache/couchdb/releases/1.2.0/apache-couchdb-${version}.tar.gz";
--   advertisedUrl="http://www.apache.org/dist/couchdb/releases/1.2.0/apache-couchdb-1.2.0.tar.gz";
--  
--  
--}
-diff --git a/pkgs/servers/http/couchdb/src-info-for-default.nix b/pkgs/servers/http/couchdb/src-info-for-default.nix
-deleted file mode 100644
-index 5904bdcb232f..000000000000
---- a/pkgs/servers/http/couchdb/src-info-for-default.nix
-+++ /dev/null
-@@ -1,7 +0,0 @@
--{
--  downloadPage = "http://couchdb.apache.org/downloads.html";
--  baseName = "couchdb";
--  choiceCommand = ''head -1 | sed -re "$skipRedirectApache" '';
--  mirrorSedScript = ''$apacheMirror'';
--}
--
+diff --git a/nixos/modules/services/databases/couchdb.nix b/nixos/modules/services/databases/couchdb.nix
+index 4dc2429786d6..926cb02c5e5b 100644
+--- a/nixos/modules/services/databases/couchdb.nix
++++ b/nixos/modules/services/databases/couchdb.nix
+@@ -10,7 +10,7 @@ let
+       [couchdb]
+       database_dir = ${cfg.databaseDir}
+       uri_file = ${cfg.uriFile}
+-      view_index_dir = ${cfg. viewIndexDir}
++      view_index_dir = ${cfg.viewIndexDir}
+ 
+       [httpd]
+       port = ${toString cfg.port}
+@@ -197,7 +197,6 @@ in
+         Group = cfg.group;
+         Type = "forking";
+         ExecStart = "${cfg.package}/bin/couchdb -b -o /dev/null -e /dev/null -p ${cfg.pidFile} -a ${configFile} -a ${configExtraFile} -a ${cfg.customConfigFile}";
+-        #ExecStart = "${cfg.package}/bin/couchdb -b -o /dev/null -e /dev/null -p ${cfg.pidFile} -a ${configFile} -a ${configExtraFile} -a ${cfg.customConfigFile}";
+         ExecStop = "${cfg.package}/bin/couchdb -d";
+       };
+     };
