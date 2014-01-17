@@ -1,21 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "madjar" <madjar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add CERN's 'root' Application Framework
-Date: Fri, 17 Jan 2014 15:04:11 +0000
-Message-ID: <1520.c32612746@nixpkgs.nixlore.dev>
-In-Reply-To: <1520@nixpkgs.nixlore.dev>
-References: <1520@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rust: Add
+Date: Fri, 17 Jan 2014 15:12:12 +0000
+Message-ID: <1538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1520#issuecomment-32612746
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1538
+X-GitHub-Login: madjar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I think you can run
+Here is a package for the last stable release of rust.
 
-  git push -v origin submit/root:submit/root
-
-to publish the new version on Github. The exact details depend on how
-you've setup your local Git repository, but I think the command above is
-probably going to work.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1538
+base-commit: 987803760352a3035238defe9d8a31f7b112fcec
