@@ -2,14 +2,14 @@ From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Ocaml updates
 Date: Sat, 18 Jan 2014 21:17:22 +0000
-Message-ID: <1529.c32693403@nixpkgs.nixlore.dev>
+Message-ID: <1529.closed.1390079842@nixpkgs.nixlore.dev>
 In-Reply-To: <1529@nixpkgs.nixlore.dev>
 References: <1529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1529#issuecomment-32693403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1529
 X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-merged
+Closed without merging.
