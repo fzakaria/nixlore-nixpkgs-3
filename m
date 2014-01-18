@@ -1,32 +1,17 @@
-From: "Bas van Dijk" <v.dijk.bas@gmail.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Use a short and long description for libossp-uuid
-Date: Sat, 18 Jan 2014 19:57:49 +0000
-Message-ID: <1545.patch.242dfe152d50@nixpkgs.nixlore.dev>
-In-Reply-To: <1545@nixpkgs.nixlore.dev>
-References: <1545@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Add support for the ossp-module in postgresql-9.3
+Date: Sat, 18 Jan 2014 20:03:55 +0000
+Message-ID: <1546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1545/commits/242dfe152d5093743c72aade18b87092f30c4af1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1546
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libossp-uuid/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Since older version of PostgreSQL also support the ossp-uuid module I can modify them as well if desired.
 
-diff --git a/pkgs/development/libraries/libossp-uuid/default.nix b/pkgs/development/libraries/libossp-uuid/default.nix
-index df7fc46b1e77..7f6335f64965 100644
---- a/pkgs/development/libraries/libossp-uuid/default.nix
-+++ b/pkgs/development/libraries/libossp-uuid/default.nix
-@@ -12,7 +12,8 @@ stdenv.mkDerivation {
- 
-   meta = {
-     homepage = http://www.ossp.org/pkg/lib/uuid/;
--    description =
-+    description = "OSSP uuid ISO-C and C++ shared library";
-+    longDescription =
-       ''
-         OSSP uuid is a ISO-C:1999 application programming interface
-         (API) and corresponding command line interface (CLI) for the
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1546
+base-commit: a4111bd67f8efbca9f1b67a015c299dc2ae4c6c4
