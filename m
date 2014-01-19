@@ -1,16 +1,17 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "madjar" <madjar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Document tips and pitfalls related to darwin support
-Date: Sun, 19 Jan 2014 19:25:04 +0000
-Message-ID: <1549@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] rust: fixed build for i686 and maybe darwin
+Date: Sun, 19 Jan 2014 20:50:01 +0000
+Message-ID: <1550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1549
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1550
+X-GitHub-Login: madjar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are some common issues and tips for getting packages to work on darwin. It would be good if these were automated where possible and documented where not.
+The right snapshot is now downloaded.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/1549
+GitHub: https://github.com/NixOS/nixpkgs/pull/1550
+base-commit: ff8cffed8623e78029572835c51a4535dd16f7f5
