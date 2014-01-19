@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rust: fixed build for i686 and maybe darwin
-Date: Sun, 19 Jan 2014 21:21:25 +0000
-Message-ID: <1550.c32720281@nixpkgs.nixlore.dev>
-In-Reply-To: <1550@nixpkgs.nixlore.dev>
-References: <1550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gupnp-tools and releated packages: fix and update
+Date: Sun, 19 Jan 2014 21:41:05 +0000
+Message-ID: <1496.c32720919@nixpkgs.nixlore.dev>
+In-Reply-To: <1496@nixpkgs.nixlore.dev>
+References: <1496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1550#issuecomment-32720281
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1496#issuecomment-32720919
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that patchelf won't work on Darwin, but since we use an impure build on Darwin you can probably just disable that there
+I just tested it here again, works fine for me. Maybe I should try building with chroot builds enabled? I have python installed, so that might be the reason it works.
