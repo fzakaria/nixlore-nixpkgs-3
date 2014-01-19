@@ -1,15 +1,15 @@
 From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] silver-search: Add
-Date: Sun, 19 Jan 2014 17:24:19 +0000
-Message-ID: <1548.merged.1390152259@nixpkgs.nixlore.dev>
-In-Reply-To: <1548@nixpkgs.nixlore.dev>
-References: <1548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust: Add
+Date: Sun, 19 Jan 2014 17:43:33 +0000
+Message-ID: <1538.merged.1390153413@nixpkgs.nixlore.dev>
+In-Reply-To: <1538@nixpkgs.nixlore.dev>
+References: <1538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1538
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f9244f06109f1d5cc706e47334cd14f44a78ea8.
+Merged into master as 2a0f1cd6f155a58164ac47a8a3b8270e05e62070.
