@@ -1,36 +1,15 @@
-From: "Arvin Moezzi" <moezzia@gmail.com>
+From: "wavewave" <wavewave@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] calibre: upgrade from 1.17.0 to 1.20.0
-Date: Sun, 19 Jan 2014 21:06:00 +0000
-Message-ID: <1551.patch.da4dbbfd11bd@nixpkgs.nixlore.dev>
-In-Reply-To: <1551@nixpkgs.nixlore.dev>
-References: <1551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add CERN's 'root' Application Framework
+Date: Sun, 19 Jan 2014 21:17:50 +0000
+Message-ID: <1520.c32720175@nixpkgs.nixlore.dev>
+In-Reply-To: <1520@nixpkgs.nixlore.dev>
+References: <1520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1551/commits/da4dbbfd11bdc53482260dc7ffc70e8e263d619f
-X-GitHub-Login: urv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1520#issuecomment-32720175
+X-GitHub-Login: wavewave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/calibre/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
-index 1e16e22c0fe6..7925e865b4a0 100644
---- a/pkgs/applications/misc/calibre/default.nix
-+++ b/pkgs/applications/misc/calibre/default.nix
-@@ -4,11 +4,11 @@
- }:
- 
- stdenv.mkDerivation rec {
--  name = "calibre-1.17.0";
-+  name = "calibre-1.20.0";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/calibre/${name}.tar.xz";
--    sha256 = "1g0kwfr0v4hgwik7hpajdvg1ganyi7hlq6wvq4r5218yvdq5mkzn";
-+    sha256 = "1i7sybl6in0js8an1zp3mzqv394xnwx79rmv1hj7g6abpsqhjpj7";
-   };
- 
-   inherit python;
+Great to see that somebody is also doing this! I am also making nix package overlay for high energy physics programs and ROOT is one of my collection. Probably my repo https://github.com/wavewave/hep-nix-overlay may be interesting for this issue. https://github.com/wavewave/hep-nix-overlay/tree/master/packages/root5 is my nix expression for root 5. Hope this helps and I look forward to seeing ROOT in the official nixpkgs.
