@@ -1,15 +1,15 @@
 From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] New package : cinnamons-settings-daemon and dependencies
-Date: Mon, 20 Jan 2014 13:47:57 +0000
-Message-ID: <1358.c32760287@nixpkgs.nixlore.dev>
-In-Reply-To: <1358@nixpkgs.nixlore.dev>
-References: <1358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre: upgrade from 1.17.0 to 1.20.0
+Date: Mon, 20 Jan 2014 13:53:08 +0000
+Message-ID: <1551.merged.1390225988@nixpkgs.nixlore.dev>
+In-Reply-To: <1551@nixpkgs.nixlore.dev>
+References: <1551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1358#issuecomment-32760287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1551
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should at least cherry-pick `ibus` from this commit. It's needed for #247
+Merged into master as e1602a5e2176d42abd8cef9e6f21a70897050503.
