@@ -1,17 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot boot 14.02 pre on AMD UEFI system
-Date: Tue, 21 Jan 2014 14:22:33 +0000
-Message-ID: <1559.c32888702@nixpkgs.nixlore.dev>
-In-Reply-To: <1559@nixpkgs.nixlore.dev>
-References: <1559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/memtest: Allow user to specify memtest86+ boot parameters
+Date: Tue, 21 Jan 2014 16:31:53 +0000
+Message-ID: <1562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1559#issuecomment-32888702
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1562
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cillianderoiste On master, all ISOs contain UEFI support.
-
-@Raahul-Kumar Blacklisting may be the best approach to start. One thing you might test is booting with `boot.debug1mounts` on the kernel command line, then manually loading the fb driver to see if that indeed is what's causing the lockup.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1562
+base-commit: 12315a278ce555ff48ceef432501f59f164568f1
