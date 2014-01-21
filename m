@@ -1,15 +1,18 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot boot 14.02 pre on AMD UEFI system
-Date: Tue, 21 Jan 2014 11:19:13 +0000
-Message-ID: <1559.c32845491@nixpkgs.nixlore.dev>
-In-Reply-To: <1559@nixpkgs.nixlore.dev>
-References: <1559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wish fix for ssvnc
+Date: Tue, 21 Jan 2014 11:56:51 +0000
+Message-ID: <1560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1559#issuecomment-32845491
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1560
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure if you need to use a particular iso for UEFI support. Apart from that, are there any display issues when it freezes? Which GPU do you have? It might be worth blacklisting frame buffer modules e.g. modprobe.blacklist=nvidiafb
+tcl deps change? causes wish to be missing
+this corrects the wish path to use the one from tk
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1560
+base-commit: 28d51a31eeff92677132c84436c0a3536a34bea7
