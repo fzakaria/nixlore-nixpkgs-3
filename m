@@ -1,15 +1,18 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rockbox-utility: upgrade 1.3.1 -> 1.4.0
-Date: Wed, 22 Jan 2014 09:21:53 +0000
-Message-ID: <1568.c33004784@nixpkgs.nixlore.dev>
-In-Reply-To: <1568@nixpkgs.nixlore.dev>
-References: <1568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ati-drivers: update to 13.12
+Date: Wed, 22 Jan 2014 10:05:58 +0000
+Message-ID: <1569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1568#issuecomment-33004784
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1569
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+This update is mostly effort from @MarcWeber and @vcunat, now tested on real 
+hardware making sure it works with multiple GPUs and opencl.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1569
+base-commit: 5b982bd090c4926cc8132f5e494190547dce42eb
