@@ -1,15 +1,17 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: fixed i686 build
-Date: Wed, 22 Jan 2014 18:33:31 +0000
-Message-ID: <1571.merged.1390415611@nixpkgs.nixlore.dev>
-In-Reply-To: <1571@nixpkgs.nixlore.dev>
-References: <1571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] java: Update to version 7u51
+Date: Wed, 22 Jan 2014 20:25:27 +0000
+Message-ID: <1572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1571
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1572
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8afc745bfe95d0086c456a069cf9b26dfbfbb69.
+I only checked that `java -version` works on x64, but as this is a minor update I'll assume that's fine
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1572
+base-commit: 51de280c0a425fa0ea039a504646a99da3605aca
