@@ -1,15 +1,15 @@
 From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tkinter doesn't work with Python
-Date: Sat, 25 Jan 2014 12:12:31 +0000
-Message-ID: <1479.closed.1390651951@nixpkgs.nixlore.dev>
-In-Reply-To: <1479@nixpkgs.nixlore.dev>
-References: <1479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] New package : cinnamons-settings-daemon and dependencies
+Date: Sat, 25 Jan 2014 16:06:30 +0000
+Message-ID: <1358.c33292191@nixpkgs.nixlore.dev>
+In-Reply-To: <1358@nixpkgs.nixlore.dev>
+References: <1358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1358#issuecomment-33292191
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Commited ibus in dd409f09d6b114a74c92221427574362d6098b95
