@@ -1,41 +1,32 @@
 From: "Kevin Quick" <quick@sparq.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Update gawk to add missing readline external dependency to prevent using readline found in the environment.
-Date: Sat, 25 Jan 2014 21:32:24 +0000
-Message-ID: <1596.patch.6a8a48077534@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Disable compiler warnings in glib build for Darwin to avoid prototype errors.
+Date: Sat, 25 Jan 2014 21:32:25 +0000
+Message-ID: <1596.patch.a588fff57308@nixpkgs.nixlore.dev>
 In-Reply-To: <1596@nixpkgs.nixlore.dev>
 References: <1596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1596/commits/6a8a480775340523490b59c385425191740b618f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1596/commits/a588fff5730880695f8df768795bbd652351a268
 X-GitHub-Login: kquick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/gawk/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/glib/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/text/gawk/default.nix b/pkgs/tools/text/gawk/default.nix
-index 901f53c5e5cc..4595f4960106 100644
---- a/pkgs/tools/text/gawk/default.nix
-+++ b/pkgs/tools/text/gawk/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, libsigsegv }:
-+{ stdenv, fetchurl, libsigsegv, readline }:
+diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
+index 812148c7adc6..e84dd2a3640b 100644
+--- a/pkgs/development/libraries/glib/default.nix
++++ b/pkgs/development/libraries/glib/default.nix
+@@ -55,7 +55,8 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-   name = "gawk-4.1.0";
-@@ -12,9 +12,10 @@ stdenv.mkDerivation rec {
+   preConfigure = "autoreconf -fi";
  
-   doCheck = !stdenv.isCygwin; # XXX: `test-dup2' segfaults on Cygwin 6.1
+-  configureFlags = stdenv.lib.optional stdenv.isSunOS "--disable-modular-tests";
++  configureFlags = stdenv.lib.optional stdenv.isDarwin "--disable-compile-warnings" ++
++                   stdenv.lib.optional stdenv.isSunOS "--disable-modular-tests";
  
--  buildInputs = [ libsigsegv ];
-+  buildInputs = [ libsigsegv readline ];
+   CPPFLAGS = stdenv.lib.optionalString stdenv.isSunOS "-DBSD_COMP";
  
--  configureFlags = [ "--with-libsigsegv-prefix=${libsigsegv}" ];
-+  configureFlags = [ "--with-libsigsegv-prefix=${libsigsegv}"
-+                     "--with-readline=${readline}" ];
- 
-   meta = {
-     homepage = http://www.gnu.org/software/gawk/;
