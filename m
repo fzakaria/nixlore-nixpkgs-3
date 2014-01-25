@@ -1,20 +1,15 @@
-From: "brodul" <brodul@users.noreply.github.com>
+From: "falsifian" <falsifian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mumble-1.2.4 and speech-dispatcher-0.7.1: speech-dispatcher can not find modules
-Date: Sat, 25 Jan 2014 19:59:16 +0000
-Message-ID: <1287.c33298539@nixpkgs.nixlore.dev>
-In-Reply-To: <1287@nixpkgs.nixlore.dev>
-References: <1287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitcoin: add support for altcoins, add litecoin, namecoin and dogecoin, add nixos module
+Date: Sat, 25 Jan 2014 20:30:07 +0000
+Message-ID: <1375.c33299651@nixpkgs.nixlore.dev>
+In-Reply-To: <1375@nixpkgs.nixlore.dev>
+References: <1375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1287#issuecomment-33298539
-X-GitHub-Login: brodul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1375#issuecomment-33299651
+X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, I did some research.
-
-So basically the speech-dispatcher is broken because there are no modules to call so no festival or espeak module.
-Nixpkgs has currently the espeak in the repo.
-
-There is an easy fix that disable the speech-dispatcher support from mumble. For me personally this is a minor feature.
+I added peercoin; see falsifian/nixpkgs@b93901794a36a5a979ce98e698e6dd4c4dceef2f .  It works as far as I can tell, though I haven't sent or received any.
