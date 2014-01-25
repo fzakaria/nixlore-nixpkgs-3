@@ -1,22 +1,17 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "wdanilo" <wdanilo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add docker
-Date: Sat, 25 Jan 2014 18:44:46 +0000
-Message-ID: <1581.c33296398@nixpkgs.nixlore.dev>
-In-Reply-To: <1581@nixpkgs.nixlore.dev>
-References: <1581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fixing the bubmblebee support and logs.
+Date: Sat, 25 Jan 2014 20:58:38 +0000
+Message-ID: <1594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1581#issuecomment-33296398
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1594
+X-GitHub-Login: wdanilo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i sent you offlinehacker/nixpkgs/pull/1 to fix above issue when running docker as a user i get 
+Optirun logs are now created at /var/log/X.8.log.
 
-```
-% docker pull ubuntu                                                                                                                                             !20050
-2014/01/25 18:43:43 dial unix /var/run/docker.sock: no such file or directory
-```
-
-is this something we need to fix in package? or we need to create nixos service?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1594
+base-commit: f5f802bca36ce735e4755da93db941b07d2f34be
