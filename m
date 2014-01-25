@@ -1,15 +1,15 @@
-From: "ocharles" <ocharles@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can split objects be optional in Haskell compilation?
-Date: Sat, 25 Jan 2014 11:05:52 +0000
-Message-ID: <1586.c33286471@nixpkgs.nixlore.dev>
-In-Reply-To: <1586@nixpkgs.nixlore.dev>
-References: <1586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Added beep 1.3
+Date: Sat, 25 Jan 2014 11:24:16 +0000
+Message-ID: <1585.merged.1390649056@nixpkgs.nixlore.dev>
+In-Reply-To: <1585@nixpkgs.nixlore.dev>
+References: <1585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1586#issuecomment-33286471
-X-GitHub-Login: ocharles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1585
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also realised I titled this "shared objects" but really meant "split objects", so sorry about that confusion :)
+Merged into master as e591cfbec2110c28c531cd0c36064c3634c97398.
