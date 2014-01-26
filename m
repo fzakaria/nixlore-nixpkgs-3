@@ -1,15 +1,17 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: "vlstill" <vlstill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dogecoin client
-Date: Sun, 26 Jan 2014 21:32:57 +0000
-Message-ID: <1597.c33331159@nixpkgs.nixlore.dev>
-In-Reply-To: <1597@nixpkgs.nixlore.dev>
-References: <1597@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Llvm Multiple versions
+Date: Sun, 26 Jan 2014 22:38:10 +0000
+Message-ID: <1607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1597#issuecomment-33331159
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1607
+X-GitHub-Login: vlstill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-such thread, much ambition, very waiting
+I added old expressions for LLVM and Clang versions 3.1 to 3.3. The 3.{1,2} were modified/fixed. It will be useful for testing.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1607
+base-commit: 3901d21c80f16ddf789fbdad5748eee99b1799f5
