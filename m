@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "aristidb" <aristidb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wish fix for ssvnc
-Date: Sun, 26 Jan 2014 17:02:11 +0000
-Message-ID: <1560.closed.1390755731@nixpkgs.nixlore.dev>
-In-Reply-To: <1560@nixpkgs.nixlore.dev>
-References: <1560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fix chromium chroot build
+Date: Sun, 26 Jan 2014 17:02:38 +0000
+Message-ID: <1603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1560
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1603
+X-GitHub-Login: aristidb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1603
+base-commit: a9caafa0eaf223dc1382b3e5c98baabd6b0b55a0
