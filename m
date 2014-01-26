@@ -1,50 +1,82 @@
 From: "Vladimir Still" <xstill@fi.muni.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] clang_31: Allow clang to find system includes in gcc dirs. Backported fix.
-Date: Sun, 26 Jan 2014 22:38:13 +0000
-Message-ID: <1607.patch.69af3f4a7875@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] LLVM: Allow building gold plugins together with llvm 3.{1,2}.
+Date: Sun, 26 Jan 2014 22:38:14 +0000
+Message-ID: <1607.patch.3209170626f7@nixpkgs.nixlore.dev>
 In-Reply-To: <1607@nixpkgs.nixlore.dev>
 References: <1607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1607/commits/69af3f4a7875087c4659e573488f4a61845cea2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1607/commits/3209170626f760d0c093969ccbadabca475b9d62
 X-GitHub-Login: vlstill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/llvm/3.1/clang.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/llvm/3.1/default.nix |  9 ++++++---
+ pkgs/development/compilers/llvm/3.2/default.nix | 10 +++++++---
+ 2 files changed, 13 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/compilers/llvm/3.1/clang.nix b/pkgs/development/compilers/llvm/3.1/clang.nix
-index 48e4c4946f30..8e67583c54a6 100644
---- a/pkgs/development/compilers/llvm/3.1/clang.nix
-+++ b/pkgs/development/compilers/llvm/3.1/clang.nix
-@@ -1,6 +1,9 @@
- { stdenv, fetchurl, perl, groff, llvm, cmake }:
+diff --git a/pkgs/development/compilers/llvm/3.1/default.nix b/pkgs/development/compilers/llvm/3.1/default.nix
+index 204c080b871a..81c0dea97c52 100644
+--- a/pkgs/development/compilers/llvm/3.1/default.nix
++++ b/pkgs/development/compilers/llvm/3.1/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, perl, groff, cmake, python }:
++{ stdenv, fetchurl, perl, groff, cmake, python, binutils }:
  
--let version = "3.1"; in
-+let
-+  version = "3.1";
-+  gccReal = if (stdenv.gcc.gcc or null) == null then stdenv.gcc else stdenv.gcc.gcc;
-+in
+ let version = "3.1"; in
  
- stdenv.mkDerivation {
-   name = "clang-${version}";
-@@ -14,6 +17,7 @@ stdenv.mkDerivation {
-     "-DCLANG_PATH_TO_LLVM_BUILD=${llvm}"
-     "-DCMAKE_BUILD_TYPE=Release"
-     "-DLLVM_TARGETS_TO_BUILD=all"
-+    "-DGCC_INSTALL_PREFIX=${gccReal}"
-   ] ++ stdenv.lib.optionals (stdenv.gcc.libc != null) [
-     "-DC_INCLUDE_DIRS=${stdenv.gcc.libc}/include/"
-   ];
-@@ -31,7 +35,7 @@ stdenv.mkDerivation {
-     homepage = http://clang.llvm.org/;
-     description = "A C language family frontend for LLVM";
+@@ -12,7 +12,10 @@ stdenv.mkDerivation {
+ 
+   buildInputs = [ perl groff cmake python ];
+ 
+-  cmakeFlags = [ "-DCMAKE_BUILD_TYPE=Release" ];
++  cmakeFlags = [
++    "-DCMAKE_BUILD_TYPE=Release"
++    "-DLLVM_BINUTILS_INCDIR=${binutils}/include"
++  ];
+ 
+   enableParallelBuilding = true;
+ 
+@@ -20,7 +23,7 @@ stdenv.mkDerivation {
+     homepage = http://llvm.org/;
+     description = "Collection of modular and reusable compiler and toolchain technologies";
      license = "BSD";
--    maintainers = with stdenv.lib.maintainers; [viric shlevy];
-+    maintainers = with stdenv.lib.maintainers; [viric shlevy vlstill];
+-    maintainers = with stdenv.lib.maintainers; [viric shlevy raskin];
++    maintainers = with stdenv.lib.maintainers; [viric shlevy raskin vlstill];
+     platforms = with stdenv.lib.platforms; all;
+   };
+ }
+diff --git a/pkgs/development/compilers/llvm/3.2/default.nix b/pkgs/development/compilers/llvm/3.2/default.nix
+index 59e2bdc5509a..e29722f3ca92 100644
+--- a/pkgs/development/compilers/llvm/3.2/default.nix
++++ b/pkgs/development/compilers/llvm/3.2/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, perl, groff, cmake, python, libffi }:
++{ stdenv, fetchurl, perl, groff, cmake, python, libffi, binutils }:
+ 
+ let version = "3.2"; in
+ 
+@@ -21,7 +21,11 @@ stdenv.mkDerivation {
+   # created binaries need to be run before installation... I coudn't find a better way
+   preBuild = ''export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:"`pwd`/lib'';
+ 
+-  cmakeFlags = [ "-DCMAKE_BUILD_TYPE=Release" "-DBUILD_SHARED_LIBS=ON" ];
++  cmakeFlags = [
++    "-DCMAKE_BUILD_TYPE=Release"
++    "-DBUILD_SHARED_LIBS=ON"
++    "-DLLVM_BINUTILS_INCDIR=${binutils}/include"
++  ];
+ 
+   enableParallelBuilding = true;
+   #doCheck = true; # tests are broken, don't know why
+@@ -30,7 +34,7 @@ stdenv.mkDerivation {
+     homepage = http://llvm.org/;
+     description = "Collection of modular and reusable compiler and toolchain technologies";
+     license = "BSD";
+-    maintainers = with stdenv.lib.maintainers; [viric shlevy raskin];
++    maintainers = with stdenv.lib.maintainers; [viric shlevy raskin vlstill];
      platforms = with stdenv.lib.platforms; all;
    };
  }
