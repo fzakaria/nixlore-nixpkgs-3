@@ -1,61 +1,50 @@
 From: "Vladimir Still" <xstill@fi.muni.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] llvm: Enable also building of LLVM 3.[12] & Clang 3.[123].
-Date: Sun, 26 Jan 2014 22:38:12 +0000
-Message-ID: <1607.patch.b5a560d76adb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] clang_31: Allow clang to find system includes in gcc dirs. Backported fix.
+Date: Sun, 26 Jan 2014 22:38:13 +0000
+Message-ID: <1607.patch.69af3f4a7875@nixpkgs.nixlore.dev>
 In-Reply-To: <1607@nixpkgs.nixlore.dev>
 References: <1607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1607/commits/b5a560d76adbde569d83aee17909a50202efc0bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1607/commits/69af3f4a7875087c4659e573488f4a61845cea2f
 X-GitHub-Login: vlstill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 21 ++++++++++++++++++++-
- 1 file changed, 20 insertions(+), 1 deletion(-)
+ pkgs/development/compilers/llvm/3.1/clang.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e61452e1f545..93ecb39ed41b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2304,6 +2304,18 @@ let
+diff --git a/pkgs/development/compilers/llvm/3.1/clang.nix b/pkgs/development/compilers/llvm/3.1/clang.nix
+index 48e4c4946f30..8e67583c54a6 100644
+--- a/pkgs/development/compilers/llvm/3.1/clang.nix
++++ b/pkgs/development/compilers/llvm/3.1/clang.nix
+@@ -1,6 +1,9 @@
+ { stdenv, fetchurl, perl, groff, llvm, cmake }:
  
-   clang = wrapClang llvmPackages.clang;
+-let version = "3.1"; in
++let
++  version = "3.1";
++  gccReal = if (stdenv.gcc.gcc or null) == null then stdenv.gcc else stdenv.gcc.gcc;
++in
  
-+  clang_34 = wrapClang llvmPackages.clang;
-+  clang_33 = wrapClang (clangUnwrapped llvm_33 ../development/compilers/llvm/3.3/clang.nix);
-+  clang_32 = wrapClang (clangUnwrapped llvm_32 ../development/compilers/llvm/3.2/clang.nix);
-+  clang_31 = wrapClang (clangUnwrapped llvm_31 ../development/compilers/llvm/3.1/clang.nix);
-+
-+  clangUnwrapped = llvm: pkg: callPackage pkg {
-+      stdenv = if stdenv.isDarwin
-+         then stdenvAdapters.overrideGCC stdenv gccApple
-+         else stdenvAdapters.overrideGCC stdenv gcc48;
-+      llvm = llvm;
-+  };
-+
-   clangSelf = clangWrapSelf llvmPackagesSelf.clang;
- 
-   clangWrapSelf = build: (import ../build-support/clang-wrapper) {
-@@ -2764,11 +2776,18 @@ let
-   lessc = callPackage ../development/compilers/lessc { };
- 
-   llvm = llvmPackages.llvm;
--  llvm_33 = callPackage ../development/compilers/llvm/3.3/llvm.nix {
-+
-+  llvm_34 = llvmPackages.llvm;
-+  llvm_33 = llvm_v ../development/compilers/llvm/3.3/llvm.nix;
-+  llvm_32 = llvm_v ../development/compilers/llvm/3.2;
-+  llvm_31 = llvm_v ../development/compilers/llvm/3.1;
-+
-+  llvm_v = path: callPackage path {
-     stdenv = if stdenv.isDarwin
-       then stdenvAdapters.overrideGCC stdenv gccApple
-       else stdenv;
+ stdenv.mkDerivation {
+   name = "clang-${version}";
+@@ -14,6 +17,7 @@ stdenv.mkDerivation {
+     "-DCLANG_PATH_TO_LLVM_BUILD=${llvm}"
+     "-DCMAKE_BUILD_TYPE=Release"
+     "-DLLVM_TARGETS_TO_BUILD=all"
++    "-DGCC_INSTALL_PREFIX=${gccReal}"
+   ] ++ stdenv.lib.optionals (stdenv.gcc.libc != null) [
+     "-DC_INCLUDE_DIRS=${stdenv.gcc.libc}/include/"
+   ];
+@@ -31,7 +35,7 @@ stdenv.mkDerivation {
+     homepage = http://clang.llvm.org/;
+     description = "A C language family frontend for LLVM";
+     license = "BSD";
+-    maintainers = with stdenv.lib.maintainers; [viric shlevy];
++    maintainers = with stdenv.lib.maintainers; [viric shlevy vlstill];
+     platforms = with stdenv.lib.platforms; all;
    };
-+
-   llvmPackages = recurseIntoAttrs (import ../development/compilers/llvm/3.4 { inherit newScope stdenv fetchurl; isl = isl_0_12; });
-   llvmPackagesSelf = import ../development/compilers/llvm/3.4 { inherit newScope fetchurl; isl = isl_0_12; stdenv = libcxxStdenv; };
- 
+ }
