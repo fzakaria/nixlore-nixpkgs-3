@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add docker
-Date: Sun, 26 Jan 2014 23:54:21 +0000
-Message-ID: <1581.c33334932@nixpkgs.nixlore.dev>
-In-Reply-To: <1581@nixpkgs.nixlore.dev>
-References: <1581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Try to get virtualbox opengl support to work
+Date: Sun, 26 Jan 2014 23:56:17 +0000
+Message-ID: <1608.c33334965@nixpkgs.nixlore.dev>
+In-Reply-To: <1608@nixpkgs.nixlore.dev>
+References: <1608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1581#issuecomment-33334932
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1608#issuecomment-33334965
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok i rebased it, i also added zsh and bash autocompletion functions and systemd service, so you can easily make nixos module :)
+Might be upstream bug: https://bugs.freedesktop.org/show_bug.cgi?id=70706
