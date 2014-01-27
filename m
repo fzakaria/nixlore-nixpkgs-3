@@ -1,19 +1,29 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mount /nix/store in /tmp/nix/store by default, make nix closures deployable without root
-Date: Mon, 27 Jan 2014 01:45:19 +0000
-Message-ID: <1605.c33337356@nixpkgs.nixlore.dev>
-In-Reply-To: <1605@nixpkgs.nixlore.dev>
-References: <1605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bully, a wpa/wpa2 passphrase retriever from wps enabled devices
+Date: Mon, 27 Jan 2014 08:27:53 +0000
+Message-ID: <1604.c33348869@nixpkgs.nixlore.dev>
+In-Reply-To: <1604@nixpkgs.nixlore.dev>
+References: <1604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1605#issuecomment-33337356
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1604#issuecomment-33348869
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
--1 from me. `/tmp` is _temporary_, from FHS:
+Just to add to the let vs rec version some more:
 
-> Programs must not assume that any files or directories in /tmp are preserved between invocations of the program.
+```
+find nixpkgs -name "default.nix" -exec grep -lPzo "(?s).*let.*version.*in.*" {} \; | wc -l      
+541
+```
 
-As time goes on and kernels update, this problem can be properly solved by user namespaces. In the mean time, I don't think doing something this semantically incorrect is actually a benefit. I wouldn't oppose work to make nixos be able to work with the store at an arbitrary location (I once made an attempt at that but made a dumb mistake and it was reverted and I didn't try again), after which you could of course do this on your own systems.
+vs
+
+```
+find nixpkgs -name "default.nix" -exec grep -lPzo "(?s).*rec.*name.*version.*" {} \; | wc -l
+803
+```
+
+So, according to this naive estimate, rec version seems more favored for simple scripts and I agree it looks nicer. I'm still curious whether rec incurs some penalty? I'm thinking rec needs to pass over the closure one more time than let?
