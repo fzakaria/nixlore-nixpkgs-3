@@ -1,15 +1,15 @@
-From: "falsifian" <falsifian@users.noreply.github.com>
+From: "rbvermaa" <rbvermaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitcoin: add support for altcoins, add litecoin, namecoin and dogecoin, add nixos module
-Date: Sun, 26 Jan 2014 23:53:02 +0000
-Message-ID: <1375.c33334908@nixpkgs.nixlore.dev>
-In-Reply-To: <1375@nixpkgs.nixlore.dev>
-References: <1375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] HTTPD: Check for SSL Cert value before building with SSL support.
+Date: Mon, 27 Jan 2014 20:34:43 +0000
+Message-ID: <1178.merged.1390854883@nixpkgs.nixlore.dev>
+In-Reply-To: <1178@nixpkgs.nixlore.dev>
+References: <1178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1375#issuecomment-33334908
-X-GitHub-Login: falsifian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1178
+X-GitHub-Login: rbvermaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Er, I guess instead of configuration var I meant "option", in the same style as git.guiSupport.
+Merged into master as 4ccd60af004f2d53d436cc6eade9bd11039c80e8.
