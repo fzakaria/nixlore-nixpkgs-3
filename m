@@ -1,78 +1,70 @@
 From: "Moritz Maxeiner" <moritz@ucworks.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] Add myself as a maintainer for ykpers and libyubikey
-Date: Tue, 28 Jan 2014 23:01:57 +0000
-Message-ID: <1620.patch.b0d2f0e3f04a@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] Add library dependencies explicitly
+Date: Tue, 28 Jan 2014 23:01:58 +0000
+Message-ID: <1620.patch.7bf94cadad5c@nixpkgs.nixlore.dev>
 In-Reply-To: <1620@nixpkgs.nixlore.dev>
 References: <1620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1620/commits/b0d2f0e3f04a74e847dee898bf4c73767c986dfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1620/commits/7bf94cadad5c416375c3e5dfd46f31a81b76ea05
 X-GitHub-Login: MoritzMaxeiner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/maintainers.nix                               | 1 +
- pkgs/applications/misc/ykpers/default.nix         | 7 ++++---
- pkgs/development/libraries/libyubikey/default.nix | 7 ++++---
- 3 files changed, 9 insertions(+), 6 deletions(-)
+ nixos/modules/system/boot/luksroot.nix | 35 ++++++++------------------
+ 1 file changed, 11 insertions(+), 24 deletions(-)
 
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index 3c7a399623d5..5e55b64ffa9f 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -18,6 +18,7 @@
-   bjornfor = "Bjørn Forsman <bjorn.forsman@gmail.com>";
-   bluescreen303 = "Mathijs Kwik <mathijs@bluescreen303.nl>";
-   bodil = "Bodil Stokke <nix@bodil.org>";
-+  calrama = "Moritz Maxeiner <moritz@ucworks.org>";
-   chaoflow = "Florian Friesdorf <flo@chaoflow.net>";
-   coconnor = "Corey O'Connor <coreyoconnor@gmail.com>";
-   coroa = "Jonas Hörsch <jonas@chaoflow.net>";
-diff --git a/pkgs/applications/misc/ykpers/default.nix b/pkgs/applications/misc/ykpers/default.nix
-index 70ec351f71b7..e7bfa8ded50e 100644
---- a/pkgs/applications/misc/ykpers/default.nix
-+++ b/pkgs/applications/misc/ykpers/default.nix
-@@ -8,7 +8,7 @@ stdenv.mkDerivation rec
-   src = fetchurl
-   {
-     url = "http://opensource.yubico.com/yubikey-personalization/releases/${name}.tar.gz";
--	sha256 = "1n4s8kk31q5zh2rm7sj9qmv86yl8ibimdnpvk9ny391a88qlypyd";
-+    sha256 = "1n4s8kk31q5zh2rm7sj9qmv86yl8ibimdnpvk9ny391a88qlypyd";
-   };
+diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
+index 3f4b703fa9cf..8547682284f7 100644
+--- a/nixos/modules/system/boot/luksroot.nix
++++ b/nixos/modules/system/boot/luksroot.nix
+@@ -413,36 +413,23 @@ in
+     # copy the cryptsetup binary and it's dependencies
+     boot.initrd.extraUtilsCommands = ''
+       cp -pdv ${pkgs.cryptsetup}/sbin/cryptsetup $out/bin
+-      # XXX: do we have a function that does this?
+-      for lib in $(ldd $out/bin/cryptsetup |grep '=>' |grep /nix/store/ |cut -d' ' -f3); do
+-        cp -pdvn $lib $out/lib
+-        cp -pvn $(readlink -f $lib) $out/lib
+-      done
++
++      cp -pdv ${pkgs.libgcrypt}/lib/libgcrypt*.so.* $out/lib
++      cp -pdv ${pkgs.libgpgerror}/lib/libgpg-error*.so.* $out/lib
++      cp -pdv ${pkgs.cryptsetup}/lib/libcryptsetup*.so.* $out/lib
++      cp -pdv ${pkgs.popt}/lib/libpopt*.so.* $out/lib
  
-   buildInputs = [pkgconfig libusb1 libyubikey];
-@@ -16,7 +16,8 @@ stdenv.mkDerivation rec
-   meta =
-   {
-     homepage = "http://opensource.yubico.com/yubikey-personalization/";
--	description = "YubiKey Personalization cross-platform library and tool";
--	license = "bsd";
-+    description = "YubiKey Personalization cross-platform library and tool";
-+    license = "bsd";
-+    maintainers = [ stdenv.lib.maintainers.calrama ];
-   };
- }
-diff --git a/pkgs/development/libraries/libyubikey/default.nix b/pkgs/development/libraries/libyubikey/default.nix
-index 77bf60c4255e..25c2117b059d 100644
---- a/pkgs/development/libraries/libyubikey/default.nix
-+++ b/pkgs/development/libraries/libyubikey/default.nix
-@@ -8,13 +8,14 @@ stdenv.mkDerivation rec
-   src = fetchurl
-   {
-     url = "http://opensource.yubico.com/yubico-c/releases/${name}.tar.gz";
--	sha256 = "19pm4rqsnm9r0n5j26bqkxa1jpimdavzcvg5g7p416vkjhxc6lw9";
-+    sha256 = "19pm4rqsnm9r0n5j26bqkxa1jpimdavzcvg5g7p416vkjhxc6lw9";
-   };
+       ${optionalString luks.yubikeySupport ''
+       cp -pdv ${pkgs.utillinux}/bin/uuidgen $out/bin
+-      for lib in $(ldd $out/bin/uuidgen |grep '=>' |grep /nix/store/ |cut -d' ' -f3); do
+-        cp -pdvn $lib $out/lib
+-        cp -pvn $(readlink -f $lib) $out/lib
+-      done
+-
+       cp -pdv ${pkgs.ykpers}/bin/ykchalresp $out/bin
+-      for lib in $(ldd $out/bin/ykchalresp |grep '=>' |grep /nix/store/ |cut -d' ' -f3); do
+-        cp -pdvn $lib $out/lib
+-        cp -pvn $(readlink -f $lib) $out/lib
+-      done
+-
+       cp -pdv ${pkgs.ykpers}/bin/ykinfo $out/bin
+-      for lib in $(ldd $out/bin/ykinfo |grep '=>' |grep /nix/store/ |cut -d' ' -f3); do
+-        cp -pdvn $lib $out/lib
+-        cp -pvn $(readlink -f $lib) $out/lib
+-      done
+-
+       cp -pdv ${pkgs.openssl}/bin/openssl $out/bin
+-      for lib in $(ldd $out/bin/openssl |grep '=>' |grep /nix/store/ |cut -d' ' -f3); do
+-        cp -pdvn $lib $out/lib
+-        cp -pvn $(readlink -f $lib) $out/lib
+-      done
++
++      cp -pdv ${pkgs.libusb1}/lib/libusb*.so.* $out/lib
++      cp -pdv ${pkgs.ykpers}/lib/libykpers*.so.* $out/lib
++      cp -pdv ${pkgs.libyubikey}/lib/libyubikey*.so.* $out/lib
++      cp -pdv ${pkgs.openssl}/lib/libssl*.so.* $out/lib
++      cp -pdv ${pkgs.openssl}/lib/libcrypto*.so.* $out/lib
  
-   meta =
-   {
-     homepage = "http://opensource.yubico.com/yubico-c/";
--	description = "C library for manipulating Yubico YubiKey One-Time Passwords (OTPs)";
--	license = "bsd";
-+    description = "C library for manipulating Yubico YubiKey One-Time Passwords (OTPs)";
-+    license = "bsd";
-+    maintainers = [ stdenv.lib.maintainers.calrama ];
-   };
- }
+       mkdir -p $out/etc/ssl
+       cp -pdv ${pkgs.openssl}/etc/ssl/openssl.cnf $out/etc/ssl
