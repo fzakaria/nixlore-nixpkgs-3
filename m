@@ -1,59 +1,61 @@
 From: "Moritz Maxeiner" <moritz@ucworks.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] Add libyubikey (aka yubico-c) package
-Date: Tue, 28 Jan 2014 23:01:49 +0000
-Message-ID: <1620.patch.433774c60885@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] Add ykpers (aka yubikey-personalization) package
+Date: Tue, 28 Jan 2014 23:01:50 +0000
+Message-ID: <1620.patch.8f9300fb0ee6@nixpkgs.nixlore.dev>
 In-Reply-To: <1620@nixpkgs.nixlore.dev>
 References: <1620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1620/commits/433774c6088501f53b36ddac5811ff63784ae75c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1620/commits/8f9300fb0ee63c2e0ebc0080346c15dbb26a72ee
 X-GitHub-Login: MoritzMaxeiner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libyubikey/default.nix          | 20 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/development/libraries/libyubikey/default.nix
+ pkgs/applications/misc/ykpers/default.nix | 22 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/applications/misc/ykpers/default.nix
 
-diff --git a/pkgs/development/libraries/libyubikey/default.nix b/pkgs/development/libraries/libyubikey/default.nix
+diff --git a/pkgs/applications/misc/ykpers/default.nix b/pkgs/applications/misc/ykpers/default.nix
 new file mode 100644
-index 000000000000..77bf60c4255e
+index 000000000000..70ec351f71b7
 --- /dev/null
-+++ b/pkgs/development/libraries/libyubikey/default.nix
-@@ -0,0 +1,20 @@
-+{stdenv, fetchurl}:
++++ b/pkgs/applications/misc/ykpers/default.nix
+@@ -0,0 +1,22 @@
++{stdenv, fetchurl, pkgconfig, libusb1, libyubikey}:
 +
 +stdenv.mkDerivation rec
 +{
-+  version = "1.11";
-+  name = "libyubikey-${version}";
++  version = "1.15.0";
++  name = "ykpers-${version}";
 +
 +  src = fetchurl
 +  {
-+    url = "http://opensource.yubico.com/yubico-c/releases/${name}.tar.gz";
-+	sha256 = "19pm4rqsnm9r0n5j26bqkxa1jpimdavzcvg5g7p416vkjhxc6lw9";
++    url = "http://opensource.yubico.com/yubikey-personalization/releases/${name}.tar.gz";
++	sha256 = "1n4s8kk31q5zh2rm7sj9qmv86yl8ibimdnpvk9ny391a88qlypyd";
 +  };
++
++  buildInputs = [pkgconfig libusb1 libyubikey];
 +
 +  meta =
 +  {
-+    homepage = "http://opensource.yubico.com/yubico-c/";
-+	description = "C library for manipulating Yubico YubiKey One-Time Passwords (OTPs)";
++    homepage = "http://opensource.yubico.com/yubikey-personalization/";
++	description = "YubiKey Personalization cross-platform library and tool";
 +	license = "bsd";
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6ee74ee90e1f..f16c5b7cd9e0 100644
+index f16c5b7cd9e0..a967115b5eed 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -5036,6 +5036,8 @@ let
-   libyamlcpp = callPackage ../development/libraries/libyaml-cpp { };
-   libyamlcpp03 = callPackage ../development/libraries/libyaml-cpp/0.3.x.nix { };
+@@ -9119,6 +9119,8 @@ let
  
-+  libyubikey = callPackage ../development/libraries/libyubikey {};
+   qgis = callPackage ../applications/misc/qgis {};
+ 
++  ykpers = callPackage ../applications/misc/ykpers {};
 +
-   libzip = callPackage ../development/libraries/libzip { };
- 
-   libzrtpcpp = callPackage ../development/libraries/libzrtpcpp { };
+   yoshimi = callPackage ../applications/audio/yoshimi {
+     fltk = fltk13;
+   };
