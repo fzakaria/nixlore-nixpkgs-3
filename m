@@ -1,111 +1,67 @@
 From: "Moritz Maxeiner" <moritz@ucworks.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] Enable two-factor authentication by default. Add proper descriptions to attributes.
-Date: Tue, 28 Jan 2014 23:01:54 +0000
-Message-ID: <1620.patch.cce9712331e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] Change the crypt-storage file to be hex encoded instead of raw binary. To update from the previous configuration, convert your crypt-storage file from raw binary to hex.
+Date: Tue, 28 Jan 2014 23:01:55 +0000
+Message-ID: <1620.patch.20cfaf0faaef@nixpkgs.nixlore.dev>
 In-Reply-To: <1620@nixpkgs.nixlore.dev>
 References: <1620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1620/commits/cce9712331e7470aa891dc66d0aa28255d582e97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1620/commits/20cfaf0faaef3fe3115275aa64b26b634f0108f0
 X-GitHub-Login: MoritzMaxeiner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/system/boot/luksroot.nix | 35 ++++++++++++++++++--------
- 1 file changed, 24 insertions(+), 11 deletions(-)
+ nixos/modules/system/boot/luksroot.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
 diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
-index 46cd96e01674..ae684dd8977b 100644
+index ae684dd8977b..b9dc6d7823e0 100644
 --- a/nixos/modules/system/boot/luksroot.nix
 +++ b/nixos/modules/system/boot/luksroot.nix
-@@ -53,7 +53,7 @@ let
-     }
+@@ -68,7 +68,7 @@ let
+         mount -t ${yubikey.storage.fsType} ${toString yubikey.storage.device} ${yubikey.storage.mountPoint}
  
-     drop() {
--        local c=$1
-+        local c="$1"
-         shift
-         if [ -e "$1" ]; then
-             cat "$1" | ( dd of=/dev/null bs="$c" count=1 2>/dev/null ; dd 2>/dev/null )
-@@ -286,48 +286,57 @@ in
-         yubikey = mkOption {
-           default = null;
-           type = types.nullOr types.optionSet;
--          description = "TODO";
-+          description = ''
-+            The options to use for this LUKS device in Yubikey-PBA.
-+            If null (the default), Yubikey-PBA will be disabled for this device.
-+          '';
+         local uuid_r
+-        uuid_r="$(take 16 ${yubikey.storage.mountPoint}${yubikey.storage.path} | rbtohex)"
++        uuid_r="$(take 32 ${yubikey.storage.mountPoint}${yubikey.storage.path})"
  
-           options = {
-             twoFactor = mkOption {
--              default = false;
-+              default = true;
-               type = types.bool;
--              description = "TODO";
-+              description = "Whether to use a passphrase and a Yubikey (true), or only a Yubikey (false)";
-             };
+         local uuid_luks
+         uuid_luks="$(cryptsetup luksUUID ${device} | take 36 | tr -d '-')"
+@@ -91,9 +91,9 @@ let
  
-             slot = mkOption {
-               default = 2;
-               type = types.int;
--              description = "TODO";
-+              description = "Which slot on the Yubikey to challenge";
-             };
+             k_blob="$(ykchalresp -${toString yubikey.slot} -x $challenge 2>/dev/null)"
  
-             storage = mkOption {
-               type = types.optionSet;
--              description = "TODO";
-+              description = "Options related to the authentication record";
+-            aes_blob_decrypted="$(drop 16 ${yubikey.storage.mountPoint}${yubikey.storage.path} | openssl-wrap enc -d -aes-256-ctr -K $k_blob -iv $uuid_r | rbtohex)"
++            aes_blob_decrypted="$(drop 32 ${yubikey.storage.mountPoint}${yubikey.storage.path} | hextorb | openssl-wrap enc -d -aes-256-ctr -K $k_blob -iv $uuid_r | rbtohex)"
  
-               options = {
-                 device = mkOption {
-                   default = /dev/sda1;
-                   type = types.path;
--                  description = "TODO";
-+                  description = ''
-+                    An unencrypted device that will temporarily be mounted in stage-1.
-+                    Must contain the authentication record for this LUKS device.
-+                  '';
-                 };
+-            checksum="$(echo -n $aes_blob_decrypted | hextorb | drop 84 | rbtohex)"
++            checksum="$(echo -n $aes_blob_decrypted | drop 168)"
+             if [ "$(echo -n $aes_blob_decrypted | hextorb | take 84 | openssl-wrap dgst -binary -sha512 | rbtohex)" == "$checksum" ]; then
+                  checksum_correct=1
+                  break
+@@ -110,10 +110,10 @@ let
+         fi
  
-                 fsType = mkOption {
-                   default = "vfat";
-                   type = types.string;
--                  description = "TODO";
-+                  description = "The filesystem of the unencrypted device";
-                 };
+         local k_yubi
+-        k_yubi="$(echo -n $aes_blob_decrypted | hextorb | take 20 | rbtohex)"
++        k_yubi="$(echo -n $aes_blob_decrypted | take 40)"
  
-                 mountPoint = mkOption {
-                   default = "/crypt-storage";
-                   type = types.string;
--                  description = "TODO";
-+                  description = "Path where the unencrypted device will be mounted in stage-1";
-                 };
+         local k_luks
+-        k_luks="$(echo -n $aes_blob_decrypted | hextorb | drop 20 | take 64 | rbtohex)"
++        k_luks="$(echo -n $aes_blob_decrypted | drop 40 | take 128)"
  
-                 path = mkOption {
-                   default = "/crypt-storage/default";
-                   type = types.string;
--                  description = "TODO";
-+                  description = ''
-+                    Absolute path of the authentication record on the unencrypted device with
-+                    that device's root directory as "/".
-+                  '';
-                 };
-               };
-             };
-@@ -340,7 +349,11 @@ in
-     boot.initrd.luks.yubikeySupport = mkOption {
-       default = false;
-       type = types.bool;
--      description = "TODO";
-+      description = ''
-+            Enables support for authenticating with a Yubikey on LUKS devices.
-+            See the NixOS wiki for information on how to properly setup a LUKS device
-+            and a Yubikey to work with this feature.
-+          '';
-     };
-   };
+         echo -n "$k_luks" | hextorb | cryptsetup luksOpen ${device} ${name} ${optionalString allowDiscards "--allow-discards"} --key-file=-
  
+@@ -139,8 +139,8 @@ let
+             local new_k_blob
+             new_k_blob="$(echo -n $new_challenge | hextorb | openssl-wrap dgst -binary -sha1 -mac HMAC -macopt hexkey:$k_yubi | rbtohex)"
+ 
+-            echo -n "$new_uuid_r" | hextorb > ${yubikey.storage.mountPoint}${yubikey.storage.path}
+-            echo -n "$k_yubi$k_luks$checksum" | hextorb | openssl-wrap enc -e -aes-256-ctr -K "$new_k_blob" -iv "$new_uuid_r" >> ${yubikey.storage.mountPoint}${yubikey.storage.path}
++            echo -n "$new_uuid_r" > ${yubikey.storage.mountPoint}${yubikey.storage.path}
++            echo -n "$k_yubi$k_luks$checksum" | hextorb | openssl-wrap enc -e -aes-256-ctr -K "$new_k_blob" -iv "$new_uuid_r" | rbtohex >> ${yubikey.storage.mountPoint}${yubikey.storage.path}
+         else
+             echo "Warning: Could not obtain new UUID, current challenge persists!"
+         fi
