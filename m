@@ -1,62 +1,45 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] kmod-blacklist-ubuntu: fetch from tar.gz, not bazaar
-Date: Tue, 28 Jan 2014 11:54:43 +0000
-Message-ID: <1618.patch.22690a8cd534@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] kmod-blacklist-ubuntu: fix references to binaries
+Date: Tue, 28 Jan 2014 11:54:44 +0000
+Message-ID: <1618.patch.80f8b2cfbd2c@nixpkgs.nixlore.dev>
 In-Reply-To: <1618@nixpkgs.nixlore.dev>
 References: <1618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1618/commits/22690a8cd534ffc181f737d57001e39dbfb8e8a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1618/commits/80f8b2cfbd2cffa2e8e2b4d9fcde9745ac99d835
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now the source is just a miniature archive.
 ---
- .../linux/kmod-blacklist-ubuntu/default.nix   | 23 +++++++++----------
- 1 file changed, 11 insertions(+), 12 deletions(-)
+ .../linux/kmod-blacklist-ubuntu/default.nix           | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kmod-blacklist-ubuntu/default.nix b/pkgs/os-specific/linux/kmod-blacklist-ubuntu/default.nix
-index 9da50766f929..579944209356 100644
+index 579944209356..682c36401de8 100644
 --- a/pkgs/os-specific/linux/kmod-blacklist-ubuntu/default.nix
 +++ b/pkgs/os-specific/linux/kmod-blacklist-ubuntu/default.nix
-@@ -1,19 +1,18 @@
--{ stdenv, fetchbzr }:
-+{ stdenv, fetchurl }:
-+let
-+  version = "3ubuntu1"; # Saucy
-+in
-+stdenv.mkDerivation {
-+  name = "kmod-blacklist-${version}";
- 
--stdenv.mkDerivation rec {
--  name = "blacklist-ubuntu-${builtins.toString src.revision}"; # Saucy
--
--  src = fetchbzr {
--    url = meta.homepage;
--    sha256 = "0ci4b5dxzirc27zvgpr3s0pa78gjmfjwprmvyplxhwxb765la9v9";
--    revision = 13;
-+  src = fetchurl {
-+    url = "http://archive.ubuntu.com/ubuntu/pool/main/k/kmod/kmod_9-${version}.debian.tar.gz";
-+    sha256 = "0h6h0zw2490iqj9xa2sz4309jyfmcc50jdvkhxa1nw90npxglp67";
-   };
- 
--  unpackPhase = "true";
--
-   installPhase = ''
-     mkdir "$out"
--    for f in "$src"/debian/modprobe.d/*.conf; do
-+    for f in modprobe.d/*.conf; do
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl }:
++{ stdenv, fetchurl, gnugrep, findutils }:
+ let
+   version = "3ubuntu1"; # Saucy
+ in
+@@ -16,9 +16,14 @@ stdenv.mkDerivation {
        echo "''\n''\n## file: "`basename "$f"`"''\n''\n" >> "$out"/modprobe.conf
        cat "$f" >> "$out"/modprobe.conf
      done
-@@ -22,7 +21,7 @@ stdenv.mkDerivation rec {
-   #TODO: iwlwifi.conf has some strange references
+-  '';
+ 
+-  #TODO: iwlwifi.conf has some strange references
++    substituteInPlace "$out"/modprobe.conf \
++      --replace /sbin/lsmod /run/booted-system/sw/bin/lsmod \
++      --replace /sbin/rmmod /run/booted-system/sw/sbin/rmmod \
++      --replace /sbin/modprobe /run/booted-system/sw/sbin/modprobe \
++      --replace " grep " " ${gnugrep}/bin/grep " \
++      --replace " xargs " " ${findutils}/bin/xargs "
++  '';
  
    meta = {
--    homepage = https://code.launchpad.net/~ubuntu-branches/ubuntu/saucy/kmod/saucy;
-+    homepage = http://packages.ubuntu.com/source/saucy/kmod;
-     description = "Linux kernel module blacklists from Ubuntu";
-   };
- }
+     homepage = http://packages.ubuntu.com/source/saucy/kmod;
