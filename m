@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim: add config option to generate global vimrc
-Date: Sun, 26 Jan 2014 10:13:55 +0000
-Message-ID: <959.c33313472@nixpkgs.nixlore.dev>
-In-Reply-To: <959@nixpkgs.nixlore.dev>
-References: <959@nixpkgs.nixlore.dev>
+Subject: Re: Infinality breaks some fonts in Firefox
+Date: Tue, 28 Jan 2014 10:24:02 +0000
+Message-ID: <663.c33466385@nixpkgs.nixlore.dev>
+In-Reply-To: <663@nixpkgs.nixlore.dev>
+References: <663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/959#issuecomment-33313472
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/663#issuecomment-33466385
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, it seems better to do such things by some kind of a wrapper, so it isn't rebuilt because of each config change.
+Fixed (sort of) a long time ago in eb110fd3ce7badae2725120031e6019bfa1a6c59.
