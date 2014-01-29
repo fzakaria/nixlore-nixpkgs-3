@@ -1,15 +1,15 @@
-From: "mornfall" <mornfall@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Yubikey PBA
-Date: Wed, 29 Jan 2014 17:56:24 +0000
-Message-ID: <1620.merged.1391018184@nixpkgs.nixlore.dev>
-In-Reply-To: <1620@nixpkgs.nixlore.dev>
-References: <1620@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] IntelliJ IDEA version bump (13.0.1->13.0.2)
+Date: Wed, 29 Jan 2014 19:52:46 +0000
+Message-ID: <1629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1620
-X-GitHub-Login: mornfall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1629
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7bf94cadad5c416375c3e5dfd46f31a81b76ea05.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1629
+base-commit: 9109c4650cd8514fc6279fefb918ad00cee3433e
