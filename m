@@ -1,12 +1,12 @@
 From: "Ian-Woo Kim" <ianwookim@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] avoid Net-Ping tests during building perl-5.16.3
-Date: Thu, 30 Jan 2014 01:41:03 +0000
-Message-ID: <1632.patch.d27d1394b02b@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] avoid Net-Ping tests during building perl-5.16.3
+Date: Thu, 30 Jan 2014 01:41:04 +0000
+Message-ID: <1632.patch.1d5c654218d9@nixpkgs.nixlore.dev>
 In-Reply-To: <1632@nixpkgs.nixlore.dev>
 References: <1632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1632/commits/d27d1394b02bd80ee135dea7e00aec1d083a0397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1632/commits/1d5c654218d91ec31cda581d510230b5f8bdf67f
 X-GitHub-Login: wavewave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
