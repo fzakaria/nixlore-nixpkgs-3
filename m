@@ -1,94 +1,84 @@
 From: "Marco Maggesi" <maggesi@math.unifi.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] Update OCaml Type_conv to version 109.60.01. Also keep the old version 3.0.5 around for compatibility with OCaml 3.12.1.
-Date: Fri, 31 Jan 2014 11:06:43 +0000
-Message-ID: <1643.patch.841a02cabb06@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] Update OCaml Batteries to version 2.2.0
+Date: Fri, 31 Jan 2014 11:06:44 +0000
+Message-ID: <1643.patch.ec1b40be872c@nixpkgs.nixlore.dev>
 In-Reply-To: <1643@nixpkgs.nixlore.dev>
 References: <1643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1643/commits/841a02cabb06c1869ac772b2a2629574466d3cbe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1643/commits/ec1b40be872c4a7ea06cfb354b6462bf75d72c96
 X-GitHub-Login: maggesi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/typeconv/3.0.5.nix          | 23 +++++++++++++++++++
- .../ocaml-modules/typeconv/default.nix        | 11 ++++-----
- pkgs/top-level/all-packages.nix               |  2 ++
- 3 files changed, 30 insertions(+), 6 deletions(-)
- create mode 100644 pkgs/development/ocaml-modules/typeconv/3.0.5.nix
+ .../ocaml-modules/batteries/default.nix       | 24 ++++---------------
+ pkgs/top-level/all-packages.nix               |  4 +---
+ 2 files changed, 6 insertions(+), 22 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/typeconv/3.0.5.nix b/pkgs/development/ocaml-modules/typeconv/3.0.5.nix
-new file mode 100644
-index 000000000000..299e7729b91e
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/typeconv/3.0.5.nix
-@@ -0,0 +1,23 @@
-+{stdenv, fetchurl, ocaml, findlib}:
-+
-+# note: works only with ocaml >3.12
-+
-+stdenv.mkDerivation {
-+  name = "ocaml-typeconv-3.0.5";
-+
-+  src = fetchurl {
-+    url = "http://forge.ocamlcore.org/frs/download.php/821/type_conv-3.0.5.tar.gz";
-+    sha256 = "90ac6c401a600a23012a3f513def6f67d4979b11bd551f4d0af78f0f0b479198";
-+  };
-+
-+  buildInputs = [ocaml findlib ]; 
-+
-+  createFindlibDestdir = true;
-+
-+  meta = {
-+    homepage = "http://forge.ocamlcore.org/projects/type-conv/";
-+    description = "Support library for OCaml preprocessor type conversions";
-+    license = "LGPL";
-+    platforms = ocaml.meta.platforms;
-+  };
-+}
-diff --git a/pkgs/development/ocaml-modules/typeconv/default.nix b/pkgs/development/ocaml-modules/typeconv/default.nix
-index 299e7729b91e..33e30f5d5c8e 100644
---- a/pkgs/development/ocaml-modules/typeconv/default.nix
-+++ b/pkgs/development/ocaml-modules/typeconv/default.nix
-@@ -1,13 +1,11 @@
- {stdenv, fetchurl, ocaml, findlib}:
+diff --git a/pkgs/development/ocaml-modules/batteries/default.nix b/pkgs/development/ocaml-modules/batteries/default.nix
+index 3ecf2ae46994..ac7b8adfd8ca 100644
+--- a/pkgs/development/ocaml-modules/batteries/default.nix
++++ b/pkgs/development/ocaml-modules/batteries/default.nix
+@@ -1,32 +1,18 @@
+ {stdenv, fetchurl, ocaml, findlib, camomile, ounit}:
  
--# note: works only with ocaml >3.12
+-let
+-  ocaml_version = (builtins.parseDrvName ocaml.name).version;
+-in
 -
  stdenv.mkDerivation {
--  name = "ocaml-typeconv-3.0.5";
-+  name = "ocaml-typeconv-109.60.01";
+-  name = "ocaml-batteries-1.4.1";
++  name = "ocaml-batteries-2.2.0";
  
    src = fetchurl {
--    url = "http://forge.ocamlcore.org/frs/download.php/821/type_conv-3.0.5.tar.gz";
--    sha256 = "90ac6c401a600a23012a3f513def6f67d4979b11bd551f4d0af78f0f0b479198";
-+    url = https://github.com/janestreet/type_conv/archive/109.60.01.tar.gz;
-+    sha256 = "0lpxri68glgq1z2pp02rp45cb909xywbff8d4idljrf6fzzil2zx";
+-    url = http://forge.ocamlcore.org/frs/download.php/684/batteries-1.4.1.tar.gz;
+-    sha256 = "bdca7deba290d83c66c0a5001da52b2d7f2af58b7b7e7d9303d4363aaafe9c30";
++    url = http://forge.ocamlcore.org/frs/download.php/1363/batteries-2.2.tar.gz;
++    sha256 = "0z4wg357fzz7cnarjsrrdnpmxw8mxcj10fp67dm3bnn0l3zkjwbs";
    };
  
-   buildInputs = [ocaml findlib ]; 
-@@ -17,7 +15,8 @@ stdenv.mkDerivation {
+   buildInputs = [ocaml findlib camomile ounit];
+ 
+-  patchPhase = ''
+-    substituteInPlace Makefile --replace '/bin/echo -n' echo
+-  '';
+-
+   configurePhase = "true"; 	# Skip configure
+ 
+-  preInstall = ''
+-    mkdir -p "$out/lib/ocaml/${ocaml_version}/site-lib"
+-  '';
+-
+-  doCheck = true;
+-
+-  checkTarget = "test";
++  createFindlibDestdir = true;
+ 
    meta = {
-     homepage = "http://forge.ocamlcore.org/projects/type-conv/";
-     description = "Support library for OCaml preprocessor type conversions";
+     homepage = http://batteries.forge.ocamlcore.org/;
+@@ -36,7 +22,7 @@ stdenv.mkDerivation {
+       and comprehensive development platform for the OCaml programming
+       language.
+     '';
 -    license = "LGPL";
 +    license = stdenv.lib.licenses.lgpl21;
      platforms = ocaml.meta.platforms;
-+    maintainers = with stdenv.lib.maintainers; [ z77z ];
-   };
- }
+     maintainers = [
+       stdenv.lib.maintainers.z77z
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b1fb47c9be75..e4bc8845c072 100644
+index e4bc8845c072..4a41cebc7d5f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2939,6 +2939,8 @@ let
+@@ -2899,9 +2899,7 @@ let
  
-     ocaml_typeconv = callPackage ../development/ocaml-modules/typeconv { };
+     mlgmp =  callPackage ../development/ocaml-modules/mlgmp { };
  
-+    ocaml_typeconv_3_0_5 = callPackage ../development/ocaml-modules/typeconv/3.0.5.nix { };
-+
-     ocaml_sexplib = callPackage ../development/ocaml-modules/sexplib { };
+-    ocaml_batteries = callPackage ../development/ocaml-modules/batteries {
+-      camomile = camomile_0_8_2;
+-    };
++    ocaml_batteries = callPackage ../development/ocaml-modules/batteries { };
  
-     ocaml_extlib = callPackage ../development/ocaml-modules/extlib { };
+     ocaml_cryptgps = callPackage ../development/ocaml-modules/cryptgps { };
+ 
