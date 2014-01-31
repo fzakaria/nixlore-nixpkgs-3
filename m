@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amdadl-sdk: set license to unfree
-Date: Fri, 31 Jan 2014 17:40:25 +0000
-Message-ID: <1647.c33824220@nixpkgs.nixlore.dev>
-In-Reply-To: <1647@nixpkgs.nixlore.dev>
-References: <1647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] db: Reorganize Berkeley Database Packaging
+Date: Fri, 31 Jan 2014 19:05:25 +0000
+Message-ID: <1641.c33831891@nixpkgs.nixlore.dev>
+In-Reply-To: <1641@nixpkgs.nixlore.dev>
+References: <1641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1647#issuecomment-33824220
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1641#issuecomment-33831891
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK. I just changed string license to attribute.
+Should I also bring forward most packages using db4 up to the default version 5? This seems to be fine under Archlinux but it will probably need some more extensive testing than just the current test cases.
