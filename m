@@ -1,110 +1,73 @@
 From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] mumble: Small Fixups and add support for disabling speechd
-Date: Fri, 31 Jan 2014 04:42:46 +0000
-Message-ID: <1638.patch.2ec67167d9ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] db5: Add package
+Date: Fri, 31 Jan 2014 04:42:47 +0000
+Message-ID: <1638.patch.82f315cd7d91@nixpkgs.nixlore.dev>
 In-Reply-To: <1638@nixpkgs.nixlore.dev>
 References: <1638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1638/commits/2ec67167d9ab418c8b748bf7d217e363fce45226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1638/commits/82f315cd7d91facd372f6f79046ae64c7d108ed2
 X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch adds a collection of changes to clean up the mumble
-expression as well as add support for disabling the external speech
-dispatcher from being compiled in.
 ---
- .../networking/mumble/default.nix             | 45 +++++++++++--------
- pkgs/top-level/all-packages.nix               |  1 +
- 2 files changed, 27 insertions(+), 19 deletions(-)
+ pkgs/development/libraries/db/db-5.3.nix | 32 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  4 +++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/libraries/db/db-5.3.nix
 
-diff --git a/pkgs/applications/networking/mumble/default.nix b/pkgs/applications/networking/mumble/default.nix
-index 8ed7c8d64d4d..43fbe952b182 100644
---- a/pkgs/applications/networking/mumble/default.nix
-+++ b/pkgs/applications/networking/mumble/default.nix
-@@ -1,9 +1,18 @@
--{ stdenv, fetchurl, qt4, boost, speechd, protobuf, libsndfile,
-- speex, libopus, avahi, pkgconfig,
--jackSupport ? false, 
--jackaudio ? null }:
--
--
-+{ stdenv, fetchurl, qt4, boost, protobuf, libsndfile
-+, speex, libopus, avahi, pkgconfig
-+, jackSupport ? false
-+, jackaudio ? null
-+, speechdSupport ? false
-+, speechd ? null
+diff --git a/pkgs/development/libraries/db/db-5.3.nix b/pkgs/development/libraries/db/db-5.3.nix
+new file mode 100644
+index 000000000000..a59d28ba9630
+--- /dev/null
++++ b/pkgs/development/libraries/db/db-5.3.nix
+@@ -0,0 +1,32 @@
++{ stdenv, fetchurl
++, cxxSupport ? true
 +}:
 +
-+assert jackSupport -> jackaudio != null;
-+assert speechdSupport -> speechd != null;
++stdenv.mkDerivation rec {
++  name = "db-5.3.28";
 +
-+let
-+  optional = stdenv.lib.optional;
-+  optionalString = stdenv.lib.optionalString;
-+in
- stdenv.mkDerivation rec {
-   name = "mumble-" + version;
-   version = "1.2.4";
-@@ -13,35 +22,33 @@ stdenv.mkDerivation rec {
-     sha256 = "16wwj6gwcnyjlnzh7wk0l255ldxmbwx0wi652sdp20lsv61q7kx1";
-   };
- 
--  patchPhase = ''
--    patch -p1 < ${ ./mumble-jack-support.patch }
--  '';
-+  patches = optional jackSupport ./mumble-jack-support.patch;
- 
-   configurePhase = ''
-     qmake CONFIG+=no-g15 CONFIG+=no-update CONFIG+=no-server \
-       CONFIG+=no-embed-qt-translations CONFIG+=packaged \
-       CONFIG+=bundled-celt CONFIG+=no-bundled-opus \
-+      ${optionalString (!speechdSupport) "CONFIG+=no-speechd"} \
-+      ${optionalString jackSupport "CONFIG+=no-oss CONFIG+=no-alsa CONFIG+=jackaudio"} \
-       CONFIG+=no-bundled-speex
--  '' 
--  + stdenv.lib.optionalString jackSupport ''
--    CONFIG+=no-oss CONFIG+=no-alsa CONFIG+=jackaudio
-   '';
- 
- 
--  buildInputs = [ qt4 boost speechd protobuf libsndfile speex
-+  buildInputs = [ qt4 boost protobuf libsndfile speex
-     libopus avahi pkgconfig ]
--    ++ (stdenv.lib.optional jackSupport jackaudio);
-+    ++ (optional jackSupport jackaudio)
-+    ++ (optional speechdSupport speechd);
- 
-   installPhase = ''
-     mkdir -p $out
-     cp -r ./release $out/bin
-   '';
- 
--  meta = { 
--    homepage = http://mumble.sourceforge.net/;
-+  meta = with stdenv.lib; { 
-+    homepage = "http://mumble.sourceforge.net/";
-     description = "Low-latency, high quality voice chat software";
--    license = "BSD";
--    platforms = with stdenv.lib.platforms; linux;
--    maintainers = with stdenv.lib.maintainers; [viric];
-+    license = licenses.bsd3;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ viric ];
-   };
- }
++  src = fetchurl {
++    url = "http://download.oracle.com/berkeley-db/${name}.tar.gz";
++    sha256 = "0a1n5hbl7027fbz5lm0vp0zzfp1hmxnz14wx3zl9563h83br5ag0";
++  };
++
++  configureFlags = [
++    (if cxxSupport then "--enable-cxx" else "--disable-cxx")
++  ];
++
++  preConfigure = ''
++    cd build_unix
++    configureScript=../dist/configure
++  '';
++
++  postInstall = ''
++    rm -rf $out/docs
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = "http://www.oracle.com/technetwork/database/database-technologies/berkeleydb/index.html";
++    description = "Berkeley DB";
++    license = "Berkeley Database License";
++    platforms = platforms.unix;
++  };
++}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 929fd87e963c..b9dd8bd4b8d9 100644
+index b9dd8bd4b8d9..7738465d10fd 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8371,6 +8371,7 @@ let
-       withLibdnssdCompat = true;
-     };
-     jackSupport = config.mumble.jackSupport or false;
-+    speechdSupport = config.mumble.speechdSupport or false;
-   };
+@@ -3940,6 +3940,10 @@ let
  
-   murmur = callPackage ../applications/networking/mumble/murmur.nix {
+   db48 = callPackage ../development/libraries/db4/db4-4.8.nix { };
+ 
++  db5 = db53;
++
++  db53 = callPackage ../development/libraries/db/db-5.3.nix { };
++
+   dbus = callPackage ../development/libraries/dbus { };
+   dbus_cplusplus  = callPackage ../development/libraries/dbus-cplusplus { };
+   dbus_glib       = callPackage ../development/libraries/dbus-glib { };
