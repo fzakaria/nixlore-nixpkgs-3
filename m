@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "maggesi" <maggesi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh: Upgrade from 6.4p1 -> 6.5p1
-Date: Fri, 31 Jan 2014 13:51:47 +0000
-Message-ID: <1640.closed.1391176307@nixpkgs.nixlore.dev>
-In-Reply-To: <1640@nixpkgs.nixlore.dev>
-References: <1640@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update OCaml ExtLib to version 1.6.1
+Date: Fri, 31 Jan 2014 13:57:29 +0000
+Message-ID: <1651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1640
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1651
+X-GitHub-Login: maggesi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1651
+base-commit: 5729457d50350fae4c2a0426e7e7574cc6a2b5d4
