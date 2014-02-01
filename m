@@ -1,29 +1,33 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zsh: don't clobber the environment of non-login shells
-Date: Sat, 01 Feb 2014 01:50:04 +0000
-Message-ID: <1656@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zsh: don't clobber the environment of non-login shells
+Date: Sat, 01 Feb 2014 01:50:05 +0000
+Message-ID: <1656.patch.6a756af3e7a5@nixpkgs.nixlore.dev>
+In-Reply-To: <1656@nixpkgs.nixlore.dev>
+References: <1656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1656/commits/6a756af3e7a50c22a45f7d958657527ac47d2902
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch makes a small change to `/etc/zshenv` so that Zsh doesn't clobber the environment of interactive non-login shells.
-## Background
-
-On NixOS, `/etc/zshenv` contains the same user environment settings as `/etc/profile` does for Bash. It also sets up `$HOME/.nix-profile`, `$HOME/.nix-defexpr`, etc. Unlike `/etc/profile`, `zshenv` is loaded with every shell. The NixOS `bashrc` file loads `/etc/profile`, but only when it hasn't already been loaded, so as not to clobber the environment if it's already been set. There is no such protection for `/etc/zshenv`, which is loaded every time.
-## Problem
-
-The main problem is that child Zsh shells always have the pristine environment settings, as if invoked as `zsh --login`. In particular, this makes it impossible to use Zsh with `myEnvFun`.
-## Solution
-
-`/etc/profile` exports a variable that prevents `/etc/bashrc` from resetting the environment. `/etc/zshenv` already exports a variable to prevent it being loaded twice within the same shell. The solution here exports that variable so that child shells also don't reload `/etc/zshenv`.
-## Testing
-
-The user environment is set correctly for local and remote logins. `myEnvFun` also works now.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/1656
-base-commit: 5729457d50350fae4c2a0426e7e7574cc6a2b5d4
+ nixos/modules/programs/zsh/zsh.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/programs/zsh/zsh.nix b/nixos/modules/programs/zsh/zsh.nix
+index cff751934d7d..69a56ff69a0d 100644
+--- a/nixos/modules/programs/zsh/zsh.nix
++++ b/nixos/modules/programs/zsh/zsh.nix
+@@ -116,8 +116,9 @@ in
+         # This file is read for all shells.
+ 
+         # Only execute this file once per shell.
++        # But don't clobber the environment of interactive non-login children!
+         if [ -n "$__ETC_ZSHENV_SOURCED" ]; then return; fi
+-        __ETC_ZSHENV_SOURCED=1
++        export __ETC_ZSHENV_SOURCED=1
+ 
+         ${cfg.shellInit}
+ 
