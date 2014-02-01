@@ -1,15 +1,19 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "falsifian" <falsifian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Make `shellInit` option and friends follow documentation
-Date: Sat, 01 Feb 2014 09:05:31 +0000
-Message-ID: <1609.c33867068@nixpkgs.nixlore.dev>
-In-Reply-To: <1609@nixpkgs.nixlore.dev>
-References: <1609@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libyaml: Patch to fix CVE-2013-6393.
+Date: Sat, 01 Feb 2014 10:45:38 +0000
+Message-ID: <1658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1609#issuecomment-33867068
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1658
+X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any special reason for cosing this pull request? I think your changes makes sense, but i don't use these options yet, so i can't really make a comment.
+I used all the patches from the RedHat bugzilla thread at https://bugzilla.redhat.com/show_bug.cgi?id=1033990 .  Hopefully they fix the problem.
+
+I haven't really tested this.  On my system this only causes LaTeX to be rebuilt, and I am guessing it is only some obscure LaTeX package that uses yaml.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1658
+base-commit: ddf5841d74a6037197d0f8aa24a2f3ef9b6de1ba
