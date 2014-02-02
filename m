@@ -1,15 +1,15 @@
-From: "ocharles" <ocharles@users.noreply.github.com>
+From: "linquize" <linquize@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmlindent: New expression
-Date: Sat, 01 Feb 2014 22:43:54 +0000
-Message-ID: <1613.c33885707@nixpkgs.nixlore.dev>
-In-Reply-To: <1613@nixpkgs.nixlore.dev>
-References: <1613@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add pycangjie
+Date: Sun, 02 Feb 2014 02:25:21 +0000
+Message-ID: <1660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1613#issuecomment-33885707
-X-GitHub-Login: ocharles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1660
+X-GitHub-Login: linquize
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not a problem, thanks @bjornfor!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1660
+base-commit: 662039802a42e6ba1d0e0f5c344280ae86a02400
