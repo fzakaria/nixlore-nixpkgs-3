@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] switch-to-configuration.pl: Handle successful auto-restarts
-Date: Sun, 02 Feb 2014 13:32:10 +0000
-Message-ID: <1662.c33900390@nixpkgs.nixlore.dev>
-In-Reply-To: <1662@nixpkgs.nixlore.dev>
-References: <1662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hub: Update from 1.10.6 -> 1.11.1
+Date: Sun, 02 Feb 2014 13:43:51 +0000
+Message-ID: <1624.c33900594@nixpkgs.nixlore.dev>
+In-Reply-To: <1624@nixpkgs.nixlore.dev>
+References: <1624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1662#issuecomment-33900390
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1624#issuecomment-33900594
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not qualified to evaluate the implementation (I don't know perl and haven't looked at switch-to-configuration.pl before), but I fully agree with the intent and the commit message explains the issue well. +1 from me.
+applied, thanks!
