@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/memtest: Allow user to specify memtest86+ boot parameters
-Date: Sun, 02 Feb 2014 14:46:38 +0000
-Message-ID: <1562.c33901980@nixpkgs.nixlore.dev>
-In-Reply-To: <1562@nixpkgs.nixlore.dev>
-References: <1562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lightdm: Update to 1.8.6
+Date: Sun, 02 Feb 2014 14:52:49 +0000
+Message-ID: <1645.merged.1391352769@nixpkgs.nixlore.dev>
+In-Reply-To: <1645@nixpkgs.nixlore.dev>
+References: <1645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1562#issuecomment-33901980
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1645
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since the list of options isn't that long and is undocumented, how about adding that list to the "description" field of the params option?
+Merged into master as 32a08d0846ca635e92b9efba7b5ccf7418258648.
