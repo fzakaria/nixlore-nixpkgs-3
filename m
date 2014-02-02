@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: avr-gcc-libc fails to compile
-Date: Sun, 02 Feb 2014 08:58:43 +0000
-Message-ID: <1630.c33895569@nixpkgs.nixlore.dev>
-In-Reply-To: <1630@nixpkgs.nixlore.dev>
-References: <1630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pull module blacklist from Ubuntu and use it by default
+Date: Sun, 02 Feb 2014 09:47:21 +0000
+Message-ID: <1618.c33896384@nixpkgs.nixlore.dev>
+In-Reply-To: <1618@nixpkgs.nixlore.dev>
+References: <1618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1630#issuecomment-33895569
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1618#issuecomment-33896384
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It builds now 14a6a059f according to @7c6f434c, so we close this?
++1
