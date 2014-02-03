@@ -1,15 +1,15 @@
-From: "cpages" <cpages@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update rabbitmq-server and added lib
-Date: Mon, 03 Feb 2014 15:37:52 +0000
-Message-ID: <1388.c33966077@nixpkgs.nixlore.dev>
-In-Reply-To: <1388@nixpkgs.nixlore.dev>
-References: <1388@nixpkgs.nixlore.dev>
+Subject: Re: EFI Integration
+Date: Mon, 03 Feb 2014 22:07:32 +0000
+Message-ID: <1156.c34006161@nixpkgs.nixlore.dev>
+In-Reply-To: <1156@nixpkgs.nixlore.dev>
+References: <1156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1388#issuecomment-33966077
-X-GitHub-Login: cpages
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1156#issuecomment-34006161
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I had a busy personal life lately and I could not react to this. Thanks a lot both for comments and taking the time to commit, much appreciated!
+All tasks complete. The two "investigate" tasks showed there is no good way to do those things right now. Documentation is in the manual.
