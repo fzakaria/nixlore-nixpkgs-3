@@ -1,15 +1,17 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: avr-gcc-libc fails to compile
-Date: Mon, 03 Feb 2014 08:05:40 +0000
-Message-ID: <1630.closed.1391414740@nixpkgs.nixlore.dev>
-In-Reply-To: <1630@nixpkgs.nixlore.dev>
-References: <1630@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Removed HTTP < 2.5 as they do not build with the current haskell-platform
+Date: Mon, 03 Feb 2014 10:12:20 +0000
+Message-ID: <1666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1630
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1666
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+For older releases of the haskell-platform these versions are now called directly. That way we list only versions of HTTP that can actually be installed.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1666
+base-commit: 9dd9e52c0c1df132977d648ab15da9c01672891b
