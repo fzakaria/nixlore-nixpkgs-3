@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "ocharles" <ocharles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add normal theme support for slim and slimlock
-Date: Wed, 05 Feb 2014 13:06:04 +0000
-Message-ID: <1682.c34163755@nixpkgs.nixlore.dev>
-In-Reply-To: <1682@nixpkgs.nixlore.dev>
-References: <1682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql: provide a default pager for "psql"
+Date: Wed, 05 Feb 2014 13:12:25 +0000
+Message-ID: <1681.c34164185@nixpkgs.nixlore.dev>
+In-Reply-To: <1681@nixpkgs.nixlore.dev>
+References: <1681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1682#issuecomment-34163755
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1681#issuecomment-34164185
+X-GitHub-Login: ocharles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra The problem is that slim's theme is set during services.xserver.displayManager.job, but slimlock can be executed anytime, so we have to do smth like "wrapProgram" to set it's variables during "runtime". But the way to get the chosen theme to it, is to set it as arg. So when we set them at nix configuration, we have to set it to slimlock too. And I didn't invent some other solution, to provide so.
+Hmm, I remember that Exherbo solves this with virtual packages, so in this case it would probably just depend on "a pager". That makes your Emacs argument a bit less accurate too, because things would just depend on a virtual editor package, not a specific editor. I wonder if that's something we want to consider in the future.
