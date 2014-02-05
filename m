@@ -1,17 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql: provide a default pager for "psql"
-Date: Wed, 05 Feb 2014 13:02:36 +0000
-Message-ID: <1681.c34163529@nixpkgs.nixlore.dev>
-In-Reply-To: <1681@nixpkgs.nixlore.dev>
-References: <1681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add normal theme support for slim and slimlock
+Date: Wed, 05 Feb 2014 13:06:04 +0000
+Message-ID: <1682.c34163755@nixpkgs.nixlore.dev>
+In-Reply-To: <1682@nixpkgs.nixlore.dev>
+References: <1682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1681#issuecomment-34163529
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1682#issuecomment-34163755
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor Because it creates an unnecessary dependency on "less". Why would we want that when it already works (via $PAGER)? By the same argument, we should patch any program that uses $EDITOR to depend on Emacs.
-
-Changing "more" to "less" is fine though.
+@edolstra The problem is that slim's theme is set during services.xserver.displayManager.job, but slimlock can be executed anytime, so we have to do smth like "wrapProgram" to set it's variables during "runtime". But the way to get the chosen theme to it, is to set it as arg. So when we set them at nix configuration, we have to set it to slimlock too. And I didn't invent some other solution, to provide so.
