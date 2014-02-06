@@ -1,43 +1,47 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] Fix haskell-lens-4.0 aeson dependency
-Date: Thu, 06 Feb 2014 20:41:25 +0000
-Message-ID: <1692.patch.f51ff82bdaa5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] Fix haskell-linear-1.6 lens dependency
+Date: Thu, 06 Feb 2014 20:41:26 +0000
+Message-ID: <1692.patch.6ffefb0691c7@nixpkgs.nixlore.dev>
 In-Reply-To: <1692@nixpkgs.nixlore.dev>
 References: <1692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1692/commits/f51ff82bdaa59016718bcd1568ed900083e4f08e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1692/commits/6ffefb0691c7b1978246b26d849f512bbf0ae31b
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/haskell/lens/4.0.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/haskell/linear/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/haskell/lens/4.0.nix b/pkgs/development/libraries/haskell/lens/4.0.nix
-index 9046558c22d7..a4bb21f66086 100644
---- a/pkgs/development/libraries/haskell/lens/4.0.nix
-+++ b/pkgs/development/libraries/haskell/lens/4.0.nix
-@@ -1,4 +1,4 @@
--{ cabal, aeson, bifunctors, comonad, constraints, contravariant
-+{ cabal, cpphs, aeson_0_7_0_0, bifunctors, comonad, constraints, contravariant
- , deepseq, distributive, doctest, exceptions, filepath
- , genericDeriving, hashable, hlint, HUnit, mtl, nats, parallel
- , primitive, profunctors, QuickCheck, reflection, scientific
-@@ -13,10 +13,10 @@ cabal.mkDerivation (self: {
-   version = "4.0";
-   sha256 = "1mrpbwnj1k2my71lm0ajxsx5r44sz372gfxn78vz4182yv3bmla1";
+diff --git a/pkgs/development/libraries/haskell/linear/default.nix b/pkgs/development/libraries/haskell/linear/default.nix
+index a0d1e67ee6f3..8db47ccbe0ac 100644
+--- a/pkgs/development/libraries/haskell/linear/default.nix
++++ b/pkgs/development/libraries/haskell/linear/default.nix
+@@ -1,5 +1,5 @@
+ { cabal, adjunctions, binary, distributive, doctest, filepath
+-, hashable, HUnit, lens, reflection, semigroupoids, semigroups
++, hashable, HUnit, lens_4_0, reflection, semigroupoids, semigroups
+ , simpleReflect, tagged, testFramework, testFrameworkHunit
+ , transformers, unorderedContainers, vector, void
+ }:
+@@ -9,14 +9,15 @@ cabal.mkDerivation (self: {
+   version = "1.6";
+   sha256 = "1aka0da4mwv9cdj76armlava0d4c5f8s2pv10fk6b5glyb0c1a7x";
    buildDepends = [
--    aeson bifunctors comonad constraints contravariant distributive
--    exceptions filepath hashable mtl parallel primitive profunctors
--    reflection scientific semigroupoids semigroups split tagged text
--    transformers transformersCompat unorderedContainers utf8String
-+    aeson_0_7_0_0 bifunctors comonad constraints contravariant cpphs
-+    distributive exceptions filepath hashable mtl parallel primitive
-+    profunctors reflection scientific semigroupoids semigroups split tagged
-+    text transformers transformersCompat unorderedContainers utf8String
-     vector void zlib
+-    adjunctions binary distributive hashable lens reflection
++    adjunctions binary distributive hashable lens_4_0 reflection
+     semigroupoids semigroups tagged transformers unorderedContainers
+     vector void
    ];
    testDepends = [
+-    binary doctest filepath HUnit lens simpleReflect testFramework
++    binary doctest filepath HUnit lens_4_0 simpleReflect testFramework
+     testFrameworkHunit
+   ];
++  doCheck = false;
+   meta = {
+     homepage = "http://github.com/ekmett/linear/";
+     description = "Linear Algebra";
