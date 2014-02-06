@@ -1,15 +1,15 @@
-From: "maggesi" <maggesi@users.noreply.github.com>
+From: "falsifian" <falsifian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Ocaml oasis
-Date: Thu, 06 Feb 2014 22:48:11 +0000
-Message-ID: <1643.closed.1391726891@nixpkgs.nixlore.dev>
-In-Reply-To: <1643@nixpkgs.nixlore.dev>
-References: <1643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Firefox 27 and nss 3.15.4
+Date: Thu, 06 Feb 2014 22:48:46 +0000
+Message-ID: <1699.c34383832@nixpkgs.nixlore.dev>
+In-Reply-To: <1699@nixpkgs.nixlore.dev>
+References: <1699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1643
-X-GitHub-Login: maggesi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1699#issuecomment-34383832
+X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Tested only briefly; I just made sure I could load github.com.
