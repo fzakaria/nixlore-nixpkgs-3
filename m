@@ -1,15 +1,22 @@
-From: "maggesi" <maggesi@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Ocaml oasis
-Date: Thu, 06 Feb 2014 22:51:13 +0000
-Message-ID: <1643.reopened.1391727073@nixpkgs.nixlore.dev>
-In-Reply-To: <1643@nixpkgs.nixlore.dev>
-References: <1643@nixpkgs.nixlore.dev>
+Subject: GTK+ 3.0: fix theming
+Date: Thu, 06 Feb 2014 23:24:20 +0000
+Message-ID: <1700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1643
-X-GitHub-Login: maggesi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1700
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+For example, now we compile networkmanager-applet with gtk-3 and theming is missing, even under Xfce.
+
+I managed to load nm-applet with gtk3 theme, but it's ugly. To reproduce try:
+
+```
+GTK_DATA_PREFIX=/run/current-system/sw/ GTK_PATH=$GTK_PATH:/run/current-system/sw/lib/gtk-3.0 nm-applet
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/1700
