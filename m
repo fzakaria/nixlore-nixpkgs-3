@@ -1,16 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos: systemd user services
-Date: Thu, 06 Feb 2014 14:01:13 +0000
-Message-ID: <1689@nixpkgs.nixlore.dev>
+Subject: Re: nixos: systemd user services
+Date: Thu, 06 Feb 2014 14:03:29 +0000
+Message-ID: <1689.c34325170@nixpkgs.nixlore.dev>
+In-Reply-To: <1689@nixpkgs.nixlore.dev>
+References: <1689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1689
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1689#issuecomment-34325170
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So systemd supports user services, and some/most of nixos modules would not need a lot of changing to work in user environemnts(ex. changing the state dir). @zefhemel used supervisor for that(https://github.com/zefhemel/nix-docker), but that's not necessary and i would like to implement this, but first i would also like to get comments from others and especially @edolstra how to properly implement this.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/1689
+I have some ideas for how to do this properly (and they would even work on non-nixos systems that use systemd), but they will need to wait until #1021 is fixed as systemd has changed how user services work since our systemd version.
