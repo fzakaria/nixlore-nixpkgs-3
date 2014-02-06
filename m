@@ -1,45 +1,65 @@
 From: "James Cook" <james.cook@utoronto.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nss: update to 3.15.4
-Date: Thu, 06 Feb 2014 22:44:03 +0000
-Message-ID: <1699.patch.ce5f84ce567e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] firefox: update to 27.0.
+Date: Thu, 06 Feb 2014 22:44:04 +0000
+Message-ID: <1699.patch.d7eb84934997@nixpkgs.nixlore.dev>
 In-Reply-To: <1699@nixpkgs.nixlore.dev>
 References: <1699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1699/commits/ce5f84ce567e735b4f6b9cd3ea69264ed98ab109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1699/commits/d7eb849349972656fc99e1b8f56286aa10cf7836
 X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/nss/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../networking/browsers/firefox/default.nix       | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/nss/default.nix b/pkgs/development/libraries/nss/default.nix
-index b352064cee50..92cc12fe1be8 100644
---- a/pkgs/development/libraries/nss/default.nix
-+++ b/pkgs/development/libraries/nss/default.nix
-@@ -5,17 +5,17 @@
- let
+diff --git a/pkgs/applications/networking/browsers/firefox/default.nix b/pkgs/applications/networking/browsers/firefox/default.nix
+index 27363482be09..9869e24ce5a2 100644
+--- a/pkgs/applications/networking/browsers/firefox/default.nix
++++ b/pkgs/applications/networking/browsers/firefox/default.nix
+@@ -17,9 +17,9 @@ assert stdenv.gcc ? libc && stdenv.gcc.libc != null;
  
-   nssPEM = fetchurl {
--    url = http://dev.gentoo.org/~anarchy/patches/nss-3.15-pem-support-20130617.patch.xz;
--    sha256 = "1k1m8lsgqwxx251943hks1dd13hz1adpqqb0hxwn011by5vmi201";
-+    url = http://dev.gentoo.org/~polynomial-c/mozilla/nss-3.15.4-pem-support-20140109.patch.xz;
-+    sha256 = "10ibz6y0hknac15zr6dw4gv9nb5r5z9ym6gq18j3xqx7v7n3vpdw";
-   };
+ rec {
  
- in stdenv.mkDerivation rec {
-   name = "nss-${version}";
--  version = "3.15.3.1";
-+  version = "3.15.4";
+-  firefoxVersion = "26.0";
++  firefoxVersion = "27.0";
+ 
+-  xulVersion = "26.0"; # this attribute is used by other packages
++  xulVersion = "27.0"; # this attribute is used by other packages
+ 
  
    src = fetchurl {
--    url = "http://ftp.mozilla.org/pub/mozilla.org/security/nss/releases/NSS_3_15_3_1_RTM/src/${name}.tar.gz";
--    sha1 = "4e0f81a1f770447dc5440201a579151b601463e2";
-+    url = "http://ftp.mozilla.org/pub/mozilla.org/security/nss/releases/NSS_3_15_4_RTM/src/${name}.tar.gz";
-+    sha1 = "c164fac83fcbaff010786767e2a858ca23a89a5b";
+@@ -29,7 +29,7 @@ rec {
+         # Fall back to this url for versions not available at releases.mozilla.org.
+         "http://ftp.mozilla.org/pub/mozilla.org/firefox/releases/${firefoxVersion}/source/firefox-${firefoxVersion}.source.tar.bz2"
+     ];
+-    sha1 = "f7c6642d6f62aea8d4eced48dd27aba0634edcd5";
++    sha1 = "ec2031385237e30be829817ac79caa8e80cc2a14";
    };
  
-   buildInputs = [ nspr perl zlib sqlite ];
+   commonConfigureFlags =
+@@ -162,13 +162,20 @@ rec {
+       "SYSTEM_LIBXUL=1"
+     ];
+ 
+-    # Hack to work around make's idea of -lbz2 dependency
++    # Because preConfigure runs configure from a subdirectory.
++    configureScript = "../configure";
++
+     preConfigure =
+       ''
++        # Hack to work around make's idea of -lbz2 dependency
+         find . -name Makefile.in -execdir sed -i '{}' -e '1ivpath %.so ${
+           stdenv.lib.concatStringsSep ":"
+             (map (s : s + "/lib") (buildInputs ++ [stdenv.gcc.libc]))
+         }' ';'
++
++        # Building directly in the main source directory is not allowed.
++        mkdir obj_dir
++        cd obj_dir
+       '';
+ 
+     postInstall =
