@@ -1,17 +1,18 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Upgrade bumblebee
-Date: Thu, 06 Feb 2014 21:06:36 +0000
-Message-ID: <1661.c34370733@nixpkgs.nixlore.dev>
-In-Reply-To: <1661@nixpkgs.nixlore.dev>
-References: <1661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Add serfdom
+Date: Thu, 06 Feb 2014 21:31:03 +0000
+Message-ID: <1672.c34374141@nixpkgs.nixlore.dev>
+In-Reply-To: <1672@nixpkgs.nixlore.dev>
+References: <1672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1661#issuecomment-34370733
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1672#issuecomment-34374141
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ktosiek: Yes, that explanation is good. Please add it in the commit message.
+since you added serfdom i guess you can put yourself in the list of maintainers and then you will be notified when hydra fails building serfdom. 
+https://github.com/NixOS/nixpkgs/blob/master/lib/maintainers.nix
 
-I cannot test this pull (I only have Intel graphics), but it looks OK to me. @ktosiek: Let me know when you've updated and I'll merge it.
+would it be also possible to squash everything in one commit?
