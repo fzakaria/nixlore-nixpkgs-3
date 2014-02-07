@@ -1,44 +1,41 @@
 From: "PkmX" <pkmx.tw@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Add pygobject3 to PYTHONPATH and add relevant paths to LD_LIBRRY_PATH and GI_TYPELIB_PATH to fix the perference GUI (ibus-setup).
-Date: Fri, 07 Feb 2014 23:46:15 +0000
-Message-ID: <1703.patch.498c06879914@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Add dconf to GIO_EXTRA_MODULES so ibus-setup doesn't use the memory backend.
+Date: Fri, 07 Feb 2014 23:46:16 +0000
+Message-ID: <1703.patch.f7e47552bfc0@nixpkgs.nixlore.dev>
 In-Reply-To: <1703@nixpkgs.nixlore.dev>
 References: <1703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1703/commits/498c0687991417672199becaa34502cc4c6b406e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1703/commits/f7e47552bfc04e9e39b4746d220429fecd17c1ed
 X-GitHub-Login: PkmX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/ibus/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/ibus/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/libraries/ibus/default.nix b/pkgs/development/libraries/ibus/default.nix
-index 6c82ad839e13..16f7db941b67 100644
+index 16f7db941b67..75eb1b4134c0 100644
 --- a/pkgs/development/libraries/ibus/default.nix
 +++ b/pkgs/development/libraries/ibus/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, makeWrapper, python, intltool, pkgconfig
--, gnome3, dbus, libnotify, isocodes, gobjectIntrospection, wayland }:
-+, gnome3, atk, pygobject3, dbus, libnotify, isocodes, gobjectIntrospection, wayland }:
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+     sha256 = "1v4a9xv2k26g6ggk4282ynfvh68j2r5hg1cdpvnryfa8c2pkdaq2";
+   };
  
- stdenv.mkDerivation rec {
-   name = "ibus-${version}";
-@@ -21,9 +21,12 @@ stdenv.mkDerivation rec {
+-  configureFlags = "--enable-dconf --disable-memconf --enable-ui --enable-python-library";
++  configureFlags = "--disable-gconf --enable-dconf --disable-memconf --enable-ui --enable-python-library";
  
-   preBuild = "patchShebangs ./scripts";
- 
--  postInstall  = ''
-+  postInstall = ''
-     for f in "$out"/bin/*; do
--      wrapProgram "$f" --prefix XDG_DATA_DIRS : "$out/share"
-+      wrapProgram "$f" --prefix XDG_DATA_DIRS : "$out/share" \
-+                       --prefix PYTHONPATH : "$(toPythonPath ${pygobject3})" \
-+                       --prefix LD_LIBRARY_PATH : "${gnome3.gtk3}/lib:${atk}/lib:$out/lib" \
-+                       --prefix GI_TYPELIB_PATH : "$GI_TYPELIB_PATH:$out/lib/girepository-1.0"
+   buildInputs = [
+     makeWrapper python gnome3.glib wayland
+@@ -26,7 +26,8 @@ stdenv.mkDerivation rec {
+       wrapProgram "$f" --prefix XDG_DATA_DIRS : "$out/share" \
+                        --prefix PYTHONPATH : "$(toPythonPath ${pygobject3})" \
+                        --prefix LD_LIBRARY_PATH : "${gnome3.gtk3}/lib:${atk}/lib:$out/lib" \
+-                       --prefix GI_TYPELIB_PATH : "$GI_TYPELIB_PATH:$out/lib/girepository-1.0"
++                       --prefix GI_TYPELIB_PATH : "$GI_TYPELIB_PATH:$out/lib/girepository-1.0" \
++                       --prefix GIO_EXTRA_MODULES : "${gnome3.dconf}/lib/gio/modules"
      done
    '';
  
