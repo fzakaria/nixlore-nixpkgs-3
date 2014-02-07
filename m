@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "msackman" <msackman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add haskell-sparse-0.9 and dependencies
-Date: Fri, 07 Feb 2014 09:06:00 +0000
-Message-ID: <1692.closed.1391763960@nixpkgs.nixlore.dev>
-In-Reply-To: <1692@nixpkgs.nixlore.dev>
-References: <1692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Add serfdom
+Date: Fri, 07 Feb 2014 10:54:12 +0000
+Message-ID: <1672.c34426194@nixpkgs.nixlore.dev>
+In-Reply-To: <1672@nixpkgs.nixlore.dev>
+References: <1672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1692
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1672#issuecomment-34426194
+X-GitHub-Login: msackman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Ok, added myself as a maintainer. Let me know if there's any other improvements to make.
