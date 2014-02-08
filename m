@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "tsloughter" <tsloughter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Upgrade murmur + mumble to 1.2.5
-Date: Sat, 08 Feb 2014 20:22:50 +0000
-Message-ID: <1705.merged.1391890970@nixpkgs.nixlore.dev>
-In-Reply-To: <1705@nixpkgs.nixlore.dev>
-References: <1705@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] add erlangpackages for creating generic erlang packages
+Date: Sat, 08 Feb 2014 20:56:10 +0000
+Message-ID: <1710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1705
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1710
+X-GitHub-Login: tsloughter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c95b1151a27f2c70a51782918a41db7a69673c5.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1710
+base-commit: 18a03d72852b9a95dd9a8090da2cfd3ad0ef390a
