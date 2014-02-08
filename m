@@ -1,47 +1,59 @@
 From: "PkmX" <pkmx.tw@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] Bump wqy-zenhei to 0.9.45.
-Date: Sat, 08 Feb 2014 22:01:26 +0000
-Message-ID: <1711.patch.c7b781ca129b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] Add wqy-microhei font
+Date: Sat, 08 Feb 2014 22:01:27 +0000
+Message-ID: <1711.patch.023f30f07d92@nixpkgs.nixlore.dev>
 In-Reply-To: <1711@nixpkgs.nixlore.dev>
 References: <1711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1711/commits/c7b781ca129befdda451590b291c1761402b8645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1711/commits/023f30f07d927976060e5b0a7eec0699340b3ce2
 X-GitHub-Login: PkmX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/wqy-zenhei/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ pkgs/data/fonts/wqy-microhei/default.nix | 20 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/data/fonts/wqy-microhei/default.nix
 
-diff --git a/pkgs/data/fonts/wqy-zenhei/default.nix b/pkgs/data/fonts/wqy-zenhei/default.nix
-index 960c74f68413..993e584a7d42 100644
---- a/pkgs/data/fonts/wqy-zenhei/default.nix
-+++ b/pkgs/data/fonts/wqy-zenhei/default.nix
-@@ -1,17 +1,20 @@
- { stdenv, fetchurl }:
- 
- stdenv.mkDerivation rec {
--  name = "wqy-zenhei-0.4.23-1";
-+  name = "wqy-zenhei-${version}";
-+  version = "0.9.45";
- 
-   src = fetchurl {
--    url = mirror://sourceforge/wqy/wqy-zenhei-0.4.23-1.tar.gz;
--    sha256 = "138nn81ai240av0xvcq4ab3rl73n0qlj3gwr3a36i63ry8vdj5qm";
-+    url = "mirror://sourceforge/wqy/${name}.tar.gz";
-+    sha256 = "1mkmxq8g2hjcglb3zajfqj20r4r88l78ymsp2xyl5yav8w3f7dz4";
-   };
- 
-+  dontBuild = true;
+diff --git a/pkgs/data/fonts/wqy-microhei/default.nix b/pkgs/data/fonts/wqy-microhei/default.nix
+new file mode 100644
+index 000000000000..fb3bbabf8471
+--- /dev/null
++++ b/pkgs/data/fonts/wqy-microhei/default.nix
+@@ -0,0 +1,20 @@
++{ stdenv, fetchurl }:
 +
-   installPhase =
-     ''
-       mkdir -p $out/share/fonts
--      cp *.ttf $out/share/fonts
-+      install -m644 *.ttc $out/share/fonts/
-     '';
++stdenv.mkDerivation rec {
++  name = "wqy-microhei-0.2.0-beta";
++
++  src = fetchurl {
++    url = "mirror://sourceforge/wqy/${name}.tar.gz";
++    sha256 = "0gi1yxqph8xx869ichpzzxvx6y50wda5hi77lrpacdma4f0aq0i8";
++  };
++
++  installPhase =
++    ''
++      install -Dm644 wqy-microhei.ttc $out/share/fonts
++    '';
++
++  meta = {
++    description = "A (mainly) Chinese Unicode font";
++  };
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a51d1d33f566..5fa44337c738 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7344,6 +7344,8 @@ let
  
-   meta = {
+   vistafonts = callPackage ../data/fonts/vista-fonts { };
+ 
++  wqy_microhei = callPackage ../data/fonts/wqy-microhei { };
++
+   wqy_zenhei = callPackage ../data/fonts/wqy-zenhei { };
+ 
+   xhtml1 = callPackage ../data/sgml+xml/schemas/xml-dtd/xhtml1 { };
