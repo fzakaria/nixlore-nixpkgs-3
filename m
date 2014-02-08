@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: gnome3 improvements
-Date: Fri, 07 Feb 2014 20:28:35 +0000
-Message-ID: <247.c34498717@nixpkgs.nixlore.dev>
+Date: Sat, 08 Feb 2014 14:04:33 +0000
+Message-ID: <247.c34544621@nixpkgs.nixlore.dev>
 In-Reply-To: <247@nixpkgs.nixlore.dev>
 References: <247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247#issuecomment-34498717
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247#issuecomment-34544621
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iElectric: Cool! I will try!
+Next major milestone to fix is #1700
