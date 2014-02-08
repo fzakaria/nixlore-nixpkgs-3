@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] grsecurity improvements
-Date: Sat, 08 Feb 2014 17:48:41 +0000
-Message-ID: <1187.c34550453@nixpkgs.nixlore.dev>
-In-Reply-To: <1187@nixpkgs.nixlore.dev>
-References: <1187@nixpkgs.nixlore.dev>
+Subject: Re: XFCE auto mounting stopped working
+Date: Sat, 08 Feb 2014 22:50:13 +0000
+Message-ID: <1398.c34559013@nixpkgs.nixlore.dev>
+In-Reply-To: <1398@nixpkgs.nixlore.dev>
+References: <1398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1187#issuecomment-34550453
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1398#issuecomment-34559013
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wouldn't merge it, as it doesn't apply anyway. I think it's better to remain in this thread.
+auto-mounting still won't work for me. Anyone else?
