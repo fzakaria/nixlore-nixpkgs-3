@@ -1,22 +1,19 @@
-From: "coreyoconnor" <coreyoconnor@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add guvcview package
-Date: Sun, 09 Feb 2014 15:52:18 +0000
-Message-ID: <1697.c34577253@nixpkgs.nixlore.dev>
-In-Reply-To: <1697@nixpkgs.nixlore.dev>
-References: <1697@nixpkgs.nixlore.dev>
+Subject: Re: Installing gnome-terminal fails; could not find gtk-builder-convert
+Date: Sun, 09 Feb 2014 16:25:11 +0000
+Message-ID: <1718.c34578087@nixpkgs.nixlore.dev>
+In-Reply-To: <1718@nixpkgs.nixlore.dev>
+References: <1718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1697#issuecomment-34577253
-X-GitHub-Login: coreyoconnor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1718#issuecomment-34578087
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! I'll be sure to follow the style guide next time. :)
-On Feb 6, 2014 4:04 PM, "Rok Garbas" notifications@github.com wrote:
+@jameshfisher: ah, right, there is the 13.10 (stable) channel and the unstable channel. I'm on the unstable channel.
 
-> Closed #1697 https://github.com/NixOS/nixpkgs/pull/1697.
-> 
-> —
-> Reply to this email directly or view it on GitHubhttps://github.com/NixOS/nixpkgs/pull/1697
-> .
+Yes, channels are somewhat like branches. The 13.10 (stable) channel is built from the "release-13.10" branch, and the unstable channel is built from the "master" branch. Hydra builds the branches periodically and when all tests succeed, the channel is updated.
+
+You can use `nixos-version` to get the git commit id of the nixpkgs sources your current system is built from.
