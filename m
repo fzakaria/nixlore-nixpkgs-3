@@ -1,24 +1,15 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "falsifian" <falsifian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Networkmanager fails to start on boot
-Date: Sun, 09 Feb 2014 21:20:26 +0000
-Message-ID: <1720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Firefox 27 and nss 3.15.4
+Date: Sun, 09 Feb 2014 23:12:00 +0000
+Message-ID: <1699.c34590741@nixpkgs.nixlore.dev>
+In-Reply-To: <1699@nixpkgs.nixlore.dev>
+References: <1699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1720
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1699#issuecomment-34590741
+X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Networkmanager fails to start on boot, `systemctl status NetworkManager` show the following errors
-
-```
-Feb 09 19:45:47 brauchli NetworkManager[20678]: nm_supplicant_info_set_call: assertion 'call != NULL' failed
-Feb 09 19:45:48 brauchli NetworkManager[20678]: nm_supplicant_info_set_call: assertion 'call != NULL' failed
-Feb 09 19:45:48 brauchli NetworkManager[20678]: g_dbus_connection_real_closed: Remote peer vanished with error: Underlying GIOStream return...Exiting.
-```
-
-Starting it then manually works fine. There are similar (nearly identical) bug reports e.g. on (redhat)[https://bugzilla.redhat.com/show_bug.cgi?id=829258], but they are quite old.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/1720
+It looks like it builds now, maybe after b95b70c7a forced a rebuild.  I wonder: could it be something to do with parallel builds, making header.py sometimes available and sometimes not by the time that rule gets triggered?
