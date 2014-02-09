@@ -1,56 +1,80 @@
 From: "PkmX" <pkmx.tw@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] Add package 'libchewing'.
-Date: Sun, 09 Feb 2014 04:38:50 +0000
-Message-ID: <1713.patch.96cb98370ccb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] Add package 'ibus-chewing'.
+Date: Sun, 09 Feb 2014 04:38:51 +0000
+Message-ID: <1713.patch.93d18487e3e2@nixpkgs.nixlore.dev>
 In-Reply-To: <1713@nixpkgs.nixlore.dev>
 References: <1713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1713/commits/96cb98370ccb318bc307920c952155aa557de3fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1713/commits/93d18487e3e2ed3119ef1e706b97781cfde9e3ab
 X-GitHub-Login: PkmX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Conflicts:
-	pkgs/top-level/all-packages.nix
 ---
- pkgs/development/libraries/libchewing/default.nix | 14 ++++++++++++++
- pkgs/top-level/all-packages.nix                   |  2 ++
- 2 files changed, 16 insertions(+)
- create mode 100644 pkgs/development/libraries/libchewing/default.nix
+ .../libraries/ibus-chewing/default.nix        | 38 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  5 +++
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/libraries/ibus-chewing/default.nix
 
-diff --git a/pkgs/development/libraries/libchewing/default.nix b/pkgs/development/libraries/libchewing/default.nix
+diff --git a/pkgs/development/libraries/ibus-chewing/default.nix b/pkgs/development/libraries/ibus-chewing/default.nix
 new file mode 100644
-index 000000000000..a0caad0c2641
+index 000000000000..ec36bf0bb7cd
 --- /dev/null
-+++ b/pkgs/development/libraries/libchewing/default.nix
-@@ -0,0 +1,14 @@
-+{stdenv, fetchurl}:
++++ b/pkgs/development/libraries/ibus-chewing/default.nix
+@@ -0,0 +1,38 @@
++{ stdenv, fetchurl, cmake, pkgconfig
++, ibus, libchewing, x11, gtk, gob2, gconf, gettext
++, libxcb, libpthreadstubs, libXdmcp
++, libXtst, libXi, libXfixes }:
 +
 +let
-+  pkgname = "libchewing";
-+  version = "0.3.5";
++  pkgname = "ibus-chewing";
++  version = "1.4.7";
 +
 +in stdenv.mkDerivation {
 +  name = "${pkgname}-${version}";
 +
 +  src = fetchurl {
-+    url = "https://chewing.googlecode.com/files/${pkgname}-${version}.tar.bz2";
-+    sha1 = "5ee3941f0f62fa14fbda53e1032970b04a7a88b7";
++    url = "http://ibus.googlecode.com/files/${pkgname}-${version}-Source.tar.gz";
++    sha1 = "9e2a9792db374be2575f5dd6998755a699d9011d";
 +  };
++
++  buildInputs = [
++    cmake
++    pkgconfig
++    x11
++    gtk
++    gob2
++    gconf
++    gettext
++    libxcb
++    libpthreadstubs
++    libXdmcp
++    libXtst
++    libXi
++    libXfixes
++    ibus
++    libchewing
++  ];
++
++  postBuild = ''make translations'';
++  preInstall = ''sed -i -e "s!/etc!$out/etc!g" cmake_install.cmake'';
 +}
-\ No newline at end of file
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a51d1d33f566..cde3cb9f5ef8 100644
+index cde3cb9f5ef8..8c2f53434f20 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4625,6 +4625,8 @@ let
+@@ -1167,6 +1167,11 @@ let
  
-   libchamplain_0_6 = callPackage ../development/libraries/libchamplain/0.6.nix {};
+   iasl = callPackage ../development/compilers/iasl { };
  
-+  libchewing = callPackage ../development/libraries/libchewing {};
++  ibus_chewing = callPackage ../development/libraries/ibus-chewing {
++    inherit (xlibs);
++    gconf = gnome.GConf;
++  };
 +
-   libchop = callPackage ../development/libraries/libchop {
-     gnutls = gnutls31;
-   };
+   icecast = callPackage ../servers/icecast { };
+ 
+   icoutils = callPackage ../tools/graphics/icoutils { };
