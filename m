@@ -1,17 +1,17 @@
-From: "jameshfisher" <jameshfisher@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Installing gnome-terminal fails; could not find gtk-builder-convert
-Date: Sun, 09 Feb 2014 14:26:27 +0000
-Message-ID: <1718.c34575164@nixpkgs.nixlore.dev>
-In-Reply-To: <1718@nixpkgs.nixlore.dev>
-References: <1718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Add serfdom
+Date: Sun, 09 Feb 2014 14:27:23 +0000
+Message-ID: <1672.c34575194@nixpkgs.nixlore.dev>
+In-Reply-To: <1672@nixpkgs.nixlore.dev>
+References: <1672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1718#issuecomment-34575164
-X-GitHub-Login: jameshfisher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1672#issuecomment-34575194
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess one of the following is going on here:
-- `gnome-terminal-3.4.1.1` should depend on gtk+ version 2, but Nix is giving it version 3
-- `gnome-terminal-3.4.1.1` should depend on gtk+ version 3, but for some reason the version of this package in Nix is missing the `gtk-builder-convert` script
+@msackman: Proper use of rebase + squash makes reading history (and doing review) easier.
+
+Right now there are 13 commits in this pull. All of those can be squashed into a single commit ("Add serfdom"), making it easier to see what the pull brings.
