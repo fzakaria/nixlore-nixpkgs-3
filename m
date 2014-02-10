@@ -1,30 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "wavewave" <wavewave@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitcoin: add support for altcoins, add litecoin, namecoin and dogecoin, add nixos module
-Date: Mon, 10 Feb 2014 06:55:54 +0000
-Message-ID: <1375.c34604810@nixpkgs.nixlore.dev>
-In-Reply-To: <1375@nixpkgs.nixlore.dev>
-References: <1375@nixpkgs.nixlore.dev>
+Subject: Re: Better darwin support
+Date: Mon, 10 Feb 2014 22:59:58 +0000
+Message-ID: <1484.c34698641@nixpkgs.nixlore.dev>
+In-Reply-To: <1484@nixpkgs.nixlore.dev>
+References: <1484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1375#issuecomment-34604810
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1484#issuecomment-34698641
+X-GitHub-Login: wavewave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I like the way how you merge headless and non-headles, but i don't like
-that now all coins are in all-packages. If somebody would want to add a lot
-bunch of coins that exist all-packages would become bloated with coins,
-besides that it's ok and i don't really care if you use multiple files or
-not, i would have just one single file, because this way it is more compact.
-On Feb 10, 2014 12:45 AM, "James Cook" notifications@github.com wrote:
-
-> @offlinehacker https://github.com/offlinehacker , do you like my
-> re-organization? If so, please merge my branch (same name as your branch;
-> repo is git@github.com:falsifian/nixpkgs.git ) or I can just open a new
-> pull request if it's simpler.
-> 
-> ## 
-> 
-> Reply to this email directly or view it on GitHubhttps://github.com/NixOS/nixpkgs/pull/1375#issuecomment-34591676
-> .
+I have a lot of interests to make nix-on-darwin flawless! Since I am testing nix on different OS X machines, I can help somehow and also want to follow the development direction of nix-on-darwin.
