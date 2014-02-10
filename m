@@ -1,16 +1,15 @@
-From: "ktosiek" <ktosiek@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Upgrade bumblebee
-Date: Mon, 10 Feb 2014 00:20:53 +0000
-Message-ID: <1661.c34592656@nixpkgs.nixlore.dev>
-In-Reply-To: <1661@nixpkgs.nixlore.dev>
-References: <1661@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] znc: Update from 1.0 -> 1.2
+Date: Mon, 10 Feb 2014 04:34:23 +0000
+Message-ID: <1721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1661#issuecomment-34592656
-X-GitHub-Login: ktosiek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1721
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do agree, should I change it or is there someone with tested patch ready?
-And if I should do it, is this PR a place for it, or should I send a new one?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1721
+base-commit: c3945b2a8c8665d98dfc9eba05903393c0677c0c
