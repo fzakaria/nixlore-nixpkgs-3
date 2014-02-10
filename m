@@ -1,16 +1,15 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: boot.loader.grub.memtest86 is broken
-Date: Mon, 10 Feb 2014 08:23:59 +0000
-Message-ID: <1722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/memtest: Allow user to specify memtest86+ boot parameters
+Date: Mon, 10 Feb 2014 08:25:37 +0000
+Message-ID: <1562.c34608723@nixpkgs.nixlore.dev>
+In-Reply-To: <1562@nixpkgs.nixlore.dev>
+References: <1562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1562#issuecomment-34608723
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nixos won't evaluate when `boot.loader.grub.memtest86 = true;` is set.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/1722
+Is it possible that this patch caused https://github.com/NixOS/nixpkgs/issues/1722?
