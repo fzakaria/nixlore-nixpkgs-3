@@ -1,15 +1,16 @@
-From: "falsifian" <falsifian@users.noreply.github.com>
+From: "ktosiek" <ktosiek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Firefox 27 and nss 3.15.4
-Date: Sun, 09 Feb 2014 23:12:00 +0000
-Message-ID: <1699.c34590741@nixpkgs.nixlore.dev>
-In-Reply-To: <1699@nixpkgs.nixlore.dev>
-References: <1699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Upgrade bumblebee
+Date: Mon, 10 Feb 2014 00:20:53 +0000
+Message-ID: <1661.c34592656@nixpkgs.nixlore.dev>
+In-Reply-To: <1661@nixpkgs.nixlore.dev>
+References: <1661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1699#issuecomment-34590741
-X-GitHub-Login: falsifian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1661#issuecomment-34592656
+X-GitHub-Login: ktosiek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like it builds now, maybe after b95b70c7a forced a rebuild.  I wonder: could it be something to do with parallel builds, making header.py sometimes available and sometimes not by the time that rule gets triggered?
+I do agree, should I change it or is there someone with tested patch ready?
+And if I should do it, is this PR a place for it, or should I send a new one?
