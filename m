@@ -1,15 +1,15 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: git-annex missing depend on a specific version of git
-Date: Tue, 11 Feb 2014 12:07:24 +0000
-Message-ID: <1725.c34748306@nixpkgs.nixlore.dev>
-In-Reply-To: <1725@nixpkgs.nixlore.dev>
-References: <1725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Removed HTTP < 2.5 as they do not build with the current haskell-platform
+Date: Tue, 11 Feb 2014 12:42:32 +0000
+Message-ID: <1666.c34750511@nixpkgs.nixlore.dev>
+In-Reply-To: <1666@nixpkgs.nixlore.dev>
+References: <1666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1725#issuecomment-34748306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1666#issuecomment-34750511
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not just a good idea from a Nix perspective -- it's common sense software engineering. If you're compiling information about the properties of the `git` binary into your application, then you should also compile the path of that binary into your application! That's a good idea regardless of whether you're using Nix or not. If your software makes assumptions about the version of git you're using, then you should make sure that you're calling the version which you've used to derive those assumptions. People can have different versions of git in $PATH for any number of reasons on any other system. That's not a feature that's unique to Nix.
+I believe the right way to handle this situation is to generate different versions of `haskell-packages.nix` automatically. (I've experimented with this in https://github.com/NixOS/cabal2nix/tree/pkglist-experiment.) The idea is that you have a list of packages that you want to provide. Now, the closure of that package list (i.e. the complete set with all dependencies) depends on the environment in which you compile. If you use ghc 6.x, then you need quite different package versions than you do if you compile with ghc 7.x. Similarly, the dependencies (and flags) are going to vary if you compile with llvm instead of gcc, etc. I don't believe it's possible to manage all those variations manually. The package set that we have today is already too complicated to do that.
