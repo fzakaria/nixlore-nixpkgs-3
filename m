@@ -1,15 +1,15 @@
 From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add emacs minor mode writegood
-Date: Wed, 12 Feb 2014 00:52:01 +0000
-Message-ID: <1673.merged.1392166321@nixpkgs.nixlore.dev>
-In-Reply-To: <1673@nixpkgs.nixlore.dev>
-References: <1673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phantomjs on darwin
+Date: Wed, 12 Feb 2014 00:55:55 +0000
+Message-ID: <1732.merged.1392166555@nixpkgs.nixlore.dev>
+In-Reply-To: <1732@nixpkgs.nixlore.dev>
+References: <1732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1732
 X-GitHub-Login: cillianderoiste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19757df9dc2220019eca3bb744cba4cd295d4166.
+Merged into master as ffd1e8865155221aad8332e255ae8960f3e89ca6.
