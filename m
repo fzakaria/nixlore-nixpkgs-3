@@ -1,57 +1,57 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] Add haskell-SVGFonts-1.4.0.1
-Date: Thu, 13 Feb 2014 13:50:18 +0000
-Message-ID: <1738.patch.1ff560f2ad5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] Add haskell-diagrams-postscript-1.0.1.2
+Date: Thu, 13 Feb 2014 13:50:19 +0000
+Message-ID: <1738.patch.89a9a9405440@nixpkgs.nixlore.dev>
 In-Reply-To: <1738@nixpkgs.nixlore.dev>
 References: <1738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1738/commits/1ff560f2ad5c72e65ab000c16198e27bcdac4cd8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1738/commits/89a9a9405440283b8afc5d0d21122425f069bf63
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/haskell/SVGFonts/default.nix     | 18 ++++++++++++++++++
- pkgs/top-level/haskell-packages.nix            |  2 ++
+ .../libraries/haskell/diagrams/postscript.nix | 19 +++++++++++++++++++
+ pkgs/top-level/haskell-packages.nix           |  1 +
  2 files changed, 20 insertions(+)
- create mode 100644 pkgs/development/libraries/haskell/SVGFonts/default.nix
+ create mode 100644 pkgs/development/libraries/haskell/diagrams/postscript.nix
 
-diff --git a/pkgs/development/libraries/haskell/SVGFonts/default.nix b/pkgs/development/libraries/haskell/SVGFonts/default.nix
+diff --git a/pkgs/development/libraries/haskell/diagrams/postscript.nix b/pkgs/development/libraries/haskell/diagrams/postscript.nix
 new file mode 100644
-index 000000000000..de47bd200ee7
+index 000000000000..2c827b5f3d1b
 --- /dev/null
-+++ b/pkgs/development/libraries/haskell/SVGFonts/default.nix
-@@ -0,0 +1,18 @@
-+{ cabal, attoparsec, blazeMarkup, blazeSvg, dataDefaultClass
-+, diagramsLib, parsec, split, text, tuple, vector, vectorSpace, xml
++++ b/pkgs/development/libraries/haskell/diagrams/postscript.nix
+@@ -0,0 +1,19 @@
++{ cabal, diagramsCore, diagramsLib, dlist, filepath, hashable, lens
++, monoidExtras, mtl, semigroups, split, vectorSpace
 +}:
 +
 +cabal.mkDerivation (self: {
-+  pname = "SVGFonts";
-+  version = "1.4.0.1";
-+  sha256 = "0f878xg6qngl8ahk8zz03f1kyn2jq1dz05zw8av7s91x2ms8q3rg";
++  pname = "diagrams-postscript";
++  version = "1.0.1.2";
++  sha256 = "0im1w70qi8qs2z8x41v7pwvk1alfaw1h8k0683njzd5sfz2m1gny";
 +  buildDepends = [
-+    attoparsec blazeMarkup blazeSvg dataDefaultClass diagramsLib parsec
-+    split text tuple vector vectorSpace xml
++    diagramsCore diagramsLib dlist filepath hashable lens monoidExtras
++    mtl semigroups split vectorSpace
 +  ];
 +  meta = {
-+    description = "Fonts from the SVG-Font format";
++    homepage = "http://projects.haskell.org/diagrams/";
++    description = "Postscript backend for diagrams drawing EDSL";
 +    license = self.stdenv.lib.licenses.bsd3;
 +    platforms = self.ghc.meta.platforms;
 +  };
 +})
 diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index 8482a7b21479..95d953c38660 100644
+index 95d953c38660..7bf233ade17b 100644
 --- a/pkgs/top-level/haskell-packages.nix
 +++ b/pkgs/top-level/haskell-packages.nix
-@@ -2280,6 +2280,8 @@ let result = let callPackage = x : y : modifyPrio (newScope result.finalReturn x
-     libc = pkgs.stdenv.gcc.libc;
-   };
+@@ -940,6 +940,7 @@ let result = let callPackage = x : y : modifyPrio (newScope result.finalReturn x
+   diagramsCore = callPackage ../development/libraries/haskell/diagrams/core.nix {};
+   diagramsContrib = callPackage ../development/libraries/haskell/diagrams/contrib.nix {};
+   diagramsLib = callPackage ../development/libraries/haskell/diagrams/lib.nix {};
++  diagramsPostscript = callPackage ../development/libraries/haskell/diagrams/postscript.nix {};
+   diagramsSvg = callPackage ../development/libraries/haskell/diagrams/svg.nix {};
  
-+  SVGFonts = callPackage ../development/libraries/haskell/SVGFonts {};
-+
-   symbol = callPackage ../development/libraries/haskell/symbol {};
- 
-   systemFilepath = callPackage ../development/libraries/haskell/system-filepath {};
+   Diff = callPackage ../development/libraries/haskell/Diff {};
