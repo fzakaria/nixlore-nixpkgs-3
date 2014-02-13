@@ -1,25 +1,22 @@
-From: "the-kenny" <the-kenny@users.noreply.github.com>
+From: "Raahul-Kumar" <Raahul-Kumar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: digikam missing depend on oxygen-icons?
-Date: Wed, 12 Feb 2014 23:53:44 +0000
-Message-ID: <1736.c34933253@nixpkgs.nixlore.dev>
-In-Reply-To: <1736@nixpkgs.nixlore.dev>
-References: <1736@nixpkgs.nixlore.dev>
+Subject: Current nixos livedvd fails at stage 1 boot
+Date: Thu, 13 Feb 2014 06:51:00 +0000
+Message-ID: <1737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1736#issuecomment-34933253
-X-GitHub-Login: the-kenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1737
+X-GitHub-Login: Raahul-Kumar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you install it as (kde4.wrapper kde4.digikam) it will find the icons.
+I downloaded the current nixos dvd. 
 
-On Thu, Feb 13, 2014 at 12:09 AM, Arvin Moezzi notifications@github.comwrote:
+http://releases.nixos.org/nixos/unstable/nixos-14.02pre39344.42c083d/
 
-> When I installed digikam then all the icons were missing in the GUI and it
-> was very hard operable. After I've installed oxygen-icons explicitly
-> everything looked normal.
-> 
-> —
-> Reply to this email directly or view it on GitHubhttps://github.com/NixOS/nixpkgs/issues/1736
-> .
+It fails to get past stage 1 boot. There is a fatal modprobe error "Scsi-wait-scan not found".
+
+The hardware is an AMD FX-8350 Eight-Core system with a Gigabyte 990FXA-UD3 motherboard and a MSI r7850  video card. I have successfully installed Ubuntu 13.10 on this hardware, so linux does in fact work with this hardware.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/1737
