@@ -1,15 +1,17 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "ocharles" <ocharles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add normal theme support for slim and slimlock
-Date: Fri, 14 Feb 2014 16:08:47 +0000
-Message-ID: <1682.c35097181@nixpkgs.nixlore.dev>
-In-Reply-To: <1682@nixpkgs.nixlore.dev>
-References: <1682@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] elasticsearch: Update to 1.0.0
+Date: Fri, 14 Feb 2014 16:31:01 +0000
+Message-ID: <1746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1682#issuecomment-35097181
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1746
+X-GitHub-Login: ocharles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iElectric @edolstra some new ideas or this solution is ok?
+The patch doesn't apply, so I regenerated it by hand.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1746
+base-commit: daa2827b99248ba986443b0503000466e27d4b18
