@@ -1,15 +1,15 @@
-From: "jameshfisher" <jameshfisher@users.noreply.github.com>
+From: "linquize" <linquize@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Installing gnome-terminal fails; could not find gtk-builder-convert
-Date: Fri, 14 Feb 2014 22:40:49 +0000
-Message-ID: <1718.c35132276@nixpkgs.nixlore.dev>
-In-Reply-To: <1718@nixpkgs.nixlore.dev>
-References: <1718@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git: Update to 1.9.0
+Date: Sat, 15 Feb 2014 00:10:50 +0000
+Message-ID: <1747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1718#issuecomment-35132276
-X-GitHub-Login: jameshfisher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1747
+X-GitHub-Login: linquize
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, well that explains it! :-)  What things currently are tested by Hydra? Is it like, all packages are tested for every platform for every commit, or some subset of that?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1747
+base-commit: 25a719033621124578c29f9acc4bc0ad32593c77
