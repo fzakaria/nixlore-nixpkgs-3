@@ -1,27 +1,46 @@
 From: "jameshfisher" <jameshfisher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Which package provides file "foo"
-Date: Sat, 15 Feb 2014 17:04:15 +0000
-Message-ID: <1751.c35161189@nixpkgs.nixlore.dev>
-In-Reply-To: <1751@nixpkgs.nixlore.dev>
-References: <1751@nixpkgs.nixlore.dev>
+Subject: The unique option `users.extraUsers.root.hashedPassword' is defined multiple times
+Date: Sat, 15 Feb 2014 17:24:46 +0000
+Message-ID: <1752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1751#issuecomment-35161189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1752
 X-GitHub-Login: jameshfisher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see that "GitHub search" is actually a lot more useless than I thought it was; it doesn't seem to do full-text search. `git grep` does the job and the git package is here: https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/version-management/git-and-tools/git/default.nix
-
-Second issue; when I said "fine, no problem", I was wrong. I don't know what that error message is asking me to do. I can see that the git package is a function that accepts an argument `guiSupport`. But I don't call that function; something in Nix does. I suppose I could wrap the function, like
+`man configuration.nix` tells me:
 
 ```
-systemPackages = [
-  ...
-  (args: pkgs.git (args { guiSupport = true; }))
-  ...
-];
+       users.extraUsers
+           Additional user accounts to be created automatically by the system. This
+           can also be used to set options for root.
 ```
 
-where `args { guiSupport = true; }` is a functional update like in Haskell. But I don't know how to do functional update in Nix.
+So, I want to set my root password in this way. Here is an excerpt from my `configuration.nix`:
+
+```
+    users = {
+      mutableUsers = false;
+
+      extraUsers = {
+        root = {
+          hashedPassword = "...";
+        };
+```
+
+But when I try to build:
+
+```
+    $ sudo nixos-rebuild switch
+    building Nix...
+    building the system configuration...
+    error: user-thrown exception: The unique option `users.extraUsers.root.hashedPassword' is defined multiple times, in `/etc/nixos/configuration.nix' and `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs/nixos/modules/config/users-groups.nix'.
+    (use `--show-trace' to show detailed location information)
+```
+
+It's not clear what NixOS wants: it says I can configure the root user like an ordinary user, then complains when I do.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/1752
