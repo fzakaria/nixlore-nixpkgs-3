@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glib: Enable make check
-Date: Sun, 16 Feb 2014 10:37:23 +0000
-Message-ID: <1753.c35181924@nixpkgs.nixlore.dev>
-In-Reply-To: <1753@nixpkgs.nixlore.dev>
-References: <1753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Kernel Updates
+Date: Sun, 16 Feb 2014 10:40:24 +0000
+Message-ID: <1743.c35181971@nixpkgs.nixlore.dev>
+In-Reply-To: <1743@nixpkgs.nixlore.dev>
+References: <1743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1753#issuecomment-35181924
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1743#issuecomment-35181971
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, until the check phase can be run, there's really no point in merging changes to it. Do you know how to just disable the one failing test?
+Sorry for the long turnaround time. It looks like the only kernel that needs updating is 3.12 as of now.
