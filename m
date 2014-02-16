@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Yelp and yelp-xsl
-Date: Sun, 16 Feb 2014 11:05:01 +0000
-Message-ID: <1757.merged.1392548701@nixpkgs.nixlore.dev>
-In-Reply-To: <1757@nixpkgs.nixlore.dev>
-References: <1757@nixpkgs.nixlore.dev>
+Subject: Re: The unique option `users.extraUsers.root.hashedPassword' is defined multiple times
+Date: Sun, 16 Feb 2014 12:09:51 +0000
+Message-ID: <1752.c35195194@nixpkgs.nixlore.dev>
+In-Reply-To: <1752@nixpkgs.nixlore.dev>
+References: <1752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1757
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1752#issuecomment-35195194
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f2a372a3717666fd4cf7aebc61bcd21ddc296d8.
+You can use `security.initialRootPassword` to set the root password. I don't know why this is required, but it works.
