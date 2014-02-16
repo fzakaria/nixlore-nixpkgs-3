@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pythonPackages.carbonCache incompatible with pythonPackages.twisted 13
-Date: Fri, 14 Feb 2014 15:27:42 +0000
-Message-ID: <1502.c35093103@nixpkgs.nixlore.dev>
-In-Reply-To: <1502@nixpkgs.nixlore.dev>
-References: <1502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Use Git Version of Grub
+Date: Sun, 16 Feb 2014 10:27:33 +0000
+Message-ID: <1213.closed.1392546453@nixpkgs.nixlore.dev>
+In-Reply-To: <1213@nixpkgs.nixlore.dev>
+References: <1213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1502#issuecomment-35093103
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1213
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same for `pythonPackages.deluge`: we should keep multiple versions and default to 10.
+Closed without merging.
