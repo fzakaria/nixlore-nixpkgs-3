@@ -1,16 +1,15 @@
-From: "bluescreen303" <bluescreen303@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Firefox 27 and nss 3.15.4
-Date: Mon, 17 Feb 2014 06:24:46 +0000
-Message-ID: <1699.c35231582@nixpkgs.nixlore.dev>
-In-Reply-To: <1699@nixpkgs.nixlore.dev>
-References: <1699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] update gstreamer to 1.2.3
+Date: Mon, 17 Feb 2014 08:10:27 +0000
+Message-ID: <1761.merged.1392624627@nixpkgs.nixlore.dev>
+In-Reply-To: <1761@nixpkgs.nixlore.dev>
+References: <1761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1699#issuecomment-35231582
-X-GitHub-Login: bluescreen303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1761
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-are we reporting this to mozilla as well?
-otherwise `(until fixed)` might take a while :)
+Merged into master as 9fb2897677277b8866222dc4505172b457c8130e.
