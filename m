@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos: systemd user services
-Date: Mon, 17 Feb 2014 22:48:08 +0000
-Message-ID: <1689.c35330302@nixpkgs.nixlore.dev>
-In-Reply-To: <1689@nixpkgs.nixlore.dev>
-References: <1689@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Epiphany: new package
+Date: Mon, 17 Feb 2014 23:14:08 +0000
+Message-ID: <1769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1689#issuecomment-35330302
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1769
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should have someting like `system.defaultStateDir` option(by default pointing to /var), which would be reused where needed. Then you could use it like `dataDir = "${config.system.defaultStateDir}/db/postgresql"`. Do you see any problems with that and where should i put this option?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1769
+base-commit: 493adc9227e5e2649e71756679b2527c144a8441
