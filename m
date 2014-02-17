@@ -1,15 +1,15 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "dguibert" <dguibert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] grsecurity: add gradm, paxctl, and pax-utils
-Date: Mon, 17 Feb 2014 18:22:04 +0000
-Message-ID: <1765.c35309825@nixpkgs.nixlore.dev>
-In-Reply-To: <1765@nixpkgs.nixlore.dev>
-References: <1765@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vaapi-vdpau: apply a patch to delete dropped types from VA API
+Date: Mon, 17 Feb 2014 19:21:19 +0000
+Message-ID: <1766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1765#issuecomment-35309825
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1766
+X-GitHub-Login: dguibert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apart from the minor comments above, looks good to me!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1766
+base-commit: 09b23658069eee3f070aec5585938c968dc6e5dc
