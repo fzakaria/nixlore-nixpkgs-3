@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.digestiveFunctors: Do not jailbreak
-Date: Mon, 17 Feb 2014 10:50:45 +0000
-Message-ID: <1762.c35246440@nixpkgs.nixlore.dev>
-In-Reply-To: <1762@nixpkgs.nixlore.dev>
-References: <1762@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gnome3.gucharmap: new package
+Date: Mon, 17 Feb 2014 11:53:57 +0000
+Message-ID: <1763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1762#issuecomment-35246440
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1763
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why not?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1763
+base-commit: 72cf0e2280024b69b4ea73a7a53d17e1cbaba8b2
