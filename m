@@ -1,83 +1,56 @@
 From: "Evgeny Egorochkin" <phreedom@yandex.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] KDE 4.12: add branch meta
-Date: Mon, 17 Feb 2014 17:54:40 +0000
-Message-ID: <1765.patch.952fa02b9075@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] add branch info
+Date: Mon, 17 Feb 2014 17:54:41 +0000
+Message-ID: <1765.patch.c67f562d5e46@nixpkgs.nixlore.dev>
 In-Reply-To: <1765@nixpkgs.nixlore.dev>
 References: <1765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1765/commits/952fa02b9075f8d2bb7783e1cda3df491261fc6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1765/commits/c67f562d5e46808b0581c4368e3755819daa12ec
 X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/kde-4.12/default.nix             | 6 ++++--
- pkgs/desktops/kde-4.12/kde-package/default.nix | 3 ++-
- pkgs/desktops/kde-4.12/l10n/default.nix        | 3 ++-
- 3 files changed, 8 insertions(+), 4 deletions(-)
+ pkgs/applications/audio/ardour/default.nix    | 1 +
+ pkgs/development/tools/misc/autoconf/2.13.nix | 1 +
+ pkgs/servers/http/apache-httpd/2.2.nix        | 1 +
+ 3 files changed, 3 insertions(+)
 
-diff --git a/pkgs/desktops/kde-4.12/default.nix b/pkgs/desktops/kde-4.12/default.nix
-index b8e0a828a888..6d3dd46df354 100644
---- a/pkgs/desktops/kde-4.12/default.nix
-+++ b/pkgs/desktops/kde-4.12/default.nix
-@@ -1,9 +1,11 @@
- { callPackage, callPackageOrig, stdenv, qt48, release ? "4.12.2" }:
- 
- let
-+  branch = "4.12";
-+
-   # Need callPackageOrig to avoid infinite cycle
-   kde = callPackageOrig ./kde-package {
--    inherit release ignoreList extraSubpkgs callPackage;
-+    inherit release branch ignoreList extraSubpkgs callPackage;
-   };
- 
-   # The list of igored individual modules
-@@ -36,7 +38,7 @@ kde.modules // kde.individual //
-   full = stdenv.lib.attrValues kde.modules;
- 
-   l10n = callPackage ./l10n {
--    inherit release;
-+    inherit release branch;
-     inherit (kde.manifest) stable;
-   };
- }
-diff --git a/pkgs/desktops/kde-4.12/kde-package/default.nix b/pkgs/desktops/kde-4.12/kde-package/default.nix
-index 04f798c233a1..6b4e1ba0ad87 100644
---- a/pkgs/desktops/kde-4.12/kde-package/default.nix
-+++ b/pkgs/desktops/kde-4.12/kde-package/default.nix
-@@ -1,5 +1,5 @@
- { callPackage, runCommand, stdenv, fetchurl, qt4, cmake, automoc4
--, release, ignoreList, extraSubpkgs
-+, release, branch, ignoreList, extraSubpkgs
- }:
- 
- let
-@@ -19,6 +19,7 @@ rec {
-   # Default meta attribute
-   defMeta = {
-     homepage = http://www.kde.org;
-+    inherit branch;
+diff --git a/pkgs/applications/audio/ardour/default.nix b/pkgs/applications/audio/ardour/default.nix
+index 3ed650d4ae73..08cecfea064d 100644
+--- a/pkgs/applications/audio/ardour/default.nix
++++ b/pkgs/applications/audio/ardour/default.nix
+@@ -43,6 +43,7 @@ stdenv.mkDerivation rec {
+       Also read "The importance of Paying Something" on their homepage, please!
+     '';
+     homepage = http://ardour.org/;
++    branch  = "2";
+     license = "GPLv2";
+     maintainers = [ stdenv.lib.maintainers.marcweber ];
      platforms = stdenv.lib.platforms.linux;
-     inherit (qt4.meta) maintainers;
-   };
-diff --git a/pkgs/desktops/kde-4.12/l10n/default.nix b/pkgs/desktops/kde-4.12/l10n/default.nix
-index c9fab80bffb4..fa6406043b1b 100644
---- a/pkgs/desktops/kde-4.12/l10n/default.nix
-+++ b/pkgs/desktops/kde-4.12/l10n/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, kdelibs, gettext, release, stable }:
-+{ stdenv, fetchurl, kdelibs, gettext, release, branch, stable }:
+diff --git a/pkgs/development/tools/misc/autoconf/2.13.nix b/pkgs/development/tools/misc/autoconf/2.13.nix
+index 2d8169d408fe..f6793e3aeec0 100644
+--- a/pkgs/development/tools/misc/autoconf/2.13.nix
++++ b/pkgs/development/tools/misc/autoconf/2.13.nix
+@@ -19,6 +19,7 @@ stdenv.mkDerivation rec {
+   meta = {
+     homepage = http://www.gnu.org/software/autoconf/;
+     description = "Part of the GNU Build System";
++    branch = "2.13";
  
- let
+     longDescription = ''
+       GNU Autoconf is an extensible package of M4 macros that produce
+diff --git a/pkgs/servers/http/apache-httpd/2.2.nix b/pkgs/servers/http/apache-httpd/2.2.nix
+index f6b31177157c..64dd15be3df7 100644
+--- a/pkgs/servers/http/apache-httpd/2.2.nix
++++ b/pkgs/servers/http/apache-httpd/2.2.nix
+@@ -55,6 +55,7 @@ stdenv.mkDerivation rec {
  
-@@ -22,6 +22,7 @@ let
- 
-       meta = {
-         description = "KDE translation for ${lang}";
-+        inherit branch;
-         license = "GPL";
-         platforms = stdenv.lib.platforms.linux;
-         inherit (kdelibs.meta) maintainers homepage;
+   meta = {
+     description = "Apache HTTPD, the world's most popular web server";
++    branch      = "2.2";
+     homepage    = http://httpd.apache.org/;
+     license     = stdenv.lib.licenses.asl20;
+     platforms   = stdenv.lib.platforms.linux ++ stdenv.lib.platforms.darwin;
