@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "ShadowCreator" <ShadowCreator@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: append paths from PYTHON<VERSION>PATH env var to sys.path
-Date: Sat, 15 Feb 2014 13:43:14 +0000
-Message-ID: <792.closed.1392471794@nixpkgs.nixlore.dev>
-In-Reply-To: <792@nixpkgs.nixlore.dev>
-References: <792@nixpkgs.nixlore.dev>
+Subject: Re: systemd out-of-date
+Date: Tue, 18 Feb 2014 03:21:29 +0000
+Message-ID: <1021.c35349032@nixpkgs.nixlore.dev>
+In-Reply-To: <1021@nixpkgs.nixlore.dev>
+References: <1021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/792
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1021#issuecomment-35349032
+X-GitHub-Login: ShadowCreator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Any more news on when/if this will be updated?
