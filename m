@@ -1,28 +1,23 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos: define defaut state dir (/var...) prefix
-Date: Tue, 18 Feb 2014 16:41:12 +0000
-Message-ID: <1773.c35403844@nixpkgs.nixlore.dev>
-In-Reply-To: <1773@nixpkgs.nixlore.dev>
-References: <1773@nixpkgs.nixlore.dev>
+Subject: Re: Appending text to the version of package to indicate a variation
+Date: Tue, 18 Feb 2014 16:49:30 +0000
+Message-ID: <1756.c35404843@nixpkgs.nixlore.dev>
+In-Reply-To: <1756@nixpkgs.nixlore.dev>
+References: <1756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1773#issuecomment-35403844
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1756#issuecomment-35404843
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well yes, but then you can globally override and don't have to override for
-each service. This is really helpfull in a case of user services where you
-have to set to someting like user's home.
+This raises a more general question of how we deal with packages providing different feature sets of the same software source.
 
-On Tue, Feb 18, 2014 at 5:26 PM, Eelco Dolstra notifications@github.comwrote:
+Comparing this to Ubuntu, different package names mean different features. For example `bacula-server-minimal` and `bacula-server-full`.
 
-> What's the use case for this? I mean, I can see why you want to override
-> the state directory for a specific service (like PostgreSQL), but there
-> already are options for that.
-> 
-> ## 
-> 
-> Reply to this email directly or view it on GitHubhttps://github.com/NixOS/nixpkgs/issues/1773#issuecomment-35401984
-> .
+Gentoo on the other hand has one package and you can compile/build it with the different USE flags.
+
+Nix handles this well on the language level, since a package is a function. Ad-hoc package management fails to provide easy ways to handle this for the user through. I'd propose we take ubuntu approach until something more sophisticated comes up on nix-env api: name packages with suffixes (in Nix sense this means suffix to package name, not version) to differentiate them on install.
+
+Note: Setting priority flags is very poor UX, every nix newcome seems to fail under that trap. For a proof, take above issue as a user story or texlive questions people are asking.
