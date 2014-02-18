@@ -1,17 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "rickynils" <rickynils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Generate /etc/passwd and /etc/group statically
-Date: Tue, 18 Feb 2014 14:53:48 +0000
-Message-ID: <1076.c35391171@nixpkgs.nixlore.dev>
+Date: Tue, 18 Feb 2014 15:51:23 +0000
+Message-ID: <1076.c35397673@nixpkgs.nixlore.dev>
 In-Reply-To: <1076@nixpkgs.nixlore.dev>
 References: <1076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1076#issuecomment-35391171
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1076#issuecomment-35397673
+X-GitHub-Login: rickynils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, I just realised that it's a serious problem that you are now required to specify uids for users, even if mutableUsers is true. This makes specification of users non-compositional. Take for instance the Hydra module (https://github.com/NixOS/hydra/blob/master/hydra-module.nix), which is not part of NixOS. It specifies a `hydra` user account, but it does not specify a uid because it's impossible for it to give a unique uid. So this module no longer works.
-
-IMHO, if mutableUsers is true, we should fall back to calling `useradd`, or generate a fresh uid in some other way.
+Is it that bad that you have to specify `users.extraUsers.hydra.uid` when you import the external module? Ideally, there should be a better way for the module to declare what it needs from the system it is deployed in (so you get nicer error messages), but isn't `useradd` just hiding this dependency?
