@@ -1,31 +1,93 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "Austin Seipp" <aseipp@pobox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] grsecurity: add gradm, paxctl, and pax-utils (take #2)
-Date: Tue, 18 Feb 2014 05:32:26 +0000
-Message-ID: <1771@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] grsecurity: add gradm-3.0-201401291757
+Date: Tue, 18 Feb 2014 05:32:27 +0000
+Message-ID: <1771.patch.f1459cd4b022@nixpkgs.nixlore.dev>
+In-Reply-To: <1771@nixpkgs.nixlore.dev>
+References: <1771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1771/commits/f1459cd4b0225c07a2a818eb1cf0aad2fe5d16ed
 X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Per the #1765 (hopefully without GitHub eating my pull requests again).
-- I cleaned up the 'meta' info to always reside at the bottom per recommendation.
-- Per point two by @wizeman - the 'gcc' etc `buildInputs` seem to be required. Especially for GCC, because the Makefile for `gradm` is hard-coded to otherwise use `/usr/bin/gcc` it seems, which results in `ld` failing due to an impure link at the end. The makefile is a bit hacky unfortunately so IMO it's safer to properly specify all the tools it needs explicitly.
+This also ensures the appropriate udev rules are installed.
 
-Otherwise I think this is good to go.
-
+Signed-off-by: Austin Seipp <aseipp@pobox.com>
 ---
+ pkgs/os-specific/linux/gradm/default.nix | 51 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/gradm/default.nix
 
-This adds 3 packages you might typically want with a grsec deployment.
-
-The pieces here basically overlap some of with #1187 (which I found after I wrote my own `gradm` package). This also installs the udev rules for `gradm`.
-
-Unlike the work by @wizeman it doesn't attempt to properly mark JIT binaries via `paxctl` - it only adds the packages. But I think there's no reason to hold back the packages even without this.
-
-And `pax-utils` is from the Hardened Gentoo project, and includes some useful utilities (like `pspax`).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/1771
-base-commit: 239112930747530e4043b8761cfba70be3575de9
+diff --git a/pkgs/os-specific/linux/gradm/default.nix b/pkgs/os-specific/linux/gradm/default.nix
+new file mode 100644
+index 000000000000..7272b5a22fab
+--- /dev/null
++++ b/pkgs/os-specific/linux/gradm/default.nix
+@@ -0,0 +1,51 @@
++{ fetchurl, stdenv, bison, flex, pam,
++  gcc, coreutils, findutils, binutils, bash }:
++
++stdenv.mkDerivation rec {
++  name    = "gradm-${version}";
++  version = "3.0-201401291757";
++
++  src  = fetchurl {
++    url    = "http://grsecurity.net/stable/${name}-${version}.tar.gz";
++    sha256 = "19p7kaqbvf41scc63n69b5v5xzpw3mbf5zy691rply8hdm7736cw";
++  };
++
++  buildInputs = [ gcc coreutils findutils binutils pam flex bison bash ];
++  preBuild = ''
++    substituteInPlace ./Makefile --replace "/usr/include/security/pam_" "${pam}/include/security/pam_"
++    substituteInPlace ./gradm_defs.h --replace "/sbin/grlearn"   "$out/sbin/grlearn"
++    substituteInPlace ./gradm_defs.h --replace "/sbin/gradm"     "$out/sbin/gradm"
++    substituteInPlace ./gradm_defs.h --replace "/sbin/gradm_pam" "$out/sbin/gradm_pam"
++  '';
++
++  postInstall = ''
++    mkdir -p $out/lib/udev/rules.d
++    cat > $out/lib/udev/rules.d/80-grsec.rules <<EOF
++    ACTION!="add|change", GOTO="permissions_end"
++    KERNEL=="grsec",          MODE="0622"
++    LABEL="permissions_end"
++    EOF
++  '';
++
++  makeFlags =
++    [ "DESTDIR=$(out)"
++      "CC=${gcc}/bin/gcc"
++      "FLEX=${flex}/bin/flex"
++      "BISON=${bison}/bin/bison"
++      "FIND=${findutils}/bin/find"
++      "STRIP=${binutils}/bin/strip"
++      "INSTALL=${coreutils}/bin/install"
++      "MANDIR=/share/man"
++      "MKNOD=true"
++    ];
++
++  enableParallelBuilding = true;
++
++  meta = {
++    description = "grsecurity RBAC administration and policy analysis utility";
++    homepage    = "https://grsecurity.net";
++    license     = stdenv.lib.licenses.gpl2;
++    platforms   = stdenv.lib.platforms.linux;
++    maintainers = [ stdenv.lib.maintainers.thoughtpolice ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4f781502e3da..18ebecb2bec0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6578,6 +6578,8 @@ let
+ 
+   gpm = callPackage ../servers/gpm { };
+ 
++  gradm = callPackage ../os-specific/linux/gradm { };
++
+   hdparm = callPackage ../os-specific/linux/hdparm { };
+ 
+   hibernate = callPackage ../os-specific/linux/hibernate { };
