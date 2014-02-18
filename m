@@ -1,19 +1,19 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Generate /etc/passwd and /etc/group statically
-Date: Tue, 18 Feb 2014 17:12:46 +0000
-Message-ID: <1076.c35407892@nixpkgs.nixlore.dev>
+Date: Tue, 18 Feb 2014 17:29:41 +0000
+Message-ID: <1076.c35409911@nixpkgs.nixlore.dev>
 In-Reply-To: <1076@nixpkgs.nixlore.dev>
 References: <1076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1076#issuecomment-35407892
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1076#issuecomment-35409911
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Personally, I like the fact that NixOS does _not_ assign a user id automatically. I manage several machines that ought to have an identical configuration. In particular, I want to be able to rsync the file system from one machine to another, etc. This kind of setup is far easier to manage if all machines have the same uids for all users. The current approach guarantees that this is the case, because no uid is ever assigned by the system. So I like that!
+Of course we can fix it for the specific case of the Hydra module, but in general we cannot rely on having a globally unique registry of uids (i.e. `ids.nix`). (In fact, given that there are only 1000 system uids, we would soon run out of uids...)
 
-At the same time, I agree with Eelco that other people may not care to assign uids manually, and those people should be able to configure NixOS do to it for them.
+In any case, it's a regression, since it breaks NixOS configs that specify users without a uid. Of course, we could just write in the release notes that people have to look up those uids manually and add them to the config, but that doesn't seem very nice.
 
-As far as Hydra is concerned, my preferred solution would be to assign a hydra uid in NixOS. (That solution isn't perfectly modular, but I don't think that's important.)
+Slightly crazy idea: we can generate uids by hashing the username. Uids are 32 bits nowadays, so the odds of a collision aren't that bad...
