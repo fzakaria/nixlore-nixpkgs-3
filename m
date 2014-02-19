@@ -1,15 +1,18 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "badmutex" <badmutex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-support: Added makeSymlinks function
-Date: Wed, 19 Feb 2014 00:25:20 +0000
-Message-ID: <1772.c35452597@nixpkgs.nixlore.dev>
-In-Reply-To: <1772@nixpkgs.nixlore.dev>
-References: <1772@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnutls: 3.2.nix link on Darwin
+Date: Wed, 19 Feb 2014 02:14:07 +0000
+Message-ID: <1779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1772#issuecomment-35452597
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1779
+X-GitHub-Login: badmutex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I understand what you mean, of course i can use any of the suggested implementations(except buildEnv), i can even use mkDerivation, but this does not solve anything. Current solutions for symlinking files are all over the place and way to speciffic and i can't see how some function from xorg should be used in totally different context. This pull-request tries to generalize functionality and i think we should consider how to improve this.
+Trying to install gnutls on OS X 10.8 fails due to multiple definitions of `_gnutls_x86_cpuid_s`.
+An upstream patch has been made, so apply that.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1779
+base-commit: 2f08652ccecf4233971f9296369cfc243685cecc
