@@ -1,32 +1,17 @@
-From: "svend" <svend@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Unable to use smart card with gpg2
-Date: Wed, 19 Feb 2014 09:11:31 +0000
-Message-ID: <1784@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages: fix and upate graphite, carbon and whisper
+Date: Wed, 19 Feb 2014 09:47:53 +0000
+Message-ID: <1785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1784
-X-GitHub-Login: svend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1785
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Attempting to access a gnupg smart card (http://g10code.com/p-card.html) fails:
-
-```
-$ gpg2 --card-status
-gpg: selecting openpgp failed: Card error
-gpg: OpenPGP card not available: Card error
-```
-
-I believe this is because the gnupg package does not depend on the pcsclite package, which provides libpcsclite.so.1. The scdaemon man page states:
-
-```
-       --pcsc-driver library
-              Use  library to access the smartcard reader.  The current default is ‘libpcsclite.so’.  Instead of using this option you
-              might also want to install a symbolic link to the default file name (e.g. from ‘libpcsclite.so.1’).
-```
-
-On a debian system where the card works, running gpg2 spawns a scdaemon process which starts the following process: `gnupg-pcsc-wrapper -- 1 libpcsclite.so.1`.
+Twisted needed downgrade for carbon to start
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/1784
+GitHub: https://github.com/NixOS/nixpkgs/pull/1785
+base-commit: c7aedd58050daa7ecab58851af2ee8281ec623e8
