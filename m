@@ -1,42 +1,44 @@
-From: "Luca Bruno" <luca.bruno@immobiliare.it>
+From: "Luca Bruno" <lucabru@src.gnome.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] telepathy-glib: Generate vala bindings
-Date: Thu, 20 Feb 2014 13:49:05 +0000
-Message-ID: <1797.patch.668a0bbfc762@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] evolution-data-server: Generate vala bindings
+Date: Thu, 20 Feb 2014 13:49:06 +0000
+Message-ID: <1797.patch.4232f21de37d@nixpkgs.nixlore.dev>
 In-Reply-To: <1797@nixpkgs.nixlore.dev>
 References: <1797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1797/commits/668a0bbfc762e61a2b501e86253585a4102ed69d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1797/commits/4232f21de37da8c7cbc4fd4af869ac496a45dc97
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/telepathy/glib/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../gnome-3/core/evolution-data-server/default.nix        | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/telepathy/glib/default.nix b/pkgs/development/libraries/telepathy/glib/default.nix
-index 615641a8309c..516ebc5f2736 100644
---- a/pkgs/development/libraries/telepathy/glib/default.nix
-+++ b/pkgs/development/libraries/telepathy/glib/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/evolution-data-server/default.nix b/pkgs/desktops/gnome-3/core/evolution-data-server/default.nix
+index d0c15bd96ffa..0ded30b11abb 100644
+--- a/pkgs/desktops/gnome-3/core/evolution-data-server/default.nix
++++ b/pkgs/desktops/gnome-3/core/evolution-data-server/default.nix
 @@ -1,5 +1,5 @@
- { stdenv, fetchurl, dbus_glib, glib, python, pkgconfig, libxslt
--, gobjectIntrospection }:
-+, gobjectIntrospection, valaSupport ? true, vala }:
+ { fetchurl, stdenv, pkgconfig, gnome3, python, intltool, libsoup, libxml2, libsecret
+-, p11_kit, db, nspr, nss, libical, gperf }:
++, p11_kit, db, nspr, nss, libical, gperf, valaSupport ? true, vala }:
+ 
  
  stdenv.mkDerivation rec {
-   name = "telepathy-glib-0.22.0";
-@@ -9,9 +9,11 @@ stdenv.mkDerivation rec {
-     sha256 = "0mqrq2azw70rm50vy21acfnzn8mmh0w7dxh87mwr1lyk0jn1n232";
-   };
+@@ -12,10 +12,12 @@ stdenv.mkDerivation rec {
  
-+  configureFlags = stdenv.lib.optional valaSupport "--enable-vala-bindings";
-+
-   propagatedBuildInputs = [dbus_glib glib python gobjectIntrospection];
+   buildInputs = with gnome3;
+     [ pkgconfig glib python intltool libsoup libxml2 gtk gnome_online_accounts libsecret
+-      gcr p11_kit db nspr nss libgweather libical libgdata gperf ];
++      gcr p11_kit db nspr nss libgweather libical libgdata gperf ]
++    ++ stdenv.lib.optional valaSupport vala;
  
--  buildInputs = [pkgconfig libxslt];
-+  buildInputs = [pkgconfig libxslt] ++ stdenv.lib.optional valaSupport vala;
+   # uoa irrelevant for now
+-  configureFlags = "--disable-uoa --with-nspr-includes=${nspr}/include/nspr --with-nss-includes=${nss}/include/nss";
++  configureFlags = ["--disable-uoa" "--with-nspr-includes=${nspr}/include/nspr" "--with-nss-includes=${nss}/include/nss"]
++                   ++ stdenv.lib.optional valaSupport "--enable-vala-bindings";
  
-   meta = {
-     homepage = http://telepathy.freedesktop.org;
+   meta = with stdenv.lib; {
+     platforms = platforms.linux;
