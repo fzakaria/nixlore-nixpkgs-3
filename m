@@ -1,16 +1,16 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Deprecate `loaOf`
-Date: Thu, 20 Feb 2014 15:58:27 +0000
-Message-ID: <1800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Add Chrome's libpdf and pepper flash binary plugins
+Date: Thu, 20 Feb 2014 17:32:36 +0000
+Message-ID: <1798.c35647082@nixpkgs.nixlore.dev>
+In-Reply-To: <1798@nixpkgs.nixlore.dev>
+References: <1798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1800
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1798#issuecomment-35647082
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`types.loaOf` only exists for backwards compatibility, and it's kind of a hack and doesn't merge well. We should fix all modules that set a list instead of an attribute set in nixpkgs, then once that's done add a trace message when a config is encountered that uses a list instead of a set.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/1800
+Nice work, and thanks, as this was on my todo list as well.
+Testing/merging and trying to fix the updater now.
