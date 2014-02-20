@@ -1,12 +1,12 @@
 From: "Ricardo M. Correia" <rcorreia@wizy.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] wrapBrowser: Add extraFlags parameter
-Date: Thu, 20 Feb 2014 14:46:44 +0000
-Message-ID: <1798.patch.d6c0b7aa8c04@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] chromiumWrapper: Add support for pepper plugins
+Date: Thu, 20 Feb 2014 14:46:45 +0000
+Message-ID: <1798.patch.fd0af47845db@nixpkgs.nixlore.dev>
 In-Reply-To: <1798@nixpkgs.nixlore.dev>
 References: <1798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1798/commits/d6c0b7aa8c041eaebb2f5c0e5c2aa878451b34b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1798/commits/fd0af47845dbf1635964058ca84e2c24268c82d8
 X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,51 +14,36 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ricardo M. Correia <rcorreia@wizy.org>
 ---
- .../networking/browsers/browser-wrapper/wrapper.nix          | 5 +++--
- pkgs/top-level/all-packages.nix                              | 5 +++--
- 2 files changed, 6 insertions(+), 4 deletions(-)
+ pkgs/top-level/all-packages.nix | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/browser-wrapper/wrapper.nix b/pkgs/applications/networking/browsers/browser-wrapper/wrapper.nix
-index ffbc4259f2aa..862cff4481a2 100644
---- a/pkgs/applications/networking/browsers/browser-wrapper/wrapper.nix
-+++ b/pkgs/applications/networking/browsers/browser-wrapper/wrapper.nix
-@@ -1,5 +1,5 @@
- { stdenv, lib, browser, makeDesktopItem, makeWrapper, plugins, libs, gtk_modules
--, browserName, desktopName, nameSuffix, icon, binPath
-+, browserName, desktopName, nameSuffix, icon, binPath, extraFlags
- }:
- 
- let p = builtins.parseDrvName browser.name; in
-@@ -32,7 +32,8 @@ stdenv.mkDerivation {
-         --suffix-each LD_LIBRARY_PATH ':' "$libs" \
-         --suffix-each GTK_PATH ':' "$gtk_modules" \
-         --suffix-each LD_PRELOAD ':' "$(cat $(filterExisting $(addSuffix /extra-ld-preload $plugins)))" \
--        --prefix-contents PATH ':' "$(filterExisting $(addSuffix /extra-bin-path $plugins))"
-+        --prefix-contents PATH ':' "$(filterExisting $(addSuffix /extra-bin-path $plugins))" \
-+        --add-flags "${extraFlags}"
- 
-     mkdir -p $out/share/applications
-     cp $desktopItem/share/applications/* $out/share/applications
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 45f6f80a8fa0..214dae07b936 100644
+index 214dae07b936..a30c1fee8b61 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9229,7 +9229,8 @@ let
-     };
+@@ -9213,13 +9213,19 @@ let
  
-   wrapBrowser =
--    { browser, browserName, desktopName, icon, nameSuffix ? "", binPath ? "${browser}/bin/${browserName}" }:
-+    { browser, browserName, desktopName, icon, nameSuffix ? ""
-+    , binPath ? "${browser}/bin/${browserName}", extraFlags ? "" }:
-     let
-       cfg = stdenv.lib.attrByPath [ browserName ] {} config;
-       enableAdobeFlash = cfg.enableAdobeFlash or false;
-@@ -9237,7 +9238,7 @@ let
-     in
-     import ../applications/networking/browsers/browser-wrapper/wrapper.nix {
-       inherit stdenv lib makeWrapper makeDesktopItem browser browserName;
--      inherit desktopName nameSuffix icon binPath;
-+      inherit desktopName nameSuffix icon binPath extraFlags;
-       plugins =
-          assert !(enableGnash && enableAdobeFlash);
-          ([ ]
+   wordnet = callPackage ../applications/misc/wordnet { };
+ 
+-  wrapChromium = browser: wrapBrowser {
+-    inherit browser;
++  wrapChromium = browser: let
++    cfg = stdenv.lib.attrByPath [ browser.packageName ] {} config;
++    pepperPlugins = [];
++    pepperFlags = toString (map (x: x.pepperFlags) pepperPlugins);
+     browserName = browser.packageName;
+-    desktopName = "Chromium";
+-    icon = "${browser}/share/icons/hicolor/48x48/apps/${browser.packageName}.png";
+-    binPath = "${browser}/${browser.binPath}";
+-  };
++  in
++    wrapBrowser {
++      inherit browser browserName;
++      desktopName = "Chromium";
++      icon = "${browser}/share/icons/hicolor/48x48/apps/${browserName}.png";
++      binPath = "${browser}/${browser.binPath}";
++      extraFlags = pepperFlags;
++    };
+ 
+   wrapFirefox =
+     { browser, browserName ? "firefox", desktopName ? "Firefox", nameSuffix ? ""
