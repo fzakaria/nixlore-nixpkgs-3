@@ -1,17 +1,17 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "orbitz" <orbitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] grsecurity: add gradm, paxctl, and pax-utils (take #2)
-Date: Sat, 22 Feb 2014 17:47:45 +0000
-Message-ID: <1771.c35808968@nixpkgs.nixlore.dev>
-In-Reply-To: <1771@nixpkgs.nixlore.dev>
-References: <1771@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add opam 1.1.1
+Date: Sat, 22 Feb 2014 18:09:32 +0000
+Message-ID: <1810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1771#issuecomment-35808968
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1810
+X-GitHub-Login: orbitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Excellent, thanks! I do hope these packages are useful for the 14.02 release, and I think that they will be useful to anyone who wants to deploy grsecurity.
+Just upgrades to latest patch version of OPAM.
 
-(Relatedly, I also hope in the future that grsecurity stable-kernel updates can be shipped to the stable branch as well, if they are not already.)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1810
+base-commit: 5b223d457e523da555cf7bc293b808f5bab4560f
