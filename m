@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "ocharles" <ocharles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgee: Update to 0.13.90 and enable checks
-Date: Sat, 22 Feb 2014 09:54:01 +0000
-Message-ID: <1770.c35799076@nixpkgs.nixlore.dev>
-In-Reply-To: <1770@nixpkgs.nixlore.dev>
-References: <1770@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgresql: Update to latest releases
+Date: Sat, 22 Feb 2014 11:38:44 +0000
+Message-ID: <1806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1770#issuecomment-35799076
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1806
+X-GitHub-Login: ocharles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat go ahead and revert. @lethalman thanks!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1806
+base-commit: f21abed131198355b7623613472dd30330155d28
