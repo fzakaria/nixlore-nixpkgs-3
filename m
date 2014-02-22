@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ocharles" <ocharles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] grsecurity: add gradm, paxctl, and pax-utils (take #2)
-Date: Sat, 22 Feb 2014 16:23:37 +0000
-Message-ID: <1771.c35806630@nixpkgs.nixlore.dev>
-In-Reply-To: <1771@nixpkgs.nixlore.dev>
-References: <1771@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.fb: New expression
+Date: Sat, 22 Feb 2014 17:11:48 +0000
+Message-ID: <1809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1771#issuecomment-35806630
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1809
+X-GitHub-Login: ocharles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wizeman: no rules exist (except that stable branch is only meant for maintenance+security updates), we rely purely on judgement of each individual.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1809
+base-commit: 5a8a3195a0d7dcdb53cb21fef367aac07968380a
