@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "matejc" <matejc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pycairo: Update to 1.10.0 and support both python 2 and python 3
-Date: Sat, 22 Feb 2014 16:03:53 +0000
-Message-ID: <1802.c35806089@nixpkgs.nixlore.dev>
-In-Reply-To: <1802@nixpkgs.nixlore.dev>
-References: <1802@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] searx: new package
+Date: Sat, 22 Feb 2014 16:15:22 +0000
+Message-ID: <1807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1802#issuecomment-35806089
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1807
+X-GitHub-Login: matejc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's nice how github claims I've closed this 8 days ago :-)
+meta search engine server, nixos module is missing, I am planing to write it in near future, but it is already usable by running searx-run command, you can override settings file, by setting environment variable SEARX_SETTINGS_PATH, example settings: https://github.com/asciimoo/searx/blob/master/searx/settings.yml
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1807
+base-commit: fb1028813c948bd017e9bcaba06654b30924fc70
