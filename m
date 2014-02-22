@@ -1,33 +1,31 @@
 From: "Matej Cotman" <cotman.matej@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] remove a dot; add matejc as maintainer
-Date: Sat, 22 Feb 2014 16:17:16 +0000
-Message-ID: <1808.patch.4b48912d4b0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] twmn: add twmn to all-packages.nix
+Date: Sat, 22 Feb 2014 16:17:17 +0000
+Message-ID: <1808.patch.cab9ac7bbf2e@nixpkgs.nixlore.dev>
 In-Reply-To: <1808@nixpkgs.nixlore.dev>
 References: <1808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1808/commits/4b48912d4b0d47a4bd0b3b9503d24f7aa0fe98f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1808/commits/cab9ac7bbf2e84791e9b3fef06a233a201b728a0
 X-GitHub-Login: matejc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/twmn/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/misc/twmn/default.nix b/pkgs/applications/misc/twmn/default.nix
-index 1c0a44da7eb6..65c2ccb5ff0b 100644
---- a/pkgs/applications/misc/twmn/default.nix
-+++ b/pkgs/applications/misc/twmn/default.nix
-@@ -21,8 +21,9 @@ stdenv.mkDerivation rec {
-   '';
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 746d475b7a68..9ac92f2c2113 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8967,6 +8967,8 @@ let
  
-   meta = {
--    description = "A notification system for tiling window managers.";
-+    description = "A notification system for tiling window managers";
-     homepage = "https://github.com/sboli/twmn";
-     platforms = with stdenv.lib.platforms; linux;
-+    maintainers = [ stdenv.lib.maintainers.matejc ];
-   };
- }
+   tribler = callPackage ../applications/networking/p2p/tribler { };
+ 
++  twmn = callPackage ../applications/misc/twmn { };
++
+   twinkle = callPackage ../applications/networking/instant-messengers/twinkle {
+     ccrtp = ccrtp_1_8;
+     libzrtpcpp = libzrtpcpp_1_6;
