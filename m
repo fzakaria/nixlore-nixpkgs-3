@@ -1,15 +1,17 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "PkmX" <PkmX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/3]_Merge_branch_'networkmanager'_of_github.com:ttuegel?= =?utf-8?q?/nixpkgs_into_netw=E2=80=A6?=
-Date: Sun, 23 Feb 2014 03:08:55 +0000
-Message-ID: <1814.patch.e0fa179084ff@nixpkgs.nixlore.dev>
-In-Reply-To: <1814@nixpkgs.nixlore.dev>
-References: <1814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add libchewing, ibus-chewing and ibus module.
+Date: Sun, 23 Feb 2014 05:12:31 +0000
+Message-ID: <1713.c35824175@nixpkgs.nixlore.dev>
+In-Reply-To: <1713@nixpkgs.nixlore.dev>
+References: <1713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1814/commits/e0fa179084ff67881e1c859d5a5db79e9f68f9c1
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1713#issuecomment-35824175
+X-GitHub-Login: PkmX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit e0fa179084ff67881e1c859d5a5db79e9f68f9c1 is a merge and has no patch of its own.]
+@iElectric I'm not sure if there is an easy way to do that. That said I don't have much time to investigate this until next week due to RL issues, so people are welcome to continue on my work if they have any ideas.
+
+@linquize Do you have the `ibus-daemon` running? Also, ibus-chewing is not designed to be run by the user, it should be launched by `ibus-daemon` when the input method is selected.
