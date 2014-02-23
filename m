@@ -1,15 +1,16 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "linquize" <linquize@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grsecurity: stable/testing updates
-Date: Sat, 22 Feb 2014 19:30:21 +0000
-Message-ID: <1811.c35811889@nixpkgs.nixlore.dev>
-In-Reply-To: <1811@nixpkgs.nixlore.dev>
-References: <1811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Use single cython source for python2 and python3, just give 2 variables
+Date: Sun, 23 Feb 2014 01:03:23 +0000
+Message-ID: <1803.c35820497@nixpkgs.nixlore.dev>
+In-Reply-To: <1803@nixpkgs.nixlore.dev>
+References: <1803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1811#issuecomment-35811889
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1803#issuecomment-35820497
+X-GitHub-Login: linquize
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged, thanks!
+Well, no. Both custom `buildPhase` and `installPhase` must be present.
+So 048d4ac should be enough.
