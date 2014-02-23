@@ -1,16 +1,17 @@
 From: "linquize" <linquize@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Use single cython source for python2 and python3, just give 2 variables
-Date: Sun, 23 Feb 2014 01:03:23 +0000
-Message-ID: <1803.c35820497@nixpkgs.nixlore.dev>
-In-Reply-To: <1803@nixpkgs.nixlore.dev>
-References: <1803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add libchewing, ibus-chewing and ibus module.
+Date: Sun, 23 Feb 2014 01:50:13 +0000
+Message-ID: <1713.c35821279@nixpkgs.nixlore.dev>
+In-Reply-To: <1713@nixpkgs.nixlore.dev>
+References: <1713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1803#issuecomment-35820497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1713#issuecomment-35821279
 X-GitHub-Login: linquize
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, no. Both custom `buildPhase` and `installPhase` must be present.
-So 048d4ac should be enough.
+@PkmX Could you tell me how to run `ibus-chewing`?
+I built your `ibus-chewing` successfully.
+But when I run `ibus list-engine`, it says `Can't connect to IBus.`.
