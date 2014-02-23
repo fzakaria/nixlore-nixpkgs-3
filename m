@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: document current conventions on package naming
-Date: Sun, 23 Feb 2014 08:27:18 +0000
-Message-ID: <1815.c35826631@nixpkgs.nixlore.dev>
-In-Reply-To: <1815@nixpkgs.nixlore.dev>
-References: <1815@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qemu: Update 1.5.2 -> 1.7.0
+Date: Sun, 23 Feb 2014 08:33:44 +0000
+Message-ID: <1816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1815#issuecomment-35826631
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1816
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-+1
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1816
+base-commit: 5729457d50350fae4c2a0426e7e7574cc6a2b5d4
