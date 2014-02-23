@@ -1,45 +1,46 @@
-From: "William A. Kennington III" <william@wkennington.com>
+From: "ocharles" <ocharles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libvirt-python: Update 1.2.0 -> 1.2.1
-Date: Sun, 23 Feb 2014 08:34:37 +0000
-Message-ID: <1818.patch.3b872d56e277@nixpkgs.nixlore.dev>
-In-Reply-To: <1818@nixpkgs.nixlore.dev>
-References: <1818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Restart nscd (if running) when interface comes up
+Date: Sun, 23 Feb 2014 09:35:26 +0000
+Message-ID: <1814.c35827643@nixpkgs.nixlore.dev>
+In-Reply-To: <1814@nixpkgs.nixlore.dev>
+References: <1814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1818/commits/3b872d56e277e37e1e24cf1c3d36a137a9591cda
-X-GitHub-Login: wkennington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1814#issuecomment-35827643
+X-GitHub-Login: ocharles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Would a reload be sufficient? I have problems with nscd and NetworkManager
+atm and if I reload things tend to be fixed.
+On 23 Feb 2014 03:08, "Thomas Tuegel" notifications@github.com wrote:
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5d2b8efd446d..c07f32541056 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8527,11 +8527,11 @@ pythonPackages = modules // import ./python-packages-generated.nix {
- 
-   libvirt = pkgs.stdenv.mkDerivation rec {
-     name = "libvirt-python-${version}";
--    version = "1.2.0";
-+    version = "1.2.1";
- 
-     src = fetchurl {
-       url = "http://libvirt.org/sources/python/${name}.tar.gz";
--      sha256 = "0azml1yv9iqnpj4sdg1wwsa70q7kb06lv85p63qwyd8vrd0y7rrg";
-+      sha256 = "0ip2h2nklynvcz4kahlvqlhh6k6xhmym7mkvxqbhfz8mddh5irdw";
-     };
- 
-     buildInputs = [ python pkgs.pkgconfig pkgs.libvirt lxml ];
-@@ -8543,7 +8543,7 @@ pythonPackages = modules // import ./python-packages-generated.nix {
-     meta = {
-       homepage = http://www.libvirt.org/;
-       description = "libvirt Python bindings";
--      license = "LGPLv2";
-+      license = pkgs.lib.license.lgpl2;
-     };
-   };
- 
+> DNS entries can become stale when switching networks. We need to
+> invalidate nscd's hosts cache when a new network (interface) comes up. The
+> simplest way to do this on NixOS is to simply restart the nscd service.
+> This is what other distros running NetworkManager do; see e.g.
+> 
+> ## http://lists.freedesktop.org/archives/systemd-devel/2012-April/004877.html
+> 
+> You can merge this Pull Request by running
+> 
+>   git pull https://github.com/ttuegel/nixpkgs networkmanager
+> 
+> Or view, comment on, or merge it at:
+> 
+>   https://github.com/NixOS/nixpkgs/pull/1814
+> Commit Summary
+> - Restart nscd (if running) when interface comes up
+> 
+> File Changes
+> - _M_ nixos/modules/services/networking/networkmanager.nixhttps://github.com/NixOS/nixpkgs/pull/1814/files#diff-0(10)
+> 
+> Patch Links:
+> - https://github.com/NixOS/nixpkgs/pull/1814.patch
+> - https://github.com/NixOS/nixpkgs/pull/1814.diff
+> 
+> ## 
+> 
+> Reply to this email directly or view it on GitHubhttps://github.com/NixOS/nixpkgs/pull/1814
+> .
