@@ -1,45 +1,42 @@
-From: "Song Wenwu" <iyzsong@gmail.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gradle: update to 1.11
-Date: Mon, 24 Feb 2014 09:36:10 +0000
-Message-ID: <1825.patch.3db6fc36f67e@nixpkgs.nixlore.dev>
-In-Reply-To: <1825@nixpkgs.nixlore.dev>
-References: <1825@nixpkgs.nixlore.dev>
+Subject: python-wrapper broken by recent re-factoring
+Date: Mon, 24 Feb 2014 11:35:00 +0000
+Message-ID: <1826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1825/commits/3db6fc36f67ea713e5a78c6356d8a0ed75e41132
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1826
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/gradle/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The following attribute used to work fine:
+```
+python27Full = pkgs.python27Full.override {
+  extraLibs = with pkgs.pythonPackages; [pkgs.pylint pkgs.scons];
+  postBuild = ''
+    cd ${pkgs.pylint}/bin
+    for i in *; do
+      rm $out/bin/$i
+      sed -r -e "s|^exec |exec $out/bin/python -- |" <$i >$out/bin/$i
+      chmod +x $out/bin/$i
+    done;
+  '';
+};
+```
+but after bf5d6fb9b1c12a919853f15571b5a012f87fd928 its broken:
+```
+$ nix-env -p /tmp/yo -iA python27Full
+replacing old `python-2.7.6-wrapper'
+installing `python-2.7.6-wrapper'
+these derivations will be built:
+  /nix/store/k6rd60c4xmjp9590blifa2603ygpqzc3-python-2.7.6-wrapper.drv
+building path(s) `/nix/store/hk8nc4bzfcrcpxgdi237x9mnwbpvkn2p-python-2.7.6-wrapper'
+building /nix/store/hk8nc4bzfcrcpxgdi237x9mnwbpvkn2p-python-2.7.6-wrapper
+collision between `/nix/store/5p6p5p2rz0x04vhzpvj66zpd7kqx2cw6-python2.7-logilab-astng-0.24.1/bin/pytest' and `/nix/store/ib2jamy5n1i9wmb1pb9lbw3rwkc0pfbn-python2.7-logilab-common-0.58.2/bin/pytest' at /nix/store/9z6d76pz8rr7gci2n3igh5dqi7ac5xqj-builder.pl line 72.
+builder for `/nix/store/k6rd60c4xmjp9590blifa2603ygpqzc3-python-2.7.6-wrapper.drv' failed with exit code 2
+error: build of `/nix/store/k6rd60c4xmjp9590blifa2603ygpqzc3-python-2.7.6-wrapper.drv' failed
+```
 
-diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
-index 97b50d0019fa..f8466e5aafda 100644
---- a/pkgs/development/tools/build-managers/gradle/default.nix
-+++ b/pkgs/development/tools/build-managers/gradle/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, unzip, jdk, makeWrapper }:
- 
- stdenv.mkDerivation rec {
--  name = "gradle-1.8";
-+  name = "gradle-1.11";
- 
-   src = fetchurl {
-     url = "http://services.gradle.org/distributions/${name}-bin.zip";
--    sha256 = "00spxad9b5vddshp02cic0ds8icgb1clknl7494f467x2pxbnhm3";
-+    sha256 = "14a0qdzjiar97l9a0i3ds2y48p1lrqkj7skkkvhz0r29hbgkbqh7";
-   };
- 
-   installPhase = ''
-@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
- 
-     makeWrapper ${jdk}/bin/java $out/bin/gradle \
-       --set JAVA_HOME ${jdk} \
--      --add-flags "-classpath $out/lib/gradle-launcher-1.8.jar org.gradle.launcher.GradleMain"
-+      --add-flags "-classpath $out/lib/gradle-launcher-1.11.jar org.gradle.launcher.GradleMain"
-   '';
- 
-   phases = "unpackPhase installPhase";
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/1826
