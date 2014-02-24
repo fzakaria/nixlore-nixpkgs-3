@@ -1,15 +1,30 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "coreyoconnor" <coreyoconnor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clang-3.4 fails on NixOps deployed Hetzner machine
-Date: Mon, 24 Feb 2014 21:16:18 +0000
-Message-ID: <1830.c35939058@nixpkgs.nixlore.dev>
-In-Reply-To: <1830@nixpkgs.nixlore.dev>
-References: <1830@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Add jenkins continuous integration server and user.
+Date: Mon, 24 Feb 2014 23:31:56 +0000
+Message-ID: <1831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1830#issuecomment-35939058
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1831
+X-GitHub-Login: coreyoconnor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will also mention this box is running a fairly hardened grsecurity kernel (`uname -a` = `Linux snake 3.13.4-grsec #1-NixOS...`) with extra options like denying chroot breakouts, but I imagine this probably isn't relevant for Clang here since I don't see anything in my logs, and the error more points to a legitimate bug (perhaps in the search path) as opposed to the kernel denying privileges (which would probably result in a syscall error).
+By default the jenkins server is executed under the user "jenkins". Which can be configured using
+users.jenkins.\* options. If a different user is requested by changing services.jenkins.user then
+none of the users.jenkins options apply.
+
+This patch does not include jenkins slave configuration. Some config options will probably change
+when this is implemented.
+
+Aspects like the user and environment are typically identical between slave and master. The service
+configs are different. The design is for users.jenkins to cover the shared aspects while
+services.jenkins and services.jenkins-slave cover the master and slave specific aspects,
+respectively.
+
+Another option would be to place everything under services.jenkins and have a config that selects
+master vs slave.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1831
+base-commit: 344f2e6518ebcc1d07cff19df49ed2f960680087
