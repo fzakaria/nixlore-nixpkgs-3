@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "acertain" <acertain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pythonPackages.carbonCache incompatible with pythonPackages.twisted 13
-Date: Sun, 23 Feb 2014 11:40:50 +0000
-Message-ID: <1502.c35829671@nixpkgs.nixlore.dev>
-In-Reply-To: <1502@nixpkgs.nixlore.dev>
-References: <1502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] grsecurity improvements
+Date: Mon, 24 Feb 2014 05:51:38 +0000
+Message-ID: <1187.c35859450@nixpkgs.nixlore.dev>
+In-Reply-To: <1187@nixpkgs.nixlore.dev>
+References: <1187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1502#issuecomment-35829671
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1187#issuecomment-35859450
+X-GitHub-Login: acertain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ocharles twisted was downgraded to 11.1.0, does that fix it?
+@wizeman what's the status of this?
