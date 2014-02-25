@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "vizanto" <vizanto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] networkmanager: add opensresolv
-Date: Tue, 25 Feb 2014 14:55:17 +0000
-Message-ID: <1828.c36015160@nixpkgs.nixlore.dev>
-In-Reply-To: <1828@nixpkgs.nixlore.dev>
-References: <1828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: Update to 1.9.0
+Date: Tue, 25 Feb 2014 15:15:32 +0000
+Message-ID: <1747.c36017530@nixpkgs.nixlore.dev>
+In-Reply-To: <1747@nixpkgs.nixlore.dev>
+References: <1747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1828#issuecomment-36015160
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1747#issuecomment-36017530
+X-GitHub-Login: vizanto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iElectric Yeah, I'll give it a try and report back.
+Adding the root of git nixpkg to PATH? That doesn't seem right.
