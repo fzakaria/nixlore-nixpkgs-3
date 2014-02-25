@@ -1,15 +1,16 @@
-From: "viric" <viric@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Removed confnotify-6.0.patch.
-Date: Mon, 24 Feb 2014 21:48:48 +0000
-Message-ID: <1448.merged.1393278528@nixpkgs.nixlore.dev>
-In-Reply-To: <1448@nixpkgs.nixlore.dev>
-References: <1448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] grsecurity improvements
+Date: Tue, 25 Feb 2014 19:00:14 +0000
+Message-ID: <1187.c36044302@nixpkgs.nixlore.dev>
+In-Reply-To: <1187@nixpkgs.nixlore.dev>
+References: <1187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1448
-X-GitHub-Login: viric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1187#issuecomment-36044302
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c11d4aa1fba473bf5c5cf8adb695434443a9a67.
+- Mesa: I will send @wizeman the change I meant, probably this week. Nothing will need to rebuild, except for mesa itself (but not the instance that all packages depend on for building).
+- @edolstra's suggestion: I believe it's best to simply add `paxctl` package unconditionally to stdenv (it's just a few kilobytes).
