@@ -1,15 +1,17 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] networkmanager: add opensresolv
-Date: Tue, 25 Feb 2014 18:51:59 +0000
-Message-ID: <1828.c36043386@nixpkgs.nixlore.dev>
-In-Reply-To: <1828@nixpkgs.nixlore.dev>
-References: <1828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Upgrade Systemd to v209
+Date: Wed, 26 Feb 2014 03:17:56 +0000
+Message-ID: <1795.c36086846@nixpkgs.nixlore.dev>
+In-Reply-To: <1795@nixpkgs.nixlore.dev>
+References: <1795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1828#issuecomment-36043386
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1795#issuecomment-36086846
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Forgot to add: I looked at the code, and we don't need `dns=dnsmasq` here, just the correct executable name.
+It's worth noting that systemd 210 was already released yesterday, and it has some other extra improvements worth considering, like AppArmor profile support and a lot of bug fixes.
+
+https://www.mail-archive.com/systemd-devel@lists.freedesktop.org/msg17083.html
