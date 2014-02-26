@@ -1,20 +1,17 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Upgrade Glibc to 2.19
-Date: Wed, 26 Feb 2014 11:45:53 +0000
-Message-ID: <1840@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fixed link to the installation instructions
+Date: Wed, 26 Feb 2014 14:54:46 +0000
+Message-ID: <1841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1840
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1841
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git branch: https://github.com/NixOS/nixpkgs/tree/glibc-2.19
-
-Hydra jobset: http://hydra.nixos.org/jobset/nixos/glibc-2.19
-
-Status compared to master: http://hydra.nixos.org/jobset/nixos/glibc-2.19/latest-eval?compare=trunk-combined
+The fragment identifier was wrong/outdated.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/1840
+GitHub: https://github.com/NixOS/nixpkgs/pull/1841
+base-commit: ab0aae42a402e56c9003ef6d034684acb2007ee6
