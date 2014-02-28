@@ -1,15 +1,17 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] networkmanager: add opensresolv
-Date: Fri, 28 Feb 2014 17:06:04 +0000
-Message-ID: <1828.c36371980@nixpkgs.nixlore.dev>
-In-Reply-To: <1828@nixpkgs.nixlore.dev>
-References: <1828@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add Symbola font
+Date: Fri, 28 Feb 2014 18:06:13 +0000
+Message-ID: <1855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1828#issuecomment-36371980
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1855
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At least part of the problem with NetworkManager+openresolv is that NetworkManager resets the environment before running `resolvconf`. The `resolvconf` script should be wrapped anyway, for purity (it uses coreutils). I'm testing a patch now.
+This is a must-have font for those of us who occasionally read Twitter or Instagram and have friends with iPhones, you know… ![symbol](https://f.cloud.github.com/assets/451835/2296794/63f33d06-a0a3-11e3-8122-21bf15f3455c.png)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1855
+base-commit: 6c77e15f19a4984bbcd112ef271fcec4ec221893
