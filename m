@@ -1,64 +1,24 @@
-From: "Pascal Wittmann" <mail@pascal-wittmann.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Add structured-haskell-mode
-Date: Sat, 01 Mar 2014 09:01:48 +0000
-Message-ID: <1857.patch.bd4a0a20eda3@nixpkgs.nixlore.dev>
-In-Reply-To: <1857@nixpkgs.nixlore.dev>
-References: <1857@nixpkgs.nixlore.dev>
+Subject: Nixos: robustness of device mounts
+Date: Sat, 01 Mar 2014 10:04:26 +0000
+Message-ID: <1858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1857/commits/bd4a0a20eda36fe47c3add4d0b4896fc00dee822
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1858
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../structured-haskell-mode/default.nix       | 23 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 ++++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/applications/editors/emacs-modes/structured-haskell-mode/default.nix
+Yesterday I got a drive device renamed that contained an inessential mount [1]. As a result, booting into any previous config was quite impossible, and it took me hours to rescue from this deadlock. I don't really understand the boot process, but some things struck me as wrong:
+- the job for bringing up the non-existent device/fs was taking tens of seconds to fail (it would even make shutdown take roughly a minute),
+- attempting to ignore the error by ^D wouldn't work,
+- other essential services failed, e.g. logind, dhcpcd, wpa_supplicant (no idea why, they were OK with the mount working);
+- in emergency shell, any attempt to start the failed devices, or e.g. start dhcpcd by hand resulted in the shell not responding to anything (except Ctrl+Alt+Del).
 
-diff --git a/pkgs/applications/editors/emacs-modes/structured-haskell-mode/default.nix b/pkgs/applications/editors/emacs-modes/structured-haskell-mode/default.nix
-new file mode 100644
-index 000000000000..132c2adb6f81
---- /dev/null
-+++ b/pkgs/applications/editors/emacs-modes/structured-haskell-mode/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, cabal, emacs, haskellSrcExts }:
-+
-+cabal.mkDerivation (self: {
-+  pname = "structured-haskell-mode";
-+  version = "1.0.2";
-+  sha256 = "1lwdhlr38y5hdr78nplplr3q0hrjhryw378f1857qh0lvp03gwl2";
-+  isLibrary = false;
-+  isExecutable = true;
-+  buildDepends = [ haskellSrcExts ];
-+  buildTools = [ emacs ];
-+  postInstall = ''
-+    emacs -L elisp --batch -f batch-byte-compile elisp/*.el
-+    install -d $out/share/emacs/site-lisp
-+    install elisp/*.elc $out/share/emacs/site-lisp
-+  '';
-+  meta = {
-+    homepage = "https://github.com/chrisdone/structured-haskell-mode";
-+    description = "Structured editing Emacs mode for Haskell";
-+    license = self.stdenv.lib.licenses.bsd3;
-+    platforms = self.ghc.meta.platforms;
-+    maintainers = [ stdenv.lib.maintainers.pSub ];
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6e0b9b1b4ade..eadd59b19f03 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7778,6 +7778,10 @@ let
- 
-     ocamlMode = callPackage ../applications/editors/emacs-modes/ocaml { };
- 
-+    structuredHaskellMode = callPackage ../applications/editors/emacs-modes/structured-haskell-mode {
-+      inherit (haskellPackages) cabal haskellSrcExts;
-+    };
-+
-     tuaregMode = callPackage ../applications/editors/emacs-modes/tuareg { };
- 
-     hol_light_mode = callPackage ../applications/editors/emacs-modes/hol_light { };
+Would you enlighten me on this issue?
+
+[1] Unrelated thing -- how it originated: I deleted one fs partition in gparted, and it automagically renamed my /dev/sda10 to /dev/sda9 (I don't know why). As HW detection in nixos doesn't add mounts by label name, it resulted in configs not finding it (I had hand-config for mount-by-label before, but I deleted that when detection added the same mounts).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/1858
