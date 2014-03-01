@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] grsecurity improvements
-Date: Sat, 01 Mar 2014 12:50:13 +0000
-Message-ID: <1187.c36423898@nixpkgs.nixlore.dev>
-In-Reply-To: <1187@nixpkgs.nixlore.dev>
-References: <1187@nixpkgs.nixlore.dev>
+Subject: Re: Merge clang and gcc wrappers
+Date: Sat, 01 Mar 2014 13:19:22 +0000
+Message-ID: <1554.c36424564@nixpkgs.nixlore.dev>
+In-Reply-To: <1554@nixpkgs.nixlore.dev>
+References: <1554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1187#issuecomment-36423898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1554#issuecomment-36424564
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR seems mergeable to me. My mesa proposal: https://github.com/vcunat/nixpkgs/commits/p/1187 (I just tested evaluation).
+Do you have some WIP on this? I expect that glibc-2.19 will get merged soon, so it seems a good time for simple stdenv-changing stuff.
