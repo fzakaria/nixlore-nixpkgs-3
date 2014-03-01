@@ -1,15 +1,15 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support user-defined cgroups in NixOS
-Date: Sat, 01 Mar 2014 08:12:19 +0000
-Message-ID: <1854.c36419286@nixpkgs.nixlore.dev>
-In-Reply-To: <1854@nixpkgs.nixlore.dev>
-References: <1854@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add structured-haskell-mode
+Date: Sat, 01 Mar 2014 09:01:47 +0000
+Message-ID: <1857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1854#issuecomment-36419286
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1857
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-http://www.freedesktop.org/wiki/Software/systemd/ControlGroupInterface/
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1857
+base-commit: 031a44a817ed101883e148344836e9e935d2a2d8
