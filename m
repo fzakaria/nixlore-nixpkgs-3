@@ -1,45 +1,19 @@
-From: "Austin Seipp" <aseipp@pobox.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] ktap: don't use FFI by default
-Date: Sun, 02 Mar 2014 12:19:24 +0000
-Message-ID: <1867.patch.812d17f177e3@nixpkgs.nixlore.dev>
-In-Reply-To: <1867@nixpkgs.nixlore.dev>
-References: <1867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: add Tarsnap backup service module
+Date: Sun, 02 Mar 2014 12:20:51 +0000
+Message-ID: <1823.c36452756@nixpkgs.nixlore.dev>
+In-Reply-To: <1823@nixpkgs.nixlore.dev>
+References: <1823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1867/commits/812d17f177e3013e9088b716c45866ce4d32d967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1823#issuecomment-36452756
 X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not yet supported on i386 - instead, make it optional and
-controlled by a `useFFI` attribute.
+I've updated this PR: tarsnap backups now happen at 1:15am by default and you can customize the tarsnap archive label.
 
-Signed-off-by: Austin Seipp <aseipp@pobox.com>
----
- pkgs/os-specific/linux/ktap/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+In the future, it might be more sensible to have the ability to manage multiple archives through `cron`/`systemd`, so you can keep separate archives for separate sets of directories. Right now though, I just use one for the whole system which is fine.
 
-diff --git a/pkgs/os-specific/linux/ktap/default.nix b/pkgs/os-specific/linux/ktap/default.nix
-index 7a54f0aeebef..542096733595 100644
---- a/pkgs/os-specific/linux/ktap/default.nix
-+++ b/pkgs/os-specific/linux/ktap/default.nix
-@@ -1,5 +1,8 @@
--{ stdenv, fetchgit, kernel }:
-+{ stdenv, fetchgit, kernel, useFFI ? false }:
- 
-+let
-+  ffiArgs = stdenv.lib.optionalString useFFI "FFI=1";
-+in
- stdenv.mkDerivation rec {
-   name = "ktap-${version}";
-   version = "0.5-e7a38ef0";
-@@ -10,7 +13,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   buildPhase = ''
--    make FFI=1 KERNEL_SRC=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build
-+    make ${ffiArgs} KERNEL_SRC=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build
-   '';
- 
-   installPhase = ''
+This PR should be ready to go if someone could review.
