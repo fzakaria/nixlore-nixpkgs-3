@@ -1,72 +1,48 @@
-From: "Ricardo M. Correia" <rcorreia@wizy.org>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] Add myself as maintainer of pkgs I wish to keep up-to-date
-Date: Sun, 02 Mar 2014 12:03:30 +0000
-Message-ID: <1866.patch.17b473449b48@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] openscad: bump 2013.06 -> 2014.03
+Date: Sun, 02 Mar 2014 12:03:31 +0000
+Message-ID: <1866.patch.562f937d2123@nixpkgs.nixlore.dev>
 In-Reply-To: <1866@nixpkgs.nixlore.dev>
 References: <1866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1866/commits/17b473449b48620ae9a31519f2fe5ad8a31320af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1866/commits/562f937d2123d98d200e8b62bc0c41a5c69843c6
 X-GitHub-Login: ashalkhakov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+openscad now depends on glib, and it needs pkgconfig to find glib.
 ---
- pkgs/applications/networking/browsers/chromium/default.nix      | 2 +-
- pkgs/applications/networking/browsers/firefox/default.nix       | 2 +-
- .../browsers/mozilla-plugins/flashplayer-11/default.nix         | 1 +
- pkgs/applications/networking/p2p/transmission/default.nix       | 2 +-
- 4 files changed, 4 insertions(+), 3 deletions(-)
+ pkgs/applications/graphics/openscad/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
-index eba32738e0b8..baf67371769d 100644
---- a/pkgs/applications/networking/browsers/chromium/default.nix
-+++ b/pkgs/applications/networking/browsers/chromium/default.nix
-@@ -275,7 +275,7 @@ in stdenv.mkDerivation rec {
-   meta = {
-     description = "An open source web browser from Google";
-     homepage = http://www.chromium.org/;
--    maintainers = with maintainers; [ goibhniu chaoflow aszlig ];
-+    maintainers = with maintainers; [ goibhniu chaoflow aszlig wizeman ];
-     license = licenses.bsd3;
-     platforms = platforms.linux;
-   };
-diff --git a/pkgs/applications/networking/browsers/firefox/default.nix b/pkgs/applications/networking/browsers/firefox/default.nix
-index db89903c3ad6..b45fb4bbae75 100644
---- a/pkgs/applications/networking/browsers/firefox/default.nix
-+++ b/pkgs/applications/networking/browsers/firefox/default.nix
-@@ -195,7 +195,7 @@ rec {
-     meta = {
-       description = "Mozilla Firefox - the browser, reloaded";
-       homepage = http://www.mozilla.com/en-US/firefox/;
--      maintainers = [ stdenv.lib.maintainers.eelco ];
-+      maintainers = with stdenv.lib.maintainers; [ eelco wizeman ];
-     };
+diff --git a/pkgs/applications/graphics/openscad/default.nix b/pkgs/applications/graphics/openscad/default.nix
+index a1238fe3dcd9..d831df5d7b66 100644
+--- a/pkgs/applications/graphics/openscad/default.nix
++++ b/pkgs/applications/graphics/openscad/default.nix
+@@ -1,17 +1,19 @@
+ { stdenv, fetchurl, qt4, bison, flex, eigen, boost, mesa, glew, opencsg, cgal
+-, mpfr, gmp
++, mpfr, gmp, glib, pkgconfig
+ }:
  
-     passthru = {
-diff --git a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer-11/default.nix b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer-11/default.nix
-index 25eab66293dd..a33c879ad92d 100644
---- a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer-11/default.nix
-+++ b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer-11/default.nix
-@@ -88,6 +88,7 @@ stdenv.mkDerivation {
-   meta = {
-     description = "Adobe Flash Player browser plugin";
-     homepage = http://www.adobe.com/products/flashplayer/;
-+    maintainer = with stdenv.lib.maintainers; [ wizeman ];
-     license = "unfree";
+ stdenv.mkDerivation rec {
+-  version = "2013.06";
++  version = "2014.03";
+   name = "openscad-${version}";
+ 
+   src = fetchurl {
+-    url = "https://openscad.googlecode.com/files/${name}.src.tar.gz";
+-    sha256 = "01r013l8zyfkgmqn05axh3rlfsjwd6j403w5ffl7nby4i2spiw1f";
++    url = "http://files.openscad.org/${name}.src.tar.gz";
++    sha256 = "1hv1lmq1ayhlvrz5sqipg650xryq25a9k22ysdw0dsrwg9ixqpw6";
    };
- }
-diff --git a/pkgs/applications/networking/p2p/transmission/default.nix b/pkgs/applications/networking/p2p/transmission/default.nix
-index cb439ddb4624..958e19a0986f 100644
---- a/pkgs/applications/networking/p2p/transmission/default.nix
-+++ b/pkgs/applications/networking/p2p/transmission/default.nix
-@@ -48,7 +48,7 @@ stdenv.mkDerivation rec {
-     '';
-     homepage = http://www.transmissionbt.com/;
-     license = licenses.gpl2; # parts are under MIT
--    maintainers = with maintainers; [ astsmtl vcunat ];
-+    maintainers = with maintainers; [ astsmtl vcunat wizeman ];
-     platforms = platforms.linux;
-   };
- }
+ 
+-  buildInputs = [ qt4 bison flex eigen boost mesa glew opencsg cgal gmp mpfr ];
++  buildInputs = [
++    qt4 bison flex eigen boost mesa glew opencsg cgal mpfr gmp glib pkgconfig
++  ];
+ 
+   configurePhase = ''
+     export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -I$(echo ${eigen}/include/eigen*) "
