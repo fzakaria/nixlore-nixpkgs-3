@@ -1,37 +1,37 @@
 From: "Nixpkgs Monitor" <none@none>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] SDL_ttf: update from 2.0.9 to 2.0.11
-Date: Sun, 02 Mar 2014 12:03:15 +0000
-Message-ID: <1866.patch.6a2aede37455@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] alsaUtils: update from 1.0.27 to 1.0.27.2
+Date: Sun, 02 Mar 2014 12:03:16 +0000
+Message-ID: <1866.patch.69fff447aa2e@nixpkgs.nixlore.dev>
 In-Reply-To: <1866@nixpkgs.nixlore.dev>
 References: <1866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1866/commits/6a2aede374558f1c690845e29f955f401c7bb7bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1866/commits/69fff447aa2eaad81ad9765452ff238e478a70b6
 X-GitHub-Login: ashalkhakov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/SDL_ttf/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/alsa-utils/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/SDL_ttf/default.nix b/pkgs/development/libraries/SDL_ttf/default.nix
-index 591a4bfbd6dd..696b6bd0ac8f 100644
---- a/pkgs/development/libraries/SDL_ttf/default.nix
-+++ b/pkgs/development/libraries/SDL_ttf/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, SDL, freetype }:
+diff --git a/pkgs/os-specific/linux/alsa-utils/default.nix b/pkgs/os-specific/linux/alsa-utils/default.nix
+index 484ecd06bb0b..e675072975d3 100644
+--- a/pkgs/os-specific/linux/alsa-utils/default.nix
++++ b/pkgs/os-specific/linux/alsa-utils/default.nix
+@@ -1,12 +1,12 @@
+ {stdenv, fetchurl, alsaLib, gettext, ncurses, libsamplerate}:
  
- stdenv.mkDerivation {
--  name = "SDL_ttf-2.0.9";
-+  name = "SDL_ttf-2.0.11";
+ stdenv.mkDerivation rec {
+-  name = "alsa-utils-1.0.27";
++  name = "alsa-utils-1.0.27.2";
  
    src = fetchurl {
--    url = http://www.libsdl.org/projects/SDL_ttf/release/SDL_ttf-2.0.9.tar.gz;
--    sha256 = "0ls6anmlmwrmy21p3y9nfyl6fkwz4jpgh74kw7xd0hwbg5v8h95l";
-+    url = http://www.libsdl.org/projects/SDL_ttf/release/SDL_ttf-2.0.11.tar.gz;
-+    sha256 = "1dydxd4f5kb1288i5n5568kdk2q7f8mqjr7i7sd33nplxjaxhk3j";
+     # url = "ftp://ftp.alsa-project.org/pub/utils/${name}.tar.bz2";
+     url = "http://alsa.cybermirror.org/utils/${name}.tar.bz2";
+-    sha256 = "1vssljbdzf0psqhhd7w9m9mzb0sl2kgx9fagkja25sqw6ivwsxkg";
++    sha256 = "1sjjngnq50jv5ilwsb4zys6smifni3bd6fn28gbnhfrg14wsrgq2";
    };
  
-   buildInputs = [SDL freetype];
+   buildInputs = [ alsaLib ncurses libsamplerate ];
