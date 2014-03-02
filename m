@@ -1,74 +1,62 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] nixos/gpsd-service: change from deprecated 'jobs' type to 'systemd'
-Date: Sun, 02 Mar 2014 12:04:13 +0000
-Message-ID: <1866.patch.28e5f72f05d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] nixos/gpsd-service: add type declarations to options
+Date: Sun, 02 Mar 2014 12:04:14 +0000
+Message-ID: <1866.patch.f7006116b383@nixpkgs.nixlore.dev>
 In-Reply-To: <1866@nixpkgs.nixlore.dev>
 References: <1866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1866/commits/28e5f72f05d0ee931bccb87de63184e47cb3173b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1866/commits/f7006116b383fa865c8a24af874f3b4b7997dcbe
 X-GitHub-Login: ashalkhakov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This has the nice side-effect of making gpsd actually run!
-
-Old behaviour (debugLevel=2):
-
-  systemd[1]: gpsd.service holdoff time over, scheduling restart.
-  systemd[1]: Stopping GPSD daemon...
-  systemd[1]: Starting GPSD daemon...
-  systemd[1]: gpsd.service start request repeated too quickly, refusing to start.
-  systemd[1]: Failed to start GPSD daemon.
-  systemd[1]: Unit gpsd.service entered failed state.
-
-New behaviour (debugLevel=2):
-
-  gpsd[945]: gpsd: launching (Version 2.95)
-  systemd[1]: Started GPSD daemon.
-  gpsd[945]: gpsd: listening on port 2947
-  gpsd[945]: gpsd: running with effective group ID 27
-  gpsd[945]: gpsd: running with effective user ID 23
-  gpsd[945]: gpsd: stashing device /dev/ttyUSB0 at slot 0
 ---
- nixos/modules/services/misc/gpsd.nix | 25 +++++++++++++------------
- 1 file changed, 13 insertions(+), 12 deletions(-)
+ nixos/modules/services/misc/gpsd.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/nixos/modules/services/misc/gpsd.nix b/nixos/modules/services/misc/gpsd.nix
-index bc1d1f4575a8..a92e06f0902b 100644
+index a92e06f0902b..99b733d399e2 100644
 --- a/nixos/modules/services/misc/gpsd.nix
 +++ b/nixos/modules/services/misc/gpsd.nix
-@@ -85,19 +85,20 @@ in
-         inherit gid;
+@@ -19,6 +19,7 @@ in
+     services.gpsd = {
+ 
+       enable = mkOption {
++        type = types.bool;
+         default = false;
+         description = ''
+           Whether to enable `gpsd', a GPS service daemon.
+@@ -26,6 +27,7 @@ in
        };
  
--    jobs.gpsd =
--      { description = "GPSD daemon";
--
--        startOn = "ip-up";
--
--        exec =
--          ''
--            ${pkgs.gpsd}/sbin/gpsd -D "${toString cfg.debugLevel}"  \
--              -S "${toString cfg.port}"                             \
--              ${if cfg.readonly then "-b" else ""}                  \
--              "${cfg.device}"
--          '';
-+    systemd.services.gpsd = {
-+      description = "GPSD daemon";
-+      wantedBy = [ "multi-user.target" ];
-+      after = [ "network.target" ];
-+      serviceConfig = {
-+        Type = "forking";
-+        ExecStart = ''
-+          ${pkgs.gpsd}/sbin/gpsd -D "${toString cfg.debugLevel}"  \
-+            -S "${toString cfg.port}"                             \
-+            ${if cfg.readonly then "-b" else ""}                  \
-+            "${cfg.device}"
-+        '';
+       device = mkOption {
++        type = types.str;
+         default = "/dev/ttyUSB0";
+         description = ''
+           A device may be a local serial device for GPS input, or a URL of the form:
+@@ -35,6 +37,7 @@ in
        };
-+    };
  
-   };
+       readonly = mkOption {
++        type = types.bool;
+         default = true;
+         description = ''
+           Whether to enable the broken-device-safety, otherwise
+@@ -51,6 +54,7 @@ in
+       };
  
+       port = mkOption {
++        type = types.uniq types.int;
+         default = 2947;
+         description = ''
+           The port where to listen for TCP connections.
+@@ -58,6 +62,7 @@ in
+       };
+ 
+       debugLevel = mkOption {
++        type = types.uniq types.int;
+         default = 0;
+         description = ''
+           The debugging level.
