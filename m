@@ -1,44 +1,31 @@
-From: "Ricardo M. Correia" <rcorreia@wizy.org>
+From: "Matej Cotman" <cotman.matej@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] chromium: Update stable and beta channels
-Date: Sun, 02 Mar 2014 12:04:38 +0000
-Message-ID: <1866.patch.a16e1e21336f@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] deluge: add curses module for deluge-console
+Date: Sun, 02 Mar 2014 12:04:39 +0000
+Message-ID: <1866.patch.af1634350409@nixpkgs.nixlore.dev>
 In-Reply-To: <1866@nixpkgs.nixlore.dev>
 References: <1866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1866/commits/a16e1e21336feff9ceda23b38a19f37f682b97a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1866/commits/af163435040945b0f37ad58cd64dc2dd35b0b61b
 X-GitHub-Login: ashalkhakov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-stable: 33.0.1750.149 -> 33.0.1750.152
-beta:   34.0.1847.45  -> 34.0.1847.60
 ---
- .../networking/browsers/chromium/sources.nix         | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/top-level/python-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/sources.nix b/pkgs/applications/networking/browsers/chromium/sources.nix
-index a3645b2ac691..782356640c8d 100644
---- a/pkgs/applications/networking/browsers/chromium/sources.nix
-+++ b/pkgs/applications/networking/browsers/chromium/sources.nix
-@@ -6,13 +6,13 @@
-     sha256 = "0qbv6prxl18y5824pfd13ng9798g561gzb6nypwp502hqr45jvb6";
-   };
-   beta = {
--    version = "34.0.1847.45";
--    url = "http://commondatastorage.googleapis.com/chromium-browser-official/chromium-34.0.1847.45.tar.xz";
--    sha256 = "0ypz6cclddiasmy8z5p97ndpl9xb7p5ncn9dxm6zkffxyagnx531";
-+    version = "34.0.1847.60";
-+    url = "http://commondatastorage.googleapis.com/chromium-browser-official/chromium-34.0.1847.60.tar.xz";
-+    sha256 = "1na5d6z4a0wkabn7cj62vyiv3mmvcb6qdvrkyy6fj79h7gk2hb7k";
-   };
-   stable = {
--    version = "33.0.1750.149";
--    url = "http://commondatastorage.googleapis.com/chromium-browser-official/chromium-33.0.1750.149.tar.xz";
--    sha256 = "111hml6kjfzps9addvhcjygjb2k65spknx2zc6pnz4ygshynspqn";
-+    version = "33.0.1750.152";
-+    url = "http://commondatastorage.googleapis.com/chromium-browser-official/chromium-33.0.1750.152.tar.xz";
-+    sha256 = "0byc23vwn9alsva0jqvwvgnbx2bm7x48m3jln02y4fpf1f265m4z";
-   };
- }
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 254dcb7c9888..17880714115f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2395,7 +2395,7 @@ rec {
+     };
+ 
+     propagatedBuildInputs = with pkgs; [
+-      pyGtkGlade libtorrentRasterbar twisted Mako chardet pyxdg pyopenssl
++      pyGtkGlade libtorrentRasterbar twisted Mako chardet pyxdg pyopenssl modules.curses
+     ];
+ 
+     postInstall = ''
