@@ -1,36 +1,32 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] gnumeric: minor update 1.12.9 -> .12
-Date: Sun, 02 Mar 2014 12:03:06 +0000
-Message-ID: <1866.patch.db9599c4a05e@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] pcsclite: update download url
+Date: Sun, 02 Mar 2014 12:03:07 +0000
+Message-ID: <1866.patch.147e6ed4c96d@nixpkgs.nixlore.dev>
 In-Reply-To: <1866@nixpkgs.nixlore.dev>
 References: <1866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1866/commits/db9599c4a05ec4e959d69c861d4ba50b0c491ac2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1866/commits/147e6ed4c96d290cd01944d3293712410709ea09
 X-GitHub-Login: ashalkhakov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The current one doesn't work.
 ---
- pkgs/applications/office/gnumeric/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/security/pcsclite/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/office/gnumeric/default.nix b/pkgs/applications/office/gnumeric/default.nix
-index 0108f934693e..0ae27e322b7c 100644
---- a/pkgs/applications/office/gnumeric/default.nix
-+++ b/pkgs/applications/office/gnumeric/default.nix
-@@ -3,11 +3,11 @@
- }:
- 
- stdenv.mkDerivation rec {
--  name = "gnumeric-1.12.9";
-+  name = "gnumeric-1.12.12";
+diff --git a/pkgs/tools/security/pcsclite/default.nix b/pkgs/tools/security/pcsclite/default.nix
+index 3cf8c8157dbc..d069c183842a 100644
+--- a/pkgs/tools/security/pcsclite/default.nix
++++ b/pkgs/tools/security/pcsclite/default.nix
+@@ -5,7 +5,7 @@ stdenv.mkDerivation rec {
+   name = "pcsclite-${version}";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnumeric/1.12/${name}.tar.xz";
--    sha256 = "1rv2ifw6rp0iza4fkf3bffvdkyi77dwvzdnvcbpqcyn2kxfsvlsc";
-+    sha256 = "096i9x6b4i6x24vc4lsxx8fg2n2pjs2jb6x3bkg3ppa2c60w1jq0";
+-    url = "http://ftp.de.debian.org/debian/pool/main/p/pcsc-lite/pcsc-lite_${version}.orig.tar.bz2";
++    url = "https://alioth.debian.org/frs/download.php/file/3963/pcsc-lite-${version}.tar.bz2";
+     sha256 = "04i63zi9ayg38z3cahp6gf3rgx23w17bmcpdccm2hvaj63blnz30";
    };
  
-   preConfigure = ''sed -i 's/\(SUBDIRS.*\) doc/\1/' Makefile.in''; # fails when installing docs
