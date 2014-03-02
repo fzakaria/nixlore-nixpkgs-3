@@ -1,60 +1,59 @@
 From: "Christoph Hrdinka" <c.github@hrdinka.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] haskell-snowball: add version 1.0.0.1
-Date: Sun, 02 Mar 2014 12:03:39 +0000
-Message-ID: <1866.patch.eeecf8f6ca17@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] haskell-scrypt: add version 0.5.0
+Date: Sun, 02 Mar 2014 12:03:40 +0000
+Message-ID: <1866.patch.b89bfdf2c247@nixpkgs.nixlore.dev>
 In-Reply-To: <1866@nixpkgs.nixlore.dev>
 References: <1866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1866/commits/eeecf8f6ca17ad3903bed62f02375fa978d94d95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1866/commits/b89bfdf2c24790483689ce435b11f1da21b9baba
 X-GitHub-Login: ashalkhakov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/haskell/snowball/default.nix    | 21 +++++++++++++++++++
+ .../libraries/haskell/scrypt/default.nix      | 20 +++++++++++++++++++
  pkgs/top-level/haskell-packages.nix           |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/libraries/haskell/snowball/default.nix
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/development/libraries/haskell/scrypt/default.nix
 
-diff --git a/pkgs/development/libraries/haskell/snowball/default.nix b/pkgs/development/libraries/haskell/snowball/default.nix
+diff --git a/pkgs/development/libraries/haskell/scrypt/default.nix b/pkgs/development/libraries/haskell/scrypt/default.nix
 new file mode 100644
-index 000000000000..2f44e5c606a7
+index 000000000000..6caf51edc1ed
 --- /dev/null
-+++ b/pkgs/development/libraries/haskell/snowball/default.nix
-@@ -0,0 +1,21 @@
-+{ cabal, HUnit, QuickCheck, quickcheckInstances, testFrameworkHunit
-+, testFrameworkQuickcheck2, testFrameworkTh, text, textIcu
++++ b/pkgs/development/libraries/haskell/scrypt/default.nix
+@@ -0,0 +1,20 @@
++{ cabal, base64Bytestring, entropy, HUnit, QuickCheck
++, testFramework, testFrameworkHunit, testFrameworkQuickcheck2
 +}:
 +
 +cabal.mkDerivation (self: {
-+  pname = "snowball";
-+  version = "1.0.0.1";
-+  doCheck = false;
-+  sha256 = "0fvxzm14ffjqq6n51bi5cmq5yrlggpkbb9rbbw522l6cjgv0apbx";
-+  buildDepends = [ text textIcu ];
++  pname = "scrypt";
++  version = "0.5.0";
++  sha256 = "1cnrjdq1ncv224dlk236a7w29na8r019d2acrsxlsaiy74iadh1y";
++  buildDepends = [ base64Bytestring entropy ];
 +  testDepends = [
-+    HUnit QuickCheck quickcheckInstances testFrameworkHunit
-+    testFrameworkQuickcheck2 testFrameworkTh text
++    HUnit QuickCheck testFramework testFrameworkHunit
++    testFrameworkQuickcheck2
 +  ];
 +  meta = {
-+    homepage = "http://hub.darcs.net/dag/snowball";
-+    description = "Bindings to the Snowball library";
++    homepage = "http://github.com/informatikr/scrypt";
++    description = "Stronger password hashing via sequential memory-hard functions";
 +    license = self.stdenv.lib.licenses.bsd3;
 +    platforms = self.ghc.meta.platforms;
 +  };
 +})
 diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index 672b8ffe5941..ec8522a26532 100644
+index 672b8ffe5941..34277b145138 100644
 --- a/pkgs/top-level/haskell-packages.nix
 +++ b/pkgs/top-level/haskell-packages.nix
-@@ -2193,6 +2193,8 @@ let result = let callPackage = x : y : modifyPrio (newScope result.finalReturn x
+@@ -2149,6 +2149,8 @@ let result = let callPackage = x : y : modifyPrio (newScope result.finalReturn x
  
-   snapServer = callPackage ../development/libraries/haskell/snap/server.nix {};
+   scottyHastache = callPackage ../development/libraries/haskell/scotty-hastache {};
  
-+  snowball = callPackage ../development/libraries/haskell/snowball {};
++  scrypt = callPackage ../development/libraries/haskell/scrypt {};
 +
-   socks = callPackage ../development/libraries/haskell/socks {};
+   securemem = callPackage ../development/libraries/haskell/securemem {};
  
-   sparse = callPackage ../development/libraries/haskell/sparse {};
+   sendfile = callPackage ../development/libraries/haskell/sendfile {};
