@@ -1,32 +1,51 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "Anders Claesson" <akc@akc.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] liferea: fix crash when opening file dialogs
-Date: Sun, 02 Mar 2014 12:04:09 +0000
-Message-ID: <1866.patch.6246fad9c707@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] Add haskell library terminal-size.
+Date: Sun, 02 Mar 2014 12:04:10 +0000
+Message-ID: <1866.patch.2985f31b1c0a@nixpkgs.nixlore.dev>
 In-Reply-To: <1866@nixpkgs.nixlore.dev>
 References: <1866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1866/commits/6246fad9c707faff6d059337e1cb8bc0deb150ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1866/commits/2985f31b1c0a8c915fabe6a45d0005835ad92a02
 X-GitHub-Login: ashalkhakov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The same schema issue as always in gtk3 dialogs.
 ---
- pkgs/applications/networking/newsreaders/liferea/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../libraries/haskell/terminal-size/default.nix      | 12 ++++++++++++
+ pkgs/top-level/haskell-packages.nix                  |  2 ++
+ 2 files changed, 14 insertions(+)
+ create mode 100644 pkgs/development/libraries/haskell/terminal-size/default.nix
 
-diff --git a/pkgs/applications/networking/newsreaders/liferea/default.nix b/pkgs/applications/networking/newsreaders/liferea/default.nix
-index caf7da3cf3c1..527c860c0986 100644
---- a/pkgs/applications/networking/newsreaders/liferea/default.nix
-+++ b/pkgs/applications/networking/newsreaders/liferea/default.nix
-@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
-         --prefix LD_LIBRARY_PATH : "${gnome3.libgnome_keyring}/lib" \
-         --prefix GI_TYPELIB_PATH : "$GI_TYPELIB_PATH" \
-         --prefix GIO_EXTRA_MODULES : "${gnome3.dconf}/lib/gio/modules:${glib_networking}/lib/gio/modules" \
--        --prefix XDG_DATA_DIRS : "$XDG_ICON_DIRS:${gnome3.gnome_icon_theme}/share:${gnome3.gsettings_desktop_schemas}/share:$out/share"
-+        --prefix XDG_DATA_DIRS : "$XDG_ICON_DIRS:${gnome3.gnome_icon_theme}/share:${gnome3.gsettings_desktop_schemas}/share:${gnome3.gtk}/share:$out/share"
-     done
-   '';
+diff --git a/pkgs/development/libraries/haskell/terminal-size/default.nix b/pkgs/development/libraries/haskell/terminal-size/default.nix
+new file mode 100644
+index 000000000000..d33bc7d43173
+--- /dev/null
++++ b/pkgs/development/libraries/haskell/terminal-size/default.nix
+@@ -0,0 +1,12 @@
++{ cabal }:
++
++cabal.mkDerivation (self: {
++  pname = "terminal-size";
++  version = "0.2.1.0";
++  sha256 = "0d41af1is3vdb1kgd8dk82fags86bgs67vkbzpdhjdwa3aimsxgn";
++  meta = {
++    description = "Get terminal window height and width";
++    license = self.stdenv.lib.licenses.bsd3;
++    platforms = self.ghc.meta.platforms;
++  };
++})
+diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+index 2db77d90911f..d23471ffdd48 100644
+--- a/pkgs/top-level/haskell-packages.nix
++++ b/pkgs/top-level/haskell-packages.nix
+@@ -2377,6 +2377,8 @@ let result = let callPackage = x : y : modifyPrio (newScope result.finalReturn x
  
+   terminalProgressBar = callPackage ../development/libraries/haskell/terminal-progress-bar {};
+ 
++  terminalSize = callPackage ../development/libraries/haskell/terminal-size {};
++
+   terminfo_0_3_2_6 = callPackage ../development/libraries/haskell/terminfo/0.3.2.6.nix { inherit (pkgs) ncurses; };
+   terminfo_0_4_0_0 = callPackage ../development/libraries/haskell/terminfo/0.4.0.0.nix { inherit (pkgs) ncurses; };
+   terminfo = self.terminfo_0_4_0_0;
