@@ -1,37 +1,53 @@
-From: "Peter Simons" <simons@cryp.to>
+From: "Thomas Bereknyei" <tomberek@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] ghc: update HEAD snapshot to 7.9.20140313
-Date: Sun, 02 Mar 2014 12:03:59 +0000
-Message-ID: <1866.patch.4d03052c9c17@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] happstack-fastcgi: add version 0.1.5
+Date: Sun, 02 Mar 2014 12:04:00 +0000
+Message-ID: <1866.patch.9dd6e2adef4d@nixpkgs.nixlore.dev>
 In-Reply-To: <1866@nixpkgs.nixlore.dev>
 References: <1866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1866/commits/4d03052c9c177359a4299ea727fd2e3e05627919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1866/commits/9dd6e2adef4df8c58f6286334b76de434a760cad
 X-GitHub-Login: ashalkhakov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/ghc/head.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../haskell/happstack/happstack-fastcgi.nix        | 14 ++++++++++++++
+ pkgs/top-level/haskell-packages.nix                |  2 ++
+ 2 files changed, 16 insertions(+)
+ create mode 100644 pkgs/development/libraries/haskell/happstack/happstack-fastcgi.nix
 
-diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
-index f4f8be273679..7f5ec0985b9a 100644
---- a/pkgs/development/compilers/ghc/head.nix
-+++ b/pkgs/development/compilers/ghc/head.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, ghc, perl, gmp, ncurses, happy, alex }:
+diff --git a/pkgs/development/libraries/haskell/happstack/happstack-fastcgi.nix b/pkgs/development/libraries/haskell/happstack/happstack-fastcgi.nix
+new file mode 100644
+index 000000000000..858512e9add1
+--- /dev/null
++++ b/pkgs/development/libraries/haskell/happstack/happstack-fastcgi.nix
+@@ -0,0 +1,14 @@
++{ cabal, cgi, fastcgi, happstackServer, mtl, utf8String }:
++
++cabal.mkDerivation (self: {
++  pname = "happstack-fastcgi";
++  version = "0.1.5";
++  sha256 = "0rvb041nx2f8azvfy1yysisjqrmsfbxnccn992v5q7zhlglcvj8h";
++  buildDepends = [ cgi fastcgi happstackServer mtl utf8String ];
++  meta = {
++    description = "Happstack extension for use with FastCGI";
++    license = self.stdenv.lib.licenses.bsd3;
++    platforms = self.ghc.meta.platforms;
++    maintainers = [ self.stdenv.lib.maintainers.tomberek ];
++  };
++})
+diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+index 2cd100e5fe1a..2db77d90911f 100644
+--- a/pkgs/top-level/haskell-packages.nix
++++ b/pkgs/top-level/haskell-packages.nix
+@@ -1260,6 +1260,8 @@ let result = let callPackage = x : y : modifyPrio (newScope result.finalReturn x
  
- stdenv.mkDerivation rec {
--  version = "7.7.20131202";
-+  version = "7.9.20140313";
-   name = "ghc-${version}";
+   happstackLite = callPackage ../development/libraries/haskell/happstack/happstack-lite.nix {};
  
-   src = fetchurl {
-     url = "http://cryp.to/${name}.tar.xz";
--    sha256 = "1gnp5c3x7dbaz7s2yvkw2fmvqh5by2gpp0zlcyj8p2gv13gxi2cb";
-+    sha256 = "03i9ajgzlp2y0qq7qnmyji6vdcgx2xnsyrc2zbqbziinf86igwhi";
-   };
- 
-   buildInputs = [ ghc perl gmp ncurses happy alex ];
++  happstackFastCGI = callPackage ../development/libraries/haskell/happstack/happstack-fastcgi.nix {};
++
+   hashable_1_1_2_5 = callPackage ../development/libraries/haskell/hashable/1.1.2.5.nix {};
+   hashable_1_2_1_0 = callPackage ../development/libraries/haskell/hashable/1.2.1.0.nix {};
+   hashable = self.hashable_1_2_1_0;
