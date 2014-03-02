@@ -1,74 +1,32 @@
-From: "Gergely Risko" <gergely@risko.hu>
+From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] OpenAFS client fixes
-Date: Sun, 02 Mar 2014 12:03:27 +0000
-Message-ID: <1866.patch.2be35c3e9985@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] mysql module: Specify --basedir
+Date: Sun, 02 Mar 2014 12:03:28 +0000
+Message-ID: <1866.patch.50d144278d6c@nixpkgs.nixlore.dev>
 In-Reply-To: <1866@nixpkgs.nixlore.dev>
 References: <1866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1866/commits/2be35c3e99855b695a7599811dec24cc0fcdf282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1866/commits/50d144278d6cde36592a1bd30569a52d520ad8b0
 X-GitHub-Login: ashalkhakov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Make it stoppable.  Add support for crypt and dynroot-sparse.
+Needed for mariadb and safe for mysql
 ---
- .../openafs-client/default.nix                | 35 +++++++++++++------
- 1 file changed, 25 insertions(+), 10 deletions(-)
+ nixos/modules/services/databases/mysql.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/network-filesystems/openafs-client/default.nix b/nixos/modules/services/network-filesystems/openafs-client/default.nix
-index 4a888b64bd34..b34ebc3663e3 100644
---- a/nixos/modules/services/network-filesystems/openafs-client/default.nix
-+++ b/nixos/modules/services/network-filesystems/openafs-client/default.nix
-@@ -46,6 +46,16 @@ in
-         description = "Cache directory.";
-       };
+diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
+index 62fbc2a1415b..7e42438fe6d5 100644
+--- a/nixos/modules/services/databases/mysql.nix
++++ b/nixos/modules/services/databases/mysql.nix
+@@ -15,7 +15,7 @@ let
+   pidFile = "${cfg.pidDir}/mysqld.pid";
  
-+      crypt = mkOption {
-+        default = false;
-+        description = "Whether to enable (weak) protocol encryption.";
-+      };
-+
-+      sparse = mkOption {
-+        default = false;
-+        description = "Minimal cell list in /afs.";
-+      };
-+
-     };
-   };
+   mysqldOptions =
+-    "--user=${cfg.user} --datadir=${cfg.dataDir} " +
++    "--user=${cfg.user} --datadir=${cfg.dataDir} --basedir=${mysql} " +
+     "--pid-file=${pidFile}";
  
-@@ -70,18 +80,23 @@ in
-         startOn = "started network-interfaces";
-         stopOn = "stopping network-interfaces";
- 
--	preStart = ''
--	  mkdir -m 0755 /afs || true
--	  mkdir -m 0755 -p ${cfg.cacheDirectory} || true
-+        preStart = ''
-+          mkdir -p -m 0755 /afs
-+          mkdir -m 0700 -p ${cfg.cacheDirectory}
-           ${pkgs.module_init_tools}/sbin/insmod ${openafsPkgs}/lib/openafs/libafs-*.ko || true
--          ${openafsPkgs}/sbin/afsd -confdir ${afsConfig} -cachedir ${cfg.cacheDirectory} -dynroot -fakestat
--	'';
--
--	postStop = ''
--	  umount /afs
-+          ${openafsPkgs}/sbin/afsd -confdir ${afsConfig} -cachedir ${cfg.cacheDirectory} ${if cfg.sparse then "-dynroot-sparse" else "-dynroot"} -fakestat -afsdb
-+          ${openafsPkgs}/bin/fs setcrypt ${if cfg.crypt then "on" else "off"}
-+        '';
-+
-+        # Doing this in preStop, because after these commands AFS is basically
-+        # stopped, so systemd has nothing to do, just noticing it.  If done in
-+        # postStop, then we get a hang + kernel oops, because AFS can't be
-+        # stopped simply by sending signals to processes.
-+        preStop = ''
-+          ${pkgs.utillinux}/bin/umount /afs
-           ${openafsPkgs}/sbin/afsd -shutdown
--	  rmmod libafs
--	'';
-+          ${pkgs.module_init_tools}/sbin/rmmod libafs
-+        '';
- 
-       };
- 
+   myCnf = pkgs.writeText "my.cnf"
