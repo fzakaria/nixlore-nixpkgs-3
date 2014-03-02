@@ -1,77 +1,44 @@
-From: "Austin Seipp" <aseipp@pobox.com>
+From: "Ricardo M. Correia" <rcorreia@wizy.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] criu: version 1.2
-Date: Sun, 02 Mar 2014 12:04:37 +0000
-Message-ID: <1866.patch.47b35d5e801f@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] chromium: Update stable and beta channels
+Date: Sun, 02 Mar 2014 12:04:38 +0000
+Message-ID: <1866.patch.a16e1e21336f@nixpkgs.nixlore.dev>
 In-Reply-To: <1866@nixpkgs.nixlore.dev>
 References: <1866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1866/commits/47b35d5e801f365f0d1dc72509f3c3a1f7301f26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1866/commits/a16e1e21336feff9ceda23b38a19f37f682b97a1
 X-GitHub-Login: ashalkhakov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Austin Seipp <aseipp@pobox.com>
+stable: 33.0.1750.149 -> 33.0.1750.152
+beta:   34.0.1847.45  -> 34.0.1847.60
 ---
- pkgs/os-specific/linux/criu/default.nix | 37 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix         |  2 ++
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/os-specific/linux/criu/default.nix
+ .../networking/browsers/chromium/sources.nix         | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/criu/default.nix b/pkgs/os-specific/linux/criu/default.nix
-new file mode 100644
-index 000000000000..30056d8b8e6b
---- /dev/null
-+++ b/pkgs/os-specific/linux/criu/default.nix
-@@ -0,0 +1,37 @@
-+{ stdenv, fetchurl, protobuf, protobufc, asciidoc, xmlto, utillinux }:
-+
-+stdenv.mkDerivation rec {
-+  name    = "criu-${version}";
-+  version = "1.2";
-+
-+  src = fetchurl {
-+    url    = "http://download.openvz.org/criu/${name}.tar.bz2";
-+    sha256 = "04xlnqvgbjd5wfmi97m5rr76a3agkz8g96hdyzhc6x8gd52bbg9y";
-+  };
-+
-+  enableParallelBuilding = true;
-+  buildInputs = [ protobuf protobufc asciidoc xmlto ];
-+
-+  patchPhase = ''
-+    chmod +w ./scripts/gen-offsets.sh
-+    substituteInPlace ./scripts/gen-offsets.sh --replace hexdump ${utillinux}/bin/hexdump
-+  '';
-+
-+  buildPhase = ''
-+    make config PREFIX=$out
-+    make PREFIX=$out
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out/etc/logrotate.d
-+    make install PREFIX=$out LIBDIR=$out/lib
-+  '';
-+
-+  meta = {
-+    description = "userspace checkpoint/restore for Linux";
-+    homepage    = "http://criu.org";
-+    license     = stdenv.lib.licenses.gpl2;
-+    platforms   = stdenv.lib.platforms.linux;
-+    maintainers = [ stdenv.lib.maintainers.thoughtpolice ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 44a23e828dfd..d17bd16b5409 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6521,6 +6521,8 @@ let
- 
-   cryopid = callPackage ../os-specific/linux/cryopid { };
- 
-+  criu = callPackage ../os-specific/linux/criu { };
-+
-   cryptsetup = callPackage ../os-specific/linux/cryptsetup { };
- 
-   cramfsswap = callPackage ../os-specific/linux/cramfsswap { };
+diff --git a/pkgs/applications/networking/browsers/chromium/sources.nix b/pkgs/applications/networking/browsers/chromium/sources.nix
+index a3645b2ac691..782356640c8d 100644
+--- a/pkgs/applications/networking/browsers/chromium/sources.nix
++++ b/pkgs/applications/networking/browsers/chromium/sources.nix
+@@ -6,13 +6,13 @@
+     sha256 = "0qbv6prxl18y5824pfd13ng9798g561gzb6nypwp502hqr45jvb6";
+   };
+   beta = {
+-    version = "34.0.1847.45";
+-    url = "http://commondatastorage.googleapis.com/chromium-browser-official/chromium-34.0.1847.45.tar.xz";
+-    sha256 = "0ypz6cclddiasmy8z5p97ndpl9xb7p5ncn9dxm6zkffxyagnx531";
++    version = "34.0.1847.60";
++    url = "http://commondatastorage.googleapis.com/chromium-browser-official/chromium-34.0.1847.60.tar.xz";
++    sha256 = "1na5d6z4a0wkabn7cj62vyiv3mmvcb6qdvrkyy6fj79h7gk2hb7k";
+   };
+   stable = {
+-    version = "33.0.1750.149";
+-    url = "http://commondatastorage.googleapis.com/chromium-browser-official/chromium-33.0.1750.149.tar.xz";
+-    sha256 = "111hml6kjfzps9addvhcjygjb2k65spknx2zc6pnz4ygshynspqn";
++    version = "33.0.1750.152";
++    url = "http://commondatastorage.googleapis.com/chromium-browser-official/chromium-33.0.1750.152.tar.xz";
++    sha256 = "0byc23vwn9alsva0jqvwvgnbx2bm7x48m3jln02y4fpf1f265m4z";
+   };
+ }
