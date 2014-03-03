@@ -1,45 +1,30 @@
 From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] sorl_thumbnail: Add package
-Date: Mon, 03 Mar 2014 18:07:47 +0000
-Message-ID: <1872.patch.ea5d87fedfbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] sorl: Describe test failures
+Date: Mon, 03 Mar 2014 18:07:48 +0000
+Message-ID: <1872.patch.347681ef74c4@nixpkgs.nixlore.dev>
 In-Reply-To: <1872@nixpkgs.nixlore.dev>
 References: <1872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1872/commits/ea5d87fedfbdcf9722a9daaa5822ce5e5e43690c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1872/commits/347681ef74c4787052b442b5f6e60c3baa8b20f2
 X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ pkgs/top-level/python-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 08ba1ca40c46..fef5a7aac239 100644
+index fef5a7aac239..4e444d939fdb 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6601,6 +6601,22 @@ pythonPackages = modules // import ./python-packages-generated.nix {
+@@ -6609,6 +6609,7 @@ pythonPackages = modules // import ./python-packages-generated.nix {
+       sha256 = "050b9kzbx7jvs3qwfxxshhis090hk128maasy8pi5wss6nx5kyw4";
      };
-   };
  
-+  sorl_thumbnail = buildPythonPackage rec {
-+    name = "sorl-thumbnail-11.12";
-+
-+    src = fetchurl {
-+      url = "https://pypi.python.org/packages/source/s/sorl-thumbnail/${name}.tar.gz";
-+      sha256 = "050b9kzbx7jvs3qwfxxshhis090hk128maasy8pi5wss6nx5kyw4";
-+    };
-+
-+    doCheck = false;
-+
-+    meta = {
-+      homepage = http://sorl-thumbnail.readthedocs.org/en/latest/;
-+      description = "Thumbnails for Django";
-+      license = stdenv.lib.licenses.bsd3;
-+    };
-+  };
++    # Disabled due to an improper configuration error when tested against django. This looks like something broken in the test cases for sorl.
+     doCheck = false;
  
-   supervisor = buildPythonPackage rec {
-     name = "supervisor-3.0";
+     meta = {
