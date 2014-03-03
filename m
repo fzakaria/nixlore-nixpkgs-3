@@ -1,15 +1,19 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Investigate system(3) without /bin/sh
-Date: Mon, 03 Mar 2014 12:50:28 +0000
-Message-ID: <1434.c36507066@nixpkgs.nixlore.dev>
-In-Reply-To: <1434@nixpkgs.nixlore.dev>
-References: <1434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] grsecurity improvements
+Date: Mon, 03 Mar 2014 13:26:50 +0000
+Message-ID: <1187.c36509474@nixpkgs.nixlore.dev>
+In-Reply-To: <1187@nixpkgs.nixlore.dev>
+References: <1187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1434#issuecomment-36507066
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1187#issuecomment-36509474
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, having a static bash just for `system` and `popen` is another idea but there's the problem you pointed out plus the additional bother of needing two versions of bash at all. I think separate derivations are preferable, but YMMV of course.
+@vcunat I have now done some testing with your latest approach and everything appears to build fine. I have also done some additional testing running under either a grsec and a non-grsec system and it also seems to work fine, although at the moment I cannot test GL programs due to some other limitations on my systems...
+
+So I guess this is ready for merging?
+
+Thanks!
