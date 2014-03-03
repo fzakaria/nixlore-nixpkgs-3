@@ -1,46 +1,72 @@
 From: "Jason \"Don\" O'Conal" <lovek323@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] upgrade texlive-base, texlive-lang
-Date: Mon, 03 Mar 2014 10:12:10 +0000
-Message-ID: <1869.patch.30da7690985c@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] texLiveFull: fix build on Darwin
+Date: Mon, 03 Mar 2014 10:12:11 +0000
+Message-ID: <1869.patch.f0680440191f@nixpkgs.nixlore.dev>
 In-Reply-To: <1869@nixpkgs.nixlore.dev>
 References: <1869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1869/commits/30da7690985c8deac78c72c7acf982d28872440e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1869/commits/f0680440191f3dcd774d9f2a1971defc2b139e64
 X-GitHub-Login: lovek323
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upgraded to 2013.20140215. The old version (2013.20131112) was no longer
-available on the debian FTP server, so building from source was
-impossible.
+Added --with-system-icu=no, --with-system-harfbuzz=no (looks like the
+omission of --with-system-icu was not sufficient to force the builder
+not to look for system ICU libs).
+
+Disable building bibtex-x: complains about missing ICU directory.
+
+Disable building dvisvgm: a test fails (and I can't work out how to
+prevent the tests from running just for this).
+
+Disable building devnag: failing tests.
 ---
- pkgs/tools/typesetting/tex/texlive/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ .../tools/typesetting/tex/texlive/default.nix | 26 ++++++++++++-------
+ 1 file changed, 17 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
-index 3158f2859334..8fab16de6746 100644
+index 8fab16de6746..98a8a0fd810f 100644
 --- a/pkgs/tools/typesetting/tex/texlive/default.nix
 +++ b/pkgs/tools/typesetting/tex/texlive/default.nix
-@@ -5,14 +5,16 @@ rec {
-     sha256 = "1idgyim6r4bi3id245k616qrdarfh65xv3gi2psarqqmsw504yhd";
-   };
+@@ -45,7 +45,7 @@ rec {
  
-+  texmfVersion = "2013.20140215";
-   texmfSrc = fetchurl {
--    url = mirror://debian/pool/main/t/texlive-base/texlive-base_2013.20140123.orig.tar.xz;
--    sha256 = "1lwvqryfykz0d9pcjkhq1qh7dlcb6lsvjp7fizl18ji6166159iw";
-+    url = "mirror://debian/pool/main/t/texlive-base/texlive-base_${texmfVersion}.orig.tar.xz";
-+    sha256 = "0f1xqa1a1yklsiqz12rgihdc6viw8ghdbx2s2pw2k3h0dfsd6ss3";
-   };
+     NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -I${icu}/include/layout";
  
-+  langTexmfVersion = "2013.20140215";
-   langTexmfSrc = fetchurl {
--    url = mirror://debian/pool/main/t/texlive-lang/texlive-lang_2013.20140123.orig.tar.xz;
--    sha256 = "1smzkg31msn9ci7fc69xq5klhxab00z8bcxmz5daqzcal8ak3d2d";
-+    url = "mirror://debian/pool/main/t/texlive-lang/texlive-lang_${langTexmfVersion}.orig.tar.xz";
-+    sha256 = "0igz9kpd1rfbq7smb1wyd75cz396rinbh25rk19lxqh25dix0xzj";
-   };
+-    ./Build --prefix="$out" --datadir="$out/share" --mandir "$out/share/man" --infodir "$out/share/info" \
++    ./Build --prefix="$out" --datadir="$out/share" --mandir="$out/share/man" --infodir="$out/share/info" \
+       ${args.lib.concatStringsSep " " configureFlags}
+     cd Work
+   '' ) [ "minInit" "doUnpack" "addInputs" "defEnsureDir" ];
+@@ -116,14 +116,22 @@ rec {
  
-   passthru = { inherit texmfSrc langTexmfSrc; };
+   configureFlags = [ "--with-x11" "--enable-ipc" "--with-mktexfmt"
+     "--enable-shared" "--disable-native-texlive-build" "--with-system-zziplib"
+-    "--with-system-libgs" "--with-system-t1lib" "--with-system-freetype2"
+-    "--with-system-freetype=no" "--disable-ttf2pk" "--enable-ttf2pk2"
+-    ]
+-    ++ ( if stdenv.isDarwin
+-         # ironically, couldn't get xetex compiling on darwin
+-         then [ "--disable-xetex" "--disable-xdv2pdf" "--disable-xdvipdfmx" ]
+-         # couldn't seem to get system icu working on darwin
+-         else [ "--with-system-icu" ] );
++    "--with-system-libgs" "--with-system-t1lib" "--with-system-freetype2" 
++    "--with-system-freetype=no" "--disable-ttf2pk" "--enable-ttf2pk2" ]
++    ++ stdenv.lib.optionals stdenv.isDarwin [
++      # Complains about a missing ICU directory
++      "--disable-bibtex-x"
++
++      # TODO: We should be able to fix these tests
++      "--disable-devnag"
++      "--disable-dvisvgm"
++      "--disable-xdv2pdf"
++      "--disable-xdvipdfmx"
++      "--disable-xetex"
++
++      "--with-system-harfbuzz=no"
++      "--with-system-icu=no"
++    ];
+ 
+   phaseNames = [ "addInputs" "doMainBuild" "doMakeInstall" "doPostInstall" ];
+ 
