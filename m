@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Investigate system(3) without /bin/sh
-Date: Mon, 03 Mar 2014 16:26:50 +0000
-Message-ID: <1434.c36527471@nixpkgs.nixlore.dev>
-In-Reply-To: <1434@nixpkgs.nixlore.dev>
-References: <1434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] grsecurity improvements
+Date: Mon, 03 Mar 2014 19:41:30 +0000
+Message-ID: <1187.c36550217@nixpkgs.nixlore.dev>
+In-Reply-To: <1187@nixpkgs.nixlore.dev>
+References: <1187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1434#issuecomment-36527471
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1187#issuecomment-36550217
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Taking a crack this afternoon
+Added wine
