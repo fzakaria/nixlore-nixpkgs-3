@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: don't assume /bin/sh is bash
-Date: Mon, 03 Mar 2014 22:54:11 +0000
-Message-ID: <1870.c36571383@nixpkgs.nixlore.dev>
-In-Reply-To: <1870@nixpkgs.nixlore.dev>
-References: <1870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upgrade bbswitch to 0.8
+Date: Tue, 04 Mar 2014 00:05:41 +0000
+Message-ID: <1829.c36577241@nixpkgs.nixlore.dev>
+In-Reply-To: <1829@nixpkgs.nixlore.dev>
+References: <1829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1870#issuecomment-36571383
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1829#issuecomment-36577241
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also believe it's best to solve by #1434.
+Merged, thanks!
