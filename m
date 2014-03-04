@@ -1,35 +1,18 @@
-From: "aszlig" <aszlig@redmoonstudios.org>
+From: "rickynils" <rickynils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/15] SDL/cross: Drop --disable-directx.
-Date: Tue, 04 Mar 2014 02:26:53 +0000
-Message-ID: <1876.patch.a3cf38143534@nixpkgs.nixlore.dev>
-In-Reply-To: <1876@nixpkgs.nixlore.dev>
-References: <1876@nixpkgs.nixlore.dev>
+Subject: nixos: Confusion around the "su" command
+Date: Tue, 04 Mar 2014 13:00:14 +0000
+Message-ID: <1877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1876/commits/a3cf381435345d25d9deeab8f5684d937cfc83e1
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1877
+X-GitHub-Login: rickynils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is no longer needed, because we've already fixed the dynamic
-cross-linker.
+There's a `su` command both in the `shadow` package and in `util-linux`, and they don't behave in exactly the same way. This means that if you don't have the `shadow` package installed (which is the case if `users.mutableUsers = false`), then `su` from `util-linux` is used. When you do `su - user`, it looks for `/etc/pam.d/su-l`, which is not setup on NixOS. Therefore, authentication fails. However, if you have `shadow` in `systemPackages`, `su -` works because it is not looking for `/etc/pam.d/su-l`.
 
-Signed-off-by: aszlig <aszlig@redmoonstudios.org>
+I think NixOS should settle for one package and remove `su` from the others. I have no opinion on which package to settle on, though. There might also be other collisions for related binaries.
+
 ---
- pkgs/development/libraries/SDL/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/SDL/default.nix b/pkgs/development/libraries/SDL/default.nix
-index 56ac04bebe62..89646f2e3e39 100644
---- a/pkgs/development/libraries/SDL/default.nix
-+++ b/pkgs/development/libraries/SDL/default.nix
-@@ -49,7 +49,7 @@ stdenv.mkDerivation rec {
-     configureFlags = configureFlagsFun {
-       alsaSupport = stdenv.cross.libc != "msvcrt";
-       alsaLib = alsaLib.crossDrv;
--    } + "--disable-directx";
-+    };
-   };
- 
-   passthru = {inherit openglSupport;};
+GitHub: https://github.com/NixOS/nixpkgs/issues/1877
