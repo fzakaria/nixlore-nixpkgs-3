@@ -1,77 +1,56 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/15] binutils-cross: Remove unreferenced package.
-Date: Tue, 04 Mar 2014 02:26:40 +0000
-Message-ID: <1876.patch.ba8b0e8af9e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/15] openssl: Fix Windows compat in cert-file.patch.
+Date: Tue, 04 Mar 2014 02:26:41 +0000
+Message-ID: <1876.patch.60a2fc1fec78@nixpkgs.nixlore.dev>
 In-Reply-To: <1876@nixpkgs.nixlore.dev>
 References: <1876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1876/commits/ba8b0e8af9e0ced255cd974101c349ca9d787b89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1876/commits/60a2fc1fec78f2653b3ef71b24ec8ae72b99d38b
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package wasn't imported by anything in the package tree and also
-isn't used for cross-builds. So in order to avoid confusion, it's better
-to remove it as it is outdated as well.
+In Windows there is no get(e)uid() call available, so the build fails.
+
+The patch now checks whether OPENSSL_SYS_WINDOWS is defined and only
+uses those calls if _not_ on Windows.
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- .../tools/misc/binutils-cross/builder.sh      | 26 -------------------
- .../tools/misc/binutils-cross/default.nix     | 13 ----------
- 2 files changed, 39 deletions(-)
- delete mode 100644 pkgs/development/tools/misc/binutils-cross/builder.sh
- delete mode 100644 pkgs/development/tools/misc/binutils-cross/default.nix
+ pkgs/development/libraries/openssl/cert-file.patch | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/binutils-cross/builder.sh b/pkgs/development/tools/misc/binutils-cross/builder.sh
-deleted file mode 100644
-index 29d3b3779b6a..000000000000
---- a/pkgs/development/tools/misc/binutils-cross/builder.sh
-+++ /dev/null
-@@ -1,26 +0,0 @@
--source $stdenv/setup
--
--if test $cross = "arm-linux" ; then
--  configureFlags="--target=arm-linux"
--elif test $cross = "mips-linux" ; then
--  configureFlags="--target=mips-linux"
--elif test $cross = "mipsel-linux" ; then
--  configureFlags="--target=mipsel-linux"
--elif test $cross = "sparc-linux" ; then
--  configureFlags="--target=sparc-linux"
--elif test $cross = "powerpc-linux" ; then
--  configureFlags="--target=powerpc-linux"
--elif test $cross = "ppc-linux" ; then
--  configureFlags="--target=powerpc-linux"
--fi
--
--patchConfigure() {
--    # Clear the default library search path.
--    if test "$noSysDirs" = "1"; then
--        echo 'NATIVE_LIB_DIRS=' >> ld/configure.tgt
--    fi
--}
--
--preConfigure=patchConfigure
--
--genericBuild
-diff --git a/pkgs/development/tools/misc/binutils-cross/default.nix b/pkgs/development/tools/misc/binutils-cross/default.nix
-deleted file mode 100644
-index 7d77baced373..000000000000
---- a/pkgs/development/tools/misc/binutils-cross/default.nix
-+++ /dev/null
-@@ -1,13 +0,0 @@
--{stdenv, fetchurl, noSysDirs, cross}:
--
--stdenv.mkDerivation {
--  name = "binutils-2.16.1";
--  builder = ./builder.sh;
--  src = fetchurl {
--    url = http://ftp.nluug.nl/gnu/binutils/binutils-2.16.1.tar.bz2;
--    md5 = "6a9d529efb285071dad10e1f3d2b2967";
--  };
--  inherit noSysDirs;
--  #configureFlags = if cross=="arm-linux" then "--target=arm-linux" else if cross=="mips-linux" then "--target=mips-linux" else if cross=="sparc-linux" then "--target=sparc-linux"; 
--  inherit cross;
--}
+diff --git a/pkgs/development/libraries/openssl/cert-file.patch b/pkgs/development/libraries/openssl/cert-file.patch
+index 6b7a60e90267..26b51c0295e0 100644
+--- a/pkgs/development/libraries/openssl/cert-file.patch
++++ b/pkgs/development/libraries/openssl/cert-file.patch
+@@ -12,7 +12,7 @@ diff -ru -x '*~' openssl-1.0.0e-orig/crypto/x509/x509_def.c openssl-1.0.0e/crypt
+  #include "cryptlib.h"
+  #include <openssl/crypto.h>
+  #include <openssl/x509.h>
+-@@ -71,7 +75,19 @@
++@@ -71,7 +75,25 @@
+  	{ return(X509_CERT_DIR); }
+  
+  const char *X509_get_default_cert_file(void)
+@@ -23,9 +23,15 @@ diff -ru -x '*~' openssl-1.0.0e-orig/crypto/x509/x509_def.c openssl-1.0.0e/crypt
+ +	if (!init) {
+ +	    init = 1;
+ +	    char * s = getenv("OPENSSL_X509_CERT_FILE");
+-+	    if (s && getuid() == geteuid()) {
+-+		strncpy(buf, s, sizeof(buf));
+-+		buf[sizeof(buf) - 1] = 0;
+++	    if (s) {
+++#ifndef OPENSSL_SYS_WINDOWS
+++	        if (getuid() == geteuid()) {
+++#endif
+++		        strncpy(buf, s, sizeof(buf));
+++		        buf[sizeof(buf) - 1] = 0;
+++#ifndef OPENSSL_SYS_WINDOWS
+++	        }
+++#endif
+ +	    }
+ +	}
+ +	return buf;
