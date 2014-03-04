@@ -1,63 +1,63 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/15] mingw-w64-pthreads: Create based on mingw-w64.
-Date: Tue, 04 Mar 2014 02:26:45 +0000
-Message-ID: <1876.patch.44cfba79509f@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/15] pcre/cross: Enable support for winpthreads.
+Date: Tue, 04 Mar 2014 02:26:46 +0000
+Message-ID: <1876.patch.d0142e9b09ef@nixpkgs.nixlore.dev>
 In-Reply-To: <1876@nixpkgs.nixlore.dev>
 References: <1876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1876/commits/44cfba79509f6dd98ae306f62f2cc3183bbd1ab1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1876/commits/d0142e9b09ef8a30a26d4aad922c78bf8c83a7b7
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The winpthreads library is part of the same source package, so let's
-just override the name and the source directory.
+That way we're able to build with the JIT compiler enabled.
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- pkgs/os-specific/windows/mingw-w64/default.nix | 10 +++++++++-
- pkgs/top-level/all-packages.nix                |  4 ++++
- 2 files changed, 13 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/pcre/default.nix | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/windows/mingw-w64/default.nix b/pkgs/os-specific/windows/mingw-w64/default.nix
-index f1c509a50984..c5b6017aae4d 100644
---- a/pkgs/os-specific/windows/mingw-w64/default.nix
-+++ b/pkgs/os-specific/windows/mingw-w64/default.nix
-@@ -1,4 +1,7 @@
--{stdenv, fetchurl, binutilsCross ? null, gccCross ? null, onlyHeaders ? false}:
-+{ stdenv, fetchurl, binutilsCross ? null, gccCross ? null
-+, onlyHeaders ? false
-+, onlyPthreads ? false
+diff --git a/pkgs/development/libraries/pcre/default.nix b/pkgs/development/libraries/pcre/default.nix
+index 51279701d4a5..067c3af43871 100644
+--- a/pkgs/development/libraries/pcre/default.nix
++++ b/pkgs/development/libraries/pcre/default.nix
+@@ -1,4 +1,8 @@
+-{ stdenv, fetchurl, unicodeSupport ? true, cplusplusSupport ? true }:
++{ stdenv, fetchurl, unicodeSupport ? true, cplusplusSupport ? true
++, windows ? null
 +}:
- 
- let
-   name = "mingw-w64-3.1.0";
-@@ -17,6 +20,11 @@ stdenv.mkDerivation (rec {
-     cd mingw-w64-headers
-   '';
-   configureFlags = "--without-crt --host=x86_64-w64-mingw32";
-+} else if onlyPthreads then {
-+  name = name + "-pthreads";
-+  preConfigure = ''
-+    cd mingw-w64-libraries/winpthreads
-+  '';
- } else {
-   buildInputs = [ gccCross binutilsCross ];
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 64f2bb688c4a..133ef21060c7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7191,6 +7191,10 @@ let
-       onlyHeaders = true;
-     };
- 
-+    mingw_w64_pthreads = callPackage ../os-specific/windows/mingw-w64 {
-+      onlyPthreads = true;
-+    };
 +
-     pthreads = callPackage ../os-specific/windows/pthread-w32 {
-       mingw_headers = mingw_headers3;
-     };
++with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "pcre-8.34";
+@@ -16,12 +20,16 @@ stdenv.mkDerivation rec {
+     --enable-jit
+     ${if unicodeSupport then "--enable-unicode-properties" else ""}
+     ${if !cplusplusSupport then "--disable-cpp" else ""}
+-  '' + stdenv.lib.optionalString stdenv.isDarwin "CXXFLAGS=-O0";
++  '' + optionalString stdenv.isDarwin "CXXFLAGS=-O0";
+ 
+   doCheck = with stdenv; !(isCygwin || isFreeBSD);
+     # XXX: test failure on Cygwin
+     # we are running out of stack on both freeBSDs on Hydra
+ 
++  crossAttrs = optionalAttrs (stdenv.cross.config == "x86_64-w64-mingw32") {
++    buildInputs = [ windows.mingw_w64_pthreads.crossDrv ];
++  };
++
+   meta = {
+     homepage = "http://www.pcre.org/";
+     description = "A library for Perl Compatible Regular Expressions";
+@@ -35,7 +43,7 @@ stdenv.mkDerivation rec {
+       PCRE library is free, even for building proprietary software.
+     '';
+ 
+-    platforms = stdenv.lib.platforms.all;
+-    maintainers = [ stdenv.lib.maintainers.simons ];
++    platforms = platforms.all;
++    maintainers = [ maintainers.simons ];
+   };
+ }
