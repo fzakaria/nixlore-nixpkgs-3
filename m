@@ -1,39 +1,64 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/15] gcc-cross-wrapper: Explicitly add LD program name.
-Date: Tue, 04 Mar 2014 02:26:50 +0000
-Message-ID: <1876.patch.c5ab2bfd2585@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/15] libgcrypt/cross: Fix build for mingw-w64.
+Date: Tue, 04 Mar 2014 02:26:51 +0000
+Message-ID: <1876.patch.ae0b5d681336@nixpkgs.nixlore.dev>
 In-Reply-To: <1876@nixpkgs.nixlore.dev>
 References: <1876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1876/commits/c5ab2bfd258501cbe5f440089039aff8e7595e3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1876/commits/ae0b5d6813362492e744b1ac10e21309bb4e238b
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is because autoconf is passing -print-prog-name=ld to the
-cross-gcc, which in turn assumes a FHS compliant filesystem hierarchy
-and searches ../../../../$crossConfig/bin/ld for the correct ld.
+Especially for the 64bit mingw target, because libgcrypt contains
+protected mode assembly.
 
-Of course, this won't work on Nix, hence we're explicitly passing the
-correct LD program name.
+Also, this adds gettext to the crossAttrs of libgpg-error, because it
+tries to regenerate the MO files.
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- pkgs/build-support/gcc-cross-wrapper/setup-hook.sh | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/libraries/libgcrypt/1.6.nix        | 6 ++++++
+ pkgs/development/libraries/libgpg-error/default.nix | 6 +++++-
+ 2 files changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/gcc-cross-wrapper/setup-hook.sh b/pkgs/build-support/gcc-cross-wrapper/setup-hook.sh
-index 433d36ced434..497047a73b10 100644
---- a/pkgs/build-support/gcc-cross-wrapper/setup-hook.sh
-+++ b/pkgs/build-support/gcc-cross-wrapper/setup-hook.sh
-@@ -70,6 +70,8 @@ fi
+diff --git a/pkgs/development/libraries/libgcrypt/1.6.nix b/pkgs/development/libraries/libgcrypt/1.6.nix
+index ea981f7ed127..9dc8b8a23179 100644
+--- a/pkgs/development/libraries/libgcrypt/1.6.nix
++++ b/pkgs/development/libraries/libgcrypt/1.6.nix
+@@ -24,6 +24,12 @@ stdenv.mkDerivation rec {
+     make check
+   '';
  
- if test "$dontSetConfigureCross" != "1"; then
-     configureFlags="$configureFlags --build=$system --host=$crossConfig"
-+    # This is because -print-prog-name tries to search FHS paths.
-+    configureFlags="$configureFlags LD=$crossConfig-ld"
- fi
- # Disabling the tests when cross compiling, as usually the tests are meant for
- # native compilations.
++  crossAttrs = let
++    isCross64 = stdenv.cross.config == "x86_64-w64-mingw32";
++  in stdenv.lib.optionalAttrs isCross64 {
++    configureFlags = [ "--disable-asm" "--disable-padlock-support" ];
++  };
++
+   meta = {
+     description = "GNU Libgcrypt, a general-pupose cryptographic library";
+ 
+diff --git a/pkgs/development/libraries/libgpg-error/default.nix b/pkgs/development/libraries/libgpg-error/default.nix
+index da142a957ad7..8ce9a10701ec 100644
+--- a/pkgs/development/libraries/libgpg-error/default.nix
++++ b/pkgs/development/libraries/libgpg-error/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, bash }:
++{ stdenv, fetchurl, bash, gettext }:
+ 
+ stdenv.mkDerivation (rec {
+   name = "libgpg-error-1.12";
+@@ -8,6 +8,10 @@ stdenv.mkDerivation (rec {
+     sha256 = "0pz58vr12qihq2f0bypjxsb6cf6ajq5258fmfm8s6lvwm3b9xz6a";
+   };
+ 
++  # If architecture-dependant MO files aren't available, they're generated
++  # during build, so we need gettext for cross-builds.
++  crossAttrs.buildInputs = [ gettext ];
++
+   doCheck = true;
+ 
+   meta = {
