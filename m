@@ -1,180 +1,744 @@
 From: "Austin Seipp" <aseipp@pobox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos: make several kernel common-config options optional
-Date: Tue, 04 Mar 2014 00:33:29 +0000
-Message-ID: <1875.patch.132e56f2616c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos: add grsecurity module (#1875)
+Date: Tue, 04 Mar 2014 00:33:30 +0000
+Message-ID: <1875.patch.bfc9e17d8bc9@nixpkgs.nixlore.dev>
 In-Reply-To: <1875@nixpkgs.nixlore.dev>
 References: <1875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1875/commits/132e56f2616cedf842183b08e2bb663d719c33d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1875/commits/bfc9e17d8bc9b9d9a72ad68b070e9540f71295e9
 X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Realistically, common-config is useful, but there are a lot of things in
-there that are non-optionally specified that aren't always useful. For
-example, when deploying grsecurity, I don't want the bluetooth,
-wireless, or input joystick/extra filesystem stack (XFS, etc), nor the
-staging drivers tree.
+This module implements a significant refactoring in grsecurity
+configuration for NixOS, making it far more usable by default and much
+easier to configure.
 
-The problem is that if you specify this in your own kernel config in the
-grsecurity module, by saying 'BT n' to turn off bluetooth,
-common-config turns on 'BT_HCIUART_BCSP y', which then becomes unused
-and errors out.
+ - New security.grsecurity NixOS attributes.
+   - All grsec kernels supported
+   - Allows default 'auto' grsec configuration, or custom config
+   - Supports custom kernel options through kernelExtraConfig
+   - Defaults to high-security - user must choose server/desktop mode,
+     and any virtualisation software. That's all.
+   - kptr_restrict is fixed under grsecurity (it's unwriteable)
+ - grsecurity patch creation is now significantly abstracted
+   - only need revision, version, and SHA1
+   - kernel version requirements are asserted for sanity
+   - built kernels can have the uname specify the exact grsec version
+     for development or bug reports. Off by default (requires
+     `security.grsecurity.config.verboseVersion = true;`)
+ - grsecurity sysctl support
+   - By default, disabled.
+   - For people who enable it, NixOS deploys a 'grsec-lock' systemd
+     service which runs at startup. You are expected to configure sysctl
+     through NixOS like you regularly would, which will occur before the
+     service is started. As a result, changing sysctl settings requires
+     a reboot.
+ - New default group: 'grsecurity'
+   - Root is a member by default
+   - GRKERNSEC_PROC_GID is implicitly set to the 'grsecurity' GID,
+     making it possible to easily add users to this group for /proc
+     access
+ - AppArmor is now automatically enabled where it wasn't before, despite
+   implying features.apparmor = true
 
-This is really just an arbitrary picking at the moment, but it should be
-OK.
+The most trivial example of enabling grsecurity in your kernel is by
+specifying:
+
+    security.grsecurity.enable  = true;
+    security.grsecurity.testing = true; # enable testing 3.13 kernel
+    security.grsecurity.config.priority = "performance" # or "security"
+    security.grsecurity.config.system   = "desktop";    # or "server"
+
+This specifies absolutely no virtualisation support. In general, you
+probably at least want KVM host support, which is a little more work.
+So:
+
+    security.grsecurity.enable = true;
+    security.grsecurity.stable = true; # enable stable 3.2 kernel
+    security.grsecurity.config = {
+      system   = "server";
+      priority = "security";
+      virtualisationConfig   = "host";
+      virtualisationSoftware = "kvm";
+      hardwareVirtualisation = true;
+    }
+
+This configuration has primarily been tested on a Hetzner EX40 & VQ7
+with NixOps.
 
 Signed-off-by: Austin Seipp <aseipp@pobox.com>
 ---
- .../linux/kernel/common-config.nix            | 74 +++++++++----------
- 1 file changed, 37 insertions(+), 37 deletions(-)
+ nixos/modules/config/sysctl.nix           |  18 +-
+ nixos/modules/config/users-groups.nix     |   2 +
+ nixos/modules/misc/ids.nix                |   1 +
+ nixos/modules/module-list.nix             |   1 +
+ nixos/modules/security/grsecurity.nix     | 421 ++++++++++++++++++++++
+ pkgs/os-specific/linux/kernel/patches.nix |  51 ++-
+ pkgs/top-level/all-packages.nix           |  35 --
+ 7 files changed, 467 insertions(+), 62 deletions(-)
+ create mode 100644 nixos/modules/security/grsecurity.nix
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 5aed09105cc8..69006abd57ad 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -76,17 +76,17 @@ with stdenv.lib;
-   CLS_U32_MARK y
+diff --git a/nixos/modules/config/sysctl.nix b/nixos/modules/config/sysctl.nix
+index 8f9b31dccff3..a910c699cc90 100644
+--- a/nixos/modules/config/sysctl.nix
++++ b/nixos/modules/config/sysctl.nix
+@@ -6,7 +6,7 @@ let
  
-   # Wireless networking.
--  CFG80211_WEXT y # Without it, ipw2200 drivers don't build
--  IPW2100_MONITOR y # support promiscuous mode
--  IPW2200_MONITOR y # support promiscuous mode
--  HOSTAP_FIRMWARE y # Support downloading firmware images with Host AP driver
--  HOSTAP_FIRMWARE_NVRAM y
--  ATH9K_PCI y # Detect Atheros AR9xxx cards on PCI(e) bus
--  ATH9K_AHB y # Ditto, AHB bus
-+  CFG80211_WEXT? y # Without it, ipw2200 drivers don't build
-+  IPW2100_MONITOR? y # support promiscuous mode
-+  IPW2200_MONITOR? y # support promiscuous mode
-+  HOSTAP_FIRMWARE? y # Support downloading firmware images with Host AP driver
-+  HOSTAP_FIRMWARE_NVRAM? y
-+  ATH9K_PCI? y # Detect Atheros AR9xxx cards on PCI(e) bus
-+  ATH9K_AHB? y # Ditto, AHB bus
-   ${optionalString (versionAtLeast version "3.2") ''
--    B43_PHY_HT y
-+    B43_PHY_HT? y
-   ''}
--  BCMA_HOST_PCI y
-+  BCMA_HOST_PCI? y
+   sysctlOption = mkOptionType {
+     name = "sysctl option value";
+-    check = x: isBool x || isString x || isInt x;
++    check = x: isBool x || isString x || isInt x || isNull x;
+     merge = args: defs: (last defs).value; # FIXME: hacky way to allow overriding in configuration.nix.
+   };
  
-   # Enable various FB devices.
-   FB y
-@@ -108,7 +108,7 @@ with stdenv.lib;
-   # Enable KMS for devices whose X.org driver supports it.
-   DRM_I915_KMS y
-   ${optionalString (versionOlder version "3.9") ''
--    DRM_RADEON_KMS y
-+    DRM_RADEON_KMS? y
-   ''}
-   # Hybrid graphics support
-   VGA_SWITCHEROO y
-@@ -142,18 +142,18 @@ with stdenv.lib;
-   EXT2_FS_XIP y # Ext2 execute in place support
-   EXT4_FS_POSIX_ACL y
-   EXT4_FS_SECURITY y
--  REISERFS_FS_XATTR y
--  REISERFS_FS_POSIX_ACL y
--  REISERFS_FS_SECURITY y
--  JFS_POSIX_ACL y
--  JFS_SECURITY y
--  XFS_QUOTA y
--  XFS_POSIX_ACL y
--  XFS_RT y # XFS Realtime subvolume support
--  OCFS2_DEBUG_MASKLOG n
-+  REISERFS_FS_XATTR? y
-+  REISERFS_FS_POSIX_ACL? y
-+  REISERFS_FS_SECURITY? y
-+  JFS_POSIX_ACL? y
-+  JFS_SECURITY? y
-+  XFS_QUOTA? y
-+  XFS_POSIX_ACL? y
-+  XFS_RT? y # XFS Realtime subvolume support
-+  OCFS2_DEBUG_MASKLOG? n
-   BTRFS_FS_POSIX_ACL y
-   UBIFS_FS_XATTR? y
--  UBIFS_FS_ADVANCED_COMPR y
-+  UBIFS_FS_ADVANCED_COMPR? y
-   NFSD_V2_ACL y
-   NFSD_V3 y
-   NFSD_V3_ACL y
-@@ -166,7 +166,7 @@ with stdenv.lib;
-   # Security related features.
-   STRICT_DEVMEM y # Filter access to /dev/mem
-   SECURITY_SELINUX_BOOTPARAM_VALUE 0 # Disable SELinux by default
--  DEVKMEM n # Disable /dev/kmem
-+  DEVKMEM? n # Disable /dev/kmem
-   ${if versionOlder version "3.14" then ''
-     CC_STACKPROTECTOR y # Detect buffer overflows on the stack
-   '' else ''
-@@ -185,14 +185,14 @@ with stdenv.lib;
-   ${optionalString (versionAtLeast version "3.3" && versionOlder version "3.13") ''
-     AUDIT_LOGINUID_IMMUTABLE y
-   ''}
--  B43_PCMCIA y
-+  B43_PCMCIA? y
-   BLK_DEV_CMD640_ENHANCED y # CMD640 enhanced support
-   BLK_DEV_IDEACPI y # IDE ACPI support
-   BLK_DEV_INTEGRITY y
-   BSD_PROCESS_ACCT_V3 y
--  BT_HCIUART_BCSP y
--  BT_HCIUART_H4 y # UART (H4) protocol support
--  BT_HCIUART_LL y
-+  BT_HCIUART_BCSP? y
-+  BT_HCIUART_H4? y # UART (H4) protocol support
-+  BT_HCIUART_LL? y
-   BT_RFCOMM_TTY? y # RFCOMM TTY support
-   CRASH_DUMP? n
-   ${optionalString (versionOlder version "3.1") ''
-@@ -206,10 +206,10 @@ with stdenv.lib;
-   FUSION y # Fusion MPT device support
-   IDE_GD_ATAPI y # ATAPI floppy support
-   IRDA_ULTRA y # Ultra (connectionless) protocol
--  JOYSTICK_IFORCE_232 y # I-Force Serial joysticks and wheels
--  JOYSTICK_IFORCE_USB y # I-Force USB joysticks and wheels
--  JOYSTICK_XPAD_FF y # X-Box gamepad rumble support
--  JOYSTICK_XPAD_LEDS y # LED Support for Xbox360 controller 'BigX' LED
-+  JOYSTICK_IFORCE_232? y # I-Force Serial joysticks and wheels
-+  JOYSTICK_IFORCE_USB? y # I-Force USB joysticks and wheels
-+  JOYSTICK_XPAD_FF? y # X-Box gamepad rumble support
-+  JOYSTICK_XPAD_LEDS? y # LED Support for Xbox360 controller 'BigX' LED
-   LDM_PARTITION y # Windows Logical Disk Manager (Dynamic Disk) support
-   LEDS_TRIGGER_IDE_DISK y # LED IDE Disk Trigger
-   LOGIRUMBLEPAD2_FF y # Logitech Rumblepad 2 force feedback
-@@ -275,17 +275,17 @@ with stdenv.lib;
-   ''}
+@@ -29,8 +29,9 @@ in
+         <manvolnum>8</manvolnum></citerefentry>.  Note that sysctl
+         parameters names must be enclosed in quotes
+         (e.g. <literal>"vm.swappiness"</literal> instead of
+-        <literal>vm.swappiness</literal>).  The value of each parameter
+-        may be a string, integer or Boolean.
++        <literal>vm.swappiness</literal>).  The value of each
++        parameter may be a string, integer, boolean, or null
++        (signifying the option will not appear at all).
+       '';
+     };
  
-   # Virtualisation.
--  PARAVIRT y
-+  PARAVIRT? y
-   ${if versionAtLeast version "3.10" then ''
--    HYPERVISOR_GUEST y
-+    HYPERVISOR_GUEST? y
-   '' else ''
--    PARAVIRT_GUEST y
-+    PARAVIRT_GUEST? y
-   ''}
--  KVM_GUEST y
-+  KVM_GUEST? y
-   ${optionalString (versionOlder version "3.7") ''
--    KVM_CLOCK y
-+    KVM_CLOCK? y
-   ''}
--  XEN y
-+  XEN? y
-   XEN_DOM0? y
-   KSM y
-   ${optionalString (!stdenv.is64bit) ''
-@@ -308,8 +308,8 @@ with stdenv.lib;
-   ''}
+@@ -39,7 +40,9 @@ in
+   config = {
  
-   # Enable the 9P cache to speed up NixOS VM tests.
--  9P_FSCACHE y
--  9P_FS_POSIX_ACL y
-+  9P_FSCACHE? y
-+  9P_FS_POSIX_ACL? y
+     environment.etc."sysctl.d/nixos.conf".text =
+-      concatStrings (mapAttrsToList (n: v: "${n}=${if v == false then "0" else toString v}\n") config.boot.kernel.sysctl);
++      concatStrings (mapAttrsToList (n: v:
++        optionalString (v != null) "${n}=${if v == false then "0" else toString v}\n"
++      ) config.boot.kernel.sysctl);
  
-   ${kernelPlatform.kernelExtraConfig or ""}
-   ${extraConfig}
+     systemd.services.systemd-sysctl =
+       { description = "Apply Kernel Variables";
+@@ -65,8 +68,9 @@ in
+ 
+     # Hide kernel pointers (e.g. in /proc/modules) for unprivileged
+     # users as these make it easier to exploit kernel vulnerabilities.
+-    boot.kernel.sysctl."kernel.kptr_restrict" = 1;
+-
++    #
++    # Removed under grsecurity.
++    boot.kernel.sysctl."kernel.kptr_restrict" =
++      if config.security.grsecurity.enable then null else 1;
+   };
+-
+ }
+diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
+index 061f51ccda7b..c27a94a22d58 100644
+--- a/nixos/modules/config/users-groups.nix
++++ b/nixos/modules/config/users-groups.nix
+@@ -392,6 +392,7 @@ in {
+         home = "/root";
+         shell = cfg.defaultUserShell;
+         group = "root";
++        extraGroups = [ "grsecurity" ];
+         hashedPassword = mkDefault config.security.initialRootPassword;
+       };
+       nobody = {
+@@ -420,6 +421,7 @@ in {
+       nixbld.gid = ids.gids.nixbld;
+       utmp.gid = ids.gids.utmp;
+       adm.gid = ids.gids.adm;
++      grsecurity.gid = ids.gids.grsecurity;
+     };
+ 
+     system.activationScripts.users =
+diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+index b7912b6630e5..c6581fee551b 100644
+--- a/nixos/modules/misc/ids.nix
++++ b/nixos/modules/misc/ids.nix
+@@ -231,6 +231,7 @@
+       foundationdb = 118;
+       newrelic = 119;
+       starbound = 120;
++      grsecurity = 121;
+ 
+       # When adding a gid, make sure it doesn't match an existing uid.
+ 
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 86bb87e91dec..fa35625032b6 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -62,6 +62,7 @@
+   ./security/apparmor-suid.nix
+   ./security/ca.nix
+   ./security/duosec.nix
++  ./security/grsecurity.nix
+   ./security/pam.nix
+   ./security/pam_usb.nix
+   ./security/polkit.nix
+diff --git a/nixos/modules/security/grsecurity.nix b/nixos/modules/security/grsecurity.nix
+new file mode 100644
+index 000000000000..1759413c5589
+--- /dev/null
++++ b/nixos/modules/security/grsecurity.nix
+@@ -0,0 +1,421 @@
++{ config, pkgs, ... }:
++
++with pkgs.lib;
++
++let
++  cfg = config.security.grsecurity;
++
++  mkKernel = kernel: patch:
++    assert patch.kversion == kernel.version;
++      { inherit kernel patch;
++        inherit (patch) grversion revision;
++      };
++
++  stable-patch = with pkgs.kernelPatches;
++    if cfg.vserver then grsecurity_vserver else grsecurity_stable;
++  stableKernel = mkKernel pkgs.linux_3_2  stable-patch;
++  testKernel   = mkKernel pkgs.linux_3_13 pkgs.kernelPatches.grsecurity_unstable;
++
++  ## -- grsecurity configuration -----------------------------------------------
++
++  grsecPrioCfg =
++    if cfg.config.priority == "security" then
++      "GRKERNSEC_CONFIG_PRIORITY_SECURITY y"
++    else
++      "GRKERNSEC_CONFIG_PRIORITY_PERF y";
++
++  grsecSystemCfg =
++    if cfg.config.system == "desktop" then
++      "GRKERNSEC_CONFIG_DESKTOP y"
++    else
++      "GRKERNSEC_CONFIG_SERVER y";
++
++  grsecVirtCfg =
++    if cfg.config.virtualisationConfig == "none" then
++      "GRKERNSEC_CONFIG_VIRT_NONE y"
++    else if cfg.config.virtualisationConfig == "host" then
++      "GRKERNSEC_CONFIG_VIRT_HOST y"
++    else
++      "GRKERNSEC_CONFIG_VIRT_GUEST y";
++
++  grsecHwvirtCfg = if cfg.config.virtualisationConfig == "none" then "" else
++    if cfg.config.hardwareVirtualisation == true then
++      "GRKERNSEC_CONFIG_VIRT_EPT y"
++    else
++      "GRKERNSEC_CONFIG_VIRT_SOFT y";
++
++  grsecVirtswCfg =
++    let virtCfg = opt: "GRKERNSEC_CONFIG_VIRT_"+opt+" y";
++    in
++      if cfg.config.virtualisationConfig == "none" then ""
++      else if cfg.config.virtualisationSoftware == "xen"    then virtCfg "XEN"
++      else if cfg.config.virtualisationSoftware == "kvm"    then virtCfg "KVM"
++      else if cfg.config.virtualisationSoftware == "vmware" then virtCfg "VMWARE"
++      else                                                       virtCfg "VIRTUALBOX";
++
++  grsecMainConfig = if cfg.config.mode == "custom" then "" else ''
++    GRKERNSEC_CONFIG_AUTO y
++    ${grsecPrioCfg}
++    ${grsecSystemCfg}
++    ${grsecVirtCfg}
++    ${grsecHwvirtCfg}
++    ${grsecVirtswCfg}
++  '';
++
++  grsecConfig =
++    let boolToKernOpt = b: if b then "y" else "n";
++        # Disable RANDSTRUCT under virtualbox, as it has some kind of
++        # breakage with the vbox guest drivers
++        randstruct = optionalString config.services.virtualbox.enable
++          "GRKERNSEC_RANDSTRUCT n";
++        # Disable restricting links under the testing kernel, as something
++        # has changed causing it to fail miserably during boot.
++        restrictLinks = optionalString cfg.testing
++          "GRKERNSEC_LINK n";
++    in ''
++      SECURITY_APPARMOR y
++      DEFAULT_SECURITY_APPARMOR y
++      GRKERNSEC y
++      ${grsecMainConfig}
++
++      GRKERNSEC_PROC_USER ${boolToKernOpt cfg.config.restrictProc}
++      ${if !cfg.config.restrictProc then ""
++        else "GRKERNSEC_PROC_GID "+(toString cfg.config.unrestrictProcGid)}
++
++      GRKERNSEC_SYSCTL ${boolToKernOpt cfg.config.sysctl}
++      GRKERNSEC_CHROOT_CHMOD ${boolToKernOpt cfg.config.denyChrootChmod}
++      GRKERNSEC_NO_RBAC ${boolToKernOpt cfg.config.disableRBAC}
++      ${randstruct}
++      ${restrictLinks}
++
++      ${cfg.config.kernelExtraConfig}
++    '';
++
++  ## -- grsecurity kernel packages ---------------------------------------------
++
++  localver = grkern:
++    "-grsec" + optionalString cfg.config.verboseVersion
++       "-${grkern.grversion}-${grkern.revision}";
++
++  grsecurityOverrider = args: grkern: {
++    # Apparently as of gcc 4.6, gcc-plugin headers (which are needed by PaX plugins)
++    # include libgmp headers, so we need these extra tweaks
++    buildInputs = args.buildInputs ++ [ pkgs.gmp ];
++    preConfigure = ''
++      ${args.preConfigure or ""}
++      sed -i 's|-I|-I${pkgs.gmp}/include -I|' scripts/gcc-plugin.sh
++      sed -i 's|HOST_EXTRACFLAGS +=|HOST_EXTRACFLAGS += -I${pkgs.gmp}/include|' tools/gcc/Makefile
++      sed -i 's|HOST_EXTRACXXFLAGS +=|HOST_EXTRACXXFLAGS += -I${pkgs.gmp}/include|' tools/gcc/Makefile
++      rm localversion-grsec
++      echo ${localver grkern} > localversion-grsec
++    '';
++  };
++
++  mkGrsecPkg = grkern:
++    let kernelPkg = lowPrio (overrideDerivation (grkern.kernel.override (args: {
++          kernelPatches = args.kernelPatches ++ [ grkern.patch pkgs.kernelPatches.grsec_fix_path ];
++          argsOverride = {
++            modDirVersion = "${grkern.kernel.modDirVersion}${localver grkern}";
++          };
++          extraConfig = grsecConfig;
++        })) (args: grsecurityOverrider args grkern));
++    in pkgs.linuxPackagesFor kernelPkg (mkGrsecPkg grkern);
++
++  grsecPackage = mkGrsecPkg (if cfg.stable then stableKernel else testKernel);
++in
++{
++  options = {
++    security.grsecurity = {
++      enable = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Enable grsecurity support. This enables advanced exploit
++          hardening for the Linux kernel, and adds support for
++          administrative Role-Based Acess Control (RBAC) via
++          <literal>gradm</literal>. It also includes traditional
++          utilities for PaX.
++        '';
++      };
++
++      stable = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Enable the stable grsecurity patch, based on Linux 3.2.
++        '';
++      };
++
++      vserver = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Enable the stable grsecurity/vserver patches, based on Linux 3.2.
++        '';
++      };
++
++      testing = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Enable the testing grsecurity patch, based on Linux 3.13.
++        '';
++      };
++
++      config = {
++        mode = mkOption {
++          type = types.str;
++          default = "auto";
++          example = "custom";
++          description = ''
++            grsecurity configuration mode. This specifies whether
++            grsecurity is auto-configured or otherwise completely
++            manually configured. Can either by
++            <literal>custom</literal> or <literal>auto</literal>.
++
++            <literal>auto</literal> is recommended.
++          '';
++        };
++
++        priority = mkOption {
++          type = types.str;
++          default = "security";
++          example = "performance";
++          description = ''
++            grsecurity configuration priority. This specifies whether
++            the kernel configuration should emphasize speed or
++            security. Can either by <literal>security</literal> or
++            <literal>performance</literal>.
++          '';
++        };
++
++        system = mkOption {
++          type = types.str;
++          default = "";
++          example = "desktop";
++          description = ''
++            grsecurity system configuration. This specifies whether
++            the kernel configuration should be suitable for a Desktop
++            or a Server. Can either by <literal>server</literal> or
++            <literal>desktop</literal>.
++          '';
++        };
++
++        virtualisationConfig = mkOption {
++          type = types.str;
++          default = "none";
++          example = "host";
++          description = ''
++            grsecurity virtualisation configuration. This specifies
++            the virtualisation role of the machine - that is, whether
++            it will be a virtual machine guest, a virtual machine
++            host, or neither. Can be one of <literal>none</literal>,
++            <literal>host</literal>, or <literal>guest</literal>.
++          '';
++        };
++
++        hardwareVirtualisation = mkOption {
++          type = types.nullOr types.bool;
++          default = null;
++          example = true;
++          description = ''
++            grsecurity hardware virtualisation configuration. Set to
++            <literal>true</literal> if your machine supports hardware
++            accelerated virtualisation.
++          '';
++        };
++
++        virtualisationSoftware = mkOption {
++          type = types.str;
++          default = "";
++          example = "kvm";
++          description = ''
++            grsecurity virtualisation software. Set this to the
++            specified virtual machine technology if the machine is
++            running as a guest, or a host.
++
++            Can be one of <literal>kvm</literal>,
++            <literal>xen</literal>, <literal>vmware</literal> or
++            <literal>virtualbox</literal>.
++          '';
++        };
++
++        sysctl = mkOption {
++          type = types.bool;
++          default = false;
++          description = ''
++            If true, then set <literal>GRKERN_SYSCTL y</literal>. If
++            enabled then grsecurity can be controlled using sysctl
++            (and turned off). You are advised to *never* enable this,
++            but if you do, make sure to always set the sysctl
++            <literal>kernel.grsecurity.grsec_lock</literal> to
++            non-zero as soon as all sysctl options are set. *THIS IS
++            EXTREMELY IMPORTANT*!
++
++            If disabled, this also turns off the
++            <literal>systemd-sysctl</literal> service.
++          '';
++        };
++
++        denyChrootChmod = mkOption {
++          type = types.bool;
++          default = false;
++          description = ''
++            If true, then set <literal>GRKERN_CHROOT_CHMOD
++            y</literal>. If enabled, this denies processes inside a
++            chroot from setting the suid or sgid bits using
++            <literal>chmod</literal> or <literal>fchmod</literal>.
++
++            By default this protection is disabled - it makes it
++            impossible to use Nix to build software on your system,
++            which is what most users want.
++
++            If you are using NixOps to deploy your software to a
++            remote machine, you're encouraged to enable this as you
++            won't need to compile code.
++          '';
++        };
++
++        restrictProc = mkOption {
++          type = types.bool;
++          default = true;
++          description = ''
++            If true, then set <literal>GRKERN_PROC_USER
++            y</literal>. This restricts non-root users to only viewing
++            their own processes and restricts network-related
++            information, kernel symbols, and module information.
++          '';
++        };
++
++        unrestrictProcGid = mkOption {
++          type = types.int;
++          default = config.ids.gids.grsecurity;
++          description = ''
++            If set, specifies a GID which is exempt from
++            <literal>/proc</literal> restrictions (set by
++            <literal>GRKERN_PROC_USER</literal>). By default, this is
++            set to the GID for <literal>grsecurity</literal>, a
++            predefined NixOS group, which the <literal>root</literal>
++            account is a member of. You may conveniently add other
++            users to this group if you need access to
++            <literal>/proc</literal>
++          '';
++        };
++
++        disableRBAC = mkOption {
++          type = types.bool;
++          default = false;
++          description = ''
++            If true, then set <literal>GRKERN_NO_RBAC
++            y</literal>. This disables the
++            <literal>/dev/grsec</literal> device, which in turn
++            disables the RBAC system (and <literal>gradm</literal>).
++          '';
++        };
++
++        verboseVersion = mkOption {
++          type = types.bool;
++          default = false;
++          description = "Use verbose version in kernel localversion.";
++        };
++
++        kernelExtraConfig = mkOption {
++          type = types.str;
++          default = "";
++          description = "Extra kernel configuration parameters.";
++        };
++      };
++    };
++  };
++
++  config = mkIf cfg.enable {
++    assertions =
++      [ { assertion = cfg.stable || cfg.testing;
++          message   = ''
++            If grsecurity is enabled, you must select either the
++            stable patch (with kernel 3.2), or the testing patch (with
++            kernel 3.13) to continue.
++          '';
++        }
++        { assertion = (cfg.stable -> !cfg.testing) || (cfg.testing -> !cfg.stable);
++          message   = ''
++            You must select either the stable or testing patch, not
++            both.
++          '';
++        }
++        { assertion = (cfg.testing -> !cfg.vserver);
++          message   = "The vserver patches are only supported in the stable kernel.";
++        }
++        { assertion = config.boot.kernelPackages.kernel.features ? grsecurity
++                   && config.boot.kernelPackages.kernel.features.grsecurity;
++          message = "grsecurity enabled, but kernel doesn't have grsec support";
++        }
++        { assertion = elem cfg.config.mode [ "auto" "custom" ];
++          message = "grsecurity mode must either be 'auto' or 'custom'.";
++        }
++        { assertion = cfg.config.mode == "auto" -> elem cfg.config.system [ "desktop" "server" ];
++          message = "when using auto grsec mode, system must be either 'desktop' or 'server'";
++        }
++        { assertion = cfg.config.mode == "auto" -> elem cfg.config.priority [ "performance" "security" ];
++          message = "when using auto grsec mode, priority must be 'performance' or 'security'.";
++        }
++        { assertion = cfg.config.mode == "auto" -> elem cfg.config.virtualisationConfig [ "host" "guest" "none" ];
++          message = "when using auto grsec mode, 'virt' must be 'host', 'guest' or 'none'.";
++        }
++        { assertion = (cfg.config.mode == "auto" && (elem cfg.config.virtualisationConfig [ "host" "guest" ])) ->
++              cfg.config.hardwareVirtualisation != null;
++          message   = "when using auto grsec mode with virtualisation, you must specify if your hardware has virtualisation extensions";
++        }
++        { assertion = (cfg.config.mode == "auto" && (elem cfg.config.virtualisationConfig [ "host" "guest" ])) ->
++              elem cfg.config.virtualisationSoftware [ "kvm" "xen" "virtualbox" "vmware" ];
++          message   = "virtualisation software must be 'kvm', 'xen', 'vmware' or 'virtualbox'";
++        }
++      ];
++
++    systemd.services.grsec-lock = mkIf cfg.config.sysctl {
++      description     = "grsecurity sysctl-lock Service";
++      requires        = [ "sysctl.service" ];
++      wantedBy        = [ "multi-user.target" ];
++      serviceConfig.Type = "oneshot";
++      serviceConfig.RemainAfterExit = "yes";
++      script = ''
++        locked=`cat /proc/sys/kernel/grsecurity/grsec_lock`
++        if [ "$locked" == "0" ]; then
++            echo 1 > /proc/sys/kernel/grsecurity/grsec_lock
++            echo grsecurity sysctl lock - enabled
++        else
++            echo grsecurity sysctl lock already enabled - doing nothing
++        fi
++      '';
++    };
++
++#   systemd.services.grsec-learn = {
++#     description     = "grsecurity learning Service";
++#     wantedBy        = [ "local-fs.target" ];
++#     serviceConfig   = {
++#       Type = "oneshot";
++#       RemainAfterExit = "yes";
++#       ExecStart = "${pkgs.gradm}/sbin/gradm -VFL /etc/grsec/learning.logs";
++#       ExecStop  = "${pkgs.gradm}/sbin/gradm -D";
++#     };
++#   };
++
++    system.activationScripts.grsec =
++      ''
++        mkdir -p /etc/grsec
++        if [ ! -f /etc/grsec/learn_config ]; then
++          cp ${pkgs.gradm}/etc/grsec/learn_config /etc/grsec
++        fi
++        if [ ! -f /etc/grsec/policy ]; then
++          cp ${pkgs.gradm}/etc/grsec/policy /etc/grsec
++        fi
++        chmod -R 0600 /etc/grsec
++      '';
++
++    # Enable apparmor support, gradm udev rules, and utilities
++    security.apparmor.enable   = true;
++    boot.kernelPackages        = grsecPackage;
++    services.udev.packages     = [ pkgs.gradm ];
++    environment.systemPackages = [ pkgs.gradm pkgs.paxctl pkgs.pax-utils ];
++  };
++}
+diff --git a/pkgs/os-specific/linux/kernel/patches.nix b/pkgs/os-specific/linux/kernel/patches.nix
+index 5156abc1c4fc..ffd754ae8f67 100644
+--- a/pkgs/os-specific/linux/kernel/patches.nix
++++ b/pkgs/os-specific/linux/kernel/patches.nix
+@@ -18,6 +18,18 @@ let
+       };
+     };
+ 
++  grsecPatch = { grversion ? "3.0", kversion, revision, branch, sha256 }:
++    { name = "grsecurity-${grversion}-${kversion}";
++      inherit grversion kversion revision;
++      patch = fetchurl {
++        url = "http://grsecurity.net/${branch}/grsecurity-${grversion}-${kversion}-${revision}.patch";
++        inherit sha256;
++      };
++      features.grsecurity = true;
++      # The grsec kernel patchset includes AppArmor patches
++      features.apparmor = true;
++    };
++
+   makeAppArmorPatch = {apparmor, version}:
+     stdenv.mkDerivation {
+       name = "apparmor-${version}.patch";
+@@ -26,6 +38,7 @@ let
+         cat ${apparmor}/kernel-patches/${version}/* > $out
+       '';
+     };
++
+ in
+ 
+ rec {
+@@ -71,31 +84,29 @@ rec {
+     sha256 = "00b1rqgd4yr206dxp4mcymr56ymbjcjfa4m82pxw73khj032qw3j";
+   };
+ 
++  grsecurity_stable = grsecPatch
++    { kversion  = "3.2.56";
++      revision  = "201404062126";
++      branch    = "stable";
++      sha256    = "0pm8a6h5dky1frg7bi6ldq849w8xz8isnlw5jpbzix46m3myy3x0";
++    };
+ 
+-  grsecurity_3_0_3_2_56 =
+-    { name = "grsecurity-3.0-3.2.56";
+-      patch = fetchurl {
+-        url = http://grsecurity.net/stable/grsecurity-3.0-3.2.56-201404062126.patch;
+-        sha256 = "0pm8a6h5dky1frg7bi6ldq849w8xz8isnlw5jpbzix46m3myy3x0";
+-      };
+-      features.grsecurity = true;
+-      # The grsec kernel patch seems to include the apparmor patches as of 3.0-3.2.56
+-      features.apparmor = true;
++  grsecurity_vserver = grsecPatch
++    { kversion  = "3.2.56";
++      revision  = "vs2.3.2.16-201404062127";
++      branch    = "vserver";
++      sha256    = "1124qi894bf76kwij9s13yx3zd6kr9yh26y365cr9iis0aysrpfq";
+     };
+ 
+-  grsecurity_3_0_3_13_9 =
+-    { name = "grsecurity-3.0-3.13.9";
+-      patch = fetchurl {
+-        url = http://grsecurity.net/test/grsecurity-3.0-3.13.9-201404062127.patch;
+-        sha256 = "0kwqgw2a44wqhwjwws63ww15apb8jki372iccq7h1w5vi551sl0m";
+-      };
+-      features.grsecurity = true;
+-      # The grsec kernel patch seems to include the apparmor patches as of 3.0-3.13.9
+-      features.apparmor = true;
++  grsecurity_unstable = grsecPatch
++    { kversion  = "3.13.9";
++      revision  = "201404062127";
++      branch    = "test";
++      sha256    = "0kwqgw2a44wqhwjwws63ww15apb8jki372iccq7h1w5vi551sl0m";
+     };
+ 
+-  grsec_path =
+-    { name = "grsec-path";
++  grsec_fix_path =
++    { name = "grsec-fix-path";
+       patch = ./grsec-path.patch;
+     };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4862a0cdcf68..6a26e3613d7f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6890,39 +6890,6 @@ let
+     kernelPatches = [];
+   };
+ 
+-  grsecurityOverrider = args: {
+-    # Apparently as of gcc 4.6, gcc-plugin headers (which are needed by PaX plugins)
+-    # include libgmp headers, so we need these extra tweaks
+-    buildInputs = args.buildInputs ++ [ gmp ];
+-    preConfigure = ''
+-      ${args.preConfigure or ""}
+-      sed -i 's|-I|-I${gmp}/include -I|' scripts/gcc-plugin.sh
+-      sed -i 's|HOST_EXTRACFLAGS +=|HOST_EXTRACFLAGS += -I${gmp}/include|' tools/gcc/Makefile
+-      sed -i 's|HOST_EXTRACXXFLAGS +=|HOST_EXTRACXXFLAGS += -I${gmp}/include|' tools/gcc/Makefile
+-    '';
+-  };
+-
+-  # Note: grsec is not enabled automatically, you need to specify which kernel
+-  # config options you need (e.g. by overriding extraConfig). See list of options here:
+-  # https://en.wikibooks.org/wiki/Grsecurity/Appendix/Grsecurity_and_PaX_Configuration_Options
+-  linux_3_2_grsecurity = lowPrio (lib.addMetaAttrs {
+-    maintainers = with lib.maintainers; [ wizeman thoughtpolice ];
+-  } (lib.overrideDerivation (linux_3_2.override (args: {
+-    kernelPatches = args.kernelPatches ++ [ kernelPatches.grsecurity_3_0_3_2_56 kernelPatches.grsec_path ];
+-    argsOverride = {
+-      modDirVersion = "${linux_3_2.modDirVersion}-grsec";
+-    };
+-  })) (args: grsecurityOverrider args)));
+-
+-  linux_3_13_grsecurity = lowPrio (lib.addMetaAttrs {
+-    maintainers = with lib.maintainers; [ wizeman thoughtpolice ];
+-  } (lib.overrideDerivation (linux_3_13.override (args: {
+-    kernelPatches = args.kernelPatches ++ [ kernelPatches.grsecurity_3_0_3_13_9 kernelPatches.grsec_path ];
+-    argsOverride = {
+-      modDirVersion = "${linux_3_13.modDirVersion}-grsec";
+-    };
+-  })) (args: grsecurityOverrider args)));
+-
+   linux_3_2_apparmor = lowPrio (linux_3_2.override {
+     kernelPatches = [ kernelPatches.apparmor_3_2 ];
+     extraConfig = ''
+@@ -7089,7 +7056,6 @@ let
+   # Build the kernel modules for the some of the kernels.
+   linuxPackages_3_2 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_3_2 linuxPackages_3_2);
+   linuxPackages_3_2_apparmor = linuxPackagesFor pkgs.linux_3_2_apparmor linuxPackages_3_2_apparmor;
+-  linuxPackages_3_2_grsecurity = linuxPackagesFor pkgs.linux_3_2_grsecurity linuxPackages_3_2_grsecurity;
+   linuxPackages_3_2_xen = linuxPackagesFor pkgs.linux_3_2_xen linuxPackages_3_2_xen;
+   linuxPackages_3_4 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_3_4 linuxPackages_3_4);
+   linuxPackages_3_4_apparmor = linuxPackagesFor pkgs.linux_3_4_apparmor linuxPackages_3_4_apparmor;
+@@ -7097,7 +7063,6 @@ let
+   linuxPackages_3_10 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_3_10 linuxPackages_3_10);
+   linuxPackages_3_10_tuxonice = linuxPackagesFor pkgs.linux_3_10_tuxonice linuxPackages_3_10_tuxonice;
+   linuxPackages_3_12 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_3_12 linuxPackages_3_12);
+-  linuxPackages_3_13_grsecurity = linuxPackagesFor pkgs.linux_3_13_grsecurity linuxPackages_3_13_grsecurity;
+   linuxPackages_3_13 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_3_13 linuxPackages_3_13);
+   linuxPackages_3_14 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_3_14 linuxPackages_3_14);
+   # Update this when adding a new version!
