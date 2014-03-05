@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "falsifian" <falsifian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: add Tarsnap backup service module
-Date: Wed, 05 Mar 2014 07:39:21 +0000
-Message-ID: <1823.c36717253@nixpkgs.nixlore.dev>
-In-Reply-To: <1823@nixpkgs.nixlore.dev>
-References: <1823@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Update gnutls to fix CVE-2014-0092
+Date: Wed, 05 Mar 2014 08:57:27 +0000
+Message-ID: <1882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1823#issuecomment-36717253
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1882
+X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good! Now there are no more excuses not to use tarsnap :)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1882
+base-commit: 402198de5686cb4b3924c8f7e5275d2db53704a6
