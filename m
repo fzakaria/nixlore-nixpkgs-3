@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] added telegram-cli as instant-messenger application
-Date: Tue, 04 Mar 2014 23:01:02 +0000
-Message-ID: <1881.c36690056@nixpkgs.nixlore.dev>
-In-Reply-To: <1881@nixpkgs.nixlore.dev>
-References: <1881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] renpy: update to 6.17.3
+Date: Wed, 05 Mar 2014 04:25:40 +0000
+Message-ID: <1839.c36709040@nixpkgs.nixlore.dev>
+In-Reply-To: <1839@nixpkgs.nixlore.dev>
+References: <1839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1881#issuecomment-36690056
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1839#issuecomment-36709040
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice!
+You may want to squash these into one commit when merge.
