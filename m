@@ -1,18 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: widelands now old build 17: some 'was not declared in this scope' in main.cc
-Date: Thu, 06 Mar 2014 07:50:49 +0000
-Message-ID: <1883.c36832280@nixpkgs.nixlore.dev>
-In-Reply-To: <1883@nixpkgs.nixlore.dev>
-References: <1883@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Security update: update to warp 2.0.3.3
+Date: Thu, 06 Mar 2014 08:02:10 +0000
+Message-ID: <1884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1883#issuecomment-36832280
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1884
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- It's no longer built by Hydra (hydraPlatforms = [];), you referred to builds more than a year old;
-- it's since c88055e1a (EDIT: that was the last change to platforms, it isn't built longer);
-- the error is the same for me;
-- when upgrading, please, use some newer libpng, if possible.
+From the web-devel mailing list: "We received a security report yesterday of a regression in the Warp 2.0
+series related to Slowloris protection."
+See https://github.com/yesodweb/wai/issues/231 for details.
+
+CC @peti
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1884
+base-commit: 765e119b33ec9fdd6968f97e45fd1b98ca06fa3e
