@@ -2,14 +2,14 @@ From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Add vobsub2srt-git-20140226-15437eb
 Date: Fri, 07 Mar 2014 14:01:46 +0000
-Message-ID: <1844.c37026158@nixpkgs.nixlore.dev>
+Message-ID: <1844.closed.1394200906@nixpkgs.nixlore.dev>
 In-Reply-To: <1844@nixpkgs.nixlore.dev>
 References: <1844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1844#issuecomment-37026158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1844
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pushed, thanks!
+Closed without merging.
