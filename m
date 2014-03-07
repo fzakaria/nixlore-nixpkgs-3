@@ -1,24 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bad example in documentation for boot.loader.grub.extraEntries in the configuration.nix manual
-Date: Fri, 07 Mar 2014 10:17:09 +0000
-Message-ID: <1891.c37011587@nixpkgs.nixlore.dev>
-In-Reply-To: <1891@nixpkgs.nixlore.dev>
-References: <1891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add pcmanfm-1.2.0
+Date: Fri, 07 Mar 2014 11:27:10 +0000
+Message-ID: <1861.merged.1394191630@nixpkgs.nixlore.dev>
+In-Reply-To: <1861@nixpkgs.nixlore.dev>
+References: <1861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1891#issuecomment-37011587
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1861
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, I don't know grub commands, but this one works for me:
-
-```
-menuentry "Windows 7" {
-    set root=(hd0,2)
-    chainloader +1
-}
-```
-
-Shall we replace it, or any better suggestion?
+Merged into master as 2ff577e55887a9ef1063382f72390e13797f4cc7.
