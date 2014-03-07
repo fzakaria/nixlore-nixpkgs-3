@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Upgrade polkit
-Date: Sat, 01 Mar 2014 13:12:26 +0000
-Message-ID: <1027.closed.1393679546@nixpkgs.nixlore.dev>
-In-Reply-To: <1027@nixpkgs.nixlore.dev>
-References: <1027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.YouCompleteMe: update to ee12530df0
+Date: Fri, 07 Mar 2014 11:46:43 +0000
+Message-ID: <1012.c37017262@nixpkgs.nixlore.dev>
+In-Reply-To: <1012@nixpkgs.nixlore.dev>
+References: <1012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1027
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1012#issuecomment-37017262
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@offlinehacker @MarcWeber what's the status of this? Note: It has merge conflicts
