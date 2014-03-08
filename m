@@ -1,17 +1,30 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] Liferea 1.10.6
-Date: Sat, 08 Mar 2014 18:43:02 +0000
-Message-ID: <1899@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] Add romildo to maintainers list
+Date: Sat, 08 Mar 2014 18:43:03 +0000
+Message-ID: <1899.patch.29dd34d6c927@nixpkgs.nixlore.dev>
+In-Reply-To: <1899@nixpkgs.nixlore.dev>
+References: <1899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1899/commits/29dd34d6c92713a7177a183596c99bb08fb93692
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated liferea from 1.8.15 to 1.10.6
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/1899
-base-commit: 5729457d50350fae4c2a0426e7e7574cc6a2b5d4
+ lib/maintainers.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index 6feafbcd3b11..73c288231c88 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -59,6 +59,7 @@
+   rob = "Rob Vermaas <rob.vermaas@gmail.com>";
+   roconnor = "Russell O'Connor <roconnor@theorem.ca>";
+   roelof = "Roelof Wobben <rwobben@hotmail.com>";
++  romildo = "José Romildo Malaquias <malaquias@gmail.com>";
+   rszibele = "Richard Szibele <richard_szibele@hotmail.com>";
+   sander = "Sander van der Burg <s.vanderburg@tudelft.nl>";
+   shlevy = "Shea Levy <shea@shealevy.com>";
