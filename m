@@ -1,15 +1,17 @@
 From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ImageMagick: update to 6.8.8-7
-Date: Sat, 08 Mar 2014 09:35:15 +0000
-Message-ID: <1897.closed.1394271315@nixpkgs.nixlore.dev>
-In-Reply-To: <1897@nixpkgs.nixlore.dev>
-References: <1897@nixpkgs.nixlore.dev>
+Subject: Re: Pypy broken
+Date: Sat, 08 Mar 2014 09:53:51 +0000
+Message-ID: <1634.c37093826@nixpkgs.nixlore.dev>
+In-Reply-To: <1634@nixpkgs.nixlore.dev>
+References: <1634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1634#issuecomment-37093826
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Transient failures [reported upstream](https://bugs.pypy.org/issue1702?), pypyPackages now build (small procent of them fail, but that's unrelated to pypy itself).
+
+Darwin is not set as a supported platform anymore.
