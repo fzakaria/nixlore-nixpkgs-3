@@ -1,17 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "falsifian" <falsifian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modernize nixos-generate-config
-Date: Sat, 08 Mar 2014 19:16:51 +0000
-Message-ID: <1900.c37106798@nixpkgs.nixlore.dev>
-In-Reply-To: <1900@nixpkgs.nixlore.dev>
-References: <1900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] apt-offline: offline APT package manager
+Date: Sat, 08 Mar 2014 19:41:42 +0000
+Message-ID: <1837.c37107509@nixpkgs.nixlore.dev>
+In-Reply-To: <1837@nixpkgs.nixlore.dev>
+References: <1837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1900#issuecomment-37106798
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1837#issuecomment-37107509
+X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nm-cli now supports that: http://unix.stackexchange.com/questions/80126/how-to-connect-to-internet-using-nmcli
-
-Fixed the typo and removed wheel group.
+What's the best practice for setting meta.platforms?  In theory, it might work on all platforms, but I can only test it on Linux.  Should I set meta.platforms = all, then remove platforms if Hydra shows build failures?
