@@ -1,64 +1,56 @@
 From: "Luca Bruno" <lucabru@src.gnome.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] stdenv: Add $preFixupPhases to the phases
-Date: Sat, 08 Mar 2014 19:11:01 +0000
-Message-ID: <1901.patch.82f5a9f9b1f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] glib: Add setup-hook.sh for finding gsettings schemas
+Date: Sat, 08 Mar 2014 19:11:02 +0000
+Message-ID: <1901.patch.50eda986b521@nixpkgs.nixlore.dev>
 In-Reply-To: <1901@nixpkgs.nixlore.dev>
 References: <1901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1901/commits/82f5a9f9b1f78f01bcf2d1a2f7a9836151300814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1901/commits/50eda986b52159f553dcdcde1bf4e66d1c937647
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/stdenv.xml               | 7 +++++++
- pkgs/stdenv/generic/setup.sh | 2 +-
- pkgs/stdenv/mingw/setup.sh   | 2 +-
- 3 files changed, 9 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/glib/default.nix   |  2 ++
+ pkgs/development/libraries/glib/setup-hook.sh | 17 +++++++++++++++++
+ 2 files changed, 19 insertions(+)
+ create mode 100644 pkgs/development/libraries/glib/setup-hook.sh
 
-diff --git a/doc/stdenv.xml b/doc/stdenv.xml
-index 1846886919d7..74eb63b4b498 100644
---- a/doc/stdenv.xml
-+++ b/doc/stdenv.xml
-@@ -298,6 +298,13 @@ executed and in what order:
-     </listitem>
-   </varlistentry>
+diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
+index 6fa77b233c67..dc8da701a533 100644
+--- a/pkgs/development/libraries/glib/default.nix
++++ b/pkgs/development/libraries/glib/default.nix
+@@ -48,6 +48,8 @@ stdenv.mkDerivation rec {
+     sha256 = "0d2px8m77603s5pm3md4bcm5d0ksbcsb6ik1w52hjslnq1a9hsh5";
+   };
  
-+  <varlistentry>
-+    <term><varname>preFixupPhases</varname></term>
-+    <listitem>
-+      <para>Additional phases executed just before the fixup phase.</para>
-+    </listitem>
-+  </varlistentry>
++  setupHook = ./setup-hook.sh;
 +
-   <varlistentry>
-     <term><varname>preDistPhases</varname></term>
-     <listitem>
-diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index 4740c6386339..d79131ac0670 100644
---- a/pkgs/stdenv/generic/setup.sh
-+++ b/pkgs/stdenv/generic/setup.sh
-@@ -877,7 +877,7 @@ genericBuild() {
-     if [ -z "$phases" ]; then
-         phases="$prePhases unpackPhase patchPhase $preConfigurePhases \
-             configurePhase $preBuildPhases buildPhase checkPhase \
--            $preInstallPhases installPhase fixupPhase installCheckPhase \
-+            $preInstallPhases installPhase $preFixupPhases fixupPhase installCheckPhase \
-             $preDistPhases distPhase $postPhases";
-     fi
+   buildInputs = [ libelf ]
+     ++ optionals doCheck [ tzdata libxml2 desktop_file_utils shared_mime_info ];
  
-diff --git a/pkgs/stdenv/mingw/setup.sh b/pkgs/stdenv/mingw/setup.sh
-index 592580a829e3..c757eb7ae54c 100755
---- a/pkgs/stdenv/mingw/setup.sh
-+++ b/pkgs/stdenv/mingw/setup.sh
-@@ -725,7 +725,7 @@ genericBuild() {
-     if test -z "$phases"; then
-         phases="$prePhases unpackPhase patchPhase $preConfigurePhases \
-             configurePhase $preBuildPhases buildPhase checkPhase \
--            $preInstallPhases installPhase fixupPhase \
-+            $preInstallPhases installPhase $preFixupPhases fixupPhase \
-             $preDistPhases distPhase $postPhases";
-     fi
- 
+diff --git a/pkgs/development/libraries/glib/setup-hook.sh b/pkgs/development/libraries/glib/setup-hook.sh
+new file mode 100644
+index 000000000000..e5c0c372da00
+--- /dev/null
++++ b/pkgs/development/libraries/glib/setup-hook.sh
+@@ -0,0 +1,17 @@
++# Install gschemas, if any, in a package-specific directory
++installFlagsArray+=("gsettingsschemadir=$out/gsettings-schemas/$name/glib-2.0/schemas/")
++
++make_glib_find_gsettings_schemas() {
++	# For packages that need gschemas of other packages (e.g. empathy)
++	if [ -d "$1/gsettings-schemas/*/glib-2.0/schemas" ]; then
++		addToSearchPath GSETTINGS_SCHEMAS_PATH "$1/gsettings-schemas/"*
++	fi
++}
++
++envHooks+=(make_glib_find_gsettings_schemas)
++
++glibPreFixupPhase() {
++	addToSearchPath GSETTINGS_SCHEMAS_PATH "$out/gsettings-schemas/$name"
++}
++
++preFixupPhases="$preFixupPhases glibPreFixupPhase"
