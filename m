@@ -1,33 +1,33 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "Jaka Hudoklin" <jakahudoklin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages: new pypi2nix implementation
-Date: Sat, 08 Mar 2014 22:54:11 +0000
-Message-ID: <1903@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages: add new pypi2nix and a few generated packages
+Date: Sat, 08 Mar 2014 22:54:12 +0000
+Message-ID: <1903.patch.833b40622524@nixpkgs.nixlore.dev>
+In-Reply-To: <1903@nixpkgs.nixlore.dev>
+References: <1903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1903/commits/833b40622524dcb2e8eac48d05817ca022a8dcc8
 X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The new pypi2nix implementation (maybe the last one :P), **do not merge it yet!**
-
-**Project page:** https://github.com/offlinehacker/pypi2nix
-
-This will be released soon, but currently it's up to nix/python developers to **test it and report any problems**. Also buildout versions parsing support has to be added asoap( @garbas ?). There's also one new file **python-overrrides.nix** where you speciffy nix overrides for generated packages. For additional documentation please reffer to project page.
-
-To install:
-- merge/cherry-pick this branch
-- install `pythonPackages.pypi2nix`
-
-To test:
-- run: `pypi2nix pkgs/top-level/python-packages.json pkgs/top-level/python-packages-generated.nix`
-- update: `pypi2nix --update pkgs/top-level/python-packages.json pkgs/top-level/python-packages-generated.nix`
-
-@garbas @iElectric @matejc you might be intereseted.
-
-Thanks for all the support :)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/1903
-base-commit: 57e0371f125ca83537f69946386b7cc4fc7ba65f
+ pkgs/top-level/python-overrides.json         |    8 +
+ pkgs/top-level/python-overrides.nix          |   33 +
+ pkgs/top-level/python-packages-generated.nix | 7116 +++++++-----------
+ pkgs/top-level/python-packages.json          |  175 +-
+ pkgs/top-level/python-packages.nix           |   63 +-
+ 5 files changed, 2696 insertions(+), 4699 deletions(-)
+ create mode 100644 pkgs/top-level/python-overrides.json
+ create mode 100644 pkgs/top-level/python-overrides.nix
+
+[nixlore: this patch is 317472 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/top-level/python-overrides.json b/pkgs/top-level/python-overrides.json
+diff --git a/pkgs/top-level/python-overrides.nix b/pkgs/top-level/python-overrides.nix
+diff --git a/pkgs/top-level/python-packages-generated.nix b/pkgs/top-level/python-packages-generated.nix
+diff --git a/pkgs/top-level/python-packages.json b/pkgs/top-level/python-packages.json
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/833b40622524dcb2e8eac48d05817ca022a8dcc8.patch
