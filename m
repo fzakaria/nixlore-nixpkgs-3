@@ -1,56 +1,55 @@
 From: "Luca Bruno" <lucabru@src.gnome.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] glib: Add setup-hook.sh for finding gsettings schemas
-Date: Sat, 08 Mar 2014 19:11:02 +0000
-Message-ID: <1901.patch.50eda986b521@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] baobab: Make use of the gsettings schemas setup-hook
+Date: Sat, 08 Mar 2014 19:11:03 +0000
+Message-ID: <1901.patch.c98ea4db0b3a@nixpkgs.nixlore.dev>
 In-Reply-To: <1901@nixpkgs.nixlore.dev>
 References: <1901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1901/commits/50eda986b52159f553dcdcde1bf4e66d1c937647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1901/commits/c98ea4db0b3aca0b45bb73041e277a61d39e98dd
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/glib/default.nix   |  2 ++
- pkgs/development/libraries/glib/setup-hook.sh | 17 +++++++++++++++++
- 2 files changed, 19 insertions(+)
- create mode 100644 pkgs/development/libraries/glib/setup-hook.sh
+ pkgs/desktops/gnome-3/core/baobab/default.nix | 15 +++++----------
+ 1 file changed, 5 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
-index 6fa77b233c67..dc8da701a533 100644
---- a/pkgs/development/libraries/glib/default.nix
-+++ b/pkgs/development/libraries/glib/default.nix
-@@ -48,6 +48,8 @@ stdenv.mkDerivation rec {
-     sha256 = "0d2px8m77603s5pm3md4bcm5d0ksbcsb6ik1w52hjslnq1a9hsh5";
-   };
+diff --git a/pkgs/desktops/gnome-3/core/baobab/default.nix b/pkgs/desktops/gnome-3/core/baobab/default.nix
+index 07805644d906..5121f1f69bec 100644
+--- a/pkgs/desktops/gnome-3/core/baobab/default.nix
++++ b/pkgs/desktops/gnome-3/core/baobab/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, intltool, fetchurl, vala, libgtop
+ , pkgconfig, gtk3, glib, hicolor_icon_theme
+ , bash, makeWrapper, itstool, libxml2
+-, gnome3, librsvg, gdk_pixbuf }:
++, gnome3, librsvg, gdk_pixbuf, file }:
  
-+  setupHook = ./setup-hook.sh;
-+
-   buildInputs = [ libelf ]
-     ++ optionals doCheck [ tzdata libxml2 desktop_file_utils shared_mime_info ];
+ stdenv.mkDerivation rec {
+   name = "baobab-3.10.1";
+@@ -22,19 +22,14 @@ stdenv.mkDerivation rec {
+                             hicolor_icon_theme gnome3.gnome_icon_theme_symbolic ];
  
-diff --git a/pkgs/development/libraries/glib/setup-hook.sh b/pkgs/development/libraries/glib/setup-hook.sh
-new file mode 100644
-index 000000000000..e5c0c372da00
---- /dev/null
-+++ b/pkgs/development/libraries/glib/setup-hook.sh
-@@ -0,0 +1,17 @@
-+# Install gschemas, if any, in a package-specific directory
-+installFlagsArray+=("gsettingsschemadir=$out/gsettings-schemas/$name/glib-2.0/schemas/")
-+
-+make_glib_find_gsettings_schemas() {
-+	# For packages that need gschemas of other packages (e.g. empathy)
-+	if [ -d "$1/gsettings-schemas/*/glib-2.0/schemas" ]; then
-+		addToSearchPath GSETTINGS_SCHEMAS_PATH "$1/gsettings-schemas/"*
-+	fi
-+}
-+
-+envHooks+=(make_glib_find_gsettings_schemas)
-+
-+glibPreFixupPhase() {
-+	addToSearchPath GSETTINGS_SCHEMAS_PATH "$out/gsettings-schemas/$name"
-+}
-+
-+preFixupPhases="$preFixupPhases glibPreFixupPhase"
+   buildInputs = [ vala pkgconfig gtk3 glib libgtop intltool itstool libxml2
+-                  gnome3.gsettings_desktop_schemas makeWrapper ];
+-
+-  installFlags = "gsettingsschemadir=\${out}/share/baobab/glib-2.0/schemas/";
+-
+-  postInstall = ''
+-    wrapProgram "$out/bin/baobab" \
+-      --set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE" \
+-      --prefix XDG_DATA_DIRS : "${gtk3}/share:${gnome3.gnome_themes_standard}/share:${gnome3.gsettings_desktop_schemas}/share:$out/share:$out/share/baobab:$XDG_ICON_DIRS"
+-  '';
++                  gnome3.gsettings_desktop_schemas makeWrapper file ];
+ 
+   preFixup = ''
+     rm $out/share/icons/hicolor/icon-theme.cache
+     rm $out/share/icons/HighContrast/icon-theme.cache
++    wrapProgram "$out/bin/baobab" \
++      --set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE" \
++      --prefix XDG_DATA_DIRS : "${gtk3}/share:${gnome3.gnome_themes_standard}/share:${gnome3.gsettings_desktop_schemas}/share:$out/share:$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH"
+   '';
+ 
+   meta = with stdenv.lib; {
