@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modernize nixos-generate-config
-Date: Sun, 09 Mar 2014 10:39:58 +0000
-Message-ID: <1900.c37123960@nixpkgs.nixlore.dev>
-In-Reply-To: <1900@nixpkgs.nixlore.dev>
-References: <1900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages: new pypi2nix implementation
+Date: Sun, 09 Mar 2014 11:17:20 +0000
+Message-ID: <1903.c37124612@nixpkgs.nixlore.dev>
+In-Reply-To: <1903@nixpkgs.nixlore.dev>
+References: <1903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1900#issuecomment-37123960
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1903#issuecomment-37124612
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should probably just comment that also.
+I made an update
