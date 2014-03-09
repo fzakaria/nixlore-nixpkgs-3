@@ -1,15 +1,15 @@
 From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Liferea 1.10.6 [revised pull request]
-Date: Sun, 09 Mar 2014 18:32:43 +0000
-Message-ID: <1906.closed.1394389963@nixpkgs.nixlore.dev>
-In-Reply-To: <1906@nixpkgs.nixlore.dev>
-References: <1906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages: new pypi2nix implementation
+Date: Sun, 09 Mar 2014 19:41:38 +0000
+Message-ID: <1903.c37136510@nixpkgs.nixlore.dev>
+In-Reply-To: <1903@nixpkgs.nixlore.dev>
+References: <1903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1903#issuecomment-37136510
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Putting versions in names won't work. It kills nix ability to handle updates. Instead I'd suggest each package has an alias if multiple packages need to be supported. For example `alias: "django_1_4"`
