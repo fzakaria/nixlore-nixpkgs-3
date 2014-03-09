@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages: new pypi2nix implementation
-Date: Sun, 09 Mar 2014 11:17:20 +0000
-Message-ID: <1903.c37124612@nixpkgs.nixlore.dev>
-In-Reply-To: <1903@nixpkgs.nixlore.dev>
-References: <1903@nixpkgs.nixlore.dev>
+Subject: Re: Can't rebuild with the manual: "The manual appears to depend on the location of Nixpkgs" ...
+Date: Sun, 09 Mar 2014 12:29:40 +0000
+Message-ID: <1898.c37125842@nixpkgs.nixlore.dev>
+In-Reply-To: <1898@nixpkgs.nixlore.dev>
+References: <1898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1903#issuecomment-37124612
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1898#issuecomment-37125842
+X-GitHub-Login: cillianderoiste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I made an update
+@vcunat that's it! It fails if you use a symlink to nixpkgs (regardless of where that is). I've updated the issue title to reflect this.
