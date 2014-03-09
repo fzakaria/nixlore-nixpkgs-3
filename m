@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages: new pypi2nix implementation
-Date: Sun, 09 Mar 2014 19:41:38 +0000
-Message-ID: <1903.c37136510@nixpkgs.nixlore.dev>
-In-Reply-To: <1903@nixpkgs.nixlore.dev>
-References: <1903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add preFixupPhases and a glib setup-hook for gsettings schemas
+Date: Sun, 09 Mar 2014 20:26:24 +0000
+Message-ID: <1901.c37137852@nixpkgs.nixlore.dev>
+In-Reply-To: <1901@nixpkgs.nixlore.dev>
+References: <1901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1903#issuecomment-37136510
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1901#issuecomment-37137852
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Putting versions in names won't work. It kills nix ability to handle updates. Instead I'd suggest each package has an alias if multiple packages need to be supported. For example `alias: "django_1_4"`
+It's inconvenient having to change stdenv, but currently I see no other good way of achieving the same thing. (Lately I've been unsure what to do with stdenv changes, rarely getting any reply about them.)
