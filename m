@@ -1,15 +1,15 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't rebuild with the manual: "The manual appears to depend on the location of Nixpkgs" ...
-Date: Sun, 09 Mar 2014 12:29:40 +0000
-Message-ID: <1898.c37125842@nixpkgs.nixlore.dev>
-In-Reply-To: <1898@nixpkgs.nixlore.dev>
-References: <1898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Liferea 1.10.6
+Date: Sun, 09 Mar 2014 16:30:52 +0000
+Message-ID: <1899.c37131083@nixpkgs.nixlore.dev>
+In-Reply-To: <1899@nixpkgs.nixlore.dev>
+References: <1899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1898#issuecomment-37125842
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1899#issuecomment-37131083
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat that's it! It fails if you use a symlink to nixpkgs (regardless of where that is). I've updated the issue title to reflect this.
+@romildo looks good, you also added hexchat to the PR, could you remove that?
