@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Submit/fvwm module
-Date: Fri, 07 Mar 2014 16:32:21 +0000
-Message-ID: <1532.c37040780@nixpkgs.nixlore.dev>
-In-Reply-To: <1532@nixpkgs.nixlore.dev>
-References: <1532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/network-interfaces: do not try to enable or disable ipv6 in container
+Date: Mon, 10 Mar 2014 11:09:42 +0000
+Message-ID: <1376.c37171766@nixpkgs.nixlore.dev>
+In-Reply-To: <1376@nixpkgs.nixlore.dev>
+References: <1376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1532#issuecomment-37040780
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1376#issuecomment-37171766
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sprock: still interested in the fvwm module?
+This is needed for libvirt or lxc containers. Can you merge this?
