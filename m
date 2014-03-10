@@ -1,17 +1,30 @@
-From: "bluescreen303" <bluescreen303@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/couchdb: fix stopping of service, by making it non-forking, a few other improvments
-Date: Mon, 10 Mar 2014 12:23:46 +0000
-Message-ID: <1911.c37176512@nixpkgs.nixlore.dev>
+Date: Mon, 10 Mar 2014 12:43:14 +0000
+Message-ID: <1911.c37177926@nixpkgs.nixlore.dev>
 In-Reply-To: <1911@nixpkgs.nixlore.dev>
 References: <1911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1911#issuecomment-37176512
-X-GitHub-Login: bluescreen303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1911#issuecomment-37177926
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without forking, you need to switch to a different way to notify "I'm ready" to systemd.
-Otherwise other units cannot easily depend on it, because couchdb will take some time to start up and have its socket ready. Specifying `depends` and `after` will no longer be enough.
-See explaination here https://github.com/NixOS/nixos/pull/234
+This problem should be rarely seen in practice, all couchdb clients should
+do some kind of retry. I do not see how forking solves this? Will systemd
+wait for pid?
+On Mar 10, 2014 1:23 PM, "Mathijs Kwik" notifications@github.com wrote:
+
+> Without forking, you need to switch to a different way to notify "I'm
+> ready" to systemd.
+> Otherwise other units cannot easily depend on it, because couchdb will
+> take some time to start up and have its socket ready. Specifying dependsand
+> after will no longer be enough.
+> See explaination here NixOS/nixos#234https://github.com/NixOS/nixos/pull/234
+> 
+> ## 
+> 
+> Reply to this email directly or view it on GitHubhttps://github.com/NixOS/nixpkgs/pull/1911#issuecomment-37176512
+> .
