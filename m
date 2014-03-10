@@ -1,18 +1,20 @@
-From: "bluescreen303" <bluescreen303@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/couchdb: fix stopping of service, by making it non-forking, a few other improvments
-Date: Mon, 10 Mar 2014 16:08:02 +0000
-Message-ID: <1911.c37199851@nixpkgs.nixlore.dev>
-In-Reply-To: <1911@nixpkgs.nixlore.dev>
-References: <1911@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wpa_supplicant: Add patch to fix TLS / TTLS certificate verification
+Date: Mon, 10 Mar 2014 16:12:46 +0000
+Message-ID: <1913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1911#issuecomment-37199851
-X-GitHub-Login: bluescreen303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1913
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Forking does usually indicate "ready", but if an application wants to be more specific it can communicate this fact through dbus or systemd_notify.
+A patch was added for wpa_supplicant 2.1 that verifies that AP
+certificates are proper server certificates. Unfortunately this breaks
+many deployed networks and this patch is removed in the git builds. This
+patch reverts this behavior to the behavior of <= 2.0
 
-An even nicer option is for systemd to create the listening socket and hand it over to couchdb once it's ready. Any early connections will be held/buffered until the application itself takes over.
-Of course the daemon itself needs to support this, but it's usually not too hard to add.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1913
+base-commit: 356cdcd48e85ee185c5e85a2c54dc0d357a47c6c
