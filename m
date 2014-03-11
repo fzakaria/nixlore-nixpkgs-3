@@ -1,22 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Liferea 1.10.6 [revised pull request]
-Date: Tue, 11 Mar 2014 15:11:16 +0000
-Message-ID: <1906.c37306495@nixpkgs.nixlore.dev>
-In-Reply-To: <1906@nixpkgs.nixlore.dev>
-References: <1906@nixpkgs.nixlore.dev>
+Subject: Re: Appending text to the version of package to indicate a variation
+Date: Tue, 11 Mar 2014 15:53:59 +0000
+Message-ID: <1756.c37311937@nixpkgs.nixlore.dev>
+In-Reply-To: <1756@nixpkgs.nixlore.dev>
+References: <1756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1906#issuecomment-37306495
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1756#issuecomment-37311937
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have found a related issue reported at http://sourceforge.net/p/liferea/bugs/1042. There the conclusion is that the cause of the problem is with `libsoup`. Running `liferea` with the command line
+Regarding unintended downgrades (upgrades?): those are unavoidable if we ever want to fix this problem. After all, the essence of the problem is that nix-env considers "firefox-27.0.1-with-plugins" and "firefox-27.0.1" different versions of the same package.
 
-```
-liferea --debug-update --debug-net --debug-parsing --debug-verbose
-```
-
-and looking at the messages output in the console reveals that fetching the feed at http://planet.gnome.org/atom.xml for instance fails with code 6 in `libsoup`. According to https://developer.gnome.org/libsoup/unstable/libsoup-2.4-soup-status.html this is related to SSL.
-So I think there is some problems with the `libsoup` package and ssl.
+However, `git-full` should probably be the default (i.e. it should become `git`, while the other should become `git-minimal` or something like that). Not sure about Firefox and the others.
