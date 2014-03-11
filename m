@@ -1,23 +1,22 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Appending text to the version of package to indicate a variation
-Date: Tue, 11 Mar 2014 14:49:27 +0000
-Message-ID: <1756.c37303758@nixpkgs.nixlore.dev>
-In-Reply-To: <1756@nixpkgs.nixlore.dev>
-References: <1756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Liferea 1.10.6 [revised pull request]
+Date: Tue, 11 Mar 2014 15:11:16 +0000
+Message-ID: <1906.c37306495@nixpkgs.nixlore.dev>
+In-Reply-To: <1906@nixpkgs.nixlore.dev>
+References: <1906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1756#issuecomment-37303758
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1906#issuecomment-37306495
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've noticed the following unintended downgrades because of this change:
+I have found a related issue reported at http://sourceforge.net/p/liferea/bugs/1042. There the conclusion is that the cause of the problem is with `libsoup`. Running `liferea` with the command line
 
- `git-1.9.0-full` to `git-1.9.0`
- `firefox-27.0.1-with-plugins` to `firefox-27.0.1`
- `asciidoc-8.6.9-full` to `asciidoc-8.6.9`
- `ghostscript-9.06-with-X` to `ghostscript-9.06`
- `sqlite-3.8.0.2-interactive` to `sqlite-3.8.0.2`
+```
+liferea --debug-update --debug-net --debug-parsing --debug-verbose
+```
 
-There are probably more.
+and looking at the messages output in the console reveals that fetching the feed at http://planet.gnome.org/atom.xml for instance fails with code 6 in `libsoup`. According to https://developer.gnome.org/libsoup/unstable/libsoup-2.4-soup-status.html this is related to SSL.
+So I think there is some problems with the `libsoup` package and ssl.
