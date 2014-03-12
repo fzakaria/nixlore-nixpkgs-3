@@ -1,52 +1,113 @@
-From: "Jacob Hinkle" <jacob.hinkle@gmail.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] Added Haskell AES package
-Date: Wed, 12 Mar 2014 16:59:02 +0000
-Message-ID: <1931.patch.0e9460fbbbcb@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] put systemd unit dirs on the right place
+Date: Wed, 12 Mar 2014 16:59:03 +0000
+Message-ID: <1931.patch.927d550f2e67@nixpkgs.nixlore.dev>
 In-Reply-To: <1931@nixpkgs.nixlore.dev>
 References: <1931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1931/commits/0e9460fbbbcb43f0441f8d28fd5ff8711b2e2349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1931/commits/927d550f2e679a1e622dc088e689a09ec4dbc595
 X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also see #1936.
 ---
- pkgs/development/libraries/haskell/aes/default.nix | 13 +++++++++++++
- pkgs/top-level/haskell-packages.nix                |  2 ++
- 2 files changed, 15 insertions(+)
- create mode 100644 pkgs/development/libraries/haskell/aes/default.nix
+ pkgs/applications/misc/nut/default.nix            | 2 +-
+ pkgs/development/libraries/dbus/default.nix       | 2 +-
+ pkgs/os-specific/linux/udisks/2-default.nix       | 2 +-
+ pkgs/tools/misc/colord/default.nix                | 6 +++++-
+ pkgs/tools/misc/system-config-printer/default.nix | 2 +-
+ pkgs/tools/security/pcsclite/default.nix          | 7 ++-----
+ 6 files changed, 11 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/libraries/haskell/aes/default.nix b/pkgs/development/libraries/haskell/aes/default.nix
-new file mode 100644
-index 000000000000..6b239bd4e776
---- /dev/null
-+++ b/pkgs/development/libraries/haskell/aes/default.nix
-@@ -0,0 +1,13 @@
-+{ cabal, cereal, monadsTf, random, transformers }:
-+
-+cabal.mkDerivation (self: {
-+  pname = "AES";
-+  version = "0.2.8";
-+  sha256 = "1yf0mhmj294gf1b1m11gixa1xxlbvv0yl60b59fnv5lf0s170jn3";
-+  buildDepends = [ cereal monadsTf random transformers ];
-+  meta = {
-+    description = "Fast AES encryption/decryption for bytestrings";
-+    license = self.stdenv.lib.licenses.bsd3;
-+    platforms = self.ghc.meta.platforms;
-+  };
-+})
-diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index 1aeed399c825..672b8ffe5941 100644
---- a/pkgs/top-level/haskell-packages.nix
-+++ b/pkgs/top-level/haskell-packages.nix
-@@ -526,6 +526,8 @@ let result = let callPackage = x : y : modifyPrio (newScope result.finalReturn x
+diff --git a/pkgs/applications/misc/nut/default.nix b/pkgs/applications/misc/nut/default.nix
+index 92cd0de8b312..3e972f672cc2 100644
+--- a/pkgs/applications/misc/nut/default.nix
++++ b/pkgs/applications/misc/nut/default.nix
+@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
+       "--without-powerman" # Until we have it ...
+       "--without-cgi"
+       "--without-hal"
+-      "--with-systemdsystemunitdir=$(out)/etc/systemd/systemd"
++      "--with-systemdsystemunitdir=$(out)/etc/systemd/system"
+       "--with-udev-dir=$(out)/etc/udev"
+     ];
  
-   adjunctions = callPackage ../development/libraries/haskell/adjunctions {};
+diff --git a/pkgs/development/libraries/dbus/default.nix b/pkgs/development/libraries/dbus/default.nix
+index 2101f99bbb90..11ad2014663a 100644
+--- a/pkgs/development/libraries/dbus/default.nix
++++ b/pkgs/development/libraries/dbus/default.nix
+@@ -56,7 +56,7 @@ let
+       "--localstatedir=/var"
+       "--sysconfdir=/etc"
+       "--with-session-socket-dir=/tmp"
+-      "--with-systemdsystemunitdir=$(out)/lib/systemd"
++      "--with-systemdsystemunitdir=$(out)/etc/systemd/system"
+     ];
  
-+  aes = callPackage ../development/libraries/haskell/aes {};
-+
-   aeson = callPackage ../development/libraries/haskell/aeson {
-     blazeBuilder = if (pkgs.stdenv.lib.versionOlder ghc.version "7.6") then self.blazeBuilder else null;
-   };
+     enableParallelBuilding = true;
+diff --git a/pkgs/os-specific/linux/udisks/2-default.nix b/pkgs/os-specific/linux/udisks/2-default.nix
+index 90272d8f0959..6c9b743fe177 100644
+--- a/pkgs/os-specific/linux/udisks/2-default.nix
++++ b/pkgs/os-specific/linux/udisks/2-default.nix
+@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
+ 
+   configureFlags = [
+     "--localstatedir=/var"
+-    "--with-systemdsystemunitdir=$(out)/etc/systemd/systemd"
++    "--with-systemdsystemunitdir=$(out)/etc/systemd/system"
+     "--with-udevdir=$(out)/lib/udev"
+   ];
+ 
+diff --git a/pkgs/tools/misc/colord/default.nix b/pkgs/tools/misc/colord/default.nix
+index 525c3ba9f2c4..a744adbe05c1 100644
+--- a/pkgs/tools/misc/colord/default.nix
++++ b/pkgs/tools/misc/colord/default.nix
+@@ -12,7 +12,11 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
+-  configureFlags = "--with-udevrulesdir=$out/lib/udev/rules.d --with-systemdsystemunitdir=$out/lib/udev/rules.d --disable-bash-completion";
++  configureFlags = [
++    "--with-udevrulesdir=$out/lib/udev/rules.d"
++    "--with-systemdsystemunitdir=$(out)/etc/systemd/system"
++    "--disable-bash-completion"
++  ];
+ 
+   buildInputs = [ glib polkit pkgconfig intltool gusb libusb1 lcms2 sqlite systemd dbus gobjectIntrospection
+                   bashCompletion ];
+diff --git a/pkgs/tools/misc/system-config-printer/default.nix b/pkgs/tools/misc/system-config-printer/default.nix
+index b0da497c322e..51cb1d22a49e 100644
+--- a/pkgs/tools/misc/system-config-printer/default.nix
++++ b/pkgs/tools/misc/system-config-printer/default.nix
+@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
+ 
+   configureFlags =
+     [ "--with-udev-rules"
+-      "--with-systemdsystemunitdir=$(out)/etc/systemd/systemd"
++      "--with-systemdsystemunitdir=$(out)/etc/systemd/system"
+     ];
+ 
+   postInstall =
+diff --git a/pkgs/tools/security/pcsclite/default.nix b/pkgs/tools/security/pcsclite/default.nix
+index 18fa10451536..3cf8c8157dbc 100644
+--- a/pkgs/tools/security/pcsclite/default.nix
++++ b/pkgs/tools/security/pcsclite/default.nix
+@@ -12,13 +12,10 @@ stdenv.mkDerivation rec {
+   # The OS should care on preparing the drivers into this location
+   configureFlags = [
+     "--enable-usbdropdir=/var/lib/pcsc/drivers"
+-    "--with-systemdsystemunitdir=$out/lib/systemd/system" # probably
++    "--with-systemdsystemunitdir=$(out)/etc/systemd/system"
++    "--enable-confdir=$(out)/etc"
+   ];
+ 
+-  preConfigure = ''
+-    configureFlags="$configureFlags --enable-confdir=$out/etc"
+-  '';
+-
+   buildInputs = [ udev dbus_libs perl ];
+ 
+   nativeBuildInputs = [ pkgconfig ];
