@@ -1,21 +1,45 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] GIO_EXTRA_MODULES option as a list of paths
-Date: Wed, 12 Mar 2014 13:23:08 +0000
-Message-ID: <1929@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] environment.variables.GIO_EXTRA_MODULES is list of paths instead of a single path
+Date: Wed, 12 Mar 2014 13:23:09 +0000
+Message-ID: <1929.patch.75793d6a3f4c@nixpkgs.nixlore.dev>
+In-Reply-To: <1929@nixpkgs.nixlore.dev>
+References: <1929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1929/commits/75793d6a3f4c4fd91e7a196918e55ea8e3ea800e
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The environment variable `GIO_EXTRA_MODULES` can be a list of paths. It does not have to be a single path.
-
-Currently it is defined only in `xfce.nix` and `gnome3.nix` as strings.
-
-This change will make it possible to merge definitions from different modules. Without the change a merge error occurs because options of type string cannot be merged.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/1929
-base-commit: 844d246d2dd0b148d5a6c6fc8cb6a0b77b190a62
+ nixos/modules/services/x11/desktop-managers/gnome3.nix | 2 +-
+ nixos/modules/services/x11/desktop-managers/xfce.nix   | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
+index 456975015a22..85be61bfc1e9 100644
+--- a/nixos/modules/services/x11/desktop-managers/gnome3.nix
++++ b/nixos/modules/services/x11/desktop-managers/gnome3.nix
+@@ -43,7 +43,7 @@ in {
+         '';
+       };
+ 
+-    environment.variables.GIO_EXTRA_MODULES = "${gnome3.dconf}/lib/gio/modules";
++    environment.variables.GIO_EXTRA_MODULES = [ "${gnome3.dconf}/lib/gio/modules" ];
+     environment.systemPackages =
+       [ gnome3.evince
+         gnome3.eog
+diff --git a/nixos/modules/services/x11/desktop-managers/xfce.nix b/nixos/modules/services/x11/desktop-managers/xfce.nix
+index 3c67571ffd5b..9ce7744b0652 100644
+--- a/nixos/modules/services/x11/desktop-managers/xfce.nix
++++ b/nixos/modules/services/x11/desktop-managers/xfce.nix
+@@ -81,7 +81,7 @@ in
+     environment.pathsToLink =
+       [ "/share/xfce4" "/share/themes" "/share/mime" "/share/desktop-directories" "/share/gtksourceview-2.0" ];
+ 
+-    environment.variables.GIO_EXTRA_MODULES = "${pkgs.xfce.gvfs}/lib/gio/modules";
++    environment.variables.GIO_EXTRA_MODULES = [ "${pkgs.xfce.gvfs}/lib/gio/modules" ];
+ 
+     # Enable helpful DBus services.
+     services.udisks2.enable = true;
