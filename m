@@ -1,76 +1,84 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/47] Add new package "xpwn" from @dborca's fork.
-Date: Wed, 12 Mar 2014 12:44:58 +0000
-Message-ID: <1928.patch.5e565754abcf@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/47] Add new package for Apple's XCode.
+Date: Wed, 12 Mar 2014 12:44:59 +0000
+Message-ID: <1928.patch.83dd414ca221@nixpkgs.nixlore.dev>
 In-Reply-To: <1928@nixpkgs.nixlore.dev>
 References: <1928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1928/commits/5e565754abcfcb726510e2f6c205b5b6bd0e091f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1928/commits/83dd414ca221a8aff18a03b3ef9716fe0ca7d06d
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This really hase some nice utilities for coping with HFS+ and DMG
-format. We're going to use it for extracting the xcode DMG, but it could
-be used for more, even generating DMGs.
+This package provides the SDK and standard library needed for
+cross-compiling to Mac US X. We're using xpwn here to extract the DMG.
 
-The reason I'm using the fork instead of the repository from
-@planetbeing is thet the fork contains a few fixes, especially for
-dealing with symlinks in HFS+ images.
+Also, this version (XCode 5.0.2) only contains the SDKs for version 10.9
+and 10.8, so we might need to add requireFile directives for older
+versions as well.
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- pkgs/development/mobile/xpwn/default.nix | 28 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/mobile/xpwn/default.nix
+ pkgs/os-specific/darwin/xcode/default.nix | 37 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/os-specific/darwin/xcode/default.nix
 
-diff --git a/pkgs/development/mobile/xpwn/default.nix b/pkgs/development/mobile/xpwn/default.nix
+diff --git a/pkgs/os-specific/darwin/xcode/default.nix b/pkgs/os-specific/darwin/xcode/default.nix
 new file mode 100644
-index 000000000000..b248107141f5
+index 000000000000..671e73a0fa52
 --- /dev/null
-+++ b/pkgs/development/mobile/xpwn/default.nix
-@@ -0,0 +1,28 @@
-+{ stdenv, fetchgit, cmake, zlib, libpng, bzip2, libusb, openssl }:
++++ b/pkgs/os-specific/darwin/xcode/default.nix
+@@ -0,0 +1,37 @@
++{ stdenv, requireFile, xpwn }:
 +
-+stdenv.mkDerivation {
-+  name = "xpwn-0.5.8git";
++stdenv.mkDerivation rec {
++  name = "xcode-${version}";
++  version = "5.0.2";
 +
-+  src = fetchgit {
-+    url = "git://github.com/dborca/xpwn.git";
-+    rev = "4534da88d4e8a32cdc9da9b5326e2cc482c95ef0";
-+    sha256 =
-+      "1h1ak40fg5bym0hifpii9q2hqdp2m387cwfzb4bl6qq36xpkd6wv";
++  src = requireFile {
++    name = "xcode_${version}.dmg";
++    url = meta.homepage;
++    sha256 = "0mrligqkfqwx8cy883pxm4w5w7a17nfh227zdspfll23r9agf32k";
 +  };
 +
-+  preConfigure = ''
-+    sed -r -i \
-+      -e 's/(install.*TARGET.*DESTINATION )\.\)/\1bin)/' \
-+      -e 's!(install.*(FILE|DIR).*DESTINATION )([^)]*)!\1share/xpwn/\3!' \
-+      */CMakeLists.txt
-+    sed -i -e '/install/d' CMakeLists.txt
++  phases = [ "unpackPhase" "installPhase" "fixupPhase" ];
++
++  unpackCmd = let
++    basePath = "Xcode.app/Contents/Developer/Platforms/MacOSX.platform";
++    sdkPath = "${basePath}/Developer/SDKs";
++  in ''
++    ${xpwn}/bin/dmg extract "$curSrc" main.hfs > /dev/null
++    ${xpwn}/bin/hfsplus main.hfs extractall "${sdkPath}" > /dev/null
 +  '';
 +
-+  buildInputs = [ cmake zlib libpng bzip2 libusb openssl ];
++  setSourceRoot = "sourceRoot=MacOSX10.9.sdk";
++
++  installPhase = ''
++    ensureDir "$out/share/sysroot"
++    cp -a * "$out/share/sysroot/"
++    ln -s "$out/usr/lib" "$out/lib"
++    ln -s "$out/usr/include" "$out/include"
++  '';
 +
 +  meta = {
-+    homepage = "http://planetbeing.lighthouseapp.com/projects/15246-xpwn";
-+    description = "Custom NOR firmware loader/IPSW generator for the iPhone";
-+    license = stdenv.lib.licenses.gpl3Plus;
++    homepage = "https://developer.apple.com/downloads/";
++    description = "Apple's XCode SDK";
++    license = stdenv.lib.licenses.unfree;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6cd584e6f1f8..9ab8331bce99 100644
+index 9ab8331bce99..93caa5c7796b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3825,6 +3825,8 @@ let
+@@ -6546,6 +6546,8 @@ let
  
-   xmlindent = callPackage ../development/web/xmlindent {};
+   cramfsswap = callPackage ../os-specific/linux/cramfsswap { };
  
-+  xpwn = callPackage ../development/mobile/xpwn {};
++  darwin.xcode = callPackage ../os-specific/darwin/xcode { };
 +
-   xxdiff = callPackage ../development/tools/misc/xxdiff {
-     bison = bison2;
-   };
+   devicemapper = lvm2;
+ 
+   dmidecode = callPackage ../os-specific/linux/dmidecode { };
