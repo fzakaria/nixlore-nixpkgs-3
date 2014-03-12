@@ -1,55 +1,53 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] libpng12, libpng15: minor updates of legacy versions
-Date: Wed, 12 Mar 2014 16:59:06 +0000
-Message-ID: <1931.patch.bf3609437867@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] goffice: minor update, dep cleanup
+Date: Wed, 12 Mar 2014 16:59:07 +0000
+Message-ID: <1931.patch.c4e2184993df@nixpkgs.nixlore.dev>
 In-Reply-To: <1931@nixpkgs.nixlore.dev>
 References: <1931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1931/commits/bf360943786794f4bbcef227c20099921c9e0b81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1931/commits/c4e2184993df9f7f2d9944d96abd6e73ad28bb48
 X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also enable parallel building.
 ---
- pkgs/development/libraries/libpng/12.nix | 4 ++--
- pkgs/development/libraries/libpng/15.nix | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/desktops/gnome-3/misc/goffice/default.nix | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/libpng/12.nix b/pkgs/development/libraries/libpng/12.nix
-index 031e2aa1a914..094483da660a 100644
---- a/pkgs/development/libraries/libpng/12.nix
-+++ b/pkgs/development/libraries/libpng/12.nix
-@@ -3,11 +3,11 @@
- assert zlib != null;
+diff --git a/pkgs/desktops/gnome-3/misc/goffice/default.nix b/pkgs/desktops/gnome-3/misc/goffice/default.nix
+index 51d259314a7a..0390fc133687 100644
+--- a/pkgs/desktops/gnome-3/misc/goffice/default.nix
++++ b/pkgs/desktops/gnome-3/misc/goffice/default.nix
+@@ -1,19 +1,23 @@
+-{ fetchurl, stdenv, pkgconfig, intltool, bzip2, glib, gdk_pixbuf, gtk3
+-, libgsf, libxml2, cairo, pango, librsvg, libspectre }:
++{ fetchurl, stdenv, pkgconfig, intltool, glib, gtk3
++, libgsf, libxml2, libxslt, cairo, pango, librsvg, libspectre }:
  
  stdenv.mkDerivation rec {
--  name = "libpng-1.2.50";
-+  name = "libpng-1.2.51";
+-  name = "goffice-0.10.9";
++  name = "goffice-0.10.12";
  
    src = fetchurl {
-     url = "mirror://sourceforge/libpng/${name}.tar.xz";
--    sha256 = "1rz8v3cvy1zzpagxn91lj8swb9vf75rz3yyi18v7zb4jihgzh927";
-+    sha256 = "0jkdlmnvn72jwm94dp98pznm9fy7alvcr2zpfh2dgbr2n09vimy7";
+     url = "mirror://gnome/sources/goffice/0.10/${name}.tar.xz";
+-    sha256 = "0xc82hymhkdglnksd3r7405p39d5ym826rwaa7dfkps5crjwq8cg";
++    sha256 = "0vh0sdig5n8sxzh4xx82lm8y8d0jcdhc2ipb1kq02qs142zs74ff";
    };
  
-   propagatedBuildInputs = [ zlib ];
-diff --git a/pkgs/development/libraries/libpng/15.nix b/pkgs/development/libraries/libpng/15.nix
-index 8f62ef1e8dc9..153517986334 100644
---- a/pkgs/development/libraries/libpng/15.nix
-+++ b/pkgs/development/libraries/libpng/15.nix
-@@ -3,11 +3,11 @@
- assert zlib != null;
++  nativeBuildInputs = [ pkgconfig intltool ];
++
+   propagatedBuildInputs = [ # ToDo lasem library for MathML, opt. introspection?
+-    pkgconfig intltool bzip2 glib gdk_pixbuf gtk3
+-    libgsf libxml2 cairo pango librsvg libspectre
++    glib gtk3 libxml2 cairo pango libgsf
+   ];
  
- stdenv.mkDerivation rec {
--  name = "libpng-1.5.15";
-+  name = "libpng-1.5.18";
++  buildInputs = [ libxslt librsvg ];
++
++  enableParallelBuilding = true;
+   doCheck = true;
  
-   src = fetchurl {
-     url = "mirror://sourceforge/libpng/${name}.tar.xz";
--    sha256 = "1iaplghmv5qhd4dgwfymhp42sh27vz6s2107jk698xm57z2v9hwm";
-+    sha256 = "119m71p60iq3yn2n8ckl4j4cxvbpddj6sgdpa6g05jzyg7vw54y0";
-   };
- 
-   propagatedBuildInputs = [ zlib ];
+   meta = {
