@@ -1,37 +1,38 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "Pascal Wittmann" <mail@pascal-wittmann.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] libpng: update 1.6.9 -> .10 to fix CVE-2014-0333
-Date: Wed, 12 Mar 2014 16:59:04 +0000
-Message-ID: <1931.patch.777fae2aee3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] Update logcheck from 1.3.15 to 1.3.16
+Date: Wed, 12 Mar 2014 16:59:05 +0000
+Message-ID: <1931.patch.d804ec2c8cc8@nixpkgs.nixlore.dev>
 In-Reply-To: <1931@nixpkgs.nixlore.dev>
 References: <1931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1931/commits/777fae2aee3ddbb46710e02ccdde4c0e8030c7cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1931/commits/d804ec2c8cc8d8d43a6d32fc7221616117fea688
 X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libpng/default.nix | 6 +++---
+ pkgs/tools/system/logcheck/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/libpng/default.nix b/pkgs/development/libraries/libpng/default.nix
-index c1655bf7f2bd..52aaeaf93a46 100644
---- a/pkgs/development/libraries/libpng/default.nix
-+++ b/pkgs/development/libraries/libpng/default.nix
-@@ -3,11 +3,11 @@
- assert zlib != null;
+diff --git a/pkgs/tools/system/logcheck/default.nix b/pkgs/tools/system/logcheck/default.nix
+index 7d15ade348cf..208ff837b346 100644
+--- a/pkgs/tools/system/logcheck/default.nix
++++ b/pkgs/tools/system/logcheck/default.nix
+@@ -2,12 +2,12 @@
  
- let
--  version = "1.6.9";
--  sha256 = "0ji7488fp08b3xa6605zzghzpxawkhhg6jbqzrdw2y38zrvadqzx";
-+  version = "1.6.10";
-+  sha256 = "0mjsfxc18478y1jxrs3snmx7mvckmghvki9gfhmhl49n1vyz00s0";
-   patch_src = fetchurl {
-     url = "mirror://sourceforge/libpng-apng/libpng-${version}-apng.patch.gz";
--    sha256 = "0l61y6b03avyxrx8c72x8m73j3b8mj0wx80wdl6w82wgnr2fw4x1";
-+    sha256 = "0512q27c26ajzqm2qzmmc7q1frj7cjylls2hxy3y3wg2r6ryizw8";
+ stdenv.mkDerivation rec {
+   _name   = "logcheck";
+-  version = "1.3.15";
++  version = "1.3.16";
+   name    = "${_name}-${version}";
+ 
+   src = fetchurl {
+-    url = "mirror://debian/pool/main/l/${_name}/${_name}_${version}.tar.gz";
+-    sha256 = "1rdrs12hkm5i5yyz89a6cwhf4fzjkbcd4q4zy6sk148aji9lg6xj";
++    url = "mirror://debian/pool/main/l/${_name}/${_name}_${version}.tar.xz";
++    sha256 = "1rmq4s2fj86226ncw2kdjvjbi29375gd7vdq62fsbjxm4m6nzsiy";
    };
-   whenPatched = stdenv.lib.optionalString apngSupport;
  
+   preConfigure = ''
