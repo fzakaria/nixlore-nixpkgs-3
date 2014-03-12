@@ -1,17 +1,54 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "Thomas Bereknyei" <tomberek@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] UID/GID fix for kippo
-Date: Wed, 12 Mar 2014 07:35:30 +0000
-Message-ID: <1926@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] UID/GID fix for kippo
+Date: Wed, 12 Mar 2014 07:35:31 +0000
+Message-ID: <1926.patch.a2353866a82c@nixpkgs.nixlore.dev>
+In-Reply-To: <1926@nixpkgs.nixlore.dev>
+References: <1926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1926/commits/a2353866a82c4233bb79beda2019eda5e2fad03d
 X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure why trying the same thing as https://github.com/NixOS/nixpkgs/blob/db12d783ffd753145119c22a34ca5945e9a7a4ce/nixos/modules/services/monitoring/munin.nix and https://github.com/NixOS/nixpkgs/blob/f21abed131198355b7623613472dd30330155d28/nixos/modules/services/misc/dictd.nix with config.ids.uids.kippo does not work.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/1926
-base-commit: a3bf4df6e439932b46569b130424e548fbf20cf1
+ nixos/modules/misc/ids.nix                  | 2 ++
+ nixos/modules/services/networking/kippo.nix | 3 ++-
+ 2 files changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+index e50819d6d001..ad344dfbc110 100644
+--- a/nixos/modules/misc/ids.nix
++++ b/nixos/modules/misc/ids.nix
+@@ -116,6 +116,7 @@
+       dictd = 105;
+       couchdb = 106;
+       searx = 107;
++      kippo = 108;
+ 
+       # When adding a uid, make sure it doesn't match an existing gid.
+ 
+@@ -210,6 +211,7 @@
+       dictd = 105;
+       couchdb = 106;
+       searx = 107;
++      kippo = 108;
+ 
+       # When adding a gid, make sure it doesn't match an existing uid.
+ 
+diff --git a/nixos/modules/services/networking/kippo.nix b/nixos/modules/services/networking/kippo.nix
+index 76dd66013ba7..164c38940f77 100644
+--- a/nixos/modules/services/networking/kippo.nix
++++ b/nixos/modules/services/networking/kippo.nix
+@@ -76,8 +76,9 @@ rec {
+     users.extraUsers = singleton {
+       name = "kippo";
+       description = "kippo web server privilege separation user";
++      uid = 108; # why does config.ids.uids.kippo give an error?
+     };
+-    users.extraGroups = singleton { name = "kippo"; };
++    users.extraGroups = singleton { name = "kippo";gid=108; };
+ 
+     systemd.services.kippo = with pkgs; {
+       description = "Kippo Web Server";
