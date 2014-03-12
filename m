@@ -1,39 +1,33 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] haskell-hsini: update to version 0.3.1
-Date: Wed, 12 Mar 2014 16:58:35 +0000
-Message-ID: <1931.patch.dcb705ed62e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] haskell-network-conduit: update to version 1.0.4
+Date: Wed, 12 Mar 2014 16:58:36 +0000
+Message-ID: <1931.patch.3267f1ee048f@nixpkgs.nixlore.dev>
 In-Reply-To: <1931@nixpkgs.nixlore.dev>
 References: <1931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1931/commits/dcb705ed62e5aa39017016e99fc7a3e2dedcd408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1931/commits/3267f1ee048f1b9de7a91d53200250c50fd8a581
 X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/haskell/hsini/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ .../development/libraries/haskell/network-conduit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/haskell/hsini/default.nix b/pkgs/development/libraries/haskell/hsini/default.nix
-index 45e03ad71441..73368a1dd6cf 100644
---- a/pkgs/development/libraries/haskell/hsini/default.nix
-+++ b/pkgs/development/libraries/haskell/hsini/default.nix
-@@ -4,14 +4,13 @@
+diff --git a/pkgs/development/libraries/haskell/network-conduit/default.nix b/pkgs/development/libraries/haskell/network-conduit/default.nix
+index 63dbaec80fd1..c2f00b68f8f1 100644
+--- a/pkgs/development/libraries/haskell/network-conduit/default.nix
++++ b/pkgs/development/libraries/haskell/network-conduit/default.nix
+@@ -3,8 +3,8 @@
  
  cabal.mkDerivation (self: {
-   pname = "hsini";
--  version = "0.2";
--  sha256 = "0d9dhzaw2v9r0hb4lywzw4f0inijbcw5brc5dh45zfkalmn3aqam";
-+  version = "0.3.1";
-+  sha256 = "06cys4i1nsic13dkp5jgammm3qykzizlnp6wdka2vl699rvnzaaf";
-   buildDepends = [ mtl parsec ];
-   testDepends = [
-     HUnit mtl parsec QuickCheck testFramework testFrameworkHunit
-     testFrameworkQuickcheck2 testFrameworkTh
+   pname = "network-conduit";
+-  version = "1.0.3";
+-  sha256 = "0l5r0iws4zbqvkb2nlzxq0zspaz9vhl2a5r43jrxh4cvqb6lbn3q";
++  version = "1.0.4";
++  sha256 = "1a7p3gs0rczx0rhz27410rr6fzy3l0nsj6kk5wi0nqvqfyh7jb9c";
+   buildDepends = [
+     conduit liftedBase monadControl network transformers
    ];
--  doCheck = false;
-   meta = {
-     description = "Package for user configuration files (INI)";
-     license = self.stdenv.lib.licenses.bsd3;
