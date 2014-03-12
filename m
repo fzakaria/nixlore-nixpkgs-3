@@ -1,57 +1,37 @@
 From: "Evgeny Egorochkin" <phreedom@yandex.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] socat: update from 1.7.2.3 to 1.7.2.4
-Date: Wed, 12 Mar 2014 16:58:31 +0000
-Message-ID: <1931.patch.05b667d619e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] telepathy_farstream: update from 0.6.0 to 0.6.1
+Date: Wed, 12 Mar 2014 16:58:32 +0000
+Message-ID: <1931.patch.1836981fe579@nixpkgs.nixlore.dev>
 In-Reply-To: <1931@nixpkgs.nixlore.dev>
 References: <1931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1931/commits/05b667d619e905894f5d76d996463e85b6314fd5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1931/commits/1836981fe579611f9a0cd3ea33c9b971b1f49c54
 X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/socat/2.x.nix     | 1 +
- pkgs/tools/networking/socat/default.nix | 5 +++--
- 2 files changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/telepathy/farstream/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/socat/2.x.nix b/pkgs/tools/networking/socat/2.x.nix
-index 885f2d005d8a..74b9b1bdf6aa 100644
---- a/pkgs/tools/networking/socat/2.x.nix
-+++ b/pkgs/tools/networking/socat/2.x.nix
-@@ -13,6 +13,7 @@ stdenv.mkDerivation rec {
-   meta = {
-     description = "A utility for bidirectional data transfer between two independent data channels";
-     homepage = http://www.dest-unreach.org/socat/;
-+    repositories.git = git://repo.or.cz/socat.git;
-     platforms = stdenv.lib.platforms.linux;
-     license = stdenv.lib.licenses.gpl2;
-     maintainers = stdenv.lib.maintainers.eelco;
-diff --git a/pkgs/tools/networking/socat/default.nix b/pkgs/tools/networking/socat/default.nix
-index 8e2f9449090c..7da82796b1cf 100644
---- a/pkgs/tools/networking/socat/default.nix
-+++ b/pkgs/tools/networking/socat/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, openssl }:
+diff --git a/pkgs/development/libraries/telepathy/farstream/default.nix b/pkgs/development/libraries/telepathy/farstream/default.nix
+index e41bd9fdb02c..a5185689ee0a 100644
+--- a/pkgs/development/libraries/telepathy/farstream/default.nix
++++ b/pkgs/development/libraries/telepathy/farstream/default.nix
+@@ -2,12 +2,12 @@
+ , pkgconfig, libxslt, python, gstreamer, gst_python, pygobject }:
  
  stdenv.mkDerivation rec {
--  name = "socat-1.7.2.3";
-+  name = "socat-1.7.2.4";
+-  name = "${pname}-0.6.0";
++  name = "${pname}-0.6.1";
+   pname = "telepathy-farstream";
  
    src = fetchurl {
-     url = "http://www.dest-unreach.org/socat/download/${name}.tar.bz2";
--    sha256 = "1l5ajqwfpxy35mvqlihzncmfngn61k7in51wkvd8q4vvmxaar605";
-+    sha256 = "028yjka2zr6j1i8pmfmvzqki8ajczdl1hnry1x31xbbg3j83jxsb";
+     url = "http://telepathy.freedesktop.org/releases/${pname}/${name}.tar.gz";
+-    sha256 = "04v414jij2ba71krk7vh4avsz07sfp5w38dmvjwig5isdygy0905";
++    sha256 = "0ia8nldxxan1cvplr62aicjhfcrm27s3qyk0x46c8q0fmqvnzlm3";
    };
  
-   buildInputs = [ openssl ];
-@@ -13,6 +13,7 @@ stdenv.mkDerivation rec {
-   meta = {
-     description = "A utility for bidirectional data transfer between two independent data channels";
-     homepage = http://www.dest-unreach.org/socat/;
-+    repositories.git = git://repo.or.cz/socat.git;
-     platforms = stdenv.lib.platforms.linux;
-     license = stdenv.lib.licenses.gpl2;
-     maintainers = stdenv.lib.maintainers.eelco;
+   buildInputs = [ gst_plugins_base gst_python pygobject ];
