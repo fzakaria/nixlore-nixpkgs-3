@@ -1,51 +1,38 @@
-From: "Shea Levy" <shea@shealevy.com>
+From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] firewall: Allow setting rate limits for pings
-Date: Wed, 12 Mar 2014 16:58:01 +0000
-Message-ID: <1931.patch.a0d574f19b2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] st: Add builtInput for pkgconfig
+Date: Wed, 12 Mar 2014 16:58:02 +0000
+Message-ID: <1931.patch.eab6846468b8@nixpkgs.nixlore.dev>
 In-Reply-To: <1931@nixpkgs.nixlore.dev>
 References: <1931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1931/commits/a0d574f19b2ea3fecb539842ea9d64aca861f085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1931/commits/eab6846468b848e0c724ac32730195bf77c4d7c3
 X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+During the build process st fails to find pkg-config. This does not throw a fatal error but it should be included during build time.
 ---
- nixos/modules/services/networking/firewall.nix | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+ pkgs/applications/misc/st/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/networking/firewall.nix b/nixos/modules/services/networking/firewall.nix
-index babde3e942b3..07e05fa6d051 100644
---- a/nixos/modules/services/networking/firewall.nix
-+++ b/nixos/modules/services/networking/firewall.nix
-@@ -171,6 +171,17 @@ in
-         '';
-     };
+diff --git a/pkgs/applications/misc/st/default.nix b/pkgs/applications/misc/st/default.nix
+index 41575ce35a69..fda89f1cd3dd 100644
+--- a/pkgs/applications/misc/st/default.nix
++++ b/pkgs/applications/misc/st/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, writeText, libX11, ncurses, libXext, libXft, fontconfig
++{ stdenv, fetchurl, pkgconfig, writeText, libX11, ncurses, libXext, libXft, fontconfig
+ , conf? null}:
  
-+    networking.firewall.pingLimit = mkOption {
-+      default = null;
-+      type = types.nullOr (types.separatedString " ");
-+      description =
-+        ''
-+          If pings are allowed, this allows setting rate limits
-+          on them. If non-null, this option should be in the form
-+          of flags like "-limit 1/minute -limit-burst 5"
-+        '';
-+    };
-+
-     networking.firewall.checkReversePath = mkOption {
-       default = kernelHasRPFilter;
-       type = types.bool;
-@@ -375,7 +386,9 @@ in
+ with stdenv.lib;
+@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
+   configFile = optionalString (conf!=null) (writeText "config.def.h" conf);
+   preBuild = optionalString (conf!=null) "cp ${configFile} config.def.h";
+   
+-  buildInputs = [ libX11 ncurses libXext libXft fontconfig ];
++  buildInputs = [ pkgconfig libX11 ncurses libXext libXft fontconfig ];
  
-             # Optionally respond to ICMPv4 pings.
-             ${optionalString cfg.allowPing ''
--              iptables -A nixos-fw -p icmp --icmp-type echo-request -j nixos-fw-accept
-+              iptables -A nixos-fw -p icmp --icmp-type echo-request ${optionalString (cfg.pingLimit != null)
-+                "-m limit ${cfg.pingLimit} "
-+              }-j nixos-fw-accept
-             ''}
+   NIX_LDFLAGS = "-lfontconfig";
  
-             # Accept all ICMPv6 messages except redirects and node
