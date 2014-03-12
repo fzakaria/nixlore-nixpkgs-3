@@ -1,34 +1,35 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/47] bzip2/cross: Patch out erroneous path separator.
-Date: Wed, 12 Mar 2014 12:44:47 +0000
-Message-ID: <1928.patch.423be7712bb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/47] mingw-w64: Fix typo in preConfigure hook.
+Date: Wed, 12 Mar 2014 12:44:48 +0000
+Message-ID: <1928.patch.4fde72c7d64c@nixpkgs.nixlore.dev>
 In-Reply-To: <1928@nixpkgs.nixlore.dev>
 References: <1928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1928/commits/423be7712bb710f10f2eb8198bae97e5aeb5f1fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1928/commits/4fde72c7d64c78de2e41ba91153cebb907e63100
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure why this even got into the upstream release, as _all_ other
-includes use forward slashes.
+D'oh, no wonder the headers are of almost the same size as the main
+package.
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- pkgs/tools/compression/bzip2/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/os-specific/windows/mingw-w64/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/compression/bzip2/default.nix b/pkgs/tools/compression/bzip2/default.nix
-index a431cd30a21f..55fca6ca3cb9 100644
---- a/pkgs/tools/compression/bzip2/default.nix
-+++ b/pkgs/tools/compression/bzip2/default.nix
-@@ -14,6 +14,7 @@ stdenv.mkDerivation {
- 
-   crossAttrs = {
-     patchPhase = ''
-+      sed -i -e '/<sys\\stat\.h>/s|\\|/|' bzip2.c
-       sed -i -e 's/CC=gcc/CC=${stdenv.cross.config}-gcc/' \
-         -e 's/AR=ar/AR=${stdenv.cross.config}-ar/' \
-         -e 's/RANLIB=ranlib/RANLIB=${stdenv.cross.config}-ranlib/' \
+diff --git a/pkgs/os-specific/windows/mingw-w64/default.nix b/pkgs/os-specific/windows/mingw-w64/default.nix
+index 0d7beb532fe7..f1c509a50984 100644
+--- a/pkgs/os-specific/windows/mingw-w64/default.nix
++++ b/pkgs/os-specific/windows/mingw-w64/default.nix
+@@ -13,7 +13,7 @@ stdenv.mkDerivation (rec {
+ } //
+ (if onlyHeaders then {
+   name = name + "-headers";
+-  preConfingure = ''
++  preConfigure = ''
+     cd mingw-w64-headers
+   '';
+   configureFlags = "--without-crt --host=x86_64-w64-mingw32";
