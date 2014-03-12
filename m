@@ -1,54 +1,42 @@
-From: "Thomas Bereknyei" <tomberek@gmail.com>
+From: =?utf-8?q?=E5=AE=8B=E6=96=87=E6=AD=A6?= <iyzsong@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] UID/GID fix for kippo
-Date: Wed, 12 Mar 2014 16:58:03 +0000
-Message-ID: <1931.patch.4e0f9d7d240b@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] noweb: some fixes
+Date: Wed, 12 Mar 2014 16:58:04 +0000
+Message-ID: <1931.patch.f10137c548dd@nixpkgs.nixlore.dev>
 In-Reply-To: <1931@nixpkgs.nixlore.dev>
 References: <1931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1931/commits/4e0f9d7d240baf0d47efc86371687b27fa653acd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1931/commits/f10137c548ddb9c874121331278fd6899d589021
 X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+install libs to $out/lib/noweb
+don't sed on binaries, eg markup
 ---
- nixos/modules/misc/ids.nix                  | 2 ++
- nixos/modules/services/networking/kippo.nix | 3 ++-
- 2 files changed, 4 insertions(+), 1 deletion(-)
+ .../tools/literate-programming/noweb/default.nix            | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
-index e50819d6d001..ad344dfbc110 100644
---- a/nixos/modules/misc/ids.nix
-+++ b/nixos/modules/misc/ids.nix
-@@ -116,6 +116,7 @@
-       dictd = 105;
-       couchdb = 106;
-       searx = 107;
-+      kippo = 108;
- 
-       # When adding a uid, make sure it doesn't match an existing gid.
- 
-@@ -210,6 +211,7 @@
-       dictd = 105;
-       couchdb = 106;
-       searx = 107;
-+      kippo = 108;
- 
-       # When adding a gid, make sure it doesn't match an existing uid.
- 
-diff --git a/nixos/modules/services/networking/kippo.nix b/nixos/modules/services/networking/kippo.nix
-index 76dd66013ba7..164c38940f77 100644
---- a/nixos/modules/services/networking/kippo.nix
-+++ b/nixos/modules/services/networking/kippo.nix
-@@ -76,8 +76,9 @@ rec {
-     users.extraUsers = singleton {
-       name = "kippo";
-       description = "kippo web server privilege separation user";
-+      uid = 108; # why does config.ids.uids.kippo give an error?
-     };
--    users.extraGroups = singleton { name = "kippo"; };
-+    users.extraGroups = singleton { name = "kippo";gid=108; };
- 
-     systemd.services.kippo = with pkgs; {
-       description = "Kippo Web Server";
+diff --git a/pkgs/development/tools/literate-programming/noweb/default.nix b/pkgs/development/tools/literate-programming/noweb/default.nix
+index c173010928dc..291bc29e1b70 100644
+--- a/pkgs/development/tools/literate-programming/noweb/default.nix
++++ b/pkgs/development/tools/literate-programming/noweb/default.nix
+@@ -9,13 +9,15 @@ stdenv.mkDerivation {
+     sha256 = "10hdd6mrk26kyh4bnng4ah5h1pnanhsrhqa7qwqy6dyv3rng44y9";
+   };
+   preBuild = ''
++    ensureDir $out/lib/noweb
+     cd src
+-    makeFlags="BIN=$out/bin LIB=$out/lib MAN=$out/share/man TEXINPUTS=$out/share/texmf/tex/latex"
++    makeFlags="BIN=$out/bin LIB=$out/lib/noweb MAN=$out/share/man TEXINPUTS=$out/share/texmf/tex/latex"
+   '';
+   preInstall=''mkdir -p $out/share/texmf/tex/latex'';
+   postInstall= ''
+     substituteInPlace $out/bin/cpif --replace "PATH=/bin:/usr/bin" ""
+-    for f in $out/bin/{noweb,nountangle,noroots,noroff,noindex} $out/lib/*; do
++    for f in $out/bin/{noweb,nountangle,noroots,noroff,noindex} \
++             $out/lib/noweb/{toroff,btdefn,totex,pipedoc,noidx,unmarkup,toascii,tohtml,emptydefn}; do
+       substituteInPlace $f --replace "nawk" "${gawk}/bin/awk"
+     done
+   '';
