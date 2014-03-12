@@ -1,31 +1,35 @@
-From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
+From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] Don't enable Flash by default in the Firefox wrapper
-Date: Wed, 12 Mar 2014 16:59:20 +0000
-Message-ID: <1931.patch.6110f51c40bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] Fix alsa-utils
+Date: Wed, 12 Mar 2014 16:59:21 +0000
+Message-ID: <1931.patch.0763eab16a3b@nixpkgs.nixlore.dev>
 In-Reply-To: <1931@nixpkgs.nixlore.dev>
 References: <1931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1931/commits/6110f51c40bcdef27815e4f22219ae2c6b6630e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1931/commits/0763eab16a3b7206c3122b80e3f9c32f8a11bbca
 X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/os-specific/linux/alsa-utils/default.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 743bfcf31506..53dd089e6181 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9234,7 +9234,7 @@ let
-     , icon ? "${browser}/lib/${browser.name}/icons/mozicon128.png" }:
-     let
-       cfg = stdenv.lib.attrByPath [ browserName ] {} config;
--      enableAdobeFlash = cfg.enableAdobeFlash or true;
-+      enableAdobeFlash = cfg.enableAdobeFlash or false;
-       enableGnash = cfg.enableGnash or false;
-     in
-     import ../applications/networking/browsers/firefox/wrapper.nix {
+diff --git a/pkgs/os-specific/linux/alsa-utils/default.nix b/pkgs/os-specific/linux/alsa-utils/default.nix
+index e675072975d3..6167696f336c 100644
+--- a/pkgs/os-specific/linux/alsa-utils/default.nix
++++ b/pkgs/os-specific/linux/alsa-utils/default.nix
+@@ -16,12 +16,6 @@ stdenv.mkDerivation rec {
+ 
+   installFlags = "ASOUND_STATE_DIR=$(TMPDIR)/dummy";
+ 
+-  preConfigure =
+-    ''
+-      # Ensure that ‘90-alsa-restore.rules.in’ gets rebuilt.
+-      rm alsactl/90-alsa-restore.rules
+-    '';
+-
+   meta = {
+     homepage = http://www.alsa-project.org/;
+     description = "ALSA, the Advanced Linux Sound Architecture utils";
