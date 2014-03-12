@@ -1,45 +1,35 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/47] tzdata: Provide lib as an additional output.
-Date: Wed, 12 Mar 2014 12:45:02 +0000
-Message-ID: <1928.patch.46e90f76c6d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/47] gcc-4.8: Add ObjC and ObjC++ support for Darwin.
+Date: Wed, 12 Mar 2014 12:45:03 +0000
+Message-ID: <1928.patch.a9ef42f33ca4@nixpkgs.nixlore.dev>
 In-Reply-To: <1928@nixpkgs.nixlore.dev>
 References: <1928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1928/commits/46e90f76c6d73a8ecd33cb8e3bfaff50b20f32e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1928/commits/a9ef42f33ca4ea209c810ee42bf801eb485c68ad
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We're already using tzcode inside tzdata, so let's make it available as
-an output here. The reason we need it is in order to compile OpenCFLite.
+Cross-compiling stuff against Mac OS X's CoreFoundation won't work
+without ObjC support, and we don't want to compile commandline utilities
+only, right?
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- pkgs/data/misc/tzdata/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/development/compilers/gcc/4.8/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/data/misc/tzdata/default.nix b/pkgs/data/misc/tzdata/default.nix
-index da043da09678..57b1dddbda55 100644
---- a/pkgs/data/misc/tzdata/default.nix
-+++ b/pkgs/data/misc/tzdata/default.nix
-@@ -17,13 +17,17 @@ stdenv.mkDerivation rec {
-     ];
- 
-   sourceRoot = ".";
-+  outputs = [ "out" "lib" ];
- 
--  makeFlags = "TOPDIR=$(out) TZDIR=$(out)/share/zoneinfo ETCDIR=$(TMPDIR)/etc LIBDIR=$(TMPDIR)/lib MANDIR=$(TMPDIR)/man AWK=awk";
-+  makeFlags = "TOPDIR=$(out) TZDIR=$(out)/share/zoneinfo ETCDIR=$(TMPDIR)/etc LIBDIR=$(lib)/lib MANDIR=$(TMPDIR)/man AWK=awk";
- 
-   postInstall =
-     ''
-       mv $out/share/zoneinfo-posix $out/share/zoneinfo/posix
-       mv $out/share/zoneinfo-leaps $out/share/zoneinfo/right
-+
-+      ensureDir "$lib/include"
-+      cp tzfile.h "$lib/include/tzfile.h"
-     '';
- 
-   meta = {
+diff --git a/pkgs/development/compilers/gcc/4.8/default.nix b/pkgs/development/compilers/gcc/4.8/default.nix
+index 8a8a80c090ad..92bfdb683bb5 100644
+--- a/pkgs/development/compilers/gcc/4.8/default.nix
++++ b/pkgs/development/compilers/gcc/4.8/default.nix
+@@ -352,6 +352,7 @@ stdenv.mkDerivation ({
+         ++ optional langAda      "ada"
+         ++ optional langVhdl     "vhdl"
+         ++ optional langGo       "go"
++        ++ optionals crossDarwin [ "objc" "obj-c++" ]
+         )
+       )
+     }
