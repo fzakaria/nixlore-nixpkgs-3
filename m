@@ -1,28 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] GIO_EXTRA_MODULES option as a list of paths
-Date: Wed, 12 Mar 2014 22:43:40 +0000
-Message-ID: <1929.c37478435@nixpkgs.nixlore.dev>
-In-Reply-To: <1929@nixpkgs.nixlore.dev>
-References: <1929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages: shellHook, globally override prefix, so development of other packages is possible
+Date: Wed, 12 Mar 2014 23:06:18 +0000
+Message-ID: <1934.c37480369@nixpkgs.nixlore.dev>
+In-Reply-To: <1934@nixpkgs.nixlore.dev>
+References: <1934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1929#issuecomment-37478435
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1934#issuecomment-37480369
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another issue with the current setup is that one cannot install both Xfce4 and GNOME3:
-
-```
-services.xserver.desktopManager.xfce.enable = true;
-services.xserver.desktopManager.gnome3.enable = true;
-```
-
-gives the error:
-
-```
-error: user-thrown exception: The option `environment.variables.GIO_EXTRA_MODULES' is defined multiple times, in `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs/nixos/modules/services/x11/desktop-managers/gnome3.nix' and `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs/nixos/modules/services/x11/desktop-managers/xfce.nix'.
-```
-
-I think this is a bug that may be fixed with this PR.
+Explain the question? When i use setuphook i usually don't want to develop only main package, but also packages it depends on. I don't want to allways write prefix, so this helps me a lot and makes everything automagically work, but well yeah with a cost, different distutils-cfg for every package. So don't merge this(it doest not scale), but please merge only changes to this file: `pkgs/development/python-modules/distutils-cfg/default.nix`, so i can override distutils-cfg config entierly and make required changes in my packages to make this work :)
