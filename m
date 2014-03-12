@@ -1,72 +1,49 @@
-From: "Domen Kozar" <domen@dev.si>
+From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] pythonPackages.gevent-socketio: add
-Date: Wed, 12 Mar 2014 16:58:21 +0000
-Message-ID: <1931.patch.64b91b6cf9ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] autovt@.service really has to be a symlink
+Date: Wed, 12 Mar 2014 16:58:22 +0000
+Message-ID: <1931.patch.dbb795545686@nixpkgs.nixlore.dev>
 In-Reply-To: <1931@nixpkgs.nixlore.dev>
 References: <1931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1931/commits/64b91b6cf9abaad6949c737d263b20996cceb8f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1931/commits/dbb7955456862ada4462c91a69c8909c676e4c5f
 X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 35 ++++++++++++++++++++++++++++++
- 1 file changed, 35 insertions(+)
+ nixos/modules/services/ttys/kmscon.nix | 6 +++++-
+ nixos/modules/system/boot/systemd.nix  | 2 +-
+ 2 files changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5feec7c62553..2ec6d251cf42 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3025,7 +3025,32 @@ rec {
-       maintainers = [ maintainers.bjornfor ];
+diff --git a/nixos/modules/services/ttys/kmscon.nix b/nixos/modules/services/ttys/kmscon.nix
+index 4bbc42593278..70555e5d8825 100644
+--- a/nixos/modules/services/ttys/kmscon.nix
++++ b/nixos/modules/services/ttys/kmscon.nix
+@@ -63,7 +63,11 @@ in {
+       X-RestartIfChanged=false
+     '';
+ 
+-    systemd.services."autovt@".baseUnit = "${config.systemd.units."kmsconvt@.service".unit}/kmsconvt@.service";
++    systemd.units."autovt@.service".unit = pkgs.runCommand "unit" { }
++        ''
++          mkdir -p $out
++          ln -s ${config.systemd.units."kmsconvt@.service".unit}/kmsconvt@.service $out/autovt@.service
++        '';
+ 
+     systemd.services.systemd-vconsole-setup.restartIfChanged = false;
+ 
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index 3b4e06e3ad6b..3f92489b866a 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -424,7 +424,7 @@ in
+             };
+           };
+           config = {
+-            unit = makeUnit name config;
++            unit = mkDefault (makeUnit name config);
+           };
+         };
      };
-   };
-+  
-+  
-+  gevent-socketio = buildPythonPackage rec {
-+    name = "gevent-socketio-0.3.6";
-+
-+    src = fetchurl {
-+      url = "https://pypi.python.org/packages/source/g/gevent-socketio/${name}.tar.gz";
-+      sha256 = "1zra86hg2l1jcpl9nsnqagy3nl3akws8bvrbpgdxk15x7ywllfak";
-+    };
-+
-+    buildInputs = [ versiontools gevent-websocket mock pytest ];
-+    propagatedBuildInputs = [ gevent ];
-+
-+  };
-+  
-+  gevent-websocket = buildPythonPackage rec {
-+    name = "gevent-websocket-0.9.3";
-+
-+    src = fetchurl {
-+      url = "https://pypi.python.org/packages/source/g/gevent-websocket/${name}.tar.gz";
-+      sha256 = "07rqwfpbv13mk6gg8mf0bmvcf6siyffjpgai1xd8ky7r801j4xb4";
-+    };
- 
-+    propagatedBuildInputs = [ gevent ];
-+
-+  };
- 
-   genzshcomp = buildPythonPackage {
-     name = "genzshcomp-0.5.1";
-@@ -8472,6 +8497,16 @@ rec {
-       maintainers = [ stdenv.lib.maintainers.rickynils ];
-     };
-   };
-+  
-+  versiontools = buildPythonPackage rec {
-+    name = "versiontools-1.9.1";
-+
-+    src = fetchurl {
-+      url = "https://pypi.python.org/packages/source/v/versiontools/${name}.tar.gz";
-+      sha256 = "1xhl6kl7f4srgnw6zw4lr8j2z5vmrbaa83nzn2c9r2m1hwl36sd9";
-+    };
-+
-+  };
- 
-   graphite_web = buildPythonPackage rec {
-     name = "graphite-web-${version}";
