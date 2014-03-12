@@ -1,74 +1,57 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/47] cctools-port: Pass through wrapped XCToolchain.
-Date: Wed, 12 Mar 2014 12:45:07 +0000
-Message-ID: <1928.patch.3940b219882f@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/47] lua5.2/cross: Fix build for Darwin.
+Date: Wed, 12 Mar 2014 12:45:08 +0000
+Message-ID: <1928.patch.745c47793054@nixpkgs.nixlore.dev>
 In-Reply-To: <1928@nixpkgs.nixlore.dev>
 References: <1928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1928/commits/3940b219882f873314cd36c261cf807e94fa5f3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1928/commits/745c4779305490816682bb95b319923d27c4a8fe
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At the moment, this includes only dyldinfo, dwarfdump and dsymutil, but
-we'll see whether we need more of these utilities later.
-
-Tho reason those are wrapped in cctools-port is because it is the
-binutils used to cross-compile for Mac OS X.
+The ld from cctools doesn't like the -soname argument, so let's strip it
+off for now until we have a binutils <-> cctools bridge.
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- pkgs/os-specific/darwin/cctools-port/default.nix | 11 ++++++++++-
- pkgs/top-level/all-packages.nix                  |  2 ++
- 2 files changed, 12 insertions(+), 1 deletion(-)
+ pkgs/development/interpreters/lua-5/5.2.nix | 24 +++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
 
-diff --git a/pkgs/os-specific/darwin/cctools-port/default.nix b/pkgs/os-specific/darwin/cctools-port/default.nix
-index 0d40409a9944..cdc259c1e2a0 100644
---- a/pkgs/os-specific/darwin/cctools-port/default.nix
-+++ b/pkgs/os-specific/darwin/cctools-port/default.nix
-@@ -1,5 +1,6 @@
- { stdenv, cross, fetchurl, autoconf, automake, libtool
- , libcxx, llvm, clang, openssl, libuuid
-+, maloader, makeWrapper, xctoolchain
- }:
+diff --git a/pkgs/development/interpreters/lua-5/5.2.nix b/pkgs/development/interpreters/lua-5/5.2.nix
+index 70ab0c3bdf8b..c496d14083e7 100644
+--- a/pkgs/development/interpreters/lua-5/5.2.nix
++++ b/pkgs/development/interpreters/lua-5/5.2.nix
+@@ -49,6 +49,30 @@ stdenv.mkDerivation rec {
+     EOF
+   '';
  
- stdenv.mkDerivation rec {
-@@ -13,7 +14,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   buildInputs = [
--    autoconf automake libtool libcxx llvm clang openssl libuuid
-+    autoconf automake libtool libcxx llvm clang openssl libuuid makeWrapper
-   ];
- 
-   patches = [ ./ld-rpath-nonfinal.patch ./ld-ignore-rpath-link.patch ];
-@@ -47,6 +48,14 @@ stdenv.mkDerivation rec {
-     "--target=${cross.config}"
-   ];
- 
-+  postInstall = ''
-+    for tool in dyldinfo dwarfdump dsymutil; do
-+      makeWrapper "${maloader}/bin/ld-mac" "$out/bin/${cross.config}-$tool" \
-+        --add-flags "${xctoolchain}/bin/$tool"
-+      ln -s "$out/bin/${cross.config}-$tool" "$out/bin/$tool"
-+    done
-+  '';
++  crossAttrs = let
++    isDarwin = stdenv.cross.libc == "libSystem";
++  in {
++    configurePhase = ''
++      makeFlagsArray=(
++        INSTALL_TOP=$out
++        INSTALL_MAN=$out/share/man/man1
++        CC=${stdenv.cross.config}-gcc
++        STRIP=:
++        RANLIB=${stdenv.cross.config}-ranlib
++        V=${majorVersion}
++        R=${version}
++        ${stdenv.lib.optionalString isDarwin ''
++        AR="${stdenv.cross.config}-ar rcu"
++        macosx
++        ''}
++      )
++    '';
++  } // stdenv.lib.optionalAttrs isDarwin {
++    postPatch = ''
++      sed -i -e 's/-Wl,-soname[^ ]* *//' src/Makefile
++    '';
++  };
 +
    meta = {
-     homepage = "http://www.opensource.apple.com/source/cctools/";
-     description = "Mac OS X Compiler Tools (cross-platform port)";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c6ea2cbc3fee..9109e1e59522 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6554,6 +6554,8 @@ let
-   darwin = rec {
-     cctools = forceNativeDrv (callPackage ../os-specific/darwin/cctools-port {
-       cross = assert crossSystem != null; crossSystem;
-+      inherit maloader;
-+      xctoolchain = xcode.toolchain;
-     });
- 
-     maloader = callPackage ../os-specific/darwin/maloader {
+     homepage = "http://www.lua.org";
+     description = "Powerful, fast, lightweight, embeddable scripting language";
