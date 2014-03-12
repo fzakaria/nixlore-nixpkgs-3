@@ -1,36 +1,57 @@
 From: "Evgeny Egorochkin" <phreedom@yandex.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] udisks2: update from 2.1.1 to 2.1.3, potentially fixes CVE-2014-0004
-Date: Wed, 12 Mar 2014 16:58:30 +0000
-Message-ID: <1931.patch.2827b5efd575@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] socat: update from 1.7.2.3 to 1.7.2.4
+Date: Wed, 12 Mar 2014 16:58:31 +0000
+Message-ID: <1931.patch.05b667d619e9@nixpkgs.nixlore.dev>
 In-Reply-To: <1931@nixpkgs.nixlore.dev>
 References: <1931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1931/commits/2827b5efd57585d454c6e3c80f81938c087fec66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1931/commits/05b667d619e905894f5d76d996463e85b6314fd5
 X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/udisks/2-default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/socat/2.x.nix     | 1 +
+ pkgs/tools/networking/socat/default.nix | 5 +++--
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/udisks/2-default.nix b/pkgs/os-specific/linux/udisks/2-default.nix
-index 537b17550da1..90272d8f0959 100644
---- a/pkgs/os-specific/linux/udisks/2-default.nix
-+++ b/pkgs/os-specific/linux/udisks/2-default.nix
-@@ -4,11 +4,11 @@
- }:
+diff --git a/pkgs/tools/networking/socat/2.x.nix b/pkgs/tools/networking/socat/2.x.nix
+index 885f2d005d8a..74b9b1bdf6aa 100644
+--- a/pkgs/tools/networking/socat/2.x.nix
++++ b/pkgs/tools/networking/socat/2.x.nix
+@@ -13,6 +13,7 @@ stdenv.mkDerivation rec {
+   meta = {
+     description = "A utility for bidirectional data transfer between two independent data channels";
+     homepage = http://www.dest-unreach.org/socat/;
++    repositories.git = git://repo.or.cz/socat.git;
+     platforms = stdenv.lib.platforms.linux;
+     license = stdenv.lib.licenses.gpl2;
+     maintainers = stdenv.lib.maintainers.eelco;
+diff --git a/pkgs/tools/networking/socat/default.nix b/pkgs/tools/networking/socat/default.nix
+index 8e2f9449090c..7da82796b1cf 100644
+--- a/pkgs/tools/networking/socat/default.nix
++++ b/pkgs/tools/networking/socat/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, openssl }:
  
  stdenv.mkDerivation rec {
--  name = "udisks-2.1.1";
-+  name = "udisks-2.1.3";
+-  name = "socat-1.7.2.3";
++  name = "socat-1.7.2.4";
  
    src = fetchurl {
-     url = "http://udisks.freedesktop.org/releases/${name}.tar.bz2";
--    sha256 = "1yw6h3l13y796adwgj6m4j3hijv58lgpf98mq24nn9da73zhjfq1";
-+    sha256 = "0bb3403pa23j317b7z9ikdigr6ll5cl93l4hiy4afjgfa7b2zjaw";
+     url = "http://www.dest-unreach.org/socat/download/${name}.tar.bz2";
+-    sha256 = "1l5ajqwfpxy35mvqlihzncmfngn61k7in51wkvd8q4vvmxaar605";
++    sha256 = "028yjka2zr6j1i8pmfmvzqki8ajczdl1hnry1x31xbbg3j83jxsb";
    };
  
-   patches = [ ./force-path.patch ];
+   buildInputs = [ openssl ];
+@@ -13,6 +13,7 @@ stdenv.mkDerivation rec {
+   meta = {
+     description = "A utility for bidirectional data transfer between two independent data channels";
+     homepage = http://www.dest-unreach.org/socat/;
++    repositories.git = git://repo.or.cz/socat.git;
+     platforms = stdenv.lib.platforms.linux;
+     license = stdenv.lib.licenses.gpl2;
+     maintainers = stdenv.lib.maintainers.eelco;
