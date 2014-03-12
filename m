@@ -1,69 +1,54 @@
 From: "Rickard Nilsson" <rickynils@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] New package: solr 4.7.0, a Java search platform
-Date: Wed, 12 Mar 2014 16:58:19 +0000
-Message-ID: <1931.patch.0645ddca821a@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] winstone NixOS module: Make it possible to set systemd service name
+Date: Wed, 12 Mar 2014 16:58:20 +0000
+Message-ID: <1931.patch.b497d13f7bd7@nixpkgs.nixlore.dev>
 In-Reply-To: <1931@nixpkgs.nixlore.dev>
 References: <1931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1931/commits/0645ddca821a9cce18f997ee4ec1ebb7d8d2d723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1931/commits/b497d13f7bd72056876609b37b4fcfd26457323a
 X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/search/solr/default.nix | 30 ++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix      |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/servers/search/solr/default.nix
+ nixos/modules/services/web-servers/winstone.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/search/solr/default.nix b/pkgs/servers/search/solr/default.nix
-new file mode 100644
-index 000000000000..443e7af71ad7
---- /dev/null
-+++ b/pkgs/servers/search/solr/default.nix
-@@ -0,0 +1,30 @@
-+{ stdenv, fetchurl }:
+diff --git a/nixos/modules/services/web-servers/winstone.nix b/nixos/modules/services/web-servers/winstone.nix
+index 8904745ed17c..33c7e7301182 100644
+--- a/nixos/modules/services/web-servers/winstone.nix
++++ b/nixos/modules/services/web-servers/winstone.nix
+@@ -13,6 +13,14 @@ let
+         internal = true;
+       };
+ 
++      serviceName = mkOption {
++        type = types.str;
++        description = ''
++          The name of the systemd service. By default, it is
++          derived from the winstone instance name.
++        '';
++      };
 +
-+stdenv.mkDerivation rec {
-+  name = "solr-${version}";
-+  version = "4.7.0";
-+
-+  src = fetchurl {
-+    url = "mirror://apache/lucene/solr/${version}/solr-${version}.tgz";
-+    sha256 = "0qm3pnhpfqjxdl0xiwffrcchp79q3ja5w5d278bkkxglc2y1y4xc";
-+  };
-+
-+  phases = [ "unpackPhase" "installPhase" ];
-+
-+  installPhase = ''
-+    mkdir -p $out/lib
-+    cp dist/${name}.war $out/lib/solr.war
-+    cp -r example/lib/ext $out/lib/ext
-+  '';
-+
-+  meta = {
-+    homepage = "https://lucene.apache.org/solr/";
-+    description = ''
-+      Open source enterprise search platform from the Apache Lucene project
-+    '';
-+    license = stdenv.lib.licenses.asl20;
-+    platforms = stdenv.lib.platforms.all;
-+    maintainers = [ stdenv.lib.maintainers.rickynils ];
-+  };
-+
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2dcffc41f3aa..c72a90bf9f68 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1906,6 +1906,8 @@ let
-     inherit (pkgsi686Linux.xlibs) libX11;
+       warFile = mkOption {
+         type = types.str;
+         description = ''
+@@ -72,6 +80,7 @@ let
+ 
+     config = {
+       workDir = mkDefault "/run/winstone/${name}";
++      serviceName = mkDefault "winstone-${name}";
+     };
    };
  
-+  solr = callPackage ../servers/search/solr { };
-+
-   sparsehash = callPackage ../development/libraries/sparsehash { };
+@@ -113,7 +122,7 @@ in {
  
-   stardict = callPackage ../applications/misc/stardict/stardict.nix {
+   config = mkIf (cfg != {}) {
+ 
+-    systemd.services = mapAttrs' (n: c: nameValuePair "winstone-${n}" (mkService c)) cfg;
++    systemd.services = mapAttrs' (n: c: nameValuePair c.serviceName (mkService c)) cfg;
+ 
+   };
+ 
