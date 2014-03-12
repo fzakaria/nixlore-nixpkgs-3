@@ -1,15 +1,15 @@
-From: "rickynils" <rickynils@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add php-fpm support
-Date: Tue, 11 Mar 2014 23:09:15 +0000
-Message-ID: <1890.c37357952@nixpkgs.nixlore.dev>
-In-Reply-To: <1890@nixpkgs.nixlore.dev>
-References: <1890@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] notbit: Add Package
+Date: Wed, 12 Mar 2014 06:41:57 +0000
+Message-ID: <1925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1890#issuecomment-37357952
-X-GitHub-Login: rickynils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1925
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have updated, simplified and verified https://github.com/NixOS/nixos/pull/16 in https://github.com/NixOS/nixpkgs/pull/1924
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1925
+base-commit: 4640a6b9db6dbe934df65fc204ad9e18cda403d9
