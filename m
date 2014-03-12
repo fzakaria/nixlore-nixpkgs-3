@@ -1,36 +1,32 @@
-From: "aszlig" <aszlig@redmoonstudios.org>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/47] gcc-cross-wrapper: Revert adding LD program name.
-Date: Wed, 12 Mar 2014 12:45:22 +0000
-Message-ID: <1928.patch.b25ac9ea5567@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/47] Unbreak channel (fix license attribute in python-packages.nix)
+Date: Wed, 12 Mar 2014 12:45:23 +0000
+Message-ID: <1928.patch.5cc4f3a260fa@nixpkgs.nixlore.dev>
 In-Reply-To: <1928@nixpkgs.nixlore.dev>
 References: <1928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1928/commits/b25ac9ea5567ea64c687c89111c26e1f5f1035b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1928/commits/5cc4f3a260fa5a1c11bd23772fbffd0c1430a29f
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit c5ab2bfd258501cbe5f440089039aff8e7595e3c.
-
-As mentioned in the previous commit, this is now no longer needed.
-
-Signed-off-by: aszlig <aszlig@redmoonstudios.org>
+(cherry picked from commit 844d246d2dd0b148d5a6c6fc8cb6a0b77b190a62)
 ---
- pkgs/build-support/gcc-cross-wrapper/setup-hook.sh | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/top-level/python-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/gcc-cross-wrapper/setup-hook.sh b/pkgs/build-support/gcc-cross-wrapper/setup-hook.sh
-index 497047a73b10..433d36ced434 100644
---- a/pkgs/build-support/gcc-cross-wrapper/setup-hook.sh
-+++ b/pkgs/build-support/gcc-cross-wrapper/setup-hook.sh
-@@ -70,8 +70,6 @@ fi
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index fae34f3747ac..f408b3170912 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8628,7 +8628,7 @@ rec {
+     meta = {
+       homepage = http://www.libvirt.org/;
+       description = "libvirt Python bindings";
+-      license = pkgs.lib.license.lgpl2;
++      license = pkgs.lib.licenses.lgpl2;
+     };
+   };
  
- if test "$dontSetConfigureCross" != "1"; then
-     configureFlags="$configureFlags --build=$system --host=$crossConfig"
--    # This is because -print-prog-name tries to search FHS paths.
--    configureFlags="$configureFlags LD=$crossConfig-ld"
- fi
- # Disabling the tests when cross compiling, as usually the tests are meant for
- # native compilations.
