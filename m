@@ -1,54 +1,72 @@
-From: "Rickard Nilsson" <rickynils@gmail.com>
+From: "Domen Kozar" <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] winstone NixOS module: Make it possible to set systemd service name
-Date: Wed, 12 Mar 2014 16:58:20 +0000
-Message-ID: <1931.patch.b497d13f7bd7@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] pythonPackages.gevent-socketio: add
+Date: Wed, 12 Mar 2014 16:58:21 +0000
+Message-ID: <1931.patch.64b91b6cf9ab@nixpkgs.nixlore.dev>
 In-Reply-To: <1931@nixpkgs.nixlore.dev>
 References: <1931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1931/commits/b497d13f7bd72056876609b37b4fcfd26457323a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1931/commits/64b91b6cf9abaad6949c737d263b20996cceb8f9
 X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-servers/winstone.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ pkgs/top-level/python-packages.nix | 35 ++++++++++++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
 
-diff --git a/nixos/modules/services/web-servers/winstone.nix b/nixos/modules/services/web-servers/winstone.nix
-index 8904745ed17c..33c7e7301182 100644
---- a/nixos/modules/services/web-servers/winstone.nix
-+++ b/nixos/modules/services/web-servers/winstone.nix
-@@ -13,6 +13,14 @@ let
-         internal = true;
-       };
- 
-+      serviceName = mkOption {
-+        type = types.str;
-+        description = ''
-+          The name of the systemd service. By default, it is
-+          derived from the winstone instance name.
-+        '';
-+      };
-+
-       warFile = mkOption {
-         type = types.str;
-         description = ''
-@@ -72,6 +80,7 @@ let
- 
-     config = {
-       workDir = mkDefault "/run/winstone/${name}";
-+      serviceName = mkDefault "winstone-${name}";
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5feec7c62553..2ec6d251cf42 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3025,7 +3025,32 @@ rec {
+       maintainers = [ maintainers.bjornfor ];
      };
    };
++  
++  
++  gevent-socketio = buildPythonPackage rec {
++    name = "gevent-socketio-0.3.6";
++
++    src = fetchurl {
++      url = "https://pypi.python.org/packages/source/g/gevent-socketio/${name}.tar.gz";
++      sha256 = "1zra86hg2l1jcpl9nsnqagy3nl3akws8bvrbpgdxk15x7ywllfak";
++    };
++
++    buildInputs = [ versiontools gevent-websocket mock pytest ];
++    propagatedBuildInputs = [ gevent ];
++
++  };
++  
++  gevent-websocket = buildPythonPackage rec {
++    name = "gevent-websocket-0.9.3";
++
++    src = fetchurl {
++      url = "https://pypi.python.org/packages/source/g/gevent-websocket/${name}.tar.gz";
++      sha256 = "07rqwfpbv13mk6gg8mf0bmvcf6siyffjpgai1xd8ky7r801j4xb4";
++    };
  
-@@ -113,7 +122,7 @@ in {
++    propagatedBuildInputs = [ gevent ];
++
++  };
  
-   config = mkIf (cfg != {}) {
- 
--    systemd.services = mapAttrs' (n: c: nameValuePair "winstone-${n}" (mkService c)) cfg;
-+    systemd.services = mapAttrs' (n: c: nameValuePair c.serviceName (mkService c)) cfg;
- 
+   genzshcomp = buildPythonPackage {
+     name = "genzshcomp-0.5.1";
+@@ -8472,6 +8497,16 @@ rec {
+       maintainers = [ stdenv.lib.maintainers.rickynils ];
+     };
    };
++  
++  versiontools = buildPythonPackage rec {
++    name = "versiontools-1.9.1";
++
++    src = fetchurl {
++      url = "https://pypi.python.org/packages/source/v/versiontools/${name}.tar.gz";
++      sha256 = "1xhl6kl7f4srgnw6zw4lr8j2z5vmrbaa83nzn2c9r2m1hwl36sd9";
++    };
++
++  };
  
+   graphite_web = buildPythonPackage rec {
+     name = "graphite-web-${version}";
