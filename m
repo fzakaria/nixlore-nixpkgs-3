@@ -1,36 +1,37 @@
 From: "Nixpkgs Monitor" <none@none>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] SDL2: update from 2.0.1 to 2.0.2
-Date: Wed, 12 Mar 2014 16:59:14 +0000
-Message-ID: <1931.patch.01cfb25d7862@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] SDL_ttf: update from 2.0.9 to 2.0.11
+Date: Wed, 12 Mar 2014 16:59:15 +0000
+Message-ID: <1931.patch.aaa744c946d6@nixpkgs.nixlore.dev>
 In-Reply-To: <1931@nixpkgs.nixlore.dev>
 References: <1931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1931/commits/01cfb25d786290faa3c57f554d9435918aaca9bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1931/commits/aaa744c946d699bcb330ec5c8125e2e8802ea465
 X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/SDL2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/SDL_ttf/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/SDL2/default.nix b/pkgs/development/libraries/SDL2/default.nix
-index c3b33dfaf620..6964d8ac8040 100644
---- a/pkgs/development/libraries/SDL2/default.nix
-+++ b/pkgs/development/libraries/SDL2/default.nix
-@@ -22,11 +22,11 @@ let
-       '';
- in
- stdenv.mkDerivation rec {
--  name = "SDL2-2.0.1";
-+  name = "SDL2-2.0.2";
+diff --git a/pkgs/development/libraries/SDL_ttf/default.nix b/pkgs/development/libraries/SDL_ttf/default.nix
+index 591a4bfbd6dd..696b6bd0ac8f 100644
+--- a/pkgs/development/libraries/SDL_ttf/default.nix
++++ b/pkgs/development/libraries/SDL_ttf/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, SDL, freetype }:
+ 
+ stdenv.mkDerivation {
+-  name = "SDL_ttf-2.0.9";
++  name = "SDL_ttf-2.0.11";
  
    src = fetchurl {
-     url = "http://www.libsdl.org/release/${name}.tar.gz";
--    sha256 = "1w1jcz7hilk4fl8wlhiwvd1licg8lwy0brqz05562xv7l81fkrqa";
-+    sha256 = "0l78h3wlirnxxrdw3kkm9amhgjn6xrs9l5j871r552wabbw5f0ar";
+-    url = http://www.libsdl.org/projects/SDL_ttf/release/SDL_ttf-2.0.9.tar.gz;
+-    sha256 = "0ls6anmlmwrmy21p3y9nfyl6fkwz4jpgh74kw7xd0hwbg5v8h95l";
++    url = http://www.libsdl.org/projects/SDL_ttf/release/SDL_ttf-2.0.11.tar.gz;
++    sha256 = "1dydxd4f5kb1288i5n5568kdk2q7f8mqjr7i7sd33nplxjaxhk3j";
    };
  
-   # Since `libpulse*.la' contain `-lgdbm', PulseAudio must be propagated.
+   buildInputs = [SDL freetype];
