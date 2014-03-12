@@ -1,196 +1,138 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] systemd: Allow customisation of upstream units
-Date: Wed, 12 Mar 2014 16:58:08 +0000
-Message-ID: <1931.patch.3f857e8145e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] getty@ and autovt@: Use the upstream units
+Date: Wed, 12 Mar 2014 16:58:09 +0000
+Message-ID: <1931.patch.e2da92bad404@nixpkgs.nixlore.dev>
 In-Reply-To: <1931@nixpkgs.nixlore.dev>
 References: <1931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1931/commits/3f857e8145e18f1979f03894c910fdfe8d336884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1931/commits/e2da92bad40438437dcef7664160531382fafa1a
 X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can now say:
-
-  systemd.services.foo.baseUnit = "${pkgs.foo}/.../foo.service";
-
-This will cause NixOS' generated foo.service file to include
-foo.service from the foo package.  You can then apply local
-customization in the usual way:
-
-  systemd.services.foo.serviceConfig.MemoryLimit = "512M";
-
-Note however that overriding options in the original unit may not
-work.  For instance, you cannot override ExecStart.
-
-It's also possible to customize instances of template units:
-
-  systemd.services."getty@tty4" =
-    { baseUnit = "/etc/systemd/system/getty@.service";
-      serviceConfig.MemoryLimit = "512M";
-    };
-
-This replaces the unit options linkTarget (which didn't allow
-customisation) and extraConfig (which did allow customisation, but in
-a non-standard way).
 ---
- .../system/boot/systemd-unit-options.nix      |  6 ++
- nixos/modules/system/boot/systemd.nix         | 61 +++++--------------
- 2 files changed, 22 insertions(+), 45 deletions(-)
+ nixos/modules/services/ttys/agetty.nix | 95 ++++++--------------------
+ nixos/modules/services/ttys/kmscon.nix |  2 +-
+ 2 files changed, 20 insertions(+), 77 deletions(-)
 
-diff --git a/nixos/modules/system/boot/systemd-unit-options.nix b/nixos/modules/system/boot/systemd-unit-options.nix
-index c0518599f17a..4163696c53dd 100644
---- a/nixos/modules/system/boot/systemd-unit-options.nix
-+++ b/nixos/modules/system/boot/systemd-unit-options.nix
-@@ -41,6 +41,12 @@ in rec {
-       '';
-     };
+diff --git a/nixos/modules/services/ttys/agetty.nix b/nixos/modules/services/ttys/agetty.nix
+index 211008fa7e41..ca4fbeb0add3 100644
+--- a/nixos/modules/services/ttys/agetty.nix
++++ b/nixos/modules/services/ttys/agetty.nix
+@@ -48,82 +48,25 @@ with pkgs.lib;
  
-+    baseUnit = mkOption {
-+      type = types.nullOr types.path;
-+      default = null;
-+      description = "Path to an upstream unit file on which the NixOS unit configuration will be based.";
-+    };
+   config = {
+ 
+-    # FIXME: these are mostly copy/pasted from the systemd sources,
+-    # which some small modifications, which is annoying.
+-
+-    # Generate a separate job for each tty.
+-    systemd.units."getty@.service".text =
+-      ''
+-        [Unit]
+-        Description=Getty on %I
+-        Documentation=man:agetty(8)
+-        After=systemd-user-sessions.service plymouth-quit-wait.service
+-
+-        # If additional gettys are spawned during boot then we should make
+-        # sure that this is synchronized before getty.target, even though
+-        # getty.target didn't actually pull it in.
+-        Before=getty.target
+-        IgnoreOnIsolate=yes
+-
+-        ConditionPathExists=/dev/tty0
+-
+-        [Service]
+-        Environment=TERM=linux
+-        Environment=LOCALE_ARCHIVE=/run/current-system/sw/lib/locale/locale-archive
+-        ExecStart=@${pkgs.utillinux}/sbin/agetty agetty --noclear --login-program ${pkgs.shadow}/bin/login %I 38400
+-        Type=idle
+-        Restart=always
+-        RestartSec=0
+-        UtmpIdentifier=%I
+-        TTYPath=/dev/%I
+-        TTYReset=yes
+-        TTYVHangup=yes
+-        TTYVTDisallocate=yes # set to no to prevent clearing the screen
+-        KillMode=process
+-        IgnoreSIGPIPE=no
+-
+-        # Some login implementations ignore SIGTERM, so we send SIGHUP
+-        # instead, to ensure that login terminates cleanly.
+-        KillSignal=SIGHUP
+-
+-        X-RestartIfChanged=false
+-      '';
+-    
+-    systemd.units."serial-getty@.service".text = let
+-        speeds = with pkgs.lib; concatStringsSep "," (map toString config.services.mingetty.serialSpeed);
+-      in ''
+-        [Unit]
+-        Description=Serial Getty on %I
+-        Documentation=man:agetty(8) man:systemd-getty-generator(8)
+-        BindsTo=dev-%i.device
+-        After=dev-%i.device systemd-user-sessions.service plymouth-quit-wait.service
+-
+-        # If additional gettys are spawned during boot then we should make
+-        # sure that this is synchronized before getty.target, even though
+-        # getty.target didn't actually pull it in.
+-        Before=getty.target
+-        IgnoreOnIsolate=yes
+-
+-        [Service]
+-        Environment=TERM=linux
+-        Environment=LOCALE_ARCHIVE=/run/current-system/sw/lib/locale/locale-archive
+-        ExecStart=@${pkgs.utillinux}/sbin/agetty agetty --login-program ${pkgs.shadow}/bin/login %I ${speeds}
+-        Type=idle
+-        Restart=always
+-        RestartSec=0
+-        UtmpIdentifier=%I
+-        TTYPath=/dev/%I
+-        TTYReset=yes
+-        TTYVHangup=yes
+-        KillMode=process
+-        IgnoreSIGPIPE=no
+-
+-        # Some login implementations ignore SIGTERM, so we send SIGHUP
+-        # instead, to ensure that login terminates cleanly.
+-        KillSignal=SIGHUP
+-        
+-        X-RestartIfChanged=false
+-      '';
++    systemd.services."getty@" =
++      { baseUnit = pkgs.runCommand "getty.service" {}
++          ''
++            sed '/ExecStart/ d' < ${config.systemd.package}/example/systemd/system/getty@.service > $out
++          '';
++        serviceConfig.ExecStart = "@${pkgs.utillinux}/sbin/agetty agetty --noclear --login-program ${pkgs.shadow}/bin/login %I 38400";
++        restartIfChanged = false;
++      };
 +
-     description = mkOption {
-       default = "";
-       type = types.str;
-diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index 2d1bb5ae9802..7bff08d50d9f 100644
---- a/nixos/modules/system/boot/systemd.nix
-+++ b/nixos/modules/system/boot/systemd.nix
-@@ -12,18 +12,12 @@ let
++    systemd.services."serial-getty@" =
++      { baseUnit = pkgs.runCommand "serial-getty.service" {}
++          ''
++            sed '/ExecStart/ d' < ${config.systemd.package}/example/systemd/system/serial-getty@.service > $out
++          '';
++        serviceConfig.ExecStart =
++          let speeds = concatStringsSep "," (map toString config.services.mingetty.serialSpeed);
++          in "@${pkgs.utillinux}/sbin/agetty agetty --login-program ${pkgs.shadow}/bin/login %I ${speeds}";
++        restartIfChanged = false;
++      };
  
-   makeUnit = name: unit:
-     pkgs.runCommand "unit" { preferLocalBuild = true; inherit (unit) text; }
--      ((if !unit.enable then  ''
-+      (if !unit.enable then  ''
-         mkdir -p $out
-         ln -s /dev/null $out/${name}
--      '' else if unit.linkTarget != null then ''
--        mkdir -p $out
--        ln -s ${unit.linkTarget} $out/${name}
--      '' else if unit.text != null then ''
-+      '' else ''
-         mkdir -p $out
-         echo -n "$text" > $out/${name}
--      '' else "") + optionalString (unit.extraConfig != {}) ''
--        mkdir -p $out/${name}.d
--        ${concatStringsSep "\n" (mapAttrsToList (n: v: "echo -n \"${v}\" > $out/${name}.d/${n}") unit.extraConfig)}
-       '');
+     environment.etc = singleton
+       { # Friendly greeting on the virtual consoles.
+diff --git a/nixos/modules/services/ttys/kmscon.nix b/nixos/modules/services/ttys/kmscon.nix
+index eb68a3d95d8f..1857c69b76b4 100644
+--- a/nixos/modules/services/ttys/kmscon.nix
++++ b/nixos/modules/services/ttys/kmscon.nix
+@@ -62,7 +62,7 @@ in {
+       X-RestartIfChanged=false
+     '';
  
-   upstreamUnits =
-@@ -158,7 +152,7 @@ let
-           BindsTo = concatStringsSep " " config.bindsTo;
-           PartOf = concatStringsSep " " config.partOf;
-           Conflicts = concatStringsSep " " config.conflicts;
--          "X-Restart-Triggers" = toString config.restartTriggers;
-+          X-Restart-Triggers = toString config.restartTriggers;
-         } // optionalAttrs (config.description != "") {
-           Description = config.description;
-         };
-@@ -244,6 +238,14 @@ let
-         (if isList value then value else [value]))
-         as));
+-    systemd.units."autovt@.service".linkTarget = "${config.systemd.units."kmsconvt@.service".unit}/kmsconvt@.service";
++    systemd.units."autovt@.service".baseUnit = "${config.systemd.units."kmsconvt@.service".unit}/kmsconvt@.service";
  
-+  commonUnitText = def:
-+    optionalString (def.baseUnit != null) ''
-+      .include ${def.baseUnit}
-+    '' + ''
-+      [Unit]
-+      ${attrsToSection def.unitConfig}
-+    '';
-+
-   targetToUnit = name: def:
-     { inherit (def) wantedBy requiredBy enable;
-       text =
-@@ -255,11 +257,8 @@ let
+     systemd.services."systemd-vconsole-setup".restartIfChanged = false;
  
-   serviceToUnit = name: def:
-     { inherit (def) wantedBy requiredBy enable;
--      text =
-+      text = commonUnitText def +
-         ''
--          [Unit]
--          ${attrsToSection def.unitConfig}
--
-           [Service]
-           ${let env = cfg.globalEnvironment // def.environment;
-             in concatMapStrings (n: "Environment=\"${n}=${getAttr n env}\"\n") (attrNames env)}
-@@ -271,11 +270,8 @@ let
- 
-   socketToUnit = name: def:
-     { inherit (def) wantedBy requiredBy enable;
--      text =
-+      text = commonUnitText def +
-         ''
--          [Unit]
--          ${attrsToSection def.unitConfig}
--
-           [Socket]
-           ${attrsToSection def.socketConfig}
-           ${concatStringsSep "\n" (map (s: "ListenStream=${s}") def.listenStreams)}
-@@ -284,11 +280,8 @@ let
- 
-   timerToUnit = name: def:
-     { inherit (def) wantedBy requiredBy enable;
--      text =
-+      text = commonUnitText def +
-         ''
--          [Unit]
--          ${attrsToSection def.unitConfig}
--
-           [Timer]
-           ${attrsToSection def.timerConfig}
-         '';
-@@ -296,11 +289,8 @@ let
- 
-   mountToUnit = name: def:
-     { inherit (def) wantedBy requiredBy enable;
--      text =
-+      text = commonUnitText def +
-         ''
--          [Unit]
--          ${attrsToSection def.unitConfig}
--
-           [Mount]
-           ${attrsToSection def.mountConfig}
-         '';
-@@ -308,11 +298,8 @@ let
- 
-   automountToUnit = name: def:
-     { inherit (def) wantedBy requiredBy enable;
--      text =
-+      text = commonUnitText def +
-         ''
--          [Unit]
--          ${attrsToSection def.unitConfig}
--
-           [Automount]
-           ${attrsToSection def.automountConfig}
-         '';
-@@ -423,22 +410,6 @@ in
-               internal = true;
-               description = "The generated unit.";
-             };
--            linkTarget = mkOption {
--              default = null;
--              description = "The file to symlink this target to.";
--              type = types.nullOr types.path;
--            };
--            extraConfig = mkOption {
--              default = {};
--              example = { "foo@1.conf" = "X-RestartIfChanged=false"; };
--              type = types.attrsOf types.lines;
--              description = ''
--                Extra files to be appended to the configuration for the unit.
--                This can be used to override configuration for a unit provided
--                by systemd or another package, or to override only a single instance
--                of a template unit.
--              '';
--            };
-           };
-           config = {
-             unit = makeUnit name config;
