@@ -1,60 +1,60 @@
 From: "Christoph Hrdinka" <c.github@hrdinka.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] haskell-leveldb-haskell: add version 0.3.0
-Date: Wed, 12 Mar 2014 16:59:25 +0000
-Message-ID: <1931.patch.a5d87ea10357@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] haskell-snowball: add version 1.0.0.1
+Date: Wed, 12 Mar 2014 16:59:26 +0000
+Message-ID: <1931.patch.75bafa156b7a@nixpkgs.nixlore.dev>
 In-Reply-To: <1931@nixpkgs.nixlore.dev>
 References: <1931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1931/commits/a5d87ea10357a8e412e6bbc8546a7794c545fffc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1931/commits/75bafa156b7abadd28614619adba743e23293b6e
 X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell/leveldb-haskell/default.nix       | 21 +++++++++++++++++++
+ .../libraries/haskell/snowball/default.nix    | 21 +++++++++++++++++++
  pkgs/top-level/haskell-packages.nix           |  2 ++
  2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/libraries/haskell/leveldb-haskell/default.nix
+ create mode 100644 pkgs/development/libraries/haskell/snowball/default.nix
 
-diff --git a/pkgs/development/libraries/haskell/leveldb-haskell/default.nix b/pkgs/development/libraries/haskell/leveldb-haskell/default.nix
+diff --git a/pkgs/development/libraries/haskell/snowball/default.nix b/pkgs/development/libraries/haskell/snowball/default.nix
 new file mode 100644
-index 000000000000..becd68ba9157
+index 000000000000..2f44e5c606a7
 --- /dev/null
-+++ b/pkgs/development/libraries/haskell/leveldb-haskell/default.nix
++++ b/pkgs/development/libraries/haskell/snowball/default.nix
 @@ -0,0 +1,21 @@
-+{ cabal, async, dataDefault, filepath, leveldb, resourcet
-+, transformers
++{ cabal, HUnit, QuickCheck, quickcheckInstances, testFrameworkHunit
++, testFrameworkQuickcheck2, testFrameworkTh, text, textIcu
 +}:
 +
 +cabal.mkDerivation (self: {
-+  pname = "leveldb-haskell";
-+  version = "0.3.0";
-+  sha256 = "0hdxn6v7fzc0wlpkymlci60m2584h6fn78bxdnv2q18ra03r3ygs";
-+  isLibrary = true;
-+  isExecutable = true;
-+  buildDepends = [
-+    async dataDefault filepath resourcet transformers
++  pname = "snowball";
++  version = "1.0.0.1";
++  doCheck = false;
++  sha256 = "0fvxzm14ffjqq6n51bi5cmq5yrlggpkbb9rbbw522l6cjgv0apbx";
++  buildDepends = [ text textIcu ];
++  testDepends = [
++    HUnit QuickCheck quickcheckInstances testFrameworkHunit
++    testFrameworkQuickcheck2 testFrameworkTh text
 +  ];
-+  extraLibraries = [ leveldb ];
 +  meta = {
-+    homepage = "http://github.com/kim/leveldb-haskell";
-+    description = "Haskell bindings to LevelDB";
++    homepage = "http://hub.darcs.net/dag/snowball";
++    description = "Bindings to the Snowball library";
 +    license = self.stdenv.lib.licenses.bsd3;
 +    platforms = self.ghc.meta.platforms;
 +  };
 +})
 diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index 99754abbaa23..660c49078217 100644
+index 660c49078217..f30eb6fff6d0 100644
 --- a/pkgs/top-level/haskell-packages.nix
 +++ b/pkgs/top-level/haskell-packages.nix
-@@ -1590,6 +1590,8 @@ let result = let callPackage = x : y : modifyPrio (newScope result.finalReturn x
+@@ -2195,6 +2195,8 @@ let result = let callPackage = x : y : modifyPrio (newScope result.finalReturn x
  
-   lenses = callPackage ../development/libraries/haskell/lenses {};
+   snapServer = callPackage ../development/libraries/haskell/snap/server.nix {};
  
-+  leveldb-haskell = callPackage ../development/libraries/haskell/leveldb-haskell {};
++  snowball = callPackage ../development/libraries/haskell/snowball {};
 +
-   libffi = callPackage ../development/libraries/haskell/libffi {
-     libffi = pkgs.libffi;
-   };
+   socks = callPackage ../development/libraries/haskell/socks {};
+ 
+   sparse = callPackage ../development/libraries/haskell/sparse {};
