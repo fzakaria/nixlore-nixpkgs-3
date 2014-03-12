@@ -1,36 +1,47 @@
 From: "Evgeny Egorochkin" <phreedom@yandex.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] manpages: update from 3.61 to 3.62
-Date: Wed, 12 Mar 2014 16:58:28 +0000
-Message-ID: <1931.patch.c779b8b6a0e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] youtubeDL: update from 2014.03.07.1 to 2014.03.12, add myself as a maintainer
+Date: Wed, 12 Mar 2014 16:58:29 +0000
+Message-ID: <1931.patch.6105a1891fe6@nixpkgs.nixlore.dev>
 In-Reply-To: <1931@nixpkgs.nixlore.dev>
 References: <1931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1931/commits/c779b8b6a0e04be7b486cc718d7800703a887040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1931/commits/6105a1891fe6f3e18ddf52c7adaac32a04ee1a8b
 X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/documentation/man-pages/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/youtube-dl/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/data/documentation/man-pages/default.nix b/pkgs/data/documentation/man-pages/default.nix
-index e997dd487c5a..b43cc8a7995c 100644
---- a/pkgs/data/documentation/man-pages/default.nix
-+++ b/pkgs/data/documentation/man-pages/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl }:
+diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
+index 5bf9e755ae90..3edce28151ea 100644
+--- a/pkgs/tools/misc/youtube-dl/default.nix
++++ b/pkgs/tools/misc/youtube-dl/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchurl, python, zip }:
  
+ let
+-  version = "2014.03.07.1";
++  version = "2014.03.12";
+ in
  stdenv.mkDerivation rec {
--  name = "man-pages-3.61";
-+  name = "man-pages-3.62";
+   name = "youtube-dl-${version}";
  
    src = fetchurl {
-     url = "mirror://kernel/linux/docs/man-pages/${name}.tar.xz";
--    sha256 = "1qh1rwh0klk9s1wja6rzr5gdyvijh88i0fwqap83grbgqs661c61";
-+    sha256 = "1pxnbznrzckzdnlfbdsg9hjd2g93q6b433l4gp095kdxxjqm1mgk";
+     url = "http://youtube-dl.org/downloads/${version}/${name}.tar.gz";
+-    sha256 = "1yhjb5gk6l3y5p5fw246pww5yq661sr02zs17pqyxxbs2gx9kr4p";
++    sha256 = "1fap7mx2bmfr1jv7v5n2khl72mbasnzlasqd8gi654cl9xp12p5x";
    };
  
-   preBuild =
+   buildInputs = [ python ];
+@@ -28,6 +28,6 @@ stdenv.mkDerivation rec {
+     description = "Command-line tool to download videos from YouTube.com and other sites";
+ 
+     platforms = with stdenv.lib.platforms; linux ++ darwin;
+-    maintainers = with stdenv.lib.maintainers; [ bluescreen303 simons ];
++    maintainers = with stdenv.lib.maintainers; [ bluescreen303 simons phreedom ];
+   };
+ }
