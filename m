@@ -1,44 +1,36 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/47] gcc-4.8: Use --with-as/ld for MinGW-w64 as well.
-Date: Wed, 12 Mar 2014 12:45:21 +0000
-Message-ID: <1928.patch.23b43c6a9bc5@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/47] gcc-cross-wrapper: Revert adding LD program name.
+Date: Wed, 12 Mar 2014 12:45:22 +0000
+Message-ID: <1928.patch.b25ac9ea5567@nixpkgs.nixlore.dev>
 In-Reply-To: <1928@nixpkgs.nixlore.dev>
 References: <1928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1928/commits/23b43c6a9bc58a81fb5273409381e36d7a8679fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1928/commits/b25ac9ea5567ea64c687c89111c26e1f5f1035b8
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On MinGW, we're passing these programs to the configure script, but this
-obviously won't work for non-autoconf-based projects.
+This reverts commit c5ab2bfd258501cbe5f440089039aff8e7595e3c.
+
+As mentioned in the previous commit, this is now no longer needed.
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- pkgs/development/compilers/gcc/4.8/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/build-support/gcc-cross-wrapper/setup-hook.sh | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/gcc/4.8/default.nix b/pkgs/development/compilers/gcc/4.8/default.nix
-index 96207b6ca42b..a74432090386 100644
---- a/pkgs/development/compilers/gcc/4.8/default.nix
-+++ b/pkgs/development/compilers/gcc/4.8/default.nix
-@@ -162,12 +162,13 @@ let version = "4.8.2";
-           " --disable-shared" +
-           " --disable-decimal-float" # libdecnumber requires libc
-           else
--          (if crossDarwin then
--            " --with-sysroot=${libcCross}/share/sysroot" +
-+          (if crossDarwin then " --with-sysroot=${libcCross}/share/sysroot"
-+           else                " --with-headers=${libcCross}/include") +
-+          # Ensure that -print-prog-name is able to find the correct programs.
-+          (stdenv.lib.optionalString (crossMingw || crossDarwin) (
-             " --with-as=${binutilsCross}/bin/${cross.config}-as" +
-             " --with-ld=${binutilsCross}/bin/${cross.config}-ld"
--            else
--            " --with-headers=${libcCross}/include") +
-+          )) +
-           " --enable-__cxa_atexit" +
-           " --enable-long-long" +
-           (if crossMingw then
+diff --git a/pkgs/build-support/gcc-cross-wrapper/setup-hook.sh b/pkgs/build-support/gcc-cross-wrapper/setup-hook.sh
+index 497047a73b10..433d36ced434 100644
+--- a/pkgs/build-support/gcc-cross-wrapper/setup-hook.sh
++++ b/pkgs/build-support/gcc-cross-wrapper/setup-hook.sh
+@@ -70,8 +70,6 @@ fi
+ 
+ if test "$dontSetConfigureCross" != "1"; then
+     configureFlags="$configureFlags --build=$system --host=$crossConfig"
+-    # This is because -print-prog-name tries to search FHS paths.
+-    configureFlags="$configureFlags LD=$crossConfig-ld"
+ fi
+ # Disabling the tests when cross compiling, as usually the tests are meant for
+ # native compilations.
