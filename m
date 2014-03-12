@@ -1,56 +1,37 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/47] openssl: Fix Windows compat in cert-file.patch.
-Date: Wed, 12 Mar 2014 12:44:45 +0000
-Message-ID: <1928.patch.60a2fc1fec78@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/47] gcc-cross-wrapper: Enable dontStrip in setup hook.
+Date: Wed, 12 Mar 2014 12:44:46 +0000
+Message-ID: <1928.patch.92c59d37a7e7@nixpkgs.nixlore.dev>
 In-Reply-To: <1928@nixpkgs.nixlore.dev>
 References: <1928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1928/commits/60a2fc1fec78f2653b3ef71b24ec8ae72b99d38b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1928/commits/92c59d37a7e7567567e5e84c7747818850e69d0b
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In Windows there is no get(e)uid() call available, so the build fails.
-
-The patch now checks whether OPENSSL_SYS_WINDOWS is defined and only
-uses those calls if _not_ on Windows.
+At least for x86_64-w64-mingw32, it doesn't make sense to use the native
+strip tool for stripping of symbols. To the contrary it results in
+unusable archive files.
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- pkgs/development/libraries/openssl/cert-file.patch | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ pkgs/build-support/gcc-cross-wrapper/setup-hook.sh | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/libraries/openssl/cert-file.patch b/pkgs/development/libraries/openssl/cert-file.patch
-index 6b7a60e90267..26b51c0295e0 100644
---- a/pkgs/development/libraries/openssl/cert-file.patch
-+++ b/pkgs/development/libraries/openssl/cert-file.patch
-@@ -12,7 +12,7 @@ diff -ru -x '*~' openssl-1.0.0e-orig/crypto/x509/x509_def.c openssl-1.0.0e/crypt
-  #include "cryptlib.h"
-  #include <openssl/crypto.h>
-  #include <openssl/x509.h>
--@@ -71,7 +75,19 @@
-+@@ -71,7 +75,25 @@
-  	{ return(X509_CERT_DIR); }
-  
-  const char *X509_get_default_cert_file(void)
-@@ -23,9 +23,15 @@ diff -ru -x '*~' openssl-1.0.0e-orig/crypto/x509/x509_def.c openssl-1.0.0e/crypt
- +	if (!init) {
- +	    init = 1;
- +	    char * s = getenv("OPENSSL_X509_CERT_FILE");
--+	    if (s && getuid() == geteuid()) {
--+		strncpy(buf, s, sizeof(buf));
--+		buf[sizeof(buf) - 1] = 0;
-++	    if (s) {
-++#ifndef OPENSSL_SYS_WINDOWS
-++	        if (getuid() == geteuid()) {
-++#endif
-++		        strncpy(buf, s, sizeof(buf));
-++		        buf[sizeof(buf) - 1] = 0;
-++#ifndef OPENSSL_SYS_WINDOWS
-++	        }
-++#endif
- +	    }
- +	}
- +	return buf;
+diff --git a/pkgs/build-support/gcc-cross-wrapper/setup-hook.sh b/pkgs/build-support/gcc-cross-wrapper/setup-hook.sh
+index a7be09283ee0..433d36ced434 100644
+--- a/pkgs/build-support/gcc-cross-wrapper/setup-hook.sh
++++ b/pkgs/build-support/gcc-cross-wrapper/setup-hook.sh
+@@ -75,6 +75,9 @@ fi
+ # native compilations.
+ doCheck=""
+ 
++# Don't strip foreign binaries with native "strip" tool.
++dontStrip=1
++
+ # Add the output as an rpath.
+ if test "$NIX_NO_SELF_RPATH" != "1"; then
+     export NIX_CROSS_LDFLAGS="-rpath $out/lib -rpath-link $out/lib $NIX_CROSS_LDFLAGS"
