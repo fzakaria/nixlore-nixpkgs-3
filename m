@@ -1,35 +1,63 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/47] mingw-w64: Fix typo in preConfigure hook.
-Date: Wed, 12 Mar 2014 12:44:48 +0000
-Message-ID: <1928.patch.4fde72c7d64c@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/47] mingw-w64-pthreads: Create based on mingw-w64.
+Date: Wed, 12 Mar 2014 12:44:49 +0000
+Message-ID: <1928.patch.44cfba79509f@nixpkgs.nixlore.dev>
 In-Reply-To: <1928@nixpkgs.nixlore.dev>
 References: <1928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1928/commits/4fde72c7d64c78de2e41ba91153cebb907e63100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1928/commits/44cfba79509f6dd98ae306f62f2cc3183bbd1ab1
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-D'oh, no wonder the headers are of almost the same size as the main
-package.
+The winpthreads library is part of the same source package, so let's
+just override the name and the source directory.
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- pkgs/os-specific/windows/mingw-w64/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/os-specific/windows/mingw-w64/default.nix | 10 +++++++++-
+ pkgs/top-level/all-packages.nix                |  4 ++++
+ 2 files changed, 13 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/os-specific/windows/mingw-w64/default.nix b/pkgs/os-specific/windows/mingw-w64/default.nix
-index 0d7beb532fe7..f1c509a50984 100644
+index f1c509a50984..c5b6017aae4d 100644
 --- a/pkgs/os-specific/windows/mingw-w64/default.nix
 +++ b/pkgs/os-specific/windows/mingw-w64/default.nix
-@@ -13,7 +13,7 @@ stdenv.mkDerivation (rec {
- } //
- (if onlyHeaders then {
-   name = name + "-headers";
--  preConfingure = ''
-+  preConfigure = ''
+@@ -1,4 +1,7 @@
+-{stdenv, fetchurl, binutilsCross ? null, gccCross ? null, onlyHeaders ? false}:
++{ stdenv, fetchurl, binutilsCross ? null, gccCross ? null
++, onlyHeaders ? false
++, onlyPthreads ? false
++}:
+ 
+ let
+   name = "mingw-w64-3.1.0";
+@@ -17,6 +20,11 @@ stdenv.mkDerivation (rec {
      cd mingw-w64-headers
    '';
    configureFlags = "--without-crt --host=x86_64-w64-mingw32";
++} else if onlyPthreads then {
++  name = name + "-pthreads";
++  preConfigure = ''
++    cd mingw-w64-libraries/winpthreads
++  '';
+ } else {
+   buildInputs = [ gccCross binutilsCross ];
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 64f2bb688c4a..133ef21060c7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7191,6 +7191,10 @@ let
+       onlyHeaders = true;
+     };
+ 
++    mingw_w64_pthreads = callPackage ../os-specific/windows/mingw-w64 {
++      onlyPthreads = true;
++    };
++
+     pthreads = callPackage ../os-specific/windows/pthread-w32 {
+       mingw_headers = mingw_headers3;
+     };
