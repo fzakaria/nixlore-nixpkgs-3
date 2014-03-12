@@ -1,35 +1,32 @@
 From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] Fix alsa-utils
-Date: Wed, 12 Mar 2014 16:59:21 +0000
-Message-ID: <1931.patch.0763eab16a3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] mysql module: Specify --basedir
+Date: Wed, 12 Mar 2014 16:59:22 +0000
+Message-ID: <1931.patch.c7a7e63f0302@nixpkgs.nixlore.dev>
 In-Reply-To: <1931@nixpkgs.nixlore.dev>
 References: <1931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1931/commits/0763eab16a3b7206c3122b80e3f9c32f8a11bbca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1931/commits/c7a7e63f030203f318644385963ea85170bdee19
 X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Needed for mariadb and safe for mysql
 ---
- pkgs/os-specific/linux/alsa-utils/default.nix | 6 ------
- 1 file changed, 6 deletions(-)
+ nixos/modules/services/databases/mysql.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/alsa-utils/default.nix b/pkgs/os-specific/linux/alsa-utils/default.nix
-index e675072975d3..6167696f336c 100644
---- a/pkgs/os-specific/linux/alsa-utils/default.nix
-+++ b/pkgs/os-specific/linux/alsa-utils/default.nix
-@@ -16,12 +16,6 @@ stdenv.mkDerivation rec {
+diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
+index 62fbc2a1415b..7e42438fe6d5 100644
+--- a/nixos/modules/services/databases/mysql.nix
++++ b/nixos/modules/services/databases/mysql.nix
+@@ -15,7 +15,7 @@ let
+   pidFile = "${cfg.pidDir}/mysqld.pid";
  
-   installFlags = "ASOUND_STATE_DIR=$(TMPDIR)/dummy";
+   mysqldOptions =
+-    "--user=${cfg.user} --datadir=${cfg.dataDir} " +
++    "--user=${cfg.user} --datadir=${cfg.dataDir} --basedir=${mysql} " +
+     "--pid-file=${pidFile}";
  
--  preConfigure =
--    ''
--      # Ensure that ‘90-alsa-restore.rules.in’ gets rebuilt.
--      rm alsactl/90-alsa-restore.rules
--    '';
--
-   meta = {
-     homepage = http://www.alsa-project.org/;
-     description = "ALSA, the Advanced Linux Sound Architecture utils";
+   myCnf = pkgs.writeText "my.cnf"
