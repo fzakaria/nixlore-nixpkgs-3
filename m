@@ -1,32 +1,38 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/47] Unbreak channel (fix license attribute in python-packages.nix)
-Date: Wed, 12 Mar 2014 12:45:23 +0000
-Message-ID: <1928.patch.5cc4f3a260fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/47] libarchive: *permanently* fix patch source and hash
+Date: Wed, 12 Mar 2014 12:45:24 +0000
+Message-ID: <1928.patch.42ef963cd221@nixpkgs.nixlore.dev>
 In-Reply-To: <1928@nixpkgs.nixlore.dev>
 References: <1928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1928/commits/5cc4f3a260fa5a1c11bd23772fbffd0c1430a29f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1928/commits/42ef963cd221a5fb294a844c7af40e1a00738815
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 844d246d2dd0b148d5a6c6fc8cb6a0b77b190a62)
----
- pkgs/top-level/python-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Unfortunately github's *.patch URIs contain version of git generating them,
+which changes from time to time. It seems that *.diff doesn't suffer from that.
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fae34f3747ac..f408b3170912 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8628,7 +8628,7 @@ rec {
-     meta = {
-       homepage = http://www.libvirt.org/;
-       description = "libvirt Python bindings";
--      license = pkgs.lib.license.lgpl2;
-+      license = pkgs.lib.licenses.lgpl2;
-     };
+Conflicts:
+	pkgs/development/libraries/libarchive/default.nix
+---
+ pkgs/development/libraries/libarchive/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libarchive/default.nix b/pkgs/development/libraries/libarchive/default.nix
+index b7b001e44eb2..5e728d9b3dd1 100644
+--- a/pkgs/development/libraries/libarchive/default.nix
++++ b/pkgs/development/libraries/libarchive/default.nix
+@@ -13,8 +13,8 @@ stdenv.mkDerivation rec {
    };
+ 
+   patches = [(fetchurl {
+-    url = "https://github.com/libarchive/libarchive/commit/22531545514043e04633e1c015c7540b9de9dbe4.patch";
+-    sha256 = "0c1a0prlpq5nn7zgs7cqvw9xnmhkkc8l0mpsip86k1lafircqhzh";
++    url = "https://github.com/libarchive/libarchive/commit/22531545514043e04633e1c015c7540b9de9dbe4.diff";
++    sha256 = "1466ddrkdh2r8idmj3v7fk2gwnhc1kdxvyczdpnqms0qlmas6fj5";
+     name = "CVE-2013-0211.patch";
+   })];
  
