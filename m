@@ -1,46 +1,39 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/47] openssl: Use Darwin patch for cross-builds too.
-Date: Wed, 12 Mar 2014 12:45:13 +0000
-Message-ID: <1928.patch.5e95800f267a@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/47] audiofile: Use alsaLib for native Linux only.
+Date: Wed, 12 Mar 2014 12:45:14 +0000
+Message-ID: <1928.patch.f73851710ebe@nixpkgs.nixlore.dev>
 In-Reply-To: <1928@nixpkgs.nixlore.dev>
 References: <1928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1928/commits/5e95800f267a848e4a75591363872c5eb10f3ee5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1928/commits/f73851710ebe3d951fb98ee286f42e4398243333
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Might be better to have something like stdenv.isDarwinTarget, which can
-be used to test for native Darwin _and_ cross-built Darwin as a target.
+Using ALSA for non-Linux systems really doesn't make much sense, so
+using buildNativeInputs to ensure it won't be used for cross-builds.
+
+Of course, if you're cross-building to Linux, the dependency won't be
+used, but right now we don't have a good way to easily check whether the
+cross target is Linux.
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- pkgs/development/libraries/openssl/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/audiofile/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index 4dd63078d667..39e6cb3692d3 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
-@@ -8,7 +8,9 @@ let
-     (throw "openssl needs its platform name cross building" null)
-     stdenv.cross;
+diff --git a/pkgs/development/libraries/audiofile/default.nix b/pkgs/development/libraries/audiofile/default.nix
+index a5fd80dc0db9..c8fb8c53dc0c 100644
+--- a/pkgs/development/libraries/audiofile/default.nix
++++ b/pkgs/development/libraries/audiofile/default.nix
+@@ -3,7 +3,7 @@
+ stdenv.mkDerivation rec {
+   name = "audiofile-0.3.6";
  
--  patchesCross = isCross:
-+  patchesCross = isCross: let
-+    isDarwin = stdenv.isDarwin || (isCross && stdenv.cross.libc == "libSystem");
-+  in
-     [ # Allow the location of the X509 certificate file (the CA
-       # bundle) to be set through the environment variable
-       # ‘OPENSSL_X509_CERT_FILE’.  This is necessary because the
-@@ -29,7 +31,7 @@ let
-           ./kfreebsd-gnu.patch
-         ]
+-  buildInputs = stdenv.lib.optional (!stdenv.isDarwin) alsaLib;
++  nativeBuildInputs = stdenv.lib.optional stdenv.isLinux alsaLib;
  
--    ++ stdenv.lib.optional stdenv.isDarwin ./darwin-arch.patch;
-+    ++ stdenv.lib.optional isDarwin ./darwin-arch.patch;
- 
- in
- 
+   src = fetchurl {
+     url = "http://audiofile.68k.org/${name}.tar.gz";
