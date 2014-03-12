@@ -1,64 +1,87 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/47] darwin: Add new package opencflite.
-Date: Wed, 12 Mar 2014 12:45:05 +0000
-Message-ID: <1928.patch.53a267e53538@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/47] darwin: Add new package maloader.
+Date: Wed, 12 Mar 2014 12:45:06 +0000
+Message-ID: <1928.patch.45cd9994bc01@nixpkgs.nixlore.dev>
 In-Reply-To: <1928@nixpkgs.nixlore.dev>
 References: <1928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1928/commits/53a267e535381e33e7c6f0eabda56a8b04027e36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1928/commits/45cd9994bc01641d0ed9ed9691cfdfa15fb87a54
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This provides a port of Mac OS X's CoreFoundation and is needed if we
-want to be able to run dsymutil using maloader.
+This is the mentioned Mach-O loader that we're yoing to use to execute
+Apple's proprietary binaries.
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- .../os-specific/darwin/opencflite/default.nix | 21 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/os-specific/darwin/opencflite/default.nix
+ pkgs/os-specific/darwin/maloader/default.nix | 36 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  6 +++-
+ 2 files changed, 41 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/os-specific/darwin/maloader/default.nix
 
-diff --git a/pkgs/os-specific/darwin/opencflite/default.nix b/pkgs/os-specific/darwin/opencflite/default.nix
+diff --git a/pkgs/os-specific/darwin/maloader/default.nix b/pkgs/os-specific/darwin/maloader/default.nix
 new file mode 100644
-index 000000000000..a2408bfc5c8a
+index 000000000000..f5bfe890735c
 --- /dev/null
-+++ b/pkgs/os-specific/darwin/opencflite/default.nix
-@@ -0,0 +1,21 @@
-+{ stdenv, fetchurl, icu, libuuid, tzdata }:
++++ b/pkgs/os-specific/darwin/maloader/default.nix
+@@ -0,0 +1,36 @@
++{ stdenv, fetchgit, opencflite, clang, libcxx }:
 +
-+stdenv.mkDerivation rec {
-+  name = "opencflite-${version}";
-+  version = "476.19.0";
++stdenv.mkDerivation {
++  name = "maloader-0git";
 +
-+  src = fetchurl {
-+    url = "mirror://sourceforge/opencflite/${name}.tar.gz";
-+    sha256 = "0jgmzs0ycl930hmzcvx0ykryik56704yw62w394q1q3xw5kkjn9v";
++  src = fetchgit {
++    url = "git://github.com/shinh/maloader.git";
++    rev = "5f220393e0b7b9ad0cf1aba0e89df2b42a1f0442";
++    sha256 = "07j9b7n0grrbxxyn2h8pnk6pa8b370wq5z5zwbds8dlhi7q37rhn";
 +  };
 +
-+  configureFlags = [ "--with-uuid=${libuuid}" ];
-+  buildInputs = [ icu tzdata.lib ];
-+  enableParallelBuilding = true;
++  postPatch = ''
++    sed -i \
++      -e '/if.*loadLibMac.*mypath/s|mypath|"'"$out/lib/"'"|' \
++      -e 's|libCoreFoundation\.so|${opencflite}/lib/&|' \
++      ld-mac.cc
++  '';
++
++  NIX_CFLAGS_COMPILE = "-I${libcxx}/include/c++/v1";
++  buildInputs = [ clang libcxx ];
++  buildFlags = [ "USE_LIBCXX=1" "release" ];
++
++  installPhase = ''
++    install -vD libmac.so "$out/lib/libmac.so"
++
++    for bin in extract macho2elf ld-mac; do
++      install -vD "$bin" "$out/bin/$bin"
++    done
++  '';
 +
 +  meta = {
-+    description = "Cross platform port of the OS X CoreFoundation";
-+    homepage = "http://sourceforge.net/projects/opencflite/";
-+    license = stdenv.lib.licenses.apsl20;
++    description = "Mach-O loader for Linux";
++    homepage = "https://github.com/shinh/maloader";
++    license = stdenv.lib.licenses.bsd2;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f65d493b9d6a..514f5c24b32d 100644
+index 514f5c24b32d..c6ea2cbc3fee 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -6556,6 +6556,8 @@ let
+@@ -6551,11 +6551,15 @@ let
+ 
+   cramfsswap = callPackage ../os-specific/linux/cramfsswap { };
+ 
+-  darwin = {
++  darwin = rec {
+     cctools = forceNativeDrv (callPackage ../os-specific/darwin/cctools-port {
        cross = assert crossSystem != null; crossSystem;
      });
  
-+    opencflite = callPackage ../os-specific/darwin/opencflite {};
++    maloader = callPackage ../os-specific/darwin/maloader {
++      inherit opencflite;
++    };
 +
-     xcode = callPackage ../os-specific/darwin/xcode {};
-   };
+     opencflite = callPackage ../os-specific/darwin/opencflite {};
  
+     xcode = callPackage ../os-specific/darwin/xcode {};
