@@ -1,49 +1,65 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "Rickard Nilsson" <rickynils@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] lighttpd: add enableMysql option, to build 'mod_mysql_vhost'
-Date: Wed, 12 Mar 2014 16:58:16 +0000
-Message-ID: <1931.patch.d87947a7d77f@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] New package: winstone 0.9.10, a Java Servlet container
+Date: Wed, 12 Mar 2014 16:58:17 +0000
+Message-ID: <1931.patch.44a2a1e7e41b@nixpkgs.nixlore.dev>
 In-Reply-To: <1931@nixpkgs.nixlore.dev>
 References: <1931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1931/commits/d87947a7d77fe940d7228a0bc94c4d0d7634a887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1931/commits/44a2a1e7e41b740ac160b51b506586d6df300afc
 X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now we have options to build all available modules/plugins.
 ---
- pkgs/servers/http/lighttpd/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/servers/http/winstone/default.nix | 26 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/servers/http/winstone/default.nix
 
-diff --git a/pkgs/servers/http/lighttpd/default.nix b/pkgs/servers/http/lighttpd/default.nix
-index ce055c0c5289..899914b6446d 100644
---- a/pkgs/servers/http/lighttpd/default.nix
-+++ b/pkgs/servers/http/lighttpd/default.nix
-@@ -1,8 +1,10 @@
- { stdenv, fetchurl, pkgconfig, pcre, libxml2, zlib, attr, bzip2, which, file
- , openssl, enableMagnet ? false, lua5 ? null
-+, enableMysql ? false, mysql ? null
- }:
+diff --git a/pkgs/servers/http/winstone/default.nix b/pkgs/servers/http/winstone/default.nix
+new file mode 100644
+index 000000000000..8991a220a76d
+--- /dev/null
++++ b/pkgs/servers/http/winstone/default.nix
+@@ -0,0 +1,26 @@
++{ stdenv, fetchurl }:
++
++stdenv.mkDerivation rec {
++  name = "winstone-${version}";
++  version = "0.9.10";
++
++  src = fetchurl {
++    url = "mirror://sourceforge/winstone/${name}.jar";
++    sha256 = "17xvq3yk95335c6ag1bmbmxlvh7gqq35ifi64r2l6rnvrf6pqyan";
++  };
++
++  phases = [ "installPhase" ];
++
++  installPhase = ''
++    mkdir -p $out/lib
++    cp $src $out/lib/winstone.jar
++  '';
++
++  meta = {
++    homepage = "http://winstone.sourceforge.net/";
++    description = "A simple Java Servlet container.";
++    license = stdenv.lib.licenses.cddl;
++    platforms = stdenv.lib.platforms.all;
++    maintainers = [ stdenv.lib.maintainers.rickynils ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0ce5fbc03c49..2dcffc41f3aa 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6470,6 +6470,8 @@ let
  
- assert enableMagnet -> lua5 != null;
-+assert enableMysql -> mysql != null;
+   vsftpd = callPackage ../servers/ftp/vsftpd { };
  
- stdenv.mkDerivation rec {
-   name = "lighttpd-1.4.35";
-@@ -13,10 +15,12 @@ stdenv.mkDerivation rec {
-   };
++  winstone = callPackage ../servers/http/winstone { };
++
+   xinetd = callPackage ../servers/xinetd { };
  
-   buildInputs = [ pkgconfig pcre libxml2 zlib attr bzip2 which file openssl ]
--             ++ stdenv.lib.optional enableMagnet lua5;
-+             ++ stdenv.lib.optional enableMagnet lua5
-+             ++ stdenv.lib.optional enableMysql mysql;
- 
-   configureFlags = [ "--with-openssl" ]
--                ++ stdenv.lib.optional enableMagnet "--with-lua";
-+                ++ stdenv.lib.optional enableMagnet "--with-lua"
-+                ++ stdenv.lib.optional enableMysql "--with-mysql";
- 
-   preConfigure = ''
-     sed -i "s:/usr/bin/file:${file}/bin/file:g" configure
+   xorg = recurseIntoAttrs (import ../servers/x11/xorg/default.nix {
