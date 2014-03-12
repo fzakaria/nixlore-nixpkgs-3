@@ -1,37 +1,34 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/47] gcc-cross-wrapper: Enable dontStrip in setup hook.
-Date: Wed, 12 Mar 2014 12:44:46 +0000
-Message-ID: <1928.patch.92c59d37a7e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/47] bzip2/cross: Patch out erroneous path separator.
+Date: Wed, 12 Mar 2014 12:44:47 +0000
+Message-ID: <1928.patch.423be7712bb7@nixpkgs.nixlore.dev>
 In-Reply-To: <1928@nixpkgs.nixlore.dev>
 References: <1928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1928/commits/92c59d37a7e7567567e5e84c7747818850e69d0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1928/commits/423be7712bb710f10f2eb8198bae97e5aeb5f1fe
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At least for x86_64-w64-mingw32, it doesn't make sense to use the native
-strip tool for stripping of symbols. To the contrary it results in
-unusable archive files.
+Not sure why this even got into the upstream release, as _all_ other
+includes use forward slashes.
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- pkgs/build-support/gcc-cross-wrapper/setup-hook.sh | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/tools/compression/bzip2/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/build-support/gcc-cross-wrapper/setup-hook.sh b/pkgs/build-support/gcc-cross-wrapper/setup-hook.sh
-index a7be09283ee0..433d36ced434 100644
---- a/pkgs/build-support/gcc-cross-wrapper/setup-hook.sh
-+++ b/pkgs/build-support/gcc-cross-wrapper/setup-hook.sh
-@@ -75,6 +75,9 @@ fi
- # native compilations.
- doCheck=""
+diff --git a/pkgs/tools/compression/bzip2/default.nix b/pkgs/tools/compression/bzip2/default.nix
+index a431cd30a21f..55fca6ca3cb9 100644
+--- a/pkgs/tools/compression/bzip2/default.nix
++++ b/pkgs/tools/compression/bzip2/default.nix
+@@ -14,6 +14,7 @@ stdenv.mkDerivation {
  
-+# Don't strip foreign binaries with native "strip" tool.
-+dontStrip=1
-+
- # Add the output as an rpath.
- if test "$NIX_NO_SELF_RPATH" != "1"; then
-     export NIX_CROSS_LDFLAGS="-rpath $out/lib -rpath-link $out/lib $NIX_CROSS_LDFLAGS"
+   crossAttrs = {
+     patchPhase = ''
++      sed -i -e '/<sys\\stat\.h>/s|\\|/|' bzip2.c
+       sed -i -e 's/CC=gcc/CC=${stdenv.cross.config}-gcc/' \
+         -e 's/AR=ar/AR=${stdenv.cross.config}-ar/' \
+         -e 's/RANLIB=ranlib/RANLIB=${stdenv.cross.config}-ranlib/' \
