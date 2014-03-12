@@ -1,62 +1,39 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/47] lua52/cross: Allow to cross-compile to mingw-w64.
-Date: Wed, 12 Mar 2014 12:44:53 +0000
-Message-ID: <1928.patch.4f69722ee55c@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/47] gcc-cross-wrapper: Explicitly add LD program name.
+Date: Wed, 12 Mar 2014 12:44:54 +0000
+Message-ID: <1928.patch.c5ab2bfd2585@nixpkgs.nixlore.dev>
 In-Reply-To: <1928@nixpkgs.nixlore.dev>
 References: <1928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1928/commits/4f69722ee55cd1a685da069e6683f1af9eae645b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1928/commits/c5ab2bfd258501cbe5f440089039aff8e7595e3c
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is because autoconf is passing -print-prog-name=ld to the
+cross-gcc, which in turn assumes a FHS compliant filesystem hierarchy
+and searches ../../../../$crossConfig/bin/ld for the correct ld.
+
+Of course, this won't work on Nix, hence we're explicitly passing the
+correct LD program name.
+
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- pkgs/development/interpreters/lua-5/5.2.nix | 25 ++++++++++++++++++++-
- 1 file changed, 24 insertions(+), 1 deletion(-)
+ pkgs/build-support/gcc-cross-wrapper/setup-hook.sh | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/interpreters/lua-5/5.2.nix b/pkgs/development/interpreters/lua-5/5.2.nix
-index 70ab0c3bdf8b..609c6b3e404a 100644
---- a/pkgs/development/interpreters/lua-5/5.2.nix
-+++ b/pkgs/development/interpreters/lua-5/5.2.nix
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
-     sha256 = "004zyh9p3lpvbwhyhlmrw6wwcia5abx84q4h2brkn4zdypipvmiz";
-   };
+diff --git a/pkgs/build-support/gcc-cross-wrapper/setup-hook.sh b/pkgs/build-support/gcc-cross-wrapper/setup-hook.sh
+index 433d36ced434..497047a73b10 100644
+--- a/pkgs/build-support/gcc-cross-wrapper/setup-hook.sh
++++ b/pkgs/build-support/gcc-cross-wrapper/setup-hook.sh
+@@ -70,6 +70,8 @@ fi
  
--  buildInputs = [ readline ];
-+  nativeBuildInputs = [ readline ];
- 
-   patches = [ dsoPatch ];
- 
-@@ -49,6 +49,29 @@ stdenv.mkDerivation rec {
-     EOF
-   '';
- 
-+  crossAttrs = let
-+    isMingwW64 = stdenv.cross.config == "x86_64-w64-mingw32";
-+  in {
-+    configurePhase = ''
-+      makeFlagsArray=(
-+        INSTALL_TOP=$out
-+        INSTALL_MAN=$out/share/man/man1
-+        CC=${stdenv.cross.config}-gcc
-+        STRIP=:
-+        RANLIB=${stdenv.cross.config}-ranlib
-+        V=${majorVersion}
-+        R=${version}
-+        ${stdenv.lib.optionals isMingwW64 "mingw"}
-+      )
-+    '' + stdenv.lib.optionalString isMingwW64 ''
-+      installFlagsArray=(
-+        TO_BIN="lua.exe luac.exe"
-+        TO_LIB="liblua.a lua52.dll"
-+        INSTALL_DATA="cp -d"
-+      )
-+    '';
-+  };
-+
-   meta = {
-     homepage = "http://www.lua.org";
-     description = "Powerful, fast, lightweight, embeddable scripting language";
+ if test "$dontSetConfigureCross" != "1"; then
+     configureFlags="$configureFlags --build=$system --host=$crossConfig"
++    # This is because -print-prog-name tries to search FHS paths.
++    configureFlags="$configureFlags LD=$crossConfig-ld"
+ fi
+ # Disabling the tests when cross compiling, as usually the tests are meant for
+ # native compilations.
