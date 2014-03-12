@@ -1,32 +1,50 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/47] Windows/OS X cross builds generalization and cleanup.
-Date: Wed, 12 Mar 2014 12:44:42 +0000
-Message-ID: <1928@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/47] mingw-w64: Update to new upstream version 3.1.0.
+Date: Wed, 12 Mar 2014 12:44:43 +0000
+Message-ID: <1928.patch.a78c6490d70d@nixpkgs.nixlore.dev>
+In-Reply-To: <1928@nixpkgs.nixlore.dev>
+References: <1928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1928/commits/a78c6490d70d7b7ebb0b2ba593dcbba2af7ab631
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a merge of my cross-building branches for OS X and Windows (MinGW-w64) and this branch is for working on generalization of both cross-builds and also cleaning up old cruft.
-
-Also, again, I'd welcome any comments/ideas/suggestion on that topic (already asked for that in #1876).
-
-The remaining todos/questions for after the merge for 14.04 are:
-- Add a `stdenv.isDarwinTarget`, `stdenv.isLinuxTarget` and `stdenv.isWindowsTarget` which essentially are something like for example `isWindows = if stdenv ? cross then stdenv.cross.libc == "msvcrt" else stdenv.isWindows`, so if you're not cross-compiling, the `*Target` attribute reflects the native architecture.
-- Remove old MinGW(32)-specific stuff. Non-MinGW-w64 builds are broken right now anyway and if noone starts to shed a tear, I'm going to remove it as MinGW-w64 is able to compile to 32 _and_ 64 bit PE.
-- Check whether things such as `opensslCrossSystem` are still necessary and why they were introduced in the first place.
-- Enable running of tests using `runInWindowsVM` and `runInMacOSXVM`.
-- Clean up `release-cross.nix`.
-- Improve cross-building with cmake.
-- Evaluate use of --with-sysroot for _all_ cross-architectures in `gcc-stage-final` (according to the GCC 
-  docs, the options `--with-headers` and `--with-libs` are [deprecated](http://gcc.gnu.org/install/configure.html#TOC3)).
-- Maybe allow to assign/match platform meta attributes with cross targets?
-
-I've added a jobset for [native builds](https://headcounter.org/hydra/jobset/aszlig/cross-win-osx) and for [cross builds](https://headcounter.org/hydra/jobset/aszlig/nixpkgs-cross) on my Hydra. The latter only consists of x86(_64) NixOS machines, so I can't test whether anything breaks something like for example native Darwin builds.
-
+Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/1928
-base-commit: 1ccb3c07316084983a34507e8324df1a5c4c4bd4
+ pkgs/os-specific/windows/mingw-w64/default.nix | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/os-specific/windows/mingw-w64/default.nix b/pkgs/os-specific/windows/mingw-w64/default.nix
+index c358565c4551..0d7beb532fe7 100644
+--- a/pkgs/os-specific/windows/mingw-w64/default.nix
++++ b/pkgs/os-specific/windows/mingw-w64/default.nix
+@@ -1,23 +1,15 @@
+ {stdenv, fetchurl, binutilsCross ? null, gccCross ? null, onlyHeaders ? false}:
+ 
+ let
+-  name = "mingw-w64-2.0.3";
++  name = "mingw-w64-3.1.0";
+ in
+ stdenv.mkDerivation (rec {
+   inherit name;
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/mingw-w64/mingw-w64-v2.0.3.tar.gz";
+-    sha256 = "043jk6z90f9pxs9kfn6ckh2vlnbgcv6yfbp5ybahrj3z58dcijp5";
++    url = "mirror://sourceforge/mingw-w64/mingw-w64-v3.1.0.tar.bz2";
++    sha256 = "1lhpw381gc59w8b1r9zzdwa9cdi2wx6qx7s6rvajapmbw7ksgrzc";
+   };
+-
+-  # I don't know what's that $host directory about, I put the
+-  # files inside include as usual.
+-  postInstall = ''
+-    rmdir $out/include
+-    mv $out/x86_64-w64-mingw32/* $out
+-    rm -R $out/x86_64-w64-mingw32
+-  '';
+ } //
+ (if onlyHeaders then {
+   name = name + "-headers";
