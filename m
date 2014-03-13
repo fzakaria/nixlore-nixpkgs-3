@@ -1,15 +1,15 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add jenkins continuous integration server and user.
-Date: Thu, 13 Mar 2014 10:44:28 +0000
-Message-ID: <1831.c37519457@nixpkgs.nixlore.dev>
-In-Reply-To: <1831@nixpkgs.nixlore.dev>
-References: <1831@nixpkgs.nixlore.dev>
+Subject: Re: python-wrapper broken by recent re-factoring
+Date: Thu, 13 Mar 2014 10:49:49 +0000
+Message-ID: <1826.c37519859@nixpkgs.nixlore.dev>
+In-Reply-To: <1826@nixpkgs.nixlore.dev>
+References: <1826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1831#issuecomment-37519457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1826#issuecomment-37519859
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you please `git rebase master` this pull request relative to the current version of Nixpkgs so that I can be merged without conflicts?
+@iElectric, is there any chance that this issue could be resolved? I don't understand the details of the refactoring that you've done, so I cannot tell you why this error occurs. I sort-of depend on you figuring that out, since you are the one who knows what changes he's made.
