@@ -1,16 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "falsifian" <falsifian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Use upstream systemd unit files?
-Date: Thu, 13 Mar 2014 20:48:18 +0000
-Message-ID: <1936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] apt-offline: offline APT package manager
+Date: Thu, 13 Mar 2014 21:03:19 +0000
+Message-ID: <1837.c37586516@nixpkgs.nixlore.dev>
+In-Reply-To: <1837@nixpkgs.nixlore.dev>
+References: <1837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1936
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1837#issuecomment-37586516
+X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder why for many nixos services we don't use systemd unit files provided by the package. I fixed the installation paths in many packages now, but this will require someone who understands the services better.
+When I used Nix on FreeBSD, I didn't really expect anything to work the first time, and having to edit meta.platforms every time I wanted to use something would have just annoyed me.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/1936
+Right now, I don't think we can interpret missing meta.platforms as meaning the package has been tested on everything, given how many many packages are missing meta.platforms.  So to address @iElectric 's concern, wouldn't it make more sense to use a different attribute?
