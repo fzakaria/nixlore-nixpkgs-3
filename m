@@ -1,74 +1,65 @@
-From: "Gergely Risko" <gergely@risko.hu>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] OpenAFS client fixes
-Date: Fri, 14 Mar 2014 13:42:52 +0000
-Message-ID: <1948.patch.2be35c3e9985@nixpkgs.nixlore.dev>
-In-Reply-To: <1948@nixpkgs.nixlore.dev>
-References: <1948@nixpkgs.nixlore.dev>
+Subject: mpv can't find socket.url
+Date: Fri, 14 Mar 2014 13:45:32 +0000
+Message-ID: <1949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1948/commits/2be35c3e99855b695a7599811dec24cc0fcdf282
-X-GitHub-Login: errge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1949
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Make it stoppable.  Add support for crypt and dynroot-sparse.
----
- .../openafs-client/default.nix                | 35 +++++++++++++------
- 1 file changed, 25 insertions(+), 10 deletions(-)
+mpv doesn't seem to be packaged properly or is missing a dependency. Trying to play any YouTube video using the regular `mpv YouTubelink` incantation, we get
 
-diff --git a/nixos/modules/services/network-filesystems/openafs-client/default.nix b/nixos/modules/services/network-filesystems/openafs-client/default.nix
-index 4a888b64bd34..b34ebc3663e3 100644
---- a/nixos/modules/services/network-filesystems/openafs-client/default.nix
-+++ b/nixos/modules/services/network-filesystems/openafs-client/default.nix
-@@ -46,6 +46,16 @@ in
-         description = "Cache directory.";
-       };
- 
-+      crypt = mkOption {
-+        default = false;
-+        description = "Whether to enable (weak) protocol encryption.";
-+      };
-+
-+      sparse = mkOption {
-+        default = false;
-+        description = "Minimal cell list in /afs.";
-+      };
-+
-     };
-   };
- 
-@@ -70,18 +80,23 @@ in
-         startOn = "started network-interfaces";
-         stopOn = "stopping network-interfaces";
- 
--	preStart = ''
--	  mkdir -m 0755 /afs || true
--	  mkdir -m 0755 -p ${cfg.cacheDirectory} || true
-+        preStart = ''
-+          mkdir -p -m 0755 /afs
-+          mkdir -m 0700 -p ${cfg.cacheDirectory}
-           ${pkgs.module_init_tools}/sbin/insmod ${openafsPkgs}/lib/openafs/libafs-*.ko || true
--          ${openafsPkgs}/sbin/afsd -confdir ${afsConfig} -cachedir ${cfg.cacheDirectory} -dynroot -fakestat
--	'';
--
--	postStop = ''
--	  umount /afs
-+          ${openafsPkgs}/sbin/afsd -confdir ${afsConfig} -cachedir ${cfg.cacheDirectory} ${if cfg.sparse then "-dynroot-sparse" else "-dynroot"} -fakestat -afsdb
-+          ${openafsPkgs}/bin/fs setcrypt ${if cfg.crypt then "on" else "off"}
-+        '';
-+
-+        # Doing this in preStop, because after these commands AFS is basically
-+        # stopped, so systemd has nothing to do, just noticing it.  If done in
-+        # postStop, then we get a hang + kernel oops, because AFS can't be
-+        # stopped simply by sending signals to processes.
-+        preStop = ''
-+          ${pkgs.utillinux}/bin/umount /afs
-           ${openafsPkgs}/sbin/afsd -shutdown
--	  rmmod libafs
--	'';
-+          ${pkgs.module_init_tools}/sbin/rmmod libafs
-+        '';
- 
-       };
- 
+```
+** (process:5142): CRITICAL **: [_chk_script_ident] ...30/share/libquvi-scripts/0.9/common/quvi/youtube.lua:109: module 'socket.url' not found:
+        no field package.preload['socket.url']
+        no file './socket/url.lua'
+        no file '/usr/share/lua/5.1/socket/url.lua'
+        no file '/usr/share/lua/5.1/socket/url/init.lua'
+        no file '/usr/lib/lua/5.1/socket/url.lua'
+        no file '/usr/lib/lua/5.1/socket/url/init.lua'
+        no file '/nix/store/6ihqlj1lyjnqaps626cpz4cq0iinvd6w-quvi-scripts-0.9.20131130/share/libquvi-scripts/0.9/common/socket/url.lua'
+        no file './socket/url.so'
+        no file '/usr/lib/lua/5.1/socket/url.so'
+        no file '/usr/lib/lua/5.1/loadall.so'
+        no file './socket.so'
+        no file '/usr/lib/lua/5.1/socket.so'
+        no file '/usr/lib/lua/5.1/loadall.so'
+[quvi] Could not find any subtitle scripts in the path
+[cache] Cache size set to 320 KiB
+Cache fill: 20.62% (67584 bytes)   
+Failed to recognize file format.
+
+
+Exiting... (No files played)
+```
+
+I tried installing any related libs to no avail. Here's the relevant part of `nix-env -q`
+
+```
+lua-sockets-2.0.2
+mpv-0.3.2
+quvi-0.9.5
+quvi-scripts-0.9.20131130
+```
+
+and here's `mpv --version`
+
+```
+mpv b'0.3.2' (C) 2000-2013 mpv/MPlayer/mplayer2 projects
+ built on 2014-03-10T13:55:51
+ffmpeg library versions:
+   libavutil       52.48.101
+   libavcodec      55.39.101
+   libavformat     55.19.104
+   libswscale      2.5.101
+   libavfilter     3.90.100
+   libavresample   1.1.0
+```
+
+Perhaps this needs to be refiled as libquvi issue but I leave the judgment to you.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/1949
