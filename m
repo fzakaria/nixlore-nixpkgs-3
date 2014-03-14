@@ -1,15 +1,15 @@
 From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Adds happstack-fastcgi with patches. Upstream developer has been contacted
-Date: Fri, 14 Mar 2014 23:25:31 +0000
-Message-ID: <1436.reopened.1394839531@nixpkgs.nixlore.dev>
-In-Reply-To: <1436@nixpkgs.nixlore.dev>
-References: <1436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add opcache
+Date: Fri, 14 Mar 2014 23:28:48 +0000
+Message-ID: <1487.c37707483@nixpkgs.nixlore.dev>
+In-Reply-To: <1487@nixpkgs.nixlore.dev>
+References: <1487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1487#issuecomment-37707483
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+@tomberek #487 has been closed, as @MarcWeber doesn't want to bring it in line with the current conventions in nixpkgs. Please feel free to reopen this if you're willing to remove that dependency.
