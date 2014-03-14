@@ -1,17 +1,17 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "jacobhinkle" <jacobhinkle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mpv can't find socket.url
-Date: Fri, 14 Mar 2014 13:58:24 +0000
-Message-ID: <1949.c37649288@nixpkgs.nixlore.dev>
-In-Reply-To: <1949@nixpkgs.nixlore.dev>
-References: <1949@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Added sharedLibs option to ITK
+Date: Fri, 14 Mar 2014 22:31:09 +0000
+Message-ID: <1950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1949#issuecomment-37649288
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1950
+X-GitHub-Login: jacobhinkle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I keep around youtube-dl for cases where mpv doesn't work. When mpv does work, it's much nicer to use (seeking, pausing for longer).
+This is my first time creating an option in a package, so I'm not sure if this is idiomatic and if the name itkShared is acceptable.
 
-In any case, that doesn't fix the problem at all.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1950
+base-commit: 562f937d2123d98d200e8b62bc0c41a5c69843c6
