@@ -1,19 +1,60 @@
-From: "hrdinka" <hrdinka@users.noreply.github.com>
+From: "Christoph Hrdinka" <c.github@hrdinka.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell-snowball: add version 1.0.0.1
-Date: Fri, 14 Mar 2014 23:09:45 +0000
-Message-ID: <1953@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell-snowball: add version 1.0.0.1
+Date: Fri, 14 Mar 2014 23:09:46 +0000
+Message-ID: <1953.patch.eeecf8f6ca17@nixpkgs.nixlore.dev>
+In-Reply-To: <1953@nixpkgs.nixlore.dev>
+References: <1953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1953/commits/eeecf8f6ca17ad3903bed62f02375fa978d94d95
 X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Created via cabal2nix.
-
-I have disabled tests because they do require a dictionary file to run.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/1953
-base-commit: 8502d84bd2363645e9910a49d290c66c51dbda51
+ .../libraries/haskell/snowball/default.nix    | 21 +++++++++++++++++++
+ pkgs/top-level/haskell-packages.nix           |  2 ++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/development/libraries/haskell/snowball/default.nix
+
+diff --git a/pkgs/development/libraries/haskell/snowball/default.nix b/pkgs/development/libraries/haskell/snowball/default.nix
+new file mode 100644
+index 000000000000..2f44e5c606a7
+--- /dev/null
++++ b/pkgs/development/libraries/haskell/snowball/default.nix
+@@ -0,0 +1,21 @@
++{ cabal, HUnit, QuickCheck, quickcheckInstances, testFrameworkHunit
++, testFrameworkQuickcheck2, testFrameworkTh, text, textIcu
++}:
++
++cabal.mkDerivation (self: {
++  pname = "snowball";
++  version = "1.0.0.1";
++  doCheck = false;
++  sha256 = "0fvxzm14ffjqq6n51bi5cmq5yrlggpkbb9rbbw522l6cjgv0apbx";
++  buildDepends = [ text textIcu ];
++  testDepends = [
++    HUnit QuickCheck quickcheckInstances testFrameworkHunit
++    testFrameworkQuickcheck2 testFrameworkTh text
++  ];
++  meta = {
++    homepage = "http://hub.darcs.net/dag/snowball";
++    description = "Bindings to the Snowball library";
++    license = self.stdenv.lib.licenses.bsd3;
++    platforms = self.ghc.meta.platforms;
++  };
++})
+diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+index 672b8ffe5941..ec8522a26532 100644
+--- a/pkgs/top-level/haskell-packages.nix
++++ b/pkgs/top-level/haskell-packages.nix
+@@ -2193,6 +2193,8 @@ let result = let callPackage = x : y : modifyPrio (newScope result.finalReturn x
+ 
+   snapServer = callPackage ../development/libraries/haskell/snap/server.nix {};
+ 
++  snowball = callPackage ../development/libraries/haskell/snowball {};
++
+   socks = callPackage ../development/libraries/haskell/socks {};
+ 
+   sparse = callPackage ../development/libraries/haskell/sparse {};
