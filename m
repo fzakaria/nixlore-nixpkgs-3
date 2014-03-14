@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "errge" <errge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keybinder: add gtk3 support
-Date: Fri, 14 Mar 2014 12:42:37 +0000
-Message-ID: <1947.c37642856@nixpkgs.nixlore.dev>
-In-Reply-To: <1947@nixpkgs.nixlore.dev>
-References: <1947@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Openafs fixes
+Date: Fri, 14 Mar 2014 13:42:50 +0000
+Message-ID: <1948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1947#issuecomment-37642856
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1948
+X-GitHub-Login: errge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Agreed, we could provide `keybinder_gtk3` as we do for other packages.
+Checked this with kernel 3.13 and current kernel 3.10.5.  Both seemed to work.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1948
+base-commit: 3f6603a80e9f626f638fe446d95cd873e763f5d8
