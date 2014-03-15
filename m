@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Adds happstack-fastcgi with patches. Upstream developer has been contacted
-Date: Sat, 15 Mar 2014 04:14:33 +0000
-Message-ID: <1436.c37716844@nixpkgs.nixlore.dev>
-In-Reply-To: <1436@nixpkgs.nixlore.dev>
-References: <1436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] grsecurity improvements
+Date: Sat, 15 Mar 2014 07:01:22 +0000
+Message-ID: <1187.c37719205@nixpkgs.nixlore.dev>
+In-Reply-To: <1187@nixpkgs.nixlore.dev>
+References: <1187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1436#issuecomment-37716844
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1187#issuecomment-37719205
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@shlevy : oops, forgot to remove the patch file.
+Yes, after the last changes here I merged the whole PR into my p/stdenv, and it was _without_ conflicts. The merge is 982cd3f21a (github unfortunately shows some linearized version of history, which seems really confusing).
