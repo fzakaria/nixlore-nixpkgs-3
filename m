@@ -1,32 +1,53 @@
 From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] power-management: Don't enable acpid. Running acpid along with systemd will cause double handling of acpi events.
-Date: Sat, 15 Mar 2014 11:34:59 +0000
-Message-ID: <1962.patch.49768ca8ffbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Enable acpid if nvidia driver is being used. The NVidia driver wants to connect to acpid to receive ACPI events.
+Date: Sat, 15 Mar 2014 11:35:00 +0000
+Message-ID: <1962.patch.e5cc6d355265@nixpkgs.nixlore.dev>
 In-Reply-To: <1962@nixpkgs.nixlore.dev>
 References: <1962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1962/commits/49768ca8ffbdb9796763e4cbc85291cf0270a1c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1962/commits/e5cc6d3552654097bccf9e26dba4ee2be13dc8ce
 X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/config/power-management.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ nixos/modules/services/x11/xserver.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/config/power-management.nix b/nixos/modules/config/power-management.nix
-index 7299136235ed..c80b1ec3ddca 100644
---- a/nixos/modules/config/power-management.nix
-+++ b/nixos/modules/config/power-management.nix
-@@ -65,9 +65,6 @@ in
+diff --git a/nixos/modules/services/x11/xserver.nix b/nixos/modules/services/x11/xserver.nix
+index 2677f7584565..206cf128a9bd 100644
+--- a/nixos/modules/services/x11/xserver.nix
++++ b/nixos/modules/services/x11/xserver.nix
+@@ -24,6 +24,11 @@ let
  
-   config = mkIf cfg.enable {
+   driverNames = config.hardware.opengl.videoDrivers;
  
--    # Enable the ACPI daemon.  Not sure whether this is essential.
--    services.acpid.enable = true;
--
-     boot.kernelModules =
-       [ "acpi_cpufreq" "powernow-k8" "cpufreq_performance" "cpufreq_powersave" "cpufreq_ondemand"
-         "cpufreq_conservative"
++  needsAcpid =
++     (elem "nvidia" driverNames) ||
++     (elem "nvidiaLegacy173" driverNames) ||
++     (elem "nvidiaLegacy304" driverNames);
++
+   drivers = flip map driverNames
+     (name: { inherit name; driverName = name; } //
+       attrByPath [name] (if (hasAttr ("xf86video" + name) xorg) then { modules = [(getAttr ("xf86video" + name) xorg) ]; } else throw "unknown video driver `${name}'") knownVideoDrivers);
+@@ -428,6 +433,8 @@ in
+       ++ optional (elem "virtualbox" driverNames) xorg.xrefresh
+       ++ optional (elem "ati_unfree" driverNames) kernelPackages.ati_drivers_x11;
+ 
++    services.acpid.enable = mkIf needsAcpid true;
++
+     environment.pathsToLink =
+       [ "/etc/xdg" "/share/xdg" "/share/applications" "/share/icons" "/share/pixmaps" ];
+ 
+@@ -436,7 +443,8 @@ in
+     systemd.services."display-manager" =
+       { description = "X11 Server";
+ 
+-        after = [ "systemd-udev-settle.service" "local-fs.target" ];
++        after = [ "systemd-udev-settle.service" "local-fs.target" ]
++                ++ optional needsAcpid "acpid.service";
+ 
+         restartIfChanged = false;
+ 
