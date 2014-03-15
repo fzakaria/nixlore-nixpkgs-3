@@ -1,8 +1,8 @@
 From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] notbit: Add systemd service for a system daemon
-Date: Sat, 15 Mar 2014 04:47:17 +0000
-Message-ID: <1939.closed.1394858837@nixpkgs.nixlore.dev>
+Date: Sat, 15 Mar 2014 04:47:20 +0000
+Message-ID: <1939.reopened.1394858840@nixpkgs.nixlore.dev>
 In-Reply-To: <1939@nixpkgs.nixlore.dev>
 References: <1939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
