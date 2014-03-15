@@ -1,15 +1,15 @@
-From: "wkennington" <wkennington@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notbit: Add systemd service for a system daemon
-Date: Sat, 15 Mar 2014 04:47:20 +0000
-Message-ID: <1939.reopened.1394858840@nixpkgs.nixlore.dev>
-In-Reply-To: <1939@nixpkgs.nixlore.dev>
-References: <1939@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] add vmpk 0.5.1, a virtual midi piano keyboard
+Date: Sat, 15 Mar 2014 05:16:22 +0000
+Message-ID: <1959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1939
-X-GitHub-Login: wkennington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1959
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1959
+base-commit: ceec0140208eba7e42bf8f96644cd7dac5325fbb
