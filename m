@@ -1,15 +1,17 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] switch-to-configuration.pl: Interact via DBus
-Date: Sun, 16 Mar 2014 10:57:24 +0000
-Message-ID: <1665.c37754146@nixpkgs.nixlore.dev>
-In-Reply-To: <1665@nixpkgs.nixlore.dev>
-References: <1665@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Chromium: Add desktop entry.
+Date: Sun, 16 Mar 2014 12:39:07 +0000
+Message-ID: <1970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1665#issuecomment-37754146
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1970
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like a good idea to me (but haven't tested yet). The only downside would be that switch-to-configuration will fail if dbus is down. But I guess that won't be a problem anymore in the glorious kdbus future.
+Tested, builds and appears in the menus.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1970
+base-commit: 1ccb3c07316084983a34507e8324df1a5c4c4bd4
