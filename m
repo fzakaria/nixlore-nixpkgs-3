@@ -1,31 +1,15 @@
-From: "Matej Cotman" <cotman.matej@gmail.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deluge: add curses module for deluge-console
-Date: Sun, 16 Mar 2014 15:07:22 +0000
-Message-ID: <1971.patch.af1634350409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deluge: add curses module for deluge-console
+Date: Sun, 16 Mar 2014 15:15:48 +0000
+Message-ID: <1971.merged.1394982948@nixpkgs.nixlore.dev>
 In-Reply-To: <1971@nixpkgs.nixlore.dev>
 References: <1971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1971/commits/af163435040945b0f37ad58cd64dc2dd35b0b61b
-X-GitHub-Login: matejc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1971
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 254dcb7c9888..17880714115f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2395,7 +2395,7 @@ rec {
-     };
- 
-     propagatedBuildInputs = with pkgs; [
--      pyGtkGlade libtorrentRasterbar twisted Mako chardet pyxdg pyopenssl
-+      pyGtkGlade libtorrentRasterbar twisted Mako chardet pyxdg pyopenssl modules.curses
-     ];
- 
-     postInstall = ''
+Merged into master as 08eaf76667c722c63c7167f5bc4d9c6dc96355e6.
