@@ -1,19 +1,15 @@
-From: "ambrop72" <ambrop72@users.noreply.github.com>
+From: "mmerickel" <mmerickel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] power-management: Don't enable acpid.
-Date: Mon, 17 Mar 2014 22:27:12 +0000
-Message-ID: <1962.c37878913@nixpkgs.nixlore.dev>
-In-Reply-To: <1962@nixpkgs.nixlore.dev>
-References: <1962@nixpkgs.nixlore.dev>
+Subject: Re: Getting more developers to contribute to Nixpkgs documentation
+Date: Mon, 17 Mar 2014 23:58:51 +0000
+Message-ID: <1960.c37885859@nixpkgs.nixlore.dev>
+In-Reply-To: <1960@nixpkgs.nixlore.dev>
+References: <1960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1962#issuecomment-37878913
-X-GitHub-Login: ambrop72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1960#issuecomment-37885859
+X-GitHub-Login: mmerickel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You are right, the acpid scripts don't do anything. I don't know why some people were saying they're getting double suspends, it certainly isn't due to acpid.
-
-I've added a commit which will enable acpid when nvidia driver is enabled. I've tested that...
-- If nvidia is enabled then acpid is enabled (even if it's disabled in configuration.nix).
-- If nvidia is not enabled then configuration.nix determines whether acpid is enabled.
+I'm not interested in contributing docs at the moment as I'm still happily attempting to read them (thanks mostly to @iElectric) but I do have a lot of experience fighting with these Markdown languages and feel your pain. I just wanted to mention a couple points. Sphinx is ubiquitous in the Python community, used for all of the Python core documentation and almost every open source project I've seen. Pyramid itself, which I contribute, has over 700 pages of Sphinx docs that have been rendered to a published book as well as PDFs, ePubs and HTML. Finally, and most importantly to me, is that Sphinx is much more powerful than Markdown and is not nearly as coupled to the HTML representation. There are multiple contexts which can be an issue (which my editor, vim, helps me with) but it does not suffer from problems such as placing code examples in lists. Anyway excuse me, I just wanted to chime in since I use Sphinx all the time but can't stand a lot of the new projects these days using Markdown. :-)
