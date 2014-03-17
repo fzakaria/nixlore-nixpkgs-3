@@ -1,15 +1,15 @@
-From: "ambrop72" <ambrop72@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildPythonPackage: Add option to not pass old-and-unmanageable.
-Date: Mon, 17 Mar 2014 17:09:23 +0000
-Message-ID: <1956.closed.1395076163@nixpkgs.nixlore.dev>
-In-Reply-To: <1956@nixpkgs.nixlore.dev>
-References: <1956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gstreamer: add/update packages and improve meta
+Date: Mon, 17 Mar 2014 20:55:57 +0000
+Message-ID: <1975.c37868939@nixpkgs.nixlore.dev>
+In-Reply-To: <1975@nixpkgs.nixlore.dev>
+References: <1975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1956
-X-GitHub-Login: ambrop72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1975#issuecomment-37868939
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Looks nice, thanks!
