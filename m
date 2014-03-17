@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "ashalkhakov" <ashalkhakov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] procps-ng: make it the default procps (name and attr)
-Date: Mon, 17 Mar 2014 10:21:02 +0000
-Message-ID: <1972.c37800937@nixpkgs.nixlore.dev>
-In-Reply-To: <1972@nixpkgs.nixlore.dev>
-References: <1972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] ATS updates
+Date: Mon, 17 Mar 2014 10:43:12 +0000
+Message-ID: <1866.c37802627@nixpkgs.nixlore.dev>
+In-Reply-To: <1866@nixpkgs.nixlore.dev>
+References: <1866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1972#issuecomment-37800937
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1866#issuecomment-37802627
+X-GitHub-Login: ashalkhakov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-+1
+Yes, I will. Unfortunately that will have to wait till I have more time.
