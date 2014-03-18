@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sup: Push sup to the latest git commit
-Date: Tue, 18 Mar 2014 11:09:20 +0000
-Message-ID: <1932.merged.1395140960@nixpkgs.nixlore.dev>
-In-Reply-To: <1932@nixpkgs.nixlore.dev>
-References: <1932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] power-management: Don't enable acpid.
+Date: Tue, 18 Mar 2014 11:10:14 +0000
+Message-ID: <1962.c37920920@nixpkgs.nixlore.dev>
+In-Reply-To: <1962@nixpkgs.nixlore.dev>
+References: <1962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1932
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1962#issuecomment-37920920
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e7608e2268ef45a4020e6d9e3758f1bb7f80e7b.
+@peti in the branch associated with this pull request. https://github.com/ambrop72/nixpkgs/tree/disable-acpid
