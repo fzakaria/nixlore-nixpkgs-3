@@ -1,17 +1,19 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos: add grsecurity module (RFC)
-Date: Tue, 18 Mar 2014 15:46:48 +0000
-Message-ID: <1875.c37948868@nixpkgs.nixlore.dev>
+Date: Tue, 18 Mar 2014 21:46:18 +0000
+Message-ID: <1875.c37992857@nixpkgs.nixlore.dev>
 In-Reply-To: <1875@nixpkgs.nixlore.dev>
 References: <1875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1875#issuecomment-37948868
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1875#issuecomment-37992857
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Current status:
-- `gradm` is now working-broken instead of broken-broken. Previously the default learning configuration would mark `/nix/store` as hidden, which would then cause `gradm` to get killed by ACL enforcement when it tries to load `ld-linux-x86_64.so` from `/nix/store/...-glibc`. However, it seems as if turning _off_ the learning mode is now broken slightly.
-- The `grsec-lock` service is in place and works well. I made a compromise: it is implied by `multi-user` after `sysctl` is run. This means it will always be run immediately upon boot - you _can_ configure options using `boot.kernel.sysctl`, but enforcement of the new policies requires a reboot. This makes it relatively impossible to forget, but still lets you turn off things as you choose when you tweak your setup.
+:+1:  to your latest changes :)
+It's looking really good, at least from a grsecurity perspective :) You seem to have fixed all the issues I mentioned and I also like your other improvements.
+
+Of course, this is a large change and I'm also a bit unsure about the sysctl and kernel config changes, so we'll definitely have to get a more experienced person reviewing this as well.
+When you think it's ready to merge let me know and we'll see if we can trick someone else into doing a review :)
