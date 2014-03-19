@@ -1,20 +1,17 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] substitute: Preserve newlines at the end of file
-Date: Wed, 19 Mar 2014 15:51:03 +0000
-Message-ID: <1982.c38067461@nixpkgs.nixlore.dev>
+Date: Wed, 19 Mar 2014 15:54:28 +0000
+Message-ID: <1982.c38067948@nixpkgs.nixlore.dev>
 In-Reply-To: <1982@nixpkgs.nixlore.dev>
 References: <1982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1982#issuecomment-38067461
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1982#issuecomment-38067948
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A slightly hacky way to keep the newline that doesn't involve `tail` and `wc`:
+I suggest we agree today on some quick fix to get around the particular udev issue at least (e.g. the last suggestion or the one in the PR), so it can get immediately integrated into the vcunat-stdenv change-set, and thus soon get into master.
 
-```
-content="$(cat $input; echo -n X)"
-content="${content%X}"
-```
+A more resilient solution can be done/discussed later, if there's enough interest...
