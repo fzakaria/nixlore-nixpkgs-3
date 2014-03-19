@@ -1,15 +1,17 @@
-From: "wkennington" <wkennington@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Upgrade Systemd to v209
-Date: Wed, 19 Mar 2014 09:52:18 +0000
-Message-ID: <1795.closed.1395222738@nixpkgs.nixlore.dev>
-In-Reply-To: <1795@nixpkgs.nixlore.dev>
-References: <1795@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] IDEA 13.1.1, use buildnumbers in buildscript but version for attributes
+Date: Wed, 19 Mar 2014 09:52:38 +0000
+Message-ID: <1986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1795
-X-GitHub-Login: wkennington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1986
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Also bump version to 13.1.1
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1986
+base-commit: c814dab2eeb97c15f4a309e69435988fc3e65c6a
