@@ -1,15 +1,17 @@
-From: "wkennington" <wkennington@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libarchive: Don't use github for patches
-Date: Wed, 19 Mar 2014 07:13:42 +0000
-Message-ID: <1983.c38023370@nixpkgs.nixlore.dev>
+Date: Wed, 19 Mar 2014 07:33:17 +0000
+Message-ID: <1983.c38024271@nixpkgs.nixlore.dev>
 In-Reply-To: <1983@nixpkgs.nixlore.dev>
 References: <1983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1983#issuecomment-38023370
-X-GitHub-Login: wkennington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1983#issuecomment-38024271
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, I like the idea of hosting the patches outside of the nixpkgs repo since internal hosting pollutes the repo once the patches are no longer used. I suppose it would be nice to use the *.diff as long as it is deterministic.
+Ah, I thought the issue is familiar e2a3fa774ad0 :-D
+
+I didn't push it into master at that time, as Hydra has stuff cached and this would make it rebuild (and it was quite overloaded at that time).
