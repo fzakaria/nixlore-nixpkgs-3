@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libarchive: Don't use github for patches
-Date: Wed, 19 Mar 2014 07:04:14 +0000
-Message-ID: <1983.c38022931@nixpkgs.nixlore.dev>
+Date: Wed, 19 Mar 2014 07:13:42 +0000
+Message-ID: <1983.c38023370@nixpkgs.nixlore.dev>
 In-Reply-To: <1983@nixpkgs.nixlore.dev>
 References: <1983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1983#issuecomment-38022931
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1983#issuecomment-38023370
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I did this mistake again. Some time ago I resolved to use github's *.diff instead of *.patch for this purpose, as the format seems deterministic.
-
-In general, do you (anyone) think it's better to fetch patches or to include them in nixpkgs?
+Actually, I like the idea of hosting the patches outside of the nixpkgs repo since internal hosting pollutes the repo once the patches are no longer used. I suppose it would be nice to use the *.diff as long as it is deterministic.
