@@ -1,15 +1,15 @@
 From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] silver-searcher: avoid -lgcc_s on darwin
+Subject: Re: [PATCH 0/1] add ekho 5.8.2, a Chinese TTS software
 Date: Wed, 19 Mar 2014 22:53:43 +0000
-Message-ID: <1930.merged.1395269623@nixpkgs.nixlore.dev>
-In-Reply-To: <1930@nixpkgs.nixlore.dev>
-References: <1930@nixpkgs.nixlore.dev>
+Message-ID: <1941.merged.1395269623@nixpkgs.nixlore.dev>
+In-Reply-To: <1941@nixpkgs.nixlore.dev>
+References: <1941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1941
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b805528552ab1fd734b7c0ec997001de1ca370a6.
+Merged into master as aa428305381740f1c8f95cb8fb1ec02d1dcb50b5.
