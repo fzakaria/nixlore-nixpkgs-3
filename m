@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: add BitTorrent Sync service module
-Date: Thu, 20 Mar 2014 20:14:04 +0000
-Message-ID: <1873.c38215506@nixpkgs.nixlore.dev>
-In-Reply-To: <1873@nixpkgs.nixlore.dev>
-References: <1873@nixpkgs.nixlore.dev>
+Subject: Re: Failing to build gnutls: bind: Address already in use
+Date: Thu, 20 Mar 2014 23:18:33 +0000
+Message-ID: <1989.c38232712@nixpkgs.nixlore.dev>
+In-Reply-To: <1989@nixpkgs.nixlore.dev>
+References: <1989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1873#issuecomment-38215506
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1989#issuecomment-38232712
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me
+Weechat works mostly ok-ish with 3.2, it just freezes on exit. If we decide against disabling the tests (and keep it failing) I'll update weechat to use 3.2 and add a warning.
