@@ -1,15 +1,15 @@
-From: "lovek323" <lovek323@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] newsbeuter: Update to 2.8
-Date: Thu, 20 Mar 2014 01:32:02 +0000
-Message-ID: <1937.c38127105@nixpkgs.nixlore.dev>
-In-Reply-To: <1937@nixpkgs.nixlore.dev>
-References: <1937@nixpkgs.nixlore.dev>
+Subject: Re: Support for reloadable services
+Date: Thu, 20 Mar 2014 08:03:28 +0000
+Message-ID: <1988.c38142657@nixpkgs.nixlore.dev>
+In-Reply-To: <1988@nixpkgs.nixlore.dev>
+References: <1988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1937#issuecomment-38127105
-X-GitHub-Login: lovek323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1988#issuecomment-38142657
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@shlevy: I have no particular issue with it, but would it be worth having multiple versions of newsbeuter instead?
+I added a flag `reloadIfChanged` a few days ago (on an unpushed branch). This will cause a changed services to be reloaded rather than restarted. In conjunction with `restartTriggers`, that should do what you need.
