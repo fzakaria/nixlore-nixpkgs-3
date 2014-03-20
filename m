@@ -1,16 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "lovek323" <lovek323@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Support for reloadable services
-Date: Thu, 20 Mar 2014 01:16:47 +0000
-Message-ID: <1988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] newsbeuter: Update to 2.8
+Date: Thu, 20 Mar 2014 01:32:02 +0000
+Message-ID: <1937.c38127105@nixpkgs.nixlore.dev>
+In-Reply-To: <1937@nixpkgs.nixlore.dev>
+References: <1937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1988
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1937#issuecomment-38127105
+X-GitHub-Login: lovek323
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some services (e.g. `ngircd`) have support for reloading configuration files without stopping the service, which `systemd` supports with `ExecReload`. Unfortunately, as far as I can tell there's no good way to express something like "if, during activation, `/etc/ngircd.conf` changes but `/etc/systemd/system/ngircd.service` stays the same, do a `systemctl reload ngircd`" in the `NixOS`.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/1988
+@shlevy: I have no particular issue with it, but would it be worth having multiple versions of newsbeuter instead?
