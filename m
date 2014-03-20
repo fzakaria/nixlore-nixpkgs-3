@@ -1,15 +1,15 @@
-From: "madjar" <madjar@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] silver-searcher: avoid -lgcc_s on darwin
-Date: Thu, 20 Mar 2014 08:28:45 +0000
-Message-ID: <1930.c38144094@nixpkgs.nixlore.dev>
-In-Reply-To: <1930@nixpkgs.nixlore.dev>
-References: <1930@nixpkgs.nixlore.dev>
+Subject: Re: Support for reloadable services
+Date: Thu, 20 Mar 2014 10:16:19 +0000
+Message-ID: <1988.c38151520@nixpkgs.nixlore.dev>
+In-Reply-To: <1988@nixpkgs.nixlore.dev>
+References: <1988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1930#issuecomment-38144094
-X-GitHub-Login: madjar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1988#issuecomment-38151520
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@shlevy Okay, thanks for the info!
+Won't that also reload if the unit itself changes though? If say `ngircd` is upgraded, it's not obvious that a reload is the right thing to do.
