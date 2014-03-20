@@ -1,15 +1,16 @@
-From: "linquize" <linquize@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pycangjie: Update to 1.1
-Date: Wed, 19 Mar 2014 23:49:45 +0000
-Message-ID: <1847.c38121502@nixpkgs.nixlore.dev>
-In-Reply-To: <1847@nixpkgs.nixlore.dev>
-References: <1847@nixpkgs.nixlore.dev>
+Subject: Support for reloadable services
+Date: Thu, 20 Mar 2014 01:16:47 +0000
+Message-ID: <1988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1847#issuecomment-38121502
-X-GitHub-Login: linquize
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1988
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-may be give me some more time
+Some services (e.g. `ngircd`) have support for reloading configuration files without stopping the service, which `systemd` supports with `ExecReload`. Unfortunately, as far as I can tell there's no good way to express something like "if, during activation, `/etc/ngircd.conf` changes but `/etc/systemd/system/ngircd.service` stays the same, do a `systemctl reload ngircd`" in the `NixOS`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/1988
