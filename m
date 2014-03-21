@@ -1,15 +1,15 @@
 From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modernize nixos-generate-config
-Date: Fri, 21 Mar 2014 00:21:26 +0000
-Message-ID: <1900.c38236470@nixpkgs.nixlore.dev>
-In-Reply-To: <1900@nixpkgs.nixlore.dev>
-References: <1900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] conky: add config options
+Date: Fri, 21 Mar 2014 00:26:38 +0000
+Message-ID: <1931.c38236765@nixpkgs.nixlore.dev>
+In-Reply-To: <1931@nixpkgs.nixlore.dev>
+References: <1931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1900#issuecomment-38236470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1931#issuecomment-38236765
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iElectric Could you add in some comments about setting the user's password when `mutableUsers` is set to `false`?
+Hmm, this is already merged, not sure why `github` doesn't think so.
