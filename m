@@ -1,15 +1,17 @@
-From: "ashalkhakov" <ashalkhakov@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] ATS updates
-Date: Fri, 21 Mar 2014 15:59:00 +0000
-Message-ID: <1866.closed.1395417540@nixpkgs.nixlore.dev>
-In-Reply-To: <1866@nixpkgs.nixlore.dev>
-References: <1866@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fsharp: 3.0 -> 3.1, and attempt to fix build
+Date: Fri, 21 Mar 2014 16:03:07 +0000
+Message-ID: <1995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1866
-X-GitHub-Login: ashalkhakov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1995
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hopefully this fix will appease hydra - the distributed autogen.sh script is annoying.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/1995
+base-commit: f63d2dba0ab6b095d37b2ffa397b229fa09b9286
