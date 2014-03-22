@@ -1,15 +1,15 @@
 From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] switch-to-configuration.pl: Interact via DBus
-Date: Sat, 22 Mar 2014 09:05:57 +0000
-Message-ID: <1665.c38346626@nixpkgs.nixlore.dev>
-In-Reply-To: <1665@nixpkgs.nixlore.dev>
-References: <1665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fsharp: 3.0 -> 3.1, and attempt to fix build
+Date: Sat, 22 Mar 2014 09:09:25 +0000
+Message-ID: <1995.merged.1395479365@nixpkgs.nixlore.dev>
+In-Reply-To: <1995@nixpkgs.nixlore.dev>
+References: <1995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1665#issuecomment-38346626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1995
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra do you have any thoughts on what should be tested for this? It seems like something we should have.
+Merged into master as 2560f2e78b3fe32c03813ed56d666459c90f06cb.
