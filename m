@@ -1,15 +1,17 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Maintainer and license modifications for some packages
-Date: Sat, 22 Mar 2014 08:01:07 +0000
-Message-ID: <1998.merged.1395475267@nixpkgs.nixlore.dev>
-In-Reply-To: <1998@nixpkgs.nixlore.dev>
-References: <1998@nixpkgs.nixlore.dev>
+Subject: Re: pkgs.haskellPlatform does not ghc-pkg check ?
+Date: Sat, 22 Mar 2014 08:15:04 +0000
+Message-ID: <1987.c38345858@nixpkgs.nixlore.dev>
+In-Reply-To: <1987@nixpkgs.nixlore.dev>
+References: <1987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1987#issuecomment-38345858
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57db4ba855b690beb2e570f9734f4cb550283faf.
+This is a known deficiency in the ghc-wrapper script. Internal packages, i.e. packages that belong to the GHC distribution, don't show up during ghc-pkg list. Nonetheless, these packages do exist and they will be found just fine during compilation.
+
+If this error message concerns you, then you might want to checkout out the `ghcWithPackages` function. https://nixos.org/wiki/Haskell#Customized_GHC_environment has some documentation about that.
