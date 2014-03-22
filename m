@@ -1,15 +1,19 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add slrn: command-line newsreader
-Date: Sat, 22 Mar 2014 13:34:24 +0000
-Message-ID: <1996.merged.1395495264@nixpkgs.nixlore.dev>
-In-Reply-To: <1996@nixpkgs.nixlore.dev>
-References: <1996@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] add pitivi, gstreamer powered non-linear video editor
+Date: Sat, 22 Mar 2014 14:38:50 +0000
+Message-ID: <2001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1996
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2001
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d294dd777421253049ab4a3d51808403e3f6432d.
+~~it missing icons currently..~~
+
+I have reported gst-python problem here: [#726831](https://bugzilla.gnome.org/show_bug.cgi?id=726831)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2001
+base-commit: e16595f14963d61dc4876da45d18d79b319247b0
