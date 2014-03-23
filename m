@@ -1,62 +1,79 @@
 From: "Ricardo M. Correia" <rcorreia@wizy.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] npapi-sdk: New package
-Date: Sun, 23 Mar 2014 20:49:22 +0000
-Message-ID: <2018.patch.2d821edb92f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] icedtea7_web: New package
+Date: Sun, 23 Mar 2014 20:49:23 +0000
+Message-ID: <2018.patch.5fbc63be3502@nixpkgs.nixlore.dev>
 In-Reply-To: <2018@nixpkgs.nixlore.dev>
 References: <2018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2018/commits/2d821edb92f5e8c48a4ee631d13697e16a4254bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2018/commits/5fbc63be35029d1a6586e700dbca4d3c39fbf003
 X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NPAPI-SDK is a bundle of NPAPI headers by Mozilla.
+Java web browser plugin and an implementation of Java Web Start.
 ---
- .../libraries/npapi-sdk/default.nix           | 22 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/libraries/npapi-sdk/default.nix
+ .../compilers/icedtea-web/default.nix         | 37 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 ++
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/compilers/icedtea-web/default.nix
 
-diff --git a/pkgs/development/libraries/npapi-sdk/default.nix b/pkgs/development/libraries/npapi-sdk/default.nix
+diff --git a/pkgs/development/compilers/icedtea-web/default.nix b/pkgs/development/compilers/icedtea-web/default.nix
 new file mode 100644
-index 000000000000..255468e78103
+index 000000000000..9123aaa988cb
 --- /dev/null
-+++ b/pkgs/development/libraries/npapi-sdk/default.nix
-@@ -0,0 +1,22 @@
-+{ stdenv, fetchurl }:
++++ b/pkgs/development/compilers/icedtea-web/default.nix
+@@ -0,0 +1,37 @@
++{ stdenv, fetchurl, jdk, gtk2, xulrunner, zip, pkgconfig, perl, npapi_sdk }:
 +
 +stdenv.mkDerivation rec {
-+  name = "npapi-sdk-${version}";
++  name = "icedtea-web-${version}";
 +
-+  version = "0.27.2";
++  version = "1.4.2";
 +
 +  src = fetchurl {
-+    url = "https://bitbucket.org/mgorny/npapi-sdk/downloads/${name}.tar.bz2";
++    url = "http://icedtea.wildebeest.org/download/source/${name}.tar.gz";
 +
-+    sha256 = "0xxfcsjmmgbbyl9zwpzdshbx27grj5fnzjfmldmm9apws2yk9gq1";
++    sha256 = "0bfw4icxjfkdxqmiqgp9lfs1ca9rydl57g3yhlxrif0fpzyyb3fl";
 +  };
 +
-+  meta = with stdenv.lib; {
-+    description = "NPAPI-SDK is a bundle of NPAPI headers by Mozilla";
++  buildInputs = [ gtk2 xulrunner zip pkgconfig npapi_sdk ];
 +
-+    homepage = https://code.google.com/p/npapi-sdk/;
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ wizeman ];
-+    platforms = platforms.linux;
++  preConfigure = ''
++    substituteInPlace javac.in --replace '#!/usr/bin/perl' '#!${perl}/bin/perl'
++  '';
++
++  configureFlags = [
++    "--with-jdk-home=${jdk}"
++  ];
++
++  mozillaPlugin = "/lib";
++
++  meta = {
++    description = "Java web browser plugin and an implementation of Java Web Start";
++    longDescription = ''
++      A Free Software web browser plugin running applets written in the Java
++      programming language and an implementation of Java Web Start, originally
++      based on the NetX project.
++    '';
++    homepage = http://icedtea.classpath.org/wiki/IcedTea-Web;
++    maintainers = with stdenv.lib.maintainers; [ wizeman ];
++    platforms = stdenv.lib.platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4e0b9b2218ac..89a94c592135 100644
+index 89a94c592135..81d975f8b246 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1525,6 +1525,8 @@ let
+@@ -2795,6 +2795,10 @@ let
+     { description = "Free Java runtime environment based on OpenJDK 7.0 and the IcedTea project"; }
+     pkgs.icedtea7_jdk.jre)) // { outputs = [ "jre" ]; };
  
-   nlopt = callPackage ../development/libraries/nlopt {};
- 
-+  npapi_sdk = callPackage ../development/libraries/npapi-sdk {};
++  icedtea7_web = callPackage ../development/compilers/icedtea-web {
++    jdk = "${icedtea7_jdk}/lib/icedtea";
++  };
 +
-   npth = callPackage ../development/libraries/npth {};
+   ikarus = callPackage ../development/compilers/ikarus { };
  
-   nmap = callPackage ../tools/security/nmap {
+   hugs = callPackage ../development/compilers/hugs { };
