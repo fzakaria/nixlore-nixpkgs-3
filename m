@@ -1,42 +1,62 @@
 From: "Ricardo M. Correia" <rcorreia@wizy.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] icedtea: Workaround javaws/web plugin start-up error
-Date: Sun, 23 Mar 2014 20:49:21 +0000
-Message-ID: <2018.patch.be8667627a06@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] npapi-sdk: New package
+Date: Sun, 23 Mar 2014 20:49:22 +0000
+Message-ID: <2018.patch.2d821edb92f5@nixpkgs.nixlore.dev>
 In-Reply-To: <2018@nixpkgs.nixlore.dev>
 References: <2018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2018/commits/be8667627a060f9e4ee76751f9a703bcde2b3ebe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2018/commits/2d821edb92f5e8c48a4ee631d13697e16a4254bc
 X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a workaround to avoid the error: "java.io.IOException: RSA premaster
-secret error".
-
-In Java Web Start and the Java web plugin, there seems to be a Java policy
-that prevents untrusted code from being loaded, and (probably for security
-reasons) it doesn't like the files in the JDK's lib/icedtea/jre/lib/ext
-directory to be symlinks.
-
-Worked around it by copying those files instead of symlinking them.
+NPAPI-SDK is a bundle of NPAPI headers by Mozilla.
 ---
- pkgs/development/compilers/icedtea/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../libraries/npapi-sdk/default.nix           | 22 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/development/libraries/npapi-sdk/default.nix
 
-diff --git a/pkgs/development/compilers/icedtea/default.nix b/pkgs/development/compilers/icedtea/default.nix
-index 42a719d64d35..a8f9617a6340 100644
---- a/pkgs/development/compilers/icedtea/default.nix
-+++ b/pkgs/development/compilers/icedtea/default.nix
-@@ -119,6 +119,10 @@ with srcInfo; stdenv.mkDerivation {
-     mkdir $out/lib/icedtea/jre
-     lndir $jre/lib/icedtea/jre $out/lib/icedtea/jre
- 
-+    # The following files cannot be symlinked, as it seems to violate Java security policies
-+    rm $out/lib/icedtea/jre/lib/ext/*
-+    cp $jre/lib/icedtea/jre/lib/ext/* $out/lib/icedtea/jre/lib/ext/
+diff --git a/pkgs/development/libraries/npapi-sdk/default.nix b/pkgs/development/libraries/npapi-sdk/default.nix
+new file mode 100644
+index 000000000000..255468e78103
+--- /dev/null
++++ b/pkgs/development/libraries/npapi-sdk/default.nix
+@@ -0,0 +1,22 @@
++{ stdenv, fetchurl }:
 +
-     rm -rf $out/lib/icedtea/jre/bin
-     ln -s $out/lib/icedtea/bin $out/lib/icedtea/jre/bin
++stdenv.mkDerivation rec {
++  name = "npapi-sdk-${version}";
++
++  version = "0.27.2";
++
++  src = fetchurl {
++    url = "https://bitbucket.org/mgorny/npapi-sdk/downloads/${name}.tar.bz2";
++
++    sha256 = "0xxfcsjmmgbbyl9zwpzdshbx27grj5fnzjfmldmm9apws2yk9gq1";
++  };
++
++  meta = with stdenv.lib; {
++    description = "NPAPI-SDK is a bundle of NPAPI headers by Mozilla";
++
++    homepage = https://code.google.com/p/npapi-sdk/;
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ wizeman ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4e0b9b2218ac..89a94c592135 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1525,6 +1525,8 @@ let
  
+   nlopt = callPackage ../development/libraries/nlopt {};
+ 
++  npapi_sdk = callPackage ../development/libraries/npapi-sdk {};
++
+   npth = callPackage ../development/libraries/npth {};
+ 
+   nmap = callPackage ../tools/security/nmap {
