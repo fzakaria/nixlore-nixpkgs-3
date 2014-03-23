@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncdc: initial expression
-Date: Sun, 23 Mar 2014 01:38:59 +0000
-Message-ID: <2003.merged.1395538739@nixpkgs.nixlore.dev>
-In-Reply-To: <2003@nixpkgs.nixlore.dev>
-References: <2003@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cjdns: bumped, build system is now nodejs based
+Date: Sun, 23 Mar 2014 01:40:16 +0000
+Message-ID: <2004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2003
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2004
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed7f95be88a507ab646a21081a6b7c8d5032a0a8.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2004
+base-commit: 5fca5a44355bbf896847d15a8ba44fbeb3a44c95
