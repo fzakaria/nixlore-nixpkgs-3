@@ -1,15 +1,17 @@
-From: "tel" <tel@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Better darwin support
-Date: Fri, 21 Mar 2014 14:43:02 +0000
-Message-ID: <1484.c38281836@nixpkgs.nixlore.dev>
-In-Reply-To: <1484@nixpkgs.nixlore.dev>
-References: <1484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add node-webkit, app runtime based on Chromium and node.js
+Date: Mon, 24 Mar 2014 12:10:09 +0000
+Message-ID: <1507.c38436586@nixpkgs.nixlore.dev>
+In-Reply-To: <1507@nixpkgs.nixlore.dev>
+References: <1507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1484#issuecomment-38281836
-X-GitHub-Login: tel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1507#issuecomment-38436586
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-+1 as well. I'd be very interested in using nix on OS X, but it's clear that today this is a bit challenging.
+@offlinehacker: Now I'm confused about the "not the full one", because the dependencies listed in that ebuild file are almost the same as we already have for our Chromium package. And that are already the dependencies _without_ the bundled ones.
+
+So I'd just base this on an override of the existing Chromium package, similar to how libcef is going to be built or did I miss something?
