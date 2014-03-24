@@ -1,15 +1,19 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modernize nixos-generate-config
-Date: Mon, 24 Mar 2014 07:57:33 +0000
-Message-ID: <1900.c38418996@nixpkgs.nixlore.dev>
-In-Reply-To: <1900@nixpkgs.nixlore.dev>
-References: <1900@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] freetype: disable patent-encumbered code by default
+Date: Mon, 24 Mar 2014 14:56:19 +0000
+Message-ID: <2020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1900#issuecomment-38418996
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2020
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
--1 on enabling networkmanager by default. I've never tried it myself, it has no tests, and it's not mentioned anywhere in the manual. And it used to interact badly with the rest of the NixOS network configuration (since it didn't use openresolv), but I think that's been fixed now?
+The Infinality patches were enabled by default, but they enabled patent-encumbered code (subpixel rendering).
+
+I have also added myself as maintainer, since noone else was listed.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2020
+base-commit: 84fba566f148543f06255e447225fae554b6a2c2
