@@ -1,15 +1,15 @@
 From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] icedtea7, icedtea7_web: New packages
-Date: Mon, 24 Mar 2014 00:57:47 +0000
-Message-ID: <2018.c38404056@nixpkgs.nixlore.dev>
-In-Reply-To: <2018@nixpkgs.nixlore.dev>
-References: <2018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: fix linux containers (systemd-nspawn, lxc, lxc-libvirt)
+Date: Mon, 24 Mar 2014 01:33:09 +0000
+Message-ID: <2008.c38406271@nixpkgs.nixlore.dev>
+In-Reply-To: <2008@nixpkgs.nixlore.dev>
+References: <2008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2018#issuecomment-38404056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2008#issuecomment-38406271
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wizeman Thanks! I will take a look over the next few days, this would be great to have.
+Looks good! Would like to leave some time for folks to look at it but probably can be merged soon.
