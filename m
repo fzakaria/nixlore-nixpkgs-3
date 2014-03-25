@@ -1,17 +1,15 @@
-From: "bluescreen303" <bluescreen303@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] freetype: disable patent-encumbered code by default
-Date: Tue, 25 Mar 2014 08:48:47 +0000
-Message-ID: <2020.c38541446@nixpkgs.nixlore.dev>
+Date: Tue, 25 Mar 2014 09:40:47 +0000
+Message-ID: <2020.c38545531@nixpkgs.nixlore.dev>
 In-Reply-To: <2020@nixpkgs.nixlore.dev>
 References: <2020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2020#issuecomment-38541446
-X-GitHub-Login: bluescreen303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2020#issuecomment-38545531
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-on a sidenote: microsoft also claims to have patents on various techniques used in the linux kernel.
-Stupid things like the FAT filesystem and long filenames, but other things as well. They bully companies (android device makers among others) into paying for their use.
-We better remove these uses as well then!
+@bluescreen303: if it can be split into a loadable module... perhaps we should introduce "I'm afraid of patents"-switch in nixos for such things. Most common users will want to have FAT because of USB keys and memory cards, and they are at a low risk when infringing SW patents, especially inside EU.
