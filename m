@@ -1,15 +1,17 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/47] Windows/OS X cross builds generalization and cleanup.
-Date: Tue, 25 Mar 2014 04:41:51 +0000
-Message-ID: <1928.c38530408@nixpkgs.nixlore.dev>
-In-Reply-To: <1928@nixpkgs.nixlore.dev>
-References: <1928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] freetype: disable patent-encumbered code by default
+Date: Tue, 25 Mar 2014 07:40:13 +0000
+Message-ID: <2020.c38537573@nixpkgs.nixlore.dev>
+In-Reply-To: <2020@nixpkgs.nixlore.dev>
+References: <2020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1928#issuecomment-38530408
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2020#issuecomment-38537573
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@offlinehacker: Essentially, yes and that's already possible with this branch, although it needs the mentioned cleanup/generalization before being ready to be merged.
+It seems you are right. To get more confidence I asked upstream, as I found practically no mention of patents around there http://www.infinality.net/forum/viewtopic.php?f=2&t=346.
+
+If we are to switch the default behavior soon, I would do it at once with major freetype update.
