@@ -1,18 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freetype: disable patent-encumbered code by default
-Date: Wed, 26 Mar 2014 17:54:28 +0000
-Message-ID: <2020.c38717160@nixpkgs.nixlore.dev>
-In-Reply-To: <2020@nixpkgs.nixlore.dev>
-References: <2020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] icedtea7, icedtea7_web: New packages
+Date: Wed, 26 Mar 2014 20:04:15 +0000
+Message-ID: <2018.c38732517@nixpkgs.nixlore.dev>
+In-Reply-To: <2018@nixpkgs.nixlore.dev>
+References: <2018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2020#issuecomment-38717160
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2018#issuecomment-38732517
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **Unfree licenses**: I think the current only meaning of `license = "unfree"` is that Hydra.nixos.org doesn't build it (and thus doesn't distribute it). That's why it's used for that purpose, and IMO redistribution restrictions is what matters most for us in nixpkgs (note that currently `nix-copy-closure` and similar don't take this into account). EDITed not to claim incorrect stuff, thanks @edolstra.
-- **Other problems**: This reminds me... I think Hydra has binaries for many other problematic packages and stuff depending on them. For example libdvdcss -- distributing such "circumvention tools" might be a problem in much wider range of countries, including EU ones. http://en.wikipedia.org/wiki/Anti-circumvention
-- Nix(os) is **no legal entity**, so the problem would probably fall down to the university running Hydra (a nice repayment for their support). Moreover, @shlevy mentioned none of the most active developers is employed by that university anymore (!)
-- **Suggested solutions**: is it even legal (worldwide) to distribute nixpkgs? If it's a tool that creates (downloads and builds) law-breaking code? In any case, I don't think we are truly fit to decide by ourselves what is and what isn't legal to distribute (worldwide). If we want to be safe, I can only think of adopting decisions made by some companies that take this seriously (e.g. suse AFAIK).
+Added icedtea7_web package, which provides an implementation of the Java Web plugin and the Java Web Start technologies.
+
+I have tested them both and they seem to work fine, but it required a small workaround in the way IcedTea was packaged (see commit be8667627a060f9e4ee76751f9a703bcde2b3ebe ).
+
+Specifically, I have tested the Java Web plugin by overriding pkgs.jrePlugin to be pkgs.icedtea7_web, which now works fine in both Firefox and Chromium. Java Web Start also appears to be working fine now.
+
+Using the same reasoning as for IcedTea, it would be great if in the future we switch to using IcedTea-Web as the default JRE plugin for browsers.
