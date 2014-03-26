@@ -1,15 +1,15 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] IDEA 13.1.1, use buildnumbers in buildscript but version for attributes
-Date: Wed, 26 Mar 2014 08:41:41 +0000
-Message-ID: <1986.c38660377@nixpkgs.nixlore.dev>
-In-Reply-To: <1986@nixpkgs.nixlore.dev>
-References: <1986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add wxPython-3.0 with OpenGL support.
+Date: Wed, 26 Mar 2014 10:10:15 +0000
+Message-ID: <2036.merged.1395828615@nixpkgs.nixlore.dev>
+In-Reply-To: <2036@nixpkgs.nixlore.dev>
+References: <2036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1986#issuecomment-38660377
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2036
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor ingen kärlek? :)
+Merged into master as 078f064e9ca7a4ef1246e3736b5f735913e0ebdb.
