@@ -1,15 +1,15 @@
-From: "christianlask" <christianlask@users.noreply.github.com>
+From: "akc" <akc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ncmpc: initial import.
-Date: Wed, 26 Mar 2014 11:23:02 +0000
-Message-ID: <2038.c38672541@nixpkgs.nixlore.dev>
-In-Reply-To: <2038@nixpkgs.nixlore.dev>
-References: <2038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add sloane -- a command line interface to OEIS.
+Date: Wed, 26 Mar 2014 11:51:40 +0000
+Message-ID: <1967.c38674612@nixpkgs.nixlore.dev>
+In-Reply-To: <1967@nixpkgs.nixlore.dev>
+References: <1967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2038#issuecomment-38672541
-X-GitHub-Login: christianlask
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1967#issuecomment-38674612
+X-GitHub-Login: akc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you a lot :)
+Thanks!
