@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rippled: initial expression
-Date: Thu, 27 Mar 2014 22:13:48 +0000
-Message-ID: <2042.c38867553@nixpkgs.nixlore.dev>
-In-Reply-To: <2042@nixpkgs.nixlore.dev>
-References: <2042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add zotero 4.0.19
+Date: Thu, 27 Mar 2014 22:57:30 +0000
+Message-ID: <2043.c38871402@nixpkgs.nixlore.dev>
+In-Reply-To: <2043@nixpkgs.nixlore.dev>
+References: <2043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2042#issuecomment-38867553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2043#issuecomment-38871402
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you interested longer-term in this? It's generally best to set platforms and make oneself maintainer, so Hydra builds it (and notifies you if it fails).
+They are still both build-time and run-time dependencies. Inheriting them makes the build environment have those `xulrunner` and `bash` vars, and `substituteAll` function just picks them up. The references remain in the output script as before (run-time deps are determined by scanning for nix store hashes in the result).
