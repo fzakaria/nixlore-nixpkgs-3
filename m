@@ -1,15 +1,15 @@
-From: "redbaron" <redbaron@users.noreply.github.com>
+From: "echaozh" <echaozh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix -fsanitize=... options for clang
-Date: Fri, 28 Mar 2014 10:00:29 +0000
-Message-ID: <2040.c38903340@nixpkgs.nixlore.dev>
-In-Reply-To: <2040@nixpkgs.nixlore.dev>
-References: <2040@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] add julia 0.2.1 release
+Date: Fri, 28 Mar 2014 10:41:47 +0000
+Message-ID: <2048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2040#issuecomment-38903340
-X-GitHub-Login: redbaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2048
+X-GitHub-Login: echaozh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@shlevy ?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2048
+base-commit: 812ece044ad6fb7603115f2093a825056f6160b0
