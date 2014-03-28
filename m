@@ -1,15 +1,17 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "sergei-mironov" <sergei-mironov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freetype: disable patent-encumbered code by default
-Date: Fri, 28 Mar 2014 10:49:48 +0000
-Message-ID: <2020.c38907237@nixpkgs.nixlore.dev>
-In-Reply-To: <2020@nixpkgs.nixlore.dev>
-References: <2020@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shellinabox: unhardcode /bin/login, apply vt100 '-' fixup
+Date: Fri, 28 Mar 2014 11:00:18 +0000
+Message-ID: <2049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2020#issuecomment-38907237
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2049
+X-GitHub-Login: sergei-mironov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using non-standard paths like /etc/fonts-2.11 is a problem because Nixpkgs is supposed to work on non-NixOS systems, which won't have /etc/fonts-2.11. But it's better to discuss this in another issue.
+The VT100 patch re-enables the '-' and '_' keys in Firefox 27.0.1
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2049
+base-commit: 812ece044ad6fb7603115f2093a825056f6160b0
