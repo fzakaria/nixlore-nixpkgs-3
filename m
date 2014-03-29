@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add New-DJBDNS
-Date: Sat, 29 Mar 2014 17:07:12 +0000
-Message-ID: <2064.merged.1396112832@nixpkgs.nixlore.dev>
-In-Reply-To: <2064@nixpkgs.nixlore.dev>
-References: <2064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] widelands: update to build-18, close #1883
+Date: Sat, 29 Mar 2014 17:38:51 +0000
+Message-ID: <2062.closed.1396114731@nixpkgs.nixlore.dev>
+In-Reply-To: <2062@nixpkgs.nixlore.dev>
+References: <2062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2064
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2062
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be6a16ccbc57de85fad6e8f9be8b80020793817b.
+Closed without merging.
