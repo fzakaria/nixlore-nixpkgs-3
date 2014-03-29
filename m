@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: widelands now old build 17: some 'was not declared in this scope' in main.cc
-Date: Sat, 29 Mar 2014 15:44:57 +0000
-Message-ID: <1883.closed.1396107897@nixpkgs.nixlore.dev>
-In-Reply-To: <1883@nixpkgs.nixlore.dev>
-References: <1883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixpkgs: add Minecraft Server & a service module
+Date: Sat, 29 Mar 2014 16:56:37 +0000
+Message-ID: <2055.merged.1396112197@nixpkgs.nixlore.dev>
+In-Reply-To: <2055@nixpkgs.nixlore.dev>
+References: <2055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1883
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2055
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 1acca1c396ca97b9ef706a66e5170341c9ec33d5.
