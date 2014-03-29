@@ -1,17 +1,15 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: konqueror could not use webkit engine
-Date: Sat, 29 Mar 2014 15:07:57 +0000
-Message-ID: <1670.c38998162@nixpkgs.nixlore.dev>
-In-Reply-To: <1670@nixpkgs.nixlore.dev>
-References: <1670@nixpkgs.nixlore.dev>
+Subject: Re: widelands now old build 17: some 'was not declared in this scope' in main.cc
+Date: Sat, 29 Mar 2014 15:16:44 +0000
+Message-ID: <1883.c38998396@nixpkgs.nixlore.dev>
+In-Reply-To: <1883@nixpkgs.nixlore.dev>
+References: <1883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1670#issuecomment-38998162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1883#issuecomment-38998396
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wrapper is not needed to use WebKit as browser engine for konqueror,
-you just install `kwebkitpart` into where `KDEDIRS` contains,
-and then do `kbuildsycoca4` or restart kde.
+see #2062 :)
