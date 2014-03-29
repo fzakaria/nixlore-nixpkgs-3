@@ -1,16 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] webkit: update to 2.4.0, add gtk2 version
-Date: Sat, 29 Mar 2014 02:29:40 +0000
-Message-ID: <2044.c38984458@nixpkgs.nixlore.dev>
-In-Reply-To: <2044@nixpkgs.nixlore.dev>
-References: <2044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add mps 1.113.0, fix usage of Sleepycat license
+Date: Sat, 29 Mar 2014 03:06:38 +0000
+Message-ID: <2028.merged.1396062398@nixpkgs.nixlore.dev>
+In-Reply-To: <2028@nixpkgs.nixlore.dev>
+References: <2028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2044#issuecomment-38984458
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2028
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm kind of sure build will success.
-So once merged, most work will be  modify the packages which depend on `webkit_gtk2` to `webkitgtk2`, and then remove `webkit` and `webkit_gtk2`.
+Merged into master as 33e4adc32576517781c8ea9851d36988ce46546d.
