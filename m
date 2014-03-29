@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/rabbitmq: rewrite from old jobs options to new services, add dataDir option
-Date: Sat, 29 Mar 2014 10:37:15 +0000
-Message-ID: <1912.closed.1396089435@nixpkgs.nixlore.dev>
-In-Reply-To: <1912@nixpkgs.nixlore.dev>
-References: <1912@nixpkgs.nixlore.dev>
+Subject: Re: konqueror could not use webkit engine
+Date: Sat, 29 Mar 2014 15:07:57 +0000
+Message-ID: <1670.c38998162@nixpkgs.nixlore.dev>
+In-Reply-To: <1670@nixpkgs.nixlore.dev>
+References: <1670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1912
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1670#issuecomment-38998162
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Wrapper is not needed to use WebKit as browser engine for konqueror,
+you just install `kwebkitpart` into where `KDEDIRS` contains,
+and then do `kbuildsycoca4` or restart kde.
