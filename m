@@ -1,15 +1,15 @@
 From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql: PermissionsStartOnly should be false so pre/post scripts don't fail
-Date: Sat, 29 Mar 2014 17:02:17 +0000
-Message-ID: <2057.closed.1396112537@nixpkgs.nixlore.dev>
-In-Reply-To: <2057@nixpkgs.nixlore.dev>
-References: <2057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Teamspeak 3: Add server package + service module
+Date: Sat, 29 Mar 2014 17:03:35 +0000
+Message-ID: <2056.c39001684@nixpkgs.nixlore.dev>
+In-Reply-To: <2056@nixpkgs.nixlore.dev>
+References: <2056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2056#issuecomment-39001684
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@shados: You can use `PermissionsStartOnly = true` to make `preStart` run as root.
