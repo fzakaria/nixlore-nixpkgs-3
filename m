@@ -1,17 +1,28 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "sergei-mironov" <sergei-mironov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] widelands: update to build-18, close #1883
-Date: Sat, 29 Mar 2014 17:39:22 +0000
-Message-ID: <2062.c39002757@nixpkgs.nixlore.dev>
-In-Reply-To: <2062@nixpkgs.nixlore.dev>
-References: <2062@nixpkgs.nixlore.dev>
+Subject: lightdm fails to start the greeter
+Date: Sat, 29 Mar 2014 18:25:50 +0000
+Message-ID: <2065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2062#issuecomment-39002757
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2065
+X-GitHub-Login: sergei-mironov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me, and much nicer than the previous expression. Also runs. Pushed with parallelBuilding enabled.
+Hi! After recent update from  
+70798243a221c4cf1e9a30135d5ea7f326a7c8b2
+to
+562f937d2123d98d200e8b62bc0c41a5c69843c6
 
-I just took fright from the Chinese characters in my terminal :-) amazed it can render them with my font (they look Chinese to me, but I'm no good in CJK).
+the system fails to start the lightdm display manager. The worst thing is that booting to previous configuration also stops working. Probably, the /etc files are no longer compatible with the manager. 
+
+Running the manager with --test-mode -d shows that the greeter (a part of lightdm) reports an error:
+
+Failed to open PAM session: Cannot make/remove an entry for the specified session
+
+The only workaround I've found is to switch to (buggy, AFAIK) slim.
+Please, fix the lightdm!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/2065
