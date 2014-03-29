@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] added libmsgpack C/C++ library
-Date: Sat, 29 Mar 2014 13:39:54 +0000
-Message-ID: <2059.c38995801@nixpkgs.nixlore.dev>
-In-Reply-To: <2059@nixpkgs.nixlore.dev>
-References: <2059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add gcc-arm-embedded.
+Date: Sat, 29 Mar 2014 13:44:26 +0000
+Message-ID: <2061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2059#issuecomment-38995801
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2061
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good, pushed.
+These are packages for precompiled ARM microcontroller compilers from https://launchpad.net/gcc-arm-embedded .
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2061
+base-commit: f949a71aac67ee24289550b5f7c693a23bf3d6e3
