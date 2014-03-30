@@ -1,21 +1,26 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh: Append extraConfig to the generated config
-Date: Sun, 30 Mar 2014 18:49:14 +0000
-Message-ID: <1610.c39035198@nixpkgs.nixlore.dev>
-In-Reply-To: <1610@nixpkgs.nixlore.dev>
-References: <1610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/47] Windows/OS X cross builds generalization and cleanup.
+Date: Sun, 30 Mar 2014 20:49:52 +0000
+Message-ID: <1928.c39039197@nixpkgs.nixlore.dev>
+In-Reply-To: <1928@nixpkgs.nixlore.dev>
+References: <1928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1610#issuecomment-39035198
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1928#issuecomment-39039197
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, I can't reproduce this. If I put:
+Cool, thanks for reviewing/testing, for Darwin I'm currently using:
 
+``` nix
+crossSystem = {
+  config = "x86_64-apple-darwin13";
+  arch = "x86_64";
+  libc = "libSystem";
+  platform = {};
+  osxMinVersion = "10.7";
+  openssl.system = "darwin64-x86_64-cc";
+}
 ```
-  services.openssh.extraConfig = "PermitTunnel yes";
-```
-
-in my configuration.nix, it's appended to the end of sshd_config.
