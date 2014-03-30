@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "proger" <proger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mps: broken on Darwin unfortunately
-Date: Sun, 30 Mar 2014 02:46:19 +0000
-Message-ID: <2073.merged.1396147579@nixpkgs.nixlore.dev>
-In-Reply-To: <2073@nixpkgs.nixlore.dev>
-References: <2073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] import git-date, persistent-mysql and buildLocalCabal fixes for Darwin
+Date: Sun, 30 Mar 2014 06:52:42 +0000
+Message-ID: <2076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2073
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2076
+X-GitHub-Login: proger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2347401150addbfbe69b2f05b0857b0294bdaeb.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2076
+base-commit: 7612159c061e2bb86c4175982213c06b83188a74
