@@ -1,58 +1,58 @@
 From: "Vladimir Kirillov" <proger@wilab.org.ua>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] haskell: import git-date 0.2.1
-Date: Sun, 30 Mar 2014 06:52:43 +0000
-Message-ID: <2076.patch.390a4b9164c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] haskell: import persistent-mysql 1.3.0.2
+Date: Sun, 30 Mar 2014 06:52:44 +0000
+Message-ID: <2076.patch.9186f0b5dd39@nixpkgs.nixlore.dev>
 In-Reply-To: <2076@nixpkgs.nixlore.dev>
 References: <2076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2076/commits/390a4b9164c71659640d359a5b54a8ae6307badb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2076/commits/9186f0b5dd39322208663108d00685d7faeee69a
 X-GitHub-Login: proger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/haskell/git-date/default.nix    | 19 +++++++++++++++++++
+ .../haskell/persistent-mysql/default.nix      | 19 +++++++++++++++++++
  pkgs/top-level/haskell-packages.nix           |  2 ++
  2 files changed, 21 insertions(+)
- create mode 100644 pkgs/development/libraries/haskell/git-date/default.nix
+ create mode 100644 pkgs/development/libraries/haskell/persistent-mysql/default.nix
 
-diff --git a/pkgs/development/libraries/haskell/git-date/default.nix b/pkgs/development/libraries/haskell/git-date/default.nix
+diff --git a/pkgs/development/libraries/haskell/persistent-mysql/default.nix b/pkgs/development/libraries/haskell/persistent-mysql/default.nix
 new file mode 100644
-index 000000000000..9124da6c7a6f
+index 000000000000..7ff8a9de430e
 --- /dev/null
-+++ b/pkgs/development/libraries/haskell/git-date/default.nix
++++ b/pkgs/development/libraries/haskell/persistent-mysql/default.nix
 @@ -0,0 +1,19 @@
-+{ cabal, QuickCheck, testFramework, testFrameworkQuickcheck2, time
-+, utf8String
++{ cabal, aeson, blazeBuilder, conduit, monadControl, mysql
++, mysqlSimple, persistent, resourcet, text, transformers
 +}:
 +
 +cabal.mkDerivation (self: {
-+  pname = "git-date";
-+  version = "0.2.1";
-+  sha256 = "17xiim439igg1gfcfwpzxjkgpmfqqh9v79jm4bg0f9h5dijij79l";
-+  buildDepends = [ time utf8String ];
-+  testDepends = [
-+    QuickCheck testFramework testFrameworkQuickcheck2 time utf8String
++  pname = "persistent-mysql";
++  version = "1.3.0.2";
++  sha256 = "0yv2f8zqypbp5swdpxmgnfmmfsr6lwhb27k0hl9bh7ya76anhvqy";
++  buildDepends = [
++    aeson blazeBuilder conduit monadControl mysql mysqlSimple
++    persistent resourcet text transformers
 +  ];
 +  meta = {
-+    homepage = "https://github.com/singpolyma/git-date-haskell";
-+    description = "Bindings to the date parsing from Git";
-+    license = self.stdenv.lib.licenses.gpl2;
++    homepage = "http://www.yesodweb.com/book/persistent";
++    description = "Backend for the persistent library using MySQL database server";
++    license = self.stdenv.lib.licenses.mit;
 +    platforms = self.ghc.meta.platforms;
 +  };
 +})
 diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index f0b940d02a0d..5812f2f5dc3f 100644
+index 5812f2f5dc3f..363cede76cdf 100644
 --- a/pkgs/top-level/haskell-packages.nix
 +++ b/pkgs/top-level/haskell-packages.nix
-@@ -1177,6 +1177,8 @@ let result = let callPackage = x : y : modifyPrio (newScope result.finalReturn x
+@@ -1941,6 +1941,8 @@ let result = let callPackage = x : y : modifyPrio (newScope result.finalReturn x
  
-   gio = callPackage ../development/libraries/haskell/gio {};
+   persistent = callPackage ../development/libraries/haskell/persistent {};
  
-+  gitDate = callPackage ../development/libraries/haskell/git-date {};
++  persistentMysql = callPackage ../development/libraries/haskell/persistent-mysql {};
 +
-   github = callPackage ../development/libraries/haskell/github {};
+   persistentPostgresql = callPackage ../development/libraries/haskell/persistent-postgresql {};
  
-   gitit = callPackage ../development/libraries/haskell/gitit {};
+   persistentSqlite = callPackage ../development/libraries/haskell/persistent-sqlite {};
