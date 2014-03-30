@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] add openra, C&C RTS engine
-Date: Sat, 29 Mar 2014 22:00:35 +0000
-Message-ID: <2030.c39010484@nixpkgs.nixlore.dev>
-In-Reply-To: <2030@nixpkgs.nixlore.dev>
-References: <2030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/47] Windows/OS X cross builds generalization and cleanup.
+Date: Sun, 30 Mar 2014 11:04:05 +0000
+Message-ID: <1928.c39022828@nixpkgs.nixlore.dev>
+In-Reply-To: <1928@nixpkgs.nixlore.dev>
+References: <1928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2030#issuecomment-39010484
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1928#issuecomment-39022828
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, we probably don't understand each other. I'll try it tomorrow with a fix, I think.
+Ok i was testing a few cross builds for mingw, and it works well for me. Can you give/add crossSystem config for darwin?
