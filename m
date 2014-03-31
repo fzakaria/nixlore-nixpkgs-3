@@ -1,26 +1,15 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/47] Windows/OS X cross builds generalization and cleanup.
-Date: Sun, 30 Mar 2014 20:49:52 +0000
-Message-ID: <1928.c39039197@nixpkgs.nixlore.dev>
-In-Reply-To: <1928@nixpkgs.nixlore.dev>
-References: <1928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages: new pypi2nix implementation
+Date: Mon, 31 Mar 2014 14:48:26 +0000
+Message-ID: <1903.c39096852@nixpkgs.nixlore.dev>
+In-Reply-To: <1903@nixpkgs.nixlore.dev>
+References: <1903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1928#issuecomment-39039197
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1903#issuecomment-39096852
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cool, thanks for reviewing/testing, for Darwin I'm currently using:
-
-``` nix
-crossSystem = {
-  config = "x86_64-apple-darwin13";
-  arch = "x86_64";
-  libc = "libSystem";
-  platform = {};
-  osxMinVersion = "10.7";
-  openssl.system = "darwin64-x86_64-cc";
-}
-```
+It's perfect for what we have now. Generates a template with given information except for dependencies. Will give it a try.
