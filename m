@@ -1,38 +1,31 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "Jaka Hudoklin" <jakahudoklin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] libarchive: *permanently* fix patch source and hash
-Date: Mon, 31 Mar 2014 23:48:03 +0000
-Message-ID: <2087.patch.42ef963cd221@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] xcode: fix hash
+Date: Mon, 31 Mar 2014 23:48:04 +0000
+Message-ID: <2087.patch.4eefc983a2d4@nixpkgs.nixlore.dev>
 In-Reply-To: <2087@nixpkgs.nixlore.dev>
 References: <2087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2087/commits/42ef963cd221a5fb294a844c7af40e1a00738815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2087/commits/4eefc983a2d4e2d7ac2bbe7cf8bc393fa8da3aaa
 X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately github's *.patch URIs contain version of git generating them,
-which changes from time to time. It seems that *.diff doesn't suffer from that.
-
-Conflicts:
-	pkgs/development/libraries/libarchive/default.nix
 ---
- pkgs/development/libraries/libarchive/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/darwin/xcode/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/libarchive/default.nix b/pkgs/development/libraries/libarchive/default.nix
-index b7b001e44eb2..5e728d9b3dd1 100644
---- a/pkgs/development/libraries/libarchive/default.nix
-+++ b/pkgs/development/libraries/libarchive/default.nix
-@@ -13,8 +13,8 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/os-specific/darwin/xcode/default.nix b/pkgs/os-specific/darwin/xcode/default.nix
+index b80682b7550f..73585d59c0b3 100644
+--- a/pkgs/os-specific/darwin/xcode/default.nix
++++ b/pkgs/os-specific/darwin/xcode/default.nix
+@@ -11,7 +11,7 @@ in stdenv.mkDerivation rec {
+   src = requireFile {
+     name = "xcode_${version}.dmg";
+     url = meta.homepage;
+-    sha256 = "0zkggbmsfc5w53j1ncbpayvnn1vzpyzyjjjzhawq1jjfq465bfvh";
++    sha256 = "70bb550cc14eca80b9825f4ae9bfbf7f076bb75777311be428bc30a7eb7a6f7e";
    };
  
-   patches = [(fetchurl {
--    url = "https://github.com/libarchive/libarchive/commit/22531545514043e04633e1c015c7540b9de9dbe4.patch";
--    sha256 = "0c1a0prlpq5nn7zgs7cqvw9xnmhkkc8l0mpsip86k1lafircqhzh";
-+    url = "https://github.com/libarchive/libarchive/commit/22531545514043e04633e1c015c7540b9de9dbe4.diff";
-+    sha256 = "1466ddrkdh2r8idmj3v7fk2gwnhc1kdxvyczdpnqms0qlmas6fj5";
-     name = "CVE-2013-0211.patch";
-   })];
- 
+   phases = [ "unpackPhase" "patchPhase" "installPhase" "fixupPhase" ];
