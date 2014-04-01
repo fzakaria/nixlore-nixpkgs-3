@@ -1,17 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/47] Windows/OS X cross builds generalization and cleanup.
-Date: Mon, 31 Mar 2014 23:31:16 +0000
-Message-ID: <1928.c39154983@nixpkgs.nixlore.dev>
-In-Reply-To: <1928@nixpkgs.nixlore.dev>
-References: <1928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages: new pypi2nix implementation
+Date: Tue, 01 Apr 2014 00:09:17 +0000
+Message-ID: <1903.c39157585@nixpkgs.nixlore.dev>
+In-Reply-To: <1903@nixpkgs.nixlore.dev>
+References: <1903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1928#issuecomment-39154983
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1903#issuecomment-39157585
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, this works great :)
-
-@aszlig @edolstra: Do you think there's any chance we get cross builds(espeically mingw) with hydra. What i would like to see is building some binaries statically, and have them ready for distribution in different kinds of projects that have needs for having statically built binaries avalible. Now i have to do this with my own hydra instance. One example of this is bunch of projects that use bin-wrapper from nodejs(ex. https://github.com/yeoman/node-optipng-bin) and i've said that i can provide statically built binaries for different platforms. For now i'll be building with my own hydra instance, but it would be great if hydra.nixos.org could build such things :)
+When I last asked I was told pypi2nix wasn't usable yet, has that changed?
