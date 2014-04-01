@@ -1,15 +1,17 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Upgrade Glibc to 2.19
-Date: Tue, 01 Apr 2014 14:38:23 +0000
-Message-ID: <1840.c39212831@nixpkgs.nixlore.dev>
-In-Reply-To: <1840@nixpkgs.nixlore.dev>
-References: <1840@nixpkgs.nixlore.dev>
+Subject: Re: Fontconfig incompatibilities
+Date: Tue, 01 Apr 2014 15:13:17 +0000
+Message-ID: <2050.c39217215@nixpkgs.nixlore.dev>
+In-Reply-To: <2050@nixpkgs.nixlore.dev>
+References: <2050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1840#issuecomment-39212831
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2050#issuecomment-39217215
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just because you can't reproduce them elsewhere doesn't mean there is no bug in GHC. Those machines have 96 GB of RAM, and other builds don't randomly fail with mmap errors.
+I don't think loading configurations from `/etc/fonts-nix` would entirely solve the problem of #1827. It is very difficult to write the "inverse" of a configuration so that loading one file undoes a previous file. If you want to override a default configuration file, you must first stop fontconfig from ever loading it.
+
+Would setting `FONTCONFIG_FILE` or `FONTCONFIG_PATH` override the Nix store settings completely? That is, if I set `FONTCONFIG_FILE` globally, would my fontconfig _ever_ load the configuration in the Nix store? If the answer is "no," then I think that's fine.
