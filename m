@@ -1,15 +1,17 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "proger" <proger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fontconfig incompatibilities
-Date: Tue, 01 Apr 2014 03:10:53 +0000
-Message-ID: <2050.c39166778@nixpkgs.nixlore.dev>
-In-Reply-To: <2050@nixpkgs.nixlore.dev>
-References: <2050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages: new pypi2nix implementation
+Date: Tue, 01 Apr 2014 05:23:20 +0000
+Message-ID: <1903.c39171894@nixpkgs.nixlore.dev>
+In-Reply-To: <1903@nixpkgs.nixlore.dev>
+References: <1903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2050#issuecomment-39166778
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1903#issuecomment-39171894
+X-GitHub-Login: proger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The only problem I see with hard-coding the default configuration for fontconfig in the store is #1827. If the configuration becomes a hard-coded in the store, users will have to suffer a massive rebuild to override the default configuration.
+@iElectric it actually generates a list of dependencies, however it doesn't render any expressions for dependencies itself unless explicitly asked for (because most likely they are already in `python-packages.nix`)
+
+regarding pypi2nix — why we need to write json files instead of json expressions? and how does it handle native dependencies?
