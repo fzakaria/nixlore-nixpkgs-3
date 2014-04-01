@@ -1,20 +1,24 @@
-From: "echaozh" <echaozh@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Elm doesn't build on master branch
-Date: Tue, 01 Apr 2014 05:06:58 +0000
-Message-ID: <2089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql: properly fix permissions issue by in postStart
+Date: Tue, 01 Apr 2014 06:19:02 +0000
+Message-ID: <2081.c39174133@nixpkgs.nixlore.dev>
+In-Reply-To: <2081@nixpkgs.nixlore.dev>
+References: <2081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2089
-X-GitHub-Login: echaozh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2081#issuecomment-39174133
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When building `nixpkgs.haskellPackages.Elm` from the master branch, the `Setup.hs` script complains that `libraries: does not exist`.
+Well, never the less this is merged, we need better implementation. I will
+implememt `systemd.services.<name>.createDirs`.
+On Apr 1, 2014 3:45 AM, "Shea Levy" notifications@github.com wrote:
 
-Has anyone actually successfully built the package with the nix expression in the master branch? Is it just me doing it wrong?
-
-I've found a similar issue in the [`Elm` repo](https://github.com/elm-lang/Elm/issues/384) from the Arch Linux package maintainer, and the Elm author basically told him to not use the `Setup.hs`, but `cabal` instead. I fixed my problem on NixOS with a `fetchgit` `src` in the `cabal.mkDerivation` argument..
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/2089
+> Merged #2081 https://github.com/NixOS/nixpkgs/pull/2081.
+>
+> ##
+>
+> Reply to this email directly or view it on GitHubhttps://github.com/NixOS/nixpkgs/pull/2081
+> .
