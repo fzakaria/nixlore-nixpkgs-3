@@ -1,17 +1,15 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "errge" <errge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos: make iso network bootable
-Date: Wed, 02 Apr 2014 14:08:13 +0000
-Message-ID: <2100.c39334021@nixpkgs.nixlore.dev>
-In-Reply-To: <2100@nixpkgs.nixlore.dev>
-References: <2100@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Disable check for haskell/math-functions, it fails on i686
+Date: Wed, 02 Apr 2014 15:08:31 +0000
+Message-ID: <2107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2100#issuecomment-39334021
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2107
+X-GitHub-Login: errge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With syslinux, we should be able to create a hybrid image, which can be copied to a usb-stick using dd or burnt to a CD with: `isohybrid filename.iso` 
-
-http://www.syslinux.org/wiki/index.php/Doc/isolinux#HYBRID_CD-ROM.2FHARD_DISK_MODE
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2107
+base-commit: 80a03f665d14c9dc35ad41300edf562b5a7dda69
