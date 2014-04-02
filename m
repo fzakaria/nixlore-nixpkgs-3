@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] kernel: remove 3.11 series (EOL'd), add new lockdep tool from Linux 3.14
-Date: Wed, 02 Apr 2014 18:55:45 +0000
-Message-ID: <2090.merged.1396464945@nixpkgs.nixlore.dev>
-In-Reply-To: <2090@nixpkgs.nixlore.dev>
-References: <2090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Proper separation between build and runtime outputs
+Date: Wed, 02 Apr 2014 20:00:13 +0000
+Message-ID: <2063.c39376245@nixpkgs.nixlore.dev>
+In-Reply-To: <2063@nixpkgs.nixlore.dev>
+References: <2063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2063#issuecomment-39376245
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7288f25bd1ecaf19182ba2a7bfa4b488303e17ad.
+ATM I have no clue about the complete solution of related things, which is a work started in the multiple-output branch.
