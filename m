@@ -1,31 +1,27 @@
-From: "Gergely Risko" <errge@nilcons.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Disable check for haskell/math-functions, it fails on i686
-Date: Wed, 02 Apr 2014 15:08:32 +0000
-Message-ID: <2107.patch.e33d79dd547f@nixpkgs.nixlore.dev>
-In-Reply-To: <2107@nixpkgs.nixlore.dev>
-References: <2107@nixpkgs.nixlore.dev>
+Subject: Re: nixos: make iso network bootable
+Date: Wed, 02 Apr 2014 15:17:25 +0000
+Message-ID: <2100.c39343055@nixpkgs.nixlore.dev>
+In-Reply-To: <2100@nixpkgs.nixlore.dev>
+References: <2100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2107/commits/e33d79dd547f6f2bd0892bf638be4b6c01197ad2
-X-GitHub-Login: errge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2100#issuecomment-39343055
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/haskell/math-functions/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Yep, isolinux is one option.
+On Apr 2, 2014 4:08 PM, "cillianderoiste" notifications@github.com wrote:
 
-diff --git a/pkgs/development/libraries/haskell/math-functions/default.nix b/pkgs/development/libraries/haskell/math-functions/default.nix
-index 7faca58fd855..a7a9d92fb978 100644
---- a/pkgs/development/libraries/haskell/math-functions/default.nix
-+++ b/pkgs/development/libraries/haskell/math-functions/default.nix
-@@ -12,6 +12,8 @@ cabal.mkDerivation (self: {
-     HUnit ieee754 QuickCheck testFramework testFrameworkHunit
-     testFrameworkQuickcheck2 vector
-   ];
-+  # fails on i686 at version 0.1.5.2
-+  doCheck = false;
-   meta = {
-     homepage = "https://github.com/bos/math-functions";
-     description = "Special functions and Chebyshev polynomials";
+> With syslinux, we should be able to create a hybrid image, which can be
+> copied to a usb-stick using dd or burnt to a CD with: isohybrid
+> filename.iso
+> 
+> http://www.syslinux.org/wiki/index.php/Doc/isolinux#HYBRID_CD-ROM.2FHARD_DISK_MODE
+> 
+> ## 
+> 
+> Reply to this email directly or view it on GitHubhttps://github.com/NixOS/nixpkgs/issues/2100#issuecomment-39334021
+> .
