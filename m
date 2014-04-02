@@ -1,22 +1,17 @@
-From: "comonoid" <comonoid@users.noreply.github.com>
+From: "errge" <errge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_xf86-video-vmware_=E2=80=94_404_when_building?=
-Date: Wed, 02 Apr 2014 11:02:15 +0000
-Message-ID: <2099.c39317194@nixpkgs.nixlore.dev>
-In-Reply-To: <2099@nixpkgs.nixlore.dev>
-References: <2099@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update ffmpeg dependency to 0.10 in oraclejdk7
+Date: Wed, 02 Apr 2014 11:03:24 +0000
+Message-ID: <2101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2099#issuecomment-39317194
-X-GitHub-Login: comonoid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2101
+X-GitHub-Login: errge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> set hardware.opengl.videoDrivers to a list of strings
-> referring to what drivers you need, and exclude "vmware"
+Since ffmpeg_0_6 is totally outdated and not even in the binary cache, this makes oraclejdk installation unnecessarily harder
 
-Thanks, it works!
-
-> change the URL to the following
-
-Thanks for the proper URL!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2101
+base-commit: 0b1e408b6b7c0dcb5d4d800f4795279dda50f9b3
