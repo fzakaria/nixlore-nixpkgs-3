@@ -1,17 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Upgrade Glibc to 2.19
-Date: Wed, 02 Apr 2014 12:37:23 +0000
-Message-ID: <1840.c39324579@nixpkgs.nixlore.dev>
+Date: Wed, 02 Apr 2014 13:04:22 +0000
+Message-ID: <1840.c39327023@nixpkgs.nixlore.dev>
 In-Reply-To: <1840@nixpkgs.nixlore.dev>
 References: <1840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1840#issuecomment-39324579
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1840#issuecomment-39327023
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, shall I merge that branch to master? Or is there a reason not to have those stdenv updates in 14.04? Some people are waiting for this for weeks, e.g. @lethalman's progress around GNOME-3.
++1 on merging the glibc-2.19 branch. I'm more hesitant about merging some of the other stuff (in particular grsecurity) because I can't judge the impact (such as the future maintenance burden of having to keep grsec patches up to date).
 
-We can agree later how to solve the GHC problem, as it probably won't be stdenv-changing -- either work around again by importing, or find some more permanent solution (be it on side of GHC expression or Hydra).
+What does GNOME 3 have to do with this btw?
