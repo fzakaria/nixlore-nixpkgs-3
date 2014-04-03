@@ -1,51 +1,75 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "Luca Bruno" <luca.bruno@immobiliare.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/30] glib gschemas hook: fixup #1901
-Date: Thu, 03 Apr 2014 14:41:59 +0000
-Message-ID: <2116.patch.85b1ede2bfa8@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/30] pastebinit: new package
+Date: Thu, 03 Apr 2014 14:42:00 +0000
+Message-ID: <2116.patch.1653c118bd07@nixpkgs.nixlore.dev>
 In-Reply-To: <2116@nixpkgs.nixlore.dev>
 References: <2116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2116/commits/85b1ede2bfa8c8e7cf946a7372d3b05f15e7735a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2116/commits/1653c118bd079d0ba19fc85c8abe94e35739db53
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- move frome $out to $out/share
-- fix quoting that prevented globbing
-- indent by spaces (as it is more common in nixpkgs; 4 spaces for shell)
+A software that lets you send anything you want directly to a pastebin from the command line
 
-More work is still needed for some individual packages.
+https://launchpad.net/pastebinit
 ---
- pkgs/development/libraries/glib/setup-hook.sh | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/tools/misc/pastebinit/default.nix | 33 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/tools/misc/pastebinit/default.nix
 
-diff --git a/pkgs/development/libraries/glib/setup-hook.sh b/pkgs/development/libraries/glib/setup-hook.sh
-index e5c0c372da00..f173744e5ca6 100644
---- a/pkgs/development/libraries/glib/setup-hook.sh
-+++ b/pkgs/development/libraries/glib/setup-hook.sh
-@@ -1,17 +1,17 @@
- # Install gschemas, if any, in a package-specific directory
--installFlagsArray+=("gsettingsschemadir=$out/gsettings-schemas/$name/glib-2.0/schemas/")
-+installFlagsArray+=("gsettingsschemadir=$out/share/gsettings-schemas/$name/glib-2.0/schemas/")
+diff --git a/pkgs/tools/misc/pastebinit/default.nix b/pkgs/tools/misc/pastebinit/default.nix
+new file mode 100644
+index 000000000000..cf41de29c500
+--- /dev/null
++++ b/pkgs/tools/misc/pastebinit/default.nix
+@@ -0,0 +1,33 @@
++{ stdenv, fetchurl, python3Packages }:
++
++python3Packages.buildPythonPackage rec {
++  version = "1.4.1";
++  name = "pastebinit-${version}";
++
++  src = fetchurl {
++    url = "https://launchpad.net/pastebinit/trunk/${version}/+download/${name}.tar.bz2";
++    md5 = "b771872a9483cf92be90a3e4420fd3c9";
++  };
++
++  configurePhase = "export DETERMINISTIC_BUILD=1";
++
++  buildPhase = "";
++
++  installPhase = ''
++    mkdir -p $out/bin
++    mkdir -p $out/etc
++    cp -a pastebinit $out/bin
++    cp -a pastebin.d $out/etc
++    substituteInPlace $out/bin/pastebinit --replace "'/etc/pastebin.d" "'$out/etc/pastebin.d"
++  '';
++
++  doCheck = false;
++
++  meta = with stdenv.lib; {
++    homepage = https://launchpad.net/pastebinit;
++    description = "A software that lets you send anything you want directly to a pastebin from the command line";
++    maintainers = with maintainers; [ lethalman ];
++    license = licenses.gpl2;
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f2b10785962d..550999b438e5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1763,6 +1763,8 @@ let
  
- make_glib_find_gsettings_schemas() {
--	# For packages that need gschemas of other packages (e.g. empathy)
--	if [ -d "$1/gsettings-schemas/*/glib-2.0/schemas" ]; then
--		addToSearchPath GSETTINGS_SCHEMAS_PATH "$1/gsettings-schemas/"*
--	fi
-+    # For packages that need gschemas of other packages (e.g. empathy)
-+    if [ -d "$1"/share/gsettings-schemas/*/glib-2.0/schemas ]; then
-+        addToSearchPath GSETTINGS_SCHEMAS_PATH "$1/share/gsettings-schemas/"*
-+    fi
- }
+   cntlm = callPackage ../tools/networking/cntlm { };
  
- envHooks+=(make_glib_find_gsettings_schemas)
++  pastebinit = callPackage ../tools/misc/pastebinit { };
++  
+   psmisc = callPackage ../os-specific/linux/psmisc { };
  
- glibPreFixupPhase() {
--	addToSearchPath GSETTINGS_SCHEMAS_PATH "$out/gsettings-schemas/$name"
-+    addToSearchPath GSETTINGS_SCHEMAS_PATH "$out/share/gsettings-schemas/$name"
- }
- 
- preFixupPhases="$preFixupPhases glibPreFixupPhase"
+   pstoedit = callPackage ../tools/graphics/pstoedit { };
