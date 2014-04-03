@@ -1,15 +1,19 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gdk-pixbuf setup hook writes to $out
-Date: Thu, 03 Apr 2014 13:56:06 +0000
-Message-ID: <2115.c39453544@nixpkgs.nixlore.dev>
-In-Reply-To: <2115@nixpkgs.nixlore.dev>
-References: <2115@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/30] pastebinit: new package
+Date: Thu, 03 Apr 2014 14:41:30 +0000
+Message-ID: <2116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2115#issuecomment-39453544
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2116
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We could also consider having nix-shell set `$out` to `/tmp/<something>`.
+A software that lets you send anything you want directly to a pastebin from the command line
+
+https://launchpad.net/pastebinit
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2116
+base-commit: 750d5e4a83ef1d99ec8f9f2b302364ed27726588
