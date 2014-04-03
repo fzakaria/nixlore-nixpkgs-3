@@ -1,33 +1,32 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/30] gcc44: disable parallel build
-Date: Thu, 03 Apr 2014 14:41:47 +0000
-Message-ID: <2116.patch.23d38a3e223d@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/30] gcc-wrapper: don't fail when cpp doesn't exist
+Date: Thu, 03 Apr 2014 14:41:48 +0000
+Message-ID: <2116.patch.1ed628acb21f@nixpkgs.nixlore.dev>
 In-Reply-To: <2116@nixpkgs.nixlore.dev>
 References: <2116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2116/commits/23d38a3e223df9f25ed5493794f21b4a0e9f607c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2116/commits/1ed628acb21fd8ee7d6b70947b2fbbd61d13ec01
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe 4.4 is no longer needed? #699
+This is fixup for 1d3917bb #1820. Gnatboot doesn't have cpp.
 ---
- pkgs/development/compilers/gcc/4.4/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/build-support/gcc-wrapper/builder.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/gcc/4.4/default.nix b/pkgs/development/compilers/gcc/4.4/default.nix
-index e81ca3983196..99c342da780f 100644
---- a/pkgs/development/compilers/gcc/4.4/default.nix
-+++ b/pkgs/development/compilers/gcc/4.4/default.nix
-@@ -246,7 +246,8 @@ stdenv.mkDerivation ({
-       enableMultilib version; };
+diff --git a/pkgs/build-support/gcc-wrapper/builder.sh b/pkgs/build-support/gcc-wrapper/builder.sh
+index b19f2dc067c4..c79680712ee7 100644
+--- a/pkgs/build-support/gcc-wrapper/builder.sh
++++ b/pkgs/build-support/gcc-wrapper/builder.sh
+@@ -154,7 +154,7 @@ then
+     ln -sv g++ $out/bin/c++
+ fi
  
-   # ghdl does not build fine with parallel building
--  enableParallelBuilding = !langVhdl && !langAda;
-+  # http://gcc.gnu.org/bugzilla/show_bug.cgi?id=46173
-+  #enableParallelBuilding = !langVhdl && !langAda;
+-mkGccWrapper $out/bin/cpp $gccPath/cpp
++mkGccWrapper $out/bin/cpp $gccPath/cpp || true
  
-   meta = {
-     homepage = http://gcc.gnu.org/;
+ if mkGccWrapper $out/bin/gfortran $gccPath/gfortran
+ then
