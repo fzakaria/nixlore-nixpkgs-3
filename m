@@ -1,75 +1,76 @@
 From: "Danny Wilson" <danny@decube.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/31] Tinc 1.1-git: user friendlier and works on SmartOS
-Date: Thu, 03 Apr 2014 17:17:11 +0000
-Message-ID: <2117.patch.403c4bca79ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/31] Add HAProxy 1.5-dev21 with SSL, works on SmartOS.
+Date: Thu, 03 Apr 2014 17:17:12 +0000
+Message-ID: <2117.patch.584850af1908@nixpkgs.nixlore.dev>
 In-Reply-To: <2117@nixpkgs.nixlore.dev>
 References: <2117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2117/commits/403c4bca79ae668c19b38e7e820eeb972da9b7a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2117/commits/584850af1908597ae9f67366a53c343497601923
 X-GitHub-Login: vizanto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/tinc/1.1-git.nix | 36 ++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/tools/networking/tinc/1.1-git.nix
+ pkgs/tools/networking/haproxy/1.5.nix | 37 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  2 ++
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/tools/networking/haproxy/1.5.nix
 
-diff --git a/pkgs/tools/networking/tinc/1.1-git.nix b/pkgs/tools/networking/tinc/1.1-git.nix
+diff --git a/pkgs/tools/networking/haproxy/1.5.nix b/pkgs/tools/networking/haproxy/1.5.nix
 new file mode 100644
-index 000000000000..a632dc5e28e4
+index 000000000000..f968551ddf49
 --- /dev/null
-+++ b/pkgs/tools/networking/tinc/1.1-git.nix
-@@ -0,0 +1,36 @@
-+{ stdenv, fetchgit, libtool, lzo, openssl, zlib, ncurses, readline, autoconf, automake, gcc, gettext, texinfo}:
++++ b/pkgs/tools/networking/haproxy/1.5.nix
+@@ -0,0 +1,37 @@
++{ stdenv, pkgs, fetchurl, openssl }:
 +
 +stdenv.mkDerivation rec {
-+  version = "1.1-git";
-+  name = "tinc-${version}";
++  version = "1.5-dev21";
++  name = "haproxy-${version}";
 +
-+  src = fetchgit {
-+  	url = "https://github.com/gsliepen/tinc.git";
-+  	rev = "ef8efdfff1de2b18092f9d4f383e3f2898bf86cd";
++  src = fetchurl {
++    url = "http://haproxy.1wt.eu/download/1.5/src/devel/${name}.tar.gz";
++    md5 = "c784f55537c8718ed024b2b725cd3770";
 +  };
 +
-+  buildInputs = [ ncurses zlib libtool lzo readline openssl autoconf automake gcc gettext texinfo];
++  buildInputs = [ openssl ];
 +
++  # TODO: make it work on darwin/bsd as well
 +  preConfigure = ''
-+    sed -i -e "s/AM_PATH_LIBGCRYPT/#AM_PATH_LIBGCRYPT/g" configure.ac
-+    sed -i -e "s/@LIBGCRYPT_LIBS@/#/g" src/Makefile.am
-+    autoreconf -fsi
-+  '';
-+
-+  configureFlags = ''
-+    --localstatedir=/var
-+    --sysconfdir=/etc
++    export makeFlags="TARGET=solaris PREFIX=$out USE_OPENSSL=1"
 +  '';
 +
 +  meta = {
-+    description = "VPN daemon with full mesh routing";
++    description = "Reliable, high performance TCP/HTTP load balancer";
 +    longDescription = ''
-+      tinc is a Virtual Private Network (VPN) daemon that uses tunnelling and
-+      encryption to create a secure private network between hosts on the
-+      Internet.  It features full mesh routing, as well as encryption,
-+      authentication, compression and ethernet bridging.
++      HAProxy is a free, very fast and reliable solution offering high
++      availability, load balancing, and proxying for TCP and HTTP-based
++      applications. It is particularly suited for web sites crawling under very
++      high loads while needing persistence or Layer7 processing. Supporting
++      tens of thousands of connections is clearly realistic with todays
++      hardware.
 +    '';
-+    homepage="http://www.tinc-vpn.org/";
-+    license = stdenv.lib.licenses.gpl2Plus;
++    homepage = http://haproxy.1wt.eu;
++    maintainers = [ stdenv.lib.maintainers.garbas ];
++    platforms = stdenv.lib.platforms.linux;
++    license = [
++       stdenv.lib.licenses.gpl2
++       stdenv.lib.licenses.lgpl21
++    ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index df25e7dec5c5..168753fc3957 100644
+index 168753fc3957..b84cb9da7c9d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2032,6 +2032,8 @@ let
+@@ -1168,6 +1168,8 @@ let
  
-   tinc = callPackage ../tools/networking/tinc { };
+   haproxy = callPackage ../tools/networking/haproxy { };
  
-+  tinc_1_1 = callPackage ../tools/networking/tinc/1.1-git.nix { };
++  haproxy_1_5 = callPackage ../tools/networking/haproxy/1.5.nix { };
 +
-   tiny8086 = callPackage ../applications/virtualization/8086tiny { };
+   haveged = callPackage ../tools/security/haveged { };
  
-   tmpwatch = callPackage ../tools/misc/tmpwatch  { };
+   hardlink = callPackage ../tools/system/hardlink { };
