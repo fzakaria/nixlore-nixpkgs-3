@@ -1,47 +1,46 @@
 From: "Danny Wilson" <danny@decube.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/31] Update HAProxy to 1.5-dev22
-Date: Thu, 03 Apr 2014 17:17:23 +0000
-Message-ID: <2117.patch.973f1f800be3@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/31] Update GlusterFS to 3.4.3
+Date: Thu, 03 Apr 2014 17:17:24 +0000
+Message-ID: <2117.patch.5fdc31e969ba@nixpkgs.nixlore.dev>
 In-Reply-To: <2117@nixpkgs.nixlore.dev>
 References: <2117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2117/commits/973f1f800be3a3d9f80611bfbfa3437e6d4087a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2117/commits/5fdc31e969ba6a02d660d834feb9f7c30645a78d
 X-GitHub-Login: vizanto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Change platform to unix. Works on Illumos.
+Add platform, as server builds on Illumos.
 ---
- pkgs/tools/networking/haproxy/1.5.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/filesystems/glusterfs/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/networking/haproxy/1.5.nix b/pkgs/tools/networking/haproxy/1.5.nix
-index f968551ddf49..6c4fb3965fce 100644
---- a/pkgs/tools/networking/haproxy/1.5.nix
-+++ b/pkgs/tools/networking/haproxy/1.5.nix
-@@ -1,12 +1,12 @@
- { stdenv, pkgs, fetchurl, openssl }:
- 
- stdenv.mkDerivation rec {
--  version = "1.5-dev21";
-+  version = "1.5-dev22";
-   name = "haproxy-${version}";
- 
-   src = fetchurl {
-     url = "http://haproxy.1wt.eu/download/1.5/src/devel/${name}.tar.gz";
--    md5 = "c784f55537c8718ed024b2b725cd3770";
-+    md5 = "980332c79ab0ffa908c77fafdf61b8cc";
+diff --git a/pkgs/tools/filesystems/glusterfs/default.nix b/pkgs/tools/filesystems/glusterfs/default.nix
+index 496a00928510..932a1d3aad44 100644
+--- a/pkgs/tools/filesystems/glusterfs/default.nix
++++ b/pkgs/tools/filesystems/glusterfs/default.nix
+@@ -3,11 +3,11 @@ let
+   s = # Generated upstream information 
+   rec {
+     baseName="glusterfs";
+-    version="3.4.2";
++    version="3.4.3";
+     name="${baseName}-${version}";
+     hash="1vzdihsy4da11jsa46n1n2xk6d40g7v0zrlqvs3pb9k07fql5kag";
+-    url="http://download.gluster.org/pub/gluster/glusterfs/3.4/3.4.2/glusterfs-3.4.2.tar.gz";
+-    sha256="1vzdihsy4da11jsa46n1n2xk6d40g7v0zrlqvs3pb9k07fql5kag";
++    url="http://download.gluster.org/pub/gluster/glusterfs/3.4/${version}/glusterfs-${version}.tar.gz";
++    sha256="0j1yvpdb1bydsh3pqlyr23mfvra5bap9rxba910s9cn61mpy99bj";
    };
- 
-   buildInputs = [ openssl ];
-@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
-     '';
-     homepage = http://haproxy.1wt.eu;
-     maintainers = [ stdenv.lib.maintainers.garbas ];
--    platforms = stdenv.lib.platforms.linux;
-+    platforms = stdenv.lib.platforms.unix;
-     license = [
-        stdenv.lib.licenses.gpl2
-        stdenv.lib.licenses.lgpl21
+   buildInputs = (stdenv.lib.optional (!stdenv.isSunOS) [fuse]) ++ [
+     bison flex openssl python ncurses readline
+@@ -52,6 +52,6 @@ rec {
+       stdenv.lib.maintainers.raskin
+     ];
+     platforms = with stdenv.lib.platforms; 
+-      linux ++ freebsd;
++      linux ++ freebsd ++ illumos;
+   };
+ }
