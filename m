@@ -1,31 +1,36 @@
-From: "Danny Wilson" <danny@onlinetouch.nl>
+From: "Danny Wilson" <danny@prime.vc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/31] Skip failing locale test on SmartOS
-Date: Thu, 03 Apr 2014 17:17:02 +0000
-Message-ID: <2117.patch.7bc202f175d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/31] Fix ENV var not getting set
+Date: Thu, 03 Apr 2014 17:17:03 +0000
+Message-ID: <2117.patch.2bbc31ca967a@nixpkgs.nixlore.dev>
 In-Reply-To: <2117@nixpkgs.nixlore.dev>
 References: <2117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2117/commits/7bc202f175d818c2887388dfb5f508ceef3f89ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2117/commits/2bbc31ca967a6bc81dc16353caf408590aac8ab2
 X-GitHub-Login: vizanto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/perl/5.16/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/tools/misc/coreutils/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/interpreters/perl/5.16/default.nix b/pkgs/development/interpreters/perl/5.16/default.nix
-index a8c175453037..23a80c63a489 100644
---- a/pkgs/development/interpreters/perl/5.16/default.nix
-+++ b/pkgs/development/interpreters/perl/5.16/default.nix
-@@ -75,6 +75,8 @@ stdenv.mkDerivation rec {
-   '' + optionalString stdenv.isFreeBSD ''
-     cpan/CPANPLUS/t/04_CPANPLUS-Module.t \
-     cpan/CPANPLUS/t/20_CPANPLUS-Dist-MM.t \
-+  '' + stdenv.lib.optionalString stdenv.isSunOS ''
-+    lib/locale.t \
-   '' + " ";
+diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
+index e5f9eb1be2c0..06232d8a495a 100644
+--- a/pkgs/tools/misc/coreutils/default.nix
++++ b/pkgs/tools/misc/coreutils/default.nix
+@@ -77,11 +77,10 @@ let
  
-   postPatch = optionalString (!stdenv.isDarwin) /* this failed on Darwin, no idea why */ ''
+       maintainers = [ ];
+     };
++  } // stdenv.lib.optionalAttrs (stdenv.system == "armv7l-linux" || stdenv.isSunOS) {
++    FORCE_UNSAFE_CONFIGURE = 1;
+   } // optionalAttrs stdenv.isDarwin {
+     makeFlags = "CFLAGS=-D_FORTIFY_SOURCE=0";
+   });
+ in
+   self
+-  // stdenv.lib.optionalAttrs (stdenv.system == "armv7l-linux" || stdenv.isSunOS) {
+-    FORCE_UNSAFE_CONFIGURE = 1;
+-  }
