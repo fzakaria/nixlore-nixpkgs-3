@@ -1,37 +1,36 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/30] stdenv/setup.sh: make substitute* not drop EOF newline
-Date: Thu, 03 Apr 2014 14:41:49 +0000
-Message-ID: <2116.patch.c4371afd06ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/30] mesa: try enabling tests again
+Date: Thu, 03 Apr 2014 14:41:50 +0000
+Message-ID: <2116.patch.7b6225c3a410@nixpkgs.nixlore.dev>
 In-Reply-To: <2116@nixpkgs.nixlore.dev>
 References: <2116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2116/commits/c4371afd06ae0185aef6bb6d503e2629b5c7cd82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2116/commits/7b6225c3a4104c7fb5a373de7046e82d5eeb4bcc
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should solve #1982.
----
- pkgs/stdenv/generic/setup.sh | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+I know this doesn't really belong into this branch, but rebuilding time
+is expensive (and I forgot in x-updates).
 
-diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index d79131ac0670..1d79a45678c2 100644
---- a/pkgs/stdenv/generic/setup.sh
-+++ b/pkgs/stdenv/generic/setup.sh
-@@ -304,9 +304,11 @@ substitute() {
+Tests do work locally for me, but we might hit that mentioned bug again.
+---
+ pkgs/development/libraries/mesa/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index e5cd54c572f9..2996fac4bb05 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -95,8 +95,7 @@ stdenv.mkDerivation {
+     ;
  
-     local -a params=("$@")
+   enableParallelBuilding = true;
+-  #doCheck = true; # https://bugs.freedesktop.org/show_bug.cgi?id=67672,
+-    #tests for 10.* fail to link due to some RTTI problem
++  doCheck = true; # https://bugs.freedesktop.org/show_bug.cgi?id=67672,
  
--    local n p pattern replacement varName
-+    local n p pattern replacement varName content
- 
--    local content="$(cat $input)"
-+    # a slightly hacky way to keep newline at the end
-+    content="$(cat $input; echo -n X)"
-+    content="${content%X}"
- 
-     for ((n = 2; n < ${#params[*]}; n += 1)); do
-         p=${params[$n]}
+   # move gallium-related stuff to $drivers, so $out doesn't depend on LLVM;
+   #   also move libOSMesa to $osmesa, as it's relatively big
