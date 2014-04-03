@@ -1,15 +1,15 @@
-From: "vizanto" <vizanto@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] SmartOS fixes, and some new packages.
-Date: Thu, 03 Apr 2014 18:28:22 +0000
-Message-ID: <2117.c39487207@nixpkgs.nixlore.dev>
-In-Reply-To: <2117@nixpkgs.nixlore.dev>
-References: <2117@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nmap: Build the non-graphical version by default
+Date: Thu, 03 Apr 2014 19:16:36 +0000
+Message-ID: <2118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2117#issuecomment-39487207
-X-GitHub-Login: vizanto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2118
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, turns out the gawk package has another libtool script in a nested folder... So this simple sed is not enough.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2118
+base-commit: 9d544e633a2d592227cf78347331bbf44c2e28cb
