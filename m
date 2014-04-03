@@ -1,31 +1,36 @@
 From: "Danny Wilson" <danny@prime.vc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/31] Don't install-doc when manual isn't wanted
-Date: Thu, 03 Apr 2014 17:17:05 +0000
-Message-ID: <2117.patch.6c248f861174@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/31] Make Perl compile on tmpfs in SmartOS
+Date: Thu, 03 Apr 2014 17:17:06 +0000
+Message-ID: <2117.patch.f90ed7fed24d@nixpkgs.nixlore.dev>
 In-Reply-To: <2117@nixpkgs.nixlore.dev>
 References: <2117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2117/commits/6c248f861174f841ff626b2367e4ca66a5ff44aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2117/commits/f90ed7fed24d88fd0da162fe35c97c6c041b3f17
 X-GitHub-Login: vizanto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../version-management/git-and-tools/git/default.nix            | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/interpreters/perl/5.16/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
-index 9be32b9accdf..d3e55475a54c 100644
---- a/pkgs/applications/version-management/git-and-tools/git/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
-@@ -54,7 +54,7 @@ stdenv.mkDerivation {
-       # Install git-subtree.
-       pushd contrib/subtree
-       make
--      make install install-doc
-+      make install ${if withManual then "install-doc" else ""}
-       popd
-       rm -rf contrib/subtree
+diff --git a/pkgs/development/interpreters/perl/5.16/default.nix b/pkgs/development/interpreters/perl/5.16/default.nix
+index 23a80c63a489..ad14be3d418b 100644
+--- a/pkgs/development/interpreters/perl/5.16/default.nix
++++ b/pkgs/development/interpreters/perl/5.16/default.nix
+@@ -75,8 +75,12 @@ stdenv.mkDerivation rec {
+   '' + optionalString stdenv.isFreeBSD ''
+     cpan/CPANPLUS/t/04_CPANPLUS-Module.t \
+     cpan/CPANPLUS/t/20_CPANPLUS-Dist-MM.t \
+-  '' + stdenv.lib.optionalString stdenv.isSunOS ''
++  '' + stdenv.lib.optionalString stdenv.isSunOS
++      # locale needs some work...
++      # exec-bit only passes when /tmp is not mounted on tmpfs
++  ''
+     lib/locale.t \
++    t/porting/exec-bit.t \
+   '' + " ";
  
+   postPatch = optionalString (!stdenv.isDarwin) /* this failed on Darwin, no idea why */ ''
