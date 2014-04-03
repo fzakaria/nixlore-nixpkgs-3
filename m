@@ -1,31 +1,31 @@
 From: "Danny Wilson" <danny@decube.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/31] Patch ncurses for GCC 4.8 again...
-Date: Thu, 03 Apr 2014 17:17:18 +0000
-Message-ID: <2117.patch.88deba1dc906@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/31] Fix libelf build on Illumos
+Date: Thu, 03 Apr 2014 17:17:19 +0000
+Message-ID: <2117.patch.df583e4a2b2d@nixpkgs.nixlore.dev>
 In-Reply-To: <2117@nixpkgs.nixlore.dev>
 References: <2117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2117/commits/88deba1dc906fc6e33ca491402f57889f6123efa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2117/commits/df583e4a2b2d01f5e5087825db87d606f793cc2b
 X-GitHub-Login: vizanto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/ncurses/patch-ac | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/libelf/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/libraries/ncurses/patch-ac b/pkgs/development/libraries/ncurses/patch-ac
-index 73578f8a3675..9fa4fe8b4246 100644
---- a/pkgs/development/libraries/ncurses/patch-ac
-+++ b/pkgs/development/libraries/ncurses/patch-ac
-@@ -7,7 +7,7 @@ $NetBSD: patch-ac,v 1.18 2011/11/01 14:47:46 hans Exp $
-  	;;
-  solaris2.1[0-9]) #(vi
- +	case "$GCC_VERSION" in 
--+		4.[67].*)
-++		4.[678].*)
- +			cf_XOPEN_SOURCE=600
- +			cf_add_cflags=-std=c99
- +			CPPFLAGS="$CPPFLAGS -std=c99"
+diff --git a/pkgs/development/libraries/libelf/default.nix b/pkgs/development/libraries/libelf/default.nix
+index ac52876f887e..f194402f52f4 100644
+--- a/pkgs/development/libraries/libelf/default.nix
++++ b/pkgs/development/libraries/libelf/default.nix
+@@ -10,6 +10,8 @@ stdenv.mkDerivation (rec {
+ 
+   doCheck = true;
+ 
++  buildInputs = [ gettext ];
++
+   meta = {
+     description = "Libelf, an ELF object file access library";
+ 
