@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Perl package need to set DYLD_LIBRARY_PATH on OS X
-Date: Fri, 04 Apr 2014 20:38:31 +0000
-Message-ID: <102.c39608825@nixpkgs.nixlore.dev>
-In-Reply-To: <102@nixpkgs.nixlore.dev>
-References: <102@nixpkgs.nixlore.dev>
+Subject: Re: properly handle filenames with spaces in patchShebangs (stdenv)
+Date: Fri, 04 Apr 2014 21:11:57 +0000
+Message-ID: <274.c39611973@nixpkgs.nixlore.dev>
+In-Reply-To: <274@nixpkgs.nixlore.dev>
+References: <274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102#issuecomment-39608825
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274#issuecomment-39611973
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hopefully will be fixed as part of #1484
+I believe patchShebangs is safe now; all variables are quoted (that should be).
