@@ -1,15 +1,15 @@
 From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Per package CPU optimized CFLAGS
-Date: Fri, 04 Apr 2014 01:11:56 +0000
-Message-ID: <305.closed.1396573916@nixpkgs.nixlore.dev>
-In-Reply-To: <305@nixpkgs.nixlore.dev>
-References: <305@nixpkgs.nixlore.dev>
+Subject: Re: Wrapper package needed for haskell package hint
+Date: Fri, 04 Apr 2014 01:12:46 +0000
+Message-ID: <395.c39523184@nixpkgs.nixlore.dev>
+In-Reply-To: <395@nixpkgs.nixlore.dev>
+References: <395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395#issuecomment-39523184
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@Davorak is this still broken? @peti any ideas here?
