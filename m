@@ -1,15 +1,15 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add node-webkit, app runtime based on Chromium and node.js
-Date: Sat, 29 Mar 2014 05:10:15 +0000
-Message-ID: <1507.c38987229@nixpkgs.nixlore.dev>
-In-Reply-To: <1507@nixpkgs.nixlore.dev>
-References: <1507@nixpkgs.nixlore.dev>
+Subject: Re: "systemctl list-unit-files" doesn't work
+Date: Fri, 04 Apr 2014 01:43:34 +0000
+Message-ID: <1083.c39524500@nixpkgs.nixlore.dev>
+In-Reply-To: <1083@nixpkgs.nixlore.dev>
+References: <1083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1507#issuecomment-38987229
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1083#issuecomment-39524500
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, was interrupted this week but the basic refactoring should be done, so I can pick this up ASAP.
+Can we just patch `systemd` not to put the `O_NOFOLLOW` there? Or what's the point of it?
