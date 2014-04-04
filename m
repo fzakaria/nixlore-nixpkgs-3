@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome3 improvements
-Date: Wed, 02 Apr 2014 11:52:40 +0000
-Message-ID: <247.c39321130@nixpkgs.nixlore.dev>
-In-Reply-To: <247@nixpkgs.nixlore.dev>
-References: <247@nixpkgs.nixlore.dev>
+Subject: Re: compare custom site approach PYTHONPATH with Marc's NIX_PYTHON_SITES
+Date: Fri, 04 Apr 2014 00:50:24 +0000
+Message-ID: <63.c39522099@nixpkgs.nixlore.dev>
+In-Reply-To: <63@nixpkgs.nixlore.dev>
+References: <63@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247#issuecomment-39321130
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63#issuecomment-39522099
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gnome-system-log and gnome-screenshot packaged
+Please feel free to reopen if there are concrete patches to look at.
