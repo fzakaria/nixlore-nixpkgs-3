@@ -1,15 +1,15 @@
-From: "chexxor" <chexxor@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: virt-manager package: Error launching. "Missing or misconfigured D-Bus session bus daemon"
-Date: Fri, 04 Apr 2014 16:57:33 +0000
-Message-ID: <1119.c39587004@nixpkgs.nixlore.dev>
-In-Reply-To: <1119@nixpkgs.nixlore.dev>
-References: <1119@nixpkgs.nixlore.dev>
+Subject: Re: Teamviewer7 won't start after system update
+Date: Fri, 04 Apr 2014 17:04:57 +0000
+Message-ID: <1136.c39587730@nixpkgs.nixlore.dev>
+In-Reply-To: <1136@nixpkgs.nixlore.dev>
+References: <1136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1119#issuecomment-39587004
-X-GitHub-Login: chexxor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1136#issuecomment-39587730
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@shlevy  I'll try again tomorrow to check the latest status of this issue. I am really curious about it, as I know people have worked hard to update virt-manager/libvirt to latest versions, which required packaging gtk3 (a huge undertaking).
+Yes :-/
