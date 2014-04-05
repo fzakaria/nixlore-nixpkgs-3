@@ -1,15 +1,15 @@
 From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fontconfig incompatibilities
-Date: Sat, 05 Apr 2014 19:03:46 +0000
-Message-ID: <2050.c39647728@nixpkgs.nixlore.dev>
-In-Reply-To: <2050@nixpkgs.nixlore.dev>
-References: <2050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modernize nixos-generate-config
+Date: Sat, 05 Apr 2014 19:05:02 +0000
+Message-ID: <1900.c39647759@nixpkgs.nixlore.dev>
+In-Reply-To: <1900@nixpkgs.nixlore.dev>
+References: <1900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2050#issuecomment-39647728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1900#issuecomment-39647759
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I like your initial idea. I don't think we can do much better than that without significant rework of `fontconfig` itself.
+@edolstra I've marked this for `14.04`, as I think once existing comments are addressed this is only improvement, but let me know if you think this should wait.
