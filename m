@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update libreofice
-Date: Sat, 05 Apr 2014 18:12:02 +0000
-Message-ID: <1902.c39646190@nixpkgs.nixlore.dev>
-In-Reply-To: <1902@nixpkgs.nixlore.dev>
-References: <1902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] add openra, C&C RTS engine
+Date: Sat, 05 Apr 2014 18:24:45 +0000
+Message-ID: <2030.c39646554@nixpkgs.nixlore.dev>
+In-Reply-To: <2030@nixpkgs.nixlore.dev>
+References: <2030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1902#issuecomment-39646190
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2030#issuecomment-39646554
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I updated it to 4.0, but for NixOS 14.04 I'd like to focus on gnome3. So anyone is free to pick this up :)
+@vcunat @iyzsong What's the status on this?
