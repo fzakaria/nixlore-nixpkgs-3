@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Inline documentation of functions
-Date: Sat, 05 Apr 2014 17:49:35 +0000
-Message-ID: <1158.closed.1396720175@nixpkgs.nixlore.dev>
-In-Reply-To: <1158@nixpkgs.nixlore.dev>
-References: <1158@nixpkgs.nixlore.dev>
+Subject: Re: ghcWithPackages collision with haskellPlatform
+Date: Sat, 05 Apr 2014 17:53:11 +0000
+Message-ID: <1438.c39645619@nixpkgs.nixlore.dev>
+In-Reply-To: <1438@nixpkgs.nixlore.dev>
+References: <1438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1158
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1438#issuecomment-39645619
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@peti  Do you have any ideas about a longer-term solution here? `ghcWithPackagesOld` does indeed work fine (as does simply not using the platform, which I'm more and more coming to think is irrelevant).
