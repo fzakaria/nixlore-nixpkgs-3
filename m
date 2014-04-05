@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Add support for Cinnamon|Maui
-Date: Sat, 05 Apr 2014 16:25:51 +0000
-Message-ID: <2132.c39643052@nixpkgs.nixlore.dev>
+Date: Sat, 05 Apr 2014 16:31:12 +0000
+Message-ID: <2132.c39643191@nixpkgs.nixlore.dev>
 In-Reply-To: <2132@nixpkgs.nixlore.dev>
 References: <2132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2132#issuecomment-39643052
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2132#issuecomment-39643191
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor  oke, do you have a better idea for the issue titel.
+"Add support for Cinnamon|Maui"?
