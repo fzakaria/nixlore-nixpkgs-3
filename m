@@ -1,15 +1,15 @@
 From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/postresql: fix preStart script
-Date: Sat, 05 Apr 2014 18:32:21 +0000
-Message-ID: <2058.c39646787@nixpkgs.nixlore.dev>
-In-Reply-To: <2058@nixpkgs.nixlore.dev>
-References: <2058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Windows/OS X cross builds, a few more fixes
+Date: Sat, 05 Apr 2014 18:34:24 +0000
+Message-ID: <2087.c39646847@nixpkgs.nixlore.dev>
+In-Reply-To: <2087@nixpkgs.nixlore.dev>
+References: <2087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2058#issuecomment-39646787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2087#issuecomment-39646847
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So based on #2097 I see postgres is still partly broken... But I'm not sure if this is part of the solution. @offlinehacker Any idea if we still need this or should close it?
+IMO the default of not having static is a good one, as pretty much all potential issues with dynamic linking are fixed by nix in general. But if you need static libraries for a particular use case I see no problem having an option for it.
