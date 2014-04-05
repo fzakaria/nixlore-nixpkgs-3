@@ -1,20 +1,15 @@
 From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: De-privilege the haskell platform
-Date: Sat, 05 Apr 2014 22:48:11 +0000
-Message-ID: <2138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] su: Make the su package a provider of only the su binary
+Date: Sat, 05 Apr 2014 22:52:27 +0000
+Message-ID: <2136.merged.1396738347@nixpkgs.nixlore.dev>
+In-Reply-To: <2136@nixpkgs.nixlore.dev>
+References: <2136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2136
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently, haskell platform versions of packages are used as dependencies by default even if there are newer versions available. In my experience (and from talking to other haskell devs), though, the haskell platform isn't really all that relevant for haskell development. IMO we should have pre-built `ghcWithPackages` envs that match the platform, but other than that use the same policies for the platform packages as everything else.
-
-For an example of the kinds of issues this causes, see ekmett/trifecta#23
-
-cc @peti
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/2138
+Merged into master as 28ab3acb58b0e5a5ffa932c9c6eb19db05a6c334.
