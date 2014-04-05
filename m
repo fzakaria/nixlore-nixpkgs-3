@@ -1,15 +1,15 @@
 From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] substitute: Preserve newlines at the end of file
-Date: Sat, 05 Apr 2014 22:11:10 +0000
-Message-ID: <1982.c39652290@nixpkgs.nixlore.dev>
-In-Reply-To: <1982@nixpkgs.nixlore.dev>
-References: <1982@nixpkgs.nixlore.dev>
+Subject: Re: nixos: systemd user services
+Date: Sat, 05 Apr 2014 22:12:55 +0000
+Message-ID: <1689.c39652334@nixpkgs.nixlore.dev>
+In-Reply-To: <1689@nixpkgs.nixlore.dev>
+References: <1689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1982#issuecomment-39652290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1689#issuecomment-39652334
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wkennington I noticed a brief discussion with @edolstra about this in the chat, do you still want this PR considered for merging?
+Ah cool, I just asked for that in another PR :) I think after `14.04` we should start coordinating and seeing if we can't converge on a solution.
