@@ -1,15 +1,17 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome3 improvements
-Date: Fri, 04 Apr 2014 22:35:05 +0000
-Message-ID: <247.c39618295@nixpkgs.nixlore.dev>
-In-Reply-To: <247@nixpkgs.nixlore.dev>
-References: <247@nixpkgs.nixlore.dev>
+Subject: Re: Create NixTeX
+Date: Sat, 05 Apr 2014 04:55:39 +0000
+Message-ID: <287.c39629053@nixpkgs.nixlore.dev>
+In-Reply-To: <287@nixpkgs.nixlore.dev>
+References: <287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247#issuecomment-39618295
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287#issuecomment-39629053
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-About "Control center is not opened when clicking the icon on settings", I'm able to open it when clicking on the Settings icon from the activity, and also from the icon in the logout menu on the top right.
+I've never looked into core TeX bootstrapping and given the amount of things that had to be checked or fixed even for taking TeXLive from Debian I am somewhat afraid of the scale the undertaking. 
+
+Of course, it would be very nice…
