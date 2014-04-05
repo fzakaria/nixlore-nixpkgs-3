@@ -1,74 +1,32 @@
 From: "Alexander Kjeldaas" <ak@formalprivacy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] Add types to tcsd config options.
-Date: Sat, 05 Apr 2014 07:03:44 +0000
-Message-ID: <2129.patch.4cca346d21aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] Only disable TPM access by rngd when tcsd is enabled.
+Date: Sat, 05 Apr 2014 07:03:45 +0000
+Message-ID: <2129.patch.baf4faeddc80@nixpkgs.nixlore.dev>
 In-Reply-To: <2129@nixpkgs.nixlore.dev>
 References: <2129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2129/commits/4cca346d21aa164729164f6568fa60225f0fb4ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2129/commits/baf4faeddc80cca49ba2ec9130744d6e300029df
 X-GitHub-Login: alexanderkjeldaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/hardware/tcsd.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ nixos/modules/security/rngd.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/hardware/tcsd.nix b/nixos/modules/services/hardware/tcsd.nix
-index 7499cd349f7b..26b2c884b8f1 100644
---- a/nixos/modules/services/hardware/tcsd.nix
-+++ b/nixos/modules/services/hardware/tcsd.nix
-@@ -38,6 +38,7 @@ in
+diff --git a/nixos/modules/security/rngd.nix b/nixos/modules/security/rngd.nix
+index c47c1b2a67e6..4d8fabc7696e 100644
+--- a/nixos/modules/security/rngd.nix
++++ b/nixos/modules/security/rngd.nix
+@@ -30,7 +30,8 @@ with lib;
  
-       enable = mkOption {
-         default = false;
-+        type = types.bool;
-         description = ''
-           Whether to enable tcsd, a Trusted Computing management service
-           that provides TCG Software Stack (TSS).  The tcsd daemon is
-@@ -48,16 +49,19 @@ in
+       description = "Hardware RNG Entropy Gatherer Daemon";
  
-       user = mkOption {
-         default = "tss";
-+        type = types.string;
-         description = "User account under which tcsd runs.";
-       };
+-      serviceConfig.ExecStart = "${pkgs.rng_tools}/sbin/rngd -f -v --no-tpm=1";
++      serviceConfig.ExecStart = "${pkgs.rng_tools}/sbin/rngd -f -v" +
++        (if config.services.tcsd.enable then " --no-tpm=1" else "");
  
-       group = mkOption {
-         default = "tss";
-+        type = types.string;
-         description = "Group account under which tcsd runs.";
-       };
- 
-       stateDir = mkOption {
- 	default = "/var/lib/tpm";
-+        type = types.path;
- 	description = ''
-           The location of the system persistent storage file.
-           The system persistent storage file holds keys and data across
-@@ -67,6 +71,7 @@ in
- 
-       platformCred = mkOption {
-         default = "${cfg.stateDir}/platform.cert";
-+        type = types.path;
-         description = ''
- 	  Path to the platform credential for your TPM. Your TPM
-           manufacturer may have provided you with a set of credentials
-@@ -79,6 +84,7 @@ in
- 
-       conformanceCred = mkOption {
-         default = "${cfg.stateDir}/conformance.cert";
-+        type = types.path;
-         description = ''
-           Path to the conformance credential for your TPM.
-           See also the platformCred option'';
-@@ -86,6 +92,7 @@ in
- 
-       endorsementCred = mkOption {
-         default = "${cfg.stateDir}/endorsement.cert";
-+        type = types.path;
-         description = ''
-           Path to the endorsement credential for your TPM.
-           See also the platformCred option'';
+       restartTriggers = [ pkgs.rng_tools ];
+     };
