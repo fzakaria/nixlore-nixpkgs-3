@@ -1,30 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Getting more developers to contribute to Nixpkgs documentation
-Date: Sat, 05 Apr 2014 18:39:37 +0000
-Message-ID: <1960.c39647015@nixpkgs.nixlore.dev>
-In-Reply-To: <1960@nixpkgs.nixlore.dev>
-References: <1960@nixpkgs.nixlore.dev>
+Subject: Re: x32 abi in future?
+Date: Sat, 05 Apr 2014 18:43:05 +0000
+Message-ID: <1579.c39647113@nixpkgs.nixlore.dev>
+In-Reply-To: <1579@nixpkgs.nixlore.dev>
+References: <1579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1960#issuecomment-39647015
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1579#issuecomment-39647113
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Markdown might not be best solution here. As @iElectric said restructedtext
-would be best fit.
-On Apr 5, 2014 7:44 PM, "Shea Levy" notifications@github.com wrote:
-
-> IMO we should separate two questions
-> 1. What format should our documentation be written in?
-> 2. How can we teach and encourage devs to write it?
-> 
-> I don't really have any answers there (though I share @edolstrahttps://github.com/edolstra's
-> concerns about Markdown et. al.), but I see those two questions cropping up
-> here.
-> 
-> ## 
-> 
-> Reply to this email directly or view it on GitHubhttps://github.com/NixOS/nixpkgs/issues/1960#issuecomment-39645405
-> .
+The only significant difference against x86_64 are 4-byte pointers (and "long" C type), which can increase speed due to saving cache space (but that IMO depends on particular case a lot). It's speculated that VMs like python and haskell would have larger benefits, as they maintain lots of pointers. I could find almost no benchmarks, though (e.g. a few days ago someone using it on debian wrote it is faster, but this is all quite vague).
