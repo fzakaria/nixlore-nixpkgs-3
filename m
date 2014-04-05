@@ -1,15 +1,15 @@
 From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Systemd Upgrade Patches
-Date: Sat, 05 Apr 2014 19:28:39 +0000
-Message-ID: <1985.c39648450@nixpkgs.nixlore.dev>
-In-Reply-To: <1985@nixpkgs.nixlore.dev>
-References: <1985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Wrap k3b with PATH to required tools
+Date: Sat, 05 Apr 2014 19:42:18 +0000
+Message-ID: <2039.c39648761@nixpkgs.nixlore.dev>
+In-Reply-To: <2039@nixpkgs.nixlore.dev>
+References: <2039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1985#issuecomment-39648450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2039#issuecomment-39648761
 X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I'll give this a try in a few days.
+@shlevy Did you test this before merging, in particular the realtime scheduling aspect?
