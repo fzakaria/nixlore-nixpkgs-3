@@ -1,15 +1,15 @@
-From: "wkennington" <wkennington@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nmap: Build the non-graphical version by default
-Date: Sat, 05 Apr 2014 19:59:21 +0000
-Message-ID: <2118.c39649199@nixpkgs.nixlore.dev>
-In-Reply-To: <2118@nixpkgs.nixlore.dev>
-References: <2118@nixpkgs.nixlore.dev>
+Subject: Re: gdk-pixbuf setup hook writes to $out
+Date: Sat, 05 Apr 2014 20:02:52 +0000
+Message-ID: <2115.c39649291@nixpkgs.nixlore.dev>
+In-Reply-To: <2115@nixpkgs.nixlore.dev>
+References: <2115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2118#issuecomment-39649199
-X-GitHub-Login: wkennington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2115#issuecomment-39649291
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Renaming sounds like the right idea here.
+@edolstra +1 for setting `$out` to some tempdir, as that also lets us use the existing phases without modification.
