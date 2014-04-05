@@ -1,15 +1,15 @@
 From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Set meta.license to list of attrsets once Nix 1.7 is released
-Date: Sat, 05 Apr 2014 21:54:52 +0000
-Message-ID: <1933.c39651921@nixpkgs.nixlore.dev>
-In-Reply-To: <1933@nixpkgs.nixlore.dev>
-References: <1933@nixpkgs.nixlore.dev>
+Subject: Re: Define a standard way/location for non-standard(eg. html) package documentation
+Date: Sat, 05 Apr 2014 21:55:45 +0000
+Message-ID: <1684.c39651941@nixpkgs.nixlore.dev>
+In-Reply-To: <1684@nixpkgs.nixlore.dev>
+References: <1684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1933#issuecomment-39651921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1684#issuecomment-39651941
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure I just don't quite know what action this issue wants us to take once 1.7 is out :)
+OK, marked this as documentation and pegged it for `14.04`
