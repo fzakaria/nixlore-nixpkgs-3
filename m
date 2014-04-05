@@ -1,25 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: graphite database has incorrect permissions
-Date: Sat, 05 Apr 2014 18:57:26 +0000
-Message-ID: <1745.c39647530@nixpkgs.nixlore.dev>
-In-Reply-To: <1745@nixpkgs.nixlore.dev>
-References: <1745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Perl: disable tests that involve networking
+Date: Sat, 05 Apr 2014 18:59:38 +0000
+Message-ID: <1905.c39647598@nixpkgs.nixlore.dev>
+In-Reply-To: <1905@nixpkgs.nixlore.dev>
+References: <1905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1745#issuecomment-39647530
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1905#issuecomment-39647598
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sadly no, i made a mistake in last pull request. I have to implemnt
-`systemd.services.<name>.createDirs`
-On Apr 5, 2014 6:40 PM, "Shea Levy" notifications@github.com wrote:
-
-> @offlinehacker https://github.com/offlinehacker That PR is closed now,
-> is there a fix to this?
->
-> ##
->
-> Reply to this email directly or view it on GitHubhttps://github.com/NixOS/nixpkgs/issues/1745#issuecomment-39643480
-> .
+Yes, it's in master already, only github doesn't accept the merge keyword, I guess.
