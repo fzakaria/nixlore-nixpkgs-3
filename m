@@ -1,15 +1,15 @@
 From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ghc-7.0.4-binary build failure: ghc-cabal unsupported operation
-Date: Sat, 05 Apr 2014 20:04:09 +0000
-Message-ID: <286.c39649333@nixpkgs.nixlore.dev>
-In-Reply-To: <286@nixpkgs.nixlore.dev>
-References: <286@nixpkgs.nixlore.dev>
+Subject: Re: Per package CPU optimized CFLAGS
+Date: Sat, 05 Apr 2014 21:34:38 +0000
+Message-ID: <305.c39651524@nixpkgs.nixlore.dev>
+In-Reply-To: <305@nixpkgs.nixlore.dev>
+References: <305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286#issuecomment-39649333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305#issuecomment-39651524
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@johnnyangle Is this still causing you issues, or can we close this?
+Hmm that's harder to do in general, but for the majority of packages (i.e. those that use `makeOverridable`, which is called as part of `callPackage`) you could make an overridden `stdenv` and then use `deepOverride` on the package you want to override the dependencies of.
