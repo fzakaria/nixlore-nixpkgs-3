@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ocharles" <ocharles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Investigate the possibility of different values of `system` on different OSX versions
-Date: Sat, 05 Apr 2014 08:32:58 +0000
-Message-ID: <1486.c39632378@nixpkgs.nixlore.dev>
-In-Reply-To: <1486@nixpkgs.nixlore.dev>
-References: <1486@nixpkgs.nixlore.dev>
+Subject: Re: perlPackages.DBDPg: Not possible to override PostgreSQL version
+Date: Sat, 05 Apr 2014 10:19:31 +0000
+Message-ID: <1102.c39634146@nixpkgs.nixlore.dev>
+In-Reply-To: <1102@nixpkgs.nixlore.dev>
+References: <1102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1486#issuecomment-39632378
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1102#issuecomment-39634146
+X-GitHub-Login: ocharles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you mean building it from source, so all nix stuff uses the same version? Wouldn't that cause more incompatibilities?
+I'm not quite understanding - how would I do it? Do I need to override `DBDPg` itself?
