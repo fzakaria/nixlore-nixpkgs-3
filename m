@@ -1,15 +1,19 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "aristidb" <aristidb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] su.pam: Don't use xauth unless xserver is enabled
-Date: Sat, 05 Apr 2014 19:37:42 +0000
-Message-ID: <2121.c39648647@nixpkgs.nixlore.dev>
-In-Reply-To: <2121@nixpkgs.nixlore.dev>
-References: <2121@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] criterion needs hastache 0.5
+Date: Sat, 05 Apr 2014 19:48:41 +0000
+Message-ID: <2133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2121#issuecomment-39648647
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2133
+X-GitHub-Login: aristidb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems wrong to me. Whether you want to forward X11 authentication is independent of whether you're running an X server (e.g. when logged in via SSH).
+hastache 0.6 switched to Text instead of ByteString, and criterion still uses the latter.
+
+CC @peti
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2133
+base-commit: ad4965f54ce34bc0daec722440ca0bf2a914ae4b
