@@ -1,15 +1,15 @@
-From: "wkennington" <wkennington@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos: Confusion around the "su" command
-Date: Sat, 05 Apr 2014 18:48:50 +0000
-Message-ID: <1877.c39647272@nixpkgs.nixlore.dev>
-In-Reply-To: <1877@nixpkgs.nixlore.dev>
-References: <1877@nixpkgs.nixlore.dev>
+Subject: Re: Which package provides file "foo"
+Date: Sat, 05 Apr 2014 18:52:06 +0000
+Message-ID: <1751.c39647377@nixpkgs.nixlore.dev>
+In-Reply-To: <1751@nixpkgs.nixlore.dev>
+References: <1751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1877#issuecomment-39647272
-X-GitHub-Login: wkennington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1751#issuecomment-39647377
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've implemented his change, waiting to test it now.
++1 for removal.
