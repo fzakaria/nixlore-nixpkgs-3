@@ -1,46 +1,52 @@
 From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nvidia: Update to 334.21
-Date: Sat, 05 Apr 2014 23:22:36 +0000
-Message-ID: <2140.patch.987ebafd671e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nvidia: Add a kernel 3.14 compatibility patch
+Date: Sat, 05 Apr 2014 23:22:37 +0000
+Message-ID: <2140.patch.fcc538687aa9@nixpkgs.nixlore.dev>
 In-Reply-To: <2140@nixpkgs.nixlore.dev>
 References: <2140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2140/commits/987ebafd671e232f2cfcc9d0a53e3616bbd89ff6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2140/commits/fcc538687aa90de80de024561aa4aaf4cdb4ee33
 X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/nvidia-x11/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/nvidia-x11/default.nix       |  3 +++
+ pkgs/os-specific/linux/nvidia-x11/nvidia-3.14.patch | 12 ++++++++++++
+ 2 files changed, 15 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/nvidia-x11/nvidia-3.14.patch
 
 diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index 7391a6fdf4c3..919e89a9f563 100644
+index 919e89a9f563..c02e0407f49f 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/default.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
-@@ -12,7 +12,7 @@ assert (!libsOnly) -> kernel != null;
+@@ -38,6 +38,9 @@ stdenv.mkDerivation {
  
- let
+   kernel = if libsOnly then null else kernel.dev;
  
--  versionNumber = "331.49";
-+  versionNumber = "334.21";
++  # Remove after linux 3.14 compatibility is added
++  patches = optional (versionAtLeast kernel.version "3.14") ./nvidia-3.14.patch;
++
+   dontStrip = true;
  
- in
- 
-@@ -25,12 +25,12 @@ stdenv.mkDerivation {
-     if stdenv.system == "i686-linux" then
-       fetchurl {
-         url = "http://us.download.nvidia.com/XFree86/Linux-x86/${versionNumber}/NVIDIA-Linux-x86-${versionNumber}.run";
--        sha256 = "00d7bq8cfxk52qd4y226fz8m9m3mjq45fbgr3q7k08jyy9qmswmn";
-+        sha256 = "0ffz03vk53ahxjqzzwdpqjg4qwrg25r2zs8avfv57pmhcqfsrrpc";
-       }
-     else if stdenv.system == "x86_64-linux" then
-       fetchurl {
-         url = "http://us.download.nvidia.com/XFree86/Linux-x86_64/${versionNumber}/NVIDIA-Linux-x86_64-${versionNumber}-no-compat32.run";
--        sha256 = "0q3lvl1lypi33i847nqz4k3161ackh2n9kgyjn6v2c480f405hfk";
-+        sha256 = "0w0l6prfa2fwrkc1b9zrpix688frai7hywi5d72s9cl2v97bxlam";
-       }
-     else throw "nvidia-x11 does not support platform ${stdenv.system}";
- 
+   glPath = stdenv.lib.makeLibraryPath [xlibs.libXext xlibs.libX11 xlibs.libXrandr];
+diff --git a/pkgs/os-specific/linux/nvidia-x11/nvidia-3.14.patch b/pkgs/os-specific/linux/nvidia-x11/nvidia-3.14.patch
+new file mode 100644
+index 000000000000..07fb7652d32d
+--- /dev/null
++++ b/pkgs/os-specific/linux/nvidia-x11/nvidia-3.14.patch
+@@ -0,0 +1,12 @@
++--- a/kernel/nv-linux.h         2014-01-09 04:49:25.000000000 +0200
+++++ b/kernel/nv-linux.h         2014-02-05 16:46:55.552408568 +0200
++@@ -273,8 +273,7 @@
++ #endif
++ 
++ #if !defined(NV_VMWARE) && defined(CONFIG_ACPI)
++-#include <acpi/acpi.h>
++-#include <acpi/acpi_drivers.h>
+++#include <linux/acpi.h>
++ #if defined(NV_ACPI_DEVICE_OPS_HAS_MATCH) || defined(ACPI_VIDEO_HID)
++ #define NV_LINUX_ACPI_EVENTS_SUPPORTED 1
++ #endif
