@@ -1,15 +1,15 @@
 From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fix regressions caused by mutableUsers
-Date: Sat, 05 Apr 2014 18:17:51 +0000
-Message-ID: <2114.c39646341@nixpkgs.nixlore.dev>
-In-Reply-To: <2114@nixpkgs.nixlore.dev>
-References: <2114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rippled: initial pkg and module expressions
+Date: Sat, 05 Apr 2014 18:23:52 +0000
+Message-ID: <2067.merged.1396722232@nixpkgs.nixlore.dev>
+In-Reply-To: <2067@nixpkgs.nixlore.dev>
+References: <2067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2114#issuecomment-39646341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2067
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rickynils Can you take this one?
+Merged into master as def448f127ddc6383f1811de74eb04bf28615018.
