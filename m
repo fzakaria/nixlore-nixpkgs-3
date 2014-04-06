@@ -1,28 +1,17 @@
-From: "wavewave" <wavewave@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: General fixupPhase patchShebangs strategy is in conflict with OS X (and BSD flavor) for wrapped interpreter
-Date: Sun, 06 Apr 2014 17:28:09 +0000
-Message-ID: <2146.c39674199@nixpkgs.nixlore.dev>
-In-Reply-To: <2146@nixpkgs.nixlore.dev>
-References: <2146@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux: switch to 3.12 by default (latest longterm)
+Date: Sun, 06 Apr 2014 17:56:51 +0000
+Message-ID: <2151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2146#issuecomment-39674199
-X-GitHub-Login: wavewave
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2151
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes. That's what I implied. To be precise,
-From
+I think we should have the latest longterm kernel branch as the default in 14.04. If you know about any disadvantages, write them.
 
-```
-#!/usr/bin/env python
-```
-
-To
-
-```
-#!/nix/store/yq1a2ajx4igi7sr8wv8scr36kvp8607f-coreutils-8.21/bin/env /nix/store/v3q7bpp2w9j9w7bvvc4ih877xc8v6mkz-python-2.7.6-wrapper/bin/python
-```
-
-(note that we still use python wrapper as an argument of env)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2151
+base-commit: 1ccb3c07316084983a34507e8324df1a5c4c4bd4
