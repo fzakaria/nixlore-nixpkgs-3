@@ -2,14 +2,14 @@ From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: document why versionedDerivation should not be used
 Date: Sun, 06 Apr 2014 12:38:47 +0000
-Message-ID: <1957.c39667321@nixpkgs.nixlore.dev>
+Message-ID: <1957.closed.1396787927@nixpkgs.nixlore.dev>
 In-Reply-To: <1957@nixpkgs.nixlore.dev>
 References: <1957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1957#issuecomment-39667321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1957
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's move this discussion to the dev mailing list.
+Closed.
