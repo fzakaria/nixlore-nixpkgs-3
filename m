@@ -1,68 +1,80 @@
 From: "Luca Bruno" <lucabru@src.gnome.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] gnome-backgrounds: new package
-Date: Sun, 06 Apr 2014 13:12:20 +0000
-Message-ID: <2148.patch.5174e6db807f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] gnome-dictionary: new package
+Date: Sun, 06 Apr 2014 13:12:21 +0000
+Message-ID: <2148.patch.c70c038624dc@nixpkgs.nixlore.dev>
 In-Reply-To: <2148@nixpkgs.nixlore.dev>
 References: <2148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2148/commits/5174e6db807f36e3024adeaa1107c0486e88b135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2148/commits/c70c038624dcefecfc9736d39eba30f516f88dc5
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/x11/desktop-managers/gnome3.nix     |  1 +
- .../gnome-3/core/gnome-backgrounds/default.nix   | 16 ++++++++++++++++
- pkgs/desktops/gnome-3/default.nix                |  2 ++
- 3 files changed, 19 insertions(+)
- create mode 100644 pkgs/desktops/gnome-3/core/gnome-backgrounds/default.nix
+Dictionary is the GNOME application to look up definitions
 
-diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-index f4230fd1dd26..4f876b9b111c 100644
---- a/nixos/modules/services/x11/desktop-managers/gnome3.nix
-+++ b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-@@ -57,6 +57,7 @@ in {
-         gnome3.yelp
-         pkgs.glib_networking
-         pkgs.ibus
-+        gnome3.gnome-backgrounds
-         gnome3.gnome_shell
-         gnome3.gnome_settings_daemon
-         gnome3.gnome_terminal
-diff --git a/pkgs/desktops/gnome-3/core/gnome-backgrounds/default.nix b/pkgs/desktops/gnome-3/core/gnome-backgrounds/default.nix
+https://wiki.gnome.org/Apps/Dictionary
+---
+ .../gnome-3/core/gnome-dictionary/default.nix | 38 +++++++++++++++++++
+ pkgs/desktops/gnome-3/default.nix             |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/desktops/gnome-3/core/gnome-dictionary/default.nix
+
+diff --git a/pkgs/desktops/gnome-3/core/gnome-dictionary/default.nix b/pkgs/desktops/gnome-3/core/gnome-dictionary/default.nix
 new file mode 100644
-index 000000000000..41f75e6e3c54
+index 000000000000..6f68916b781e
 --- /dev/null
-+++ b/pkgs/desktops/gnome-3/core/gnome-backgrounds/default.nix
-@@ -0,0 +1,16 @@
-+{ stdenv, fetchurl, pkgconfig, intltool }:
++++ b/pkgs/desktops/gnome-3/core/gnome-dictionary/default.nix
+@@ -0,0 +1,38 @@
++{ stdenv, intltool, fetchurl
++, pkgconfig, gtk3, glib, hicolor_icon_theme
++, bash, makeWrapper, itstool, libxml2
++, gnome3, librsvg, gdk_pixbuf, file }:
 +
 +stdenv.mkDerivation rec {
-+  name = "gnome-backgrounds-3.12.0";
++  name = "gnome-dictionary-3.10.0";
 +
 +  src = fetchurl {
-+    url = "mirror://gnome/sources/gnome-backgrounds/3.12/${name}.tar.xz";
-+    sha256 = "77a893025a0bed5753631a810154cad53fb2cf34c8ee988016217cd8862eab42";
++    url = "mirror://gnome/sources/gnome-dictionary/3.10/${name}.tar.xz";
++    sha256 = "258b60fe50f7d0580a7dc3bb83f7fe2f6f0597d4013d97ac083c3f062c350ed7";
 +  };
 +
-+  nativeBuildInputs = [ pkgconfig intltool ];
++  doCheck = true;
++
++  NIX_CFLAGS_COMPILE = "-I${gnome3.glib}/include/gio-unix-2.0";
++
++  propagatedUserEnvPkgs = [ gnome3.gnome_themes_standard ];
++  propagatedBuildInputs = [ gdk_pixbuf gnome3.gnome_icon_theme librsvg
++                            hicolor_icon_theme gnome3.gnome_icon_theme_symbolic ];
++
++  buildInputs = [ pkgconfig gtk3 glib intltool itstool libxml2 file
++                  gnome3.gsettings_desktop_schemas makeWrapper ];
++
++  preFixup = ''
++    wrapProgram "$out/bin/gnome-dictionary" \
++      --set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE" \
++      --prefix XDG_DATA_DIRS : "${gtk3}/share:${gnome3.gnome_themes_standard}/share:$out/share:$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH"
++  '';
 +
 +  meta = with stdenv.lib; {
++    homepage = https://wiki.gnome.org/Apps/Dictionary;
++    description = "Dictionary is the GNOME application to look up definitions";
++    maintainers = with maintainers; [ lethalman ];
++    license = licenses.gpl2;
 +    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/desktops/gnome-3/default.nix b/pkgs/desktops/gnome-3/default.nix
-index b4bb2c8320e6..00bc653c1f92 100644
+index 00bc653c1f92..4f902a96358c 100644
 --- a/pkgs/desktops/gnome-3/default.nix
 +++ b/pkgs/desktops/gnome-3/default.nix
-@@ -38,6 +38,8 @@ rec {
+@@ -46,6 +46,8 @@ rec {
  
-   gjs = callPackage ./core/gjs { };
+   gnome_common = callPackage ./core/gnome-common { };
  
-+  gnome-backgrounds = callPackage ./core/gnome-backgrounds { };
++  gnome-dictionary = callPackage ./core/gnome-dictionary { };
 +
-   gnome_control_center = callPackage ./core/gnome-control-center { };
+   gnome-disk-utility = callPackage ./core/gnome-disk-utility { };
  
-   gnome-calculator = callPackage ./core/gnome-calculator { };
+   gnome-font-viewer = callPackage ./core/gnome-font-viewer { };
