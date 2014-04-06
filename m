@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Make glibc compilation more pure.
-Date: Sun, 06 Apr 2014 15:34:08 +0000
-Message-ID: <2131.c39671375@nixpkgs.nixlore.dev>
-In-Reply-To: <2131@nixpkgs.nixlore.dev>
-References: <2131@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spiped: version 1.3.1
+Date: Sun, 06 Apr 2014 16:07:51 +0000
+Message-ID: <2149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2131#issuecomment-39671375
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2149
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To me it seems that rebuilding all on master is a little pointless because of this until we solve the problem completely.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2149
+base-commit: 79c9d556e0d1d9c3d82786e222784e76abd59358
