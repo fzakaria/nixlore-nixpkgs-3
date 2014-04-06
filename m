@@ -1,26 +1,23 @@
-From: "Raahul-Kumar" <Raahul-Kumar@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Current nixos livedvd fails at stage 1 boot
-Date: Sun, 06 Apr 2014 09:17:15 +0000
-Message-ID: <1737.c39662872@nixpkgs.nixlore.dev>
-In-Reply-To: <1737@nixpkgs.nixlore.dev>
-References: <1737@nixpkgs.nixlore.dev>
+Subject: Re: Set meta.license to list of attrsets once Nix 1.7 is released
+Date: Sun, 06 Apr 2014 09:22:43 +0000
+Message-ID: <1933.c39662966@nixpkgs.nixlore.dev>
+In-Reply-To: <1933@nixpkgs.nixlore.dev>
+References: <1933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1737#issuecomment-39662872
-X-GitHub-Login: Raahul-Kumar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1933#issuecomment-39662966
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On 4/6/14, Shea Levy notifications@github.com wrote:
+Partial revert of the commit I referenced in the description
+On Apr 5, 2014 10:54 PM, "Shea Levy" notifications@github.com wrote:
 
-> Is this still broken?
+> Sure I just don't quite know what action this issue wants us to take once
+> 1.7 is out :)
 > 
-> ---
-> 
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/issues/1737#issuecomment-39643365
-
-Currently on new AMD hardware it is. The issue lies with the SATA
-drivers. Will post in 2 weeks since I'm trying to pinpoint where it
-breaks.
+> —
+> Reply to this email directly or view it on GitHubhttps://github.com/NixOS/nixpkgs/issues/1933#issuecomment-39651921
+> .
