@@ -1,40 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: virt-manager package: Error launching. "Missing or misconfigured D-Bus session bus daemon"
-Date: Sun, 06 Apr 2014 08:42:11 +0000
-Message-ID: <1119.c39662332@nixpkgs.nixlore.dev>
-In-Reply-To: <1119@nixpkgs.nixlore.dev>
-References: <1119@nixpkgs.nixlore.dev>
+Subject: Re: Android NDK
+Date: Sun, 06 Apr 2014 11:15:46 +0000
+Message-ID: <1252.c39665748@nixpkgs.nixlore.dev>
+In-Reply-To: <1252@nixpkgs.nixlore.dev>
+References: <1252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1119#issuecomment-39662332
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1252#issuecomment-39665748
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI:
-
-virt-manager works for me and I don't need these:
-
-```
-    services.dbus.enable = true;
-    services.dbus.packages = [
-        pkgs.libvirt
-        pkgs.virtmanager
-        pkgs.gnome.GConf
-    ];
-```
-
-(Could it be because I'm running KDE and not XFCE (like @chexxor)??)
-
-All that _should_ be needed is
-
-```
-  virtualisation.libvirtd.enable = true;
-  users.extraUsers.bob = {
-    extraGroups = [ "libvirtd" ];  # to be able to interact with libvirtd (using 'root' isn't really an option)
-  };
-  environment.systemPackages = [ pkgs.virtmanager ];  # could also be installed in user profile
-```
-
-Usage of the "libvirtd" group is documented in "man configuration.nix", if you look up virtualisation.libvirtd.enable.
+Ah, congratulations! And no worries, just wanted to get a sense of status here.
