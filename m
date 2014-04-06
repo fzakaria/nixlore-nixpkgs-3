@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "rickynils" <rickynils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: reserve some uids/gids
-Date: Sun, 06 Apr 2014 10:27:11 +0000
-Message-ID: <2109.merged.1396780031@nixpkgs.nixlore.dev>
-In-Reply-To: <2109@nixpkgs.nixlore.dev>
-References: <2109@nixpkgs.nixlore.dev>
+Subject: Re: Fix regressions caused by mutableUsers
+Date: Sun, 06 Apr 2014 10:43:28 +0000
+Message-ID: <2114.closed.1396781008@nixpkgs.nixlore.dev>
+In-Reply-To: <2114@nixpkgs.nixlore.dev>
+References: <2114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2109
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2114
+X-GitHub-Login: rickynils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d0259caf4f551cc72cceff7766161e14d11632f.
+Closed.
