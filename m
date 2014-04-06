@@ -1,15 +1,20 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update nvidia to version 334.21 and Fix
-Date: Sat, 05 Apr 2014 23:26:50 +0000
-Message-ID: <2140.c39654083@nixpkgs.nixlore.dev>
-In-Reply-To: <2140@nixpkgs.nixlore.dev>
-References: <2140@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cjdns: bump
+Date: Sun, 06 Apr 2014 01:14:25 +0000
+Message-ID: <2141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2140#issuecomment-39654083
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2141
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can someone with an nvidia card test on 3.10 (current default) as well?
+build system is now nodejs based
+new nixos module to start cjdns
+
+I'd like to build the config with nix, but its read from stdin, marshaled in JSON, and contains keys that must be protected from reading.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2141
+base-commit: 1ccb3c07316084983a34507e8324df1a5c4c4bd4
