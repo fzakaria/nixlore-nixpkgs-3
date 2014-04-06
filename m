@@ -1,15 +1,18 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Make the kernel build and initrd generation binary repeatable
-Date: Sun, 06 Apr 2014 22:13:16 +0000
-Message-ID: <2128.merged.1396822396@nixpkgs.nixlore.dev>
-In-Reply-To: <2128@nixpkgs.nixlore.dev>
-References: <2128@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/16] accounts-daemon service, fix gnome-shell, add libgnomekbd, musicbrainz5, sushi, gnome-contacts
+Date: Sun, 06 Apr 2014 22:13:56 +0000
+Message-ID: <2153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2128
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2153
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f67015cae49400eba539b9ec8b9920643581c77c.
+For some reason, gnome-shell worked out without gnome-settings-daemon gschemas on my system. After a garbage collect + rebuild, it didn't work anymore. Turned out it was missing gschemas dependency.
+The accounts-daemon is used for knowing some user information in gnome-shell, however we should forbid  changing accounts from `gnome-control-center user-accounts`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2153
+base-commit: 452a1f9318ef3baeb967b648b439e0de10e41b88
