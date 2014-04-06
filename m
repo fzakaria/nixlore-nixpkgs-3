@@ -1,64 +1,47 @@
 From: "Luca Bruno" <lucabru@src.gnome.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/16] libmusicbrainz5: new major version
-Date: Sun, 06 Apr 2014 22:14:03 +0000
-Message-ID: <2153.patch.9b737eb28222@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/16] evince: enable gobject introspection
+Date: Sun, 06 Apr 2014 22:14:04 +0000
+Message-ID: <2153.patch.3feb20356e8b@nixpkgs.nixlore.dev>
 In-Reply-To: <2153@nixpkgs.nixlore.dev>
 References: <2153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2153/commits/9b737eb28222f701f16d7e278f0db6c5b809e8c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2153/commits/3feb20356e8b82c9a3638fbda655a14ea11d6e38
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libmusicbrainz/5.x.nix          | 25 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/libraries/libmusicbrainz/5.x.nix
+ pkgs/desktops/gnome-3/core/evince/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/libmusicbrainz/5.x.nix b/pkgs/development/libraries/libmusicbrainz/5.x.nix
-new file mode 100644
-index 000000000000..7cdb8fb46910
---- /dev/null
-+++ b/pkgs/development/libraries/libmusicbrainz/5.x.nix
-@@ -0,0 +1,25 @@
-+{ stdenv, fetchurl, cmake, neon, libdiscid }:
-+
-+stdenv.mkDerivation rec {
-+  name = "libmusicbrainz-5.0.1";
-+
-+  buildInputs = [ cmake neon libdiscid ];
-+
-+  src = fetchurl {
-+    url = "https://github.com/downloads/metabrainz/libmusicbrainz/${name}.tar.gz";
-+    md5 = "a0406b94c341c2b52ec0fe98f57cadf3";
-+  };
-+
-+  dontUseCmakeBuildDir=true;
-+
-+  meta = {
-+    homepage = http://musicbrainz.org/doc/libmusicbrainz;
-+    description = "MusicBrainz Client Library (5.x version)";
-+    longDescription = ''
-+      The libmusicbrainz (also known as mb_client or MusicBrainz Client
-+      Library) is a development library geared towards developers who wish to
-+      add MusicBrainz lookup capabilities to their applications.'';
-+    maintainers = [ stdenv.lib.maintainers.urkud ];
-+    platforms = stdenv.lib.platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d0fea1417de2..9bee27b52eb9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5065,6 +5065,8 @@ let
+diff --git a/pkgs/desktops/gnome-3/core/evince/default.nix b/pkgs/desktops/gnome-3/core/evince/default.nix
+index 3a2688a64b93..4b50840534cf 100644
+--- a/pkgs/desktops/gnome-3/core/evince/default.nix
++++ b/pkgs/desktops/gnome-3/core/evince/default.nix
+@@ -2,6 +2,7 @@
+ , glib, gtk3, pango, atk, gdk_pixbuf, shared_mime_info, itstool, gnome3
+ , poppler, ghostscriptX, djvulibre, libspectre, libsecret , makeWrapper
+ , librsvg, recentListSize ? null # 5 is not enough, allow passing a different number
++, gobjectIntrospection
+ }:
  
-   libmusicbrainz3 = callPackage ../development/libraries/libmusicbrainz { };
+ stdenv.mkDerivation rec {
+@@ -14,7 +15,7 @@ stdenv.mkDerivation rec {
  
-+  libmusicbrainz5 = callPackage ../development/libraries/libmusicbrainz/5.x.nix { };
-+
-   libmusicbrainz = libmusicbrainz3;
+   buildInputs = [
+     pkgconfig intltool perl perlXMLParser libxml2
+-    glib gtk3 pango atk gdk_pixbuf
++    glib gtk3 pango atk gdk_pixbuf gobjectIntrospection
+     itstool gnome3.gnome_icon_theme gnome3.gnome_icon_theme_symbolic
+     gnome3.libgnome_keyring gnome3.gsettings_desktop_schemas
+     poppler ghostscriptX djvulibre libspectre
+@@ -23,6 +24,7 @@ stdenv.mkDerivation rec {
  
-   libnet = callPackage ../development/libraries/libnet { };
+   configureFlags = [
+     "--disable-nautilus" # Do not use nautilus
++    "--enable-introspection"
+   ];
+ 
+   NIX_CFLAGS_COMPILE = "-I${gnome3.glib}/include/gio-unix-2.0";
