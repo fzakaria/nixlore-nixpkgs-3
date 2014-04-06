@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-system-log: remove duplicated preFixup attribute
-Date: Sun, 06 Apr 2014 18:50:17 +0000
-Message-ID: <2152.closed.1396810217@nixpkgs.nixlore.dev>
-In-Reply-To: <2152@nixpkgs.nixlore.dev>
-References: <2152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Add trusted computing components
+Date: Sun, 06 Apr 2014 20:54:19 +0000
+Message-ID: <2129.c39680373@nixpkgs.nixlore.dev>
+In-Reply-To: <2129@nixpkgs.nixlore.dev>
+References: <2129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2152
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2129#issuecomment-39680373
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+We have the `requireFile` function for this use case. See `pkgs/build-support/trivial-builders.nix` for the definition and `oraclejdk7` for an example use.
