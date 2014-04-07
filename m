@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PS/2 Microsoft keyboard stopped working in init ramdisk
-Date: Mon, 07 Apr 2014 11:35:07 +0000
-Message-ID: <1592.closed.1396870507@nixpkgs.nixlore.dev>
-In-Reply-To: <1592@nixpkgs.nixlore.dev>
-References: <1592@nixpkgs.nixlore.dev>
+Subject: Re: Nixos: robustness of device mounts
+Date: Mon, 07 Apr 2014 12:15:18 +0000
+Message-ID: <1858.c39722736@nixpkgs.nixlore.dev>
+In-Reply-To: <1858@nixpkgs.nixlore.dev>
+References: <1858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1592
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1858#issuecomment-39722736
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+What do you mean by "breaks portability"? Doesn't NixOS only run on Linux?
