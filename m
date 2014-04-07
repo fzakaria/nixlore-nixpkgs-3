@@ -1,15 +1,17 @@
-From: "ocharles" <ocharles@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] perl packge updates
-Date: Mon, 07 Apr 2014 14:00:26 +0000
-Message-ID: <2158.c39732876@nixpkgs.nixlore.dev>
-In-Reply-To: <2158@nixpkgs.nixlore.dev>
-References: <2158@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/17] No require file
+Date: Mon, 07 Apr 2014 14:14:05 +0000
+Message-ID: <2160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2158#issuecomment-39732876
-X-GitHub-Login: ocharles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2160
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's the policy on Perl updates? Do we just track the latest version unless someone complains? I ask, as I'm a maintainer for a bunch of these, and was unsure what to do about them.
+According to @edolstra's comments on #2129, `requireFile` should not be used in nixpkgs. Merging this should wait for after `14.04` as it removes some key packages.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2160
+base-commit: 1ccb3c07316084983a34507e8324df1a5c4c4bd4
