@@ -1,12 +1,12 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] perlPackages.NetOpenIDCommon: update from 1.14 to 1.18
-Date: Mon, 07 Apr 2014 12:10:03 +0000
-Message-ID: <2158.patch.edf7f17d9e3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] perlPackages.NetOpenIDConsumer: update from 1.13 to 1.15
+Date: Mon, 07 Apr 2014 12:10:04 +0000
+Message-ID: <2158.patch.9e6616a4dc67@nixpkgs.nixlore.dev>
 In-Reply-To: <2158@nixpkgs.nixlore.dev>
 References: <2158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2158/commits/edf7f17d9e3bc36bb3f03d74eb4861a0d8e34789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2158/commits/9e6616a4dc67519a8b50d71132ea4a2a3170982a
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 49ebe0623033..13ada85e0194 100644
+index 13ada85e0194..c64c61670379 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -6455,10 +6455,10 @@ let self = _self // overrides; _self = with self; {
+@@ -6464,10 +6464,10 @@ let self = _self // overrides; _self = with self; {
    };
  
-   NetOpenIDCommon = buildPerlPackage rec {
--    name = "Net-OpenID-Common-1.14";
-+    name = "Net-OpenID-Common-1.18";
+   NetOpenIDConsumer = buildPerlPackage rec {
+-    name = "Net-OpenID-Consumer-1.13";
++    name = "Net-OpenID-Consumer-1.15";
      src = fetchurl {
        url = "mirror://cpan/authors/id/W/WR/WROG/${name}.tar.gz";
--      sha256 = "24ac83539b188d85bd2c7bd67e355aab0ede3f98170b23cb50bd30b11b4387ff";
-+      sha256 = "13hy5j6hcggb4l2r4pnwdh30p20wwja0chpmqm8y6wnnsp1km07f";
+-      sha256 = "4ab927b6756366fa4cef2b54088645849f32fc7e0cd8de0a50001bbf62946fd8";
++      sha256 = "1nh9988436rmmmd6x2zz1fyrqy2005a1gvqzgvnc1pg2ylg61fqf";
      };
-     propagatedBuildInputs = [ CryptDHGMP URI HTMLParser HTTPMessage XMLSimple ];
+     propagatedBuildInputs = [ NetOpenIDCommon JSON LWP ];
    };
