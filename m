@@ -1,12 +1,12 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] perlPackages.version: update from 0.9902 to 0.9908
-Date: Mon, 07 Apr 2014 12:08:33 +0000
-Message-ID: <2158.patch.3f337715a80e@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] perlPackages.DataSerializer: update from 0.59 to 0.60
+Date: Mon, 07 Apr 2014 12:08:34 +0000
+Message-ID: <2158.patch.eefd53c113c7@nixpkgs.nixlore.dev>
 In-Reply-To: <2158@nixpkgs.nixlore.dev>
 References: <2158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2158/commits/3f337715a80e549ee661be8c212708ceec9424d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2158/commits/eefd53c113c72c5bb112d8d76a5241b2351ccba0
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 6ac7f76e3c51..1edd5dd6c05f 100644
+index 1edd5dd6c05f..ae0520a29b02 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -9321,10 +9321,10 @@ let self = _self // overrides; _self = with self; {
+@@ -1910,10 +1910,10 @@ let self = _self // overrides; _self = with self; {
    };
  
-   version = buildPerlPackage rec {
--    name = "version-0.9902";
-+    name = "version-0.9908";
+   DataSerializer = buildPerlPackage {
+-    name = "Data-Serializer-0.59";
++    name = "Data-Serializer-0.60";
      src = fetchurl {
--      url = "mirror://cpan/modules/by-module/version/${name}.tar.gz";
--      sha256 = "17fdj3hxks33plapj3hinjgmyblnh302z52rq4b9spnz22q5vhww";
-+      url = "mirror://cpan/authors/id/J/JP/JPEACOCK/${name}.tar.gz";
-+      sha256 = "0nq84i1isk01ikwjxxynqyzz4g4g6hcbjq8l426n0hr42znlfmn4";
+-      url = mirror://cpan/authors/id/N/NE/NEELY/Data-Serializer-0.59.tar.gz;
+-      sha256 = "1mydpbacrkirafcjxcg1c0gnls1kxiv0qvdd4q2yd6vsyay0ayqr";
++      url = mirror://cpan/authors/id/N/NE/NEELY/Data-Serializer-0.60.tar.gz;
++      sha256 = "0ca4s811l7f2bqkx7vnyxbpp4f0qska89g2pvsfb3k0bhhbk0jdk";
      };
-   };
- 
+     meta = {
+       description = "Modules that serialize data structures";
