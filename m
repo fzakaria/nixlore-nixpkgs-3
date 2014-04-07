@@ -1,12 +1,12 @@
 From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/17] Remove oracle jdk
-Date: Mon, 07 Apr 2014 14:14:16 +0000
-Message-ID: <2160.patch.c2e6512709cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/17] Remove virtualbox extension pack support
+Date: Mon, 07 Apr 2014 14:14:17 +0000
+Message-ID: <2160.patch.939da96e72a4@nixpkgs.nixlore.dev>
 In-Reply-To: <2160@nixpkgs.nixlore.dev>
 References: <2160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2160/commits/c2e6512709cb938547da7d20fb17df4e7695ec97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2160/commits/939da96e72a4dae81668c1d473746179a1f3d6b2
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,635 +14,76 @@ Content-Transfer-Encoding: 8bit
 
 requireFile should not be used in nixpkgs
 ---
- .../compilers/jdk/dlj-bundle-builder.sh       |  60 ----
- .../compilers/jdk/jdk6-construct.sh           | 273 ------------------
- pkgs/development/compilers/jdk/jdk6-linux.nix |  84 ------
- pkgs/development/compilers/jdk/jdk7-linux.nix | 159 ----------
- pkgs/top-level/all-packages.nix               |  10 -
- 5 files changed, 586 deletions(-)
- delete mode 100644 pkgs/development/compilers/jdk/dlj-bundle-builder.sh
- delete mode 100644 pkgs/development/compilers/jdk/jdk6-construct.sh
- delete mode 100644 pkgs/development/compilers/jdk/jdk6-linux.nix
- delete mode 100644 pkgs/development/compilers/jdk/jdk7-linux.nix
+ .../virtualization/virtualbox/default.nix     | 32 +------------------
+ pkgs/top-level/all-packages.nix               |  1 -
+ 2 files changed, 1 insertion(+), 32 deletions(-)
 
-diff --git a/pkgs/development/compilers/jdk/dlj-bundle-builder.sh b/pkgs/development/compilers/jdk/dlj-bundle-builder.sh
-deleted file mode 100644
-index 028164ac3955..000000000000
---- a/pkgs/development/compilers/jdk/dlj-bundle-builder.sh
-+++ /dev/null
-@@ -1,60 +0,0 @@
--source $stdenv/setup
--
--echo "Unpacking distribution"
--unzip ${src} || true
--
--# set the dynamic linker of unpack200, necessary for construct script
--echo "patching unpack200"
--patchelf --interpreter "$(cat $NIX_GCC/nix-support/dynamic-linker)" --set-rpath "" */bin/unpack200
--
--echo "constructing JDK and JRE installations"
--if test -z "$installjdk"; then
--  sh ${construct} . tmp-linux-jdk tmp-linux-jre
--  mkdir -p $out
--  cp -R tmp-linux-jre/* $out
--else
--  sh ${construct} . $out tmp-linux-jre
--fi
--
--echo "removing files at top level of installation"
--for file in $out/*
--do
--  if test -f $file ; then
--    rm $file
--  fi
--done
--rm -rf $out/docs
--
--# construct the rpath
--rpath=
--for i in $libraries; do
--    rpath=$rpath${rpath:+:}$i/lib
--done
--
--if test -z "$installjdk"; then
--  jrePath=$out
--else
--  jrePath=$out/jre
--fi
--
--if test -n "$jce"; then
--  unzip $jce
--  cp -v jce/*.jar $jrePath/lib/security
--fi
--
--rpath=$rpath${rpath:+:}$jrePath/lib/$architecture/jli
--
--# set all the dynamic linkers
--find $out -type f -perm +100 \
--    -exec patchelf --interpreter "$(cat $NIX_GCC/nix-support/dynamic-linker)" \
--    --set-rpath "$rpath" {} \;
--
--find $out -name "*.so" -exec patchelf --set-rpath "$rpath" {} \;
--
--if test -z "$pluginSupport"; then
--    rm -f $out/bin/javaws
--fi
--
--mkdir $jrePath/lib/$architecture/plugins
--ln -s $jrePath/lib/$architecture/libnpjp2.so $jrePath/lib/$architecture/plugins
--
-diff --git a/pkgs/development/compilers/jdk/jdk6-construct.sh b/pkgs/development/compilers/jdk/jdk6-construct.sh
-deleted file mode 100644
-index 16ee0f5a2f04..000000000000
---- a/pkgs/development/compilers/jdk/jdk6-construct.sh
-+++ /dev/null
-@@ -1,273 +0,0 @@
--#!/bin/bash
--# construct.sh
--# example construction of JRE and JDK directories from the DLJ bundles
--#
--# Copyright © 2006 Sun Microsystems, Inc.
--#
--# Permission is hereby granted, free of charge, to any person obtaining
--# a copy of this software and associated documentation files (the
--# "Software"), to deal in the Software without restriction, including
--# without limitation the rights to use, copy, modify, merge, publish,
--# distribute, sublicense, and/or sell copies of the Software, and to
--# permit persons to whom the Software is furnished to do so, subject to
--# the following conditions:
--#
--# The above copyright notice and this permission notice shall be
--# included in all copies or substantial portions of the Software.
--#
--# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
--# EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
--# MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
--# NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
--# LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
--# OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
--# WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
--#
--# Sun, Sun Microsystems, the Sun logo and Java, Java HotSpot,
--# and JVM  trademarks or registered trademarks of Sun Microsystems,
--# Inc. in the U.S. and other countries.
--
--
--program=`basename $0`
--
--usage () {
--  echo "usage: ${program} path/to/unbundle-jdk path/to/linux-jdk path/to/linux-jre"
--}
--
--getargs() {
--  undir=$1
--  jdkdir=$2
--  jredir=$3
--  if [ ! -d $undir ]; then
--    echo "${program}: unbundle directory not found: $undir"
--    exit 2
--  fi
--  # make sure javahome is the JDK
--  javahome=`echo $undir/*/db/demo`
--  if [ ! -d $javahome ]; then
--    echo "${program}: unbundle directory incorrect: $undir"
--    echo "  expecting $undir/jdk1.5.0_xx"
--    exit 2
--  else
--    javahome=$(dirname $(dirname $javahome))
--  fi
--  # verify JDK dir
--  jdkdirp=`dirname $jdkdir`
--  jdkbase=`basename $jdkdir`
--  if [ ! -d $jdkdirp ]; then
--    echo "${program}: parent directory for JDK does not exist: $jdkdirp"
--    exit 2
--  fi
--  savedir=`pwd`
--  cd $jdkdirp
--  jdkdirp=`pwd`
--  cd $savedir
--  jdkdir=$jdkdirp/$jdkbase
--  # verify JRE dir
--  jredirp=`dirname $jredir`
--  jrebase=`basename $jredir`
--  if [ ! -d $jredirp ]; then
--    echo "${program}: parent directory for JRE does not exist: $jredirp"
--    exit 2
--  fi
--  savedir=`pwd`
--  cd $jredirp
--  jredirp=`pwd`
--  cd $savedir
--  jredir=$jredirp/$jrebase
--}
--
--checkfiles() {
--  if [ -r $jdkdir ]; then
--    echo "${program}: directory for JDK already exists: $jdkdir"
--    exit 2
--  fi
--  if [ -r $jredir ]; then
--    echo "${program}: directory for JRE already exists: $jredir"
--    exit 2
--  fi
--}
--
--copytree() {
--  echo "copying over the JDK tree..."
--  cp -a $javahome $jdkdir
--}
--
--linkrel() {
--  target=$1
--  link=$2
--  # make a softlink from the $link to the $target
--  # make this a relative link
--  targetb=(`echo $target | tr '/' ' '`)
--  linkb=(`echo $link | tr '/' ' '`)
--  (( n = ${#targetb[*]} ))
--  (( m = ${#linkb[*]} ))
--  c=$n  # common length
--  if [ $m -lt $c ]; then
--    (( c = m ))
--  fi
--  for (( i = 0 ; i < c ; i++ )); do
--    if [ ${targetb[$i]} != ${linkb[$i]} ]; then
--      # echo components differ, stopping
--      break
--    fi
--  done
--  rel=""
--  for (( j = i + 1; j < m ; j++ )); do
--    if [ -z $rel ]; then
--      rel=".."
--    else
--      rel="$rel/.."
--    fi
--  done
--  for (( j = i; j < n ; j++ )); do
--    if [ -z $rel ]; then
--      rel=${targetb[$j]}
--    else
--      rel="$rel/${targetb[$j]}"
--    fi
--  done
--  ln -s $rel $link
--}
--
--createjre() {
--  echo "creating JRE directory..."
--  # absolute link
--  # ln -s $jdkdir/jre $jredir
--  # relative link
--  linkrel $jdkdir/jre $jredir
--}
--
--unpackjars() {
--  echo "unpacking jars..."
--  unpack200=$jdkdir/bin/unpack200
--  if [ ! -x $unpack200 ]; then
--    echo "${program}: file missing $unpack200"
--    exit 1
--  fi
--  cd $jdkdir
--  PACKED_JARS=`find . -name '*.pack'`
--  for i in $PACKED_JARS; do
--    # echo $i
--    jdir=`dirname $i`
--    jbase=`basename $i .pack`
--    if ! $unpack200 $jdkdir/$jdir/$jbase.pack $jdkdir/$jdir/$jbase.jar; then
--      echo "${program}: error unpacking $jdkdir/$jdir/$jbase.jar"
--    fi
--    if [ ! -r $jdkdir/$jdir/$jbase.jar ]; then
--      echo "${program}: missing $jdkdir/$jdir/$jbase.jar"
--    else
--      echo "  $jdir/$jbase.jar"
--      # remove pack file
--      rm $jdkdir/$jdir/$jbase.pack
--    fi
--  done
--}
--
--preparecds() {
--  # if this is a client installation...
--  compiler="`$jdkdir/bin/java -client -version 2>&1 | tail -n +3 | cut -d' ' -f1-4`"
--  if [ "X$compiler" = "XJava HotSpot(TM) Client VM" ]; then
--    # create the CDS archive
--    echo "creating the class data sharing archive..."
--    if ! $jdkdir/bin/java -client -Xshare:dump > /dev/null 2>&1; then
--       echo "returned error code $?"
--    fi
--  fi
--}
--
--jreman () {
--  echo "setting up the JRE man pages..."
--  # note this list is slightly different for OpenSolaris bundles
--  jreman=/tmp/jre.man.txt
--cat <<EOF > $jreman
--man/ja_JP.eucJP/man1/java.1
--man/ja_JP.eucJP/man1/javaws.1
--man/ja_JP.eucJP/man1/keytool.1
--man/ja_JP.eucJP/man1/orbd.1
--man/ja_JP.eucJP/man1/pack200.1
--man/ja_JP.eucJP/man1/policytool.1
--man/ja_JP.eucJP/man1/rmid.1
--man/ja_JP.eucJP/man1/rmiregistry.1
--man/ja_JP.eucJP/man1/servertool.1
--man/ja_JP.eucJP/man1/tnameserv.1
--man/ja_JP.eucJP/man1/unpack200.1
--man/man1/java.1
--man/man1/javaws.1
--man/man1/keytool.1
--man/man1/orbd.1
--man/man1/pack200.1
--man/man1/policytool.1
--man/man1/rmid.1
--man/man1/rmiregistry.1
--man/man1/servertool.1
--man/man1/tnameserv.1
--man/man1/unpack200.1
--EOF
--  # create jre/man directory
--  # mkdir $jdkdir/jre/man
--  # move the real JRE man pages to jre/man
--  # link the JDK JRE man pages to jre/man
--  # real JDK man pages stay where they are
--  for m in `cat $jreman`; do
--    manpath=`dirname $jdkdir/jre/$m`
--    mkdir -p $manpath
--    mv $jdkdir/$m $jdkdir/jre/$m
--    linkrel $jdkdir/jre/$m $jdkdir/$m
--  done
--  # link in Japanese man pages
--  ln -s ja_JP.eucJP $jdkdir/jre/man/ja
--  rm $jreman
--}
--
--elimdups() {
--  echo "eliminating duplication between the JDK and JDK/jre..."
--  jdkcomm=/tmp/jdk.bin.comm.txt
--cat <<EOF > $jdkcomm
--bin/ControlPanel
--bin/java
--bin/javaws
--bin/keytool
--bin/orbd
--bin/pack200
--bin/policytool
--bin/rmid
--bin/rmiregistry
--bin/servertool
--bin/tnameserv
--bin/unpack200
--EOF
--  # note there is little point in linking these common files
--  #   COPYRIGHT
--  #   LICENSE
--  #   THIRDPARTYLICENSEREADME.txt
--  # And this file is unique to the JDK
--  #   README.html
--  # And these files are unique to the JDK/jre/
--  #   CHANGES
--  #   README
--  #   Welcome.html
--  for p in `cat $jdkcomm`; do
--    rm $jdkdir/$p
--    # this is a relative link
--    ln -s ../jre/$p $jdkdir/$p
--  done
--  rm $jdkcomm
--}
--
--if [ $# -eq 3 ] ; then
--  getargs $1 $2 $3
--  checkfiles
--  copytree
--  createjre
--  unpackjars
--  preparecds
--  jreman
--  elimdups
--else
--  usage
--  exit 1
--fi
--
--exit 0
--
-diff --git a/pkgs/development/compilers/jdk/jdk6-linux.nix b/pkgs/development/compilers/jdk/jdk6-linux.nix
-deleted file mode 100644
-index 97ec6b56305c..000000000000
---- a/pkgs/development/compilers/jdk/jdk6-linux.nix
-+++ /dev/null
-@@ -1,84 +0,0 @@
--{ swingSupport ? true
--, stdenv
--, requireFile
--, unzip
--, makeWrapper
--, xlibs ? null
--, installjdk ? true
--, pluginSupport ? true
--, installjce ? false
--}:
--
--assert stdenv.system == "i686-linux" || stdenv.system == "x86_64-linux";
--assert swingSupport -> xlibs != null;
--
--let
--
--  /**
--   * The JRE libraries are in directories that depend on the CPU.
--   */
--  architecture =
--    if stdenv.system == "i686-linux" then
--      "i386"
--    else if stdenv.system == "x86_64-linux" then
--      "amd64"
--    else
--      abort "jdk requires i686-linux or x86_64 linux";
--
--  jce =
--    if installjce then
--      requireFile {
--        name = "jce_policy-6.zip";
--        url = http://www.oracle.com/technetwork/java/javase/downloads/jce-6-download-429243.html;
--        sha256 = "0qljzfxbikm8br5k7rkamibp1vkyjrf6blbxpx6hn4k46f62bhnh";
--      }
--    else
--      null;
--in
--
--stdenv.mkDerivation {
--  name =
--    if installjdk then "jdk-1.6.0_45b06" else "jre-1.6.0_45b06";
--
--  src =
--    if stdenv.system == "i686-linux" then
--      requireFile {
--        name = "jdk-6u45-linux-i586.bin";
--        url = http://www.oracle.com/technetwork/java/javase/downloads/jdk6downloads-1902814.html;
--        sha256 = "0mx3d2qlal5zyz1a7ld1yk2rs8pf9sjxs2jzasais3nq30jmlfym";
--      }
--    else if stdenv.system == "x86_64-linux" then
--      requireFile {
--        name = "jdk-6u45-linux-x64.bin";
--        url = http://www.oracle.com/technetwork/java/javase/downloads/jdk6downloads-1902814.html;
--        sha256 = "1s0j1pdr6y8c816d9i86rx4zp12nbhmas1rxksp0r53cn7m3ljbb";
--      }
--    else
--      abort "jdk requires i686-linux or x86_64 linux";
--
--  builder = ./dlj-bundle-builder.sh;
--
--  /**
--   * If jdk5 is added, make sure to use the original construct script.
--   * This copy removes references to kinit, klist, ktab, which seem to be
--   * gone in jdk6.
--   */
--  construct = ./jdk6-construct.sh;
--  inherit installjdk;
--
--  buildInputs = [unzip makeWrapper];
--
--  /**
--   * libXt is only needed on amd64
--   */
--  libraries =
--    [stdenv.gcc.libc] ++
--    (if swingSupport then [xlibs.libX11 xlibs.libXext xlibs.libXtst xlibs.libXi xlibs.libXp xlibs.libXt] else []);
--
--  inherit swingSupport pluginSupport architecture jce;
--  inherit (xlibs) libX11;
--
--  mozillaPlugin = if installjdk then "/jre/lib/${architecture}/plugins" else "/lib/${architecture}/plugins";
--
--  meta.license = "unfree";
--}
-diff --git a/pkgs/development/compilers/jdk/jdk7-linux.nix b/pkgs/development/compilers/jdk/jdk7-linux.nix
-deleted file mode 100644
-index 2d2c07c67ff7..000000000000
---- a/pkgs/development/compilers/jdk/jdk7-linux.nix
-+++ /dev/null
-@@ -1,159 +0,0 @@
--{ swingSupport ? true
--, stdenv
--, requireFile
--, unzip
--, xlibs ? null
--, installjdk ? true
--, pluginSupport ? true
--, installjce ? false
--, glib
--, libxml2
--, libav_0_8
--, ffmpeg
--, libxslt
--, mesa_noglu
--, freetype
--, fontconfig
--, gnome
--, cairo
--, alsaLib
--, atk
--, gdk_pixbuf
--}:
--
--assert stdenv.system == "i686-linux" || stdenv.system == "x86_64-linux";
--assert swingSupport -> xlibs != null;
--
--let
--
--  /**
--   * The JRE libraries are in directories that depend on the CPU.
--   */
--  architecture =
--    if stdenv.system == "i686-linux" then
--      "i386"
--    else if stdenv.system == "x86_64-linux" then
--      "amd64"
--    else
--      abort "jdk requires i686-linux or x86_64 linux";
--
--  jce =
--    if installjce then
--      requireFile {
--        name = "UnlimitedJCEPolicyJDK7.zip";
--        url = http://www.oracle.com/technetwork/java/javase/downloads/jce-7-download-432124.html;
--        sha256 = "7a8d790e7bd9c2f82a83baddfae765797a4a56ea603c9150c87b7cdb7800194d";
--      }
--    else
--      "";
--in
--
--stdenv.mkDerivation rec {
--  patchversion = "51";
--
--  name =
--    if installjdk then "jdk-1.7.0_${patchversion}" else "jre-1.7.0_${patchversion}";
--
--  src =
--    if stdenv.system == "i686-linux" then
--      requireFile {
--        name = "jdk-7u${patchversion}-linux-i586.tar.gz";
--        url = http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html;
--        sha256 = "1ks2zyx88bxdjcbdgg40mh1i9a83ll9ymxr79rplfvj48ig9d8mk";
--      }
--    else if stdenv.system == "x86_64-linux" then
--
--      requireFile {
--        name = "jdk-7u${patchversion}-linux-x64.tar.gz";
--        url = http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html;
--        sha256 = "0p7mfjj8fxlghvhcqhwgrifzb32b9y143yw962zk02bfycz7qdkp";
--      }
--    else
--      abort "jdk requires i686-linux or x86_64 linux";
--
--  buildInputs = if installjce then [ unzip ] else [];
--
--  installPhase = ''
--    cd ..
--    if test -z "$installjdk"; then
--      mv $sourceRoot/jre $out
--    else
--      mv $sourceRoot $out
--    fi
--
--    for file in $out/*
--    do
--      if test -f $file ; then
--        rm $file
--      fi
--    done
--
--    if test -n "$installjdk"; then
--      for file in $out/jre/*
--      do
--        if test -f $file ; then
--          rm $file
--        fi
--      done
--    fi
--
--    # construct the rpath
--    rpath=
--    for i in $libraries; do
--        rpath=$rpath''${rpath:+:}$i/lib''${rpath:+:}$i/lib64
--    done
--
--    if test -z "$installjdk"; then
--      jrePath=$out
--    else
--      jrePath=$out/jre
--    fi
--
--    if test -n "${jce}"; then
--      unzip ${jce}
--      cp -v UnlimitedJCEPolicy/*.jar $jrePath/lib/security
--    fi
--
--    rpath=$rpath''${rpath:+:}$jrePath/lib/${architecture}/jli
--    rpath=$rpath''${rpath:+:}$jrePath/lib/${architecture}/server
--    rpath=$rpath''${rpath:+:}$jrePath/lib/${architecture}/xawt
--    rpath=$rpath''${rpath:+:}$jrePath/lib/${architecture}
--
--    # set all the dynamic linkers
--    find $out -type f -perm +100 \
--        -exec patchelf --interpreter "$(cat $NIX_GCC/nix-support/dynamic-linker)" \
--        --set-rpath "$rpath" {} \;
--
--    find $out -name "*.so" -exec patchelf --set-rpath "$rpath" {} \;
--
--    # HACK: For some reason, appending atk to the global patchelf rpath paths causes:
--    #   java: relocation error: java: symbol , version GLIBC_2.2.5 not defined in file libc.so.6 with link time reference
--    # Because only libglass.so needs atk, we put it only in it's rpath.
--    # This seems to work fine.
--    patchelf --set-rpath "$rpath:${atk}/lib" $out/jre/lib/${architecture}/libglass.so
--
--    if test -z "$pluginSupport"; then
--      rm -f $out/bin/javaws
--      if test -n "$installjdk"; then
--        rm -f $out/jre/bin/javaws
--      fi
--    fi
--
--    mkdir $jrePath/lib/${architecture}/plugins
--    ln -s $jrePath/lib/${architecture}/libnpjp2.so $jrePath/lib/${architecture}/plugins
--  '';
--
--  inherit installjdk pluginSupport;
--
--  /**
--   * libXt is only needed on amd64
--   */
--  libraries =
--    [stdenv.gcc.libc glib libxml2 libav_0_8 ffmpeg libxslt mesa_noglu xlibs.libXxf86vm alsaLib fontconfig freetype gnome.pango gnome.gtk cairo gdk_pixbuf] ++
--    (if swingSupport then [xlibs.libX11 xlibs.libXext xlibs.libXtst xlibs.libXi xlibs.libXp xlibs.libXt xlibs.libXrender stdenv.gcc.gcc] else []);
--
--  passthru.mozillaPlugin = if installjdk then "/jre/lib/${architecture}/plugins" else "/lib/${architecture}/plugins";
--
--  meta.license = "unfree";
--}
--
+diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
+index 266ab11a39fb..af26dd6b2429 100644
+--- a/pkgs/applications/virtualization/virtualbox/default.nix
++++ b/pkgs/applications/virtualization/virtualbox/default.nix
+@@ -4,7 +4,7 @@
+ , xorriso, makeself, perl, pkgconfig
+ , javaBindings ? false, jdk ? null
+ , pythonBindings ? false, python ? null
+-, enableExtensionPack ? false, requireFile ? null, patchelf ? null
++, patchelf ? null
+ }:
+ 
+ with stdenv.lib;
+@@ -30,27 +30,6 @@ let
+     done
+   '';
+ 
+-  # See https://github.com/NixOS/nixpkgs/issues/672 for details
+-  extpackRevision = "93012";
+-  extensionPack = requireFile rec {
+-    name = "Oracle_VM_VirtualBox_Extension_Pack-${version}-${extpackRevision}.vbox-extpack";
+-    # IMPORTANT: Hash must be base16 encoded because it's used as an input to
+-    # VBoxExtPackHelperApp!
+-    # Tip: see http://dlc.sun.com.edgesuite.net/virtualbox/4.3.10/SHA256SUMS
+-    sha256 = "ec3f2a98373d5e228acb4756ac07f44212c4d53f6b83deee81b791abb0d2608a";
+-    message = ''
+-      In order to use the extension pack, you need to comply with the VirtualBox Personal Use
+-      and Evaluation License (PUEL) by downloading the related binaries from:
+-
+-      https://www.virtualbox.org/wiki/Downloads
+-
+-      Once you have downloaded the file, please use the following command and re-run the
+-      installation:
+-
+-      nix-prefetch-url file://${name}
+-    '';
+-  };
+-
+ in stdenv.mkDerivation {
+   name = "virtualbox-${version}-${kernel.version}";
+ 
+@@ -128,15 +107,6 @@ in stdenv.mkDerivation {
+         ln -s "$libexec/$file" $out/bin/$file
+     done
+ 
+-    ${optionalString enableExtensionPack ''
+-      "$libexec/VBoxExtPackHelperApp" install \
+-        --base-dir "$libexec/ExtensionPacks" \
+-        --cert-dir "$libexec/ExtPackCertificates" \
+-        --name "Oracle VM VirtualBox Extension Pack" \
+-        --tarball "${extensionPack}" \
+-        --sha-256 "${extensionPack.outputHash}"
+-    ''}
+-
+     # Create and fix desktop item
+     mkdir -p $out/share/applications
+     sed -i -e "s|Icon=VBox|Icon=$libexec/VBox.png|" $libexec/virtualbox.desktop
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index efedadf53882..b960bac5726c 100644
+index b960bac5726c..5e07f237ca28 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2886,16 +2886,6 @@ let
-     system == "i686-linux" ||
-     system == "x86_64-linux";
+@@ -7052,7 +7052,6 @@ let
+     virtualbox = callPackage ../applications/virtualization/virtualbox {
+       stdenv = stdenv_32bit;
+       inherit (gnome) libIDL;
+-      enableExtensionPack = config.virtualbox.enableExtensionPack or false;
+     };
  
--  jdkdistro = installjdk: pluginSupport:
--    assert supportsJDK;
--    (if pluginSupport then appendToName "with-plugin" else x: x)
--      (callPackage ../development/compilers/jdk/jdk6-linux.nix { });
--
--  oraclejdk7distro = installjdk: pluginSupport:
--    assert supportsJDK;
--    (if pluginSupport then appendToName "with-plugin" else x: x)
--      (callPackage ../development/compilers/jdk/jdk7-linux.nix { inherit installjdk; });
--
-   jikes = callPackage ../development/compilers/jikes { };
- 
-   juliaGit = callPackage ../development/compilers/julia/git-20131013.nix {
+     virtualboxGuestAdditions = callPackage ../applications/virtualization/virtualbox/guest-additions { };
