@@ -1,12 +1,12 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] perlPackages.HTTPLite: update from 2.4 to 2.43
-Date: Mon, 07 Apr 2014 12:09:15 +0000
-Message-ID: <2158.patch.fd54ed9a411a@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] perlPackages.HTTPParserXS: update from 0.14 to 0.16
+Date: Mon, 07 Apr 2014 12:09:16 +0000
+Message-ID: <2158.patch.d2e055df1abe@nixpkgs.nixlore.dev>
 In-Reply-To: <2158@nixpkgs.nixlore.dev>
 References: <2158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2158/commits/fd54ed9a411a1c4daa01a70d79009fbc0804774c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2158/commits/d2e055df1abe5c0a02db5f0dfe1f97cf48e2ec15
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 90d8210b6a78..a645dc15d335 100644
+index a645dc15d335..00dc40024202 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -4198,10 +4198,10 @@ let self = _self // overrides; _self = with self; {
+@@ -4232,10 +4232,10 @@ let self = _self // overrides; _self = with self; {
    };
  
-   HTTPLite = buildPerlPackage rec {
--    name = "HTTP-Lite-2.4";
-+    name = "HTTP-Lite-2.43";
+   HTTPParserXS = buildPerlPackage rec {
+-    name = "HTTP-Parser-XS-0.14";
++    name = "HTTP-Parser-XS-0.16";
      src = fetchurl {
-       url = "mirror://cpan/authors/id/N/NE/NEILB/${name}.tar.gz";
--      sha256 = "66f4fc0f93eeb42c09737f83b21de1944212ae9b2acb784d5103e8208491477b";
-+      sha256 = "10svyy8r5ca86spz21r0k2mdy8g2slzssin4qbg101zc9kr5r65a";
+       url = "mirror://cpan/authors/id/K/KA/KAZUHO/${name}.tar.gz";
+-      sha256 = "06srbjc380kvvj76r8n5c2y282j5zfgn0s0zmb9h3shwrynfqj05";
++      sha256 = "1sp9vllf012paslmn11b7z7fbk3hhkcp7gj59yp6qzh11xzpxlai";
      };
+     buildInputs = [ TestMore ];
    };
- 
