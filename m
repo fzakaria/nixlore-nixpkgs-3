@@ -1,36 +1,35 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] perlPackages.EmailSimple: update from 2.102 to 2.203
-Date: Mon, 07 Apr 2014 12:08:53 +0000
-Message-ID: <2158.patch.36c3cf859b3f@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] perlPackages.Error: update from 0.17019 to 0.17022
+Date: Mon, 07 Apr 2014 12:08:54 +0000
+Message-ID: <2158.patch.4c956d045881@nixpkgs.nixlore.dev>
 In-Reply-To: <2158@nixpkgs.nixlore.dev>
 References: <2158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2158/commits/36c3cf859b3f4e997a0464f9174e734283c2cf6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2158/commits/4c956d0458817269db136feca5419d1604564159
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 4ce759f4fc5b..e44ca43a53dd 100644
+index e44ca43a53dd..a5245d079e3e 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -3048,10 +3048,10 @@ let self = _self // overrides; _self = with self; {
+@@ -3133,10 +3133,10 @@ let self = _self // overrides; _self = with self; {
    };
  
-   EmailSimple = buildPerlPackage {
--    name = "Email-Simple-2.102";
-+    name = "Email-Simple-2.203";
+   Error = buildPerlPackage rec {
+-    name = "Error-0.17019";
++    name = "Error-0.17022";
      src = fetchurl {
--      url = mirror://cpan/authors/id/R/RJ/RJBS/Email-Simple-2.102.tar.gz;
--      sha256 = "19da1a06vnixhqfl41mfjrihvvxjgdgkq9bczp8k9mpr29xlbnq4";
-+      url = mirror://cpan/authors/id/R/RJ/RJBS/Email-Simple-2.203.tar.gz;
-+      sha256 = "0hzbp8ay62d6jwrn4q7hqmhkaigf8lc0plz0g46yhwzp3x9xfa55";
+       url = "mirror://cpan/authors/id/S/SH/SHLOMIF/${name}.tar.gz";
+-      sha256 = "0m09jwjs2x8j50bh3cg3m2mbxa7qh9i2krgq7z8h1pgl5dscyg2i";
++      sha256 = "1vzpz6syb82ir8svp2wjh95x6lpf01lgkxn2xy60ixrszc24zdya";
      };
-     propagatedBuildInputs = [ EmailDateFormat ];
-     meta = {
+   };
+ 
