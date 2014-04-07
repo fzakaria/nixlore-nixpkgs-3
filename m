@@ -1,25 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixos: robustness of device mounts
-Date: Mon, 07 Apr 2014 07:42:06 +0000
-Message-ID: <1858.c39703286@nixpkgs.nixlore.dev>
-In-Reply-To: <1858@nixpkgs.nixlore.dev>
-References: <1858@nixpkgs.nixlore.dev>
+Subject: Re: PS/2 Microsoft keyboard stopped working in init ramdisk
+Date: Mon, 07 Apr 2014 11:35:07 +0000
+Message-ID: <1592.c39719774@nixpkgs.nixlore.dev>
+In-Reply-To: <1592@nixpkgs.nixlore.dev>
+References: <1592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1858#issuecomment-39703286
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1592#issuecomment-39719774
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mounting by UUID breaks portability and was one of the things i disliked on
-ubuntu.
-On Apr 7, 2014 6:44 AM, "Michael Raskin" notifications@github.com wrote:
-
-> Why depend on the current recommended mechanism of SystemD (which can
-> change) when you can depend on something that is more likely to stay stable?
-> 
-> ## 
-> 
-> Reply to this email directly or view it on GitHubhttps://github.com/NixOS/nixpkgs/issues/1858#issuecomment-39695823
-> .
+I threw the PS2 keyboard away and bought a new one that uses USB. Can't test whether this issues exists any more.
