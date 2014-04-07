@@ -1,12 +1,12 @@
 From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/17] Remove megacli
-Date: Mon, 07 Apr 2014 14:14:06 +0000
-Message-ID: <2160.patch.c95ceede137e@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/17] Remove oracleXE
+Date: Mon, 07 Apr 2014 14:14:07 +0000
+Message-ID: <2160.patch.0c05b7194c53@nixpkgs.nixlore.dev>
 In-Reply-To: <2160@nixpkgs.nixlore.dev>
 References: <2160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2160/commits/c95ceede137e2dc5bcb2755bdc0b8703f66a15de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2160/commits/0c05b7194c53edf75b30850fc034c340b0b06357
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,62 +14,110 @@ Content-Transfer-Encoding: 8bit
 
 requireFile should not be used in nixpkgs
 ---
- pkgs/tools/misc/megacli/default.nix | 35 -----------------------------
- pkgs/top-level/all-packages.nix     |  2 --
- 2 files changed, 37 deletions(-)
- delete mode 100644 pkgs/tools/misc/megacli/default.nix
+ pkgs/servers/sql/oracle-xe/default.nix | 83 --------------------------
+ pkgs/top-level/all-packages.nix        |  2 -
+ 2 files changed, 85 deletions(-)
+ delete mode 100644 pkgs/servers/sql/oracle-xe/default.nix
 
-diff --git a/pkgs/tools/misc/megacli/default.nix b/pkgs/tools/misc/megacli/default.nix
+diff --git a/pkgs/servers/sql/oracle-xe/default.nix b/pkgs/servers/sql/oracle-xe/default.nix
 deleted file mode 100644
-index 2b15d4470c36..000000000000
---- a/pkgs/tools/misc/megacli/default.nix
+index 57ff50175bb5..000000000000
+--- a/pkgs/servers/sql/oracle-xe/default.nix
 +++ /dev/null
-@@ -1,35 +0,0 @@
--{ stdenv, rpm, cpio, ncurses, patchelf, makeWrapper, requireFile, unzip }:
+@@ -1,83 +0,0 @@
+-{ stdenv, makeWrapper, requireFile, patchelf, rpm, cpio, libaio }:
 -
 -assert stdenv.system == "x86_64-linux";
 -
+-with stdenv.lib;
+-
 -stdenv.mkDerivation rec {
--  name = "megacli-8.07.07";
+-  name = "oracle-xe-${version}";
+-  version = "11.2.0";
 -
--  src =
--    requireFile {
--      name = "8.07.07_MegaCLI.zip";
--      url = http://www.lsi.com/downloads/Public/MegaRAID%20Common%20Files/8.07.07_MegaCLI.zip;
--      sha256 = "11jzvh25mlygflazd37gi05xv67im4rgq7sbs5nwgw3gxdh4xfjj";
--    };
+-  src = requireFile {
+-    name = "${name}-1.0.x86_64.rpm";
+-    sha256 = "0s2jj2xn56v5ys6hxb7l7045hw9c1mm1lhj4p2fvqbs02kqchab6";
 -
--  buildInputs = [rpm cpio ncurses unzip makeWrapper];
--  libPath =
--    stdenv.lib.makeLibraryPath
--       [ stdenv.gcc.gcc stdenv.gcc.libc ncurses ];
+-    url = "http://www.oracle.com/technetwork/"
+-        + "products/express-edition/downloads/";
+-  };
 -
--  buildCommand = ''
--    ensureDir $out/bin
--    cd $out
--    unzip ${src}
--    rpm2cpio linux/MegaCli-8.07.07-1.noarch.rpm | cpio -idmv
--    ${patchelf}/bin/patchelf --interpreter "$(cat $NIX_GCC/nix-support/dynamic-linker)" --set-rpath ${libPath}:$out/opt/lsi/3rdpartylibs/x86_64:$out/opt/lsi/3rdpartylibs:${stdenv.gcc.gcc}/lib64:${stdenv.gcc.gcc}/lib opt/MegaRAID/MegaCli/MegaCli64
--    wrapProgram $out/opt/MegaRAID/MegaCli/MegaCli64 --set LD_LIBRARY_PATH $out/opt/lsi/3rdpartylibs/x86_64
--    ln -s $out/opt/MegaRAID/MegaCli/MegaCli64 $out/bin/MegaCli64
--    eval fixupPhase
+-  buildInputs = [ makeWrapper ];
+-
+-  unpackCmd = ''
+-    (mkdir -p "${name}" && cd "${name}" &&
+-      ${rpm}/bin/rpm2cpio "$curSrc" | ${cpio}/bin/cpio -id)
+-  '';
+-
+-  buildPhase = let
+-    libs = makeLibraryPath [ libaio ];
+-  in ''
+-    basedir="u01/app/oracle/product/${version}/xe"
+-    cat > "$basedir/network/admin/listener.ora" <<SQL
+-    # listener.ora Network Configuration File:
+-
+-    SID_LIST_LISTENER =
+-      (SID_LIST =
+-        (SID_DESC =
+-          (SID_NAME = PLSExtProc)
+-          (ORACLE_HOME = ''${out}/libexec/oracle)
+-          (PROGRAM = extproc)
+-        )
+-      )
+-
+-    LISTENER =
+-      (DESCRIPTION_LIST =
+-        (DESCRIPTION =
+-          (ADDRESS = (PROTOCOL = IPC)(KEY = EXTPROC_FOR_XE))
+-          (ADDRESS = (PROTOCOL = TCP)(HOST = %hostname%)(PORT = %port%))
+-        )
+-      )
+-
+-    DEFAULT_SERVICE_LISTENER = (XE)
+-    SQL
+-
+-    find u01 \
+-      \( -name '*.sh' \
+-      -o -path "$basedir/bin/*" \
+-      \) -print -exec "${patchelf}/bin/patchelf" \
+-           --interpreter "$(cat "$NIX_GCC/nix-support/dynamic-linker")" \
+-           --set-rpath "${libs}:$out/libexec/oracle/lib" \
+-           --force-rpath '{}' \;
+-  '';
+-
+-  dontStrip = true;
+-  dontPatchELF = true;
+-
+-  installPhase = ''
+-    mkdir -p "$out/libexec"
+-    cp -r "u01/app/oracle/product/${version}/xe" "$out/libexec/oracle"
+-
+-    for i in "$out/libexec/oracle/bin"/*; do
+-      makeWrapper "$i" "$out/bin/''${i##*/}" \
+-        --set ORACLE_HOME "$out/libexec/oracle" \
+-        --set ORACLE_SID XE \
+-        --set NLS_LANG '$("'"$out"'/libexec/oracle/bin/nls_lang.sh")' \
+-        --prefix PATH : "$out/libexec/oracle/bin"
+-    done
 -  '';
 -
 -  meta = {
--    description = "CLI program for LSI MegaRAID cards, which also works with some Dell PERC RAID cards";
--    license = "unfree";
+-    description = "Oracle Database Express Edition";
+-    homepage = "http://www.oracle.com/technetwork/products/express-edition/";
+-    license = licenses.unfree;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ce9bf517e623..c6d447c64ceb 100644
+index c6d447c64ceb..a34976532f98 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1392,8 +1392,6 @@ let
+@@ -6515,8 +6515,6 @@ let
  
-   mdbtools_git = callPackage ../tools/misc/mdbtools/git.nix { };
+   openfire = callPackage ../servers/xmpp/openfire { };
  
--  megacli = callPackage ../tools/misc/megacli { };
+-  oracleXE = callPackage ../servers/sql/oracle-xe { };
 -
-   megatools = callPackage ../tools/networking/megatools { };
+   OVMF = callPackage ../applications/virtualization/OVMF { };
  
-   minecraft = callPackage ../games/minecraft { };
+   postgresql = postgresql92;
