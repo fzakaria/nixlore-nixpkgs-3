@@ -1,12 +1,12 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] perlPackages.IOCaptureOutput: update from 1.1102 to 1.1103
-Date: Mon, 07 Apr 2014 12:09:22 +0000
-Message-ID: <2158.patch.8c04f81b83af@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] perlPackages.IODigest: update from 0.10 to 0.11
+Date: Mon, 07 Apr 2014 12:09:23 +0000
+Message-ID: <2158.patch.5ad91f4c64cf@nixpkgs.nixlore.dev>
 In-Reply-To: <2158@nixpkgs.nixlore.dev>
 References: <2158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2158/commits/8c04f81b83af97e7e01f1b9575159be3ce890dba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2158/commits/5ad91f4c64cf473104649553fd6d23df76d49977
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 3c16a1a0c25b..91fcc000aac8 100644
+index 91fcc000aac8..3363c93773d2 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -4308,10 +4308,10 @@ let self = _self // overrides; _self = with self; {
+@@ -4331,10 +4331,10 @@ let self = _self // overrides; _self = with self; {
    };
  
-   IOCaptureOutput = buildPerlPackage rec {
--    name = "IO-CaptureOutput-1.1102";
-+    name = "IO-CaptureOutput-1.1103";
+   IODigest = buildPerlPackage {
+-    name = "IO-Digest-0.10";
++    name = "IO-Digest-0.11";
      src = fetchurl {
--      url = "mirror://cpan/modules/by-module/IO/${name}.tar.gz";
--      sha256 = "2ea16dbecb21a3c2be49a93fb1e7e51275bed3f7ef3ac30cbdbff5d0178d43c7";
-+      url = "mirror://cpan/authors/id/D/DA/DAGOLDEN/${name}.tar.gz";
-+      sha256 = "1bcl7p87ysbzab6hssq19xn3djzc0yk9l4hk0a2mqbqb8hv6p0m5";
+-      url = mirror://cpan/authors/id/C/CL/CLKAO/IO-Digest-0.10.tar.gz;
+-      sha256 = "1g6ilxqv2a7spf273v7k0721c6am7pwpjrin3h5zaqxfmd312nav";
++      url = mirror://cpan/authors/id/C/CL/CLKAO/IO-Digest-0.11.tar.gz;
++      sha256 = "14kz7z4xw179aya3116wxac29l4y2wmwrba087lya4v2gxdgiz4g";
      };
+     propagatedBuildInputs = [PerlIOviadynamic];
    };
- 
