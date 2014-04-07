@@ -1,17 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] haskell-scotty: fix build with new conduit
-Date: Mon, 07 Apr 2014 19:33:35 +0000
-Message-ID: <2161.c39773373@nixpkgs.nixlore.dev>
-In-Reply-To: <2161@nixpkgs.nixlore.dev>
-References: <2161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Bump Docker to v0.9.1. Tested pulling, committing, pushing.
+Date: Mon, 07 Apr 2014 20:08:39 +0000
+Message-ID: <2155.c39777139@nixpkgs.nixlore.dev>
+In-Reply-To: <2155@nixpkgs.nixlore.dev>
+References: <2155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2161#issuecomment-39773373
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2155#issuecomment-39777139
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think that there's a need to incorporate those patches into
-cabal2nix. These changes will (hopefully) become obsolete with the next
-release, right?
+Merged in 7dff8a8aaf1c1c86e2b98ec63cf18524fbb76a7a, thanks!
