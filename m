@@ -1,12 +1,12 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] perlPackages.FileShareDirInstall: update from 0.04 to 0.08
-Date: Mon, 07 Apr 2014 12:09:06 +0000
-Message-ID: <2158.patch.b792bc7f04a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] perlPackages.FontTTF: update from 0.43 to 0.48
+Date: Mon, 07 Apr 2014 12:09:07 +0000
+Message-ID: <2158.patch.e6be547ef1b9@nixpkgs.nixlore.dev>
 In-Reply-To: <2158@nixpkgs.nixlore.dev>
 References: <2158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2158/commits/b792bc7f04a2d97d03b8fcf747a81cd4c674cc26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2158/commits/e6be547ef1b9089d38bcc7b2a69d10193117fa97
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 5306674f921e..6d11ee5c4597 100644
+index 6d11ee5c4597..8ec6c1acad96 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -3619,10 +3619,10 @@ let self = _self // overrides; _self = with self; {
+@@ -3690,10 +3690,10 @@ let self = _self // overrides; _self = with self; {
    };
  
-   FileShareDirInstall = buildPerlPackage {
--    name = "File-ShareDir-Install-0.04";
-+    name = "File-ShareDir-Install-0.08";
+   FontTTF = buildPerlPackage {
+-    name = "Font-TTF-0.43";
++    name = "Font-TTF-0.48";
      src = fetchurl {
--      url = mirror://cpan/authors/id/G/GW/GWYN/File-ShareDir-Install-0.04.tar.gz;
--      sha256 = "14gyl1l1crnsb7ihz6czaw7k0v2dnan0380pbxz8kmk66nnhaxzc";
-+      url = mirror://cpan/authors/id/G/GW/GWYN/File-ShareDir-Install-0.08.tar.gz;
-+      sha256 = "188pgn43wa6hgpcrv997lp3bad50030p4wmrcdzvfrqxj0bx2amf";
+-      url = mirror://cpan/authors/id/M/MH/MHOSKEN/Font-TTF-0.43.tar.gz;
+-      sha256 = "0782mj5n5a2qbghvvr20x51llizly6q5smak98kzhgq9a7q3fg89";
++      url = mirror://cpan/authors/id/M/MH/MHOSKEN/Font-TTF-0.48.tar.gz;
++      sha256 = "0lhz7v8ihaj35y6kr7jb971hgc4iqh1nz3qbfkignb9i8b1dw97r";
      };
-     meta = {
-       description = "Install shared files";
+   };
+ 
