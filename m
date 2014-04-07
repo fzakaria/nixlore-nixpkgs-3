@@ -1,12 +1,12 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] perlPackages.MooseAutobox: update from 0.13 to 0.15
-Date: Mon, 07 Apr 2014 12:09:47 +0000
-Message-ID: <2158.patch.d8bb03dfd823@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] perlPackages.MooseXAliases: update from 0.10 to 0.11
+Date: Mon, 07 Apr 2014 12:09:48 +0000
+Message-ID: <2158.patch.a42dbde3b080@nixpkgs.nixlore.dev>
 In-Reply-To: <2158@nixpkgs.nixlore.dev>
 References: <2158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2158/commits/d8bb03dfd82318fac22a37a4c6763e7f5248c96b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2158/commits/a42dbde3b080e9b0237f8020278d5bf3ef07fbfa
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 117833a9f265..7db52a1f4cbd 100644
+index 7db52a1f4cbd..84a44a9b9f3e 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -5478,10 +5478,10 @@ let self = _self // overrides; _self = with self; {
+@@ -5509,10 +5509,10 @@ let self = _self // overrides; _self = with self; {
    };
  
-   MooseAutobox = buildPerlPackage {
--    name = "Moose-Autobox-0.13";
-+    name = "Moose-Autobox-0.15";
+   MooseXAliases = buildPerlPackage rec {
+-    name = "MooseX-Aliases-0.10";
++    name = "MooseX-Aliases-0.11";
      src = fetchurl {
--      url = mirror://cpan/authors/id/R/RJ/RJBS/Moose-Autobox-0.13.tar.gz;
--      sha256 = "3474b3e6dfe099fcca34089375ace6612cca35d4d8f9a0b8b4e48fbf88541b21";
-+      url = mirror://cpan/authors/id/R/RJ/RJBS/Moose-Autobox-0.15.tar.gz;
-+      sha256 = "0xcayrfm08dqas1mq8lnf8nxkvzdgcmv6xs5lqah17bxqxgznrl9";
+-      url = "mirror://cpan/modules/by-module/MooseX/${name}.tar.gz";
+-      sha256 = "1n3z06x6d7sl2can7gn1q4qpclg6sjl6i8fd9y3yipmaxbk97clz";
++      url = "mirror://cpan/authors/id/D/DO/DOY/${name}.tar.gz";
++      sha256 = "0j07zqczjfmng3md6nkha7560i786d0cp3gdmrx49hr64jbhz1f4";
      };
-     buildInputs = [ TestException ];
-     propagatedBuildInputs = [ Moose SyntaxKeywordJunction autobox ];
+     buildInputs = [ TestFatal TestRequires ];
+     propagatedBuildInputs = [ Moose ];
