@@ -1,36 +1,35 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] perlPackages.PPIxRegexp: update from 0.034 to 0.036
-Date: Mon, 07 Apr 2014 12:10:10 +0000
-Message-ID: <2158.patch.debc870eb299@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] perlPackages.PSGI: update from 1.03 to 1.102
+Date: Mon, 07 Apr 2014 12:10:11 +0000
+Message-ID: <2158.patch.193b0cbc3e75@nixpkgs.nixlore.dev>
 In-Reply-To: <2158@nixpkgs.nixlore.dev>
 References: <2158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2158/commits/debc870eb299964955172e9aa65ad090daf2bb5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2158/commits/193b0cbc3e7554e7e4d0bac10eaf27a1f5ed8523
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 6c38c8f6c2a2..de57c1c5b70b 100644
+index de57c1c5b70b..84b41d8b716a 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -6788,10 +6788,10 @@ let self = _self // overrides; _self = with self; {
+@@ -6824,10 +6824,10 @@ let self = _self // overrides; _self = with self; {
    };
  
-   PPIxRegexp = buildPerlPackage {
--    name = "PPIx-Regexp-0.034";
-+    name = "PPIx-Regexp-0.036";
+   PSGI = buildPerlPackage rec {
+-    name = "PSGI-1.03";
++    name = "PSGI-1.102";
      src = fetchurl {
--      url = mirror://cpan/authors/id/W/WY/WYANT/PPIx-Regexp-0.034.tar.gz;
--      sha256 = "512a358f4bd6196df0601ff36f7831e0ba142fb8ef2bc3995e19bceabd0b5ae7";
-+      url = mirror://cpan/authors/id/W/WY/WYANT/PPIx-Regexp-0.036.tar.gz;
-+      sha256 = "1nnaxf1dmywacdgh8f1s2ki8jkrf2vi6bfhk70p1r9k1001idlfk";
+       url = "mirror://cpan/authors/id/M/MI/MIYAGAWA/${name}.tar.gz";
+-      sha256 = "0b1k7smg50xfdhrjifa2gkkm52vna41alvbw8vb2pk99jmgnngh6";
++      sha256 = "0iqzxs8fv63510knm3zr3jr3ky4x7diwd7y24mlshzci81kl8v55";
      };
-     propagatedBuildInputs = [ ListMoreUtils PPI TaskWeaken ];
-     meta = {
+   };
+ 
