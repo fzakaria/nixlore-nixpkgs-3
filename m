@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] No require file
-Date: Mon, 07 Apr 2014 21:15:47 +0000
-Message-ID: <2160.c39784734@nixpkgs.nixlore.dev>
-In-Reply-To: <2160@nixpkgs.nixlore.dev>
-References: <2160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: implement `systemd.services.dataPrefix`, add a few example modules using this
+Date: Mon, 07 Apr 2014 21:16:54 +0000
+Message-ID: <2165.c39784850@nixpkgs.nixlore.dev>
+In-Reply-To: <2165@nixpkgs.nixlore.dev>
+References: <2165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2160#issuecomment-39784734
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2165#issuecomment-39784850
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor Currently in nixpkgs we have works in progress, experiments, completely broken packages... More than we can hope to maintain with our current community. Of course we could just nuke them, but having them somewhere where people can refer to them if/when they have time without them polluting nixpkgs seems like an improvement, no?
+Ok i set `visible = false`, the idea is that this gets merged so it can be used be other developers and in other modules. If you think this should be placed somewhere else or renamed i'm willing to do so, i had no better idea then in `systemd.services.dataPrefix`.
