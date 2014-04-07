@@ -1,12 +1,12 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] perlPackages.ExtUtilsCBuilder: update from 0.280212 to 0.280216
-Date: Mon, 07 Apr 2014 12:08:58 +0000
-Message-ID: <2158.patch.d502c113312f@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] perlPackages.ExtUtilsDepends: update from 0.304 to 0.306
+Date: Mon, 07 Apr 2014 12:08:59 +0000
+Message-ID: <2158.patch.39fb8342cd91@nixpkgs.nixlore.dev>
 In-Reply-To: <2158@nixpkgs.nixlore.dev>
 References: <2158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2158/commits/d502c113312f43780cdffa7ea986869fa0b6c96d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2158/commits/39fb8342cd91e173ff0a1079d430334d853f4dcf
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index c297d6c983ff..f142ac80237a 100644
+index f142ac80237a..76fd2591682b 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -3234,10 +3234,10 @@ let self = _self // overrides; _self = with self; {
+@@ -3264,10 +3264,10 @@ let self = _self // overrides; _self = with self; {
    };
  
-   ExtUtilsCBuilder = buildPerlPackage rec {
--    name = "ExtUtils-CBuilder-0.280212";
-+    name = "ExtUtils-CBuilder-0.280216";
+   ExtUtilsDepends = buildPerlPackage {
+-    name = "ExtUtils-Depends-0.304";
++    name = "ExtUtils-Depends-0.306";
      src = fetchurl {
--      url = "mirror://cpan/modules/by-module/ExtUtils/${name}.tar.gz";
--      sha256 = "0zc4hkcb8wk7nm0b2b6pb1lpih52blx6x2w6x99bcr0d581807xg";
-+      url = "mirror://cpan/authors/id/A/AM/AMBS/ExtUtils/${name}.tar.gz";
-+      sha256 = "09d5sq9mgcnmjf2yp8rwd0cc1fa8kq7nbwjqxiqdykwmavmgm5ml";
+-      url = mirror://cpan/authors/id/F/FL/FLORA/ExtUtils-Depends-0.304.tar.gz;
+-      sha256 = "0fjlkcz1i1j02hhwi1wjgd79qlppjkbasrj44h5ry1f238g6a1q3";
++      url = mirror://cpan/authors/id/X/XA/XAOC/ExtUtils-Depends-0.306.tar.gz;
++      sha256 = "0s935hmxjl6md47i80abcfaghqwhnv0ikzzqln80w4ydhg5qn9a5";
      };
-     buildInputs = [ PerlOSType ];
-   };
+     meta = {
+       license = "perl";
