@@ -1,35 +1,36 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] perlPackages.DevelChecklib: update from 0.98 to 1.01
-Date: Mon, 07 Apr 2014 12:08:40 +0000
-Message-ID: <2158.patch.b802a4fa0099@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] perlPackages.DevelGlobalDestruction: update from 0.09 to 0.12
+Date: Mon, 07 Apr 2014 12:08:41 +0000
+Message-ID: <2158.patch.efe3730b69be@nixpkgs.nixlore.dev>
 In-Reply-To: <2158@nixpkgs.nixlore.dev>
 References: <2158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2158/commits/b802a4fa009925f8d2e49f7a5361ad77a3561d8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2158/commits/efe3730b69be8d83021786c285e31f88e32532ae
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index e73a44015ab6..941f358539ed 100644
+index 941f358539ed..2232dc5ea820 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -2244,10 +2244,10 @@ let self = _self // overrides; _self = with self; {
+@@ -2465,10 +2465,10 @@ let self = _self // overrides; _self = with self; {
    };
  
-   DevelChecklib = buildPerlPackage rec {
--    name = "Devel-CheckLib-0.98";
-+    name = "Devel-CheckLib-1.01";
+   DevelGlobalDestruction = buildPerlPackage {
+-    name = "Devel-GlobalDestruction-0.09";
++    name = "Devel-GlobalDestruction-0.12";
      src = fetchurl {
-       url = "mirror://cpan/authors/id/M/MA/MATTN/${name}.tar.gz";
--      sha256 = "2b6b62665403bcdce67b53eb3bee7b57b6576026640c01aa57c7126e32ce20da";
-+      sha256 = "14q9mibxdgqkia73426q6xw6km5bf1hhkgg2nf7x4zhnlksahbwr";
+-      url = mirror://cpan/authors/id/R/RI/RIBASUSHI/Devel-GlobalDestruction-0.09.tar.gz;
+-      sha256 = "1hvrv88167rc2chqgxpd6q0ir5fki1q6r3w11v3lxfs118fdi65m";
++      url = mirror://cpan/authors/id/H/HA/HAARG/Devel-GlobalDestruction-0.12.tar.gz;
++      sha256 = "0w4a4y9w4yldxlhks95nx8qaivpbzc40b1p8xg3y8467ixkbg9cq";
      };
-     propagatedBuildInputs = [ IOCaptureOutput ];
-   };
+     propagatedBuildInputs = [ SubExporterProgressive ];
+     meta = {
