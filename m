@@ -1,12 +1,12 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] perlPackages.ObjectInsideOut: update from 3.97 to 3.98
-Date: Mon, 07 Apr 2014 12:10:08 +0000
-Message-ID: <2158.patch.ece32d1dc4f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] perlPackages.ObjectSignature: update from 1.05 to 1.07
+Date: Mon, 07 Apr 2014 12:10:09 +0000
+Message-ID: <2158.patch.8fb592475f97@nixpkgs.nixlore.dev>
 In-Reply-To: <2158@nixpkgs.nixlore.dev>
 References: <2158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2158/commits/ece32d1dc4f943ace8bf9ee150859dfbb852c277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2158/commits/8fb592475f97bb3e5b24d31cdc5b624a2e739387
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index fea135fa8883..8279bce760ce 100644
+index 8279bce760ce..6c38c8f6c2a2 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -6424,10 +6424,10 @@ let self = _self // overrides; _self = with self; {
+@@ -6439,10 +6439,10 @@ let self = _self // overrides; _self = with self; {
    };
  
-   ObjectInsideOut = buildPerlPackage {
--    name = "Object-InsideOut-3.97";
-+    name = "Object-InsideOut-3.98";
+   ObjectSignature = buildPerlPackage {
+-    name = "Object-Signature-1.05";
++    name = "Object-Signature-1.07";
      src = fetchurl {
--      url = mirror://cpan/authors/id/J/JD/JDHEDDEN/Object-InsideOut-3.97.tar.gz;
--      sha256 = "19yr15w361lxxx2djy0ciwjpyd5bcs0skm3yw97w3xidw6r0wf0v";
-+      url = mirror://cpan/authors/id/J/JD/JDHEDDEN/Object-InsideOut-3.98.tar.gz;
-+      sha256 = "1zxfm2797p8b9dsvnbgd6aa4mgpxqxjqzbpfbla1g7f9alxm9f1z";
+-      url = mirror://cpan/authors/id/A/AD/ADAMK/Object-Signature-1.05.tar.gz;
+-      sha256 = "10k9j18jpb16brv0hs7592r7hx877290pafb8gnk6ydy7hcq9r2j";
++      url = mirror://cpan/authors/id/A/AD/ADAMK/Object-Signature-1.07.tar.gz;
++      sha256 = "0c8l7195bjvx0v6zmkgdnxvwg7yj2zq8hi7xd25a3iikd12dc4f6";
      };
-     propagatedBuildInputs = [ ExceptionClass ];
-     meta = {
+   };
+ 
