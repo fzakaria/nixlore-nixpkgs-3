@@ -1,12 +1,12 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] perlPackages.HookLexWrap: update from 0.22 to 0.24
-Date: Mon, 07 Apr 2014 12:09:20 +0000
-Message-ID: <2158.patch.0a74619c9394@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] perlPackages.IOAll: update from 0.50 to 0.60
+Date: Mon, 07 Apr 2014 12:09:21 +0000
+Message-ID: <2158.patch.5b439d3488e3@nixpkgs.nixlore.dev>
 In-Reply-To: <2158@nixpkgs.nixlore.dev>
 References: <2158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2158/commits/0a74619c939451040b81b67948ec0d140800f8ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2158/commits/5b439d3488e3e0251ef763f434c46e6f0eaac50a
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 6795288222cb..84792f7366d7 100644
+index 84792f7366d7..3c16a1a0c25b 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -3939,10 +3939,10 @@ let self = _self // overrides; _self = with self; {
+@@ -4292,10 +4292,10 @@ let self = _self // overrides; _self = with self; {
    };
  
-   HookLexWrap = buildPerlPackage rec {
--    name = "Hook-LexWrap-0.22";
-+    name = "Hook-LexWrap-0.24";
+   IOAll = buildPerlPackage {
+-    name = "IO-All-0.50";
++    name = "IO-All-0.60";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/C/CH/CHORNY/${name}.zip";
--      sha256 = "eda90ba26f8a0cef02d38f08a1786a203beec1309279493c78eed13567d0fa7e";
-+      url = "mirror://cpan/authors/id/C/CH/CHORNY/${name}.tar.gz";
-+      sha256 = "0nyfirbdrgs2cknifqr1pf8xd5q9xnv91gy7jha4crp1hjqvihj4";
+-      url = mirror://cpan/authors/id/I/IN/INGY/IO-All-0.50.tar.gz;
+-      sha256 = "13mc913jqqfkaily48cd886x0n6x6zw59c00fmkhqc97xh1kdckc";
++      url = mirror://cpan/authors/id/F/FR/FREW/IO-All-0.60.tar.gz;
++      sha256 = "1bwsd2f5rlivcqyd7rb0ap5vrzv8s8fappi3b1v553yr5vl5pyq9";
      };
-     buildInputs = [ pkgs.unzip ];
-   };
+     propagatedBuildInputs = [ IOString ];
+     meta = {
