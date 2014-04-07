@@ -1,35 +1,36 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] perlPackages.IPCRun3: update from 0.046 to 0.048
-Date: Mon, 07 Apr 2014 12:09:25 +0000
-Message-ID: <2158.patch.69f4b255d746@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] perlPackages.JSONXS: update from 2.33 to 2.34
+Date: Mon, 07 Apr 2014 12:09:26 +0000
+Message-ID: <2158.patch.0cb073f01b83@nixpkgs.nixlore.dev>
 In-Reply-To: <2158@nixpkgs.nixlore.dev>
 References: <2158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2158/commits/69f4b255d7468576697d80df7476a1506f39ab1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2158/commits/0cb073f01b834263cbd6edf2c407945753d9283a
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 3001e39c8228..f42782ef202c 100644
+index f42782ef202c..1c23b8a53ea5 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -4459,10 +4459,10 @@ let self = _self // overrides; _self = with self; {
+@@ -4610,10 +4610,10 @@ let self = _self // overrides; _self = with self; {
    };
  
-   IPCRun3 = buildPerlPackage rec {
--    name = "IPC-Run3-0.046";
-+    name = "IPC-Run3-0.048";
+   JSONXS = buildPerlPackage {
+-    name = "JSON-XS-2.33";
++    name = "JSON-XS-2.34";
      src = fetchurl {
-       url = "mirror://cpan/authors/id/R/RJ/RJBS/${name}.tar.gz";
--      sha256 = "033miv4z6g50q71blj8l1g846frngm1v5l3mcv38dslkjqimxxp4";
-+      sha256 = "0r9m8q78bg7yycpixd7738jm40yz71p2q7inm766kzsw3g6c709x";
+-      url = mirror://cpan/authors/id/M/ML/MLEHMANN/JSON-XS-2.33.tar.gz;
+-      sha256 = "0p68f85xz6xx2c9ydz4bij5x4d1747rxs3jdq53ab915mnc1qfdl";
++      url = mirror://cpan/authors/id/M/ML/MLEHMANN/JSON-XS-2.34.tar.gz;
++      sha256 = "1sh0i73skxp3rvd9w8phxqncw9m1r5ibnb9qxxm21bmrfwkxybx6";
      };
-   };
- 
+     propagatedBuildInputs = [ CommonSense ];
+     meta = {
