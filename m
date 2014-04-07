@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: switch to 3.12 by default (latest longterm)
-Date: Mon, 07 Apr 2014 07:16:09 +0000
-Message-ID: <2151.c39701798@nixpkgs.nixlore.dev>
-In-Reply-To: <2151@nixpkgs.nixlore.dev>
-References: <2151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Make perl 5.16 binary deterministic.
+Date: Mon, 07 Apr 2014 07:31:13 +0000
+Message-ID: <2156.c39702628@nixpkgs.nixlore.dev>
+In-Reply-To: <2156@nixpkgs.nixlore.dev>
+References: <2156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2151#issuecomment-39701798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2156#issuecomment-39702628
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did check that before -- it's 2016 (longest of all), see https://www.kernel.org/category/releases.html. I don't know Jiri Slaby. (I can't say I know Greg K-H either, but it's certainly a well-known person. BTW, Jiří Slabý sounds very much Czech :)
+This patch looks good to me. Maybe we should create branch for determinism-related stdenv changes. In any case, currently I don't feel like pushing more all-rebuilding changes into 14.04.
