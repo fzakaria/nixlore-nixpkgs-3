@@ -1,12 +1,12 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] perlPackages.IOAll: update from 0.50 to 0.60
-Date: Mon, 07 Apr 2014 12:09:21 +0000
-Message-ID: <2158.patch.5b439d3488e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] perlPackages.IOCaptureOutput: update from 1.1102 to 1.1103
+Date: Mon, 07 Apr 2014 12:09:22 +0000
+Message-ID: <2158.patch.8c04f81b83af@nixpkgs.nixlore.dev>
 In-Reply-To: <2158@nixpkgs.nixlore.dev>
 References: <2158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2158/commits/5b439d3488e3e0251ef763f434c46e6f0eaac50a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2158/commits/8c04f81b83af97e7e01f1b9575159be3ce890dba
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 84792f7366d7..3c16a1a0c25b 100644
+index 3c16a1a0c25b..91fcc000aac8 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -4292,10 +4292,10 @@ let self = _self // overrides; _self = with self; {
+@@ -4308,10 +4308,10 @@ let self = _self // overrides; _self = with self; {
    };
  
-   IOAll = buildPerlPackage {
--    name = "IO-All-0.50";
-+    name = "IO-All-0.60";
+   IOCaptureOutput = buildPerlPackage rec {
+-    name = "IO-CaptureOutput-1.1102";
++    name = "IO-CaptureOutput-1.1103";
      src = fetchurl {
--      url = mirror://cpan/authors/id/I/IN/INGY/IO-All-0.50.tar.gz;
--      sha256 = "13mc913jqqfkaily48cd886x0n6x6zw59c00fmkhqc97xh1kdckc";
-+      url = mirror://cpan/authors/id/F/FR/FREW/IO-All-0.60.tar.gz;
-+      sha256 = "1bwsd2f5rlivcqyd7rb0ap5vrzv8s8fappi3b1v553yr5vl5pyq9";
+-      url = "mirror://cpan/modules/by-module/IO/${name}.tar.gz";
+-      sha256 = "2ea16dbecb21a3c2be49a93fb1e7e51275bed3f7ef3ac30cbdbff5d0178d43c7";
++      url = "mirror://cpan/authors/id/D/DA/DAGOLDEN/${name}.tar.gz";
++      sha256 = "1bcl7p87ysbzab6hssq19xn3djzc0yk9l4hk0a2mqbqb8hv6p0m5";
      };
-     propagatedBuildInputs = [ IOString ];
-     meta = {
+   };
+ 
