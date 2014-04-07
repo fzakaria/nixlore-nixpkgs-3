@@ -1,35 +1,36 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] perlPackages.NetOpenIDConsumer: update from 1.13 to 1.15
-Date: Mon, 07 Apr 2014 12:10:04 +0000
-Message-ID: <2158.patch.9e6616a4dc67@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] perlPackages.NetSMTP: update from 1.22 to 1.25
+Date: Mon, 07 Apr 2014 12:10:05 +0000
+Message-ID: <2158.patch.2cfac9dc1ad2@nixpkgs.nixlore.dev>
 In-Reply-To: <2158@nixpkgs.nixlore.dev>
 References: <2158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2158/commits/9e6616a4dc67519a8b50d71132ea4a2a3170982a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2158/commits/2cfac9dc1ad2ab442635bab836629c4067c18d08
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 13ada85e0194..c64c61670379 100644
+index c64c61670379..f555f676ba71 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -6464,10 +6464,10 @@ let self = _self // overrides; _self = with self; {
+@@ -6341,10 +6341,10 @@ let self = _self // overrides; _self = with self; {
    };
  
-   NetOpenIDConsumer = buildPerlPackage rec {
--    name = "Net-OpenID-Consumer-1.13";
-+    name = "Net-OpenID-Consumer-1.15";
+   NetSMTP = buildPerlPackage {
+-    name = "Net-SMTP-1.22";
++    name = "Net-SMTP-1.25";
      src = fetchurl {
-       url = "mirror://cpan/authors/id/W/WR/WROG/${name}.tar.gz";
--      sha256 = "4ab927b6756366fa4cef2b54088645849f32fc7e0cd8de0a50001bbf62946fd8";
-+      sha256 = "1nh9988436rmmmd6x2zz1fyrqy2005a1gvqzgvnc1pg2ylg61fqf";
+-      url = mirror://cpan/authors/id/G/GB/GBARR/libnet-1.22.tar.gz;
+-      sha256 = "113c36qilbvd69yhkm2i2ba20ajff7cdpgvlqx96j9bb1hfmhb1p";
++      url = mirror://cpan/authors/id/S/SH/SHAY/libnet-1.25.tar.gz;
++      sha256 = "01f3l4aj3ynl8syyrl122k4bmfds77yw5q36aafrgaq22fnb3b2a";
      };
-     propagatedBuildInputs = [ NetOpenIDCommon JSON LWP ];
-   };
+     patchPhase = "chmod a-x Configure";
+     doCheck = false; # The test suite fails, because it requires network access.
