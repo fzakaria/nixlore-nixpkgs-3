@@ -1,36 +1,35 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] perlPackages.HTMLTemplate: update from 2.9 to 2.95
-Date: Mon, 07 Apr 2014 12:09:14 +0000
-Message-ID: <2158.patch.641f41c17ae0@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] perlPackages.HTTPLite: update from 2.4 to 2.43
+Date: Mon, 07 Apr 2014 12:09:15 +0000
+Message-ID: <2158.patch.fd54ed9a411a@nixpkgs.nixlore.dev>
 In-Reply-To: <2158@nixpkgs.nixlore.dev>
 References: <2158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2158/commits/641f41c17ae08f844a8a3eeb43f6edf717f4e992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2158/commits/fd54ed9a411a1c4daa01a70d79009fbc0804774c
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 71488d257489..90d8210b6a78 100644
+index 90d8210b6a78..a645dc15d335 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -4069,10 +4069,10 @@ let self = _self // overrides; _self = with self; {
+@@ -4198,10 +4198,10 @@ let self = _self // overrides; _self = with self; {
    };
  
-   HTMLTemplate = buildPerlPackage rec {
--    name = "HTML-Template-2.9";
-+    name = "HTML-Template-2.95";
+   HTTPLite = buildPerlPackage rec {
+-    name = "HTTP-Lite-2.4";
++    name = "HTTP-Lite-2.43";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/S/SA/SAMTREGAR/${name}.tar.gz";
--      sha256 = "0is026jn1731lvfjglv4003dsr8drshvw25zlbjrywk59kx7nsb2";
-+      url = "mirror://cpan/authors/id/W/WO/WONKO/${name}.tar.gz";
-+      sha256 = "07ahpfgidxsw2yb7y8i7bbr8s64aq6qgq832h9jswmksxbd0l43q";
+       url = "mirror://cpan/authors/id/N/NE/NEILB/${name}.tar.gz";
+-      sha256 = "66f4fc0f93eeb42c09737f83b21de1944212ae9b2acb784d5103e8208491477b";
++      sha256 = "10svyy8r5ca86spz21r0k2mdy8g2slzssin4qbg101zc9kr5r65a";
      };
    };
  
