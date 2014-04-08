@@ -1,15 +1,15 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages: ipdb, use ipythonLight by default
-Date: Tue, 08 Apr 2014 11:27:16 +0000
-Message-ID: <2166.merged.1396956436@nixpkgs.nixlore.dev>
-In-Reply-To: <2166@nixpkgs.nixlore.dev>
-References: <2166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] accounts-daemon service, fix gnome-shell, add libgnomekbd, musicbrainz5, sushi, gnome-contacts
+Date: Tue, 08 Apr 2014 11:52:34 +0000
+Message-ID: <2153.c39838867@nixpkgs.nixlore.dev>
+In-Reply-To: <2153@nixpkgs.nixlore.dev>
+References: <2153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2166
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2153#issuecomment-39838867
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 565ff3da00f60aaa19f103174a0d5a5fbae4b1b2.
+added gnome-contacts, moved accountservce to services/desktops and sushi and eds to services/desktops/gnome3
