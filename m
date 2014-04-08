@@ -1,20 +1,21 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Thunderbird 24 official binary version
-Date: Tue, 08 Apr 2014 12:39:24 +0000
-Message-ID: <2168@nixpkgs.nixlore.dev>
+Subject: Re: Thunderbird 24 official binary version
+Date: Tue, 08 Apr 2014 12:49:27 +0000
+Message-ID: <2168.c39843319@nixpkgs.nixlore.dev>
+In-Reply-To: <2168@nixpkgs.nixlore.dev>
+References: <2168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2168
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2168#issuecomment-39843319
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm struggling to build Thunderbird 24 but still no success.  Alternatively, I have succeeded to run the official binary with patchelf.
+Really the only people who can answer that are the Mozilla folks :-)
 
-https://gist.github.com/taku0/10116924
+Alternatively, to avoid modifying the binaries, you could generate a wrapper script that sets $LD_LIBRARY_PATH and invokes the dynamic linker directly, i.e.
 
-The question is: Is it violates the [Mozilla Trademark Policy](http://www.mozilla.org/en-US/foundation/trademarks/policy/)? If there is no problem, I will make a pull request after tweaking some parts (e.g. supporting both 32-bit and 64-bit version, and l10n).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/2168
+```
+LD_LIBRARY_PATH=... ld-linux-x86-64.so.2 /path/to/thunderbird
+```
