@@ -1,20 +1,18 @@
-From: "ocharles" <ocharles@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Old PostgreSQL installations no longer work
-Date: Tue, 08 Apr 2014 08:04:49 +0000
-Message-ID: <2097.c39821527@nixpkgs.nixlore.dev>
-In-Reply-To: <2097@nixpkgs.nixlore.dev>
-References: <2097@nixpkgs.nixlore.dev>
+Subject: Re: Documentation about single-user mode and read-only /nix/store
+Date: Tue, 08 Apr 2014 08:12:40 +0000
+Message-ID: <2126.c39822086@nixpkgs.nixlore.dev>
+In-Reply-To: <2126@nixpkgs.nixlore.dev>
+References: <2126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2097#issuecomment-39821527
-X-GitHub-Login: ocharles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2126#issuecomment-39822086
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It makes it extremely frustrating to work in a team who don't use NixOS -
-my colleagues make assumptions that user exists which fails for me, and
-likewise the reverse. If NixOS wants to succeed it should be using standard
-behaviour by default wherever possible. This can't even be customized.
+Sorry, I confused the docs with the multi-user mode described here: http://nixos.org/nix/manual/#idp24525952
+That's the part I was following.
 
-I still believe the solution desired is the correct one.
+Still the problem applies to single-user mode described here: http://nixos.org/nix/manual/#idp24312864 where it suggests to chown directories.
