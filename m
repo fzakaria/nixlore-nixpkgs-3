@@ -1,17 +1,18 @@
 From: "ocharles" <ocharles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Old PostgreSQL installations no longer work
-Date: Tue, 08 Apr 2014 10:32:48 +0000
-Message-ID: <2097.c39833101@nixpkgs.nixlore.dev>
-In-Reply-To: <2097@nixpkgs.nixlore.dev>
-References: <2097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Remove haskellPackages.aesonLens
+Date: Tue, 08 Apr 2014 10:45:17 +0000
+Message-ID: <2167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2097#issuecomment-39833101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2167
 X-GitHub-Login: ocharles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It doesn't have to be called `postgres`, but on every distribution I have used, that has been the default. As the documentation says, there is a common convention to keep it as `postgres`, so I don't think we should change it.
+This doesn't build, has no reverse dependencies, and the lens library
+itself now provides this functionality.
 
-Yes, of course I can create a new superuser, but as a NixOS user I am forced to go against the grain. It doesn't have to be that way.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2167
+base-commit: 604306c34a43d536ce7c51abcad1a73aa41ec2a1
