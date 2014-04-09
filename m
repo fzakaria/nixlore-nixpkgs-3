@@ -1,164 +1,93 @@
 From: "Luca Bruno" <lucabru@src.gnome.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/23] tracker: new package
-Date: Wed, 09 Apr 2014 14:13:47 +0000
-Message-ID: <2185.patch.d5b4c3c63e97@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/23] gnome-user-docs: new package licensed under the new licenses.cc-by-30
+Date: Wed, 09 Apr 2014 14:13:48 +0000
+Message-ID: <2185.patch.b4096479faf7@nixpkgs.nixlore.dev>
 In-Reply-To: <2185@nixpkgs.nixlore.dev>
 References: <2185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2185/commits/d5b4c3c63e97415396ff0ad74299aa770512c71b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2185/commits/b4096479faf7147e885e5a7abc03c35c23db88ea
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Desktop-neutral user information store, search tool and indexer
+User and system administration help for the Gnome
 
-https://wiki.gnome.org/Projects/Tracker
+https://help.gnome.org/users/gnome-help/3.10
 ---
- nixos/modules/module-list.nix                 |  1 +
- .../services/desktops/gnome3/tracker.nix      | 39 +++++++++++++++
+ lib/licenses.nix                              |  6 ++++++
  .../services/x11/desktop-managers/gnome3.nix  |  1 +
- .../desktops/gnome-3/core/tracker/default.nix | 49 +++++++++++++++++++
- pkgs/desktops/gnome-3/default.nix             |  2 +
- 5 files changed, 92 insertions(+)
- create mode 100644 nixos/modules/services/desktops/gnome3/tracker.nix
- create mode 100644 pkgs/desktops/gnome-3/core/tracker/default.nix
+ .../gnome-3/core/gnome-user-docs/default.nix  | 20 +++++++++++++++++++
+ pkgs/desktops/gnome-3/default.nix             |  2 ++
+ 4 files changed, 29 insertions(+)
+ create mode 100644 pkgs/desktops/gnome-3/core/gnome-user-docs/default.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index b2f530474b51..a4915a2fa5c3 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -101,6 +101,7 @@
-   ./services/desktops/gnome3/at-spi2-core.nix
-   ./services/desktops/gnome3/evolution-data-server.nix
-   ./services/desktops/gnome3/sushi.nix
-+  ./services/desktops/gnome3/tracker.nix
-   ./services/desktops/telepathy.nix
-   ./services/games/ghost-one.nix
-   ./services/games/minecraft-server.nix
-diff --git a/nixos/modules/services/desktops/gnome3/tracker.nix b/nixos/modules/services/desktops/gnome3/tracker.nix
-new file mode 100644
-index 000000000000..94a22d0c8819
---- /dev/null
-+++ b/nixos/modules/services/desktops/gnome3/tracker.nix
-@@ -0,0 +1,39 @@
-+# Tracker daemon.
-+
-+{ config, pkgs, ... }:
-+
-+with pkgs.lib;
-+
-+{
-+
-+  ###### interface
-+
-+  options = {
-+
-+    services.gnome3.tracker = {
-+
-+      enable = mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = ''
-+          Whether to enable Tracker services, a search engine,
-+          search tool and metadata storage system.
-+        '';
-+      };
-+
-+    };
-+
+diff --git a/lib/licenses.nix b/lib/licenses.nix
+index 603fddcb8577..20c1b2200315 100644
+--- a/lib/licenses.nix
++++ b/lib/licenses.nix
+@@ -64,6 +64,12 @@
+     url = https://fedoraproject.org/wiki/Licensing/BSD;
+   };
+ 
++  cc-by-30 = {
++    shortName = "CC BY 3.0";
++    fullName = "Creative Commons Attribution 3.0";
++    url = http://creativecommons.org/licenses/by/3.0;
 +  };
 +
-+
-+  ###### implementation
-+
-+  config = mkIf config.services.gnome3.tracker.enable {
-+
-+    environment.systemPackages = [ pkgs.gnome3.tracker ];
-+
-+    services.dbus.packages = [ pkgs.gnome3.tracker ];
-+
-+  };
-+
-+}
+   cddl = {
+     shortName = "CDDL";
+     fullName = "Common Development Distribution License ";
 diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-index bebda772352f..aa231f2bad7b 100644
+index aa231f2bad7b..9f0d53bb6533 100644
 --- a/nixos/modules/services/x11/desktop-managers/gnome3.nix
 +++ b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-@@ -33,6 +33,7 @@ in {
-     services.gnome3.at-spi2-core.enable = true;
-     services.gnome3.evolution-data-server.enable = true;
-     services.gnome3.sushi.enable = true;
-+    services.gnome3.tracker.enable = mkDefault true;
-     services.telepathy.enable = true;
-     networking.networkmanager.enable = true;
-     services.upower.enable = config.powerManagement.enable;
-diff --git a/pkgs/desktops/gnome-3/core/tracker/default.nix b/pkgs/desktops/gnome-3/core/tracker/default.nix
+@@ -85,6 +85,7 @@ in {
+         gnome3.gnome-system-log
+         gnome3.gnome-system-monitor
+         gnome3.gnome_terminal
++        gnome3.gnome-user-docs
+ 
+         gnome3.file-roller
+       ] config.environment.gnome3.excludePackages);
+diff --git a/pkgs/desktops/gnome-3/core/gnome-user-docs/default.nix b/pkgs/desktops/gnome-3/core/gnome-user-docs/default.nix
 new file mode 100644
-index 000000000000..6ac3592f6bfd
+index 000000000000..d66863a22184
 --- /dev/null
-+++ b/pkgs/desktops/gnome-3/core/tracker/default.nix
-@@ -0,0 +1,49 @@
-+{ stdenv, intltool, fetchurl, libxml2, upower
-+, pkgconfig, gtk3, glib, hicolor_icon_theme
-+, bash, makeWrapper, itstool, vala, sqlite
-+, gnome3, librsvg, gdk_pixbuf, file, libnotify
-+, evolution_data_server, gst_all_1, poppler
-+, icu, taglib, libjpeg, libtiff, giflib, libcue
-+, libvorbis, flac, exempi, networkmanager
-+, libpng, libexif, libgsf, libuuid, bzip2 }:
++++ b/pkgs/desktops/gnome-3/core/gnome-user-docs/default.nix
+@@ -0,0 +1,20 @@
++{ stdenv, fetchurl, pkgconfig, file, gnome3, itstool, libxml2, intltool }:
 +
 +stdenv.mkDerivation rec {
-+  name = "tracker-1.0.0";
++  name = "gnome-user-docs-3.10.3";
 +
 +  src = fetchurl {
-+    url = "mirror://gnome/sources/tracker/1.0/${name}.tar.xz";
-+    sha256 = "a1d033faf2c78f0e239f3c2c961b96623c9a7dabd938c08e3f5660bd70f54ba2";
++    url = "mirror://gnome/sources/gnome-user-docs/3.10/${name}.tar.xz";
++    sha256 = "960b6373ea52e41e3deb3501930e024005b29d2cc958bfadc87450a291d2a905";
 +  };
 +
-+  propagatedUserEnvPkgs = [ gnome3.gnome_themes_standard ];
-+
-+  NIX_CFLAGS_COMPILE = "-I${gnome3.glib}/include/gio-unix-2.0";
-+
-+  enableParallelBuilding = true;
-+
-+  buildInputs = [ vala pkgconfig gtk3 glib intltool itstool libxml2
-+                  bzip2 gnome3.totem-pl-parser
-+                  gnome3.gsettings_desktop_schemas makeWrapper file
-+                  gdk_pixbuf gnome3.gnome_icon_theme librsvg sqlite
-+                  upower libnotify evolution_data_server gnome3.libgee
-+                  gst_all_1.gstreamer gst_all_1.gst-plugins-base flac
-+                  poppler icu taglib libjpeg libtiff giflib libvorbis
-+                  exempi networkmanager libpng libexif libgsf libuuid
-+                  hicolor_icon_theme gnome3.gnome_icon_theme_symbolic ];
-+
-+  preFixup = ''
-+    for f in $out/bin/* $out/libexec/*; do
-+      wrapProgram $f \
-+        --set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE" \
-+        --prefix XDG_DATA_DIRS : "${gtk3}/share:${gnome3.gnome_themes_standard}/share:$out/share:$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH"
-+    done
-+  '';
++  buildInputs = [ pkgconfig gnome3.yelp itstool libxml2 intltool ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://wiki.gnome.org/Projects/Tracker;
-+    description = "Desktop-neutral user information store, search tool and indexer";
++    homepage = https://help.gnome.org/users/gnome-help/3.10;
++    description = "User and system administration help for the Gnome desktop";
 +    maintainers = with maintainers; [ lethalman ];
-+    license = licenses.gpl2;
++    license = licenses.cc-by-30;
 +    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/desktops/gnome-3/default.nix b/pkgs/desktops/gnome-3/default.nix
-index d9a673fb4c79..d8d510b0bb9f 100644
+index d8d510b0bb9f..5ac3fb75f169 100644
 --- a/pkgs/desktops/gnome-3/default.nix
 +++ b/pkgs/desktops/gnome-3/default.nix
-@@ -122,6 +122,8 @@ rec {
+@@ -86,6 +86,8 @@ rec {
  
-   totem-pl-parser = callPackage ./core/totem-pl-parser { };
+   gnome_themes_standard = callPackage ./core/gnome-themes-standard { };
  
-+  tracker = callPackage ./core/tracker { };
++  gnome-user-docs = callPackage ./core/gnome-user-docs { };
 +
-   vte = callPackage ./core/vte { };
+   grilo = callPackage ./core/grilo { };
  
-   vino = callPackage ./core/vino { };
+   gsettings_desktop_schemas = callPackage ./core/gsettings-desktop-schemas { };
