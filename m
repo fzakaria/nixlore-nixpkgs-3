@@ -1,38 +1,30 @@
 From: "Luca Bruno" <lucabru@src.gnome.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/23] gnome-shell: add unzip to PATH for installing extensions
-Date: Wed, 09 Apr 2014 14:13:54 +0000
-Message-ID: <2185.patch.bff458085285@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/23] dconf: rm HighContrast icon cache
+Date: Wed, 09 Apr 2014 14:13:55 +0000
+Message-ID: <2185.patch.d3a34c18622a@nixpkgs.nixlore.dev>
 In-Reply-To: <2185@nixpkgs.nixlore.dev>
 References: <2185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2185/commits/bff4580852853f064231397cd4125da8775216e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2185/commits/d3a34c18622ac7e65c1031e33047e7a278fa8829
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/core/gnome-shell/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/desktops/gnome-3/core/dconf/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-shell/default.nix b/pkgs/desktops/gnome-3/core/gnome-shell/default.nix
-index 087b57781634..be25c615d97b 100644
---- a/pkgs/desktops/gnome-3/core/gnome-shell/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gnome-shell/default.nix
-@@ -1,6 +1,6 @@
- { fetchurl, stdenv, pkgconfig, gnome3, json_glib, libcroco, intltool, libsecret
- , python, libsoup, polkit, clutter, networkmanager, docbook_xsl, docbook_xsl_ns
--, libstartup_notification, telepathy_glib, telepathy_logger, libXtst, p11_kit
-+, libstartup_notification, telepathy_glib, telepathy_logger, libXtst, p11_kit, unzip
- , pulseaudio, libical, libtool, nss, gobjectIntrospection, gstreamer, makeWrapper
- , accountservice, gdk_pixbuf, gdm, upower, ibus, networkmanagerapplet, librsvg }:
+diff --git a/pkgs/desktops/gnome-3/core/dconf/default.nix b/pkgs/desktops/gnome-3/core/dconf/default.nix
+index a485b18c5e5f..a6236f167440 100644
+--- a/pkgs/desktops/gnome-3/core/dconf/default.nix
++++ b/pkgs/desktops/gnome-3/core/dconf/default.nix
+@@ -19,6 +19,7 @@ stdenv.mkDerivation rec {
  
-@@ -29,6 +29,7 @@ stdenv.mkDerivation rec {
+     rm $out/lib/gio/modules/giomodule.cache
+     rm $out/share/icons/hicolor/icon-theme.cache
++    rm $out/share/icons/HighContrast/icon-theme.cache
+   '';
  
-   preFixup = with gnome3; ''
-     wrapProgram "$out/bin/gnome-shell" \
-+      --prefix PATH : "${unzip}/bin" \
-       --prefix GI_TYPELIB_PATH : "$GI_TYPELIB_PATH" \
-       --prefix LD_LIBRARY_PATH : "${accountservice}/lib:${ibus}/lib:${gdm}/lib" \
-       --set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE" \
+   meta = with stdenv.lib; {
