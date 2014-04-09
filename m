@@ -1,26 +1,23 @@
 From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Implement `systemd.services.<name>.createDirs`
-Date: Wed, 09 Apr 2014 16:46:05 +0000
-Message-ID: <2189@nixpkgs.nixlore.dev>
+Subject: Implement standard interface for user services
+Date: Wed, 09 Apr 2014 16:47:31 +0000
+Message-ID: <2190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2190
 X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently we don't have interface that would create data directories before service is started. People used to handle this on different ways, that worked more or less successfully:
-- Using `user.createHome = true`. That didn't used to work very well, when new interface for users was introduced services used to break.
-- Using activation scripts. I like this solution, because it's simple, but it's not used very much.
-- Using something i call dual behaviour. So using systemd option `PermissionsStartOnly = true` systemd starts pre and post startup scripts as root. The problem is that you now have to use `su` to become user and then you have to handle dual behaviour if services are started as root (with systemd) or with some other implementation. I especially dislike that behaviour, it also does not work on user services implementation i use (https://github.com/kiberpipa/nix-rehash/tree/master/nix-services) in osx.
+So i have a working implementation for user services using supervisord for managing processes avalible here: https://github.com/kiberpipa/nix-rehash (directory nix-services). It's using the current systemd interface for services to start user services.
 
-Now the question is how should i implement this?
-- @shlevy proposed that pre and post start should be split into new service and service would depend on both of them. The problem here is that if we would only need this for creating data dirs, this is kind of overdesign, but on the other hand pre and post scripts could be started independantly.
-- Use activation scripts to create directories
-- ... ?
+I have found a few problems with systemd current interface for services that would be nice to get fixed in the future:
+- Dual behaviour that we have for handling service pre and post start scripts if user is root or not. Fact is that the most of the times only data directories have to be created as root and everything else should be handled as normal user. I opened issue for createDataDirs here: https://github.com/NixOS/nixpkgs/issues/2189
+- Some commands do not work on osx and this prevents running user services on osx.
+- Post start scripts are not allways avalible in process managers, so relying on that kinda breaks functionality.
 
-I would also need some help implementing this. I think this option is very much needed.
+There's also an option to create different interface for user services, what do you think about that?
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/2189
+GitHub: https://github.com/NixOS/nixpkgs/issues/2190
