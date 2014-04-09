@@ -1,17 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Make __DATE__/__TIME__ deterministic when NIX_ENFORCE_PURITY=1
-Date: Wed, 09 Apr 2014 15:27:43 +0000
-Message-ID: <2187.c39977621@nixpkgs.nixlore.dev>
-In-Reply-To: <2187@nixpkgs.nixlore.dev>
-References: <2187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] tracker, licenses.cc-by-30, gnome-user-docs, upgrade sushi, gnome-keyring service, gnome-user-share, gnome-tweak-tool, gnome-shell-extensions, xdg-user-dirs
+Date: Wed, 09 Apr 2014 15:47:09 +0000
+Message-ID: <2185.c39980096@nixpkgs.nixlore.dev>
+In-Reply-To: <2185@nixpkgs.nixlore.dev>
+References: <2185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2187#issuecomment-39977621
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2185#issuecomment-39980096
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting :-)
-
-It might be better to set **DATE** and **TIME** to fixed but valid values (like 1970-01-01), just in case they are parsed somewhere.
+We should enable it by default  (it's gnome core) and users can disable it if they don't like to use it
