@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "alexanderkjeldaas" <alexanderkjeldaas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] accounts-daemon service, fix gnome-shell, add libgnomekbd, musicbrainz5, sushi, gnome-contacts
-Date: Wed, 09 Apr 2014 13:01:17 +0000
-Message-ID: <2153.merged.1397048477@nixpkgs.nixlore.dev>
-In-Reply-To: <2153@nixpkgs.nixlore.dev>
-References: <2153@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Make openssl deterministic.
+Date: Wed, 09 Apr 2014 13:10:12 +0000
+Message-ID: <2182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2153
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2182
+X-GitHub-Login: alexanderkjeldaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5e27cfd647acb53c7ede3e1e2ad12d458ddc7ca.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2182
+base-commit: e35c2f6d4c8467de94afcf9187c97730341c30ab
