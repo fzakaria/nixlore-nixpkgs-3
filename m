@@ -1,37 +1,60 @@
 From: "Luca Bruno" <lucabru@src.gnome.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/23] sushi: upgrade to 3.10.0
-Date: Wed, 09 Apr 2014 14:13:50 +0000
-Message-ID: <2185.patch.4c8b9fc957e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/23] gnome3: use package names for environment.gnome3.excludePackages
+Date: Wed, 09 Apr 2014 14:13:51 +0000
+Message-ID: <2185.patch.9d5a06cfe716@nixpkgs.nixlore.dev>
 In-Reply-To: <2185@nixpkgs.nixlore.dev>
 References: <2185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2185/commits/4c8b9fc957e4dcd15cd0e6ff7d55937f367c4a37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2185/commits/9d5a06cfe7160db895962815fb60d989e3705d4b
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/core/sushi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ lib/lists.nix                                        |  2 --
+ .../modules/services/x11/desktop-managers/gnome3.nix | 12 +++++++++++-
+ 2 files changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/sushi/default.nix b/pkgs/desktops/gnome-3/core/sushi/default.nix
-index 55729a546697..089b5cd03c13 100644
---- a/pkgs/desktops/gnome-3/core/sushi/default.nix
-+++ b/pkgs/desktops/gnome-3/core/sushi/default.nix
-@@ -4,11 +4,11 @@
- , gdk_pixbuf, librsvg, hicolor_icon_theme }:
+diff --git a/lib/lists.nix b/lib/lists.nix
+index 6c7773304def..4b5f04a67585 100644
+--- a/lib/lists.nix
++++ b/lib/lists.nix
+@@ -227,6 +227,4 @@ in rec {
  
- stdenv.mkDerivation rec {
--  name = "sushi-3.8.1";
-+  name = "sushi-3.10.0";
+   crossLists = f: foldl (fs: args: concatMap (f: map f args) fs) [f];
  
-   src = fetchurl {
--    url = "mirror://gnome/sources/sushi/3.8/${name}.tar.xz";
--    sha256 = "c4f24d0961ce8fc5ef3a4fe9af178e368c7117459df2c0be12c8f953646c82dd";
-+    url = "mirror://gnome/sources/sushi/3.10/${name}.tar.xz";
-+    sha256 = "cffcf28b170f5825e84983a979972d4d901a453b61cbe3e560d362e8dd4b4bc8";
-   };
+-  # List difference, xs - ys. Removes elements of ys from xs.
+-  difference = xs: ys: filter (y: !(builtins.elem y ys)) xs;
+ }
+diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
+index be41d917792a..60a74d6c7fe9 100644
+--- a/nixos/modules/services/x11/desktop-managers/gnome3.nix
++++ b/nixos/modules/services/x11/desktop-managers/gnome3.nix
+@@ -5,6 +5,16 @@ with pkgs.lib;
+ let
+   cfg = config.services.xserver.desktopManager.gnome3;
+   gnome3 = pkgs.gnome3;
++
++  # Remove packages of ys from xs, based on their names
++  removePackagesByName = xs: ys:
++    let
++      pkgName = drv: (builtins.parseDrvName drv.name).name;
++	  ysNames = map pkgName ys;
++      res = (filter (x: !(builtins.elem (pkgName x) ysNames)) xs);
++    in
++      filter (x: !(builtins.elem (pkgName x) ysNames)) xs;
++
+ in {
  
-   propagatedUserEnvPkgs = [ gst_all_1.gstreamer gst_all_1.gst-plugins-base gst_all_1.gst-plugins-good ];
+   options = {
+@@ -68,7 +78,7 @@ in {
+         gnome3.gnome_settings_daemon
+         gnome3.gnome_shell
+         gnome3.gnome_themes_standard
+-      ] ++ (lists.difference [
++      ] ++ (removePackagesByName [
+         gnome3.baobab
+         gnome3.eog
+         gnome3.epiphany
