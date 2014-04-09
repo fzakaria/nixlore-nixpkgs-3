@@ -1,46 +1,48 @@
 From: "Luca Bruno" <lucabru@src.gnome.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/23] gnome3: add gnome-menus and shared_mime_info packages to find applications
-Date: Wed, 09 Apr 2014 14:14:07 +0000
-Message-ID: <2185.patch.b3a9cc1725db@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/23] gnome-control-center: enable network settings
+Date: Wed, 09 Apr 2014 14:14:08 +0000
+Message-ID: <2185.patch.ec021b116dad@nixpkgs.nixlore.dev>
 In-Reply-To: <2185@nixpkgs.nixlore.dev>
 References: <2185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2185/commits/b3a9cc1725dbaaddccfbcdbe396140e8b924bf69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2185/commits/ec021b116dad0b04acfe14f5ebb576cca1e387a2
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/x11/desktop-managers/gnome3.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../gnome-3/core/gnome-control-center/default.nix      | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-index 8601e2bc515e..d2f671f43771 100644
---- a/nixos/modules/services/x11/desktop-managers/gnome3.nix
-+++ b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-@@ -79,10 +79,12 @@ in {
-         pkgs.glib_networking
-         pkgs.gtk3 # for gtk-update-icon-cache
-         pkgs.ibus
-+        pkgs.shared_mime_info # for update-mime-database
-         gnome3.dconf
-         gnome3.gnome-backgrounds
-         gnome3.gnome_control_center
-         gnome3.gnome_icon_theme
-+        gnome3.gnome-menus
-         gnome3.gnome_settings_daemon
-         gnome3.gnome_shell
-         gnome3.gnome_themes_standard
-@@ -110,6 +112,10 @@ in {
-         gnome3.file-roller
-         gnome3.gnome-tweak-tool
-       ] config.environment.gnome3.excludePackages);
-+
-+    # Needed for themes and backgrounds
-+    environment.pathsToLink = [ "/share" ];
-+
-   };
+diff --git a/pkgs/desktops/gnome-3/core/gnome-control-center/default.nix b/pkgs/desktops/gnome-3/core/gnome-control-center/default.nix
+index 76b06f59bcb6..ac8b362839c0 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-control-center/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-control-center/default.nix
+@@ -2,11 +2,12 @@
+ , libcanberra, accountservice, libpwquality, pulseaudio, fontconfig
+ , gdk_pixbuf, hicolor_icon_theme, librsvg, libxkbfile, libnotify
+ , libxml2, polkit, libxslt, libgtop, libsoup, colord, colord-gtk
+-, cracklib, python, krb5, networkmanagerapplet, libwacom, samba
+-, shared_mime_info, tzdata, icu, libtool, docbook_xsl, docbook_xsl_ns }:
++, cracklib, python, krb5, networkmanagerapplet, networkmanager
++, libwacom, samba, shared_mime_info, tzdata, icu, libtool
++, docbook_xsl, docbook_xsl_ns, modemmanager }:
  
+ # http://ftp.gnome.org/pub/GNOME/teams/releng/3.10.2/gnome-suites-core-3.10.2.modules
+-# TODO: bluetooth, networkmanager, wacom, smbclient, printers
++# TODO: bluetooth, wacom, smbclient, printers
  
+ stdenv.mkDerivation rec {
+   name = "gnome-control-center-3.10.2";
+@@ -27,7 +28,8 @@ stdenv.mkDerivation rec {
+       libxml2 gnome_desktop gnome_settings_daemon polkit libxslt libgtop gnome-menus
+       gnome_online_accounts libsoup colord pulseaudio fontconfig colord-gtk libpwquality
+       accountservice krb5 networkmanagerapplet libwacom samba libnotify libxkbfile
+-      shared_mime_info icu libtool docbook_xsl docbook_xsl_ns makeWrapper ];
++      shared_mime_info icu libtool docbook_xsl docbook_xsl_ns 
++      networkmanager modemmanager makeWrapper  ];
+ 
+   preBuild = ''
+     substituteInPlace tz.h --replace "/usr/share/zoneinfo/zone.tab" "${tzdata}/share/zoneinfo/zone.tab"
