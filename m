@@ -1,15 +1,22 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "aristidb" <aristidb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: implement `systemd.services.dataPrefix`, add a few example modules using this
-Date: Wed, 09 Apr 2014 17:15:46 +0000
-Message-ID: <2165.c39990665@nixpkgs.nixlore.dev>
-In-Reply-To: <2165@nixpkgs.nixlore.dev>
-References: <2165@nixpkgs.nixlore.dev>
+Subject: grub2 does not build
+Date: Wed, 09 Apr 2014 17:41:59 +0000
+Message-ID: <2192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2165#issuecomment-39990665
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2192
+X-GitHub-Login: aristidb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra ok i put this option into `misc/lib.nix` as `config.dataPrefix` is this ok?
+```
+building util/grub_script_check-grub-script-check.o
+grub_script.yy.c:2354:13: error: 'yy_fatal_error' defined but not used [-Werror=unused-function]
+ static void yy_fatal_error (yyconst char* msg , yyscan_t yyscanner)
+```
+
+Not sure where that's coming from. My nixpkgs is at d54a8052812d7ab93a18f667edc15bcda4640bae
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/2192
