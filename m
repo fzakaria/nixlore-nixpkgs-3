@@ -1,15 +1,21 @@
-From: "rbvermaa" <rbvermaa@users.noreply.github.com>
+From: "alexanderkjeldaas" <alexanderkjeldaas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Make glibc compilation more pure.
-Date: Thu, 10 Apr 2014 07:54:00 +0000
-Message-ID: <2131.c40051958@nixpkgs.nixlore.dev>
-In-Reply-To: <2131@nixpkgs.nixlore.dev>
-References: <2131@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Added a fixed time using libfaketime to stdenv.
+Date: Thu, 10 Apr 2014 08:44:07 +0000
+Message-ID: <2196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2131#issuecomment-40051958
-X-GitHub-Login: rbvermaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2196
+X-GitHub-Login: alexanderkjeldaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@shlevy can you please next time when you create a full nixpkgs jobset make sure the amount of shares is configured appropriately (so very low)? this way it won't take too much build time from more important jobs such as nixpkgs stable/unstable.
+This is experimental, for review only.  I'd like feedback on 
+
+1) where to put the libfaketime dependency
+2) whether we can put libfaketime on tarballs.nixos.org since github will only serve over ssl and we can't use that for bootstrap binaries
+3) How to avoid the use of eval in setup.sh
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2196
+base-commit: e35c2f6d4c8467de94afcf9187c97730341c30ab
