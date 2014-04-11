@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: ertes: New (temporary) email address.
-Date: Fri, 11 Apr 2014 19:31:20 +0000
-Message-ID: <2211.merged.1397244680@nixpkgs.nixlore.dev>
-In-Reply-To: <2211@nixpkgs.nixlore.dev>
-References: <2211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add c2hsc to haskell-packages.nix
+Date: Fri, 11 Apr 2014 20:30:49 +0000
+Message-ID: <2207.merged.1397248249@nixpkgs.nixlore.dev>
+In-Reply-To: <2207@nixpkgs.nixlore.dev>
+References: <2207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2211
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2207
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f673b45e2d2b5c4dc68d469db8a3d9991acfbdc4.
+Merged into master as 5b211b9a9b3e025891c0c04e9acaecfca5d00756.
