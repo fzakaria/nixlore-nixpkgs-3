@@ -1,17 +1,17 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] grsecurity improvements
-Date: Wed, 09 Apr 2014 22:25:30 +0000
-Message-ID: <1187.c40024097@nixpkgs.nixlore.dev>
-In-Reply-To: <1187@nixpkgs.nixlore.dev>
-References: <1187@nixpkgs.nixlore.dev>
+Subject: Re: ghcWithPackages collision with haskellPlatform
+Date: Fri, 11 Apr 2014 21:46:08 +0000
+Message-ID: <1438.c40256500@nixpkgs.nixlore.dev>
+In-Reply-To: <1438@nixpkgs.nixlore.dev>
+References: <1438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1187#issuecomment-40024097
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1438#issuecomment-40256500
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat Your suggestion seems to have worked, thanks!
+There is work underway to address these issues. I'll post to the nix-dev list ASAP.
 
-In this latest push I have rebased the commits, fixed the x-updates conflict as per @vcunat's suggestion, and added a fix for icedtea7.
+Cc: https://github.com/NixOS/nixpkgs/issues/2138
