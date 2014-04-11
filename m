@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "fmap" <fmap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] tracker, licenses.cc-by-30, gnome-user-docs, upgrade sushi, gnome-keyring service, gnome-user-share, gnome-tweak-tool, gnome-shell-extensions, xdg-user-dirs
-Date: Thu, 10 Apr 2014 22:50:51 +0000
-Message-ID: <2185.c40152229@nixpkgs.nixlore.dev>
-In-Reply-To: <2185@nixpkgs.nixlore.dev>
-References: <2185@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] New derivation: language-c-inline (haskell)
+Date: Fri, 11 Apr 2014 02:20:53 +0000
+Message-ID: <2203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2185#issuecomment-40152229
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2203
+X-GitHub-Login: fmap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upgrade sushi. Use package names for comparison when excluding packages. Add gnome-keyring dbus service.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2203
+base-commit: 07dc578572a2d0cad3a9c531c91d4e86e5446d86
