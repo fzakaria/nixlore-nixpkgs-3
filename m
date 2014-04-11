@@ -1,59 +1,41 @@
-From: "John Wiegley" <johnw@newartisans.com>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Add c2hsc to haskell-packages.nix
-Date: Fri, 11 Apr 2014 15:35:49 +0000
-Message-ID: <2207.patch.8026caec43f8@nixpkgs.nixlore.dev>
-In-Reply-To: <2207@nixpkgs.nixlore.dev>
-References: <2207@nixpkgs.nixlore.dev>
+Subject: emacs-24.3 fails to build on darwin
+Date: Fri, 11 Apr 2014 16:51:09 +0000
+Message-ID: <2208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2207/commits/8026caec43f85dc5c5b0a5f04638157d51f4e7ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2208
 X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/haskell/c2hsc/default.nix       | 20 +++++++++++++++++++
- pkgs/top-level/haskell-packages.nix           |  2 ++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/development/libraries/haskell/c2hsc/default.nix
+```
+building path(s) `/nix/store/v9q3q0x1ix6p5p28jllcggyp8qp0v0qn-emacs-24.3'
+building /nix/store/v9q3q0x1ix6p5p28jllcggyp8qp0v0qn-emacs-24.3
+unpacking sources
+unpacking source archive /nix/store/l56isarbbsm22q99yyb2ks11jkm2x9mq-emacs-24.3.tar.xz
+source root is emacs-24.3
+patching sources
+configuring
+configure flags: --disable-dependency-tracking --prefix=/nix/store/v9q3q0x1ix6p5p28jllcggyp8qp0v0qn-emacs-24.3 --with-x=no --with-xpm=no --with-jpeg=no --with-png=no --with-gif=no --with-tiff=no 
+checking for a BSD-compatible install... /nix/store/4lrli8ng5i54k14id152svvp1kvqsn92-coreutils-8.21/bin/install -c
+checking whether build environment is sane... yes
+checking for a thread-safe mkdir -p... /nix/store/4lrli8ng5i54k14id152svvp1kvqsn92-coreutils-8.21/bin/mkdir -p
+checking for gawk... gawk
+checking whether make sets $(MAKE)... yes
+checking build system type... x86_64-apple-darwin13.1.0
+checking host system type... x86_64-apple-darwin13.1.0
+checking for gcc... no
+checking for cc... cc
+checking whether the C compiler works... no
+configure: error: in `/private/var/folders/d9/7m3349ms1zd9pn01b4m5jtmr0000gn/T/nix-build-emacs-24.3.drv-0/emacs-24.3':
+configure: error: C compiler cannot create executables
+See `config.log' for more details
+builder for `/nix/store/5jc4vhmcl21gm5lsmgqddq60pz923p24-emacs-24.3.drv' failed with exit code 77
+cannot build derivation `/nix/store/9b0dipx8a2sqsgpv055dfsirbix76jin-haskell-ghc-mod-ghc7.6.3-4.0.2.drv': 1 dependencies couldn't be built
+error: build of `/nix/store/9b0dipx8a2sqsgpv055dfsirbix76jin-haskell-ghc-mod-ghc7.6.3-4.0.2.drv' failed
+```
 
-diff --git a/pkgs/development/libraries/haskell/c2hsc/default.nix b/pkgs/development/libraries/haskell/c2hsc/default.nix
-new file mode 100644
-index 000000000000..ac52a88e63b9
---- /dev/null
-+++ b/pkgs/development/libraries/haskell/c2hsc/default.nix
-@@ -0,0 +1,20 @@
-+{ cabal, cmdargs, filepath, HStringTemplate, languageC, mtl, split
-+, transformers
-+}:
-+
-+cabal.mkDerivation (self: {
-+  pname = "c2hsc";
-+  version = "0.6.5";
-+  sha256 = "0c5hzi4nw9n3ir17swbwymkymnpiw958z8r2hw6656ijwqkxvzgd";
-+  isLibrary = false;
-+  isExecutable = true;
-+  buildDepends = [
-+    cmdargs filepath HStringTemplate languageC mtl split transformers
-+  ];
-+  meta = {
-+    homepage = "https://github.com/jwiegley/c2hsc";
-+    description = "Convert C API header files to .hsc and .hsc.helper.c files";
-+    license = self.stdenv.lib.licenses.bsd3;
-+    platforms = self.ghc.meta.platforms;
-+  };
-+})
-diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index 3e1904403a85..4cc9356c16e4 100644
---- a/pkgs/top-level/haskell-packages.nix
-+++ b/pkgs/top-level/haskell-packages.nix
-@@ -707,6 +707,8 @@ let result = let callPackage = x : y : modifyPrio (newScope result.finalReturn x
- 
-   c2hs = callPackage ../development/libraries/haskell/c2hs {};
- 
-+  c2hsc = callPackage ../development/libraries/haskell/c2hsc {};
-+
-   Cabal_1_14_0 = callPackage ../development/libraries/haskell/Cabal/1.14.0.nix { cabal = self.cabal.override { Cabal = null; }; };
-   Cabal_1_16_0_3 = callPackage ../development/libraries/haskell/Cabal/1.16.0.3.nix { cabal = self.cabal.override { Cabal = null; }; };
-   Cabal_1_18_1_3 = callPackage ../development/libraries/haskell/Cabal/1.18.1.3.nix { cabal = self.cabal.override { Cabal = null; }; };
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/2208
