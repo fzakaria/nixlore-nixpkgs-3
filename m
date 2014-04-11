@@ -1,15 +1,17 @@
-From: "bluescreen303" <bluescreen303@users.noreply.github.com>
+From: "alexanderkjeldaas" <alexanderkjeldaas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Bugfix: Don't preserve hard links in the initrd.
-Date: Fri, 11 Apr 2014 21:35:09 +0000
-Message-ID: <2210.closed.1397252109@nixpkgs.nixlore.dev>
-In-Reply-To: <2210@nixpkgs.nixlore.dev>
-References: <2210@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Unbreak symlinks in initrd.
+Date: Fri, 11 Apr 2014 22:11:51 +0000
+Message-ID: <2212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2210
-X-GitHub-Login: bluescreen303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2212
+X-GitHub-Login: alexanderkjeldaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+The cpio cleaning was not safe.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2212
+base-commit: b21853f2550db54a9494e51bc51274a23e54a57f
