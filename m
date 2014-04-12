@@ -1,20 +1,17 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lsof fails to build on darwin
-Date: Sat, 12 Apr 2014 15:26:02 +0000
-Message-ID: <2219.c40283354@nixpkgs.nixlore.dev>
-In-Reply-To: <2219@nixpkgs.nixlore.dev>
-References: <2219@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] add thunderbird-bin: the binary package for Thunderbird mail client
+Date: Sat, 12 Apr 2014 15:37:41 +0000
+Message-ID: <2220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2219#issuecomment-40283354
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2220
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Relaying what I said in IRC:
-```
-10:25 < thoughtpolice> johnw: i think you need to make configurePhase for lsof do './Configure -n darwin' when 
-                       stdenv.isDarwin == true
-10:25 < thoughtpolice> johnw: right now it just always does './Configure -n linux'
-```
+I could not build Thunderbird 24.  This package installs the official binary with patchelf. If `config.i18n.defaultLocale` is defined, this package installs the appropriate binary for the locale.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2220
+base-commit: 97982c4085bcf2a73d5933a93d30589aea045a36
