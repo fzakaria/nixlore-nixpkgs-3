@@ -1,15 +1,22 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "ocharles" <ocharles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] tracker, licenses.cc-by-30, gnome-user-docs, upgrade sushi, gnome-keyring service, gnome-user-share, gnome-tweak-tool, gnome-shell-extensions, xdg-user-dirs
-Date: Sat, 12 Apr 2014 12:13:57 +0000
-Message-ID: <2185.c40278898@nixpkgs.nixlore.dev>
-In-Reply-To: <2185@nixpkgs.nixlore.dev>
-References: <2185@nixpkgs.nixlore.dev>
+Subject: Re: lightdm fails to start the greeter
+Date: Sat, 12 Apr 2014 12:16:35 +0000
+Message-ID: <2065.c40278941@nixpkgs.nixlore.dev>
+In-Reply-To: <2065@nixpkgs.nixlore.dev>
+References: <2065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2185#issuecomment-40278898
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2065#issuecomment-40278941
+X-GitHub-Login: ocharles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added gnome-user-share (don't know why github places mod_dnssd commit after gnome-user-share commit), and mod_dnssd required for gnome-user-share.
+I've also tried:
+1. Checking out 7079824
+2. Building a VM from there (same expression as above)
+3. Running the VM. Logging in as root via lightdm
+4. `git checkout release-13.10`
+5. Build the VM again
+6. Run the VM with the same `qcow2` file
+7. Lightdm starts, root login works.
