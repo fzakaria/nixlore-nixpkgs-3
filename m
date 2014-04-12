@@ -1,17 +1,19 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NixOS/artwork
-Date: Sat, 12 Apr 2014 08:07:42 +0000
-Message-ID: <2214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] new package : cinnamon-settings-daemon
+Date: Sat, 12 Apr 2014 08:25:45 +0000
+Message-ID: <2205.c40275035@nixpkgs.nixlore.dev>
+In-Reply-To: <2205@nixpkgs.nixlore.dev>
+References: <2205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2214
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2205#issuecomment-40275035
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've created this background wallpaper for the gnome3 desktop: http://oi59.tinypic.com/ekez5w.jpg .
-Is there a plan for having some art in nixos? Is it wanted? Where can I commit/upload art?
+I tried running the daemon `libexec/cinnamon-settings-daemon`, but it seems it needs some wrapping:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/2214
+```
+Settings schema 'org.cinnamon.settings-daemon.plugins' is not installed
+```
