@@ -1,17 +1,15 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "falsifian" <falsifian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Fix some USB keyboards not working in initrd shell
-Date: Sun, 13 Apr 2014 07:00:31 +0000
-Message-ID: <2169.c40301107@nixpkgs.nixlore.dev>
+Date: Sun, 13 Apr 2014 07:09:40 +0000
+Message-ID: <2169.c40301233@nixpkgs.nixlore.dev>
 In-Reply-To: <2169@nixpkgs.nixlore.dev>
 References: <2169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2169#issuecomment-40301107
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2169#issuecomment-40301233
+X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, it seems that commits in question are around torvalds/linux@c1117afb85890adf4073c7ff18ebcb4d0495e6af which was between 3.10 and 3.11 and there are quite a few reports of this issue.
-
-@falsifian could you please run `nixos-generate-config --show-hardware-config` and see if it includes this module in `boot.initrd.availableKernelModules`?
+It does now include `ohci_pci`.  I don't think it did when I was running a 3.10 kernel (now I'm running 3.14).  Does the output depend on the kernel version I have when I run the script?  If that's the case, it creates a kind of chicken-and-egg problem for upgrading: I can't boot into the newer kernel to generate the new config I need.
