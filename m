@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Old PostgreSQL installations no longer work
-Date: Mon, 14 Apr 2014 13:11:04 +0000
-Message-ID: <2097.closed.1397481064@nixpkgs.nixlore.dev>
-In-Reply-To: <2097@nixpkgs.nixlore.dev>
-References: <2097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add a recipe for installing "watch" from procps (#2227)
+Date: Mon, 14 Apr 2014 14:10:41 +0000
+Message-ID: <2253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2097
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2253
+X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2253
+base-commit: 5d6c6abe50257e8a14d5d567e3a2062dc7eb3325
