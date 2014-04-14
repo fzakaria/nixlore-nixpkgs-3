@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "alexanderkjeldaas" <alexanderkjeldaas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome3 improvements
-Date: Sat, 12 Apr 2014 19:28:52 +0000
-Message-ID: <247.c40289412@nixpkgs.nixlore.dev>
-In-Reply-To: <247@nixpkgs.nixlore.dev>
-References: <247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Switch stdenv to GCC 4.8.0.
+Date: Mon, 14 Apr 2014 13:50:15 +0000
+Message-ID: <445.c40367168@nixpkgs.nixlore.dev>
+In-Reply-To: <445@nixpkgs.nixlore.dev>
+References: <445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247#issuecomment-40289412
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445#issuecomment-40367168
+X-GitHub-Login: alexanderkjeldaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, that's why I didn't add it at the first place.
+I want to turn off PGO.  We cannot get a deterministic result for gcc itself with PGO because the timing information is slightly random.
