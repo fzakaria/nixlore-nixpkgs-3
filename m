@@ -1,15 +1,30 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/postresql: fix preStart script
-Date: Mon, 14 Apr 2014 18:34:32 +0000
-Message-ID: <2058.closed.1397500472@nixpkgs.nixlore.dev>
-In-Reply-To: <2058@nixpkgs.nixlore.dev>
-References: <2058@nixpkgs.nixlore.dev>
+Subject: gsasl fails to build on Darwin
+Date: Mon, 14 Apr 2014 18:44:10 +0000
+Message-ID: <2259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2058
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2259
+X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+```
+  CCLD   libshishi.la
+warning: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/nm: no name list
+warning: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/nm: no name list
+warning: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/nm: no name list
+warning: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/nm: no name list
+warning: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/nm: no name list
+Undefined symbols for architecture x86_64:
+  "_res_9_dn_expand", referenced from:
+      _shishi_resolv in resolv.o
+  "_res_9_query", referenced from:
+      _shishi_resolv in resolv.o
+ld: symbol(s) not found for architecture x86_64
+collect2: error: ld returned 1 exit status
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/2259
