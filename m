@@ -1,48 +1,35 @@
 From: "Alexander Kjeldaas" <ak@formalprivacy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/40] Make syslinux deterministic.
-Date: Tue, 15 Apr 2014 14:02:43 +0000
-Message-ID: <2281.patch.e8ee36a84668@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/40] Disable profile-guided-optimization (PGO) for gcc.
+Date: Tue, 15 Apr 2014 14:02:44 +0000
+Message-ID: <2281.patch.0ca9e1012b56@nixpkgs.nixlore.dev>
 In-Reply-To: <2281@nixpkgs.nixlore.dev>
 References: <2281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2281/commits/e8ee36a84668f1b1ed2c612ca6c58caa4acc406a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2281/commits/0ca9e1012b56d8ab05fa9b1b12b8a3caa7de26f5
 X-GitHub-Login: alexanderkjeldaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This only disables it for compiling gcc itself.
+PGO results in non-deterministic output because the timing information itself
+has small variations.
 ---
- pkgs/os-specific/linux/syslinux/default.nix             | 2 +-
- pkgs/os-specific/linux/syslinux/no-date-in-banner.patch | 9 +++++++++
- 2 files changed, 10 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/os-specific/linux/syslinux/no-date-in-banner.patch
+ pkgs/top-level/all-packages.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/syslinux/default.nix b/pkgs/os-specific/linux/syslinux/default.nix
-index 734613c44ac8..0c82ddda455a 100644
---- a/pkgs/os-specific/linux/syslinux/default.nix
-+++ b/pkgs/os-specific/linux/syslinux/default.nix
-@@ -8,7 +8,7 @@ stdenv.mkDerivation rec {
-     sha256 = "0y2ld2s64s6vc5pf8rj36w71rq2cfax3c1iafp0w1qbjpxy1p8xg";
-   };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4e8cd35358d0..80e7dc942481 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2837,7 +2837,8 @@ let
+     inherit noSysDirs;
  
--  patches = [ ./perl-deps.patch ];
-+  patches = [ ./perl-deps.patch ./no-date-in-banner.patch ];
+     # PGO seems to speed up compilation by gcc by ~10%, see #445 discussion
+-    profiledCompiler = with stdenv; (!isDarwin && (isi686 || isx86_64));
++    # however, it results in non-deterministic output
++    profiledCompiler = false;
  
-   buildInputs = [ nasm perl libuuid ];
- 
-diff --git a/pkgs/os-specific/linux/syslinux/no-date-in-banner.patch b/pkgs/os-specific/linux/syslinux/no-date-in-banner.patch
-new file mode 100644
-index 000000000000..e139c8d734d1
---- /dev/null
-+++ b/pkgs/os-specific/linux/syslinux/no-date-in-banner.patch
-@@ -0,0 +1,9 @@
-+diff -ur syslinux-4.07.orig/gen-id.sh syslinux-4.07/gen-id.sh
-+--- syslinux-4.07.orig/gen-id.sh	2013-07-25 11:28:59.000000000 +0200
-++++ syslinux-4.07/gen-id.sh	2014-04-14 16:00:37.000006164 +0200
-+@@ -30,4 +30,5 @@
-+ if test -z "$id"; then
-+   id="$tim"
-+ fi
-++id="unknown"
-+ echo "$id"
+     # When building `gcc.crossDrv' (a "Canadian cross", with host == target
+     # and host != build), `cross' must be null but the cross-libc must still
