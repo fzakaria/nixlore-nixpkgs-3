@@ -1,37 +1,39 @@
-From: "proger" <proger@users.noreply.github.com>
+From: "alexanderkjeldaas" <alexanderkjeldaas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: haskellPackages_ghc782, Darwin and dynamic linking
-Date: Tue, 15 Apr 2014 13:41:10 +0000
-Message-ID: <2280@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/40] Preview: deterministic build
+Date: Tue, 15 Apr 2014 14:02:10 +0000
+Message-ID: <2281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2280
-X-GitHub-Login: proger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2281
+X-GitHub-Login: alexanderkjeldaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm trying to work with a simple haskell package using GHC 7.8.2:
-```
-{ haskellPackages, cabal ? haskellPackages.cabal }:
+This is a set of changes that makes the system_tarball_pc derivation deterministic.
 
-with haskellPackages;
+Stdenv bootstrap:
+- The stdenvs created during bootstrap are numbered to make it easier to debug/understand
+- BUG:  for the bootstrap stdenvs, binutils was after the bootstrap binaries in path.
+- Deterministic archives are enabled early during bootstrapping of stdenvs.
 
-cabal.mkDerivation (self: {
-  pname = "test";
-  version = "0.1.0.0";
-  isExecutable = true;
-  src = ./.;
-  buildDepends = [
-    mtl transformers
-  ];
-})
-```
-[output of](https://gist.github.com/1aa98898300afb632050) `nix-shell --arg haskellPackages 'with import <nixpkgs> {}; haskellPackages_ghc782`
+Stdenv builder:
+- The generic builder depends on libfaketime. _libfaketime needs a home_.  libfaketime is currently distributed through github, that that does not work during bootstrap when SSL is not available.  It should be moved to tarballs.nixos.org.
+- Feature: Setting useFakeTime fixes the time during builds.  This can break builds, but is easy to manage compared to patching.  Additional environment variables are available for configuring libfaketime.
+- Feature: A fake "date" utility is prepended to the path
+- Check:  The build directory (/tmp/nix-build-foo-x.y.z) is not allowed to appear in artifacts ($out) to avoid non-deterministic output.
 
-weirdly, the package to be built was `/nix/store/83h1cpkpy1bmpy3c1xd8s0ylv9izlw5p-haskell-mtl-ghc7.8.2-2.1.3.1-shared.drv`, but ld tried to reference another one: `ld: unknown option: -rpath=/nix/store/lr82z8ippadq0ngh14sj0c86smyvp8wj-haskell-mtl-ghc7.8.2-2.1.3.1-shared/lib/ghc-7.8.2/mtl-2.1.3.1`
+Gcc:
+- Gcc by default now defines **DATE** and **TIME** to be (time_t)0.
+- TODO: -frandom-seed is not set.  This is relevant for c++ code.
+- PGO is turned off for gcc. _Note:_ there is no consensus on doing this as it reduces compilation performance.
 
-i tried setting `enableSharedLibraries` to false, but got an error related to haddock misuse.
-looks like this is some sort of a chain of cascading GHC 7.8.2-related failures. are there any leads on the causes of this?
+Various changes:
+- The xsltproc utility creates random identifiers.  A post-processing stage using perl was added to the nixos manual.  This could be generalized.
+- All uses of 'gzip -9' has been replaced with 'gzip -9n'.
+- Added options to cpio for default uid/gid, and default mtime for tar.
+- File lists are sorted before being added to cpio/tar.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/2280
+GitHub: https://github.com/NixOS/nixpkgs/pull/2281
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
