@@ -1,8 +1,8 @@
 From: "vu3rdd" <vu3rdd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] plan9port: modify the builder to use the INSTALL script.
-Date: Tue, 15 Apr 2014 05:27:18 +0000
-Message-ID: <2266.closed.1397539638@nixpkgs.nixlore.dev>
+Date: Tue, 15 Apr 2014 05:36:52 +0000
+Message-ID: <2266.reopened.1397540212@nixpkgs.nixlore.dev>
 In-Reply-To: <2266@nixpkgs.nixlore.dev>
 References: <2266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
