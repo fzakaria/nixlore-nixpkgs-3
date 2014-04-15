@@ -1,78 +1,160 @@
 From: "Emery Hemingway" <emery@vfemail.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libuv: initial expression
-Date: Tue, 15 Apr 2014 02:06:33 +0000
-Message-ID: <2265.patch.47f900fc6eb6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cjdns: use system libuv
+Date: Tue, 15 Apr 2014 02:06:34 +0000
+Message-ID: <2265.patch.b01b8de4bc1d@nixpkgs.nixlore.dev>
 In-Reply-To: <2265@nixpkgs.nixlore.dev>
 References: <2265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2265/commits/47f900fc6eb63099a7e0c312e5eebdc0f44dc63d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2265/commits/b01b8de4bc1d318208b0b7590ea73f14da1d4525
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libuv/0.11.19.nix | 38 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/libraries/libuv/0.11.19.nix
+ pkgs/tools/networking/cjdns/builder.sh        |  9 --
+ pkgs/tools/networking/cjdns/default.nix       | 13 ++-
+ .../tools/networking/cjdns/system-libuv.patch | 88 +++++++++++++++++++
+ 3 files changed, 98 insertions(+), 12 deletions(-)
+ delete mode 100644 pkgs/tools/networking/cjdns/builder.sh
+ create mode 100644 pkgs/tools/networking/cjdns/system-libuv.patch
 
-diff --git a/pkgs/development/libraries/libuv/0.11.19.nix b/pkgs/development/libraries/libuv/0.11.19.nix
+diff --git a/pkgs/tools/networking/cjdns/builder.sh b/pkgs/tools/networking/cjdns/builder.sh
+deleted file mode 100644
+index c2e3701c0468..000000000000
+--- a/pkgs/tools/networking/cjdns/builder.sh
++++ /dev/null
+@@ -1,9 +0,0 @@
+-source $stdenv/setup
+-
+-unpackPhase
+-cd git-export
+-
+-bash do
+-
+-mkdir -p $out/sbin
+-cp cjdroute $out/sbin
+diff --git a/pkgs/tools/networking/cjdns/default.nix b/pkgs/tools/networking/cjdns/default.nix
+index 48e21f4507e5..22fde544e9c6 100644
+--- a/pkgs/tools/networking/cjdns/default.nix
++++ b/pkgs/tools/networking/cjdns/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchgit, nodejs, which, python27 }:
++{ stdenv, fetchgit, nodejs, which, python27, pkgconfig, libuv01119 }:
+ 
+ let
+   date = "20140303";
+@@ -13,9 +13,16 @@ stdenv.mkDerivation {
+     sha256 = "1bxhf9f1v0slf9mz3ll6jf45mkwvwxlf3yqxx9k23kjyr1nsc8s8";
+   };
+ 
+-  buildInputs = [ which python27 nodejs];
++  buildInputs = [ which python27 nodejs pkgconfig libuv01119 ];
+ 
+-  builder = ./builder.sh;
++  patches = ./system-libuv.patch;
++
++  buildPhase = "bash do";
++
++  installPhase = ''
++    mkdir -p $out/sbin
++    cp cjdroute $out/sbin
++  '';
+ 
+   meta = {
+     homepage = https://github.com/cjdelisle/cjdns;
+diff --git a/pkgs/tools/networking/cjdns/system-libuv.patch b/pkgs/tools/networking/cjdns/system-libuv.patch
 new file mode 100644
-index 000000000000..08932504fefc
+index 000000000000..73882e7d51d7
 --- /dev/null
-+++ b/pkgs/development/libraries/libuv/0.11.19.nix
-@@ -0,0 +1,38 @@
-+{ fetchurl, stdenv, automake, libtool, autoconf, glibc }:
-+
-+let version = "0.11.19";
-+in
-+stdenv.mkDerivation {
-+  name = "libuv-${version}";
-+  
-+  src = fetchurl {
-+    url = "http://libuv.org/dist/v${version}/libuv-v${version}.tar.gz";
-+    sha256 = "1brx0dwvw5nc6fmz5ji88l3xp7rjgpkf2yypwdjd8n279hwcpalb";
-+  };
-+
-+  buildInputs = [ automake libtool autoconf glibc ];
-+
-+  preConfigure = "sh autogen.sh";
-+  configureFlags = "--enable-shared --enable-static";
-+
-+  NIX_CFLAGS_COMPILE = "-fPIC";
-+
-+  # a file called "libtool" is being created that tries to run 
-+  # ldconfig with a bad PATH.
-+  preInstall = ''
-+    sed -i "s|finish_cmds=\".* ldconfig|finish_cmds=\"${glibc}/sbin/ldconfig|" libtool
-+  '';
-+
-+  postInstall = ''
-+    make libuv.pc
-+    mkdir -p $out/lib/pkgconfig
-+    cp libuv.pc $out/lib/pkgconfig
-+  '';
-+
-+  meta = {
-+    description = "Cross-platform asychronous I/O";
-+    homepage = http://libuv.org;
-+    platforms = stdenv.lib.platforms.unix;
-+    maintainers = [ stdenv.lib.maintainers.emery ];
-+  };
-+}
-\ No newline at end of file
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b062a1a3a1fc..c8ec00de5899 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5308,6 +5308,8 @@ let
-     inherit fetchurl stdenv;
-   });
- 
-+  libuv01119 = callPackage ../development/libraries/libuv/0.11.19.nix { };
-+
-   libyaml = callPackage ../development/libraries/libyaml { };
- 
-   libyamlcpp = callPackage ../development/libraries/libyaml-cpp { };
++++ b/pkgs/tools/networking/cjdns/system-libuv.patch
+@@ -0,0 +1,88 @@
++diff --git a/node_build/make.js b/node_build/make.js
++index 5b15c1b..3509781 100644
++--- a/node_build/make.js
+++++ b/node_build/make.js
++@@ -189,10 +189,7 @@ Builder.configure({
++         }));
++ 
++     }).nThen(function (waitFor) {
++-        builder.config.libs.push(
++-            BUILDDIR+'/dependencies/libuv/out/Release/libuv.a',
++-            '-lpthread'
++-        );
+++        builder.config.libs.push('-lpthread');
++         if (builder.config.systemName === 'win32') {
++             builder.config.libs.push(
++                 '-lws2_32',
++@@ -208,32 +205,46 @@ Builder.configure({
++                 '-framework', 'CoreServices'
++             );
++         }
++-        builder.config.includeDirs.push(
++-            BUILDDIR+'/dependencies/libuv/include/'
++-        );
++-        Fs.exists(BUILDDIR+'/dependencies/libuv/out/Release/libuv.a', waitFor(function (exists) {
++-            if (exists) { return; }
++-            console.log("Build Libuv");
++-            var cwd = process.cwd();
++-            process.chdir(BUILDDIR+'/dependencies/libuv/');
++-
++-            var args = ['./gyp_uv.py'];
++-            var gyp = Spawn(PYTHON, args);
++-            gyp.stdout.on('data', function(dat) { process.stdout.write(dat.toString()); });
++-            gyp.stderr.on('data', function(dat) { process.stderr.write(dat.toString()); });
++-            gyp.on('close', waitFor(function () {
++-                var args = ['-j', WORKERS, '-C', 'out', 'BUILDTYPE=Release', 'CC='+builder.config.gcc];
++-                if (builder.config.systemName === 'win32') { args.push('PLATFORM=mingw32'); }
++-                if (builder.config.systemName !== 'darwin') { args.push('CFLAGS=-fPIC'); }
++-                var make = Spawn('make', args);
++-                make.stdout.on('data', function(dat) { process.stdout.write(dat.toString()); });
++-                make.stderr.on('data', function(dat) { process.stderr.write(dat.toString()); });
++-                make.on('close', waitFor(function () {
++-                    process.chdir(cwd);
++-                }));
++-            }));
++-        }));
++ 
+++	// check for libuv with pkg-config
+++	var uvVersion;
+++	var pc = Spawn('pkg-config', ['--modversion', 'libuv']);
+++	pc.stdout.on('data', function(dat) { uvVersion = dat.toString().trim(); });
+++	pc.on('close', waitFor(function() {
+++	    if (uvVersion != '0.11.19') {
+++		throw 'libuv-0.11.19 not found with pkg-config';
+++	    };
+++
+++	    console.log('Found libuv-' + uvVersion + ' with pkg-config.');
+++	    var uvInclude;
+++	    var uvLibDir;
+++
+++	    pc = Spawn('pkg-config', ['--variable=includedir', 'libuv']);
+++	    pc.stdout.on('data', function(dat) { uvInclude = dat.toString().trim(); });
+++	    pc.on('close', waitFor(function() {
+++		if (uvInclude == '') throw 'pkg-config did not report an include dir for libuv';
+++
+++		var pc = Spawn('pkg-config', ['--variable=libdir', 'libuv']);
+++		pc.stdout.on('data', function(dat) { uvLibDir = dat.toString().trim(); });
+++		pc.on('close', waitFor(function() {
+++		    var uvStaticLib = uvLibDir+'/libuv.a';
+++		    Fs.exists(uvStaticLib, waitFor(function (exists) {
+++			if (!exists) {
+++			    throw 'Did not find a static copy of libuv.';
+++			};
+++
+++			builder.config.libs.push(uvStaticLib);
+++
+++			builder.config.includeDirs.push(
+++			    uvInclude,
+++			    // need red black tree stuff from libuv's tree.h,
+++			    // but its not part of the public API. -EH
+++			    BUILDDIR+'/dependencies/libuv/include/'
+++			);
+++		    }));
+++		}));
+++	    }));
+++	}))
++     }).nThen(waitFor());
++ 
++ }).build(function (builder, waitFor) {
