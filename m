@@ -1,15 +1,19 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] On Darwin, set NO_APPLE_COMMON_CRYPTO=1 for git builds
-Date: Tue, 15 Apr 2014 00:43:43 +0000
-Message-ID: <2262.c40434386@nixpkgs.nixlore.dev>
-In-Reply-To: <2262@nixpkgs.nixlore.dev>
-References: <2262@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Cjdns
+Date: Tue, 15 Apr 2014 02:06:32 +0000
+Message-ID: <2265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2262#issuecomment-40434386
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2265
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@linquize Yes, exactly.
+This fixes some cjdns build failures.
+
+The problem was the build system is pile of garbage and wasn't building a bundled copy of libuv at the right time. I've patched it to use libuv as built by nix instead.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2265
+base-commit: ba2f861f055a46b48eb001190f67c383fed7e220
