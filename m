@@ -1,49 +1,48 @@
 From: "Alexander Kjeldaas" <ak@formalprivacy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/40] Set the linux kernel timestamp properly.
-Date: Tue, 15 Apr 2014 14:02:42 +0000
-Message-ID: <2281.patch.f97b73b77d4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/40] Make syslinux deterministic.
+Date: Tue, 15 Apr 2014 14:02:43 +0000
+Message-ID: <2281.patch.e8ee36a84668@nixpkgs.nixlore.dev>
 In-Reply-To: <2281@nixpkgs.nixlore.dev>
 References: <2281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2281/commits/f97b73b77d4be9abd72accceebc31db44b2ebe71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2281/commits/e8ee36a84668f1b1ed2c612ca6c58caa4acc406a
 X-GitHub-Login: alexanderkjeldaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/generic.nix       | 1 +
- pkgs/os-specific/linux/kernel/manual-config.nix | 7 +++----
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/os-specific/linux/syslinux/default.nix             | 2 +-
+ pkgs/os-specific/linux/syslinux/no-date-in-banner.patch | 9 +++++++++
+ 2 files changed, 10 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/os-specific/linux/syslinux/no-date-in-banner.patch
 
-diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
-index 800af8355e30..a15425490fa3 100644
---- a/pkgs/os-specific/linux/kernel/generic.nix
-+++ b/pkgs/os-specific/linux/kernel/generic.nix
-@@ -58,6 +58,7 @@ let
-     arch = stdenv.platform.kernelArch;
+diff --git a/pkgs/os-specific/linux/syslinux/default.nix b/pkgs/os-specific/linux/syslinux/default.nix
+index 734613c44ac8..0c82ddda455a 100644
+--- a/pkgs/os-specific/linux/syslinux/default.nix
++++ b/pkgs/os-specific/linux/syslinux/default.nix
+@@ -8,7 +8,7 @@ stdenv.mkDerivation rec {
+     sha256 = "0y2ld2s64s6vc5pf8rj36w71rq2cfax3c1iafp0w1qbjpxy1p8xg";
+   };
  
-     useFakeTime = 1;
-+    KBUILD_BUILD_TIMESTAMP = 0;
-     crossAttrs = let
-         cp = stdenv.cross.platform;
-       in {
-diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-index 6d9baed7f2dd..6501661a6256 100644
---- a/pkgs/os-specific/linux/kernel/manual-config.nix
-+++ b/pkgs/os-specific/linux/kernel/manual-config.nix
-@@ -104,10 +104,9 @@ let
-         buildFlagsArray+=("KBUILD_BUILD_TIMESTAMP=Thu Jan 1 00:00:01 UTC 1970")
-       '';
+-  patches = [ ./perl-deps.patch ];
++  patches = [ ./perl-deps.patch ./no-date-in-banner.patch ];
  
--      buildFlags = [
--        "KBUILD_BUILD_VERSION=1-NixOS"
--        platform.kernelTarget
--      ] ++ optional isModular "modules";
-+      KBUILD_BUILD_TIMESTAMP=0;
-+      KBUILD_BUILD_VERSION="1-NixOS";
-+      buildFlags = [ platform.kernelTarget ] ++ optional isModular "modules";
+   buildInputs = [ nasm perl libuuid ];
  
-       installFlags = [
-         "INSTALLKERNEL=${installkernel}"
+diff --git a/pkgs/os-specific/linux/syslinux/no-date-in-banner.patch b/pkgs/os-specific/linux/syslinux/no-date-in-banner.patch
+new file mode 100644
+index 000000000000..e139c8d734d1
+--- /dev/null
++++ b/pkgs/os-specific/linux/syslinux/no-date-in-banner.patch
+@@ -0,0 +1,9 @@
++diff -ur syslinux-4.07.orig/gen-id.sh syslinux-4.07/gen-id.sh
++--- syslinux-4.07.orig/gen-id.sh	2013-07-25 11:28:59.000000000 +0200
+++++ syslinux-4.07/gen-id.sh	2014-04-14 16:00:37.000006164 +0200
++@@ -30,4 +30,5 @@
++ if test -z "$id"; then
++   id="$tim"
++ fi
+++id="unknown"
++ echo "$id"
