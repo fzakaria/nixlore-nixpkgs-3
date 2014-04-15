@@ -1,160 +1,26 @@
-From: "Emery Hemingway" <emery@vfemail.net>
+From: "vu3rdd" <vu3rdd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cjdns: use system libuv
-Date: Tue, 15 Apr 2014 02:06:34 +0000
-Message-ID: <2265.patch.b01b8de4bc1d@nixpkgs.nixlore.dev>
-In-Reply-To: <2265@nixpkgs.nixlore.dev>
-References: <2265@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] plan9port: modify the builder to use the INSTALL script.
+Date: Tue, 15 Apr 2014 02:51:10 +0000
+Message-ID: <2266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2265/commits/b01b8de4bc1d318208b0b7590ea73f14da1d4525
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2266
+X-GitHub-Login: vu3rdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/cjdns/builder.sh        |  9 --
- pkgs/tools/networking/cjdns/default.nix       | 13 ++-
- .../tools/networking/cjdns/system-libuv.patch | 88 +++++++++++++++++++
- 3 files changed, 98 insertions(+), 12 deletions(-)
- delete mode 100644 pkgs/tools/networking/cjdns/builder.sh
- create mode 100644 pkgs/tools/networking/cjdns/system-libuv.patch
+Plan9port ships with an INSTALL script. This commit modifies the
+builder to use the script instead of a custom build script. The
+commit also adds a patch to build fontsrv, which is otherwise
+omitted from the build.
 
-diff --git a/pkgs/tools/networking/cjdns/builder.sh b/pkgs/tools/networking/cjdns/builder.sh
-deleted file mode 100644
-index c2e3701c0468..000000000000
---- a/pkgs/tools/networking/cjdns/builder.sh
-+++ /dev/null
-@@ -1,9 +0,0 @@
--source $stdenv/setup
--
--unpackPhase
--cd git-export
--
--bash do
--
--mkdir -p $out/sbin
--cp cjdroute $out/sbin
-diff --git a/pkgs/tools/networking/cjdns/default.nix b/pkgs/tools/networking/cjdns/default.nix
-index 48e21f4507e5..22fde544e9c6 100644
---- a/pkgs/tools/networking/cjdns/default.nix
-+++ b/pkgs/tools/networking/cjdns/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchgit, nodejs, which, python27 }:
-+{ stdenv, fetchgit, nodejs, which, python27, pkgconfig, libuv01119 }:
- 
- let
-   date = "20140303";
-@@ -13,9 +13,16 @@ stdenv.mkDerivation {
-     sha256 = "1bxhf9f1v0slf9mz3ll6jf45mkwvwxlf3yqxx9k23kjyr1nsc8s8";
-   };
- 
--  buildInputs = [ which python27 nodejs];
-+  buildInputs = [ which python27 nodejs pkgconfig libuv01119 ];
- 
--  builder = ./builder.sh;
-+  patches = ./system-libuv.patch;
-+
-+  buildPhase = "bash do";
-+
-+  installPhase = ''
-+    mkdir -p $out/sbin
-+    cp cjdroute $out/sbin
-+  '';
- 
-   meta = {
-     homepage = https://github.com/cjdelisle/cjdns;
-diff --git a/pkgs/tools/networking/cjdns/system-libuv.patch b/pkgs/tools/networking/cjdns/system-libuv.patch
-new file mode 100644
-index 000000000000..73882e7d51d7
---- /dev/null
-+++ b/pkgs/tools/networking/cjdns/system-libuv.patch
-@@ -0,0 +1,88 @@
-+diff --git a/node_build/make.js b/node_build/make.js
-+index 5b15c1b..3509781 100644
-+--- a/node_build/make.js
-++++ b/node_build/make.js
-+@@ -189,10 +189,7 @@ Builder.configure({
-+         }));
-+ 
-+     }).nThen(function (waitFor) {
-+-        builder.config.libs.push(
-+-            BUILDDIR+'/dependencies/libuv/out/Release/libuv.a',
-+-            '-lpthread'
-+-        );
-++        builder.config.libs.push('-lpthread');
-+         if (builder.config.systemName === 'win32') {
-+             builder.config.libs.push(
-+                 '-lws2_32',
-+@@ -208,32 +205,46 @@ Builder.configure({
-+                 '-framework', 'CoreServices'
-+             );
-+         }
-+-        builder.config.includeDirs.push(
-+-            BUILDDIR+'/dependencies/libuv/include/'
-+-        );
-+-        Fs.exists(BUILDDIR+'/dependencies/libuv/out/Release/libuv.a', waitFor(function (exists) {
-+-            if (exists) { return; }
-+-            console.log("Build Libuv");
-+-            var cwd = process.cwd();
-+-            process.chdir(BUILDDIR+'/dependencies/libuv/');
-+-
-+-            var args = ['./gyp_uv.py'];
-+-            var gyp = Spawn(PYTHON, args);
-+-            gyp.stdout.on('data', function(dat) { process.stdout.write(dat.toString()); });
-+-            gyp.stderr.on('data', function(dat) { process.stderr.write(dat.toString()); });
-+-            gyp.on('close', waitFor(function () {
-+-                var args = ['-j', WORKERS, '-C', 'out', 'BUILDTYPE=Release', 'CC='+builder.config.gcc];
-+-                if (builder.config.systemName === 'win32') { args.push('PLATFORM=mingw32'); }
-+-                if (builder.config.systemName !== 'darwin') { args.push('CFLAGS=-fPIC'); }
-+-                var make = Spawn('make', args);
-+-                make.stdout.on('data', function(dat) { process.stdout.write(dat.toString()); });
-+-                make.stderr.on('data', function(dat) { process.stderr.write(dat.toString()); });
-+-                make.on('close', waitFor(function () {
-+-                    process.chdir(cwd);
-+-                }));
-+-            }));
-+-        }));
-+ 
-++	// check for libuv with pkg-config
-++	var uvVersion;
-++	var pc = Spawn('pkg-config', ['--modversion', 'libuv']);
-++	pc.stdout.on('data', function(dat) { uvVersion = dat.toString().trim(); });
-++	pc.on('close', waitFor(function() {
-++	    if (uvVersion != '0.11.19') {
-++		throw 'libuv-0.11.19 not found with pkg-config';
-++	    };
-++
-++	    console.log('Found libuv-' + uvVersion + ' with pkg-config.');
-++	    var uvInclude;
-++	    var uvLibDir;
-++
-++	    pc = Spawn('pkg-config', ['--variable=includedir', 'libuv']);
-++	    pc.stdout.on('data', function(dat) { uvInclude = dat.toString().trim(); });
-++	    pc.on('close', waitFor(function() {
-++		if (uvInclude == '') throw 'pkg-config did not report an include dir for libuv';
-++
-++		var pc = Spawn('pkg-config', ['--variable=libdir', 'libuv']);
-++		pc.stdout.on('data', function(dat) { uvLibDir = dat.toString().trim(); });
-++		pc.on('close', waitFor(function() {
-++		    var uvStaticLib = uvLibDir+'/libuv.a';
-++		    Fs.exists(uvStaticLib, waitFor(function (exists) {
-++			if (!exists) {
-++			    throw 'Did not find a static copy of libuv.';
-++			};
-++
-++			builder.config.libs.push(uvStaticLib);
-++
-++			builder.config.includeDirs.push(
-++			    uvInclude,
-++			    // need red black tree stuff from libuv's tree.h,
-++			    // but its not part of the public API. -EH
-++			    BUILDDIR+'/dependencies/libuv/include/'
-++			);
-++		    }));
-++		}));
-++	    }));
-++	}))
-+     }).nThen(waitFor());
-+ 
-+ }).build(function (builder, waitFor) {
+Like the way upstream plan9port installs itself, this package also
+installs under ~/.nix-profile/plan9 and one has to add the following
+to the shell startup scripts to use it.
+PLAN9=~/.nix-profile/plan9 export PLAN9
+PATH=$PATH:$PLAN9/bin export PATH
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2266
+base-commit: 61cc18c55ff34c1df2360d3709c9cf87bc829be7
