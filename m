@@ -1,15 +1,15 @@
-From: "vu3rdd" <vu3rdd@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plan9port: modify the builder to use the INSTALL script.
-Date: Tue, 15 Apr 2014 13:09:41 +0000
-Message-ID: <2266.c40478914@nixpkgs.nixlore.dev>
-In-Reply-To: <2266@nixpkgs.nixlore.dev>
-References: <2266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add a recipe for installing "watch" from procps (#2227)
+Date: Tue, 15 Apr 2014 13:12:05 +0000
+Message-ID: <2253.c40479150@nixpkgs.nixlore.dev>
+In-Reply-To: <2253@nixpkgs.nixlore.dev>
+References: <2253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2266#issuecomment-40478914
-X-GitHub-Login: vu3rdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2253#issuecomment-40479150
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I squashed one of the commits into the previous one, so please use this one to merge.
+No, it doesn't, #2227 (I don't think it's supported / makes sense to build whole procutils on darwin), so it followed here.
