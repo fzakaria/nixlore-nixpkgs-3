@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add expression for cabal-delete
-Date: Wed, 16 Apr 2014 08:17:29 +0000
-Message-ID: <2273.merged.1397636249@nixpkgs.nixlore.dev>
-In-Reply-To: <2273@nixpkgs.nixlore.dev>
-References: <2273@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages_ghc782, Darwin and dynamic linking
+Date: Wed, 16 Apr 2014 09:25:40 +0000
+Message-ID: <2280.c40579541@nixpkgs.nixlore.dev>
+In-Reply-To: <2280@nixpkgs.nixlore.dev>
+References: <2280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2273
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2280#issuecomment-40579541
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4097e4e0e992123745cb01c7dfc48bdbb54e3cc.
+@peti any idea here?
