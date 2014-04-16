@@ -1,24 +1,26 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchurl should try a different mirror if the original returned unexpected contents
-Date: Wed, 16 Apr 2014 08:05:27 +0000
-Message-ID: <2284.c40573276@nixpkgs.nixlore.dev>
-In-Reply-To: <2284@nixpkgs.nixlore.dev>
-References: <2284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Change aspell configure to use $out/lib/aspell
+Date: Wed, 16 Apr 2014 08:10:54 +0000
+Message-ID: <2282.c40573690@nixpkgs.nixlore.dev>
+In-Reply-To: <2282@nixpkgs.nixlore.dev>
+References: <2282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2284#issuecomment-40573276
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2282#issuecomment-40573690
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not that i would know. Open another issue, "how can i make a mirror".
-Mirrors should be on other domain too.
-On Apr 16, 2014 9:57 AM, "Alexander Kjeldaas" notifications@github.com
-wrote:
+Minor nit: the syntax $$out means that the string `$out/...` is passed to configure. This ends up being the proper store path only because configure doesn't quote the parameter every time it should, so it's evaluated twice internally. This may work -- or it may not., depending on the behavior of future versions of Autoconf/Automake. A more robust way to achieve the same thing is:
 
-> But are there mirrors for tarballs.nixos.org, or is that another issue?
-> 
-> —
-> Reply to this email directly or view it on GitHubhttps://github.com/NixOS/nixpkgs/issues/2284#issuecomment-40572704
-> .
+```
+preConfigure = ''
+  configureFlagsArray=(
+    --enable-pkglibdir=$out/lib/aspell
+    --enable-pkgdatadir=$out/lib/aspell
+  );
+'';
+```
+
+This snipped evaluates the $out part as part of the build script and passed the correct store path to configure.
