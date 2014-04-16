@@ -1,38 +1,18 @@
-From: "bluescreen303" <bluescreen303@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Provide better defaults for packages with plugins or useful hints
-Date: Wed, 16 Apr 2014 16:51:27 +0000
-Message-ID: <2021.c40623239@nixpkgs.nixlore.dev>
+Date: Wed, 16 Apr 2014 16:56:38 +0000
+Message-ID: <2021.c40623827@nixpkgs.nixlore.dev>
 In-Reply-To: <2021@nixpkgs.nixlore.dev>
 References: <2021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2021#issuecomment-40623239
-X-GitHub-Login: bluescreen303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2021#issuecomment-40623827
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Kirill Elagin notifications@github.com writes:
+@bluescreen303 How do they work now? No need to build every package flavour with every library flavour. Every package flavour has exactly one dependency on the library of particular flavour (that is, in the worst case each package flavour will pull one flavour of a library, and this flavour of a library will, probably, pull some other library but again just one flavour).
+If you are using a custom flavour of the package, you build it yourself; if it pulls a custom flavour of a library, you build it yourself.
 
-> Ah, found it. `makeOverridable` in `lib/customisation.nix`.
-> I see a major drawback with this: having to specify `makeOverridable`
-> each time when we want virtually any derivation to be overridable in
-> this manner. Looks like making all the derivations overridable by
-> default is a good thing to do.
-> 
-> Speaking abut binary cache, there are two options:
-> 1. Make Hydra (or whatever is responsible for this) recognise this special attribute `flavours`.
-
-How would flavoured libraries work with this scenario?
-Say I have 2 flavours of QT. Should hydra build every qt-using
-application using both flavours as well? In that case stuff will get
-exponentially out-of-hand really fast :)
-
-> 1. Manually add all the flavours to `all-packages.nix` with some bogus names just to have them built.
-> 
-> Option number two sucks, obviously.
-> 
-> ---
-> 
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/issues/2021#issuecomment-40621857
+That's exactly what's happening right now.
