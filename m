@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python ecosystem improvements (placeholder issue)
-Date: Tue, 15 Apr 2014 16:49:53 +0000
-Message-ID: <1819.c40505579@nixpkgs.nixlore.dev>
-In-Reply-To: <1819@nixpkgs.nixlore.dev>
-References: <1819@nixpkgs.nixlore.dev>
+Subject: Re: Xorg fails to run by default when run under KVM
+Date: Wed, 16 Apr 2014 13:50:14 +0000
+Message-ID: <1994.c40600582@nixpkgs.nixlore.dev>
+In-Reply-To: <1994@nixpkgs.nixlore.dev>
+References: <1994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1819#issuecomment-40505579
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1994#issuecomment-40600582
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For some todos, if more then one line is needed to describe what's needed to be done (and if some discussion is needed).
+Can you test this patch and verify that it fixes the issue? http://sprunge.us/WQTZ
