@@ -1,15 +1,20 @@
-From: "ocharles" <ocharles@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell-fay haskell-fayBase
-Date: Wed, 16 Apr 2014 18:24:03 +0000
-Message-ID: <2294.c40633977@nixpkgs.nixlore.dev>
-In-Reply-To: <2294@nixpkgs.nixlore.dev>
-References: <2294@nixpkgs.nixlore.dev>
+Subject: Transmission-gtk fail
+Date: Wed, 16 Apr 2014 18:25:12 +0000
+Message-ID: <2295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2294#issuecomment-40633977
-X-GitHub-Login: ocharles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2295
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like fay doesn't know where to look for fay-base - it's only searching in the fay installation directory. Maybe it's worth dragging in @bergmark and the rest of those smart Fay folks to see if they have any suggestions :)
+Trying to open "open dialog" to choose file and `transmission-gtk` falls with
+`(.transmission-gtk-wrapped:6677): GLib-GIO-CRITICAL **: g_settings_schema_source_lookup: assertion 'source != NULL' failed`
+
+`(.transmission-gtk-wrapped:6677): GLib-GIO-ERROR **: No GSettings schemas are installed on the system`
+`[1]    6677 trace trap  transmission-gtk`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/2295
