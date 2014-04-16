@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] tracker, licenses.cc-by-30, gnome-user-docs, upgrade sushi, gnome-keyring service, gnome-user-share, gnome-tweak-tool, gnome-shell-extensions, xdg-user-dirs
-Date: Wed, 16 Apr 2014 13:03:17 +0000
-Message-ID: <2185.c40595704@nixpkgs.nixlore.dev>
-In-Reply-To: <2185@nixpkgs.nixlore.dev>
-References: <2185@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ffmpeg 2.1.4 -> 2.2.1
+Date: Wed, 16 Apr 2014 13:28:44 +0000
+Message-ID: <2290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2185#issuecomment-40595704
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2290
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added xdg-user-dirs to let tracker and the places indicator extension find user dirs.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2290
+base-commit: edee246684429eb9efea25b38c17cc37ad010ad8
