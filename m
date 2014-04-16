@@ -1,24 +1,27 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ghc-7.4.2 source tarball in Nix cache has the wrong checksum
-Date: Wed, 16 Apr 2014 00:54:45 +0000
-Message-ID: <2286@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bitcoin: Update from 0.8.6 -> 0.9.1
+Date: Wed, 16 Apr 2014 03:33:05 +0000
+Message-ID: <2287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2286
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2287
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-repairing path(s) `/nix/store/z0ap1qmsk29hqv2lidsgqfmmfpp0vvqb-ghc-7.4.2-src.tar.bz2'
-
-trying http://tarballs.nixos.org/sha256/0vc3zmxqi4gflssmj35n5c8idbvyrhd88abi50whbirwlf4i5vpj
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100   797  100   797    0     0   2909      0 --:--:-- --:--:-- --:--:--  2908
-output path `/nix/store/z0ap1qmsk29hqv2lidsgqfmmfpp0vvqb-ghc-7.4.2-src.tar.bz2' should have sha256 hash `0vc3zmxqi4gflssmj35n5c8idbvyrhd88abi50whbirwlf4i5vpj', instead has `14agc12izsyxmp4919g8lx1z03iq6npqyig9g3p40q2cn04rnww8'
-```
+Changes:
+- The download URL seems to have changed
+- The source tarball is now actually inside the downloaded tarball
+- The build system changed from qmake to autotools
+- Added new dependencies
+- Bitcoin now requires db48 during ./configure in order to keep wallet compatibility between systems. nixpkgs was using db53 before, so **I'm not sure what effect this will have on bitcoin wallets of existing Nix systems... they may even become unreadable**
+- Fixed boost detection in ./configure by providing direct path to derivation
+- I also had to fix a bug in qrencode which caused a build failure in bitcoin, see bitcoin/bitcoin#3307 for details
+- Enabled tests
+- Worked around one of the tests needing to write to $HOME (which fails in chroot builds)
+- Enabled parallel building
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/2286
+GitHub: https://github.com/NixOS/nixpkgs/pull/2287
+base-commit: e572b5c10444b7bb5339260359349e1069df486d
