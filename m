@@ -1,20 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Transmission-gtk fail
-Date: Wed, 16 Apr 2014 18:25:12 +0000
-Message-ID: <2295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Change aspell configure to use $out/lib/aspell
+Date: Wed, 16 Apr 2014 18:59:14 +0000
+Message-ID: <2282.merged.1397674754@nixpkgs.nixlore.dev>
+In-Reply-To: <2282@nixpkgs.nixlore.dev>
+References: <2282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2295
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2282
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Trying to open "open dialog" to choose file and `transmission-gtk` falls with
-`(.transmission-gtk-wrapped:6677): GLib-GIO-CRITICAL **: g_settings_schema_source_lookup: assertion 'source != NULL' failed`
-
-`(.transmission-gtk-wrapped:6677): GLib-GIO-ERROR **: No GSettings schemas are installed on the system`
-`[1]    6677 trace trap  transmission-gtk`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/2295
+Merged into master as 5776dc458f425f33757b88cff907c703729b0332.
