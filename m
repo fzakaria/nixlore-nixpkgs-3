@@ -1,34 +1,38 @@
 From: "Luca Bruno" <lucabru@src.gnome.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] transmission-remote-gtk: fix gsettings schemas
-Date: Thu, 17 Apr 2014 11:43:30 +0000
-Message-ID: <2300.patch.64d4b9c3de1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] gnumeric: fix gsettings schemas
+Date: Thu, 17 Apr 2014 11:43:31 +0000
+Message-ID: <2300.patch.8dbdebb50f7d@nixpkgs.nixlore.dev>
 In-Reply-To: <2300@nixpkgs.nixlore.dev>
 References: <2300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2300/commits/64d4b9c3de1bd6093d986a7d568379e712d6683b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2300/commits/8dbdebb50f7d5c5e09017fcc17aa4a75f7614483
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/p2p/transmission-remote-gtk/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/office/gnumeric/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/p2p/transmission-remote-gtk/default.nix b/pkgs/applications/networking/p2p/transmission-remote-gtk/default.nix
-index 5403f6e31561..968aba20754a 100644
---- a/pkgs/applications/networking/p2p/transmission-remote-gtk/default.nix
-+++ b/pkgs/applications/networking/p2p/transmission-remote-gtk/default.nix
-@@ -11,9 +11,9 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ makeWrapper pkgconfig intltool gtk3 json_glib curl ];
+diff --git a/pkgs/applications/office/gnumeric/default.nix b/pkgs/applications/office/gnumeric/default.nix
+index 0ae27e322b7c..014aa5bf0fd2 100644
+--- a/pkgs/applications/office/gnumeric/default.nix
++++ b/pkgs/applications/office/gnumeric/default.nix
+@@ -20,9 +20,12 @@ stdenv.mkDerivation rec {
+     goffice gtk3 makeWrapper
+   ];
  
 -  postInstall = ''
+-    wrapProgram "$out"/bin/gnumeric-* \
+-      --prefix XDG_DATA_DIRS : "${gtk3}/share:${gnome_icon_theme}/share"
 +  preFixup = ''
-     wrapProgram "$out/bin/transmission-remote-gtk" \
--      --prefix XDG_DATA_DIRS : "${gtk3}/share"
-+      --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH"
++    for f in "$out"/bin/gnumeric-*; do
++      wrapProgram $f \
++        --prefix XDG_DATA_DIRS : "$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH"
++    done
++    rm $out/share/icons/hicolor/icon-theme.cache
    '';
  
-   meta = {
+   meta = with stdenv.lib; {
