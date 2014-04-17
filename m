@@ -1,15 +1,15 @@
-From: "bluescreen303" <bluescreen303@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitcoin: Update from 0.8.6 -> 0.9.1
-Date: Thu, 17 Apr 2014 18:46:23 +0000
-Message-ID: <2287.closed.1397760383@nixpkgs.nixlore.dev>
-In-Reply-To: <2287@nixpkgs.nixlore.dev>
-References: <2287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update nvidia to version 334.21 and Fix
+Date: Thu, 17 Apr 2014 20:58:42 +0000
+Message-ID: <2140.c40761936@nixpkgs.nixlore.dev>
+In-Reply-To: <2140@nixpkgs.nixlore.dev>
+References: <2140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2287
-X-GitHub-Login: bluescreen303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2140#issuecomment-40761936
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Fixed by 5a3fa7f88f2fe10eddecb708b0b9c559eda841b4
