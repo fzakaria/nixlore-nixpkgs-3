@@ -1,47 +1,23 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "bergmark" <bergmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/grahite-service: mkdir -m => mkdir && chmod
-Date: Thu, 17 Apr 2014 14:07:06 +0000
-Message-ID: <2301.patch.705dd70b32e2@nixpkgs.nixlore.dev>
-In-Reply-To: <2301@nixpkgs.nixlore.dev>
-References: <2301@nixpkgs.nixlore.dev>
+Subject: Re: haskell-fay haskell-fayBase
+Date: Thu, 17 Apr 2014 15:09:44 +0000
+Message-ID: <2294.c40724720@nixpkgs.nixlore.dev>
+In-Reply-To: <2294@nixpkgs.nixlore.dev>
+References: <2294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2301/commits/705dd70b32e2764ae8489a286afce896d48ebe93
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2294#issuecomment-40724720
+X-GitHub-Login: bergmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mkdir -m will only set the permissions if it *creates* the directory.
-Existing directories, with possibly wrong permissions, will not be
-updated.
+The reason they are separate packages is because if you write a fay package and put fay in your `build-depends` you will pull in the dependency on base which will cause name clashes with fay's Prelude etc when type checking.
 
-Use explicit chmod so permissions will always be correct.
----
- nixos/modules/services/monitoring/graphite.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+We use a heuristic (ie. ugly hack) to determine where fay package sources are located based on fay's installation directory. This works for standard cabal setups but a lot of distros trying to re-package fay has had this problem. We can't solve this by using Paths modules since fay would then need a reverse dependency on all fay packages.
 
-diff --git a/nixos/modules/services/monitoring/graphite.nix b/nixos/modules/services/monitoring/graphite.nix
-index abdaf6ec2968..d543d15b34e1 100644
---- a/nixos/modules/services/monitoring/graphite.nix
-+++ b/nixos/modules/services/monitoring/graphite.nix
-@@ -194,7 +194,8 @@ in {
-         cfg.carbon.rewriteRules
-       ];
-       preStart = ''
--        mkdir -m 0700 -p ${cfg.dataDir}/whisper
-+        mkdir -p ${cfg.dataDir}/whisper
-+        chmod 0700 ${cfg.dataDir}/whisper
-         chown -R graphite:graphite ${cfg.dataDir}
-       '';
-     };
-@@ -254,7 +255,8 @@ in {
-       };
-       preStart = ''
-         if ! test -e ${dataDir}/db-created; then
--          mkdir -m 0700 -p ${dataDir}/{whisper/,log/webapp/}
-+          mkdir -p ${dataDir}/{whisper/,log/webapp/}
-+          chmod 0700 ${dataDir}/{whisper/,log/webapp/}
- 
-           # populate database
-           ${pkgs.python27Packages.graphite_web}/bin/manage-graphite.py syncdb --noinput
+Is this a new problem for nix? This part of Fay hasn't changed since we split out fay-base over a year ago so either it's always been broken or there has been some change in where nix installs things.
+
+Passing `--package-conf` probably won't help, but using `--base-path` might.
+
+This might improve with Cabal 1.20, but for now either use `--base-path` or patch fay so you can configure a custom `resolvePackage` function.
