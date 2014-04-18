@@ -1,50 +1,69 @@
 From: "Luca Bruno" <lucabru@src.gnome.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/21] grilo: enable grl-net
-Date: Fri, 18 Apr 2014 23:27:01 +0000
-Message-ID: <2315.patch.0f74c36e3bff@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/21] grilo-plugins: new package
+Date: Fri, 18 Apr 2014 23:27:02 +0000
+Message-ID: <2315.patch.7de8a89c9a06@nixpkgs.nixlore.dev>
 In-Reply-To: <2315@nixpkgs.nixlore.dev>
 References: <2315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2315/commits/0f74c36e3bffd572df0d66d932d432c882b772c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2315/commits/7de8a89c9a06d1e7d94ed46df13108692b6f04ba
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/core/grilo/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+A collection of plugins for the Grilo framework
 
-diff --git a/pkgs/desktops/gnome-3/core/grilo/default.nix b/pkgs/desktops/gnome-3/core/grilo/default.nix
-index 3f7af667ca5e..6f1bfbbcfe94 100644
---- a/pkgs/desktops/gnome-3/core/grilo/default.nix
-+++ b/pkgs/desktops/gnome-3/core/grilo/default.nix
-@@ -1,4 +1,5 @@
--{ stdenv, fetchurl, pkgconfig, file, intltool, glib, libxml2, gnome3, gobjectIntrospection }:
-+{ stdenv, fetchurl, pkgconfig, file, intltool, glib
-+, libxml2, gnome3, gobjectIntrospection, libsoup }:
+https://wiki.gnome.org/action/show/Projects/Grilo
+---
+ .../gnome-3/core/grilo-plugins/default.nix    | 27 +++++++++++++++++++
+ pkgs/desktops/gnome-3/default.nix             |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/desktops/gnome-3/core/grilo-plugins/default.nix
+
+diff --git a/pkgs/desktops/gnome-3/core/grilo-plugins/default.nix b/pkgs/desktops/gnome-3/core/grilo-plugins/default.nix
+new file mode 100644
+index 000000000000..a8a1c244767c
+--- /dev/null
++++ b/pkgs/desktops/gnome-3/core/grilo-plugins/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv, fetchurl, pkgconfig, file, intltool, glib, sqlite
++, gnome3, libxml2, gupnp, gssdp, lua5, liboauth, gupnp_av
++, gmime, json_glib, avahi, tracker, itstool }:
++
++stdenv.mkDerivation rec {
++  name = "grilo-plugins-0.2.12";
++
++  src = fetchurl {
++    url = "mirror://gnome/sources/grilo-plugins/0.2/${name}.tar.xz";
++    sha256 = "15bed8a633c81b251920ab677d455433e641388f605277ca88e549cc89012b48";
++  };
++
++  installFlags = [ "GRL_PLUGINS_DIR=$(out)/lib/grilo-0.2" ];
++
++  buildInputs = [ pkgconfig gnome3.grilo libxml2 gupnp gssdp gnome3.libgdata
++                  lua5 liboauth gupnp_av sqlite gnome3.gnome_online_accounts
++                  gnome3.totem-pl-parser gnome3.rest gmime json_glib
++                  avahi gnome3.libmediaart tracker intltool itstool ];
++
++  meta = with stdenv.lib; {
++    homepage = https://wiki.gnome.org/action/show/Projects/Grilo;
++    description = "A collection of plugins for the Grilo framework";
++    maintainers = with maintainers; [ lethalman ];
++    license = licenses.lgpl2;
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/desktops/gnome-3/default.nix b/pkgs/desktops/gnome-3/default.nix
+index 0e6f2a93918e..7f3e6464e010 100644
+--- a/pkgs/desktops/gnome-3/default.nix
++++ b/pkgs/desktops/gnome-3/default.nix
+@@ -96,6 +96,8 @@ rec {
  
- stdenv.mkDerivation rec {
-   name = "grilo-0.2.10";
-@@ -8,16 +9,17 @@ stdenv.mkDerivation rec {
-     sha256 = "559a2470fe541b0090bcfdfac7a33e92dba967727bbab6d0eca70e5636a77b25";
-   };
+   grilo = callPackage ./core/grilo { };
  
--  configureFlags = [ "--enable-grl-pls" ];
-+  configureFlags = [ "--enable-grl-pls" "--enable-grl-net" ];
++  grilo-plugins = callPackage ./core/grilo-plugins { };
++
+   gsettings_desktop_schemas = callPackage ./core/gsettings-desktop-schemas { };
  
-   preConfigure = ''
--    for f in src/Makefile.in libs/pls/Makefile.in; do
-+    for f in src/Makefile.in libs/pls/Makefile.in libs/net/Makefile.in; do
-        substituteInPlace $f --replace @INTROSPECTION_GIRDIR@ "$out/share/gir-1.0/"
-        substituteInPlace $f --replace @INTROSPECTION_TYPELIBDIR@ "$out/lib/girepository-1.0"
-     done
-   '';
- 
--  buildInputs = [ pkgconfig file intltool glib libxml2 gnome3.totem-pl-parser gobjectIntrospection ];
-+  buildInputs = [ pkgconfig file intltool glib libxml2 libsoup
-+                  gnome3.totem-pl-parser gobjectIntrospection ];
- 
-   meta = with stdenv.lib; {
-     homepage = https://wiki.gnome.org/action/show/Projects/Grilo;
+   gtksourceview = callPackage ./core/gtksourceview { };
