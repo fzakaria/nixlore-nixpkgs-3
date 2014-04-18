@@ -1,44 +1,49 @@
 From: "Luca Bruno" <lucabru@src.gnome.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/21] grilo: enable gobject introspection
-Date: Fri, 18 Apr 2014 23:26:58 +0000
-Message-ID: <2315.patch.91468a3ffa0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/21] gnome3: prioritize nautilus when opening inode/directory
+Date: Fri, 18 Apr 2014 23:26:59 +0000
+Message-ID: <2315.patch.a4ef8dd63403@nixpkgs.nixlore.dev>
 In-Reply-To: <2315@nixpkgs.nixlore.dev>
 References: <2315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2315/commits/91468a3ffa0a54b8a8442897a6ab594ad176d753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2315/commits/a4ef8dd63403f5f1b77b24bc5ef26fcefb6fbcd3
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/core/grilo/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ .../services/x11/desktop-managers/gnome3.nix        | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/grilo/default.nix b/pkgs/desktops/gnome-3/core/grilo/default.nix
-index 2a7f270300a4..3f7af667ca5e 100644
---- a/pkgs/desktops/gnome-3/core/grilo/default.nix
-+++ b/pkgs/desktops/gnome-3/core/grilo/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgconfig, file, intltool, glib, libxml2, gnome3 }:
-+{ stdenv, fetchurl, pkgconfig, file, intltool, glib, libxml2, gnome3, gobjectIntrospection }:
+diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
+index 7ed5083e09d8..b1f9737454aa 100644
+--- a/nixos/modules/services/x11/desktop-managers/gnome3.nix
++++ b/nixos/modules/services/x11/desktop-managers/gnome3.nix
+@@ -15,6 +15,16 @@ let
+     in
+       filter (x: !(builtins.elem (pkgName x) ysNames)) xs;
  
- stdenv.mkDerivation rec {
-   name = "grilo-0.2.10";
-@@ -10,7 +10,14 @@ stdenv.mkDerivation rec {
- 
-   configureFlags = [ "--enable-grl-pls" ];
- 
--  buildInputs = [ pkgconfig file intltool glib libxml2 gnome3.totem-pl-parser ];
-+  preConfigure = ''
-+    for f in src/Makefile.in libs/pls/Makefile.in; do
-+       substituteInPlace $f --replace @INTROSPECTION_GIRDIR@ "$out/share/gir-1.0/"
-+       substituteInPlace $f --replace @INTROSPECTION_TYPELIBDIR@ "$out/lib/girepository-1.0"
-+    done
-+  '';
++  # Prioritize nautilus by default when opening directories
++  mimeAppsList = pkgs.writeTextFile {
++    name = "gnome-mimeapps";
++    destination = "/share/applications/mimeapps.list";
++    text = ''
++      [Default Applications]
++      inode/directory=nautilus.desktop
++    '';
++  };
 +
-+  buildInputs = [ pkgconfig file intltool glib libxml2 gnome3.totem-pl-parser gobjectIntrospection ];
+ in {
  
-   meta = with stdenv.lib; {
-     homepage = https://wiki.gnome.org/action/show/Projects/Grilo;
+   options = {
+@@ -66,7 +76,8 @@ in {
+           export XDG_MENU_PREFIX=gnome
+ 
+           # Don't let epiphany depend upon gnome-shell
+-          export XDG_DATA_DIRS=$XDG_DATA_DIRS''${XDG_DATA_DIRS:+:}${pkgs.gnome3.gnome_shell}/share/gsettings-schemas/${pkgs.gnome3.gnome_shell.name}
++          # Override default mimeapps
++          export XDG_DATA_DIRS=$XDG_DATA_DIRS''${XDG_DATA_DIRS:+:}${pkgs.gnome3.gnome_shell}/share/gsettings-schemas/${pkgs.gnome3.gnome_shell.name}:${mimeAppsList}/share
+ 
+           # Let gnome-control-center find gnome-shell search providers
+           export GNOME_SEARCH_PROVIDERS_DIR=${config.system.path}/share/gnome-shell/search-providers/
