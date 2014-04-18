@@ -1,42 +1,44 @@
 From: "Luca Bruno" <lucabru@src.gnome.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/21] xdg-user-dirs: fix finding default directory names
-Date: Fri, 18 Apr 2014 23:26:57 +0000
-Message-ID: <2315.patch.b01a49c14d3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/21] grilo: enable gobject introspection
+Date: Fri, 18 Apr 2014 23:26:58 +0000
+Message-ID: <2315.patch.91468a3ffa0a@nixpkgs.nixlore.dev>
 In-Reply-To: <2315@nixpkgs.nixlore.dev>
 References: <2315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2315/commits/b01a49c14d3e0c8cc1a49d51f61f8d124b39ec30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2315/commits/91468a3ffa0a54b8a8442897a6ab594ad176d753
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/X11/xdg-user-dirs/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/desktops/gnome-3/core/grilo/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/X11/xdg-user-dirs/default.nix b/pkgs/tools/X11/xdg-user-dirs/default.nix
-index bb26c0f46ceb..8829427b79c1 100644
---- a/pkgs/tools/X11/xdg-user-dirs/default.nix
-+++ b/pkgs/tools/X11/xdg-user-dirs/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/grilo/default.nix b/pkgs/desktops/gnome-3/core/grilo/default.nix
+index 2a7f270300a4..3f7af667ca5e 100644
+--- a/pkgs/desktops/gnome-3/core/grilo/default.nix
++++ b/pkgs/desktops/gnome-3/core/grilo/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetchurl, libxslt, docbook_xsl }:
-+{ stdenv, fetchurl, libxslt, docbook_xsl, makeWrapper }:
+-{ stdenv, fetchurl, pkgconfig, file, intltool, glib, libxml2, gnome3 }:
++{ stdenv, fetchurl, pkgconfig, file, intltool, glib, libxml2, gnome3, gobjectIntrospection }:
  
  stdenv.mkDerivation rec {
-   name = "xdg-user-dirs-0.15";
-@@ -8,7 +8,12 @@ stdenv.mkDerivation rec {
-     sha256 = "20b4a751f41d0554bce3e0ce5e8d934be98cc62d48f0b90a894c3e1916552786";
-   };
+   name = "grilo-0.2.10";
+@@ -10,7 +10,14 @@ stdenv.mkDerivation rec {
  
--  buildInputs = [ libxslt docbook_xsl ];
-+  buildInputs = [ libxslt docbook_xsl makeWrapper ];
-+
-+  preFixup = ''
-+    wrapProgram "$out/bin/xdg-user-dirs-update" \
-+      --prefix XDG_CONFIG_DIRS : "$out/etc/xdg"
+   configureFlags = [ "--enable-grl-pls" ];
+ 
+-  buildInputs = [ pkgconfig file intltool glib libxml2 gnome3.totem-pl-parser ];
++  preConfigure = ''
++    for f in src/Makefile.in libs/pls/Makefile.in; do
++       substituteInPlace $f --replace @INTROSPECTION_GIRDIR@ "$out/share/gir-1.0/"
++       substituteInPlace $f --replace @INTROSPECTION_TYPELIBDIR@ "$out/lib/girepository-1.0"
++    done
 +  '';
++
++  buildInputs = [ pkgconfig file intltool glib libxml2 gnome3.totem-pl-parser gobjectIntrospection ];
  
    meta = with stdenv.lib; {
-     homepage = http://freedesktop.org/wiki/Software/xdg-user-dirs;
+     homepage = https://wiki.gnome.org/action/show/Projects/Grilo;
