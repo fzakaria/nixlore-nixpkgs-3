@@ -1,103 +1,91 @@
 From: "Luca Bruno" <lucabru@src.gnome.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/21] gnome3: moved file-roller from desktop/ to apps/
-Date: Fri, 18 Apr 2014 23:26:53 +0000
-Message-ID: <2315.patch.58817053422b@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/21] gnome3: moved gtksourceview from desktop/ to core/
+Date: Fri, 18 Apr 2014 23:26:54 +0000
+Message-ID: <2315.patch.8f1b59189dc8@nixpkgs.nixlore.dev>
 In-Reply-To: <2315@nixpkgs.nixlore.dev>
 References: <2315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2315/commits/58817053422bbaae3b9342e380ccc815806fffb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2315/commits/8f1b59189dc8f919001b298a66870788cfe4697d
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../gnome-3/apps/file-roller/default.nix      | 29 +++++++++++++++++++
- pkgs/desktops/gnome-3/default.nix             |  2 +-
- .../gnome-3/desktop/file-roller/default.nix   | 29 -------------------
- 3 files changed, 30 insertions(+), 30 deletions(-)
- create mode 100644 pkgs/desktops/gnome-3/apps/file-roller/default.nix
- delete mode 100644 pkgs/desktops/gnome-3/desktop/file-roller/default.nix
+ .../gnome-3/core/gtksourceview/default.nix    | 19 +++++++++++++++++++
+ pkgs/desktops/gnome-3/default.nix             |  3 ++-
+ .../gnome-3/desktop/gtksourceview/default.nix | 19 -------------------
+ 3 files changed, 21 insertions(+), 20 deletions(-)
+ create mode 100644 pkgs/desktops/gnome-3/core/gtksourceview/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/desktop/gtksourceview/default.nix
 
-diff --git a/pkgs/desktops/gnome-3/apps/file-roller/default.nix b/pkgs/desktops/gnome-3/apps/file-roller/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/gtksourceview/default.nix b/pkgs/desktops/gnome-3/core/gtksourceview/default.nix
 new file mode 100644
-index 000000000000..41f1fb0097fb
+index 000000000000..900bb2c922bb
 --- /dev/null
-+++ b/pkgs/desktops/gnome-3/apps/file-roller/default.nix
-@@ -0,0 +1,29 @@
-+{ stdenv, fetchurl, glib, pkgconfig, gnome3, intltool, itstool, libxml2, libarchive
-+, attr, bzip2, acl, makeWrapper }:
++++ b/pkgs/desktops/gnome-3/core/gtksourceview/default.nix
+@@ -0,0 +1,19 @@
++{ stdenv, fetchurl, pkgconfig, atk, cairo, glib, gtk3, pango
++, libxml2Python, perl, intltool, gettext }:
 +
 +stdenv.mkDerivation rec {
-+  name = "file-roller-${version}";
-+
-+  majVersion = "3.10";
-+  version = "${majVersion}.2.1";
++  name = "gtksourceview-${version}";
++  version = "3.10.1";
 +
 +  src = fetchurl {
-+    url = "mirror://gnome/sources/file-roller/${majVersion}/${name}.tar.xz";
-+    sha256 = "14374z1yfbjlgpl4k1ih8b35x8kzvh99y22rwwkc2wfz0d0i1qgx";
++    url = "https://download.gnome.org/sources/gtksourceview/3.10/gtksourceview-${version}.tar.xz";
++    sha256 = "008bzfr1s6ywpj8c8qx7495lz9g0ziccwbxg88s0l4dl6bw49piq";
 +  };
 +
-+  # TODO: support nautilus
-+  # it tries to create {nautilus}/lib/nautilus/extensions-3.0/libnautilus-fileroller.so
-+
-+  buildInputs = [ glib pkgconfig gnome3.gtk intltool itstool libxml2 libarchive
-+                  attr bzip2 acl makeWrapper ];
-+
-+  preFixup = ''
-+    wrapProgram "$out/bin/file-roller" \
-+      --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH"
-+  '';
++  buildInputs = [ pkgconfig atk cairo glib gtk3 pango
++                  libxml2Python perl intltool gettext ];
 +
 +  meta = with stdenv.lib; {
 +    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/desktops/gnome-3/default.nix b/pkgs/desktops/gnome-3/default.nix
-index 893e82baec3b..d45b86ccdf27 100644
+index d45b86ccdf27..204c3fa4bf7e 100644
 --- a/pkgs/desktops/gnome-3/default.nix
 +++ b/pkgs/desktops/gnome-3/default.nix
-@@ -145,7 +145,7 @@ rec {
+@@ -96,6 +96,8 @@ rec {
  
- #### Apps (http://ftp.acc.umu.se/pub/GNOME/apps/)
+   gsettings_desktop_schemas = callPackage ./core/gsettings-desktop-schemas { };
  
--  file-roller = callPackage ./desktop/file-roller { };
-+  file-roller = callPackage ./apps/file-roller { };
++  gtksourceview = callPackage ./core/gtksourceview { };
++
+   gucharmap = callPackage ./core/gucharmap { };
  
-   gedit = callPackage ./apps/gedit { };
+   gvfs = pkgs.gvfs.override { gnome = pkgs.gnome3; };
+@@ -151,7 +153,6 @@ rec {
  
-diff --git a/pkgs/desktops/gnome-3/desktop/file-roller/default.nix b/pkgs/desktops/gnome-3/desktop/file-roller/default.nix
+   gnome_desktop = callPackage ./desktop/gnome-desktop { };
+ 
+-  gtksourceview = callPackage ./desktop/gtksourceview { };
+ 
+   # scrollkeeper replacement
+   rarian = callPackage ./desktop/rarian { };
+diff --git a/pkgs/desktops/gnome-3/desktop/gtksourceview/default.nix b/pkgs/desktops/gnome-3/desktop/gtksourceview/default.nix
 deleted file mode 100644
-index 41f1fb0097fb..000000000000
---- a/pkgs/desktops/gnome-3/desktop/file-roller/default.nix
+index 900bb2c922bb..000000000000
+--- a/pkgs/desktops/gnome-3/desktop/gtksourceview/default.nix
 +++ /dev/null
-@@ -1,29 +0,0 @@
--{ stdenv, fetchurl, glib, pkgconfig, gnome3, intltool, itstool, libxml2, libarchive
--, attr, bzip2, acl, makeWrapper }:
+@@ -1,19 +0,0 @@
+-{ stdenv, fetchurl, pkgconfig, atk, cairo, glib, gtk3, pango
+-, libxml2Python, perl, intltool, gettext }:
 -
 -stdenv.mkDerivation rec {
--  name = "file-roller-${version}";
--
--  majVersion = "3.10";
--  version = "${majVersion}.2.1";
+-  name = "gtksourceview-${version}";
+-  version = "3.10.1";
 -
 -  src = fetchurl {
--    url = "mirror://gnome/sources/file-roller/${majVersion}/${name}.tar.xz";
--    sha256 = "14374z1yfbjlgpl4k1ih8b35x8kzvh99y22rwwkc2wfz0d0i1qgx";
+-    url = "https://download.gnome.org/sources/gtksourceview/3.10/gtksourceview-${version}.tar.xz";
+-    sha256 = "008bzfr1s6ywpj8c8qx7495lz9g0ziccwbxg88s0l4dl6bw49piq";
 -  };
 -
--  # TODO: support nautilus
--  # it tries to create {nautilus}/lib/nautilus/extensions-3.0/libnautilus-fileroller.so
--
--  buildInputs = [ glib pkgconfig gnome3.gtk intltool itstool libxml2 libarchive
--                  attr bzip2 acl makeWrapper ];
--
--  preFixup = ''
--    wrapProgram "$out/bin/file-roller" \
--      --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH"
--  '';
+-  buildInputs = [ pkgconfig atk cairo glib gtk3 pango
+-                  libxml2Python perl intltool gettext ];
 -
 -  meta = with stdenv.lib; {
 -    platforms = platforms.linux;
