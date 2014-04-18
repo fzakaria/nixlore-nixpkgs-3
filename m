@@ -1,15 +1,15 @@
-From: "christianlask" <christianlask@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge branch 'pamixer'
-Date: Fri, 18 Apr 2014 14:12:02 +0000
-Message-ID: <2313.patch.25f7565657d2@nixpkgs.nixlore.dev>
-In-Reply-To: <2313@nixpkgs.nixlore.dev>
-References: <2313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild: changed $SHELL to /bin/sh
+Date: Fri, 18 Apr 2014 14:14:05 +0000
+Message-ID: <2312.c40811395@nixpkgs.nixlore.dev>
+In-Reply-To: <2312@nixpkgs.nixlore.dev>
+References: <2312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2313/commits/25f7565657d267d9f566c215d77216cfc719e789
-X-GitHub-Login: christianlask
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2312#issuecomment-40811395
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 25f7565657d267d9f566c215d77216cfc719e789 is a merge and has no patch of its own.]
+Fixed in 5c62d3d26b07bb78ec92aec69e99dbee542f5e9d.
