@@ -1,37 +1,63 @@
 From: "Luca Bruno" <lucabru@src.gnome.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/21] tracker: downgrade to 0.16
-Date: Fri, 18 Apr 2014 23:27:08 +0000
-Message-ID: <2315.patch.74223e3d2f54@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/21] gfbgraph: new package
+Date: Fri, 18 Apr 2014 23:27:09 +0000
+Message-ID: <2315.patch.3c76ece85bb2@nixpkgs.nixlore.dev>
 In-Reply-To: <2315@nixpkgs.nixlore.dev>
 References: <2315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2315/commits/74223e3d2f54214759bf9d5f9c27bc47515dff87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2315/commits/3c76ece85bb2cc9764eedbbff450892ea5542dce
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+GLib/GObject wrapper for the Facebook Graph API
 ---
- pkgs/desktops/gnome-3/core/tracker/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/desktops/gnome-3/default.nix             |  2 ++
+ .../gnome-3/misc/gfbgraph/default.nix         | 23 +++++++++++++++++++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/desktops/gnome-3/misc/gfbgraph/default.nix
 
-diff --git a/pkgs/desktops/gnome-3/core/tracker/default.nix b/pkgs/desktops/gnome-3/core/tracker/default.nix
-index 6ac3592f6bfd..dbae108d2e96 100644
---- a/pkgs/desktops/gnome-3/core/tracker/default.nix
-+++ b/pkgs/desktops/gnome-3/core/tracker/default.nix
-@@ -8,11 +8,11 @@
- , libpng, libexif, libgsf, libuuid, bzip2 }:
+diff --git a/pkgs/desktops/gnome-3/default.nix b/pkgs/desktops/gnome-3/default.nix
+index ee8633a7a671..c2952d0bab86 100644
+--- a/pkgs/desktops/gnome-3/default.nix
++++ b/pkgs/desktops/gnome-3/default.nix
+@@ -167,6 +167,8 @@ rec {
  
- stdenv.mkDerivation rec {
--  name = "tracker-1.0.0";
-+  name = "tracker-0.16.4";
+ #### Misc -- other packages on http://ftp.gnome.org/pub/GNOME/sources/
  
-   src = fetchurl {
--    url = "mirror://gnome/sources/tracker/1.0/${name}.tar.xz";
--    sha256 = "a1d033faf2c78f0e239f3c2c961b96623c9a7dabd938c08e3f5660bd70f54ba2";
-+    url = "mirror://gnome/sources/tracker/0.16/${name}.tar.xz";
-+    sha256 = "9c2f50839c2b8b352ab9a022597ef985c1900e6286c0c3bcb7a64da39dbb3580";
-   };
++  gfbgraph = callPackage ./misc/gfbgraph { };
++
+   goffice = callPackage ./misc/goffice { };
  
-   propagatedUserEnvPkgs = [ gnome3.gnome_themes_standard ];
+   gitg = callPackage ./misc/gitg { };
+diff --git a/pkgs/desktops/gnome-3/misc/gfbgraph/default.nix b/pkgs/desktops/gnome-3/misc/gfbgraph/default.nix
+new file mode 100644
+index 000000000000..ee8259af8d61
+--- /dev/null
++++ b/pkgs/desktops/gnome-3/misc/gfbgraph/default.nix
+@@ -0,0 +1,23 @@
++{ stdenv, intltool, fetchurl, pkgconfig, glib
++, gnome3, libsoup, json_glib }:
++
++stdenv.mkDerivation rec {
++  name = "gfbgraph-0.2";
++
++  src = fetchurl {
++    url = "mirror://gnome/sources/gfbgraph/0.2/${name}.tar.xz";
++    sha256 = "534ca84920445b9d89e2480348eedde3ce950db3628ae0a79703e8f2d52fa724";
++  };
++
++  buildInputs = [ pkgconfig glib libsoup gnome3.gnome_online_accounts
++                  json_glib gnome3.rest ];
++
++  enableParallelBuilding = true;
++
++  meta = with stdenv.lib; {
++    description = "GLib/GObject wrapper for the Facebook Graph API";
++    maintainers = with maintainers; [ lethalman ];
++    license = licenses.lgpl2;
++    platforms = platforms.linux;
++  };
++}
