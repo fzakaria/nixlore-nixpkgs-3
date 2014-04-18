@@ -1,22 +1,21 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacs-24.3 fails to build on darwin
-Date: Fri, 18 Apr 2014 18:53:32 +0000
-Message-ID: <2208.c40834287@nixpkgs.nixlore.dev>
-In-Reply-To: <2208@nixpkgs.nixlore.dev>
-References: <2208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Dillo: new package (and other things)
+Date: Fri, 18 Apr 2014 22:01:46 +0000
+Message-ID: <2303.c40848433@nixpkgs.nixlore.dev>
+In-Reply-To: <2303@nixpkgs.nixlore.dev>
+References: <2303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2208#issuecomment-40834287
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2303#issuecomment-40848433
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, I've dived down deep into this problem, and it has to do with using `clang-wrapper-wrapper-3.3` instead of `/usr/bin/clang`.  Mainly:
-- `clang-wrapper.sh` is passing `--sysroot=/var/empty`.
-- This ultimately gets turned into the linker argument `-syslibroot /var/empty`.
-- `ld-wrapper.sh` is raising an error about impure paths when it sees `/var/empty`.
+They are unrelated.
 
-I tried removing the error check from `ld-wrapper.sh`, and then the error turned into `Couldn't find -lSystem`.
+I updated mpv according to the latest 'stable' version and pulled a request for mpv only (https://github.com/NixOS/nixpkgs/pull/2154). 
 
-It looks like the wrapper needs more work, and the Emacs build seems like it's a good test of its completeness.
+Then, I created a 'dillo' branch on my local repo, but when I tried to pull it, my mpv update was pulled too.
+
+Well, can you explain to me how can I do force-push? I have little skills on git.
