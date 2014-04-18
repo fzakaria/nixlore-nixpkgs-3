@@ -1,15 +1,16 @@
-From: "svanderburg" <svanderburg@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix missing su in steam chrootenv
-Date: Fri, 18 Apr 2014 11:16:34 +0000
-Message-ID: <2307.merged.1397819794@nixpkgs.nixlore.dev>
-In-Reply-To: <2307@nixpkgs.nixlore.dev>
-References: <2307@nixpkgs.nixlore.dev>
+Subject: Jenkins test fails
+Date: Fri, 18 Apr 2014 12:55:47 +0000
+Message-ID: <2308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2307
-X-GitHub-Login: svanderburg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2308
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a03d5b3a903d01e423c0beaab32a5a0b7b17e1a.
+The Jenkins test fails pretty consistently: http://hydra.nixos.org/job/nixos/trunk/tests.jenkins.x86_64-linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/2308
