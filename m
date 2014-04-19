@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] MPV: updating to stable version 0.3.7
-Date: Sat, 19 Apr 2014 15:22:37 +0000
-Message-ID: <2154.c40872101@nixpkgs.nixlore.dev>
-In-Reply-To: <2154@nixpkgs.nixlore.dev>
-References: <2154@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] drop my maintainship of orc and vala
+Date: Sat, 19 Apr 2014 15:23:51 +0000
+Message-ID: <2320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2154#issuecomment-40872101
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2320
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will test it before a full re-submti - there is a lua-related bug I am investigating (https://github.com/NixOS/nixpkgs/issues/1949).
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2320
+base-commit: 3ccf99037210bbd62b2fe597a43fa679c5e7c329
