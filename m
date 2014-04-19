@@ -1,15 +1,15 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drop my maintainship of orc and vala
-Date: Sat, 19 Apr 2014 18:55:24 +0000
-Message-ID: <2320.merged.1397933724@nixpkgs.nixlore.dev>
-In-Reply-To: <2320@nixpkgs.nixlore.dev>
-References: <2320@nixpkgs.nixlore.dev>
+Subject: Re: monitor.nixos.org doesn't work
+Date: Sat, 19 Apr 2014 20:19:23 +0000
+Message-ID: <2319.c40879593@nixpkgs.nixlore.dev>
+In-Reply-To: <2319@nixpkgs.nixlore.dev>
+References: <2319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2320
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2319#issuecomment-40879593
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 805ec7e54a2b8422835f527ab0e762082e5f1da0.
+Hm, it worked for me yesterday. Anyway, there is an issue tracker here: https://github.com/phreedom/nixpkgs-monitor/issues
