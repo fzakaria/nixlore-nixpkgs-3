@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild: changed $SHELL to /bin/sh
-Date: Sat, 19 Apr 2014 20:23:32 +0000
-Message-ID: <2312.c40879676@nixpkgs.nixlore.dev>
-In-Reply-To: <2312@nixpkgs.nixlore.dev>
-References: <2312@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fix typo in doc
+Date: Sat, 19 Apr 2014 21:01:08 +0000
+Message-ID: <2322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2312#issuecomment-40879676
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2322
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2322
+base-commit: 4160e659314ae7cff7534ddac3ab5fdb1483e18f
