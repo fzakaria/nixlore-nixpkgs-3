@@ -1,214 +1,63 @@
 From: "Emery Hemingway" <emery@vfemail.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] unbound: update from 1.4.21 to 1.4.22, service from Upstart to systemd
-Date: Sun, 20 Apr 2014 15:18:31 +0000
-Message-ID: <2335.patch.41ba21de763f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] unbound: string license to stdenv, less activationScripts
+Date: Sun, 20 Apr 2014 15:18:32 +0000
+Message-ID: <2335.patch.3c9ee643be3b@nixpkgs.nixlore.dev>
 In-Reply-To: <2335@nixpkgs.nixlore.dev>
 References: <2335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2335/commits/41ba21de763fddd475bfe247e27d24abe9b82ad6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2335/commits/3c9ee643be3b1818f816c323ee68e14fcb4cc9b6
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/maintainers.nix                           |   2 +-
- nixos/modules/services/networking/unbound.nix | 103 ++++++++----------
- pkgs/tools/networking/unbound/default.nix     |   9 +-
- 3 files changed, 52 insertions(+), 62 deletions(-)
+ nixos/modules/services/networking/unbound.nix | 8 +++-----
+ pkgs/tools/networking/unbound/default.nix     | 4 ++--
+ 2 files changed, 5 insertions(+), 7 deletions(-)
 
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index 78355eff0045..dffcc0fdf0f3 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -28,7 +28,7 @@
-   coroa = "Jonas Hörsch <jonas@chaoflow.net>";
-   edwtjo = "Edward Tjörnhammar <ed@cflags.cc>";
-   eelco = "Eelco Dolstra <eelco.dolstra@logicblox.com>";
--  emery = "Emery Hemingawy <emery@vfemail.net>";
-+  emery = "Emery Hemingway <emery@vfemail.net>";
-   ertes = "Ertugrul Söylemez <ertesx@gmx.de>";
-   falsifian = "James Cook <james.cook@utoronto.ca>";
-   garbas = "Rok Garbas <rok@garbas.si>";
 diff --git a/nixos/modules/services/networking/unbound.nix b/nixos/modules/services/networking/unbound.nix
-index 30ce4b49fa8d..c8a2e6736b49 100644
+index c8a2e6736b49..bf226664104f 100644
 --- a/nixos/modules/services/networking/unbound.nix
 +++ b/nixos/modules/services/networking/unbound.nix
-@@ -18,25 +18,25 @@ let
-     "forward-zone:\n  name: .\n" +
-     concatMapStrings (x: "  forward-addr: ${x}\n") cfg.forwardAddresses;
- 
--  confFile = pkgs.writeText "unbound.conf"
--    ''
--      server:
--        directory: "${stateDir}"
--        username: ${username}
--        # make sure unbound can access entropy from inside the chroot.
--        # e.g. on linux the use these commands (on BSD, devfs(8) is used):
--        #      mount --bind -n /dev/random /etc/unbound/dev/random
--        # and  mount --bind -n /dev/log /etc/unbound/dev/log
--        chroot: "${stateDir}"
--        # logfile: "${stateDir}/unbound.log"  #uncomment to use logfile.
--        pidfile: "${stateDir}/unbound.pid"
--        verbosity: 1      # uncomment and increase to get more logging.
--        # listen on all interfaces, answer queries from the local subnet.
-+  confFile = pkgs.writeText "unbound.conf" ''
-+    server:
-+      directory: "${stateDir}"
-+      username: ${username}
-+      # make sure unbound can access entropy from inside the chroot.
-+      # e.g. on linux the use these commands (on BSD, devfs(8) is used):
-+      #      mount --bind -n /dev/random /etc/unbound/dev/random
-+      # and  mount --bind -n /dev/log /etc/unbound/dev/log
-+      chroot: "${stateDir}"
-+      # logfile: "${stateDir}/unbound.log"  #uncomment to use logfile.
-+      pidfile: "${stateDir}/unbound.pid"
-+      verbosity: 1      # uncomment and increase to get more logging.
-       ${interfaces}
-       ${access}
--      ${forward}
--      ${cfg.extraConfig}
--    '';
-+
-+    ${forward}
-+
-+    ${cfg.extraConfig}
-+  '';
- 
- in
- 
-@@ -45,73 +45,62 @@ in
-   ###### interface
- 
-   options = {
--
-     services.unbound = {
+@@ -49,9 +49,7 @@ in
  
        enable = mkOption {
--        default = false;
--        description = "
--          Whether to enable the Unbound domain name server.
--        ";
-+	default = false;
-+	description = "
-+	  Whether to enable the Unbound domain name server.
-+	";
+ 	default = false;
+-	description = "
+-	  Whether to enable the Unbound domain name server.
+-	";
++	description = "Whether to enable the Unbound domain name server.";
        };
  
        allowedAccess = mkOption {
--        default = ["127.0.0.0/24"];
--        description = "
--          What networks are allowed to use us as a resolver.
--        ";
-+	default = ["127.0.0.0/24"];
-+	description = "What networks are allowed to use unbound as a resolver.";
-       };
- 
-       interfaces = mkOption {
--        default = [ "127.0.0.0" "::1" ];
--        description = "
--          What addresses the server should listen to.
--        ";
-+	default = [ "127.0.0.1" "::1" ];
-+	description = "What addresses the server should listen on.";
-       };
- 
-       forwardAddresses = mkOption {
--        default = [ ];
--        description = "
--          What servers to forward the queries to.
--        ";
-+	default = [ ];
-+	description = "What servers to forward queries to.";
-       };
- 
-       extraConfig = mkOption {
--        default = "";
--        description = "
--          Extra unbound config
--        ";
-+	default = "";
-+	description = "Extra lines of unbound config.";
-       };
- 
+@@ -87,10 +85,10 @@ in
+       name = username;
+       uid = config.ids.uids.unbound;
+       description = "unbound daemon user";
++      home = statedir;
++      createHome = true;
      };
+ 
+-    system.activationScripts.unbound = "${pkgs.coreutils}/bin/mkdir -p ${stateDir}";
 -
-   };
- 
--
-   ###### implementation
- 
--  config = mkIf config.services.unbound.enable {
--    environment.systemPackages = [ pkgs.unbound ];
-+  config = mkIf cfg.enable {
- 
--    users.extraUsers = singleton
--      { name = username;
--        uid = config.ids.uids.unbound;
--        description = "unbound daemon user";
--        home = "/tmp";
--      };
-+    environment.systemPackages = [ pkgs.unbound ];
- 
--    jobs.unbound =
--      { description = "Unbound name server job";
-+    users.extraUsers = singleton {
-+      name = username;
-+      uid = config.ids.uids.unbound;
-+      description = "unbound daemon user";
-+    };
- 
--        preStart =
--          ''
--            ${pkgs.coreutils}/bin/mkdir -p ${stateDir}
--          '';
-+    system.activationScripts.unbound = "${pkgs.coreutils}/bin/mkdir -p ${stateDir}";
- 
--        daemonType = "fork";
-+    systemd.services.unbound = {
-+      description="Unbound recursive Domain Name Server";
-+      after = [ "network.target" ];
-+      before = [ "nss-lookup.target" ];
-+      wants = [" nss-lookup.target" ];
-+      wantedBy = [ "multi-user.target" ];
- 
--        exec = "${pkgs.unbound}/sbin/unbound -c ${confFile}";
--      };
-+      path = [ pkgs.unbound ];
-+      serviceConfig.ExecStart = "${pkgs.unbound}/sbin/unbound -d -c ${confFile} -v";
-+    };
- 
-   };
- 
+     systemd.services.unbound = {
+       description="Unbound recursive Domain Name Server";
+       after = [ "network.target" ];
 diff --git a/pkgs/tools/networking/unbound/default.nix b/pkgs/tools/networking/unbound/default.nix
-index d95c5b5f6bb0..96f37812d8b9 100644
+index 96f37812d8b9..376717bbf7a8 100644
 --- a/pkgs/tools/networking/unbound/default.nix
 +++ b/pkgs/tools/networking/unbound/default.nix
-@@ -1,14 +1,14 @@
--{ stdenv, fetchurl, openssl, expat, libevent, ldns }:
-+{ stdenv, fetchurl, openssl, expat, libevent }:
+@@ -15,9 +15,9 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
--  name = "unbound-1.4.21";
-+  name = "unbound-1.4.22";
- 
-   src = fetchurl {
-     url = "http://unbound.net/downloads/${name}.tar.gz";
--    sha256 = "0w09m2rbn688rsk37k5xm3vkk5h2hxhivsr374j7h7vjf9x82bsh";
-+    sha256 = "17yjly9c00zfgbzvllqzjh668a4yk6vrinf47yrcs3hrna0m1bqw";
-   };
-  
--  buildInputs = [openssl expat libevent ldns];
-+  buildInputs = [openssl expat libevent];
- 
-   configureFlags = [ "--with-ssl=${openssl}" "--with-libexpat=${expat}"
-     "--localstatedir=/var" ];
-@@ -17,6 +17,7 @@ stdenv.mkDerivation rec {
+   meta = {
      description = "Validating, recursive, and caching DNS resolver";
-     license = "BSD";
+-    license = "BSD";
++    license = stdenv.lib.licenses.bsd3;
      homepage = http://www.unbound.net;
-+    maintainers = [ stdenv.lib.maintainers.emery ];
-     platforms = with stdenv.lib.platforms; linux;
+     maintainers = [ stdenv.lib.maintainers.emery ];
+-    platforms = with stdenv.lib.platforms; linux;
++    platforms = stdenv.lib.platforms.unix;
    };
  }
