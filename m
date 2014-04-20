@@ -1,35 +1,38 @@
 From: "Jaka Hudoklin" <jakahudoklin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] openscad: fix rendering
-Date: Sun, 20 Apr 2014 10:05:32 +0000
-Message-ID: <2329.patch.4a597189ebae@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cgal: update to 4.4
+Date: Sun, 20 Apr 2014 10:05:33 +0000
+Message-ID: <2329.patch.bb91afff0e1b@nixpkgs.nixlore.dev>
 In-Reply-To: <2329@nixpkgs.nixlore.dev>
 References: <2329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2329/commits/4a597189ebaede5150a1ca4966e9a8db0f3d4ec2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2329/commits/bb91afff0e1b3eeb24d8fb35dfe6075a17ef86e0
 X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Openscad results in segmentation fault while rendering if built with gcc-4.8.2,
-build with gcc-4.6 instead.
 ---
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/CGAL/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 855176deeb52..7d1cc26c357b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8828,7 +8828,9 @@ let
+diff --git a/pkgs/development/libraries/CGAL/default.nix b/pkgs/development/libraries/CGAL/default.nix
+index 12273f845668..5d534632711a 100644
+--- a/pkgs/development/libraries/CGAL/default.nix
++++ b/pkgs/development/libraries/CGAL/default.nix
+@@ -1,13 +1,13 @@
+ { stdenv, fetchurl, cmake, boost, gmp, mpfr }:
  
-   openjump = callPackage ../applications/misc/openjump { };
+ stdenv.mkDerivation rec {
+-  version = "4.3";
++  version = "4.4";
  
--  openscad = callPackage ../applications/graphics/openscad {};
-+  openscad = callPackage ../applications/graphics/openscad {
-+    stdenv = overrideGCC stdenv gcc46;
-+  };
+   name = "cgal-${version}";
  
-   opera = callPackage ../applications/networking/browsers/opera {
-     inherit (pkgs.kde4) kdelibs;
+   src = fetchurl {
+     url = "https://gforge.inria.fr/frs/download.php/32995/CGAL-${version}.tar.xz";
+-    sha256 = "015vw57dmy43bf63mg3916cgcsbv9dahwv24bnmiajyanj2mhiyc";
++    md5 = "c0af5e3a56300b0c92ebd3a1f0df9149";
+   };
+ 
+   buildInputs = [ cmake boost gmp mpfr ];
