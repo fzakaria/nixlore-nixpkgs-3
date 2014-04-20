@@ -1,15 +1,15 @@
 From: "alexanderkjeldaas" <alexanderkjeldaas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Make __DATE__/__TIME__ deterministic when NIX_ENFORCE_PURITY=1
-Date: Sun, 20 Apr 2014 10:12:29 +0000
-Message-ID: <2187.closed.1397988749@nixpkgs.nixlore.dev>
-In-Reply-To: <2187@nixpkgs.nixlore.dev>
-References: <2187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Added a fixed time using libfaketime to stdenv.
+Date: Sun, 20 Apr 2014 10:12:54 +0000
+Message-ID: <2196.c40891882@nixpkgs.nixlore.dev>
+In-Reply-To: <2196@nixpkgs.nixlore.dev>
+References: <2196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2196#issuecomment-40891882
 X-GitHub-Login: alexanderkjeldaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Replaced by #2281
