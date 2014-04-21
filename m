@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: gnome3 improvements
-Date: Sat, 19 Apr 2014 09:19:24 +0000
-Message-ID: <247.c40864782@nixpkgs.nixlore.dev>
+Date: Mon, 21 Apr 2014 12:58:41 +0000
+Message-ID: <247.c40933534@nixpkgs.nixlore.dev>
 In-Reply-To: <247@nixpkgs.nixlore.dev>
 References: <247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247#issuecomment-40864782
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247#issuecomment-40933534
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I'm fairly sure that's because user-env doesn't regenerate the gtk icon cache (one from some random package gets typically in there instead). System env has a hard-coded hack to regenerate it.
+With `cheese` there is a problem of including gudev. Tried smth like https://gist.github.com/11142008  (unfinal due to gudev trouble) but no result.
