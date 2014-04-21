@@ -1,15 +1,26 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ohci_pci is required in initrd since kernel 3.11
-Date: Mon, 21 Apr 2014 12:01:24 +0000
-Message-ID: <2234.merged.1398081684@nixpkgs.nixlore.dev>
-In-Reply-To: <2234@nixpkgs.nixlore.dev>
-References: <2234@nixpkgs.nixlore.dev>
+Subject: nixos-rebuild infinite recursion
+Date: Mon, 21 Apr 2014 12:25:40 +0000
+Message-ID: <2340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2234
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2340
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca7978a09d9678556dfc91fc93b876369cd43de7.
+The commit eda854d50f6515e introduced infinite recursion when doing nixos-rebuild:
+
+```
+building the system configuration...
+error: infinite recursion encountered
+```
+
+This happens when enabling gnome3: `services.xserver.desktopManager.gnome3.enable = true`.
+You can find the gnome3.nix module here: https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/x11/desktop-managers/gnome3.nix
+
+Any hints on how to fix this?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/2340
