@@ -1,15 +1,15 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/avahi: Fix race condition on mDNS test
-Date: Mon, 21 Apr 2014 17:55:30 +0000
-Message-ID: <2173.closed.1398102930@nixpkgs.nixlore.dev>
-In-Reply-To: <2173@nixpkgs.nixlore.dev>
-References: <2173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yandex-disk: fix the url; introduce systemd.service
+Date: Mon, 21 Apr 2014 18:01:47 +0000
+Message-ID: <2228.c40958530@nixpkgs.nixlore.dev>
+In-Reply-To: <2228@nixpkgs.nixlore.dev>
+References: <2228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2228#issuecomment-40958530
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Please split package version bumps and adding nixos service modules into separate commits.
