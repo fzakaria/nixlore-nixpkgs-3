@@ -1,15 +1,17 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "vandenoever" <vandenoever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] gedit, libmediaart, fix xdg-user-dirs, enable GI in grilo, prioritize nautilus mimetype, seahorse, gnome-music, glade, gnome-documents
-Date: Sun, 20 Apr 2014 22:24:53 +0000
-Message-ID: <2315.c40906510@nixpkgs.nixlore.dev>
-In-Reply-To: <2315@nixpkgs.nixlore.dev>
-References: <2315@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add bedup, a deduplcation program for btrfs.
+Date: Mon, 21 Apr 2014 08:11:55 +0000
+Message-ID: <2339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2315#issuecomment-40906510
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2339
+X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added gnome-documents.
+The python package dependency contextlib2 is also added.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2339
+base-commit: 15586a1a0a6a6983297bf55445dc9cc80731b7ab
