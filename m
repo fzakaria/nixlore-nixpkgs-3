@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "cpages" <cpages@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Updated OCaml package findlib
-Date: Mon, 21 Apr 2014 21:08:56 +0000
-Message-ID: <2345.c40977507@nixpkgs.nixlore.dev>
-In-Reply-To: <2345@nixpkgs.nixlore.dev>
-References: <2345@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add android ndk support
+Date: Mon, 21 Apr 2014 21:14:13 +0000
+Message-ID: <2346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2345#issuecomment-40977507
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2346
+X-GitHub-Login: cpages
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:cake:
+This adds an expression for the android ndk, and I also updated the buildApp expression so it can build ndk based apps, when setting useNDK to true.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2346
+base-commit: 3ad27289fc757bdc6eee8d31ba366a433b36f17f
