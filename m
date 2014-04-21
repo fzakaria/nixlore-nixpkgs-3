@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meshlab: fix build
-Date: Mon, 21 Apr 2014 09:25:59 +0000
-Message-ID: <2327.closed.1398072359@nixpkgs.nixlore.dev>
-In-Reply-To: <2327@nixpkgs.nixlore.dev>
-References: <2327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ohci_pci is required in initrd since kernel 3.11
+Date: Mon, 21 Apr 2014 12:01:24 +0000
+Message-ID: <2234.merged.1398081684@nixpkgs.nixlore.dev>
+In-Reply-To: <2234@nixpkgs.nixlore.dev>
+References: <2234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2327
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2234
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as ca7978a09d9678556dfc91fc93b876369cd43de7.
