@@ -1,31 +1,27 @@
-From: "Christoph Hrdinka" <c.github@hrdinka.at>
+From: "hrdinka" <hrdinka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] glibc_multi: fix typo
-Date: Tue, 22 Apr 2014 23:00:10 +0000
-Message-ID: <2354.patch.e11a71c3be4b@nixpkgs.nixlore.dev>
-In-Reply-To: <2354@nixpkgs.nixlore.dev>
-References: <2354@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] steam: fix steam on x86_64
+Date: Tue, 22 Apr 2014 23:19:20 +0000
+Message-ID: <2355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2354/commits/e11a71c3be4b73b18703719616fe407430e08ce7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2355
 X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Currently steam will do a 32bit only install. On 64bit systems it won't run correctly or at least most games won't. The problem is that games supporting 64bit will run their 64bit binary because the system propagates it. But the current chroot steam env just has 32bit libs installed and the game will therefore crash.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5b9b77484d83..132e1d5849e4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4445,7 +4445,7 @@ let
-         ln -s $glibc32/lib $out/lib/32
-         ln -s lib $out/lib64
- 
--        # fixing ldd RLTLIST
-+        # fixing ldd RLTDLIST
-         rm $out/bin
-         cp -rs $glibc64/bin $out
-         chmod u+w $out/bin
+This patch will alter buildFHSChrootEnv to support multi lib installs. For this purpose I have added new config variables to buildFHSChrootEnv--if these keep untouched the env will build as before. This means that the patch should not break any other packages utilizing buildFHSChrootEnv.
+
+On the steam side I have added many missing libraries and made it compatible with the new system.
+
+All games that I have tested yet worked right out of the box what just wasn't possible before.
+
+Since steam uses ldd to find out which libraries are still missing, this patch will only work after PR #2354 has been merged.
+
+Further I haven't tested this on a 32bit only system. So please only merge after someone got this tested.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2355
+base-commit: db86b03b1c5b3940c7daf4a03dac364861fcead3
