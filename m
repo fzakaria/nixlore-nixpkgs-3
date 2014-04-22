@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: evaluate assertions at toplevel, not at systemPackages
-Date: Tue, 22 Apr 2014 18:10:03 +0000
-Message-ID: <2344.c41074039@nixpkgs.nixlore.dev>
-In-Reply-To: <2344@nixpkgs.nixlore.dev>
-References: <2344@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Disable ppl from building on darwin when building gcc48
+Date: Tue, 22 Apr 2014 19:01:02 +0000
+Message-ID: <2351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2344#issuecomment-41074039
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2351
+X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed in 7d1ddae58e465a1708967c9fee651c33819969c6
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2351
+base-commit: 7d1ddae58e465a1708967c9fee651c33819969c6
