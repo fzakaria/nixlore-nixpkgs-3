@@ -1,33 +1,59 @@
 From: "Christoph Hrdinka" <c.github@hrdinka.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] build-fhs-chrootenv: fix gcc libs on i686
-Date: Tue, 22 Apr 2014 23:19:25 +0000
-Message-ID: <2355.patch.c92cbaeefe1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] steam: add optional java support
+Date: Tue, 22 Apr 2014 23:19:26 +0000
+Message-ID: <2355.patch.964e9afae92d@nixpkgs.nixlore.dev>
 In-Reply-To: <2355@nixpkgs.nixlore.dev>
 References: <2355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2355/commits/c92cbaeefe1ce0495d064bef273e903daaf60815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2355/commits/964e9afae92d04935f54ad0454f91973e669adc6
 X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/build-fhs-chrootenv/default.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ pkgs/games/steam/chrootenv.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/build-fhs-chrootenv/default.nix b/pkgs/build-support/build-fhs-chrootenv/default.nix
-index 38bd3623d29e..b325c22a25a1 100644
---- a/pkgs/build-support/build-fhs-chrootenv/default.nix
-+++ b/pkgs/build-support/build-fhs-chrootenv/default.nix
-@@ -141,10 +141,6 @@ let
+diff --git a/pkgs/games/steam/chrootenv.nix b/pkgs/games/steam/chrootenv.nix
+index d7b8437450df..67f69aa40670 100644
+--- a/pkgs/games/steam/chrootenv.nix
++++ b/pkgs/games/steam/chrootenv.nix
+@@ -1,4 +1,4 @@
+-{ buildFHSChrootEnv }:
++{ buildFHSChrootEnv, config }:
  
-     # copy content of targetPaths
-     cp -rsf ${staticUsrProfileTarget}/lib/* lib/
--
--    # copy gcc libs
--    cp -rsf ${choosenGcc.gcc}/lib/* lib/
--
-   '';
+ buildFHSChrootEnv {
+   name = "steam";
+@@ -13,7 +13,9 @@ buildFHSChrootEnv {
+       pkgs.python
+       pkgs.gnome2.zenity
+       pkgs.xdg_utils
+-    ];
++    ]
++    ++ (if config.steam.java or false then [ pkgs.jdk ] else [ ])
++    ;
  
-   # setup /lib, /lib32 and /lib64
+   multiPkgs = pkgs:
+       [ pkgs.cairo
+@@ -23,6 +25,7 @@ buildFHSChrootEnv {
+         pkgs.pango
+ 
+         pkgs.freetype
++        pkgs.fontconfig
+         pkgs.xlibs.libICE
+         pkgs.xlibs.libSM
+         pkgs.xlibs.libX11
+@@ -41,9 +44,11 @@ buildFHSChrootEnv {
+         pkgs.xlibs.libXtst
+         pkgs.xlibs.libXxf86vm
+ 
++        pkgs.ffmpeg
+         pkgs.libpng12
+         pkgs.mesa
+         pkgs.SDL
++        pkgs.SDL2
+ 
+         pkgs.libgcrypt
+         pkgs.zlib
