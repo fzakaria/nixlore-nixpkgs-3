@@ -1,17 +1,17 @@
-From: "madjar" <madjar@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild: changed $SHELL to /bin/sh
-Date: Tue, 22 Apr 2014 14:41:50 +0000
-Message-ID: <2312.c41047873@nixpkgs.nixlore.dev>
-In-Reply-To: <2312@nixpkgs.nixlore.dev>
-References: <2312@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gdk-pixbuf: check for writable $out/.., closes #2115
+Date: Tue, 22 Apr 2014 15:50:25 +0000
+Message-ID: <2349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2312#issuecomment-41047873
-X-GitHub-Login: madjar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2349
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My mistake, my system was running an older version.
+Note I've changed the loaders.cache path in order to not clutter /lib. I've only tested this with baobab. It runs with icons, the loaders.cache is created correctly and I've managed to start a nix-shell as user.
 
-I confirm it works as expected, sorry for the false positive.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2349
+base-commit: 7d1ddae58e465a1708967c9fee651c33819969c6
