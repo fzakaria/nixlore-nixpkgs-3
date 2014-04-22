@@ -1,27 +1,38 @@
-From: "hrdinka" <hrdinka@users.noreply.github.com>
+From: "Christoph Hrdinka" <c.github@hrdinka.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] glibc_multi: fix ldd on x86_64
-Date: Tue, 22 Apr 2014 23:00:08 +0000
-Message-ID: <2354@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] glibc_multi: fix ldd on x86_64
+Date: Tue, 22 Apr 2014 23:00:09 +0000
+Message-ID: <2354.patch.ca88cf2ac9f0@nixpkgs.nixlore.dev>
+In-Reply-To: <2354@nixpkgs.nixlore.dev>
+References: <2354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2354/commits/ca88cf2ac9f0b2ae3a7eda7e6d65987843ea03a3
 X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch will fix ldd on x86_64 multi arch systems.
-
-The problem:
-ldd will check a given binary against every rtld in a list via $rtld --verify.
-Usually this list contains both a path of the 32bit and the 64bit linker.
-
-The problem on NixOS is that these libraries don't correspondent in the same directory since they belong to two different packages--but ldd still thinks so.
-
-That causes that ldd from glibc_multi will only work on 64bit binaries and will exit with "not a dynamic linked library" otherwise.
-
-This fix simply corrects the RTLDLISD variable used in ldd.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/2354
-base-commit: 3ce6ce149e8f9c27367c94c3c024ab04be89e7eb
+ pkgs/top-level/all-packages.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 579e8d741d9f..5b9b77484d83 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4445,6 +4445,15 @@ let
+         ln -s $glibc32/lib $out/lib/32
+         ln -s lib $out/lib64
+ 
++        # fixing ldd RLTLIST
++        rm $out/bin
++        cp -rs $glibc64/bin $out
++        chmod u+w $out/bin
++        rm $out/bin/ldd
++        sed -e "s|^RTLDLIST=.*$|RTLDLIST=\"$out/lib/ld-2.19.so $out/lib/32/ld-linux.so.2\"|g" \
++            $glibc64/bin/ldd > $out/bin/ldd
++        chmod 555 $out/bin/ldd
++
+         rm $out/include
+         cp -rs $glibc32/include $out
+         chmod -R u+w $out/include
