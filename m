@@ -1,17 +1,18 @@
-From: "hrdinka" <hrdinka@users.noreply.github.com>
+From: "Chaddai" <Chaddai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] steam: fix steam on x86_64
-Date: Wed, 23 Apr 2014 10:05:29 +0000
-Message-ID: <2355.c41144382@nixpkgs.nixlore.dev>
-In-Reply-To: <2355@nixpkgs.nixlore.dev>
-References: <2355@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Texstudio : advanced editor for LaTeX
+Date: Wed, 23 Apr 2014 11:44:39 +0000
+Message-ID: <2357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2355#issuecomment-41144382
-X-GitHub-Login: hrdinka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2357
+X-GitHub-Login: Chaddai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great :) As said only (newer) games with 64bit binaries won't work. All bigger games like valves are 32bit only. Indie games like luftrausers, starbound or kerbal space offer 64 bit libs and will run with this patch.
+Hello,
+Texstudio is a pretty good editor for Latex, it's multiplatform, pretty efficient and easy to use. It's basically a fork of Texmaker, another well known Latex editor, but it tends to be even more configurable and have more features, if not exactly the same stability. Poppler-qt4 is needed to support in-editor preview.
 
-Make sure to apply the referenced ldd patch for glibc_multi first or else a clean steam installation won't work.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2357
+base-commit: 1f2228cdc10807ed3b7ee0888b5cc8b6800e87b3
