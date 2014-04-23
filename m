@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "Chaddai" <Chaddai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Use gcc-4.9.0 by default
-Date: Wed, 23 Apr 2014 15:14:05 +0000
-Message-ID: <2360.closed.1398266045@nixpkgs.nixlore.dev>
-In-Reply-To: <2360@nixpkgs.nixlore.dev>
-References: <2360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Texstudio : advanced editor for LaTeX
+Date: Wed, 23 Apr 2014 15:19:24 +0000
+Message-ID: <2357.c41173925@nixpkgs.nixlore.dev>
+In-Reply-To: <2357@nixpkgs.nixlore.dev>
+References: <2357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2360
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2357#issuecomment-41173925
+X-GitHub-Login: Chaddai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I added myself to lib/maintainers.nix and changed meta.maintainers. Is there something else ?
