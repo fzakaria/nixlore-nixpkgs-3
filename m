@@ -1,63 +1,49 @@
 From: =?utf-8?q?Chadda=C3=AF_Fouch=C3=A9?= <chaddai.fouche@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] Creation of a new package for texstudio, an editor for LaTeX documents
-Date: Wed, 23 Apr 2014 11:44:40 +0000
-Message-ID: <2357.patch.89595fbcea79@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] Add the necessary preConfigure so that TeXstudio compile (find poppler-qt4.h)
+Date: Wed, 23 Apr 2014 11:44:41 +0000
+Message-ID: <2357.patch.ed3a809a3dab@nixpkgs.nixlore.dev>
 In-Reply-To: <2357@nixpkgs.nixlore.dev>
 References: <2357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2357/commits/89595fbcea79af385fea634db504827bb0121508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2357/commits/ed3a809a3dab44585c5c78a2a6f78776427fcacc
 X-GitHub-Login: Chaddai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/texstudio/default.nix             | 24 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/applications/editors/texstudio/default.nix
+ pkgs/applications/editors/texstudio/default.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/applications/editors/texstudio/default.nix b/pkgs/applications/editors/texstudio/default.nix
-new file mode 100644
-index 000000000000..2a2d25ab3f71
---- /dev/null
+index 2a2d25ab3f71..20e8e4bba3e7 100644
+--- a/pkgs/applications/editors/texstudio/default.nix
 +++ b/pkgs/applications/editors/texstudio/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, fetchurl, qt, popplerQt4, phonon }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "texstudio";
-+  version = "2.7.0";
-+  name = "${pname}-${version}";
-+  altname="Texstudio";
-+
-+  src = fetchurl {
-+    url = "mirror://sourceforge/texstudio/${altname} ${version}/${name}.tar.gz";
-+    sha1 = "0a5960689f2f9daef93391b96321ccc8c2e94c38";
-+  };
-+
-+  buildInputs = [ qt popplerQt4 phonon ];
-+
-+  preConfigure = "qmake -r PREFIX=$out";
-+
-+  meta = with stdenv.lib; {
-+    description = "Fork of TeXMaker, this editor is a full fledged IDE for LaTeX editing with completion, structure viewer, preview and support of any compilation chain.";
-+    homepage = "http://texstudio.sourceforge.net/";
-+    license = licenses.gpl2Plus;
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 48341b9a89da..b63567029eab 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2059,6 +2059,8 @@ let
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, qt, popplerQt4, phonon }:
++{ stdenv, fetchurl, qt, popplerQt4, zlib}:
  
-   texmaker = callPackage ../applications/editors/texmaker { };
+ stdenv.mkDerivation rec {
+   pname = "texstudio";
+@@ -7,13 +7,16 @@ stdenv.mkDerivation rec {
+   altname="Texstudio";
  
-+  texstudio = callPackage ../applications/editors/texstudio { qt = qt4; };
-+
-   tiled-qt = callPackage ../applications/editors/tiled-qt { qt = qt4; };
+   src = fetchurl {
+-    url = "mirror://sourceforge/texstudio/${altname} ${version}/${name}.tar.gz";
+-    sha1 = "0a5960689f2f9daef93391b96321ccc8c2e94c38";
++    url = "mirror://sourceforge/texstudio/${name}.tar.gz";
++    sha256 = "167d78nfk265jjvl129nr70v8ladb2rav2qyhw7ngr6m54gak831";
+   };
  
-   tinc = callPackage ../tools/networking/tinc { };
+-  buildInputs = [ qt popplerQt4 phonon ];
++  buildInputs = [ qt popplerQt4 zlib ];
+ 
+-  preConfigure = "qmake -r PREFIX=$out";
++  preConfigure = ''
++    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -I$(echo ${popplerQt4}/include/poppler/qt4) "
++    qmake PREFIX=$out texstudio.pro
++  '';
+ 
+   meta = with stdenv.lib; {
+     description = "Fork of TeXMaker, this editor is a full fledged IDE for LaTeX editing with completion, structure viewer, preview and support of any compilation chain.";
