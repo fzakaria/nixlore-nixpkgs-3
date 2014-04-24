@@ -1,20 +1,35 @@
-From: "Chaddai" <Chaddai@users.noreply.github.com>
+From: =?utf-8?q?Chadda=C3=AF_Fouch=C3=A9?= <chaddai.fouche@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] TeXmaker
-Date: Thu, 24 Apr 2014 09:07:35 +0000
-Message-ID: <2368@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Fixed pkgconfig support for poppler-qt4
+Date: Thu, 24 Apr 2014 09:07:36 +0000
+Message-ID: <2368.patch.7fec0b583240@nixpkgs.nixlore.dev>
+In-Reply-To: <2368@nixpkgs.nixlore.dev>
+References: <2368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2368/commits/7fec0b58324029f2afb30e7f8a8a0622c7552c91
 X-GitHub-Login: Chaddai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello,
-TeXMaker is an advanced LaTeX editor, used by many math teachers and some scientists to edit their LaTeX documents. With it and TeXstudio, LaTeX users will have two very good multiplatforms options to edit LaTeX in addition to emacs, vim or less specialized editors.
-
-poppler-qt4 didn't benefits from a pkgconfig file due to the way poppler/default.nix is agenced, this is now corrected which should simplify future packages that use poppler-qt4.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/2368
-base-commit: 1a877418d4f02967c14394db9f83139892ec0465
+ pkgs/development/libraries/poppler/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/poppler/default.nix b/pkgs/development/libraries/poppler/default.nix
+index 1e1452f4578b..b9412b37cbad 100644
+--- a/pkgs/development/libraries/poppler/default.nix
++++ b/pkgs/development/libraries/poppler/default.nix
+@@ -66,7 +66,11 @@ let
+     propagatedBuildInputs = [ qt4 poppler_glib ];
+     patches = qtcairo_patches;
+     NIX_LDFLAGS = "-lpoppler";
+-    postConfigure = "cd qt4";
++    postConfigure = ''
++      mkdir -p "$out/lib/pkgconfig"
++      install -c -m 644 poppler-qt4.pc "$out/lib/pkgconfig"
++      cd qt4
++    '';
+   };
+ 
+ in { inherit poppler_glib poppler_qt4; } // poppler_glib
