@@ -1,15 +1,16 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS: systemd couldn't unmount NFS mount
-Date: Thu, 24 Apr 2014 22:38:58 +0000
-Message-ID: <2377.c41341289@nixpkgs.nixlore.dev>
-In-Reply-To: <2377@nixpkgs.nixlore.dev>
-References: <2377@nixpkgs.nixlore.dev>
+Subject: Rename hardware.opengl.videoDrivers back to services.xserver.videoDrivers
+Date: Thu, 24 Apr 2014 22:44:53 +0000
+Message-ID: <2379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2377#issuecomment-41341289
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2379
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This may be relevant: http://cgit.freedesktop.org/systemd/systemd/commit/?id=77009452cfd25
+The new name is just wrong: the values set an X11 driver, which _might_ imply some OpenGL configuration (e.g. for the `cirrus` X11 driver we use Mesa).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/2379
