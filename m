@@ -1,15 +1,17 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] gtkhtml, evolution, gnome-photos, gnome-clocks, zeitgeist, bijiben
-Date: Thu, 24 Apr 2014 21:35:27 +0000
-Message-ID: <2375.c41335526@nixpkgs.nixlore.dev>
-In-Reply-To: <2375@nixpkgs.nixlore.dev>
-References: <2375@nixpkgs.nixlore.dev>
+Subject: Re: NixOS/artwork
+Date: Thu, 24 Apr 2014 21:42:31 +0000
+Message-ID: <2214.c41336251@nixpkgs.nixlore.dev>
+In-Reply-To: <2214@nixpkgs.nixlore.dev>
+References: <2214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2375#issuecomment-41335526
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2214#issuecomment-41336251
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed libgweather. Added geoclue2 dbus service. Added new gnome-clocks app.
+You can just use fetchurl to get it from anywhere you want. But it shouldn't be in the Nixpkgs repo because we shouldn't have big binaries there.
+
+We could create a nixos-art repo, but git really isn't ideal for that...
