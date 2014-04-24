@@ -1,104 +1,99 @@
 From: "Luca Bruno" <lucabru@src.gnome.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] evolution: new package
-Date: Thu, 24 Apr 2014 15:44:01 +0000
-Message-ID: <2375.patch.d6206ccceb62@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] gnome-photos: new package
+Date: Thu, 24 Apr 2014 15:44:02 +0000
+Message-ID: <2375.patch.4229053cb0a8@nixpkgs.nixlore.dev>
 In-Reply-To: <2375@nixpkgs.nixlore.dev>
 References: <2375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2375/commits/d6206ccceb624312a26b680b219b75c47ad8e33b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2375/commits/4229053cb0a8d63dd03c4bf2853b519532663f08
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Personal information management application that provides integrated mail,
-calendaring and address book functionality
+Photos is an application to access, organize and share your photos with GNOME 3
 
-https://wiki.gnome.org/Apps/Evolution
+https://wiki.gnome.org/Apps/Photos
 ---
  .../services/x11/desktop-managers/gnome3.nix  |  1 +
- .../gnome-3/apps/evolution/default.nix        | 48 +++++++++++++++++++
+ .../gnome-3/apps/gnome-photos/default.nix     | 44 +++++++++++++++++++
  pkgs/desktops/gnome-3/default.nix             |  2 +
- 3 files changed, 51 insertions(+)
- create mode 100644 pkgs/desktops/gnome-3/apps/evolution/default.nix
+ 3 files changed, 47 insertions(+)
+ create mode 100644 pkgs/desktops/gnome-3/apps/gnome-photos/default.nix
 
 diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-index 8c17b27dc377..1a8af58ee722 100644
+index 1a8af58ee722..f14bce04caaf 100644
 --- a/nixos/modules/services/x11/desktop-managers/gnome3.nix
 +++ b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-@@ -129,6 +129,7 @@ in {
-         gnome3.gnome_terminal
-         gnome3.gnome-user-docs
- 
-+        gnome3.evolution
-         gnome3.file-roller
+@@ -134,6 +134,7 @@ in {
          gnome3.gedit
          gnome3.gnome-music
-diff --git a/pkgs/desktops/gnome-3/apps/evolution/default.nix b/pkgs/desktops/gnome-3/apps/evolution/default.nix
+         gnome3.gnome-tweak-tool
++        gnome3.gnome-photos
+       ] config.environment.gnome3.excludePackages);
+ 
+     # Needed for themes and backgrounds
+diff --git a/pkgs/desktops/gnome-3/apps/gnome-photos/default.nix b/pkgs/desktops/gnome-3/apps/gnome-photos/default.nix
 new file mode 100644
-index 000000000000..ee62c951b4cf
+index 000000000000..68d4e3690f9a
 --- /dev/null
-+++ b/pkgs/desktops/gnome-3/apps/evolution/default.nix
-@@ -0,0 +1,48 @@
-+{ stdenv, intltool, fetchurl, libxml2, webkitgtk, highlight
-+, pkgconfig, gtk3, glib, hicolor_icon_theme, libnotify
-+, makeWrapper, itstool, shared_mime_info, libical, db
-+, gnome3, librsvg, gdk_pixbuf, libsecret, nss, nspr, icu
-+, libcanberra_gtk3, bogofilter, gst_all_1, procps }:
++++ b/pkgs/desktops/gnome-3/apps/gnome-photos/default.nix
+@@ -0,0 +1,44 @@
++{ stdenv, intltool, fetchurl, exempi, libxml2
++, pkgconfig, gtk3, glib, hicolor_icon_theme
++, makeWrapper, itstool, gegl, babl, lcms2
++, desktop_file_utils, gmp
++, gnome3, librsvg, gdk_pixbuf, libexif }:
 +
 +stdenv.mkDerivation rec {
-+  name = "evolution-3.10.4";
++  name = "gnome-photos-3.10.2";
 +
 +  src = fetchurl {
-+    url = "mirror://gnome/sources/evolution/3.10/${name}.tar.xz";
-+    sha256 = "ac60557f264f211e6a7bc0ced919041c154e4c7b9c79600516aee7acc1d03e40";
++    url = "mirror://gnome/sources/gnome-photos/3.10/${name}.tar.xz";
++    sha256 = "820503c26a0f829682dd46653e8f0850ac687aba42728ac74350ba8406e80975";
 +  };
 +
 +  doCheck = true;
 +
 +  propagatedUserEnvPkgs = [ gnome3.gnome_themes_standard ];
 +
-+  buildInputs = [ pkgconfig gtk3 glib intltool itstool libxml2
-+                  gdk_pixbuf gnome3.gnome_icon_theme librsvg db icu
-+                  gnome3.evolution_data_server libsecret libical
-+                  webkitgtk shared_mime_info gnome3.gnome_desktop
-+                  libcanberra_gtk3 gnome3.gtkhtml bogofilter gnome3.libgdata
-+                  gst_all_1.gstreamer gst_all_1.gst-plugins-base
-+                  hicolor_icon_theme gnome3.gnome_icon_theme_symbolic
-+                  nss nspr libnotify procps highlight gnome3.libgweather
-+                  gnome3.gsettings_desktop_schemas makeWrapper ];
++  NIX_CFLAGS_COMPILE = "-I${gnome3.glib}/include/gio-unix-2.0";
 +
-+  configureFlags = [ "--disable-spamassassin" "--disable-pst-import" ];
-+
-+  NIX_CFLAGS_COMPILE = "-I${nspr}/include/nspr -I${nss}/include/nss";
-+
-+  enableParallelBuilding = true;
++  buildInputs = [ pkgconfig gtk3 glib intltool itstool gegl babl
++                  gnome3.gsettings_desktop_schemas makeWrapper gmp
++                  gdk_pixbuf gnome3.gnome_icon_theme librsvg exempi
++                  gnome3.gfbgraph gnome3.grilo-plugins gnome3.grilo
++                  gnome3.gnome_online_accounts gnome3.gnome_desktop
++                  lcms2 libexif gnome3.tracker libxml2 desktop_file_utils
++                  hicolor_icon_theme gnome3.gnome_icon_theme_symbolic ];
 +
 +  preFixup = ''
-+    wrapProgram "$out/bin/evolution" \
++    wrapProgram "$out/bin/gnome-photos" \
 +      --set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE" \
-+      --prefix XDG_DATA_DIRS : "${gnome3.gnome_themes_standard}/share:$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH"
++      --prefix GRL_PLUGIN_PATH : "${gnome3.grilo-plugins}/lib/grilo-0.2" \
++      --prefix XDG_DATA_DIRS : "${gnome3.gnome_themes_standard}/share:$out/share:$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH"
++    rm $out/share/icons/hicolor/icon-theme.cache
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://wiki.gnome.org/Apps/Evolution;
-+    description = "Personal information management application that provides integrated mail, calendaring and address book functionality";
++    homepage = https://wiki.gnome.org/Apps/Photos;
++    description = "Photos is an application to access, organize and share your photos with GNOME 3";
 +    maintainers = with maintainers; [ lethalman ];
-+    license = licenses.lgpl2Plus;
++    license = licenses.gpl2;
 +    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/desktops/gnome-3/default.nix b/pkgs/desktops/gnome-3/default.nix
-index d192efbda3c4..164fb9b27f1f 100644
+index 164fb9b27f1f..0aaf9d9dd11f 100644
 --- a/pkgs/desktops/gnome-3/default.nix
 +++ b/pkgs/desktops/gnome-3/default.nix
-@@ -153,6 +153,8 @@ rec {
+@@ -165,6 +165,8 @@ rec {
  
- #### Apps (http://ftp.acc.umu.se/pub/GNOME/apps/)
+   gnome-music = callPackage ./apps/gnome-music { };
  
-+  evolution = callPackage ./apps/evolution { };
++  gnome-photos = callPackage ./apps/gnome-photos { };
 +
-   file-roller = callPackage ./apps/file-roller { };
+   # scrollkeeper replacement
+   rarian = callPackage ./desktop/rarian { };
  
-   gedit = callPackage ./apps/gedit { };
