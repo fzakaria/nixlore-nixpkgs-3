@@ -1,18 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "svanderburg" <svanderburg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: 14.04 systemd problems
-Date: Thu, 24 Apr 2014 19:06:04 +0000
-Message-ID: <2376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glibc_multi: fix ldd on x86_64
+Date: Thu, 24 Apr 2014 20:42:08 +0000
+Message-ID: <2354.c41329526@nixpkgs.nixlore.dev>
+In-Reply-To: <2354@nixpkgs.nixlore.dev>
+References: <2354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2376
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2354#issuecomment-41329526
+X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried release-14.04 (state about wednesday's 16:00 GMT) on my i686 NixOS machine, but it wasn't usable. Even "systemctl status" didn't work and just complained about some dbus error.
+This patch is required to make x86-64 binaries to work with Steam. However, it triggers quite an expensive rebuild because almost everything else indirectly depends on it. 
 
-I don't remember details, and I probably won't be around that machine until monday, but I'll try things based on 14.04 elsewhere.
+I think this change might have to go into the stdenv updates branch first.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/2376
+I need some help of other to properly review this and judge what the best integration pattern will be. Maybe @edolstra knows?
