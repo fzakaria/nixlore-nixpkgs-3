@@ -1,83 +1,21 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "hrdinka" <hrdinka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ccacheStdenv does not pass libc tests
-Date: Fri, 25 Apr 2014 09:58:41 +0000
-Message-ID: <2387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glibc_multi: fix ldd on x86_64
+Date: Fri, 25 Apr 2014 10:02:23 +0000
+Message-ID: <2354.c41377105@nixpkgs.nixlore.dev>
+In-Reply-To: <2354@nixpkgs.nixlore.dev>
+References: <2354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2387
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2354#issuecomment-41377105
+X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm trying to use ccacheStdenv. I use max-jobs 6, cores 6, use-chroot true, and the following .nixpkgs/config.nix for my user:
+The impact should not be "that" high since only packages that depend on glibc_multi and not on the default glibc will be rebuild.
 
-```
-{ pkgs }:
+These packages usually are any utilizing stdenv_32 or callPackage_i686 on x86-64.
 
-{
-  replaceStdenv = { pkgs }: pkgs.ccacheStdenv;
+It is also not directly needed for Steam to run games but to run Steam itself. The Steam install/update-wrapper script does look for missing libraries by using ldd and it will therefor fail with "missing libc.so.6". This particular behavior is also a bug of the Steam script because it does treat any fail of ldd equally to a miss of libc. Patching Steam won't work because it uses checksums and will reinstall and refetch its install base at every start.
 
-  packageOverrides = pkgs: {
-    ccacheWrapper = pkgs.ccacheWrapper.override {
-      extraConfig = ''
-        CCACHE_COMPRESS=1
-        CCACHE_DIR=/bin/.ccache
-      '';
-    };
-  };
-}
-```
-
-I ran `nix-shell ~/nixpkgs/ -A ccacheStdenv` as user.
-
-Only showing the failed tests below:
-
-```
-=====================================================
-   GNU coreutils 8.21: gnulib-tests/test-suite.log   
-=====================================================
-
-3 of 289 tests failed.  (28 tests were not run).  
-
-.. contents:: :depth: 2
-
-
-FAIL: test-fdutimensat (exit: 134)
-==================================
-
-test-utimens.h:103: assertion failed
-
-FAIL: test-utimens (exit: 134)
-==============================
-
-test-utimens.h:130: assertion failed
-
-FAIL: test-utimensat (exit: 134)
-================================
-
-test-utimens.h:119: assertion failed
-
-======================================
-3 of 289 tests failed
-(28 tests were not run)
-See gnulib-tests/test-suite.log
-Please report to bug-coreutils@gnu.org
-======================================
-make[6]: *** [test-suite.log] Error 1
-make[6]: Leaving directory `/tmp/nix-build-coreutils-8.21.drv-1/coreutils-8.21/gnulib-tests'
-[q[qmake[5]: *** [check-TESTS] Error 2
-make[5]: Leaving directory `/tmp/nix-build-coreutils-8.21.drv-1/coreutils-8.21/gnulib-tests'
-[q[qmake[4]: *** [check-am] Error 2
-make[4]: Leaving directory `/tmp/nix-build-coreutils-8.21.drv-1/coreutils-8.21/gnulib-tests'
-[q[qmake[3]: *** [check-recursive] Error 1
-make[3]: Leaving directory `/tmp/nix-build-coreutils-8.21.drv-1/coreutils-8.21/gnulib-tests'
-[q[qmake[2]: *** [check] Error 2
-make[2]: Leaving directory `/tmp/nix-build-coreutils-8.21.drv-1/coreutils-8.21/gnulib-tests'
-[q[qmake[1]: *** [check-recursive] Error 1
-make[1]: Leaving directory `/tmp/nix-build-coreutils-8.21.drv-1/coreutils-8.21'
-[q[qmake: *** [check] Error 2
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/2387
+However ldd of glibc_multi is generally broken for 32bit binaries so I would not put that much weight on the need to run Steam.
