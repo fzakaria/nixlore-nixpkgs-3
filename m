@@ -1,16 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "svanderburg" <svanderburg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-containers: add support for running on non nixos, non systemd machines
-Date: Fri, 25 Apr 2014 07:57:36 +0000
-Message-ID: <2386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] axis2: Remove the extra slash in URL
+Date: Fri, 25 Apr 2014 08:29:52 +0000
+Message-ID: <2381.merged.1398414592@nixpkgs.nixlore.dev>
+In-Reply-To: <2381@nixpkgs.nixlore.dev>
+References: <2381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2386
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2381
+X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently nixos-containers could be only run on nixos machines. It would be great if it would be possible to run them on non nixos linux machines using something like `lxc` or `libvirt-lxc`. I already made this possible, but it's a hackup `https://github.com/kiberpipa/nix-rehash/blob/master/container.nix`.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/2386
+Merged into master as ff48fce0cf06972e206662acdc621b592550d92e.
