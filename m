@@ -1,15 +1,21 @@
-From: "mornfall" <mornfall@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell: Added enumset and jack.
-Date: Fri, 25 Apr 2014 12:28:13 +0000
-Message-ID: <2390.merged.1398428893@nixpkgs.nixlore.dev>
-In-Reply-To: <2390@nixpkgs.nixlore.dev>
-References: <2390@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] mesos: Add package
+Date: Fri, 25 Apr 2014 13:22:08 +0000
+Message-ID: <2391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2390
-X-GitHub-Login: mornfall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2391
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as abe9fb340e764c963ece980a5f9a2aba21da5125.
+This PR adds a nix expression for [Apache Mesos](http://mesos.apache.org/).
+
+I have a build running locally, but it hasn't finished yet. This is my first PR, and I'm fairly new to Nix, so please do let me know if I'm doing anything wrong/less-than-ideal here.
+
+Thanks!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2391
+base-commit: 1200a1ecf3bc8dc307e208bdb76e103d0376cde4
