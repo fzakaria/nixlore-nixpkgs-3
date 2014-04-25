@@ -1,18 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "linquize" <linquize@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Don't include the haskell version in haskell packages that are libraries and executables
-Date: Fri, 25 Apr 2014 22:54:30 +0000
-Message-ID: <2400@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lvtk: Upgrade to 1.2.0
+Date: Fri, 25 Apr 2014 23:24:37 +0000
+Message-ID: <2401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2400
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2401
+X-GitHub-Login: linquize
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently, the cabal builder only checks if `isLibrary` is true and if so adds the `haskell-` prefix and the `ghc-${version}` suffix to the name, but some packages (like `haskellPackages.darcs`) contain both executables AND libraries, and probably should get the non-haskell-specific name as a result.
-
-cc @peti
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/2400
+GitHub: https://github.com/NixOS/nixpkgs/pull/2401
+base-commit: e146a02d14cf1ff414b9e3a1151d6541485c9efb
