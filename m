@@ -1,17 +1,17 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Whole-system tests documentation seems outdated
-Date: Sat, 26 Apr 2014 11:44:24 +0000
-Message-ID: <2413@nixpkgs.nixlore.dev>
+Subject: Re: Whole-system tests documentation seems outdated
+Date: Sat, 26 Apr 2014 11:46:27 +0000
+Message-ID: <2413.c41466635@nixpkgs.nixlore.dev>
+In-Reply-To: <2413@nixpkgs.nixlore.dev>
+References: <2413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2413
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2413#issuecomment-41466635
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The docs say to run nix-build tests/ -A gnome3. However there's no default.nix. Perhaps it should be nix-build tests/gnome3.nix:
-http://nixos.org/nixos/manual/#idm140687155798000
+You have to use manual from hydra, the one you're reading is for 13.10.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/2413
+PS: we should probably include NixOS version name in the url to be more explicit.
