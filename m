@@ -1,18 +1,15 @@
-From: "linquize" <linquize@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Qt 5 hydra build failed
-Date: Sat, 26 Apr 2014 11:59:08 +0000
-Message-ID: <2414@nixpkgs.nixlore.dev>
+Subject: Re: $PYTHONPATH is not set when using nix-shell and pythonFull
+Date: Sat, 26 Apr 2014 12:21:36 +0000
+Message-ID: <2411.c41467320@nixpkgs.nixlore.dev>
+In-Reply-To: <2411@nixpkgs.nixlore.dev>
+References: <2411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2414
-X-GitHub-Login: linquize
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2411#issuecomment-41467320
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-failed to set dynamic section sizes: Memory exhausted
-
-Are there enough RAM in hydra build server?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/2414
+Okay, now I see what you mean. Python-full finds its wrapped modules, but it doesn't find additional ones from buildInputs. I'll look into it.
