@@ -1,17 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "pulseaudio: Update from 4.0 to 5.0"
-Date: Sun, 27 Apr 2014 12:16:27 +0000
-Message-ID: <2421.c41495034@nixpkgs.nixlore.dev>
-In-Reply-To: <2421@nixpkgs.nixlore.dev>
-References: <2421@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Changed meta.platforms to meta.hydraPlatforms
+Date: Sun, 27 Apr 2014 12:43:31 +0000
+Message-ID: <2422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2421#issuecomment-41495034
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2422
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It works for me (nixos-version => 14.10pre42635.33eced4; latest unstable channel as of now (contains pulseaudio 5.0)).
+… for the packages I maintain
 
-Tested by viewing some html5 videos from youtube in chromium and having no issues with sound. I have `hardware.pulseaudio.enable = true` and no special config of pulseaudio or alsa.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2422
+base-commit: 67b0c3e1a6a31f4c43b16e6f6d4e016576bd0791
