@@ -1,15 +1,25 @@
-From: "bennofs" <bennofs@users.noreply.github.com>
+From: "falsifian" <falsifian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell-cabal-bounds: New expression
-Date: Mon, 28 Apr 2014 18:34:37 +0000
-Message-ID: <2311.c41595876@nixpkgs.nixlore.dev>
-In-Reply-To: <2311@nixpkgs.nixlore.dev>
-References: <2311@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fix GNUnet missing dependencies
+Date: Mon, 28 Apr 2014 19:21:22 +0000
+Message-ID: <2438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2311#issuecomment-41595876
-X-GitHub-Login: bennofs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2438
+X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just upgraded to version 0.4.1, whose tests require Cabal 1.20 to work, so I removed the hack and disabled testing.
+libgnurl is essential for bootstrapping a new node (to download the hostlist)
+
+gnutls is needed by gnunet-gns-proxy.
+
+I left out bluetooth and gstreamer, which gnunet can also use.
+
+Also, sort the dependencies alphabetically.
+
+I tested this commit cherry-picked to 14.04, but haven't tested it directly.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2438
+base-commit: 8f5fea5ab01106f4043b0e2dbac07d10017c1c22
