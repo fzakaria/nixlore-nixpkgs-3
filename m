@@ -1,15 +1,16 @@
-From: "Chaddai" <Chaddai@users.noreply.github.com>
+From: "klao" <klao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Texstudio : advanced editor for LaTeX
-Date: Tue, 29 Apr 2014 14:57:52 +0000
-Message-ID: <2357.c41686756@nixpkgs.nixlore.dev>
-In-Reply-To: <2357@nixpkgs.nixlore.dev>
-References: <2357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libc: set the 'zonedir' from tzdata package
+Date: Tue, 29 Apr 2014 15:01:28 +0000
+Message-ID: <2447.c41687287@nixpkgs.nixlore.dev>
+In-Reply-To: <2447@nixpkgs.nixlore.dev>
+References: <2447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2357#issuecomment-41686756
-X-GitHub-Login: Chaddai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2447#issuecomment-41687287
+X-GitHub-Login: klao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think that's done now ? Though my understanding of git is sorely lacking (apparently the conflict came from the fact that I added texmaker and texstudio at the same place in allpackages.nix (given their name)).
+The `glibc` package is changed much more often than that.  But yeah, I agree that this is a concern.
+But, I don't think that it's such a big a concern. I still think that this is the right thing to do.
