@@ -1,21 +1,17 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keybinder-3.0: Add package
-Date: Tue, 29 Apr 2014 05:39:06 +0000
-Message-ID: <2417.c41643182@nixpkgs.nixlore.dev>
-In-Reply-To: <2417@nixpkgs.nixlore.dev>
-References: <2417@nixpkgs.nixlore.dev>
+Subject: Re: haskell-fay haskell-fayBase
+Date: Tue, 29 Apr 2014 07:19:58 +0000
+Message-ID: <2294.c41647893@nixpkgs.nixlore.dev>
+In-Reply-To: <2294@nixpkgs.nixlore.dev>
+References: <2294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2417#issuecomment-41643182
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2294#issuecomment-41647893
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor @iElectric 
+I thought that there might be a way to compile fay in such a way that it knows the correct path to its base library, but apparently fay doesn't support that. :-(
 
-The two packages (`keybinder` vs `keybinder-3.0`) expose different pkgconfig names, so names, and the contents of the headers are different ([this](https://github.com/engla/keybinder/blob/master/libkeybinder/keybinder.h) vs [that](https://github.com/engla/keybinder/blob/keybinder-3.0/libkeybinder/keybinder.h)); the differences are deeper than just `gtk2` vs `gtk3`. Both are on their own branches, and, as I understand it, only coincidentally share the same current version number.
-
-So, my understanding is that, much like GTK (i.e. the `gtk2` and `gtk3` packages/nix-exprs), `keybinder` and `keybinder-3.0` should be two different packages.
-
-Thoughts?
+In that case, the only way to solve this issue is to create a wrapper for the fay binary that specifies the correct --base-path option on the command line. It would be really nice of upstream could fix their path logic instead.
