@@ -1,48 +1,58 @@
 From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/38] tests/installer: Provided test should add symlinks to /dev/disk if udev doesn't
-Date: Wed, 30 Apr 2014 04:06:38 +0000
-Message-ID: <2449.patch.cc62623b37c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/38] nixos/grub: Fix spacing and correct subvolume detection
+Date: Wed, 30 Apr 2014 04:06:39 +0000
+Message-ID: <2449.patch.0f6079d999e3@nixpkgs.nixlore.dev>
 In-Reply-To: <2449@nixpkgs.nixlore.dev>
 References: <2449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2449/commits/cc62623b37c4ac6e17968b36d9ced8bbf28fb883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2449/commits/0f6079d999e3922782f3ce6daf742f32568118ac
 X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/installer.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ .../system/boot/loader/grub/install-grub.pl      | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
-index 0eb67eaa813e..ef11fcb10019 100644
---- a/nixos/tests/installer.nix
-+++ b/nixos/tests/installer.nix
-@@ -412,8 +412,10 @@ in {
-   };
+diff --git a/nixos/modules/system/boot/loader/grub/install-grub.pl b/nixos/modules/system/boot/loader/grub/install-grub.pl
+index 3c84fccac34c..acfb85f3bc5c 100644
+--- a/nixos/modules/system/boot/loader/grub/install-grub.pl
++++ b/nixos/modules/system/boot/loader/grub/install-grub.pl
+@@ -72,10 +72,10 @@ struct(Fs => {
+ });
+ sub GetFs {
+     my ($dir) = @_;
+-	my ($status, @dfOut) = runCommand("df -T $dir");
+-	if ($status != 0 || $#dfOut != 1) {
+-		die "Failed to retrieve output about $dir from `df`";
+-	}
++    my ($status, @dfOut) = runCommand("df -T $dir");
++    if ($status != 0 || $#dfOut != 1) {
++        die "Failed to retrieve output about $dir from `df`";
++    }
+     my @boot = split(/[ \n\t]+/, $dfOut[1]);
+     return Fs->new(device => $boot[0], type => $boot[1], mount => $boot[6]);
+ }
+@@ -133,16 +133,16 @@ sub GrubFs {
  
-   # Test using the provided disk name within grub
-+  # TODO: Fix udev so the symlinks are unneeded in /dev/disks
-   simpleProvided = makeInstallerTest {
-     createPartitions = ''
-+      my $UUID = "\$(blkid -s UUID -o value /dev/vda2)";
-       $machine->succeed(
-         "sgdisk -Z /dev/vda",
-         "sgdisk -n 1:0:+1M -n 2:0:+100M -n 3:0:+1G -N 4 -t 1:ef02 -t 2:8300 -t 3:8200 -t 4:8300 -c 2:boot -c 4:root /dev/vda",
-@@ -421,9 +423,13 @@ in {
-         "swapon -L swap",
-         "mkfs.ext4 -L boot /dev/vda2",
-         "mkfs.ext4 -L root /dev/vda4",
-+      );
-+      $machine->execute("ln -s ../../vda2 /dev/disk/by-uuid/$UUID");
-+      $machine->execute("ln -s ../../vda4 /dev/disk/by-label/root");
-+      $machine->succeed(
-         "mount /dev/disk/by-label/root /mnt",
-         "mkdir /mnt/boot",
--        "mount /dev/disk/by-uuid/\$(blkid -s UUID -o value /dev/vda2) /mnt/boot"
-+        "mount /dev/disk/by-uuid/$UUID /mnt/boot"
-       );
-     '';
-     grubIdentifier = "provided";
+             # BTRFS is a special case in that we need to fix the referrenced path based on subvolumes
+             if ($fs->type eq 'btrfs') {
+-                my ($status, @info) = runCommand("btrfs subvol show @{[$fs->device]}");
++                my ($status, @info) = runCommand("btrfs subvol show @{[$fs->mount]}");
+                 if ($status != 0) {
+-                    die "Failed to retreive subvolume info for @{[$fs->device]}";
++                    die "Failed to retreive subvolume info for @{[$fs->mount]}";
+                 }
+                 my @subvols = join("", @info) =~ m/Name:[ \t\n]*([^ \t\n]*)/;
+                 if ($#subvols > 0) {
+                     die "Btrfs subvol name for @{[$fs->device]} listed multiple times in mount\n"
+                 } elsif ($#subvols == 0) {
+-	                $path = "/$subvols[0]$path";
+-				}
++                    $path = "/$subvols[0]$path";
++                }
+             }
+         }
+         if (not $search eq "") {
