@@ -1,107 +1,27 @@
-From: "Marc Weber" <marco-oweber@gmx.de>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Shea told me composableDerivation is hard to understand.
-Date: Wed, 30 Apr 2014 18:32:12 +0000
-Message-ID: <2454.patch.31fc4c6aa44b@nixpkgs.nixlore.dev>
-In-Reply-To: <2454@nixpkgs.nixlore.dev>
-References: <2454@nixpkgs.nixlore.dev>
+Subject: Re: virt-manager cannot save settings anymore
+Date: Wed, 30 Apr 2014 19:33:57 +0000
+Message-ID: <2448.c41839807@nixpkgs.nixlore.dev>
+In-Reply-To: <2448@nixpkgs.nixlore.dev>
+References: <2448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2454/commits/31fc4c6aa44b2a6cfa5c6427cad874a70a399765
-X-GitHub-Login: MarcWeber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2448#issuecomment-41839807
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thus comment it and why it was written long time ago until it'll get replaced piecewise.
----
- lib/composable-derivation.nix | 77 +++++++++++++++++++++++++++++++----
- 1 file changed, 68 insertions(+), 9 deletions(-)
+Ugh... I was writing a reply and ran `nixos-rebuild` back-in-time (systemd 212 -> systemd 203 probably). NixOS restarted my displayManager and I lost the text :/
 
-diff --git a/lib/composable-derivation.nix b/lib/composable-derivation.nix
-index 1099bd152bf6..8e8faae39824 100644
---- a/lib/composable-derivation.nix
-+++ b/lib/composable-derivation.nix
-@@ -1,15 +1,74 @@
- {lib, pkgs} :
- let inherit (lib) nv nvs; in
- {
--  # see for example:
--  # - development/interpreters/php_configurable/default.nix
--  # - .. search composableDerivation in all-packages.nix ..
--  #
--  # You should be able to override anything you like easily
--  # grep the mailinglist by title "python proposal" (dec 08)
--  # -> http://mail.cs.uu.nl/pipermail/nix-dev/2008-December/001571.html
--  # to see why this got complicated when using all its features
--  # TODO add newer example using new syntax (kernel derivation proposal -> mailinglist)
-+
-+  # composableDerivation basically mixes these features:
-+  # - fix function
-+  # - mergeAttrBy
-+  # - provides shortcuts for "options" such as "--enable-foo" and adding
-+  #   buildInputs, see php example
-+  #
-+  # It predates styles which are common today, such as
-+  #  * the config attr
-+  #  * mkDerivation.override feature
-+  #  * overrideDerivation (lib/customization.nix)
-+  #
-+  # Some of the most more important usage examples (which could be rewritten if it was important):
-+  # * php
-+  # * postgis
-+  # * vim_configurable
-+  #
-+  # A minimal example illustrating most features would look like this:
-+  # let base = composableDerivation { (fixed : let inherit (fixed.fixed) name in {
-+  #    src = fetchurl {
-+  #    }
-+  #    buildInputs = [A];
-+  #    preConfigre = "echo ${name}";
-+  #    # attention, "name" attr is missing, thus you cannot instantiate "base".
-+  # }
-+  # in {
-+  #  # These all add name attribute, thus you can instantiate those:
-+  #  v1 = base.merge   ({ name = "foo-add-B"; buildInputs = [B]; });       // B gets merged into buildInputs
-+  #  v2 = base.merge   ({ name = "mix-in-pre-configure-lines" preConfigre = ""; });
-+  #  v3 = base.replace ({ name = "foo-no-A-only-B;" buildInputs = [B]; });
-+  # }
-+  #
-+  # So yes, you can think about it being something like nixos modules, and
-+  # you'd be merging "features" in one at a time using .merge or .replace
-+  # Thanks Shea for telling me that I rethink the documentation ..
-+  #
-+  # issues:
-+  # * its complicated to understand
-+  # * some "features" such as exact merge behaviour are burried in mergeAttrBy
-+  #   and defaultOverridableDelayableArgs assuming the default behaviour does
-+  #   the right thing in the common case
-+  # * Eelco once said using such fix style functions are slow to evaluate
-+  # * Too quick & dirty. Hard to understand for others. The benefit was that
-+  #   you were able to create a kernel builder like base derivation and replace
-+  #   / add patches the way you want without having to declare function arguments
-+  #
-+  # nice features:
-+  # declaring "optional featuers" is modular. For instance:
-+  #   flags.curl = {
-+  #     configureFlags = ["--with-curl=${curl}" "--with-curlwrappers"];
-+  #     buildInputs = [curl openssl];
-+  #   };
-+  #   flags.other = { .. }
-+  # (Example taken from PHP)
-+  #
-+  # alternative styles / related features:
-+  #  * Eg see function supporting building the kernel
-+  #  * versionedDerivation (discussion about this is still going on - or ended)
-+  #  * composedArgsAndFun
-+  #  * mkDerivation.override
-+  #  * overrideDerivation
-+  #  * using { .., *Support ? false }: like configurable options.
-+  # To find those examples use grep
-+  #
-+  # To sum up: It exists for historical reasons - and for most commonly used
-+  # tasks the alternatives should be used
-+  #
-+  # If you have questions about this code ping Marc Weber.
-   composableDerivation = {
-         mkDerivation ? pkgs.stdenv.mkDerivation,
- 
+Anyway...
+
+@lethalman: Oops, yes, you're right about GSETTINGS_SCHEMAS_PATH. Sorry for confusing them. But note that the virt-manager wrapper sets GSETTINGS_SCHEMA_DIR (apparently, only the virt-manager and gvfs expressions do that).
+
+Adding `environment.systemPackages = [ pkgs.gnome3.dconf ];` fixes it. Thanks!
+
+It's weird that it worked before though. I didn't change desktop config or anything like that on this machine.
+
+Last time virt-manager was updated, in commit 413ebfb2469b394a4f4d48ba3567be3c68344722, I explicitly tested persistence of its settings, as can be seen from the commit message. But there was probably a last minute rebase from the channel commit and onto master, which _could_ have affected the test. But I think I also tested virt-manager after the binary channel was updated.
+
+@shlevy: I'd like to keep the issue open until I find out what happened (or get bored). I'm doing a bisect in 413ebfb2469b394a4f4d48ba3567be3c68344722..master now.
