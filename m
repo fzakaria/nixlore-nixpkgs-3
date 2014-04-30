@@ -1,56 +1,173 @@
 From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/38] Enable grub zfsSupport if zfs is built into the initrd
-Date: Wed, 30 Apr 2014 04:06:12 +0000
-Message-ID: <2449.patch.02ab48d0eea6@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/38] Update the grub configuration script to handle more complex filesystem layouts including full zfs / and /boot
+Date: Wed, 30 Apr 2014 04:06:13 +0000
+Message-ID: <2449.patch.c5bdb469ce06@nixpkgs.nixlore.dev>
 In-Reply-To: <2449@nixpkgs.nixlore.dev>
 References: <2449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2449/commits/02ab48d0eea6e37d3432f6b8ce4c31b85e8d3ffe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2449/commits/c5bdb469ce06cd0b36d1dcd4a977f97644776546
 X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/system/boot/loader/grub/grub.nix | 2 +-
- nixos/modules/tasks/filesystems/zfs.nix        | 6 +++++-
- 2 files changed, 6 insertions(+), 2 deletions(-)
+ .../system/boot/loader/grub/install-grub.pl   | 79 +++++++++++++++----
+ 1 file changed, 64 insertions(+), 15 deletions(-)
 
-diff --git a/nixos/modules/system/boot/loader/grub/grub.nix b/nixos/modules/system/boot/loader/grub/grub.nix
-index 25cec57431e1..67fcd10ceb8c 100644
---- a/nixos/modules/system/boot/loader/grub/grub.nix
-+++ b/nixos/modules/system/boot/loader/grub/grub.nix
-@@ -7,7 +7,7 @@ let
-   cfg = config.boot.loader.grub;
+diff --git a/nixos/modules/system/boot/loader/grub/install-grub.pl b/nixos/modules/system/boot/loader/grub/install-grub.pl
+index a83733db63b0..b9f61337cefd 100644
+--- a/nixos/modules/system/boot/loader/grub/install-grub.pl
++++ b/nixos/modules/system/boot/loader/grub/install-grub.pl
+@@ -1,5 +1,6 @@
+ use strict;
+ use warnings;
++use Class::Struct;
+ use XML::LibXML;
+ use File::Basename;
+ use File::Path;
+@@ -47,20 +48,64 @@ print STDERR "updating GRUB $grubVersion menu...\n";
  
-   realGrub = if cfg.version == 1 then pkgs.grub
--    else pkgs.grub2.override { zfsSupport = cfg.zfsSupport };
-+    else pkgs.grub2.override { zfsSupport = cfg.zfsSupport; };
+ mkpath("/boot/grub", 0, 0700);
  
-   grub =
-     # Don't include GRUB if we're only generating a GRUB menu (e.g.,
-diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
-index d7deb44c407c..1c4bbc16b499 100644
---- a/nixos/modules/tasks/filesystems/zfs.nix
-+++ b/nixos/modules/tasks/filesystems/zfs.nix
-@@ -133,7 +133,7 @@ in
-       };
+-
+ # Discover whether /boot is on the same filesystem as / and
+ # /nix/store.  If not, then all kernels and initrds must be copied to
+-# /boot, and all paths in the GRUB config file must be relative to the
+-# root of the /boot filesystem.  `$bootRoot' is the path to be
+-# prepended to paths under /boot.
+-my $bootRoot = "/boot";
+-if (stat("/")->dev != stat("/boot")->dev) {
+-    $bootRoot = "";
+-    $copyKernels = 1;
+-} elsif (stat("/boot")->dev != stat("/nix/store")->dev) {
++# /boot.
++if (stat("/boot")->dev != stat("/nix")->dev) {
+     $copyKernels = 1;
+ }
  
-       boot.initrd = mkIf inInitrd {
--        kernelModules = [ "spl" "zfs" ] ;
-+        kernelModules = [ "spl" "zfs" ];
-         extraUtilsCommands =
-           ''
-             cp -v ${zfsPkg}/sbin/zfs $out/bin
-@@ -148,6 +148,10 @@ in
-           '';
-       };
++# Discover information about the location of /boot
++struct(Fs => {
++    device => '$',
++    type => '$',
++    mount => '$',
++});
++sub GetFs {
++    my ($dir) = @_;
++    my @boot = split(/[ \n\t]+/, `df -T "$dir" | tail -n 1`);
++    return Fs->new(device => $boot[0], type => $boot[1], mount => $boot[6]);
++}
++struct (Grub => {
++    path => '$',
++    search => '$',
++});
++my $driveid = 1;
++sub GrubFs {
++    my ($dir) = @_;
++    my $fs = GetFs($dir);
++    my $path = "/" . substr($dir, length($fs->mount));
++    my $search = "";
++    if ($grubVersion > 1) {
++        if ($fs->type eq "zfs") {
++            my $sid = index($fs->device, "/");
++            if ($sid < 0) {
++                $search = "--label " . $fs->device;
++                $path = "/@" . $path;
++            } else {
++                $search = "--label " . substr($fs->device, 0, $sid);
++                $path = "/" . substr($fs->device, $sid) . "/@" . $path;
++            }
++        } else {
++            my $lbl = "/dev/disk/by-label/";
++            if (index($fs->device, $lbl) == 0) {
++                $search = "--label " . substr($fs->device, length($lbl));
++            }
++            my $uuid = "/dev/disk/by-uuid/";
++            if (index($fs->device, $uuid) == 0) {
++                $search = "--fs-uuid " . substr($fs->device, length($uuid));
++            }
++        }
++        if (not $search eq "") {
++            $search = "search --set=drive$driveid " . $search;
++            $path = "(\$drive$driveid)" . $path;
++            $driveid += 1;
++        }
++    }
++    return Grub->new(path => $path, search => $search);
++}
++my $grubBoot = GrubFs("/boot");
++my $grubStore = GrubFs("/nix");
  
-+      boot.loader.grub = mkIf inInitrd {
-+        zfsSupport = true;
-+      };
-+
-       systemd.services."zpool-import" = {
-         description = "Import zpools";
-         after = [ "systemd-udev-settle.service" ];
+ # Generate the header.
+ my $conf .= "# Automatically generated.  DO NOT EDIT THIS FILE!\n";
+@@ -72,12 +117,14 @@ if ($grubVersion == 1) {
+     ";
+     if ($splashImage) {
+         copy $splashImage, "/boot/background.xpm.gz" or die "cannot copy $splashImage to /boot\n";
+-        $conf .= "splashimage $bootRoot/background.xpm.gz\n";
++        $conf .= "splashimage " . $grubBoot->path . "/background.xpm.gz\n";
+     }
+ }
+ 
+ else {
+     $conf .= "
++        " . $grubBoot->search . "
++        " . $grubStore->search . "
+         if [ -s \$prefix/grubenv ]; then
+           load_env
+         fi
+@@ -98,7 +145,7 @@ else {
+           set timeout=$timeout
+         fi
+ 
+-        if loadfont $bootRoot/grub/fonts/unicode.pf2; then
++        if loadfont " . $grubBoot->path . "/grub/fonts/unicode.pf2; then
+           set gfxmode=640x480
+           insmod gfxterm
+           insmod vbe
+@@ -112,7 +159,7 @@ else {
+         copy $splashImage, "/boot/background.png" or die "cannot copy $splashImage to /boot\n";
+         $conf .= "
+             insmod png
+-            if background_image $bootRoot/background.png; then
++            if background_image " . $grubBoot->path . "/background.png; then
+               set color_normal=white/black
+               set color_highlight=black/white
+             else
+@@ -134,7 +181,7 @@ mkpath("/boot/kernels", 0, 0755) if $copyKernels;
+ 
+ sub copyToKernelsDir {
+     my ($path) = @_;
+-    return $path unless $copyKernels;
++    return $grubStore->path . substr($path, length("/nix")) unless $copyKernels;
+     $path =~ /\/nix\/store\/(.*)/ or die;
+     my $name = $1; $name =~ s/\//-/g;
+     my $dst = "/boot/kernels/$name";
+@@ -147,7 +194,7 @@ sub copyToKernelsDir {
+         rename $tmp, $dst or die "cannot rename $tmp to $dst\n";
+     }
+     $copied{$dst} = 1;
+-    return "$bootRoot/kernels/$name";
++    return $grubBoot->path . "/kernels/$name";
+ }
+ 
+ sub addEntry {
+@@ -174,6 +221,8 @@ sub addEntry {
+         $conf .= "  " . ($xen ? "module" : "initrd") . " $initrd\n\n";
+     } else {
+         $conf .= "menuentry \"$name\" {\n";
++	$conf .= $grubBoot->search . "\n";
++	$conf .= $grubStore->search . "\n";
+         $conf .= "  $extraPerEntryConfig\n" if $extraPerEntryConfig;
+         $conf .= "  multiboot $xen $xenParams\n" if $xen;
+         $conf .= "  " . ($xen ? "module" : "linux") . " $kernel $kernelParams\n";
+@@ -191,7 +240,7 @@ addEntry("NixOS - Default", $defaultConfig);
+ $conf .= "$extraEntries\n" unless $extraEntriesBeforeNixOS;
+ 
+ # extraEntries could refer to @bootRoot@, which we have to substitute
+-$conf =~ s/\@bootRoot\@/$bootRoot/g;
++$conf =~ s/\@bootRoot\@/$grubBoot->path/g;
+ 
+ # Emit submenus for all system profiles.
+ sub addProfile {
