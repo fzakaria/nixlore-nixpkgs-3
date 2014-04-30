@@ -1,40 +1,65 @@
 From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/38] tests/installer: Fix simple tests
-Date: Wed, 30 Apr 2014 04:06:30 +0000
-Message-ID: <2449.patch.429f785135eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/38] nixos/grub: Grub detection is much simpler using subvol show
+Date: Wed, 30 Apr 2014 04:06:31 +0000
+Message-ID: <2449.patch.87d5e457fe12@nixpkgs.nixlore.dev>
 In-Reply-To: <2449@nixpkgs.nixlore.dev>
 References: <2449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2449/commits/429f785135ebca304767ecf435b5d5e979c2f3f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2449/commits/87d5e457fe124facb261d13f52e14a7c6e6511af
 X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/installer.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../system/boot/loader/grub/install-grub.pl   | 28 +++++--------------
+ 1 file changed, 7 insertions(+), 21 deletions(-)
 
-diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
-index 93b6182a09cf..4fceb19f2342 100644
---- a/nixos/tests/installer.nix
-+++ b/nixos/tests/installer.nix
-@@ -404,7 +404,7 @@ in {
-         "sgdisk -n 1:0:+1M -n 2:0:+100M -N 3 -t 1:ef02 -t 2:8200 -t 3:8300 -c 3:root /dev/vda",
-         "mkswap /dev/vda2 -L swap",
-         "swapon -L swap",
--        "mkfs.ext4 -L root /dev/vda2",
-+        "mkfs.ext4 -L root /dev/vda3",
-         "mount LABEL=root /mnt",
-       );
-     '';
-@@ -423,7 +423,7 @@ in {
-         "mkfs.ext4 -L root /dev/vda4",
-         "mount LABEL=root /mnt",
-         "mkdir /mnt/boot",
--        "$(blkid -o export /dev/vda2); mount /dev/disk/by-uuid/\\$UUID /mnt/boot"
-+        "$(blkid -o export /dev/vda2); mount /dev/disk/by-uuid/\$UUID /mnt/boot"
-       );
-     '';
-     grubIdentifier = "provided";
+diff --git a/nixos/modules/system/boot/loader/grub/install-grub.pl b/nixos/modules/system/boot/loader/grub/install-grub.pl
+index 6748a5ca08fa..82809edd6e86 100644
+--- a/nixos/modules/system/boot/loader/grub/install-grub.pl
++++ b/nixos/modules/system/boot/loader/grub/install-grub.pl
+@@ -135,35 +135,21 @@ sub GrubFs {
+ 
+             # BTRFS is a special case in that we need to fix the referrenced path based on subvolumes
+             if ($fs->type eq 'btrfs') {
+-                my $subvol = "";
+-
+-                my ($status, @mounts) = runCommand('mount');
++                my ($status, @info) = runCommand("btrfs subvol show @{[$fs->device]}");
+                 if ($status != 0) {
+-                    die "Failed to retreive mount info";
++                    die "Failed to retreive subvolume info for @{[$fs->device]}";
+                 }
+-                my @subvols = join("", @mounts) =~ m/@{[$fs->device]} on [^\n]*subvol=([^,)]*)/;
++                my @subvols = join("", @info) =~ m/Name:[ \t\n]([^ \t\n]*)/;
+                 if ($#subvols > 0) {
+-                    die "Btrfs device @{[$fs->device]} listed multiple times in mount\n"
++                    die "Btrfs subvol name for @{[$fs->device]} listed multiple times in mount\n"
+                 } elsif ($#subvols == 0) {
+-                    $subvol = $subvols[0];
+-                } else {
+-                    my ($status, @btrfsOut) = runCommand("btrfs subvol get-default @{[$fs->mount]}");
+-                    if ($status != 0) {
+-                        die "Failed to retrieve btrfs default subvolume"
+-                    }
+-                    my @results = join("", @btrfsOut) =~ m/path ([^ ]*)/;
+-                    if ($#results > 0) {
+-                        die "Btrfs device @{[$fs->device]} has multiple default subvolumes\n";
+-                    } elsif ($#results == 1) {
+-                        $subvol = $results[0];
+-                    }
+-                }
+-                $path = "/$subvol" . $path;
++	                $path = "/$subvols[0]$path";
++				}
+             }
+         }
+         if (not $search eq "") {
+             $search = "search --set=drive$driveid " . $search;
+-            $path = "(\$drive$driveid)" . $path;
++            $path = "(\$drive$driveid)$path";
+             $driveid += 1;
+         }
+     }
