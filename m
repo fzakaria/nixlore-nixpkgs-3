@@ -1,8 +1,8 @@
 From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/38] Grub Update
-Date: Wed, 30 Apr 2014 21:39:14 +0000
-Message-ID: <2449.closed.1398893954@nixpkgs.nixlore.dev>
+Date: Wed, 30 Apr 2014 21:39:17 +0000
+Message-ID: <2449.reopened.1398893957@nixpkgs.nixlore.dev>
 In-Reply-To: <2449@nixpkgs.nixlore.dev>
 References: <2449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
