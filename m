@@ -1,17 +1,19 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Provide ghcHEAD which is actually closer to HEAD
-Date: Wed, 30 Apr 2014 10:29:47 +0000
-Message-ID: <2428.c41782049@nixpkgs.nixlore.dev>
-In-Reply-To: <2428@nixpkgs.nixlore.dev>
-References: <2428@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] add uim: A multilingual input method framework.
+Date: Wed, 30 Apr 2014 12:02:30 +0000
+Message-ID: <2450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2428#issuecomment-41782049
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2450
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I updated the commit. While archive is tagged as from 29th, the GHC version itself shows 7.9.20140430.
+UIM is a multilingual input method framework (i.e. programs used to input Japanese, Chinese, Korean, and other complex languages) commonly used in Japan.
+This patch adds UIM itself as well as configuration options for input method modules for GTK+ 2, GTK+ 3, and Qt 4. The options tell GTK+ and Qt where shared libraries of input modules are, so that GTK+ and Qt can cooperate with input methods.
+Setting `programs.uim.enable = true` in the configuration file installs the UIM and configure GTK+ and Qt. Other input method frameworks such as Fcitx can utilise options `gtk2ImModules`, `gtk3ImModules`, and `qtImModules` to better cooperation with GTK+ and Qt.
 
-Strangely it failed to compile the first time around but worked fine the second. I don't know what to think. Perhaps one of the maintainers listed on the package should be having a look, I'm rather confused.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2450
+base-commit: 3ce6ce149e8f9c27367c94c3c024ab04be89e7eb
