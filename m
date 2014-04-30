@@ -1,36 +1,19 @@
-From: "taku0" <mxxouy6x3m_github@tatapa.org>
+From: "madjar" <madjar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] move options.uim to options.programs.uim
-Date: Wed, 30 Apr 2014 12:02:32 +0000
-Message-ID: <2450.patch.7df91e64980e@nixpkgs.nixlore.dev>
-In-Reply-To: <2450@nixpkgs.nixlore.dev>
-References: <2450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust: update to 0.10 release
+Date: Wed, 30 Apr 2014 12:12:56 +0000
+Message-ID: <2398.c41789146@nixpkgs.nixlore.dev>
+In-Reply-To: <2398@nixpkgs.nixlore.dev>
+References: <2398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2450/commits/7df91e64980e42cea906bee20be3ead2f3db2b95
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2398#issuecomment-41789146
+X-GitHub-Login: madjar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/uim.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks a lot for updating this!
 
-diff --git a/nixos/modules/programs/uim.nix b/nixos/modules/programs/uim.nix
-index d4d154505717..3454dfa4e7f1 100644
---- a/nixos/modules/programs/uim.nix
-+++ b/nixos/modules/programs/uim.nix
-@@ -3,11 +3,11 @@
- with pkgs.lib;
- 
- let
--  cfg = config.uim;
-+  cfg = config.programs.uim;
- in
- {
-   options = {
--    uim = {
-+    programs.uim = {
-       enable = mkOption {
-         type = types.bool;
-         default = false;
+I can't build it on my nixos x86_64: it tries to download the snapshot rust-stage0-2014-03-28-b8601a3-linux-x86_64-a7b2af1076d48e4a687a71a21478293e834349bd.tar.bz2, which is not the one specified in the expression.
+
+Do you build it in a chroot to make sure it doesn't download the snapshot during the build?
