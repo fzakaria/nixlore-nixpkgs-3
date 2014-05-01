@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskellPackages.threepennyGui: Fix by requiring aeson-0.6.2.1
-Date: Thu, 01 May 2014 14:44:13 +0000
-Message-ID: <2459.c41915977@nixpkgs.nixlore.dev>
-In-Reply-To: <2459@nixpkgs.nixlore.dev>
-References: <2459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grub: Allow setting the boot root explicitly
+Date: Thu, 01 May 2014 14:58:52 +0000
+Message-ID: <2456.c41917446@nixpkgs.nixlore.dev>
+In-Reply-To: <2456@nixpkgs.nixlore.dev>
+References: <2456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2459#issuecomment-41915977
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2456#issuecomment-41917446
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related: https://github.com/HeinrichApfelmus/threepenny-gui/issues/77
+Fixed by e4630c1d41d513eb709bddb39043da84442235a7 in master, ccea12cba2d4af0cf124b4260bf58e69881531e5 in 14.04
