@@ -1,26 +1,23 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update ledger expression, add myself as a maintainer
-Date: Thu, 01 May 2014 10:57:37 +0000
-Message-ID: <2305.c41899767@nixpkgs.nixlore.dev>
-In-Reply-To: <2305@nixpkgs.nixlore.dev>
-References: <2305@nixpkgs.nixlore.dev>
+Subject: VirtualBox is built without hardening (NOT recommended for distro packages)
+Date: Thu, 01 May 2014 11:00:52 +0000
+Message-ID: <2462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2305#issuecomment-41899767
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2462
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Btw, the 3.0 build says:
+When building VirtualBox, it outputs this warning:
 
 ```
-# Skip byte-compiling of emacs-lisp files because this is currently
-# broken in ledger...
-postInstall = ''
-  mkdir -p $out/share/emacs/site-lisp/
-  cp -v "$src/lisp/"*.el $out/share/emacs/site-lisp/
-'';
++++ WARNING +++ WARNING +++ WARNING +++ WARNING +++ WARNING +++ WARNING +++
+Hardening is disabled. Please do NOT build packages for distribution with
+disabled hardening!
++++ WARNING +++ WARNING +++ WARNING +++ WARNING +++ WARNING +++ WARNING +++
 ```
 
-Is that still accurate?
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/2462
