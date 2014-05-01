@@ -1,15 +1,22 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell-fay haskell-fayBase
-Date: Thu, 01 May 2014 12:04:29 +0000
-Message-ID: <2294.c41903874@nixpkgs.nixlore.dev>
-In-Reply-To: <2294@nixpkgs.nixlore.dev>
-References: <2294@nixpkgs.nixlore.dev>
+Subject: systemd-fstab-generator doesn't find fsck.ext3
+Date: Thu, 01 May 2014 12:07:16 +0000
+Message-ID: <2464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2294#issuecomment-41903874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2464
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, I just checked and I see that `fay`does in fact NOT depend on `fay-base` in any way. That seems awkward, considering that fay tries to access the code from fay-base at runtime!
+I just noticed this error in my systemd journal:
+
+```
+systemd-fstab-generator[1016]: Checking was requested for /dev/disk/by-label/root, but /sbin/fsck.ext3 cannot be used: No such file or directory
+```
+
+Is this issue significant?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/2464
