@@ -1,15 +1,15 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to install a nixos module?
-Date: Thu, 01 May 2014 07:28:07 +0000
-Message-ID: <2460.c41887315@nixpkgs.nixlore.dev>
-In-Reply-To: <2460@nixpkgs.nixlore.dev>
-References: <2460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tibia: version 10.39
+Date: Thu, 01 May 2014 07:45:15 +0000
+Message-ID: <2439.c41887948@nixpkgs.nixlore.dev>
+In-Reply-To: <2439@nixpkgs.nixlore.dev>
+References: <2439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2460#issuecomment-41887315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2439#issuecomment-41887948
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The module you added to `nixos/modules/module-list.nix` probably has defined one or more options. To use the module you set one of those options in `/etc/nixos/configuration.nix`. I.e., add `services.newmodule.enable = true`.
+Does that mean that to be able to continue using it, it _must_ be updated in nixpkgs? (Thinking of whether it should also go into the stable branch...)
