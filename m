@@ -1,15 +1,15 @@
-From: "ltoth" <ltoth@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskellPackages.threepennyGui: Fix by requiring aeson-0.6.2.1
-Date: Thu, 01 May 2014 14:05:37 +0000
-Message-ID: <2459.c41912445@nixpkgs.nixlore.dev>
-In-Reply-To: <2459@nixpkgs.nixlore.dev>
-References: <2459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update thunderbird-bin to version 24.5.0
+Date: Thu, 01 May 2014 14:07:11 +0000
+Message-ID: <2452.c41912587@nixpkgs.nixlore.dev>
+In-Reply-To: <2452@nixpkgs.nixlore.dev>
+References: <2452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2459#issuecomment-41912445
-X-GitHub-Login: ltoth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2452#issuecomment-41912587
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done.
+How do you update all those sources? I'm just curious... and hinting about documentation :-)
