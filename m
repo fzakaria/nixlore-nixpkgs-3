@@ -1,22 +1,15 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: systemd-fstab-generator doesn't find fsck.ext3
-Date: Thu, 01 May 2014 12:07:16 +0000
-Message-ID: <2464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add zeromq4 and zeromq4-haskell
+Date: Thu, 01 May 2014 12:10:59 +0000
+Message-ID: <2463.merged.1398946259@nixpkgs.nixlore.dev>
+In-Reply-To: <2463@nixpkgs.nixlore.dev>
+References: <2463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2463
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just noticed this error in my systemd journal:
-
-```
-systemd-fstab-generator[1016]: Checking was requested for /dev/disk/by-label/root, but /sbin/fsck.ext3 cannot be used: No such file or directory
-```
-
-Is this issue significant?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/2464
+Merged into master as 5d5bc8a037279aa4a5abd8d3a92efb9bf3af3dc4.
