@@ -1,17 +1,17 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: update to 0.10 release
-Date: Thu, 01 May 2014 08:16:07 +0000
-Message-ID: <2398.c41889985@nixpkgs.nixlore.dev>
-In-Reply-To: <2398@nixpkgs.nixlore.dev>
-References: <2398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grub: Allow setting the boot root explicitly
+Date: Thu, 01 May 2014 08:26:20 +0000
+Message-ID: <2456.c41890435@nixpkgs.nixlore.dev>
+In-Reply-To: <2456@nixpkgs.nixlore.dev>
+References: <2456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2398#issuecomment-41889985
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2456#issuecomment-41890435
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure thing!
+Well, we never said we support booting from btrfs either ;-)
 
-I'll double check everything and follow up shortly.
+However, I guess we can merge this, since we can remove this option once #2449 is in.
