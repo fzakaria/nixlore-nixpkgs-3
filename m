@@ -1,17 +1,18 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "linquize" <linquize@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] update packages by nixpkgs monitor
-Date: Thu, 01 May 2014 07:51:51 +0000
-Message-ID: <2440.c41888221@nixpkgs.nixlore.dev>
-In-Reply-To: <2440@nixpkgs.nixlore.dev>
-References: <2440@nixpkgs.nixlore.dev>
+Subject: Re: How to install a nixos module?
+Date: Thu, 01 May 2014 07:52:44 +0000
+Message-ID: <2460.c41888266@nixpkgs.nixlore.dev>
+In-Reply-To: <2460@nixpkgs.nixlore.dev>
+References: <2460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2440#issuecomment-41888221
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2460#issuecomment-41888266
+X-GitHub-Login: linquize
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, everything seems to be "stable" updates, but I don't dare to merge it to the stable branch (release-14.04) unless hydra has already done a full system rebuild.
-
-Can anyone with a access to a hydra instance (personal or official) test this?
+The files are in `/home/demo/nixpkgs`
+How do I "install" the module in `nixos/modules/module-list.nix`?
+For normal app, I can run `nix-build -A xxx` and then `nix-env -i xxx -f default.nix`.
+What about module?
