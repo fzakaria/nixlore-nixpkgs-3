@@ -1,49 +1,24 @@
-From: "Simon Hengel" <sol@typeful.net>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Update haskell-hspec to version 0.9.5
-Date: Fri, 02 May 2014 06:59:03 +0000
-Message-ID: <2470.patch.e4dead31714a@nixpkgs.nixlore.dev>
-In-Reply-To: <2470@nixpkgs.nixlore.dev>
-References: <2470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libc: set the 'zonedir' from tzdata package
+Date: Fri, 02 May 2014 07:03:16 +0000
+Message-ID: <2447.c41997253@nixpkgs.nixlore.dev>
+In-Reply-To: <2447@nixpkgs.nixlore.dev>
+References: <2447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2470/commits/e4dead31714a15a0a4dfd847a0bded0f9e88ac5c
-X-GitHub-Login: sol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2447#issuecomment-41997253
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/haskell/hspec-meta/default.nix | 4 ++--
- pkgs/development/libraries/haskell/hspec/default.nix      | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+So we're talking about two issues here:
+1. Making tzdata a dependency of glibc makes the system purer
+2. The current system is broken outside of NixOS and depends on TZDIR
 
-diff --git a/pkgs/development/libraries/haskell/hspec-meta/default.nix b/pkgs/development/libraries/haskell/hspec-meta/default.nix
-index ce450c7f55c9..612f49898489 100644
---- a/pkgs/development/libraries/haskell/hspec-meta/default.nix
-+++ b/pkgs/development/libraries/haskell/hspec-meta/default.nix
-@@ -5,8 +5,8 @@
- 
- cabal.mkDerivation (self: {
-   pname = "hspec-meta";
--  version = "1.9.4";
--  sha256 = "0x2r8aqwpjdcykhd9hwxnz9a42x9rbkhjygz9af4wvlmifv1kwfm";
-+  version = "1.9.5";
-+  sha256 = "0y39z9r5icz62dd7hvr3lwdcqas526w4m5rcd1468fp7rlz3402j";
-   isLibrary = true;
-   isExecutable = true;
-   buildDepends = [
-diff --git a/pkgs/development/libraries/haskell/hspec/default.nix b/pkgs/development/libraries/haskell/hspec/default.nix
-index deb9d3562f39..b6d9365446d6 100644
---- a/pkgs/development/libraries/haskell/hspec/default.nix
-+++ b/pkgs/development/libraries/haskell/hspec/default.nix
-@@ -5,8 +5,8 @@
- 
- cabal.mkDerivation (self: {
-   pname = "hspec";
--  version = "1.9.4";
--  sha256 = "1dvh1hy0jh55z3br5c5cz56bni5czvqcplarjcyanbvqsd05xyll";
-+  version = "1.9.5";
-+  sha256 = "0y9gbm5rwwn80yzdllh1amaih4vxa61i9dzym88jr2kkwjrhxay4";
-   isLibrary = true;
-   isExecutable = true;
-   buildDepends = [
+@klao I agree that doing it the Nix way is the purest and nicest way.
+It does have the side-effect that even on (hypothetical) long-term-stable branches you'll have to re-download and store a large part of your system several times a year for tiny security updates to packages. The actual content of the files won't change much so optimization is possible.
+
+On the other hand, we have the problem right now of glibc not finding the zoneinfo on other platforms, and the fix for that is quick, with the configuration method you show here.
+
+Personally I would prefer fixing it with your fix and optimize Nix for the rebuilding everything/downloading-unchanged-files case, but if @edolstra doesn't want that then issue 2 should be addressed.
