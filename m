@@ -1,15 +1,15 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update haskell-hspec to version 0.9.5
-Date: Fri, 02 May 2014 10:09:08 +0000
-Message-ID: <2470.merged.1399025348@nixpkgs.nixlore.dev>
-In-Reply-To: <2470@nixpkgs.nixlore.dev>
-References: <2470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-HTTP: add version 4000.2.13
+Date: Fri, 02 May 2014 10:10:40 +0000
+Message-ID: <2469.c42012984@nixpkgs.nixlore.dev>
+In-Reply-To: <2469@nixpkgs.nixlore.dev>
+References: <2469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2469#issuecomment-42012984
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de26954b3058868f55075d4d723cab26dfe49832.
+You realize that this change won't have any effect because all compiler environments override the HTTP attribute with some other version that's specific to their Haskell Platform environment?
