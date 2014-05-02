@@ -1,24 +1,17 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libc: set the 'zonedir' from tzdata package
-Date: Fri, 02 May 2014 07:03:16 +0000
-Message-ID: <2447.c41997253@nixpkgs.nixlore.dev>
-In-Reply-To: <2447@nixpkgs.nixlore.dev>
-References: <2447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/38] Grub Update
+Date: Fri, 02 May 2014 10:06:28 +0000
+Message-ID: <2449.c42012594@nixpkgs.nixlore.dev>
+In-Reply-To: <2449@nixpkgs.nixlore.dev>
+References: <2449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2447#issuecomment-41997253
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2449#issuecomment-42012594
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So we're talking about two issues here:
-1. Making tzdata a dependency of glibc makes the system purer
-2. The current system is broken outside of NixOS and depends on TZDIR
+I believe this is pretty much in working order. I've added tests for nixos/release.nix within the installer test group. The tests verify that it works in a variety of configurations, using labels, uuids, multiple partition layouts, btrfs plainly, btrfs with subvolumes. I'm only missing zfs tests at this point(maybe related to NixOS/nixos#246). I haven't added these to nixos/release-combined.nix as required dependencies, but this could be added trivially in the future.
 
-@klao I agree that doing it the Nix way is the purest and nicest way.
-It does have the side-effect that even on (hypothetical) long-term-stable branches you'll have to re-download and store a large part of your system several times a year for tiny security updates to packages. The actual content of the files won't change much so optimization is possible.
-
-On the other hand, we have the problem right now of glibc not finding the zoneinfo on other platforms, and the fix for that is quick, with the configuration method you show here.
-
-Personally I would prefer fixing it with your fix and optimize Nix for the rebuilding everything/downloading-unchanged-files case, but if @edolstra doesn't want that then issue 2 should be addressed.
+@shlevy Could you test if this works for your btrfs setup which relied upon #2456?
