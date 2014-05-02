@@ -1,15 +1,15 @@
-From: "madjar" <madjar@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update thunderbird-bin to version 24.5.0
-Date: Fri, 02 May 2014 12:04:24 +0000
-Message-ID: <2452.c42023129@nixpkgs.nixlore.dev>
-In-Reply-To: <2452@nixpkgs.nixlore.dev>
-References: <2452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libc: set the 'zonedir' from tzdata package
+Date: Fri, 02 May 2014 12:29:41 +0000
+Message-ID: <2447.c42025538@nixpkgs.nixlore.dev>
+In-Reply-To: <2447@nixpkgs.nixlore.dev>
+References: <2447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2452#issuecomment-42023129
-X-GitHub-Login: madjar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2447#issuecomment-42025538
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just installed it, I confirm it works.
+Sure, but also no zoneinfo updates :)
