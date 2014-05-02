@@ -1,15 +1,15 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Provide ghcHEAD which is actually closer to HEAD
-Date: Fri, 02 May 2014 04:32:09 +0000
-Message-ID: <2428.c41987011@nixpkgs.nixlore.dev>
-In-Reply-To: <2428@nixpkgs.nixlore.dev>
-References: <2428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "pulseaudio: Update from 4.0 to 5.0"
+Date: Fri, 02 May 2014 05:47:59 +0000
+Message-ID: <2421.c41991902@nixpkgs.nixlore.dev>
+In-Reply-To: <2421@nixpkgs.nixlore.dev>
+References: <2421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2428#issuecomment-41987011
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2421#issuecomment-41991902
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See http://lists.science.uu.nl/pipermail/nix-dev/2014-May/013226.html for some strangeness.
+Does this also happen if you have native pulseaudio support enabled in Chromium?
