@@ -1,17 +1,15 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghc: update HEAD version
-Date: Sat, 03 May 2014 10:02:21 +0000
-Message-ID: <2480.c42101156@nixpkgs.nixlore.dev>
-In-Reply-To: <2480@nixpkgs.nixlore.dev>
-References: <2480@nixpkgs.nixlore.dev>
+Subject: Re: haddock 2.14.x specifies unused buildTools
+Date: Sat, 03 May 2014 10:08:16 +0000
+Message-ID: <2481.c42101253@nixpkgs.nixlore.dev>
+In-Reply-To: <2481@nixpkgs.nixlore.dev>
+References: <2481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2480#issuecomment-42101156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2481#issuecomment-42101253
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, test builds are already running.
-
-By the way, why did you close the old PR and opened this one instead? That makes it more difficult to follow the conversation, IMHO.
+Thanks for the heads up!
