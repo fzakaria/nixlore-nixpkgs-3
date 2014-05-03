@@ -1,142 +1,17 @@
-From: "Mateusz Kowalczyk" <fuuzetsu@fuuzetsu.co.uk>
+From: "ShadowCreator" <ShadowCreator@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cantata: create version 1.3.4
-Date: Sat, 03 May 2014 02:38:49 +0000
-Message-ID: <2478.patch.a9f85aa4e909@nixpkgs.nixlore.dev>
-In-Reply-To: <2478@nixpkgs.nixlore.dev>
-References: <2478@nixpkgs.nixlore.dev>
+Subject: Re: Provide ghcHEAD which is actually closer to HEAD
+Date: Sat, 03 May 2014 05:18:24 +0000
+Message-ID: <2428.c42096764@nixpkgs.nixlore.dev>
+In-Reply-To: <2428@nixpkgs.nixlore.dev>
+References: <2428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2478/commits/a9f85aa4e909da5ca17cb6564a5267d068d8764f
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2428#issuecomment-42096764
+X-GitHub-Login: ShadowCreator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/cantata/default.nix | 103 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |   2 +
- 2 files changed, 105 insertions(+)
- create mode 100644 pkgs/applications/audio/cantata/default.nix
+Have you thought about using overrideDerivation and pointing src to a local copy of the GHC code? This means if you want a bleeding edge version you can just point it to a local clone of the repository. 
 
-diff --git a/pkgs/applications/audio/cantata/default.nix b/pkgs/applications/audio/cantata/default.nix
-new file mode 100644
-index 000000000000..f3cba4ca8198
---- /dev/null
-+++ b/pkgs/applications/audio/cantata/default.nix
-@@ -0,0 +1,103 @@
-+{ stdenv, fetchurl, cmake
-+, withQt4 ? true, qt4
-+, withQt5 ? false, qt5
-+
-+# I'm unable to make KDE work here, crashes at runtime so I simply
-+# make Qt4 the default until someone who wants KDE can figure it out.
-+, withKDE4 ? false, kde4
-+
-+# Cantata doesn't build with cdparanoia enabled so we disable that
-+# default for now until I (or someone else) figure it out.
-+, withCdda ? false, cdparanoia
-+, withCddb ? false, libcddb
-+, withLame ? false, lame
-+, withMusicbrainz ? false, libmusicbrainz5
-+
-+, withTaglib ? true, taglib, taglib_extras
-+, withReplaygain ? true, ffmpeg, speex, mpg123
-+, withMtp ? true, libmtp
-+, withOnlineServices ? true
-+, withDevices ? true, udisks2
-+, withDynamic ? true
-+, withHttpServer ? true
-+, withStreams ? true
-+}:
-+
-+# One and only one front-end.
-+assert withQt5 -> withQt4 == false && withKDE4 == false;
-+assert withQt4 -> withQt5 == false && withKDE4 == false;
-+assert withKDE4 -> withQt4 == false && withQt5 == false;
-+assert withQt4 || withQt5 || withKDE4;
-+
-+# Inter-dependencies.
-+assert withCddb -> withCdda && withTaglib;
-+assert withCdda -> withCddb && withMusicbrainz;
-+assert withLame -> withCdda && withTaglib;
-+assert withMtp -> withTaglib;
-+assert withMusicbrainz -> withCdda && withTaglib;
-+assert withOnlineServices -> withTaglib;
-+assert withReplaygain -> withTaglib;
-+
-+let
-+  version = "1.3.4";
-+  pname = "cantata";
-+  fstat = x: fn: "-DENABLE_" + fn + "=" + (if x then "ON" else "OFF");
-+  fstats = x: map (fstat x);
-+in
-+
-+stdenv.mkDerivation rec {
-+  name = "${pname}-${version}";
-+
-+  src = fetchurl {
-+    inherit name;
-+    url = "https://drive.google.com/uc?export=download&id=0Bzghs6gQWi60WTYtaXk3c1IzNVU";
-+    sha256 = "0ris41v44nwd68f3zis9n9lyyc089dyhlxp37rrzflanrc6glpwq";
-+  };
-+
-+  buildInputs =
-+    [ cmake ]
-+    ++ stdenv.lib.optional withQt4 qt4
-+    ++ stdenv.lib.optional withQt5 qt5
-+    ++ stdenv.lib.optional withKDE4 kde4.kdelibs
-+    ++ stdenv.lib.optionals withTaglib [ taglib taglib_extras ]
-+    ++ stdenv.lib.optionals withReplaygain [ ffmpeg speex mpg123 ]
-+    ++ stdenv.lib.optional withCdda cdparanoia
-+    ++ stdenv.lib.optional withCddb libcddb
-+    ++ stdenv.lib.optional withLame lame
-+    ++ stdenv.lib.optional withMtp libmtp
-+    ++ stdenv.lib.optional withMusicbrainz libmusicbrainz5
-+    ++ stdenv.lib.optional (withTaglib && !withKDE4 && withDevices) udisks2;
-+
-+  unpackPhase = "tar -xvf $src";
-+
-+  # Qt4 is implicit when KDE is switched off.
-+  cmakeFlags = stdenv.lib.flatten [
-+    (fstats withKDE4 [ "KDE" "KWALLET" ])
-+    (fstat withQt5 "QT5")
-+    (fstats withTaglib [ "TAGLIB" "TAGLIB_EXTRAS" ])
-+    (fstats withReplaygain [ "FFMPEG" "MPG123" "SPEEXDSP" ])
-+    (fstat withCdda "CDPARANOIA")
-+    (fstat withCddb "CDDB")
-+    (fstat withLame "LAME")
-+    (fstat withMtp "MTP")
-+    (fstat withMusicbrainz "MUSICBRAINZ")
-+    (fstat withOnlineServices "ONLINE_SERVICES")
-+    (fstat withDynamic "DYNAMIC")
-+    (fstat withDevices "DEVICES_SUPPORT")
-+    (fstat withHttpServer "HTTP_SERVER")
-+    (fstat withStreams "STREAMS")
-+    "-DENABLE_HTTPS_SUPPORT=ON"
-+    "-DENABLE_UDISKS2=ON"
-+  ];
-+
-+  meta = with stdenv.lib; {
-+    homepage = "http://code.google.com/p/cantata/";
-+    description = "A graphical client for MPD.";
-+    license = licenses.gpl3;
-+
-+    # Technically Cantata can run on Windows so if someone wants to
-+    # bother figuring that one out, be my guest.
-+    platforms = platforms.linux;
-+    maintainers = [ maintainers.fuuzetsu ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 60389bb72634..ec3e22097583 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -682,6 +682,8 @@ let
- 
-   cabextract = callPackage ../tools/archivers/cabextract { };
- 
-+  cantata = callPackage ../applications/audio/cantata { };
-+
-   can-utils = callPackage ../os-specific/linux/can-utils { };
- 
-   ccid = callPackage ../tools/security/ccid { };
+[The manual has an example of this using emacs.](http://releases.nixos.org/nixos/unstable/nixos-14.10pre42941.76b05b1/manual/#sec-customising-packages)
