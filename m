@@ -1,20 +1,17 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: haddock 2.14.x specifies unused buildTools
-Date: Sat, 03 May 2014 09:57:15 +0000
-Message-ID: <2481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc: update HEAD version
+Date: Sat, 03 May 2014 10:02:21 +0000
+Message-ID: <2480.c42101156@nixpkgs.nixlore.dev>
+In-Reply-To: <2480@nixpkgs.nixlore.dev>
+References: <2480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2481
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2480#issuecomment-42101156
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`development/tools/docummentation/haddock/2.14.*.nix` specifies
+Yes, test builds are already running.
 
-`buildTools = [ alex happy ];`
-
-With 2.14.x release of Haddock, we no longer use either one of these so there's no need to pull these in.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/2481
+By the way, why did you close the old PR and opened this one instead? That makes it more difficult to follow the conversation, IMHO.
