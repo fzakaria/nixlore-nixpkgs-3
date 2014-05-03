@@ -1,17 +1,20 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Provide ghcHEAD which is actually closer to HEAD
-Date: Sat, 03 May 2014 05:23:27 +0000
-Message-ID: <2428.c42096830@nixpkgs.nixlore.dev>
-In-Reply-To: <2428@nixpkgs.nixlore.dev>
-References: <2428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add uim: A multilingual input method framework.
+Date: Sat, 03 May 2014 05:26:13 +0000
+Message-ID: <2450.c42096868@nixpkgs.nixlore.dev>
+In-Reply-To: <2450@nixpkgs.nixlore.dev>
+References: <2450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2428#issuecomment-42096830
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2450#issuecomment-42096868
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What problem does that solve? I already know where we can get the sources, my time is now spent figuring out why the hell they won't compile properly on NixOS. 
+We should not pass IMEs as buildInputs to `gtk`,
+I'm afraid doing so people will have to build a lot of packages themselves.
+Since hydra will not give the version with IME they want.
 
-At this moment I'm suspecting that trying to use the default GHC 7.4.2 binary to compile 7.9 is the problem here so I'm investigating using 7.8.2 to bootstrap instead.
+IMO, input methods should install im modules to its own `out`,
+and then a `gtk.immodules` file can be built seperately (like `loaders.cache` of gdk-pixbuf)
