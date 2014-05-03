@@ -1,37 +1,20 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell's glib library does not build on Darwin
-Date: Sat, 03 May 2014 23:16:17 +0000
-Message-ID: <2486.c42119009@nixpkgs.nixlore.dev>
-In-Reply-To: <2486@nixpkgs.nixlore.dev>
-References: <2486@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] Handbrake 0.9.9
+Date: Sat, 03 May 2014 23:59:25 +0000
+Message-ID: <2487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2486#issuecomment-42119009
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2487
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is fixed with:
+This adds handbrake 0.9.9.
 
-``` patch
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ff5816a..6bd5f41 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5085,10 +5085,10 @@ let
+Handbrake has the habit of downloading all it dependencies and compiling them itself, with patches. That has been patched out, and the relevant patches were applied to existing packages (and sent upstream where possible). Several packages didn't need the patches any more in newer upstream versions.
+Furthermore, the non-free library faac has been spliced off so it is only added when you allowUnfree.
 
-   libiconv = callPackage ../development/libraries/libiconv { };
-
--  libiconvOrEmpty = if libiconvOrNull == null then [] else [libiconv];
-+  libiconvOrEmpty = if libiconvOrNull == null || stdenv.isDarwin then [] else [libiconv];
-
-   libiconvOrNull =
--    if gcc.libc or null != null || stdenv.isGlibc
-+    if gcc.libc or null != null || stdenv.isGlibc || stdenv.isDarwin
-     then null
-     else libiconv;
-
-```
-
-Should I make a pull request for this change?  I'm not sure we ever want to use GNU's libiconv on darwin.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2487
+base-commit: 3ce6ce149e8f9c27367c94c3c024ab04be89e7eb
