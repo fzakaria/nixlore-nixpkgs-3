@@ -1,162 +1,250 @@
 From: "Wout Mertens" <Wout.Mertens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] libmkv: from Handbrake project
-Date: Sat, 03 May 2014 23:59:32 +0000
-Message-ID: <2487.patch.3a7b7a8499e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] Add Handbrake 0.9.9: DVD ripper
+Date: Sat, 03 May 2014 23:59:33 +0000
+Message-ID: <2487.patch.d93b1f80c034@nixpkgs.nixlore.dev>
 In-Reply-To: <2487@nixpkgs.nixlore.dev>
 References: <2487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2487/commits/3a7b7a8499e8fed3f8d19334a8fd865d0bbd609b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2487/commits/d93b1f80c034290cc49836030f4f803af70a8f69
 X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Libmkv was started from Handbrake but is now unmaintained upstream.
-
-Patches:
-- A01: add constant to header file
-- A02: Breaks API: Allow changing output sampling frequency
-- P00: Fix accessing large files on Mingw32
+This packaging splices off the unfree faac library and forces handbrake
+to use the (more recent/patched) versions of libraries in Nixpkgs.
+Produces the CLI HandbrakeCLI and optionally the GTK+ version ghb.
 ---
- .../libraries/libmkv/A01-hbmv-pgs.patch       | 12 ++++++++
- .../libmkv/A02-audio-out-sampling-freq.patch  | 28 ++++++++++++++++++
- .../libmkv/P00-mingw-large-file.patch         | 24 +++++++++++++++
- pkgs/development/libraries/libmkv/default.nix | 29 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 5 files changed, 95 insertions(+)
- create mode 100644 pkgs/development/libraries/libmkv/A01-hbmv-pgs.patch
- create mode 100644 pkgs/development/libraries/libmkv/A02-audio-out-sampling-freq.patch
- create mode 100644 pkgs/development/libraries/libmkv/P00-mingw-large-file.patch
- create mode 100644 pkgs/development/libraries/libmkv/default.nix
+ pkgs/applications/video/handbrake/default.nix |  99 +++++++++++++++++
+ .../video/handbrake/disable-unfree.patch      | 101 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   2 +
+ 3 files changed, 202 insertions(+)
+ create mode 100644 pkgs/applications/video/handbrake/default.nix
+ create mode 100644 pkgs/applications/video/handbrake/disable-unfree.patch
 
-diff --git a/pkgs/development/libraries/libmkv/A01-hbmv-pgs.patch b/pkgs/development/libraries/libmkv/A01-hbmv-pgs.patch
+diff --git a/pkgs/applications/video/handbrake/default.nix b/pkgs/applications/video/handbrake/default.nix
 new file mode 100644
-index 000000000000..9f863cac4122
+index 000000000000..34aa8ff65de8
 --- /dev/null
-+++ b/pkgs/development/libraries/libmkv/A01-hbmv-pgs.patch
-@@ -0,0 +1,12 @@
-+diff --git a/include/libmkv.h b/include/libmkv.h
-+index 146a91f..f03d608 100644
-+--- a/include/libmkv.h
-++++ b/include/libmkv.h
-+@@ -94,6 +94,7 @@ extern "C" {
-+ #define MK_SUBTITLE_USF    "S_TEXT/USF"
-+ #define MK_SUBTITLE_VOBSUB "S_VOBSUB"
-+ #define MK_SUBTITLE_BMP    "S_IMAGE/BMP"
-++#define MK_SUBTITLE_PGS    "S_HDMV/PGS"
-+ 
-+ /* Official Tags */
-+ #define MK_TAG_TITLE		"TITLE"
-diff --git a/pkgs/development/libraries/libmkv/A02-audio-out-sampling-freq.patch b/pkgs/development/libraries/libmkv/A02-audio-out-sampling-freq.patch
-new file mode 100644
-index 000000000000..ea31957c1d29
---- /dev/null
-+++ b/pkgs/development/libraries/libmkv/A02-audio-out-sampling-freq.patch
-@@ -0,0 +1,28 @@
-+diff --git a/include/libmkv.h b/include/libmkv.h
-+index 146a91f..f03d608 100644
-+--- a/include/libmkv.h
-++++ b/include/libmkv.h
-+@@ -203,6 +204,7 @@ struct mk_TrackConfig_s {
-+ 		} video;
-+ 		struct {
-+ 			float samplingFreq;	/* Sampling Frequency in Hz */
-++			float outputSamplingFreq;	/* Playback Sampling Frequency in Hz (e.g. for AAC w/SBR) */
-+ 			unsigned channels;	/* Number of channels for this track */
-+ 			unsigned bitDepth;	/* Bits per sample (PCM) */
-+ 		} audio;
-+diff --git a/src/tracks.c b/src/tracks.c
-+index f9c7e48..a2a60ca 100644
-+--- a/src/tracks.c
-++++ b/src/tracks.c
-+@@ -174,6 +174,11 @@ mk_Track *mk_createTrack(mk_Writer *w, mk_TrackConfig *tc)
-+ 			/* SamplingFrequency */
-+ 			if (mk_writeFloat(v, MATROSKA_ID_AUDIOSAMPLINGFREQ, tc->extra.audio.samplingFreq) < 0)
-+ 				return NULL;
-++			if (tc->extra.audio.outputSamplingFreq) {
-++				/* Output SamplingFrequency */
-++				if (mk_writeFloat(v, MATROSKA_ID_AUDIOOUTSAMPLINGFREQ, tc->extra.audio.outputSamplingFreq) < 0)
-++					return NULL;
-++			}
-+ 			/* Channels */
-+ 			if (mk_writeUInt(v, MATROSKA_ID_AUDIOCHANNELS, tc->extra.audio.channels) < 0)
-+ 				return NULL;
-diff --git a/pkgs/development/libraries/libmkv/P00-mingw-large-file.patch b/pkgs/development/libraries/libmkv/P00-mingw-large-file.patch
-new file mode 100644
-index 000000000000..6a83eacca83e
---- /dev/null
-+++ b/pkgs/development/libraries/libmkv/P00-mingw-large-file.patch
-@@ -0,0 +1,24 @@
-+--- libmkv.orig/src/matroska.c	2009-01-12 23:14:26.000000000 -0800
-++++ libmkv/src/matroska.c	2009-03-25 15:22:30.000000000 -0700
-+@@ -27,6 +27,11 @@
-+ 
-+ #include <sys/time.h>
-+ 
-++#if defined( __MINGW32__ )
-++#undef fseeko
-++#define fseeko fseeko64
-++#endif
-++
-+ #define RESERVED_SEEKHEAD 0x100
-+ /* 256 bytes should be enough room for our Seek entries. */
-+ #define RESERVED_CHAPTERS 0x800
-+@@ -34,7 +39,7 @@
-+ 
-+ int mk_seekFile(mk_Writer *w, uint64_t pos)
-+ {
-+-	if (fseek(w->fp, pos, SEEK_SET))
-++	if (fseeko(w->fp, pos, SEEK_SET))
-+ 		return -1;
-+ 
-+ 	w->f_pos = pos;
++++ b/pkgs/applications/video/handbrake/default.nix
+@@ -0,0 +1,99 @@
++# Handbrake normally uses its own copies of the libraries it uses, for better
++# control over library patches.
++#
++# This derivation patches HB so it doesn't do that. The relevant patches
++# are added to the Nix packages and proposed upstream instead. In several cases
++# upstream already incorporated these patches.
++# This has the benefits of providing improvements to other packages,
++# making licenses more clear and reducing compile time/install size.
++#
++# For compliance, the unfree codec faac is optionally spliced out.
++#
++# Only tested on Linux
++#
++# TODO: package and use libappindicator
 +
-diff --git a/pkgs/development/libraries/libmkv/default.nix b/pkgs/development/libraries/libmkv/default.nix
-new file mode 100644
-index 000000000000..c4b98d956bba
---- /dev/null
-+++ b/pkgs/development/libraries/libmkv/default.nix
-@@ -0,0 +1,29 @@
-+{ stdenv, fetchgit, libtool, autoconf, automake }:
++{ stdenv, config, fetchurl,
++  python, pkgconfig, yasm,
++  autoconf, automake, libtool, m4,
++  libass, libsamplerate, fribidi, libxml2, bzip2,
++  libogg, libtheora, libvorbis, libdvdcss, a52dec, fdk_aac,
++  lame, faac, ffmpeg, libdvdread, libdvdnav, libbluray,
++  mp4v2, mpeg2dec, x264, libmkv,
++  fontconfig, freetype,
++  glib, gtk, webkitgtk, intltool, libnotify,
++  gst_all_1, dbus_glib, udev,
++  useGtk ? true,
++  useWebKitGtk ? false # This prevents ghb from starting in my tests
++}:
 +
 +stdenv.mkDerivation rec {
-+  name = "libmkv-0.6.5.1p2";
++  version = "0.9.9";
++  name = "handbrake-${version}";
++
++  allowUnfree = config.allowUnfree or false;
++
++  buildInputsX = stdenv.lib.optionals useGtk [
++    glib gtk intltool libnotify
++    gst_all_1.gstreamer gst_all_1.gst-plugins-base dbus_glib udev
++  ] ++ stdenv.lib.optionals useWebKitGtk [ webkitgtk ];
++
++  # Did not test compiling with it
++  unfreeInputs = stdenv.lib.optionals allowUnfree [ faac ];
++
++  nativeBuildInputs = [ python pkgconfig yasm autoconf automake libtool m4 ];
++  buildInputs = [
++    fribidi fontconfig freetype
++    libass libsamplerate libxml2 bzip2
++    libogg libtheora libvorbis libdvdcss a52dec libmkv fdk_aac
++    lame ffmpeg libdvdread libdvdnav libbluray mp4v2 mpeg2dec x264
++  ] ++ buildInputsX ++ unfreeInputs;
++
 +  
-+  src = fetchgit {
-+    url = https://github.com/saintdev/libmkv.git;
-+    rev = "refs/tags/0.6.5.1";
-+    sha256 = "1b0441x5rl5dbwrc0hq9jih111iil7ckqws3hcdj63jx2ma3s4hi";
++  src = fetchurl {
++    name = "HandBrake-${version}.tar.bz2";
++    url = "http://handbrake.fr/rotation.php?file=HandBrake-${version}.tar.bz2";
++    sha256 = "1crmm1c32vx60jfl2bqzg59q4qqx6m83b08snp7h1njc21sdf7d7";
 +  };
 +
-+  nativeBuildInputs = [ libtool autoconf automake ];
++  patches = stdenv.lib.optionals (! allowUnfree) [ ./disable-unfree.patch ];
 +
-+  # TODO fix library version
-+  preConfigure = "sh bootstrap.sh";
++  preConfigure = ''
++    # Fake wget to prevent downloads
++    mkdir wget
++    echo "#!/bin/sh" > wget/wget
++    echo "echo ===== Not fetching \$*" >> wget/wget
++    echo "exit 1" >> wget/wget
++    chmod +x wget/wget
++    export PATH=$PATH:$PWD/wget
 +
-+  # From Handbrake
-+  patches = [
-+    ./A01-hbmv-pgs.patch
-+    ./A02-audio-out-sampling-freq.patch
-+    ./P00-mingw-large-file.patch
-+  ];
++    # Force using nixpkgs dependencies
++    sed -i '/MODULES += contrib/d' make/include/main.defs
++    sed -i '/PKG_CONFIG_PATH=/d' gtk/module.rules
++
++    # disable faac if non-free
++    if [ -z "$allowUnfree" ]; then
++      rm libhb/encfaac.c
++    fi
++  '';
++
++  configureFlags = "--enable-fdk-aac ${if useGtk then "--disable-gtk-update-checks" else "--disable-gtk"}";
++
++  preBuild = ''
++    cd build
++  '';
 +
 +  meta = {
-+    homepage = https://github.com/saintdev/libmkv;
++    homepage = http://handbrake.fr/;
++    description = "A tool for ripping DVDs into video files";
++    longDescription = ''
++      Handbrake is a versatile transcoding DVD ripper. This package
++      provides the cli HandbrakeCLI and the GTK+ version ghb.
++      The faac library is disabled if you're compiling free-only.
++    '';
 +    license = stdenv.lib.licenses.gpl2;
 +    maintainers = [ stdenv.lib.maintainers.wmertens ];
++    # Not tested on anything else
++    platforms = stdenv.lib.platforms.linux;
 +  };
 +}
+diff --git a/pkgs/applications/video/handbrake/disable-unfree.patch b/pkgs/applications/video/handbrake/disable-unfree.patch
+new file mode 100644
+index 000000000000..30edcb81c099
+--- /dev/null
++++ b/pkgs/applications/video/handbrake/disable-unfree.patch
+@@ -0,0 +1,101 @@
++diff -ru HandBrake-0.9.9-orig/gtk/configure.ac HandBrake-0.9.9/gtk/configure.ac
++--- HandBrake-0.9.9-orig/gtk/configure.ac	2014-05-02 22:50:00.047305795 +0200
+++++ HandBrake-0.9.9/gtk/configure.ac	2014-05-02 22:48:57.119304020 +0200
++@@ -203,7 +203,7 @@
++     ;;
++ esac
++ 
++-HB_LIBS="-lhb -la52 -lmkv -lavresample -lavformat -lavcodec -lavutil -ldvdnav -ldvdread -lfaac -lmp3lame -lmpeg2 -lvorbis -lvorbisenc -logg -lsamplerate -lx264 -lmp4v2 -lswscale -ltheoraenc -ltheoradec -lz -lbz2 -lpthread -lbluray -lass -lfontconfig -lfreetype -lxml2"
+++HB_LIBS="-lhb -la52 -lmkv -lavresample -lavformat -lavcodec -lavutil -ldvdnav -ldvdread -lmp3lame -lmpeg2 -lvorbis -lvorbisenc -logg -lsamplerate -lx264 -lmp4v2 -lswscale -ltheoraenc -ltheoradec -lz -lbz2 -lpthread -lbluray -lass -lfontconfig -lfreetype -lxml2"
++ 
++ if test "x$use_fdk_aac" = "xyes" ; then
++     HB_LIBS+=" -lfdk-aac"
++diff -ru HandBrake-0.9.9-orig/gtk/src/preset_xlat.c HandBrake-0.9.9/gtk/src/preset_xlat.c
++--- HandBrake-0.9.9-orig/gtk/src/preset_xlat.c	2014-05-02 22:50:00.043305794 +0200
+++++ HandBrake-0.9.9/gtk/src/preset_xlat.c	2014-05-02 22:42:20.987292846 +0200
++@@ -260,7 +260,6 @@
++ 
++ static value_map_t acodec_xlat[] =
++ {
++-    {"AAC (faac)", "faac"},
++     {"AC3 Passthru", "ac3"},
++     {"MP3 (lame)", "lame"},
++     {"Vorbis (vorbis)", "vorbis"},
++diff -ru HandBrake-0.9.9-orig/gtk/src/presets.c HandBrake-0.9.9/gtk/src/presets.c
++--- HandBrake-0.9.9-orig/gtk/src/presets.c	2014-05-02 22:50:00.043305794 +0200
+++++ HandBrake-0.9.9/gtk/src/presets.c	2014-05-02 22:42:41.283293419 +0200
++@@ -2029,8 +2029,6 @@
++ 
++ static value_map_t acodec_xlat_compat[] =
++ {
++-    {"AAC (CoreAudio)", "faac"},
++-    {"HE-AAC (CoreAudio)", "faac"},
++     {"AC3 (ffmpeg)", "ac3"},
++     {"AC3", "ac3"},
++     {"MP3 Passthru", "mp3pass"},
++diff -ru HandBrake-0.9.9-orig/libhb/common.c HandBrake-0.9.9/libhb/common.c
++--- HandBrake-0.9.9-orig/libhb/common.c	2014-05-02 22:50:00.047305795 +0200
+++++ HandBrake-0.9.9/libhb/common.c	2014-05-02 22:37:24.679284489 +0200
++@@ -126,7 +126,6 @@
++     { "AAC (CoreAudio)",    "ca_aac",     HB_ACODEC_CA_AAC,       HB_MUX_MP4|HB_MUX_MKV },
++     { "HE-AAC (CoreAudio)", "ca_haac",    HB_ACODEC_CA_HAAC,      HB_MUX_MP4|HB_MUX_MKV },
++ #endif
++-    { "AAC (faac)",         "faac",       HB_ACODEC_FAAC,         HB_MUX_MP4|HB_MUX_MKV },
++ #ifdef USE_FDK_AAC
++     { "AAC (FDK)",          "fdk_aac",    HB_ACODEC_FDK_AAC,      HB_MUX_MP4|HB_MUX_MKV },
++     { "HE-AAC (FDK)",       "fdk_haac",   HB_ACODEC_FDK_HAAC,     HB_MUX_MP4|HB_MUX_MKV },
++diff -ru HandBrake-0.9.9-orig/libhb/common.h HandBrake-0.9.9/libhb/common.h
++--- HandBrake-0.9.9-orig/libhb/common.h	2014-05-02 22:50:00.047305795 +0200
+++++ HandBrake-0.9.9/libhb/common.h	2014-05-02 22:39:37.839288245 +0200
++@@ -945,7 +945,6 @@
++ extern hb_work_object_t hb_decavcodeca;
++ extern hb_work_object_t hb_decavcodecv;
++ extern hb_work_object_t hb_declpcm;
++-extern hb_work_object_t hb_encfaac;
++ extern hb_work_object_t hb_enclame;
++ extern hb_work_object_t hb_encvorbis;
++ extern hb_work_object_t hb_muxer;
++diff -ru HandBrake-0.9.9-orig/libhb/hb.c HandBrake-0.9.9/libhb/hb.c
++--- HandBrake-0.9.9-orig/libhb/hb.c	2014-05-02 22:50:00.047305795 +0200
+++++ HandBrake-0.9.9/libhb/hb.c	2014-05-02 22:39:02.287287242 +0200
++@@ -487,7 +487,6 @@
++ 	hb_register( &hb_decavcodeca );
++ 	hb_register( &hb_decavcodecv );
++ 	hb_register( &hb_declpcm );
++-	hb_register( &hb_encfaac );
++ 	hb_register( &hb_enclame );
++ 	hb_register( &hb_encvorbis );
++ 	hb_register( &hb_muxer );
++@@ -588,7 +587,6 @@
++ 	hb_register( &hb_decavcodeca );
++ 	hb_register( &hb_decavcodecv );
++ 	hb_register( &hb_declpcm );
++-	hb_register( &hb_encfaac );
++ 	hb_register( &hb_enclame );
++ 	hb_register( &hb_encvorbis );
++ 	hb_register( &hb_muxer );
++diff -ru HandBrake-0.9.9-orig/libhb/module.defs HandBrake-0.9.9/libhb/module.defs
++--- HandBrake-0.9.9-orig/libhb/module.defs	2014-05-02 22:50:00.047305795 +0200
+++++ HandBrake-0.9.9/libhb/module.defs	2014-05-02 22:39:25.727287903 +0200
++@@ -95,7 +95,7 @@
++ LIBHB.lib = $(LIBHB.build/)hb.lib
++ 
++ LIBHB.dll.libs = $(foreach n, \
++-        a52 ass avcodec avformat avutil avresample dvdnav dvdread faac \
+++        a52 ass avcodec avformat avutil avresample dvdnav dvdread \
++         fontconfig freetype mkv mpeg2 mp3lame mp4v2 \
++         ogg samplerate swscale theora vorbis vorbisenc x264 xml2 bluray, \
++         $(CONTRIB.build/)lib/lib$(n).a )
++Only in HandBrake-0.9.9: libhb-orig
++diff -ru HandBrake-0.9.9orig/test/module.defs HandBrake-0.9.9/test/module.defs
++--- HandBrake-0.9.9-orig/test/module.defs	2014-05-02 23:15:10.575348401 +0200
+++++ HandBrake-0.9.9/test/module.defs	2014-05-02 23:17:00.523351502 +0200
++@@ -14,7 +14,7 @@
++ TEST.libs = $(LIBHB.a)
++ 
++ TEST.GCC.l = \
++-        a52 ass avcodec avformat avutil avresample dvdnav dvdread faac \
+++        a52 ass avcodec avformat avutil avresample dvdnav dvdread \
++         fontconfig freetype fribidi mkv mpeg2 mp3lame mp4v2 ogg \
++         samplerate swscale theoraenc theoradec vorbis vorbisenc x264 \
++         bluray xml2 bz2 z
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 54c61561da8d..5b574c1f8af7 100644
+index 5b574c1f8af7..75092848116b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -5142,6 +5142,8 @@ let
+@@ -8704,6 +8704,8 @@ let
  
-   libmilter = callPackage ../development/libraries/libmilter { };
+   lxdvdrip = callPackage ../applications/video/lxdvdrip { };
  
-+  libmkv = callPackage ../development/libraries/libmkv { };
++  handbrake = callPackage ../applications/video/handbrake { };
 +
-   libmms = callPackage ../development/libraries/libmms { };
+   lynx = callPackage ../applications/networking/browsers/lynx { };
  
-   libmowgli = callPackage ../development/libraries/libmowgli { };
+   lyx = callPackage ../applications/misc/lyx { };
