@@ -1,17 +1,15 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tibia: version 10.39
-Date: Sat, 03 May 2014 00:03:01 +0000
-Message-ID: <2439.c42090242@nixpkgs.nixlore.dev>
-In-Reply-To: <2439@nixpkgs.nixlore.dev>
-References: <2439@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add expression for the Agda standard library
+Date: Sat, 03 May 2014 00:15:59 +0000
+Message-ID: <2474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2439#issuecomment-42090242
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2474
+X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm indifferent whether it makes it to stable any time soon, if it's any effort then there's no need to bother.
-
-Thanks for the merge.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2474
+base-commit: aea5277ca2005b279f75dc295cf9e8e0765439aa
