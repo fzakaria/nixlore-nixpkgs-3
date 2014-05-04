@@ -1,40 +1,31 @@
 From: =?utf-8?q?Lengyel_Bal=C3=A1zs?= <ikervagyok@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Updated to mutt-1.5.23
-Date: Sun, 04 May 2014 17:46:01 +0000
-Message-ID: <2499.patch.620397a30a2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Changed URL to upstream, old URL was dead
+Date: Sun, 04 May 2014 17:46:02 +0000
+Message-ID: <2499.patch.c75de493e907@nixpkgs.nixlore.dev>
 In-Reply-To: <2499@nixpkgs.nixlore.dev>
 References: <2499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2499/commits/620397a30a2e4502a5d624105514a048b0c863e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2499/commits/c75de493e907232a3e2b4e2017aa3903d8561030
 X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/mailreaders/mutt/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/openldap/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/mailreaders/mutt/default.nix b/pkgs/applications/networking/mailreaders/mutt/default.nix
-index 97722a51bb5a..dbd5a41afd34 100644
---- a/pkgs/applications/networking/mailreaders/mutt/default.nix
-+++ b/pkgs/applications/networking/mailreaders/mutt/default.nix
-@@ -15,14 +15,14 @@ assert sslSupport -> openssl != null;
- assert saslSupport -> cyrus_sasl != null;
+diff --git a/pkgs/development/libraries/openldap/default.nix b/pkgs/development/libraries/openldap/default.nix
+index c8e8ff352773..c9da441705c8 100644
+--- a/pkgs/development/libraries/openldap/default.nix
++++ b/pkgs/development/libraries/openldap/default.nix
+@@ -4,7 +4,7 @@ stdenv.mkDerivation rec {
+   name = "openldap-2.4.39";
  
- let
--  version = "1.5.22";
-+  version = "1.5.23";
- in
- stdenv.mkDerivation rec {
-   name = "mutt-${version}";
-   
    src = fetchurl {
--    url = "ftp://ftp.mutt.org/mutt/devel/${name}.tar.gz";
--    sha256 = "19zk81spnb0gc8y5mwmcfn33g77wv1xz5bmgic8aan07xn8fislg";
-+    url = "mirror://sourceforge/mutt/${name}.tar.gz";
-+    sha256 = "0dzx4qk50pjfsb6cs5jahng96a52k12f7pm0sc78iqdrawg71w1s";
+-    url = "ftp://ftp.nl.uu.net/pub/unix/db/openldap/openldap-release/${name}.tgz";
++    url = "http://www.openldap.org/software/download/OpenLDAP/openldap-release/${name}.tgz";
+     sha256 = "19zq9dc7dl03wmqd11fbsdii1npyq1vlicl3nxbfygqh8xrwhrw2";
    };
  
-   buildInputs = [
