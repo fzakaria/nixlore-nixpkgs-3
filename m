@@ -1,15 +1,17 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell's glib library does not build on Darwin
-Date: Sun, 04 May 2014 19:37:47 +0000
-Message-ID: <2486.c42142373@nixpkgs.nixlore.dev>
-In-Reply-To: <2486@nixpkgs.nixlore.dev>
-References: <2486@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell-wreq: disable check phase, it requires network
+Date: Sun, 04 May 2014 19:38:48 +0000
+Message-ID: <2501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2486#issuecomment-42142373
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2501
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After waiting 12 hours for everything to rebuild, the resulting GHC panics trying to build lens, so I'm worse off.  I guess I just can't build threadscope with a Nix-built GHC right now.  I'll have to use hsenv and cordon off a special build.
+Phases generally do not have access to the internet, so the tests for wreq fail.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2501
+base-commit: 834679ddab2a6be07d19524fbc1d47216ed1e4c8
