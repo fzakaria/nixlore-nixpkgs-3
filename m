@@ -1,15 +1,18 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Bump Agda version to 2.3.2.2
-Date: Sun, 04 May 2014 10:22:03 +0000
-Message-ID: <2475.closed.1399198923@nixpkgs.nixlore.dev>
-In-Reply-To: <2475@nixpkgs.nixlore.dev>
-References: <2475@nixpkgs.nixlore.dev>
+Subject: HTTP 4000.2.13 fails to build due to new package versions
+Date: Sun, 04 May 2014 10:23:09 +0000
+Message-ID: <2495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2475
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2495
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+`conduit` 1.1.0 is available in nixpkgs but HTTP has < 1.1 constraint in its cabal file. I think case-insensitive is another offender.
+
+I'd fix it but I don't know how and what the procedure is for this in nix packages.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/2495
