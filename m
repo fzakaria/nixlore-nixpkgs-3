@@ -1,30 +1,20 @@
-From: =?utf-8?q?Benno_F=C3=BCnfst=C3=BCck?= <benno.fuenfstueck@gmail.com>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell-wreq: disable check phase, it requires network
-Date: Sun, 04 May 2014 19:38:49 +0000
-Message-ID: <2501.patch.49d62325ea00@nixpkgs.nixlore.dev>
-In-Reply-To: <2501@nixpkgs.nixlore.dev>
-References: <2501@nixpkgs.nixlore.dev>
+Subject: clangStdenv does not work
+Date: Sun, 04 May 2014 19:49:19 +0000
+Message-ID: <2502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2501/commits/49d62325ea001e666db5eaef551edb4ad409e20b
-X-GitHub-Login: bennofs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2502
+X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/haskell/wreq/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Any expression on darwin which sets `stdenv = clangStdenv` fails to build claiming that the C compiler cannot create executables.
 
-diff --git a/pkgs/development/libraries/haskell/wreq/default.nix b/pkgs/development/libraries/haskell/wreq/default.nix
-index 2197558ec08a..30fa943d085e 100644
---- a/pkgs/development/libraries/haskell/wreq/default.nix
-+++ b/pkgs/development/libraries/haskell/wreq/default.nix
-@@ -17,6 +17,7 @@ cabal.mkDerivation (self: {
-     aeson doctest filepath httpClient httpTypes HUnit lens temporary
-     testFramework testFrameworkHunit text
-   ];
-+  doCheck = false;
-   meta = {
-     homepage = "http://www.serpentine.com/wreq";
-     description = "An easy-to-use HTTP client library";
+This is the same issue as #2208, but it more serious than I thought, so I'm raising it as a separate issue.
+
+To reproduce just change anything to use `clangStdenv` on darwin, like the `glib` build.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/2502
