@@ -1,15 +1,15 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Bump mpv to 0.3.8
-Date: Sun, 04 May 2014 11:07:25 +0000
-Message-ID: <2397.merged.1399201645@nixpkgs.nixlore.dev>
-In-Reply-To: <2397@nixpkgs.nixlore.dev>
-References: <2397@nixpkgs.nixlore.dev>
+Subject: Re: http-shed fails due to network version
+Date: Sun, 04 May 2014 11:20:11 +0000
+Message-ID: <2496.c42130551@nixpkgs.nixlore.dev>
+In-Reply-To: <2496@nixpkgs.nixlore.dev>
+References: <2496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2397
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2496#issuecomment-42130551
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1181af456ecf45f1c83a6e001deeaa24841ce07.
+Fixed in 1220084.
