@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "aristidb" <aristidb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell's glib library does not build on Darwin
-Date: Sun, 04 May 2014 11:29:50 +0000
-Message-ID: <2486.c42130741@nixpkgs.nixlore.dev>
-In-Reply-To: <2486@nixpkgs.nixlore.dev>
-References: <2486@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sudo: env_keep TERMINFO for urxvt
+Date: Sun, 04 May 2014 12:42:49 +0000
+Message-ID: <2497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2486#issuecomment-42130741
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2497
+X-GitHub-Login: aristidb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Isn't `iconv_close` defined by POSIX.1-2001? Why would the GNU library not provide that symbol? That seems odd.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2497
+base-commit: 9e5f7ada34f50dfd580525c2bf943b4780f28dc9
