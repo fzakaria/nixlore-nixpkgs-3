@@ -1,34 +1,22 @@
-From: "Wout Mertens" <Wout.Mertens@gmail.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Fix OpenSSL requirement
-Date: Sun, 04 May 2014 07:56:31 +0000
-Message-ID: <2492.patch.1e711ee42d09@nixpkgs.nixlore.dev>
-In-Reply-To: <2492@nixpkgs.nixlore.dev>
-References: <2492@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages_ghc782, Darwin and dynamic linking
+Date: Sun, 04 May 2014 08:31:19 +0000
+Message-ID: <2280.c42127610@nixpkgs.nixlore.dev>
+In-Reply-To: <2280@nixpkgs.nixlore.dev>
+References: <2280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2492/commits/1e711ee42d09673f4336cba05dace87ff4db0554
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2280#issuecomment-42127610
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/monit/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Maybe it's a good idea to run nix-store with that "--verify" flag? It sounds like there's something really wrong with the installation.
 
-diff --git a/pkgs/tools/system/monit/default.nix b/pkgs/tools/system/monit/default.nix
-index cbd9c20389ce..28d58abe5aac 100644
---- a/pkgs/tools/system/monit/default.nix
-+++ b/pkgs/tools/system/monit/default.nix
-@@ -11,7 +11,10 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ bison flex ];
-   buildInputs = [ openssl ] ++ stdenv.lib.optionals usePAM [ pam ];
- 
--  configureFlags = stdenv.lib.optionals (! usePAM) [ "--without-pam" ];
-+  configureFlags = [
-+    "--with-ssl-incl-dir=${openssl}/include"
-+    "--with-ssl-lib-dir=${openssl}/lib"
-+  ] ++ stdenv.lib.optionals (! usePAM) [ "--without-pam" ];
- 
-   meta = {
-     homepage = http://mmonit.com/monit/;
+Vladimir Kirillov notifications@github.com wrote:
+
+> So I left the laptop to build GHC 7.8.2 with nix-shell --arg haskellPackages 'with import <nixpkgs> {}; haskellPackages_ghc782' --option use-binary-caches false and the compiler seems to work (however I'm seeing other problems with packages while buidling, however these should be separate stories). I'm still seeing hackage errors with GHC from binary cache. Perhaps this is some internal hydra madness?
+>
+> —
+> Reply to this email directly or view it on GitHub.￼
