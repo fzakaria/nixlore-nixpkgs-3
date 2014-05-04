@@ -1,15 +1,40 @@
-From: "ikervagyok" <ikervagyok@users.noreply.github.com>
+From: =?utf-8?q?Lengyel_Bal=C3=A1zs?= <ikervagyok@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Updated to mutt-1.5.23
-Date: Sun, 04 May 2014 17:46:00 +0000
-Message-ID: <2499@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Updated to mutt-1.5.23
+Date: Sun, 04 May 2014 17:46:01 +0000
+Message-ID: <2499.patch.620397a30a2e@nixpkgs.nixlore.dev>
+In-Reply-To: <2499@nixpkgs.nixlore.dev>
+References: <2499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2499/commits/620397a30a2e4502a5d624105514a048b0c863e5
 X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/2499
-base-commit: a9a3cbfae3365225e31a221c13ef7dc78285d2a1
+ pkgs/applications/networking/mailreaders/mutt/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/mutt/default.nix b/pkgs/applications/networking/mailreaders/mutt/default.nix
+index 97722a51bb5a..dbd5a41afd34 100644
+--- a/pkgs/applications/networking/mailreaders/mutt/default.nix
++++ b/pkgs/applications/networking/mailreaders/mutt/default.nix
+@@ -15,14 +15,14 @@ assert sslSupport -> openssl != null;
+ assert saslSupport -> cyrus_sasl != null;
+ 
+ let
+-  version = "1.5.22";
++  version = "1.5.23";
+ in
+ stdenv.mkDerivation rec {
+   name = "mutt-${version}";
+   
+   src = fetchurl {
+-    url = "ftp://ftp.mutt.org/mutt/devel/${name}.tar.gz";
+-    sha256 = "19zk81spnb0gc8y5mwmcfn33g77wv1xz5bmgic8aan07xn8fislg";
++    url = "mirror://sourceforge/mutt/${name}.tar.gz";
++    sha256 = "0dzx4qk50pjfsb6cs5jahng96a52k12f7pm0sc78iqdrawg71w1s";
+   };
+ 
+   buildInputs = [
