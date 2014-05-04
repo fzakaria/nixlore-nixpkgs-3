@@ -1,15 +1,15 @@
 From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add subtitle support to ffmpeg
-Date: Sun, 04 May 2014 15:04:23 +0000
-Message-ID: <2408.merged.1399215863@nixpkgs.nixlore.dev>
-In-Reply-To: <2408@nixpkgs.nixlore.dev>
-References: <2408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] More helpful message when refusing to evaluate "broken" package
+Date: Sun, 04 May 2014 16:19:17 +0000
+Message-ID: <2455.c42136900@nixpkgs.nixlore.dev>
+In-Reply-To: <2455@nixpkgs.nixlore.dev>
+References: <2455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2455#issuecomment-42136900
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26a1763d4ba2b1e6fc0a3bd9a38f1d601d3b0625.
+@bjornfor I agree being offline is a problem, we could print out url and manual section of the explanation.
