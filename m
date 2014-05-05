@@ -1,15 +1,19 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "relrod" <relrod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add -Wno-error=deprecated-declarations for nginx, required to build on Darwin
-Date: Mon, 05 May 2014 06:14:41 +0000
-Message-ID: <2518.c42161489@nixpkgs.nixlore.dev>
-In-Reply-To: <2518@nixpkgs.nixlore.dev>
-References: <2518@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scala: Bump to 2.11.0, bump 2.10 to 2.10.4
+Date: Mon, 05 May 2014 06:17:03 +0000
+Message-ID: <2520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2518#issuecomment-42161489
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2520
+X-GitHub-Login: relrod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd rather see this is optional only for darwin
+- Make Scala default to 2.11.0 now
+- Move the previous 2.10 version into its own file
+- Update the 2.10 version to latest (2.10.4).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2520
+base-commit: 8f5fea5ab01106f4043b0e2dbac07d10017c1c22
