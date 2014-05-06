@@ -1,15 +1,17 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "relrod" <relrod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add uim: A multilingual input method framework.
-Date: Tue, 06 May 2014 05:30:59 +0000
-Message-ID: <2450.c42269122@nixpkgs.nixlore.dev>
-In-Reply-To: <2450@nixpkgs.nixlore.dev>
-References: <2450@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add a bunch of Fedora mirrors and remove an old one
+Date: Tue, 06 May 2014 06:01:22 +0000
+Message-ID: <2535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2450#issuecomment-42269122
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2535
+X-GitHub-Login: relrod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will vote for `gtk-runtime`. Fewer patching is preferable.
+Updates the list of Fedora mirrors to include a few more and remove an old one that is no longer active.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2535
+base-commit: 7c2c5987d1d0a3b574b81e9659f5194a8835898c
