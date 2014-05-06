@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "berdario" <berdario@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Module system tweaks
-Date: Tue, 06 May 2014 14:32:18 +0000
-Message-ID: <2540.c42309461@nixpkgs.nixlore.dev>
-In-Reply-To: <2540@nixpkgs.nixlore.dev>
-References: <2540@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Updated Redis to 2.8.9
+Date: Tue, 06 May 2014 15:07:46 +0000
+Message-ID: <2541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2540#issuecomment-42309461
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2541
+X-GitHub-Login: berdario
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @edolstra
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2541
+base-commit: 8f5fea5ab01106f4043b0e2dbac07d10017c1c22
