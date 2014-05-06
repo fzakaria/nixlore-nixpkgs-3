@@ -1,21 +1,109 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] Module system tweaks
-Date: Tue, 06 May 2014 14:32:01 +0000
-Message-ID: <2540@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] Move property processing, type checking, and merge code into a function
+Date: Tue, 06 May 2014 14:32:02 +0000
+Message-ID: <2540.patch.a88c82135b55@nixpkgs.nixlore.dev>
+In-Reply-To: <2540@nixpkgs.nixlore.dev>
+References: <2540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2540/commits/a88c82135b55576804678effa607b11074352298
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This branch includes some improvements to the module system, which are of general interest I believe but will also make my forthcoming work on NixOS/nixops#78 cleaner. There are two fundamental user-visible changes here:
-- By refactoring the merge code, it's now possible to use properties like `mkIf` inside of an option that is a container. So if you have an option `foo` that is `types.attrsOf types.int`, you can now have `foo.bar = mkIf cfg.useBar 2;` for example. Note that currently all post-systemd nixos setups have an empty `synergy-client.service` and `synergy-server.service` due to this not working as expected on master.
-- The set of extra arguments passed to each module (e.g. `pkgs`, `modulesPath`, etc. that is currently passed everywhere in nixos) and the configuration knob to determine whether or not to allow definitions of options that aren't yet declared are now governed by internal options (`__internal.args` and `__internal.check`). The current interfaces in `<nixpkgs/nixos/lib/eval-config.nix>`/`evalModules` still work, but they use this under the hood. This makes the set of modules plus the version of `<nixpkgs/lib>` a full specification of the configuration, which is especially helpful in cases (like NixOS containers or modular nixops) where we want to make one config a submodule of a larger setup.
-
-This introduces one backwards-incompatibility: Due to the change in how arguments are handled, modules shouldn't use the `pkgs` argument to get access to the module functions (`mkOption`, `mkIf`, `types`, etc) in `pkgs.lib`. Instead, they should use the `lib` argument that is passed to all modules, or they may result in an infinite recursion. This is already fixed for all in-tree modules, and unless you define options your personal configurations will probably not need to change, but if you run into an infinite recursion this is why, and the fix is to switch `pkgs.lib` to just `lib`.
-
+This makes the relationship between property types clearer, and more
+importantly will let option types parameterized by other option types
+reuse the code for delegated type checking and merging.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/2540
-base-commit: b3cfb9084b3860852581be235aea90540a5302d4
+ lib/modules.nix | 58 ++++++++++++++++++++++++++++++-------------------
+ 1 file changed, 36 insertions(+), 22 deletions(-)
+
+diff --git a/lib/modules.nix b/lib/modules.nix
+index bcaadc7fd977..1a5a8764e4ae 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -106,12 +106,9 @@ rec {
+               else []
+             ) configs);
+           nrOptions = count (m: isOption m.options) decls;
+-          # Process mkMerge and mkIf properties.
+-          defns' = concatMap (m:
+-            if hasAttr name m.config
+-              then map (m': { inherit (m) file; value = m'; }) (dischargeProperties (getAttr name m.config))
+-              else []
+-            ) configs;
++          # Extract the definitions for this loc
++          defns' = map (m: { inherit (m) file; value = m.config.${name}; })
++            (filter (m: m.config ? ${name}) configs);
+         in
+           if nrOptions == length decls then
+             let opt = fixupOptionType loc (mergeOptionDecls loc decls);
+@@ -153,27 +150,17 @@ rec {
+      config value. */
+   evalOptionValue = loc: opt: defs:
+     let
+-      # Process mkOverride properties, adding in the default
+-      # value specified in the option declaration (if any).
+-      defsFinal' = filterOverrides
+-        ((if opt ? default then [{ file = head opt.declarations; value = mkOptionDefault opt.default; }] else []) ++ defs);
+-      # Sort mkOrder properties.
+-      defsFinal =
+-        # Avoid sorting if we don't have to.
+-        if any (def: def.value._type or "" == "order") defsFinal'
+-        then sortProperties defsFinal'
+-        else defsFinal';
++      # Add in the default value for this option, if any.
++      defs' = (optional (opt ? default)
++        { file = head opt.declarations; value = mkOptionDefault opt.default; }) ++ defs;
++      # Handle properties, check types, and merge everything together
++      inherit (mergeDefinitions loc opt.type defs') defsFinal mergedValue;
+       files = map (def: def.file) defsFinal;
+-      # Type-check the remaining definitions, and merge them if
+-      # possible.
+       merged =
+         if defsFinal == [] then
+           throw "The option `${showOption loc}' is used but not defined."
+         else
+-          fold (def: res:
+-            if opt.type.check def.value then res
+-            else throw "The option value `${showOption loc}' in `${def.file}' is not a ${opt.type.name}.")
+-            (opt.type.merge loc defsFinal) defsFinal;
++          mergedValue;
+       # Finally, apply the ‘apply’ function to the merged
+       # value.  This allows options to yield a value computed
+       # from the definitions.
+@@ -185,6 +172,33 @@ rec {
+         inherit files;
+       };
+ 
++    # Merge definitions of a value of a given type
++    mergeDefinitions = loc: type: defs: rec {
++      defsFinal =
++        let
++          # Process mkMerge and mkIf properties
++          discharged = concatMap (m:
++            map (value: { inherit (m) file; inherit value; }) (dischargeProperties m.value)
++          ) defs;
++
++          # Process mkOverride properties
++          overridden = filterOverrides discharged;
++
++          # Sort mkOrder properties
++          sorted =
++            # Avoid sorting if we don't have to.
++            if any (def: def.value._type or "" == "order") overridden
++            then sortProperties overridden
++            else overridden;
++        in sorted;
++
++        # Type-check the remaining definitions, and merge them
++        mergedValue = fold (def: res:
++          if type.check def.value then res
++          else throw "The option value `${showOption loc}' in `${def.file}' is not a ${type.name}.")
++          (type.merge loc defsFinal) defsFinal;
++    };
++
+   /* Given a config set, expand mkMerge properties, and push down the
+      other properties into the children.  The result is a list of
+      config sets that do not have properties at top-level.  For
