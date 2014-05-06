@@ -1,15 +1,23 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "proger" <proger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: Add zram swap module
-Date: Tue, 06 May 2014 18:21:41 +0000
-Message-ID: <2543.c42339499@nixpkgs.nixlore.dev>
-In-Reply-To: <2543@nixpkgs.nixlore.dev>
-References: <2543@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] import sysdig 0.1.81
+Date: Tue, 06 May 2014 19:01:02 +0000
+Message-ID: <2544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2543#issuecomment-42339499
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2544
+X-GitHub-Login: proger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By the way, this service will be more useful once #2378 lands, as it won't require you to manually change the configuration of your kernel to use it.
+to deploy,
+
+```
+   environment.systemPackages = [ pkgs.sysdig ];
+   boot.extraModulePackages = [ pkgs.sysdig ];
+   boot.kernelModules = [ "sysdig-probe" ];
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2544
+base-commit: 5b4006cddb23c82a1d132d273db3833698f3d880
