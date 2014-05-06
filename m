@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "rbvermaa" <rbvermaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: limit size of systemd journal to 256M by default
-Date: Tue, 06 May 2014 10:53:59 +0000
-Message-ID: <2539.closed.1399373639@nixpkgs.nixlore.dev>
-In-Reply-To: <2539@nixpkgs.nixlore.dev>
-References: <2539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add a bunch of Fedora mirrors and remove an old one
+Date: Tue, 06 May 2014 11:07:06 +0000
+Message-ID: <2535.merged.1399374426@nixpkgs.nixlore.dev>
+In-Reply-To: <2535@nixpkgs.nixlore.dev>
+References: <2535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2539
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2535
+X-GitHub-Login: rbvermaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as b7f9aad7e1ff10cdbbb51e288d90f023f5641bec.
