@@ -1,45 +1,52 @@
 From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/14] Revert "Fix generation of synergy-{client,server} when disabled"
-Date: Wed, 07 May 2014 22:07:16 +0000
-Message-ID: <2563.patch.431862b25956@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/14] types.functionTo: Use mergeDefinitions on the function return
+Date: Wed, 07 May 2014 22:07:17 +0000
+Message-ID: <2563.patch.fa8978a46334@nixpkgs.nixlore.dev>
 In-Reply-To: <2563@nixpkgs.nixlore.dev>
 References: <2563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2563/commits/431862b259568f506191b3580ffdb36012366f05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2563/commits/fa8978a46334b4387de400170ddebcffa7fd9b15
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With 1ebb6f403c84beca3b70ed04c69ec162e8f63652 this is no longer needed.
-
-This reverts commit 9ae3654fd6d6b797b9ed34e8c42989a3957cc7c4.
+This symplifies typechecking and allows properties to be used inside the
+function body. It also makes possible checking the type of the result.
 ---
- nixos/modules/services/misc/synergy.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ lib/types.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/modules/services/misc/synergy.nix b/nixos/modules/services/misc/synergy.nix
-index 5338b25715c8..ec8ff426f0a6 100644
---- a/nixos/modules/services/misc/synergy.nix
-+++ b/nixos/modules/services/misc/synergy.nix
-@@ -83,8 +83,7 @@ in
- 
-   config = {
- 
--    systemd.services."synergy-client" = {
--      enable = cfgC.enable;
-+    systemd.services."synergy-client" = mkIf cfgC.enable {
-       after = [ "network.target" ];
-       description = "Synergy client";
-       wantedBy = optional cfgC.autoStart "multi-user.target";
-@@ -92,8 +91,7 @@ in
-       serviceConfig.ExecStart = ''${pkgs.synergy}/bin/synergyc -f ${optionalString (cfgC.screenName != "") "-n ${cfgC.screenName}"} ${cfgC.serverAddress}'';
+diff --git a/lib/types.nix b/lib/types.nix
+index 8267fea74bb4..13a09d216fde 100644
+--- a/lib/types.nix
++++ b/lib/types.nix
+@@ -150,10 +150,7 @@ in rec {
+         attrOnly = attrsOf elemType;
+       in mkOptionType {
+         name = "list or attribute set of ${elemType.name}s";
+-        check = x:
+-          if isList x       then listOnly.check x
+-          else if isAttrs x then attrOnly.check x
+-          else false;
++        check = x: isList x || isAttrs x;
+         merge = loc: defs: attrOnly.merge loc (imap convertIfList defs);
+         getSubOptions = prefix: elemType.getSubOptions (prefix ++ ["<name?>"]);
+       };
+@@ -180,7 +177,14 @@ in rec {
+       name = "function that evaluates to a(n) ${elemType.name}";
+       check = isFunction;
+       merge = loc: defs:
+-        fnArgs: elemType.merge loc (map (fn: { inherit (fn) file; value = fn.value fnArgs; }) defs);
++        fnArgs: let
++          inherit (mergeDefinitions loc elemType
++            (map (fn: { inherit (fn) file; value = fn.value fnArgs; }) defs)
++          ) defsFinal mergedValue;
++        in if defsFinal == [] then
++          throw "The option `${showOption loc}' is defined as a function that doesn't return any value (using mkIf or mkMerge), in ${showFiles (getFiles defs)}"
++        else
++          mergedValue;
+       getSubOptions = elemType.getSubOptions;
      };
  
--    systemd.services."synergy-server" = {
--      enable = cfgS.enable;
-+    systemd.services."synergy-server" = mkIf cfgS.enable {
-       after = [ "network.target" ];
-       description = "Synergy server";
-       wantedBy = optional cfgS.autoStart "multi-user.target";
