@@ -1,37 +1,31 @@
 From: "Chris Double" <chris.double@double.co.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Update pygtk to 2.24.0 to fix CPU pegging issues in xpra
-Date: Wed, 07 May 2014 12:57:29 +0000
-Message-ID: <2556.patch.b799aa697d38@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Update xpra to 0.12.5
+Date: Wed, 07 May 2014 12:57:30 +0000
+Message-ID: <2556.patch.1c7d11ac2a1d@nixpkgs.nixlore.dev>
 In-Reply-To: <2556@nixpkgs.nixlore.dev>
 References: <2556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2556/commits/b799aa697d384194bba497bbd37d0be7ea517099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2556/commits/1c7d11ac2a1dddaca9f8050456598a6882b45770
 X-GitHub-Login: doublec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pygtk/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/X11/xpra/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pygtk/default.nix b/pkgs/development/python-modules/pygtk/default.nix
-index dfe805ec9e40..7d3804d264a6 100644
---- a/pkgs/development/python-modules/pygtk/default.nix
-+++ b/pkgs/development/python-modules/pygtk/default.nix
-@@ -2,11 +2,11 @@
- , buildPythonPackage, libglade ? null }:
+diff --git a/pkgs/tools/X11/xpra/default.nix b/pkgs/tools/X11/xpra/default.nix
+index f96fa5773230..0ceee4572761 100644
+--- a/pkgs/tools/X11/xpra/default.nix
++++ b/pkgs/tools/X11/xpra/default.nix
+@@ -4,7 +4,7 @@
+ , ffmpeg, x264, libvpx, pil, libwebp }:
  
  buildPythonPackage rec {
--  name = "pygtk-2.22.0";
-+  name = "pygtk-2.24.0";
+-  name = "xpra-0.9.5";
++  name = "xpra-0.12.5";
+   namePrefix = "";
  
    src = fetchurl {
--    url = "mirror://gnome/sources/pygtk/2.22/${name}.tar.bz2";
--    sha256 = "4acf0ef2bde8574913c40ee4a43d9c4f43bb77b577b67147271b534501a54cc8";
-+    url = "mirror://gnome/sources/pygtk/2.24/${name}.tar.bz2";
-+    sha256 = "04k942gn8vl95kwf0qskkv6npclfm31d78ljkrkgyqxxcni1w76d";
-   };
- 
-   buildInputs = [ pkgconfig ]
