@@ -1,36 +1,37 @@
 From: "Chris Double" <chris.double@double.co.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] Update ffmpeg to 2.2.2
-Date: Wed, 07 May 2014 12:57:28 +0000
-Message-ID: <2556.patch.30c3b81cc2fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] Update pygtk to 2.24.0 to fix CPU pegging issues in xpra
+Date: Wed, 07 May 2014 12:57:29 +0000
+Message-ID: <2556.patch.b799aa697d38@nixpkgs.nixlore.dev>
 In-Reply-To: <2556@nixpkgs.nixlore.dev>
 References: <2556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2556/commits/30c3b81cc2fe4ee868bc924683f3b383448b5c88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2556/commits/b799aa697d384194bba497bbd37d0be7ea517099
 X-GitHub-Login: doublec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/ffmpeg/2.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pygtk/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/ffmpeg/2.x.nix b/pkgs/development/libraries/ffmpeg/2.x.nix
-index 7ffc3a077eff..0e94b78c0372 100644
---- a/pkgs/development/libraries/ffmpeg/2.x.nix
-+++ b/pkgs/development/libraries/ffmpeg/2.x.nix
-@@ -5,11 +5,11 @@
- }:
+diff --git a/pkgs/development/python-modules/pygtk/default.nix b/pkgs/development/python-modules/pygtk/default.nix
+index dfe805ec9e40..7d3804d264a6 100644
+--- a/pkgs/development/python-modules/pygtk/default.nix
++++ b/pkgs/development/python-modules/pygtk/default.nix
+@@ -2,11 +2,11 @@
+ , buildPythonPackage, libglade ? null }:
  
- stdenv.mkDerivation rec {
--  name = "ffmpeg-2.2.1";
-+  name = "ffmpeg-2.2.2";
+ buildPythonPackage rec {
+-  name = "pygtk-2.22.0";
++  name = "pygtk-2.24.0";
  
    src = fetchurl {
-     url = "http://www.ffmpeg.org/releases/${name}.tar.bz2";
--    sha256 = "153kfk8rzrfxx930rrk417b2m695dvy47v4hci3nd49iggx9jzz1";
-+    sha256 = "062jn47sm1ifwswcd3lx47nff62rgcwp84964q0v983issnrfax4";
+-    url = "mirror://gnome/sources/pygtk/2.22/${name}.tar.bz2";
+-    sha256 = "4acf0ef2bde8574913c40ee4a43d9c4f43bb77b577b67147271b534501a54cc8";
++    url = "mirror://gnome/sources/pygtk/2.24/${name}.tar.bz2";
++    sha256 = "04k942gn8vl95kwf0qskkv6npclfm31d78ljkrkgyqxxcni1w76d";
    };
  
-   subtitleSupport = config.ffmpeg.subtitle or true;
+   buildInputs = [ pkgconfig ]
