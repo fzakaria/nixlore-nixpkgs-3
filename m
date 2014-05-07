@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Get glib, gtk+, harfbuzz and pango working on Darwin
-Date: Wed, 07 May 2014 20:10:07 +0000
-Message-ID: <2532.c42476881@nixpkgs.nixlore.dev>
-In-Reply-To: <2532@nixpkgs.nixlore.dev>
-References: <2532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Module system tweaks
+Date: Wed, 07 May 2014 20:45:09 +0000
+Message-ID: <2540.c42480728@nixpkgs.nixlore.dev>
+In-Reply-To: <2540@nixpkgs.nixlore.dev>
+References: <2540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2532#issuecomment-42476881
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2540#issuecomment-42480728
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If we want to rely on the native iconv library, then we also need a native iconv executable. Does Darwin have that `iconv` in $PATH? If so, we should probably add it in `pkgs/build-support/native-darwin-cctools-wrapper/default.nix` and change the libiconv-\* attributes to assume that we have a native one on Darwin.
+^ latest commit notes an issue that exists on master too with the `environment.checkConfigurationOptions` option.
