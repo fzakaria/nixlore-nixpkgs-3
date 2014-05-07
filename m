@@ -1,16 +1,15 @@
-From: "wavewave" <wavewave@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: CMake complains with "sh: ps: command not found" in Nix on darwin
-Date: Wed, 07 May 2014 21:09:09 +0000
-Message-ID: <2561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nginx: fix syslog module
+Date: Wed, 07 May 2014 21:55:26 +0000
+Message-ID: <2562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2561
-X-GitHub-Login: wavewave
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2562
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CMake seems to use ps command internally, but looks like CMake in nix on darwin can not find ps command, so it complains with message "sh: ps: command not found." (very many times)  Although this does not seem to harm build, it is desirable if this can be solved quite easily by some simple patch.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/2561
+GitHub: https://github.com/NixOS/nixpkgs/pull/2562
+base-commit: 130cb5d00508c606e15ad5fee19e549a261f68a3
