@@ -1,81 +1,22 @@
-From: "Ricky Elrod" <ricky@elrod.me>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Source Code Pro font
-Date: Tue, 06 May 2014 23:50:36 +0000
-Message-ID: <2551.patch.df9427c53553@nixpkgs.nixlore.dev>
-In-Reply-To: <2551@nixpkgs.nixlore.dev>
-References: <2551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add uim: A multilingual input method framework.
+Date: Wed, 07 May 2014 04:51:28 +0000
+Message-ID: <2450.c42389315@nixpkgs.nixlore.dev>
+In-Reply-To: <2450@nixpkgs.nixlore.dev>
+References: <2450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2551/commits/df9427c535532e6cc7774c53bf6de9c9feb7008a
-X-GitHub-Login: relrod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2450#issuecomment-42389315
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/source-code-pro/default.nix | 42 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/data/fonts/source-code-pro/default.nix
+As mentioned by @vucnat, this approach require user to set system-wide environment variable, IIUC currently we have no easy way to provide tips for users. 
+Although it's a common feature of package manager:
+- PKGBUILD of Archlinux do it in postinstall phase
+- Guix will output some env setup if `native-search-path` is used by package
 
-diff --git a/pkgs/data/fonts/source-code-pro/default.nix b/pkgs/data/fonts/source-code-pro/default.nix
-new file mode 100644
-index 000000000000..d48fbed696c9
---- /dev/null
-+++ b/pkgs/data/fonts/source-code-pro/default.nix
-@@ -0,0 +1,42 @@
-+x@{builderDefsPackage
-+  , unzip
-+  , ...}:
-+builderDefsPackage
-+(a :
-+let
-+  helperArgNames = ["stdenv" "fetchurl" "builderDefsPackage"] ++
-+    [];
-+
-+  buildInputs = map (n: builtins.getAttr n x)
-+    (builtins.attrNames (builtins.removeAttrs x helperArgNames));
-+  sourceInfo = rec {
-+    version="1.017";
-+    name="SourceCodePro";
-+    url="mirror://sourceforge/sourcecodepro.adobe/${name}_FontsOnly-${version}.zip";
-+    hash="07xjfxin883a3g3admdddxxqyzigihbsnmik0zpjii09cdlb8dl1";
-+  };
-+in
-+rec {
-+  src = a.fetchurl {
-+    url = sourceInfo.url;
-+    sha256 = sourceInfo.hash;
-+  };
-+
-+  name = "${sourceInfo.name}-${sourceInfo.version}";
-+  inherit buildInputs;
-+
-+  phaseNames = ["doUnpack" "installFonts"];
-+
-+  doUnpack = a.fullDepEntry (''
-+    unzip ${src}
-+    cd ${sourceInfo.name}*/OTF/
-+  '') ["addInputs"];
-+
-+  meta = {
-+    description = "A set of monospaced OpenType fonts designed for coding environments";
-+    maintainers = with a.lib.maintainers; [ relrod ];
-+    platforms = with a.lib.platforms; all;
-+    homepage = "http://blog.typekit.com/2012/09/24/source-code-pro/";
-+    license = "OFL";
-+  };
-+}) x
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6ddb01d547e5..715284a85e1f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7681,6 +7681,8 @@ let
- 
-   r5rs = callPackage ../data/documentation/rnrs/r5rs.nix { };
- 
-+  sourceCodePro = callPackage ../data/fonts/source-code-pro {};
-+
-   tango-icon-theme = callPackage ../data/icons/tango-icon-theme { };
- 
-   themes = name: import (../data/misc/themes + ("/" + name + ".nix")) {
+And because packages in user's profile usually come from different set of nixpkgs, the plugin and host package sometimes won't work toghther. I think we should port `system` profie's configuration model to user's profie.
+- the core part of user-env build from a nix expr, just like `configuration.nix` for nixos, using options and config, and should contain the correct env vars setup in a profile for bash or something similary.
+- the extra part is what `nix-env` do now, but we do not ensure the packages install by this way will works, and provide some tips for setup.
