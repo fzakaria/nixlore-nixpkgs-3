@@ -1,36 +1,39 @@
 From: "Chris Double" <chris.double@double.co.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Update tor to 0.2.4.21
-Date: Wed, 07 May 2014 13:25:36 +0000
-Message-ID: <2557.patch.90e174fbdf7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Update tor-browser to 3.6
+Date: Wed, 07 May 2014 13:25:37 +0000
+Message-ID: <2557.patch.795893cf2a9b@nixpkgs.nixlore.dev>
 In-Reply-To: <2557@nixpkgs.nixlore.dev>
 References: <2557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2557/commits/90e174fbdf7c7a88df0554326a42e233a41b20b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2557/commits/795893cf2a9b2392da83f5eafd1c39ee84cb94b0
 X-GitHub-Login: doublec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/tor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/security/tor/torbrowser.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/security/tor/default.nix b/pkgs/tools/security/tor/default.nix
-index dd4d797825f3..29d2ac32fdb2 100644
---- a/pkgs/tools/security/tor/default.nix
-+++ b/pkgs/tools/security/tor/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, libevent, openssl, zlib }:
+diff --git a/pkgs/tools/security/tor/torbrowser.nix b/pkgs/tools/security/tor/torbrowser.nix
+index 2554e999e0d3..2783031896ea 100644
+--- a/pkgs/tools/security/tor/torbrowser.nix
++++ b/pkgs/tools/security/tor/torbrowser.nix
+@@ -20,13 +20,13 @@ let
  
- stdenv.mkDerivation rec {
--  name = "tor-0.2.3.25";
-+  name = "tor-0.2.4.21";
+ in stdenv.mkDerivation rec {
+   name = "tor-browser-${version}";
+-  version = "3.5";
++  version = "3.6";
  
    src = fetchurl {
-     url = "http://www.torproject.org/dist/${name}.tar.gz";
--    sha256 = "bb2d6f1136f33e11d37e6e34184143bf191e59501613daf33ae3d6f78f3176a0";
-+    sha256 = "1kpijqapml7y4sl54qgyrzppxxhmy4xgk2y7wkqwjxn7q24g97d1";
+     url = "https://www.torproject.org/dist/torbrowser/${version}/tor-browser-linux${bits}-${version}_en-US.tar.xz";
+     sha256 = if bits == "64" then
+-      "e448dc90365a88d73a6ff85347adbe763ef0f800d0cb2e7b7165d7f0646f7c41" else
+-      "b0b29b4e75cd4a1aaecf7f4716216edcfc5947516744e2eaeae38bec1d03cea1";
++      "0vd5ihfwhyhrj9mplb61336gkw6r89qwmslg2h49jlqxxk7lcdcm" else
++      "1r22zwsfihs1360bb3asvy6a50nlwgwcca4v9pxrawxhd97575my";
    };
  
-   buildInputs = [ libevent openssl zlib ];
+   patchPhase = ''
