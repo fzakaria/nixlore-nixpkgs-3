@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs: Bump screen to 4.2.1
-Date: Thu, 08 May 2014 14:26:29 +0000
-Message-ID: <2573.closed.1399559189@nixpkgs.nixlore.dev>
-In-Reply-To: <2573@nixpkgs.nixlore.dev>
-References: <2573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fetchurl: add code to clean changing stuff from patches
+Date: Thu, 08 May 2014 14:48:44 +0000
+Message-ID: <2570.c42558830@nixpkgs.nixlore.dev>
+In-Reply-To: <2570@nixpkgs.nixlore.dev>
+References: <2570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2573
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2570#issuecomment-42558830
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@vcunat: Cool, thanks :-)
