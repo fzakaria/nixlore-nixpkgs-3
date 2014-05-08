@@ -1,15 +1,17 @@
-From: "rbvermaa" <rbvermaa@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs: bump tmux to 1.9
-Date: Thu, 08 May 2014 19:42:06 +0000
-Message-ID: <2564.merged.1399578126@nixpkgs.nixlore.dev>
-In-Reply-To: <2564@nixpkgs.nixlore.dev>
-References: <2564@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zotero: version bump 4.0.19 -> 4.0.20
+Date: Thu, 08 May 2014 19:56:08 +0000
+Message-ID: <2581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2564
-X-GitHub-Login: rbvermaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2581
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14eebb54dfa30106d27a672bc06bed84bc29ec32.
+This is semi-urgent because 4.0.19 doesn't work with the recently-updated xulrunner 29!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2581
+base-commit: 14eebb54dfa30106d27a672bc06bed84bc29ec32
