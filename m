@@ -1,15 +1,15 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "darklajid" <darklajid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fetchurl: add code to clean changing stuff from patches
-Date: Thu, 08 May 2014 14:48:44 +0000
-Message-ID: <2570.c42558830@nixpkgs.nixlore.dev>
-In-Reply-To: <2570@nixpkgs.nixlore.dev>
-References: <2570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs: Bump dropbox-cli to 1.6.2
+Date: Thu, 08 May 2014 15:05:40 +0000
+Message-ID: <2574.c42561092@nixpkgs.nixlore.dev>
+In-Reply-To: <2574@nixpkgs.nixlore.dev>
+References: <2574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2570#issuecomment-42558830
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2574#issuecomment-42561092
+X-GitHub-Login: darklajid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat: Cool, thanks :-)
+Resolved using a superior approach by vcunat
