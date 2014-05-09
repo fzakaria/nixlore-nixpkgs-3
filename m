@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: limit size of systemd journal to 256M by default
-Date: Fri, 09 May 2014 08:04:00 +0000
-Message-ID: <2539.c42642277@nixpkgs.nixlore.dev>
-In-Reply-To: <2539@nixpkgs.nixlore.dev>
-References: <2539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dropbox: sha fix
+Date: Fri, 09 May 2014 11:28:05 +0000
+Message-ID: <2547.c42656439@nixpkgs.nixlore.dev>
+In-Reply-To: <2547@nixpkgs.nixlore.dev>
+References: <2547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2539#issuecomment-42642277
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2547#issuecomment-42656439
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure if it could be because I have lots of `.journal~` files, which are supposed to come from crashed system runs. _(I have more crashes than clean shutdowns, because I rarely shut down instead of suspending to disk/RAM.)_
-
-I also have zlib compression on by default, which would complicate direct addressing in large files, but I hope btrfs did some sane implementation, so they don't have to pass the whole file (they compress 128kB blocks IIRC).
+Should be unnecessary due to 84031981a546cadbd676a4d0cceacb64c68398b6.
