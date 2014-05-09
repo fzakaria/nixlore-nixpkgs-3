@@ -1,54 +1,54 @@
 From: =?utf-8?q?Benno_F=C3=BCnfst=C3=BCck?= <benno.fuenfstueck@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] haskell-quickcheck-property-monad: new expression
-Date: Fri, 09 May 2014 20:56:22 +0000
-Message-ID: <2592.patch.52bd5978a047@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] haskell-th-lift-instances: new expression
+Date: Fri, 09 May 2014 20:56:23 +0000
+Message-ID: <2592.patch.fb2d8ab9aa1a@nixpkgs.nixlore.dev>
 In-Reply-To: <2592@nixpkgs.nixlore.dev>
 References: <2592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2592/commits/52bd5978a047ab63e7bc61870c019b49c5255899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2592/commits/fb2d8ab9aa1aa672b0bae71a9f8d968534eb5f2d
 X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell/quickcheck-property-monad/default.nix | 15 +++++++++++++++
+ .../haskell/th-lift-instances/default.nix         | 15 +++++++++++++++
  pkgs/top-level/haskell-packages.nix               |  2 ++
  2 files changed, 17 insertions(+)
- create mode 100644 pkgs/development/libraries/haskell/quickcheck-property-monad/default.nix
+ create mode 100644 pkgs/development/libraries/haskell/th-lift-instances/default.nix
 
-diff --git a/pkgs/development/libraries/haskell/quickcheck-property-monad/default.nix b/pkgs/development/libraries/haskell/quickcheck-property-monad/default.nix
+diff --git a/pkgs/development/libraries/haskell/th-lift-instances/default.nix b/pkgs/development/libraries/haskell/th-lift-instances/default.nix
 new file mode 100644
-index 000000000000..203f22146b17
+index 000000000000..27eb090443b6
 --- /dev/null
-+++ b/pkgs/development/libraries/haskell/quickcheck-property-monad/default.nix
++++ b/pkgs/development/libraries/haskell/th-lift-instances/default.nix
 @@ -0,0 +1,15 @@
-+{ cabal, doctest, either, filepath, QuickCheck, transformers }:
++{ cabal, doctest, filepath, QuickCheck, text, thLift, vector }:
 +
 +cabal.mkDerivation (self: {
-+  pname = "quickcheck-property-monad";
-+  version = "0.2.1";
-+  sha256 = "1ln8bcsc8hd8jyhd9rp2j90p5h5nhmwidb5my91p09h43y4z9xds";
-+  buildDepends = [ either QuickCheck transformers ];
-+  testDepends = [ doctest filepath QuickCheck ];
++  pname = "th-lift-instances";
++  version = "0.1.2";
++  sha256 = "0xfz7jnhqxqxd6ijn6vpd0nay38kj862ylsb71xqi35137g5zl9w";
++  buildDepends = [ text thLift vector ];
++  testDepends = [ doctest filepath QuickCheck text vector ];
 +  meta = {
-+    homepage = "http://github.com/bennofs/quickcheck-property-monad/";
-+    description = "quickcheck-property-monad";
++    homepage = "http://github.com/bennofs/th-lift-instances/";
++    description = "Lift instances for template-haskell for common data types";
 +    license = self.stdenv.lib.licenses.bsd3;
 +    platforms = self.ghc.meta.platforms;
 +  };
 +})
 diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index 89bc849915dd..2019ec0c8ffc 100644
+index 2019ec0c8ffc..4c63b3e0ad2c 100644
 --- a/pkgs/top-level/haskell-packages.nix
 +++ b/pkgs/top-level/haskell-packages.nix
-@@ -2182,6 +2182,8 @@ let result = let callPackage = x : y : modifyPrio (newScope result.finalReturn x
+@@ -2602,6 +2602,8 @@ let result = let callPackage = x : y : modifyPrio (newScope result.finalReturn x
  
-   quickcheckIo = callPackage ../development/libraries/haskell/quickcheck-io {};
+   thLift = callPackage ../development/libraries/haskell/th-lift {};
  
-+  quickcheckPropertyMonad = callPackage ../development/libraries/haskell/quickcheck-property-monad {};
++  thLiftInstances = callPackage ../development/libraries/haskell/th-lift-instances {};
 +
-   qrencode = callPackage ../development/libraries/haskell/qrencode {
-     inherit (pkgs) qrencode;
-   };
+   thOrphans = callPackage ../development/libraries/haskell/th-orphans {};
+ 
+   threadmanager = callPackage ../development/libraries/haskell/threadmanager {};
