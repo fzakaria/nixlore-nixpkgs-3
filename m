@@ -1,54 +1,59 @@
 From: =?utf-8?q?Benno_F=C3=BCnfst=C3=BCck?= <benno.fuenfstueck@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] haskell-th-lift-instances: new expression
-Date: Fri, 09 May 2014 20:56:23 +0000
-Message-ID: <2592.patch.fb2d8ab9aa1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] haskell-dynamic-cabal: new expression
+Date: Fri, 09 May 2014 20:56:24 +0000
+Message-ID: <2592.patch.631e74963f75@nixpkgs.nixlore.dev>
 In-Reply-To: <2592@nixpkgs.nixlore.dev>
 References: <2592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2592/commits/fb2d8ab9aa1aa672b0bae71a9f8d968534eb5f2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2592/commits/631e74963f7597dc2296bfeea219a22ea4beb19e
 X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell/th-lift-instances/default.nix         | 15 +++++++++++++++
- pkgs/top-level/haskell-packages.nix               |  2 ++
- 2 files changed, 17 insertions(+)
- create mode 100644 pkgs/development/libraries/haskell/th-lift-instances/default.nix
+ .../haskell/dynamic-cabal/default.nix         | 20 +++++++++++++++++++
+ pkgs/top-level/haskell-packages.nix           |  2 ++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/development/libraries/haskell/dynamic-cabal/default.nix
 
-diff --git a/pkgs/development/libraries/haskell/th-lift-instances/default.nix b/pkgs/development/libraries/haskell/th-lift-instances/default.nix
+diff --git a/pkgs/development/libraries/haskell/dynamic-cabal/default.nix b/pkgs/development/libraries/haskell/dynamic-cabal/default.nix
 new file mode 100644
-index 000000000000..27eb090443b6
+index 000000000000..c2ecb09824fc
 --- /dev/null
-+++ b/pkgs/development/libraries/haskell/th-lift-instances/default.nix
-@@ -0,0 +1,15 @@
-+{ cabal, doctest, filepath, QuickCheck, text, thLift, vector }:
++++ b/pkgs/development/libraries/haskell/dynamic-cabal/default.nix
+@@ -0,0 +1,20 @@
++{ cabal, dataDefault, doctest, filepath, ghcPaths, haskellGenerate
++, haskellSrcExts, HUnit, tasty, tastyHunit, tastyTh, time, void
++}:
 +
 +cabal.mkDerivation (self: {
-+  pname = "th-lift-instances";
-+  version = "0.1.2";
-+  sha256 = "0xfz7jnhqxqxd6ijn6vpd0nay38kj862ylsb71xqi35137g5zl9w";
-+  buildDepends = [ text thLift vector ];
-+  testDepends = [ doctest filepath QuickCheck text vector ];
++  pname = "dynamic-cabal";
++  version = "0.3.1";
++  sha256 = "0jjhz6h1ggznbvi4qgv0p5x1s7j0fgv1xvkfgid57jrjvdvd4gic";
++  buildDepends = [
++    dataDefault filepath ghcPaths haskellGenerate haskellSrcExts time
++    void
++  ];
++  testDepends = [ doctest filepath HUnit tasty tastyHunit tastyTh ];
 +  meta = {
-+    homepage = "http://github.com/bennofs/th-lift-instances/";
-+    description = "Lift instances for template-haskell for common data types";
++    homepage = "http://github.com/bennofs/dynamic-cabal/";
++    description = "dynamic-cabal";
 +    license = self.stdenv.lib.licenses.bsd3;
 +    platforms = self.ghc.meta.platforms;
 +  };
 +})
 diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index 2019ec0c8ffc..4c63b3e0ad2c 100644
+index 4c63b3e0ad2c..c421a5e3b65e 100644
 --- a/pkgs/top-level/haskell-packages.nix
 +++ b/pkgs/top-level/haskell-packages.nix
-@@ -2602,6 +2602,8 @@ let result = let callPackage = x : y : modifyPrio (newScope result.finalReturn x
+@@ -1040,6 +1040,8 @@ let result = let callPackage = x : y : modifyPrio (newScope result.finalReturn x
  
-   thLift = callPackage ../development/libraries/haskell/th-lift {};
+   dualTree = callPackage ../development/libraries/haskell/dual-tree {};
  
-+  thLiftInstances = callPackage ../development/libraries/haskell/th-lift-instances {};
++  dynamicCabal = callPackage ../development/libraries/haskell/dynamic-cabal {};
 +
-   thOrphans = callPackage ../development/libraries/haskell/th-orphans {};
+   dyre = callPackage ../development/libraries/haskell/dyre {};
  
-   threadmanager = callPackage ../development/libraries/haskell/threadmanager {};
+   editDistance = callPackage ../development/libraries/haskell/edit-distance {};
