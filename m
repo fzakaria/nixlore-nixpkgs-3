@@ -1,15 +1,15 @@
 From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rsyncd: default read/write permissions should be nobody:nogroup
-Date: Fri, 09 May 2014 11:31:59 +0000
-Message-ID: <2525.closed.1399635119@nixpkgs.nixlore.dev>
-In-Reply-To: <2525@nixpkgs.nixlore.dev>
-References: <2525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Make geoip buildable on any Unix
+Date: Fri, 09 May 2014 11:33:51 +0000
+Message-ID: <2515.c42656839@nixpkgs.nixlore.dev>
+In-Reply-To: <2515@nixpkgs.nixlore.dev>
+References: <2515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2515#issuecomment-42656839
 X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Applied.
