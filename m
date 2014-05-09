@@ -1,34 +1,19 @@
-From: "Luca Bruno" <lethalman88@gmail.com>
+From: "rickynils" <rickynils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shadow: Fix lastlog and faillog to find logs in /var/log. Closes #2575
-Date: Fri, 09 May 2014 11:50:14 +0000
-Message-ID: <2586.patch.4cf5e6799a30@nixpkgs.nixlore.dev>
-In-Reply-To: <2586@nixpkgs.nixlore.dev>
-References: <2586@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] When auto-formatting ext devices, use the -F flag to make it work with u...
+Date: Fri, 09 May 2014 12:38:34 +0000
+Message-ID: <2587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2586/commits/4cf5e6799a305cf34d2d45c400e025ec185f35de
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2587
+X-GitHub-Login: rickynils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/shadow/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+...npartioned disks
 
-diff --git a/pkgs/os-specific/linux/shadow/default.nix b/pkgs/os-specific/linux/shadow/default.nix
-index 9d024ae3109c..b52801cacff7 100644
---- a/pkgs/os-specific/linux/shadow/default.nix
-+++ b/pkgs/os-specific/linux/shadow/default.nix
-@@ -30,7 +30,10 @@ stdenv.mkDerivation rec {
- 
-   # Assume System V `setpgrp (void)', which is the default on GNU variants
-   # (`AC_FUNC_SETPGRP' is not cross-compilation capable.)
--  preConfigure = "export ac_cv_func_setpgrp_void=yes";
-+  preConfigure = ''
-+    export ac_cv_func_setpgrp_void=yes
-+    export shadow_cv_logdir=/var/log
-+  '';
- 
-   preBuild = assert glibc != null;
-     ''
+Today, autoFormat fails if the device is not a partition. I think it makes sense to support unpartitioned devices too.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2587
+base-commit: ea36f3b86892263d172fa3d0d0d4ae00d82a0edc
