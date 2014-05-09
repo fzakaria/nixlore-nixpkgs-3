@@ -1,15 +1,15 @@
-From: "rbvermaa" <rbvermaa@users.noreply.github.com>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Shea told me composableDerivation is hard to understand.
-Date: Fri, 09 May 2014 13:16:28 +0000
-Message-ID: <2454.merged.1399641388@nixpkgs.nixlore.dev>
-In-Reply-To: <2454@nixpkgs.nixlore.dev>
-References: <2454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Get glib, gtk+, harfbuzz and pango working on Darwin
+Date: Fri, 09 May 2014 20:15:02 +0000
+Message-ID: <2532.c42708643@nixpkgs.nixlore.dev>
+In-Reply-To: <2532@nixpkgs.nixlore.dev>
+References: <2532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2454
-X-GitHub-Login: rbvermaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2532#issuecomment-42708643
+X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d50061b4f9a23d5d2d61404a4d38122603f2b63.
+I'd be up for trying it.  Where do I make that change?
