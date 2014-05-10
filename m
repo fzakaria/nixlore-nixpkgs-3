@@ -1,15 +1,15 @@
-From: "mornfall" <mornfall@users.noreply.github.com>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs: Bump libvirt-python to 1.2.4 - libvirt is already updated and ...
-Date: Sat, 10 May 2014 17:37:18 +0000
-Message-ID: <2599.merged.1399743438@nixpkgs.nixlore.dev>
-In-Reply-To: <2599@nixpkgs.nixlore.dev>
-References: <2599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Allow dar to build on Darwin
+Date: Sat, 10 May 2014 19:04:43 +0000
+Message-ID: <2602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2599
-X-GitHub-Login: mornfall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2602
+X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d1d270a7a25e6ad7d7fc2ad44d2db91185e0721.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2602
+base-commit: 8f5fea5ab01106f4043b0e2dbac07d10017c1c22
