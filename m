@@ -1,32 +1,59 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] hplip: avoid name collision with sane config files
-Date: Sun, 11 May 2014 04:52:32 +0000
-Message-ID: <2607.patch.4fb9c3700a2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] sane: use mkSaneConfig to set system environment
+Date: Sun, 11 May 2014 04:52:33 +0000
+Message-ID: <2607.patch.8df521bf0f73@nixpkgs.nixlore.dev>
 In-Reply-To: <2607@nixpkgs.nixlore.dev>
 References: <2607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2607/commits/4fb9c3700a2fcb5132994e8ecbbe07dc3574f9ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2607/commits/8df521bf0f73d2ac6a01aa912725b30d78973bcc
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/drivers/hplip/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ nixos/modules/services/hardware/sane.nix | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/misc/drivers/hplip/default.nix b/pkgs/misc/drivers/hplip/default.nix
-index 593b346fc3b5..50106dfb477c 100644
---- a/pkgs/misc/drivers/hplip/default.nix
-+++ b/pkgs/misc/drivers/hplip/default.nix
-@@ -90,6 +90,9 @@ stdenv.mkDerivation rec {
+diff --git a/nixos/modules/services/hardware/sane.nix b/nixos/modules/services/hardware/sane.nix
+index 01d910575bb5..56e28b50350b 100644
+--- a/nixos/modules/services/hardware/sane.nix
++++ b/nixos/modules/services/hardware/sane.nix
+@@ -5,6 +5,8 @@ with lib;
+ let
  
-     mkdir -p $out/var/lib/hp
-     cp ${hplip_state} $out/var/lib/hp/hplip.state
+   pkg = if config.hardware.sane.snapshot then pkgs.saneBackendsGit else pkgs.saneBackends;
++  backends = [ pkg ] ++ config.hardware.sane.extraBackends;
++  saneConfig = pkgs.mkSaneConfig { paths = backends; };
+ 
+ in
+ 
+@@ -26,6 +28,12 @@ in
+       description = "Use a development snapshot of SANE scanner drivers.";
+     };
+ 
++    hardware.sane.extraBackends = mkOption {
++      type = types.listOf types.path;
++      default = [];
++      description = "Packages providing extra SANE backends to enable.";
++    };
 +
-+    mkdir -p $out/etc/sane.d/dll.d
-+    mv $out/etc/sane.d/dll.conf $out/etc/sane.d/dll.d/hpaio.conf
-     ''));
+   };
  
-   buildInputs = [
+ 
+@@ -33,8 +41,12 @@ in
+ 
+   config = mkIf config.hardware.sane.enable {
+ 
+-    environment.systemPackages = [ pkg ];
+-    services.udev.packages = [ pkg ];
++    environment.systemPackages = backends;
++    environment.variables = {
++      SANE_CONFIG_DIR = "${saneConfig}/etc/sane.d";
++      LD_LIBRARY_PATH = [ "${saneConfig}/lib/sane" ];
++    };
++    services.udev.packages = backends;
+ 
+     users.extraGroups."scanner".gid = config.ids.gids.scanner;
+ 
