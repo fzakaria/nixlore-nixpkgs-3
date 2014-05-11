@@ -1,33 +1,21 @@
-From: "Linquize" <linquize@yahoo.com.hk>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pandoc: Update to 1.12.4
-Date: Sun, 11 May 2014 04:08:33 +0000
-Message-ID: <2606.patch.c43003b87c31@nixpkgs.nixlore.dev>
-In-Reply-To: <2606@nixpkgs.nixlore.dev>
-References: <2606@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] hplip update and fixes
+Date: Sun, 11 May 2014 04:52:26 +0000
+Message-ID: <2607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2606/commits/c43003b87c31c74f2bda89b0eddf940598d90d5c
-X-GitHub-Login: linquize
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2607
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/haskell/pandoc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This pull request does several things:
+- Bumps hplip version from 3.11.1 to 3.14.4, which brings support for many new devices.
+- Adds support for HP's proprietary binary plugin, required to print with many new devices (especially LaserJet models). With the proprietary plugin enabled, the package is unfree, so the plugin is disabled by default. Besides the default `hplip`, a second top-level attribute `hplipWithPlugin` is provided that has the plugin enabled.
+- Begins to fix scanning by adding missing dependencies. Scanning still doesn't work because the SANE dynamic loader can't find the driver, but fixing that will require completely restructuring how we do SANE backends.
+- Given that the package is so badly out of date and no maintainer is listed, adds myself as maintainer.
 
-diff --git a/pkgs/development/libraries/haskell/pandoc/default.nix b/pkgs/development/libraries/haskell/pandoc/default.nix
-index 5a93cb023c91..92345c912566 100644
---- a/pkgs/development/libraries/haskell/pandoc/default.nix
-+++ b/pkgs/development/libraries/haskell/pandoc/default.nix
-@@ -10,8 +10,8 @@
- 
- cabal.mkDerivation (self: {
-   pname = "pandoc";
--  version = "1.12.3.3";
--  sha256 = "0v7wvh93rz3k7phlz21627j5xakpi83174mchr3lwg4bmkfxn25s";
-+  version = "1.12.4";
-+  sha256 = "0dpvp630a5z7wp5a7q9f2i98vhv3c4m2acsb3qmw5ybs1awi3yry";
-   isLibrary = true;
-   isExecutable = true;
-   buildDepends = [
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2607
+base-commit: cb7c920e2493040d7ac82656bf4382f6db87098c
