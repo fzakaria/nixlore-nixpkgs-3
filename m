@@ -1,28 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-container missing update in --help
-Date: Sun, 11 May 2014 16:12:47 +0000
-Message-ID: <2615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] hplip update and fixes
+Date: Sun, 11 May 2014 19:02:42 +0000
+Message-ID: <2607.closed.1399834962@nixpkgs.nixlore.dev>
+In-Reply-To: <2607@nixpkgs.nixlore.dev>
+References: <2607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2615
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2607
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixos-container --help` does not show usage for the update command:
-```
-Usage: nixos-container list
-       nixos-container create <container-name> [--config <string>] [--ensure-unique-name]
-       nixos-container destroy <container-name>
-       nixos-container start <container-name>
-       nixos-container stop <container-name>
-       nixos-container login <container-name>
-       nixos-container root-login <container-name>
-       nixos-container run <container-name> -- args...
-       nixos-container set-root-password <container-name> <password>
-       nixos-container show-ip <container-name>
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/2615
+Closed without merging.
