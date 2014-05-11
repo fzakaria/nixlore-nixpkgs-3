@@ -1,21 +1,59 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] hplip: update and fix scanning
-Date: Sun, 11 May 2014 19:10:29 +0000
-Message-ID: <2617@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] hplip version bump 3.11.1 -> 3.14.4
+Date: Sun, 11 May 2014 19:10:30 +0000
+Message-ID: <2617.patch.4971bdc930f3@nixpkgs.nixlore.dev>
+In-Reply-To: <2617@nixpkgs.nixlore.dev>
+References: <2617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2617/commits/4971bdc930f3dd44162c419a2cfe30f5586ab473
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request addresses several issues with the hplip package:
-- The package is very out of date. This PR bumps from version 3.11.1 to 3.14.4. The new version adds support for the many devices HP has introduced in the last 3(!) years.
-- Because the package is so out of date and no maintainer is listed, I have added myself as maintainer.
-- Some new HP devices (particularly, LaserJet all-in-one models) require a proprietary binary plugin. The plugin is disabled by default because it is unfree, but a top-level attribute, `hplipWithPlugin` is added which has the plugin.
-- The SANE backend for HP scanners is now installed. I have changed the NixOS module for SANE so that the hpaio backend can be selected at runtime. There was a problem before where SANE could only find backends in the sane-backend package. I actually extended the NixOS module so that it would be trivial to add _any_ backend from another package (what SANE calls "external backends").
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/2617
-base-commit: 3ce6ce149e8f9c27367c94c3c024ab04be89e7eb
+ pkgs/misc/drivers/hplip/default.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/misc/drivers/hplip/default.nix b/pkgs/misc/drivers/hplip/default.nix
+index 5b9ef87a1297..c6bf3b6411c6 100644
+--- a/pkgs/misc/drivers/hplip/default.nix
++++ b/pkgs/misc/drivers/hplip/default.nix
+@@ -1,13 +1,13 @@
+-{stdenv, fetchurl, cups, zlib, libjpeg, libusb, pythonPackages, saneBackends, dbus
+-, pkgconfig, polkit, qtSupport ? true, qt4, pythonDBus, pyqt4, net_snmp
++{stdenv, fetchurl, cups, zlib, libjpeg, libusb1, pythonPackages, saneBackends, dbus
++, pkgconfig, polkit, qtSupport ? true, qt4, pythonDBus, pyqt4, net_snmp, automake
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "hplip-3.11.1";
++  name = "hplip-3.14.4";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/hplip/${name}.tar.gz";
+-    sha256 = "0y68s4xm5d0kv7p5j41qq0xglp4vdbjwbrjs89b4a21wwn69hp9g";
++    sha256 = "1j8h44f8igl95wqypj4rk9awcw513hlps980jmcnkx60xghc4l6f";
+   };
+ 
+   #preBuild=''
+@@ -17,6 +17,9 @@ stdenv.mkDerivation rec {
+   prePatch = ''
+     sed -i s,/etc/sane.d,$out/etc/sane.d/, Makefile.in
+     sed -i s,/etc/hp/,$out/etc/hp/, base/g.py
++    substituteInPlace Makefile.in \
++      --replace "/usr/include/libusb-1.0" "${libusb1}/include/libusb-1.0" \
++      --replace "/usr/lib/systemd/system" "$out/lib/systemd/system"
+   '';
+ 
+   # --disable-network-build Until we have snmp
+@@ -49,7 +52,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+       libjpeg
+       cups
+-      libusb
++      libusb1
+       pythonPackages.python
+       pythonPackages.wrapPython
+       saneBackends
