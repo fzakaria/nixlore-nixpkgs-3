@@ -1,12 +1,12 @@
 From: "Ricky Elrod" <ricky@elrod.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] Add fldigi package
-Date: Sun, 11 May 2014 22:03:20 +0000
-Message-ID: <2621.patch.913e340c9a99@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] Use name and pname to follow conventions
+Date: Sun, 11 May 2014 22:03:21 +0000
+Message-ID: <2621.patch.0c45c818129a@nixpkgs.nixlore.dev>
 In-Reply-To: <2621@nixpkgs.nixlore.dev>
 References: <2621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2621/commits/913e340c9a991fb739fd03263d3e0309718546c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2621/commits/0c45c818129a65de402eaf332a46007281640308
 X-GitHub-Login: relrod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,50 +14,44 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ricky Elrod <ricky@elrod.me>
 ---
- pkgs/applications/audio/fldigi/default.nix | 23 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/applications/audio/fldigi/default.nix
+ pkgs/applications/audio/fldigi/default.nix    | 5 +++--
+ pkgs/development/libraries/hamlib/default.nix | 5 +++--
+ 2 files changed, 6 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/audio/fldigi/default.nix b/pkgs/applications/audio/fldigi/default.nix
-new file mode 100644
-index 000000000000..578619eb3f89
---- /dev/null
+index 578619eb3f89..e78095a9c5df 100644
+--- a/pkgs/applications/audio/fldigi/default.nix
 +++ b/pkgs/applications/audio/fldigi/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, fetchurl, hamlib, fltk13, libjpeg, libpng, portaudio, libsndfile,
-+  libsamplerate, pulseaudio, libXinerama, gettext, pkgconfig, alsaLib }:
-+
-+stdenv.mkDerivation rec {
-+  version = "3.21.82";
-+  name = "fldigi";
-+
-+  src = fetchurl {
-+    url = "http://www.w1hkj.com/downloads/${name}/${name}-${version}.tar.gz";
-+    sha256 = "1q2fc1zm9kfsjir4g6fh95vmjdq984iyxfcs6q4gjqy1znhqcyqs";
-+  };
-+
-+  buildInputs = [ libXinerama gettext hamlib fltk13 libjpeg libpng portaudio
-+                  libsndfile libsamplerate pulseaudio pkgconfig alsaLib ];
-+
-+  meta = {
-+    description = "Digital modem program";
-+    homepage = http://www.w1hkj.com/Fldigi.html;
-+    license = stdenv.lib.licenses.gpl3Plus;
-+    maintainers = with stdenv.lib.maintainers; [ relrod ];
-+    platforms = stdenv.lib.platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 20cf14e2a1f9..8a7192c970e5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8222,6 +8222,8 @@ let
-     inherit stdenv fetchurl openssl;
+@@ -3,10 +3,11 @@
+ 
+ stdenv.mkDerivation rec {
+   version = "3.21.82";
+-  name = "fldigi";
++  pname = "fldigi";
++  name = "${pname}-${version}";
+ 
+   src = fetchurl {
+-    url = "http://www.w1hkj.com/downloads/${name}/${name}-${version}.tar.gz";
++    url = "http://www.w1hkj.com/downloads/${pname}/${name}.tar.gz";
+     sha256 = "1q2fc1zm9kfsjir4g6fh95vmjdq984iyxfcs6q4gjqy1znhqcyqs";
    };
  
-+  fldigi = callPackage ../applications/audio/fldigi { };
-+
-   fluidsynth = callPackage ../applications/audio/fluidsynth { };
+diff --git a/pkgs/development/libraries/hamlib/default.nix b/pkgs/development/libraries/hamlib/default.nix
+index 495c7e99d4b2..e0a6e23c972f 100644
+--- a/pkgs/development/libraries/hamlib/default.nix
++++ b/pkgs/development/libraries/hamlib/default.nix
+@@ -2,11 +2,12 @@
+  boost, libtool, perlPackages }:
  
-   fossil = callPackage ../applications/version-management/fossil { };
+ stdenv.mkDerivation rec {
+-  name = "hamlib";
++  pname = "hamlib";
+   version = "1.2.15.3";
++  name = "${pname}-${version}";
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/${name}/${name}-${version}.tar.gz";
++    url = "mirror://sourceforge/${pname}/${name}.tar.gz";
+     sha256 = "0ppp6fc2h9d8p30j2s9wlqd620kmnny4wd8fc3jxd6gxwi4lbjm2";
+   };
+ 
