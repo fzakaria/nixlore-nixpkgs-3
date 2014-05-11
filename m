@@ -1,29 +1,34 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] hplip: assume maintainership
-Date: Sun, 11 May 2014 19:10:32 +0000
-Message-ID: <2617.patch.2666dcd21869@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] hplip: add pillow and reportlab dependencies
+Date: Sun, 11 May 2014 19:10:33 +0000
+Message-ID: <2617.patch.56994ce2ebfa@nixpkgs.nixlore.dev>
 In-Reply-To: <2617@nixpkgs.nixlore.dev>
 References: <2617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2617/commits/2666dcd21869658c2d3038c417eb27556b2cd289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2617/commits/56994ce2ebfac75f0e4bcc06e43b47bdbb51790a
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/drivers/hplip/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/misc/drivers/hplip/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/misc/drivers/hplip/default.nix b/pkgs/misc/drivers/hplip/default.nix
-index 90d5967a29c3..efa0b480319b 100644
+index efa0b480319b..593b346fc3b5 100644
 --- a/pkgs/misc/drivers/hplip/default.nix
 +++ b/pkgs/misc/drivers/hplip/default.nix
-@@ -115,5 +115,6 @@ stdenv.mkDerivation rec {
-     homepage = http://hplipopensource.com/;
-     license = if withPlugin then licenses.unfree else "free"; # MIT/BSD/GPL
-     platforms = platforms.linux;
-+    maintainers = with maintainers; [ ttuegel ];
-   };
- }
+@@ -105,9 +105,11 @@ stdenv.mkDerivation rec {
+     ] ++ stdenv.lib.optional qtSupport qt4;
+ 
+   pythonPath = with pythonPackages; [
++      pillow
+       pythonDBus
+       pygobject
+       recursivePthLoader
++      reportlab
+     ] ++ stdenv.lib.optional qtSupport pyqt4;
+ 
+   meta = with stdenv.lib; {
