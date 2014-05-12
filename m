@@ -1,15 +1,17 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Allow nix-env -i to be interrupted using Control-C
-Date: Mon, 12 May 2014 19:24:13 +0000
-Message-ID: <2608.c42876201@nixpkgs.nixlore.dev>
-In-Reply-To: <2608@nixpkgs.nixlore.dev>
-References: <2608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] add and use fetchpatch
+Date: Mon, 12 May 2014 19:59:20 +0000
+Message-ID: <2630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2608#issuecomment-42876201
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2630
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is on OS X.  Control-C has no effect.
+This is a replacement for #2570.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2630
+base-commit: 8f5fea5ab01106f4043b0e2dbac07d10017c1c22
