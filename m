@@ -1,15 +1,15 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: update to 0.10 release
-Date: Mon, 12 May 2014 17:37:56 +0000
-Message-ID: <2398.c42863102@nixpkgs.nixlore.dev>
-In-Reply-To: <2398@nixpkgs.nixlore.dev>
-References: <2398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Build ppl and gmp correctly for building gcc48 on darwin
+Date: Mon, 12 May 2014 21:47:25 +0000
+Message-ID: <2522.c42892731@nixpkgs.nixlore.dev>
+In-Reply-To: <2522@nixpkgs.nixlore.dev>
+References: <2522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2398#issuecomment-42863102
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2522#issuecomment-42892731
+X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@madjar - Oh, I thought the rustc binary would be patched & stripped during the snapshot derivation's fixup phase. It sounds like that's not the case though, so I've amended the commit.
+I took these configure options from other sites which were trying to get gcc-4.8 to successfully build on other platforms.
