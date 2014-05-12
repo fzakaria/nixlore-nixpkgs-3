@@ -1,15 +1,15 @@
-From: "falsifian" <falsifian@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell: update yi to 0.8.1
-Date: Mon, 12 May 2014 17:30:18 +0000
-Message-ID: <2230.c42862217@nixpkgs.nixlore.dev>
-In-Reply-To: <2230@nixpkgs.nixlore.dev>
-References: <2230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust: update to 0.10 release
+Date: Mon, 12 May 2014 17:37:56 +0000
+Message-ID: <2398.c42863102@nixpkgs.nixlore.dev>
+In-Reply-To: <2398@nixpkgs.nixlore.dev>
+References: <2398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2230#issuecomment-42862217
-X-GitHub-Login: falsifian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2398#issuecomment-42863102
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bennofs I just successfully compiled haskellPackages_ghc782.yi at master (149105a6).  So maybe it's a ghc bug that got fixed by GHC 7.8.2.
+@madjar - Oh, I thought the rustc binary would be patched & stripped during the snapshot derivation's fixup phase. It sounds like that's not the case though, so I've amended the commit.
