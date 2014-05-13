@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uzbl: Add gsettings_desktop_schemas as build input. Closes #2332
-Date: Tue, 13 May 2014 09:48:52 +0000
-Message-ID: <2624.c42936229@nixpkgs.nixlore.dev>
-In-Reply-To: <2624@nixpkgs.nixlore.dev>
-References: <2624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update xpra to 0.12.5
+Date: Tue, 13 May 2014 09:56:17 +0000
+Message-ID: <2556.merged.1399974977@nixpkgs.nixlore.dev>
+In-Reply-To: <2556@nixpkgs.nixlore.dev>
+References: <2556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2624#issuecomment-42936229
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2556
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Fuuzetsu I prefer to merge this as it's blocker. You can work on improving it with other pull requests.
+Merged into master as 1c7d11ac2a1dddaca9f8050456598a6882b45770.
