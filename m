@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Freetype 2.5.3; please comment
-Date: Tue, 13 May 2014 09:55:53 +0000
-Message-ID: <2546.c42936790@nixpkgs.nixlore.dev>
-In-Reply-To: <2546@nixpkgs.nixlore.dev>
-References: <2546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] gtkhtml, evolution, gnome-photos, gnome-clocks, zeitgeist, bijiben
+Date: Tue, 13 May 2014 10:04:11 +0000
+Message-ID: <2375.merged.1399975451@nixpkgs.nixlore.dev>
+In-Reply-To: <2375@nixpkgs.nixlore.dev>
+References: <2375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2546#issuecomment-42936790
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2375
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm sorry, I'm getting side-tracked. Feel free to merge this for now, until I can finish the infinality+fontconfig part of this.
+Merged into master as 80511013625cae68d57cf57d1fb7d73014f26325.
