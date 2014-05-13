@@ -1,15 +1,15 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add an expression for building fullly local Hoogle docs
-Date: Mon, 12 May 2014 21:49:28 +0000
-Message-ID: <2512.c42892936@nixpkgs.nixlore.dev>
-In-Reply-To: <2512@nixpkgs.nixlore.dev>
-References: <2512@nixpkgs.nixlore.dev>
+Subject: Re: Jenkins test fails
+Date: Tue, 13 May 2014 09:10:08 +0000
+Message-ID: <2308.c42932976@nixpkgs.nixlore.dev>
+In-Reply-To: <2308@nixpkgs.nixlore.dev>
+References: <2308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2512#issuecomment-42892936
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2308#issuecomment-42932976
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am now using this expression successfully with a large package set and GHC 7.4.2, 7.6.3 and 7.8.2.
+Yeah, if a VM test fails, it returns 0 but creates $out/nix-support/failed. This allows it to have a Hydra build result (the log) even when it fails.
