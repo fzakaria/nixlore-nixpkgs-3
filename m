@@ -1,56 +1,50 @@
 From: "Jason \"Don\" O'Conal" <lovek323@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] pythonPackages.pync: add expression
-Date: Wed, 14 May 2014 01:32:57 +0000
-Message-ID: <2638.patch.fa7a3d47204a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] weechat: support notification_center.py script
+Date: Wed, 14 May 2014 01:32:58 +0000
+Message-ID: <2638.patch.1c1ce3868b14@nixpkgs.nixlore.dev>
 In-Reply-To: <2638@nixpkgs.nixlore.dev>
 References: <2638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2638/commits/fa7a3d47204aa163ee93529a194cca33b70a8d3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2638/commits/1c1ce3868b1436fa34d529c77d55cebff71d372e
 X-GitHub-Login: lovek323
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 29 +++++++++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
+ .../networking/irc/weechat/default.nix             | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e51bc9e9440c..c3a99a8f7469 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9173,4 +9173,33 @@ rec {
-     };
-   };
+diff --git a/pkgs/applications/networking/irc/weechat/default.nix b/pkgs/applications/networking/irc/weechat/default.nix
+index 7a6428fb285d..78b497364a5e 100644
+--- a/pkgs/applications/networking/irc/weechat/default.nix
++++ b/pkgs/applications/networking/irc/weechat/default.nix
+@@ -14,8 +14,8 @@ stdenv.mkDerivation rec {
+   buildInputs = 
+     [ ncurses perl python openssl aspell gnutls zlib curl pkgconfig
+       libgcrypt ruby lua5 tcl guile pythonPackages.pycrypto makeWrapper
+-      cacert cmake
+-    ];
++      cacert cmake ]
++    ++ stdenv.lib.optional stdenv.isDarwin pythonPackages.pync;
  
-+  pync = buildPythonPackage rec {
-+    version  = "1.4";
-+    baseName = "pync";
-+    name     = "${baseName}-${version}";
-+
-+    src = fetchurl {
-+      url = "https://pypi.python.org/packages/source/p/${baseName}/${name}.tar.gz";
-+      md5 = "5cc79077f386a17b539f1e51c05a3650";
-+    };
-+
-+    buildInputs = [ pkgs.coreutils ];
-+
-+    propagatedBuildInputs = [ dateutil ];
-+
-+    preInstall = stdenv.lib.optionalString stdenv.isDarwin ''
-+      sed -i 's|^\([ ]*\)self.bin_path.*$|\1self.bin_path = "${pkgs.rubyLibs.terminal_notifier}/bin/terminal-notifier"|' build/lib/pync/TerminalNotifier.py
-+    '';
-+
-+    meta = with stdenv.lib; {
-+      description = "Python Wrapper for Mac OS 10.8 Notification Center";
-+      homepage    = https://pypi.python.org/pypi/pync/1.4;
-+      license     = licenses.mit;
-+      platforms   = platforms.darwin;
-+      maintainers = [ maintainers.lovek323 ];
-+    };
-+  };
-+
-+
-+
- }); in pythonPackages
+   # This patch is based on
+   # weechat/c324610226cef15ecfb1235113c8243b068084c8. It fixes
+@@ -27,9 +27,13 @@ stdenv.mkDerivation rec {
+   NIX_CFLAGS_COMPILE = "-I${python}/include/python2.7";
+ 
+   postInstall = ''
+-       wrapProgram "$out/bin/weechat" \
+-         --prefix PYTHONPATH : "$PYTHONPATH" \
+-         --prefix PYTHONPATH : "$out/lib/${python.libPrefix}/site-packages"
++    NIX_PYTHONPATH="$out/lib/${python.libPrefix}/site-packages"
++  '' + stdenv.lib.optionalString stdenv.isDarwin ''
++    NIX_PYTHONPATH+="${pythonPackages.pync}/lib/${python.libPrefix}/site-packages"
++  '' + ''
++     wrapProgram "$out/bin/weechat" \
++       --prefix PYTHONPATH : "$PYTHONPATH" \
++       --prefix PYTHONPATH : "$out/lib/${python.libPrefix}/site-packages"
+   '';
+ 
+   meta = {
