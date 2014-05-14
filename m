@@ -1,36 +1,41 @@
 From: "Jason \"Don\" O'Conal" <lovek323@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] pycrypto: fix build on darwin
-Date: Wed, 14 May 2014 01:32:55 +0000
-Message-ID: <2638.patch.b4be4e5270b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] weechat: fix build on darwin
+Date: Wed, 14 May 2014 01:32:56 +0000
+Message-ID: <2638.patch.1e752993db06@nixpkgs.nixlore.dev>
 In-Reply-To: <2638@nixpkgs.nixlore.dev>
 References: <2638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2638/commits/b4be4e5270b04c68be612d6c2f22a2f72107ca50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2638/commits/1e752993db06f7c3498cb14f0b0c875c87329152
 X-GitHub-Login: lovek323
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pycrypto/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/applications/networking/irc/weechat/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pycrypto/default.nix b/pkgs/development/python-modules/pycrypto/default.nix
-index 5da727a08db1..3cf877259ec5 100644
---- a/pkgs/development/python-modules/pycrypto/default.nix
-+++ b/pkgs/development/python-modules/pycrypto/default.nix
-@@ -11,9 +11,12 @@ buildPythonPackage rec {
+diff --git a/pkgs/applications/networking/irc/weechat/default.nix b/pkgs/applications/networking/irc/weechat/default.nix
+index b47018e0d970..7a6428fb285d 100644
+--- a/pkgs/applications/networking/irc/weechat/default.nix
++++ b/pkgs/applications/networking/irc/weechat/default.nix
+@@ -24,6 +24,8 @@ stdenv.mkDerivation rec {
+   # then.
+   patches = [ ./fix-gnutls-32.diff ];
  
-   buildInputs = [ gmp ];
- 
-+  # error: AF_UNIX path too long
-+  doCheck = !stdenv.isDarwin;
++  NIX_CFLAGS_COMPILE = "-I${python}/include/python2.7";
 +
-   meta = {
-     homepage = "http://www.pycrypto.org/";
-     description = "Python Cryptography Toolkit";
--    platforms = stdenv.lib.platforms.gnu;
+   postInstall = ''
+        wrapProgram "$out/bin/weechat" \
+          --prefix PYTHONPATH : "$PYTHONPATH" \
+@@ -34,7 +36,7 @@ stdenv.mkDerivation rec {
+     homepage = http://www.weechat.org/;
+     description = "A fast, light and extensible chat client";
+     license = stdenv.lib.licenses.gpl3;
+-    maintainers = with stdenv.lib.maintainers; [ garbas the-kenny ];
+-    platforms = stdenv.lib.platforms.linux;
++    maintainers = with stdenv.lib.maintainers; [ lovek323 garbas the-kenny ];
 +    platforms = stdenv.lib.platforms.unix;
    };
  }
