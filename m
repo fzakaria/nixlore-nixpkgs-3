@@ -1,28 +1,17 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pam: Add logFailures option for adding pam_tally to su
-Date: Wed, 14 May 2014 19:26:15 +0000
-Message-ID: <2644.c43125889@nixpkgs.nixlore.dev>
-In-Reply-To: <2644@nixpkgs.nixlore.dev>
-References: <2644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Phabricator, a web application, snapshot of 2014-05-12
+Date: Wed, 14 May 2014 19:57:32 +0000
+Message-ID: <2629.c43129555@nixpkgs.nixlore.dev>
+In-Reply-To: <2629@nixpkgs.nixlore.dev>
+References: <2629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2644#issuecomment-43125889
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2629#issuecomment-43129555
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And faillog.
+Excellent job - I've wanted to package Phabricator, but you beat me to it!
 
-On Wed, May 14, 2014 at 8:53 PM, wmertens notifications@github.com wrote:
-
-> But nixos gives us a chance to challenge the status quo :-)
-> Plus, faillog is only read by pam_tally right?
-> 
-> —
-> Reply to this email directly or view it on GitHubhttps://github.com/NixOS/nixpkgs/pull/2644#issuecomment-43122005
-> .
-
-## 
-
-www.debian.org - The Universal Operating System
+(On another note, I'd like to abstract this and mediawiki out to support nginx as well, so maybe I should do that instead...)
