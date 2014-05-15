@@ -1,15 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "doublec" <doublec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-glfw-b: add package version 1.4.6
-Date: Thu, 15 May 2014 12:40:48 +0000
-Message-ID: <2656.merged.1400157648@nixpkgs.nixlore.dev>
-In-Reply-To: <2656@nixpkgs.nixlore.dev>
-References: <2656@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Update Tor to 0.2.4.21 and tor-browser to 3.6.1 on release 14.04
+Date: Thu, 15 May 2014 13:17:28 +0000
+Message-ID: <2657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2656
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2657
+X-GitHub-Login: doublec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b43bf3d388e2dcbecaae2c2c4abc625136b4d33e.
+These were recently pushed to master. If possible I'd like them to be pushed to release-14.04. The existing definitions in 14.04 are broken in that the URLs are no longer valid (they return 404) and they are older insecure versions.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2657
+base-commit: 1a5ce297955ee403f066b2974e33872bb7225216
