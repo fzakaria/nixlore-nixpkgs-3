@@ -1,45 +1,17 @@
-From: "Charles Strahan" <charles.c.strahan@gmail.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mkpasswd: Update to 5.1.2
-Date: Thu, 15 May 2014 08:25:53 +0000
-Message-ID: <2653.patch.a8669a5a28f8@nixpkgs.nixlore.dev>
-In-Reply-To: <2653@nixpkgs.nixlore.dev>
-References: <2653@nixpkgs.nixlore.dev>
+Subject: Re: Nixos cannot be installed because whois 5.1.1 no longer exists
+Date: Thu, 15 May 2014 08:39:24 +0000
+Message-ID: <2652.c43182347@nixpkgs.nixlore.dev>
+In-Reply-To: <2652@nixpkgs.nixlore.dev>
+References: <2652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2653/commits/a8669a5a28f81a221907956914fb13763df34e42
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2652#issuecomment-43182347
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/mkpasswd/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+Here's the problem: https://github.com/NixOS/nixpkgs/blob/48fb891646dbce4ef0a4cc4c827e4bf3ff17bd0c/pkgs/tools/security/mkpasswd/default.nix#L7-L10
 
-diff --git a/pkgs/tools/security/mkpasswd/default.nix b/pkgs/tools/security/mkpasswd/default.nix
-index 624fcdbe6c6a..4ab649ee1b96 100644
---- a/pkgs/tools/security/mkpasswd/default.nix
-+++ b/pkgs/tools/security/mkpasswd/default.nix
-@@ -1,16 +1,18 @@
--{ stdenv, fetchurl
-+{ stdenv, fetchurl, perl
- }:
--  
-+
- stdenv.mkDerivation rec {
-   name = "mkpasswd-${version}";
- 
--  version = "5.1.1";
-+  version = "5.1.2";
- 
-   src = fetchurl {
-     url = "http://ftp.debian.org/debian/pool/main/w/whois/whois_${version}.tar.xz";
--    sha256 = "0i06a9mb9qcq272782mg6dffv3k7bqkw4cdr31yrc0s6jqylryv9";
-+    sha256 = "021f76910e772fa569e299210b36e2eeb20b56dc9ca29edb7e83a21b560a5403";
-   };
- 
-+  buildInputs = [ perl ];
-+
-   preConfigure = ''
-     substituteInPlace Makefile --replace "prefix = /usr" "prefix = $out"
-   '';
+Another person submitted a pull request https://github.com/NixOS/nixpkgs/pull/2653
