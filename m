@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvm+clang: 3.4.1 update
-Date: Thu, 15 May 2014 19:36:40 +0000
-Message-ID: <2601.closed.1400182600@nixpkgs.nixlore.dev>
-In-Reply-To: <2601@nixpkgs.nixlore.dev>
-References: <2601@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mumble: Update 1.2.5 -> 1.2.6
+Date: Thu, 15 May 2014 20:08:57 +0000
+Message-ID: <2662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2601
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2662
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2662
+base-commit: 658c1366151483d612199b716a88fd30ca0999e2
