@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pandoc: Update to 1.12.4.2
-Date: Thu, 15 May 2014 16:16:57 +0000
-Message-ID: <2661.closed.1400170617@nixpkgs.nixlore.dev>
-In-Reply-To: <2661@nixpkgs.nixlore.dev>
-References: <2661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Fully declarative modules
+Date: Thu, 15 May 2014 16:46:15 +0000
+Message-ID: <2563.c43234898@nixpkgs.nixlore.dev>
+In-Reply-To: <2563@nixpkgs.nixlore.dev>
+References: <2563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2661
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2563#issuecomment-43234898
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Using this for several deployments and all is behaving as expected so far.
