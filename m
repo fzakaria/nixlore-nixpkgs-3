@@ -1,22 +1,31 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "Charles Strahan" <charles.c.strahan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fix -G delimiter in call to useradd
-Date: Sat, 17 May 2014 04:50:43 +0000
-Message-ID: <2675@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fix -G delimiter in call to useradd
+Date: Sat, 17 May 2014 04:50:44 +0000
+Message-ID: <2675.patch.5445132f73cb@nixpkgs.nixlore.dev>
+In-Reply-To: <2675@nixpkgs.nixlore.dev>
+References: <2675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2675/commits/5445132f73cbc4ce8b3a9847a7ab917a7b1dbf4d
 X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The -G flag to `useradd` is currently broken when using `users.mutableUsers=true`; it currently separates groups by space, where it should use use a comma between each group.
-
-You can see the effect by looking at my activation script before applying this fix:
-https://gist.github.com/cstrahan/805050545a13a0e1cfcd#file-activate-sh-L52
-
-I've manually tested this with both zero and more than one user. How would one go about writing an automated test for this case?
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/2675
-base-commit: 3ce6ce149e8f9c27367c94c3c024ab04be89e7eb
+ nixos/modules/config/users-groups.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
+index e7afb5181576..873b6fb424de 100644
+--- a/nixos/modules/config/users-groups.nix
++++ b/nixos/modules/config/users-groups.nix
+@@ -480,7 +480,7 @@ in {
+           if ! id "${u.name}" &>/dev/null; then
+             ${pkgs.shadow}/sbin/useradd \
+               -g "${u.group}" \
+-              -G "${toString u.extraGroups}" \
++              -G "${concatStringsSep "," u.extraGroups}" \
+               -s "${u.shell}" \
+               -d "${u.home}" \
+               ${optionalString u.isSystemUser "--system"} \
