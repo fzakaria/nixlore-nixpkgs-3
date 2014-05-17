@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rubyLibs.bundler broken - don't know how to set dontPatchShebangs = 1;
-Date: Wed, 14 May 2014 20:51:06 +0000
-Message-ID: <1804.c43135791@nixpkgs.nixlore.dev>
-In-Reply-To: <1804@nixpkgs.nixlore.dev>
-References: <1804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Firefox 27 and nss 3.15.4
+Date: Sat, 17 May 2014 06:46:32 +0000
+Message-ID: <1699.c43399528@nixpkgs.nixlore.dev>
+In-Reply-To: <1699@nixpkgs.nixlore.dev>
+References: <1699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1804#issuecomment-43135791
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1699#issuecomment-43399528
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should fix this by fixing the patchShebangs function. See comments in https://github.com/NixOS/nixpkgs/issues/2146.
+Anyone has tried the parallel build recently? (On a sufficiently threaded machine.)
