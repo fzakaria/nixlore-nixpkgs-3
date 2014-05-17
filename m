@@ -1,41 +1,67 @@
 From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos: nixos in lxc broken again
-Date: Sat, 17 May 2014 20:24:14 +0000
-Message-ID: <2681@nixpkgs.nixlore.dev>
+Subject: Re: nixos: nixos in lxc broken again
+Date: Sat, 17 May 2014 20:53:44 +0000
+Message-ID: <2681.c43423825@nixpkgs.nixlore.dev>
+In-Reply-To: <2681@nixpkgs.nixlore.dev>
+References: <2681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2681#issuecomment-43423825
 X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It used to work in systemd 203, but with systemd 212 it seems to be broken:
+Okay i fixed it:
+
+Looks like the problem was because cgroups were not mounted:
+
 ```
-<<< NixOS Stage 2 >>>
-
-booting system configuration /nix/store/z4h4nx5zrkb2kl6qygp1zrkwjrpicqi2-nixos-14.04pre-git
-mkdir: cannot create directory '/dev/shm': File exists
-running activation script...
-setting up /etc...
-hwclock: Cannot access the Hardware Clock via any known method.
-hwclock: Use the --debug option to see the details of our search for an access method.
-starting systemd...
-systemd 212 running in system mode. (+PAM -AUDIT -SELINUX +IMA +SYSVINIT -LIBCRYPTSETUP +GCRYPT +ACL +XZ -SECCOMP -APPARMOR)
-Detected virtualization 'lxc'.
-Detected architecture 'x86-64'.
-
-Welcome to NixOS 14.04pre-git (Baboon)!
-
 No control group support available, not creating root group.
-Cannot add dependency job for unit console-getty.service, ignoring: Unit console-getty.service failed to load: No such file or directory.
-[  OK  ] Reached target All Network Interfaces.
-[  OK  ] Reached target Remote File Systems.
-[  OK  ] Reached target Swap.
-[  OK  ] Reached target Paths.
-Caught <SEGV>, dumped core as pid 306.
-Freezing execution.
 ```
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/2681
+This is example config that works for me :)
+
+```
+lxc.utsname = euganke
+lxc.arch = x86_64
+lxc.tty = 6
+lxc.pts = 1024
+
+## Capabilities
+lxc.cap.drop = audit_write mac_admin mac_override mknod setfcap
+lxc.cap.drop = sys_boot sys_module sys_pacct sys_rawio sys_time
+
+## Devices
+lxc.cgroup.devices.deny = a # Deny access to all devices
+
+# Allow to mknod all devices (but not using them)
+lxc.cgroup.devices.allow = c *:* m
+lxc.cgroup.devices.allow = b *:* m
+
+lxc.cgroup.devices.allow = c 1:3 rwm
+lxc.cgroup.devices.allow = c 1:5 rwm
+lxc.cgroup.devices.allow = c 1:8 rwm
+lxc.cgroup.devices.allow = c 1:9 rwm
+lxc.cgroup.devices.allow = c 4:0 rwm
+lxc.cgroup.devices.allow = c 4:1 rwm
+lxc.cgroup.devices.allow = c 4:2 rwm
+lxc.cgroup.devices.allow = c 4:3 rwm
+lxc.cgroup.devices.allow = c 5:0 rwm
+lxc.cgroup.devices.allow = c 5:1 rwm
+lxc.cgroup.devices.allow = c 5:2 rwm
+lxc.cgroup.devices.allow = c 10:229 rwm
+lxc.cgroup.devices.allow = c 136:* rwm
+lxc.cgroup.devices.allow = c 254:0 rwm
+
+## Mounts
+lxc.mount.entry = /nix/store nix/store none defaults,bind.ro 0.0
+lxc.autodev = 1
+
+## Network
+lxc.network.type = veth
+lxc.network.name = eth0
+lxc.network.flags = up
+```
+
+lxc-attach works too, seems like we are doing things right :)
