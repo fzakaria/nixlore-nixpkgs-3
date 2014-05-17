@@ -1,15 +1,15 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "ellis" <ellis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Make Coq buildable on any Unix
-Date: Sat, 17 May 2014 19:49:57 +0000
-Message-ID: <2514.merged.1400356197@nixpkgs.nixlore.dev>
-In-Reply-To: <2514@nixpkgs.nixlore.dev>
-References: <2514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Handbrake 0.9.9
+Date: Sat, 17 May 2014 20:22:33 +0000
+Message-ID: <2487.c43423156@nixpkgs.nixlore.dev>
+In-Reply-To: <2487@nixpkgs.nixlore.dev>
+References: <2487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2514
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2487#issuecomment-43423156
+X-GitHub-Login: ellis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 453f93cc92de42a4c695c3d241f74ffa41a6fb64.
+I'd love to see this get in, since it's one of the packages I really miss on nixos.
