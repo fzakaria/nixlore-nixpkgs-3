@@ -1,15 +1,15 @@
-From: "pikajude" <pikajude@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: icu4c installs correctly, but is broken on Darwin (can't find data files)
-Date: Sun, 18 May 2014 18:58:12 +0000
-Message-ID: <2687.c43448128@nixpkgs.nixlore.dev>
-In-Reply-To: <2687@nixpkgs.nixlore.dev>
-References: <2687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Recode: Build on OS X
+Date: Sun, 18 May 2014 19:07:35 +0000
+Message-ID: <2671.merged.1400440055@nixpkgs.nixlore.dev>
+In-Reply-To: <2671@nixpkgs.nixlore.dev>
+References: <2671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2687#issuecomment-43448128
-X-GitHub-Login: pikajude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2671
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With a vanilla precise64 installation on a VM, icuinfo instead returns `U_ZERO_ERROR`.
+Merged into master as c0db39e29454bd95fe442e584d68266b7be6283f.
