@@ -1,22 +1,26 @@
-From: "pikajude" <pikajude@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hydra serves GHC 7.8.x binaries for Darwin that contain a broken Haddock executable
-Date: Mon, 19 May 2014 16:07:23 +0000
-Message-ID: <2689.c43523609@nixpkgs.nixlore.dev>
-In-Reply-To: <2689@nixpkgs.nixlore.dev>
-References: <2689@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/73] Gnome 3.12
+Date: Mon, 19 May 2014 20:23:52 +0000
+Message-ID: <2694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2689#issuecomment-43523609
-X-GitHub-Login: pikajude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2694
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Found that out yesterday. I built GHC myself from source and it resulted in the right haddock. Still trying to figure out why. It might be worth removing the success builds on hydra since they contain the wrong contents.
+I've updated gnome to 3.12 (in only 24 hours, awesome). I'm probably going to merge tomorrow if you don't see any problem at a first glance.
+Noteworthy changes:
+1. Moved gnome-3/\* to gnome-3/3.10, and created gnome-3/3.12
+2. New scope `pkgs.gnome3_12`.
+3. New packages (not updates): cogl_1_18, clutter_1_18, upower_99, appdata-tools, spidermonkey_24.
+4. Allow upower service to specify which upower package to use, gnome 3.12 will enforce upower 0.99.
+5. Updates that should not break: geoclue 2.0.0 -> 2.1.8, json-glib 0.16.0 -> 1.0.0
+6. New `environment.gnome3.packageSet` nixos option for specifying which gnome3 to use, e.g. `pkgs.gnome3_12`.
+7. We are enforcing python3Packages = python33Packages due to #2693 and in general because python 3.3 is more stable for now.
+8. Disabled gnome-terminal runtime migration from gconf to dconf, to drop the only gconf dependency.
 
-> On May 19, 2014, at 4:48 AM, Peter Simons notifications@github.com wrote:
-> 
-> You are building on Darwin, I suppose? The Darwin stdenv is impure, i.e. builds rely on all kinds of tools and libraries that aren't packaged in Nix. As a result, Nix builds on Darwin cannot run in a chroot environment and thus are far less deterministic than builds on Linux.
-> 
-> —
-> Reply to this email directly or view it on GitHub.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2694
+base-commit: 139608dd34414ae63e6679d34436588029d463b0
