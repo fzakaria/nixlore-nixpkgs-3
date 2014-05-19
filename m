@@ -1,45 +1,31 @@
 From: "Kirill Elagin" <kirelagin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/3]_=E2=80=9CVariabl=E2=80=9D_is_such_a_difficult_word!?=
-Date: Mon, 19 May 2014 09:19:03 +0000
-Message-ID: <2692.patch.770a64326a45@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pam_env doesn't need the `export` keyword
+Date: Mon, 19 May 2014 09:19:04 +0000
+Message-ID: <2692.patch.0d62a0907904@nixpkgs.nixlore.dev>
 In-Reply-To: <2692@nixpkgs.nixlore.dev>
 References: <2692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2692/commits/770a64326a45013d182ae6eb7e33fef1216bd5bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2692/commits/0d62a0907904d6cc4954e0f971418f847a9c6930
 X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/config/shells-environment.nix | 2 +-
  nixos/modules/config/system-environment.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/config/shells-environment.nix b/nixos/modules/config/shells-environment.nix
-index db70b713bf75..e3ddf9e3c5fa 100644
---- a/nixos/modules/config/shells-environment.nix
-+++ b/nixos/modules/config/shells-environment.nix
-@@ -19,7 +19,7 @@ in
-       default = {};
-       description = ''
-         A set of environment variables used in the global environment.
--        These variablles will be set on shell initialisation.
-+        These variables will be set on shell initialisation.
-         The value of each variable can be either a string or a list of
-         strings.  The latter is concatenated, interspersed with colon
-         characters.
 diff --git a/nixos/modules/config/system-environment.nix b/nixos/modules/config/system-environment.nix
-index 6457ac748b32..73edd6fa6e92 100644
+index 73edd6fa6e92..b30c4e064750 100644
 --- a/nixos/modules/config/system-environment.nix
 +++ b/nixos/modules/config/system-environment.nix
-@@ -18,7 +18,7 @@ in
-       default = {};
-       description = ''
-         A set of environment variables used in the global environment.
--        These varibales will be set by PAM.
-+        These variables will be set by PAM.
-         The value of each variable can be either a string or a list of
-         strings.  The latter is concatenated, interspersed with colon
-         characters.
+@@ -47,7 +47,7 @@ in
+     system.build.pamEnvironment = pkgs.writeText "pam-environment"
+        ''
+          ${concatStringsSep "\n" (
+-           (mapAttrsToList (n: v: ''export ${n}="${concatStringsSep ":" v}"'')
++           (mapAttrsToList (n: v: ''${n}="${concatStringsSep ":" v}"'')
+              (zipAttrsWith (const concatLists) ([ (mapAttrs (n: v: [ v ]) cfg.systemVariables) ]))))}
+        '';
+ 
