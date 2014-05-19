@@ -1,37 +1,53 @@
 From: "Luca Bruno" <lucabru@src.gnome.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/73] gtksourceview: add 3.12.2 version and use mirror
-Date: Mon, 19 May 2014 20:24:27 +0000
-Message-ID: <2694.patch.7b33973ea5d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/73] gsettings-desktop-schemas: add 3.12.2 version and remove unused passthru
+Date: Mon, 19 May 2014 20:24:28 +0000
+Message-ID: <2694.patch.8afd77105634@nixpkgs.nixlore.dev>
 In-Reply-To: <2694@nixpkgs.nixlore.dev>
 References: <2694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2694/commits/7b33973ea5d690135f8d121f0abc74338fc15d02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2694/commits/8afd771056345babb51b941d97938421f54acd6b
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/3.12/core/gtksourceview/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../core/gsettings-desktop-schemas/default.nix    | 15 +++------------
+ 1 file changed, 3 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/3.12/core/gtksourceview/default.nix b/pkgs/desktops/gnome-3/3.12/core/gtksourceview/default.nix
-index 900bb2c922bb..a0669957af60 100644
---- a/pkgs/desktops/gnome-3/3.12/core/gtksourceview/default.nix
-+++ b/pkgs/desktops/gnome-3/3.12/core/gtksourceview/default.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/desktops/gnome-3/3.12/core/gsettings-desktop-schemas/default.nix b/pkgs/desktops/gnome-3/3.12/core/gsettings-desktop-schemas/default.nix
+index 13f357db29af..917bcd99c95f 100644
+--- a/pkgs/desktops/gnome-3/3.12/core/gsettings-desktop-schemas/default.nix
++++ b/pkgs/desktops/gnome-3/3.12/core/gsettings-desktop-schemas/default.nix
+@@ -4,27 +4,18 @@
  
  stdenv.mkDerivation rec {
-   name = "gtksourceview-${version}";
--  version = "3.10.1";
-+  version = "3.12.2";
+ 
+-  versionMajor = "3.10";
+-  versionMinor = "1";
++  versionMajor = "3.12";
++  versionMinor = "2";
+   moduleName   = "gsettings-desktop-schemas";
+ 
+   name = "${moduleName}-${versionMajor}.${versionMinor}";
  
    src = fetchurl {
--    url = "https://download.gnome.org/sources/gtksourceview/3.10/gtksourceview-${version}.tar.xz";
--    sha256 = "008bzfr1s6ywpj8c8qx7495lz9g0ziccwbxg88s0l4dl6bw49piq";
-+    url = "mirror://gnome/sources/gtksourceview/3.12/gtksourceview-${version}.tar.xz";
-+    sha256 = "62a31eee00f633d7959efb7eec44049ebd0345d670265853dcd21c057f3f30ad";
+     url = "mirror://gnome/sources/${moduleName}/${versionMajor}/${name}.tar.xz";
+-    sha256 = "04b8wy10l6pzs5928gnzaia73dz5fjlcdy39xi3mf50ajv27h8s5";
++    sha256 = "da75021e9c45a60d0a97ea3486f93444275d0ace86dbd1b97e5d09000d8c4ad1";
    };
  
-   buildInputs = [ pkgconfig atk cairo glib gtk3 pango
+   buildInputs = [ glib gobjectIntrospection ];
+ 
+   nativeBuildInputs = [ pkgconfig intltool ];
+-
+-  passthru = {
+-    doCompileSchemas = ''
+-      for pkg in "${gsettings_desktop_schemas}" "${gtk3}"; do
+-        cp -s $pkg/share/glib-2.0/schemas/*.gschema.xml $out/share/glib-2.0/schemas/
+-      done
+-      ${glib}/bin/glib-compile-schemas $out/share/glib-2.0/schemas/
+-    '';
+-  };
+ }
