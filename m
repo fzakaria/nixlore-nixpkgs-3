@@ -1,37 +1,31 @@
 From: "Luca Bruno" <lucabru@src.gnome.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 55/73] gnome-keyring: add 3.12.2 version
-Date: Mon, 19 May 2014 20:24:47 +0000
-Message-ID: <2694.patch.5637f0fbcd8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 56/73] libzapojit: use gnome mirror
+Date: Mon, 19 May 2014 20:24:48 +0000
+Message-ID: <2694.patch.02934df3ee7b@nixpkgs.nixlore.dev>
 In-Reply-To: <2694@nixpkgs.nixlore.dev>
 References: <2694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2694/commits/5637f0fbcd8f922f3e7cd99e46b57adadc24cb0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2694/commits/02934df3ee7b7e75fdaf19b2d2874b350165756a
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/3.12/core/gnome-keyring/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/desktops/gnome-3/3.12/core/libzapojit/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/desktops/gnome-3/3.12/core/gnome-keyring/default.nix b/pkgs/desktops/gnome-3/3.12/core/gnome-keyring/default.nix
-index dbb8da93c6cb..59667fe3323d 100644
---- a/pkgs/desktops/gnome-3/3.12/core/gnome-keyring/default.nix
-+++ b/pkgs/desktops/gnome-3/3.12/core/gnome-keyring/default.nix
-@@ -3,11 +3,11 @@
- , docbook_xsl_ns, docbook_xsl, gnome3 }:
- 
- stdenv.mkDerivation rec {
--  name = "gnome-keyring-3.10.1";
-+  name = "gnome-keyring-3.12.2";
+diff --git a/pkgs/desktops/gnome-3/3.12/core/libzapojit/default.nix b/pkgs/desktops/gnome-3/3.12/core/libzapojit/default.nix
+index e0e4c02c084c..5e2559899b77 100644
+--- a/pkgs/desktops/gnome-3/3.12/core/libzapojit/default.nix
++++ b/pkgs/desktops/gnome-3/3.12/core/libzapojit/default.nix
+@@ -4,7 +4,7 @@ stdenv.mkDerivation rec {
+   name = "libzapojit-0.0.3";
  
    src = fetchurl {
--    url = "mirror://gnome/sources/gnome-keyring/3.10/${name}.tar.xz";
--    sha256 = "1y6v2p14jx5h6yh14c53pd8r0r5zbmcgw8v4nxvf94kd9jliy00q";
-+    url = "mirror://gnome/sources/gnome-keyring/3.12/${name}.tar.xz";
-+    sha256 = "3bc39a42d445b82d24247a8c39eeb0eef7ecb1c8ebb8e6ec62671868be93fd4c";
+-    url = "http://ftp.acc.umu.se/pub/GNOME/core/3.10/3.10.2/sources/${name}.tar.xz";
++    url = "mirror://gnome/sources//3.10/${name}.tar.xz";
+     sha256 = "0zn3s7ryjc3k1abj4k55dr2na844l451nrg9s6cvnnhh569zj99x";
    };
  
-   buildInputs = with gnome3; [
