@@ -1,53 +1,43 @@
 From: "Luca Bruno" <lucabru@src.gnome.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/73] gsettings-desktop-schemas: add 3.12.2 version and remove unused passthru
-Date: Mon, 19 May 2014 20:24:28 +0000
-Message-ID: <2694.patch.8afd77105634@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/73] gdm: add 3.12.2 version
+Date: Mon, 19 May 2014 20:24:29 +0000
+Message-ID: <2694.patch.81b375fa5e37@nixpkgs.nixlore.dev>
 In-Reply-To: <2694@nixpkgs.nixlore.dev>
 References: <2694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2694/commits/8afd771056345babb51b941d97938421f54acd6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2694/commits/81b375fa5e37ee7c1975e3c8acff6de1d4e9db99
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../core/gsettings-desktop-schemas/default.nix    | 15 +++------------
- 1 file changed, 3 insertions(+), 12 deletions(-)
+ pkgs/desktops/gnome-3/3.12/core/gdm/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/3.12/core/gsettings-desktop-schemas/default.nix b/pkgs/desktops/gnome-3/3.12/core/gsettings-desktop-schemas/default.nix
-index 13f357db29af..917bcd99c95f 100644
---- a/pkgs/desktops/gnome-3/3.12/core/gsettings-desktop-schemas/default.nix
-+++ b/pkgs/desktops/gnome-3/3.12/core/gsettings-desktop-schemas/default.nix
-@@ -4,27 +4,18 @@
+diff --git a/pkgs/desktops/gnome-3/3.12/core/gdm/default.nix b/pkgs/desktops/gnome-3/3.12/core/gdm/default.nix
+index 3df5ab40eaf8..070f39199d79 100644
+--- a/pkgs/desktops/gnome-3/3.12/core/gdm/default.nix
++++ b/pkgs/desktops/gnome-3/3.12/core/gdm/default.nix
+@@ -1,15 +1,15 @@
+ { stdenv, fetchurl, pkgconfig, glib, itstool, libxml2, intltool, accountservice, libX11
+-, gtk, libcanberra_gtk3, pam, libtool, gobjectIntrospection }:
++, gtk, libcanberra_gtk3, pam, libtool, gobjectIntrospection, dconf }:
  
  stdenv.mkDerivation rec {
- 
--  versionMajor = "3.10";
--  versionMinor = "1";
-+  versionMajor = "3.12";
-+  versionMinor = "2";
-   moduleName   = "gsettings-desktop-schemas";
- 
-   name = "${moduleName}-${versionMajor}.${versionMinor}";
+-  name = "gdm-3.10.0.1";
++  name = "gdm-3.12.2";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${moduleName}/${versionMajor}/${name}.tar.xz";
--    sha256 = "04b8wy10l6pzs5928gnzaia73dz5fjlcdy39xi3mf50ajv27h8s5";
-+    sha256 = "da75021e9c45a60d0a97ea3486f93444275d0ace86dbd1b97e5d09000d8c4ad1";
+-    url = "mirror://gnome/sources/gdm/3.10/${name}.tar.xz";
+-    sha256 = "1rva3djas48m8w1gyv3nds3jxfkirdfl0bk30x79mizrk80456jl";
++    url = "mirror://gnome/sources/gdm/3.12/${name}.tar.xz";
++    sha256 = "cc91fff5afd2a7c3e712c960a0b60744774167dcfc16f486372e1eb3c0aa1cc4";
    };
  
-   buildInputs = [ glib gobjectIntrospection ];
+-  buildInputs = [ pkgconfig glib itstool libxml2 intltool accountservice
++  buildInputs = [ pkgconfig glib itstool libxml2 intltool accountservice dconf
+                   gobjectIntrospection libX11 gtk libcanberra_gtk3 pam libtool ];
  
-   nativeBuildInputs = [ pkgconfig intltool ];
--
--  passthru = {
--    doCompileSchemas = ''
--      for pkg in "${gsettings_desktop_schemas}" "${gtk3}"; do
--        cp -s $pkg/share/glib-2.0/schemas/*.gschema.xml $out/share/glib-2.0/schemas/
--      done
--      ${glib}/bin/glib-compile-schemas $out/share/glib-2.0/schemas/
--    '';
--  };
- }
+   meta = with stdenv.lib; {
