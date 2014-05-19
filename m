@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/73] Gnome 3.12
-Date: Mon, 19 May 2014 20:47:22 +0000
-Message-ID: <2694.c43555903@nixpkgs.nixlore.dev>
-In-Reply-To: <2694@nixpkgs.nixlore.dev>
-References: <2694@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spawn-fcgi: Add package
+Date: Mon, 19 May 2014 22:55:22 +0000
+Message-ID: <2695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2694#issuecomment-43555903
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2695
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sweet!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2695
+base-commit: 48449696895f96b5d6c831d3532fa24a914c6242
