@@ -1,26 +1,905 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "Luca Bruno" <lucabru@src.gnome.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/73] Gnome 3.12
-Date: Mon, 19 May 2014 20:23:52 +0000
-Message-ID: <2694@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/73] Branch gnome 3.12
+Date: Mon, 19 May 2014 20:23:53 +0000
+Message-ID: <2694.patch.d05fa3ccfeaf@nixpkgs.nixlore.dev>
+In-Reply-To: <2694@nixpkgs.nixlore.dev>
+References: <2694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2694/commits/d05fa3ccfeafbf81e514a82cf2f04fff2b03659b
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've updated gnome to 3.12 (in only 24 hours, awesome). I'm probably going to merge tomorrow if you don't see any problem at a first glance.
-Noteworthy changes:
-1. Moved gnome-3/\* to gnome-3/3.10, and created gnome-3/3.12
-2. New scope `pkgs.gnome3_12`.
-3. New packages (not updates): cogl_1_18, clutter_1_18, upower_99, appdata-tools, spidermonkey_24.
-4. Allow upower service to specify which upower package to use, gnome 3.12 will enforce upower 0.99.
-5. Updates that should not break: geoclue 2.0.0 -> 2.1.8, json-glib 0.16.0 -> 1.0.0
-6. New `environment.gnome3.packageSet` nixos option for specifying which gnome3 to use, e.g. `pkgs.gnome3_12`.
-7. We are enforcing python3Packages = python33Packages due to #2693 and in general because python 3.3 is more stable for now.
-8. Disabled gnome-terminal runtime migration from gconf to dconf, to drop the only gconf dependency.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/2694
-base-commit: 139608dd34414ae63e6679d34436588029d463b0
+ .../gnome-3/3.10/apps/bijiben/default.nix     |  41 ++++
+ .../gnome-3/3.10/apps/evolution/default.nix   |  48 +++++
+ .../gnome-3/3.10/apps/file-roller/default.nix |  30 +++
+ .../gnome-3/3.10/apps/gedit/default.nix       |  39 ++++
+ .../gnome-3/3.10/apps/glade/default.nix       |  37 ++++
+ .../3.10/apps/gnome-clocks/default.nix        |  41 ++++
+ .../3.10/apps/gnome-documents/default.nix     |  54 +++++
+ .../gnome-3/3.10/apps/gnome-music/default.nix |  54 +++++
+ .../3.10/apps/gnome-photos/default.nix        |  44 ++++
+ .../gnome-3/3.10/apps/seahorse/default.nix    |  41 ++++
+ .../gnome-3/3.10/core/at-spi2-atk/default.nix |  21 ++
+ .../3.10/core/at-spi2-core/default.nix        |  32 +++
+ .../gnome-3/3.10/core/baobab/default.nix      |  42 ++++
+ .../gnome-3/3.10/core/caribou/default.nix     |  27 +++
+ .../gnome-3/3.10/core/dconf/default.nix       |  28 +++
+ .../gnome-3/3.10/core/empathy/default.nix     |  56 +++++
+ .../gnome-3/3.10/core/eog/default.nix         |  31 +++
+ .../gnome-3/3.10/core/epiphany/default.nix    |  48 +++++
+ .../gnome-3/3.10/core/evince/default.nix      |  70 +++++++
+ .../core/evolution-data-server/default.nix    |  32 +++
+ .../gnome-3/3.10/core/folks/default.nix       |  40 ++++
+ .../gnome-3/3.10/core/gconf/default.nix       |  30 +++
+ .../gnome-3/3.10/core/gcr/default.nix         |  28 +++
+ .../gnome-3/3.10/core/gdm/default.nix         |  18 ++
+ .../3.10/core/geocode-glib/default.nix        |  20 ++
+ .../gnome-3/3.10/core/gjs/default.nix         |  21 ++
+ .../3.10/core/gnome-backgrounds/default.nix   |  16 ++
+ .../3.10/core/gnome-calculator/default.nix    |  36 ++++
+ .../3.10/core/gnome-common/default.nix        |  17 ++
+ .../gnome-contacts/configure_dbus_glib.patch  |  10 +
+ .../3.10/core/gnome-contacts/default.nix      |  51 +++++
+ .../gnome-contacts/fix_row_selected.patch     |  11 +
+ .../core/gnome-control-center/default.nix     |  62 ++++++
+ .../search_providers_dir.patch                |  17 ++
+ .../3.10/core/gnome-desktop/default.nix       |  27 +++
+ .../3.10/core/gnome-dictionary/default.nix    |  38 ++++
+ .../3.10/core/gnome-disk-utility/default.nix  |  42 ++++
+ .../3.10/core/gnome-font-viewer/default.nix   |  37 ++++
+ .../gnome-icon-theme-symbolic/default.nix     |  24 +++
+ .../3.10/core/gnome-icon-theme/default.nix    |  18 ++
+ .../3.10/core/gnome-icon-theme/setup-hook.sh  |  10 +
+ .../3.10/core/gnome-keyring/default.nix       |  38 ++++
+ .../gnome-3/3.10/core/gnome-menus/default.nix |  24 +++
+ .../core/gnome-online-accounts/default.nix    |  22 ++
+ .../3.10/core/gnome-online-miners/default.nix |  35 ++++
+ .../3.10/core/gnome-screenshot/default.nix    |  37 ++++
+ .../3.10/core/gnome-session/default.nix       |  30 +++
+ .../core/gnome-settings-daemon/default.nix    |  34 +++
+ .../core/gnome-shell-extensions/default.nix   |  26 +++
+ .../gnome-3/3.10/core/gnome-shell/default.nix |  48 +++++
+ .../fix_background_corruption.patch           | 147 +++++++++++++
+ .../3.10/core/gnome-system-log/default.nix    |  38 ++++
+ .../core/gnome-system-monitor/default.nix     |  38 ++++
+ .../3.10/core/gnome-terminal/default.nix      |  31 +++
+ .../core/gnome-themes-standard/default.nix    |  15 ++
+ .../3.10/core/gnome-user-docs/default.nix     |  20 ++
+ .../3.10/core/gnome-user-share/default.nix    |  52 +++++
+ .../3.10/core/grilo-plugins/default.nix       |  27 +++
+ .../gnome-3/3.10/core/grilo/default.nix       |  31 +++
+ .../gsettings-desktop-schemas/default.nix     |  30 +++
+ .../3.10/core/gtksourceview/default.nix       |  19 ++
+ .../gnome-3/3.10/core/gucharmap/default.nix   |  40 ++++
+ .../gnome-3/3.10/core/libcroco/default.nix    |  18 ++
+ .../gnome-3/3.10/core/libgdata/default.nix    |  25 +++
+ .../gnome-3/3.10/core/libgee/default.nix      |  25 +++
+ .../core/libgee/fix_introspection_paths.patch |  13 ++
+ .../3.10/core/libgnome-keyring/default.nix    |  26 +++
+ .../gnome-3/3.10/core/libgnomekbd/default.nix |  24 +++
+ .../gnome-3/3.10/core/libgweather/default.nix |  21 ++
+ .../gnome-3/3.10/core/libgxps/default.nix     |  20 ++
+ .../gnome-3/3.10/core/libpeas/default.nix     |  29 +++
+ .../gnome-3/3.10/core/libzapojit/default.nix  |  16 ++
+ .../gnome-3/3.10/core/mutter/default.nix      |  33 +++
+ .../gnome-3/3.10/core/nautilus/default.nix    |  28 +++
+ .../gnome-3/3.10/core/rest/default.nix        |  18 ++
+ .../gnome-3/3.10/core/sushi/default.nix       |  38 ++++
+ .../3.10/core/totem-pl-parser/default.nix     |  20 ++
+ .../gnome-3/3.10/core/totem/default.nix       |  49 +++++
+ .../gnome-3/3.10/core/tracker/default.nix     |  49 +++++
+ .../gnome-3/3.10/core/vino/default.nix        |  31 +++
+ .../gnome-3/3.10/core/vte/default.nix         |  35 ++++
+ .../gnome-3/3.10/core/yelp-tools/default.nix  |  22 ++
+ .../gnome-3/3.10/core/yelp-xsl/default.nix    |  23 ++
+ .../gnome-3/3.10/core/yelp/default.nix        |  36 ++++
+ .../gnome-3/3.10/core/zenity/default.nix      |  23 ++
+ pkgs/desktops/gnome-3/3.10/default.nix        | 197 +++++++++++++++++
+ .../gnome-3/3.10/desktop/rarian/default.nix   |  16 ++
+ .../gnome-3/3.10/misc/gexiv2/default.nix      |  25 +++
+ .../gnome-3/3.10/misc/gfbgraph/default.nix    |  23 ++
+ .../gnome-3/3.10/misc/gitg/default.nix        |  46 ++++
+ .../3.10/misc/gnome-tweak-tool/default.nix    |  46 ++++
+ .../gnome-tweak-tool/find_gsettings.patch     |  22 ++
+ .../gnome-3/3.10/misc/goffice/0.8.nix         |  37 ++++
+ .../gnome-3/3.10/misc/goffice/default.nix     |  36 ++++
+ .../gnome-3/3.10/misc/goffice/pcre_info.patch |  13 ++
+ .../gnome-3/3.10/misc/gtkhtml/default.nix     |  17 ++
+ .../3.10/misc/libgit2-glib/default.nix        |  21 ++
+ .../gnome-3/3.10/misc/libmediaart/default.nix |  19 ++
+ .../gnome-3/3.12/apps/bijiben/default.nix     |  41 ++++
+ .../gnome-3/3.12/apps/evolution/default.nix   |  48 +++++
+ .../gnome-3/3.12/apps/file-roller/default.nix |  30 +++
+ .../gnome-3/3.12/apps/gedit/default.nix       |  39 ++++
+ .../gnome-3/3.12/apps/glade/default.nix       |  37 ++++
+ .../3.12/apps/gnome-clocks/default.nix        |  41 ++++
+ .../3.12/apps/gnome-documents/default.nix     |  54 +++++
+ .../gnome-3/3.12/apps/gnome-music/default.nix |  54 +++++
+ .../3.12/apps/gnome-photos/default.nix        |  44 ++++
+ .../gnome-3/3.12/apps/seahorse/default.nix    |  41 ++++
+ .../gnome-3/3.12/core/at-spi2-atk/default.nix |  21 ++
+ .../3.12/core/at-spi2-core/default.nix        |  32 +++
+ .../gnome-3/3.12/core/baobab/default.nix      |  42 ++++
+ .../gnome-3/3.12/core/caribou/default.nix     |  27 +++
+ .../gnome-3/3.12/core/dconf/default.nix       |  28 +++
+ .../gnome-3/3.12/core/empathy/default.nix     |  56 +++++
+ .../gnome-3/3.12/core/eog/default.nix         |  31 +++
+ .../gnome-3/3.12/core/epiphany/default.nix    |  48 +++++
+ .../gnome-3/3.12/core/evince/default.nix      |  70 +++++++
+ .../core/evolution-data-server/default.nix    |  32 +++
+ .../gnome-3/3.12/core/folks/default.nix       |  40 ++++
+ .../gnome-3/3.12/core/gconf/default.nix       |  30 +++
+ .../gnome-3/3.12/core/gcr/default.nix         |  28 +++
+ .../gnome-3/3.12/core/gdm/default.nix         |  18 ++
+ .../3.12/core/geocode-glib/default.nix        |  20 ++
+ .../gnome-3/3.12/core/gjs/default.nix         |  21 ++
+ .../3.12/core/gnome-backgrounds/default.nix   |  16 ++
+ .../3.12/core/gnome-calculator/default.nix    |  36 ++++
+ .../3.12/core/gnome-common/default.nix        |  17 ++
+ .../gnome-contacts/configure_dbus_glib.patch  |  10 +
+ .../3.12/core/gnome-contacts/default.nix      |  51 +++++
+ .../gnome-contacts/fix_row_selected.patch     |  11 +
+ .../core/gnome-control-center/default.nix     |  62 ++++++
+ .../search_providers_dir.patch                |  17 ++
+ .../3.12/core/gnome-desktop/default.nix       |  27 +++
+ .../3.12/core/gnome-dictionary/default.nix    |  38 ++++
+ .../3.12/core/gnome-disk-utility/default.nix  |  42 ++++
+ .../3.12/core/gnome-font-viewer/default.nix   |  37 ++++
+ .../gnome-icon-theme-symbolic/default.nix     |  24 +++
+ .../3.12/core/gnome-icon-theme/default.nix    |  18 ++
+ .../3.12/core/gnome-icon-theme/setup-hook.sh  |  10 +
+ .../3.12/core/gnome-keyring/default.nix       |  38 ++++
+ .../gnome-3/3.12/core/gnome-menus/default.nix |  24 +++
+ .../core/gnome-online-accounts/default.nix    |  22 ++
+ .../3.12/core/gnome-online-miners/default.nix |  35 ++++
+ .../3.12/core/gnome-screenshot/default.nix    |  37 ++++
+ .../3.12/core/gnome-session/default.nix       |  30 +++
+ .../core/gnome-settings-daemon/default.nix    |  34 +++
+ .../core/gnome-shell-extensions/default.nix   |  26 +++
+ .../gnome-3/3.12/core/gnome-shell/default.nix |  48 +++++
+ .../fix_background_corruption.patch           | 147 +++++++++++++
+ .../3.12/core/gnome-system-log/default.nix    |  38 ++++
+ .../core/gnome-system-monitor/default.nix     |  38 ++++
+ .../3.12/core/gnome-terminal/default.nix      |  31 +++
+ .../core/gnome-themes-standard/default.nix    |  15 ++
+ .../3.12/core/gnome-user-docs/default.nix     |  20 ++
+ .../3.12/core/gnome-user-share/default.nix    |  52 +++++
+ .../3.12/core/grilo-plugins/default.nix       |  27 +++
+ .../gnome-3/3.12/core/grilo/default.nix       |  31 +++
+ .../gsettings-desktop-schemas/default.nix     |  30 +++
+ .../3.12/core/gtksourceview/default.nix       |  19 ++
+ .../gnome-3/3.12/core/gucharmap/default.nix   |  40 ++++
+ .../gnome-3/3.12/core/libcroco/default.nix    |  18 ++
+ .../gnome-3/3.12/core/libgdata/default.nix    |  25 +++
+ .../gnome-3/3.12/core/libgee/default.nix      |  25 +++
+ .../core/libgee/fix_introspection_paths.patch |  13 ++
+ .../3.12/core/libgnome-keyring/default.nix    |  26 +++
+ .../gnome-3/3.12/core/libgnomekbd/default.nix |  24 +++
+ .../gnome-3/3.12/core/libgweather/default.nix |  21 ++
+ .../gnome-3/3.12/core/libgxps/default.nix     |  20 ++
+ .../gnome-3/3.12/core/libpeas/default.nix     |  29 +++
+ .../gnome-3/3.12/core/libzapojit/default.nix  |  16 ++
+ .../gnome-3/3.12/core/mutter/default.nix      |  33 +++
+ .../gnome-3/3.12/core/nautilus/default.nix    |  28 +++
+ .../gnome-3/3.12/core/rest/default.nix        |  18 ++
+ .../gnome-3/3.12/core/sushi/default.nix       |  38 ++++
+ .../3.12/core/totem-pl-parser/default.nix     |  20 ++
+ .../gnome-3/3.12/core/totem/default.nix       |  49 +++++
+ .../gnome-3/3.12/core/tracker/default.nix     |  49 +++++
+ .../gnome-3/3.12/core/vino/default.nix        |  31 +++
+ .../gnome-3/3.12/core/vte/default.nix         |  35 ++++
+ .../gnome-3/3.12/core/yelp-tools/default.nix  |  22 ++
+ .../gnome-3/3.12/core/yelp-xsl/default.nix    |  23 ++
+ .../gnome-3/3.12/core/yelp/default.nix        |  36 ++++
+ .../gnome-3/3.12/core/zenity/default.nix      |  23 ++
+ pkgs/desktops/gnome-3/3.12/default.nix        | 198 ++++++++++++++++++
+ .../gnome-3/3.12/desktop/rarian/default.nix   |  16 ++
+ .../gnome-3/3.12/misc/gexiv2/default.nix      |  25 +++
+ .../gnome-3/3.12/misc/gfbgraph/default.nix    |  23 ++
+ .../gnome-3/3.12/misc/gitg/default.nix        |  46 ++++
+ .../3.12/misc/gnome-tweak-tool/default.nix    |  46 ++++
+ .../gnome-tweak-tool/find_gsettings.patch     |  22 ++
+ .../gnome-3/3.12/misc/goffice/0.8.nix         |  37 ++++
+ .../gnome-3/3.12/misc/goffice/default.nix     |  36 ++++
+ .../gnome-3/3.12/misc/goffice/pcre_info.patch |  13 ++
+ .../gnome-3/3.12/misc/gtkhtml/default.nix     |  17 ++
+ .../3.12/misc/libgit2-glib/default.nix        |  21 ++
+ .../gnome-3/3.12/misc/libmediaart/default.nix |  19 ++
+ .../desktops/gnome-3/apps/bijiben/default.nix |  41 ----
+ .../gnome-3/apps/evolution/default.nix        |  48 -----
+ .../gnome-3/apps/file-roller/default.nix      |  30 ---
+ pkgs/desktops/gnome-3/apps/gedit/default.nix  |  39 ----
+ pkgs/desktops/gnome-3/apps/glade/default.nix  |  37 ----
+ .../gnome-3/apps/gnome-clocks/default.nix     |  41 ----
+ .../gnome-3/apps/gnome-documents/default.nix  |  54 -----
+ .../gnome-3/apps/gnome-music/default.nix      |  54 -----
+ .../gnome-3/apps/gnome-photos/default.nix     |  44 ----
+ .../gnome-3/apps/seahorse/default.nix         |  41 ----
+ .../gnome-3/core/at-spi2-atk/default.nix      |  21 --
+ .../gnome-3/core/at-spi2-core/default.nix     |  32 ---
+ pkgs/desktops/gnome-3/core/baobab/default.nix |  42 ----
+ .../desktops/gnome-3/core/caribou/default.nix |  27 ---
+ pkgs/desktops/gnome-3/core/dconf/default.nix  |  28 ---
+ .../desktops/gnome-3/core/empathy/default.nix |  56 -----
+ pkgs/desktops/gnome-3/core/eog/default.nix    |  31 ---
+ .../gnome-3/core/epiphany/default.nix         |  48 -----
+ pkgs/desktops/gnome-3/core/evince/default.nix |  70 -------
+ .../core/evolution-data-server/default.nix    |  32 ---
+ pkgs/desktops/gnome-3/core/folks/default.nix  |  40 ----
+ pkgs/desktops/gnome-3/core/gconf/default.nix  |  30 ---
+ pkgs/desktops/gnome-3/core/gcr/default.nix    |  28 ---
+ pkgs/desktops/gnome-3/core/gdm/default.nix    |  18 --
+ .../gnome-3/core/geocode-glib/default.nix     |  20 --
+ pkgs/desktops/gnome-3/core/gjs/default.nix    |  21 --
+ .../core/gnome-backgrounds/default.nix        |  16 --
+ .../gnome-3/core/gnome-calculator/default.nix |  36 ----
+ .../gnome-3/core/gnome-common/default.nix     |  17 --
+ .../gnome-contacts/configure_dbus_glib.patch  |  10 -
+ .../gnome-3/core/gnome-contacts/default.nix   |  51 -----
+ .../gnome-contacts/fix_row_selected.patch     |  11 -
+ .../core/gnome-control-center/default.nix     |  62 ------
+ .../search_providers_dir.patch                |  17 --
+ .../gnome-3/core/gnome-desktop/default.nix    |  27 ---
+ .../gnome-3/core/gnome-dictionary/default.nix |  38 ----
+ .../core/gnome-disk-utility/default.nix       |  42 ----
+ .../core/gnome-font-viewer/default.nix        |  37 ----
+ .../gnome-icon-theme-symbolic/default.nix     |  24 ---
+ .../gnome-3/core/gnome-icon-theme/default.nix |  18 --
+ .../core/gnome-icon-theme/setup-hook.sh       |  10 -
+ .../gnome-3/core/gnome-keyring/default.nix    |  38 ----
+ .../gnome-3/core/gnome-menus/default.nix      |  24 ---
+ .../core/gnome-online-accounts/default.nix    |  22 --
+ .../core/gnome-online-miners/default.nix      |  35 ----
+ .../gnome-3/core/gnome-screenshot/default.nix |  37 ----
+ .../gnome-3/core/gnome-session/default.nix    |  30 ---
+ .../core/gnome-settings-daemon/default.nix    |  34 ---
+ .../core/gnome-shell-extensions/default.nix   |  26 ---
+ .../gnome-3/core/gnome-shell/default.nix      |  48 -----
+ .../fix_background_corruption.patch           | 147 -------------
+ .../gnome-3/core/gnome-system-log/default.nix |  38 ----
+ .../core/gnome-system-monitor/default.nix     |  38 ----
+ .../gnome-3/core/gnome-terminal/default.nix   |  31 ---
+ .../core/gnome-themes-standard/default.nix    |  15 --
+ .../gnome-3/core/gnome-user-docs/default.nix  |  20 --
+ .../gnome-3/core/gnome-user-share/default.nix |  52 -----
+ .../gnome-3/core/grilo-plugins/default.nix    |  27 ---
+ pkgs/desktops/gnome-3/core/grilo/default.nix  |  31 ---
+ .../gsettings-desktop-schemas/default.nix     |  30 ---
+ .../gnome-3/core/gtksourceview/default.nix    |  19 --
+ .../gnome-3/core/gucharmap/default.nix        |  40 ----
+ .../gnome-3/core/libcroco/default.nix         |  18 --
+ .../gnome-3/core/libgdata/default.nix         |  25 ---
+ pkgs/desktops/gnome-3/core/libgee/default.nix |  25 ---
+ .../core/libgee/fix_introspection_paths.patch |  13 --
+ .../gnome-3/core/libgnome-keyring/default.nix |  26 ---
+ .../gnome-3/core/libgnomekbd/default.nix      |  24 ---
+ .../gnome-3/core/libgweather/default.nix      |  21 --
+ .../desktops/gnome-3/core/libgxps/default.nix |  20 --
+ .../desktops/gnome-3/core/libpeas/default.nix |  29 ---
+ .../gnome-3/core/libzapojit/default.nix       |  16 --
+ pkgs/desktops/gnome-3/core/mutter/default.nix |  33 ---
+ .../gnome-3/core/nautilus/default.nix         |  28 ---
+ pkgs/desktops/gnome-3/core/rest/default.nix   |  18 --
+ pkgs/desktops/gnome-3/core/sushi/default.nix  |  38 ----
+ .../gnome-3/core/totem-pl-parser/default.nix  |  20 --
+ pkgs/desktops/gnome-3/core/totem/default.nix  |  49 -----
+ .../desktops/gnome-3/core/tracker/default.nix |  49 -----
+ pkgs/desktops/gnome-3/core/vino/default.nix   |  31 ---
+ pkgs/desktops/gnome-3/core/vte/default.nix    |  35 ----
+ .../gnome-3/core/yelp-tools/default.nix       |  22 --
+ .../gnome-3/core/yelp-xsl/default.nix         |  23 --
+ pkgs/desktops/gnome-3/core/yelp/default.nix   |  36 ----
+ pkgs/desktops/gnome-3/core/zenity/default.nix |  23 --
+ pkgs/desktops/gnome-3/default.nix             | 197 -----------------
+ .../gnome-3/desktop/rarian/default.nix        |  16 --
+ pkgs/desktops/gnome-3/misc/gexiv2/default.nix |  25 ---
+ .../gnome-3/misc/gfbgraph/default.nix         |  23 --
+ pkgs/desktops/gnome-3/misc/gitg/default.nix   |  46 ----
+ .../gnome-3/misc/gnome-tweak-tool/default.nix |  46 ----
+ .../gnome-tweak-tool/find_gsettings.patch     |  22 --
+ pkgs/desktops/gnome-3/misc/goffice/0.8.nix    |  37 ----
+ .../desktops/gnome-3/misc/goffice/default.nix |  36 ----
+ .../gnome-3/misc/goffice/pcre_info.patch      |  13 --
+ .../desktops/gnome-3/misc/gtkhtml/default.nix |  17 --
+ .../gnome-3/misc/libgit2-glib/default.nix     |  21 --
+ .../gnome-3/misc/libmediaart/default.nix      |  19 --
+ pkgs/top-level/all-packages.nix               |   6 +-
+ 295 files changed, 6628 insertions(+), 3312 deletions(-)
+ create mode 100644 pkgs/desktops/gnome-3/3.10/apps/bijiben/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/apps/evolution/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/apps/file-roller/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/apps/gedit/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/apps/glade/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/apps/gnome-clocks/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/apps/gnome-documents/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/apps/gnome-music/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/apps/gnome-photos/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/apps/seahorse/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/at-spi2-atk/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/at-spi2-core/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/baobab/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/caribou/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/dconf/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/empathy/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/eog/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/epiphany/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/evince/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/evolution-data-server/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/folks/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/gconf/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/gcr/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/gdm/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/geocode-glib/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/gjs/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/gnome-backgrounds/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/gnome-calculator/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/gnome-common/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/gnome-contacts/configure_dbus_glib.patch
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/gnome-contacts/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/gnome-contacts/fix_row_selected.patch
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/gnome-control-center/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/gnome-control-center/search_providers_dir.patch
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/gnome-desktop/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/gnome-dictionary/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/gnome-disk-utility/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/gnome-font-viewer/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/gnome-icon-theme-symbolic/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/gnome-icon-theme/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/gnome-icon-theme/setup-hook.sh
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/gnome-keyring/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/gnome-menus/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/gnome-online-accounts/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/gnome-online-miners/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/gnome-screenshot/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/gnome-session/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/gnome-settings-daemon/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/gnome-shell-extensions/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/gnome-shell/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/gnome-shell/fix_background_corruption.patch
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/gnome-system-log/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/gnome-system-monitor/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/gnome-terminal/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/gnome-themes-standard/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/gnome-user-docs/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/gnome-user-share/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/grilo-plugins/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/grilo/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/gsettings-desktop-schemas/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/gtksourceview/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/gucharmap/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/libcroco/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/libgdata/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/libgee/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/libgee/fix_introspection_paths.patch
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/libgnome-keyring/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/libgnomekbd/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/libgweather/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/libgxps/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/libpeas/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/libzapojit/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/mutter/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/nautilus/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/rest/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/sushi/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/totem-pl-parser/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/totem/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/tracker/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/vino/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/vte/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/yelp-tools/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/yelp-xsl/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/yelp/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/core/zenity/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/desktop/rarian/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/misc/gexiv2/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/misc/gfbgraph/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/misc/gitg/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/misc/gnome-tweak-tool/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/misc/gnome-tweak-tool/find_gsettings.patch
+ create mode 100644 pkgs/desktops/gnome-3/3.10/misc/goffice/0.8.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/misc/goffice/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/misc/goffice/pcre_info.patch
+ create mode 100644 pkgs/desktops/gnome-3/3.10/misc/gtkhtml/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/misc/libgit2-glib/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.10/misc/libmediaart/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/apps/bijiben/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/apps/evolution/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/apps/file-roller/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/apps/gedit/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/apps/glade/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/apps/gnome-clocks/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/apps/gnome-documents/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/apps/gnome-music/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/apps/gnome-photos/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/apps/seahorse/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/at-spi2-atk/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/at-spi2-core/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/baobab/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/caribou/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/dconf/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/empathy/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/eog/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/epiphany/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/evince/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/evolution-data-server/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/folks/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/gconf/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/gcr/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/gdm/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/geocode-glib/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/gjs/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/gnome-backgrounds/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/gnome-calculator/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/gnome-common/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/gnome-contacts/configure_dbus_glib.patch
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/gnome-contacts/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/gnome-contacts/fix_row_selected.patch
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/gnome-control-center/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/gnome-control-center/search_providers_dir.patch
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/gnome-desktop/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/gnome-dictionary/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/gnome-disk-utility/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/gnome-font-viewer/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/gnome-icon-theme-symbolic/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/gnome-icon-theme/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/gnome-icon-theme/setup-hook.sh
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/gnome-keyring/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/gnome-menus/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/gnome-online-accounts/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/gnome-online-miners/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/gnome-screenshot/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/gnome-session/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/gnome-settings-daemon/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/gnome-shell-extensions/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/gnome-shell/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/gnome-shell/fix_background_corruption.patch
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/gnome-system-log/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/gnome-system-monitor/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/gnome-terminal/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/gnome-themes-standard/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/gnome-user-docs/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/gnome-user-share/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/grilo-plugins/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/grilo/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/gsettings-desktop-schemas/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/gtksourceview/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/gucharmap/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/libcroco/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/libgdata/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/libgee/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/libgee/fix_introspection_paths.patch
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/libgnome-keyring/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/libgnomekbd/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/libgweather/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/libgxps/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/libpeas/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/libzapojit/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/mutter/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/nautilus/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/rest/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/sushi/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/totem-pl-parser/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/totem/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/tracker/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/vino/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/vte/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/yelp-tools/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/yelp-xsl/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/yelp/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/core/zenity/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/desktop/rarian/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/misc/gexiv2/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/misc/gfbgraph/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/misc/gitg/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/misc/gnome-tweak-tool/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/misc/gnome-tweak-tool/find_gsettings.patch
+ create mode 100644 pkgs/desktops/gnome-3/3.12/misc/goffice/0.8.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/misc/goffice/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/misc/goffice/pcre_info.patch
+ create mode 100644 pkgs/desktops/gnome-3/3.12/misc/gtkhtml/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/misc/libgit2-glib/default.nix
+ create mode 100644 pkgs/desktops/gnome-3/3.12/misc/libmediaart/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/apps/bijiben/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/apps/evolution/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/apps/file-roller/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/apps/gedit/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/apps/glade/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/apps/gnome-clocks/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/apps/gnome-documents/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/apps/gnome-music/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/apps/gnome-photos/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/apps/seahorse/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/at-spi2-atk/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/at-spi2-core/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/baobab/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/caribou/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/dconf/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/empathy/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/eog/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/epiphany/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/evince/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/evolution-data-server/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/folks/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/gconf/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/gcr/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/gdm/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/geocode-glib/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/gjs/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/gnome-backgrounds/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/gnome-calculator/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/gnome-common/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/gnome-contacts/configure_dbus_glib.patch
+ delete mode 100644 pkgs/desktops/gnome-3/core/gnome-contacts/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/gnome-contacts/fix_row_selected.patch
+ delete mode 100644 pkgs/desktops/gnome-3/core/gnome-control-center/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/gnome-control-center/search_providers_dir.patch
+ delete mode 100644 pkgs/desktops/gnome-3/core/gnome-desktop/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/gnome-dictionary/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/gnome-disk-utility/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/gnome-font-viewer/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/gnome-icon-theme-symbolic/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/gnome-icon-theme/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/gnome-icon-theme/setup-hook.sh
+ delete mode 100644 pkgs/desktops/gnome-3/core/gnome-keyring/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/gnome-menus/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/gnome-online-accounts/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/gnome-online-miners/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/gnome-screenshot/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/gnome-session/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/gnome-settings-daemon/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/gnome-shell-extensions/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/gnome-shell/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/gnome-shell/fix_background_corruption.patch
+ delete mode 100644 pkgs/desktops/gnome-3/core/gnome-system-log/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/gnome-system-monitor/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/gnome-terminal/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/gnome-themes-standard/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/gnome-user-docs/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/gnome-user-share/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/grilo-plugins/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/grilo/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/gsettings-desktop-schemas/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/gtksourceview/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/gucharmap/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/libcroco/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/libgdata/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/libgee/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/libgee/fix_introspection_paths.patch
+ delete mode 100644 pkgs/desktops/gnome-3/core/libgnome-keyring/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/libgnomekbd/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/libgweather/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/libgxps/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/libpeas/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/libzapojit/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/mutter/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/nautilus/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/rest/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/sushi/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/totem-pl-parser/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/totem/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/tracker/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/vino/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/vte/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/yelp-tools/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/yelp-xsl/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/yelp/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/core/zenity/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/desktop/rarian/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/misc/gexiv2/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/misc/gfbgraph/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/misc/gitg/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/misc/gnome-tweak-tool/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/misc/gnome-tweak-tool/find_gsettings.patch
+ delete mode 100644 pkgs/desktops/gnome-3/misc/goffice/0.8.nix
+ delete mode 100644 pkgs/desktops/gnome-3/misc/goffice/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/misc/goffice/pcre_info.patch
+ delete mode 100644 pkgs/desktops/gnome-3/misc/gtkhtml/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/misc/libgit2-glib/default.nix
+ delete mode 100644 pkgs/desktops/gnome-3/misc/libmediaart/default.nix
+
+[nixlore: this patch is 478198 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/desktops/gnome-3/3.10/apps/bijiben/default.nix b/pkgs/desktops/gnome-3/3.10/apps/bijiben/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/apps/evolution/default.nix b/pkgs/desktops/gnome-3/3.10/apps/evolution/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/apps/file-roller/default.nix b/pkgs/desktops/gnome-3/3.10/apps/file-roller/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/apps/gedit/default.nix b/pkgs/desktops/gnome-3/3.10/apps/gedit/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/apps/glade/default.nix b/pkgs/desktops/gnome-3/3.10/apps/glade/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/apps/gnome-clocks/default.nix b/pkgs/desktops/gnome-3/3.10/apps/gnome-clocks/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/apps/gnome-documents/default.nix b/pkgs/desktops/gnome-3/3.10/apps/gnome-documents/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/apps/gnome-music/default.nix b/pkgs/desktops/gnome-3/3.10/apps/gnome-music/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/apps/gnome-photos/default.nix b/pkgs/desktops/gnome-3/3.10/apps/gnome-photos/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/apps/seahorse/default.nix b/pkgs/desktops/gnome-3/3.10/apps/seahorse/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/at-spi2-atk/default.nix b/pkgs/desktops/gnome-3/3.10/core/at-spi2-atk/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/at-spi2-core/default.nix b/pkgs/desktops/gnome-3/3.10/core/at-spi2-core/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/baobab/default.nix b/pkgs/desktops/gnome-3/3.10/core/baobab/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/caribou/default.nix b/pkgs/desktops/gnome-3/3.10/core/caribou/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/dconf/default.nix b/pkgs/desktops/gnome-3/3.10/core/dconf/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/empathy/default.nix b/pkgs/desktops/gnome-3/3.10/core/empathy/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/eog/default.nix b/pkgs/desktops/gnome-3/3.10/core/eog/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/epiphany/default.nix b/pkgs/desktops/gnome-3/3.10/core/epiphany/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/evince/default.nix b/pkgs/desktops/gnome-3/3.10/core/evince/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/evolution-data-server/default.nix b/pkgs/desktops/gnome-3/3.10/core/evolution-data-server/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/folks/default.nix b/pkgs/desktops/gnome-3/3.10/core/folks/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/gconf/default.nix b/pkgs/desktops/gnome-3/3.10/core/gconf/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/gcr/default.nix b/pkgs/desktops/gnome-3/3.10/core/gcr/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/gdm/default.nix b/pkgs/desktops/gnome-3/3.10/core/gdm/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/geocode-glib/default.nix b/pkgs/desktops/gnome-3/3.10/core/geocode-glib/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/gjs/default.nix b/pkgs/desktops/gnome-3/3.10/core/gjs/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/gnome-backgrounds/default.nix b/pkgs/desktops/gnome-3/3.10/core/gnome-backgrounds/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/gnome-calculator/default.nix b/pkgs/desktops/gnome-3/3.10/core/gnome-calculator/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/gnome-common/default.nix b/pkgs/desktops/gnome-3/3.10/core/gnome-common/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/gnome-contacts/configure_dbus_glib.patch b/pkgs/desktops/gnome-3/3.10/core/gnome-contacts/configure_dbus_glib.patch
+diff --git a/pkgs/desktops/gnome-3/3.10/core/gnome-contacts/default.nix b/pkgs/desktops/gnome-3/3.10/core/gnome-contacts/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/gnome-contacts/fix_row_selected.patch b/pkgs/desktops/gnome-3/3.10/core/gnome-contacts/fix_row_selected.patch
+diff --git a/pkgs/desktops/gnome-3/3.10/core/gnome-control-center/default.nix b/pkgs/desktops/gnome-3/3.10/core/gnome-control-center/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/gnome-control-center/search_providers_dir.patch b/pkgs/desktops/gnome-3/3.10/core/gnome-control-center/search_providers_dir.patch
+diff --git a/pkgs/desktops/gnome-3/3.10/core/gnome-desktop/default.nix b/pkgs/desktops/gnome-3/3.10/core/gnome-desktop/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/gnome-dictionary/default.nix b/pkgs/desktops/gnome-3/3.10/core/gnome-dictionary/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/gnome-disk-utility/default.nix b/pkgs/desktops/gnome-3/3.10/core/gnome-disk-utility/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/gnome-font-viewer/default.nix b/pkgs/desktops/gnome-3/3.10/core/gnome-font-viewer/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/gnome-icon-theme-symbolic/default.nix b/pkgs/desktops/gnome-3/3.10/core/gnome-icon-theme-symbolic/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/gnome-icon-theme/default.nix b/pkgs/desktops/gnome-3/3.10/core/gnome-icon-theme/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/gnome-icon-theme/setup-hook.sh b/pkgs/desktops/gnome-3/3.10/core/gnome-icon-theme/setup-hook.sh
+diff --git a/pkgs/desktops/gnome-3/3.10/core/gnome-keyring/default.nix b/pkgs/desktops/gnome-3/3.10/core/gnome-keyring/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/gnome-menus/default.nix b/pkgs/desktops/gnome-3/3.10/core/gnome-menus/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/gnome-online-accounts/default.nix b/pkgs/desktops/gnome-3/3.10/core/gnome-online-accounts/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/gnome-online-miners/default.nix b/pkgs/desktops/gnome-3/3.10/core/gnome-online-miners/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/gnome-screenshot/default.nix b/pkgs/desktops/gnome-3/3.10/core/gnome-screenshot/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/gnome-session/default.nix b/pkgs/desktops/gnome-3/3.10/core/gnome-session/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/gnome-settings-daemon/default.nix b/pkgs/desktops/gnome-3/3.10/core/gnome-settings-daemon/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/gnome-shell-extensions/default.nix b/pkgs/desktops/gnome-3/3.10/core/gnome-shell-extensions/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/gnome-shell/default.nix b/pkgs/desktops/gnome-3/3.10/core/gnome-shell/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/gnome-shell/fix_background_corruption.patch b/pkgs/desktops/gnome-3/3.10/core/gnome-shell/fix_background_corruption.patch
+diff --git a/pkgs/desktops/gnome-3/3.10/core/gnome-system-log/default.nix b/pkgs/desktops/gnome-3/3.10/core/gnome-system-log/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/gnome-system-monitor/default.nix b/pkgs/desktops/gnome-3/3.10/core/gnome-system-monitor/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/gnome-terminal/default.nix b/pkgs/desktops/gnome-3/3.10/core/gnome-terminal/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/gnome-themes-standard/default.nix b/pkgs/desktops/gnome-3/3.10/core/gnome-themes-standard/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/gnome-user-docs/default.nix b/pkgs/desktops/gnome-3/3.10/core/gnome-user-docs/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/gnome-user-share/default.nix b/pkgs/desktops/gnome-3/3.10/core/gnome-user-share/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/grilo-plugins/default.nix b/pkgs/desktops/gnome-3/3.10/core/grilo-plugins/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/grilo/default.nix b/pkgs/desktops/gnome-3/3.10/core/grilo/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/gsettings-desktop-schemas/default.nix b/pkgs/desktops/gnome-3/3.10/core/gsettings-desktop-schemas/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/gtksourceview/default.nix b/pkgs/desktops/gnome-3/3.10/core/gtksourceview/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/gucharmap/default.nix b/pkgs/desktops/gnome-3/3.10/core/gucharmap/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/libcroco/default.nix b/pkgs/desktops/gnome-3/3.10/core/libcroco/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/libgdata/default.nix b/pkgs/desktops/gnome-3/3.10/core/libgdata/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/libgee/default.nix b/pkgs/desktops/gnome-3/3.10/core/libgee/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/libgee/fix_introspection_paths.patch b/pkgs/desktops/gnome-3/3.10/core/libgee/fix_introspection_paths.patch
+diff --git a/pkgs/desktops/gnome-3/3.10/core/libgnome-keyring/default.nix b/pkgs/desktops/gnome-3/3.10/core/libgnome-keyring/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/libgnomekbd/default.nix b/pkgs/desktops/gnome-3/3.10/core/libgnomekbd/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/libgweather/default.nix b/pkgs/desktops/gnome-3/3.10/core/libgweather/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/libgxps/default.nix b/pkgs/desktops/gnome-3/3.10/core/libgxps/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/libpeas/default.nix b/pkgs/desktops/gnome-3/3.10/core/libpeas/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/libzapojit/default.nix b/pkgs/desktops/gnome-3/3.10/core/libzapojit/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/mutter/default.nix b/pkgs/desktops/gnome-3/3.10/core/mutter/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/nautilus/default.nix b/pkgs/desktops/gnome-3/3.10/core/nautilus/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/rest/default.nix b/pkgs/desktops/gnome-3/3.10/core/rest/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/sushi/default.nix b/pkgs/desktops/gnome-3/3.10/core/sushi/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/totem-pl-parser/default.nix b/pkgs/desktops/gnome-3/3.10/core/totem-pl-parser/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/totem/default.nix b/pkgs/desktops/gnome-3/3.10/core/totem/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/tracker/default.nix b/pkgs/desktops/gnome-3/3.10/core/tracker/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/vino/default.nix b/pkgs/desktops/gnome-3/3.10/core/vino/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/vte/default.nix b/pkgs/desktops/gnome-3/3.10/core/vte/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/yelp-tools/default.nix b/pkgs/desktops/gnome-3/3.10/core/yelp-tools/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/yelp-xsl/default.nix b/pkgs/desktops/gnome-3/3.10/core/yelp-xsl/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/yelp/default.nix b/pkgs/desktops/gnome-3/3.10/core/yelp/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/core/zenity/default.nix b/pkgs/desktops/gnome-3/3.10/core/zenity/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/default.nix b/pkgs/desktops/gnome-3/3.10/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/desktop/rarian/default.nix b/pkgs/desktops/gnome-3/3.10/desktop/rarian/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/misc/gexiv2/default.nix b/pkgs/desktops/gnome-3/3.10/misc/gexiv2/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/misc/gfbgraph/default.nix b/pkgs/desktops/gnome-3/3.10/misc/gfbgraph/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/misc/gitg/default.nix b/pkgs/desktops/gnome-3/3.10/misc/gitg/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/misc/gnome-tweak-tool/default.nix b/pkgs/desktops/gnome-3/3.10/misc/gnome-tweak-tool/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/misc/gnome-tweak-tool/find_gsettings.patch b/pkgs/desktops/gnome-3/3.10/misc/gnome-tweak-tool/find_gsettings.patch
+diff --git a/pkgs/desktops/gnome-3/3.10/misc/goffice/0.8.nix b/pkgs/desktops/gnome-3/3.10/misc/goffice/0.8.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/misc/goffice/default.nix b/pkgs/desktops/gnome-3/3.10/misc/goffice/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/misc/goffice/pcre_info.patch b/pkgs/desktops/gnome-3/3.10/misc/goffice/pcre_info.patch
+diff --git a/pkgs/desktops/gnome-3/3.10/misc/gtkhtml/default.nix b/pkgs/desktops/gnome-3/3.10/misc/gtkhtml/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/misc/libgit2-glib/default.nix b/pkgs/desktops/gnome-3/3.10/misc/libgit2-glib/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.10/misc/libmediaart/default.nix b/pkgs/desktops/gnome-3/3.10/misc/libmediaart/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/apps/bijiben/default.nix b/pkgs/desktops/gnome-3/3.12/apps/bijiben/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/apps/evolution/default.nix b/pkgs/desktops/gnome-3/3.12/apps/evolution/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/apps/file-roller/default.nix b/pkgs/desktops/gnome-3/3.12/apps/file-roller/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/apps/gedit/default.nix b/pkgs/desktops/gnome-3/3.12/apps/gedit/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/apps/glade/default.nix b/pkgs/desktops/gnome-3/3.12/apps/glade/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/apps/gnome-clocks/default.nix b/pkgs/desktops/gnome-3/3.12/apps/gnome-clocks/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/apps/gnome-documents/default.nix b/pkgs/desktops/gnome-3/3.12/apps/gnome-documents/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/apps/gnome-music/default.nix b/pkgs/desktops/gnome-3/3.12/apps/gnome-music/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/apps/gnome-photos/default.nix b/pkgs/desktops/gnome-3/3.12/apps/gnome-photos/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/apps/seahorse/default.nix b/pkgs/desktops/gnome-3/3.12/apps/seahorse/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/at-spi2-atk/default.nix b/pkgs/desktops/gnome-3/3.12/core/at-spi2-atk/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/at-spi2-core/default.nix b/pkgs/desktops/gnome-3/3.12/core/at-spi2-core/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/baobab/default.nix b/pkgs/desktops/gnome-3/3.12/core/baobab/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/caribou/default.nix b/pkgs/desktops/gnome-3/3.12/core/caribou/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/dconf/default.nix b/pkgs/desktops/gnome-3/3.12/core/dconf/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/empathy/default.nix b/pkgs/desktops/gnome-3/3.12/core/empathy/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/eog/default.nix b/pkgs/desktops/gnome-3/3.12/core/eog/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/epiphany/default.nix b/pkgs/desktops/gnome-3/3.12/core/epiphany/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/evince/default.nix b/pkgs/desktops/gnome-3/3.12/core/evince/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/evolution-data-server/default.nix b/pkgs/desktops/gnome-3/3.12/core/evolution-data-server/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/folks/default.nix b/pkgs/desktops/gnome-3/3.12/core/folks/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/gconf/default.nix b/pkgs/desktops/gnome-3/3.12/core/gconf/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/gcr/default.nix b/pkgs/desktops/gnome-3/3.12/core/gcr/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/gdm/default.nix b/pkgs/desktops/gnome-3/3.12/core/gdm/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/geocode-glib/default.nix b/pkgs/desktops/gnome-3/3.12/core/geocode-glib/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/gjs/default.nix b/pkgs/desktops/gnome-3/3.12/core/gjs/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/gnome-backgrounds/default.nix b/pkgs/desktops/gnome-3/3.12/core/gnome-backgrounds/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/gnome-calculator/default.nix b/pkgs/desktops/gnome-3/3.12/core/gnome-calculator/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/gnome-common/default.nix b/pkgs/desktops/gnome-3/3.12/core/gnome-common/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/gnome-contacts/configure_dbus_glib.patch b/pkgs/desktops/gnome-3/3.12/core/gnome-contacts/configure_dbus_glib.patch
+diff --git a/pkgs/desktops/gnome-3/3.12/core/gnome-contacts/default.nix b/pkgs/desktops/gnome-3/3.12/core/gnome-contacts/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/gnome-contacts/fix_row_selected.patch b/pkgs/desktops/gnome-3/3.12/core/gnome-contacts/fix_row_selected.patch
+diff --git a/pkgs/desktops/gnome-3/3.12/core/gnome-control-center/default.nix b/pkgs/desktops/gnome-3/3.12/core/gnome-control-center/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/gnome-control-center/search_providers_dir.patch b/pkgs/desktops/gnome-3/3.12/core/gnome-control-center/search_providers_dir.patch
+diff --git a/pkgs/desktops/gnome-3/3.12/core/gnome-desktop/default.nix b/pkgs/desktops/gnome-3/3.12/core/gnome-desktop/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/gnome-dictionary/default.nix b/pkgs/desktops/gnome-3/3.12/core/gnome-dictionary/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/gnome-disk-utility/default.nix b/pkgs/desktops/gnome-3/3.12/core/gnome-disk-utility/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/gnome-font-viewer/default.nix b/pkgs/desktops/gnome-3/3.12/core/gnome-font-viewer/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/gnome-icon-theme-symbolic/default.nix b/pkgs/desktops/gnome-3/3.12/core/gnome-icon-theme-symbolic/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/gnome-icon-theme/default.nix b/pkgs/desktops/gnome-3/3.12/core/gnome-icon-theme/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/gnome-icon-theme/setup-hook.sh b/pkgs/desktops/gnome-3/3.12/core/gnome-icon-theme/setup-hook.sh
+diff --git a/pkgs/desktops/gnome-3/3.12/core/gnome-keyring/default.nix b/pkgs/desktops/gnome-3/3.12/core/gnome-keyring/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/gnome-menus/default.nix b/pkgs/desktops/gnome-3/3.12/core/gnome-menus/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/gnome-online-accounts/default.nix b/pkgs/desktops/gnome-3/3.12/core/gnome-online-accounts/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/gnome-online-miners/default.nix b/pkgs/desktops/gnome-3/3.12/core/gnome-online-miners/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/gnome-screenshot/default.nix b/pkgs/desktops/gnome-3/3.12/core/gnome-screenshot/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/gnome-session/default.nix b/pkgs/desktops/gnome-3/3.12/core/gnome-session/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/gnome-settings-daemon/default.nix b/pkgs/desktops/gnome-3/3.12/core/gnome-settings-daemon/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/gnome-shell-extensions/default.nix b/pkgs/desktops/gnome-3/3.12/core/gnome-shell-extensions/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/gnome-shell/default.nix b/pkgs/desktops/gnome-3/3.12/core/gnome-shell/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/gnome-shell/fix_background_corruption.patch b/pkgs/desktops/gnome-3/3.12/core/gnome-shell/fix_background_corruption.patch
+diff --git a/pkgs/desktops/gnome-3/3.12/core/gnome-system-log/default.nix b/pkgs/desktops/gnome-3/3.12/core/gnome-system-log/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/gnome-system-monitor/default.nix b/pkgs/desktops/gnome-3/3.12/core/gnome-system-monitor/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/gnome-terminal/default.nix b/pkgs/desktops/gnome-3/3.12/core/gnome-terminal/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/gnome-themes-standard/default.nix b/pkgs/desktops/gnome-3/3.12/core/gnome-themes-standard/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/gnome-user-docs/default.nix b/pkgs/desktops/gnome-3/3.12/core/gnome-user-docs/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/gnome-user-share/default.nix b/pkgs/desktops/gnome-3/3.12/core/gnome-user-share/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/grilo-plugins/default.nix b/pkgs/desktops/gnome-3/3.12/core/grilo-plugins/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/grilo/default.nix b/pkgs/desktops/gnome-3/3.12/core/grilo/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/gsettings-desktop-schemas/default.nix b/pkgs/desktops/gnome-3/3.12/core/gsettings-desktop-schemas/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/gtksourceview/default.nix b/pkgs/desktops/gnome-3/3.12/core/gtksourceview/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/gucharmap/default.nix b/pkgs/desktops/gnome-3/3.12/core/gucharmap/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/libcroco/default.nix b/pkgs/desktops/gnome-3/3.12/core/libcroco/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/libgdata/default.nix b/pkgs/desktops/gnome-3/3.12/core/libgdata/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/libgee/default.nix b/pkgs/desktops/gnome-3/3.12/core/libgee/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/libgee/fix_introspection_paths.patch b/pkgs/desktops/gnome-3/3.12/core/libgee/fix_introspection_paths.patch
+diff --git a/pkgs/desktops/gnome-3/3.12/core/libgnome-keyring/default.nix b/pkgs/desktops/gnome-3/3.12/core/libgnome-keyring/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/libgnomekbd/default.nix b/pkgs/desktops/gnome-3/3.12/core/libgnomekbd/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/libgweather/default.nix b/pkgs/desktops/gnome-3/3.12/core/libgweather/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/libgxps/default.nix b/pkgs/desktops/gnome-3/3.12/core/libgxps/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/libpeas/default.nix b/pkgs/desktops/gnome-3/3.12/core/libpeas/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/libzapojit/default.nix b/pkgs/desktops/gnome-3/3.12/core/libzapojit/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/mutter/default.nix b/pkgs/desktops/gnome-3/3.12/core/mutter/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/nautilus/default.nix b/pkgs/desktops/gnome-3/3.12/core/nautilus/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/rest/default.nix b/pkgs/desktops/gnome-3/3.12/core/rest/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/sushi/default.nix b/pkgs/desktops/gnome-3/3.12/core/sushi/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/totem-pl-parser/default.nix b/pkgs/desktops/gnome-3/3.12/core/totem-pl-parser/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/totem/default.nix b/pkgs/desktops/gnome-3/3.12/core/totem/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/tracker/default.nix b/pkgs/desktops/gnome-3/3.12/core/tracker/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/vino/default.nix b/pkgs/desktops/gnome-3/3.12/core/vino/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/vte/default.nix b/pkgs/desktops/gnome-3/3.12/core/vte/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/yelp-tools/default.nix b/pkgs/desktops/gnome-3/3.12/core/yelp-tools/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/yelp-xsl/default.nix b/pkgs/desktops/gnome-3/3.12/core/yelp-xsl/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/yelp/default.nix b/pkgs/desktops/gnome-3/3.12/core/yelp/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/core/zenity/default.nix b/pkgs/desktops/gnome-3/3.12/core/zenity/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/default.nix b/pkgs/desktops/gnome-3/3.12/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/desktop/rarian/default.nix b/pkgs/desktops/gnome-3/3.12/desktop/rarian/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/misc/gexiv2/default.nix b/pkgs/desktops/gnome-3/3.12/misc/gexiv2/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/misc/gfbgraph/default.nix b/pkgs/desktops/gnome-3/3.12/misc/gfbgraph/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/misc/gitg/default.nix b/pkgs/desktops/gnome-3/3.12/misc/gitg/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/misc/gnome-tweak-tool/default.nix b/pkgs/desktops/gnome-3/3.12/misc/gnome-tweak-tool/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/misc/gnome-tweak-tool/find_gsettings.patch b/pkgs/desktops/gnome-3/3.12/misc/gnome-tweak-tool/find_gsettings.patch
+diff --git a/pkgs/desktops/gnome-3/3.12/misc/goffice/0.8.nix b/pkgs/desktops/gnome-3/3.12/misc/goffice/0.8.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/misc/goffice/default.nix b/pkgs/desktops/gnome-3/3.12/misc/goffice/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/misc/goffice/pcre_info.patch b/pkgs/desktops/gnome-3/3.12/misc/goffice/pcre_info.patch
+diff --git a/pkgs/desktops/gnome-3/3.12/misc/gtkhtml/default.nix b/pkgs/desktops/gnome-3/3.12/misc/gtkhtml/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/misc/libgit2-glib/default.nix b/pkgs/desktops/gnome-3/3.12/misc/libgit2-glib/default.nix
+diff --git a/pkgs/desktops/gnome-3/3.12/misc/libmediaart/default.nix b/pkgs/desktops/gnome-3/3.12/misc/libmediaart/default.nix
+diff --git a/pkgs/desktops/gnome-3/apps/bijiben/default.nix b/pkgs/desktops/gnome-3/apps/bijiben/default.nix
+diff --git a/pkgs/desktops/gnome-3/apps/evolution/default.nix b/pkgs/desktops/gnome-3/apps/evolution/default.nix
+diff --git a/pkgs/desktops/gnome-3/apps/file-roller/default.nix b/pkgs/desktops/gnome-3/apps/file-roller/default.nix
+diff --git a/pkgs/desktops/gnome-3/apps/gedit/default.nix b/pkgs/desktops/gnome-3/apps/gedit/default.nix
+diff --git a/pkgs/desktops/gnome-3/apps/glade/default.nix b/pkgs/desktops/gnome-3/apps/glade/default.nix
+diff --git a/pkgs/desktops/gnome-3/apps/gnome-clocks/default.nix b/pkgs/desktops/gnome-3/apps/gnome-clocks/default.nix
+diff --git a/pkgs/desktops/gnome-3/apps/gnome-documents/default.nix b/pkgs/desktops/gnome-3/apps/gnome-documents/default.nix
+diff --git a/pkgs/desktops/gnome-3/apps/gnome-music/default.nix b/pkgs/desktops/gnome-3/apps/gnome-music/default.nix
+diff --git a/pkgs/desktops/gnome-3/apps/gnome-photos/default.nix b/pkgs/desktops/gnome-3/apps/gnome-photos/default.nix
+diff --git a/pkgs/desktops/gnome-3/apps/seahorse/default.nix b/pkgs/desktops/gnome-3/apps/seahorse/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/at-spi2-atk/default.nix b/pkgs/desktops/gnome-3/core/at-spi2-atk/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/at-spi2-core/default.nix b/pkgs/desktops/gnome-3/core/at-spi2-core/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/baobab/default.nix b/pkgs/desktops/gnome-3/core/baobab/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/caribou/default.nix b/pkgs/desktops/gnome-3/core/caribou/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/dconf/default.nix b/pkgs/desktops/gnome-3/core/dconf/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/empathy/default.nix b/pkgs/desktops/gnome-3/core/empathy/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/eog/default.nix b/pkgs/desktops/gnome-3/core/eog/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/epiphany/default.nix b/pkgs/desktops/gnome-3/core/epiphany/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/evince/default.nix b/pkgs/desktops/gnome-3/core/evince/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/evolution-data-server/default.nix b/pkgs/desktops/gnome-3/core/evolution-data-server/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/folks/default.nix b/pkgs/desktops/gnome-3/core/folks/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/gconf/default.nix b/pkgs/desktops/gnome-3/core/gconf/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/gcr/default.nix b/pkgs/desktops/gnome-3/core/gcr/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/gdm/default.nix b/pkgs/desktops/gnome-3/core/gdm/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/geocode-glib/default.nix b/pkgs/desktops/gnome-3/core/geocode-glib/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/gjs/default.nix b/pkgs/desktops/gnome-3/core/gjs/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/gnome-backgrounds/default.nix b/pkgs/desktops/gnome-3/core/gnome-backgrounds/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/gnome-calculator/default.nix b/pkgs/desktops/gnome-3/core/gnome-calculator/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/gnome-common/default.nix b/pkgs/desktops/gnome-3/core/gnome-common/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/gnome-contacts/configure_dbus_glib.patch b/pkgs/desktops/gnome-3/core/gnome-contacts/configure_dbus_glib.patch
+diff --git a/pkgs/desktops/gnome-3/core/gnome-contacts/default.nix b/pkgs/desktops/gnome-3/core/gnome-contacts/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/gnome-contacts/fix_row_selected.patch b/pkgs/desktops/gnome-3/core/gnome-contacts/fix_row_selected.patch
+diff --git a/pkgs/desktops/gnome-3/core/gnome-control-center/default.nix b/pkgs/desktops/gnome-3/core/gnome-control-center/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/gnome-control-center/search_providers_dir.patch b/pkgs/desktops/gnome-3/core/gnome-control-center/search_providers_dir.patch
+diff --git a/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix b/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/gnome-dictionary/default.nix b/pkgs/desktops/gnome-3/core/gnome-dictionary/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/gnome-disk-utility/default.nix b/pkgs/desktops/gnome-3/core/gnome-disk-utility/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/gnome-font-viewer/default.nix b/pkgs/desktops/gnome-3/core/gnome-font-viewer/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/gnome-icon-theme-symbolic/default.nix b/pkgs/desktops/gnome-3/core/gnome-icon-theme-symbolic/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/gnome-icon-theme/default.nix b/pkgs/desktops/gnome-3/core/gnome-icon-theme/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/gnome-icon-theme/setup-hook.sh b/pkgs/desktops/gnome-3/core/gnome-icon-theme/setup-hook.sh
+diff --git a/pkgs/desktops/gnome-3/core/gnome-keyring/default.nix b/pkgs/desktops/gnome-3/core/gnome-keyring/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/gnome-menus/default.nix b/pkgs/desktops/gnome-3/core/gnome-menus/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/gnome-online-accounts/default.nix b/pkgs/desktops/gnome-3/core/gnome-online-accounts/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/gnome-online-miners/default.nix b/pkgs/desktops/gnome-3/core/gnome-online-miners/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/gnome-screenshot/default.nix b/pkgs/desktops/gnome-3/core/gnome-screenshot/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/gnome-session/default.nix b/pkgs/desktops/gnome-3/core/gnome-session/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/gnome-settings-daemon/default.nix b/pkgs/desktops/gnome-3/core/gnome-settings-daemon/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/gnome-shell-extensions/default.nix b/pkgs/desktops/gnome-3/core/gnome-shell-extensions/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/gnome-shell/default.nix b/pkgs/desktops/gnome-3/core/gnome-shell/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/gnome-shell/fix_background_corruption.patch b/pkgs/desktops/gnome-3/core/gnome-shell/fix_background_corruption.patch
+diff --git a/pkgs/desktops/gnome-3/core/gnome-system-log/default.nix b/pkgs/desktops/gnome-3/core/gnome-system-log/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/gnome-system-monitor/default.nix b/pkgs/desktops/gnome-3/core/gnome-system-monitor/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/gnome-terminal/default.nix b/pkgs/desktops/gnome-3/core/gnome-terminal/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/gnome-themes-standard/default.nix b/pkgs/desktops/gnome-3/core/gnome-themes-standard/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/gnome-user-docs/default.nix b/pkgs/desktops/gnome-3/core/gnome-user-docs/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/gnome-user-share/default.nix b/pkgs/desktops/gnome-3/core/gnome-user-share/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/grilo-plugins/default.nix b/pkgs/desktops/gnome-3/core/grilo-plugins/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/grilo/default.nix b/pkgs/desktops/gnome-3/core/grilo/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/gsettings-desktop-schemas/default.nix b/pkgs/desktops/gnome-3/core/gsettings-desktop-schemas/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/gtksourceview/default.nix b/pkgs/desktops/gnome-3/core/gtksourceview/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/gucharmap/default.nix b/pkgs/desktops/gnome-3/core/gucharmap/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/libcroco/default.nix b/pkgs/desktops/gnome-3/core/libcroco/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/libgdata/default.nix b/pkgs/desktops/gnome-3/core/libgdata/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/libgee/default.nix b/pkgs/desktops/gnome-3/core/libgee/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/libgee/fix_introspection_paths.patch b/pkgs/desktops/gnome-3/core/libgee/fix_introspection_paths.patch
+diff --git a/pkgs/desktops/gnome-3/core/libgnome-keyring/default.nix b/pkgs/desktops/gnome-3/core/libgnome-keyring/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/libgnomekbd/default.nix b/pkgs/desktops/gnome-3/core/libgnomekbd/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/libgweather/default.nix b/pkgs/desktops/gnome-3/core/libgweather/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/libgxps/default.nix b/pkgs/desktops/gnome-3/core/libgxps/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/libpeas/default.nix b/pkgs/desktops/gnome-3/core/libpeas/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/libzapojit/default.nix b/pkgs/desktops/gnome-3/core/libzapojit/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/mutter/default.nix b/pkgs/desktops/gnome-3/core/mutter/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/nautilus/default.nix b/pkgs/desktops/gnome-3/core/nautilus/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/rest/default.nix b/pkgs/desktops/gnome-3/core/rest/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/sushi/default.nix b/pkgs/desktops/gnome-3/core/sushi/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/totem-pl-parser/default.nix b/pkgs/desktops/gnome-3/core/totem-pl-parser/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/totem/default.nix b/pkgs/desktops/gnome-3/core/totem/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/tracker/default.nix b/pkgs/desktops/gnome-3/core/tracker/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/vino/default.nix b/pkgs/desktops/gnome-3/core/vino/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/vte/default.nix b/pkgs/desktops/gnome-3/core/vte/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/yelp-tools/default.nix b/pkgs/desktops/gnome-3/core/yelp-tools/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/yelp-xsl/default.nix b/pkgs/desktops/gnome-3/core/yelp-xsl/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/yelp/default.nix b/pkgs/desktops/gnome-3/core/yelp/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/zenity/default.nix b/pkgs/desktops/gnome-3/core/zenity/default.nix
+diff --git a/pkgs/desktops/gnome-3/default.nix b/pkgs/desktops/gnome-3/default.nix
+diff --git a/pkgs/desktops/gnome-3/desktop/rarian/default.nix b/pkgs/desktops/gnome-3/desktop/rarian/default.nix
+diff --git a/pkgs/desktops/gnome-3/misc/gexiv2/default.nix b/pkgs/desktops/gnome-3/misc/gexiv2/default.nix
+diff --git a/pkgs/desktops/gnome-3/misc/gfbgraph/default.nix b/pkgs/desktops/gnome-3/misc/gfbgraph/default.nix
+diff --git a/pkgs/desktops/gnome-3/misc/gitg/default.nix b/pkgs/desktops/gnome-3/misc/gitg/default.nix
+diff --git a/pkgs/desktops/gnome-3/misc/gnome-tweak-tool/default.nix b/pkgs/desktops/gnome-3/misc/gnome-tweak-tool/default.nix
+diff --git a/pkgs/desktops/gnome-3/misc/gnome-tweak-tool/find_gsettings.patch b/pkgs/desktops/gnome-3/misc/gnome-tweak-tool/find_gsettings.patch
+diff --git a/pkgs/desktops/gnome-3/misc/goffice/0.8.nix b/pkgs/desktops/gnome-3/misc/goffice/0.8.nix
+diff --git a/pkgs/desktops/gnome-3/misc/goffice/default.nix b/pkgs/desktops/gnome-3/misc/goffice/default.nix
+diff --git a/pkgs/desktops/gnome-3/misc/goffice/pcre_info.patch b/pkgs/desktops/gnome-3/misc/goffice/pcre_info.patch
+diff --git a/pkgs/desktops/gnome-3/misc/gtkhtml/default.nix b/pkgs/desktops/gnome-3/misc/gtkhtml/default.nix
+diff --git a/pkgs/desktops/gnome-3/misc/libgit2-glib/default.nix b/pkgs/desktops/gnome-3/misc/libgit2-glib/default.nix
+diff --git a/pkgs/desktops/gnome-3/misc/libmediaart/default.nix b/pkgs/desktops/gnome-3/misc/libmediaart/default.nix
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/d05fa3ccfeafbf81e514a82cf2f04fff2b03659b.patch
