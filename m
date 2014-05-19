@@ -1,36 +1,37 @@
 From: "Luca Bruno" <lucabru@src.gnome.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/73] caribou: add 0.4.13 version
-Date: Mon, 19 May 2014 20:24:21 +0000
-Message-ID: <2694.patch.8ca85043156c@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/73] mutter: add 3.12.2 version
+Date: Mon, 19 May 2014 20:24:22 +0000
+Message-ID: <2694.patch.00e2746e9b3d@nixpkgs.nixlore.dev>
 In-Reply-To: <2694@nixpkgs.nixlore.dev>
 References: <2694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2694/commits/8ca85043156cbef81558453ce1132dfee6a3a0cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2694/commits/00e2746e9b3de1f24357d0f6b93ab7c4d71be22d
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/3.12/core/caribou/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/gnome-3/3.12/core/mutter/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/3.12/core/caribou/default.nix b/pkgs/desktops/gnome-3/3.12/core/caribou/default.nix
-index 41a997c1f714..4d2f390c0428 100644
---- a/pkgs/desktops/gnome-3/3.12/core/caribou/default.nix
-+++ b/pkgs/desktops/gnome-3/3.12/core/caribou/default.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/desktops/gnome-3/3.12/core/mutter/default.nix b/pkgs/desktops/gnome-3/3.12/core/mutter/default.nix
+index 0acfa9f36aed..aa1af1ebd556 100644
+--- a/pkgs/desktops/gnome-3/3.12/core/mutter/default.nix
++++ b/pkgs/desktops/gnome-3/3.12/core/mutter/default.nix
+@@ -4,11 +4,11 @@
  
  
  stdenv.mkDerivation rec {
--  name = "caribou-0.4.12";
-+  name = "caribou-0.4.13";
+-  name = "mutter-3.10.2";
++  name = "mutter-3.12.2";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/caribou/0.4/${name}.tar.xz";
--    sha256 = "0235sws58rg0kadxbp2nq5ha76zmhd4mr10n9qlbryf8p78qsvii";
-+    sha256 = "953ba618621fda8a828d0d797fc916dbe35990dc01d7aa99d15e5e2241ee2782";
+-    url = "mirror://gnome/sources/mutter/3.10/${name}.tar.xz";
+-    sha256 = "000iclb96mgc4rp2q0cy72nfwyfzl6avijl9nmk87f5sgyy670a3";
++    url = "mirror://gnome/sources/mutter/3.12/${name}.tar.xz";
++    sha256 = "e653cf3e8c29af8d8c086bebcaa06781c48695be949417b72278fee37fe9e173";
    };
  
-   buildInputs = with gnome3;
+   # fatal error: gio/gunixfdlist.h: No such file or directory
