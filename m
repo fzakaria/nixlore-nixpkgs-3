@@ -1,37 +1,37 @@
 From: "Luca Bruno" <lucabru@src.gnome.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/73] eog: add 3.12.2 version
-Date: Mon, 19 May 2014 20:23:57 +0000
-Message-ID: <2694.patch.7b7a9253eadb@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/73] libgnome-keyring: add 3.12.0 version
+Date: Mon, 19 May 2014 20:23:58 +0000
+Message-ID: <2694.patch.a1dbe6ba4316@nixpkgs.nixlore.dev>
 In-Reply-To: <2694@nixpkgs.nixlore.dev>
 References: <2694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2694/commits/7b7a9253eadb38988ae25b5a12a18b9ec239cca6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2694/commits/a1dbe6ba4316b3038c81804c69715271ba4ad4fe
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/3.12/core/eog/default.nix | 6 +++---
+ .../desktops/gnome-3/3.12/core/libgnome-keyring/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/3.12/core/eog/default.nix b/pkgs/desktops/gnome-3/3.12/core/eog/default.nix
-index 57f19dcaa321..8c8a49cb7ed7 100644
---- a/pkgs/desktops/gnome-3/3.12/core/eog/default.nix
-+++ b/pkgs/desktops/gnome-3/3.12/core/eog/default.nix
-@@ -3,11 +3,11 @@
- 
+diff --git a/pkgs/desktops/gnome-3/3.12/core/libgnome-keyring/default.nix b/pkgs/desktops/gnome-3/3.12/core/libgnome-keyring/default.nix
+index 28c7b80c0d4f..65d1c9d14939 100644
+--- a/pkgs/desktops/gnome-3/3.12/core/libgnome-keyring/default.nix
++++ b/pkgs/desktops/gnome-3/3.12/core/libgnome-keyring/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, glib, dbus_libs, libgcrypt, pkgconfig, intltool, gobjectIntrospection }:
  
  stdenv.mkDerivation rec {
--  name = "eog-3.10.2";
-+  name = "eog-3.12.2";
+-  name = "libgnome-keyring-3.10.1";
++  name = "libgnome-keyring-3.12.0";
  
    src = fetchurl {
--    url = "mirror://gnome/sources/eog/3.10/${name}.tar.xz";
--    sha256 = "0qs7wmn987vd0cw8w16gmb0bnda3nkcwfg1q343l4rm6kih9ik2w";
-+    url = "mirror://gnome/sources/eog/3.12/${name}.tar.xz";
-+    sha256 = "0ca8be7f20c98e9b104b2c1fa53df293e5403e6d517de845ae0f3b72777453fd";
+-    url = "mirror://gnome/sources/libgnome-keyring/3.10/${name}.tar.xz";
+-    sha256 = "0wip88r91kwx4zp6sc9b38mnlv11grgl4k2kzsd3a8x83c9g2b05";
++    url = "mirror://gnome/sources/libgnome-keyring/3.12/${name}.tar.xz";
++    sha256 = "c4c178fbb05f72acc484d22ddb0568f7532c409b0a13e06513ff54b91e947783";
    };
  
-   buildInputs = with gnome3;
+   propagatedBuildInputs = [ glib gobjectIntrospection dbus_libs libgcrypt ];
