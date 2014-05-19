@@ -1,54 +1,61 @@
 From: "Luca Bruno" <lucabru@src.gnome.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/73] gnome-terminal: add 3.12.2 version
-Date: Mon, 19 May 2014 20:24:12 +0000
-Message-ID: <2694.patch.18f39ac66077@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/73] gnome-disk-utility: add 3.12.1 version and cleanup expr
+Date: Mon, 19 May 2014 20:24:13 +0000
+Message-ID: <2694.patch.a1abb9a52599@nixpkgs.nixlore.dev>
 In-Reply-To: <2694@nixpkgs.nixlore.dev>
 References: <2694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2694/commits/18f39ac66077dcae11db26541666bafa8bd1eed5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2694/commits/a1abb9a52599b74bb8158b0c4aec4cb9c3c9f64f
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../gnome-3/3.12/core/gnome-terminal/default.nix      | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ .../3.12/core/gnome-disk-utility/default.nix       | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/3.12/core/gnome-terminal/default.nix b/pkgs/desktops/gnome-3/3.12/core/gnome-terminal/default.nix
-index 541db5720db4..2c4b838ad8b8 100644
---- a/pkgs/desktops/gnome-3/3.12/core/gnome-terminal/default.nix
-+++ b/pkgs/desktops/gnome-3/3.12/core/gnome-terminal/default.nix
-@@ -1,24 +1,27 @@
- { stdenv, fetchurl, pkgconfig, cairo, libxml2, gnome3, pango
- , gnome_doc_utils, intltool, libX11, which, gconf, libuuid
--, desktop_file_utils, itstool, ncurses, makeWrapper }:
-+, desktop_file_utils, itstool, ncurses, makeWrapper, appdata-tools }:
+diff --git a/pkgs/desktops/gnome-3/3.12/core/gnome-disk-utility/default.nix b/pkgs/desktops/gnome-3/3.12/core/gnome-disk-utility/default.nix
+index 334471c2943c..56bde211105e 100644
+--- a/pkgs/desktops/gnome-3/3.12/core/gnome-disk-utility/default.nix
++++ b/pkgs/desktops/gnome-3/3.12/core/gnome-disk-utility/default.nix
+@@ -4,11 +4,11 @@
+ , libcanberra_gtk3, libxslt, libtool, docbook_xsl, libpwquality }:
  
  stdenv.mkDerivation rec {
- 
--  versionMajor = "3.10";
-+  versionMajor = "3.12";
-   versionMinor = "2";
- 
-   name = "gnome-terminal-${versionMajor}.${versionMinor}";
+-  name = "gnome-disk-utility-3.10.0";
++  name = "gnome-disk-utility-3.12.1";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-terminal/${versionMajor}/${name}.tar.xz";
--    sha256 = "04yrk9531f373nl64jx3pczsnq7a56mj3n436jbhjp74kp12fa70";
-+    sha256 = "ea19ce610af2873d26e1e75491415e17af6a5080366db966f9220fdeea5ebecd";
+-    url = "mirror://gnome/sources/gnome-disk-utility/3.10/${name}.tar.xz";
+-    sha256 = "1amqi2bribxn8r8k8mvxh3710rmdll9963smf0v59v0iwxi3mqil";
++    url = "mirror://gnome/sources/gnome-disk-utility/3.12/${name}.tar.xz";
++    sha256 = "5994bfae57063d74be45736050cf166cda5b1600a599703240b641b39375718e";
    };
  
--  buildInputs = [ gnome3.gtk gnome3.gsettings_desktop_schemas gnome3.vte
-+  buildInputs = [ gnome3.gtk gnome3.gsettings_desktop_schemas gnome3.vte appdata-tools
-                   gnome3.dconf gnome3.gconf itstool ncurses makeWrapper ];
+   doCheck = true;
+@@ -16,19 +16,19 @@ stdenv.mkDerivation rec {
+   NIX_CFLAGS_COMPILE = "-I${gnome3.glib}/include/gio-unix-2.0";
  
-   nativeBuildInputs = [ pkgconfig intltool gnome_doc_utils which libuuid libxml2 desktop_file_utils ];
+   propagatedUserEnvPkgs = [ gnome3.gnome_themes_standard ];
+-  propagatedBuildInputs = [ gdk_pixbuf gnome3.gnome_icon_theme
+-                            librsvg udisks2 gnome3.gnome_settings_daemon
+-                            hicolor_icon_theme gnome3.gnome_icon_theme_symbolic ];
  
-+  # FIXME: enable for gnome3
-+  configureFlags = [ "--disable-search-provider" "--without-nautilus-extension" ];
-+
+   buildInputs = [ bash pkgconfig gtk3 glib intltool itstool
+                   libxslt libtool libsecret libpwquality cracklib
+                   libnotify libdvdread libcanberra_gtk3 docbook_xsl
++                  gdk_pixbuf gnome3.gnome_icon_theme
++                  librsvg udisks2 gnome3.gnome_settings_daemon
++                  hicolor_icon_theme gnome3.gnome_icon_theme_symbolic
+                   gnome3.gsettings_desktop_schemas makeWrapper libxml2 ];
+ 
    preFixup = ''
-     for f in "$out/libexec/gnome-terminal-migration" "$out/libexec/gnome-terminal-server"; do
-       wrapProgram "$f" --prefix XDG_DATA_DIRS : "$out/share:$GSETTINGS_SCHEMAS_PATH"
+     wrapProgram "$out/bin/gnome-disks" \
+       --set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE" \
+-      --prefix XDG_DATA_DIRS : "${gtk3}/share:${gnome3.gnome_themes_standard}/share:$out/share:$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH"
++      --prefix XDG_DATA_DIRS : "${gnome3.gnome_themes_standard}/share:$out/share:$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH"
+     rm $out/share/icons/hicolor/icon-theme.cache
+   '';
+ 
