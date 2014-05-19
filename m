@@ -1,15 +1,15 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "sergei-mironov" <sergei-mironov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cantata: create version 1.3.4
-Date: Mon, 19 May 2014 07:38:52 +0000
-Message-ID: <2478.c43473566@nixpkgs.nixlore.dev>
-In-Reply-To: <2478@nixpkgs.nixlore.dev>
-References: <2478@nixpkgs.nixlore.dev>
+Subject: Re: oraclejdk7: javaws can't be executed due to loader error
+Date: Mon, 19 May 2014 08:28:39 +0000
+Message-ID: <2523.c43477069@nixpkgs.nixlore.dev>
+In-Reply-To: <2523@nixpkgs.nixlore.dev>
+References: <2523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2478#issuecomment-43473566
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2523#issuecomment-43477069
+X-GitHub-Login: sergei-mironov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently I screwed up somewhere with `cd` and it doesn't build on hydra, I'll fix it up later today hopefully.
+Thanks! I confirm that the patch from https://github.com/NixOS/nixpkgs/pull/2610 fixes the problem with oraclejdk7
