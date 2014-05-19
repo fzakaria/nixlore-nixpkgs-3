@@ -1,42 +1,37 @@
 From: "Luca Bruno" <lethalman88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 70/73] gfbgraph: 0.2 -> 0.2.2
-Date: Mon, 19 May 2014 20:25:02 +0000
-Message-ID: <2694.patch.c334a850731f@nixpkgs.nixlore.dev>
+Subject: [PATCH 71/73] gnome-photos: add 3.12.1 version
+Date: Mon, 19 May 2014 20:25:03 +0000
+Message-ID: <2694.patch.6a62b890b387@nixpkgs.nixlore.dev>
 In-Reply-To: <2694@nixpkgs.nixlore.dev>
 References: <2694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2694/commits/c334a850731f8aee02284c02ef157a5ecc4a8d12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2694/commits/6a62b890b3877b7c556b9ffe3a8acca4a5ad4e15
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/3.12/misc/gfbgraph/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/desktops/gnome-3/3.12/apps/gnome-photos/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/3.12/misc/gfbgraph/default.nix b/pkgs/desktops/gnome-3/3.12/misc/gfbgraph/default.nix
-index ee8259af8d61..d36534f0d32f 100644
---- a/pkgs/desktops/gnome-3/3.12/misc/gfbgraph/default.nix
-+++ b/pkgs/desktops/gnome-3/3.12/misc/gfbgraph/default.nix
-@@ -2,15 +2,15 @@
- , gnome3, libsoup, json_glib }:
+diff --git a/pkgs/desktops/gnome-3/3.12/apps/gnome-photos/default.nix b/pkgs/desktops/gnome-3/3.12/apps/gnome-photos/default.nix
+index 68d4e3690f9a..17ed92da8707 100644
+--- a/pkgs/desktops/gnome-3/3.12/apps/gnome-photos/default.nix
++++ b/pkgs/desktops/gnome-3/3.12/apps/gnome-photos/default.nix
+@@ -5,11 +5,11 @@
+ , gnome3, librsvg, gdk_pixbuf, libexif }:
  
  stdenv.mkDerivation rec {
--  name = "gfbgraph-0.2";
-+  name = "gfbgraph-0.2.2";
+-  name = "gnome-photos-3.10.2";
++  name = "gnome-photos-3.12.1";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gfbgraph/0.2/${name}.tar.xz";
--    sha256 = "534ca84920445b9d89e2480348eedde3ce950db3628ae0a79703e8f2d52fa724";
-+    sha256 = "66c7b1c951863565c179d0b4b5207f27b3b36f80afed9f6a9acfc5fc3ae775d4";
+-    url = "mirror://gnome/sources/gnome-photos/3.10/${name}.tar.xz";
+-    sha256 = "820503c26a0f829682dd46653e8f0850ac687aba42728ac74350ba8406e80975";
++    url = "mirror://gnome/sources/gnome-photos/3.12/${name}.tar.xz";
++    sha256 = "077cc6c2ae28680457fba435a22184e25f3a60a6fbe1901a75e42f6f6136538f";
    };
  
--  buildInputs = [ pkgconfig glib libsoup gnome3.gnome_online_accounts
--                  json_glib gnome3.rest ];
-+  buildInputs = [ pkgconfig glib gnome3.gnome_online_accounts ];
-+  propagatedBuildInputs = [ libsoup json_glib gnome3.rest ];
- 
-   enableParallelBuilding = true;
- 
+   doCheck = true;
