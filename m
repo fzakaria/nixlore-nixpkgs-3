@@ -1,38 +1,50 @@
 From: "Luca Bruno" <lucabru@src.gnome.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 49/73] at-spi2-atk: add 2.12.1 version
-Date: Mon, 19 May 2014 20:24:41 +0000
-Message-ID: <2694.patch.2246827de151@nixpkgs.nixlore.dev>
+Subject: [PATCH 50/73] vino: add 3.12.0 version
+Date: Mon, 19 May 2014 20:24:42 +0000
+Message-ID: <2694.patch.3de0ba8a3e6f@nixpkgs.nixlore.dev>
 In-Reply-To: <2694@nixpkgs.nixlore.dev>
 References: <2694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2694/commits/2246827de15138da95f8a287eaa4cf041b5e0b7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2694/commits/3de0ba8a3e6f62dfb9fe628f90810fc01cc52ead
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/3.12/core/at-spi2-atk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/gnome-3/3.12/core/vino/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/3.12/core/at-spi2-atk/default.nix b/pkgs/desktops/gnome-3/3.12/core/at-spi2-atk/default.nix
-index fc0c4f2a6bc0..416a33b09a24 100644
---- a/pkgs/desktops/gnome-3/3.12/core/at-spi2-atk/default.nix
-+++ b/pkgs/desktops/gnome-3/3.12/core/at-spi2-atk/default.nix
-@@ -3,13 +3,13 @@
+diff --git a/pkgs/desktops/gnome-3/3.12/core/vino/default.nix b/pkgs/desktops/gnome-3/3.12/core/vino/default.nix
+index 65668dce6a20..2318e68930e0 100644
+--- a/pkgs/desktops/gnome-3/3.12/core/vino/default.nix
++++ b/pkgs/desktops/gnome-3/3.12/core/vino/default.nix
+@@ -3,12 +3,12 @@
  
  stdenv.mkDerivation rec {
-   versionMajor = "2.12";
--  versionMinor = "0";
-+  versionMinor = "1";
-   moduleName   = "at-spi2-atk";
-   name = "${moduleName}-${versionMajor}.${versionMinor}";
+   name = "vino-${versionMajor}.${versionMinor}";
+-  versionMajor = "3.10";
+-  versionMinor = "1";
++  versionMajor = "3.12";
++  versionMinor = "0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${moduleName}/${versionMajor}/${name}.tar.xz";
--    sha256 = "0crn3k6qvn6fjvgm68dj5ska1ppfgmdkaia2db1jp0b9y74nfm1v";
-+    sha256 = "5fa9c527bdec028e06797563cd52d49bcf06f638549df983424d88db89bb1336";
+     url = "mirror://gnome/sources/vino/${versionMajor}/${name}.tar.xz";
+-    sha256 = "0imyvz96b7kikikwxn1r5sfxwmi40523nd66gp9hrl23gik0vwgs";
++    sha256 = "86c9d8b60d79982e4488815db0d441c398e011ad8262659789afecc97a01ca5b";
    };
  
-   buildInputs = [ python pkgconfig popt atk libX11 libICE xlibs.libXtst libXi
+   doCheck = true;
+@@ -16,9 +16,8 @@ stdenv.mkDerivation rec {
+   buildInputs = [ gtk3 intltool glib libsoup pkgconfig libnotify file makeWrapper ];
+ 
+   preFixup = ''
+-    for f in "$out/bin/vino-passwd" "$out/libexec/vino-server"; do
+-      wrapProgram $f --prefix XDG_DATA_DIRS : "${gtk3}/share:$out/share:$GSETTINGS_SCHEMAS_PATH"
+-    done
++    wrapProgram "$out/libexec/vino-server" \
++      --prefix XDG_DATA_DIRS : "$out/share:$GSETTINGS_SCHEMAS_PATH"
+   '';
+ 
+   meta = with stdenv.lib; {
