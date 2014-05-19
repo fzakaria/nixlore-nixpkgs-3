@@ -1,30 +1,15 @@
-From: "Joel Taylor" <me@joelt.io>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] add me to maintainers
-Date: Mon, 19 May 2014 03:53:36 +0000
-Message-ID: <2691.patch.d56dcb50f476@nixpkgs.nixlore.dev>
-In-Reply-To: <2691@nixpkgs.nixlore.dev>
-References: <2691@nixpkgs.nixlore.dev>
+Subject: Re: su inside tmux window: pam_authenticate: Error in service module
+Date: Mon, 19 May 2014 04:37:13 +0000
+Message-ID: <2686.c43465516@nixpkgs.nixlore.dev>
+In-Reply-To: <2686@nixpkgs.nixlore.dev>
+References: <2686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2691/commits/d56dcb50f4764c84ec2309ba12978bd71adcd950
-X-GitHub-Login: pikajude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2686#issuecomment-43465516
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/maintainers.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index 80d0bed23dce..0bd99856463a 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -43,6 +43,7 @@
-   iElectric = "Domen Kozar <domen@dev.si>";
-   iyzsong = "Song Wenwu <iyzsong@gmail.com>";
-   jcumming = "Jack Cummings <jack@mudshark.org>";
-+  joelteon = "Joel Taylor <me@joelt.io>";
-   jwiegley = "John Wiegley <johnw@newartisans.com>";
-   kkallio = "Karn Kallio <tierpluspluslists@gmail.com>";
-   ktosiek = "Tomasz Kontusz <tomasz.kontusz@gmail.com>";
+@lethalman I did a `sudo su` after opening `tmux`, but I'm not seeing this problem. If you'll provide me some paths, I'll share my configuration so we can see what (if anything) differs.
