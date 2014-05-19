@@ -1,15 +1,15 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixos cannot be installed because whois 5.1.1 no longer exists
-Date: Mon, 19 May 2014 04:47:46 +0000
-Message-ID: <2652.c43465834@nixpkgs.nixlore.dev>
-In-Reply-To: <2652@nixpkgs.nixlore.dev>
-References: <2652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix mkpasswd: use the git repository
+Date: Mon, 19 May 2014 05:12:11 +0000
+Message-ID: <2673.c43466590@nixpkgs.nixlore.dev>
+In-Reply-To: <2673@nixpkgs.nixlore.dev>
+References: <2673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2652#issuecomment-43465834
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2673#issuecomment-43466590
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My proposed solution: #2673
+Ping @thoughtpolice @vcunat
