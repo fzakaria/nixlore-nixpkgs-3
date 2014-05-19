@@ -1,31 +1,15 @@
-From: "Kirill Elagin" <kirelagin@gmail.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pam_env doesn't need the `export` keyword
-Date: Mon, 19 May 2014 09:19:04 +0000
-Message-ID: <2692.patch.0d62a0907904@nixpkgs.nixlore.dev>
-In-Reply-To: <2692@nixpkgs.nixlore.dev>
-References: <2692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos default channel: use http instead of https
+Date: Mon, 19 May 2014 09:20:32 +0000
+Message-ID: <2688.c43481220@nixpkgs.nixlore.dev>
+In-Reply-To: <2688@nixpkgs.nixlore.dev>
+References: <2688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2692/commits/0d62a0907904d6cc4954e0f971418f847a9c6930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2688#issuecomment-43481220
 X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/config/system-environment.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/config/system-environment.nix b/nixos/modules/config/system-environment.nix
-index 73edd6fa6e92..b30c4e064750 100644
---- a/nixos/modules/config/system-environment.nix
-+++ b/nixos/modules/config/system-environment.nix
-@@ -47,7 +47,7 @@ in
-     system.build.pamEnvironment = pkgs.writeText "pam-environment"
-        ''
-          ${concatStringsSep "\n" (
--           (mapAttrsToList (n: v: ''export ${n}="${concatStringsSep ":" v}"'')
-+           (mapAttrsToList (n: v: ''${n}="${concatStringsSep ":" v}"'')
-              (zipAttrsWith (const concatLists) ([ (mapAttrs (n: v: [ v ]) cfg.systemVariables) ]))))}
-        '';
- 
+The issue is that `curl` needs a CA bundle to verify the server certificate and it takes it from env `CURL_CA_BUNDLE` which is unset when doing `sudo`. Running `curl` without `--silent` (as `nix-channel` does) is enough to see the error ;).
