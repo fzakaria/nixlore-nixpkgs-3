@@ -1,24 +1,25 @@
-From: "madjar" <madjar@users.noreply.github.com>
+From: "sergei-mironov" <sergei-mironov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: Fixed tab completion with sudo
-Date: Tue, 20 May 2014 15:18:30 +0000
-Message-ID: <2705.c43640020@nixpkgs.nixlore.dev>
-In-Reply-To: <2705@nixpkgs.nixlore.dev>
-References: <2705@nixpkgs.nixlore.dev>
+Subject: nix-shell issues 'closeNest: command not found' error
+Date: Tue, 20 May 2014 16:12:25 +0000
+Message-ID: <2707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2705#issuecomment-43640020
-X-GitHub-Login: madjar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2707
+X-GitHub-Login: sergei-mironov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, this is the file I'm patching:
+It happens with the following command
 
 ```
-function __fish_complete_subcommand_root -d "Run the __fish_complete_subcommand function using a PATH containing /sbin and /usr/sbin"
-    set -lx PATH /sbin /usr/sbin $PATH
-    __fish_complete_subcommand $argv
-end
+$ nix-shell $NIX_DEV_ROOT/nixpkgs -A eduke32
+warning: you did not specify `--add-root'; the result might be removed by the garbage collector
+bash: /nix/store/rgj23n50svi8vrmrmjmjhrabnviq3ki6-eduke32-20130303-3542/lib/eduke32-20130303-3542/gdk-pixbuf/loaders.cache: Permission denied
+closeNest: command not found
 ```
 
-It introduces /sbin and /usr/sbin while it should not. If you think introducing ~/.nix-profile is probematic, I think I can just remove that line, because all sbin folders are already in my path anyway.
+My development branch has a base commit of 562f937d2123d98d200e8b62bc0c41a5c69843c6
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/2707
