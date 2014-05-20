@@ -1,44 +1,47 @@
-From: "Chris Farmiloe" <chrisfarms@gmail.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Add enablePHP convinence option to services.httpd module to mimic subservices option and resolve #2699
-Date: Tue, 20 May 2014 09:53:33 +0000
-Message-ID: <2700.patch.cdfdee37bbe6@nixpkgs.nixlore.dev>
-In-Reply-To: <2700@nixpkgs.nixlore.dev>
-References: <2700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/73] Gnome 3.12
+Date: Tue, 20 May 2014 10:01:25 +0000
+Message-ID: <2694.c43607189@nixpkgs.nixlore.dev>
+In-Reply-To: <2694@nixpkgs.nixlore.dev>
+References: <2694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2700/commits/cdfdee37bbe6da922ec92726d3ae4ef375029b13
-X-GitHub-Login: chrisfarms
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2694#issuecomment-43607189
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../modules/services/web-servers/apache-httpd/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+I have a problem with this branch that seems related to some misunderstanding of newScope and merging of options on my side. Set this in the configuration.nix:
 
-diff --git a/nixos/modules/services/web-servers/apache-httpd/default.nix b/nixos/modules/services/web-servers/apache-httpd/default.nix
-index 75ec6671d156..7b06c73523e7 100644
---- a/nixos/modules/services/web-servers/apache-httpd/default.nix
-+++ b/nixos/modules/services/web-servers/apache-httpd/default.nix
-@@ -387,7 +387,7 @@ let
-   '';
- 
- 
--  enablePHP = any (svc: svc.enablePHP) allSubservices;
-+  enablePHP = mainCfg.enablePHP || any (svc: svc.enablePHP) allSubservices;
- 
- 
-   # Generate the PHP configuration file.  Should probably be factored
-@@ -531,6 +531,12 @@ in
-         '';
-       };
- 
-+      enablePHP = mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = "Whether to enable the PHP module.";
-+      };
-+
-       phpOptions = mkOption {
-         type = types.lines;
-         default = "";
+```
+  services.xserver = {
+    enable = true;
+    displayManager.lightdm.enable = true;
+    desktopManager.gnome3.enable = true;
+  };
+
+  environment.gnome3.packageSet = pkgs.gnome3_12;
+```
+
+With nixos-rebuild you get:
+
+```
+building the system configuration...
+error: Package ‘python3.3-pyspotify-1.11’ in ‘/home/lethal/nixpkgs/pkgs/top-level/python-packages.nix:8920’ has an unfree license, refusing to evaluate. You can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this. If you use Nix standalone, you can add
+  { allowUnfree = true; }
+to ~/.nixpkgs/config.nix or pass
+  --arg config '{ allowUnfree = true; }'
+on the command line.
+(use `--show-trace' to show detailed location information)
+```
+
+This is related to `python3Packages = python33Packages;` here: https://github.com/lethalman/nixpkgs/blob/08e46e4669686bf5cb2366b5e7ef1dd998885855/pkgs/desktops/gnome-3/3.12/default.nix#L12
+
+In fact, setting `python3Packages = python33Packages;` in all-packages.nix does not raise this problem.
+
+Also note that the closure of the drvs in nixos-rebuild dry-run when allowing unfree packages does not contain any reference to spotify.
+
+Also note that nix-build of nixos/tests/gnome3_12.nix does not raise the problem either.
