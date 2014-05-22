@@ -1,30 +1,28 @@
-From: "Luca Bruno" <lethalman88@gmail.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix udisks service, since now /media is not created on activation
-Date: Thu, 22 May 2014 10:01:57 +0000
-Message-ID: <2716.patch.5597ae13960e@nixpkgs.nixlore.dev>
-In-Reply-To: <2716@nixpkgs.nixlore.dev>
-References: <2716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix mkpasswd: use the git repository
+Date: Thu, 22 May 2014 10:10:33 +0000
+Message-ID: <2673.c43869839@nixpkgs.nixlore.dev>
+In-Reply-To: <2673@nixpkgs.nixlore.dev>
+References: <2673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2716/commits/5597ae13960e155a65848c1d5c2fbe591e1f14bb
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2673#issuecomment-43869839
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/hardware/udisks.nix | 1 +
- 1 file changed, 1 insertion(+)
+Backporting is fine, but in the meantime I've added the whois tarball to the tarballs mirror, so it should now work:
 
-diff --git a/nixos/modules/services/hardware/udisks.nix b/nixos/modules/services/hardware/udisks.nix
-index c9d11bcfc687..06d0d5a82dd9 100644
---- a/nixos/modules/services/hardware/udisks.nix
-+++ b/nixos/modules/services/hardware/udisks.nix
-@@ -36,6 +36,7 @@ with lib;
- 
-     system.activationScripts.udisks =
-       ''
-+        mkdir -m 0755 -p /media
-         mkdir -m 0755 -p /var/lib/udisks
-       '';
- 
+```
+$ nix-build -A mkpasswd.src
+these derivations will be built:
+  /nix/store/ysgg68pnslv6iq60m36xmpwwgw1w4h19-whois_5.1.1.tar.xz.drv
+building path(s) `/nix/store/1iphd9dcnb4ddigh1vln2hbxy56y0s82-whois_5.1.1.tar.xz'
+
+trying http://tarballs.nixos.org/sha256/0i06a9mb9qcq272782mg6dffv3k7bqkw4cdr31yrc0s6jqylryv9
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100 73832  100 73832    0     0   677k      0 --:--:-- --:--:-- --:--:--  680k
+/nix/store/1iphd9dcnb4ddigh1vln2hbxy56y0s82-whois_5.1.1.tar.xz
+```
