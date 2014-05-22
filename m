@@ -1,51 +1,55 @@
 From: "Mateusz Kowalczyk" <fuuzetsu@fuuzetsu.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] setlocale: 0.0.3
-Date: Thu, 22 May 2014 21:48:48 +0000
-Message-ID: <2722.patch.f8ae62a8d033@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] wcwidth: 0.0.2
+Date: Thu, 22 May 2014 21:48:49 +0000
+Message-ID: <2722.patch.cb2cf60a14d2@nixpkgs.nixlore.dev>
 In-Reply-To: <2722@nixpkgs.nixlore.dev>
 References: <2722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2722/commits/f8ae62a8d033a77cbf9996c3c44cf3b2e35af5ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2722/commits/cb2cf60a14d2cfdaf120434e35ca7d91f5bd2dd6
 X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/haskell/setlocale/default.nix          | 12 ++++++++++++
- pkgs/top-level/haskell-packages.nix                  |  2 ++
- 2 files changed, 14 insertions(+)
- create mode 100644 pkgs/development/libraries/haskell/setlocale/default.nix
+ .../libraries/haskell/wcwidth/default.nix        | 16 ++++++++++++++++
+ pkgs/top-level/haskell-packages.nix              |  2 ++
+ 2 files changed, 18 insertions(+)
+ create mode 100644 pkgs/development/libraries/haskell/wcwidth/default.nix
 
-diff --git a/pkgs/development/libraries/haskell/setlocale/default.nix b/pkgs/development/libraries/haskell/setlocale/default.nix
+diff --git a/pkgs/development/libraries/haskell/wcwidth/default.nix b/pkgs/development/libraries/haskell/wcwidth/default.nix
 new file mode 100644
-index 000000000000..09ffc7159a4a
+index 000000000000..0307642f62ba
 --- /dev/null
-+++ b/pkgs/development/libraries/haskell/setlocale/default.nix
-@@ -0,0 +1,12 @@
-+{ cabal }:
++++ b/pkgs/development/libraries/haskell/wcwidth/default.nix
+@@ -0,0 +1,16 @@
++{ cabal, attoparsec, setlocale, utf8String }:
 +
 +cabal.mkDerivation (self: {
-+  pname = "setlocale";
-+  version = "0.0.3";
-+  sha256 = "08pd20ibmslr94p52rn6x9w3swn9jy7vjlvxzw29h8dlqgmvcrjl";
++  pname = "wcwidth";
++  version = "0.0.2";
++  sha256 = "1n1fq7v64b59ajf5g50iqj9sa34wm7s2j3viay0kxpmvlcv8gipz";
++  isLibrary = true;
++  isExecutable = true;
++  buildDepends = [ attoparsec setlocale utf8String ];
 +  meta = {
-+    description = "A Haskell interface to setlocale()";
-+    license = self.stdenv.lib.licenses.publicDomain;
++    homepage = "http://github.com/solidsnack/wcwidth/";
++    description = "Native wcwidth";
++    license = self.stdenv.lib.licenses.bsd3;
 +    platforms = self.ghc.meta.platforms;
 +  };
 +})
 diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index 9c33cb8ff479..58a161e87603 100644
+index 58a161e87603..ea50057569c6 100644
 --- a/pkgs/top-level/haskell-packages.nix
 +++ b/pkgs/top-level/haskell-packages.nix
-@@ -1876,6 +1876,8 @@ self : let callPackage = x : y : modifyPrio (newScope self x y); in
+@@ -2353,6 +2353,8 @@ self : let callPackage = x : y : modifyPrio (newScope self x y); in
  
-   setenv = callPackage ../development/libraries/haskell/setenv {};
+   warpTls = callPackage ../development/libraries/haskell/warp-tls {};
  
-+  setlocale = callPackage ../development/libraries/haskell/setlocale {};
++  wcwidth = callPackage ../development/libraries/haskell/wcwidth {};
 +
-   shelly = callPackage ../development/libraries/haskell/shelly {};
+   webRoutes = callPackage ../development/libraries/haskell/web-routes {};
  
-   simpleReflect = callPackage ../development/libraries/haskell/simple-reflect {};
+   webRoutesBoomerang = callPackage ../development/libraries/haskell/web-routes-boomerang {};
