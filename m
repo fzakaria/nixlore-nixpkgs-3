@@ -1,15 +1,21 @@
-From: "christianlask" <christianlask@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Added xmobar with all_extensions enabled.
-Date: Fri, 23 May 2014 14:26:35 +0000
-Message-ID: <2728.c44015439@nixpkgs.nixlore.dev>
-In-Reply-To: <2728@nixpkgs.nixlore.dev>
-References: <2728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] transmission: Update from 2.82 -> 2.83 + fixes
+Date: Fri, 23 May 2014 14:58:39 +0000
+Message-ID: <2719.c44021004@nixpkgs.nixlore.dev>
+In-Reply-To: <2719@nixpkgs.nixlore.dev>
+References: <2719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2728#issuecomment-44015439
-X-GitHub-Login: christianlask
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2719#issuecomment-44021004
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd like that idea and thought about it, too. However, I am currently not knowledgeable enough to implement that. ;) I might try, though.
+1. mai 2014 09:56 skrev "Vladimír Čunát" notifications@github.com
+   følgende:
+   >
+   > IMO from the point of view of master it's just a "single" merge commit
+   (standard feature branch style).
+
+True. But I was thinking more about git bisect and cherry-picking.
