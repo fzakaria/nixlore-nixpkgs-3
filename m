@@ -1,53 +1,103 @@
 From: "Mateusz Kowalczyk" <fuuzetsu@fuuzetsu.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] minioperational: 0.4.3
-Date: Fri, 23 May 2014 05:47:42 +0000
-Message-ID: <2725.patch.099f7d5620ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] free-game: 1.0.5, 1.1
+Date: Fri, 23 May 2014 05:47:43 +0000
+Message-ID: <2725.patch.7943355954f9@nixpkgs.nixlore.dev>
 In-Reply-To: <2725@nixpkgs.nixlore.dev>
 References: <2725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2725/commits/099f7d5620eeea80bdfced5429761c80e3f72d6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2725/commits/7943355954f9a9f874356f7f51f3114989894337
 X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/haskell/minioperational/default.nix  | 14 ++++++++++++++
- pkgs/top-level/haskell-packages.nix                |  2 ++
- 2 files changed, 16 insertions(+)
- create mode 100644 pkgs/development/libraries/haskell/minioperational/default.nix
+ .../libraries/haskell/free-game/1.0.5.nix     | 22 +++++++++++++++++++
+ .../libraries/haskell/free-game/1.1.nix       | 22 +++++++++++++++++++
+ pkgs/top-level/haskell-packages.nix           | 10 +++++++--
+ 3 files changed, 52 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/libraries/haskell/free-game/1.0.5.nix
+ create mode 100644 pkgs/development/libraries/haskell/free-game/1.1.nix
 
-diff --git a/pkgs/development/libraries/haskell/minioperational/default.nix b/pkgs/development/libraries/haskell/minioperational/default.nix
+diff --git a/pkgs/development/libraries/haskell/free-game/1.0.5.nix b/pkgs/development/libraries/haskell/free-game/1.0.5.nix
 new file mode 100644
-index 000000000000..99cae442c3bb
+index 000000000000..2ebec4c71535
 --- /dev/null
-+++ b/pkgs/development/libraries/haskell/minioperational/default.nix
-@@ -0,0 +1,14 @@
-+{ cabal, transformers }:
++++ b/pkgs/development/libraries/haskell/free-game/1.0.5.nix
+@@ -0,0 +1,22 @@
++{ cabal, boundingboxes, colors, controlBool, filepath, free
++, freetype2, GLFWb, hashable, JuicyPixels, JuicyPixelsUtil, lens
++, linear, mtl, OpenGL, OpenGLRaw, random, reflection, transformers
++, vector, void
++}:
 +
 +cabal.mkDerivation (self: {
-+  pname = "minioperational";
-+  version = "0.4.3";
-+  sha256 = "09z8536q0cc09iack6s8fghgrc5f3syq3sxf2cnai3rcfaqix86p";
-+  buildDepends = [ transformers ];
++  pname = "free-game";
++  version = "1.0.5";
++  sha256 = "048hmb4zbn67ycdwy7alhfakdyv405ck79bzrxv2ra6w1v5b3yvf";
++  buildDepends = [
++    boundingboxes colors controlBool filepath free freetype2 GLFWb
++    hashable JuicyPixels JuicyPixelsUtil lens linear mtl OpenGL
++    OpenGLRaw random reflection transformers vector void
++  ];
 +  meta = {
-+    homepage = "https://github.com/fumieval/minioperational";
-+    description = "fast and simple operational monad";
++    homepage = "https://github.com/fumieval/free-game";
++    description = "Create games for free";
++    license = self.stdenv.lib.licenses.bsd3;
++    platforms = self.ghc.meta.platforms;
++  };
++})
+diff --git a/pkgs/development/libraries/haskell/free-game/1.1.nix b/pkgs/development/libraries/haskell/free-game/1.1.nix
+new file mode 100644
+index 000000000000..132e06bd96ba
+--- /dev/null
++++ b/pkgs/development/libraries/haskell/free-game/1.1.nix
+@@ -0,0 +1,22 @@
++{ cabal, boundingboxes, colors, controlBool, filepath, free
++, freetype2, GLFWb, hashable, JuicyPixels, JuicyPixelsUtil, lens
++, linear, mtl, OpenGL, OpenGLRaw, random, reflection, transformers
++, vector, void
++}:
++
++cabal.mkDerivation (self: {
++  pname = "free-game";
++  version = "1.1";
++  sha256 = "0id3vn2j44gd8krl5icacwxgx00h6r89yncjg10nyyb90rymvxzz";
++  buildDepends = [
++    boundingboxes colors controlBool filepath free freetype2 GLFWb
++    hashable JuicyPixels JuicyPixelsUtil lens linear mtl OpenGL
++    OpenGLRaw random reflection transformers vector void
++  ];
++  meta = {
++    homepage = "https://github.com/fumieval/free-game";
++    description = "Create games for free";
 +    license = self.stdenv.lib.licenses.bsd3;
 +    platforms = self.ghc.meta.platforms;
 +  };
 +})
 diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index 9f58cbf08ee1..e772160255b6 100644
+index e772160255b6..2f3d5e497384 100644
 --- a/pkgs/top-level/haskell-packages.nix
 +++ b/pkgs/top-level/haskell-packages.nix
-@@ -1377,6 +1377,8 @@ self : let callPackage = x : y : modifyPrio (newScope self x y); in
+@@ -780,12 +780,18 @@ self : let callPackage = x : y : modifyPrio (newScope self x y); in
  
-   minimorph = callPackage ../development/libraries/haskell/minimorph {};
+   free = callPackage ../development/libraries/haskell/free {};
  
-+  minioperational = callPackage ../development/libraries/haskell/minioperational {};
+-  fsnotify = callPackage ../development/libraries/haskell/fsnotify {};
++  freeGame_1_0_5 = callPackage ../development/libraries/haskell/free-game/1.0.5.nix {
++    boundingboxes = self.boundingboxes_0_1_1;
++  };
++  freeGame_1_1 = callPackage ../development/libraries/haskell/free-game/1.1.nix {};
++  freeGame = self.freeGame_1_1;
+ 
+-  gamma = callPackage ../development/libraries/haskell/gamma {};
++  fsnotify = callPackage ../development/libraries/haskell/fsnotify {};
+ 
+   freetype2 = callPackage ../development/libraries/haskell/freetype2 {};
+ 
++  gamma = callPackage ../development/libraries/haskell/gamma {};
 +
-   miniutter = callPackage ../development/libraries/haskell/miniutter {
-     binary = self.binary_0_7_2_1;
-   };
+   geniplate = callPackage ../development/libraries/haskell/geniplate {};
+ 
+   gd = callPackage ../development/libraries/haskell/gd {
