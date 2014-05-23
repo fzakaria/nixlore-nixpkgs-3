@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] transmission: Update from 2.82 -> 2.83 + fixes
-Date: Fri, 23 May 2014 07:56:45 +0000
-Message-ID: <2719.c43980939@nixpkgs.nixlore.dev>
-In-Reply-To: <2719@nixpkgs.nixlore.dev>
-References: <2719@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Added an option to configure sensitivity and speed of trackpoints.
+Date: Fri, 23 May 2014 08:29:38 +0000
+Message-ID: <2726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2719#issuecomment-43980939
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2726
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IMO from the point of view of master it's just a "single" merge commit (standard feature branch style).
+This adds trackpoint.nix from NixOS/nixos@f09da4030ae0595672cbe9215d767f403a1af285 and extends it with the possibility to configure speed.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2726
+base-commit: 925a016113aa54acf468ebb8ef1b3a9ebb640207
