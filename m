@@ -1,17 +1,15 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix -G delimiter in call to useradd
-Date: Fri, 23 May 2014 18:04:40 +0000
-Message-ID: <2675.c44042164@nixpkgs.nixlore.dev>
-In-Reply-To: <2675@nixpkgs.nixlore.dev>
-References: <2675@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update org-mode to latest stable version
+Date: Fri, 23 May 2014 18:07:17 +0000
+Message-ID: <2733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2675#issuecomment-44042164
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2733
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lethalman @edolstra 
-
-Can we get this merged into release-14.04 too?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2733
+base-commit: c18775837cf7122e2448539b738beea62c96af1e
