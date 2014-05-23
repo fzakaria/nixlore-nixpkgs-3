@@ -1,15 +1,17 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix mkpasswd: use the git repository
-Date: Fri, 23 May 2014 00:21:50 +0000
-Message-ID: <2673.c43959446@nixpkgs.nixlore.dev>
-In-Reply-To: <2673@nixpkgs.nixlore.dev>
-References: <2673@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cantata: fix build failure
+Date: Fri, 23 May 2014 02:22:54 +0000
+Message-ID: <2723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2673#issuecomment-43959446
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2723
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra Do you mean it will work now with the latest builds on the release channel? Or do I have to update to the unstable of nixpkgs?
+We were one directory too high for configure.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2723
+base-commit: 3514ad8b98a9155353d489fa6696bf52ee7b56fe
