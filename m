@@ -1,15 +1,20 @@
-From: "chexxor" <chexxor@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add ZNC module
-Date: Sat, 24 May 2014 23:07:03 +0000
-Message-ID: <2582.c44104558@nixpkgs.nixlore.dev>
-In-Reply-To: <2582@nixpkgs.nixlore.dev>
-References: <2582@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clementine: disable unfree dependencies by default
+Date: Sat, 24 May 2014 23:25:48 +0000
+Message-ID: <2740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2582#issuecomment-44104558
-X-GitHub-Login: chexxor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2740
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure about multiple users.
+Clementine has an optional dependency on libspotify, which is unfree.
+Enabling libspotify unconditionally prevented Hydra from distributing
+Clementine. Now, we optionally enable it based on
+config.clementine.spotify.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2740
+base-commit: b9249596488e465daffd29446314d37efeb0fb40
