@@ -1,26 +1,15 @@
-From: "chexxor" <chexxor@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add ZNC module
-Date: Sat, 24 May 2014 06:47:25 +0000
-Message-ID: <2582.c44079527@nixpkgs.nixlore.dev>
-In-Reply-To: <2582@nixpkgs.nixlore.dev>
-References: <2582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] free-game: jailbreak due to new OpenGLRaw version
+Date: Sat, 24 May 2014 08:35:14 +0000
+Message-ID: <2735.c44081393@nixpkgs.nixlore.dev>
+In-Reply-To: <2735@nixpkgs.nixlore.dev>
+References: <2735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2582#issuecomment-44079527
-X-GitHub-Login: chexxor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2735#issuecomment-44081393
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, I added lots more config stuff. I tested this on a bare system, and it starts the ZNC process. Here's what I added to my configuration.nix file.
-
-```
-services.znc = {
-  enable = true;
-  user = "znc";
-  createUser = true;
-  extraFlags = "--debug";
-};
-```
-
-Should I squash these commits?
+I am sorry, but I don't understand what you mean by "specifying strict versions"? Do you mean hard-coding a specific version of OpenGL for this package in `haskell-packages.nix`?
