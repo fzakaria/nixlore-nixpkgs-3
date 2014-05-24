@@ -1,29 +1,20 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add ZNC module
-Date: Fri, 23 May 2014 23:47:35 +0000
-Message-ID: <2582.c44070949@nixpkgs.nixlore.dev>
-In-Reply-To: <2582@nixpkgs.nixlore.dev>
-References: <2582@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] free-game: jailbreak due to new OpenGLRaw version
+Date: Sat, 24 May 2014 00:14:20 +0000
+Message-ID: <2735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2582#issuecomment-44070949
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2735
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well yes, i guess maybe you have right to not have predefined config file
-in that case :)
+This allows it to keep building after
+ba5473676f867e32e9be5c2225ab4e8c8ded2be2 was pushed. Perhaps we should
+add the extra OpenGL versions (2.9.1.0) and specify strict versions so
+that it doesn't fail to build in 2 weeks.
 
-And don't wory about speed, i'm also not the fastest person.
-
-Did you know that nixos supports automated virtual machines tests and you
-could also make one to test for example this module.
-
-On Sat, May 24, 2014 at 1:45 AM, Alex Berg notifications@github.com wrote:
-
-> I'm working on getting this commit into my VM to get it.
-> 
-> —
-> Reply to this email directly or view it on GitHubhttps://github.com/NixOS/nixpkgs/pull/2582#issuecomment-44070865
-> .
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2735
+base-commit: 458087db373fd72323141c8b387c8386451e029a
