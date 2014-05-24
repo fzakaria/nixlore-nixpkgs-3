@@ -1,15 +1,17 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "matejc" <matejc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scala: add expression for scala 2.11
-Date: Sat, 24 May 2014 01:37:30 +0000
-Message-ID: <2613.c44074247@nixpkgs.nixlore.dev>
-In-Reply-To: <2613@nixpkgs.nixlore.dev>
-References: <2613@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] seafile: update client, ccnet, libsearpc and shared
+Date: Sat, 24 May 2014 01:44:48 +0000
+Message-ID: <2736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2613#issuecomment-44074247
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2736
+X-GitHub-Login: matejc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for late.
+If anyone wants to try this out, contact me (iMatejC @ #nixos), and I will give you temporary access for my seafile server
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2736
+base-commit: 458087db373fd72323141c8b387c8386451e029a
