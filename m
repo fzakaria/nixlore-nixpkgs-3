@@ -1,15 +1,17 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/GNOME3: Network and Trash does not work in Files (nautilus)
-Date: Sun, 25 May 2014 18:57:17 +0000
-Message-ID: <2746.c44142559@nixpkgs.nixlore.dev>
-In-Reply-To: <2746@nixpkgs.nixlore.dev>
-References: <2746@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] add lohit-fonts-20140220
+Date: Sun, 25 May 2014 19:29:20 +0000
+Message-ID: <2747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2746#issuecomment-44142559
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2747
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's because there's no dbus activation for gvfs services. It should be a service under desktops/gnome3 services.
+Lohit is a set of fonts covering 21 Indian languages developed by Red Hat. With this minor addition, I think Nixpkgs will have fonts covering all the major world languages!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2747
+base-commit: 97af2620c7db6603f0c5d8b49638f46345cf1352
