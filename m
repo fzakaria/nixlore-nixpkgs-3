@@ -1,47 +1,27 @@
-From: "John Wiegley" <johnw@newartisans.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Correct patch the rpath for GHC-built executables on Darwin
-Date: Sun, 25 May 2014 09:10:29 +0000
-Message-ID: <2743.patch.b09a788e1371@nixpkgs.nixlore.dev>
-In-Reply-To: <2743@nixpkgs.nixlore.dev>
-References: <2743@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos: add 'gvfs' when using GNOME3 desktop
+Date: Sun, 25 May 2014 12:21:51 +0000
+Message-ID: <2744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2743/commits/b09a788e13712f694f12ea1d0fdbf630395effd2
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2744
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti This addresses #2488.
----
- pkgs/build-support/cabal/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+One reason for adding this is to make Chromium able to open files it has
+downloaded.
 
-diff --git a/pkgs/build-support/cabal/default.nix b/pkgs/build-support/cabal/default.nix
-index 70fb72f99fb9..7605d863c213 100644
---- a/pkgs/build-support/cabal/default.nix
-+++ b/pkgs/build-support/cabal/default.nix
-@@ -197,6 +197,9 @@ assert !enableStaticLibraries -> versionOlder "7.7" ghc.version;
-               ${optionalString (self.enableSharedExecutables && self.stdenv.isLinux) ''
-                 configureFlags+=" --ghc-option=-optl=-Wl,-rpath=$out/lib/${ghc.ghc.name}/${self.pname}-${self.version}";
-               ''}
-+              ${optionalString (self.enableSharedExecutables && self.stdenv.isDarwin) ''
-+                configureFlags+=" --ghc-option=-optl=-Wl,-headerpad_max_install_names";
-+              ''}
- 
-               echo "configure flags: $extraConfigureFlags $configureFlags"
-               ./Setup configure --verbose --prefix="$out" --libdir='$prefix/lib/$compiler' \
-@@ -256,6 +259,13 @@ assert !enableStaticLibraries -> versionOlder "7.7" ghc.version;
-                 ln -s $out/nix-support/propagated-native-build-inputs $out/nix-support/propagated-user-env-packages
-               fi
- 
-+              ${optionalString (self.enableSharedExecutables && self.isExecutable && self.stdenv.isDarwin) ''
-+                for exe in $out/bin/* ; do
-+                  install_name_tool -add_rpath \
-+                    $out/lib/${ghc.ghc.name}/${self.pname}-${self.version} $exe
-+                done
-+              ''}
-+
-               eval "$postInstall"
-             '';
- 
+Currently this happens:
+  /run/current-system/sw/bin/xdg-open: line 364: gnome-open: command not found
+
+(And nothing happens in the GUI when clicking a downloaded file.)
+
+Looking into xdg-open, one can see that it first tries to run gvfs-open
+and then falls back to gnome-open. Adding 'gvfs' makes the first command
+succeed.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2744
+base-commit: 5e460b2dee5fb531f5c43a895e9f879dfc14ab00
