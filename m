@@ -1,17 +1,15 @@
-From: "chexxor" <chexxor@users.noreply.github.com>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add ZNC module
-Date: Mon, 26 May 2014 03:58:57 +0000
-Message-ID: <2582.c44155702@nixpkgs.nixlore.dev>
-In-Reply-To: <2582@nixpkgs.nixlore.dev>
-References: <2582@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add three more Haskell expressions
+Date: Mon, 26 May 2014 07:04:00 +0000
+Message-ID: <2751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2582#issuecomment-44155702
-X-GitHub-Login: chexxor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2751
+X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added the ability to specify the entire contents of a `znc.conf` file, in the case of the confOptions not providing enough options to customize it.
-
-Do you want these commits be squashed into one before merging?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2751
+base-commit: b0234f216ccf71013daf8e4e8b8bcfc4044d36cf
