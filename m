@@ -1,13 +1,13 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Infinality module
-Date: Sun, 25 May 2014 14:56:36 +0000
-Message-ID: <2406.closed.1401029796@nixpkgs.nixlore.dev>
-In-Reply-To: <2406@nixpkgs.nixlore.dev>
-References: <2406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] update packages by nixpkgs monitor
+Date: Mon, 26 May 2014 11:39:49 +0000
+Message-ID: <2440.closed.1401104389@nixpkgs.nixlore.dev>
+In-Reply-To: <2440@nixpkgs.nixlore.dev>
+References: <2440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2406
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2440
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
