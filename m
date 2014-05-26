@@ -1,15 +1,17 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "chexxor" <chexxor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix -G delimiter in call to useradd
-Date: Mon, 26 May 2014 03:56:57 +0000
-Message-ID: <2675.c44155645@nixpkgs.nixlore.dev>
-In-Reply-To: <2675@nixpkgs.nixlore.dev>
-References: <2675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add ZNC module
+Date: Mon, 26 May 2014 03:58:57 +0000
+Message-ID: <2582.c44155702@nixpkgs.nixlore.dev>
+In-Reply-To: <2582@nixpkgs.nixlore.dev>
+References: <2582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2675#issuecomment-44155645
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2582#issuecomment-44155702
+X-GitHub-Login: chexxor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-+1 for backporting to release-14.04, can't create vagrant user at this moment.
+I added the ability to specify the entire contents of a `znc.conf` file, in the case of the confOptions not providing enough options to customize it.
+
+Do you want these commits be squashed into one before merging?
