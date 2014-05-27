@@ -1,15 +1,15 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: Enable NFSv4.1, v4.2 clients and swap on NFS
-Date: Tue, 27 May 2014 18:56:28 +0000
-Message-ID: <2365.c44319524@nixpkgs.nixlore.dev>
-In-Reply-To: <2365@nixpkgs.nixlore.dev>
-References: <2365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Handbrake 0.9.9
+Date: Tue, 27 May 2014 19:09:30 +0000
+Message-ID: <2487.merged.1401217770@nixpkgs.nixlore.dev>
+In-Reply-To: <2487@nixpkgs.nixlore.dev>
+References: <2487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2365#issuecomment-44319524
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2487
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The NFS_V4_1 kernel config option is a bool (as opposed to tristate), so it only accepts "y" or "n".
+Merged into master as d93b1f80c034290cc49836030f4f803af70a8f69.
