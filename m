@@ -1,15 +1,15 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Get rid of grub timeout
-Date: Tue, 27 May 2014 17:47:27 +0000
-Message-ID: <2776.c44309815@nixpkgs.nixlore.dev>
-In-Reply-To: <2776@nixpkgs.nixlore.dev>
-References: <2776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add Haskell expression for machines
+Date: Tue, 27 May 2014 17:49:52 +0000
+Message-ID: <2756.merged.1401212992@nixpkgs.nixlore.dev>
+In-Reply-To: <2756@nixpkgs.nixlore.dev>
+References: <2756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2776#issuecomment-44309815
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2756
+X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also. Does anyone have an idea why `grub.cfg` generation is done through XML? Right now grub module writes `grub-config.xml` to Nix store which is later parsed by a perl script to generate `grub.cfg`. :open_mouth:
+Merged into master as 3cc6165e0ce644dfa16be18c7d0568e5db733b8b.
