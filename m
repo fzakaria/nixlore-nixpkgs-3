@@ -1,16 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "christianlask" <christianlask@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkg-config: update to 0.28
-Date: Tue, 27 May 2014 09:47:26 +0000
-Message-ID: <2769.c44254930@nixpkgs.nixlore.dev>
-In-Reply-To: <2769@nixpkgs.nixlore.dev>
-References: <2769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncmpc: propable fix for x86_64-darwin build error
+Date: Tue, 27 May 2014 10:08:58 +0000
+Message-ID: <2761.c44256913@nixpkgs.nixlore.dev>
+In-Reply-To: <2761@nixpkgs.nixlore.dev>
+References: <2761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2769#issuecomment-44254930
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2761#issuecomment-44256913
+X-GitHub-Login: christianlask
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good. I'll bundle it into my minor gcc bump. Hopefully doing that will clear the transient problems in there, too :-)
-http://hydra.nixos.org/jobset/nixpkgs/vcunat-stdenv
+Well, apparently, this doesn't fix it. :(
