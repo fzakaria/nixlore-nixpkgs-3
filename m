@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] update znc 1.2 -> 1.4
-Date: Tue, 27 May 2014 21:14:12 +0000
-Message-ID: <2779.c44336281@nixpkgs.nixlore.dev>
-In-Reply-To: <2779@nixpkgs.nixlore.dev>
-References: <2779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Adding Radicale package and service
+Date: Tue, 27 May 2014 21:28:07 +0000
+Message-ID: <2778.c44337880@nixpkgs.nixlore.dev>
+In-Reply-To: <2778@nixpkgs.nixlore.dev>
+References: <2778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2779#issuecomment-44336281
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2778#issuecomment-44337880
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1:
+oopses, addressed
