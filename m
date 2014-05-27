@@ -1,15 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Get rid of grub timeout
-Date: Tue, 27 May 2014 18:56:24 +0000
-Message-ID: <2776.c44319516@nixpkgs.nixlore.dev>
-In-Reply-To: <2776@nixpkgs.nixlore.dev>
-References: <2776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add grafana, A Graphite & InfluxDB Dashboard and Graph Editor
+Date: Tue, 27 May 2014 19:05:11 +0000
+Message-ID: <2760.c44320584@nixpkgs.nixlore.dev>
+In-Reply-To: <2760@nixpkgs.nixlore.dev>
+References: <2760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2776#issuecomment-44319516
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2760#issuecomment-44320584
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-...Although it is not obvious when you don't know it does this. Is there a way to show a message? Otherwise people might not be able to ever enter the menu?
+Ah, ok, i found prebuild release provided by grafana, so no building is needed anymore luckily :)
