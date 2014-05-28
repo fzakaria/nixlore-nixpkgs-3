@@ -1,15 +1,15 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Build Haddocks with source hyperlinks unless doHscolour is false
-Date: Wed, 28 May 2014 10:06:45 +0000
-Message-ID: <2767.c44386715@nixpkgs.nixlore.dev>
-In-Reply-To: <2767@nixpkgs.nixlore.dev>
-References: <2767@nixpkgs.nixlore.dev>
+Subject: Re: Elm hasn't been building for 3 weeks
+Date: Wed, 28 May 2014 10:49:38 +0000
+Message-ID: <2749.c44390038@nixpkgs.nixlore.dev>
+In-Reply-To: <2749@nixpkgs.nixlore.dev>
+References: <2749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2767#issuecomment-44386715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2749#issuecomment-44390038
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Test builds are running at http://hydra.cryp.to/jobset/nixpkgs/haskell-updates.
+Fixed by 1d70298 and 5c3c688. Thank you for the patches!
