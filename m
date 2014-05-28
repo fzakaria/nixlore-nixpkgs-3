@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "rbvermaa" <rbvermaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perl-file-mimeinfo: update to 0.23 and fix build on darwin
-Date: Tue, 27 May 2014 19:24:03 +0000
-Message-ID: <2508.closed.1401218643@nixpkgs.nixlore.dev>
-In-Reply-To: <2508@nixpkgs.nixlore.dev>
-References: <2508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-x11: add nvidia-uvm module which is necessary for blender GPU support
+Date: Wed, 28 May 2014 06:30:22 +0000
+Message-ID: <2465.merged.1401258622@nixpkgs.nixlore.dev>
+In-Reply-To: <2465@nixpkgs.nixlore.dev>
+References: <2465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2508
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2465
+X-GitHub-Login: rbvermaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as ce87d3e30728948b367df370e3664041dbe54018.
