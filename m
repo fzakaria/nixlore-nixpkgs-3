@@ -1,15 +1,18 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libGL error: Couldn't dlopen libudev.so.1 or libudev.so.0
-Date: Wed, 28 May 2014 15:22:44 +0000
-Message-ID: <2731.c44421182@nixpkgs.nixlore.dev>
-In-Reply-To: <2731@nixpkgs.nixlore.dev>
-References: <2731@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mesa: link againest libudev for linux, fix #2731
+Date: Wed, 28 May 2014 15:34:02 +0000
+Message-ID: <2784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2731#issuecomment-44421182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2784
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also run into this issue with `openra`.
+@vcunat, I tested it with openra (intel card).
+@iElectric, this should work for all packages using OpenGL.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2784
+base-commit: 0e400be1ecc9eb08911ad6d2e348f28a698516c7
