@@ -1,15 +1,15 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Use pam_env to properly setup system-wide env
-Date: Wed, 28 May 2014 13:17:42 +0000
-Message-ID: <2692.c44404722@nixpkgs.nixlore.dev>
-In-Reply-To: <2692@nixpkgs.nixlore.dev>
-References: <2692@nixpkgs.nixlore.dev>
+Subject: Re: libGL error: Couldn't dlopen libudev.so.1 or libudev.so.0
+Date: Wed, 28 May 2014 15:22:44 +0000
+Message-ID: <2731.c44421182@nixpkgs.nixlore.dev>
+In-Reply-To: <2731@nixpkgs.nixlore.dev>
+References: <2731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2692#issuecomment-44404722
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2731#issuecomment-44421182
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, I was going to rename `environment.variables` to `environment.shellVariables`, but something stopped me. Can't remember now what exactly.
+I also run into this issue with `openra`.
