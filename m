@@ -1,15 +1,37 @@
-From: "lovek323" <lovek323@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] weechat: fix build on darwin
-Date: Tue, 27 May 2014 22:56:53 +0000
-Message-ID: <2638.c44346014@nixpkgs.nixlore.dev>
-In-Reply-To: <2638@nixpkgs.nixlore.dev>
-References: <2638@nixpkgs.nixlore.dev>
+Subject: Shutdown hangs forever
+Date: Wed, 28 May 2014 02:02:25 +0000
+Message-ID: <2780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2638#issuecomment-44346014
-X-GitHub-Login: lovek323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2780
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will look into it.
+Attempting to reboot Nixos sometimes results in this message:
+
+```
+Sending SIGTERM to remaining processes...
+```
+
+And nothing happens.
+
+It only sometimes happens. Doesn't happen all the time.
+
+The command I ran was this:
+
+```
+nixos-install && reboot
+```
+
+I'm going to try something like this next:
+
+```
+nixos-install
+sync && systemctl reboot
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/2780
