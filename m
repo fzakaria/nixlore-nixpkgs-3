@@ -1,15 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] add openra, C&C RTS engine
-Date: Thu, 29 May 2014 08:48:32 +0000
-Message-ID: <2030.c44509647@nixpkgs.nixlore.dev>
+Date: Thu, 29 May 2014 09:42:48 +0000
+Message-ID: <2030.c44515761@nixpkgs.nixlore.dev>
 In-Reply-To: <2030@nixpkgs.nixlore.dev>
 References: <2030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2030#issuecomment-44509647
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2030#issuecomment-44515761
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you using non-NixOS? In that case setting LD_LIBRARY_PATH to mesa might not be good anyway, e.g. if the machine uses nvidia driver. In those cases it's best just to use the libGL of the host. AFAIK we don't handle libGL on other Linuxes yet.
+ok, then I'll install libGL to /run/opengl-driver and pointer LD_LIBRARY_PATH to it.
+I have no clue about the libgidplus issue when using my /usr/lib64.
