@@ -1,16 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Shutdown hangs forever
-Date: Thu, 29 May 2014 06:43:12 +0000
-Message-ID: <2780.c44499334@nixpkgs.nixlore.dev>
+Date: Thu, 29 May 2014 07:34:56 +0000
+Message-ID: <2780.c44502432@nixpkgs.nixlore.dev>
 In-Reply-To: <2780@nixpkgs.nixlore.dev>
 References: <2780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2780#issuecomment-44499334
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2780#issuecomment-44502432
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, it's systemd, which is init. So either there is a bug in systemd or you need to wait longer for it to retry. 
-With SysRq you might be able to see which processes are still running but I don't know if that is enabled on nixos.
+@wmertens would be great if you could provide the command examples.
