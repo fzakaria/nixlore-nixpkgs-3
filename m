@@ -1,15 +1,17 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "pikajude" <pikajude@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Change stdenv on darwin to not set NIX_ENFORCE_PURITY
-Date: Thu, 29 May 2014 15:29:24 +0000
-Message-ID: <2788.c44544996@nixpkgs.nixlore.dev>
-In-Reply-To: <2788@nixpkgs.nixlore.dev>
-References: <2788@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix getopt path on darwin for password-store
+Date: Thu, 29 May 2014 16:47:59 +0000
+Message-ID: <2791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2788#issuecomment-44544996
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2791
+X-GitHub-Login: pikajude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this is the right thing to do for now, clangStdenv is unusable on darwin as it is. If we ever manage to make darwin pure that will be great, but for now we have to take this hit.
+Silly brew returns the prefix for any package whether or not it's installed. nix getopt should always be in the path here.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2791
+base-commit: 1905e054c1b01f9bcd2a327326bdea9966457fbd
