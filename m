@@ -1,15 +1,15 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Build Haddocks with source hyperlinks unless doHscolour is false
-Date: Fri, 30 May 2014 01:01:55 +0000
-Message-ID: <2767.c44604205@nixpkgs.nixlore.dev>
-In-Reply-To: <2767@nixpkgs.nixlore.dev>
-References: <2767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] biosdevname: add package
+Date: Fri, 30 May 2014 08:35:06 +0000
+Message-ID: <2632.c44627025@nixpkgs.nixlore.dev>
+In-Reply-To: <2632@nixpkgs.nixlore.dev>
+References: <2632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2767#issuecomment-44604205
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2632#issuecomment-44627025
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti Done.
+Done in 80661f4.
