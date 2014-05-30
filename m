@@ -1,15 +1,15 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unbound: update from 1.4.21 to 1.4.22, service from Upstart to systemd
-Date: Fri, 30 May 2014 12:46:29 +0000
-Message-ID: <2790.merged.1401453989@nixpkgs.nixlore.dev>
-In-Reply-To: <2790@nixpkgs.nixlore.dev>
-References: <2790@nixpkgs.nixlore.dev>
+Subject: Re: Custom nixpkgs channels
+Date: Fri, 30 May 2014 12:48:28 +0000
+Message-ID: <2793.c44646674@nixpkgs.nixlore.dev>
+In-Reply-To: <2793@nixpkgs.nixlore.dev>
+References: <2793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2793#issuecomment-44646674
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce7be7584fc3a757ba74b87bd1acdabcec357d3e.
+Well, you don't necessarily need a "farm" -- just one server running Hydra, and you'll automatically have channels for every  project and/or jobset defined on that server. You can achieve the same thing with`nix-push` of course, if you prefer.
