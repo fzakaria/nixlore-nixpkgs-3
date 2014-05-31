@@ -1,42 +1,52 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/45] dragonegg: fix build, probably after gcc minor update
-Date: Sat, 31 May 2014 18:41:22 +0000
-Message-ID: <2798.patch.4d269593d210@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/45] libshout: propagate inputs that need to
+Date: Sat, 31 May 2014 18:41:23 +0000
+Message-ID: <2798.patch.f6f95c94e4ea@nixpkgs.nixlore.dev>
 In-Reply-To: <2798@nixpkgs.nixlore.dev>
 References: <2798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2798/commits/4d269593d21035ee243671267902ad9da887ec03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2798/commits/f6f95c94e4ea682b8bea6c36041a5fccfcee7e1c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Missing pkgconfig-deps were preventing detection by mpd, for example.
+This only started to occur after pkgconfig update (maybe a bug fixed?).
+CC #2769.
 ---
- pkgs/development/compilers/llvm/3.4/dragonegg.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/libshout/default.nix | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/compilers/llvm/3.4/dragonegg.nix b/pkgs/development/compilers/llvm/3.4/dragonegg.nix
-index f8ea44793de0..577533c2e528 100644
---- a/pkgs/development/compilers/llvm/3.4/dragonegg.nix
-+++ b/pkgs/development/compilers/llvm/3.4/dragonegg.nix
-@@ -1,10 +1,18 @@
--{stdenv, fetch, llvm, gmp, mpfr, mpc, ncurses, zlib, version}:
-+{stdenv, fetch, fetchpatch, llvm, gmp, mpfr, mpc, ncurses, zlib, version}:
+diff --git a/pkgs/development/libraries/libshout/default.nix b/pkgs/development/libraries/libshout/default.nix
+index 760b8ecce09f..956b3148ad79 100644
+--- a/pkgs/development/libraries/libshout/default.nix
++++ b/pkgs/development/libraries/libshout/default.nix
+@@ -1,17 +1,18 @@
+-{stdenv, fetchurl, pkgconfig 
+-, libvorbis, libtheora, speex}:
++{ stdenv, fetchurl, pkgconfig
++, libvorbis, libtheora, speex }:
+ 
+ # need pkgconfig so that libshout installs ${out}/lib/pkgconfig/shout.pc
  
  stdenv.mkDerivation rec {
-   name = "dragonegg-${version}";
+-	name = "libshout-2.3.1";
++  name = "libshout-2.3.1";
  
-   src = fetch "dragonegg" "1733czbvby1ww3xkwcwmm0km0bpwhfyxvf56wb0zv5gksp3kbgrl";
+-	src = fetchurl {
+-		url = "http://downloads.xiph.org/releases/libshout/${name}.tar.gz";
+-		sha256 = "cf3c5f6b4a5e3fcfbe09fb7024aa88ad4099a9945f7cb037ec06bcee7a23926e";
+-	};
++  src = fetchurl {
++    url = "http://downloads.xiph.org/releases/libshout/${name}.tar.gz";
++    sha256 = "cf3c5f6b4a5e3fcfbe09fb7024aa88ad4099a9945f7cb037ec06bcee7a23926e";
++  };
  
-+  patches = [(fetchpatch {
-+    url = "https://llvm.org/viewvc/llvm-project/dragonegg/trunk/src/x86/ABIHack.inc"
-+      + "?r1=208730&r2=208729&view=patch";
-+    sha256 = "1al82gqz90hzjx24p0wls029lw2bgnlgd209kgvxsp82p4z1v1c1";
-+    name = "bug-18548.patch";
-+  })];
-+  patchFlags = "-p2";
-+
-   # The gcc the plugin will be built for (the same used building dragonegg)
-   GCC = "gcc";
+-  buildInputs = [ libvorbis libtheora speex pkgconfig ];
++  nativeBuildInputs = [ pkgconfig ];
++  propagatedBuildInputs = [ libvorbis libtheora speex ];
  
+   meta = {
+     description = "icecast 'c' language bindings";
