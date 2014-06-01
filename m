@@ -1,17 +1,17 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "orbitz" <orbitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Chromium plugins are broken
-Date: Sun, 01 Jun 2014 11:31:12 +0000
-Message-ID: <2799.c44775404@nixpkgs.nixlore.dev>
-In-Reply-To: <2799@nixpkgs.nixlore.dev>
-References: <2799@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add HaXe 3.1.3
+Date: Sun, 01 Jun 2014 13:16:18 +0000
+Message-ID: <2801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2799#issuecomment-44775404
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2801
+X-GitHub-Login: orbitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, all that looks kind of normal. It's normal to be getting lots of ENOENTs, as long as eventually the file is found. You'll see that it's trying a bunch of different paths for the same files.
+Update to HaXe 3.1.3.  I have used the compiler to haxelib locally successfully but not extensively.
 
-It's also processing some google talk files, so it seems that it does find the plugin, it just doesn't activate it. Are there any messages about plugins when you run chromium from the command line?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2801
+base-commit: e719f64a053d03362957c8ef8087f25a58eb17d4
