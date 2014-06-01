@@ -1,58 +1,46 @@
-From: =?utf-8?q?Edward_Tj=C3=B6rnhammar?= <ed@cflags.cc>
+From: "brodul" <brodul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] IDEA 13.1.2 -> 13.1.3
-Date: Sun, 01 Jun 2014 16:30:56 +0000
-Message-ID: <2805.patch.05dbaa9a1749@nixpkgs.nixlore.dev>
-In-Reply-To: <2805@nixpkgs.nixlore.dev>
-References: <2805@nixpkgs.nixlore.dev>
+Subject: Re: Chromium plugins are broken
+Date: Sun, 01 Jun 2014 18:29:52 +0000
+Message-ID: <2799.c44784984@nixpkgs.nixlore.dev>
+In-Reply-To: <2799@nixpkgs.nixlore.dev>
+References: <2799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2805/commits/05dbaa9a1749083d7e3f9c96a7afb92e9cebad94
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2799#issuecomment-44784984
+X-GitHub-Login: brodul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/idea/default.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+I have the same problem. If I start `chromium` with `--enable-logging --v=1` the `chrome_debug.log` gets created:
 
-diff --git a/pkgs/applications/editors/idea/default.nix b/pkgs/applications/editors/idea/default.nix
-index 6ccd9512978a..9296b294940f 100644
---- a/pkgs/applications/editors/idea/default.nix
-+++ b/pkgs/applications/editors/idea/default.nix
-@@ -64,27 +64,27 @@ let
- 
- in {
- 
--  idea_community_1312 = buildIdea rec {
-+  idea_community_1313 = buildIdea rec {
-     name = "idea-community-${version}";
--    version = "13.1.2";
--    build = "IC-135.690";
-+    version = "13.1.3";
-+    build = "IC-135.909";
-     description = "IntelliJ IDEA 13 Community Edition";
-     license = stdenv.lib.licenses.asl20.shortName;
-     src = fetchurl {
-       url = "http://download-ln.jetbrains.com/idea/ideaIC-${version}.tar.gz";
--      sha256 = "59fde67bf23e4638edd4b5ada133ac1c61c3132dea936eb7de7ee5ea259cc102";
-+      sha256 = "62ed937ef68df16eef4d32772b6510835527f95020db1c76643f17ed2c067b51";
-     };
-   };
- 
--  idea_ultimate_1312 = buildIdea rec {
-+  idea_ultimate_1313 = buildIdea rec {
-     name = "idea-ultimate-${version}";
--    version = "13.1.2";
--    build = "IU-135.690";
-+    version = "13.1.3";
-+    build = "IU-135.909";
-     description = "IntelliJ IDEA 13 Ultimate Edition";
-     license = stdenv.lib.licenses.unfree;
-     src = fetchurl {
-       url = "http://download-ln.jetbrains.com/idea/ideaIU-${version}.tar.gz";
--      sha256 = "ccbaed495e2f099c92d1f747a59d7af9f9d41d75cf10e8a299d11825d78685ad";
-+      sha256 = "6d99e49a63a197e19381a85535ab424a7832653db8cceb3bca7d53615ec7a53d";
-     };
-   };
- 
+```
+[22697:22697:0601/202235:VERBOSE1:breakpad_linux.cc(1503)] Breakpad disabled
+[1:1:0601/202235:VERBOSE1:zygote_main_linux.cc(469)] ZygoteMain: fork delegate is NULL
+[1:1:0601/202235:VERBOSE3:nss_util.cc(1016)] NSS libraries loaded.
+[22697:22697:0601/202235:VERBOSE1:gpu_info_collector_x11.cc(114)] Failed to locate libpci
+[22697:22697:0601/202235:VERBOSE1:pref_proxy_config_tracker_impl.cc(148)] 0x59eeb006600: set chrome proxy config service to 0x59eeb0a16e0
+[22697:22697:0601/202235:VERBOSE1:pref_proxy_config_tracker_impl.cc(277)] 0x59eeb006600: Done pushing proxy to UpdateProxyConfig
+[22697:22697:0601/202235:VERBOSE1:plugin_service_impl.cc(240)] Watching for changes in: /nix/store/89iqvdv8561zl5pyq329dnhwf51pqvzj-chromium-35.0.1916.114/libexec/chrom
+ium/plugins
+[22697:22697:0601/202235:VERBOSE1:plugin_service_impl.cc(240)] Watching for changes in: /home/brodul/.nix-profile/lib/mozilla/plugins
+[22697:22697:0601/202235:VERBOSE1:plugin_service_impl.cc(240)] Watching for changes in: /nix/var/nix/profiles/default/lib/mozilla/plugins
+[22697:22697:0601/202235:VERBOSE1:plugin_service_impl.cc(240)] Watching for changes in: /run/current-system/sw/lib/mozilla/plugins
+[22697:22697:0601/202235:VERBOSE1:plugin_service_impl.cc(240)] Watching for changes in: /nix/store/rfzbz79gcg6q465zlhh1pywpiv0g6njr-flashplayer-11.2.202.359/lib/mozilla
+/plugins
+[22697:22697:0601/202235:VERBOSE1:plugin_service_impl.cc(240)] Watching for changes in: /nix/store/5fl7pxp5m820rx41xz706km1jqykn3xa-google-talk-plugin-5.1.5.0/lib/mozil
+la/plugins
+[22697:22697:0601/202235:VERBOSE1:plugin_service_impl.cc(240)] Watching for changes in: /home/brodul/.mozilla/plugins
+[22697:22697:0601/202235:VERBOSE1:plugin_service_impl.cc(240)] Watching for changes in: /usr/lib/browser-plugins
+[22697:22697:0601/202235:VERBOSE1:plugin_service_impl.cc(240)] Watching for changes in: /usr/lib/mozilla/plugins
+[22697:22697:0601/202235:VERBOSE1:plugin_service_impl.cc(240)] Watching for changes in: /usr/lib/firefox/plugins
+[22697:22697:0601/202235:VERBOSE1:plugin_service_impl.cc(240)] Watching for changes in: /usr/lib/xulrunner-addons/plugins
+[22697:22697:0601/202235:VERBOSE1:plugin_service_impl.cc(240)] Watching for changes in: /usr/lib64/browser-plugins
+[22697:22697:0601/202235:VERBOSE1:plugin_service_impl.cc(240)] Watching for changes in: /usr/lib64/mozilla/plugins
+[22697:22697:0601/202235:VERBOSE1:plugin_service_impl.cc(240)] Watching for changes in: /usr/lib64/firefox/plugins
+[22697:22697:0601/202235:VERBOSE1:plugin_service_impl.cc(240)] Watching for changes in: /usr/lib64/xulrunner-addons/plugins
+[22697:22697:0601/202235:VERBOSE1:statistics_recorder.cc(295)] Collections of all histograms
+...
+```
+
+The flash and the google plugins exist in store.
