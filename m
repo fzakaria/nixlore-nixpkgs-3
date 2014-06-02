@@ -1,31 +1,32 @@
 From: "vi" <me@vikramverma.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] Mark s3cmd-1.5-pre-81e3842f7a as low priority.
-Date: Mon, 02 Jun 2014 08:10:00 +0000
-Message-ID: <2809.patch.f42961daadf6@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] Revert "s3cmd-1.5-pre-81e3842f7a: Use buildInputs, not propagatedBuildInputs."
+Date: Mon, 02 Jun 2014 08:10:01 +0000
+Message-ID: <2809.patch.d7182bdf2bcd@nixpkgs.nixlore.dev>
 In-Reply-To: <2809@nixpkgs.nixlore.dev>
 References: <2809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2809/commits/f42961daadf64a67a91c6d2d2a3b01dc428ba66c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2809/commits/d7182bdf2bcd9d1863506d7d532dcd844764bc80
 X-GitHub-Login: fmap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This reverts commit 01211ff333a8554a45fbf3147a6ac4e550523a59.
 ---
- pkgs/top-level/all-packages.nix | 2 +-
+ pkgs/tools/networking/s3cmd/git.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 13cf41ade4d2..eeee0fcb0385 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1962,7 +1962,7 @@ let
+diff --git a/pkgs/tools/networking/s3cmd/git.nix b/pkgs/tools/networking/s3cmd/git.nix
+index a7d43a470f81..6193137c8d41 100644
+--- a/pkgs/tools/networking/s3cmd/git.nix
++++ b/pkgs/tools/networking/s3cmd/git.nix
+@@ -9,7 +9,7 @@ pythonPackages.buildPythonPackage rec {
+     sha256 = "13jqw19ws5my8r856j1p7xydwpyp8agnzxkjv6pa7h72wl7rz90i";
+   };
  
-   s3cmd = callPackage ../tools/networking/s3cmd { };
+-  buildInputs = with pythonPackages; [ dateutil ];
++  propagatedBuildInputs = with pythonPackages; [ dateutil ];
  
--  s3cmd_15_pre_81e3842f7a = callPackage ../tools/networking/s3cmd/git.nix { };
-+  s3cmd_15_pre_81e3842f7a = lowPrio (callPackage ../tools/networking/s3cmd/git.nix { });
- 
-   s3sync = callPackage ../tools/networking/s3sync {
-     ruby = ruby18;
+   meta = with stdenv.lib;  {
+     description = "Command line tool for managing Amazon S3 and CloudFront services";
