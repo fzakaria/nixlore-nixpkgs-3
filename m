@@ -1,23 +1,19 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vim: add config option to generate global vimrc
-Date: Mon, 02 Jun 2014 13:10:36 +0000
-Message-ID: <959.c44834700@nixpkgs.nixlore.dev>
+Date: Mon, 02 Jun 2014 13:21:25 +0000
+Message-ID: <959.c44835748@nixpkgs.nixlore.dev>
 In-Reply-To: <959@nixpkgs.nixlore.dev>
 References: <959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/959#issuecomment-44834700
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/959#issuecomment-44835748
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Then IMHO the wrapper should be moved out of all-packages.nix (so it doesn't show up in nix-env) and into a NixOS module.
+Actually, I made a mistake, the default global location for vimrc is in /usr/share/vim. The wrapper works around this by starting vim with a VIM environment variable that points to $wrapperOut/share/vim.
 
-Also, you can just do
+I know Ubuntu uses /etc/vim/vimrc, so if we want to, I guess we can patch vim to look for /etc/vimrc instead.
 
-```
-environment.etc.vimrc.text = "bla bla";
-```
-
-to generate /etc/vimrc.
+Should I patch vim to use /etc/vimrc instead of /usr/share/vim/vimrc, then? And remove the wrapper, but create a module instead?
