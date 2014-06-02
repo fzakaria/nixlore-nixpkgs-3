@@ -1,31 +1,21 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Supplementary derivation for s3cmd, building from git HEAD.
-Date: Mon, 02 Jun 2014 14:40:31 +0000
-Message-ID: <2809.c44845130@nixpkgs.nixlore.dev>
-In-Reply-To: <2809@nixpkgs.nixlore.dev>
-References: <2809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Vim huge nogui
+Date: Mon, 02 Jun 2014 15:01:29 +0000
+Message-ID: <2808.c44847943@nixpkgs.nixlore.dev>
+In-Reply-To: <2808@nixpkgs.nixlore.dev>
+References: <2808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2809#issuecomment-44845130
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2808#issuecomment-44847943
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-$ $(nix-build -A s3cmd_15_pre_81e3842f7a --no-out-link)/bin/s3cmd --help
+> Hm, don't we already have enough Vim variants? This is probably pretty confusing for users (especially the mysterious "wrapper" variants).
 
-!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-ImportError trying to import dateutil.parser.
-Please install the python dateutil module:
-$ sudo apt-get install python-dateutil
-  or
-$ sudo yum install python-dateutil
-  or
-$ pip install python-dateutil
-!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-Traceback (most recent call last):
-  File "/nix/store/q5h7b7id0kvssj69hlsanm6v802x3pfi-python2.7-s3cmd-1.5-pre-81e3842f7a/bin/.s3cmd-wrapped", line 2502, in <module>
-    except (ParameterError, InvalidFileError), e:
-NameError: name 'ParameterError' is not defined
-```
+Perhaps; I'm open to suggestions for improvement.
+
+Implementation approach aside, this feature is still very much needed. Many of those packages don't build on Darwin (yet), and for terminal users like myself, the X/GTK/etc packages are just bloat.
+
+I'll open a ticket to discuss cleaning up the vim packages after I give it a little more thought. In the meantime, though, I think this is still a useful PR as-is.
