@@ -1,19 +1,21 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vim: add config option to generate global vimrc
-Date: Mon, 02 Jun 2014 13:44:39 +0000
-Message-ID: <959.c44838174@nixpkgs.nixlore.dev>
+Date: Mon, 02 Jun 2014 16:51:34 +0000
+Message-ID: <959.c44862131@nixpkgs.nixlore.dev>
 In-Reply-To: <959@nixpkgs.nixlore.dev>
 References: <959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/959#issuecomment-44838174
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/959#issuecomment-44862131
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, no, because the VIM variable must point to vim's share directory, which not only contains the vimrc file but also contains other vim files... the wrapper actually copies vim's entire $out/ directory into vimwrapper's $out, so that vim can find those files.
+Also, vim expressions are pretty individual, I don't see why they should be configured from global state? (/etc)
 
-However, if we patch vim to use /etc/vim/vimrc (instead of $VIM/vimrc, which in nixpkgs, is equal to vim's $out/share/vim/vimrc) I think users from other operating systems can just create the vimrc file in /etc/vim and not even worry about setting VIM.
+Something that is missing from nixpkgs (and would benefit both nixos and non-nixos installs) is a de-facto environment variable loader, as well as a standard way of writing personal configuration files.
 
-I will work on this and create a new pull request once I make sure it works.
+The first could be as simple as configuration that ends up in etc/profile.d for the profile, and is sourced by /etc/profile + /etc/bash.bashrc on Nixos, and at the users' discretion elsewhere. It could be guarded by the hash against repeated inclusion.
+
+Then should be nixos-options in pkgs that write config files for things like vim and in fact anything that is not very core NixOS. Apache can also run as a regular user...
