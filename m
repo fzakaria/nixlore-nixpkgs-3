@@ -1,15 +1,17 @@
-From: "fmap" <fmap@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Supplementary derivation for s3cmd, building from git HEAD.
-Date: Mon, 02 Jun 2014 09:22:58 +0000
-Message-ID: <2809.c44817132@nixpkgs.nixlore.dev>
-In-Reply-To: <2809@nixpkgs.nixlore.dev>
-References: <2809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/45] Stdenv updates
+Date: Mon, 02 Jun 2014 12:26:00 +0000
+Message-ID: <2798.c44830805@nixpkgs.nixlore.dev>
+In-Reply-To: <2798@nixpkgs.nixlore.dev>
+References: <2798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2809#issuecomment-44817132
-X-GitHub-Login: fmap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2798#issuecomment-44830805
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The stable version is broken -- it doesn't handle `STDIN` uploads in a way consistent with documentation.
+Most of these changes are not stdenv changes...
+
+BTW, why is all this work happening on a branch in an external repository? Doesn't seem like a good idea to have a quasi-master branch that nobody else (like me) can commit to.
