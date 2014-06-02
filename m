@@ -1,125 +1,79 @@
 From: "Charles Strahan" <charles.c.strahan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] update vim to v7.4.316
-Date: Mon, 02 Jun 2014 01:07:52 +0000
-Message-ID: <2808.patch.0ec25c6f941e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] allow for vim-huge without gui
+Date: Mon, 02 Jun 2014 01:07:53 +0000
+Message-ID: <2808.patch.6fabbdec77f3@nixpkgs.nixlore.dev>
 In-Reply-To: <2808@nixpkgs.nixlore.dev>
 References: <2808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2808/commits/0ec25c6f941e7665f4c9d8e8ee4f155411a415d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2808/commits/6fabbdec77f333628e94a1302eced44187c2b271
 X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/editors/vim/configurable.nix | 21 +++++++----------
- pkgs/applications/editors/vim/default.nix     |  6 ++---
- .../editors/vim/python_framework.patch        | 23 +++++++++++++++++++
- 3 files changed, 34 insertions(+), 16 deletions(-)
- create mode 100644 pkgs/applications/editors/vim/python_framework.patch
+ pkgs/applications/editors/vim/configurable.nix | 18 ++++++++++--------
+ pkgs/top-level/all-packages.nix                |  5 +++++
+ 2 files changed, 15 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/applications/editors/vim/configurable.nix b/pkgs/applications/editors/vim/configurable.nix
-index f8e717d60898..9e2abffc451e 100644
+index 9e2abffc451e..b59b0c898a89 100644
 --- a/pkgs/applications/editors/vim/configurable.nix
 +++ b/pkgs/applications/editors/vim/configurable.nix
-@@ -11,7 +11,7 @@ composableDerivation {
-                    else stdenv ).mkDerivation;
- } (fix: {
- 
--    name = "vim_configurable-7.4.23";
-+    name = "vim_configurable-7.4.316";
- 
-     enableParallelBuilding = true; # test this
- 
-@@ -21,8 +21,8 @@ composableDerivation {
-         # latest release
-       args.fetchhg {
-             url = "https://vim.googlecode.com/hg/";
--            tag = "v7-4-131";
--            sha256 = "1akr0i4pykbrkqwrglm0dfn5nwpncb9pgg4h7fl6a8likbr5f3wb";
-+            tag = "v7-4-316";
-+            sha256 = "0scxx33p1ky0wihk04xqpd6rygp1crm0hx446zbjwbsjj6xxn7sx";
-       };
- 
-       "vim-nox" =
-@@ -35,16 +35,13 @@ composableDerivation {
-           }.src;
-       };
- 
-+    prePatch = "cd src";
+@@ -1,10 +1,13 @@
+ # TODO tidy up eg The patchelf code is patching gvim even if you don't build it..
+ # but I have gvim with python support now :) - Marc
+-args@{source ? "default", ...}: with args;
+-
+-
+-let inherit (args.composableDerivation) composableDerivation edf; in
+-composableDerivation {
++args@{source ? "default", withGui ? true, ...}: with args;
 +
-     # if darwin support is enabled, we want to make sure we're not building with
-     # OS-installed python framework
--    preConfigure
--      = stdenv.lib.optionalString
--        (stdenv.isDarwin && (config.vim.darwin or true)) ''
--          # TODO: we should find a better way of doing this as, if the configure
--          # file changes, we need to change these line numbers
--          sed -i "5641,5644d" src/auto/configure
--          sed -i "5648d" src/auto/configure
--        '';
-+    patches = stdenv.lib.optionals 
-+      (stdenv.isDarwin && (config.vim.darwin or true))
-+      [ ./python_framework.patch ];
++let
++  inherit (args.composableDerivation) composableDerivation edf;
++  guiPkgs = [
++    gtk libX11 libXext libSM libXpm libXt libXaw libXau libXmu glib libICE
++  ];
++in composableDerivation {
+   # use gccApple to compile on darwin
+   mkDerivation = ( if stdenv.isDarwin
+                    then stdenvAdapters.overrideGCC stdenv gccApple
+@@ -44,11 +47,10 @@ composableDerivation {
+       [ ./python_framework.patch ];
  
      configureFlags
-       = [ "--enable-gui=${args.gui}" "--with-features=${args.features}" ];
-@@ -53,8 +50,6 @@ composableDerivation {
-       = [ ncurses pkgconfig gtk libX11 libXext libSM libXpm libXt libXaw libXau
-           libXmu glib libICE ];
+-      = [ "--enable-gui=${args.gui}" "--with-features=${args.features}" ];
++      = [ "--with-features=${args.features}" ] ++ lib.optionals withGui [ "--enable-gui=${args.gui}" ];
  
--    prePatch = "cd src";
--    
+     nativeBuildInputs
+-      = [ ncurses pkgconfig gtk libX11 libXext libSM libXpm libXt libXaw libXau
+-          libXmu glib libICE ];
++      = [ ncurses pkgconfig ] ++ lib.optionals withGui guiPkgs;
+ 
      # most interpreters aren't tested yet.. (see python for example how to do it)
      flags = {
-         ftNix = {
-diff --git a/pkgs/applications/editors/vim/default.nix b/pkgs/applications/editors/vim/default.nix
-index 673174904129..357de6249fa4 100644
---- a/pkgs/applications/editors/vim/default.nix
-+++ b/pkgs/applications/editors/vim/default.nix
-@@ -3,12 +3,12 @@
- stdenv.mkDerivation rec {
-   name = "vim-${version}";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d25e33bd81fc..31fcdbcb22bb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9586,6 +9586,10 @@ let
  
--  version = "7.4.131";
-+  version = "7.4.316";
+   vimWrapper = wrapVim vim;
  
-   src = fetchhg {
-     url = "https://vim.googlecode.com/hg/";
--    tag = "v7-4-131";
--    sha256 = "1akr0i4pykbrkqwrglm0dfn5nwpncb9pgg4h7fl6a8likbr5f3wb";
-+    tag = "v7-4-316";
-+    sha256 = "0scxx33p1ky0wihk04xqpd6rygp1crm0hx446zbjwbsjj6xxn7sx";
-   };
++  vimHuge = vim_configurable.override { withGui = false; };
++
++  vimHugeWrapper = wrapVim vimHuge;
++
+   vimHugeX = vim_configurable;
  
-   enableParallelBuilding = true;
-diff --git a/pkgs/applications/editors/vim/python_framework.patch b/pkgs/applications/editors/vim/python_framework.patch
-new file mode 100644
-index 000000000000..b7c7cee6cd93
---- /dev/null
-+++ b/pkgs/applications/editors/vim/python_framework.patch
-@@ -0,0 +1,23 @@
-+diff --git a/src/auto/configure b/src/auto/configure
-+index a9755a0..4a0e2a4 100755
-+--- a/auto/configure
-++++ b/auto/configure
-+@@ -5638,10 +5638,6 @@ __:
-+ eof
-+ 	    	    eval "`cd ${PYTHON_CONFDIR} && make -f "${tmp_mkf}" __ | sed '/ directory /d'`"
-+ 	    rm -f -- "${tmp_mkf}"
-+-	    if test "x$MACOSX" = "xyes" && ${vi_cv_path_python} -c \
-+-		"import sys; sys.exit(${vi_cv_var_python_version} < 2.3)"; then
-+-	      vi_cv_path_python_plibs="-framework Python"
-+-	    else
-+ 	      if test "${vi_cv_var_python_version}" = "1.4"; then
-+ 		  vi_cv_path_python_plibs="${PYTHON_CONFDIR}/libModules.a ${PYTHON_CONFDIR}/libPython.a ${PYTHON_CONFDIR}/libObjects.a ${PYTHON_CONFDIR}/libParser.a"
-+ 	      else
-+@@ -5649,7 +5645,6 @@ eof
-+ 	      fi
-+ 	      vi_cv_path_python_plibs="${vi_cv_path_python_plibs} ${python_BASEMODLIBS} ${python_LIBS} ${python_SYSLIBS} ${python_LINKFORSHARED}"
-+ 	      	      vi_cv_path_python_plibs=`echo $vi_cv_path_python_plibs | sed s/-ltermcap//`
-+-	    fi
-+ 
-+ fi
-+ 
+   vimHugeXWrapper = wrapVim vimHugeX;
+@@ -9597,6 +9601,7 @@ let
+       libICE;
+ 
+     features = "huge"; # one of  tiny, small, normal, big or huge
++    withGui = true;
+     lua = pkgs.lua5;
+     gui = config.vim.gui or "auto";
+ 
