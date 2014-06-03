@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "plcplc" <plcplc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: myEnvFun for IPython with Nix on openSuse host
-Date: Tue, 03 Jun 2014 18:31:21 +0000
-Message-ID: <2818.c45002675@nixpkgs.nixlore.dev>
-In-Reply-To: <2818@nixpkgs.nixlore.dev>
-References: <2818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Ported subtitleeditor and gstreamermm to nixos
+Date: Tue, 03 Jun 2014 19:26:17 +0000
+Message-ID: <2713.c45009078@nixpkgs.nixlore.dev>
+In-Reply-To: <2713@nixpkgs.nixlore.dev>
+References: <2713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2818#issuecomment-45002675
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2713#issuecomment-45009078
+X-GitHub-Login: plcplc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem is that checking for $IN_NIX_SHELL is not enough in the gdk-pixbuf setup.sh. I'd like to implement the proposal in #247 , where we create a loaders.cache for a set of packages (I think only gdk-pixbuf and librsvg have loaders at all), and use that instead of creating it for every package using gdk-pixbuf.
+After wrapping the resulting binary the video playback feature started working. Unless someone has something to add, I think I'm done.
