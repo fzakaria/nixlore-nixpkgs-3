@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "pjotrp" <pjotrp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PS/2 Microsoft keyboard stopped working in init ramdisk
-Date: Sat, 31 May 2014 14:45:46 +0000
-Message-ID: <1592.reopened.1401547546@nixpkgs.nixlore.dev>
-In-Reply-To: <1592@nixpkgs.nixlore.dev>
-References: <1592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Perl: disable tests that involve networking
+Date: Tue, 03 Jun 2014 12:52:13 +0000
+Message-ID: <1905.c44960056@nixpkgs.nixlore.dev>
+In-Reply-To: <1905@nixpkgs.nixlore.dev>
+References: <1905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1592
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1905#issuecomment-44960056
+X-GitHub-Login: pjotrp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+The patch is still not in master, that I can tell. Why is that? Should I send a patch to the ML?
