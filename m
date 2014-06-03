@@ -1,32 +1,32 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Collisions between firmware-linux-nonfree-0.41 and linux-3.12.20
-Date: Tue, 03 Jun 2014 08:16:41 +0000
-Message-ID: <2814@nixpkgs.nixlore.dev>
+Subject: Re: Running nix on OS X 10.10 (Yosemite)
+Date: Tue, 03 Jun 2014 08:43:51 +0000
+Message-ID: <2812.c44938803@nixpkgs.nixlore.dev>
+In-Reply-To: <2812@nixpkgs.nixlore.dev>
+References: <2812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2814
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2812#issuecomment-44938803
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-During the last upgrade I'm getting tens of collisions like these:
+Is there
+no  /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MACOSX10.10.sdk
+?
 
-```
-collision between `/nix/store/2vm72m5pynf29b2zy3gcac0yyf47rgx1-firmware-linux-nonfree-0.41/lib/
-firmware/kaweth/new_code.bin' and `/nix/store/dz6zy6nl00w80b3qi1sf5hkk49l6z793-linux-3.12.20/li
-b/firmware/kaweth/new_code.bin' at /nix/store/9z6d76pz8rr7gci2n3igh5dqi7ac5xqj-builder.pl line 
-69.
-collision between `/nix/store/2vm72m5pynf29b2zy3gcac0yyf47rgx1-firmware-linux-nonfree-0.41/lib/
-firmware/kaweth/new_code_fix.bin' and `/nix/store/dz6zy6nl00w80b3qi1sf5hkk49l6z793-linux-3.12.2
-0/lib/firmware/kaweth/new_code_fix.bin' at /nix/store/9z6d76pz8rr7gci2n3igh5dqi7ac5xqj-builder.
-pl line 69.
-collision between `/nix/store/2vm72m5pynf29b2zy3gcac0yyf47rgx1-firmware-linux-nonfree-0.41/lib/
-firmware/kaweth/trigger_code.bin' and `/nix/store/dz6zy6nl00w80b3qi1sf5hkk49l6z793-linux-3.12.2
-0/lib/firmware/kaweth/trigger_code.bin' at /nix/store/9z6d76pz8rr7gci2n3igh5dqi7ac5xqj-builder.
-pl line 69.
-[...]
-```
+On Tue, Jun 3, 2014 at 7:57 AM, lovek323 notifications@github.com wrote:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/2814
+> I'm not sure where to put this documentation, but I was having trouble
+> building things on the new OS X 10.10 developer preview. I was able to
+> solve this by running the following:
+> 
+> sudo ln -s /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MACOSX10.9.sdk/usr/include /usr/include
+> sudo ln -s /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MACOSX10.9.sdk/usr/lib/crt1.\* /usr/lib/
+> 
+> Just thought I'd share this in case anyone else was having problems.
+> 
+> —
+> Reply to this email directly or view it on GitHub
+> https://github.com/NixOS/nixpkgs/issues/2812.
