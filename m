@@ -1,15 +1,17 @@
-From: "rickynils" <rickynils@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mutable users issue
-Date: Wed, 04 Jun 2014 06:38:58 +0000
-Message-ID: <2821.c45056197@nixpkgs.nixlore.dev>
-In-Reply-To: <2821@nixpkgs.nixlore.dev>
-References: <2821@nixpkgs.nixlore.dev>
+Subject: Re: ati_unfree not working with Asus R9 280X
+Date: Wed, 04 Jun 2014 07:28:40 +0000
+Message-ID: <2803.c45059262@nixpkgs.nixlore.dev>
+In-Reply-To: <2803@nixpkgs.nixlore.dev>
+References: <2803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2821#issuecomment-45056197
-X-GitHub-Login: rickynils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2803#issuecomment-45059262
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How would you recreate an identical system from just its configuration.nix in that case? When mutableUsers is true, the uids and gids depend not on the configuration, but on the order the users have been added to the system. The same would be true with your suggested functionality.
+I don't know what else to gather than logs. All versions and patches they use are nicely accessible. One could search if we're missing something important in there. They even maintain 3.13 kernel branch on their own IIRC.
+
+BTW, we are using some of their patches in mesa.
