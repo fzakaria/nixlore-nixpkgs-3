@@ -1,24 +1,21 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "rickynils" <rickynils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Mutable users issue
-Date: Wed, 04 Jun 2014 22:22:53 +0000
-Message-ID: <2821.c45159731@nixpkgs.nixlore.dev>
+Date: Wed, 04 Jun 2014 23:47:08 +0000
+Message-ID: <2821.c45166377@nixpkgs.nixlore.dev>
 In-Reply-To: <2821@nixpkgs.nixlore.dev>
 References: <2821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2821#issuecomment-45159731
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2821#issuecomment-45166377
+X-GitHub-Login: rickynils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There can be 3 situations:
-1. Mutable users true, you let the system decide UIDs and GIDs and get mutability.
-2. Mutable users false, you let the system decide UIDs and GIDs and then get immutability.
-3. Mutable users false, you specify the UIDs and GIDs amd you get immutability.
+For 2, what does "get immutability" mean, exactly?
 
-If you are already doing 3., then you keep doing the same thing, this suggestion doesn't change anything.
+For 3, the current implementation ensures immutability by overwriting any changes to /etc/passwd and /etc/group on each system activation (basically each boot and each run of nixos-rebuild). In this way, we are guaranteed to get a predictable system state, with the same uids and guids after each activation.
 
-The suggestion is to have 2., so one can have flexibility such as wanting immutable users, but not wanting to specify the UIDs and GIDs.
+For your suggestion, there is no predictable system state and therefore no way to prevent mutation of uids/gids between activations, or between system incarnations.
 
-Is this impossible? Does it conflict with what you are already doing? Is there any backwards compatibility breaks?
+There is one way of getting around having to specify uid/gid, by letting the uid/gid be the hash of the user name, for example. This is just another way of specifying uid/gid though. And there is the problem of hash collisions.
