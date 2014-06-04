@@ -1,15 +1,17 @@
-From: "pjotrp" <pjotrp@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can not figure out user name in building nix itself (1.6.1 and 1.7)
-Date: Wed, 04 Jun 2014 14:28:59 +0000
-Message-ID: <2825.closed.1401892139@nixpkgs.nixlore.dev>
-In-Reply-To: <2825@nixpkgs.nixlore.dev>
-References: <2825@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] netatalk: update to 3.1.2 and new nixos service module
+Date: Wed, 04 Jun 2014 17:29:24 +0000
+Message-ID: <2827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2825
-X-GitHub-Login: pjotrp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2827
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I haven't tested this with clients, but the servers start without error, making a PR so I don't forget about this.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2827
+base-commit: 3ee3a5d387123d8ed39a04571d593986b0c9cb42
