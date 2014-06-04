@@ -1,33 +1,24 @@
-From: "John Wiegley" <johnw@newartisans.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shake: fix binary dependency at binary_0_7_2_1
-Date: Wed, 04 Jun 2014 19:55:34 +0000
-Message-ID: <2828.patch.7db9166f20a6@nixpkgs.nixlore.dev>
-In-Reply-To: <2828@nixpkgs.nixlore.dev>
-References: <2828@nixpkgs.nixlore.dev>
+Subject: Re: Mutable users issue
+Date: Wed, 04 Jun 2014 22:22:53 +0000
+Message-ID: <2821.c45159731@nixpkgs.nixlore.dev>
+In-Reply-To: <2821@nixpkgs.nixlore.dev>
+References: <2821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2828/commits/7db9166f20a63e705a590fe40d7557032f7191b4
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2821#issuecomment-45159731
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/haskell-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+There can be 3 situations:
+1. Mutable users true, you let the system decide UIDs and GIDs and get mutability.
+2. Mutable users false, you let the system decide UIDs and GIDs and then get immutability.
+3. Mutable users false, you specify the UIDs and GIDs amd you get immutability.
 
-diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index be1571bc9023..f1dccb7929d2 100644
---- a/pkgs/top-level/haskell-packages.nix
-+++ b/pkgs/top-level/haskell-packages.nix
-@@ -2037,7 +2037,9 @@ self : let callPackage = x : y : modifyPrio (newScope self x y); in
- 
-   SHA = callPackage ../development/libraries/haskell/SHA {};
- 
--  shake = callPackage ../development/libraries/haskell/shake {};
-+  shake = callPackage ../development/libraries/haskell/shake {
-+    binary = self.binary_0_7_2_1;
-+  };
- 
-   shakespeare = callPackage ../development/libraries/haskell/shakespeare {};
- 
+If you are already doing 3., then you keep doing the same thing, this suggestion doesn't change anything.
+
+The suggestion is to have 2., so one can have flexibility such as wanting immutable users, but not wanting to specify the UIDs and GIDs.
+
+Is this impossible? Does it conflict with what you are already doing? Is there any backwards compatibility breaks?
