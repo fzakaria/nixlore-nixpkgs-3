@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "aherrmann" <aherrmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Default linux headers do not match the linux kernel
-Date: Thu, 05 Jun 2014 09:09:42 +0000
-Message-ID: <2832.closed.1401959382@nixpkgs.nixlore.dev>
-In-Reply-To: <2832@nixpkgs.nixlore.dev>
-References: <2832@nixpkgs.nixlore.dev>
+Subject: Re: myEnvFun for IPython with Nix on openSuse host
+Date: Thu, 05 Jun 2014 09:32:08 +0000
+Message-ID: <2818.c45199154@nixpkgs.nixlore.dev>
+In-Reply-To: <2818@nixpkgs.nixlore.dev>
+References: <2818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2832
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2818#issuecomment-45199154
+X-GitHub-Login: aherrmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@lethalman Thanks, exporting `out` worked as a quickfix.
