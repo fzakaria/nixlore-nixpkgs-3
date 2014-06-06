@@ -1,19 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "svanderburg" <svanderburg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libtasn1 CVE-2014-3469, CVE-2014-3468, CVE-2014-3467
-Date: Fri, 06 Jun 2014 08:02:03 +0000
-Message-ID: <2844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix cygwin support and add support for x86_64-cygwin
+Date: Fri, 06 Jun 2014 08:41:53 +0000
+Message-ID: <2823.c45315072@nixpkgs.nixlore.dev>
+In-Reply-To: <2823@nixpkgs.nixlore.dev>
+References: <2823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2844
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2823#issuecomment-45315072
+X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be updated to libtasn1 3.6:
-http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2014-3469
-http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2014-3468
-http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2014-3467
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/2844
+I think indeed should belong to the stdenv branch
