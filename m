@@ -1,32 +1,31 @@
 From: "Daniel Bergey" <bergey@alum.mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Include xclip in the PATH for pass
-Date: Fri, 06 Jun 2014 01:24:15 +0000
-Message-ID: <2840.patch.1dcdbd91aea1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pass(word-store): add withX flag to include xclip
+Date: Fri, 06 Jun 2014 01:24:16 +0000
+Message-ID: <2840.patch.d92286b1f4d8@nixpkgs.nixlore.dev>
 In-Reply-To: <2840@nixpkgs.nixlore.dev>
 References: <2840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2840/commits/1dcdbd91aea1e4df8e120b24dbc338cd1480239d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2840/commits/d92286b1f4d8e5e39d504abddd7449e6f056c149
 X-GitHub-Login: bergey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is necessary for pass(word-store) to send passwords to the
-clipboard / X-selection, rather than echoing to the terminal.
 ---
  pkgs/tools/security/pass/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix      | 1 +
+ 2 files changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/security/pass/default.nix b/pkgs/tools/security/pass/default.nix
-index 505bdd2efc86..94750e186f2f 100644
+index 94750e186f2f..bfbb1ee33490 100644
 --- a/pkgs/tools/security/pass/default.nix
 +++ b/pkgs/tools/security/pass/default.nix
 @@ -1,6 +1,6 @@
  { stdenv, fetchurl
  , coreutils, gnused, getopt, pwgen, git, tree, gnupg
--, makeWrapper }:
-+, makeWrapper, xclip }:
+-, makeWrapper, xclip }:
++, makeWrapper, withX, xclip }:
  
  stdenv.mkDerivation rec {
    version = "1.6.2";
@@ -34,7 +33,19 @@ index 505bdd2efc86..94750e186f2f 100644
  
      # Ensure all dependencies are in PATH
      wrapProgram $out/bin/pass \
--      --prefix PATH : "${coreutils}/bin:${gnused}/bin:${getopt}/bin:${gnupg}/bin:${git}/bin:${tree}/bin:${pwgen}/bin"
-+      --prefix PATH : "${coreutils}/bin:${gnused}/bin:${getopt}/bin:${gnupg}/bin:${git}/bin:${tree}/bin:${pwgen}/bin:${xclip}/bin"
+-      --prefix PATH : "${coreutils}/bin:${gnused}/bin:${getopt}/bin:${gnupg}/bin:${git}/bin:${tree}/bin:${pwgen}/bin:${xclip}/bin"
++      --prefix PATH : "${coreutils}/bin:${gnused}/bin:${getopt}/bin:${gnupg}/bin:${git}/bin:${tree}/bin:${pwgen}/bin${if  withX then ":${xclip}/bin" else ""}"
    '';
  }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ce0f7593f2cb..93c832f73f94 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -529,6 +529,7 @@ let
+ 
+   pass = callPackage ../tools/security/pass {
+     gnupg = gnupg1compat;
++    withX = false;
+   };
+ 
+   setfile = callPackage ../os-specific/darwin/setfile { };
