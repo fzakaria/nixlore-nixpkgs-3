@@ -1,29 +1,17 @@
 From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add system.unsafeOverrides to quick replace system dependencies
-Date: Fri, 06 Jun 2014 07:53:42 +0000
-Message-ID: <2837.c45311693@nixpkgs.nixlore.dev>
-In-Reply-To: <2837@nixpkgs.nixlore.dev>
-References: <2837@nixpkgs.nixlore.dev>
+Subject: Linux CVE-2014-3940, CVE-2014-3917
+Date: Fri, 06 Jun 2014 08:00:01 +0000
+Message-ID: <2843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2837#issuecomment-45311693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2843
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the end this is the new interface, can I merge? :)
+http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2014-3940
+http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2014-3917
 
-```
-  system.unsafeOverrides = with pkgs; [
-    ({ original = openssl;
-       replacement = callPackage /path/to/openssl {
-         fetchurl = fetchurlBoot;
-         cryptodevHeaders = linuxPackages.cryptodev.override {
-           fetchurl = fetchurlBoot;
-           onlyHeaders = true;
-         };
-       };
-    })
-  ];
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/2843
