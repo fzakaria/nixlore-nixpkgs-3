@@ -1,19 +1,17 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python build support scripts uses bash 4 features, but stdenvNative may lack bash 4
-Date: Fri, 06 Jun 2014 05:45:24 +0000
-Message-ID: <2835.c45304833@nixpkgs.nixlore.dev>
-In-Reply-To: <2835@nixpkgs.nixlore.dev>
-References: <2835@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add holy-project to nixpkgs. Patch is required until the next version is...
+Date: Fri, 06 Jun 2014 06:52:52 +0000
+Message-ID: <2842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2835#issuecomment-45304833
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2842
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Heh, missed that, a vs A :-) 
+... pushed to hackage.
 
-Yeah, so the shell comes from the build environment afaict. It's probably a bad thing to use the native shell for that.
-
-So :+1: on this being a bug.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2842
+base-commit: b8af23e4b756f50612695bd5db35eb5e54743ed7
