@@ -1,15 +1,17 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add MacVim
-Date: Sat, 07 Jun 2014 20:16:48 +0000
-Message-ID: <2856.merged.1402172208@nixpkgs.nixlore.dev>
-In-Reply-To: <2856@nixpkgs.nixlore.dev>
-References: <2856@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] PPSSPP: add platforms
+Date: Sat, 07 Jun 2014 20:30:37 +0000
+Message-ID: <2864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2856
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2864
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03bd5f9f4464d4ea4658340484d6c3d1db5c93a2.
+Hydra is not building this package. Someone [on the ML](http://lists.science.uu.nl/pipermail/nix-dev/2014-June/013537.html) suggested adding platforms.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2864
+base-commit: 6a3a9589e2fa15a4a3064a7cd923f6c1cb5e7cd3
