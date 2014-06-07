@@ -1,17 +1,30 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "Mateusz Kowalczyk" <fuuzetsu@fuuzetsu.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] PPSSPP: add platforms
-Date: Sat, 07 Jun 2014 20:30:37 +0000
-Message-ID: <2864@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] PPSSPP: add platforms
+Date: Sat, 07 Jun 2014 20:30:38 +0000
+Message-ID: <2864.patch.6c3cc8bb9553@nixpkgs.nixlore.dev>
+In-Reply-To: <2864@nixpkgs.nixlore.dev>
+References: <2864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2864/commits/6c3cc8bb9553f92697957da644908bd73fe556c8
 X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra is not building this package. Someone [on the ML](http://lists.science.uu.nl/pipermail/nix-dev/2014-June/013537.html) suggested adding platforms.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/2864
-base-commit: 6a3a9589e2fa15a4a3064a7cd923f6c1cb5e7cd3
+ pkgs/misc/emulators/ppsspp/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/misc/emulators/ppsspp/default.nix b/pkgs/misc/emulators/ppsspp/default.nix
+index db5e42e37eac..975de0f52701 100644
+--- a/pkgs/misc/emulators/ppsspp/default.nix
++++ b/pkgs/misc/emulators/ppsspp/default.nix
+@@ -29,5 +29,6 @@ in stdenv.mkDerivation {
+     description = "A PSP emulator, the Qt4 version.";
+     license = licenses.gpl2Plus;
+     maintainers = [ maintainers.fuuzetsu ];
++    platforms = platforms.linux ++ platforms.darwin ++ platforms.cygwin;
+   };
+ }
+\ No newline at end of file
