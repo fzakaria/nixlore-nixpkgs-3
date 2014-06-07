@@ -1,17 +1,17 @@
-From: "bergey" <bergey@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Include xclip in the PATH for pass
-Date: Fri, 06 Jun 2014 23:57:05 +0000
-Message-ID: <2840.c45395080@nixpkgs.nixlore.dev>
-In-Reply-To: <2840@nixpkgs.nixlore.dev>
-References: <2840@nixpkgs.nixlore.dev>
+Subject: Re: How to install with syslinux instead of grub
+Date: Sat, 07 Jun 2014 05:31:22 +0000
+Message-ID: <2845.c45401753@nixpkgs.nixlore.dev>
+In-Reply-To: <2845@nixpkgs.nixlore.dev>
+References: <2845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2840#issuecomment-45395080
-X-GitHub-Login: bergey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2845#issuecomment-45401753
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just put xclip behind a flag, using the `emacs` derivation as a model.  If there's a better model, I'm happy to revise.
+Not sure about syslinux, but kernel config is covered under section #2.7 of the manual: http://nixos.org/nixos/manual/#ch-configuration
 
-I don't feel that strongly about which is the default.  I don't think we need both on hydra, since `pass` is a shell script, so it doesn't take any time to build locally, and the PATH setting shouldn't affect the success of the build.
+I suggest you use the mailing list for questions like these instead. The issue tracker is for issues.
