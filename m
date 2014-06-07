@@ -1,23 +1,15 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] add MacVim
-Date: Sat, 07 Jun 2014 20:11:06 +0000
-Message-ID: <2856.c45419940@nixpkgs.nixlore.dev>
+Date: Sat, 07 Jun 2014 20:15:17 +0000
+Message-ID: <2856.c45420031@nixpkgs.nixlore.dev>
 In-Reply-To: <2856@nixpkgs.nixlore.dev>
 References: <2856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2856#issuecomment-45419940
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2856#issuecomment-45420031
+X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here are a couple vim snippets to test the interfaces:
-
-```
-:python print "Hello from Python"
-:ruby print "Hello from Ruby"
-:lua print("Hello from Lua")
-:perl VIM::Msg("Hello from Perl")
-:tcl ::vim::beep
-```
+I believe the install_name thing comes into play only if the dylib appears on the executable's link line and the executable requires it as a startup-time dependency, so what you're doing doing with the rpaths I think is perfectly fine.
