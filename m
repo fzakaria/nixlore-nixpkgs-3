@@ -1,15 +1,15 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shake: fix binary dependency at binary_0_7_2_1
-Date: Sat, 07 Jun 2014 08:55:51 +0000
-Message-ID: <2828.c45405209@nixpkgs.nixlore.dev>
-In-Reply-To: <2828@nixpkgs.nixlore.dev>
-References: <2828@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libtasn1: 3.4 -> 3.6. Closes #2844
+Date: Sat, 07 Jun 2014 10:49:06 +0000
+Message-ID: <2857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2828#issuecomment-45405209
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2857
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti This one is really puzzling me.  Can you ping me on IRC some time so that we can look at it together?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2857
+base-commit: 36e6eda5fc21e655b172a3c8a445930bafb64e73
