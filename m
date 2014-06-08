@@ -1,15 +1,17 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Chromium plugins are broken
-Date: Sun, 08 Jun 2014 10:20:52 +0000
-Message-ID: <2799.c45433370@nixpkgs.nixlore.dev>
-In-Reply-To: <2799@nixpkgs.nixlore.dev>
-References: <2799@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] uhub: initial package and service expression
+Date: Sun, 08 Jun 2014 16:46:15 +0000
+Message-ID: <2870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2799#issuecomment-45433370
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2870
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ahh after update, same problem...
+Uhub is a ADC hub server implentation.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2870
+base-commit: 2b9ea7fd906b759115b76d7e0f08b92f1b316dbf
