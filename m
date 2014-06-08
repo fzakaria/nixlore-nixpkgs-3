@@ -1,15 +1,15 @@
-From: "deepfire" <deepfire@users.noreply.github.com>
+From: "fmap" <fmap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LUKS / LVM boot failure -- excess mounts?
-Date: Sun, 08 Jun 2014 01:11:54 +0000
-Message-ID: <2867.c45425492@nixpkgs.nixlore.dev>
-In-Reply-To: <2867@nixpkgs.nixlore.dev>
-References: <2867@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [haskell] X11-rm-0.2: A binding to the resource management functions missing from X11.
+Date: Sun, 08 Jun 2014 01:34:49 +0000
+Message-ID: <2869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2867#issuecomment-45425492
-X-GitHub-Login: deepfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2869
+X-GitHub-Login: fmap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lethalman, how do I get an .iso for arbitrary points of master?  I've looked at hydra's continuous builds, but the resulting .iso's are unavailable.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2869
+base-commit: 476a3d818fba2d50c169af5ab4775be2b7e64c3b
