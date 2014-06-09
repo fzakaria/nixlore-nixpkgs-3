@@ -1,15 +1,20 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-option not recognizing local changed options
-Date: Mon, 09 Jun 2014 18:46:49 +0000
-Message-ID: <2877.c45528272@nixpkgs.nixlore.dev>
-In-Reply-To: <2877@nixpkgs.nixlore.dev>
-References: <2877@nixpkgs.nixlore.dev>
+Subject: Running NixOS inside Docker
+Date: Mon, 09 Jun 2014 18:53:10 +0000
+Message-ID: <2878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2877#issuecomment-45528272
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2878
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's say you add a new module with new options in your own nixpkgs clone. Then like nixos-rebuild switch -I nixpkgs=/path/to/nixpkgs it should be nixos-option -I nixpkgs=/path/to/nixpkgs, otherwise nixos-option can't find the new options.
+Follow up from #1088. I'd like to run NixOS inside a Docker container. The motivation is to provision Docker images with NixOS as devops are used to Docker API.
+
+Solutions:
+
+- https://github.com/hercules-ci/arion
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/2878
