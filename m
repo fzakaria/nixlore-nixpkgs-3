@@ -1,40 +1,41 @@
 From: "Jonathan Glines" <auntieNeo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/13] Working on adding typespeed.
-Date: Mon, 09 Jun 2014 05:33:36 +0000
-Message-ID: <2876.patch.833b4276e8fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/13] Working on a package for nitrogen.
+Date: Mon, 09 Jun 2014 05:33:37 +0000
+Message-ID: <2876.patch.49fe134cb011@nixpkgs.nixlore.dev>
 In-Reply-To: <2876@nixpkgs.nixlore.dev>
 References: <2876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2876/commits/833b4276e8fa553fb921c6c91252b7d98ead6375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2876/commits/49fe134cb011d66bdfea77579970f23d583911a4
 X-GitHub-Login: auntieNeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/tools/X11/nitrogen/default.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+ create mode 100644 pkgs/tools/X11/nitrogen/default.nix
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e0b35e55d47f..6b0988207f66 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1599,6 +1599,8 @@ let
- 
-   nilfs_utils = callPackage ../tools/filesystems/nilfs-utils {};
- 
-+  nitrogen = callPackage ../tools/X11/nitrogen {};
+diff --git a/pkgs/tools/X11/nitrogen/default.nix b/pkgs/tools/X11/nitrogen/default.nix
+new file mode 100644
+index 000000000000..e9e6587179af
+--- /dev/null
++++ b/pkgs/tools/X11/nitrogen/default.nix
+@@ -0,0 +1,16 @@
++{ stdenv, fetchurl, pkgconfig }:
 +
-   nlopt = callPackage ../development/libraries/nlopt {};
- 
-   npapi_sdk = callPackage ../development/libraries/npapi-sdk {};
-@@ -10089,6 +10091,8 @@ let
- 
-   trigger = callPackage ../games/trigger { };
- 
-+  typespeed = callPackage ../games/typespeed { };
++stdenv.mkDerivation rec {
++  name = "nitrogen-1.5.2";
 +
-   ufoai = callPackage ../games/ufoai { };
- 
-   ultimatestunts = callPackage ../games/ultimatestunts { };
++  src = fetchurl {
++    url = "http://projects.l3ib.org/nitrogen/files/nitrogen-1.5.2.tar.gz";
++    sha256 = "60a2437ce6a6c0ba44505fc8066c1973140d4bb48e1e5649f525c7b0b8bf9fd2";
++  };
++
++  meta = {
++    description = "A background browser and setter for X windows";
++    homepage = http://projects.l3ib.org/nitrogen/;
++    platforms = stdenv.lib.platforms.linux;
++  };
++}
