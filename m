@@ -1,15 +1,15 @@
-From: "relrod" <relrod@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Purescript + deps
-Date: Mon, 09 Jun 2014 08:24:28 +0000
-Message-ID: <2768.c45470373@nixpkgs.nixlore.dev>
-In-Reply-To: <2768@nixpkgs.nixlore.dev>
-References: <2768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: link againest libudev for linux, fix #2731
+Date: Mon, 09 Jun 2014 09:18:17 +0000
+Message-ID: <2784.c45473726@nixpkgs.nixlore.dev>
+In-Reply-To: <2784@nixpkgs.nixlore.dev>
+References: <2784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2768#issuecomment-45470373
-X-GitHub-Login: relrod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2784#issuecomment-45473726
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, I will poke them. :)
+@iyzsong cool, let's merge and revert my commits.
