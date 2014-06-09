@@ -1,15 +1,18 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: link againest libudev for linux, fix #2731
-Date: Mon, 09 Jun 2014 16:35:45 +0000
-Message-ID: <2784.c45512160@nixpkgs.nixlore.dev>
-In-Reply-To: <2784@nixpkgs.nixlore.dev>
-References: <2784@nixpkgs.nixlore.dev>
+Subject: Re: nixos-option not recognizing local changed options
+Date: Mon, 09 Jun 2014 17:07:14 +0000
+Message-ID: <2877.c45516030@nixpkgs.nixlore.dev>
+In-Reply-To: <2877@nixpkgs.nixlore.dev>
+References: <2877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2784#issuecomment-45512160
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2877#issuecomment-45516030
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iyzsong openra doesn't depend on mesa, I'm not sure this is the best way.
+I am not sure to understand what you mean by "missing a -l switch"?
+nixos-option introspects the default configuration file and extract & format annotations left behind by the module system.  If the module is not imported, nixos-option will not find it.
+
+Do you have a specific command line which is not working as expected? What is the current output, and the expected one?
