@@ -1,15 +1,16 @@
 From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add system.unsafeOverrides to quick replace system dependencies
-Date: Mon, 09 Jun 2014 13:42:59 +0000
-Message-ID: <2837.merged.1402321379@nixpkgs.nixlore.dev>
-In-Reply-To: <2837@nixpkgs.nixlore.dev>
-References: <2837@nixpkgs.nixlore.dev>
+Subject: nixos-option not recognizing local changed options
+Date: Mon, 09 Jun 2014 14:48:55 +0000
+Message-ID: <2877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2877
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5aeae49ef2bf7e2f4d51307175eb34c66d7a0cc.
+When testing the addition of new options in nixos modules, nixos-option obviously couldn't find the new options. Is it missing a -I switch?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/2877
