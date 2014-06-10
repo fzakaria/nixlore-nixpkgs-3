@@ -1,18 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: upower -d reporting 0% battery
-Date: Tue, 10 Jun 2014 12:36:37 +0000
-Message-ID: <2884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: Do not take string context into account
+Date: Tue, 10 Jun 2014 12:40:57 +0000
+Message-ID: <2883.reopened.1402404057@nixpkgs.nixlore.dev>
+In-Reply-To: <2883@nixpkgs.nixlore.dev>
+References: <2883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2884
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2883
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This happens to me: https://bugs.freedesktop.org/show_bug.cgi?id=71874
-
-I'm not sure it's the same bug, but it says that upowerd 0.9.23 on fedora has a backported patch. On Ubuntu I never had it happen. Could it be our upower is missing the patch?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/2884
+Reopened.
