@@ -1,52 +1,68 @@
 From: =?utf-8?q?S=C3=B6nke_Hahn?= <soenkehahn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] haskell-io-memoize: new package, v1.0.0.0
-Date: Wed, 11 Jun 2014 07:59:25 +0000
-Message-ID: <2893.patch.1d3477c422a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] haskell-hspec2: new package, v0.3.0
+Date: Wed, 11 Jun 2014 07:59:26 +0000
+Message-ID: <2893.patch.de0520bb3a56@nixpkgs.nixlore.dev>
 In-Reply-To: <2893@nixpkgs.nixlore.dev>
 References: <2893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2893/commits/1d3477c422a1b756e46683f51a87ec8b58dc6c80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2893/commits/de0520bb3a56b8bec127d13a050b8f48ef26f0b2
 X-GitHub-Login: soenkehahn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/haskell/io-memoize/default.nix        | 13 +++++++++++++
- pkgs/top-level/haskell-packages.nix                 |  2 ++
- 2 files changed, 15 insertions(+)
- create mode 100644 pkgs/development/libraries/haskell/io-memoize/default.nix
+ .../libraries/haskell/hspec2/default.nix      | 29 +++++++++++++++++++
+ pkgs/top-level/haskell-packages.nix           |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/libraries/haskell/hspec2/default.nix
 
-diff --git a/pkgs/development/libraries/haskell/io-memoize/default.nix b/pkgs/development/libraries/haskell/io-memoize/default.nix
+diff --git a/pkgs/development/libraries/haskell/hspec2/default.nix b/pkgs/development/libraries/haskell/hspec2/default.nix
 new file mode 100644
-index 000000000000..bba2cd3b1e0f
+index 000000000000..be49f612aaac
 --- /dev/null
-+++ b/pkgs/development/libraries/haskell/io-memoize/default.nix
-@@ -0,0 +1,13 @@
-+{ cabal, spawn }:
++++ b/pkgs/development/libraries/haskell/hspec2/default.nix
+@@ -0,0 +1,29 @@
++{ cabal, ansiTerminal, async, deepseq, doctest, filepath, ghcPaths
++, hspecExpectations, hspecMeta, HUnit, ioMemoize, QuickCheck
++, quickcheckIo, random, setenv, silently, tfRandom, time
++, transformers
++}:
 +
 +cabal.mkDerivation (self: {
-+  pname = "io-memoize";
-+  version = "1.0.0.0";
-+  sha256 = "1z6aimyg7wasaqmacpch7skfm9iyl7khd54lfmb8iwghyfvah5d0";
-+  buildDepends = [ spawn ];
++  pname = "hspec2";
++  version = "0.3.0";
++  sha256 = "0ia19jraz2di31c48lh0kswkb2573jxm7msf33i8d5a5yq8y9wwp";
++  isLibrary = true;
++  isExecutable = true;
++  buildDepends = [
++    ansiTerminal async deepseq filepath hspecExpectations HUnit
++    ioMemoize QuickCheck quickcheckIo random setenv tfRandom time
++    transformers
++  ];
++  testDepends = [
++    ansiTerminal async deepseq doctest filepath ghcPaths
++    hspecExpectations hspecMeta HUnit ioMemoize QuickCheck quickcheckIo
++    random setenv silently tfRandom time transformers
++  ];
 +  meta = {
-+    description = "Memoize IO actions";
-+    license = self.stdenv.lib.licenses.bsd3;
++    homepage = "http://hspec.github.io/";
++    description = "Alpha version of Hspec 2.0";
++    license = self.stdenv.lib.licenses.mit;
 +    platforms = self.ghc.meta.platforms;
 +  };
 +})
 diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index 3676d46cff1d..c519eb14080e 100644
+index c519eb14080e..ed1445e2e447 100644
 --- a/pkgs/top-level/haskell-packages.nix
 +++ b/pkgs/top-level/haskell-packages.nix
-@@ -1236,6 +1236,8 @@ self : let callPackage = x : y : modifyPrio (newScope self x y); in
+@@ -1156,6 +1156,8 @@ self : let callPackage = x : y : modifyPrio (newScope self x y); in
  
-   ioChoice = callPackage ../development/libraries/haskell/io-choice {};
+   hspec = callPackage ../development/libraries/haskell/hspec {};
  
-+  ioMemoize = callPackage ../development/libraries/haskell/io-memoize {};
++  hspec2 = callPackage ../development/libraries/haskell/hspec2 {};
 +
-   IORefCAS = callPackage ../development/libraries/haskell/IORefCAS {};
+   hspecExpectations = callPackage ../development/libraries/haskell/hspec-expectations {};
  
-   IOSpec = callPackage ../development/libraries/haskell/IOSpec {};
+   hspecExpectationsLens = callPackage ../development/libraries/haskell/hspec-expectations-lens {};
