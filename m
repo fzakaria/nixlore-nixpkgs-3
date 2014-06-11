@@ -1,64 +1,78 @@
 From: "Emery Hemingway" <emery@vfemail.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] venom: initial expression
-Date: Wed, 11 Jun 2014 16:13:44 +0000
-Message-ID: <2903.patch.be72c3e25938@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] sodium: cleanup, run tests
+Date: Wed, 11 Jun 2014 16:13:45 +0000
+Message-ID: <2903.patch.4b62c41b68d0@nixpkgs.nixlore.dev>
 In-Reply-To: <2903@nixpkgs.nixlore.dev>
 References: <2903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2903/commits/be72c3e259383febdbeb224de69fdd10ede5dda3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2903/commits/4b62c41b68d05cbd6210abf9b0df9355f69f8ef5
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/networking/venom/default.nix | 24 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/applications/networking/venom/default.nix
+ pkgs/development/libraries/sodium/default.nix | 46 +++++++++++--------
+ 1 file changed, 27 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/applications/networking/venom/default.nix b/pkgs/applications/networking/venom/default.nix
-new file mode 100644
-index 000000000000..0be6e133dbf8
---- /dev/null
-+++ b/pkgs/applications/networking/venom/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, fetchurl, cmake, vala, pkgconfig, gtk3, gnome3, sqlite, json_glib, libtoxcore }:
+diff --git a/pkgs/development/libraries/sodium/default.nix b/pkgs/development/libraries/sodium/default.nix
+index 93f2ff0de6b6..e1ea32950574 100644
+--- a/pkgs/development/libraries/sodium/default.nix
++++ b/pkgs/development/libraries/sodium/default.nix
+@@ -1,28 +1,36 @@
+ {stdenv, fetchurl}:
 +
-+let
-+  date = "20140605";
-+  version = "91b1f357";
-+in
-+stdenv.mkDerivation rec {
-+  name = "venom-${date}-${version}";
+ let
+-  s = # Generated upstream information
+-  rec {
+-    baseName="sodium";
+-    version="0.5.0";
+-    name="${baseName}-${version}";
+-    hash="1w7rrnsvhhzhywrr3nhlhppv4kqzdszz3dwy8jrsv8lrj5hs181w";
+-    url="http://download.dnscrypt.org/libsodium/releases/libsodium-0.5.0.tar.gz";
+-    sha256="1w7rrnsvhhzhywrr3nhlhppv4kqzdszz3dwy8jrsv8lrj5hs181w";
+-  };
+-  buildInputs = [
+-  ];
++  version="0.5.0";  
+ in
+ stdenv.mkDerivation {
+-  inherit (s) name version;
+-  inherit buildInputs;
++  name = "sodium-${version}";
 +
-+  src = fetchurl {
-+    url = "https://github.com/naxuroqa/Venom/tarball/${version}";
-+    name = "${name}.tar.gz";
-+    sha256 = "1fsg6yqjnh199vqwipvcshr8wqw49xpc0l1ramhpf80xaci08v3b";
-+  };
+   src = fetchurl {
+-    inherit (s) url sha256;
++    url = "https://github.com/jedisct1/libsodium/releases/download/0.5.0/libsodium-${version}.tar.gz";
++    sha256="1w7rrnsvhhzhywrr3nhlhppv4kqzdszz3dwy8jrsv8lrj5hs181w";
+   };
 +
-+  buildInputs = [ cmake vala pkgconfig gtk3 gnome3.libgee sqlite json_glib libtoxcore ];
++  doCheck = true;
 +
-+  meta = {
-+    description = "Vala/Gtk+ graphical user interface for Tox";
-+    homepage = https://github.com/naxuroqa/Venom;
-+    license = stdenv.lib.licenses.gpl3;
-+    maintainers = [ stdenv.lib.maintainers.emery ];
-+  };
-+}
-\ No newline at end of file
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c0cc88c208e0..9c50c61d19e0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11165,6 +11165,8 @@ let
- 
-   patoline = PatolineEnv ocamlPackages_4_00_1;
- 
-+  venom = callPackage ../applications/networking/venom { };
+   meta = {
+-    inherit (s) version;
+-    description = ''A cryptography library with simple API'';
+-    license = stdenv.lib.licenses.mit ;
+-    maintainers = [stdenv.lib.maintainers.raskin];
+-    platforms = stdenv.lib.platforms.linux;
++    description = "Sodium is a portable, cross-compilable fork of NaCl";
++    longDescription = ''
++      NaCl (pronounced "salt") is a new easy-to-use high-speed software library for network communication, encryption, decryption, signatures, etc.
 +
-   znc = callPackage ../applications/networking/znc { };
- 
-   zncModules = recurseIntoAttrs (
++      NaCl's goal is to provide all of the core operations needed to build higher-level cryptographic tools.
++
++      Sodium is a portable, cross-compilable, installable, packageable fork of NaCl (based on the latest released upstream version nacl-20110221), with a compatible API.
++
++      The design choices, particularly in regard to the Curve25519 Diffie-Hellman function, emphasize security (whereas NIST curves emphasize "performance" at the cost of security), and "magic constants" in NaCl/Sodium have clear rationales.
++
++      The same cannot be said of NIST curves, where the specific origins of certain constants are not described by the standards.
++
++      And despite the emphasis on higher security, primitives are faster across-the-board than most implementations of the NIST standards.
++    '';
++    homepage = https://github.com/jedisct1/libsodium;
++    license = stdenv.lib.licenses.mit;
++    maintainers = with stdenv.lib.maintainers; [ raskin emery ];
++    platforms = stdenv.lib.platforms.all;
+   };
+ }
