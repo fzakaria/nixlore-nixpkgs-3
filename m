@@ -1,15 +1,17 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "soenkehahn" <soenkehahn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnutls CVE
-Date: Wed, 11 Jun 2014 07:47:19 +0000
-Message-ID: <2892.closed.1402472839@nixpkgs.nixlore.dev>
-In-Reply-To: <2892@nixpkgs.nixlore.dev>
-References: <2892@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] haskell-hspec2: new package, v0.3.0
+Date: Wed, 11 Jun 2014 07:59:23 +0000
+Message-ID: <2893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2892
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2893
+X-GitHub-Login: soenkehahn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+And dependencies.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2893
+base-commit: 756a3111dce8dfe87969bd18aab663d7778aaeb8
