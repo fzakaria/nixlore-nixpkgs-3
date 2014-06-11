@@ -1,19 +1,34 @@
 From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: upower -d reporting 0% battery
-Date: Wed, 11 Jun 2014 07:26:43 +0000
-Message-ID: <2884.c45710092@nixpkgs.nixlore.dev>
+Date: Wed, 11 Jun 2014 07:33:14 +0000
+Message-ID: <2884.c45710582@nixpkgs.nixlore.dev>
 In-Reply-To: <2884@nixpkgs.nixlore.dev>
 References: <2884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2884#issuecomment-45710092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2884#issuecomment-45710582
 X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found an issue: I can no longer suspend :sweat_smile: 
+Oddly enough, this works:
 
-upowerd is running, no issues in the log, but it is not on DBus. It should be listening on org.freedesktop.UPower - nothing there.
+```
+$ dbus-send --print-reply             --system             --dest=org.freedesktop.UPower             /org/freedesktop/UPower             org.freedesktop.UPower.EnumerateDevices
+method return sender=:1.246 -> dest=:1.255 reply_serial=2
+   array [
+      object path "/org/freedesktop/UPower/devices/line_power_AC"
+      object path "/org/freedesktop/UPower/devices/battery_BAT0"
+   ]
+```
 
-The man page says that normally dbus-daemon should be doing the listening, but that doesn't seem to be the case.
+So something is listening, but the Suspend() method doesn't exist.
+
+```
+Error org.freedesktop.DBus.Error.UnknownMethod: Method "Suspend" with signature "" on interface "org.freedesktop.UPower" doesn't exist
+```
+
+http://upower.freedesktop.org/docs/UPower.html
+
+:confused:
