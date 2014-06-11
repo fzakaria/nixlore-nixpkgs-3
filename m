@@ -1,15 +1,20 @@
-From: "chexxor" <chexxor@users.noreply.github.com>
+From: "robberer" <robberer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Running NixOS inside Docker
-Date: Wed, 11 Jun 2014 14:07:55 +0000
-Message-ID: <2878.c45745669@nixpkgs.nixlore.dev>
-In-Reply-To: <2878@nixpkgs.nixlore.dev>
-References: <2878@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] teamviewer: fix broken links
+Date: Wed, 11 Jun 2014 14:20:18 +0000
+Message-ID: <2901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2878#issuecomment-45745669
-X-GitHub-Login: chexxor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2901
+X-GitHub-Login: robberer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for making this, @iElectric. I think Docker is very different from other container projects, such as libvirt, because Docker is super-easy to get started with. It has images in a central repo for easy download, like VagrantCloud, and it's got projects, both big and small, which provide nice GUIs.
+this fixes broken download links.
+
+teamviewer 8 SHA changed because the old link pointed at the new version 9
+teamviewer 7 link -> 404: Not Found.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2901
+base-commit: 9b899d860065763454a3fcef79dbe15d06f3842b
