@@ -1,15 +1,18 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: texlive-core no longer provides 't1asm' => breaks lilypond => breaks asciidocFull
-Date: Wed, 11 Jun 2014 19:36:32 +0000
-Message-ID: <2890.c45789017@nixpkgs.nixlore.dev>
-In-Reply-To: <2890@nixpkgs.nixlore.dev>
-References: <2890@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] CUPS version bump.
+Date: Wed, 11 Jun 2014 19:56:17 +0000
+Message-ID: <2906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2890#issuecomment-45789017
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2906
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That was no research... I just directly used a simple browser shortcut that I use often :-)
+Also added compile time patch for networked printers, please refer to
+https://www.cups.org/str.php?L4408
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2906
+base-commit: 2151abb92d7bfd603c919781d58d94645c3018c9
