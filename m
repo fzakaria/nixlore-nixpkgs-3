@@ -1,16 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Tox
-Date: Wed, 11 Jun 2014 16:31:11 +0000
-Message-ID: <2903.c45765762@nixpkgs.nixlore.dev>
-In-Reply-To: <2903@nixpkgs.nixlore.dev>
-References: <2903@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell-pipes-text: new expression
+Date: Wed, 11 Jun 2014 16:54:27 +0000
+Message-ID: <2904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2903#issuecomment-45765762
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2904
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm 50170FA7465F1A4113A5E89F7F3CC7B34740621750AC7087DB3512085E4C9309F3427394C1C9
- if anyone wants to test.
+I only tested this against channel, master would have required too many rebuilds for me
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2904
+base-commit: 5a44c0a7ce0f324cd53831022047764580005dca
