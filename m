@@ -1,15 +1,25 @@
-From: "hrdinka" <hrdinka@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nsd: add package and service version 4.0.3
-Date: Thu, 12 Jun 2014 09:26:08 +0000
-Message-ID: <2240.closed.1402565168@nixpkgs.nixlore.dev>
-In-Reply-To: <2240@nixpkgs.nixlore.dev>
-References: <2240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Adding SweetHome3D, TexturesLibraryEditor, FurnitureLibraryEditor
+Date: Thu, 12 Jun 2014 22:15:08 +0000
+Message-ID: <2278.c45954935@nixpkgs.nixlore.dev>
+In-Reply-To: <2278@nixpkgs.nixlore.dev>
+References: <2278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2240
-X-GitHub-Login: hrdinka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2278#issuecomment-45954935
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Still something wrong:
+
+```
+$ nix-build -A sweethome3d.furniture-editor
+error: cannot coerce a set to a string, at /home/bfo/nixpkgs/pkgs/applications/misc/sweethome3d/editors.nix:17:12
+(use `--show-trace' to show detailed location information)
+
+$ nix-build -A sweethome3d.textures-editor
+error: cannot coerce a set to a string, at /home/bfo/nixpkgs/pkgs/applications/misc/sweethome3d/editors.nix:17:12
+(use `--show-trace' to show detailed location information)
+```
