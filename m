@@ -1,18 +1,15 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CUPS version bump.
-Date: Thu, 12 Jun 2014 09:29:51 +0000
-Message-ID: <2906.c45847794@nixpkgs.nixlore.dev>
-In-Reply-To: <2906@nixpkgs.nixlore.dev>
-References: <2906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nsd: add package version 4.0.3
+Date: Thu, 12 Jun 2014 09:31:57 +0000
+Message-ID: <2914.merged.1402565517@nixpkgs.nixlore.dev>
+In-Reply-To: <2914@nixpkgs.nixlore.dev>
+References: <2914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2906#issuecomment-45847794
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2914
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wait, having this brand-new cups without avahi is somewhat crazy. Why don't we pass avahi as a build input?
-
-Personally I'm interested mostly in network printing (although I'm considering migrating my printserver to NixOS one day, but not right now), so it seems that this PR is fine as it neither enhances nor breaks somewhat broken right now local printing while bringing a newer cups version.
-Unfortunately updating cups involves a number of gtk and qt related rebuild, I'll keep you posted.
+Merged into master as 97ff4b2172cb56e2de22ba6aff470773e1a60281.
