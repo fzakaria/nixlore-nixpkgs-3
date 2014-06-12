@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "victoredwardocallaghan" <victoredwardocallaghan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nsd-service: add service module for nsd
-Date: Thu, 12 Jun 2014 09:32:47 +0000
-Message-ID: <2915.merged.1402565567@nixpkgs.nixlore.dev>
-In-Reply-To: <2915@nixpkgs.nixlore.dev>
-References: <2915@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] New package: flashrom - update your bios from NixOS
+Date: Thu, 12 Jun 2014 09:39:22 +0000
+Message-ID: <2916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2915
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2916
+X-GitHub-Login: victoredwardocallaghan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9118488a690273e430c3d2e94304f51b669de82d.
+Signed-off-by: Edward O'Callaghan eocallaghan@alterapraxis.com
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2916
+base-commit: 80b701ca94a8b781adb2b08aea0e1308c3a140a2
