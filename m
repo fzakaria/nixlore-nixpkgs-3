@@ -1,36 +1,27 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] New package: flashrom - update your bios from NixOS
-Date: Thu, 12 Jun 2014 11:14:30 +0000
-Message-ID: <2916.c45879339@nixpkgs.nixlore.dev>
-In-Reply-To: <2916@nixpkgs.nixlore.dev>
-References: <2916@nixpkgs.nixlore.dev>
+Subject: Re: Chromium plugins are broken
+Date: Thu, 12 Jun 2014 12:33:08 +0000
+Message-ID: <2799.c45885337@nixpkgs.nixlore.dev>
+In-Reply-To: <2799@nixpkgs.nixlore.dev>
+References: <2799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2916#issuecomment-45879339
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2799#issuecomment-45885337
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The install phase fails:
+Yup, confirmed not working with Google Talk plugin.
+
+It does see the preload library:
 
 ```
-make[1]: Leaving directory `/tmp/nix-build-flashrom-0.9.7.drv-0/flashrom-0.9.7/util/ich_descriptors_tool'
-installing
-install flags: install SHELL=/nix/store/p0vd3ydvxplbpjffkpblwj5dahcmp9ri-bash-4.2-p45/bin/bash    
-building compiler
-Checking for a C compiler... found.
-Target arch is x86
-Target OS is Linux
-building features
-Checking for FTDI support... found.
-Checking for FT232H support in libftdi... found.
-Checking if Linux SPI headers are present... yes.
-Checking for utsname support... found.
-building install
-mkdir -p /usr/local/sbin
-mkdir: cannot create directory '/usr/local': Permission denied
-make: *** [install] Error 1
-builder for `/nix/store/bdibvz3z12iyw9gclwih7zz1svmlcsan-flashrom-0.9.7.drv' failed with exit code 2
-error: build of `/nix/store/bdibvz3z12iyw9gclwih7zz1svmlcsan-flashrom-0.9.7.drv' failed
+$ lsof -p `pgrep -f chromium | head -1`|grep -i talk
+lsof: WARNING: can't stat() fuse.gvfsd-fuse file system /run/user/20577/gvfs
+  Output information may be incomplete.
+chromium 391 wmertens  mem       REG               0,17             1616848 /nix/store/5a23g6lav006jsym80664y6sksnxamcj-google-talk-plugin-5.1.5.0/libexec/google/talkplugin/libpreload.so (path dev=0,22)
+chromium 391 wmertens  349u      REG               0,36      3072   2742898 /home/wmertens/.config/chromium/Default/Local Storage/https_talkgadget.google.com_0.localstorage
 ```
+
+If people with working plugins could provide the output of `lsof -p $(pgrep -f chromium | head -1)|grep -i talk` that'd be great.
