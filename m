@@ -1,15 +1,17 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "hrdinka" <hrdinka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird-bin: update to version 24.6.0
-Date: Thu, 12 Jun 2014 08:42:35 +0000
-Message-ID: <2909.closed.1402562555@nixpkgs.nixlore.dev>
-In-Reply-To: <2909@nixpkgs.nixlore.dev>
-References: <2909@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nsd: add package version 4.0.3
+Date: Thu, 12 Jun 2014 09:23:14 +0000
+Message-ID: <2914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2909
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2914
+X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This patch just adds the NSD package. The patch was part of the (closed) pull request #2240 and split into two parts as requested.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2914
+base-commit: c5f019e9a0644f4b3eb3b58195c021c1e825b11d
