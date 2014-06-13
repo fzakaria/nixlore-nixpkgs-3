@@ -1,21 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "drozv" <drozv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support setting PWD in systemd scripts
-Date: Fri, 13 Jun 2014 14:20:15 +0000
-Message-ID: <2925.c46016594@nixpkgs.nixlore.dev>
-In-Reply-To: <2925@nixpkgs.nixlore.dev>
-References: <2925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix x11 include and lib parameters for configure script.
+Date: Fri, 13 Jun 2014 15:33:07 +0000
+Message-ID: <2923.c46025497@nixpkgs.nixlore.dev>
+In-Reply-To: <2923@nixpkgs.nixlore.dev>
+References: <2923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2925#issuecomment-46016594
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2923#issuecomment-46025497
+X-GitHub-Login: drozv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should already be supported by setting:
-
-```
-serviceConfig.WorkingDirectory = "/bla";
-```
-
-in the service definition.
+That makes sense to me, maybe x11 support should be enabled based on services.xserver.enable ?
