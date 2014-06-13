@@ -1,70 +1,73 @@
 From: "Florent Becker" <florent.becker@ens-lyon.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/19] Add tyxml (XML library for ocaml)
-Date: Fri, 13 Jun 2014 15:57:35 +0000
-Message-ID: <2930.patch.3bc70a777180@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/19] Add a derivation for the ocsigen server (ocaml webserver)
+Date: Fri, 13 Jun 2014 15:57:36 +0000
+Message-ID: <2930.patch.4a05127df3b0@nixpkgs.nixlore.dev>
 In-Reply-To: <2930@nixpkgs.nixlore.dev>
 References: <2930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2930/commits/3bc70a77718035b3c7da324a625a703adecb5cb0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2930/commits/4a05127df3b054beb7500e61b067fbf0e05a4f81
 X-GitHub-Login: FlorentBecker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/tyxml/default.nix           | 30 +++++++++++++++++++
+ .../ocaml-modules/ocsigen-server/default.nix  | 34 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/tyxml/default.nix
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/ocsigen-server/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/tyxml/default.nix b/pkgs/development/ocaml-modules/tyxml/default.nix
+diff --git a/pkgs/development/ocaml-modules/ocsigen-server/default.nix b/pkgs/development/ocaml-modules/ocsigen-server/default.nix
 new file mode 100644
-index 000000000000..39cee4e32ce0
+index 000000000000..0e01b811b57c
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/tyxml/default.nix
-@@ -0,0 +1,30 @@
-+{stdenv, fetchurl, ocaml, findlib, ocaml_oasis}:
++++ b/pkgs/development/ocaml-modules/ocsigen-server/default.nix
+@@ -0,0 +1,34 @@
++{stdenv, fetchurl, ocaml, findlib, which, ocaml_react, ocaml_ssl, ocaml_lwt, ocamlnet, ocaml_pcre, cryptokit, tyxml, ocaml_ipaddr, zlib, libev, openssl, ocaml_sqlite3, tree}:
 +
 +stdenv.mkDerivation {
-+  name = "tyxml-3.0.0";
-+
++  name = "ocsigenserver-2.4.0";
++  
 +  src = fetchurl {
-+    url = http://ocsigen.org/download/tyxml-3.0.0.tar.gz;
-+    sha256 = "0cvbmyg4g0lg4f23032cjlxqklisccbjgj47117wm6gva8xi7xa3";
-+    };
++    url = https://github.com/ocsigen/ocsigenserver/archive/2.4.0.tar.gz;
++    sha256 = "1fjj8g6ivyfsa0446w77rjihhbw0gh5pgx7brywql2shk999riby";
++  };
 +
-+  buildInputs = [ocaml findlib ocaml_oasis];
++  buildInputs = [ocaml which findlib ocaml_react ocaml_ssl ocaml_lwt ocamlnet ocaml_pcre cryptokit tyxml ocaml_ipaddr zlib libev openssl ocaml_sqlite3 tree];
++
++  configureFlags = "--root $(out) --prefix /";
++
++  dontAddPrefix = true;
 +
 +  createFindlibDestdir = true;
 +
-+  configurePhase = ''
-+  make setup-dev.exe
-+  ./setup-dev.exe -configure --prefix $out
++  postFixup = 
++  ''
++  rm -rf $out/var/run
 +  '';
 +
++  dontPatchShebangs = true;
++
 +  meta = {
-+    homepage = http://ocsigen.org/tyxml/;
-+    description = "Tyxml is a library that makes it almost impossible for your OCaml programs to generate wrong XML ouput, using static typing.";
-+    license = "LGPL";
++    homepage = http://ocsigen.org/ocsigenserver/;
++    description = "Ocsigen Server is a full featured Web server. It implements most features of the HTTP protocol, and has a very powerful extension mechanism that make very easy to plug your own OCaml modules for generating pages.";
++    license = "LGPL"; # <- todo: check
 +    platforms = ocaml.meta.platforms;
-+    maintainers = [
-+      stdenv.lib.maintainers.gal_bolle
-+      ];
++    maintainers = [ stdenv.lib.maintainers.gal_bolle ];
 +  };
 +
 +}
-\ No newline at end of file
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2382c7e0de40..c6af43384119 100644
+index c6af43384119..fad31f796d76 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3271,6 +3271,8 @@ let
+@@ -3269,6 +3269,8 @@ let
  
+     ocaml_text = callPackage ../development/ocaml-modules/ocaml-text { };
+ 
++    ocsigen_server = callPackage ../development/ocaml-modules/ocsigen-server { };
++
      ounit = callPackage ../development/ocaml-modules/ounit { };
  
-+    tyxml = callPackage ../development/ocaml-modules/tyxml { };
-+
-     ulex = callPackage ../development/ocaml-modules/ulex { };
- 
-     ulex08 = callPackage ../development/ocaml-modules/ulex/0.8 {
+     tyxml = callPackage ../development/ocaml-modules/tyxml { };
