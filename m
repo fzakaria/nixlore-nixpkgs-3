@@ -1,35 +1,70 @@
 From: "Florent Becker" <florent.becker@ens-lyon.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/19] Reexport ocaml data notation in the ocaml-oasis derivation
-Date: Fri, 13 Jun 2014 15:57:34 +0000
-Message-ID: <2930.patch.7be3819670e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/19] Add tyxml (XML library for ocaml)
+Date: Fri, 13 Jun 2014 15:57:35 +0000
+Message-ID: <2930.patch.3bc70a777180@nixpkgs.nixlore.dev>
 In-Reply-To: <2930@nixpkgs.nixlore.dev>
 References: <2930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2930/commits/7be3819670e910b7ac4e40d6befa0ed62fc4d9b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2930/commits/3bc70a77718035b3c7da324a625a703adecb5cb0
 X-GitHub-Login: FlorentBecker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/ocaml/oasis/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ .../ocaml-modules/tyxml/default.nix           | 30 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/tyxml/default.nix
 
-diff --git a/pkgs/development/tools/ocaml/oasis/default.nix b/pkgs/development/tools/ocaml/oasis/default.nix
-index 3ab935705a2d..a5260b499c45 100644
---- a/pkgs/development/tools/ocaml/oasis/default.nix
-+++ b/pkgs/development/tools/ocaml/oasis/default.nix
-@@ -13,9 +13,11 @@ stdenv.mkDerivation {
- 
-   buildInputs =
-     [
--      ocaml findlib ocaml_data_notation ocaml_typeconv ocamlmod ocamlify ounit
-+      ocaml findlib ocaml_typeconv ocamlmod ocamlify ounit
-     ];
- 
-+  propagatedBuildInputs = [ ocaml_data_notation ];
+diff --git a/pkgs/development/ocaml-modules/tyxml/default.nix b/pkgs/development/ocaml-modules/tyxml/default.nix
+new file mode 100644
+index 000000000000..39cee4e32ce0
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/tyxml/default.nix
+@@ -0,0 +1,30 @@
++{stdenv, fetchurl, ocaml, findlib, ocaml_oasis}:
 +
-   configurePhase = "ocaml setup.ml -configure --prefix $out";
-   buildPhase     = "ocaml setup.ml -build";
-   installPhase   = "ocaml setup.ml -install";
++stdenv.mkDerivation {
++  name = "tyxml-3.0.0";
++
++  src = fetchurl {
++    url = http://ocsigen.org/download/tyxml-3.0.0.tar.gz;
++    sha256 = "0cvbmyg4g0lg4f23032cjlxqklisccbjgj47117wm6gva8xi7xa3";
++    };
++
++  buildInputs = [ocaml findlib ocaml_oasis];
++
++  createFindlibDestdir = true;
++
++  configurePhase = ''
++  make setup-dev.exe
++  ./setup-dev.exe -configure --prefix $out
++  '';
++
++  meta = {
++    homepage = http://ocsigen.org/tyxml/;
++    description = "Tyxml is a library that makes it almost impossible for your OCaml programs to generate wrong XML ouput, using static typing.";
++    license = "LGPL";
++    platforms = ocaml.meta.platforms;
++    maintainers = [
++      stdenv.lib.maintainers.gal_bolle
++      ];
++  };
++
++}
+\ No newline at end of file
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2382c7e0de40..c6af43384119 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3271,6 +3271,8 @@ let
+ 
+     ounit = callPackage ../development/ocaml-modules/ounit { };
+ 
++    tyxml = callPackage ../development/ocaml-modules/tyxml { };
++
+     ulex = callPackage ../development/ocaml-modules/ulex { };
+ 
+     ulex08 = callPackage ../development/ocaml-modules/ulex/0.8 {
