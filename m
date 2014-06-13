@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Various changes and fixes with the general aim to support netbooting NixOS
-Date: Fri, 13 Jun 2014 11:52:34 +0000
-Message-ID: <2920.c46002473@nixpkgs.nixlore.dev>
-In-Reply-To: <2920@nixpkgs.nixlore.dev>
-References: <2920@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update org-mode from 8.2.6 to 8.2.7 and add myself as a maintainer.
+Date: Fri, 13 Jun 2014 12:22:22 +0000
+Message-ID: <2929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2920#issuecomment-46002473
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2929
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Which are the ugly hacks you pointed out?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2929
+base-commit: 98d6ff9cec03e03122ad894bc65f2888bfbf6b32
