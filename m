@@ -1,31 +1,17 @@
-From: "FlorentBecker" <florent.becker@ens-lyon.org>
+From: "auntieNeo" <auntieNeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/19] ocsigen_server is indeed LGPL (2.1)
-Date: Fri, 13 Jun 2014 15:57:39 +0000
-Message-ID: <2930.patch.8d4090b19402@nixpkgs.nixlore.dev>
-In-Reply-To: <2930@nixpkgs.nixlore.dev>
-References: <2930@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] Added nitrogen package
+Date: Fri, 13 Jun 2014 18:13:18 +0000
+Message-ID: <2931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2930/commits/8d4090b19402a13b7b724b92170d9e81305c1f0c
-X-GitHub-Login: FlorentBecker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2931
+X-GitHub-Login: auntieNeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/ocsigen-server/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I packaged nitrogen, a wallpaper utility, for Nix. There are a few cosmetic problems with the custom GTK icons not being loaded, but from this comment <https://github.com/NixOS/nixpkgs/issues/247#issuecomment-32018293> it looks like this is a known issue? Anyway, I'm not sure how to get GTK to find icons local to nitrogen in the nix store. But other than that nitrogen is working fine.
 
-diff --git a/pkgs/development/ocaml-modules/ocsigen-server/default.nix b/pkgs/development/ocaml-modules/ocsigen-server/default.nix
-index ed984ad33528..7b40f15c91c2 100644
---- a/pkgs/development/ocaml-modules/ocsigen-server/default.nix
-+++ b/pkgs/development/ocaml-modules/ocsigen-server/default.nix
-@@ -26,7 +26,7 @@ stdenv.mkDerivation {
-   meta = {
-     homepage = http://ocsigen.org/ocsigenserver/;
-     description = "Ocsigen Server is a full featured Web server. It implements most features of the HTTP protocol, and has a very powerful extension mechanism that make very easy to plug your own OCaml modules for generating pages.";
--    license = "LGPL";
-+    license = stdenv.lib.licenses.lgpl21;
-     platforms = ocaml.meta.platforms;
-     maintainers = [ stdenv.lib.maintainers.gal_bolle ];
-   };
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2931
+base-commit: 13befa3979d6ac98a96880fba9a3239bc333e644
