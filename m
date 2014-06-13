@@ -1,15 +1,21 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update org-mode from 8.2.6 to 8.2.7 and add myself as a maintainer.
-Date: Fri, 13 Jun 2014 13:47:41 +0000
-Message-ID: <2929.merged.1402667261@nixpkgs.nixlore.dev>
-In-Reply-To: <2929@nixpkgs.nixlore.dev>
-References: <2929@nixpkgs.nixlore.dev>
+Subject: Re: Support setting PWD in systemd scripts
+Date: Fri, 13 Jun 2014 14:20:15 +0000
+Message-ID: <2925.c46016594@nixpkgs.nixlore.dev>
+In-Reply-To: <2925@nixpkgs.nixlore.dev>
+References: <2925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2929
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2925#issuecomment-46016594
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd61a8fce21a4388a79522e5a7232113ed0e427a.
+This should already be supported by setting:
+
+```
+serviceConfig.WorkingDirectory = "/bla";
+```
+
+in the service definition.
