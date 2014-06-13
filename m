@@ -1,60 +1,65 @@
 From: "Florent Becker" <florent.becker@ens-lyon.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/19] Update ocaml-react to 1.1.0
-Date: Fri, 13 Jun 2014 15:57:26 +0000
-Message-ID: <2930.patch.32a3946fd2f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/19] Update ocaml_lwt to version 2.4.5 (from git)
+Date: Fri, 13 Jun 2014 15:57:27 +0000
+Message-ID: <2930.patch.0a0e24f37f7f@nixpkgs.nixlore.dev>
 In-Reply-To: <2930@nixpkgs.nixlore.dev>
 References: <2930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2930/commits/32a3946fd2f0fdf6b9ec8eaeccc1eb916a84e6f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2930/commits/0a0e24f37f7f3bb83e2ffa326c82aad23cc13ad3
 X-GitHub-Login: FlorentBecker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/react/default.nix | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ .../development/ocaml-modules/lwt/default.nix | 22 +++++++++++--------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/react/default.nix b/pkgs/development/ocaml-modules/react/default.nix
-index 6b0e694d54a0..dfc8dcd1439c 100644
---- a/pkgs/development/ocaml-modules/react/default.nix
-+++ b/pkgs/development/ocaml-modules/react/default.nix
-@@ -1,11 +1,11 @@
- {stdenv, fetchurl, ocaml, findlib, opam}:
+diff --git a/pkgs/development/ocaml-modules/lwt/default.nix b/pkgs/development/ocaml-modules/lwt/default.nix
+index 9ef109063655..10175a1dbb0a 100644
+--- a/pkgs/development/ocaml-modules/lwt/default.nix
++++ b/pkgs/development/ocaml-modules/lwt/default.nix
+@@ -1,21 +1,25 @@
+-{stdenv, fetchurl, which, cryptopp, ocaml, findlib, ocaml_react, ocaml_ssl}:
++{stdenv, fetchgit, which, cryptopp, ocaml, findlib, ocaml_react, ocaml_ssl, libev, pkgconfig, ncurses, ocaml_oasis, ocaml_text, glib}:
+ 
+ let
+-  ocaml_version = (builtins.parseDrvName ocaml.name).version;
+-  version = "2.1.1";
++  version = "2.4.5";
+ in
  
  stdenv.mkDerivation {
--  name = "ocaml-react-1.0.1";
-+  name = "ocaml-react-1.1.0";
++
++
+   name = "ocaml-lwt-${version}";
  
-   src = fetchurl {
--    url = "http://erratique.ch/software/react/releases/react-1.0.1.tbz";
--    sha256 = "007c9kzl0i6xvxnqj9jny4hgm28v9a1i079q53vl5hfb5f7h1mda";
-+    url = http://erratique.ch/software/react/releases/react-1.1.0.tbz;
-+    sha256 = "1gymn8hy7ga0l9qymmb1jcnnkqvy7l2zr87xavzqz0dfi9ci8dm7";
+-  src = fetchurl {
+-    url = "http://ocsigen.org/download/lwt-${version}.tar.gz";
+-    sha256 = "1zjn0sgihryshancn4kna1xslhc8gifliny1qd3a85f72xxxnw0w";
++  src = fetchgit {
++    url = git://github.com/ocsigen/lwt;
++    rev = "refs/tags/${version}";
++    sha256 = "2bbf4f216dd62eeb765a89413f3b2b6d417a9c289ca49d595bb4d7a0545e343e";
    };
  
-   unpackCmd = "tar xjf $src";
-@@ -15,8 +15,13 @@ stdenv.mkDerivation {
- 
-   configurePhase = "ocaml pkg/git.ml";
-   buildPhase     = "ocaml pkg/build.ml native=true native-dynlink=true";
--  installPhase   = ''
+-  buildInputs = [which cryptopp ocaml findlib ocaml_react ocaml_ssl];
++  buildInputs = [ocaml_oasis pkgconfig which cryptopp ocaml findlib ocaml_react ocaml_ssl libev ncurses ocaml_text glib];
 +
-+  installPhase   =
-+  let ocamlVersion = (builtins.parseDrvName (ocaml.name)).version;
-+  in
-+   ''
-     opam-installer --script --prefix=$out react.install > install.sh
-+    sed -i s!lib/react!lib/ocaml/${ocamlVersion}/site-lib/react! install.sh
-     sh install.sh
-   '';
++  configureFlags = [ "--enable-all" ];
  
-@@ -25,6 +30,6 @@ stdenv.mkDerivation {
-     description = "Applicative events and signals for OCaml";
-     license = licenses.bsd3;
+-  configurePhase = "true";
++  createFindlibDestdir = true;
+ 
+   meta = {
+     homepage = http://ocsigen.org/lwt;
+@@ -23,7 +27,7 @@ stdenv.mkDerivation {
+     license = "LGPL";
      platforms = ocaml.meta.platforms;
--    maintainers = with maintainers; [ z77z vbmithr ];
-+    maintainers = with maintainers; [ z77z vbmithr gal_bolle];
+     maintainers = [
+-      stdenv.lib.maintainers.z77z
++      stdenv.lib.maintainers.z77z stdenv.lib.maintainers.gal_bolle
+     ];
    };
  }
