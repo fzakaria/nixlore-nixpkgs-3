@@ -1,53 +1,37 @@
-From: "drozv" <drdrozv@gmail.com>
+From: "Florent Becker" <florent.becker@ens-lyon.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/19] Fix x11 include and lib parameters for configure script.
-Date: Fri, 13 Jun 2014 15:57:22 +0000
-Message-ID: <2930.patch.29d5629074f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/19] Make x11 optionnal for ocaml
+Date: Fri, 13 Jun 2014 15:57:23 +0000
+Message-ID: <2930.patch.c59819311c6e@nixpkgs.nixlore.dev>
 In-Reply-To: <2930@nixpkgs.nixlore.dev>
 References: <2930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2930/commits/29d5629074f3462948fe3b37fbe3bb2445f95740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2930/commits/c59819311c6e15d6c807fcfb294e9b3600a79407
 X-GitHub-Login: FlorentBecker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/ocaml/4.01.0.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/ocaml/4.01.0.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/compilers/ocaml/4.01.0.nix b/pkgs/development/compilers/ocaml/4.01.0.nix
-index 79a7c8cd61f6..48966fc2866f 100644
+index 48966fc2866f..0f8ed7deaa4b 100644
 --- a/pkgs/development/compilers/ocaml/4.01.0.nix
 +++ b/pkgs/development/compilers/ocaml/4.01.0.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, ncurses, x11 }:
-+{ stdenv, fetchurl, ncurses, buildEnv, libX11, xproto }:
+@@ -1,9 +1,12 @@
+-{ stdenv, fetchurl, ncurses, buildEnv, libX11, xproto }:
++{ stdenv, fetchurl, ncurses, buildEnv, libX11, xproto,
++  useX11 ? (!stdenv.isArm && !stdenv.isMips) }:
  
  let
-    useX11 = !stdenv.isArm && !stdenv.isMips;
-@@ -8,6 +8,10 @@ in
+-   useX11 = !stdenv.isArm && !stdenv.isMips;
+    useNativeCompilers = !stdenv.isMips;
+    inherit (stdenv.lib) optionals optionalString;
++   x11Ok = if useX11 && (!stdenv.isArm && !stdenv.isMips)
++           then throw "x11 not available in ocaml with arm or mips arch"
++           else true;
+ in
  
  stdenv.mkDerivation rec {
- 
-+  x11env = buildEnv { name = "x11env"; paths = [libX11 xproto]; };
-+  x11lib = x11env + "/lib";
-+  x11inc = x11env + "/include";
-+
-   name = "ocaml-4.01.0";
- 
-   src = fetchurl {
-@@ -16,9 +20,11 @@ stdenv.mkDerivation rec {
-   };
- 
-   prefixKey = "-prefix ";
--  configureFlags = ["-no-tk"] ++ optionals useX11 [ "-x11lib" x11 ];
-+  configureFlags = ["-no-tk"] ++ optionals useX11 [ "-x11lib" x11lib
-+                                                    "-x11include" x11inc ];
-+
-   buildFlags = "world" + optionalString useNativeCompilers " bootstrap world.opt";
--  buildInputs = [ncurses] ++ optionals useX11 [ x11 ];
-+  buildInputs = [ncurses] ++ optionals useX11 [ libX11 xproto ];
-   installTargets = "install" + optionalString useNativeCompilers " installopt";
-   preConfigure = ''
-     CAT=$(type -tp cat)
