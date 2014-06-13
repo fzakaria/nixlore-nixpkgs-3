@@ -1,113 +1,89 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] atftp: rewrite, fix and update
-Date: Fri, 13 Jun 2014 00:22:32 +0000
-Message-ID: <2920.patch.0718304a98da@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] nixos: add atftpd service
+Date: Fri, 13 Jun 2014 00:22:33 +0000
+Message-ID: <2920.patch.8084a7191c38@nixpkgs.nixlore.dev>
 In-Reply-To: <2920@nixpkgs.nixlore.dev>
 References: <2920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2920/commits/0718304a98da294099ffc6a2139e35ff67f5b2a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2920/commits/8084a7191c38a991cb6106d9a7d2e37aa508177e
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/atftp/default.nix | 78 +++++++++++--------------
- 1 file changed, 35 insertions(+), 43 deletions(-)
+ nixos/modules/module-list.nix                |  1 +
+ nixos/modules/services/networking/atftpd.nix | 51 ++++++++++++++++++++
+ 2 files changed, 52 insertions(+)
+ create mode 100644 nixos/modules/services/networking/atftpd.nix
 
-diff --git a/pkgs/tools/networking/atftp/default.nix b/pkgs/tools/networking/atftp/default.nix
-index 2136762e6e0d..fa4ee179aa74 100644
---- a/pkgs/tools/networking/atftp/default.nix
-+++ b/pkgs/tools/networking/atftp/default.nix
-@@ -1,55 +1,47 @@
--x@{builderDefsPackage
--  , readline, tcp_wrappers, pcre
--  , ...}:
--builderDefsPackage
--(a :  
--let 
--  helperArgNames = ["stdenv" "fetchurl" "builderDefsPackage"] ++ 
--    [];
--
--  buildInputs = map (n: builtins.getAttr n x)
--    (builtins.attrNames (builtins.removeAttrs x helperArgNames));
--  sourceInfo = rec {
--    baseName="atftp";
--    version="0.7";
--    name="${baseName}-${version}";
--    url="mirror://debian/pool/main/a/atftp/atftp_${version}.dfsg.orig.tar.gz";
--    hash="0nd5dl14d6z5abgcbxcn41rfn3syza6s57bbgh4aq3r9cxdmz08q";
-+{ lib, stdenv, fetchurl, readline, tcp_wrappers, pcre, makeWrapper }:
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index f4f1abba4de4..eff55ba6b29b 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -174,6 +174,7 @@
+   ./services/network-filesystems/rsyncd.nix
+   ./services/network-filesystems/samba.nix
+   ./services/networking/amuled.nix
++  ./services/networking/atftpd.nix
+   ./services/networking/avahi-daemon.nix
+   ./services/networking/bind.nix
+   ./services/networking/bitlbee.nix
+diff --git a/nixos/modules/services/networking/atftpd.nix b/nixos/modules/services/networking/atftpd.nix
+new file mode 100644
+index 000000000000..ab9f8650f0f8
+--- /dev/null
++++ b/nixos/modules/services/networking/atftpd.nix
+@@ -0,0 +1,51 @@
++# NixOS module for atftpd TFTP server
 +
-+assert stdenv.isLinux;
-+assert stdenv.gcc.gcc != null;
++{ config, pkgs, ... }:
++
++with pkgs.lib;
 +
 +let
 +
-+  version = "0.7";
++  cfg = config.services.atftpd;
 +
-+  debianPatch = fetchurl {
-+    url = "mirror://debian/pool/main/a/atftp/atftp_${version}.dfsg-11.diff.gz";
-+    sha256 = "07g4qbmp0lnscg2dkj6nsj657jaghibvfysdm1cdxcn215n3zwqd";
-   };
++in
 +
- in
--rec {
--  src = a.fetchurl {
--    url = sourceInfo.url;
--    sha256 = sourceInfo.hash;
--  };
- 
--  inherit (sourceInfo) name version;
--  inherit buildInputs;
-+stdenv.mkDerivation {
++{
 +
-+  name = "atftp";
-+  inherit version;
- 
--  /* doConfigure should be removed if not needed */
--  phaseNames = ["doPatch" "doConfigure" "doMakeInstall"];
--      
--  debianPatch = a.fetchurl {
--    url = http://patch-tracker.debian.org/patch/nondebian/dl/atftp/0.7.dfsg-10;
--    sha256 = "0vannjp0wxvk10xxlr3hirgf0g57n9dr4vhmsyfd8x4cwgxwfgsa";
-+  src = fetchurl {
-+    url = "mirror://debian/pool/main/a/atftp/atftp_${version}.dfsg.orig.tar.gz";
-+    sha256 = "0nd5dl14d6z5abgcbxcn41rfn3syza6s57bbgh4aq3r9cxdmz08q";
-   };
- 
--  patches = [debianPatch];
-+  buildInputs = [ readline tcp_wrappers pcre makeWrapper ];
++  options = {
 +
-+  patches = [ debianPatch ];
++    services.atftpd = {
 +
-+  postInstall = ''
-+    wrapProgram $out/sbin/atftpd --prefix LD_LIBRARY_PATH : ${stdenv.gcc.gcc}/lib${if stdenv.system == "x86_64-linux" then "64" else ""}
-+  '';
- 
-   meta = {
-     description = "Advanced tftp tools";
--    maintainers = with a.lib.maintainers;
--    [
--      raskin
--    ];
--    platforms = with a.lib.platforms;
--      linux;
--    license = a.lib.licenses.gpl2Plus;
--  };
--  passthru = {
--    updateInfo = {
--      downloadPage = "http://packages.debian.org/source/sid/atftp";
-+    maintainers = lib.maintainers.raskin;
-+    platforms = lib.platforms.linux;
-+    license = lib.licenses.gpl2Plus;
-+    passthru = {
-+      updateInfo = {
-+        downloadPage = "http://packages.debian.org/source/wheezy/atftp";
++      enable = mkOption {
++        default = false;
++        type = types.uniq types.bool;
++        description = ''
++          Whenever to enable the atftpd TFTP server.
++        '';
 +      };
-     };
-   };
--}) x
- 
++
++      root = mkOption {
++        default = "/var/empty";
++        type = types.uniq types.string;
++        description = ''
++          Document root directory for the atftpd.
++        '';
++      };
++
++    };
++
++  };
++
++  config = mkIf cfg.enable {
++
++    systemd.services.atftpd = {
++      description = "atftpd TFTP server";
++      after = [ "network.target" ];
++      wantedBy = [ "multi-user.target" ];
++      # runs as nobody
++      serviceConfig.ExecStart = "${pkgs.atftp}/sbin/atftpd --daemon --no-fork --bind-address 0.0.0.0 ${cfg.root}";
++    };
++
++  };
++
 +}
