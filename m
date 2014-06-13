@@ -1,15 +1,16 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "drozv" <drozv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add HaXe 3.1.3
-Date: Fri, 13 Jun 2014 01:41:58 +0000
-Message-ID: <2801.merged.1402623718@nixpkgs.nixlore.dev>
-In-Reply-To: <2801@nixpkgs.nixlore.dev>
-References: <2801@nixpkgs.nixlore.dev>
+Subject: graphics module does not get compiled in ocaml
+Date: Fri, 13 Jun 2014 01:45:26 +0000
+Message-ID: <2922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2801
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2922
+X-GitHub-Login: drozv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e76f3922f125e667ee5d0b747290c3db669615f.
+When ocaml is installed, the graphics module does not get installed. It gets disabled during configurePhase because the x11 libs/headers are not found.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/2922
