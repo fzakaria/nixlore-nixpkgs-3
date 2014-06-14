@@ -1,15 +1,17 @@
-From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mutable users issue
-Date: Sat, 14 Jun 2014 06:51:02 +0000
-Message-ID: <2821.c46080279@nixpkgs.nixlore.dev>
-In-Reply-To: <2821@nixpkgs.nixlore.dev>
-References: <2821@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Set CONFIG_SHELL to stdenv.shell in the default builder, just like SHELL
+Date: Sat, 14 Jun 2014 06:54:07 +0000
+Message-ID: <2935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2821#issuecomment-46080279
-X-GitHub-Login: Mathnerd314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2935
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So then why did you write this whole "declarative users" patch? The user is not a configuration.nix file.
+It seems to increase purity in builders and can fix some problems in non-NixOS non-chroot builds.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/2935
+base-commit: 1b6fe1ceafe56dc92dd983d895c6be02af0f6219
