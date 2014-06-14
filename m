@@ -1,65 +1,19 @@
-From: "Ricky Elrod" <ricky@elrod.me>
+From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] update spawn-fcgi to 1.6.4
-Date: Sat, 14 Jun 2014 05:01:29 +0000
-Message-ID: <2934.patch.379c2731b217@nixpkgs.nixlore.dev>
-In-Reply-To: <2934@nixpkgs.nixlore.dev>
-References: <2934@nixpkgs.nixlore.dev>
+Subject: Re: Mutable users issue
+Date: Sat, 14 Jun 2014 05:49:53 +0000
+Message-ID: <2821.c46079387@nixpkgs.nixlore.dev>
+In-Reply-To: <2821@nixpkgs.nixlore.dev>
+References: <2821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2934/commits/379c2731b2175eb66738ab56fc13df8971ff0f26
-X-GitHub-Login: relrod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2821#issuecomment-46079387
+X-GitHub-Login: Mathnerd314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ricky Elrod <ricky@elrod.me>
----
- pkgs/servers/http/spawn-fcgi/default.nix        |  6 ++----
- pkgs/servers/http/spawn-fcgi/show_version.patch | 14 --------------
- 2 files changed, 2 insertions(+), 18 deletions(-)
- delete mode 100644 pkgs/servers/http/spawn-fcgi/show_version.patch
-
-diff --git a/pkgs/servers/http/spawn-fcgi/default.nix b/pkgs/servers/http/spawn-fcgi/default.nix
-index 7c11aa8e8378..b39e2b8fbf76 100644
---- a/pkgs/servers/http/spawn-fcgi/default.nix
-+++ b/pkgs/servers/http/spawn-fcgi/default.nix
-@@ -2,17 +2,15 @@
- 
- stdenv.mkDerivation rec {
-   name = "spawn-fcgi-${version}";
--  version = "1.6.3";
-+  version = "1.6.4";
- 
-   src = fetchsvn {
-     url = "svn://svn.lighttpd.net/spawn-fcgi/tags/spawn-fcgi-${version}";
--    sha256 = "06f0zw3rja42d9vg8j68nqkm3mn5pfzzhwfadpvs4aidh6kz9p42";
-+    sha256 = "07r6nwbg4881mdgp0hqh80c4x9wb7jg6cgc84ghwhfbd2abc2iq5";
-   };
- 
-   buildInputs = [ automake autoconf ];
- 
--  patches = [ ./show_version.patch ];
--
-   preConfigure = ''
-     ./autogen.sh
-   '';
-diff --git a/pkgs/servers/http/spawn-fcgi/show_version.patch b/pkgs/servers/http/spawn-fcgi/show_version.patch
-deleted file mode 100644
-index 90c64ed66209..000000000000
---- a/pkgs/servers/http/spawn-fcgi/show_version.patch
-+++ /dev/null
-@@ -1,14 +0,0 @@
--diff --git a/src/spawn-fcgi.c b/src/spawn-fcgi.c
--index 7f3f594..2f1046f 100644
----- a/src/spawn-fcgi.c
--+++ b/src/spawn-fcgi.c
--@@ -405,8 +405,7 @@ static int find_user_group(const char *user, const char *group, uid_t *uid, gid_
-- 
-- static void show_version () {
-- 	write(1, CONST_STR_LEN(
---		PACKAGE_DESC \
---		"Build-Date: " __DATE__ " " __TIME__ "\n"
--+		PACKAGE_DESC "\n"
-- 	));
-- }
-- 
+Ok, I tried to do that with my first post but I guess it grew out of hand; hopefully this one is shorter.
+1. Normal UID/GID management (like in other distros, similar to before https://github.com/NixOS/nixpkgs/pull/1076) has the advantage of fitting in with traditional distro management styles. So the tooling is there, the API's / software understands it, etc. We could just revert https://github.com/NixOS/nixpkgs/pull/1076 or change mutableUsers=true to be more like the previous behavior (use useradd, allow missing uid's/gid's, etc.) But it leaves some corner cases hanging around and isn't "the NixOS way".
+2. Fixed UID/GID management, with "normal" assignment conventions, doesn't really work unless we can make that convention NixOS-global. The current convention, as enforced by #1076 and mutableusers=false behavior, is [unsustainable](https://github.com/NixOS/nixpkgs/pull/1076#issuecomment-35409911). Hashing could theoretically salvage it, but UID's are only 32 bits and e.g. system ID's are typically <1000, so AFAICT there's no way to make it actually work.
+3. Random UID/GID assignment is its own convention, so it does "work" in terms of implementability. The main issue is that it means the UID's have to change every time you re-activate to test that things are working, which requires chown'ing the entire filesystem every reboot, which is slow. There are probably ways to skip this or make it faster, but that same effort could be invested in the next option.
+4. Assigning everything uid 0 is another implementable convention, and it has the virtue of being consistent so there's no chown'ing needed. However, general *nix wisdom considers running everything as root to be a Bad Thing™, so it needs a lot of caution and extra configuration options to make certain that getting rid of uid's doesn't also get rid of the security rules that uid's enforced. On the other hand, from what I can tell, the linux capabilities model is actually simpler and better documented than the model imposed by setuid, seteuid, and friends.
