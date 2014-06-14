@@ -1,15 +1,16 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add haskell-hspec-wai
-Date: Sat, 14 Jun 2014 15:43:26 +0000
-Message-ID: <2936.merged.1402760606@nixpkgs.nixlore.dev>
-In-Reply-To: <2936@nixpkgs.nixlore.dev>
-References: <2936@nixpkgs.nixlore.dev>
+Subject: Re: Mutable users issue
+Date: Sat, 14 Jun 2014 17:33:19 +0000
+Message-ID: <2821.c46094261@nixpkgs.nixlore.dev>
+In-Reply-To: <2821@nixpkgs.nixlore.dev>
+References: <2821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2936
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2821#issuecomment-46094261
+X-GitHub-Login: Mathnerd314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 564c4515b10e995e4ad8f37a17598af73f3e3de4.
+When `mutableUsers=false`, if you change the uid in configuration.nix, it doesn't change every uid on the associated filesystems. This means the state given given by install->x.uid=1->x.uid=2 is not the same as install->x.uid=2, i.e. `mutableUsers=false` is not declarative, and, since there's state in two places, the NixOS configuration and the filesystem, not modular either.
+The methods I've proposed designate one place, either on disc (1,3) or in NixOS's configuration (2,4), as the primary location. Methods 1 and 2 don't ensure that the filesystem and NixOS are synchronized, and thus are non-modular. Methods 3 and 4 do ensure this, by making things break if they get out of sync. Method 3 is under-permissive by default while method 4 is over-permissive by default.
