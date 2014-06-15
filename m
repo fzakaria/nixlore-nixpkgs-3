@@ -1,15 +1,28 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update haskell-hspec2 to version 0.3.4
-Date: Sun, 15 Jun 2014 02:02:39 +0000
-Message-ID: <2942.merged.1402797759@nixpkgs.nixlore.dev>
-In-Reply-To: <2942@nixpkgs.nixlore.dev>
-References: <2942@nixpkgs.nixlore.dev>
+Subject: eval "$buildPhase" return code doesn't reflect buildPhase result
+Date: Sun, 15 Jun 2014 05:47:12 +0000
+Message-ID: <2943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2942
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2943
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0cdfccaf8d3c736522d97ed2edede5e6edb67b9.
+`nix-shell` into any Haskell + Cabal project
+
+Configure it with `eval "$configurePhase"`
+
+Then say we're hacking on it and want to rebuild. I often end up doing
+
+`eval "$buildPhase" && ./dist/build/…`
+
+But in this case even if something during the build phase goes wrong, it seems to return a 0 return code anyway. An easy way to replicate would be to make a type-error in the code and then run
+
+`eval "$buildPhase" && echo "Shouldn't see this!"`
+
+Not sure whether I should be filing this under nixpkgs or nix.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/2943
