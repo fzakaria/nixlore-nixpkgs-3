@@ -1,35 +1,31 @@
-From: "Kosyrev Serge" <_deepfire@feelingofgreen.ru>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] e17.terminology: 0.4.0 -> 0.5.1
-Date: Sun, 15 Jun 2014 05:52:03 +0000
-Message-ID: <2945.patch.c022486b5f90@nixpkgs.nixlore.dev>
-In-Reply-To: <2945@nixpkgs.nixlore.dev>
-References: <2945@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?ristretto_misbehaves_=E2=80=93_no_image_display,_can't_browse_i?= =?utf-8?q?mages?=
+Date: Sun, 15 Jun 2014 06:29:25 +0000
+Message-ID: <2946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2945/commits/c022486b5f908d80b085c2e0aad840908d07f7c3
-X-GitHub-Login: deepfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2946
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/e17/terminology/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Recently I noticed my `ristretto` is broken:
 
-diff --git a/pkgs/desktops/e17/terminology/default.nix b/pkgs/desktops/e17/terminology/default.nix
-index 25dd95c7f19c..692f4e73ac2c 100644
---- a/pkgs/desktops/e17/terminology/default.nix
-+++ b/pkgs/desktops/e17/terminology/default.nix
-@@ -2,10 +2,10 @@
- 
- stdenv.mkDerivation rec {
-   name = "terminology-${version}";
--  version = "0.4.0";
-+  version = "0.5.1";
-   src = fetchurl {
-     url = "http://download.enlightenment.org/rel/apps/terminology/${name}.tar.gz";
--    sha256 = "1ing9l19h7f1f843rcabbjaynps1as4mpc31xz2adkafb3xd3wk3";
-+    sha256 = "1b8m6fhzx2fdr3m6ak2163v33zc4svmg2k875m0xppzifdd9xvyf";
-   };
-   buildInputs = [ pkgconfig elementary eina eet evas ecore edje emotion ecore ethumb efreet ];
- 
+```
+[shana@lenalee:~]$ ristretto
+
+(ristretto:22856): Gtk-WARNING **: Could not find the icon 'ristretto'. The 'hicolor' theme
+was not found either, perhaps you need to install it.
+You can get a copy from:
+    http://icon-theme.freedesktop.org/releases
+
+(ristretto:22856): GdkPixbuf-CRITICAL **: gdk_pixbuf_saturate_and_pixelate: assertion 'GDK_IS_PIXBUF (src)' failed
+```
+
+If I try to browse through files, it does not recognise any file as an image (doesn't show in file browser). If I try to open an image directly through CLI, it does not display.
+
+I'm unsure what could have caused this breakage although the last time I remember it working was when I ran KDE alongside it.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/2946
