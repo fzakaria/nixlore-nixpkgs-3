@@ -1,67 +1,24 @@
-From: =?utf-8?q?Edward_Tj=C3=B6rnhammar?= <ed@cflags.cc>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] CUPS system wide client configuration.
-Date: Sun, 15 Jun 2014 18:11:40 +0000
-Message-ID: <2952.patch.f28d8c2dc43f@nixpkgs.nixlore.dev>
-In-Reply-To: <2952@nixpkgs.nixlore.dev>
-References: <2952@nixpkgs.nixlore.dev>
+Subject: On `environment.systemVariables`
+Date: Sun, 15 Jun 2014 19:00:05 +0000
+Message-ID: <2953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2952/commits/f28d8c2dc43fc14598f4ecbea2cba3974263a278
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2953
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/printing/cupsd.nix | 24 ++++++++++++++++++++++-
- 1 file changed, 23 insertions(+), 1 deletion(-)
+Seems that #2692 had an _undesirable_ side-effect: previously it was enough to restart the shell after the environment was updated (e.g. `nixos-update switch`) but now a relogin is required.
+- We should get back to the old behaviour when environment variables are exported by shell.
 
-diff --git a/nixos/modules/services/printing/cupsd.nix b/nixos/modules/services/printing/cupsd.nix
-index d229c610669f..8a8085cad280 100644
---- a/nixos/modules/services/printing/cupsd.nix
-+++ b/nixos/modules/services/printing/cupsd.nix
-@@ -35,7 +35,7 @@ let
-   bindir = pkgs.buildEnv {
-     name = "cups-progs";
-     paths = cfg.drivers;
--    pathsToLink = [ "/lib/cups" "/share/cups" "/bin" ];
-+    pathsToLink = [ "/lib/cups" "/share/cups" "/bin" "/etc/cups" ];
-     postBuild = cfg.bindirCmds;
-   };
- 
-@@ -89,6 +89,20 @@ in
-         '';
-       };
- 
-+      clientConf = mkOption {
-+        type = types.lines;
-+        default = "";
-+        example =
-+          ''
-+            ServerName server.example.com
-+            Encryption Never
-+          '';
-+        description = ''
-+          The contents of the client configuration.
-+          (<filename>client.conf</filename>)
-+        '';
-+      };
-+
-       drivers = mkOption {
-         type = types.listOf types.path;
-         example = literalExample "[ pkgs.splix ]";
-@@ -124,6 +138,14 @@ in
- 
-     environment.systemPackages = [ cups ];
- 
-+    environment.variables.CUPS_SERVERROOT = "/etc/cups";
-+
-+    environment.etc = [
-+      { source = pkgs.writeText "client.conf" cfg.clientConf;
-+        target = "cups/client.conf";
-+      }
-+    ];
-+
-     services.dbus.packages = [ cups ];
- 
-     # Cups uses libusb to talk to printers, and does not use the
+Also that's a good chance to reorganise that part of code. I think it might be better to prepare an attrset with all the variables intercalated with `:` in `shell-environment.nix` without the actual `export` statements and then have functions that translate the attrset into shell's syntax for exporting variables (`export foo=bar` for bash and co, zsh included; `setenv foo bar` for csh; etc).
+- We still want some variables exported after `sudo`, and preserving them in `sudoers` is not an option, as _preserving_ variables as opposed to _resetting_ them to system-defaults might have security implications.
+
+So I propose the following: append `systemVariables` to `variables` for the purpose of shell initialisation **and** have `systemVariables` set by `pam_env` in `sudo` PAM module. As far as I can tell it's the only sane way to set some environment variables for `sudo`. `sudo` PAM session is reinitialised on every invocation, so that's acceptable.
+
+`sudo` is the only case fixed by #2629 I'm aware of. If there are others, please, let me know and we'll try to come up with a more flexible solution.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/2953
