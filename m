@@ -1,73 +1,69 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] libcredis: new package
-Date: Sun, 15 Jun 2014 17:48:35 +0000
-Message-ID: <2951.patch.9f9e19946d83@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] libmemcached: fix linking with libpthread
+Date: Sun, 15 Jun 2014 17:48:36 +0000
+Message-ID: <2951.patch.3a6823f41b0c@nixpkgs.nixlore.dev>
 In-Reply-To: <2951@nixpkgs.nixlore.dev>
 References: <2951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2951/commits/9f9e19946d83d758048361a8c69185de37e541f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2951/commits/3a6823f41b0c4c036ef9a1a37f9659638759ee7b
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libcredis is a client library for Redis (key-value database).
+Add patch to fix linking against libpthread (from Fedora).
 
-(libcredis is an optional dependency of collectd.)
+https://bugzilla.redhat.com/show_bug.cgi?id=1037707
+https://bugs.launchpad.net/libmemcached/+bug/1281907
 
-Homepage: https://code.google.com/p/credis/
+This fixes (upcoming) libmemcached use in collectd, which currently
+doesn't work because of link failure caused by missing "pthread_once"
+symbol.
 ---
- .../libraries/libcredis/default.nix           | 29 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/libraries/libcredis/default.nix
+ .../libraries/libmemcached/default.nix        |  5 +++++
+ ...emcached-fix-linking-with-libpthread.patch | 19 +++++++++++++++++++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/development/libraries/libmemcached/libmemcached-fix-linking-with-libpthread.patch
 
-diff --git a/pkgs/development/libraries/libcredis/default.nix b/pkgs/development/libraries/libcredis/default.nix
+diff --git a/pkgs/development/libraries/libmemcached/default.nix b/pkgs/development/libraries/libmemcached/default.nix
+index ebd0d08717de..f3efaa405c76 100644
+--- a/pkgs/development/libraries/libmemcached/default.nix
++++ b/pkgs/development/libraries/libmemcached/default.nix
+@@ -8,6 +8,11 @@ stdenv.mkDerivation rec {
+     sha256 = "10jzi14j32lpq0if0p9vygcl2c1352hwbywzvr9qzq7x6aq0nb72";
+   };
+   
++  # Fix linking against libpthread (patch from Fedora)
++  # https://bugzilla.redhat.com/show_bug.cgi?id=1037707
++  # https://bugs.launchpad.net/libmemcached/+bug/1281907
++  patches = [ ./libmemcached-fix-linking-with-libpthread.patch ];
++
+   buildInputs = [ cyrus_sasl libevent ];
+ 
+   meta = {
+diff --git a/pkgs/development/libraries/libmemcached/libmemcached-fix-linking-with-libpthread.patch b/pkgs/development/libraries/libmemcached/libmemcached-fix-linking-with-libpthread.patch
 new file mode 100644
-index 000000000000..036c918b32db
+index 000000000000..e5e21c433587
 --- /dev/null
-+++ b/pkgs/development/libraries/libcredis/default.nix
-@@ -0,0 +1,29 @@
-+{ stdenv, fetchurl }:
-+
-+stdenv.mkDerivation rec {
-+  name = "libcredis-0.2.3";
-+
-+  src = fetchurl {
-+    url = "https://credis.googlecode.com/files/credis-0.2.3.tar.gz";
-+    sha256 = "1l3hlw9rrc11qggbg9a2303p3bhxxx2vqkmlk8avsrbqw15r1ayr";
-+  };
-+
-+  # credis build system has no install actions, provide our own.
-+  installPhase = ''
-+    mkdir -p "$out/bin"
-+    mkdir -p "$out/lib"
-+    mkdir -p "$out/include"
-+
-+    cp -v credis-test "$out/bin/"
-+    cp -v *.a *.so "$out/lib/"
-+    cp -v *.h "$out/include/"
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "C client library for Redis (key-value database)";
-+    homepage = https://code.google.com/p/credis/;
-+    license = licenses.bsd3; # from homepage
-+    platforms = platforms.linux;
-+    maintainers = [ maintainers.bjornfor ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 450b28bd85e5..74a42154525e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5041,6 +5041,8 @@ let
- 
-   libcangjie = callPackage ../development/libraries/libcangjie { };
- 
-+  libcredis = callPackage ../development/libraries/libcredis { };
-+
-   libctemplate = callPackage ../development/libraries/libctemplate { };
- 
-   libcue = callPackage ../development/libraries/libcue { };
++++ b/pkgs/development/libraries/libmemcached/libmemcached-fix-linking-with-libpthread.patch
+@@ -0,0 +1,19 @@
++diff -up libmemcached-1.0.16/build-aux/ltmain.sh.orig libmemcached-1.0.16/build-aux/ltmain.sh
++--- libmemcached-1.0.16/build-aux/ltmain.sh.orig	2013-12-03 16:36:53.222107642 +0100
+++++ libmemcached-1.0.16/build-aux/ltmain.sh	2013-12-03 16:37:35.770132249 +0100
++@@ -5664,6 +5664,15 @@ func_mode_link ()
++ 	    *" $arg "*) ;;
++ 	    * ) func_append new_inherited_linker_flags " $arg" ;;
++ 	esac
+++	# As we are forced to pass -nostdlib to g++ during linking, the option
+++	# -pthread{,s} is not in effect;  add the -lpthread to $deplist
+++	# explicitly to link correctly.
+++	if test "$tagname" = CXX -a x"$with_gcc" = xyes; then
+++	  case "$arg" in
+++	    -pthread*) func_append deplibs " -lpthread" ;;
+++	  esac
+++	fi
+++
++ 	continue
++ 	;;
++ 
