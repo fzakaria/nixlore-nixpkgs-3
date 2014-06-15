@@ -1,44 +1,36 @@
 From: "Mateusz Kowalczyk" <fuuzetsu@fuuzetsu.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libtorrent: update to 0.13.4
-Date: Sun, 15 Jun 2014 23:05:59 +0000
-Message-ID: <2956.patch.d97d34398cfb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rtorrent: update to 0.9.4
+Date: Sun, 15 Jun 2014 23:06:00 +0000
+Message-ID: <2956.patch.8ae9d533b7a2@nixpkgs.nixlore.dev>
 In-Reply-To: <2956@nixpkgs.nixlore.dev>
 References: <2956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2956/commits/d97d34398cfb45d3a18aa659712f71773bb03ee3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2956/commits/8ae9d533b7a2afcdbba1674dcccf0e86a99b08ea
 X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/p2p/libtorrent/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/tools/networking/p2p/rtorrent/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/p2p/libtorrent/default.nix b/pkgs/tools/networking/p2p/libtorrent/default.nix
-index ea376fd2a7bd..132762c3b54f 100644
---- a/pkgs/tools/networking/p2p/libtorrent/default.nix
-+++ b/pkgs/tools/networking/p2p/libtorrent/default.nix
-@@ -1,17 +1,17 @@
--{ stdenv, fetchurl, pkgconfig, openssl, libsigcxx }:
-+{ stdenv, fetchurl, pkgconfig, openssl, libsigcxx, zlib }:
+diff --git a/pkgs/tools/networking/p2p/rtorrent/default.nix b/pkgs/tools/networking/p2p/rtorrent/default.nix
+index 78eaf81e8191..b843228f3f02 100644
+--- a/pkgs/tools/networking/p2p/rtorrent/default.nix
++++ b/pkgs/tools/networking/p2p/rtorrent/default.nix
+@@ -3,11 +3,11 @@
+ }:
  
- let
--  version = "0.13.3";
-+  version = "0.13.4";
- in
- stdenv.mkDerivation {
-   name = "libtorrent-${version}";
+ stdenv.mkDerivation rec {
+-  name = "rtorrent-0.9.3";
++  name = "rtorrent-0.9.4";
  
    src = fetchurl {
-     url = "http://libtorrent.rakshasa.no/downloads/libtorrent-${version}.tar.gz";
--    sha256 = "0xsnyd1hnfvfq67y5s0ddhj2lhxmfms4djblaa0d1y5phdkpsc9l";
-+    sha256 = "0ma910br5vxrfpm4f4w4942lpmhwvqjnnf9h8vpf52fw35qhjkkh";
+     url = "http://libtorrent.rakshasa.no/downloads/${name}.tar.gz";
+-    sha256 = "043krhsiawigf8yjd5qfkdn5iqrssph1705dsx5fgbxipr0wm4wy";
++    sha256 = "113yrrac75vqi4g8r6bgs0ggjllj9bkg9shv08vqzdhkwqg2q2mw";
    };
  
--  buildInputs = [ pkgconfig openssl libsigcxx ];
-+  buildInputs = [ pkgconfig openssl libsigcxx zlib ];
- 
-   meta = {
-     homepage = "http://libtorrent.rakshasa.no/";
+   buildInputs = [ libtorrent ncurses pkgconfig libsigcxx curl zlib openssl ];
