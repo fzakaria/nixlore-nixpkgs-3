@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Cannot override fontconfig
-Date: Sat, 14 Jun 2014 09:59:35 +0000
-Message-ID: <1827.c46083721@nixpkgs.nixlore.dev>
+Date: Sun, 15 Jun 2014 06:46:24 +0000
+Message-ID: <1827.c46108521@nixpkgs.nixlore.dev>
 In-Reply-To: <1827@nixpkgs.nixlore.dev>
 References: <1827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1827#issuecomment-46083721
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1827#issuecomment-46108521
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, if not, then it might be best to do some kind of buildEnv on the two config trees and use that one.
+@vcunat Unfortunately, *.d directories are not processed in parallel. Try `FC_DEBUG=65535 fc-list` or see `FcConfigParseAndLoadDir` @ `src/fcxml.c`
