@@ -1,39 +1,17 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] collectd: update meta attributes
-Date: Sun, 15 Jun 2014 17:48:39 +0000
-Message-ID: <2951.patch.1b86099cff8a@nixpkgs.nixlore.dev>
-In-Reply-To: <2951@nixpkgs.nixlore.dev>
-References: <2951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add a function "fetchdir"
+Date: Sun, 15 Jun 2014 18:08:46 +0000
+Message-ID: <2600.c46122942@nixpkgs.nixlore.dev>
+In-Reply-To: <2600@nixpkgs.nixlore.dev>
+References: <2600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2951/commits/1b86099cff8a78c2d397f7f94c0e45ba0ed08fda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2600#issuecomment-46122942
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't repeat package name in description, add maintainer, ...
----
- pkgs/tools/system/collectd/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+@linquize: But what about @edolstra's comment? If this doesn't work in the general case, I don't think we should merge it. Also, using `src = /path/to/dir` is a pretty good alternative. IMHO, checking the hash of a directory isn't that useful -- I'd rather _not_ have to specify that and when done hacking make a tarball and "lock it down" with a hash.
 
-diff --git a/pkgs/tools/system/collectd/default.nix b/pkgs/tools/system/collectd/default.nix
-index 0dd587bf551e..bc4bca887c80 100644
---- a/pkgs/tools/system/collectd/default.nix
-+++ b/pkgs/tools/system/collectd/default.nix
-@@ -45,10 +45,11 @@ stdenv.mkDerivation rec {
-   # for some reason libsigrok isn't auto-detected
-   configureFlags = stdenv.lib.optional (libsigrok != null) "--with-libsigrok";
- 
--  meta = {
-+  meta = with stdenv.lib; {
-+    description = "Daemon which collects system performance statistics periodically";
-     homepage = http://collectd.org;
--    description = "collectd is a daemon which collects system performance statistics periodically";
--    platforms = stdenv.lib.platforms.linux;
--    license = "GPLv2";
-+    license = licenses.gpl2;
-+    platforms = platforms.linux;
-+    maintainers = [ maintainers.bjornfor ];
-   };
- }
+Close?
