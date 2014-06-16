@@ -1,52 +1,59 @@
 From: "Mathijs Kwik" <mathijs@bluescreen303.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] add haskell-boxes-0.1.3
-Date: Mon, 16 Jun 2014 21:04:14 +0000
-Message-ID: <2981.patch.83d24d009da9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] add haskell-equivalence-0.2.3
+Date: Mon, 16 Jun 2014 21:04:15 +0000
+Message-ID: <2981.patch.41844ab0226b@nixpkgs.nixlore.dev>
 In-Reply-To: <2981@nixpkgs.nixlore.dev>
 References: <2981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2981/commits/83d24d009da9003dbea6b7d86c521d47d67f2af2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2981/commits/41844ab0226b7d37222def632911817d1d482a73
 X-GitHub-Login: bluescreen303
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/libraries/haskell/boxes/default.nix | 13 +++++++++++++
- pkgs/top-level/haskell-packages.nix                 |  2 ++
- 2 files changed, 15 insertions(+)
- create mode 100644 pkgs/development/libraries/haskell/boxes/default.nix
+ .../libraries/haskell/equivalence/default.nix | 20 +++++++++++++++++++
+ pkgs/top-level/haskell-packages.nix           |  2 ++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/development/libraries/haskell/equivalence/default.nix
 
-diff --git a/pkgs/development/libraries/haskell/boxes/default.nix b/pkgs/development/libraries/haskell/boxes/default.nix
+diff --git a/pkgs/development/libraries/haskell/equivalence/default.nix b/pkgs/development/libraries/haskell/equivalence/default.nix
 new file mode 100644
-index 000000000000..008a8f3b5655
+index 000000000000..c25deac82c39
 --- /dev/null
-+++ b/pkgs/development/libraries/haskell/boxes/default.nix
-@@ -0,0 +1,13 @@
-+{ cabal, split }:
++++ b/pkgs/development/libraries/haskell/equivalence/default.nix
+@@ -0,0 +1,20 @@
++{ cabal, mtl, QuickCheck, STMonadTrans, testFramework
++, testFrameworkQuickcheck2
++}:
 +
 +cabal.mkDerivation (self: {
-+  pname = "boxes";
-+  version = "0.1.3";
-+  sha256 = "1sia3j0x7m68j6j9n7bi1l1yg56ivpkxd95l19xl5vpkg03qizkq";
-+  buildDepends = [ split ];
++  pname = "equivalence";
++  version = "0.2.3";
++  sha256 = "0dd986y0sn89fparyz6kz9yhzysbqjcp8s99r81ihghg7s9yc743";
++  buildDepends = [ mtl STMonadTrans ];
++  testDepends = [
++    mtl QuickCheck STMonadTrans testFramework testFrameworkQuickcheck2
++  ];
++  doCheck = false;
 +  meta = {
-+    description = "2D text pretty-printing library";
++    homepage = "https://bitbucket.org/paba/equivalence/";
++    description = "Maintaining an equivalence relation implemented as union-find using STT";
 +    license = self.stdenv.lib.licenses.bsd3;
 +    platforms = self.ghc.meta.platforms;
 +  };
 +})
 diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index 256e51bf40e5..18caf3524c6c 100644
+index 18caf3524c6c..af4ee0a396e0 100644
 --- a/pkgs/top-level/haskell-packages.nix
 +++ b/pkgs/top-level/haskell-packages.nix
-@@ -288,6 +288,8 @@ self : let callPackage = x : y : modifyPrio (newScope self x y); in
+@@ -702,6 +702,8 @@ self : let callPackage = x : y : modifyPrio (newScope self x y); in
  
-   BoundedChan = callPackage ../development/libraries/haskell/BoundedChan {};
+   entropy = callPackage ../development/libraries/haskell/entropy {};
  
-+  boxes = callPackage ../development/libraries/haskell/boxes {};
++  equivalence = callPackage ../development/libraries/haskell/equivalence {};
 +
-   brainfuck = callPackage ../development/libraries/haskell/brainfuck {};
+   erf = callPackage ../development/libraries/haskell/erf {};
  
-   bson = callPackage ../development/libraries/haskell/bson {};
+   errorcallEqInstance = callPackage ../development/libraries/haskell/errorcall-eq-instance {};
