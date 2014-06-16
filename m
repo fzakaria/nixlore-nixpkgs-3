@@ -1,15 +1,16 @@
 From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rsync: sha256 for the patch was updated
-Date: Mon, 16 Jun 2014 22:42:44 +0000
-Message-ID: <2972.merged.1402958564@nixpkgs.nixlore.dev>
-In-Reply-To: <2972@nixpkgs.nixlore.dev>
-References: <2972@nixpkgs.nixlore.dev>
+Subject: Haddocks for base libraries are missing source hyperlinks
+Date: Mon, 16 Jun 2014 22:45:08 +0000
+Message-ID: <2985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2985
 X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6025caa92ba17b8818148c44957029c6e083f06c.
+@peti Another wrinkle.  All the haddocks for `base` are missing Source links.  It looks like I'll need to build a bootstrap `hscolour` using the same GHC binary that GHC will be built with, as a dependency of the GHC source build so that it can use it during the documentation phase.  Shouldn't be too difficult.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/2985
