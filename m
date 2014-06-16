@@ -1,15 +1,17 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot restore sessions with Firefox 30.0
-Date: Mon, 16 Jun 2014 14:22:40 +0000
-Message-ID: <2950.c46184312@nixpkgs.nixlore.dev>
-In-Reply-To: <2950@nixpkgs.nixlore.dev>
-References: <2950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] locate service: allow customisation
+Date: Mon, 16 Jun 2014 17:10:01 +0000
+Message-ID: <2963.c46206231@nixpkgs.nixlore.dev>
+In-Reply-To: <2963@nixpkgs.nixlore.dev>
+References: <2963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2950#issuecomment-46184312
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2963#issuecomment-46206231
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have rollbacked to 29.0.1 and the session is restored.
+I think it makes for a cleaner user config, allows us to do error checking, such as checking if a user exists (although none is implemented at the moment) and allows us to split up documentation for each flag.
+
+So no, it's not necessary and it would certainly work to just use `extraFlags` but I find it nicer this way. If you have strong feelings about it then I can just make it `extraFlags` of course.
