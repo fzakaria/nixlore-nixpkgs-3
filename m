@@ -1,17 +1,32 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "miguel-negrao" <miguel-negrao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] locate service: allow customisation
-Date: Mon, 16 Jun 2014 17:10:01 +0000
-Message-ID: <2963.c46206231@nixpkgs.nixlore.dev>
-In-Reply-To: <2963@nixpkgs.nixlore.dev>
-References: <2963@nixpkgs.nixlore.dev>
+Subject: installing haskellPlatform doesn't seem to install any of the actual packages or ghc
+Date: Mon, 16 Jun 2014 18:17:01 +0000
+Message-ID: <2968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2963#issuecomment-46206231
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2968
+X-GitHub-Login: miguel-negrao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it makes for a cleaner user config, allows us to do error checking, such as checking if a user exists (although none is implemented at the moment) and allows us to split up documentation for each flag.
+```
+miguel@miguel-MacBookPro:~$ nix-env -iA nixpkgs.haskellPlatform
+installing `haskell-platform-2013.2.0.0'
+miguel@miguel-MacBookPro:~$ ls .nix-profile/lib/ghc-7.6.3/package.conf.d/
+haskell-platform-2013.2.0.0.conf  haskell-platform-2013.2.0.0.installedconf
+miguel@miguel-MacBookPro:~$ ls .nix-profile/lib/ghc-7.6.3/
+package.conf.d
+miguel@miguel-MacBookPro:~$ which ghc
+/usr/bin/ghc
+```
 
-So no, it's not necessary and it would certainly work to just use `extraFlags` but I find it nicer this way. If you have strong feelings about it then I can just make it `extraFlags` of course.
+I only get ghc If I do 
+
+```
+miguel@miguel-MacBookPro:~$ nix-env -iA nixpkgs.haskellPackages.ghc
+installing `ghc-7.6.3-wrapper'
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/2968
