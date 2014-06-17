@@ -1,15 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Linux: ath9k device loses connectivity
-Date: Tue, 17 Jun 2014 13:41:32 +0000
-Message-ID: <2993.c46307782@nixpkgs.nixlore.dev>
-In-Reply-To: <2993@nixpkgs.nixlore.dev>
-References: <2993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Supplementary derivation for s3cmd, building from git HEAD.
+Date: Tue, 17 Jun 2014 13:56:41 +0000
+Message-ID: <2809.c46309687@nixpkgs.nixlore.dev>
+In-Reply-To: <2809@nixpkgs.nixlore.dev>
+References: <2809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2993#issuecomment-46307782
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2809#issuecomment-46309687
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bluescreen303 alrighty will do thanks!
+Annoying that pushing a new commit doesn't send a notification. Merged
