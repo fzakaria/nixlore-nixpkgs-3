@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Freetype 2.5.3; please comment
-Date: Tue, 17 Jun 2014 18:07:51 +0000
-Message-ID: <2546.c46343720@nixpkgs.nixlore.dev>
-In-Reply-To: <2546@nixpkgs.nixlore.dev>
-References: <2546@nixpkgs.nixlore.dev>
+Subject: Re: Grub's root should be set inside menuentries
+Date: Tue, 17 Jun 2014 19:21:39 +0000
+Message-ID: <2494.c46352896@nixpkgs.nixlore.dev>
+In-Reply-To: <2494@nixpkgs.nixlore.dev>
+References: <2494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2546#issuecomment-46343720
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2494#issuecomment-46352896
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm currently running a squash of some of my earlier freetype+infinality work, and it looks good. Pushed into x-updates (together with other things) for testing c50f0e47.
+Fixed by William Kennington on [master.grub](https://github.com/wkennington/nixpkgs/tree/master.grub) anyway, it's not worth an open issue, is it ?
