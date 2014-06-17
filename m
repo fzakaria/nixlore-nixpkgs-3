@@ -1,8 +1,8 @@
 From: "ts468" <ts468@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: update ghc-mod in 14.04
-Date: Tue, 17 Jun 2014 18:23:41 +0000
-Message-ID: <2996.reopened.1403029421@nixpkgs.nixlore.dev>
+Date: Tue, 17 Jun 2014 18:24:10 +0000
+Message-ID: <2996.closed.1403029450@nixpkgs.nixlore.dev>
 In-Reply-To: <2996@nixpkgs.nixlore.dev>
 References: <2996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed.
