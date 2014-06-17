@@ -1,19 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to set 'allowUnfree = true;'
-Date: Tue, 17 Jun 2014 19:42:37 +0000
-Message-ID: <2998.c46355314@nixpkgs.nixlore.dev>
-In-Reply-To: <2998@nixpkgs.nixlore.dev>
-References: <2998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix typo in nixos/doc/manual/installation.xml
+Date: Tue, 17 Jun 2014 19:52:39 +0000
+Message-ID: <2997.closed.1403034759@nixpkgs.nixlore.dev>
+In-Reply-To: <2997@nixpkgs.nixlore.dev>
+References: <2997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2998#issuecomment-46355314
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2997
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not for me:
-```
-$ nix-env -f '<nixpkgs>' -iA nixos.pkgs.skype --arg '{ allowUnfree = true; }'
-error: `--arg' requires two arguments
-```
+Closed without merging.
