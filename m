@@ -1,15 +1,15 @@
-From: "third3ye" <third3ye@users.noreply.github.com>
+From: "bluescreen303" <bluescreen303@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Minor logic fix
-Date: Tue, 17 Jun 2014 03:42:18 +0000
-Message-ID: <2990.c46264349@nixpkgs.nixlore.dev>
-In-Reply-To: <2990@nixpkgs.nixlore.dev>
-References: <2990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvpn: require a fully setup network instead of just the interface.
+Date: Tue, 17 Jun 2014 05:19:19 +0000
+Message-ID: <2978.closed.1402982359@nixpkgs.nixlore.dev>
+In-Reply-To: <2978@nixpkgs.nixlore.dev>
+References: <2978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2990#issuecomment-46264349
-X-GitHub-Login: third3ye
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2978
+X-GitHub-Login: bluescreen303
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PS: the "not found" was due to the fact that the packaging process did not generate a "playlists" folder inside '/var/lib/mpd'.
+Closed without merging.
