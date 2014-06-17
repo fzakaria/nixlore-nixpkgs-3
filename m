@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix typo in nixos/doc/manual/installation.xml
-Date: Tue, 17 Jun 2014 19:52:39 +0000
-Message-ID: <2997.closed.1403034759@nixpkgs.nixlore.dev>
-In-Reply-To: <2997@nixpkgs.nixlore.dev>
-References: <2997@nixpkgs.nixlore.dev>
+Subject: Re: Unable to set 'allowUnfree = true;'
+Date: Tue, 17 Jun 2014 20:00:32 +0000
+Message-ID: <2998.c46357365@nixpkgs.nixlore.dev>
+In-Reply-To: <2998@nixpkgs.nixlore.dev>
+References: <2998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2997
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2998#issuecomment-46357365
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+That should read `--arg config '{ allowUnfree = true; }'`. It doesn't work with the channel because the config argument is not propagated.
