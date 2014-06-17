@@ -1,40 +1,17 @@
-From: "Mathijs Kwik" <mathijs@bluescreen303.nl>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] agda: change defaults to latest version
-Date: Tue, 17 Jun 2014 06:29:28 +0000
-Message-ID: <2992.patch.2d92adcc1a88@nixpkgs.nixlore.dev>
-In-Reply-To: <2992@nixpkgs.nixlore.dev>
-References: <2992@nixpkgs.nixlore.dev>
+Subject: Re: stdenv no longer builds on darwin due to PR #2798
+Date: Tue, 17 Jun 2014 06:42:07 +0000
+Message-ID: <2982.c46272376@nixpkgs.nixlore.dev>
+In-Reply-To: <2982@nixpkgs.nixlore.dev>
+References: <2982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2992/commits/2d92adcc1a882fea5f92fdbdce2a25eee4c2732a
-X-GitHub-Login: bluescreen303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2982#issuecomment-46272376
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/haskell-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Note that this only happens on some machines, as Hydra compiles it fine. I presume it could be caused by `/usr/bin/gcc` being a clang.
 
-diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index e07d3396f825..76ba858e7687 100644
---- a/pkgs/top-level/haskell-packages.nix
-+++ b/pkgs/top-level/haskell-packages.nix
-@@ -2602,7 +2602,7 @@ self : let callPackage = x : y : modifyPrio (newScope self x y); in
- 
-   Agda_2_3_2_2 = callPackage ../development/compilers/agda/2.3.2.2.nix {};
-   Agda_2_4_0_1 = callPackage ../development/compilers/agda/2.4.0.1.nix {};
--  Agda = self.Agda_2_3_2_2;
-+  Agda = self.Agda_2_4_0_1;
- 
-   AgdaStdlib_0_7 = callPackage ../development/compilers/agda/stdlib-0.7.nix {
-     Agda = self.Agda_2_3_2_2;
-@@ -2610,7 +2610,7 @@ self : let callPackage = x : y : modifyPrio (newScope self x y); in
-   AgdaStdlib_0_8 = callPackage ../development/compilers/agda/stdlib-0.8.nix {
-     Agda = self.Agda_2_4_0_1;
-   };
--  AgdaStdlib = self.AgdaStdlib_0_7;
-+  AgdaStdlib = self.AgdaStdlib_0_8;
- 
-   uhc = callPackage ../development/compilers/uhc {};
- 
+IMO, if darwin is to be much used, then using native tools will be very painful. Related #874, CC @shlevy (claimed to maintain darwin these months).
