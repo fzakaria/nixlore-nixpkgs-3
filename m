@@ -1,16 +1,26 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "tailhook" <tailhook@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] locate: Use systemd timer instead of cron
-Date: Tue, 17 Jun 2014 21:40:26 +0000
-Message-ID: <2758.c46369282@nixpkgs.nixlore.dev>
-In-Reply-To: <2758@nixpkgs.nixlore.dev>
-References: <2758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix vimPlugins
+Date: Tue, 17 Jun 2014 22:02:06 +0000
+Message-ID: <2984.c46371642@nixpkgs.nixlore.dev>
+In-Reply-To: <2984@nixpkgs.nixlore.dev>
+References: <2984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2758#issuecomment-46369282
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2984#issuecomment-46371642
+X-GitHub-Login: tailhook
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Work was a bit hectic, I'll look at this again soon.
-The Power Nap thing is really for very silent laptops I'd say... I never noticed my MacBook Air doing it and yet it did fetch mail during those wakeup periods.
+Hm, the last option doesn't work. Because all plugins have `doc/tags` folder.
+
+Anyway I think the best solution so far is adding:
+```
+      ensureDir $out/vim-plugins/plugin                                         
+      echo "set runtimepath^=$out/vim-plugins/${path}" > $out/vim-plugins/plugin/${path}.vim
+```
+to `installPhase`. I.e. it adds `<profile>/vim-plugins/plugin/<pluginname>.vim` file which is loaded by vim automatically and that file adds real path to a plugin into a `runtimepath` (same as `rtp`)
+
+It works perfectly for `nix-env`. However, it doesn't work for `systemPackages` because `vim-plugins` directory is not symlinked into `/run/current-system/sw/`
+
+Thoughts?
