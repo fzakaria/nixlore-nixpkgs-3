@@ -1,15 +1,15 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Org-mode 8.2.7 depends on texlive-cm-super.
-Date: Wed, 18 Jun 2014 16:49:24 +0000
-Message-ID: <2938.c46461884@nixpkgs.nixlore.dev>
-In-Reply-To: <2938@nixpkgs.nixlore.dev>
-References: <2938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpfpm: add option for setting php.ini file
+Date: Wed, 18 Jun 2014 21:08:17 +0000
+Message-ID: <2980.c46494369@nixpkgs.nixlore.dev>
+In-Reply-To: <2980@nixpkgs.nixlore.dev>
+References: <2980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2938#issuecomment-46461884
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2980#issuecomment-46494369
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pSub Worked great, thanks!
+LGTM - prior to this you had to do terrible shit like set `systemd.services.phpfpm.environment` to include `PHPRC`, which was quite annoying.
