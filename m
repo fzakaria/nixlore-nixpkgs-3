@@ -1,15 +1,15 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "rbvermaa" <rbvermaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: update to 1.0.0
-Date: Thu, 19 Jun 2014 11:54:38 +0000
-Message-ID: <3015.c46551371@nixpkgs.nixlore.dev>
-In-Reply-To: <3015@nixpkgs.nixlore.dev>
-References: <3015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Added cuda6 compiler as package cudatoolkit6.
+Date: Thu, 19 Jun 2014 12:10:36 +0000
+Message-ID: <3016.merged.1403179836@nixpkgs.nixlore.dev>
+In-Reply-To: <3016@nixpkgs.nixlore.dev>
+References: <3016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3015#issuecomment-46551371
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3016
+X-GitHub-Login: rbvermaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-awesome! will look in the afternoon, great!
+Merged into master as a975f6d8c5f4ab6bcc7ba05a0627b4d068a1f424.
