@@ -1,73 +1,72 @@
 From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] gnu-efi: Update 3.0u -> 3.0v
-Date: Thu, 19 Jun 2014 02:35:10 +0000
-Message-ID: <3007.patch.565f67b15d16@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] syslinux: Update 4.07 -> 6.02
+Date: Thu, 19 Jun 2014 02:35:11 +0000
+Message-ID: <3007.patch.aac54c6699cd@nixpkgs.nixlore.dev>
 In-Reply-To: <3007@nixpkgs.nixlore.dev>
 References: <3007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3007/commits/565f67b15d16861ff386488facaff4a451766875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3007/commits/aac54c6699cd165177508d0b835e5e081b818057
 X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Additionally, create the include directories so that install populates
-them.
 ---
- .../development/libraries/gnu-efi/default.nix | 31 ++++++++++---------
- 1 file changed, 16 insertions(+), 15 deletions(-)
+ pkgs/os-specific/linux/syslinux/default.nix | 32 ++++++++++++++-------
+ 1 file changed, 22 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/libraries/gnu-efi/default.nix b/pkgs/development/libraries/gnu-efi/default.nix
-index 07c3c668793c..f038883bd670 100644
---- a/pkgs/development/libraries/gnu-efi/default.nix
-+++ b/pkgs/development/libraries/gnu-efi/default.nix
-@@ -1,23 +1,15 @@
--{ stdenv
--, fetchurl
--}:
-+{ stdenv, fetchurl }:
+diff --git a/pkgs/os-specific/linux/syslinux/default.nix b/pkgs/os-specific/linux/syslinux/default.nix
+index 95f482a82305..734613c44ac8 100644
+--- a/pkgs/os-specific/linux/syslinux/default.nix
++++ b/pkgs/os-specific/linux/syslinux/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, nasm, perl, libuuid }:
  
--let version = "3.0u"; in stdenv.mkDerivation {
--
--  name = "gnu-efi-${version}";
-+stdenv.mkDerivation rec {
-+  name = "gnu-efi_${version}";
-+  version = "3.0v";
+ stdenv.mkDerivation rec {
+-  name = "syslinux-4.07";
++  name = "syslinux-6.02";
  
    src = fetchurl {
--    url = "mirror://sourceforge/gnu-efi/gnu-efi_${version}.orig.tar.gz";
--    sha256 = "0klkdxh1aqwwfm393q67nxww6liffyp2lfybbnh4q819b06la39w";
-+    url = "mirror://sourceforge/gnu-efi/${name}.orig.tar.gz";
-+    sha256 = "1pqgpm999l7zb8gh3s0zd2ax6f0n2l4jip7h0d2y91hhcy6zjxn7";
+-    url = "mirror://kernel/linux/utils/boot/syslinux/4.xx/${name}.tar.bz2";
+-    sha256 = "0nm0lx45h4c5nxnsr538bvryzvqvj1p1p4vqxzd8nlcv47ja8h0j";
++    url = "mirror://kernel/linux/utils/boot/syslinux/${name}.tar.xz";
++    sha256 = "0y2ld2s64s6vc5pf8rj36w71rq2cfax3c1iafp0w1qbjpxy1p8xg";
    };
  
+   patches = [ ./perl-deps.patch ];
+@@ -14,15 +14,27 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
+-  preBuild =
+-    ''
+-      substituteInPlace gpxe/src/Makefile.housekeeping --replace /bin/echo $(type -P echo)
+-      substituteInPlace gpxe/src/Makefile --replace /usr/bin/perl $(type -P perl)
+-      makeFlagsArray=(BINDIR=$out/bin SBINDIR=$out/sbin LIBDIR=$out/lib INCDIR=$out/include DATADIR=$out/share MANDIR=$out/share/man PERL=perl)
+-    '';
++  preBuild = ''
++    substituteInPlace Makefile --replace /bin/pwd $(type -P pwd)
++    substituteInPlace gpxe/src/Makefile.housekeeping --replace /bin/echo $(type -P echo)
++    substituteInPlace gpxe/src/Makefile --replace /usr/bin/perl $(type -P perl)
++  '';
+ 
 -  meta = {
--    description = "GNU EFI development toolchain";
--    homepage = http://sourceforge.net/projects/gnu-efi/;
--    license = "GPL";
--    maintainers = [ stdenv.lib.maintainers.shlevy ];
--    platforms = ["x86_64-linux" "i686-linux"];
--  };
-+  arch = with stdenv.lib; head (splitString "-" stdenv.system);
- 
-   makeFlags = [
-     "CC=gcc"
-@@ -34,8 +26,17 @@ let version = "3.0u"; in stdenv.mkDerivation {
-   '';
- 
-   installPhase = ''
-+    mkdir -pv $out/include/efi/{protocol,$arch}
-     make PREFIX="$out" $makeFlags install
-     mkdir -pv $out/share/gnu-efi
-     install -D -m644 apps/*.efi $out/share/gnu-efi
-   '';
++  makeFlags = [
++    "BINDIR=$(out)/bin"
++    "SBINDIR=$(out)/sbin"
++    "LIBDIR=$(out)/lib"
++    "INCDIR=$(out)/include"
++    "DATADIR=$(out)/share"
++    "MANDIR=$(out)/share/man"
++    "PERL=perl"
++    "bios"
++  ];
 +
 +  meta = with stdenv.lib; {
-+    description = "GNU EFI development toolchain";
-+    homepage = http://sourceforge.net/projects/gnu-efi/;
-+    license = licenses.bsd3;
-+    maintainers = [ stdenv.lib.maintainers.shlevy ];
+     homepage = http://www.syslinux.org/;
+     description = "A lightweight bootloader";
++    license = licenses.gpl2;
 +    platforms = platforms.linux;
-+  };
+   };
  }
