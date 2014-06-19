@@ -1,15 +1,19 @@
-From: "cpages" <cpages@users.noreply.github.com>
+From: "relrod" <relrod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openxcom: add version 1.0.0
-Date: Thu, 19 Jun 2014 07:12:51 +0000
-Message-ID: <2937.c46530149@nixpkgs.nixlore.dev>
-In-Reply-To: <2937@nixpkgs.nixlore.dev>
-References: <2937@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Nagios module update
+Date: Thu, 19 Jun 2014 07:33:08 +0000
+Message-ID: <3010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2937#issuecomment-46530149
-X-GitHub-Login: cpages
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3010
+X-GitHub-Login: relrod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Damn! They have changed the download url and tarball. I'll try to reach you in skype to get this sorted out.
+(review by @thoughtpolice)
+
+This still should be updated to use systemd instead of the old way of doing things, but it is a start.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3010
+base-commit: 3ae3f3272fa2565aeb661631aa36507093c6c9ed
