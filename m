@@ -1,46 +1,15 @@
-From: "Thomas Tuegel" <ttuegel@gmail.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Wrap ghc-modi to find GHC packages
-Date: Thu, 19 Jun 2014 11:51:43 +0000
-Message-ID: <3017.patch.a0aadd757754@nixpkgs.nixlore.dev>
-In-Reply-To: <3017@nixpkgs.nixlore.dev>
-References: <3017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: update to 1.0.0
+Date: Thu, 19 Jun 2014 11:54:38 +0000
+Message-ID: <3015.c46551371@nixpkgs.nixlore.dev>
+In-Reply-To: <3015@nixpkgs.nixlore.dev>
+References: <3015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3017/commits/a0aadd7577546490a30892ffa4f4f4a166995734
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3015#issuecomment-46551371
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/haskell/ghc-mod/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/pkgs/development/libraries/haskell/ghc-mod/default.nix b/pkgs/development/libraries/haskell/ghc-mod/default.nix
-index 04545dda87e4..8394dd31ba2d 100644
---- a/pkgs/development/libraries/haskell/ghc-mod/default.nix
-+++ b/pkgs/development/libraries/haskell/ghc-mod/default.nix
-@@ -26,6 +26,7 @@ cabal.mkDerivation (self: {
-     cd ..
-     ensureDir "$out/share/emacs"
-     mv $pname-$version emacs/site-lisp
-+
-     mv $out/bin/ghc-mod $out/bin/.ghc-mod-wrapped
-     cat - > $out/bin/ghc-mod <<EOF
-     #! ${self.stdenv.shell}
-@@ -34,6 +35,15 @@ cabal.mkDerivation (self: {
-     eval exec $out/bin/.ghc-mod-wrapped \$COMMAND \$( ${self.ghc.GHCGetPackages} ${self.ghc.version} | tr " " "\n" | tail -n +2 | paste -d " " - - | sed 's/.*/-g "&"/' | tr "\n" " ") "\$@"
-     EOF
-     chmod +x $out/bin/ghc-mod
-+
-+    mv $out/bin/ghc-modi $out/bin/.ghc-modi-wrapped
-+    cat - > $out/bin/ghc-modi <<EOF
-+    #! ${self.stdenv.shell}
-+    COMMAND=\$1
-+    shift
-+    eval exec $out/bin/.ghc-modi-wrapped \$COMMAND \$( ${self.ghc.GHCGetPackages} ${self.ghc.version} | tr " " "\n" | tail -n +2 | paste -d " " - - | sed 's/.*/-g "&"/' | tr "\n" " ") "\$@"
-+    EOF
-+    chmod +x $out/bin/ghc-modi
-   '';
-   meta = {
-     homepage = "http://www.mew.org/~kazu/proj/ghc-mod/";
+awesome! will look in the afternoon, great!
