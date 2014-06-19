@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "cpages" <cpages@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildNodePackage: add shell hook for development
-Date: Thu, 19 Jun 2014 08:12:18 +0000
-Message-ID: <3003.c46534264@nixpkgs.nixlore.dev>
-In-Reply-To: <3003@nixpkgs.nixlore.dev>
-References: <3003@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openxcom: update download link
+Date: Thu, 19 Jun 2014 08:13:40 +0000
+Message-ID: <3012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3003#issuecomment-46534264
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3012
+X-GitHub-Login: cpages
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@garbas you will like this :)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3012
+base-commit: 3ae3f3272fa2565aeb661631aa36507093c6c9ed
