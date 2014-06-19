@@ -1,15 +1,19 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_mass-replace_`license_=3D_"foo"`_with_licenses.=E2=80=A6?=
-Date: Thu, 19 Jun 2014 16:33:56 +0000
-Message-ID: <2999.c46584343@nixpkgs.nixlore.dev>
-In-Reply-To: <2999@nixpkgs.nixlore.dev>
-References: <2999@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Add 0 A.D.
+Date: Thu, 19 Jun 2014 16:38:00 +0000
+Message-ID: <3020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2999#issuecomment-46584343
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3020
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder if http://www.monkey.org/~scottij/oss-license-extract.html (or something similar) can help us clean up the licenses.
+This adds 0 A.D. and dependencies.
+
+I used a SVN version of nvidia texture tools because the latest released version is old and needs quite some patching (judging from the Gentoo ebuild).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3020
+base-commit: ad666c56ff42bcf85baaecf6ebdcd116da27cc9f
