@@ -1,20 +1,19 @@
-From: "third3ye" <third3ye@users.noreply.github.com>
+From: "matejc" <matejc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [documentation] misleading section in the manual
-Date: Thu, 19 Jun 2014 12:37:59 +0000
-Message-ID: <2715.c46554773@nixpkgs.nixlore.dev>
-In-Reply-To: <2715@nixpkgs.nixlore.dev>
-References: <2715@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] seeks: update and write nixos module
+Date: Thu, 19 Jun 2014 14:31:11 +0000
+Message-ID: <3018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2715#issuecomment-46554773
-X-GitHub-Login: third3ye
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3018
+X-GitHub-Login: matejc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's my two cents:
-It's to complex in it's initial approach. It's more of a manual for those who already have an acquiantance with the nix system. Instead of beginning with `nix-env -qaf`, how about starting with `nix-env -qa --description`, then `nix-env -qaP` (to distinguish package name from package path) and THEN move on to `nix-env -qaf` to illustrate that you can fetch binary builds from other servers other than the NixOS nixpkgs.
+- pkgs.opencv_2_1 is marked as broken in nixos so I used the pkgs.opencv (latest in nixos)
+- updated to trunk of seeks git repository so it builds now
+- written module
 
-I'd also add a little "tip" box, refering to the `|` as a pipe and `grep` command as a file and/or output searching tool, along with links to online man pages regarding the two.
-
-It does say "Basic package management"... and though the descriptions and explanations are very clear (even above package management - it's very concisely written) it begins abruptly by explaining the least common method of using `nix-env` to search for packages. Everyone I've asked suggests `nix-env -qaP |grep <packagename>`. The `' \* '` portion is no longer necessary, so you can simply do `nix-env -qa` and get the same results as `nix-env -qa '*'`. Using a specific nixpkgs version or channel should be specified after the fact that basic operations have been made clear.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3018
+base-commit: cd3ba19ec0d8752dd98c6f3f24aac80ea28426c0
