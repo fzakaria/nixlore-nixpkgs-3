@@ -1,38 +1,73 @@
 From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nasm: 2.11.01 -> 2.11.05
-Date: Thu, 19 Jun 2014 02:35:09 +0000
-Message-ID: <3007.patch.e543a74011fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] gnu-efi: Update 3.0u -> 3.0v
+Date: Thu, 19 Jun 2014 02:35:10 +0000
+Message-ID: <3007.patch.565f67b15d16@nixpkgs.nixlore.dev>
 In-Reply-To: <3007@nixpkgs.nixlore.dev>
 References: <3007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3007/commits/e543a74011fc4079cf82a3c83b0cce3098ae2e07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3007/commits/565f67b15d16861ff386488facaff4a451766875
 X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Additionally, create the include directories so that install populates
+them.
 ---
- pkgs/development/compilers/nasm/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ .../development/libraries/gnu-efi/default.nix | 31 ++++++++++---------
+ 1 file changed, 16 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/compilers/nasm/default.nix b/pkgs/development/compilers/nasm/default.nix
-index 8098b9d278f4..8219882a2a21 100644
---- a/pkgs/development/compilers/nasm/default.nix
-+++ b/pkgs/development/compilers/nasm/default.nix
-@@ -1,11 +1,12 @@
- { stdenv, fetchurl }:
+diff --git a/pkgs/development/libraries/gnu-efi/default.nix b/pkgs/development/libraries/gnu-efi/default.nix
+index 07c3c668793c..f038883bd670 100644
+--- a/pkgs/development/libraries/gnu-efi/default.nix
++++ b/pkgs/development/libraries/gnu-efi/default.nix
+@@ -1,23 +1,15 @@
+-{ stdenv
+-, fetchurl
+-}:
++{ stdenv, fetchurl }:
  
- stdenv.mkDerivation rec {
--  name = "nasm-2.11.01";
-+  name = "nasm-${version}";
-+  version = "2.11.05";
-   
+-let version = "3.0u"; in stdenv.mkDerivation {
+-
+-  name = "gnu-efi-${version}";
++stdenv.mkDerivation rec {
++  name = "gnu-efi_${version}";
++  version = "3.0v";
+ 
    src = fetchurl {
--    url = "http://www.nasm.us/pub/nasm/releasebuilds/2.11.01/${name}.tar.bz2";
--    sha256 = "0p0rhq18in2hyv3gircgxj72n2b1mvr8bvjlqscpaz8m62cyvam7";
-+    url = "http://www.nasm.us/pub/nasm/releasebuilds/${version}/${name}.tar.bz2";
-+    sha256 = "1sgspnascc0asmwlv3jm1mq4vzx653sa7vlg48z20pfybk7pnhaa";
+-    url = "mirror://sourceforge/gnu-efi/gnu-efi_${version}.orig.tar.gz";
+-    sha256 = "0klkdxh1aqwwfm393q67nxww6liffyp2lfybbnh4q819b06la39w";
++    url = "mirror://sourceforge/gnu-efi/${name}.orig.tar.gz";
++    sha256 = "1pqgpm999l7zb8gh3s0zd2ax6f0n2l4jip7h0d2y91hhcy6zjxn7";
    };
  
-   meta = {
+-  meta = {
+-    description = "GNU EFI development toolchain";
+-    homepage = http://sourceforge.net/projects/gnu-efi/;
+-    license = "GPL";
+-    maintainers = [ stdenv.lib.maintainers.shlevy ];
+-    platforms = ["x86_64-linux" "i686-linux"];
+-  };
++  arch = with stdenv.lib; head (splitString "-" stdenv.system);
+ 
+   makeFlags = [
+     "CC=gcc"
+@@ -34,8 +26,17 @@ let version = "3.0u"; in stdenv.mkDerivation {
+   '';
+ 
+   installPhase = ''
++    mkdir -pv $out/include/efi/{protocol,$arch}
+     make PREFIX="$out" $makeFlags install
+     mkdir -pv $out/share/gnu-efi
+     install -D -m644 apps/*.efi $out/share/gnu-efi
+   '';
++
++  meta = with stdenv.lib; {
++    description = "GNU EFI development toolchain";
++    homepage = http://sourceforge.net/projects/gnu-efi/;
++    license = licenses.bsd3;
++    maintainers = [ stdenv.lib.maintainers.shlevy ];
++    platforms = platforms.linux;
++  };
+ }
