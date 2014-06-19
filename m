@@ -1,40 +1,19 @@
-From: "Daniel Zinn" <q@qew.dynalias.org>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tweak
-Date: Thu, 19 Jun 2014 11:42:15 +0000
-Message-ID: <3016.patch.01bbc6136480@nixpkgs.nixlore.dev>
-In-Reply-To: <3016@nixpkgs.nixlore.dev>
-References: <3016@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Wrap Haskell tools to find GHC packages
+Date: Thu, 19 Jun 2014 11:51:41 +0000
+Message-ID: <3017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3016/commits/01bbc613648008b2b54b9405b6c159cfac42f815
-X-GitHub-Login: danielzinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3017
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Several Haskell tools that use GHC are missing the environment wrapping required to find Haskell packages:
+- `ghc-mod` was correctly wrapped, but not `ghc-modi`
+- `haddock` was wrapped prior to 2.10, but not since then.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4695ee5b7386..b17a38ad1f06 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -821,7 +821,7 @@ let
- 
-   cron = callPackage ../tools/system/cron { };
- 
--  cudatoolkit = callPackage ../development/compilers/cudatoolkit/5.5.nix {
-+  cudatoolkit5 = callPackage ../development/compilers/cudatoolkit/5.5.nix {
-     python = python26;
-   };
- 
-@@ -829,6 +829,8 @@ let
-     python = python26;
-   };
- 
-+  cudatoolkit = cudatoolkit5;
-+
-   curl = callPackage ../tools/networking/curl rec {
-     fetchurl = fetchurlBoot;
-     zlibSupport = true;
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3017
+base-commit: 9ceeb77bd35708e4aff0da429bc3658adec9d410
