@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "falsifian" <falsifian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: fix shell on containers, preserve session
-Date: Wed, 18 Jun 2014 11:41:26 +0000
-Message-ID: <2215.closed.1403091686@nixpkgs.nixlore.dev>
-In-Reply-To: <2215@nixpkgs.nixlore.dev>
-References: <2215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Freetype 2.5.3; please comment
+Date: Fri, 20 Jun 2014 06:59:03 +0000
+Message-ID: <2546.c46650145@nixpkgs.nixlore.dev>
+In-Reply-To: <2546@nixpkgs.nixlore.dev>
+References: <2546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2215
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2546#issuecomment-46650145
+X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+x-updates works for me; thanks!  I'll close this one.
