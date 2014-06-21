@@ -1,15 +1,15 @@
-From: "knutae" <knutae@users.noreply.github.com>
+From: "linquize" <linquize@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: openjdk for Java 1.8
-Date: Fri, 20 Jun 2014 19:39:59 +0000
-Message-ID: <2019.c46718442@nixpkgs.nixlore.dev>
-In-Reply-To: <2019@nixpkgs.nixlore.dev>
-References: <2019@nixpkgs.nixlore.dev>
+Subject: Re: Getting more developers to contribute to Nixpkgs documentation
+Date: Sat, 21 Jun 2014 04:42:17 +0000
+Message-ID: <1960.c46744556@nixpkgs.nixlore.dev>
+In-Reply-To: <1960@nixpkgs.nixlore.dev>
+References: <1960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2019#issuecomment-46718442
-X-GitHub-Login: knutae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1960#issuecomment-46744556
+X-GitHub-Login: linquize
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's a source package of openjdk 8 available here: http://download.java.net/openjdk/jdk8/
+https://github.com/jgm/gitit
