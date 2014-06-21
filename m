@@ -1,43 +1,19 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "aycanirican" <aycanirican@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Need to generate a 'dir' file for Texinfo manuals
-Date: Sat, 21 Jun 2014 09:57:46 +0000
-Message-ID: <3030.c46749398@nixpkgs.nixlore.dev>
-In-Reply-To: <3030@nixpkgs.nixlore.dev>
-References: <3030@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Disable network-transport-tcp tests, since it should depend on network-t...
+Date: Sat, 21 Jun 2014 10:01:48 +0000
+Message-ID: <3032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3030#issuecomment-46749398
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3032
+X-GitHub-Login: aycanirican
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I run this code in my `~/.bash_login` file to (re-)generate a `dir` file for my user's environment:
+...ransport-tests-0.2.0.0 which is not released yet.
 
-```
-shopt -s nullglob
+Also networkTransportTcp depends on network < 2.5.
 
-dir="$HOME/.cache/info"
-mkdir -p "$dir"
-
-now=$(date "+%s")
-if [ -f "$dir/dir" ]; then
-  mtime=$(stat --format="%Y" .cache/info/dir)
-else
-  mtime=0
-fi
-let age="$now - $mtime"
-if [ $age -lt 21600 ]; then
-  exit 0
-fi
-
-for i in $(IFS=:; echo $INFOPATH); do
-  for j in "$i/"*; do
-    if [[ "$j" =~ (-[0-9]+|/dir)$ ]]; then
-      : ignore this file
-    else
-      install-info --quiet "$j" "$dir/dir"
-    fi
-  done
-done
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3032
+base-commit: bfe77718d491cd54948cd1fa27f40cbd7b589083
