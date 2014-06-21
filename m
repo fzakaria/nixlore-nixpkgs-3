@@ -1,15 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "aycanirican" <aycanirican@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add directory haskell package
-Date: Sat, 21 Jun 2014 13:19:20 +0000
-Message-ID: <3034.closed.1403356760@nixpkgs.nixlore.dev>
-In-Reply-To: <3034@nixpkgs.nixlore.dev>
-References: <3034@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Added distributed-process 0.5.
+Date: Sat, 21 Jun 2014 13:39:28 +0000
+Message-ID: <3035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3034
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3035
+X-GitHub-Login: aycanirican
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Bump binary dependency of rank1dynamic, distributed-static, network-transport-\* to binary-0.7.2.1.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3035
+base-commit: 3b267d77a8fae04fa2cb1bad1da5461448cbcfaa
