@@ -1,31 +1,43 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Recent build failures, .la files missing libdirs
-Date: Sat, 21 Jun 2014 09:47:05 +0000
-Message-ID: <3014.c46749227@nixpkgs.nixlore.dev>
-In-Reply-To: <3014@nixpkgs.nixlore.dev>
-References: <3014@nixpkgs.nixlore.dev>
+Subject: Re: Need to generate a 'dir' file for Texinfo manuals
+Date: Sat, 21 Jun 2014 09:57:46 +0000
+Message-ID: <3030.c46749398@nixpkgs.nixlore.dev>
+In-Reply-To: <3030@nixpkgs.nixlore.dev>
+References: <3030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3014#issuecomment-46749227
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3030#issuecomment-46749398
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-/nix/store/6b4iikgzaxyxic0j4ghzb1by8444gcx1-libcanberra-0.30/lib/libcanberra.la:dependency_libs='
- -L/nix/store/6gfmhkis5fm4dz1a2kyi0i4k3zdnkpzl-libvorbis-1.3.4/lib 
-/nix/store/6gfmhkis5fm4dz1a2kyi0i4k3zdnkpzl-libvorbis-1.3.4/lib/libvorbisfile.la 
-/nix/store/6gfmhkis5fm4dz1a2kyi0i4k3zdnkpzl-libvorbis-1.3.4/lib/libvorbis.la -logg -lltdl -lm'
-```
-
-It's missing something like which was present in the previous versions:
+I run this code in my `~/.bash_login` file to (re-)generate a `dir` file for my user's environment:
 
 ```
--L/nix/store/fpfkgr6xm7clanjpzm1lrxfzxvx9g59f-libogg-1.3.1/lib 
-/nix/store/fpfkgr6xm7clanjpzm1lrxfzxvx9g59f-libogg-1.3.1/lib/libogg.la
+shopt -s nullglob
+
+dir="$HOME/.cache/info"
+mkdir -p "$dir"
+
+now=$(date "+%s")
+if [ -f "$dir/dir" ]; then
+  mtime=$(stat --format="%Y" .cache/info/dir)
+else
+  mtime=0
+fi
+let age="$now - $mtime"
+if [ $age -lt 21600 ]; then
+  exit 0
+fi
+
+for i in $(IFS=:; echo $INFOPATH); do
+  for j in "$i/"*; do
+    if [[ "$j" =~ (-[0-9]+|/dir)$ ]]; then
+      : ignore this file
+    else
+      install-info --quiet "$j" "$dir/dir"
+    fi
+  done
+done
 ```
-
-Would this be a problem introduced by pkg-config or whatelse? @vcunat @edolstra 
-
-The libogg .la file has no particular difference, except the version bump.
