@@ -1,27 +1,23 @@
-From: "joe-saronic" <joe-saronic@users.noreply.github.com>
+From: "aherrmann" <aherrmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.{mcap,mcap-protobuf-support}: init
-Date: Mon, 14 Dec 2026 20:50:57 +0000
-Message-ID: <560364.c7713484672@nixpkgs.nixlore.dev>
-In-Reply-To: <560364@nixpkgs.nixlore.dev>
-References: <560364@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] Python module tables
+Date: Sun, 22 Jun 2014 18:12:57 +0000
+Message-ID: <3056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560364#issuecomment-7713484672
-X-GitHub-Login: joe-saronic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3056
+X-GitHub-Login: aherrmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Added the python module [tables](http://www.pytables.org/moin). It is an optional dependency to [pandas](http://pandas.pydata.org/pandas-docs/stable/install.html#optional-dependencies) for reading/writing hdf5 archives.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I've also added [numexpr](https://github.com/pydata/numexpr), which is a dependency for tables, and updated hdf5, and pandas.
 
-Command: `nixpkgs-review pr 560364 --package python3Packages.mcap.tests.full`
-Commit: `f78a0da53bd5cb76cc68fd8c501fc64fd04e95b1`
+I've added optional dependencies to hdf5. One is zlib, the other is szip. The former is required by tables.
+
+Last, I fixed the source hash for szip.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- python3Packages.mcap.tests.full
+GitHub: https://github.com/NixOS/nixpkgs/pull/3056
+base-commit: 2eea864503cf26957e8c4c0b0471783fc139458e
