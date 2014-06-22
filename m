@@ -1,202 +1,202 @@
 From: "Wout Mertens" <Wout.Mertens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] kde: Some tweaks to kde-manifest.sh
-Date: Sun, 22 Jun 2014 17:46:09 +0000
-Message-ID: <3054.patch.41faadbcce71@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] kde: Allow kde_next as a desktop environment
+Date: Sun, 22 Jun 2014 17:46:10 +0000
+Message-ID: <3054.patch.93fda9e353bb@nixpkgs.nixlore.dev>
 In-Reply-To: <3054@nixpkgs.nixlore.dev>
 References: <3054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3054/commits/41faadbcce71226386ebc334bc02070492756f9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3054/commits/93fda9e353bb9408ea80339f36fa513742d65ddf
 X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Allow packages with different versions than $release (kde-workspace)
-- Extra checks
 ---
- .../desktops/kde-4.13/kde-package/default.nix | 16 +++---
- .../kde-4.13/kde-package/kde-manifest.sh      | 53 ++++++++++++++-----
- 2 files changed, 49 insertions(+), 20 deletions(-)
+ .../services/x11/desktop-managers/default.nix |   2 +-
+ .../x11/desktop-managers/kde4_next.nix        | 163 ++++++++++++++++++
+ 2 files changed, 164 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/modules/services/x11/desktop-managers/kde4_next.nix
 
-diff --git a/pkgs/desktops/kde-4.13/kde-package/default.nix b/pkgs/desktops/kde-4.13/kde-package/default.nix
-index 6b4e1ba0ad87..beb475889ad5 100644
---- a/pkgs/desktops/kde-4.13/kde-package/default.nix
-+++ b/pkgs/desktops/kde-4.13/kde-package/default.nix
-@@ -10,9 +10,9 @@ rec {
-   manifest = import (./. + "/${release}.nix");
+diff --git a/nixos/modules/services/x11/desktop-managers/default.nix b/nixos/modules/services/x11/desktop-managers/default.nix
+index b82398ccf9dd..5c30d3c0f539 100644
+--- a/nixos/modules/services/x11/desktop-managers/default.nix
++++ b/nixos/modules/services/x11/desktop-managers/default.nix
+@@ -17,7 +17,7 @@ in
+   # Note: the order in which desktop manager modules are imported here
+   # determines the default: later modules (if enabled) are preferred.
+   # E.g., if KDE is enabled, it supersedes xterm.
+-  imports = [ ./none.nix ./xterm.nix ./xfce.nix ./kde4.nix ./e17.nix ./gnome3.nix ./xbmc.nix ];
++  imports = [ ./none.nix ./xterm.nix ./xfce.nix ./kde4.nix ./kde4_next.nix ./e17.nix ./gnome3.nix ./xbmc.nix ];
  
-   # src attribute for $name tarball
--  kdesrc = name: fetchurl {
-+  kdesrc = name: version: fetchurl {
-     url = "mirror://kde/" + (if manifest.stable then "" else "un")
--      + "stable/${release}/src/${name}-${release}.tar.xz";
-+      + "stable/${release}/src/${name}-${version}.tar.xz";
-     sha256 = getAttr name manifest.hashes;
-   };
+   options = {
  
-@@ -27,10 +27,12 @@ rec {
-   # KDE package built from the whole tarball
-   # This function is used both for monolithic modules and modules which are
-   # released as individual tarballs
--  kdeMonoPkg = name: let n_ = name; in a@{meta, name ? n_, version ? release, ...}:
-+  kdeMonoPkg = name:
-+    let n_ = name; v_ = getAttr name manifest.versions; in
-+    a@{meta, name ? n_, version ? v_, ...}:
-     stdenv.mkDerivation ({
-       name = "${name}-${version}";
--      src = kdesrc name;
-+      src = kdesrc name version;
-       meta = defMeta // meta;
-       enableParallelBuilding = true;
-     } // (removeAttrs a [ "meta" "name" ]));
-@@ -42,11 +44,11 @@ rec {
-   # Build subdirectory ${subdir} of tarball ${module}-${release}.tar.xz
-   kdeSubdirPkg = module:
-     {name, subdir ? name, sane ? name}:
--    let name_ = name; in
--    a@{cmakeFlags ? [], name ? name_, meta ? {}, ...}:
-+    let name_ = name; version_ = getAttr name manifest.versions; in
-+    a@{cmakeFlags ? [], name ? name_, version ? version_, meta ? {}, ...}:
-     stdenv.mkDerivation ({
-       name = "${name}-${release}";
--      src = kdesrc module;
-+      src = kdesrc module version;
-       cmakeFlags =
-         [ "-DDISABLE_ALL_OPTIONAL_SUBDIRECTORIES=TRUE"
-           "-DBUILD_doc=TRUE"
-diff --git a/pkgs/desktops/kde-4.13/kde-package/kde-manifest.sh b/pkgs/desktops/kde-4.13/kde-package/kde-manifest.sh
-index e964ce3ddc11..1da7bc810c32 100755
---- a/pkgs/desktops/kde-4.13/kde-package/kde-manifest.sh
-+++ b/pkgs/desktops/kde-4.13/kde-package/kde-manifest.sh
-@@ -5,15 +5,21 @@
- 
- dir="$1"
- 
--# Detect release number & whether it is a stable release
--if [[ ! -d "${dir}" ]]; then
--  echo "${dir} is not a directory (or doesn't exist)!" >&2
+diff --git a/nixos/modules/services/x11/desktop-managers/kde4_next.nix b/nixos/modules/services/x11/desktop-managers/kde4_next.nix
+new file mode 100644
+index 000000000000..fc27c49e0de3
+--- /dev/null
++++ b/nixos/modules/services/x11/desktop-managers/kde4_next.nix
+@@ -0,0 +1,163 @@
++{ config, lib, pkgs, ... }:
 +
-+if [[ -z $(type -p xsltproc) ]]; then
-+  echo "Please provide libxslt" >&2
-   exit 1
- fi
- 
- release=$(ls "${dir}"/kdelibs-*.tar.xz | \
-   sed -e 's/.*kdelibs-//' -e 's/\.tar\.xz//')
- 
-+# Detect release number & whether it is a stable release
-+if [[ $? -ne 0 || -z $release ]]; then
-+  echo "'${dir}' is not a directory (or kdelibs...tar.xz doesn't exist)!" >&2
-+  exit 1
-+fi
++with lib;
 +
- if [[ ${release##*.} -gt 50 ]]; then
-   stable="false"
- else
-@@ -23,15 +29,19 @@ fi
- echo "Detected release ${release}" >&2
- 
- declare -A hash
-+declare -A version
- declare -A modules
- declare -a packages
- declare -a top_level
- 
--# xsltproc output declares -A module
--if [[ ! -f kde_projects.xml ]]; then
--  curl -O -J http://projects.kde.org/kde_projects.xml
-+if [[ ! -f ${dir}/kde_projects.xml ]]; then
-+  if ! curl -o "${dir}/kde_projects.xml" -J http://projects.kde.org/kde_projects.xml; then
-+    echo "Could not download http://projects.kde.org/kde_projects.xml to ${dir}/kde_projects.xml" >&2
-+    exit 1
-+  fi
- fi
--eval `xsltproc kde-submodules.xslt kde_projects.xml`
-+# xsltproc output declares -A module
-+eval `xsltproc kde-submodules.xslt ${dir}/kde_projects.xml`
- 
- module[kde-baseapps]=kde-baseapps
- unset module[kactivities]
-@@ -45,13 +55,17 @@ print_sane() {
-   fi
- }
- 
--for i in `cd "${dir}"; ls *-${release}.tar.xz`; do
--  package=${i%-${release}.tar.xz}
-+for i in `cd "${dir}"; ls *.tar.xz`; do
-+  package=${i%.tar.xz}
-+  v=${package##*-}
-+  package=${i%-*}
-   packages+=( "$package" )
-   echo -n "${package}.. " >&2
-   hash[$package]=$(nix-hash --type sha256 --flat --base32 "${dir}/${i}")
-   echo -n ${hash[$package]} >&2
- 
-+  version[$package]=$v
++let
 +
-   if [ -n "${module[$package]}" ]; then
-     m="${module[$package]}"
-     echo " (${m})" >&2
-@@ -60,7 +74,7 @@ for i in `cd "${dir}"; ls *-${release}.tar.xz`; do
-     top_level+=( "$package" )
-     echo " (top-level)" >&2
-   fi
--  #nix-store --add-fixed sha256 "${dir}/${i}" >&2
-+  nix-store --add-fixed sha256 "${dir}/${i}" >&2
- done
- 
- 
-@@ -68,12 +82,22 @@ print_pkg_hash() {
-   echo "  {name=\"${1}\";value=\"${hash[$1]}\";}"
- }
- 
-+print_pkg_version() {
-+  echo "  {name=\"${1}\";value=\"${version[$1]}\";}"
++  xcfg = config.services.xserver;
++  cfg = xcfg.desktopManager.kde4_next;
++  xorg = pkgs.xorg;
++  kde = pkgs.kde4_next;
++
++  # Disable Nepomuk and Strigi by default.  As of KDE 4.7, they don't
++  # really work very well (e.g. searching files often fails to find
++  # files), segfault sometimes and consume significant resources.
++  # They can be re-enabled in the KDE System Settings under "Desktop
++  # Search".
++  nepomukConfig = pkgs.writeTextFile
++    { name = "nepomuk-config";
++      destination = "/share/config/nepomukserverrc";
++      text =
++        ''
++          [Basic Settings]
++          Start Nepomuk=false
++
++          [Service-nepomukstrigiservice]
++          autostart=false
++        '';
++    };
++
++  phononBackends = {
++    gstreamer = [
++      pkgs.phonon_backend_gstreamer
++      pkgs.gst_all.gstPluginsBase
++      pkgs.gst_all.gstPluginsGood
++      pkgs.gst_all.gstPluginsUgly
++      pkgs.gst_all.gstPluginsBad
++      pkgs.gst_all.gstFfmpeg # for mp3 playback
++      pkgs.gst_all.gstreamer # needed?
++    ];
++
++    vlc = [pkgs.phonon_backend_vlc];
++  };
++
++  phononBackendPackages = flip concatMap cfg.phononBackends
++    (name: attrByPath [name] (throw "unknown phonon backend `${name}'") phononBackends);
++
++in
++
++{
++  options = {
++
++    services.xserver.desktopManager.kde4_next = {
++      enable = mkOption {
++        type = types.bool;
++        default = false;
++        description = "Enable the KDE 4 desktop environment.";
++      };
++
++      phononBackends = mkOption {
++        type = types.listOf types.str;
++        default = ["gstreamer"];
++        example = ["gstreamer" "vlc"];
++        description = "Which phonon multimedia backend kde should use";
++      };
++    };
++
++  };
++
++
++  config = mkIf (xcfg.enable && cfg.enable) {
++
++    # If KDE 4 is enabled, make it the default desktop manager (unless
++    # overridden by the user's configuration).
++    # !!! doesn't work yet ("Multiple definitions. Only one is allowed
++    # for this option.")
++    # services.xserver.desktopManager.default = mkOverride 900 "kde4_next";
++
++    services.xserver.desktopManager.session = singleton
++      { name = "kde4_next";
++        bgSupport = true;
++        start =
++          ''
++            # The KDE icon cache is supposed to update itself
++            # automatically, but it uses the timestamp on the icon
++            # theme directory as a trigger.  Since in Nix the
++            # timestamp is always the same, this doesn't work.  So as
++            # a workaround, nuke the icon cache on login.  This isn't
++            # perfect, since it may require logging out after
++            # installing new applications to update the cache.
++            # See http://lists-archives.com/kde-devel/26175-what-when-will-icon-cache-refresh.html
++            rm -fv $HOME/.kde/cache-*/icon-cache.kcache
++
++            # Qt writes a weird ‘libraryPath’ line to
++            # ~/.config/Trolltech.conf that causes the KDE plugin
++            # paths of previous KDE invocations to be searched.
++            # Obviously using mismatching KDE libraries is potentially
++            # disastrous, so here we nuke references to the Nix store
++            # in Trolltech.conf.  A better solution would be to stop
++            # Qt from doing this wackiness in the first place.
++            if [ -e $HOME/.config/Trolltech.conf ]; then
++                sed -e '/nix\\store\|nix\/store/ d' -i $HOME/.config/Trolltech.conf
++            fi
++
++            # Start KDE.
++            exec ${kde.kdebase_workspace}/bin/startkde
++          '';
++      };
++
++    security.setuidOwners = singleton
++      { program = "kcheckpass";
++        source = "${kde.kdebase_workspace}/lib/kde4/libexec/kcheckpass";
++        owner = "root";
++        group = "root";
++        setuid = true;
++      };
++
++    environment.systemPackages =
++        [ kde.kdelibs
++
++          kde.kde_baseapps # Splitted kdebase
++          kde.kde_workspace
++          kde.kde_runtime
++          kde.konsole
++          kde.kate
++
++          kde.kde_wallpapers # contains kdm's default background
++          kde.oxygen_icons
++          pkgs.virtuoso # to enable Nepomuk to find Virtuoso
++
++          # Starts KDE's Polkit authentication agent.
++          kde.polkit_kde_agent
++
++          # Miscellaneous runtime dependencies.
++          kde.qt4 # needed for qdbus
++          pkgs.shared_mime_info
++          xorg.xmessage # so that startkde can show error messages
++          xorg.xset # used by startkde, non-essential
++          xorg.xauth # used by kdesu
++          pkgs.shared_desktop_ontologies # used by nepomuk
++          pkgs.strigi # used by nepomuk
++          pkgs.mysql # used by akonadi
++        ]
++       ++ lib.optional config.hardware.pulseaudio.enable kde.kmix  # Perhaps this should always be enabled
++       ++ lib.optional config.hardware.bluetooth.enable kde.bluedevil
++       ++ lib.optional config.networking.networkmanager.enable kde.networkmanagement
++      ++ [ nepomukConfig ] ++ phononBackendPackages;
++
++    environment.pathsToLink = [ "/share" ];
++
++    environment.etc = singleton
++      { source = "${pkgs.xkeyboard_config}/etc/X11/xkb";
++        target = "X11/xkb";
++      };
++
++    # Enable helpful DBus services.
++    services.udisks2.enable = true;
++    services.upower.enable = config.powerManagement.enable;
++
++    security.pam.services.kde = { allowNullPassword = true; };
++
++  };
++
 +}
-+
- print_hashes(){
-   echo "hashes=builtins.listToAttrs["
-   for p in "${packages[@]}"; do print_pkg_hash "$p"; done
-   echo "];"
- }
- 
-+print_versions(){
-+  echo "versions=builtins.listToAttrs["
-+  for p in "${packages[@]}"; do print_pkg_version "$p"; done
-+  echo "];"
-+}
-+
- print_split_module(){
-   echo -n "$1:" >&2
-   echo -e "{\n  module=\"$1\";"
-@@ -97,9 +121,11 @@ print_mono_module(){
-   echo -en "{ module=\"$1\"; "
-   print_sane "$1"
-   echo -n "$1 ... " >&2
-+  pkg=$(cd "$dir"; echo "$1"-*.tar.xz)
-+  pkg="${pkg%.tar.xz}"
-   echo -n " split=false;"
--  cml="$1-$release/CMakeLists.txt"
--  tar -xf "${dir}/$1-${release}.tar.xz" "$cml"
-+  cml="$pkg/CMakeLists.txt"
-+  tar -xf "${dir}/$pkg.tar.xz" "$cml"
-   if grep '^[^#]*add_subdirectory' $cml >/dev/null; then
-     if grep '^[^#]*add_subdirectory' $cml | grep -v macro_optional_add_subdirectory >/dev/null; then
-       echo " is monolithic (has unconditionally added subdirs)" >&2
-@@ -124,7 +150,7 @@ print_mono_module(){
-     echo " is monolithic (has no subdirs)" >&2
-   fi
-   rm $cml
--  rmdir $1-$release
-+  rmdir "$pkg"
-   echo "}"
- }
- 
-@@ -142,5 +168,6 @@ echo "Writing ${release}.nix" >&2
- exec > "${release}.nix"
- echo "{stable=${stable};"
- print_hashes
-+print_versions
- print_modules
- echo "}"
