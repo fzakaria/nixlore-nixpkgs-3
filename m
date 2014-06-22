@@ -1,15 +1,58 @@
-From: "ip1981" <ip1981@users.noreply.github.com>
+From: "Igor Pashev" <pashev.igor@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Added simple-sql-parser 0.4.0
-Date: Sun, 22 Jun 2014 05:50:27 +0000
-Message-ID: <3042@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Added simple-sql-parser 0.4.0
+Date: Sun, 22 Jun 2014 05:50:28 +0000
+Message-ID: <3042.patch.ff860fa21f2e@nixpkgs.nixlore.dev>
+In-Reply-To: <3042@nixpkgs.nixlore.dev>
+References: <3042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3042/commits/ff860fa21f2ed8c244eb7f105bc81c32b5d8b5cf
 X-GitHub-Login: ip1981
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/3042
-base-commit: 6cfa38ce7d5bae41e32f50c82efafa98c3ba34f4
+ .../haskell/simple-sql-parser/default.nix     | 19 +++++++++++++++++++
+ pkgs/top-level/haskell-packages.nix           |  2 ++
+ 2 files changed, 21 insertions(+)
+ create mode 100644 pkgs/development/libraries/haskell/simple-sql-parser/default.nix
+
+diff --git a/pkgs/development/libraries/haskell/simple-sql-parser/default.nix b/pkgs/development/libraries/haskell/simple-sql-parser/default.nix
+new file mode 100644
+index 000000000000..30c3ce4b1053
+--- /dev/null
++++ b/pkgs/development/libraries/haskell/simple-sql-parser/default.nix
+@@ -0,0 +1,19 @@
++{ cabal, HUnit, mtl, parsec, testFramework, testFrameworkHunit }:
++
++cabal.mkDerivation (self: {
++  pname = "simple-sql-parser";
++  version = "0.4.0";
++  sha256 = "0mkc2x6x061qdcnaifig26jmq86rvdvp1xjmzn8g2qf0v3dw18hl";
++  isLibrary = true;
++  isExecutable = true;
++  buildDepends = [ mtl parsec ];
++  testDepends = [
++    HUnit mtl parsec testFramework testFrameworkHunit
++  ];
++  meta = {
++    homepage = "http://jakewheat.github.io/simple-sql-parser/";
++    description = "A parser for SQL queries";
++    license = self.stdenv.lib.licenses.bsd3;
++    platforms = self.ghc.meta.platforms;
++  };
++})
+diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+index 4441a85b1998..dd1969ad7853 100644
+--- a/pkgs/top-level/haskell-packages.nix
++++ b/pkgs/top-level/haskell-packages.nix
+@@ -1964,6 +1964,8 @@ self : let callPackage = x : y : modifyPrio (newScope self x y); in
+ 
+   simpleSendfile = callPackage ../development/libraries/haskell/simple-sendfile {};
+ 
++  simpleSqlParser = callPackage ../development/libraries/haskell/simple-sql-parser {};
++
+   silently = callPackage ../development/libraries/haskell/silently {};
+ 
+   sizedTypes = callPackage ../development/libraries/haskell/sized-types {};
