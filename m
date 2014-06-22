@@ -1,40 +1,23 @@
-From: "Aycan iRiCAN" <iricanaycan@gmail.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pipes-bytestring: updated to 2.1.0
-Date: Sun, 22 Jun 2014 10:08:30 +0000
-Message-ID: <3044.patch.c699a16785bd@nixpkgs.nixlore.dev>
-In-Reply-To: <3044@nixpkgs.nixlore.dev>
-References: <3044@nixpkgs.nixlore.dev>
+Subject: Re: Recent build failures, .la files missing libdirs
+Date: Sun, 22 Jun 2014 10:17:53 +0000
+Message-ID: <3014.c46777199@nixpkgs.nixlore.dev>
+In-Reply-To: <3014@nixpkgs.nixlore.dev>
+References: <3014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3044/commits/c699a16785bd7f109060a20ae6761b1925574b8d
-X-GitHub-Login: aycanirican
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3014#issuecomment-46777199
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/haskell/pipes-bytestring/default.nix     | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+@ehmry right, the problem in fact seems to be libvorbis:
 
-diff --git a/pkgs/development/libraries/haskell/pipes-bytestring/default.nix b/pkgs/development/libraries/haskell/pipes-bytestring/default.nix
-index 2a2324027d4b..348847e6e9ae 100644
---- a/pkgs/development/libraries/haskell/pipes-bytestring/default.nix
-+++ b/pkgs/development/libraries/haskell/pipes-bytestring/default.nix
-@@ -1,13 +1,11 @@
--{ cabal, pipes, pipesGroup, pipesParse, profunctors, transformers
-+{ cabal, pipes, pipesGroup, pipesParse, transformers
- }:
- 
- cabal.mkDerivation (self: {
-   pname = "pipes-bytestring";
--  version = "2.0.1";
--  sha256 = "1vsfqqkr5danb0n30av4vk8d4by9f50y5l8ywm1xjrmwrx999gvf";
--  buildDepends = [
--    pipes pipesGroup pipesParse profunctors transformers
--  ];
-+  version = "2.1.0";
-+  sha256 = "1q98444kpcdc817zbg121g2n1mhblrdfsmd0bs5rqq6ijxb213z0";
-+  buildDepends = [ pipes pipesGroup pipesParse transformers ];
-   meta = {
-     description = "ByteString support for pipes";
-     license = self.stdenv.lib.licenses.bsd3;
+```
+grep ogg /nix/store/6gfmhkis5fm4dz1a2kyi0i4k3zdnkpzl-libvorbis-1.3.4/lib/libvorbis.la
+dependency_libs=' -lm -L/nix/store/6gfmhkis5fm4dz1a2kyi0i4k3zdnkpzl-libvorbis-1.3.4/lib -logg'
+```
+
+That directory shouldn't be libvorbis, but libogg. There's something weird going on when creating the .la file in libvorbis build system.
+Note that older versions also had that libvorbis directory, however some recent change evidently broke this behavior.
