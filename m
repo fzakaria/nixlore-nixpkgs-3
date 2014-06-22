@@ -1,15 +1,17 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "nmikhailov" <nmikhailov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Recent build failures, .la files missing libdirs
-Date: Sun, 22 Jun 2014 11:59:51 +0000
-Message-ID: <3014.c46779308@nixpkgs.nixlore.dev>
-In-Reply-To: <3014@nixpkgs.nixlore.dev>
-References: <3014@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] i3: 4.7.2 -> 4.8
+Date: Sun, 22 Jun 2014 12:00:41 +0000
+Message-ID: <3046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3014#issuecomment-46779308
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3046
+X-GitHub-Login: nmikhailov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat libvorbis first checks libogg with pkgconfig, otherwise it uses its own m4 to guess paths
+Update i3
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3046
+base-commit: 3ae765278f0e5d75e3d18ebac29c25780b92e9ee
