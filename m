@@ -1,39 +1,26 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "third3ye" <third3ye@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python-wrapper broken by recent re-factoring
-Date: Sat, 21 Jun 2014 11:05:38 +0000
-Message-ID: <1826.c46750664@nixpkgs.nixlore.dev>
-In-Reply-To: <1826@nixpkgs.nixlore.dev>
-References: <1826@nixpkgs.nixlore.dev>
+Subject: Re: Getting more developers to contribute to Nixpkgs documentation
+Date: Sun, 22 Jun 2014 18:27:22 +0000
+Message-ID: <1960.c46788628@nixpkgs.nixlore.dev>
+In-Reply-To: <1960@nixpkgs.nixlore.dev>
+References: <1960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1826#issuecomment-46750664
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1960#issuecomment-46788628
+X-GitHub-Login: third3ye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@chaoflow, the expression
-
+Me and _deepfire have been getting gitit and git to work and they both work together perfectly. Git users can commit & clone and web users can add & edit. There is however one problem in way of implementation. Gitit generates a user password file called `gitit-users`, which is structured thusly:
 ```
-python2Wrapper = self.lib.setName "python2-wrapper-${self.python.version}" (self.python27Full.override {
-  python = self.python;
-  extraLibs = with self.pythonPackages; [self.pylint];
-  ignoreCollisions = false;
-});
+[("user",User {uUsername = "user", uPassword = Password {pSalt = "...", pHashed = "..."}, uEmail = "user@email.com"})
+,("anotherUser",User {uUsername = "anotherUser", uPassword = Password {pSalt = "...", pHashed = "..."}, uEmail = "anotheruser@email.com"})
 ```
+I'm told by _deepfire that happstack calls the `authUser` mechanism to generate and parse the user files. So how does one make getting access to the git mechanisms as easy as registering on the gitit instance or possibly via git-shell in interactive mode, and then having access to both as one approach is made (to keep a consistent user database)?
 
-still fails as follows:
+I'm going to ask the lead developer of gitit if there is any plans to add ssh keys to the user registration, as right now me and _deepfire are at a stand still, since authentication is a pretty big deal. Alternatively the whole thing is written in Haskell and can be used as a library. If someone who actually works with the git repos for nixos (who knows procedure) could suggest the best way of setting up user authentication between gitit and git (sshd) we could get this experiment back on wheels again.
 
-```
-$ nix-env -p /tmp/python -iA python2Wrapper
-installing `python2-wrapper-2.7.7'
-these derivations will be built:
-  /nix/store/v5v4b416n4vgx86x6mvxycajgf3vf11i-python-2.7.7-wrapper.drv
-building path(s) `/nix/store/nfjc88ak42qnxnah91132flczdf2i4hz-python-2.7.7-wrapper'
-building /nix/store/nfjc88ak42qnxnah91132flczdf2i4hz-python-2.7.7-wrapper
-collision between `/nix/store/0lyps45vhasnfq7w4kqfbg15xhw01h12-python2.7-astroid-1.1.1/bin/.pytest-wrapped' and `/nix/store/5cbfgm0djs3vr8bv81picxqpkq6wlasm-python2.7-logilab-common-0.61.0/bin/.pytest-wrapped' at /nix/store/9z6d76pz8rr7gci2n3igh5dqi7ac5xqj-builder.pl line 72.
-builder for `/nix/store/v5v4b416n4vgx86x6mvxycajgf3vf11i-python-2.7.7-wrapper.drv' failed with exit code 2
-error: build of `/nix/store/v5v4b416n4vgx86x6mvxycajgf3vf11i-python-2.7.7-wrapper.drv' failed
-```
-
-I suppose the problem is that `pylint` isn't build like other Python packages?
+That URL again:
+http://dreamsindigital.net
+(Request ssh account for git access, if you want to test it out)
