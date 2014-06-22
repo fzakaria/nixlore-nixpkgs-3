@@ -1,30 +1,17 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "chrisfarms" <chrisfarms@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: environment.variables -> environment.sessionVariables breakage
-Date: Sun, 22 Jun 2014 12:57:22 +0000
-Message-ID: <3049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Improvements for declarative nixos containers
+Date: Sun, 22 Jun 2014 13:06:06 +0000
+Message-ID: <3021.c46780663@nixpkgs.nixlore.dev>
+In-Reply-To: <3021@nixpkgs.nixlore.dev>
+References: <3021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3049
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3021#issuecomment-46780663
+X-GitHub-Login: chrisfarms
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As @wizeman reported, 13befa3979d6ac98a96880fba9a3239bc333e644 has resulted in some breakage. I noticed it because I had sane enabled and attempted a fix for the sane module in 74cd7cb3c8233436d79554f4ddb7dbbe554fa36c , is that the correct way to fix it? There are a few other places which look like they will also be affected:
+I think intuitively declarative containers _should_ default to auto-starting. I was certainly surprised when they didn't, Everything else that you define (like services) start after you `enable` them. If you don't want to be running persistent containers then I would expect most people to have reached for _imperative_ containers not defining them in configuration.nix. 
 
-```
-$ git grep "environment\.variables"
-nixos/modules/config/fonts/fontconfig.nix:    environment.variables.FONTCONFIG_FILE = "/etc/fonts/fonts.conf";
-nixos/modules/config/shells-environment.nix:    environment.variables = mkOption {
-nixos/modules/config/shells-environment.nix:    environment.variables = config.environment.sessionVariables;
-nixos/modules/profiles/installation-device.nix:    environment.variables.GC_INITIAL_HEAP_SIZE = "100000";
-nixos/modules/programs/environment.nix:    environment.variables =
-nixos/modules/services/hardware/sane.nix:    environment.variables = {
-nixos/modules/services/x11/desktop-managers/gnome3.nix:    environment.variables.GIO_EXTRA_MODULES = [ "${gnome3.dconf}/lib/gio/modules"
-nixos/modules/services/x11/desktop-managers/xfce.nix:    environment.variables.GIO_EXTRA_MODULES = [ "${pkgs.xfce.gvfs}/lib/gio/modules" ];
-nixos/modules/system/boot/modprobe.nix:    environment.variables.MODULE_DIR = "/run/current-system/kernel-modules/lib/modules";
-nixos/tests/misc.nix:      environment.variables.EDITOR = mkOverride 0 "emacs";
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/3049
+Maybe a better solution would be to add an `enable` option to each container so that they are more inline with service definitions. This might be nice to have anyway to make it easy to do things like enable/disable containers easily (say) by hostname and if the default was `enable=false` then anyone updating to this new style won't be bombarded with lots of unexpected running containers (but would have to go edit their config to enable their containers and set them up correctly). What do you think?
