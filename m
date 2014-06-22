@@ -1,15 +1,15 @@
 From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stdenv no longer builds on darwin due to PR #2798
-Date: Sun, 22 Jun 2014 23:51:04 +0000
-Message-ID: <2982.c46796711@nixpkgs.nixlore.dev>
-In-Reply-To: <2982@nixpkgs.nixlore.dev>
-References: <2982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] UrbanTerror - fix broken checksums and update to version 4.2.018.
+Date: Sun, 22 Jun 2014 23:52:56 +0000
+Message-ID: <3040.merged.1403481176@nixpkgs.nixlore.dev>
+In-Reply-To: <3040@nixpkgs.nixlore.dev>
+References: <3040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2982#issuecomment-46796711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3040
 X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat Yes, I fixed the compilation errors and now everything that I build normally is working for me again.  I e-mailed a summary of what I did to the mailing list.
+Merged into master as 7301dd44dea6778e301c1ece6c2dc7181280d4e9.
