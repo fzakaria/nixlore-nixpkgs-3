@@ -1,34 +1,46 @@
 From: "Andreas Herrmann" <andreash87@gmx.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] szip: Fix source hash
-Date: Sun, 22 Jun 2014 18:13:00 +0000
-Message-ID: <3056.patch.c24e85f3a526@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] hdf5: Add szip as an optional dependency
+Date: Sun, 22 Jun 2014 18:13:01 +0000
+Message-ID: <3056.patch.d1f7bc7bcfd2@nixpkgs.nixlore.dev>
 In-Reply-To: <3056@nixpkgs.nixlore.dev>
 References: <3056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3056/commits/c24e85f3a5269e7d5d664620f755334b19b64caa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3056/commits/d1f7bc7bcfd2a0a48d22c98c5c626231291c5ea4
 X-GitHub-Login: aherrmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The hash code of the downloaded source tar-ball was not identical to the one
-specified in the nix-expression. This commit fixes that problem.
----
- pkgs/development/libraries/szip/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This adds additional compression modes to hdf5.
 
-diff --git a/pkgs/development/libraries/szip/default.nix b/pkgs/development/libraries/szip/default.nix
-index 38cde3bfd707..159b8e6e8386 100644
---- a/pkgs/development/libraries/szip/default.nix
-+++ b/pkgs/development/libraries/szip/default.nix
-@@ -4,6 +4,6 @@ stdenv.mkDerivation {
-     name = "szip-2.1";
-     src = fetchurl {
-         url = ftp://ftp.hdfgroup.org/lib-external/szip/2.1/src/szip-2.1.tar.gz;
--        sha256 = "05707lrdhwp8mv0dgzh2b6m2mwamv1z6k29m2v1v7pz0c1w2gb6z";
-+        sha256 = "1vym7r4by02m0yqj10023xyps5b21ryymnxb4nb2gs32arfxj5m8";
-     };
--}
-\ No newline at end of file
-+}
+Note: The szip license may not be compatible with everyone's use case. Hence,
+it is an optional dependency.
+---
+ pkgs/tools/misc/hdf5/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/misc/hdf5/default.nix b/pkgs/tools/misc/hdf5/default.nix
+index 8b1f8a3b9644..1f5fb78d100c 100644
+--- a/pkgs/tools/misc/hdf5/default.nix
++++ b/pkgs/tools/misc/hdf5/default.nix
+@@ -2,6 +2,7 @@
+ { stdenv
+ , fetchurl
+ , zlib ? null
++, szip ? null
+ }:
+ stdenv.mkDerivation {
+   name = "hdf5-1.8.10-patch1";
+@@ -11,7 +12,10 @@ stdenv.mkDerivation {
+   };
+ 
+   buildInputs = []
+-    ++ stdenv.lib.optional (zlib != null) zlib;
++    ++ stdenv.lib.optional (zlib != null) zlib
++    ++ stdenv.lib.optional (szip != null) szip;
++
++  configureFlags = if szip != null then "--with-szlib=${szip}" else "";
+   
+   patches = [./bin-mv.patch];
+   
