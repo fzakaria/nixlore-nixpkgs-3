@@ -1,15 +1,15 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enable bazaar on darwin
-Date: Sun, 22 Jun 2014 08:16:10 +0000
-Message-ID: <3043.merged.1403424970@nixpkgs.nixlore.dev>
-In-Reply-To: <3043@nixpkgs.nixlore.dev>
-References: <3043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Added distributed-process 0.5.
+Date: Sun, 22 Jun 2014 08:29:06 +0000
+Message-ID: <3035.merged.1403425746@nixpkgs.nixlore.dev>
+In-Reply-To: <3035@nixpkgs.nixlore.dev>
+References: <3035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3043
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3035
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad58665e98f42a0f7de0e58a6a3e4e00e2f76359.
+Merged into master as 0c5a8a4b469cc406588b36977f8870648c391789.
