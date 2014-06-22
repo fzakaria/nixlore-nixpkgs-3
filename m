@@ -1,15 +1,15 @@
 From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] UrbanTerror - fix broken checksums and update to version 4.2.018.
-Date: Sun, 22 Jun 2014 23:52:56 +0000
-Message-ID: <3040.merged.1403481176@nixpkgs.nixlore.dev>
-In-Reply-To: <3040@nixpkgs.nixlore.dev>
-References: <3040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] RFC: collectd: enable a bunch of plugins (by adding more deps)
+Date: Sun, 22 Jun 2014 23:55:49 +0000
+Message-ID: <2951.c46796805@nixpkgs.nixlore.dev>
+In-Reply-To: <2951@nixpkgs.nixlore.dev>
+References: <2951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2951#issuecomment-46796805
 X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7301dd44dea6778e301c1ece6c2dc7181280d4e9.
+I'd like to see a collectPackages subspace, perhaps, which allows users to install the plugins they want and then activate them if they are installed (for example, the way that emacsPackages can be added to the system).  Using overrideDerivation is another option, but a bit more manual.  However, since this seems like more of a NixOS issue, I'll defer to those who use that platform.
