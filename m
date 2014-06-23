@@ -1,23 +1,17 @@
-From: "aristidb" <aristidb@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fix idris & llvm-general builds
-Date: Mon, 23 Jun 2014 05:21:14 +0000
-Message-ID: <2941.c46807122@nixpkgs.nixlore.dev>
-In-Reply-To: <2941@nixpkgs.nixlore.dev>
-References: <2941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] RFC: collectd: enable a bunch of plugins (by adding more deps)
+Date: Mon, 23 Jun 2014 07:16:46 +0000
+Message-ID: <2951.c46812649@nixpkgs.nixlore.dev>
+In-Reply-To: <2951@nixpkgs.nixlore.dev>
+References: <2951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2941#issuecomment-46807122
-X-GitHub-Login: aristidb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2951#issuecomment-46812649
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure
-Am 23.06.2014 01:56 schrieb "John Wiegley" notifications@github.com:
+That'd be a good idea for external plugins. Currently, I'm only enabling internal plugins... so there is nothing that can be split into something like "collectdPackages" (yet). Look at the patch and you'll see.
 
-> @aristidb https://github.com/aristidb The idris problem has already
-> been fixed too, so should this PR be closed?
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/pull/2941#issuecomment-46796819.
+I wonder if multiple-outputs can help with this. But all plugins install to "lib/collectd/", so unless there are ways to manually define a filter to split out each plugin/library into its own "package", I guess not :-/
