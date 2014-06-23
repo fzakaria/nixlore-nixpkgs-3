@@ -1,76 +1,58 @@
 From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] dnsmasq: Increase configurability
-Date: Mon, 23 Jun 2014 04:11:23 +0000
-Message-ID: <3058.patch.40827f67e4c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/dnsmasq: Use the dnsmasq user instead of nobody
+Date: Mon, 23 Jun 2014 04:11:24 +0000
+Message-ID: <3058.patch.ed715dc78f50@nixpkgs.nixlore.dev>
 In-Reply-To: <3058@nixpkgs.nixlore.dev>
 References: <3058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3058/commits/40827f67e4c929d80e0e674012a9ed7343b8a574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3058/commits/ed715dc78f5093d3fa3461d6e095a38690df53e9
 X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/dnsmasq/default.nix | 39 ++++++++++++++++++++---
- 1 file changed, 34 insertions(+), 5 deletions(-)
+ nixos/modules/misc/ids.nix                    | 1 +
+ nixos/modules/services/networking/dnsmasq.nix | 9 +++++++++
+ 2 files changed, 10 insertions(+)
 
-diff --git a/pkgs/tools/networking/dnsmasq/default.nix b/pkgs/tools/networking/dnsmasq/default.nix
-index 269516c340d5..3fce229c0474 100644
---- a/pkgs/tools/networking/dnsmasq/default.nix
-+++ b/pkgs/tools/networking/dnsmasq/default.nix
-@@ -1,5 +1,20 @@
--{ stdenv, fetchurl }:
-+{ stdenv, fetchurl, pkgconfig
-+, withConntrack ? false, libnetfilter_conntrack ? null, libnfnetlink ? null
-+, withDbus ? false, dbus ? null
-+, withDnssec ? true, nettle ? null
-+}:
+diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+index a71f5152bd15..f8d52eae3038 100644
+--- a/nixos/modules/misc/ids.nix
++++ b/nixos/modules/misc/ids.nix
+@@ -137,6 +137,7 @@
+       gitolite = 127;
+       znc = 128;
+       polipo = 129;
++      dnsmasq = 130;
  
-+assert withDnssec -> true;
-+assert withConntrack -> libnetfilter_conntrack != null && libnfnetlink != null;
-+assert withDbus -> dbus != null;
+       # When adding a uid, make sure it doesn't match an existing gid. And don't use uids above 399!
+ 
+diff --git a/nixos/modules/services/networking/dnsmasq.nix b/nixos/modules/services/networking/dnsmasq.nix
+index 8e38b9d017a3..c95b89db8153 100644
+--- a/nixos/modules/services/networking/dnsmasq.nix
++++ b/nixos/modules/services/networking/dnsmasq.nix
+@@ -9,6 +9,8 @@ let
+   serversParam = concatMapStrings (s: "-S ${s} ") cfg.servers;
+ 
+   dnsmasqConf = pkgs.writeText "dnsmasq.conf" ''
++    user=dnsmasq
++    group=nogroup
+     ${cfg.extraConfig}
+   '';
+ 
+@@ -55,6 +57,13 @@ in
+ 
+   config = mkIf config.services.dnsmasq.enable {
+ 
++    users = {
++      extraUsers.dnsmasq = {
++        uid = config.ids.uids.dnsmasq;
++        description = "Dnsmasq daemon user";
++      };
++    };
 +
-+with stdenv.lib;
-+let
-+  copts = [ ]
-+    ++ optional withDnssec "DNSSEC"
-+    ++ optional withConntrack "CONNTRACK"
-+    ++ optional withDbus "DBUS";
-+in
- stdenv.mkDerivation rec {
-   name = "dnsmasq-2.71";
+     jobs.dnsmasq =
+       { description = "dnsmasq daemon";
  
-@@ -8,13 +23,27 @@ stdenv.mkDerivation rec {
-     sha256 = "1i1l2s2bcs6yx05wh1p2rf4bl0jfdgmg77b33gh44r1rdbv6933x";
-   };
- 
--  makeFlags = "DESTDIR= BINDIR=$(out)/bin MANDIR=$(out)/man LOCALEDIR=$(out)/share/locale";
-+  buildInputs = [ pkgconfig ]
-+    ++ optionals withConntrack [ libnetfilter_conntrack libnfnetlink ]
-+    ++ optional withDbus dbus
-+    ++ optional withDnssec nettle;
-+
-+  buildPhase = ''
-+    make COPTS="${concatStringsSep " " (map (n: "-DHAVE_${n}") copts)}"
-+  '';
-+
-+  installFlags = [
-+    "DESTDIR= "
-+    "BINDIR=$(out)/bin"
-+    "MANDIR=$(out)/man"
-+    "LOCALEDIR=$(out)/share/locale"
-+  ];
- 
-   meta = {
-     description = "An integrated DNS, DHCP and TFTP server for small networks";
-     homepage = http://www.thekelleys.org.uk/dnsmasq/doc.html;
--    license = "GPL";
--    platforms = stdenv.lib.platforms.linux;
--    maintainers = [ stdenv.lib.maintainers.eelco ];
-+    license = licenses.gpl2;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ eelco ];
-   };
- }
