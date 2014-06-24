@@ -1,15 +1,23 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] locate service: allow customisation
-Date: Tue, 24 Jun 2014 09:13:08 +0000
-Message-ID: <2963.c46948724@nixpkgs.nixlore.dev>
-In-Reply-To: <2963@nixpkgs.nixlore.dev>
-References: <2963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add ZNC module
+Date: Tue, 24 Jun 2014 09:23:07 +0000
+Message-ID: <2582.c46949670@nixpkgs.nixlore.dev>
+In-Reply-To: <2582@nixpkgs.nixlore.dev>
+References: <2582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2963#issuecomment-46948724
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2582#issuecomment-46949670
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I'd think `extraFlags` is better. Otherwise we just create a maintenance problem (we'll forever be chasing the flags provided by updatedb).
+Can somebody just merge this please
+On Jun 23, 2014 2:21 AM, "Alex Berg" notifications@github.com wrote:
+
+> I just rebased. Any updates on this module? Seems that other people are
+> spending time making a ZNC module, and this one is just sitting.
+> 
+> —
+> Reply to this email directly or view it on GitHub
+> https://github.com/NixOS/nixpkgs/pull/2582#issuecomment-46797393.
