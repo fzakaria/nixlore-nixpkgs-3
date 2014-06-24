@@ -1,15 +1,25 @@
-From: "wkennington" <wkennington@users.noreply.github.com>
+From: "tailhook" <tailhook@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dnsmasq: Update 2.69 -> 2.71
-Date: Tue, 24 Jun 2014 20:49:15 +0000
-Message-ID: <3058.c47028763@nixpkgs.nixlore.dev>
-In-Reply-To: <3058@nixpkgs.nixlore.dev>
-References: <3058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Print output of `git describe` in `nix-prefetch-git`
+Date: Tue, 24 Jun 2014 22:16:08 +0000
+Message-ID: <3073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3058#issuecomment-47028763
-X-GitHub-Login: wkennington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3073
+X-GitHub-Login: tailhook
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure that I like that approach for features which require multiple packages (withConntrack in this case). It would seem inconsistent to use the "with" notation for some features but then nullable derivations for others. It also make it more clear which features you are getting with the derivation when using the "with" notation.
+The output is like this:
+
+```
+Switched to a new branch 'fetchgit'
+git revision is 942100b2fe5ebf57a908171c071f7bd343106c5c
+git human-readable version is v0.6.2-10-g942100b
+```
+
+I hope it will help make git-packages' version much nicer
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3073
+base-commit: 41f5e0121c0a76bf234db1285a02996f9a1a677c
