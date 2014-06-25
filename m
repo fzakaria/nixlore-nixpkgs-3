@@ -1,37 +1,53 @@
-From: "chaoflow" <chaoflow@users.noreply.github.com>
+From: "Florian Friesdorf" <flo@chaoflow.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] named nixos tests
-Date: Wed, 25 Jun 2014 11:01:52 +0000
-Message-ID: <3078@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] named tests
+Date: Wed, 25 Jun 2014 11:01:53 +0000
+Message-ID: <3078.patch.4f6ab24a25aa@nixpkgs.nixlore.dev>
+In-Reply-To: <3078@nixpkgs.nixlore.dev>
+References: <3078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3078/commits/4f6ab24a25aa9e6ad6334e72b7e31822abb1e096
 X-GitHub-Login: chaoflow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Give nixos tests names:
-
-```
-/nix/store/wqvdm02yvvng2mdxvhk1l98149pkynix-vm-test-run-virtualenv-python2.7
-```
-
-This shows among others at the top of log files and in the target of the result links created by nix-build. Especially useful when building multiple tests with one nix-build run and examining log files later:
-
-```
-nix-build tests/installer.nix
-...
-firefox result*/log.html
-```
-
-Tests that do not define a name will show up as unnamed:
-
-```
-/nix/store/aanbj2x1c4giprj5nsrq84r2c5ka3sx0-vm-test-run-unnamed
-```
-
-If you like this I would name all existing nixos tests and include with this pull request.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/3078
-base-commit: f56567ce74d93e7c23d3b42b91feedd6f86f70e8
+ nixos/lib/testing.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/lib/testing.nix b/nixos/lib/testing.nix
+index 942a2158b15f..effc15e56bf4 100644
+--- a/nixos/lib/testing.nix
++++ b/nixos/lib/testing.nix
+@@ -37,7 +37,7 @@ rec {
+   # `driver' is the script that runs the network.
+   runTests = driver:
+     stdenv.mkDerivation {
+-      name = "vm-test-run";
++      name = "vm-test-run" + "-" + driver.testName;
+ 
+       requiredSystemFeatures = [ "kvm" "nixos-test" ];
+ 
+@@ -71,6 +71,8 @@ rec {
+     { testScript, makeCoverageReport ? false, ... } @ t:
+ 
+     let
++      testName = t.name or "unnamed";
++      testDriverName = "nixos-test-driver" + "-" + testName;
+ 
+       nodes = buildVirtualNetwork (
+         t.nodes or (if t ? machine then { machine = t.machine; } else { }));
+@@ -88,10 +90,11 @@ rec {
+       # Generate onvenience wrappers for running the test driver
+       # interactively with the specified network, and for starting the
+       # VMs from the command line.
+-      driver = runCommand "nixos-test-driver"
++      driver = runCommand testDriverName
+         { buildInputs = [ makeWrapper];
+           testScript = testScript';
+           preferLocalBuild = true;
++          inherit testName;
+         }
+         ''
+           mkdir -p $out/bin
