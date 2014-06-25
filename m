@@ -1,76 +1,37 @@
-From: "Vincent Laporte" <vincent.laporte@gmail.com>
+From: "chaoflow" <chaoflow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Adds cppo
-Date: Wed, 25 Jun 2014 08:34:36 +0000
-Message-ID: <3077.patch.e7df430d916a@nixpkgs.nixlore.dev>
-In-Reply-To: <3077@nixpkgs.nixlore.dev>
-References: <3077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] named nixos tests
+Date: Wed, 25 Jun 2014 11:01:52 +0000
+Message-ID: <3078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3077/commits/e7df430d916aae9c086c1e1eb42562506f82274e
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3078
+X-GitHub-Login: chaoflow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ocaml/cppo/default.nix | 37 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/tools/ocaml/cppo/default.nix
+Give nixos tests names:
 
-diff --git a/pkgs/development/tools/ocaml/cppo/default.nix b/pkgs/development/tools/ocaml/cppo/default.nix
-new file mode 100644
-index 000000000000..04475959f3d9
---- /dev/null
-+++ b/pkgs/development/tools/ocaml/cppo/default.nix
-@@ -0,0 +1,37 @@
-+{stdenv, fetchurl, ocaml, findlib}:
-+let
-+  pname = "cppo";
-+  version = "0.9.4";
-+  webpage = "http://mjambon.com/${pname}.html";
-+in
-+stdenv.mkDerivation rec {
-+
-+  name = "${pname}-${version}";
-+
-+  src = fetchurl {
-+    url = "http://mjambon.com/releases/${pname}/${name}.tar.gz";
-+    sha256 = "1m7cbja7cf74l45plqnmjrjjz55v8x65rvx0ikk9mg1ak8lcmvxa";
-+  };
-+
-+  buildInputs = [ ocaml findlib ];
-+
-+  createFindlibDestdir = true;
-+
-+  makeFlags = "PREFIX=$(out)";
-+
-+  preBuild = ''
-+    mkdir $out/bin
-+  '';
-+
-+  meta = {
-+    description = "The C preprocessor for OCaml";
-+    longDescription = ''
-+      Cppo is an equivalent of the C preprocessor targeted at the OCaml language and its variants.
-+    '';
-+    homepage = "${webpage}";
-+    license = "bsd";
-+  };
-+}
-+
-+
-+
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3c1aade131e7..5bc260eeb338 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3175,6 +3175,8 @@ let
- 
-     ocaml_cairo = callPackage ../development/ocaml-modules/ocaml-cairo { };
- 
-+    cppo = callPackage ../development/tools/ocaml/cppo { };
-+
-     cryptokit = callPackage ../development/ocaml-modules/cryptokit { };
- 
-     deriving = callPackage ../development/tools/ocaml/deriving { };
+```
+/nix/store/wqvdm02yvvng2mdxvhk1l98149pkynix-vm-test-run-virtualenv-python2.7
+```
+
+This shows among others at the top of log files and in the target of the result links created by nix-build. Especially useful when building multiple tests with one nix-build run and examining log files later:
+
+```
+nix-build tests/installer.nix
+...
+firefox result*/log.html
+```
+
+Tests that do not define a name will show up as unnamed:
+
+```
+/nix/store/aanbj2x1c4giprj5nsrq84r2c5ka3sx0-vm-test-run-unnamed
+```
+
+If you like this I would name all existing nixos tests and include with this pull request.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3078
+base-commit: f56567ce74d93e7c23d3b42b91feedd6f86f70e8
