@@ -1,17 +1,17 @@
-From: "deepfire" <deepfire@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: No simple way to link to NixOS manual sections/subsections
-Date: Wed, 25 Jun 2014 16:28:53 +0000
-Message-ID: <3082.c47125682@nixpkgs.nixlore.dev>
-In-Reply-To: <3082@nixpkgs.nixlore.dev>
-References: <3082@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fix openjdk url for Darwin
+Date: Wed, 25 Jun 2014 19:02:06 +0000
+Message-ID: <3083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3082#issuecomment-47125682
-X-GitHub-Login: deepfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3083
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Clarification: I'm fully aware of subsection ids, like # idm140360672752288 -- but they are goddamn inaccessible -- the only way to get a subsection link, currently, is to open the HTML source, locate the point of interest, look up the said ID, then suffix it to the document URL. Moreover, these subsection identifiers likely change between documentation builds..
+This fixes the url for openjdk on darwin.
 
-Which is a horrible user experience, I'm sure you'll agree.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3083
+base-commit: 32bca3976f0369d1ee8442e307ddcce6368199b8
