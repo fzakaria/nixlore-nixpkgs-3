@@ -1,15 +1,17 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add camlistore package
-Date: Wed, 25 Jun 2014 03:18:43 +0000
-Message-ID: <3067.c47056606@nixpkgs.nixlore.dev>
-In-Reply-To: <3067@nixpkgs.nixlore.dev>
-References: <3067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Adds cppo
+Date: Wed, 25 Jun 2014 08:34:35 +0000
+Message-ID: <3077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3067#issuecomment-47056606
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3077
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lethalman @jwiegley Absolutely. I figured it might be redundant given that I always attach a description in the meta attrs, but I can see that it would be more visible if I put the description in the PR itself.
+ Cppo is an equivalent of the C preprocessor targeted at the OCaml language and its variants.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3077
+base-commit: 429bdef9bdb34d22ddda2d4291c0ba8adbd7e7c2
