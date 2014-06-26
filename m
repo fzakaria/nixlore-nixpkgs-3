@@ -1,37 +1,31 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 87/95] lftp: update 4.4.16 -> 4.5.2
-Date: Thu, 26 Jun 2014 01:45:57 +0000
-Message-ID: <3085.patch.7870c66abdf0@nixpkgs.nixlore.dev>
+Subject: [PATCH 88/95] lftp: remove unused 'xz' expression argument
+Date: Thu, 26 Jun 2014 01:45:58 +0000
+Message-ID: <3085.patch.49b4c4807f48@nixpkgs.nixlore.dev>
 In-Reply-To: <3085@nixpkgs.nixlore.dev>
 References: <3085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3085/commits/7870c66abdf0a2b2e361574671c4c4f098861cf7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3085/commits/49b4c4807f48b36be5323578e7f5d174dd569df7
 X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: http://lftp.yar.ru/news.html#4.5.2
+xz used to be in buildInputs but was removed in commit
+d4d7931a6296cd72d3d5f360d628be86bb62246b (Cleanup: remove obsolete
+references to ‘xz’, which is in stdenv).
 ---
- pkgs/tools/networking/lftp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/lftp/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/networking/lftp/default.nix b/pkgs/tools/networking/lftp/default.nix
-index 7a369744525c..93b3e778b157 100644
+index 93b3e778b157..51ab3478ac93 100644
 --- a/pkgs/tools/networking/lftp/default.nix
 +++ b/pkgs/tools/networking/lftp/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, gnutls, pkgconfig, readline, zlib, xz }:
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, gnutls, pkgconfig, readline, zlib, xz }:
++{ stdenv, fetchurl, gnutls, pkgconfig, readline, zlib }:
  
  stdenv.mkDerivation rec {
--  name = "lftp-4.4.16";
-+  name = "lftp-4.5.2";
- 
-   src = fetchurl {
-     url = "http://lftp.yar.ru/ftp/${name}.tar.gz";
--    sha256 = "1wivcynm4pc18vj4x6r2saczk34ds3slagmz3y3b04rzklplf7s4";
-+    sha256 = "106llhq9lgvdxlf4r1p94r66fcy5ywfdfvins4dfn9irg0k5gzyv";
-   };
- 
-   patches = [ ./no-gets.patch ];
+   name = "lftp-4.5.2";
