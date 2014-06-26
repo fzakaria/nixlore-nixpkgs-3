@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "pwoolcoc" <pwoolcoc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: Updated to 2.0.1
-Date: Thu, 26 Jun 2014 14:55:28 +0000
-Message-ID: <3096.c47236048@nixpkgs.nixlore.dev>
-In-Reply-To: <3096@nixpkgs.nixlore.dev>
-References: <3096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Add derivation for jrnl
+Date: Thu, 26 Jun 2014 15:40:28 +0000
+Message-ID: <3097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3096#issuecomment-47236048
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3097
+X-GitHub-Login: pwoolcoc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to work well, pushed.
+Requires a couple new pythonPackages, as well as an update for a couple pythonPackages.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3097
+base-commit: bf1f2c6b1f29d9c9446d15e14f6992aaced49143
