@@ -1,41 +1,53 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 74/95] zsh: improve description
-Date: Thu, 26 Jun 2014 01:45:44 +0000
-Message-ID: <3085.patch.d160cc8d0c4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 75/95] zoom: add meta attributes
+Date: Thu, 26 Jun 2014 01:45:45 +0000
+Message-ID: <3085.patch.2d97211566b3@nixpkgs.nixlore.dev>
 In-Reply-To: <3085@nixpkgs.nixlore.dev>
 References: <3085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3085/commits/d160cc8d0c4b75e103dda825199bbc0f5777d837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3085/commits/2d97211566b354a52c65b7f4eb5b38985fb623d1
 X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Capitalize first word. Wrap overlong longDescription line.
+And do some coding style / whitespace clean up.
 ---
- pkgs/shells/zsh/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ pkgs/games/zoom/default.nix | 19 ++++++++++++++++---
+ 1 file changed, 16 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/shells/zsh/default.nix b/pkgs/shells/zsh/default.nix
-index 37ffb09288e0..704527d28c7b 100644
---- a/pkgs/shells/zsh/default.nix
-+++ b/pkgs/shells/zsh/default.nix
-@@ -58,8 +58,15 @@ EOF
-   # XXX: patch zsh to take zwc if newer _or equal_
+diff --git a/pkgs/games/zoom/default.nix b/pkgs/games/zoom/default.nix
+index fdf3aa91e2b0..cb9974580d87 100644
+--- a/pkgs/games/zoom/default.nix
++++ b/pkgs/games/zoom/default.nix
+@@ -1,4 +1,4 @@
+-{stdenv, fetchurl, perl, expat, x11, freetype}:
++{ stdenv, fetchurl, perl, expat, x11, freetype }:
  
-   meta = {
--    description = "the Z shell";
--    longDescription = "Zsh is a UNIX command interpreter (shell) usable as an interactive login shell and as a shell script command processor.  Of the standard shells, zsh most closely resembles ksh but includes many enhancements.  Zsh has command line editing, builtin spelling correction, programmable command completion, shell functions (with autoloading), a history mechanism, and a host of other features.";
-+    description = "The Z shell";
+ # !!! assert freetype == xlibs.freetype
+ 
+@@ -10,8 +10,21 @@ stdenv.mkDerivation {
+     sha256 = "1g6van7f7sg3zfcz80mncnnbccyg2hnm0hq4x558vpsm0lf7z5pj";
+   };
+   
+-  buildInputs = [perl expat x11 freetype];
++  buildInputs = [ perl expat x11 freetype ];
+   
+   # Zoom doesn't add the right directory in the include path.
+-  CFLAGS = ["-I" (freetype + "/include/freetype2")];
++  CFLAGS = [ "-I" (freetype + "/include/freetype2") ];
++
++  meta = with stdenv.lib; {
++    description = "Player for Z-Code, TADS and HUGO stories or games, usually text adventures ('interactive fiction')";
 +    longDescription = ''
-+      Zsh is a UNIX command interpreter (shell) usable as an interactive login
-+      shell and as a shell script command processor.  Of the standard shells,
-+      zsh most closely resembles ksh but includes many enhancements.  Zsh has
-+      command line editing, builtin spelling correction, programmable command
-+      completion, shell functions (with autoloading), a history mechanism, and
-+      a host of other features.
++      Zoom is a player for Z-Code, TADS and HUGO stories or games. These are
++      usually text adventures ('interactive fiction'), and were first created
++      by Infocom with the Zork series of games. Throughout the 80's, Infocom
++      released many interactive fiction stories before their ambitions to enter
++      the database market finally brought them low.
 +    '';
-     license = "MIT-like";
-     homePage = "http://www.zsh.org/";
-     maintainers = with stdenv.lib.maintainers; [ chaoflow ];
++    license = licenses.gpl3;
++    platforms = platforms.linux;
++  };
+ }
