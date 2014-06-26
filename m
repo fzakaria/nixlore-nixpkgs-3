@@ -1,31 +1,37 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 86/95] dejagnu: fix description (don't repeat package name)
-Date: Thu, 26 Jun 2014 01:45:56 +0000
-Message-ID: <3085.patch.a99956765354@nixpkgs.nixlore.dev>
+Subject: [PATCH 87/95] lftp: update 4.4.16 -> 4.5.2
+Date: Thu, 26 Jun 2014 01:45:57 +0000
+Message-ID: <3085.patch.7870c66abdf0@nixpkgs.nixlore.dev>
 In-Reply-To: <3085@nixpkgs.nixlore.dev>
 References: <3085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3085/commits/a99956765354c253c350b2427b099273c3272d51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3085/commits/7870c66abdf0a2b2e361574671c4c4f098861cf7
 X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: http://lftp.yar.ru/news.html#4.5.2
 ---
- pkgs/development/tools/misc/dejagnu/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/networking/lftp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/dejagnu/default.nix b/pkgs/development/tools/misc/dejagnu/default.nix
-index beed6032393f..9e400cc5c62a 100644
---- a/pkgs/development/tools/misc/dejagnu/default.nix
-+++ b/pkgs/development/tools/misc/dejagnu/default.nix
-@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
-   '';
+diff --git a/pkgs/tools/networking/lftp/default.nix b/pkgs/tools/networking/lftp/default.nix
+index 7a369744525c..93b3e778b157 100644
+--- a/pkgs/tools/networking/lftp/default.nix
++++ b/pkgs/tools/networking/lftp/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, gnutls, pkgconfig, readline, zlib, xz }:
  
-   meta = {
--    description = "The DejaGNU testing framework";
-+    description = "Framework for testing other programs";
+ stdenv.mkDerivation rec {
+-  name = "lftp-4.4.16";
++  name = "lftp-4.5.2";
  
-     longDescription = ''
-       DejaGnu is a framework for testing other programs.  Its purpose
+   src = fetchurl {
+     url = "http://lftp.yar.ru/ftp/${name}.tar.gz";
+-    sha256 = "1wivcynm4pc18vj4x6r2saczk34ds3slagmz3y3b04rzklplf7s4";
++    sha256 = "106llhq9lgvdxlf4r1p94r66fcy5ywfdfvins4dfn9irg0k5gzyv";
+   };
+ 
+   patches = [ ./no-gets.patch ];
