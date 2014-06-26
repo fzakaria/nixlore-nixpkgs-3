@@ -1,36 +1,53 @@
-From: "Nikita Mikhailov" <nslqqq@gmail.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/95] i3: 4.7.2 -> 4.8
-Date: Thu, 26 Jun 2014 01:44:59 +0000
-Message-ID: <3085.patch.8559738f07ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/95] diffstat: clean up expression
+Date: Thu, 26 Jun 2014 01:45:00 +0000
+Message-ID: <3085.patch.2fca1650cc46@nixpkgs.nixlore.dev>
 In-Reply-To: <3085@nixpkgs.nixlore.dev>
 References: <3085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3085/commits/8559738f07ab97c2196f7301a2f9983726852932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3085/commits/2fca1650cc4666751b99241e21fca6072827d297
 X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Most importantly, add meta.description and meta.platforms.
 ---
- pkgs/applications/window-managers/i3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/text/diffstat/default.nix | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/window-managers/i3/default.nix b/pkgs/applications/window-managers/i3/default.nix
-index ebdc7b143c37..17a287f8aae2 100644
---- a/pkgs/applications/window-managers/i3/default.nix
-+++ b/pkgs/applications/window-managers/i3/default.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/tools/text/diffstat/default.nix b/pkgs/tools/text/diffstat/default.nix
+index 6bbf1a9a8c7f..94c2df9aabe0 100644
+--- a/pkgs/tools/text/diffstat/default.nix
++++ b/pkgs/tools/text/diffstat/default.nix
+@@ -1,17 +1,23 @@
+-{fetchurl, stdenv}:
++{ fetchurl, stdenv }:
  
  stdenv.mkDerivation rec {
-   name = "i3-${version}";
--  version = "4.7.2";
-+  version = "4.8";
+   name = "diffstat-1.58";
  
    src = fetchurl {
-     url = "http://i3wm.org/downloads/${name}.tar.bz2";
--    sha256 = "14zkn5jgm0b7ablvxcxh9gdzq6mjdd6i1kl9dbmifl2a6rg5dr3g";
-+    sha256 = "0sqvd8yqf9vwqrrvbpbf8k93b3qfa3q9289m82xq15r31wlk8b2h";
+-    url = "ftp://invisible-island.net/diffstat/"+ name +".tgz";
++    url = "ftp://invisible-island.net/diffstat/${name}.tgz";
+     sha256 = "14rpf5c05ff30f6vn6pn6pzy0k4g4is5im656ahsxff3k58i7mgs";
    };
  
-   buildInputs = [ which pkgconfig libxcb xcbutilkeysyms xcbutil xcbutilwm
+-  meta = {
++  meta = with stdenv.lib; {
++    description = "Read output of diff and display a histogram of the changes";
++    longDescription = ''
++      diffstat reads the output of diff and displays a histogram of the
++      insertions, deletions, and modifications per-file. It is useful for
++      reviewing large, complex patch files.
++    '';
+     homepage = http://invisible-island.net/diffstat/;
+-    longDescription = "diffstat reads the output of diff and displays a
+-istogram of the insertions, deletions, and modifications per-file. It
+-s useful for reviewing large, complex patch files.";
++    license = licenses.mit;
++    platforms = platforms.linux;
++    maintainers = [ maintainers.bjornfor ];
+   };
+ }
