@@ -1,36 +1,35 @@
-From: "Andreas Herrmann" <andreash87@gmx.ch>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/95] pandas: Update to 0.14.0
-Date: Thu, 26 Jun 2014 01:45:15 +0000
-Message-ID: <3085.patch.14d4851bb2ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/95] 4suite: mark as broken
+Date: Thu, 26 Jun 2014 01:45:16 +0000
+Message-ID: <3085.patch.69a211b507c4@nixpkgs.nixlore.dev>
 In-Reply-To: <3085@nixpkgs.nixlore.dev>
 References: <3085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3085/commits/14d4851bb2ba925400848f62f7bea92aed1dc52c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3085/commits/69a211b507c4e7060df4277a2242eac3e22a1793
 X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+None of the tools installed to bin/ work. They all throw an exception
+similar to this:
+  ImportError: No module named Ft.Xml.XPath._4xpath
 ---
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/4suite/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ee08823fe0c6..329169e6e262 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4878,11 +4878,11 @@ rec {
-   });
- 
-   pandas = buildPythonPackage rec {
--    name = "pandas-0.12.0";
-+    name = "pandas-0.14.0";
- 
-     src = fetchurl {
-       url = "https://pypi.python.org/packages/source/p/pandas/${name}.tar.gz";
--      sha256 = "0vf865wh1kcq33189ykqgngb25nxhxxch6skfdl3c6w024v4r6xy";
-+      sha256 = "f7997debca756c4dd5ccdf5a010dfe3d1c7dac98ee706b715d994cf7c9d35528";
-     };
- 
-     buildInputs = [ nose ];
+diff --git a/pkgs/development/python-modules/4suite/default.nix b/pkgs/development/python-modules/4suite/default.nix
+index 9f900e4f50ab..94eec40d51fb 100644
+--- a/pkgs/development/python-modules/4suite/default.nix
++++ b/pkgs/development/python-modules/4suite/default.nix
+@@ -10,4 +10,9 @@ stdenv.mkDerivation rec {
+   buildInputs = [python];
+   buildPhase = "true";
+   installPhase = "python ./setup.py install --prefix=$out";
++
++  # None of the tools installed to bin/ work. They all throw an exception
++  # similar to this:
++  #   ImportError: No module named Ft.Xml.XPath._4xpath
++  meta.broken = true;
+ }
