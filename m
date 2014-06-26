@@ -1,39 +1,74 @@
-From: "Michael Raskin" <7c6f434c@mail.ru>
+From: "Andreas Herrmann" <andreash87@gmx.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/95] Update 3.16-rc to -rc2: -rc1 has problems with mounting BtrFS, will test -rc2
-Date: Thu, 26 Jun 2014 01:45:08 +0000
-Message-ID: <3085.patch.e0c85a047d91@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/95] numexpr: new package, version 2.4
+Date: Thu, 26 Jun 2014 01:45:09 +0000
+Message-ID: <3085.patch.48773515d5a4@nixpkgs.nixlore.dev>
 In-Reply-To: <3085@nixpkgs.nixlore.dev>
 References: <3085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3085/commits/e0c85a047d917d2cda6330b7c0313a0029610f86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3085/commits/48773515d5a455423e750dee6d9f7998c818cbbc
 X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-testing.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Description from the numexpr project page [1]:
+> Numexpr is a fast numerical expression evaluator for NumPy. With it,
+> expressions that operate on arrays (like "3*a+4*b") are accelerated and use
+> less memory than doing the same calculation in Python.
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-testing.nix b/pkgs/os-specific/linux/kernel/linux-testing.nix
-index 541384a8c118..bafac2fc58df 100644
---- a/pkgs/os-specific/linux/kernel/linux-testing.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-testing.nix
-@@ -2,13 +2,13 @@
- 
- import ./generic.nix (args // rec {
-   # Reason to add:  RTL8192EE
--  version = "3.16-rc1";
--  modDirVersion = "3.16.0-rc1";
-+  version = "3.16-rc2";
-+  modDirVersion = "3.16.0-rc2";
-   extraMeta.branch = "3.16";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v3.x/testing/linux-${version}.tar.xz";
--    sha256 = "1y2ssifw6db40mr4j6k9c0kjwb4ssrrps74pc38krq4d6yzinhmq";
-+    sha256 = "12bxf62qqsf471ak6rj4gbvvjsybsamgwj9p8bphr98dp14js27w";
+I am adding it, because it is a dependency of the pytables package.
+
+[1]: https://github.com/pydata/numexpr
+---
+ pkgs/top-level/python-packages.nix | 37 ++++++++++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d4b78e11c89b..3c733f62ff44 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4601,6 +4601,43 @@ rec {
+     };
    };
  
-   features.iwlwifi = true;
++  numexpr = buildPythonPackage rec {
++    version = "2.4";
++    name = "numexpr-${version}";
++
++    src = fetchgit {
++      url = https://github.com/pydata/numexpr.git;
++      rev = "606cc9a110711e947d35ac2770749c00dab184c8";
++      sha256 = "1gxgkg7ncgjhnifn444iha5nrjhyr8sr6w5yp204186a1ysz858g";
++    };
++
++    propagatedBuildInputs = with pkgs; [ numpy ];
++
++    # Run the test suite.
++    # It requires the build path to be in the python search path.
++    checkPhase = ''
++      ${python}/bin/${python.executable} <<EOF
++      import sysconfig
++      import sys
++      import os
++      f = "lib.{platform}-{version[0]}.{version[1]}"
++      lib = f.format(platform=sysconfig.get_platform(),
++                     version=sys.version_info)
++      build = os.path.join(os.getcwd(), 'build', lib)
++      sys.path.insert(0, build)
++      import numexpr
++      r = numexpr.test()
++      if not r.wasSuccessful():
++          sys.exit(1)
++      EOF
++    '';
++
++    meta = {
++      description = "Fast numerical array expression evaluator for NumPy";
++      homepage = "https://github.com/pydata/numexpr";
++    };
++  };
++
+   numpy = buildPythonPackage ( rec {
+     name = "numpy-1.7.1";
+ 
