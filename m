@@ -1,36 +1,37 @@
-From: "Nikita Mikhailov" <nslqqq@gmail.com>
+From: "Luca Bruno" <lethalman88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/95] st: 0.4.1 -> 0.5
-Date: Thu, 26 Jun 2014 01:44:57 +0000
-Message-ID: <3085.patch.6852887fc258@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/95] libvorbis: use pkgconfig instead of guessing paths. Closes #3014
+Date: Thu, 26 Jun 2014 01:44:58 +0000
+Message-ID: <3085.patch.a950257bb822@nixpkgs.nixlore.dev>
 In-Reply-To: <3085@nixpkgs.nixlore.dev>
 References: <3085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3085/commits/6852887fc25865d0bc8abe756f88542811af645d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3085/commits/a950257bb822b6429e083116f02498ee2db68888
 X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/st/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libvorbis/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/misc/st/default.nix b/pkgs/applications/misc/st/default.nix
-index fda89f1cd3dd..9c57fbd19a77 100644
---- a/pkgs/applications/misc/st/default.nix
-+++ b/pkgs/applications/misc/st/default.nix
-@@ -4,11 +4,11 @@
- with stdenv.lib;
+diff --git a/pkgs/development/libraries/libvorbis/default.nix b/pkgs/development/libraries/libvorbis/default.nix
+index 82c218d67b39..0dd99605b336 100644
+--- a/pkgs/development/libraries/libvorbis/default.nix
++++ b/pkgs/development/libraries/libvorbis/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, libogg }:
++{ stdenv, fetchurl, libogg, pkgconfig }:
  
- stdenv.mkDerivation rec {
--  name = "st-0.4.1";
-+  name = "st-0.5";
-   
-   src = fetchurl {
-     url = "http://dl.suckless.org/st/${name}.tar.gz";
--    sha256 = "0cdzwbm5fxrwz8ryxkh90d3vwx54wjyywgj28ymsb5fdv3396bzf";
-+    sha256 = "0knxpzaa86pprng6hak8hx8bw22yw22rpz1ffxjpcvqlz3xdv05f";
+ let
+   name = "libvorbis-1.3.4";
+@@ -11,6 +11,8 @@ stdenv.mkDerivation {
+     sha256 = "0wpk87jnhngcl3nc5i39flkycx1sjzilx8jjx4zc4p8r55ylj19g";
    };
  
-   configFile = optionalString (conf!=null) (writeText "config.def.h" conf);
++  buildInputs = [ pkgconfig ];
++
+   propagatedBuildInputs = [ libogg ];
+ 
+   doCheck = true;
