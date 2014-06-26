@@ -1,40 +1,36 @@
-From: "Aycan iRiCAN" <iricanaycan@gmail.com>
+From: "Nikita Mikhailov" <nslqqq@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/95] pipes-bytestring: updated to 2.1.0
-Date: Thu, 26 Jun 2014 01:44:56 +0000
-Message-ID: <3085.patch.3b8654f45712@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/95] st: 0.4.1 -> 0.5
+Date: Thu, 26 Jun 2014 01:44:57 +0000
+Message-ID: <3085.patch.6852887fc258@nixpkgs.nixlore.dev>
 In-Reply-To: <3085@nixpkgs.nixlore.dev>
 References: <3085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3085/commits/3b8654f457124e5e1702a6cd1dea464803125873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3085/commits/6852887fc25865d0bc8abe756f88542811af645d
 X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/haskell/pipes-bytestring/default.nix     | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ pkgs/applications/misc/st/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/haskell/pipes-bytestring/default.nix b/pkgs/development/libraries/haskell/pipes-bytestring/default.nix
-index 2a2324027d4b..348847e6e9ae 100644
---- a/pkgs/development/libraries/haskell/pipes-bytestring/default.nix
-+++ b/pkgs/development/libraries/haskell/pipes-bytestring/default.nix
-@@ -1,13 +1,11 @@
--{ cabal, pipes, pipesGroup, pipesParse, profunctors, transformers
-+{ cabal, pipes, pipesGroup, pipesParse, transformers
- }:
+diff --git a/pkgs/applications/misc/st/default.nix b/pkgs/applications/misc/st/default.nix
+index fda89f1cd3dd..9c57fbd19a77 100644
+--- a/pkgs/applications/misc/st/default.nix
++++ b/pkgs/applications/misc/st/default.nix
+@@ -4,11 +4,11 @@
+ with stdenv.lib;
  
- cabal.mkDerivation (self: {
-   pname = "pipes-bytestring";
--  version = "2.0.1";
--  sha256 = "1vsfqqkr5danb0n30av4vk8d4by9f50y5l8ywm1xjrmwrx999gvf";
--  buildDepends = [
--    pipes pipesGroup pipesParse profunctors transformers
--  ];
-+  version = "2.1.0";
-+  sha256 = "1q98444kpcdc817zbg121g2n1mhblrdfsmd0bs5rqq6ijxb213z0";
-+  buildDepends = [ pipes pipesGroup pipesParse transformers ];
-   meta = {
-     description = "ByteString support for pipes";
-     license = self.stdenv.lib.licenses.bsd3;
+ stdenv.mkDerivation rec {
+-  name = "st-0.4.1";
++  name = "st-0.5";
+   
+   src = fetchurl {
+     url = "http://dl.suckless.org/st/${name}.tar.gz";
+-    sha256 = "0cdzwbm5fxrwz8ryxkh90d3vwx54wjyywgj28ymsb5fdv3396bzf";
++    sha256 = "0knxpzaa86pprng6hak8hx8bw22yw22rpz1ffxjpcvqlz3xdv05f";
+   };
+ 
+   configFile = optionalString (conf!=null) (writeText "config.def.h" conf);
