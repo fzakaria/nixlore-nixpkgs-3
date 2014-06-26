@@ -1,15 +1,18 @@
-From: "wkennington" <wkennington@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/network-interfaces: Only flush global ipv6 addresses
-Date: Thu, 26 Jun 2014 07:32:54 +0000
-Message-ID: <3089.c47195863@nixpkgs.nixlore.dev>
-In-Reply-To: <3089@nixpkgs.nixlore.dev>
-References: <3089@nixpkgs.nixlore.dev>
+Subject: linux CVE-2014-0206
+Date: Thu, 26 Jun 2014 07:38:09 +0000
+Message-ID: <3090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3089#issuecomment-47195863
-X-GitHub-Login: wkennington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3090
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ideally we would also support multiple ipv6 addresses as this will likely be more common than with ipv4.
+http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2014-0206
+
+Affects our 3.12.17, 3.13.10 and 3.14.1.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/3090
