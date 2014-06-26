@@ -1,15 +1,15 @@
-From: "vandenoever" <vandenoever@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add transcode package.
-Date: Thu, 26 Jun 2014 14:20:14 +0000
-Message-ID: <3052.c47231352@nixpkgs.nixlore.dev>
-In-Reply-To: <3052@nixpkgs.nixlore.dev>
-References: <3052@nixpkgs.nixlore.dev>
+Subject: Re: Removing users.extraUsers.<user>.openssh.authorizedKeys.keys does not remove /etc/ssh/authorized_keys.d/<user>
+Date: Thu, 26 Jun 2014 17:26:55 +0000
+Message-ID: <2559.closed.1403803615@nixpkgs.nixlore.dev>
+In-Reply-To: <2559@nixpkgs.nixlore.dev>
+References: <2559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3052#issuecomment-47231352
-X-GitHub-Login: vandenoever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2559
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed the raised issues.
+Closed.
