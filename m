@@ -1,10 +1,12 @@
-From: "wkennington" <wkennington@users.noreply.github.com>
+From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/network-interfaces: Only flush global ipv6 addresses
-Date: Thu, 26 Jun 2014 07:31:48 +0000
-Message-ID: <3089@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/network-interfaces: Only flush global ipv6 addresses
+Date: Thu, 26 Jun 2014 07:31:49 +0000
+Message-ID: <3089.patch.58c2494e8665@nixpkgs.nixlore.dev>
+In-Reply-To: <3089@nixpkgs.nixlore.dev>
+References: <3089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3089/commits/58c2494e866581b187f25989edb6972c1fe1ccd6
 X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,7 +19,20 @@ properly supporting ipv6.
 
 This patch changes the flush behavior so that it only flushes global
 addresses when bringing up static ip's on the interface.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/3089
-base-commit: 01d9778625fe6b7e68f71c869e43fae0e6673f72
+ nixos/modules/tasks/network-interfaces.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
+index 991f9f261450..3580230c5e08 100644
+--- a/nixos/modules/tasks/network-interfaces.nix
++++ b/nixos/modules/tasks/network-interfaces.nix
+@@ -522,7 +522,7 @@ in
+                   # interface (e.g. in a QEMU VM test).
+                   if ! ip -6 -o a show dev "${i.name}" | grep "${i.ipv6Address}/${toString i.ipv6prefixLength}"; then
+                     echo "configuring interface..."
+-                    ip -6 addr flush dev "${i.name}"
++                    ip -6 addr flush scope global dev "${i.name}"
+                     ip -6 addr add "${i.ipv6Address}/${toString i.ipv6prefixLength}" dev "${i.name}"
+                     restart_network_setup=true
+                   else
