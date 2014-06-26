@@ -1,31 +1,41 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 73/95] zynaddsubfx: fix description (capitalize first word)
-Date: Thu, 26 Jun 2014 01:45:43 +0000
-Message-ID: <3085.patch.9aaeb0490002@nixpkgs.nixlore.dev>
+Subject: [PATCH 74/95] zsh: improve description
+Date: Thu, 26 Jun 2014 01:45:44 +0000
+Message-ID: <3085.patch.d160cc8d0c4b@nixpkgs.nixlore.dev>
 In-Reply-To: <3085@nixpkgs.nixlore.dev>
 References: <3085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3085/commits/9aaeb0490002ffa6b2ae0e6bf1fb89dad23cc6e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3085/commits/d160cc8d0c4b75e103dda825199bbc0f5777d837
 X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Capitalize first word. Wrap overlong longDescription line.
 ---
- pkgs/applications/audio/zynaddsubfx/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/shells/zsh/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/zynaddsubfx/default.nix b/pkgs/applications/audio/zynaddsubfx/default.nix
-index 378318fbf855..cd30b5b30847 100644
---- a/pkgs/applications/audio/zynaddsubfx/default.nix
-+++ b/pkgs/applications/audio/zynaddsubfx/default.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation  rec {
-   nativeBuildInputs = [ cmake pkgconfig ];
+diff --git a/pkgs/shells/zsh/default.nix b/pkgs/shells/zsh/default.nix
+index 37ffb09288e0..704527d28c7b 100644
+--- a/pkgs/shells/zsh/default.nix
++++ b/pkgs/shells/zsh/default.nix
+@@ -58,8 +58,15 @@ EOF
+   # XXX: patch zsh to take zwc if newer _or equal_
  
-   meta = with stdenv.lib; {
--    description = "high quality software synthesizer";
-+    description = "High quality software synthesizer";
-     homepage = http://zynaddsubfx.sourceforge.net;
-     license = licenses.gpl2;
-     platforms = platforms.linux;
+   meta = {
+-    description = "the Z shell";
+-    longDescription = "Zsh is a UNIX command interpreter (shell) usable as an interactive login shell and as a shell script command processor.  Of the standard shells, zsh most closely resembles ksh but includes many enhancements.  Zsh has command line editing, builtin spelling correction, programmable command completion, shell functions (with autoloading), a history mechanism, and a host of other features.";
++    description = "The Z shell";
++    longDescription = ''
++      Zsh is a UNIX command interpreter (shell) usable as an interactive login
++      shell and as a shell script command processor.  Of the standard shells,
++      zsh most closely resembles ksh but includes many enhancements.  Zsh has
++      command line editing, builtin spelling correction, programmable command
++      completion, shell functions (with autoloading), a history mechanism, and
++      a host of other features.
++    '';
+     license = "MIT-like";
+     homePage = "http://www.zsh.org/";
+     maintainers = with stdenv.lib.maintainers; [ chaoflow ];
