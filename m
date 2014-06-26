@@ -1,69 +1,72 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "Chris Farmiloe" <chrisfarms@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/95] chrpath: new package
-Date: Thu, 26 Jun 2014 01:45:01 +0000
-Message-ID: <3085.patch.cafb7f6f137e@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/95] New package: sqsh. An SQL query tool/shell for Sybase/MSSQL
+Date: Thu, 26 Jun 2014 01:45:02 +0000
+Message-ID: <3085.patch.5b6d3c23b347@nixpkgs.nixlore.dev>
 In-Reply-To: <3085@nixpkgs.nixlore.dev>
 References: <3085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3085/commits/cafb7f6f137ef71e848e000f6ea113e2b04396b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3085/commits/5b6d3c23b347ca5ab7e177468c32182d4383389f
 X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-chrpath is a command line tool to adjust the RPATH or RUNPATH of ELF
-binaries.
-
-(Yes, it is similar to our patchelf tool.)
-
-gpsd and Yocto/OpenEmbedded depend on chrpath (although we have
-currently patched that dependency out of gpsd).
 ---
- .../tools/misc/chrpath/default.nix            | 23 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/tools/misc/chrpath/default.nix
+ pkgs/development/tools/sqsh/default.nix | 33 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/tools/sqsh/default.nix
 
-diff --git a/pkgs/development/tools/misc/chrpath/default.nix b/pkgs/development/tools/misc/chrpath/default.nix
+diff --git a/pkgs/development/tools/sqsh/default.nix b/pkgs/development/tools/sqsh/default.nix
 new file mode 100644
-index 000000000000..4170570e08aa
+index 000000000000..a0f7922b1aa8
 --- /dev/null
-+++ b/pkgs/development/tools/misc/chrpath/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, fetchurl }:
++++ b/pkgs/development/tools/sqsh/default.nix
+@@ -0,0 +1,33 @@
++{ stdenv, fetchurl, freetds, readline }:
 +
 +stdenv.mkDerivation rec {
-+  name = "chrpath-0.16";
++  version = "2.5.16.1";
++  name = "sqsh-${version}";
 +
 +  src = fetchurl {
-+    url = "https://alioth.debian.org/frs/download.php/file/3979/chrpath-0.16.tar.gz";
-+    sha256 = "0yvfq891mcdkf8g18gjjkn2m5rvs8z4z4cl1vwdhx6f2p9a4q3dv";
++    url = "http://www.mirrorservice.org/sites/downloads.sourceforge.net/s/sq/sqsh/sqsh/sqsh-2.5/${name}.tgz";
++    sha256 = "1wi0hdmhk7l8nrz4j3kaa177mmxyklmzhj7sq1gj4q6fb8v1yr6n";
 +  };
 +
-+  meta = with stdenv.lib; {
-+    description = "Command line tool to adjust the RPATH or RUNPATH of ELF binaries";
-+    longDescription = ''
-+      chrpath changes, lists or removes the rpath or runpath setting in a
-+      binary. The rpath, or runpath if it is present, is where the runtime
-+      linker should look for the libraries needed for a program.
++  preConfigure =
++    ''
++    export SYBASE=${freetds}
 +    '';
-+    homepage = https://alioth.debian.org/projects/chrpath/;
-+    license = licenses.gpl2;
-+    platforms = platforms.linux;
-+    maintainers = [ maintainers.bjornfor ];
++
++  buildInputs = [ 
++    freetds 
++    readline
++  ];
++
++  meta = {
++    description = "SQSH is command line tool for querying Sybase/MSSQL databases";
++    longDescription = 
++      ''
++      Sqsh (pronounced skwish) is short for SQshelL (pronounced s-q-shell),
++      it is intended as a replacement for the venerable 'isql' program supplied
++      by Sybase.
++      '';
++    homepage = "http://www.cs.washington.edu/~rose/sqsh/sqsh.html";
++    platforms = stdenv.lib.platforms.all;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3ba5f6d76dbd..d05489d4b7a9 100644
+index d05489d4b7a9..5595e1cf5ae2 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3790,6 +3790,8 @@ let
+@@ -11063,6 +11063,8 @@ let
  
-   chromedriver = callPackage ../development/tools/selenium/chromedriver { gconf = gnome.GConf; };
+   streamripper = callPackage ../applications/audio/streamripper { };
  
-+  chrpath = callPackage ../development/tools/misc/chrpath { };
++  sqsh = callPackage ../development/tools/sqsh { };
 +
-   "cl-launch" = callPackage ../development/tools/misc/cl-launch {};
+   tetex = callPackage ../tools/typesetting/tex/tetex { libpng = libpng12; };
  
-   complexity = callPackage ../development/tools/misc/complexity { };
+   tex4ht = callPackage ../tools/typesetting/tex/tex4ht { };
