@@ -1,46 +1,92 @@
-From: "Thomas Tuegel" <ttuegel@gmail.com>
+From: "Aycan iRiCAN" <iricanaycan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/95] Wrap ghc-modi to find GHC packages
-Date: Thu, 26 Jun 2014 01:44:33 +0000
-Message-ID: <3085.patch.fe11afeafbd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/95] Added distributed-process 0.5. Bump binary version dependency of rank1dynamic, distributed-static, network-transport-* to 0.7.2.1.
+Date: Thu, 26 Jun 2014 01:44:34 +0000
+Message-ID: <3085.patch.3b6fd2d8515e@nixpkgs.nixlore.dev>
 In-Reply-To: <3085@nixpkgs.nixlore.dev>
 References: <3085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3085/commits/fe11afeafbd1812613998e3492e8fd5de8684055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3085/commits/3b6fd2d8515ec3d01c656187f7802620e8a77310
 X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/haskell/ghc-mod/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ .../haskell/distributed-process/default.nix   | 20 +++++++++++++++++++
+ pkgs/top-level/haskell-packages.nix           | 20 +++++++++++++++----
+ 2 files changed, 36 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/development/libraries/haskell/distributed-process/default.nix
 
-diff --git a/pkgs/development/libraries/haskell/ghc-mod/default.nix b/pkgs/development/libraries/haskell/ghc-mod/default.nix
-index 2da0ea5b24ee..f05bfedafcff 100644
---- a/pkgs/development/libraries/haskell/ghc-mod/default.nix
-+++ b/pkgs/development/libraries/haskell/ghc-mod/default.nix
-@@ -26,6 +26,7 @@ cabal.mkDerivation (self: {
-     cd ..
-     ensureDir "$out/share/emacs"
-     mv $pname-$version emacs/site-lisp
+diff --git a/pkgs/development/libraries/haskell/distributed-process/default.nix b/pkgs/development/libraries/haskell/distributed-process/default.nix
+new file mode 100644
+index 000000000000..80458c808a8d
+--- /dev/null
++++ b/pkgs/development/libraries/haskell/distributed-process/default.nix
+@@ -0,0 +1,20 @@
++{ cabal, binary, dataAccessor, deepseq, distributedStatic, hashable
++, mtl, networkTransport, random, rank1dynamic, stm, syb, time
++, transformers
++}:
 +
-     mv $out/bin/ghc-mod $out/bin/.ghc-mod-wrapped
-     cat - > $out/bin/ghc-mod <<EOF
-     #! ${self.stdenv.shell}
-@@ -34,6 +35,15 @@ cabal.mkDerivation (self: {
-     eval exec $out/bin/.ghc-mod-wrapped \$COMMAND \$( ${self.ghc.GHCGetPackages} ${self.ghc.version} | tr " " "\n" | tail -n +2 | paste -d " " - - | sed 's/.*/-g "&"/' | tr "\n" " ") "\$@"
-     EOF
-     chmod +x $out/bin/ghc-mod
-+
-+    mv $out/bin/ghc-modi $out/bin/.ghc-modi-wrapped
-+    cat - > $out/bin/ghc-modi <<EOF
-+    #! ${self.stdenv.shell}
-+    COMMAND=\$1
-+    shift
-+    eval exec $out/bin/.ghc-modi-wrapped \$COMMAND \$( ${self.ghc.GHCGetPackages} ${self.ghc.version} | tr " " "\n" | tail -n +2 | paste -d " " - - | sed 's/.*/-g "&"/' | tr "\n" " ") "\$@"
-+    EOF
-+    chmod +x $out/bin/ghc-modi
-   '';
-   meta = {
-     homepage = "http://www.mew.org/~kazu/proj/ghc-mod/";
++cabal.mkDerivation (self: {
++  pname = "distributed-process";
++  version = "0.5.0";
++  sha256 = "16lfmkhc6jk2n46w39vf0q1ql426h5jrjgdi6cyjgwy1d5kaqcny";
++  buildDepends = [
++    binary dataAccessor deepseq distributedStatic hashable mtl
++    networkTransport random rank1dynamic stm syb time transformers
++  ];
++  meta = {
++    homepage = "http://haskell-distributed.github.com/";
++    description = "Cloud Haskell: Erlang-style concurrency in Haskell";
++    license = self.stdenv.lib.licenses.bsd3;
++    platforms = self.ghc.meta.platforms;
++  };
++})
+diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+index 4441a85b1998..07ba23323359 100644
+--- a/pkgs/top-level/haskell-packages.nix
++++ b/pkgs/top-level/haskell-packages.nix
+@@ -635,7 +635,13 @@ self : let callPackage = x : y : modifyPrio (newScope self x y); in
+ 
+   directoryTree = callPackage ../development/libraries/haskell/directory-tree {};
+ 
+-  distributedStatic = callPackage ../development/libraries/haskell/distributed-static {};
++  distributedStatic = callPackage ../development/libraries/haskell/distributed-static {
++    binary = self.binary_0_7_2_1;
++  };
++  
++  distributedProcess = callPackage ../development/libraries/haskell/distributed-process {
++    binary = self.binary_0_7_2_1;
++  };
+ 
+   distributive = callPackage ../development/libraries/haskell/distributive {};
+ 
+@@ -1573,9 +1579,13 @@ self : let callPackage = x : y : modifyPrio (newScope self x y); in
+ 
+   networkSimple = callPackage ../development/libraries/haskell/network-simple { };
+ 
+-  networkTransport = callPackage ../development/libraries/haskell/network-transport {};
++  networkTransport = callPackage ../development/libraries/haskell/network-transport {
++    binary = self.binary_0_7_2_1;
++  };
+ 
+-  networkTransportTcp = callPackage ../development/libraries/haskell/network-transport-tcp {};
++  networkTransportTcp = callPackage ../development/libraries/haskell/network-transport-tcp {
++    binary = self.binary_0_7_2_1;
++  };
+ 
+   networkTransportTests = callPackage ../development/libraries/haskell/network-transport-tests {};
+ 
+@@ -1834,7 +1844,9 @@ self : let callPackage = x : y : modifyPrio (newScope self x y); in
+ 
+   randomShuffle = callPackage ../development/libraries/haskell/random-shuffle {};
+ 
+-  rank1dynamic = callPackage ../development/libraries/haskell/rank1dynamic {};
++  rank1dynamic = callPackage ../development/libraries/haskell/rank1dynamic {
++    binary = self.binary_0_7_2_1;
++  };
+ 
+   ranges = callPackage ../development/libraries/haskell/ranges {};
+ 
