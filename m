@@ -1,31 +1,43 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 60/95] cinelerra: don't repeat package name in meta.description
-Date: Thu, 26 Jun 2014 01:45:30 +0000
-Message-ID: <3085.patch.58d5797fc877@nixpkgs.nixlore.dev>
+Subject: [PATCH 61/95] clearsilver: add description + homepage
+Date: Thu, 26 Jun 2014 01:45:31 +0000
+Message-ID: <3085.patch.e1f5efa46bb6@nixpkgs.nixlore.dev>
 In-Reply-To: <3085@nixpkgs.nixlore.dev>
 References: <3085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3085/commits/58d5797fc877395469d53b50b6cdf08e6cd0267d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3085/commits/e1f5efa46bb6ac22243b8690d11779c075e6f612
 X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/cinelerra/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/clearsilver/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/video/cinelerra/default.nix b/pkgs/applications/video/cinelerra/default.nix
-index 98ba7a8e137e..ce8bbde2ecd1 100644
---- a/pkgs/applications/video/cinelerra/default.nix
-+++ b/pkgs/applications/video/cinelerra/default.nix
-@@ -41,7 +41,7 @@ stdenv.mkDerivation {
-     ];
+diff --git a/pkgs/development/libraries/clearsilver/default.nix b/pkgs/development/libraries/clearsilver/default.nix
+index fb3a7d92c8e5..4095c1ae2f4b 100644
+--- a/pkgs/development/libraries/clearsilver/default.nix
++++ b/pkgs/development/libraries/clearsilver/default.nix
+@@ -1,12 +1,19 @@
+-{stdenv, fetchurl, python}:
++{ stdenv, fetchurl, python }:
  
-   meta = { 
--    description = "Cinelerra - Video Editor";
-+    description = "Video Editor";
-     homepage = http://www.cinelerra.org;
-     maintainers = [ stdenv.lib.maintainers.marcweber ];
-     license = "GPLv2";
+ stdenv.mkDerivation {
+   name = "clearsilver-0.10.3";
++
+   src = fetchurl {
+     url = http://www.clearsilver.net/downloads/clearsilver-0.10.3.tar.gz;
+     md5 = "ff4104b0e58bca1b61d528edbd902769";
+   };
++
+   builder = ./builder.sh;
+ 
+   inherit stdenv python;
++
++  meta = {
++    description = "Fast, powerful, and language-neutral HTML template system";
++    homepage = http://www.clearsilver.net/;
++  };
+ }
