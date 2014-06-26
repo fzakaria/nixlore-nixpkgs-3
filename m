@@ -1,74 +1,44 @@
 From: "Andreas Herrmann" <andreash87@gmx.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/95] numexpr: new package, version 2.4
-Date: Thu, 26 Jun 2014 01:45:09 +0000
-Message-ID: <3085.patch.48773515d5a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/95] hdf5: Add zlib as optional dependency
+Date: Thu, 26 Jun 2014 01:45:10 +0000
+Message-ID: <3085.patch.e9fd88dab807@nixpkgs.nixlore.dev>
 In-Reply-To: <3085@nixpkgs.nixlore.dev>
 References: <3085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3085/commits/48773515d5a455423e750dee6d9f7998c818cbbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3085/commits/e9fd88dab8074b9d50e19770c8aba07c45e4ac7a
 X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Description from the numexpr project page [1]:
-> Numexpr is a fast numerical expression evaluator for NumPy. With it,
-> expressions that operate on arrays (like "3*a+4*b") are accelerated and use
-> less memory than doing the same calculation in Python.
+This adds addition compression modes to the hdf5 library.
 
-I am adding it, because it is a dependency of the pytables package.
-
-[1]: https://github.com/pydata/numexpr
+I am adding this, because pytables depends on it.
 ---
- pkgs/top-level/python-packages.nix | 37 ++++++++++++++++++++++++++++++
- 1 file changed, 37 insertions(+)
+ pkgs/tools/misc/hdf5/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d4b78e11c89b..3c733f62ff44 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4601,6 +4601,43 @@ rec {
-     };
+diff --git a/pkgs/tools/misc/hdf5/default.nix b/pkgs/tools/misc/hdf5/default.nix
+index 01820aaf7780..8b1f8a3b9644 100644
+--- a/pkgs/tools/misc/hdf5/default.nix
++++ b/pkgs/tools/misc/hdf5/default.nix
+@@ -1,6 +1,7 @@
+ 
+ { stdenv
+ , fetchurl
++, zlib ? null
+ }:
+ stdenv.mkDerivation {
+   name = "hdf5-1.8.10-patch1";
+@@ -8,7 +9,9 @@ stdenv.mkDerivation {
+     url = http://www.hdfgroup.org/ftp/HDF5/current/src/hdf5-1.8.10-patch1.tar.gz;
+     sha256 = "08ad32fhnci6rdfn6mn3w9v1wcaxdcd326n3ljwkcq4dzhkh28qz";  			
    };
- 
-+  numexpr = buildPythonPackage rec {
-+    version = "2.4";
-+    name = "numexpr-${version}";
+-  buildInputs = [] ;
 +
-+    src = fetchgit {
-+      url = https://github.com/pydata/numexpr.git;
-+      rev = "606cc9a110711e947d35ac2770749c00dab184c8";
-+      sha256 = "1gxgkg7ncgjhnifn444iha5nrjhyr8sr6w5yp204186a1ysz858g";
-+    };
-+
-+    propagatedBuildInputs = with pkgs; [ numpy ];
-+
-+    # Run the test suite.
-+    # It requires the build path to be in the python search path.
-+    checkPhase = ''
-+      ${python}/bin/${python.executable} <<EOF
-+      import sysconfig
-+      import sys
-+      import os
-+      f = "lib.{platform}-{version[0]}.{version[1]}"
-+      lib = f.format(platform=sysconfig.get_platform(),
-+                     version=sys.version_info)
-+      build = os.path.join(os.getcwd(), 'build', lib)
-+      sys.path.insert(0, build)
-+      import numexpr
-+      r = numexpr.test()
-+      if not r.wasSuccessful():
-+          sys.exit(1)
-+      EOF
-+    '';
-+
-+    meta = {
-+      description = "Fast numerical array expression evaluator for NumPy";
-+      homepage = "https://github.com/pydata/numexpr";
-+    };
-+  };
-+
-   numpy = buildPythonPackage ( rec {
-     name = "numpy-1.7.1";
- 
++  buildInputs = []
++    ++ stdenv.lib.optional (zlib != null) zlib;
+   
+   patches = [./bin-mv.patch];
+   
