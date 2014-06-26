@@ -1,75 +1,40 @@
-From: =?utf-8?q?Cillian_de_R=C3=B3iste?= <cillian.deroiste@gmail.com>
+From: "Aycan iRiCAN" <iricanaycan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/95] Add KDE Connect: A tool to connect and sync your devices with KDE
-Date: Thu, 26 Jun 2014 01:44:55 +0000
-Message-ID: <3085.patch.bf0a2d4ee706@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/95] pipes-bytestring: updated to 2.1.0
+Date: Thu, 26 Jun 2014 01:44:56 +0000
+Message-ID: <3085.patch.3b8654f45712@nixpkgs.nixlore.dev>
 In-Reply-To: <3085@nixpkgs.nixlore.dev>
 References: <3085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3085/commits/bf0a2d4ee706856002dc736d787488a5fcd06e6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3085/commits/3b8654f457124e5e1702a6cd1dea464803125873
 X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/kdeconnect/default.nix | 36 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/applications/misc/kdeconnect/default.nix
+ .../libraries/haskell/pipes-bytestring/default.nix     | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/misc/kdeconnect/default.nix b/pkgs/applications/misc/kdeconnect/default.nix
-new file mode 100644
-index 000000000000..70f3855c3d66
---- /dev/null
-+++ b/pkgs/applications/misc/kdeconnect/default.nix
-@@ -0,0 +1,36 @@
-+{ stdenv, fetchurl, gettext, kdelibs, makeWrapper, qca2, qca2_ossl, qjson }:
-+
-+stdenv.mkDerivation rec {
-+  name = "kdeconnect-${version}";
-+  version = "0.5.2.1";
-+
-+  src = fetchurl {
-+    url = "http://download.kde.org/unstable/kdeconnect/0.5.2/src/kdeconnect-kde-${version}.tar.xz";
-+    sha256 = "0g632ha7xcqf839c4h0dz5637bz6gnn2gz76dc0qq09zbrq49i08";
-+  };
-+
-+  buildInputs = [ gettext kdelibs makeWrapper qca2 qca2_ossl qjson ];
-+
-+  postInstall = ''
-+    wrapProgram $out/lib/kde4/libexec/kdeconnectd --prefix QT_PLUGIN_PATH : ${qca2_ossl}/lib/qt4/plugins
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "A tool to connect and sync your devices with KDE";
-+    longDescription = ''
-+        The corresponding Android app, "KDE Connect", is available in
-+        F-Droid and Google play and has the following features:
-+
-+        - Share files and URLs to KDE from any app
-+        - Clipboard share: copy from or to your desktop
-+        - Notifications sync (4.3+): Read your Android notifications from KDE
-+        - Multimedia remote control: Use your phone as a remote control
-+        - WiFi connection: no usb wire or bluetooth needed
-+        - RSA Encryption: your information is safe 
-+    '';
-+    license = licenses.gpl2;
-+    homepage = https://projects.kde.org/projects/playground/base/kdeconnect-kde;
-+    platforms = platforms.linux;
-+    maintainers = [ maintainers.goibhniu ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cb16f1235a59..3ba5f6d76dbd 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10433,6 +10433,8 @@ let
+diff --git a/pkgs/development/libraries/haskell/pipes-bytestring/default.nix b/pkgs/development/libraries/haskell/pipes-bytestring/default.nix
+index 2a2324027d4b..348847e6e9ae 100644
+--- a/pkgs/development/libraries/haskell/pipes-bytestring/default.nix
++++ b/pkgs/development/libraries/haskell/pipes-bytestring/default.nix
+@@ -1,13 +1,11 @@
+-{ cabal, pipes, pipesGroup, pipesParse, profunctors, transformers
++{ cabal, pipes, pipesGroup, pipesParse, transformers
+ }:
  
-       kde_wacomtablet = callPackage ../applications/misc/kde-wacomtablet { };
- 
-+      kdeconnect = callPackage ../applications/misc/kdeconnect { };
-+
-       kdenlive = callPackage ../applications/video/kdenlive { };
- 
-       kdesvn = callPackage ../applications/version-management/kdesvn { };
+ cabal.mkDerivation (self: {
+   pname = "pipes-bytestring";
+-  version = "2.0.1";
+-  sha256 = "1vsfqqkr5danb0n30av4vk8d4by9f50y5l8ywm1xjrmwrx999gvf";
+-  buildDepends = [
+-    pipes pipesGroup pipesParse profunctors transformers
+-  ];
++  version = "2.1.0";
++  sha256 = "1q98444kpcdc817zbg121g2n1mhblrdfsmd0bs5rqq6ijxb213z0";
++  buildDepends = [ pipes pipesGroup pipesParse transformers ];
+   meta = {
+     description = "ByteString support for pipes";
+     license = self.stdenv.lib.licenses.bsd3;
