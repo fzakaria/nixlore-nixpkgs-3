@@ -1,30 +1,37 @@
-From: "Charles Strahan" <charles.c.strahan@gmail.com>
+From: "Austin Seipp" <aseipp@pobox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/95] enable bazaar on darwin
-Date: Thu, 26 Jun 2014 01:44:48 +0000
-Message-ID: <3085.patch.983d2721351e@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/95] pyrax: 1.7.4 -> 1.8.2
+Date: Thu, 26 Jun 2014 01:44:49 +0000
+Message-ID: <3085.patch.5fa0e6458359@nixpkgs.nixlore.dev>
 In-Reply-To: <3085@nixpkgs.nixlore.dev>
 References: <3085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3085/commits/983d2721351ee70c70afbe324b4ecfa0d4605ef5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3085/commits/5fa0e6458359f0a88ee1d568dac35698231de7c7
 X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Austin Seipp <aseipp@pobox.com>
 ---
- pkgs/applications/version-management/bazaar/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/version-management/bazaar/default.nix b/pkgs/applications/version-management/bazaar/default.nix
-index 2ea916052a38..648d59ac01c2 100644
---- a/pkgs/applications/version-management/bazaar/default.nix
-+++ b/pkgs/applications/version-management/bazaar/default.nix
-@@ -31,6 +31,6 @@ stdenv.mkDerivation rec {
-   meta = {
-     homepage = http://bazaar-vcs.org/;
-     description = "A distributed version control system that Just Works";
--    platforms = stdenv.lib.platforms.linux;
-+    platforms = stdenv.lib.platforms.unix;
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2bb5f2c58f7e..d4b78e11c89b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5926,11 +5926,11 @@ rec {
    };
- }
+ 
+   pyrax = buildPythonPackage rec {
+-    name = "pyrax-1.7.3";
++    name = "pyrax-1.8.2";
+ 
+     src = fetchurl {
+       url = "http://pypi.python.org/packages/source/p/pyrax/${name}.tar.gz";
+-      sha256 = "1br2kspw0sn7xgkk7z93h72s2v3qm88jvi4213zgz90jhzjj42bv";
++      sha256 = "0hvim60bhgfj91m7pp8jfmb49f087xqlgkqa505zw28r7yl0hcfp";
+     };
+ 
+     meta = {
