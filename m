@@ -1,42 +1,49 @@
-From: =?utf-8?q?Llu=C3=ADs_Batlle_i_Rossell?= <viric@viric.name>
+From: "Ricardo M. Correia" <rcorreia@wizy.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 80/95] Making retroshare bootstrap the DHT fine.
-Date: Thu, 26 Jun 2014 01:45:50 +0000
-Message-ID: <3085.patch.ba026c1e0802@nixpkgs.nixlore.dev>
+Subject: [PATCH 81/95] flashplayer: Update from 11.2.202.359 -> 11.2.202.378
+Date: Thu, 26 Jun 2014 01:45:51 +0000
+Message-ID: <3085.patch.5f1d5eb6d5ec@nixpkgs.nixlore.dev>
 In-Reply-To: <3085@nixpkgs.nixlore.dev>
 References: <3085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3085/commits/ba026c1e08020a9c2047726cac10ae57c4b9e996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3085/commits/5f1d5eb6d5ec130f586532c04cba63ad6e85ff6c
 X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/p2p/retroshare/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../browsers/mozilla-plugins/flashplayer-11/default.nix     | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/p2p/retroshare/default.nix b/pkgs/applications/networking/p2p/retroshare/default.nix
-index 4e3f495456cd..a139531b19a6 100644
---- a/pkgs/applications/networking/p2p/retroshare/default.nix
-+++ b/pkgs/applications/networking/p2p/retroshare/default.nix
-@@ -17,6 +17,9 @@ stdenv.mkDerivation {
-     # Extensions get installed 
-     sed -i "s,/usr/lib/retroshare/extensions/,$out/share/retroshare," \
-       libretroshare/src/rsserver/rsinit.cc
-+    # For bdboot.txt
-+    sed -i "s,/usr/share/RetroShare,$out/share/retroshare," \
-+      libretroshare/src/rsserver/rsinit.cc
-   '';
+diff --git a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer-11/default.nix b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer-11/default.nix
+index 378e32c0afb4..438a53b4f8a3 100644
+--- a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer-11/default.nix
++++ b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer-11/default.nix
+@@ -36,7 +36,7 @@
  
-   buildInputs = [ speex qt libupnp gpgme gnome3.libgnome_keyring glib libssh pkgconfig
-@@ -36,6 +39,9 @@ stdenv.mkDerivation {
-     # plugins
-     mkdir -p $out/share/retroshare
-     mv $out/lib* $out/share/retroshare
-+
-+    # BT DHT bootstrap
-+    cp libbitdht/src/bitdht/bdboot.txt $out/share/retroshare
-   '';
+ let
+   # -> http://get.adobe.com/flashplayer/
+-  version = "11.2.202.359";
++  version = "11.2.202.378";
  
-   meta = with stdenv.lib; {
+   src =
+     if stdenv.system == "x86_64-linux" then
+@@ -47,7 +47,7 @@ let
+       else rec {
+         inherit version;
+         url = "http://fpdownload.macromedia.com/get/flashplayer/pdc/${version}/install_flash_player_11_linux.x86_64.tar.gz";
+-        sha256 = "13myq6f999qy1jbgm73gxnadrxdvasi2jiffdyxmwpbwglhhrpka";
++        sha256 = "08aw532k8y27s64ffdghz2k4zf0jsz65crvn3i9vxan29064la9c";
+       }
+     else if stdenv.system == "i686-linux" then
+       if debug then {
+@@ -58,7 +58,7 @@ let
+       } else rec {
+         inherit version;
+         url = "http://fpdownload.macromedia.com/get/flashplayer/pdc/${version}/install_flash_player_11_linux.i386.tar.gz";
+-        sha256 = "04wh18jbscp7m3drvsxxhp2vjnhww69vw0pgr23hx81ry0ccvb8m";
++        sha256 = "1njy2pnhgr2hjz6kp9vl4cgxxszw2k6gmhjz88hx92aijv7s93wz";
+       }
+     else throw "Flash Player is not supported on this platform";
+ 
