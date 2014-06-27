@@ -1,16 +1,17 @@
-From: "bluescreen303" <bluescreen303@users.noreply.github.com>
+From: "nmikhailov" <nmikhailov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Default firewall drops Chromecast packets
-Date: Fri, 27 Jun 2014 17:03:49 +0000
-Message-ID: <3107.c47374732@nixpkgs.nixlore.dev>
-In-Reply-To: <3107@nixpkgs.nixlore.dev>
-References: <3107@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] OpenSpades: Initial 0.0.12
+Date: Fri, 27 Jun 2014 19:19:25 +0000
+Message-ID: <3109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3107#issuecomment-47374732
-X-GitHub-Login: bluescreen303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3109
+X-GitHub-Login: nmikhailov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for multicast, you can just allow 
--s 224.0.0.0/24 -j nixos-fw-accept
+New package OpenSpades 0.0.12 - OpenSpades is a clone of Voxlap Ace of Spades 0.75
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3109
+base-commit: 63aff93c9b0711255c05261f5935af9d06b23c08
