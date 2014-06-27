@@ -1,15 +1,17 @@
-From: "rbvermaa" <rbvermaa@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix network-manager-applet startup issue
-Date: Fri, 27 Jun 2014 08:23:20 +0000
-Message-ID: <3099.merged.1403857400@nixpkgs.nixlore.dev>
-In-Reply-To: <3099@nixpkgs.nixlore.dev>
-References: <3099@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/pam: make pam_loginuid optional if in container
+Date: Fri, 27 Jun 2014 09:03:01 +0000
+Message-ID: <3104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3099
-X-GitHub-Login: rbvermaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3104
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-14.04 as a8f6601fc63336eec82189b1568e4a47c6b67205.
+This is needed if `audit_control` is not dropped in container, like in `libcontainer` in `docker`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3104
+base-commit: a229294c130f471afa3333d9679466688b3923d8
