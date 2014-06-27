@@ -1,24 +1,18 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] EDIT: nixos/stage-2-init: add systemdFlags option
-Date: Fri, 27 Jun 2014 14:52:33 +0000
-Message-ID: <3105.c47354737@nixpkgs.nixlore.dev>
-In-Reply-To: <3105@nixpkgs.nixlore.dev>
-References: <3105@nixpkgs.nixlore.dev>
+Subject: Default firewall drops Chromecast packets
+Date: Fri, 27 Jun 2014 15:40:47 +0000
+Message-ID: <3107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3105#issuecomment-47354737
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3107
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a backtrace from gdb:
+See http://askubuntu.com/a/326224/177448 , basically chromecast needs multicast udp packets allowed in from the local network.
 
-```
-(gdb) bt
-#0  0x00007ff44f7e3d10 in __pause_nocancel () from /nix/store/94n64qy99ja0vgbkf675nyk39g9b978n-glibc-2.19/lib/libpthread.so.0
-#1  0x000000000048595d in freeze ()
-#2  0x000000000049aa2e in main ()
-```
+The rule being proposed is `iptables -I INPUT -p udp -m udp --dport 32768:61000 -j ACCEPT` but that doesn't limit to local network. A smarter rule would be nice but with mobile devices the network can change without the firewall rules changing and there doesn't seem to be a way to ask iptables to allow only from local networks.
 
-EDIT: I also reported this bug upstream to docker, https://github.com/dotcloud/docker/issues/6730
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/3107
