@@ -1,35 +1,30 @@
 From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] EDIT: nixos/stage-2-init: add systemdFlags option
-Date: Fri, 27 Jun 2014 12:58:31 +0000
-Message-ID: <3105.c47340265@nixpkgs.nixlore.dev>
-In-Reply-To: <3105@nixpkgs.nixlore.dev>
-References: <3105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd: add upstreamSystemWants option
+Date: Fri, 27 Jun 2014 13:00:27 +0000
+Message-ID: <3106.c47340422@nixpkgs.nixlore.dev>
+In-Reply-To: <3106@nixpkgs.nixlore.dev>
+References: <3106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3105#issuecomment-47340265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3106#issuecomment-47340422
 X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well it does not work if i remove this option, if i run docker in
-privileged mode it works, but whole point of running containers is not
-droping all the provileges. How about adding extraSystemdOptions to
-stage-2-init?
+It's not problem only the failure(well yeah mounting of few kernel
+filesystems fails), it's just that i don't want to start everything in
+lightweight docker containers. More speciffically i don't need sysinit
+target.
 
-On Fri, Jun 27, 2014 at 2:55 PM, Eelco Dolstra notifications@github.com
+On Fri, Jun 27, 2014 at 2:57 PM, Eelco Dolstra notifications@github.com
 wrote:
 
-> Doesn't docker run containers in a private PID namespace?
-> 
-> The systemd manpage suggests you shouldn't use this option:
-> 
-> These options are hence of little use except for debugging. Note that it is not supported booting and maintaining a full system with systemd running
-> in --system mode, but PID not 1. In practice, passing --system explicitly is only useful in conjunction with --test.
+> What exactly fails? I don't want to add options to work around bugs.
 > 
 > —
 > Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/pull/3105#issuecomment-47339988.
+> https://github.com/NixOS/nixpkgs/pull/3106#issuecomment-47340157.
 
 ## 
 
