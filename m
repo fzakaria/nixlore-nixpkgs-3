@@ -1,46 +1,20 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Allow boot in subdirectory of a partition (working, asking for agreement)
-Date: Sat, 28 Jun 2014 15:47:51 +0000
-Message-ID: <3111@nixpkgs.nixlore.dev>
+Subject: cabal.mkDerivation shouldn't copy over dist/
+Date: Sat, 28 Jun 2014 16:43:01 +0000
+Message-ID: <3112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3111
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3112
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My use case is that I have a debian desktop, but I want to try out nixos natively, straight from boot without changing the partition layout.
-What I did is installing nixos into /nixos (to make this happen I have bind mounted /nixos to /mnt).
+If we have `dist` in a Haskell project that nix copies over to the store, it won't properly re-build  and in the end the we end up with a `dist` directory that was there at copy time rather than the one created during package building.
 
-In the following example I'm using /dev/sda6.
-In configuration.nix:
+This means that if you have `dist` and are depending on a project from source, you'll be in for a nasty surprise when the library stops to update even though it looks like the changes are being picked up by nix. See [this gmane thread](http://permalink.gmane.org/gmane.linux.distributions.nixos/13486) for some details and instruction to reproduce.
 
-```
-  fileSystems."/" =
-    { device = "/dev/myrealroot/nixos";
-      fsType = "none";
-      options = "bind";
-    };
-
-  boot.initrd.postDeviceCommands = ''
-    mkdir -p /dev/myrealroot
-    echo "/dev/sda6 /dev/myrealroot ext4 defaults,relatime" >> /etc/fstab
-    mount /dev/myrealroot
-  '';
-```
-
-To `nixos-install` there's a little problem, I want to generate grub files under /nixos/boot but I don't want to install grub anywhere.
-I run `nixos-install` twice, the first time I enable grub to install in /dev/null, so that the initrd gets generated then fail at grub-install.
-The second time I disable grub to make `nixos-install` success.
-
-Now boot your system, enter grub shell and type `configfile (hd0,msdos6)/nixos/boot/grub/grub.cfg`.
-Edit the grub line and change ONLY two lines, the vmlinuz and the initrd to point to `/nixos/nix/store/...` instead of `/nix/store`.
-Boot!
-
-As you can see, there are very few changes to make this happen, and I think it's an invaluable thing to have in nixos to allow users to install it easily and test it for real, without doing any backup or changing the partition layout.
-
-Now I'd like to work on this issue by adding a `boot.rootSubdir` option, which adds the few missing stuff to make this happen. If you agree with having this feature, I'm going deep, @edolstra .
+The best fix I can think of is to never copy or delete straight away the `dist` directory so that cabal can recreate it during build. Forcing recompilation or anything of the sort is sub-par as then we have space loss by copying over useless object files and whatnot.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/3111
+GitHub: https://github.com/NixOS/nixpkgs/issues/3112
