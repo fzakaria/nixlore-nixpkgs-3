@@ -1,20 +1,26 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cabal.mkDerivation shouldn't copy over dist/
-Date: Sat, 28 Jun 2014 16:43:01 +0000
-Message-ID: <3112@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cabal builder: clean dist and other special files
+Date: Sat, 28 Jun 2014 17:36:56 +0000
+Message-ID: <3113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3112
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3113
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If we have `dist` in a Haskell project that nix copies over to the store, it won't properly re-build  and in the end the we end up with a `dist` directory that was there at copy time rather than the one created during package building.
+Before, if we have a dist directory in a Haskell project that nix copies over to
+the store, the cabal builder didn't properly rebuilt because all the
+file modification dates were changed.
 
-This means that if you have `dist` and are depending on a project from source, you'll be in for a nasty surprise when the library stops to update even though it looks like the changes are being picked up by nix. See [this gmane thread](http://permalink.gmane.org/gmane.linux.distributions.nixos/13486) for some details and instruction to reproduce.
+Now we filter the dist directory before we copy it to the store and also
+run cabal clean prior to building. The clean is required in the case
+were `src` isn't a path but a string, because filterSource refuses to
+work in that case.
 
-The best fix I can think of is to never copy or delete straight away the `dist` directory so that cabal can recreate it during build. Forcing recompilation or anything of the sort is sub-par as then we have space loss by copying over useless object files and whatnot.
+Fixes NixOS/nixpkgs#3112
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/3112
+GitHub: https://github.com/NixOS/nixpkgs/pull/3113
+base-commit: bf610b79ff00c0ab09b43dd2fd9a1a3aaa8af9b8
