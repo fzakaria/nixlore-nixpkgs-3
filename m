@@ -1,53 +1,30 @@
-From: "Kosyrev Serge" <_deepfire@feelingofgreen.ru>
+From: "tcpip4000" <tcpip4000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.Yampa: new expression
-Date: Sun, 29 Jun 2014 19:40:57 +0000
-Message-ID: <3133.patch.3ee00efbab1f@nixpkgs.nixlore.dev>
-In-Reply-To: <3133@nixpkgs.nixlore.dev>
-References: <3133@nixpkgs.nixlore.dev>
+Subject: django project error
+Date: Sun, 29 Jun 2014 22:36:59 +0000
+Message-ID: <3134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3133/commits/3ee00efbab1fb3970268ee7b8d441eb13d07e4b3
-X-GitHub-Login: deepfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3134
+X-GitHub-Login: tcpip4000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/haskell/Yampa/default.nix            | 14 ++++++++++++++
- pkgs/top-level/haskell-packages.nix                |  2 ++
- 2 files changed, 16 insertions(+)
- create mode 100644 pkgs/development/libraries/haskell/Yampa/default.nix
+Hi,
 
-diff --git a/pkgs/development/libraries/haskell/Yampa/default.nix b/pkgs/development/libraries/haskell/Yampa/default.nix
-new file mode 100644
-index 000000000000..7d941101eb36
---- /dev/null
-+++ b/pkgs/development/libraries/haskell/Yampa/default.nix
-@@ -0,0 +1,14 @@
-+{ cabal, random }:
-+
-+cabal.mkDerivation (self: {
-+  pname = "Yampa";
-+  version = "0.9.5";
-+  sha256 = "0r6fm2ccls7gbc5s0vbrzrqv6marnzlzc7zr4afkgfk9jsqfmqjh";
-+  buildDepends = [ random ];
-+  meta = {
-+    homepage = "http://www.haskell.org/haskellwiki/Yampa";
-+    description = "Library for programming hybrid systems";
-+    license = self.stdenv.lib.licenses.bsd3;
-+    platforms = self.ghc.meta.platforms;
-+  };
-+})
-diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index c9071817a53a..72f2ffd2770d 100644
---- a/pkgs/top-level/haskell-packages.nix
-+++ b/pkgs/top-level/haskell-packages.nix
-@@ -2565,6 +2565,8 @@ self : let callPackage = x : y : modifyPrio (newScope self x y); in
- 
-   xssSanitize = callPackage ../development/libraries/haskell/xss-sanitize {};
- 
-+  Yampa = callPackage ../development/libraries/haskell/Yampa {};
-+
-   yaml = callPackage ../development/libraries/haskell/yaml {};
- 
-   yamlLight = callPackage ../development/libraries/haskell/yaml-light {};
+I installed python 2.7 and django 1.5 in my env and then enabled it; but when creating a django project with:
+
+> django-admin.py startproject myproj
+
+And then using the manage.py script and error shows up:
+
+django15:[ertech@sun:~/src/django15]$ python manage.py syncdb
+  File "manage.py", line 2
+    export PYTHONPATH=/nix/store/zifyk2dnph7a207dhmh4rdlw4x422alj-python2.7-Django-1.5.6/lib/python2.7/site-packages:/nix/store/bkvj4jmza28img8b688myq9b2la2q9ww-python-recursive-pth-loader-1.0/lib/python2.7/site-packages:/nix/store/ic4y16hjifcc7wdnd8hnpqbnwzy2vj9m-python2.7-setuptools-2.1/lib/python2.7/site-packages${PYTHONPATH:+:}$PYTHONPATH
+                    ^
+SyntaxError: invalid syntax
+
+Looks like the python script have bash code.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/3134
