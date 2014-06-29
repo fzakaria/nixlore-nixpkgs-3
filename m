@@ -1,17 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "tailhook" <tailhook@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cut off nixpkgs history
-Date: Sun, 29 Jun 2014 11:54:52 +0000
-Message-ID: <3126.c47452440@nixpkgs.nixlore.dev>
-In-Reply-To: <3126@nixpkgs.nixlore.dev>
-References: <3126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add `NIX_MYENV_NAME` environment variable in `myEnvFun`
+Date: Sun, 29 Jun 2014 12:48:10 +0000
+Message-ID: <3127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3126#issuecomment-47452440
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3127
+X-GitHub-Login: tailhook
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For me `du .git` shows 100 MB, which doesn't seem so big.
+This allows me to customize `PS1` still displaying name of environment.
 
-_That stackoverflow link is exactly what I wanted to point out._
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3127
+base-commit: a278c3dfa80a514bd25f46350568c4a8ddb373dc
