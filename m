@@ -1,15 +1,32 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "CRogers" <CRogers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cabal.mkDerivation shouldn't copy over dist/
-Date: Sun, 29 Jun 2014 14:57:08 +0000
-Message-ID: <3112.c47457053@nixpkgs.nixlore.dev>
-In-Reply-To: <3112@nixpkgs.nixlore.dev>
-References: <3112@nixpkgs.nixlore.dev>
+Subject: Minimal GHC 7.8.2 nix expression fails on OS X (hscolour has problems)
+Date: Sun, 29 Jun 2014 14:59:57 +0000
+Message-ID: <3129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3112#issuecomment-47457053
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3129
+X-GitHub-Login: CRogers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I agree, but I feel that mkDerivation could be catching this (such as in PR #3113) to prevent such gotchas to begin with. It's open to discussion of course.
+The minimal GHC 7.8.2 nix expression:
+```
+{ pkgs ? (import <nixpkgs> {})
+, haskellPackages ? pkgs.haskellPackages_ghc782
+}:
+
+haskellPackages.cabal.mkDerivation (self: {
+  pname = "test";
+  version = "0.1.0.0";
+  src = ./.;
+  isLibrary = false;
+  isExecutable = true;
+})
+```
+Fails with this output: http://pastebin.com/htBqFH3L when running `nix-shell --pure`. A repo with file in is at https://github.com/CRogers/nixtest.
+
+After discussing this on the irc channel, this can be fixed by adding `hyperlinkSource = false` in the expression.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/3129
