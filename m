@@ -1,15 +1,34 @@
-From: "ocharles" <ocharles@users.noreply.github.com>
+From: "bluescreen303" <bluescreen303@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cabal.mkDerivation shouldn't copy over dist/
-Date: Sun, 29 Jun 2014 14:33:16 +0000
-Message-ID: <3112.c47456381@nixpkgs.nixlore.dev>
-In-Reply-To: <3112@nixpkgs.nixlore.dev>
-References: <3112@nixpkgs.nixlore.dev>
+Subject: Re: Cut off nixpkgs history
+Date: Sun, 29 Jun 2014 14:33:21 +0000
+Message-ID: <3126.c47456384@nixpkgs.nixlore.dev>
+In-Reply-To: <3126@nixpkgs.nixlore.dev>
+References: <3126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3112#issuecomment-47456381
-X-GitHub-Login: ocharles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3126#issuecomment-47456384
+X-GitHub-Login: bluescreen303
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One could argue this is up to you - there is `builtins.filterTree` or something which can be used to filter out certain files. If you're doing `src = ./.` then you're saying "this package requires _everything_ in this directory to build", but you really mean "this package requires everything except `dist/`".
+This is fully supported as of git 1.9 and 2.0
+Op 29 jun. 2014 15:45 schreef "lethalman" notifications@github.com:
+
+> IIRC you can't push with --depth.
+>
+> On Sun, Jun 29, 2014 at 1:30 PM, aszlig notifications@github.com wrote:
+>
+> > What about using git clone --depth <n>?
+> >
+> > —
+> > Reply to this email directly or view it on GitHub
+> > https://github.com/NixOS/nixpkgs/issues/3126#issuecomment-47451984.
+>
+> ##
+>
+> www.debian.org - The Universal Operating System
+>
+> —
+> Reply to this email directly or view it on GitHub
+> https://github.com/NixOS/nixpkgs/issues/3126#issuecomment-47454923.
