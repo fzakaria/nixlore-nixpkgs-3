@@ -1,32 +1,20 @@
-From: "CRogers" <CRogers@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Minimal GHC 7.8.2 nix expression fails on OS X (hscolour has problems)
-Date: Sun, 29 Jun 2014 14:59:57 +0000
-Message-ID: <3129@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Monero
+Date: Sun, 29 Jun 2014 16:25:22 +0000
+Message-ID: <3130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3129
-X-GitHub-Login: CRogers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3130
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The minimal GHC 7.8.2 nix expression:
-```
-{ pkgs ? (import <nixpkgs> {})
-, haskellPackages ? pkgs.haskellPackages_ghc782
-}:
+Monero (XMR) is a new coin using the CryptoNote protocol and is not a descendent of Bitcoin. It features strong anonymity and a memory-hard proof of work.
+Bitmonero is the reference daemon and wallet. Cpuminer-multi is the pool miner.
 
-haskellPackages.cabal.mkDerivation (self: {
-  pname = "test";
-  version = "0.1.0.0";
-  src = ./.;
-  isLibrary = false;
-  isExecutable = true;
-})
-```
-Fails with this output: http://pastebin.com/htBqFH3L when running `nix-shell --pure`. A repo with file in is at https://github.com/CRogers/nixtest.
-
-After discussing this on the irc channel, this can be fixed by adding `hyperlinkSource = false` in the expression.
+http://monero.cc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/3129
+GitHub: https://github.com/NixOS/nixpkgs/pull/3130
+base-commit: a278c3dfa80a514bd25f46350568c4a8ddb373dc
