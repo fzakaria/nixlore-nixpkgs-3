@@ -1,15 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "CRogers" <CRogers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] jailbreak pipes-aeson which depends on pipes-bytestring == 2.0.* which i...
-Date: Mon, 30 Jun 2014 13:55:33 +0000
-Message-ID: <3088.merged.1404136533@nixpkgs.nixlore.dev>
-In-Reply-To: <3088@nixpkgs.nixlore.dev>
-References: <3088@nixpkgs.nixlore.dev>
+Subject: Re: Minimal GHC 7.8.2 nix expression fails on OS X (hscolour has problems)
+Date: Mon, 30 Jun 2014 14:00:16 +0000
+Message-ID: <3129.c47534556@nixpkgs.nixlore.dev>
+In-Reply-To: <3129@nixpkgs.nixlore.dev>
+References: <3129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3088
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3129#issuecomment-47534556
+X-GitHub-Login: CRogers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2af20dbacff1d2fe5e7fee901d8428d91773b832.
+Is `nix-shell` is trying to access my global GHC/haddock install? If so that seems dodgy - it seems to me it should probably be using nix to get an appropriate version?
+
+Edit: I see it's getting it from nix.
