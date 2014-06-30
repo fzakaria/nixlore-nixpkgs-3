@@ -1,17 +1,17 @@
-From: "CRogers" <CRogers@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Minimal GHC 7.8.2 nix expression fails on OS X (hscolour has problems)
-Date: Mon, 30 Jun 2014 14:00:16 +0000
-Message-ID: <3129.c47534556@nixpkgs.nixlore.dev>
-In-Reply-To: <3129@nixpkgs.nixlore.dev>
-References: <3129@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Source missing fixes
+Date: Mon, 30 Jun 2014 14:13:06 +0000
+Message-ID: <3144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3129#issuecomment-47534556
-X-GitHub-Login: CRogers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3144
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is `nix-shell` is trying to access my global GHC/haddock install? If so that seems dodgy - it seems to me it should probably be using nix to get an appropriate version?
+I was building from master and these derivations failed to build because their sources were offline. I tracked them down elsewhere.
 
-Edit: I see it's getting it from nix.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3144
+base-commit: 2af20dbacff1d2fe5e7fee901d8428d91773b832
