@@ -1,16 +1,21 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "errge" <errge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polipo: update to 1.1.1, nixos service module
-Date: Mon, 30 Jun 2014 08:34:37 +0000
-Message-ID: <2766.c47506891@nixpkgs.nixlore.dev>
-In-Reply-To: <2766@nixpkgs.nixlore.dev>
-References: <2766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix nixos-rebuild.sh to depend on Nix
+Date: Mon, 30 Jun 2014 08:37:33 +0000
+Message-ID: <2888.c47507144@nixpkgs.nixlore.dev>
+In-Reply-To: <2888@nixpkgs.nixlore.dev>
+References: <2888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2766#issuecomment-47506891
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2888#issuecomment-47507144
+X-GitHub-Login: errge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How about just picking random uids instead of the next available? Same
-thing, less conflicts...
+I still don't undestand the issue.  You build the new nix with the new store structure and then build the new nixos-rebuild depending on this new nix.  And then you call the new nixos-rebuild to rebuild the whole system with the new structure.  No need to hack around with dynamic variables like PATH.
+
+Am I still missing something?
+
+If you really insist and that's the cost of merging, I can change the patch to have an env var to override this new behavior, but I think this is unnecessary.  On the other hand, not very detrimental, because this is an isolated part of the whole system and the extra complexity that is being introduced will not wave through the whole stuff.
+
+My point of view: the 64-bit -> 32-bit downgrade unfortunately happened to me, it's not just a theoretical possibility.  It's tricky, because I didn't notice it right away, just days later when I wanted to compile something explicitly for 64-bit and realized that I'm on 32-bit for some reason.  It was kind of hard to figure out what happened. :)
