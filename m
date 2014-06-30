@@ -1,15 +1,15 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/40] Preview: deterministic build
-Date: Sun, 29 Jun 2014 01:47:11 +0000
-Message-ID: <2281.c47443480@nixpkgs.nixlore.dev>
-In-Reply-To: <2281@nixpkgs.nixlore.dev>
-References: <2281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: make several kernel common-config options optional
+Date: Mon, 30 Jun 2014 05:01:08 +0000
+Message-ID: <2213.merged.1404104468@nixpkgs.nixlore.dev>
+In-Reply-To: <2213@nixpkgs.nixlore.dev>
+References: <2213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2281#issuecomment-47443480
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2213
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alexanderkjeldaas I'm going to begin merging some of this work into HEAD soon. I'm probably not going to merge everything in one go, so feel free to rebase this when you get a chance. I'll update with what I've pushed upstream.
+Merged into master as 0ecfc6cb49d80451f8944913ff51b55ca2151430.
