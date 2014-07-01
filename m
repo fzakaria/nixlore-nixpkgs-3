@@ -1,51 +1,29 @@
-From: =?utf-8?q?=E5=AE=8B=E6=96=87=E6=AD=A6?= <iyzsong@gmail.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] add python-discid, a binding of libdiscid by MusicBrainz
-Date: Tue, 01 Jul 2014 01:01:53 +0000
-Message-ID: <3149.patch.bc53465f7666@nixpkgs.nixlore.dev>
-In-Reply-To: <3149@nixpkgs.nixlore.dev>
-References: <3149@nixpkgs.nixlore.dev>
+Subject: Re: Installing ZFS on the initial boot
+Date: Tue, 01 Jul 2014 01:25:41 +0000
+Message-ID: <3125.c47607386@nixpkgs.nixlore.dev>
+In-Reply-To: <3125@nixpkgs.nixlore.dev>
+References: <3125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3149/commits/bc53465f766664b4956138ab234995f2a1d3b08f
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3125#issuecomment-47607386
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 22 ++++++++++++++++++++++
- 1 file changed, 22 insertions(+)
+So I ran through your instructions @wizeman, it seems to all work. However on bootup I can see that there's an error.
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 17b36a887e0a..2db19dbdf8bc 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -67,6 +67,28 @@ rec {
-     inherit python;
-   };
- 
-+  discid = buildPythonPackage rec {
-+    name = "discid-1.1.0";
-+
-+    meta = with stdenv.lib; {
-+      description = "Python binding of libdiscid";
-+      homepage    = "https://python-discid.readthedocs.org/";
-+      license     = licenses.lgpl3Plus;
-+      platforms   = platforms.linux;
-+      maintainer  = with maintainers; [ iyzsong ];
-+    };
-+
-+    src = fetchurl {
-+      url = "https://pypi.python.org/packages/source/d/discid/${name}.tar.gz";
-+      md5 = "2ad2141452dd10b03ad96ccdad075235";
-+    };
-+
-+    patchPhase = ''
-+      substituteInPlace discid/libdiscid.py \
-+        --replace '_open_library(_LIB_NAME)' "_open_library('${pkgs.libdiscid}/lib/libdiscid.so.0')"
-+    '';
-+  };
-+
-   ipython = import ../shells/ipython {
-     inherit (pkgs) stdenv fetchurl sip pyqt4;
-     inherit buildPythonPackage pythonPackages;
+It asks me to run: `systemctl status zfs-mount.service`.
+
+I run it and it gives me this (this is after everything is setup and I'm booting off hardisk with a ZFS root):
+
+![screenshot at 11-20-51](https://cloud.githubusercontent.com/assets/640797/3438035/4d0f98fc-00be-11e4-89a5-993aad2a75a5.png)
+
+So why is ZFS still failing to mount things? The error message is:
+
+```
+nixos zfs [1275]: cannot mount '/': directory is not empty
+nixos systemd[1]: zfs-mount.service: main process exited, code=exited, status=1/FAILURE
+nixos systemd[1]: Failed to start Mount ZFS Volumes
+```
