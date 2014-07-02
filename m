@@ -1,15 +1,17 @@
-From: "christianlask" <christianlask@users.noreply.github.com>
+From: "doublec" <doublec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Merge remote-tracking branch 'upstream/master'
-Date: Tue, 01 Jul 2014 23:44:00 +0000
-Message-ID: <3154.patch.9759372476c7@nixpkgs.nixlore.dev>
-In-Reply-To: <3154@nixpkgs.nixlore.dev>
-References: <3154@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add inferno, a distributed cross-platform hosted OS
+Date: Wed, 02 Jul 2014 02:01:19 +0000
+Message-ID: <3155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3154/commits/9759372476c73b427ac9a86ab11f926d30a45349
-X-GitHub-Login: christianlask
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3155
+X-GitHub-Login: doublec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 9759372476c73b427ac9a86ab11f926d30a45349 is a merge and has no patch of its own.]
+Adds the [Inferno OS](http://inferno-os.org/). An `inferno` command is added to start inferno with a copy of Inferno's runtime setup correctly for the user in `$XDG_DATA_HOME/inferno`. The command line shell can be used or the windowing runtime executed with `wm/wm wm/login -u username`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3155
+base-commit: f666bf4ddf3f5f50cad6e17907dae53d545444d0
