@@ -1,20 +1,15 @@
-From: "christianlask" <christianlask@users.noreply.github.com>
+From: "ocharles" <ocharles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: zfs: '$out/lib/udev/vdev_id -d sdc': No such file or directory
-Date: Wed, 02 Jul 2014 07:15:23 +0000
-Message-ID: <3161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update haskell-http-kit to version 0.5.1
+Date: Wed, 02 Jul 2014 09:54:23 +0000
+Message-ID: <3159.merged.1404294863@nixpkgs.nixlore.dev>
+In-Reply-To: <3159@nixpkgs.nixlore.dev>
+References: <3159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3161
-X-GitHub-Login: christianlask
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3159
+X-GitHub-Login: ocharles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I plugged in my backup disk and got the following error message:
-
-`systemd-udevd[5256]: failed to execute '/nix/store/8cy1h04vqmh6nv34ki6z9sy2xvk5ky5d-systemd-212/lib/udev/$out/lib/udev/vdev_id' '$out/lib/udev/vdev_id -d sdc': No such file or directory`
-
-@wizeman, you are the maintainer of the `zfs` package, right? The path seems to be set in line 25. Why is it failing? I am running a NixOS build from the git repo with kernel `3.15.3`.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/3161
+Merged into master as 7d65ce7f37399f18b7f626e1ae90637a55aa31fc.
