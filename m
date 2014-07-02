@@ -1,15 +1,15 @@
-From: "alexanderkjeldaas" <alexanderkjeldaas@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/40] Preview: deterministic build
-Date: Tue, 01 Jul 2014 21:29:56 +0000
-Message-ID: <2281.c47712261@nixpkgs.nixlore.dev>
-In-Reply-To: <2281@nixpkgs.nixlore.dev>
-References: <2281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Module system tweaks
+Date: Wed, 02 Jul 2014 16:15:57 +0000
+Message-ID: <2540.c47797798@nixpkgs.nixlore.dev>
+In-Reply-To: <2540@nixpkgs.nixlore.dev>
+References: <2540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2281#issuecomment-47712261
-X-GitHub-Login: alexanderkjeldaas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2540#issuecomment-47797798
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've added a minor fix for python 2.7.7 that I forgot to cherry-pick from my internal branch.
+Could you push all those `pkgs.lib -> lib` changes to master and rebase? That will make this PR a bit easier to review.
