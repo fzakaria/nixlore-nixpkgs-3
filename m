@@ -1,51 +1,84 @@
 From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] radvd: Upsate 1.8.1 -> 2.5
-Date: Wed, 02 Jul 2014 05:47:13 +0000
-Message-ID: <3158.patch.4da69cb7da73@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/radvd: Convert to a systemd unit
+Date: Wed, 02 Jul 2014 05:47:14 +0000
+Message-ID: <3158.patch.aa77fe0fb0f2@nixpkgs.nixlore.dev>
 In-Reply-To: <3158@nixpkgs.nixlore.dev>
 References: <3158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3158/commits/4da69cb7da731b2728edfa11ee758dff8f459b3e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3158/commits/aa77fe0fb0f2b6636a57fd2ced4afd6636b4c1e1
 X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Additionally, remove the automatic initialization of the ipv6 forwarding
+sysctl as this should be handled by the end user. This really should not
+be an issue as most people running radvd are likely forwarding ipv6
+packets.
 ---
- pkgs/tools/networking/radvd/default.nix | 20 ++++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
+ nixos/modules/misc/ids.nix                  |  1 +
+ nixos/modules/services/networking/radvd.nix | 32 +++++++++++++--------
+ 2 files changed, 21 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/tools/networking/radvd/default.nix b/pkgs/tools/networking/radvd/default.nix
-index 14d0d99119dc..e74106ec67f4 100644
---- a/pkgs/tools/networking/radvd/default.nix
-+++ b/pkgs/tools/networking/radvd/default.nix
-@@ -1,16 +1,20 @@
--{ stdenv, fetchurl, bison, flex }:
-+{ stdenv, fetchurl, pkgconfig, libdaemon, bison, flex, check }:
+diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+index 98f1b52aba41..99a33f68735c 100644
+--- a/nixos/modules/misc/ids.nix
++++ b/nixos/modules/misc/ids.nix
+@@ -146,6 +146,7 @@
+       neo4j = 136;
+       riemann = 137;
+       riemanndash = 138;
++      radvd = 139;
  
- stdenv.mkDerivation rec {
--  name = "radvd-1.8.1";
-+  name = "radvd-2.5";
-   
-   src = fetchurl {
--    url = "http://www.litech.org/radvd/dist/${name}.tar.gz";
--    sha256 = "1sg3halppbz3vwr88lbcdv7mndzwl4nkqnrafkyf2a248wwz2cbc";
-+    url = "http://www.litech.org/radvd/dist/${name}.tar.xz";
-+    sha256 = "0hsa647l236q9rhrwjb44xqmjfz4fxzcixlbf2chk4lzh8lzwjp0";
+       # When adding a uid, make sure it doesn't match an existing gid. And don't use uids above 399!
+ 
+diff --git a/nixos/modules/services/networking/radvd.nix b/nixos/modules/services/networking/radvd.nix
+index 08762c9c8372..0199502163a3 100644
+--- a/nixos/modules/services/networking/radvd.nix
++++ b/nixos/modules/services/networking/radvd.nix
+@@ -52,24 +52,32 @@ in
+ 
+   config = mkIf cfg.enable {
+ 
+-    environment.systemPackages = [ pkgs.radvd ];
++    users.extraUsers.radvd =
++      { uid = config.ids.uids.radvd;
++        description = "Router Advertisement Daemon User";
++      };
+ 
+-    jobs.radvd =
++    systemd.services.radvd =
+       { description = "IPv6 Router Advertisement Daemon";
+ 
+-        startOn = "started network-interfaces";
++        wantedBy = [ "multi-user.target" ];
++
++        after = [ "network.target" ];
+ 
+-        preStart =
+-          ''
+-            # !!! Radvd only works if IPv6 forwarding is enabled.  But
+-            # this should probably be done somewhere else (and not
+-            # necessarily for all interfaces).
+-            echo 1 > /proc/sys/net/ipv6/conf/all/forwarding
+-          '';
++        path = [ pkgs.radvd ];
+ 
+-        exec = "${pkgs.radvd}/sbin/radvd -m syslog -s -C ${confFile}";
++        preStart = ''
++          mkdir -m 755 -p /run/radvd
++          chown radvd /run/radvd
++        '';
+ 
+-        daemonType = "fork";
++        serviceConfig =
++          { ExecStart = "@${pkgs.radvd}/sbin/radvd radvd"
++              + " -p /run/radvd/radvd.pid -m syslog -u radvd -C ${confFile}";
++            Restart = "always";
++            Type = "forking";
++            PIDFile = "/run/radvd/radvd.pid";
++          };
+       };
+ 
    };
- 
--  buildInputs = [ bison flex ];
-+  buildInputs = [ pkgconfig libdaemon bison flex check ];
- 
--  meta.homepage = http://www.litech.org/radvd/;
--  meta.description = "IPv6 Router Advertisement Daemon";
--  meta.platforms = stdenv.lib.platforms.linux;
-+  meta = with stdenv.lib; {
-+    homepage = http://www.litech.org/radvd/;
-+    description = "IPv6 Router Advertisement Daemon";
-+    platforms = platforms.linux;
-+    license = licenses.bsdOriginal;
-+    maintainers = with maintainers; [ wkennington ];
-+  };
- }
