@@ -1,18 +1,21 @@
-From: "flosse" <flosse@users.noreply.github.com>
+From: "tailhook" <tailhook@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] use wrapper to set LUA_PATH variable to fix #3036
-Date: Wed, 02 Jul 2014 22:58:26 +0000
-Message-ID: <3137.c47847878@nixpkgs.nixlore.dev>
-In-Reply-To: <3137@nixpkgs.nixlore.dev>
-References: <3137@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dnsmasq: upgrade to 2.71, fixed dnsmasq module
+Date: Wed, 02 Jul 2014 23:21:47 +0000
+Message-ID: <3167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3137#issuecomment-47847878
-X-GitHub-Login: flosse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3167
+X-GitHub-Login: tailhook
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looping over the profiles is working:
-https://github.com/flosse/nixpkgs/commit/7ac69f42ca6d6513db0b6baa409946c1deec07fe
+- The module now has systemd config
+- Add resolveLocalQueries option which sets up it as a dns server for
+  local host (including reasonable setup of resolvconf)
+- Add "dnsmasq" user for running daemon
+- Enabled dbus and dnssec support for the package
 
-But by doing this means all libs were found even if they weren't installed explicitly. Aren't there any variables like `$CURRENT_PROFILE`? so that `system` and `default` wouldn't cause problems?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3167
+base-commit: 795ae344e35742bc55454643d7479072c622553c
