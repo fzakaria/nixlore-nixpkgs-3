@@ -1,21 +1,21 @@
-From: "hellertime" <hellertime@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add Thrift-0.6.0.1
-Date: Thu, 03 Jul 2014 01:03:56 +0000
-Message-ID: <3157.c47855933@nixpkgs.nixlore.dev>
-In-Reply-To: <3157@nixpkgs.nixlore.dev>
-References: <3157@nixpkgs.nixlore.dev>
+Subject: Re: Installing ZFS on the initial boot
+Date: Thu, 03 Jul 2014 01:37:22 +0000
+Message-ID: <3125.c47857750@nixpkgs.nixlore.dev>
+In-Reply-To: <3125@nixpkgs.nixlore.dev>
+References: <3125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3157#issuecomment-47855933
-X-GitHub-Login: hellertime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3125#issuecomment-47857750
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since I'm new to this. What is the process for seeing this merge available to the nix command line tools?
+Everytime I try using mdadm to RAID the `/boot` I name the metadisk `md0` instead of `md127` in your guide. However once I reboot, the `md0` disappears, and instead there's a `md127` inside `/dev`. Also `lsblk` shows md127 and no `md0`.
 
-``` sh
-nix-env -qaP\* | grep haskellPackages | grep Thrift
-```
+I read somewhere that md127 refers to a missing metadisk.
 
-Running that seems to indicate that the package isn't yet available to use. Is there a fixed release cycle?
+Are you seeing this? I just found it weird that in your guide, you actually named the metadisk as md127.
+
+Oh I think I might know why. It must be the fd00 thing.
