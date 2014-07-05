@@ -1,15 +1,18 @@
-From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Load ehci_hcd before ohci_hcd and uhci_hcd
-Date: Sat, 05 Jul 2014 20:05:54 +0000
-Message-ID: <3180.c48095274@nixpkgs.nixlore.dev>
-In-Reply-To: <3180@nixpkgs.nixlore.dev>
-References: <3180@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] watchman: new package
+Date: Sat, 05 Jul 2014 20:38:04 +0000
+Message-ID: <3190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3180#issuecomment-48095274
-X-GitHub-Login: Mathnerd314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3190
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I switched to unstable + this branch, and indeed no warning appears. So I think it's ready to commit. (There were some other errors while booting but none looked obviously USB-related)
+This adds `watchman`, a CLI utility that watches files and takes action when
+they change.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3190
+base-commit: 1c1747be0d2c85c45ba13aa78b50ff62d7a80c3c
