@@ -1,15 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xfce4-xkb-plugin fails to find xkbcomp (via libxklavier)
-Date: Sun, 06 Jul 2014 15:57:47 +0000
-Message-ID: <3173.c48115410@nixpkgs.nixlore.dev>
-In-Reply-To: <3173@nixpkgs.nixlore.dev>
-References: <3173@nixpkgs.nixlore.dev>
+Subject: Linux kernel CVE-2014-4699
+Date: Sun, 06 Jul 2014 16:30:23 +0000
+Message-ID: <3196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3173#issuecomment-48115410
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3196
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can think of no way where explaining the thing is significantly simpler than doing it ;-)
+https://security-tracker.debian.org/tracker/CVE-2014-4699
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/3196
