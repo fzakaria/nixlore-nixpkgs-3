@@ -1,15 +1,15 @@
-From: "jgeerds" <jgeerds@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Packaging plasma-nm and its dependencies
-Date: Sun, 06 Jul 2014 17:10:50 +0000
-Message-ID: <3186.c48117294@nixpkgs.nixlore.dev>
-In-Reply-To: <3186@nixpkgs.nixlore.dev>
-References: <3186@nixpkgs.nixlore.dev>
+Subject: Re: GHC Static linking does not work
+Date: Sun, 06 Jul 2014 18:00:00 +0000
+Message-ID: <3193.c48118445@nixpkgs.nixlore.dev>
+In-Reply-To: <3193@nixpkgs.nixlore.dev>
+References: <3193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3186#issuecomment-48117294
-X-GitHub-Login: jgeerds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3193#issuecomment-48118445
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a great idea! I think in other distributions it is also the default network manager widget.
+Ah, I didn't notice. See #3194.
