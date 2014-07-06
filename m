@@ -1,19 +1,21 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "jgeerds" <jgeerds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] watchman: new package
-Date: Sun, 06 Jul 2014 20:39:49 +0000
-Message-ID: <3190.c48126384@nixpkgs.nixlore.dev>
-In-Reply-To: <3190@nixpkgs.nixlore.dev>
-References: <3190@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Packaging PyCharm IDE
+Date: Sun, 06 Jul 2014 20:58:30 +0000
+Message-ID: <3198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3190#issuecomment-48126384
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3198
+X-GitHub-Login: jgeerds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wmertens, are you thinking of `systemd.path` (http://www.freedesktop.org/software/systemd/man/systemd.path.html)? I'm not that familiar with either of these (so maybe I shouldn't say anything!), but their use-case seems a bit different. systemd is for services (although they can be one-off, short-running, whatever-services too), while watchman is a generic file monitor which can trigger actions when files change.
+PyCharm is great Python IDE based on Intellij IDEA. The packaging is almost the same as in Intellij. I've packaged also the older version because the current one has some annoying bugs (at least for me).
 
-I haven't studied how "imperatively" systemd can be used in NixOS, but watchman seems very easy to run "quick-and-dirty". See quickstart here: https://facebook.github.io/watchman/.
+If you have any questions or hints, please let me know.
 
-@cstrahan, what do you say?
+@edwtjo: Thank you very much for your work on packaging Intellij!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3198
+base-commit: 74d5d24ccc73c41e08ad7b3d499641aa1c0d9ea9
