@@ -1,21 +1,29 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd journal is no longer readable by users in "systemd-journal" group
-Date: Sun, 06 Jul 2014 08:11:20 +0000
-Message-ID: <2865.c48105721@nixpkgs.nixlore.dev>
-In-Reply-To: <2865@nixpkgs.nixlore.dev>
-References: <2865@nixpkgs.nixlore.dev>
+Subject: Re: Chromium plugins are broken
+Date: Sun, 06 Jul 2014 08:17:02 +0000
+Message-ID: <2799.c48105789@nixpkgs.nixlore.dev>
+In-Reply-To: <2799@nixpkgs.nixlore.dev>
+References: <2799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2865#issuecomment-48105721
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2799#issuecomment-48105789
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On my system (and therefore also on yours most likely), the files under
-`/var/log/journal` are owned by root:root.
+I'd avoid such magic. Rather report to the user that adobe flash can't be
+used with chromium, but there is pepper.
 
-Possibly helpful:
-http://lists.freedesktop.org/archives/systemd-devel/2014-March/017833.html
+On Sun, Jul 6, 2014 at 8:28 AM, wmertens notifications@github.com wrote:
 
-Looks like we need to set the permissions ourselves.
+> In fact, we could change the chromium wrapper to translate a request for
+> flash into the pepper plugin, and remove the NPAPI plugins.
+> 
+> —
+> Reply to this email directly or view it on GitHub
+> https://github.com/NixOS/nixpkgs/issues/2799#issuecomment-48104204.
+
+## 
+
+www.debian.org - The Universal Operating System
