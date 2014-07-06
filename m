@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jgeerds" <jgeerds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xfce4-xkb-plugin fails to find xkbcomp (via libxklavier)
-Date: Sun, 06 Jul 2014 16:31:22 +0000
-Message-ID: <3173.c48116277@nixpkgs.nixlore.dev>
-In-Reply-To: <3173@nixpkgs.nixlore.dev>
-References: <3173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Packaging plasma-nm and its dependencies
+Date: Sun, 06 Jul 2014 17:10:50 +0000
+Message-ID: <3186.c48117294@nixpkgs.nixlore.dev>
+In-Reply-To: <3186@nixpkgs.nixlore.dev>
+References: <3186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3173#issuecomment-48116277
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3186#issuecomment-48117294
+X-GitHub-Login: jgeerds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a fix for that problem now. @geraldus: would you also test it, including the maintenance update of that panel plugin? https://github.com/vcunat/nixpkgs/compare/p/xfce-xkb
+This is a great idea! I think in other distributions it is also the default network manager widget.
