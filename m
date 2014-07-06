@@ -1,17 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "wavewave" <wavewave@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] watchman: new package
-Date: Sun, 06 Jul 2014 19:53:42 +0000
-Message-ID: <3190.c48124180@nixpkgs.nixlore.dev>
-In-Reply-To: <3190@nixpkgs.nixlore.dev>
-References: <3190@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Haskell packages, hlibgit2, gitlib, gitlib-test, gitlib-libgit2
+Date: Sun, 06 Jul 2014 20:08:47 +0000
+Message-ID: <3197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3190#issuecomment-48124180
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3197
+X-GitHub-Login: wavewave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cstrahan, Yes, I think it should be removed. A PR would be nice.
+Low/high-level libraries for managing git repository. 
+hlibgit2 is FFI to the libgit2 library and gitlib is a general high-level library for git repo manipulation. 
+gitlib-libgit2 is using libgit2 (and hlibgit2) as a backend for low-level operation.
 
-When it is possible to specify config file at runtime, there is no need to make it (also) build-time configurable in the nix-expression (IMHO). Users (real users or a NixOS module) would most likely use $WATCHMAN_CONFIG_FILE instead of rebuilding the package anyway.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3197
+base-commit: 5e83d2b7abb285224581d2040e30905096a1432d
