@@ -1,15 +1,23 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Packaging PyCharm IDE
-Date: Mon, 07 Jul 2014 10:52:02 +0000
-Message-ID: <3198.c48164574@nixpkgs.nixlore.dev>
-In-Reply-To: <3198@nixpkgs.nixlore.dev>
-References: <3198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages: add ghcForStatic
+Date: Mon, 07 Jul 2014 11:46:01 +0000
+Message-ID: <3194.c48168537@nixpkgs.nixlore.dev>
+In-Reply-To: <3194@nixpkgs.nixlore.dev>
+References: <3194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3198#issuecomment-48164574
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3194#issuecomment-48168537
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry about that, I was/am AFK and on mobile. Anyway, it's a simple fix, which should only be a single line. You need to know that // is used to merge sets and that there is an example of it for sweethome3d in all-packages.
+Okay ... the following code snippet in `all-packages.nix` does the trick:
+
+```
+haskell = let pkgs_       = pkgs // { gmp = gmp.override { withStatic = true; }; };
+              callPackage = newScope pkgs_;
+          in callPackage ./haskell-defaults.nix { pkgs = pkgs_; inherit callPackage; };
+```
+
+I'm not sure whether it's a good idea for `haskell-defaults.nix` to take both `pkgs` and `callPackage` as arguments, because the latter is a part of the former, actually, but figuring out the proper way to refactor this requires more brain power than I have right now.
