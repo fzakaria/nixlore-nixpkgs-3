@@ -1,15 +1,15 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] added lua-sec-0.5
-Date: Mon, 07 Jul 2014 22:27:16 +0000
-Message-ID: <3150.closed.1404772036@nixpkgs.nixlore.dev>
-In-Reply-To: <3150@nixpkgs.nixlore.dev>
-References: <3150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elasticsearch: fix darwin build
+Date: Mon, 07 Jul 2014 22:32:20 +0000
+Message-ID: <3183.c48250240@nixpkgs.nixlore.dev>
+In-Reply-To: <3183@nixpkgs.nixlore.dev>
+References: <3183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3183#issuecomment-48250240
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Pushed to master in 2cc11dd21a22995ea3c10eb7ca62a04f6bca2f2a.
