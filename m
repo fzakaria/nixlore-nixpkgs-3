@@ -1,28 +1,17 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Chromium plugins are broken
-Date: Mon, 07 Jul 2014 14:06:00 +0000
-Message-ID: <2799.c48182160@nixpkgs.nixlore.dev>
-In-Reply-To: <2799@nixpkgs.nixlore.dev>
-References: <2799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Wrap Haskell tools to find GHC packages
+Date: Mon, 07 Jul 2014 14:58:26 +0000
+Message-ID: <3017.c48189686@nixpkgs.nixlore.dev>
+In-Reply-To: <3017@nixpkgs.nixlore.dev>
+References: <3017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2799#issuecomment-48182160
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3017#issuecomment-48189686
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, the hangouts plugin doesn't work, is that related? I have
-chromium.enableGoogleTalkPlugin = true; in my nixpkgs/config.nix
+I believe the wrappers _do_ interfere with ghc-mod and Emacs. :-(
 
-On Mon, Jul 7, 2014 at 11:48 AM, aszlig notifications@github.com wrote:
-
-> We could turn chromium_Wrapper into an alias of chromium_ and turn on all
-> the plugins that are available as PPAPI plugins and if the user has choosen
-> to enable a plugin that's NSAPI-only we could display some error/warning.
-> 
-> The question is: Should it be just a warning or an error?
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/issues/2799#issuecomment-48159374.
+Other relevant links: https://github.com/NixOS/nixpkgs/commit/f9ebbc80a14d423481cfaca380ae8dc6dd4f14ee and https://github.com/kazu-yamamoto/ghc-mod/pull/276.
