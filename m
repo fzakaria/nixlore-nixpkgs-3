@@ -1,17 +1,15 @@
-From: "aherrmann" <aherrmann@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: Remove bash-ism in setup-hook.sh
-Date: Mon, 07 Jul 2014 21:52:17 +0000
-Message-ID: <3204.c48246191@nixpkgs.nixlore.dev>
-In-Reply-To: <3204@nixpkgs.nixlore.dev>
-References: <3204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncmpc: update to version 0.22
+Date: Mon, 07 Jul 2014 21:52:25 +0000
+Message-ID: <3202.c48246199@nixpkgs.nixlore.dev>
+In-Reply-To: <3202@nixpkgs.nixlore.dev>
+References: <3202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3204#issuecomment-48246191
-X-GitHub-Login: aherrmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3202#issuecomment-48246199
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti Fair enough. However, I still think that it is misleading to put `/bin/sh` into the she-bang there. Especially since `/bin/bash` would work just as well. I posted [another pull-request](https://github.com/NixOS/nixpkgs/pull/3207) that would, imho, make things a little more obvious. It is, however, still unfortunate that it breaks in older bash versions present on some host systems.
-
-Which version would you prefer, if any?
+Pushed to master in daa7f344aeb3cf545706a2ab4797fbba0e148967.
