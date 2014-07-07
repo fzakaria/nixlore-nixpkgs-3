@@ -1,15 +1,15 @@
-From: "jgeerds" <jgeerds@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Packaging PyCharm IDE
-Date: Mon, 07 Jul 2014 20:11:58 +0000
-Message-ID: <3198.c48234206@nixpkgs.nixlore.dev>
-In-Reply-To: <3198@nixpkgs.nixlore.dev>
-References: <3198@nixpkgs.nixlore.dev>
+Subject: Re: ghc-mod 4.0.2 or 4.1.3 not working within emacs (errors with vim)
+Date: Mon, 07 Jul 2014 20:57:32 +0000
+Message-ID: <3146.c48239842@nixpkgs.nixlore.dev>
+In-Reply-To: <3146@nixpkgs.nixlore.dev>
+References: <3146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3198#issuecomment-48234206
-X-GitHub-Login: jgeerds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3146#issuecomment-48239842
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No problem! I just fixed this small issue, take a look on the new commit.
+The vim error is due to an incompatibility between `ghcmod-vim` and the latest version of `vimproc`.
