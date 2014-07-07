@@ -1,15 +1,15 @@
-From: "aflatter" <aflatter@users.noreply.github.com>
+From: "geraldus" <geraldus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: xfce4-xkb-plugin fails to find xkbcomp (via libxklavier)
-Date: Mon, 07 Jul 2014 15:06:29 +0000
-Message-ID: <3173.c48190756@nixpkgs.nixlore.dev>
+Date: Mon, 07 Jul 2014 15:08:07 +0000
+Message-ID: <3173.c48191003@nixpkgs.nixlore.dev>
 In-Reply-To: <3173@nixpkgs.nixlore.dev>
 References: <3173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3173#issuecomment-48190756
-X-GitHub-Login: aflatter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3173#issuecomment-48191003
+X-GitHub-Login: geraldus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works for me! Thanks!
+So, sorry for stupid question, I should update xkb-plugin, right?
