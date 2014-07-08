@@ -1,15 +1,17 @@
-From: "christianlask" <christianlask@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd journal is no longer readable by users in "systemd-journal" group
-Date: Tue, 08 Jul 2014 08:19:04 +0000
-Message-ID: <2865.c48284137@nixpkgs.nixlore.dev>
-In-Reply-To: <2865@nixpkgs.nixlore.dev>
-References: <2865@nixpkgs.nixlore.dev>
+Subject: Re: Chromium plugins are broken
+Date: Tue, 08 Jul 2014 20:58:49 +0000
+Message-ID: <2799.c48398709@nixpkgs.nixlore.dev>
+In-Reply-To: <2799@nixpkgs.nixlore.dev>
+References: <2799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2865#issuecomment-48284137
-X-GitHub-Login: christianlask
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2799#issuecomment-48398709
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wmertens Yes, I can. But before I do I want look into it closer. I once posted this issue on the mailinglist and received an email answer that pointed to some problems with that. That's why I didn't do it yet.
+Hangouts plugin is no longer needed in Chromium Dev (v37) :grin:, video calling and system tray etc just works with the Hangouts extension.
+
+So then the only two plugins I need are PepperFlash, which works fine, and PepperPDF, which is broken.
