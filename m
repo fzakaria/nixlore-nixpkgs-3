@@ -1,15 +1,19 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: Remove bash-ism in setup-hook.sh
-Date: Tue, 08 Jul 2014 13:50:28 +0000
-Message-ID: <3204.c48338033@nixpkgs.nixlore.dev>
-In-Reply-To: <3204@nixpkgs.nixlore.dev>
-References: <3204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Be more obvious about using bash features
+Date: Tue, 08 Jul 2014 13:54:02 +0000
+Message-ID: <3207.c48338527@nixpkgs.nixlore.dev>
+In-Reply-To: <3207@nixpkgs.nixlore.dev>
+References: <3207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3204#issuecomment-48338033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3207#issuecomment-48338527
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Requiring `bash` is fine, but we should do a better job of it obvious that we doh. Hard-coding `/bin/sh` at the top of the file is misleading. At the same time, I don't want the script to say `/bin/bash` either, because that path doesn't exist on NixOS. Maybe putting `@shell@` into the shebang is the way to go? I see that variable used later in the script anyway.
+-1 
+
+The shebang path `/bin/bash` would be rewritten by the generic builder, so using it here would work. Still, I don't like use of `/bin/bash`, because that path doesn't exist on NixOS, which is misleading for people who look at that script.
+
+Rewriting use of `[ ... ]` to `[[ ... ]]` seems pointless to me, though. Maybe a plain text comment saying "this script is guaranteed to be interpreted by bash" would be better?
