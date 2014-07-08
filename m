@@ -1,19 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "christianlask" <christianlask@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] RFC: collectd: enable a bunch of plugins (by adding more deps)
-Date: Mon, 07 Jul 2014 23:20:16 +0000
-Message-ID: <2951.c48253985@nixpkgs.nixlore.dev>
-In-Reply-To: <2951@nixpkgs.nixlore.dev>
-References: <2951@nixpkgs.nixlore.dev>
+Subject: Re: systemd journal is no longer readable by users in "systemd-journal" group
+Date: Tue, 08 Jul 2014 08:19:04 +0000
+Message-ID: <2865.c48284137@nixpkgs.nixlore.dev>
+In-Reply-To: <2865@nixpkgs.nixlore.dev>
+References: <2865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2951#issuecomment-48253985
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2865#issuecomment-48284137
+X-GitHub-Login: christianlask
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right... I suppose, as a user, simply reading that in a comment is better
-than a hint 😉
-
-I was reading the diff assuming that the top level composition had some
-setup where the dependencies weren't passed...
+@wmertens Yes, I can. But before I do I want look into it closer. I once posted this issue on the mailinglist and received an email answer that pointed to some problems with that. That's why I didn't do it yet.
