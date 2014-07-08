@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Improvements to handing vim and vim plugins
-Date: Mon, 07 Jul 2014 23:02:09 +0000
-Message-ID: <3122.c48252537@nixpkgs.nixlore.dev>
-In-Reply-To: <3122@nixpkgs.nixlore.dev>
-References: <3122@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fix R expressions when packages are updated
+Date: Tue, 08 Jul 2014 01:10:51 +0000
+Message-ID: <3208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3122#issuecomment-48252537
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3208
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd like to merge this, except for the "Remove wrapVim" commit. I don't use the wrapper, and I agree that wrappers in general can be confusing to users (includes me). But I'd like @wizeman to get a say in this, as he wrote the wrapper. Also worth mentioning, the discussion of the wrapper and some alternatives to it, in issue https://github.com/NixOS/nixpkgs/pull/959.
+The CRAN archive has a directory structure that shifts the location of tarballs when a new version is released.  Currently the R package derivation does not check the archive for tarballs and consequently whenever a CRAN package is updated all the dependent build expressions break.  This patch adds the archive to the list of sources so older versions can be found, and removes a problematic mirror.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3208
+base-commit: 682aadfc913d2091edc9ffdf8547c16c518f6051
