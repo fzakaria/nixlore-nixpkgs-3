@@ -1,22 +1,17 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Linux kernel CVE-2014-4699
-Date: Wed, 09 Jul 2014 04:01:56 +0000
-Message-ID: <3196.c48427719@nixpkgs.nixlore.dev>
-In-Reply-To: <3196@nixpkgs.nixlore.dev>
-References: <3196@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix Python 3.{2,3,4} on Darwin.
+Date: Wed, 09 Jul 2014 04:18:31 +0000
+Message-ID: <3217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3196#issuecomment-48427719
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3217
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As I suspected, this exploit can lead to a potential control of kernel pointers/registers which will inevitably lead to a full exploit with almost 100% certainty:
+This removes the `-lcrypt` linker flag when compiling under Darwin.
 
-http://www.openwall.com/lists/oss-security/2014/07/08/16
-https://pbs.twimg.com/media/BsEKniQCAAA994L.png:large
-
-This same style of exploit/control mechanism was also the focus of [CVE-2012-0217](http://blog.xen.org/index.php/2012/06/13/the-intel-sysret-privilege-escalation/) which allowed breaks from hardware-assisted hypervisors into the controlling host domain. (And I will say factually that CVE-2012-0217 was _not_ theoretical in the slightest - there were private, fully working exploits for this attack that were shown to break into host machines directly from hypervisored virtual machines).
-
-I suggest we fix this immediately by upgrading all relevant kernels on `release-14.04` and `master`.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3217
+base-commit: 1e5528c15ae9503c271b89dd4780167a369747c9
