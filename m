@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: setup-hook.sh bug fix.
-Date: Wed, 09 Jul 2014 20:06:38 +0000
-Message-ID: <3053.c48527203@nixpkgs.nixlore.dev>
-In-Reply-To: <3053@nixpkgs.nixlore.dev>
-References: <3053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Vim huge nogui
+Date: Wed, 09 Jul 2014 21:58:47 +0000
+Message-ID: <2808.c48540519@nixpkgs.nixlore.dev>
+In-Reply-To: <2808@nixpkgs.nixlore.dev>
+References: <2808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3053#issuecomment-48527203
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2808#issuecomment-48540519
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Then we should find a way for nix-shell to use `bashInteractive`. Otherwise the portability is no good (as you can see above).
+With MacVim in Nixpkgs, this PR doesn't interest me any more; closing.
