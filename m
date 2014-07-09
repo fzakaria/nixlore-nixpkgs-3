@@ -1,16 +1,19 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: chromium dev 37.0.2054.3 crashes on print
-Date: Wed, 09 Jul 2014 09:12:54 +0000
-Message-ID: <3219@nixpkgs.nixlore.dev>
+Subject: Parallel building of haskell projects
+Date: Wed, 09 Jul 2014 10:40:13 +0000
+Message-ID: <3220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3219
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3220
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure why, I installed chromiumDevWrapper from master and when I hit ctrl-p it segfaults. Anyone else seeing this?
+Now that ghc supports the -j flag, I think we should exploit enableParallelBuilding for haskell packages.
+Maybe not very useful for hydra, but very useful when hacking large projects.
+
+Relevant closed bug: https://ghc.haskell.org/trac/ghc/ticket/910
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/3219
+GitHub: https://github.com/NixOS/nixpkgs/issues/3220
