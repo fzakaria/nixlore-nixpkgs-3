@@ -1,21 +1,15 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cdrtools is broken?
-Date: Thu, 10 Jul 2014 07:23:07 +0000
-Message-ID: <3223@nixpkgs.nixlore.dev>
+Subject: Re: cdrtools is broken?
+Date: Thu, 10 Jul 2014 07:30:50 +0000
+Message-ID: <3223.c48573372@nixpkgs.nixlore.dev>
+In-Reply-To: <3223@nixpkgs.nixlore.dev>
+References: <3223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3223
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3223#issuecomment-48573372
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-└─› ls /nix/store/icx63iz6xlz6a67j69zwd2szdvkzg5cb-cdrtools-2.01
-include  lib  man  share
-```
-
-No binaries, hm?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/3223
+Yes. See old issue: https://github.com/NixOS/nixos/issues/231
