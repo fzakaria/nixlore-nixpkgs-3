@@ -1,31 +1,37 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] cryptol2: build with ghc 7.6.3 to avoid errors with 7.8.x
-Date: Thu, 10 Jul 2014 13:35:36 +0000
-Message-ID: <3232.patch.ebdd966bc6c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] darcs: build with ghc 7.6.3 to avoid errors with 7.8.x
+Date: Thu, 10 Jul 2014 13:35:37 +0000
+Message-ID: <3232.patch.21a83ed49b41@nixpkgs.nixlore.dev>
 In-Reply-To: <3232@nixpkgs.nixlore.dev>
 References: <3232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3232/commits/ebdd966bc6c7d356fafc29a7561c8b15ba97c54b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3232/commits/21a83ed49b4186f7f4bb0bd39ef17fdced4e786e
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 921544317048..819eaad27b18 100644
+index 819eaad27b18..cb7ac23cf3b5 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2582,7 +2582,7 @@ let
-   compcert = callPackage ../development/compilers/compcert {};
+@@ -8270,10 +8270,11 @@ let
  
-   cryptol1 = lowPrio (callPackage ../development/compilers/cryptol/1.8.x.nix {});
--  cryptol2 = haskellPackages.cryptol;
-+  cryptol2 = haskellPackages_ghc763.cryptol; # doesn't compile with the lastest 7.8.3 release
+   d4x = callPackage ../applications/misc/d4x { };
  
-   cython = pythonPackages.cython;
-   cython3 = python3Packages.cython;
+-  darcs = haskellPackages.darcs.override {
++  darcs = haskellPackages_ghc763.darcs.override {
+     # A variant of the Darcs derivation that containts only the executable and
+-    # thus has no dependencies on other Haskell packages.
+-    cabal = haskellPackages.cabal.override {
++    # thus has no dependencies on other Haskell packages. We have to use the older
++    # GHC 7.6.3 package set because darcs won't compile with 7.8.x.
++    cabal = haskellPackages_ghc763.cabal.override {
+       extension = self : super : {
+         isLibrary = false;
+         configureFlags = "-f-library " + super.configureFlags or "";
