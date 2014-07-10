@@ -1,15 +1,20 @@
-From: "svrana" <svrana@users.noreply.github.com>
+From: "trevorriles" <trevorriles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-minimock: 3.4.7 -> 3.5.0
-Date: Mon, 14 Dec 2026 20:52:32 +0000
-Message-ID: <602477.c7713526762@nixpkgs.nixlore.dev>
-In-Reply-To: <602477@nixpkgs.nixlore.dev>
-References: <602477@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Bump Erlang, Rebar, and Elixir versions.
+Date: Thu, 10 Jul 2014 17:36:37 +0000
+Message-ID: <3234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602477#issuecomment-7713526762
-X-GitHub-Login: svrana
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3234
+X-GitHub-Login: trevorriles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Updated the to the latest release for Erlang E17, Rebar and Elixir. Also added darwin as a support platform for each.
+- Erlang E17 -> E17.1
+- Rebar 2.3.0 -> 2.5.0
+- Elixir 13.3 -> 14.2
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3234
+base-commit: d6e8e764aee411b53e56970d7c1037659833d187
