@@ -1,15 +1,15 @@
-From: "ocharles" <ocharles@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Parallel building of haskell projects
-Date: Thu, 10 Jul 2014 19:26:03 +0000
-Message-ID: <3220.c48651945@nixpkgs.nixlore.dev>
-In-Reply-To: <3220@nixpkgs.nixlore.dev>
-References: <3220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotify: Updated to 0.9.11.26 and fixed expression
+Date: Thu, 10 Jul 2014 20:18:20 +0000
+Message-ID: <3231.c48658339@nixpkgs.nixlore.dev>
+In-Reply-To: <3231@nixpkgs.nixlore.dev>
+References: <3231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3220#issuecomment-48651945
-X-GitHub-Login: ocharles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3231#issuecomment-48658339
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cabal 1.20 can take advantage of parallel building of individual libraries, I believe.
+I get some flickering when running Spotify dashboard, did you notice that?
