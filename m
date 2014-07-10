@@ -1,17 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "robberer" <robberer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Be more obvious about using bash features
-Date: Thu, 10 Jul 2014 12:17:00 +0000
-Message-ID: <3207.c48596810@nixpkgs.nixlore.dev>
-In-Reply-To: <3207@nixpkgs.nixlore.dev>
-References: <3207@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] httpd: disable logging when logFormat = "none"
+Date: Thu, 10 Jul 2014 12:39:11 +0000
+Message-ID: <3230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3207#issuecomment-48596810
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3230
+X-GitHub-Login: robberer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti, Yes. loadenv.sh requires bash, and `@shell@` isn't guaranteed to be bash. `@shell@` comes from the "shell" derivation input (myEnvFun { shell = ...; }), and defaults to bash, but the user is free to set "shell = zsh", which breaks myEnvFun. Not good.
+this patch prevents duplicate logging when logPerVirtualHost = false but using customized logging in services.httpd.extraConfig .
 
-So yes, I think we should have an explicit bash shebang.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3230
+base-commit: f5756aa3bb3130053c943129097755d0c1219634
