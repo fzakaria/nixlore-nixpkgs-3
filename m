@@ -1,15 +1,17 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "wjlroe" <wjlroe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Update default Haskell compiler to GHC 7.8.3 (and other stuff)
-Date: Thu, 10 Jul 2014 13:44:53 +0000
-Message-ID: <3232.c48605732@nixpkgs.nixlore.dev>
-In-Reply-To: <3232@nixpkgs.nixlore.dev>
-References: <3232@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] New Exercism package
+Date: Thu, 10 Jul 2014 14:05:24 +0000
+Message-ID: <3233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3232#issuecomment-48605732
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3233
+X-GitHub-Login: wjlroe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Support for static binaries sounds great!
+This is for the CLI for the http://exercism.io/ tool.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3233
+base-commit: f5756aa3bb3130053c943129097755d0c1219634
