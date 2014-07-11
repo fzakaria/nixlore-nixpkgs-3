@@ -1,15 +1,15 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix openjdk url for Darwin
-Date: Fri, 11 Jul 2014 20:38:26 +0000
-Message-ID: <3083.c48780138@nixpkgs.nixlore.dev>
-In-Reply-To: <3083@nixpkgs.nixlore.dev>
-References: <3083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Update default Haskell compiler to GHC 7.8.3 (and other stuff)
+Date: Fri, 11 Jul 2014 20:57:31 +0000
+Message-ID: <3232.c48782144@nixpkgs.nixlore.dev>
+In-Reply-To: <3232@nixpkgs.nixlore.dev>
+References: <3232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3083#issuecomment-48780138
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3232#issuecomment-48782144
+X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jwiegley Thanks!
+@peti I'm building this patch here right now, I'll let you know how it goes.
