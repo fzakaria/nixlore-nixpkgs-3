@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Parallel building of haskell projects
-Date: Sat, 12 Jul 2014 21:16:18 +0000
-Message-ID: <3220.c48824317@nixpkgs.nixlore.dev>
-In-Reply-To: <3220@nixpkgs.nixlore.dev>
-References: <3220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Update default Haskell compiler to GHC 7.8.3 (and other stuff)
+Date: Sat, 12 Jul 2014 21:45:28 +0000
+Message-ID: <3232.c48824923@nixpkgs.nixlore.dev>
+In-Reply-To: <3232@nixpkgs.nixlore.dev>
+References: <3232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3220#issuecomment-48824317
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3232#issuecomment-48824923
+X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pSub, this sounds interesting. I'll give it  a try.
+Binaries don't transport for the Mac, as far as I understand.  Even when I build them on my other laptop, I can't install them on my main one.  This is another issue on my list.
