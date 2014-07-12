@@ -1,15 +1,17 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "bosu" <bosu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add Gnome Boxes (access remote or virtual systems)
-Date: Sat, 12 Jul 2014 15:11:05 +0000
-Message-ID: <3253.c48814757@nixpkgs.nixlore.dev>
-In-Reply-To: <3253@nixpkgs.nixlore.dev>
-References: <3253@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add emscripten: LLVM to JavaScript compiler (take 2)
+Date: Sat, 12 Jul 2014 15:20:29 +0000
+Message-ID: <3255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3253#issuecomment-48814757
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3255
+X-GitHub-Login: bosu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not a blocker problem for nixos :) it's packaged for now so it's easier to work on.
+This time with indentation fixed.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3255
+base-commit: 38c290174185af0cbd177827aed99cc0b729777c
