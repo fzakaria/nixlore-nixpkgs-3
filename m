@@ -1,36 +1,18 @@
-From: "Christoph Hrdinka" <c.github@hrdinka.at>
+From: "hrdinka" <hrdinka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lensfun: update to version 0.2.8
-Date: Sat, 12 Jul 2014 11:12:42 +0000
-Message-ID: <3250.patch.e3f9cf1cb022@nixpkgs.nixlore.dev>
-In-Reply-To: <3250@nixpkgs.nixlore.dev>
-References: <3250@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fix & update hugin and enblend-enfuse
+Date: Sat, 12 Jul 2014 11:21:39 +0000
+Message-ID: <3251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3250/commits/e3f9cf1cb02267336c8f6c8476dd5ab41d7ec8e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3251
 X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/lensfun/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This patchset updates hugin (panorama creation tool) and enblend-enfuse (commandline image merging/blending tool) to their latest versions.
+Enblends current version on master won't build cause the needed patches don't exist anymore and therefor draws hugin and enblend to be broken. However these patches aren't needed in the latest version.
 
-diff --git a/pkgs/development/libraries/lensfun/default.nix b/pkgs/development/libraries/lensfun/default.nix
-index 97dda155dc19..f1f1c7dd9092 100644
---- a/pkgs/development/libraries/lensfun/default.nix
-+++ b/pkgs/development/libraries/lensfun/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, pkgconfig, python, glib, zlib, libpng }:
- 
- stdenv.mkDerivation rec {
--  name = "lensfun-0.2.7";
-+  name = "lensfun-0.2.8";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/lensfun/${name}.tar.bz2";
--    sha256 = "0xv4h219zn0ldhhjnjc1q2bgpbfqzpd4b31gf9yyrwbapm3hgprx";
-+    sha256 = "0j0smagnksdm9gjnk13w200hjxshmxf2kvyxxnra4nc2qzxrg3zq";
-   };
- 
-   patchPhase = "sed -e 's@/usr/bin/python@${python}/bin/python@' -i configure";
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3251
+base-commit: 01a32db864a16265ac2239116e5a5f0080a98e99
