@@ -1,15 +1,18 @@
-From: "christianlask" <christianlask@users.noreply.github.com>
+From: "tailhook" <tailhook@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Merge remote-tracking branch 'upstream/master'
-Date: Sat, 12 Jul 2014 16:04:45 +0000
-Message-ID: <3256.patch.70c46319d859@nixpkgs.nixlore.dev>
-In-Reply-To: <3256@nixpkgs.nixlore.dev>
-References: <3256@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] my-env: Preserve http_proxy and ftp_proxy variables
+Date: Sat, 12 Jul 2014 19:55:07 +0000
+Message-ID: <3257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3256/commits/70c46319d859cee727e125c441887191be4a1579
-X-GitHub-Login: christianlask
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3257
+X-GitHub-Login: tailhook
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 70c46319d859cee727e125c441887191be4a1579 is a merge and has no patch of its own.]
+That variables are there to make build environment more pure. But they are not
+needed for `myEnvFun`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3257
+base-commit: e57249ab20f01041628842ea1d84eae15fa75dc8
