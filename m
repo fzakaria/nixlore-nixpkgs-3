@@ -1,63 +1,67 @@
 From: "Christoph Hrdinka" <c.github@hrdinka.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] enblend-enfuse: update to version 4.1.3
-Date: Sat, 12 Jul 2014 11:21:40 +0000
-Message-ID: <3251.patch.a608a6f52a6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] hugin: update to version 2013.0.0
+Date: Sat, 12 Jul 2014 11:21:41 +0000
+Message-ID: <3251.patch.75518f748f6a@nixpkgs.nixlore.dev>
 In-Reply-To: <3251@nixpkgs.nixlore.dev>
 References: <3251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3251/commits/a608a6f52a6d7021a802a3e9344a2f66815fadeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3251/commits/75518f748f6ac25cd0f7ba5090234791de5f2085
 X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/graphics/enblend-enfuse/default.nix | 27 +++++--------------
- 1 file changed, 6 insertions(+), 21 deletions(-)
+ pkgs/applications/graphics/hugin/default.nix | 28 +++++++++++++-------
+ 1 file changed, 19 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/tools/graphics/enblend-enfuse/default.nix b/pkgs/tools/graphics/enblend-enfuse/default.nix
-index b77d63d510df..bfb01ead3028 100644
---- a/pkgs/tools/graphics/enblend-enfuse/default.nix
-+++ b/pkgs/tools/graphics/enblend-enfuse/default.nix
-@@ -1,34 +1,19 @@
--{stdenv, fetchurl, libtiff, libpng, lcms, libxmi, boost, mesa, freeglut
--, pkgconfig, perl, glew }:
-+{ stdenv, fetchurl
-+, boost, freeglut, glew, gsl, lcms2, libpng, libtiff, libxmi, mesa, vigra
-+, pkgconfig, perl }:
+diff --git a/pkgs/applications/graphics/hugin/default.nix b/pkgs/applications/graphics/hugin/default.nix
+index a9ff7ef25c32..c9b1a9a9f235 100644
+--- a/pkgs/applications/graphics/hugin/default.nix
++++ b/pkgs/applications/graphics/hugin/default.nix
+@@ -1,25 +1,35 @@
+-{stdenv, fetchurl, panotools, cmake, wxGTK, libtiff, libpng, openexr, boost
+-, pkgconfig, exiv2, gettext, ilmbase, enblendenfuse, autopanosiftc, mesa
+-, freeglut, glew, libXmu, libXi, tclap }:
++{ stdenv, cmake, fetchurl, gnumake, pkgconfig
++, boost, gettext, tclap, wxGTK
++, freeglut, glew, libXi, libXmu, mesa
++, autopanosiftc, enblendenfuse, exiv2, ilmbase, lensfun, libpng, libtiff
++, openexr, panotools, perlPackages
++}:
  
  stdenv.mkDerivation rec {
--  name = "enblend-enfuse-4.0";
-+  name = "enblend-enfuse-4.1.3";
+-  name = "hugin-2011.4.0";
++  name = "hugin-2013.0.0";
  
    src = fetchurl {
-     url = "mirror://sourceforge/enblend/${name}.tar.gz";
--    sha256 = "1i2kq842zrncpadarhcikg447abmh5r7a5js3mzg553ql3148am1";
-+    sha256 = "1b7r1nnwaind0344ckwggy0ghl0ipbk9jzylsxcjfl05rnasw00w";
+     url = "mirror://sourceforge/hugin/${name}.tar.bz2";
+-    sha256 = "1bnxljgqxzfdz14l7y29wzi52x1a38mghsjavnr28fr4vfmqwjrf";
++    sha256 = "1mgbvg09xvf0zcm9jfv5lb65nd292l86ffa23yp4pzm6izaiwkj8";
    };
  
--  buildInputs = [ libtiff libpng lcms libxmi boost mesa freeglut glew ];
-+  buildInputs = [ boost freeglut glew gsl lcms2 libpng libtiff libxmi mesa vigra ];
+   NIX_CFLAGS_COMPILE = "-I${ilmbase}/include/OpenEXR";
  
-   nativeBuildInputs = [ perl pkgconfig ];
+-#NIX_LDFLAGS = "-lrt";
++  buildInputs = [ boost gettext tclap wxGTK
++                  freeglut glew libXi libXmu mesa
++                  exiv2 ilmbase lensfun libtiff libpng openexr panotools
++                ];
  
--  patches =
--    let
--      prefix = "http://enblend.hg.sourceforge.net/hgweb/enblend/enblend/raw-diff";
--    in map fetchurl [
--      {
--        url = "${prefix}/9d9b5f3a97cd/src/vigra_impex/png.cxx";
--        name = "ftbfs-libpng15.patch";
--        sha256 = "1nqhbbgphwi087qpazngg04c1whc1p4fwq19fx36jrir96xywgzg";
--      }
--      {
--        url = "${prefix}/101796703d73/src/vigra_impex/png.cxx";
--        name = "ftbfs-libpng15.patch";
--        sha256 = "14frqg4hab9ab6pdypkrmji43fmxjj918j7565rdwmifbm9i3005";
--      }
--    ];
--
-   meta = {
-     homepage = http://enblend.sourceforge.net/;
-     description = "Blends away the seams in a panoramic image mosaic using a multiresolution spline";
+-  buildInputs = [ panotools wxGTK libtiff libpng openexr boost tclap
+-    exiv2 gettext ilmbase mesa freeglut glew libXmu libXi ];
++  # disable installation of the python scripting interface
++  cmakeFlags = [ "-DBUILD_HSI:BOOl=OFF" ];
+ 
+   nativeBuildInputs = [ cmake pkgconfig ];
+ 
+-  propagatedUserEnvPackages = [ enblendenfuse autopanosiftc ];
++  # commandline tools needed by the hugin batch processor
++  # you may have to tell hugin (in the preferences) where these binaries reside
++  propagatedUserEnvPackages = [ autopanosiftc enblendenfuse gnumake
++                                perlPackages.ImageExifTool
++                              ];
+ 
+   postInstall = ''
+     mkdir -p "$out/nix-support"
