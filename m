@@ -1,19 +1,25 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] finalterm: New package
-Date: Sun, 13 Jul 2014 22:59:50 +0000
-Message-ID: <3263.c48854405@nixpkgs.nixlore.dev>
-In-Reply-To: <3263@nixpkgs.nixlore.dev>
-References: <3263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Adds GHC 7.8.3
+Date: Sun, 13 Jul 2014 23:03:16 +0000
+Message-ID: <3264.c48854487@nixpkgs.nixlore.dev>
+In-Reply-To: <3264@nixpkgs.nixlore.dev>
+References: <3264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3263#issuecomment-48854405
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3264#issuecomment-48854487
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here it is, running in a NixOS VM:
+It's a subset of the features added by #3232. I'm not sure if it's any
+better/worse/simpler.  If anyone wants to try 783, they can use it. #3232
+may work just as well.
+On Jul 13, 2014 6:50 PM, "John Wiegley" notifications@github.com wrote:
 
-![screen shot 2014-07-13 at 6 57 21 pm](https://cloud.githubusercontent.com/assets/143982/3566034/34ed7ad2-0ae1-11e4-9624-e7411bb7b90d.png)
-
-As you can see, the prompt never shows up, and as mentioned before, typing in finalterm results in those GLib-CRITICAL messages.
+> @tomberek https://github.com/tomberek How is this patch different from
+> what #3232 https://github.com/NixOS/nixpkgs/pull/3232 did?
+> 
+> —
+> Reply to this email directly or view it on GitHub
+> https://github.com/NixOS/nixpkgs/pull/3264#issuecomment-48854204.
