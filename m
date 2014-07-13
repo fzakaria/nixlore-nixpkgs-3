@@ -1,25 +1,19 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Adds GHC 7.8.3
-Date: Sun, 13 Jul 2014 23:03:16 +0000
-Message-ID: <3264.c48854487@nixpkgs.nixlore.dev>
-In-Reply-To: <3264@nixpkgs.nixlore.dev>
-References: <3264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] finalterm: New package
+Date: Sun, 13 Jul 2014 23:38:07 +0000
+Message-ID: <3263.c48855191@nixpkgs.nixlore.dev>
+In-Reply-To: <3263@nixpkgs.nixlore.dev>
+References: <3263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3264#issuecomment-48854487
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3263#issuecomment-48855191
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's a subset of the features added by #3232. I'm not sure if it's any
-better/worse/simpler.  If anyone wants to try 783, they can use it. #3232
-may work just as well.
-On Jul 13, 2014 6:50 PM, "John Wiegley" notifications@github.com wrote:
+Success! I just needed to replace a reference to `/bin/bash`, and now it works:
 
-> @tomberek https://github.com/tomberek How is this patch different from
-> what #3232 https://github.com/NixOS/nixpkgs/pull/3232 did?
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/pull/3264#issuecomment-48854204.
+![screen shot 2014-07-13 at 7 32 51 pm](https://cloud.githubusercontent.com/assets/143982/3566127/2d1bf61c-0ae6-11e4-9bae-a0c6e9ca8303.png)
+
+@bjornfor @vcunat, can I have one of you review this for me, please?
