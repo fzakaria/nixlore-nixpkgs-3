@@ -1,16 +1,15 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "ocharles" <ocharles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: Enable NFSv4.1, v4.2 clients and swap on NFS
-Date: Mon, 14 Jul 2014 15:29:11 +0000
-Message-ID: <2365.c48914450@nixpkgs.nixlore.dev>
-In-Reply-To: <2365@nixpkgs.nixlore.dev>
-References: <2365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskellPackages.threepennyGui: Fix by requiring aeson-0.6.2.1
+Date: Mon, 14 Jul 2014 18:08:21 +0000
+Message-ID: <2459.c48935381@nixpkgs.nixlore.dev>
+In-Reply-To: <2459@nixpkgs.nixlore.dev>
+References: <2459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2365#issuecomment-48914450
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2459#issuecomment-48935381
+X-GitHub-Login: ocharles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have pushed an updated commit which includes the changes mentioned above.
-It seems to compile fine.
+I think using a patch is nicer than changing Aeson versions.
