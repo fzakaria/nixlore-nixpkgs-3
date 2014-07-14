@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dpwright" <dpwright@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] finalterm: New package
-Date: Mon, 14 Jul 2014 08:30:56 +0000
-Message-ID: <3263.c48876020@nixpkgs.nixlore.dev>
-In-Reply-To: <3263@nixpkgs.nixlore.dev>
-References: <3263@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add taskserver package
+Date: Mon, 14 Jul 2014 09:11:40 +0000
+Message-ID: <3269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3263#issuecomment-48876020
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3269
+X-GitHub-Login: dpwright
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The second option, certainly. I'll try to test in the evening.
+Taskserver is the a server for "taskwarrior", a command-line task management program which already exists in nixpkgs.  I based this expression on that for taskwarrior.
+
+This is my first contribution to nixpkgs, so please let me know if there's anything else I should do.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3269
+base-commit: 312ff15b292298dfc1750b71533452c67b8816e0
