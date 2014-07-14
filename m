@@ -1,15 +1,15 @@
-From: "fmap" <fmap@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [haskell] X11-rm-0.2: A binding to the resource management functions missing from X11.
-Date: Mon, 14 Jul 2014 12:35:05 +0000
-Message-ID: <2869.c48894339@nixpkgs.nixlore.dev>
-In-Reply-To: <2869@nixpkgs.nixlore.dev>
-References: <2869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] RFC: collectd: enable a bunch of plugins (by adding more deps)
+Date: Mon, 14 Jul 2014 18:35:12 +0000
+Message-ID: <2951.c48938716@nixpkgs.nixlore.dev>
+In-Reply-To: <2951@nixpkgs.nixlore.dev>
+References: <2951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2869#issuecomment-48894339
-X-GitHub-Login: fmap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2951#issuecomment-48938716
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ACK. I ended up just [wrapping the command-line utility](https://github.com/fmap/vi-etc/blob/master/.xmonad/lib/Graphics/X11/Xrdb.hs), so I don't care about this too much.
+@ocharles: I'm going through the plugin list again and will try to enable more "low-hanging fruits". I'll try to get PostgreSQL and Redis in.
