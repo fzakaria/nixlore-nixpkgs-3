@@ -1,15 +1,18 @@
-From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Recent tests failure due to X server not starting
-Date: Mon, 14 Jul 2014 12:26:35 +0000
-Message-ID: <3214.c48893652@nixpkgs.nixlore.dev>
-In-Reply-To: <3214@nixpkgs.nixlore.dev>
-References: <3214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Improvements to handing vim and vim plugins
+Date: Mon, 14 Jul 2014 16:11:14 +0000
+Message-ID: <3122.c48920244@nixpkgs.nixlore.dev>
+In-Reply-To: <3122@nixpkgs.nixlore.dev>
+References: <3122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3214#issuecomment-48893652
-X-GitHub-Login: Mathnerd314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3122#issuecomment-48920244
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, I guess it is the "modesetting" driver. (Unusual name IMO). Fix at https://github.com/Mathnerd314/nixpkgs/commit/6147c01364eeb0d358ad2eca29482ebb4bd4c06c.
+Since @tailhook's changes source /etc/vimrc (and /etc/vim/vimrc), I am fine with eliminating the wrapper.
+Compared to the wrapper, this seems to be a preferred solution (as mentioned in #959).
+
+I have applied these changes on my local nixpkgs and tested that vim compiles, runs and that my /etc/vimrc gets read.
