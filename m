@@ -1,15 +1,15 @@
-From: "codygman" <codygman@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GHC Static linking does not work
-Date: Mon, 14 Jul 2014 01:00:34 +0000
-Message-ID: <3193.c48857323@nixpkgs.nixlore.dev>
-In-Reply-To: <3193@nixpkgs.nixlore.dev>
-References: <3193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/network-interfaces: Add support for multiple ipv4 / ipv6 addresses
+Date: Mon, 14 Jul 2014 01:35:00 +0000
+Message-ID: <3182.c48858481@nixpkgs.nixlore.dev>
+In-Reply-To: <3182@nixpkgs.nixlore.dev>
+References: <3182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3193#issuecomment-48857323
-X-GitHub-Login: codygman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3182#issuecomment-48858481
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been following the changes here, I'll try the updates out as soon as I can.
+Stop script done and tested, TODO broken tests.
