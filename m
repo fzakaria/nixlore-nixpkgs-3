@@ -1,26 +1,33 @@
-From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
+From: "Mathnerd314" <mathnerd314.gph+hs@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Remove non-cpufreq_* modules since they are loaded by udev
-Date: Mon, 14 Jul 2014 02:25:28 +0000
-Message-ID: <3267@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Remove non-cpufreq_* modules since they are loaded by udev.
+Date: Mon, 14 Jul 2014 02:25:29 +0000
+Message-ID: <3267.patch.87b3e7a93cc9@nixpkgs.nixlore.dev>
+In-Reply-To: <3267@nixpkgs.nixlore.dev>
+References: <3267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3267/commits/87b3e7a93cc9f26d362789e520053e9469d4fec1
 X-GitHub-Login: Mathnerd314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In my system log:
-```
-Jul 01 01:07:51 nixos systemd-modules-load[1376]: Failed to insert 'pcc_cpufreq': No such device
-Jul 01 02:41:31 nixos systemd-modules-load[1280]: Failed to insert 'pcc_cpufreq': No such device
-Jul 01 13:58:41 nixos systemd-modules-load[1280]: Failed to insert 'pcc_cpufreq': No such device
-Jul 05 21:55:34 nixos systemd-modules-load[29460]: Failed to insert 'pcc_cpufreq': No such device
-<etc.>
-Jul 14 01:48:45 nixos systemd-modules-load[1333]: Failed to insert 'pcc_cpufreq': No such device
-```
-According to [this page](https://wiki.archlinux.org/index.php/CPU_frequency_scaling#CPU_frequency_driver), the device-specific module is loaded on-demand as of kernel 3.4, through some udev-kernel interaction. This is indeed the case on my system. Supposing that other systems are similarly successful in auto-probing, there is no reason to specifically load the modules. According to [the source](http://lxr.free-electrons.com/source/drivers/cpufreq/cpufreq.c#L463) modules such as cpufreq_ondemand should also be loaded, but that doesn't seem to work so I'm leaving it in.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/3267
-base-commit: d8a46149ebe162a9f7aa95a652ed8affa0ec0829
+ nixos/modules/tasks/cpu-freq.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/nixos/modules/tasks/cpu-freq.nix b/nixos/modules/tasks/cpu-freq.nix
+index a8c63c134287..70bbee8474eb 100644
+--- a/nixos/modules/tasks/cpu-freq.nix
++++ b/nixos/modules/tasks/cpu-freq.nix
+@@ -30,9 +30,7 @@ in
+ 
+   config = mkIf (!config.boot.isContainer && config.powerManagement.cpuFreqGovernor != null) {
+ 
+-    boot.kernelModules = [ "acpi-cpufreq" "speedstep-lib" "pcc-cpufreq"
+-      "cpufreq_${cfg.cpuFreqGovernor}"
+-    ];
++    boot.kernelModules = [ "cpufreq_${cfg.cpuFreqGovernor}" ];
+ 
+     environment.systemPackages = [ cpupower ];
+ 
