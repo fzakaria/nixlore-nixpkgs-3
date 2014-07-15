@@ -1,151 +1,115 @@
 From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Socket activated SSHD shows error in journalctl early at boot
-Date: Tue, 15 Jul 2014 04:12:41 +0000
-Message-ID: <3279@nixpkgs.nixlore.dev>
+Subject: Repeating bootup and shutdown errors in journald
+Date: Tue, 15 Jul 2014 04:26:02 +0000
+Message-ID: <3280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3280
 X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've got a socket activated SSHD on my NixOS instance:
+Everytime I bootup a Nixos VM and shut it down, I'm seeing these 4 errors in my journald.
 
-In `configuration.nix`
-
-```
-    services = {
-        openssh = {
-            enable = true;
-            startWhenNeeded = true;
-            permitRootLogin = "no";
-            passwordAuthentication = false;
-            extraConfig = ''
-                PrintLastLog no
-            '';
-        };
-    };
-```
-
-When checking my `sudo systemctl status`, I always get this on every boot:
+`sudo journalctl -b -1 -p err`
 
 ```
-● matrix-node
-    State: degraded
-     Jobs: 0 queued
-   Failed: 1 units
-    Since: Tue 2014-07-15 02:20:03 UTC; 1h 34min ago
-   CGroup: /
-           ├─1 systemd --log-target=journal
-           ├─system.slice
-           │ ├─nix-daemon.service
-           │ │ └─3233 nix-daemon --daemon
-           │ ├─ntpd.service
-           │ │ └─1751 ntpd -g -n -c /nix/store/02izw6mxdn7sirjy9n6m0zrb9bp3rn8j-ntp.conf -u ntp:nogroup -i /var/lib/ntp
-           │ ├─nscd.service
-           │ │ └─1697 nscd -f /nix/store/jyaww75i9jac8rpjs3skjx519nqg0yy8-nscd.conf
-           │ ├─dbus.service
-           │ │ └─1381 /nix/store/6cyp9201l5wyh209fwzvyksva5s9fz4a-dbus-tools-1.8.0/bin/dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd
-           │ ├─systemd-logind.service
-           │ │ └─1375 /nix/store/sk3017fxx2vhj69saizk5634y3w6hqhn-systemd-212/lib/systemd/systemd-logind
-           │ ├─haveged.service
-           │ │ └─1336 /nix/store/c6x8mp7yvzm8agcfaanwfjcnnmjk72r3-haveged-1.9.1/sbin/haveged -w 1024 -v 1
-           │ ├─virtualbox.service
-           │ │ └─1322 VBoxService --foreground
-           │ ├─dhcpcd.service
-           │ │ └─1714 dhcpcd --quiet --config /nix/store/272zp63msk1mj2ar1fhirisfn4vf8z9d-dhcpcd.conf
-           │ ├─systemd-udevd.service
-           │ │ └─1255 /nix/store/sk3017fxx2vhj69saizk5634y3w6hqhn-systemd-212/lib/systemd/systemd-udevd
-           │ ├─systemd-journald.service
-           │ │ └─1243 /nix/store/sk3017fxx2vhj69saizk5634y3w6hqhn-systemd-212/lib/systemd/systemd-journald
-           │ └─system-getty.slice
-           │   └─getty@tty1.service
-           │     └─1331 agetty --noclear --login-program /nix/store/gzr868gspawhic2pcamqms8xbpp06rm2-shadow-4.1.5.1/bin/login --keep-baud tty1 115200 38400 9
-           └─user.slice
-             └─user-1000.slice
-               ├─session-3.scope
-               │ ├─2713 sshd: operator [priv]
-               │ ├─2726 sshd: operator@pts/0
-               │ ├─2727 -bash
-               │ ├─3319 sudo systemctl status
-               │ ├─3320 systemctl status
-               │ └─3321 less
-               └─user@1000.service
-                 ├─2718 /nix/store/sk3017fxx2vhj69saizk5634y3w6hqhn-systemd-212/lib/systemd/systemd --user
-                 ├─2719 (sd-pam
-                 └─ssh-agent.service
-                   └─2725 /nix/store/2wc50fcn54axkg2kk71jm2r5h0w5rbh6-openssh-6.6p1/bin/ssh-agent -a /run/user/1000/ssh-agent
+Jul 14 04:04:17 matrix-node kernel: tsc: Fast TSC calibration failed
+Jul 14 04:04:18 matrix-node kernel: piix4_smbus 0000:00:07.0: SMBus base address uninitialized - upgrade BIOS or use force_addr=0xaddr
+Jul 14 08:27:57 matrix-node systemd-logind[1339]: Failed to abandon session scope: Connection reset by peer
+Jul 14 08:27:57 matrix-node systemd[1]: Failed unmounting /nix/store.
 ```
 
-So there's always a failed service, and it always shows that this OS is in a degraded state. This is not helpful as these will alert errors in a centralised monitoring/logging system.
+The first 2 are during bootup, the last 2 are during shutdown.
 
-The specific failed service is an sshd service:
+Now apparently TSC failing at the startup is not a problem, but I would like to know how this error can be removed from the messages.
 
-```
-$ sudo systemctl status sshd@0-10.0.2.15:22-10.0.2.2:51317.service
-● sshd@0-10.0.2.15:22-10.0.2.2:51317.service - SSH Daemon (10.0.2.2:51317)
-   Loaded: loaded (/nix/store/wr8r8jrj204q3i0v4vfav8m63ssnv8w1-unit/sshd@.service)
-   Active: failed (Result: exit-code) since Tue 2014-07-15 02:22:12 UTC; 1h 35min ago
-  Process: 1650 ExecStart=/nix/store/2wc50fcn54axkg2kk71jm2r5h0w5rbh6-openssh-6.6p1/sbin/sshd -i -f /nix/store/ai2a554az21b5zhd1kamcznbim4gd924-sshd_config (code=exited, status=1/FAILURE)
-  Process: 1648 ExecStartPre=/nix/store/i5wnidc4707k3pgcbhyjq3qb4ajgyx5n-unit-script/bin/sshd@-pre-start (code=exited, status=0/SUCCESS)
- Main PID: 1650 (code=exited, status=1/FAILURE)
+smbus doesn't exist on virtual machines, so perhaps one could disable loading this kernel module if it detects its inside a virtual machine
 
-Jul 15 02:20:12 matrix-node systemd[1]: Starting SSH Daemon (10.0.2.2:51317)...
-Jul 15 02:20:12 matrix-node systemd[1]: Started SSH Daemon (10.0.2.2:51317).
-Jul 15 02:22:12 matrix-node systemd[1]: sshd@0-10.0.2.15:22-10.0.2.2:51317.service: main process exited, code=exited, status=1/FAILURE
-Jul 15 02:22:12 matrix-node systemd[1]: Unit sshd@0-10.0.2.15:22-10.0.2.2:51317.service entered failed state.
-```
+systemd-logind error - I have no idea why this keeps happening
 
-However, there are 3 instances of SSHD services that were launched. This is proven via the `systemctl status sshd.socket` output shows that there were 3 connections accepted.
+unmounting -  I don't know why it cannot unmount /nix/store, when it can easily unmount all the other directories.
+
+Here's the context for unmounting (reversed - top most recent):
 
 ```
-$ sudo systemctl status sshd.socket
-● sshd.socket - SSH Socket
-   Loaded: loaded (/nix/store/g8s84aaj5p3dcak3c2xinlwm7n7vxn52-unit/sshd.socket)
-   Active: active (listening) since Tue 2014-07-15 02:20:06 UTC; 1h 36min ago
-   Listen: [::]:22 (Stream)
- Accepted: 3; Connected: 1
-
-Jul 15 02:20:06 matrix-node systemd[1]: Listening on SSH Socket.
+Jul 14 08:27:57 matrix-node systemd[1]: Reached target Shutdown.
+Jul 14 08:27:57 matrix-node systemd[1]: Starting Shutdown.
+Jul 14 08:27:57 matrix-node systemd[1]: Stopped Remount Root and Kernel File Systems.
+Jul 14 08:27:57 matrix-node systemd[1]: Stopping Remount Root and Kernel File Systems...
+Jul 14 08:27:57 matrix-node systemd[1]: Stopped target Local File Systems (Pre).
+Jul 14 08:27:57 matrix-node systemd[1]: Stopping Local File Systems (Pre).
+Jul 14 08:27:57 matrix-node systemd[1]: Reached target Unmount All Filesystems.
+Jul 14 08:27:57 matrix-node systemd[1]: Starting Unmount All Filesystems.
+Jul 14 08:27:57 matrix-node systemd[1]: Stopped Update UTMP about System Boot/Shutdown.
+Jul 14 08:27:57 matrix-node systemd[1]: Stopped Load/Save Random Seed.
+Jul 14 08:27:57 matrix-node systemd[1]: Failed unmounting /nix/store.
+Jul 14 08:27:57 matrix-node systemd[1]: nix-store.mount mount process exited, code=exited status=32
+Jul 14 08:27:57 matrix-node systemd[1]: Stopped Setup Virtual Console.
+Jul 14 08:27:57 matrix-node systemd[1]: Stopping Setup Virtual Console...
+Jul 14 08:27:57 matrix-node systemd[1]: Stopped Load Kernel Modules.
+Jul 14 08:27:57 matrix-node umount[8921]: use the device is found by lsof(8) or fuser(1).)
+Jul 14 08:27:57 matrix-node umount[8921]: (In some cases useful info about processes that
+Jul 14 08:27:57 matrix-node umount[8921]: umount: /nix/store: target is busy
+Jul 14 08:27:57 matrix-node systemd[1]: Stopping Load Kernel Modules...
+Jul 14 08:27:57 matrix-node systemd[1]: Stopping Update UTMP about System Boot/Shutdown...
+Jul 14 08:27:57 matrix-node systemd[1]: Stopped Apply Kernel Variables.
+Jul 14 08:27:57 matrix-node systemd[1]: Stopping Apply Kernel Variables...
+Jul 14 08:27:57 matrix-node systemd[1]: Stopping Load/Save Random Seed...
+Jul 14 08:27:57 matrix-node systemd[1]: Stopped target System Initialization.
+Jul 14 08:27:57 matrix-node systemd[1]: Stopping System Initialization.
+Jul 14 08:27:57 matrix-node systemd[1]: Unmounting /nix/store...
 ```
 
-I'm launching this through vagrant. This means there should at least be 2 sshd instances. The first would be when vagrant boots the VM up, and then ssh in to setup the network and shared folders. The second is when I run `vagrant ssh` to ssh into the machine.
-
-However this shows 3 instances. I did some more digging and found that these 3 instances were:
+Here's the context for the logind (reversed - top most recent):
 
 ```
-sshd@0-10.0.2.15:22-10.0.2.2:51317.service  -> Failed - Unknown ???
-sshd@0-10.0.2.15:22-10.0.2.2:51331.service -> Succeeded and Exited - Vagrant Startup Session
-sshd@0-10.0.2.15:22-10.0.2.2:51446.service -> Still running (current session)
+Jul 14 08:27:57 matrix-node dhcpcd[1684]: received signal TERM from PID 1, stopping
+Jul 14 08:27:57 matrix-node systemd[8371]: pam_unix(systemd-user:session): session closed for user operator
+Jul 14 08:27:57 matrix-node systemd[8370]: Received SIGRTMIN+24 from PID 8814 (kill).
+Jul 14 08:27:57 matrix-node systemd[1]: Stopping Firewall...
+Jul 14 08:27:57 matrix-node systemd[1]: Stopped target Network.
+Jul 14 08:27:57 matrix-node systemd[1]: Stopping Network.
+Jul 14 08:27:57 matrix-node systemd[1]: Stopped target Multi-User System.
+Jul 14 08:27:57 matrix-node systemd[1]: Stopping Multi-User System.
+Jul 14 08:27:57 matrix-node systemd-logind[1339]: Failed to abandon session scope: Connection reset by peer
+Jul 14 08:27:57 matrix-node systemd[1]: Stopping D-Bus System Message Bus...
+Jul 14 08:27:57 matrix-node systemd[1]: Stopping Mount ZFS Volumes...
+Jul 14 08:27:57 matrix-node systemd[1]: Stopping NTP Daemon...
+Jul 14 08:27:57 matrix-node ntpd[1746]: ntpd exiting on signal 15
+Jul 14 08:27:57 matrix-node systemd[1]: Stopping Virtual Machine and Container Registration Service...
+Jul 14 08:27:57 matrix-node systemd[1]: Stopping SSH Daemon (10.0.2.2:61847)...
+Jul 14 08:27:57 matrix-node systemd[8370]: Stopped target Sockets.
+Jul 14 08:27:57 matrix-node systemd[8370]: Stopping Sockets.
+Jul 14 08:27:57 matrix-node systemd[8370]: Stopped target Timers.
+Jul 14 08:27:57 matrix-node systemd[8370]: Stopping Timers.
+Jul 14 08:27:57 matrix-node systemd[8370]: Stopping Timers.
+Jul 14 08:27:57 matrix-node dhcpcd[1684]: received signal TERM from PID 1, stopping
+Jul 14 08:27:57 matrix-node systemd[8371]: pam_unix(systemd-user:session): session closed for user operator
+Jul 14 08:27:57 matrix-node systemd[8370]: Received SIGRTMIN+24 from PID 8814 (kill).
+Jul 14 08:27:57 matrix-node systemd[1]: Stopping Firewall...
+Jul 14 08:27:57 matrix-node systemd[1]: Stopped target Network.
+Jul 14 08:27:57 matrix-node systemd[1]: Stopping Network.
+Jul 14 08:27:57 matrix-node systemd[1]: Stopped target Multi-User System.
+Jul 14 08:27:57 matrix-node systemd[1]: Stopping Multi-User System.
+Jul 14 08:27:57 matrix-node systemd-logind[1339]: Failed to abandon session scope: Connection reset by peer
+Jul 14 08:27:57 matrix-node systemd[1]: Stopping D-Bus System Message Bus...
+Jul 14 08:27:57 matrix-node systemd[1]: Stopping Mount ZFS Volumes...
+Jul 14 08:27:57 matrix-node systemd[1]: Stopping NTP Daemon...
+Jul 14 08:27:57 matrix-node ntpd[1746]: ntpd exiting on signal 15
+Jul 14 08:27:57 matrix-node systemd[1]: Stopping Virtual Machine and Container Registration Service...
+Jul 14 08:27:57 matrix-node systemd[1]: Stopping SSH Daemon (10.0.2.2:61847)...
 ```
 
-The 51317 happened first, then 51331, then 51446. Now I check `sudo journalctl -b -r`, and this is what I see (reversed, top most recent, bottom older):
+Context for TSC:
 
 ```
-...LOTS OF LOGS HERE...
-**Jul 15 02:22:12 matrix-node systemd[1]: Unit sshd@0-10.0.2.15:22-10.0.2.2:51317.service entered failed state.**
-Jul 15 02:22:12 matrix-node systemd[1]: sshd@0-10.0.2.15:22-10.0.2.2:51317.service: main process exited, code=exited, status=1/FAILURE
-Jul 15 02:20:26 matrix-node systemd[1]: Started User Manager for UID 1000.
-Jul 15 02:20:26 matrix-node systemd[2718]: Startup finished in 20ms.
-...LOTS OF LOGS HERE...
-Jul 15 02:20:26 matrix-node sshd[2713]: Accepted publickey for operator from 10.0.2.2 port 51336 ssh2: RSA dd:3b:b8:2e:85:04:06:e9:ab:ff:a8:0a:c0:04:6e:d6
-**Jul 15 02:20:26 matrix-node systemd[1]: Started SSH Daemon (10.0.2.2:51336).**
-Jul 15 02:20:26 matrix-node systemd[1]: Starting SSH Daemon (10.0.2.2:51336)...
-...LOTS OF LOGS HERE...
-Jul 15 02:20:15 matrix-node sshd[1757]: Accepted publickey for operator from 10.0.2.2 port 51331 ssh2: RSA dd:3b:b8:2e:85:04:06:e9:ab:ff:a8:0a:c0:04:6e:d6
-**Jul 15 02:20:15 matrix-node systemd[1]: Started SSH Daemon (10.0.2.2:51331).**
-Jul 15 02:20:15 matrix-node systemd[1]: Starting SSH Daemon (10.0.2.2:51331)...
-...LOTS OF LOGS HERE...
-**Jul 15 02:20:12 matrix-node systemd[1]: Started SSH Daemon (10.0.2.2:51317).**
-Jul 15 02:20:12 matrix-node systemd[1]: Starting SSH Daemon (10.0.2.2:51317)...
-Jul 15 02:20:12 matrix-node systemd[1]: Created slice system-sshd.slice.
-Jul 15 02:20:12 matrix-node systemd[1]: Starting system-sshd.slice.
+Jul 15 02:20:04 matrix-node kernel: tsc: Fast TSC calibration failed
+Jul 15 02:20:04 matrix-node kernel: tsc: PIT calibration matches PMTIMER. 2 loops
+Jul 15 02:20:04 matrix-node kernel: tsc: Detected 1671.219 MHz processor
+Jul 15 02:20:04 matrix-node kernel: Calibrating delay loop (skipped), value calculated using timer frequency.. 3342.43 BogoMIPS (lpj=1671219)
 ```
-
-Take a look at the ones that I marked with `** **`. They show that 51317 started first, and then later failed after 2 minutes. This is the unknown SSH instance, I don't know why this instance started, and nothing ever tried logging in. The other 2 ssh service instances started, succeeded. One of them by Vagrant, the other by my current session.
-
-So what is 51317? Why is it starting up with nothing trying to login, and then subsequently fail and cause my VM to be in a degraded state. Does this have something to do with the socket activation?
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/3279
+GitHub: https://github.com/NixOS/nixpkgs/issues/3280
