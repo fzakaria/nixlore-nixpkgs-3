@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Improvements to handing vim and vim plugins
-Date: Tue, 15 Jul 2014 13:00:01 +0000
-Message-ID: <3122.closed.1405429201@nixpkgs.nixlore.dev>
-In-Reply-To: <3122@nixpkgs.nixlore.dev>
-References: <3122@nixpkgs.nixlore.dev>
+Subject: Re: Go package support
+Date: Tue, 15 Jul 2014 16:28:38 +0000
+Message-ID: <3080.c49057539@nixpkgs.nixlore.dev>
+In-Reply-To: <3080@nixpkgs.nixlore.dev>
+References: <3080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3122
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3080#issuecomment-49057539
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+What about a buildGoPackage that overrides the phases? Like with ghc packages.
