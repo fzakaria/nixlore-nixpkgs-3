@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "aycanirican" <aycanirican@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] my-env: Support for running command directly by load-env-xxx script
-Date: Tue, 15 Jul 2014 09:57:04 +0000
-Message-ID: <3254.c49011774@nixpkgs.nixlore.dev>
-In-Reply-To: <3254@nixpkgs.nixlore.dev>
-References: <3254@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Added haskelPackages.jmacro-*
+Date: Tue, 15 Jul 2014 10:09:50 +0000
+Message-ID: <3282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3254#issuecomment-49011774
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3282
+X-GitHub-Login: aycanirican
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also see https://github.com/NixOS/nix/issues/272
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3282
+base-commit: 36dd91f0abe7e2103ca2fe27ea4b1b72be389322
