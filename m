@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "madjar" <madjar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] finalterm: New package
-Date: Tue, 15 Jul 2014 12:50:25 +0000
-Message-ID: <3263.merged.1405428625@nixpkgs.nixlore.dev>
-In-Reply-To: <3263@nixpkgs.nixlore.dev>
-References: <3263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vagrant: upgrade to 1.6.3
+Date: Tue, 15 Jul 2014 12:56:52 +0000
+Message-ID: <3278.c49027199@nixpkgs.nixlore.dev>
+In-Reply-To: <3278@nixpkgs.nixlore.dev>
+References: <3278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3263
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3278#issuecomment-49027199
+X-GitHub-Login: madjar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ef81572d846c47c7bc6db8fdc7780028686ec3e.
+Just installed it and I haven't run into any problem. Thanks a lot!
