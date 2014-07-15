@@ -1,17 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "wjlroe" <wjlroe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Polipo
-Date: Tue, 15 Jul 2014 15:34:45 +0000
-Message-ID: <3285.c49049878@nixpkgs.nixlore.dev>
-In-Reply-To: <3285@nixpkgs.nixlore.dev>
-References: <3285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Set ES_HOME for Elasticsearch
+Date: Tue, 15 Jul 2014 15:45:08 +0000
+Message-ID: <3284.c49051482@nixpkgs.nixlore.dev>
+In-Reply-To: <3284@nixpkgs.nixlore.dev>
+References: <3284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3285#issuecomment-49049878
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3284#issuecomment-49051482
+X-GitHub-Login: wjlroe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is using extraConfig entirely optional? (Is the service useful/working without it?)
-
-It seems you have mixed hard-tab and spaces for indenting. It should be 2 space per indent level.
+Actually, the service.elasticsearch sets this in the systemd config so don't need this in general (but on OS X, people will need to set that env var themselves because they presumably won't be using the systemd stuff)
