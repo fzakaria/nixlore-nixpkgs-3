@@ -1,15 +1,15 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Nixpkgs manual: update the section on license attributes to use lib.lice...
-Date: Wed, 16 Jul 2014 19:57:13 +0000
-Message-ID: <3022.c49218188@nixpkgs.nixlore.dev>
-In-Reply-To: <3022@nixpkgs.nixlore.dev>
-References: <3022@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_mass-replace_`license_=3D_"foo"`_with_licenses.=E2=80=A6?=
+Date: Wed, 16 Jul 2014 20:32:19 +0000
+Message-ID: <2999.c49222591@nixpkgs.nixlore.dev>
+In-Reply-To: <2999@nixpkgs.nixlore.dev>
+References: <2999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3022#issuecomment-49218188
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2999#issuecomment-49222591
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps we should switch to using the SPDX license ids: http://spdx.org/licenses/
++1 for adopting those identifiers.
