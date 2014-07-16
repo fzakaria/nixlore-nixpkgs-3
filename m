@@ -1,18 +1,15 @@
-From: "tailhook" <tailhook@users.noreply.github.com>
+From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] docker: update to version 1.0.1
-Date: Tue, 15 Jul 2014 21:32:32 +0000
-Message-ID: <3028.c49095756@nixpkgs.nixlore.dev>
-In-Reply-To: <3028@nixpkgs.nixlore.dev>
-References: <3028@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_mass-replace_`license_=3D_"foo"`_with_licenses.=E2=80=A6?=
+Date: Wed, 16 Jul 2014 19:51:56 +0000
+Message-ID: <2999.c49217475@nixpkgs.nixlore.dev>
+In-Reply-To: <2999@nixpkgs.nixlore.dev>
+References: <2999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3028#issuecomment-49095756
-X-GitHub-Login: tailhook
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2999#issuecomment-49217475
+X-GitHub-Login: cillianderoiste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, there is already a docker 1.1.0.
-I'd like to upgrade and also to create a module for docker.
-
-So is somebody already working on module for docker? And is there a reason why this has not been applied yet?
+silver_hook mentioned SPDX on IRC, which looks exhaustive: http://spdx.org/licenses/ perhaps we should adopt these identifiers? These are also used in the appstream tag for metadata_license: http://www.freedesktop.org/software/appstream/docs/chap-Metadata.html
