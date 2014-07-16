@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Polipo
-Date: Wed, 16 Jul 2014 16:29:11 +0000
-Message-ID: <3285.merged.1405528151@nixpkgs.nixlore.dev>
-In-Reply-To: <3285@nixpkgs.nixlore.dev>
-References: <3285@nixpkgs.nixlore.dev>
+Subject: Re: Socket activated SSHD shows error in journalctl early at boot
+Date: Wed, 16 Jul 2014 17:36:22 +0000
+Message-ID: <3279.c49200083@nixpkgs.nixlore.dev>
+In-Reply-To: <3279@nixpkgs.nixlore.dev>
+References: <3279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3285
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3279#issuecomment-49200083
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 75bbad8abeaf0da40ebdb20865bb6011ac7472db.
+What happens when you just open and close the port with telnet?
