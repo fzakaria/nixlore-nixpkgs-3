@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "codygman" <codygman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elasticsearch: add support for plugins
-Date: Tue, 15 Jul 2014 23:26:51 +0000
-Message-ID: <3292.c49106217@nixpkgs.nixlore.dev>
-In-Reply-To: <3292@nixpkgs.nixlore.dev>
-References: <3292@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] blaze-from-html: add version 0.3.2.1
+Date: Wed, 16 Jul 2014 01:17:27 +0000
+Message-ID: <3293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3292#issuecomment-49106217
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3293
+X-GitHub-Login: codygman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@garbas you were also asking for that if i remember correctly
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3293
+base-commit: 9087d03190418090f2374323650470d8299fef09
