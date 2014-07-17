@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "matejc" <matejc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-build fails for cabal packages with conditionals in test suites
-Date: Thu, 17 Jul 2014 13:40:58 +0000
-Message-ID: <3283.c49307618@nixpkgs.nixlore.dev>
-In-Reply-To: <3283@nixpkgs.nixlore.dev>
-References: <3283@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] connman: upgrade to version 1.24
+Date: Thu, 17 Jul 2014 20:33:09 +0000
+Message-ID: <3308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3283#issuecomment-49307618
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3308
+X-GitHub-Login: matejc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sol, the code is at https://github.com/peti/jailbreak-cabal.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3308
+base-commit: 1a1442db7426262fdc23890c61c0be22cc3e1e51
