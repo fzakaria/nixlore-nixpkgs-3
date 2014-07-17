@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update efibootmgr
-Date: Wed, 16 Jul 2014 22:49:45 +0000
-Message-ID: <2889.c49238294@nixpkgs.nixlore.dev>
-In-Reply-To: <2889@nixpkgs.nixlore.dev>
-References: <2889@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_mass-replace_`license_=3D_"foo"`_with_licenses.=E2=80=A6?=
+Date: Thu, 17 Jul 2014 07:38:22 +0000
+Message-ID: <2999.c49268305@nixpkgs.nixlore.dev>
+In-Reply-To: <2999@nixpkgs.nixlore.dev>
+References: <2999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2889#issuecomment-49238294
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2999#issuecomment-49268305
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nah this should be fine.
+Looks reasonable but I notice it separates X11 and MIT whereas we don't so that's something to look out for
