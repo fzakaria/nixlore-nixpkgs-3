@@ -1,55 +1,35 @@
 From: "Andreas Herrmann" <andreash87@gmx.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] hdf5: Add mpi support
-Date: Fri, 18 Jul 2014 20:54:06 +0000
-Message-ID: <3316.patch.8346343aa5e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] hdf5: Offer openmpi version of the package
+Date: Fri, 18 Jul 2014 20:54:07 +0000
+Message-ID: <3316.patch.2728b27f75dd@nixpkgs.nixlore.dev>
 In-Reply-To: <3316@nixpkgs.nixlore.dev>
 References: <3316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3316/commits/8346343aa5e2f92fb75a71217cdd68a53efdf227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3316/commits/2728b27f75dd51317cd60053a0c4be6bed70e8ae
 X-GitHub-Login: aherrmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Optionally, build the parallel version of hdf5.
 ---
- pkgs/tools/misc/hdf5/default.nix | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/tools/misc/hdf5/default.nix b/pkgs/tools/misc/hdf5/default.nix
-index a7d03d1335f0..43b3a3240e65 100644
---- a/pkgs/tools/misc/hdf5/default.nix
-+++ b/pkgs/tools/misc/hdf5/default.nix
-@@ -3,6 +3,7 @@
- , fetchurl
- , zlib ? null
- , szip ? null
-+, mpi ? null
- }:
- stdenv.mkDerivation rec {
-   version = "1.8.13";
-@@ -12,11 +13,22 @@ stdenv.mkDerivation rec {
-     sha256 = "1h9qdl321gzm3ihdhlijbl9sh9qcdrw94j7izg64yfqhxj7b7xl2";  			
-   };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f0e504ff014f..dcba004aab29 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1251,6 +1251,12 @@ let
  
-+  passthru = {
-+    mpiSupport = (mpi != null);
-+    inherit mpi;
+   hdf5 = callPackage ../tools/misc/hdf5 {
+     szip = null;
++    mpi = null;
 +  };
 +
-   buildInputs = []
-     ++ stdenv.lib.optional (zlib != null) zlib
-     ++ stdenv.lib.optional (szip != null) szip;
++  hdf5-mpi = hdf5.override {
++    szip = null;
++    mpi = pkgs.openmpi;
+   };
  
--  configureFlags = if szip != null then "--with-szlib=${szip}" else "";
-+  propagatedBuildInputs = []
-+    ++ stdenv.lib.optional (mpi != null) mpi;
-+
-+  configureFlags = "
-+    ${if szip != null then "--with-szlib=${szip}" else ""}
-+    ${if mpi != null then "--enable-parallel" else ""}
-+  ";
-   
-   patches = [./bin-mv.patch];
-   
+   heimdall = callPackage ../tools/misc/heimdall { };
