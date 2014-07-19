@@ -1,32 +1,17 @@
-From: "Joel Taylor" <me@joelt.io>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fix icu4c build on darwin
-Date: Sat, 19 Jul 2014 02:27:13 +0000
-Message-ID: <3318.patch.48d9dfa89053@nixpkgs.nixlore.dev>
-In-Reply-To: <3318@nixpkgs.nixlore.dev>
-References: <3318@nixpkgs.nixlore.dev>
+Subject: Re: Repeating bootup and shutdown errors in journald
+Date: Sat, 19 Jul 2014 03:47:45 +0000
+Message-ID: <3280.c49498722@nixpkgs.nixlore.dev>
+In-Reply-To: <3280@nixpkgs.nixlore.dev>
+References: <3280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3318/commits/48d9dfa89053b96d578623136d0024a435a28cb9
-X-GitHub-Login: pikajude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3280#issuecomment-49498722
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/icu/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+I sent a message through the kernel mailing list asking for more info on the patch. But it seems that nobody bothered to accept it. There were no disagreements to it. So apathy perhaps?
 
-diff --git a/pkgs/development/libraries/icu/default.nix b/pkgs/development/libraries/icu/default.nix
-index 12628e4c53db..a029eab6f121 100644
---- a/pkgs/development/libraries/icu/default.nix
-+++ b/pkgs/development/libraries/icu/default.nix
-@@ -30,7 +30,8 @@ stdenv.mkDerivation {
-     sed -i -e "s|/bin/sh|${stdenv.shell}|" configure
-   '';
- 
--  configureFlags = "--disable-debug";
-+  configureFlags = "--disable-debug" +
-+    stdenv.lib.optionalString stdenv.isDarwin " --enable-rpath";
- 
-   enableParallelBuilding = true;
- 
+I don't know of any distro accepting such a patch. So that's why I was asking if there was a way for me to specify to apply a patch simply from configuration.nix without going through forking nixpkgs... etc. Maybe a declarative API for kernel patching would be a good feature?
