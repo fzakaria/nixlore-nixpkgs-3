@@ -1,15 +1,15 @@
-From: "jcbrand" <jcbrand@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mutt_patched: Added nix expression for mutt with sidebar patch
-Date: Sat, 19 Jul 2014 21:58:07 +0000
-Message-ID: <3222.c49530604@nixpkgs.nixlore.dev>
-In-Reply-To: <3222@nixpkgs.nixlore.dev>
-References: <3222@nixpkgs.nixlore.dev>
+Subject: Re: x-updates status
+Date: Sun, 20 Jul 2014 06:10:09 +0000
+Message-ID: <3147.c49538255@nixpkgs.nixlore.dev>
+In-Reply-To: <3147@nixpkgs.nixlore.dev>
+References: <3147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3222#issuecomment-49530604
-X-GitHub-Login: jcbrand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3147#issuecomment-49538255
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW, debian packages it separately (i.e. gives ppl the option of using mutt without the sidebar).
+Ah, the GHC+darwin problem isn't connected to stuff in x-updates at all.
