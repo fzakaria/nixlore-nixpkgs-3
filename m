@@ -1,69 +1,43 @@
 From: "Joachim Schiele" <js@lastlog.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] added snes9x-gtk with pulseaudio support
-Date: Sun, 20 Jul 2014 08:40:15 +0000
-Message-ID: <3321.patch.9d8a80404738@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] made changes requested by pSub
+Date: Sun, 20 Jul 2014 08:40:16 +0000
+Message-ID: <3321.patch.743e3df3b85d@nixpkgs.nixlore.dev>
 In-Reply-To: <3321@nixpkgs.nixlore.dev>
 References: <3321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3321/commits/9d8a80404738a4bfb3ccb5ad337dbce6aebff1f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3321/commits/743e3df3b85dbaf7a7e76ceeeec7d60e66f3b406
 X-GitHub-Login: qknight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/emulators/snes9x-gtk/default.nix | 30 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/misc/emulators/snes9x-gtk/default.nix
+ pkgs/misc/emulators/snes9x-gtk/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/misc/emulators/snes9x-gtk/default.nix b/pkgs/misc/emulators/snes9x-gtk/default.nix
-new file mode 100644
-index 000000000000..e827a36a0871
---- /dev/null
+index e827a36a0871..e9805b277aab 100644
+--- a/pkgs/misc/emulators/snes9x-gtk/default.nix
 +++ b/pkgs/misc/emulators/snes9x-gtk/default.nix
-@@ -0,0 +1,30 @@
-+{stdenv, fetchurl, nasm, SDL, zlib, libpng, ncurses, mesa, intltool, gtk, pkgconfig, libxml2, x11, pulseaudio}:
-+
-+stdenv.mkDerivation {
-+  name = "snes9x-gtk-1.53";
-+
-+  src = fetchurl {
-+    url = http://files.ipherswipsite.com/snes9x/snes9x-1.53-src.tar.bz2;
-+    sha256 = "9f7c5d2d0fa3fe753611cf94e8879b73b8bb3c0eab97cdbcb6ab7376efa78dc3";
-+  };
-+
-+  buildInputs = [ nasm SDL zlib libpng ncurses mesa intltool gtk pkgconfig libxml2 x11 pulseaudio];
-+
-+  preConfigure = ''
-+    cd gtk
-+  '';
-+
-+  configureFlags = "--prefix=$out/ --with-opengl";
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp snes9x-gtk $out/bin
-+  '';
-+
-+  meta = {
-+    description = "Snes9x is a portable, freeware Super Nintendo Entertainment System (SNES) emulator. It basically allows you to play most games designed for the SNES and Super Famicom Nintendo game systems on your PC or Workstation; which includes some real gems that were only ever released in Japan.";
-+    license = "LGPL";
-+    maintainers = [ stdenv.lib.maintainers.qknight ];
-+    homepage = http://www.snes9x.com/;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b3ba6a64df2f..ffa8c74b89e5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11206,6 +11206,8 @@ let
+@@ -10,9 +10,7 @@ stdenv.mkDerivation {
  
-   zsnes = callPackage_i686 ../misc/emulators/zsnes { };
+   buildInputs = [ nasm SDL zlib libpng ncurses mesa intltool gtk pkgconfig libxml2 x11 pulseaudio];
  
-+  snes9x-gtk = callPackage ../misc/emulators/snes9x-gtk { };
-+
-   misc = import ../misc/misc.nix { inherit pkgs stdenv; };
+-  preConfigure = ''
+-    cd gtk
+-  '';
++  sourceRoot = "snes9x-1.53-src/gtk";
  
-   bullet = callPackage ../development/libraries/bullet {};
+   configureFlags = "--prefix=$out/ --with-opengl";
+ 
+@@ -22,7 +20,8 @@ stdenv.mkDerivation {
+   '';
+ 
+   meta = {
+-    description = "Snes9x is a portable, freeware Super Nintendo Entertainment System (SNES) emulator. It basically allows you to play most games designed for the SNES and Super Famicom Nintendo game systems on your PC or Workstation; which includes some real gems that were only ever released in Japan.";
++    description = "a portable, freeware Super Nintendo Entertainment System (SNES) emulator";
++    longDescription = "Snes9x is a portable, freeware Super Nintendo Entertainment System (SNES) emulator. It basically allows you to play most games designed for the SNES and Super Famicom Nintendo game systems on your PC or Workstation; which includes some real gems that were only ever released in Japan.";
+     license = "LGPL";
+     maintainers = [ stdenv.lib.maintainers.qknight ];
+     homepage = http://www.snes9x.com/;
