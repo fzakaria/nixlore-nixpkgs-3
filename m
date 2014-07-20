@@ -1,31 +1,31 @@
-From: "Emery Hemingway" <emery@vfemail.net>
+From: "Vladimir Kirillov" <proger@wilab.org.ua>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rsyncd: default read/write permissions should be nobody:nogroup
-Date: Sun, 20 Jul 2014 18:14:25 +0000
-Message-ID: <3326.patch.38d66ed91eea@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rsync: sha256 for the patch was updated
+Date: Sun, 20 Jul 2014 18:14:26 +0000
+Message-ID: <3326.patch.66948d580635@nixpkgs.nixlore.dev>
 In-Reply-To: <3326@nixpkgs.nixlore.dev>
 References: <3326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3326/commits/38d66ed91eea58f497dab978cfe4813a2f142a09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3326/commits/66948d5806354b73512b8f39efe0401608c8ed83
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/sync/rsync/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/applications/networking/sync/rsync/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/sync/rsync/default.nix b/pkgs/applications/networking/sync/rsync/default.nix
-index 0b3343b67314..6a5c574f6383 100644
+index 6a5c574f6383..00a00530df44 100644
 --- a/pkgs/applications/networking/sync/rsync/default.nix
 +++ b/pkgs/applications/networking/sync/rsync/default.nix
-@@ -30,6 +30,8 @@ stdenv.mkDerivation rec {
-   buildInputs = stdenv.lib.optional enableACLs acl;
-   nativeBuildInputs = [perl];
- 
-+  configureFlags = "--with-nobody-group=nogroup";
-+
-   meta = {
-     homepage = http://samba.anu.edu.au/rsync/;
-     description = "A fast incremental file transfer utility";
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+   srcs = [mainSrc] ++ stdenv.lib.optional enableCopyDevicesPatch patchesSrc;
+   patches = [(fetchurl {
+       url = "https://git.samba.org/?p=rsync.git;a=commitdiff_plain;h=0dedfbce2c1b851684ba658861fe9d620636c56a";
+-      sha256 = "1jpwwdf07naqxc8fv1lspc95jgk50j5j3wvf037bjay2qzpwjmvf";
++      sha256 = "0j1pqmwsqc5mh815x28izi4baki2y2r5q8k7ma1sgs4xsgjc4rk8";
+       name = "CVE-2014-2855.patch";
+     })]
+     ++ stdenv.lib.optional enableCopyDevicesPatch "./patches/copy-devices.diff";
