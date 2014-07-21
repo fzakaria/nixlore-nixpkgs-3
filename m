@@ -1,15 +1,22 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "svenkeidel" <svenkeidel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Logstash 1.4.2
-Date: Mon, 21 Jul 2014 18:02:11 +0000
-Message-ID: <3323.merged.1405965731@nixpkgs.nixlore.dev>
-In-Reply-To: <3323@nixpkgs.nixlore.dev>
-References: <3323@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] added metainformation for gpodder and mygpoclient
+Date: Mon, 21 Jul 2014 19:44:29 +0000
+Message-ID: <3338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3323
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3338
+X-GitHub-Login: svenkeidel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 261ecebfaf4970966d37b737f1a72fdee044df32.
+Hi,
+
+I added meta informations for gpodder and mygpoclient.
+
+Best,
+Sven
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3338
+base-commit: 261ecebfaf4970966d37b737f1a72fdee044df32
