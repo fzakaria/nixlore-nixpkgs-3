@@ -1,48 +1,38 @@
-From: "Damien Cassou" <damien.cassou@gmail.com>
+From: "tailhook" <tailhook@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Adding a missing instruction for EFI installations
-Date: Mon, 21 Jul 2014 15:56:12 +0000
-Message-ID: <3336.patch.812da7cd2f9e@nixpkgs.nixlore.dev>
-In-Reply-To: <3336@nixpkgs.nixlore.dev>
-References: <3336@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add `--no-same-permission` to `tar` command in node package builder
+Date: Mon, 21 Jul 2014 16:01:55 +0000
+Message-ID: <3337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3336/commits/812da7cd2f9e6cfdd9592c1e397af378b76a4ed8
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3337
+X-GitHub-Login: tailhook
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit also adds a link to rEFInd which is a useful tool to manage
-EFI systems. If this link is not desired, I can remove it.
----
- nixos/doc/manual/installation.xml | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+This is because of an error while using `nix` under Archlinux:
 
-diff --git a/nixos/doc/manual/installation.xml b/nixos/doc/manual/installation.xml
-index 3da5e3009771..4cbfcc229fa4 100644
---- a/nixos/doc/manual/installation.xml
-+++ b/nixos/doc/manual/installation.xml
-@@ -320,7 +320,10 @@ changes:
- <itemizedlist>
-   <listitem>
-     <para>You should boot the live CD in UEFI mode (consult your
--    specific hardware's documentation for instructions).</para>
-+    specific hardware's documentation for instructions). You may find
-+    the <link
-+    xlink:href="http://www.rodsbooks.com/refind">rEFInd
-+    boot manager</link> useful.</para>
-   </listitem>
-   <listitem>
-     <para>Instead of <command>fdisk</command>, you should use
-@@ -335,6 +338,11 @@ changes:
-     should do this automatically for new configurations when booted in
-     UEFI mode.</para>
-   </listitem>
-+  <listitem>
-+    <para>After having mounted your installation partition to
-+    <code>/mnt</code>, you must mount the <code>boot</code> partition
-+    to <code>/mnt/boot</code>.</para>
-+  </listitem>
-   <listitem>
-     <para>You may want to look at the options starting with
-     <option>boot.loader.efi</option> and <option>boot.loader.gummiboot</option>
+```
+building path(s) `/nix/store/rwkcbhv9jfhzhandfslg62knl2xw0r7m-node-sources'
+building /nix/store/rwkcbhv9jfhzhandfslg62knl2xw0r7m-node-sources
+suspicious ownership or permission on `/nix/store/rwkcbhv9jfhzhandfslg62knl2xw0r7m-node-sources'; rejecting this build output
+cannot build derivation `/nix/store/01qsszx9y2kyx1x72zr5magy2la98720-uglify-js-2.4.15.drv': 1 dependencies couldn't be built
+```
+
+The permissions on all file are like the following:
+
+```
+drwxrwxr-x 1 root root    358 Jun  9 17:04 .
+drwxr-xr-x 1 root root 421110 Jul 21 15:49 ..
+-rw-rw-r-- 1 root root     22 Jun  9 17:04 .gitattributes
+```
+
+After the fix, permissions are OK, and no suspicious error any more.
+
+Error is encountered for any node package built. I'm not sure why it
+fails on Arch but work on nixos, but I believe the flag is safe to add
+anyway.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3337
+base-commit: 430bf4719e56e6448ebf75571787f5a526ed2b47
