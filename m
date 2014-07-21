@@ -1,15 +1,17 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] A Makefile to build nixos manual
-Date: Mon, 21 Jul 2014 14:09:01 +0000
-Message-ID: <3333.c49609676@nixpkgs.nixlore.dev>
-In-Reply-To: <3333@nixpkgs.nixlore.dev>
-References: <3333@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Make the networkmanager group more discoverable
+Date: Mon, 21 Jul 2014 14:21:39 +0000
+Message-ID: <3334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3333#issuecomment-49609676
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3334
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I hoped for a `nix-build -A nixos-manual` or such. Isn't there something like this already?
+This change makes the manual present the networkmanager group at several places to make sure new users see it.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3334
+base-commit: 4cac67cadaccad2807613463c65d8948b575575f
