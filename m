@@ -1,15 +1,22 @@
-From: "ip1981" <ip1981@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] Added concatMapStringsSep & concatImapStringsSep
-Date: Mon, 21 Jul 2014 10:41:38 +0000
-Message-ID: <3325.c49591672@nixpkgs.nixlore.dev>
-In-Reply-To: <3325@nixpkgs.nixlore.dev>
-References: <3325@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] A Makefile to build nixos manual
+Date: Mon, 21 Jul 2014 13:52:39 +0000
+Message-ID: <3333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3325#issuecomment-49591672
-X-GitHub-Login: ip1981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3333
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-omg, thanks :-)
+This is copy/pasted from /doc/Makefile with these additions:
+- `options-db.xml` is generated with empty content if it does not exist
+  yet ;
+- `version` is generated with empty content if it does not exist yet
+
+This Makefile is only useful for users not having nix installed.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3333
+base-commit: 430bf4719e56e6448ebf75571787f5a526ed2b47
