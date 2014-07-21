@@ -1,15 +1,15 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "chaoflow" <chaoflow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] A Makefile to build nixos manual
-Date: Mon, 21 Jul 2014 14:54:35 +0000
-Message-ID: <3333.closed.1405954475@nixpkgs.nixlore.dev>
-In-Reply-To: <3333@nixpkgs.nixlore.dev>
-References: <3333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Make the networkmanager group more discoverable
+Date: Mon, 21 Jul 2014 14:54:38 +0000
+Message-ID: <3334.c49615859@nixpkgs.nixlore.dev>
+In-Reply-To: <3334@nixpkgs.nixlore.dev>
+References: <3334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3333
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3334#issuecomment-49615859
+X-GitHub-Login: chaoflow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I am not sure whether what you describe is correct. While I am in the wheel group I can use wpa_gui and wpa_cli to configure the default wpa_supplicant. No need for networkmanager.
