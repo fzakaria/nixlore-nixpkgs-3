@@ -1,15 +1,17 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "tailhook" <tailhook@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] added gpodder package
-Date: Mon, 21 Jul 2014 16:41:35 +0000
-Message-ID: <3327.c49631273@nixpkgs.nixlore.dev>
-In-Reply-To: <3327@nixpkgs.nixlore.dev>
-References: <3327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add `--no-same-permission` to `tar` command in node package builder
+Date: Mon, 21 Jul 2014 17:37:12 +0000
+Message-ID: <3337.c49638545@nixpkgs.nixlore.dev>
+In-Reply-To: <3337@nixpkgs.nixlore.dev>
+References: <3337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3327#issuecomment-49631273
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3337#issuecomment-49638545
+X-GitHub-Login: tailhook
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the package @svenkeidel, great that you got it working! Could you please also add yourself to lib/maintainers.nix and add a meta section to include the license, homepage etc. Cheers!
+> Probably because you are running nix without nix-daemon on archlinux.
+
+No, I'm running it with daemon (and database owned by root)
