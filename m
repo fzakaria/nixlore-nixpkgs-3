@@ -1,22 +1,15 @@
-From: "svenkeidel" <svenkeidel@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] added gpodder package
-Date: Mon, 21 Jul 2014 16:03:52 +0000
-Message-ID: <3327.c49625936@nixpkgs.nixlore.dev>
-In-Reply-To: <3327@nixpkgs.nixlore.dev>
-References: <3327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add `--no-same-permission` to `tar` command in node package builder
+Date: Mon, 21 Jul 2014 16:29:53 +0000
+Message-ID: <3337.c49629480@nixpkgs.nixlore.dev>
+In-Reply-To: <3337@nixpkgs.nixlore.dev>
+References: <3337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3327#issuecomment-49625936
-X-GitHub-Login: svenkeidel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3337#issuecomment-49629480
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem is, if I don't override the install phase, I get
-
-```
-Missing file: share/applications/gpodder.desktop
-
-If you want to install, use "make install" instead of using
-setup.py directly. See the README file for more information.
-```
+Probably because you are running nix without nix-daemon on archlinux.
