@@ -1,15 +1,15 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos default channel: use http instead of https
-Date: Mon, 21 Jul 2014 09:44:06 +0000
-Message-ID: <2688.c49587543@nixpkgs.nixlore.dev>
+Date: Mon, 21 Jul 2014 09:52:42 +0000
+Message-ID: <2688.c49588214@nixpkgs.nixlore.dev>
 In-Reply-To: <2688@nixpkgs.nixlore.dev>
 References: <2688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2688#issuecomment-49587543
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2688#issuecomment-49588214
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But all the files are hashed, right? So it's enough to sign manifests. But it seems they are neither signed NixOS/nix#18… =(
+Manifests aren't used nowadays, as commented on the issue. IIRC, there is support for signed binary caches, but not used by our Hydra.nixos.org (yet).
