@@ -1,31 +1,21 @@
-From: "Ian-Woo Kim" <ianwookim@gmail.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] krb5: explicitly giving --with-tcl=no option for configure to remove impurity
-Date: Sun, 20 Jul 2014 21:09:48 +0000
-Message-ID: <3328.patch.7dfd21e982b0@nixpkgs.nixlore.dev>
-In-Reply-To: <3328@nixpkgs.nixlore.dev>
-References: <3328@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Adds javalib and sawja
+Date: Mon, 21 Jul 2014 08:53:14 +0000
+Message-ID: <3329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3328/commits/7dfd21e982b0be77259a041f08a4f2834c38d977
-X-GitHub-Login: wavewave
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3329
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/kerberos/krb5.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Javalib is a library that parses Java .class files into OCaml data
+structures. Sawja is a library written in OCaml, relying on Javalib to
+provide a high level representation of Java bytecode programs.
 
-diff --git a/pkgs/development/libraries/kerberos/krb5.nix b/pkgs/development/libraries/kerberos/krb5.nix
-index 647a6b031138..eeb09a68afbe 100644
---- a/pkgs/development/libraries/kerberos/krb5.nix
-+++ b/pkgs/development/libraries/kerberos/krb5.nix
-@@ -23,6 +23,8 @@ stdenv.mkDerivation (rec {
-     cd ${name}/src
-   '';
- 
-+  configureFlags = "--with-tcl=no";
-+
-   #doCheck = true; # report: No suitable file for testing purposes
- 
-   enableParallelBuilding = true;
+Homepage: http://sawja.inria.fr/
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3329
+base-commit: cd3ba19ec0d8752dd98c6f3f24aac80ea28426c0
