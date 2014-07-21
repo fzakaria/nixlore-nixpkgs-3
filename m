@@ -1,63 +1,68 @@
 From: "Florent Becker" <florent.becker@ens-lyon.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] add the ocaml 'lambda-term' library (terminal control)
-Date: Mon, 21 Jul 2014 09:55:20 +0000
-Message-ID: <3331.patch.f8682f7e92fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] add utop (improved ocaml toplevel)
+Date: Mon, 21 Jul 2014 09:55:21 +0000
+Message-ID: <3331.patch.189113fce69e@nixpkgs.nixlore.dev>
 In-Reply-To: <3331@nixpkgs.nixlore.dev>
 References: <3331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3331/commits/f8682f7e92fe6d57cdb6b2b0dd53ac109bea602d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3331/commits/189113fce69e3418839f2c51f3e09d97cb569f14
 X-GitHub-Login: FlorentBecker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/lambda-term/default.nix     | 41 +++++++++++++++++++
+ pkgs/development/tools/ocaml/utop/default.nix | 46 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/lambda-term/default.nix
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/tools/ocaml/utop/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/lambda-term/default.nix b/pkgs/development/ocaml-modules/lambda-term/default.nix
+diff --git a/pkgs/development/tools/ocaml/utop/default.nix b/pkgs/development/tools/ocaml/utop/default.nix
 new file mode 100644
-index 000000000000..7d190dfe57c7
+index 000000000000..d2ecfe1e03d6
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/lambda-term/default.nix
-@@ -0,0 +1,41 @@
-+{stdenv, fetchurl, libev, ocaml, findlib, ocaml_lwt, ocaml_react, zed}:
++++ b/pkgs/development/tools/ocaml/utop/default.nix
+@@ -0,0 +1,46 @@
++{stdenv, fetchurl, ocaml, findlib, lambdaTerm, ocaml_lwt, makeWrapper,
++ ocaml_react, camomile, zed
++}:
 +
 +stdenv.mkDerivation rec {
-+  version = "1.6";
-+  name = "lambda-term-${version}";
++  version = "1.14";
++  name = "utop-${version}";
 +  
 +  src = fetchurl {
-+    url = https://github.com/diml/lambda-term/archive/1.6.tar.gz;
-+    sha256 = "1rhfixdgpylxznf6sa9wr31wb4pjzpfn5mxhxqpbchmpl2afwa09";
++    url = https://github.com/diml/utop/archive/1.14.tar.gz;
++    sha256 = "17dqinvdrpba2fjs7sl6gxs47rrx6j8a5bbjhc7flp6bdls898zk";
 +  };
-+    
-+  buildInputs = [ libev ocaml findlib ocaml_lwt ocaml_react ];
++  
++  buildInputs = [ ocaml findlib makeWrapper];
 +
-+  propagatedBuildInputs = [ zed ];
++  propagatedBuildInputs = [ lambdaTerm ocaml_lwt ];
 +
 +  createFindlibDestdir = true;
 +
-+  meta = { description = "Terminal manipulation library for OCaml";
-+    longDescription = '' 
-+    Lambda-term is a cross-platform library for
-+    manipulating the terminal. It provides an abstraction for keys,
-+    mouse events, colors, as well as a set of widgets to write
-+    curses-like applications.
-+
-+    The main objective of lambda-term is to provide a higher level
-+    functional interface to terminal manipulation than, for example,
-+    ncurses, by providing a native OCaml interface instead of bindings to
-+    a C library.
-+
-+    Lambda-term integrates with zed to provide text edition facilities in
-+    console applications.
++  buildPhase = ''
++    make
++    make doc
 +    '';
 +
-+    homepage = https://github.com/diml/lambda-term;
++  postFixup =
++  let ocamlVersion = (builtins.parseDrvName (ocaml.name)).version;
++  in
++   ''
++    wrapProgram "$out"/bin/utop --set CAML_LD_LIBRARY_PATH "${ocaml_lwt}"/lib/ocaml/${ocamlVersion}/site-lib/lwt/:"${lambdaTerm}"/lib/ocaml/${ocamlVersion}/site-lib/lambda-term/:'$CAML_LD_LIBRARY_PATH' --set OCAMLPATH "${ocaml_lwt}"/lib/ocaml/${ocamlVersion}/site-lib:${ocaml_react}/lib/ocaml/${ocamlVersion}/site-lib:${camomile}/lib/ocaml/${ocamlVersion}/site-lib:${zed}/lib/ocaml/${ocamlVersion}/site-lib:${lambdaTerm}/lib/ocaml/${ocamlVersion}/site-lib:"$out"/lib/ocaml/${ocamlVersion}/site-lib:'$OCAMLPATH'
++    '';
++
++  meta = {
++    description = "Universal toplevel for OCaml";
++    longDescription = ''
++    utop is an improved toplevel for OCaml. It can run in a terminal or in Emacs. It supports line edition, history, real-time and context sensitive completion, colors, and more.
++
++    It integrates with the tuareg mode in Emacs.
++    '';
++    homepage = https://github.com/diml/utop;
 +    license = stdenv.lib.licenses.bsd3;
 +    platforms = ocaml.meta.platforms;
 +    maintainers = [
@@ -66,15 +71,15 @@ index 000000000000..7d190dfe57c7
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b7c852a62363..723464dcaaaf 100644
+index 723464dcaaaf..bd710bb4fcc0 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3217,6 +3217,8 @@ let
-       gtkmathview = callPackage ../development/libraries/gtkmathview { };
-     };
+@@ -3285,6 +3285,8 @@ let
+     opam_1_1 = callPackage ../development/tools/ocaml/opam/1.1.nix { };
+     opam = opam_1_1;
  
-+    lambdaTerm = callPackage ../development/ocaml-modules/lambda-term { };
++    utop = callPackage ../development/tools/ocaml/utop { };
 +
-     menhir = callPackage ../development/ocaml-modules/menhir { };
+     yojson = callPackage ../development/ocaml-modules/yojson { };
  
-     mldonkey = callPackage ../applications/networking/p2p/mldonkey { };
+     zarith = callPackage ../development/ocaml-modules/zarith { };
