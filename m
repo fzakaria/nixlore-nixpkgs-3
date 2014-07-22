@@ -1,17 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Use XQuartz on Darwin
-Date: Tue, 22 Jul 2014 07:48:37 +0000
-Message-ID: <3101.c49708348@nixpkgs.nixlore.dev>
-In-Reply-To: <3101@nixpkgs.nixlore.dev>
-References: <3101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mutt_patched: Added nix expression for mutt with sidebar patch
+Date: Tue, 22 Jul 2014 10:55:58 +0000
+Message-ID: <3222.c49724316@nixpkgs.nixlore.dev>
+In-Reply-To: <3222@nixpkgs.nixlore.dev>
+References: <3222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3101#issuecomment-49708348
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3222#issuecomment-49724316
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks well-separated, and quite a lot of work, too.
+The mutt patch changes the name of the binary? Because if the name of the binary is the same, you can't install both mutt and mutt patched in the profile, therefore the flag is perfectly fine.
 
-I know very little about darwin and less about XQuartz, but what is the purpose of mesa there? It is (transitively) used by many other packages, as they need libGL_. At build time it's probably fine to use the newly added mesa-darwin, but during runtime I would expect to prefer the native /usr/lib/libGL_ on the machine, just as on NixOS we use the one from the chosen GPU driver.
+And, even if you did want to have both mutt and mutt patched in the same profile, depending on the withSidebar flag you could change the derivation name and rename the vim binary.
+
+@waldman you can simply conditionate the patches array depending on the withSidebar flag.
