@@ -1,15 +1,18 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "pikajude" <pikajude@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] added metainformation for gpodder and mygpoclient
-Date: Mon, 21 Jul 2014 19:57:58 +0000
-Message-ID: <3338.c49656990@nixpkgs.nixlore.dev>
-In-Reply-To: <3338@nixpkgs.nixlore.dev>
-References: <3338@nixpkgs.nixlore.dev>
+Subject: Documentation for how to add to rubyLibs using overriding
+Date: Tue, 22 Jul 2014 03:15:49 +0000
+Message-ID: <3339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3338#issuecomment-49656990
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3339
+X-GitHub-Login: pikajude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, now that you are it, if you add the platforms meta it will be built by hydra.
+I'd like to maintain a list of ruby gems of specific versions for some of my projects, but I don't want to modify my nixpkgs. Unfortunately I can't figure out how to modify the packages in rubyLibs. I can override individual packages but, unlike (say) haskellPackages, I can't modify the set itself to add new members. `haskellPackages.override` takes an `extension` argument, but `rubyLibs.override` doesn't do the same, and I'm not clever enough to figure out why; it seems that I can only override the arguments that rubyLibs was called with (stdenv, fetchurl, and so on).
+
+Help!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/3339
