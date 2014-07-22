@@ -1,15 +1,15 @@
-From: "rbvermaa" <rbvermaa@users.noreply.github.com>
+From: "evelant" <evelant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Package for Open Sans fonts.
-Date: Tue, 22 Jul 2014 12:38:20 +0000
-Message-ID: <3287.merged.1406032700@nixpkgs.nixlore.dev>
-In-Reply-To: <3287@nixpkgs.nixlore.dev>
-References: <3287@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add evemu tool to emulate and record input device event data
+Date: Tue, 22 Jul 2014 16:05:27 +0000
+Message-ID: <3343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3287
-X-GitHub-Login: rbvermaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3343
+X-GitHub-Login: evelant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2851d81d76bdd0bcb9a470d4da42a137ac099fe8.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3343
+base-commit: e7295597d8ddeeae344bb892490331f2476805ef
