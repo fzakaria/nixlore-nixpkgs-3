@@ -1,15 +1,32 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "CRogers" <CRogers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] privoxy: upstart to systemd conversion, actions file editing
-Date: Tue, 22 Jul 2014 23:09:56 +0000
-Message-ID: <3344.c49813797@nixpkgs.nixlore.dev>
-In-Reply-To: <3344@nixpkgs.nixlore.dev>
-References: <3344@nixpkgs.nixlore.dev>
+Subject: libsndfile fails to build on darwin (cannot find symbols for x86_64)
+Date: Tue, 22 Jul 2014 23:23:00 +0000
+Message-ID: <3347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3344#issuecomment-49813797
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3347
+X-GitHub-Login: CRogers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ehmry looks nice thanks. Perhaps it logs to systemd this way? Should be good. Otherwise, make it fork and tell systemd that the service type is forking, but I think if it logs to the journal that's better.
+Running `nix-shell --pure` with [this `default.nix`](https://gist.github.com/CRogers/c0e19a02cfbf7723123e#file-default-nix) results in [this build failure](https://gist.github.com/CRogers/c0e19a02cfbf7723123e#file-output-log). Notably, it errors out about not being able to find symbols:
+
+```
+Undefined symbols for architecture x86_64:
+  "_ogg_page_eos", referenced from:
+      _ogg_vorbis_open in ogg_vorbis.o
+      _vorbis_read_sample in ogg_vorbis.o
+      _vorbis_write_samples in ogg_vorbis.o
+      _vorbis_close in ogg_vorbis.o
+  "_ogg_page_granulepos", referenced from:
+      _ogg_vorbis_open in ogg_vorbis.o
+...
+ld: symbol(s) not found for architecture x86_64
+collect2: ld returned 1 exit status
+```
+
+I'm on OS X 10.9.2. This means I can't use the SDL haskell package :/
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/3347
