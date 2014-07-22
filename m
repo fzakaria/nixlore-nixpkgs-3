@@ -1,8 +1,8 @@
 From: "rbvermaa" <rbvermaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Package for Open Sans fonts.
-Date: Tue, 22 Jul 2014 12:38:11 +0000
-Message-ID: <3287.closed.1406032691@nixpkgs.nixlore.dev>
+Date: Tue, 22 Jul 2014 12:38:14 +0000
+Message-ID: <3287.reopened.1406032694@nixpkgs.nixlore.dev>
 In-Reply-To: <3287@nixpkgs.nixlore.dev>
 References: <3287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
