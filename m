@@ -1,40 +1,40 @@
 From: =?utf-8?q?=E5=AE=8B=E6=96=87=E6=AD=A6?= <iyzsong@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] gstreamer: update to 1.4.0
-Date: Tue, 22 Jul 2014 10:20:23 +0000
-Message-ID: <3342.patch.37373b05c2b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] gst-plugins-base: update to 1.4.0
+Date: Tue, 22 Jul 2014 10:20:24 +0000
+Message-ID: <3342.patch.5cf62d838af5@nixpkgs.nixlore.dev>
 In-Reply-To: <3342@nixpkgs.nixlore.dev>
 References: <3342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3342/commits/37373b05c2b8ae80b9971ca929982ef5aaeb006f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3342/commits/5cf62d838af5a7b1091c22b09560da75af6342e3
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gstreamer/core/default.nix | 4 ++--
+ pkgs/development/libraries/gstreamer/base/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/core/default.nix b/pkgs/development/libraries/gstreamer/core/default.nix
-index 37b69efaa81e..a99c0f14ecc3 100644
---- a/pkgs/development/libraries/gstreamer/core/default.nix
-+++ b/pkgs/development/libraries/gstreamer/core/default.nix
-@@ -3,7 +3,7 @@
+diff --git a/pkgs/development/libraries/gstreamer/base/default.nix b/pkgs/development/libraries/gstreamer/base/default.nix
+index b7d45caafb06..5509392bcc55 100644
+--- a/pkgs/development/libraries/gstreamer/base/default.nix
++++ b/pkgs/development/libraries/gstreamer/base/default.nix
+@@ -4,7 +4,7 @@
  }:
  
  stdenv.mkDerivation rec {
--  name = "gstreamer-1.2.4";
-+  name = "gstreamer-1.4.0";
+-  name = "gst-plugins-base-1.2.4";
++  name = "gst-plugins-base-1.4.0";
  
    meta = {
-     description = "Open source multimedia framework";
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+     description = "Base plugins and helper libraries";
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
  
    src = fetchurl {
-     url = "${meta.homepage}/src/gstreamer/${name}.tar.xz";
--    sha256 = "0aa93cqzrhm1z7rkzk343p251ifvih0d0l8xsng2ra3hg1xacz0y";
-+    sha256 = "15f68pn2b47x543ih7hj59czgzl4af14j15bgjq8ky145gf9zhr3";
+     url = "${meta.homepage}/src/gst-plugins-base/${name}.tar.xz";
+-    sha256 = "0l35zh2cdv515zv6n4yif49y6jfxzlf73q6g7k2vr52s7zf76qjd";
++    sha256 = "07jcs08hjyban0amls5s0g6i4a1hwiir1llwpqzlwkmnhfwx9bjx";
    };
  
    nativeBuildInputs = [
