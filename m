@@ -1,19 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: x-updates status
-Date: Wed, 23 Jul 2014 19:23:03 +0000
-Message-ID: <3147.c49922127@nixpkgs.nixlore.dev>
-In-Reply-To: <3147@nixpkgs.nixlore.dev>
-References: <3147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Use XQuartz on Darwin
+Date: Wed, 23 Jul 2014 22:53:05 +0000
+Message-ID: <3101.c49947138@nixpkgs.nixlore.dev>
+In-Reply-To: <3101@nixpkgs.nixlore.dev>
+References: <3101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3147#issuecomment-49922127
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3101#issuecomment-49947138
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra: what about me merging x-updates directly to master, like tomorrow? I thought you wanted to do it at once with staging, but I see quite lots of build regressions against master in there, whereas x-updates has practically none by itself.
+@vcunat Aside from a vboxvideo related error message (I ran glxinfo in a VM), it appears to be working:
 
-It's true that x-updates is significantly longer than originally intended (in both time and contents), mostly because it took me several days of work to fixup the freetype-2.5 update. That's why I'd like to merge it fast.
-- staging (with x-updates): http://hydra.nixos.org/eval/1138961?compare=1138350#tabs-now-fail
-- x-updates: http://hydra.nixos.org/eval/1139014?compare=1138350#tabs-now-fail
+https://gist.github.com/cstrahan/4874bc101b960486175e
