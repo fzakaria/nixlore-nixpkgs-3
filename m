@@ -1,36 +1,65 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gnuplot: version bump 4.6.3 -> 4.6.5
-Date: Wed, 23 Jul 2014 23:03:29 +0000
-Message-ID: <3355.patch.760cad296ddb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gnuplot: add optional Qt terminal
+Date: Wed, 23 Jul 2014 23:03:30 +0000
+Message-ID: <3355.patch.ac01b79c73f6@nixpkgs.nixlore.dev>
 In-Reply-To: <3355@nixpkgs.nixlore.dev>
 References: <3355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3355/commits/760cad296ddb3c9288bb1d823b569c6821ad0a2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3355/commits/ac01b79c73f6430f0601fd6665bc46a0408f1009
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/graphics/gnuplot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/graphics/gnuplot/default.nix | 6 +++++-
+ pkgs/top-level/all-packages.nix         | 2 ++
+ 2 files changed, 7 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/graphics/gnuplot/default.nix b/pkgs/tools/graphics/gnuplot/default.nix
-index e0f9ce2a2bf7..3eb253017ad5 100644
+index 3eb253017ad5..58e023a6aaa7 100644
 --- a/pkgs/tools/graphics/gnuplot/default.nix
 +++ b/pkgs/tools/graphics/gnuplot/default.nix
-@@ -20,11 +20,11 @@ let
+@@ -13,11 +13,13 @@
+ , pkgconfig ? null
+ , fontconfig ? null
+ , gnused ? null
+-, coreutils ? null }:
++, coreutils ? null
++, qt ? null }:
+ 
+ assert libX11 != null -> (fontconfig != null && gnused != null && coreutils != null);
+ let
    withX = libX11 != null && !aquaterm;
++  withQt = qt != null;
  in
  stdenv.mkDerivation rec {
--  name = "gnuplot-4.6.3";
-+  name = "gnuplot-4.6.5";
+   name = "gnuplot-4.6.5";
+@@ -31,11 +33,13 @@ stdenv.mkDerivation rec {
+     [ zlib gd texinfo readline emacs lua texLive
+       pango cairo pkgconfig makeWrapper ]
+     ++ stdenv.lib.optionals withX              [ libX11 libXpm libXt libXaw ]
++    ++ stdenv.lib.optional withQt [ qt ]
+     # compiling with wxGTK causes a malloc (double free) error on darwin
+     ++ stdenv.lib.optional (!stdenv.isDarwin) wxGTK;
  
-   src = fetchurl {
-     url = "mirror://sourceforge/gnuplot/${name}.tar.gz";
--    sha256 = "1xd7gqdhlk7k1p9yyqf9vkk811nadc7m4si0q3nb6cpv4pxglpyz";
-+    sha256 = "0bcsa5b33msddjs6mj0rhi81cs19h9p3ykixkkl70ifhqwqg0l75";
+   configureFlags =
+     (if withX then ["--with-x"] else ["--without-x"])
++    ++ (if withQt then ["--enable-qt"] else ["--disable-qt"])
+     ++ (if aquaterm then ["--with-aquaterm"] else ["--without-aquaterm"])
+     ;
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3c255103bb01..a9344b3be1fc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1156,6 +1156,8 @@ let
+       else stdenv;
    };
  
-   buildInputs =
++  gnuplot_qt = gnuplot.override { qt = qt4; };
++
+   # must have AquaTerm installed separately
+   gnuplot_aquaterm = gnuplot.override { aquaterm = true; };
+ 
