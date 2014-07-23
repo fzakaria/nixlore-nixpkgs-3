@@ -1,31 +1,17 @@
-From: "Luke Clifton" <ltclifton@gmail.com>
+From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Changed to correct license from licenses.*
-Date: Wed, 23 Jul 2014 13:24:54 +0000
-Message-ID: <3352.patch.dcb226deb787@nixpkgs.nixlore.dev>
-In-Reply-To: <3352@nixpkgs.nixlore.dev>
-References: <3352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] updated box2d from 2.1.2 to 3.1.0
+Date: Wed, 23 Jul 2014 14:04:49 +0000
+Message-ID: <3351.c49877811@nixpkgs.nixlore.dev>
+In-Reply-To: <3351@nixpkgs.nixlore.dev>
+References: <3351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3352/commits/dcb226deb787df743e04677f3dcbf6fec4c51dfb
-X-GitHub-Login: luke-clifton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3351#issuecomment-49877811
+X-GitHub-Login: Mathnerd314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/abduco/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I believe you've been "scooped", as the term goes, since https://github.com/NixOS/nixpkgs/commit/be4bdff8ab1358694a048475b4a95074e9eae6d6 already updated to 2.3.0 (which is what your commit does; AFAICT there is no 3.1.0). 
 
-diff --git a/pkgs/tools/misc/abduco/default.nix b/pkgs/tools/misc/abduco/default.nix
-index 772c0b982a7a..a3f5c4a1d61e 100644
---- a/pkgs/tools/misc/abduco/default.nix
-+++ b/pkgs/tools/misc/abduco/default.nix
-@@ -7,7 +7,7 @@ stdenv.mkDerivation rec {
- 
-     meta = {
-         homepage = http://brain-dump.org/projects/abduco;
--        license = "bsd";
-+        license = licenses.isc;
-         description = "Allows programs to be run independently from its controlling terminal";
-         platforms = with platforms; linux;
-     };
+If you're feeling up to it, you might try instead to package [2.3.2](https://code.google.com/p/box2d/source/detail?r=313), which requires updating the CMakelists.txt (unmaintained by Catto) to match the Visual Studio project (apparently maintained by Catto).
