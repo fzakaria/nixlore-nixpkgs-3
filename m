@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Use XQuartz on Darwin
-Date: Thu, 24 Jul 2014 07:18:42 +0000
-Message-ID: <3101.c49975075@nixpkgs.nixlore.dev>
+Date: Thu, 24 Jul 2014 16:31:20 +0000
+Message-ID: <3101.c50043024@nixpkgs.nixlore.dev>
 In-Reply-To: <3101@nixpkgs.nixlore.dev>
 References: <3101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3101#issuecomment-49975075
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3101#issuecomment-50043024
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A darwin inside VM surprised me, but it's probably almost identical to real darwin. BTW, that mentioned driver is in vbox guest additions (at least on Linux).
+@vcunat Oops - you wanted me to run that on Darwin! That works too:
+
+https://gist.github.com/cstrahan/fb18eed11dfa9b54e002
