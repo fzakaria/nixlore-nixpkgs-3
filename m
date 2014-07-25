@@ -1,16 +1,18 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] add uim: A multilingual input method framework.
-Date: Fri, 25 Jul 2014 14:22:02 +0000
-Message-ID: <2450.c50155665@nixpkgs.nixlore.dev>
+Date: Fri, 25 Jul 2014 14:35:16 +0000
+Message-ID: <2450.c50157794@nixpkgs.nixlore.dev>
 In-Reply-To: <2450@nixpkgs.nixlore.dev>
 References: <2450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2450#issuecomment-50155665
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2450#issuecomment-50157794
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lethalman 
-We don't need a wrapper script anyway if we include input methods as dependencies of the GTK+. GTK+ creates an `immodules.cache` containing the paths to the shared library files of the input methods at `$out/lib/gtk-2.0/2.10.0/immodules.cache` or `$out/lib/gtk-3.0/3.0.0/immodules.cache` at build time. GTK+ reads immodules.cache in its lib directory by default.
+@taku0 we don't do that for gdkpixbuf. The immodules.cache can be created by a derivation that pulls in all im modules. Then creates the immodules.cache that can be used by wrappers. Wrappers are already there for every gtk app due to gdkpixbuf and other stuff.
+This derivation will have a setup-hook that sets GTK2_IM_MODULE and GTK3_IM_MODULE to the immodules.cache.
+
+Then `buildInputs = [ immodules ];` and `--set GTK_IM_MODULE "$GTK3_IM_MODULE"`
