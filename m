@@ -1,34 +1,23 @@
-From: "Jascha Geerds" <jg@ekby.de>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Add activationScript for TrackPoint configuration
-Date: Fri, 25 Jul 2014 11:28:15 +0000
-Message-ID: <3370.patch.ead06339b86e@nixpkgs.nixlore.dev>
-In-Reply-To: <3370@nixpkgs.nixlore.dev>
-References: <3370@nixpkgs.nixlore.dev>
+Subject: Re: Emacs tramp sudo does not work
+Date: Fri, 25 Jul 2014 11:30:35 +0000
+Message-ID: <3368.c50137576@nixpkgs.nixlore.dev>
+In-Reply-To: <3368@nixpkgs.nixlore.dev>
+References: <3368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3370/commits/ead06339b86e6298f1eb2cc1f38a07f71cae99ec
-X-GitHub-Login: jgeerds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3368#issuecomment-50137576
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/tasks/trackpoint.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+With this line in `configuration.nix`, I managed to make tramp + sudo work even without the workaround:
 
-diff --git a/nixos/modules/tasks/trackpoint.nix b/nixos/modules/tasks/trackpoint.nix
-index d2d46c8c45a4..d1c6f8ac1565 100644
---- a/nixos/modules/tasks/trackpoint.nix
-+++ b/nixos/modules/tasks/trackpoint.nix
-@@ -50,6 +50,11 @@ with lib;
-     ''
-       ACTION=="add|change", SUBSYSTEM=="input", ATTR{name}=="TPPS/2 IBM TrackPoint", ATTR{device/speed}="${toString config.hardware.trackpoint.speed}", ATTR{device/sensitivity}="${toString config.hardware.trackpoint.sensitivity}"
-     '';
-+
-+    system.activationScripts.trackpoint =
-+      ''
-+        ${config.systemd.package}/bin/udevadm trigger --attr-match=name="TPPS/2 IBM TrackPoint"
-+      '';
-   };
- 
- }
+``` nix
+programs.bash.promptInit = "PS1=\"# \"";
+```
+
+I think that the bash prompt defined by nixos is not supported by Emacs by default. I see two possible solutions:
+1. change nixos default prompt to make it match what Emacs accepts (I think Emacs accepts a fair range of prompts so this is my preferred solution)
+2. change Emacs configuration to add nixos default bash prompt to the `tramp-shell-prompt-pattern`
