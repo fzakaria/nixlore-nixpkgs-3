@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/munin: change activationScript to preStart script
-Date: Fri, 25 Jul 2014 22:35:23 +0000
-Message-ID: <3359.closed.1406327723@nixpkgs.nixlore.dev>
-In-Reply-To: <3359@nixpkgs.nixlore.dev>
-References: <3359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update Serf to 0.6.3
+Date: Fri, 25 Jul 2014 23:28:38 +0000
+Message-ID: <3377.c50215181@nixpkgs.nixlore.dev>
+In-Reply-To: <3377@nixpkgs.nixlore.dev>
+References: <3377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3359
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3377#issuecomment-50215181
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Works for me LGTM
