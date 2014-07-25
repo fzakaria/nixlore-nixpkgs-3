@@ -1,22 +1,18 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "matejc" <matejc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Emacs tramp sudo does not work
-Date: Fri, 25 Jul 2014 09:36:05 +0000
-Message-ID: <3368.c50128020@nixpkgs.nixlore.dev>
-In-Reply-To: <3368@nixpkgs.nixlore.dev>
-References: <3368@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fix e18 cpufreq module: set setuid to freqset
+Date: Fri, 25 Jul 2014 10:54:31 +0000
+Message-ID: <3369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3368#issuecomment-50128020
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3369
+X-GitHub-Login: matejc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here is some `journalctl` output:
+fixes #3360
+and this fix is more of a hack, but I have no idea how to fix it otherwise
 
-``` bash
-$ journalctl -xn
-Jul 25 11:16:16 nixos sudo[28392]: cassou : TTY=pts/5 ; PWD=/tmp ; USER=root ; COMMAND=/run/current-system/sw/bin/bash
-Jul 25 11:16:16 nixos sudo[28392]: pam_unix(sudo:session): session opened for user root by (uid=0)
-Jul 25 11:16:57 nixos sudo[28392]: pam_unix(sudo:session): session closed for user root
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3369
+base-commit: 50510d1985e37cd7513464e9e308c0d1c24928de
