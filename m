@@ -1,15 +1,15 @@
 From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enlightenment 18 - error with cpufreq module
+Subject: Re: [PATCH 0/1] fix e18 cpufreq module: set setuid to freqset
 Date: Sat, 26 Jul 2014 12:24:23 +0000
-Message-ID: <3360.closed.1406377463@nixpkgs.nixlore.dev>
-In-Reply-To: <3360@nixpkgs.nixlore.dev>
-References: <3360@nixpkgs.nixlore.dev>
+Message-ID: <3369.merged.1406377463@nixpkgs.nixlore.dev>
+In-Reply-To: <3369@nixpkgs.nixlore.dev>
+References: <3369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3369
 X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as cbb6948b4e56fd73433b8e7ce60afd4eedca0791.
