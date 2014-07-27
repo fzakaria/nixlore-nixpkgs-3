@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed: build from source and ditch the installer
-Date: Sun, 27 Jul 2014 11:50:28 +0000
-Message-ID: <3386.c50262365@nixpkgs.nixlore.dev>
-In-Reply-To: <3386@nixpkgs.nixlore.dev>
-References: <3386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Python wrapper generator now fixes the argv[0] for console_scripts.
+Date: Sun, 27 Jul 2014 12:05:52 +0000
+Message-ID: <3387.c50262698@nixpkgs.nixlore.dev>
+In-Reply-To: <3387@nixpkgs.nixlore.dev>
+References: <3387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3386#issuecomment-50262365
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3387#issuecomment-50262698
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also a comment about update procedure would be nice, so people not working with node could update it.
+Instead I propose the use of `exec -a originalName` in makeWrapper itself. That would change the argv[0] of any program, not only python.
