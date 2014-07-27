@@ -1,17 +1,15 @@
-From: "qknight" <qknight@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Liquidfun fix
-Date: Sun, 27 Jul 2014 20:05:19 +0000
-Message-ID: <3373.c50284116@nixpkgs.nixlore.dev>
-In-Reply-To: <3373@nixpkgs.nixlore.dev>
-References: <3373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] at: upgrade to 3.1.14 - seems to solve problem with kernel > 3.5
+Date: Sun, 27 Jul 2014 21:08:25 +0000
+Message-ID: <3390.c50285825@nixpkgs.nixlore.dev>
+In-Reply-To: <3390@nixpkgs.nixlore.dev>
+References: <3390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3373#issuecomment-50284116
-X-GitHub-Login: qknight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3390#issuecomment-50285825
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this url might make problems in the near future since github downloads change hashes IIRC. what about using fetchgithub (iElectric was talking about it)?
-
-url="https://github.com/google/liquidfun/releases/download/v${version}/${name}";
+Pushed to master and cherry-picked back to release-14.04. Thanks!
