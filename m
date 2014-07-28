@@ -1,15 +1,15 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Turn some license strings into lib.licenses values
-Date: Mon, 28 Jul 2014 09:34:52 +0000
-Message-ID: <3008.c50317253@nixpkgs.nixlore.dev>
+Date: Mon, 28 Jul 2014 09:43:34 +0000
+Message-ID: <3008.c50318558@nixpkgs.nixlore.dev>
 In-Reply-To: <3008@nixpkgs.nixlore.dev>
 References: <3008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3008#issuecomment-50317253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3008#issuecomment-50318558
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Fuuzetsu, it would be good if `nix-env -qa \*` would still succeed.
+Merged.
