@@ -1,21 +1,22 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "tailhook" <tailhook@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Provide more assistance for users to find SSL certificates (the "unable to get local issuer certificate" problem)
-Date: Mon, 28 Jul 2014 18:58:21 +0000
-Message-ID: <3382.c50382471@nixpkgs.nixlore.dev>
-In-Reply-To: <3382@nixpkgs.nixlore.dev>
-References: <3382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Upgrade docker to 1.1.2 and add docker module
+Date: Mon, 28 Jul 2014 19:10:56 +0000
+Message-ID: <3391.c50384197@nixpkgs.nixlore.dev>
+In-Reply-To: <3391@nixpkgs.nixlore.dev>
+References: <3391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3382#issuecomment-50382471
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3391#issuecomment-50384197
+X-GitHub-Login: tailhook
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-EDIT: More general proposal based on @edolstra one. nix-env activation scripts as
-nix-support/nix-env. These nix-support/nix-env scripts will be concatenated in a profile.sh derivation. This profile.sh will be symlinked in the profile (same level of manifest.nix). Then profile.d/nix.sh will simply source ~/.nix-profile/profile.sh .
-It could even be used for environment.systemPackages.
+> Please use types.lines instead of types.str fot extraOptions.
 
-At that point, curl would just have propagatedUserEnvPkgs = [ cacert ]; . That might solve also other problems like browser plugins that can be installed without creating a wrapper derivation for each change, or gdkpixbuf/immodules cache, or icons cache, or xmonad with contributions, or...
+Making it `types.lines` leads to something like this in systemd file:
 
-That's not the functional way, however. But for non-ABI/API stuff, like cacert or other stuff might work. We shall not abuse it.
+```
+ExecStart=/nix/store/2rzjzxliy6v9406x3zv42gh797bsy0bb-docker-1.1.2/bin/docker --daemon=true --group=docker
+--icc=true
+```
