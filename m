@@ -1,36 +1,15 @@
-From: "Georges Dubus" <georges.dubus@compiletoi.net>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Made fetchgit with leaveDotGit deterministic
-Date: Mon, 28 Jul 2014 07:40:13 +0000
-Message-ID: <3392.patch.4aab16fdb5eb@nixpkgs.nixlore.dev>
-In-Reply-To: <3392@nixpkgs.nixlore.dev>
-References: <3392@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.systemFilepath test failure on OSX 10.9.4
+Date: Mon, 28 Jul 2014 10:03:29 +0000
+Message-ID: <3354.c50320625@nixpkgs.nixlore.dev>
+In-Reply-To: <3354@nixpkgs.nixlore.dev>
+References: <3354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3392/commits/4aab16fdb5eb65414f3fdc9b14b2403863a6bff3
-X-GitHub-Login: madjar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3354#issuecomment-50320625
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There was a few files containing timestamp, so we now remove them.
-
-It shouldn't be a problem for logs. However, index might be. Anyway,
-that's better than nothing.
----
- pkgs/build-support/fetchgit/nix-prefetch-git | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/build-support/fetchgit/nix-prefetch-git b/pkgs/build-support/fetchgit/nix-prefetch-git
-index bd1d8b5c1af0..4ddf8a4cb9f3 100755
---- a/pkgs/build-support/fetchgit/nix-prefetch-git
-+++ b/pkgs/build-support/fetchgit/nix-prefetch-git
-@@ -226,6 +226,9 @@ clone_user_rev() {
-     if test -z "$leaveDotGit"; then
- 	echo "removing \`.git'..." >&2
-         find $dir -name .git\* | xargs rm -rf
-+    else
-+        # The logs and index contain timestamps
-+        find $dir -name .git | xargs -I {} rm -rf {}/logs {}/index
-     fi
- }
- 
+I suppose it would be best to report that issue upstream, i.e. to the author of the package?
