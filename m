@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wjlroe" <wjlroe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-generate-config: overwriting
-Date: Tue, 29 Jul 2014 12:07:18 +0000
-Message-ID: <3397.c50467232@nixpkgs.nixlore.dev>
-In-Reply-To: <3397@nixpkgs.nixlore.dev>
-References: <3397@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Logstash-forwarder requires Go-1.1/1.2
+Date: Tue, 29 Jul 2014 13:12:54 +0000
+Message-ID: <3398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3397#issuecomment-50467232
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3398
+X-GitHub-Login: wjlroe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I just noticed even before you answered. I mixed the two different files. I should read better before reporting.
+The SSL stuff in it doesn't work right with Go 1.3 yet.
+1.2 doesn't have a derivation for darwin, so go 1.1 should work for
+everyone
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3398
+base-commit: 84e8983027d1403d6035174be451c595ee3ed362
