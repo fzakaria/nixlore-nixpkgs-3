@@ -1,18 +1,15 @@
-From: "silverhook" <silverhook@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: New package: lolcat
-Date: Tue, 29 Jul 2014 13:18:46 +0000
-Message-ID: <3399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang: Add manpages to all release packages.
+Date: Tue, 29 Jul 2014 13:27:00 +0000
+Message-ID: <3396.closed.1406640420@nixpkgs.nixlore.dev>
+In-Reply-To: <3396@nixpkgs.nixlore.dev>
+References: <3396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3399
-X-GitHub-Login: silverhook
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3396
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It’d be really cool to have [lolcat](https://github.com/busyloop/lolcat) packaged.
-
-For nothing else, I use it to read license texts :tongue:
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/3399
+Closed without merging.
