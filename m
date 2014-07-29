@@ -1,23 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed: build from source and ditch the installer
-Date: Tue, 29 Jul 2014 16:44:45 +0000
-Message-ID: <3386.c50503506@nixpkgs.nixlore.dev>
-In-Reply-To: <3386@nixpkgs.nixlore.dev>
-References: <3386@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Kernel Updates
+Date: Tue, 29 Jul 2014 18:19:12 +0000
+Message-ID: <3400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3386#issuecomment-50503506
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3400
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you just add comment how to update this package, for other users
-willing to update? Besides that, looks great :)
-On 27 Jul 2014 15:53, "Matej Cotman" notifications@github.com wrote:
-
-> this should do
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/pull/3386#issuecomment-50264896.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3400
+base-commit: 559eaeb2d2b9197d36505a5563c7185ed6371f6f
