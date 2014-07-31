@@ -1,18 +1,15 @@
-From: "bluescreen303" <bluescreen303@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/stage-1: Change the way we check btrfs filesystems
-Date: Thu, 31 Jul 2014 09:51:30 +0000
-Message-ID: <2566.c50739107@nixpkgs.nixlore.dev>
-In-Reply-To: <2566@nixpkgs.nixlore.dev>
-References: <2566@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages_ghc704.haddock doesn't compile
+Date: Thu, 31 Jul 2014 10:33:22 +0000
+Message-ID: <2815.c50742571@nixpkgs.nixlore.dev>
+In-Reply-To: <2815@nixpkgs.nixlore.dev>
+References: <2815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2566#issuecomment-50739107
-X-GitHub-Login: bluescreen303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2815#issuecomment-50742571
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is no reason to run btrfs check without --repair during boot, it only takes time.
-For other filesystems a quick check will mark a volume as OK after an unsuccessful shutdown, for btrfs there's no such thing, it's all built-in during mounting.
-
-If there's really something wrong with the filesystem (as in: it doesn't get fixed automatically by mounting and mounting fails), you need --repair, but you should do that very carefully yourself, not automatically in any case.
+I'm a little disappointed, frankly, because you told me "open a bug to remind me and I'll take of this issue" -- but that was two months ago! It looks to me like you have no intention of cleaning up the breakage caused by your patch back then. :-(
