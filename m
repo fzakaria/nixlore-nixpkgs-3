@@ -1,15 +1,23 @@
-From: "vvanpo" <vvanpo@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] plan9port:
-Date: Thu, 31 Jul 2014 18:03:58 +0000
-Message-ID: <3416.c50795808@nixpkgs.nixlore.dev>
-In-Reply-To: <3416@nixpkgs.nixlore.dev>
-References: <3416@nixpkgs.nixlore.dev>
+Subject: Re: initrd: Kernel module configuration (options, blacklist, etc.) not applied
+Date: Thu, 31 Jul 2014 20:12:10 +0000
+Message-ID: <3261.c50812023@nixpkgs.nixlore.dev>
+In-Reply-To: <3261@nixpkgs.nixlore.dev>
+References: <3261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3416#issuecomment-50795808
-X-GitHub-Login: vvanpo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3261#issuecomment-50812023
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks.  I'm not sure why I forgot to search the manual for 'chroot' before asking.  I also forgot that chroot requires root, which is unfortunate.  So there is no way to force a chroot-build for this package.
+Issue 1: you should be able to write something like
+
+```
+... object = config.environment.etc."modprobe.d/nixos.conf".source;
+```
+
+to propagate the normal `modprobe.d/nixos.conf`.
+
+Issue 2: agree it's easier to just filter them (though the initrd already has grep and xargs from busybox).
