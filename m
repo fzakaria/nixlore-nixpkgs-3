@@ -1,15 +1,17 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "MP2E" <MP2E@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitcoin: add support for altcoins, add litecoin, namecoin and dogecoin, add nixos module
-Date: Thu, 03 Jul 2014 13:57:27 +0000
-Message-ID: <1375.c47932645@nixpkgs.nixlore.dev>
-In-Reply-To: <1375@nixpkgs.nixlore.dev>
-References: <1375@nixpkgs.nixlore.dev>
+Subject: Re: "systemctl list-unit-files" doesn't work
+Date: Thu, 31 Jul 2014 14:06:53 +0000
+Message-ID: <1083.c50762948@nixpkgs.nixlore.dev>
+In-Reply-To: <1083@nixpkgs.nixlore.dev>
+References: <1083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/1375#issuecomment-47932645
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1083#issuecomment-50762948
+X-GitHub-Login: MP2E
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay i added support for building new version of bitcoin packages, this should be ready for merging.
+I'd like to note that this is still happening on the latest git master as of 07/31/2014
+
+EDIT: I can't seem to remove some systemd services because of this bug...
