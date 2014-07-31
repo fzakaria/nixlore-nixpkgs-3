@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "madjar" <madjar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Lens update 4 3 3
-Date: Thu, 31 Jul 2014 10:13:30 +0000
-Message-ID: <3414.closed.1406801610@nixpkgs.nixlore.dev>
-In-Reply-To: <3414@nixpkgs.nixlore.dev>
-References: <3414@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Ansible: updated to 1.6.10
+Date: Thu, 31 Jul 2014 10:24:59 +0000
+Message-ID: <3417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3414
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3417
+X-GitHub-Login: madjar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3417
+base-commit: 10d4f1fac7da3e295d9185bbf41bacb760a6be4f
