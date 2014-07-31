@@ -1,15 +1,17 @@
-From: "svenkeidel" <svenkeidel@users.noreply.github.com>
+From: "dgroenewegen" <dgroenewegen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] version bump gtkpod from 1.0.0 to 2.1.4
-Date: Thu, 31 Jul 2014 14:22:39 +0000
-Message-ID: <3413.c50765112@nixpkgs.nixlore.dev>
-In-Reply-To: <3413@nixpkgs.nixlore.dev>
-References: <3413@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Restore extraWorkersProperties option for apache httpd tomcat-connector
+Date: Thu, 31 Jul 2014 14:53:31 +0000
+Message-ID: <3419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3413#issuecomment-50765112
-X-GitHub-Login: svenkeidel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3419
+X-GitHub-Login: dgroenewegen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks Pascal :thumbsup:
+fix for issue https://github.com/NixOS/nixpkgs/issues/2202
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3419
+base-commit: dac1791fb5661eaf06355982135c4674d0e6e4e3
