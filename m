@@ -1,38 +1,27 @@
-From: "Joachim Fasting" <joachifm@fastmail.fm>
+From: "aherrmann" <aherrmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nano: bump to version 2.3.6
-Date: Fri, 01 Aug 2014 16:25:03 +0000
-Message-ID: <3428.patch.2fc053701818@nixpkgs.nixlore.dev>
-In-Reply-To: <3428@nixpkgs.nixlore.dev>
-References: <3428@nixpkgs.nixlore.dev>
+Subject: Re: grsecurity: Kernel version mismatch
+Date: Fri, 01 Aug 2014 16:26:03 +0000
+Message-ID: <3427.c50904809@nixpkgs.nixlore.dev>
+In-Reply-To: <3427@nixpkgs.nixlore.dev>
+References: <3427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3428/commits/2fc0537018180b32071ea350cc22d86115adf9e8
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3427#issuecomment-50904809
+X-GitHub-Login: aherrmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/nano/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks for letting me know. I was using master first, but then switched to release because I thought master might be too unstable 
 
-diff --git a/pkgs/applications/editors/nano/default.nix b/pkgs/applications/editors/nano/default.nix
-index 61cea68fa78d..caea8758d958 100644
---- a/pkgs/applications/editors/nano/default.nix
-+++ b/pkgs/applications/editors/nano/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation (rec {
-   pname = "nano";
--  version = "2.3.2";
-+  version = "2.3.6";
- 
-   name = "${pname}-${version}";
- 
-   src = fetchurl {
-     url = "mirror://gnu/nano/${name}.tar.gz";
--    sha256 = "1s3b21h5p7r8xafw0gahswj16ai6k2vnjhmd15b491hl0x494c7z";
-+    sha256 = "a74bf3f18b12c1c777ae737c0e463152439e381aba8720b4bc67449f36a09534";
-   };
- 
-   buildInputs = [ ncurses gettext ];
+On 1. August 2014 16:49:21 MESZ, "Vladimír Čunát" notifications@github.com wrote:
+
+> AFAIK release-14.04 doesn't even contain the complex patches that allow
+> packages work on a grsecurity-enabled kernel (pax-marking, etc.).
+> They're considered too disruptive for inclusion in the stable release,
+> I believe.
+> 
+> ---
+> 
+> Reply to this email directly or view it on GitHub:
+> https://github.com/NixOS/nixpkgs/issues/3427#issuecomment-50892826
