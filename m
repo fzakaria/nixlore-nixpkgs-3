@@ -1,15 +1,17 @@
-From: "gridaphobe" <gridaphobe@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix binutils build on osx
-Date: Thu, 31 Jul 2014 23:42:27 +0000
-Message-ID: <3362.c50833075@nixpkgs.nixlore.dev>
-In-Reply-To: <3362@nixpkgs.nixlore.dev>
-References: <3362@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Updated texlive to latest release
+Date: Fri, 01 Aug 2014 01:42:23 +0000
+Message-ID: <3422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3362#issuecomment-50833075
-X-GitHub-Login: gridaphobe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3422
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW, I just ran into this same issue when I tried to override the standard emacs derivation to build the emacs-24.4 pretest instead. But I just went back to using emacs24MacPort.
+Old release does not appear to be on the mirrors, breaking the build.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3422
+base-commit: b525d6085fa93fac9ea8836ac193ac8c67d5a486
