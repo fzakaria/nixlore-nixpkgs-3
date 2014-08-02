@@ -1,15 +1,15 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "bluescreen303" <bluescreen303@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Boot from USB fails on MacBook5,1
-Date: Sat, 02 Aug 2014 11:23:53 +0000
-Message-ID: <3431.c50960485@nixpkgs.nixlore.dev>
-In-Reply-To: <3431@nixpkgs.nixlore.dev>
-References: <3431@nixpkgs.nixlore.dev>
+Subject: Re: Enable NetworkManager on the graphical, live installation image
+Date: Sat, 02 Aug 2014 12:32:34 +0000
+Message-ID: <3433.c50961640@nixpkgs.nixlore.dev>
+In-Reply-To: <3433@nixpkgs.nixlore.dev>
+References: <3433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3431#issuecomment-50960485
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3433#issuecomment-50961640
+X-GitHub-Login: bluescreen303
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did you try using a different filesystem?
+How about something more lightweight and decent? Like wpa_gui.
