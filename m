@@ -1,27 +1,19 @@
-From: "aherrmann" <aherrmann@users.noreply.github.com>
+From: "pikajude" <pikajude@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: grsecurity: Kernel version mismatch
-Date: Fri, 01 Aug 2014 16:26:03 +0000
-Message-ID: <3427.c50904809@nixpkgs.nixlore.dev>
-In-Reply-To: <3427@nixpkgs.nixlore.dev>
-References: <3427@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Give fail2ban systemd support
+Date: Sat, 02 Aug 2014 01:38:53 +0000
+Message-ID: <3429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3427#issuecomment-50904809
-X-GitHub-Login: aherrmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3429
+X-GitHub-Login: pikajude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for letting me know. I was using master first, but then switched to release because I thought master might be too unstable 
+I assume nobody's really been using fail2ban since it has been 0.8 up to now and 0.9 added support for reading the system journal. These commits update it to 0.9.
 
-On 1. August 2014 16:49:21 MESZ, "Vladimír Čunát" notifications@github.com wrote:
+Also, python27Full is in the pythonPath for fail2ban because otherwise it can't find the _sqlite3 module. If anyone knows a better way to address that problem, I'd like to hear it.
 
-> AFAIK release-14.04 doesn't even contain the complex patches that allow
-> packages work on a grsecurity-enabled kernel (pax-marking, etc.).
-> They're considered too disruptive for inclusion in the stable release,
-> I believe.
-> 
-> ---
-> 
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/issues/3427#issuecomment-50892826
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3429
+base-commit: 285741865951ae08c057272ccf22dbe0c3ad0516
