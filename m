@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "cbpark" <cbpark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: awesome fails to build
-Date: Sun, 03 Aug 2014 21:06:15 +0000
-Message-ID: <3423.closed.1407099975@nixpkgs.nixlore.dev>
-In-Reply-To: <3423@nixpkgs.nixlore.dev>
-References: <3423@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add haskell-probability
+Date: Sun, 03 Aug 2014 23:05:00 +0000
+Message-ID: <3450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3423
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3450
+X-GitHub-Login: cbpark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+The probability package allows exact computation with discrete random variables in terms of their distributions by using a monad.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3450
+base-commit: d8fa02b508fd5fa0ce375bafced4df5c33be1976
