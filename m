@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: fix CVE-2014-0475 by upstream patches
-Date: Mon, 04 Aug 2014 14:54:58 +0000
-Message-ID: <3445.c51070670@nixpkgs.nixlore.dev>
-In-Reply-To: <3445@nixpkgs.nixlore.dev>
-References: <3445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dom-selector: add version 0.2.0.1
+Date: Mon, 04 Aug 2014 14:57:08 +0000
+Message-ID: <3268.merged.1407164228@nixpkgs.nixlore.dev>
+In-Reply-To: <3268@nixpkgs.nixlore.dev>
+References: <3268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3445#issuecomment-51070670
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3268
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti: yes, do so. @lethalman: have you tested that fontconfig fix? It might be nice to squash that change into the same rebuild (if it solves the problem you found).
+Merged into master as 9023cea859b578a0b33723e238b21cbe2e0be05f.
