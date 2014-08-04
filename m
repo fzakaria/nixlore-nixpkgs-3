@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pass username and password to nix-prefetch-git
-Date: Tue, 29 Jul 2014 12:35:33 +0000
-Message-ID: <2427.c50469907@nixpkgs.nixlore.dev>
-In-Reply-To: <2427@nixpkgs.nixlore.dev>
-References: <2427@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages_ghc782, Darwin and dynamic linking
+Date: Mon, 04 Aug 2014 14:58:44 +0000
+Message-ID: <2280.c51071199@nixpkgs.nixlore.dev>
+In-Reply-To: <2280@nixpkgs.nixlore.dev>
+References: <2280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2427#issuecomment-50469907
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2280#issuecomment-51071199
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@linquize: Have you looked at fetchgitPrivate? (Disclaimer: I haven't used it.)
+This is a duplicate of https://github.com/NixOS/nixpkgs/issues/2689.
