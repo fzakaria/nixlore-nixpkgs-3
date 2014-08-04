@@ -1,15 +1,15 @@
 From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: fix CVE-2014-0475 by upstream patches
-Date: Mon, 04 Aug 2014 09:04:34 +0000
-Message-ID: <3445.c51033029@nixpkgs.nixlore.dev>
-In-Reply-To: <3445@nixpkgs.nixlore.dev>
-References: <3445@nixpkgs.nixlore.dev>
+Subject: Re: Possible x-updates regression
+Date: Mon, 04 Aug 2014 09:14:11 +0000
+Message-ID: <3453.c51033780@nixpkgs.nixlore.dev>
+In-Reply-To: <3453@nixpkgs.nixlore.dev>
+References: <3453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3445#issuecomment-51033029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3453#issuecomment-51033780
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For those willing to apply this patch as soon as possible without waiting the rebuilds, https://nixos.org/wiki/Security_Updates should help you.
+I fear the problem is that now sysconfdir of fontconfig is $out/etc instead of /etc. Note we have an /etc/fonts with nixos files.
