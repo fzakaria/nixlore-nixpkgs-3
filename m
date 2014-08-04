@@ -1,21 +1,19 @@
-From: "madjar" <madjar@users.noreply.github.com>
+From: "pikajude" <pikajude@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Made fetchgit with leaveDotGit deterministic
-Date: Mon, 04 Aug 2014 20:20:52 +0000
-Message-ID: <3392.c51111939@nixpkgs.nixlore.dev>
-In-Reply-To: <3392@nixpkgs.nixlore.dev>
-References: <3392@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Stop binutils from trying to build on Darwin
+Date: Mon, 04 Aug 2014 20:29:25 +0000
+Message-ID: <3465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3392#issuecomment-51111939
-X-GitHub-Login: madjar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3465
+X-GitHub-Login: pikajude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iElectric Okay, I checked, and there nearly no way to keep the index while making it deterministic.
+Sometimes, for no reason whatsoever, my machine tries to build binutils. This happens whenever a package overrides `stdenv` to use `gccApple` (examples: redis, phantomjs). I've spoken to some other Darwin users in #nixos and some have the same problem, but some (@jwiegley as far as I know) don't.
 
-The git index contains the ctime of all the files in the index, and there is no way to change the ctime. The only solution would be to the binary index file to remove the dates, but I really don't feel like editing a binary file.
+Until someone, possibly me, can figure out the problem, this is a patch that'll unconditionally stop binutils from building on Darwin and also hopefully restricts any references to binutils to use native-darwin-cctools-wrapper.
 
-So, do you think this is mergeable? Or should I use dd to write zeroes instead of the times in the index files?
-
-For future references, the index file format: http://git.kernel.org/cgit/git/git.git/tree/Documentation/technical/index-format.txt?id=HEAD
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3465
+base-commit: 74d5d24ccc73c41e08ad7b3d499641aa1c0d9ea9
