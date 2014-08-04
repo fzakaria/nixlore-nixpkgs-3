@@ -1,15 +1,17 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "rickynils" <rickynils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Possible x-updates regression
-Date: Mon, 04 Aug 2014 09:14:11 +0000
-Message-ID: <3453.c51033780@nixpkgs.nixlore.dev>
-In-Reply-To: <3453@nixpkgs.nixlore.dev>
-References: <3453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amazon ec2: Make fetch-ec2-data more robust
+Date: Mon, 04 Aug 2014 09:33:41 +0000
+Message-ID: <3406.c51036288@nixpkgs.nixlore.dev>
+In-Reply-To: <3406@nixpkgs.nixlore.dev>
+References: <3406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3453#issuecomment-51033780
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3406#issuecomment-51036288
+X-GitHub-Login: rickynils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I fear the problem is that now sysconfdir of fontconfig is $out/etc instead of /etc. Note we have an /etc/fonts with nixos files.
+@proger Added `-q` to wget command.
+
+@edolstra As this doesn't seem to be easily fixable with curl (if we don't want to implement the retry logic in bash), are you OK merging this?
