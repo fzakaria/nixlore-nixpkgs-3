@@ -1,15 +1,18 @@
-From: "aragnon" <aragnon@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: inkscape cannot open dxf files (missing python-lxml)
-Date: Mon, 04 Aug 2014 21:53:18 +0000
-Message-ID: <3449.c51123189@nixpkgs.nixlore.dev>
-In-Reply-To: <3449@nixpkgs.nixlore.dev>
-References: <3449@nixpkgs.nixlore.dev>
+Subject: Make pulseaudio optional for fluidsynth
+Date: Tue, 05 Aug 2014 02:40:27 +0000
+Message-ID: <3466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3449#issuecomment-51123189
-X-GitHub-Login: aragnon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3466
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Download test.DXF from https://code.google.com/p/heekscnc/issues/detail?id=224 for example; I cannot attach files on github.
+fluidsynth allows pulseaudio (and many other things) to be optional. It'd be great if we could turn off pulseaudio. `mpd` package should also be ammended to pass through its own `pulseaudioSupport` flag to it: currently even if pulseaudioSupport is set to false for mpd, it gets pulled in by fluidsynth anyway
+
+cc fluidsynth package maintainers @cillianderoiste and @lovek323
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/3466
