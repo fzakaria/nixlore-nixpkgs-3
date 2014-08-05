@@ -1,18 +1,15 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Make pulseaudio optional for fluidsynth
-Date: Tue, 05 Aug 2014 02:40:27 +0000
-Message-ID: <3466@nixpkgs.nixlore.dev>
+Subject: Re: Make pulseaudio optional for fluidsynth
+Date: Tue, 05 Aug 2014 07:49:28 +0000
+Message-ID: <3466.c51161716@nixpkgs.nixlore.dev>
+In-Reply-To: <3466@nixpkgs.nixlore.dev>
+References: <3466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3466
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3466#issuecomment-51161716
+X-GitHub-Login: cillianderoiste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fluidsynth allows pulseaudio (and many other things) to be optional. It'd be great if we could turn off pulseaudio. `mpd` package should also be ammended to pass through its own `pulseaudioSupport` flag to it: currently even if pulseaudioSupport is set to false for mpd, it gets pulled in by fluidsynth anyway
-
-cc fluidsynth package maintainers @cillianderoiste and @lovek323
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/3466
+Personally, I haven't used fluidsynth without JACK, but I tend to prefer having pulseaudio support enabled by default. Is the objective to reduce the size of the closure for mpd? It would be interesting to see what the difference is.
