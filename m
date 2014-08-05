@@ -1,15 +1,39 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Merge remote-tracking branch 'upstream/master'
-Date: Tue, 05 Aug 2014 21:46:49 +0000
-Message-ID: <3473.patch.948179f39cda@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] liferea: update from 1.10.9 to 1.10.10
+Date: Tue, 05 Aug 2014 21:46:50 +0000
+Message-ID: <3473.patch.83a49d94fc01@nixpkgs.nixlore.dev>
 In-Reply-To: <3473@nixpkgs.nixlore.dev>
 References: <3473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3473/commits/948179f39cda49b9db02c2e72be9f8c41f773fcd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3473/commits/83a49d94fc016a7fce012691e2d04a1f56b3ad9d
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 948179f39cda49b9db02c2e72be9f8c41f773fcd is a merge and has no patch of its own.]
+---
+ pkgs/applications/networking/newsreaders/liferea/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/newsreaders/liferea/default.nix b/pkgs/applications/networking/newsreaders/liferea/default.nix
+index caad542ebac4..e38d5188dc2f 100644
+--- a/pkgs/applications/networking/newsreaders/liferea/default.nix
++++ b/pkgs/applications/networking/newsreaders/liferea/default.nix
+@@ -6,14 +6,14 @@
+ }:
+ 
+ let pname = "liferea";
+-    version = "1.10.9";
++    version = "1.10.10";
+ in
+ stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
+ 
+   src = fetchurl {
+     url = "https://github.com/lwindolf/${pname}/releases/download/v${version}/${name}.tar.bz2";
+-    sha256 = "0s6rg30xwdxzh2r1n4m9ns4pbq0p428h4nh72bcrcf9m0mdcg0ai";
++    sha256 = "0y01lhw0fn5m0j9ykz8x7i0wchjqbxp33cvvprsfxfwzz4x31jm4";
+   };
+ 
+   buildInputs = with gst_all_1; [
