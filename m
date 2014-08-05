@@ -1,17 +1,17 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add the Pharo language and IDE package
-Date: Tue, 05 Aug 2014 14:22:16 +0000
-Message-ID: <3471.c51203962@nixpkgs.nixlore.dev>
-In-Reply-To: <3471@nixpkgs.nixlore.dev>
-References: <3471@nixpkgs.nixlore.dev>
+Subject: Re: Make pulseaudio optional for fluidsynth
+Date: Tue, 05 Aug 2014 16:46:04 +0000
+Message-ID: <3466.c51225342@nixpkgs.nixlore.dev>
+In-Reply-To: <3466@nixpkgs.nixlore.dev>
+References: <3466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3471#issuecomment-51203962
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3466#issuecomment-51225342
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra thank you. I fixed the package.
+It can be enabled by default, I just want an option which would allow people to disable it: this way people who don't care get what they did in the past and those who do care get to pick the settings they want.
 
-I also followed ewemoa advice to put `bin/`, `lib/` and `share/` at the top level and not under a `usr/` prefix.
+The objective, at least for me, is to not pull in pulseaudio because I don't use it and don't want to use it, as far as I'm concerned it is a waste of bandwidth and space to pull it in.
