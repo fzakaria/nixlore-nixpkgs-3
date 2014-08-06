@@ -1,70 +1,138 @@
 From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] unifi: Add derivation
-Date: Wed, 06 Aug 2014 02:43:38 +0000
-Message-ID: <3476.patch.0652ee16e4ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] nixos/unifi: Add service module
+Date: Wed, 06 Aug 2014 02:43:39 +0000
+Message-ID: <3476.patch.dfb596b49b24@nixpkgs.nixlore.dev>
 In-Reply-To: <3476@nixpkgs.nixlore.dev>
 References: <3476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3476/commits/0652ee16e4ad122853dfd3dfa9dd14a80c8910b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3476/commits/dfb596b49b24e09a6123ab901ded50210d322b17
 X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/unifi/default.nix  | 31 +++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/servers/unifi/default.nix
+ nixos/modules/misc/ids.nix                  |  1 +
+ nixos/modules/module-list.nix               |  1 +
+ nixos/modules/services/networking/unifi.nix | 87 +++++++++++++++++++++
+ 3 files changed, 89 insertions(+)
+ create mode 100644 nixos/modules/services/networking/unifi.nix
 
-diff --git a/pkgs/servers/unifi/default.nix b/pkgs/servers/unifi/default.nix
+diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+index 4ba81dadb315..853efcc09dc1 100644
+--- a/nixos/modules/misc/ids.nix
++++ b/nixos/modules/misc/ids.nix
+@@ -138,6 +138,7 @@
+       znc = 128;
+       polipo = 129;
+       mopidy = 130;
++      unifi = 131;
+ 
+       # When adding a uid, make sure it doesn't match an existing gid. And don't use uids above 399!
+ 
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 2cbda50ba29d..ea647b43c9d2 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -233,6 +233,7 @@
+   ./services/networking/teamspeak3.nix
+   ./services/networking/tftpd.nix
+   ./services/networking/unbound.nix
++  ./services/networking/unifi.nix
+   ./services/networking/vsftpd.nix
+   ./services/networking/wakeonlan.nix
+   ./services/networking/websockify.nix
+diff --git a/nixos/modules/services/networking/unifi.nix b/nixos/modules/services/networking/unifi.nix
 new file mode 100644
-index 000000000000..43162e4ca290
+index 000000000000..cc9e2b934713
 --- /dev/null
-+++ b/pkgs/servers/unifi/default.nix
-@@ -0,0 +1,31 @@
-+{ stdenv, fetchurl, unzip }:
++++ b/nixos/modules/services/networking/unifi.nix
+@@ -0,0 +1,87 @@
++{ config, lib, pkgs, ... }:
++with lib;
++let
++  cfg = config.services.unifi;
++  stateDir = "/var/lib/unifi";
++  cmd = "@${pkgs.icedtea7_jre}/bin/java java -jar ${stateDir}/lib/ace.jar";
++in
++{
 +
-+stdenv.mkDerivation rec {
-+  name = "unifi-controller-${version}";
-+  version = "3.2.1";
++  options = {
 +
-+  src = fetchurl {
-+    url = "http://dl.ubnt.com/unifi/${version}/UniFi.unix.zip";
-+    sha256 = "0x7s5k9wxkw0rcs4c2mdrmmjpcfmbh5pvvpj8brrwnkgx072n53c";
++    services.unifi.enable = mkOption {
++      type = types.uniq types.bool;
++      default = false;
++      description = ''
++        Whether or not to enable the unifi controller service.
++      '';
++    };
++
 +  };
 +
-+  buildInputs = [ unzip ];
++  config = mkIf cfg.enable {
 +
-+  doConfigure = false;
++    users.extraUsers.unifi = {
++      uid = config.ids.uids.unifi;
++      description = "UniFi controller daemon user";
++      home = "${stateDir}";
++    };
 +
-+  buildPhase = ''
-+    rm -rf bin conf readme.txt
-+  '';
++    systemd.mounts = [
++      {
++        unitConfig.StopWhenUnneeded = true;
++        requiredBy = [ "unifi.service" ];
++        what = "${pkgs.unifi}/dl";
++        where = "${stateDir}/dl";
++        options = "bind";
++      }
++      {
++        unitConfig.StopWhenUnneeded = true;
++        requiredBy = [ "unifi.service" ];
++        what = "${pkgs.unifi}/lib";
++        where = "${stateDir}/lib";
++        options = "bind";
++      }
++      {
++        unitConfig.StopWhenUnneeded = true;
++        requiredBy = [ "unifi.service" ];
++        what = "${pkgs.mongodb}/bin";
++        where = "${stateDir}/bin";
++        options = "bind";
++      }
++    ];
 +
-+  installPhase = ''
-+    mkdir -p $out
-+    cp -ar * $out
-+  '';
++    systemd.services.unifi = {
++      description = "UniFi controller daemon";
++      wantedBy = [ "multi-user.target" ];
++      after = [ "network.target" ];
 +
-+  meta = with stdenv.lib; {
-+    homepage = http://www.ubnt.com/;
-+    description = "Controller for Ubiquiti UniFi accesspoints";
-+    license = licenses.unfree;
-+    platforms = platforms.unix;
++      preStart = ''
++        # Ensure privacy of state
++        chown unifi "${stateDir}"
++        chmod 0700 "${stateDir}"
++
++        # Create the volatile webapps
++        mkdir -p "${stateDir}/webapps"
++        chown unifi "${stateDir}/webapps"
++        ln -s "${pkgs.unifi}/webapps/ROOT.war" "${stateDir}/webapps/ROOT.war"
++      '';
++
++      postStop = ''
++        rm "${stateDir}/webapps/ROOT.war"
++      '';
++
++      serviceConfig = {
++        Type = "simple";
++        ExecStart = "${cmd} start";
++        ExecStop = "${cmd} stop";
++        User = "unifi";
++        PermissionsStartOnly = true;
++        UMask = "0077";
++        WorkingDirectory = "${stateDir}";
++      };
++    };
++
 +  };
++
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 463027b2ac50..3568e4a638d0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7015,6 +7015,8 @@ let
- 
-   axis2 = callPackage ../servers/http/tomcat/axis2 { };
- 
-+  unifi = callPackage ../servers/unifi { };
-+
-   virtuoso6 = callPackage ../servers/sql/virtuoso/6.x.nix { };
- 
-   virtuoso7 = callPackage ../servers/sql/virtuoso/7.x.nix { };
