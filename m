@@ -1,15 +1,15 @@
 From: "rbvermaa" <rbvermaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add support for the unifi access point controller
-Date: Wed, 06 Aug 2014 15:02:49 +0000
-Message-ID: <3476.c51347052@nixpkgs.nixlore.dev>
-In-Reply-To: <3476@nixpkgs.nixlore.dev>
-References: <3476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beanstalkd: upgrade to v1.10
+Date: Wed, 06 Aug 2014 15:03:54 +0000
+Message-ID: <3470.merged.1407337434@nixpkgs.nixlore.dev>
+In-Reply-To: <3470@nixpkgs.nixlore.dev>
+References: <3470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3476#issuecomment-51347052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3470
 X-GitHub-Login: rbvermaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, wanted this for a while!
+Merged into master as 9092499154498ae22823d550990a678ff665ef77.
