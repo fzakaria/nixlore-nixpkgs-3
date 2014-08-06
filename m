@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hydra serves GHC 7.8.x binaries for Darwin that contain a broken Haddock executable
-Date: Wed, 06 Aug 2014 11:49:31 +0000
-Message-ID: <2689.c51324336@nixpkgs.nixlore.dev>
-In-Reply-To: <2689@nixpkgs.nixlore.dev>
-References: <2689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uhub: initial package and service expression
+Date: Wed, 06 Aug 2014 12:22:57 +0000
+Message-ID: <2870.c51327102@nixpkgs.nixlore.dev>
+In-Reply-To: <2870@nixpkgs.nixlore.dev>
+References: <2870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2689#issuecomment-51324336
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2870#issuecomment-51327102
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jwiegley suggested the following work-around: wipe your ghc installation and reinstall using `--option build-use-substitutes false`.
+I split the plugins into outputs and then refence them in the NixOS module. https://github.com/ehmry/nixpkgs/blob/uhub/nixos/modules/services/misc/uhub.nix
