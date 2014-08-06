@@ -1,37 +1,31 @@
-From: "jgeerds" <jgeerds@users.noreply.github.com>
+From: "Jascha Geerds" <jg@ekby.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Add missing runtime dependency for python-stevedore
-Date: Wed, 06 Aug 2014 14:19:56 +0000
-Message-ID: <3478@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Add missing runtime dependency for stevedore
+Date: Wed, 06 Aug 2014 14:19:57 +0000
+Message-ID: <3478.patch.498fb83a6852@nixpkgs.nixlore.dev>
+In-Reply-To: <3478@nixpkgs.nixlore.dev>
+References: <3478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3478/commits/498fb83a68525ef49c6cace963c0809bfde50be2
 X-GitHub-Login: jgeerds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-_pythonPackages.stevedore_ has a run time dependency on _pythonPackages.setuptools_. This pull request fixes this issue.
-
-current state:
-```
-[jascha@loshi:~/git/nixpkgs]$ nix-shell -p pythonPackages.python pythonPackages.stevedore
-
-[nix-shell:~/git/nixpkgs]$ python -c "import stevedore"
-Traceback (most recent call last):
-  File "<string>", line 1, in <module>
-  File "/nix/store/f2mm3m01j39f9scai9fhgk8hjxd5ga4k-python2.7-stevedore-0.15/lib/python2.7/site-packages/stevedore/__init__.py", line 11, in <module>
-    from .extension import ExtensionManager
-  File "/nix/store/f2mm3m01j39f9scai9fhgk8hjxd5ga4k-python2.7-stevedore-0.15/lib/python2.7/site-packages/stevedore/extension.py", line 4, in <module>
-    import pkg_resources
-ImportError: No module named pkg_resources
-```
-after this fix:
-```
-[jascha@loshi:~/git/nixpkgs]$ nix-shell -I nixpkgs=$HOME/git/nixpkgs -p pythonPackages.python pythonPackages.stevedore
-
-[nix-shell:~/git/nixpkgs]$ python -c "import stevedore"
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/3478
-base-commit: 2b9ea7fd906b759115b76d7e0f08b92f1b316dbf
+ pkgs/top-level/python-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 31f0875b5f27..7df09d015d20 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7184,6 +7184,8 @@ rec {
+ 
+     buildInputs = [ pbr pip ];
+ 
++    propagatedBuildInputs = [ setuptools ];
++
+     meta = {
+       description = "Manage dynamic plugins for Python applications";
+       homepage = "https://pypi.python.org/pypi/stevedore";
