@@ -1,15 +1,16 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fix 'Getting Nixpkgs' documentation
-Date: Thu, 07 Aug 2014 13:33:10 +0000
-Message-ID: <3480.closed.1407418390@nixpkgs.nixlore.dev>
-In-Reply-To: <3480@nixpkgs.nixlore.dev>
-References: <3480@nixpkgs.nixlore.dev>
+Subject: New OpenSSL vulnerabilities
+Date: Thu, 07 Aug 2014 14:33:17 +0000
+Message-ID: <3485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3480
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3485
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+See https://www.openssl.org/news/secadv_20140806.txt , need to upgrade to 1.0.1i .
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/3485
