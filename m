@@ -1,33 +1,17 @@
-From: "Frerich Raabe" <raabe@froglogic.com>
+From: "frerich" <frerich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Enable perl-libwww-perl-6.05 on OS X
-Date: Thu, 07 Aug 2014 19:58:28 +0000
-Message-ID: <3488.patch.c5df86fd9de8@nixpkgs.nixlore.dev>
-In-Reply-To: <3488@nixpkgs.nixlore.dev>
-References: <3488@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Update dnsmasq to new version and enable for OS X
+Date: Thu, 07 Aug 2014 19:59:41 +0000
+Message-ID: <3489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3488/commits/c5df86fd9de80a0152a60fdf152d770266f755b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3489
 X-GitHub-Login: frerich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see no reason not to enable it, and doing so enables installing
-git.
----
- pkgs/top-level/perl-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I've been using dnsmasq on OS X for quite some time and it works alright, so one of the commits enables the package for OS X. I updated the package to the current dnsmasq version (2.71) while I was at it and also made it use the .xz file instead of the .gz archive since the former is about 30% smaller.
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 59da67e5294e..b37ce6581cd3 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -5054,7 +5054,7 @@ let self = _self // overrides; _self = with self; {
-     meta = {
-       description = "The World-Wide Web library for Perl";
-       license = "perl";
--      platforms = stdenv.lib.platforms.linux;
-+      platforms = stdenv.lib.platforms.linux ++ stdenv.lib.platforms.darwin;
-     };
-   };
- 
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3489
+base-commit: e60b0683fabc5e5ab7e97c33fe9066022d60a698
