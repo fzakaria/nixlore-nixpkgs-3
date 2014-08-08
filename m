@@ -1,65 +1,71 @@
 From: "Georges Dubus" <georges.dubus@compiletoi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Added expressions for dogpile.core and dogpile.cache
-Date: Fri, 08 Aug 2014 20:57:40 +0000
-Message-ID: <3497.patch.abf2f3fcc568@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nox: Added expression
+Date: Fri, 08 Aug 2014 20:57:41 +0000
+Message-ID: <3497.patch.8de8d5a63943@nixpkgs.nixlore.dev>
 In-Reply-To: <3497@nixpkgs.nixlore.dev>
 References: <3497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3497/commits/abf2f3fcc568d38b700a30bf2b344e4cb0125d80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3497/commits/8de8d5a63943d4c425d0d6b204a4c5f115200cdf
 X-GitHub-Login: madjar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 36 ++++++++++++++++++++++++++++++
- 1 file changed, 36 insertions(+)
+ pkgs/tools/package-management/nox/default.nix | 29 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  5 ++++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/tools/package-management/nox/default.nix
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e888bee843da..9a1fa9391dd8 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1753,6 +1753,42 @@ rec {
-     };
-   };
- 
-+  dogpile_cache = buildPythonPackage rec {
-+    name = "dogpile.cache-0.5.4";
+diff --git a/pkgs/tools/package-management/nox/default.nix b/pkgs/tools/package-management/nox/default.nix
+new file mode 100644
+index 000000000000..3bdf5e101d1c
+--- /dev/null
++++ b/pkgs/tools/package-management/nox/default.nix
+@@ -0,0 +1,29 @@
++{ lib, pythonPackages, git, fetchgit, makeWrapper, nix }:
 +
-+    propagatedBuildInputs = [ dogpile_core ];
++pythonPackages.buildPythonPackage rec {
++  name = "nox-0.0.1";
++  namePrefix = "";
 +
-+    src = fetchurl {
-+      url = "https://pypi.python.org/packages/source/d/dogpile.cache/dogpile.cache-0.5.4.tar.gz";
-+      md5 = "513b77ba1bd0c31bb15dd9dd0d8471af";
-+    };
-+
-+    doCheck = false;
-+
-+    meta = {
-+      description = "A caching front-end based on the Dogpile lock.";
-+      homepage = http://bitbucket.org/zzzeek/dogpile.cache;
-+      license = licenses.bsd3;
-+    };
++  src = fetchgit {
++    url = "git://github.com/madjar/nox.git";
++    rev = "49e4bb7de473ac5e446a76c292bdaefa7e20a1c6";
++    sha256 = "0z97anjhvf8qlyq73h3008np7qh1jvv3kafyxhcbjmi1hpimndyy";
++    leaveDotGit = true; # required by pbr
 +  };
 +
-+  dogpile_core = buildPythonPackage rec {
-+    name = "dogpile.core-0.4.1";
++  buildInputs = [ git pythonPackages.pbr makeWrapper ];
 +
-+    src = fetchurl {
-+      url = "https://pypi.python.org/packages/source/d/dogpile.core/dogpile.core-0.4.1.tar.gz";
-+      md5 = "01cb19f52bba3e95c9b560f39341f045";
-+    };
++  pythonPath =
++    [ pythonPackages.dogpile_cache
++      pythonPackages.click
++    ];
 +
-+    doCheck = false;
++  postInstall = "wrapProgram $out/bin/nox --prefix PATH : ${nix}/bin";
 +
-+    meta = {
-+      description = "A 'dogpile' lock, typically used as a component of a larger caching solution";
-+      homepage = http://bitbucket.org/zzzeek/dogpile.core;
-+      license = licenses.bsd3;
-+    };
++  meta = {
++    homepage = https://github.com/madjar/nox;
++    description = "Tools to make nix nicer to use";
++    maintainers = [ lib.maintainers.madjar ];
++    platforms = lib.platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e6bdd25eb3b1..c7f4e2700768 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1656,6 +1656,11 @@ let
+ 
+   notbit = callPackage ../applications/networking/notbit { };
+ 
++  nox = callPackage ../tools/package-management/nox {
++    pythonPackages = python3Packages;
++    nix = nixUnstable;
 +  };
 +
-   dpkt = buildPythonPackage rec {
-     name = "dpkt-1.8";
+   nss_pam_ldapd = callPackage ../tools/networking/nss-pam-ldapd {};
  
+   ntfs3g = callPackage ../tools/filesystems/ntfs-3g { };
