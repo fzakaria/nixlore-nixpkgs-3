@@ -1,20 +1,19 @@
-From: "ibeex" <ibeex@users.noreply.github.com>
+From: "madjar" <madjar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: sox fails on x86_64-darwin
-Date: Fri, 08 Aug 2014 13:17:46 +0000
-Message-ID: <3493@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] steam: updated to 1.0.0.48
+Date: Fri, 08 Aug 2014 15:31:54 +0000
+Message-ID: <3494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3493
-X-GitHub-Login: ibeex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3494
+X-GitHub-Login: madjar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> nix-env -i sox-14.4.1
-> installing `sox-14.4.1'
-> error: the package ‘alsa-lib-1.0.27.2’ in ‘/nix/store/pp997g8y4plxnl7295a6galvkjb155gz-nixpkgs-14.10pre46147.e57249a/nixpkgs/pkgs/os-specific/linux/alsa-lib/default.nix:48’ is not supported on ‘x86_64-darwin’
+I also moved from the deb to the tar.gz.
 
-I can see in sox package source that alsa is optional, but I can't find option to disable it, or should it be disabled automatically on osx since it is not supported ?
+The result is identical, though (I checked).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/3493
+GitHub: https://github.com/NixOS/nixpkgs/pull/3494
+base-commit: 45b9b6f2cf7c6c03e7ef22a2c574fe81da797412
