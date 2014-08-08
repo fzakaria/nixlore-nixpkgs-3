@@ -1,15 +1,15 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "sarahzrf" <sarahzrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] luminance-hdr: add version 2.4.0
-Date: Thu, 07 Aug 2014 22:23:18 +0000
-Message-ID: <3229.c51540592@nixpkgs.nixlore.dev>
-In-Reply-To: <3229@nixpkgs.nixlore.dev>
-References: <3229@nixpkgs.nixlore.dev>
+Subject: Re: ghc-mod 4.0.2 or 4.1.3 not working within emacs (errors with vim)
+Date: Fri, 08 Aug 2014 03:21:25 +0000
+Message-ID: <3146.c51559268@nixpkgs.nixlore.dev>
+In-Reply-To: <3146@nixpkgs.nixlore.dev>
+References: <3146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3229#issuecomment-51540592
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3146#issuecomment-51559268
+X-GitHub-Login: sarahzrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hrdinka can you add yourself as a maintainer?
+I'm having the same issue and it's incredibly annoying.
