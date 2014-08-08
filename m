@@ -1,15 +1,16 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "eduarrrd" <eduarrrd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] Update dnsmasq to new version and enable for OS X
-Date: Thu, 07 Aug 2014 23:23:14 +0000
-Message-ID: <3487.c51545732@nixpkgs.nixlore.dev>
-In-Reply-To: <3487@nixpkgs.nixlore.dev>
-References: <3487@nixpkgs.nixlore.dev>
+Subject: haskellPackages.gtkTraymanager broken due to haskell-gtk >= 0.13 and haskell glib >= 0.13
+Date: Fri, 08 Aug 2014 01:42:41 +0000
+Message-ID: <3490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3487#issuecomment-51545732
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3490
+X-GitHub-Login: eduarrrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why was this closed without merging? Or did it get merged?
+See also http://hydra.nixos.org/build/13082846 for details.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/3490
