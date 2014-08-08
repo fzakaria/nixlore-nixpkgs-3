@@ -1,22 +1,19 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.systemFilepath test failure on OSX 10.9.4
-Date: Fri, 08 Aug 2014 22:27:24 +0000
-Message-ID: <3354.c51664801@nixpkgs.nixlore.dev>
-In-Reply-To: <3354@nixpkgs.nixlore.dev>
-References: <3354@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Copy over libGLESv2 and libEGL too for nVidia blob
+Date: Fri, 08 Aug 2014 23:16:41 +0000
+Message-ID: <3498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3354#issuecomment-51664801
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3498
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IMHO, the error message
+This copies over libEGL.so and libGLESv2.so which were the source of my trouble over at http://lists.science.uu.nl/pipermail/nix-dev/2014-August/013825.html . 
 
-```
-usage: readlink [-n] [file ...]
-readlink: illegal option -- f
-```
+I think we should simply copy every `.so` file there is in the directory rather than be selective for no reason. I did not do so in this PR because of the way it was done already but I see no downside.
 
-signifies that the test suite makes incorrect assumptions about the flags supported by the readlink utility. I would report that upstream.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3498
+base-commit: 83cf279452f839ba3be3c40b0fd87246100c0e00
