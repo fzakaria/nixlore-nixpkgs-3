@@ -1,16 +1,47 @@
-From: "eduarrrd" <eduarrrd@users.noreply.github.com>
+From: "pikajude" <pikajude@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: haskellPackages.gtkTraymanager broken due to haskell-gtk >= 0.13 and haskell glib >= 0.13
-Date: Fri, 08 Aug 2014 01:42:41 +0000
-Message-ID: <3490@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/23] Pleasant Ruby support
+Date: Fri, 08 Aug 2014 03:25:46 +0000
+Message-ID: <3491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3490
-X-GitHub-Login: eduarrrd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3491
+X-GitHub-Login: pikajude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also http://hydra.nixos.org/build/13082846 for details.
+WIP, DO NOT MERGE.
+
+Makes Ruby support more like Python. `rubyLibs.buildRubyGem` is now a proper function. `rubyLibs` is now `ruby19Libs`, and there are also `ruby18Libs` and `ruby2Libs`.
+
+I've written a Ruby script that wraps `bundler` and can generate a complying nix expression from a Gemfile, but it's not yet ready for the general public to use. It will be called `nix-bundle` unless someone thinks of a better name.
+
+I've removed all the generated gems from `gems.nix` except for some essentials, and I've converted those to "proper" packages.
+
+There are a few reasons why I think this is necessary:
+- Managing other package repositories within nix is already a huge pain, since it basically duplicates the work of all maintainers on those repositories.
+  
+  This hasn't been much of an issue in nixpkgs (AFAICT) because the best third-party package repo support we have is for Hackage, which has something like 7500 packages. Rubygems, NPM, and Maven all have over 80,000. I don't think it's realistic to try to maintain parity with any of those three, let alone all three of them. `haskell-packages.nix` is 3000 lines and `pkgs/development/libraries/haskell` is 27000. Math tells me that a half-decent mirror of Rubygems would be about 320,000 lines of Nix. (Poor `nix-env -i`!)
+- `gem nix` is a step in the right direction, as is the separation of gems and patches. I do however find it unsatisfactory that you get a choice of the nixpkgs gems, or your own global ones in ~/.nixpkgs; nothing per-project. Also, the nix gem was awfully annoying to install. Also, unless I am badly mistaken, it only supports fetching the latest version of whatever gem you request, which is sometimes not the case in production code.
+- Any tool, whether it be `gem nix` or `nix-bundle` or whatever else, will eventually have a serious breakdown and fail to generate a usable expression. In these cases, I'd like what's generated to look as close as possible to an ordinary derivation. That way novice users won't have to tear their hair out trying to fix something that looks absolutely nothing like a nix package.
+
+There's some documentation in `gems.nix` about how I intend this to be used, but here's a simple overview:
+1. Provide a few "essential" gems in nixpkgs.
+2. Provide a function, `importGems`, that takes a nixfile and merges the gems in it with the nixpkgs ones.
+3. Also in nixpkgs, include some gems for which patching is necessary, offloading the work that humans/bundle-to-nix would have to do. One example I can think of is libv8, which is a configuration nightmare.
+
+So in `default.nix` for one of my projects, I use
+
+```
+buildInputs = [ ... ] ++ (with rubyLibs.importGems ./nix/gems.nix {}; [ capistrano sshkit ]);
+```
+
+TODO:
+- [ ] Add `nix-bundle` to this PR
+- [ ] Port and verify all the patches in `patches.nix`
+
+I'd welcome input here; this is by no means a perfect solution. I hope we can get there though. :)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/3490
+GitHub: https://github.com/NixOS/nixpkgs/pull/3491
+base-commit: f9fddf1e78e48f1810a1ac60431adc17ffc62700
