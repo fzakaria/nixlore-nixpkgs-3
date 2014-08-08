@@ -1,108 +1,114 @@
-From: "Joel Taylor" <me@joelt.io>
+From: "chexxor" <chexxor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/23] fix self refs
-Date: Fri, 08 Aug 2014 03:26:09 +0000
-Message-ID: <3491.patch.f6ccb8b337c1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] Pleasant Ruby support
+Date: Fri, 08 Aug 2014 05:45:57 +0000
+Message-ID: <3491.c51565545@nixpkgs.nixlore.dev>
 In-Reply-To: <3491@nixpkgs.nixlore.dev>
 References: <3491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3491/commits/f6ccb8b337c149bd54c015c91aa3f4c8487a2115
-X-GitHub-Login: pikajude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3491#issuecomment-51565545
+X-GitHub-Login: chexxor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/ruby/gems.nix | 17 ++++++++++-------
- pkgs/development/libraries/v8/3.16.14.nix   |  5 ++---
- 2 files changed, 12 insertions(+), 10 deletions(-)
+Hooray for Ruby packaging progress!
+On Aug 7, 2014 10:25 PM, "Joel Taylor" notifications@github.com wrote:
 
-diff --git a/pkgs/development/interpreters/ruby/gems.nix b/pkgs/development/interpreters/ruby/gems.nix
-index 68064a43279d..4ecfbdbc374d 100644
---- a/pkgs/development/interpreters/ruby/gems.nix
-+++ b/pkgs/development/interpreters/ruby/gems.nix
-@@ -43,7 +43,7 @@ selfPre = rec {
-   rake = buildRubyGem {
-     name = "rake-10.3.2";
-     sha256 = "0nvpkjrpsk8xxnij2wd1cdn6arja9q11sxx4aq4fz18bc6fss15m";
--    gemPath = [ bundler ];
-+    gemPath = [ self.bundler ];
-     checkPhase = ":";
-   };
- 
-@@ -68,7 +68,10 @@ selfPre = rec {
-   rspec_3_0 = buildRubyGem {
-     name = "rspec-3.0.0";
-     sha256 = "1x94vk8dlk57clqlyb741y5bsmidp8131wyrb1vh00hi5mdb5szy";
--    gemPath = [ diff_lcs rspec_core rspec_expectations rspec_mocks rspec_support ];
-+    gemPath = [
-+      self.diff_lcs self.rspec_core self.rspec_expectations self.rspec_mocks
-+      self.rspec_support
-+    ];
-   };
- 
-   rspec_2_14 = buildRubyGem {
-@@ -79,19 +82,19 @@ selfPre = rec {
-   rspec_core = buildRubyGem {
-     name = "rspec-core-3.0.3";
-     sha256 = "0395m5rfpbh87wm3mx549zvm190gikpzyld0xhlr55qwzp6ny97m";
--    gemPath = [ rspec_support ];
-+    gemPath = [ self.rspec_support ];
-   };
- 
-   rspec_expectations = buildRubyGem {
-     name = "rspec-expectations-3.0.3";
-     sha256 = "1mzp3v5r7qy28q8x6dkdib9ymwrxxz81jiq9vfr94jxbmy8rkhn0";
--    gemPath = [ diff_lcs rspec_support ];
-+    gemPath = [ self.diff_lcs self.rspec_support ];
-   };
- 
-   rspec_mocks = buildRubyGem {
-     name = "rspec-mocks-3.0.3";
-     sha256 = "0svc5wq8k4w8iamj2r7xw4xwhfczcj09s0ps9wz1mmgy9cvn1lj6";
--    gemPath = [ rspec_support ];
-+    gemPath = [ self.rspec_support ];
-   };
- 
-   rspec_support = buildRubyGem {
-@@ -111,7 +114,7 @@ selfPre = rec {
- 
-   dotenv = buildRubyGem {
-     name = "dotenv-0.11.1";
--    gemPath = [ dotenv_deployment ];
-+    gemPath = [ self.dotenv_deployment ];
-     sha256 = "09z0y0d6bks7i0sqvd8szfqj9i1kkj01anzly7shi83b3gxhrq9m";
-   };
- 
-@@ -128,7 +131,7 @@ selfPre = rec {
-   nokogiri = buildRubyGem {
-     name = "nokogiri-1.6.3.1";
-     sha256 = "11958hlfd8i3i9y0wk1b6ck9x0j95l4zdbbixmdnnh1r8ijilxli";
--    gemPath = [ mini_portile ];
-+    gemPath = [ self.mini_portile ];
-   };
- 
-   pg = buildRubyGem {
-diff --git a/pkgs/development/libraries/v8/3.16.14.nix b/pkgs/development/libraries/v8/3.16.14.nix
-index 436df768eb33..b1b8474ab25e 100644
---- a/pkgs/development/libraries/v8/3.16.14.nix
-+++ b/pkgs/development/libraries/v8/3.16.14.nix
-@@ -38,7 +38,6 @@ stdenv.mkDerivation rec {
-   buildInputs = [ readline python icu ];
- 
-   buildFlags = [
--    "LINK=g++"
-     "-C out"
-     "builddir=$(CURDIR)/Release"
-     "BUILDTYPE=Release"
-@@ -57,8 +56,8 @@ stdenv.mkDerivation rec {
-   '';
- 
-   postFixup = if stdenv.isDarwin then ''
--    install_name_tool -change /usr/local/lib/libv8.dylib $out/lib/libv8.dylib -change /usr/lib/libgcc_s.1.dylib ${stdenv.gcc.gcc}/lib/libgcc_s.1.dylib $out/bin/d8
--    install_name_tool -id $out/lib/libv8.dylib -change /usr/lib/libgcc_s.1.dylib ${stdenv.gcc.gcc}/lib/libgcc_s.1.dylib $out/lib/libv8.dylib
-+    install_name_tool -change /usr/local/lib/libv8.dylib $out/lib/libv8.dylib $out/bin/d8
-+    install_name_tool -id $out/lib/libv8.dylib $out/lib/libv8.dylib
-   '' else null;
- 
-   meta = with stdenv.lib; {
+> WIP, DO NOT MERGE.
+> 
+> Makes Ruby support more like Python. rubyLibs.buildRubyGem is now a
+> proper function. rubyLibs is now ruby19Libs, and there are also ruby18Libs
+> and ruby2Libs.
+> 
+> I've written a Ruby script that wraps bundler and can generate a
+> complying nix expression from a Gemfile, but it's not yet ready for the
+> general public to use. It will be called nix-bundle unless someone thinks
+> of a better name.
+> 
+> I've removed all the generated gems from gems.nix except for some
+> essentials, and I've converted those to "proper" packages.
+> 
+> There are a few reasons why I think this is necessary:
+> 
+>    -
+> 
+>    Managing other package repositories within nix is already a huge pain,
+>    since it basically duplicates the work of all maintainers on those
+>    repositories.
+> 
+>    This hasn't been much of an issue in nixpkgs (AFAICT) because the best
+>    third-party package repo support we have is for Hackage, which has
+>    something like 7500 packages. Rubygems, NPM, and Maven all have over
+>    80,000. I don't think it's realistic to try to maintain parity with any of
+>    those three, let alone all three of them. haskell-packages.nix is 3000
+>    lines and pkgs/development/libraries/haskell is 27000. Math tells me
+>    that a half-decent mirror of Rubygems would be about 320,000 lines of Nix.
+>    (Poor nix-env -i!)
+>     -
+> 
+>    gem nix is a step in the right direction, as is the separation of gems
+>    and patches. I do however find it unsatisfactory that you get a choice of
+>    the nixpkgs gems, or your own global ones in ~/.nixpkgs; nothing
+>    per-project. Also, the nix gem was awfully annoying to install.
+>    -
+> 
+>    Any tool, whether it be gem nix or nix-bundle or whatever else, will
+>    eventually have a serious breakdown and fail to generate a usable
+>    expression. In these cases, I'd like what's generate to look as close as
+>    possible to an ordinary derivation. That way novice users won't have to
+>    tear their hair out trying to fix something that looks absolutely nothing
+>    like a nix package.
+> 
+> There's some documentation in gems.nix about how I intend this to be
+> used, but here's a simple overview:
+> 1. Provide a few "essential" gems in nixpkgs.
+> 2. Provide a function, importGems, that takes a nixfile and merges the
+>    gems in it with the nixpkgs ones.
+> 3. Also in nixpkgs, include some gems for which patching is necessary,
+>    offloading the work that humans/bundle-to-nix would have to do. One example
+>    I can think of is libv8, which is a configuration nightmare.
+> 
+> So in default.nix for one of my projects, I use
+> 
+> buildInputs = [ ... ] ++ (with rubyLibs.importGems ./nix/gems.nix {}; [ capistrano sshkit ]);
+> 
+> TODO:
+> -  Add nix-bundle to this PR
+> -  Port and verify all the patches in patches.nix
+> 
+> I'd welcome input here; this is by no means a perfect solution. I hope we
+> 
+> ## can get there though. :)
+> 
+> You can merge this Pull Request by running
+> 
+>   git pull https://github.com/joelteon/nixpkgs pleasant-ruby
+> 
+> Or view, comment on, or merge it at:
+> 
+>   https://github.com/NixOS/nixpkgs/pull/3491
+> Commit Summary
+> - pleasant ruby
+> - some improvements
+> - add libs to GEM_PATH
+> - stop using gross dependency resolution
+> - allow importGems to override cp args
+> 
+> File Changes
+> - _M_ pkgs/development/interpreters/ruby/gem.nix
+>   https://github.com/NixOS/nixpkgs/pull/3491/files#diff-0 (131)
+> - _A_ pkgs/development/interpreters/ruby/gems.nix
+>   https://github.com/NixOS/nixpkgs/pull/3491/files#diff-1 (88)
+> - _M_ pkgs/development/interpreters/ruby/rubygems.nix
+>   https://github.com/NixOS/nixpkgs/pull/3491/files#diff-2 (4)
+> - _M_ pkgs/top-level/all-packages.nix
+>   https://github.com/NixOS/nixpkgs/pull/3491/files#diff-3 (9)
+> 
+> Patch Links:
+> - https://github.com/NixOS/nixpkgs/pull/3491.patch
+> - https://github.com/NixOS/nixpkgs/pull/3491.diff
+> 
+> —
+> Reply to this email directly or view it on GitHub
+> https://github.com/NixOS/nixpkgs/pull/3491.
