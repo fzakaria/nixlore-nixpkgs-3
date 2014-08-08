@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fontconfig: revert to sysconfdir=/etc. Closes #3453
-Date: Fri, 08 Aug 2014 18:15:58 +0000
-Message-ID: <3461.closed.1407521758@nixpkgs.nixlore.dev>
-In-Reply-To: <3461@nixpkgs.nixlore.dev>
-References: <3461@nixpkgs.nixlore.dev>
+Subject: Re: New OpenSSL vulnerabilities
+Date: Fri, 08 Aug 2014 18:23:19 +0000
+Message-ID: <3485.c51639477@nixpkgs.nixlore.dev>
+In-Reply-To: <3485@nixpkgs.nixlore.dev>
+References: <3485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3485#issuecomment-51639477
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+In master as well now.
