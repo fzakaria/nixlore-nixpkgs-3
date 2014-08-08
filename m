@@ -1,51 +1,19 @@
-From: "Georges Dubus" <georges.dubus@numergy.com>
+From: "jgeerds" <jgeerds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] steam: updated to 1.0.0.48
-Date: Fri, 08 Aug 2014 15:31:55 +0000
-Message-ID: <3494.patch.5df24fadaaa1@nixpkgs.nixlore.dev>
-In-Reply-To: <3494@nixpkgs.nixlore.dev>
-References: <3494@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fix virtualenvwrapper shell scripts
+Date: Fri, 08 Aug 2014 15:43:55 +0000
+Message-ID: <3495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3494/commits/5df24fadaaa12cd5299dda129da8005a5ff131b5
-X-GitHub-Login: madjar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3495
+X-GitHub-Login: jgeerds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/steam/default.nix | 17 +++++++----------
- 1 file changed, 7 insertions(+), 10 deletions(-)
+This pull request fixes the broken shell scripts. From now on it is possible to call `source virtualenvwrapper.sh` in your shell and virtualenvwrapper is working as expected (e.g. no more `nix-shell -p pythonPackages.python pythonPackages.virtualenvwrapper`)
 
-diff --git a/pkgs/games/steam/default.nix b/pkgs/games/steam/default.nix
-index 1c9cc1393432..c1273e9a20f2 100644
---- a/pkgs/games/steam/default.nix
-+++ b/pkgs/games/steam/default.nix
-@@ -99,21 +99,18 @@ stdenv.mkDerivation rec {
- }
- */
- 
--{stdenv, fetchurl, dpkg}:
-+{stdenv, fetchurl}:
- 
- stdenv.mkDerivation {
--  name = "steam-1.0.0.42";
-+  name = "steam-1.0.0.48";
-   src = fetchurl {
--    url = http://repo.steampowered.com/steam/pool/steam/s/steam/steam-launcher_1.0.0.42_all.deb;
--    sha256 = "1jyvk0h1z78sdpvl4hs1kdvr6z2kwamf09vjgjx1f6j04kgqrfbw";
-+    url = http://repo.steampowered.com/steam/pool/steam/s/steam/steam_1.0.0.48.tar.gz;
-+    sha256 = "08y5qf75ssk4fnazyv2yz1c5zs7gjiwigaibv8yz1gbr290r0b52";
-   };
--  buildInputs = [ dpkg ];
--  unpackPhase = "true";
-   installPhase = ''
--    mkdir -p $out
--    dpkg -x $src $out
--    cp -av $out/usr/* $out
--    rm -Rf $out/usr
-+    make DESTDIR=$out install
-+    mv $out/usr/* $out #*/
-+    rmdir $out/usr
-   '';
-   
-   meta = {
+This might look like a dirty hack but we can't use the makeWrapper function because the wrapped file were then called via "exec". The virtualenvwrapper shell scripts aren't normal executables. Instead, the user has to evaluate them. However, if we really use makeWrapper and call `source virtualenvwrapper.sh`, the current shell quits immediately.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3495
+base-commit: 45b9b6f2cf7c6c03e7ef22a2c574fe81da797412
