@@ -1,15 +1,19 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "madjar" <madjar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Bump pythonPackages.boto to 2.32.0
-Date: Fri, 08 Aug 2014 20:35:53 +0000
-Message-ID: <3459.merged.1407530153@nixpkgs.nixlore.dev>
-In-Reply-To: <3459@nixpkgs.nixlore.dev>
-References: <3459@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Nox: added expression
+Date: Fri, 08 Aug 2014 20:57:39 +0000
+Message-ID: <3497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3459
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3497
+X-GitHub-Login: madjar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6aafda73cda52801f4e19187e02e3cf93185fe02.
+This is an expression for nox, my attempt at a nicer package manager for nix.
+
+https://github.com/madjar/nox
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3497
+base-commit: 9300470b5ec507806a30e3de8edd3a695ac585fa
