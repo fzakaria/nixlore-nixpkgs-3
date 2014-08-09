@@ -1,17 +1,15 @@
-From: "madjar" <madjar@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Nox: added expression
-Date: Sat, 09 Aug 2014 10:32:28 +0000
-Message-ID: <3497.c51683214@nixpkgs.nixlore.dev>
+Date: Sat, 09 Aug 2014 10:33:17 +0000
+Message-ID: <3497.merged.1407580397@nixpkgs.nixlore.dev>
 In-Reply-To: <3497@nixpkgs.nixlore.dev>
 References: <3497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3497#issuecomment-51683214
-X-GitHub-Login: madjar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3497
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lethalman Indeed, my store was polluted my leftovers from my work on deterministic fetchgit, so I was using a similar git-export with a different hash.
-
-It's now fixed.
+Merged into master as 7d246d569a00aa434739ff094769af879b652143.
