@@ -1,15 +1,20 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Make platforms.allBut accept a list rather than a single platform
-Date: Sat, 09 Aug 2014 12:22:27 +0000
-Message-ID: <3503.c51685179@nixpkgs.nixlore.dev>
-In-Reply-To: <3503@nixpkgs.nixlore.dev>
-References: <3503@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Higan - new package (alpha stage!)
+Date: Sat, 09 Aug 2014 13:17:26 +0000
+Message-ID: <3506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3503#issuecomment-51685179
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3506
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Quickly reviewed by @edolstra on IRC
+Higan is a cycle-accurate Nintendo multi-system emulator
+It is a preliminary release for Nix - I need to investigate
+some issues about install process (particularly, how higan searches
+the BIOS and config files).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3506
+base-commit: 785ed2b528322676a256fc14a2201773626f46bb
