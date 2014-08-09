@@ -1,15 +1,15 @@
-From: "marcmo" <marcmo@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hydra serves GHC 7.8.x binaries for Darwin that contain a broken Haddock executable
-Date: Sat, 09 Aug 2014 05:31:33 +0000
-Message-ID: <2689.c51677869@nixpkgs.nixlore.dev>
-In-Reply-To: <2689@nixpkgs.nixlore.dev>
-References: <2689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Fully declarative modules
+Date: Sat, 09 Aug 2014 06:03:31 +0000
+Message-ID: <2563.c51678364@nixpkgs.nixlore.dev>
+In-Reply-To: <2563@nixpkgs.nixlore.dev>
+References: <2563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2689#issuecomment-51677869
-X-GitHub-Login: marcmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2563#issuecomment-51678364
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti thnks! solved the issue for me too! ...it really takes ages even on a fast machine :) Quite a stumbling point for new nixpkgs users like me. would be even more satisfying to know what went wrong!
+This looks pretty cool. Any developments?
