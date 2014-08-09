@@ -1,15 +1,15 @@
-From: "Shados" <Shados@users.noreply.github.com>
+From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Load ehci_hcd before ohci_hcd and uhci_hcd
-Date: Sat, 09 Aug 2014 12:04:06 +0000
-Message-ID: <3180.c51684829@nixpkgs.nixlore.dev>
-In-Reply-To: <3180@nixpkgs.nixlore.dev>
-References: <3180@nixpkgs.nixlore.dev>
+Subject: Re: django error
+Date: Sat, 09 Aug 2014 12:59:12 +0000
+Message-ID: <3139.c51685948@nixpkgs.nixlore.dev>
+In-Reply-To: <3139@nixpkgs.nixlore.dev>
+References: <3139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3180#issuecomment-51684829
-X-GitHub-Login: Shados
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3139#issuecomment-51685948
+X-GitHub-Login: cillianderoiste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mathnerd314 once #3505 is done/merged you should be able to get this working :). You'd either have to add your modprobe config file to the initrd in `stage-1.nix` as well, or add its lines to `boot.extraModprobeConfig` from `modprobe.nix` or anywhere else appropriate.
+I guess this isn't something we can/should fix in nixpkgs. @tcpip4000 @luke-clifton perhaps you could add a note about this to the wiki. If you use a nixos-container or nix-shell for django development, you could add a sample expression for that and then we can close the issue. What do you think?
