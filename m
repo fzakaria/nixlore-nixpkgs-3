@@ -1,15 +1,15 @@
-From: "madjar" <madjar@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Nox: added expression
-Date: Sat, 09 Aug 2014 10:36:01 +0000
-Message-ID: <3497.c51683285@nixpkgs.nixlore.dev>
-In-Reply-To: <3497@nixpkgs.nixlore.dev>
-References: <3497@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] symbola font: update to 7.17 (Unicode 7.0)
+Date: Sat, 09 Aug 2014 10:39:49 +0000
+Message-ID: <3504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3497#issuecomment-51683285
-X-GitHub-Login: madjar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3504
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lethalman it's planned, I'll try to have one cache per NIX_PATH and try to detect when that path changes, but for now, I just wanted to have an easily installable version for feedback.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3504
+base-commit: 18e422d0471989d53f29e85127ee6c5678d8a28b
