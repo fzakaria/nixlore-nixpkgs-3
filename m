@@ -1,17 +1,29 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "Daniel Peebles" <pumpkin@me.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Build junit rather than downloading binaries
-Date: Sun, 10 Aug 2014 00:55:50 +0000
-Message-ID: <3510@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Add .DS_Store to gitignore so we Mac users don't accidentally pollute nixpkgs with ugliness
+Date: Sun, 10 Aug 2014 00:55:51 +0000
+Message-ID: <3510.patch.a1d4f7cdd543@nixpkgs.nixlore.dev>
+In-Reply-To: <3510@nixpkgs.nixlore.dev>
+References: <3510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3510/commits/a1d4f7cdd54325cac5a846614aaf0de7e94e69c7
 X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It should be pretty safe. There's a slight difference in the product in that the old one produced junit.jar and hamcrest.jar, whereas this one produces junit-4.11.jar and hamcrest-1.3.jar. The only junit dependency I could find in nixpkgs (junixsocket) didn't seem to mind, though.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/3510
-base-commit: 2f056c5237139b8353153c0359b37d3f79fa72a1
+ .gitignore | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/.gitignore b/.gitignore
+index d43399383a09..16aaf68b70b3 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -9,3 +9,5 @@ result-*
+ /doc/manual.html
+ /doc/manual.pdf
+ .version-suffix
++
++.DS_Store
+\ No newline at end of file
