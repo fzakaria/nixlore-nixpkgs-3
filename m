@@ -1,28 +1,38 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unzip support in the generic builder
-Date: Sun, 10 Aug 2014 08:46:53 +0000
-Message-ID: <3502.c51709527@nixpkgs.nixlore.dev>
-In-Reply-To: <3502@nixpkgs.nixlore.dev>
-References: <3502@nixpkgs.nixlore.dev>
+Subject: Enabling freetype inside fonts makes everything go into infinite loop somewhere.
+Date: Sun, 10 Aug 2014 09:24:16 +0000
+Message-ID: <3515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3502#issuecomment-51709527
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3515
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What about dynamic inclusion based on file extension?
-On Aug 9, 2014 12:54 PM, "Eelco Dolstra" notifications@github.com wrote:
+If I uncomment the `freetype` font in this block:
 
-> I have a branch that improves modularisation of stdenv. Among other
-> things, it moves zip support out of stdenv: edolstra@d7b356f
-> https://github.com/edolstra/nixpkgs/commit/d7b356f73b41640f5ee741f004c4fb41e0471d30
-> 
-> I don't think that adding unzip as a standard dependency of stdenv is
-> necessary, because zip files are actually pretty rare in Nixpkgs (compared
-> to tar).
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/issues/3502#issuecomment-51683625.
+```
+  fonts = {
+    enableFontConfig = true;
+    enableFontDir = true;
+    enableGhostscriptFonts = true;
+    fonts = with pkgs; [
+      corefonts
+      dejavu_fonts
+      # freetype # causes applications to grind CPU at start without
+      # actually starting them
+      inconsolata
+      source-han-sans-japanese
+      source-han-sans-korean
+      source-han-sans-simplified-chinese
+      source-han-sans-traditional-chinese
+      ubuntu_font_family
+    ];
+  };
+```
+
+then `nixos-rebuild switch` and try to start up an application, it will not start. It will instead show up on the process list as using up my CPU, in full if it can. I confirmed this behaviour with `dwb` and `rxvt_unicode` but I'm sure anything loading fonts will do. Considering it occurs with two distinct applications, the problem seems to lie in font itself. While `freetype` itself should go inside systemPackages, it doesn't seems like it should spin up and do nothing if the user makes a mistake and puts it in fonts.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/3515
