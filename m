@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "arkrost" <arkrost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add ZNC module
-Date: Sat, 09 Aug 2014 17:28:06 +0000
-Message-ID: <2582.c51693023@nixpkgs.nixlore.dev>
-In-Reply-To: <2582@nixpkgs.nixlore.dev>
-References: <2582@nixpkgs.nixlore.dev>
+Subject: Re: Unable to set 'allowUnfree = true;'
+Date: Sun, 10 Aug 2014 00:42:36 +0000
+Message-ID: <2998.c51702612@nixpkgs.nixlore.dev>
+In-Reply-To: <2998@nixpkgs.nixlore.dev>
+References: <2998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2582#issuecomment-51693023
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2998#issuecomment-51702612
+X-GitHub-Login: arkrost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry i mean this branch https://github.com/offlinehacker/nixpkgs/tree/feature/add-znc-module
+So is there a way to set allowUnfree with `--arg` argument?
