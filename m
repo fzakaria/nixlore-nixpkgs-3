@@ -1,43 +1,33 @@
 From: "Mateusz Kowalczyk" <fuuzetsu@fuuzetsu.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/51] haskell-cabal-bounds: update to 0.8
-Date: Sun, 10 Aug 2014 01:43:43 +0000
-Message-ID: <3511.patch.e7832f4b80a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/51] haskell-sizes: update to 2.3.2
+Date: Sun, 10 Aug 2014 01:43:44 +0000
+Message-ID: <3511.patch.5258db2479a2@nixpkgs.nixlore.dev>
 In-Reply-To: <3511@nixpkgs.nixlore.dev>
 References: <3511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3511/commits/e7832f4b80a8ab6603993023348f18a44d7ad13c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3511/commits/5258db2479a26685e4ad8c7ee0b395a839a383a5
 X-GitHub-Login: meisternu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-doCheck = false; remains due to
-https://github.com/dan-t/cabal-bounds/issues/3
 ---
- pkgs/development/tools/haskell/cabal-bounds/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/tools/system/sizes/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/haskell/cabal-bounds/default.nix b/pkgs/development/tools/haskell/cabal-bounds/default.nix
-index 44d4bcd8340a..c8dc299e7d90 100644
---- a/pkgs/development/tools/haskell/cabal-bounds/default.nix
-+++ b/pkgs/development/tools/haskell/cabal-bounds/default.nix
+diff --git a/pkgs/tools/system/sizes/default.nix b/pkgs/tools/system/sizes/default.nix
+index c8c983b41704..a20a40f701c2 100644
+--- a/pkgs/tools/system/sizes/default.nix
++++ b/pkgs/tools/system/sizes/default.nix
 @@ -6,8 +6,8 @@
  
  cabal.mkDerivation (self: {
-   pname = "cabal-bounds";
--  version = "0.7";
--  sha256 = "1dz3bi33s2s0glsw248dxh76yj6qqlq2v2z7rys5js1mi6dicwa3";
-+  version = "0.8";
-+  sha256 = "0db5vy4qfjc2d27d4vk37gz9sdjgjlargndligmljf52s2g568r0";
-   isLibrary = true;
+   pname = "sizes";
+-  version = "2.3.1.1";
+-  sha256 = "1k7rvcj5sp30zwm16wnsw40y4rkqnfxlrl3ridqhp91q8286qjbs";
++  version = "2.3.2";
++  sha256 = "0xns0xl3khks1jvsmxh0nqf1saxs7qscvkbcg4270pp7n6lziqdg";
+   isLibrary = false;
    isExecutable = true;
    buildDepends = [
-@@ -15,7 +15,6 @@ cabal.mkDerivation (self: {
-     unorderedContainers
-   ];
-   testDepends = [ filepath tasty tastyGolden ];
--  jailbreak = true;
-   doCheck = false;
-   meta = {
-     description = "A command line program for managing the bounds/versions of the dependencies in a cabal file";
