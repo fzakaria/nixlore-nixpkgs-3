@@ -1,15 +1,17 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enabling freetype inside fonts makes everything go into infinite loop somewhere.
-Date: Sun, 10 Aug 2014 09:50:50 +0000
-Message-ID: <3515.c51710564@nixpkgs.nixlore.dev>
-In-Reply-To: <3515@nixpkgs.nixlore.dev>
-References: <3515@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Pharo meta
+Date: Sun, 10 Aug 2014 10:27:22 +0000
+Message-ID: <3516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3515#issuecomment-51710564
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3516
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cool, thanks!
+Add meta-data to Pharo package.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3516
+base-commit: d4e20aa3d28ee27b4c16ee32a69e4806158d7015
