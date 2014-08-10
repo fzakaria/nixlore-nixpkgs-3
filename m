@@ -1,31 +1,32 @@
 From: "Mateusz Kowalczyk" <fuuzetsu@fuuzetsu.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/51] haskell-criterion: temporarily disable test-suite
-Date: Sun, 10 Aug 2014 01:43:25 +0000
-Message-ID: <3511.patch.29401954dd30@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/51] haskell-threadscope: mark as broken
+Date: Sun, 10 Aug 2014 01:43:26 +0000
+Message-ID: <3511.patch.bb5841875dce@nixpkgs.nixlore.dev>
 In-Reply-To: <3511@nixpkgs.nixlore.dev>
 References: <3511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3511/commits/29401954dd30d0df2271a13780d9c786d83b0032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3511/commits/bb5841875dce2d029f528acf5dc68a6e04ca7a9b
 X-GitHub-Login: meisternu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/bos/criterion/issues/57
+Needs updating for the gtk/glib/pango API change. Ticket at
+https://github.com/haskell/ThreadScope/issues/38 .
 ---
- pkgs/development/libraries/haskell/criterion/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/tools/haskell/threadscope/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/libraries/haskell/criterion/default.nix b/pkgs/development/libraries/haskell/criterion/default.nix
-index 6bd1b80bb650..b639962217e1 100644
---- a/pkgs/development/libraries/haskell/criterion/default.nix
-+++ b/pkgs/development/libraries/haskell/criterion/default.nix
-@@ -23,6 +23,7 @@ cabal.mkDerivation (self: {
-     HUnit QuickCheck statistics testFramework testFrameworkHunit
-     testFrameworkQuickcheck2 vector
-   ];
-+  doCheck = false;
-   meta = {
-     homepage = "http://www.serpentine.com/criterion";
-     description = "Robust, reliable performance measurement and analysis";
+diff --git a/pkgs/development/tools/haskell/threadscope/default.nix b/pkgs/development/tools/haskell/threadscope/default.nix
+index 0b32fb6c0c20..892faca8e8cd 100644
+--- a/pkgs/development/tools/haskell/threadscope/default.nix
++++ b/pkgs/development/tools/haskell/threadscope/default.nix
+@@ -19,5 +19,7 @@ cabal.mkDerivation (self: {
+     description = "A graphical tool for profiling parallel Haskell programs";
+     license = self.stdenv.lib.licenses.bsd3;
+     platforms = self.ghc.meta.platforms;
++    hydraPlatforms = self.stdenv.lib.platforms.none;
++    broken = true;
+   };
+ })
