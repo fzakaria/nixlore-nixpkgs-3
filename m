@@ -1,33 +1,15 @@
-From: "Mateusz Kowalczyk" <fuuzetsu@fuuzetsu.co.uk>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/30] haskell-sizes: update to 2.3.2
-Date: Mon, 11 Aug 2014 01:31:56 +0000
-Message-ID: <3533.patch.631ea1972974@nixpkgs.nixlore.dev>
-In-Reply-To: <3533@nixpkgs.nixlore.dev>
-References: <3533@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell-PastePipe: add version 1.5
+Date: Mon, 11 Aug 2014 05:04:09 +0000
+Message-ID: <3534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3533/commits/631ea1972974bfb4d990c184c6413ea996fac097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3534
 X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/sizes/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/system/sizes/default.nix b/pkgs/tools/system/sizes/default.nix
-index c8c983b41704..a20a40f701c2 100644
---- a/pkgs/tools/system/sizes/default.nix
-+++ b/pkgs/tools/system/sizes/default.nix
-@@ -6,8 +6,8 @@
- 
- cabal.mkDerivation (self: {
-   pname = "sizes";
--  version = "2.3.1.1";
--  sha256 = "1k7rvcj5sp30zwm16wnsw40y4rkqnfxlrl3ridqhp91q8286qjbs";
-+  version = "2.3.2";
-+  sha256 = "0xns0xl3khks1jvsmxh0nqf1saxs7qscvkbcg4270pp7n6lziqdg";
-   isLibrary = false;
-   isExecutable = true;
-   buildDepends = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/3534
+base-commit: ef171fe5439dafbdd2514ef78b4bda96739cea17
