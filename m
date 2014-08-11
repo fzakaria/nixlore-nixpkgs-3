@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "madjar" <madjar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sysdig: update to 0.1.87
-Date: Mon, 11 Aug 2014 12:45:45 +0000
-Message-ID: <3537.merged.1407761145@nixpkgs.nixlore.dev>
-In-Reply-To: <3537@nixpkgs.nixlore.dev>
-References: <3537@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fixed build for plasma-nm
+Date: Mon, 11 Aug 2014 12:50:29 +0000
+Message-ID: <3538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3537
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3538
+X-GitHub-Login: madjar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5011fe17dfc23de26151d4d354dd6287becaaae7.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3538
+base-commit: 59e15fe815407847fd1c2d75d58333de875123ed
