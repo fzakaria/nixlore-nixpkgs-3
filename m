@@ -1,32 +1,34 @@
 From: "Mateusz Kowalczyk" <fuuzetsu@fuuzetsu.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/30] haskell-threadscope: mark as broken
-Date: Mon, 11 Aug 2014 01:31:35 +0000
-Message-ID: <3533.patch.da206797af98@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/30] haskell-vty-ui: explicitly use vty 4.7.5
+Date: Mon, 11 Aug 2014 01:31:36 +0000
+Message-ID: <3533.patch.4a110683281d@nixpkgs.nixlore.dev>
 In-Reply-To: <3533@nixpkgs.nixlore.dev>
 References: <3533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3533/commits/da206797af9864176c80f91d1afb1122a9233b26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3533/commits/4a110683281ddc27dc635ca1fad7b847da1c3de8
 X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needs updating for the gtk/glib/pango API change. Ticket at
-https://github.com/haskell/ThreadScope/issues/38 .
+https://github.com/jtdaugherty/vty-ui/issues/55
 ---
- pkgs/development/tools/haskell/threadscope/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/top-level/haskell-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/haskell/threadscope/default.nix b/pkgs/development/tools/haskell/threadscope/default.nix
-index 0b32fb6c0c20..892faca8e8cd 100644
---- a/pkgs/development/tools/haskell/threadscope/default.nix
-+++ b/pkgs/development/tools/haskell/threadscope/default.nix
-@@ -19,5 +19,7 @@ cabal.mkDerivation (self: {
-     description = "A graphical tool for profiling parallel Haskell programs";
-     license = self.stdenv.lib.licenses.bsd3;
-     platforms = self.ghc.meta.platforms;
-+    hydraPlatforms = self.stdenv.lib.platforms.none;
-+    broken = true;
-   };
- })
+diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+index 3829da6977c8..7f683a155f8d 100644
+--- a/pkgs/top-level/haskell-packages.nix
++++ b/pkgs/top-level/haskell-packages.nix
+@@ -2598,7 +2598,9 @@ self : let callPackage = x : y : modifyPrio (newScope self x y); in
+   vty_5_1_4 = callPackage ../development/libraries/haskell/vty/5.1.4.nix {};
+   vty = self.vty_5_1_4;
+ 
+-  vtyUi = callPackage ../development/libraries/haskell/vty-ui {};
++  vtyUi = callPackage ../development/libraries/haskell/vty-ui {
++    vty = self.vty_4_7_5;
++  };
+ 
+   wai = callPackage ../development/libraries/haskell/wai {};
+ 
