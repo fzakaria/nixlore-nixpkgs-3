@@ -1,31 +1,57 @@
 From: "Mateusz Kowalczyk" <fuuzetsu@fuuzetsu.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/30] haskell-bv: mark broken
-Date: Mon, 11 Aug 2014 01:31:29 +0000
-Message-ID: <3533.patch.6308d6bdd52a@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/30] haskell-yi: update to 0.8.2
+Date: Mon, 11 Aug 2014 01:31:30 +0000
+Message-ID: <3533.patch.52b7911893c7@nixpkgs.nixlore.dev>
 In-Reply-To: <3533@nixpkgs.nixlore.dev>
 References: <3533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3533/commits/6308d6bdd52ae45e26b1baa71de73e8c6d10c285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3533/commits/52b7911893c7a4a9d90cdf6da963d93634752312
 X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't build on 7.8.3 duo to Typeable module changes
+Allows it to work with glib/gtk/pango 0.13.x
 ---
- pkgs/development/libraries/haskell/bv/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/applications/editors/yi/yi-contrib.nix | 5 +++--
+ pkgs/applications/editors/yi/yi.nix         | 4 ++--
+ 2 files changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/haskell/bv/default.nix b/pkgs/development/libraries/haskell/bv/default.nix
-index a5583e5b3431..4a2be6244e76 100644
---- a/pkgs/development/libraries/haskell/bv/default.nix
-+++ b/pkgs/development/libraries/haskell/bv/default.nix
-@@ -13,5 +13,7 @@ cabal.mkDerivation (self: {
-     description = "Bit-vector arithmetic library";
-     license = self.stdenv.lib.licenses.bsd3;
+diff --git a/pkgs/applications/editors/yi/yi-contrib.nix b/pkgs/applications/editors/yi/yi-contrib.nix
+index 14231e03582e..59b6992a3692 100644
+--- a/pkgs/applications/editors/yi/yi-contrib.nix
++++ b/pkgs/applications/editors/yi/yi-contrib.nix
+@@ -4,8 +4,8 @@
+ 
+ cabal.mkDerivation (self: {
+   pname = "yi-contrib";
+-  version = "0.8.1";
+-  sha256 = "0jsbga30x302mr708vj5y7cpc961vh85dshpq2zlrf44dh0kmpvf";
++  version = "0.8.2";
++  sha256 = "17rbgrra1ghlywiraadf16n7igxp1k8jqqmb0iw8sc15y7825qqm";
+   buildDepends = [
+     filepath lens mtl split time transformersBase yi
+   ];
+@@ -14,5 +14,6 @@ cabal.mkDerivation (self: {
+     description = "Add-ons to Yi, the Haskell-Scriptable Editor";
+     license = "GPL";
      platforms = self.ghc.meta.platforms;
-+    hydraPlatforms = self.stdenv.lib.platforms.none;
-+    broken = true;
++    maintainers = with self.stdenv.lib.maintainers; [ fuuzetsu ];
    };
  })
+diff --git a/pkgs/applications/editors/yi/yi.nix b/pkgs/applications/editors/yi/yi.nix
+index e689bdff4f69..ae5e9a83452f 100644
+--- a/pkgs/applications/editors/yi/yi.nix
++++ b/pkgs/applications/editors/yi/yi.nix
+@@ -15,8 +15,8 @@
+ 
+ cabal.mkDerivation (self: {
+   pname = "yi";
+-  version = "0.8.1";
+-  sha256 = "1hyqlydc0na9pkb3fkbp13c6vnp4f80z8237bvrv12wkk5syyn23";
++  version = "0.8.2";
++  sha256 = "18rnyswsdzkh0jdcqfg8pr90mpm6xf11siv598svqkxg12d2qql9";
+   isLibrary = true;
+   isExecutable = true;
+   buildDepends = [
