@@ -1,17 +1,33 @@
-From: "jml" <jml@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixpkgs.haskellPackages.systemFileio does not build on OS X 10.9
-Date: Mon, 11 Aug 2014 17:20:56 +0000
-Message-ID: <3540.c51811197@nixpkgs.nixlore.dev>
+Date: Mon, 11 Aug 2014 18:10:15 +0000
+Message-ID: <3540.c51817875@nixpkgs.nixlore.dev>
 In-Reply-To: <3540@nixpkgs.nixlore.dev>
 References: <3540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3540#issuecomment-51811197
-X-GitHub-Login: jml
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3540#issuecomment-51817875
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done.
+You can run that build locally by executing the command 
 
-Also, is there any way to work around the broken test suite? (e.g. ignore it? find the local code & fix?). I'm not particularly interested in this package, I just wanted to install yesod, got bitten by #2689 and had to rebuild everything.
+```
+$ nix-build -o /tmp/haskell ~/src/nixpkgs -A haskellPackages.systemFileio 
+```
+
+where `~/src/nixpkgs` refers to the path of your local Git check-out of the Nixpkgs repository. If you don't have one of those, then 
+
+```
+$ nix-env -p /tmp/haskell -iA haskellPackages.systemFileio 
+```
+
+might also work, but I'm not sure about the exact path to the `systemFileio` attribute on your system in this case. Running
+
+```
+$ nix-env -qaP \* | grep system-fileio
+```
+
+should give you the correct attribute path.
