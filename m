@@ -1,33 +1,35 @@
 From: "Mateusz Kowalczyk" <fuuzetsu@fuuzetsu.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/30] haskell-safe: update to 0.3.8
-Date: Mon, 11 Aug 2014 01:31:53 +0000
-Message-ID: <3533.patch.2d95dae172de@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/30] haskell-cabal-lenses: update to 0.3
+Date: Mon, 11 Aug 2014 01:31:54 +0000
+Message-ID: <3533.patch.0ec15777840f@nixpkgs.nixlore.dev>
 In-Reply-To: <3533@nixpkgs.nixlore.dev>
 References: <3533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3533/commits/2d95dae172de1c6257c8dd94db70bf67c216bf03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3533/commits/0ec15777840fd918404c713b9ce0a1a9fdbf24d6
 X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/haskell/safe/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/haskell/cabal-lenses/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/haskell/safe/default.nix b/pkgs/development/libraries/haskell/safe/default.nix
-index 8a9d541b7293..3676ee09db66 100644
---- a/pkgs/development/libraries/haskell/safe/default.nix
-+++ b/pkgs/development/libraries/haskell/safe/default.nix
-@@ -4,8 +4,8 @@
+diff --git a/pkgs/development/libraries/haskell/cabal-lenses/default.nix b/pkgs/development/libraries/haskell/cabal-lenses/default.nix
+index 79693a7139f6..a4ac5164e1f3 100644
+--- a/pkgs/development/libraries/haskell/cabal-lenses/default.nix
++++ b/pkgs/development/libraries/haskell/cabal-lenses/default.nix
+@@ -4,10 +4,9 @@
  
  cabal.mkDerivation (self: {
-   pname = "safe";
--  version = "0.3.7";
--  sha256 = "0rw8mjarwl7rwc6fczq0zxlp1nlb6r1rk71whwziwi032hgc8561";
-+  version = "0.3.8";
-+  sha256 = "0k5lk85z2y8kgk7dx7km32g8vi55vnwln8ys2gs174ljd136cjdf";
+   pname = "cabal-lenses";
+-  version = "0.2";
+-  sha256 = "1wfr4rh7ba1hsvi0v7mzpab7fi5k93lz27v8qdfjqzkyybhjglv4";
++  version = "0.3";
++  sha256 = "13nx9cn81cx9cj7fk07akqvz4qkl49dlgb5wl5wanag6bafa6vhl";
+   buildDepends = [ Cabal lens unorderedContainers ];
+-  jailbreak = true;
    meta = {
-     homepage = "http://community.haskell.org/~ndm/safe/";
-     description = "Library of safe (exception free) functions";
+     description = "Lenses and traversals for the Cabal library";
+     license = self.stdenv.lib.licenses.bsd3;
