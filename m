@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "hvdijk" <hvdijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddrescue: 1.17 -> 1.18.1
-Date: Mon, 11 Aug 2014 20:40:42 +0000
-Message-ID: <3525.merged.1407789642@nixpkgs.nixlore.dev>
-In-Reply-To: <3525@nixpkgs.nixlore.dev>
-References: <3525@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fix lighttpd modules for gitweb
+Date: Mon, 11 Aug 2014 22:01:16 +0000
+Message-ID: <3546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3525
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3546
+X-GitHub-Login: hvdijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 004c745c52e6e6f5af5bff6331dad8d73d31af24.
+Setting `services.lighttpd.gitweb.enable` to `true` doesn't enable the required lighttpd modules to actually make it work. The problem is that `or` and `||` don't mean the same thing: `or` falls back to the second operand if the first is not defined, whereas `||` is the normal logical operator. When `cfg.cgit.enable` is defined, as `false`, the expressions don't have the desired effect.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3546
+base-commit: d06eef88c9b8ea9b15d6a9674b9a82a0d17a3366
