@@ -1,24 +1,15 @@
-From: "seagreen" <seagreen@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NetworkManager and OpenVPN not working together
-Date: Mon, 11 Aug 2014 13:07:27 +0000
-Message-ID: <3539@nixpkgs.nixlore.dev>
+Subject: Re: Weird ld failure on haskell-folds
+Date: Mon, 11 Aug 2014 13:12:32 +0000
+Message-ID: <3526.closed.1407762752@nixpkgs.nixlore.dev>
+In-Reply-To: <3526@nixpkgs.nixlore.dev>
+References: <3526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3539
-X-GitHub-Login: seagreen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3526
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With [this NixOS configuration](https://github.com/seagreen/vivaine/tree/vpn), when I run the command:
-
-`nmcli con up id my_vpn_id`
-
-I get this error:
-
-`Error: Connection activation failed: The VPN service 'org.freedesktop.NetworkManager.openvpn' was not installed.`
-
-I'm looking into the openvpn package documentation in case I made an error setting it up, but if not there may be a problem with openvpn.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/3539
+Closed.
