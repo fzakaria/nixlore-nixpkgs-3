@@ -1,31 +1,32 @@
 From: "Mateusz Kowalczyk" <fuuzetsu@fuuzetsu.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/30] haskell-prolog: jailbreak (containers)
-Date: Mon, 11 Aug 2014 01:31:37 +0000
-Message-ID: <3533.patch.44c00e0564df@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/30] haskell-jpeg: mark as broken
+Date: Mon, 11 Aug 2014 01:31:38 +0000
+Message-ID: <3533.patch.64470943bd75@nixpkgs.nixlore.dev>
 In-Reply-To: <3533@nixpkgs.nixlore.dev>
 References: <3533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3533/commits/44c00e0564df4c408436e6ad538144fd8ba37b8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3533/commits/64470943bd7557488f184ed71726f80d4ffc51d6
 X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Erdwolf/prolog/issues/1
+Uses old State module. I have e-mailed the maintainer due to lack of
+project page or issue tracker
 ---
- pkgs/development/libraries/haskell/prolog/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/libraries/haskell/jpeg/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/libraries/haskell/prolog/default.nix b/pkgs/development/libraries/haskell/prolog/default.nix
-index 9afd2866be6e..71539fb342a0 100644
---- a/pkgs/development/libraries/haskell/prolog/default.nix
-+++ b/pkgs/development/libraries/haskell/prolog/default.nix
-@@ -7,6 +7,7 @@ cabal.mkDerivation (self: {
-   version = "0.2.0.1";
-   sha256 = "073sd3rhcfqw9csm0qsbc57ix57dv3k5yjr9hcc33b9zq5y10sp0";
-   buildDepends = [ mtl parsec syb thLift transformers ];
-+  jailbreak = true;
-   meta = {
-     homepage = "https://github.com/Erdwolf/prolog";
-     description = "A Prolog interpreter written in Haskell";
+diff --git a/pkgs/development/libraries/haskell/jpeg/default.nix b/pkgs/development/libraries/haskell/jpeg/default.nix
+index 17441f606b2c..978439a7486e 100644
+--- a/pkgs/development/libraries/haskell/jpeg/default.nix
++++ b/pkgs/development/libraries/haskell/jpeg/default.nix
+@@ -11,5 +11,7 @@ cabal.mkDerivation (self: {
+     description = "A library for decoding JPEG files written in pure Haskell";
+     license = self.stdenv.lib.licenses.bsd3;
+     platforms = self.ghc.meta.platforms;
++    hydraPlatforms = self.stdenv.lib.platforms.none;
++    broken = true;
+   };
+ })
