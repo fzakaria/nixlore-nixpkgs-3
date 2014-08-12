@@ -1,17 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Parallel building of haskell projects
-Date: Mon, 11 Aug 2014 20:19:01 +0000
-Message-ID: <3220.c51834688@nixpkgs.nixlore.dev>
-In-Reply-To: <3220@nixpkgs.nixlore.dev>
-References: <3220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] luminance-hdr: add version 2.4.0
+Date: Tue, 12 Aug 2014 08:47:32 +0000
+Message-ID: <3229.closed.1407833252@nixpkgs.nixlore.dev>
+In-Reply-To: <3229@nixpkgs.nixlore.dev>
+References: <3229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3220#issuecomment-51834688
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3229
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@proger, I'm not sure I follow. Would you mind defining what you mean by "parallel builds" in more detail?
-
-The disadvantage of depending on cabal-install is that it requires a significant amount of Haskell packages to be built before we can use it to build Haskell packages, i.e. to use cabal-install in the generic build we need to implement some kind of multi-staged bootstrapping logic, which isn't exactly fun, so I'd rather not do that unless there is some kind of payoff for doing so.
+Closed without merging.
