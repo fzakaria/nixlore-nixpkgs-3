@@ -1,15 +1,15 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: add licenses.gpl
-Date: Mon, 11 Aug 2014 01:47:44 +0000
-Message-ID: <2971.closed.1407721664@nixpkgs.nixlore.dev>
-In-Reply-To: <2971@nixpkgs.nixlore.dev>
-References: <2971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake: setup-hook.sh bug fix.
+Date: Tue, 12 Aug 2014 18:52:07 +0000
+Message-ID: <3053.c51959779@nixpkgs.nixlore.dev>
+In-Reply-To: <3053@nixpkgs.nixlore.dev>
+References: <3053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2971
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3053#issuecomment-51959779
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This PR is obsoleted by 0acc4e6b26, I think.
