@@ -1,18 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] Ocsigen
-Date: Tue, 12 Aug 2014 20:03:26 +0000
-Message-ID: <2930.c51969063@nixpkgs.nixlore.dev>
-In-Reply-To: <2930@nixpkgs.nixlore.dev>
-References: <2930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] consul: new package
+Date: Tue, 12 Aug 2014 23:45:12 +0000
+Message-ID: <2955.c51993012@nixpkgs.nixlore.dev>
+In-Reply-To: <2955@nixpkgs.nixlore.dev>
+References: <2955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2930#issuecomment-51969063
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2955#issuecomment-51993012
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- It would be nicer if the new `meta.license` records were from `stdenv.lib.licenses` (and more precise, as in the case of "LGPL").
-- ocsigen-deriving is missing version (presumably 0.6.2 by the tag).
-
-Otherwise it seems fine to me.
+@vcunat There was talk about normalizing all of the ref/tag/rev attributes to just be "rev" - I wonder if that's been applied to master, and that's what you're seeing...
