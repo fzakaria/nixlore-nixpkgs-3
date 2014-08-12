@@ -1,25 +1,15 @@
-From: "bosu" <bosu@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Linux kernel: enable CONFIG_CHECKPOINT_RESTORE
-Date: Tue, 12 Aug 2014 16:35:27 +0000
-Message-ID: <3545.c51940248@nixpkgs.nixlore.dev>
-In-Reply-To: <3545@nixpkgs.nixlore.dev>
-References: <3545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Licenses: prefer spdx.org and improve docs
+Date: Tue, 12 Aug 2014 17:09:32 +0000
+Message-ID: <3408.merged.1407863372@nixpkgs.nixlore.dev>
+In-Reply-To: <3408@nixpkgs.nixlore.dev>
+References: <3408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3545#issuecomment-51940248
-X-GitHub-Login: bosu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3408
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regarding Debian, the following bugs:
-
-682700: http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=682700
-682734: http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=682734
-730614: http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=730614
-
-claim that the option is enabled.
-
-According to http://fedoraproject.org/wiki/Features/Checkpoint_Restore Fedora 19 has it also.
-
-I have no idea regarding security implications, though.
+Merged into master as 5cc2a142b0eb8b4942b9b3b0ea94a52e4a7ed7c7.
