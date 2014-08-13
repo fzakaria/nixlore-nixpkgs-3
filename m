@@ -1,15 +1,18 @@
 From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-uhc: remove package
-Date: Wed, 13 Aug 2014 12:21:34 +0000
-Message-ID: <3563.closed.1407932494@nixpkgs.nixlore.dev>
-In-Reply-To: <3563@nixpkgs.nixlore.dev>
-References: <3563@nixpkgs.nixlore.dev>
+Subject: UHC package needs updating.
+Date: Wed, 13 Aug 2014 12:23:17 +0000
+Message-ID: <3565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3565
 X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+The UHC repository has moved but we are still pulling from abandoned SVN repo from 2012. That version is broken both by dependencies being too new and new GHC releases.
+
+See https://github.com/NixOS/nixpkgs/pull/3563 for the new repository.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/3565
