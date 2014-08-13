@@ -1,15 +1,17 @@
-From: "ts468" <ts468@users.noreply.github.com>
+From: "errge" <errge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add Haskell package: pointfree
-Date: Wed, 13 Aug 2014 21:48:19 +0000
-Message-ID: <3572.closed.1407966499@nixpkgs.nixlore.dev>
-In-Reply-To: <3572@nixpkgs.nixlore.dev>
-References: <3572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Get rid of bootstrap-tools dependency from xz (and therefore stdenv)
+Date: Wed, 13 Aug 2014 22:21:19 +0000
+Message-ID: <3574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3572
-X-GitHub-Login: ts468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3574
+X-GitHub-Login: errge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+0769fc5b77eb76c6a794187f173c48f912fc837c broke this by setting CONFIG_SHELL.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3574
+base-commit: a431a96df9727752b50ae23125855d4569b92207
