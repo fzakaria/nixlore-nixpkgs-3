@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "ts468" <ts468@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Enable parallel building for GCC.
-Date: Wed, 13 Aug 2014 21:21:58 +0000
-Message-ID: <3571.closed.1407964918@nixpkgs.nixlore.dev>
-In-Reply-To: <3571@nixpkgs.nixlore.dev>
-References: <3571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add Haskell package: pointfree
+Date: Wed, 13 Aug 2014 21:39:48 +0000
+Message-ID: <3572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3571
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3572
+X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3572
+base-commit: a431a96df9727752b50ae23125855d4569b92207
