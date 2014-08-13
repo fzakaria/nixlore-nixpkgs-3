@@ -1,53 +1,39 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "eduarrrd" <eduarrrd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] procps-ng: add pkgConfigModules/testMetaPkgConfig
-Date: Mon, 14 Dec 2026 20:50:04 +0000
-Message-ID: <602482.patch.ec929d462c24@nixpkgs.nixlore.dev>
-In-Reply-To: <602482@nixpkgs.nixlore.dev>
-References: <602482@nixpkgs.nixlore.dev>
+Subject: haskell-taffybar-ghc7.8.3-0.3.0-shared broken with glib-0.13.0.1
+Date: Wed, 13 Aug 2014 01:46:40 +0000
+Message-ID: <3556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602482/commits/ec929d462c24b4d702374162e81aa4a12a67986f
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3556
+X-GitHub-Login: eduarrrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/procps-ng/package.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+Upstream bug report: https://github.com/travitch/taffybar/issues/89
+```
+rc/System/Taffybar/Widgets/Graph.hs:201:12:
+    No instance for (glib-0.13.0.1:System.Glib.UTFString.GlibString
+                       string0)
+      arising from a use of ‘labelNew’
+    The type variable ‘string0’ is ambiguous
+    Note: there are several potential instances:
+      instance glib-0.13.0.1:System.Glib.UTFString.GlibString
+                 Data.Text.Internal.Text
+        -- Defined in ‘glib-0.13.0.1:System.Glib.UTFString’
+      instance glib-0.13.0.1:System.Glib.UTFString.GlibString [Char]
+        -- Defined in ‘glib-0.13.0.1:System.Glib.UTFString’
+    In a stmt of a 'do' block: l <- labelNew Nothing
+    In the expression:
+      do { l <- labelNew Nothing;
+           labelSetMarkup l lbl;
+           boxPackStart box l PackNatural 0 }
+    In a case alternative:
+        Just lbl
+          -> do { l <- labelNew Nothing;
+                  labelSetMarkup l lbl;
+                  boxPackStart box l PackNatural 0 }
+```
 
-diff --git a/pkgs/by-name/pr/procps-ng/package.nix b/pkgs/by-name/pr/procps-ng/package.nix
-index 78374bdbbfb1..a64b782babc6 100644
---- a/pkgs/by-name/pr/procps-ng/package.nix
-+++ b/pkgs/by-name/pr/procps-ng/package.nix
-@@ -19,6 +19,7 @@
- 
-   binlore,
-   procps,
-+  testers,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -76,9 +77,12 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   # no obvious exec in documented arguments; haven't trawled source
-   # to figure out what exec binlore hits on
--  passthru.binlore.out = binlore.synthesize procps ''
--    execer cannot bin/{ps,top,free}
--  '';
-+  passthru = {
-+    binlore.out = binlore.synthesize procps ''
-+      execer cannot bin/{ps,top,free}
-+    '';
-+    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+  };
- 
-   meta = {
-     homepage = "https://gitlab.com/procps-ng/procps";
-@@ -87,5 +91,6 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.gpl2Plus;
-     platforms = lib.platforms.unix;
-     maintainers = with lib.maintainers; [ mdaniels5757 ];
-+    pkgConfigModules = [ "libproc2" ];
-   };
- })
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/3556
