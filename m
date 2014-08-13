@@ -1,39 +1,15 @@
-From: "eduarrrd" <eduarrrd@users.noreply.github.com>
+From: "abhinav" <abhinav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: haskell-taffybar-ghc7.8.3-0.3.0-shared broken with glib-0.13.0.1
-Date: Wed, 13 Aug 2014 01:46:40 +0000
-Message-ID: <3556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.httpbin: Add version 0.2.0
+Date: Wed, 13 Aug 2014 02:33:36 +0000
+Message-ID: <3557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3556
-X-GitHub-Login: eduarrrd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3557
+X-GitHub-Login: abhinav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream bug report: https://github.com/travitch/taffybar/issues/89
-```
-rc/System/Taffybar/Widgets/Graph.hs:201:12:
-    No instance for (glib-0.13.0.1:System.Glib.UTFString.GlibString
-                       string0)
-      arising from a use of ‘labelNew’
-    The type variable ‘string0’ is ambiguous
-    Note: there are several potential instances:
-      instance glib-0.13.0.1:System.Glib.UTFString.GlibString
-                 Data.Text.Internal.Text
-        -- Defined in ‘glib-0.13.0.1:System.Glib.UTFString’
-      instance glib-0.13.0.1:System.Glib.UTFString.GlibString [Char]
-        -- Defined in ‘glib-0.13.0.1:System.Glib.UTFString’
-    In a stmt of a 'do' block: l <- labelNew Nothing
-    In the expression:
-      do { l <- labelNew Nothing;
-           labelSetMarkup l lbl;
-           boxPackStart box l PackNatural 0 }
-    In a case alternative:
-        Just lbl
-          -> do { l <- labelNew Nothing;
-                  labelSetMarkup l lbl;
-                  boxPackStart box l PackNatural 0 }
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/3556
+GitHub: https://github.com/NixOS/nixpkgs/pull/3557
+base-commit: 48c5574f5a5caa50358ba8e4837fcadce9f1b375
