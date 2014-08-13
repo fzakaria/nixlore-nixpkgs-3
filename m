@@ -1,18 +1,20 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "ip1981" <ip1981@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: UHC package needs updating.
-Date: Wed, 13 Aug 2014 12:23:17 +0000
-Message-ID: <3565@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jq: make sure libjq is in library search path
+Date: Wed, 13 Aug 2014 12:35:07 +0000
+Message-ID: <3566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3565
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3566
+X-GitHub-Login: ip1981
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The UHC repository has moved but we are still pulling from abandoned SVN repo from 2012. That version is broken both by dependencies being too new and new GHC releases.
+Fixes runtime error:
 
-See https://github.com/NixOS/nixpkgs/pull/3563 for the new repository.
+jq: error while loading shared libraries: libjq.so.1:
+cannot open shared object file: No such file or directory
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/3565
+GitHub: https://github.com/NixOS/nixpkgs/pull/3566
+base-commit: e4752d7877e4adcca25ca6228f1d36b58a83e8a5
