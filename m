@@ -1,30 +1,18 @@
-From: "Patrick Mahoney" <pat@polycrystal.org>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Add http mirror for postgresql.
-Date: Thu, 14 Aug 2014 17:02:58 +0000
-Message-ID: <3593.patch.341e09551bde@nixpkgs.nixlore.dev>
-In-Reply-To: <3593@nixpkgs.nixlore.dev>
-References: <3593@nixpkgs.nixlore.dev>
+Subject: Nixpkgs performance regression
+Date: Thu, 14 Aug 2014 17:15:59 +0000
+Message-ID: <3594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3593/commits/341e09551bde5163ba7e18b1f88cceae48281276
-X-GitHub-Login: pmahoney
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3594
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/fetchurl/mirrors.nix | 1 +
- 1 file changed, 1 insertion(+)
+Doing `nix-env -qa` on master now takes 2.81s on my system, while on the 14.04 branch it was only 1.72s, a 63% increase. Meanwhile the number of packages only increased by 9%.
 
-diff --git a/pkgs/build-support/fetchurl/mirrors.nix b/pkgs/build-support/fetchurl/mirrors.nix
-index b9e62355a01c..080dfea2505f 100644
---- a/pkgs/build-support/fetchurl/mirrors.nix
-+++ b/pkgs/build-support/fetchurl/mirrors.nix
-@@ -275,6 +275,7 @@ rec {
-   postgresql = [
-     ftp://ftp.postgresql.org/pub/
-     ftp://ftp-archives.postgresql.org/pub/
-+    http://ftp.postgresql.org/pub/
-   ];
- 
-   metalab = [
+We should do a bisect to figure out what caused the slowdown.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/3594
