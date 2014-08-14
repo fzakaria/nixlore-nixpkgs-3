@@ -1,15 +1,17 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "MP2E" <MP2E@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cabal.mkDerivation: Use defaultMain if no Setup.{l,}hs exists.
-Date: Thu, 14 Aug 2014 02:39:30 +0000
-Message-ID: <3585.c52137525@nixpkgs.nixlore.dev>
-In-Reply-To: <3585@nixpkgs.nixlore.dev>
-References: <3585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add SDL2_net v2.0.0
+Date: Thu, 14 Aug 2014 03:15:59 +0000
+Message-ID: <3586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3585#issuecomment-52137525
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3586
+X-GitHub-Login: MP2E
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @peti @jwiegley
+Hopefully merge-able this time
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3586
+base-commit: f65202666c3d7dafa1f451ddd09232feecdfb5ae
