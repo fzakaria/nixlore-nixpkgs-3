@@ -1,60 +1,23 @@
-From: "Thomas Strobel" <ts468@cam.ac.uk>
+From: "errge" <errge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Cleanup: remove newlines.
-Date: Thu, 14 Aug 2014 00:23:38 +0000
-Message-ID: <3583.patch.1da35629cc4c@nixpkgs.nixlore.dev>
-In-Reply-To: <3583@nixpkgs.nixlore.dev>
-References: <3583@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Merge 3 runtime zlibs to 1
+Date: Thu, 14 Aug 2014 00:46:55 +0000
+Message-ID: <3584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3583/commits/1da35629cc4c21dcd45ea4d07df2b69325b526d3
-X-GitHub-Login: ts468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3584
+X-GitHub-Login: errge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/hardware/thermald.nix | 12 ------------
- 1 file changed, 12 deletions(-)
+There were 3 zlibs laying around in case of linux:
+- 1 used by gcc (for JAR handling in the Java frontend),
+- 1 used by stdenv other tools (e.g. binutils),
+- 1 for the rest of the system.
 
-diff --git a/nixos/modules/services/hardware/thermald.nix b/nixos/modules/services/hardware/thermald.nix
-index d197c723d558..5233794a20cc 100644
---- a/nixos/modules/services/hardware/thermald.nix
-+++ b/nixos/modules/services/hardware/thermald.nix
-@@ -4,37 +4,25 @@ with lib;
- 
- let
-   cfg = config.services.thermald;
--
- in {
--
-   ###### interface
--
-   options = { 
--
-     services.thermald = { 
--
-       enable = mkOption {
-         default = false;
-         description = ''
-           Whether to enable thermald, the temperature management daemon.
-         ''; 
-       };  
--
-     };  
--
-   };  
- 
--
-   ###### implementation
--
-   config = mkIf cfg.enable {
--
-     systemd.services.thermald = {
-       description = "Thermal Daemon Service";
-       wantedBy = [ "multi-user.target" ];
-       script = "exec ${pkgs.thermald}/sbin/thermald --no-daemon --dbus-enable";
-     };
--
-   };
--
- }
+This was because of some knot-tying issues in the stage/round logic in
+the linux specific pure stdenv builder.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3584
+base-commit: 59291fdbf4e26a2b09a1d39a0582a874d78d6797
