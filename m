@@ -1,15 +1,18 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update ocaml-pcre to version 7.1.1
-Date: Thu, 14 Aug 2014 22:21:30 +0000
-Message-ID: <3307.closed.1408054890@nixpkgs.nixlore.dev>
-In-Reply-To: <3307@nixpkgs.nixlore.dev>
-References: <3307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Higan - new package (alpha stage!)
+Date: Thu, 14 Aug 2014 22:26:32 +0000
+Message-ID: <3506.c52253387@nixpkgs.nixlore.dev>
+In-Reply-To: <3506@nixpkgs.nixlore.dev>
+References: <3506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3307
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3506#issuecomment-52253387
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Yep!
+Here in my machine I wget it and run "nix-prefetch-url file:///tmp/higan_v....xz".
+
+But the problems are a bit more serious. It compiles but the search path for BIOS files is hardcoded. Maybe I can study it and talk about within byuu's board (http://board.byuu.org/).
