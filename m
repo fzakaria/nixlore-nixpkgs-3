@@ -1,15 +1,15 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "aycanirican" <aycanirican@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Make ant-build (and thus junit) produce deterministic compilation outputs
-Date: Thu, 14 Aug 2014 05:26:54 +0000
-Message-ID: <3587.merged.1407994014@nixpkgs.nixlore.dev>
-In-Reply-To: <3587@nixpkgs.nixlore.dev>
-References: <3587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add Haskell package: pointful
+Date: Thu, 14 Aug 2014 05:49:16 +0000
+Message-ID: <3576.merged.1407995356@nixpkgs.nixlore.dev>
+In-Reply-To: <3576@nixpkgs.nixlore.dev>
+References: <3576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3587
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3576
+X-GitHub-Login: aycanirican
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 55ca43183a573046a94460f5e84d20a9ff8b0b0a.
+Merged into master as 0fcc634d59ba711456f3fbaaf0478bdddf8977eb.
