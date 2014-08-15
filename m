@@ -1,33 +1,24 @@
-From: "Mateusz Kowalczyk" <fuuzetsu@fuuzetsu.co.uk>
+From: "matejc" <matejc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] haskell-distributed-process: update to 0.5.1
-Date: Fri, 15 Aug 2014 01:57:56 +0000
-Message-ID: <3601.patch.dae18a3b66a0@nixpkgs.nixlore.dev>
-In-Reply-To: <3601@nixpkgs.nixlore.dev>
-References: <3601@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] update mpv and add support for vaapi
+Date: Fri, 15 Aug 2014 04:36:55 +0000
+Message-ID: <3602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3601/commits/dae18a3b66a0d693b7ffe71e5e1a6e3cd5cc9064
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3602
+X-GitHub-Login: matejc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/haskell/distributed-process/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+`python3 ${waf} configure --help` should auto-detect as stated in readme of mpv, but it just thinks that most of dependencies are detected, build then just silently ignores the so called false-autodetected dependencies, therefore I added a `optionalString` with `--enable-vaapi`.
 
-diff --git a/pkgs/development/libraries/haskell/distributed-process/default.nix b/pkgs/development/libraries/haskell/distributed-process/default.nix
-index e4a02faa60f0..21cebedefe46 100644
---- a/pkgs/development/libraries/haskell/distributed-process/default.nix
-+++ b/pkgs/development/libraries/haskell/distributed-process/default.nix
-@@ -7,8 +7,8 @@
- 
- cabal.mkDerivation (self: {
-   pname = "distributed-process";
--  version = "0.5.0";
--  sha256 = "16lfmkhc6jk2n46w39vf0q1ql426h5jrjgdi6cyjgwy1d5kaqcny";
-+  version = "0.5.1";
-+  sha256 = "1c654l7r3cn89nknh67vsg7crnfhgswh4523qyrmn8z4ykyd0zfk";
-   buildDepends = [
-     binary dataAccessor deepseq distributedStatic hashable mtl
-     networkTransport random rank1dynamic stm syb time transformers
+Vaapi support can be enabled by `nixpkgs.config.mpv.vaapiSupport = true;`
+Tested with Intel HD Graphics 4000 on i5, the cpu usage was halved, from 10% to 5%,
+I think this is first vaapi supported video player in NixOS, I tried to make it work with mplayer (vaapi support not found), mplayer-vaapi (too much work, and last commit is half a year back) and vlc and was a no-go, I compiled it .. but watching videos made me want to take a dump - lagging and color deformation.
+
+oh yea and do not forget to use: `$ mpv --hwdec=vaapi --vo=vaapi ./some/video.mp4`
+and you have to have intel graphics (or possibly amd, not tested)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3602
+base-commit: 3b12f59eada47fa3f4bf54ed69282ee879d5ded1
