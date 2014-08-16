@@ -1,15 +1,17 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mark ghc-heap-view/ghc-vis as broken on 7.8.3
-Date: Sat, 16 Aug 2014 15:46:08 +0000
-Message-ID: <3622.merged.1408203968@nixpkgs.nixlore.dev>
-In-Reply-To: <3622@nixpkgs.nixlore.dev>
-References: <3622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cabal.mkDerivation: Use defaultMain if no Setup.{l,}hs exists.
+Date: Sat, 16 Aug 2014 15:47:52 +0000
+Message-ID: <3585.c52396641@nixpkgs.nixlore.dev>
+In-Reply-To: <3585@nixpkgs.nixlore.dev>
+References: <3585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3585#issuecomment-52396641
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e54db9a99a9526ab09624da02549463d7a4235c3.
+I've simplified the patch a little in 1fd7c1c. It will go into master soon.
+
+@jwiegley, I wish you hadn't pushed the patch to master already. Now people will end up rebulding all Haskell packages twice.
