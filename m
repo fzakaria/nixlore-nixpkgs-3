@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] Pleasant Ruby support
-Date: Sat, 16 Aug 2014 10:48:55 +0000
-Message-ID: <3491.c52389932@nixpkgs.nixlore.dev>
-In-Reply-To: <3491@nixpkgs.nixlore.dev>
-References: <3491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] symbola font: update to 7.17 (Unicode 7.0)
+Date: Sat, 16 Aug 2014 11:34:32 +0000
+Message-ID: <3504.c52390734@nixpkgs.nixlore.dev>
+In-Reply-To: <3504@nixpkgs.nixlore.dev>
+References: <3504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3491#issuecomment-52389932
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3504#issuecomment-52390734
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would like to get this merged ASOAP, so we could package gitlab and metasploit
+Yeah, but the lack of stable URLs is somewhat critical anyway.
