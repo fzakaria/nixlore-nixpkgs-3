@@ -1,23 +1,17 @@
 From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: haskell: jailbreak = true; on haskore doesn't work
-Date: Sat, 16 Aug 2014 02:55:37 +0000
-Message-ID: <3621@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mark ghc-heap-view/ghc-vis as broken on 7.8.3
+Date: Sat, 16 Aug 2014 03:28:18 +0000
+Message-ID: <3622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3622
 X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed `haskore-0.2.0.3` was failing due to requiring `process <1.2` so I tried jailbreaking it to see if that works.
-
-But even after jailbreaking it I get:
-```
-Setup: At least the following dependencies are missing:
-process >=1.0 && <1.2
-```
-I notice that this dependency is behind a flag in the cabal file so maybe that's the cause, but this is just a guess.
+I mark -vis broken because it depends on now-broken heap-view but I'm unsure if that's the way to proceed. If we don't do that however then we get evaluation errors about dependending on broken package.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/3621
+GitHub: https://github.com/NixOS/nixpkgs/pull/3622
+base-commit: 751ccf956016a0eec21f7f6eb5b7bbb73ffc54b6
