@@ -1,15 +1,15 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Use XQuartz on Darwin
-Date: Thu, 14 Aug 2014 21:33:46 +0000
-Message-ID: <3101.merged.1408052026@nixpkgs.nixlore.dev>
-In-Reply-To: <3101@nixpkgs.nixlore.dev>
-References: <3101@nixpkgs.nixlore.dev>
+Subject: Re: Parallel building of haskell projects
+Date: Sat, 16 Aug 2014 15:45:43 +0000
+Message-ID: <3220.closed.1408203943@nixpkgs.nixlore.dev>
+In-Reply-To: <3220@nixpkgs.nixlore.dev>
+References: <3220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3101
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3220
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06a324f7dc520776309ed793cc008b5c04a32a2e.
+Closed.
