@@ -1,33 +1,24 @@
-From: "Cray Elliott" <MP2E@archlinux.us>
+From: "nathanielbaxter" <nathanielbaxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] update Algebra to v4.1
-Date: Sat, 16 Aug 2014 03:28:45 +0000
-Message-ID: <3623.patch.4fd15eb27972@nixpkgs.nixlore.dev>
-In-Reply-To: <3623@nixpkgs.nixlore.dev>
-References: <3623@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Clementine bugfix and enhancements
+Date: Sat, 16 Aug 2014 03:52:43 +0000
+Message-ID: <3624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3623/commits/4fd15eb279725ea6fd0f0947634daa8caf415335
-X-GitHub-Login: MP2E
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3624
+X-GitHub-Login: nathanielbaxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/haskell/algebra/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+clementine: wrap clementine to stop gst plugin related segfaults
+clementine: Add libpulse support for playback via pulseaudio
+clementine: Add gst_plugins_good as a dependancy
+clementine: Add config options withGstPluginsBad and withGstPluginsUgly to enable relevant gstreamer plugin packages
 
-diff --git a/pkgs/development/libraries/haskell/algebra/default.nix b/pkgs/development/libraries/haskell/algebra/default.nix
-index 10cb8d71e564..1e054a1cdb4f 100644
---- a/pkgs/development/libraries/haskell/algebra/default.nix
-+++ b/pkgs/development/libraries/haskell/algebra/default.nix
-@@ -6,8 +6,8 @@
- 
- cabal.mkDerivation (self: {
-   pname = "algebra";
--  version = "4.0";
--  sha256 = "0gz02f8747xri6ng2pm9if48875rjz7j3f5klzsxi4d93y8q7qn6";
-+  version = "4.1";
-+  sha256 = "1wcwpngaqnr9w89p5dycmpsaihdwqqrs2vjap6jfwrscq16yyyc6";
-   buildDepends = [
-     adjunctions distributive mtl nats semigroupoids semigroups tagged
-     transformers void
+The wrapping fixes a bug where clementine segfaults when searching for gst plugins, this means that it segfaults whenever you attempt to play audio.
+
+While clementine can run without gst_plugins_good, it can't play audio, instead it gives error messages, added gst_plugins_good as a necessary dependency since the plugins are well maintained and make clementine functional, although the other gst plugin packages are needed for mp3's as well as certain other formats.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3624
+base-commit: 42c31e08df76515776396a04b5cd5e5961298441
