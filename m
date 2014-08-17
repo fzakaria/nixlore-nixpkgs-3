@@ -1,15 +1,15 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-hakyll: allow building hakyll with GHC 7.6.3
-Date: Sun, 17 Aug 2014 10:07:57 +0000
-Message-ID: <3639.c52418116@nixpkgs.nixlore.dev>
-In-Reply-To: <3639@nixpkgs.nixlore.dev>
-References: <3639@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add Japanese to default tesseract languages
+Date: Sun, 17 Aug 2014 10:55:19 +0000
+Message-ID: <3640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3639#issuecomment-52418116
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3640
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for clarifying, @peti, it's unfortunate that you've had that experience with them.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3640
+base-commit: 0faf3493fbba8d73a500e696066401f308da77f2
