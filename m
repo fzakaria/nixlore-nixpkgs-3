@@ -1,69 +1,125 @@
 From: "Rok Garbas" <rok@garbas.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] adding enablePerl option
-Date: Sun, 17 Aug 2014 21:11:00 +0000
-Message-ID: <3651.patch.033965cdfab1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] initial version of bugzilla running via cgi
+Date: Sun, 17 Aug 2014 21:11:01 +0000
+Message-ID: <3651.patch.2b521ec0c795@nixpkgs.nixlore.dev>
 In-Reply-To: <3651@nixpkgs.nixlore.dev>
 References: <3651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3651/commits/033965cdfab1bd39a3dfda66366ae45c9795201d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3651/commits/2b521ec0c795624ba674ee55f67e876dc76cbe30
 X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/web-servers/apache-httpd/default.nix    | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ .../web-servers/apache-httpd/bugzilla.nix     | 100 ++++++++++++++++++
+ 1 file changed, 100 insertions(+)
+ create mode 100644 nixos/modules/services/web-servers/apache-httpd/bugzilla.nix
 
-diff --git a/nixos/modules/services/web-servers/apache-httpd/default.nix b/nixos/modules/services/web-servers/apache-httpd/default.nix
-index b83cf276ed52..95c30231e762 100644
---- a/nixos/modules/services/web-servers/apache-httpd/default.nix
-+++ b/nixos/modules/services/web-servers/apache-httpd/default.nix
-@@ -14,6 +14,8 @@ let
- 
-   php = pkgs.php.override { apacheHttpd = httpd; };
- 
-+  mod_perl = pkgs.mod_perl.override { apacheHttpd = httpd; };
+diff --git a/nixos/modules/services/web-servers/apache-httpd/bugzilla.nix b/nixos/modules/services/web-servers/apache-httpd/bugzilla.nix
+new file mode 100644
+index 000000000000..33be3bc92018
+--- /dev/null
++++ b/nixos/modules/services/web-servers/apache-httpd/bugzilla.nix
+@@ -0,0 +1,100 @@
++{ config, lib, pkgs, serverInfo, php, ... }:
 +
-   getPort = cfg: if cfg.port != 0 then cfg.port else if cfg.enableSSL then 443 else 80;
- 
-   extraModules = attrByPath ["extraModules"] [] mainCfg;
-@@ -61,6 +63,7 @@ let
-           robotsEntries = "";
-           startupScript = "";
-           enablePHP = false;
-+          enablePerl = false;
-           phpOptions = "";
-           options = {};
-           documentRoot = null;
-@@ -331,6 +334,7 @@ let
-           concatMap (svc: svc.extraModulesPre) allSubservices
-           ++ map (name: {inherit name; path = "${httpd}/modules/mod_${name}.so";}) apacheModules
-           ++ optional enablePHP { name = "php5"; path = "${php}/modules/libphp5.so"; }
-+          ++ optional enablePerl { name = "perl"; path = "${mod_perl}/modules/mod_perl.so"; }
-           ++ concatMap (svc: svc.extraModules) allSubservices
-           ++ extraForeignModules;
-       in concatMapStrings load allModules
-@@ -391,6 +395,8 @@ let
- 
-   enablePHP = mainCfg.enablePHP || any (svc: svc.enablePHP) allSubservices;
- 
-+  enablePerl = mainCfg.enablePerl || any (svc: svc.enablePerl) allSubservices;
++with lib;
 +
- 
-   # Generate the PHP configuration file.  Should probably be factored
-   # out into a separate module.
-@@ -539,6 +545,12 @@ in
-         description = "Whether to enable the PHP module.";
-       };
- 
-+      enablePerl = mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = "Whether to enable the Perl module.";
-+      };
++let
 +
-       phpOptions = mkOption {
-         type = types.lines;
-         default = "";
++  bugzillaConfig = pkgs.writeText "bugzilla-config" ''
++    $answer{'db_driver'} = 'postgresql';
++    $answer{'db_host'} = '127.0.0.1';
++    $answer{'db_port'} = 0;
++    $answer{'db_name'} = 'bugzilla';
++    $answer{'db_user'} = 'bugzilla';
++    $answer{'db_pass'} = '12345';
++
++    $answer{'urlbase'} = 'http://bugzilla.example.com/';
++
++    $answer{'ADMIN_EMAIL'} = 'rok@garbas.si';
++    $answer{'ADMIN_PASSWORD'} = '123456';
++    $answer{'ADMIN_REALNAME'} = 'admin';
++
++    $answer{'SMTP_SERVER'} = 'mail.exmaple.com';
++  '';
++
++  bugzillaEnv = pkgs.buildEnv {
++    name= "bugzilla-env-4.4.5";
++    paths = [
++      pkgs.perlPackages.TimeDate
++      pkgs.perlPackages.MathRandomISAAC
++      pkgs.perlPackages.EmailAddress
++      pkgs.perlPackages.TemplateToolkit
++      pkgs.perlPackages.EmailMIME
++      pkgs.perlPackages.EmailSend
++      pkgs.perlPackages.ListMoreUtils
++      pkgs.perlPackages.URI
++      pkgs.perlPackages.DBI
++      pkgs.perlPackages.DBDPg
++      pkgs.perlPackages.DateTime
++    ];
++  };
++
++  bugzilla = pkgs.stdenv.mkDerivation rec {
++    name= "bugzilla-4.4.5";
++
++    src = pkgs.fetchurl {
++      url = "http://ftp.mozilla.org/pub/mozilla.org/webtools/${name}.tar.gz";
++      sha256 = "19bxk3bzs300ggh1rfc7vjb7lkc2k2h4kxzw5a03nnp5pfjryq3h";
++    };
++
++    buildInputs = [ pkgs.perl ];
++
++    buildPhase =
++      ''
++      '';
++
++    installPhase =
++      ''
++      mkdir -p $out
++      cp -R ./* $out
++      rm -R $out/lib
++      ln -s ${bugzillaEnv}/lib/perl5/site_perl/5.16.3 $out/lib
++      ln -s /var/lib/bugzilla/data $out/data
++      ln -s /var/lib/bugzilla/skins/custom $out/skins/custom 
++      ln -s /var/lib/bugzilla/graphs $out/graphs
++      ln -s /var/lib/bugzilla/localconfig $out/localconfig
++      substituteInPlace $out/checksetup.pl --replace 'fix_all_file_permissions(!$silent);' ""
++      '';
++  };
++
++in
++
++{
++
++  extraConfig =
++    ''
++    Alias / ${bugzilla}/
++    <Directory ${bugzilla}>
++      AddHandler cgi-script .cgi
++      Options +ExecCGI
++      DirectoryIndex index.cgi index.html
++      AllowOverride Limit FileInfo Indexes Options
++    </Directory>
++
++    '';
++
++  documentRoot = bugzilla;
++
++  options = {
++
++  };
++
++  startupScript = pkgs.writeScript "bugzilla_startup.sh" ''
++    mkdir -p /var/lib/bugzilla/data
++    mkdir -p /var/lib/bugzilla/graphs
++    mkdir -p /var/lib/bugzilla/skins/custom
++    touch /var/lib/bugzilla/localconfig
++    chown -R wwwrun:wwwrun /var/lib/bugzilla
++    chmod -R 755 /var/lib/bugzilla
++    PERL5LIB=${bugzilla}/lib ${bugzilla}/checksetup.pl ${bugzillaConfig}
++  '';
++}
