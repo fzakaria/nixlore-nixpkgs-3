@@ -1,32 +1,38 @@
-From: =?utf-8?q?Benno_F=C3=BCnfst=C3=BCck?= <benno.fuenfstueck@gmail.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prefetch-git: output human-readable rev to stderr
-Date: Sun, 17 Aug 2014 21:05:10 +0000
-Message-ID: <3650.patch.ce3e86702ff0@nixpkgs.nixlore.dev>
-In-Reply-To: <3650@nixpkgs.nixlore.dev>
-References: <3650@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] WIP: bugzilla nixos module
+Date: Sun, 17 Aug 2014 21:10:58 +0000
+Message-ID: <3651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3650/commits/ce3e86702ff00c2f9d9a1d2a61d7d92771eb7540
-X-GitHub-Login: bennofs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3651
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-that way, the stdout stays compatible with nix-prefetch-{bzr,svn,hg}
----
- pkgs/build-support/fetchgit/nix-prefetch-git | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+do not merge yet!
 
-diff --git a/pkgs/build-support/fetchgit/nix-prefetch-git b/pkgs/build-support/fetchgit/nix-prefetch-git
-index fcb012627834..b3cd3488735c 100755
---- a/pkgs/build-support/fetchgit/nix-prefetch-git
-+++ b/pkgs/build-support/fetchgit/nix-prefetch-git
-@@ -219,7 +219,7 @@ clone_user_rev() {
- 
-     local full_revision=$(cd $dir && (git rev-parse $rev 2> /dev/null || git rev-parse refs/heads/fetchgit) | tail -n1)
-     echo "git revision is $full_revision"
--    echo "git human-readable version is $(cd $dir && (git describe $full_revision 2> /dev/null || git describe --tags $full_revision 2> /dev/null || echo -- none --))"
-+    echo "git human-readable version is $(cd $dir && (git describe $full_revision 2> /dev/null || git describe --tags $full_revision 2> /dev/null || echo -- none --))" >&2
- 
-     # Allow doing additional processing before .git removal
-     eval "$NIX_PREFETCH_GIT_CHECKOUT_HOOK"
+i got it working but needs "some" polishing.
+
+TODO:
+- [x] mod_perl
+- [ ] extend apache nixos configuration with enablePerl option
+- [ ] helper module for bugzilla like its done for mediawiki
+
+Example:
+```
+   services.postgresql.enable = true;
+   services.postgresql.package = pkgs.postgresql93;
+   services.httpd.enable = true;
+   services.httpd.extraSubservices = [
+          { serviceType = "bugzilla"; }
+   ];
+
+
+
+```
+[https://reviewable.io/review_button.png](https://reviewable.io/reviews/nixos/nixpkgs/3651)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3651
+base-commit: 9395a4c645530d17e21b76f46384954d2417a668
