@@ -1,17 +1,17 @@
-From: "nathan-gs" <nathan-gs@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mailutils-minimal: A minimal mailutils, able to send email.
-Date: Sun, 17 Aug 2014 08:55:14 +0000
-Message-ID: <3614.c52416927@nixpkgs.nixlore.dev>
-In-Reply-To: <3614@nixpkgs.nixlore.dev>
-References: <3614@nixpkgs.nixlore.dev>
+Subject: Re: Haskell jailbreak script is inserting invalid type fields
+Date: Sun, 17 Aug 2014 08:58:36 +0000
+Message-ID: <3638.c52416975@nixpkgs.nixlore.dev>
+In-Reply-To: <3638@nixpkgs.nixlore.dev>
+References: <3638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3614#issuecomment-52416927
-X-GitHub-Login: nathan-gs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3638#issuecomment-52416975
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any idea how I can make the imports override-able?
+I'm not sure what you mean. What code would you like to add to the cabal builder?
 
-Is this the way to go: https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/interpreters/php/5.4.nix ?
+Also, note that you can _can_ jailbreak 7.6.3 package with only a handful exceptions, and chances are that jailbreaking them with the latest version of Cabal wouldn't work either.
