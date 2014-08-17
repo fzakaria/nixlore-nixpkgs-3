@@ -1,16 +1,17 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "nathanielbaxter" <nathanielbaxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update to nvidia-340.32
-Date: Sun, 17 Aug 2014 04:03:57 +0000
-Message-ID: <3634@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] obconf: Added obconf - A gui configuration tool for openbox
+Date: Sun, 17 Aug 2014 04:08:47 +0000
+Message-ID: <3635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3634
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3635
+X-GitHub-Login: nathanielbaxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-subj; I tried doing it myself but simply changing the hashes and bumping the version results in X which doesn't start. I don't know how to troubleshoot it so if someone is more knowledgable in that area, maybe they could have a look.
+Obconf is a simple and stable gui configuration tool for openbox, provided by the openbox team.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/3634
+GitHub: https://github.com/NixOS/nixpkgs/pull/3635
+base-commit: 474731b29e81f0e1a0e2962e44a1c208c4628d04
