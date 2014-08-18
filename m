@@ -1,15 +1,15 @@
-From: "sergei-mironov" <sergei-mironov@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox 31 freezes when trying to open gmail.com
-Date: Mon, 18 Aug 2014 16:24:25 +0000
-Message-ID: <3652.c52516748@nixpkgs.nixlore.dev>
-In-Reply-To: <3652@nixpkgs.nixlore.dev>
-References: <3652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskell-haskoin: add 0.1.0.2
+Date: Mon, 18 Aug 2014 17:31:47 +0000
+Message-ID: <3659.merged.1408383107@nixpkgs.nixlore.dev>
+In-Reply-To: <3659@nixpkgs.nixlore.dev>
+References: <3659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3652#issuecomment-52516748
-X-GitHub-Login: sergei-mironov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3659
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, the  df9d132 fixes the firefox problem. xfce4 mixer works fine as well! Thanks!
+Merged into master as 2e2d3f32bdc41fd8237c8a556a4250875706ae7d.
