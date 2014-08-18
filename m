@@ -1,31 +1,37 @@
-From: "Joel Taylor" <me@joelt.io>
+From: "Eric Seidel" <gridaphobe@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/16] missing an argument
-Date: Mon, 18 Aug 2014 19:04:47 +0000
-Message-ID: <3661.patch.e961c0621542@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/16] libcxxabi needs coreutils for `cp -d`
+Date: Mon, 18 Aug 2014 19:04:48 +0000
+Message-ID: <3661.patch.ed42a8c1387a@nixpkgs.nixlore.dev>
 In-Reply-To: <3661@nixpkgs.nixlore.dev>
 References: <3661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3661/commits/e961c0621542d65abb0280b0daea25d4258c6aaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3661/commits/ed42a8c1387a4a642ea4656fd4c4b0eaba532810
 X-GitHub-Login: pikajude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libc++abi/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/libc++abi/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/libc++abi/default.nix b/pkgs/development/libraries/libc++abi/default.nix
-index a2e333313b8b..cedd4bc6dba4 100644
+index cedd4bc6dba4..4020856575b5 100644
 --- a/pkgs/development/libraries/libc++abi/default.nix
 +++ b/pkgs/development/libraries/libc++abi/default.nix
-@@ -15,7 +15,7 @@ in stdenv.mkDerivation {
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchsvn, libcxx, libunwind, gnused }:
++{ stdenv, coreutils, fetchsvn, libcxx, libunwind, gnused }:
+ let
+   rev = "199626";
+ in stdenv.mkDerivation {
+@@ -12,6 +12,8 @@ in stdenv.mkDerivation {
+ 
+   NIX_CFLAGS_LINK="-L${libunwind}/lib -lunwind";
+ 
++  buildInputs = [ coreutils ];
++
    postUnpack = ''
      unpackFile ${libcxx.src}
      export NIX_CFLAGS_COMPILE="-I${libunwind}/include -I$PWD/include -I$(readlink -f libcxx-*)/include"
--  '' + stdenv.lib.optionalString ''
-+  '' + stdenv.lib.optionalString stdenv.isDarwin ''
-     export TRIPLE=x86_64-apple-darwin
-   '';
- 
