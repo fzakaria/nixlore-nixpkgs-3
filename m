@@ -1,40 +1,51 @@
 From: "Joel Taylor" <me@joelt.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/16] mark nixUnstable as broken on darwin
-Date: Mon, 18 Aug 2014 19:04:44 +0000
-Message-ID: <3661.patch.f3f6acc9f8e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/16] stick darwin-specifics in a conditional
+Date: Mon, 18 Aug 2014 19:04:45 +0000
+Message-ID: <3661.patch.6920b0066c17@nixpkgs.nixlore.dev>
 In-Reply-To: <3661@nixpkgs.nixlore.dev>
 References: <3661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3661/commits/f3f6acc9f8e963c460e1bb971c2606160cac7294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3661/commits/6920b0066c1724784599aaad5cae4fd53157e814
 X-GitHub-Login: pikajude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/package-management/nix/unstable.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ .../libraries/libc++abi/default.nix           | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/package-management/nix/unstable.nix b/pkgs/tools/package-management/nix/unstable.nix
-index 514924325e4a..d5aebe45dd64 100644
---- a/pkgs/tools/package-management/nix/unstable.nix
-+++ b/pkgs/tools/package-management/nix/unstable.nix
-@@ -24,7 +24,6 @@ stdenv.mkDerivation rec {
-   postUnpack =
-     '' export CPATH="${bzip2}/include"
-        export LIBRARY_PATH="${bzip2}/lib"
--       export CXXFLAGS="-O3 -Wno-error=reserved-user-defined-literal"
-     '';
+diff --git a/pkgs/development/libraries/libc++abi/default.nix b/pkgs/development/libraries/libc++abi/default.nix
+index 141802d1616b..a2e333313b8b 100644
+--- a/pkgs/development/libraries/libc++abi/default.nix
++++ b/pkgs/development/libraries/libc++abi/default.nix
+@@ -15,14 +15,23 @@ in stdenv.mkDerivation {
+   postUnpack = ''
+     unpackFile ${libcxx.src}
+     export NIX_CFLAGS_COMPILE="-I${libunwind}/include -I$PWD/include -I$(readlink -f libcxx-*)/include"
++  '' + stdenv.lib.optionalString ''
+     export TRIPLE=x86_64-apple-darwin
+   '';
  
-   configureFlags =
-@@ -69,6 +68,9 @@ stdenv.mkDerivation rec {
-   enableParallelBuilding = true;
+-  installPhase = ''
+-    install -d -m 755 $out/include $out/lib
+-    install -m 644 lib/libc++abi.dylib $out/lib
+-    install -m 644 include/cxxabi.h $out/include
+-  '';
++  installPhase = if stdenv.isDarwin
++    then ''
++      install -d -m 755 $out/include $out/lib
++      install -m 644 lib/libc++abi.dylib $out/lib
++      install -m 644 include/cxxabi.h $out/include
++    ''
++    else ''
++      install -d -m 755 $out/include $out/lib
++      install -m 644 lib/libc++abi.so.1.0 $out/lib
++      install -m 644 include/cxxabi.h $out/include
++      ln -s libc++abi.so.1.0 $out/lib/libc++abi.so
++      ln -s libc++abi.so.1.0 $out/lib/libc++abi.so.1
++    '';
  
-   meta = {
-+    # due to builder args bug; see
-+    # https://github.com/NixOS/nix/commit/b224ac15201c57b40ea855f5a98b1bd166c1c7f6
-+    broken = stdenv.isDarwin;
-     description = "The Nix Deployment System";
-     homepage = http://nixos.org/;
-     license = stdenv.lib.licenses.lgpl2Plus;
+   patchPhase = "${gnused}/bin/sed -e s,-lstdc++,, -i lib/buildit";
+ 
