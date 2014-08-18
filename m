@@ -1,152 +1,146 @@
-From: "Eric Seidel" <gridaphobe@gmail.com>
+From: "Joel Taylor" <me@joelt.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/16] fix some packages on darwin
-Date: Mon, 18 Aug 2014 19:04:50 +0000
-Message-ID: <3661.patch.0577499d74dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/16] get rid of nasty CC stuff
+Date: Mon, 18 Aug 2014 19:04:51 +0000
+Message-ID: <3661.patch.6f949b2e872c@nixpkgs.nixlore.dev>
 In-Reply-To: <3661@nixpkgs.nixlore.dev>
 References: <3661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3661/commits/0577499d74dda2bb77ba3649681c10cadbfed5f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3661/commits/6f949b2e872c8ef3d8c53c083506187c56afc85e
 X-GitHub-Login: pikajude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/llvm/3.4/llvm.nix  |  1 -
- pkgs/development/compilers/ocaml/4.01.0.nix   |  2 ++
- .../ocaml/fix-clang-build-on-osx.diff         | 20 +++++++++++++++++++
- .../tools/misc/sloccount/default.nix          |  1 +
- pkgs/shells/fish/default.nix                  |  2 +-
- pkgs/tools/compression/bzip2/default.nix      |  2 ++
- pkgs/tools/networking/isync/default.nix       |  2 +-
- pkgs/tools/typesetting/tex/tex4ht/default.nix |  2 +-
- .../tools/typesetting/tex/texlive/default.nix |  1 -
- 9 files changed, 28 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/development/compilers/ocaml/fix-clang-build-on-osx.diff
+ pkgs/development/interpreters/lua-5/5.1.nix      |  2 +-
+ pkgs/development/libraries/gmp/5.1.x.nix         |  2 +-
+ .../development/libraries/qt-4.x/4.8/default.nix |  2 --
+ pkgs/development/libraries/zlib/default.nix      |  4 +---
+ pkgs/tools/misc/getopt/default.nix               |  5 +++--
+ pkgs/tools/package-management/nix/default.nix    | 16 +++++-----------
+ pkgs/tools/system/tree/default.nix               |  2 +-
+ 7 files changed, 12 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/development/compilers/llvm/3.4/llvm.nix b/pkgs/development/compilers/llvm/3.4/llvm.nix
-index dfd7b5570eae..f7f794f4f87b 100644
---- a/pkgs/development/compilers/llvm/3.4/llvm.nix
-+++ b/pkgs/development/compilers/llvm/3.4/llvm.nix
-@@ -65,6 +65,5 @@ in stdenv.mkDerivation rec {
-     license     = stdenv.lib.licenses.bsd3;
-     maintainers = with stdenv.lib.maintainers; [ shlevy lovek323 raskin viric ];
-     platforms   = stdenv.lib.platforms.all;
--    # broken      = stdenv.isDarwin;
+diff --git a/pkgs/development/interpreters/lua-5/5.1.nix b/pkgs/development/interpreters/lua-5/5.1.nix
+index b2ccc7fd6428..adeaa9fae7bb 100644
+--- a/pkgs/development/interpreters/lua-5/5.1.nix
++++ b/pkgs/development/interpreters/lua-5/5.1.nix
+@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
+   configurePhase =
+     if stdenv.isDarwin
+     then ''
+-    makeFlagsArray=( INSTALL_TOP=$out INSTALL_MAN=$out/share/man/man1 PLAT=macosx CFLAGS="-DLUA_USE_LINUX -fno-common -O2" LDFLAGS="" CC=clang )
++    makeFlagsArray=( INSTALL_TOP=$out INSTALL_MAN=$out/share/man/man1 PLAT=macosx CFLAGS="-DLUA_USE_LINUX -fno-common -O2" LDFLAGS="" CC="$CC" )
+     installFlagsArray=( TO_BIN="lua luac" TO_LIB="liblua.5.1.5.dylib" INSTALL_DATA='cp -d' )
+   '' else ''
+     makeFlagsArray=( INSTALL_TOP=$out INSTALL_MAN=$out/share/man/man1 PLAT=linux CFLAGS="-DLUA_USE_LINUX -O2 -fPIC" LDFLAGS="-fPIC" )
+diff --git a/pkgs/development/libraries/gmp/5.1.x.nix b/pkgs/development/libraries/gmp/5.1.x.nix
+index 5bee2fe43368..e9495b796dd2 100644
+--- a/pkgs/development/libraries/gmp/5.1.x.nix
++++ b/pkgs/development/libraries/gmp/5.1.x.nix
+@@ -22,7 +22,7 @@ stdenv.mkDerivation (rec {
+     ++ (if cxx then [ "--enable-cxx"  ]
+                else [ "--disable-cxx" ])
+     ++ optional (cxx && stdenv.isDarwin) "CPPFLAGS=-fexceptions"
+-    ++ optional stdenv.isDarwin "ABI=64 CC=clang"
++    ++ optional stdenv.isDarwin "ABI=64"
+     ++ optional stdenv.is64bit "--with-pic"
+     ;
+ 
+diff --git a/pkgs/development/libraries/qt-4.x/4.8/default.nix b/pkgs/development/libraries/qt-4.x/4.8/default.nix
+index 1679b4953e77..6c534f4220d8 100644
+--- a/pkgs/development/libraries/qt-4.x/4.8/default.nix
++++ b/pkgs/development/libraries/qt-4.x/4.8/default.nix
+@@ -78,8 +78,6 @@ stdenv.mkDerivation rec {
+       -translationdir $out/share/${name}/translations
+     "
+   '' + optionalString stdenv.isDarwin ''
+-    export CXX=clang++
+-    export CC=clang
+     sed -i 's/QMAKE_CC = gcc/QMAKE_CC = clang/' mkspecs/common/g++-base.conf
+     sed -i 's/QMAKE_CXX = g++/QMAKE_CXX = clang++/' mkspecs/common/g++-base.conf
+   '';
+diff --git a/pkgs/development/libraries/zlib/default.nix b/pkgs/development/libraries/zlib/default.nix
+index 1b46c9594488..0938e2a17a79 100644
+--- a/pkgs/development/libraries/zlib/default.nix
++++ b/pkgs/development/libraries/zlib/default.nix
+@@ -15,9 +15,7 @@ stdenv.mkDerivation rec {
+ 
+   configureFlags = if static then "" else "--shared";
+ 
+-  preConfigure = stdenv.lib.optionalString stdenv.isDarwin ''
+-    export CC=clang
+-  '' + ''
++  preConfigure = ''
+     if test -n "$crossConfig"; then
+       export CC=$crossConfig-gcc
+       configureFlags=${if static then "" else "--shared"}
+diff --git a/pkgs/tools/misc/getopt/default.nix b/pkgs/tools/misc/getopt/default.nix
+index 84d15a187471..14bdb7889c91 100644
+--- a/pkgs/tools/misc/getopt/default.nix
++++ b/pkgs/tools/misc/getopt/default.nix
+@@ -7,6 +7,7 @@ stdenv.mkDerivation {
+     url = http://tarballs.nixos.org/getopt-1.1.4.tar.gz;
+     md5 = "02188ca68da27c4175d6e9f3da732101";
    };
+-
+-  buildFlags = stdenv.lib.optional stdenv.isDarwin [ "CC=clang" ];
++  preBuild = ''
++    export buildFlags=CC="$CC" # for darwin
++  '';
  }
-diff --git a/pkgs/development/compilers/ocaml/4.01.0.nix b/pkgs/development/compilers/ocaml/4.01.0.nix
-index 2876bce9caff..5e3cb61c3398 100644
---- a/pkgs/development/compilers/ocaml/4.01.0.nix
-+++ b/pkgs/development/compilers/ocaml/4.01.0.nix
-@@ -26,6 +26,8 @@ stdenv.mkDerivation rec {
-     sha256 = "b1ca708994180236917ae79e17606da5bd334ca6acd6873a550027e1c0ec874a";
-   };
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index e64bc3293939..e659a1f1b03f 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -22,8 +22,6 @@ stdenv.mkDerivation rec {
+   postUnpack =
+     '' export CPATH="${bzip2}/include"
+        export LIBRARY_PATH="${bzip2}/lib"
+-       export CXX=/usr/bin/clang++
+-       export CXXFLAGS="-O3 -Wno-error=reserved-user-defined-literal"
+     '';
  
-+  patches = [ ./fix-clang-build-on-osx.diff ];
-+
-   prefixKey = "-prefix ";
-   configureFlags = ["-no-tk"] ++ optionals useX11 [ "-x11lib" x11lib
-                                                     "-x11include" x11inc ];
-diff --git a/pkgs/development/compilers/ocaml/fix-clang-build-on-osx.diff b/pkgs/development/compilers/ocaml/fix-clang-build-on-osx.diff
-new file mode 100644
-index 000000000000..d7d9c863858f
---- /dev/null
-+++ b/pkgs/development/compilers/ocaml/fix-clang-build-on-osx.diff
-@@ -0,0 +1,20 @@
-+diff --git a/configure b/configure
-+index d45e88f..25d872b 100755
-+--- a/configure
-++++ b/configure
-+@@ -322,7 +322,14 @@ case "$bytecc,$target" in
-+     bytecccompopts="-fno-defer-pop $gcc_warnings -DSHRINKED_GNUC"
-+     mathlib="";;
-+   *,*-*-darwin*)
-+-    bytecccompopts="-fno-defer-pop $gcc_warnings"
-++    # On recent version of OSX, gcc is a symlink to clang
-++    if $bytecc --version | grep -q clang; then
-++        # -fno-defer-pop is not supported by clang, and make recent
-++        # versions of clang to fail
-++        bytecccompopts="$gcc_warnings"
-++    else
-++        bytecccompopts="-fno-defer-pop $gcc_warnings"
-++    fi
-+     mathlib=""
-+     mkexe="$mkexe -Wl,-no_compact_unwind"
-+     # Tell gcc that we can use 32-bit code addresses for threaded code
-diff --git a/pkgs/development/tools/misc/sloccount/default.nix b/pkgs/development/tools/misc/sloccount/default.nix
-index 1aa9a2c058d6..fffb80747482 100644
---- a/pkgs/development/tools/misc/sloccount/default.nix
-+++ b/pkgs/development/tools/misc/sloccount/default.nix
-@@ -31,6 +31,7 @@ stdenv.mkDerivation rec {
+   configureFlags =
+@@ -34,7 +32,7 @@ stdenv.mkDerivation rec {
+       --with-www-curl=${perlPackages.WWWCurl}/${perl.libPrefix}
+       --disable-init-state
+       --enable-gc
+-      CFLAGS=-O3
++      CFLAGS=-O3 CXXFLAGS=-O3
+     '';
  
-   configurePhase = ''
-     sed -i "makefile" -"es|PREFIX[[:blank:]]*=.*$|PREFIX = $out|g"
-+    sed -i "makefile" -"es|gcc|$CC|g"
+   makeFlags = "profiledir=$(out)/etc/profile.d";
+@@ -68,14 +66,10 @@ stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
+ 
+   meta = {
+-    description = "Powerful package manager that makes package management reliable and reproducible";
+-    longDescription = ''
+-      Nix is a powerful package manager for Linux and other Unix systems that
+-      makes package management reliable and reproducible. It provides atomic
+-      upgrades and rollbacks, side-by-side installation of multiple versions of
+-      a package, multi-user package management and easy setup of build
+-      environments.
+-    '';
++    # due to builder args bug; see
++    # https://github.com/NixOS/nix/commit/b224ac15201c57b40ea855f5a98b1bd166c1c7f6
++    broken = stdenv.isDarwin;
++    description = "The Nix Deployment System";
+     homepage = http://nixos.org/;
+     license = stdenv.lib.licenses.lgpl2Plus;
+     maintainers = [ stdenv.lib.maintainers.eelco ];
+diff --git a/pkgs/tools/system/tree/default.nix b/pkgs/tools/system/tree/default.nix
+index 51de5998069f..eca8882643d1 100644
+--- a/pkgs/tools/system/tree/default.nix
++++ b/pkgs/tools/system/tree/default.nix
+@@ -37,7 +37,7 @@ stdenv.mkDerivation {
+       prefix=$out
+       MANDIR=$out/share/man/man1
+       ${systemFlags}
+-      CC=clang
++      CC="$CC"
+     )
    '';
  
-   doCheck = true;
-diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
-index adfe44b3bac1..03ecc290d14c 100644
---- a/pkgs/shells/fish/default.nix
-+++ b/pkgs/shells/fish/default.nix
-@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
-     description = "Smart and user-friendly command line shell";
-     homepage = "http://fishshell.com/";
-     license = licenses.gpl2;
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
-     maintainers = with maintainers; [ ocharles ];
-   };
- }
-diff --git a/pkgs/tools/compression/bzip2/default.nix b/pkgs/tools/compression/bzip2/default.nix
-index 55fca6ca3cb9..256f574c2e0c 100644
---- a/pkgs/tools/compression/bzip2/default.nix
-+++ b/pkgs/tools/compression/bzip2/default.nix
-@@ -26,6 +26,8 @@ stdenv.mkDerivation {
-   sharedLibrary =
-     !stdenv.isDarwin && !(stdenv ? isDietLibC) && !(stdenv ? isStatic) && stdenv.system != "i686-cygwin" && !linkStatic;
- 
-+  patchPhase = stdenv.lib.optionalString stdenv.isDarwin "substituteInPlace Makefile --replace 'CC=gcc' 'CC=clang'";
-+
-   preConfigure = "substituteInPlace Makefile --replace '$(PREFIX)/man' '$(PREFIX)/share/man'";
- 
-   makeFlags = if linkStatic then "LDFLAGS=-static" else "";
-diff --git a/pkgs/tools/networking/isync/default.nix b/pkgs/tools/networking/isync/default.nix
-index 2d3ffb2cb0a8..021f470af241 100644
---- a/pkgs/tools/networking/isync/default.nix
-+++ b/pkgs/tools/networking/isync/default.nix
-@@ -16,6 +16,6 @@ stdenv.mkDerivation rec {
-     license = [ "GPLv2+" ];
- 
-     maintainers = with stdenv.lib.maintainers; [ the-kenny viric ];
--    platforms = stdenv.lib.platforms.linux;
-+    platforms = stdenv.lib.platforms.unix;
-   };
- }
-diff --git a/pkgs/tools/typesetting/tex/tex4ht/default.nix b/pkgs/tools/typesetting/tex/tex4ht/default.nix
-index 69d02a275b34..93d33439084a 100644
---- a/pkgs/tools/typesetting/tex/tex4ht/default.nix
-+++ b/pkgs/tools/typesetting/tex/tex4ht/default.nix
-@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
-     cd src
-     for f in tex4ht t4ht htcmd ; do
-       # -DENVFILE="$out/share/texmf-nix/tex4ht/base/unix/tex4ht.env"
--      gcc -o $f $f.c -I${tetex}/include -L${tetex}/lib  -DHAVE_DIRENT_H -DHAVE_DIRENT_H -DKPATHSEA -lkpathsea
-+      $CC -o $f $f.c -I${tetex}/include -L${tetex}/lib  -DHAVE_DIRENT_H -DHAVE_DIRENT_H -DKPATHSEA -lkpathsea
-     done
-     cd -
-   '';
-diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
-index beb6a7f3a68c..384768666dec 100644
---- a/pkgs/tools/typesetting/tex/texlive/default.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/default.nix
-@@ -22,7 +22,6 @@ rec {
-   setupHook = ./setup-hook.sh;
- 
-   doMainBuild = fullDepEntry ( stdenv.lib.optionalString stdenv.isDarwin ''
--    export MACOSX_DEPLOYMENT_TARGET=10.9
-     export DYLD_LIBRARY_PATH="${poppler}/lib"
-   '' + ''
-     mkdir -p $out
