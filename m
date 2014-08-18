@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add haskell-network-uri-2.6.0.0
-Date: Mon, 18 Aug 2014 15:48:49 +0000
-Message-ID: <3657.merged.1408376929@nixpkgs.nixlore.dev>
-In-Reply-To: <3657@nixpkgs.nixlore.dev>
-References: <3657@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] haskell-haskoin: add 0.1.0.2
+Date: Mon, 18 Aug 2014 16:05:03 +0000
+Message-ID: <3659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3657
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3659
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c5dca72abe369789ff0e9a8ca517d5544c3c3799.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3659
+base-commit: 99b0271712e3258427c802d006bd8a32e9a8bd7a
