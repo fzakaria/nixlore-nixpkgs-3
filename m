@@ -1,22 +1,44 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] gcc-wrapper: Correctly handle response files.
-Date: Mon, 18 Aug 2014 09:48:30 +0000
-Message-ID: <3654@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] gcc-wrapper.sh: Unify params with ld-wrapper.sh.
+Date: Mon, 18 Aug 2014 09:48:31 +0000
+Message-ID: <3654.patch.7e87a48b9dde@nixpkgs.nixlore.dev>
+In-Reply-To: <3654@nixpkgs.nixlore.dev>
+References: <3654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3654/commits/7e87a48b9ddeb8710fadc3835f385681ed4f4b09
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This implements handling of so-called [response files](https://gcc.gnu.org/wiki/Response_Files) (available since GCC 4), which allow arguments to be put in a file and the file will be passed back to `gcc` (and other utilities, such as `ld`) via the `@response_file` syntax.
+Needed in preparation of adding support for @file command line arguments
+in a consistent manner.
 
-The tricky parts here are that the response files can be nested arbitrarily and have it's own escaping rules (which I'm handling by using [expandargv()](https://gcc.gnu.org/onlinedocs/libiberty/Functions.html#index-expandargv-73) from `libiberty`) and the handling of maximum commandline arguments, so we can't simply expand all args from all response files but have to create a temporary response file.
-
-Cc: @edolstra for review.
-Of course, this is meant for the staging branch to see how much I broke with this X-D
-
+Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/3654
-base-commit: 773595540bd3a52476a7c84799e374d086d1c648
+ pkgs/build-support/gcc-wrapper/gcc-wrapper.sh | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/build-support/gcc-wrapper/gcc-wrapper.sh b/pkgs/build-support/gcc-wrapper/gcc-wrapper.sh
+index c53fd44207d0..8190e5a11252 100644
+--- a/pkgs/build-support/gcc-wrapper/gcc-wrapper.sh
++++ b/pkgs/build-support/gcc-wrapper/gcc-wrapper.sh
+@@ -17,7 +17,8 @@ dontLink=0
+ getVersion=0
+ nonFlagArgs=0
+ 
+-for i in "$@"; do
++params=("$@")
++for i in "${params[@]}"; do
+     if test "$i" = "-c"; then
+         dontLink=1
+     elif test "$i" = "-S"; then
+@@ -54,7 +55,6 @@ fi
+ 
+ 
+ # Optionally filter out paths not refering to the store.
+-params=("$@")
+ if test "$NIX_ENFORCE_PURITY" = "1" -a -n "$NIX_STORE"; then
+     rest=()
+     n=0
