@@ -1,15 +1,17 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos: don't set variables for gstreamer-0.10 (fix #3652)
-Date: Mon, 18 Aug 2014 14:40:17 +0000
-Message-ID: <3653.c52501458@nixpkgs.nixlore.dev>
-In-Reply-To: <3653@nixpkgs.nixlore.dev>
-References: <3653@nixpkgs.nixlore.dev>
+Subject: Re: Firefox 31 freezes when trying to open gmail.com
+Date: Mon, 18 Aug 2014 14:43:29 +0000
+Message-ID: <3652.c52501876@nixpkgs.nixlore.dev>
+In-Reply-To: <3652@nixpkgs.nixlore.dev>
+References: <3652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3653#issuecomment-52501458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3652#issuecomment-52501876
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we should use a wrapper, so the mixer has a GST_PLUGIN_PATH, and a sane one (just the plugins). This way it may have some problems finding the plugins, but I didn't test. After this, I wouldn't even add the plugins into systemPackages.
+I am getting these annoying scans for some time, although it seemed to never cause a freeze or crash.
+
+Another thing that baffles me is the high CPU usage when playing html5 videos. It might be caused by _not_ using vdpau (who knows why). With vlc I'm getting order of magnitude lower CPU requirements.
