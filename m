@@ -1,15 +1,15 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] gcc-wrapper: Correctly handle response files.
-Date: Mon, 18 Aug 2014 21:06:39 +0000
-Message-ID: <3654.c52555203@nixpkgs.nixlore.dev>
-In-Reply-To: <3654@nixpkgs.nixlore.dev>
-References: <3654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] Suitable clang stdenv for Darwin
+Date: Mon, 18 Aug 2014 21:17:10 +0000
+Message-ID: <3661.c52556555@nixpkgs.nixlore.dev>
+In-Reply-To: <3661@nixpkgs.nixlore.dev>
+References: <3661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3654#issuecomment-52555203
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3661#issuecomment-52556555
+X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat: I guess it was originally introduced because of that, but build systems such as ninja and cmake use it for example when arguments get too long.
++1 from me in concept; I haven't built using it yet.
