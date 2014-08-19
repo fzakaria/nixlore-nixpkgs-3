@@ -1,15 +1,21 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "ruediger" <ruediger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Added monadSupply (monad-supply) to haskellPackages
-Date: Tue, 19 Aug 2014 18:37:14 +0000
-Message-ID: <3672.c52679032@nixpkgs.nixlore.dev>
-In-Reply-To: <3672@nixpkgs.nixlore.dev>
-References: <3672@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gdb: Update to 7.8 and include Guile support.
+Date: Tue, 19 Aug 2014 18:40:05 +0000
+Message-ID: <3683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3672#issuecomment-52679032
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3683
+X-GitHub-Login: ruediger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I was waiting for a batch of test builds to complete before merging to master. I usually have a bunch of updates at the same time, and it's not always obvious how they interact with each other. Granted, this particular patch should probably have gone in directly since it's hardly going to affect anything else.
+GDB 7.8 adds Guile scripting support.  This is now enabled by default as
+well.  Checking for guile also adds a pkg-config dependency.
+
+It seems Python is explicitly excluded from cross building.  I'm not
+sure if Guile should also be excluded.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3683
+base-commit: 464ec2a8e5226992c92fbeb17ab6d8621b1b8914
