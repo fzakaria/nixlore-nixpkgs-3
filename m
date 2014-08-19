@@ -1,37 +1,43 @@
-From: "Vincent Laporte" <vincent.laporte@gmail.com>
+From: "aavogt" <aavogt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Updates merlin to 1.7.1
-Date: Tue, 19 Aug 2014 16:47:12 +0000
-Message-ID: <3681.patch.e2db82874cf4@nixpkgs.nixlore.dev>
-In-Reply-To: <3681@nixpkgs.nixlore.dev>
-References: <3681@nixpkgs.nixlore.dev>
+Subject: ghcWithPackages and terminfo issues
+Date: Tue, 19 Aug 2014 17:05:22 +0000
+Message-ID: <3682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3681/commits/e2db82874cf497c0dd156680d4c4a8f3b028125c
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3682
+X-GitHub-Login: aavogt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ocaml/merlin/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Hello,
 
-diff --git a/pkgs/development/tools/ocaml/merlin/default.nix b/pkgs/development/tools/ocaml/merlin/default.nix
-index 8efb90a9ceff..970c07f35464 100644
---- a/pkgs/development/tools/ocaml/merlin/default.nix
-+++ b/pkgs/development/tools/ocaml/merlin/default.nix
-@@ -1,11 +1,11 @@
- {stdenv, fetchurl, ocaml, findlib, yojson, menhir}:
- stdenv.mkDerivation {
- 
--  name = "merlin-1.7";
-+  name = "merlin-1.7.1";
- 
-   src = fetchurl {
--    url = "https://github.com/the-lambda-church/merlin/archive/v1.7.tar.gz";
--    sha256 = "0grprrykah02g8va63lidbcb6n8sd18l2k9spb5rwlcs3xhfw42b";
-+    url = https://github.com/the-lambda-church/merlin/archive/v1.7.1.tar.gz;
-+    sha256 = "c3b60c7b3fddaa2860e0d8ac0d4fed2ed60e319875734c7ac1a93df524c67aff";
-   };
- 
-   buildInputs = [ ocaml findlib yojson menhir ];
+GHC-7.8.3 provides the terminfo package. So 
+
+`haskellPackages.ghcWithPackages (x : [ x.terminfo])`
+
+has a conflict between the `libHSterminfo-0.4.0.0.so` coming from the haskellPackages.terminfo and the haskellPackages.ghc.
+
+To get around this I override the `haskellPackages.terminfo` package with one that does nothing:
+
+```
+ myHaskellPackages = haskellPackages.override { extension = self : super :
+    let override = pk : extension :
+          (builtins.getAttr pk super).override (x : { cabal = x.cabal.override { 
+            extension = if builtins.isFunction extension then extension
+                            else self : super : extension; } ; }) ;
+   in { terminfo = override "terminfo" { installPhase = "mkdir -p $out/bin";}; }
+ }
+```
+
+the terminfo that comes with ghc cannot find `libncursesw.so`. I think the `pkgs/development/compilers/ghc/7.8.3.nix` should have the path to ncurses hardcoded in ghc's package database:
+
+```
+ postInstall = ''
+    sed -i "/library-dirs:/ i \            ${ncurses}/lib\ " \
+        $out/lib/ghc-${version}/package.conf.d/terminfo*.conf
+ '';
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/3682
