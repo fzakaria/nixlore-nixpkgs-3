@@ -1,19 +1,17 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: setting root's shell throws an error
-Date: Wed, 20 Aug 2014 07:55:55 +0000
-Message-ID: <3688.c52744827@nixpkgs.nixlore.dev>
-In-Reply-To: <3688@nixpkgs.nixlore.dev>
-References: <3688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cool-old-term: add 0.9
+Date: Wed, 20 Aug 2014 08:35:36 +0000
+Message-ID: <3685.c52748220@nixpkgs.nixlore.dev>
+In-Reply-To: <3685@nixpkgs.nixlore.dev>
+References: <3685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3688#issuecomment-52744827
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3685#issuecomment-52748220
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Try
+cool project! :) 
 
-```
-users.extraUsers.root.shell = mkForce "/bin/sh" ;
-```
+Builds and runs fine. Nitpicks; Is it necessary to keep all the files in the store? like: packaging, and README.md *.txt and cool-old-term.pro? Also I believe that convention has changed and that attributes should have regular dashes in them and not underscores.
