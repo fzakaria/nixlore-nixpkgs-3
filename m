@@ -1,15 +1,15 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] use mkDefault on root's shell
-Date: Wed, 20 Aug 2014 20:44:01 +0000
-Message-ID: <3696.merged.1408567441@nixpkgs.nixlore.dev>
-In-Reply-To: <3696@nixpkgs.nixlore.dev>
-References: <3696@nixpkgs.nixlore.dev>
+Subject: Re: setting root's shell throws an error
+Date: Wed, 20 Aug 2014 20:44:02 +0000
+Message-ID: <3688.closed.1408567442@nixpkgs.nixlore.dev>
+In-Reply-To: <3688@nixpkgs.nixlore.dev>
+References: <3688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3688
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 460885dfa5ed5f96b23c1869b555b768e212c2ec.
+Closed.
