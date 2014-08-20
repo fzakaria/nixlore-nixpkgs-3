@@ -1,97 +1,65 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] uvccapture: new package
-Date: Wed, 20 Aug 2014 21:10:48 +0000
-Message-ID: <3698.patch.c14f3e403974@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] libtar: new package
+Date: Wed, 20 Aug 2014 21:10:49 +0000
+Message-ID: <3698.patch.4ee77e2fc539@nixpkgs.nixlore.dev>
 In-Reply-To: <3698@nixpkgs.nixlore.dev>
 References: <3698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3698/commits/c14f3e4039741cfc970252ade65c83e93aeabf30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3698/commits/4ee77e2fc5394531f1c1b049d49845da45bd425d
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-"Capture image from USB webcam at a specified interval"
+libtar is a C library for manipulating POSIX tar files.
 
-I apply patches from Debian to make it build with V4L2 (instead of v1
-API) and fix some warnings/bugs. Source code is also downloaded from
-Debian, as uvccapture homepage is unavailable.
-
-Homepage: http://linux-uvc.berlios.de/ (seems to have vanished...)
+http://www.feep.net/libtar/
 ---
- .../applications/video/uvccapture/default.nix | 51 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/applications/video/uvccapture/default.nix
+ pkgs/development/libraries/libtar/default.nix | 23 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/libraries/libtar/default.nix
 
-diff --git a/pkgs/applications/video/uvccapture/default.nix b/pkgs/applications/video/uvccapture/default.nix
+diff --git a/pkgs/development/libraries/libtar/default.nix b/pkgs/development/libraries/libtar/default.nix
 new file mode 100644
-index 000000000000..468db4625103
+index 000000000000..7a8dfa7a6227
 --- /dev/null
-+++ b/pkgs/applications/video/uvccapture/default.nix
-@@ -0,0 +1,51 @@
-+{ stdenv, fetchurl, libjpeg }:
-+
-+let
-+  debianPatches = fetchurl {
-+    url = "mirror://debian/pool/main/u/uvccapture/uvccapture_0.5-3.debian.tar.gz";
-+    sha256 = "0m29by13nw1r8sch366qzdxg5rsd1k766kqg1nj2pdb8f7pwjh9r";
-+  };
-+
-+in
++++ b/pkgs/development/libraries/libtar/default.nix
+@@ -0,0 +1,23 @@
++{ stdenv, fetchgit, autoreconfHook }:
 +
 +stdenv.mkDerivation rec {
-+  name = "uvccapture-0.5";
++  version = "1.2.20";
++  name = "libtar-${version}";
 +  
-+  src = fetchurl {
-+    url = "mirror://debian/pool/main/u/uvccapture/uvccapture_0.5.orig.tar.gz";
-+    sha256 = "1b3akkcmr3brbf93akr8xi20w8zqf2g0qfq928500wy04qi6jqpi";
++  # Maintenance repo for libtar (Arch Linux uses this)
++  src = fetchgit {
++    url = "git://repo.or.cz/libtar.git";
++    rev = "refs/tags/v${version}";
++    sha256 = "1pjsqnqjaqgkzf1j8m6y5h76bwprffsjjj6gk8rh2fjsha14rqn9";
 +  };
 +
-+  buildInputs = [ libjpeg ];
-+
-+  patchPhase = ''
-+    tar xvf "${debianPatches}"
-+    for fname in debian/patches/fix_videodev_include_FTBFS.patch \
-+                 debian/patches/warnings.patch \
-+                 debian/patches/numbuffers.patch
-+    do
-+        echo "Applying patch $fname"
-+        patch < "$fname"
-+    done
-+  '';
-+
-+  makeFlagsArray = [ "PREFIX=$(out)/bin/" ];
-+
-+  preInstall = ''
-+    mkdir -p "$out/bin"
-+  '';
-+
-+  # Upstream has no man page, install one from Debian
-+  postInstall = ''
-+    mkdir -p "$out/share/man/man1"
-+    cp -v debian/uvccapture.1 "$out/share/man/man1/"
-+  '';
++  buildInputs = [ autoreconfHook ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Capture image from USB webcam at a specified interval";
-+    homepage = http://linux-uvc.berlios.de/;
-+    license = licenses.gpl2Plus;
++    description = "C library for manipulating POSIX tar files";
++    homepage = http://www.feep.net/libtar/;
++    license = licenses.bsd3;
 +    platforms = platforms.linux;
 +    maintainers = [ maintainers.bjornfor ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 200881c916a6..5c367ee75b68 100644
+index 5c367ee75b68..967c097dbd00 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9847,6 +9847,8 @@ let
+@@ -5502,6 +5502,8 @@ let
  
-   uucp = callPackage ../tools/misc/uucp { };
+   libspatialite = callPackage ../development/libraries/libspatialite { };
  
-+  uvccapture = callPackage ../applications/video/uvccapture { };
++  libtar = callPackage ../development/libraries/libtar { };
 +
-   uwimap = callPackage ../tools/networking/uwimap { };
+   libtasn1 = callPackage ../development/libraries/libtasn1 { };
  
-   uzbl = callPackage ../applications/networking/browsers/uzbl {
+   libtheora = callPackage ../development/libraries/libtheora { };
