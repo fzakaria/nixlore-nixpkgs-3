@@ -1,35 +1,19 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "paulkoerbitz" <paulkoerbitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ocaml-twt: some fixes
-Date: Thu, 21 Aug 2014 13:55:46 +0000
-Message-ID: <3712.patch.b33b05a8786c@nixpkgs.nixlore.dev>
-In-Reply-To: <3712@nixpkgs.nixlore.dev>
-References: <3712@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add package for ClipIt, a lightweight GTK clipboard manager
+Date: Thu, 21 Aug 2014 14:24:13 +0000
+Message-ID: <3713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3712/commits/b33b05a8786c0acde43e0fc8d825f9e1db278862
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3713
+X-GitHub-Login: paulkoerbitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/twt/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This is my first contribution to the nix package repository, I am a nix newbie. 
 
-diff --git a/pkgs/development/ocaml-modules/twt/default.nix b/pkgs/development/ocaml-modules/twt/default.nix
-index e2a627aa3609..c06449f68b4c 100644
---- a/pkgs/development/ocaml-modules/twt/default.nix
-+++ b/pkgs/development/ocaml-modules/twt/default.nix
-@@ -16,9 +16,9 @@ stdenv.mkDerivation {
-     mkdir $out/bin
-   '';
- 
--  installPhase = ''
--    make install PREFIX=$out
--  '';
-+  dontBuild = true;
-+
-+  installFlags = "PREFIX=$(out)";
- 
-   meta = {
-     homepage = http://people.csail.mit.edu/mikelin/ocaml+twt/;
+ClipIt builds and works for me with the changes in this PR, but I would be greateful if somebody could take a critical look and tell me where this needs to improve.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3713
+base-commit: 99f89d0ec62be558b6d777f6f453e105c1bbbe17
