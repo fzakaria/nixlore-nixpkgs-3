@@ -1,32 +1,19 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "evelant" <evelant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Enabling persistent user instance systemd
-Date: Thu, 21 Aug 2014 00:54:47 +0000
-Message-ID: <3702@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Bump version of Dwarf Fortress to 40_09. Build graphics library for dwar...
+Date: Thu, 21 Aug 2014 01:57:20 +0000
+Message-ID: <3703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3702
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3703
+X-GitHub-Login: evelant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently user specific systemd instances only exist while there is a session for a specific user. If the last session exits, then the user specific systemd instance exits as well.
+...f fortress instead of using provided one for more reliability.
 
-There's a way to make a user specific systemd instance persistent, so that users can run unattended long running services: https://wiki.archlinux.org/index.php/Systemd/User#Automatic_start-up_of_systemd_user_instances
-
-Basically you need to activate this option: http://www.freedesktop.org/software/systemd/man/loginctl.html#enable-linger%20USER...
-
-```
-loginctl enable-linger username
-```
-
-However this option is not available in NixOS or NixPkgs, I searched the repo. Also the logind extraConfig doesn't cover it.
-
-I think there might need to be a new option as part of the user management that makes the user instance systemd persistent, and run the above command on bootup and the opposite if the setting changes?
-
-It should of course only run once if it has already ran, even though it is idempotent. I wonder how you can do this?
-
-Right now I'm simply running it during when I pack the image.
+Changed df2014 expression to build libgraphics.so from https://github.com/svenstaro/dwarf_fortress_unfuck. This will hopefully prevent df from crashing on launch (see https://github.com/NixOS/nixpkgs/issues/710 and https://github.com/NixOS/nixpkgs/pull/3357). Also made copying the df data directory to the user's home a default since df 40 does not seem to run without it (see https://github.com/NixOS/nixpkgs/pull/3357).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/3702
+GitHub: https://github.com/NixOS/nixpkgs/pull/3703
+base-commit: 81ad94ce5106c5ab7f31044b591a6d2b884c02c1
