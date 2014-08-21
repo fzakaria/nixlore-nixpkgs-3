@@ -1,19 +1,18 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: "milnet2" <milnet2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cool-old-term: add 0.9
-Date: Thu, 21 Aug 2014 15:34:17 +0000
-Message-ID: <3685.c52937362@nixpkgs.nixlore.dev>
-In-Reply-To: <3685@nixpkgs.nixlore.dev>
-References: <3685@nixpkgs.nixlore.dev>
+Subject: CD-Image size
+Date: Thu, 21 Aug 2014 16:12:36 +0000
+Message-ID: <3714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3685#issuecomment-52937362
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3714
+X-GitHub-Login: milnet2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You need to squash your commits together and force update your feature branch.
+Hi,
 
-Also, I think that you should remove the packaging directory and try to:
-- mv 'imports' & 'konsole-qml-plugin' into $out/( lib || libexec ), since these contain binaries
-- mv 'app/*' into $out/share, since this doesn't
+standard CD-Rs as readily available have a size of about 700MB. Your full images however require a larger CD-R. As these are much harder to get (not in the nearby supermarked) it would be cool, if the graphical installer could be squeezed into these 700MB.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/3714
