@@ -1,15 +1,15 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Feature request: nixos-assimilate: Turn currently running system into NixOS
-Date: Fri, 22 Aug 2014 00:12:53 +0000
-Message-ID: <2079.c53005638@nixpkgs.nixlore.dev>
+Date: Fri, 22 Aug 2014 00:27:22 +0000
+Message-ID: <2079.c53006652@nixpkgs.nixlore.dev>
 In-Reply-To: <2079@nixpkgs.nixlore.dev>
 References: <2079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2079#issuecomment-53005638
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2079#issuecomment-53006652
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would be great without the python dependency, straight shell scripts might be nice. I mainly don't want to have useless interpreters on my system that is used only for one thing (I use it for throwaway lightweight servers). A compiled small binary might be acceptable.
+Straight shell scripts are going to be a major headache to maintain, not only do we need to re-implement blivet, but we also will have to handle all the platform-specifics regarding to external commands. I choose Python because there was blivet available (and as Fedora is using this for storage setup, it's already well tested) and it is available on all major distros, if I were free to choose the language, I'd have gone for Haskell.
