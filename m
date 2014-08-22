@@ -1,15 +1,19 @@
-From: "pmahoney" <pmahoney@users.noreply.github.com>
+From: "MP2E" <MP2E@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Unable to compile/link on darwin
-Date: Fri, 22 Aug 2014 20:41:06 +0000
-Message-ID: <3592.c53117601@nixpkgs.nixlore.dev>
-In-Reply-To: <3592@nixpkgs.nixlore.dev>
-References: <3592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Lens 4 4 update
+Date: Fri, 22 Aug 2014 20:47:47 +0000
+Message-ID: <3718.c53118436@nixpkgs.nixlore.dev>
+In-Reply-To: <3718@nixpkgs.nixlore.dev>
+References: <3718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3592#issuecomment-53117601
-X-GitHub-Login: pmahoney
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3718#issuecomment-53118436
+X-GitHub-Login: MP2E
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is still an issue for me (but apparently no one else?).  What can I do to determine if this is a valid solution, or if my system is just oddly broken?
+Thanks for the feedback :) I'll work on finding broken packages and fixing them or reporting them.
+
+Yi is already fixed in latest head and I spoke to Fuuzetsu about it, he wants to make a new stable release soon and will update the NixOS derivation when that happens.
+
+If there's anything else I can do to help, let me know!
