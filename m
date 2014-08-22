@@ -1,15 +1,15 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "MP2E" <MP2E@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix acoustid-fingerprinter binary path
-Date: Fri, 22 Aug 2014 07:08:36 +0000
-Message-ID: <3717.c53029827@nixpkgs.nixlore.dev>
-In-Reply-To: <3717@nixpkgs.nixlore.dev>
-References: <3717@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Lens 4 4 update
+Date: Fri, 22 Aug 2014 07:17:37 +0000
+Message-ID: <3718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3717#issuecomment-53029827
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3718
+X-GitHub-Login: MP2E
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a bunch.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3718
+base-commit: 08e4d586009768e0f2a874125ac618424703b7f5
