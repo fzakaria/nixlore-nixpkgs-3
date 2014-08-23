@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "vandenoever" <vandenoever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Install runtime executables for k3b.
-Date: Sat, 23 Aug 2014 09:12:40 +0000
-Message-ID: <3729.c53147624@nixpkgs.nixlore.dev>
-In-Reply-To: <3729@nixpkgs.nixlore.dev>
-References: <3729@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update to Qt 5.3.
+Date: Sat, 23 Aug 2014 09:12:43 +0000
+Message-ID: <3730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3729#issuecomment-53147624
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3730
+X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here it is: https://github.com/NixOS/nixpkgs/pull/2039
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3730
+base-commit: ff4c6f39dac2b3e85b622e763b39a6afe4f2f852
