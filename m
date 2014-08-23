@@ -1,63 +1,62 @@
 From: "Patrick Mahoney" <pat@polycrystal.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] skalibs: new package
-Date: Sat, 23 Aug 2014 04:48:05 +0000
-Message-ID: <3725.patch.f0478220d888@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] execline: new package
+Date: Sat, 23 Aug 2014 04:48:06 +0000
+Message-ID: <3725.patch.d8d7cd7ef222@nixpkgs.nixlore.dev>
 In-Reply-To: <3725@nixpkgs.nixlore.dev>
 References: <3725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3725/commits/f0478220d888f247c37a882df4a2ec82571b932c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3725/commits/d8d7cd7ef222ed69258c84d54b95a4caaf2516f3
 X-GitHub-Login: pmahoney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Skalibs is a set of general-purpose C programming libraries used for
-building all software at skarnet.org.
+Execline is a small scripting language, to be used in place of a shell
+in non-interactive scripts.
 ---
- .../development/libraries/skalibs/default.nix | 58 +++++++++++++++++++
- .../libraries/skalibs/getpeereid.patch        | 28 +++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 3 files changed, 88 insertions(+)
- create mode 100644 pkgs/development/libraries/skalibs/default.nix
- create mode 100644 pkgs/development/libraries/skalibs/getpeereid.patch
+ pkgs/tools/misc/execline/default.nix | 54 ++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  2 ++
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/tools/misc/execline/default.nix
 
-diff --git a/pkgs/development/libraries/skalibs/default.nix b/pkgs/development/libraries/skalibs/default.nix
+diff --git a/pkgs/tools/misc/execline/default.nix b/pkgs/tools/misc/execline/default.nix
 new file mode 100644
-index 000000000000..842d74848df6
+index 000000000000..ba0784138b31
 --- /dev/null
-+++ b/pkgs/development/libraries/skalibs/default.nix
-@@ -0,0 +1,58 @@
-+{stdenv, fetchurl}:
++++ b/pkgs/tools/misc/execline/default.nix
+@@ -0,0 +1,54 @@
++{stdenv, fetchurl, skalibs}:
 +
 +let
 +
-+  version = "1.6.0.0";
++  version = "1.3.1.1";
 +
 +in stdenv.mkDerivation rec {
-+  name = "skalibs-${version}";
++
++  name = "execline-${version}";
 +
 +  src = fetchurl {
-+    url = "http://skarnet.org/software/skalibs/${name}.tar.gz";
-+    sha256 = "0jz3farll9n5jvz3g6wri99s6njkgmnf0r9jqjlg03f20dzv8c8w";
++    url = "http://skarnet.org/software/execline/${name}.tar.gz";
++    sha256 = "1br3qzif166kbp4k813ljbyq058p7mfsp2lj88n8vi4dmj935nzg";
 +  };
 +
-+  sourceRoot = "prog/${name}";
++  buildInputs = [ skalibs ];
 +
-+  # See http://skarnet.org/cgi-bin/archive.cgi?1:mss:75:201405:pkmodhckjklemogbplje
-+  patches = [ ./getpeereid.patch ];
++  sourceRoot = "admin/${name}";
 +
 +  configurePhase = ''
 +    pushd conf-compile
 +
-+    printf "$out/bin"     > conf-defaultpath
-+    printf "$out/etc"     > conf-etc
 +    printf "$out/bin"     > conf-install-command
 +    printf "$out/include" > conf-install-include
-+    printf "$out/libexec" > conf-install-libexec
 +    printf "$out/lib"     > conf-install-library
 +    printf "$out/lib"     > conf-install-library.so
 +    printf "$out/sysdeps" > conf-install-sysdeps
++
++    printf "${skalibs}/sysdeps" > import
++    printf "${skalibs}/include" > path-include
++    printf "${skalibs}/lib"     > path-library
 +
 +    # let nix builder strip things, cross-platform
 +    truncate --size 0 conf-stripbins
@@ -65,7 +64,6 @@ index 000000000000..842d74848df6
 +
 +    rm -f flag-slashpackage
 +    touch flag-allstatic
-+    touch flag-forcedevr
 +
 +    popd
 +  '';
@@ -74,62 +72,24 @@ index 000000000000..842d74848df6
 +    patchShebangs src/sys
 +  '';
 +
-+  preInstall = ''
-+    mkdir -p "$out/etc"
-+  '';
-+
 +  meta = {
-+    homepage = http://skarnet.org/software/skalibs/;
-+    description = "A set of general-purpose C programming libraries.";
++    homepage = http://skarnet.org/software/execline/;
++    description = "A small scripting language, to be used in place of a shell in non-interactive scripts.";
 +    platforms = stdenv.lib.platforms.all;
 +    license = stdenv.lib.licenses.isc;
 +  };
 +
 +}
-diff --git a/pkgs/development/libraries/skalibs/getpeereid.patch b/pkgs/development/libraries/skalibs/getpeereid.patch
-new file mode 100644
-index 000000000000..c366780e2670
---- /dev/null
-+++ b/pkgs/development/libraries/skalibs/getpeereid.patch
-@@ -0,0 +1,28 @@
-+--- a/src/libstddjb/getpeereid.h
-++++ b/src/libstddjb/getpeereid.h
-+@@ -3,6 +3,14 @@
-+ #ifndef GETPEEREID_H
-+ #define GETPEEREID_H
-+ 
-++#include "sysdeps.h"
-++
-++#ifdef HASGETPEEREID
-++/* syscall exists - do nothing */
-++
-++#else
-++
-+ extern int getpeereid (int, int *, int *) ;
-+ 
-+ #endif
-++#endif
-+--- a/src/libstddjb/ipc_eid.c
-++++ b/src/libstddjb/ipc_eid.c
-+@@ -5,7 +5,7 @@
-+ 
-+ int ipc_eid (int s, unsigned int *u, unsigned int *g)
-+ {
-+-  int dummyu, dummyg ;
-++  unsigned int dummyu, dummyg ;
-+   if (getpeereid(s, &dummyu, &dummyg) < 0) return -1 ;
-+   *u = (unsigned int)dummyu ;
-+   *g = (unsigned int)dummyg ;
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 15da2e5e4e1e..6b90a705f1cc 100644
+index 6b90a705f1cc..60a49c10ff4a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -6169,6 +6169,8 @@ let
+@@ -987,6 +987,8 @@ let
  
-   sfml_git = callPackage ../development/libraries/sfml { };
+   exempi = callPackage ../development/libraries/exempi { };
  
-+  skalibs = callPackage ../development/libraries/skalibs { };
++  execline = callPackage ../tools/misc/execline { };
 +
-   slang = callPackage ../development/libraries/slang { };
+   exercism = callPackage ../development/tools/exercism { };
  
-   slibGuile = callPackage ../development/libraries/slib {
+   exif = callPackage ../tools/graphics/exif { };
