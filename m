@@ -1,56 +1,50 @@
 From: "Emery Hemingway" <emery@vfemail.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] libdiscid update from 0.2.2 to 0.6.1
-Date: Sat, 23 Aug 2014 22:01:30 +0000
-Message-ID: <3742.patch.0283f8ef1b00@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] chromaprint: switch FFT implementation to ffmpeg, build fpcalc
+Date: Sat, 23 Aug 2014 22:01:31 +0000
+Message-ID: <3742.patch.e0a645fd435d@nixpkgs.nixlore.dev>
 In-Reply-To: <3742@nixpkgs.nixlore.dev>
 References: <3742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3742/commits/0283f8ef1b0098d476175508c720719dcb935a77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3742/commits/e0a645fd435dd3b192b24e6812fcda72ccd5d5ef
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+FFmpeg is prefered over FFTW3, and a mutual dependency of picard and acoustid-fingerprinter
 ---
- .../libraries/libdiscid/default.nix           | 19 +++++++------------
- 1 file changed, 7 insertions(+), 12 deletions(-)
+ pkgs/development/libraries/chromaprint/default.nix | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/libdiscid/default.nix b/pkgs/development/libraries/libdiscid/default.nix
-index f9d1fc87870d..8c5c8bef3513 100644
---- a/pkgs/development/libraries/libdiscid/default.nix
-+++ b/pkgs/development/libraries/libdiscid/default.nix
-@@ -1,26 +1,21 @@
- { stdenv, fetchurl, cmake, pkgconfig }:
+diff --git a/pkgs/development/libraries/chromaprint/default.nix b/pkgs/development/libraries/chromaprint/default.nix
+index 40d41b633d26..010d2cb7ccc2 100644
+--- a/pkgs/development/libraries/chromaprint/default.nix
++++ b/pkgs/development/libraries/chromaprint/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, cmake, fftw, boost }:
++{ stdenv, fetchurl, cmake, ffmpeg, boost }:
  
  stdenv.mkDerivation rec {
--  name = "libdiscid-0.2.2";
-+  name = "libdiscid-0.6.1";
- 
-   nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [ cmake ];
- 
-   src = fetchurl {
--    url = "http://users.musicbrainz.org/~matt/${name}.tar.gz";
--    sha256 = "00l4ln9rk0vqf67iccwqrgc9qx1al92i05zylh85kd1zn9d5sjwp";
-+    url = "http://ftp.musicbrainz.org/pub/musicbrainz/libdiscid/${name}.tar.gz";
-+    sha256 = "1mbd5y9056638cffpfwc6772xwrsk18prv1djsr6jpfim38jpsxc";
+   name = "chromaprint-${version}";
+@@ -9,11 +9,17 @@ stdenv.mkDerivation rec {
+     sha256 = "04nd8xmy4kgnpfffj6hw893f80bwhp43i01zpmrinn3497mdf53b";
    };
  
--  # developer forgot to update his version number
--  # this is propagated to pkg-config
--  preConfigure = ''
--    substituteInPlace "CMakeLists.txt" \
--      --replace "PROJECT_VERSION 0.1.1" "PROJECT_VERSION 0.2.2"
--  '';
--
+-  buildInputs = [ cmake fftw boost ];
++  buildInputs = [ cmake ffmpeg boost ];
+ 
 -  meta = {
++  cmakeFlags = [ "-DBUILD_EXAMPLES=ON" ];
++
++  postInstall = "installBin examples/fpcalc";
++
 +  meta = with stdenv.lib; {
-     description = "A C library for creating MusicBrainz DiscIDs from audio CDs";
-     homepage = http://musicbrainz.org/doc/libdiscid;
--    license = stdenv.lib.licenses.lgpl21;
+     homepage = "http://acoustid.org/chromaprint";
+     description = "AcoustID audio fingerprinting library";
+-    license = stdenv.lib.licenses.lgpl21Plus;
 +    maintainers = with maintainers; [ emery ];
-+    license = licenses.lgpl21;
++    license = licenses.lgpl21Plus;
 +    platforms = platforms.all;
    };
  }
