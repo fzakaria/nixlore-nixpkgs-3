@@ -1,15 +1,15 @@
-From: "aycanirican" <aycanirican@users.noreply.github.com>
+From: "vandenoever" <vandenoever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Lens update to v4.4.0.1
-Date: Sat, 23 Aug 2014 07:20:34 +0000
-Message-ID: <3723.merged.1408778434@nixpkgs.nixlore.dev>
-In-Reply-To: <3723@nixpkgs.nixlore.dev>
-References: <3723@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update gdb to version 7.8.
+Date: Sat, 23 Aug 2014 08:49:06 +0000
+Message-ID: <3726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3723
-X-GitHub-Login: aycanirican
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3726
+X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c314c0dc688a024e409d49c6bafa76d3dc577fb9.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3726
+base-commit: 35bf3616085ebc588dea5d3e20e0fcf9f0e58eb7
