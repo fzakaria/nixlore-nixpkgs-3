@@ -1,75 +1,39 @@
 From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tinc_pre: Add derivation
-Date: Sat, 23 Aug 2014 21:11:12 +0000
-Message-ID: <3741.patch.ac502d28ff4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tinc_pre: Experimental Patches
+Date: Sat, 23 Aug 2014 21:11:13 +0000
+Message-ID: <3741.patch.d13423c74f93@nixpkgs.nixlore.dev>
 In-Reply-To: <3741@nixpkgs.nixlore.dev>
 References: <3741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3741/commits/ac502d28ff4fabd8fb97c45c209e67c0d35d184a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3741/commits/d13423c74f93620c1b8810e9818bbb025016d137
 X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tinc developer has made significant developments to the next version
-of tinc including many protocol security fixes. This patch adds the
-prerelease of the next major tinc release.
 ---
- pkgs/tools/networking/tinc/pre.nix | 33 ++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix    |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/tools/networking/tinc/pre.nix
+ pkgs/tools/networking/tinc/pre.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/tools/networking/tinc/pre.nix b/pkgs/tools/networking/tinc/pre.nix
-new file mode 100644
-index 000000000000..b2a7ca537286
---- /dev/null
+index b2a7ca537286..030cb30a1502 100644
+--- a/pkgs/tools/networking/tinc/pre.nix
 +++ b/pkgs/tools/networking/tinc/pre.nix
-@@ -0,0 +1,33 @@
-+{ stdenv, fetchgit, autoreconfHook, texinfo, ncurses, readline, zlib, lzo, openssl }:
-+
-+stdenv.mkDerivation rec {
-+  version = "1.1pre78bf82c";
-+  name = "tinc-${version}";
-+
-+  src = fetchgit {
-+    url = "git://tinc-vpn.org/tinc";
-+    rev = "78bf82cf332327889f0f61388b73053850d8e59b";
-+    sha256 = "0azjy78qrzpk16b5jm08kx01ln2j9q0q69g86ah60fms525w1xjk";
-+  };
-+
-+  buildInputs = [ autoreconfHook texinfo ncurses readline zlib lzo openssl ];
-+
-+  configureFlags = [
-+    "--sysconfdir=/etc"
-+    "--localstatedir=/var"
-+  ];
-+
-+  meta = with stdenv.lib; {
-+    description = "VPN daemon with full mesh routing";
-+    longDescription = ''
-+      tinc is a Virtual Private Network (VPN) daemon that uses tunnelling and
-+      encryption to create a secure private network between hosts on the
-+      Internet.  It features full mesh routing, as well as encryption,
-+      authentication, compression and ethernet bridging.
-+    '';
-+    homepage="http://www.tinc-vpn.org/";
-+    license = licenses.gpl2Plus;
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ wkennington ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 05c9d695bc2b..eee5ed3d9b0c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2260,6 +2260,8 @@ let
+@@ -1,13 +1,12 @@
+ { stdenv, fetchgit, autoreconfHook, texinfo, ncurses, readline, zlib, lzo, openssl }:
  
-   tinc = callPackage ../tools/networking/tinc { };
+ stdenv.mkDerivation rec {
+-  version = "1.1pre78bf82c";
+-  name = "tinc-${version}";
++  name = "tinc-1.1pre38d7e73";
  
-+  tinc_pre = callPackage ../tools/networking/tinc/pre.nix { };
-+
-   tiny8086 = callPackage ../applications/virtualization/8086tiny { };
+   src = fetchgit {
+     url = "git://tinc-vpn.org/tinc";
+-    rev = "78bf82cf332327889f0f61388b73053850d8e59b";
+-    sha256 = "0azjy78qrzpk16b5jm08kx01ln2j9q0q69g86ah60fms525w1xjk";
++    rev = "38d7e730e619a8b86dfbf68d77773564595f12a1";
++    sha256 = "0xac1jm6x9lkybd6sz8lfcdrb8h69kh1ckg35ag1rssr45hxikbz";
+   };
  
-   tmpwatch = callPackage ../tools/misc/tmpwatch  { };
+   buildInputs = [ autoreconfHook texinfo ncurses readline zlib lzo openssl ];
