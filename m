@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [nixos] Problem setting extraGroups for a user
-Date: Wed, 20 Aug 2014 14:04:01 +0000
-Message-ID: <3071.c52782244@nixpkgs.nixlore.dev>
-In-Reply-To: <3071@nixpkgs.nixlore.dev>
-References: <3071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Allowing cuda to use its own thrust library
+Date: Sat, 23 Aug 2014 07:13:20 +0000
+Message-ID: <3069.merged.1408778000@nixpkgs.nixlore.dev>
+In-Reply-To: <3069@nixpkgs.nixlore.dev>
+References: <3069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3071#issuecomment-52782244
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3069
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is probably fixed by 1a75958be52f5c2f062ace0935c1a2d43c8f7f55 (on the staging branch).
+Merged into master as e4f9e321ca284ad6ebd4babbd12d7750fe507fd3.
