@@ -1,66 +1,68 @@
 From: "Patrick Mahoney" <pat@polycrystal.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] execline: new package
-Date: Sat, 23 Aug 2014 04:48:06 +0000
-Message-ID: <3725.patch.d8d7cd7ef222@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] s6: new package
+Date: Sat, 23 Aug 2014 04:48:07 +0000
+Message-ID: <3725.patch.f254687071f2@nixpkgs.nixlore.dev>
 In-Reply-To: <3725@nixpkgs.nixlore.dev>
 References: <3725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3725/commits/d8d7cd7ef222ed69258c84d54b95a4caaf2516f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3725/commits/f254687071f220fac357eb738c6c8751c1d5149b
 X-GitHub-Login: pmahoney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Execline is a small scripting language, to be used in place of a shell
-in non-interactive scripts.
----
- pkgs/tools/misc/execline/default.nix | 54 ++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix      |  2 ++
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/tools/misc/execline/default.nix
+s6 is skarnet.org's small & secure supervision software suite.
 
-diff --git a/pkgs/tools/misc/execline/default.nix b/pkgs/tools/misc/execline/default.nix
+The s6-log program is modified to call execlineb directly rather than
+searching PATH.
+---
+ pkgs/servers/s6/default.nix     | 57 +++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  2 ++
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/servers/s6/default.nix
+
+diff --git a/pkgs/servers/s6/default.nix b/pkgs/servers/s6/default.nix
 new file mode 100644
-index 000000000000..ba0784138b31
+index 000000000000..045e31207ba0
 --- /dev/null
-+++ b/pkgs/tools/misc/execline/default.nix
-@@ -0,0 +1,54 @@
-+{stdenv, fetchurl, skalibs}:
++++ b/pkgs/servers/s6/default.nix
+@@ -0,0 +1,57 @@
++{stdenv, fetchurl, skalibs, execline}:
 +
 +let
 +
-+  version = "1.3.1.1";
++  version = "1.1.3.2";
 +
 +in stdenv.mkDerivation rec {
 +
-+  name = "execline-${version}";
++  name = "s6-${version}";
 +
 +  src = fetchurl {
-+    url = "http://skarnet.org/software/execline/${name}.tar.gz";
-+    sha256 = "1br3qzif166kbp4k813ljbyq058p7mfsp2lj88n8vi4dmj935nzg";
++    url = "http://www.skarnet.org/software/s6/${name}.tar.gz";
++    sha256 = "0djxdd3d3mlp63sjqqs0ilf8p68m86c1s98d82fl0kgaaibpsikp";
 +  };
 +
-+  buildInputs = [ skalibs ];
++  buildInputs = [ skalibs execline ];
 +
 +  sourceRoot = "admin/${name}";
 +
 +  configurePhase = ''
 +    pushd conf-compile
 +
-+    printf "$out/bin"     > conf-install-command
-+    printf "$out/include" > conf-install-include
-+    printf "$out/lib"     > conf-install-library
-+    printf "$out/lib"     > conf-install-library.so
-+    printf "$out/sysdeps" > conf-install-sysdeps
-+
-+    printf "${skalibs}/sysdeps" > import
-+    printf "${skalibs}/include" > path-include
-+    printf "${skalibs}/lib"     > path-library
++    printf "$out/bin"           > conf-install-command
++    printf "$out/include"       > conf-install-include
++    printf "$out/lib"           > conf-install-library
++    printf "$out/lib"           > conf-install-library.so
++    printf "$out/sysdeps"       > conf-install-sysdeps
 +
 +    # let nix builder strip things, cross-platform
 +    truncate --size 0 conf-stripbins
 +    truncate --size 0 conf-striplibs
++
++    printf "${skalibs}/sysdeps" > import
++    printf "%s\n%s" "${skalibs}/include" "${execline}/include" > path-include
++    printf "%s\n%s" "${skalibs}/lib"     "${execline}/lib"     > path-library
 +
 +    rm -f flag-slashpackage
 +    touch flag-allstatic
@@ -69,27 +71,30 @@ index 000000000000..ba0784138b31
 +  '';
 +
 +  preBuild = ''
++    substituteInPlace "src/daemontools-extras/s6-log.c" \
++      --replace '"execlineb"' '"${execline}/bin/execlineb"'
++
 +    patchShebangs src/sys
 +  '';
 +
 +  meta = {
-+    homepage = http://skarnet.org/software/execline/;
-+    description = "A small scripting language, to be used in place of a shell in non-interactive scripts.";
++    homepage = http://www.skarnet.org/software/s6/;
++    description = "skarnet.org's small & secure supervision software suite.";
 +    platforms = stdenv.lib.platforms.all;
 +    license = stdenv.lib.licenses.isc;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6b90a705f1cc..60a49c10ff4a 100644
+index 60a49c10ff4a..8f5ce8da047e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -987,6 +987,8 @@ let
+@@ -6982,6 +6982,8 @@ let
  
-   exempi = callPackage ../development/libraries/exempi { };
+   rippled = callPackage ../servers/rippled { };
  
-+  execline = callPackage ../tools/misc/execline { };
++  s6 = callPackage ../servers/s6 { };
 +
-   exercism = callPackage ../development/tools/exercism { };
- 
-   exif = callPackage ../tools/graphics/exif { };
+   spamassassin = callPackage ../servers/mail/spamassassin {
+     inherit (perlPackages) HTMLParser NetDNS NetAddrIP DBFile
+       HTTPDate MailDKIM LWP IOSocketSSL;
