@@ -1,15 +1,17 @@
-From: "thatdocslady" <thatdocslady@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Re-chunking and organizing NixOS and Nixpkgs manuals
-Date: Sun, 24 Aug 2014 22:20:27 +0000
-Message-ID: <3767.c53211133@nixpkgs.nixlore.dev>
-In-Reply-To: <3767@nixpkgs.nixlore.dev>
-References: <3767@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] NixOS: Add meta.maintainer option to modules.
+Date: Sun, 24 Aug 2014 23:08:48 +0000
+Message-ID: <3773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3767#issuecomment-53211133
-X-GitHub-Login: thatdocslady
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3773
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are a few other typos, this commit isn't meant to address proofreading.
+This patch adds 2 unused/useful options which would be useful for registering the list of maintainers of modules as well as indexing documentation files as a per-module basis.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3773
+base-commit: 2a6c7e2874a3ada9b1c544db61402e03091556db
