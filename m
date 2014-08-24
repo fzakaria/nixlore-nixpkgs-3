@@ -1,63 +1,42 @@
 From: "Cray Elliott" <MP2E@archlinux.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] Update twitter-conduit, fixes breakage
-Date: Sun, 24 Aug 2014 10:56:49 +0000
-Message-ID: <3755.patch.4f5bf9e789b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] update hsimport to 0.5.1, fixes breakage
+Date: Sun, 24 Aug 2014 10:56:50 +0000
+Message-ID: <3755.patch.f950a2af8ec6@nixpkgs.nixlore.dev>
 In-Reply-To: <3755@nixpkgs.nixlore.dev>
 References: <3755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3755/commits/4f5bf9e789b019193883c3c18b8558ec94de6c64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3755/commits/f950a2af8ec6d340c8e1d5dda6dcf271ac7e8411
 X-GitHub-Login: MP2E
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell/twitter-conduit/default.nix         | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+ pkgs/development/libraries/haskell/hsimport/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/haskell/twitter-conduit/default.nix b/pkgs/development/libraries/haskell/twitter-conduit/default.nix
-index bf2652fa792e..6736f28cac6c 100644
---- a/pkgs/development/libraries/haskell/twitter-conduit/default.nix
-+++ b/pkgs/development/libraries/haskell/twitter-conduit/default.nix
-@@ -2,27 +2,27 @@
- 
- { cabal, aeson, attoparsec, authenticateOauth, caseInsensitive
- , conduit, conduitExtra, dataDefault, doctest, filepath, hlint
--, hspec, httpClient, httpConduit, httpTypes, lens, monadControl
--, monadLogger, network, resourcet, shakespeare, text, time
-+, hspec, httpClient, httpConduit, httpTypes, lens, lensAeson
-+, monadControl, monadLogger, networkUri, resourcet, text, time
- , transformers, transformersBase, twitterTypes
- }:
+diff --git a/pkgs/development/libraries/haskell/hsimport/default.nix b/pkgs/development/libraries/haskell/hsimport/default.nix
+index 8f080fe6e25a..62ab4cc35b04 100644
+--- a/pkgs/development/libraries/haskell/hsimport/default.nix
++++ b/pkgs/development/libraries/haskell/hsimport/default.nix
+@@ -6,19 +6,17 @@
  
  cabal.mkDerivation (self: {
-   pname = "twitter-conduit";
--  version = "0.0.5.5";
--  sha256 = "13wk863xjlg8g62yhbq4aar7z77n0awh500l6v41fam99lihzxab";
-+  version = "0.0.5.6";
-+  sha256 = "1l6gk4538nqknrj082hkdy2jp4gzyq3y473p8gg4mm2n67417r9m";
+   pname = "hsimport";
+-  version = "0.5";
+-  sha256 = "18rhldw6vbkjcpx373m784sppadccm2b3xx3zzr0l45dwmsh6rb4";
++  version = "0.5.1";
++  sha256 = "17yzfikfl8qvm6vp3d472l6p0kzzw694ng19xn3fmrb43qvki4jj";
    isLibrary = true;
    isExecutable = true;
    buildDepends = [
-     aeson attoparsec authenticateOauth conduit conduitExtra dataDefault
--    httpClient httpConduit httpTypes lens monadLogger resourcet
--    shakespeare text time transformers twitterTypes
-+    httpClient httpConduit httpTypes lens lensAeson monadLogger
-+    networkUri resourcet text time transformers twitterTypes
+     attoparsec cmdargs dyre haskellSrcExts lens mtl split text
    ];
-   testDepends = [
-     aeson attoparsec authenticateOauth caseInsensitive conduit
-     conduitExtra dataDefault doctest filepath hlint hspec httpClient
--    httpConduit httpTypes lens monadControl monadLogger network
--    resourcet shakespeare text time transformers transformersBase
-+    httpConduit httpTypes lens lensAeson monadControl monadLogger
-+    networkUri resourcet text time transformers transformersBase
-     twitterTypes
-   ];
+   testDepends = [ filepath haskellSrcExts tasty tastyGolden ];
+-  doCheck = false;
    meta = {
-@@ -30,6 +30,5 @@ cabal.mkDerivation (self: {
-     description = "Twitter API package with conduit interface and Streaming API support";
+     description = "A command line program for extending the import list of a Haskell source file";
      license = self.stdenv.lib.licenses.bsd3;
      platforms = self.ghc.meta.platforms;
 -    maintainers = with self.stdenv.lib.maintainers; [ ocharles ];
