@@ -1,101 +1,79 @@
-From: "Nicolas Pierron" <nicolas.b.pierron@gmail.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] NixOS: Add meta.maintainer option to modules.
-Date: Sun, 24 Aug 2014 23:08:49 +0000
-Message-ID: <3773.patch.873ab3940147@nixpkgs.nixlore.dev>
-In-Reply-To: <3773@nixpkgs.nixlore.dev>
-References: <3773@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] WIP: redmine
+Date: Sun, 24 Aug 2014 23:39:49 +0000
+Message-ID: <3774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3773/commits/873ab39401476802192d46f96678d5e2c410b6df
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3774
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/misc/meta.nix   | 63 +++++++++++++++++++++++++++++++++++
- nixos/modules/module-list.nix |  1 +
- 2 files changed, 64 insertions(+)
- create mode 100644 nixos/modules/misc/meta.nix
+almost embarrasing how ruby on rails handles deployment. i hope we never have to package any rails 
 
-diff --git a/nixos/modules/misc/meta.nix b/nixos/modules/misc/meta.nix
-new file mode 100644
-index 000000000000..22622706f2c8
---- /dev/null
-+++ b/nixos/modules/misc/meta.nix
-@@ -0,0 +1,63 @@
-+{ config, lib, ... }:
-+
-+with lib;
-+
-+let
-+  maintainer = mkOptionType {
-+    name = "maintainer";
-+    check = email: elem email (attrValues lib.maintainers);
-+    merge = loc: defs: listToAttrs (singleton (nameValuePair (last defs).file (last defs).value));
-+  };
-+
-+  listOfMaintainers = types.listOf maintainer // {
-+    # Returns list of
-+    #   { "module-file" = [
-+    #        "maintainer1 <first@nixos.org>"
-+    #        "maintainer2 <second@nixos.org>" ];
-+    #   }
-+    merge = loc: defs:
-+      zipAttrs
-+        (flatten (imap (n: def: imap (m: def':
-+          maintainer.merge (loc ++ ["[${toString n}-${toString m}]"])
-+            [{ inherit (def) file; value = def'; }]) def.value) defs));
-+  };
-+
-+  docFile = types.path // {
-+    # Returns tuples of
-+    #   { file = "module location"; value = <path/to/doc.xml>; }
-+    merge = loc: defs: defs;
-+  };
-+in
-+
-+{
-+  options = {
-+    meta = {
-+
-+      maintainers = mkOption {
-+        type = listOfMaintainers;
-+        internal = true;
-+        default = [];
-+        example = [ lib.maintainers.all ];
-+        description = ''
-+	  List of maintainers of each module.  This option should be defined at
-+          most once per module.
-+        '';
-+      };
-+
-+      doc = mkOption {
-+        type = docFile;
-+        internal = true;
-+        example = "./meta.xml";
-+        description = ''
-+	  Documentation prologe for the set of options of each module.  This
-+          option should be defined at most once per module.
-+        '';
-+      };
-+
-+    };
-+  };
-+
-+  config = {
-+    meta.maintainers = singleton lib.maintainers.pierron;
-+  };
-+}
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 453899175e01..095dbf424801 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -43,6 +43,7 @@
-   ./misc/ids.nix
-   ./misc/lib.nix
-   ./misc/locate.nix
-+  ./misc/meta.nix
-   ./misc/nixpkgs.nix
-   ./misc/passthru.nix
-   ./misc/version.nix
+this pull request also requires changes from [3491](https://github.com/NixOS/nixpkgs/pull/3491) we first need to merge that one.
+
+todo:
+- [x] make it possible configure sending email
+- [ ] configuration on which host and port to run redmine
+- [x] package it properly using debian patches
+- [x] add metadata (license, homepage, ...)
+- [x] add documentation how to create Gemfile.lock and Gemfile.nix
+
+example configuration:
+
+```
+  services.redmine = {
+    enable = true;
+    databasePassword = "12345";
+    themes = {
+      circle = pkgs.fetchurl {
+        url = "http://www.redminecrm.com/license_manager/11619/circle_theme-1_0_2.zip";
+        md5 = "2cfc2e534dc57e8ce9475103ce087618";
+      };
+    };
+    plugins = {
+      redmine_custom_css = pkgs.fetchurl {
+        url = "https://github.com/martin-denizet/redmine_custom_css/archive/0.1.4.tar.gz";
+        md5 = "d1a9defe8d9d1732b98318c189570de6";
+      };
+      redmine_improved_searchbox = pkgs.fetchurl {
+        url = "https://github.com/ries-tech/redmine_improved_searchbox/archive/0.0.3.tar.gz";
+        md5 = "33957306af9fbd28fe3dbf83780d53f5";
+      };
+      sidebar_hide = pkgs.fetchurl {
+        url = "https://github.com/bdemirkir/sidebar_hide/archive/0.0.7.tar.gz";
+        md5 = "84e1a2ef39122b8f33fa1f6ba75bb4a0";
+      };
+      clipboard_image_paste = pkgs.fetchurl {
+        url = "https://github.com/peclik/clipboard_image_paste/archive/v1.8.tar.gz";
+        md5 = "703cd7c0d69e7024281194c28e75d65c";
+      };
+    };
+  };
+  services.nginx.enable = true;
+  services.nginx.httpConfig = ''
+    server {
+      server_name  example.com;
+      root  /var/redmine;
+
+      location / {
+        try_files $uri @redmine;
+      }
+
+      location @redmine {
+        proxy_set_header  X-Real-IP  $remote_addr;
+        proxy_set_header  X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header  Host $http_host;
+        proxy_redirect  off;
+        proxy_read_timeout  300;
+        proxy_pass  http://127.0.0.1:3000;
+      }
+    }
+    '';
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3774
+base-commit: bb0c2fab6dd0cf4563806e9571653511d4148b9f
