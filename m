@@ -1,15 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "hsenag" <hsenag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell: Unset `GHC_PACKAGE_PATH` after `$buildPhase`
-Date: Sun, 24 Aug 2014 18:34:29 +0000
-Message-ID: <3721.c53202467@nixpkgs.nixlore.dev>
-In-Reply-To: <3721@nixpkgs.nixlore.dev>
-References: <3721@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update GHC 7.4.2 prefs to select network 2.3.0.13
+Date: Sun, 24 Aug 2014 18:52:01 +0000
+Message-ID: <3769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3721#issuecomment-53202467
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3769
+X-GitHub-Login: hsenag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As far as I understand the situation, `$GHC_PACKAGE_PATH` is used by `ghc`. If we unset it after building the package, then any package that tries to call `ghc` and expects to find all the configured 3rd-party libraries will fail. If a package calls `cabal` in during the check phase, then chances are that it does so because it wants to compile something -- in which case the absence of  `$GHC_PACKAGE_PATH` means that it will probably fail to do so.
+network < 2.4 is needed for other libraries that are selected for GHC 7.4.2
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3769
+base-commit: 2a6c7e2874a3ada9b1c544db61402e03091556db
