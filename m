@@ -1,22 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "aycanirican" <aycanirican@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Lens 4 4 update
-Date: Sun, 24 Aug 2014 09:49:00 +0000
-Message-ID: <3718.c53186078@nixpkgs.nixlore.dev>
+Date: Sun, 24 Aug 2014 09:52:46 +0000
+Message-ID: <3718.c53186204@nixpkgs.nixlore.dev>
 In-Reply-To: <3718@nixpkgs.nixlore.dev>
 References: <3718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3718#issuecomment-53186078
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3718#issuecomment-53186204
+X-GitHub-Login: aycanirican
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The current state of affairs is here: http://hydra.cryp.to/eval/9086#tabs-still-fail.
+Thanks @peti. With the 4.4 release, lens moved Data.Aeson.Lens to a separate package called aesonLens. Hence it will probably take some time for the package maintainers to fix this up.
 
-It would be great if packages that cannot be fixed right now would be marked as "broken" by adding those lines to the meta section:
-
-```
-hydraPlatforms = self.stdenv.lib.platforms.none;
-broken = true;
-```
+BTW: I am unable to connect to hydra.cryp.to due to timeouts. Is there any problem with your connection?
