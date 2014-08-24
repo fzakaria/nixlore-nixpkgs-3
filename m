@@ -1,173 +1,147 @@
-From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
+From: "Rok Garbas" <rok@garbas.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] WIP
-Date: Sun, 24 Aug 2014 23:39:56 +0000
-Message-ID: <3774.patch.10f36683164e@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] redmine: adding instructions how to generate Gemfile.lock/Gemfile.nix
+Date: Sun, 24 Aug 2014 23:39:57 +0000
+Message-ID: <3774.patch.b4d240f411a5@nixpkgs.nixlore.dev>
 In-Reply-To: <3774@nixpkgs.nixlore.dev>
 References: <3774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3774/commits/10f36683164e379230a49f116cc4cd38ff7920c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3774/commits/b4d240f411a51eee9ac8bee55a7505fa48223a67
 X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/redmine.nix | 83 ++++++++++++++++---------
- 1 file changed, 54 insertions(+), 29 deletions(-)
+ .../version-management/redmine/README         |  6 ++
+ .../version-management/redmine/bootstrap.nix  | 44 +++++++++++++++
+ .../redmine/generate_nix_requirements.rb      | 56 +++++++++++++++++++
+ 3 files changed, 106 insertions(+)
+ create mode 100644 pkgs/applications/version-management/redmine/README
+ create mode 100644 pkgs/applications/version-management/redmine/bootstrap.nix
+ create mode 100644 pkgs/applications/version-management/redmine/generate_nix_requirements.rb
 
-diff --git a/nixos/modules/services/misc/redmine.nix b/nixos/modules/services/misc/redmine.nix
-index b400c17a522d..4cddd12a9caf 100644
---- a/nixos/modules/services/misc/redmine.nix
-+++ b/nixos/modules/services/misc/redmine.nix
-@@ -3,12 +3,12 @@
- with lib;
- 
- let
--
-   cfg = config.services.redmine;
- 
--  ruby = pkgs.ruby2;
--  rubyLibs = pkgs.ruby2Libs;
-+  ruby = pkgs.ruby;
-+  rubyLibs = pkgs.rubyLibs;
- 
-+  # TODO: do not point to nixpkgs dir
-   gemspec = map (gem: pkgs.fetchurl { url=gem.url; sha256=gem.hash; })
-     (import <nixpkgs/pkgs/applications/version-management/redmine/Gemfile.nix>);
- 
-@@ -38,6 +38,7 @@ let
-     ];
-     installPhase = ''
-       cp -R . $out
-+      # TODO: /usr/share/redmine
-       cd $out
-       ln -s ${<nixpkgs/pkgs/applications/version-management/redmine/Gemfile.lock>} Gemfile.lock
-       export HOME=$(pwd)
-@@ -65,22 +66,26 @@ let
-       production:
-         adapter: ${cfg.databaseType}
-         database: ${cfg.databaseName}
--        host: ${cfg.databaseHost}
-         username: ${cfg.databaseUsername}
--        password: ${cfg.databasePassword}
-         encoding: utf8
-       EOF
- 
--      cat > config/configuration.yml <<EOF
--      ${cfg.config}
--      EOF
-+      ln -s ${pkgs.writeText "configuration.yml" cfg.config} config/configuration.yml
+diff --git a/pkgs/applications/version-management/redmine/README b/pkgs/applications/version-management/redmine/README
+new file mode 100644
+index 000000000000..1cc4772568a4
+--- /dev/null
++++ b/pkgs/applications/version-management/redmine/README
+@@ -0,0 +1,6 @@
++to regenerate Gemfile.nix and Gemfile.lock you need to
 +
-       bundle config build.nokogiri --use-system-libraries --with-iconv-dir=${libiconv} --with-xslt-dir=${libxslt} --with-xml2-dir=${libxml2} --with-pkg-config --with-pg-config=${postgresql}/bin/pg_config
- 
-       bundle install --verbose --local --deployment
- 
--      GEM_HOME=./vendor/bundle/ruby/${ruby.majorVersion}.${ruby.minorVersion} ${ruby}/bin/rake generate_secret_token
--
-+      # TODO: remove
-+      GEM_HOME=./vendor/bundle/ruby/1.9.1 ${ruby}/bin/rake generate_secret_token
-     '';
++  % nix-build bootstrap.nix
++  % cp result/Gemfile.nix ./
++  % cp result/Gemfile.lock ./
 +
-+    meta = with stdenv.lib; {
-+      homepage = http://www.redmine.org/;
-+      platforms = platforms.linux;
-+      maintainers = [ maintainers.garbas ];
-+      license = licenses.gpl2;
-+    };
-   };
- 
- in {
-@@ -103,7 +108,31 @@ in {
- 
-       config = mkOption {
-         type = types.str;
--        default = "";
-+        default = ''
-+          default:
-+            # Absolute path to the directory where attachments are stored.
-+            # The default is the 'files' directory in your Redmine instance.
-+            # Your Redmine instance needs to have write permission on this
-+            # directory.
-+            # Examples:
-+            # attachments_storage_path: /var/redmine/files
-+            # attachments_storage_path: D:/redmine/files
-+            attachments_storage_path: ${cfg.stateDir}/files
+diff --git a/pkgs/applications/version-management/redmine/bootstrap.nix b/pkgs/applications/version-management/redmine/bootstrap.nix
+new file mode 100644
+index 000000000000..12731e34f029
+--- /dev/null
++++ b/pkgs/applications/version-management/redmine/bootstrap.nix
+@@ -0,0 +1,44 @@
++{ pkgs ? import <nixpkgs> {}
++}:
 +
-+            # Configuration of the autologin cookie.
-+            # autologin_cookie_name: the name of the cookie (default: autologin)
-+            # autologin_cookie_path: the cookie path (default: /)
-+            # autologin_cookie_secure: true sets the cookie secure flag (default: false)
-+            autologin_cookie_name:
-+            autologin_cookie_path:
-+            autologin_cookie_secure:
++with pkgs;
 +
-+            # Absolute path to the SCM commands errors (stderr) log file.
-+            # The default is to log in the 'log' directory of your Redmine instance.
-+            # Example:
-+            # scm_stderr_log_file: /var/log/redmine_scm_stderr.log
-+            scm_stderr_log_file: ${cfg.stateDir}/redmine_scm_stderr.log
-+        '';
-         description = "Configuration for redmine";
-       };
- 
-@@ -131,23 +160,11 @@ in {
-         description = "Database name";
-       };
- 
--      databaseHost = mkOption {
--        type = types.str;
--        default = "127.0.0.1";
--        description = "Database hostname";
--      };
--
--      databaseUsername= mkOption {
-+      databaseUsername = mkOption {
-         type = types.str;
-         default = "redmine";
-         description = "Database user";
-       };
--
--      databasePassword= mkOption {
--        type = types.str;
--        default = "";
--        description = "Database user password";
--      };
-     };
-   };
- 
-@@ -168,10 +185,10 @@ in {
-       after = [ "network.target" "postgresql.service" ];
-       wantedBy = [ "multi-user.target" ];
-       environment.RAILS_ENV = "production";
--      environment.GEM_HOME = "${redmine}/vendor/bundle/ruby/${ruby.majorVersion}.${ruby.minorVersion}";
-+      environment.GEM_HOME = "${redmine}/vendor/bundle/ruby/1.9.1";
-       environment.HOME = "${redmine}";
-       environment.REDMINE_LANG = "en";
--      environment.GEM_PATH = "${rubyLibs.bundler}/lib/ruby/gems/2.0";
-+      environment.GEM_PATH = "${rubyLibs.bundler}/lib/ruby/gems/1.9";
-       path = with pkgs; [
-         imagemagickBig
-         subversion
-@@ -191,10 +208,18 @@ in {
-         chown -R redmine:redmine ${cfg.stateDir}
-         chmod -R 755 ${cfg.stateDir}
- 
-+        if ! test -e "${cfg.stateDir}/db-created"; then
-+          # TODO: support other dbs
-+          ${config.services.postgresql.package}/bin/createuser --no-superuser --no-createdb --no-createrole redmine || true
-+          ${config.services.postgresql.package}/bin/createdb --owner redmine redmine || true
-+          #${ruby}/bin/rake generate_secret_token
-+          touch "${cfg.stateDir}/db-created"
-+        fi
++let
 +
-         cd ${redmine}
--        ${ruby}/bin/rake db:migrate
--        ${ruby}/bin/rake redmine:plugins:migrate
--        ${ruby}/bin/rake redmine:load_default_data
-+        /var/setuid-wrappers/sudo -u redmine -E -- ${ruby}/bin/rake db:migrate
-+        /var/setuid-wrappers/sudo -u redmine -E -- ${ruby}/bin/rake redmine:plugins:migrate
-+        /var/setuid-wrappers/sudo -u redmine -E -- ${ruby}/bin/rake redmine:load_default_data
-       '';
- 
-       serviceConfig = {
++in stdenv.mkDerivation rec {
++  version = "2.5.2";
++  name = "redmine-${version}";
++  __noChroot = true;
++  src = fetchurl {
++    url = "http://www.redmine.org/releases/${name}.tar.gz";
++    sha256 = "0x0zwxyj4dwbk7l64s3lgny10mjf0ba8jwrbafsm4d72sncmacv0";
++  };
++  buildInputs = [
++    ruby rubyLibs.bundler libiconv libxslt libxml2 pkgconfig
++    libffi imagemagickBig postgresql which stdenv
++  ];
++  installPhase = ''
++    unset http_proxy
++    unset ftp_proxy
++
++    cp -R . $out
++    cp ${./generate_nix_requirements.rb} $out/generate_nix_requirements.rb
++    cd $out
++
++    cat > config/database.yml <<EOF
++    production:
++      adapter: postgresql
++    EOF
++
++    bundle config --local build.nokogiri --use-system-libraries \
++      --with-iconv-dir=${libiconv} \
++      --with-xslt-dir=${libxslt} \
++      --with-xml2-dir=${libxml2} \
++      --with-pkg-config \
++      --with-pg-config=${postgresql}/bin/pg_config
++
++    bundle install --without development test rmagick --path /tmp/redmine-${version}
++
++    ruby generate_nix_requirements.rb
++  '';
++}
+diff --git a/pkgs/applications/version-management/redmine/generate_nix_requirements.rb b/pkgs/applications/version-management/redmine/generate_nix_requirements.rb
+new file mode 100644
+index 000000000000..ed47d52c9c1b
+--- /dev/null
++++ b/pkgs/applications/version-management/redmine/generate_nix_requirements.rb
+@@ -0,0 +1,56 @@
++#!/usr/bin/env ruby
++
++require 'rubygems'
++require 'bundler'
++require 'fileutils'
++require 'net/http'
++require 'net/https'
++require 'uri'
++
++TMP_DIR = "/tmp/gems"
++
++FileUtils.rm_rf(TMP_DIR) if File.exists?(TMP_DIR)
++FileUtils.mkdir TMP_DIR
++
++GEMSERVER = "http://rubygems.org"
++
++# inspect Gemfile.lock
++lockfile = Bundler::LockfileParser.new(Bundler.read_file("Gemfile.lock"))
++
++to_mirror = {}
++
++uri = URI(GEMSERVER)
++http = Net::HTTP.new(uri.host, uri.port)
++http.use_ssl = uri.scheme == 'https'
++
++requirements = {}
++
++lockfile.specs.each do |s|
++  possible_gem_name = "#{s.name}-#{s.version.to_s}.gem"
++
++  Dir.chdir TMP_DIR do
++    filename = `gem fetch #{s.name} -v #{s.version.to_s}`.split()[1]
++    hash = `sha256sum #{filename}.gem`
++    url = "#{GEMSERVER}/downloads/#{filename}.gem"
++    puts url
++    requirements[s.name] = { :version => s.version.to_s, 
++                             :hash => hash.split().first,
++                             :url => url,}
++    
++  end
++end
++
++filename = 'Gemfile.nix'
++
++File.open(filename, 'w') do |file|
++  file.puts "["
++  requirements.each do |name, info|
++    file.puts "{"
++    file.puts ['name = ', '"', name, '";'].join('')
++    file.puts ['hash = ', '"', info[:hash], '";'].join('')
++    file.puts ['url = ', '"', info[:url], '";'].join('')
++    file.puts ['version = ', '"', info[:version], '";'].join('')
++    file.puts "}"
++  end
++  file.puts "]"
++end
