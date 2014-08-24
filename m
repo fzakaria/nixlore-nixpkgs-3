@@ -1,17 +1,15 @@
-From: "bennofs" <bennofs@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell: Unset `GHC_PACKAGE_PATH` after `$buildPhase`
-Date: Sun, 24 Aug 2014 19:49:48 +0000
-Message-ID: <3721.c53204719@nixpkgs.nixlore.dev>
-In-Reply-To: <3721@nixpkgs.nixlore.dev>
-References: <3721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ids: Add service user ids
+Date: Sun, 24 Aug 2014 20:07:42 +0000
+Message-ID: <3746.c53205210@nixpkgs.nixlore.dev>
+In-Reply-To: <3746@nixpkgs.nixlore.dev>
+References: <3746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3721#issuecomment-53204719
-X-GitHub-Login: bennofs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3746#issuecomment-53205210
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The ghc binary itself is wrapped to look in $PATH to find the prefix of all the packages as far as I know. The problem only arises if a program doesn't use ghc-pkg/ghc but instead calls the GHC API directly, which we can't wrap. 
-
-@Fuuzetsu yes, that seems exactly like the issue!
+@edolstra I'd prefer to deal with deterministic uids for services, is there any way we could use uids > 65535 for services? Maybe even uids >= 2147483648 (0x80000000)? This way we have a rediculously large pool of uids to map. I didn't realize initially that we were limitted to 100 < uids < 400.
