@@ -1,15 +1,15 @@
-From: "errge" <errge@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Lnxstdenv refactor
-Date: Sun, 24 Aug 2014 15:22:23 +0000
-Message-ID: <3591.closed.1408893743@nixpkgs.nixlore.dev>
-In-Reply-To: <3591@nixpkgs.nixlore.dev>
-References: <3591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docker: update to 1.2.0
+Date: Sun, 24 Aug 2014 15:38:41 +0000
+Message-ID: <3761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3591
-X-GitHub-Login: errge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3761
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3761
+base-commit: 3df019067dc8c8ce16114a229031cb2c0c73edd6
