@@ -1,15 +1,15 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-poppler: updated to 0.13 to be compatible with gtk2hs-0.13
-Date: Sun, 24 Aug 2014 09:18:21 +0000
-Message-ID: <3737.closed.1408871901@nixpkgs.nixlore.dev>
-In-Reply-To: <3737@nixpkgs.nixlore.dev>
-References: <3737@nixpkgs.nixlore.dev>
+Subject: Re: texlive-full fails to install
+Date: Sun, 24 Aug 2014 09:23:15 +0000
+Message-ID: <3734.c53185365@nixpkgs.nixlore.dev>
+In-Reply-To: <3734@nixpkgs.nixlore.dev>
+References: <3734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3734#issuecomment-53185365
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+`texlive-full` installs just fine for me (and yes, these errors from cp and and find are annoying but harmless). Just let the build run without interrupting it.
