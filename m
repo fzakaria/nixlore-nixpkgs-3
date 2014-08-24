@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "madjar" <madjar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ids: Add service user ids
-Date: Sun, 24 Aug 2014 12:05:06 +0000
-Message-ID: <3746.c53190175@nixpkgs.nixlore.dev>
-In-Reply-To: <3746@nixpkgs.nixlore.dev>
-References: <3746@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixbang: add expession
+Date: Sun, 24 Aug 2014 12:17:43 +0000
+Message-ID: <3756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3746#issuecomment-53190175
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3756
+X-GitHub-Login: madjar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that 1a75958be52f5c2f062ace0935c1a2d43c8f7f55 (in the staging branch) removes the need to specify UIDs, even with `mutableUsers = false`.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3756
+base-commit: 47673e43c9d6d1141380c1be7974c064282a4e87
