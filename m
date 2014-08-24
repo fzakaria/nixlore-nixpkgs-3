@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firejail fails to run because it is not setuid root
-Date: Sun, 24 Aug 2014 10:53:19 +0000
-Message-ID: <3691.closed.1408877599@nixpkgs.nixlore.dev>
-In-Reply-To: <3691@nixpkgs.nixlore.dev>
-References: <3691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] New Haskell package: network-fancy
+Date: Sun, 24 Aug 2014 10:55:51 +0000
+Message-ID: <3754.c53188058@nixpkgs.nixlore.dev>
+In-Reply-To: <3754@nixpkgs.nixlore.dev>
+References: <3754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3691
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3754#issuecomment-53188058
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thanks for the explanation!
