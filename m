@@ -1,61 +1,19 @@
-From: "Georges Dubus" <georges.dubus@compiletoi.net>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixbang: add expession
-Date: Sun, 24 Aug 2014 12:17:44 +0000
-Message-ID: <3756.patch.6418007dabe7@nixpkgs.nixlore.dev>
-In-Reply-To: <3756@nixpkgs.nixlore.dev>
-References: <3756@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] atftp: new expression for version 0.7.1
+Date: Sun, 24 Aug 2014 12:32:29 +0000
+Message-ID: <3757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3756/commits/6418007dabe7d3d2e5775d68b46956b1c3f20e27
-X-GitHub-Login: madjar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3757
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/misc/nixbang/default.nix            | 20 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 ++++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/tools/misc/nixbang/default.nix
+I discovered the atftpd built by the old expression failed at runtime because it needs to be linked with `libgcc_s.so`. I couldn't get the old expression to accept `NIX_LDFLAGS="-lgcc_s"`, so I wrote a new one. I also noticed that a newer version is available. I did not apply the Debian patch to this version because I don't know if that would be appropriate (Debian hasn't update to 0.7.1). atftp and atftpd run fine without the patch.
 
-diff --git a/pkgs/development/tools/misc/nixbang/default.nix b/pkgs/development/tools/misc/nixbang/default.nix
-new file mode 100644
-index 000000000000..762e6f2c4db6
---- /dev/null
-+++ b/pkgs/development/tools/misc/nixbang/default.nix
-@@ -0,0 +1,20 @@
-+{ lib, pythonPackages, fetchgit }:
-+
-+let version = "0.1.1"; in
-+pythonPackages.buildPythonPackage {
-+  name = "nixbang-${version}";
-+  namePrefix = "";
-+
-+  src = fetchgit {
-+    url = "git://github.com/madjar/nixbang.git";
-+    rev = "refs/tags/${version}";
-+    sha256 = "1n8jq32r2lzk3g0d95ksfq7vdqciz34jabribrr4hcnz4nlijshf";
-+  };
-+
-+  meta = {
-+    homepage = https://github.com/madjar/nixbang;
-+    description = "A special shebang to run scripts in a nix-shell";
-+    maintainers = [ lib.maintainers.madjar ];
-+    platforms = lib.platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4f05d5240744..ebfd4715d4b3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4088,6 +4088,10 @@ let
- 
-   ninja = callPackage ../development/tools/build-managers/ninja { };
- 
-+  nixbang = callPackage ../development/tools/misc/nixbang {
-+      pythonPackages = python3Packages;
-+  };
-+
-   node_webkit = callPackage ../development/tools/node-webkit {
-     gconf = pkgs.gnome.GConf;
-   };
+@7c6f434c I think you were the original maintainer. Are you still interested in maintaining atftp?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3757
+base-commit: e7b2e13ff4205ece1a4c5655c8bb101b694cb63b
