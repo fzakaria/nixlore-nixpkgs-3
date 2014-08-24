@@ -1,15 +1,17 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "nathan-gs" <nathan-gs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: update to 1.2.0
-Date: Sun, 24 Aug 2014 15:40:46 +0000
-Message-ID: <3761.merged.1408894846@nixpkgs.nixlore.dev>
-In-Reply-To: <3761@nixpkgs.nixlore.dev>
-References: <3761@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Zookeeper
+Date: Sun, 24 Aug 2014 15:44:45 +0000
+Message-ID: <3762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3761
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3762
+X-GitHub-Login: nathan-gs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 722a99347fda935e1368b94831491d0e7080e5dd.
+Package & Service for Zookeeper.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3762
+base-commit: be6ae818dcabf16068ff13ad397056547dd74cc8
