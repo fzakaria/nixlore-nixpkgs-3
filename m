@@ -1,12 +1,12 @@
 From: "Andraz Brodnik" <brodul@brodul.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] Add mpd python package.
-Date: Mon, 25 Aug 2014 10:30:34 +0000
-Message-ID: <3782.patch.59b8a1f6fa5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] Add quantities python package.
+Date: Mon, 25 Aug 2014 10:30:35 +0000
+Message-ID: <3782.patch.96242e12f21d@nixpkgs.nixlore.dev>
 In-Reply-To: <3782@nixpkgs.nixlore.dev>
 References: <3782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3782/commits/59b8a1f6fa5b47b7eaa3f2ada0d1c6c35296724b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3782/commits/96242e12f21d00519cf2ea2184ce9fcf3b01999c
 X-GitHub-Login: brodul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,28 +17,28 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 15 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0a589deaa1f4..7d0aa6f321a5 100644
+index 7d0aa6f321a5..968fd22ed0c0 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4589,6 +4589,21 @@ rec {
+@@ -6828,6 +6828,21 @@ rec {
    };
  
  
-+  mpd = buildPythonPackage rec {
-+    name = "python-mpd-0.3.0";
++  quantities = buildPythonPackage rec {
++    name = "quantities-0.10.1";
 +
 +    src = fetchurl {
-+      url = "https://pypi.python.org/packages/source/p/python-mpd/python-mpd-0.3.0.tar.gz";
-+      md5 = "5b3849b131e2fb12f251434597d65635";
++      url = "https://pypi.python.org/packages/source/q/quantities/quantities-0.10.1.tar.gz";
++      md5 = "e924e21c0a5ddc9ebcdacbbe511b8ec7";
 +    };
 +
 +    meta = with pkgs.stdenv.lib; {
-+      description = "An MPD (Music Player Daemon) client library written in pure Python.";
-+      homepage = http://jatreuman.indefero.net/p/python-mpd/;
-+      license = licenses.gpl3;
++      description = "Quantities is designed to handle arithmetic and";
++      homepage = http://packages.python.org/quantities;
++      license = licenses.bsd2;
 +    };
 +  };
 +
-   mrbob = buildPythonPackage rec {
-     name = "mrbob-${version}";
-     version = "0.1.1";
+   qutip = buildPythonPackage rec {
+     name = "qutip-2.2.0";
+ 
