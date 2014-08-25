@@ -1,23 +1,19 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "errge" <errge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] S6
-Date: Mon, 25 Aug 2014 19:14:14 +0000
-Message-ID: <3725.c53313398@nixpkgs.nixlore.dev>
-In-Reply-To: <3725@nixpkgs.nixlore.dev>
-References: <3725@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix zlib handling in stdenvLinux
+Date: Mon, 25 Aug 2014 19:18:35 +0000
+Message-ID: <3790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3725#issuecomment-53313398
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3790
+X-GitHub-Login: errge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does s6 has any log aggregation and can it be used for user services on
-something like osx?
-On Aug 23, 2014 5:53 PM, "Michael Raskin" notifications@github.com wrote:
+Previously stdenv depended on two different zlibs and there was a third
+one in the top-level package set for other purposes.  This commit merges
+all this zlibs to one.
 
-> Yes, s6 is designed to be possible to use as an init system.
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/pull/3725#issuecomment-53156751.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3790
+base-commit: f5d648e27d1b31c91740d536a88e7d2c251aaf79
