@@ -1,44 +1,46 @@
 From: "Andraz Brodnik" <brodul@brodul.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] Add facebook-sdk python package.
-Date: Mon, 25 Aug 2014 10:30:32 +0000
-Message-ID: <3782.patch.3037d7ee6edb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] Add futures python package.
+Date: Mon, 25 Aug 2014 10:30:33 +0000
+Message-ID: <3782.patch.504f446dd2d5@nixpkgs.nixlore.dev>
 In-Reply-To: <3782@nixpkgs.nixlore.dev>
 References: <3782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3782/commits/3037d7ee6edbbb616df48492dfe34f4f63694ccf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3782/commits/504f446dd2d55c2a1361293e0b04111a78a95520
 X-GitHub-Login: brodul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ pkgs/top-level/python-packages.nix | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 47a5d8aeedab..cbc14a879815 100644
+index cbc14a879815..0a589deaa1f4 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1981,6 +1981,21 @@ rec {
+@@ -3449,6 +3449,23 @@ rec {
      };
-   };
+   });
  
-+  facebook-sdk = buildPythonPackage rec {
-+    name = "facebook-sdk-0.4.0";
++  futures = buildPythonPackage rec {
++    name = "futures-2.1.6";
++
++    propagatedBuildInputs = with pythonPackages; [  ];
 +
 +    src = fetchurl {
-+      url = "https://pypi.python.org/packages/source/f/facebook-sdk/facebook-sdk-0.4.0.tar.gz";
-+      md5 = "ac9f38e197e54b8ba9f3a61988cc33b7";
++      url = "https://pypi.python.org/packages/source/f/futures/futures-2.1.6.tar.gz";
++      md5 = "cfab9ac3cd55d6c7ddd0546a9f22f453";
 +    };
 +
 +    meta = with pkgs.stdenv.lib; {
-+      description = "Client library that supports the Facebook Graph API and the official Facebook JavaScript SDK.";
-+      homepage = https://github.com/pythonforfacebook/facebook-sdk;
-+      license = licenses.asl20 ;
++      description = "Backport of the concurrent.futures package from Python 3.2";
++      homepage = http://code.google.com/p/pythonfutures;
++      license = licenses.bsd2;
 +    };
 +  };
 +
-   faker = buildPythonPackage rec {
-     name = "faker-0.0.4";
-     src = fetchurl {
+   gcovr = buildPythonPackage rec {
+     name = "gcovr-2.4";
+ 
