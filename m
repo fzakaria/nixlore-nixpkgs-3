@@ -1,17 +1,19 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "pmahoney" <pmahoney@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Stdenv depcheck
-Date: Mon, 25 Aug 2014 21:19:10 +0000
-Message-ID: <3783.c53334682@nixpkgs.nixlore.dev>
-In-Reply-To: <3783@nixpkgs.nixlore.dev>
-References: <3783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] S6
+Date: Mon, 25 Aug 2014 22:55:23 +0000
+Message-ID: <3725.c53348867@nixpkgs.nixlore.dev>
+In-Reply-To: <3725@nixpkgs.nixlore.dev>
+References: <3725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3783#issuecomment-53334682
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3725#issuecomment-53348867
+X-GitHub-Login: pmahoney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we used to build GCC twice, but it has the obvious downside of (almost) doubling the build time of stdenv. Another possibility is to just update the bootstrap tools to GCC 4.8.
+@offlinehacker Specifically, s6 includes [s6-log](http://skarnet.org/software/s6/s6-log.html) which I use (on osx and linux) to log to a rotated, per-service logfile.
 
-I don't see the security aspect. Issues like https://github.com/NixOS/nixpkgs/pull/3574 are about accidental increases in closure size, not security. You're right about the recursive aspect though, that might be something to support in Nix.
+More generally, s6 (and all daemontools spinoffs) connects each service to a logger such that stdout of the service appears on stdin of the logger, which can be any arbitrary program (s6-log is just one possibility).
+
+I'm not sure what you mean by log aggregation; are you referring to logs from N application servers being aggregated into a single log? There is no specific support for something like that, as far as I know.
