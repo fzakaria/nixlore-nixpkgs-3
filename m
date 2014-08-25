@@ -1,15 +1,18 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] full nixos inside docker
-Date: Mon, 25 Aug 2014 15:48:05 +0000
-Message-ID: <3779.c53282283@nixpkgs.nixlore.dev>
-In-Reply-To: <3779@nixpkgs.nixlore.dev>
-References: <3779@nixpkgs.nixlore.dev>
+Subject: [nixos] Cannot set password after turning off users.mutableUsers
+Date: Mon, 25 Aug 2014 15:55:19 +0000
+Message-ID: <3788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3779#issuecomment-53282283
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3788
+X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can try it here: https://registry.hub.docker.com/u/offlinehacker/nixos/
+In NixOS, i have set `users.mutableUsers` to `false`, rebuilt the system, and on the next reboot i could only log in as **root** with empty password.  I tried to run `passwd`, but received the error message:
+
+> passwd: cannot run `/nix/var/nix/profiles/default/bin/passwd': No such file or directory
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/3788
