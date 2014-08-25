@@ -1,17 +1,15 @@
-From: "hsenag" <hsenag@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Ghc742 network
-Date: Mon, 25 Aug 2014 13:14:00 +0000
-Message-ID: <3770.c53261706@nixpkgs.nixlore.dev>
-In-Reply-To: <3770@nixpkgs.nixlore.dev>
-References: <3770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchgit: Use mktemp -d in nix-prefetch-git.
+Date: Mon, 25 Aug 2014 13:21:42 +0000
+Message-ID: <3784.c53262473@nixpkgs.nixlore.dev>
+In-Reply-To: <3784@nixpkgs.nixlore.dev>
+References: <3784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3770#issuecomment-53261706
-X-GitHub-Login: hsenag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3784#issuecomment-53262473
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fair enough - I thought it made sense to pick a package from around the same timeframe as GHC 7.4.2 anyway, but a local fix is also fine. Thanks for doing that.
-
-I wanted an old cabal-install for an even older GHC that doesn't work with 1.16 and above, but I guess I should just stop maintaining support for that soon!
++1, we shouldn't use /tmp ever.
