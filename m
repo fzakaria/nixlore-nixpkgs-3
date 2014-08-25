@@ -1,17 +1,15 @@
-From: "nathan-gs" <nathan-gs@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tomcat: update to upstream master
-Date: Mon, 25 Aug 2014 08:38:53 +0000
-Message-ID: <3704.c53240296@nixpkgs.nixlore.dev>
-In-Reply-To: <3704@nixpkgs.nixlore.dev>
-References: <3704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xskat: new package
+Date: Mon, 25 Aug 2014 08:42:04 +0000
+Message-ID: <3735.c53240524@nixpkgs.nixlore.dev>
+In-Reply-To: <3735@nixpkgs.nixlore.dev>
+References: <3735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3704#issuecomment-53240296
-X-GitHub-Login: nathan-gs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3735#issuecomment-53240524
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://tomcat.apache.org/whichversion.html
-
-In the module I would reflect the packages versions. A tomcat{6-8} would be helpful. You sometimes want to deploy more than one on a single machine.
+Pushed, thanks!
