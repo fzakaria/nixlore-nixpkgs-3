@@ -1,18 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] S6
-Date: Mon, 25 Aug 2014 19:28:52 +0000
-Message-ID: <3725.c53315274@nixpkgs.nixlore.dev>
-In-Reply-To: <3725@nixpkgs.nixlore.dev>
-References: <3725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Stdenv depcheck
+Date: Mon, 25 Aug 2014 21:19:10 +0000
+Message-ID: <3783.c53334682@nixpkgs.nixlore.dev>
+In-Reply-To: <3783@nixpkgs.nixlore.dev>
+References: <3783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3725#issuecomment-53315274
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3783#issuecomment-53334682
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does s6 has any log aggregation and can it be used for user services on
-> something like osx?
-1. Yes
-2. Apparently, yes
+I think we used to build GCC twice, but it has the obvious downside of (almost) doubling the build time of stdenv. Another possibility is to just update the bootstrap tools to GCC 4.8.
+
+I don't see the security aspect. Issues like https://github.com/NixOS/nixpkgs/pull/3574 are about accidental increases in closure size, not security. You're right about the recursive aspect though, that might be something to support in Nix.
