@@ -1,16 +1,15 @@
-From: "vizanto" <vizanto@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] SmartOS fixes, and some new packages.
-Date: Sat, 23 Aug 2014 19:14:26 +0000
-Message-ID: <2117.c53162568@nixpkgs.nixlore.dev>
-In-Reply-To: <2117@nixpkgs.nixlore.dev>
-References: <2117@nixpkgs.nixlore.dev>
+Subject: Re: Don't include the haskell version in haskell packages that are libraries and executables
+Date: Tue, 26 Aug 2014 16:52:19 +0000
+Message-ID: <2400.c53452393@nixpkgs.nixlore.dev>
+In-Reply-To: <2400@nixpkgs.nixlore.dev>
+References: <2400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2117#issuecomment-53162568
-X-GitHub-Login: vizanto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2400#issuecomment-53452393
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@proger I do now! http://datasets.at/ui/#!/configure/search/name:smartnixos64
-@shlevy ready to merge? :)
+Closing as this change doesn't seem wanted.
