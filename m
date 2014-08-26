@@ -1,52 +1,28 @@
-From: "Nathan Bijnens" <nathan@nathan.gs>
+From: "cdhf" <cdhf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Mesos: systemd Restart=on-failure
-Date: Tue, 26 Aug 2014 19:03:53 +0000
-Message-ID: <3802.patch.6cb15f4d1fcc@nixpkgs.nixlore.dev>
-In-Reply-To: <3802@nixpkgs.nixlore.dev>
-References: <3802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] New package ghcParser
+Date: Tue, 26 Aug 2014 19:55:18 +0000
+Message-ID: <3791.c53479042@nixpkgs.nixlore.dev>
+In-Reply-To: <3791@nixpkgs.nixlore.dev>
+References: <3791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3802/commits/6cb15f4d1fcc8883ec8322b16e00c34879d1cf61
-X-GitHub-Login: nathan-gs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3791#issuecomment-53479042
+X-GitHub-Login: cdhf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/mesos-master.nix | 2 +-
- nixos/modules/services/misc/mesos-slave.nix  | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+On 26.08.2014 12:16, Peter Simons wrote:
 
-diff --git a/nixos/modules/services/misc/mesos-master.nix b/nixos/modules/services/misc/mesos-master.nix
-index e87e5b1e61d3..0820938027a2 100644
---- a/nixos/modules/services/misc/mesos-master.nix
-+++ b/nixos/modules/services/misc/mesos-master.nix
-@@ -91,7 +91,7 @@ in {
- 	    --logging_level=${cfg.logLevel} \
- 	    ${toString cfg.extraCmdLineOptions}
- 	'';
--	PermissionsStartOnly = true;
-+        Restart = "on-failure";
-       };
-       preStart = ''
- 	mkdir -m 0700 -p ${cfg.workDir}
-diff --git a/nixos/modules/services/misc/mesos-slave.nix b/nixos/modules/services/misc/mesos-slave.nix
-index e9a898167161..0b655798e2b9 100644
---- a/nixos/modules/services/misc/mesos-slave.nix
-+++ b/nixos/modules/services/misc/mesos-slave.nix
-@@ -82,7 +82,7 @@ in {
- 	    --logging_level=${cfg.logLevel} \
- 	    ${toString cfg.extraCmdLineOptions}
- 	'';
--	PermissionsStartOnly = true;
-+	Restart = "on-failure";
-       };
-       preStart = ''
- 	mkdir -m 0700 -p ${cfg.workDir}
-@@ -90,4 +90,4 @@ in {
-     };
-   };
-   
--}
-\ No newline at end of file
-+}
+> This package doesn't compile: 
+> http://hydra.cryp.to/build/180967/nixlog/2/raw
+> 
+> —
+> Reply to this email directly or view it on GitHub 
+> https://github.com/NixOS/nixpkgs/pull/3791#issuecomment-53400447.
+> 
+> I think I understand why this happens. I only have nix installed on an 
+> Ubuntu machine. The auxiliary build script in the package uses 
+> /bin/bash, which of course exists on my computer, but probably not on 
+> hydra. Is there a recommended way to test against something like this on 
+> a non NixOS computer?
