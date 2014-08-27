@@ -1,16 +1,17 @@
-From: "nathan-gs" <nathan-gs@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Mesos: services definitions
-Date: Wed, 27 Aug 2014 12:24:34 +0000
-Message-ID: <3802.c53564767@nixpkgs.nixlore.dev>
-In-Reply-To: <3802@nixpkgs.nixlore.dev>
-References: <3802@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Lilyterm: New Package (version 0.9.9.4)
+Date: Wed, 27 Aug 2014 13:11:56 +0000
+Message-ID: <3813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3802#issuecomment-53564767
-X-GitHub-Login: nathan-gs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3813
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mesos Slave should run as root (because it needs to launch containers & cgroups and launch processes (frameworks) under a different user). 
-The master could potentially run as a different user.
+LilyTerm is a terminal emulator based off of libvte that aims to be fast and lightweight.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3813
+base-commit: 591ba58e426407c0f97bfb81ee690900d44e2052
