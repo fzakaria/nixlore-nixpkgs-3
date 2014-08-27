@@ -1,15 +1,31 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] update mpv and add support for vaapi
-Date: Wed, 27 Aug 2014 17:57:18 +0000
-Message-ID: <3602.c53613845@nixpkgs.nixlore.dev>
-In-Reply-To: <3602@nixpkgs.nixlore.dev>
-References: <3602@nixpkgs.nixlore.dev>
+Subject: python improvement: import all modules after the build is finished
+Date: Wed, 27 Aug 2014 17:58:52 +0000
+Message-ID: <3821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3602#issuecomment-53613845
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3821
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I have "merged" the relevant portion on my local pull request, #3527 ...
+It might be a good idea to import all module once a package is built. It will detect missing dependencies and other errors at build time.
+
+One good reason for such behaviour is that pypy cffi verifier writes some files on first import. If we don't  do this during build time, Nix throws permissions errors due to readonly store.
+
+Sample code to get all modules for a package:
+
+```
+import pkgutil
+import email
+
+package = email
+for importer, modname, ispkg in pkgutil.walk_packages(path=package.__path__,
+                                                      prefix=package.__name__+'.',
+                                                      onerror=lambda x: None):
+    print(modname)
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/3821
