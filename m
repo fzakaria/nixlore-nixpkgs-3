@@ -1,57 +1,36 @@
 From: =?utf-8?q?=E5=AE=8B=E6=96=87=E6=AD=A6?= <iyzsong@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] add anthy, Japanese input method
-Date: Wed, 27 Aug 2014 09:12:24 +0000
-Message-ID: <3807.patch.a3800db3d2e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] fcitx: update to 4.2.8.4
+Date: Wed, 27 Aug 2014 09:12:25 +0000
+Message-ID: <3807.patch.6f6724027d10@nixpkgs.nixlore.dev>
 In-Reply-To: <3807@nixpkgs.nixlore.dev>
 References: <3807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3807/commits/a3800db3d2e85f08395dec16abb2aa732e3fe22f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3807/commits/6f6724027d10c8989f08df9dc36b09b27152ae36
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/inputmethods/anthy/default.nix | 18 ++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 ++
- 2 files changed, 20 insertions(+)
- create mode 100644 pkgs/tools/inputmethods/anthy/default.nix
+ pkgs/tools/inputmethods/fcitx/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/inputmethods/anthy/default.nix b/pkgs/tools/inputmethods/anthy/default.nix
-new file mode 100644
-index 000000000000..34ffa1568b98
---- /dev/null
-+++ b/pkgs/tools/inputmethods/anthy/default.nix
-@@ -0,0 +1,18 @@
-+{ stdenv, fetchurl }:
-+
-+stdenv.mkDerivation {
-+  name = "anthy-9100h";
-+
-+  meta = with stdenv.lib; {
-+    description = "Hiragana text to Kana Kanji mixed text Japanese input method";
-+    homepace    = http://sourceforge.jp/projects/anthy/;
-+    license     = licenses.gpl2Plus;
-+    platforms   = platforms.linux;
-+    maintainers = with maintainers; [ iyzsong ];
-+  };
-+
-+  src = fetchurl {
-+    url = "http://dl.sourceforge.jp/anthy/37536/anthy-9100h.tar.gz";
-+    sha256 = "0ism4zibcsa5nl77wwi12vdsfjys3waxcphn1p5s7d0qy1sz0mnj";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fa205e71133a..fb8f6e5bdcac 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -801,6 +801,8 @@ let
+diff --git a/pkgs/tools/inputmethods/fcitx/default.nix b/pkgs/tools/inputmethods/fcitx/default.nix
+index 2795b0d4d871..2db5d36a10d8 100644
+--- a/pkgs/tools/inputmethods/fcitx/default.nix
++++ b/pkgs/tools/inputmethods/fcitx/default.nix
+@@ -5,11 +5,11 @@
+ }:
  
-   usb_modeswitch = callPackage ../development/tools/misc/usb-modeswitch { };
+ stdenv.mkDerivation rec {
+-  name = "fcitx-4.2.8.3";
++  name = "fcitx-4.2.8.4";
  
-+  anthy = callPackage ../tools/inputmethods/anthy { };
-+
-   biosdevname = callPackage ../tools/networking/biosdevname { };
+   src = fetchurl {
+     url = "http://download.fcitx-im.org/fcitx/${name}_dict.tar.xz";
+-    sha256 = "05dw6cbjh2jyjrkr4qx2bcq6nyhhrs0akf6fcjk5a72bgphhwqnb";
++    sha256 = "1yhvqg4q0knywdrh8sljqjn1i72rd8ya0fr70pc0w7fq25013x37";
+   };
  
-   clamav = callPackage ../tools/security/clamav { };
+   patchPhase = ''
