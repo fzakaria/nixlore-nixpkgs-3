@@ -1,41 +1,35 @@
 From: "Danny Wilson" <danny@decube.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/28] Update tinc to 1.1-pre10
-Date: Wed, 27 Aug 2014 14:48:49 +0000
-Message-ID: <3816.patch.33cb7be8aa1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/28] Find scripts to shebang patch from the build root. Return true when no files are found.
+Date: Wed, 27 Aug 2014 14:48:50 +0000
+Message-ID: <3816.patch.152344c19aa1@nixpkgs.nixlore.dev>
 In-Reply-To: <3816@nixpkgs.nixlore.dev>
 References: <3816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3816/commits/33cb7be8aa1ec6c0276b8e012d6b1dc6be24567f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3816/commits/152344c19aa1f8839fc3360eef826d803901a2f8
 X-GitHub-Login: vizanto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+While trying to build a package that has no
+configure or libtool scripts, sed will exit with
+error 'no input files found'. Return true instead.
 ---
- pkgs/tools/networking/tinc/1.1-git.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/stdenv/generic/setup.sh | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/networking/tinc/1.1-git.nix b/pkgs/tools/networking/tinc/1.1-git.nix
-index a632dc5e28e4..dd80a094f818 100644
---- a/pkgs/tools/networking/tinc/1.1-git.nix
-+++ b/pkgs/tools/networking/tinc/1.1-git.nix
-@@ -5,15 +5,14 @@ stdenv.mkDerivation rec {
-   name = "tinc-${version}";
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index 43536bbf6b7e..81bf2bde7ac3 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -589,7 +589,8 @@ configurePhase() {
+     fi
  
-   src = fetchgit {
--  	url = "https://github.com/gsliepen/tinc.git";
--  	rev = "ef8efdfff1de2b18092f9d4f383e3f2898bf86cd";
-+    url = "https://github.com/gsliepen/tinc.git";
-+    rev = "09e000ba54fd4a4ffe3e5c15ee7aeadac35d6996";
-+    sha256 = "7f56b7a026776966ca9e7ebabde3659168fde305ad3af5b8605adc4e066000f6";
-   };
+     # Patch all configure and libtool* scripts to guarantee that Bash is used.
+-    find . -perm -u+x -type f \( -iname libtool\* -or -iname configure \) |xargs sed -i -e "s|#! /bin/sh|#! $SHELL|g" -e "s|#!/bin/sh|#!$SHELL|g"
++    find $NIX_BUILD_TOP -perm -u+x -type f \( -iname libtool\* -or -iname configure \) \
++      |xargs sed -i -e "s|#! /bin/sh|#! $SHELL|g" -e "s|#!/bin/sh|#!$SHELL|g" || true
  
-   buildInputs = [ ncurses zlib libtool lzo readline openssl autoconf automake gcc gettext texinfo];
- 
-   preConfigure = ''
--    sed -i -e "s/AM_PATH_LIBGCRYPT/#AM_PATH_LIBGCRYPT/g" configure.ac
--    sed -i -e "s/@LIBGCRYPT_LIBS@/#/g" src/Makefile.am
-     autoreconf -fsi
-   '';
- 
+     if [ -z "$dontFixLibtool" ]; then
+         find . -iname "ltmain.sh" | while read i; do
