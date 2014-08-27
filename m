@@ -1,36 +1,31 @@
 From: "Danny Wilson" <danny@prime.vc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/28] Fix Bison tests failing when /bin/sh isn't Bash.
-Date: Wed, 27 Aug 2014 14:48:34 +0000
-Message-ID: <3816.patch.fbcec7810441@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/28] Don't install-doc when manual isn't wanted
+Date: Wed, 27 Aug 2014 14:48:35 +0000
+Message-ID: <3816.patch.80e398b28c94@nixpkgs.nixlore.dev>
 In-Reply-To: <3816@nixpkgs.nixlore.dev>
 References: <3816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3816/commits/fbcec7810441dea83d953f86a4e812e9969f2d20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3816/commits/80e398b28c947f01ee3ad9c7f11136a51a8117a7
 X-GitHub-Login: vizanto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/parsing/bison/3.x.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ .../version-management/git-and-tools/git/default.nix            | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/parsing/bison/3.x.nix b/pkgs/development/tools/parsing/bison/3.x.nix
-index 5947f85343c4..1e3b44ccb921 100644
---- a/pkgs/development/tools/parsing/bison/3.x.nix
-+++ b/pkgs/development/tools/parsing/bison/3.x.nix
-@@ -11,6 +11,13 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ m4 perl ];
-   propagatedBuildInputs = [ m4 ];
+diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
+index a4d16e460607..1fa7ebab8016 100644
+--- a/pkgs/applications/version-management/git-and-tools/git/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
+@@ -55,7 +55,7 @@ stdenv.mkDerivation {
+       # Install git-subtree.
+       pushd contrib/subtree
+       make
+-      make install install-doc
++      make install ${if withManual then "install-doc" else ""}
+       popd
+       rm -rf contrib/subtree
  
-+  # Not every system (looking at you SmartOS) has /bin/sh implemented by Bash
-+  preBuild = stdenv.lib.optionalString doCheck ''
-+    sed -i -e "s|/bin/sh|$SHELL|g" examples/{test,*/*.test}
-+  '';
-+
-+  doCheck = flex != null;
-+
-   meta = {
-     homepage = "http://www.gnu.org/software/bison/";
-     description = "GNU Bison, a Yacc-compatible parser generator";
