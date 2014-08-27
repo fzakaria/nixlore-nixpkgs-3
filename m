@@ -1,15 +1,24 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-prefetch-git: Don't use --tmpdir for mktemp
-Date: Wed, 27 Aug 2014 09:10:42 +0000
-Message-ID: <3806.c53544426@nixpkgs.nixlore.dev>
-In-Reply-To: <3806@nixpkgs.nixlore.dev>
-References: <3806@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] fcitx: update and add anthy addon
+Date: Wed, 27 Aug 2014 09:12:23 +0000
+Message-ID: <3807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3806#issuecomment-53544426
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3807
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, I'll use `${TMPDIR:-/tmp}` then, thanks :-/
+You may want to merge #3805 first.
+
+launch fcitx with anthy support:
+
+```
+$ nix-env -i fcitx fcitx-anthy
+$ FCITXDIR=$HOME/.nix-profile fcitx -D
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3807
+base-commit: 005f78e7393b16fa0cbe53b329dad8cf2b071202
