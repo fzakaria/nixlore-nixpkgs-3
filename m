@@ -1,15 +1,19 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Bump mongodb version from 2.6.0 to 2.6.4
-Date: Wed, 27 Aug 2014 11:08:26 +0000
-Message-ID: <3801.closed.1409137706@nixpkgs.nixlore.dev>
-In-Reply-To: <3801@nixpkgs.nixlore.dev>
-References: <3801@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add BOSSA.
+Date: Wed, 27 Aug 2014 11:12:25 +0000
+Message-ID: <3809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3801
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3809
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+BOSSA is a flash programming utility for Atmel's SAM family of flash-based ARM microcontrollers. The motivation behind
+BOSSA is to create a simple, easy-to-use, open source utility to replace Atmel's SAM-BA software. BOSSA is an acronym
+for Basic Open Source SAM-BA Application to reflect that goal.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3809
+base-commit: ac90177cb1f793c7f05b7c3fb33f0bc08bb1334f
