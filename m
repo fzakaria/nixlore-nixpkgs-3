@@ -1,33 +1,31 @@
 From: "Danny Wilson" <danny@decube.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/28] Use the nix provided shell.
-Date: Wed, 27 Aug 2014 14:48:36 +0000
-Message-ID: <3816.patch.dfd78b2040f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/28] SmartOS: Fix w3m build
+Date: Wed, 27 Aug 2014 14:48:37 +0000
+Message-ID: <3816.patch.de53db9e8a33@nixpkgs.nixlore.dev>
 In-Reply-To: <3816@nixpkgs.nixlore.dev>
 References: <3816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3816/commits/dfd78b2040f0e40d92e1863c8485c39663175412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3816/commits/de53db9e8a334c8ccdcd3a0062ba36f1c3b2f7e0
 X-GitHub-Login: vizanto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is guaranteed to be bash, SmartOS has ksh by
- default and doesn't work.
 ---
- pkgs/build-support/fetchgit/builder.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/networking/browsers/w3m/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/build-support/fetchgit/builder.sh b/pkgs/build-support/fetchgit/builder.sh
-index 9050cce6ee8f..2149d8336250 100644
---- a/pkgs/build-support/fetchgit/builder.sh
-+++ b/pkgs/build-support/fetchgit/builder.sh
-@@ -6,7 +6,7 @@ source $stdenv/setup
+diff --git a/pkgs/applications/networking/browsers/w3m/default.nix b/pkgs/applications/networking/browsers/w3m/default.nix
+index 5f046f7b7328..e1ad9c502b58 100644
+--- a/pkgs/applications/networking/browsers/w3m/default.nix
++++ b/pkgs/applications/networking/browsers/w3m/default.nix
+@@ -19,6 +19,8 @@ stdenv.mkDerivation rec {
+     sha256 = "1qx9f0kprf92r1wxl3sacykla0g04qsi0idypzz24b7xy9ix5579";
+   };
  
- header "exporting $url (rev $rev) into $out"
- 
--$fetcher --builder --url "$url" --out "$out" --rev "$rev" \
-+$SHELL $fetcher --builder --url "$url" --out "$out" --rev "$rev" \
-   ${leaveDotGit:+--leave-dotGit} \
-   ${fetchSubmodules:+--fetch-submodules}
- 
++  NIX_LDFLAGS = "-lsocket -lnsl";
++
+   patches = [ ./glibc214.patch ]
+     # Patch for the newer unstable boehm-gc 7.2alpha. Not all platforms use that
+     # alpha. At the time of writing this, boehm-gc-7.1 is the last stable.
