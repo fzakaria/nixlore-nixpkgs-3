@@ -1,63 +1,88 @@
 From: "Danny Wilson" <danny@decube.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/28] GCC 4.8 compiles on Illumos.
-Date: Wed, 27 Aug 2014 14:48:40 +0000
-Message-ID: <3816.patch.4e8ff4e81ca6@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/28] Update coreutils to version 8.22
+Date: Wed, 27 Aug 2014 14:48:41 +0000
+Message-ID: <3816.patch.12277461511b@nixpkgs.nixlore.dev>
 In-Reply-To: <3816@nixpkgs.nixlore.dev>
 References: <3816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3816/commits/4e8ff4e81ca625942f14f3258c642912686fec6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3816/commits/12277461511bafb13bc6ee644df61fbcc2d5bb12
 X-GitHub-Login: vizanto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Disable profiled bootstrap.
-- Add illumos meta platform.
+Patch seems no longer required.
 ---
- lib/platforms.nix                              | 5 +++--
- pkgs/development/compilers/gcc/4.8/default.nix | 1 +
- pkgs/top-level/all-packages.nix                | 2 +-
- 3 files changed, 5 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/coreutils/default.nix    |  5 ++-
+ pkgs/tools/misc/coreutils/help2man.patch | 40 ------------------------
+ 2 files changed, 2 insertions(+), 43 deletions(-)
+ delete mode 100644 pkgs/tools/misc/coreutils/help2man.patch
 
-diff --git a/lib/platforms.nix b/lib/platforms.nix
-index 067670c6b3e7..609acd989af1 100644
---- a/lib/platforms.nix
-+++ b/lib/platforms.nix
-@@ -8,8 +8,9 @@ rec {
-   openbsd = ["i686-openbsd" "x86_64-openbsd"];
-   netbsd = ["i686-netbsd" "x86_64-netbsd"];
-   cygwin = ["i686-cygwin" "x86_64-cygwin"];
--  unix = linux ++ darwin ++ freebsd ++ openbsd;
--  all = linux ++ darwin ++ cygwin ++ freebsd ++ openbsd;
-+  illumos = ["x86_64-solaris"];
-+  unix = linux ++ darwin ++ freebsd ++ openbsd ++ netbsd ++ illumos;
-+  all = linux ++ darwin ++ cygwin ++ freebsd ++ openbsd ++ netbsd ++ illumos;
-   none = [];
-   allBut = platforms: lists.filter (x: !(builtins.elem x platforms)) all;
-   mesaPlatforms = ["i686-linux" "x86_64-linux" "x86_64-darwin" "armv5tel-linux" "armv6l-linux"];
-diff --git a/pkgs/development/compilers/gcc/4.8/default.nix b/pkgs/development/compilers/gcc/4.8/default.nix
-index 7985b445ae06..99006eeaaeb7 100644
---- a/pkgs/development/compilers/gcc/4.8/default.nix
-+++ b/pkgs/development/compilers/gcc/4.8/default.nix
-@@ -527,6 +527,7 @@ stdenv.mkDerivation ({
-     platforms =
-       stdenv.lib.platforms.linux ++
-       stdenv.lib.platforms.freebsd ++
-+      stdenv.lib.platforms.illumos ++
-       optionals (langAda == false) stdenv.lib.platforms.darwin;
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a8fe9ebf5922..f739f7121851 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2775,7 +2775,7 @@ let
-     inherit noSysDirs;
+diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
+index 881b7a38b09d..49c689e1cceb 100644
+--- a/pkgs/tools/misc/coreutils/default.nix
++++ b/pkgs/tools/misc/coreutils/default.nix
+@@ -11,14 +11,13 @@ with { inherit (stdenv.lib) optional optionals optionalString optionalAttrs; };
  
-     # PGO seems to speed up compilation by gcc by ~10%, see #445 discussion
--    profiledCompiler = with stdenv; (!isDarwin && (isi686 || isx86_64));
-+    profiledCompiler = with stdenv; (!isSunOS && !isDarwin && (isi686 || isx86_64));
+ let
+   self = stdenv.mkDerivation (rec {
+-    name = "coreutils-8.21";
++    name = "coreutils-8.22";
  
-     # When building `gcc.crossDrv' (a "Canadian cross", with host == target
-     # and host != build), `cross' must be null but the cross-libc must still
+     src = fetchurl {
+       url = "mirror://gnu/coreutils/${name}.tar.xz";
+-      sha256 = "064f512185iysqqcvhnhaf3bfmzrvcgs7n405qsyp99zmfyl9amd";
++      sha256 = "04hjzzv434fb8ak3hh3dyhdvg3hqjjwvjmjxqzk1gh2jh6cr8gjv";
+     };
+ 
+-    patches = [ ./help2man.patch ];
+ 
+     nativeBuildInputs = [ perl ];
+     buildInputs = [ gmp ]
+diff --git a/pkgs/tools/misc/coreutils/help2man.patch b/pkgs/tools/misc/coreutils/help2man.patch
+deleted file mode 100644
+index 9f3cbaa40ff1..000000000000
+--- a/pkgs/tools/misc/coreutils/help2man.patch
++++ /dev/null
+@@ -1,40 +0,0 @@
+-Although the above man pages depend on src/md5sum.c as a shared
+-source, the build of the man pages directly requires their own
+-executables to exist.
+-
+-* man/local.mk (man/sha1sum.1): Change the dependency from
+-'src/md5sum' to 'src/sha1sum'.
+-(man/sha224sum.1): s/md5sum/sha224sum/
+-(man/sha256sum.1): s/md5sum/sha256sum/
+-(man/sha384sum.1): s/md5sum/sha384sum/
+-(man/sha512sum.1): s/md5sum/sha512sum/
+-
+-Reported by Pádraig Brady in
+-http://lists.gnu.org/archive/html/coreutils/2013-11/msg00006.html
+----
+- man/local.mk | 10 +++++-----
+- 1 file changed, 5 insertions(+), 5 deletions(-)
+-
+-diff --git a/man/local.mk b/man/local.mk
+-index 266b780..45dbcb9 100644
+---- a/man/local.mk
+-+++ b/man/local.mk
+-@@ -131,11 +131,11 @@ man/rm.1:        src/rm
+- man/rmdir.1:     src/rmdir
+- man/runcon.1:    src/runcon
+- man/seq.1:       src/seq
+--man/sha1sum.1:   src/md5sum
+--man/sha224sum.1: src/md5sum
+--man/sha256sum.1: src/md5sum
+--man/sha384sum.1: src/md5sum
+--man/sha512sum.1: src/md5sum
+-+man/sha1sum.1:   src/sha1sum
+-+man/sha224sum.1: src/sha224sum
+-+man/sha256sum.1: src/sha256sum
+-+man/sha384sum.1: src/sha384sum
+-+man/sha512sum.1: src/sha512sum
+- man/shred.1:     src/shred
+- man/shuf.1:      src/shuf
+- man/sleep.1:     src/sleep
+--- 
+-1.8.3.1
