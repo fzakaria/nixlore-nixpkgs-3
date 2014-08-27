@@ -1,123 +1,40 @@
 From: "Danny Wilson" <danny@decube.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/28] Add Oracle JDK 7 for Illumos
-Date: Wed, 27 Aug 2014 14:48:53 +0000
-Message-ID: <3816.patch.ce5bf07952f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/28] SmartOS: Make pkgconfig use proper i18n.
+Date: Wed, 27 Aug 2014 14:48:54 +0000
+Message-ID: <3816.patch.ce2cb317cd44@nixpkgs.nixlore.dev>
 In-Reply-To: <3816@nixpkgs.nixlore.dev>
 References: <3816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3816/commits/ce5bf07952f3db209e3aab33e993be1bbf0ab240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3816/commits/ce2cb317cd445117b73a768b9cfe0f2f991149b5
 X-GitHub-Login: vizanto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/jdk/jdk7-solaris.nix            | 77 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  8 +-
- 2 files changed, 83 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/development/compilers/jdk/jdk7-solaris.nix
+ pkgs/development/tools/misc/pkgconfig/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/jdk/jdk7-solaris.nix b/pkgs/development/compilers/jdk/jdk7-solaris.nix
-new file mode 100644
-index 000000000000..d7a1d2cb62d9
---- /dev/null
-+++ b/pkgs/development/compilers/jdk/jdk7-solaris.nix
-@@ -0,0 +1,77 @@
-+{ swingSupport ? false
-+, stdenv
-+, fetchurl
-+, unzip
-+, xlibs ? null
-+, installjdk ? true
-+}:
-+
-+assert swingSupport -> xlibs != null;
-+
-+let
-+
-+  /**
-+   * The JRE libraries are in directories that depend on the CPU.
-+   */
-+  architecture =
-+    if stdenv.system == "i686-solaris" then
-+      "i386"
-+    else if stdenv.system == "x86_64-solaris" then
-+      "amd64"
-+    else
-+      abort "this JDK requires i686-solaris or x86_64 solaris";
-+
-+  update = "60";
-+
-+  build = "15";
-+
-+  # Find new versions at: http://jdk7.java.net/download.html
-+  x86 = fetchurl {
-+    url = http://www.java.net/download/jdk7u60/archive/b15/binaries/jdk-7u60-ea-bin-b15-solaris-i586-16_apr_2014.tar.gz;
-+    md5 = "aa77eb47ce7a1bc5940eb141d99b0d58";
-+  };
-+
-+  amd64 = fetchurl {
-+    url = http://www.java.net/download/jdk7u60/archive/b15/binaries/jdk-7u60-ea-bin-b15-solaris-x64-16_apr_2014.tar.gz;
-+    md5 = "c6b5370fed79bf0ebd445a22e8f7b846";
-+  };
-+
-+in
-+
-+stdenv.mkDerivation {
-+  name = "j${if installjdk then "dk" else "re"}-7u${update}b${build}";
-+
-+  srcs = [x86] ++ stdenv.lib.optional (stdenv.system == "x86_64-solaris") amd64;
-+
-+  /**
-+   * If jdk5 is added, make sure to use the original construct script.
-+   * This copy removes references to kinit, klist, ktab, which seem to be
-+   * gone in jdk6.
-+   */
-+
-+  buildInputs = [unzip];
-+
-+  installPhase = ''
-+    # Remove junk
-+    rm -f  *.zip
-+    mkdir -p $out
-+    cp -av * $out
-+  '';
-+
-+  dontStrip = true;
-+
-+  /**
-+   * libXt is only needed on amd64
-+   */
-+  libraries =
-+    [stdenv.gcc.libc] ++
-+    (if swingSupport then [xlibs.libX11 xlibs.libXext xlibs.libXtst xlibs.libXi xlibs.libXp xlibs.libXt] else []);
-+
-+  inherit swingSupport architecture;
-+  libX11 = (if swingSupport then xlibs.libX11 else null);
-+
-+  mozillaPlugin = if installjdk then "/jre/lib/${architecture}/plugins" else "/lib/${architecture}/plugins";
-+
-+  meta.license = "unfree";
-+  meta.platforms = stdenv.lib.platforms.illumos;
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d864e1800be7..700426448146 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3058,9 +3058,13 @@ let
-     then pkgs.openjre
-     else pkgs.oraclejre;
+diff --git a/pkgs/development/tools/misc/pkgconfig/default.nix b/pkgs/development/tools/misc/pkgconfig/default.nix
+index 2ce1fd7b6e4d..f8f2636fb1d2 100644
+--- a/pkgs/development/tools/misc/pkgconfig/default.nix
++++ b/pkgs/development/tools/misc/pkgconfig/default.nix
+@@ -1,4 +1,4 @@
+-{stdenv, fetchurl, automake, vanilla ? false}:
++{stdenv, fetchurl, automake, libiconv, vanilla ? false}:
  
--  oraclejdk = pkgs.jdkdistro true false;
-+  oraclejdk = if !stdenv.isSunOS
-+    then pkgs.jdkdistro true false
-+    else pkgs.oraclejdk7;
+ stdenv.mkDerivation (rec {
+   name = "pkg-config-0.28";
+@@ -10,7 +10,10 @@ stdenv.mkDerivation (rec {
+     sha256 = "0igqq5m204w71m11y0nipbdf5apx87hwfll6axs12hn4dqfb6vkb";
+   };
  
--  oraclejdk7 = pkgs.oraclejdk7distro true false;
-+  oraclejdk7 = if !stdenv.isSunOS
-+    then pkgs.oraclejdk7distro true false
-+    else (callPackage ../development/compilers/jdk/jdk7-solaris.nix { });
+-  configureFlags = [ "--with-internal-glib" ];
++  buildInputs = stdenv.lib.optional (stdenv.isSunOS) libiconv;
++
++  configureFlags = [ "--with-internal-glib" ]
++    ++ stdenv.lib.optional (stdenv.isSunOS) "--with-libiconv=gnu";
  
-   oraclejdk8 = pkgs.oraclejdk8distro true false;
- 
+   patches = if vanilla then [] else [
+     # Process Requires.private properly, see
