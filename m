@@ -1,8 +1,8 @@
 From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Add "emulateWheel" option for trackpoint configuration
-Date: Wed, 27 Aug 2014 11:50:15 +0000
-Message-ID: <3558.reopened.1409140215@nixpkgs.nixlore.dev>
+Date: Wed, 27 Aug 2014 11:50:26 +0000
+Message-ID: <3558.merged.1409140226@nixpkgs.nixlore.dev>
 In-Reply-To: <3558@nixpkgs.nixlore.dev>
 References: <3558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as fd52ebd16010d55db5189ce6485beaf55d796cfb.
