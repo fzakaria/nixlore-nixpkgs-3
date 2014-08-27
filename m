@@ -1,13 +1,13 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add "emulateWheel" option for trackpoint configuration
-Date: Wed, 27 Aug 2014 11:50:11 +0000
-Message-ID: <3558.closed.1409140211@nixpkgs.nixlore.dev>
-In-Reply-To: <3558@nixpkgs.nixlore.dev>
-References: <3558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskell: hakyll, github, dns updates (fixes hakyll)
+Date: Wed, 27 Aug 2014 11:50:12 +0000
+Message-ID: <3810.closed.1409140212@nixpkgs.nixlore.dev>
+In-Reply-To: <3810@nixpkgs.nixlore.dev>
+References: <3810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3558
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3810
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
