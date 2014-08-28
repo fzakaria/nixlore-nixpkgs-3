@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "madjar" <madjar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add oxygen-gtk3.
-Date: Thu, 28 Aug 2014 13:03:35 +0000
-Message-ID: <3829.c53716167@nixpkgs.nixlore.dev>
-In-Reply-To: <3829@nixpkgs.nixlore.dev>
-References: <3829@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rabbitmq-server: updated to 3.3.5
+Date: Thu, 28 Aug 2014 15:36:55 +0000
+Message-ID: <3830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3829#issuecomment-53716167
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3830
+X-GitHub-Login: madjar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In older nix versions "-" wasn't supported. Now it's preferred to use "-".
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3830
+base-commit: b722b4c90f794f880e998b0d237c804a1a96ef51
