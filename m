@@ -1,15 +1,15 @@
-From: "svenkeidel" <svenkeidel@users.noreply.github.com>
+From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] added package for pipelight
-Date: Thu, 28 Aug 2014 09:54:33 +0000
-Message-ID: <3388.c53698233@nixpkgs.nixlore.dev>
-In-Reply-To: <3388@nixpkgs.nixlore.dev>
-References: <3388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Remove non-cpufreq_* modules since they are loaded by udev
+Date: Thu, 28 Aug 2014 15:20:07 +0000
+Message-ID: <3267.c53735623@nixpkgs.nixlore.dev>
+In-Reply-To: <3267@nixpkgs.nixlore.dev>
+References: <3267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3388#issuecomment-53698233
-X-GitHub-Login: svenkeidel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3267#issuecomment-53735623
+X-GitHub-Login: Mathnerd314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a good idea, but I don't know how to do that. Can you point me to an example of how to pin a version?
+Anyone? This is now over a month old...
