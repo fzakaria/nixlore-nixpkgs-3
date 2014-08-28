@@ -1,15 +1,15 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Fully declarative modules
-Date: Wed, 27 Aug 2014 08:16:45 +0000
-Message-ID: <2563.c53539391@nixpkgs.nixlore.dev>
-In-Reply-To: <2563@nixpkgs.nixlore.dev>
-References: <2563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Simple nixos module to enable configuration of freetds
+Date: Thu, 28 Aug 2014 20:38:23 +0000
+Message-ID: <3047.merged.1409258303@nixpkgs.nixlore.dev>
+In-Reply-To: <3047@nixpkgs.nixlore.dev>
+References: <3047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2563#issuecomment-53539391
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3047
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For what it's worth: these seem like nice additions and would be a shame to throw away.
+Merged into master as 0036f4d79294925c3f8103f754f249c79503f571.
