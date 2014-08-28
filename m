@@ -1,17 +1,15 @@
-From: "manpages" <manpages@users.noreply.github.com>
+From: "svenkeidel" <svenkeidel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cjdns declarative configuration
-Date: Thu, 28 Aug 2014 05:50:31 +0000
-Message-ID: <3241.c53676316@nixpkgs.nixlore.dev>
-In-Reply-To: <3241@nixpkgs.nixlore.dev>
-References: <3241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] added package for pipelight
+Date: Thu, 28 Aug 2014 08:19:21 +0000
+Message-ID: <3388.c53686598@nixpkgs.nixlore.dev>
+In-Reply-To: <3388@nixpkgs.nixlore.dev>
+References: <3388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3241#issuecomment-53676316
-X-GitHub-Login: manpages
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3388#issuecomment-53686598
+X-GitHub-Login: svenkeidel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1:
-I have reviewed the logic, nothing shady in makekey.c, the keys get regenerated only if those are missing from the filesystem.
-This should be merged if it works on latest nixos (didn't test it).
+`wineUnstable` updated its version and the pipelight package depends on the version string to pick the tag in the wine patches repository.
