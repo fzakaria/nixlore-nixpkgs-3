@@ -1,15 +1,15 @@
 From: "svenkeidel" <svenkeidel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpodder: Update to 3.8.0
-Date: Thu, 28 Aug 2014 09:27:28 +0000
-Message-ID: <3486.c53694264@nixpkgs.nixlore.dev>
-In-Reply-To: <3486@nixpkgs.nixlore.dev>
-References: <3486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] added package for pipelight
+Date: Thu, 28 Aug 2014 09:54:33 +0000
+Message-ID: <3388.c53698233@nixpkgs.nixlore.dev>
+In-Reply-To: <3388@nixpkgs.nixlore.dev>
+References: <3388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3486#issuecomment-53694264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3388#issuecomment-53698233
 X-GitHub-Login: svenkeidel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I worked around the `wrapPythonPrograms` script by cleaning up the executable afterwards. It should work now.
+This is a good idea, but I don't know how to do that. Can you point me to an example of how to pin a version?
