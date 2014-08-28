@@ -1,17 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "svenkeidel" <svenkeidel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] added package for pipelight
-Date: Thu, 28 Aug 2014 08:51:34 +0000
-Message-ID: <3388.c53689402@nixpkgs.nixlore.dev>
-In-Reply-To: <3388@nixpkgs.nixlore.dev>
-References: <3388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpodder: Update to 3.8.0
+Date: Thu, 28 Aug 2014 09:27:28 +0000
+Message-ID: <3486.c53694264@nixpkgs.nixlore.dev>
+In-Reply-To: <3486@nixpkgs.nixlore.dev>
+References: <3486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3388#issuecomment-53689402
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3486#issuecomment-53694264
+X-GitHub-Login: svenkeidel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe pin the version then (i.e. have a wineUnstable version for 
-pipelight that gets updated in sync with pipelight instead of targeting
-the freshest Wine)?
+I worked around the `wrapPythonPrograms` script by cleaning up the executable afterwards. It should work now.
