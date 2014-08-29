@@ -1,16 +1,17 @@
-From: "pikajude" <pikajude@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: "Cannot compare values of different types" for environment.etc.subgid
-Date: Fri, 29 Aug 2014 01:24:42 +0000
-Message-ID: <3844@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add patch to fix 3.17 build breakage
+Date: Fri, 29 Aug 2014 03:14:32 +0000
+Message-ID: <3845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3844
-X-GitHub-Login: pikajude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3845
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Caused by #3100, specifically https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/config/users-groups.nix#L340. If the user has no uid, sortOn will abort. I'm not sure if a user not having a uid is valid, but I can do it easily just by declaring `users.extraUsers = { name = "znc"; }` (which I do in my nixops expression).
+Unfortunately now it breaks in a different way, but it's a little closer to working!
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/3844
+GitHub: https://github.com/NixOS/nixpkgs/pull/3845
+base-commit: 844fd2553efb791197ca0cb9078cbcc4f441919f
