@@ -1,287 +1,290 @@
 From: "Nicolas Pierron" <nicolas.b.pierron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] Remove useless use of undocumented submodules.
-Date: Fri, 29 Aug 2014 16:30:51 +0000
-Message-ID: <3864.patch.43e52ef00177@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] Remove useless use of optionSet.
+Date: Fri, 29 Aug 2014 16:30:52 +0000
+Message-ID: <3864.patch.8c19690d99af@nixpkgs.nixlore.dev>
 In-Reply-To: <3864@nixpkgs.nixlore.dev>
 References: <3864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3864/commits/43e52ef0017790d303db0758edb52c46ab6f545a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3864/commits/8c19690d99af8e25a58ce1a96ffda74340b88700
 X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/nsd.nix | 241 ++++++++++------------
- 1 file changed, 108 insertions(+), 133 deletions(-)
+ nixos/modules/services/networking/znc.nix | 174 +++++++++++-----------
+ nixos/modules/system/boot/luksroot.nix    |  67 ++++-----
+ 2 files changed, 117 insertions(+), 124 deletions(-)
 
-diff --git a/nixos/modules/services/networking/nsd.nix b/nixos/modules/services/networking/nsd.nix
-index db8cb1228719..cacd52f130fb 100644
---- a/nixos/modules/services/networking/nsd.nix
-+++ b/nixos/modules/services/networking/nsd.nix
-@@ -456,156 +456,131 @@ in
-       };
+diff --git a/nixos/modules/services/networking/znc.nix b/nixos/modules/services/networking/znc.nix
+index 2aa63c6e7dfb..5aed20ee3e0b 100644
+--- a/nixos/modules/services/networking/znc.nix
++++ b/nixos/modules/services/networking/znc.nix
+@@ -25,85 +25,6 @@ let
+     paths = cfg.modulePackages;
+   };
  
- 
--      ratelimit = mkOption {
--        type = types.submodule (
--          { options, ... }:
--          { options = {
--
--              enable = mkOption {
--                type        = types.bool;
--                default     = false;
--                description = ''
--                  Enable ratelimit capabilities.
--                '';
--              };
--
--              size = mkOption {
--                type        = types.int;
--                default     = 1000000;
--                description = ''
--                  Size of the hashtable. More buckets use more memory but lower
--                  the chance of hash hash collisions.
--                '';
--              };
-+      ratelimit = {
-+        enable = mkOption {
-+          type        = types.bool;
-+          default     = false;
-+          description = ''
-+            Enable ratelimit capabilities.
-+          '';
-+        };
- 
--              ratelimit = mkOption {
--                type        = types.int;
--                default     = 200;
--                description = ''
--                  Max qps allowed from any query source.
--                  0 means unlimited. With an verbosity of 2 blocked and
--                  unblocked subnets will be logged.
--                '';
--              };
-+        size = mkOption {
-+          type        = types.int;
-+          default     = 1000000;
-+          description = ''
-+            Size of the hashtable. More buckets use more memory but lower
-+            the chance of hash hash collisions.
-+          '';
-+        };
- 
--              whitelistRatelimit = mkOption {
--                type        = types.int;
--                default     = 2000;
--                description = ''
--                  Max qps allowed from whitelisted sources.
--                  0 means unlimited. Set the rrl-whitelist option for specific
--                  queries to apply this limit instead of the default to them.
--                '';
--              };
-+        ratelimit = mkOption {
-+          type        = types.int;
-+          default     = 200;
-+          description = ''
-+            Max qps allowed from any query source.
-+            0 means unlimited. With an verbosity of 2 blocked and
-+            unblocked subnets will be logged.
-+          '';
-+        };
- 
--              slip = mkOption {
--                type        = types.nullOr types.int;
--                default     = null;
--                description = ''
--                  Number of packets that get discarded before replying a SLIP response.
--                  0 disables SLIP responses. 1 will make every response a SLIP response.
--                '';
--              };
-+        whitelistRatelimit = mkOption {
-+          type        = types.int;
-+          default     = 2000;
-+          description = ''
-+            Max qps allowed from whitelisted sources.
-+            0 means unlimited. Set the rrl-whitelist option for specific
-+            queries to apply this limit instead of the default to them.
-+          '';
-+        };
- 
--              ipv4PrefixLength = mkOption {
--                type        = types.nullOr types.int;
--                default     = null;
--                description = ''
--                  IPv4 prefix length. Addresses are grouped by netblock.
--                '';
--              };
-+        slip = mkOption {
-+          type        = types.nullOr types.int;
-+          default     = null;
-+          description = ''
-+            Number of packets that get discarded before replying a SLIP response.
-+            0 disables SLIP responses. 1 will make every response a SLIP response.
-+          '';
-+        };
- 
--              ipv6PrefixLength = mkOption {
--                type        = types.nullOr types.int;
--                default     = null;
--                description = ''
--                  IPv6 prefix length. Addresses are grouped by netblock.
--                '';
--              };
-+        ipv4PrefixLength = mkOption {
-+          type        = types.nullOr types.int;
-+          default     = null;
-+          description = ''
-+            IPv4 prefix length. Addresses are grouped by netblock.
-+          '';
-+        };
- 
--            };
--          });
--        default = {
-+        ipv6PrefixLength = mkOption {
-+          type        = types.nullOr types.int;
-+          default     = null;
-+          description = ''
-+            IPv6 prefix length. Addresses are grouped by netblock.
-+          '';
-         };
--        example = {};
+-  confOptions = { ... }: {
+-    options = {
+-      modules = mkOption {
+-        type = types.listOf types.string;
+-        default = [ "partyline" "webadmin" "adminlog" "log" ];
+-        example = [ "partyline" "webadmin" "adminlog" "log" ];
 -        description = ''
+-          A list of modules to include in the `znc.conf` file.
 -        '';
+-      };
+-
+-      userModules = mkOption {
+-        type = types.listOf types.string;
+-        default = [ ];
+-        example = [ "fish" "push" ];
+-        description = ''
+-          A list of user modules to include in the `znc.conf` file.
+-        '';
+-      };
+-
+-      userName = mkOption {
+-        default = defaultUserName;
+-        example = "johntron";
+-        type = types.string;
+-        description = ''
+-          The user name to use when generating the `znc.conf` file.
+-          This is the user name used by the user logging into the ZNC web admin. 
+-        '';
+-      };
+-
+-      nick = mkOption {
+-        default = "znc-user";
+-        example = "john";
+-        type = types.string;
+-        description = ''
+-          The IRC nick to use when generating the `znc.conf` file.
+-        '';
+-      };
+-
+-      passBlock = mkOption {
+-        default = defaultPassBlock;
+-        example = "Must be the block generated by the `znc --makepass` command.";
+-        type = types.string;
+-        description = ''
+-          The pass block to use when generating the `znc.conf` file.
+-          This is the password used by the user logging into the ZNC web admin.
+-          This is the block generated by the `znc --makepass` command.
+-          !!! If not specified, please change this after starting the service. !!!
+-        '';
+-      };
+-
+-      port = mkOption {
+-        default = 5000;
+-        example = 5000;
+-        type = types.int;
+-        description = ''
+-          Specifies the port on which to listen.
+-        '';
+-      };
+- 
+-      useSSL = mkOption {
+-        default = true;
+-        example = true;
+-        type = types.bool;
+-        description = ''
+-          Indicates whether the ZNC server should use SSL when listening on the specified port.
+-        '';
+-      };
+-
+-      extraZncConf = mkOption {
+-        default = "";
+-        type = types.lines;
+-        description = ''
+-          Extra config to `znc.conf` file
+-        '';
+-      };
+-    };
+-  };
+-
+   # Keep znc.conf in nix store, then symlink or copy into `dataDir`, depending on `mutable`.
+   mkZncConf = confOpts: ''
+     // Also check http://en.znc.in/wiki/Configuration
+@@ -211,18 +132,91 @@ in
+         '';
        };
  
- 
--      remoteControl = mkOption {
--        type = types.submodule (
--          { config, options, ... }:
--          { options = {
--
--              enable = mkOption {
--                type        = types.bool;
--                default     = false;
--                description = ''
--                  Wheter to enable remote control via nsd-control(8).
--                '';
--              };
--
--              interfaces = mkOption {
--                type        = types.listOf types.str;
--                default     = [ "127.0.0.1" "::1" ];
--                description = ''
--                  Which interfaces NSD should bind to for remote control.
--                '';
--              };
--
--              port = mkOption {
--                type        = types.int;
--                default     = 8952;
--                description = ''
--                  Port number for remote control operations (uses TLS over TCP).
--                '';
--              };
-+      remoteControl = {
-+        enable = mkOption {
-+          type        = types.bool;
-+          default     = false;
+-      confOptions = mkOption {
+-        default = {};
+-        example = {
+-          modules = [ "log" ];
+-          userName = "john";
+-          nick = "johntron";
++      /* TODO: add to the documentation of the current module:
++
++         Values to use when creating a `znc.conf` file.
++
++           confOptions = {
++             modules = [ "log" ];
++             userName = "john";
++             nick = "johntron";
++           };
++      */
++      confOptions = {
++        modules = mkOption {
++          type = types.listOf types.string;
++          default = [ "partyline" "webadmin" "adminlog" "log" ];
++          example = [ "partyline" "webadmin" "adminlog" "log" ];
 +          description = ''
-+            Wheter to enable remote control via nsd-control(8).
++            A list of modules to include in the `znc.conf` file.
 +          '';
 +        };
- 
--              serverKeyFile = mkOption {
--                type        = types.path;
--                default     = "/etc/nsd/nsd_server.key";
--                description = ''
--                  Path to the server private key, which is used by the server
--                  but not by nsd-control. This file is generated by nsd-control-setup.
--                '';
--              };
-+        interfaces = mkOption {
-+          type        = types.listOf types.str;
-+          default     = [ "127.0.0.1" "::1" ];
++
++        userModules = mkOption {
++          type = types.listOf types.string;
++          default = [ ];
++          example = [ "fish" "push" ];
 +          description = ''
-+            Which interfaces NSD should bind to for remote control.
++            A list of user modules to include in the `znc.conf` file.
 +          '';
 +        };
- 
--              serverCertFile = mkOption {
--                type        = types.path;
--                default     = "/etc/nsd/nsd_server.pem";
--                description = ''
--                  Path to the server self signed certificate, which is used by the server
--                  but and by nsd-control. This file is generated by nsd-control-setup.
--                '';
--              };
++
++        userName = mkOption {
++          default = defaultUserName;
++          example = "johntron";
++          type = types.string;
++          description = ''
++            The user name to use when generating the `znc.conf` file.
++            This is the user name used by the user logging into the ZNC web admin.
++          '';
++        };
++
++        nick = mkOption {
++          default = "znc-user";
++          example = "john";
++          type = types.string;
++          description = ''
++            The IRC nick to use when generating the `znc.conf` file.
++          '';
++        };
++
++        passBlock = mkOption {
++          default = defaultPassBlock;
++          example = "Must be the block generated by the `znc --makepass` command.";
++          type = types.string;
++          description = ''
++            The pass block to use when generating the `znc.conf` file.
++            This is the password used by the user logging into the ZNC web admin.
++            This is the block generated by the `znc --makepass` command.
++            !!! If not specified, please change this after starting the service. !!!
++          '';
++        };
++
 +        port = mkOption {
-+          type        = types.int;
-+          default     = 8952;
++          default = 5000;
++          example = 5000;
++          type = types.int;
 +          description = ''
-+            Port number for remote control operations (uses TLS over TCP).
++            Specifies the port on which to listen.
 +          '';
 +        };
- 
--              controlKeyFile = mkOption {
--                type        = types.path;
--                default     = "/etc/nsd/nsd_control.key";
--                description = ''
--                  Path to the client private key, which is used by nsd-control
--                  but not by the server. This file is generated by nsd-control-setup.
--                '';
--              };
-+        serverKeyFile = mkOption {
-+          type        = types.path;
-+          default     = "/etc/nsd/nsd_server.key";
++
++        useSSL = mkOption {
++          default = true;
++          example = true;
++          type = types.bool;
 +          description = ''
-+            Path to the server private key, which is used by the server
-+            but not by nsd-control. This file is generated by nsd-control-setup.
++            Indicates whether the ZNC server should use SSL when listening on the specified port.
 +          '';
 +        };
- 
--              controlCertFile = mkOption {
--                type        = types.path;
--                default     = "/etc/nsd/nsd_control.pem";
--                description = ''
--                  Path to the client certificate signed with the server certificate.
--                  This file is used by nsd-control and generated by nsd-control-setup.
--                '';
--              };
-+        serverCertFile = mkOption {
-+          type        = types.path;
-+          default     = "/etc/nsd/nsd_server.pem";
++
++        extraZncConf = mkOption {
++          default = "";
++          type = types.lines;
 +          description = ''
-+            Path to the server self signed certificate, which is used by the server
-+            but and by nsd-control. This file is generated by nsd-control-setup.
-+          '';
-+        };
- 
--            };
-+        controlKeyFile = mkOption {
-+          type        = types.path;
-+          default     = "/etc/nsd/nsd_control.key";
-+          description = ''
-+            Path to the client private key, which is used by nsd-control
-+            but not by the server. This file is generated by nsd-control-setup.
-+          '';
-+        };
- 
--          });
--        default = {
-+        controlCertFile = mkOption {
-+          type        = types.path;
-+          default     = "/etc/nsd/nsd_control.pem";
-+          description = ''
-+            Path to the client certificate signed with the server certificate.
-+            This file is used by nsd-control and generated by nsd-control-setup.
++            Extra config to `znc.conf` file
 +          '';
          };
--        example = {};
+-        type = types.optionSet;
 -        description = ''
+-          Values to use when creating a `znc.conf` file.
 -        '';
+-        options = confOptions; 
        };
  
+       modulePackages = mkOption {
+diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
+index 68392e3cfe25..70ff1d588a36 100644
+--- a/nixos/modules/system/boot/luksroot.nix
++++ b/nixos/modules/system/boot/luksroot.nix
+@@ -342,40 +342,39 @@ in
+               description = "Path where the ramfs used to update the LUKS key will be mounted in stage-1";
+             };
  
+-            storage = mkOption {
+-              type = types.optionSet;
+-              description = "Options related to the storing the salt";
+-
+-              options = {
+-                device = mkOption {
+-                  default = "/dev/sda1";
+-                  type = types.path;
+-                  description = ''
+-                    An unencrypted device that will temporarily be mounted in stage-1.
+-                    Must contain the current salt to create the challenge for this LUKS device.
+-                  '';
+-                };
+-
+-                fsType = mkOption {
+-                  default = "vfat";
+-                  type = types.string;
+-                  description = "The filesystem of the unencrypted device";
+-                };
+-
+-                mountPoint = mkOption {
+-                  default = "/crypt-storage";
+-                  type = types.string;
+-                  description = "Path where the unencrypted device will be mounted in stage-1";
+-                };
+-
+-                path = mkOption {
+-                  default = "/crypt-storage/default";
+-                  type = types.string;
+-                  description = ''
+-                    Absolute path of the salt on the unencrypted device with
+-                    that device's root directory as "/".
+-                  '';
+-                };
++            /* TODO: Add to the documentation of the current module:
++
++               Options related to the storing the salt.
++            */
++            storage = {
++              device = mkOption {
++                default = "/dev/sda1";
++                type = types.path;
++                description = ''
++                  An unencrypted device that will temporarily be mounted in stage-1.
++                  Must contain the current salt to create the challenge for this LUKS device.
++                '';
++              };
++
++              fsType = mkOption {
++                default = "vfat";
++                type = types.string;
++                description = "The filesystem of the unencrypted device";
++              };
++
++              mountPoint = mkOption {
++                default = "/crypt-storage";
++                type = types.string;
++                description = "Path where the unencrypted device will be mounted in stage-1";
++              };
++
++              path = mkOption {
++                default = "/crypt-storage/default";
++                type = types.string;
++                description = ''
++                  Absolute path of the salt on the unencrypted device with
++                  that device's root directory as "/".
++                '';
+               };
+             };
+           };
