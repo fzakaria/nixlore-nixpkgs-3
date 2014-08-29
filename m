@@ -1,17 +1,25 @@
-From: "ruediger" <ruediger@users.noreply.github.com>
+From: "aragnon" <aragnon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdb: Update to 7.8 and include Guile support.
-Date: Fri, 29 Aug 2014 11:58:49 +0000
-Message-ID: <3683.c53866693@nixpkgs.nixlore.dev>
-In-Reply-To: <3683@nixpkgs.nixlore.dev>
-References: <3683@nixpkgs.nixlore.dev>
+Subject: docker version fails because daemon is not running
+Date: Fri, 29 Aug 2014 12:01:18 +0000
+Message-ID: <3853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3683#issuecomment-53866693
-X-GitHub-Login: ruediger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3853
+X-GitHub-Login: aragnon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-_ping_
+```
+$ docker version
+Client version: 1.1.2
+Client API version: 1.13
+Go version (client): go1.3
+Git commit (client): d84a070
+2014/08/29 13:55:53 Get http:///var/run/docker.sock/v1.13/version: dial unix /var/run/docker.sock: no such file or directory
+```
 
-/cc @nbp
+Docker installs, but how can one actually use it?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/3853
