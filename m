@@ -1,15 +1,17 @@
-From: "ruediger" <ruediger@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octave: Update to 3.8.2.
-Date: Fri, 29 Aug 2014 14:45:13 +0000
-Message-ID: <3859.c53885084@nixpkgs.nixlore.dev>
-In-Reply-To: <3859@nixpkgs.nixlore.dev>
-References: <3859@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] openblas: updates and other maintenance
+Date: Fri, 29 Aug 2014 15:09:44 +0000
+Message-ID: <3860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3859#issuecomment-53885084
-X-GitHub-Login: ruediger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3860
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also: Why is it marked as `platforms = with stdenv.lib.platforms; linux;`? It should work on many platforms including *BSD, Windows, OS X.
+This updates openblas to version 0.2.11, but retains versions 0.2.2 and 0.2.10, as julia is pinned to those versions. The `openblas` attribute points to the latest, though. I also added the config option `openblas.preferLocalBuild`, so those of us who prefer a locally-optimized build can get that instead. If you want to override the autodetected target, you can set `openblas.target`. Finally, I added myself as maintainer.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3860
+base-commit: ac73fbcda96d01b26c3be3eb87d718d5e9a0ef73
