@@ -1,15 +1,15 @@
-From: "rickynils" <rickynils@users.noreply.github.com>
+From: "errge" <errge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Made Mediawiki rewrite rules work for virtual hosts
-Date: Fri, 29 Aug 2014 12:23:06 +0000
-Message-ID: <3854.merged.1409314986@nixpkgs.nixlore.dev>
-In-Reply-To: <3854@nixpkgs.nixlore.dev>
-References: <3854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Small changes to the logic how stdenvLinux handles the gcc wrapper
+Date: Fri, 29 Aug 2014 12:40:57 +0000
+Message-ID: <3833.c53869993@nixpkgs.nixlore.dev>
+In-Reply-To: <3833@nixpkgs.nixlore.dev>
+References: <3833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3854
-X-GitHub-Login: rickynils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3833#issuecomment-53869993
+X-GitHub-Login: errge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aac781c0f6d36df35fe858a0468e1013b5dd0629.
+Fixed a typo in commit log and removed ppl from gcc dependencies in stage3.
