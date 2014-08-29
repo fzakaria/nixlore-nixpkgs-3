@@ -1,15 +1,19 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GHC compilation results are not deterministic
-Date: Fri, 29 Aug 2014 20:18:03 +0000
-Message-ID: <3851.c53925165@nixpkgs.nixlore.dev>
-In-Reply-To: <3851@nixpkgs.nixlore.dev>
-References: <3851@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dogecoin: autotools build factored out
+Date: Fri, 29 Aug 2014 20:46:08 +0000
+Message-ID: <3865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3851#issuecomment-53925165
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3865
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duh, I have never seen these errors before. This looks really bad. :-(
+Can't speak for terseness but I think this is an improvement.
+
+cc @offlinehacker
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3865
+base-commit: d43f1c86bdd6cc90d93f99005f18b725315ec1c8
