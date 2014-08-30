@@ -1,15 +1,21 @@
-From: "aristidb" <aristidb@users.noreply.github.com>
+From: "pmahoney" <pmahoney@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] full nixos inside docker
-Date: Sat, 30 Aug 2014 13:19:09 +0000
-Message-ID: <3779.c53958228@nixpkgs.nixlore.dev>
-In-Reply-To: <3779@nixpkgs.nixlore.dev>
-References: <3779@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dnsmasq: Replace deprecated ensureDir with mkdir.
+Date: Sat, 30 Aug 2014 14:22:17 +0000
+Message-ID: <3874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3779#issuecomment-53958228
-X-GitHub-Login: aristidb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3874
+X-GitHub-Login: pmahoney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-+1, I think this would be a nice way for new people to try out NixOS as well.
+Eliminates a warning during build
+
+```
+warning: ‘ensureDir’ is deprecated; use ‘mkdir’ instead
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3874
+base-commit: 032e93b9ab80bfb47b2ebc34bda438857d416499
