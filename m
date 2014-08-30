@@ -1,56 +1,57 @@
 From: "Patrick Mahoney" <pat@polycrystal.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] s6-portable-utils: new package
-Date: Sat, 30 Aug 2014 05:24:44 +0000
-Message-ID: <3869.patch.a4b794bb733b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] s6-dns: new package
+Date: Sat, 30 Aug 2014 05:24:45 +0000
+Message-ID: <3869.patch.1030ca055012@nixpkgs.nixlore.dev>
 In-Reply-To: <3869@nixpkgs.nixlore.dev>
 References: <3869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3869/commits/a4b794bb733b11a021990fb81a610a3e750300e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3869/commits/1030ca055012483d9b226c117e81ba1693e2ce2e
 X-GitHub-Login: pmahoney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-s6-portable-utils is a set of tiny general Unix utilities, often
-performing well-known tasks such as cut and grep, but optimized for
-simplicity and small size.
+s6-dns is a suite of DNS client programs and libraries for Unix systems,
+as an alternative to the BIND, djbdns or other DNS clients.
 ---
- pkgs/tools/misc/s6-portable-utils/default.nix | 55 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/tools/misc/s6-portable-utils/default.nix
+ pkgs/tools/networking/s6-dns/default.nix | 53 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 +
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/tools/networking/s6-dns/default.nix
 
-diff --git a/pkgs/tools/misc/s6-portable-utils/default.nix b/pkgs/tools/misc/s6-portable-utils/default.nix
+diff --git a/pkgs/tools/networking/s6-dns/default.nix b/pkgs/tools/networking/s6-dns/default.nix
 new file mode 100644
-index 000000000000..f8e7dfaddc9e
+index 000000000000..3165434de3da
 --- /dev/null
-+++ b/pkgs/tools/misc/s6-portable-utils/default.nix
-@@ -0,0 +1,55 @@
++++ b/pkgs/tools/networking/s6-dns/default.nix
+@@ -0,0 +1,53 @@
 +{ stdenv, fetchurl, skalibs }:
 +
 +let
 +
-+  version = "1.0.3.2";
++  version = "0.1.0.0";
 +
 +in stdenv.mkDerivation rec {
 +
-+  name = "s6-portable-utils-${version}";
++  name = "s6-dns-${version}";
 +
 +  src = fetchurl {
-+    url = "http://www.skarnet.org/software/s6-portable-utils/${name}.tar.gz";
-+    sha256 = "040nmls7qbgw8yn502lym4kgqh5zxr2ks734bqajpi2ricnasvhl";
++    url = "http://www.skarnet.org/software/s6-dns/${name}.tar.gz";
++    sha256 = "1r82l5fnz2rrwm5wq2sldqp74lk9fifr0d8hyq98xdyh24hish68";
 +  };
 +
 +  buildInputs = [ skalibs ];
 +
-+  sourceRoot = "admin/${name}";
++  sourceRoot = "web/${name}";
 +
 +  configurePhase = ''
 +    pushd conf-compile
 +
 +    printf "$out/bin"           > conf-install-command
-+    printf "$out/libexec"       > conf-install-libexec
++    printf "$out/include"       > conf-install-include
++    printf "$out/lib"           > conf-install-library
++    printf "$out/lib"           > conf-install-library.so
 +
 +    # let nix builder strip things, cross-platform
 +    truncate --size 0 conf-stripbins
@@ -70,28 +71,24 @@ index 000000000000..f8e7dfaddc9e
 +    patchShebangs src/sys
 +  '';
 +
-+  preInstall = ''
-+    mkdir -p "$out/libexec"
-+  '';
-+
 +  meta = {
-+    homepage = http://www.skarnet.org/software/s6-portable-utils/;
-+    description = "A set of tiny general Unix utilities optimized for simplicity and small size.";
++    homepage = http://www.skarnet.org/software/s6-dns/;
++    description = "A suite of DNS client programs and libraries for Unix systems.";
 +    platforms = stdenv.lib.platforms.all;
 +    license = stdenv.lib.licenses.isc;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d1f9487ab4aa..5aa699805f37 100644
+index 5aa699805f37..14f41703f4dd 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -2051,6 +2051,8 @@ let
      ruby = ruby18;
    };
  
-+  s6PortableUtils = callPackage ../tools/misc/s6-portable-utils { };
++  s6Dns = callPackage ../tools/networking/s6-dns { };
 +
-   sablotron = callPackage ../tools/text/xml/sablotron { };
+   s6PortableUtils = callPackage ../tools/misc/s6-portable-utils { };
  
-   safecopy = callPackage ../tools/system/safecopy { };
+   sablotron = callPackage ../tools/text/xml/sablotron { };
