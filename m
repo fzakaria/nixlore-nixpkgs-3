@@ -1,17 +1,15 @@
-From: "robberer" <robberer@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Symbola: fix download url's, adjust installPhase and meta
-Date: Sat, 30 Aug 2014 12:37:59 +0000
-Message-ID: <3872.c53957326@nixpkgs.nixlore.dev>
-In-Reply-To: <3872@nixpkgs.nixlore.dev>
-References: <3872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wxhexeditor: adding version 0.22
+Date: Sat, 30 Aug 2014 12:38:54 +0000
+Message-ID: <3719.c53957342@nixpkgs.nixlore.dev>
+In-Reply-To: <3719@nixpkgs.nixlore.dev>
+References: <3719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3872#issuecomment-53957326
-X-GitHub-Login: robberer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3719#issuecomment-53957342
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The comment is not from me. I left it to explain the "license = stdenv.lib.licenses.free;" i have set already.
-
-But i can remove the license comment if you want.
+Seems to work fine, in 33cbd6687c32d1a849cdf3f4c7ee0863edc46477 . Please take care to not include trailing whitespace in the future.
