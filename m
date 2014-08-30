@@ -1,54 +1,77 @@
 From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] nixos/install-grub: Detect nested btrfs subvolumes
-Date: Sat, 30 Aug 2014 23:01:17 +0000
-Message-ID: <3884.patch.24ff072798f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nixos/tests-installer: Add a test for btrfs default volumes and bind mounts
+Date: Sat, 30 Aug 2014 23:01:18 +0000
+Message-ID: <3884.patch.0f9e7d11f02b@nixpkgs.nixlore.dev>
 In-Reply-To: <3884@nixpkgs.nixlore.dev>
 References: <3884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3884/commits/24ff072798f2322e59b89823a5061a2911d38907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3884/commits/0f9e7d11f02ba3e548d9d00ddb5e273a240b7f11
 X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../system/boot/loader/grub/install-grub.pl   | 22 ++++++++++++++-----
- 1 file changed, 16 insertions(+), 6 deletions(-)
+ nixos/release-combined.nix |  1 +
+ nixos/release.nix          |  1 +
+ nixos/tests/installer.nix  | 24 ++++++++++++++++++++++++
+ 3 files changed, 26 insertions(+)
 
-diff --git a/nixos/modules/system/boot/loader/grub/install-grub.pl b/nixos/modules/system/boot/loader/grub/install-grub.pl
-index 7ced51f57e16..ec82743e6c64 100644
---- a/nixos/modules/system/boot/loader/grub/install-grub.pl
-+++ b/nixos/modules/system/boot/loader/grub/install-grub.pl
-@@ -133,15 +133,25 @@ sub GrubFs {
- 
-             # BTRFS is a special case in that we need to fix the referrenced path based on subvolumes
-             if ($fs->type eq 'btrfs') {
--                my ($status, @info) = runCommand("btrfs subvol show @{[$fs->mount]}");
-+                my ($status, @id_info) = runCommand("btrfs subvol show @{[$fs->mount]}");
-                 if ($status != 0) {
--                    die "Failed to retreive subvolume info for @{[$fs->mount]}";
-+                    die "Failed to retreive subvolume info for @{[$fs->mount]}\n";
-                 }
--                my @subvols = join("", @info) =~ m/Name:[ \t\n]*([^ \t\n]*)/;
--                if ($#subvols > 0) {
-+                my @ids = join("", @id_info) =~ m/Object ID:[ \t\n]*([^ \t\n]*)/;
-+                if ($#ids > 0) {
-                     die "Btrfs subvol name for @{[$fs->device]} listed multiple times in mount\n"
--                } elsif ($#subvols == 0) {
--                    $path = "/$subvols[0]$path";
-+                } elsif ($#ids == 0) {
-+                    my ($status, @path_info) = runCommand("btrfs subvol list @{[$fs->mount]}");
-+                    if ($status != 0) {
-+                        die "Failed to find @{[$fs->mount]} subvolume id from btrfs\n";
-+                    }
-+                    my @paths = join("", @path_info) =~ m/ID $ids[0] [^\n]* path ([^\n]*)/;
-+                    if ($#paths > 0) {
-+                        die "Btrfs returned multiple paths for a single subvolume id, mountpoint @{[$fs->mount]}\n";
-+                    } elsif ($#paths != 0) {
-+                        die "Btrfs did not return a path for the subvolume at @{[$fs->mount]}\n";
-+                    }
-+                    $path = "/$paths[0]$path";
-                 }
-             }
-         }
+diff --git a/nixos/release-combined.nix b/nixos/release-combined.nix
+index 23348e1d089e..0c72bae35bbc 100644
+--- a/nixos/release-combined.nix
++++ b/nixos/release-combined.nix
+@@ -56,6 +56,7 @@ in rec {
+         (all nixos.tests.installer.simpleProvided)
+         (all nixos.tests.installer.btrfsSimple)
+         (all nixos.tests.installer.btrfsSubvols)
++        (all nixos.tests.installer.btrfsSubvolDefault)
+         (all nixos.tests.ipv6)
+         (all nixos.tests.kde4)
+         (all nixos.tests.login)
+diff --git a/nixos/release.nix b/nixos/release.nix
+index f78ecb4383d0..d4e1a3737e3b 100644
+--- a/nixos/release.nix
++++ b/nixos/release.nix
+@@ -232,6 +232,7 @@ in rec {
+   tests.installer.simpleProvided = forAllSystems (system: (import tests/installer.nix { inherit system; }).simpleProvided.test);
+   tests.installer.btrfsSimple = forAllSystems (system: (import tests/installer.nix { inherit system; }).btrfsSimple.test);
+   tests.installer.btrfsSubvols = forAllSystems (system: (import tests/installer.nix { inherit system; }).btrfsSubvols.test);
++  tests.installer.btrfsSubvolDefault = forAllSystems (system: (import tests/installer.nix { inherit system; }).btrfsSubvolDefault.test);
+   tests.influxdb = callTest tests/influxdb.nix {};
+   tests.ipv6 = callTest tests/ipv6.nix {};
+   tests.jenkins = callTest tests/jenkins.nix {};
+diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
+index 154f3323d294..7765b7945c7a 100644
+--- a/nixos/tests/installer.nix
++++ b/nixos/tests/installer.nix
+@@ -469,4 +469,28 @@ in {
+       );
+     '';
+   };
++
++  # Test to see if we can detect default and aux subvolumes correctly
++  btrfsSubvolDefault = makeInstallerTest "btrfsSubvolDefault" {
++    createPartitions = ''
++      $machine->succeed(
++        "sgdisk -Z /dev/vda",
++        "sgdisk -n 1:0:+1M -n 2:0:+1G -N 3 -t 1:ef02 -t 2:8200 -t 3:8300 -c 3:root /dev/vda",
++        "mkswap /dev/vda2 -L swap",
++        "swapon -L swap",
++        "mkfs.btrfs -L root /dev/vda3",
++        "btrfs device scan",
++        "mount LABEL=root /mnt",
++        "btrfs subvol create /mnt/badpath",
++        "btrfs subvol create /mnt/badpath/boot",
++        "btrfs subvol create /mnt/nixos",
++        "btrfs subvol set-default \$(btrfs subvol list /mnt | grep 'nixos' | awk '{print \$2}') /mnt",
++        "umount /mnt",
++        "mount -o defaults LABEL=root /mnt",
++        "mkdir -p /mnt/badpath/boot", # Help ensure the detection mechanism is actually looking up subvolumes
++        "mkdir /mnt/boot",
++        "mount -o defaults,subvol=badpath/boot LABEL=root /mnt/boot",
++      );
++    '';
++  };
+ }
