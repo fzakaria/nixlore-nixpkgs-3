@@ -1,77 +1,68 @@
 From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nixos/tests-installer: Add a test for btrfs default volumes and bind mounts
-Date: Sat, 30 Aug 2014 23:01:18 +0000
-Message-ID: <3884.patch.0f9e7d11f02b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos/generate-config: Don't interpret btrfs subvols as bind mounts
+Date: Sat, 30 Aug 2014 23:01:19 +0000
+Message-ID: <3884.patch.1ef8b6135614@nixpkgs.nixlore.dev>
 In-Reply-To: <3884@nixpkgs.nixlore.dev>
 References: <3884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3884/commits/0f9e7d11f02ba3e548d9d00ddb5e273a240b7f11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3884/commits/1ef8b613561410a7731dee9b3df65206009a0507
 X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/release-combined.nix |  1 +
- nixos/release.nix          |  1 +
- nixos/tests/installer.nix  | 24 ++++++++++++++++++++++++
- 3 files changed, 26 insertions(+)
+ .../installer/tools/nixos-generate-config.pl   | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-diff --git a/nixos/release-combined.nix b/nixos/release-combined.nix
-index 23348e1d089e..0c72bae35bbc 100644
---- a/nixos/release-combined.nix
-+++ b/nixos/release-combined.nix
-@@ -56,6 +56,7 @@ in rec {
-         (all nixos.tests.installer.simpleProvided)
-         (all nixos.tests.installer.btrfsSimple)
-         (all nixos.tests.installer.btrfsSubvols)
-+        (all nixos.tests.installer.btrfsSubvolDefault)
-         (all nixos.tests.ipv6)
-         (all nixos.tests.kde4)
-         (all nixos.tests.login)
-diff --git a/nixos/release.nix b/nixos/release.nix
-index f78ecb4383d0..d4e1a3737e3b 100644
---- a/nixos/release.nix
-+++ b/nixos/release.nix
-@@ -232,6 +232,7 @@ in rec {
-   tests.installer.simpleProvided = forAllSystems (system: (import tests/installer.nix { inherit system; }).simpleProvided.test);
-   tests.installer.btrfsSimple = forAllSystems (system: (import tests/installer.nix { inherit system; }).btrfsSimple.test);
-   tests.installer.btrfsSubvols = forAllSystems (system: (import tests/installer.nix { inherit system; }).btrfsSubvols.test);
-+  tests.installer.btrfsSubvolDefault = forAllSystems (system: (import tests/installer.nix { inherit system; }).btrfsSubvolDefault.test);
-   tests.influxdb = callTest tests/influxdb.nix {};
-   tests.ipv6 = callTest tests/ipv6.nix {};
-   tests.jenkins = callTest tests/jenkins.nix {};
-diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
-index 154f3323d294..7765b7945c7a 100644
---- a/nixos/tests/installer.nix
-+++ b/nixos/tests/installer.nix
-@@ -469,4 +469,28 @@ in {
-       );
-     '';
-   };
-+
-+  # Test to see if we can detect default and aux subvolumes correctly
-+  btrfsSubvolDefault = makeInstallerTest "btrfsSubvolDefault" {
-+    createPartitions = ''
-+      $machine->succeed(
-+        "sgdisk -Z /dev/vda",
-+        "sgdisk -n 1:0:+1M -n 2:0:+1G -N 3 -t 1:ef02 -t 2:8200 -t 3:8300 -c 3:root /dev/vda",
-+        "mkswap /dev/vda2 -L swap",
-+        "swapon -L swap",
-+        "mkfs.btrfs -L root /dev/vda3",
-+        "btrfs device scan",
-+        "mount LABEL=root /mnt",
-+        "btrfs subvol create /mnt/badpath",
-+        "btrfs subvol create /mnt/badpath/boot",
-+        "btrfs subvol create /mnt/nixos",
-+        "btrfs subvol set-default \$(btrfs subvol list /mnt | grep 'nixos' | awk '{print \$2}') /mnt",
-+        "umount /mnt",
-+        "mount -o defaults LABEL=root /mnt",
-+        "mkdir -p /mnt/badpath/boot", # Help ensure the detection mechanism is actually looking up subvolumes
-+        "mkdir /mnt/boot",
-+        "mount -o defaults,subvol=badpath/boot LABEL=root /mnt/boot",
-+      );
-+    '';
-+  };
- }
+diff --git a/nixos/modules/installer/tools/nixos-generate-config.pl b/nixos/modules/installer/tools/nixos-generate-config.pl
+index ab5b2954f6b5..c6f499b82506 100644
+--- a/nixos/modules/installer/tools/nixos-generate-config.pl
++++ b/nixos/modules/installer/tools/nixos-generate-config.pl
+@@ -22,7 +22,7 @@ sub uniq {
+ 
+ sub runCommand {
+     my ($cmd) = @_;
+-    open FILE, "$cmd 2>/dev/null |" or die "Failed to execute: $cmd\n";
++    open FILE, "$cmd 2>&1 |" or die "Failed to execute: $cmd\n";
+     my @ret = <FILE>;
+     close FILE;
+     return ($?, @ret);
+@@ -311,10 +311,13 @@ foreach my $fs (read_file("/proc/self/mountinfo")) {
+ 
+     # Maybe this is a bind-mount of a filesystem we saw earlier?
+     if (defined $fsByDev{$fields[2]}) {
+-        my $path = $fields[3]; $path = "" if $path eq "/";
+-        my $base = $fsByDev{$fields[2]};
+-        $base = "" if $base eq "/";
+-        $fileSystems .= <<EOF;
++        # Make sure this isn't a btrfs subvolume
++        my ($status, @msg) = runCommand("btrfs subvol show $rootDir$mountPoint");
++        if (join("", @msg) =~ /ERROR:/) {
++            my $path = $fields[3]; $path = "" if $path eq "/";
++            my $base = $fsByDev{$fields[2]};
++            $base = "" if $base eq "/";
++            $fileSystems .= <<EOF;
+   fileSystems.\"$mountPoint\" =
+     { device = \"$base$path\";
+       fsType = \"none\";
+@@ -322,7 +325,8 @@ foreach my $fs (read_file("/proc/self/mountinfo")) {
+     };
+ 
+ EOF
+-        next;
++            next;
++        }
+     }
+     $fsByDev{$fields[2]} = $mountPoint;
+ 
+@@ -347,7 +351,7 @@ EOF
+     # Is this a btrfs filesystem?
+     if ($fsType eq "btrfs") {
+         my ($status, @id_info) = runCommand("btrfs subvol show $rootDir$mountPoint");
+-        if ($status != 0) {
++        if ($status != 0 || join("", @msg) =~ /ERROR:/) {
+             die "Failed to retreive subvolume info for $mountPoint\n";
+         }
+         my @ids = join("", @id_info) =~ m/Object ID:[ \t\n]*([^ \t\n]*)/;
