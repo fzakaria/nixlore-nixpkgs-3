@@ -1,17 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add uim: A multilingual input method framework.
-Date: Sat, 30 Aug 2014 10:18:19 +0000
-Message-ID: <2450.c53954555@nixpkgs.nixlore.dev>
-In-Reply-To: <2450@nixpkgs.nixlore.dev>
-References: <2450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/40] Preview: deterministic build
+Date: Sat, 30 Aug 2014 10:46:07 +0000
+Message-ID: <2281.c53955030@nixpkgs.nixlore.dev>
+In-Reply-To: <2281@nixpkgs.nixlore.dev>
+References: <2281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2450#issuecomment-53954555
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2281#issuecomment-53955030
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm. Now we have some uim in NixPkgs.
-
-Should this pull request be closed or changed to be a change from current uim?
+PGO is probably the only questionable thing here, IIRC. I'm planning to really review and test this within the next 10 days.
