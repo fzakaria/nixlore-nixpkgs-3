@@ -1,15 +1,17 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Improvements for declarative nixos containers
-Date: Fri, 29 Aug 2014 19:40:41 +0000
-Message-ID: <3021.c53921215@nixpkgs.nixlore.dev>
-In-Reply-To: <3021@nixpkgs.nixlore.dev>
-References: <3021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Various changes and fixes with the general aim to support netbooting NixOS
+Date: Sat, 30 Aug 2014 10:06:38 +0000
+Message-ID: <2920.c53954334@nixpkgs.nixlore.dev>
+In-Reply-To: <2920@nixpkgs.nixlore.dev>
+References: <2920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3021#issuecomment-53921215
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2920#issuecomment-53954334
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anybody to explain what are the consequences of this PR? What are the usages?
+I guess we should cherry-pick the rest of non-obsolete changes and close…
+
+Does anyone know what changes are still relevant?
