@@ -1,15 +1,17 @@
-From: "MaddieM4" <MaddieM4@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix pianobar license to be accurate (MIT)
-Date: Sat, 30 Aug 2014 01:54:52 +0000
-Message-ID: <3776.c53945671@nixpkgs.nixlore.dev>
-In-Reply-To: <3776@nixpkgs.nixlore.dev>
-References: <3776@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update qemu to 2.1.0
+Date: Sat, 30 Aug 2014 03:44:45 +0000
+Message-ID: <3868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3776#issuecomment-53945671
-X-GitHub-Login: MaddieM4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3868
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done. Should I edit the ticket in any way, or is the history in the comments enough to indicate what happened?
+The CVE patch is no longer necessary since it’s already in the code.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3868
+base-commit: d43f1c86bdd6cc90d93f99005f18b725315ec1c8
