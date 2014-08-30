@@ -1,32 +1,38 @@
 From: "Patrick Mahoney" <pat@polycrystal.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] s6-dns: new package
-Date: Sat, 30 Aug 2014 05:24:45 +0000
-Message-ID: <3869.patch.1030ca055012@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] s6-networking: new package
+Date: Sat, 30 Aug 2014 05:24:46 +0000
+Message-ID: <3869.patch.9247013255ac@nixpkgs.nixlore.dev>
 In-Reply-To: <3869@nixpkgs.nixlore.dev>
 References: <3869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3869/commits/1030ca055012483d9b226c117e81ba1693e2ce2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3869/commits/9247013255acfe2a81c5a6fa7c1bee1febef7d09
 X-GitHub-Login: pmahoney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-s6-dns is a suite of DNS client programs and libraries for Unix systems,
-as an alternative to the BIND, djbdns or other DNS clients.
+s6-networking is a suite of small networking utilities for Unix systems
+including UCSPI Unix and TCP tools, access control tools, and network
+time management utilities.
 ---
- pkgs/tools/networking/s6-dns/default.nix | 53 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/tools/networking/s6-dns/default.nix
+ .../networking/s6-networking/default.nix      | 63 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 65 insertions(+)
+ create mode 100644 pkgs/tools/networking/s6-networking/default.nix
 
-diff --git a/pkgs/tools/networking/s6-dns/default.nix b/pkgs/tools/networking/s6-dns/default.nix
+diff --git a/pkgs/tools/networking/s6-networking/default.nix b/pkgs/tools/networking/s6-networking/default.nix
 new file mode 100644
-index 000000000000..3165434de3da
+index 000000000000..3d5e3e048110
 --- /dev/null
-+++ b/pkgs/tools/networking/s6-dns/default.nix
-@@ -0,0 +1,53 @@
-+{ stdenv, fetchurl, skalibs }:
++++ b/pkgs/tools/networking/s6-networking/default.nix
+@@ -0,0 +1,63 @@
++{ stdenv
++, execline
++, fetchurl
++, s6Dns
++, skalibs
++}:
 +
 +let
 +
@@ -34,16 +40,16 @@ index 000000000000..3165434de3da
 +
 +in stdenv.mkDerivation rec {
 +
-+  name = "s6-dns-${version}";
++  name = "s6-networking-${version}";
 +
 +  src = fetchurl {
-+    url = "http://www.skarnet.org/software/s6-dns/${name}.tar.gz";
-+    sha256 = "1r82l5fnz2rrwm5wq2sldqp74lk9fifr0d8hyq98xdyh24hish68";
++    url = "http://www.skarnet.org/software/s6-networking/${name}.tar.gz";
++    sha256 = "1np9m2j1i2450mbcjvpbb56kv3wc2fbyvmv2a039q61j2lk6vjz7";
 +  };
 +
-+  buildInputs = [ skalibs ];
++  buildInputs = [ skalibs s6Dns execline ];
 +
-+  sourceRoot = "web/${name}";
++  sourceRoot = "net/${name}";
 +
 +  configurePhase = ''
 +    pushd conf-compile
@@ -58,8 +64,13 @@ index 000000000000..3165434de3da
 +    truncate --size 0 conf-striplibs
 +
 +    printf "${skalibs}/sysdeps"      > import
-+    printf "%s" "${skalibs}/include" > path-include
-+    printf "%s" "${skalibs}/lib"     > path-library
++
++    rm -f path-include
++    rm -f path-library
++    for dep in "${execline}" "${s6Dns}" "${skalibs}"; do
++      printf "%s\n" "$dep/include" >> path-include
++      printf "%s\n" "$dep/lib"     >> path-library
++    done
 +
 +    rm -f flag-slashpackage
 +    touch flag-allstatic
@@ -72,22 +83,22 @@ index 000000000000..3165434de3da
 +  '';
 +
 +  meta = {
-+    homepage = http://www.skarnet.org/software/s6-dns/;
-+    description = "A suite of DNS client programs and libraries for Unix systems.";
++    homepage = http://www.skarnet.org/software/s6-networking/;
++    description = "A suite of small networking utilities for Unix systems.";
 +    platforms = stdenv.lib.platforms.all;
 +    license = stdenv.lib.licenses.isc;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5aa699805f37..14f41703f4dd 100644
+index 14f41703f4dd..bf0cc411e1dd 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2051,6 +2051,8 @@ let
-     ruby = ruby18;
-   };
+@@ -2053,6 +2053,8 @@ let
  
-+  s6Dns = callPackage ../tools/networking/s6-dns { };
+   s6Dns = callPackage ../tools/networking/s6-dns { };
+ 
++  s6Networking = callPackage ../tools/networking/s6-networking { };
 +
    s6PortableUtils = callPackage ../tools/misc/s6-portable-utils { };
  
