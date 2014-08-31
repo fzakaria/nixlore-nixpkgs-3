@@ -1,17 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "seagreen" <seagreen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cjdns declarative configuration
-Date: Sun, 31 Aug 2014 22:17:25 +0000
-Message-ID: <3241.c54003164@nixpkgs.nixlore.dev>
-In-Reply-To: <3241@nixpkgs.nixlore.dev>
-References: <3241@nixpkgs.nixlore.dev>
+Subject: Re: NetworkManager and OpenVPN not working together
+Date: Sun, 31 Aug 2014 23:10:34 +0000
+Message-ID: <3539.c54004394@nixpkgs.nixlore.dev>
+In-Reply-To: <3539@nixpkgs.nixlore.dev>
+References: <3539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3241#issuecomment-54003164
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3539#issuecomment-54004394
+X-GitHub-Login: seagreen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had the systemd unit want network.target when it should have wanted network-interfaces.target (like OpenVPN), because of that CJDNS would not connect to peers reliably and that is now fixed.
+Got it working -- among other things I was missing the line `users.extraGroups.networkmanager.members = ["root"];`.
 
-I've also updated the package, which was almost 6 months out of date.
+Here's the [relevant part of my config](https://github.com/seagreen/vivaine/blob/master/configuration.nix#L121) and here's [an English guide to what I did](https://github.com/seagreen/vivaine/blob/master/docs/vpn.md).
+
+Thanks for the help guys.
