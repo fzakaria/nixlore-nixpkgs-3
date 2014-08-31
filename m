@@ -1,20 +1,17 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: "robberer" <robberer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: interfaceMonitor usability
-Date: Sun, 31 Aug 2014 10:28:42 +0000
-Message-ID: <3891@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grub: fix grub merge error
+Date: Sun, 31 Aug 2014 10:32:16 +0000
+Message-ID: <3892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3891
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3892
+X-GitHub-Login: robberer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So networking.interfaceMonitor.enable breaks nixops activations since ifplugd fails, try enabling it and running nixos-rebuild.
-
-I think the option networking.interfaceMonitor is confusing. It isn't clear that its primary usage is for running a shell script. We have useDHCP which works the same way, since dhcpcd reinitializes itself on iface changes. I don't know about static configurations, i.e. if ifplugd helps here(someone else might chime in).
-
-I think it should be marked for removal or deprecation. Otherwise the ifplugd service needs to be updated.
+this is present since commit 94205f5
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/3891
+GitHub: https://github.com/NixOS/nixpkgs/pull/3892
+base-commit: ea8910652fcecbcd4f21aa1c66b1a0a239408b04
