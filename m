@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "aristidb" <aristidb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] MariaDB on OS X
-Date: Sat, 30 Aug 2014 19:49:53 +0000
-Message-ID: <2453.merged.1409428193@nixpkgs.nixlore.dev>
-In-Reply-To: <2453@nixpkgs.nixlore.dev>
-References: <2453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/38] Grub Update
+Date: Sun, 31 Aug 2014 08:42:02 +0000
+Message-ID: <2449.c53981446@nixpkgs.nixlore.dev>
+In-Reply-To: <2449@nixpkgs.nixlore.dev>
+References: <2449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2453
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2449#issuecomment-53981446
+X-GitHub-Login: aristidb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a539ec889cfa5e0228249166ed2b5832f6d9d138.
+You clearly didn't think of encrypted volumes when writing this. Sorry if I'm a bit angry, but I'm locked out of my machine because of this.
