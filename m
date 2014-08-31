@@ -1,31 +1,15 @@
-From: "aristidb" <aristidb@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/38] Grub Update
-Date: Sun, 31 Aug 2014 13:02:29 +0000
-Message-ID: <2449.c53987249@nixpkgs.nixlore.dev>
-In-Reply-To: <2449@nixpkgs.nixlore.dev>
-References: <2449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Cabal builder: enable SSE2 on i686
+Date: Sun, 31 Aug 2014 18:58:42 +0000
+Message-ID: <2111.c53997675@nixpkgs.nixlore.dev>
+In-Reply-To: <2111@nixpkgs.nixlore.dev>
+References: <2111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2449#issuecomment-53987249
-X-GitHub-Login: aristidb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2111#issuecomment-53997675
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, I didn't know about that feature. Nice.
-
-Anyways, the kernel should be copied if it doesn't reside on the same
-partition as /boot.
-
-2014-08-31 14:55 GMT+02:00 Michael Raskin notifications@github.com:
-
-> > Isn't the store needed to boot?
-> 
-> So is /tmp and /var/log
-> 
-> I have them all separate and just set neededForBoot=true; in
-> configuration. Stage 1 mounts them just fine.
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/pull/2449#issuecomment-53987081.
+The impact of this PR seems to be too minor, so maybe this be closed? @peti
