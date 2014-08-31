@@ -1,15 +1,17 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audacious: update to version 3.5.1
-Date: Sun, 31 Aug 2014 15:48:22 +0000
-Message-ID: <3895.c53991890@nixpkgs.nixlore.dev>
-In-Reply-To: <3895@nixpkgs.nixlore.dev>
-References: <3895@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] backintime: Definition improvement
+Date: Sun, 31 Aug 2014 16:07:25 +0000
+Message-ID: <3902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3895#issuecomment-53991890
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3902
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems reasonable.
+Thank you @lethalman for your feedback.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3902
+base-commit: 5599a2959ea1bd26111ec2efdf6afb5dee4f8994
