@@ -1,15 +1,17 @@
-From: "ocharles" <ocharles@users.noreply.github.com>
+From: "suvash" <suvash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add haskell-tagged-transformer 0.7.1
-Date: Sat, 30 Aug 2014 23:03:19 +0000
-Message-ID: <3883.merged.1409439799@nixpkgs.nixlore.dev>
-In-Reply-To: <3883@nixpkgs.nixlore.dev>
-References: <3883@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add `extraConfig` option for SLiM
+Date: Sun, 31 Aug 2014 01:08:34 +0000
+Message-ID: <3885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3883
-X-GitHub-Login: ocharles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3885
+X-GitHub-Login: suvash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 786ec693ce65c3fc7394e9e0ed80aa139c191b4a.
+so that various configuration options can be set without having to expose every single configurable parameter
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3885
+base-commit: efdb6ecb0cf5be0c340a2abca949db59e9c4ac79
