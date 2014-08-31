@@ -1,22 +1,15 @@
-From: "aristidb" <aristidb@users.noreply.github.com>
+From: "robberer" <robberer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Boot broken since GRUB update
-Date: Sun, 31 Aug 2014 08:38:14 +0000
-Message-ID: <3888@nixpkgs.nixlore.dev>
+Subject: Re: Boot broken since GRUB update
+Date: Sun, 31 Aug 2014 08:51:04 +0000
+Message-ID: <3888.c53981617@nixpkgs.nixlore.dev>
+In-Reply-To: <3888@nixpkgs.nixlore.dev>
+References: <3888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3888
-X-GitHub-Login: aristidb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3888#issuecomment-53981617
+X-GitHub-Login: robberer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Booting any (!), even old, NixOS configuration fails for me since GRUB was updated.
-
-I believe it is because my / is in an encrypted volume, and the new code doesn't copy the kernel to /boot anymore.
-
-Please revert until this is fixed.
-
-@wkennington @7c6f434c
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/3888
+I can confirm this. Same error. I also use encypted root fs and it seems that GRUB is using wrong UUIDs
