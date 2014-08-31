@@ -1,16 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "vlstill" <vlstill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: byacc is broken
-Date: Sun, 31 Aug 2014 19:43:09 +0000
-Message-ID: <3910@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nfsd: Make it possible to fix rpc.{mountd,statd,lockd} ports.
+Date: Sun, 31 Aug 2014 20:03:02 +0000
+Message-ID: <3911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3910
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3911
+X-GitHub-Login: vlstill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It refers to a URL that 404s. I'll probably post a fix shortly.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/3910
+GitHub: https://github.com/NixOS/nixpkgs/pull/3911
+base-commit: 3c8ddf78816d25fd057f0c0f03e7e63c9af35c86
