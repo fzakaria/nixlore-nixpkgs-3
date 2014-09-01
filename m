@@ -2,14 +2,14 @@ From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Be more obvious about using bash features
 Date: Mon, 01 Sep 2014 07:57:04 +0000
-Message-ID: <3207.c54031380@nixpkgs.nixlore.dev>
+Message-ID: <3207.closed.1409558224@nixpkgs.nixlore.dev>
 In-Reply-To: <3207@nixpkgs.nixlore.dev>
 References: <3207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3207#issuecomment-54031380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3207
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed via 0acc4e6.
+Closed without merging.
