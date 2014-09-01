@@ -1,15 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Various changes and fixes with the general aim to support netbooting NixOS
-Date: Mon, 01 Sep 2014 14:07:51 +0000
-Message-ID: <2920.c54062493@nixpkgs.nixlore.dev>
+Date: Mon, 01 Sep 2014 20:49:23 +0000
+Message-ID: <2920.c54090923@nixpkgs.nixlore.dev>
 In-Reply-To: <2920@nixpkgs.nixlore.dev>
 References: <2920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2920#issuecomment-54062493
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2920#issuecomment-54090923
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@7c6f434c debian pretty much maintains atftpd with their patch, I'd say we need less bugs and IPv6 support. Everything else looks merged in.
+Please verify that everything is now applied into master and if so, close the pull request.
