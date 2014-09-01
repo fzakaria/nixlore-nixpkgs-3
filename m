@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] full nixos inside docker
-Date: Mon, 01 Sep 2014 21:23:24 +0000
-Message-ID: <3779.c54092457@nixpkgs.nixlore.dev>
-In-Reply-To: <3779@nixpkgs.nixlore.dev>
-References: <3779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-directory-layout: 0.7.4 -> 0.7.4.1, doCheck = true
+Date: Mon, 01 Sep 2014 21:57:55 +0000
+Message-ID: <3906.c54093876@nixpkgs.nixlore.dev>
+In-Reply-To: <3906@nixpkgs.nixlore.dev>
+References: <3906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3779#issuecomment-54092457
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3906#issuecomment-54093876
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-enable = mkDefault config.boot.isContainer maybe
+Seems nasty, passed fine on my Hydra http://lpaste.net/110362 and locally.
