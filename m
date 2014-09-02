@@ -1,98 +1,93 @@
 From: "Andreas Herrmann" <andreash87@gmx.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] mpi4py: New package, version 1.3.1
-Date: Tue, 02 Sep 2014 12:17:18 +0000
-Message-ID: <3938.patch.1e786087e4e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] h5py: New package, version 2.3.1
+Date: Tue, 02 Sep 2014 12:17:19 +0000
+Message-ID: <3938.patch.728793ef0bb7@nixpkgs.nixlore.dev>
 In-Reply-To: <3938@nixpkgs.nixlore.dev>
 References: <3938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3938/commits/1e786087e4e5bf8d602c87e49edd2fa5d61b8a82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3938/commits/728793ef0bb7dd3ebf0bb4471492eed6f3a1a8ab
 X-GitHub-Login: aherrmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mpi4py/default.nix         | 55 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  6 ++
- 2 files changed, 61 insertions(+)
- create mode 100644 pkgs/development/python-modules/mpi4py/default.nix
+ .../python-modules/h5py/default.nix           | 43 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 13 ++++++
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/python-modules/h5py/default.nix
 
-diff --git a/pkgs/development/python-modules/mpi4py/default.nix b/pkgs/development/python-modules/mpi4py/default.nix
+diff --git a/pkgs/development/python-modules/h5py/default.nix b/pkgs/development/python-modules/h5py/default.nix
 new file mode 100644
-index 000000000000..6c487dc07ad0
+index 000000000000..9ab68ac4cd2b
 --- /dev/null
-+++ b/pkgs/development/python-modules/mpi4py/default.nix
-@@ -0,0 +1,55 @@
-+{ stdenv, fetchurl, python, buildPythonPackage, mpi, openssh }:
++++ b/pkgs/development/python-modules/h5py/default.nix
+@@ -0,0 +1,43 @@
++{ stdenv, fetchurl, python, buildPythonPackage
++, numpy, hdf5, cython
++, mpiSupport ? false, mpi4py ? null, mpi ? null }:
++
++assert mpiSupport == hdf5.mpiSupport;
++assert mpiSupport -> mpi != null
++  && mpi4py != null
++  && mpi == mpi4py.mpi
++  && mpi == hdf5.mpi
++  ;
++
++with stdenv.lib;
 +
 +buildPythonPackage rec {
-+  name = "mpi4py-1.3.1";
++  name = "h5py-2.3.1";
 +
 +  src = fetchurl {
-+    url = "https://bitbucket.org/mpi4py/mpi4py/downloads/${name}.tar.gz";
-+    sha256 = "e7bd2044aaac5a6ea87a87b2ecc73b310bb6efe5026031e33067ea3c2efc3507";
++    url = "https://pypi.python.org/packages/source/h/h5py/${name}.tar.gz";
++    md5 = "8f32f96d653e904d20f9f910c6d9dd91";
 +  };
 +
-+  passthru = {
-+    inherit mpi;
-+  };
++  setupPyBuildFlags = [ "--hdf5=${hdf5}" ]
++    ++ optional mpiSupport "--mpi"
++    ;
++  setupPyInstallFlags = setupPyBuildFlags;
 +
-+  # The tests in the `test_spawn` module fail in the chroot build environment.
-+  # However, they do pass in a pure, or non-pure nix-shell. Hence, we
-+  # deactivate these particular tests.
-+  # Unfortunately, the command-line arguments to `./setup.py test` are not
-+  # correctly passed to the test-runner. Hence, these arguments are patched
-+  # directly into `setup.py`.
-+  patchPhase = ''
-+    sed 's/err = main(cmd.args or \[\])/err = main(cmd.args or ["-v", "-e", "test_spawn"])/' -i setup.py
-+  '';
++  preBuild = if mpiSupport then "export CC=${mpi}/bin/mpicc" else "";
 +
-+  configurePhase = "";
-+
-+  installPhase = ''
-+    mkdir -p "$out/lib/${python.libPrefix}/site-packages"
-+    export PYTHONPATH="$out/lib/${python.libPrefix}/site-packages:$PYTHONPATH"
-+
-+    ${python}/bin/${python.executable} setup.py install \
-+      --install-lib=$out/lib/${python.libPrefix}/site-packages \
-+      --prefix="$out"
-+
-+    # --install-lib:
-+    # sometimes packages specify where files should be installed outside the usual
-+    # python lib prefix, we override that back so all infrastructure (setup hooks)
-+    # work as expected
-+  '';
-+
-+  setupPyBuildFlags = ["--mpicc=${mpi}/bin/mpicc"];
-+
-+  buildInputs = [ mpi ];
-+  # Requires openssh for tests. Tests of dependent packages will also fail,
-+  # if openssh is not present. E.g. h5py with mpi support.
-+  propagatedBuildInputs = [ openssh ];
++  buildInputs = [ hdf5 cython ]
++    ++ optional mpiSupport mpi
++    ;
++  propagatedBuildInputs = [ numpy ]
++    ++ optional mpiSupport mpi4py
++    ;
 +
 +  meta = {
 +    description = "
-+      Provides Python bindings for the Message Passing Interface standard.
++      The h5py package is a Pythonic interface to the HDF5 binary data format.
 +    ";
-+    homepage = "http://code.google.com/p/mpi4py/";
-+    license = stdenv.lib.licenses.bsd3;
++    homepage = "http://www.h5py.org/";
++    license = stdenv.lib.licenses.bsd2;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7b39b083eea6..c786da4e0e06 100644
+index c786da4e0e06..48155df78153 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -106,6 +106,12 @@ rec {
-     pylabQtSupport = false;
-   });
+@@ -90,6 +90,19 @@ rec {
+     '';
+   };
  
-+  mpi4py = callPackage ../development/python-modules/mpi4py {
-+    inherit (pkgs) stdenv fetchurl openssh;
-+    inherit python buildPythonPackage;
-+    mpi = pkgs.openmpi;
++  h5py = callPackage ../development/python-modules/h5py {
++    inherit (pkgs) stdenv fetchurl;
++    inherit python buildPythonPackage cython numpy;
++    hdf5 = pkgs.hdf5.override { mpi = null; };
 +  };
 +
-   nixpart = callPackage ../tools/filesystems/nixpart { };
- 
-   # This is used for NixOps to make sure we won't break it with the next major
++  h5py-mpi = h5py.override {
++    mpiSupport = true;
++    mpi = pkgs.openmpi;
++    hdf5 = pkgs.hdf5.override { mpi = pkgs.openmpi; enableShared = true; };
++    inherit mpi4py;
++  };
++
+   ipython = import ../shells/ipython {
+     inherit (pkgs) stdenv fetchurl sip pyqt4;
+     inherit buildPythonPackage pythonPackages;
