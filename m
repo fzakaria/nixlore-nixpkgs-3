@@ -1,21 +1,29 @@
-From: "errge" <errge@users.noreply.github.com>
+From: "svanderburg" <svanderburg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Small changes to the logic how stdenvLinux handles the gcc wrapper
-Date: Tue, 02 Sep 2014 09:55:08 +0000
-Message-ID: <3833.c54130645@nixpkgs.nixlore.dev>
-In-Reply-To: <3833@nixpkgs.nixlore.dev>
-References: <3833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Android update
+Date: Tue, 02 Sep 2014 10:29:57 +0000
+Message-ID: <3752.c54133856@nixpkgs.nixlore.dev>
+In-Reply-To: <3752@nixpkgs.nixlore.dev>
+References: <3752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3833#issuecomment-54130645
-X-GitHub-Login: errge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3752#issuecomment-54133856
+X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, no behavior/semantic change.
+Despite the fact that my testcase succeeds, I still see some minor issues.
+- Some executables are still unpatched yet installed by the Nix package manager
+- I have some remarks about the androidndk.nix patch regarding style: please use camelcase identifiers, e.g. binPath instead of underscore separated ones: bin_path
 
-The idea is, that the first commit doesn't even change the hashes at all, so the bulk of the review can be verified by nix hashes that it doesn't change behavior.  All the behavior change is in the second commit.
+Maybe besides the version upgrades I can help you a bit with properly integrating your changes by cherry picking some of your stuff and doing some updates myself.
 
-This is not a switch to single-threaded Perl, it was always like this, as documented in the commit message (quite long, sorry): https://github.com/nilcons-contrib/nixpkgs/commit/97612a77ebd34397e99a99988536818561c4edee
+To summarize, I think you basically want the following changes to be applied:
+- Adding the android_2_3_3 attribute
+- Adding the Android support repository
+- Adding the NDK to the top level expression
+- Version updates of the SDK components
 
-Just previously the behavior was so hidden in the lazy/callback/overriding mechanism that it was hard to see.  And I didn't enable multi-threaded Perl for the intermediate Perl as a fix, because when I tried, I found out that the bootstrap libc misses some pthread stuff that would be needed.  So in that sense, yes, the single-threaded Perl gives us some libc freedom, but we already need that freedom :)
+and some NDK upgrade. I'm not sure what these changes are specifically about.
+
+Later today I'll look into applying the first 4 changes and let you know how it went.
