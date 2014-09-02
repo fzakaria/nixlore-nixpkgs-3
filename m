@@ -1,15 +1,23 @@
-From: "wkennington" <wkennington@users.noreply.github.com>
+From: "aristidb" <aristidb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/network-interfaces: Implement the ability to add arbitrary routes
-Date: Tue, 02 Sep 2014 05:17:11 +0000
-Message-ID: <3929.c54110451@nixpkgs.nixlore.dev>
-In-Reply-To: <3929@nixpkgs.nixlore.dev>
-References: <3929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Bring back grub update with fixes
+Date: Tue, 02 Sep 2014 06:06:06 +0000
+Message-ID: <3903.c54112721@nixpkgs.nixlore.dev>
+In-Reply-To: <3903@nixpkgs.nixlore.dev>
+References: <3903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3929#issuecomment-54110451
-X-GitHub-Login: wkennington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3903#issuecomment-54112721
+X-GitHub-Login: aristidb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should be in perfectly working order.
+Maybe this evening.
+Am 01.09.2014 22:50 schrieb "Michael Raskin" notifications@github.com:
+
+> @aristidb https://github.com/aristidb could you also check that this PR
+> works for you?
+> 
+> —
+> Reply to this email directly or view it on GitHub
+> https://github.com/NixOS/nixpkgs/pull/3903#issuecomment-54090965.
