@@ -1,8 +1,8 @@
 From: "ibeex" <ibeex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Add darwin as supported platform for meld
-Date: Tue, 02 Sep 2014 12:20:12 +0000
-Message-ID: <3922.closed.1409660412@nixpkgs.nixlore.dev>
+Date: Tue, 02 Sep 2014 12:20:22 +0000
+Message-ID: <3922.reopened.1409660422@nixpkgs.nixlore.dev>
 In-Reply-To: <3922@nixpkgs.nixlore.dev>
 References: <3922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
