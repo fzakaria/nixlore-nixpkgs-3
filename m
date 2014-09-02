@@ -1,23 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "MP2E" <MP2E@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Small changes to the logic how stdenvLinux handles the gcc wrapper
-Date: Tue, 02 Sep 2014 06:56:36 +0000
-Message-ID: <3833.c54115534@nixpkgs.nixlore.dev>
-In-Reply-To: <3833@nixpkgs.nixlore.dev>
-References: <3833@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] add retroarchMaster package
+Date: Tue, 02 Sep 2014 07:58:31 +0000
+Message-ID: <3932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3833#issuecomment-54115534
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3932
+X-GitHub-Login: MP2E
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to be a nice cleanup.
+This is the retroarch emulator frontend git master branch package with optional pulseaudio support, I've been testing it for a few weeks now.
 
-Seems not to change the functionality/quality resulting stdenv, am I right?
-
-Switch to single-threaded Perl is to have more freedom with libc choice in the intermediate stages, right?
-
-If both answers are positive, maybe it is even OK to merge into staging right now.
-
-@edolstra what is the current policy for merging apparently-safe changes into staging? [Also, is the plan for merging staging into master — wait for ZHF to clean Linux completely and then check what is broken?]
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3932
+base-commit: cc1866eacb1a19b1d57f4737123721e797c9d9b1
