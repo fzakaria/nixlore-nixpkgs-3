@@ -1,40 +1,18 @@
-From: "William A. Kennington III" <william@wkennington.com>
+From: "MaddieM4" <MaddieM4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nixos/network-interfaces: Small bug fixes
-Date: Tue, 02 Sep 2014 04:13:43 +0000
-Message-ID: <3929.patch.f8cc98190f84@nixpkgs.nixlore.dev>
-In-Reply-To: <3929@nixpkgs.nixlore.dev>
-References: <3929@nixpkgs.nixlore.dev>
+Subject: When go-1.3 is installed, cannot use godoc
+Date: Tue, 02 Sep 2014 04:16:58 +0000
+Message-ID: <3930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3929/commits/f8cc98190f84310c568e0136dd320024d1d2ae9b
-X-GitHub-Login: wkennington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3930
+X-GitHub-Login: MaddieM4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/tasks/network-interfaces.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+go-1.3 does not install godoc, which is an important tool when developing projects in Go.
 
-diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
-index cd3e6f072fa9..333a45178200 100644
---- a/nixos/modules/tasks/network-interfaces.nix
-+++ b/nixos/modules/tasks/network-interfaces.nix
-@@ -17,7 +17,7 @@ let
- 
-   ipToInt = address: fold (num: octet: num * 256 + octet) 0 (splitString "." address);
- 
--  subnetOf = addresss: prefixLength: fold (num: _: num * 2)
-+  subnetOf = address: prefixLength: fold (num: _: num * 2)
-     (fold (num: _: num / 2) (ipToInt address) (range 1 (32-prefixLength)))
-     (range 1 (32-prefixLength));
- 
-@@ -29,7 +29,7 @@ let
-         address = data.ipAddress;
-         prefixLength = data.prefixLength;
-       })
--    then { inherit name prefixLength; } else [ ]
-+    then { inherit name; inherit (data) prefixLength; } else [ ]
-   ));
- 
-   gatewayInterfaces = flip sort unsortedGatewayInterfaces (a: b:
+It's possible - even my suspicion - that other versions of Go are still packaged with godoc. Will need to check. But it definitely doesn't ship with 1.3.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/3930
