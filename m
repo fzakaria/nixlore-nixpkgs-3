@@ -1,15 +1,15 @@
-From: "aristidb" <aristidb@users.noreply.github.com>
+From: "MaddieM4" <MaddieM4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Bring back grub update with fixes
-Date: Tue, 02 Sep 2014 18:59:27 +0000
-Message-ID: <3903.merged.1409684367@nixpkgs.nixlore.dev>
-In-Reply-To: <3903@nixpkgs.nixlore.dev>
-References: <3903@nixpkgs.nixlore.dev>
+Subject: Re: When go-1.3 is installed, cannot use godoc
+Date: Tue, 02 Sep 2014 19:19:53 +0000
+Message-ID: <3930.c54203422@nixpkgs.nixlore.dev>
+In-Reply-To: <3930@nixpkgs.nixlore.dev>
+References: <3930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3903
-X-GitHub-Login: aristidb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3930#issuecomment-54203422
+X-GitHub-Login: MaddieM4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a33731e5468b52c887154192d2b970e8bbf04f8.
+Actually, the whole story for installing extra Go tools (like gocover) is really miserable on NixOS. We should either provide Go with all the bells and whistles by default, or do research into how to allow the bells and whistles to be separately and individually installed later. I'm fine with either solution, I just want to be able to do my coverage tests.
