@@ -1,15 +1,15 @@
-From: "MaddieM4" <MaddieM4@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: When go-1.3 is installed, cannot use godoc
-Date: Tue, 02 Sep 2014 19:19:53 +0000
-Message-ID: <3930.c54203422@nixpkgs.nixlore.dev>
-In-Reply-To: <3930@nixpkgs.nixlore.dev>
-References: <3930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Bump version of Dwarf Fortress to 40_09. Build graphics library for dwar...
+Date: Tue, 02 Sep 2014 19:29:56 +0000
+Message-ID: <3703.c54204760@nixpkgs.nixlore.dev>
+In-Reply-To: <3703@nixpkgs.nixlore.dev>
+References: <3703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3930#issuecomment-54203422
-X-GitHub-Login: MaddieM4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3703#issuecomment-54204760
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, the whole story for installing extra Go tools (like gocover) is really miserable on NixOS. We should either provide Go with all the bells and whistles by default, or do research into how to allow the bells and whistles to be separately and individually installed later. I'm fine with either solution, I just want to be able to do my coverage tests.
+Feel free to merge. I'm still getting the same error, but I don't care enough to investigate deep (it's _unfree_ & game).
