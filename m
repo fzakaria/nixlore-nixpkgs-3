@@ -1,30 +1,45 @@
 From: "Cray Elliott" <MP2E@archlinux.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Add notice for chocolateDoomMaster
-Date: Tue, 02 Sep 2014 08:37:58 +0000
-Message-ID: <3934.patch.b61d98728cb6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Fix chocolateDoom and chocolateDoomMaster descriptions
+Date: Tue, 02 Sep 2014 08:37:59 +0000
+Message-ID: <3934.patch.d2270f8d79e7@nixpkgs.nixlore.dev>
 In-Reply-To: <3934@nixpkgs.nixlore.dev>
 References: <3934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3934/commits/b61d98728cb6564da06c0b72a8071a7da58bd32d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3934/commits/d2270f8d79e77beb4989b3bdf9429f465e14ad95
 X-GitHub-Login: MP2E
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/games/chocolate-doom/default.nix | 2 +-
+ pkgs/games/chocolate-doom/master.nix  | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b84e986b499f..7b9e52ccc00b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -754,6 +754,7 @@ let
-   chkrootkit = callPackage ../tools/security/chkrootkit { };
+diff --git a/pkgs/games/chocolate-doom/default.nix b/pkgs/games/chocolate-doom/default.nix
+index 9cbc33dd9551..157d1b42af62 100644
+--- a/pkgs/games/chocolate-doom/default.nix
++++ b/pkgs/games/chocolate-doom/default.nix
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
  
-   chocolateDoom = callPackage ../games/chocolate-doom { };
-+  # master is here because chocolateDoom v2.0 has broken netplay
-   chocolateDoomMaster = callPackage ../games/chocolate-doom/master.nix { };
+   meta = {
+     homepage = http://chocolate-doom.org/;
+-    description = "Chocolate Doom is a Doom source port that accurately reproduces the experience of Doom as it was played in the 1990s.";
++    description = "A Doom source port that accurately reproduces the experience of Doom as it was played in the 1990s";
+     license = stdenv.lib.licenses.gpl2Plus;
+     maintainers = with stdenv.lib.maintainers; [ MP2E ];
+   };
+diff --git a/pkgs/games/chocolate-doom/master.nix b/pkgs/games/chocolate-doom/master.nix
+index 78db86ac059b..f0dc62aaaae7 100644
+--- a/pkgs/games/chocolate-doom/master.nix
++++ b/pkgs/games/chocolate-doom/master.nix
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
  
-   chrony = callPackage ../tools/networking/chrony { };
+   meta = {
+     homepage = http://chocolate-doom.org/;
+-    description = "Chocolate Doom is a Doom source port that accurately reproduces the experience of Doom as it was played in the 1990s.";
++    description = "A Doom source port that accurately reproduces the experience of Doom as it was played in the 1990s";
+     license = stdenv.lib.licenses.gpl2Plus;
+     maintainers = with stdenv.lib.maintainers; [ MP2E ];
+   };
