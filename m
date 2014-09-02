@@ -1,12 +1,12 @@
 From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] nixos/network-interfaces: Validate the subnets for ipv4 routes
-Date: Tue, 02 Sep 2014 04:13:40 +0000
-Message-ID: <3929.patch.47bcd4d97a13@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nixos/network-interfaces: Pick the best default gateway interface
+Date: Tue, 02 Sep 2014 04:13:41 +0000
+Message-ID: <3929.patch.957b68efb400@nixpkgs.nixlore.dev>
 In-Reply-To: <3929@nixpkgs.nixlore.dev>
 References: <3929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3929/commits/47bcd4d97a139c9e60bff167673cf99d7ca61896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3929/commits/957b68efb40015b9f8bddfbce9da88c89ab7540f
 X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,25 +17,48 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 8 insertions(+), 4 deletions(-)
 
 diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
-index 8229885cfb5e..0ff3546ffb49 100644
+index 0ff3546ffb49..c0752f7934f6 100644
 --- a/nixos/modules/tasks/network-interfaces.nix
 +++ b/nixos/modules/tasks/network-interfaces.nix
-@@ -571,10 +571,14 @@ in
-         assertion = cfg.defaultGateway != null -> length gatewayInterfaces == 1;
+@@ -21,7 +21,7 @@ let
+     (fold (num: _: num / 2) (ipToInt address) (range 1 (32-prefixLength)))
+     (range 1 (32-prefixLength));
+ 
+-  gatewayInterfaces = flatten (flip mapAttrsToList cfg.interfaces (name: data:
++  unsortedGatewayInterfaces = flatten (flip mapAttrsToList cfg.interfaces (name: data:
+     if any ({ address, prefixLength, ... }:
+         subnetOf address prefixLength == subnetOf cfg.defaultGateway prefixLength
+       )
+@@ -29,9 +29,13 @@ let
+         address = data.ipAddress;
+         prefixLength = data.prefixLength;
+       })
+-    then name else [ ]
++    then { inherit name prefixLength; } else [ ]
+   ));
+ 
++  gatewayInterfaces = flip sort unsortedGatewayInterfaces (a: b:
++    a.prefixLength < b.prefixLength
++  );
++
+   addrOpts = v:
+     assert v == 4 || v == 6;
+     {
+@@ -568,7 +572,7 @@ in
+ 
+     assertions = [
+       {
+-        assertion = cfg.defaultGateway != null -> length gatewayInterfaces == 1;
++        assertion = cfg.defaultGateway != null -> gatewayInterfaces != [ ];
          message = "Could not determine which interface communicates to the default gateway.";
        }
--      ] ++ flip map interfaces (i: {
--        assertion = i.subnetMask == null;
--        message = "The networking.interfaces.${i.name}.subnetMask option is defunct. Use prefixLength instead.";
--      });
-+      ] ++ flatten (flip map interfaces (i: [ {
-+          assertion = i.subnetMask == null;
-+          message = "The networking.interfaces.${i.name}.subnetMask option is defunct. Use prefixLength instead.";
-+        } ] ++ flip map i.routes4 (r: {
-+          assertion = r.address != "default" -> subnetOf r.address 32 == subnetOf r.address r.prefixLength;
-+          message = "Route ${r.address}/${r.prefixLength} must use the base address in the subnet";
-+        })
-+      ));
- 
-     boot.kernelModules = [ ]
-       ++ optional cfg.enableIPv6 "ipv6"
+       ] ++ flatten (flip map interfaces (i: [ {
+@@ -680,7 +684,7 @@ in
+               };
+             routes = i.routes4 ++ optionals cfg.enableIPv6 i.routes6
+               ++ optional (gatewayInterfaces != [ ]
+-                && i.name == head gatewayInterfaces) {
++                && i.name == (head gatewayInterfaces).name) {
+                   address = "default";
+                   type = null;
+                   via = cfg.defaultGateway;
