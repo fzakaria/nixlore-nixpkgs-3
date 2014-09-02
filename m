@@ -1,34 +1,21 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "aherrmann" <aherrmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Keep libgcc_s.so.1 around in the glibc out dir
-Date: Tue, 02 Sep 2014 05:45:43 +0000
-Message-ID: <3548.c54111747@nixpkgs.nixlore.dev>
-In-Reply-To: <3548@nixpkgs.nixlore.dev>
-References: <3548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] MPI support for HDF5 and SGE support for OpenMPI
+Date: Tue, 02 Sep 2014 12:11:19 +0000
+Message-ID: <3316.c54142375@nixpkgs.nixlore.dev>
+In-Reply-To: <3316@nixpkgs.nixlore.dev>
+References: <3316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3548#issuecomment-54111747
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3316#issuecomment-54142375
+X-GitHub-Login: aherrmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for the detailed and very nicely formulated info, maybe I was a bit trigger happy flame-wise, sorry about that.
+@iElectric Thanks for that hint. I'm using Nix in single user mode on an openSUSE host, hence I can't use chroot builds there. So, I used nixops to construct a virtualbox machine for this purpose.
 
-Well, your message had significant amount of useful information and
-fully explained the reason for your being annoyed, so that's OK.
+On that machine I can reproduce the issue with `nix-build`. However, I cannot reproduce it when I build in a nix-shell. Not even in a pure one. So, it must be some issue with the chroot environment.
 
-> I'm also missing out by not being on IRC, but that doesn't really fit my style of communication and time management.  I tried multiple times and I somehow couldn't manage to stay.
+The offending tests are spawning tests. I.e. a process that spawns its own mpi workers, rather than being run with the final number of processes from the beginning. Maybe this fails due to a restriction in the chroot environment?
 
-This is OK, but well, you may miss some things that way.
-
-> And yes, doing this managerial/janitorial bug squashing work is highly important and of course I can't require you to dig deep into everything single issue, understood.
-> 
-> Thanks for taking care of the open issues, getting a little bit of nudging here and there is a lot better for the project than to just be silent on pulls!
-
-I'm afraid it won't take long to make me completely annoyed by cleaning
-up old PRs but I _hope_ to sort out everything older than a month by 
-then…
-
-And maybe start a ZHF-like project.
-
-OK, now to read and comment on your smaller stdenv-cleanup PR…
+Spawning mpi workers in a chroot environment seems like a quite uncommon usage scenario, so I will simply deactivate the offending test-cases. Do you agree with this?
