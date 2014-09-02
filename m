@@ -1,15 +1,15 @@
-From: "wkennington" <wkennington@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/network-interfaces: Implement the ability to add arbitrary routes
-Date: Tue, 02 Sep 2014 15:37:52 +0000
-Message-ID: <3929.c54170829@nixpkgs.nixlore.dev>
-In-Reply-To: <3929@nixpkgs.nixlore.dev>
-References: <3929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Bump version of Dwarf Fortress to 40_09. Build graphics library for dwar...
+Date: Tue, 02 Sep 2014 16:27:44 +0000
+Message-ID: <3703.c54178740@nixpkgs.nixlore.dev>
+In-Reply-To: <3703@nixpkgs.nixlore.dev>
+References: <3703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3929#issuecomment-54170829
-X-GitHub-Login: wkennington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3703#issuecomment-54178740
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@robberer You won't encounter any of the slowdown related to that code if you don't use the defaultGateway option and instead use the new route options.
+This one seems to work really good here (especially since the 'master' df is broken _again_). Anyone not ok with me merging it?
