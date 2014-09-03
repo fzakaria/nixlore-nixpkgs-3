@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "michelk" <michelk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Vym: New Package
-Date: Wed, 03 Sep 2014 07:29:43 +0000
-Message-ID: <3700.closed.1409729383@nixpkgs.nixlore.dev>
-In-Reply-To: <3700@nixpkgs.nixlore.dev>
-References: <3700@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell-ghc-mod: update to 5.0.1.2
+Date: Wed, 03 Sep 2014 07:37:34 +0000
+Message-ID: <3946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3700
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3946
+X-GitHub-Login: michelk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3946
+base-commit: 18c5119f18d7ef9f3053e05b2b41f1c006e99994
