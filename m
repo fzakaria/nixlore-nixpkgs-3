@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Adds ocaml-sqlite3EZ and its dependency ocaml+twt
-Date: Wed, 03 Sep 2014 11:00:55 +0000
-Message-ID: <3712.merged.1409742055@nixpkgs.nixlore.dev>
-In-Reply-To: <3712@nixpkgs.nixlore.dev>
-References: <3712@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] keepassx: update to 2.0-alpha6
+Date: Wed, 03 Sep 2014 11:33:40 +0000
+Message-ID: <3952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3712
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3952
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 53c9a179591910d6ee41ea97135d757897a6ef92.
+https://github.com/keepassx/keepassx/archive/2.0-alpha6.tar.gz
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3952
+base-commit: 66ee6e03e7963b0de6ae7e35eb334f6a2fd75944
