@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "nathan-gs" <nathan-gs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] FME: New Package
-Date: Wed, 03 Sep 2014 07:59:00 +0000
-Message-ID: <3695.closed.1409731140@nixpkgs.nixlore.dev>
-In-Reply-To: <3695@nixpkgs.nixlore.dev>
-References: <3695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Copy.com: client
+Date: Wed, 03 Sep 2014 08:01:51 +0000
+Message-ID: <3617.c54263837@nixpkgs.nixlore.dev>
+In-Reply-To: <3617@nixpkgs.nixlore.dev>
+References: <3617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3695
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3617#issuecomment-54263837
+X-GitHub-Login: nathan-gs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Great! Thanks.
