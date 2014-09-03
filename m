@@ -1,15 +1,15 @@
-From: "tailhook" <tailhook@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dnsmasq: Fix regressions during the systemd update
-Date: Wed, 03 Sep 2014 00:54:20 +0000
-Message-ID: <3940.c54239104@nixpkgs.nixlore.dev>
-In-Reply-To: <3940@nixpkgs.nixlore.dev>
-References: <3940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] diod: add systemd service and config
+Date: Wed, 03 Sep 2014 01:22:42 +0000
+Message-ID: <3941.c54240917@nixpkgs.nixlore.dev>
+In-Reply-To: <3941@nixpkgs.nixlore.dev>
+References: <3941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3940#issuecomment-54239104
-X-GitHub-Login: tailhook
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3941#issuecomment-54240917
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm. Probably you're right.
+@lethalman should be better now.
