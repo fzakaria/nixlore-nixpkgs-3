@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "rbvermaa" <rbvermaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-ghc-mod: update to 5.0.1.2
-Date: Wed, 03 Sep 2014 09:05:59 +0000
-Message-ID: <3946.closed.1409735159@nixpkgs.nixlore.dev>
-In-Reply-To: <3946@nixpkgs.nixlore.dev>
-References: <3946@nixpkgs.nixlore.dev>
+Subject: Re: Can we create 2 new labels: New Package, Updated Package
+Date: Wed, 03 Sep 2014 09:13:21 +0000
+Message-ID: <3948.c54270588@nixpkgs.nixlore.dev>
+In-Reply-To: <3948@nixpkgs.nixlore.dev>
+References: <3948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3946
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3948#issuecomment-54270588
+X-GitHub-Login: rbvermaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I added new-package, update-package, security and work-in-progress.
