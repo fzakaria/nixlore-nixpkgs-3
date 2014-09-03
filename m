@@ -1,15 +1,15 @@
-From: "pikajude" <pikajude@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Stop binutils from trying to build on Darwin
-Date: Wed, 03 Sep 2014 17:00:41 +0000
-Message-ID: <3465.c54329396@nixpkgs.nixlore.dev>
-In-Reply-To: <3465@nixpkgs.nixlore.dev>
-References: <3465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] Pleasant Ruby support
+Date: Wed, 03 Sep 2014 18:38:29 +0000
+Message-ID: <3491.c54345004@nixpkgs.nixlore.dev>
+In-Reply-To: <3491@nixpkgs.nixlore.dev>
+References: <3491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3465#issuecomment-54329396
-X-GitHub-Login: pikajude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3491#issuecomment-54345004
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, now that I'm using darwin-stdenv and I don't know of anyone else that can reproduce this bug, I'm not completely sure this PR is necessary anymore.
+@joelteon: @aflatter's commits make the same sorts of changes that I was planing on implementing. How do you feel about incorporating his changes? This PR, along with those changes, looks pretty solid to me. :+1:
