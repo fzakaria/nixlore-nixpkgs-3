@@ -1,15 +1,27 @@
-From: "aherrmann" <aherrmann@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Python wrappers for mpi and hdf5 (with mpi support for hdf5)
-Date: Wed, 03 Sep 2014 19:35:09 +0000
-Message-ID: <3938.c54353206@nixpkgs.nixlore.dev>
-In-Reply-To: <3938@nixpkgs.nixlore.dev>
-References: <3938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add cross-compilation support for go compiler
+Date: Wed, 03 Sep 2014 19:39:46 +0000
+Message-ID: <3603.c54353828@nixpkgs.nixlore.dev>
+In-Reply-To: <3603@nixpkgs.nixlore.dev>
+References: <3603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3938#issuecomment-54353206
-X-GitHub-Login: aherrmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3603#issuecomment-54353828
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra Sorry about that. The last two commits should fix it.
+@7c6f434c 
+
+> I just wanted to make sure it is not a 2× slowdown first (if it were,
+> it would have to be optional and no second opinions would be needed).
+
+Well, looks like I was wrong:
+
+```
+nix-build ~/src/nixpkgs -A go  440.18s user 135.64s system 168% cpu 5:41.64 total
+nix-build ~/src/nixpkgs -A go  981.65s user 280.00s system 189% cpu 11:06.19 total
+```
+
+I'll make it an option.
