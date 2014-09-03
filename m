@@ -1,13 +1,13 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix some USB keyboards not working in initrd shell
-Date: Tue, 02 Sep 2014 19:38:24 +0000
-Message-ID: <2169.closed.1409686704@nixpkgs.nixlore.dev>
-In-Reply-To: <2169@nixpkgs.nixlore.dev>
-References: <2169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yandex-disk: fix the url; introduce systemd.service
+Date: Wed, 03 Sep 2014 08:29:36 +0000
+Message-ID: <2228.closed.1409732976@nixpkgs.nixlore.dev>
+In-Reply-To: <2228@nixpkgs.nixlore.dev>
+References: <2228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2169
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2228
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
