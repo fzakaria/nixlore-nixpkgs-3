@@ -1,39 +1,42 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "lovek323" <lovek323@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos: networking does not restart successfully
-Date: Wed, 03 Sep 2014 22:42:10 +0000
-Message-ID: <3959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] Suitable clang stdenv for Darwin
+Date: Wed, 03 Sep 2014 23:57:10 +0000
+Message-ID: <3661.c54386418@nixpkgs.nixlore.dev>
+In-Reply-To: <3661@nixpkgs.nixlore.dev>
+References: <3661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3959
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3661#issuecomment-54386418
+X-GitHub-Login: lovek323
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is config i use:
+This is great work. I was able to build _almost_ everything. I could not, however, build nix itself. I am currently looking into the issue, but this seems like the first error:
 
 ```
-      # we already have router
-      networking.firewall.enable = false;
-      networking.bridges = {
-        br0.interfaces = [ "eth0" ];
-      };
-      networking.useDHCP = false;
-      networking.interfaces = {
-        br0 = {
-          ipAddress = "192.168.231.100";
-          prefixLength = 24;
-        };
-      };
-      networking.nameservers = ["192.168.231.1" "8.8.8.8" "4.4.4.4"];
-      networking.defaultGateway = "192.168.231.1";
+/nix/store/q0bdfywqiw5ld8m29v2xp3ff4hsd8k0s-perl-5.16.3/lib/perl5/5.16.3/darwin-2level/CORE/pad.h:236:17: error: invalid suffix on literal; C++11 requires a space between literal and identifier [-Wreserved-user-defined-literal]
+              "Pad 0x%"UVxf"[0x%"UVxf"] set_cur    depth=%d\n", \
 
-      services.udev.extraRules = ''
-        ACTION=="add", SUBSYSTEM=="net", ATTR{address}=="bc:5f:f4:9b:46:d6", NAME="eth0"
-      '';
+/nix/store/q0bdfywqiw5ld8m29v2xp3ff4hsd8k0s-perl-5.16.3/lib/perl5/5.16.3/darwin-2level/CORE/pad.h:236:27: error: invalid suffix on literal; C++11 requires a space between literal and identifier [-Wreserved-user-defined-literal]
+              "Pad 0x%"UVxf"[0x%"UVxf"] set_cur    depth=%d\n", \
+                                 ^
+
+/nix/store/q0bdfywqiw5ld8m29v2xp3ff4hsd8k0s-perl-5.16.3/lib/perl5/5.16.3/darwin-2level/CORE/pad.h:254:17: error: invalid suffix on literal; C++11 requires a space between literal and identifier [-Wreserved-user-defined-literal]
+              "Pad 0x%"UVxf"[0x%"UVxf"] save_local\n",          \
+                       ^
+
+/nix/store/q0bdfywqiw5ld8m29v2xp3ff4hsd8k0s-perl-5.16.3/lib/perl5/5.16.3/darwin-2level/CORE/pad.h:254:27: error: invalid suffix on literal; C++11 requires a space between literal and identifier [-Wreserved-user-defined-literal]
+              "Pad 0x%"UVxf"[0x%"UVxf"] save_local\n",          \
+                                 ^
+
+/nix/store/q0bdfywqiw5ld8m29v2xp3ff4hsd8k0s-perl-5.16.3/lib/perl5/5.16.3/darwin-2level/CORE/pad.h:262:17: error: invalid suffix on literal; C++11 requires a space between literal and identifier [-Wreserved-user-defined-literal]
+              "Pad 0x%"UVxf"[0x%"UVxf"] restore_local\n",       \
+                       ^
+
+/nix/store/q0bdfywqiw5ld8m29v2xp3ff4hsd8k0s-perl-5.16.3/lib/perl5/5.16.3/darwin-2level/CORE/pad.h:262:27: error: invalid suffix on literal; C++11 requires a space between literal and identifier [-Wreserved-user-defined-literal]
+              "Pad 0x%"UVxf"[0x%"UVxf"] restore_local\n",       \
+                                 ^
 ```
 
-and whenever networking restarts, server gets offline and i have to manually restart it.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/3959
+**EDIT:** I was able to fix that issue by adding `-std=gnu++98` to `CXXFLAGS` in `configureFlags`. I then get a whole bunch of test failures, so now I'm looking into that.
