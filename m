@@ -1,15 +1,21 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox 31 freezes when trying to open gmail.com
-Date: Thu, 04 Sep 2014 16:55:06 +0000
-Message-ID: <3652.closed.1409849706@nixpkgs.nixlore.dev>
-In-Reply-To: <3652@nixpkgs.nixlore.dev>
-References: <3652@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Updated the SHA256 of the synergy package
+Date: Thu, 04 Sep 2014 17:03:36 +0000
+Message-ID: <3968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3652
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3968
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This PR updates the sha256 of the synergy package.
+
+Note that the version number is not updated, as it is already correct for this version of the package (see #3967 ) (missing the last `.1`, if that one is important, too, I'll update this PR).
+
+This is my first contribution to nixos, I hope I've done everything right!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3968
+base-commit: a3b9bf6c87f1423ffbc20ae07a21977aaa19b436
