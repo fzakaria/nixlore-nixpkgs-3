@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "ip1981" <ip1981@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-ghc-server: initial expression
-Date: Thu, 04 Sep 2014 12:46:10 +0000
-Message-ID: <3964.closed.1409834770@nixpkgs.nixlore.dev>
-In-Reply-To: <3964@nixpkgs.nixlore.dev>
-References: <3964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fixed buildLocalCabal by defining temporary $HOME
+Date: Thu, 04 Sep 2014 12:55:27 +0000
+Message-ID: <3956.c54469926@nixpkgs.nixlore.dev>
+In-Reply-To: <3956@nixpkgs.nixlore.dev>
+References: <3956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3964
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3956#issuecomment-54469926
+X-GitHub-Login: ip1981
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Ok, updated. Good to know that `TMPDIR == NIX_BUILD_TOP`.
