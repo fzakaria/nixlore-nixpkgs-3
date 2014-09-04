@@ -1,15 +1,21 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add the Geant4 Monte Carlo radiation transport toolkit and its Python bindings.
-Date: Thu, 04 Sep 2014 17:08:51 +0000
-Message-ID: <3963.c54511270@nixpkgs.nixlore.dev>
-In-Reply-To: <3963@nixpkgs.nixlore.dev>
-References: <3963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Updated the SHA256 of the synergy package
+Date: Thu, 04 Sep 2014 17:16:29 +0000
+Message-ID: <3968.c54512327@nixpkgs.nixlore.dev>
+In-Reply-To: <3968@nixpkgs.nixlore.dev>
+References: <3968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3963#issuecomment-54511270
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3968#issuecomment-54512327
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a reason to package multiple patchlevels of the previous major version (with the same minor version) from the get-go?
+@lethalman The version of the synergy software is actuelly `1.5.1` at the moment. The version in the default.nix definition is `1.5`.
+
+I'll submit another commit which updates this.
+
+---
+
+Nvm. I messed something up. The version in the default.nix is actually `1.5.1` ... I'm sorry!
