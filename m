@@ -1,50 +1,55 @@
-From: "Michael Fellinger" <m.fellinger@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] diod: fix service
-Date: Fri, 05 Sep 2014 12:40:40 +0000
-Message-ID: <3977.patch.00887dc3f8a4@nixpkgs.nixlore.dev>
-In-Reply-To: <3977@nixpkgs.nixlore.dev>
-References: <3977@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unrar: update from 5.1.5 to 5.1.7, change license to 'unfree-redistributable'
+Date: Fri, 05 Sep 2014 14:27:59 +0000
+Message-ID: <3978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3977/commits/00887dc3f8a406b0aefdea28099e7f55a99c608a
-X-GitHub-Login: manveru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3978
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/network-filesystems/diod.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+@Fuuzetsu pointed out that this package had a bad license https://github.com/Fuuzetsu/nixpkgs/commit/eac5176529d4d7fa99fe685ba408d22ef8e8f6c7, and I noticed it needs the version bumped too.
 
-diff --git a/nixos/modules/services/network-filesystems/diod.nix b/nixos/modules/services/network-filesystems/diod.nix
-index 1ab5f52d438c..7de7acaa4a08 100644
---- a/nixos/modules/services/network-filesystems/diod.nix
-+++ b/nixos/modules/services/network-filesystems/diod.nix
-@@ -31,7 +31,7 @@ in
- 
-       listen = mkOption {
-         type = types.listOf types.str;
--        default = [ ];
-+        default = [ "0.0.0.0:564" ];
-         description = ''
-           [ "IP:PORT" [,"IP:PORT",...] ]
-           List the interfaces and ports that diod should listen on.
-@@ -39,7 +39,7 @@ in
-       };
- 
-       exports = mkOption {
--        type = types.listOf types.path;
-+        type = types.listOf types.str;
-         default = [];
-         description = ''
-           List the file systems that clients will be allowed to mount. All paths should
-@@ -152,7 +152,8 @@ in
-       wantedBy = [ "multi-user.target" ];
-       after = [ "network.target" ];
-       serviceConfig = {
--        ExecStart = "${pkgs.diod}/sbin/diod -c ${diodConfig}";
-+        ExecStart = "${pkgs.diod}/sbin/diod -f -c ${diodConfig}";
-+        Capabilities = "cap_net_bind_service+=ep";
-       };
-     };
-   };
+Does this qualify as unfree-redistributable?
+
+```
+ ******    *****   ******   UnRAR - free utility for RAR archives
+ **   **  **   **  **   **  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ ******   *******  ******    License for use and distribution of
+ **   **  **   **  **   **   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ **   **  **   **  **   **         FREE portable version
+                                   ~~~~~~~~~~~~~~~~~~~~~
+      The source code of UnRAR utility is freeware. This means:
+   1. All copyrights to RAR and the utility UnRAR are exclusively
+      owned by the author - Alexander Roshal.
+   2. UnRAR source code may be used in any software to handle
+      RAR archives without limitations free of charge, but cannot be
+      used to develop RAR (WinRAR) compatible archiver and to
+      re-create RAR compression algorithm, which is proprietary.
+      Distribution of modified UnRAR source code in separate form
+      or as a part of other software is permitted, provided that
+      full text of this paragraph, starting from "UnRAR source code"
+      words, is included in license, or in documentation if license
+      is not available, and in source code comments of resulting package.
+   3. The UnRAR utility may be freely distributed. It is allowed
+      to distribute UnRAR inside of other software packages.
+   4. THE RAR ARCHIVER AND THE UnRAR UTILITY ARE DISTRIBUTED "AS IS".
+      NO WARRANTY OF ANY KIND IS EXPRESSED OR IMPLIED.  YOU USE AT 
+      YOUR OWN RISK. THE AUTHOR WILL NOT BE LIABLE FOR DATA LOSS, 
+      DAMAGES, LOSS OF PROFITS OR ANY OTHER KIND OF LOSS WHILE USING
+      OR MISUSING THIS SOFTWARE.
+   5. Installing and using the UnRAR utility signifies acceptance of
+      these terms and conditions of the license.
+   6. If you don't agree with terms of the license you must remove
+      UnRAR files from your storage devices and cease to use the
+      utility.
+      Thank you for your interest in RAR and UnRAR.
+                                            Alexander L. Roshal
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3978
+base-commit: 7f5bc1018670f2b2389b106408308af1cdb7b96d
