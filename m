@@ -1,55 +1,67 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Emery Hemingway" <emery@vfemail.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unrar: update from 5.1.5 to 5.1.7, change license to 'unfree-redistributable'
-Date: Fri, 05 Sep 2014 14:27:59 +0000
-Message-ID: <3978@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unrar: update from 5.1.5 to 5.1.7, change license to 'unfree-redistributable'
+Date: Fri, 05 Sep 2014 14:28:00 +0000
+Message-ID: <3978.patch.1124d8a9b963@nixpkgs.nixlore.dev>
+In-Reply-To: <3978@nixpkgs.nixlore.dev>
+References: <3978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3978/commits/1124d8a9b963bd9dac28dcf9db29f07377ff2075
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Fuuzetsu pointed out that this package had a bad license https://github.com/Fuuzetsu/nixpkgs/commit/eac5176529d4d7fa99fe685ba408d22ef8e8f6c7, and I noticed it needs the version bumped too.
-
-Does this qualify as unfree-redistributable?
-
-```
- ******    *****   ******   UnRAR - free utility for RAR archives
- **   **  **   **  **   **  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
- ******   *******  ******    License for use and distribution of
- **   **  **   **  **   **   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
- **   **  **   **  **   **         FREE portable version
-                                   ~~~~~~~~~~~~~~~~~~~~~
-      The source code of UnRAR utility is freeware. This means:
-   1. All copyrights to RAR and the utility UnRAR are exclusively
-      owned by the author - Alexander Roshal.
-   2. UnRAR source code may be used in any software to handle
-      RAR archives without limitations free of charge, but cannot be
-      used to develop RAR (WinRAR) compatible archiver and to
-      re-create RAR compression algorithm, which is proprietary.
-      Distribution of modified UnRAR source code in separate form
-      or as a part of other software is permitted, provided that
-      full text of this paragraph, starting from "UnRAR source code"
-      words, is included in license, or in documentation if license
-      is not available, and in source code comments of resulting package.
-   3. The UnRAR utility may be freely distributed. It is allowed
-      to distribute UnRAR inside of other software packages.
-   4. THE RAR ARCHIVER AND THE UnRAR UTILITY ARE DISTRIBUTED "AS IS".
-      NO WARRANTY OF ANY KIND IS EXPRESSED OR IMPLIED.  YOU USE AT 
-      YOUR OWN RISK. THE AUTHOR WILL NOT BE LIABLE FOR DATA LOSS, 
-      DAMAGES, LOSS OF PROFITS OR ANY OTHER KIND OF LOSS WHILE USING
-      OR MISUSING THIS SOFTWARE.
-   5. Installing and using the UnRAR utility signifies acceptance of
-      these terms and conditions of the license.
-   6. If you don't agree with terms of the license you must remove
-      UnRAR files from your storage devices and cease to use the
-      utility.
-      Thank you for your interest in RAR and UnRAR.
-                                            Alexander L. Roshal
-
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/3978
-base-commit: 7f5bc1018670f2b2389b106408308af1cdb7b96d
+ pkgs/tools/archivers/unrar/default.nix | 27 ++++++++++++--------------
+ 1 file changed, 12 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/tools/archivers/unrar/default.nix b/pkgs/tools/archivers/unrar/default.nix
+index 2757c2ee457b..a13c4c3b70bd 100644
+--- a/pkgs/tools/archivers/unrar/default.nix
++++ b/pkgs/tools/archivers/unrar/default.nix
+@@ -1,32 +1,29 @@
+ {stdenv, fetchurl}:
+ 
+ let
+-  version = "5.1.5";
++  version = "5.1.7";
+ in
+ stdenv.mkDerivation {
+   name = "unrar-${version}";
+ 
+   src = fetchurl {
+     url = "http://www.rarlab.com/rar/unrarsrc-${version}.tar.gz";
+-    sha256 = "1jrla255911rbl953br2xbgvyw15kpi11r4lpqm3jlw553ccw912";
++    sha256 = "13ida8vcamiagl40d9yfjma9k6givxczhx278f1p7bv9wgb8gfmc";
+   };
+ 
+-  patchPhase = ''
+-    sed -i \
+-      -e "/CXX=/d" \
+-      -e "/CXXFLAGS=/d" \
+-      makefile
+-  '';
+-
+   installPhase = ''
+-    mkdir -p $out/bin
+-    cp unrar $out/bin
++    installBin unrar
++
++    mkdir -p $out/share/doc/unrar
++    cp acknow.txt license.txt \
++        $out/share/doc/unrar
+   '';
+ 
+-  meta = {
++  meta = with stdenv.lib; {
+     description = "Utility for RAR archives";
+-    license = stdenv.lib.licenses.unfree;
+-    maintainers = [ stdenv.lib.maintainers.emery ];
+-    platforms = stdenv.lib.platforms.linux ++ stdenv.lib.platforms.darwin; # arbitrary
++    homepage = http://www.rarlab.com/;
++    license = licenses.unfree-redistributable;
++    maintainers = [ maintainers.emery ];
++    platforms = platforms.all;
+   };
+ }
