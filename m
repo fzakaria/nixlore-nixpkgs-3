@@ -1,15 +1,17 @@
 From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] release: don't build broken packages, don't build tested on unsupported systems
-Date: Fri, 05 Sep 2014 08:46:42 +0000
-Message-ID: <3953.merged.1409906802@nixpkgs.nixlore.dev>
-In-Reply-To: <3953@nixpkgs.nixlore.dev>
-References: <3953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add the Geant4 Monte Carlo radiation transport toolkit and its Python bindings.
+Date: Fri, 05 Sep 2014 09:21:07 +0000
+Message-ID: <3963.c54602741@nixpkgs.nixlore.dev>
+In-Reply-To: <3963@nixpkgs.nixlore.dev>
+References: <3963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3963#issuecomment-54602741
 X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 002b067750c88d0e7bc451a05a85f973534f18c2.
+I don't think we should keep multiple versions around to make research results reproducible. If people require that, they should either:
+- Record the exact Nixpkgs version used (i.e. the Git commit hash). This way you reproduce everything, including all dependencies.
+- Make a private copy of the Geant Nix expression.
