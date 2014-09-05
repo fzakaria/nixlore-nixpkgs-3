@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] release: don't build broken packages, don't build tested on unsupported systems
-Date: Fri, 05 Sep 2014 10:41:25 +0000
-Message-ID: <3953.c54609806@nixpkgs.nixlore.dev>
-In-Reply-To: <3953@nixpkgs.nixlore.dev>
-References: <3953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Updated the SHA256 of the synergy package
+Date: Fri, 05 Sep 2014 12:31:04 +0000
+Message-ID: <3968.c54618834@nixpkgs.nixlore.dev>
+In-Reply-To: <3968@nixpkgs.nixlore.dev>
+References: <3968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3953#issuecomment-54609806
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3968#issuecomment-54618834
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, so we get rid of the broken/unsupported evaluation "errors" on Hydra? Nice!
+@edolstra , @vcunat So I actually was wrong by using `sha256sum`? :-) okay... then this makes sence for me. Thank you for the explanation!
