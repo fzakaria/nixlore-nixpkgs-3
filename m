@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "aristidb" <aristidb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Updated the SHA256 of the synergy package
-Date: Sat, 06 Sep 2014 06:56:24 +0000
-Message-ID: <3968.c54704668@nixpkgs.nixlore.dev>
-In-Reply-To: <3968@nixpkgs.nixlore.dev>
-References: <3968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add luna cpp build for eclipse
+Date: Sat, 06 Sep 2014 08:49:26 +0000
+Message-ID: <3980.c54706716@nixpkgs.nixlore.dev>
+In-Reply-To: <3980@nixpkgs.nixlore.dev>
+References: <3980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3968#issuecomment-54704668
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3980#issuecomment-54706716
+X-GitHub-Login: aristidb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer: No, **both** options are correct. However, it's easier to use e.g. `nix-prefetch-url`.
+Don't use md5. Use nix-prefetch-url to obtain the SHA256.
