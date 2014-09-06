@@ -1,15 +1,15 @@
 From: "aristidb" <aristidb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add luna cpp build for eclipse
-Date: Sat, 06 Sep 2014 08:49:26 +0000
-Message-ID: <3980.c54706716@nixpkgs.nixlore.dev>
-In-Reply-To: <3980@nixpkgs.nixlore.dev>
-References: <3980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsync: update 3.1.0 to 3.1.1
+Date: Sat, 06 Sep 2014 08:50:49 +0000
+Message-ID: <3979.merged.1409993449@nixpkgs.nixlore.dev>
+In-Reply-To: <3979@nixpkgs.nixlore.dev>
+References: <3979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3980#issuecomment-54706716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3979
 X-GitHub-Login: aristidb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't use md5. Use nix-prefetch-url to obtain the SHA256.
+Merged into master as 3ec51fba2ff24378fc13aff8697bb4448e90fb35.
