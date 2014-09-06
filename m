@@ -1,15 +1,15 @@
-From: "nathanielbaxter" <nathanielbaxter@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steamChrootEnv: add conditional pulseaudio support
-Date: Sat, 06 Sep 2014 02:02:11 +0000
-Message-ID: <3973.closed.1409968931@nixpkgs.nixlore.dev>
-In-Reply-To: <3973@nixpkgs.nixlore.dev>
-References: <3973@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefox-bin: update to version 32.0
+Date: Sat, 06 Sep 2014 03:01:42 +0000
+Message-ID: <3985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3973
-X-GitHub-Login: nathanielbaxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3985
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3985
+base-commit: 53fa51717658830f466b539a21d5401056b8adce
