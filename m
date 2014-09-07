@@ -1,21 +1,22 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Remove types.functionTo
-Date: Sun, 07 Sep 2014 17:27:21 +0000
-Message-ID: <3866.c54753663@nixpkgs.nixlore.dev>
-In-Reply-To: <3866@nixpkgs.nixlore.dev>
-References: <3866@nixpkgs.nixlore.dev>
+Subject: VirtualBox-GuestAdditions-4.3.12-3.16 fails compilation
+Date: Sun, 07 Sep 2014 17:31:41 +0000
+Message-ID: <4000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3866#issuecomment-54753663
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4000
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem of functions, is that the default value and the definition cannot be automatically serialized, and thus tools such as the documentation / nixos-option / nixos-option-search have to deal with it.
+Rebuilding my system with
+   services.virtualbox.enable = true
+on my system fails with an error generic_fie_aio_read and generic_file_aio_write undefined.
 
-Also, as strange as it might seems from a developer perspective, "function" is a term that a lot of persons forgot after college.  So suggesting to a user to write a function is bad.
+According to [an Ubuntu bug report](https://bugs.launchpad.net/ubuntu/+source/virtualbox/+bug/1340923) this has been fixed upstream with version 4.3.14.
 
-> It does make me think whether there are no places where a function makes more sense than whatever it is currently using.
+/cc @svanderburg
 
-In general a user does not need to make a function, the only instance of a function which remains is not represented as a type in the module system.  This is for `nixpkgs.config.packageOverrides` (see http://nixos.org/nixos/manual/#sec-customising-packages ).
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/4000
