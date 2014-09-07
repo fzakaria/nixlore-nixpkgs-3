@@ -1,17 +1,19 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "ip1981" <ip1981@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Python wrappers for mpi and hdf5 (with mpi support for hdf5)
-Date: Sun, 07 Sep 2014 15:29:37 +0000
-Message-ID: <3938.c54750065@nixpkgs.nixlore.dev>
-In-Reply-To: <3938@nixpkgs.nixlore.dev>
-References: <3938@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Updated Mediawiki to 1.23.3
+Date: Sun, 07 Sep 2014 15:52:45 +0000
+Message-ID: <3999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3938#issuecomment-54750065
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3999
+X-GitHub-Login: ip1981
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We only support 3.3 and 3.4, so something like `disabled = isPy3k;` should be added to `buildPythonPackage`.
+Removed `mediawiki-postgresql-fixes.patch` (fixed upstream)
 
-This is not documented yet - so no worries :)
+@shlevy, @rickynils?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/3999
+base-commit: 4537c1ab2564adaf3a4c48e89dbe8eaa501e94a8
