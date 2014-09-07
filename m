@@ -1,58 +1,29 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/test-reports: use local copy of jquery
-Date: Sun, 07 Sep 2014 13:53:30 +0000
-Message-ID: <3997.patch.8e8f95beda59@nixpkgs.nixlore.dev>
-In-Reply-To: <3997@nixpkgs.nixlore.dev>
-References: <3997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/samba: change options
+Date: Sun, 07 Sep 2014 14:29:40 +0000
+Message-ID: <3995.c54748253@nixpkgs.nixlore.dev>
+In-Reply-To: <3995@nixpkgs.nixlore.dev>
+References: <3995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3997/commits/8e8f95beda59ee25d0c7a7acfc3e211b246a1a8f
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3995#issuecomment-54748253
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The current way test reports get jquery,
+> 1) configFile is described as for "internal use to pass filepath to samba pam module". Sound's like I shouldn't touch it...?
 
-  src="//ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"
+At the same time it is not used by anything, so it might be good to recycle this option.
 
-only works when getting reports over http:// or https://, not file://.
-Change it so that it works for all protocols by using a local copy of
-jquery.
+> 2) configFile is a filepath, whereas configText is the text to dump into a filepath. So its not exactly the same.
 
-This fixes the issue where locally created and browsed test reports
-cannot be navigated properly; clicking the '+' symbol to expand
-sub-sections doesn't work.
----
- nixos/lib/test-driver/log2html.xsl | 4 ++--
- nixos/lib/testing.nix              | 2 ++
- 2 files changed, 4 insertions(+), 2 deletions(-)
+A file path is better than having to copy the content of it in the nix-store, such as storing passwords.
 
-diff --git a/nixos/lib/test-driver/log2html.xsl b/nixos/lib/test-driver/log2html.xsl
-index ce8a9c6de2b2..0485412b4c8e 100644
---- a/nixos/lib/test-driver/log2html.xsl
-+++ b/nixos/lib/test-driver/log2html.xsl
-@@ -9,8 +9,8 @@
-   <xsl:template match="logfile">
-     <html>
-       <head>
--        <script type="text/javascript" src="//ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
--        <script type="text/javascript" src="//ajax.googleapis.com/ajax/libs/jqueryui/1.10.3/jquery-ui.min.js"></script>
-+        <script type="text/javascript" src="jquery.min.js"></script>
-+        <script type="text/javascript" src="jquery-ui.min.js"></script>
-         <script type="text/javascript" src="treebits.js" />
-         <link rel="stylesheet" href="logfile.css" type="text/css" />
-         <title>Log File</title>
-diff --git a/nixos/lib/testing.nix b/nixos/lib/testing.nix
-index 0e23fc5d187d..75e9c3977763 100644
---- a/nixos/lib/testing.nix
-+++ b/nixos/lib/testing.nix
-@@ -53,6 +53,8 @@ rec {
-           xsltproc --output $out/log.html ${./test-driver/log2html.xsl} $out/log.xml
-           ln -s ${./test-driver/logfile.css} $out/logfile.css
-           ln -s ${./test-driver/treebits.js} $out/treebits.js
-+          ln -s ${jquery}/js/jquery.min.js $out/
-+          ln -s ${jquery-ui}/js/jquery-ui.min.js $out/
- 
-           touch $out/nix-support/hydra-build-products
-           echo "report testlog $out log.html" >> $out/nix-support/hydra-build-products
+> 3) What "setup file" do you mean? setupScript? (That doesn't make sense to me.)
+
+I mean smb.conf
+
+> @nbp, I tried using services.samba.configFile = pkgs.lib.mkForce pkgs.writeText "smb.conf" "some content" (with and without mkForce). Neither have any effect on /etc/samba/smb.conf.
+
+After looking for occurences of configFile, I guess this is normal since it is not used.
