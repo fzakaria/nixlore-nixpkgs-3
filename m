@@ -1,15 +1,18 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "aherrmann" <aherrmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Remove types.functionTo
-Date: Sun, 07 Sep 2014 17:46:13 +0000
-Message-ID: <3866.merged.1410111973@nixpkgs.nixlore.dev>
-In-Reply-To: <3866@nixpkgs.nixlore.dev>
-References: <3866@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mpi4py: Disable for Python3 and PyPy
+Date: Sun, 07 Sep 2014 17:46:32 +0000
+Message-ID: <4001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3866
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4001
+X-GitHub-Login: aherrmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 568f7d70b9c3a7360b3d39976a8b11b04e719961.
+Builds for Python3 and PyPy are failing at the moment [1](https://github.com/NixOS/nixpkgs/pull/3938#issuecomment-54750065),[2](http://hydra.nixos.org/build/13993137/nixlog/1/raw),[3](http://hydra.nixos.org/build/13873028/log/raw). Therefore, they
+are disabled.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4001
+base-commit: 568f7d70b9c3a7360b3d39976a8b11b04e719961
