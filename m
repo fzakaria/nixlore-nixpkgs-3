@@ -1,95 +1,85 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/26] stdenv: Put moving docs to $out/share in a separate setup hook
-Date: Mon, 08 Sep 2014 17:09:17 +0000
-Message-ID: <4003.patch.9e31c66d1b4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/26] Move share/{man,info,doc} to the corresponding output
+Date: Mon, 08 Sep 2014 17:09:18 +0000
+Message-ID: <4003.patch.a8fc68a5c024@nixpkgs.nixlore.dev>
 In-Reply-To: <4003@nixpkgs.nixlore.dev>
 References: <4003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4003/commits/9e31c66d1b4e71c5e09719931d77c794a9608acb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4003/commits/a8fc68a5c02488a2228a1dc4984a3fa6351002eb
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/setup-hooks/move-docs.sh | 24 +++++++++++++++++++++
- pkgs/stdenv/generic/default.nix             |  3 ++-
- pkgs/stdenv/generic/setup.sh                | 19 ----------------
- 3 files changed, 26 insertions(+), 20 deletions(-)
- create mode 100644 pkgs/build-support/setup-hooks/move-docs.sh
+ pkgs/build-support/setup-hooks/move-docs.sh | 50 ++++++++++++++++-----
+ 1 file changed, 38 insertions(+), 12 deletions(-)
 
 diff --git a/pkgs/build-support/setup-hooks/move-docs.sh b/pkgs/build-support/setup-hooks/move-docs.sh
-new file mode 100644
-index 000000000000..b3b931935508
---- /dev/null
+index b3b931935508..c819ee12a9c9 100644
+--- a/pkgs/build-support/setup-hooks/move-docs.sh
 +++ b/pkgs/build-support/setup-hooks/move-docs.sh
-@@ -0,0 +1,24 @@
-+# This setup hook automatically moves $out/{man,doc,info} to
-+# $out/share.
+@@ -1,24 +1,50 @@
+-# This setup hook automatically moves $out/{man,doc,info} to
+-# $out/share.
++# This setup hook moves $out/{man,doc,info} to $out/share; moves
++# $out/share/man to $man/share/man; and moves $out/share/doc to
++# $man/share/doc.
+ 
+ preFixupHooks+=(_moveDocs)
+ 
+-_moveDocs() {
++_moveToShare() {
+     forceShare=${forceShare:=man doc info}
+-    if [ -z "$forceShare" ]; then return; fi
++    if [ -z "$forceShare" -o -z "$out" ]; then return; fi
+ 
+     for d in $forceShare; do
+-        if [ -d "$prefix/$d" ]; then
+-            if [ -d "$prefix/share/$d" ]; then
++        if [ -d "$out/$d" ]; then
++            if [ -d "$out/share/$d" ]; then
+                 echo "both $d/ and share/$d/ exist!"
+             else
+-                echo "moving $prefix/$d to $prefix/share/$d"
+-                mkdir -p $prefix/share
+-                if [ -w $prefix/share ]; then
+-                    mv $prefix/$d $prefix/share
+-                    ln -s share/$d $prefix
+-                fi
++                echo "moving $out/$d to $out/share/$d"
++                mkdir -p $out/share
++                mv $out/$d $out/share/
+             fi
+         fi
+     done
+ }
 +
-+preFixupHooks+=(_moveDocs)
-+
-+_moveDocs() {
-+    forceShare=${forceShare:=man doc info}
-+    if [ -z "$forceShare" ]; then return; fi
-+
-+    for d in $forceShare; do
-+        if [ -d "$prefix/$d" ]; then
-+            if [ -d "$prefix/share/$d" ]; then
-+                echo "both $d/ and share/$d/ exist!"
-+            else
-+                echo "moving $prefix/$d to $prefix/share/$d"
-+                mkdir -p $prefix/share
-+                if [ -w $prefix/share ]; then
-+                    mv $prefix/$d $prefix/share
-+                    ln -s share/$d $prefix
-+                fi
-+            fi
++_moveToOutput() {
++    local d="$1"
++    local dst="$2"
++    if [ -z "$dst" -a ! -e $dst/$d ]; then return; fi
++    local output
++    for output in $outputs; do
++        if [ "${!output}" = "$dst" ]; then continue; fi
++        if [ -d "${!output}/$d" ]; then
++            echo "moving ${!output}/$d to $dst/$d"
++            mkdir -p $dst/share
++            mv ${!output}/$d $dst/$d
++            break
 +        fi
 +    done
 +}
-diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
-index 0ff0bcebbd46..5b3cfdc2c44c 100644
---- a/pkgs/stdenv/generic/default.nix
-+++ b/pkgs/stdenv/generic/default.nix
-@@ -30,7 +30,8 @@ let
-   unsafeGetAttrPos = builtins.unsafeGetAttrPos or (n: as: null);
- 
-   extraBuildInputs' = extraBuildInputs ++
--    [ ../../build-support/setup-hooks/compress-man-pages.sh
-+    [ ../../build-support/setup-hooks/move-docs.sh
-+      ../../build-support/setup-hooks/compress-man-pages.sh
-       ../../build-support/setup-hooks/strip.sh
-       ../../build-support/setup-hooks/patch-shebangs.sh
-       gcc
-diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index ebacb9952fcf..ea2ea947b505 100644
---- a/pkgs/stdenv/generic/setup.sh
-+++ b/pkgs/stdenv/generic/setup.sh
-@@ -701,25 +701,6 @@ fixupPhase() {
- 
-     runHook preFixup
- 
--    # Put man/doc/info under $out/share.
--    forceShare=${forceShare:=man doc info}
--    if [ -n "$forceShare" ]; then
--        for d in $forceShare; do
--            if [ -d "$prefix/$d" ]; then
--                if [ -d "$prefix/share/$d" ]; then
--                    echo "both $d/ and share/$d/ exists!"
--                else
--                    echo "fixing location of $d/ subdirectory"
--                    mkdir -p $prefix/share
--                    if [ -w $prefix/share ]; then
--                        mv -v $prefix/$d $prefix/share
--                        ln -sv share/$d $prefix
--                    fi
--                fi
--            fi
--        done;
--    fi
--
-     # Apply fixup to each output.
-     local output
-     for output in $outputs; do
++
++_moveDocs() {
++    _moveToShare
++    _moveToOutput share/man "$man"
++    _moveToOutput share/info "$info"
++    _moveToOutput share/doc "$doc"
++
++    # Remove empty share directory.
++    if [ -d "$out/share" ]; then
++        rmdir $out/share 2> /dev/null || true
++    fi
++}
