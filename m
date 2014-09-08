@@ -1,17 +1,19 @@
-From: "SorraTheOrc" <SorraTheOrc@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS Azure image
-Date: Mon, 08 Sep 2014 16:50:03 +0000
-Message-ID: <3986.c54850361@nixpkgs.nixlore.dev>
-In-Reply-To: <3986@nixpkgs.nixlore.dev>
-References: <3986@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/26] original stdenv modularization
+Date: Mon, 08 Sep 2014 17:08:55 +0000
+Message-ID: <4003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3986#issuecomment-54850361
-X-GitHub-Login: SorraTheOrc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4003
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rbvermaa I'm here what more do you need in the way of technical support ;-) (probably someone with more technical skills than me, but at least I know who to ask)
+This is @edolstra's branch moving some parts from setup.sh. I only fixed one conflict in a different way; see 1e389c9.
+- I found a `$_PATH` reference which seems an unneeded leftover, but kept it for now. https://github.com/vcunat/nixpkgs/blob/82797f98f2917e164db8691b516ed7f354b40ff4/pkgs/stdenv/generic/setup.sh#L297
+- I tested this by rebuilding the whole stdenv to guard against typos.
 
-You can use a working Linux machine in Azure (for example standard Ubuntu machine based on azure gallery image) and attach the OS disk of failed NixOS as a data disk to this Ubuntu VM. Once you checked the log, you can detach and delete the data disk.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4003
+base-commit: e4e39f26baf47de7aec1577a6c7c2fcc6f4e2b7d
