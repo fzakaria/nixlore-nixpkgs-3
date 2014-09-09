@@ -1,17 +1,15 @@
-From: "vandenoever" <vandenoever@users.noreply.github.com>
+From: "svanderburg" <svanderburg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Missing icons in Ekiga
-Date: Tue, 09 Sep 2014 19:10:42 +0000
-Message-ID: <4015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-fhs-chrootenv: bind mount chroots /tmp to hosts /tmp
+Date: Tue, 09 Sep 2014 19:17:45 +0000
+Message-ID: <4007.c55019099@nixpkgs.nixlore.dev>
+In-Reply-To: <4007@nixpkgs.nixlore.dev>
+References: <4007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4015
-X-GitHub-Login: vandenoever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4007#issuecomment-55019099
+X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ekiga in master is missing icons for the system tray, contact list, dialpad, and camera.
-![ekiga_no_icons](https://cloud.githubusercontent.com/assets/608417/4207319/dbd8e8ae-3854-11e4-8eb7-c66b73363b29.png)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/4015
+Looks ok. I just integrated it!
