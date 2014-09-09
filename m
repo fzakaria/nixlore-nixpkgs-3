@@ -1,8 +1,8 @@
 From: "MP2E" <MP2E@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] chocolateDoom and chocolateDoomMaster added
-Date: Tue, 09 Sep 2014 05:11:56 +0000
-Message-ID: <3934.closed.1410239516@nixpkgs.nixlore.dev>
+Date: Tue, 09 Sep 2014 05:11:59 +0000
+Message-ID: <3934.reopened.1410239519@nixpkgs.nixlore.dev>
 In-Reply-To: <3934@nixpkgs.nixlore.dev>
 References: <3934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
