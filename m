@@ -1,42 +1,26 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: overrideDerivation returns a derivation without .override capability
-Date: Tue, 09 Sep 2014 20:54:13 +0000
-Message-ID: <4017@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodePackages: add support for recursive dependencies
+Date: Tue, 09 Sep 2014 20:57:55 +0000
+Message-ID: <4018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4017
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4018
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Today I wanted to use packageOverrides to supply a patched qemu for all of nixpkgs. I tried this:
+This is a drop-in replacement that handles nodejs recursive dependencies by
+propagating already visited nodejs packages and creating shims for recursive
+ones. This implementation handles both, new and old npm2nix output format.
 
-```
-  qemu = pkgs.lib.overrideDerivation pkgs.qemu (attrs: {
-    patches = attrs.patches ++ [ ./qemu-increase-max-serial-ports.patch ];
-  });
-```
+I tried to make it work without changing format(i had to change list of dependencies to attribute set of dependencies), but turns out that i was not able because of stack overflows.
 
-But it blew up because all-packages.nix has this line `qemu_kvm = lowPrio (qemu.override { x86Only = true; });`, and the result of overrideDerivation lacks `.override`. The result being
+Thanks to @svanderburg for providing his implementation, it would be a lot
+harder without it.
 
-```
-$ nixos-rebuild build
-building Nix...
-building the system configuration...
-error: attribute `override' missing, at /home/bfo/nixpkgs/pkgs/top-level/all-packages.nix:7775:23
-(use `--show-trace' to show detailed location information)
-```
-
-With the help of @lethalman on IRC, I managed to use makeOverridable to make it happen (or rather, he managed!):
-
-```
-    qemu = pkgs.lib.makeOverridable (args: pkgs.lib.overrideDerivation (pkgs.qemu.override args) (attrs: {
-      patches = attrs.patches ++ [ ./qemu-increase-max-serial-ports.patch ];
-    })) { };
-```
-
-But IMHO, overrideDerivation should be able to do this by itself.
+Here is pull request for npm2nix format change: https://github.com/NixOS/npm2nix/pull/10
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/4017
+GitHub: https://github.com/NixOS/nixpkgs/pull/4018
+base-commit: e3fd4499ef296f4769cf4e9e91f1ccfd16325b0f
