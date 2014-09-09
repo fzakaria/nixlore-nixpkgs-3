@@ -1,15 +1,17 @@
-From: "MP2E" <MP2E@users.noreply.github.com>
+From: "madjar" <madjar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] chocolateDoom and chocolateDoomMaster added
-Date: Tue, 09 Sep 2014 05:11:59 +0000
-Message-ID: <3934.reopened.1410239519@nixpkgs.nixlore.dev>
-In-Reply-To: <3934@nixpkgs.nixlore.dev>
-References: <3934@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nox: updated sha to work after the recent fetchgit changes
+Date: Tue, 09 Sep 2014 10:02:31 +0000
+Message-ID: <4006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3934
-X-GitHub-Login: MP2E
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4006
+X-GitHub-Login: madjar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+This is the last time. If this fails again, I forfeit using fetchgit with leaveDotGit.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4006
+base-commit: 04b2f732360c1ab09089c42fd2f80a9cc809c278
