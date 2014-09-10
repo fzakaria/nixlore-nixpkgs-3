@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fuse: /dev/fuse should have fuse group
-Date: Wed, 10 Sep 2014 14:46:36 +0000
-Message-ID: <4011.c55125850@nixpkgs.nixlore.dev>
-In-Reply-To: <4011@nixpkgs.nixlore.dev>
-References: <4011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Small changes to the logic how stdenvLinux handles the gcc wrapper
+Date: Wed, 10 Sep 2014 15:20:05 +0000
+Message-ID: <3833.c55131291@nixpkgs.nixlore.dev>
+In-Reply-To: <3833@nixpkgs.nixlore.dev>
+References: <3833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4011#issuecomment-55125850
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3833#issuecomment-55131291
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes! FUSE for everyone please!
+FWIW, this can be merged now.
