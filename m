@@ -1,15 +1,29 @@
-From: "dysinger" <dysinger@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] packer 0.7.0
-Date: Wed, 10 Sep 2014 20:01:44 +0000
-Message-ID: <4021.closed.1410379304@nixpkgs.nixlore.dev>
-In-Reply-To: <4021@nixpkgs.nixlore.dev>
-References: <4021@nixpkgs.nixlore.dev>
+Subject: Re: overrideDerivation returns a derivation without .override capability
+Date: Wed, 10 Sep 2014 20:33:09 +0000
+Message-ID: <4017.c55178458@nixpkgs.nixlore.dev>
+In-Reply-To: <4017@nixpkgs.nixlore.dev>
+References: <4017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4021
-X-GitHub-Login: dysinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4017#issuecomment-55178458
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I think this is what I want:
+
+```
+overrideDerivation2 = drv: f:
+  makeOverridable (args: overrideDerivation (drv.override args) f) { };
+```
+
+```
+nix-repl> pkgs.qemu
+«derivation /nix/store/l3l79csmn6gcpz1fzbjqnlkvxmizfcr9-qemu-2.0.0.drv»
+nix-repl> (lib.overrideDerivation2 pkgs.qemu (attrs: {})).override {}
+«derivation /nix/store/l3l79csmn6gcpz1fzbjqnlkvxmizfcr9-qemu-2.0.0.drv»
+```
+
+And that overrideDerivation2 becomes the new overrideDerivation.
