@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Small changes to the logic how stdenvLinux handles the gcc wrapper
-Date: Wed, 10 Sep 2014 15:20:05 +0000
-Message-ID: <3833.c55131291@nixpkgs.nixlore.dev>
-In-Reply-To: <3833@nixpkgs.nixlore.dev>
-References: <3833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Elixir is now 1.0.0!
+Date: Wed, 10 Sep 2014 16:18:18 +0000
+Message-ID: <4027.closed.1410365898@nixpkgs.nixlore.dev>
+In-Reply-To: <4027@nixpkgs.nixlore.dev>
+References: <4027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3833#issuecomment-55131291
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4027
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW, this can be merged now.
+Closed without merging.
