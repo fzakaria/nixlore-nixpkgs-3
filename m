@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "dysinger" <dysinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lens 4.4.0.2 update
-Date: Wed, 10 Sep 2014 18:53:00 +0000
-Message-ID: <4023.closed.1410375180@nixpkgs.nixlore.dev>
-In-Reply-To: <4023@nixpkgs.nixlore.dev>
-References: <4023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] packer 0.7.0
+Date: Wed, 10 Sep 2014 20:01:44 +0000
+Message-ID: <4021.c55174066@nixpkgs.nixlore.dev>
+In-Reply-To: <4021@nixpkgs.nixlore.dev>
+References: <4021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4023
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4021#issuecomment-55174066
+X-GitHub-Login: dysinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I'm going to wait.  There's a bug in this release.
