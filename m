@@ -1,15 +1,15 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: overrideDerivation returns a derivation without .override capability
-Date: Wed, 10 Sep 2014 20:51:00 +0000
-Message-ID: <4017.c55180950@nixpkgs.nixlore.dev>
+Date: Wed, 10 Sep 2014 20:57:30 +0000
+Message-ID: <4017.c55181841@nixpkgs.nixlore.dev>
 In-Reply-To: <4017@nixpkgs.nixlore.dev>
 References: <4017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4017#issuecomment-55180950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4017#issuecomment-55181841
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I think I prefer the <package>.overrideDerivation style. It is shorter and matches <package>.override.
+On the other hand, the <package>.overrideDerivation style looks more "OO" than functional... hehe...
