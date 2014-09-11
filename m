@@ -1,18 +1,15 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "lostdj" <lostdj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Add CC 4.0 attribution to licenses
-Date: Thu, 11 Sep 2014 17:00:18 +0000
-Message-ID: <4035@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] IntelliJ IDEA: do not assume that we are using OpenJDK.
+Date: Thu, 11 Sep 2014 17:52:29 +0000
+Message-ID: <4036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4035
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4036
+X-GitHub-Login: lostdj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently we only have CC attribution for 3.0
-
-Note to self: use license value in Agda-Sheaves once this is fixed
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/4035
+GitHub: https://github.com/NixOS/nixpkgs/pull/4036
+base-commit: d084f40c0183e133c9b26dd249de633511a444ca
