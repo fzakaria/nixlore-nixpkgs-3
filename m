@@ -1,15 +1,15 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Batti (version 0.3.8): New Package
-Date: Thu, 11 Sep 2014 04:08:04 +0000
-Message-ID: <4031.c55217137@nixpkgs.nixlore.dev>
-In-Reply-To: <4031@nixpkgs.nixlore.dev>
-References: <4031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix #4019
+Date: Thu, 11 Sep 2014 05:02:21 +0000
+Message-ID: <4032.merged.1410411741@nixpkgs.nixlore.dev>
+In-Reply-To: <4032@nixpkgs.nixlore.dev>
+References: <4032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4031#issuecomment-55217137
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4032
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Your commit message seems to be missing what the thing actually is, you seem to have lost a few words, I had to look in the description.
+Merged into master as bc1e741a44219a56b30d4719d8825f2aed2f8d26.
