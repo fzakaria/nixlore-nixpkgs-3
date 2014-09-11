@@ -1,26 +1,21 @@
-From: "k0ral" <k0ral@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Unable to build poppler
-Date: Wed, 10 Sep 2014 22:41:00 +0000
-Message-ID: <4029@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Small style fixups
+Date: Thu, 11 Sep 2014 00:37:23 +0000
+Message-ID: <4030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4029
-X-GitHub-Login: k0ral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4030
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When trying to build the `poppler` package, it fails with the following error:
-```
-$ nix-build -A poppler
-...
-/tmp/nix-build-poppler-glib-0.26.3.drv-0/poppler-0.26.3/qt4/src/poppler-annotation.cc:26:26: fatal error: QtCore/QRegExp: No such file or directory
- #include <QtCore/QRegExp>
-                          ^
-compilation terminated.
-```
-I believe the `poppler` package is expected to build only the glib binding, it should not try to build the qt one.
-Every package that depends on `poppler` consequently fails to build. Could you please have a look, or provide me with some hints to fix it ?
+In this commit, I modified some files, conforming them to a
+"idiosyncratic standard" - mainly, a template for meta attribs.
+
+Yes, it is a bit paranoid and perfectionist, but I like the look-and-feel
+of a working code.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/4029
+GitHub: https://github.com/NixOS/nixpkgs/pull/4030
+base-commit: ff1b7aa33298ceae8e604fc89c8276f8c8ed62de
