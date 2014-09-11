@@ -1,17 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to build poppler
-Date: Thu, 11 Sep 2014 18:05:52 +0000
-Message-ID: <4029.c55303855@nixpkgs.nixlore.dev>
-In-Reply-To: <4029@nixpkgs.nixlore.dev>
-References: <4029@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] added volumeicon
+Date: Thu, 11 Sep 2014 18:18:22 +0000
+Message-ID: <4038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4029#issuecomment-55303855
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4038
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With current master, Hydra is building it fine, and I also re-built it without problems. All is chrooted in these attempts.
+Added volumeicon in tools/audio. Volume Icon aims to be a lightweight volume control that sits in your systray.
 
-I'm not sure if it's worth putting nontrivial amount of time into fixing packages for non-chrooted builds. Probably not for me.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4038
+base-commit: 963b5e820ca36db38f4453ca5f8e64fa1621b2db
