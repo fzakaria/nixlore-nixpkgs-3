@@ -1,15 +1,15 @@
-From: "svanderburg" <svanderburg@users.noreply.github.com>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages: add support for recursive dependencies
-Date: Thu, 11 Sep 2014 10:16:22 +0000
-Message-ID: <4018.merged.1410430582@nixpkgs.nixlore.dev>
-In-Reply-To: <4018@nixpkgs.nixlore.dev>
-References: <4018@nixpkgs.nixlore.dev>
+Subject: Re: Unable to build poppler
+Date: Thu, 11 Sep 2014 10:30:06 +0000
+Message-ID: <4029.c55246342@nixpkgs.nixlore.dev>
+In-Reply-To: <4029@nixpkgs.nixlore.dev>
+References: <4029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4018
-X-GitHub-Login: svanderburg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4029#issuecomment-55246342
+X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 550ef760eb22c53f6e3cafd882d838a3b67185d1.
+Yes, I'm building on x86_64-linux, and I'm working with master branch. Is there something I might have done wrong ?
