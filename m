@@ -1,18 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Batti (version 0.3.8): New Package
-Date: Thu, 11 Sep 2014 05:03:32 +0000
-Message-ID: <4031.c55219781@nixpkgs.nixlore.dev>
-In-Reply-To: <4031@nixpkgs.nixlore.dev>
-References: <4031@nixpkgs.nixlore.dev>
+Subject: Re: Unset mutableUsers requires a json file?
+Date: Thu, 11 Sep 2014 06:30:16 +0000
+Message-ID: <4016.c55225262@nixpkgs.nixlore.dev>
+In-Reply-To: <4016@nixpkgs.nixlore.dev>
+References: <4016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4031#issuecomment-55219781
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4016#issuecomment-55225262
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A small error:
-"... GTK+UPower-based battery monitor, ideal for..."
+Thank you eelco. This did solve all my issues, just finished a successful rebuild on master.
 
-Well, the fix is easy :)
+I don't know if it has been stated somewhere earlier already but the require deprecation should probably be repeated in the 14.04 -> 14.10 upgrade instructions since it will now brake configurations such as above.
