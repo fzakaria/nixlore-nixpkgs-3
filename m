@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "linquize" <linquize@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix 1.7: nix-env --xml and nix-env --json differ a lot
-Date: Fri, 12 Sep 2014 14:47:58 +0000
-Message-ID: <4054.closed.1410533278@nixpkgs.nixlore.dev>
-In-Reply-To: <4054@nixpkgs.nixlore.dev>
-References: <4054@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] directfb: Update to 1.7.6
+Date: Fri, 12 Sep 2014 15:37:03 +0000
+Message-ID: <4055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4054
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4055
+X-GitHub-Login: linquize
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4055
+base-commit: 5b28aebc087429837adc7f0c65ff70df98ec8129
