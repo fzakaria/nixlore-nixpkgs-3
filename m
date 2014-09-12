@@ -1,15 +1,15 @@
-From: "jgeerds" <jgeerds@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [WIP] Improving ati_unfree support
-Date: Fri, 12 Sep 2014 18:58:03 +0000
-Message-ID: <3989.c55446012@nixpkgs.nixlore.dev>
-In-Reply-To: <3989@nixpkgs.nixlore.dev>
-References: <3989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] directfb: Update to 1.7.6
+Date: Fri, 12 Sep 2014 19:13:32 +0000
+Message-ID: <4055.merged.1410549212@nixpkgs.nixlore.dev>
+In-Reply-To: <4055@nixpkgs.nixlore.dev>
+References: <4055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3989#issuecomment-55446012
-X-GitHub-Login: jgeerds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4055
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah... I forgot to create the symlinks. Now everything works fine! (glxgears, minecraft)
+Merged into master as 977004408bf9f9b98fbe5506174fa60feccd23d7.
