@@ -1,16 +1,15 @@
-From: "matejc" <matejc@users.noreply.github.com>
+From: "vandenoever" <vandenoever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] new package: cmst - qt gui for connman
-Date: Fri, 12 Sep 2014 11:57:53 +0000
-Message-ID: <3694.c55393065@nixpkgs.nixlore.dev>
-In-Reply-To: <3694@nixpkgs.nixlore.dev>
-References: <3694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add MuseScore 1.3.
+Date: Fri, 12 Sep 2014 12:02:38 +0000
+Message-ID: <4049.c55393527@nixpkgs.nixlore.dev>
+In-Reply-To: <4049@nixpkgs.nixlore.dev>
+References: <4049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3694#issuecomment-55393065
-X-GitHub-Login: matejc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4049#issuecomment-55393527
+X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-split commits, upgrade cmst, rebased to current master and use date (and git tag name) for name of the package.
-@7c6f434c I do not know how `nix-env -u` work with date with dots...
+done
