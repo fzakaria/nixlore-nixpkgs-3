@@ -1,15 +1,17 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add MuseScore 1.3.
-Date: Fri, 12 Sep 2014 14:41:25 +0000
-Message-ID: <4049.c55412494@nixpkgs.nixlore.dev>
-In-Reply-To: <4049@nixpkgs.nixlore.dev>
-References: <4049@nixpkgs.nixlore.dev>
+Subject: Re: nix 1.7: nix-env --xml and nix-env --json differ a lot
+Date: Fri, 12 Sep 2014 14:47:58 +0000
+Message-ID: <4054.c55413447@nixpkgs.nixlore.dev>
+In-Reply-To: <4054@nixpkgs.nixlore.dev>
+References: <4054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4049#issuecomment-55412494
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4054#issuecomment-55413447
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like an impurity to me, I would expect a program to work directly from the store, or from the output of nix-build  e.g. what if you wanted to install multiple versions of musescore. I see some other Qt programs do use a wrapper e.g. spideroak and hipchat.
+With `--xml` you need to pass `--meta` as well.
+
+BTW, closing because this is not a Nixpkgs issue but a Nix issue.
