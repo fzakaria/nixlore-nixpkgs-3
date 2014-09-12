@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: aspell dictionary
-Date: Sat, 06 Sep 2014 19:04:31 +0000
-Message-ID: <1000.c54724800@nixpkgs.nixlore.dev>
-In-Reply-To: <1000@nixpkgs.nixlore.dev>
-References: <1000@nixpkgs.nixlore.dev>
+Subject: Re: pidgin: solve searching for plugins
+Date: Fri, 12 Sep 2014 23:48:02 +0000
+Message-ID: <992.c55473867@nixpkgs.nixlore.dev>
+In-Reply-To: <992@nixpkgs.nixlore.dev>
+References: <992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1000#issuecomment-54724800
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/992#issuecomment-55473867
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this a darwin only issue? I don't see it on NixOS. When installing aspell I get `~/.nix-profile/lib/aspell` (which the code in /etc/profile picks up), not `~/.nix-profile/lib/aspell-0.60`.
+Any updates on this? This practically renders "pidginotr" unusable without a hacky workaround, so for it (not for the "pidgin" package) it would be a bug.
