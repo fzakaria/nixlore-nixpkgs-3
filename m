@@ -1,17 +1,17 @@
-From: "errge" <errge@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Stdenv depcheck
-Date: Fri, 12 Sep 2014 07:51:07 +0000
-Message-ID: <3783.c55371841@nixpkgs.nixlore.dev>
-In-Reply-To: <3783@nixpkgs.nixlore.dev>
-References: <3783@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Higan: adding "profile" and "gui" building options
+Date: Fri, 12 Sep 2014 08:06:03 +0000
+Message-ID: <4048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3783#issuecomment-55371841
-X-GitHub-Login: errge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4048
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Status update here: https://github.com/NixOS/nixpkgs/pull/3833#issuecomment-55371708
+Also, removing builder.sh and copying everything to Nix expression.
 
-I plan to commit this at the latest this weekend to staging.  Sorry for the hold-up.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4048
+base-commit: 56411e9457f9d37be223b6c7f5b54600936d0284
