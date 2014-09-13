@@ -1,40 +1,40 @@
 From: "Aristid Breitkreuz" <aristidb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] phonon: update from 4.7.1 to 4.7.2
-Date: Sat, 13 Sep 2014 16:02:31 +0000
-Message-ID: <4065.patch.76e4c34d5522@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] phonon_backend_gstreamer: update from 4.7.0 to 4.7.2
+Date: Sat, 13 Sep 2014 16:02:32 +0000
+Message-ID: <4065.patch.ebca16a20887@nixpkgs.nixlore.dev>
 In-Reply-To: <4065@nixpkgs.nixlore.dev>
 References: <4065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4065/commits/76e4c34d55224754ca0f0dfc0898b66ce6e256d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4065/commits/ebca16a208870f98877d3166eed60baed97f631d
 X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/phonon/default.nix | 4 ++--
+ .../libraries/phonon-backend-gstreamer/default.nix            | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/phonon/default.nix b/pkgs/development/libraries/phonon/default.nix
-index b29deae9260c..7fd99ab0244a 100644
---- a/pkgs/development/libraries/phonon/default.nix
-+++ b/pkgs/development/libraries/phonon/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchurl, cmake, automoc4, qt4, pulseaudio }:
+diff --git a/pkgs/development/libraries/phonon-backend-gstreamer/default.nix b/pkgs/development/libraries/phonon-backend-gstreamer/default.nix
+index 419978a10117..844c2e580093 100644
+--- a/pkgs/development/libraries/phonon-backend-gstreamer/default.nix
++++ b/pkgs/development/libraries/phonon-backend-gstreamer/default.nix
+@@ -2,7 +2,7 @@
+ , gst_plugins_base }:
  
  let
--  v = "4.7.1";
-+  v = "4.7.2";
+-  version = "4.7.0";
++  version = "4.7.2";
+   pname = "phonon-backend-gstreamer";
  in
  
- stdenv.mkDerivation rec {
-@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
  
    src = fetchurl {
-     url = "mirror://kde/stable/phonon/${v}/${name}.tar.xz";
--    sha256 = "0pdpj7xnalr511zx12akxg6smz7x5gybkpliclb5f5dcxqnq1xsg";
-+    sha256 = "1ghidabmi6vnnmz8q272qi259nb8bbqlbayqk52ln98fs8s9g7l1";
+     url = "mirror://kde/stable/phonon/${pname}/${version}/src/${name}.tar.xz";
+-    sha256 = "0zg7hnaywk9wpcvzgskx2334cgfz09ii77pvasrn00ikcqqnnxrs";
++    sha256 = "1cfjk450aajr8hfhnfq7zbmryprxiwr9ha5x585dsh7mja82mdw0";
    };
  
-   buildInputs = [ qt4 pulseaudio ];
+   buildInputs = [ phonon qt4 gstreamer gst_plugins_base ];
