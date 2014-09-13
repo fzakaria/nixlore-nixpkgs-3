@@ -1,38 +1,34 @@
 From: "Aristid Breitkreuz" <aristidb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] libbsd: update from 0.3.0 to 0.7.0
-Date: Sat, 13 Sep 2014 16:02:46 +0000
-Message-ID: <4065.patch.91ce3084a7ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] ocamlPackages.calendar: update from 2.03.2 to 2.5
+Date: Sat, 13 Sep 2014 16:02:47 +0000
+Message-ID: <4065.patch.b9487dcd0010@nixpkgs.nixlore.dev>
 In-Reply-To: <4065@nixpkgs.nixlore.dev>
 References: <4065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4065/commits/91ce3084a7ca4b95440d60101f9f4a1fc8979a84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4065/commits/b9487dcd0010365a22984216fb88be273a20228a
 X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libbsd/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/calendar/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libbsd/default.nix b/pkgs/development/libraries/libbsd/default.nix
-index 758f86e5f9a5..bc88d8dc12cd 100644
---- a/pkgs/development/libraries/libbsd/default.nix
-+++ b/pkgs/development/libraries/libbsd/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl }:
+diff --git a/pkgs/development/ocaml-modules/calendar/default.nix b/pkgs/development/ocaml-modules/calendar/default.nix
+index 6af7ce250772..48aaf9725037 100644
+--- a/pkgs/development/ocaml-modules/calendar/default.nix
++++ b/pkgs/development/ocaml-modules/calendar/default.nix
+@@ -1,9 +1,9 @@
+ {stdenv, fetchurl, ocaml, findlib}:
  
--let name = "libbsd-0.3.0";
-+let name = "libbsd-0.7.0";
- in stdenv.mkDerivation {
-   inherit name;
- 
+ stdenv.mkDerivation {
+-  name = "ocaml-calendar-2.03.2";
++  name = "ocaml-calendar-2.5";
    src = fetchurl {
--    url = "http://libbsd.freedesktop.org/releases/${name}.tar.gz";
--    sha256 = "fbf36ed40443e1d0d795adbae8d461952509e610c3ccf0866ae160b723f7fe38";
-+    url = "http://libbsd.freedesktop.org/releases/${name}.tar.xz";
-+    sha256 = "1fqhbi0vd6xjxazf633x388cc8qyn58l78704s0h6k63wlbhwfqg";
-   };
+-    url = https://forge.ocamlcore.org/frs/download.php/915/calendar-2.03.2.tar.gz;
++    url = https://forge.ocamlcore.org/frs/download.php/915/calendar-2.5.tar.bz2;
+     sha256 = "04pvhwb664g3s644c7v7419a3kvf5s3pynkhmk5j59dvlfm1yf0f";
+     };
  
-   patchPhase = ''
