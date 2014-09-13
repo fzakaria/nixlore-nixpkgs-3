@@ -1,31 +1,44 @@
-From: "Georges Dubus" <georges.dubus@numergy.com>
+From: "Damien Cassou" <damien.cassou@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] Removed kde4_next, because kde 4.14 will be the last kde4
-Date: Sat, 13 Sep 2014 16:03:21 +0000
-Message-ID: <4065.patch.205c550e5417@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] pharo-vm: Add dependency to cairo
+Date: Sat, 13 Sep 2014 16:03:22 +0000
+Message-ID: <4065.patch.a365f5080a02@nixpkgs.nixlore.dev>
 In-Reply-To: <4065@nixpkgs.nixlore.dev>
 References: <4065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4065/commits/205c550e5417d1dc706c410bfbae5f648d1d5a19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4065/commits/a365f5080a02a12a4a797c4cc4157d9fccfac9a0
 X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/development/pharo/vm/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7b831a5c25a7..e2dc4267ef1b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11238,8 +11238,6 @@ let
+diff --git a/pkgs/development/pharo/vm/default.nix b/pkgs/development/pharo/vm/default.nix
+index 62c282949aab..8eb44095e084 100644
+--- a/pkgs/development/pharo/vm/default.nix
++++ b/pkgs/development/pharo/vm/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, cmake, bash, unzip, glibc, openssl, gcc, mesa, freetype, xlibs, alsaLib }:
++{ stdenv, fetchurl, cmake, bash, unzip, glibc, openssl, gcc, mesa, freetype, xlibs, alsaLib, cairo }:
  
-   kde4 = recurseIntoAttrs pkgs.kde414;
+ stdenv.mkDerivation rec {
  
--  kde4_next = recurseIntoAttrs( lib.lowPrioSet pkgs.kde414 );
--
-   kde414 = kdePackagesFor (pkgs.kde414 // {
-       libusb = libusb1;
-       libcanberra = libcanberra_kde;
+@@ -76,7 +76,7 @@ stdenv.mkDerivation rec {
+     unzip ${sources30Zip} -d $prefix/lib/pharo-vm/
+   '';
+ 
+-  buildInputs = [ bash unzip cmake glibc openssl gcc mesa freetype xlibs.libX11 xlibs.libICE xlibs.libSM alsaLib ];
++  buildInputs = [ bash unzip cmake glibc openssl gcc mesa freetype xlibs.libX11 xlibs.libICE xlibs.libSM alsaLib cairo ];
+ 
+   meta = {
+     description = "Clean and innovative Smalltalk-inspired environment";
+@@ -98,4 +98,4 @@ stdenv.mkDerivation rec {
+     maintainers = [ stdenv.lib.maintainers.DamienCassou ];
+     platforms = stdenv.lib.platforms.mesaPlatforms;
+   };
+-}
+\ No newline at end of file
++}
