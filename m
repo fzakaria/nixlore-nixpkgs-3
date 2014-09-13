@@ -1,75 +1,60 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] ocaml-lablgl: fixes the META file
-Date: Sat, 13 Sep 2014 16:02:52 +0000
-Message-ID: <4065.patch.7fd487018ca9@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] camlimages: fixes the spelling of propagatedBuildInputs
+Date: Sat, 13 Sep 2014 16:02:53 +0000
+Message-ID: <4065.patch.ef169ca69dc2@nixpkgs.nixlore.dev>
 In-Reply-To: <4065@nixpkgs.nixlore.dev>
 References: <4065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4065/commits/7fd487018ca90926e4596c7e88e55fb431eedb13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4065/commits/ef169ca69dc2d8b03e8f84f05f4e60a86c3d3fad
 X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/lablgl/META.patch            | 18 ++++++++++++++++++
- .../ocaml-modules/lablgl/default.nix           | 11 ++++++-----
- 2 files changed, 24 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/development/ocaml-modules/lablgl/META.patch
+ .../ocaml-modules/camlimages/default.nix        | 17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/lablgl/META.patch b/pkgs/development/ocaml-modules/lablgl/META.patch
-new file mode 100644
-index 000000000000..bf5b2184ac0a
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/lablgl/META.patch
-@@ -0,0 +1,18 @@
-+diff -r 562eb6ecb8ca META
-+--- a/META	Wed Oct 01 20:09:24 2014 +0100
-++++ b/META	Wed Oct 01 20:22:15 2014 +0100
-+@@ -1,6 +1,5 @@
-+-description "Bindings for OpenGL"
-++description="Bindings for OpenGL"
-+ version="1.05"
-+-directory="+lablGL"
-+ archive(byte) = "lablgl.cma"
-+ archive(native) = "lablgl.cmxa"
-+ 
-+@@ -16,4 +15,4 @@
-+   requires = "lablgl"
-+   archive(byte) = "lablglut.cma"
-+   archive(native) = "lablglut.cmxa"
-+-)
-+\ No newline at end of file
-++)
-diff --git a/pkgs/development/ocaml-modules/lablgl/default.nix b/pkgs/development/ocaml-modules/lablgl/default.nix
-index 7cefe26746f8..c3b18bf35374 100644
---- a/pkgs/development/ocaml-modules/lablgl/default.nix
-+++ b/pkgs/development/ocaml-modules/lablgl/default.nix
-@@ -14,9 +14,10 @@ stdenv.mkDerivation {
-     sha256 = "0qabydd219i4ak7hxgc67496qnnscpnydya2m4ijn3cpbgih7zyq";
+diff --git a/pkgs/development/ocaml-modules/camlimages/default.nix b/pkgs/development/ocaml-modules/camlimages/default.nix
+index ff344ef6f327..e3ab1d37b15a 100644
+--- a/pkgs/development/ocaml-modules/camlimages/default.nix
++++ b/pkgs/development/ocaml-modules/camlimages/default.nix
+@@ -1,7 +1,6 @@
+ {stdenv, fetchurl, omake, ocaml, omake_rc1, libtiff, libjpeg, libpng, giflib, findlib, libXpm, freetype, graphicsmagick, ghostscript }:
+ 
+ let
+-  ocaml_version = (builtins.parseDrvName ocaml.name).version;
+   pname = "camlimages";
+   version = "4.0.1";
+ in
+@@ -14,9 +13,9 @@ stdenv.mkDerivation {
+     sha256 = "b40237c1505487049799a7af296eb3996b3fa08eab94415546f46d61355747c4";
    };
  
--  buildInputs = [ocaml findlib lablgtk mesa freeglut ];
-+  buildInputs = [ocaml findlib lablgtk freeglut ];
-+  propagatedBuildInputs = [ mesa ];
+-  buildInputs = [ocaml omake_rc1 findlib graphicsmagick ghostscript libtiff libjpeg libpng giflib freetype libXpm ];
++  buildInputs = [ocaml omake_rc1 findlib graphicsmagick ghostscript ];
  
--  patches = [ ./Makefile.config.patch ];
-+  patches = [ ./Makefile.config.patch ./META.patch ];
+-  propagatedbuildInputs = [libtiff libjpeg libpng giflib freetype libXpm ];
++  propagatedBuildInputs = [libtiff libjpeg libpng giflib freetype libXpm ];
  
-   preConfigure = ''
-     substituteInPlace Makefile.config \
-@@ -35,10 +36,10 @@ stdenv.mkDerivation {
-     cp ./META $out/lib/ocaml/${ocaml_version}/site-lib/lablgl
+   createFindlibDestdir = true;
+ 
+@@ -32,12 +31,10 @@ stdenv.mkDerivation {
+     omake install
    '';
  
+-  #makeFlags = "BINDIR=$(out)/bin  MANDIR=$(out)/usr/share/man/man1 DYPGENLIBDIR=$(out)/lib/ocaml/${ocaml_version}/site-lib";
+-
 -  meta = {
-+  meta = with stdenv.lib; {
-     homepage = http://wwwfun.kurims.kyoto-u.ac.jp/soft/lsl/lablgl.html;
-     description = "OpenGL bindings for ocaml";
+-    homepage = http://cristal.inria.fr/camlimages;
+-    description = "Image manipulation library";
 -    license = stdenv.lib.licenses.gpl2;
--    maintainers = [ stdenv.lib.maintainers.pSub ];
-+    license = licenses.gpl2;
-+    maintainers = with maintainers; [ pSub vbgl ];
+-#    maintainers = [ stdenv.lib.maintainers.roconnor ];
++  meta = with stdenv.lib; {
++    homepage = https://bitbucket.org/camlspotter/camlimages;
++    description = "OCaml image processing library";
++    license = licenses.lgpl2;
++    maintainers = [ maintainers.vbgl ];
    };
  }
