@@ -1,36 +1,36 @@
 From: "Aristid Breitkreuz" <aristidb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] tcpdump: update from 4.5.1 to 4.6.2
-Date: Sat, 13 Sep 2014 16:02:36 +0000
-Message-ID: <4065.patch.5bde8818bdea@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] units: update from 2.10 to 2.11
+Date: Sat, 13 Sep 2014 16:02:37 +0000
+Message-ID: <4065.patch.f995cd6bcbe9@nixpkgs.nixlore.dev>
 In-Reply-To: <4065@nixpkgs.nixlore.dev>
 References: <4065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4065/commits/5bde8818bdeae5cc0ae3f3c10b28bd78ca0f42a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4065/commits/f995cd6bcbe9b23fff2196e6eaa01ddcffd0c0cc
 X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/tcpdump/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/units/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/networking/tcpdump/default.nix b/pkgs/tools/networking/tcpdump/default.nix
-index 2db270c3f666..6744fb7c5515 100644
---- a/pkgs/tools/networking/tcpdump/default.nix
-+++ b/pkgs/tools/networking/tcpdump/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, libpcap, enableStatic ? false }:
- 
- stdenv.mkDerivation rec {
--  name = "tcpdump-4.5.1";
-+  name = "tcpdump-4.6.2";
+diff --git a/pkgs/tools/misc/units/default.nix b/pkgs/tools/misc/units/default.nix
+index 84f0f63bd252..85d3049b2707 100644
+--- a/pkgs/tools/misc/units/default.nix
++++ b/pkgs/tools/misc/units/default.nix
+@@ -1,10 +1,10 @@
+ {stdenv, fetchurl}:
+ stdenv.mkDerivation {
+-  name = "units-2.10";
++  name = "units-2.11";
  
    src = fetchurl {
-     url = "http://www.tcpdump.org/release/${name}.tar.gz";
--    sha256 = "15hb7zkzd66nag102qbv100hcnf7frglbkylmr8adwr8f5jkkaql";
-+    sha256 = "1f701387jyxq7rjhv4hiig3b3g55m4b4403rd0zncv1sx3cf8kjj";
+-    url = mirror://gnu/units/units-2.10.tar.gz;
+-    sha256 = "0fa4bk5aqyis5zisz6l8mqqk76njj6zgx3pbrjp5kvraz1dz78lc";
++    url = mirror://gnu/units/units-2.11.tar.gz;
++    sha256 = "1gjs3wc212aaiq4r76hx9nl1h3fa39n0ljwl9420d6ixl3rdmdjk";
    };
  
-   buildInputs = [ libpcap ];
+   meta = {
