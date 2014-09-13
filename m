@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to build poppler
-Date: Sat, 13 Sep 2014 11:35:32 +0000
-Message-ID: <4029.c55491366@nixpkgs.nixlore.dev>
-In-Reply-To: <4029@nixpkgs.nixlore.dev>
-References: <4029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Various SLIM themes, obtained from Sourceforge's SLIM website
+Date: Sat, 13 Sep 2014 22:27:48 +0000
+Message-ID: <3974.c55508899@nixpkgs.nixlore.dev>
+In-Reply-To: <3974@nixpkgs.nixlore.dev>
+References: <3974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4029#issuecomment-55491366
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3974#issuecomment-55508899
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Typically it's easiest to get binaries from Hydra, e.g. by following a channel ;-)
+I will do that. Now my ideia is to modify the nixos slim service, to accept pre-unpacked themes.
