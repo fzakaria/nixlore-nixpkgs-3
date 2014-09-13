@@ -1,28 +1,36 @@
 From: "Aristid Breitkreuz" <aristidb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] remove unused parameter from gzip derivation
-Date: Sat, 13 Sep 2014 16:02:44 +0000
-Message-ID: <4065.patch.2c107b86f67a@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] less: update from 468 to 470
+Date: Sat, 13 Sep 2014 16:02:45 +0000
+Message-ID: <4065.patch.d647adf85a0a@nixpkgs.nixlore.dev>
 In-Reply-To: <4065@nixpkgs.nixlore.dev>
 References: <4065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4065/commits/2c107b86f67a577bd041af31858682da6fb2d9ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4065/commits/d647adf85a0a9ee7d1bfc77295ddb7089ffd4743
 X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/compression/gzip/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/misc/less/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/compression/gzip/default.nix b/pkgs/tools/compression/gzip/default.nix
-index cc304d9aa1e5..196fce0d98ac 100644
---- a/pkgs/tools/compression/gzip/default.nix
-+++ b/pkgs/tools/compression/gzip/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, less }:
-+{ stdenv, fetchurl }:
+diff --git a/pkgs/tools/misc/less/default.nix b/pkgs/tools/misc/less/default.nix
+index 48e31246426a..615063bbbcc8 100644
+--- a/pkgs/tools/misc/less/default.nix
++++ b/pkgs/tools/misc/less/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, ncurses }:
  
  stdenv.mkDerivation rec {
-   name = "gzip-1.6";
+-  name = "less-468";
++  name = "less-470";
+ 
+   src = fetchurl {
+     url = "http://www.greenwoodsoftware.com/less/${name}.tar.gz";
+-    sha256 = "1s36hppwcrvf2csw5xyjrbkyyfgshqp5vfg32ms480hdn76bbs28";
++    sha256 = "1vw6bp9wkr2ymvhmf0ikrv8m1zm5ww78s48ny7ks0zjf2i8xr4gi";
+   };
+ 
+   # Look for ‘sysless’ in /etc.
