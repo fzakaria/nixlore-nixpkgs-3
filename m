@@ -1,37 +1,36 @@
-From: "Aristid Breitkreuz" <aristidb@gmail.com>
+From: =?utf-8?q?Cillian_de_R=C3=B3iste?= <cillian.deroiste@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] autossh: update from 1.4c to 1.4d
-Date: Sat, 13 Sep 2014 16:02:22 +0000
-Message-ID: <4065.patch.3ddb27d60714@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] guitarix: update from 0.30.0 to 0.31.0
+Date: Sat, 13 Sep 2014 16:02:23 +0000
+Message-ID: <4065.patch.f1db979f2eaa@nixpkgs.nixlore.dev>
 In-Reply-To: <4065@nixpkgs.nixlore.dev>
 References: <4065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4065/commits/3ddb27d6071431a2a8a7035a5b4ceba7fc42da70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4065/commits/f1db979f2eaaa554862c1692a5bf8793a4c8e888
 X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/autossh/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/audio/guitarix/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/autossh/default.nix b/pkgs/tools/networking/autossh/default.nix
-index 94c466612ef5..8c85d99f2173 100644
---- a/pkgs/tools/networking/autossh/default.nix
-+++ b/pkgs/tools/networking/autossh/default.nix
-@@ -1,11 +1,11 @@
- {stdenv, fetchurl, openssh}:
+diff --git a/pkgs/applications/audio/guitarix/default.nix b/pkgs/applications/audio/guitarix/default.nix
+index 3a125ef665dd..fd61c65dba2e 100644
+--- a/pkgs/applications/audio/guitarix/default.nix
++++ b/pkgs/applications/audio/guitarix/default.nix
+@@ -4,11 +4,11 @@
  
- stdenv.mkDerivation {
--  name = "autossh-1.4c";
-+  name = "autossh-1.4d";
-   
+ stdenv.mkDerivation rec {
+   name = "guitarix-${version}";
+-  version = "0.30.0";
++  version = "0.31.0";
+ 
    src = fetchurl {
--    url = "http://www.harding.motd.ca/autossh/autossh-1.4c.tgz";
--    sha256 = "07gxqxfsk24msd0py0hirvmlblh9iyxkcrq86bwbsils81mbmjkg";
-+    url = "http://www.harding.motd.ca/autossh/autossh-1.4d.tgz";
-+    sha256 = "05nwvqfyk0kbalwabj4z3xx11i0qdqg6xadzk17ckr5xb3j8y000";
+     url = "mirror://sourceforge/guitarix/guitarix2-${version}.tar.bz2";
+-    sha256 = "0fbapd1pcixzlqxgzb2s2q1c64g9z9lf4hz3vy73z55cnpk72vdx";
++    sha256 = "0n3swk4xahspf42qglikfmvcz8my43wmp6sp4ns7h4m8hr9lgfk6";
    };
-   
-   buildInputs = [ openssh ];
+ 
+   buildInputs = [
