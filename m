@@ -1,51 +1,59 @@
-From: "Pascal Wittmann" <mail@pascal-wittmann.de>
+From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] epm: update from 4.1 to 4.2
-Date: Sat, 13 Sep 2014 16:02:06 +0000
-Message-ID: <4065.patch.2ff0c8d6efac@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] libqb: Add package
+Date: Sat, 13 Sep 2014 16:02:07 +0000
+Message-ID: <4065.patch.33cd48a47009@nixpkgs.nixlore.dev>
 In-Reply-To: <4065@nixpkgs.nixlore.dev>
 References: <4065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4065/commits/2ff0c8d6efac3676237eab75a3773b32e4bb9222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4065/commits/33cd48a470096b8b8141d3b526092d1b9624a407
 X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/epm/default.nix | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+ pkgs/development/libraries/libqb/default.nix | 20 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/development/libraries/libqb/default.nix
 
-diff --git a/pkgs/development/tools/misc/epm/default.nix b/pkgs/development/tools/misc/epm/default.nix
-index 23b781902e7b..9d84011e3657 100644
---- a/pkgs/development/tools/misc/epm/default.nix
-+++ b/pkgs/development/tools/misc/epm/default.nix
-@@ -1,17 +1,21 @@
- {stdenv, fetchurl, rpm}:
- 
--stdenv.mkDerivation {
--  name = "epm-4.1";
-+stdenv.mkDerivation rec {
-+  name = "epm-${version}";
-+  version = "4.2";
- 
-   src = fetchurl {
--    url = http://ftp.rz.tu-bs.de/pub/mirror/ftp.easysw.com/ftp/pub/epm/4.1/epm-4.1-source.tar.bz2;
--    sha256 = "18xq1h9hx410x28bfccabydrqb1c0dqnq62qa17wc3846rwf234n";
-+    url = "http://www.msweet.org/files/project2/epm-4.2-source.tar.bz2";
-+    sha256 = "13imglm1fgd7p5y9lc0xsl6x4cdjsk5lnan5sn8f7m4jwbx8kik6";
-   };
- 
--  buildInputs = [rpm];
-+  buildInputs = [ rpm ];
- 
--  meta = {
+diff --git a/pkgs/development/libraries/libqb/default.nix b/pkgs/development/libraries/libqb/default.nix
+new file mode 100644
+index 000000000000..a3b549e83b4b
+--- /dev/null
++++ b/pkgs/development/libraries/libqb/default.nix
+@@ -0,0 +1,20 @@
++{ stdenv, fetchurl, pkgconfig }:
++
++stdenv.mkDerivation rec{
++  name = "libqb-0.16.0";
++
++  src = fetchurl {
++    url = "https://fedorahosted.org/releases/q/u/quarterback/${name}.tar.xz";
++    sha256 = "0j3zl5g5nnx98jb16p89q8w61har3gbvnlnmma8yj31xngps3kdq";
++  };
++
++  buildInputs = [ pkgconfig ];
++
 +  meta = with stdenv.lib; {
-     description = "The ESP Package Manager generates distribution archives for a variety of platforms";
--    homepage = http://www.easysw.com/epm/index.php;
-+    homepage = http://www.msweet.org/projects.php?Z2;
-+    license = licenses.gpl2;
-+    maintainers = with maintainers; [ pSub ];
++    homepage = https://github.com/clusterlabs/libqb;
++    description = "a library providing high performance logging, tracing, ipc, and poll";
++    license = licenses.lgpl21;
 +    platforms = platforms.unix;
-   };
- }
++    maintainers = with maintainers; [ wkennington ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ce25a3e4a099..b118408f5edf 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1546,6 +1546,8 @@ let
+ 
+   libshout = callPackage ../development/libraries/libshout { };
+ 
++  libqb = callPackage ../development/libraries/libqb { };
++
+   libqmi = callPackage ../development/libraries/libqmi { };
+ 
+   libmbim = callPackage ../development/libraries/libmbim { };
