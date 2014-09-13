@@ -1,38 +1,75 @@
-From: "Aristid Breitkreuz" <aristidb@gmail.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] ocamlPackages.utop: update from 1.14 to 1.15
-Date: Sat, 13 Sep 2014 16:02:51 +0000
-Message-ID: <4065.patch.3f2a64d13226@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] ocaml-lablgl: fixes the META file
+Date: Sat, 13 Sep 2014 16:02:52 +0000
+Message-ID: <4065.patch.7fd487018ca9@nixpkgs.nixlore.dev>
 In-Reply-To: <4065@nixpkgs.nixlore.dev>
 References: <4065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4065/commits/3f2a64d13226a0401c1ed9475d0f9d6890b2e615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4065/commits/7fd487018ca90926e4596c7e88e55fb431eedb13
 X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/ocaml/utop/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../ocaml-modules/lablgl/META.patch            | 18 ++++++++++++++++++
+ .../ocaml-modules/lablgl/default.nix           | 11 ++++++-----
+ 2 files changed, 24 insertions(+), 5 deletions(-)
+ create mode 100644 pkgs/development/ocaml-modules/lablgl/META.patch
 
-diff --git a/pkgs/development/tools/ocaml/utop/default.nix b/pkgs/development/tools/ocaml/utop/default.nix
-index 1b99c4d4d43b..10025ff8a96b 100644
---- a/pkgs/development/tools/ocaml/utop/default.nix
-+++ b/pkgs/development/tools/ocaml/utop/default.nix
-@@ -3,12 +3,12 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "1.14";
-+  version = "1.15";
-   name = "utop-${version}";
- 
-   src = fetchurl {
--    url = https://github.com/diml/utop/archive/1.14.tar.gz;
--    sha256 = "17dqinvdrpba2fjs7sl6gxs47rrx6j8a5bbjhc7flp6bdls898zk";
-+    url = https://github.com/diml/utop/archive/1.15.tar.gz;
-+    sha256 = "106v0x6sa2x10zgmjf73mpzws7xiqanxswivd00iqnpc0bcpkmrr";
+diff --git a/pkgs/development/ocaml-modules/lablgl/META.patch b/pkgs/development/ocaml-modules/lablgl/META.patch
+new file mode 100644
+index 000000000000..bf5b2184ac0a
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/lablgl/META.patch
+@@ -0,0 +1,18 @@
++diff -r 562eb6ecb8ca META
++--- a/META	Wed Oct 01 20:09:24 2014 +0100
+++++ b/META	Wed Oct 01 20:22:15 2014 +0100
++@@ -1,6 +1,5 @@
++-description "Bindings for OpenGL"
+++description="Bindings for OpenGL"
++ version="1.05"
++-directory="+lablGL"
++ archive(byte) = "lablgl.cma"
++ archive(native) = "lablgl.cmxa"
++ 
++@@ -16,4 +15,4 @@
++   requires = "lablgl"
++   archive(byte) = "lablglut.cma"
++   archive(native) = "lablglut.cmxa"
++-)
++\ No newline at end of file
+++)
+diff --git a/pkgs/development/ocaml-modules/lablgl/default.nix b/pkgs/development/ocaml-modules/lablgl/default.nix
+index 7cefe26746f8..c3b18bf35374 100644
+--- a/pkgs/development/ocaml-modules/lablgl/default.nix
++++ b/pkgs/development/ocaml-modules/lablgl/default.nix
+@@ -14,9 +14,10 @@ stdenv.mkDerivation {
+     sha256 = "0qabydd219i4ak7hxgc67496qnnscpnydya2m4ijn3cpbgih7zyq";
    };
  
-   buildInputs = [ ocaml findlib makeWrapper];
+-  buildInputs = [ocaml findlib lablgtk mesa freeglut ];
++  buildInputs = [ocaml findlib lablgtk freeglut ];
++  propagatedBuildInputs = [ mesa ];
+ 
+-  patches = [ ./Makefile.config.patch ];
++  patches = [ ./Makefile.config.patch ./META.patch ];
+ 
+   preConfigure = ''
+     substituteInPlace Makefile.config \
+@@ -35,10 +36,10 @@ stdenv.mkDerivation {
+     cp ./META $out/lib/ocaml/${ocaml_version}/site-lib/lablgl
+   '';
+ 
+-  meta = {
++  meta = with stdenv.lib; {
+     homepage = http://wwwfun.kurims.kyoto-u.ac.jp/soft/lsl/lablgl.html;
+     description = "OpenGL bindings for ocaml";
+-    license = stdenv.lib.licenses.gpl2;
+-    maintainers = [ stdenv.lib.maintainers.pSub ];
++    license = licenses.gpl2;
++    maintainers = with maintainers; [ pSub vbgl ];
+   };
+ }
