@@ -1,34 +1,37 @@
-From: "Michael Raskin" <7c6f434c@mail.ru>
+From: "Aristid Breitkreuz" <aristidb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] Update Monotone-viz source
-Date: Sat, 13 Sep 2014 16:02:26 +0000
-Message-ID: <4065.patch.af53f406844d@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] ccrtp: update from 2.0.6 to 2.0.9
+Date: Sat, 13 Sep 2014 16:02:27 +0000
+Message-ID: <4065.patch.b3ddfb76b98a@nixpkgs.nixlore.dev>
 In-Reply-To: <4065@nixpkgs.nixlore.dev>
 References: <4065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4065/commits/af53f406844d906329af85438b6beedb11c2bd30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4065/commits/b3ddfb76b98a53d5826c9c69520c1a9b102a6f70
 X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/version-management/monotone-viz/mtn-head.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/ccrtp/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/version-management/monotone-viz/mtn-head.nix b/pkgs/applications/version-management/monotone-viz/mtn-head.nix
-index b9a2daade5b5..541dbc61341e 100644
---- a/pkgs/applications/version-management/monotone-viz/mtn-head.nix
-+++ b/pkgs/applications/version-management/monotone-viz/mtn-head.nix
-@@ -2,9 +2,9 @@ args : with args;
- rec {
-   srcDrv = fetchmtn {
-     name = "monotone-viz-mtn-checkout";
--    dbs = ["monotone.mtn-host.prjek.net"];
-+    dbs = [ "code.monotone.ca/contrib" ];
-     selector = "c3fdb3af1c7c89989c7da8062bb62203f2aaccf0";
--    branch = "net.venge.monotone-viz.new-stdio";
-+    branch = "ca.monotone.monotone-viz.new-stdio";
-     sha256 = "661c6a49d442b7e5a7ba455bb9a892e7e12b3968c2ddd69375e7bd0cd0b3ecb9";
+diff --git a/pkgs/development/libraries/ccrtp/default.nix b/pkgs/development/libraries/ccrtp/default.nix
+index 3e75cb45a733..ade48cb22888 100644
+--- a/pkgs/development/libraries/ccrtp/default.nix
++++ b/pkgs/development/libraries/ccrtp/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, openssl, pkgconfig, libgcrypt, ucommon }:
+ 
+ stdenv.mkDerivation {
+-  name = "ccrtp-2.0.6";
++  name = "ccrtp-2.0.9";
+ 
+   src = fetchurl {
+-    url = mirror://gnu/ccrtp/ccrtp-2.0.6.tar.gz;
+-    sha256 = "06rqwk2w5sikfb3l5bcpxszhq4g7ra840gqx1f011xrmhvclrzir";
++    url = mirror://gnu/ccrtp/ccrtp-2.0.9.tar.gz;
++    sha256 = "1prh2niwa4lzvskk12j4ckr7dv141dfh8yjmpkbhbnv4gmpifci0";
    };
-   src = srcDrv + "/";
+ 
+   buildInputs = [ openssl pkgconfig libgcrypt ];
