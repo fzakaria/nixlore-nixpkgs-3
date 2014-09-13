@@ -1,36 +1,40 @@
 From: "Aristid Breitkreuz" <aristidb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] cromfs: update from 1.5.10.1 to 1.5.10.2
-Date: Sat, 13 Sep 2014 16:02:30 +0000
-Message-ID: <4065.patch.8fcdbfcd931e@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] phonon: update from 4.7.1 to 4.7.2
+Date: Sat, 13 Sep 2014 16:02:31 +0000
+Message-ID: <4065.patch.76e4c34d5522@nixpkgs.nixlore.dev>
 In-Reply-To: <4065@nixpkgs.nixlore.dev>
 References: <4065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4065/commits/8fcdbfcd931eec1ddfc6b6fd7e93df32239f7966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4065/commits/76e4c34d55224754ca0f0dfc0898b66ce6e256d8
 X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/archivers/cromfs/default.nix | 4 ++--
+ pkgs/development/libraries/phonon/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/archivers/cromfs/default.nix b/pkgs/tools/archivers/cromfs/default.nix
-index fdba02d12b72..342c975fa1f5 100644
---- a/pkgs/tools/archivers/cromfs/default.nix
-+++ b/pkgs/tools/archivers/cromfs/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, pkgconfig, fuse, perl }:
+diff --git a/pkgs/development/libraries/phonon/default.nix b/pkgs/development/libraries/phonon/default.nix
+index b29deae9260c..7fd99ab0244a 100644
+--- a/pkgs/development/libraries/phonon/default.nix
++++ b/pkgs/development/libraries/phonon/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchurl, cmake, automoc4, qt4, pulseaudio }:
+ 
+ let
+-  v = "4.7.1";
++  v = "4.7.2";
+ in
  
  stdenv.mkDerivation rec {
--  name = "cromfs-1.5.10.1";
-+  name = "cromfs-1.5.10.2";
-   
+@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
+ 
    src = fetchurl {
-     url = "http://bisqwit.iki.fi/src/arch/${name}.tar.bz2";
--    sha256 = "0fg6vnbxr5jk4gqj31yqc9fj1gp3bj955qhxav28nvc6sbql7ac2";
-+    sha256 = "0xy2x1ws1qqfp7hfj6yzm80zhrxzmhn0w2yns77im1lmd2h18817";
+     url = "mirror://kde/stable/phonon/${v}/${name}.tar.xz";
+-    sha256 = "0pdpj7xnalr511zx12akxg6smz7x5gybkpliclb5f5dcxqnq1xsg";
++    sha256 = "1ghidabmi6vnnmz8q272qi259nb8bbqlbayqk52ln98fs8s9g7l1";
    };
  
-   patchPhase = ''sed -i 's@/bin/bash@/bin/sh@g' configure'';
+   buildInputs = [ qt4 pulseaudio ];
