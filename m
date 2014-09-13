@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Added "deadbeef" package
-Date: Sat, 13 Sep 2014 20:27:02 +0000
-Message-ID: <4067.c55505698@nixpkgs.nixlore.dev>
-In-Reply-To: <4067@nixpkgs.nixlore.dev>
-References: <4067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitAndTools.tig: update from 2.0.2 to 2.0.3
+Date: Sat, 13 Sep 2014 20:31:23 +0000
+Message-ID: <4068.merged.1410640283@nixpkgs.nixlore.dev>
+In-Reply-To: <4068@nixpkgs.nixlore.dev>
+References: <4068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4067#issuecomment-55505698
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4068
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wait a bit before pulling please, I haven't tested .desktop file because it was present on Arch and I've used to run player through Alt+F2, but it's missing -- I'm sorry for the haste.
+Merged into master as 9368ece6cfd36b38538dc61b7972c286dcdd9326.
