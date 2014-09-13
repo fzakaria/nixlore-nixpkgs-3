@@ -1,58 +1,57 @@
 From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] librdmacm: Add package
-Date: Sat, 13 Sep 2014 16:02:09 +0000
-Message-ID: <4065.patch.ed76e7780669@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] libstatgrab: Add package
+Date: Sat, 13 Sep 2014 16:02:10 +0000
+Message-ID: <4065.patch.2ae3cc7ef48e@nixpkgs.nixlore.dev>
 In-Reply-To: <4065@nixpkgs.nixlore.dev>
 References: <4065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4065/commits/ed76e77806693da539880af81fc677f382b48bee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4065/commits/2ae3cc7ef48ec21ec426b702edc50a7a9afb5beb
 X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/librdmacm/default.nix           | 19 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 21 insertions(+)
- create mode 100644 pkgs/development/libraries/librdmacm/default.nix
+ .../libraries/libstatgrab/default.nix          | 18 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix                |  2 ++
+ 2 files changed, 20 insertions(+)
+ create mode 100644 pkgs/development/libraries/libstatgrab/default.nix
 
-diff --git a/pkgs/development/libraries/librdmacm/default.nix b/pkgs/development/libraries/librdmacm/default.nix
+diff --git a/pkgs/development/libraries/libstatgrab/default.nix b/pkgs/development/libraries/libstatgrab/default.nix
 new file mode 100644
-index 000000000000..0f5500478b4d
+index 000000000000..36327327b4dd
 --- /dev/null
-+++ b/pkgs/development/libraries/librdmacm/default.nix
-@@ -0,0 +1,19 @@
-+{ stdenv, fetchurl, libibverbs }:
++++ b/pkgs/development/libraries/libstatgrab/default.nix
+@@ -0,0 +1,18 @@
++{ stdenv, fetchurl }:
 +
 +stdenv.mkDerivation rec {
-+  name = "librdmacm-1.0.19.1";
++  name = "libstatgrab-0.91";
 +
 +  src = fetchurl {
-+    url = "https://www.openfabrics.org/downloads/rdmacm/${name}.tar.gz";
-+    sha256 = "0aq9x2aq62j9qn5yqifp4f2y7w2l35571ns260bwd2c60jf5fjlm";
++    url = "http://ftp.i-scream.org/pub/i-scream/libstatgrab/${name}.tar.gz";
++    sha256 = "1azinx2yzs442ycwq6p15skl3mscmqj7fd5hq7fckhjp92735s83";
 +  };
 +
-+  buildInputs = [ libibverbs ];
-+
 +  meta = with stdenv.lib; {
-+    homepage = https://www.openfabrics.org/;
++    homepage = http://www.i-scream.org/libstatgrab/;
++    description = "a library that provides cross platforms access to statistics about the running system";
++    license = licenses.gpl2;
 +    platforms = platforms.unix;
-+    license = licenses.bsd2;
 +    maintainers = with maintainers; [ wkennington ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index eada6cdb9827..d9fff019361b 100644
+index d9fff019361b..fdb43ac0614d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1556,6 +1556,8 @@ let
+@@ -5862,6 +5862,8 @@ let
  
-   libibverbs = callPackage ../development/libraries/libibverbs { };
+   libspatialite = callPackage ../development/libraries/libspatialite { };
  
-+  librdmacm = callPackage ../development/libraries/librdmacm { };
++  libstatgrab = callPackage ../development/libraries/libstatgrab { };
 +
-   logcheck = callPackage ../tools/system/logcheck {
-     inherit (perlPackages) mimeConstruct;
-   };
+   libtar = callPackage ../development/libraries/libtar { };
+ 
+   libtasn1 = callPackage ../development/libraries/libtasn1 { };
