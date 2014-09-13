@@ -1,611 +1,460 @@
 From: "Thomas Strobel" <ts468@cam.ac.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] Update GHC wrapper to work with an un-patched GHC. Prepare Haskell build tools to work with different Haskell compiler.
-Date: Sat, 13 Sep 2014 16:02:00 +0000
-Message-ID: <4065.patch.115337f91040@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] Integrate Haste as full Haskell compiler.
+Date: Sat, 13 Sep 2014 16:02:01 +0000
+Message-ID: <4065.patch.0978cb48238e@nixpkgs.nixlore.dev>
 In-Reply-To: <4065@nixpkgs.nixlore.dev>
 References: <4065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4065/commits/115337f91040465cd5d409a6361f6fdcb2e0c23e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4065/commits/0978cb48238e79364f09a1a60fc471ef018cb3ac
 X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/cabal/default-new.nix      | 232 ++++++++++++++++++
- pkgs/build-support/cabal/default.nix          |  39 +--
- pkgs/build-support/cabal/ghc.nix              | 127 ++++++++++
- .../compilers/ghc/7.8.3-nixEnvVar.patch       |  32 ---
- pkgs/development/compilers/ghc/7.8.3.nix      |   2 -
- .../compilers/ghc/with-packages-new.nix       | 221 +++++++++++++++++
- .../compilers/ghc/with-packages.nix           | 158 ++----------
- .../development/compilers/ghc/wrapper-new.nix | 195 +++++++++++++++
- pkgs/development/compilers/ghc/wrapper.nix    | 191 +++++---------
- pkgs/top-level/haskell-defaults.nix           |  15 +-
- pkgs/top-level/haskell-packages.nix           |  39 +--
- 11 files changed, 904 insertions(+), 347 deletions(-)
- create mode 100644 pkgs/build-support/cabal/default-new.nix
- create mode 100644 pkgs/build-support/cabal/ghc.nix
- delete mode 100644 pkgs/development/compilers/ghc/7.8.3-nixEnvVar.patch
- create mode 100644 pkgs/development/compilers/ghc/with-packages-new.nix
- create mode 100644 pkgs/development/compilers/ghc/wrapper-new.nix
+ pkgs/build-support/cabal/haste.nix            |  17 ++
+ pkgs/development/compilers/haste/0.4.3.nix    | 118 ++++++++++++
+ pkgs/development/compilers/haste/cabal.patch  |  11 ++
+ .../development/compilers/haste/closure.patch |  14 ++
+ .../compilers/haste/environment.patch         | 155 ++++++++++++++++
+ .../development/compilers/haste/network.patch |  15 ++
+ .../compilers/haste/with-packages.nix         | 172 ++++++++++++++++++
+ pkgs/development/compilers/haste/wrapper.nix  | 114 ++++++++++++
+ .../libraries/haskell/bytestrings/default.nix |  15 ++
+ .../libraries/haskell/containers/default.nix  |  20 ++
+ .../haskell/ghc-paths/haste-paths-nix.patch   |  43 +++++
+ .../libraries/haskell/ghc-paths/haste.nix     |  16 ++
+ .../haskell/haste-compiler/default.nix        |  26 ---
+ .../libraries/haskell/old-locale/default.nix  |  13 ++
+ pkgs/top-level/all-packages.nix               |   3 +
+ pkgs/top-level/haskell-defaults.nix           |  17 ++
+ pkgs/top-level/haskell-packages.nix           |   8 +-
+ 17 files changed, 749 insertions(+), 28 deletions(-)
+ create mode 100644 pkgs/build-support/cabal/haste.nix
+ create mode 100644 pkgs/development/compilers/haste/0.4.3.nix
+ create mode 100644 pkgs/development/compilers/haste/cabal.patch
+ create mode 100644 pkgs/development/compilers/haste/closure.patch
+ create mode 100644 pkgs/development/compilers/haste/environment.patch
+ create mode 100644 pkgs/development/compilers/haste/network.patch
+ create mode 100644 pkgs/development/compilers/haste/with-packages.nix
+ create mode 100644 pkgs/development/compilers/haste/wrapper.nix
+ create mode 100644 pkgs/development/libraries/haskell/bytestrings/default.nix
+ create mode 100644 pkgs/development/libraries/haskell/containers/default.nix
+ create mode 100644 pkgs/development/libraries/haskell/ghc-paths/haste-paths-nix.patch
+ create mode 100644 pkgs/development/libraries/haskell/ghc-paths/haste.nix
+ delete mode 100644 pkgs/development/libraries/haskell/haste-compiler/default.nix
+ create mode 100644 pkgs/development/libraries/haskell/old-locale/default.nix
 
-diff --git a/pkgs/build-support/cabal/default-new.nix b/pkgs/build-support/cabal/default-new.nix
+diff --git a/pkgs/build-support/cabal/haste.nix b/pkgs/build-support/cabal/haste.nix
 new file mode 100644
-index 000000000000..2a01a9e3d0c9
+index 000000000000..ed610d2401ff
 --- /dev/null
-+++ b/pkgs/build-support/cabal/default-new.nix
-@@ -0,0 +1,232 @@
-+# generic builder for Cabal packages
-+{ stdenv, fetchurl, lib, pkgconfig, haskellCompiler, Cabal, jailbreakCabal, glibcLocales
-+, gnugrep, coreutils, hscolour
-+, enableLibraryProfiling ? false
-+, enableSharedLibraries ? false
-+, enableSharedExecutables ? false
-+, enableStaticLibraries ? true
-+, enableCheckPhase ? ((haskellCompiler.compilerName == "ghc") && (stdenv.lib.versionOlder "7.4" haskellCompiler.compilerVersion))
-+, enableHyperlinkSource ? true
-+, extension ? (self : super : {})
++++ b/pkgs/build-support/cabal/haste.nix
+@@ -0,0 +1,17 @@
++{self, haskellCompiler}:
++let
++  haste = haskellCompiler;
++in
++{
++  configurePhase = ''
++  '';
++
++  buildPhase = ''
++  '';
++
++  checkPhase = ''
++  '';
++
++  installPhase = ''
++  '';
++}
+diff --git a/pkgs/development/compilers/haste/0.4.3.nix b/pkgs/development/compilers/haste/0.4.3.nix
+new file mode 100644
+index 000000000000..76bba814e950
+--- /dev/null
++++ b/pkgs/development/compilers/haste/0.4.3.nix
+@@ -0,0 +1,118 @@
++# This file was auto-generated by cabal2nix. Please do NOT edit manually!
++
++{ cabal, binary, blazeBuilder, bzlib, dataBinaryIeee754
++, either, deepseq, filepath, ghcPaths, HTTP, transformers, mtl
++, network, networkUri, random, shellmate, systemFileio, tar
++, utf8String, websockets
++# build
++, fetchgit, lib, gcc, ghc, cabalInstall, closurecompiler
++# boot
++, bytestrings , containers , dataDefault , dataDefaultClass
++, dataDefaultInstancesBase , dataDefaultInstancesContainers
++, dataDefaultInstancesDlist , dataDefaultInstancesOldLocale
++, deepseqBoot , dlist , monadsTf , oldLocale , transformersBoot
 +}:
 +
 +let
-+  enableFeature         = stdenv.lib.enableFeature;
-+  versionOlder          = stdenv.lib.versionOlder;
-+  optional              = stdenv.lib.optional;
-+  optionals             = stdenv.lib.optionals;
-+  optionalString        = stdenv.lib.optionalString;
-+  filter                = stdenv.lib.filter;
++  version = "0.4.3";
++  bootPkgs = [ bytestrings  containers  dataDefault  dataDefaultClass
++               dataDefaultInstancesBase  dataDefaultInstancesContainers
++               dataDefaultInstancesDlist  dataDefaultInstancesOldLocale
++               deepseqBoot  dlist  monadsTf  oldLocale  transformersBoot ];
 +
-+  defaultSetupHs        = builtins.toFile "Setup.hs" ''
-+                            import Distribution.Simple
-+                            main = defaultMain
-+                          '';
++  pkgDir = "$HOME_TMP_DIR/.cabal/packages/hackage.haskell.org/";
++  prefetchPkg = pkg: ''
++    mkdir -p ${pkgDir}/${pkg.pname}/${pkg.version}
++    cp -r ${pkg.src} ${pkgDir}/${pkg.pname}/${pkg.version}
++
++    mkdir -p $CABAL_TMP_DIR/${pkg.pname}/${pkg.version}
++    PKG_TMP_DIR="$(mktemp -d --tmpdir=$TMPDIR)"
++    cd $PKG_TMP_DIR
++    tar xzf ${pkg.src}
++    cp ${pkg.pname}-${pkg.version}/${pkg.pname}.cabal $CABAL_TMP_DIR/${pkg.pname}/${pkg.version}/${pkg.pname}.cabal
++    cd -
++    rm -rf $PKG_TMP_DIR
++  '';
++  prefetchBoot = ''
++    mkdir -p ${pkgDir}
++    CABAL_TMP_DIR="$(mktemp -d --tmpdir=$TMPDIR)"
++  '' + (lib.concatStringsSep "\n" (map prefetchPkg bootPkgs)) + ''
++    cd $CABAL_TMP_DIR
++    tar -cf ${pkgDir}/00-index.tar *
++    cd -
++    rm -rf CABAL_TMP_DIR
++  '';
 +in
 +
-+let
-+  # prepare callPackage with all alltributes defined above for importing the Haskell compiler specific build scripts
-+  callBuildScript = lib.callPackageWith {inherit stdenv fetchurl lib pkgconfig haskellCompiler Cabal
-+                                                 jailbreakCabal glibcLocales gnugrep coreutils hscolour
-+                                                 enableLibraryProfiling enableSharedLibraries
-+                                                 enableSharedExecutables enableStaticLibraries enableCheckPhase
-+                                                 enableHyperlinkSource enableFeature versionOlder optional
-+                                                 optionals optionalString filter defaultSetupHs;};
-+in
++cabal.mkDerivation (self: rec {
++  inherit version;
++  pname = "haste-compiler";
++  src = fetchgit { url="https://github.com/valderman/haste-compiler";
++                   rev="ee5f4a77e7c8cf94438d0bac528cdb4f8d3c8d31";
++                   sha256 = "646f0836b306eb578500a6301fb97873428b0fa2269470ea2b0819845e94af91";
++                 };
 +
++  patches = [ ./network.patch ] ++ [ ./environment.patch ./closure.patch ./cabal.patch ];
 +
-+# Cabal shipped with GHC 6.12.4 or earlier doesn't know the "--enable-tests configure" flag.
-+assert enableCheckPhase -> ((haskellCompiler.compilerName == "ghc") && (versionOlder "7" haskellCompiler.compilerVersion));
++  postPatch = ''
++    substituteInPlace src/Haste/Environment.hs --replace '__NIX_HASTE_SYSDIR_TARGET__' "$out/lib/haste-${version}"
++    substituteInPlace src/Haste/Environment.hs --replace '__NIX_GHC_LIBDIR_TARGET__' '${ghc.ghcPlain}/lib/ghc-${ghc.version}'
++    substituteInPlace src/Haste/Environment.hs --replace '__NIX_GHC_TARGET__' '${ghc.ghcPlain}/bin/ghc'
++    substituteInPlace src/Haste/Environment.hs --replace '__NIX_GHC_PKG_TARGET__' '${ghc.ghcPlain}/bin/ghc-pkg'
++    substituteInPlace src/Haste/Environment.hs --replace '__NIX_CLOSURE_COMPILER_TARGET__' '${closurecompiler}/bin/closure-compiler'
++    substituteInPlace src/haste-inst.hs --replace '__NIX_CABAL_INSTALL_TARGET__' '${cabalInstall}/bin/cabal'
++    '';
 +
-+# GHC prior to 7.4.x doesn't know the "--enable-executable-dynamic" flag.
-+assert enableSharedExecutables -> ((haskellCompiler.compilerName == "ghc") && (versionOlder "7.4" haskellCompiler.compilerVersion));
++  isLibrary = true;
++  isExecutable = true;
++  enableSharedExecutables = false;
++  configureFlags = "--ghc-option=-lgcc_s";
++  noHaddock = true;
++  buildDepends = [
++    binary blazeBuilder bzlib dataBinaryIeee754 dataDefault either
++    filepath ghcPaths HTTP monadsTf mtl network networkUri random
++    shellmate systemFileio tar transformers utf8String websockets
++    cabalInstall
++  ];
++  #propagatedBuildInputs = 
++  postInstall = ''
++    # haste-boot has to be exectued in root directory of haste src
++    cd $NIX_BUILD_TOP/git-export
++    export PATH="$out/bin:$PATH"
 +
-+# Our GHC 6.10.x builds do not provide sharable versions of their core libraries.
-+assert enableSharedLibraries -> ((haskellCompiler.compilerName == "ghc") && (versionOlder "6.12" haskellCompiler.compilerVersion));
++    # set installation path for .cabal (and .haste) directories that are created during haste-boot
++    HOME_TMP_DIR="$(mktemp -d --tmpdir=$TMPDIR)"
++    export HOME="$HOME_TMP_DIR"
 +
-+# Pure shared library builds don't work before GHC 7.8.x.
-+assert !enableStaticLibraries -> ((haskellCompiler.compilerName == "ghc") && (versionOlder "7.7" haskellCompiler.compilerVersion));
++    # trigger cabal to build "setup-exe-cache/setup-Cabal..."
++    cd libraries/integer-gmp
++    cabal install -j2 || rm -rf dist
++    cd -
 +
-+{
-+  mkDerivation =
-+    args : # arguments for the individual package, can modify the defaults
-+    let # These attributes are removed in the end. This is in order not to spoil the build
-+        # environment overly, but also to keep hash-backwards-compatible with the old cabal.nix.
-+        internalAttrs = [
-+          "internalAttrs" "buildDepends" "buildTools" "extraLibraries" "pkgconfigDepends"
-+          "isLibrary" "isExecutable" "testDepends"
-+        ];
++    # fetch packages needed during boot
++    ${prefetchBoot}
 +
-+        # Compare compiler and its version againts the black- and whitelists of the package
-+        passBWList = compiler: version: blacklist: whitelist:
-+          if (((builtins.elem compiler blacklist) || (builtins.elem (compiler+"-"+version) blacklist))
-+             && !((builtins.elem compiler whitelist) || (builtins.elem (compiler+"-"+version) whitelist)))
-+          then false else true;
++    # boot haste
++    LD_PRELOAD=${gcc.gcc}/lib/libgcc_s.so.1 haste-boot --force --local --no-closure
 +
-+        # Stuff happening after the user preferences have been processed. We remove
-+        # internal attributes and strip null elements from the dependency lists, all
-+        # in the interest of keeping hashes stable.
-+        postprocess =
-+          x : if passBWList haskellCompiler.compilerName haskellCompiler.compilerVersion x.compilerBlacklist x.compilerWhitelist
-+              then
-+                (removeAttrs x internalAttrs) // {
-+                  buildInputs           = filter (y : ! (y == null)) x.buildInputs;
-+                  propagatedBuildInputs = filter (y : ! (y == null)) x.propagatedBuildInputs;
-+                  propagatedUserEnvPkgs = filter (y : ! (y == null)) x.propagatedUserEnvPkgs;
-+                  doCheck               = enableCheckPhase && x.doCheck;
-+                  hyperlinkSource       = enableHyperlinkSource && x.hyperlinkSource;
-+                }
-+              else
-+                null;
++    # remove files only needed for booting haste
++    rm $out/bin/haste-{boot,copy-pkg,install-his}
 +
-+
-+        defaults =
-+          self : { # self is the final version of the attribute set
-+
-+            # pname should be defined by the client to be the package basename
-+            # version should be defined by the client to be the package version
-+
-+            # fname is the internal full name of the package
-+            fname = "${self.pname}-${self.version}";
-+
-+            # name is the external full name of the package; usually we prefix
-+            # all packages with haskell- to avoid name clashes for libraries;
-+            # if that is not desired (for applications), name can be set to
-+            # fname.
-+            name = if self.isLibrary then
-+                     if enableLibraryProfiling && self.enableSharedLibraries then
-+                       "haskell-${self.pname}-${haskellCompiler.compilerName}${haskellCompiler.compilerVersion}-${self.version}-profiling-shared"
-+                     else if enableLibraryProfiling && !self.enableSharedLibraries then
-+                       "haskell-${self.pname}-${haskellCompiler.compilerName}${haskellCompiler.compilerVersion}-${self.version}-profiling"
-+                     else if !enableLibraryProfiling && self.enableSharedLibraries then
-+                       "haskell-${self.pname}-${haskellCompiler.compilerName}${haskellCompiler.compilerVersion}-${self.version}-shared"
-+                     else
-+                       "haskell-${self.pname}-${haskellCompiler.compilerName}${haskellCompiler.compilerVersion}-${self.version}"
-+                   else
-+                     "${self.pname}-${self.version}";
-+
-+            # the default download location for Cabal packages is Hackage,
-+            # you still have to specify the checksum
-+            src = fetchurl {
-+              url = "mirror://hackage/${self.pname}/${self.fname}.tar.gz";
-+              inherit (self) sha256;
-+            };
-+
-+            # default buildInputs are just ghc, if more buildInputs are required
-+            # buildInputs can be extended by the client by using extraBuildInputs,
-+            # but often propagatedBuildInputs is preferable anyway
-+            buildInputs = [haskellCompiler Cabal] ++ self.extraBuildInputs;
-+            extraBuildInputs = self.buildTools ++
-+                               (optionals self.doCheck self.testDepends) ++
-+                               (optional self.hyperlinkSource hscolour) ++
-+                               (if self.pkgconfigDepends == [] then [] else [pkgconfig]) ++
-+                               (if self.isLibrary then [] else self.buildDepends ++ self.extraLibraries ++ self.pkgconfigDepends);
-+
-+            # we make sure that propagatedBuildInputs is defined, so that we don't
-+            # have to check for its existence
-+            propagatedBuildInputs = if self.isLibrary then self.buildDepends ++ self.extraLibraries ++ self.pkgconfigDepends else [];
-+
-+            # By default, also propagate all dependencies to the user environment. This is required, otherwise packages would be broken, because
-+            # GHC also needs all dependencies to be available.
-+            propagatedUserEnvPkgs = if self.isLibrary then self.buildDepends else [];
-+
-+            # library directories that have to be added to the Cabal files
-+            extraLibDirs = [];
-+
-+            # build-depends Cabal field
-+            buildDepends = [];
-+
-+            # target(s) passed to the cabal build phase as an argument
-+            buildTarget = "";
-+
-+            # build-depends Cabal fields stated in test-suite stanzas
-+            testDepends = [];
-+
-+            # target(s) passed to the cabal test phase as an argument
-+            testTarget = "";
-+
-+            # build-tools Cabal field
-+            buildTools = [];
-+
-+            # extra-libraries Cabal field
-+            extraLibraries = [];
-+
-+            # pkgconfig-depends Cabal field
-+            pkgconfigDepends = [];
-+
-+            isLibrary = ! self.isExecutable;
-+            isExecutable = false;
-+            # wrap executables with GHC environment variables
-+            # that seems useful when using ghc-paths, which is specially patched for Nix
-+            wrapExecutables = false;
-+
-+            # ignore version restrictions on the build inputs that the cabal file might specify
-+            jailbreak = false;
-+
-+            # pass the '--enable-split-objs' flag to cabal in the configure stage
-+            enableSplitObjs = !stdenv.isDarwin;         # http://hackage.haskell.org/trac/ghc/ticket/4013
-+
-+            # pass the '--enable-tests' flag to cabal in the configure stage
-+            # and run any regression test suites the package might have
-+            doCheck = enableCheckPhase;
-+
-+            # pass the '--hyperlink-source' flag to ./Setup haddock
-+            hyperlinkSource = enableHyperlinkSource;
-+
-+            # abort the build if the configure phase detects that the package
-+            # depends on multiple versions of the same build input
-+            strictConfigurePhase = true;
-+
-+            # Enable or disable the package for a particular compiler.
-+            # The whitelist takes precedence over the blacklist.
-+            # The compiler are matched by name, and by version, if given.
-+            # E.g. "ghc-7.8.3" for a particular version of ghc, or "haste"
-+            # for all versions of haste.
-+            compilerWhitelist = [];
-+            compilerBlacklist = ["haste"];
-+
-+            # pass the '--enable-library-vanilla' flag to cabal in the
-+            # configure stage to enable building shared libraries
-+            inherit enableStaticLibraries;
-+
-+            # pass the '--enable-shared' flag to cabal in the configure
-+            # stage to enable building shared libraries
-+            inherit enableSharedLibraries;
-+
-+            # pass the '--enable-executable-dynamic' flag to cabal in
-+            # the configure stage to enable linking shared libraries
-+            inherit enableSharedExecutables;
-+
-+            extraConfigureFlags = [
-+              (enableFeature self.enableSplitObjs "split-objs")
-+              (enableFeature enableLibraryProfiling "library-profiling")
-+              (enableFeature self.enableSharedLibraries "shared")
-+              (optional ((haskellCompiler.compilerName == "ghc") && (versionOlder "7" haskellCompiler.compilerVersion))
-+                (enableFeature self.enableStaticLibraries "library-vanilla"))
-+              (optional ((haskellCompiler.compilerName == "ghc") && (versionOlder "7.4" haskellCompiler.compilerVersion))
-+                (enableFeature self.enableSharedExecutables "executable-dynamic"))
-+              (optional ((haskellCompiler.compilerName == "ghc") && (versionOlder "7" haskellCompiler.compilerVersion))
-+                (enableFeature self.doCheck "tests"))
-+            ];
-+
-+            # GHC needs the locale configured during the Haddock phase.
-+            LANG = "en_US.UTF-8";
-+            LOCALE_ARCHIVE = optionalString stdenv.isLinux "${glibcLocales}/lib/locale/locale-archive";
-+
-+            # include compiler specific configurePhase, buildPhase, checkPhase and installPhase.
-+            inherit (callBuildScript haskellCompiler.compilerCabalBuildScripts {self=self;}) configurePhase buildPhase checkPhase installPhase;
-+
-+            # We inherit stdenv and ghc so that they can be used in Cabal derivations.
-+            # "ghc" is the lecacy name in the Cabal package definitions.
-+            inherit stdenv;
-+            ghc = haskellCompiler;
-+          };
-+
-+      # generate the content for mkDerivation, or null if package can not be build
-+      derivationContent = postprocess (let super = defaults self // args self;
-+
-+                                           self  = super // extension self super;
-+                                       in self);
-+    in
-+      if isNull derivationContent then null else stdenv.mkDerivation derivationContent;
-+}
-diff --git a/pkgs/build-support/cabal/default.nix b/pkgs/build-support/cabal/default.nix
-index a2f103f6d903..d73b4a1f364c 100644
---- a/pkgs/build-support/cabal/default.nix
-+++ b/pkgs/build-support/cabal/default.nix
-@@ -74,13 +74,13 @@ assert !enableStaticLibraries -> versionOlder "7.7" ghc.version;
-             # fname.
-             name = if self.isLibrary then
-                      if enableLibraryProfiling && self.enableSharedLibraries then
--                       "haskell-${self.pname}-ghc${ghc.ghcPlain.version}-${self.version}-profiling-shared"
-+                       "haskell-${self.pname}-ghc${ghc.ghc.version}-${self.version}-profiling-shared"
-                      else if enableLibraryProfiling && !self.enableSharedLibraries then
--                       "haskell-${self.pname}-ghc${ghc.ghcPlain.version}-${self.version}-profiling"
-+                       "haskell-${self.pname}-ghc${ghc.ghc.version}-${self.version}-profiling"
-                      else if !enableLibraryProfiling && self.enableSharedLibraries then
--                       "haskell-${self.pname}-ghc${ghc.ghcPlain.version}-${self.version}-shared"
-+                       "haskell-${self.pname}-ghc${ghc.ghc.version}-${self.version}-shared"
-                      else
--                       "haskell-${self.pname}-ghc${ghc.ghcPlain.version}-${self.version}"
-+                       "haskell-${self.pname}-ghc${ghc.ghc.version}-${self.version}"
-                    else
-                      "${self.pname}-${self.version}";
- 
-@@ -135,9 +135,6 @@ assert !enableStaticLibraries -> versionOlder "7.7" ghc.version;
- 
-             isLibrary = ! self.isExecutable;
-             isExecutable = false;
--            # wrap executables with GHC environment variables
--            # that seems useful when using ghc-paths, which is specially patched for Nix
--            wrapExecutables = false;
- 
-             # ignore version restrictions on the build inputs that the cabal file might specify
-             jailbreak = false;
-@@ -185,9 +182,6 @@ assert !enableStaticLibraries -> versionOlder "7.7" ghc.version;
-             configurePhase = ''
-               eval "$preConfigure"
- 
--              # Trigger the creation of an unique package-db for the current build
--              export NIX_GHC_PKG_DIR_OVERRIDE="$(mktemp -d --dry-run --tmpdir=$TMPDIR)"
--
-               ${optionalString self.jailbreak "${jailbreakCabal}/bin/jailbreak-cabal ${self.pname}.cabal"}
- 
-               for i in Setup.hs Setup.lhs ${defaultSetupHs}; do
-@@ -196,7 +190,7 @@ assert !enableStaticLibraries -> versionOlder "7.7" ghc.version;
-               ghc --make -o Setup -odir $TMPDIR $i
- 
-               for p in $extraBuildInputs $propagatedNativeBuildInputs; do
--                if [ -d "$p/lib/ghc-${ghc.ghcPlain.version}/package.conf.d" ]; then
-+                if [ -d "$p/lib/ghc-${ghc.ghc.version}/package.conf.d" ]; then
-                   # Haskell packages don't need any extra configuration.
-                   continue;
-                 fi
-@@ -211,7 +205,7 @@ assert !enableStaticLibraries -> versionOlder "7.7" ghc.version;
-               done
- 
-               ${optionalString (self.enableSharedExecutables && self.stdenv.isLinux) ''
--                configureFlags+=" --ghc-option=-optl=-Wl,-rpath=$out/lib/${ghc.ghcPlain.name}/${self.pname}-${self.version}"
-+                configureFlags+=" --ghc-option=-optl=-Wl,-rpath=$out/lib/${ghc.ghc.name}/${self.pname}-${self.version}"
-               ''}
-               ${optionalString (self.enableSharedExecutables && self.stdenv.isDarwin) ''
-                 configureFlags+=" --ghc-option=-optl=-Wl,-headerpad_max_install_names"
-@@ -240,7 +234,8 @@ assert !enableStaticLibraries -> versionOlder "7.7" ghc.version;
- 
-               ./Setup build ${self.buildTarget}
- 
--              test -n "$noHaddock" || GHC_PACKAGE_PATH="$NIX_GHC_PKG_DIR_OVERRIDE": ./Setup haddock --html --hoogle \
-+              export GHC_PACKAGE_PATH=$(${ghc.GHCPackages})
-+              test -n "$noHaddock" || ./Setup haddock --html --hoogle \
-                   ${optionalString self.hyperlinkSource "--hyperlink-source"}
- 
-               eval "$postBuild"
-@@ -264,12 +259,11 @@ assert !enableStaticLibraries -> versionOlder "7.7" ghc.version;
- 
-               mkdir -p $out/bin # necessary to get it added to PATH
- 
--              local confDir=$out/lib/ghc-${ghc.ghcPlain.version}/package.conf.d
--              local installedPkgConf=$confDir/${self.fname}.installedconf #TODO: remove, only kept for compatibility
-+              local confDir=$out/lib/ghc-${ghc.ghc.version}/package.conf.d
-+              local installedPkgConf=$confDir/${self.fname}.installedconf
-               local pkgConf=$confDir/${self.fname}.conf
-               mkdir -p $confDir
-               ./Setup register --gen-pkg-config=$pkgConf
--              #TODO: remove the if case, only kept for compatibility
-               if test -f $pkgConf; then
-                 echo '[]' > $installedPkgConf
-                 GHC_PACKAGE_PATH=$installedPkgConf ghc-pkg --global register $pkgConf --force
-@@ -282,21 +276,10 @@ assert !enableStaticLibraries -> versionOlder "7.7" ghc.version;
-               ${optionalString (self.enableSharedExecutables && self.isExecutable && self.stdenv.isDarwin) ''
-                 for exe in "$out/bin/"* ; do
-                   install_name_tool -add_rpath \
--                    $out/lib/${ghc.ghcPlain.name}/${self.pname}-${self.version} $exe
-+                    $out/lib/${ghc.ghc.name}/${self.pname}-${self.version} $exe
-                 done
-               ''}
- 
--              ${optionalString self.wrapExecutables ''
--                if [ -d "$out/bin" ]; then
--                  for exe in `ls $out/bin`; do
--                      mv $out/bin/$exe $out/bin/.$exe-wrapped
--                      cp ${ghc}/nix-build-helpers/haskell/mkGHCWrapperContent.txt $out/bin/$exe
--                      sed -i 's@__NIX_GHC_HASKELL_WRAPPER_TARGET__@'$out/bin/.$exe-wrapped'@' $out/bin/$exe
--                      chmod +x $out/bin/$exe
--                  done
--                fi
--              ''}
--
-               eval "$postInstall"
-             '';
- 
-diff --git a/pkgs/build-support/cabal/ghc.nix b/pkgs/build-support/cabal/ghc.nix
-new file mode 100644
-index 000000000000..cb59c531a685
---- /dev/null
-+++ b/pkgs/build-support/cabal/ghc.nix
-@@ -0,0 +1,127 @@
-+{self, haskellCompiler, lib, coreutils, gnugrep, defaultSetupHs, jailbreakCabal, optional, optionalString}:
-+let
-+  ghc = haskellCompiler;
-+in
-+{
-+
-+  # compiles Setup and configures
-+  configurePhase = ''
-+    eval "$preConfigure"
-+
-+    # Trigger the creation of an unique package-db for the current build
-+    export NIX_GHC_PKG_DIR_OVERRIDE="$(mktemp -d --dry-run --tmpdir=$TMPDIR)"
-+
-+    ${optionalString self.jailbreak "${jailbreakCabal}/bin/jailbreak-cabal ${self.pname}.cabal"}
-+
-+    for i in Setup.hs Setup.lhs ${defaultSetupHs}; do
-+      test -f $i && break
-+    done
-+    ghc --make -o Setup -odir $TMPDIR $i
-+
-+    for p in $extraBuildInputs $propagatedNativeBuildInputs; do
-+      if [ -d "$p/lib/ghc-${ghc.ghcPlain.version}/package.conf.d" ]; then
-+        # Haskell packages don't need any extra configuration.
-+        continue;
-+      fi
-+      if [ -d "$p/include" ]; then
-+        extraConfigureFlags+=" --extra-include-dirs=$p/include"
-+      fi
-+      for d in lib{,64}; do
-+        if [ -d "$p/$d" ]; then
-+          extraConfigureFlags+=" --extra-lib-dirs=$p/$d"
-+        fi
-+      done
++    # patch package config files: replace "pkgroot" with full path
++    for i in $out/lib/haste-${version}/packages/*.conf; do
++      substituteInPlace $i --replace '${"\${pkgroot}"}' "$out/lib/haste-${version}"
 +    done
 +
-+    ${optionalString (self.enableSharedExecutables && self.stdenv.isLinux) ''
-+      configureFlags+=" --ghc-option=-optl=-Wl,-rpath=$out/lib/${ghc.ghcPlain.name}/${self.pname}-${self.version}"
-+    ''}
-+    ${optionalString (self.enableSharedExecutables && self.stdenv.isDarwin) ''
-+      configureFlags+=" --ghc-option=-optl=-Wl,-headerpad_max_install_names"
-+    ''}
-+    ${optionalString (lib.versionOlder "7.8" ghc.version) ''
-+      configureFlags+=" --ghc-option=-j$NIX_BUILD_CORES"
-+    ''}
++    # update package config cache
++    $out/bin/haste-pkg --package-db=$out/lib/haste-${version}/packages recache
 +
-+    echo "configure flags: $extraConfigureFlags $configureFlags"
-+    ./Setup configure --verbose --prefix="$out" --libdir='$prefix/lib/$compiler' \
-+      --libsubdir='$pkgid' $extraConfigureFlags $configureFlags 2>&1 \
-+    ${optionalString self.strictConfigurePhase ''
-+      | ${coreutils}/bin/tee "$NIX_BUILD_TOP/cabal-configure.log"
-+      if ${gnugrep}/bin/egrep -q '^Warning:.*depends on multiple versions' "$NIX_BUILD_TOP/cabal-configure.log"; then
-+        echo >&2 "*** abort because of serious configure-time warning from Cabal"
-+        exit 1
-+      fi
-+    ''}
-+
-+    eval "$postConfigure"
-+  '';
-+
-+  # builds via Cabal
-+  buildPhase = ''
-+    eval "$preBuild"
-+
-+    ./Setup build ${self.buildTarget}
-+
-+    test -n "$noHaddock" || GHC_PACKAGE_PATH="$NIX_GHC_PKG_DIR_OVERRIDE": ./Setup haddock --html --hoogle \
-+        ${optionalString self.hyperlinkSource "--hyperlink-source"}
-+
-+    eval "$postBuild"
-+  '';
-+
-+  checkPhase = optional self.doCheck ''
-+    eval "$preCheck"
-+
-+    # export GHC_PACKAGE_PATH as it seems to be needed by doctest
-+    GHC_PACKAGE_PATH="$NIX_GHC_PKG_DIR_OVERRIDE": ./Setup test ${self.testTarget}
-+
-+    eval "$postCheck"
-+  '';
-+
-+  # installs via Cabal; creates a registration file for nix-support
-+  # so that the package can be used in other Haskell-builds; also
-+  # adds all propagated build inputs to the user environment packages
-+  installPhase = ''
-+    eval "$preInstall"
-+
-+    ./Setup copy
-+
-+    mkdir -p $out/bin # necessary to get it added to PATH
-+
-+    local confDir=$out/lib/ghc-${ghc.ghcPlain.version}/package.conf.d
-+    local installedPkgConf=$confDir/${self.fname}.installedconf #TODO: remove, only kept for compatibility
-+    local pkgConf=$confDir/${self.fname}.conf
-+    mkdir -p $confDir
-+    ./Setup register --gen-pkg-config=$pkgConf
-+    #TODO: remove the if case, only kept for compatibility
-+    if test -f $pkgConf; then
-+      echo '[]' > $installedPkgConf
-+      GHC_PACKAGE_PATH=$installedPkgConf ghc-pkg --global register $pkgConf --force
-+    fi
-+
-+    if test -f $out/nix-support/propagated-native-build-inputs; then
-+      ln -s $out/nix-support/propagated-native-build-inputs $out/nix-support/propagated-user-env-packages
-+    fi
-+
-+    ${optionalString (self.enableSharedExecutables && self.isExecutable && self.stdenv.isDarwin) ''
-+      for exe in "$out/bin/"* ; do
-+        install_name_tool -add_rpath \
-+          $out/lib/${ghc.ghcPlain.name}/${self.pname}-${self.version} $exe
-+      done
-+    ''}
-+
-+    ${optionalString self.wrapExecutables ''
-+      if [ -d "$out/bin" ]; then
-+        for exe in `ls $out/bin`; do
-+            mv $out/bin/$exe $out/bin/.$exe-wrapped
-+            cp ${ghc}/nix-build-helpers/haskell/mkGHCWrapperContent.txt $out/bin/$exe
-+            sed -i 's@__NIX_GHC_HASKELL_WRAPPER_TARGET__@'$out/bin/.$exe-wrapped'@' $out/bin/$exe
-+            chmod +x $out/bin/$exe
-+        done
-+      fi
-+    ''}
-+
-+    eval "$postInstall"
-+  '';
-+
-+}
-diff --git a/pkgs/development/compilers/ghc/7.8.3-nixEnvVar.patch b/pkgs/development/compilers/ghc/7.8.3-nixEnvVar.patch
-deleted file mode 100644
-index d89769fcd01e..000000000000
---- a/pkgs/development/compilers/ghc/7.8.3-nixEnvVar.patch
-+++ /dev/null
-@@ -1,32 +0,0 @@
--diff -uprN a/compiler/main/Packages.lhs b/compiler/main/Packages.lhs
----- a/compiler/main/Packages.lhs
--+++ b/compiler/main/Packages.lhs
--@@ -207,7 +207,12 @@ readPackageConfigs dflags = do
--   liftM concat $ mapM (readPackageConfig dflags) confs
-- 
-- resolvePackageConfig :: DynFlags -> PkgConfRef -> IO (Maybe FilePath)
---resolvePackageConfig dflags GlobalPkgConf = return $ Just (systemPackageConfig dflags)
--+resolvePackageConfig dflags GlobalPkgConf = do
--+  e_nix_pkg_path <- tryIO (getEnv "NIX_GHC_PACKAGE_PATH")
--+  let nix_pkg_path = case e_nix_pkg_path of
--+        Left _ -> Just (systemPackageConfig dflags)
--+        Right path -> Just path
--+  return nix_pkg_path
-- resolvePackageConfig _ UserPkgConf = handleIO (\_ -> return Nothing) $ do
--   appdir <- getAppUserDataDirectory "ghc"
--   let dir = appdir </> (TARGET_ARCH ++ '-':TARGET_OS ++ '-':cProjectVersion)
--diff -uprN a/utils/ghc-pkg/ghc-pkg.wrapper b/utils/ghc-pkg/ghc-pkg.wrapper
----- a/utils/ghc-pkg/ghc-pkg.wrapper
--+++ b/utils/ghc-pkg/ghc-pkg.wrapper
--@@ -1,5 +1,10 @@
-- #!/bin/sh
-- 
---PKGCONF="$topdir/package.conf.d"
--+if [ -z $NIX_GHC_PACKAGE_PATH ]; then
--+  PKGCONF="$topdir/package.conf.d"
--+else
--+  PKGCONF="$NIX_GHC_PACKAGE_PATH"
--+fi
--+
-- exec "$executablename" --global-package-db "$PKGCONF" ${1+"$@"}
-- 
-diff --git a/pkgs/development/compilers/ghc/7.8.3.nix b/pkgs/development/compilers/ghc/7.8.3.nix
-index 2be8414cb28c..dbcba36fa8ff 100644
---- a/pkgs/development/compilers/ghc/7.8.3.nix
-+++ b/pkgs/development/compilers/ghc/7.8.3.nix
-@@ -11,8 +11,6 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ ghc perl gmp ncurses ];
- 
--  patches = [ ./7.8.3-nixEnvVar.patch ];
--
-   enableParallelBuilding = true;
- 
-   buildMK = ''
-diff --git a/pkgs/development/compilers/ghc/with-packages-new.nix b/pkgs/development/compilers/ghc/with-packages-new.nix
++    # rename haste-inst into cabal-haste; make it consistent with ghcjs, where cabal is named cabal-ghcjs
++    mv $out/bin/haste-inst $out/bin/cabal-haste
++    '';
++  meta = {
++    homepage = "http://github.com/valderman/haste-compiler";
++    description = "Haskell To ECMAScript compiler";
++    license = self.stdenv.lib.licenses.bsd3;
++    platforms = self.ghc.meta.platforms;
++  };
++})
+diff --git a/pkgs/development/compilers/haste/cabal.patch b/pkgs/development/compilers/haste/cabal.patch
 new file mode 100644
-index 000000000000..c6590a7785ed
+index 000000000000..23e7c34352cf
 --- /dev/null
-+++ b/pkgs/development/compilers/ghc/with-packages-new.nix
-@@ -0,0 +1,221 @@
++++ b/pkgs/development/compilers/haste/cabal.patch
+@@ -0,0 +1,11 @@
++--- haste-compiler-old/src/haste-inst.hs	2014-10-01 01:57:29.923738891 +0200
+++++ haste-compiler/src/haste-inst.hs	2014-10-02 14:27:03.786880614 +0200
++@@ -10,7 +10,7 @@ type Match = (String -> Bool, [String] -
++ 
++ cabal :: [String] -> IO ()
++ cabal args = do
++-  res <- shell $ run_ "cabal" (hasteargs ++ args') ""
+++  res <- shell $ run_ "__NIX_CABAL_INSTALL_TARGET__" (hasteargs ++ args') ""
++   case res of
++     Left _ -> exitFailure
++     _      -> exitSuccess
+diff --git a/pkgs/development/compilers/haste/closure.patch b/pkgs/development/compilers/haste/closure.patch
+new file mode 100644
+index 000000000000..a531f3b7bcb3
+--- /dev/null
++++ b/pkgs/development/compilers/haste/closure.patch
+@@ -0,0 +1,14 @@
++--- a/src/Main.hs
+++++ b/src/Main.hs
++@@ -219,9 +219,8 @@ closurize cfg cloPath f = do
++   logStr cfg $ "Running the Google Closure compiler on " ++ f ++ "..."
++   let cloFile = f `Sh.addExtension` ".clo"
++   res <- Sh.shell $ do
++-    str <- Sh.run "java"
++-      (["-jar", cloPath,
++-        "--compilation_level", "ADVANCED_OPTIMIZATIONS",
+++    str <- Sh.run cloPath
+++      (["--compilation_level", "ADVANCED_OPTIMIZATIONS",
++         "--jscomp_off", "globalThis", f]
++        ++ arguments) ""
++     Sh.file cloFile str :: Sh.Shell ()
+diff --git a/pkgs/development/compilers/haste/environment.patch b/pkgs/development/compilers/haste/environment.patch
+new file mode 100644
+index 000000000000..307c0973b5d8
+--- /dev/null
++++ b/pkgs/development/compilers/haste/environment.patch
+@@ -0,0 +1,155 @@
++--- a/src/Haste/Environment.hs
+++++ b/src/Haste/Environment.hs
++@@ -10,14 +10,17 @@ module Haste.Environment (
++ import System.IO.Unsafe
++ import Data.Bits
++ import Foreign.C.Types (CIntPtr)
++-import Control.Shell
++-import System.Environment (getExecutablePath)
+++import Control.Shell hiding (getEnv)
+++import Control.Exception
+++import System.IO.Error
+++import System.Environment (getEnv, getExecutablePath)
++ import System.Directory (findExecutable)
++ import Paths_haste_compiler
++-import GHC.Paths (libdir)
+++--import GHC.Paths (libdir)
++ import Config (cProjectVersion)
++ import Data.Maybe (catMaybes)
++ 
+++
++ #if defined(PORTABLE)
++ portableHaste :: Bool
++ portableHaste = True
++@@ -25,8 +28,7 @@ portableHaste = True
++ -- | Haste system directory. Identical to @hasteUserDir@ unless built with
++ --   -f portable.
++ hasteSysDir :: FilePath
++-hasteSysDir =
++-  joinPath . init . init . splitPath $ unsafePerformIO getExecutablePath
+++hasteSysDir = joinPath . init . init . splitPath $ unsafePerformIO getExecutablePath
++ 
++ ghcLibDir :: FilePath
++ ghcLibDir = unsafePerformIO $ do
++@@ -39,16 +41,19 @@ hasteBinDir = hasteSysDir </> "bin"
++ jsDir :: FilePath
++ jsDir = hasteSysDir </> "js"
++ #else
+++
+++
++ portableHaste :: Bool
++ portableHaste = False
++ 
++ -- | Haste system directory. Identical to @hasteUserDir@ unless built with
++ --   -f portable.
++ hasteSysDir :: FilePath
++-hasteSysDir = hasteUserDir
+++hasteSysDir = "__NIX_HASTE_SYSDIR_TARGET__"
++ 
+++-- In NIX, libdir is patched to resolve to the environment variable NIX_TODO
++ ghcLibDir :: FilePath
++-ghcLibDir = libdir
+++ghcLibDir = "__NIX_GHC_LIBDIR_TARGET__"
++ 
++ hasteBinDir :: FilePath
++ hasteBinDir = unsafePerformIO $ getBinDir
++@@ -57,11 +62,11 @@ jsDir :: FilePath
++ jsDir = unsafePerformIO $ getDataDir
++ #endif
++ 
++--- | Haste user directory. Usually ~/.haste.
++-hasteUserDir :: FilePath
++-Right hasteUserDir = unsafePerformIO . shell $ withAppDirectory "haste" return
++ 
++--- | Directory where user .jsmod files are stored.
+++--
+++-- SYSTEM directories
+++--
+++-- | Directory where global .jsmod files are stored.
++ jsmodSysDir :: FilePath
++ jsmodSysDir = hasteSysDir </> "jsmods"
++ 
++@@ -75,7 +80,18 @@ pkgSysLibDir = hasteInstSysDir </> "lib"
++ 
++ -- | Directory housing package information.
++ pkgSysDir :: FilePath
++-pkgSysDir = hasteSysDir </> "packages"
+++pkgSysDir = unsafePerformIO $ do
+++  e_ghc_path <- tryIOError (getEnv "NIX_HASTE_PACKAGE_PATH")
+++  return $ case e_ghc_path of
+++             Right path -> path
+++             Left _ -> hasteSysDir </> "packages"
+++
+++--
+++-- USER directories
+++--
+++-- | Haste user directory. Usually ~/.haste.
+++hasteUserDir :: FilePath
+++Right hasteUserDir = unsafePerformIO . shell $ withAppDirectory "haste" return
++ 
++ -- | Directory where user .jsmod files are stored.
++ jsmodUserDir :: FilePath
++@@ -93,6 +109,10 @@ pkgUserLibDir = hasteInstUserDir </> "li
++ pkgUserDir :: FilePath
++ pkgUserDir = hasteUserDir </> "packages"
++ 
+++
+++
+++
+++
++ -- | Host word size in bits.
++ hostWordSize :: Int
++ #if __GLASGOW_HASKELL__ >= 708
++@@ -103,33 +123,28 @@ hostWordSize = bitSize (undefined :: CIn
++ 
++ -- | Path to the GHC binary.
++ ghcBinary :: FilePath
++-ghcBinary = unsafePerformIO $ do
++-  exes <- catMaybes `fmap` mapM findExecutable ["ghc-" ++ cProjectVersion,
++-                                                "ghc"]
++-  case exes of
++-    (exe:_) -> return exe
++-    _       -> error $  "No appropriate GHC executable in search path!\n"
++-                     ++ "Are you sure you have GHC " ++ cProjectVersion
++-                     ++ " installed?"
+++ghcBinary = "__NIX_GHC_TARGET__"
++ 
++ -- | Path to the GHC binary.
++ ghcPkgBinary :: FilePath
++-ghcPkgBinary = unsafePerformIO $ do
++-  exes <- catMaybes `fmap` mapM findExecutable ["ghc-pkg-" ++ cProjectVersion,
++-                                                "ghc-pkg"]
++-  case exes of
++-    (exe:_) -> return exe
++-    _       -> error $  "No appropriate ghc-pkg executable in search path!\n"
++-                     ++ "Are you sure you have GHC " ++ cProjectVersion
++-                     ++ " installed?"
+++ghcPkgBinary = "__NIX_GHC_PKG_TARGET__"
+++
++ 
++ -- | The main Haste compiler binary.
++ hasteBinary :: FilePath
++-hasteBinary = hasteBinDir </> "hastec"
+++hasteBinary = unsafePerformIO $ do
+++  e_path <- tryIOError (getEnv "NIX_HASTEC")
+++  return $ case e_path of
+++             Right path -> path
+++             Left _ -> hasteBinDir </> "hastec"
++ 
++ -- | Binary for haste-pkg.
++ hastePkgBinary :: FilePath
++-hastePkgBinary = hasteBinDir </> "haste-pkg"
+++hastePkgBinary = unsafePerformIO $ do
+++  e_path <- tryIOError (getEnv "NIX_HASTE_PKG")
+++  return $ case e_path of
+++             Right path -> path
+++             Left _ -> hasteBinDir </> "haste-pkg"
++ 
++ -- | Binary for haste-copy-pkg.
++ hasteCopyPkgBinary :: FilePath
++@@ -145,4 +160,4 @@ hasteInstHisBinary = hasteBinDir </> "ha
++ 
++ -- | JAR for Closure compiler.
++ closureCompiler :: FilePath
++-closureCompiler = hasteBinDir </> "compiler.jar"
+++closureCompiler = "__NIX_CLOSURE_COMPILER_TARGET__"
+diff --git a/pkgs/development/compilers/haste/network.patch b/pkgs/development/compilers/haste/network.patch
+new file mode 100644
+index 000000000000..b96ce0b6d378
+--- /dev/null
++++ b/pkgs/development/compilers/haste/network.patch
+@@ -0,0 +1,15 @@
++diff --git a/haste-compiler.cabal b/haste-compiler.cabal
++index 5fd8738..a02c17a 100644
++--- a/haste-compiler.cabal
+++++ b/haste-compiler.cabal
++@@ -61,8 +61,8 @@ Executable haste-boot
++         tar,
++         bzlib,
++         transformers,
++-        network,
++-        network-uri,
+++        network < 2.6,
+++        -- network-uri,
++         HTTP,
++         shellmate >= 0.1.5,
++         ghc-paths,
+diff --git a/pkgs/development/compilers/haste/with-packages.nix b/pkgs/development/compilers/haste/with-packages.nix
+new file mode 100644
+index 000000000000..da754b435f43
+--- /dev/null
++++ b/pkgs/development/compilers/haste/with-packages.nix
+@@ -0,0 +1,172 @@
 +{ stdenv, haskellCompiler, packages, buildEnv, makeWrapper, ignoreCollisions ? false, mkHtags ? false, mkHscope ? false,
 +  mkHoogledb ? false }:
 +let
-+  ghc = haskellCompiler;
++  haste = haskellCompiler;
 +in
 +
-+# This is a wrapper that packs a GHC together with a collection of packages.
-+
-+# This wrapper works only with GHC 6.12 or later.
-+assert stdenv.lib.versionOlder "6.12" ghc.version;
++# This is a wrapper that packs a HASTE together with a collection of packages.
 +
 +# It's probably a good idea to include the library "ghc-paths" in the
 +# compiler environment, because we have a specially patched version of
 +# that package in Nix that honors these environment variables
 +#
-+#   NIX_GHC
-+#   NIX_GHCPKG
-+#   NIX_GHC_DOCDIR
-+#   NIX_GHC_LIBDIR
++#   NIX_HASTE
++#   NIX_HASTEPKG
++#   NIX_HASTE_DOCDIR
++#   NIX_HASTE_LIBDIR
 +#
 +# instead of hard-coding the paths. The wrapper sets these variables
 +# appropriately to configure ghc-paths to point back to the wrapper
-+# instead of to the pristine GHC package, which doesn't know any of the
++# instead of to the pristine HASTE package, which doesn't know any of the
 +# additional libraries.
++# Note: the package is called ghc-paths, but is patched specifically for haste.
 +#
 +#
 +# A good way to import the environment set by the wrapper below into
 +# your shell is to add the following snippet to your ~/.bashrc:
 +#
-+#   if [ -e /etc/profile.d/ghc-env.sh ]; then
-+#     source /etc/profile.d/ghc-env.sh
++#   if [ -e /etc/profile.d/haste-env.sh ]; then
++#     source /etc/profile.d/haste-env.sh
 +#   fi
 +#
 +# Some shell environments pick up the script automatically, though.
-+# 
++#
 +# You can also directly execute a command within the environment of the
 +# wrapper by:
 +#
-+# nix-ghc-env-exec your_command_foo
++# nix-haste-env-exec your_command_foo
 +#
 +#
 +# And, there is a script to wrap a command within the environment. The
@@ -613,33 +462,28 @@ index 000000000000..c6590a7785ed
 +# The script is actually makeWrapper with pre-set environment variables.
 +# So it can be used like makeWrapper. It is found at:
 +#
-+# $out/nix-build-helpers/nix-ghc-env-wrapper
++# $out/nix-build-helpers/nix-haste-env-wrapper
 +#
 +
 +let
-+  ghc761OrLater    = stdenv.lib.versionOlder "7.6.1" ghc.version;
-+  packageDBFlag    = if ghc761OrLater then "--global-package-db" else "--global-conf";
-+  libDir           = "$out/lib/ghc-${ghc.version}";
-+  docDir           = "$out/share/doc/ghc/html";
-+  packageCfgDir    = "${libDir}/package.conf.d";
++  libDir           = "$out/lib/haste-${haste.version}";
++  packageCfgDir    = "${libDir}/packages";
 +  isHaskellPkg     = x: (x ? pname) && (x ? version);
 +  wrapperArguments =
 +    prefix:
 +    splitter:
 +    postfix:
 +    ''
-+    ${prefix}"NIX_GHC_HASKELL_ENVIRONMENT"${splitter}"$out"${postfix}
-+    ${prefix}"NIX_GHC"${splitter}"$out/bin/ghc"${postfix}
-+    ${prefix}"NIX_GHCPKG"${splitter}"$out/bin/ghc-pkg"${postfix}
-+    ${prefix}"NIX_GHC_DOCDIR"${splitter}"${docDir}"${postfix}
-+    ${prefix}"NIX_GHC_LIBDIR"${splitter}"${libDir}"${postfix}
-+    ${prefix}"NIX_GHC_PACKAGE_PATH"${splitter}"${packageCfgDir}"${postfix}
++    ${prefix}"NIX_HASTE_HASKELL_ENVIRONMENT"${splitter}"$out"${postfix}
++    ${prefix}"NIX_HASTEC"${splitter}"$out/bin/ghc"${postfix}
++    ${prefix}"NIX_HASTE_PKG"${splitter}"$out/bin/ghc-pkg"${postfix}
++    ${prefix}"NIX_HASTE_PACKAGE_PATH"${splitter}"${packageCfgDir}"${postfix}
 +    '' + (if !mkHscope then "" else ''
-+    ${prefix}"NIX_GHC_HASKELL_HSCOPE"${splitter}"$out/nix-build-helpers/haskell/hscope.db"${postfix}
++    ${prefix}"NIX_HASTE_HASKELL_HSCOPE"${splitter}"$out/nix-build-helpers/haskell/hscope.db"${postfix}
 +    '') + (if !mkHtags then "" else ''
-+    ${prefix}"NIX_GHC_HASKELL_HTAGS"${splitter}"$out/nix-build-helpers/haskell/htags.db"${postfix}
++    ${prefix}"NIX_HASTE_HASKELL_HTAGS"${splitter}"$out/nix-build-helpers/haskell/htags.db"${postfix}
 +    '') + (if !mkHoogledb then "" else ''
-+    ${prefix}"NIX_GHC_HASKELL_HOOGLEDB"${splitter}"$out/nix-build-helpers/haskell/hoogle.db"${postfix}
++    ${prefix}"NIX_HASTE_HASKELL_HOOGLEDB"${splitter}"$out/nix-build-helpers/haskell/hoogle.db"${postfix}
 +    '') + ''
 +    '';
 +  writeTextFile =
@@ -655,27 +499,10 @@ index 000000000000..c6590a7785ed
 +    chmod +x "${name}"
 +    '');
 +
-+  # create wrapper for GHC; GHC needs a dedicated wrapper which sets the global-package-db by
-+  # specifying GHC_PACKAGE_PATH
-+  wrapGHC = inputFile: outputFile:
-+    writeTextFile outputFile
-+      (''
-+       #! ${stdenv.shell} -e
-+       '' + (wrapperArguments "export " "=" "") + ''
-+       if [ ! -z "\$GHC_PACKAGE_PATH" ]; then
-+         if [ "${"\\\${GHC_PACKAGE_PATH: -1}"}" == ":" ]; then
-+           export GHC_PACKAGE_PATH="\$GHC_PACKAGE_PATH""\$NIX_GHC_PACKAGE_PATH"
-+         fi
-+       else
-+         export GHC_PACKAGE_PATH="\$NIX_GHC_PACKAGE_PATH"
-+       fi
-+       exec ${inputFile} "\$@"
-+       '') true;
-+
 +in
 +buildEnv {
-+  name = "ghc-withPackages-${ghc.name}";
-+  paths = stdenv.lib.filter isHaskellPkg (stdenv.lib.closePropagation packages) ++ [ghc];
++  name = "haste-withPackages-${haste.name}";
++  paths = stdenv.lib.filter isHaskellPkg (stdenv.lib.closePropagation packages) ++ [haste];
 +  inherit ignoreCollisions;
 +  postBuild = ''
 +    . ${makeWrapper}/nix-support/setup-hook
@@ -718,329 +545,93 @@ index 000000000000..c6590a7785ed
 +    fi
 +
 +    #
-+    # generate helper functions for using the wrapped GHC
++    # generate helper functions for using the wrapped HASTE
 +    #
-+    '' + (writeTextFile "$out/etc/profile.d/ghc-env.sh" (wrapperArguments "export " "=" "") false) + ''
-+    '' + (writeTextFile "$out/bin/nix-ghc-env-exec" (''
++    '' + (writeTextFile "$out/etc/profile.d/haste-env.sh" (wrapperArguments "export " "=" "") false) + ''
++    '' + (writeTextFile "$out/bin/nix-haste-env-exec" (''
 +                                                     #! $SHELL -e
 +                                                     '' + (wrapperArguments "export " "=" "") + ''
 +                                                     exec "\$@"
 +                                                     '') true) + ''
-+    '' + (writeTextFile "$out/nix-build-helpers/nix-ghc-env-wrapper" (''
++    '' + (writeTextFile "$out/nix-build-helpers/nix-haste-env-wrapper" (''
 +                                                     #! $SHELL -e
 +                                                     . ${makeWrapper}/nix-support/setup-hook
++                                                     echo "\$@"
 +                                                     makeWrapper "\$@" \
 +                                                     '' + (wrapperArguments "--set " " " " \\") + ''
 +                                                     '') true) + ''
 +
 +
-+    #
-+    # special treatment for binaries in GHC package
-+    #
-+    # wrap "ghc" with dedicated wrapper that sets GHC_PACKAGE_PATH
-+    for prg in ghc ghci ghc-${ghc.version} ghci-${ghc.version}; do
-+      rm "$TEMP_BIN_DIR/$prg"
-+    done
-+    '' + (wrapGHC "${ghc}/bin/ghc" "$out/bin/ghc") + ''
-+    '' + (wrapGHC "${ghc}/bin/ghci" "$out/bin/ghci") + ''
-+    '' + (wrapGHC "${ghc}/bin/ghc-${ghc.version}" "$out/bin/ghc-${ghc.version}") + ''
-+    '' + (wrapGHC "${ghc}/bin/ghci-${ghc.version}" "$out/bin/ghci-${ghc.version}") + ''
-+
-+    for prg in runghc runhaskell; do
-+      rm "$TEMP_BIN_DIR/$prg"
-+      $out/nix-build-helpers/nix-ghc-env-wrapper ${ghc}/bin/$prg $out/bin/$prg \
-+        --add-flags "-f $out/bin/ghc"
-+    done
-+
-+    # ghc-pkg is a wrapper itself, which only adds the global-package-db;
-+    # to avoid patching the wrapper, and to also avoid nested wrapping at the same time,
-+    # the wrapper creation targets the unwrapped ghc-pkg
-+    for prg in ghc-pkg ghc-pkg-${ghc.version}; do
-+      rm "$TEMP_BIN_DIR/$prg"
-+      $out/nix-build-helpers/nix-ghc-env-wrapper ${ghc}/lib/ghc-${ghc.version}/bin/ghc-pkg $out/bin/$prg \
-+        --add-flags "--global-package-db \"\$NIX_GHC_PACKAGE_PATH\""
-+    done
 +
 +    #
-+    # wrap all binaries provided by the library packages, that is all packages except GHC
++    # wrap all binaries provided by HASTE and by the library packages
 +    #
 +    for prg in `ls "$TEMP_BIN_DIR"`; do
 +      TARGET=$(readlink -f "$TEMP_BIN_DIR/$prg")
 +      rm "$TEMP_BIN_DIR/$prg"
-+      $out/nix-build-helpers/nix-ghc-env-wrapper $TARGET $out/bin/$prg
++      $out/nix-build-helpers/nix-haste-env-wrapper $TARGET $out/bin/$prg
 +    done
 +
 +
 +    #
-+    # generate databases that contain information about the GHC and the library packages.
++    # generate databases that contain information about HASTE and the library packages.
 +    #
 +    # HACK: make sure package.cache is writable
-+    if [ ! -h $out/lib ] && [ ! -h $out/lib/ghc-${ghc.version} ] && \
-+       [ ! -h $out/lib/ghc-${ghc.version}/package.conf.d ]; then
-+      if [ -e $out/lib/ghc-${ghc.version}/package.conf.d/package.cache ] && \
-+         [ -h $out/lib/ghc-${ghc.version}/package.conf.d/package.cache ]; then
-+        rm $out/lib/ghc-${ghc.version}/package.conf.d/package.cache
++    if [ ! -h $out/lib ] && [ ! -h $out/lib/haste-${haste.version} ] && \
++       [ ! -h $out/lib/haste-${haste.version}/packages ]; then
++      if [ -e $out/lib/haste-${haste.version}/packages/package.cache ] && \
++         [ -h $out/lib/haste-${haste.version}/packages/package.cache ]; then
++        rm $out/lib/haste-${haste.version}/packages/package.cache
 +      fi
-+      $out/bin/ghc-pkg --package-db=$out/lib/ghc-${ghc.version}/package.conf.d recache
++      $out/bin/haste-pkg --package-db=$out/lib/haste-${haste.version}/packages recache
 +    fi
 +
 +    # TODO: generate ctag, cscope and hoogle databases
 +    # https://gist.github.com/4z3/5c8507b84efaba648a6d
 +  '';
 +}
-diff --git a/pkgs/development/compilers/ghc/with-packages.nix b/pkgs/development/compilers/ghc/with-packages.nix
-index 3795af65e6d9..9909c49e1435 100644
---- a/pkgs/development/compilers/ghc/with-packages.nix
-+++ b/pkgs/development/compilers/ghc/with-packages.nix
-@@ -1,7 +1,4 @@
--{ stdenv, ghc, packages, buildEnv, makeWrapper, ignoreCollisions ? false, mkHtags ? false, mkHscope ? false,
--  mkHoogledb ? false }:
--
--# This is a wrapper that packs a GHC together with a collection of packages.
-+{ stdenv, ghc, packages, buildEnv, makeWrapper, ignoreCollisions ? false }:
- 
- # This wrapper works only with GHC 6.12 or later.
- assert stdenv.lib.versionOlder "6.12" ghc.version;
-@@ -20,70 +17,22 @@ assert stdenv.lib.versionOlder "6.12" ghc.version;
- # instead of to the pristine GHC package, which doesn't know any of the
- # additional libraries.
- #
--#
- # A good way to import the environment set by the wrapper below into
- # your shell is to add the following snippet to your ~/.bashrc:
- #
--#   if [ -e /etc/profile.d/ghc-env.sh ]; then
--#     source /etc/profile.d/ghc-env.sh
-+#   if [ -e ~/.nix-profile/bin/ghc ]; then
-+#     eval $(grep export ~/.nix-profile/bin/ghc)
- #   fi
--#
--# Some shell environments pick up the script automatically, though.
--# 
--# You can also directly execute a command within the environment of the
--# wrapper by:
--#
--# nix-ghc-env-exec your_command_foo
--#
--#
--# And, there is a script to wrap a command within the environment. The
--# script is mainly intended to be used in other nix expressions.
--# The script is actually makeWrapper with pre-set environment variables.
--# So it can be used like makeWrapper. It is found at:
--#
--# $out/nix-build-helpers/nix-ghc-env-wrapper
--#
- 
- let
--  ghc761OrLater    = stdenv.lib.versionOlder "7.6.1" ghc.version;
--  packageDBFlag    = if ghc761OrLater then "--global-package-db" else "--global-conf";
--  libDir           = "$out/lib/ghc-${ghc.version}";
--  docDir           = "$out/share/doc/ghc/html";
--  packageCfgDir    = "${libDir}/package.conf.d";
--  isHaskellPkg     = x: (x ? pname) && (x ? version);
--  wrapperArguments =
--    prefix:
--    splitter:
--    postfix:
--    ''
--    ${prefix}"NIX_HASKELL_ENVIRONMENT"${splitter}"$out"${postfix}
--    ${prefix}"NIX_GHC"${splitter}"$out/bin/ghc"${postfix}
--    ${prefix}"NIX_GHCPKG"${splitter}"$out/bin/ghc-pkg"${postfix}
--    ${prefix}"NIX_GHC_DOCDIR"${splitter}"${docDir}"${postfix}
--    ${prefix}"NIX_GHC_LIBDIR"${splitter}"${libDir}"${postfix}
--    ${prefix}"NIX_GHC_PACKAGE_PATH"${splitter}"${packageCfgDir}"${postfix}
--    '' + (if !mkHscope then "" else ''
--    ${prefix}"NIX_HASKELL_HSCOPE"${splitter}"$out/nix-build-helpers/haskell/hscope.db"${postfix}
--    '') + (if !mkHtags then "" else ''
--    ${prefix}"NIX_HASKELL_HTAGS"${splitter}"$out/nix-build-helpers/haskell/htags.db"${postfix}
--    '') + (if !mkHoogledb then "" else ''
--    ${prefix}"NIX_HASKELL_HOOGLEDB"${splitter}"$out/nix-build-helpers/haskell/hoogle.db"${postfix}
--    '') + ''
--    '';
--  writeTextFile =
--    name: # the full name of the output file
--    text: # content of the file
--    executable: # run chmod +x ?
--    ''
--    mkdir -p "$(dirname "${name}")"
--    cat >> ${name} <<EOF_NIX_HASKELL_CONFIGURATION
--    ${text}
--    EOF_NIX_HASKELL_CONFIGURATION
--    '' + (if !executable then "" else ''
--    chmod +x "${name}"
--    '');
--
-+  ghc761OrLater = stdenv.lib.versionOlder "7.6.1" ghc.version;
-+  packageDBFlag = if ghc761OrLater then "--global-package-db" else "--global-conf";
-+  libDir        = "$out/lib/ghc-${ghc.version}";
-+  docDir        = "$out/share/doc/ghc/html";
-+  packageCfgDir = "${libDir}/package.conf.d";
-+  isHaskellPkg  = x: (x ? pname) && (x ? version);
- in
-+if packages == [] then ghc else
- buildEnv {
-   name = "haskell-env-${ghc.name}";
-   paths = stdenv.lib.filter isHaskellPkg (stdenv.lib.closePropagation packages) ++ [ghc];
-@@ -91,84 +40,31 @@ buildEnv {
-   postBuild = ''
-     . ${makeWrapper}/nix-support/setup-hook
- 
--    #
--    # all binaries will be wrapped; make space in $out/bin for the wrappers
--    #
--    TEMP_BIN_DIR=$(mktemp -d --dry-run --tmpdir=$TMPDIR)
--    if [[ -L "$out/bin" && -d "$out/bin" ]]; then
--      mkdir $TEMP_BIN_DIR
--      for i in `ls $out/bin`; do
--        ln -s $(readlink $out/bin)/$i $TEMP_BIN_DIR
--      done
--      rm -f $out/bin
--    else
--      mv $out/bin $TEMP_BIN_DIR
--    fi
--    mkdir -p $out/bin
--
--
--    #
--    # generate helper functions for using the wrapped GHC
--    #
--    '' + (writeTextFile "$out/etc/profile.d/ghc-env.sh" (wrapperArguments "export " "=" "") false) + ''
--    '' + (writeTextFile "$out/bin/nix-ghc-env-exec" (''
--                                                     #! $SHELL -e
--                                                     '' + (wrapperArguments "export " "=" "") + ''
--                                                     exec "\$@"
--                                                     '') true) + ''
--    '' + (writeTextFile "$out/nix-build-helpers/nix-ghc-env-wrapper" (''
--                                                     #! $SHELL -e
--                                                     . ${makeWrapper}/nix-support/setup-hook
--                                                     echo "\$@"
--                                                     makeWrapper "\$@" \
--                                                     '' + (wrapperArguments "--set " " " " \\") + ''
--                                                     '') true) + ''
--
--
--    #
--    # special treatment for binaries in GHC package
--    #
-     for prg in ghc ghci ghc-${ghc.version} ghci-${ghc.version}; do
--      rm "$TEMP_BIN_DIR/$prg"
--      $out/nix-build-helpers/nix-ghc-env-wrapper "${ghc}/bin/$prg" "$out/bin/$prg" \
--        --add-flags "-B$out/lib/ghc-${ghc.version}"
-+      rm -f $out/bin/$prg
-+      makeWrapper ${ghc}/bin/$prg $out/bin/$prg         \
-+        --add-flags '"-B$NIX_GHC_LIBDIR"'               \
-+        --set "NIX_GHC"        "$out/bin/ghc"           \
-+        --set "NIX_GHCPKG"     "$out/bin/ghc-pkg"       \
-+        --set "NIX_GHC_DOCDIR" "${docDir}"              \
-+        --set "NIX_GHC_LIBDIR" "${libDir}"
-     done
- 
-     for prg in runghc runhaskell; do
--      rm "$TEMP_BIN_DIR/$prg"
--      $out/nix-build-helpers/nix-ghc-env-wrapper ${ghc}/bin/$prg $out/bin/$prg \
--        --add-flags "-f $out/bin/ghc"
-+      rm -f $out/bin/$prg
-+      makeWrapper ${ghc}/bin/$prg $out/bin/$prg         \
-+        --add-flags "-f $out/bin/ghc"                   \
-+        --set "NIX_GHC"        "$out/bin/ghc"           \
-+        --set "NIX_GHCPKG"     "$out/bin/ghc-pkg"       \
-+        --set "NIX_GHC_DOCDIR" "${docDir}"              \
-+        --set "NIX_GHC_LIBDIR" "${libDir}"
-     done
- 
-     for prg in ghc-pkg ghc-pkg-${ghc.version}; do
--      rm "$TEMP_BIN_DIR/$prg"
--      $out/nix-build-helpers/nix-ghc-env-wrapper ${ghc}/bin/$prg $out/bin/$prg
-+      rm -f $out/bin/$prg
-+      makeWrapper ${ghc}/bin/$prg $out/bin/$prg --add-flags "${packageDBFlag}=${packageCfgDir}"
-     done
- 
--
--    #
--    # wrap all binaries provided by the library packages, that is all packages except GHC
--    #
--    for prg in `ls "$TEMP_BIN_DIR"`; do
--      TARGET=$(readlink -f "$TEMP_BIN_DIR/$prg")
--      rm "$TEMP_BIN_DIR/$prg"
--      $out/nix-build-helpers/nix-ghc-env-wrapper $TARGET $out/bin/$prg
--    done
--
--
--    #
--    # generate databases that contain information about the GHC and the library packages.
--    #
--    # HACK: make sure package.cache is writable
--    if [ ! -h $out/lib ] && [ ! -h $out/lib/ghc-${ghc.version} ] && \
--       [ ! -h $out/lib/ghc-${ghc.version}/package.conf.d ]; then
--      if [ -e $out/lib/ghc-${ghc.version}/package.conf.d/package.cache ] && \
--         [ -h $out/lib/ghc-${ghc.version}/package.conf.d/package.cache ]; then
--        rm $out/lib/ghc-${ghc.version}/package.conf.d/package.cache
--      fi
--      $out/bin/ghc-pkg recache
--    fi
--
--    # TODO: generate ctag, cscope and hoogle databases
-+    $out/bin/ghc-pkg recache
-   '';
- }
-diff --git a/pkgs/development/compilers/ghc/wrapper-new.nix b/pkgs/development/compilers/ghc/wrapper-new.nix
+diff --git a/pkgs/development/compilers/haste/wrapper.nix b/pkgs/development/compilers/haste/wrapper.nix
 new file mode 100644
-index 000000000000..a74a715016a3
+index 000000000000..48b829f5c053
 --- /dev/null
-+++ b/pkgs/development/compilers/ghc/wrapper-new.nix
-@@ -0,0 +1,195 @@
++++ b/pkgs/development/compilers/haste/wrapper.nix
+@@ -0,0 +1,114 @@
 +{ stdenv, haskellCompiler, makeWrapper, coreutils, writeScript }:
 +let
-+  ghcPlain = haskellCompiler;
++  hastePlain = haskellCompiler;
 +in
 +let
 +  #
-+  # hook to make GHC aware of the location of the global-package-db installed
-+  # and managed by Nix
-+  # conceptually, the hook could also be an independent wrapper around "ghc",
-+  # but is merged here to avoid the nested wrapping
++  # wrapper for HASTE, and executables that use it
 +  #
-+  ghcWrapperHook =
-+''if [ ! -z "\$GHC_PACKAGE_PATH" ]; then
-+    if [ "${"\\\${GHC_PACKAGE_PATH: -1}"}" == ":" ]; then
-+      export GHC_PACKAGE_PATH="\$GHC_PACKAGE_PATH""\$NIX_GHC_PACKAGE_PATH"
-+    fi
-+  else
-+    export GHC_PACKAGE_PATH="\$NIX_GHC_PACKAGE_PATH"
-+  fi'';
-+
-+  #
-+  # wrapper for GHC, and executables that use it
-+  #
-+  # If the wrapper is called when the environment variable NIX_GHC_HASKELL_ENVIRONMENT
++  # If the wrapper is called when the environment variable NIX_HASTE_HASKELL_ENVIRONMENT
 +  # is set, then just pass through the call; so it is safe to call the wrapper from
-+  # an environment build with ghcWithPackages.
-+  # If NIX_GHC_HASKELL_ENVIRONMENT is not set, then build a local Haskell environment.
++  # an environment build with hasteWithPackages.
++  # If NIX_HASTE_HASKELL_ENVIRONMENT is not set, then build a local Haskell environment.
 +  # For that, collect information about all Haskell packages that are in PATH, and
-+  # generate a GHC_PKG database that is passed on with the wrapper.
-+  # For efficiency reasons, the GHC_PKG database is saved under /tmp/nix-haskell-env...
++  # generate a HASTE_PKG database that is passed on with the wrapper.
++  # For efficiency reasons, the HASTE_PKG database is saved under /tmp/nix-haskell-env...
 +  #
-+  mkGHCWrapper =
-+    ghcWrapper:
++  mkHasteWrapper =
++    hasteWrapperOut: # output of mkDerivation of wrapper
 +    target: # content of the file
 +    output: # the full name of the output file
 +    extraArg: # extra arguments to add to the target when wrapped
 +    isExecutable:
-+    preExecHook:
 +      ''
 +      mkdir -p "$(dirname "${output}")"
 +
 +      bn="${"\${out##*/}"}"  #get last dir of store path
 +      hash="${"\${bn%%-*}"}"  #get hash of store path
-+      CACHEDIR_PREFIX="/tmp/nix-haskell-env-ghc-cache-$hash"
++      CACHEDIR_PREFIX="/tmp/nix-haskell-env-haste-cache-$hash"
 +
 +      cat >> ${output} <<EOF_NIX_HASKELL_CONFIGURATION
 +      #! ${stdenv.shell}
-+      if [ ! -z "\$NIX_GHC_HASKELL_ENVIRONMENT" ]; then
++      if [ ! -z "\$NIX_HASTE_HASKELL_ENVIRONMENT" ]; then
 +        exec ${target} "\$@"
 +      else
-+        if [ ! -z "\$NIX_GHC_PKG_DIR_OVERRIDE" ]; then
-+          CACHEDIR=\$NIX_GHC_PKG_DIR_OVERRIDE
++        if [ ! -z "\$NIX_HASTE_PKG_DIR_OVERRIDE" ]; then
++          CACHEDIR=\$NIX_HASTE_PKG_DIR_OVERRIDE
 +        else
 +          CACHEDIR=$CACHEDIR_PREFIX
 +          for i in \$NIX_PROFILES; do
@@ -1051,85 +642,36 @@ index 000000000000..a74a715016a3
 +          done
 +        fi
 +        if [ ! -d "\$CACHEDIR" ]; then
-+          ${ghcPlain}/bin/ghc-pkg init \$CACHEDIR
++          ${hastePlain}/bin/haste-pkg init \$CACHEDIR
 +          ARGS=""
 +          IFS=":"
-+          PATH="${ghcPlain}/bin:\$PATH"
++          PATH="${hastePlain}/bin:\$PATH"
 +          for p in \$PATH; do
-+            PkgDir="\$p/../lib/ghc-${ghcPlain.version}/package.conf.d"
++            PkgDir="\$p/../lib/haste-${hastePlain.version}/packages"
 +            for i in "\$PkgDir/"*.conf; do
 +              test -f \$i && ln -sf \$i \$CACHEDIR
 +            done
 +          done
-+          test -f "${ghcPlain}/lib/ghc-${ghcPlain.version}/package.conf" && \\
-+            ln -sf "${ghcPlain}/lib/ghc-${ghcPlain.version}/package.conf" \$CACHEDIR/.
++          test -f "${hastePlain}/lib/haste-${hastePlain.version}/package" && \\
++            ln -sf "${hastePlain}/lib/haste-${hastePlain.version}/packages" \$CACHEDIR/.
 +
-+          ${ghcPlain}/bin/ghc-pkg --package-db=\$CACHEDIR recache
++          ${hastePlain}/bin/haste-pkg --package-db=\$CACHEDIR recache
 +        fi
-+        export NIX_GHC=${ghcWrapper}/bin/ghc
-+        export NIX_GHCPKG=${ghcWrapper}/bin/ghc-pkg
-+        export NIX_GHC_LIBDIR=${ghcWrapper}/lib/ghc-${ghcPlain.version}
-+        export NIX_GHC_DOCDIR=${ghcWrapper}/share/doc/ghc/html
-+        export NIX_GHC_PACKAGE_PATH=\$CACHEDIR
-+        ${preExecHook}
++        export NIX_HASTEC=${hasteWrapperOut}/bin/hastec
++        export NIX_HASTE_PKG=${hasteWrapperOut}/bin/haste-pkg
++        export NIX_HASTE_PACKAGE_PATH=\$CACHEDIR
 +        exec ${target} ${extraArg} "\$@"
 +      fi
 +      EOF_NIX_HASKELL_CONFIGURATION
 +
 +      ${stdenv.lib.optionalString isExecutable "chmod +x ${output}"}
 +      '';
-+
-+  #
-+  # The function is kept for compatibility only.
-+  # It is not used in NIX though!
-+  # It will be removed in the future, eventually.
-+  #
-+  GHCPackages =
-+    let
-+      ghc761OrLater = !stdenv.lib.versionOlder ghcPlain.version "7.6.1";
-+      packageDBFlag = if ghc761OrLater then "-package-db" else "-package-conf";
-+    in
-+      writeScript "ghc-packages.sh" ''
-+        #! ${stdenv.shell} -e
-+        declare -A GHC_PACKAGES_HASH # using bash4 hashs to get uniq paths
-+        
-+        ARGS=""
-+        IFS=":"
-+        PATH="${ghcPlain}/bin:$PATH"
-+        for p in $PATH; do
-+          PkgDir="$p/../lib/ghc-${ghcPlain.version}/package.conf.d"
-+          for i in "$PkgDir/"*.installedconf; do
-+            test -f $i && ARGS="$ARGS ${packageDBFlag} $i"
-+          done
-+        done
-+        test -f "${ghcPlain}/lib/ghc-${ghcPlain.version}/package.conf" && \
-+          ARGS="$ARGS ${packageDBFlag} ${ghcPlain}/lib/ghc-${ghcPlain.version}/package.conf"
-+        
-+        IFS=" "
-+        for arg in $ARGS; do
-+          case "$arg" in
-+            ${packageDBFlag}) ;;
-+            *)
-+              CANONICALIZED="$(${coreutils}/bin/readlink -f -- "$arg")"
-+              GHC_PACKAGES_HASH["$CANONICALIZED"]= ;;
-+          esac
-+        done
-+        
-+        for path in ''${!GHC_PACKAGES_HASH[@]}; do
-+          echo -n "$path:"
-+        done
-+      '';
-+in
-+let
-+  ghc761OrLater = !stdenv.lib.versionOlder ghcPlain.version "7.6.1";
-+  packageDBFlag = if ghc761OrLater then "-package-db" else "-package-conf";
-+  globalPackageDBFlag = if ghc761OrLater then "-global-package-db" else "-global-conf";
 +in
 +stdenv.mkDerivation {
-+  name = "ghc-${ghcPlain.version}-wrapper";
++  name = "haste-${hastePlain.version}-wrapper";
 +
 +  buildInputs = [makeWrapper];
-+  propagatedBuildInputs = [ghcPlain];
++  propagatedBuildInputs = [hastePlain];
 +
 +  unpackPhase = "true";
 +  installPhase = (''
@@ -1138,431 +680,282 @@ index 000000000000..a74a715016a3
 +    ls -l
 +    echo $out
 +    mkdir -p $out/bin
++
 +    ls -l
-+    for prg in ghc ghci ghc-${ghcPlain.version} ghci-${ghcPlain.version}; do
-+    '' + (mkGHCWrapper "$out" "${ghcPlain}/bin/$prg" "$out/bin/$prg" "-B$out/lib/ghc-${ghcPlain.version}" true ghcWrapperHook) + ''
-+    done
-+    for prg in runghc runhaskell; do
-+    '' + (mkGHCWrapper "$out" "${ghcPlain}/bin/$prg" "$out/bin/$prg" "-f $out/bin/ghc" true "") + ''
-+    done
-+    # ghc-pkg is a wrapper itself, which only adds the global-package-db;
-+    # to avoid patching the wrapper, and to also avoid nested wrapping at the same time,
-+    # the wrapper creation targets the unwrapped ghc-pkg
-+    for prg in ghc-pkg ghc-pkg-${ghcPlain.version}; do
-+    '' + (mkGHCWrapper "$out" "${ghcPlain}/lib/ghc-${ghcPlain.version}/bin/ghc-pkg"
-+           "$out/bin/$prg" "--global-package-db \"\\\$NIX_GHC_PACKAGE_PATH\"" true "") + ''
-+    done
-+    for prg in hp2ps hpc hasktags hsc2hs; do
-+      test -x ${ghcPlain}/bin/$prg && ln -s ${ghcPlain}/bin/$prg $out/bin/$prg
++    for prg in `ls ${hastePlain}/bin`; do
++    '' + (mkHasteWrapper "$out" "${hastePlain}/bin/$prg" "$out/bin/$prg" "" true) + ''
 +    done
 +
 +    mkdir -p $out/nix-support
 +    ln -s $out/nix-support/propagated-build-inputs $out/nix-support/propagated-user-env-packages
 +
-+    mkdir -p $out/share/doc
-+    ln -s ${ghcPlain}/lib $out/lib
-+    ln -s ${ghcPlain}/share/doc/ghc $out/share/doc/ghc-${ghcPlain.version}
-+
 +    #
-+    # write a wrapper template that matches the GHC wrapped here;
++    # write a wrapper template that matches the HASTE wrapped here;
 +    # the primary use is for wrapping executables in cabal.mkDerivation
 +    # NOTE: maybe allow to add extra arguments within the wrapper as well?
 +    #
 +    mkdir -p $out/nix-build-helpers/haskell
-+    '' + (mkGHCWrapper "$out" "__NIX_GHC_HASKELL_WRAPPER_TARGET__"
-+           "$out/nix-build-helpers/haskell/mkGHCWrapperContent.txt" "" false "") + ''
++    '' + (mkHasteWrapper "$out" "__NIX_HASTE_HASKELL_WRAPPER_TARGET__"
++           "$out/nix-build-helpers/haskell/mkHasteWrapperContent.txt" "" false) + ''
 +
 +    runHook postInstall
 +  '');
 +
-+  ghc = ghcPlain; # keep for now for compatibility reasons; maybe delete later
-+  inherit ghcPlain GHCPackages;
-+  inherit (ghcPlain) meta version;
++  haste = hastePlain; # keep for now for compatibility reasons; maybe delete later
++  inherit hastePlain;
++  inherit (hastePlain) meta version;
 +
 +  # support information for cabal build-support
-+  compilerName = "ghc";
-+  compilerVersion = ghcPlain.version;
-+  compilerCabalBuildScripts = ../../../build-support/cabal/ghc.nix;
++  compilerName = "haste";
++  compilerVersion = hastePlain.version;
++  compilerCabalBuildScripts = ../../../build-support/cabal/haste.nix;
 +}
-diff --git a/pkgs/development/compilers/ghc/wrapper.nix b/pkgs/development/compilers/ghc/wrapper.nix
-index 68f22763221a..bcfbd49b98a0 100644
---- a/pkgs/development/compilers/ghc/wrapper.nix
-+++ b/pkgs/development/compilers/ghc/wrapper.nix
-@@ -1,167 +1,86 @@
--{ stdenv, ghcPlain, makeWrapper, coreutils, writeScript }:
-+{ stdenv, ghc, makeWrapper, coreutils, writeScript }:
- 
- let
--  #
--  # wrapper for GHC, and executables that use it
--  #
--  # If the wrapper is called when the environment variable NIX_HASKELL_ENVIRONMENT
--  # is set, then just pass through the call; so it is safe to call the wrapper from
--  # an environment build with ghcWithPackages.
--  # If NIX_HASKELL_ENVIRONMENT is not set, then build a local Haskell environment.
--  # For that, collect information about all Haskell packages that are in PATH, and
--  # generate a GHC_PKG database that is passed on with the wrapper.
--  # For efficiency reasons, the GHC_PKG database is saved under /tmp/nix-haskell-env...
--  #
--  mkGHCWrapper =
--    ghcWrapper:
--    target: # content of the file
--    output: # the full name of the output file
--    extraArg: # extra arguments to add to the target when wrapped
--    isExecutable:
--      ''
--      mkdir -p "$(dirname "${output}")"
-+  ghc761OrLater = !stdenv.lib.versionOlder ghc.version "7.6.1";
-+  packageDBFlag = if ghc761OrLater then "-package-db" else "-package-conf";
- 
--      bn="${"\${out##*/}"}"  #get last dir of store path
--      hash="${"\${bn%%-*}"}"  #get hash of store path
--      CACHEDIR_PREFIX="/tmp/nix-haskell-env-ghc-cache-$hash"
-+  GHCGetPackages = writeScript "ghc-get-packages.sh" ''
-+    #! ${stdenv.shell}
-+    # Usage:
-+    #  $1: version of GHC
-+    #  $2: invocation path of GHC
-+    #  $3: prefix
-+    version="$1"
-+    if test -z "$3"; then
-+      prefix="${packageDBFlag} "
-+    else
-+      prefix="$3"
-+    fi
-+    PATH="$2:$PATH"
-+    IFS=":"
-+    for p in $PATH; do
-+      PkgDir="$p/../lib/ghc-$version/package.conf.d"
-+      for i in "$PkgDir/"*.installedconf; do
-+        # output takes place here
-+        test -f $i && echo -n " $prefix$i"
-+      done
-+    done
-+    test -f "$2/../lib/ghc-$version/package.conf" && echo -n " $prefix$2/../lib/ghc-$version/package.conf"
-+  '';
- 
--      cat >> ${output} <<EOF_NIX_HASKELL_CONFIGURATION
--      #! ${stdenv.shell}
--      if [ ! -z "\$NIX_HASKELL_ENVIRONMENT" ]; then
--        exec ${target} "\$@"
--      else
--        if [ ! -z "\$NIX_GHC_PKG_DIR_OVERRIDE" ]; then
--          CACHEDIR=\$NIX_GHC_PKG_DIR_OVERRIDE
--        else
--          CACHEDIR=$CACHEDIR_PREFIX
--          for i in \$NIX_PROFILES; do
--            PROFILE=\$(${coreutils}/bin/readlink -f \$i)  #get store path of profile
--            bn="${"\\\${PROFILE##*/}"}"                   #get last dir of store path
--            hash="${"\\\${bn%%-*}"}"                      #get hash of store path
--            CACHEDIR="\$CACHEDIR\$hash"
--          done
--        fi
--        if [ ! -d "\$CACHEDIR" ]; then
--          ${ghcPlain}/bin/ghc-pkg init \$CACHEDIR
--          ARGS=""
--          IFS=":"
--          PATH="${ghcPlain}/bin:\$PATH"
--          for p in \$PATH; do
--            PkgDir="\$p/../lib/ghc-${ghcPlain.version}/package.conf.d"
--            for i in "\$PkgDir/"*.conf; do
--              test -f \$i && ln -sf \$i \$CACHEDIR
--            done
--          done
--          test -f "${ghcPlain}/lib/ghc-${ghcPlain.version}/package.conf" && \\
--            ln -sf "${ghcPlain}/lib/ghc-${ghcPlain.version}/package.conf" \$CACHEDIR/.
-+  GHCPackages = writeScript "ghc-packages.sh" ''
-+    #! ${stdenv.shell} -e
-+    declare -A GHC_PACKAGES_HASH # using bash4 hashs to get uniq paths
- 
--          ${ghcPlain}/bin/ghc-pkg --package-db=\$CACHEDIR recache
--        fi
--        export NIX_GHC=${ghcWrapper}/bin/ghc
--        export NIX_GHCPKG=${ghcWrapper}/bin/ghc-pkg
--        export NIX_GHC_LIBDIR=${ghcWrapper}/lib/ghc-${ghcPlain.version}
--        export NIX_GHC_DOCDIR=${ghcWrapper}/share/doc/ghc/html
--        export NIX_GHC_PACKAGE_PATH=\$CACHEDIR
--        exec ${target} ${extraArg} "\$@"
--      fi
--      EOF_NIX_HASKELL_CONFIGURATION
-+    for arg in $(${GHCGetPackages} ${ghc.version} "$(dirname $0)"); do
-+      case "$arg" in
-+        ${packageDBFlag}) ;;
-+        *)
-+          CANONICALIZED="$(${coreutils}/bin/readlink -f -- "$arg")"
-+          GHC_PACKAGES_HASH["$CANONICALIZED"]= ;;
-+      esac
-+    done
- 
--      ${stdenv.lib.optionalString isExecutable "chmod +x ${output}"}
--      '';
-+    for path in ''${!GHC_PACKAGES_HASH[@]}; do
-+      echo -n "$path:"
-+    done
-+  '';
- 
--  #
--  # The function is kept for compatibility only.
--  # It is not used in NIX though!
--  # It will be removed in the future, eventually.
--  #
--  GHCPackages =
--    let
--      ghc761OrLater = !stdenv.lib.versionOlder ghcPlain.version "7.6.1";
--      packageDBFlag = if ghc761OrLater then "-package-db" else "-package-conf";
--    in
--      writeScript "ghc-packages.sh" ''
--        #! ${stdenv.shell} -e
--        declare -A GHC_PACKAGES_HASH # using bash4 hashs to get uniq paths
--        
--        ARGS=""
--        IFS=":"
--        PATH="${ghcPlain}/bin:$PATH"
--        for p in $PATH; do
--          PkgDir="$p/../lib/ghc-${ghcPlain.version}/package.conf.d"
--          for i in "$PkgDir/"*.installedconf; do
--            test -f $i && ARGS="$ARGS ${packageDBFlag} $i"
--          done
--        done
--        test -f "${ghcPlain}/lib/ghc-${ghcPlain.version}/package.conf" && \
--          ARGS="$ARGS ${packageDBFlag} ${ghcPlain}/lib/ghc-${ghcPlain.version}/package.conf"
--        
--        IFS=" "
--        for arg in $ARGS; do
--          case "$arg" in
--            ${packageDBFlag}) ;;
--            *)
--              CANONICALIZED="$(${coreutils}/bin/readlink -f -- "$arg")"
--              GHC_PACKAGES_HASH["$CANONICALIZED"]= ;;
--          esac
--        done
--        
--        for path in ''${!GHC_PACKAGES_HASH[@]}; do
--          echo -n "$path:"
--        done
--      '';
--in
--let
--  ghc761OrLater = !stdenv.lib.versionOlder ghcPlain.version "7.6.1";
--  packageDBFlag = if ghc761OrLater then "-package-db" else "-package-conf";
--  globalPackageDBFlag = if ghc761OrLater then "-global-package-db" else "-global-conf";
- in
- stdenv.mkDerivation {
--  name = "ghc-${ghcPlain.version}-wrapper";
-+  name = "ghc-${ghc.version}-wrapper";
- 
-   buildInputs = [makeWrapper];
--  propagatedBuildInputs = [ghcPlain];
-+  propagatedBuildInputs = [ghc];
- 
-   unpackPhase = "true";
--  installPhase = (''
-+  installPhase = ''
-     runHook preInstall
- 
--    ls -l
--    echo $out
-     mkdir -p $out/bin
--    ls -l
--    for prg in ghc ghci ghc-${ghcPlain.version} ghci-${ghcPlain.version}; do
--    '' + (mkGHCWrapper "$out" "${ghcPlain}/bin/$prg" "$out/bin/$prg" "-B$out/lib/ghc-${ghcPlain.version}" true) + ''
-+    for prg in ghc ghci ghc-${ghc.version} ghci-${ghc.version}; do
-+      makeWrapper $ghc/bin/$prg $out/bin/$prg --add-flags "\$(${GHCGetPackages} ${ghc.version} \"\$(dirname \$0)\")"
-     done
-     for prg in runghc runhaskell; do
--    '' + (mkGHCWrapper "$out" "${ghcPlain}/bin/$prg" "$out/bin/$prg" "-f $out/bin/ghc" true) + ''
-+      makeWrapper $ghc/bin/$prg $out/bin/$prg --add-flags "\$(${GHCGetPackages} ${ghc.version} \"\$(dirname \$0)\" \" ${packageDBFlag} --ghc-arg=\")"
-     done
--    for prg in ghc-pkg ghc-pkg-${ghcPlain.version}; do
--    '' + (mkGHCWrapper "$out" "${ghcPlain}/bin/$prg" "$out/bin/$prg" "" true) + ''
-+    for prg in ghc-pkg ghc-pkg-${ghc.version}; do
-+      makeWrapper $ghc/bin/$prg $out/bin/$prg --add-flags "\$(${GHCGetPackages} ${ghc.version} \"\$(dirname \$0)\" -${packageDBFlag}=)"
-     done
-     for prg in hp2ps hpc hasktags hsc2hs; do
--      test -x ${ghcPlain}/bin/$prg && ln -s ${ghcPlain}/bin/$prg $out/bin/$prg
-+      test -x $ghc/bin/$prg && ln -s $ghc/bin/$prg $out/bin/$prg
-     done
- 
-     mkdir -p $out/nix-support
-     ln -s $out/nix-support/propagated-build-inputs $out/nix-support/propagated-user-env-packages
- 
-     mkdir -p $out/share/doc
--    ln -s ${ghcPlain}/lib $out/lib
--    ln -s ${ghcPlain}/share/doc/ghc $out/share/doc/ghc-${ghcPlain.version}
+diff --git a/pkgs/development/libraries/haskell/bytestrings/default.nix b/pkgs/development/libraries/haskell/bytestrings/default.nix
+new file mode 100644
+index 000000000000..a599e3dafedc
+--- /dev/null
++++ b/pkgs/development/libraries/haskell/bytestrings/default.nix
+@@ -0,0 +1,15 @@
++{ cabal, byteorder, deepseq, dlist, mtl, QuickCheck, random }:
++
++cabal.mkDerivation (self: {
++  pname = "bytestring";
++  version = "0.10.4.0";
++  sha256 = "088a0hs3rh7m8f8l72kk9880mfnhd98c0jw530wi303bzxvc3yz3";
++  buildDepends = [ deepseq ];
++  testDepends = [ byteorder deepseq dlist mtl QuickCheck random ];
++  meta = {
++    homepage = "https://github.com/haskell/bytestring";
++    description = "Fast, compact, strict and lazy byte strings with a list interface";
++    license = self.stdenv.lib.licenses.bsd3;
++    platforms = self.ghc.meta.platforms;
++  };
++})
+diff --git a/pkgs/development/libraries/haskell/containers/default.nix b/pkgs/development/libraries/haskell/containers/default.nix
+new file mode 100644
+index 000000000000..a8dbdbd062a3
+--- /dev/null
++++ b/pkgs/development/libraries/haskell/containers/default.nix
+@@ -0,0 +1,20 @@
++{ cabal, ChasingBottoms, deepseq, HUnit, QuickCheck, testFramework
++, testFrameworkHunit, testFrameworkQuickcheck2
++}:
++
++cabal.mkDerivation (self: {
++  pname = "containers";
++  version = "0.5.5.1";
++  sha256 = "08xd9v7q5iiy0aywl7kzq5qv8455xkgq2bljx8f5p6ywyxys8z2b";
++  buildDepends = [ deepseq ];
++  testDepends = [
++    ChasingBottoms deepseq HUnit QuickCheck testFramework
++    testFrameworkHunit testFrameworkQuickcheck2
++  ];
++  meta = {
++    description = "Assorted concrete container types";
++    license = self.stdenv.lib.licenses.bsd3;
++    platforms = self.ghc.meta.platforms;
++  };
++})
++
+diff --git a/pkgs/development/libraries/haskell/ghc-paths/haste-paths-nix.patch b/pkgs/development/libraries/haskell/ghc-paths/haste-paths-nix.patch
+new file mode 100644
+index 000000000000..00d60b358a0f
+--- /dev/null
++++ b/pkgs/development/libraries/haskell/ghc-paths/haste-paths-nix.patch
+@@ -0,0 +1,43 @@
++diff -Naur ghc-paths-0.1.0.9/GHC/Paths.hs ghc-paths-0.1.0.9-new/GHC/Paths.hs
++--- ghc-paths-0.1.0.9/GHC/Paths.hs	2012-12-16 13:53:45.720148396 +0100
+++++ ghc-paths-0.1.0.9-new/GHC/Paths.hs	2012-12-16 17:22:12.765576568 +0100
++@@ -1,13 +1,35 @@
++ {-# LANGUAGE CPP #-}
+++{-# LANGUAGE ScopedTypeVariables #-}
++ 
++ module GHC.Paths (
++         ghc, ghc_pkg, libdir, docdir
++   ) where
++ 
+++import Control.Exception as E
+++import Data.Maybe
+++import System.Environment
+++import System.IO.Unsafe
+++
+++-- Yes, there's lookupEnv now, but we want to be compatible
+++-- with older GHCs.
+++checkEnv :: String -> IO (Maybe String)
+++checkEnv var = E.catch (fmap Just (getEnv var))
+++                       (\ (e :: IOException) -> return Nothing)
+++
+++nixLibdir, nixDocdir, nixGhc, nixGhcPkg :: Maybe FilePath
+++nixLibdir = unsafePerformIO (checkEnv "NIX_HASTE_LIBDIR")
+++nixDocdir = unsafePerformIO (checkEnv "NIX_HASTE_DOCDIR")
+++nixGhc    = unsafePerformIO (checkEnv "NIX_HASTE")
+++nixGhcPkg = unsafePerformIO (checkEnv "NIX_HASTEPKG")
+++{-# NOINLINE nixLibdir #-}
+++{-# NOINLINE nixDocdir #-}
+++{-# NOINLINE nixGhc    #-}
+++{-# NOINLINE nixGhcPkg #-}
+++
++ libdir, docdir, ghc, ghc_pkg :: FilePath
++ 
++-libdir  = GHC_PATHS_LIBDIR
++-docdir  = GHC_PATHS_DOCDIR
+++libdir  = fromMaybe GHC_PATHS_LIBDIR  nixLibdir
+++docdir  = fromMaybe GHC_PATHS_DOCDIR  nixDocdir
++ 
++-ghc     = GHC_PATHS_GHC
++-ghc_pkg = GHC_PATHS_GHC_PKG
+++ghc     = fromMaybe GHC_PATHS_GHC     nixGhc
+++ghc_pkg = fromMaybe GHC_PATHS_GHC_PKG nixGhcPkg
+diff --git a/pkgs/development/libraries/haskell/ghc-paths/haste.nix b/pkgs/development/libraries/haskell/ghc-paths/haste.nix
+new file mode 100644
+index 000000000000..1c9919e113a7
+--- /dev/null
++++ b/pkgs/development/libraries/haskell/ghc-paths/haste.nix
+@@ -0,0 +1,16 @@
++# This file was auto-generated by cabal2nix. Please do NOT edit manually!
++
++{ cabal }:
++
++cabal.mkDerivation (self: {
++  pname = "ghc-paths";
++  version = "0.1.0.9";
++  sha256 = "0ibrr1dxa35xx20cpp8jzgfak1rdmy344dfwq4vlq013c6w8z9mg";
++  patches = [ ./haste-paths-nix.patch ];
++  meta = {
++    description = "Knowledge of GHC's installation directories";
++    license = self.stdenv.lib.licenses.bsd3;
++    platforms = self.ghc.meta.platforms;
++    maintainers = [ self.stdenv.lib.maintainers.andres ];
++  };
++})
+diff --git a/pkgs/development/libraries/haskell/haste-compiler/default.nix b/pkgs/development/libraries/haskell/haste-compiler/default.nix
+deleted file mode 100644
+index dfedd812a20a..000000000000
+--- a/pkgs/development/libraries/haskell/haste-compiler/default.nix
++++ /dev/null
+@@ -1,26 +0,0 @@
+-# This file was auto-generated by cabal2nix. Please do NOT edit manually!
 -
--    #
--    # write a wrapper template that matches the GHC wrapped here;
--    # the primary use is for wrapping executables in cabal.mkDerivation
--    # NOTE: maybe allow to add extra arguments within the wrapper as well?
--    #
--    mkdir -p $out/nix-build-helpers/haskell
--    '' + (mkGHCWrapper "$out" "__NIX_GHC_HASKELL_WRAPPER_TARGET__"
--           "$out/nix-build-helpers/haskell/mkGHCWrapperContent.txt" "" false) + ''
-+    ln -s $ghc/lib $out/lib
-+    ln -s $ghc/share/doc/ghc $out/share/doc/ghc-${ghc.version}
+-{ cabal, binary, blazeBuilder, bzlib, dataBinaryIeee754
+-, dataDefault, either, filepath, ghcPaths, HTTP, monadsTf, mtl
+-, network, random, shellmate, systemFileio, tar, transformers
+-, utf8String, websockets
+-}:
+-
+-cabal.mkDerivation (self: {
+-  pname = "haste-compiler";
+-  version = "0.4.2";
+-  sha256 = "0agbd21c7mgzxyg6lwjl3n8w2r7xcrv3811y0x86rg7q1m7z730m";
+-  isLibrary = true;
+-  isExecutable = true;
+-  buildDepends = [
+-    binary blazeBuilder bzlib dataBinaryIeee754 dataDefault either
+-    filepath ghcPaths HTTP monadsTf mtl network random shellmate
+-    systemFileio tar transformers utf8String websockets
+-  ];
+-  meta = {
+-    homepage = "http://github.com/valderman/haste-compiler";
+-    description = "Haskell To ECMAScript compiler";
+-    license = self.stdenv.lib.licenses.bsd3;
+-    platforms = self.ghc.meta.platforms;
+-  };
+-})
+diff --git a/pkgs/development/libraries/haskell/old-locale/default.nix b/pkgs/development/libraries/haskell/old-locale/default.nix
+new file mode 100644
+index 000000000000..df39e4a5578f
+--- /dev/null
++++ b/pkgs/development/libraries/haskell/old-locale/default.nix
+@@ -0,0 +1,13 @@
++{ cabal }:
++
++cabal.mkDerivation (self: {
++  pname = "old-locale";
++  version = "1.0.0.6";
++  sha256 = "093bmy2vswvll018w142srl0j5vh8944m7qg6qpjclp5b6p55i6z";
++  meta = {
++    description = "locale library";
++    license = self.stdenv.lib.licenses.bsd3;
++    platforms = self.ghc.meta.platforms;
++  };
++})
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 415f7263e3e3..14459b930453 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3079,6 +3079,9 @@ let
+   haskellPackages_ghc783              = recurseIntoAttrs haskell.packages_ghc783.highPrio;
+   haskellPackages_ghcHEAD = haskell.packages_ghcHEAD;
  
-     runHook postInstall
--  '');
-+  '';
++  hastePackages  = haskellPackages_haste043;
++  haskellPackages_haste043  = haskell.packages_haste043;
++
+   haskellPlatformPackages = recurseIntoAttrs (import ../development/libraries/haskell/haskell-platform { inherit pkgs; });
  
--  ghc = ghcPlain; # keep for now for compatibility reasons; maybe delete later
--  inherit ghcPlain GHCPackages;
--  inherit (ghcPlain) meta version;
-+  inherit ghc GHCGetPackages GHCPackages;
-+  inherit (ghc) meta version;
- }
+   haxe = callPackage ../development/compilers/haxe { };
 diff --git a/pkgs/top-level/haskell-defaults.nix b/pkgs/top-level/haskell-defaults.nix
-index 9a064212a40e..ef5f311d1db0 100644
+index ef5f311d1db0..7571d7ec4b3c 100644
 --- a/pkgs/top-level/haskell-defaults.nix
 +++ b/pkgs/top-level/haskell-defaults.nix
-@@ -143,20 +143,26 @@
- 
-   # Abstraction for Haskell packages collections
-   packagesFun = makeOverridable
--   ({ ghcPath
-+   ({ ghcPath ? null
-+    , haskellCompiler ? callPackage ghcPath ({ ghc = ghcBinary; } // extraArgs)
-     , ghcBinary ? ghc6101Binary
-     , prefFun
-     , extension ? (self : super : {})
-     , profExplicit ? false, profDefault ? false
-     , modifyPrio ? lowPrio
-     , extraArgs ? {}
-+    , cabalPackage ? import ../build-support/cabal/default.nix
-+    , haskellCompilerWrapperPackage ? import ../development/compilers/ghc/wrapper.nix
-+    , haskellCompilerWithPackagesPackage ? import ../development/compilers/ghc/with-packages.nix
-+    , haskellCompilerBinaryName ? "ghc"
-     } :
-     let haskellPackagesClass = import ./haskell-packages.nix {
--          inherit pkgs newScope modifyPrio;
-+          inherit pkgs newScope modifyPrio cabalPackage;
-           enableLibraryProfiling =
-             if profExplicit then profDefault
-                             else config.cabal.libraryProfiling or profDefault;
--          ghc = callPackage ghcPath ({ ghc = ghcBinary; } // extraArgs);
-+          inherit haskellCompiler;
-+          inherit haskellCompilerWrapperPackage haskellCompilerWithPackagesPackage haskellCompilerBinaryName;
-         };
-         haskellPackagesPrefsClass = self : let super = haskellPackagesClass self; in super // prefFun self super;
-         haskellPackagesExtensionClass = self : let super = haskellPackagesPrefsClass self; in super // extension self super;
-@@ -226,6 +232,9 @@
-     packages { ghcPath = ../development/compilers/ghc/7.8.3.nix;
-                ghcBinary = ghc742Binary;
-                prefFun = ghc783Prefs;
-+               cabalPackage = import ../build-support/cabal/default-new.nix;
-+               haskellCompilerWrapperPackage = import ../development/compilers/ghc/wrapper-new.nix;
-+               haskellCompilerWithPackagesPackage = import ../development/compilers/ghc/with-packages-new.nix;
+@@ -271,4 +271,21 @@
+                prefFun = ghc6104Prefs;
               };
  
-   packages_ghc763 =
++
++  packages_haste043 =
++    packages { ghcBinary = null;
++               haskellCompiler = pkgs.haskellPackages_ghc783.callPackage ../development/compilers/haste/0.4.3.nix {
++                 cabalInstall=pkgs.haskellPackages_ghc783.cabalInstall_1_18_0_3;
++                 deepseqBoot=pkgs.haskellPackages_ghc783.deepseq_1_3_0_2;
++                 transformersBoot=pkgs.haskellPackages_ghc783.transformers_0_4_1_0;
++               };
++               prefFun = self : super : super // {
++                 ghcPaths = super.callPackage ../development/libraries/haskell/ghc-paths/haste.nix {};
++               };
++               profExplicit = false;
++               cabalPackage = import ../build-support/cabal/default-new.nix;
++               haskellCompilerBinaryName = "haste";
++               haskellCompilerWrapperPackage = import ../development/compilers/haste/wrapper.nix;
++               haskellCompilerWithPackagesPackage = import ../development/compilers/haste/with-packages.nix;
++             };
+ }
 diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index d547364c26df..8388fdda145c 100644
+index 8388fdda145c..083086cc30d1 100644
 --- a/pkgs/top-level/haskell-packages.nix
 +++ b/pkgs/top-level/haskell-packages.nix
-@@ -43,11 +43,12 @@
- #
- # For most packages, however, we keep only one version, and use default.nix.
+@@ -336,6 +336,8 @@ self : let callPackage = x : y : modifyPrio (newScope self x y); in
  
--{ pkgs, newScope, ghc, modifyPrio ? (x : x)
-+{ pkgs, newScope, haskellCompiler, modifyPrio ? (x : x), cabalPackage
-+, haskellCompilerWrapperPackage, haskellCompilerWithPackagesPackage, haskellCompilerBinaryName
- , enableLibraryProfiling ? false
--, enableSharedLibraries ? pkgs.stdenv.lib.versionOlder "7.7" ghc.version
--, enableSharedExecutables ? pkgs.stdenv.lib.versionOlder "7.7" ghc.version
--, enableCheckPhase ? pkgs.stdenv.lib.versionOlder "7.4" ghc.version
-+, enableSharedLibraries ? ((haskellCompilerBinaryName == "ghc") && (pkgs.stdenv.lib.versionOlder "7.7" haskellCompiler.version))
-+, enableSharedExecutables ? ((haskellCompilerBinaryName == "ghc") && (pkgs.stdenv.lib.versionOlder "7.7" haskellCompiler.version))
-+, enableCheckPhase ? ((haskellCompilerBinaryName == "ghc") && (pkgs.stdenv.lib.versionOlder "7.4" haskellCompiler.version))
- , enableStaticLibraries ? true
- }:
+   bytes = callPackage ../development/libraries/haskell/bytes {};
  
-@@ -57,6 +58,10 @@
- 
- self : let callPackage = x : y : modifyPrio (newScope self x y); in
- 
-+# Filter attributes of packages that are enabled for a particular compiler.
-+# When a package is not enabled, the value of the attribute is null.
-+# TODO: pkgs.stdenv.lib.filterAttrs (n: v: !(isNull v))
++  bytestrings = callPackage ../development/libraries/haskell/bytestrings {};
 +
- # Indentation deliberately broken at this point to keep the bulk
- # of this file at a low indentation level.
+   bytestringNums = callPackage ../development/libraries/haskell/bytestring-nums {};
  
-@@ -70,31 +75,35 @@ self : let callPackage = x : y : modifyPrio (newScope self x y); in
-   # Nix. Because the wrapper is so much more useful than the plain GHC, we
-   # call the plain GHC ghcPlain and the wrapped GHC simply ghc.
+   bytestringLexing = callPackage ../development/libraries/haskell/bytestring-lexing {};
+@@ -502,6 +504,8 @@ self : let callPackage = x : y : modifyPrio (newScope self x y); in
  
--  ghcPlain = pkgs.lowPrio ghc; # Note that "ghc" is not "self.ghc" and
-+  ${haskellCompilerBinaryName + "Plain"} = pkgs.lowPrio haskellCompiler; # Note that "ghc" is not "self.ghc" and
-                                # refers to the function argument at the
-                                # top of this file.
+   constraints = callPackage ../development/libraries/haskell/constraints {};
  
--  ghc = callPackage ../development/compilers/ghc/wrapper.nix {
--    ghcPlain = ghc; # ghc refers to ghcPlain
-+  ${haskellCompilerBinaryName} = callPackage haskellCompilerWrapperPackage {
-+    haskellCompiler = haskellCompiler; # ghc refers to ghcPlain
-   };
- 
-+  # define the Haskell compiler to use for building packages
-+  #haskellCompiler = self.${haskellCompilerBinaryName};
-+  haskellCompiler = self.ghc;
++  containers = callPackage ../development/libraries/haskell/containers {};
 +
-   # An experimental wrapper around ghcPlain that does not automatically
-   # pick up packages from the profile, but instead has a fixed set of packages
-   # in its global database. The set of packages can be specified as an
-   # argument to this function.
+   controlBool = callPackage ../development/libraries/haskell/control-bool {};
  
--  ghcWithPackages = pkgs : callPackage ../development/compilers/ghc/with-packages.nix {
--    ghc = ghc;  # refers to ghcPlain, but could be a wrapped ghc as well
-+  ${haskellCompilerBinaryName + "WithPackages"} = pkgs : callPackage haskellCompilerWithPackagesPackage {
-+    haskellCompiler = haskellCompiler;  # refers to ghcPlain, but could be a wrapped ghc as well
-     packages = pkgs self;
-     ignoreCollisions = false;
-   };
+   controlMonadFree = callPackage ../development/libraries/haskell/control-monad-free {};
+@@ -1106,8 +1110,6 @@ self : let callPackage = x : y : modifyPrio (newScope self x y); in
  
--  ghcWithPackagesOld = pkgs : (self.ghcWithPackages pkgs).override { ignoreCollisions = true; };
-+  ${haskellCompilerBinaryName + "WithPackagesOld"} = pkgs : (self.ghcWithPackages pkgs).override { ignoreCollisions = true; };
+   hastache = callPackage ../development/libraries/haskell/hastache {};
  
-   # This is the Cabal builder, the function we use to build most Haskell
-   # packages. It isn't the Cabal library, which is spelled "Cabal".
+-  hasteCompiler = callPackage ../development/libraries/haskell/haste-compiler {};
+-
+   hastePerch = callPackage ../development/libraries/haskell/haste-perch {};
  
--  cabal = callPackage ../build-support/cabal {
-+  cabal = callPackage cabalPackage {
-     Cabal = null;               # prefer the Cabal version shipped with the compiler
-     hscolour = self.hscolourBootstrap;
-     inherit enableLibraryProfiling enableCheckPhase
-@@ -465,7 +474,7 @@ self : let callPackage = x : y : modifyPrio (newScope self x y); in
+   HaTeX = callPackage ../development/libraries/haskell/HaTeX {};
+@@ -1785,6 +1787,8 @@ self : let callPackage = x : y : modifyPrio (newScope self x y); in
  
-   compactStringFix = callPackage ../development/libraries/haskell/compact-string-fix {};
+   oeis = callPackage ../development/libraries/haskell/oeis {};
  
--  compdata = if (pkgs.stdenv.lib.versionOlder "7.8" ghc.version)
-+  compdata = if ((haskellCompilerBinaryName == "ghc") && (pkgs.stdenv.lib.versionOlder "7.8" haskellCompiler.version))
-                then callPackage ../development/libraries/haskell/compdata {}
-                else null;
++  oldLocale = callPackage ../development/libraries/haskell/old-locale {};
++
+   OpenAL = callPackage ../development/libraries/haskell/OpenAL {};
  
-@@ -1250,7 +1259,7 @@ self : let callPackage = x : y : modifyPrio (newScope self x y); in
- 
-   hsdns = callPackage ../development/libraries/haskell/hsdns {};
- 
--  hsemail = if (pkgs.stdenv.lib.versionOlder ghc.version "7") then null else
-+  hsemail = if ((haskellCompilerBinaryName == "ghc") && (pkgs.stdenv.lib.versionOlder haskellCompiler.version "7")) then null else
-     callPackage ../development/libraries/haskell/hsemail {};
- 
-   hslua = callPackage ../development/libraries/haskell/hslua {
-@@ -2509,7 +2518,7 @@ self : let callPackage = x : y : modifyPrio (newScope self x y); in
- 
-   textStreamDecode = callPackage ../development/libraries/haskell/text-stream-decode {};
- 
--  tfRandom = if (pkgs.stdenv.lib.versionOlder ghc.version "7") then null else
-+  tfRandom = if ((haskellCompilerBinaryName == "ghc") && (pkgs.stdenv.lib.versionOlder haskellCompiler.version "7")) then null else
-     callPackage ../development/libraries/haskell/tf-random {};
- 
-   these = callPackage ../development/libraries/haskell/these {};
-@@ -2971,7 +2980,7 @@ self : let callPackage = x : y : modifyPrio (newScope self x y); in
-       extension = self : super : {
-         hyperlinkSource = false;
-         configureFlags = super.configureFlags or "" +
--          pkgs.lib.optionalString (pkgs.stdenv.lib.versionOlder "6.12" ghc.version) " --ghc-option=-rtsopts";
-+          pkgs.lib.optionalString ((haskellCompilerBinaryName == "ghc") && (pkgs.stdenv.lib.versionOlder "6.12" haskellCompiler.version)) " --ghc-option=-rtsopts";
-       };
-     };
-   };
+   OpenGL_2_2_1_1 = callPackage ../development/libraries/haskell/OpenGL/2.2.1.1.nix {};
