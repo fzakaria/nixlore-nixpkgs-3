@@ -1,18 +1,15 @@
-From: "nathanielbaxter" <nathanielbaxter@users.noreply.github.com>
+From: "lostdj" <lostdj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [WIP] Improving ati_unfree support
-Date: Sat, 13 Sep 2014 00:48:56 +0000
-Message-ID: <3989.c55476575@nixpkgs.nixlore.dev>
-In-Reply-To: <3989@nixpkgs.nixlore.dev>
-References: <3989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Added SmartGitHg.
+Date: Sat, 13 Sep 2014 05:51:17 +0000
+Message-ID: <4037.c55482894@nixpkgs.nixlore.dev>
+In-Reply-To: <4037@nixpkgs.nixlore.dev>
+References: <4037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3989#issuecomment-55476575
-X-GitHub-Login: nathanielbaxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4037#issuecomment-55482894
+X-GitHub-Login: lostdj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@geerds,
-Yeah something similar should work. I'll have another look at it when get a chance.
-
-Thanks for testing. :)
+Heh https://github.com/NixOS/nixpkgs/commit/759cc041ed8bb712cf515818807d58db635bcabc
