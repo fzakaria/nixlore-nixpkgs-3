@@ -1,38 +1,34 @@
 From: "Aristid Breitkreuz" <aristidb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] ansible: update from 1.7.1 to 1.7.2
-Date: Sat, 13 Sep 2014 16:03:26 +0000
-Message-ID: <4065.patch.352c310be92f@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] apg: update from 2.2.3 to 2.3.0b
+Date: Sat, 13 Sep 2014 16:03:27 +0000
+Message-ID: <4065.patch.8c615a656d36@nixpkgs.nixlore.dev>
 In-Reply-To: <4065@nixpkgs.nixlore.dev>
 References: <4065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4065/commits/352c310be92fda6b557b8095e8b7df7a8a7771c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4065/commits/8c615a656d361fc36c0df5d617b396012ecc7fd1
 X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/ansible/default.nix | 4 ++--
+ pkgs/tools/security/apg/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/system/ansible/default.nix b/pkgs/tools/system/ansible/default.nix
-index 4491bf7e4841..fd17cef8f1ca 100644
---- a/pkgs/tools/system/ansible/default.nix
-+++ b/pkgs/tools/system/ansible/default.nix
-@@ -1,13 +1,13 @@
- { stdenv, fetchurl, pythonPackages, python }:
- 
- pythonPackages.buildPythonPackage rec {
--  version = "1.7.1";
-+  version = "1.7.2";
-   name = "ansible-${version}";
-   namePrefix = "";
- 
+diff --git a/pkgs/tools/security/apg/default.nix b/pkgs/tools/security/apg/default.nix
+index 2190a1ffbe63..24d88517b6a4 100644
+--- a/pkgs/tools/security/apg/default.nix
++++ b/pkgs/tools/security/apg/default.nix
+@@ -1,9 +1,9 @@
+ { stdenv, fetchurl }:
+ stdenv.mkDerivation rec {
+-  name = "apg-2.2.3";
++  name = "apg-2.3.0b";
    src = fetchurl {
-     url = "http://releases.ansible.com/ansible/ansible-${version}.tar.gz";
--    sha1 = "4f4be4d45f28f52e4ab0c063efb66c7b9f482a51";
-+    sha256 = "1b4qhh6a8z18q7lfa7laxb3p0f7sacvv7nlbr2lix0vznhbffz51";
+     url = "http://www.adel.nursat.kz/apg/download/${name}.tar.gz";
+-    sha256 = "1fkxpaifv925i385krsyslrig42ksws5y19hfq5asn1rwv6zmjb9";
++    sha256 = "14lbq81xrcsmpk1b9qmqyz7n6ypf08zcxvcvp6f7ybcyf0lj1rfi";
    };
- 
-   prePatch = ''
+   configurePhase = ''
+     substituteInPlace Makefile --replace /usr/local "$out"
