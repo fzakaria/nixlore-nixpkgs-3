@@ -1,15 +1,16 @@
 From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Added "deadbeef" package
-Date: Sat, 13 Sep 2014 20:50:04 +0000
-Message-ID: <4067.c55506315@nixpkgs.nixlore.dev>
-In-Reply-To: <4067@nixpkgs.nixlore.dev>
-References: <4067@nixpkgs.nixlore.dev>
+Subject: firefox doesn't have a .desktop file
+Date: Sat, 13 Sep 2014 21:00:10 +0000
+Message-ID: <4069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4067#issuecomment-55506315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4069
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor Good to hear, then I'll leave it be. ^_^ Menu item has really appeared after relogin -- I've forgotten about that caveat. This is ready to merge, then.
+I've noticed that I don't have a Firefox (Nightly) menu item in KDE after installation. There is an upstream bug (https://bugzilla.mozilla.org/show_bug.cgi?id=296568), but many distributions include their own .desktop files for improvement of user experience [1](http://bazaar.launchpad.net/~mozillateam/firefox/firefox-trunk.head/view/head:/debian/firefox.desktop.in),[2](https://projects.archlinux.org/svntogit/packages.git/tree/trunk/firefox.desktop?h=packages/firefox&id=2545784ac187a0daf899160cd7f6a3f47e40b92c). Can't we do the same thing?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/4069
