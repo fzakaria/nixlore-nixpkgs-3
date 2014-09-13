@@ -1,34 +1,36 @@
 From: "Aristid Breitkreuz" <aristidb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] apg: update from 2.2.3 to 2.3.0b
-Date: Sat, 13 Sep 2014 16:03:27 +0000
-Message-ID: <4065.patch.8c615a656d36@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] asio: update from 1.10.2 to 1.10.4
+Date: Sat, 13 Sep 2014 16:03:28 +0000
+Message-ID: <4065.patch.85f1889466d4@nixpkgs.nixlore.dev>
 In-Reply-To: <4065@nixpkgs.nixlore.dev>
 References: <4065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4065/commits/8c615a656d361fc36c0df5d617b396012ecc7fd1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4065/commits/85f1889466d4c377f63dfe760ceb3a4f96926887
 X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/apg/default.nix | 4 ++--
+ pkgs/development/libraries/asio/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/apg/default.nix b/pkgs/tools/security/apg/default.nix
-index 2190a1ffbe63..24d88517b6a4 100644
---- a/pkgs/tools/security/apg/default.nix
-+++ b/pkgs/tools/security/apg/default.nix
-@@ -1,9 +1,9 @@
- { stdenv, fetchurl }:
+diff --git a/pkgs/development/libraries/asio/default.nix b/pkgs/development/libraries/asio/default.nix
+index b5ed6f30e34b..699030b8fe53 100644
+--- a/pkgs/development/libraries/asio/default.nix
++++ b/pkgs/development/libraries/asio/default.nix
+@@ -1,11 +1,11 @@
+ {stdenv, fetchurl, boost, openssl}:
+ 
  stdenv.mkDerivation rec {
--  name = "apg-2.2.3";
-+  name = "apg-2.3.0b";
+-  name = "asio-1.10.2";
++  name = "asio-1.10.4";
+   
    src = fetchurl {
-     url = "http://www.adel.nursat.kz/apg/download/${name}.tar.gz";
--    sha256 = "1fkxpaifv925i385krsyslrig42ksws5y19hfq5asn1rwv6zmjb9";
-+    sha256 = "14lbq81xrcsmpk1b9qmqyz7n6ypf08zcxvcvp6f7ybcyf0lj1rfi";
+     url = "mirror://sourceforge/asio/${name}.tar.bz2";
+-    sha256 = "1lqxm3gc8rzzjq0m843l59ggbw32bih7smm5spry1j5khfc86p41";
++    sha256 = "0jminwr84wphwpph7j820cql7cbaqlj2zv4gfjk2imazpmlhsfri";
    };
-   configurePhase = ''
-     substituteInPlace Makefile --replace /usr/local "$out"
+ 
+   propagatedBuildInputs = [ boost ];
