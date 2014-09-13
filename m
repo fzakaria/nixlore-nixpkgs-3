@@ -1,59 +1,56 @@
 From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] libqb: Add package
-Date: Sat, 13 Sep 2014 16:02:07 +0000
-Message-ID: <4065.patch.33cd48a47009@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] libibverbs: Add package
+Date: Sat, 13 Sep 2014 16:02:08 +0000
+Message-ID: <4065.patch.2636436359f8@nixpkgs.nixlore.dev>
 In-Reply-To: <4065@nixpkgs.nixlore.dev>
 References: <4065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4065/commits/33cd48a470096b8b8141d3b526092d1b9624a407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4065/commits/2636436359f8a9f9e6689bc69c813d15fe7389f0
 X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libqb/default.nix | 20 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/development/libraries/libqb/default.nix
+ .../libraries/libibverbs/default.nix            | 17 +++++++++++++++++
+ pkgs/top-level/all-packages.nix                 |  2 ++
+ 2 files changed, 19 insertions(+)
+ create mode 100644 pkgs/development/libraries/libibverbs/default.nix
 
-diff --git a/pkgs/development/libraries/libqb/default.nix b/pkgs/development/libraries/libqb/default.nix
+diff --git a/pkgs/development/libraries/libibverbs/default.nix b/pkgs/development/libraries/libibverbs/default.nix
 new file mode 100644
-index 000000000000..a3b549e83b4b
+index 000000000000..cef34fe6db8d
 --- /dev/null
-+++ b/pkgs/development/libraries/libqb/default.nix
-@@ -0,0 +1,20 @@
-+{ stdenv, fetchurl, pkgconfig }:
++++ b/pkgs/development/libraries/libibverbs/default.nix
+@@ -0,0 +1,17 @@
++{ stdenv, fetchurl }:
 +
-+stdenv.mkDerivation rec{
-+  name = "libqb-0.16.0";
++stdenv.mkDerivation rec {
++  name = "libibverbs-1.1.8";
 +
 +  src = fetchurl {
-+    url = "https://fedorahosted.org/releases/q/u/quarterback/${name}.tar.xz";
-+    sha256 = "0j3zl5g5nnx98jb16p89q8w61har3gbvnlnmma8yj31xngps3kdq";
++    url = "https://www.openfabrics.org/downloads/verbs/${name}.tar.gz";
++    sha256 = "13w2j5lrrqxxxvhpxbqb70x7wy0h8g329inzgfrvqv8ykrknwxkw";
 +  };
 +
-+  buildInputs = [ pkgconfig ];
-+
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/clusterlabs/libqb;
-+    description = "a library providing high performance logging, tracing, ipc, and poll";
-+    license = licenses.lgpl21;
++    homepage = https://www.openfabrics.org/;
++    license = licenses.bsd2;
 +    platforms = platforms.unix;
 +    maintainers = with maintainers; [ wkennington ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ce25a3e4a099..b118408f5edf 100644
+index b118408f5edf..eada6cdb9827 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1546,6 +1546,8 @@ let
+@@ -1554,6 +1554,8 @@ let
  
-   libshout = callPackage ../development/libraries/libshout { };
+   libtorrent = callPackage ../tools/networking/p2p/libtorrent { };
  
-+  libqb = callPackage ../development/libraries/libqb { };
++  libibverbs = callPackage ../development/libraries/libibverbs { };
 +
-   libqmi = callPackage ../development/libraries/libqmi { };
- 
-   libmbim = callPackage ../development/libraries/libmbim { };
+   logcheck = callPackage ../tools/system/logcheck {
+     inherit (perlPackages) mimeConstruct;
+   };
