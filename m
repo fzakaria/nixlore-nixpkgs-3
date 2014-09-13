@@ -1,40 +1,37 @@
 From: "Aristid Breitkreuz" <aristidb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] phonon_backend_vlc: update from 0.7.0 to 0.7.2, potentially fixes CVE-2012-1775, CVE-2012-1776, CVE-2012-3377, CVE-2013-7340
-Date: Sat, 13 Sep 2014 16:02:33 +0000
-Message-ID: <4065.patch.bc2c150766a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] squashfsTools: update from 4.2 to 4.3, potentially fixes CVE-2012-4024, CVE-2012-4025
+Date: Sat, 13 Sep 2014 16:02:34 +0000
+Message-ID: <4065.patch.56fa7ec87f5b@nixpkgs.nixlore.dev>
 In-Reply-To: <4065@nixpkgs.nixlore.dev>
 References: <4065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4065/commits/bc2c150766a7072e146e807ce250072d2c4428d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4065/commits/56fa7ec87f5ba8658bea3635e2fb22785832cb29
 X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/phonon-backend-vlc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/filesystems/squashfs/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/phonon-backend-vlc/default.nix b/pkgs/development/libraries/phonon-backend-vlc/default.nix
-index 060f4c45a486..8a196463639c 100644
---- a/pkgs/development/libraries/phonon-backend-vlc/default.nix
-+++ b/pkgs/development/libraries/phonon-backend-vlc/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/tools/filesystems/squashfs/default.nix b/pkgs/tools/filesystems/squashfs/default.nix
+index bec5592ccaed..facaac8cea79 100644
+--- a/pkgs/tools/filesystems/squashfs/default.nix
++++ b/pkgs/tools/filesystems/squashfs/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, zlib, xz }:
  
- let
-   pname = "phonon-backend-vlc";
--  v = "0.7.0";
-+  v = "0.7.2";
-   vlc_ = vlc.override { inherit qt4; }; #Force using the same qt version
- in
- 
-@@ -11,7 +11,7 @@ stdenv.mkDerivation {
+ stdenv.mkDerivation rec {
+-  name = "squashfs-4.2";
++  name = "squashfs-4.3";
  
    src = fetchurl {
-     url = "mirror://kde/stable/phonon/${pname}/${v}/src/${pname}-${v}.tar.xz";
--    sha256 = "1rhzc3d188l6ygxgfxwikscj71pyy0nchzikvkkq465r9ajavdgd";
-+    sha256 = "1acmbn8pmmq16gcz825dlzaf3haj6avp1bmcxzpkjd1fvxh86y0a";
+-    url = mirror://sourceforge/squashfs/squashfs4.2.tar.gz;
+-    sha256 = "15if08j0pl5hmnz9pwshwrp4fjp0jsm9larjxmjvdnr2m5d1kq6r";
++    url = mirror://sourceforge/squashfs/squashfs4.3.tar.gz;
++    sha256 = "1xpklm0y43nd9i6jw43y2xh5zvlmj9ar2rvknh0bh7kv8c95aq0d";
    };
  
-   nativeBuildInputs = [ cmake pkgconfig automoc4 xz ];
+   buildInputs = [ zlib xz ];
