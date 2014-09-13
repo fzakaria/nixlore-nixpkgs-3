@@ -1,8 +1,8 @@
 From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Added bashmount package
-Date: Sat, 13 Sep 2014 21:54:31 +0000
-Message-ID: <4070.closed.1410645271@nixpkgs.nixlore.dev>
+Date: Sat, 13 Sep 2014 22:01:59 +0000
+Message-ID: <4070.reopened.1410645719@nixpkgs.nixlore.dev>
 In-Reply-To: <4070@nixpkgs.nixlore.dev>
 References: <4070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
