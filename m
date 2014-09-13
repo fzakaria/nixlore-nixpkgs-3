@@ -1,60 +1,65 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] camlimages: fixes the spelling of propagatedBuildInputs
-Date: Sat, 13 Sep 2014 16:02:53 +0000
-Message-ID: <4065.patch.ef169ca69dc2@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] lablgtk: update 2.16.0 -> 2.18.2
+Date: Sat, 13 Sep 2014 16:02:54 +0000
+Message-ID: <4065.patch.59a184824f23@nixpkgs.nixlore.dev>
 In-Reply-To: <4065@nixpkgs.nixlore.dev>
 References: <4065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4065/commits/ef169ca69dc2d8b03e8f84f05f4e60a86c3d3fad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4065/commits/59a184824f230ebd1056eb1181c400bc7ea6ab37
 X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/camlimages/default.nix        | 17 +++++++----------
- 1 file changed, 7 insertions(+), 10 deletions(-)
+ .../ocaml-modules/lablgtk/default.nix         | 23 +++++++++----------
+ 1 file changed, 11 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/camlimages/default.nix b/pkgs/development/ocaml-modules/camlimages/default.nix
-index ff344ef6f327..e3ab1d37b15a 100644
---- a/pkgs/development/ocaml-modules/camlimages/default.nix
-+++ b/pkgs/development/ocaml-modules/camlimages/default.nix
-@@ -1,7 +1,6 @@
- {stdenv, fetchurl, omake, ocaml, omake_rc1, libtiff, libjpeg, libpng, giflib, findlib, libXpm, freetype, graphicsmagick, ghostscript }:
- 
+diff --git a/pkgs/development/ocaml-modules/lablgtk/default.nix b/pkgs/development/ocaml-modules/lablgtk/default.nix
+index 7499be9c5dd3..19b0bf63ee39 100644
+--- a/pkgs/development/ocaml-modules/lablgtk/default.nix
++++ b/pkgs/development/ocaml-modules/lablgtk/default.nix
+@@ -3,16 +3,16 @@
  let
--  ocaml_version = (builtins.parseDrvName ocaml.name).version;
-   pname = "camlimages";
-   version = "4.0.1";
+   ocaml_version = (builtins.parseDrvName ocaml.name).version;
+   pname = "lablgtk";
+-  version = "2.16.0";
++  version = "2.18.2";
  in
-@@ -14,9 +13,9 @@ stdenv.mkDerivation {
-     sha256 = "b40237c1505487049799a7af296eb3996b3fa08eab94415546f46d61355747c4";
+ 
+ assert stdenv.lib.versionAtLeast ocaml_version "3.12";
+ 
+-stdenv.mkDerivation (rec {
++stdenv.mkDerivation {
+   name = "${pname}-${version}";
+   src = fetchurl {
+-    url = "https://forge.ocamlcore.org/frs/download.php/979/${name}.tar.gz";
+-    sha256 = "a0ea9752eb257dadcfc2914408fff339d4c34357802f02c63329dd41b777de2f";
++    url = https://forge.ocamlcore.org/frs/download.php/1456/lablgtk-2.18.2.tar.gz;
++    sha256 = "0f9rs4av0v7p5k8hifcq4b49xx8jmmfch3sdk9pij8a8jfgwxvfy";
    };
  
--  buildInputs = [ocaml omake_rc1 findlib graphicsmagick ghostscript libtiff libjpeg libpng giflib freetype libXpm ];
-+  buildInputs = [ocaml omake_rc1 findlib graphicsmagick ghostscript ];
- 
--  propagatedbuildInputs = [libtiff libjpeg libpng giflib freetype libXpm ];
-+  propagatedBuildInputs = [libtiff libjpeg libpng giflib freetype libXpm ];
- 
-   createFindlibDestdir = true;
- 
-@@ -32,12 +31,10 @@ stdenv.mkDerivation {
-     omake install
+   buildInputs = [ocaml findlib pkgconfig gtk libgnomecanvas libglade gtksourceview camlp4];
+@@ -25,14 +25,13 @@ stdenv.mkDerivation (rec {
+     export OCAMLPATH=$out/lib/ocaml/${ocaml_version}/site-lib/:$OCAMLPATH
    '';
  
--  #makeFlags = "BINDIR=$(out)/bin  MANDIR=$(out)/usr/share/man/man1 DYPGENLIBDIR=$(out)/lib/ocaml/${ocaml_version}/site-lib";
--
 -  meta = {
--    homepage = http://cristal.inria.fr/camlimages;
--    description = "Image manipulation library";
--    license = stdenv.lib.licenses.gpl2;
--#    maintainers = [ stdenv.lib.maintainers.roconnor ];
 +  meta = with stdenv.lib; {
-+    homepage = https://bitbucket.org/camlspotter/camlimages;
-+    description = "OCaml image processing library";
-+    license = licenses.lgpl2;
-+    maintainers = [ maintainers.vbgl ];
+     platforms = ocaml.meta.platforms;
+-    maintainers = [
+-      stdenv.lib.maintainers.z77z
+-      stdenv.lib.maintainers.roconnor
++    maintainers = with maintainers; [
++      z77z roconnor vbgl
+     ];
+-    homepage = http://wwwfun.kurims.kyoto-u.ac.jp/soft/lsl/lablgtk.html;
+-    description = "LablGTK is is an Objective Caml interface to gtk+";
+-    license = stdenv.lib.licenses.lgpl21Plus;
++    homepage = http://lablgtk.forge.ocamlcore.org/;
++    description = "An OCaml interface to gtk+";
++    license = licenses.lgpl21Plus;
    };
- }
+-})
++}
