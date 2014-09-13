@@ -1,38 +1,44 @@
-From: "Aristid Breitkreuz" <aristidb@gmail.com>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] Revert "ocamlPackages.twt: update from 0.93.2 to 0.931"
-Date: Sat, 13 Sep 2014 16:02:56 +0000
-Message-ID: <4065.patch.a01a64e5a4e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] cabal2nix: fix build with old versions of GHC
+Date: Sat, 13 Sep 2014 16:02:57 +0000
+Message-ID: <4065.patch.2da7e03ed778@nixpkgs.nixlore.dev>
 In-Reply-To: <4065@nixpkgs.nixlore.dev>
 References: <4065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4065/commits/a01a64e5a4e01edc12bde0f847485501cfe6a06c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4065/commits/2da7e03ed778b12b48f0959aa3179f7b16c27939
 X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 684a9e22a15cccbe3f4b3b3632520b4c59e6c877.
 ---
- pkgs/development/ocaml-modules/twt/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/haskell/cabal2nix/default.nix | 2 +-
+ pkgs/top-level/haskell-defaults.nix                  | 1 +
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/ocaml-modules/twt/default.nix b/pkgs/development/ocaml-modules/twt/default.nix
-index 76b34370456e..0dc7170552ce 100644
---- a/pkgs/development/ocaml-modules/twt/default.nix
-+++ b/pkgs/development/ocaml-modules/twt/default.nix
-@@ -1,11 +1,11 @@
- {stdenv, fetchurl, ocaml, findlib }:
- 
- stdenv.mkDerivation {
--  name = "ocaml-twt-0.931";
-+  name = "ocaml-twt-0.93.2";
- 
-   src = fetchurl {
--    url = https://github.com/mlin/twt/archive/v0.931.tar.gz;
--    sha256 = "0hbd4zzjwbzlhv6vcn27al236l0d0mg0jfknywdidxdxwnmd3aj2";
-+    url = https://github.com/mlin/twt/archive/v0.93.2.tar.gz;
-+    sha256 = "aec091fbd1e6c4d252cf9664237418b4bc8c7d6b7a17475589be78365397e768";
-   };
- 
-   buildInputs = [ ocaml findlib ];
+diff --git a/pkgs/development/tools/haskell/cabal2nix/default.nix b/pkgs/development/tools/haskell/cabal2nix/default.nix
+index 07ba2a4a09ec..044ebfad4346 100644
+--- a/pkgs/development/tools/haskell/cabal2nix/default.nix
++++ b/pkgs/development/tools/haskell/cabal2nix/default.nix
+@@ -14,7 +14,7 @@ cabal.mkDerivation (self: {
+     Cabal filepath hackageDb mtl regexPosix transformers
+   ];
+   testDepends = [ doctest ];
+-  doCheck = self.stdenv.lib.versionOlder "7.6" self.ghc.version;
++  doCheck = self.stdenv.lib.versionOlder "7.8" self.ghc.version;
+   meta = {
+     homepage = "http://github.com/NixOS/cabal2nix";
+     description = "Convert Cabal files into Nix build instructions";
+diff --git a/pkgs/top-level/haskell-defaults.nix b/pkgs/top-level/haskell-defaults.nix
+index 4fcab8e9d6de..eb3b3a39d244 100644
+--- a/pkgs/top-level/haskell-defaults.nix
++++ b/pkgs/top-level/haskell-defaults.nix
+@@ -37,6 +37,7 @@
+     attoparsec = self.attoparsec_0_11_3_1;
+     binaryConduit = super.binaryConduit.override { binary = self.binary_0_7_2_1; };
+     bson = super.bson.override { dataBinaryIeee754 = self.dataBinaryIeee754.override { binary = self.binary_0_7_2_1; }; };
++    cabal2nix = super.cabal2nix.override { hackageDb = super.hackageDb.override { Cabal = self.Cabal_1_18_1_3; }; };
+     criterion = super.criterion.override {
+       statistics = self.statistics.override {
+         vectorBinaryInstances = self.vectorBinaryInstances.override { binary = self.binary_0_7_2_1; };
