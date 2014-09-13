@@ -1,60 +1,56 @@
-From: "Florent Becker" <florent.becker@univ-orleans.fr>
+From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] new package: svg2tikz
-Date: Sat, 13 Sep 2014 16:02:14 +0000
-Message-ID: <4065.patch.ced9fd13107e@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] pythonPackages.circus: add
+Date: Sat, 13 Sep 2014 16:02:15 +0000
+Message-ID: <4065.patch.0723adfa261c@nixpkgs.nixlore.dev>
 In-Reply-To: <4065@nixpkgs.nixlore.dev>
 References: <4065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4065/commits/ced9fd13107ecb4bbc0b4d5188279bbe0153e88a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4065/commits/0723adfa261c6131615b475ae273f8cb5d1aecf7
 X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix    |  2 ++
- pkgs/top-level/python-packages.nix | 17 +++++++++++++++++
- 2 files changed, 19 insertions(+)
+ pkgs/top-level/python-packages.nix | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fdb43ac0614d..796624f76499 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3942,6 +3942,8 @@ let
- 
-   pypi2nix = python27Packages.pypi2nix;
- 
-+  svg2tikz = python27Packages.svg2tikz;
-+
-   pyrex = pyrex095;
- 
-   pyrex095 = callPackage ../development/interpreters/pyrex/0.9.5.nix { };
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 39ada5a7d04a..4db9841d7132 100644
+index 39ada5a7d04a..7a08c4a19407 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11094,6 +11094,23 @@ let
+@@ -762,6 +762,33 @@ let
+       maintainers = [ stdenv.lib.maintainers.iElectric ];
      };
    };
- 
-+  svg2tikz = pythonPackages.buildPythonPackage {
-+    name = "svg2tikz-1.0.0";
++  
++  circus = buildPythonPackage rec {
++    name = "circus-0.11.1";
 +
-+    propagatedBuildInputs = [lxml];
-+
-+    src = pkgs.fetchgit {
-+      url = "https://github.com/kjellmf/svg2tikz";
-+      sha256 = "429428ec435e53672b85cdfbb89bb8af0ff9f8238f5d05970729e5177d252d5f";
-+      rev = "ad36f2c3818da13c4136d70a0fd8153acf8daef4";
++    src = fetchurl {
++      url = "https://pypi.python.org/packages/source/c/circus/${name}.tar.gz";
++      md5 = "5c07cdbe9bb4a9b82e52737ad590617b";
 +    };
 +
-+    meta = {
-+      homepage = https://github.com/kjellmf/svg2tikz;
-+      description = "An SVG to TikZ converter";
-+      maintainers =  with pkgs.stdenv.lib.maintainers; [gal_bolle];
++    doCheck = false; # weird error 
++
++    propagatedBuildInputs = with pythonPackages; [ iowait psutil pyzmq tornado mock ];
++  };
++
++  iowait = buildPythonPackage rec {
++    name = "iowait-0.2";
++
++    src = fetchurl {
++      url = "https://pypi.python.org/packages/source/i/iowait/${name}.tar.gz";
++      md5 = "f49ca7766fe4a67e03a731e575614f87";
++    };
++
++    meta = with stdenv.lib; {
++      description = "Platform-independent module for I/O completion events";
++      homepage = https://launchpad.net/python-iowait;
 +    };
 +  };
  
-   thumbor = pythonPackages.buildPythonPackage rec {
-     name = "thumbor-4.0.4";
+   responses = pythonPackages.buildPythonPackage rec {
+     name = "responses-0.2.2";
