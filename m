@@ -1,37 +1,36 @@
 From: "Aristid Breitkreuz" <aristidb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] ccrtp: update from 2.0.6 to 2.0.9
-Date: Sat, 13 Sep 2014 16:02:27 +0000
-Message-ID: <4065.patch.b3ddfb76b98a@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] lcms2: update from 2.5 to 2.6
+Date: Sat, 13 Sep 2014 16:02:28 +0000
+Message-ID: <4065.patch.16e771c39316@nixpkgs.nixlore.dev>
 In-Reply-To: <4065@nixpkgs.nixlore.dev>
 References: <4065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4065/commits/b3ddfb76b98a53d5826c9c69520c1a9b102a6f70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4065/commits/16e771c39316d0712b0c0d61142af695f6b08b4d
 X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/ccrtp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/lcms2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/ccrtp/default.nix b/pkgs/development/libraries/ccrtp/default.nix
-index 3e75cb45a733..ade48cb22888 100644
---- a/pkgs/development/libraries/ccrtp/default.nix
-+++ b/pkgs/development/libraries/ccrtp/default.nix
+diff --git a/pkgs/development/libraries/lcms2/default.nix b/pkgs/development/libraries/lcms2/default.nix
+index 521118f31757..8bb015a6c5f4 100644
+--- a/pkgs/development/libraries/lcms2/default.nix
++++ b/pkgs/development/libraries/lcms2/default.nix
 @@ -1,11 +1,11 @@
- { stdenv, fetchurl, openssl, pkgconfig, libgcrypt, ucommon }:
+ {stdenv, fetchurl, libtiff, libjpeg, zlib}:
  
- stdenv.mkDerivation {
--  name = "ccrtp-2.0.6";
-+  name = "ccrtp-2.0.9";
+ stdenv.mkDerivation rec {
+-  name = "lcms2-2.5";
++  name = "lcms2-2.6";
  
    src = fetchurl {
--    url = mirror://gnu/ccrtp/ccrtp-2.0.6.tar.gz;
--    sha256 = "06rqwk2w5sikfb3l5bcpxszhq4g7ra840gqx1f011xrmhvclrzir";
-+    url = mirror://gnu/ccrtp/ccrtp-2.0.9.tar.gz;
-+    sha256 = "1prh2niwa4lzvskk12j4ckr7dv141dfh8yjmpkbhbnv4gmpifci0";
+     url = "mirror://sourceforge/lcms/${name}.tar.gz";
+-    sha256 = "0ax71bmscjzlpmg1r8vj3dypxf2jr7j9qfx5vc8j22j78hmpf9v7";
++    sha256 = "1c8lgq8gfs3nyplvbx9k8wzfj6r2bqi3f611vb1m8z3476454wji";
    };
  
-   buildInputs = [ openssl pkgconfig libgcrypt ];
+   propagatedBuildInputs = [ libtiff libjpeg zlib ];
