@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "dmalikov" <dmalikov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox doesn't have a .desktop file
-Date: Sun, 14 Sep 2014 21:26:25 +0000
-Message-ID: <4069.closed.1410729985@nixpkgs.nixlore.dev>
-In-Reply-To: <4069@nixpkgs.nixlore.dev>
-References: <4069@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mpd service: add network.{host,port} options
+Date: Sun, 14 Sep 2014 22:10:18 +0000
+Message-ID: <4084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4069
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4084
+X-GitHub-Login: dmalikov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4084
+base-commit: 55909ad36bf9a1d92a0031f3b0faf1bfcc15327e
