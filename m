@@ -1,18 +1,21 @@
 From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: haskell: Don't ignore ghc-options
-Date: Sun, 14 Sep 2014 04:31:57 +0000
-Message-ID: <4076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Added "deadbeef" package
+Date: Sun, 14 Sep 2014 04:36:16 +0000
+Message-ID: <4067.c55515268@nixpkgs.nixlore.dev>
+In-Reply-To: <4067@nixpkgs.nixlore.dev>
+References: <4067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4067#issuecomment-55515268
 X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems that even if I put stuff in `ghc-options` in a cabal file, they are not being passed into GHC as far as I can tell from the build log. It seems like I have to put stuff in `configureFlags` which is inconvenient and seems like something `cabal2nix` should handle.
+There exist some config flags user can set in their own/system config that your package might want to check as well. For example, `libao` does a pulseaudio check like this:
 
-Is this correct? Does it actually pass the flags in but is not verbose enough to say it?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/4076
+```
+  libao = callPackage ../development/libraries/libao {
+    usePulseAudio = config.pulseaudio or true;
+  };
+```
