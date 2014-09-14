@@ -1,15 +1,19 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add go-repo-root, dependency of go2nix
-Date: Sun, 14 Sep 2014 23:23:23 +0000
-Message-ID: <4086.c55543040@nixpkgs.nixlore.dev>
-In-Reply-To: <4086@nixpkgs.nixlore.dev>
-References: <4086@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] DO NOT MERGE: Mongodb Build Fixes
+Date: Sun, 14 Sep 2014 23:30:45 +0000
+Message-ID: <4087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4086#issuecomment-55543040
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4087
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, just checked; this appears to be working fine.
+Updates the mongodb build to work the the boost change and uses the system yamlcpp. Other generic cleanups are included.
+
+Depends on #4085
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4087
+base-commit: 9daaa163412ed6a8f1e570dfbbf8540e1cd5acc2
