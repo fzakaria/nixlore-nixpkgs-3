@@ -1,137 +1,197 @@
 From: =?utf-8?q?Edward_Tj=C3=B6rnhammar?= <ed@cflags.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] XBMC AdvancedLauncher RetroArch launchers.
-Date: Sun, 14 Sep 2014 07:46:04 +0000
-Message-ID: <4078.patch.9d93f9bcda98@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] xbmc: enable plugins to be picked up from the store.
+Date: Sun, 14 Sep 2014 07:46:05 +0000
+Message-ID: <4078.patch.9d4e344b4609@nixpkgs.nixlore.dev>
 In-Reply-To: <4078@nixpkgs.nixlore.dev>
 References: <4078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4078/commits/9d93f9bcda9851586cd75d80a8d9c8e9c07b4a19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4078/commits/9d4e344b460935cbdb569f137431b63be322fa28
 X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are wrappers for retroarch wrappers, they are needed since launching a
-process from XBMC(as a display manager and probably otherwise), using
-AdvancedLauncher, results in it and it's parent recieving the same gamepad
-input.
-
-These wrappers will produce no sound on XBMC and AdvancedLauncher setups not
-using a sound daemon, since XBMC gets paused while still holding onto the sound
-device.
 ---
- pkgs/misc/emulators/retroarch/cores.nix       |  5 ++-
- .../retroarch/xbmc-advanced-launchers.nix     | 39 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               | 19 +++++++--
- 3 files changed, 58 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/misc/emulators/retroarch/xbmc-advanced-launchers.nix
+ pkgs/applications/video/xbmc/default.nix |  2 +-
+ pkgs/applications/video/xbmc/plugins.nix | 56 ++++++++++++++++++++++++
+ pkgs/applications/video/xbmc/wrapper.nix | 46 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix          | 24 +++++++++-
+ 4 files changed, 125 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/applications/video/xbmc/plugins.nix
+ create mode 100644 pkgs/applications/video/xbmc/wrapper.nix
 
-diff --git a/pkgs/misc/emulators/retroarch/cores.nix b/pkgs/misc/emulators/retroarch/cores.nix
-index a8b74959d90e..db412eb883de 100644
---- a/pkgs/misc/emulators/retroarch/cores.nix
-+++ b/pkgs/misc/emulators/retroarch/cores.nix
-@@ -24,7 +24,10 @@ let
-         --add-flags "-L $COREDIR/${d2u core}_libretro.so $@"
-     '';
- 
--    passthru.libretroCore = "/lib/retroarch/cores";
-+    passthru = {
-+      core = core;
-+      libretroCore = "/lib/retroarch/cores";
-+    };
- 
-     meta = with stdenv.lib; {
-       inherit description;
-diff --git a/pkgs/misc/emulators/retroarch/xbmc-advanced-launchers.nix b/pkgs/misc/emulators/retroarch/xbmc-advanced-launchers.nix
+diff --git a/pkgs/applications/video/xbmc/default.nix b/pkgs/applications/video/xbmc/default.nix
+index 6d192c967f78..404659208cfc 100644
+--- a/pkgs/applications/video/xbmc/default.nix
++++ b/pkgs/applications/video/xbmc/default.nix
+@@ -99,7 +99,7 @@ stdenv.mkDerivation rec {
+       homepage = http://xbmc.org/;
+       description = "Media center";
+       license = "GPLv2";
+-      platforms = stdenv.lib.platforms.linux; 
++      platforms = stdenv.lib.platforms.linux;
+       maintainers = [ stdenv.lib.maintainers.iElectric ];
+     };
+ }
+diff --git a/pkgs/applications/video/xbmc/plugins.nix b/pkgs/applications/video/xbmc/plugins.nix
 new file mode 100644
-index 000000000000..ec539cb43f95
+index 000000000000..336666f1b92a
 --- /dev/null
-+++ b/pkgs/misc/emulators/retroarch/xbmc-advanced-launchers.nix
-@@ -0,0 +1,39 @@
-+{ stdenv, pkgs, cores }:
-+
-+assert cores != [];
-+
-+with pkgs.lib;
++++ b/pkgs/applications/video/xbmc/plugins.nix
+@@ -0,0 +1,56 @@
++{ stdenv, fetchFromGitHub, xbmc }:
 +
 +let
 +
-+  script = exec: ''
-+    #!${stdenv.shell}
-+    nohup sh -c "sleep 1 && pkill -SIGSTOP xbmc" &
-+    nohup sh -c "${exec} '$@' -f;pkill -SIGCONT xbmc"
-+  '';
-+  scriptSh = exec: pkgs.writeScript ("xbmc-"+exec.name) (script exec.path);
-+  execs = map (core: rec { name = core.core; path = core+"/bin/retroarch-"+name;}) cores;
++  pluginDir = "/lib/xbmc/plugin";
++
++  mkXBMCPlugin = { plugin, namespace, version, src, meta, ... }:
++  stdenv.lib.makeOverridable stdenv.mkDerivation rec {
++    inherit src meta;
++    name = "xbmc-plugin-${plugin}-${version}";
++    passthru = {
++      xbmcPlugin = pluginDir;
++      namespace = namespace;
++    };
++    dontStrip = true;
++    installPhase = ''
++      d=$out${pluginDir}/${namespace}
++      mkdir -p $d
++      cp -R $src/* $d
++    '';
++  };
++
++in
++{
++
++  advanced-launcher = mkXBMCPlugin rec {
++
++    plugin = "advanced-launcher";
++    namespace = "plugin.program.advanced.launcher";
++    version = "2.5.7";
++
++    src = fetchFromGitHub {
++      owner = "Angelscry";
++      repo = namespace;
++      rev = "f6f7980dc66d041e1635bb012d79aa8b3a8790ba";
++      sha256 = "0wk41lpd6fw504q5x1h76hc99vw4jg4vq44bh7m21ism85ds0r47";
++    };
++
++    meta = with stdenv.lib; {
++      homepage = "http://forum.xbmc.org/showthread.php?tid=85724";
++      description = "A program launcher for XBMC";
++      longDescription = ''
++        Advanced Launcher allows you to start any Linux, Windows and
++        OS X external applications (with command line support or not)
++        directly from the XBMC GUI. Advanced Launcher also give you
++        the possibility to edit, download (from Internet resources)
++        and manage all the meta-data (informations and images) related
++        to these applications.
++      '';
++      platforms = platforms.all;
++      maintainers = with maintainers; [ edwtjo ];
++    };
++
++  };
++
++}
+\ No newline at end of file
+diff --git a/pkgs/applications/video/xbmc/wrapper.nix b/pkgs/applications/video/xbmc/wrapper.nix
+new file mode 100644
+index 000000000000..b1017c7098c7
+--- /dev/null
++++ b/pkgs/applications/video/xbmc/wrapper.nix
+@@ -0,0 +1,46 @@
++{ stdenv, lib, makeWrapper, xbmc, plugins }:
++
++let
++
++  p = builtins.parseDrvName xbmc.name;
 +
 +in
 +
-+stdenv.mkDerivation rec {
-+  name = "xbmc-retroarch-advanced-launchers-${version}";
-+  version = "0.2";
++stdenv.mkDerivation {
 +
-+  dontBuild = true;
++  name = "xbmc-" + p.version;
++  version = p.version;
++
++  buildInputs = [ makeWrapper ];
 +
 +  buildCommand = ''
-+    mkdir -p $out/bin
-+    ${stdenv.lib.concatMapStrings (exec: "ln -s ${scriptSh exec} $out/bin/xbmc-${exec.name};") execs}
++    mkdir -p $out/share/xbmc/addons/packages
++    ${stdenv.lib.concatMapStrings
++        (plugin: "ln -s ${plugin.out
++                            + plugin.xbmcPlugin
++                            + "/" + plugin.namespace
++                          } $out/share/xbmc/addons/.;") plugins}
++    $(for plugin in ${xbmc}/share/xbmc/addons/*
++    do
++      $(ln -s $plugin/ $out/share/xbmc/addons/.)
++    done)
++    $(for share in ${xbmc}/share/xbmc/*
++    do
++      $(ln -s $share $out/share/xbmc/.)
++    done)
++    makeWrapper ${xbmc}/bin/xbmc $out/bin/xbmc \
++      --prefix XBMC_HOME : $out/share/xbmc;
 +  '';
 +
-+  meta = {
-+    description = "XBMC retroarch advanced launchers";
-+    longDescription = ''
-+      These retroarch launchers are intended to be used with
-+      anglescry advanced launcher for XBMC since device input is
-+      caught by both XBMC and the retroarch process.
-+    '';
-+    license = "GPL-3";
++  preferLocalBuilds = true;
++
++  meta = with xbmc.meta; {
++    inherit license homepage;
++    description = description
++                + " (with plugins: "
++                + lib.concatStrings (lib.intersperse ", " (map (x: ""+x.name) plugins))
++                + ")";
++
 +  };
++
 +}
+\ No newline at end of file
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4777a974d762..e066726355e6 100644
+index e066726355e6..a5443df556bd 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10519,13 +10519,11 @@ let
-       gtk_modules = [ libcanberra ];
-     };
- 
--  wrapRetroArch = { retroarch }:
-+  retroArchCores =
-   let
-     cfg = stdenv.lib.attrByPath [ "retroarch" ] {} config;
-   in
--    import ../misc/emulators/retroarch/wrapper.nix {
--      inherit stdenv lib makeWrapper retroarch;
--      cores = with libretro;
-+    with libretro;
-       ([ ]
-       ++ lib.optional (cfg.enable4do or false) _4do
-       ++ lib.optional (cfg.enableBsnesMercury or false) bsnes-mercury
-@@ -10543,6 +10541,14 @@ let
-       ++ lib.optional (cfg.enableStella or false) stella
-       ++ lib.optional (cfg.enableVbaNext or false) vba-next
-       );
+@@ -10549,7 +10549,19 @@ let
+     import ../misc/emulators/retroarch/wrapper.nix {
+       inherit stdenv lib makeWrapper retroarch;
+       cores = retroArchCores;
+-  };
++    };
 +
-+  wrapRetroArch = { retroarch }:
++  wrapXBMC = { xbmc }:
 +  let
-+    cfg = stdenv.lib.attrByPath [ "retroarch" ] {} config;
++    cfg = stdenv.lib.attrByPath [ "xbmc" ] {} config;
 +  in
-+    import ../misc/emulators/retroarch/wrapper.nix {
-+      inherit stdenv lib makeWrapper retroarch;
-+      cores = retroArchCores;
-   };
++    import ../applications/video/xbmc/wrapper.nix {
++      inherit stdenv lib makeWrapper xbmc;
++      plugins = with xbmcPlugins;
++        ([]
++        ++ lib.optional (cfg.enableAdvancedLauncher or false) advanced-launcher
++        );
++    };
  
    wxhexeditor = callPackage ../applications/editors/wxhexeditor { };
-@@ -10574,6 +10580,11 @@ let
+ 
+@@ -10576,10 +10588,18 @@ let
+ 
+   xbindkeys = callPackage ../tools/X11/xbindkeys { };
+ 
+-  xbmc = callPackage ../applications/video/xbmc {
++  xbmcPlain = callPackage ../applications/video/xbmc {
      ffmpeg = ffmpeg_1;
    };
  
-+  xbmc-retroarch-advanced-launchers =
-+    callPackage ../misc/emulators/retroarch/xbmc-advanced-launchers.nix {
-+      cores = retroArchCores;
-+    };
++  xbmcPlugins = recurseIntoAttrs (callPackage ../applications/video/xbmc/plugins.nix {
++    xbmc = xbmcPlain;
++  });
 +
-   xca = callPackage ../applications/misc/xca { };
- 
-   xcalib = callPackage ../tools/X11/xcalib { };
++  xbmc = wrapXBMC {
++    xbmc = xbmcPlain;
++  };
++
+   xbmc-retroarch-advanced-launchers =
+     callPackage ../misc/emulators/retroarch/xbmc-advanced-launchers.nix {
+       cores = retroArchCores;
