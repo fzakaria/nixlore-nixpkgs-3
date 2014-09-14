@@ -1,15 +1,17 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Weboob
-Date: Sun, 14 Sep 2014 08:33:09 +0000
-Message-ID: <4077.c55519281@nixpkgs.nixlore.dev>
-In-Reply-To: <4077@nixpkgs.nixlore.dev>
-References: <4077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] VirtualBox: Fix ALSA audio.
+Date: Sun, 14 Sep 2014 09:31:56 +0000
+Message-ID: <4079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4077#issuecomment-55519281
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4079
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I took care of pSub's comment in new commit.
+Use a sed replacement to ensure that dynamic loading of libasound works.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4079
+base-commit: 28e1d2508436767347dcebc51cf22e5d17a48b8d
