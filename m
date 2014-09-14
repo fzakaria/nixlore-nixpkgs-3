@@ -1,302 +1,170 @@
 From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] boost: 1.55 -> 1.56
-Date: Sun, 14 Sep 2014 22:17:04 +0000
-Message-ID: <4085.patch.89cf0e4fea8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] boostHeaders: regular boost package now only contains headers
+Date: Sun, 14 Sep 2014 22:17:05 +0000
+Message-ID: <4085.patch.f327e9c9221d@nixpkgs.nixlore.dev>
 In-Reply-To: <4085@nixpkgs.nixlore.dev>
 References: <4085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4085/commits/89cf0e4fea8f2839a7423452097fd7fdc662cb48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4085/commits/f327e9c9221d39dac55e565819054122ead64218
 X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/boost/1.55.nix |  99 ---------------
- pkgs/development/libraries/boost/1.56.nix | 146 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |   5 +-
- 3 files changed, 148 insertions(+), 102 deletions(-)
- delete mode 100644 pkgs/development/libraries/boost/1.55.nix
- create mode 100644 pkgs/development/libraries/boost/1.56.nix
+ pkgs/applications/office/scribus/default.nix  |  4 +--
+ pkgs/applications/video/omxplayer/default.nix |  4 +--
+ .../libraries/boost/header-only-wrapper.nix   | 30 -------------------
+ pkgs/games/openxcom/default.nix               |  4 +--
+ pkgs/servers/http/mini-httpd/default.nix      |  4 +--
+ pkgs/top-level/all-packages.nix               |  7 +----
+ 6 files changed, 9 insertions(+), 44 deletions(-)
+ delete mode 100644 pkgs/development/libraries/boost/header-only-wrapper.nix
 
-diff --git a/pkgs/development/libraries/boost/1.55.nix b/pkgs/development/libraries/boost/1.55.nix
+diff --git a/pkgs/applications/office/scribus/default.nix b/pkgs/applications/office/scribus/default.nix
+index 4026031de084..fb7a41d62466 100644
+--- a/pkgs/applications/office/scribus/default.nix
++++ b/pkgs/applications/office/scribus/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchurl, pkgconfig, freetype, lcms, libtiff, libxml2
+ , libart_lgpl, qt4, python, cups, fontconfig, libjpeg
+-, zlib, libpng, xorg, cairo, podofo, aspell, boostHeaders, cmake }:
++, zlib, libpng, xorg, cairo, podofo, aspell, boost, cmake }:
+ 
+ stdenv.mkDerivation rec {
+   name = "scribus-1.4.3";
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+     [ pkgconfig cmake freetype lcms libtiff libxml2 libart_lgpl qt4
+       python cups fontconfig
+       libjpeg zlib libpng podofo aspell cairo
+-      boostHeaders # for internal 2geom library
++      boost # for internal 2geom library
+       libXaw libXext libX11 libXtst libXi libXinerama
+       libpthreadstubs libXau libXdmcp
+     ];
+diff --git a/pkgs/applications/video/omxplayer/default.nix b/pkgs/applications/video/omxplayer/default.nix
+index 3add2646ad9e..449190cfaa17 100644
+--- a/pkgs/applications/video/omxplayer/default.nix
++++ b/pkgs/applications/video/omxplayer/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, raspberrypifw, pcre, boostHeaders, freetype, zlib }:
++{ stdenv, fetchurl, raspberrypifw, pcre, boost, freetype, zlib }:
+ 
+ let
+   ffmpeg = stdenv.mkDerivation rec {
+@@ -74,7 +74,7 @@ stdenv.mkDerivation rec {
+     mkdir -p $out/bin
+     cp omxplayer.bin $out/bin
+   '';
+-  buildInputs = [ raspberrypifw ffmpeg pcre boostHeaders freetype zlib ];
++  buildInputs = [ raspberrypifw ffmpeg pcre boost freetype zlib ];
+ 
+   meta = {
+     homepage = https://github.com/huceke/omxplayer;
+diff --git a/pkgs/development/libraries/boost/header-only-wrapper.nix b/pkgs/development/libraries/boost/header-only-wrapper.nix
 deleted file mode 100644
-index 1e9d2134d120..000000000000
---- a/pkgs/development/libraries/boost/1.55.nix
+index 96c9216a371b..000000000000
+--- a/pkgs/development/libraries/boost/header-only-wrapper.nix
 +++ /dev/null
-@@ -1,99 +0,0 @@
--{ stdenv, fetchurl, icu, expat, zlib, bzip2, python, fixDarwinDylibNames
--, toolset ? null
--, enableRelease ? true
--, enableDebug ? false
--, enableSingleThreaded ? false
--, enableMultiThreaded ? true
--, enableShared ? true
--, enableStatic ? false
--, enablePIC ? false
--, enableExceptions ? false
--, taggedLayout ? ((enableRelease && enableDebug) || (enableSingleThreaded && enableMultiThreaded) || (enableShared && enableStatic))
--}:
+@@ -1,30 +0,0 @@
+-{ stdenv, fetchurl, boost }:
 -
 -let
--
--  variant = stdenv.lib.concatStringsSep ","
--    (stdenv.lib.optional enableRelease "release" ++
--     stdenv.lib.optional enableDebug "debug");
--
--  threading = stdenv.lib.concatStringsSep ","
--    (stdenv.lib.optional enableSingleThreaded "single" ++
--     stdenv.lib.optional enableMultiThreaded "multi");
--
--  link = stdenv.lib.concatStringsSep ","
--    (stdenv.lib.optional enableShared "shared" ++
--     stdenv.lib.optional enableStatic "static");
--
--  # To avoid library name collisions
--  layout = if taggedLayout then "tagged" else "system";
--
--  cflags = if enablePIC && enableExceptions then
--             "cflags=\"-fPIC -fexceptions\" cxxflags=-fPIC linkflags=-fPIC"
--           else if enablePIC then
--             "cflags=-fPIC cxxflags=-fPIC linkflags=-fPIC"
--           else if enableExceptions then
--             "cflags=-fexceptions"
--           else
--             "";
--
--  withToolset = stdenv.lib.optionalString (toolset != null) " --with-toolset=${toolset}";
+-  version = stdenv.lib.removePrefix "boost-" boost.name;
+-  pkgid = stdenv.lib.replaceChars ["-" "."] ["_" "_"] boost.name;
 -in
 -
 -stdenv.mkDerivation {
--  name = "boost-1.55.0";
+-  name = "boost-headers-${version}";
+-
+-  src = boost.src;
+-
+-  phases = [ "installPhase" ];
+-
+-  installPhase = ''
+-    mkdir -p $out/include
+-    tar xf $src -C $out/include --strip-components=1 ${pkgid}/boost
+-  '';
+-
+-  preferLocalBuild = true;
 -
 -  meta = {
 -    homepage = "http://boost.org/";
--    description = "Collection of C++ libraries";
+-    description = "Boost C++ Library Collection";
 -    license = "boost-license";
 -
 -    platforms = stdenv.lib.platforms.unix;
--    maintainers = [ stdenv.lib.maintainers.simons ];
--  };
--
--  src = fetchurl {
--    url = "mirror://sourceforge/boost/boost_1_55_0.tar.bz2";
--    sha256 = "0lkv5dzssbl5fmh2nkaszi8x9qbj80pr4acf9i26sj3rvlih1w7z";
--  };
--
--  enableParallelBuilding = true;
--
--  buildInputs =
--    [ icu expat zlib bzip2 python ]
--    ++ stdenv.lib.optional stdenv.isDarwin fixDarwinDylibNames;
--
--  configureScript = "./bootstrap.sh";
--  configureFlags = "--with-icu=${icu} --with-python=${python}/bin/python" + withToolset;
--
--  buildPhase = "${stdenv.lib.optionalString (toolset == "clang") "unset NIX_ENFORCE_PURITY; "}./b2 -j$NIX_BUILD_CORES -sEXPAT_INCLUDE=${expat}/include -sEXPAT_LIBPATH=${expat}/lib --layout=${layout} variant=${variant} threading=${threading} link=${link} ${cflags} install${withToolset}";
--
--  # normal install does not install bjam, this is a separate step
--  installPhase = ''
--    cd tools/build/v2
--    sh bootstrap.sh${withToolset}
--    ./b2 -j$NIX_BUILD_CORES -sEXPAT_INCLUDE=${expat}/include -sEXPAT_LIBPATH=${expat}/lib --layout=${layout} variant=${variant} threading=${threading} link=${link} ${cflags} install${withToolset}
--    rm $out/bin/bjam
--    ln -s $out/bin/b2 $out/bin/bjam
--    rm -rf $out/share/boost-build/example
--  '';
--
--  crossAttrs = rec {
--    buildInputs = [ expat.crossDrv zlib.crossDrv bzip2.crossDrv ];
--    # all buildInputs set previously fell into propagatedBuildInputs, as usual, so we have to
--    # override them.
--    propagatedBuildInputs = buildInputs;
--    # We want to substitute the contents of configureFlags, removing thus the
--    # usual --build and --host added on cross building.
--    preConfigure = ''
--      export configureFlags="--prefix=$out --without-icu"
--    '';
--    buildPhase = ''
--      set -x
--      cat << EOF > user-config.jam
--      using gcc : cross : $crossConfig-g++ ;
--      EOF
--      ./b2 -j$NIX_BUILD_CORES -sEXPAT_INCLUDE=${expat.crossDrv}/include -sEXPAT_LIBPATH=${expat.crossDrv}/lib --layout=${layout} --user-config=user-config.jam toolset=gcc-cross variant=${variant} threading=${threading} link=${link} ${cflags} --without-python install
--    '';
+-    maintainers = [ stdenv.lib.maintainers.viric stdenv.lib.maintainers.simons ];
 -  };
 -}
-diff --git a/pkgs/development/libraries/boost/1.56.nix b/pkgs/development/libraries/boost/1.56.nix
-new file mode 100644
-index 000000000000..212b6ca0dee5
---- /dev/null
-+++ b/pkgs/development/libraries/boost/1.56.nix
-@@ -0,0 +1,146 @@
-+{ stdenv, fetchurl, icu, expat, zlib, bzip2, python, fixDarwinDylibNames
-+, toolset ? null
-+, enableRelease ? true
-+, enableDebug ? false
-+, enableSingleThreaded ? false
-+, enableMultiThreaded ? true
-+, enableShared ? true
-+, enableStatic ? false
-+, enablePIC ? false
-+, enableExceptions ? false
-+, taggedLayout ? ((enableRelease && enableDebug) || (enableSingleThreaded && enableMultiThreaded) || (enableShared && enableStatic))
-+}:
-+
-+# We must build at least one type of libraries
-+assert !enableShared -> enableStatic;
-+
-+with stdenv.lib;
-+let
-+
-+  variant = concatStringsSep ","
-+    (optional enableRelease "release" ++
-+     optional enableDebug "debug");
-+
-+  threading = concatStringsSep ","
-+    (optional enableSingleThreaded "single" ++
-+     optional enableMultiThreaded "multi");
-+
-+  link = concatStringsSep ","
-+    (optional enableShared "shared" ++
-+     optional enableStatic "static");
-+
-+  runtime-link = if enableShared then "shared" else "static";
-+
-+  # To avoid library name collisions
-+  layout = if taggedLayout then "tagged" else "system";
-+
-+  cflags = if enablePIC && enableExceptions then
-+             "cflags=\"-fPIC -fexceptions\" cxxflags=-fPIC linkflags=-fPIC"
-+           else if enablePIC then
-+             "cflags=-fPIC cxxflags=-fPIC linkflags=-fPIC"
-+           else if enableExceptions then
-+             "cflags=-fexceptions"
-+           else
-+             "";
-+
-+  withToolset = stdenv.lib.optionalString (toolset != null) "--with-toolset=${toolset}";
-+
-+  genericB2Flags = [
-+    "--prefix=$out"
-+    "--libdir=$lib/lib"
-+    "-j$NIX_BUILD_CORES"
-+    "--layout=${layout}"
-+    "variant=${variant}"
-+    "threading=${threading}"
-+    "runtime-link=${runtime-link}"
-+    "link=${link}"
-+    "${cflags}"
-+  ] ++ optional (variant == "release") "debug-symbols=off";
-+
-+  nativeB2Flags = [
-+    "-sEXPAT_INCLUDE=${expat}/include"
-+    "-sEXPAT_LIBPATH=${expat}/lib"
-+  ] ++ optional (toolset != null) "toolset=${toolset}";
-+  nativeB2Args = concatStringsSep " " (genericB2Flags ++ nativeB2Flags);
-+
-+  crossB2Flags = [
-+    "-sEXPAT_INCLUDE=${expat.crossDrv}/include"
-+    "-sEXPAT_LIBPATH=${expat.crossDrv}/lib"
-+    "--user-config=user-config.jam"
-+    "toolset=gcc-cross"
-+    "--without-python"
-+  ];
-+  crossB2Args = concatMapStringsSep " " (genericB2Flags ++ crossB2Flags);
-+
-+  builder = b2Args: ''
-+    ./b2 ${b2Args}
-+  '';
-+
-+  installer = b2Args: ''
-+    # boostbook is needed by some applications
-+    mkdir -p $out/share/boostbook
-+    cp -a tools/boostbook/{xsl,dtd} $out/share/boostbook/
-+
-+    # Let boost install everything else
-+    ./b2 ${b2Args} install
-+  '';
-+
-+  commonConfigureFlags = [
-+    "--libdir=$(lib)/lib"
-+  ];
-+in
-+
-+stdenv.mkDerivation {
-+  name = "boost-1.56.0";
-+
-+  meta = {
-+    homepage = "http://boost.org/";
-+    description = "Collection of C++ libraries";
-+    license = "boost-license";
-+
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ simons wkennington ];
-+  };
-+
-+  src = fetchurl {
-+    url = "mirror://sourceforge/boost/boost_1_56_0.tar.bz2";
-+    sha256 = "07gz62nj767qzwqm3xjh11znpyph8gcii0cqhnx7wvismyn34iqk";
-+  };
-+
-+  enableParallelBuilding = true;
-+
-+  buildInputs = [ icu expat zlib bzip2 python ]
-+    ++ stdenv.lib.optional stdenv.isDarwin fixDarwinDylibNames;
-+
-+  configureScript = "./bootstrap.sh";
-+  configureFlags = commonConfigureFlags ++ [
-+    "--with-icu=${icu}"
-+    "--with-python=${python}/bin/python"
-+  ] ++ optional (toolset != null) "--with-toolset=${toolset}";
-+
-+  buildPhase = ''
-+    ${stdenv.lib.optionalString (toolset == "clang") "unset NIX_ENFORCE_PURITY"}
-+  '' + builder nativeB2Args;
-+
-+  installPhase = installer nativeB2Args;
-+
-+  outputs = [ "out" "lib" ];
-+
-+  crossAttrs = rec {
-+    buildInputs = [ expat.crossDrv zlib.crossDrv bzip2.crossDrv ];
-+    # all buildInputs set previously fell into propagatedBuildInputs, as usual, so we have to
-+    # override them.
-+    propagatedBuildInputs = buildInputs;
-+    # We want to substitute the contents of configureFlags, removing thus the
-+    # usual --build and --host added on cross building.
-+    preConfigure = ''
-+      export configureFlags="--prefix=$out --without-icu ${concatStringsSep " " commonConfigureFlags}"
-+      set -x
-+      cat << EOF > user-config.jam
-+      using gcc : cross : $crossConfig-g++ ;
-+      EOF
-+    '';
-+    buildPhase = builder crossB2Args;
-+    installPhase = installer crossB2Args;
-+  };
-+}
+diff --git a/pkgs/games/openxcom/default.nix b/pkgs/games/openxcom/default.nix
+index 19aff03dacaa..7b939af096ac 100644
+--- a/pkgs/games/openxcom/default.nix
++++ b/pkgs/games/openxcom/default.nix
+@@ -1,4 +1,4 @@
+-{stdenv, fetchurl, cmake, mesa, zlib, openssl, libyamlcpp, boostHeaders
++{stdenv, fetchurl, cmake, mesa, zlib, openssl, libyamlcpp, boost
+ , SDL, SDL_image, SDL_mixer, SDL_gfx }:
+ 
+ let version = "1.0.0"; in
+@@ -10,7 +10,7 @@ stdenv.mkDerivation {
+     name = "openxcom-${version}.tar.gz";
+   };
+ 
+-  buildInputs = [ cmake mesa zlib openssl libyamlcpp boostHeaders
++  buildInputs = [ cmake mesa zlib openssl libyamlcpp boost
+     SDL SDL_image SDL_mixer SDL_gfx ];
+ 
+   meta = {
+diff --git a/pkgs/servers/http/mini-httpd/default.nix b/pkgs/servers/http/mini-httpd/default.nix
+index b8848f1e5d80..3a1cf6870692 100644
+--- a/pkgs/servers/http/mini-httpd/default.nix
++++ b/pkgs/servers/http/mini-httpd/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, boostHeaders }:
++{ stdenv, fetchurl, boost }:
+ 
+ stdenv.mkDerivation rec {
+   name = "mini-httpd-1.4";
+@@ -8,7 +8,7 @@ stdenv.mkDerivation rec {
+     sha256 = "1i46klkx2ca1cgmlilajkx8gf7b7d7c2sj58llxfllh184pb6cpd";
+   };
+ 
+-  buildInputs = [ boostHeaders ];
++  buildInputs = [ boost ];
+ 
+   enableParallelBuilding = true;
+ 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b08950702277..8d5df4fd5209 100644
+index 8d5df4fd5209..97f1a16c2250 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4578,8 +4578,8 @@ let
+@@ -1616,7 +1616,6 @@ let
+   monit = callPackage ../tools/system/monit { };
  
-   boost144 = callPackage ../development/libraries/boost/1.44.nix { };
-   boost149 = callPackage ../development/libraries/boost/1.49.nix { };
--  boost155 = callPackage ../development/libraries/boost/1.55.nix { };
--  boost = boost155;
-+  boost156 = callPackage ../development/libraries/boost/1.56.nix { };
-+  boost = boost156;
+   mosh = callPackage ../tools/networking/mosh {
+-    boost = boostHeaders;
+     inherit (perlPackages) IOTty;
+   };
  
-   boostHeaders = callPackage ../development/libraries/boost/header-only-wrapper.nix { };
+@@ -4581,8 +4580,6 @@ let
+   boost156 = callPackage ../development/libraries/boost/1.56.nix { };
+   boost = boost156;
  
-@@ -9456,7 +9456,6 @@ let
-     inherit (perlPackages) ArchiveZip CompressZlib;
-     inherit (gnome) GConf ORBit2 gnome_vfs;
-     zip = zip.override { enableNLS = false; };
--    boost = boost155;
-     jdk = openjdk;
-     fontsConf = makeFontsConf {
-       fontDirectories = [
+-  boostHeaders = callPackage ../development/libraries/boost/header-only-wrapper.nix { };
+-
+   botan = callPackage ../development/libraries/botan { };
+   botanUnstable = callPackage ../development/libraries/botan/unstable.nix { };
+ 
+@@ -4686,9 +4683,7 @@ let
+ 
+   cppunit = callPackage ../development/libraries/cppunit { };
+ 
+-  cppnetlib = callPackage ../development/libraries/cppnetlib {
+-    boost = boostHeaders;
+-  };
++  cppnetlib = callPackage ../development/libraries/cppnetlib { };
+ 
+   cracklib = callPackage ../development/libraries/cracklib { };
+ 
