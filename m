@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "michelk" <michelk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Boost Updates
-Date: Mon, 15 Sep 2014 08:35:17 +0000
-Message-ID: <4085.c55564319@nixpkgs.nixlore.dev>
-In-Reply-To: <4085@nixpkgs.nixlore.dev>
-References: <4085@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] r-rgdal/rgeos: adding gdal geos and proj as dependency
+Date: Mon, 15 Sep 2014 09:16:45 +0000
+Message-ID: <4091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4085#issuecomment-55564319
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4091
+X-GitHub-Login: michelk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-http://hydra.nixos.org/jobset/nixpkgs/pr-4085 will build this patch soon'ish.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4091
+base-commit: 5c80997ebdea1572234925fb609cd89f7e0f9c6a
