@@ -1,16 +1,15 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Ruby: Jekyll was removed, how can it be re-added?
-Date: Mon, 15 Sep 2014 14:01:41 +0000
-Message-ID: <4096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: add collectd module
+Date: Mon, 15 Sep 2014 15:49:04 +0000
+Message-ID: <4056.c55610454@nixpkgs.nixlore.dev>
+In-Reply-To: <4056@nixpkgs.nixlore.dev>
+References: <4056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4096
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4056#issuecomment-55610454
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed that jekyll was removed in 52b53dc37022210385b83af58a07e67d4d104f69 but I don't know how the ruby gem packaging works in nixpkgs. It would be great to have it back.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/4096
+@offlinehacker, pidfile option? Why would you want to have the pidfile anywhere other than /run?
