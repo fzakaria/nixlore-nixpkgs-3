@@ -1,15 +1,25 @@
-From: "ts468" <ts468@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add package: Enlightenment E19!!!!
-Date: Mon, 15 Sep 2014 21:43:13 +0000
-Message-ID: <4101.c55663712@nixpkgs.nixlore.dev>
-In-Reply-To: <4101@nixpkgs.nixlore.dev>
-References: <4101@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] update ngrok
+Date: Mon, 15 Sep 2014 21:53:58 +0000
+Message-ID: <4103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4101#issuecomment-55663712
-X-GitHub-Login: ts468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4103
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matejc, I've packed the newly released E19, based on your work for the packages of E18. That's why I kept you as maintainer, hope that's fine with you. If you don't mind I would put my name down as well. It's just that another PR request of mine is pending, in which I added myself to the list of maintainers, and I think I have to wait until that other PR is merged.
+@iElectric Here you go :)
+
+Generated via:
+
+``` bash
+go2nix --until auto --rev b7d5571aa7f12ac304b8f8286b855cc64dd9bab8 --tags release --pkg github.com/inconshreveable/ngrok --out-nix deps.nix
+```
+
+**Question:** The `go-bindata` tool, as I understand it, takes the assets and generates go code embedding the resources. Is there any reason to still invoke `cp -R assets $out`? @iElectric, could you perhaps test this without that line? (I've never used ngrok...)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4103
+base-commit: 0bfd27535f7f646dcb99963ad05bd93eb0c55b03
