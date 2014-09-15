@@ -1,15 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Boost Updates
-Date: Mon, 15 Sep 2014 18:17:21 +0000
-Message-ID: <4085.c55633467@nixpkgs.nixlore.dev>
-In-Reply-To: <4085@nixpkgs.nixlore.dev>
-References: <4085@nixpkgs.nixlore.dev>
+Subject: Case-sensitivity of package name
+Date: Mon, 15 Sep 2014 18:50:03 +0000
+Message-ID: <4099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4085#issuecomment-55633467
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4099
+X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, I've updated the branch. Let's see what Hydra does with it.
+I noticed `nix-env` is currently case-sensitive on the package name. It took me some time to notice some packages because of the presence of uppercase characters in their name.
+When no package matches a given name case-sensitively, it would be great to at least suggest case corrections, or even look for case-insensitive matches. What do you think ?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/4099
