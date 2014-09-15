@@ -1,15 +1,15 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "alicerum" <alicerum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdf2svg: PDF converter utility to SVG format
-Date: Mon, 15 Sep 2014 11:56:15 +0000
-Message-ID: <4093.merged.1410782175@nixpkgs.nixlore.dev>
-In-Reply-To: <4093@nixpkgs.nixlore.dev>
-References: <4093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Don't merge] Added mudlet-2.1
+Date: Mon, 15 Sep 2014 12:39:38 +0000
+Message-ID: <4089.c55584371@nixpkgs.nixlore.dev>
+In-Reply-To: <4089@nixpkgs.nixlore.dev>
+References: <4089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4093
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4089#issuecomment-55584371
+X-GitHub-Login: alicerum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 29109b956f1a720ed8a8789394acccd66694936a.
+Mudlet has moved to github, has already release 3.1, I will switch to it.
