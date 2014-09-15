@@ -1,29 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add overrideDerivation to makeOverridable. Closes #4017
-Date: Mon, 15 Sep 2014 17:02:52 +0000
-Message-ID: <4033.c55622242@nixpkgs.nixlore.dev>
-In-Reply-To: <4033@nixpkgs.nixlore.dev>
-References: <4033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] new package: cmst - qt gui for connman
+Date: Mon, 15 Sep 2014 19:12:01 +0000
+Message-ID: <3694.merged.1410808321@nixpkgs.nixlore.dev>
+In-Reply-To: <3694@nixpkgs.nixlore.dev>
+References: <3694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4033#issuecomment-55622242
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3694
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lethalman, Ah, I see. Thanks.
-
-Finally this works:
-
-```
-    packageOverrides = pkgs: {
-        qemu = pkgs.qemu.overrideDerivation (attrs: {
-          patches = attrs.patches ++ [ ./qemu-increase-max-serial-ports.patch ];
-        });
-    };
-```
-
-That is, there is no more "blow up" because of reference to qemu.override in all-packages.nix.
-
-+1 for merging. (And we'll have to update documentation that mentions overrideDerivation.)
+Merged into master as d05684be21fd2e7eca485bcb0a2aa7afafa823b0.
