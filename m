@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "madjar" <madjar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: add collectd module
-Date: Mon, 15 Sep 2014 15:49:04 +0000
-Message-ID: <4056.c55610454@nixpkgs.nixlore.dev>
-In-Reply-To: <4056@nixpkgs.nixlore.dev>
-References: <4056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] davmail: updated to 4.5.1
+Date: Mon, 15 Sep 2014 16:01:01 +0000
+Message-ID: <4097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4056#issuecomment-55610454
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4097
+X-GitHub-Login: madjar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@offlinehacker, pidfile option? Why would you want to have the pidfile anywhere other than /run?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4097
+base-commit: fe3c2a56c8dead02f3ab1283481f161fbc8bd55d
