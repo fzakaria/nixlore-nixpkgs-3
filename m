@@ -1,17 +1,15 @@
-From: "k0ral" <k0ral@users.noreply.github.com>
+From: "aristidb" <aristidb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Case-sensitivity of package name
-Date: Mon, 15 Sep 2014 18:50:03 +0000
-Message-ID: <4099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Bumped version of sublime3
+Date: Mon, 15 Sep 2014 19:01:57 +0000
+Message-ID: <4083.merged.1410807717@nixpkgs.nixlore.dev>
+In-Reply-To: <4083@nixpkgs.nixlore.dev>
+References: <4083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4099
-X-GitHub-Login: k0ral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4083
+X-GitHub-Login: aristidb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed `nix-env` is currently case-sensitive on the package name. It took me some time to notice some packages because of the presence of uppercase characters in their name.
-When no package matches a given name case-sensitively, it would be great to at least suggest case corrections, or even look for case-insensitive matches. What do you think ?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/4099
+Merged into master as 490dc64347bd94c43ba5684e7d701e8f744ac383.
