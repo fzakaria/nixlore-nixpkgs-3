@@ -1,15 +1,19 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "rbvermaa" <rbvermaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Add new package openbox-menu: Dynamic XDG menu generator for Openbox
-Date: Mon, 15 Sep 2014 10:30:59 +0000
-Message-ID: <4050.closed.1410777059@nixpkgs.nixlore.dev>
-In-Reply-To: <4050@nixpkgs.nixlore.dev>
-References: <4050@nixpkgs.nixlore.dev>
+Subject: Re: NixOS Azure image
+Date: Mon, 15 Sep 2014 12:05:09 +0000
+Message-ID: <3986.c55581264@nixpkgs.nixlore.dev>
+In-Reply-To: <3986@nixpkgs.nixlore.dev>
+References: <3986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4050
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3986#issuecomment-55581264
+X-GitHub-Login: rbvermaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@wmertens See my latest comment. Also, the image build function currently needs to have a ssh-pub-key in the NIX_PATH, which hardcodes the SSH public key for root.
+
+The metadata 'cdrom' is mounted at /metadata. Next step should be to parse the info there and process SSH public key that is passed to the instance, and make it appear in /root/.ssh/authorized_keys. This would eliminate the need to hardcode the SSH public key in the image.
+
+Then we need to figure out why the machine does not get into 'running' state, which seems to prevent the Azure firewall from applying the firewall rules. They seem to be passing some API endpoint address via 'option 245' in DHCP (https://github.com/Azure/WALinuxAgent/blob/2.0/waagent#L4094), which is then used to pass some status information to the API. This is done in the agent somewhere I think.
