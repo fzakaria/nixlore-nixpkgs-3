@@ -1,24 +1,48 @@
 From: "aristidb" <aristidb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Allow nat to leverage the firewall unit if available
-Date: Tue, 16 Sep 2014 06:03:53 +0000
-Message-ID: <4111.c55699287@nixpkgs.nixlore.dev>
-In-Reply-To: <4111@nixpkgs.nixlore.dev>
-References: <4111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-prefetch-* and fetch* improvements
+Date: Tue, 16 Sep 2014 06:05:52 +0000
+Message-ID: <4107.c55699401@nixpkgs.nixlore.dev>
+In-Reply-To: <4107@nixpkgs.nixlore.dev>
+References: <4107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4111#issuecomment-55699287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4107#issuecomment-55699401
 X-GitHub-Login: aristidb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you merge them a minute after creating them, there's little point in
-creating PRs. Nobody looks at closed PRs.
-Am 16.09.2014 06:33 schrieb "William A. Kennington III" <
-notifications@github.com>:
+Why did you disable the cert checking?
+Am 16.09.2014 04:43 schrieb "Charles Strahan" notifications@github.com:
 
-> Merged #4111 https://github.com/NixOS/nixpkgs/pull/4111.
->
+> - nix-prefetch-hg:
+>   - disable SSL cert checking via --insecure flag
+>     - nix-prefetch-git:
+>   - disable SSL cert checking via GIT_SSL_NO_VERIFY=true
+>   - print hash in base32 by default
+> 
+> ---
+> 
+> You can merge this Pull Request by running
+> 
+>   git pull https://github.com/cstrahan/nixpkgs fetcher-improvements
+> 
+> Or view, comment on, or merge it at:
+> 
+>   https://github.com/NixOS/nixpkgs/pull/4107
+> Commit Summary
+> - nix-prefetch-\* and fetch\* improvements
+> 
+> File Changes
+> - _M_ pkgs/build-support/fetchgit/nix-prefetch-git
+>   https://github.com/NixOS/nixpkgs/pull/4107/files#diff-0 (5)
+> - _M_ pkgs/build-support/fetchhg/nix-prefetch-hg
+>   https://github.com/NixOS/nixpkgs/pull/4107/files#diff-1 (2)
+> 
+> Patch Links:
+> - https://github.com/NixOS/nixpkgs/pull/4107.patch
+> - https://github.com/NixOS/nixpkgs/pull/4107.diff
+> 
 > —
 > Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/pull/4111#event-165851972.
+> https://github.com/NixOS/nixpkgs/pull/4107.
