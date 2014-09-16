@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-prefetch-* and fetch* improvements
-Date: Tue, 16 Sep 2014 19:13:09 +0000
-Message-ID: <4107.c55797514@nixpkgs.nixlore.dev>
-In-Reply-To: <4107@nixpkgs.nixlore.dev>
-References: <4107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/firewall: Cleanup in case reload fails
+Date: Tue, 16 Sep 2014 19:32:01 +0000
+Message-ID: <4114.c55800396@nixpkgs.nixlore.dev>
+In-Reply-To: <4114@nixpkgs.nixlore.dev>
+References: <4114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4107#issuecomment-55797514
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4114#issuecomment-55800396
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, may projects release signature files, but I haven't found a nice way of using them yet, because one _only_ wants to check the signature when updating the hash, not during regular build.
+Moving it into it's own script is the solution I came up with. Currently
+out at lunch so I'll post it soon.
+On Sep 16, 2014 12:12 PM, "lethalman" notifications@github.com wrote:
+
+> @wkennington https://github.com/wkennington sorry I deleted the message
+> because I wrongly saw this PR as being merged.
+> 
+> Maybe OnFailure? Alternatively, move ${script} into its own script, and
+> handle its success in the reload.
+> 
+> —
+> Reply to this email directly or view it on GitHub
+> https://github.com/NixOS/nixpkgs/pull/4114#issuecomment-55797464.
