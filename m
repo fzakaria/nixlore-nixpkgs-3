@@ -1,21 +1,19 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ant: missing dependency on JRE, needed at runtime
-Date: Tue, 16 Sep 2014 10:03:43 +0000
-Message-ID: <4105.c55721628@nixpkgs.nixlore.dev>
-In-Reply-To: <4105@nixpkgs.nixlore.dev>
-References: <4105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-prefetch-* and fetch* improvements
+Date: Tue, 16 Sep 2014 11:17:16 +0000
+Message-ID: <4107.c55728089@nixpkgs.nixlore.dev>
+In-Reply-To: <4107@nixpkgs.nixlore.dev>
+References: <4107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4105#issuecomment-55721628
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4107#issuecomment-55728089
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It works for me:
+fetch\* also shouldn't be disabled since they're giving hints about the right checksum (that might be used to populate sha256sum).
 
-```
-$ nix-shell -p openjdk ant
-[nix-shell:~]$ ant -version
-Apache Ant(TM) version 1.9.3 compiled on December 23 2013
-```
+Also, this is not how certificates are supposed to work. If certificate is self signed, you tell git to use correct CA.
+
+See http://stackoverflow.com/questions/9072376/configure-git-to-accept-a-particular-self-signed-server-certificate-for-a-partic
