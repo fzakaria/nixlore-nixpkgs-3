@@ -1,16 +1,15 @@
-From: "ibeex" <ibeex@users.noreply.github.com>
+From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: add Darwin as supported platform for ffmpeg 2.x.nix
-Date: Tue, 16 Sep 2014 12:53:52 +0000
-Message-ID: <4117@nixpkgs.nixlore.dev>
+Subject: Re: Ruby: Jekyll was removed, how can it be re-added?
+Date: Tue, 16 Sep 2014 13:31:53 +0000
+Message-ID: <4096.closed.1410874313@nixpkgs.nixlore.dev>
+In-Reply-To: <4096@nixpkgs.nixlore.dev>
+References: <4096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4117
-X-GitHub-Login: ibeex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4096
+X-GitHub-Login: cillianderoiste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tred to add Darwin as suported platform, but then it breaks builidng wayland-1.5.0 since it is also not supported, it looks like libva is calling darwin. I seen that homebrew dot use libva.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/4117
+Closed.
