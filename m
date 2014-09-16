@@ -1,19 +1,18 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "madjar" <madjar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-prefetch-* and fetch* improvements
-Date: Tue, 16 Sep 2014 11:17:16 +0000
-Message-ID: <4107.c55728089@nixpkgs.nixlore.dev>
-In-Reply-To: <4107@nixpkgs.nixlore.dev>
-References: <4107@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rustc: fixed build after 7068828389390dca066fb1062bd27148d49339d4
+Date: Tue, 16 Sep 2014 11:54:22 +0000
+Message-ID: <4115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4107#issuecomment-55728089
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4115
+X-GitHub-Login: madjar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fetch\* also shouldn't be disabled since they're giving hints about the right checksum (that might be used to populate sha256sum).
+That commit changed the patch to work for the new HEAD, but that new
+patch breaks 0.11. I made two patch for the two versions.
 
-Also, this is not how certificates are supposed to work. If certificate is self signed, you tell git to use correct CA.
-
-See http://stackoverflow.com/questions/9072376/configure-git-to-accept-a-particular-self-signed-server-certificate-for-a-partic
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4115
+base-commit: 9bd66b24d9d0afbc2b9f96011e1dcdb03dd01563
