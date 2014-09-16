@@ -1,15 +1,16 @@
-From: "ocharles" <ocharles@users.noreply.github.com>
+From: "ibeex" <ibeex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add haskell-lens-family{,-th}
-Date: Tue, 16 Sep 2014 12:51:43 +0000
-Message-ID: <4116.merged.1410871903@nixpkgs.nixlore.dev>
-In-Reply-To: <4116@nixpkgs.nixlore.dev>
-References: <4116@nixpkgs.nixlore.dev>
+Subject: add Darwin as supported platform for ffmpeg 2.x.nix
+Date: Tue, 16 Sep 2014 12:53:52 +0000
+Message-ID: <4117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4116
-X-GitHub-Login: ocharles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4117
+X-GitHub-Login: ibeex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8384166ccda1e75a1c66b1e3bc9565b06d44e773.
+I tred to add Darwin as suported platform, but then it breaks builidng wayland-1.5.0 since it is also not supported, it looks like libva is calling darwin. I seen that homebrew dot use libva.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/4117
