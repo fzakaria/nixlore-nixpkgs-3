@@ -1,17 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/firewall: Cleanup in case reload fails
-Date: Tue, 16 Sep 2014 19:12:47 +0000
-Message-ID: <4114.c55797464@nixpkgs.nixlore.dev>
-In-Reply-To: <4114@nixpkgs.nixlore.dev>
-References: <4114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-prefetch-* and fetch* improvements
+Date: Tue, 16 Sep 2014 19:13:09 +0000
+Message-ID: <4107.c55797514@nixpkgs.nixlore.dev>
+In-Reply-To: <4107@nixpkgs.nixlore.dev>
+References: <4107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4114#issuecomment-55797464
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4107#issuecomment-55797514
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wkennington sorry I deleted the message because I wrongly saw this PR as being merged. Didn't mean to be harsh without any reason.
-
-Maybe OnFailure? Alternatively as you said move `${script}` into its own script, and handle its success in the reload.
+BTW, may projects release signature files, but I haven't found a nice way of using them yet, because one _only_ wants to check the signature when updating the hash, not during regular build.
