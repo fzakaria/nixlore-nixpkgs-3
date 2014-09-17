@@ -1,15 +1,18 @@
-From: "aycanirican" <aycanirican@users.noreply.github.com>
+From: "robberer" <robberer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: introduced ShellCheck.
-Date: Wed, 17 Sep 2014 09:03:24 +0000
-Message-ID: <4126.merged.1410944604@nixpkgs.nixlore.dev>
-In-Reply-To: <4126@nixpkgs.nixlore.dev>
-References: <4126@nixpkgs.nixlore.dev>
+Subject: haskell-parsec-ghc7.8.3-3.1.6-shared is broken on x86_64 GNU/Linux
+Date: Wed, 17 Sep 2014 09:05:46 +0000
+Message-ID: <4127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4126
-X-GitHub-Login: aycanirican
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4127
+X-GitHub-Login: robberer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb2374a2697c37a295309d9674469e1b9430c1b3.
+since a few days i can't do a "rebuild switch" with nixpkgs master checkout. I get errors regarding haskell-parsec-ghc7.8.3-3.1.6-shared.
+
+see: http://nixpaste.noip.me/raw/s2pVgOdA
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/4127
