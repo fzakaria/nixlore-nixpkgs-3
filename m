@@ -1,15 +1,15 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: introduced ShellCheck.
-Date: Wed, 17 Sep 2014 22:47:38 +0000
-Message-ID: <4126.c55972766@nixpkgs.nixlore.dev>
-In-Reply-To: <4126@nixpkgs.nixlore.dev>
-References: <4126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fixes coq-8.3: requires OCaml 3.12 and lablgtk 2.14
+Date: Wed, 17 Sep 2014 22:56:09 +0000
+Message-ID: <4133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4126#issuecomment-55972766
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4133
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see `cabal2nix` can't handle OtherLicense. You still should have modified `meta` by hand at that point and sent a PR to `cabal2nix`…
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4133
+base-commit: 55d5747a9021b8d0965263707b141321475e56a3
