@@ -1,15 +1,15 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "ellis" <ellis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] LASzip: initial expression
-Date: Wed, 17 Sep 2014 13:48:21 +0000
-Message-ID: <4128.c55895570@nixpkgs.nixlore.dev>
-In-Reply-To: <4128@nixpkgs.nixlore.dev>
-References: <4128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] New package: git-remote-gcrypt.
+Date: Wed, 17 Sep 2014 14:14:59 +0000
+Message-ID: <4100.c55899411@nixpkgs.nixlore.dev>
+In-Reply-To: <4100@nixpkgs.nixlore.dev>
+References: <4100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4128#issuecomment-55895570
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4100#issuecomment-55899411
+X-GitHub-Login: ellis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you add yourself as maintainer?
+cillianderoiste, please see updated patch.
