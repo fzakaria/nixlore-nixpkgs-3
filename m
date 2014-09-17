@@ -1,18 +1,15 @@
-From: "robberer" <robberer@users.noreply.github.com>
+From: "rbvermaa" <rbvermaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: haskell-parsec-ghc7.8.3-3.1.6-shared is broken on x86_64 GNU/Linux
-Date: Wed, 17 Sep 2014 09:05:46 +0000
-Message-ID: <4127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] New packages: pam_mount and libHX
+Date: Wed, 17 Sep 2014 11:15:22 +0000
+Message-ID: <4092.merged.1410952522@nixpkgs.nixlore.dev>
+In-Reply-To: <4092@nixpkgs.nixlore.dev>
+References: <4092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4127
-X-GitHub-Login: robberer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4092
+X-GitHub-Login: rbvermaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-since a few days i can't do a "rebuild switch" with nixpkgs master checkout. I get errors regarding haskell-parsec-ghc7.8.3-3.1.6-shared.
-
-see: http://nixpaste.noip.me/raw/s2pVgOdA
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/4127
+Merged into master as f7f95805455a13e01f07f1b64ac24579c83ee88e.
