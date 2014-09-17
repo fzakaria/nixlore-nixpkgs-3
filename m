@@ -1,21 +1,17 @@
 From: "madjar" <madjar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Upgraded glances package to v2.1, and packaged its dependencies.
-Date: Wed, 17 Sep 2014 11:33:09 +0000
-Message-ID: <4124.c55881233@nixpkgs.nixlore.dev>
-In-Reply-To: <4124@nixpkgs.nixlore.dev>
-References: <4124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargoSnapshot: Add package
+Date: Wed, 17 Sep 2014 11:41:27 +0000
+Message-ID: <4074.c55881931@nixpkgs.nixlore.dev>
+In-Reply-To: <4074@nixpkgs.nixlore.dev>
+References: <4074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4124#issuecomment-55881233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4074#issuecomment-55881931
 X-GitHub-Login: madjar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi there
+Just tried it, and cargoSnapshot works perfectly.
 
-Just tested it, and it works for python 27, 33 and 34, but not for pypy.
-
-Maybe you could add "disabled = isPyPy;" to the expression. Alternatively, you could extract glances from python-packages.nix to its own file, as it is not very useful to have it with more than one interpreter.
-
-Also, it looks like 2.1.0 was just release (https://github.com/nicolargo/glances/releases/tag/v2.1), maybe you'd like to upgrade to that one ?
+I'll have to try to create cargo2nix some day. What approach would you take for that : take the Cargo.lock file and generate a nix file with fetchgit and some hacks, or make some fetchcargo nix directive using the new "cargo fetch" command ?
