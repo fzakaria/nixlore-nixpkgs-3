@@ -1,15 +1,15 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargoSnapshot: Add package
-Date: Wed, 17 Sep 2014 23:18:28 +0000
-Message-ID: <4074.c55975492@nixpkgs.nixlore.dev>
-In-Reply-To: <4074@nixpkgs.nixlore.dev>
-References: <4074@nixpkgs.nixlore.dev>
+Subject: Re: ant: missing dependency on JRE, needed at runtime
+Date: Thu, 18 Sep 2014 01:00:14 +0000
+Message-ID: <4105.c55982710@nixpkgs.nixlore.dev>
+In-Reply-To: <4105@nixpkgs.nixlore.dev>
+References: <4105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4074#issuecomment-55975492
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4105#issuecomment-55982710
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, in terms of implementing cargo2nix, it would be great if we could implement it in Rust itself, so that we could use Cargo as a library, as I think that would be more reliable... but I guess that's up to whoever ends up implementing the command :)
+Anyway, I'm not really sure what to do here, because I need `ant`. Would you oppose me making a pull request with a more conventional dependency on the JRE? My main concern is that I don't really understand the use cases you had that warranted today's weird set-up. I'm happy to do the naive thing though and see.
