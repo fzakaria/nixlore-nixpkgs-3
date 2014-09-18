@@ -1,91 +1,125 @@
 From: "Nikolay Amiantov" <nikoamia@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] libbluray: adopt and update the package to meet cmplayer's requirements
-Date: Thu, 18 Sep 2014 01:46:47 +0000
-Message-ID: <4134.patch.ab56d9c3441d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] cmplayer: add package
+Date: Thu, 18 Sep 2014 01:46:48 +0000
+Message-ID: <4134.patch.e81589e2c1bd@nixpkgs.nixlore.dev>
 In-Reply-To: <4134@nixpkgs.nixlore.dev>
 References: <4134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4134/commits/ab56d9c3441dbc935908c61e69a95c6af6e5b687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4134/commits/e81589e2c1bd0a983ba0b45540e352905307e1c4
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libbluray/default.nix           | 52 +++++++++++--------
- 1 file changed, 31 insertions(+), 21 deletions(-)
+ pkgs/applications/video/cmplayer/default.nix | 84 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  4 +
+ 2 files changed, 88 insertions(+)
+ create mode 100644 pkgs/applications/video/cmplayer/default.nix
 
-diff --git a/pkgs/development/libraries/libbluray/default.nix b/pkgs/development/libraries/libbluray/default.nix
-index f0eea80e89d2..34352484738c 100644
---- a/pkgs/development/libraries/libbluray/default.nix
-+++ b/pkgs/development/libraries/libbluray/default.nix
-@@ -1,37 +1,47 @@
--{stdenv, fetchgit, autoconf, automake, libtool, libaacs ? null, jdk ? null, ant ? null, withAACS ? false}:
-+{ stdenv, fetchurl, pkgconfig
-+, withAACS ? false, libaacs ? null, jdk ? null, ant ? null
-+, withMetadata ? true, libxml2 ? null
-+, withFonts ? true, freetype ? null
+diff --git a/pkgs/applications/video/cmplayer/default.nix b/pkgs/applications/video/cmplayer/default.nix
+new file mode 100644
+index 000000000000..3acb66089f96
+--- /dev/null
++++ b/pkgs/applications/video/cmplayer/default.nix
+@@ -0,0 +1,84 @@
++{ stdenv, fetchurl, fetchpatch, pkgconfig, python2, perl
++, libX11, libxcb, qt5, mesa
++, ffmpeg
++, libchardet
++, mpg123
++, libass
++, libdvdread
++, libdvdnav
++, icu
++, libquvi
++, alsaLib
++, libvdpau, libva
++, libbluray
++, jackSupport ? false, jack ? null
++, portaudioSupport ? false, portaudio ? null
++, pulseSupport ? true, pulseaudio ? null
++, cddaSupport ? false, libcdda ? null
 +}:
- 
- assert withAACS -> jdk != null && ant != null && libaacs != null;
-+assert withMetadata -> libxml2 != null;
-+assert withFonts -> freetype != null;
- 
- # Info on how to use:
- # https://wiki.archlinux.org/index.php/BluRay
- 
--let baseName = "libbluray";
--    version  = "0.2.1";
++
++assert jackSupport -> jack != null;
++assert portaudioSupport -> portaudio != null;
++assert pulseSupport -> pulseaudio != null;
++assert cddaSupport -> libcdda != null;
++
 +stdenv.mkDerivation rec {
-+  baseName = "libbluray";
-+  version  = "0.6.0";
-+  name = "${baseName}-${version}";
- 
--in
--
--stdenv.mkDerivation {
--  name = "${baseName}-${version}p1";
--
--  src = fetchgit {
--    url = git://git.videolan.org/libbluray.git;
--    rev = "3b9a9f044644a6abe9cb09377f714ded9fdd6c87";
--    sha256 = "551b623e76c2dba44b5490fb42ccdc491b28cd42841de28237b8edbed0f0711c";
++  name = "cmplayer-${version}";
++  version = "0.8.16";
++
 +  src = fetchurl {
-+    url = "ftp://ftp.videolan.org/pub/videolan/${baseName}/${version}/${name}.tar.bz2";
-+    sha256 = "0zsk16p7rxwbyizm87i7x2fcy3gwjfnlfd2gi2n17fv6gajvsyv2";
-   };
- 
--  nativeBuildInputs = [autoconf automake libtool];
--  buildInputs = stdenv.lib.optionals withAACS [jdk ant libaacs];
--  NIX_LDFLAGS = stdenv.lib.optionalString withAACS "-laacs";
-+  nativeBuildInputs = with stdenv.lib;
-+                      [pkgconfig]
-+                      ++ optional withAACS ant
-+                      ;
- 
--  preConfigure = "./bootstrap";
--  configureFlags = ["--disable-static"] ++ stdenv.lib.optionals withAACS ["--enable-bdjava" "--with-jdk=${jdk}"];
-+  buildInputs =  with stdenv.lib;
-+                 optionals withAACS [jdk libaacs]
-+              ++ optional withMetadata libxml2
-+              ++ optional withFonts freetype
-+              ;
- 
--  # From Handbrake
--  patches = [ ./A01-filter-dup.patch ];
-+  configureFlags =  with stdenv.lib;
-+                    optionals withAACS ["--enable-bdjava" "--with-jdk=${jdk}"]
-+                 ++ optional (! withMetadata) "--without-libxml2"
-+                 ++ optional (! withFonts) "--without-freetype"
-+                 ;
- 
--  meta = {
++    url = "https://github.com/xylosper/cmplayer/releases/download/v${version}/${name}-source.tar.gz";
++    sha256 = "1yppp0jbq3mwa7vq4sjmm2lsqnfcv4n7cjap50gc2bavq7qynr85";
++  };
++
++  patches = [ (fetchpatch {
++                url = "https://github.com/xylosper/cmplayer/commit/f6de1c7537dc3a0b4c9d69a63653c9bb4af26948.patch";
++                sha256 = "09ss9bm9z29nqzvdw6a1wv572fl64af1qv55h0wicr6vp0v491h9";
++              })
++            ];
++
++  buildInputs = with stdenv.lib;
++                [ libX11 libxcb qt5 mesa
++                  ffmpeg
++                  libchardet
++                  mpg123
++                  libass
++                  libdvdread
++                  libdvdnav
++                  icu
++                  libquvi
++                  alsaLib
++                  libvdpau
++                  libva
++                  libbluray
++                ]
++                ++ optional jackSupport jack
++                ++ optional portaudioSupport portaudio
++                ++ optional pulseSupport pulseaudio
++                ++ optional cddaSupport libcdda
++                ;
++
++  preConfigure = "patchShebangs ./configure";
++
++  configureFlags = with stdenv.lib;
++                   [ "--qmake=qmake" ]
++                   ++ optional jackSupport "--enable-jack"
++                   ++ optional portaudioSupport "--enable-portaudio"
++                   ++ optional pulseSupport "--enable-pulseaudio"
++                   ++ optional cddaSupport "--enable-cdda"
++                   ;
++
++  preBuild = "patchShebangs ./build-mpv";
++
++  nativeBuildInputs = [ pkgconfig python2 perl ];
++
++  enableParallelBuilding = true;
++
 +  meta = with stdenv.lib; {
-     homepage = http://www.videolan.org/developers/libbluray.html;
-     description = "Library to access Blu-Ray disks for video playback";
--    license = stdenv.lib.licenses.lgpl21;
-+    license = licenses.lgpl21;
++    description = "Powerful and easy-to-use multimedia player";
++    homepage = http://cmplayer.github.io;
++    license = licenses.gpl2Plus;
 +    maintainers = [ maintainers.abbradar ];
-   };
- }
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c12dff9825ea..e5cd7c4eadbb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8522,6 +8522,10 @@ let
+ 
+   clipit = callPackage ../applications/misc/clipit { };
+ 
++  cmplayer = callPackage ../applications/video/cmplayer {
++    pulseSupport = config.pulseaudio or false;
++  };
++
+   cmus = callPackage ../applications/audio/cmus { };
+ 
+   compiz = callPackage ../applications/window-managers/compiz {
