@@ -1,30 +1,31 @@
 From: "Longrin Wischnewski" <robberer@freakmail.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] clamav: add myself to lib.maintainers
-Date: Thu, 18 Sep 2014 06:18:26 +0000
-Message-ID: <4136.patch.960fdf0f2eda@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] clamav: add myself as a maintainer
+Date: Thu, 18 Sep 2014 06:18:27 +0000
+Message-ID: <4136.patch.14b2b311138e@nixpkgs.nixlore.dev>
 In-Reply-To: <4136@nixpkgs.nixlore.dev>
 References: <4136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4136/commits/960fdf0f2eda40d137375f6680a5f106123512fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4136/commits/14b2b311138efb9854cdf0e65b9cf9480ee6b0a4
 X-GitHub-Login: robberer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/maintainers.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/tools/security/clamav/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index 1cbef21daeff..881a22e92df4 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -103,6 +103,7 @@
-   relrod = "Ricky Elrod <ricky@elrod.me>";
-   rickynils = "Rickard Nilsson <rickynils@gmail.com>";
-   rob = "Rob Vermaas <rob.vermaas@gmail.com>";
-+  robberer = "Longrin Wischnewski <robberer@freakmail.de>"
-   roconnor = "Russell O'Connor <roconnor@theorem.ca>";
-   roelof = "Roelof Wobben <rwobben@hotmail.com>";
-   romildo = "José Romildo Malaquias <malaquias@gmail.com>";
+diff --git a/pkgs/tools/security/clamav/default.nix b/pkgs/tools/security/clamav/default.nix
+index f5c4a4e9b4e6..7dc13b3d11b2 100644
+--- a/pkgs/tools/security/clamav/default.nix
++++ b/pkgs/tools/security/clamav/default.nix
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+     homepage = http://www.clamav.net;
+     description = "Antivirus engine designed for detecting Trojans, viruses, malware and other malicious threats";
+     license = licenses.gpl2;
+-    maintainers = [ maintainers.phreedom ];
++    maintainers = [ maintainers.phreedom maintainers.robberer ];
+     platforms = platforms.linux;
+   };
+ }
