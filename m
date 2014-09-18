@@ -1,25 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] locate: Use systemd timer instead of cron
-Date: Wed, 17 Sep 2014 10:36:26 +0000
-Message-ID: <2758.c55876324@nixpkgs.nixlore.dev>
-In-Reply-To: <2758@nixpkgs.nixlore.dev>
-References: <2758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add gulp node package.
+Date: Thu, 18 Sep 2014 10:32:28 +0000
+Message-ID: <2881.c56021434@nixpkgs.nixlore.dev>
+In-Reply-To: <2881@nixpkgs.nixlore.dev>
+References: <2881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2758#issuecomment-55876324
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2881#issuecomment-56021434
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will address this shortly.
-
-Wout.
-On Sep 16, 2014 8:45 PM, "Vladimír Čunát" notifications@github.com wrote:
-
-> My understanding: this implementation would lose some versatility, so it
-> should be changed (systemd itself reportedly allows enough versatility).
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/pull/2758#issuecomment-55793048.
+@drozv  Does it work now?
