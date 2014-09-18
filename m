@@ -1,15 +1,15 @@
-From: "alicerum" <alicerum@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Added mudlet-3.0
-Date: Thu, 18 Sep 2014 11:09:37 +0000
-Message-ID: <4095.c56024443@nixpkgs.nixlore.dev>
-In-Reply-To: <4095@nixpkgs.nixlore.dev>
-References: <4095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add package: Enlightenment E19!!!!
+Date: Thu, 18 Sep 2014 11:21:29 +0000
+Message-ID: <4101.c56025389@nixpkgs.nixlore.dev>
+In-Reply-To: <4101@nixpkgs.nixlore.dev>
+References: <4101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4095#issuecomment-56024443
-X-GitHub-Login: alicerum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4101#issuecomment-56025389
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello? :)
+One build failure: http://hydra.nixos.org/build/14268593
