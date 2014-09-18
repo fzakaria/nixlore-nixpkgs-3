@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "keepnote: add myself as a maintainer"
-Date: Thu, 18 Sep 2014 08:45:03 +0000
-Message-ID: <4139.merged.1411029903@nixpkgs.nixlore.dev>
-In-Reply-To: <4139@nixpkgs.nixlore.dev>
-References: <4139@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] #ewemoa assisted me to add the libcouchbase library
+Date: Thu, 18 Sep 2014 09:22:45 +0000
+Message-ID: <4140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4139
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4140
+X-GitHub-Login: sjmackenzie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8206870894124bca941599bd1989ce18dd1f6f71.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4140
+base-commit: 05e2859ab60dfd604a1ad26d92c5cb4e3de0191a
