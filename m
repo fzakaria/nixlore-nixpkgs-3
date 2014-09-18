@@ -1,15 +1,15 @@
-From: "k0ral" <k0ral@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Upgraded glances package to v2.1, and packaged its dependencies.
-Date: Thu, 18 Sep 2014 21:14:30 +0000
-Message-ID: <4124.c56104244@nixpkgs.nixlore.dev>
-In-Reply-To: <4124@nixpkgs.nixlore.dev>
-References: <4124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Added termite package and updated vte to be compatible.
+Date: Thu, 18 Sep 2014 21:15:32 +0000
+Message-ID: <4154.c56104386@nixpkgs.nixlore.dev>
+In-Reply-To: <4154@nixpkgs.nixlore.dev>
+References: <4154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4124#issuecomment-56104244
-X-GitHub-Login: k0ral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4154#issuecomment-56104386
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've disabled the package for `pypy`, as you suggested.
+I wouldn't bump vte in gnome 3.10. Also consider gnome 3.10 will be dropped. I suggest you to force vte to be the one of gnome 3.12 for your derivation.
