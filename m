@@ -1,18 +1,24 @@
-From: "Shados" <Shados@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/{firewall,nat}: Standardize around an iptables-restore / nftables solution
-Date: Thu, 18 Sep 2014 23:41:51 +0000
-Message-ID: <4155.c56118881@nixpkgs.nixlore.dev>
-In-Reply-To: <4155@nixpkgs.nixlore.dev>
-References: <4155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add "cmplayer" package and dependencies
+Date: Thu, 18 Sep 2014 23:50:40 +0000
+Message-ID: <4134.c56119596@nixpkgs.nixlore.dev>
+In-Reply-To: <4134@nixpkgs.nixlore.dev>
+References: <4134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4155#issuecomment-56118881
-X-GitHub-Login: Shados
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4134#issuecomment-56119596
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lethalman I kind of like that the modules' naming in this case is more semantic rather than specifying the technologies involved, especially because it does mean they won't need to be arbitrarily renamed if the backend is changed. 
-OTOH, having them be named after the technology does mean you can keep around multiple backends simultaneously, which could I guess be useful for transitioning between them.
+I'll fix a whitespace, but I can't reproduce a different hash.
 
-Also, keep in mind you can call iptables-restore just once from just one service but still have the configuration be spread across multiple modules if that provides for a cleaner interface.
+```
+% nix-prefetch-url https://github.com/xylosper/cmplayer/commit/f6de1c7537dc3a0b4c9d69a63653c9bb4af26948.patch
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   870    0   870    0     0   1300      0 --:--:-- --:--:-- --:--:--  1312
+path is ‘/nix/store/b1chkppapm3ps2bgzs80j55qpcxlk3kc-f6de1c7537dc3a0b4c9d69a63653c9bb4af26948.patch’
+09ss9bm9z29nqzvdw6a1wv572fl64af1qv55h0wicr6vp0v491h9
+```
