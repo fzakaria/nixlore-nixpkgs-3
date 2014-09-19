@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add recursive directory substitution support to substituteAll
-Date: Fri, 19 Sep 2014 22:57:57 +0000
-Message-ID: <4145.c56246287@nixpkgs.nixlore.dev>
-In-Reply-To: <4145@nixpkgs.nixlore.dev>
-References: <4145@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Upgraded youtube-dl to v2014.09.19
+Date: Fri, 19 Sep 2014 23:59:21 +0000
+Message-ID: <4176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4145#issuecomment-56246287
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4176
+X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removed `echo`s left after experimenting.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4176
+base-commit: 0001e4819e26046accfb49059a6624679643ebb1
