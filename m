@@ -1,54 +1,77 @@
 From: "wyvie" <elijahrum@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] Refactored to use callPackage right
-Date: Fri, 19 Sep 2014 20:14:05 +0000
-Message-ID: <4173.patch.ab98629fc937@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] Added description to languages-support.xml
+Date: Fri, 19 Sep 2014 20:14:06 +0000
+Message-ID: <4173.patch.3cd44b39a387@nixpkgs.nixlore.dev>
 In-Reply-To: <4173@nixpkgs.nixlore.dev>
 References: <4173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4173/commits/ab98629fc93712c2f0d2d1dc3bc8c0a30ec2fbf3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4173/commits/3cd44b39a3875104d974bff770bddef844bc10ee
 X-GitHub-Login: alicerum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 ++--
- pkgs/top-level/lua-packages.nix | 5 +----
- 2 files changed, 3 insertions(+), 6 deletions(-)
+ doc/language-support.xml | 48 ++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 48 insertions(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f51030b20a44..57decd1f300e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3729,9 +3729,9 @@ let
-   lua5 = lua5_2_compat;
-   lua = lua5;
+diff --git a/doc/language-support.xml b/doc/language-support.xml
+index e7ffa8af1183..79b56c572d69 100644
+--- a/doc/language-support.xml
++++ b/doc/language-support.xml
+@@ -330,6 +330,54 @@ Runtime) instead of the OpenJRE.</para>
+ </section>
  
--  lua51Packages = recurseIntoAttrs (callPackage ./lua-packages.nix pkgs lua5_1);
-+  lua51Packages = recurseIntoAttrs (callPackage ./lua-packages.nix { lua = lua5_1; });
  
--  lua52Packages = recurseIntoAttrs (callPackage ./lua-packages.nix pkgs lua5_2);
-+  lua52Packages = recurseIntoAttrs (callPackage ./lua-packages.nix { lua = lua5_2; });
++<section xml:id="ssec-language-lua"><title>Lua</title>
++
++<para>
++  Lua packages are built by the <varname>buildLuaPackage</varname> function.  This function is
++  implemented
++  in <link xlink:href="https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/lua-modules/generic/default.nix">
++  <filename>pkgs/development/lua-modules/generic/default.nix</filename></link>
++  and works similarly to <varname>buildPerlPackage</varname>. (See
++  <xref linkend="ssec-language-perl"/> for details.)
++</para>
++
++<para>
++  Lua packages are defined
++  in <link xlink:href="https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/lua-packages.nix"><filename>pkgs/top-level/lua-packages.nix</filename></link>.
++  Most of them are simple. For example:
++
++  <programlisting>
++fileSystem = buildLuaPackage {
++  name = "filesystem-1.6.2";
++  src = fetchurl {
++    url = "https://github.com/keplerproject/luafilesystem/archive/v1_6_2.tar.gz";
++    sha256 = "1n8qdwa20ypbrny99vhkmx8q04zd2jjycdb5196xdhgvqzk10abz";
++  };  
++  meta = {
++    homepage = "https://github.com/keplerproject/luafilesystem";
++    hydraPlatforms = stdenv.lib.platforms.linux;
++    maintainers = with maintainers; [ flosse ];
++  };
++};
++  </programlisting>
++</para>
++
++<para>
++  Though, more complicated package should be placed in a seperate file in 
++  <link
++  xlink:href="https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/lua-modules"><filename>pkgs/development/lua-modules</filename></link>.
++</para>
++<para>
++  Lua packages accept additional parameter <varname>disabled</varname>, which defines
++  the condition of disabling package from luaPackages. For example, if package has
++  <varname>disabled</varname> assigned to <literal>lua.luaversion != "5.1"</literal>,
++  it will not be included in any luaPackages except lua51Packages, making it
++  only be built for lua 5.1.
++</para>
++
++</section>
++
++
+ <!--
+ <section><title>Haskell</title>
  
-   luaPackages = lua52Packages;
- 
-diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
-index 83db0bfb5aeb..88216413576a 100644
---- a/pkgs/top-level/lua-packages.nix
-+++ b/pkgs/top-level/lua-packages.nix
-@@ -5,13 +5,10 @@
-    for each package in a separate file: the call to the function would
-    be almost as must code as the function itself. */
- 
--pkgs:
--lua:
-+{fetchurl, stdenv, lua}:
- 
- let self = _self; _self = with self; {
- 
--  inherit (pkgs) fetchurl stdenv;
--
-   inherit (stdenv.lib) maintainers;
- 
-   #define build lua package function
