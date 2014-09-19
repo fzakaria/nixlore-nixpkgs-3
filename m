@@ -1,15 +1,15 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Adding roxterm package.
-Date: Fri, 19 Sep 2014 15:53:53 +0000
-Message-ID: <4167.merged.1411142033@nixpkgs.nixlore.dev>
-In-Reply-To: <4167@nixpkgs.nixlore.dev>
-References: <4167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add "cmplayer" package and dependencies
+Date: Fri, 19 Sep 2014 16:00:14 +0000
+Message-ID: <4134.c56197075@nixpkgs.nixlore.dev>
+In-Reply-To: <4134@nixpkgs.nixlore.dev>
+References: <4134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4167
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4134#issuecomment-56197075
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 784a4b2be2801855e825809d34bcf8957ae5b6de.
+Maybe it's GitHub moving things around again and `fetchpatch` failing. Please include the patch next to the expression.
