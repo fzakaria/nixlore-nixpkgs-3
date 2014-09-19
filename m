@@ -1,15 +1,15 @@
-From: "dysinger" <dysinger@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell's mtl package depends on transformers 0.4 or it fails to compile
-Date: Fri, 19 Sep 2014 20:51:54 +0000
-Message-ID: <4172.c56233830@nixpkgs.nixlore.dev>
-In-Reply-To: <4172@nixpkgs.nixlore.dev>
-References: <4172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add "cmplayer" package and dependencies
+Date: Fri, 19 Sep 2014 22:29:16 +0000
+Message-ID: <4134.c56244090@nixpkgs.nixlore.dev>
+In-Reply-To: <4134@nixpkgs.nixlore.dev>
+References: <4134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4172#issuecomment-56233830
-X-GitHub-Login: dysinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4134#issuecomment-56244090
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needs more research ....
+Done.
