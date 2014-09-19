@@ -1,30 +1,32 @@
-From: "Eternity-Yarr" <Eternity-Yarr@users.noreply.github.com>
+From: "Dmitry V" <savraz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] added symlink 'chromium-browser' for xdg-open to work as expected
-Date: Fri, 19 Sep 2014 05:53:48 +0000
-Message-ID: <4158@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] added symlink to chromium-browser for xdg-open to work as expected
+Date: Fri, 19 Sep 2014 05:53:49 +0000
+Message-ID: <4158.patch.479f1569ec09@nixpkgs.nixlore.dev>
+In-Reply-To: <4158@nixpkgs.nixlore.dev>
+References: <4158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4158/commits/479f1569ec09c13a868894358404831fc7132ee6
 X-GitHub-Login: Eternity-Yarr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-$ xdg-open http://google.com
-/run/current-system/sw/bin/xdg-open: line 455: firefox: command not found
-/run/current-system/sw/bin/xdg-open: line 455: mozilla: command not found
-/run/current-system/sw/bin/xdg-open: line 455: epiphany: command not found
-/run/current-system/sw/bin/xdg-open: line 455: konqueror: command not found
-/run/current-system/sw/bin/xdg-open: line 455: chromium-browser: command not found
-/run/current-system/sw/bin/xdg-open: line 455: google-chrome: command not found
-/run/current-system/sw/bin/xdg-open: line 455: links2: command not found
-/run/current-system/sw/bin/xdg-open: line 455: links: command not found
-/run/current-system/sw/bin/xdg-open: line 455: lynx: command not found
-/run/current-system/sw/bin/xdg-open: line 455: w3m: command not found
-xdg-open: no method available for opening 'http://google.com'
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/4158
-base-commit: e0cd3ac03cfbb6af3afb5b100b7832c5ec444623
+ pkgs/applications/networking/browsers/chromium/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
+index 4dfdca882bc8..8d3df7b94350 100644
+--- a/pkgs/applications/networking/browsers/chromium/default.nix
++++ b/pkgs/applications/networking/browsers/chromium/default.nix
+@@ -73,7 +73,8 @@ in stdenv.mkDerivation {
+     makeWrapper "${browserBinary}" "$out/bin/chromium" \
+       --set CHROMIUM_SANDBOX_BINARY_PATH "${sandboxBinary}" \
+       --add-flags "${chromium.plugins.flagsEnabled}"
+-
++      
++    ln -s  $out/bin/chromium $out/bin/chromium-browser
+     ln -s "${chromium.browser}/share/icons" "$out/share/icons"
+     cp -v "${desktopItem}/share/applications/"* "$out/share/applications"
+   '';
