@@ -1,37 +1,25 @@
-From: "James Cook" <james.cook@utoronto.ca>
+From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] curl: Update to 7.38.0.
-Date: Fri, 19 Sep 2014 07:52:24 +0000
-Message-ID: <4161.patch.effc2674b4d1@nixpkgs.nixlore.dev>
-In-Reply-To: <4161@nixpkgs.nixlore.dev>
-References: <4161@nixpkgs.nixlore.dev>
+Subject: boost error when NIXOS_CONFIG is not an absolute path
+Date: Fri, 19 Sep 2014 07:59:58 +0000
+Message-ID: <4162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4161/commits/effc2674b4d15c600af2bf92e4d9bb1d0c4eb8ea
-X-GitHub-Login: falsifian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4162
+X-GitHub-Login: cillianderoiste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2014-3620 and CVE-2014-3613.
----
- pkgs/tools/networking/curl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+```
+$ NIXOS_CONFIG=nixos/modules/virtualisation/azure-image.nix nix-build '<nixpkgs/nixos>' -A config.system.build.azureImage
+error: boost::too_many_args: format-string refered to less arguments than were passed
 
-diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
-index 3d23d7950fbe..e12db01ae726 100644
---- a/pkgs/tools/networking/curl/default.nix
-+++ b/pkgs/tools/networking/curl/default.nix
-@@ -13,11 +13,11 @@ assert scpSupport -> libssh2 != null;
- assert c-aresSupport -> c-ares != null;
- 
- stdenv.mkDerivation rec {
--  name = "curl-7.36.0";
-+  name = "curl-7.38.0";
- 
-   src = fetchurl {
-     url = "http://curl.haxx.se/download/${name}.tar.bz2";
--    sha256 = "1kfgygvmxgaakxl2f3h3jlar23n6xmvg03ybm36pqsydkfw85ghz";
-+    sha256 = "1flybwbdahx0sm9ipgp9k60wlrpkrmfflk1zf5j4w6mak4gd8nq3";
-   };
- 
-   # Zlib and OpenSSL must be propagated because `libcurl.la' contains
+$ NIXOS_CONFIG=`pwd`/nixos/modules/virtualisation/azure-image.nix nix-build '<nixpkgs/nixos>' -A config.system.build.azureImage
+/nix/store/wn0ixlh1xi7n24s11fvb6p197500xkmf-azure-image
+
+nix-build '<nixpkgs/nixos>' -A config.system.build.azureImage -I nixos-config=nixos/modules/virtualisation/azure-image.nix
+/nix/store/wn0ixlh1xi7n24s11fvb6p197500xkmf-azure-image
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/4162
