@@ -1,47 +1,30 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "Eternity-Yarr" <Eternity-Yarr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/{firewall,nat}: Standardize around an iptables-restore / nftables solution
-Date: Fri, 19 Sep 2014 05:14:42 +0000
-Message-ID: <4155.c56136059@nixpkgs.nixlore.dev>
-In-Reply-To: <4155@nixpkgs.nixlore.dev>
-References: <4155@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] added symlink 'chromium-browser' for xdg-open to work as expected
+Date: Fri, 19 Sep 2014 05:53:48 +0000
+Message-ID: <4158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4155#issuecomment-56136059
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4158
+X-GitHub-Login: Eternity-Yarr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Iptables-restore trashes any stateful rules that were added. Running
-containers adds rules, for example.
+```
+$ xdg-open http://google.com
+/run/current-system/sw/bin/xdg-open: line 455: firefox: command not found
+/run/current-system/sw/bin/xdg-open: line 455: mozilla: command not found
+/run/current-system/sw/bin/xdg-open: line 455: epiphany: command not found
+/run/current-system/sw/bin/xdg-open: line 455: konqueror: command not found
+/run/current-system/sw/bin/xdg-open: line 455: chromium-browser: command not found
+/run/current-system/sw/bin/xdg-open: line 455: google-chrome: command not found
+/run/current-system/sw/bin/xdg-open: line 455: links2: command not found
+/run/current-system/sw/bin/xdg-open: line 455: links: command not found
+/run/current-system/sw/bin/xdg-open: line 455: lynx: command not found
+/run/current-system/sw/bin/xdg-open: line 455: w3m: command not found
+xdg-open: no method available for opening 'http://google.com'
+```
 
-Wout.
-On Sep 19, 2014 1:04 AM, "lethalman" notifications@github.com wrote:
-
-> I think there should be a common services.iptables configuration, used by
-> firewall, nat and others. Then iptables-restore shall be done in
-> services.iptables once for the unified rules.
-> 
-> On Fri, Sep 19, 2014 at 1:02 AM, Alexei Robyn notifications@github.com
-> wrote:
-> 
-> > I have a working iptables-restore based firewall.nix/nat.nix that I've
-> > been playing with/testing for a few weeks, could clean it up in the next
-> > few days and push it to github if you like.
-> > 
-> > I spoke to @edolstra https://github.com/edolstra about the idea
-> > previously and he mentioned there would be issues with packages that
-> > add/change iptables rules (e.g. libvirtd) getting their rules trashed by
-> > iptables-restore, currently my implementation just ignores this issue.
-> > 
-> > —
-> > Reply to this email directly or view it on GitHub
-> > https://github.com/NixOS/nixpkgs/issues/4155#issuecomment-56115638.
-> 
-> ## 
-> 
-> www.debian.org - The Universal Operating System
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/issues/4155#issuecomment-56115792.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4158
+base-commit: e0cd3ac03cfbb6af3afb5b100b7832c5ec444623
