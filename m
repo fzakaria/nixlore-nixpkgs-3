@@ -1,15 +1,15 @@
-From: "roconnor" <roconnor@users.noreply.github.com>
+From: "lostdj" <lostdj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Gnupg
-Date: Sat, 20 Sep 2014 03:44:53 +0000
-Message-ID: <4120.merged.1411184693@nixpkgs.nixlore.dev>
-In-Reply-To: <4120@nixpkgs.nixlore.dev>
-References: <4120@nixpkgs.nixlore.dev>
+Subject: Re: packageOverrides not being called from nixos-rebuild
+Date: Sat, 20 Sep 2014 04:57:29 +0000
+Message-ID: <4132.c56256976@nixpkgs.nixlore.dev>
+In-Reply-To: <4132@nixpkgs.nixlore.dev>
+References: <4132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4120
-X-GitHub-Login: roconnor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4132#issuecomment-56256976
+X-GitHub-Login: lostdj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cbf79969b3c5471372d1f77c44f1874bdfc847a2.
+Yes, I had that too with a new grub: https://github.com/NixOS/nixpkgs/pull/2449#issuecomment-53959955
