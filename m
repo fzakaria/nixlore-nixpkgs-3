@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] improve ruby support
-Date: Thu, 18 Sep 2014 12:09:10 +0000
-Message-ID: <3509.c56029372@nixpkgs.nixlore.dev>
-In-Reply-To: <3509@nixpkgs.nixlore.dev>
-References: <3509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] initial package for TREZOR Bitcoin hardware wallet browser plugin
+Date: Sat, 20 Sep 2014 23:54:15 +0000
+Message-ID: <3475.closed.1411257255@nixpkgs.nixlore.dev>
+In-Reply-To: <3475@nixpkgs.nixlore.dev>
+References: <3475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3509#issuecomment-56029372
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3475
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@offlinehacker @cstrahan some ruby interpreters fail inhttp://hydra.nixos.org/eval/1152214?full=1#tabs-still-fail
+Closed without merging.
