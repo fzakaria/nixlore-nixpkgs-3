@@ -1,25 +1,25 @@
-From: "alicerum" <alicerum@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Refactoring multiple lua modules into luaPackages
-Date: Sat, 20 Sep 2014 09:18:54 +0000
-Message-ID: <4173.c56262090@nixpkgs.nixlore.dev>
-In-Reply-To: <4173@nixpkgs.nixlore.dev>
-References: <4173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fixes coq-8.3: requires OCaml 3.12 and lablgtk 2.14
+Date: Sat, 20 Sep 2014 09:26:52 +0000
+Message-ID: <4133.c56262244@nixpkgs.nixlore.dev>
+In-Reply-To: <4133@nixpkgs.nixlore.dev>
+References: <4133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4173#issuecomment-56262090
-X-GitHub-Login: alicerum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4133#issuecomment-56262244
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you all very much! I'll fix everything tomorrow in the evening. It's
-my birthday so unfortunately I'm not going to be around my laptop today.
+We normally approach this issue by having multiple versions of the same library in separate attributes, i.e.
 
-суббота, 20 сентября 2014 г. пользователь Domen Kožar написал:
+```
+libfoo_1_2_3 = ...
+libfoo_1_3 = ...
+libfoo = libfoo_1_3 # latest version
+```
 
-> Use callPackage instead of importing buildLuaPackage so that one could
-> override it (also to not repeat func args)
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/pull/4173#issuecomment-56261354.
+Packages that depend on `libfoo` always get the latest version. In case that latest version won't build, however, then we override `libfoo = libfoo_1_2_3` in the context of those packages that have the limitation.
+
+The style you've used above is very different, because you've placed the know-how about which packages can use the latest `lablgtk` and which ones cannot with _labgtk_ instead of locating that logic with those packages that have or don't have such restrictions. I.e. your `lablgtk` attribute has know-how about the packages that depend on it. That doesn't feel right.
