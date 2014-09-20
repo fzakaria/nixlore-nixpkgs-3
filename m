@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stripHash documentation functionality mismatch
-Date: Sat, 20 Sep 2014 18:50:11 +0000
-Message-ID: <4045.c56276683@nixpkgs.nixlore.dev>
-In-Reply-To: <4045@nixpkgs.nixlore.dev>
-References: <4045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Udiskie: update to 1.1.2
+Date: Sat, 20 Sep 2014 22:42:06 +0000
+Message-ID: <3720.c56282683@nixpkgs.nixlore.dev>
+In-Reply-To: <3720@nixpkgs.nixlore.dev>
+References: <3720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4045#issuecomment-56276683
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3720#issuecomment-56282683
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've noticed this as well. +1 for changing the implementation to print to stdout.
+Any updates?
