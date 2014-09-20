@@ -1,15 +1,15 @@
 From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Windowmaker: adding system service file, and a long description
-Date: Sat, 20 Sep 2014 22:36:28 +0000
-Message-ID: <4066.closed.1411252588@nixpkgs.nixlore.dev>
-In-Reply-To: <4066@nixpkgs.nixlore.dev>
-References: <4066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Adds mezzo and its dependencies
+Date: Sat, 20 Sep 2014 22:38:48 +0000
+Message-ID: <4061.merged.1411252728@nixpkgs.nixlore.dev>
+In-Reply-To: <4061@nixpkgs.nixlore.dev>
+References: <4061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4061
 X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 1e5452865b5eff0dca54552129c13b8e96d095b8.
