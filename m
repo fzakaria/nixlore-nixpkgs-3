@@ -1,63 +1,63 @@
 From: "Nathaniel Baxter" <nathaniel.baxter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] ati_unfree: Update nixos-manual for AMD driver support
-Date: Sat, 20 Sep 2014 13:28:22 +0000
-Message-ID: <4185.patch.fb9a6221b63e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] ati_unfree: Patch ati binary libs to use /run/opengl-driver-*/lib/dri .
+Date: Sat, 20 Sep 2014 13:28:23 +0000
+Message-ID: <4185.patch.6ae760b3115e@nixpkgs.nixlore.dev>
 In-Reply-To: <4185@nixpkgs.nixlore.dev>
 References: <4185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4185/commits/fb9a6221b63ee92c27c917368e980649c5167203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4185/commits/6ae760b3115e35519a51321032881269657ff31f
 X-GitHub-Login: nathanielbaxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/configuration/x-windows.xml | 19 +++++++++++++++++++
- nixos/modules/hardware/opengl.nix            |  3 ++-
- 2 files changed, 21 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/ati-drivers/builder.sh | 34 +++++++++++++++++++
+ 1 file changed, 34 insertions(+)
 
-diff --git a/nixos/doc/manual/configuration/x-windows.xml b/nixos/doc/manual/configuration/x-windows.xml
-index bc58bb1f0669..cfcc8baa898a 100644
---- a/nixos/doc/manual/configuration/x-windows.xml
-+++ b/nixos/doc/manual/configuration/x-windows.xml
-@@ -73,6 +73,25 @@ services.xserver.driSupport32Bit = true;
+diff --git a/pkgs/os-specific/linux/ati-drivers/builder.sh b/pkgs/os-specific/linux/ati-drivers/builder.sh
+index 90d186ea1130..989ba9c5dc86 100644
+--- a/pkgs/os-specific/linux/ati-drivers/builder.sh
++++ b/pkgs/os-specific/linux/ati-drivers/builder.sh
+@@ -189,6 +189,40 @@ fi
+   # make xorg use the ati version
+   ln -s $out/lib/xorg/modules/extensions/{fglrx/fglrx-libglx.so,libglx.so}
  
- </simplesect>
- 
-+<simplesect><title>AMD Graphics Cards</title>
++  # Correct some paths that are hardcoded into binary libs.
++  if [ "$arch" ==  "x86_64" ]; then
++    for lib in \
++      lib/xorg/modules/extensions/fglrx/fglrx-libglx.so \
++      lib/xorg/modules/glesx.so \
++      lib/dri/fglrx_dri.so \
++      lib/fglrx_dri.so \
++      lib/fglrx-libGL.so.1.2
++    do
++      oldPaths="/usr/X11R6/lib/modules/dri"
++      newPaths="/run/opengl-driver/lib/dri"
++      sed -i -e "s|$oldPaths|$newPaths|" $out/$lib
++    done
++  else
++    oldPaths="/usr/X11R6/lib32/modules/dri\x00/usr/lib32/dri"
++    newPaths="/run/opengl-driver-32/lib/dri\x00/dev/null/dri"
++    sed -i -e "s|$oldPaths|$newPaths|" \
++      $out/lib/xorg/modules/extensions/fglrx/fglrx-libglx.so
 +
-+<para>AMD provides a proprietary driver for its graphics cards that
-+has better 3D performance than the X.org drivers.  It is not enabled
-+by default because it’s not free software.  You can enable it as follows:
-+<programlisting>
-+services.xserver.videoDrivers = [ "ati_unfree" ];
-+</programlisting>
-+You will need to reboot after enabling this driver to prevent a clash
-+with other kernel modules.</para>
++    for lib in \
++      lib/dri/fglrx_dri.so \
++      lib/fglrx_dri.so \
++      lib/xorg/modules/glesx.so
++    do
++      oldPaths="/usr/X11R6/lib32/modules/dri/"
++      newPaths="/run/opengl-driver-32/lib/dri"
++      sed -i -e "s|$oldPaths|$newPaths|" $out/$lib
++    done
 +
-+<para>On 64-bit systems, if you want full acceleration for 32-bit
-+programs such as Wine, you should also set the following:
-+<programlisting>
-+hardware.opengl.driSupport32Bit = true;
-+</programlisting>
-+</para>
++    oldPaths="/usr/X11R6/lib32/modules/dri\x00"
++    newPaths="/run/opengl-driver-32/lib/dri"
++    sed -i -e "s|$oldPaths|$newPaths|" $out/lib/fglrx-libGL.so.1.2
++  fi
 +
-+</simplesect>
- 
- <simplesect><title>Touchpads</title>
- 
-diff --git a/nixos/modules/hardware/opengl.nix b/nixos/modules/hardware/opengl.nix
-index f974ec01c669..1777c200dd11 100644
---- a/nixos/modules/hardware/opengl.nix
-+++ b/nixos/modules/hardware/opengl.nix
-@@ -46,7 +46,8 @@ in
-       description = ''
-         On 64-bit systems, whether to support Direct Rendering for
-         32-bit applications (such as Wine).  This is currently only
--        supported for the <literal>nvidia</literal> driver and for
-+        supported for the <literal>nvidia</literal> and 
-+        <literal>ati_unfree</literal> drivers, as well as
-         <literal>Mesa</literal>.
-       '';
-     };
+   # libstdc++ and gcc are needed by some libs
+   patchelf --set-rpath $gcc/$lib_arch $out/lib/libatiadlxx.so
+ }
