@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "fluffynukeit" <fluffynukeit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Added seturgent util
-Date: Sat, 20 Sep 2014 16:28:54 +0000
-Message-ID: <4141.c56272666@nixpkgs.nixlore.dev>
-In-Reply-To: <4141@nixpkgs.nixlore.dev>
-References: <4141@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add haskell jwt
+Date: Sat, 20 Sep 2014 16:38:03 +0000
+Message-ID: <4188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4141#issuecomment-56272666
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4188
+X-GitHub-Login: fluffynukeit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you add a version number to the package (name)? If there is no releases / git tags, use the date of the commit.
+Added the jwt package to haskell packages.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4188
+base-commit: c86a7a2841b1a1ddb0a53ba28ea0148e3d9e49d7
