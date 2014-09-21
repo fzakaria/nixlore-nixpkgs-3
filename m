@@ -1,17 +1,16 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "jgeerds" <jgeerds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Review PR in travis with nox-review
-Date: Sun, 21 Sep 2014 19:27:39 +0000
-Message-ID: <4195.c56309563@nixpkgs.nixlore.dev>
-In-Reply-To: <4195@nixpkgs.nixlore.dev>
-References: <4195@nixpkgs.nixlore.dev>
+Subject: Remote unlocking encrypted root partition
+Date: Sun, 21 Sep 2014 19:37:07 +0000
+Message-ID: <4196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4195#issuecomment-56309563
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4196
+X-GitHub-Login: jgeerds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Very cool but I wonder about timeouts, especially considering Travis can't share its build results between PRs.
+It is already possible to boot NixOS from a encrypted root partition. However, unlocking a partition remotely through SSH (dropbear) would be a nice feature. Has someone already tried this in NixOS?
 
-cc @edolstra
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/4196
