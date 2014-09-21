@@ -1,15 +1,15 @@
 From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Various SLIM themes, obtained from Sourceforge's SLIM website
-Date: Sun, 21 Sep 2014 01:35:24 +0000
-Message-ID: <3974.c56285774@nixpkgs.nixlore.dev>
-In-Reply-To: <3974@nixpkgs.nixlore.dev>
-References: <3974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: add bitcoin service
+Date: Sun, 21 Sep 2014 01:56:47 +0000
+Message-ID: <3808.c56286094@nixpkgs.nixlore.dev>
+In-Reply-To: <3808@nixpkgs.nixlore.dev>
+References: <3808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3974#issuecomment-56285774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3808#issuecomment-56286094
 X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, can I merge the original commit and have you merge a separate PR for updates or would you prefer to keep this one open?
+Ping.
