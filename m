@@ -1,15 +1,19 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] WIP: bugzilla nixos module
-Date: Sun, 21 Sep 2014 02:35:24 +0000
-Message-ID: <3651.c56286794@nixpkgs.nixlore.dev>
-In-Reply-To: <3651@nixpkgs.nixlore.dev>
-References: <3651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [don't merge] icedtea7: Update from 2.4.7 -> 2.5.2
+Date: Sun, 21 Sep 2014 06:29:31 +0000
+Message-ID: <3923.c56290620@nixpkgs.nixlore.dev>
+In-Reply-To: <3923@nixpkgs.nixlore.dev>
+References: <3923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3651#issuecomment-56286794
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3923#issuecomment-56290620
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@garbas any updates on this?
+No, not yet.
+
+```
+$ git branch --contains a8fc68a5c024 | grep master
+```
