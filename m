@@ -1,15 +1,15 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: 2.0.0 -> 2.2.0
-Date: Sun, 21 Sep 2014 02:34:49 +0000
-Message-ID: <3835.c56286784@nixpkgs.nixlore.dev>
-In-Reply-To: <3835@nixpkgs.nixlore.dev>
-References: <3835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] WIP: bugzilla nixos module
+Date: Sun, 21 Sep 2014 02:35:24 +0000
+Message-ID: <3651.c56286794@nixpkgs.nixlore.dev>
+In-Reply-To: <3651@nixpkgs.nixlore.dev>
+References: <3651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3835#issuecomment-56286784
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3651#issuecomment-56286794
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does your most recent commit fix the problem? Can we merge or is this still WIP?
+@garbas any updates on this?
