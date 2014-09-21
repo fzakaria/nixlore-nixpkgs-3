@@ -1,17 +1,15 @@
-From: "chrisfarms" <chrisfarms@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Improvements for declarative nixos containers
-Date: Sun, 21 Sep 2014 10:22:58 +0000
-Message-ID: <3021.c56294843@nixpkgs.nixlore.dev>
-In-Reply-To: <3021@nixpkgs.nixlore.dev>
-References: <3021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add gulp node package.
+Date: Sun, 21 Sep 2014 17:20:05 +0000
+Message-ID: <2881.c56305656@nixpkgs.nixlore.dev>
+In-Reply-To: <2881@nixpkgs.nixlore.dev>
+References: <2881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3021#issuecomment-56294843
-X-GitHub-Login: chrisfarms
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2881#issuecomment-56305656
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-2337a85fc3a0228ede448d74ed8a29e2b1190f8f appears to have added auto start capability but it's not clear how to set the AUTO_START flag for declarative containers.
-
-I'm happy to update this patch to work with the AUTO_START flag if there is still interest in the rest of these changes?
+Gulp is now in tree, please open an issue if it doesn't work.
