@@ -1,15 +1,18 @@
-From: "fluffynukeit" <fluffynukeit@users.noreply.github.com>
+From: "seagreen" <seagreen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add haskell jwt
-Date: Sun, 21 Sep 2014 18:55:49 +0000
-Message-ID: <4188.c56308599@nixpkgs.nixlore.dev>
-In-Reply-To: <4188@nixpkgs.nixlore.dev>
-References: <4188@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add escoger, a terminal fuzzy selector.
+Date: Sun, 21 Sep 2014 18:57:02 +0000
+Message-ID: <4194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4188#issuecomment-56308599
-X-GitHub-Login: fluffynukeit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4194
+X-GitHub-Login: seagreen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I'm still learning my way around github.  I followed [the guide here](https://github.com/edx/edx-platform/wiki/How-to-Rebase-a-Pull-Request) and it looks like the PR has been updated correctly.  If there are still problems, let me know and I'll fix them.
+default.nix was generated with cabal2nix, but modified to use GitHub as
+the source since escoger isn't on Hackage.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4194
+base-commit: d3c7ecb2fde917e0f5400ecf235abaab51bef25d
