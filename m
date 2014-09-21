@@ -1,15 +1,17 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "CRogers" <CRogers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Review PR in travis with nox-review
-Date: Sun, 21 Sep 2014 21:11:10 +0000
-Message-ID: <4195.c56312894@nixpkgs.nixlore.dev>
-In-Reply-To: <4195@nixpkgs.nixlore.dev>
-References: <4195@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Add compdata-param 0.8.0.2
+Date: Sun, 21 Sep 2014 21:47:49 +0000
+Message-ID: <4198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4195#issuecomment-56312894
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4198
+X-GitHub-Login: CRogers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, now I have also found that information blow the overview of the plans.
+Add the compdata-param hackage library: https://hackage.haskell.org/package/compdata-param
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4198
+base-commit: 9b7a26843eb7c43debc1909e78f6af1173cab55e
