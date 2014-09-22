@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: orc fails in testsuite
-Date: Mon, 22 Sep 2014 18:34:52 +0000
-Message-ID: <4204.c56418493@nixpkgs.nixlore.dev>
-In-Reply-To: <4204@nixpkgs.nixlore.dev>
-References: <4204@nixpkgs.nixlore.dev>
+Subject: Re: haskell-parsec-ghc7.8.3-3.1.6-shared is broken on x86_64 GNU/Linux
+Date: Mon, 22 Sep 2014 18:34:54 +0000
+Message-ID: <4127.c56418500@nixpkgs.nixlore.dev>
+In-Reply-To: <4127@nixpkgs.nixlore.dev>
+References: <4127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4204#issuecomment-56418493
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4127#issuecomment-56418500
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, for a couple packages I reported failing tests upstream (including orc), but I only got useless replies and never any fix. For such projects it really seems useless to run tests at all.
+I'll close it although I'd still like to know what the status of the builds is in regards to multiple cores.
