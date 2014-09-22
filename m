@@ -1,37 +1,15 @@
-From: "k0ral" <k0ral@users.noreply.github.com>
+From: "rbvermaa" <rbvermaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Added runtime dependencies for binwalk.
-Date: Mon, 22 Sep 2014 10:45:32 +0000
-Message-ID: <4203.patch.ec1712a60100@nixpkgs.nixlore.dev>
-In-Reply-To: <4203@nixpkgs.nixlore.dev>
-References: <4203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aria2: Bump version to 1.18.8
+Date: Mon, 22 Sep 2014 11:01:59 +0000
+Message-ID: <4200.merged.1411383719@nixpkgs.nixlore.dev>
+In-Reply-To: <4200@nixpkgs.nixlore.dev>
+References: <4200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4203/commits/ec1712a6010037a1da9b665536ba8dd69f52f6a2
-X-GitHub-Login: k0ral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4200
+X-GitHub-Login: rbvermaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/binwalk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/binwalk/default.nix b/pkgs/tools/misc/binwalk/default.nix
-index 58b38a69425b..d3972dadd341 100644
---- a/pkgs/tools/misc/binwalk/default.nix
-+++ b/pkgs/tools/misc/binwalk/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, python, wrapPython, curses
-+{ stdenv, fetchFromGitHub, python, wrapPython, curses, mtdutils, zlib, xz, ncompress, gzip, bzip2, gnutar, p7zip, cabextract
- , pyqtgraph ? null
- , visualizationSupport ? false }:
- 
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
-   pythonPath = with stdenv.lib; [ curses ]
-                ++ optional visualizationSupport [ pyqtgraph ];
- 
--  propagatedBuildInputs = with stdenv.lib; [ python wrapPython curses ]
-+  propagatedBuildInputs = with stdenv.lib; [ python wrapPython curses mtdutils zlib xz ncompress gzip bzip2 gnutar p7zip cabextract ]
-                           ++ optional visualizationSupport [ pyqtgraph ];
- 
-   postInstall = "wrapPythonPrograms";
+Merged into master as 020d06f27851e76a177a3fb910cfd0a011c11dc4.
