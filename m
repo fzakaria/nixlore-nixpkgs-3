@@ -1,15 +1,15 @@
-From: "rbvermaa" <rbvermaa@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aria2: Bump version to 1.18.8
-Date: Mon, 22 Sep 2014 11:01:59 +0000
-Message-ID: <4200.merged.1411383719@nixpkgs.nixlore.dev>
-In-Reply-To: <4200@nixpkgs.nixlore.dev>
-References: <4200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Boost Updates
+Date: Mon, 22 Sep 2014 11:53:24 +0000
+Message-ID: <4085.c56362275@nixpkgs.nixlore.dev>
+In-Reply-To: <4085@nixpkgs.nixlore.dev>
+References: <4085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4200
-X-GitHub-Login: rbvermaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4085#issuecomment-56362275
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 020d06f27851e76a177a3fb910cfd0a011c11dc4.
+@wkennington, it might be possible to push those packages back to an older version, like boost149. Anyway, we can worry about that later. I'll merge now. Thanks a lot for your efforts!
