@@ -1,15 +1,15 @@
 From: "rbvermaa" <rbvermaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Review PR in travis with nox-review
-Date: Mon, 22 Sep 2014 07:17:31 +0000
-Message-ID: <4195.merged.1411370251@nixpkgs.nixlore.dev>
+Date: Mon, 22 Sep 2014 07:18:15 +0000
+Message-ID: <4195.c56336769@nixpkgs.nixlore.dev>
 In-Reply-To: <4195@nixpkgs.nixlore.dev>
 References: <4195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4195#issuecomment-56336769
 X-GitHub-Login: rbvermaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90722bcf8f64a8b93d0d64237e3427b14a3e215e.
+Merged and enabled in travis-ci.org.
