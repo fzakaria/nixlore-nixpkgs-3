@@ -1,15 +1,17 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "RichardBarrell" <RichardBarrell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargoSnapshot: Add package
-Date: Mon, 22 Sep 2014 16:26:09 +0000
-Message-ID: <4074.c56399652@nixpkgs.nixlore.dev>
-In-Reply-To: <4074@nixpkgs.nixlore.dev>
-References: <4074@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Tidy: gparted and gsmartcontrol are not games.
+Date: Mon, 22 Sep 2014 16:37:11 +0000
+Message-ID: <4209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4074#issuecomment-56399652
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4209
+X-GitHub-Login: RichardBarrell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thx, man! Tried to make this pkg by myself, but stuck at the thing you've made patch for.
+This is a tiny tidy-up: I moved gparted and gstartcontrol out of the "### GAMES" section and into the "### TOOLS" section.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4209
+base-commit: e288ab79e30bfe2b78f6809a1b90a2da052c5bfd
