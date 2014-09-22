@@ -1,15 +1,15 @@
-From: "jgeerds" <jgeerds@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Remote unlocking encrypted root partition
-Date: Mon, 22 Sep 2014 20:42:50 +0000
-Message-ID: <4196.c56439767@nixpkgs.nixlore.dev>
-In-Reply-To: <4196@nixpkgs.nixlore.dev>
-References: <4196@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] keybase-node-client: 0.7.0
+Date: Mon, 22 Sep 2014 20:52:58 +0000
+Message-ID: <4214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4196#issuecomment-56439767
-X-GitHub-Login: jgeerds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4214
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wmertens Is there more documentation on this topic? (apart from the short variable description). It looks like nixops doesn't use dropbear to get the job done.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4214
+base-commit: f9fddf1e78e48f1810a1ac60431adc17ffc62700
