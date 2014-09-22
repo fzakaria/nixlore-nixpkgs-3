@@ -1,33 +1,20 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Remote unlocking encrypted root partition
-Date: Mon, 22 Sep 2014 21:27:24 +0000
-Message-ID: <4196.c56445934@nixpkgs.nixlore.dev>
-In-Reply-To: <4196@nixpkgs.nixlore.dev>
-References: <4196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargoSnapshot: Add package
+Date: Mon, 22 Sep 2014 22:19:29 +0000
+Message-ID: <4074.c56452498@nixpkgs.nixlore.dev>
+In-Reply-To: <4074@nixpkgs.nixlore.dev>
+References: <4074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4196#issuecomment-56445934
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4074#issuecomment-56452498
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not very in-depth, but:
-http://nixos.org/nixops/manual/#opt-deployment.storeKeysOnMachine
+@madjar I've updated this pull request to the latest cargo snapshot and also, now I only include the cargoSnapshot derivation. When you are finished with cargo2nix, I (or someone else) can add the cargo derivation.
 
-You can use nixops to manage an existing system, simply give nixops the
-system configuration, host name and ssh key. You can also tell it to do
-builds on the remote system.
-Basically instead of administering your system from the system, you
-administer it from some other system.
+In the mean time, I will keep the in-progress cargo derivation saved in the first commit of the following branch, in case someone wants to finish it before I do:
+https://github.com/wizeman/nixpkgs/commits/r/cargo
 
-On Mon, Sep 22, 2014 at 10:42 PM, Jascha Geerds notifications@github.com
-wrote:
-
-> @wmertens https://github.com/wmertens Is there more documentation on
-> this topic? (apart from the short variable description). It looks like
-> nixops doesn't use dropbear to get the job done.
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/issues/4196#issuecomment-56439767.
+Thanks!
