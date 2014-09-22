@@ -1,19 +1,17 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] update google music-manager
-Date: Mon, 22 Sep 2014 20:14:18 +0000
-Message-ID: <4206.c56434978@nixpkgs.nixlore.dev>
-In-Reply-To: <4206@nixpkgs.nixlore.dev>
-References: <4206@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Dont Merge] nixos-iso: Add zfs / btrfs to supportedFilesystems
+Date: Mon, 22 Sep 2014 20:40:12 +0000
+Message-ID: <4213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4206#issuecomment-56434978
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4213
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does using an exact with the existing scheme not work? It seems Gentoo does that for its more recent ebuilds. For example
+Does this seem reasonable to everyone? My only worry is that zfs sometimes falls behind in supporting newer kernels which would cause the iso build to fail. It would be nice to be able to create zfs root installs and access zfs pools from the iso though.
 
-http://dl.google.com/linux/musicmanager/deb/pool/main/g/google-musicmanager-beta/google-musicmanager-beta_1.0.55.7425-r0_i386.deb
-
-works.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4213
+base-commit: 71c34a45e18daa0d09b471fa616613ce6ec2c397
