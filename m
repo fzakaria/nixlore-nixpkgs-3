@@ -1,20 +1,23 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargoSnapshot: Add package
-Date: Mon, 22 Sep 2014 22:19:29 +0000
-Message-ID: <4074.c56452498@nixpkgs.nixlore.dev>
-In-Reply-To: <4074@nixpkgs.nixlore.dev>
-References: <4074@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Adds camlp4
+Date: Mon, 22 Sep 2014 23:45:35 +0000
+Message-ID: <4215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4074#issuecomment-56452498
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4215
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@madjar I've updated this pull request to the latest cargo snapshot and also, now I only include the cargoSnapshot derivation. When you are finished with cargo2nix, I (or someone else) can add the cargo derivation.
+Camlp4 is a software system for writing extensible parsers for
+programming languages.
 
-In the mean time, I will keep the in-progress cargo derivation saved in the first commit of the following branch, in case someone wants to finish it before I do:
-https://github.com/wizeman/nixpkgs/commits/r/cargo
+Camlp4 was part of the official OCaml distribution until its version
+4.01.0.
 
-Thanks!
+Homepage: https://github.com/ocaml/camlp4
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4215
+base-commit: 27f3301650066cc70eff3fa56d17c4dc2e93c289
