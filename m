@@ -1,16 +1,20 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "MaddieM4" <MaddieM4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fail if patch in "patches" does not exist
-Date: Tue, 23 Sep 2014 06:23:37 +0000
-Message-ID: <4175.c56480390@nixpkgs.nixlore.dev>
-In-Reply-To: <4175@nixpkgs.nixlore.dev>
-References: <4175@nixpkgs.nixlore.dev>
+Subject: godoc works as CLI, but not as HTTP server
+Date: Tue, 23 Sep 2014 06:25:04 +0000
+Message-ID: <4218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4175#issuecomment-56480390
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4218
+X-GitHub-Login: MaddieM4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OT: Can you point me to some place from where I can start to look through
-cmplayer and related logs? I'm not familiar with Hydra enough yet.
+When run with a package argument, we get documentation printed to STDOUT, as expected. So in this case, it's able to find the packages successfully.
+
+However, if you run with `--http=:6060` (which hosts a server on localhost:6060), and try to access /pkg/fmt, you will be greeted with an error. In this case, godoc is looking for files in the wrong directory (one directory too high), and not finding the files it expects to exist.
+
+This is the cause of at least some of the test failures for the godoc package (which is why testing is currently turned off for this package in the go/1.3.nix derivation). I'm not sure that it's the reason for _all_ the test failures for the godoc package, but it would be nice to at least cut this down, and get closer to being able to run the full suite of tests in the derivation. I really don't like having to skip tests.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/4218
