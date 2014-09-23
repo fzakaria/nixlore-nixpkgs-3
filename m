@@ -1,17 +1,15 @@
-From: "MaddieM4" <MaddieM4@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: godoc works as CLI, but not as HTTP server
-Date: Tue, 23 Sep 2014 15:12:03 +0000
-Message-ID: <4218.c56535348@nixpkgs.nixlore.dev>
-In-Reply-To: <4218@nixpkgs.nixlore.dev>
-References: <4218@nixpkgs.nixlore.dev>
+Subject: Re: GNOME 3.14 requires new fontconfig
+Date: Tue, 23 Sep 2014 15:33:29 +0000
+Message-ID: <4232.c56538912@nixpkgs.nixlore.dev>
+In-Reply-To: <4232@nixpkgs.nixlore.dev>
+References: <4232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4218#issuecomment-56535348
-X-GitHub-Login: MaddieM4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4232#issuecomment-56538912
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do, but I'm fine with someone beating me to the punch.
-
-My problem is that it's very slow for me to work on these things, because my machine compiles slowly, and I have always had a lot of trouble trying to step through the derivation building process, which would be the only way for me to have a reasonable change/feedback loop time. I actually plan to open a ticket on this topic, because I have a plan for making interactive nix-build consistent with automatic nix-build, but I'm torn whether to do that first, or just work on godoc first.
+Yes, I think it may already be a problem on some distros that use 2.11 /etc/fonts*. I didn't investigate any details.
