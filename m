@@ -1,22 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GNOME 3.14 requires new fontconfig
-Date: Tue, 23 Sep 2014 13:32:22 +0000
-Message-ID: <4232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add package: snapper
+Date: Tue, 23 Sep 2014 13:39:25 +0000
+Message-ID: <4226.c56520508@nixpkgs.nixlore.dev>
+In-Reply-To: <4226@nixpkgs.nixlore.dev>
+References: <4226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4232
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4226#issuecomment-56520508
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As per pango expression:
-
-```
-name = "pango-1.32.5"; #.6 and higher need fontconfig-2.11.* which is troublesome
-```
-
-However now newer gtk requires pango 1.36. Any ideas how can we work on upgrading fontconfig? @vcunat
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/4232
+Just use the default boost for the time being (version 1.55), i.e. don't override boost at all. That should work fine.
