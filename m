@@ -1,138 +1,107 @@
 From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/22] glob2: Refactor to use mkDerivation
-Date: Tue, 23 Sep 2014 17:22:49 +0000
-Message-ID: <4238.patch.47ef7b45086a@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/22] rippled: Refactor and update to 0.26.2
+Date: Tue, 23 Sep 2014 17:22:50 +0000
+Message-ID: <4238.patch.3aa7f2222883@nixpkgs.nixlore.dev>
 In-Reply-To: <4238@nixpkgs.nixlore.dev>
 References: <4238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4238/commits/47ef7b45086acba818f56551af206aa64c4c3071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4238/commits/3aa7f2222883b7dc690d4f55f52366e7ced297e8
 X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/globulation/default.nix | 100 ++++++++++-------------------
- 1 file changed, 35 insertions(+), 65 deletions(-)
+ pkgs/servers/rippled/default.nix     | 18 ++++++-----
+ pkgs/servers/rippled/scons-env.patch | 46 ----------------------------
+ 2 files changed, 10 insertions(+), 54 deletions(-)
+ delete mode 100644 pkgs/servers/rippled/scons-env.patch
 
-diff --git a/pkgs/games/globulation/default.nix b/pkgs/games/globulation/default.nix
-index bd2a671afc90..ed134bcf3c92 100644
---- a/pkgs/games/globulation/default.nix
-+++ b/pkgs/games/globulation/default.nix
-@@ -1,80 +1,50 @@
--x@{builderDefsPackage
--  , mesa, SDL, scons, SDL_ttf, SDL_image, zlib, SDL_net, speex, libvorbis
--  , libogg, boost, fribidi, bsdiff
--  , ...}:
--builderDefsPackage
--(a :  
--let 
--  helperArgNames = ["stdenv" "fetchurl" "builderDefsPackage"] ++ 
--    [];
--
--  buildInputs = [ ]
--    ++ map (n: builtins.getAttr n x)
--     (builtins.attrNames (builtins.removeAttrs x helperArgNames));
--  sourceInfo = rec {
--   baseName="glob2";
--    version="0.9.4";
--    patchlevel="4";
--    name="${baseName}-${version}.${patchlevel}";
--    url="mirror://savannah/glob2/${version}/${name}.tar.gz";
--    hash="1f0l2cqp2g3llhr9jl6jj15k0wb5q8n29vqj99xy4p5hqs78jk8g";
--  };
--in
--rec {
--  src = a.fetchurl {
--    url = sourceInfo.url;
--    sha256 = sourceInfo.hash;
--  };
--
--  tutorial4patch = a.fetchurl {
-+{ stdenv, fetchurl, mesa, SDL, scons, SDL_ttf, SDL_image, zlib, SDL_net
-+, speex, libvorbis, libogg, boost, fribidi, bsdiff
-+}:
-+let
-+  version = "0.9.4";
-+  patchlevel = "4";
-+  tutorial4patch = fetchurl {
-     url = "http://bugs.debian.org/cgi-bin/bugreport.cgi?msg=34;filename=tutorial-part4.map.bspatch;att=1;bug=595448";
-     name = "globulation2-tutorial4-map-patch-debian.bspatch";
-     sha256 = "d3511ac0f822d512c42abd34b3122f2990862d3d0af6ce464ff372f5bd7f35e9";
+diff --git a/pkgs/servers/rippled/default.nix b/pkgs/servers/rippled/default.nix
+index d930c5b6a976..ca0a331e3212 100644
+--- a/pkgs/servers/rippled/default.nix
++++ b/pkgs/servers/rippled/default.nix
+@@ -1,20 +1,22 @@
+-{ stdenv, fetchurl, scons, pkgconfig, openssl, protobuf, boost, zlib}:
++{ stdenv, fetchFromGitHub, scons, pkgconfig, openssl, protobuf, boost, zlib}:
+ 
+ stdenv.mkDerivation rec {
+   name = "rippled-${version}";
+-  version = "0.23.0";
++  version = "0.26.0";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/ripple/rippled/archive/${version}.tar.gz";
+-    sha256 = "0js734sk11jn19fyp403mk6p62azlc6s9kyhr5jfg466fiak537p";
++  src = fetchFromGitHub {
++    owner = "ripple";
++    repo = "rippled";
++    rev = "0.26.2";
++    sha256 = "06hcc3nnzp9f6j00890f41rrn4djwlcwkzmqnw4yra74sswgji5y";
    };
-+in
-+stdenv.mkDerivation rec {
-+  name = "glob2-${version}.${patchlevel}";
  
--  inherit (sourceInfo) name version;
--  inherit buildInputs;
--
--  /* doConfigure should be removed if not needed */
--  phaseNames = ["doUnpack" "doPatch" "doBspatch" "workaroundScons" "doScons"];
-+  src = fetchurl {
-+    url = "mirror://savannah/glob2/${version}/${name}.tar.gz";
-+    sha256 = "1f0l2cqp2g3llhr9jl6jj15k0wb5q8n29vqj99xy4p5hqs78jk8g";
-+  };
- 
--  patches = [./header-order.patch];
-+  patches = [ ./header-order.patch ];
- 
--  doBspatch = a.fullDepEntry ''
+-  patches = [ ./scons-env.patch ];
 +  postPatch = ''
-     cp campaigns/tutorial-part4.map{,.orig}
-     bspatch  campaigns/tutorial-part4.map{.orig,} ${tutorial4patch}
--  '' ["minInit" "doUnpack" "addInputs"];
-+    sed -i -e "s@env = Environment()@env = Environment( ENV = os.environ )@" SConstruct
++    sed -i -e "s@ENV = dict.*@ENV = os.environ@g" SConstruct
 +  '';
  
--  # FIXME
--  # I officially fail to understand what goes on, but that seems to work
--  # too well not to use. Yes, it is ugly, I know...
--  workaroundScons = a.fullDepEntry ''
--    echo '#! ${a.stdenv.shell}' >> o
--    echo 'g++ -o "$@"' >> o
--    chmod a+x o
--    export PATH="$PATH:$PWD"
--  '' ["minInit"];
-+  buildInputs = [ mesa SDL scons SDL_ttf SDL_image zlib SDL_net speex libvorbis libogg boost fribidi bsdiff ];
+   buildInputs = [ scons pkgconfig openssl protobuf boost zlib ];
  
--  sconsFlags = [
--    "DATADIR=$out/share/globulation2/glob2"
--    "BINDIR=$out/bin"
--    "INSTALLDIR=$out/share/globulation2"
--  ];
-+  buildPhase = ''
-+    scons
-+  '';
-+
-+  installPhase = ''
-+    scons install \
-+      BINDIR=$out/bin \
-+      INSTALLDIR=$out/share/globulation2 \
-+      DATADIR=$out/share/globulation2/glob2
-+  '';
-       
--  meta = {
-+  meta = with stdenv.lib; {
-     description = "RTS without micromanagement";
--    maintainers = with a.lib.maintainers;
--    [
--      raskin
--    ];
--    platforms = with a.lib.platforms;
--      linux;
--    license = a.lib.licenses.gpl3;
--  };
--  passthru = {
--    updateInfo = {
--      downloadPage = "http://globulation2.org/wiki/Download_and_Install";
--    };
-+    maintainers = with maintainers; [ raskin ];
-+    platforms = platforms.linux;
-+    license = licenses.gpl3;
-   };
--}) x
-+  passthru.updateInfo.downloadPage = "http://globulation2.org/wiki/Download_and_Install";
-+}
+-  RIPPLED_BOOST_HOME = boost.out;
+-  RIPPLED_ZLIB_HOME = zlib.out;
+   buildPhase = "scons build/rippled";
  
+   installPhase = ''
+diff --git a/pkgs/servers/rippled/scons-env.patch b/pkgs/servers/rippled/scons-env.patch
+deleted file mode 100644
+index 5b80e77bb2e0..000000000000
+--- a/pkgs/servers/rippled/scons-env.patch
++++ /dev/null
+@@ -1,46 +0,0 @@
+-diff --git a/SConstruct b/SConstruct
+-index 8ba8bbd..95eab3b 100644
+---- a/SConstruct
+-+++ b/SConstruct
+-@@ -24,6 +24,8 @@ USING_CLANG = OSX or os.environ.get('CC', None) == 'clang'
+- #
+- BOOST_HOME = os.environ.get("RIPPLED_BOOST_HOME", None)
+- 
+-+ZLIB_HOME = os.environ.get("RIPPLED_ZLIB_HOME", None)
+-+
+- 
+- if OSX or Ubuntu or Debian or Archlinux:
+-     CTAGS = 'ctags'
+-@@ -36,7 +38,7 @@ else:
+- # scons tools
+- #
+- 
+--HONOR_ENVS = ['CC', 'CXX', 'PATH']
+-+HONOR_ENVS = ['CC', 'CXX', 'PATH', 'PKG_CONFIG_PATH']
+- 
+- env = Environment(
+-     tools = ['default', 'protoc'],
+-@@ -156,8 +158,8 @@ INCLUDE_PATHS = [
+-     'build/proto'
+-     ]
+- 
+--# if BOOST_HOME:
+--#     INCLUDE_PATHS.append(BOOST_HOME)
+-+if BOOST_HOME:
+-+    INCLUDE_PATHS.append("%s/include" % BOOST_HOME)
+- 
+- #-------------------------------------------------------------------------------
+- #
+-@@ -261,7 +263,11 @@ env.Append(
+- # such, as installed into `/usr/lib/`
+- if BOOST_HOME is not None:
+-     env.Prepend(
+--        LIBPATH = ["%s/stage/lib" % BOOST_HOME])
+-+        LIBPATH = ["%s/lib" % BOOST_HOME])
+-+
+-+if ZLIB_HOME is not None:
+-+    env.Prepend(
+-+        LIBPATH = ["%s/lib" % ZLIB_HOME])
+- 
+- if not OSX:
+-     env.Append(LINKFLAGS = [
