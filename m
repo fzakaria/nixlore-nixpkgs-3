@@ -1,15 +1,15 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] update google music-manager
-Date: Tue, 23 Sep 2014 18:57:01 +0000
-Message-ID: <4206.c56571269@nixpkgs.nixlore.dev>
+Date: Tue, 23 Sep 2014 19:06:17 +0000
+Message-ID: <4206.c56572715@nixpkgs.nixlore.dev>
 In-Reply-To: <4206@nixpkgs.nixlore.dev>
 References: <4206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4206#issuecomment-56571269
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4206#issuecomment-56572715
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That was simply an example rather than a newest version. http://packages.gentoo.org/package/media-sound/google-musicmanager seems to imply that at least 1.0.117 is out.
+@Fuuzetsu tried to get link, but it doesn't work. Got only the version I've commited.
