@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "joefiorini" <joefiorini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Boost Updates
-Date: Tue, 23 Sep 2014 13:00:51 +0000
-Message-ID: <4085.c56515576@nixpkgs.nixlore.dev>
-In-Reply-To: <4085@nixpkgs.nixlore.dev>
-References: <4085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Allow ansible to install on darwin platforms
+Date: Tue, 23 Sep 2014 13:25:23 +0000
+Message-ID: <4207.c56518593@nixpkgs.nixlore.dev>
+In-Reply-To: <4207@nixpkgs.nixlore.dev>
+References: <4207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4085#issuecomment-56515576
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4207#issuecomment-56518593
+X-GitHub-Login: joefiorini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that I didn't revert - I added Boost 1.55 back in. So 1.56 is still there.
+I updated to use `platforms.linux ++ [ "x86_64-darwin" ]` as suggested by @madjar.
