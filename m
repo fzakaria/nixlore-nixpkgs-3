@@ -1,73 +1,58 @@
 From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/22] geeqie: Refactor
-Date: Tue, 23 Sep 2014 17:22:57 +0000
-Message-ID: <4238.patch.096e002f0b2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/22] synfigstudio: Refactor
+Date: Tue, 23 Sep 2014 17:22:58 +0000
+Message-ID: <4238.patch.d660565747b3@nixpkgs.nixlore.dev>
 In-Reply-To: <4238@nixpkgs.nixlore.dev>
 References: <4238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4238/commits/096e002f0b2ff593129361189d72d5ffbefb9ac6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4238/commits/d660565747b349b67cd31495ba7a1e504f073694
 X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/geeqie/default.nix | 40 ++++++++++---------
- 1 file changed, 22 insertions(+), 18 deletions(-)
+ .../graphics/synfigstudio/default.nix            | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/graphics/geeqie/default.nix b/pkgs/applications/graphics/geeqie/default.nix
-index e914186ac815..902538991fd3 100644
---- a/pkgs/applications/graphics/geeqie/default.nix
-+++ b/pkgs/applications/graphics/geeqie/default.nix
-@@ -1,5 +1,6 @@
--{ stdenv, fetchgit, pkgconfig, autoconf, automake, gtk, libpng, exiv2, lcms
--, intltool, gettext, libchamplain, fbida }:
-+{ stdenv, fetchgit, autoconf, automake, libtool, pkgconfig, gtk, libpng, exiv2
-+, lcms, intltool, gettext, libchamplain, fbida
-+}:
+diff --git a/pkgs/applications/graphics/synfigstudio/default.nix b/pkgs/applications/graphics/synfigstudio/default.nix
+index de34ee7447fb..6af51e817785 100644
+--- a/pkgs/applications/graphics/synfigstudio/default.nix
++++ b/pkgs/applications/graphics/synfigstudio/default.nix
+@@ -23,6 +23,11 @@ let
+        sha256 = "04mx321z929ngl65hfc1hv5jw37wqbh8y2avmpvajagvn6lp3zdl";
+     };
  
- stdenv.mkDerivation rec {
-   name = "geeqie-${version}";
-@@ -11,22 +12,25 @@ stdenv.mkDerivation rec {
-     sha256 = "1h9w0jrcqcp5jjgmks5pvpppnfxhcd1s3vqlyb3qyil2wfk8n8wp";
-   };
++    configureFlags = [
++      "--with-boost=${boost.dev}"
++      "--with-boost-libdir=${boost.lib}/lib"
++    ];
++
+     patches = [ ./synfig-cstring.patch ];
  
--  preConfigure = "./autogen.sh";
--
--  configureFlags = [ "--enable-gps" ];
--
--  buildInputs =
--    [ pkgconfig autoconf automake gtk libpng exiv2 lcms intltool gettext
--      libchamplain
--    ];
--
--  postInstall =
--    ''
--      # Allow geeqie to find exiv2 and exiftran, necessary to
--      # losslessly rotate JPEG images.
--      sed -i $out/lib/geeqie/geeqie-rotate \
--          -e '1 a export PATH=${exiv2}/bin:${fbida}/bin:$PATH'
--    '';
+     buildInputs = [
+@@ -35,15 +40,20 @@ stdenv.mkDerivation rec {
+   name = "synfigstudio-${version}";
+ 
+   src = fetchurl {
+-       url = "mirror://sourceforge/synfig/${name}.tar.gz";
+-       sha256 = "13hw4z6yx70g4mnjmvmxkk7b1qzlwmqjhxflq5dd6cqdsmfw9mc7";
+-    };
++    url = "mirror://sourceforge/synfig/${name}.tar.gz";
++    sha256 = "13hw4z6yx70g4mnjmvmxkk7b1qzlwmqjhxflq5dd6cqdsmfw9mc7";
++  };
+ 
+   buildInputs = [
+     ETL boost cairo fontsConf gettext glibmm gtk gtkmm imagemagick intltool
+     intltool libsigcxx libtool libxmlxx pkgconfig synfig
+   ];
+ 
 +  configureFlags = [
-+    "--enable-gps"
++    "--with-boost=${boost.dev}"
++    "--with-boost-libdir=${boost.lib}/lib"
 +  ];
 +
-+  configurePhase = ''
-+    ./autogen.sh $configureFlags
-+  '';
-+
-+  buildInputs = [
-+    autoconf automake libtool pkgconfig gtk libpng exiv2 lcms intltool gettext
-+    libchamplain
-+  ];
-+
-+  postInstall = ''
-+    # Allow geeqie to find exiv2 and exiftran, necessary to
-+    # losslessly rotate JPEG images.
-+    sed -i $out/lib/geeqie/geeqie-rotate \
-+        -e '1 a export PATH=${exiv2}/bin:${fbida}/bin:$PATH'
-+  '';
- 
-   meta = with stdenv.lib; {
-     description = "Lightweight GTK+ based image viewer";
+   preBuild = ''
+     export FONTCONFIG_FILE=${fontsConf}
+   '';
