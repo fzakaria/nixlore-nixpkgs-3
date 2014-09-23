@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] new Go support function 'buildGoPackage'
-Date: Tue, 23 Sep 2014 07:55:25 +0000
-Message-ID: <4222.c56486394@nixpkgs.nixlore.dev>
-In-Reply-To: <4222@nixpkgs.nixlore.dev>
-References: <4222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlnet: update 3.7.3 -> 3.7.6
+Date: Tue, 23 Sep 2014 07:57:23 +0000
+Message-ID: <4216.c56486576@nixpkgs.nixlore.dev>
+In-Reply-To: <4216@nixpkgs.nixlore.dev>
+References: <4216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4222#issuecomment-56486394
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4216#issuecomment-56486576
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An example how to use with go2nix would be awesome ;)
+This might highlight that the problem reported by Travis is not related to this PR. AFAICT Travis does not see what gets fixed (here ocamlnet, that has been broken by the merge of #4197) but only things that stay broken.
