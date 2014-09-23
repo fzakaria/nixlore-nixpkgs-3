@@ -1,22 +1,16 @@
-From: "ibeex" <ibeex@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: add Darwin as supported platform for ffmpeg 2.x.nix
-Date: Tue, 23 Sep 2014 08:17:46 +0000
-Message-ID: <4117.c56488334@nixpkgs.nixlore.dev>
-In-Reply-To: <4117@nixpkgs.nixlore.dev>
-References: <4117@nixpkgs.nixlore.dev>
+Subject: Re: cmplayer fails to build on Hydra
+Date: Tue, 23 Sep 2014 08:39:09 +0000
+Message-ID: <4220.c56490205@nixpkgs.nixlore.dev>
+In-Reply-To: <4220@nixpkgs.nixlore.dev>
+References: <4220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4117#issuecomment-56488334
-X-GitHub-Login: ibeex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4220#issuecomment-56490205
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-after adding `false` building starts, but then libvpx fails,
-
-```
-make[1]: *** [vp9/common/x86/vp9_loopfilter_intrin_avx2.c.o] Error 1 
-make: *** [.DEFAULT] Error 2
-builder for ‘/nix/store/vp54pjxr8gsxkjqyyai35y20qx08jrrw-libvpx-1.3.0.drv’ failed with exit code 2
-error: build of ‘/nix/store/vp54pjxr8gsxkjqyyai35y20qx08jrrw-libvpx-1.3.0.drv’ failed
-```
+Read through logs and checked local env, but can't really get what's going on -- why would "python" be missing in Hydra's env and exist in local --pure shell? I don't have any means for testing on Hydra as far as I understood, but if using something like "python2" would fix this, I would love to get an explanation. Other than that, I have no ideas for now.
+Also @Fuuzetsu -- thanks for briefing on Hydra and monitor!
