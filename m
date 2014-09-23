@@ -1,125 +1,64 @@
 From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/22] libtorrent-rasterbar: Add generic builder and 0.16.x derivation
-Date: Tue, 23 Sep 2014 17:22:51 +0000
-Message-ID: <4238.patch.4c0d152d1ee7@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/22] qbittorrent: Refactor
+Date: Tue, 23 Sep 2014 17:22:52 +0000
+Message-ID: <4238.patch.8f8712b1e19a@nixpkgs.nixlore.dev>
 In-Reply-To: <4238@nixpkgs.nixlore.dev>
 References: <4238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4238/commits/4c0d152d1ee7c5a5bdb279e65dddf2f25bedd42a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4238/commits/8f8712b1e19abc3fad342f23c28beef362190990
 X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libtorrent-rasterbar/0.16.nix   |  6 ++++
- .../libtorrent-rasterbar/default.nix          | 30 ++++---------------
- .../libtorrent-rasterbar/generic.nix          | 30 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  7 +++++
- 4 files changed, 48 insertions(+), 25 deletions(-)
- create mode 100644 pkgs/development/libraries/libtorrent-rasterbar/0.16.nix
- create mode 100644 pkgs/development/libraries/libtorrent-rasterbar/generic.nix
+ .../networking/p2p/qbittorrent/default.nix         | 14 ++++++++++----
+ pkgs/top-level/all-packages.nix                    |  4 +++-
+ 2 files changed, 13 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/libtorrent-rasterbar/0.16.nix b/pkgs/development/libraries/libtorrent-rasterbar/0.16.nix
-new file mode 100644
-index 000000000000..6298f2f0c0f3
---- /dev/null
-+++ b/pkgs/development/libraries/libtorrent-rasterbar/0.16.nix
-@@ -0,0 +1,6 @@
-+{ callPackage, ... } @ args:
-+
-+callPackage ./generic.nix (args // {
-+  version = "0.16.17";
-+  sha256 = "1w5gcizd6jlvzwgy0307az856h0cly685yf275p1v6bdcafd58b7";
-+})
-diff --git a/pkgs/development/libraries/libtorrent-rasterbar/default.nix b/pkgs/development/libraries/libtorrent-rasterbar/default.nix
-index 761fe1d94fb2..e1f1fc179d63 100644
---- a/pkgs/development/libraries/libtorrent-rasterbar/default.nix
-+++ b/pkgs/development/libraries/libtorrent-rasterbar/default.nix
-@@ -1,26 +1,6 @@
--{ stdenv, fetchurl, boost, openssl, pkgconfig, zlib, python, libiconvOrNull, geoip }:
-+{ callPackage, ... } @ args:
+diff --git a/pkgs/applications/networking/p2p/qbittorrent/default.nix b/pkgs/applications/networking/p2p/qbittorrent/default.nix
+index 2294dd245a5f..51c43771bcf7 100644
+--- a/pkgs/applications/networking/p2p/qbittorrent/default.nix
++++ b/pkgs/applications/networking/p2p/qbittorrent/default.nix
+@@ -2,15 +2,21 @@
+ , pkgconfig }:
  
--stdenv.mkDerivation rec {
--  name = "libtorrent-rasterbar-1.0.2";
--  
--  src = fetchurl {
--    url = "mirror://sourceforge/libtorrent/${name}.tar.gz";
--    sha256 = "1ph4cb6nrk2hiy89j3kz1wj16ph0b9yixrf4f4935rnzhha8x31w";
--  };
--
--  buildInputs = [ boost pkgconfig openssl zlib python libiconvOrNull geoip ];
--
--  configureFlags = [ 
--    "--enable-python-binding"
--    "--with-libgeoip=system"
--    "--with-libiconv=yes"
--    "--with-boost=${boost.lib}"
-- ];
--  
--  meta = with stdenv.lib; {
--    homepage = http://www.rasterbar.com/products/libtorrent/;
--    description = "A C++ BitTorrent implementation focusing on efficiency and scalability";
--    license = licenses.bsd3;
--    maintainers = [ maintainers.phreedom ];
--  };
--}
-+callPackage ./generic.nix (args // {
-+  version = "1.0.2";
-+  sha256 = "1ph4cb6nrk2hiy89j3kz1wj16ph0b9yixrf4f4935rnzhha8x31w";
-+})
-diff --git a/pkgs/development/libraries/libtorrent-rasterbar/generic.nix b/pkgs/development/libraries/libtorrent-rasterbar/generic.nix
-new file mode 100644
-index 000000000000..f47ff1081bc8
---- /dev/null
-+++ b/pkgs/development/libraries/libtorrent-rasterbar/generic.nix
-@@ -0,0 +1,30 @@
-+{ stdenv, fetchurl, boost, openssl, pkgconfig, zlib, python, libiconvOrNull, geoip
-+# Version specific options
-+, version, sha256
-+, ... }:
-+
-+stdenv.mkDerivation rec {
-+  name = "libtorrent-rasterbar-${version}";
-+  
-+  src = fetchurl {
-+    url = "mirror://sourceforge/libtorrent/${name}.tar.gz";
-+    inherit sha256;
-+  };
-+
-+  buildInputs = [ boost pkgconfig openssl zlib python libiconvOrNull geoip ];
-+
-+  configureFlags = [ 
-+    "--enable-python-binding"
-+    "--with-libgeoip=system"
-+    "--with-libiconv=yes"
-+    "--with-boost=${boost.dev}"
-+    "--with-boost-libdir=${boost.lib}/lib"
-+  ] ++ stdenv.lib.optional (libiconvOrNull != null) "--with-libiconv=yes";
-+  
-+  meta = with stdenv.lib; {
-+    homepage = http://www.rasterbar.com/products/libtorrent/;
-+    description = "A C++ BitTorrent implementation focusing on efficiency and scalability";
-+    license = licenses.bsd3;
-+    maintainers = [ maintainers.phreedom ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 75dbaa22a883..5e41450296ba 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6048,6 +6048,13 @@ let
-       else stdenv;
+ stdenv.mkDerivation rec {
+-  name = "qbittorrent-3.1.10";
++  name = "qbittorrent-3.1.11";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/qbittorrent/${name}.tar.xz";
+-    sha256 = "0xhqli191r5v9b5x6wj1wsjlj6svf6ldgzl7jza39q3ipr5c2pg6";
++    sha256 = "0qvz8ifk01b9sw9x5yh3b5kmssx5yi026zvgvabdvfaqkvcmw43i";
    };
  
-+  libtorrentRasterbar_0_16 = callPackage ../development/libraries/libtorrent-rasterbar/0.16.nix {
-+    # fix "unrecognized option -arch" error
-+    stdenv = if stdenv.isDarwin
-+      then clangStdenv
-+      else stdenv;
-+  };
+-  buildInputs = [ qt4 which dbus_libs boost libtorrentRasterbar
+-    pkgconfig ];
++  buildInputs = [
++    qt4 which dbus_libs boost libtorrentRasterbar pkgconfig
++  ];
 +
-   libtoxcore = callPackage ../development/libraries/libtoxcore { };
++  configureFlags = [
++    "--with-libboost-lib=${boost.lib}/lib"
++    "--with-libboost-inc=${boost.dev}/include"
++  ];
  
-   libtsm = callPackage ../development/libraries/libtsm { };
+   # https://github.com/qbittorrent/qBittorrent/issues/1992 
+   #enableParallelBuilding = true;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5e41450296ba..5a4ec5d82b17 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10273,7 +10273,9 @@ let
+ 
+   pythonmagick = callPackage ../applications/graphics/PythonMagick { };
+ 
+-  qbittorrent = callPackage ../applications/networking/p2p/qbittorrent { };
++  qbittorrent = callPackage ../applications/networking/p2p/qbittorrent {
++    libtorrentRasterbar = libtorrentRasterbar_0_16;
++  };
+ 
+   eiskaltdcpp = callPackage ../applications/networking/p2p/eiskaltdcpp { lua5 = lua5_1; };
+ 
