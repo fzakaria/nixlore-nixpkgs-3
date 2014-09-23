@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libvpx fails on darwin
-Date: Tue, 23 Sep 2014 12:18:50 +0000
-Message-ID: <4227.c56511031@nixpkgs.nixlore.dev>
-In-Reply-To: <4227@nixpkgs.nixlore.dev>
-References: <4227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] update google music-manager
+Date: Tue, 23 Sep 2014 12:31:06 +0000
+Message-ID: <4206.c56512272@nixpkgs.nixlore.dev>
+In-Reply-To: <4206@nixpkgs.nixlore.dev>
+References: <4206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4227#issuecomment-56511031
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4206#issuecomment-56512272
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A log link: http://hydra.nixos.org/build/14131210/nixlog/1/raw.
+Done. Indeed can't find the latest version's direct link, but this one seems to work correctly.
