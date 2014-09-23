@@ -1,25 +1,20 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild / install-grub.pl broken in current master (may break upgrading between major NixOS releases)
-Date: Tue, 23 Sep 2014 18:06:03 +0000
-Message-ID: <4236.c56563354@nixpkgs.nixlore.dev>
-In-Reply-To: <4236@nixpkgs.nixlore.dev>
-References: <4236@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cjdns: update from 20140919 20140922
+Date: Tue, 23 Sep 2014 18:18:28 +0000
+Message-ID: <4240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4236#issuecomment-56563354
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4240
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just to make everything a bit more confusing. I haven't been able to do a switch since at least Sep 11. I think I get the same error:
+package installs to .../bin
+fix service module to look in .../bin
 
-```
-Use of uninitialized value $_[0] in substitution (s///) at /nix/store/bkz3imw9if5l7g17pyn4qdk7qn0v8j5d-perl-5.16.3/lib/perl5/5.16.3/File/Basename.pm line 341.
-fileparse(): need a valid pathname at /nix/store/pmashz5671fadjfyxaxf6r0bcz5839m4-install-grub.pl line 361.
-warning: error(s) occured while switching to the new configuration
-```
+I messed up and forgot that I replaced 'cp $out/sbin' with installBin in the package, and that broke the service.
 
-I have been using rebuild test instead. NixOps deploy using the same nixpkgs checkout onto another machine has been fine though..
-
-Last successful grub entry, for me, is from d43f1c86
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4240
+base-commit: 574c2dd3a028865e2042b43b0422c9501f3b9154
