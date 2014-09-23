@@ -1,32 +1,32 @@
 From: "Thomas Strobel" <ts468@cam.ac.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] Use Nix default version of boost library.
-Date: Tue, 23 Sep 2014 09:49:29 +0000
-Message-ID: <4226.patch.48265fd1816b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] Disable tests for snapper-gui
+Date: Tue, 23 Sep 2014 09:49:30 +0000
+Message-ID: <4226.patch.97437ac7a1f7@nixpkgs.nixlore.dev>
 In-Reply-To: <4226@nixpkgs.nixlore.dev>
 References: <4226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4226/commits/48265fd1816ba5bb44221c5261bbbe90538c4c74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4226/commits/97437ac7a1f7f0518b9fff57189375a4a977ef75
 X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/top-level/python-packages.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bdc444ec30bf..1e26b713caca 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10077,8 +10077,7 @@ let
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 694ee88e9927..dcab11726002 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10807,6 +10807,9 @@ let
+       sha256 = "7a9f86fc17dbf130526e70c3e925eac30e2c74d6b932efbf7e7cd9fbba6dc4b1";
+     };
  
-   smartdeblur = callPackage ../applications/graphics/smartdeblur { };
++    # no tests available
++    doCheck = false;
++
+     propagatedBuildInputs = with pythonPackages; [ pygobject3 dbus ];
  
--  # TODO: boost is just fixed as boost156 is split into out and lib, and I don't know how to access lib
--  snapper = callPackage ../tools/misc/snapper { boost=boost149; };
-+  snapper = callPackage ../tools/misc/snapper { };
- 
-   snd = callPackage ../applications/audio/snd { };
- 
+     meta = {
