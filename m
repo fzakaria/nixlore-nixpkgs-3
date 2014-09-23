@@ -1,15 +1,16 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add package: snapper
-Date: Tue, 23 Sep 2014 17:19:07 +0000
-Message-ID: <4226.merged.1411492747@nixpkgs.nixlore.dev>
-In-Reply-To: <4226@nixpkgs.nixlore.dev>
-References: <4226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Upgraded termite to v8, and its dependency vte to v0.38.0
+Date: Tue, 23 Sep 2014 17:21:36 +0000
+Message-ID: <4237.c56556441@nixpkgs.nixlore.dev>
+In-Reply-To: <4237@nixpkgs.nixlore.dev>
+References: <4237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4226
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4237#issuecomment-56556441
+X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 574c2dd3a028865e2042b43b0422c9501f3b9154.
+The NEWS for 0.38.0 is not published yet, as far as I know.
+All I know is that the API changed between 0.36 and 0.37.
