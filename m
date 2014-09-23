@@ -1,25 +1,19 @@
-From: "aristidb" <aristidb@users.noreply.github.com>
+From: "falsifian" <falsifian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Make pulseaudio optional for Qt 5
-Date: Tue, 23 Sep 2014 07:07:52 +0000
-Message-ID: <4221.c56482996@nixpkgs.nixlore.dev>
-In-Reply-To: <4221@nixpkgs.nixlore.dev>
-References: <4221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: Update to 32.0.2.
+Date: Tue, 23 Sep 2014 07:11:21 +0000
+Message-ID: <4219.c56483247@nixpkgs.nixlore.dev>
+In-Reply-To: <4219@nixpkgs.nixlore.dev>
+References: <4219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4221#issuecomment-56482996
-X-GitHub-Login: aristidb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4219#issuecomment-56483247
+X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wouldn't that pretty much disable Hydra for those users? And what's the big
-benefit?
-Am 23.09.2014 09:04 schrieb "Mateusz Kowalczyk" notifications@github.com:
+I think the error is unrelated.  mozplugger doesn't build at a commit before the pull request either, for the same reason.
 
-> Qt5 lists pulseaudio in its dependencies. It'd be great if that was made
-> optional based on whether pulseaudio is enabled on the user's system. cc
-> @bbenoist https://github.com/bbenoist
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/issues/4221.
+My guess is that the site removed the source because our version is very old.  (They list seven versions available for download, all of which are newer.)
+
+Should we just mark it as broken?  I don't know enough about mozplugger to test it, and it doesn't have a maintainer listed.
