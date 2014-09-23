@@ -1,19 +1,21 @@
-From: "falsifian" <falsifian@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: Update to 32.0.2.
-Date: Tue, 23 Sep 2014 07:11:21 +0000
-Message-ID: <4219.c56483247@nixpkgs.nixlore.dev>
-In-Reply-To: <4219@nixpkgs.nixlore.dev>
-References: <4219@nixpkgs.nixlore.dev>
+Subject: Re: Make pulseaudio optional for Qt 5
+Date: Tue, 23 Sep 2014 07:15:26 +0000
+Message-ID: <4221.c56483548@nixpkgs.nixlore.dev>
+In-Reply-To: <4221@nixpkgs.nixlore.dev>
+References: <4221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4219#issuecomment-56483247
-X-GitHub-Login: falsifian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4221#issuecomment-56483548
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the error is unrelated.  mozplugger doesn't build at a commit before the pull request either, for the same reason.
+> Wouldn't that pretty much disable Hydra for those users? 
 
-My guess is that the site removed the source because our version is very old.  (They list seven versions available for download, all of which are newer.)
+Perhaps. Maybe we could build a second version without pulse if there's a big demand. This just goes down to the old discussion that we can't customise packages very well without incurring a huge hit by not being able to use Hydra.
 
-Should we just mark it as broken?  I don't know enough about mozplugger to test it, and it doesn't have a maintainer listed.
+> And what's the big benefit?
+
+I except to not have pulseaudio anywhere near me if I set `config.pulseaudio.enable = false;`. Whether it's a ‘big’ benefit or not is arguable, it just seems like a configuration failure.
