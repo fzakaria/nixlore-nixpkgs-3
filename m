@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "michelk" <michelk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] new Go support function 'buildGoPackage'
-Date: Tue, 23 Sep 2014 07:29:16 +0000
-Message-ID: <4222.c56484507@nixpkgs.nixlore.dev>
-In-Reply-To: <4222@nixpkgs.nixlore.dev>
-References: <4222@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Saga: Initial Expression
+Date: Tue, 23 Sep 2014 07:36:09 +0000
+Message-ID: <4223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4222#issuecomment-56484507
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4223
+X-GitHub-Login: michelk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @offlinehacker @cstrahan
+TODO: Existing optional dependencies should be marked (e.g `libharu`, `opencv`, `vigra`); [liblas](http://www.liblas.org/) is still missing.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4223
+base-commit: 27f3301650066cc70eff3fa56d17c4dc2e93c289
