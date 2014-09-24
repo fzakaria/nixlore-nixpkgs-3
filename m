@@ -1,15 +1,17 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Replace resumeDevice with autodetection of hibernation partition
-Date: Wed, 24 Sep 2014 10:01:40 +0000
-Message-ID: <4244.c56649233@nixpkgs.nixlore.dev>
-In-Reply-To: <4244@nixpkgs.nixlore.dev>
-References: <4244@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Android studio and idea fsnotifier
+Date: Wed, 24 Sep 2014 10:16:22 +0000
+Message-ID: <4253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4244#issuecomment-56649233
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4253
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm sorry, I have missed exactly the case when the file would be used -- for it, resumeDevice will likely be needed. I'll fix this later and test with file; don't pull this for now.
+These patches were added by someone who prefer to be anonymous. I've tested them and they work well.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4253
+base-commit: 9ae10b2cac1156f44d14a544993ffe209d91f792
