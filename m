@@ -1,15 +1,17 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "matejc" <matejc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNOME 3.14 requires new fontconfig
-Date: Tue, 23 Sep 2014 23:29:57 +0000
-Message-ID: <4232.c56605809@nixpkgs.nixlore.dev>
-In-Reply-To: <4232@nixpkgs.nixlore.dev>
-References: <4232@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go: fix go 1.3.1 build
+Date: Wed, 24 Sep 2014 00:00:02 +0000
+Message-ID: <4243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4232#issuecomment-56605809
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4243
+X-GitHub-Login: matejc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So if I've understood correctly, it's about adding an /etc/fonts{fontconfig_major_breaker_version_here} as one of the fontconfig directories? I'm asking because I'd like to look at your branch, but know nothing about fontconfig.
+disable one test to fix go build
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4243
+base-commit: 759e047fe93a9e9106a82053e8e039204c5f5df7
