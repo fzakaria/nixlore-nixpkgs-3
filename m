@@ -1,17 +1,17 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "VShell" <VShell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Replace resumeDevice with autodetection of hibernation partition
-Date: Wed, 24 Sep 2014 15:15:50 +0000
-Message-ID: <4244.c56685672@nixpkgs.nixlore.dev>
-In-Reply-To: <4244@nixpkgs.nixlore.dev>
-References: <4244@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] 14.04: Update bash patchset to fix CVE-2014-6271
+Date: Wed, 24 Sep 2014 15:22:33 +0000
+Message-ID: <4258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4244#issuecomment-56685672
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4258
+X-GitHub-Login: VShell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good.
+https://marc.info/?l=oss-security&m=141156757630394&w=2
 
-As an optimization, it may be possible to get the suspend device from udev (since presumably it has already called blkid on known devices). See e.g. `udevadm info --export-db`.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4258
+base-commit: 4e5c8b34f840ebbc46bebbbd5647c846803d0333
