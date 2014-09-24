@@ -1,15 +1,15 @@
-From: "VShell" <VShell@users.noreply.github.com>
+From: "thespacepanda" <thespacepanda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update bash patchset to fix remote execution vulnerability, CVE-2014-6271
-Date: Wed, 24 Sep 2014 15:47:22 +0000
-Message-ID: <4257.c56690939@nixpkgs.nixlore.dev>
-In-Reply-To: <4257@nixpkgs.nixlore.dev>
-References: <4257@nixpkgs.nixlore.dev>
+Subject: Re: Using zsh as your default shell makes nix-shell have a strange prompt
+Date: Wed, 24 Sep 2014 15:48:33 +0000
+Message-ID: <4178.c56691128@nixpkgs.nixlore.dev>
+In-Reply-To: <4178@nixpkgs.nixlore.dev>
+References: <4178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4257#issuecomment-56690939
-X-GitHub-Login: VShell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4178#issuecomment-56691128
+X-GitHub-Login: thespacepanda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ocharles That was for release-14.04, this is for master. Wasn't sure what to do so submitted a pull request for each branch.
+I have done so (https://github.com/NixOS/nix/issues/355). Thank you for your help and guidance.
