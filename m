@@ -1,26 +1,17 @@
-From: "aristidb" <aristidb@users.noreply.github.com>
+From: "cbpark" <cbpark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update bash patchset to fix remote execution vulnerability, CVE-2014-6271
-Date: Wed, 24 Sep 2014 19:39:23 +0000
-Message-ID: <4257.c56726459@nixpkgs.nixlore.dev>
-In-Reply-To: <4257@nixpkgs.nixlore.dev>
-References: <4257@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add mersenne-random
+Date: Wed, 24 Sep 2014 19:44:07 +0000
+Message-ID: <4261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4257#issuecomment-56726459
-X-GitHub-Login: aristidb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4261
+X-GitHub-Login: cbpark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Slightly in favor of merging just the batch PR to not risk making master
-unbuildable, which would prevent people from using the new version of bash
-as well.
+This adds mersenne-random package for Haskell. See [mersenne-random](http://hackage.haskell.org/package/mersenne-random) in Hackage.
 
-2014-09-24 21:37 GMT+02:00 Mateusz Kowalczyk notifications@github.com:
-
-> We could take this change to merge in a bunch of other mass-rebuild PRs as
-> well.
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/pull/4257#issuecomment-56726232.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4261
+base-commit: 3e3c29c8c3deeb3df3aff305471789fbc86ef53c
