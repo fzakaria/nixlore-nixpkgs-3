@@ -1,159 +1,204 @@
 From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] kde-4.14: Make it all build.
-Date: Wed, 24 Sep 2014 21:55:42 +0000
-Message-ID: <4265.patch.0e8e45f3ab3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] kde: Allow kde_next as a desktop environment
+Date: Wed, 24 Sep 2014 21:55:43 +0000
+Message-ID: <4265.patch.bea503ec3665@nixpkgs.nixlore.dev>
 In-Reply-To: <4265@nixpkgs.nixlore.dev>
 References: <4265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4265/commits/0e8e45f3ab3cfd4b57d8ee52b8b88bf3412242c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4265/commits/bea503ec3665a2b38ff364b61f179c38918915be
 X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is the same as
+https://github.com/wmertens/nixpkgs/commit/93fda9e353bb9408ea80339f36fa513742d65ddf
 ---
- pkgs/desktops/kde-4.14/kdeedu/kalzium.nix       | 4 ++--
- pkgs/desktops/kde-4.14/kdeedu/kstars.nix        | 4 ++--
- pkgs/desktops/kde-4.14/kdeedu/step.nix          | 4 ++--
- pkgs/desktops/kde-4.14/kdegraphics/gwenview.nix | 5 +++--
- pkgs/desktops/kde-4.14/kdepim.nix               | 4 ++--
- pkgs/desktops/kde-4.14/kdeplasma-addons.nix     | 4 ++--
- pkgs/desktops/kde-4.14/kdeutils/kgpg.nix        | 4 ++--
- pkgs/top-level/all-packages.nix                 | 1 -
- 8 files changed, 15 insertions(+), 15 deletions(-)
+ .../services/x11/desktop-managers/default.nix |   2 +-
+ .../x11/desktop-managers/kde4_next.nix        | 163 ++++++++++++++++++
+ 2 files changed, 164 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/modules/services/x11/desktop-managers/kde4_next.nix
 
-diff --git a/pkgs/desktops/kde-4.14/kdeedu/kalzium.nix b/pkgs/desktops/kde-4.14/kdeedu/kalzium.nix
-index 09de79ce1c05..8338eee55110 100644
---- a/pkgs/desktops/kde-4.14/kdeedu/kalzium.nix
-+++ b/pkgs/desktops/kde-4.14/kdeedu/kalzium.nix
-@@ -1,9 +1,9 @@
--{ kde, kdelibs, facile, ocaml, eigen, openbabel, avogadro, pkgconfig }:
-+{ kde, kdelibs, facile, ocaml, eigen2, eigen, openbabel, avogadro, pkgconfig }:
- kde {
- 
- # TODO: chemical mime data
- 
--  buildInputs = [ kdelibs facile ocaml eigen openbabel avogadro ];
-+  buildInputs = [ kdelibs facile ocaml eigen2 eigen openbabel avogadro ];
- 
-   nativeBuildInputs = [ pkgconfig ];
- 
-diff --git a/pkgs/desktops/kde-4.14/kdeedu/kstars.nix b/pkgs/desktops/kde-4.14/kdeedu/kstars.nix
-index 0832dc2121e2..a5e9bee180e1 100644
---- a/pkgs/desktops/kde-4.14/kdeedu/kstars.nix
-+++ b/pkgs/desktops/kde-4.14/kdeedu/kstars.nix
-@@ -1,10 +1,10 @@
--{ kde, kdelibs, eigen, xplanet, indilib, pkgconfig }:
-+{ kde, kdelibs, eigen, xplanet, indilib_0_9_9, pkgconfig, qjson }:
- 
- kde {
- 
- # TODO: wcslib, astrometry
- 
--  buildInputs = [ kdelibs eigen xplanet indilib ];
-+  buildInputs = [ kdelibs eigen xplanet indilib_0_9_9 qjson ];
- 
-   nativeBuildInputs = [ pkgconfig ];
- 
-diff --git a/pkgs/desktops/kde-4.14/kdeedu/step.nix b/pkgs/desktops/kde-4.14/kdeedu/step.nix
-index f36ccef9b7cd..95e991e84815 100644
---- a/pkgs/desktops/kde-4.14/kdeedu/step.nix
-+++ b/pkgs/desktops/kde-4.14/kdeedu/step.nix
-@@ -1,8 +1,8 @@
--{ kde, kdelibs, gsl, libqalculate, eigen, pkgconfig }:
-+{ kde, kdelibs, gsl, libqalculate, eigen2, pkgconfig }:
- 
- kde {
- 
--  buildInputs = [ kdelibs gsl libqalculate eigen ];
-+  buildInputs = [ kdelibs gsl libqalculate eigen2 ];
- 
-   nativeBuildInputs = [ pkgconfig ];
- 
-diff --git a/pkgs/desktops/kde-4.14/kdegraphics/gwenview.nix b/pkgs/desktops/kde-4.14/kdegraphics/gwenview.nix
-index 3ce9b3dcc78a..66a7c79a42bc 100644
---- a/pkgs/desktops/kde-4.14/kdegraphics/gwenview.nix
-+++ b/pkgs/desktops/kde-4.14/kdegraphics/gwenview.nix
-@@ -1,10 +1,11 @@
- { stdenv, kde, kdelibs, exiv2, kde_baseapps, libkipi, nepomuk_core
--, libjpeg, pkgconfig, kactivities, lcms2 }:
-+, libjpeg, pkgconfig, kactivities, lcms2, baloo, kfilemetadata, libkdcraw }:
- 
- kde {
- 
-   buildInputs =
--    [ kdelibs exiv2 nepomuk_core kactivities kde_baseapps libkipi libjpeg lcms2 ];
-+    [ kdelibs exiv2 nepomuk_core kactivities kde_baseapps libkipi libjpeg lcms2
-+      baloo kfilemetadata libkdcraw ];
- 
-   nativeBuildInputs = [ pkgconfig ];
- 
-diff --git a/pkgs/desktops/kde-4.14/kdepim.nix b/pkgs/desktops/kde-4.14/kdepim.nix
-index 4f364648d238..9f266e596a61 100644
---- a/pkgs/desktops/kde-4.14/kdepim.nix
-+++ b/pkgs/desktops/kde-4.14/kdepim.nix
-@@ -1,6 +1,6 @@
- { kde, boost, gpgme, libassuan, libxslt, kdepimlibs, kdepim_runtime
- , akonadi, shared_desktop_ontologies, cyrus_sasl, grantlee, prison
--, nepomuk_widgets, kactivities, libXScrnSaver, qjson
-+, nepomuk_widgets, kactivities, libXScrnSaver, qjson, baloo
- , pkgconfig }:
- 
- kde {
-@@ -10,7 +10,7 @@ kde {
-   buildInputs =
-     [ kdepimlibs boost shared_desktop_ontologies akonadi nepomuk_widgets
-       libxslt cyrus_sasl gpgme libassuan grantlee prison kactivities
--      libXScrnSaver qjson
-+      libXScrnSaver qjson baloo
-     ];
- 
-   nativeBuildInputs = [ pkgconfig ];
-diff --git a/pkgs/desktops/kde-4.14/kdeplasma-addons.nix b/pkgs/desktops/kde-4.14/kdeplasma-addons.nix
-index 550099830d91..2b1f1628cf1d 100644
---- a/pkgs/desktops/kde-4.14/kdeplasma-addons.nix
-+++ b/pkgs/desktops/kde-4.14/kdeplasma-addons.nix
-@@ -1,5 +1,5 @@
- { kde, kdelibs, marble, shared_desktop_ontologies, pkgconfig
--, boost, eigen, kde_workspace, attica, qca2, qimageblitz
-+, boost, eigen2, kde_workspace, attica, qca2, qimageblitz
- , kdepimlibs, libkexiv2, libqalculate, libXtst, libdbusmenu_qt
- , qjson, qoauth }:
- 
-@@ -10,7 +10,7 @@ kde {
-   KDEDIRS=marble;
- 
-   buildInputs = [ kdelibs boost kde_workspace kdepimlibs attica qjson qoauth
--                  eigen qca2 libXtst qimageblitz libqalculate 
-+                  eigen2 qca2 libXtst qimageblitz libqalculate 
-                   shared_desktop_ontologies marble libkexiv2 libdbusmenu_qt
+diff --git a/nixos/modules/services/x11/desktop-managers/default.nix b/nixos/modules/services/x11/desktop-managers/default.nix
+index ebdb2ad06491..43e04a3076c6 100644
+--- a/nixos/modules/services/x11/desktop-managers/default.nix
++++ b/nixos/modules/services/x11/desktop-managers/default.nix
+@@ -18,7 +18,7 @@ in
+   # determines the default: later modules (if enabled) are preferred.
+   # E.g., if KDE is enabled, it supersedes xterm.
+   imports = [
+-    ./none.nix ./xterm.nix ./xfce.nix ./kde4.nix
++    ./none.nix ./xterm.nix ./xfce.nix ./kde4.nix ./kde4_next.nix
+     ./e17.nix ./e18.nix ./e19.nix ./gnome3.nix ./xbmc.nix
    ];
  
-diff --git a/pkgs/desktops/kde-4.14/kdeutils/kgpg.nix b/pkgs/desktops/kde-4.14/kdeutils/kgpg.nix
-index 3ff1a286ae58..b3f95356d132 100644
---- a/pkgs/desktops/kde-4.14/kdeutils/kgpg.nix
-+++ b/pkgs/desktops/kde-4.14/kdeutils/kgpg.nix
-@@ -1,8 +1,8 @@
--{ kde, kdelibs, kdepimlibs, boost }:
-+{ kde, kdelibs, kdepimlibs, boost, gpgme }:
- 
- kde {
- 
--  buildInputs = [ kdelibs kdepimlibs boost ];
-+  buildInputs = [ kdelibs kdepimlibs boost gpgme ];
- 
-   meta = {
-     description = "Simple KDE GUI for GPG";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2420bb877176..dce5819915c7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11114,7 +11114,6 @@ let
-     }) ../desktops/kde-4.12;
- 
-   kde414 = kdePackagesFor (pkgs.kde414 // {
--      eigen = eigen2;
-       libusb = libusb1;
-       libcanberra = libcanberra_kde;
-     }) ../desktops/kde-4.14;
+diff --git a/nixos/modules/services/x11/desktop-managers/kde4_next.nix b/nixos/modules/services/x11/desktop-managers/kde4_next.nix
+new file mode 100644
+index 000000000000..568094358ba0
+--- /dev/null
++++ b/nixos/modules/services/x11/desktop-managers/kde4_next.nix
+@@ -0,0 +1,163 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
++
++let
++
++  xcfg = config.services.xserver;
++  cfg = xcfg.desktopManager.kde4_next;
++  xorg = pkgs.xorg;
++  kde = pkgs.kde4_next;
++
++  # Disable Nepomuk and Strigi by default.  As of KDE 4.7, they don't
++  # really work very well (e.g. searching files often fails to find
++  # files), segfault sometimes and consume significant resources.
++  # They can be re-enabled in the KDE System Settings under "Desktop
++  # Search".
++  nepomukConfig = pkgs.writeTextFile
++    { name = "nepomuk-config";
++      destination = "/share/config/nepomukserverrc";
++      text =
++        ''
++          [Basic Settings]
++          Start Nepomuk=false
++
++          [Service-nepomukstrigiservice]
++          autostart=false
++        '';
++    };
++
++  phononBackends = {
++    gstreamer = [
++      pkgs.phonon_backend_gstreamer
++      pkgs.gst_all.gstPluginsBase
++      pkgs.gst_all.gstPluginsGood
++      pkgs.gst_all.gstPluginsUgly
++      pkgs.gst_all.gstPluginsBad
++      pkgs.gst_all.gstFfmpeg # for mp3 playback
++      pkgs.gst_all.gstreamer # needed?
++    ];
++
++    vlc = [pkgs.phonon_backend_vlc];
++  };
++
++  phononBackendPackages = flip concatMap cfg.phononBackends
++    (name: attrByPath [name] (throw "unknown phonon backend `${name}'") phononBackends);
++
++in
++
++{
++  options = {
++
++    services.xserver.desktopManager.kde4_next = {
++      enable = mkOption {
++        type = types.bool;
++        default = false;
++        description = "Enable the KDE 4 desktop environment.";
++      };
++
++      phononBackends = mkOption {
++        type = types.listOf types.str;
++        default = ["gstreamer"];
++        example = ["gstreamer" "vlc"];
++        description = "Which phonon multimedia backend kde should use";
++      };
++    };
++
++  };
++
++
++  config = mkIf (xcfg.enable && cfg.enable) {
++
++    # If KDE 4 is enabled, make it the default desktop manager (unless
++    # overridden by the user's configuration).
++    # !!! doesn't work yet ("Multiple definitions. Only one is allowed
++    # for this option.")
++    # services.xserver.desktopManager.default = mkOverride 900 "kde4";
++
++    services.xserver.desktopManager.session = singleton
++      { name = "kde4_next";
++        bgSupport = true;
++        start =
++          ''
++            # The KDE icon cache is supposed to update itself
++            # automatically, but it uses the timestamp on the icon
++            # theme directory as a trigger.  Since in Nix the
++            # timestamp is always the same, this doesn't work.  So as
++            # a workaround, nuke the icon cache on login.  This isn't
++            # perfect, since it may require logging out after
++            # installing new applications to update the cache.
++            # See http://lists-archives.org/kde-devel/26175-what-when-will-icon-cache-refresh.html
++            rm -fv $HOME/.kde/cache-*/icon-cache.kcache
++
++            # Qt writes a weird ‘libraryPath’ line to
++            # ~/.config/Trolltech.conf that causes the KDE plugin
++            # paths of previous KDE invocations to be searched.
++            # Obviously using mismatching KDE libraries is potentially
++            # disastrous, so here we nuke references to the Nix store
++            # in Trolltech.conf.  A better solution would be to stop
++            # Qt from doing this wackiness in the first place.
++            if [ -e $HOME/.config/Trolltech.conf ]; then
++                sed -e '/nix\\store\|nix\/store/ d' -i $HOME/.config/Trolltech.conf
++            fi
++
++            # Start KDE.
++            exec ${kde.kdebase_workspace}/bin/startkde
++          '';
++      };
++
++    security.setuidOwners = singleton
++      { program = "kcheckpass";
++        source = "${kde.kdebase_workspace}/lib/kde4/libexec/kcheckpass";
++        owner = "root";
++        group = "root";
++        setuid = true;
++      };
++
++    environment.systemPackages =
++        [ kde.kdelibs
++
++          kde.kde_baseapps # Splitted kdebase
++          kde.kde_workspace
++          kde.kde_runtime
++          kde.konsole
++          kde.kate
++
++          kde.kde_wallpapers # contains kdm's default background
++          kde.oxygen_icons
++          pkgs.virtuoso # to enable Nepomuk to find Virtuoso
++
++          # Starts KDE's Polkit authentication agent.
++          kde.polkit_kde_agent
++
++          # Miscellaneous runtime dependencies.
++          kde.qt4 # needed for qdbus
++          pkgs.shared_mime_info
++          xorg.xmessage # so that startkde can show error messages
++          xorg.xset # used by startkde, non-essential
++          xorg.xauth # used by kdesu
++          pkgs.shared_desktop_ontologies # used by nepomuk
++          pkgs.strigi # used by nepomuk
++          pkgs.mysql # used by akonadi
++        ]
++      ++ lib.optional config.hardware.pulseaudio.enable kde.kmix  # Perhaps this should always be enabled
++      ++ lib.optional config.hardware.bluetooth.enable kde.bluedevil
++      ++ lib.optional config.networking.networkmanager.enable kde.networkmanagement
++      ++ [ nepomukConfig ] ++ phononBackendPackages;
++
++    environment.pathsToLink = [ "/share" ];
++
++    environment.etc = singleton
++      { source = "${pkgs.xkeyboard_config}/etc/X11/xkb";
++        target = "X11/xkb";
++      };
++
++    # Enable helpful DBus services.
++    services.udisks2.enable = true;
++    services.upower.enable = config.powerManagement.enable;
++
++    security.pam.services.kde = { allowNullPassword = true; };
++
++  };
++
++}
