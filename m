@@ -1,31 +1,21 @@
-From: "Matej Cotman" <cotman.matej@gmail.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go: fix go 1.3.1 build
-Date: Wed, 24 Sep 2014 00:00:03 +0000
-Message-ID: <4243.patch.b2c0b69c27be@nixpkgs.nixlore.dev>
-In-Reply-To: <4243@nixpkgs.nixlore.dev>
-References: <4243@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Replace resumeDevice with autodetection of hibernation partition
+Date: Wed, 24 Sep 2014 01:42:31 +0000
+Message-ID: <4244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4243/commits/b2c0b69c27be5d17aaba09cdf83a2eeb0d928a62
-X-GitHub-Login: matejc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4244
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/go/1.3.nix | 2 ++
- 1 file changed, 2 insertions(+)
+This new implementation automagically finds resume partition from all enabled swap partitions. It, therefore, workarounds Linux kernel's problem of having no way to find out which of all enabled swap partitions or devices was used as a resume one. It doesn't cover a case when user has a swap file because we can't specify resume offset not from the kernel command line; user should use boot.kernelParams for that for now.
 
-diff --git a/pkgs/development/compilers/go/1.3.nix b/pkgs/development/compilers/go/1.3.nix
-index accd4ae18bec..0bd057ad5132 100644
---- a/pkgs/development/compilers/go/1.3.nix
-+++ b/pkgs/development/compilers/go/1.3.nix
-@@ -59,6 +59,8 @@ stdenv.mkDerivation {
-     # Disable the hostname test
-     sed -i '/TestHostname/areturn' src/pkg/os/os_test.go
-     sed -i 's,/etc/protocols,${iana_etc}/etc/protocols,' src/pkg/net/lookup_unix.go
-+    # ParseInLocation fails the test
-+    sed -i '/TestParseInSydney/areturn' src/pkg/time/format_test.go
-   '' + lib.optionalString stdenv.isLinux ''
-     sed -i 's,/usr/share/zoneinfo/,${tzdata}/share/zoneinfo/,' src/pkg/time/zoneinfo_unix.go
-     sed -i 's,/lib/ld-linux.so.3,${loaderArm},' src/cmd/5l/asm.c
+This covers all old use cases of resumeDevice, because a resumeDevice should be in swapDevices by definition, and extends it by providing out-of-the-box hibernate support and supporting multiple swap devices; so I've removed old configuration option.
+
+Tested on my machine with one swap partition; would be good to have a test with multiple partitions, but I can't see what can go wrong.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4244
+base-commit: 39d93963808c60da0403402a55edb32e83621bcb
