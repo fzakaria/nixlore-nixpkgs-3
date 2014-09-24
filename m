@@ -1,15 +1,15 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't install Twisted
-Date: Wed, 24 Sep 2014 07:56:32 +0000
-Message-ID: <4135.c56636678@nixpkgs.nixlore.dev>
-In-Reply-To: <4135@nixpkgs.nixlore.dev>
-References: <4135@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Updates camlp5 6.11 -> 6.12
+Date: Wed, 24 Sep 2014 08:01:37 +0000
+Message-ID: <4249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4135#issuecomment-56636678
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4249
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kevinburke can we close this?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4249
+base-commit: 87ebc77e50e1174cb9ecd2de04bc2db6a388bc4f
