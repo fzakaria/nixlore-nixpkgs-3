@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "aycanirican" <aycanirican@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Updates camlp5 6.11 -> 6.12
-Date: Wed, 24 Sep 2014 08:24:57 +0000
-Message-ID: <4249.closed.1411547097@nixpkgs.nixlore.dev>
-In-Reply-To: <4249@nixpkgs.nixlore.dev>
-References: <4249@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Added myself to maintainers
+Date: Wed, 24 Sep 2014 08:25:45 +0000
+Message-ID: <4250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4249
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4250
+X-GitHub-Login: aycanirican
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4250
+base-commit: a4e66d77d94e81d7cf25a9fd5f648b8447aabd5f
