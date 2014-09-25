@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "alicerum" <alicerum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-bin: update to version 32.0.3; thunderbird-bin: update to version 31.1.2
-Date: Thu, 25 Sep 2014 13:35:43 +0000
-Message-ID: <4270.merged.1411652143@nixpkgs.nixlore.dev>
-In-Reply-To: <4270@nixpkgs.nixlore.dev>
-References: <4270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Lua-modules, mudlet
+Date: Thu, 25 Sep 2014 13:59:13 +0000
+Message-ID: <4269.c56822209@nixpkgs.nixlore.dev>
+In-Reply-To: <4269@nixpkgs.nixlore.dev>
+References: <4269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4270
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4269#issuecomment-56822209
+X-GitHub-Login: alicerum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9cd1918882c103fef63d2e2a3e5fece830ce6ede.
+@lethalman done
