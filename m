@@ -1,15 +1,16 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Option for building unstable version of Node (0.11.13).
-Date: Thu, 25 Sep 2014 07:01:56 +0000
-Message-ID: <4264.c56781233@nixpkgs.nixlore.dev>
-In-Reply-To: <4264@nixpkgs.nixlore.dev>
-References: <4264@nixpkgs.nixlore.dev>
+Subject: Re: cmplayer fails to build on Hydra
+Date: Thu, 25 Sep 2014 10:00:02 +0000
+Message-ID: <4220.c56797886@nixpkgs.nixlore.dev>
+In-Reply-To: <4220@nixpkgs.nixlore.dev>
+References: <4220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4264#issuecomment-56781233
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4220#issuecomment-56797886
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder if a separate entry in all-packages would be beneficial
+I'll try; this is just very strange that something builds locally,  but not
+on Hydra. Sign of impurity,  perhaps?
