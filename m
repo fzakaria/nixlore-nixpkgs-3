@@ -1,36 +1,36 @@
 From: "Nathaniel Baxter" <nathaniel.baxter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] qbittorrent: Bump version to 3.1.10.
-Date: Thu, 25 Sep 2014 03:07:28 +0000
-Message-ID: <4267.patch.d5604d07c23b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] qbittorrent: Fixup meta data.
+Date: Thu, 25 Sep 2014 03:07:29 +0000
+Message-ID: <4267.patch.eb3d744af94f@nixpkgs.nixlore.dev>
 In-Reply-To: <4267@nixpkgs.nixlore.dev>
 References: <4267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4267/commits/d5604d07c23b05801402b3fcd37fcb20bb48e55a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4267/commits/eb3d744af94ff028a5c3fa66ca9d4fe99a455119
 X-GitHub-Login: nathanielbaxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/p2p/qbittorrent/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/p2p/qbittorrent/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/p2p/qbittorrent/default.nix b/pkgs/applications/networking/p2p/qbittorrent/default.nix
-index 0ba160c8a917..d0fe55ee46a5 100644
+index d0fe55ee46a5..b896cc8e05bc 100644
 --- a/pkgs/applications/networking/p2p/qbittorrent/default.nix
 +++ b/pkgs/applications/networking/p2p/qbittorrent/default.nix
-@@ -2,11 +2,11 @@
- , pkgconfig }:
+@@ -17,9 +17,11 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
--  name = "qbittorrent-3.1.3";
-+  name = "qbittorrent-3.1.10";
+   enableParallelBuilding = true;
  
-   src = fetchurl {
-     url = "mirror://sourceforge/qbittorrent/${name}.tar.xz";
--    sha256 = "16m3l8qjcj63brzrdn82cbijvz8fcxfgpibi4g5g6sbissjkwsww";
-+    sha256 = "0xhqli191r5v9b5x6wj1wsjlj6svf6ldgzl7jza39q3ipr5c2pg6";
+-  meta = {
++  meta = with stdenv.lib; {
+     description = "Free Software alternative to µtorrent";
+     homepage = http://www.qbittorrent.org/;
+-    maintainers = with stdenv.lib.maintainers; [ viric ];
++    license = licenses.gpl2;
++    maintainers = with maintainers; [ viric ];
++    platforms = platforms.linux;
    };
- 
-   buildInputs = [ qt4 which dbus_libs boost libtorrentRasterbar
+ }
