@@ -1,31 +1,25 @@
 From: "falsifian" <falsifian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: optimising store breaks ruby?
-Date: Thu, 25 Sep 2014 01:08:26 +0000
-Message-ID: <4266@nixpkgs.nixlore.dev>
+Subject: Re: optimising store breaks ruby?
+Date: Thu, 25 Sep 2014 01:26:03 +0000
+Message-ID: <4266.c56762600@nixpkgs.nixlore.dev>
+In-Reply-To: <4266@nixpkgs.nixlore.dev>
+References: <4266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4266#issuecomment-56762600
 X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For some reason, https://github.com/NixOS/nixpkgs/pull/4257 seems to stop ruby building.  It builds fine for me at 39d93963808c60da0403402a55edb32e83621bcb, but at ad3591cd9db6594cf876d5401e64eed50e012d83, I see this:
+Okay, I may have figured this out, and of course it has nothing to do with the bash update.  It looks like the ruby expression gets its source from another directory in the nix store:
 
 ```
-building us_ascii.o
-compiling ./enc/us_ascii.c
-building enc/unicode/name2ctype.h
-/nix/store/mbq4nwsyjf3wpj00pxls75pikczizs16-coreutils-8.21/bin/mkdir -p enc/unicode
-+ cp enc/unicode/name2ctype.h.blt enc/unicode/name2ctype.h
-cp: 'enc/unicode/name2ctype.h.blt' and 'enc/unicode/name2ctype.h' are the same file
-make: *** [enc/unicode/name2ctype.h] Error 1
-note: keeping build directory `/tmp/nix-build-ruby-1.9.3-p547.drv-1'
-builder for `/nix/store/sc1d6n8x7vfvxiyagmmw336z2y0mcygz-ruby-1.9.3-p547.drv' failed with exit code 2
-error: build of `/nix/store/sc1d6n8x7vfvxiyagmmw336z2y0mcygz-ruby-1.9.3-p547.drv' failed
+unpacking source archive /nix/store/d15d5pz55ps8mfsh0kq8avnzrwqf0677-ruby-v1_9_3_547-src
 ```
 
-I tried building twice just to be sure (though I can't confirm the error was the same the first time).
+I told nix to hardlink identical files, so I guess that's how the two files got hardlinked.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/4266
+I guess somehow my other copy of this source directory (the one depending on the older version of bash) somehow ended up with these files not hardlinked, so the build succeeds.
+
+I will rename the issue be about hard links rather than the bash update...
