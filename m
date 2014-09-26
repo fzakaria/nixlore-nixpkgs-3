@@ -1,102 +1,49 @@
 From: "Attila Sztupak" <attila.sztupak@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] crashplan: nixos module for backup service
-Date: Fri, 26 Sep 2014 13:19:02 +0000
-Message-ID: <4282.patch.90a326eecd89@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] crashplan: added myself as maintainer
+Date: Fri, 26 Sep 2014 13:19:03 +0000
+Message-ID: <4282.patch.de7da7c4fe08@nixpkgs.nixlore.dev>
 In-Reply-To: <4282@nixpkgs.nixlore.dev>
 References: <4282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4282/commits/90a326eecd8988abe82b14168c894f5e3a72d407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4282/commits/de7da7c4fe08f891ae6207d48f5ac147a42a4859
 X-GitHub-Login: sztupi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix               |  1 +
- nixos/modules/services/backup/crashplan.nix | 63 +++++++++++++++++++++
- 2 files changed, 64 insertions(+)
- create mode 100644 nixos/modules/services/backup/crashplan.nix
+ lib/maintainers.nix                            | 1 +
+ pkgs/applications/backup/crashplan/default.nix | 5 +++--
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index deec9fd1bb77..470b78381988 100755
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -92,6 +92,7 @@
-   ./services/audio/mopidy.nix
-   ./services/backup/almir.nix
-   ./services/backup/bacula.nix
-+  ./services/backup/crashplan.nix
-   ./services/backup/mysql-backup.nix
-   ./services/backup/postgresql-backup.nix
-   ./services/backup/rsnapshot.nix
-diff --git a/nixos/modules/services/backup/crashplan.nix b/nixos/modules/services/backup/crashplan.nix
-new file mode 100644
-index 000000000000..1862709b1365
---- /dev/null
-+++ b/nixos/modules/services/backup/crashplan.nix
-@@ -0,0 +1,63 @@
-+{ config, pkgs, ... }:
-+
-+let
-+  cfg = config.services.crashplan;
-+  crashplan = pkgs.crashplan;
-+  varDir = "/var/lib/crashplan";
-+in
-+
-+with pkgs.lib;
-+
-+{
-+  options = {
-+    services.crashplan = {
-+      enable = mkOption {
-+        default = false;
-+        type = types.bool;
-+        description = ''
-+          Starts crashplan background service.
-+        '';
-+      };
-+    };
-+  };
-+
-+  config = mkIf cfg.enable {
-+    environment.systemPackages = [ crashplan ];
-+
-+    systemd.services.crashplan = {
-+      description = "CrashPlan Backup Engine";
-+
-+      wantedBy = [ "multi-user.target" ];
-+      after    = [ "network.target" ];
-+
-+      preStart = ''
-+        ensureDir() {
-+          dir=$1
-+          mode=$2
-+
-+          if ! test -e $dir; then
-+            ${pkgs.coreutils}/bin/mkdir -m $mode -p $dir
-+          elif [ "$(${pkgs.coreutils}/bin/stat -c %a $dir)" != "$mode" ]; then
-+            ${pkgs.coreutils}/bin/chmod $mode $dir
-+          fi
-+        }
-+
-+        ensureDir ${crashplan.vardir} 755
-+        ensureDir ${crashplan.vardir}/conf 700
-+        ensureDir ${crashplan.manifestdir} 700
-+        ensureDir ${crashplan.vardir}/cache 700
-+        ensureDir ${crashplan.vardir}/backupArchives 700
-+        ensureDir ${crashplan.vardir}/log 777
-+      '';
-+
-+      serviceConfig = {
-+        Type = "forking";
-+        EnvironmentFile = "${crashplan}/bin/run.conf";
-+        ExecStart = "${crashplan}/bin/CrashPlanEngine start";
-+        ExecStop = "${crashplan}/bin/CrashPlanEngine stop";
-+        PIDFile = "${crashplan.vardir}/CrashPlanEngine.pid";
-+        WorkingDirectory = crashplan;
-+      };
-+    };
-+  };
-+}
-\ No newline at end of file
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index da67717ce094..ca846282a702 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -120,6 +120,7 @@
+   skeidel = "Sven Keidel <svenkeidel@gmail.com>";
+   smironov = "Sergey Mironov <ierton@gmail.com>";
+   sprock = "Roger Mason <rmason@mun.ca>";
++  sztupi = "Attila Sztupak <attila.sztupak@gmail.com>";
+   tailhook = "Paul Colomiets <paul@colomiets.name>";
+   thammers = "Tobias Hammerschmidt <jawr@gmx.de>";
+   the-kenny = "Moritz Ulrich <moritz@tarn-vedra.de>";
+diff --git a/pkgs/applications/backup/crashplan/default.nix b/pkgs/applications/backup/crashplan/default.nix
+index 7988042fe4f6..8359c0dbc392 100644
+--- a/pkgs/applications/backup/crashplan/default.nix
++++ b/pkgs/applications/backup/crashplan/default.nix
+@@ -12,10 +12,11 @@ in stdenv.mkDerivation rec {
+ 
+   srcs = [ crashPlanArchive ];
+ 
+-  meta = {
++  meta = with stdenv.lib; {
+     description = "An online/offline backup solution";
+     homepage = "http://www.crashplan.org";
+-    license = stdenv.lib.licenses.unfree;
++    license = licenses.unfree;
++    maintainers = with maintainers; [ sztupi ];
+   };
+ 
+   buildInputs = [ makeWrapper cpio ];
