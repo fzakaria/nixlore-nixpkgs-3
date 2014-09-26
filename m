@@ -1,15 +1,17 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "sztupi" <sztupi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/consul: Add module
-Date: Fri, 26 Sep 2014 10:54:39 +0000
-Message-ID: <4280.c56947064@nixpkgs.nixlore.dev>
-In-Reply-To: <4280@nixpkgs.nixlore.dev>
-References: <4280@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openimageio: using tagged version as src url instead of (moving) branch
+Date: Fri, 26 Sep 2014 13:13:51 +0000
+Message-ID: <4281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4280#issuecomment-56947064
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4281
+X-GitHub-Login: sztupi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay no special reason, just leave as it is.
+A recent change referred to the url of the 1.4 release branch head, which is changing in time, instead of the most recent tag of that branch
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4281
+base-commit: 58168ed93b29c36f575c2adad19d113535de4848
