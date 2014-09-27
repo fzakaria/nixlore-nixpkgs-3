@@ -1,19 +1,21 @@
-From: "flosse" <flosse@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Prosody service
-Date: Thu, 25 Sep 2014 20:27:53 +0000
-Message-ID: <3960.c56878686@nixpkgs.nixlore.dev>
-In-Reply-To: <3960@nixpkgs.nixlore.dev>
-References: <3960@nixpkgs.nixlore.dev>
+Subject: Re: fetchgit: support specifying location of public keys for ssh transport
+Date: Sat, 27 Sep 2014 21:55:22 +0000
+Message-ID: <4004.c57067043@nixpkgs.nixlore.dev>
+In-Reply-To: <4004@nixpkgs.nixlore.dev>
+References: <4004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3960#issuecomment-56878686
-X-GitHub-Login: flosse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4004#issuecomment-57067043
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi guys, thanks for your reviews
+(I guess the above output was from that short time period when git wrapped ssh? When using an ssh URL with fetchgit now I get `error: cannot run ssh: No such file or directory`.)
 
-> Squashing and rebasing would be good.
++1 for having something like an `sshPrivateKey = "/path/to/id_rsa"` argument to fetchgit. That would be nice supplement to fetchgitPrivate, which requires a ssh config file in NIX_PATH, which in turn points to the private key.
 
-ok, I'll look at it next week, I'm quite busy right now :-\
+However, wouldn't this bring ssh as a hard dependency of fetchgit? Or can it be a "lazy" dependency, only pulled in if "sshPrivateKey" arg is provided?
+
+Further, the private key must not be put in the nix store.
