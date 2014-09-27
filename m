@@ -1,30 +1,15 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: bash vulnerable to CVE-2014-7186
-Date: Sat, 27 Sep 2014 22:43:32 +0000
-Message-ID: <4299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang-17.3: crypto/ssl handshake fix for empty SNI
+Date: Sat, 27 Sep 2014 23:59:42 +0000
+Message-ID: <4293.c57069794@nixpkgs.nixlore.dev>
+In-Reply-To: <4293@nixpkgs.nixlore.dev>
+References: <4293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4299
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4293#issuecomment-57069794
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-... and possibly CVE-2014-7187 and CVE-2014-6277.
-
-See the result from running https://github.com/hannob/bashcheck based on a recent commit of nixpkgs (master branch):
-```
-$ ./bashcheck 
-bash: warning: x: ignoring function definition attempt
-bash: error importing function definition for `x'
-Not vulnerable to CVE-2014-6271 (original shellshock)
-Not vulnerable to CVE-2014-7169 (taviso bug)
-./bashcheck: line 18:  8544 Segmentation fault      bash -c "true $(printf '<<EOF %.0s' {1..79})" 2> /dev/null
-Vulnerable to CVE-2014-7186 (redir_stack bug)
-Test for CVE-2014-7187 not reliable without address sanitizer
-Variable function parser still active, likely vulnerable to yet unknown parser bugs like CVE-2014-6277 (lcamtuf bug)
-```
-I think there are no official fixes released for these yet, but it's worth to keep an eye on this.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/4299
+No point keeping a PR open for the sake of it, we should either merge or close. It seems you're not against waiting until the next release. Are we good to close?
