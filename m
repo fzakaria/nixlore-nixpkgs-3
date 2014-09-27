@@ -1,15 +1,15 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "rushmorem" <rushmorem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-bin: update to version 32.0.3; thunderbird-bin: update to version 31.1.2
-Date: Sat, 27 Sep 2014 14:58:20 +0000
-Message-ID: <4270.c57055170@nixpkgs.nixlore.dev>
-In-Reply-To: <4270@nixpkgs.nixlore.dev>
-References: <4270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] package update: go-1.3.1 -> go-1.3.2
+Date: Sat, 27 Sep 2014 16:15:56 +0000
+Message-ID: <4279.c57057476@nixpkgs.nixlore.dev>
+In-Reply-To: <4279@nixpkgs.nixlore.dev>
+References: <4279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4270#issuecomment-57055170
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4279#issuecomment-57057476
+X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Fuuzetsu Alternatively, we should put auto-generated hashes and version number to a separate file that to be imported from the hand-written default.nix.
+For me, all the packages that depend on go1.3 [are already broken](https://github.com/NixOS/nixpkgs/issues/4291). I couldn't build go, or any package that depends on it because of the issue I referenced. Upgrading to this version using this pull request fixed that.
