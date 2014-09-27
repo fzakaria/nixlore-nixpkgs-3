@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "seagreen" <seagreen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] KDE 4.14.1
-Date: Sat, 27 Sep 2014 16:18:35 +0000
-Message-ID: <4265.c57057555@nixpkgs.nixlore.dev>
-In-Reply-To: <4265@nixpkgs.nixlore.dev>
-References: <4265@nixpkgs.nixlore.dev>
+Subject: SourceGraph doesn't work
+Date: Sat, 27 Sep 2014 19:08:43 +0000
+Message-ID: <4297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4265#issuecomment-57057555
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4297
+X-GitHub-Login: seagreen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds fine, except for kactivities download which I fix in 85fba5f. This shouldn't break any non-`kde414` packages, so we can continue on master.
+Package: haskellPackages.SourceGraph
+Version: 14.10pre49475.74f6be0 (Caterpillar)
+
+```
+$ SourceGraph Example.hs
+ERROR:SourceGraph requires the tools from http://graphviz.org to be installed.
+
+$ SourceGraph -help
+ERROR:SourceGraph requires the tools from http://graphviz.org to be installed.
+```
+
+Note that SourceGraph's [default.nix](https://github.com/NixOS/nixpkgs/blob/43fd39de43794fa2a5200313dff4ba833e02c20f/pkgs/development/tools/haskell/SourceGraph/default.nix) already includes `graphviz`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/4297
