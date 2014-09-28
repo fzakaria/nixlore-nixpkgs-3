@@ -1,84 +1,65 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] ProofGeneral: makes the dependency on TeXLive optional
-Date: Sun, 28 Sep 2014 13:24:15 +0000
-Message-ID: <4305.patch.94828070ed29@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] nixpkgs manual: packaging coq libraries
+Date: Sun, 28 Sep 2014 13:24:16 +0000
+Message-ID: <4305.patch.a65767a0b42e@nixpkgs.nixlore.dev>
 In-Reply-To: <4305@nixpkgs.nixlore.dev>
 References: <4305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4305/commits/94828070ed293043eefcde0ad179145c803eb6ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4305/commits/a65767a0b42e91f711e655820d6b76bd51265847
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And fixes the default value of $PGHOME
 ---
- .../editors/emacs-modes/proofgeneral/4.3pre.nix  | 11 ++++++++---
- .../editors/emacs-modes/proofgeneral/pg.patch    | 16 ++++++++++++++++
- 2 files changed, 24 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/applications/editors/emacs-modes/proofgeneral/pg.patch
+ doc/language-support.xml | 36 ++++++++++++++++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
 
-diff --git a/pkgs/applications/editors/emacs-modes/proofgeneral/4.3pre.nix b/pkgs/applications/editors/emacs-modes/proofgeneral/4.3pre.nix
-index 3a492dc0c7f4..32a036805edc 100644
---- a/pkgs/applications/editors/emacs-modes/proofgeneral/4.3pre.nix
-+++ b/pkgs/applications/editors/emacs-modes/proofgeneral/4.3pre.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, emacs, texinfo, texLive, perl, which, automake }:
-+{ stdenv, fetchurl, emacs, texinfo, texLive, perl, which, automake, enableDoc ? false }:
+diff --git a/doc/language-support.xml b/doc/language-support.xml
+index 79b56c572d69..5e49121e695b 100644
+--- a/doc/language-support.xml
++++ b/doc/language-support.xml
+@@ -377,6 +377,42 @@ fileSystem = buildLuaPackage {
  
- stdenv.mkDerivation (rec {
-   name = "ProofGeneral-4.3pre131011";
-@@ -10,7 +10,7 @@ stdenv.mkDerivation (rec {
+ </section>
  
-   sourceRoot = name;
- 
--  buildInputs = [ emacs texinfo texLive perl which ];
-+  buildInputs = [ emacs texinfo perl which ] ++ stdenv.lib.optional enableDoc texLive;
- 
-   prePatch =
-     '' sed -i "Makefile" \
-@@ -25,15 +25,20 @@ stdenv.mkDerivation (rec {
-        sed -i '96d' doc/ProofGeneral.texi
-     '';
- 
-+  patches = [ ./pg.patch ];
++<section xml:id="ssec-language-coq"><title>Coq</title>
++  <para>
++    Coq libraries should be installed in
++    <literal>$(out)/lib/coq/${coq.coq-version}/user-contrib/</literal>.
++    Such directories are automatically added to the
++    <literal>$COQPATH</literal> environment variable by the hook defined
++    in the Coq derivation.
++  </para>
++  <para>
++    Some libraries require OCaml and sometimes also Camlp5. The exact
++    versions that were used to build Coq are saved in the
++    <literal>coq.ocaml</literal> and <literal>coq.camlp5</literal>
++    attributes.
++  </para>
++  <para>
++    Here is a simple package example. It is a pure Coq library, thus it
++    only depends on Coq. Its <literal>makefile</literal> has been
++    generated using <literal>coq_makefile</literal> so we only have to
++    set the <literal>$COQLIB</literal> variable at install time.
++  </para>
++  <programlisting>
++{stdenv, fetchurl, coq}:
++stdenv.mkDerivation {
++  src = fetchurl {
++    url = http://coq.inria.fr/pylons/contribs/files/Karatsuba/v8.4/Karatsuba.tar.gz;
++    sha256 = "0ymfpv4v49k4fm63nq6gcl1hbnnxrvjjp7yzc4973n49b853c5b1";
++  };
 +
-   preBuild = ''
-     make clean;
-   '';
++  name = "coq-karatsuba";
++
++  buildInputs = [ coq ];
++
++  installFlags = "COQLIB=$(out)/lib/coq/${coq.coq-version}/";
++}
++</programlisting>
++</section>
  
-   installPhase =
-+    if enableDoc
-+    then
-     # Copy `texinfo.tex' in the right place so that `texi2pdf' works.
-     '' cp -v "${automake}/share/"automake-*/texinfo.tex doc
-        make install install-doc
--    '';
-+    ''
-+    else "make install";
- 
-   meta = {
-     description = "Proof General, an Emacs front-end for proof assistants";
-diff --git a/pkgs/applications/editors/emacs-modes/proofgeneral/pg.patch b/pkgs/applications/editors/emacs-modes/proofgeneral/pg.patch
-new file mode 100644
-index 000000000000..c733911118de
---- /dev/null
-+++ b/pkgs/applications/editors/emacs-modes/proofgeneral/pg.patch
-@@ -0,0 +1,16 @@
-+diff -r c7d8bfff4c0a bin/proofgeneral
-+--- a/bin/proofgeneral	Sat Sep 27 02:25:15 2014 +0100
-++++ b/bin/proofgeneral	Sat Sep 27 02:28:16 2014 +0100
-+@@ -73,11 +73,7 @@
-+ 
-+ # Try to find Proof General directory
-+ if [ -z "$PGHOME" ] || [ ! -d "$PGHOME" ]; then
-+-    # default relative to this script, otherwise PGHOMEDEFAULT
-+-    MYDIR="`readlink --canonicalize "$0" | sed -ne 's,/bin/proofgeneral$,,p'`"
-+-    if [ -d "$MYDIR" ]; then
-+-	PGHOME="$MYDIR"
-+-    elif [ -d "$PGHOMEDEFAULT" ]; then
-++    if [ -d "$PGHOMEDEFAULT" ]; then
-+ 	PGHOME="$PGHOMEDEFAULT"
-+     else
-+ 	echo "Cannot find the Proof General lisp files: Set PGHOME or use --pghome."
+ <!--
+ <section><title>Haskell</title>
