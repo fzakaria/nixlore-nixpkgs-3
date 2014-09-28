@@ -1,15 +1,15 @@
-From: "ftrvxmtrx" <ftrvxmtrx@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang-17.3: crypto/ssl handshake fix for empty SNI
-Date: Sun, 28 Sep 2014 06:28:22 +0000
-Message-ID: <4293.closed.1411885702@nixpkgs.nixlore.dev>
-In-Reply-To: <4293@nixpkgs.nixlore.dev>
-References: <4293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add linode python binding
+Date: Sun, 28 Sep 2014 07:36:05 +0000
+Message-ID: <4295.c57077817@nixpkgs.nixlore.dev>
+In-Reply-To: <4295@nixpkgs.nixlore.dev>
+References: <4295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4293
-X-GitHub-Login: ftrvxmtrx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4295#issuecomment-57077817
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+If pypy is not supported, specify `disabled = isPyPy`
