@@ -1,30 +1,15 @@
-From: "Maksymilian Owsianny" <Maksymilian.Owsianny@gmail.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fixed idris wrapper to make idris work with different backends.
-Date: Sun, 28 Sep 2014 22:59:23 +0000
-Message-ID: <4314.patch.51bd54612055@nixpkgs.nixlore.dev>
-In-Reply-To: <4314@nixpkgs.nixlore.dev>
-References: <4314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Exponentially reduce computation time needed for replace-dependency by u...
+Date: Sun, 28 Sep 2014 23:37:17 +0000
+Message-ID: <4313.c57104769@nixpkgs.nixlore.dev>
+In-Reply-To: <4313@nixpkgs.nixlore.dev>
+References: <4313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4314/commits/51bd54612055f36681d0dac5e23fb0746d574ed6
-X-GitHub-Login: MaxOw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4313#issuecomment-57104769
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/idris/wrapper.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/compilers/idris/wrapper.nix b/pkgs/development/compilers/idris/wrapper.nix
-index fce5c0c89f37..2985b33c1706 100644
---- a/pkgs/development/compilers/idris/wrapper.nix
-+++ b/pkgs/development/compilers/idris/wrapper.nix
-@@ -6,5 +6,6 @@ runCommand "idris-wrapper" {} ''
-   ln -s ${idris_plain}/bin/idris $out/bin
-       wrapProgram $out/bin/idris \
-         --suffix NIX_CFLAGS_COMPILE : '"-I${gmp}/include -L${gmp}/lib -L${boehmgc}/lib"' \
--        --suffix PATH : ${gcc}/bin
-+        --suffix PATH : ${gcc}/bin \
-+        --suffix PATH : ${idris_plain}/bin
- ''
+@roconnor This looks right to me. I assume you tested it with the bash fix? If so and it works, let's merge it.
