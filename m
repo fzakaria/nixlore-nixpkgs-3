@@ -1,15 +1,20 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/install-grub.pl: handle being given a partition device file
-Date: Sun, 28 Sep 2014 19:46:50 +0000
-Message-ID: <4310.c57097451@nixpkgs.nixlore.dev>
-In-Reply-To: <4310@nixpkgs.nixlore.dev>
-References: <4310@nixpkgs.nixlore.dev>
+Subject: Perl5: it is not possible to access the gdbm library
+Date: Sun, 28 Sep 2014 20:02:11 +0000
+Message-ID: <4311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4310#issuecomment-57097451
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4311
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-...or maybe it should be the default, but allow overriding it
+There is program I want to install on nixos. The problem is that this program depends on `GDBM_File`, which is a perl module to  access the `gdbm` library. `GDBM_File` should be provided by the `perl` package.
+
+I have tried to add `gdbm` as a build input dependency to `perl`, but it does not work. `nix-build` gives the error: `infinite recursion encountered`. So I do not know how to fix this.
+
+Please, add support to `GDBM_File` in the `perl` package.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/4311
