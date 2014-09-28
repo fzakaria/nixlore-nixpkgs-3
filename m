@@ -1,67 +1,37 @@
-From: "roconnor" <roconnor@users.noreply.github.com>
+From: "aaronlevin" <aaronlevin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bash vulnerable to CVE-2014-7186
-Date: Sun, 28 Sep 2014 02:50:09 +0000
-Message-ID: <4299.c57073011@nixpkgs.nixlore.dev>
-In-Reply-To: <4299@nixpkgs.nixlore.dev>
-References: <4299@nixpkgs.nixlore.dev>
+Subject: Slim uses "Session: xterm" instead of "Session: none + xmonad"
+Date: Sun, 28 Sep 2014 02:50:15 +0000
+Message-ID: <4300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4299#issuecomment-57073011
-X-GitHub-Login: roconnor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4300
+X-GitHub-Login: aaronlevin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW, I've applied Florian's unofficial patch and my current configuration.nix contains the following:
+I'm not sure if this is desired behavior or an issue. After successfully getting NixOS installed and running on my laptop, I decided to copy my [`/etc/nixos/configuration.nix`](https://github.com/aaronlevin/dotfiles/blob/178fd09817925f475203532ffe7c856468275e9f/nix/configuration.nix) to my desktop. To my surprise the following happened:
+1. At the login screen, instead of "**Session: none + xmonad**" at the bottom it just stated: "**Session: xterm**"
+2. After logging in, it seemed like my display manager was just a single xterm (hard to describe, but I had a terminal in the top-left of my screen, and then default / generic background for the rest).
+3. running `xmonad --recompile` gave me a `ghc`-related error
+4. running `ls -ln \`which xmonad`` gave me what looked like the desired result (xmonad was properly installed).
+### Steps to Recreate Issue
+1. install NixOS
+2. use this configuration: [`/etc/nixos/configuration.nix`](https://github.com/aaronlevin/dotfiles/blob/178fd09817925f475203532ffe7c856468275e9f/nix/configuration.nix)
+3. login as `aaronlevin`
+### Steps to "Fix" / "Hack" Issue
+
+To fix this, I had to add the following line to my `/etc/nixos/configuration.nix`:
+
 ```
-system.replaceRuntimeDependencies = with pkgs; [
-  {
-    original = bash;
-    replacement = pkgs.lib.overrideDerivation bash (oldAttrs: {
-      patches = oldAttrs.patches ++ [
-        (fetchurl {
-          url = "mirror://gnu/bash/bash-4.2-patches/bash42-048";
-          sha256 = "091xk1ms7ycnczsl3fx461gjhj69j6ycnfijlymwj6mj60ims6km";
-        })
-        (fetchurl {
-          url = "mirror://gnu/bash/bash-4.2-patches/bash42-049";
-          sha256 = "1d2ympd8icz3q3kbsf2d8inzqpv42q1yg12kynf316msiwxdca3z";
-        })
-        (fetchurl {
-          url = "https://gist.githubusercontent.com/kruton/33a4a9ed876499a7d68a/raw/e7b9c3d5174ce57584a5819b0f3808d9a6e3b8b9/bash-shellshock-fix.patch";
-          sha256 = "1asgwq9pdv00a461x174pg894jy38x27b41b78hbm3xvdc18vnwp";
-        })
-      ];
-    });
-  }
-  {
-    original = bashInteractive;
-    replacement = pkgs.lib.overrideDerivation bashInteractive (oldAttrs: {
-      patches = oldAttrs.patches ++ [
-        (fetchurl {
-          url = "mirror://gnu/bash/bash-4.2-patches/bash42-048";
-          sha256 = "091xk1ms7ycnczsl3fx461gjhj69j6ycnfijlymwj6mj60ims6km";
-        })
-        (fetchurl {
-          url = "mirror://gnu/bash/bash-4.2-patches/bash42-049";
-          sha256 = "1d2ympd8icz3q3kbsf2d8inzqpv42q1yg12kynf316msiwxdca3z";
-        })
-        (fetchurl {
-          url = "https://gist.githubusercontent.com/kruton/33a4a9ed876499a7d68a/raw/e7b9c3d5174ce57584a5819b0f3808d9a6e3b8b9/bash-shellshock-fix.patch";
-          sha256 = "1asgwq9pdv00a461x174pg894jy38x27b41b78hbm3xvdc18vnwp";
-        })
-      ];
-    });
-  }
-];
+  services.xserver.desktopManager.xterm.enable = false;
 ```
-And results in:
-```
-$ bash /nix/store/dji190m4vshspa7afckm3wm3advk2hk5-bashcheck
-Not vulnerable to CVE-2014-6271 (original shellshock)
-Not vulnerable to CVE-2014-7169 (taviso bug)
-/nix/store/dji190m4vshspa7afckm3wm3advk2hk5-bashcheck: line 18: 22588 Segmentation fault      bash -c "true $(printf '<<EOF %.0s' {1..79})" 2> /dev/null
-Vulnerable to CVE-2014-7186 (redir_stack bug)
-Test for CVE-2014-7187 not reliable without address sanitizer
-Variable function parser inactive, likely safe from unknown parser bugs
-```
+### Desired Behaviour
+
+If I set `xmonad` as my window manager, I shouldn't have to disable `xterm` as a desktop manager. Further, setting `desktopManager.default = "none";` should work disable `xterm`.
+### Other Notes
+
+Note that this line was absent from my laptop configuration. I believe some kind of referential transparency was broken (perhaps on purpose), because when I first setup my laptop I included that line having seen it on a blog somewhere. I later removed it.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/4300
