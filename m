@@ -1,15 +1,17 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cmplayer fails to build on Hydra
-Date: Sun, 28 Sep 2014 23:54:59 +0000
-Message-ID: <4220.c57105239@nixpkgs.nixlore.dev>
-In-Reply-To: <4220@nixpkgs.nixlore.dev>
-References: <4220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Exponentially reduce computation time needed for replace-dependency by u...
+Date: Mon, 29 Sep 2014 00:27:45 +0000
+Message-ID: <4313.c57106153@nixpkgs.nixlore.dev>
+In-Reply-To: <4313@nixpkgs.nixlore.dev>
+References: <4313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4220#issuecomment-57105239
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4313#issuecomment-57106153
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've missed it, sorry. Let me see... It would be cool however to have some way to get a shell in created chroot environment.
+@roconnor I just tested this using replaceDependency on bash and it reduced my evaluation time from 65 minutes to almost instantaneously! Thanks!
+
+Assuming it does the same thing as the old one, +1 for merging it.
