@@ -1,19 +1,17 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "VShell" <VShell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Pulseaudio support for 32bit alsa app playback on 64bit linux.
-Date: Mon, 29 Sep 2014 10:25:29 +0000
-Message-ID: <4057.c57142202@nixpkgs.nixlore.dev>
-In-Reply-To: <4057@nixpkgs.nixlore.dev>
-References: <4057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bash: Remove initialization of exported functions.
+Date: Mon, 29 Sep 2014 10:41:53 +0000
+Message-ID: <4316.c57143633@nixpkgs.nixlore.dev>
+In-Reply-To: <4316@nixpkgs.nixlore.dev>
+References: <4316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4057#issuecomment-57142202
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4316#issuecomment-57143633
+X-GitHub-Login: VShell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Fuuzetsu Well, there is an unofficial "wine-pulse" patch; I used it for
-very long on Arch because in some games (particularly, Age of Empires and
-some visual novels) there was sound jitter without it. Haven't seen wine
-without this patch for two years, though; maybe things have changed. I've
-meant native Steam games, though -- they are mostly 32-bit.
+The alternative is to implement a feature by which all bash functions are prefixed with BASH_FUNC_. This should mitigate all shellshock vulnerabilities, as where the attacker can control environment variable names, they will generally already have the ability to manipulate code to a significant extent (LD_PRELOAD, etc) outside of bash.
+
+This is already available as [upstream patch number 50](http://ftp.gnu.org/gnu/bash/bash-4.2-patches/bash42-050). (CVE-2014-1769 is fixed by patch 49, if people want to update that as well at the same time.)
