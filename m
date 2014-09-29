@@ -1,51 +1,61 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ocaml-ipaddr: update 2.4.0 -> 2.5.0
-Date: Mon, 29 Sep 2014 22:23:23 +0000
-Message-ID: <4323.patch.e9304fe03977@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ocaml-tyxml: update 3.0.0 -> 3.1.1
+Date: Mon, 29 Sep 2014 22:23:24 +0000
+Message-ID: <4323.patch.7adab7e25efc@nixpkgs.nixlore.dev>
 In-Reply-To: <4323@nixpkgs.nixlore.dev>
 References: <4323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4323/commits/e9304fe03977347e20e0dc2bb7669906f4ede9a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4323/commits/7adab7e25efc5fdce639e93543db98c2d07532dc
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/ocaml-ipaddr/default.nix     | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+ .../ocaml-modules/tyxml/default.nix           | 23 ++++++++-----------
+ 1 file changed, 9 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/ocaml-ipaddr/default.nix b/pkgs/development/ocaml-modules/ocaml-ipaddr/default.nix
-index e96f3f179a98..09cfe1c350dd 100644
---- a/pkgs/development/ocaml-modules/ocaml-ipaddr/default.nix
-+++ b/pkgs/development/ocaml-modules/ocaml-ipaddr/default.nix
-@@ -1,15 +1,23 @@
--{ocaml, findlib, stdenv, fetchurl}:
--
-+{ocaml, findlib, stdenv, fetchurl, ocaml_sexplib}:
-+assert stdenv.lib.versionAtLeast (stdenv.lib.getVersion ocaml) "3.12";
- stdenv.mkDerivation {
--  name = "ocaml-ipaddr-2.4.0";
-+  name = "ocaml-ipaddr-2.5.0";
-   
-   src = fetchurl {
--    url = https://github.com/mirage/ocaml-ipaddr/archive/2.4.0.tar.gz;
--    sha256 = "0g7qg35w3vzcg37798rhbx7iia83286md3gj5gdhs1qgizlg56wx";
-+    url = https://github.com/mirage/ocaml-ipaddr/archive/2.5.0.tar.gz;
-+    sha256 = "0zpslxzjs5zdw20j3jaf6fr0w2imnidhrzggmnvwp198r76aq917";
-   };
+diff --git a/pkgs/development/ocaml-modules/tyxml/default.nix b/pkgs/development/ocaml-modules/tyxml/default.nix
+index 02ac7f381e51..648f0a9cd170 100644
+--- a/pkgs/development/ocaml-modules/tyxml/default.nix
++++ b/pkgs/development/ocaml-modules/tyxml/default.nix
+@@ -1,29 +1,24 @@
+-{stdenv, fetchurl, ocaml, findlib, ocaml_oasis}:
++{stdenv, fetchurl, ocaml, findlib, ocaml_oasis, camlp4}:
  
-   buildInputs = [ocaml findlib];
-+  propagatedBuildInputs = [ocaml_sexplib];
+ stdenv.mkDerivation {
+-  name = "tyxml-3.0.0";
++  name = "tyxml-3.1.1";
+ 
+   src = fetchurl {
+-    url = http://ocsigen.org/download/tyxml-3.0.0.tar.gz;
+-    sha256 = "0cvbmyg4g0lg4f23032cjlxqklisccbjgj47117wm6gva8xi7xa3";
++    url = http://github.com/ocsigen/tyxml/archive/3.1.1.tar.gz;
++    sha256 = "1r8im382r68kn8qy0857nv3y7h42i6ajyclxzmigfai7v2xdd05z";
+     };
+ 
+-  buildInputs = [ocaml findlib ocaml_oasis];
++  buildInputs = [ocaml findlib ocaml_oasis camlp4];
  
    createFindlibDestdir = true;
-+
+ 
+-  configurePhase = ''
+-  make setup-dev.exe
+-  ./setup-dev.exe -configure --prefix $out
+-  '';
+-
+-  meta = {
 +  meta = with stdenv.lib; {
-+    description = "An OCaml library for manipulation of IP (and MAC) address representations";
-+    license = licenses.isc;
-+    maintainers = [ maintainers.vbgl ];
-+    platforms = ocaml.meta.platforms;
-+  };
-   
- }
+     homepage = http://ocsigen.org/tyxml/;
+     description = "A library that makes it almost impossible for your OCaml programs to generate wrong XML ouput, using static typing";
+-    license = "LGPL";
++    license = licenses.lgpl21;
+     platforms = ocaml.meta.platforms;
+-    maintainers = [
+-      stdenv.lib.maintainers.gal_bolle
++    maintainers = with maintainers; [
++      gal_bolle vbgl
+       ];
+   };
+ 
