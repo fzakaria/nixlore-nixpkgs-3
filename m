@@ -1,21 +1,24 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchgit: support specifying location of public keys for ssh transport
-Date: Sat, 27 Sep 2014 21:55:22 +0000
-Message-ID: <4004.c57067043@nixpkgs.nixlore.dev>
-In-Reply-To: <4004@nixpkgs.nixlore.dev>
-References: <4004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] Suitable clang stdenv for Darwin
+Date: Mon, 29 Sep 2014 08:33:34 +0000
+Message-ID: <3661.c57130934@nixpkgs.nixlore.dev>
+In-Reply-To: <3661@nixpkgs.nixlore.dev>
+References: <3661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4004#issuecomment-57067043
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3661#issuecomment-57130934
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(I guess the above output was from that short time period when git wrapped ssh? When using an ssh URL with fetchgit now I get `error: cannot run ssh: No such file or directory`.)
+How can I tell it's working? I checked it out and it's building a new stdenv but there's gcc invocations all over the place.
 
-+1 for having something like an `sshPrivateKey = "/path/to/id_rsa"` argument to fetchgit. That would be nice supplement to fetchgitPrivate, which requires a ssh config file in NIX_PATH, which in turn points to the private key.
+BTW, I suppose this effort should also include a purer stdenv, here's a snippet from the openssl build:
 
-However, wouldn't this bring ssh as a hard dependency of fetchgit? Or can it be a "lazy" dependency, only pulled in if "sshPrivateKey" arg is provided?
-
-Further, the private key must not be put in the nix store.
+```
+post-installation fixup
+gzipping man pages in /nix/store/ck9iq0k50bq0izlqiqx96z26vvyd63rg-openssl-1.0.1i
+readlink: illegal option -- f
+usage: readlink [-n] [file ...]
+```
