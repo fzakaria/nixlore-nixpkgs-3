@@ -1,35 +1,23 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: makeDesktopItem: key "Encoding" in group "Desktop Entry" is deprecated
-Date: Mon, 29 Sep 2014 16:33:52 +0000
-Message-ID: <4319@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glibcLocales: cleaner environment handling
+Date: Mon, 29 Sep 2014 16:36:54 +0000
+Message-ID: <4320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4319
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4320
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With a derivation containing:
+A continuation/re-imagining of #4318, trying to make it cleaner.
+- make pkgs attribute null on unsupported Darwin platform
+- add setup hook to provide much-duplicated environment variable
 
-```
-desktopItem = makeDesktopItem {
-  name = "Pharo";
-  exec = "${executable-name}";
-  icon = "pharo";
-  comment = "Launcher for Pharo distributions";
-  desktopName = "Pharo";
-  genericName = "Pharo";
-  categories = "Development;";
-};
-```
+This way, builds should find the locale archive when they add `pkgs.glibcLocales` to `buildInputs`.
 
-The desktop file validator shows a warning:
-
-``` bash
-$ desktop-file-validate result/share/applications/Pharo.desktop 
-result/share/applications/Pharo.desktop: warning: key "Encoding" in group "Desktop Entry" is deprecated
-```
+My only problem is that I wasn't able to test this on Linux yet. On Darwin it works fine, since it just removes everything :grin:. I mocked the glibcLocales build and it did create the proper setup-hook with the correct path.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/4319
+GitHub: https://github.com/NixOS/nixpkgs/pull/4320
+base-commit: 9395a4c645530d17e21b76f46384954d2417a668
