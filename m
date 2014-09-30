@@ -1,15 +1,17 @@
-From: "the-kenny" <the-kenny@users.noreply.github.com>
+From: "aaronlevin" <aaronlevin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xserver.nix: Drop -logverbose
-Date: Tue, 30 Sep 2014 14:54:47 +0000
-Message-ID: <4333.c57326376@nixpkgs.nixlore.dev>
-In-Reply-To: <4333@nixpkgs.nixlore.dev>
-References: <4333@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add haskell package wai-util to nixpkgs
+Date: Tue, 30 Sep 2014 15:39:00 +0000
+Message-ID: <4334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4333#issuecomment-57326376
-X-GitHub-Login: the-kenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4334
+X-GitHub-Login: aaronlevin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Addition: We also might want to drop `-verbose` so it won't spam the logfile nor stderr.
+Link to the package on cabal: https://hackage.haskell.org/package/wai-util
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4334
+base-commit: ce4ae2aa1e49cb550734755dda893fb39bec4a2b
