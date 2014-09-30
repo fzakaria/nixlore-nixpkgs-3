@@ -1,17 +1,17 @@
-From: "oconnorr" <oconnorr@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add gsutil package.
-Date: Tue, 30 Sep 2014 22:30:32 +0000
-Message-ID: <4337.c57393346@nixpkgs.nixlore.dev>
-In-Reply-To: <4337@nixpkgs.nixlore.dev>
-References: <4337@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rustcMaster: Fix test_override_env and enable tests
+Date: Tue, 30 Sep 2014 23:50:46 +0000
+Message-ID: <4339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4337#issuecomment-57393346
-X-GitHub-Login: oconnorr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4339
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No particular reason.  I don't know much about Nixpkgs and Python and https://cloud.google.com/storage/docs/gsutil_install said installing form PyPi was experimental.
+We also need to disable parallel building due to rust-lang/rust#16305.
 
-Do you have any model packages that I can follow?  I'm more than happy to give buildPythonPackage a try.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4339
+base-commit: 57b292fb1b520db199a9edfe234797ce8d26874c
