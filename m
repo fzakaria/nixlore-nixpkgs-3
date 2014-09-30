@@ -1,33 +1,39 @@
-From: "alexanderkjeldaas" <alexanderkjeldaas@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/40] Preview: deterministic build
-Date: Mon, 29 Sep 2014 18:31:34 +0000
-Message-ID: <2281.c57206454@nixpkgs.nixlore.dev>
-In-Reply-To: <2281@nixpkgs.nixlore.dev>
-References: <2281@nixpkgs.nixlore.dev>
+Subject: Re: Feature request: nixos-assimilate: Turn currently running system into NixOS
+Date: Tue, 30 Sep 2014 13:20:56 +0000
+Message-ID: <2079.c57312059@nixpkgs.nixlore.dev>
+In-Reply-To: <2079@nixpkgs.nixlore.dev>
+References: <2079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2281#issuecomment-57206454
-X-GitHub-Login: alexanderkjeldaas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2079#issuecomment-57312059
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have not encountered any test failures during normal builds with this
-patchset.
+So in summary, to replace a system with NixOS while retaining the partitioning, these are the minimal steps:
+1. Be root
+2. Install Nix as root (`# curl https://nixos.org/nix/install | sh`) and load the profile script.
+3. Somehow obtain `nixos-generate-config` and `nixos-install` which are in nixos, not nixpkgs
+4. Init `/nixos`: `# mkdir /nixos && nixos-generate-config --root /nixos`
+5. Edit the generated NixOS config:
+   1. Tell NixOS that it lives under `/nixos`
+   2. Make sure to include the correct sshd config and networking
+6. Run `nixos-install`
+7. Reboot, NixOS should come up
 
-On Mon, Sep 29, 2014 at 6:47 PM, Vladimír Čunát notifications@github.com
-wrote:
+Right? I'm wondering about having `/nix` twice, once as `/nix` and once as `/nixos/nix`. Perhaps a bind mount?
 
-> Not needed. I have your original commit list locally and I'm picking from
-> that. Have you (or anyone) encountered a test failure in coreutils? It
-> happens for me after picking some of the remaining changes from this PR,
-> only it's non-deterministic and fails with low probability, so I don't even
-> know if it is introduced by the new commits or not.
-> 
-> _Currently I'm delayed by solving fontconfig stuff, because it's
-> long-standing problem that now also blocks some updates from other people
-> (#4232 https://github.com/NixOS/nixpkgs/issues/4232)._
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/pull/2281#issuecomment-57190522.
+Another option would be to tweak the Nix installer so it immediately allows installing into a chroot. So then you'd run a script and you end up in a chrooted NixOS environment, ready to run nixos-rebuild. Probably better? For that the steps would be:
+1. As root, run `# curl https://nixos.org/nixos/install | sh` _(doesn't exist yet)_
+2. This creates NixOS chroot:
+   1. Under `/nixos` unless overridden with `NIXOS_ROOTDIR=...`
+   2. Bind mounts `/dev`, `/proc` and `/sys`
+   3. Auto-generates config with subdir-root already set
+   4. Opens chroot'ed shell.
+   5. **Does not** run `systemd`. Is that a problem?
+3. Complete installation by tweaking NixOS config, `nixos-rebuild boot` and `reboot`
+   1. This can of course be automated on predictable environments like Digital Ocean, perhaps using environment variables to pass the initial config to the NixOS install script so the entire installation is a single SSH command.
+
+Makes sense? Am I missing something? Note that `/home` can thus be shared between OSes...
