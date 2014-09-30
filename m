@@ -1,36 +1,28 @@
-From: "Mateusz Kowalczyk" <fuuzetsu@fuuzetsu.co.uk>
+From: "qrilka" <qrilka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dhcpcd: update from 6.4.3 to 6.4.7
-Date: Tue, 30 Sep 2014 10:22:48 +0000
-Message-ID: <4331.patch.e177da1cb6da@nixpkgs.nixlore.dev>
-In-Reply-To: <4331@nixpkgs.nixlore.dev>
-References: <4331@nixpkgs.nixlore.dev>
+Subject: floppyd.c fatal error
+Date: Tue, 30 Sep 2014 10:36:26 +0000
+Message-ID: <4332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4331/commits/e177da1cb6da44f3fe4266b8059aa07dc05bc1ae
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4332
+X-GitHub-Login: qrilka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/dhcpcd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+`floppyd.c` from mtools fails to build. Log could be found at http://lpaste.net/111847 (though it is not a 1st run)
+error message says:
 
-diff --git a/pkgs/tools/networking/dhcpcd/default.nix b/pkgs/tools/networking/dhcpcd/default.nix
-index 451e2954f402..3a6249744f3d 100644
---- a/pkgs/tools/networking/dhcpcd/default.nix
-+++ b/pkgs/tools/networking/dhcpcd/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, pkgconfig, udev }:
- 
- stdenv.mkDerivation rec {
--  name = "dhcpcd-6.4.3";
-+  name = "dhcpcd-6.4.7";
- 
-   src = fetchurl {
-     url = "http://roy.marples.name/downloads/dhcpcd/${name}.tar.bz2";
--    sha256 = "175bsmif76vigzljc4rpcjs5skx171y1bl37aj0w66p8krhh3b9n";
-+    sha256 = "11z14nxk91g232zk4j17b822b7lvrzaa9kaxz0n6nhvihsb8025v";
-   };
- 
-   patches = [ /* ./lxc_ro_promote_secondaries.patch */ ];
+```
+floppyd.c:44:22: fatal error: X11/Xlib.h: No such file or directory
+```
+
+I build it on Gentoo:
+
+```
+qrilka@qdesktop ~ $ uname -a
+Linux qdesktop 3.12.21-gentoo-r1 #1 SMP Mon Sep 22 17:12:35 MSK 2014 x86_64 Intel(R) Core(TM) i5-2300 CPU @ 2.80GHz GenuineIntel GNU/Linux
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/4332
