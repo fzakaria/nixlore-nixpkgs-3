@@ -1,15 +1,18 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] A simple ADC downloader for upcoming darwin goodness
-Date: Tue, 30 Sep 2014 16:32:08 +0000
-Message-ID: <4327.c57342023@nixpkgs.nixlore.dev>
-In-Reply-To: <4327@nixpkgs.nixlore.dev>
-References: <4327@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tmux: wrapped program to set TERMINFO variable
+Date: Tue, 30 Sep 2014 17:04:18 +0000
+Message-ID: <4335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4327#issuecomment-57342023
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4335
+X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ideally, someday we'd have Hydra run with someone's credentials to test the packages, but not cache the outputs. Not sure if that's possible today.
+In my non-NixOS system, tmux is unable to find the terminfo in `~/.nix-profile/share/terminfo`.
+I'm not sure this is the right way to solve this problem, but using `makeWrapper` works.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4335
+base-commit: f96684c71a4f37f14e7f68787a96a2c885ea673d
