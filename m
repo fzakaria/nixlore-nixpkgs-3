@@ -1,15 +1,15 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ihaskell: added package
-Date: Wed, 01 Oct 2014 21:03:21 +0000
-Message-ID: <4272.c57538078@nixpkgs.nixlore.dev>
-In-Reply-To: <4272@nixpkgs.nixlore.dev>
-References: <4272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell: network from 2.5.0.0 -> 2.6.0.2
+Date: Wed, 01 Oct 2014 21:20:25 +0000
+Message-ID: <4348.c57540578@nixpkgs.nixlore.dev>
+In-Reply-To: <4348@nixpkgs.nixlore.dev>
+References: <4348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4272#issuecomment-57538078
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4348#issuecomment-57540578
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's done now
+How many Haskell packages are broken by this update?
