@@ -1,15 +1,15 @@
-From: "roconnor" <roconnor@users.noreply.github.com>
+From: "FlorentBecker" <FlorentBecker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bash vulnerable to CVE-2014-7186
-Date: Wed, 01 Oct 2014 12:48:01 +0000
-Message-ID: <4299.reopened.1412167681@nixpkgs.nixlore.dev>
-In-Reply-To: <4299@nixpkgs.nixlore.dev>
-References: <4299@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Update ocamlfind to version 1.5.3
+Date: Wed, 01 Oct 2014 12:52:07 +0000
+Message-ID: <4351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4299
-X-GitHub-Login: roconnor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4351
+X-GitHub-Login: FlorentBecker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4351
+base-commit: 0b23b5b141ec4262952ba6fb428cb5b6dc56e2a1
