@@ -1,17 +1,19 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustcMaster: Fix test_override_env and enable tests
-Date: Tue, 30 Sep 2014 23:52:36 +0000
-Message-ID: <4339.c57400763@nixpkgs.nixlore.dev>
-In-Reply-To: <4339@nixpkgs.nixlore.dev>
-References: <4339@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Higan: adding config.higan.{guiToolkit,profile} options
+Date: Wed, 01 Oct 2014 00:34:16 +0000
+Message-ID: <4340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4339#issuecomment-57400763
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4340
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm going to submit the included patch upstream.
+Now we can parametrize Higan locally.
+By default, guiToolkit = "gtk" and profile = "performance" (the accuracy
+profile is seriously slow on my machine :) )
 
-Rust has quite an extensive test suite. I'm putting this here as a PR to get a sense of whether people agree that enabling tests is a good idea even if it means we have to disable parallel building for now (due to rust-lang/rust#16305, as mentioned before).
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4340
+base-commit: 0e9cf136af70220768af6f252d0e8151e312b714
