@@ -1,15 +1,15 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Sound of Sorting: New Package
-Date: Wed, 01 Oct 2014 01:13:23 +0000
-Message-ID: <4341.closed.1412126003@nixpkgs.nixlore.dev>
-In-Reply-To: <4341@nixpkgs.nixlore.dev>
-References: <4341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Higan: adding config.higan.{guiToolkit,profile} options
+Date: Wed, 01 Oct 2014 01:15:32 +0000
+Message-ID: <4340.c57406816@nixpkgs.nixlore.dev>
+In-Reply-To: <4340@nixpkgs.nixlore.dev>
+References: <4340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4341
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4340#issuecomment-57406816
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Oh, boy! Byuu, the maintainer of higan, is doing a upgrade on server! Until now, he recommends to use byuu.net. I will change it now.
