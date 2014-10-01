@@ -1,16 +1,15 @@
-From: "jgeerds" <jgeerds@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Chromium broken
-Date: Wed, 01 Oct 2014 22:32:01 +0000
-Message-ID: <4364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] new: Apache Cassandra 2.1.0
+Date: Wed, 01 Oct 2014 23:52:52 +0000
+Message-ID: <4357.c57559798@nixpkgs.nixlore.dev>
+In-Reply-To: <4357@nixpkgs.nixlore.dev>
+References: <4357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4364
-X-GitHub-Login: jgeerds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4357#issuecomment-57559798
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems like Chromium is broken: http://hydra.nixos.org/job/nixpkgs/trunk/chromium.x86_64-linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/4364
+Nice, LGTM!
