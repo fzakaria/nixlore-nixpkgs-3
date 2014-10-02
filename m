@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "rickynils" <rickynils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webkitgtk: bump to version 2.4.6
-Date: Thu, 02 Oct 2014 18:27:04 +0000
-Message-ID: <4371.merged.1412274424@nixpkgs.nixlore.dev>
-In-Reply-To: <4371@nixpkgs.nixlore.dev>
-References: <4371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] XBMC RetroArch integration and some cores
+Date: Thu, 02 Oct 2014 18:50:49 +0000
+Message-ID: <4078.merged.1412275849@nixpkgs.nixlore.dev>
+In-Reply-To: <4078@nixpkgs.nixlore.dev>
+References: <4078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4371
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4078
+X-GitHub-Login: rickynils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a650c0e28c9601f517d3f1253477a354495a43cf.
+Merged into master as 1ccb2f76b5ab8b98f1897bfd76b639ef9e3a4c56.
