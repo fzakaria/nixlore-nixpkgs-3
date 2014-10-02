@@ -1,12 +1,12 @@
 From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add Apple command-line tools
+Subject: Re: [PATCH 0/1] Bochs: adding configurable options
 Date: Thu, 02 Oct 2014 05:55:18 +0000
-Message-ID: <4365.closed.1412229318@nixpkgs.nixlore.dev>
-In-Reply-To: <4365@nixpkgs.nixlore.dev>
-References: <4365@nixpkgs.nixlore.dev>
+Message-ID: <4366.closed.1412229318@nixpkgs.nixlore.dev>
+In-Reply-To: <4366@nixpkgs.nixlore.dev>
+References: <4366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4366
 X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
