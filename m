@@ -1,15 +1,15 @@
-From: "rickynils" <rickynils@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] XBMC RetroArch integration and some cores
-Date: Thu, 02 Oct 2014 18:50:49 +0000
-Message-ID: <4078.merged.1412275849@nixpkgs.nixlore.dev>
-In-Reply-To: <4078@nixpkgs.nixlore.dev>
-References: <4078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-prefetch-* and fetch* improvements
+Date: Thu, 02 Oct 2014 19:02:14 +0000
+Message-ID: <4107.c57688333@nixpkgs.nixlore.dev>
+In-Reply-To: <4107@nixpkgs.nixlore.dev>
+References: <4107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4078
-X-GitHub-Login: rickynils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4107#issuecomment-57688333
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ccb2f76b5ab8b98f1897bfd76b639ef9e3a4c56.
+@vcunat I think download time can still be much larger than signature checking. Another question that Nix won't understand signature as a way of output fixation.
