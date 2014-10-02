@@ -1,15 +1,15 @@
-From: "rickynils" <rickynils@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] XBMC RetroArch integration and some cores
-Date: Thu, 02 Oct 2014 11:44:13 +0000
-Message-ID: <4078.c57616080@nixpkgs.nixlore.dev>
-In-Reply-To: <4078@nixpkgs.nixlore.dev>
-References: <4078@nixpkgs.nixlore.dev>
+Subject: Re: cmplayer fails to build on Hydra
+Date: Thu, 02 Oct 2014 11:56:59 +0000
+Message-ID: <4220.c57618069@nixpkgs.nixlore.dev>
+In-Reply-To: <4220@nixpkgs.nixlore.dev>
+References: <4220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4078#issuecomment-57616080
-X-GitHub-Login: rickynils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4220#issuecomment-57618069
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edwtjo I made some minor syntax cleanups here: https://github.com/rickynils/nixpkgs/commit/5da4bb2506781b4b73423549d3247ebc10ca06b4. Otherwise it looks nice, and my initial simple tests seem to work nicely.
+I wanted to say just that. I have an idea to implement debugging chroots with help of a local ssh server to have a tool similar to nix-shell. I'll try to do this on weekend.
