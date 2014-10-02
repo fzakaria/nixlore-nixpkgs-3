@@ -1,12 +1,12 @@
 From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfe: Update from 1.34 to 1.37
+Subject: Re: [PATCH 0/1] Add Apple command-line tools
 Date: Thu, 02 Oct 2014 05:55:18 +0000
-Message-ID: <4362.closed.1412229318@nixpkgs.nixlore.dev>
-In-Reply-To: <4362@nixpkgs.nixlore.dev>
-References: <4362@nixpkgs.nixlore.dev>
+Message-ID: <4365.closed.1412229318@nixpkgs.nixlore.dev>
+In-Reply-To: <4365@nixpkgs.nixlore.dev>
+References: <4365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4365
 X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
