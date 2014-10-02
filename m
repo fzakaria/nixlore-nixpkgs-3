@@ -1,15 +1,16 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "VShell" <VShell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document GTK3 app dependencies
-Date: Thu, 02 Oct 2014 15:35:28 +0000
-Message-ID: <4369.c57648663@nixpkgs.nixlore.dev>
-In-Reply-To: <4369@nixpkgs.nixlore.dev>
-References: <4369@nixpkgs.nixlore.dev>
+Subject: Firefox and Chromium "set as default" not including wrapper
+Date: Thu, 02 Oct 2014 15:58:21 +0000
+Message-ID: <4370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4369#issuecomment-57648663
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4370
+X-GitHub-Login: VShell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There should be a common way to build gtk apps, yes. I haven't thought about that, but by now the pattern should be clear. Also, I think something can be cleaned up and wrapped better for apps to run on non-nixos.
+When "set as default browser" is clicked from within Firefox, it places a custom .desktop file in ~/.local/share/applications, and points to this from mimeapps.list in the same directory. This file launches Firefox without the wrapper when it's opened using xdg-open. The result is that if xdg-open is used when no Firefox window exists, it will be opened without environment variables set correctly, and without plugins.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/4370
