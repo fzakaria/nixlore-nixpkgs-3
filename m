@@ -1,40 +1,36 @@
-From: "Linquize" <linquize@yahoo.com.hk>
+From: "solatis" <solatis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git: Update to 2.1.2
-Date: Fri, 03 Oct 2014 13:15:13 +0000
-Message-ID: <4375.patch.16494e028930@nixpkgs.nixlore.dev>
-In-Reply-To: <4375@nixpkgs.nixlore.dev>
-References: <4375@nixpkgs.nixlore.dev>
+Subject: networking.nameservers input incorrectly processed when 127.0.0.1 is one of the nameservers
+Date: Fri, 03 Oct 2014 13:30:13 +0000
+Message-ID: <4376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4375/commits/16494e028930c11e38886a3a1bded88f7c4ffad2
-X-GitHub-Login: linquize
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4376
+X-GitHub-Login: solatis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-and-tools/git/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+As soon as you add "127.0.0.1" to your list of networking.nameservers, /etc/resolv.conf seems to be reduced to only 127.0.0.1 as the nameserver. For example,
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
-index 877c65afccf5..b21cd35b7016 100644
---- a/pkgs/applications/version-management/git-and-tools/git/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
-@@ -10,7 +10,7 @@
- 
- let
- 
--  version = "2.1.0";
-+  version = "2.1.2";
- 
-   svn = subversionClient.override { perlBindings = true; };
- 
-@@ -21,7 +21,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "https://www.kernel.org/pub/software/scm/git/git-${version}.tar.xz";
--    sha256 = "19q1as2bjh4yifmgw6cciwfw0dswxppaf5iq8h8934i33bf15mwd";
-+    sha256 = "12x1qycc0rii6fqpiizp9v9ysdmj6lpi9imqqbrkdx6cifbwh9vv";
-   };
- 
-   patches = [ ./docbook2texi.patch ./symlinks-in-bin.patch ./cert-path.patch ];
+`networking.nameservers = [ "8.8.8.8" "8.8.4.4" "127.0.0.1" ];`
+
+results in a /etc/resolv.conf of
+
+`nameserver 127.0.0.1`
+
+while
+
+`networking.nameservers = [ "8.8.8.8" "8.8.4.4" "1.2.3.4" ];`
+
+results in a /etc/resolv.conf of 
+
+`nameserver 8.8.8.8`
+`nameserver 8.8.4.4`
+`nameserver 1.2.3.4`
+
+I ran into this bug in my specific use case where I sometimes have a local dns server running, and want to use other nameservers as a fallback.
+
+This bug is confirmed by multiple people in #nixos.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/4376
