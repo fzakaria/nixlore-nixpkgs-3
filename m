@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cmake: Update from 2.8.12.2 to 3.0.2
-Date: Fri, 03 Oct 2014 10:37:24 +0000
-Message-ID: <4363.c57779081@nixpkgs.nixlore.dev>
-In-Reply-To: <4363@nixpkgs.nixlore.dev>
-References: <4363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dhcpcd: update from 6.4.3 to 6.4.7
+Date: Fri, 03 Oct 2014 10:50:47 +0000
+Message-ID: <4331.c57779987@nixpkgs.nixlore.dev>
+In-Reply-To: <4331@nixpkgs.nixlore.dev>
+References: <4331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4363#issuecomment-57779081
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4331#issuecomment-57779987
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would expect few failures, so I would make 3.x the default, and switch the failing packages selectively afterwards.
-
-http://www.cmake.org/cmake/help/v3.0/release/3.0.0.html#deprecated-and-removed-features
+I don't expect problems but @edolstra is listed as a maintainer on it so I hoped he'd do the merge. Still, if you think it's good to go then I'm OK with a merge either way.
