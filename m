@@ -1,28 +1,15 @@
-From: "gridaphobe" <gridaphobe@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] Suitable clang stdenv for Darwin
-Date: Sat, 04 Oct 2014 02:10:35 +0000
-Message-ID: <3661.c57891843@nixpkgs.nixlore.dev>
-In-Reply-To: <3661@nixpkgs.nixlore.dev>
-References: <3661@nixpkgs.nixlore.dev>
+Subject: Re: GHC compilation results are not deterministic
+Date: Sat, 04 Oct 2014 19:40:38 +0000
+Message-ID: <3851.c57916227@nixpkgs.nixlore.dev>
+In-Reply-To: <3851@nixpkgs.nixlore.dev>
+References: <3851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3661#issuecomment-57891843
-X-GitHub-Login: gridaphobe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3851#issuecomment-57916227
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a reason it can't be merged into master instead?
-
-On Friday, October 3, 2014, Daniel Peebles notifications@github.com wrote:
-
-> This branch is getting pretty far behind master. Can someone merge master
-> into it?
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/pull/3661#issuecomment-57889334.
-
-## 
-
-Sent from Gmail Mobile
+I now believe that this is yet another symptom of our beloved "GHC produces non-deterministic build outputs" trait that has gotten far more frequent now that `--make` concurrency is enabled in our builds. I think there is just nothing we can do about this except wait for GHC 7.10.x, which is supposed to remedy that issue. :-(
