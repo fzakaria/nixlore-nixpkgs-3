@@ -1,15 +1,15 @@
-From: "aaronlevin" <aaronlevin@users.noreply.github.com>
+From: "aristidb" <aristidb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add haskell package wai-util to nixpkgs
-Date: Sat, 04 Oct 2014 15:58:44 +0000
-Message-ID: <4334.c57909755@nixpkgs.nixlore.dev>
-In-Reply-To: <4334@nixpkgs.nixlore.dev>
-References: <4334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Pulseaudio support for 32bit alsa app playback on 64bit linux.
+Date: Sat, 04 Oct 2014 16:00:21 +0000
+Message-ID: <4057.c57909802@nixpkgs.nixlore.dev>
+In-Reply-To: <4057@nixpkgs.nixlore.dev>
+References: <4057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4334#issuecomment-57909755
-X-GitHub-Login: aaronlevin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4057#issuecomment-57909802
+X-GitHub-Login: aristidb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Fuuzetsu @peti sorry for not updating this. My internet connection is slow at home and I forgot to do this at work (where I made the original pull request).
+Seems to work. I'll push it.
