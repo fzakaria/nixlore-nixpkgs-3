@@ -1,15 +1,15 @@
-From: "aristidb" <aristidb@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Minecraft sound with Pulseaudio
-Date: Sun, 05 Oct 2014 17:54:52 +0000
-Message-ID: <4388.c57945935@nixpkgs.nixlore.dev>
-In-Reply-To: <4388@nixpkgs.nixlore.dev>
-References: <4388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtcreator: Update from 3.1.0 to 3.2.0
+Date: Sun, 05 Oct 2014 19:24:47 +0000
+Message-ID: <4358.c57948824@nixpkgs.nixlore.dev>
+In-Reply-To: <4358@nixpkgs.nixlore.dev>
+References: <4358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4388#issuecomment-57945935
-X-GitHub-Login: aristidb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4358#issuecomment-57948824
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please ignore the first commit (fetchurl), I had some unpushed changes in master which Github decided to pick up as well. They are now in master proper.
+Built fine, pushed to master branch (commit 46d0ebca70112c73f43a67799a6966a9c566a2d2).
