@@ -1,15 +1,15 @@
-From: "ambrop72" <ambrop72@users.noreply.github.com>
+From: "robberer" <robberer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kde-workspace: Use automatic version
-Date: Sun, 05 Oct 2014 13:43:15 +0000
-Message-ID: <4383.c57936414@nixpkgs.nixlore.dev>
+Date: Sun, 05 Oct 2014 13:49:19 +0000
+Message-ID: <4383.c57936600@nixpkgs.nixlore.dev>
 In-Reply-To: <4383@nixpkgs.nixlore.dev>
 References: <4383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4383#issuecomment-57936414
-X-GitHub-Login: ambrop72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4383#issuecomment-57936600
+X-GitHub-Login: robberer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I confirm this works.
+Works for me too. Thanks for the fix.
