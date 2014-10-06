@@ -1,17 +1,17 @@
-From: "matejc" <matejc@users.noreply.github.com>
+From: "aristidb" <aristidb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed: upgrade to 1.0 version
-Date: Mon, 06 Oct 2014 19:36:19 +0000
-Message-ID: <4397.c58080677@nixpkgs.nixlore.dev>
-In-Reply-To: <4397@nixpkgs.nixlore.dev>
-References: <4397@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] udisks: update from 1.0.4 to 1.0.5
+Date: Mon, 06 Oct 2014 20:27:39 +0000
+Message-ID: <4402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4397#issuecomment-58080677
-X-GitHub-Login: matejc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4402
+X-GitHub-Login: aristidb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well one could argue that release is already here.. look at the link of `Zed Standalone for Linux 64-bit` on download page `http://zedapp.org/download/` - every one can download 1.0 version but it can not be packaged?
-The only thing that is missing is the git tag.
-Ok mark this as WIP and I will ping the developer to make a git tag.
+It builds I can't test it easily, and they seem to have changed some things, so it would be best if somebody who uses udisks1 could test it.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4402
+base-commit: 681b5f4b4a91ffd41d52fafb58b54f8d4bfd8e81
