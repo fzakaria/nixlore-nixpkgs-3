@@ -1,105 +1,134 @@
 From: "Matej Cotman" <cotman.matej@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] seeks: upgrade and add optional seeks_confDir
-Date: Mon, 06 Oct 2014 16:17:35 +0000
-Message-ID: <4400.patch.76a7b0ba68bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] seeks: nixos module
+Date: Mon, 06 Oct 2014 16:17:36 +0000
+Message-ID: <4400.patch.561d3b38601d@nixpkgs.nixlore.dev>
 In-Reply-To: <4400@nixpkgs.nixlore.dev>
 References: <4400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4400/commits/76a7b0ba68bbf9446e9eac0e532e892be15b63ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4400/commits/561d3b38601dfe12b859ed6de402bd01d4196d3b
 X-GitHub-Login: matejc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/p2p/seeks/default.nix | 40 +++++++++++++++------
- pkgs/top-level/all-packages.nix             |  4 +--
- 2 files changed, 30 insertions(+), 14 deletions(-)
+ nixos/modules/misc/ids.nix                  |  2 +
+ nixos/modules/module-list.nix               |  1 +
+ nixos/modules/services/networking/seeks.nix | 75 +++++++++++++++++++++
+ 3 files changed, 78 insertions(+)
+ create mode 100644 nixos/modules/services/networking/seeks.nix
 
-diff --git a/pkgs/tools/networking/p2p/seeks/default.nix b/pkgs/tools/networking/p2p/seeks/default.nix
-index 8c707e2fcc72..91dcf1bbd007 100644
---- a/pkgs/tools/networking/p2p/seeks/default.nix
-+++ b/pkgs/tools/networking/p2p/seeks/default.nix
-@@ -1,28 +1,44 @@
--{ fetchurl, stdenv, zlib, docbook2x, pcre, curl, libxml2, libevent, perl
--, pkgconfig, protobuf, tokyocabinet, tokyotyrant, opencv
-+{ fetchgit, stdenv, zlib, docbook2x, pcre, curl, libxml2, libevent, perl
-+, pkgconfig, protobuf, tokyocabinet, tokyotyrant, opencv, autoconf, automake
-+, libtool, seeks_confDir ? ""
- }:
+diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+index dc5d1b7a6d23..d28624c4326f 100644
+--- a/nixos/modules/misc/ids.nix
++++ b/nixos/modules/misc/ids.nix
+@@ -155,6 +155,7 @@
+       consul = 145;
+       mailpile = 146;
+       redmine = 147;
++      seeks = 148;
  
--let version = "0.4.1"; in
- stdenv.mkDerivation {
--  name = "seeks-${version}";
-+  name = "seeks-0.4.1";
+       prosody = 148;
  
--  src = fetchurl {
--    url = "mirror://sourceforge/seeks/hippy/seeks-${version}.tar.gz";
--    sha256 = "1ppbbjw1zffxxhyvy64xwsff9xlw9wigqb7qwq5iw5mhbblz545q";
-+  src = fetchgit {
-+    url = "git://github.com/beniz/seeks.git";
-+    rev = "1168b3a2f3111c3fca31dd961135194c3e8df5fd";
-+    sha256 = "159k9fk1ry8cybrq38jxm1qyxks9hlkfz624hzwxlzah6xb2j8a4";
-   };
+@@ -279,6 +280,7 @@
+       uhub = 142;
+       mailpile = 146;
+       redmine = 147;
++      seeks = 148;
  
-   buildInputs =
-     [ zlib docbook2x pcre curl libxml2 libevent perl pkgconfig
--      protobuf tokyocabinet tokyotyrant opencv
-+      protobuf tokyocabinet tokyotyrant opencv autoconf automake libtool
-     ];
+       prosody = 148;
  
-   configureFlags =
-     [ # Enable the built-in web server providing a web search interface.
--      # See <http://www.seeks-project.info/wiki/index.php/Seeks_On_Web>.
-       "--enable-httpserv-plugin=yes"
-       "--with-libevent=${libevent}"
-     ];
- 
-+  preConfigure = ''
-+    ./autogen.sh
-+  '';
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 35706f874ce0..17d3140b087f 100755
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -259,6 +259,7 @@
+   ./services/networking/rpcbind.nix
+   ./services/networking/sabnzbd.nix
+   ./services/networking/searx.nix
++  ./services/networking/seeks.nix
+   ./services/networking/spiped.nix
+   ./services/networking/ssh/lshd.nix
+   ./services/networking/ssh/sshd.nix
+diff --git a/nixos/modules/services/networking/seeks.nix b/nixos/modules/services/networking/seeks.nix
+new file mode 100644
+index 000000000000..155ecbb98ef3
+--- /dev/null
++++ b/nixos/modules/services/networking/seeks.nix
+@@ -0,0 +1,75 @@
++{ config, lib, pkgs, ... }:
 +
-+  postInstall = stdenv.lib.optionalString (seeks_confDir != "") ''
-+    ln -svf ${seeks_confDir}/config $out/etc/seeks/config
-+    ln -svf ${seeks_confDir}/cf-config $out/etc/seeks/cf-config
-+    ln -svf ${seeks_confDir}/httpserv-config $out/etc/seeks/httpserv-config
-+    ln -svf ${seeks_confDir}/img-websearch-config $out/etc/seeks/img-websearch-config
-+    ln -svf ${seeks_confDir}/lsh-config $out/etc/seeks/lsh-config
-+    ln -svf ${seeks_confDir}/query-capture-config $out/etc/seeks/query-capture-config
-+    ln -svf ${seeks_confDir}/udb-service-config $out/etc/seeks/udb-service-config
-+    ln -svf ${seeks_confDir}/uri-capture-config $out/etc/seeks/uri-capture-config
-+    ln -svf ${seeks_confDir}/websearch-config $out/etc/seeks/websearch-config
-+  '';
++with lib;
 +
-   # FIXME: Test suite needs <https://code.google.com/p/googletest/>.
-   doCheck = false;
- 
-@@ -44,8 +60,10 @@ stdenv.mkDerivation {
- 
-     homepage = http://www.seeks-project.info/;
- 
--    maintainers = [ stdenv.lib.maintainers.ludo ];
-+    maintainers = [
-+      stdenv.lib.maintainers.ludo
-+      stdenv.lib.maintainers.matejc
-+    ];
-     platforms = stdenv.lib.platforms.gnu;  # arbitrary choice
--    hydraPlatforms = [];
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 502c2f565e5a..1267c0c999b1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10193,9 +10193,7 @@ let
- 
-   seafile-client = callPackage ../applications/networking/seafile-client { };
- 
--  seeks = callPackage ../tools/networking/p2p/seeks {
--    opencv = opencv_2_1;
--  };
-+  seeks = callPackage ../tools/networking/p2p/seeks { };
- 
-   seg3d = callPackage ../applications/graphics/seg3d {
-     wxGTK = wxGTK28.override { unicode = false; };
++let
++
++  cfg = config.services.seeks;
++
++  confDir = cfg.confDir;
++
++  seeks = pkgs.seeks.override { seeks_confDir = confDir; };
++
++in
++
++{
++
++  ###### interface
++
++  options = {
++
++    services.seeks = {
++
++      enable = mkOption {
++        default = false;
++        type = types.bool;
++        description = "
++          Whether to enable the Seeks server.
++        ";
++      };
++
++      confDir = mkOption {
++        default = "";
++        type = types.str;
++        description = "
++          The Seeks server configuration. If it is not specified,
++          a default configuration is used (${seeks}/etc/seeks).
++        ";
++      };
++
++    };
++
++  };
++
++
++  ###### implementation
++
++  config = mkIf config.services.seeks.enable {
++
++    users.extraUsers.seeks =
++      { uid = config.ids.uids.seeks;
++        description = "Seeks user";
++        createHome = true;
++        home = "/var/lib/seeks";
++      };
++
++    users.extraGroups.seeks =
++      { gid = config.ids.gids.seeks;
++      };
++
++    systemd.services.seeks =
++      {
++        description = "Seeks server, the p2p search engine.";
++        after = [ "network.target" ];
++        wantedBy = [ "multi-user.target" ];
++        serviceConfig = {
++          User = "seeks";
++          ExecStart = "${seeks}/bin/seeks";
++        };
++      };
++
++    environment.systemPackages = [ seeks ];
++
++  };
++
++}
