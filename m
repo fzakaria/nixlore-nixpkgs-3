@@ -1,15 +1,17 @@
-From: "dysinger" <dysinger@users.noreply.github.com>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Upgrade Haskell Package Yesod to 1.4
-Date: Mon, 06 Oct 2014 21:15:31 +0000
-Message-ID: <4391.c58100339@nixpkgs.nixlore.dev>
-In-Reply-To: <4391@nixpkgs.nixlore.dev>
-References: <4391@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] traceroute: depends on linux headers.
+Date: Mon, 06 Oct 2014 22:05:53 +0000
+Message-ID: <4405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4391#issuecomment-58100339
-X-GitHub-Login: dysinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4405
+X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm going to fork git-annex & see if I can't upgrade it tonight.  Seems simpler than forking all the nix Yesod packages for one project.
+Cf http://hydra.nixos.org/build/15076965/nixlog/1
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4405
+base-commit: 46a9e805efeee40d360605fa5987866ca45fed23
