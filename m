@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Added git-run to node packages
-Date: Sun, 21 Sep 2014 20:13:12 +0000
-Message-ID: <3108.closed.1411330392@nixpkgs.nixlore.dev>
-In-Reply-To: <3108@nixpkgs.nixlore.dev>
-References: <3108@nixpkgs.nixlore.dev>
+Subject: Re: Recent tests failure due to X server not starting
+Date: Mon, 06 Oct 2014 20:18:24 +0000
+Message-ID: <3214.c58089252@nixpkgs.nixlore.dev>
+In-Reply-To: <3214@nixpkgs.nixlore.dev>
+References: <3214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3108
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3214#issuecomment-58089252
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Anybody know if this issue has been resolved? It would be good to change to default kernel to 3.14 for NixOS 14.10.
