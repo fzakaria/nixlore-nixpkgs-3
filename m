@@ -1,66 +1,40 @@
 From: "Eternity-Yarr" <Eternity-Yarr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: clang-3.4 fails on NixOps deployed Hetzner machine
-Date: Tue, 07 Oct 2014 10:28:36 +0000
-Message-ID: <1830.c58164933@nixpkgs.nixlore.dev>
+Date: Tue, 07 Oct 2014 10:40:55 +0000
+Message-ID: <1830.c58166103@nixpkgs.nixlore.dev>
 In-Reply-To: <1830@nixpkgs.nixlore.dev>
 References: <1830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1830#issuecomment-58164933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1830#issuecomment-58166103
 X-GitHub-Login: Eternity-Yarr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-verbose output from linker
+Of course it's plenty of this libraries in system:
 
 ```
-$ clang -Wl,--verbose hello.c 
-GNU ld (GNU Binutils) 2.23.1
-  Supported emulations:
-   elf_x86_64
-   elf32_x86_64
-   elf_i386
-   i386linux
-   elf_l1om
-   elf_k1om
-using internal linker script:
-==================================================
-/* Script for -z combreloc: combine and sort reloc sections */
-OUTPUT_FORMAT("elf64-x86-64", "elf64-x86-64",
-          "elf64-x86-64")
-OUTPUT_ARCH(i386:x86-64)
-ENTRY(_start)
-SEARCH_DIR("/nix/store/ngsbygsjzv0fbj1543306l0a48qqy1vs-binutils-2.23.1/x86_64-unknown-linux-gnu/lib64"); SEARCH_DIR("/nix/store/ngsbygsjzv0fbj1543306l0a48qqy1vs-binutils-2.23.1/lib64"); SEARCH_DIR("/nix/store/ngsbygsjzv0fbj1543306l0a48qqy1vs-binutils-2.23.1/x86_64-unknown-linux-gnu/lib"); SEARCH_DIR("/nix/store/ngsbygsjzv0fbj1543306l0a48qqy1vs-binutils-2.23.1/lib");
-[--- cut ---]
-==================================================
-attempt to open crt1.o failed
-/nix/store/ngsbygsjzv0fbj1543306l0a48qqy1vs-binutils-2.23.1/bin/ld: cannot find crt1.o: No such file or directory
-attempt to open crti.o failed
-/nix/store/ngsbygsjzv0fbj1543306l0a48qqy1vs-binutils-2.23.1/bin/ld: cannot find crti.o: No such file or directory
-attempt to open /nix/store/n2zcibvfxg6k2wpiipd8bzmc46q0vjy6-gcc-4.8.3/lib64/gcc/x86_64-unknown-linux-gnu/4.8.3/crtbegin.o succeeded
-/nix/store/n2zcibvfxg6k2wpiipd8bzmc46q0vjy6-gcc-4.8.3/lib64/gcc/x86_64-unknown-linux-gnu/4.8.3/crtbegin.o
-attempt to open /tmp/hello-3d7097.o succeeded
-/tmp/hello-3d7097.o
-attempt to open /nix/store/n2zcibvfxg6k2wpiipd8bzmc46q0vjy6-gcc-4.8.3/lib64/gcc/x86_64-unknown-linux-gnu/4.8.3/libgcc.so failed
-attempt to open /nix/store/n2zcibvfxg6k2wpiipd8bzmc46q0vjy6-gcc-4.8.3/lib64/gcc/x86_64-unknown-linux-gnu/4.8.3/libgcc.a succeeded
-attempt to open /nix/store/n2zcibvfxg6k2wpiipd8bzmc46q0vjy6-gcc-4.8.3/lib64/gcc/x86_64-unknown-linux-gnu/4.8.3/libgcc_s.so failed
-attempt to open /nix/store/n2zcibvfxg6k2wpiipd8bzmc46q0vjy6-gcc-4.8.3/lib64/gcc/x86_64-unknown-linux-gnu/4.8.3/libgcc_s.a failed
-attempt to open /nix/store/n2zcibvfxg6k2wpiipd8bzmc46q0vjy6-gcc-4.8.3/lib64/gcc/x86_64-unknown-linux-gnu/4.8.3/../../../../lib64/libgcc_s.so succeeded
--lgcc_s (/nix/store/n2zcibvfxg6k2wpiipd8bzmc46q0vjy6-gcc-4.8.3/lib64/gcc/x86_64-unknown-linux-gnu/4.8.3/../../../../lib64/libgcc_s.so)
-attempt to open /nix/store/n2zcibvfxg6k2wpiipd8bzmc46q0vjy6-gcc-4.8.3/lib64/gcc/x86_64-unknown-linux-gnu/4.8.3/libc.so failed
-attempt to open /nix/store/n2zcibvfxg6k2wpiipd8bzmc46q0vjy6-gcc-4.8.3/lib64/gcc/x86_64-unknown-linux-gnu/4.8.3/libc.a failed
-attempt to open /nix/store/n2zcibvfxg6k2wpiipd8bzmc46q0vjy6-gcc-4.8.3/lib64/gcc/x86_64-unknown-linux-gnu/4.8.3/../../../../lib64/libc.so failed
-attempt to open /nix/store/n2zcibvfxg6k2wpiipd8bzmc46q0vjy6-gcc-4.8.3/lib64/gcc/x86_64-unknown-linux-gnu/4.8.3/../../../../lib64/libc.a failed
-attempt to open /nix/store/n2zcibvfxg6k2wpiipd8bzmc46q0vjy6-gcc-4.8.3/lib64/gcc/x86_64-unknown-linux-gnu/4.8.3/../../../libc.so failed
-attempt to open /nix/store/n2zcibvfxg6k2wpiipd8bzmc46q0vjy6-gcc-4.8.3/lib64/gcc/x86_64-unknown-linux-gnu/4.8.3/../../../libc.a failed
-attempt to open /nix/store/ywxpkmy9kagcsvbjjhi46pr4xwpd6sfm-glibc-2.19/lib/libc.so succeeded
-opened script file /nix/store/ywxpkmy9kagcsvbjjhi46pr4xwpd6sfm-glibc-2.19/lib/libc.so
-opened script file /nix/store/ywxpkmy9kagcsvbjjhi46pr4xwpd6sfm-glibc-2.19/lib/libc.so
-attempt to open /nix/store/ywxpkmy9kagcsvbjjhi46pr4xwpd6sfm-glibc-2.19/lib/libc.so.6 succeeded
-/nix/store/ywxpkmy9kagcsvbjjhi46pr4xwpd6sfm-glibc-2.19/lib/libc.so.6
-attempt to open /nix/store/ywxpkmy9kagcsvbjjhi46pr4xwpd6sfm-glibc-2.19/lib/libc_nonshared.a succeeded
-attempt to open /nix/store/ywxpkmy9kagcsvbjjhi46pr4xwpd6sfm-glibc-2.19/lib/ld-linux-x86-64.so.2 succeeded
-/nix/store/ywxpkmy9kagcsvbjjhi46pr4xwpd6sfm-glibc-2.19/lib/ld-linux-x86-64.so.2
-clang-3.4: error: linker command failed with exit code 1 (use -v to see invocation)
+$ find /nix/store/ -name 'crt1.o'
+/nix/store/i11d0d4015p0vbdnjq7lb509v9pwp049-glibc-2.19/lib/crt1.o
+/nix/store/dxiikqgygkyfx0b3dz57zavcwps9bpnx-glibc-2.19/lib/crt1.o
+/nix/store/7qmdz2pgyb1mipg1hg14pca59z93kr7x-user-environment/lib64/crt1.o
+/nix/store/7qmdz2pgyb1mipg1hg14pca59z93kr7x-user-environment/lib/crt1.o
+/nix/store/lnfp8jmncx424zxf7da05pixn4igr619-system-path/lib/crt1.o
+/nix/store/qk8rhpvcvs8ipdw4yrw33h7ciqqk6nca-system-path/lib/crt1.o
+/nix/store/25m2mbl58yrrpnw4vxq277bag10hx641-glibc-2.19/lib/crt1.o
+/nix/store/d2ri9cwvlfg1i29fla2hmzfv8bw0v71h-system-path/lib/crt1.o
+/nix/store/5jwk9g4vvdh385v6ypbvb14kx5468cyj-system-path/lib/crt1.o
+/nix/store/c8lg3m5mr246fvlx6xsrxa0sykv4l9pg-bootstrap-tools/lib/crt1.o
+/nix/store/s22q0fjz2rbm8psipcf3v4pf21zhqwk9-system-path/lib/crt1.o
+/nix/store/jgvjv5gy4h8iqfd4jpvzgamyb8av5wi2-system-path/lib/crt1.o
+/nix/store/2qxfkpizvnz2i6ssfxjqjv4zm1d6k86l-system-path/lib/crt1.o
+/nix/store/ywxpkmy9kagcsvbjjhi46pr4xwpd6sfm-glibc-2.19/lib/crt1.o
+/nix/store/i8i2rd2k92j134pqcghlbpr54awk2qck-system-path/lib/crt1.o
+/nix/store/bzja3c0ky9rzpsqwm3ma52m37n6zx4q8-system-path/lib/crt1.o
+/nix/store/138f4zn03d1cmqb5vc3ib6v2ybambhgm-bootstrap-tools/lib/crt1.o
+/nix/store/hn7vv8zrbigslpks24jlinf2qkxzk0b1-bootstrap-tools/lib/crt1.o
+/nix/store/ikc9iziqc2rldacnbb2cdh7bdc1b2c3n-glibc-2.19/lib/crt1.o
+/nix/store/9g4k2hcyg28hli6y9v4qfihgyfqgfv8c-system-path/lib/crt1.o
+/nix/store/48v6z4i2mw35q3746ianwfblnbq1qldl-system-path/lib/crt1.o
 ```
