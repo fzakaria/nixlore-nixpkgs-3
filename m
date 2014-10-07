@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fontconfig: update 2.10.2 -> 2.11.1
-Date: Tue, 07 Oct 2014 10:39:29 +0000
-Message-ID: <4410.c58165974@nixpkgs.nixlore.dev>
-In-Reply-To: <4410@nixpkgs.nixlore.dev>
-References: <4410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add Redmine package and NixOS Service
+Date: Tue, 07 Oct 2014 11:41:46 +0000
+Message-ID: <4409.merged.1412682106@nixpkgs.nixlore.dev>
+In-Reply-To: <4409@nixpkgs.nixlore.dev>
+References: <4409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4410#issuecomment-58165974
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4409
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @vcunat
+Merged into master as 1992bd1331b5ce203ef21c01d9a0056fc5b32a25.
