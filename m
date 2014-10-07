@@ -1,23 +1,17 @@
-From: "aristidb" <aristidb@users.noreply.github.com>
+From: "wavewave" <wavewave@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Minecraft sound with Pulseaudio
-Date: Tue, 07 Oct 2014 13:07:39 +0000
-Message-ID: <4388.c58180881@nixpkgs.nixlore.dev>
-In-Reply-To: <4388@nixpkgs.nixlore.dev>
-References: <4388@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] proot: remove self.stdenv.lib
+Date: Tue, 07 Oct 2014 14:10:23 +0000
+Message-ID: <4412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4388#issuecomment-58180881
-X-GitHub-Login: aristidb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4412
+X-GitHub-Login: wavewave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes I had sound too, but choppy. Probably related to snd_usb.
-Am 07.10.2014 09:36 schrieb "robberer" notifications@github.com:
+fix metadata error.
 
-> I have hardware.pulseaudio.enable = true; in configuration.nix and
-> minecraft has sound without this patch.
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/pull/4388#issuecomment-58147517.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4412
+base-commit: 4d246d00e5ce203739d3746791e24a337f41665c
