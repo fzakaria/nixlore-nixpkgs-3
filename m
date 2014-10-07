@@ -1,15 +1,23 @@
-From: "hrdinka" <hrdinka@users.noreply.github.com>
+From: "aristidb" <aristidb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] proot: User-space implementation of chroot, mount --bind and binfmt_misc
-Date: Tue, 07 Oct 2014 12:58:11 +0000
-Message-ID: <4406.c58179707@nixpkgs.nixlore.dev>
-In-Reply-To: <4406@nixpkgs.nixlore.dev>
-References: <4406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Minecraft sound with Pulseaudio
+Date: Tue, 07 Oct 2014 13:07:39 +0000
+Message-ID: <4388.c58180881@nixpkgs.nixlore.dev>
+In-Reply-To: <4388@nixpkgs.nixlore.dev>
+References: <4388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4406#issuecomment-58179707
-X-GitHub-Login: hrdinka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4388#issuecomment-58180881
+X-GitHub-Login: aristidb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@geerds it definitely is! I'll play around with it a bit.
+Yes I had sound too, but choppy. Probably related to snd_usb.
+Am 07.10.2014 09:36 schrieb "robberer" notifications@github.com:
+
+> I have hardware.pulseaudio.enable = true; in configuration.nix and
+> minecraft has sound without this patch.
+> 
+> —
+> Reply to this email directly or view it on GitHub
+> https://github.com/NixOS/nixpkgs/pull/4388#issuecomment-58147517.
