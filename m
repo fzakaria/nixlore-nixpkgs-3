@@ -1,15 +1,15 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Activation via systemd failed for unit 'dbus-org.freedesktop.hostname1.service'
-Date: Tue, 07 Oct 2014 16:09:16 +0000
-Message-ID: <4413.c58210082@nixpkgs.nixlore.dev>
-In-Reply-To: <4413@nixpkgs.nixlore.dev>
-References: <4413@nixpkgs.nixlore.dev>
+Subject: Re: libdbus calls the wrong dbus-launch binary (was gnome-keyring-daemon[1898]: couldn't connect to dbus session bus)
+Date: Tue, 07 Oct 2014 16:09:28 +0000
+Message-ID: <4414.c58210111@nixpkgs.nixlore.dev>
+In-Reply-To: <4414@nixpkgs.nixlore.dev>
+References: <4414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4413#issuecomment-58210082
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4414#issuecomment-58210111
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a way to deactivate the warning for everyone?
+No never happened to me. I'm on an old commit though.
