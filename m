@@ -1,15 +1,17 @@
-From: "robberer" <robberer@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Minecraft sound with Pulseaudio
-Date: Tue, 07 Oct 2014 07:36:07 +0000
-Message-ID: <4388.c58147517@nixpkgs.nixlore.dev>
-In-Reply-To: <4388@nixpkgs.nixlore.dev>
-References: <4388@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add Redmine package and NixOS Service
+Date: Tue, 07 Oct 2014 08:56:15 +0000
+Message-ID: <4409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4388#issuecomment-58147517
-X-GitHub-Login: robberer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4409
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have hardware.pulseaudio.enable = true; in configuration.nix and minecraft has sound without this patch.
+Fixes #3774
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4409
+base-commit: e42f5edb7c5cfd617ae81207e6c4b0fd3bb52e72
