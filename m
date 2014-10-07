@@ -1,15 +1,20 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: When closing the lid, the laptop does not suspend
-Date: Tue, 07 Oct 2014 18:48:17 +0000
-Message-ID: <4416.c58238405@nixpkgs.nixlore.dev>
-In-Reply-To: <4416@nixpkgs.nixlore.dev>
-References: <4416@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild / install-grub.pl broken in current master (may break upgrading between major NixOS releases)
+Date: Tue, 07 Oct 2014 23:05:02 +0000
+Message-ID: <4236.c58277277@nixpkgs.nixlore.dev>
+In-Reply-To: <4236@nixpkgs.nixlore.dev>
+References: <4236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4416#issuecomment-58238405
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4236#issuecomment-58277277
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would commit this at once with the default gnome3 switch to 3.12. It seems an overkill to check the chosen version of gnome and set the default value of `desktopManagerHandlesLidAndPower` based on this...
+Confirmed that all the steps are required. Going between the arbitrary commits: 
+- 6d068be -> 4b072cf
+- 1ed9434 -> 2a1bb4a
+- 2a1bb4a -> 4b072cf
+
+This gets triggered when the nix package upgrading between 1.7->1.8 and it seems to be related to its bootstrap process.
