@@ -1,15 +1,16 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] traceroute: depends on linux headers.
-Date: Tue, 07 Oct 2014 12:44:39 +0000
-Message-ID: <4405.merged.1412685879@nixpkgs.nixlore.dev>
-In-Reply-To: <4405@nixpkgs.nixlore.dev>
-References: <4405@nixpkgs.nixlore.dev>
+Subject: Clang wrapper depends unnecessarily on gcc
+Date: Tue, 07 Oct 2014 12:52:18 +0000
+Message-ID: <4411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4405
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4411
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as efe71df2dce662388b4a8c90263c389835f00e7a.
+In its builder, there's a command saying "Need libgcc until the llvm compiler-rt library is complete". It's from @shlevy in 2011, so I'm inclined to think it's out of date and that the dependency on gcc is spurious. Is that true?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/4411
