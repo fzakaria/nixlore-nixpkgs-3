@@ -1,17 +1,16 @@
-From: "falsifian" <falsifian@users.noreply.github.com>
+From: "qrilka" <qrilka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: live cd chrashes when trying to install NixOS (live dvd version nixos-graphical-13.10.35450.912f584-x86_64-linux)
-Date: Tue, 07 Oct 2014 06:00:55 +0000
-Message-ID: <1224.c58140856@nixpkgs.nixlore.dev>
+Date: Tue, 07 Oct 2014 06:19:48 +0000
+Message-ID: <1224.c58141991@nixpkgs.nixlore.dev>
 In-Reply-To: <1224@nixpkgs.nixlore.dev>
 References: <1224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1224#issuecomment-58140856
-X-GitHub-Login: falsifian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1224#issuecomment-58141991
+X-GitHub-Login: qrilka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@qrilka, I don't have a direct answer to your question, but if the installer doesn't work for you then I think you should file a bug.
-
-(Does the installer have a text-only mode?)
+@falsifian I have actually managed to get it going by manually editing kernel parameters for the installer (from the menu) and disabling nouveau.
+BTW text-only version crashes just like the gui one - kernel module gets loaded (and failing) in both variants.
