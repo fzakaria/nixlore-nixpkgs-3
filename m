@@ -1,33 +1,20 @@
-From: "Ian-Woo Kim" <ianwookim@gmail.com>
+From: "khumba" <khumba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] proot: remove unnecessary phases
-Date: Tue, 07 Oct 2014 00:43:14 +0000
-Message-ID: <4406.patch.6a0396ce0127@nixpkgs.nixlore.dev>
-In-Reply-To: <4406@nixpkgs.nixlore.dev>
-References: <4406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] New packages: claws-mail-3.10.1, libetpan-1.5.
+Date: Tue, 07 Oct 2014 01:10:18 +0000
+Message-ID: <4381.c58123675@nixpkgs.nixlore.dev>
+In-Reply-To: <4381@nixpkgs.nixlore.dev>
+References: <4381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4406/commits/6a0396ce012758e22f28d859eaf54a7dd86f4165
-X-GitHub-Login: wavewave
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4381#issuecomment-58123675
+X-GitHub-Login: khumba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/proot/default.nix | 4 ----
- 1 file changed, 4 deletions(-)
+On Sun, 05 Oct 2014 23:36:38 -0700
+robberer notifications@github.com wrote:
 
-diff --git a/pkgs/tools/system/proot/default.nix b/pkgs/tools/system/proot/default.nix
-index 19f88a0e5b28..f338521b87cd 100644
---- a/pkgs/tools/system/proot/default.nix
-+++ b/pkgs/tools/system/proot/default.nix
-@@ -16,10 +16,6 @@ stdenv.mkDerivation rec {
-     substituteInPlace GNUmakefile --replace "/usr/local" "$out"
-   '';
- 
--  phases = [ "unpackPhase" "buildPhase" "installPhase" ];
--
--
--
-   sourceRoot = "git-export/src";
- 
-   meta = with stdenv.lib; {
+> A trifle more: could you please add openldap to buildInputs ? This will support LDAP server in addressbook.
+
+Certainly, done.
