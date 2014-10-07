@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] WIP: redmine
-Date: Tue, 07 Oct 2014 08:56:22 +0000
-Message-ID: <3774.closed.1412672182@nixpkgs.nixlore.dev>
-In-Reply-To: <3774@nixpkgs.nixlore.dev>
-References: <3774@nixpkgs.nixlore.dev>
+Subject: Re: Packaging gdm
+Date: Tue, 07 Oct 2014 16:07:59 +0000
+Message-ID: <3655.c58209868@nixpkgs.nixlore.dev>
+In-Reply-To: <3655@nixpkgs.nixlore.dev>
+References: <3655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3774
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3655#issuecomment-58209868
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I'm closing this because I opened independent bug reports.
