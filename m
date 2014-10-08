@@ -1,17 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Policy on separators in file names in nixpkgs
-Date: Wed, 08 Oct 2014 17:33:31 +0000
-Message-ID: <4427.c58395585@nixpkgs.nixlore.dev>
-In-Reply-To: <4427@nixpkgs.nixlore.dev>
-References: <4427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mark monotone-viz as broken
+Date: Wed, 08 Oct 2014 18:00:05 +0000
+Message-ID: <4424.c58399870@nixpkgs.nixlore.dev>
+In-Reply-To: <4424@nixpkgs.nixlore.dev>
+References: <4424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4427#issuecomment-58395585
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4424#issuecomment-58399870
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IMHO, we should quote shell variables by default. Sometimes you want word splitting, but most often not.
+> it fails consistently for me, with
+> 
+> mtn: error: I/O failure while talking to peer 'mtn://monotone.mtn-host.prjek.net', disconnecting
 
-Note that the path to the nix store cannot contain spaces, because the linux kernel doesn't handle shebangs with spaces. So one could argue that quoting $out is not needed. But I find quoting shell variables a good practice, so I do it everywhere :-)
+Hm. I see… I have put another source for now (maybe even a better one).
