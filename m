@@ -1,31 +1,16 @@
-From: "Florent Becker" <florent.becker@univ-orleans.fr>
+From: "matejc" <matejc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Force rebuild of monotone-viz
-Date: Wed, 08 Oct 2014 13:52:35 +0000
-Message-ID: <4424.patch.b572766c8b3a@nixpkgs.nixlore.dev>
-In-Reply-To: <4424@nixpkgs.nixlore.dev>
-References: <4424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed: upgrade to 1.0 version
+Date: Wed, 08 Oct 2014 14:14:46 +0000
+Message-ID: <4397.c58363568@nixpkgs.nixlore.dev>
+In-Reply-To: <4397@nixpkgs.nixlore.dev>
+References: <4397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4424/commits/b572766c8b3a9bf4096c829bbdb54c8ffb6f5986
-X-GitHub-Login: FlorentBecker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4397#issuecomment-58363568
+X-GitHub-Login: matejc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/monotone-viz/mtn-head.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/applications/version-management/monotone-viz/mtn-head.nix b/pkgs/applications/version-management/monotone-viz/mtn-head.nix
-index 8135c62b715b..67ee7baaa279 100644
---- a/pkgs/applications/version-management/monotone-viz/mtn-head.nix
-+++ b/pkgs/applications/version-management/monotone-viz/mtn-head.nix
-@@ -21,6 +21,8 @@ rec {
-     autoconf -I .
-   '') ["minInit" "addInputs" "doUnpack"];
- 
-+  dobedowah = "true";
-+
-   name = "monotone-viz-mtn-head";
-   meta = {
-     description = "Monotone commit tree visualizer";
+I prefer git commits/tags before anything on downloads page because it happens a lot that previous versions of tarballs are getting removed and than there is a dead link in the nixpkgs, I kind of hate that. I am not 100% sure that this commit is the 1.0 release, therefore I will wait for the developers response.
+Thanks for caring :)
