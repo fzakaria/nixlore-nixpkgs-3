@@ -1,30 +1,31 @@
 From: "Florent Becker" <florent.becker@univ-orleans.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] let us see if monotone-viz is installable again
-Date: Wed, 08 Oct 2014 13:52:34 +0000
-Message-ID: <4424.patch.55eef5e7c128@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Force rebuild of monotone-viz
+Date: Wed, 08 Oct 2014 13:52:35 +0000
+Message-ID: <4424.patch.b572766c8b3a@nixpkgs.nixlore.dev>
 In-Reply-To: <4424@nixpkgs.nixlore.dev>
 References: <4424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4424/commits/55eef5e7c128292ca6022ddd56c0f5b739a9aecf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4424/commits/b572766c8b3a9bf4096c829bbdb54c8ffb6f5986
 X-GitHub-Login: FlorentBecker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/version-management/monotone-viz/mtn-head.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/version-management/monotone-viz/mtn-head.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/applications/version-management/monotone-viz/mtn-head.nix b/pkgs/applications/version-management/monotone-viz/mtn-head.nix
-index db6e3bb4aa8c..8135c62b715b 100644
+index 8135c62b715b..67ee7baaa279 100644
 --- a/pkgs/applications/version-management/monotone-viz/mtn-head.nix
 +++ b/pkgs/applications/version-management/monotone-viz/mtn-head.nix
-@@ -30,6 +30,6 @@ rec {
-     inherit srcDrv;
-   };
+@@ -21,6 +21,8 @@ rec {
+     autoconf -I .
+   '') ["minInit" "addInputs" "doUnpack"];
  
--  broken = true ; # source repository unreachable (201410)
-+  broken = false ; # source repository unreachable (201410)
- }
- 
++  dobedowah = "true";
++
+   name = "monotone-viz-mtn-head";
+   meta = {
+     description = "Monotone commit tree visualizer";
