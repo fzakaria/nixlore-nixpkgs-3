@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "madjar" <madjar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mark monotone-viz as broken
-Date: Wed, 08 Oct 2014 14:56:50 +0000
-Message-ID: <4424.c58370856@nixpkgs.nixlore.dev>
-In-Reply-To: <4424@nixpkgs.nixlore.dev>
-References: <4424@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_new:_gist_=E2=80=93_cli_for_gist.github.com?=
+Date: Wed, 08 Oct 2014 15:39:58 +0000
+Message-ID: <4420.merged.1412782798@nixpkgs.nixlore.dev>
+In-Reply-To: <4420@nixpkgs.nixlore.dev>
+References: <4420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4424#issuecomment-58370856
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4420
+X-GitHub-Login: madjar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry? It builds fine in master.
+Merged into master as 8441d45055f5479caa41b5db6aec6512f7b9bcb2.
