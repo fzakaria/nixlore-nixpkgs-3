@@ -1,17 +1,24 @@
-From: "FlorentBecker" <FlorentBecker@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mark monotone-viz as broken
-Date: Wed, 08 Oct 2014 15:40:35 +0000
-Message-ID: <4424.c58378099@nixpkgs.nixlore.dev>
-In-Reply-To: <4424@nixpkgs.nixlore.dev>
-References: <4424@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glibcLocales: cleaner environment handling
+Date: Wed, 08 Oct 2014 16:02:28 +0000
+Message-ID: <4425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4424#issuecomment-58378099
-X-GitHub-Login: FlorentBecker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4425
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it fails consistently for me, with
+- make pkgs attribute null on unsupported Darwin platform
+- add setup hook to provide much-duplicated environment variable
 
-mtn: error: I/O failure while talking to peer 'mtn://monotone.mtn-host.prjek.net', disconnecting
+There are still some locations where LOCALE_ARCHIVE is set manually, these are special cases not using the default builder.
+
+This is needed to be able to install nixops on Darwin.
+
+@edolstra @joelteon @copumpkin ? Note that this is a PR for the darwin-clang-stdenv branch.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4425
+base-commit: 811de3bfaabc39a7a7d22ba34053cfb1a2c4e219
