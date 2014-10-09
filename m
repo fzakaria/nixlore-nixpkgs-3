@@ -1,47 +1,97 @@
 From: "Alexander Kjeldaas" <ak@formalprivacy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/96] python: improve library determinism
-Date: Thu, 09 Oct 2014 10:28:37 +0000
-Message-ID: <4433.patch.3bf436238189@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/96] libgcrypt, libgpg-error, busybox: improve determinism
+Date: Thu, 09 Oct 2014 10:28:38 +0000
+Message-ID: <4433.patch.bee22ab79e48@nixpkgs.nixlore.dev>
 In-Reply-To: <4433@nixpkgs.nixlore.dev>
 References: <4433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4433/commits/3bf436238189e8acf6044dd16e1cf705cffe30ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4433/commits/bee22ab79e4853e65b819ec2f0f966b01c1359e1
 X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1) Make the core python libraries deterministic.
-2) Make the python libraries created by glib deterministic.
-
-@vcunat put back the removal of share/gtk-doc in glib.
 ---
- pkgs/development/interpreters/python/2.7/default.nix | 1 +
- pkgs/development/libraries/glib/default.nix          | 1 +
- 2 files changed, 2 insertions(+)
+ pkgs/development/libraries/libgcrypt/default.nix     |  2 ++
+ .../libraries/libgcrypt/no-build-timestamp.patch     | 12 ++++++++++++
+ pkgs/development/libraries/libgpg-error/default.nix  |  2 ++
+ .../libraries/libgpg-error/no-build-timestamp.patch  | 11 +++++++++++
+ pkgs/os-specific/linux/busybox/default.nix           |  1 +
+ 5 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/libraries/libgcrypt/no-build-timestamp.patch
+ create mode 100644 pkgs/development/libraries/libgpg-error/no-build-timestamp.patch
 
-diff --git a/pkgs/development/interpreters/python/2.7/default.nix b/pkgs/development/interpreters/python/2.7/default.nix
-index c19430862c21..05fb8134f854 100644
---- a/pkgs/development/interpreters/python/2.7/default.nix
-+++ b/pkgs/development/interpreters/python/2.7/default.nix
-@@ -72,6 +72,7 @@ let
-       '';
+diff --git a/pkgs/development/libraries/libgcrypt/default.nix b/pkgs/development/libraries/libgcrypt/default.nix
+index ed267e23c87b..b47709940dd5 100644
+--- a/pkgs/development/libraries/libgcrypt/default.nix
++++ b/pkgs/development/libraries/libgcrypt/default.nix
+@@ -18,6 +18,8 @@ stdenv.mkDerivation (rec {
+     make check
+   '';
  
-     NIX_CFLAGS_COMPILE = optionalString stdenv.isDarwin "-msse2";
-+    DETERMINISTIC_BUILD = 1;
++  patches = [ ./no-build-timestamp.patch ];
++
+   meta = {
+     description = "General-pupose cryptographic library";
  
-     setupHook = ./setup-hook.sh;
+diff --git a/pkgs/development/libraries/libgcrypt/no-build-timestamp.patch b/pkgs/development/libraries/libgcrypt/no-build-timestamp.patch
+new file mode 100644
+index 000000000000..6ae708f059d7
+--- /dev/null
++++ b/pkgs/development/libraries/libgcrypt/no-build-timestamp.patch
+@@ -0,0 +1,12 @@
++diff -ur libgcrypt-1.5.3.orig/configure libgcrypt-1.5.3/configure
++--- libgcrypt-1.5.3.orig/configure	2013-07-25 11:22:47.000000000 +0200
+++++ libgcrypt-1.5.3/configure	2014-04-09 00:17:58.659147199 +0200
++@@ -16520,6 +16520,7 @@
++ 
++ 
++ BUILD_TIMESTAMP=`date -u +%Y-%m-%dT%H:%M+0000 2>/dev/null || date`
+++BUILD_TIMESTAMP=1970-01-01T00:00+0000
++ 
++ 
++ cat >>confdefs.h <<_ACEOF
++Only in libgcrypt-1.5.3: out
+diff --git a/pkgs/development/libraries/libgpg-error/default.nix b/pkgs/development/libraries/libgpg-error/default.nix
+index 663bd944fb92..03662571adeb 100644
+--- a/pkgs/development/libraries/libgpg-error/default.nix
++++ b/pkgs/development/libraries/libgpg-error/default.nix
+@@ -14,6 +14,8 @@ stdenv.mkDerivation (rec {
  
-diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
-index 839ba7cfa951..0e41082bcbf3 100644
---- a/pkgs/development/libraries/glib/default.nix
-+++ b/pkgs/development/libraries/glib/default.nix
-@@ -77,6 +77,7 @@ stdenv.mkDerivation rec {
-     '';
+   doCheck = true;
  
-   enableParallelBuilding = true;
-+  DETERMINISTIC_BUILD = 1;
++  patches = [ ./no-build-timestamp.patch ];
++
+   meta = {
+     description = "Libgpg-error, a small library that defines common error values for all GnuPG components";
  
-   inherit doCheck;
-   preCheck = optionalString doCheck
+diff --git a/pkgs/development/libraries/libgpg-error/no-build-timestamp.patch b/pkgs/development/libraries/libgpg-error/no-build-timestamp.patch
+new file mode 100644
+index 000000000000..c8350a278ec4
+--- /dev/null
++++ b/pkgs/development/libraries/libgpg-error/no-build-timestamp.patch
+@@ -0,0 +1,11 @@
++diff -ur libgpg-error-1.12.orig/configure libgpg-error-1.12/configure
++--- libgpg-error-1.12.orig/configure	2013-06-24 06:42:28.000000000 +0200
+++++ libgpg-error-1.12/configure	2014-04-09 00:12:47.867856520 +0200
++@@ -14585,6 +14585,7 @@
++ 
++ 
++ BUILD_TIMESTAMP=`date -u +%Y-%m-%dT%H:%M+0000 2>/dev/null || date`
+++BUILD_TIMESTAMP=1970-01-01T00:00+0000
++ 
++ 
++ cat >>confdefs.h <<_ACEOF
+diff --git a/pkgs/os-specific/linux/busybox/default.nix b/pkgs/os-specific/linux/busybox/default.nix
+index 98fedb2d3f4f..34eb19380d4a 100644
+--- a/pkgs/os-specific/linux/busybox/default.nix
++++ b/pkgs/os-specific/linux/busybox/default.nix
+@@ -49,6 +49,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   configurePhase = ''
++    export KCONFIG_NOTIMESTAMP=1
+     make defconfig
+     ${configParser}
+     cat << EOF | parseconfig
