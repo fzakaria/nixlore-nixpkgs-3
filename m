@@ -1,37 +1,44 @@
 From: "Gergely Risko" <errge@nilcons.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/96] Fix testability of pkgs/stdenv/linux/default.nix
-Date: Thu, 09 Oct 2014 10:28:32 +0000
-Message-ID: <4433.patch.f2c5125e82f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/96] Cosmetic fix in pkgs/stdenv/linux/default.nix
+Date: Thu, 09 Oct 2014 10:28:33 +0000
+Message-ID: <4433.patch.18592c78fc21@nixpkgs.nixlore.dev>
 In-Reply-To: <4433@nixpkgs.nixlore.dev>
 References: <4433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4433/commits/f2c5125e82f4c732d20ae245a9f535c554974903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4433/commits/18592c78fc21bddcb2a82e0a70de843d8ada9f1a
 X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The point here is that it's always possible to debug this staging
-logic by using `nix-repl pkgs/stdenv/linux'. The modular-stdenv
-change introduced the lib dependency, which we now default to
-../../../lib.
+Keep the rule that every stage only refers to the previous stage
+for clarity.
 
-No derivation or out hashes of stdenvLinux is changed by this commit.
+This commit doesn't change derivation or output hashes.
 ---
- pkgs/stdenv/linux/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/stdenv/linux/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
-index 6b15808285b0..e9de4abd7fa0 100644
+index e9de4abd7fa0..8caadec38917 100644
 --- a/pkgs/stdenv/linux/default.nix
 +++ b/pkgs/stdenv/linux/default.nix
-@@ -7,7 +7,7 @@
- # The function defaults are for easy testing.
- { system ? builtins.currentSystem
- , allPackages ? import ../../top-level/all-packages.nix
--, platform ? null, config ? {}, lib }:
-+, platform ? null, config ? {}, lib ? (import ../../../lib) }:
- 
- rec {
- 
+@@ -192,7 +192,7 @@ rec {
+       name = "bootstrap-gcc-wrapper";
+     };
+     overrides = pkgs: {
+-      inherit (stage2.pkgs) binutils glibc perl;
++      inherit (stage2.pkgs) binutils glibc perl patchelf;
+       # Link GCC statically against GMP etc.  This makes sense because
+       # these builds of the libraries are only used by GCC, so it
+       # reduces the size of the stdenv closure.
+@@ -220,7 +220,7 @@ rec {
+       coreutils = bootstrapTools;
+       name = "";
+     };
+-    extraPath = [ stage2.pkgs.patchelf stage3.pkgs.xz ];
++    extraPath = [ stage3.pkgs.patchelf stage3.pkgs.xz ];
+     overrides = pkgs: {
+       inherit (stage3.pkgs) gettext gnum4 gmp perl glibc;
+     };
