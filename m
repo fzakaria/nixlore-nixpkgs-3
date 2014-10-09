@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't install Twisted
-Date: Thu, 09 Oct 2014 17:45:19 +0000
-Message-ID: <4135.closed.1412876719@nixpkgs.nixlore.dev>
-In-Reply-To: <4135@nixpkgs.nixlore.dev>
-References: <4135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fontconfig: update 2.10.2 -> 2.11.1
+Date: Thu, 09 Oct 2014 18:01:37 +0000
+Message-ID: <4410.c58550930@nixpkgs.nixlore.dev>
+In-Reply-To: <4410@nixpkgs.nixlore.dev>
+References: <4410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4135
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4410#issuecomment-58550930
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@vcunat it's what this PR does as well, except a little more useful for non-nixos and versioned for later incompatibilities.
