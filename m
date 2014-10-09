@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/47] Fix handling filenames with spaces in "substitute"
-Date: Thu, 09 Oct 2014 18:20:32 +0000
-Message-ID: <4438.c58553838@nixpkgs.nixlore.dev>
+Date: Thu, 09 Oct 2014 18:28:35 +0000
+Message-ID: <4438.c58555059@nixpkgs.nixlore.dev>
 In-Reply-To: <4438@nixpkgs.nixlore.dev>
 References: <4438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4438#issuecomment-58553838
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4438#issuecomment-58555059
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I think anything touching setup.sh should go via the staging branch.
+Argh, still being sloppy with git, sorry. Let me fix this...
