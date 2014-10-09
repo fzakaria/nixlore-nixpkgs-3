@@ -1,37 +1,115 @@
-From: "Damien Cassou" <damien.cassou@gmail.com>
+From: "ts468" <ts468@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Astroid 1.2.1
-Date: Thu, 09 Oct 2014 08:23:41 +0000
-Message-ID: <4431.patch.af770d4c7c1a@nixpkgs.nixlore.dev>
-In-Reply-To: <4431@nixpkgs.nixlore.dev>
-References: <4431@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Add infrastruture: vimProfile
+Date: Thu, 09 Oct 2014 08:43:19 +0000
+Message-ID: <4432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4431/commits/af770d4c7c1a934fc2f216ce194c9d1a2cc6d9c0
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4432
+X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The PR was superseded by https://github.com/NixOS/nixpkgs/pull/4493
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8885d57fc38a..625093ff5d6c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -512,11 +512,11 @@ let
-   });
- 
-   astroid = buildPythonPackage (rec {
--    name = "astroid-1.1.1";
-+    name = "astroid-1.2.1";
-     propagatedBuildInputs = [ logilab_common ];
-     src = fetchurl {
--      url = "https://pypi.python.org/packages/source/a/astroid/${name}.tar.gz";
--      sha256 = "1x7103mlzndgg66yas6xrfwkwpihcq4bi9m8py1fjnhz8p5ka1vq";
-+      url = "https://pypi.python.org/packages/source/a/astroid/${name}.zip";
-+      md5 = "337017c82a28c97741797493fb2c980f";
-     };
-   });
- 
+---
+
+VimProfile allows to wrap vim with different configurations.
+A configuration is composed by enabling and customizing pre-defined modules.
+A module is a set of vim plugins and vimrc statements that are tightly linked.
+Configurations are hierarchical and can inherit from each other.
+The base of each hierarchy of configurations is a distingued default configuration.
+Enabled vim configurations appear as normal package in nix, and have to be
+installed accordingly.
+
+The vimProfiles are declared either for system wide installations in
+/etc/nixos/configuration.nix, or for each user in ~/.nixuser/configuration.nix.
+
+An example for a vim configuration, here the content of ~/.nixuser/configuration.nix:
+
+{ config, pkgs, ... }:
+with pkgs;
+{
+  programs.vim =
+    { enable = true;
+      leader = " ";
+      general.enable = true;
+      statusline.enable = true;
+      profiles =
+        {  # Haskell configuration
+          hvim =
+            { enable = true;
+              exec = { package = pkgs.vim_configurable; bin = "bin/vim"; };
+              search.enable = true;
+              # leader can be overwritten independently for each module
+              search.leader = "|";
+              text.enable = true;
+              sidebar.enable = true;
+              # overwrite default key binding
+              sidebar.toggleUndo = "<Leader>uu";
+              completion.enable = true;
+              haskell.enable = true;
+            };
+          # graphical Haskell configuration
+          hqvim =
+            { enable = true;
+              # set the name to call the wrapped vim
+              name = "Hvim";
+              parent = "hvim";
+              exec = { package = pkgs.qvim; bin = "bin/qvim"; };
+              # just as an example that inherited modules can also be disabled
+              search.enable = false;
+            };
+          # same configuration as for default, but with qvim
+          qvim =
+            { # don't make that profile installable
+              enable = false;
+              exec = { package = pkgs.qvim; bin = "bin/qvim"; };
+              # if no name attribute is given, the attribute name
+              # of the configuration is taken: "qvim"
+            };
+          # alias declaration for qvim
+          gvim =
+            { enable = true;
+              # inherit from a configuration by its attribute name
+              # you can inherit from a disabled configuration as well
+              parent = "qvim";
+              # add statement to the generated vimrc; it is inserted
+              # before any module statement
+              vimrc = ''
+                " Leader key timeout
+                set tm=2000
+                '';
+            };
+        };
+    };
+}
+
+The declaration above defines the following packages in nix:
+"vimProfile.hvim", "vimProfile.hqvim" and "vimProfile.gvim".
+When the default profile is enabled, it is automatically installed with
+the package "vim".
+An un-wrapped vim package is always available with "vimPlain".
+
+---
+
+Internals of the implementation:
+
+A new file "nixos/modules/nixuser-module-list.nix" is added.
+The file lists modules that are made available both for system configuration
+and for user configuration.
+The file is imported by "nixos/modules/module-list.nix" and is used in
+"pkgs/top-level/all-packages.nix".
+
+A new user specific configuration file is introduced.
+It is located in "~/.nixuser/configuration.nix".
+The idea is to have a declarative approach for defining the user environment
+at some point. The configuration file acts as the input of a module evaluation
+system, similar to "/etc/nixos/configuration.nix" for the NixOS configuration.
+
+The configuration modules provided with vimProfile reduce to "nixpkgs.config"
+attributes, which are added to the configuration of "~/.nixpkgs/config.nix".
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4432
+base-commit: 77f497b78dfff9d177bef01e65aab6129c7f241b
