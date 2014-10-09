@@ -1,36 +1,17 @@
-From: "Wout Mertens" <Wout.Mertens@gmail.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git: Provide GIT_SSL_CAINFO if missing
-Date: Thu, 09 Oct 2014 15:11:22 +0000
-Message-ID: <4440.patch.88a6cde0d5c6@nixpkgs.nixlore.dev>
-In-Reply-To: <4440@nixpkgs.nixlore.dev>
-References: <4440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fontconfig: update 2.10.2 -> 2.11.1
+Date: Thu, 09 Oct 2014 15:12:54 +0000
+Message-ID: <4410.c58524357@nixpkgs.nixlore.dev>
+In-Reply-To: <4410@nixpkgs.nixlore.dev>
+References: <4410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4440/commits/88a6cde0d5c6ac87600c7e93d57b6bd06f7ca885
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4410#issuecomment-58524357
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-and-tools/git/default.nix       | 7 +++++++
- 1 file changed, 7 insertions(+)
+I don't think we should change the default path, because it breaks compatibility with every other system. It requires setting `FONTCONFIG_FILE` on non-NixOS systems forever going forward, and there is no correct default value for it. That's too high a price for supporting some old binaries (which can always be run by setting `FONTCONFIG_FILE`).
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
-index b21cd35b7016..c0cde47bf588 100644
---- a/pkgs/applications/version-management/git-and-tools/git/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
-@@ -83,6 +83,13 @@ stdenv.mkDerivation {
-       # gitweb.cgi, need to patch so that it's found
-       sed -i -e "s|'compressor' => \['gzip'|'compressor' => ['${gzip}/bin/gzip'|" \
-           $out/share/gitweb/gitweb.cgi
-+
-+      # make sure it finds the CA certificates
-+      # SSL_CERT_FILE is set by etc/profile.d/nix.sh
-+      for f in $(grep -rl GIT_SSL_CAINFO $out/libexec/git-core/); do
-+        wrapProgram "$f" \
-+            --run '[ -z "$GIT_SSL_CAINFO" -a -n "$SSL_CERT_FILE" ] && export GIT_SSL_CAINFO="$SSL_CERT_FILE"'
-+      done
-     ''
- 
-    + (if svnSupport then
+BTW, if fontconfig 2.11 supports the old config files, can't we generate a config file valid to both 2.10 and 2.11?
