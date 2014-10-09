@@ -1,49 +1,37 @@
-From: "Luca Bruno" <lucabru@src.gnome.org>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 70/96] Fix nixos-rebuild evaluation
-Date: Thu, 09 Oct 2014 10:29:04 +0000
-Message-ID: <4433.patch.8ef7b83ca7a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 71/96] Upgraded gawk to v4.1.1
+Date: Thu, 09 Oct 2014 10:29:05 +0000
+Message-ID: <4433.patch.e48e994a12f6@nixpkgs.nixlore.dev>
 In-Reply-To: <4433@nixpkgs.nixlore.dev>
 References: <4433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4433/commits/8ef7b83ca7a44ce733028ef985542ce06c54dd7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4433/commits/e48e994a12f6443eb4f2e13ed5d99fa0a3ca2940
 X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/x11/desktop-managers/gnome3.nix | 3 ++-
- nixos/modules/services/x11/display-managers/gdm.nix    | 2 +-
- 2 files changed, 3 insertions(+), 2 deletions(-)
+ pkgs/tools/text/gawk/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-index 3c13e866eb17..b045edcc7842 100644
---- a/nixos/modules/services/x11/desktop-managers/gnome3.nix
-+++ b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-@@ -44,9 +44,10 @@ in {
-     };
+diff --git a/pkgs/tools/text/gawk/default.nix b/pkgs/tools/text/gawk/default.nix
+index 8866888a7367..3f2087e3336b 100644
+--- a/pkgs/tools/text/gawk/default.nix
++++ b/pkgs/tools/text/gawk/default.nix
+@@ -1,11 +1,12 @@
+ { stdenv, fetchurl, libsigsegv, readline, readlineSupport ? false }:
  
-     environment.gnome3.packageSet = mkOption {
--      default = pkgs.gnome3;
-+      default = null;
-       example = literalExample "pkgs.gnome3_10";
-       description = "Which Gnome 3 package set to use.";
-+      apply = p: if p == null then pkgs.gnome3 else p;
-     };
-     
-     environment.gnome3.excludePackages = mkOption {
-diff --git a/nixos/modules/services/x11/display-managers/gdm.nix b/nixos/modules/services/x11/display-managers/gdm.nix
-index 9d14fc2e137c..080588df2472 100644
---- a/nixos/modules/services/x11/display-managers/gdm.nix
-+++ b/nixos/modules/services/x11/display-managers/gdm.nix
-@@ -5,8 +5,8 @@ with lib;
- let
+ stdenv.mkDerivation rec {
+-  name = "gawk-4.1.0";
++  name = "gawk-${version}";
++  version = "4.1.1";
  
-   cfg = config.services.xserver.displayManager;
--  gdm = pkgs.gnome3_12.gdm; # gdm 3.10 not supported
-   gnome3 = config.environment.gnome3.packageSet;
-+  gdm = gnome3.gdm;
+   src = fetchurl {
+     url = "mirror://gnu/gawk/${name}.tar.xz";
+-    sha256 = "0hin2hswbbd6kd6i4zzvgciwpl5fba8d2s524z8y5qagyz3x010q";
++    sha256 = "1nz83vpss8xv7m475sv4qhhj40g74nvcw0y9kwq9ds8wzfmcdm7g";
+   };
  
- in
- 
+   doCheck = !stdenv.isCygwin; # XXX: `test-dup2' segfaults on Cygwin 6.1
