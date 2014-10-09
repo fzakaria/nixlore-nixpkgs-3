@@ -1,39 +1,15 @@
-From: "Nikolay Amiantov" <ab@fmap.me>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 94/96] stdenv: Use "pipefail" in setup.sh
-Date: Thu, 09 Oct 2014 10:29:28 +0000
-Message-ID: <4433.patch.66d89ef2a4ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 95/96] Merge pull request #4453 from abbradar/patch-1
+Date: Thu, 09 Oct 2014 10:29:29 +0000
+Message-ID: <4433.patch.3c6efec2c09e@nixpkgs.nixlore.dev>
 In-Reply-To: <4433@nixpkgs.nixlore.dev>
 References: <4433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4433/commits/66d89ef2a4ff8b9a525985de3ae197dface0d8a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4433/commits/3c6efec2c09e9389eb973ec5e45cb8e04b35f8aa
 X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/stdenv/generic/setup.sh | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
-
-diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index 03859f3ba8af..24deac21c59f 100644
---- a/pkgs/stdenv/generic/setup.sh
-+++ b/pkgs/stdenv/generic/setup.sh
-@@ -1,4 +1,5 @@
- set -e
-+set -o pipefail
- 
- : ${outputs:=out}
- 
-@@ -568,10 +569,6 @@ patchPhase() {
- 
-     for i in $patches; do
-         header "applying patch $i" 3
--        if [ ! -r "$i" ]; then
--            echo "file $i does not exist or not readable"
--            exit 1
--        fi
-         local uncompress=cat
-         case "$i" in
-             *.gz)
+[nixlore: commit 3c6efec2c09e9389eb973ec5e45cb8e04b35f8aa is a merge and has no patch of its own.]
