@@ -1,57 +1,43 @@
-From: "Gergely Risko" <errge@nilcons.com>
+From: "Luca Bruno" <lucabru@src.gnome.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 63/96] Disable perl 5.16 tests
-Date: Thu, 09 Oct 2014 10:28:57 +0000
-Message-ID: <4433.patch.3a2134d46f56@nixpkgs.nixlore.dev>
+Subject: [PATCH 64/96] Fix gnome3_10 namespace
+Date: Thu, 09 Oct 2014 10:28:58 +0000
+Message-ID: <4433.patch.d4b49aa25fb5@nixpkgs.nixlore.dev>
 In-Reply-To: <4433@nixpkgs.nixlore.dev>
 References: <4433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4433/commits/3a2134d46f56998ba1b8812cf288c0d8823ba555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4433/commits/d4b49aa25fb5691085e41d7375080d8a1056b8cc
 X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They are on the path to stdenv rebuild.
-
-Accidentally re-enabled by conflict resolution in cherry-pick 3196d4f.
 ---
- .../interpreters/perl/5.16/default.nix        | 26 -------------------
- 1 file changed, 26 deletions(-)
+ pkgs/desktops/gnome-3/3.10/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix        | 3 +--
+ 2 files changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/interpreters/perl/5.16/default.nix b/pkgs/development/interpreters/perl/5.16/default.nix
-index d55174d29d1e..b8fd5a73ab9d 100644
---- a/pkgs/development/interpreters/perl/5.16/default.nix
-+++ b/pkgs/development/interpreters/perl/5.16/default.nix
-@@ -85,31 +85,5 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/desktops/gnome-3/3.10/default.nix b/pkgs/desktops/gnome-3/3.10/default.nix
+index 08a7fee4dd79..ae491d624538 100644
+--- a/pkgs/desktops/gnome-3/3.10/default.nix
++++ b/pkgs/desktops/gnome-3/3.10/default.nix
+@@ -1,4 +1,4 @@
+-{ callPackage, self, pkgs }:
++{ callPackage, pkgs }:
  
-   setupHook = ./setup-hook.sh;
+ rec {
+   inherit (pkgs) glib gtk2 gtk3 gnome2 upower glib_networking;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4bd48a221737..2125339bd332 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10865,8 +10865,7 @@ let
+   };
  
--  doCheck = !stdenv.isDarwin;
--
--  # some network-related tests don't work, mostly probably due to our sandboxing
--  # man-heading.t is skipped due to output determinism (no dates)
--  testsToSkip = ''
--    lib/Net/hostent.t \
--    dist/IO/t/{io_multihomed.t,io_sock.t} \
--    dist/Net-Ping/t/*.t \
--    cpan/autodie/t/truncate.t \
--    t/porting/{maintainers.t,regen.t} \
--    cpan/Socket/t/get{name,addr}info.t \
--    cpan/podlators/t/man-heading.t \
--  '' + optionalString stdenv.isFreeBSD ''
--    cpan/CPANPLUS/t/04_CPANPLUS-Module.t \
--    cpan/CPANPLUS/t/20_CPANPLUS-Dist-MM.t \
--  '' + " ";
--
--  postPatch = optionalString (!stdenv.isDarwin) /* this failed on Darwin, no idea why */ ''
--    for test in ${testsToSkip}; do
--      echo "Removing test" $test
--      rm "$test"
--      pat=`echo "$test" | sed 's,/,\\\\/,g'` # just escape slashes
--      sed "/^$pat/d" -i MANIFEST
--    done
--  '';
--
-   passthru.libPrefix = "lib/perl5/site_perl";
- }
+   gnome3_10 = recurseIntoAttrs (callPackage ../desktops/gnome-3/3.10 {
+-    callPackage = pkgs.newScope pkgs.gnome3;
+-    self = pkgs.gnome3;
++    callPackage = pkgs.newScope pkgs.gnome3_10;
+   });
+ 
+   gnome3_12 = recurseIntoAttrs (callPackage ../desktops/gnome-3/3.12 {
