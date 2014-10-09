@@ -1,31 +1,39 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 72/96] Fix gcc.override (required by stdenv adapters like useGoldLinker)
-Date: Thu, 09 Oct 2014 10:29:06 +0000
-Message-ID: <4433.patch.a1bb914f71c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 73/96] Revert "Upgraded gawk to v4.1.1"
+Date: Thu, 09 Oct 2014 10:29:07 +0000
+Message-ID: <4433.patch.d9fbcd12ce5b@nixpkgs.nixlore.dev>
 In-Reply-To: <4433@nixpkgs.nixlore.dev>
 References: <4433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4433/commits/a1bb914f71c09bfa61761a135e9622b861380c1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4433/commits/d9fbcd12ce5b30ffd2f0d65db795618498f2c2b8
 X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This reverts commit e48e994a12f6443eb4f2e13ed5d99fa0a3ca2940. "make
+check" fails with "5 TESTS FAILED".
 ---
- pkgs/stdenv/linux/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/text/gawk/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
-index 0340b9a810cd..f6e610721aee 100644
---- a/pkgs/stdenv/linux/default.nix
-+++ b/pkgs/stdenv/linux/default.nix
-@@ -234,7 +234,7 @@ rec {
-       # other purposes (binutils and top-level pkgs) too.
-       inherit (stage3.pkgs) gettext gnum4 gmp perl glibc zlib linuxHeaders;
+diff --git a/pkgs/tools/text/gawk/default.nix b/pkgs/tools/text/gawk/default.nix
+index 3f2087e3336b..8866888a7367 100644
+--- a/pkgs/tools/text/gawk/default.nix
++++ b/pkgs/tools/text/gawk/default.nix
+@@ -1,12 +1,11 @@
+ { stdenv, fetchurl, libsigsegv, readline, readlineSupport ? false }:
  
--      gcc = import ../../build-support/gcc-wrapper {
-+      gcc = lib.makeOverridable (import ../../build-support/gcc-wrapper) {
-         nativeTools = false;
-         nativeLibc = false;
-         gcc = stage4.stdenv.gcc.gcc;
+ stdenv.mkDerivation rec {
+-  name = "gawk-${version}";
+-  version = "4.1.1";
++  name = "gawk-4.1.0";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/gawk/${name}.tar.xz";
+-    sha256 = "1nz83vpss8xv7m475sv4qhhj40g74nvcw0y9kwq9ds8wzfmcdm7g";
++    sha256 = "0hin2hswbbd6kd6i4zzvgciwpl5fba8d2s524z8y5qagyz3x010q";
+   };
+ 
+   doCheck = !stdenv.isCygwin; # XXX: `test-dup2' segfaults on Cygwin 6.1
