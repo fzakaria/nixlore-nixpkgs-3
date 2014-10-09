@@ -1,204 +1,183 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/96] stdenv: Remove the special handling of gcc
-Date: Thu, 09 Oct 2014 10:28:08 +0000
-Message-ID: <4433.patch.15103e5e5fb0@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/96] stdenv: Reindent
+Date: Thu, 09 Oct 2014 10:28:09 +0000
+Message-ID: <4433.patch.cd948c093fae@nixpkgs.nixlore.dev>
 In-Reply-To: <4433@nixpkgs.nixlore.dev>
 References: <4433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4433/commits/15103e5e5fb01556e9c5758ef99d7e7f5d0f7699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4433/commits/cd948c093faef02b964f15a973313129fb029613
 X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now gcc is just another build input, making it possible in the future
-to have a stdenv that doesn't depend on a C compiler. This is very
-useful on NixOS, since it would allow trivial builders like
-writeTextFile to work without pulling in the C compiler.
 ---
- .../build-support/clang-wrapper/setup-hook.sh |  2 +
- pkgs/build-support/gcc-wrapper/setup-hook.sh  |  2 +
- pkgs/stdenv/generic/builder.sh                |  1 -
- pkgs/stdenv/generic/default.nix               |  5 +-
- pkgs/stdenv/generic/setup.sh                  | 53 +++++++++----------
- 5 files changed, 32 insertions(+), 31 deletions(-)
+ pkgs/stdenv/generic/default.nix | 140 ++++++++++++++++----------------
+ 1 file changed, 70 insertions(+), 70 deletions(-)
 
-diff --git a/pkgs/build-support/clang-wrapper/setup-hook.sh b/pkgs/build-support/clang-wrapper/setup-hook.sh
-index f7687651eaf6..538e6263e72b 100644
---- a/pkgs/build-support/clang-wrapper/setup-hook.sh
-+++ b/pkgs/build-support/clang-wrapper/setup-hook.sh
-@@ -1,3 +1,5 @@
-+export NIX_GCC=@out@
-+
- addCVars () {
-     if test -d $1/include; then
-         export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -isystem $1/include"
-diff --git a/pkgs/build-support/gcc-wrapper/setup-hook.sh b/pkgs/build-support/gcc-wrapper/setup-hook.sh
-index 298ade21d1f5..ea762e9b4050 100644
---- a/pkgs/build-support/gcc-wrapper/setup-hook.sh
-+++ b/pkgs/build-support/gcc-wrapper/setup-hook.sh
-@@ -1,3 +1,5 @@
-+export NIX_GCC=@out@
-+
- addCVars () {
-     if test -d $1/include; then
-         export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -isystem $1/include"
-diff --git a/pkgs/stdenv/generic/builder.sh b/pkgs/stdenv/generic/builder.sh
-index fd4c17ca2519..fc41976b7d17 100644
---- a/pkgs/stdenv/generic/builder.sh
-+++ b/pkgs/stdenv/generic/builder.sh
-@@ -10,7 +10,6 @@ echo "$preHook" > $out/setup
- cat "$setup" >> $out/setup
- 
- sed -e "s^@initialPath@^$initialPath^g" \
--    -e "s^@gcc@^$gcc^g" \
-     -e "s^@shell@^$shell^g" \
-     < $out/setup > $out/setup.tmp
- mv $out/setup.tmp $out/setup
 diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
-index 28a3c1e9f3b7..3d9cec05a354 100644
+index 3d9cec05a354..2c9ede898def 100644
 --- a/pkgs/stdenv/generic/default.nix
 +++ b/pkgs/stdenv/generic/default.nix
-@@ -33,6 +33,7 @@ let
-     [ ../../build-support/setup-hooks/compress-man-pages.sh
-       ../../build-support/setup-hooks/strip.sh
-       ../../build-support/setup-hooks/patch-shebangs.sh
-+      gcc
+@@ -36,6 +36,73 @@ let
+       gcc
      ];
  
++  # Add a utility function to produce derivations that use this
++  # stdenv and its shell.
++  mkDerivation = attrs:
++    let
++      pos =
++        if attrs.meta.description or null != null then
++          unsafeGetAttrPos "description" attrs.meta
++        else
++          unsafeGetAttrPos "name" attrs;
++      pos' = if pos != null then "‘" + pos.file + ":" + toString pos.line + "’" else "«unknown-file»";
++    in
++    if !allowUnfree
++       && (let l = lib.lists.toList attrs.meta.license or []; in lib.lists.elem "unfree" l || lib.lists.elem "unfree-redistributable" l)
++       && !allowUnfreePredicate attrs then
++      throw ''
++        Package ‘${attrs.name}’ in ${pos'} has an unfree license, refusing to evaluate. You can set
++          { nixpkgs.config.allowUnfree = true; }
++        in configuration.nix to override this. If you use Nix standalone, you can add
++          { allowUnfree = true; }
++        to ~/.nixpkgs/config.nix.''
++    else if !allowBroken && attrs.meta.broken or false then
++      throw "you can't use package ‘${attrs.name}’ in ${pos'} because it has been marked as broken"
++    else if !allowBroken && attrs.meta.platforms or null != null && !lib.lists.elem result.system attrs.meta.platforms then
++      throw "the package ‘${attrs.name}’ in ${pos'} is not supported on ‘${result.system}’"
++    else
++      lib.addPassthru (derivation (
++        (removeAttrs attrs ["meta" "passthru" "crossAttrs"])
++        // (let
++          buildInputs = attrs.buildInputs or [];
++          nativeBuildInputs = attrs.nativeBuildInputs or [];
++          propagatedBuildInputs = attrs.propagatedBuildInputs or [];
++          propagatedNativeBuildInputs = attrs.propagatedNativeBuildInputs or [];
++          crossConfig = attrs.crossConfig or null;
++        in
++        {
++          builder = attrs.realBuilder or shell;
++          args = attrs.args or ["-e" (attrs.builder or ./default-builder.sh)];
++          stdenv = result;
++          system = result.system;
++          userHook = config.stdenv.userHook or null;
++          __ignoreNulls = true;
++
++          # Inputs built by the cross compiler.
++          buildInputs = lib.optionals (crossConfig != null) (buildInputs ++ extraBuildInputs');
++          propagatedBuildInputs = lib.optionals (crossConfig != null) propagatedBuildInputs;
++          # Inputs built by the usual native compiler.
++          nativeBuildInputs = nativeBuildInputs ++ lib.optionals (crossConfig == null) (buildInputs ++ extraBuildInputs');
++          propagatedNativeBuildInputs = propagatedNativeBuildInputs ++
++            lib.optionals (crossConfig == null) propagatedBuildInputs;
++      }))) (
++      {
++        # The meta attribute is passed in the resulting attribute set,
++        # but it's not part of the actual derivation, i.e., it's not
++        # passed to the builder and is not a dependency.  But since we
++        # include it in the result, it *is* available to nix-env for
++        # queries.  We also a meta.position attribute here to
++        # identify the source location of the package.
++        meta = attrs.meta or {} // (if pos != null then {
++          position = pos.file + ":" + (toString pos.line);
++        } else {});
++        passthru = attrs.passthru or {};
++      } //
++      # Pass through extra attributes that are not inputs, but
++      # should be made available to Nix expressions using the
++      # derivation (e.g., in assertions).
++      (attrs.passthru or {}));
++
    # The stdenv that we are producing.
-@@ -52,7 +53,7 @@ let
+   result =
  
-       setup = setupScript;
+@@ -61,76 +128,7 @@ let
  
--      inherit preHook initialPath gcc shell;
-+      inherit preHook initialPath shell;
+     // rec {
  
-       propagatedUserEnvPkgs = [gcc] ++
-         lib.filter lib.isDerivation initialPath;
-@@ -186,6 +187,8 @@ let
-       inherit fetchurlBoot;
- 
-       inherit overrides;
-+
-+      inherit gcc;
-     }
- 
-     # Propagate any extra attributes.  For instance, we use this to
-diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index 72db7dc6004f..675d8ce797d1 100644
---- a/pkgs/stdenv/generic/setup.sh
-+++ b/pkgs/stdenv/generic/setup.sh
-@@ -1,3 +1,5 @@
-+set -e
-+
- : ${outputs:=out}
- 
- 
-@@ -115,7 +117,7 @@ trap "exitHandler" EXIT
- 
- 
- ######################################################################
--# Helper functions that might be useful in setup hooks.
-+# Helper functions.
- 
- 
- addToSearchPathWithCustomDelimiter() {
-@@ -134,12 +136,23 @@ addToSearchPath() {
- }
- 
- 
--######################################################################
--# Initialisation.
-+ensureDir() {
-+    echo "warning: ‘ensureDir’ is deprecated; use ‘mkdir’ instead" >&2
-+    local dir
-+    for dir in "$@"; do
-+        if ! [ -x "$dir" ]; then mkdir -p "$dir"; fi
-+    done
-+}
-+
-+
-+installBin() {
-+    mkdir -p $out/bin
-+    cp "$@" $out/bin
-+}
- 
--set -e
- 
--[ -z $NIX_GCC ] && NIX_GCC=@gcc@
-+######################################################################
-+# Initialisation.
- 
- 
- # Wildcard expansions that don't match should expand to an empty list.
-@@ -150,7 +163,7 @@ shopt -s nullglob
- 
- # Set up the initial path.
- PATH=
--for i in $NIX_GCC @initialPath@; do
-+for i in @initialPath@; do
-     if [ "$i" = / ]; then i=; fi
-     addToSearchPath PATH $i/bin
-     addToSearchPath PATH $i/sbin
-@@ -171,27 +184,9 @@ runHook preHook
- # Check that the pre-hook initialised SHELL.
- if [ -z "$SHELL" ]; then echo "SHELL not set"; exit 1; fi
- 
--# Hack: run gcc's setup hook.
-+
- envHooks=()
- crossEnvHooks=()
--if [ -f $NIX_GCC/nix-support/setup-hook ]; then
--    source $NIX_GCC/nix-support/setup-hook
--fi
+-      meta = {
+-        description = "The default build environment for Unix packages in Nixpkgs";
+-      };
 -
+-      # Add a utility function to produce derivations that use this
+-      # stdenv and its shell.
+-      mkDerivation = attrs:
+-        let
+-          pos =
+-            if attrs.meta.description or null != null then
+-              unsafeGetAttrPos "description" attrs.meta
+-            else
+-              unsafeGetAttrPos "name" attrs;
+-          pos' = if pos != null then "‘" + pos.file + ":" + toString pos.line + "’" else "«unknown-file»";
+-        in
+-        if !allowUnfree
+-           && (let l = lib.lists.toList attrs.meta.license or []; in lib.lists.elem "unfree" l || lib.lists.elem "unfree-redistributable" l)
+-           && !allowUnfreePredicate attrs then
+-          throw ''
+-            Package ‘${attrs.name}’ in ${pos'} has an unfree license, refusing to evaluate. You can set
+-              { nixpkgs.config.allowUnfree = true; }
+-            in configuration.nix to override this. If you use Nix standalone, you can add
+-              { allowUnfree = true; }
+-            to ~/.nixpkgs/config.nix.''
+-        else if !allowBroken && attrs.meta.broken or false then
+-          throw "you can't use package ‘${attrs.name}’ in ${pos'} because it has been marked as broken"
+-        else if !allowBroken && attrs.meta.platforms or null != null && !lib.lists.elem result.system attrs.meta.platforms then
+-          throw "the package ‘${attrs.name}’ in ${pos'} is not supported on ‘${result.system}’"
+-        else
+-          lib.addPassthru (derivation (
+-            (removeAttrs attrs ["meta" "passthru" "crossAttrs"])
+-            // (let
+-              buildInputs = attrs.buildInputs or [];
+-              nativeBuildInputs = attrs.nativeBuildInputs or [];
+-              propagatedBuildInputs = attrs.propagatedBuildInputs or [];
+-              propagatedNativeBuildInputs = attrs.propagatedNativeBuildInputs or [];
+-              crossConfig = attrs.crossConfig or null;
+-            in
+-            {
+-              builder = attrs.realBuilder or shell;
+-              args = attrs.args or ["-e" (attrs.builder or ./default-builder.sh)];
+-              stdenv = result;
+-              system = result.system;
+-              userHook = config.stdenv.userHook or null;
+-              __ignoreNulls = true;
 -
--# Ensure that the given directories exists.
--ensureDir() {
--    echo "warning: ‘ensureDir’ is deprecated; use ‘mkdir’ instead" >&2
--    local dir
--    for dir in "$@"; do
--        if ! [ -x "$dir" ]; then mkdir -p "$dir"; fi
--    done
--}
--
--installBin() {
--    mkdir -p $out/bin
--    cp "$@" $out/bin
--}
+-              # Inputs built by the cross compiler.
+-              buildInputs = lib.optionals (crossConfig != null) (buildInputs ++ extraBuildInputs');
+-              propagatedBuildInputs = lib.optionals (crossConfig != null) propagatedBuildInputs;
+-              # Inputs built by the usual native compiler.
+-              nativeBuildInputs = nativeBuildInputs ++ lib.optionals (crossConfig == null) (buildInputs ++ extraBuildInputs');
+-              propagatedNativeBuildInputs = propagatedNativeBuildInputs ++
+-                lib.optionals (crossConfig == null) propagatedBuildInputs;
+-          }))) (
+-          {
+-            # The meta attribute is passed in the resulting attribute set,
+-            # but it's not part of the actual derivation, i.e., it's not
+-            # passed to the builder and is not a dependency.  But since we
+-            # include it in the result, it *is* available to nix-env for
+-            # queries.  We also a meta.position attribute here to
+-            # identify the source location of the package.
+-            meta = attrs.meta or {} // (if pos != null then {
+-              position = pos.file + ":" + (toString pos.line);
+-            } else {});
+-            passthru = attrs.passthru or {};
+-          } //
+-          # Pass through extra attributes that are not inputs, but
+-          # should be made available to Nix expressions using the
+-          # derivation (e.g., in assertions).
+-          (attrs.passthru or {}));
++      meta.description = "The default build environment for Unix packages in Nixpkgs";
  
+       # Utility flags to test the type of platform.
+       isDarwin = system == "x86_64-darwin";
+@@ -180,6 +178,8 @@ let
+       # Whether we should run paxctl to pax-mark binaries.
+       needsPax = isLinux;
  
- # Allow the caller to augment buildInputs (it's not always possible to
-@@ -242,7 +237,7 @@ done
- 
- # Set the relevant environment variables to point to the build inputs
- # found above.
--addToNativeEnv() {
-+_addToNativeEnv() {
-     local pkg=$1
- 
-     if [ -d $1/bin ]; then
-@@ -256,10 +251,10 @@ addToNativeEnv() {
- }
- 
- for i in $nativePkgs; do
--    addToNativeEnv $i
-+    _addToNativeEnv $i
- done
- 
--addToCrossEnv() {
-+_addToCrossEnv() {
-     local pkg=$1
- 
-     # Some programs put important build scripts (freetype-config and similar)
-@@ -276,7 +271,7 @@ addToCrossEnv() {
- }
- 
- for i in $crossPkgs; do
--    addToCrossEnv $i
-+    _addToCrossEnv $i
- done
- 
- 
++      inherit mkDerivation;
++
+       # For convenience, bring in the library functions in lib/ so
+       # packages don't have to do that themselves.
+       inherit lib;
