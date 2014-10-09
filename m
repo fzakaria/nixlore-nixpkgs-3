@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clang-3.4 fails on NixOps deployed Hetzner machine
-Date: Tue, 07 Oct 2014 11:01:11 +0000
-Message-ID: <1830.closed.1412679671@nixpkgs.nixlore.dev>
-In-Reply-To: <1830@nixpkgs.nixlore.dev>
-References: <1830@nixpkgs.nixlore.dev>
+Subject: Re: Getting more developers to contribute to Nixpkgs documentation
+Date: Thu, 09 Oct 2014 16:41:54 +0000
+Message-ID: <1960.c58538499@nixpkgs.nixlore.dev>
+In-Reply-To: <1960@nixpkgs.nixlore.dev>
+References: <1960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1830
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1960#issuecomment-58538499
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing, we're sticking with manuals for now.
