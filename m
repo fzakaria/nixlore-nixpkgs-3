@@ -1,37 +1,31 @@
-From: "k0ral" <k0ral@users.noreply.github.com>
+From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 71/96] Upgraded gawk to v4.1.1
-Date: Thu, 09 Oct 2014 10:29:05 +0000
-Message-ID: <4433.patch.e48e994a12f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 72/96] Fix gcc.override (required by stdenv adapters like useGoldLinker)
+Date: Thu, 09 Oct 2014 10:29:06 +0000
+Message-ID: <4433.patch.a1bb914f71c0@nixpkgs.nixlore.dev>
 In-Reply-To: <4433@nixpkgs.nixlore.dev>
 References: <4433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4433/commits/e48e994a12f6443eb4f2e13ed5d99fa0a3ca2940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4433/commits/a1bb914f71c09bfa61761a135e9622b861380c1f
 X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/gawk/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/stdenv/linux/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/text/gawk/default.nix b/pkgs/tools/text/gawk/default.nix
-index 8866888a7367..3f2087e3336b 100644
---- a/pkgs/tools/text/gawk/default.nix
-+++ b/pkgs/tools/text/gawk/default.nix
-@@ -1,11 +1,12 @@
- { stdenv, fetchurl, libsigsegv, readline, readlineSupport ? false }:
+diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
+index 0340b9a810cd..f6e610721aee 100644
+--- a/pkgs/stdenv/linux/default.nix
++++ b/pkgs/stdenv/linux/default.nix
+@@ -234,7 +234,7 @@ rec {
+       # other purposes (binutils and top-level pkgs) too.
+       inherit (stage3.pkgs) gettext gnum4 gmp perl glibc zlib linuxHeaders;
  
- stdenv.mkDerivation rec {
--  name = "gawk-4.1.0";
-+  name = "gawk-${version}";
-+  version = "4.1.1";
- 
-   src = fetchurl {
-     url = "mirror://gnu/gawk/${name}.tar.xz";
--    sha256 = "0hin2hswbbd6kd6i4zzvgciwpl5fba8d2s524z8y5qagyz3x010q";
-+    sha256 = "1nz83vpss8xv7m475sv4qhhj40g74nvcw0y9kwq9ds8wzfmcdm7g";
-   };
- 
-   doCheck = !stdenv.isCygwin; # XXX: `test-dup2' segfaults on Cygwin 6.1
+-      gcc = import ../../build-support/gcc-wrapper {
++      gcc = lib.makeOverridable (import ../../build-support/gcc-wrapper) {
+         nativeTools = false;
+         nativeLibc = false;
+         gcc = stage4.stdenv.gcc.gcc;
