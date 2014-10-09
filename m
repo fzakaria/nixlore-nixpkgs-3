@@ -1,50 +1,31 @@
 From: "Gergely Risko" <errge@nilcons.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 56/96] Fix zlib handling in stdenvLinux
-Date: Thu, 09 Oct 2014 10:28:50 +0000
-Message-ID: <4433.patch.0a3d811e423a@nixpkgs.nixlore.dev>
+Subject: [PATCH 57/96] Fix xz to not depend on bootstrap-tools
+Date: Thu, 09 Oct 2014 10:28:51 +0000
+Message-ID: <4433.patch.e6bf8a09baab@nixpkgs.nixlore.dev>
 In-Reply-To: <4433@nixpkgs.nixlore.dev>
 References: <4433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4433/commits/0a3d811e423aae5cb8935b14d5472b513530de98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4433/commits/e6bf8a09baabc2ba4efe922aaa0f4c2683793014
 X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously stdenv depended on two different zlibs and there was a third
-one in the top-level package set for other purposes.  This commit merges
-all this zlibs to one.
-
-Actually this have been committed once as 1f2b636, but then got lost
-while resolving merge conflicts.  Hopefully it survives this time.
 ---
- pkgs/stdenv/linux/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/tools/compression/xz/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
-index d97c613be7b3..10ae46c23fba 100644
---- a/pkgs/stdenv/linux/default.nix
-+++ b/pkgs/stdenv/linux/default.nix
-@@ -221,7 +221,11 @@ rec {
-       name = "";
-     };
-     overrides = pkgs: {
--      inherit (stage3.pkgs) gettext gnum4 gmp perl glibc;
-+      # Zlib has to be inherited and not rebuilt in this stage,
-+      # because gcc (since JAR support) already depends on zlib, and
-+      # then if we already have a zlib we want to use that for the
-+      # other purposes (binutils and top-level pkgs) too.
-+      inherit (stage3.pkgs) gettext gnum4 gmp perl glibc zlib;
-     };
-     extraBuildInputs = [ stage3.pkgs.patchelf stage3.pkgs.xz ];
-   };
-@@ -272,7 +276,7 @@ rec {
-       inherit (stage4.pkgs)
-         gzip bzip2 xz bash binutils coreutils diffutils findutils gawk
-         glibc gnumake gnused gnutar gnugrep gnupatch patchelf
--        attr acl paxctl;
-+        attr acl paxctl zlib;
-     };
-   };
+diff --git a/pkgs/tools/compression/xz/default.nix b/pkgs/tools/compression/xz/default.nix
+index e1d7c26fa430..8bec1b61e303 100644
+--- a/pkgs/tools/compression/xz/default.nix
++++ b/pkgs/tools/compression/xz/default.nix
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+   doCheck = true;
  
+   # In stdenv-linux, prevent a dependency on bootstrap-tools.
+-  preHook = "unset CONFIG_SHELL";
++  preConfigure = "unset CONFIG_SHELL";
+ 
+   meta = {
+     homepage = http://tukaani.org/xz/;
