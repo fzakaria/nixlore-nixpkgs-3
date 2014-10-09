@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "matejc" <matejc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] New package: MKRAND
-Date: Thu, 09 Oct 2014 07:50:47 +0000
-Message-ID: <4428.merged.1412841047@nixpkgs.nixlore.dev>
-In-Reply-To: <4428@nixpkgs.nixlore.dev>
-References: <4428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] seeks: update and write nixos module
+Date: Thu, 09 Oct 2014 07:54:34 +0000
+Message-ID: <4400.c58474803@nixpkgs.nixlore.dev>
+In-Reply-To: <4400@nixpkgs.nixlore.dev>
+References: <4400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4428
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4400#issuecomment-58474803
+X-GitHub-Login: matejc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77f497b78dfff9d177bef01e65aab6129c7f241b.
+Rebased to master and conflicts resolved..
