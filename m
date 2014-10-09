@@ -1,30 +1,39 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/96] systemd: Build manpages
-Date: Thu, 09 Oct 2014 10:28:19 +0000
-Message-ID: <4433.patch.84fa62b4f3fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/96] systemd: Drop unnecessary dependency
+Date: Thu, 09 Oct 2014 10:28:20 +0000
+Message-ID: <4433.patch.891657b63409@nixpkgs.nixlore.dev>
 In-Reply-To: <4433@nixpkgs.nixlore.dev>
 References: <4433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4433/commits/84fa62b4f3fe4a912174897468b31b0380a85c3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4433/commits/891657b634092a110e15947623e750f1e7200ce4
 X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/systemd/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/os-specific/linux/systemd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 7084ebc5e629..d2144188cc67 100644
+index d2144188cc67..87faae0467f1 100644
 --- a/pkgs/os-specific/linux/systemd/default.nix
 +++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -45,7 +45,6 @@ stdenv.mkDerivation rec {
-       "--with-tty-gid=3" # tty in NixOS has gid 3
-       "--enable-compat-libs" # get rid of this eventually
-       "--disable-tests"
--      "--disable-manpages" # FIXME
+@@ -1,6 +1,6 @@
+ { stdenv, fetchurl, pkgconfig, intltool, gperf, libcap, dbus, kmod
+ , xz, pam, acl, cryptsetup, libuuid, m4, utillinux
+-, glib, kbd, libxslt, coreutils, libgcrypt, sysvtools, docbook_xsl
++, glib, kbd, libxslt, coreutils, libgcrypt, sysvtools
+ , kexectools, libmicrohttpd, linuxHeaders
+ , pythonPackages ? null, pythonSupport ? false
+ }:
+@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
  
-       "--disable-hostnamed"
-       "--disable-networkd" # enable/use eventually
+   buildInputs =
+     [ pkgconfig intltool gperf libcap kmod xz pam acl
+-      /* cryptsetup */ libuuid m4 glib libxslt libgcrypt docbook_xsl
++      /* cryptsetup */ libuuid m4 glib libxslt libgcrypt
+       libmicrohttpd linuxHeaders
+     ] ++ stdenv.lib.optionals pythonSupport [pythonPackages.python pythonPackages.lxml];
+ 
