@@ -1,15 +1,17 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "mknight-tag" <mknight-tag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix a silly mistake in the chocolateDoom packages, and bump master
-Date: Wed, 08 Oct 2014 20:43:55 +0000
-Message-ID: <4422.closed.1412801035@nixpkgs.nixlore.dev>
-In-Reply-To: <4422@nixpkgs.nixlore.dev>
-References: <4422@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] New package: MKRAND
+Date: Thu, 09 Oct 2014 01:05:15 +0000
+Message-ID: <4428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4422
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4428
+X-GitHub-Login: mknight-tag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+A Digital Random Bit Generator.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4428
+base-commit: c067b37cf7051358a4f2d7d5254de20e097629b8
