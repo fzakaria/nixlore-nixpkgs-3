@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sysstat FTBFS on linux (non-nixos) hosts
-Date: Thu, 09 Oct 2014 17:22:15 +0000
-Message-ID: <4441.c58544948@nixpkgs.nixlore.dev>
-In-Reply-To: <4441@nixpkgs.nixlore.dev>
-References: <4441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/47] Fix handling filenames with spaces in "substitute"
+Date: Thu, 09 Oct 2014 17:24:48 +0000
+Message-ID: <4438.c58545307@nixpkgs.nixlore.dev>
+In-Reply-To: <4438@nixpkgs.nixlore.dev>
+References: <4438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4441#issuecomment-58544948
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4438#issuecomment-58545307
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`DESTDIR` will probably interfere with other aspects of make install. Instead, we should just patch out bits of the makefile that affect system state like the call to systemctl.
+Oh, that's an echo with constant data, so it shouldn't be a problem. Still I think "echo -n" is less portable (it's not in POSIX) so we should use printf instead.
