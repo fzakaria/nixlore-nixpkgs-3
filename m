@@ -1,59 +1,74 @@
 From: "Alexander Kjeldaas" <ak@formalprivacy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/96] groff, opensp: make deterministic
-Date: Thu, 09 Oct 2014 10:28:40 +0000
-Message-ID: <4433.patch.7141303c9989@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/96] gcc-wrapper: make __DATE__/__TIME__ deterministic
+Date: Thu, 09 Oct 2014 10:28:41 +0000
+Message-ID: <4433.patch.aa119e1106fa@nixpkgs.nixlore.dev>
 In-Reply-To: <4433@nixpkgs.nixlore.dev>
 References: <4433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4433/commits/7141303c998942f04dec761555c5944f309658d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4433/commits/aa119e1106fa5cf67f1d34e1361e6b9e83f269a1
 X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/groff/default.nix       | 8 ++++++++
- pkgs/tools/text/sgml/opensp/default.nix | 8 ++++++++
- 2 files changed, 16 insertions(+)
+...when NIX_ENFORCE_PURITY=1.
 
-diff --git a/pkgs/tools/text/groff/default.nix b/pkgs/tools/text/groff/default.nix
-index 97cc3c611733..cd1d719bdaf5 100644
---- a/pkgs/tools/text/groff/default.nix
-+++ b/pkgs/tools/text/groff/default.nix
-@@ -28,6 +28,14 @@ stdenv.mkDerivation rec {
-     '';
-   };
+@vcunat corrected the date according to docs.
+https://gcc.gnu.org/onlinedocs/cpp/Standard-Predefined-Macros.html
+In order to handle the spaces well, the extraAfter array had to be
+quoted more properly and appended by +=.
+---
+ pkgs/build-support/gcc-wrapper/gcc-wrapper.sh | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/build-support/gcc-wrapper/gcc-wrapper.sh b/pkgs/build-support/gcc-wrapper/gcc-wrapper.sh
+index 2ad7783a442c..d6e91ebc666a 100644
+--- a/pkgs/build-support/gcc-wrapper/gcc-wrapper.sh
++++ b/pkgs/build-support/gcc-wrapper/gcc-wrapper.sh
+@@ -84,11 +84,20 @@ fi
+ extraAfter=($NIX_CFLAGS_COMPILE)
+ extraBefore=()
  
-+  postInstall = ''
-+      # Remove example output with (random?) colors to 
-+      # avoid non-determinism in the output
-+      rm $out/share/doc/${name}/examples/hdtbl/*color*ps
-+      # Remove creation date
-+      find $out/share/doc/${name} -type f -print0 | xargs -0 sed -i -e 's/%%CreationDate: .*//'
-+    '';
-+
-   meta = {
-     homepage = "http://www.gnu.org/software/groff/";
-     description = "GNU Troff, a typesetting package that reads plain text and produces formatted output";
-diff --git a/pkgs/tools/text/sgml/opensp/default.nix b/pkgs/tools/text/sgml/opensp/default.nix
-index 59b9b7bc13d1..23ce8ccc5a88 100644
---- a/pkgs/tools/text/sgml/opensp/default.nix
-+++ b/pkgs/tools/text/sgml/opensp/default.nix
-@@ -13,8 +13,16 @@ stdenv.mkDerivation {
-       docsrc/*.xml
-   '';
- 
-+
-   setupHook = ./setup-hook.sh;
- 
-+  postFixup = ''
-+    # Remove random ids in the release notes
-+    sed -i -e 's/href="#idm.*"//g' $out/share/doc/OpenSP/releasenotes.html
-+    sed -i -e 's/name="idm.*"//g' $out/share/doc/OpenSP/releasenotes.html
-+    '';
++# When enforcing purity, pretend gcc can't find the current date and
++# time
++if test "$NIX_ENFORCE_PURITY" = "1"; then
++    extraAfter+=('-D__DATE__=??? ?? ????'
++        '-D__TIME__=??:??:??'
++        -Wno-builtin-macro-redefined)
++fi
 +
 +
-   buildInputs = [ xmlto docbook_xml_dtd_412 libxslt docbook_xsl ];
+ if test "$dontLink" != "1"; then
  
-   meta = {
+     # Add the flags that should only be passed to the compiler when
+     # linking.
+-    extraAfter=(${extraAfter[@]} $NIX_CFLAGS_LINK)
++    extraAfter+=($NIX_CFLAGS_LINK)
+ 
+     # Add the flags that should be passed to the linker (and prevent
+     # `ld-wrapper' from adding NIX_LDFLAGS again).
+@@ -97,9 +106,9 @@ if test "$dontLink" != "1"; then
+     done
+     for i in $NIX_LDFLAGS; do
+ 	if test "${i:0:3}" = "-L/"; then
+-	    extraAfter=(${extraAfter[@]} "$i")
++	    extraAfter+=("$i")
+ 	else
+-	    extraAfter=(${extraAfter[@]} "-Wl,$i")
++	    extraAfter+=("-Wl,$i")
+ 	fi
+     done
+     export NIX_LDFLAGS_SET=1
+@@ -139,9 +148,9 @@ fi
+ # `-B' flags, since they confuse some programs.  Deep bash magic to
+ # apply grep to stderr (by swapping stdin/stderr twice).
+ if test -z "$NIX_GCC_NEEDS_GREP"; then
+-    @gccProg@ ${extraBefore[@]} "${params[@]}" ${extraAfter[@]}
++    @gccProg@ ${extraBefore[@]} "${params[@]}" "${extraAfter[@]}"
+ else
+-    (@gccProg@ ${extraBefore[@]} "${params[@]}" ${extraAfter[@]} 3>&2 2>&1 1>&3- \
++    (@gccProg@ ${extraBefore[@]} "${params[@]}" "${extraAfter[@]}" 3>&2 2>&1 1>&3- \
+         | (grep -v 'file path prefix' || true); exit ${PIPESTATUS[0]}) 3>&2 2>&1 1>&3-
+     exit $?
+ fi    
