@@ -1,33 +1,31 @@
 From: "Christopher Poole" <mail@christopherpoole.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/13] Using the Python wrapped version of VTK as a build dependancy of mayavi instead of the unwrapped version.
-Date: Thu, 09 Oct 2014 07:08:35 +0000
-Message-ID: <4430.patch.663f00dd1d56@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/13] Disabling Py3k for pyface.
+Date: Thu, 09 Oct 2014 07:08:36 +0000
+Message-ID: <4430.patch.46233bfed3c6@nixpkgs.nixlore.dev>
 In-Reply-To: <4430@nixpkgs.nixlore.dev>
 References: <4430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4430/commits/663f00dd1d56673988cb3590308518a722f23657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4430/commits/46233bfed3c60d007631ffe1f39fea4b173a9e38
 X-GitHub-Login: christopherpoole
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/python-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7ed8352badd0..33b92bc0fdb6 100644
+index 33b92bc0fdb6..846b9313eda8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5052,8 +5052,8 @@ let
-       sha256 = "0ca8zpsxyram98a3k0xa1gw6wc2mxhmjirqxsh1169wc4cymf2ss";
-     };     
-     
--    buildInputs = [ numpy pkgs.vtk wxPython30 pyface configobj traitsui apptools envisage ];
--    propagatedBuildInputs = [ numpy pkgs.vtk wxPython30 pyface configobj traitsui apptools envisage ];
-+    buildInputs = [ numpy pkgs.vtkWithPython wxPython30 pyface configobj traitsui apptools envisage ];
-+    propagatedBuildInputs = [ numpy pkgs.vtkWithPython wxPython30 pyface configobj traitsui apptools envisage ];
-   };
- 
- 
+@@ -6953,6 +6953,8 @@ let
+   pyface = buildPythonPackage {
+     name = "pyface";
+     version = "4.4.0";
++    disabled = isPy3k;
++
+     src = fetchurl {
+       url = "https://pypi.python.org/packages/source/p/pyface/pyface-4.4.0.tar.gz";
+       md5 = "0e8667a365042310b7302d968e067e5b";
