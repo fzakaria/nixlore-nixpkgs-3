@@ -1,29 +1,37 @@
-From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
+From: "Gergely Risko" <errge@nilcons.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/96] Fix unzip setup hook
-Date: Thu, 09 Oct 2014 10:28:31 +0000
-Message-ID: <4433.patch.42ee2261841c@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/96] Fix testability of pkgs/stdenv/linux/default.nix
+Date: Thu, 09 Oct 2014 10:28:32 +0000
+Message-ID: <4433.patch.f2c5125e82f4@nixpkgs.nixlore.dev>
 In-Reply-To: <4433@nixpkgs.nixlore.dev>
 References: <4433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4433/commits/42ee2261841c754c44e04f7ec9fee4fd62a69696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4433/commits/f2c5125e82f4c732d20ae245a9f535c554974903
 X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The point here is that it's always possible to debug this staging
+logic by using `nix-repl pkgs/stdenv/linux'. The modular-stdenv
+change introduced the lib dependency, which we now default to
+../../../lib.
+
+No derivation or out hashes of stdenvLinux is changed by this commit.
 ---
- pkgs/tools/archivers/unzip/setup-hook.sh | 2 +-
+ pkgs/stdenv/linux/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/archivers/unzip/setup-hook.sh b/pkgs/tools/archivers/unzip/setup-hook.sh
-index 4cad0fe7e91b..4055d2fab512 100644
---- a/pkgs/tools/archivers/unzip/setup-hook.sh
-+++ b/pkgs/tools/archivers/unzip/setup-hook.sh
-@@ -1,5 +1,5 @@
- unpackCmdHooks+=(_tryUnzip)
- _tryUnzip() {
--    if ! [[ "foo.zip" =~ \.zip$ ]]; then return 1; fi
-+    if ! [[ "$curSrc" =~ \.zip$ ]]; then return 1; fi
-     unzip -qq "$curSrc"
- }
+diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
+index 6b15808285b0..e9de4abd7fa0 100644
+--- a/pkgs/stdenv/linux/default.nix
++++ b/pkgs/stdenv/linux/default.nix
+@@ -7,7 +7,7 @@
+ # The function defaults are for easy testing.
+ { system ? builtins.currentSystem
+ , allPackages ? import ../../top-level/all-packages.nix
+-, platform ? null, config ? {}, lib }:
++, platform ? null, config ? {}, lib ? (import ../../../lib) }:
+ 
+ rec {
+ 
