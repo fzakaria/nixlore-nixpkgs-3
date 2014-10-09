@@ -1,114 +1,134 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/47] Allow multiple hooks with the same name
-Date: Thu, 09 Oct 2014 13:57:51 +0000
-Message-ID: <4438.patch.b0f2d3419c33@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/47] Provide a hook for per-output fixup
+Date: Thu, 09 Oct 2014 13:57:52 +0000
+Message-ID: <4438.patch.37889e2b5ea4@nixpkgs.nixlore.dev>
 In-Reply-To: <4438@nixpkgs.nixlore.dev>
 References: <4438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4438/commits/b0f2d3419c3340978026272496c306287a8cdbd9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4438/commits/37889e2b5ea444fce8a48fe3bf9250c9ddafa7d0
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can now register multiple values per named hook, e.g.
-
-  addHook preConfigure "echo foo"
-  addHook preConfigure "echo bar"
-
-will cause ‘runHook preConfigure’ to run both ‘echo foo’ and ‘echo
-bar’ (in that order). It will also call the shell function
-preConfigure() or eval the shell variable $preConfigure, if
-defined. Thus, if you don't call addHook, it works like the old hook
-mechanism.
-
-Allowing multiple hooks makes stdenv more modular and extensible. For
-instance, multiple setup hooks can define a preFixup hook, and all of
-these will be executed.
 ---
- pkgs/stdenv/generic/setup.sh | 51 ++++++++++++++++++++++++++++++++----
- 1 file changed, 46 insertions(+), 5 deletions(-)
+ pkgs/stdenv/generic/setup.sh | 75 +++++++++++++++++++++---------------
+ 1 file changed, 45 insertions(+), 30 deletions(-)
 
 diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index c3b9033b49a6..de762490715d 100644
+index de762490715d..14c64e8020dd 100644
 --- a/pkgs/stdenv/generic/setup.sh
 +++ b/pkgs/stdenv/generic/setup.sh
-@@ -1,8 +1,38 @@
-+######################################################################
-+# Hook handling.
+@@ -1,3 +1,6 @@
++: ${outputs:=out}
 +
 +
-+# Add the specified shell code to the named hook, e.g. ‘addHook
-+# preConfigure "rm ./foo; touch ./bar"’.
-+addHook() {
-+    local hookName="$1"
-+    local hookCode="$2"
-+    eval "_${hookName}_hooks+=(\"\$hookCode\")"
-+}
-+
-+
-+# Run all hooks with the specified name in the order in which they
-+# were added, stopping if any fails (returns a non-zero exit
-+# code). Hooks are added using ‘addHooks <hookName> <code>’, or
-+# implicitly by defining a shell function or variable <hookName>. Note
-+# that the latter takes precedence over hooks added via ‘addHooks’.
-+runHook() {
-+    local hookName="$1"
-+    local var="_${hookName}_hooks"
-+    eval "local -a dummy=(\"\${_${hookName}_hooks[@]}\")"
-+    for hook in "runSingleHook $hookName" "${dummy[@]}"; do
-+        if ! _eval "$hook"; then return 1; fi
-+    done
-+    return 0
-+}
-+
-+
- # Run the named hook, either by calling the function with that name or
--# by evaluating the variable with that name.  This allows convenient
-+# by evaluating the variable with that name. This allows convenient
- # setting of hooks both from Nix expressions (as attributes /
--# environment variables) and from shell scripts (as functions).
--runHook() {
-+# environment variables) and from shell scripts (as functions). If you
-+# want to allow multiple hooks, use runHook instead.
-+runSingleHook() {
-     local hookName="$1"
-     case "$(type -t $hookName)" in
-         (function|alias|builtin) $hookName;;
-@@ -13,6 +43,17 @@ runHook() {
+ ######################################################################
+ # Hook handling.
+ 
+@@ -784,14 +787,16 @@ installPhase() {
  }
  
  
-+# A function wrapper around ‘eval’ that ensures that ‘return’ inside
-+# hooks exits the hook, not the caller.
-+_eval() {
-+    local code="$1"
-+    eval "$code"
+-# The fixup phase performs generic, package-independent, Nix-related
+-# stuff, like running patchelf and setting the
+-# propagated-build-inputs.  It should rarely be overriden.
++# The fixup phase performs generic, package-independent stuff, like
++# stripping binaries, running patchelf and setting
++# propagated-build-inputs.
+ fixupPhase() {
+-    runHook preFixup
+-
+     # Make sure everything is writable so "strip" et al. work.
+-    if [ -e "$prefix" ]; then chmod -R u+w "$prefix"; fi
++    for output in $outputs; do
++        if [ -e "$output" ]; then chmod -R u+w "$output"; fi
++    done
++
++    runHook preFixup
+ 
+     # Put man/doc/info under $out/share.
+     forceShare=${forceShare:=man doc info}
+@@ -812,10 +817,42 @@ fixupPhase() {
+         done;
+     fi
+ 
++    # Apply fixup to each output.
++    local output
++    for output in $outputs; do
++        prefix=${!output} runHook fixupOutput
++    done
++
++    if [ -n "$propagatedBuildInputs" ]; then
++        mkdir -p "$out/nix-support"
++        echo "$propagatedBuildInputs" > "$out/nix-support/propagated-build-inputs"
++    fi
++
++    if [ -n "$propagatedNativeBuildInputs" ]; then
++        mkdir -p "$out/nix-support"
++        echo "$propagatedNativeBuildInputs" > "$out/nix-support/propagated-native-build-inputs"
++    fi
++
++    if [ -n "$propagatedUserEnvPkgs" ]; then
++        mkdir -p "$out/nix-support"
++        echo "$propagatedUserEnvPkgs" > "$out/nix-support/propagated-user-env-packages"
++    fi
++
++    if [ -n "$setupHook" ]; then
++        mkdir -p "$out/nix-support"
++        substituteAll "$setupHook" "$out/nix-support/setup-hook"
++    fi
++
++    runHook postFixup
 +}
 +
 +
-+######################################################################
-+# Error handling.
-+
- exitHandler() {
-     exitCode=$?
-     set +e
-@@ -467,7 +508,7 @@ unpackFile() {
-                     echo "source archive $curSrc has unknown type"
-                     exit 1
++addHook fixupOutput _defaultFixupOutput
++_defaultFixupOutput() {
+     if [ -z "$dontGzipMan" ]; then
+         echo "gzipping man pages"
+         GLOBIGNORE=.:..:*.gz:*.bz2
+-        for f in "$out"/share/man/*/* "$out"/share/man/*/*/*; do
++        for f in "$prefix"/share/man/*/* "$prefix"/share/man/*/*/*; do
+             if [ -f "$f" -a ! -L "$f" ]; then
+                 if gzip -c -n "$f" > "$f".gz; then
+                     rm "$f"
+@@ -824,7 +861,7 @@ fixupPhase() {
                  fi
--                runHook unpackCmd
-+                runSingleHook unpackCmd
              fi
-             ;;
-     esac
-@@ -505,7 +546,7 @@ unpackPhase() {
+         done
+-        for f in "$out"/share/man/*/* "$out"/share/man/*/*/*; do
++        for f in "$prefix"/share/man/*/* "$prefix"/share/man/*/*/*; do
+             if [ -L "$f" -a -f `readlink -f "$f"`.gz ]; then
+                 ln -sf `readlink "$f"`.gz "$f".gz && rm "$f"
+             fi
+@@ -852,28 +889,6 @@ fixupPhase() {
+     if [ -z "$dontPatchShebangs" ]; then
+         patchShebangs "$prefix"
+     fi
+-
+-    if [ -n "$propagatedBuildInputs" ]; then
+-        mkdir -p "$out/nix-support"
+-        echo "$propagatedBuildInputs" > "$out/nix-support/propagated-build-inputs"
+-    fi
+-
+-    if [ -n "$propagatedNativeBuildInputs" ]; then
+-        mkdir -p "$out/nix-support"
+-        echo "$propagatedNativeBuildInputs" > "$out/nix-support/propagated-native-build-inputs"
+-    fi
+-
+-    if [ -n "$propagatedUserEnvPkgs" ]; then
+-        mkdir -p "$out/nix-support"
+-        echo "$propagatedUserEnvPkgs" > "$out/nix-support/propagated-user-env-packages"
+-    fi
+-
+-    if [ -n "$setupHook" ]; then
+-        mkdir -p "$out/nix-support"
+-        substituteAll "$setupHook" "$out/nix-support/setup-hook"
+-    fi
+-
+-    runHook postFixup
+ }
  
-     # Find the source directory.
-     if [ -n "$setSourceRoot" ]; then
--        runHook setSourceRoot
-+        runSingleHook setSourceRoot
-     elif [ -z "$sourceRoot" ]; then
-         sourceRoot=
-         for i in *; do
+ 
