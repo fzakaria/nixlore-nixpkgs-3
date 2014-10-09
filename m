@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Switch to kde 4.14 and remove 4.12
-Date: Thu, 09 Oct 2014 17:29:16 +0000
-Message-ID: <4436.c58545972@nixpkgs.nixlore.dev>
-In-Reply-To: <4436@nixpkgs.nixlore.dev>
-References: <4436@nixpkgs.nixlore.dev>
+Subject: Re: Document release process for NixOS
+Date: Thu, 09 Oct 2014 17:31:03 +0000
+Message-ID: <4442.c58546245@nixpkgs.nixlore.dev>
+In-Reply-To: <4442@nixpkgs.nixlore.dev>
+References: <4442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4436#issuecomment-58545972
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4442#issuecomment-58546245
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat The difference is, while there will always be a `linux_latest`, there will never again be a `kde4_next`.
+Yes, exactly. Instead of postponing all destabilizing updates for a week or two, it is much better to just branch release-14.10 earlier. Another alternative that we newly have would be to put destabilizing changes into staging instead, which is anyway IMHO the correct place for them (especially if they cause lots of rebuilds).
