@@ -1,19 +1,25 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "madjar" <madjar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] update rust
-Date: Thu, 09 Oct 2014 12:24:03 +0000
-Message-ID: <4401.c58501197@nixpkgs.nixlore.dev>
-In-Reply-To: <4401@nixpkgs.nixlore.dev>
-References: <4401@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Switch to kde 4.14 and remove 4.12
+Date: Thu, 09 Oct 2014 12:26:57 +0000
+Message-ID: <4436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4401#issuecomment-58501197
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4436
+X-GitHub-Login: madjar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jagajaga Sorry, but there are still 2 problems with this update:
-1. According to Travis, it seems that the sha256 hash value in your update is not correct? You can see the log if you click on "Details" in the Travis CI status info at bottom of this PR. Or you can just use this link: https://travis-ci.org/NixOS/nixpkgs/builds/37431127#L519 (see line 519).
-2. Can you also squash the commits into just one? It's overly verbose to have 2 separate commits for a simple update.
+This sets kde 4.14 as the default kde and removes kde 4.12.
 
-Thanks!
+It also removes the package akunambol, which isn't compatible with 4.14, and doesn't seem to be maintained any more.
+
+I've been using 4.14 for a few days, and haven't encountered any problem. All packages that depend on kde have been checked with nox-review, and every one of them build, though I haven't ran them all.
+
+Is there any more worked planned on 4.14 before we make it default?
+
+@iElectric @vcunat @ttuegel
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4436
+base-commit: 1f284665fa0fd944d331d844f3e3a10ef351a876
