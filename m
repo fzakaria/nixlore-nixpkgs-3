@@ -1,42 +1,41 @@
 From: "Christopher Poole" <mail@christopherpoole.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/13] Added the pyface Python packge.
-Date: Thu, 09 Oct 2014 07:08:29 +0000
-Message-ID: <4430.patch.079daf96e426@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/13] Added the traitsui Python package.
+Date: Thu, 09 Oct 2014 07:08:30 +0000
+Message-ID: <4430.patch.1d897edc76f0@nixpkgs.nixlore.dev>
 In-Reply-To: <4430@nixpkgs.nixlore.dev>
 References: <4430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4430/commits/079daf96e42654f659c532bd92698fa2ef017d6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4430/commits/1d897edc76f00418d5ac2d8634c5a81ce840a1c1
 X-GitHub-Login: christopherpoole
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ pkgs/top-level/python-packages.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 74dee2c50442..d38e62e0fe2f 100644
+index d38e62e0fe2f..f93f1d23fe44 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6912,6 +6912,19 @@ let
-     };
+@@ -9524,6 +9524,18 @@ let
    };
  
-+
-+  pyface = buildPythonPackage {
-+    name = "pyface";
+ 
++  traitsui = buildPythonPackage {
++    name = "traitsui";
 +    version = "4.4.0";
 +    src = fetchurl {
-+      url = "https://pypi.python.org/packages/source/p/pyface/pyface-4.4.0.tar.gz";
-+      md5 = "0e8667a365042310b7302d968e067e5b";
++      url = "https://pypi.python.org/packages/source/t/traitsui/traitsui-4.4.0.tar.gz";
++      md5 = "71aaf7f5b9b76e5f288252e090d29a63";
 +    };
-+    buildInputs = [ traits ];
-+    propagatedBuildInputs = [ traits ];
++    buildInputs = [ traits pyface ];
++    propagatedBuildInputs = [ traits pyface ];
 +  };
 +
 +
-   pyfeed = buildPythonPackage rec {
-     url = "http://www.blarg.net/%7Esteveha/pyfeed-0.7.4.tar.gz";
-     name = stdenv.lib.nameFromURL url ".tar";
+   transaction = buildPythonPackage rec {
+     name = "transaction-${version}";
+     version = "1.4.3";
