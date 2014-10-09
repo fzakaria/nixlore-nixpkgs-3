@@ -1,151 +1,139 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/96] Remove addHook
-Date: Thu, 09 Oct 2014 10:28:12 +0000
-Message-ID: <4433.patch.2def8e74990d@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/96] Allow passing arguments to hooks
+Date: Thu, 09 Oct 2014 10:28:13 +0000
+Message-ID: <4433.patch.11dc9036d0b1@nixpkgs.nixlore.dev>
 In-Reply-To: <4433@nixpkgs.nixlore.dev>
 References: <4433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4433/commits/2def8e74990d89bd91b8943c00110027a1f5fafa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4433/commits/11dc9036d0b1f7bb9e277240848e699c0de90d4e
 X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just use bash arrays directly. I.e.
-
-  addHook preConfigure myPreConfigure
-
-is now
-
-  preConfigureHooks+=(myPreConfigure)
+This allows envHooks and crossEnvHooks to be handled using the regular
+hook mechanism.
 ---
- .../setup-hooks/compress-man-pages.sh         |  2 +-
- .../setup-hooks/patch-shebangs.sh             |  2 +-
- pkgs/build-support/setup-hooks/strip.sh       |  2 +-
- .../tools/misc/patchelf/setup-hook.sh         |  2 +-
- pkgs/stdenv/generic/setup.sh                  | 27 +++++++------------
- pkgs/tools/archivers/unzip/setup-hook.sh      |  2 +-
- 6 files changed, 14 insertions(+), 23 deletions(-)
+ pkgs/stdenv/generic/setup.sh | 41 ++++++++++++++++++------------------
+ 1 file changed, 21 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/build-support/setup-hooks/compress-man-pages.sh b/pkgs/build-support/setup-hooks/compress-man-pages.sh
-index 74c565ebffc5..1dd9788419b8 100644
---- a/pkgs/build-support/setup-hooks/compress-man-pages.sh
-+++ b/pkgs/build-support/setup-hooks/compress-man-pages.sh
-@@ -1,4 +1,4 @@
--addHook fixupOutput 'if [ -z "$dontGzipMan" ]; then compressManPages "$prefix"; fi'
-+fixupOutputHooks+=('if [ -z "$dontGzipMan" ]; then compressManPages "$prefix"; fi')
- 
- compressManPages() {
-     local dir="$1"
-diff --git a/pkgs/build-support/setup-hooks/patch-shebangs.sh b/pkgs/build-support/setup-hooks/patch-shebangs.sh
-index 6b42291358d9..5a7f23b2d816 100644
---- a/pkgs/build-support/setup-hooks/patch-shebangs.sh
-+++ b/pkgs/build-support/setup-hooks/patch-shebangs.sh
-@@ -5,7 +5,7 @@
- # rewritten to /nix/store/<hash>/bin/python.  Interpreters that are
- # already in the store are left untouched.
- 
--addHook fixupOutput 'if [ -z "$dontPatchShebangs" ]; then patchShebangs "$prefix"; fi'
-+fixupOutputHooks+=('if [ -z "$dontPatchShebangs" ]; then patchShebangs "$prefix"; fi')
- 
- patchShebangs() {
-     local dir="$1"
-diff --git a/pkgs/build-support/setup-hooks/strip.sh b/pkgs/build-support/setup-hooks/strip.sh
-index 1815297cb6da..6860c9b9cb9a 100644
---- a/pkgs/build-support/setup-hooks/strip.sh
-+++ b/pkgs/build-support/setup-hooks/strip.sh
-@@ -1,6 +1,6 @@
- # This setup hook strips libraries and executables in the fixup phase.
- 
--addHook fixupOutput _doStrip
-+fixupOutputHooks+=(_doStrip)
- 
- _doStrip() {
-     if [ -z "$dontStrip" ]; then
-diff --git a/pkgs/development/tools/misc/patchelf/setup-hook.sh b/pkgs/development/tools/misc/patchelf/setup-hook.sh
-index 6bc918a4610d..b0d37b73e2b6 100644
---- a/pkgs/development/tools/misc/patchelf/setup-hook.sh
-+++ b/pkgs/development/tools/misc/patchelf/setup-hook.sh
-@@ -2,7 +2,7 @@
- # directories from the RPATH of every library or executable in every
- # output.
- 
--addHook fixupOutput 'if [ -z "$dontPatchELF" ]; then patchELF "$prefix"; fi'
-+fixupOutputHooks+=('if [ -z "$dontPatchELF" ]; then patchELF "$prefix"; fi')
- 
- patchELF() {
-     header "patching ELF executables and libraries in $prefix"
 diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index 6ed94673ae70..cdebf6e4b27e 100644
+index cdebf6e4b27e..daba3b5db410 100644
 --- a/pkgs/stdenv/generic/setup.sh
 +++ b/pkgs/stdenv/generic/setup.sh
-@@ -7,24 +7,15 @@ set -e
- # Hook handling.
- 
- 
--# Add the specified shell code to the named hook, e.g. ‘addHook
--# preConfigure "rm ./foo; touch ./bar"’.
--addHook() {
--    local hookName="$1"
--    local hookCode="$2"
--    eval "_${hookName}_hooks+=(\"\$hookCode\")"
--}
--
--
- # Run all hooks with the specified name in the order in which they
- # were added, stopping if any fails (returns a non-zero exit
--# code). Hooks are added using ‘addHooks <hookName> <code>’, or
--# implicitly by defining a shell function or variable <hookName>. Note
--# that the latter takes precedence over hooks added via ‘addHooks’.
-+# code). The hooks for <hookName> are the shell function or variable
-+# <hookName>, and the values of the shell array ‘<hookName>Hooks’.
+@@ -13,11 +13,12 @@ set -e
+ # <hookName>, and the values of the shell array ‘<hookName>Hooks’.
  runHook() {
      local hookName="$1"
--    local var="_${hookName}_hooks"
--    eval "local -a dummy=(\"\${_${hookName}_hooks[@]}\")"
-+    local var="$hookName"
-+    if [[ "$hookName" =~ Hook$ ]]; then var+=s; else var+=Hooks; fi
-+    eval "local -a dummy=(\"\${$var[@]}\")"
++    shift
+     local var="$hookName"
+     if [[ "$hookName" =~ Hook$ ]]; then var+=s; else var+=Hooks; fi
+     eval "local -a dummy=(\"\${$var[@]}\")"
      for hook in "_callImplicitHook 0 $hookName" "${dummy[@]}"; do
-         if ! _eval "$hook"; then return 1; fi
+-        if ! _eval "$hook"; then return 1; fi
++        if ! _eval "$hook" "$@"; then return 1; fi
      done
-@@ -36,8 +27,9 @@ runHook() {
+     return 0
+ }
+@@ -27,11 +28,12 @@ runHook() {
  # zero exit code). If none succeed, return a non-zero exit code.
  runOneHook() {
      local hookName="$1"
--    local var="_${hookName}_hooks"
--    eval "local -a dummy=(\"\${_${hookName}_hooks[@]}\")"
-+    local var="$hookName"
-+    if [[ "$hookName" =~ Hook$ ]]; then var+=s; else var+=Hooks; fi
-+    eval "local -a dummy=(\"\${$var[@]}\")"
++    shift
+     local var="$hookName"
+     if [[ "$hookName" =~ Hook$ ]]; then var+=s; else var+=Hooks; fi
+     eval "local -a dummy=(\"\${$var[@]}\")"
      for hook in "_callImplicitHook 1 $hookName" "${dummy[@]}"; do
-         if _eval "$hook"; then
+-        if _eval "$hook"; then
++        if _eval "$hook" "$@"; then
              return 0
-@@ -465,7 +457,7 @@ stripHash() {
+         fi
+     done
+@@ -60,7 +62,12 @@ _callImplicitHook() {
+ # hooks exits the hook, not the caller.
+ _eval() {
+     local code="$1"
+-    eval "$code"
++    shift
++    if [ "$(type -t $code)" = function ]; then
++        eval "$code \"\$@\""
++    else
++        eval "$code"
++    fi
  }
  
  
--addHook unpackCmd _defaultUnpack
-+unpackCmdHooks+=(_defaultUnpack)
+@@ -175,10 +182,6 @@ export CONFIG_SHELL="$SHELL"
+ if [ -z "$shell" ]; then export shell=$SHELL; fi
+ 
+ 
+-envHooks=()
+-crossEnvHooks=()
+-
+-
+ # Allow the caller to augment buildInputs (it's not always possible to
+ # do this before the call to setup.sh, since the PATH is empty at that
+ # point; here we have a basic Unix environment).
+@@ -235,9 +238,7 @@ _addToNativeEnv() {
+     fi
+ 
+     # Run the package-specific hooks set by the setup-hook scripts.
+-    for i in "${envHooks[@]}"; do
+-        $i $pkg
+-    done
++    runHook envHook "$pkg"
+ }
+ 
+ for i in $nativePkgs; do
+@@ -255,9 +256,7 @@ _addToCrossEnv() {
+     fi
+ 
+     # Run the package-specific hooks set by the setup-hook scripts.
+-    for i in "${crossEnvHooks[@]}"; do
+-        $i $pkg
+-    done
++    runHook crossEnvHook "$pkg"
+ }
+ 
+ for i in $crossPkgs; do
+@@ -459,22 +458,24 @@ stripHash() {
+ 
+ unpackCmdHooks+=(_defaultUnpack)
  _defaultUnpack() {
-     if [ -d "$curSrc" ]; then
+-    if [ -d "$curSrc" ]; then
++    local fn="$1"
++
++    if [ -d "$fn" ]; then
  
-@@ -856,7 +848,6 @@ genericBuild() {
+-        stripHash "$curSrc"
+-        cp -prd --no-preserve=timestamps "$curSrc" $strippedName
++        stripHash "$fn"
++        cp -prd --no-preserve=timestamps "$fn" $strippedName
  
+     else
  
- # Execute the post-hooks.
--for i in "${postHooks[@]}"; do $i; done
- runHook postHook
- 
- 
-diff --git a/pkgs/tools/archivers/unzip/setup-hook.sh b/pkgs/tools/archivers/unzip/setup-hook.sh
-index 47894ded0230..4cad0fe7e91b 100644
---- a/pkgs/tools/archivers/unzip/setup-hook.sh
-+++ b/pkgs/tools/archivers/unzip/setup-hook.sh
-@@ -1,4 +1,4 @@
--addHook unpackCmd _tryUnzip
-+unpackCmdHooks+=(_tryUnzip)
- _tryUnzip() {
-     if ! [[ "foo.zip" =~ \.zip$ ]]; then return 1; fi
-     unzip -qq "$curSrc"
+-        case "$curSrc" in
++        case "$fn" in
+             *.tar.xz | *.tar.lzma)
+                 # Don't rely on tar knowing about .xz.
+-                xz -d < "$curSrc" | tar xf -
++                xz -d < "$fn" | tar xf -
+                 ;;
+             *.tar | *.tar.* | *.tgz | *.tbz2)
+                 # GNU tar can automatically select the decompression method
+                 # (info "(tar) gzip").
+-                tar xf "$curSrc"
++                tar xf "$fn"
+                 ;;
+             *)
+                 return 1
+@@ -488,7 +489,7 @@ _defaultUnpack() {
+ unpackFile() {
+     curSrc="$1"
+     header "unpacking source archive $curSrc" 3
+-    if ! runOneHook unpackCmd; then
++    if ! runOneHook unpackCmd "$curSrc"; then
+         echo "do not know how to unpack source archive $curSrc"
+         exit 1
+     fi
