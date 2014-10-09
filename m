@@ -1,15 +1,17 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "flazz" <flazz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document release process for NixOS
-Date: Thu, 09 Oct 2014 17:03:11 +0000
-Message-ID: <4442.c58542055@nixpkgs.nixlore.dev>
-In-Reply-To: <4442@nixpkgs.nixlore.dev>
-References: <4442@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] jq & thrift build on darwin
+Date: Thu, 09 Oct 2014 17:06:15 +0000
+Message-ID: <4443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4442#issuecomment-58542055
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4443
+X-GitHub-Login: flazz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we already create the branch and then stabilize it? There's no reason to hold up development on master...
+apologies for the combined PR. Anyone know how to separate them for future reference?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4443
+base-commit: a97e1ee52d7efa5765c20e789b6ec21738cd0894
