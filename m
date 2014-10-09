@@ -1,61 +1,77 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/96] unzip: Clean up expression
-Date: Thu, 09 Oct 2014 10:28:05 +0000
-Message-ID: <4433.patch.f97ee6125547@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/96] stdenv: Move unzip support to unzip's setup hook
+Date: Thu, 09 Oct 2014 10:28:06 +0000
+Message-ID: <4433.patch.d7b356f73b41@nixpkgs.nixlore.dev>
 In-Reply-To: <4433@nixpkgs.nixlore.dev>
 References: <4433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4433/commits/f97ee61255478e9ca683d1fb7c9fd777247293cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4433/commits/d7b356f73b41640f5ee741f004c4fb41e0471d30
 X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/archivers/unzip/default.nix | 22 ++++++++++------------
- 1 file changed, 10 insertions(+), 12 deletions(-)
+ pkgs/stdenv/generic/setup.sh             | 11 ++++-------
+ pkgs/tools/archivers/unzip/default.nix   |  2 ++
+ pkgs/tools/archivers/unzip/setup-hook.sh |  5 +++++
+ 3 files changed, 11 insertions(+), 7 deletions(-)
+ create mode 100644 pkgs/tools/archivers/unzip/setup-hook.sh
 
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index 9a756fd47235..e5fdbdf2d53b 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -489,23 +489,20 @@ addHook unpackCmd _defaultUnpack
+ _defaultUnpack() {
+     if [ -d "$curSrc" ]; then
+ 
+-        stripHash $curSrc
+-        cp -prd --no-preserve=timestamps $curSrc $strippedName
++        stripHash "$curSrc"
++        cp -prd --no-preserve=timestamps "$curSrc" $strippedName
+ 
+     else
+ 
+         case "$curSrc" in
+             *.tar.xz | *.tar.lzma)
+                 # Don't rely on tar knowing about .xz.
+-                xz -d < $curSrc | tar xf -
++                xz -d < "$curSrc" | tar xf -
+                 ;;
+             *.tar | *.tar.* | *.tgz | *.tbz2)
+                 # GNU tar can automatically select the decompression method
+                 # (info "(tar) gzip").
+-                tar xf $curSrc
+-                ;;
+-            *.zip)
+-                unzip -qq $curSrc
++                tar xf "$curSrc"
+                 ;;
+             *)
+                 return 1
 diff --git a/pkgs/tools/archivers/unzip/default.nix b/pkgs/tools/archivers/unzip/default.nix
-index f939c968c44d..0f8ddb170599 100644
+index 0f8ddb170599..7f2c81e27978 100644
 --- a/pkgs/tools/archivers/unzip/default.nix
 +++ b/pkgs/tools/archivers/unzip/default.nix
-@@ -1,14 +1,21 @@
- { stdenv, fetchurl, bzip2
- , enableNLS ? false, libnatspec }:
+@@ -31,6 +31,8 @@ stdenv.mkDerivation {
  
--stdenv.mkDerivation ({
-+stdenv.mkDerivation {
-   name = "unzip-6.0";
--  
+   installFlags = "prefix=$(out)";
+ 
++  setupHook = ./setup-hook.sh;
 +
-   src = fetchurl {
-     url = mirror://sourceforge/infozip/unzip60.tar.gz;
-     sha256 = "0dxx11knh3nk95p2gg2ak777dd11pr7jx5das2g49l262scrcv83";
-   };
- 
-+  patches = stdenv.lib.optional enableNLS
-+    (fetchurl {
-+      url = "http://sources.gentoo.org/cgi-bin/viewvc.cgi/gentoo-x86/app-arch/unzip/files/unzip-6.0-natspec.patch?revision=1.1";
-+      name = "unzip-6.0-natspec.patch";
-+      sha256 = "67ab260ae6adf8e7c5eda2d1d7846929b43562943ec4aff629bd7018954058b1";
-+    });
-+
-   nativeBuildInputs = [ bzip2 ];
-   buildInputs = [ bzip2 ] ++ stdenv.lib.optional enableNLS libnatspec;
- 
-@@ -30,13 +37,4 @@ stdenv.mkDerivation ({
-     license = "free"; # http://www.info-zip.org/license.html
-     platforms = stdenv.lib.platforms.all;
-   };
--} // (if enableNLS then {
--  patches =
--    [ ( fetchurl {
--        url =
--        "http://sources.gentoo.org/cgi-bin/viewvc.cgi/gentoo-x86/app-arch/unzip/files/unzip-6.0-natspec.patch?revision=1.1";
--        name = "unzip-6.0-natspec.patch";
--        sha256 = "67ab260ae6adf8e7c5eda2d1d7846929b43562943ec4aff629bd7018954058b1";
--      })
--    ];
--} else {}))
+   meta = {
+     homepage = http://www.info-zip.org;
+     description = "An extraction utility for archives compressed in .zip format";
+diff --git a/pkgs/tools/archivers/unzip/setup-hook.sh b/pkgs/tools/archivers/unzip/setup-hook.sh
+new file mode 100644
+index 000000000000..47894ded0230
+--- /dev/null
++++ b/pkgs/tools/archivers/unzip/setup-hook.sh
+@@ -0,0 +1,5 @@
++addHook unpackCmd _tryUnzip
++_tryUnzip() {
++    if ! [[ "foo.zip" =~ \.zip$ ]]; then return 1; fi
++    unzip -qq "$curSrc"
 +}
