@@ -1,16 +1,15 @@
-From: "qrilka" <qrilka@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: live cd chrashes when trying to install NixOS (live dvd version nixos-graphical-13.10.35450.912f584-x86_64-linux)
-Date: Tue, 07 Oct 2014 19:33:37 +0000
-Message-ID: <1224.c58246267@nixpkgs.nixlore.dev>
-In-Reply-To: <1224@nixpkgs.nixlore.dev>
-References: <1224@nixpkgs.nixlore.dev>
+Subject: Re: systemctl start openvpn does not prompt for password
+Date: Fri, 10 Oct 2014 09:34:04 +0000
+Message-ID: <1203.c58633248@nixpkgs.nixlore.dev>
+In-Reply-To: <1203@nixpkgs.nixlore.dev>
+References: <1203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1224#issuecomment-58246267
-X-GitHub-Login: qrilka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1203#issuecomment-58633248
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's nixos.org wording, not mine.
-And as for X (and about me) - I don't see any problem with using console to install OS but actually I think I have started X from the installation CD because my notebook has 2 videocards.
+Fixed in 27a8cada791d3de1fd1c6992221ab485d9e4a349.
