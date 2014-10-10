@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Use "pipefail" in setup.sh
-Date: Fri, 10 Oct 2014 12:14:48 +0000
-Message-ID: <4453.c58647346@nixpkgs.nixlore.dev>
-In-Reply-To: <4453@nixpkgs.nixlore.dev>
-References: <4453@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] golang: add golint and gotags
+Date: Fri, 10 Oct 2014 13:28:25 +0000
+Message-ID: <4458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4453#issuecomment-58647346
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4458
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When does `staging` get merged into `master` usually? I have a PR against master ( #4145 ) where `pipefail` is already used, so I would like to clean it up if/when this gets into `master`.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4458
+base-commit: b0588c2788536cce945e3ee5ad9ad6877056124c
