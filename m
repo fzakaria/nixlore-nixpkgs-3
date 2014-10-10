@@ -1,17 +1,15 @@
-From: "madjar" <madjar@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: akonadi_folderarchive_agent is not found in kdepim
-Date: Fri, 10 Oct 2014 09:09:11 +0000
-Message-ID: <4451.c58630835@nixpkgs.nixlore.dev>
-In-Reply-To: <4451@nixpkgs.nixlore.dev>
-References: <4451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fontconfig: update 2.10.2 -> 2.11.1
+Date: Fri, 10 Oct 2014 09:09:43 +0000
+Message-ID: <4410.c58630894@nixpkgs.nixlore.dev>
+In-Reply-To: <4410@nixpkgs.nixlore.dev>
+References: <4410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4451#issuecomment-58630835
-X-GitHub-Login: madjar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4410#issuecomment-58630894
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's strange, because `/share/akonadi/agents/folderarchiveagent.desktop` says that the agent is disabled, and according to https://projects.kde.org/projects/kde/kdepim/repository/revisions/9177b5801db76b36bcb7b29c656da63539695945/diff, that agent was removed.
-
-Could you confirm that the bug still occurs with a new user (ie without any config left from the previous version) ?
+Isn't this something upstream should address? Ideally they would come up with a versioned configuration path (like dbus and polkit do).
