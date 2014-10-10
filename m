@@ -1,19 +1,17 @@
-From: "ts468" <ts468@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Work on Haskell GHC wrapping.
-Date: Fri, 10 Oct 2014 09:38:07 +0000
-Message-ID: <4065.c58633613@nixpkgs.nixlore.dev>
-In-Reply-To: <4065@nixpkgs.nixlore.dev>
-References: <4065@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Use "pipefail" in setup.sh
+Date: Fri, 10 Oct 2014 09:50:52 +0000
+Message-ID: <4453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4065#issuecomment-58633613
-X-GitHub-Login: ts468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4453
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti, sorry for bothering you again about my PR.
-I've re-based the PR onto the current master, so that Travis CI only fails because of a timeout---at least it seems like it.
-The changes should only affect the wrapping of GHC 7.8.3 for the moment. All other versions of GHC should build as before.
-Would it be possible to test the changes somehow on Hydra?
-Please let me know how I can help to move the PR forward to get it merged.
+Instead of checking if patches exist (and to possibly prevent such bugs in future) we can just enable pipefail for the whole script. I've looked through it and I think that nothing should break (we don't have possibly failing pipes besides patch uncompressing one). cc @edolstra , #4445
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4453
+base-commit: ca3ecb56ae5a0a5b675ebecdb819a0b97c547df0
