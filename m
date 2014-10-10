@@ -1,15 +1,15 @@
-From: "robberer" <robberer@users.noreply.github.com>
+From: "ip1981" <ip1981@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arduino-core: bump version from 1.0.2 to 1.0.6
-Date: Fri, 10 Oct 2014 06:10:28 +0000
-Message-ID: <4449.c58616264@nixpkgs.nixlore.dev>
-In-Reply-To: <4449@nixpkgs.nixlore.dev>
-References: <4449@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fixes for atool & sysstat
+Date: Fri, 10 Oct 2014 06:32:48 +0000
+Message-ID: <4450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4449#issuecomment-58616264
-X-GitHub-Login: robberer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4450
+X-GitHub-Login: ip1981
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Downside with fetchgit is that download size raises from ~40MB to ~220MB
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4450
+base-commit: b0588c2788536cce945e3ee5ad9ad6877056124c
