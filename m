@@ -1,55 +1,51 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] ocaml-oasis: adds missing dependency to caml4
-Date: Fri, 10 Oct 2014 16:03:50 +0000
-Message-ID: <4463.patch.4f0bc8e060d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] ocaml-http: adds missing dependency to camlp4
+Date: Fri, 10 Oct 2014 16:03:51 +0000
+Message-ID: <4463.patch.35c92ec1ac7e@nixpkgs.nixlore.dev>
 In-Reply-To: <4463@nixpkgs.nixlore.dev>
 References: <4463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4463/commits/4f0bc8e060d85e76dc84094e63c83200f3cf1be6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4463/commits/35c92ec1ac7edbd93c1e7fc507da15ec5ff869c5
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/ocaml/oasis/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/ocaml-modules/http/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/tools/ocaml/oasis/default.nix b/pkgs/development/tools/ocaml/oasis/default.nix
-index 6c47ade61f63..3f172e6aaf2b 100644
---- a/pkgs/development/tools/ocaml/oasis/default.nix
-+++ b/pkgs/development/tools/ocaml/oasis/default.nix
+diff --git a/pkgs/development/ocaml-modules/http/default.nix b/pkgs/development/ocaml-modules/http/default.nix
+index 8b611c65a41d..59da5473ab10 100644
+--- a/pkgs/development/ocaml-modules/http/default.nix
++++ b/pkgs/development/ocaml-modules/http/default.nix
 @@ -1,4 +1,4 @@
--{stdenv, fetchurl, ocaml, findlib, ocaml_data_notation, ocaml_typeconv,
-+{stdenv, fetchurl, ocaml, findlib, ocaml_data_notation, ocaml_typeconv, camlp4,
-  ocamlmod, ocamlify, ounit, expect}:
+-{stdenv, fetchurl, ocaml_pcre, ocamlnet, ocaml, findlib}:
++{stdenv, fetchurl, ocaml_pcre, ocamlnet, ocaml, findlib, camlp4}:
  
- stdenv.mkDerivation {
-@@ -13,7 +13,7 @@ stdenv.mkDerivation {
+ let
+   ocaml_version = (builtins.parseDrvName ocaml.name).version;
+@@ -14,7 +14,7 @@ stdenv.mkDerivation {
+     sha256 = "070xw033r4pk6f4l0wcknm75y9qm4mp622a4cgzmcfhm58v6kssn";
+   };
  
-   buildInputs =
-     [
--      ocaml findlib ocaml_typeconv ocamlmod ocamlify ounit
-+      ocaml findlib ocaml_typeconv ocamlmod ocamlify ounit camlp4
-     ];
+-  buildInputs = [ocaml_pcre ocamlnet ocaml findlib];
++  buildInputs = [ocaml_pcre ocamlnet ocaml findlib camlp4];
  
-   propagatedBuildInputs = [ ocaml_data_notation ];
-@@ -22,13 +22,13 @@ stdenv.mkDerivation {
-   buildPhase     = "ocaml setup.ml -build";
-   installPhase   = "ocaml setup.ml -install";
+   createFindlibDestdir = true;
+ 
+@@ -30,10 +30,10 @@ stdenv.mkDerivation {
+     make all opt
+   '';
  
 -  meta = {
 +  meta = with stdenv.lib; {
-     homepage = http://oasis.forge.ocamlcore.org/;
-     description = "Configure, build and install system for OCaml projects";
--    license = stdenv.lib.licenses.lgpl21;
-+    license = licenses.lgpl21;
-     platforms = ocaml.meta.platforms;
--    maintainers = with stdenv.lib.maintainers; [
--      z77z
-+    maintainers = with maintainers; [
-+      vbgl z77z
-     ];
+     homepage = "http://upsilon.cc/~zack/hacking/software/ocaml-http/";
+     description = "do it yourself (OCaml) HTTP daemon";
+-    license = stdenv.lib.licenses.lgpl2;
+-    maintainers = [ stdenv.lib.maintainers.roconnor ];
++    license = licenses.lgpl2;
++    maintainers = with maintainers; [ roconnor vbgl ];
    };
  }
