@@ -1,15 +1,17 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Work on Haskell GHC wrapping.
-Date: Fri, 10 Oct 2014 17:03:34 +0000
-Message-ID: <4455.c58684655@nixpkgs.nixlore.dev>
-In-Reply-To: <4455@nixpkgs.nixlore.dev>
-References: <4455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: Provide GIT_SSL_CAINFO if missing
+Date: Fri, 10 Oct 2014 17:06:33 +0000
+Message-ID: <4440.c58685025@nixpkgs.nixlore.dev>
+In-Reply-To: <4440@nixpkgs.nixlore.dev>
+References: <4440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4455#issuecomment-58684655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4440#issuecomment-58685025
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know much about haste-comiler, I'm afraid. I guess I would start by having the easiest possible haste builder available in a separate expression -- without any re-use at all -- and start using that to actually build packages.
+Didn't we have this kind of patch for git but ended up reverting it a few months ago?
+
+Personally, I'd much rather ship an $out/etc/profile.d/git.sh script that sets up the environment properly than adding a wrapper around git.
