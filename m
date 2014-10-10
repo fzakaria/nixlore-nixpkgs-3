@@ -1,19 +1,15 @@
-From: "vandenoever" <vandenoever@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: akonadi_folderarchive_agent is not found in kdepim
-Date: Fri, 10 Oct 2014 08:30:41 +0000
-Message-ID: <4451@nixpkgs.nixlore.dev>
+Subject: Re: Gzip and others implicitly rely on xz utility, which is inconsistent with the manual's description of the stdenv
+Date: Fri, 10 Oct 2014 08:48:53 +0000
+Message-ID: <4393.c58628648@nixpkgs.nixlore.dev>
+In-Reply-To: <4393@nixpkgs.nixlore.dev>
+References: <4393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4451
-X-GitHub-Login: vandenoever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4393#issuecomment-58628648
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/share/akonadi/agents/folderarchiveagent.desktop exists and points to akonadi_folderarchive_agent
-Because akonadi_folderarchive_agent cannot be found, kmail will block the ui with a message that says that akonadi is not optional. The details dialog says 'no resource agents found' and the $HOME/.local/share/akonadi/akonadi_control.error says 'Executable "akonadi_folderarchive_agent" for agent "akonadi_folderarchive_agent" could not be found!'.
-
-This is an issue for current master (kde 4.14.1).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/4451
+Yes, closing. (Autogeneration seems more work than it's worth, given the infrequent changes to the packages in stdenv.)
