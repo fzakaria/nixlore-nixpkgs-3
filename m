@@ -1,15 +1,15 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "ts468" <ts468@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] seeks: update and write nixos module
-Date: Sat, 11 Oct 2014 21:06:50 +0000
-Message-ID: <4400.c58764543@nixpkgs.nixlore.dev>
-In-Reply-To: <4400@nixpkgs.nixlore.dev>
-References: <4400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Generalize GHC to haskellCompiler in the Haskell infrastrucutre of Nix.
+Date: Sat, 11 Oct 2014 21:43:25 +0000
+Message-ID: <4476.c58765586@nixpkgs.nixlore.dev>
+In-Reply-To: <4476@nixpkgs.nixlore.dev>
+References: <4476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4400#issuecomment-58764543
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4476#issuecomment-58765586
+X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @civodul who's listed as seeks maintainer, maybe he wants to have a look
+Yes, GHCJS and Haste.
