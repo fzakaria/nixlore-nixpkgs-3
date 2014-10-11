@@ -1,15 +1,15 @@
-From: "aristidb" <aristidb@users.noreply.github.com>
+From: "jgeerds" <jgeerds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update xmobar to 0.22
-Date: Sat, 11 Oct 2014 10:41:15 +0000
-Message-ID: <4468.closed.1413024075@nixpkgs.nixlore.dev>
-In-Reply-To: <4468@nixpkgs.nixlore.dev>
-References: <4468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] kde-frameworks-5.3.0 / plasma-5.0.2
+Date: Sat, 11 Oct 2014 10:41:47 +0000
+Message-ID: <4459.c58745583@nixpkgs.nixlore.dev>
+In-Reply-To: <4459@nixpkgs.nixlore.dev>
+References: <4459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4468
-X-GitHub-Login: aristidb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4459#issuecomment-58745583
+X-GitHub-Login: jgeerds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Great! :smiley:
