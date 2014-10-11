@@ -1,48 +1,58 @@
-From: "rejuvyesh" <mail@rejuvyesh.com>
+From: "Aristid Breitkreuz" <aristidb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Update xmobar to 0.22
-Date: Sat, 11 Oct 2014 10:55:26 +0000
-Message-ID: <4473.patch.692052833a72@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] xmobar needs mtl 2.2.1 and transformers 0.4
+Date: Sat, 11 Oct 2014 10:55:27 +0000
+Message-ID: <4473.patch.5d1a1361a236@nixpkgs.nixlore.dev>
 In-Reply-To: <4473@nixpkgs.nixlore.dev>
 References: <4473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4473/commits/692052833a7214c0d16177469e1ecbaf075505ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4473/commits/5d1a1361a236237f2004fec76fd95b04f2cc1025
 X-GitHub-Login: aristidb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/xmobar/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/top-level/all-packages.nix     | 13 +++++++++++++
+ pkgs/top-level/haskell-packages.nix |  4 ----
+ 2 files changed, 13 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/misc/xmobar/default.nix b/pkgs/applications/misc/xmobar/default.nix
-index 8d73dfebb188..461921f74095 100644
---- a/pkgs/applications/misc/xmobar/default.nix
-+++ b/pkgs/applications/misc/xmobar/default.nix
-@@ -3,13 +3,13 @@
- { cabal, alsaCore, alsaMixer, dbus, filepath, hinotify, HTTP
- , libmpd, libXrandr, mtl, parsec, regexCompat, stm, time
- , timezoneOlson, timezoneSeries, utf8String, wirelesstools, X11
--, X11Xft
-+, X11Xft, libXpm
- }:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8a47bd66dd28..2b3dba7bf619 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2694,6 +2694,19 @@ let
  
- cabal.mkDerivation (self: {
-   pname = "xmobar";
--  version = "0.21";
--  sha256 = "1h0gsb808zm4j4kmw7fl4339wllc16ldy1ki96l8w3fvj30bcxpm";
-+  version = "0.22";
-+  sha256 = "158q2mcdn58jjli3wh3zlcjchrzz9krdgvx39n8qdl6a9pgmf8bd";
-   isLibrary = false;
-   isExecutable = true;
-   buildDepends = [
-@@ -17,7 +17,7 @@ cabal.mkDerivation (self: {
-     regexCompat stm time timezoneOlson timezoneSeries utf8String X11
-     X11Xft
-   ];
--  extraLibraries = [ libXrandr wirelesstools ];
-+  extraLibraries = [ libXrandr wirelesstools libXpm ];
-   configureFlags = "-fall_extensions";
-   meta = {
-     homepage = "http://xmobar.org";
+   xmltv = callPackage ../tools/misc/xmltv { };
+ 
++  xmobar = let haskellPackagesExt = haskellPackages.override {
++      extension = self : super : {
++        # We need to disable tests unfortunately because doctest
++        # does not work with transformers-overrides, because it
++        # uses the GHC API.
++        cabal = super.cabal.override { enableCheckPhase = false; };
++
++        transformers = self.transformers_0_4_1_0;
++        mtl = self.mtl_2_2_1;
++      };
++    };
++    in haskellPackagesExt.callPackage ../applications/misc/xmobar {};
++
+   xmpppy = builderDefsPackage (import ../development/python-modules/xmpppy) {
+     inherit python setuptools;
+   };
+diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+index dcf0b33db906..e3c7d3da091c 100644
+--- a/pkgs/top-level/haskell-packages.nix
++++ b/pkgs/top-level/haskell-packages.nix
+@@ -3071,10 +3071,6 @@ self : let callPackage = x : y : modifyPrio (newScope self x y); in
+ 
+   xlsx = callPackage ../development/libraries/haskell/xlsx {};
+ 
+-  xmobar = callPackage ../applications/misc/xmobar {
+-    libmpd = self.libmpd_0_8_0_5;
+-  };
+-
+   xmonad = callPackage ../applications/window-managers/xmonad {};
+ 
+   xmonadContrib = callPackage ../applications/window-managers/xmonad/xmonad-contrib.nix {};
