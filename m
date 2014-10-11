@@ -1,15 +1,15 @@
-From: "aristidb" <aristidb@users.noreply.github.com>
+From: "madjar" <madjar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] udisks: update from 1.0.4 to 1.0.5
-Date: Sat, 11 Oct 2014 12:06:16 +0000
-Message-ID: <4402.merged.1413029176@nixpkgs.nixlore.dev>
-In-Reply-To: <4402@nixpkgs.nixlore.dev>
-References: <4402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] kde-frameworks-5.3.0 / plasma-5.0.2
+Date: Sat, 11 Oct 2014 12:16:12 +0000
+Message-ID: <4459.c58747662@nixpkgs.nixlore.dev>
+In-Reply-To: <4459@nixpkgs.nixlore.dev>
+References: <4459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4402
-X-GitHub-Login: aristidb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4459#issuecomment-58747662
+X-GitHub-Login: madjar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc484f31d21677834028702640218cff8bfb173b.
+Cool! Anything specific we can do to help?
