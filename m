@@ -1,59 +1,65 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] smplayer: update from 14.3.0 to 14.9.0
-Date: Sat, 11 Oct 2014 10:00:10 +0000
-Message-ID: <4471.patch.826572a9e369@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] smtube: new package
+Date: Sat, 11 Oct 2014 10:00:11 +0000
+Message-ID: <4471.patch.8280d6522e85@nixpkgs.nixlore.dev>
 In-Reply-To: <4471@nixpkgs.nixlore.dev>
 References: <4471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4471/commits/826572a9e369e71ef0d19c11e509be890468a2db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4471/commits/8280d6522e85a755f354bec638357e09d28ebf05
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/smplayer/basegui.cpp.patch | 11 +++++++++++
- pkgs/applications/video/smplayer/default.nix       |  6 ++++--
- 2 files changed, 15 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/applications/video/smplayer/basegui.cpp.patch
+SMTube allows to search, play and download Youtube videos.
 
-diff --git a/pkgs/applications/video/smplayer/basegui.cpp.patch b/pkgs/applications/video/smplayer/basegui.cpp.patch
+Homepage: http://smplayer.sourceforge.net/smtube.php
+---
+ pkgs/applications/video/smtube/default.nix | 23 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/applications/video/smtube/default.nix
+
+diff --git a/pkgs/applications/video/smtube/default.nix b/pkgs/applications/video/smtube/default.nix
 new file mode 100644
-index 000000000000..05664ee96e62
+index 000000000000..d648b5866e04
 --- /dev/null
-+++ b/pkgs/applications/video/smplayer/basegui.cpp.patch
-@@ -0,0 +1,11 @@
-+--- a/src/basegui.cpp	2014-08-20 01:04:51.000000000 +0100
-++++ b/src/basegui.cpp	2014-10-11 10:25:57.561983556 +0100
-+@@ -5235,7 +5235,7 @@
-+ #ifdef YOUTUBE_SUPPORT
-+ void BaseGui::showTubeBrowser() {
-+ 	qDebug("BaseGui::showTubeBrowser");
-+-	QString exec = Paths::appPath() + "/smtube";
-++	QString exec = "smtube";
-+ 	qDebug("BaseGui::showTubeBrowser: '%s'", exec.toUtf8().constData());
-+ 	if (!QProcess::startDetached(exec, QStringList())) {
-+ 		QMessageBox::warning(this, "SMPlayer",
-diff --git a/pkgs/applications/video/smplayer/default.nix b/pkgs/applications/video/smplayer/default.nix
-index 018be742a160..4e4d7a3e4b5b 100644
---- a/pkgs/applications/video/smplayer/default.nix
-+++ b/pkgs/applications/video/smplayer/default.nix
-@@ -1,13 +1,15 @@
- { stdenv, fetchurl, qt4 }:
- 
- stdenv.mkDerivation rec {
--  name = "smplayer-14.3.0";
-+  name = "smplayer-14.9.0";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/smplayer/${name}.tar.bz2";
--    sha256 = "9b8db20043d1528ee5c6054526779e88a172d2c757429bd7095c794d65ecbc18";
-+    sha256 = "04yzgmdj9hm9v7ln49zm2aa1r9mm9q12pym4bvfww7yzsvnx96j2";
-   };
- 
-+  patches = [ ./basegui.cpp.patch ];
++++ b/pkgs/applications/video/smtube/default.nix
+@@ -0,0 +1,23 @@
++{stdenv, fetchurl, qt4}:
 +
-   buildInputs = [ qt4 ];
++stdenv.mkDerivation {
++  name = "smtube-14.8.0";
++  src = fetchurl {
++    url = mirror://sourceforge/smplayer/smtube-14.8.0.tar.bz2;
++    sha256 = "0h0kw4dvdj9sbxp0p6bdib9y8i7854f45lsmrdkykzk6rmgrf1cw";
++  };
++
++  buildInputs = [qt4];
++
++  preConfigure = ''
++    makeFlags="PREFIX=$out"
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Play and download Youtube videos";
++    homepage = http://smplayer.sourceforge.net/smtube.php;
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ vbgl ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8a47bd66dd28..5125b9793af0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9866,6 +9866,8 @@ let
  
-   preConfigure = ''
+   smplayer = callPackage ../applications/video/smplayer { };
+ 
++  smtube = callPackage ../applications/video/smtube {};
++
+   sup = with rubyLibs; callPackage ../applications/networking/mailreaders/sup {
+     ruby = ruby_1_9_3.override {
+       cursesSupport = true;
