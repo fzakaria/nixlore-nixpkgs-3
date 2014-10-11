@@ -1,15 +1,17 @@
-From: "MP2E" <MP2E@users.noreply.github.com>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libgdiplus fails to build
-Date: Sat, 11 Oct 2014 10:17:20 +0000
-Message-ID: <4469.closed.1413022640@nixpkgs.nixlore.dev>
-In-Reply-To: <4469@nixpkgs.nixlore.dev>
-References: <4469@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] New package: jumanji-20140622.
+Date: Sat, 11 Oct 2014 10:19:46 +0000
+Message-ID: <4472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4469
-X-GitHub-Login: MP2E
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4472
+X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Also includes webkitgtk 2.4.6 -> 2.6.0 (cf #4433) and some clean-up.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4472
+base-commit: ef9a3161d74dea8cc087e8d8b23efea32bda15b9
