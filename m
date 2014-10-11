@@ -1,43 +1,55 @@
 From: =?utf-8?q?Lengyel_Bal=C3=A1zs?= <ikervagyok@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] Texlive: updated to version 2014.20140927
-Date: Sat, 11 Oct 2014 18:47:40 +0000
-Message-ID: <4477.patch.d5af33b51970@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] More texlive updates
+Date: Sat, 11 Oct 2014 18:47:41 +0000
+Message-ID: <4477.patch.93706c02fa9b@nixpkgs.nixlore.dev>
 In-Reply-To: <4477@nixpkgs.nixlore.dev>
 References: <4477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4477/commits/d5af33b51970265d0c8874ba46c736840f02b4f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4477/commits/93706c02fa9b00858aec4deeaf23da007cb8782c
 X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/typesetting/tex/texlive/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/tools/typesetting/tex/texlive/context.nix | 7 ++++---
+ pkgs/tools/typesetting/tex/texlive/extra.nix   | 4 ++--
+ 2 files changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
-index beb6a7f3a68c..d333b13c44f4 100644
---- a/pkgs/tools/typesetting/tex/texlive/default.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/default.nix
-@@ -5,16 +5,16 @@ rec {
-     sha256 = "0nh8hfayyf60nm4z8zyclrbc3792c62azgsvrwxnl28iq223200s";
+diff --git a/pkgs/tools/typesetting/tex/texlive/context.nix b/pkgs/tools/typesetting/tex/texlive/context.nix
+index c0c702cd4189..becc2d91dd48 100644
+--- a/pkgs/tools/typesetting/tex/texlive/context.nix
++++ b/pkgs/tools/typesetting/tex/texlive/context.nix
+@@ -1,9 +1,10 @@
+ args: with args;
+ rec {
+-  name = "context-2009.11.26";
++  version = "2014.05.21.20140528";
++  name = "context_${version}";
+   src = fetchurl {
+-    url = mirror://debian/pool/main/c/context/context_2009.11.26.orig.tar.gz;
+-    sha256 = "1qv3h97cyhjyvivs30fz9bqr77j348azagm7ijiyfrclvjjlwav9";
++    url = "mirror://debian/pool/main/c/context/${name}.orig.tar.gz";
++    sha256 = "1d744xrsjyl52x2xbh87k5ad826mzz8yqmhdznrmqrhk3qpjkzic";
    };
  
--  texmfVersion = "2014.20140821";
-+  texmfVersion = "2014.20140927";
-   texmfSrc = fetchurl {
-     url = "mirror://debian/pool/main/t/texlive-base/texlive-base_${texmfVersion}.orig.tar.xz";
--    sha256 = "02qkzlhb381sybs970fgpc94nhx4jm0l3j5pv8z48l11415lvm9b";
-+    sha256 = "1g4nzr9rgmw8i0i82svmkwjy2kvbyrc8jgnk2f3cl2wsx7sfrydy";
+   buildInputs = [texLive];
+diff --git a/pkgs/tools/typesetting/tex/texlive/extra.nix b/pkgs/tools/typesetting/tex/texlive/extra.nix
+index f47fedd927d8..a27410883a50 100644
+--- a/pkgs/tools/typesetting/tex/texlive/extra.nix
++++ b/pkgs/tools/typesetting/tex/texlive/extra.nix
+@@ -1,11 +1,11 @@
+ args: with args;
+ rec {
+   name    = "texlive-extra-2014";
+-  version = "2014.20140821";
++  version = "2014.20140927";
+ 
+   src = fetchurl {
+     url = "mirror://debian/pool/main/t/texlive-extra/texlive-extra_${version}.orig.tar.xz";
+-    sha256 = "1y3w8bgp85s90ng2y5dw9chrrvvdf7ibb6ynss8kycvgc0y4m6b3";
++    sha256 = "0chbl20dh61ld7nq9aiay7hi371l6285c2caqz18br29ifh8jicd";
    };
  
--  langTexmfVersion = "2014.20140821";
-+  langTexmfVersion = "2014.20140927";
-   langTexmfSrc = fetchurl {
-     url = "mirror://debian/pool/main/t/texlive-lang/texlive-lang_${langTexmfVersion}.orig.tar.xz";
--    sha256 = "075avhhhhzw5pbd19q659rn23rws15b5hv7nv0grd93vn3vfwdcy";
-+    sha256 = "1ckm8yra96m44n708dc1kgq4xrzi7ginxpsb73ijbwzbjy1yqzwg";
-   };
- 
-   passthru = { inherit texmfSrc langTexmfSrc; };
+   buildInputs = [texLive xz];
