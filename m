@@ -2,14 +2,14 @@ From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Xmobar 0.22
 Date: Sat, 11 Oct 2014 16:58:07 +0000
-Message-ID: <4473.c58756357@nixpkgs.nixlore.dev>
+Message-ID: <4473.closed.1413046687@nixpkgs.nixlore.dev>
 In-Reply-To: <4473@nixpkgs.nixlore.dev>
 References: <4473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4473#issuecomment-58756357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4473
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged to master.
+Closed without merging.
