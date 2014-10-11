@@ -1,15 +1,19 @@
 From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arduino-core: bump version from 1.0.2 to 1.0.6
-Date: Sat, 11 Oct 2014 20:59:05 +0000
-Message-ID: <4449.c58764325@nixpkgs.nixlore.dev>
-In-Reply-To: <4449@nixpkgs.nixlore.dev>
-References: <4449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] New package: jumanji-20140622.
+Date: Sat, 11 Oct 2014 21:04:16 +0000
+Message-ID: <4472.c58764482@nixpkgs.nixlore.dev>
+In-Reply-To: <4472@nixpkgs.nixlore.dev>
+References: <4472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4449#issuecomment-58764325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4472#issuecomment-58764482
 X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why don't you use a tarball from https://github.com/arduino/Arduino/releases combined with `fetchGithub`? It solves the size problem.
+```
+error: anonymous function at /home/travis/build/NixOS/nixpkgs/pkgs/development/libraries/webkitgtk/default.nix:1:1 called with unexpected argument `libpthreadstubs', at /home/travis/build/NixOS/nixpkgs/lib/customisation.nix:58:12
+```
+
+Please keep clean-ups separate from new content, makes it much easier to read the diff.
