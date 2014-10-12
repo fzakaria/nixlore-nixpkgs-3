@@ -1,15 +1,18 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "sergei-mironov" <sergei-mironov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim: add plugins
-Date: Sun, 12 Oct 2014 16:41:05 +0000
-Message-ID: <4499.c58808736@nixpkgs.nixlore.dev>
-In-Reply-To: <4499@nixpkgs.nixlore.dev>
-References: <4499@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] screen: enable 256 colors
+Date: Sun, 12 Oct 2014 16:49:46 +0000
+Message-ID: <4502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4499#issuecomment-58808736
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4502
+X-GitHub-Login: sergei-mironov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor @peti Ok, I will do everything you've said. But please, help me to automate the sha256 getting.
+The solution to famous screen + xterm/urxvt + 256 colors problem taken from here:
+http://askubuntu.com/questions/87169/using-gnu-screen-with-256-colors
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4502
+base-commit: 525a8505118c3d56351023c5c6b4a8ed690d8ba2
