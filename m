@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "ts468" <ts468@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] logstash service improvements
-Date: Sun, 12 Oct 2014 21:02:52 +0000
-Message-ID: <4392.merged.1413147772@nixpkgs.nixlore.dev>
-In-Reply-To: <4392@nixpkgs.nixlore.dev>
-References: <4392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Make nix-modules available when defining user environments.
+Date: Sun, 12 Oct 2014 22:59:21 +0000
+Message-ID: <4493.c58825821@nixpkgs.nixlore.dev>
+In-Reply-To: <4493@nixpkgs.nixlore.dev>
+References: <4493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4392
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4493#issuecomment-58825821
+X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd0758ab6b1ac3a96e99661f159a62942b31240e.
+@nbp, please let me know if I can be of any help or assistance with that!
