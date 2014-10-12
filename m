@@ -1,25 +1,57 @@
-From: "ts468" <ts468@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Generalize GHC to haskellCompiler in the Haskell infrastrucutre of Nix.
-Date: Sun, 12 Oct 2014 15:20:29 +0000
-Message-ID: <4476.c58804422@nixpkgs.nixlore.dev>
-In-Reply-To: <4476@nixpkgs.nixlore.dev>
-References: <4476@nixpkgs.nixlore.dev>
+Subject: nix-shell: multiple matplotlib backends are broken
+Date: Sun, 12 Oct 2014 15:22:15 +0000
+Message-ID: <4500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4476#issuecomment-58804422
-X-GitHub-Login: ts468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4500
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti, thank you so much for your help and your patience! I'm really trying to think of a way to provide a minimally intrusive patch, but at the same time I don't want to duplicate haskell-defaults.nix and especially not haskell-packages.nix.
+Using the following default.nix:
+```
+{ plotBackend ? "GTK3Cairo", pkgs ? (import <nixpkgs> { }) }:
 
-That current patch is just defining the changes to the current code base that I would need to provide a concrete use case.
+with pkgs;
+with pkgs.lib;
 
-I think there are two things we have to distinguish in the use case that will follow.
-The one thing are the changes related to the new wrapper around GHC, that is ghc/wrapper.nix and ghc/with-packages.nix. With the changes suggested in that PR it would be possible to have the current and the new wrapper/with-packages at the same time, and only activate the new wrapper/with-packages step by step for more GHC versions.
+python27Packages.buildPythonPackage rec {
 
-The other thing is integrating Haste/GHCJS. Based on the current PR, Haste/GHCJS can be more or less handled like an additional version of GHC. E.g. Haste would provide its own wrapper.nix/with-packages.nix/cabal.nix, but would work on the Haskell packages in haskell-packages.nix the same way as GHC does.
+  name = "b0rked-matplotlib";
 
-So I don't really know what to do. I can provide a patch that only hooks into pkgs/top-level/all-packages.nix, but duplicates haskell-packages.nix and haskell-defaults.nix. Or to provide a use case, I can merge the current PR together with the new GHC wrapper or the Haste integration, more or less resulting in one of the earlier PR that were closed already due to their size.
-The only third option I see so far would be to work through one patch at a time. What do you think? Which one do you prefer?
+  src = ./.;
+
+  buildDepends = [
+    python27Packages.matplotlib
+    python27Packages.pygobject3
+    python27Packages.wxPython
+    pygobject3
+  ];
+
+  buildTools = [ python27 ];
+
+  shellHook = ''
+    export PATH=${concatMapStrings (tool: "${tool}/bin:" ) buildTools}$PATH
+    export PYTHONPATH=${concatMapStrings (dep: "${dep.out}/lib/python2.7/site-packages:") buildDepends}$PYTHONPATH
+    ${busybox}/bin/clear
+    cat > ploterr.py <<PY
+    import matplotlib
+    matplotlib.use('${plotBackend}')
+    import matplotlib.pylab as pl
+    PY
+    python2.7 ploterr.py
+
+ '';
+
+}
+```
+And calling `nix-shell` gives you:
+```
+ImportError: Gtk3 backend requires the GObject introspection bindings for Gtk 3 to be installed.
+```
+Only calling with `nix-shell --argstr plotBackend "WX"` results in a working shell. The GTK3Cairo is just one example, I've fiddled around with the lot of them and only WX gives me a plot.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/4500
