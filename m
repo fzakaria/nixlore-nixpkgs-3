@@ -1,15 +1,15 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnome-pomodoro: use fetchgit to be more stable
-Date: Sun, 12 Oct 2014 19:15:34 +0000
-Message-ID: <4497.c58817538@nixpkgs.nixlore.dev>
-In-Reply-To: <4497@nixpkgs.nixlore.dev>
-References: <4497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] change md5sum to sha256sum for a few packages
+Date: Sun, 12 Oct 2014 19:45:04 +0000
+Message-ID: <4498.c58819289@nixpkgs.nixlore.dev>
+In-Reply-To: <4498@nixpkgs.nixlore.dev>
+References: <4498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4497#issuecomment-58817538
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4498#issuecomment-58819289
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems Travis fails to fetch it still claiming different hash.
+Thanks to you for tacking this task!
