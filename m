@@ -1,15 +1,15 @@
-From: "aristidb" <aristidb@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] locate: Use systemd timer instead of cron
-Date: Thu, 09 Oct 2014 18:23:54 +0000
-Message-ID: <2758.closed.1412879034@nixpkgs.nixlore.dev>
-In-Reply-To: <2758@nixpkgs.nixlore.dev>
-References: <2758@nixpkgs.nixlore.dev>
+Subject: Re: CMake complains with "sh: ps: command not found" in Nix on darwin
+Date: Sun, 12 Oct 2014 15:04:27 +0000
+Message-ID: <2561.c58803576@nixpkgs.nixlore.dev>
+In-Reply-To: <2561@nixpkgs.nixlore.dev>
+References: <2561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2758
-X-GitHub-Login: aristidb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2561#issuecomment-58803576
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+`ps` isn't actually in `coreutils`.
