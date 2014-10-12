@@ -1,17 +1,29 @@
-From: "FlorentBecker" <FlorentBecker@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Optcomp (and probably other camlp4 users) does not compile with ocaml 4.02
-Date: Sun, 12 Oct 2014 13:14:18 +0000
-Message-ID: <4398.c58797786@nixpkgs.nixlore.dev>
-In-Reply-To: <4398@nixpkgs.nixlore.dev>
-References: <4398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Make nix-modules available when defining user environments.
+Date: Sun, 12 Oct 2014 13:14:49 +0000
+Message-ID: <4493.c58797817@nixpkgs.nixlore.dev>
+In-Reply-To: <4493@nixpkgs.nixlore.dev>
+References: <4493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4398#issuecomment-58797786
-X-GitHub-Login: FlorentBecker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4493#issuecomment-58797817
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See http://caml.inria.fr/mantis/view.php?id=6605
+What's the problem in doing imports = [ my-module-list.nix ]; instead ?
 
-We will probably need a temporary solution. Is it doable to have a "caml+camlp4" derivation by copying caml and camlp4's files in a common place, and patchelfing them to refer to that common place?
+On Sun, Oct 12, 2014 at 3:11 PM, Aristid Breitkreuz <
+notifications@github.com> wrote:
+
+> I think it would be better if there was an actual usage, to estimate how
+> close to the right approach this is. ;)
+>
+> —
+> Reply to this email directly or view it on GitHub
+> https://github.com/NixOS/nixpkgs/pull/4493#issuecomment-58797639.
+
+##
+
+www.debian.org - The Universal Operating System
