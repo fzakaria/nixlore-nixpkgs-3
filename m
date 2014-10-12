@@ -1,52 +1,61 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] why3: update from 0.83 to 0.85
-Date: Sun, 12 Oct 2014 00:07:01 +0000
-Message-ID: <4481.patch.d8fda64e9f5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] libantlr3c: new derivation
+Date: Sun, 12 Oct 2014 00:07:02 +0000
+Message-ID: <4481.patch.3f461520ff2f@nixpkgs.nixlore.dev>
 In-Reply-To: <4481@nixpkgs.nixlore.dev>
 References: <4481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4481/commits/d8fda64e9f5edb7d3e9d5814c09dc5131a1b7bfa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4481/commits/3f461520ff2f966eb02a03679ee568297d0a2cf1
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/why3/default.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+libantlr3c is the C runtime library of ANTLR v3
 
-diff --git a/pkgs/applications/science/logic/why3/default.nix b/pkgs/applications/science/logic/why3/default.nix
-index 71ff1cc7fb47..70149522393a 100644
---- a/pkgs/applications/science/logic/why3/default.nix
-+++ b/pkgs/applications/science/logic/why3/default.nix
-@@ -2,21 +2,21 @@
- 
- stdenv.mkDerivation rec {
-   name    = "why3-${version}";
--  version = "0.83";
-+  version = "0.85";
- 
-   src = fetchurl {
--    url    = "https://gforge.inria.fr/frs/download.php/33490/${name}.tar.gz";
--    sha256 = "1jcs5vj91ppbgh4q4hch89b63wgakjhg35pm3r4jwhp377lnggya";
-+    url    = "https://gforge.inria.fr/frs/download.php/34074/why3-0.85.tar.gz";
-+    sha256 = "0sj1pd50lqvnvyss1f8ysgigdi64s91rrpdrmp7crmcy1npa8apf";
-   };
- 
-   buildInputs = with ocamlPackages;
-     [ coq ocaml findlib lablgtk ocamlgraph zarith ];
- 
--  meta = {
--    description = "why is a software verification platform";
+Homepage: http://www.antlr3.org/
+---
+ .../libraries/libantlr3c/default.nix          | 19 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 21 insertions(+)
+ create mode 100644 pkgs/development/libraries/libantlr3c/default.nix
+
+diff --git a/pkgs/development/libraries/libantlr3c/default.nix b/pkgs/development/libraries/libantlr3c/default.nix
+new file mode 100644
+index 000000000000..5f0b1ccd18ec
+--- /dev/null
++++ b/pkgs/development/libraries/libantlr3c/default.nix
+@@ -0,0 +1,19 @@
++{stdenv, fetchurl}:
++
++stdenv.mkDerivation {
++  name = "libantlr3c-3.4";
++  src = fetchurl {
++    url = http://www.antlr3.org/download/C/libantlr3c-3.4.tar.gz;
++    sha256 ="0lpbnb4dq4azmsvlhp6khq1gy42kyqyjv8gww74g5lm2y6blm4fa";
++  };
++
++  configureFlags = if stdenv.is64bit then "--enable-64bit" else "";
++
 +  meta = with stdenv.lib; {
-+    description = "A platform for deductive program verification";
-     homepage    = "http://why3.lri.fr/";
--    license     = stdenv.lib.licenses.lgpl21;
--    platforms   = stdenv.lib.platforms.linux;
--    maintainers = [ stdenv.lib.maintainers.thoughtpolice ];
-+    license     = licenses.lgpl21;
-+    platforms   = platforms.unix;
-+    maintainers = with maintainers; [ thoughtpolice vbgl ];
++    description = "C runtime libraries of ANTLR v3";
++    homepage = http://www.antlr3.org/;
++    license = licenses.bsd3;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ vbgl ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d9dafc964e35..b03520603c92 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5411,6 +5411,8 @@ let
+     usePulseAudio = config.pulseaudio or true;
    };
- }
+ 
++  libantlr3c = callPackage ../development/libraries/libantlr3c {};
++
+   libarchive = callPackage ../development/libraries/libarchive { };
+ 
+   libass = callPackage ../development/libraries/libass { };
