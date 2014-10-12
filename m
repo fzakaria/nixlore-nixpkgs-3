@@ -1,21 +1,21 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim: add plugins
-Date: Sun, 12 Oct 2014 20:48:11 +0000
-Message-ID: <4499.c58821890@nixpkgs.nixlore.dev>
-In-Reply-To: <4499@nixpkgs.nixlore.dev>
-References: <4499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Make nix-modules available when defining user environments.
+Date: Sun, 12 Oct 2014 20:57:49 +0000
+Message-ID: <4493.c58822216@nixpkgs.nixlore.dev>
+In-Reply-To: <4493@nixpkgs.nixlore.dev>
+References: <4493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4499#issuecomment-58821890
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4493#issuecomment-58822216
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jagajaga: It seems some of the new plugins still use git hash as version.
+> Especially as there is nixos/modules/programs/..., where similar modules are placed. What would you suggest? Where would be the best place to put the modules under?
 
-I assume there are no release / git tags for these plugins? Since we don't package multiple variants (e.g. stable and bleeding edge), I don't think having "-git" in package name is needed. (And if it did, "git" should be part of the package attrname too.)
+I will look at it next week, ...
 
-Speaking of package attrnames, they should have dashes instead of camelCase, to match package name. (Yes, there are offenders already in nixpkgs, but we're trying to clean up.)
+We should move these out-side and make sure that we have default modules for user-profiles such as we can produce user-activation scripts, which can be sourced within shell configurations.
 
-Note that simpleDerivation does not add any prefix to plugin names. So that, for example, the "rust-..." thing being added here will be named "rust-..." in nix-env too. Until we add something like `namePrefix ? "vimplugin"` in simpleDerivation, plugins should add a prefix themself.
+Then these configurations would be used for both NixOS and Nixpkgs user configurations.
