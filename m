@@ -1,17 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "ellis" <ellis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] New package: lxqt 0.7
-Date: Mon, 13 Oct 2014 18:41:36 +0000
-Message-ID: <4347.c58935988@nixpkgs.nixlore.dev>
+Date: Mon, 13 Oct 2014 18:54:02 +0000
+Message-ID: <4347.c58937674@nixpkgs.nixlore.dev>
 In-Reply-To: <4347@nixpkgs.nixlore.dev>
 References: <4347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4347#issuecomment-58935988
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4347#issuecomment-58937674
+X-GitHub-Login: ellis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ellis: Having dependencies between patches isn't a bad thing. Just order the qt patch before the lxqt patch.
-
-Is the qt patch a fix for our qt in general or workaround needed only for lxqt? IOW, is it something that should be applied anyways, whether or not lxqt gets merged? If it falls into the first category it should definitely be a separate commit (separate logical changes).
+@bjornfor: Yes, it's a general patch -- currently, any Qt application that uses QSettings won't find the global settings files, and this patch fixes that (even better would be to fix QSettings).  Ok, I'll submit a patch for the qt package in the next few days.
