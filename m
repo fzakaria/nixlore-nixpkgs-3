@@ -1,15 +1,19 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "jgeerds" <jgeerds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] logstash service: make log verbosity configurable.
-Date: Mon, 13 Oct 2014 19:52:25 +0000
-Message-ID: <4506.c58945272@nixpkgs.nixlore.dev>
-In-Reply-To: <4506@nixpkgs.nixlore.dev>
-References: <4506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive: Update to latest release 2014.20140927
+Date: Mon, 13 Oct 2014 20:13:03 +0000
+Message-ID: <4507.c58947941@nixpkgs.nixlore.dev>
+In-Reply-To: <4507@nixpkgs.nixlore.dev>
+References: <4507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4506#issuecomment-58945272
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4507#issuecomment-58947941
+X-GitHub-Login: jgeerds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've tested that the new `logLevel` option works. @offlinehacker would you mind taking a look at this, please?
+I think we should remove `pidginlatex` (not `pidginlatexSF`). There is no successful hydra build available.
+
+Maybe we could also rename `pidginlatexSF` to `pidginlatex`? If I understand this correctly `SF` just mean sourceforge
+
+CC: @edolstra @Phreedom
