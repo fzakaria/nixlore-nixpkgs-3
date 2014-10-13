@@ -1,15 +1,17 @@
-From: "ts468" <ts468@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Make nix-modules available when defining user environments.
-Date: Sun, 12 Oct 2014 22:59:21 +0000
-Message-ID: <4493.c58825821@nixpkgs.nixlore.dev>
-In-Reply-To: <4493@nixpkgs.nixlore.dev>
-References: <4493@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Adds Tagaini Jisho
+Date: Mon, 13 Oct 2014 07:14:36 +0000
+Message-ID: <4503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4493#issuecomment-58825821
-X-GitHub-Login: ts468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4503
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nbp, please let me know if I can be of any help or assistance with that!
+[Tagaini Jisho](http://www.tagaini.net/) is a free, open-source Japanese dictionary and kanji lookup tool.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4503
+base-commit: dd0758ab6b1ac3a96e99661f159a62942b31240e
