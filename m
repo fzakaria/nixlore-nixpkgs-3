@@ -1,19 +1,17 @@
-From: "MP2E" <MP2E@users.noreply.github.com>
+From: "ellis" <ellis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Replaced retroarchBare with retroarchBareMaster, added a few new cores
-Date: Tue, 14 Oct 2014 18:50:15 +0000
-Message-ID: <4448.c59096350@nixpkgs.nixlore.dev>
-In-Reply-To: <4448@nixpkgs.nixlore.dev>
-References: <4448@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Make QSettings use /run/current-system/sw/etc/xdg instead of /etc/xdg for global settings
+Date: Tue, 14 Oct 2014 19:00:49 +0000
+Message-ID: <4526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4448#issuecomment-59096350
-X-GitHub-Login: MP2E
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4526
+X-GitHub-Login: ellis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Strange, nestopia works for me. I'll ask in #retroarch and see if I can't figure something out, QuickNES definitely needs fixing and I will address that soon.
+This is necessary due to an acknowledged deficiency in QSettings (https://bugreports.qt-project.org/browse/QTBUG-34919)
 
-I think I'm going to wait on adding the new cores until after this PR stabilizes a bit, but if I figure out the issue quickly I may go ahead and put them in.
-
-This time, I'll be a bit more careful about testing!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4526
+base-commit: f9fddf1e78e48f1810a1ac60431adc17ffc62700
