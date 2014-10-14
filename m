@@ -1,26 +1,15 @@
-From: "ibeex" <ibeex@users.noreply.github.com>
+From: "kragniz" <kragniz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libpcap fails build on Darwin
-Date: Tue, 14 Oct 2014 10:50:53 +0000
-Message-ID: <4515@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add simulator for autonomous sailing boats
+Date: Tue, 14 Oct 2014 11:06:22 +0000
+Message-ID: <4516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4515
-X-GitHub-Login: ibeex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4516
+X-GitHub-Login: kragniz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-building pcap-linux.o
-gcc -fno-common -arch x86_64 -arch i386 -I.  -DHAVE_CONFIG_H  -D_U_="__attribute__((unused))" -g -O2 -c ./pcap-linux.c
-./pcap-linux.c:137:22: fatal error: linux/if.h: No such file or directory
- #include <linux/if.h>
-                      ^
-compilation terminated.
-make: *** [pcap-linux.o] Error 1
-builder for ‘/nix/store/0vkmb47mya5r77afjgjwqjdnn07dgy25-libpcap-1.5.3.drv’ failed with exit code 2
-error: build of ‘/nix/store/0vkmb47mya5r77afjgjwqjdnn07dgy25-libpcap-1.5.3.drv’ failed
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/4515
+GitHub: https://github.com/NixOS/nixpkgs/pull/4516
+base-commit: 249f9eee563bc993e4ad46b0b76786795c9c67a7
