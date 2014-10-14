@@ -1,15 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Darwin: aspell doesn't work
-Date: Tue, 14 Oct 2014 13:38:39 +0000
-Message-ID: <4521.c59044279@nixpkgs.nixlore.dev>
-In-Reply-To: <4521@nixpkgs.nixlore.dev>
-References: <4521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strongswan: enable charon-cmd
+Date: Tue, 14 Oct 2014 13:58:13 +0000
+Message-ID: <4512.merged.1413295093@nixpkgs.nixlore.dev>
+In-Reply-To: <4512@nixpkgs.nixlore.dev>
+References: <4512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4521#issuecomment-59044279
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4512
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's normal. We could change the builder to grep out this message but then you wouldn't know something wasn't stripped that you would expect to be stripped. Right?
+Merged into master as 8799219f1e60dd9b0d05155409c27fa2bd39ca2d.
