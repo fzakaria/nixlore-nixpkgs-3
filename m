@@ -1,16 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Optcomp (and probably other camlp4 users) does not compile with ocaml 4.02
-Date: Tue, 14 Oct 2014 18:01:19 +0000
-Message-ID: <4398.c59088832@nixpkgs.nixlore.dev>
-In-Reply-To: <4398@nixpkgs.nixlore.dev>
-References: <4398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Generalize GHC to haskellCompiler in the Haskell infrastrucutre of Nix.
+Date: Tue, 14 Oct 2014 18:38:22 +0000
+Message-ID: <4476.c59094552@nixpkgs.nixlore.dev>
+In-Reply-To: <4476@nixpkgs.nixlore.dev>
+References: <4476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4398#issuecomment-59088832
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4476#issuecomment-59094552
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok. A temporary ocaml-4.02 including camlp4 makes sense.
-OCaml 4.02.1 has just been released. It looks like a good opportunity to update the ocaml 4.02 derivation and include in it camlp4.
+@ts468 I've been working on getting ghcjs into nixpkgs, and have had some trouble trying to generalize the wrappers and such. I'll take a look at this and see if I can draw some inspiration from it - in which case, perhaps I can provide the example use case that @peti would like to see. Thanks!
