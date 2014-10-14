@@ -1,37 +1,33 @@
 From: "Florent Becker" <florent.becker@ens-lyon.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] Update eliom to 4.1.0
-Date: Tue, 14 Oct 2014 11:21:07 +0000
-Message-ID: <4517.patch.bd8ce96ccbe6@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] Make uutf a *propagated*BuildInput of ocamlPackages.tyxml
+Date: Tue, 14 Oct 2014 11:21:08 +0000
+Message-ID: <4517.patch.407c762f18e1@nixpkgs.nixlore.dev>
 In-Reply-To: <4517@nixpkgs.nixlore.dev>
 References: <4517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4517/commits/bd8ce96ccbe66dac5fc5dd376556cd9515dace7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4517/commits/407c762f18e187d339c2936e592d2d1de6c5e53b
 X-GitHub-Login: FlorentBecker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/eliom/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/tyxml/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/ocaml-modules/eliom/default.nix b/pkgs/development/ocaml-modules/eliom/default.nix
-index 8a7045e263ad..5fe86a92d0db 100644
---- a/pkgs/development/ocaml-modules/eliom/default.nix
-+++ b/pkgs/development/ocaml-modules/eliom/default.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/development/ocaml-modules/tyxml/default.nix b/pkgs/development/ocaml-modules/tyxml/default.nix
+index 2222af8d181c..77cf0638255f 100644
+--- a/pkgs/development/ocaml-modules/tyxml/default.nix
++++ b/pkgs/development/ocaml-modules/tyxml/default.nix
+@@ -8,7 +8,9 @@ stdenv.mkDerivation {
+     sha256 = "0r1hj8qy91i48nd7wj0x2dqrgspqrry5awraxl4pl10vh0mn6pk7";
+     };
  
- stdenv.mkDerivation
- {
--  name = "eliom-4.0.0";
-+  name = "eliom-4.1.0";
+-  buildInputs = [ocaml findlib ocaml_oasis camlp4 uutf];
++  buildInputs = [ocaml findlib ocaml_oasis camlp4];
++
++  propagatedBuildInputs = [uutf];
  
-   src = fetchurl {
--    url = https://github.com/ocsigen/eliom/archive/4.0.0.tar.gz;
--    sha256 = "1xf2l6lvngxzwaw6lvr6sgi48rz0wxg65q9lz4jzqjarkp0sx206";
-+    url = https://github.com/ocsigen/eliom/archive/4.1.0.tar.gz;
-+    sha256 = "10v7mrq3zsbxdlg8k8xif777mbvcdpabvnd1g7p2yqivr7f1qm24";
-   };
+   createFindlibDestdir = true;
  
-   buildInputs = [ocaml which ocsigen_server findlib ocsigen_deriving
