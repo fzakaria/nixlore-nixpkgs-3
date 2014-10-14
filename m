@@ -1,15 +1,18 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "ts468" <ts468@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strongswan: enable charon-cmd
-Date: Tue, 14 Oct 2014 13:58:13 +0000
-Message-ID: <4512.merged.1413295093@nixpkgs.nixlore.dev>
-In-Reply-To: <4512@nixpkgs.nixlore.dev>
-References: <4512@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add package: trustedGrub
+Date: Tue, 14 Oct 2014 14:10:02 +0000
+Message-ID: <4522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4512
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4522
+X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8799219f1e60dd9b0d05155409c27fa2bd39ca2d.
+Legacy GRUB bootloader with "Trusted Computing Group" extension.
+It is a version of TrustedGRUB that I updated with patches from OpenSUSE and from Legacy GRUB.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4522
+base-commit: 71c34a45e18daa0d09b471fa616613ce6ec2c397
