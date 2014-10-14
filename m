@@ -1,15 +1,15 @@
-From: "ts468" <ts468@users.noreply.github.com>
+From: "bosu" <bosu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Generalize GHC to haskellCompiler in the Haskell infrastrucutre of Nix.
-Date: Tue, 14 Oct 2014 19:28:56 +0000
-Message-ID: <4476.c59102150@nixpkgs.nixlore.dev>
-In-Reply-To: <4476@nixpkgs.nixlore.dev>
-References: <4476@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] haskell: Add state-plus, test-simple packages
+Date: Tue, 14 Oct 2014 20:30:37 +0000
+Message-ID: <4527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4476#issuecomment-59102150
-X-GitHub-Login: ts468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4527
+X-GitHub-Login: bosu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cstrahan, please let me know if I can help you with the integration of ghcjs. It would be great if we could find a common approach of handling the different Haskell compilers!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4527
+base-commit: b9b193e4a37b272011c3280bc3dfde1b41910884
