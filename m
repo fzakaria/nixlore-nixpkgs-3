@@ -1,45 +1,57 @@
 From: "Florent Becker" <florent.becker@ens-lyon.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] Adapt the derivation for the update of eliom to 4.1
-Date: Tue, 14 Oct 2014 11:21:10 +0000
-Message-ID: <4517.patch.cfeb42b8eb61@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] Use opam to actually install eliom
+Date: Tue, 14 Oct 2014 11:21:11 +0000
+Message-ID: <4517.patch.8c9bbe00ac67@nixpkgs.nixlore.dev>
 In-Reply-To: <4517@nixpkgs.nixlore.dev>
 References: <4517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4517/commits/cfeb42b8eb61bb016741bc06885662c35af287d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4517/commits/8c9bbe00ac67a17a4b7801a38a5df90ca47cab70
 X-GitHub-Login: FlorentBecker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/eliom/default.nix | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+ .../ocaml-modules/eliom/default.nix            | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/ocaml-modules/eliom/default.nix b/pkgs/development/ocaml-modules/eliom/default.nix
-index 5fe86a92d0db..2e23a5fa86d2 100644
+index 2e23a5fa86d2..9f0427738f71 100644
 --- a/pkgs/development/ocaml-modules/eliom/default.nix
 +++ b/pkgs/development/ocaml-modules/eliom/default.nix
-@@ -1,6 +1,7 @@
+@@ -1,11 +1,13 @@
  { stdenv, fetchurl, ocaml, findlib, which, ocsigen_server, ocsigen_deriving,
    js_of_ocaml, ocaml_react, ocaml_lwt, calendar, cryptokit, tyxml,
--  ocaml_ipaddr, ocamlnet, ocaml_ssl, ocaml_pcre, ocaml_optcomp}:
-+  ocaml_ipaddr, ocamlnet, ocaml_ssl, ocaml_pcre, ocaml_optcomp,
-+  reactivedata}:
+   ocaml_ipaddr, ocamlnet, ocaml_ssl, ocaml_pcre, ocaml_optcomp,
+-  reactivedata}:
++  reactivedata, opam}:
  
- stdenv.mkDerivation
+-stdenv.mkDerivation
++stdenv.mkDerivation rec
  {
-@@ -14,12 +15,7 @@ stdenv.mkDerivation
-   buildInputs = [ocaml which ocsigen_server findlib ocsigen_deriving
-                  js_of_ocaml ocaml_react ocaml_lwt calendar
-                  cryptokit tyxml ocaml_ipaddr ocamlnet ocaml_ssl
--                 ocaml_pcre ocaml_optcomp];
--
--  preConfigure =
--  ''chmod a+x configure
--    sed s/deriving-ocsigen/deriving/g -i configure
--  '';
-+                 ocaml_pcre ocaml_optcomp reactivedata];
+-  name = "eliom-4.1.0";
++  pname = "eliom";
++  version = "4.1.0";
++  name = "${pname}-${version}";
  
-   configureFlags = "--root $(out) --prefix /";
+   src = fetchurl {
+     url = https://github.com/ocsigen/eliom/archive/4.1.0.tar.gz;
+@@ -17,9 +19,15 @@ stdenv.mkDerivation
+                  cryptokit tyxml ocaml_ipaddr ocamlnet ocaml_ssl
+                  ocaml_pcre ocaml_optcomp reactivedata];
+ 
+-  configureFlags = "--root $(out) --prefix /";
+-
+   dontAddPrefix = true;  
++  
++  installPhase =
++  let ocamlVersion = (builtins.parseDrvName (ocaml.name)).version;
++  in
++  ''opam-installer --script --prefix=$out ${pname}.install > install.sh
++    sh install.sh
++    ln -s $out/lib/${pname} $out/lib/ocaml/${ocamlVersion}/site-lib/
++  '';
+ 
+   createFindlibDestdir = true;
  
