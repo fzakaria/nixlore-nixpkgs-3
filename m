@@ -1,31 +1,46 @@
 From: "Florent Becker" <florent.becker@ens-lyon.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] add version number to the name of the js_of_ocaml package
-Date: Tue, 14 Oct 2014 11:21:05 +0000
-Message-ID: <4517.patch.bb2a9941e52b@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] Updgrade ocsigen-server to 2.5
+Date: Tue, 14 Oct 2014 11:21:06 +0000
+Message-ID: <4517.patch.cf5e915bde17@nixpkgs.nixlore.dev>
 In-Reply-To: <4517@nixpkgs.nixlore.dev>
 References: <4517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4517/commits/bb2a9941e52b97a1be5c52a106b2b84fa3d40254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4517/commits/cf5e915bde178ed517450ce6719333b7a5386bc5
 X-GitHub-Login: FlorentBecker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/ocaml/js_of_ocaml/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../ocaml-modules/ocsigen-server/default.nix       | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/tools/ocaml/js_of_ocaml/default.nix b/pkgs/development/tools/ocaml/js_of_ocaml/default.nix
-index 10f00c4e5427..4443d2d53408 100644
---- a/pkgs/development/tools/ocaml/js_of_ocaml/default.nix
-+++ b/pkgs/development/tools/ocaml/js_of_ocaml/default.nix
-@@ -2,7 +2,7 @@
-  cmdliner}:
+diff --git a/pkgs/development/ocaml-modules/ocsigen-server/default.nix b/pkgs/development/ocaml-modules/ocsigen-server/default.nix
+index e33d40373796..d5c066ae2aa0 100644
+--- a/pkgs/development/ocaml-modules/ocsigen-server/default.nix
++++ b/pkgs/development/ocaml-modules/ocsigen-server/default.nix
+@@ -1,14 +1,18 @@
+-{stdenv, fetchurl, ocaml, findlib, which, ocaml_react, ocaml_ssl, ocaml_lwt, ocamlnet, ocaml_pcre, cryptokit, tyxml, ocaml_ipaddr, zlib, libev, openssl, ocaml_sqlite3, tree}:
++{stdenv, fetchurl, ocaml, findlib, which, ocaml_react, ocaml_ssl,
++ocaml_lwt, ocamlnet, ocaml_pcre, cryptokit, tyxml, ocaml_ipaddr, zlib,
++libev, openssl, ocaml_sqlite3, tree, uutf}:
  
  stdenv.mkDerivation {
--  name = "js_of_ocaml";
-+  name = "js_of_ocaml-2.5";
+-  name = "ocsigenserver-2.4.0";
++  name = "ocsigenserver-2.5";
+   
    src = fetchurl {
-     url = https://github.com/ocsigen/js_of_ocaml/archive/2.5.tar.gz;
-     sha256 = "1prm08nf8szmd3p13ysb0yx1cy6lr671bnwsp25iny8hfbs39sjv";
+-    url = https://github.com/ocsigen/ocsigenserver/archive/2.4.0.tar.gz;
+-    sha256 = "1fjj8g6ivyfsa0446w77rjihhbw0gh5pgx7brywql2shk999riby";
++    url = https://github.com/ocsigen/ocsigenserver/archive/2.5.tar.gz;
++    sha256 = "0ayzlzjwg199va4sclsldlcp0dnwdj45ahhg9ckb51m28c2pw46r";
+   };
+ 
+-  buildInputs = [ocaml which findlib ocaml_react ocaml_ssl ocaml_lwt ocamlnet ocaml_pcre cryptokit tyxml ocaml_ipaddr zlib libev openssl ocaml_sqlite3 tree];
++  buildInputs = [ocaml which findlib ocaml_react ocaml_ssl ocaml_lwt
++  ocamlnet ocaml_pcre cryptokit tyxml ocaml_ipaddr zlib libev openssl
++  ocaml_sqlite3 tree uutf];
+ 
+   configureFlags = "--root $(out) --prefix /";
+ 
