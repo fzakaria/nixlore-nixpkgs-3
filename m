@@ -1,15 +1,18 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Make nix-modules available when defining user environments.
-Date: Tue, 14 Oct 2014 05:41:13 +0000
-Message-ID: <4493.c58992791@nixpkgs.nixlore.dev>
-In-Reply-To: <4493@nixpkgs.nixlore.dev>
-References: <4493@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] webkitgtk_2_6: new version 2.6.1
+Date: Tue, 14 Oct 2014 06:56:41 +0000
+Message-ID: <4511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4493#issuecomment-58992791
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4511
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't configuration modules and an overloaded NIX_PATH provide the same functionality as this PR, i.e. adding something like `NIX_PATH="myuserdefaults=$MY_USER_DEFAULT_NIX_PATH:$NIX_PATH" nix-env -iA attr`?
+just introduce new version 2.6.1 with webkitgtk_2_6
+(avoid mass-rebuild for gnome3 packages)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4511
+base-commit: 5badd8445e27721e20758c011345780bb9129251
