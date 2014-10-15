@@ -1,15 +1,15 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update firefox-bin to 33.0
-Date: Wed, 15 Oct 2014 14:02:20 +0000
-Message-ID: <4540.c59209545@nixpkgs.nixlore.dev>
-In-Reply-To: <4540@nixpkgs.nixlore.dev>
-References: <4540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim: add plugins
+Date: Wed, 15 Oct 2014 14:27:20 +0000
+Message-ID: <4499.c59213418@nixpkgs.nixlore.dev>
+In-Reply-To: <4499@nixpkgs.nixlore.dev>
+References: <4499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4540#issuecomment-59209545
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4499#issuecomment-59213418
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now we use sha1 hashes provided by Mozilla, so that downloading sources is no longer required to update the Nix expression.
+@bjornfor didn't get what you mean. `Can you do the cleanup in a separate commit, preserving old attributes for backward compatibility, like command_T = command-t; # added YYYY-MM-DD? And then "add plugins"?`
