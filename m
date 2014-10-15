@@ -1,76 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Make nix-modules available when defining user environments.
-Date: Wed, 15 Oct 2014 08:15:48 +0000
-Message-ID: <4493.c59171921@nixpkgs.nixlore.dev>
-In-Reply-To: <4493@nixpkgs.nixlore.dev>
-References: <4493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/96] webkitgtk: 2.4.6 -> 2.6.0
+Date: Wed, 15 Oct 2014 08:27:02 +0000
+Message-ID: <4433.c59173085@nixpkgs.nixlore.dev>
+In-Reply-To: <4433@nixpkgs.nixlore.dev>
+References: <4433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4493#issuecomment-59171921
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4433#issuecomment-59173085
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-how about make `config.nix` just really a module, since it requires document anyway?
+Labeled mass-rebuild due to webkitgtk update. A mass rebuild isn't a bad thing, but it does mean we want to be more sure it works.
 
-here I introduce `callPackageModule`, when eval,  combine `config` and `pkg` to get the `drv`, the customized package.
-```
-let
-  pkgs = import <nixpkgs> {};
+@k0ral, @iyzsong, what is the best approach here? Does everything work with the new webkitgtk? NixOS philosophy is to use the latest version except if it causes issues.
 
-  basic = { config, lib, ... }: {
-    options.drv = lib.mkOption {
-      type = lib.types.package;
-    };
-
-    # document ~/.nixpkgs/config.nix here!
-    options.allowUnfree = lib.mkOption {
-      description = "whether to allow install unfree things";
-      type = lib.types.boolean;
-      default = false;
-    };
-  };
-
-  callPackageModule = pkg: (pkgs.lib.evalModules {
-    modules = [ basic pkg pkgs.config ];
-    args = { inherit pkgs; };
-    check = false; # :-
-  }).config.drv;
-
-in {
-  xterm-customized = callPackageModule ./xterm.nix;
-}
-```
-xterm.nix:
-```
-{ config, lib, pkgs, ... }:
-
-with lib; let
-  cfg = config.xterm;
-in {
-  options.xterm = {
-    foreground = mkOption {
-      description = "foreground color";
-      type = types.str;
-      default = "grey";
-      example = "#000000";
-    };
-
-    background = mkOption {
-      description = "background color";
-      type = types.str;
-      default = "black";
-      example = "#ffffff";
-    };
-  };
-
-  config = {
-    drv = pkgs.writeScriptBin "xterm" ''
-      #!${pkgs.stdenv.shell}
-      exec ${pkgs.xterm}/bin/xterm -fg '${cfg.foreground}' -bg '${cfg.background}' "$@"
-    '';
-  };
-}
-```
-related: #4505
+Also, which webkitgtk expression is the preferred one #4511 or #4433 ? :grin:
