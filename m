@@ -1,15 +1,17 @@
-From: "flazz" <flazz@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/0]_new_packages_=E2=80=93_libtomcrypt_and_stoken?=
-Date: Wed, 15 Oct 2014 01:18:00 +0000
-Message-ID: <4534.c59144729@nixpkgs.nixlore.dev>
-In-Reply-To: <4534@nixpkgs.nixlore.dev>
-References: <4534@nixpkgs.nixlore.dev>
+Subject: Re: Recent Haskell updates broke several packages
+Date: Wed, 15 Oct 2014 01:20:38 +0000
+Message-ID: <4533.c59144958@nixpkgs.nixlore.dev>
+In-Reply-To: <4533@nixpkgs.nixlore.dev>
+References: <4533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4534#issuecomment-59144729
-X-GitHub-Login: flazz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4533#issuecomment-59144958
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sorry I pushed to my master and PR was updated.
+Related https://github.com/haskell/vector/issues/47
+
+Notably, pretty much all these failures are due to vector test-suite having failed on i686.
