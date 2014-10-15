@@ -1,15 +1,15 @@
-From: "bflyblue" <bflyblue@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Recent Haskell updates broke several packages
-Date: Wed, 15 Oct 2014 16:12:59 +0000
-Message-ID: <4533.c59231775@nixpkgs.nixlore.dev>
-In-Reply-To: <4533@nixpkgs.nixlore.dev>
-References: <4533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim: add plugins
+Date: Wed, 15 Oct 2014 16:16:38 +0000
+Message-ID: <4499.c59232289@nixpkgs.nixlore.dev>
+In-Reply-To: <4499@nixpkgs.nixlore.dev>
+References: <4499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4533#issuecomment-59231775
-X-GitHub-Login: bflyblue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4499#issuecomment-59232289
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ghc-mod 5.1.1.0 is broken for me, and I suspect some of the changes that were made in the new version will require a little work to get it to work in Nix. I'm following this up with the ghc-mod devs as well as some might be actual bugs. Could we possible roll back to 5.1.0.2 until then?
+@jagajaga: I mean that doing clean-up to existing plugins and adding new plugins are two logically separate changes; it would be natural to have one "cleanup" commit and one "add plugins" commit. Combining those two changes in a single commit named "add plugins" is wrong/bad, IMHO.
