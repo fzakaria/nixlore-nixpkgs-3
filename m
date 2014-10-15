@@ -1,21 +1,76 @@
-From: "viric" <viric@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: The configuration.nix man page requires very wide terminals
-Date: Wed, 15 Oct 2014 08:03:10 +0000
-Message-ID: <4538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Make nix-modules available when defining user environments.
+Date: Wed, 15 Oct 2014 08:15:48 +0000
+Message-ID: <4493.c59171921@nixpkgs.nixlore.dev>
+In-Reply-To: <4493@nixpkgs.nixlore.dev>
+References: <4493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4538
-X-GitHub-Login: viric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4493#issuecomment-59171921
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With a 90-column terminal (half my screen width), "man configuration.nix" fills the screen with stderr warnings, that break completely the 'less' painting of the terminal. Lines are like this:
-   <standard input>:10480: warning [p 2, 163.7i]: can't break line
+how about make `config.nix` just really a module, since it requires document anyway?
 
-I think it's related to the very long strings of nix file names. In MySQL they got this problem, and they managed to use some docbook tags that improved that: http://bugs.mysql.com/bug.php?id=45484
+here I introduce `callPackageModule`, when eval,  combine `config` and `pkg` to get the `drv`, the customized package.
+```
+let
+  pkgs = import <nixpkgs> {};
 
-They say: "After further investigation, I think the source of the problem is that <entry> is subject to "pernicious mixed content." By wrapping the affected cell within <para> tags, better word wrapping occurs and improves the man page output."
+  basic = { config, lib, ... }: {
+    options.drv = lib.mkOption {
+      type = lib.types.package;
+    };
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/4538
+    # document ~/.nixpkgs/config.nix here!
+    options.allowUnfree = lib.mkOption {
+      description = "whether to allow install unfree things";
+      type = lib.types.boolean;
+      default = false;
+    };
+  };
+
+  callPackageModule = pkg: (pkgs.lib.evalModules {
+    modules = [ basic pkg pkgs.config ];
+    args = { inherit pkgs; };
+    check = false; # :-
+  }).config.drv;
+
+in {
+  xterm-customized = callPackageModule ./xterm.nix;
+}
+```
+xterm.nix:
+```
+{ config, lib, pkgs, ... }:
+
+with lib; let
+  cfg = config.xterm;
+in {
+  options.xterm = {
+    foreground = mkOption {
+      description = "foreground color";
+      type = types.str;
+      default = "grey";
+      example = "#000000";
+    };
+
+    background = mkOption {
+      description = "background color";
+      type = types.str;
+      default = "black";
+      example = "#ffffff";
+    };
+  };
+
+  config = {
+    drv = pkgs.writeScriptBin "xterm" ''
+      #!${pkgs.stdenv.shell}
+      exec ${pkgs.xterm}/bin/xterm -fg '${cfg.foreground}' -bg '${cfg.background}' "$@"
+    '';
+  };
+}
+```
+related: #4505
