@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "vandenoever" <vandenoever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NetworkManager fails to start due to dbus permission issue
-Date: Thu, 16 Oct 2014 08:17:33 +0000
-Message-ID: <4546.c59328491@nixpkgs.nixlore.dev>
-In-Reply-To: <4546@nixpkgs.nixlore.dev>
-References: <4546@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add Blink, a simple sip client.
+Date: Thu, 16 Oct 2014 09:00:02 +0000
+Message-ID: <4551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4546#issuecomment-59328491
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4551
+X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, starting the service should work nevertheless.
+http://www.icanblink.com/
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4551
+base-commit: a1a60d8e8a0cc57486db43e63e4e721346b5accd
