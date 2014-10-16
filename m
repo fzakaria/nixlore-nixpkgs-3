@@ -1,17 +1,17 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "cabal: enable multi-threaded builds with GHC 7.8.x or later"
-Date: Thu, 16 Oct 2014 17:20:21 +0000
-Message-ID: <4554.c59397470@nixpkgs.nixlore.dev>
-In-Reply-To: <4554@nixpkgs.nixlore.dev>
-References: <4554@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Adding fetchurl mirrors for roy marples projects(dhcpcd, openresolv)
+Date: Thu, 16 Oct 2014 17:24:06 +0000
+Message-ID: <4555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4554#issuecomment-59397470
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4555
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Originally enabled due to #3220 
+Could be useful since roy.marples.name was down when I tried to nixos-rebuild
 
-I'm in favour FTR, package ID problems suck so if we can make them even slightly less common then we should.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4555
+base-commit: 71c34a45e18daa0d09b471fa616613ce6ec2c397
