@@ -1,15 +1,18 @@
-From: "steventlamb" <steventlamb@users.noreply.github.com>
+From: "MP2E" <MP2E@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NetworkManager fails to start due to dbus permission issue
-Date: Thu, 16 Oct 2014 03:49:23 +0000
-Message-ID: <4546.c59310626@nixpkgs.nixlore.dev>
-In-Reply-To: <4546@nixpkgs.nixlore.dev>
-References: <4546@nixpkgs.nixlore.dev>
+Subject: undefined variable 'type' when trying to nixos-rebuild
+Date: Thu, 16 Oct 2014 04:26:56 +0000
+Message-ID: <4549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4546#issuecomment-59310626
-X-GitHub-Login: steventlamb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4549
+X-GitHub-Login: MP2E
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have succeeded in working around this using `wicd` instead. I'd love to switch to NetworkManager but this is not a high priority.
+error: undefined variable `type' at /home/cray/nixpkgs/nixos/modules/services/logging/logrotate.nix:24:16
+
+seems to be introduced as of 2ffe274486679965f3a608a65453396fd2e0b393
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/4549
