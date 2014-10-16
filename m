@@ -1,62 +1,29 @@
-From: =?utf-8?q?Edward_Tj=C3=B6rnhammar?= <ed@cflags.cc>
+From: "pmahoney" <pmahoney@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elasticsearchPlugins.elasticsearch_river_twitter: added package
-Date: Thu, 16 Oct 2014 18:31:38 +0000
-Message-ID: <4556.patch.b69410764fe7@nixpkgs.nixlore.dev>
-In-Reply-To: <4556@nixpkgs.nixlore.dev>
-References: <4556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] talloc: Fix linker flags on darwin.
+Date: Thu, 16 Oct 2014 19:45:04 +0000
+Message-ID: <4557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4556/commits/b69410764fe7e3aa893112714204be3b7c9540ce
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4557
+X-GitHub-Login: pmahoney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/search/elasticsearch/plugins.nix | 25 +++++++++++++++++--
- 1 file changed, 23 insertions(+), 2 deletions(-)
+Before this patch, building talloc on darwin (OS X 10.8.5) results in:
 
-diff --git a/pkgs/servers/search/elasticsearch/plugins.nix b/pkgs/servers/search/elasticsearch/plugins.nix
-index ae93d1a4b5f7..6a0693ef1f50 100644
---- a/pkgs/servers/search/elasticsearch/plugins.nix
-+++ b/pkgs/servers/search/elasticsearch/plugins.nix
-@@ -4,11 +4,11 @@ with pkgs.lib;
- 
- let
-   esPlugin = a@{
--    pluginName, 
-+    pluginName,
-     installPhase ? ''
-       mkdir -p $out/bin
-       ES_HOME=$out ${elasticsearch}/bin/elasticsearch-plugin --install ${pluginName} --url file://$src
--    '', 
-+    '',
-     ...
-   }:
-     stdenv.mkDerivation (a // {
-@@ -70,4 +70,25 @@ in {
-       platforms = elasticsearch.meta.platforms;
-     };
-   };
-+
-+  elasticsearch_river_twitter = esPlugin rec {
-+    name = pname + "-" + version;
-+    pname = "elasticsearch-river-twitter";
-+    pluginName = "elasticsearch/" + pname + "/" + version;
-+    version = "2.3.0";
-+
-+    src = fetchurl {
-+      url = "http://download.elasticsearch.org/elasticsearch/${pname}/${name}.zip";
-+      sha256 = "1lxxh1r61r15mzqyl0li37kcnn3vvpklnbfyys0kd6a1l82f0qvj";
-+    };
-+
-+    meta = {
-+      homepage = "https://github.com/elasticsearch/elasticsearch-river-twitter";
-+      description = "Twitter River Plugin for ElasticSearch";
-+      license = licenses.asl20;
-+      maintainers = [ maintainers.edwtjo ];
-+      platforms = elasticsearch.meta.platforms;
-+    };
-+
-+  };
- }
+```
+gcc -dynamiclib -Wl,-search_paths_first -undefined error -o libtalloc.dylib.2.0.1 ./talloc.o  ./libreplace/replace.o ./libreplace/snprintf.o ./libreplace/getpass.o ./libreplace/strptime.o   -install_namelibtalloc.dylib.2
+gcc: error: unrecognized command line option '-install_namelibtalloc.dylib.2'
+make: *** [libtalloc.dylib.2.0.1] Error 1
+```
+
+Setting SONAMEFLAG to either "-install_name " (note trailing space), or
+"-Wl,-install_name," results in a successful build. The latter seems
+more clear.
+
+I haven't yet tested this lib since the package that depends on it is also giving me fits on darwin for unrelated reasons.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4557
+base-commit: 71c34a45e18daa0d09b471fa616613ce6ec2c397
