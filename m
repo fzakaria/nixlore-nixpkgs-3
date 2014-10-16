@@ -1,15 +1,15 @@
-From: "seagreen" <seagreen@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SourceGraph doesn't work
-Date: Wed, 15 Oct 2014 22:03:52 +0000
-Message-ID: <4297.c59284316@nixpkgs.nixlore.dev>
-In-Reply-To: <4297@nixpkgs.nixlore.dev>
-References: <4297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webkitgtk_2_6: new version 2.6.1
+Date: Thu, 16 Oct 2014 01:13:18 +0000
+Message-ID: <4511.closed.1413421998@nixpkgs.nixlore.dev>
+In-Reply-To: <4511@nixpkgs.nixlore.dev>
+References: <4511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4297#issuecomment-59284316
-X-GitHub-Login: seagreen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4511
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Decided that I should let a more experienced nixer decode whether to close this or not. I'm not sure if needing to install `graphviz` separately counts as a bug in the SourceGraph package.
+Closed without merging.
