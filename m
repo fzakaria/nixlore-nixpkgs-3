@@ -1,46 +1,138 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] gvfs: support samba in lightweight version
-Date: Fri, 17 Oct 2014 12:10:01 +0000
-Message-ID: <4567.patch.03fcd998e8a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] rxvt_unicode: add some plugins and a wrapper
+Date: Fri, 17 Oct 2014 12:10:02 +0000
+Message-ID: <4567.patch.4ecc6d5673e4@nixpkgs.nixlore.dev>
 In-Reply-To: <4567@nixpkgs.nixlore.dev>
 References: <4567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4567/commits/03fcd998e8a502e1692bb602a5ca4b472fbe3d53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4567/commits/4ecc6d5673e43c455ef0ce4b5b3efda6d83b2ec3
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gvfs/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../urxvt-perls/default.nix                   | 26 +++++++++++++++++
+ .../urxvt-tabbedex/default.nix                | 21 ++++++++++++++
+ .../misc/rxvt_unicode/wrapper.nix             | 28 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  8 ++++++
+ 4 files changed, 83 insertions(+)
+ create mode 100644 pkgs/applications/misc/rxvt_unicode-plugins/urxvt-perls/default.nix
+ create mode 100644 pkgs/applications/misc/rxvt_unicode-plugins/urxvt-tabbedex/default.nix
+ create mode 100644 pkgs/applications/misc/rxvt_unicode/wrapper.nix
 
-diff --git a/pkgs/development/libraries/gvfs/default.nix b/pkgs/development/libraries/gvfs/default.nix
-index 3f20147d0e97..ca947e8dd81c 100644
---- a/pkgs/development/libraries/gvfs/default.nix
-+++ b/pkgs/development/libraries/gvfs/default.nix
-@@ -1,8 +1,8 @@
- { stdenv, fetchurl, pkgconfig, intltool, libtool
- , glib, dbus, udev, udisks2, libgcrypt
- , libgphoto2, avahi, libarchive, fuse, libcdio
--, libxml2, libxslt, docbook_xsl
--, lightWeight ? true, gnome, samba, libgnome_keyring, gconf, makeWrapper }:
-+, libxml2, libxslt, docbook_xsl, samba
-+, lightWeight ? true, gnome,libgnome_keyring, gconf, makeWrapper }:
+diff --git a/pkgs/applications/misc/rxvt_unicode-plugins/urxvt-perls/default.nix b/pkgs/applications/misc/rxvt_unicode-plugins/urxvt-perls/default.nix
+new file mode 100644
+index 000000000000..98f2e0d61083
+--- /dev/null
++++ b/pkgs/applications/misc/rxvt_unicode-plugins/urxvt-perls/default.nix
+@@ -0,0 +1,26 @@
++{ stdenv, fetchgit }:
++
++stdenv.mkDerivation {
++  name = "urxvt-perls";
++
++  src = fetchgit {
++    url = "https://github.com/muennich/urxvt-perls";
++    rev = "4dec629b3631297d17855c35be1b723e2d9e7591";
++    sha256 = "c61bc8819b4e6655ed4a3ce3b347cb6dbebcb484d5d3973cbe9aa7f2c98d372f";
++  };
++
++  installPhase = ''
++    mkdir -p $out/lib/urxvt/perl
++    cp clipboard \
++       keyboard-select \
++       url-select \
++    $out/lib/urxvt/perl
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Perl extensions for the rxvt-unicode terminal emulator";
++    homepage = "https://github.com/muennich/urxvt-perls";
++    license = licenses.gpl2;
++    maintainers = maintainers.abbradar;
++  };
++}
+\ No newline at end of file
+diff --git a/pkgs/applications/misc/rxvt_unicode-plugins/urxvt-tabbedex/default.nix b/pkgs/applications/misc/rxvt_unicode-plugins/urxvt-tabbedex/default.nix
+new file mode 100644
+index 000000000000..a636c3bcfe56
+--- /dev/null
++++ b/pkgs/applications/misc/rxvt_unicode-plugins/urxvt-tabbedex/default.nix
+@@ -0,0 +1,21 @@
++{ stdenv, fetchgit }:
++
++stdenv.mkDerivation {
++  name = "urxvt-tabbedex";
++
++  src = fetchgit {
++    url = "https://github.com/mina86/urxvt-tabbedex";
++    rev = "54c8d6beb4d65278ed6db24693ca56e1ee65bb42";
++    sha256 = "f8734ee289e1cfc517d0699627191c98d32ae3549e0f1935af2a5ccb86d4dc1e";
++  };
++
++  installPhase = ''
++    install -D tabbedex $out/lib/urxvt/perl/tabbedex
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Tabbed plugin for rxvt-unicode with many enhancements (mina86's fork)";
++    homepage = "https://github.com/mina86/urxvt-tabbedex";
++    maintainers = maintainers.abbradar;
++  };
++}
+\ No newline at end of file
+diff --git a/pkgs/applications/misc/rxvt_unicode/wrapper.nix b/pkgs/applications/misc/rxvt_unicode/wrapper.nix
+new file mode 100644
+index 000000000000..85737c7694b6
+--- /dev/null
++++ b/pkgs/applications/misc/rxvt_unicode/wrapper.nix
+@@ -0,0 +1,28 @@
++{ stdenv, buildEnv, rxvt_unicode, makeWrapper, plugins }:
++
++let
++  rxvt = rxvt_unicode.override {
++    perlSupport = true;
++  };
++
++in
++buildEnv {
++  name = "${rxvt.name}-with-plugins";
++
++  paths = [ rxvt ] ++ plugins;
++
++  postBuild = ''
++    buildInputs=${makeWrapper}
++    source ${stdenv}/setup
++    # TODO: This could be avoided if buildEnv could be forced to create all directories
++    if [ -L $out/bin ]; then
++      rm $out/bin
++      mkdir $out/bin
++      for i in ${rxvt}/bin/*; do
++        ln -s $i $out/bin
++      done
++    fi
++    wrapProgram $out/bin/urxvt \
++      --suffix-each URXVT_PERL_LIB ':' "$out/lib/urxvt/perl"
++  '';
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bc70e291bdea..e988e073ac91 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10182,6 +10182,14 @@ let
+     unicode3Support = true;
+   };
  
- let
-   ver_maj = "1.18";
-@@ -21,10 +21,10 @@ stdenv.mkDerivation rec {
-   buildInputs =
-     [ makeWrapper glib dbus.libs udev udisks2 libgcrypt
-       libgphoto2 avahi libarchive fuse libcdio
--      libxml2 libxslt docbook_xsl
-+      libxml2 libxslt docbook_xsl samba
-       # ToDo: a ligther version of libsoup to have FTP/HTTP support?
-     ] ++ stdenv.lib.optionals (!lightWeight) (with gnome; [
--      gtk libsoup libgnome_keyring gconf samba
-+      gtk libsoup libgnome_keyring gconf
-       # ToDo: not working and probably useless until gnome3 from x-updates
-     ]);
- 
++  # urxvt plugins
++  urxvt_perls = callPackage ../applications/misc/rxvt_unicode-plugins/urxvt-perls { };
++  urxvt_tabbedex = callPackage ../applications/misc/rxvt_unicode-plugins/urxvt-tabbedex { };
++
++  rxvt_unicode_wrapper = callPackage ../applications/misc/rxvt_unicode/wrapper.nix {
++    plugins = [];
++  };
++
+   sakura = callPackage ../applications/misc/sakura {
+     inherit (gnome) vte;
+   };
