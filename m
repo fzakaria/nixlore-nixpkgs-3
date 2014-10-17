@@ -1,17 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fcitx not detecting the fcitx-anthy plugin
-Date: Fri, 17 Oct 2014 01:01:01 +0000
-Message-ID: <4550.c59453433@nixpkgs.nixlore.dev>
-In-Reply-To: <4550@nixpkgs.nixlore.dev>
-References: <4550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Adding fetchurl mirrors for roy marples projects(dhcpcd, openresolv)
+Date: Fri, 17 Oct 2014 09:45:48 +0000
+Message-ID: <4555.c59490773@nixpkgs.nixlore.dev>
+In-Reply-To: <4555@nixpkgs.nixlore.dev>
+References: <4555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4550#issuecomment-59453433
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4555#issuecomment-59490773
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's the thread on the nix-dev list:
-
-http://lists.science.uu.nl/pipermail/nix-dev/2014-October/014675.html
+cc @edolstra
