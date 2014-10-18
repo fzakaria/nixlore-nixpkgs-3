@@ -1,374 +1,289 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] vim-plugins: rename simpleDerivation to buildVimPlugin
-Date: Sat, 18 Oct 2014 12:31:52 +0000
-Message-ID: <4580.patch.d641b47229f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] vim-plugins: prefix all plugin names with 'vimplugin-'
+Date: Sat, 18 Oct 2014 12:31:53 +0000
+Message-ID: <4580.patch.f04a39e5db60@nixpkgs.nixlore.dev>
 In-Reply-To: <4580@nixpkgs.nixlore.dev>
 References: <4580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4580/commits/d641b47229f4c0c56e7e5a7674dd8adc31a53358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4580/commits/f04a39e5db60ca70d061c2855246fedd9c2c4fae
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Currently some plugins use "vim-" prefix, some use "-vim" suffix and
+some have no prefix or suffix at all.
+
+I chose "vimplugin-" prefix to match the attribute path: vimPlugins.*
 ---
- pkgs/misc/vim-plugins/default.nix | 79 +++++++++++++++----------------
- 1 file changed, 39 insertions(+), 40 deletions(-)
+ pkgs/misc/vim-plugins/default.nix | 60 ++++++++++++++++---------------
+ 1 file changed, 31 insertions(+), 29 deletions(-)
 
 diff --git a/pkgs/misc/vim-plugins/default.nix b/pkgs/misc/vim-plugins/default.nix
-index 7177f10e3a23..5869a499e472 100644
+index 5869a499e472..a069675f9647 100644
 --- a/pkgs/misc/vim-plugins/default.nix
 +++ b/pkgs/misc/vim-plugins/default.nix
-@@ -83,8 +83,7 @@ let vimHelpTags = ''
+@@ -83,7 +83,9 @@ let vimHelpTags = ''
      }
    '';
  
--  # install a simple standard vim plugin
--  simpleDerivation = a@{name, src, path, buildPhase ? "", ...} : stdenv.mkDerivation (a // {
-+  buildVimPlugin = a@{name, src, path, buildPhase ? "", ...} : stdenv.mkDerivation (a // {
+-  buildVimPlugin = a@{name, src, path, buildPhase ? "", ...} : stdenv.mkDerivation (a // {
++  buildVimPlugin = a@{name, namePrefix ? "vimplugin-", src, path, buildPhase ? "", ...}: stdenv.mkDerivation (a // {
++    name = namePrefix + name;
++
      inherit buildPhase;
  
      installPhase = ''
-@@ -152,7 +151,7 @@ in rec
-     };
-   };
+@@ -114,7 +116,7 @@ in rec
+       sha256 = "1yxrxskxnr2da5awm59ra4s9wg67rimcbazvln9bayg9saxs540d";
+      };
  
--  syntastic = simpleDerivation rec {
-+  syntastic = buildVimPlugin rec {
+-    name = "youcompleteme-20140929";  # commit date
++    name = "vimplugin-youcompleteme-20140929";  # commit date
+     buildInputs = [ python cmake clang.clang ];
+ 
+     configurePhase = ":";
+@@ -153,7 +155,7 @@ in rec
+ 
+   syntastic = buildVimPlugin rec {
      version = "3.4.0";
-     name    = "vim-syntastic-${version}";
+-    name    = "vim-syntastic-${version}";
++    name    = "syntastic-${version}";
  
-@@ -164,7 +163,7 @@ in rec
-     path = "syntastic";
+     src = fetchurl {
+       url    = "https://github.com/scrooloose/syntastic/archive/${version}.tar.gz";
+@@ -164,7 +166,7 @@ in rec
    };
  
--  coffeeScript = simpleDerivation {
-+  coffeeScript = buildVimPlugin {
-     name = "vim-coffee-script-v002";
+   coffeeScript = buildVimPlugin {
+-    name = "vim-coffee-script-v002";
++    name = "coffee-script-v002";
      src = fetchurl {
        url = "https://github.com/vim-scripts/vim-coffee-script/archive/v002.tar.gz";
-@@ -173,7 +172,7 @@ in rec
-     path = "vim-coffee-script";
-   };
+       sha256 = "1xln6i6jbbihcyp5bsdylr2146y41hmp2xf7wi001g2ymj1zdsc0";
+@@ -174,7 +176,7 @@ in rec
  
--  command_T = simpleDerivation rec {
-+  command_T = buildVimPlugin rec {
+   command_T = buildVimPlugin rec {
      version = "1.8";
-     name = "vim-command-t-${version}";
+-    name = "vim-command-t-${version}";
++    name = "command-t-${version}";
      src = fetchurl {
-@@ -190,7 +189,7 @@ in rec
-     '';
-   };
+       url    = "https://github.com/wincent/Command-T/archive/${version}.tar.gz";
+       sha256 = "ad8664292e6eee40fbe195d856d20d93a8630e8c0149317ad72cc39423630800";
+@@ -191,7 +193,7 @@ in rec
  
--  eighties = simpleDerivation rec {
-+  eighties = buildVimPlugin rec {
+   eighties = buildVimPlugin rec {
      version = "1.0.4";
-     name = "vim-eighties-${version}";
+-    name = "vim-eighties-${version}";
++    name = "eighties-${version}";
      src = fetchurl {
-@@ -207,7 +206,7 @@ in rec
-     };
+       url    = "https://github.com/justincampbell/vim-eighties/archive/${version}.tar.gz";
+       sha256 = "0cjd9hbg2qd7jjkvyi15f9ysp7m3aa2sg8nvbf80yb890rfkwaqr";
+@@ -207,7 +209,7 @@ in rec
    };
  
--  golang = simpleDerivation {
-+  golang = buildVimPlugin {
-     name = "vim-golang-20131127";
+   golang = buildVimPlugin {
+-    name = "vim-golang-20131127";
++    name = "golang-20131127";
      src = fetchgit {
        url = "https://github.com/jnwhiteh/vim-golang.git";
-@@ -224,7 +223,7 @@ in rec
-     };
+       rev = "832d64e5a813511ed52217aa24f0255c49671bab";
+@@ -224,7 +226,7 @@ in rec
    };
  
--  ipython = simpleDerivation {
-+  ipython = buildVimPlugin {
-     name = "vim-ipython-ff8f88f3fe518851a91dc88aaa5a75f8f352a960";
+   ipython = buildVimPlugin {
+-    name = "vim-ipython-ff8f88f3fe518851a91dc88aaa5a75f8f352a960";
++    name = "ipython-ff8f88f3fe518851a91dc88aaa5a75f8f352a960";
      src = fetchurl {
        url    = "https://github.com/ivanov/vim-ipython/archive/ff8f88f3fe518851a91dc88aaa5a75f8f352a960.tar.gz";
-@@ -241,7 +240,7 @@ in rec
-     };
+       sha256 = "0hlx526dm8amrvh41kwnmgvvdzs6sh5yc5sfq4nk1zjkfcp1ah5j";
+@@ -241,7 +243,7 @@ in rec
    };
  
--  taglist = simpleDerivation {
-+  taglist = buildVimPlugin {
-     name = "vim-taglist-4.6";
+   taglist = buildVimPlugin {
+-    name = "vim-taglist-4.6";
++    name = "taglist-4.6";
      meta = with stdenv.lib; {
        description = "Source code browser plugin";
-@@ -265,7 +264,7 @@ in rec
-     path = "taglist";
-   };
+       homepage    = "http://www.vim.org/scripts/script.php?script_id=273";
+@@ -266,7 +268,7 @@ in rec
  
--  tagbar = simpleDerivation rec {
-+  tagbar = buildVimPlugin rec {
+   tagbar = buildVimPlugin rec {
      version = "2.6.1";
-     name    = "vim-tagbar-${version}";
+-    name    = "vim-tagbar-${version}";
++    name    = "tagbar-${version}";
  
-@@ -285,7 +284,7 @@ in rec
-     path = "tagbar";
+     meta = with stdenv.lib; {
+       description = "A vim plugin for browsing the tags of source code files";
+@@ -285,7 +287,7 @@ in rec
    };
  
--  xdebug = simpleDerivation {
-+  xdebug = buildVimPlugin {
-     name = "vim-xdebug-a4980fa65f7f159780593ee37c178281691ba2c4";
+   xdebug = buildVimPlugin {
+-    name = "vim-xdebug-a4980fa65f7f159780593ee37c178281691ba2c4";
++    name = "xdebug-a4980fa65f7f159780593ee37c178281691ba2c4";
      src = fetchurl {
        url = "https://github.com/joonty/vim-xdebug/archive/a4980fa65f7f159780593ee37c178281691ba2c4.tar.gz";
-@@ -295,7 +294,7 @@ in rec
-     postInstall = false;
-   };
+       sha256 = "1348gzp0zhc2wifvs5vmf92m9y8ik8ldnvy7bawsxahy8hmhiksk";
+@@ -354,7 +356,7 @@ in rec
  
--  vimshell = simpleDerivation rec {
-+  vimshell = buildVimPlugin rec {
-     version = "9.2";
-     name = "vimshell-${version}";
- 
-@@ -324,7 +323,7 @@ in rec
-     path = "vimshell";
-   };
- 
--  vimproc = simpleDerivation rec {
-+  vimproc = buildVimPlugin rec {
-     version = "21a79bf4edca3ae97555df3fc729d208c7e19b9c";
-     name    = "vimproc-${version}";
- 
-@@ -353,7 +352,7 @@ in rec
-     path = "vimproc";
-   };
- 
--  colorsamplerpack = simpleDerivation rec {
-+  colorsamplerpack = buildVimPlugin rec {
+   colorsamplerpack = buildVimPlugin rec {
      version = "2012.10.28";
-     name    = "vim-colorsamplerpack-${version}";
+-    name    = "vim-colorsamplerpack-${version}";
++    name    = "colorsamplerpack-${version}";
  
-@@ -369,7 +368,7 @@ in rec
-     path = "colorsamplerpack";
-   };
+     setSourceRoot = "sourceRoot=.";
+     src = fetchurl {
+@@ -370,7 +372,7 @@ in rec
  
--  yankring = simpleDerivation rec {
-+  yankring = buildVimPlugin rec {
+   yankring = buildVimPlugin rec {
      version = "18.0";
-     name    = "vim-yankring-${version}";
+-    name    = "vim-yankring-${version}";
++    name    = "yankring-${version}";
  
-@@ -385,7 +384,7 @@ in rec
-     path = "yankring";
-   };
+     setSourceRoot = "sourceRoot=.";
+     src = fetchurl {
+@@ -386,7 +388,7 @@ in rec
  
--  ctrlp = simpleDerivation rec {
-+  ctrlp = buildVimPlugin rec {
+   ctrlp = buildVimPlugin rec {
      version = "1.79";
-     name    = "vim-ctrlp-${version}";
+-    name    = "vim-ctrlp-${version}";
++    name    = "ctrlp-${version}";
  
-@@ -417,7 +416,7 @@ in rec
-     '';
+     setSourceRoot = "sourceRoot=.";
+     src = fetchurl {
+@@ -402,7 +404,7 @@ in rec
+ 
+   alternate = stdenv.mkDerivation rec {
+     version = "2.18";
+-    name    = "vim-a-${version}";
++    name    = "alternate-${version}";
+ 
+     src = fetchurl {
+       url    = "http://www.vim.org/scripts/download_script.php?src_id=7218";
+@@ -417,7 +419,7 @@ in rec
    };
  
--  vundle = simpleDerivation {
-+  vundle = buildVimPlugin {
-     name = "vundle-vim-git-0b28e334";
+   vundle = buildVimPlugin {
+-    name = "vundle-vim-git-0b28e334";
++    name = "vundle-git-0b28e334";
      src = fetchgit {
        url = "https://github.com/gmarik/Vundle.vim.git";
-@@ -427,7 +426,7 @@ in rec
-     path = "vundle";
+       rev = "0b28e334e65b6628b0a61c412fcb45204a2f2bab";
+@@ -427,7 +429,7 @@ in rec
    };
  
--  tslime = simpleDerivation {
-+  tslime = buildVimPlugin {
-     name = "tslime-vim-git-e801a32b";
+   tslime = buildVimPlugin {
+-    name = "tslime-vim-git-e801a32b";
++    name = "tslime-git-e801a32b";
      src = fetchgit {
        url = "https://github.com/jgdavey/tslime.vim.git";
-@@ -437,7 +436,7 @@ in rec
-     path = "tslime";
+       rev = "e801a32b27d83cb5d91afbf7c3d71bb6220f32bd";
+@@ -448,7 +450,7 @@ in rec
    };
  
--  supertab = simpleDerivation {
-+  supertab = buildVimPlugin {
-     name = "supertab-git-23db5585";
-     src = fetchgit {
-       url = "https://github.com/ervandew/supertab.git";
-@@ -448,7 +447,7 @@ in rec
-     buildInputs = [ vim ];
-   };
- 
--  fugitive = simpleDerivation {
-+  fugitive = buildVimPlugin {
-     name = "vim-fugitive-git-90ee6fb5";
+   fugitive = buildVimPlugin {
+-    name = "vim-fugitive-git-90ee6fb5";
++    name = "fugitive-git-90ee6fb5";
      src = fetchgit {
        url = "https://github.com/tpope/vim-fugitive.git";
-@@ -458,7 +457,7 @@ in rec
-     path = "fugitive";
+       rev = "90ee6fb5d255d14d9f12f2469f92ee50149f5b44";
+@@ -458,7 +460,7 @@ in rec
    };
  
--  extradite = simpleDerivation {
-+  extradite = buildVimPlugin {
-     name = "vim-extradite-git-af4f3a51";
+   extradite = buildVimPlugin {
+-    name = "vim-extradite-git-af4f3a51";
++    name = "extradite-git-af4f3a51";
      src = fetchgit {
        url = "https://github.com/int3/vim-extradite.git";
-@@ -468,7 +467,7 @@ in rec
-     path = "extradite";
+       rev = "af4f3a51b6b654d655121b93c0cd9d8fe9a0c85d";
+@@ -478,7 +480,7 @@ in rec
    };
  
--  nerdtree = simpleDerivation {
-+  nerdtree = buildVimPlugin {
-     name = "nerdtree-git-4f1e6ecb";
-     src = fetchgit {
-       url = "https://github.com/scrooloose/nerdtree.git";
-@@ -478,7 +477,7 @@ in rec
-     path = "nerdtree";
-   };
- 
--  airline = simpleDerivation {
-+  airline = buildVimPlugin {
-     name = "vim-airline-git-2114e702";
+   airline = buildVimPlugin {
+-    name = "vim-airline-git-2114e702";
++    name = "airline-git-2114e702";
      src = fetchgit {
        url = "https://github.com/bling/vim-airline.git";
-@@ -488,7 +487,7 @@ in rec
-     path = "airline";
+       rev = "2114e7025188a941e5c63b1f942d576adb98d8a4";
+@@ -518,7 +520,7 @@ in rec
    };
  
--  ultisnips = simpleDerivation {
-+  ultisnips = buildVimPlugin {
-     name = "ultisnips-git-279d6e63";
-     src = fetchgit {
-       url = "https://github.com/SirVer/ultisnips.git";
-@@ -498,7 +497,7 @@ in rec
-     path = "ultisnips";
-   };
- 
--  align = simpleDerivation {
-+  align = buildVimPlugin {
-     name = "align-git-787662fe";
-     src = fetchgit {
-       url = "https://github.com/vim-scripts/Align.git";
-@@ -508,7 +507,7 @@ in rec
-     path = "align";
-   };
- 
--  gundo = simpleDerivation {
-+  gundo = buildVimPlugin {
-     name = "gundo-git-f443470b";
-     src = fetchgit {
-       url = "https://github.com/vim-scripts/Gundo.git";
-@@ -518,7 +517,7 @@ in rec
-     path = "gundo";
-   };
- 
--  commentary = simpleDerivation {
-+  commentary = buildVimPlugin {
-     name = "vim-commentary-git-8b4df6ca";
+   commentary = buildVimPlugin {
+-    name = "vim-commentary-git-8b4df6ca";
++    name = "commentary-git-8b4df6ca";
      src = fetchgit {
        url = "https://github.com/tpope/vim-commentary.git";
-@@ -528,7 +527,7 @@ in rec
-     path = "commentary";
+       rev = "8b4df6ca0ba9cd117d97a8fd26b44b2439d5e3f1";
+@@ -558,7 +560,7 @@ in rec
    };
  
--  tabular = simpleDerivation {
-+  tabular = buildVimPlugin {
-     name = "tabular-git-60f25648";
-     src = fetchgit {
-       url = "https://github.com/godlygeek/tabular.git";
-@@ -538,7 +537,7 @@ in rec
-     path = "tabular";
-   };
- 
--  vim2hs = simpleDerivation {
-+  vim2hs = buildVimPlugin {
-     name = "vim2hs-git-f2afd557";
-     src = fetchgit {
-       url = "https://github.com/dag/vim2hs.git";
-@@ -548,7 +547,7 @@ in rec
-     path = "vim2hs";
-   };
- 
--  hasksyn = simpleDerivation {
-+  hasksyn = buildVimPlugin {
-     name = "hasksyn-git-175cd460";
-     src = fetchgit {
-       url = "https://github.com/travitch/hasksyn.git";
-@@ -558,7 +557,7 @@ in rec
-     path = "hasksyn";
-   };
- 
--  haskellConceal = simpleDerivation {
-+  haskellConceal = buildVimPlugin {
-     name = "vim-haskellConceal-git-73a8d712";
+   haskellConceal = buildVimPlugin {
+-    name = "vim-haskellConceal-git-73a8d712";
++    name = "haskellConceal-git-73a8d712";
      src = fetchgit {
        url = "https://github.com/begriffs/vim-haskellConceal.git";
-@@ -568,7 +567,7 @@ in rec
-     path = "haskellConceal";
+       rev = "73a8d712d3342b2ffdc087b12924f1cf81053860";
+@@ -568,7 +570,7 @@ in rec
    };
  
--  ghcmod = simpleDerivation {
-+  ghcmod = buildVimPlugin {
-     name = "ghcmod-vim-git-0c4e9428";
+   ghcmod = buildVimPlugin {
+-    name = "ghcmod-vim-git-0c4e9428";
++    name = "ghcmod-git-0c4e9428";
      src = fetchgit {
        url = "https://github.com/eagletmt/ghcmod-vim.git";
-@@ -579,7 +578,7 @@ in rec
-     path = "ghcmod";
+       rev = "0c4e94281e57c475752e799adc261f7d5e4ab124";
+@@ -589,7 +591,7 @@ in rec
    };
  
--  necoGhc = simpleDerivation {
-+  necoGhc = buildVimPlugin {
-     name = "neco-ghc-git-0311f31b";
-     src = fetchgit {
-       url = "https://github.com/eagletmt/neco-ghc.git";
-@@ -589,7 +588,7 @@ in rec
-     path = "neco-ghc";
-   };
- 
--  hoogle = simpleDerivation {
-+  hoogle = buildVimPlugin {
-     name = "vim-hoogle-git-81f28318";
+   hoogle = buildVimPlugin {
+-    name = "vim-hoogle-git-81f28318";
++    name = "hoogle-git-81f28318";
      src = fetchgit {
        url = "https://github.com/Twinside/vim-hoogle.git";
-@@ -599,7 +598,7 @@ in rec
-     path = "hoogle";
+       rev = "81f28318b0d4174984c33df99db7752891c5c4e9";
+@@ -599,7 +601,7 @@ in rec
    };
  
--  hdevtools = simpleDerivation {
-+  hdevtools = buildVimPlugin {
-     name = "vim-hdevtools-git-474947c5";
+   hdevtools = buildVimPlugin {
+-    name = "vim-hdevtools-git-474947c5";
++    name = "hdevtools-git-474947c5";
      src = fetchgit {
        url = "https://github.com/bitc/vim-hdevtools.git";
-@@ -609,7 +608,7 @@ in rec
-     path = "hdevtools";
+       rev = "474947c52ff9c93dd36f3c49de90bd9a78f0baa1";
+@@ -609,7 +611,7 @@ in rec
    };
  
--  stylishHaskell = simpleDerivation {
-+  stylishHaskell = buildVimPlugin {
-     name = "vim-stylish-haskell-git-453fd203";
+   stylishHaskell = buildVimPlugin {
+-    name = "vim-stylish-haskell-git-453fd203";
++    name = "stylish-haskell-git-453fd203";
      src = fetchgit {
        url = "https://github.com/nbouscal/vim-stylish-haskell.git";
-@@ -619,7 +618,7 @@ in rec
-     path = "stylish-haskell";
+       rev = "453fd203aee3d7305ea8e4088ff53bd1f5933d75";
+@@ -619,7 +621,7 @@ in rec
    };
  
--  wombat256 = simpleDerivation {
-+  wombat256 = buildVimPlugin {
-     name = "wombat256-vim-git-8734ba45";
+   wombat256 = buildVimPlugin {
+-    name = "wombat256-vim-git-8734ba45";
++    name = "wombat256-git-8734ba45";
      src = fetchgit {
        url = "https://github.com/vim-scripts/wombat256.vim.git";
-@@ -629,7 +628,7 @@ in rec
-     path = "wombat256";
+       rev = "8734ba45dcf5e38c4d2686b35c94f9fcb30427e2";
+@@ -629,7 +631,7 @@ in rec
    };
  
--  tmuxNavigator = simpleDerivation {
-+  tmuxNavigator = buildVimPlugin {
-     name = "vim-tmux-navigator-git-3de98bfc";
+   tmuxNavigator = buildVimPlugin {
+-    name = "vim-tmux-navigator-git-3de98bfc";
++    name = "tmux-navigator-git-3de98bfc";
      src = fetchgit {
        url = "https://github.com/christoomey/vim-tmux-navigator.git";
-@@ -639,7 +638,7 @@ in rec
-     path = "tmux-navigator";
+       rev = "3de98bfcee1289ce8edc6daf9a18f243180c7168";
+@@ -639,7 +641,7 @@ in rec
    };
  
--  pathogen = simpleDerivation {
-+  pathogen = buildVimPlugin {
-     name = "vim-pathogen-git-3de98bfc";
+   pathogen = buildVimPlugin {
+-    name = "vim-pathogen-git-3de98bfc";
++    name = "pathogen-git-3de98bfc";
      src = fetchgit {
        url = "https://github.com/tpope/vim-pathogen.git";
-@@ -649,7 +648,7 @@ in rec
-     path = "pathogen";
-   };
- 
--  vimoutliner = simpleDerivation {
-+  vimoutliner = buildVimPlugin {
-     name = "vimoutliner-git-dce383e7";
-     src = fetchgit {
-       url = "https://github.com/vimoutliner/vimoutliner";
+       rev = "91e6378908721d20514bbe5d18d292a0a15faf0c";
