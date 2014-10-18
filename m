@@ -1,59 +1,28 @@
-From: "Jaka Hudoklin" <jakahudoklin@gmail.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages: add scikit-learn
-Date: Sat, 18 Oct 2014 11:22:12 +0000
-Message-ID: <4578.patch.77aed3433d1c@nixpkgs.nixlore.dev>
-In-Reply-To: <4578@nixpkgs.nixlore.dev>
-References: <4578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add pidgin wrapper and a patch to look for plugins
+Date: Sat, 18 Oct 2014 11:33:40 +0000
+Message-ID: <4577.c59609020@nixpkgs.nixlore.dev>
+In-Reply-To: <4577@nixpkgs.nixlore.dev>
+References: <4577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4578/commits/77aed3433d1cbdbb9c5b8bddb1366a443864da06
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4577#issuecomment-59609020
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 30 ++++++++++++++++++++++++++++++
- 1 file changed, 30 insertions(+)
+I wanted to do this,  just don't have time right now.  I'll send a patch in ~10 hours. 
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7e44d7670dea..3ac5ff075733 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8319,6 +8319,36 @@ let
-   };
- 
- 
-+  scikitlearn = buildPythonPackage {
-+    name = "scikit-learn-0.15.2";
-+
-+    disabled = isPy3k;
-+
-+    src = pkgs.fetchurl {
-+      url = "https://pypi.python.org/packages/source/s/scikit-learn/scikit-learn-0.15.2.tar.gz";
-+      md5 = "d9822ad0238e17b382a3c756ea94fe0d";
-+    };
-+
-+    buildInputs = with self; [ nose pillow pkgs.gfortran ];
-+    propagatedBuildInputs = with self; [ numpy scipy pkgs.atlas ];
-+
-+    buildPhase = ''
-+      export ATLAS=${pkgs.atlas}
-+      ${self.python.executable} setup.py build_ext -i --fcompiler='gnu95'
-+    '';
-+
-+    checkPhase = ''
-+      LOCALE_ARCHIVE=${localePath} LC_ALL="en_US.UTF-8" HOME=$TMPDIR ATLAS="" nosetests
-+    '';
-+
-+    meta = {
-+      description = "A set of python modules for machine learning and data mining";
-+      homepage = http://scikit-learn.org;
-+      license = stdenv.lib.licenses.bsd3;
-+    };
-+  };
-+
-+
-   scripttest = buildPythonPackage rec {
-     version = "1.3";
-     name = "scripttest-${version}";
+18 октября 2014 г. 14:43:28 GMT+04:00, Jascha Geerds notifications@github.com пишет:
+
+> Great! Maybe we should send this patch upstream. What do you think?
+> 
+> ---
+> 
+> Reply to this email directly or view it on GitHub:
+> https://github.com/NixOS/nixpkgs/pull/4577#issuecomment-59606852
+
+## 
+
+Простите за краткость, создано в K-9 Mail.
