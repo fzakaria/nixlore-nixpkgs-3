@@ -1,16 +1,15 @@
 From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libdbus calls the wrong dbus-launch binary (was gnome-keyring-daemon[1898]: couldn't connect to dbus session bus)
-Date: Sat, 18 Oct 2014 11:21:59 +0000
-Message-ID: <4414.c59608460@nixpkgs.nixlore.dev>
-In-Reply-To: <4414@nixpkgs.nixlore.dev>
-References: <4414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fontconfig: update 2.10.2 -> 2.11.1
+Date: Sat, 18 Oct 2014 11:29:53 +0000
+Message-ID: <4410.c59608840@nixpkgs.nixlore.dev>
+In-Reply-To: <4410@nixpkgs.nixlore.dev>
+References: <4410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4414#issuecomment-59608460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4410#issuecomment-59608840
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm having this problem as well lately, I haven't done any upgrade or change to my system. NetworkManager is unable to read keys from the keyring because it cannot be started.
-Debugging of this stuff will be a nightmare now.
+I'm ok with most of the things, except using systemPackages to install fonts. It becomes dirty in my opinion, don't please.
