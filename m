@@ -1,17 +1,23 @@
-From: "ts468" <ts468@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Make nix-modules available when defining user environments.
-Date: Fri, 17 Oct 2014 20:47:02 +0000
-Message-ID: <4493.c59573669@nixpkgs.nixlore.dev>
-In-Reply-To: <4493@nixpkgs.nixlore.dev>
-References: <4493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webkitgtk: 2.4.6 -> 2.6.1
+Date: Sat, 18 Oct 2014 05:37:59 +0000
+Message-ID: <4544.c59600025@nixpkgs.nixlore.dev>
+In-Reply-To: <4544@nixpkgs.nixlore.dev>
+References: <4544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4493#issuecomment-59573669
-X-GitHub-Login: ts468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4544#issuecomment-59600025
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nbp, thank you very much for going to have a look at how to set up a nixuser environment! For me it's not urgent, so please take your time and finish your work on the nix/secret branch first.
+set `webkitgtk` to version 2.6.1 is not a good idea.
+there may be some confusion with webkit API and gtk version:
+- `webkitgtk2` is for gtk2 applications, only has webkit1 API.
+- `webkitgtk` is for gtk3 applications,  supports both webkit1 and webkit2 API.
 
-With my last changes I already set up a top level directory named "nixuser", which is structured similar to "nixos". The content of the new directory "nixuser" is automatically made available to nixos as well. If you're happy with that approach, I could have a look at moving further modules from nixos to nixuser.
+now we add version 2.6.1, it can only build for gtk3 with webkit2 API, and not work with any exists applications (notable gnome) in nixpkgs.
+that's why i just introduce it as webkitgtk_2_6 in my PR #4511.
+
+if you like `webkitgtk-4`, please also set `webkitgtk-3` to version 2.4.6.
