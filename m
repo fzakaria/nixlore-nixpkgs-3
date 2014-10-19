@@ -1,36 +1,19 @@
-From: =?utf-8?q?Edward_Tj=C3=B6rnhammar?= <ed@cflags.cc>
+From: "bosu" <bosu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dhcpcd: 6.4.7 -> 6.5.1
-Date: Sun, 19 Oct 2014 06:23:04 +0000
-Message-ID: <4588.patch.3b0886127808@nixpkgs.nixlore.dev>
-In-Reply-To: <4588@nixpkgs.nixlore.dev>
-References: <4588@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] New package: k2pdfopt - mobile PDF/DJVU optimizer
+Date: Sun, 19 Oct 2014 07:59:50 +0000
+Message-ID: <4589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4588/commits/3b08861278085c4d1eafbc89d1334d36ecb3b1f7
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4589
+X-GitHub-Login: bosu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/dhcpcd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+From http://www.willus.com/k2pdfopt/:
 
-diff --git a/pkgs/tools/networking/dhcpcd/default.nix b/pkgs/tools/networking/dhcpcd/default.nix
-index 3a6249744f3d..3527b80ec3a2 100644
---- a/pkgs/tools/networking/dhcpcd/default.nix
-+++ b/pkgs/tools/networking/dhcpcd/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, pkgconfig, udev }:
- 
- stdenv.mkDerivation rec {
--  name = "dhcpcd-6.4.7";
-+  name = "dhcpcd-6.5.1";
- 
-   src = fetchurl {
-     url = "http://roy.marples.name/downloads/dhcpcd/${name}.tar.bz2";
--    sha256 = "11z14nxk91g232zk4j17b822b7lvrzaa9kaxz0n6nhvihsb8025v";
-+    sha256 = "0y0falxxlahr2i630ydraq4ldr7d5mg8ar0s5np5ddl76w58dlrp";
-   };
- 
-   patches = [ /* ./lxc_ro_promote_secondaries.patch */ ];
+K2pdfopt optimizes PDF/DJVU files for mobile e-readers (e.g. the Kindle) and smartphones. It works well on multi-column PDF/DJVU files and can re-flow text even on scanned PDF files. It can also be used as a general PDF copying/cropping/re-sizing manipulation tool. It can generate native or bitmapped PDF output, with an optional OCR layer.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4589
+base-commit: 6590a19694da6418c0c9bb47eaf5eff2bd1d3e67
