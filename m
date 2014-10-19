@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add overrideDerivation to makeOverridable. Closes #4017
-Date: Sat, 18 Oct 2014 16:06:26 +0000
-Message-ID: <4033.closed.1413648386@nixpkgs.nixlore.dev>
-In-Reply-To: <4033@nixpkgs.nixlore.dev>
-References: <4033@nixpkgs.nixlore.dev>
+Subject: Re: A per-user configuration.nix
+Date: Sun, 19 Oct 2014 18:00:31 +0000
+Message-ID: <3990.c59658349@nixpkgs.nixlore.dev>
+In-Reply-To: <3990@nixpkgs.nixlore.dev>
+References: <3990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4033
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3990#issuecomment-59658349
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This issue is being addressed by the pull request #4594, taking a similar approach as #4493 suggested.  The ultimate goal is to be able to share as many modules as possible between NixUP and NixOS.
