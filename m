@@ -1,15 +1,29 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Added line SCSI_SAS_ATA y on line 62
-Date: Mon, 20 Oct 2014 13:12:24 +0000
-Message-ID: <4587.c59750677@nixpkgs.nixlore.dev>
-In-Reply-To: <4587@nixpkgs.nixlore.dev>
-References: <4587@nixpkgs.nixlore.dev>
+Subject: Enable gnutls by default on pidgin
+Date: Mon, 20 Oct 2014 14:07:43 +0000
+Message-ID: <4602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4587#issuecomment-59750677
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4602
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was able to build and run the kernel, not sure why travis failed (cc @madjar). Debian and fedora have this option, seems harmless to me. @edolstra ?
+Hi @vcunat 
+
+`all-packages.nix` this to define `pidgin`:
+
+```
+  pidgin = callPackage ../applications/networking/instant-messengers/pidgin {
+    openssl = if config.pidgin.openssl or true then openssl else null;
+    gnutls = if config.pidgin.gnutls or false then gnutls else null;
+    libgcrypt = if config.pidgin.gnutls or false then libgcrypt else null;
+    startupnotification = libstartup_notification;
+  };
+```
+
+would it make sense to have `config.pidgin.gnutls` be `true` by default for everyone? I don't understand why it is `false` by default
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/4602
