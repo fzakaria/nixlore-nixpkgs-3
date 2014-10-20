@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Using `environment.etc."os-release".text` prepends the `etc/os-release` instead of replacing the file
-Date: Mon, 20 Oct 2014 09:20:04 +0000
-Message-ID: <4599.c59713596@nixpkgs.nixlore.dev>
-In-Reply-To: <4599@nixpkgs.nixlore.dev>
-References: <4599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add pidgin wrapper and a patch to look for plugins
+Date: Mon, 20 Oct 2014 09:23:41 +0000
+Message-ID: <4577.c59713990@nixpkgs.nixlore.dev>
+In-Reply-To: <4577@nixpkgs.nixlore.dev>
+References: <4577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4599#issuecomment-59713596
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4577#issuecomment-59713990
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The NixOS manual documents NixOS option types (they're a feature of the NixOS module system, not of Nix). See http://nixos.org/nixos/manual/#idm140067877106960.
+Is there any plugin that makes use of this environment variable?
