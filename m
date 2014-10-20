@@ -1,39 +1,18 @@
-From: "Justin Bedo" <cu@cua0.org>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Update ImageMagick version
-Date: Mon, 20 Oct 2014 06:50:21 +0000
-Message-ID: <4598.patch.cd1bacb03d5d@nixpkgs.nixlore.dev>
-In-Reply-To: <4598@nixpkgs.nixlore.dev>
-References: <4598@nixpkgs.nixlore.dev>
+Subject: Using `environment.etc."os-release".text` prepends the `etc/os-release` instead of replacing the file
+Date: Mon, 20 Oct 2014 08:39:40 +0000
+Message-ID: <4599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4598/commits/cd1bacb03d5d18460de215a0c7967a4a829f7964
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4599
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/ImageMagick/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+When using `environment.etc."os-release".text`, whatever text you put inside of it prepends the text to `/etc/os-release` instead of replacing the text. Is this correct behaviour?
 
-diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
-index 64b1f5b3b2c1..e75ce535f7f2 100644
---- a/pkgs/applications/graphics/ImageMagick/default.nix
-+++ b/pkgs/applications/graphics/ImageMagick/default.nix
-@@ -18,14 +18,14 @@
- }:
- 
- let
--  version = "6.8.9-0";
-+  version = "6.8.9-8";
- in
- stdenv.mkDerivation rec {
-   name = "ImageMagick-${version}";
- 
-   src = fetchurl {
-     url = "mirror://imagemagick/${name}.tar.xz";
--    sha256 = "1lapn2798fkc2wn81slpms5p21kq4dsyg45khsk7n8p69cvrmw2b";
-+    sha256 = "1c792hbwi308lm9xkml319xaa4w3bz6hwy6i92jwrm7kqr4h8di7";
-   };
- 
-   enableParallelBuilding = true;
+That must mean that this part https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/misc/version.nix#L58-L69 is running afterwards?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/4599
