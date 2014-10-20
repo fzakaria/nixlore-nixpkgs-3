@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Linux 3.17 with iwlwifi needs CONFIG_FW_LOADER_USER_HELPER_FALLBACK=y
-Date: Mon, 20 Oct 2014 11:25:30 +0000
-Message-ID: <4552.closed.1413804330@nixpkgs.nixlore.dev>
-In-Reply-To: <4552@nixpkgs.nixlore.dev>
-References: <4552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim: add plugins
+Date: Mon, 20 Oct 2014 15:52:44 +0000
+Message-ID: <4499.c59783919@nixpkgs.nixlore.dev>
+In-Reply-To: <4499@nixpkgs.nixlore.dev>
+References: <4499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4552
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4499#issuecomment-59783919
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@jagajaga: I've merged https://github.com/NixOS/nixpkgs/pull/4580. When you have the time, please rebase and force-push to update this PR.
