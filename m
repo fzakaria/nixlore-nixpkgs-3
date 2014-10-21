@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vim and plugin managing
-Date: Tue, 21 Oct 2014 14:36:29 +0000
-Message-ID: <4569.c59937318@nixpkgs.nixlore.dev>
-In-Reply-To: <4569@nixpkgs.nixlore.dev>
-References: <4569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Make a configuration management tool based on Nix to manage User Profiles.
+Date: Tue, 21 Oct 2014 14:54:16 +0000
+Message-ID: <4594.c59940320@nixpkgs.nixlore.dev>
+In-Reply-To: <4594@nixpkgs.nixlore.dev>
+References: <4594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4569#issuecomment-59937318
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4594#issuecomment-59940320
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor nice, I will make it and PR then.
+@nbp I will do this asoap for modules, when schema will be defined, i need this support especially for docker containers and also user services. Are you planning to place all config files from etc to users home, i assume there should be some other folder for etc files.
