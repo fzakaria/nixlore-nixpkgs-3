@@ -1,15 +1,15 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Fixes and improvements to some packages
-Date: Wed, 22 Oct 2014 20:56:15 +0000
-Message-ID: <4567.c60153855@nixpkgs.nixlore.dev>
-In-Reply-To: <4567@nixpkgs.nixlore.dev>
-References: <4567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ihaskell: apply classy prelude patch
+Date: Wed, 22 Oct 2014 20:58:47 +0000
+Message-ID: <4613.merged.1414011527@nixpkgs.nixlore.dev>
+In-Reply-To: <4613@nixpkgs.nixlore.dev>
+References: <4613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4567#issuecomment-60153855
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4613
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Left few comments
+Merged into master as c2861a16493e4744ffceb71d48d68b5ed932c6ab.
