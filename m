@@ -1,15 +1,15 @@
-From: "alexanderkjeldaas" <alexanderkjeldaas@users.noreply.github.com>
+From: "MP2E" <MP2E@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Updated grsec.
-Date: Wed, 22 Oct 2014 00:22:46 +0000
-Message-ID: <4609.c60020145@nixpkgs.nixlore.dev>
-In-Reply-To: <4609@nixpkgs.nixlore.dev>
-References: <4609@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] update chocolateDoom to v2.1.0, chocolateDoomMaster removed
+Date: Wed, 22 Oct 2014 07:03:06 +0000
+Message-ID: <4610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4609#issuecomment-60020145
-X-GitHub-Login: alexanderkjeldaas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4610
+X-GitHub-Login: MP2E
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently the grsec kernels don't build because there is a mismatch between the patch version and the kernel versions used (both for stable and testing).
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4610
+base-commit: 57aaf3d36e431d36acf447bb7b3f52bd17c29f04
