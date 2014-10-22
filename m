@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "jgeerds" <jgeerds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add python package gsutil plus all its dependencies.
-Date: Wed, 22 Oct 2014 11:25:03 +0000
-Message-ID: <4608.c60070300@nixpkgs.nixlore.dev>
-In-Reply-To: <4608@nixpkgs.nixlore.dev>
-References: <4608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kde4: Use plasma-nm instead of knetworkmanager
+Date: Wed, 22 Oct 2014 11:41:20 +0000
+Message-ID: <4614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4608#issuecomment-60070300
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4614
+X-GitHub-Login: jgeerds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`python3.3-boto-2.30.0` is failing
+`plasma-nm` is the successor of `knetworkmanager`, it is written in QML and actively developed. Works fine on my machine for several weeks.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4614
+base-commit: b31ac058cc19f1ebc2a15b4f6ff4475eb91b0206
