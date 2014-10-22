@@ -1,15 +1,19 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "valeriangalliat" <valeriangalliat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] update chocolateDoom to v2.1.0, chocolateDoomMaster removed
-Date: Wed, 22 Oct 2014 16:33:42 +0000
-Message-ID: <4610.merged.1413995622@nixpkgs.nixlore.dev>
-In-Reply-To: <4610@nixpkgs.nixlore.dev>
-References: <4610@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add the Unlicense
+Date: Wed, 22 Oct 2014 16:45:16 +0000
+Message-ID: <4618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4610
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4618
+X-GitHub-Login: valeriangalliat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a07b54ec3866e63ec1890f281e4f9a469fb69622.
+Hi NixOS team,
+
+I was gazing around the licenses and I didn't found the [Unlicense](http://unlicense.org/), which is my favorite license for personal projects. Do you think it's worth adding it to the list?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4618
+base-commit: a07b54ec3866e63ec1890f281e4f9a469fb69622
