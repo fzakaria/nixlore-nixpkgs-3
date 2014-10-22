@@ -1,15 +1,15 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: A per-user configuration.nix
-Date: Sun, 19 Oct 2014 18:00:31 +0000
-Message-ID: <3990.c59658349@nixpkgs.nixlore.dev>
-In-Reply-To: <3990@nixpkgs.nixlore.dev>
-References: <3990@nixpkgs.nixlore.dev>
+Subject: Re: NixOS has gid-uid collisions in modules/misc/ids.nix
+Date: Wed, 22 Oct 2014 20:14:27 +0000
+Message-ID: <3727.c60147520@nixpkgs.nixlore.dev>
+In-Reply-To: <3727@nixpkgs.nixlore.dev>
+References: <3727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3990#issuecomment-59658349
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3727#issuecomment-60147520
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue is being addressed by the pull request #4594, taking a similar approach as #4493 suggested.  The ultimate goal is to be able to share as many modules as possible between NixUP and NixOS.
+Is this issue resolved? Do we still need to put in the assert?
