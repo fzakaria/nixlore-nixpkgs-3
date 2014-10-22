@@ -1,15 +1,18 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ihaskell: apply classy prelude patch
-Date: Wed, 22 Oct 2014 20:58:47 +0000
-Message-ID: <4613.merged.1414011527@nixpkgs.nixlore.dev>
-In-Reply-To: <4613@nixpkgs.nixlore.dev>
-References: <4613@nixpkgs.nixlore.dev>
+Subject: sxiv should use imlib2 built with giflib and not libungif
+Date: Wed, 22 Oct 2014 21:01:05 +0000
+Message-ID: <4622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4613
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4622
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2861a16493e4744ffceb71d48d68b5ed932c6ab.
+Mostly just a reminder to myself but if someone wants to do it first then go ahead. Current hack is to use older giflib which dances around the problem.
+
+Original discussion at https://github.com/muennich/sxiv/issues/180
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/4622
