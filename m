@@ -1,15 +1,17 @@
-From: "svanderburg" <svanderburg@users.noreply.github.com>
+From: "balajisivaraman" <balajisivaraman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix build-fhs-chrootenv mount script
-Date: Wed, 22 Oct 2014 08:48:31 +0000
-Message-ID: <4611.merged.1413967711@nixpkgs.nixlore.dev>
-In-Reply-To: <4611@nixpkgs.nixlore.dev>
-References: <4611@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scala: Bump up version from 2.11.1 to 2.11.3
+Date: Wed, 22 Oct 2014 09:20:18 +0000
+Message-ID: <4612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4611
-X-GitHub-Login: svanderburg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4612
+X-GitHub-Login: balajisivaraman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 37c94eae5abab8df737a0fb205e319d61ce491ac.
+Bumped up Scala default version from 2.11.1 to 2.11.3.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4612
+base-commit: 37c94eae5abab8df737a0fb205e319d61ce491ac
