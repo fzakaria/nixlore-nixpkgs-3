@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernel: Add update script
-Date: Wed, 22 Oct 2014 22:38:29 +0000
-Message-ID: <4559.c60167184@nixpkgs.nixlore.dev>
-In-Reply-To: <4559@nixpkgs.nixlore.dev>
-References: <4559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Fixes and improvements to some packages
+Date: Wed, 22 Oct 2014 22:56:48 +0000
+Message-ID: <4567.c60169110@nixpkgs.nixlore.dev>
+In-Reply-To: <4567@nixpkgs.nixlore.dev>
+References: <4567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4559#issuecomment-60167184
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4567#issuecomment-60169110
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra @shlevy what do you think?
+Let the splitting begin.
