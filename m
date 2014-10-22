@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python-wrapper broken by recent re-factoring
-Date: Sun, 19 Oct 2014 15:08:05 +0000
-Message-ID: <1826.c59652627@nixpkgs.nixlore.dev>
-In-Reply-To: <1826@nixpkgs.nixlore.dev>
-References: <1826@nixpkgs.nixlore.dev>
+Subject: Re: Set meta.license to list of attrsets once Nix 1.7 is released
+Date: Wed, 22 Oct 2014 22:14:48 +0000
+Message-ID: <1933.closed.1414016088@nixpkgs.nixlore.dev>
+In-Reply-To: <1933@nixpkgs.nixlore.dev>
+References: <1933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1826#issuecomment-59652627
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1933
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For what it's worth: having this fix in `release-14.04` is not important to me. If this works in `master`, I'll be happy.
+Closed.
