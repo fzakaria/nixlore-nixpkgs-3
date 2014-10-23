@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "aaronlevin" <aaronlevin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed: upgrade to 1.0 version
-Date: Wed, 22 Oct 2014 22:43:22 +0000
-Message-ID: <4397.c60167693@nixpkgs.nixlore.dev>
-In-Reply-To: <4397@nixpkgs.nixlore.dev>
-References: <4397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] New Package: Google Cloud SDK
+Date: Thu, 23 Oct 2014 00:14:16 +0000
+Message-ID: <4528.c60175883@nixpkgs.nixlore.dev>
+In-Reply-To: <4528@nixpkgs.nixlore.dev>
+References: <4528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4397#issuecomment-60167693
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4528#issuecomment-60175883
+X-GitHub-Login: aaronlevin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matejc any input?
+@aristidb could be a regression on google's part? I will remove the sha check and retry.
