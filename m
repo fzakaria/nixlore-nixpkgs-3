@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rdflib does not seem to support python3
-Date: Wed, 22 Oct 2014 22:34:37 +0000
-Message-ID: <2472.closed.1414017277@nixpkgs.nixlore.dev>
-In-Reply-To: <2472@nixpkgs.nixlore.dev>
-References: <2472@nixpkgs.nixlore.dev>
+Subject: Re: EOL the 13.10 branch?
+Date: Thu, 23 Oct 2014 15:59:10 +0000
+Message-ID: <2461.c60262171@nixpkgs.nixlore.dev>
+In-Reply-To: <2461@nixpkgs.nixlore.dev>
+References: <2461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2472
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2461#issuecomment-60262171
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
++1. I didn't even know 13.10 was still supposed to receive security fixes :-)
