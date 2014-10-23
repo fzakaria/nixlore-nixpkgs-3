@@ -1,50 +1,37 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] smpeg: fix smpeg-config
-Date: Thu, 23 Oct 2014 00:48:15 +0000
-Message-ID: <4630.patch.56d73eae01c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] SDL_mixer: add mp3 support
+Date: Thu, 23 Oct 2014 00:48:16 +0000
+Message-ID: <4630.patch.05760bb2c790@nixpkgs.nixlore.dev>
 In-Reply-To: <4630@nixpkgs.nixlore.dev>
 References: <4630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4630/commits/56d73eae01c9fe55eb2b32f83ce416e56b328ea3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4630/commits/05760bb2c79007c7a3f0ccc3f667e5663157d7e6
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/smpeg/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/SDL_mixer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/smpeg/default.nix b/pkgs/development/libraries/smpeg/default.nix
-index 30c1f4937ecf..c2473ae2c5db 100644
---- a/pkgs/development/libraries/smpeg/default.nix
-+++ b/pkgs/development/libraries/smpeg/default.nix
+diff --git a/pkgs/development/libraries/SDL_mixer/default.nix b/pkgs/development/libraries/SDL_mixer/default.nix
+index 7aca033c147b..22a67b13e0b0 100644
+--- a/pkgs/development/libraries/SDL_mixer/default.nix
++++ b/pkgs/development/libraries/SDL_mixer/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetchsvn, SDL, autoconf, automake, libtool, gtk, m4, pkgconfig, mesa }:
-+{ stdenv, fetchsvn, SDL, autoconf, automake, libtool, gtk, m4, pkgconfig, mesa, makeWrapper }:
+-{ stdenv, fetchurl, SDL, libogg, libvorbis, enableNativeMidi ? false, fluidsynth ? null }:
++{ stdenv, fetchurl, SDL, libogg, libvorbis, smpeg, enableNativeMidi ? false, fluidsynth ? null }:
  
  stdenv.mkDerivation rec {
-   name = "smpeg-svn${version}";
-@@ -12,7 +12,9 @@ stdenv.mkDerivation rec {
+   pname   = "SDL_mixer";
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+     sha256 = "0alrhqgm40p4c92s26mimg9cm1y7rzr6m0p49687jxd9g6130i0n";
+   };
  
-   enableParallelBuilding = true;
+-  buildInputs = [SDL libogg libvorbis fluidsynth];
++  buildInputs = [SDL libogg libvorbis fluidsynth smpeg];
  
--  buildInputs = [ SDL autoconf automake libtool gtk m4 pkgconfig mesa ];
-+  buildInputs = [ SDL gtk mesa ];
-+
-+  nativeBuildInputs = [ autoconf automake libtool m4 pkgconfig makeWrapper ];
+   configureFlags = "--disable-music-ogg-shared" + stdenv.lib.optionalString enableNativeMidi " --enable-music-native-midi-gpl";
  
-   preConfigure = ''
-     touch NEWS AUTHORS ChangeLog
-@@ -26,6 +28,10 @@ stdenv.mkDerivation rec {
-     -e 's,"SDL_thread.h",<SDL/SDL_thread.h>,' \
-     -e 's,"SDL_types.h",<SDL/SDL_types.h>,' \
-       $out/include/smpeg/*.h
-+
-+    wrapProgram $out/bin/smpeg-config \
-+      --prefix PATH ":" "${pkgconfig}/bin" \
-+      --prefix PKG_CONFIG_PATH ":" "${SDL}/lib/pkgconfig"
-   '';
- 
-   meta = {
