@@ -1,17 +1,17 @@
-From: "fmap" <fmap@users.noreply.github.com>
+From: "asppsa" <asppsa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] girara: Update to 0.2.3
-Date: Thu, 23 Oct 2014 12:05:04 +0000
-Message-ID: <4605.c60228925@nixpkgs.nixlore.dev>
-In-Reply-To: <4605@nixpkgs.nixlore.dev>
-References: <4605@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Upgrade Pure to 0.63
+Date: Thu, 23 Oct 2014 12:39:45 +0000
+Message-ID: <4635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4605#issuecomment-60228925
-X-GitHub-Login: fmap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4635
+X-GitHub-Login: asppsa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That flag was introduced with GCC 4.9.
+Also added a "check" phase, added myself to the maintainers array, and removed the explicit requirement for LLVM 3.4 (this package is supposed to work with either 3.3 or 3.4)
 
-Didn't see this; working patch at https://github.com/NixOS/nixpkgs/pull/4634.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4635
+base-commit: c9de1ea49e8c188e524951a4256247e801bb25e2
