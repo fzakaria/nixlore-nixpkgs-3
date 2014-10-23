@@ -1,15 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: libc: purity problems with `/bin/sh` used to implement `system(3)`
-Date: Thu, 23 Oct 2014 10:09:11 +0000
-Message-ID: <1424.c60218042@nixpkgs.nixlore.dev>
+Date: Thu, 23 Oct 2014 10:26:09 +0000
+Message-ID: <1424.c60219579@nixpkgs.nixlore.dev>
 In-Reply-To: <1424@nixpkgs.nixlore.dev>
 References: <1424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1424#issuecomment-60218042
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1424#issuecomment-60219579
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Of course, it would include hardcoding the bash path in glibc to that point. As you say, copying bash and re-patchelfing it should work, and it's a nicer solution (assuming bash uses glibc only in RPATH).
+Yeah so a glibc that includes bash seems to be the cleanest.
+
+Then to optimize disk space and memory page reuse, `glibc` should include
+the current `bashInteractive` and `bashInteractive` should just be `glibc`.
+
+So on Darwin, we're not using glibc and therefore they would stay separate,
+right?
