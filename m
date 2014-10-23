@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fmap" <fmap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Xfce mixer applet does not work
-Date: Thu, 23 Oct 2014 11:45:47 +0000
-Message-ID: <4563.c60227154@nixpkgs.nixlore.dev>
-In-Reply-To: <4563@nixpkgs.nixlore.dev>
-References: <4563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Updated Zathura (+ MuPDF and DjVu plugins) and Girara.
+Date: Thu, 23 Oct 2014 12:02:55 +0000
+Message-ID: <4634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4563#issuecomment-60227154
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4634
+X-GitHub-Login: fmap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, I see now. I was assuming that `xfce4-panel --restart` would make it pick up the env I passed it, but it did not. Your approach with killing it first works. Thanks!
+Cc: @garbas
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4634
+base-commit: 72ad2486068c293b4597022347dceb66935aca73
