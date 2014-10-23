@@ -1,15 +1,15 @@
-From: "aaronlevin" <aaronlevin@users.noreply.github.com>
+From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] New Package: Google Cloud SDK
-Date: Thu, 23 Oct 2014 00:46:20 +0000
-Message-ID: <4528.c60178149@nixpkgs.nixlore.dev>
-In-Reply-To: <4528@nixpkgs.nixlore.dev>
-References: <4528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Elixir's mix shouldn't be added to wrapProgram
+Date: Thu, 23 Oct 2014 07:36:26 +0000
+Message-ID: <4479.c60202502@nixpkgs.nixlore.dev>
+In-Reply-To: <4479@nixpkgs.nixlore.dev>
+References: <4479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4528#issuecomment-60178149
-X-GitHub-Login: aaronlevin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4479#issuecomment-60202502
+X-GitHub-Login: sjmackenzie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aristidb I just rebased onto `HEAD` and ran `nix-build -A google-cloud-sdk` without any issue.
+It would be really neat if this could be merged - @the-kenny does it look good?
