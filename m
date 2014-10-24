@@ -1,18 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Nixos tests for desktops
-Date: Fri, 24 Oct 2014 10:14:38 +0000
-Message-ID: <4651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add Dockerfile, which builds docker with nix package manager
+Date: Fri, 24 Oct 2014 10:17:44 +0000
+Message-ID: <4642.c60369237@nixpkgs.nixlore.dev>
+In-Reply-To: <4642@nixpkgs.nixlore.dev>
+References: <4642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4651
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4642#issuecomment-60369237
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The 384mb of ram is starting to be a little for tests, in particular when running the gnome test only 7mb are left free.
-Currently it's hardcoded in https://github.com/NixOS/nixpkgs/blob/master/nixos/lib/test-driver/Machine.pm.
-It should be instead specified test-by-test, or just bumped to 512mb.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/4651
+@offlinehacker you think you can create a NixOS account and manage it for now? i guess you're the biggest docker+nix user
