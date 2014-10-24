@@ -1,15 +1,17 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "MaddieM4" <MaddieM4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rxvt_unicode: add some plugins and a wrapper
-Date: Fri, 24 Oct 2014 15:45:36 +0000
-Message-ID: <4626.c60406052@nixpkgs.nixlore.dev>
-In-Reply-To: <4626@nixpkgs.nixlore.dev>
-References: <4626@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Update Hawkthorne game to v0.12.0
+Date: Fri, 24 Oct 2014 16:15:57 +0000
+Message-ID: <4655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4626#issuecomment-60406052
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4655
+X-GitHub-Login: MaddieM4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Also, "-with-plugins" is canonical way to name this, right?
+Journey to the Center of Hawkthorne has fairly frequent releases - every 2 weeks, roughly - but I'm not planning to update the package that frequently. Even so, there's new content and bug fixes that we ought to catch up to.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4655
+base-commit: 4ecacf55b9fa2d2310e5c37e19f8c17cfb15b36e
