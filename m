@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "jgeerds" <jgeerds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix python26Packages.sqlite3
-Date: Fri, 24 Oct 2014 14:13:45 +0000
-Message-ID: <4646.merged.1414160025@nixpkgs.nixlore.dev>
-In-Reply-To: <4646@nixpkgs.nixlore.dev>
-References: <4646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix virtualenvwrapper's PYTHONPATH
+Date: Fri, 24 Oct 2014 15:06:29 +0000
+Message-ID: <4654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4646
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4654
+X-GitHub-Login: jgeerds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0272a469a9c5f325d544e1f169d41e69f8f64ab7.
+This patch fixes the `virtualenvwrapper` issues (#66) for me. See also my comment: https://github.com/geerds/nixpkgs/commit/c1f761bac9581675036e5151d6a6a68c01255101
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4654
+base-commit: 4ecacf55b9fa2d2310e5c37e19f8c17cfb15b36e
