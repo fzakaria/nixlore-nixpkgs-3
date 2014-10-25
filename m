@@ -1,30 +1,19 @@
-From: "Raffael Mancini" <raffael@mancini.lu>
+From: "meditans" <meditans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python-box2d: disable for python > 2.7
-Date: Sat, 25 Oct 2014 15:08:34 +0000
-Message-ID: <4660.patch.b1dfef0f87a5@nixpkgs.nixlore.dev>
-In-Reply-To: <4660@nixpkgs.nixlore.dev>
-References: <4660@nixpkgs.nixlore.dev>
+Subject: Re: Haskell package sbv not recognized by ghc and ghci
+Date: Sat, 25 Oct 2014 15:12:27 +0000
+Message-ID: <4652.c60485811@nixpkgs.nixlore.dev>
+In-Reply-To: <4652@nixpkgs.nixlore.dev>
+References: <4652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4660/commits/b1dfef0f87a55d6005002fd5cc94ba2fd037e8ca
-X-GitHub-Login: sepi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4652#issuecomment-60485811
+X-GitHub-Login: meditans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
+Ok, the `nix-shell -p haskellPackages.ghc -p haskellPackages.sbv --pure` command works, so probably is not a `sbv` problem per se.
+But I cleared all my user profile installed programs, via `nix-env -e '*'` (reinstalling only haskell environment later), and this is the [output of a simple compilation with `ghc -v`](http://lpaste.net/113209). Still Data.SBV not found, but regrettably I don't know how to solve the problem with that information.
+Also, my `/etc/nixos/configuration.nix` doesn't contain anything haskell related.
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 790015af2e63..000ff72bd48d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1059,6 +1059,7 @@ let
-   box2d = buildPythonPackage rec {
-     name = "box2d-${version}";
-     version = "2.3b0";
-+    disabled = (!isPy27);
- 
-     src = pkgs.fetchurl {
-       url = "https://pypi.python.org/packages/source/B/Box2D/Box2D-2.3b0.zip";
+PS: do you mean that I didn't actually post my `config.nix` it or that I shouldn't?
