@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "aristidb" <aristidb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fontconfig: update 2.10.2 -> 2.11.1
-Date: Sat, 25 Oct 2014 14:09:38 +0000
-Message-ID: <4410.c60484073@nixpkgs.nixlore.dev>
-In-Reply-To: <4410@nixpkgs.nixlore.dev>
-References: <4410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Termite update
+Date: Sat, 25 Oct 2014 14:33:40 +0000
+Message-ID: <4545.c60484727@nixpkgs.nixlore.dev>
+In-Reply-To: <4545@nixpkgs.nixlore.dev>
+References: <4545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4410#issuecomment-60484073
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4545#issuecomment-60484727
+X-GitHub-Login: aristidb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That seems sensible to me.
+Does not build in chroot.
