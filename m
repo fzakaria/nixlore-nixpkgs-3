@@ -1,15 +1,17 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] MPV: update to 0.6.1
-Date: Sat, 25 Oct 2014 20:21:09 +0000
-Message-ID: <4664.merged.1414268469@nixpkgs.nixlore.dev>
-In-Reply-To: <4664@nixpkgs.nixlore.dev>
-References: <4664@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vim: add pathogen as a plugin loader
+Date: Sat, 25 Oct 2014 20:22:15 +0000
+Message-ID: <4665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4664
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4665
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e18e983dedc6fead653fa4a27109409866fdb10.
+See https://github.com/NixOS/nixpkgs/issues/4569 for details.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4665
+base-commit: 1b68c7b1345b7e41114dfac369a6283a697add59
