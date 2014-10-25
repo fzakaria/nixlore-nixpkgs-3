@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fontconfig: update 2.10.2 -> 2.11.1
-Date: Sat, 25 Oct 2014 11:33:16 +0000
-Message-ID: <4410.c60479812@nixpkgs.nixlore.dev>
-In-Reply-To: <4410@nixpkgs.nixlore.dev>
-References: <4410@nixpkgs.nixlore.dev>
+Subject: Re: SourceGraph doesn't work
+Date: Sat, 25 Oct 2014 13:21:04 +0000
+Message-ID: <4297.c60482567@nixpkgs.nixlore.dev>
+In-Reply-To: <4297@nixpkgs.nixlore.dev>
+References: <4297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4410#issuecomment-60479812
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4297#issuecomment-60482567
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, well, github does not show the change, presumably because it was in exactly the same commit hash, only pushed into the official repo.
+If someone feels like making changes to the package, please go ahead! Meanwhile, this issue feels like it's been resolved for the time being -- so I'm closing it.
