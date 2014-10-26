@@ -1,178 +1,372 @@
 From: "Charles Strahan" <charles.c.strahan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 67/71] ruby: rewrite `sup` package
-Date: Sun, 26 Oct 2014 20:11:55 +0000
-Message-ID: <4677.patch.f52c32fcfccb@nixpkgs.nixlore.dev>
+Subject: [PATCH 68/71] consule: use new bundlerEnv
+Date: Sun, 26 Oct 2014 20:11:56 +0000
+Message-ID: <4677.patch.317d78d14539@nixpkgs.nixlore.dev>
 In-Reply-To: <4677@nixpkgs.nixlore.dev>
 References: <4677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4677/commits/f52c32fcfccbecfc52f68571a3ce866f59e91459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4677/commits/317d78d145393932042ff7f802655dd1a934a6f8
 X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/mailreaders/sup/Gemfile        |  10 +-
- .../networking/mailreaders/sup/Gemfile.lock   |  24 +++-
- .../networking/mailreaders/sup/default.nix    | 111 +++++++-----------
- .../networking/mailreaders/sup/gemset.nix     |  96 ++++++++++++++-
- .../mailreaders/sup/mkrf_conf_xapian.rb       |  14 +++
- .../mailreaders/sup/xapian-Rakefile           |  38 ++++++
- .../interpreters/ruby/bundler-env.nix         |  30 +++--
- .../interpreters/ruby/monkey_patches.rb       |  11 +-
- pkgs/development/libraries/xapian/default.nix |   6 +-
- pkgs/top-level/all-packages.nix               |  32 +----
- 10 files changed, 244 insertions(+), 128 deletions(-)
- create mode 100644 pkgs/applications/networking/mailreaders/sup/mkrf_conf_xapian.rb
- create mode 100644 pkgs/applications/networking/mailreaders/sup/xapian-Rakefile
+ .../networking/mailreaders/sup/default.nix    |  37 +----
+ .../mailreaders/sup/mkrf_conf_xapian.rb       |  14 --
+ .../mailreaders/sup/xapian-Rakefile           |  38 -----
+ .../interpreters/ruby/bundler-env.nix         |  29 ++--
+ .../ruby/bundler-env/default-gem-config.nix   | 138 ++++++++++++++++++
+ .../interpreters/ruby/bundler-env/location.rb |  84 +++++++++++
+ .../ruby/bundler-env/mkrf_conf_xapian.rb      |  14 ++
+ .../ruby/bundler-env/xapian-Rakefile          |  38 +++++
+ pkgs/development/interpreters/ruby/fixes.nix  |  89 -----------
+ pkgs/development/libraries/v8/3.16.14.nix     |  11 +-
+ pkgs/servers/consul/default.nix               |  14 +-
+ pkgs/servers/consul/gemset.nix                |  16 +-
+ pkgs/top-level/all-packages.nix               |   4 +-
+ 13 files changed, 318 insertions(+), 208 deletions(-)
+ delete mode 100644 pkgs/applications/networking/mailreaders/sup/mkrf_conf_xapian.rb
+ delete mode 100644 pkgs/applications/networking/mailreaders/sup/xapian-Rakefile
+ create mode 100644 pkgs/development/interpreters/ruby/bundler-env/default-gem-config.nix
+ create mode 100644 pkgs/development/interpreters/ruby/bundler-env/location.rb
+ create mode 100644 pkgs/development/interpreters/ruby/bundler-env/mkrf_conf_xapian.rb
+ create mode 100644 pkgs/development/interpreters/ruby/bundler-env/xapian-Rakefile
+ delete mode 100644 pkgs/development/interpreters/ruby/fixes.nix
 
-diff --git a/pkgs/applications/networking/mailreaders/sup/Gemfile b/pkgs/applications/networking/mailreaders/sup/Gemfile
-index f7d13a163268..a57feb5d21f3 100644
---- a/pkgs/applications/networking/mailreaders/sup/Gemfile
-+++ b/pkgs/applications/networking/mailreaders/sup/Gemfile
-@@ -1,6 +1,8 @@
- source "https://rubygems.org"
- 
--#gem "sup", "0.20.0"
--#gem 'sup', '~> 0.20.0'
--#gem 'gpgme'
--gem 'gpgme', '2.0.7'
-+gem 'sup'
-+gem 'gpgme'
-+
-+# Sup tries to `xapian-ruby` in its extconf instead of listing it as a
-+# dependency.
-+gem 'xapian-ruby', "~> 1.2.15"
-diff --git a/pkgs/applications/networking/mailreaders/sup/Gemfile.lock b/pkgs/applications/networking/mailreaders/sup/Gemfile.lock
-index 2f56752d9a2f..fe8746b9f724 100644
---- a/pkgs/applications/networking/mailreaders/sup/Gemfile.lock
-+++ b/pkgs/applications/networking/mailreaders/sup/Gemfile.lock
-@@ -1,12 +1,34 @@
- GEM
-   remote: https://rubygems.org/
-   specs:
-+    chronic (0.9.1)
-     gpgme (2.0.7)
-       mini_portile (>= 0.5.0, <= 0.6.0)
-+    highline (1.6.21)
-+    locale (2.1.0)
-+    lockfile (2.1.3)
-+    mime-types (1.25.1)
-     mini_portile (0.6.0)
-+    ncursesw (1.4.9)
-+    rmail-sup (1.0.1)
-+    sup (0.20.0)
-+      chronic (~> 0.9.1)
-+      highline
-+      locale (~> 2.0)
-+      lockfile
-+      mime-types (~> 1.0)
-+      ncursesw (~> 1.4.0)
-+      rmail-sup (~> 1.0.1)
-+      trollop (>= 1.12)
-+      unicode (~> 0.4.4)
-+    trollop (2.1.1)
-+    unicode (0.4.4.2)
-+    xapian-ruby (1.2.19.1)
- 
- PLATFORMS
-   ruby
- 
- DEPENDENCIES
--  gpgme (= 2.0.7)
-+  gpgme
-+  sup
-+  xapian-ruby (~> 1.2.15)
 diff --git a/pkgs/applications/networking/mailreaders/sup/default.nix b/pkgs/applications/networking/mailreaders/sup/default.nix
-index 3d537d83f430..874d662754f9 100644
+index 874d662754f9..19715d7b255b 100644
 --- a/pkgs/applications/networking/mailreaders/sup/default.nix
 +++ b/pkgs/applications/networking/mailreaders/sup/default.nix
-@@ -1,79 +1,52 @@
--{ stdenv, fetchurl, ruby, rake, rubygems, makeWrapper, ncursesw_sup
--, xapian_ruby, gpgme, libiconvOrEmpty, mime_types, chronic, trollop, lockfile
--, gettext, iconv, locale, text, highline, rmail_sup, unicode, gnupg, which
--, bundler, git }:
-+{ stdenv, lib, bundlerEnv, gpgme, ruby, ncurses, writeText, zlib, xapian, pkgconfig, which }:
+@@ -1,4 +1,5 @@
+-{ stdenv, lib, bundlerEnv, gpgme, ruby, ncurses, writeText, zlib, xapian, pkgconfig, which }:
++{ stdenv, lib, bundlerEnv, gpgme, ruby, ncurses, writeText, zlib, xapian
++, pkgconfig, which }:
  
--stdenv.mkDerivation rec {
--  version = "0.18.0";
--  name    = "sup-${version}";
-+bundlerEnv {
-+  name = "sup-0.20.0";
+ bundlerEnv {
+   name = "sup-0.20.0";
+@@ -8,40 +9,6 @@ bundlerEnv {
+   lockfile = ./Gemfile.lock;
+   gemset = ./gemset.nix;
  
--  meta = {
--    description = "A curses threads-with-tags style email client";
--    homepage    = http://supmua.org;
--    license     = stdenv.lib.licenses.gpl2;
--    maintainers = with stdenv.lib.maintainers; [ lovek323 ];
--    platforms   = stdenv.lib.platforms.unix;
--    broken = true;
+-  fixes.gpgme = attrs: {
+-    buildInputs = [ gpgme ];
 -  };
 -
--  dontStrip = true;
-+  inherit ruby;
-+  gemfile = ./Gemfile;
-+  lockfile = ./Gemfile.lock;
-+  gemset = ./gemset.nix;
+-  fixes.ncursesw = attrs: {
+-    buildInputs = [ ncurses ];
+-    buildArgs = [
+-      "--with-cflags=-I${ncurses}/include"
+-      "--with-ldflags=-L${ncurses}/lib"
+-    ];
+-  };
+-
+-  fixes.xapian-ruby = attrs: {
+-    # use the system xapian
+-    buildInputs = [ xapian pkgconfig zlib ];
+-    postPatch = ''
+-      cp ${./xapian-Rakefile} Rakefile
+-    '';
+-    preInstall = ''
+-      export XAPIAN_CONFIG=${xapian}/bin/xapian-config
+-    '';
+-  };
+-
+-  fixes.sup = attrs: {
+-    # prevent sup from trying to dynamically install `xapian-ruby`.
+-    postPatch = ''
+-      cp ${./mkrf_conf_xapian.rb} ext/mkrf_conf_xapian.rb
+-
+-      substituteInPlace lib/sup/crypto.rb \
+-        --replace 'which gpg2' \
+-                  '${which}/bin/which gpg2'
+-    '';
+-  };
+-
+   meta = with lib; {
+     description = "A curses threads-with-tags style email client";
+     homepage    = http://supmua.org;
+diff --git a/pkgs/applications/networking/mailreaders/sup/mkrf_conf_xapian.rb b/pkgs/applications/networking/mailreaders/sup/mkrf_conf_xapian.rb
+deleted file mode 100644
+index e19f06e23ac2..000000000000
+--- a/pkgs/applications/networking/mailreaders/sup/mkrf_conf_xapian.rb
++++ /dev/null
+@@ -1,14 +0,0 @@
+-require 'rubygems'
+-require 'rubygems/command.rb'
+-require 'rubygems/dependency_installer.rb'
+-require 'rbconfig'
+-
+-begin
+-  Gem::Command.build_args = ARGV
+-rescue NoMethodError
+-end
+-
+-# create dummy rakefile to indicate success
+-f = File.open(File.join(File.dirname(__FILE__), "Rakefile"), "w")
+-f.write("task :default\n")
+-f.close
+diff --git a/pkgs/applications/networking/mailreaders/sup/xapian-Rakefile b/pkgs/applications/networking/mailreaders/sup/xapian-Rakefile
+deleted file mode 100644
+index 9f0b8e72f08c..000000000000
+--- a/pkgs/applications/networking/mailreaders/sup/xapian-Rakefile
++++ /dev/null
+@@ -1,38 +0,0 @@
+-# encoding: utf-8
+-# Install the xapian binaries into the lib folder of the gem
+-require 'rbconfig'
+-
+-c = RbConfig::CONFIG
+-
+-def system!(cmd)
+-  puts cmd
+-  system(cmd) or raise
+-end
+-
+-source_dir = 'xapian_source'
+-bindings = Dir["#{source_dir}/xapian-bindings-*"].first
+-bindings = File.basename(bindings, ".tar.xz")
+-
+-task :default do
+-  system! "tar -xJf #{source_dir}/#{bindings}.tar.xz"
+-
+-  prefix = Dir.pwd
+-  ENV['LDFLAGS'] = "-L#{prefix}/lib"
+-
+-  system! "mkdir -p lib"
+-
+-  Dir.chdir bindings do
+-    ENV['RUBY'] ||= "#{c['bindir']}/#{c['RUBY_INSTALL_NAME']}"
+-    system! "./configure --prefix=#{prefix} --exec-prefix=#{prefix} --with-ruby"
+-    system! "make clean all"
+-  end
+-
+-  system! "cp -r #{bindings}/ruby/.libs/_xapian.* lib"
+-  system! "cp #{bindings}/ruby/xapian.rb lib"
+-
+-  system! "rm lib/*.la"
+-  system! "rm lib/*.lai"
+-
+-  system! "rm -R #{bindings}"
+-  system! "rm -R #{source_dir}"
+-end
+diff --git a/pkgs/development/interpreters/ruby/bundler-env.nix b/pkgs/development/interpreters/ruby/bundler-env.nix
+index 3ccc1b8ff917..352451c15033 100644
+--- a/pkgs/development/interpreters/ruby/bundler-env.nix
++++ b/pkgs/development/interpreters/ruby/bundler-env.nix
+@@ -1,13 +1,12 @@
+ { stdenv, runCommand, writeText, writeScript, writeScriptBin, ruby, lib
+-, callPackage , gemFixes, fetchurl, fetchgit, buildRubyGem
+-, bundler_HEAD
++, callPackage, defaultGemConfig, fetchurl, fetchgit, buildRubyGem , bundler_HEAD
+ , git
+ }@defs:
  
--  src = fetchurl {
--    url    = "https://github.com/sup-heliotrope/sup/archive/release-${version}.tar.gz";
--    sha256 = "1dhg0i2v0ddhwi32ih5lc56x00kbaikd2wdplgzlshq0nljr9xy0";
-+  fixes.gpgme = attrs: {
+ # This is a work-in-progress.
+ # The idea is that his will replace load-ruby-env.nix.
+ 
+-{ name, gemset, gemfile, lockfile, ruby ? defs.ruby, fixes ? gemFixes
++{ name, gemset, gemfile, lockfile, ruby ? defs.ruby, gemConfig ? defaultGemConfig
+ , enableParallelBuilding ? false # TODO: this might not work, given the env-var shinanigans.
+ , documentation ? false
+ , meta ? {}
+@@ -37,9 +36,9 @@ let
+       src = (fetchers."${attrs.source.type}" attrs);
+     };
+ 
+-  applyFixes = attrs:
+-    if fixes ? "${attrs.name}"
+-    then attrs // fixes."${attrs.name}" attrs
++  applyGemConfigs = attrs:
++    if gemConfig ? "${attrs.name}"
++    then attrs // gemConfig."${attrs.name}" attrs
+     else attrs;
+ 
+   needsPatch = attrs:
+@@ -118,7 +117,7 @@ let
+     };
+ 
+   instantiate = (attrs:
+-    applyPatches (applyFixes (applySrc attrs))
++    applyPatches (applyGemConfigs (applySrc attrs))
+   );
+ 
+   instantiated = lib.flip lib.mapAttrs (import gemset) (name: attrs:
+@@ -236,15 +235,15 @@ let
+     end
+   '';
+ 
+-  needsBuildArgs = attrs: attrs ? buildArgs;
++  needsBuildFlags = attrs: attrs ? buildFlags;
+ 
+-  mkBuildArgs = spec:
+-    "export BUNDLE_BUILD__${lib.toUpper spec.name}='${lib.concatStringsSep " " (map shellEscape spec.buildArgs)}'";
++  mkBuildFlags = spec:
++    "export BUNDLE_BUILD__${lib.toUpper spec.name}='${lib.concatStringsSep " " (map shellEscape spec.buildFlags)}'";
+ 
+-  allBuildArgs =
++  allBuildFlags =
+     lib.concatStringsSep "\n"
+-      (map mkBuildArgs
+-        (lib.filter needsBuildArgs (attrValues instantiated)));
++      (map mkBuildFlags
++        (lib.filter needsBuildFlags (attrValues instantiated)));
+ 
+ in
+ 
+@@ -266,6 +265,8 @@ stdenv.mkDerivation {
+ 
+   installPhase = ''
+     # Copy the Gemfile and Gemfile.lock
++    #mkdir out
++    #out=$(pwd -P)/out
+ 
+     mkdir -p $bundle
+     export BUNDLE_GEMFILE=$bundle/Gemfile
+@@ -285,7 +286,7 @@ stdenv.mkDerivation {
+     mkdir env
+     ${runPreInstallers}
+ 
+-    ${allBuildArgs}
++    ${allBuildFlags}
+ 
+     ${lib.optionalString (!documentation) ''
+       mkdir home
+diff --git a/pkgs/development/interpreters/ruby/bundler-env/default-gem-config.nix b/pkgs/development/interpreters/ruby/bundler-env/default-gem-config.nix
+new file mode 100644
+index 000000000000..b4ae465d37ec
+--- /dev/null
++++ b/pkgs/development/interpreters/ruby/bundler-env/default-gem-config.nix
+@@ -0,0 +1,138 @@
++# The standard set of gems in nixpkgs including potential fixes.
++#
++# The gemset is derived from two points of entry:
++# - An attrset describing a gem, including version, source and dependencies
++#   This is just meta data, most probably automatically generated by a tool
++#   like Bundix (https://github.com/aflatter/bundix).
++#   {
++#     name = "bundler";
++#     version = "1.6.5";
++#     sha256 = "1s4x0f5by9xs2y24jk6krq5ky7ffkzmxgr4z1nhdykdmpsi2zd0l";
++#     dependencies = [ "rake" ];
++#   }
++# - An optional derivation that may override how the gem is built. For popular
++#   gems that don't behave correctly, fixes are already provided in the form of
++#   derivations.
++#
++# This seperates "what to build" (the exact gem versions) from "how to build"
++# (to make gems behave if necessary).
++
++{ lib, fetchurl, writeScript, ruby, libxml2, libxslt, python, stdenv, which
++, libiconv, postgresql, v8, v8_3_16_14, clang, sqlite, zlib, imagemagick, pkgconfig
++, ncurses, xapian, gpgme, utillinux
++}:
++
++let
++  v8 = v8_3_16_14;
++
++in
++
++{
++  bundler = attrs: {
++    dontPatchShebangs = true;
++  };
++
++  gpgme = attrs: {
 +    buildInputs = [ gpgme ];
-   };
- 
--  buildInputs =
--    [ rake ruby rubygems makeWrapper gpgme ncursesw_sup xapian_ruby
--      libiconvOrEmpty git ];
--
--  phases = [ "unpackPhase" "buildPhase" "installPhase" ];
--
--  buildPhase = ''
--    # the builder uses git to get a listing of the files
--    export EMAIL="nobody@in.here"
--    git init >/dev/null
--    git add .
--    git commit -m "message" >/dev/null
--    gem build sup.gemspec
--  '';
--
--  installPhase = ''
--    export HOME=$TMP/home; mkdir -pv "$HOME"
--
--    GEM_PATH="$GEM_PATH:$out/${ruby.gemPath}"
--    GEM_PATH="$GEM_PATH:${chronic}/${ruby.gemPath}"
--    GEM_PATH="$GEM_PATH:${gettext}/${ruby.gemPath}"
--    GEM_PATH="$GEM_PATH:${gpgme}/${ruby.gemPath}"
--    GEM_PATH="$GEM_PATH:${highline}/${ruby.gemPath}"
--    GEM_PATH="$GEM_PATH:${iconv}/${ruby.gemPath}"
--    GEM_PATH="$GEM_PATH:${locale}/${ruby.gemPath}"
--    GEM_PATH="$GEM_PATH:${lockfile}/${ruby.gemPath}"
--    GEM_PATH="$GEM_PATH:${mime_types}/${ruby.gemPath}"
--    GEM_PATH="$GEM_PATH:${ncursesw_sup}/${ruby.gemPath}"
--    GEM_PATH="$GEM_PATH:${rmail_sup}/${ruby.gemPath}"
--    GEM_PATH="$GEM_PATH:${text}/${ruby.gemPath}"
--    GEM_PATH="$GEM_PATH:${trollop}/${ruby.gemPath}"
--    GEM_PATH="$GEM_PATH:${unicode}/${ruby.gemPath}"
--    GEM_PATH="$GEM_PATH:${xapian_ruby}/${ruby.gemPath}"
--
--    # Don't install some dependencies -- we have already installed
--    # the dependencies but gem doesn't acknowledge this
--    gem install --no-verbose --install-dir "$out/${ruby.gemPath}" \
--        --bindir "$out/bin" --no-rdoc --no-ri sup-${version}.gem \
--        --ignore-dependencies >/dev/null
-+  fixes.ncursesw = attrs: {
++  };
++
++  libv8 = attrs: {
++    buildInputs = [ which v8 python ];
++    # The  "--with-system-v8" flag doesn't seem to work...
++    postPatch = ''
++      rm -r vendor
++      cp ${./location.rb} ext/libv8/location.rb
++      cat <<-EOF > ext/libv8/extconf.rb
++      require 'mkmf'
++      create_makefile('libv8')
++
++      require File.expand_path '../location', __FILE__
++      location = Libv8::Location::System.new
++
++      exit location.install!
++      EOF
++    '';
++  };
++
++  ncursesw = attrs: {
 +    buildInputs = [ ncurses ];
-+    buildArgs = [
++    buildFlags = [
 +      "--with-cflags=-I${ncurses}/include"
 +      "--with-ldflags=-L${ncurses}/lib"
 +    ];
 +  };
- 
--    # specify ruby interpreter explicitly
--    sed -i '1 s|^.*$|#!${ruby}/bin/ruby|' bin/sup-sync-back-maildir
-+  fixes.xapian-ruby = attrs: {
++
++  nokogiri = attrs: {
++    buildFlags = [
++      "--use-system-libraries"
++      "--with-zlib-dir=${zlib}"
++      "--with-xml2-lib=${libxml2}/lib"
++      "--with-xml2-include=${libxml2}/include/libxml2"
++      "--with-xslt-lib=${libxslt}/lib"
++      "--with-xslt-include=${libxslt}/include"
++      "--with-exslt-lib=${libxslt}/lib"
++      "--with-exslt-include=${libxslt}/include"
++      "--with-iconv-dir=${libiconv}"
++    ];
++  };
++
++  pg = attrs: {
++    buildFlags = [
++      "--with-pg-config=${postgresql}/bin/pg_config"
++    ];
++  };
++
++  rmagick = attrs: {
++    buildInputs = [ imagemagick pkgconfig ];
++  };
++
++  sqlite3 = attrs: {
++    buildFlags = [
++      "--with-sqlite3-include=${sqlite}/include"
++      "--with-sqlite3-lib=${sqlite}/lib"
++    ];
++  };
++
++  sup = attrs: {
++    # prevent sup from trying to dynamically install `xapian-ruby`.
++    postPatch = ''
++      cp ${./mkrf_conf_xapian.rb} ext/mkrf_conf_xapian.rb
++
++      substituteInPlace lib/sup/crypto.rb \
++        --replace 'which gpg2' \
++                  '${which}/bin/which gpg2'
++    '';
++  };
++
++  therubyracer = attrs: {
++    #preInstall = ''
++    #  ln -s ${clang}/bin/clang $TMPDIR/gcc
++    #  ln -s ${clang}/bin/clang++ $TMPDIR/g++
++    #  export PATH=$TMPDIR:$PATH
++    #'';
++
++    #buildInputs = [
++    #  utillinux # for `flock`
++    #];
++
++    #postInstall = ''
++    #'';
++
++    buildFlags = [
++      "--with-v8-dir=${v8}"
++      "--with-v8-include=${v8}/include"
++      "--with-v8-lib=${v8}/lib"
++    ];
++  };
++
++  xapian-ruby = attrs: {
 +    # use the system xapian
 +    buildInputs = [ xapian pkgconfig zlib ];
 +    postPatch = ''
@@ -182,156 +376,102 @@ index 3d537d83f430..874d662754f9 100644
 +      export XAPIAN_CONFIG=${xapian}/bin/xapian-config
 +    '';
 +  };
- 
--    cp bin/sup-sync-back-maildir "$out/bin"
-+  fixes.sup = attrs: {
-+    # prevent sup from trying to dynamically install `xapian-ruby`.
-+    postPatch = ''
-+      cp ${./mkrf_conf_xapian.rb} ext/mkrf_conf_xapian.rb
- 
--    for prog in $out/bin/*; do
--      wrapProgram "$prog" --prefix GEM_PATH : "$GEM_PATH" --prefix PATH : "${gnupg}/bin:${which}/bin"
--    done
-+      substituteInPlace lib/sup/crypto.rb \
-+        --replace 'which gpg2' \
-+                  '${which}/bin/which gpg2'
-+    '';
-+  };
- 
--    for prog in $out/gems/*/bin/*; do
--      [[ -e "$out/bin/$(basename $prog)" ]]
--    done
--  '';
-+  meta = with lib; {
-+    description = "A curses threads-with-tags style email client";
-+    homepage    = http://supmua.org;
-+    license     = with licenses; gpl2;
-+    maintainers = with maintainers; [ cstrahan lovek323 ];
-+    platforms   = platforms.unix;
-+  };
- }
-diff --git a/pkgs/applications/networking/mailreaders/sup/gemset.nix b/pkgs/applications/networking/mailreaders/sup/gemset.nix
-index de28a5dfeb39..e39da3dac85e 100644
---- a/pkgs/applications/networking/mailreaders/sup/gemset.nix
-+++ b/pkgs/applications/networking/mailreaders/sup/gemset.nix
-@@ -1,7 +1,14 @@
- {
--  gpgme = {
-+  "chronic" = {
-+    version = "0.9.1";
-+    source = {
-+      type = "gem";
-+      sha256 = "0kspaxpfy7yvyk1lvpx31w852qfj8wb9z04mcj5bzi70ljb9awqk";
-+    };
-+  };
-+  "gpgme" = {
-     version = "2.0.7";
--    src = {
-+    source = {
-       type = "gem";
-       sha256 = "1p84zhiri2ihcld7py9mwc2kg5xs5da8fk11zhndrhmw05yvf5mr";
-     };
-@@ -9,11 +16,92 @@
-       "mini_portile"
-     ];
-   };
--  mini_portile = {
-+  "highline" = {
-+    version = "1.6.21";
-+    source = {
-+      type = "gem";
-+      sha256 = "06bml1fjsnrhd956wqq5k3w8cyd09rv1vixdpa3zzkl6xs72jdn1";
-+    };
-+  };
-+  "locale" = {
-+    version = "2.1.0";
-+    source = {
-+      type = "gem";
-+      sha256 = "18bb0g24flq9dr8qv4j7pm7w9i2vmvmqrbmry95ibf1r1c4s60yj";
-+    };
-+  };
-+  "lockfile" = {
-+    version = "2.1.3";
-+    source = {
-+      type = "gem";
-+      sha256 = "0dij3ijywylvfgrpi2i0k17f6w0wjhnjjw0k9030f54z56cz7jrr";
-+    };
-+  };
-+  "mime-types" = {
-+    version = "1.25.1";
-+    source = {
-+      type = "gem";
-+      sha256 = "0mhzsanmnzdshaba7gmsjwnv168r1yj8y0flzw88frw1cickrvw8";
-+    };
-+  };
-+  "mini_portile" = {
-     version = "0.6.0";
--    src = {
-+    source = {
-       type = "gem";
-       sha256 = "09kcn4g63xrdirgwxgjikqg976rr723bkc9bxfr29pk22cj3wavn";
-     };
-   };
-+  "ncursesw" = {
-+    version = "1.4.9";
-+    source = {
-+      type = "gem";
-+      sha256 = "154cls3b237imdbhih7rni5p85nw6mpbpkzdw08jxzvqaml7q093";
-+    };
-+  };
-+  "rmail-sup" = {
-+    version = "1.0.1";
-+    source = {
-+      type = "gem";
-+      sha256 = "1xswk101s560lxqaax3plqh8vjx7jjspnggdwb3q80m358f92q9g";
-+    };
-+  };
-+  "sup" = {
-+    version = "0.20.0";
-+    source = {
-+      type = "gem";
-+      sha256 = "1lpqgrqkv29xr1h1142qsbmknlshpgys7fc3w1nkyhib8s3ikamg";
-+    };
-+    dependencies = [
-+      "chronic"
-+      "highline"
-+      "locale"
-+      "lockfile"
-+      "mime-types"
-+      "ncursesw"
-+      "rmail-sup"
-+      "trollop"
-+      "unicode"
-+    ];
-+  };
-+  "trollop" = {
-+    version = "2.1.1";
-+    source = {
-+      type = "gem";
-+      sha256 = "0z5dvh7glwqjprlihsjx67hfzy4whsjfhqj9akyyrby9q5va1i4k";
-+    };
-+  };
-+  "unicode" = {
-+    version = "0.4.4.2";
-+    source = {
-+      type = "gem";
-+      sha256 = "15fggljzan8zvmr8h12b5m7pcj1gvskmmnx367xs4p0rrpnpil8g";
-+    };
-+  };
-+  "xapian-ruby" = {
-+    version = "1.2.19.1";
-+    source = {
-+      type = "gem";
-+      sha256 = "1crfrmc8kf6qq1xcfcmgf213zg66badpg4d86n7y9x3i1f5lxlbv";
-+    };
-+  };
- }
-\ No newline at end of file
-diff --git a/pkgs/applications/networking/mailreaders/sup/mkrf_conf_xapian.rb b/pkgs/applications/networking/mailreaders/sup/mkrf_conf_xapian.rb
++}
+diff --git a/pkgs/development/interpreters/ruby/bundler-env/location.rb b/pkgs/development/interpreters/ruby/bundler-env/location.rb
+new file mode 100644
+index 000000000000..bea759d6a0c8
+--- /dev/null
++++ b/pkgs/development/interpreters/ruby/bundler-env/location.rb
+@@ -0,0 +1,84 @@
++# See: https://github.com/cowboyd/libv8/pull/161
++
++require 'yaml'
++require 'pathname'
++require File.expand_path '../paths', __FILE__
++
++module Libv8
++  class Location
++    def install!
++      File.open(Pathname(__FILE__).dirname.join('.location.yml'), "w") do |f|
++        f.write self.to_yaml
++      end
++      return 0
++    end
++
++    def self.load!
++      File.open(Pathname(__FILE__).dirname.join('.location.yml')) do |f|
++        YAML.load f
++      end
++    end
++
++    class Vendor < Location
++      def install!
++        require File.expand_path '../builder', __FILE__
++        builder = Libv8::Builder.new
++        exit_status = builder.build_libv8!
++        super if exit_status == 0
++        verify_installation!
++        return exit_status
++      end
++      def configure(context = MkmfContext.new)
++        context.incflags.insert 0, Libv8::Paths.include_paths.map{|p| "-I#{p}"}.join(" ")  + " "
++        context.ldflags.insert 0, Libv8::Paths.object_paths.join(" ") + " "
++      end
++
++      def verify_installation!
++        Libv8::Paths.object_paths.each do |p|
++          fail ArchiveNotFound, p unless File.exist? p
++        end
++      end
++
++      class ArchiveNotFound < StandardError
++        def initialize(filename)
++          super "libv8 did not install properly, expected binary v8 archive '#{filename}'to exist, but it was not found"
++        end
++      end
++    end
++
++    class System < Location
++      def configure(context = MkmfContext.new)
++        context.send(:dir_config, 'v8')
++        context.send(:find_header, 'v8.h') or fail NotFoundError
++        context.send(:have_library, 'v8') or fail NotFoundError
++      end
++
++      class NotFoundError < StandardError
++        def initialize(*args)
++          super(<<-EOS)
++You have chosen to use the version of V8 found on your system
++and *not* the one that is bundle with the libv8 rubygem. However,
++it could not be located. please make sure you have a version of
++v8 that is compatible with #{Libv8::VERSION} installed. You may
++need to special --with-v8-dir options if it is in a non-standard
++location
++
++thanks,
++The Mgmt
++
++EOS
++        end
++      end
++    end
++
++    class MkmfContext
++      def incflags
++        $INCFLAGS
++      end
++
++      def ldflags
++        $LDFLAGS
++      end
++    end
++  end
++end
+diff --git a/pkgs/development/interpreters/ruby/bundler-env/mkrf_conf_xapian.rb b/pkgs/development/interpreters/ruby/bundler-env/mkrf_conf_xapian.rb
 new file mode 100644
 index 000000000000..e19f06e23ac2
 --- /dev/null
-+++ b/pkgs/applications/networking/mailreaders/sup/mkrf_conf_xapian.rb
++++ b/pkgs/development/interpreters/ruby/bundler-env/mkrf_conf_xapian.rb
 @@ -0,0 +1,14 @@
 +require 'rubygems'
 +require 'rubygems/command.rb'
@@ -347,11 +487,11 @@ index 000000000000..e19f06e23ac2
 +f = File.open(File.join(File.dirname(__FILE__), "Rakefile"), "w")
 +f.write("task :default\n")
 +f.close
-diff --git a/pkgs/applications/networking/mailreaders/sup/xapian-Rakefile b/pkgs/applications/networking/mailreaders/sup/xapian-Rakefile
+diff --git a/pkgs/development/interpreters/ruby/bundler-env/xapian-Rakefile b/pkgs/development/interpreters/ruby/bundler-env/xapian-Rakefile
 new file mode 100644
 index 000000000000..9f0b8e72f08c
 --- /dev/null
-+++ b/pkgs/applications/networking/mailreaders/sup/xapian-Rakefile
++++ b/pkgs/development/interpreters/ruby/bundler-env/xapian-Rakefile
 @@ -0,0 +1,38 @@
 +# encoding: utf-8
 +# Install the xapian binaries into the lib folder of the gem
@@ -391,193 +531,257 @@ index 000000000000..9f0b8e72f08c
 +  system! "rm -R #{bindings}"
 +  system! "rm -R #{source_dir}"
 +end
-diff --git a/pkgs/development/interpreters/ruby/bundler-env.nix b/pkgs/development/interpreters/ruby/bundler-env.nix
-index 1ea982c111e4..3ccc1b8ff917 100644
---- a/pkgs/development/interpreters/ruby/bundler-env.nix
-+++ b/pkgs/development/interpreters/ruby/bundler-env.nix
-@@ -1,6 +1,5 @@
- { stdenv, runCommand, writeText, writeScript, writeScriptBin, ruby, lib
- , callPackage , gemFixes, fetchurl, fetchgit, buildRubyGem
--#, bundler_PATCHED
- , bundler_HEAD
- , git
- }@defs:
-@@ -10,7 +9,9 @@
- 
- { name, gemset, gemfile, lockfile, ruby ? defs.ruby, fixes ? gemFixes
- , enableParallelBuilding ? false # TODO: this might not work, given the env-var shinanigans.
--, documentation ? false}@args:
-+, documentation ? false
-+, meta ? {}
-+}@args:
- 
- let
- 
-@@ -127,22 +128,26 @@ let
-   needsPreInstall = attrs:
-     (attrs ? preInstall) || (attrs ? buildInputs) || (attrs ? nativeBuildInputs);
- 
--  createPreInstallers = lib.fold (next: acc:
-+  # TODO: support cross compilation? look at stdenv/generic/default.nix.
-+  runPreInstallers = lib.fold (next: acc:
-     if !needsPreInstall next
-     then acc
-     else acc + ''
--      cp ${writeScript "${next.name}-pre-install" ''
-+      ${writeScript "${next.name}-pre-install" ''
-         #!${stdenv.shell}
- 
--        buildInputs="${toString (next.buildInputs or [])}"
--        nativeBuildInputs="${toString (next.nativeBuildInputs or [])}"
-+        export nativeBuildInputs="${toString ((next.nativeBuildInputs or []) ++ (next.buildInputs or []))}"
- 
-         source ${stdenv}/setup
- 
-+        header "running pre-install script for ${next.name}"
-+
-         ${next.preInstall or ""}
- 
-         ${ruby}/bin/ruby -e 'print ENV.inspect' > env/${next.name}
--      ''} pre-installers/${next.name}
-+
-+        stopNest
-+      ''}
-     ''
-   ) "" (attrValues instantiated);
- 
-@@ -245,18 +250,23 @@ in
- 
- stdenv.mkDerivation {
-   inherit name;
-+
-   buildInputs = [
-     ruby
-     bundler
-     git
-   ];
-+
-   phases = [ "installPhase" "fixupPhase" ];
-+
-   outputs = [
-     "out"    # the installed libs/bins
-     "bundle" # supporting files for bundler
-   ];
-+
-   installPhase = ''
-     # Copy the Gemfile and Gemfile.lock
-+
-     mkdir -p $bundle
-     export BUNDLE_GEMFILE=$bundle/Gemfile
-     cp ${gemfile} $BUNDLE_GEMFILE
-@@ -273,8 +283,7 @@ stdenv.mkDerivation {
-     ${copyGems}
- 
-     mkdir env
--    mkdir pre-installers
--    ${createPreInstallers}
-+    ${runPreInstallers}
- 
-     ${allBuildArgs}
- 
-@@ -289,8 +298,11 @@ stdenv.mkDerivation {
-     export RUBYOPT="-rmonkey_patches.rb -I $(pwd -P)"
-     bundler install --frozen --binstubs ${lib.optionalString enableParallelBuilding "--jobs $NIX_BUILD_CORES"}
-   '';
-+
-   passthru = {
-     inherit ruby;
-     inherit bundler;
-   };
-+
-+  inherit meta;
- }
-diff --git a/pkgs/development/interpreters/ruby/monkey_patches.rb b/pkgs/development/interpreters/ruby/monkey_patches.rb
-index 8e5ab632f74b..5877f2e7bfb2 100644
---- a/pkgs/development/interpreters/ruby/monkey_patches.rb
-+++ b/pkgs/development/interpreters/ruby/monkey_patches.rb
-@@ -133,14 +133,9 @@ Bundler::Installer.class_eval do
-   # and then set it back to what it was originally.
-   alias original_install_gem_from_spec install_gem_from_spec
-   def install_gem_from_spec(spec, standalone = false, worker = 0)
--    pre_installer = "pre-installers/#{spec.name}"
--    if File.exist?(pre_installer)
--      system(pre_installer)
--      unless $?.success?
--        Bundler.ui.error "The pre-installer script for #{spec.name} failed!"
--        exit 1
--      end
--      env = eval(Bundler.read_file("env/#{spec.name}"))
-+    env_dump = "env/#{spec.name}"
-+    if File.exist?(env_dump)
-+      env = eval(Bundler.read_file(env_dump))
-       unless env
-         Bundler.ui.error "The environment variables for #{spec.name} could not be loaded!"
-         exit 1
-diff --git a/pkgs/development/libraries/xapian/default.nix b/pkgs/development/libraries/xapian/default.nix
-index d74a85a9162d..575fb73084c5 100644
---- a/pkgs/development/libraries/xapian/default.nix
-+++ b/pkgs/development/libraries/xapian/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, libuuid, zlib }:
- 
- stdenv.mkDerivation {
--  name = "xapian-1.2.8";
-+  name = "xapian-1.2.19";
- 
-   src = fetchurl {
--    url = http://oligarchy.co.uk/xapian/1.2.8/xapian-core-1.2.8.tar.gz;
--    sha256 = "00411ebac66a5592b87fc57ccfeb234c84b929ed23c185befb5df9929df3d4f9";
-+    url = http://oligarchy.co.uk/xapian/1.2.19/xapian-core-1.2.19.tar.xz;
-+    sha256 = "11a7lm3w3pchk4rx144nc2p31994spyqmldm18ph86zzi01jcy2a";
-   };
- 
-   buildInputs = [ libuuid zlib ];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 72eaa4075173..177fd3d657e6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10643,42 +10643,14 @@ let
- 
-   pcmanfm = callPackage ../applications/misc/pcmanfm { };
- 
--  ruby_gpgme = callPackage ../development/libraries/ruby_gpgme {
--    ruby = ruby_1_9_3;
--    hoe = rubyPackages.hoe;
+diff --git a/pkgs/development/interpreters/ruby/fixes.nix b/pkgs/development/interpreters/ruby/fixes.nix
+deleted file mode 100644
+index 0b8545090c51..000000000000
+--- a/pkgs/development/interpreters/ruby/fixes.nix
++++ /dev/null
+@@ -1,89 +0,0 @@
+-# The standard set of gems in nixpkgs including potential fixes.
+-#
+-# The gemset is derived from two points of entry:
+-# - An attrset describing a gem, including version, source and dependencies
+-#   This is just meta data, most probably automatically generated by a tool
+-#   like Bundix (https://github.com/aflatter/bundix).
+-#   {
+-#     name = "bundler";
+-#     version = "1.6.5";
+-#     sha256 = "1s4x0f5by9xs2y24jk6krq5ky7ffkzmxgr4z1nhdykdmpsi2zd0l";
+-#     dependencies = [ "rake" ];
+-#   }
+-# - An optional derivation that may override how the gem is built. For popular
+-#   gems that don't behave correctly, fixes are already provided in the form of
+-#   derivations.
+-#
+-# This seperates "what to build" (the exact gem versions) from "how to build"
+-# (to make gems behave if necessary).
+-
+-{ lib, fetchurl, writeScript, ruby, libxml2, libxslt, python, stdenv, which
+-, libiconv, postgresql, v8_3_16_14, clang, sqlite, zlib, imagemagick, pkgconfig}:
+-
+-let
+-  v8 = v8_3_16_14;
+-
+-in
+-
+-{
+-  bundler = attrs: {
+-    dontPatchShebangs = true;
 -  };
 -
--  ruby_ncursesw_sup = callPackage ../development/libraries/ruby_ncursesw_sup { };
+-  libv8 = attrs: {
+-    buildFlags = [ "--with-system-v8" ];
+-    buildInputs = [ which v8 python ];
+-  };
 -
-   shotcut = callPackage ../applications/video/shotcut { mlt = mlt-qt5; };
+-  nokogiri = attrs: {
+-    buildFlags = [
+-      "--use-system-libraries"
+-      "--with-zlib-dir=${zlib}"
+-      "--with-xml2-lib=${libxml2}/lib"
+-      "--with-xml2-include=${libxml2}/include/libxml2"
+-      "--with-xslt-lib=${libxslt}/lib"
+-      "--with-xslt-include=${libxslt}/include"
+-      "--with-exslt-lib=${libxslt}/lib"
+-      "--with-exslt-include=${libxslt}/include"
+-      "--with-iconv-dir=${libiconv}"
+-    ];
+-  };
+-
+-  pg = attrs: {
+-    buildFlags = [
+-      "--with-pg-config=${postgresql}/bin/pg_config"
+-    ];
+-  };
+-
+-  rmagick = attrs: {
+-    buildInputs = [ imagemagick pkgconfig ];
+-  };
+-
+-  sqlite3 = attrs: {
+-    buildFlags = [
+-      "--with-sqlite3-include=${sqlite}/include"
+-      "--with-sqlite3-lib=${sqlite}/lib"
+-    ];
+-  };
+-
+-  therubyracer = attrs: {
+-    dontBuild = false;
+-
+-    preInstall = ''
+-      ln -s ${clang}/bin/clang $TMPDIR/gcc
+-      ln -s ${clang}/bin/clang++ $TMPDIR/g++
+-      export PATH=$TMPDIR:$PATH
+-    '';
+-
+-    postInstall = stdenv.lib.optionalString stdenv.isDarwin ''
+-      cat >> $out/nix-support/setup-hook <<EOF
+-        export DYLD_INSERT_LIBRARIES="$DYLD_INSERT_LIBRARIES''${!DYLD_INSERT_LIBRARIES:+:}${v8}/lib/libv8.dylib"
+-      EOF
+-    '';
+-
+-    buildFlags = [
+-      "--with-v8-dir=${v8}" "--with-v8-include=${v8}/include"
+-      "--with-v8-lib=${v8}/lib"
+-    ];
+-  };
+-}
+diff --git a/pkgs/development/libraries/v8/3.16.14.nix b/pkgs/development/libraries/v8/3.16.14.nix
+index b1b8474ab25e..3594bd3404ba 100644
+--- a/pkgs/development/libraries/v8/3.16.14.nix
++++ b/pkgs/development/libraries/v8/3.16.14.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, gyp, readline, python, which, icu }:
++{ stdenv, lib, fetchurl, gyp, readline, python, which, icu, utillinux}:
  
-   smplayer = callPackage ../applications/video/smplayer { };
+ assert readline != null;
  
-   smtube = callPackage ../applications/video/smtube {};
+@@ -35,9 +35,12 @@ stdenv.mkDerivation rec {
+   '';
  
--  sup = with rubyPackages; callPackage ../applications/networking/mailreaders/sup {
--    ruby = ruby_1_9_3.override {
--      cursesSupport = true;
--    };
--
--    inherit gettext highline iconv locale lockfile
--      text trollop xapian_ruby which;
--
--    rmail_sup = ""; # missing
--    unicode = "";
--
--    # See https://github.com/NixOS/nixpkgs/issues/1804 and
--    # https://github.com/NixOS/nixpkgs/issues/2146
--    bundler = pkgs.lib.overrideDerivation pkgs.rubyPackages.bundler (
--      oldAttrs: {
--        dontPatchShebangs = 1;
--      }
--    );
--    chronic      = chronic;
--    gpgme        = ruby_gpgme;
--    mime_types   = mime_types;
--    ncursesw_sup = ruby_ncursesw_sup;
--    rake         = rake;
-+  sup = callPackage ../applications/networking/mailreaders/sup {
-+    ruby = ruby_1_9_3.override { cursesSupport = true; };
+   nativeBuildInputs = [ which ];
+-  buildInputs = [ readline python icu ];
++  buildInputs = [ readline python icu ] ++ lib.optional stdenv.isLinux utillinux;
++
++  NIX_CFLAGS_COMPILE = "-Wno-error";
+ 
+   buildFlags = [
++    #"LINK=g++"
+     "-C out"
+     "builddir=$(CURDIR)/Release"
+     "BUILDTYPE=Release"
+@@ -48,9 +51,9 @@ stdenv.mkDerivation rec {
+   installPhase = ''
+     install -vD out/Release/d8 "$out/bin/d8"
+     ${if stdenv.system == "x86_64-darwin" then ''
+-    install -vD out/Release/libv8.dylib "$out/lib/libv8.dylib"
++    install -vD out/Release/lib.target/libv8.dylib "$out/lib/libv8.dylib"
+     '' else ''
+-    install -vD out/Release/libv8.so "$out/lib/libv8.so"
++    install -vD out/Release/lib.target/libv8.so "$out/lib/libv8.so"
+     ''}
+     cp -vr include "$out/"
+   '';
+diff --git a/pkgs/servers/consul/default.nix b/pkgs/servers/consul/default.nix
+index f056a8d496e6..afe4a8e127d6 100644
+--- a/pkgs/servers/consul/default.nix
++++ b/pkgs/servers/consul/default.nix
+@@ -1,9 +1,15 @@
+-{ stdenv, lib, go, fetchgit, fetchhg, fetchbzr, fetchFromGitHub
+-, ruby, nodejs, loadRubyEnv }:
++{ stdenv, lib, go, fetchgit, fetchhg, fetchbzr, fetchFromGitHub , ruby , nodejs
++, bundlerEnv }:
+ 
+ let
+   version = "0.4.1";
+-  rubyEnv = loadRubyEnv { gemset = ./gemset.nix; };
++  # `sass` et al
++  gems = bundlerEnv {
++    name = "consul-deps";
++    gemfile = ./Gemfile;
++    lockfile = ./Gemfile.lock;
++    gemset = ./gemset.nix;
++  };
+ in
+ 
+ with lib;
+@@ -14,7 +20,7 @@ stdenv.mkDerivation {
+     inherit stdenv lib fetchgit fetchhg fetchbzr fetchFromGitHub;
    };
  
-   synfigstudio = callPackage ../applications/graphics/synfigstudio {
+-  buildInputs = [ go ruby rubyEnv.sass rubyEnv.uglifier nodejs ];
++  buildInputs = [ go ruby gems nodejs ];
+ 
+   buildPhase = ''
+     # Build consul binary
+diff --git a/pkgs/servers/consul/gemset.nix b/pkgs/servers/consul/gemset.nix
+index a31df61554f0..bf417f8c411c 100644
+--- a/pkgs/servers/consul/gemset.nix
++++ b/pkgs/servers/consul/gemset.nix
+@@ -1,42 +1,42 @@
+ {
+   execjs = {
+     version = "2.0.2";
+-    src = {
++    source = {
+       type = "gem";
+       sha256 = "167kbkyql7nvvwjsgdw5z8j66ngq7kc59gxfwsxhqi5fl1z0jbjs";
+     };
+   };
+   json = {
+     version = "1.8.1";
+-    src = {
++    source = {
+       type = "gem";
+       sha256 = "0002bsycvizvkmk1jyv8px1hskk6wrjfk4f7x5byi8gxm6zzn6wn";
+     };
+   };
+   libv8 = {
+     version = "3.16.14.3";
+-    src = {
++    source = {
+       type = "gem";
+       sha256 = "1arjjbmr9zxkyv6pdrihsz1p5cadzmx8308vgfvrhm380ccgridm";
+     };
+   };
+   ref = {
+     version = "1.0.5";
+-    src = {
++    source = {
+       type = "gem";
+       sha256 = "19qgpsfszwc2sfh6wixgky5agn831qq8ap854i1jqqhy1zsci3la";
+     };
+   };
+   sass = {
+     version = "3.3.6";
+-    src = {
++    source = {
+       type = "gem";
+       sha256 = "0ra0kxx52cgyrq6db7a1vysk984ilshbx40bcf527k8b3fha6k5r";
+     };
+   };
+   therubyracer = {
+     version = "0.12.1";
+-    src = {
++    source = {
+       type = "gem";
+       sha256 = "106fqimqyaalh7p6czbl5m2j69z8gv7cm10mjb8bbb2p2vlmqmi6";
+     };
+@@ -47,7 +47,7 @@
+   };
+   uglifier = {
+     version = "2.5.0";
+-    src = {
++    source = {
+       type = "gem";
+       sha256 = "0b9kxgyg8cv3g1bp6casndfzfy71jd9xyjxwng0lj90vzqrgjp20";
+     };
+@@ -56,4 +56,4 @@
+       "json"
+     ];
+   };
+-}
+\ No newline at end of file
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 177fd3d657e6..7f526fc3e84c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -680,7 +680,7 @@ let
+   cloud-init = callPackage ../tools/virtualization/cloud-init { };
+ 
+   consul = callPackage ../servers/consul {
+-    inherit ruby rubyPackages;
++   # inherit ruby;
+   };
+ 
+   consul_ui = consul.ui;
+@@ -4304,7 +4304,7 @@ let
+   bundler_HEAD = import ../development/interpreters/ruby/bundler-head.nix {
+     inherit buildRubyGem coreutils fetchgit;
+   };
+-  gemFixes = callPackage ../development/interpreters/ruby/fixes.nix { };
++  defaultGemConfig = callPackage ../development/interpreters/ruby/bundler-env/default-gem-config.nix { };
+   buildRubyGem = callPackage ../development/interpreters/ruby/gem.nix { };
+   loadRubyEnv = callPackage ../development/interpreters/ruby/load-ruby-env.nix { };
+   bundlerEnv = callPackage ../development/interpreters/ruby/bundler-env.nix { };
