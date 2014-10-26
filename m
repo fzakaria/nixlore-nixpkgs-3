@@ -1,133 +1,30 @@
-From: "Charles Strahan" <charles.c.strahan@gmail.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 71/71] ruby: fixup mpdcron
-Date: Sun, 26 Oct 2014 20:11:59 +0000
-Message-ID: <4677.patch.034488ec80bb@nixpkgs.nixlore.dev>
-In-Reply-To: <4677@nixpkgs.nixlore.dev>
-References: <4677@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/20] nixos: iso-image: use syslinux bootloader for USB booting support
+Date: Sun, 26 Oct 2014 20:37:09 +0000
+Message-ID: <4678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4677/commits/034488ec80bb5efd5e2945fed660a2e3003099f3
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4678
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/mailreaders/sup/.bundle/config |  2 --
- .../ruby/bundler-env/default-gem-config.nix   |  3 +--
- pkgs/tools/audio/mpdcron/Gemfile              |  2 ++
- pkgs/tools/audio/mpdcron/Gemfile.lock         | 12 ++++++++++++
- pkgs/tools/audio/mpdcron/default.nix          | 15 +++++++++++----
- pkgs/tools/audio/mpdcron/gemset.nix           | 19 +++++++++++++++++++
- 6 files changed, 45 insertions(+), 8 deletions(-)
- delete mode 100644 pkgs/applications/networking/mailreaders/sup/.bundle/config
- create mode 100644 pkgs/tools/audio/mpdcron/Gemfile
- create mode 100644 pkgs/tools/audio/mpdcron/Gemfile.lock
- create mode 100644 pkgs/tools/audio/mpdcron/gemset.nix
+This changes the bootloader for iso generation from Grub to syslinux. In addition this adds USB booting support, so that "dd" can be used to burn the generated ISO to USB thumbdrives
+instead of needing applications like UnetBootin.
 
-diff --git a/pkgs/applications/networking/mailreaders/sup/.bundle/config b/pkgs/applications/networking/mailreaders/sup/.bundle/config
-deleted file mode 100644
-index 88cb2d529351..000000000000
---- a/pkgs/applications/networking/mailreaders/sup/.bundle/config
-+++ /dev/null
-@@ -1,2 +0,0 @@
-----
--BUNDLE_NO_INSTALL: true
-diff --git a/pkgs/development/interpreters/ruby/bundler-env/default-gem-config.nix b/pkgs/development/interpreters/ruby/bundler-env/default-gem-config.nix
-index 9b9bf5d85db9..7b10cd152e56 100644
---- a/pkgs/development/interpreters/ruby/bundler-env/default-gem-config.nix
-+++ b/pkgs/development/interpreters/ruby/bundler-env/default-gem-config.nix
-@@ -63,8 +63,7 @@ in
-       "--with-xslt-include=${libxslt}/include"
-       "--with-exslt-lib=${libxslt}/lib"
-       "--with-exslt-include=${libxslt}/include"
--      "--with-iconv-dir=${libiconv}"
--    ];
-+    ] ++ lib.optional stdenv.isDarwin "--with-iconv-dir=${libiconv}";
-   };
- 
-   pg = attrs: {
-diff --git a/pkgs/tools/audio/mpdcron/Gemfile b/pkgs/tools/audio/mpdcron/Gemfile
-new file mode 100644
-index 000000000000..e0814bc4ddab
---- /dev/null
-+++ b/pkgs/tools/audio/mpdcron/Gemfile
-@@ -0,0 +1,2 @@
-+source "https://rubygems.org"
-+gem "nokogiri"
-diff --git a/pkgs/tools/audio/mpdcron/Gemfile.lock b/pkgs/tools/audio/mpdcron/Gemfile.lock
-new file mode 100644
-index 000000000000..e97aaf669f76
---- /dev/null
-+++ b/pkgs/tools/audio/mpdcron/Gemfile.lock
-@@ -0,0 +1,12 @@
-+GEM
-+  remote: https://rubygems.org/
-+  specs:
-+    mini_portile (0.6.2)
-+    nokogiri (1.6.5)
-+      mini_portile (~> 0.6.0)
-+
-+PLATFORMS
-+  ruby
-+
-+DEPENDENCIES
-+  nokogiri
-diff --git a/pkgs/tools/audio/mpdcron/default.nix b/pkgs/tools/audio/mpdcron/default.nix
-index 535ac5378fca..d368ee321afe 100644
---- a/pkgs/tools/audio/mpdcron/default.nix
-+++ b/pkgs/tools/audio/mpdcron/default.nix
-@@ -1,7 +1,14 @@
- { stdenv, fetchgit, autoconf, automake, libtool, pkgconfig, glib, libdaemon, buildRubyGem
--, mpd_clientlib, curl, sqlite, ruby, rubyPackages, libnotify, pandoc }:
-+, mpd_clientlib, curl, sqlite, ruby, bundlerEnv, libnotify, pandoc }:
- 
--stdenv.mkDerivation rec {
-+let
-+  gemEnv = bundlerEnv {
-+    name = "mpdcron-bundle";
-+    gemfile = ./Gemfile;
-+    lockfile = ./Gemfile.lock;
-+    gemset = ./gemset.nix;
-+  };
-+in stdenv.mkDerivation rec {
-   version = "20130809";
-   name    = "mpdcron-${version}";
- 
-@@ -20,8 +27,8 @@ stdenv.mkDerivation rec {
-   };
- 
-   buildInputs =
--    [ autoconf automake libtool pkgconfig glib libdaemon haskellPackages.pandoc
--      mpd_clientlib curl sqlite ruby /*nokogiri*/ libnotify ];
-+    [ autoconf automake libtool pkgconfig glib libdaemon pandoc
-+      mpd_clientlib curl sqlite ruby gemEnv libnotify ];
- 
-   preConfigure = ''
-     ./autogen.sh
-diff --git a/pkgs/tools/audio/mpdcron/gemset.nix b/pkgs/tools/audio/mpdcron/gemset.nix
-new file mode 100644
-index 000000000000..6587603fb5b7
---- /dev/null
-+++ b/pkgs/tools/audio/mpdcron/gemset.nix
-@@ -0,0 +1,19 @@
-+{
-+  "mini_portile" = {
-+    version = "0.6.2";
-+    source = {
-+      type = "gem";
-+      sha256 = "0h3xinmacscrnkczq44s6pnhrp4nqma7k056x5wv5xixvf2wsq2w";
-+    };
-+  };
-+  "nokogiri" = {
-+    version = "1.6.5";
-+    source = {
-+      type = "gem";
-+      sha256 = "1xmxz6fa0m4p7c7ngpgz6gjgv65lzz63dsf0b6vh7gs2fkiw8j7l";
-+    };
-+    dependencies = [
-+      "mini_portile"
-+    ];
-+  };
-+}
-\ No newline at end of file
+Most of this is based on the ISO generation methods that is used for ArchLinux.
+
+---
+
+Prebuilt iso by @lethalman, updated 26 Feb 2015, based on unstable release of 25 Feb 2015 (commit a869c83):
+- Graphical ISO x86_64-linux: http://lethal.noip.me/dl/nixos-graphical-15.05pre56789.gfedcba-x86_64-linux.iso (sha256: 646cc4e699613cae436cab7c22207603ef0c0995a985b6d76507e79137c4ad0a)
+- Minimal ISO x86_64-linux: http://lethal.noip.me/dl/nixos-minimal-15.05pre56789.gfedcba-x86_64-linux.iso (sha256: 97b15d201c37a8c7a19a6b60e5d24bc82dcd83edb42dabfc7a78ed23bdd3517b)
+
+---
+
+Shared doc for tests: https://docs.google.com/spreadsheets/d/103doEIjC_Sk_nkmSq9stkVD3tbh4st_4JKYLlXAel84/edit#gid=1631478778
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4678
+base-commit: 75a988394b35b8f95f19bbd31384f40977a991f8
