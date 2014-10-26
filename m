@@ -1,31 +1,30 @@
 From: "Joel Taylor" <me@joelt.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/71] patch logic
-Date: Sun, 26 Oct 2014 20:11:04 +0000
-Message-ID: <4677.patch.4a5e725a0010@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/71] remove depsPath
+Date: Sun, 26 Oct 2014 20:11:05 +0000
+Message-ID: <4677.patch.020b204767bb@nixpkgs.nixlore.dev>
 In-Reply-To: <4677@nixpkgs.nixlore.dev>
 References: <4677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4677/commits/4a5e725a00103dc326c8913ae638b81f1e72ba92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4677/commits/020b204767bb099702b5f27e263b37a2ecc16f93
 X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/ruby/gems.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/interpreters/ruby/gem.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/interpreters/ruby/gems.nix b/pkgs/development/interpreters/ruby/gems.nix
-index 59b477b505e7..733beaa534fe 100644
---- a/pkgs/development/interpreters/ruby/gems.nix
-+++ b/pkgs/development/interpreters/ruby/gems.nix
-@@ -26,7 +26,7 @@ self = rec {
-       builtGems = self // (lib.mapAttrs (gem: deriv:
-         if patches ? "${gem}"
-           then lib.overrideDerivation deriv (oldAttrs:
--              if oldAttrs ? dontPatch && oldAttrs.dontPatch == 1 then {}
-+              if oldAttrs ? dontPatch && !(oldAttrs.dontPatch == false || oldAttrs.dontPatch == null) then {}
-               else patches."${gem}")
-         else deriv) preBuilt);
-     in builtGems;
+diff --git a/pkgs/development/interpreters/ruby/gem.nix b/pkgs/development/interpreters/ruby/gem.nix
+index b3b18e7bbe0b..dc6f7419a219 100644
+--- a/pkgs/development/interpreters/ruby/gem.nix
++++ b/pkgs/development/interpreters/ruby/gem.nix
+@@ -12,7 +12,6 @@
+ 
+ let
+   rubygems = rubygemsFun ruby;
+-  depsPath = lib.concatStringsSep ":" (map (g: "${g}/${ruby.gemPath}") gemPath);
+ 
+ in ruby.stdenv.mkDerivation (attrs // {
+   inherit doCheck;
