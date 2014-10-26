@@ -1,160 +1,189 @@
 From: "Charles Strahan" <charles.c.strahan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 48/71] bundixify consul-ui
-Date: Sun, 26 Oct 2014 20:11:36 +0000
-Message-ID: <4677.patch.44cdf4eac71c@nixpkgs.nixlore.dev>
+Subject: [PATCH 49/71] bundixify riemann-dash
+Date: Sun, 26 Oct 2014 20:11:37 +0000
+Message-ID: <4677.patch.973794b24a10@nixpkgs.nixlore.dev>
 In-Reply-To: <4677@nixpkgs.nixlore.dev>
 References: <4677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4677/commits/44cdf4eac71ce4bf2125939380d9ea6865bd64a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4677/commits/973794b24a10d3df904e5fd4ca51c1d36c3d3c9f
 X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/consul/Gemfile      |  6 ++++
- pkgs/servers/consul/Gemfile.lock | 22 ++++++++++++
- pkgs/servers/consul/default.nix  | 11 ++----
- pkgs/servers/consul/gemset.nix   | 59 ++++++++++++++++++++++++++++++++
- 4 files changed, 90 insertions(+), 8 deletions(-)
- create mode 100644 pkgs/servers/consul/Gemfile
- create mode 100644 pkgs/servers/consul/Gemfile.lock
- create mode 100644 pkgs/servers/consul/gemset.nix
+ .../services/monitoring/riemann-dash.nix      |  2 +-
+ pkgs/servers/monitoring/riemann-dash/Gemfile  |  3 +
+ .../monitoring/riemann-dash/Gemfile.lock      | 27 +++++++
+ .../monitoring/riemann-dash/default.nix       |  3 +
+ .../monitoring/riemann-dash/gemset.nix        | 80 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 6 files changed, 115 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/servers/monitoring/riemann-dash/Gemfile
+ create mode 100644 pkgs/servers/monitoring/riemann-dash/Gemfile.lock
+ create mode 100644 pkgs/servers/monitoring/riemann-dash/default.nix
+ create mode 100644 pkgs/servers/monitoring/riemann-dash/gemset.nix
 
-diff --git a/pkgs/servers/consul/Gemfile b/pkgs/servers/consul/Gemfile
+diff --git a/nixos/modules/services/monitoring/riemann-dash.nix b/nixos/modules/services/monitoring/riemann-dash.nix
+index 32bda0334672..523f74cb72b9 100644
+--- a/nixos/modules/services/monitoring/riemann-dash.nix
++++ b/nixos/modules/services/monitoring/riemann-dash.nix
+@@ -15,7 +15,7 @@ let
+ 
+   launcher = writeScriptBin "riemann-dash" ''
+     #!/bin/sh
+-    exec ${rubyPackages.riemann_dash}/bin/riemann-dash ${conf}
++    exec ${pkgs.riemann-dash}/bin/riemann-dash ${conf}
+   '';
+ 
+ in {
+diff --git a/pkgs/servers/monitoring/riemann-dash/Gemfile b/pkgs/servers/monitoring/riemann-dash/Gemfile
 new file mode 100644
-index 000000000000..77b884c352dc
+index 000000000000..496302e76435
 --- /dev/null
-+++ b/pkgs/servers/consul/Gemfile
-@@ -0,0 +1,6 @@
-+# A sample Gemfile
-+source "https://rubygems.org"
++++ b/pkgs/servers/monitoring/riemann-dash/Gemfile
+@@ -0,0 +1,3 @@
++source 'https://rubygems.org'
 +
-+gem "uglifier"
-+gem "sass"
-+gem "therubyracer"
-diff --git a/pkgs/servers/consul/Gemfile.lock b/pkgs/servers/consul/Gemfile.lock
++gem "riemann-dash", "0.2.9"
+diff --git a/pkgs/servers/monitoring/riemann-dash/Gemfile.lock b/pkgs/servers/monitoring/riemann-dash/Gemfile.lock
 new file mode 100644
-index 000000000000..8ca7428084de
+index 000000000000..cd0ace470e20
 --- /dev/null
-+++ b/pkgs/servers/consul/Gemfile.lock
-@@ -0,0 +1,22 @@
++++ b/pkgs/servers/monitoring/riemann-dash/Gemfile.lock
+@@ -0,0 +1,27 @@
 +GEM
 +  remote: https://rubygems.org/
 +  specs:
-+    execjs (2.0.2)
-+    json (1.8.1)
-+    libv8 (3.16.14.3)
-+    ref (1.0.5)
-+    sass (3.3.6)
-+    therubyracer (0.12.1)
-+      libv8 (~> 3.16.14.0)
-+      ref
-+    uglifier (2.5.0)
-+      execjs (>= 0.3.0)
-+      json (>= 1.8.0)
++    erubis (2.7.0)
++    multi_json (1.3.6)
++    rack (1.5.2)
++    rack-protection (1.5.3)
++      rack
++    riemann-dash (0.2.9)
++      erubis (>= 2.7.0)
++      multi_json (= 1.3.6)
++      sass (>= 3.1.14)
++      sinatra (~> 1.4.5)
++      webrick (~> 1.3.1)
++    sass (3.4.8)
++    sinatra (1.4.5)
++      rack (~> 1.4)
++      rack-protection (~> 1.4)
++      tilt (~> 1.3, >= 1.3.4)
++    tilt (1.4.1)
++    webrick (1.3.1)
 +
 +PLATFORMS
 +  ruby
 +
 +DEPENDENCIES
-+  sass
-+  therubyracer
-+  uglifier
-diff --git a/pkgs/servers/consul/default.nix b/pkgs/servers/consul/default.nix
-index fdde367f7eb7..47e5f1189ef1 100644
---- a/pkgs/servers/consul/default.nix
-+++ b/pkgs/servers/consul/default.nix
-@@ -1,8 +1,9 @@
- { stdenv, lib, go, fetchgit, fetchhg, fetchbzr, fetchFromGitHub
--, ruby, rubyPackages, nodejs }:
-+, ruby, rubyPackages, nodejs, loadRubyEnv }:
- 
- let
-   version = "0.4.0";
-+  rubyEnv = loadRubyEnv { gemset = ./gemset.nix; };
- in
- 
- with lib;
-@@ -13,13 +14,7 @@ stdenv.mkDerivation {
-     inherit stdenv lib fetchgit fetchhg fetchbzr fetchFromGitHub;
-   };
- 
--  buildInputs = [ go ruby rubyPackages.sass nodejs ];
--
--  configurePhase = flip concatMapStrings
--    (with rubyPackages; [ execjs json minitest rake rdoc sass uglifier ])
--    (gem: ''
--      export GEM_PATH="$GEM_PATH:${gem}/${ruby.gemPath}"
--    '');
-+  buildInputs = [ go ruby rubyEnv.sass rubyEnv.uglifier nodejs ];
- 
-   buildPhase = ''
-     # Build consul binary
-diff --git a/pkgs/servers/consul/gemset.nix b/pkgs/servers/consul/gemset.nix
++  riemann-dash (= 0.2.9)
+diff --git a/pkgs/servers/monitoring/riemann-dash/default.nix b/pkgs/servers/monitoring/riemann-dash/default.nix
 new file mode 100644
-index 000000000000..a31df61554f0
+index 000000000000..295e68770b8d
 --- /dev/null
-+++ b/pkgs/servers/consul/gemset.nix
-@@ -0,0 +1,59 @@
++++ b/pkgs/servers/monitoring/riemann-dash/default.nix
+@@ -0,0 +1,3 @@
++{ loadRubyEnv }:
++
++(loadRubyEnv { gemset = ./gemset.nix; }).riemann-dash
+diff --git a/pkgs/servers/monitoring/riemann-dash/gemset.nix b/pkgs/servers/monitoring/riemann-dash/gemset.nix
+new file mode 100644
+index 000000000000..98ebdcc3059d
+--- /dev/null
++++ b/pkgs/servers/monitoring/riemann-dash/gemset.nix
+@@ -0,0 +1,80 @@
 +{
-+  execjs = {
-+    version = "2.0.2";
++  erubis = {
++    version = "2.7.0";
 +    src = {
 +      type = "gem";
-+      sha256 = "167kbkyql7nvvwjsgdw5z8j66ngq7kc59gxfwsxhqi5fl1z0jbjs";
++      sha256 = "1fj827xqjs91yqsydf0zmfyw9p4l2jz5yikg3mppz6d7fi8kyrb3";
 +    };
 +  };
-+  json = {
-+    version = "1.8.1";
++  multi_json = {
++    version = "1.3.6";
 +    src = {
 +      type = "gem";
-+      sha256 = "0002bsycvizvkmk1jyv8px1hskk6wrjfk4f7x5byi8gxm6zzn6wn";
++      sha256 = "0q2zjfvd2ibds9g9nzf2p1b47fc1wqliwfywv5pw85w15lmy91yr";
 +    };
 +  };
-+  libv8 = {
-+    version = "3.16.14.3";
++  rack = {
++    version = "1.5.2";
 +    src = {
 +      type = "gem";
-+      sha256 = "1arjjbmr9zxkyv6pdrihsz1p5cadzmx8308vgfvrhm380ccgridm";
++      sha256 = "19szfw76cscrzjldvw30jp3461zl00w4xvw1x9lsmyp86h1g0jp6";
 +    };
 +  };
-+  ref = {
-+    version = "1.0.5";
++  rack-protection = {
++    version = "1.5.3";
 +    src = {
 +      type = "gem";
-+      sha256 = "19qgpsfszwc2sfh6wixgky5agn831qq8ap854i1jqqhy1zsci3la";
++      sha256 = "0cvb21zz7p9wy23wdav63z5qzfn4nialik22yqp6gihkgfqqrh5r";
 +    };
++    dependencies = [
++      "rack"
++    ];
++  };
++  riemann-dash = {
++    version = "0.2.9";
++    src = {
++      type = "gem";
++      sha256 = "0ws5wmjbv8w9lcr3i2mdinj2qm91p6c85k6c067i67cf0p90jxq3";
++    };
++    dependencies = [
++      "erubis"
++      "multi_json"
++      "sass"
++      "sinatra"
++      "webrick"
++    ];
 +  };
 +  sass = {
-+    version = "3.3.6";
++    version = "3.4.8";
 +    src = {
 +      type = "gem";
-+      sha256 = "0ra0kxx52cgyrq6db7a1vysk984ilshbx40bcf527k8b3fha6k5r";
++      sha256 = "1ianyj2figwk314h10fkzpjql2xxi5l4njv1h0w8iyzjda85rqlp";
 +    };
 +  };
-+  therubyracer = {
-+    version = "0.12.1";
++  sinatra = {
++    version = "1.4.5";
 +    src = {
 +      type = "gem";
-+      sha256 = "106fqimqyaalh7p6czbl5m2j69z8gv7cm10mjb8bbb2p2vlmqmi6";
++      sha256 = "0qyna3wzlnvsz69d21lxcm3ixq7db08mi08l0a88011qi4qq701s";
 +    };
 +    dependencies = [
-+      "libv8"
-+      "ref"
++      "rack"
++      "rack-protection"
++      "tilt"
 +    ];
 +  };
-+  uglifier = {
-+    version = "2.5.0";
++  tilt = {
++    version = "1.4.1";
 +    src = {
 +      type = "gem";
-+      sha256 = "0b9kxgyg8cv3g1bp6casndfzfy71jd9xyjxwng0lj90vzqrgjp20";
++      sha256 = "00sr3yy7sbqaq7cb2d2kpycajxqf1b1wr1yy33z4bnzmqii0b0ir";
 +    };
-+    dependencies = [
-+      "execjs"
-+      "json"
-+    ];
++  };
++  webrick = {
++    version = "1.3.1";
++    src = {
++      type = "gem";
++      sha256 = "0s42mxihcl2bx0h9q0v2syl70qndydfkl39a06h9il17p895ya8g";
++    };
 +  };
 +}
-\ No newline at end of file
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d43effa69070..94de459d38d8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7454,6 +7454,7 @@ let
+   net_snmp = callPackage ../servers/monitoring/net-snmp { };
+ 
+   riemann = callPackage ../servers/monitoring/riemann { };
++  riemann-dash = callPackage ../servers/monitoring/riemann-dash { };
+ 
+   oidentd = callPackage ../servers/identd/oidentd { };
+ 
