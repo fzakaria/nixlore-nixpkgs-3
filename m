@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "MaddieM4" <MaddieM4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] nixos: iso-image: use syslinux bootloader for USB booting support
-Date: Sun, 26 Oct 2014 20:38:51 +0000
-Message-ID: <4678.c60531310@nixpkgs.nixlore.dev>
-In-Reply-To: <4678@nixpkgs.nixlore.dev>
-References: <4678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update Hawkthorne game to v0.12.0
+Date: Sun, 26 Oct 2014 21:27:59 +0000
+Message-ID: <4655.c60533053@nixpkgs.nixlore.dev>
+In-Reply-To: <4655@nixpkgs.nixlore.dev>
+References: <4655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4678#issuecomment-60531310
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4655#issuecomment-60533053
+X-GitHub-Login: MaddieM4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #2100
+@CalebJohn Updated, thanks for the heads-up.
