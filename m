@@ -1,18 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libxml2 CVE-2014-3660
-Date: Sun, 26 Oct 2014 22:01:11 +0000
-Message-ID: <4679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] add "onscripter-en" package
+Date: Sun, 26 Oct 2014 22:41:44 +0000
+Message-ID: <4630.c60535629@nixpkgs.nixlore.dev>
+In-Reply-To: <4630@nixpkgs.nixlore.dev>
+References: <4630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4679
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4630#issuecomment-60535629
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems rather urgent: https://security-tracker.debian.org/tracker/CVE-2014-3660
-Our version is 2.9.1, need to upgrade to 2.9.2.
-Many packages depend on libxml2, don't think it's such a mass rebuild though.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/4679
+For some reason I've thought that using underscore is a convention. I'll fix that and add me as a maintainer (it was unintentional).
