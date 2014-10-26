@@ -1,50 +1,31 @@
 From: "Charles Strahan" <charles.c.strahan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 51/71] fix vagrant
-Date: Sun, 26 Oct 2014 20:11:39 +0000
-Message-ID: <4677.patch.bc9934147f98@nixpkgs.nixlore.dev>
+Subject: [PATCH 52/71] redmine: fix use of bundler
+Date: Sun, 26 Oct 2014 20:11:40 +0000
+Message-ID: <4677.patch.4ed847d81d1e@nixpkgs.nixlore.dev>
 In-Reply-To: <4677@nixpkgs.nixlore.dev>
 References: <4677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4677/commits/bc9934147f989981077534979dfb761960c5189d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4677/commits/4ed847d81d1e10da91d5f8bae2f92e7af32dbe80
 X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/vagrant/default.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ nixos/modules/services/misc/redmine.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/vagrant/default.nix b/pkgs/development/tools/vagrant/default.nix
-index 602d95076a4e..6a5359b8147b 100644
---- a/pkgs/development/tools/vagrant/default.nix
-+++ b/pkgs/development/tools/vagrant/default.nix
-@@ -1,9 +1,16 @@
--{ stdenv, fetchurl, dpkg, curl, libarchive, openssl, ruby, rubyPackages, libiconv
-+{ stdenv, fetchurl, dpkg, curl, libarchive, openssl, ruby, buildRubyGem, libiconv
- , libxml2, libxslt }:
- 
- assert stdenv.system == "x86_64-linux" || stdenv.system == "i686-linux";
- 
--let version = "1.6.5";
-+let
-+  version = "1.6.5";
-+  rake = buildRubyGem {
-+    inherit ruby;
-+    name = "rake-10.3.2";
-+    sha256 = "0nvpkjrpsk8xxnij2wd1cdn6arja9q11sxx4aq4fz18bc6fss15m";
-+  };
-+
- in
- stdenv.mkDerivation rec {
-   name = "vagrant-${version}";
-@@ -58,7 +65,7 @@ stdenv.mkDerivation rec {
-     ln -s ${ruby}/bin/erb opt/vagrant/embedded/bin
-     ln -s ${ruby}/bin/gem opt/vagrant/embedded/bin
-     ln -s ${ruby}/bin/irb opt/vagrant/embedded/bin
--    ln -s ${rubyPackages.rake}/bin/rake opt/vagrant/embedded/bin
-+    ln -s ${rake}/bin/rake opt/vagrant/embedded/bin
-     ln -s ${ruby}/bin/rdoc opt/vagrant/embedded/bin
-     ln -s ${ruby}/bin/ri opt/vagrant/embedded/bin
-     ln -s ${ruby}/bin/ruby opt/vagrant/embedded/bin
+diff --git a/nixos/modules/services/misc/redmine.nix b/nixos/modules/services/misc/redmine.nix
+index 4b2f3bbb7627..5d91468753b4 100644
+--- a/nixos/modules/services/misc/redmine.nix
++++ b/nixos/modules/services/misc/redmine.nix
+@@ -155,7 +155,7 @@ in {
+       environment.HOME = "${pkgs.redmine}/share/redmine";
+       environment.REDMINE_LANG = "en";
+       environment.GEM_HOME = "${pkgs.redmine}/share/redmine/vendor/bundle/ruby/1.9.1";
+-      environment.GEM_PATH = "${rubyPackages.bundler}/lib/ruby/gems/1.9";
++      environment.GEM_PATH = "${bundler}/${bundler.ruby.gemPath}";
+       path = with pkgs; [
+         imagemagickBig
+         subversion
