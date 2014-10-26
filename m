@@ -1,15 +1,15 @@
 From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] node packages: pg, connect, sjcl, ng-di, request, socket.io, bluebird, sodium, vhost
-Date: Sun, 26 Oct 2014 19:18:27 +0000
-Message-ID: <4271.c60528469@nixpkgs.nixlore.dev>
-In-Reply-To: <4271@nixpkgs.nixlore.dev>
-References: <4271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Upgraded termite to v8, and its dependency vte to v0.38.0
+Date: Sun, 26 Oct 2014 19:22:00 +0000
+Message-ID: <4237.c60528565@nixpkgs.nixlore.dev>
+In-Reply-To: <4237@nixpkgs.nixlore.dev>
+References: <4237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4271#issuecomment-60528469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4237#issuecomment-60528565
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See the travis failure. Probably "socket" has been recently renamed or such.
+Upstream bug, asking for NEWS: https://bugzilla.gnome.org/show_bug.cgi?id=739223
