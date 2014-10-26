@@ -1,46 +1,35 @@
 From: "Joel Taylor" <me@joelt.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/71] update patch comments
-Date: Sun, 26 Oct 2014 20:11:06 +0000
-Message-ID: <4677.patch.8c072a33a162@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/71] inherit the correct rake in buildRubyGem
+Date: Sun, 26 Oct 2014 20:11:07 +0000
+Message-ID: <4677.patch.820ae58ba5d6@nixpkgs.nixlore.dev>
 In-Reply-To: <4677@nixpkgs.nixlore.dev>
 References: <4677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4677/commits/8c072a33a162405ed91839f00f1e427f62aa1309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4677/commits/820ae58ba5d6c12b3a3be2de2ac1fa92c60ee262
 X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+this avoids accidentally depending on Ruby 1.9.3's rake for *every* gem
 ---
- pkgs/development/interpreters/ruby/gems.nix    | 3 ---
- pkgs/development/interpreters/ruby/patches.nix | 5 +++++
- 2 files changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/interpreters/ruby/gems.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/pkgs/development/interpreters/ruby/gems.nix b/pkgs/development/interpreters/ruby/gems.nix
-index 733beaa534fe..bf37fdeb70db 100644
+index bf37fdeb70db..3eed57d7d5ec 100644
 --- a/pkgs/development/interpreters/ruby/gems.nix
 +++ b/pkgs/development/interpreters/ruby/gems.nix
-@@ -6,9 +6,6 @@
- #
- # use rubyLibs.importGems to call the local file, which has access to all
- # the stuff in here
--#
--# gems here are either super common (rspec) or require patches to work
--# properly (libv8)
- 
+@@ -10,10 +10,9 @@
  { ruby, callPackage, pkgs }:
  
-diff --git a/pkgs/development/interpreters/ruby/patches.nix b/pkgs/development/interpreters/ruby/patches.nix
-index cff21c900f57..763c61fa55b1 100644
---- a/pkgs/development/interpreters/ruby/patches.nix
-+++ b/pkgs/development/interpreters/ruby/patches.nix
-@@ -1,3 +1,8 @@
-+# build-time overrides for some gems
-+#
-+# gems in here generally involve native extensions; there's no way to tell
-+# based on the gemfile
-+
- { fetchurl, writeScript, ruby, ncurses, sqlite, libxml2, libxslt, libffi
- , zlib, libuuid, gems, jdk, python, stdenv, libiconvOrEmpty, imagemagick
- , gnumake, pkgconfig, which, postgresql, v8_3_16_14, clang }:
+ let
+-  buildRubyGem = callPackage ./gem.nix { inherit ruby; };
+   lib = ruby.stdenv.lib;
+ self = rec {
+-  inherit buildRubyGem;
++  buildRubyGem = callPackage ./gem.nix { inherit ruby rake; };
+ 
+   # import an attrset full of gems, then override badly behaved ones
+   importGems = file: args:
