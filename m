@@ -1,114 +1,108 @@
 From: "Joel Taylor" <me@joelt.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/71] properly fix patching
-Date: Sun, 26 Oct 2014 20:11:10 +0000
-Message-ID: <4677.patch.0ee5695bd469@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/71] fix self refs
+Date: Sun, 26 Oct 2014 20:11:11 +0000
+Message-ID: <4677.patch.c05e0602cacd@nixpkgs.nixlore.dev>
 In-Reply-To: <4677@nixpkgs.nixlore.dev>
 References: <4677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4677/commits/0ee5695bd46982cf5a278894617106cb135a692d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4677/commits/c05e0602cacdfd3974ae50524964abc2b4e8a1c7
 X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/ruby/gems.nix   | 37 ++++++++++++++++---
- .../development/interpreters/ruby/patches.nix | 12 ++----
- 2 files changed, 36 insertions(+), 13 deletions(-)
+ pkgs/development/interpreters/ruby/gems.nix | 17 ++++++++++-------
+ pkgs/development/libraries/v8/3.16.14.nix   |  5 ++---
+ 2 files changed, 12 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/development/interpreters/ruby/gems.nix b/pkgs/development/interpreters/ruby/gems.nix
-index 6350ae5e6db4..68064a43279d 100644
+index 68064a43279d..4ecfbdbc374d 100644
 --- a/pkgs/development/interpreters/ruby/gems.nix
 +++ b/pkgs/development/interpreters/ruby/gems.nix
-@@ -18,13 +18,13 @@ let
-           if oldAttrs ? dontPatch && !(oldAttrs.dontPatch == false || oldAttrs.dontPatch == null) then {}
-           else patches."${gem}")
-         else drv) gems;
--self = rec {
-+selfPre = rec {
-   buildRubyGem = callPackage ./gem.nix { inherit ruby rake; };
+@@ -43,7 +43,7 @@ selfPre = rec {
+   rake = buildRubyGem {
+     name = "rake-10.3.2";
+     sha256 = "0nvpkjrpsk8xxnij2wd1cdn6arja9q11sxx4aq4fz18bc6fss15m";
+-    gemPath = [ bundler ];
++    gemPath = [ self.bundler ];
+     checkPhase = ":";
+   };
  
-   # import an attrset full of gems, then override badly behaved ones
-   importGems = file: args:
-     let
--      patches = callPackage ./patches.nix { inherit ruby; gems = builtGems; };
-+      patches = callPackage ./patches.nix { inherit ruby; self = builtGems; };
-       preBuilt = callPackage file ({ inherit buildRubyGem; self = builtGems; } // args);
-       builtGems = self // patchGemsWith preBuilt patches;
-     in builtGems;
-@@ -115,14 +115,41 @@ self = rec {
+@@ -68,7 +68,10 @@ selfPre = rec {
+   rspec_3_0 = buildRubyGem {
+     name = "rspec-3.0.0";
+     sha256 = "1x94vk8dlk57clqlyb741y5bsmidp8131wyrb1vh00hi5mdb5szy";
+-    gemPath = [ diff_lcs rspec_core rspec_expectations rspec_mocks rspec_support ];
++    gemPath = [
++      self.diff_lcs self.rspec_core self.rspec_expectations self.rspec_mocks
++      self.rspec_support
++    ];
+   };
+ 
+   rspec_2_14 = buildRubyGem {
+@@ -79,19 +82,19 @@ selfPre = rec {
+   rspec_core = buildRubyGem {
+     name = "rspec-core-3.0.3";
+     sha256 = "0395m5rfpbh87wm3mx549zvm190gikpzyld0xhlr55qwzp6ny97m";
+-    gemPath = [ rspec_support ];
++    gemPath = [ self.rspec_support ];
+   };
+ 
+   rspec_expectations = buildRubyGem {
+     name = "rspec-expectations-3.0.3";
+     sha256 = "1mzp3v5r7qy28q8x6dkdib9ymwrxxz81jiq9vfr94jxbmy8rkhn0";
+-    gemPath = [ diff_lcs rspec_support ];
++    gemPath = [ self.diff_lcs self.rspec_support ];
+   };
+ 
+   rspec_mocks = buildRubyGem {
+     name = "rspec-mocks-3.0.3";
+     sha256 = "0svc5wq8k4w8iamj2r7xw4xwhfczcj09s0ps9wz1mmgy9cvn1lj6";
+-    gemPath = [ rspec_support ];
++    gemPath = [ self.rspec_support ];
+   };
+ 
+   rspec_support = buildRubyGem {
+@@ -111,7 +114,7 @@ selfPre = rec {
+ 
+   dotenv = buildRubyGem {
+     name = "dotenv-0.11.1";
+-    gemPath = [ dotenv_deployment ];
++    gemPath = [ self.dotenv_deployment ];
      sha256 = "09z0y0d6bks7i0sqvd8szfqj9i1kkj01anzly7shi83b3gxhrq9m";
    };
  
-+  libv8 = buildRubyGem {
-+    name = "libv8-3.16.14.3";
-+    sha256 = "1arjjbmr9zxkyv6pdrihsz1p5cadzmx8308vgfvrhm380ccgridm";
-+  };
-+
-+  mini_portile = buildRubyGem {
-+    name = "mini_portile-0.6.0";
-+    sha256 = "09kcn4g63xrdirgwxgjikqg976rr723bkc9bxfr29pk22cj3wavn";
-+  };
-+
-+  nokogiri = buildRubyGem {
-+    name = "nokogiri-1.6.3.1";
-+    sha256 = "11958hlfd8i3i9y0wk1b6ck9x0j95l4zdbbixmdnnh1r8ijilxli";
-+    gemPath = [ mini_portile ];
-+  };
-+
-   pg = buildRubyGem {
-     name = "pg-0.17.1";
-     sha256 = "19hhlq5cp0cgm9b8daxjn8rkk8fq7bxxv1gd43l2hk0qgy7kx4z7";
+@@ -128,7 +131,7 @@ selfPre = rec {
+   nokogiri = buildRubyGem {
+     name = "nokogiri-1.6.3.1";
+     sha256 = "11958hlfd8i3i9y0wk1b6ck9x0j95l4zdbbixmdnnh1r8ijilxli";
+-    gemPath = [ mini_portile ];
++    gemPath = [ self.mini_portile ];
    };
-+
-+  ref = buildRubyGem {
-+    name = "ref-1.0.5";
-+    sha256 = "19qgpsfszwc2sfh6wixgky5agn831qq8ap854i1jqqhy1zsci3la";
-+  };
-+
-+  therubyracer = buildRubyGem {
-+    name = "therubyracer-0.12.1";
-+    sha256 = "106fqimqyaalh7p6czbl5m2j69z8gv7cm10mjb8bbb2p2vlmqmi6";
-+    gemPath = [ self.libv8 self.ref ];
-+  };
- };
-   # TODO: refactor mutual recursion here
-   # it looks a lot like the importGems function above, but it's too late at night
-   # to write a more generic version
--  boringPatches = callPackage ./patches.nix { inherit ruby; gems = patchedSelf; };
--  patchedSelf = patchGemsWith self boringPatches;
--in patchedSelf
-+  boringPatches = callPackage ./patches.nix { inherit ruby self; };
-+  self = patchGemsWith selfPre boringPatches;
-+in self
-diff --git a/pkgs/development/interpreters/ruby/patches.nix b/pkgs/development/interpreters/ruby/patches.nix
-index 5fb5432834f8..ff0a9ab394cb 100644
---- a/pkgs/development/interpreters/ruby/patches.nix
-+++ b/pkgs/development/interpreters/ruby/patches.nix
-@@ -3,9 +3,8 @@
- # gems in here generally involve native extensions; there's no way to tell
- # based on the gemfile
  
--{ fetchurl, writeScript, ruby, ncurses, sqlite, libxml2, libxslt, libffi
--, zlib, libuuid, gems, jdk, python, stdenv, libiconvOrEmpty, imagemagick
--, gnumake, pkgconfig, which, postgresql, v8_3_16_14, clang }:
-+{ libxml2, libxslt, postgresql, python, ruby, self, v8_3_16_14, which, writeScript
-+, stdenv }:
+   pg = buildRubyGem {
+diff --git a/pkgs/development/libraries/v8/3.16.14.nix b/pkgs/development/libraries/v8/3.16.14.nix
+index 436df768eb33..b1b8474ab25e 100644
+--- a/pkgs/development/libraries/v8/3.16.14.nix
++++ b/pkgs/development/libraries/v8/3.16.14.nix
+@@ -38,7 +38,6 @@ stdenv.mkDerivation rec {
+   buildInputs = [ readline python icu ];
  
- let
-   v8 = v8_3_16_14;
-@@ -39,11 +38,8 @@ in
+   buildFlags = [
+-    "LINK=g++"
+     "-C out"
+     "builddir=$(CURDIR)/Release"
+     "BUILDTYPE=Release"
+@@ -57,8 +56,8 @@ stdenv.mkDerivation rec {
+   '';
  
-   therubyracer = {
-     preBuild = ''
--      addToSearchPath RUBYLIB "${gems.libv8}/${ruby.gemPath}/gems/libv8-3.16.14.3/lib"
--      addToSearchPath RUBYLIB "${gems.libv8}/${ruby.gemPath}/gems/libv8-3.16.14.3/ext"
--      ln -s ${clang}/bin/clang $TMPDIR/gcc
--      ln -s ${clang}/bin/clang++ $TMPDIR/g++
--      export PATH=$TMPDIR:$PATH
-+      addToSearchPath RUBYLIB "${self.libv8}/${ruby.gemPath}/gems/libv8-3.16.14.3/lib"
-+      addToSearchPath RUBYLIB "${self.libv8}/${ruby.gemPath}/gems/libv8-3.16.14.3/ext"
-     '';
+   postFixup = if stdenv.isDarwin then ''
+-    install_name_tool -change /usr/local/lib/libv8.dylib $out/lib/libv8.dylib -change /usr/lib/libgcc_s.1.dylib ${stdenv.gcc.gcc}/lib/libgcc_s.1.dylib $out/bin/d8
+-    install_name_tool -id $out/lib/libv8.dylib -change /usr/lib/libgcc_s.1.dylib ${stdenv.gcc.gcc}/lib/libgcc_s.1.dylib $out/lib/libv8.dylib
++    install_name_tool -change /usr/local/lib/libv8.dylib $out/lib/libv8.dylib $out/bin/d8
++    install_name_tool -id $out/lib/libv8.dylib $out/lib/libv8.dylib
+   '' else null;
  
-     postInstall = stdenv.lib.optionalString stdenv.isDarwin ''
+   meta = with stdenv.lib; {
