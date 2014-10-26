@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Problems with maven and tomcat
-Date: Sun, 26 Oct 2014 20:33:55 +0000
-Message-ID: <4395.closed.1414355635@nixpkgs.nixlore.dev>
-In-Reply-To: <4395@nixpkgs.nixlore.dev>
-References: <4395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Upgraded termite to v8, and its dependency vte to v0.38.0
+Date: Sun, 26 Oct 2014 21:44:33 +0000
+Message-ID: <4237.c60533625@nixpkgs.nixlore.dev>
+In-Reply-To: <4237@nixpkgs.nixlore.dev>
+References: <4237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4395
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4237#issuecomment-60533625
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Seems like 0.38 is backwards incompatible: https://bugzilla.gnome.org/show_bug.cgi?id=739223
