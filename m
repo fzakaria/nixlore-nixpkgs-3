@@ -1,15 +1,15 @@
-From: "davidrusu" <davidrusu@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge https://github.com/NixOS/nixpkgs
-Date: Sun, 26 Oct 2014 01:33:43 +0000
-Message-ID: <4669.patch.d73ae615c503@nixpkgs.nixlore.dev>
-In-Reply-To: <4669@nixpkgs.nixlore.dev>
-References: <4669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Ruby: 2.1.3 and Fiddle support
+Date: Sun, 26 Oct 2014 04:49:13 +0000
+Message-ID: <4656.closed.1414298953@nixpkgs.nixlore.dev>
+In-Reply-To: <4656@nixpkgs.nixlore.dev>
+References: <4656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4669/commits/d73ae615c503b9d98c565e2a97bd3a9828bd52f9
-X-GitHub-Login: davidrusu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4656
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit d73ae615c503b9d98c565e2a97bd3a9828bd52f9 is a merge and has no patch of its own.]
+Closed without merging.
