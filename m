@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Added hosc to haskellPackages
-Date: Sun, 26 Oct 2014 15:37:13 +0000
-Message-ID: <4671.closed.1414337833@nixpkgs.nixlore.dev>
-In-Reply-To: <4671@nixpkgs.nixlore.dev>
-References: <4671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] New package: frescobaldi
+Date: Sun, 26 Oct 2014 18:43:19 +0000
+Message-ID: <4653.c60527258@nixpkgs.nixlore.dev>
+In-Reply-To: <4653@nixpkgs.nixlore.dev>
+References: <4653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4671
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4653#issuecomment-60527258
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Note the failure of poppler-qt in the Travis CI build. Did you enable chroot builds with nix?
