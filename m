@@ -1,15 +1,15 @@
-From: "aaronlevin" <aaronlevin@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] New Package: Google Cloud SDK
-Date: Sun, 26 Oct 2014 14:10:43 +0000
-Message-ID: <4528.c60518546@nixpkgs.nixlore.dev>
-In-Reply-To: <4528@nixpkgs.nixlore.dev>
-References: <4528@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/0]_new_packages_=E2=80=93_libtomcrypt_and_stoken?=
+Date: Sun, 26 Oct 2014 19:05:59 +0000
+Message-ID: <4534.c60528051@nixpkgs.nixlore.dev>
+In-Reply-To: <4534@nixpkgs.nixlore.dev>
+References: <4534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4528#issuecomment-60518546
-X-GitHub-Login: aaronlevin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4534#issuecomment-60528051
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aristidb I will look into the issues wrt to `chroot`. Any specific instructions to force it to build with `chroot`? (I've not looked too deeply into how exactly `chroot` works).
+Not sure if that travis failure is nox-review specific or because of the package, first time seeing this error. @madjar  any hints?
