@@ -1,108 +1,129 @@
-From: "Joel Taylor" <me@joelt.io>
+From: "Charles Strahan" <charles.c.strahan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/71] fix self refs
-Date: Sun, 26 Oct 2014 20:11:11 +0000
-Message-ID: <4677.patch.c05e0602cacd@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/71] ruby: expose RUBY_ENGINE, include teeny version in paths
+Date: Sun, 26 Oct 2014 20:11:12 +0000
+Message-ID: <4677.patch.11903c4c109a@nixpkgs.nixlore.dev>
 In-Reply-To: <4677@nixpkgs.nixlore.dev>
 References: <4677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4677/commits/c05e0602cacdfd3974ae50524964abc2b4e8a1c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4677/commits/11903c4c109a986b953724ee6d44226f8af84357
 X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/ruby/gems.nix | 17 ++++++++++-------
- pkgs/development/libraries/v8/3.16.14.nix   |  5 ++---
- 2 files changed, 12 insertions(+), 10 deletions(-)
+ pkgs/development/interpreters/ruby/ruby-1.8.7.nix | 5 +++--
+ pkgs/development/interpreters/ruby/ruby-1.9.3.nix | 5 +++--
+ pkgs/development/interpreters/ruby/ruby-2.0.0.nix | 5 +++--
+ pkgs/development/interpreters/ruby/ruby-2.1.0.nix | 5 +++--
+ pkgs/development/interpreters/ruby/ruby-2.1.1.nix | 5 +++--
+ pkgs/development/interpreters/ruby/ruby-2.1.2.nix | 5 +++--
+ pkgs/development/interpreters/ruby/ruby-2.1.3.nix | 5 +++--
+ 7 files changed, 21 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/interpreters/ruby/gems.nix b/pkgs/development/interpreters/ruby/gems.nix
-index 68064a43279d..4ecfbdbc374d 100644
---- a/pkgs/development/interpreters/ruby/gems.nix
-+++ b/pkgs/development/interpreters/ruby/gems.nix
-@@ -43,7 +43,7 @@ selfPre = rec {
-   rake = buildRubyGem {
-     name = "rake-10.3.2";
-     sha256 = "0nvpkjrpsk8xxnij2wd1cdn6arja9q11sxx4aq4fz18bc6fss15m";
--    gemPath = [ bundler ];
-+    gemPath = [ self.bundler ];
-     checkPhase = ":";
+diff --git a/pkgs/development/interpreters/ruby/ruby-1.8.7.nix b/pkgs/development/interpreters/ruby/ruby-1.8.7.nix
+index 9b43368c6173..c4fc52279b6b 100644
+--- a/pkgs/development/interpreters/ruby/ruby-1.8.7.nix
++++ b/pkgs/development/interpreters/ruby/ruby-1.8.7.nix
+@@ -88,7 +88,8 @@ stdenv.mkDerivation rec {
+     minorVersion = "8";
+     teenyVersion = "7";
+     patchLevel = "374";
+-    libPath = "lib/ruby/${majorVersion}.${minorVersion}";
+-    gemPath = "lib/ruby/gems/${majorVersion}.${minorVersion}";
++    rubyEngine = "ruby";
++    libPath = "lib/${rubyEngine}/${majorVersion}.${minorVersion}.${teenyVersion}";
++    gemPath = "lib/${rubyEngine}/gems/${majorVersion}.${minorVersion}.${teenyVersion}";
    };
- 
-@@ -68,7 +68,10 @@ selfPre = rec {
-   rspec_3_0 = buildRubyGem {
-     name = "rspec-3.0.0";
-     sha256 = "1x94vk8dlk57clqlyb741y5bsmidp8131wyrb1vh00hi5mdb5szy";
--    gemPath = [ diff_lcs rspec_core rspec_expectations rspec_mocks rspec_support ];
-+    gemPath = [
-+      self.diff_lcs self.rspec_core self.rspec_expectations self.rspec_mocks
-+      self.rspec_support
-+    ];
+ }
+diff --git a/pkgs/development/interpreters/ruby/ruby-1.9.3.nix b/pkgs/development/interpreters/ruby/ruby-1.9.3.nix
+index 77880870dd95..55c7ef6675e2 100644
+--- a/pkgs/development/interpreters/ruby/ruby-1.9.3.nix
++++ b/pkgs/development/interpreters/ruby/ruby-1.9.3.nix
+@@ -112,7 +112,8 @@ stdenv.mkDerivation rec {
+     minorVersion = "9";
+     teenyVersion = "3";
+     patchLevel = "547";
+-    libPath = "lib/ruby/${majorVersion}.${minorVersion}";
+-    gemPath = "lib/ruby/gems/${majorVersion}.${minorVersion}";
++    rubyEngine = "ruby";
++    libPath = "lib/${rubyEngine}/${majorVersion}.${minorVersion}.${teenyVersion}";
++    gemPath = "lib/${rubyEngine}/gems/${majorVersion}.${minorVersion}.${teenyVersion}";
    };
- 
-   rspec_2_14 = buildRubyGem {
-@@ -79,19 +82,19 @@ selfPre = rec {
-   rspec_core = buildRubyGem {
-     name = "rspec-core-3.0.3";
-     sha256 = "0395m5rfpbh87wm3mx549zvm190gikpzyld0xhlr55qwzp6ny97m";
--    gemPath = [ rspec_support ];
-+    gemPath = [ self.rspec_support ];
+ }
+diff --git a/pkgs/development/interpreters/ruby/ruby-2.0.0.nix b/pkgs/development/interpreters/ruby/ruby-2.0.0.nix
+index 4c3344f7672e..ddad429cb5c7 100644
+--- a/pkgs/development/interpreters/ruby/ruby-2.0.0.nix
++++ b/pkgs/development/interpreters/ruby/ruby-2.0.0.nix
+@@ -97,7 +97,8 @@ stdenv.mkDerivation rec {
+     minorVersion = "0";
+     teenyVersion = "0";
+     patchLevel = "481";
+-    libPath = "lib/ruby/${majorVersion}.${minorVersion}";
+-    gemPath = "lib/ruby/gems/${majorVersion}.${minorVersion}";
++    rubyEngine = "ruby";
++    libPath = "lib/${rubyEngine}/${majorVersion}.${minorVersion}.${teenyVersion}";
++    gemPath = "lib/${rubyEngine}/gems/${majorVersion}.${minorVersion}.${teenyVersion}";
    };
- 
-   rspec_expectations = buildRubyGem {
-     name = "rspec-expectations-3.0.3";
-     sha256 = "1mzp3v5r7qy28q8x6dkdib9ymwrxxz81jiq9vfr94jxbmy8rkhn0";
--    gemPath = [ diff_lcs rspec_support ];
-+    gemPath = [ self.diff_lcs self.rspec_support ];
+ }
+diff --git a/pkgs/development/interpreters/ruby/ruby-2.1.0.nix b/pkgs/development/interpreters/ruby/ruby-2.1.0.nix
+index afe4cbef79d4..178ebdf17be5 100644
+--- a/pkgs/development/interpreters/ruby/ruby-2.1.0.nix
++++ b/pkgs/development/interpreters/ruby/ruby-2.1.0.nix
+@@ -112,7 +112,8 @@ stdenv.mkDerivation rec {
+     minorVersion = "1";
+     teenyVersion = "0";
+     patchLevel = "0";
+-    libPath = "lib/ruby/${majorVersion}.${minorVersion}";
+-    gemPath = "lib/ruby/gems/${majorVersion}.${minorVersion}";
++    rubyEngine = "ruby";
++    libPath = "lib/${rubyEngine}/${majorVersion}.${minorVersion}.${teenyVersion}";
++    gemPath = "lib/${rubyEngine}/gems/${majorVersion}.${minorVersion}.${teenyVersion}";
    };
- 
-   rspec_mocks = buildRubyGem {
-     name = "rspec-mocks-3.0.3";
-     sha256 = "0svc5wq8k4w8iamj2r7xw4xwhfczcj09s0ps9wz1mmgy9cvn1lj6";
--    gemPath = [ rspec_support ];
-+    gemPath = [ self.rspec_support ];
+ }
+diff --git a/pkgs/development/interpreters/ruby/ruby-2.1.1.nix b/pkgs/development/interpreters/ruby/ruby-2.1.1.nix
+index d87526b1570c..27628a2cd7ec 100644
+--- a/pkgs/development/interpreters/ruby/ruby-2.1.1.nix
++++ b/pkgs/development/interpreters/ruby/ruby-2.1.1.nix
+@@ -111,7 +111,8 @@ stdenv.mkDerivation rec {
+     minorVersion = "1";
+     teenyVersion = "1";
+     patchLevel = "0";
+-    libPath = "lib/ruby/${majorVersion}.${minorVersion}";
+-    gemPath = "lib/ruby/gems/${majorVersion}.${minorVersion}";
++    rubyEngine = "ruby";
++    libPath = "lib/${rubyEngine}/${majorVersion}.${minorVersion}.${teenyVersion}";
++    gemPath = "lib/${rubyEngine}/gems/${majorVersion}.${minorVersion}.${teenyVersion}";
    };
- 
-   rspec_support = buildRubyGem {
-@@ -111,7 +114,7 @@ selfPre = rec {
- 
-   dotenv = buildRubyGem {
-     name = "dotenv-0.11.1";
--    gemPath = [ dotenv_deployment ];
-+    gemPath = [ self.dotenv_deployment ];
-     sha256 = "09z0y0d6bks7i0sqvd8szfqj9i1kkj01anzly7shi83b3gxhrq9m";
+ }
+diff --git a/pkgs/development/interpreters/ruby/ruby-2.1.2.nix b/pkgs/development/interpreters/ruby/ruby-2.1.2.nix
+index e2ee74fac2df..0de24a9df036 100644
+--- a/pkgs/development/interpreters/ruby/ruby-2.1.2.nix
++++ b/pkgs/development/interpreters/ruby/ruby-2.1.2.nix
+@@ -110,7 +110,8 @@ stdenv.mkDerivation rec {
+     minorVersion = "1";
+     teenyVersion = "2";
+     patchLevel = "353";
+-    libPath = "lib/ruby/${majorVersion}.${minorVersion}";
+-    gemPath = "lib/ruby/gems/${majorVersion}.${minorVersion}";
++    rubyEngine = "ruby";
++    libPath = "lib/${rubyEngine}/${majorVersion}.${minorVersion}.${teenyVersion}";
++    gemPath = "lib/${rubyEngine}/gems/${majorVersion}.${minorVersion}.${teenyVersion}";
    };
- 
-@@ -128,7 +131,7 @@ selfPre = rec {
-   nokogiri = buildRubyGem {
-     name = "nokogiri-1.6.3.1";
-     sha256 = "11958hlfd8i3i9y0wk1b6ck9x0j95l4zdbbixmdnnh1r8ijilxli";
--    gemPath = [ mini_portile ];
-+    gemPath = [ self.mini_portile ];
+ }
+diff --git a/pkgs/development/interpreters/ruby/ruby-2.1.3.nix b/pkgs/development/interpreters/ruby/ruby-2.1.3.nix
+index 0f8b25123220..04882a58bd4d 100644
+--- a/pkgs/development/interpreters/ruby/ruby-2.1.3.nix
++++ b/pkgs/development/interpreters/ruby/ruby-2.1.3.nix
+@@ -108,7 +108,8 @@ stdenv.mkDerivation rec {
+     minorVersion = "1";
+     teenyVersion = "3";
+     patchLevel = "0";
+-    libPath = "lib/ruby/${majorVersion}.${minorVersion}";
+-    gemPath = "lib/ruby/gems/${majorVersion}.${minorVersion}";
++    rubyEngine = "ruby";
++    libPath = "lib/${rubyEngine}/${majorVersion}.${minorVersion}.${teenyVersion}";
++    gemPath = "lib/${rubyEngine}/gems/${majorVersion}.${minorVersion}.${teenyVersion}";
    };
- 
-   pg = buildRubyGem {
-diff --git a/pkgs/development/libraries/v8/3.16.14.nix b/pkgs/development/libraries/v8/3.16.14.nix
-index 436df768eb33..b1b8474ab25e 100644
---- a/pkgs/development/libraries/v8/3.16.14.nix
-+++ b/pkgs/development/libraries/v8/3.16.14.nix
-@@ -38,7 +38,6 @@ stdenv.mkDerivation rec {
-   buildInputs = [ readline python icu ];
- 
-   buildFlags = [
--    "LINK=g++"
-     "-C out"
-     "builddir=$(CURDIR)/Release"
-     "BUILDTYPE=Release"
-@@ -57,8 +56,8 @@ stdenv.mkDerivation rec {
-   '';
- 
-   postFixup = if stdenv.isDarwin then ''
--    install_name_tool -change /usr/local/lib/libv8.dylib $out/lib/libv8.dylib -change /usr/lib/libgcc_s.1.dylib ${stdenv.gcc.gcc}/lib/libgcc_s.1.dylib $out/bin/d8
--    install_name_tool -id $out/lib/libv8.dylib -change /usr/lib/libgcc_s.1.dylib ${stdenv.gcc.gcc}/lib/libgcc_s.1.dylib $out/lib/libv8.dylib
-+    install_name_tool -change /usr/local/lib/libv8.dylib $out/lib/libv8.dylib $out/bin/d8
-+    install_name_tool -id $out/lib/libv8.dylib $out/lib/libv8.dylib
-   '' else null;
- 
-   meta = with stdenv.lib; {
+ }
