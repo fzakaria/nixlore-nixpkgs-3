@@ -1,15 +1,23 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: add collectd module
-Date: Sun, 26 Oct 2014 19:38:09 +0000
-Message-ID: <4056.c60529171@nixpkgs.nixlore.dev>
-In-Reply-To: <4056@nixpkgs.nixlore.dev>
-References: <4056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] node packages: pg, connect, sjcl, ng-di, request, socket.io, bluebird, sodium, vhost
+Date: Sun, 26 Oct 2014 19:54:56 +0000
+Message-ID: <4271.c60529741@nixpkgs.nixlore.dev>
+In-Reply-To: <4271@nixpkgs.nixlore.dev>
+References: <4271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4056#issuecomment-60529171
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4271#issuecomment-60529741
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@offlinehacker: Seems you never got around to address my comments...? (AFIAR, you accidentally merged this a bit early.)
+What is the reason having node packages mainly used as libs in nixpkgs?
+On Oct 26, 2014 9:18 PM, "lethalman" notifications@github.com wrote:
+
+> See the travis failure. Probably "socket" has been recently renamed or
+> such.
+> 
+> —
+> Reply to this email directly or view it on GitHub
+> https://github.com/NixOS/nixpkgs/pull/4271#issuecomment-60528469.
