@@ -1,41 +1,35 @@
 From: "Moritz Ulrich" <moritz@tarn-vedra.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/14] eggDerivation: Move postInstall into installPhase.
-Date: Mon, 27 Oct 2014 11:52:51 +0000
-Message-ID: <4682.patch.8d5fe133bd54@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/14] Pass chickenEggs as a parameter to egg2nix.
+Date: Mon, 27 Oct 2014 11:52:52 +0000
+Message-ID: <4682.patch.710765f9d944@nixpkgs.nixlore.dev>
 In-Reply-To: <4682@nixpkgs.nixlore.dev>
 References: <4682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4682/commits/8d5fe133bd546bab8cb929ff10df30d9b4f44197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4682/commits/710765f9d94442c49dfb43f496f89139064972f7
 X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Those eggs are specific to egg2nix - it's unwise to make them public.
 ---
- pkgs/development/compilers/chicken/eggDerivation.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/top-level/all-packages.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/chicken/eggDerivation.nix b/pkgs/development/compilers/chicken/eggDerivation.nix
-index 6ccacb668322..97ce9d9be79b 100644
---- a/pkgs/development/compilers/chicken/eggDerivation.nix
-+++ b/pkgs/development/compilers/chicken/eggDerivation.nix
-@@ -32,10 +32,6 @@ stdenv.mkDerivation ({
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 77d489b9b0d2..dd389e6c6504 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2799,8 +2799,9 @@ let
+     bootstrap-chicken = chicken.override { bootstrap-chicken = null; }; 
+   };
  
-     chicken-install -p $out ${stdenv.lib.concatStringsSep " " chickenInstallFlags}
+-  chickenEggs = callPackage ../development/tools/egg2nix/chicken-eggs.nix { };
+-  egg2nix = callPackage ../development/tools/egg2nix {};
++  egg2nix = callPackage ../development/tools/egg2nix {
++    chickenEggs = callPackage ../development/tools/egg2nix/chicken-eggs.nix { };
++  };
  
--    runHook postInstall
--  '';
--
--  postInstall = ''
-     for f in $out/bin/*
-     do
-       wrapProgram $f \
-@@ -44,5 +40,7 @@ stdenv.mkDerivation ({
-         --prefix CHICKEN_INCLUDE_PATH \; \"$CHICKEN_INCLUDE_PATH\;$out/share/\" \
-         --prefix PATH : "$out/bin:${chicken}/bin:$CHICKEN_REPOSITORY_EXTRA:$CHICKEN_REPOSITORY"
-     done
-+
-+    runHook postInstall
-   '';
- } // (builtins.removeAttrs args ["name" "buildInputs"]) // override)
+   ccl = builderDefsPackage ../development/compilers/ccl {};
+ 
