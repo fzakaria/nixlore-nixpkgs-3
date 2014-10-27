@@ -1,15 +1,15 @@
 From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xsession: Start the right pulseaudio binary
-Date: Mon, 27 Oct 2014 13:38:05 +0000
-Message-ID: <4683.merged.1414417085@nixpkgs.nixlore.dev>
+Date: Mon, 27 Oct 2014 13:38:08 +0000
+Message-ID: <4683.c60592869@nixpkgs.nixlore.dev>
 In-Reply-To: <4683@nixpkgs.nixlore.dev>
 References: <4683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4683#issuecomment-60592869
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba806df0f981393774e156cd8e00e958f76c11ed.
+Thanks.
