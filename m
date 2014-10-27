@@ -1,25 +1,76 @@
-From: "the-kenny" <the-kenny@users.noreply.github.com>
+From: "Moritz Ulrich" <moritz@tarn-vedra.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] Full support for CHICKEN eggs in Nix
-Date: Mon, 27 Oct 2014 11:52:44 +0000
-Message-ID: <4682@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] chicken: Implement support for bootstrap-builds
+Date: Mon, 27 Oct 2014 11:52:45 +0000
+Message-ID: <4682.patch.a4834a3e849a@nixpkgs.nixlore.dev>
+In-Reply-To: <4682@nixpkgs.nixlore.dev>
+References: <4682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4682/commits/a4834a3e849ab47dff83e4e6a29281eb4e87919f
 X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request implements full support for CHICKEN Scheme in Nix. 
-
-For this, we had to patch CHICKEN to support `CHICKEN_REPOSITORY_EXTRA` - a search path for multiple chicken repositories. The patch itself isn't upstream yet, but will hopefully superseded in the next release.
-
-`fetchegg` uses `chicken-install` to retrieve eggs. `eggDerivation` is used to build any CHICKEN egg installable via `chicken-install`. A setup-hook is used to make the eggs available.
-
-We also wrote the [egg2nix](https://github.com/the-kenny/egg2nix) tool which can generate nix-expressions for a given list of chicken eggs including all their dependencies, just like npm2nix does for node packages.
-
-I'm submitting this as a Pull Request to get some feedback on the implementation of the various parts - comments are welcome!
-
+This is necessary in order to apply custom patches, as chicken needs a
+bootstrap build to regenerate *.c files. This is also necessary when
+building from git.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/4682
-base-commit: e2ada42623f26d51cf7d1253ac0700297e1a9b83
+ .../development/compilers/chicken/default.nix | 24 ++++++++++++++++++-
+ pkgs/top-level/all-packages.nix               |  4 +++-
+ 2 files changed, 26 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/chicken/default.nix b/pkgs/development/compilers/chicken/default.nix
+index 8fd99973cbc1..9e2fbc368fcb 100644
+--- a/pkgs/development/compilers/chicken/default.nix
++++ b/pkgs/development/compilers/chicken/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl }:
++{ stdenv, fetchurl, bootstrap-chicken ? null }:
+ 
+ let
+   version = "4.9.0.1";
+@@ -20,6 +20,28 @@ stdenv.mkDerivation {
+   buildFlags = "PLATFORM=${platform} PREFIX=$(out) VARDIR=$(out)/var/lib";
+   installFlags = "PLATFORM=${platform} PREFIX=$(out) VARDIR=$(out)/var/lib";
+ 
++  # We need a bootstrap-chicken to regenerate the c-files after
++  # applying a patch to add support for CHICKEN_REPOSITORY_EXTRA
++  patches = stdenv.lib.ifEnable (bootstrap-chicken != null) [
++    ./0001-Introduce-CHICKEN_REPOSITORY_EXTRA.patch
++  ];
++
++  buildInputs = stdenv.lib.ifEnable (bootstrap-chicken != null) [
++    bootstrap-chicken
++  ];
++
++  preBuild = stdenv.lib.ifEnable (bootstrap-chicken != null) ''
++    # Backup the build* files - those are generated from hostname,
++    # git-tag, etc. and we don't need/want that
++    mkdir -p build-backup
++    mv buildid buildbranch buildtag.h build-backup
++
++    # Regenerate eval.c after the patch
++    make spotless $buildFlags
++
++    mv build-backup/* .
++  '';
++
+   meta = {
+     homepage = http://www.call-cc.org/;
+     license = "BSD";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c29ca8a04701..33b9b86e8414 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2791,7 +2791,9 @@ let
+ 
+   bigloo = callPackage ../development/compilers/bigloo { };
+ 
+-  chicken = callPackage ../development/compilers/chicken { };
++  chicken = callPackage ../development/compilers/chicken {
++    bootstrap-chicken = chicken.override { bootstrap-chicken = null; }; 
++  };
+ 
+   ccl = builderDefsPackage ../development/compilers/ccl {};
+ 
