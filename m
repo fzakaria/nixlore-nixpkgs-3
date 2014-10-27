@@ -1,19 +1,15 @@
-From: "aycanirican" <aycanirican@users.noreply.github.com>
+From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvirt: Added libpcap dependency and --with-libpcap configure flag to support ip...
-Date: Mon, 27 Oct 2014 16:59:29 +0000
-Message-ID: <4684.c60627949@nixpkgs.nixlore.dev>
-In-Reply-To: <4684@nixpkgs.nixlore.dev>
-References: <4684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slrn: update 1.0.1 to 1.0.2
+Date: Mon, 27 Oct 2014 17:26:18 +0000
+Message-ID: <4685.merged.1414430778@nixpkgs.nixlore.dev>
+In-Reply-To: <4685@nixpkgs.nixlore.dev>
+References: <4685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4684#issuecomment-60627949
-X-GitHub-Login: aycanirican
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4685
+X-GitHub-Login: cillianderoiste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Travis failed due to an irrelevant python error. I have successfully build it locally on my x86_64 machine.
-
-```
-/nix/store/q4kb35wfj35893z8qddlil98yc1akkgc-stdenv/setup: line 928: python: command not found
-```
+Merged into master as 48a94491021647683a86e1c80954b2b9a64d907b.
