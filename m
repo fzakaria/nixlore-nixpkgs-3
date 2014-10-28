@@ -1,20 +1,21 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "robberer" <robberer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/71] Pleasant ruby
-Date: Tue, 28 Oct 2014 04:25:52 +0000
-Message-ID: <4677.c60708427@nixpkgs.nixlore.dev>
-In-Reply-To: <4677@nixpkgs.nixlore.dev>
-References: <4677@nixpkgs.nixlore.dev>
+Subject: Re: Ino/arduino-core fails to build binaries
+Date: Tue, 28 Oct 2014 05:36:52 +0000
+Message-ID: <4688.c60711985@nixpkgs.nixlore.dev>
+In-Reply-To: <4688@nixpkgs.nixlore.dev>
+References: <4688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4677#issuecomment-60708427
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4688#issuecomment-60711985
+X-GitHub-Login: robberer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**UPDATE:**
-- Rebased @joelteon's commits, fixed various conflicts
-- Cherry-picked @aflatter's work
-- Combed through the code and removed some cruft, while also increasing composability (more on that later, perhaps)
+@brodul 
+I had this trouble with missing avr-gcc too. Also, this was present before commit 5164872.
 
-I will request a peer review tomorrow, after I fix old packages to use the new infrastructure. It's midnight here, so I'm calling it a night for now :).
+`nix-env -iA avrgcclibc` fixed the problem for me.
+
+@bjornfor 
+Last time I did a arduino checkout, repo the size was about 220MB.
