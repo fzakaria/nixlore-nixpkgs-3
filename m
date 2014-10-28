@@ -1,15 +1,15 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Added ocp-indent-1.4.2b and its dependency ocp-build-1.99.8-beta
-Date: Tue, 28 Oct 2014 17:16:07 +0000
-Message-ID: <4703.merged.1414516567@nixpkgs.nixlore.dev>
-In-Reply-To: <4703@nixpkgs.nixlore.dev>
-References: <4703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Optional tor static builds
+Date: Tue, 28 Oct 2014 17:22:45 +0000
+Message-ID: <4699.c60795215@nixpkgs.nixlore.dev>
+In-Reply-To: <4699@nixpkgs.nixlore.dev>
+References: <4699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4703
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4699#issuecomment-60795215
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f100b7221a49d52143bfeda9a2d7e4158cdb1588.
+@lethalman Well yes i know, but static builds have their use case, they are a lot smaller(5mb) and don't require root. As i said, i think based that no other distro has this, i think it would be really nice for nix to have ability to produce static builds for some pacakges. I just wanted to share my work and give others users possibility to use this. I'm sure out of all the people that will ever use nix there will be some users who will want to use static builds of tor and some other tools.
