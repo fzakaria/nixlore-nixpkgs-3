@@ -1,97 +1,79 @@
 From: "Jirka Marsik" <jiri.marsik89@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] Added ocp-build-1.99.8-beta
-Date: Tue, 28 Oct 2014 17:11:45 +0000
-Message-ID: <4703.patch.0de41a687145@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] Added ocp-indent-1.4.2b
+Date: Tue, 28 Oct 2014 17:11:46 +0000
+Message-ID: <4703.patch.0f1ada577c2b@nixpkgs.nixlore.dev>
 In-Reply-To: <4703@nixpkgs.nixlore.dev>
 References: <4703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4703/commits/0de41a6871457142e5ac4b06d0c892f65964a869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4703/commits/0f1ada577c2b8827b86ee1912cfdf4d2be11b929
 X-GitHub-Login: jirkamarsik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/ocaml/ocp-build/default.nix         | 40 +++++++++++++++++++
- .../ocaml/ocp-build/fix-for-no-term.patch     | 11 +++++
+ .../tools/ocaml/ocp-indent/default.nix        | 41 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 +
- 3 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/tools/ocaml/ocp-build/default.nix
- create mode 100644 pkgs/development/tools/ocaml/ocp-build/fix-for-no-term.patch
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/tools/ocaml/ocp-indent/default.nix
 
-diff --git a/pkgs/development/tools/ocaml/ocp-build/default.nix b/pkgs/development/tools/ocaml/ocp-build/default.nix
+diff --git a/pkgs/development/tools/ocaml/ocp-indent/default.nix b/pkgs/development/tools/ocaml/ocp-indent/default.nix
 new file mode 100644
-index 000000000000..4970d641643f
+index 000000000000..d50e003f8474
 --- /dev/null
-+++ b/pkgs/development/tools/ocaml/ocp-build/default.nix
-@@ -0,0 +1,40 @@
-+{ stdenv, fetchurl, ocaml, findlib, ncurses }:
++++ b/pkgs/development/tools/ocaml/ocp-indent/default.nix
+@@ -0,0 +1,41 @@
++{ stdenv, fetchurl, ocaml, findlib, ocpBuild, opam, cmdliner }:
++
++let inherit (stdenv.lib) getVersion versionAtLeast; in
++
++assert versionAtLeast (getVersion ocaml) "3.12.1";
++assert versionAtLeast (getVersion ocpBuild) "1.99.3-beta";
 +
 +stdenv.mkDerivation {
 +
-+  name = "ocp-build-1.99.8-beta";
++  name = "ocp-indent-1.4.2b";
 +
 +  src = fetchurl {
-+    url = "https://github.com/OCamlPro/ocp-build/archive/ocp-build.1.99.8-beta.tar.gz";
-+    sha256 = "06qh8v7k5m52xbivas08lblspsnvdl0vd7ghfj6wvpnfl8qvqabn";
++    url = "https://github.com/OCamlPro/ocp-indent/archive/1.4.2b.tar.gz";
++    sha256 = "1p0n2zcl5kf543x2xlqrz1aa51f0dqal8l392sa41j6wx82j0gpb";
 +  };
 +
-+  buildInputs = [ ocaml findlib ncurses ];
++  buildInputs = [ ocaml findlib ocpBuild opam cmdliner ];
 +
-+  patches = [ ./fix-for-no-term.patch ];
++  createFindlibDestdir = true;
 +
-+  # In the Nix sandbox, the TERM variable is unset and stty does not
-+  # work. In such a case, ocp-build crashes due to a bug. The
-+  # ./fix-for-no-term.patch fixes this bug in the source code and hence
-+  # also in the final installed version of ocp-build. However, it does not
-+  # fix the bug in the precompiled bootstrap version of ocp-build that is
-+  # used during the compilation process. In order to bypass the bug until
-+  # it's also fixed upstream, we simply set TERM to some valid entry in the
-+  # terminfo database during the bootstrap.
-+  TERM = "xterm";
++  # The supplied installer uses opam-installer which breaks when run
++  # normally since it tries to `mkdir $HOME`. However, we can use
++  # `opam-installer --script` to get the shell script that performs only
++  # the installation and just run that. Furthermore, we do the same that is
++  # done by pkgs/development/ocaml-modules/react and rename the paths meant
++  # for opam-installer so that they are in line with the other OCaml
++  # libraries in Nixpkgs.
++  installPhase = ''
++    opam-installer --script --prefix=$out ocp-indent.install \
++    | sed s!lib/ocp-indent!lib/ocaml/${getVersion ocaml}/site-lib/ocp-indent! \
++    | sh
++  '';
 +
 +  meta = with stdenv.lib; {
-+    homepage = "http://typerex.ocamlpro.com/ocp-build.html";
-+    description = "A build tool for OCaml";
-+    longDescription = ''
-+      ocp-build is a build system for OCaml application, based on simple
-+      descriptions of packages. ocp-build combines the descriptions of
-+      packages, and optimize the parallel compilation of files depending on
-+      the number of cores and the automatically-infered dependencies
-+      between source files.
-+    '';
++    homepage = "http://typerex.ocamlpro.com/ocp-indent.html";
++    description = "A customizable tool to indent OCaml code";
 +    license = licenses.gpl3;
 +    platforms = ocaml.meta.platforms;
 +    maintainers = [ maintainers.jirkamarsik ];
 +  };
 +}
-diff --git a/pkgs/development/tools/ocaml/ocp-build/fix-for-no-term.patch b/pkgs/development/tools/ocaml/ocp-build/fix-for-no-term.patch
-new file mode 100644
-index 000000000000..8ce83d095fb3
---- /dev/null
-+++ b/pkgs/development/tools/ocaml/ocp-build/fix-for-no-term.patch
-@@ -0,0 +1,11 @@
-+--- ocp-build-ocp-build.1.99.8-beta/src/ocp-build/buildTerm.ml	2014-10-27 13:54:37.532023502 +0100
-++++ ocp-build-ocp-build.1.99.8-beta/src/ocp-build/buildTerm.ml.new	2014-10-27 13:54:43.397099033 +0100
-+@@ -49,7 +49,7 @@
-+           | _ -> failwith "stty"
-+         end
-+       | _ -> raise Not_found
-+-    with Unix.Unix_error _ | End_of_file | Failure _ ->
-++    with Unix.Unix_error _ | End_of_file | Failure _ | Not_found ->
-+       try
-+         (* shell envvar *)
-+         int_of_string (Sys.getenv "COLUMNS")
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 578a399ebedb..6981d3acb3a1 100644
+index 6981d3acb3a1..955714c528a5 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3601,6 +3601,8 @@ let
+@@ -3603,6 +3603,8 @@ let
  
-     ocaml_text = callPackage ../development/ocaml-modules/ocaml-text { };
+     ocpBuild = callPackage ../development/tools/ocaml/ocp-build { };
  
-+    ocpBuild = callPackage ../development/tools/ocaml/ocp-build { };
++    ocpIndent = callPackage ../desktops/tools/ocaml/ocp-indent { };
 +
      ocsigen_server = callPackage ../development/ocaml-modules/ocsigen-server { };
  
