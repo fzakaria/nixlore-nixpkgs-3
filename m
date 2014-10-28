@@ -1,15 +1,32 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "qknight" <qknight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: update to 2.20 (does not build yet)
-Date: Mon, 27 Oct 2014 11:09:38 +0000
-Message-ID: <4005.c60577441@nixpkgs.nixlore.dev>
-In-Reply-To: <4005@nixpkgs.nixlore.dev>
-References: <4005@nixpkgs.nixlore.dev>
+Subject: Re: jq-1.4:
+Date: Tue, 28 Oct 2014 20:49:03 +0000
+Message-ID: <4052.c60828830@nixpkgs.nixlore.dev>
+In-Reply-To: <4052@nixpkgs.nixlore.dev>
+References: <4052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4005#issuecomment-60577441
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4052#issuecomment-60828830
+X-GitHub-Login: qknight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like it's caused by the gcc or binutils in bootstrapTools being too old. It builds fine against the current stdenv. So I'll try to update bootstrapTools.
+@flazz
+http://nixos.org/nixos/packages.html <- search for jq there, you will find jq-1.3
+
+#root-server
+i just installed **jq-1.4 on my root-server** and there it works out of the box - but that is strange!
+
+#laptop
+on my laptop it still was broken. then i ran:
+```
+nix-env -e jq
+nix-store --gc
+nix-env -i jq
+```
+and it started working.
+
+anyway, this is now fixed, although i don't understand why.
+
+thanks
