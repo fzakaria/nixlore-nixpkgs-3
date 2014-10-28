@@ -1,61 +1,58 @@
 From: "Jonathan Rudenberg" <jonathan@titanous.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Add libcec 2.1.4
-Date: Tue, 28 Oct 2014 21:47:09 +0000
-Message-ID: <4708.patch.be5ec66d9e35@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Add libcec support to xbmc
+Date: Tue, 28 Oct 2014 21:47:10 +0000
+Message-ID: <4708.patch.f6a734e9e0a7@nixpkgs.nixlore.dev>
 In-Reply-To: <4708@nixpkgs.nixlore.dev>
 References: <4708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4708/commits/be5ec66d9e35bc9bfd0bf560c1a98755b7c924de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4708/commits/f6a734e9e0a7b2876e29a19dba711545ee23662b
 X-GitHub-Login: titanous
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libcec/default.nix | 22 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/libraries/libcec/default.nix
+ pkgs/applications/video/xbmc/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libcec/default.nix b/pkgs/development/libraries/libcec/default.nix
-new file mode 100644
-index 000000000000..6f19eb502d3a
---- /dev/null
-+++ b/pkgs/development/libraries/libcec/default.nix
-@@ -0,0 +1,22 @@
-+{ stdenv, fetchurl, autoreconfHook, pkgconfig, udev }:
-+
-+let version = "2.1.4"; in
-+
-+stdenv.mkDerivation {
-+  name = "libcec-${version}";
-+
-+  src = fetchurl {
-+    url = "https://github.com/Pulse-Eight/libcec/archive/libcec-${version}.tar.gz";
-+    sha256 = "0iz11zclbs3gk4ddq0pm4vyq015qmvy4nb9sra3vk6jw58izbgkr";
-+  };
-+
-+  buildInputs = [ autoreconfHook pkgconfig udev ];
-+
-+  meta = {
-+    description = "USB CEC adapter communication library";
-+    homepage = "http://libcec.pulse-eight.com";
-+    repositories.git = "https://github.com/Pulse-Eight/libcec.git";
-+    license = "GPLv2+";
-+    platforms = stdenv.lib.platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 090929eba23c..40a173e21170 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5543,6 +5543,8 @@ let
-     then libcanberra.override { gtk = null; }
-     else libcanberra;
+diff --git a/pkgs/applications/video/xbmc/default.nix b/pkgs/applications/video/xbmc/default.nix
+index 404659208cfc..a82abb220050 100644
+--- a/pkgs/applications/video/xbmc/default.nix
++++ b/pkgs/applications/video/xbmc/default.nix
+@@ -24,6 +24,7 @@
+ # TODO: librtmp
+ , libvdpau ? null, vdpauSupport ? true
+ , pulseaudio ? null, pulseSupport ? true
++, libcec ? null, cecSupport ? true
+ }:
  
-+  libcec = callPackage ../development/libraries/libcec { };
-+
-   libcello = callPackage ../development/libraries/libcello {};
+ assert dbusSupport  -> dbus_libs != null;
+@@ -32,6 +33,7 @@ assert usbSupport   -> libusb != null && ! udevSupport; # libusb won't be used i
+ assert sambaSupport -> samba != null;
+ assert vdpauSupport -> libvdpau != null && ffmpeg.vdpauSupport;
+ assert pulseSupport -> pulseaudio != null;
++assert cecSupport   -> libcec != null;
  
-   libcdaudio = callPackage ../development/libraries/libcdaudio { };
+ stdenv.mkDerivation rec {
+     name = "xbmc-13.2";
+@@ -65,7 +67,8 @@ stdenv.mkDerivation rec {
+     ++ lib.optional usbSupport libusb
+     ++ lib.optional sambaSupport samba
+     ++ lib.optional vdpauSupport libvdpau
+-    ++ lib.optional pulseSupport pulseaudio;
++    ++ lib.optional pulseSupport pulseaudio
++    ++ lib.optional cecSupport libcec;
+ 
+     dontUseCmakeConfigure = true;
+ 
+@@ -91,7 +94,8 @@ stdenv.mkDerivation rec {
+           --prefix LD_LIBRARY_PATH ":" "${curl}/lib" \
+           --prefix LD_LIBRARY_PATH ":" "${systemd}/lib" \
+           --prefix LD_LIBRARY_PATH ":" "${libmad}/lib" \
+-          --prefix LD_LIBRARY_PATH ":" "${libvdpau}/lib"
++          --prefix LD_LIBRARY_PATH ":" "${libvdpau}/lib" \
++          --prefix LD_LIBRARY_PATH ":" "${libcec}/lib"
+       done
+     '';
+ 
