@@ -1,24 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Gitlab and provide a NixOS module to host it
-Date: Sun, 26 Oct 2014 23:15:44 +0000
-Message-ID: <2745.c60536780@nixpkgs.nixlore.dev>
-In-Reply-To: <2745@nixpkgs.nixlore.dev>
-References: <2745@nixpkgs.nixlore.dev>
+Subject: Re: Chromium plugins are broken
+Date: Tue, 28 Oct 2014 08:27:59 +0000
+Message-ID: <2799.c60723030@nixpkgs.nixlore.dev>
+In-Reply-To: <2799@nixpkgs.nixlore.dev>
+References: <2799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2745#issuecomment-60536780
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2799#issuecomment-60723030
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice :)
-On Oct 27, 2014 12:18 AM, "teh" notifications@github.com wrote:
-
-> After looking through the code for unicorn_rails etc. I figured out how to
-> run the server. It's still failing but now it's down to setting up the
-> database correctly etc. Maybe another week or so of fiddling.
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/issues/2745#issuecomment-60534860.
+I don't have a Linux system to test this with right now, and building Chromium in a VM is a bit too much, so I can't test any more. In any case, I think NSAPI plugins should give an assert error or something before closing this.
