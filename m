@@ -1,15 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "MP2E" <MP2E@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webkitgtk: 2.4.6 -> 2.6.1
-Date: Tue, 28 Oct 2014 08:36:27 +0000
-Message-ID: <4544.c60723791@nixpkgs.nixlore.dev>
-In-Reply-To: <4544@nixpkgs.nixlore.dev>
-References: <4544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oraclejdk: bump to 8u25, 7u71, and 7u72
+Date: Tue, 28 Oct 2014 09:58:48 +0000
+Message-ID: <4541.c60732153@nixpkgs.nixlore.dev>
+In-Reply-To: <4541@nixpkgs.nixlore.dev>
+References: <4541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4544#issuecomment-60723791
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4541#issuecomment-60732153
+X-GitHub-Login: MP2E
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On second thought, the 2.6.2 can be a version bump, it won't cause a mass rebuild.
+Looks like there are conflicts now and Oracle JDK was updated in our tree. Please make another pull request if there are any changes missing from upstream in this request.
