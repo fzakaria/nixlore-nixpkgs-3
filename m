@@ -1,15 +1,16 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "jgeerds" <jgeerds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Full support for CHICKEN eggs in Nix
-Date: Tue, 28 Oct 2014 11:49:26 +0000
-Message-ID: <4682.merged.1414496966@nixpkgs.nixlore.dev>
-In-Reply-To: <4682@nixpkgs.nixlore.dev>
-References: <4682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hplip: update to v3.14.10
+Date: Tue, 28 Oct 2014 12:07:45 +0000
+Message-ID: <4693.c60745384@nixpkgs.nixlore.dev>
+In-Reply-To: <4693@nixpkgs.nixlore.dev>
+References: <4693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4682
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4693#issuecomment-60745384
+X-GitHub-Login: jgeerds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 83e59960b6b0c27eddd1e31f36ad8ec1cae11b91.
+Did you use `services.printing.drivers = [ pkgs.hplib ];`  @flosse ?
+I'll test the new CUPS version this evening
