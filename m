@@ -1,38 +1,22 @@
-From: "Damien Cassou" <damien.cassou@gmail.com>
+From: "jirkamarsik" <jirkamarsik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Update pharo-vm to 2014.10.28
-Date: Tue, 28 Oct 2014 13:41:20 +0000
-Message-ID: <4698.patch.b8571e849242@nixpkgs.nixlore.dev>
-In-Reply-To: <4698@nixpkgs.nixlore.dev>
-References: <4698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Added acgtk-1.1 and dependencies ansiterminal-0.6.5 and bolt-1.4
+Date: Tue, 28 Oct 2014 14:11:05 +0000
+Message-ID: <4697.c60760792@nixpkgs.nixlore.dev>
+In-Reply-To: <4697@nixpkgs.nixlore.dev>
+References: <4697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4698/commits/b8571e8492426f72897cfd429dd4a910411d9dff
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4697#issuecomment-60760792
+X-GitHub-Login: jirkamarsik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/pharo/vm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I checked the output from the CI build. These are the relevant lines from https://s3.amazonaws.com/archive.travis-ci.org/jobs/39261313/log.txt.
 
-diff --git a/pkgs/development/pharo/vm/default.nix b/pkgs/development/pharo/vm/default.nix
-index 8eb44095e084..7e2981d7dc4d 100644
---- a/pkgs/development/pharo/vm/default.nix
-+++ b/pkgs/development/pharo/vm/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
- 
--  version = "2014.09.20";
-+  version = "2014.10.28";
- 
-   name = "pharo-vm-core-i386-${version}";
-   system = "x86_32-linux";
-   src = fetchurl {
-     url = "http://files.pharo.org/vm/src/vm-unix-sources/blessed/pharo-vm-${version}.tar.bz2";
--    md5 = "f4183566aeeb7cb9d0d7832b4e40b573";
-+    md5 = "c1d25d5beac15dc8e5bd3f84ab9b0ac3";
-   };
- 
-   sources10Zip = fetchurl {
+```
+curl: (56) Recv failure: Connection reset by peer
+error: cannot download acg-1.1-20140905.tar.gz from any mirror
+```
+
+I re-checked the URL and the hash for the download and they seem correct. Is it possible that the build failed due to a network error? How would I trigger a new one?
