@@ -1,15 +1,15 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oraclejdk: bump to 8u25, 7u71, and 7u72
-Date: Tue, 28 Oct 2014 11:41:16 +0000
-Message-ID: <4541.c60742954@nixpkgs.nixlore.dev>
-In-Reply-To: <4541@nixpkgs.nixlore.dev>
-References: <4541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Upgraded termite to v8, and its dependency vte to v0.38.0
+Date: Tue, 28 Oct 2014 11:53:27 +0000
+Message-ID: <4237.c60744070@nixpkgs.nixlore.dev>
+In-Reply-To: <4237@nixpkgs.nixlore.dev>
+References: <4237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4541#issuecomment-60742954
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4237#issuecomment-60744070
+X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MP2E JDK 8 is still not updated in the master. So I have opened a new pull request #4696. Thanks for your notification.
+At first sight, I can't find any package in nixpkgs that currently depends on gnome3_12.vte, so breaking the API isn't a big deal, is it ?
