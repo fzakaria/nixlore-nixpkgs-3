@@ -1,17 +1,17 @@
-From: "k0ral" <k0ral@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webkitgtk: 2.4.6 -> 2.6.1
-Date: Tue, 28 Oct 2014 16:20:00 +0000
-Message-ID: <4544.c60784023@nixpkgs.nixlore.dev>
-In-Reply-To: <4544@nixpkgs.nixlore.dev>
-References: <4544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Upgraded termite to v8, and its dependency vte to v0.38.0
+Date: Tue, 28 Oct 2014 19:55:52 +0000
+Message-ID: <4237.c60820615@nixpkgs.nixlore.dev>
+In-Reply-To: <4237@nixpkgs.nixlore.dev>
+References: <4237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4544#issuecomment-60784023
-X-GitHub-Login: k0ral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4237#issuecomment-60820615
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra: in the end, the new webkitgtk version isn't used by any package from nixpkgs yet, so there is nothing to rebuild per se, so I guess we could have kept working on #4433 .
+I see about five packages depending on `gnome3.vte` (counted direct references from `all-packages.nix`).
 
-I will upgrade to 2.6.2 soon.
+So now we will be using three different vte versions. Since they are quite used outside of gnome as well, maybe it would be better to keep them separate from gnomes, all three branches next to each other.
