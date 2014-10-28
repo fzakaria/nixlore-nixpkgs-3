@@ -1,15 +1,15 @@
-From: "jgeerds" <jgeerds@users.noreply.github.com>
+From: "krgn" <krgn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hplip: update to v3.14.10
-Date: Tue, 28 Oct 2014 19:18:05 +0000
-Message-ID: <4693.merged.1414523885@nixpkgs.nixlore.dev>
-In-Reply-To: <4693@nixpkgs.nixlore.dev>
-References: <4693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Add more hsc3 related packages
+Date: Tue, 28 Oct 2014 19:22:09 +0000
+Message-ID: <4691.c60815512@nixpkgs.nixlore.dev>
+In-Reply-To: <4691@nixpkgs.nixlore.dev>
+References: <4691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4693
-X-GitHub-Login: jgeerds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4691#issuecomment-60815512
+X-GitHub-Login: krgn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b064645ed10a2bee70faec6896d4d33e2a86300.
+The upstream package is broken as well, I think this can be closed. Thanks for adding the other packages though!
