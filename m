@@ -1,17 +1,28 @@
-From: "jirkamarsik" <jirkamarsik@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Added acgtk-1.1 and dependencies ansiterminal-0.6.5 and bolt-1.4
-Date: Tue, 28 Oct 2014 15:02:13 +0000
-Message-ID: <4697.c60769603@nixpkgs.nixlore.dev>
-In-Reply-To: <4697@nixpkgs.nixlore.dev>
-References: <4697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Optional tor static builds
+Date: Tue, 28 Oct 2014 15:13:23 +0000
+Message-ID: <4699.c60771520@nixpkgs.nixlore.dev>
+In-Reply-To: <4699@nixpkgs.nixlore.dev>
+References: <4699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4697#issuecomment-60769603
-X-GitHub-Login: jirkamarsik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4699#issuecomment-60771520
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, restarting it worked.
+I feel this use case is a bit too specific for Nixpkgs, which is a collection of packages to be run in Nix, not for building packages to be run outside of Nix. You can also do this out-of-tree in a slightly hacky way:
+```
+with import <nixpkgs> {};
 
-For the record, the error was a loss of connection during the download of the rather large (53.1 MB) archive at http://hydra.nixos.org/nar/4y80iv3dnf743farldvgdzigc5nwvnnh-ocaml-4.01.0.
+lib.overrideDerivation (tor.override {
+  stdenv = makeStaticBinaries stdenv;
+  libevent = libevent.override { stdenv = makeStaticLibraries stdenv; };
+  openssl = lib.overrideDerivation openssl (attrs: { postInstall = ""; });
+  zlib = zlibStatic;
+}) (args: {
+  CFLAGS = "";
+  NIX_LDFLAGS = "-ldl";
+})
+```
