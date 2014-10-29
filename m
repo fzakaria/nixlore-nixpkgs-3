@@ -1,17 +1,15 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot install clojure and leiningen into the same environment
-Date: Wed, 29 Oct 2014 20:17:26 +0000
-Message-ID: <4720.c60996904@nixpkgs.nixlore.dev>
-In-Reply-To: <4720@nixpkgs.nixlore.dev>
-References: <4720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prosody: updated to v0.9.6
+Date: Wed, 29 Oct 2014 20:51:07 +0000
+Message-ID: <4724.merged.1414615867@nixpkgs.nixlore.dev>
+In-Reply-To: <4724@nixpkgs.nixlore.dev>
+References: <4724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4720#issuecomment-60996904
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4724
+X-GitHub-Login: cillianderoiste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't see how this is a bug. You should set the priority on which one you want to be more ‘prominent’ in your environment.
-
-Even better, you shouldn't use `nix-env -i` but instead write an expression that determines what you actually need.
+Merged into master as 2b706f6aaf9ad5f68f1b2f520e437b722f11362f.
