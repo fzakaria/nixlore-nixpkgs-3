@@ -1,17 +1,15 @@
-From: "abiggerhammer" <abiggerhammer@users.noreply.github.com>
+From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] A language security tool called Hammer is added
-Date: Wed, 29 Oct 2014 05:03:57 +0000
-Message-ID: <4714.c60874678@nixpkgs.nixlore.dev>
+Date: Wed, 29 Oct 2014 05:10:17 +0000
+Message-ID: <4714.c60875033@nixpkgs.nixlore.dev>
 In-Reply-To: <4714@nixpkgs.nixlore.dev>
 References: <4714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4714#issuecomment-60874678
-X-GitHub-Login: abiggerhammer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4714#issuecomment-60875033
+X-GitHub-Login: sjmackenzie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That patch has landed. Thanks @sjmackenzie!
-
-EDIT: derp, you already said that :) Still, thanks!
+No thank you @abiggerhammer!
