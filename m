@@ -1,18 +1,17 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "MP2E" <MP2E@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cups/sane problems for multi-functional devices
-Date: Wed, 29 Oct 2014 00:52:16 +0000
-Message-ID: <4711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: Prevent issues like #4266
+Date: Wed, 29 Oct 2014 00:58:01 +0000
+Message-ID: <4709.c60858155@nixpkgs.nixlore.dev>
+In-Reply-To: <4709@nixpkgs.nixlore.dev>
+References: <4709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4711
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4709#issuecomment-60858155
+X-GitHub-Login: MP2E
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When multi-functional device which can act both as a scanner or as a printer gets attached, its device node gets either "lp" or "scanner" owner group, and if it got the latter, CUPS can't work with this device at all. I had to manually chgrp device as a quick workaround.
+Travis failed but I'm not sure this commit is at fault : https://travis-ci.org/NixOS/nixpkgs/builds/39323130#L67
 
-That problem also bit me on Arch Linux, but then it was fixed -- I can't remember exactly how (maybe even by myself), but I suppose that though adding "cups" user to the "scanner" group or something like that (and vice versa).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/4711
+I'm in support, mass rebuilds aren't fun, but this is a nasty bug being fixed. Still need to do some testing locally.
