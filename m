@@ -1,15 +1,17 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vim and plugin managing
-Date: Thu, 30 Oct 2014 21:17:47 +0000
-Message-ID: <4569.closed.1414703867@nixpkgs.nixlore.dev>
-In-Reply-To: <4569@nixpkgs.nixlore.dev>
-References: <4569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix version.h in libmsgpack
+Date: Thu, 30 Oct 2014 21:18:25 +0000
+Message-ID: <4736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4569
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4736
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Without this you can't include msgpack.h (because of non-existent msgpack/version.h) Upstream has new build script in master, so they won't accept this now.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4736
+base-commit: 752f5bba4805cc97ece6503ace030f8ca2d12642
