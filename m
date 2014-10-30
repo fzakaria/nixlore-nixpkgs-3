@@ -1,15 +1,17 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "shdpl" <shdpl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] new package: pond
-Date: Wed, 29 Oct 2014 16:41:24 +0000
-Message-ID: <4372.c60958702@nixpkgs.nixlore.dev>
-In-Reply-To: <4372@nixpkgs.nixlore.dev>
-References: <4372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teamviewer v9
+Date: Thu, 30 Oct 2014 06:44:46 +0000
+Message-ID: <4542.c61051642@nixpkgs.nixlore.dev>
+In-Reply-To: <4542@nixpkgs.nixlore.dev>
+References: <4542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4372#issuecomment-60958702
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4542#issuecomment-61051642
+X-GitHub-Login: shdpl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please try to follow the style from everywhere else in nixpkgs. This isn't C in the kernel source tree.
+It's the same as 8.nix which means you need to run teamviewerd as root before using client as normal user.
+
+How do i make changes when the branch is closed? Shall i open a new one?
