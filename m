@@ -1,15 +1,18 @@
-From: "krgn" <krgn@users.noreply.github.com>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Add more hsc3 related packages
-Date: Thu, 30 Oct 2014 21:52:06 +0000
-Message-ID: <4691.c61175944@nixpkgs.nixlore.dev>
-In-Reply-To: <4691@nixpkgs.nixlore.dev>
-References: <4691@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] webkitgtk: 2.6.1 -> 2.6.2
+Date: Thu, 30 Oct 2014 22:45:11 +0000
+Message-ID: <4738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4691#issuecomment-61175944
-X-GitHub-Login: krgn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4738
+X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kaoskorobase yeah I forked and jumped down the rabbit hole, but discovered the api had changed quite a bit. When I know a bit more I'll make sure to ping you ;)
+This is the continuation of #4544 .
+Although it should be pretty safe, I had no time to build it myself, it takes ages on my machine...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4738
+base-commit: 114a775254da06d9833deb1d513b47afe0684d73
