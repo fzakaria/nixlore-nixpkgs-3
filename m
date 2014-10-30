@@ -1,17 +1,17 @@
-From: "shdpl" <shdpl@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teamviewer v9
-Date: Thu, 30 Oct 2014 06:44:46 +0000
-Message-ID: <4542.c61051642@nixpkgs.nixlore.dev>
-In-Reply-To: <4542@nixpkgs.nixlore.dev>
-References: <4542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update firefox-bin to 33.0
+Date: Thu, 30 Oct 2014 13:09:17 +0000
+Message-ID: <4540.c61088246@nixpkgs.nixlore.dev>
+In-Reply-To: <4540@nixpkgs.nixlore.dev>
+References: <4540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4542#issuecomment-61051642
-X-GitHub-Login: shdpl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4540#issuecomment-61088246
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's the same as 8.nix which means you need to run teamviewerd as root before using client as normal user.
-
-How do i make changes when the branch is closed? Shall i open a new one?
+Updated to 33.0.2. 
+“Fix a startup crash with some combination of hardware and drivers″
+https://www.mozilla.org/en-US/firefox/33.0.2/releasenotes/
