@@ -1,36 +1,36 @@
 From: "Jirka Marsik" <jiri.marsik89@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] Added ocaml-otfm-0.2.0
-Date: Thu, 30 Oct 2014 12:20:50 +0000
-Message-ID: <4731.patch.fc43239c56f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] Added gg-0.9.0
+Date: Thu, 30 Oct 2014 12:20:51 +0000
+Message-ID: <4731.patch.d48dd17c5e66@nixpkgs.nixlore.dev>
 In-Reply-To: <4731@nixpkgs.nixlore.dev>
 References: <4731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4731/commits/fc43239c56f1a6f1601bd518dba49114d4c12b32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4731/commits/d48dd17c5e66c6f869a49431fb20785719d307ca
 X-GitHub-Login: jirkamarsik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/otfm/default.nix            | 47 +++++++++++++++++++
+ pkgs/development/ocaml-modules/gg/default.nix | 48 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/otfm/default.nix
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/gg/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/otfm/default.nix b/pkgs/development/ocaml-modules/otfm/default.nix
+diff --git a/pkgs/development/ocaml-modules/gg/default.nix b/pkgs/development/ocaml-modules/gg/default.nix
 new file mode 100644
-index 000000000000..dbe9146d8501
+index 000000000000..a40d4ae79784
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/otfm/default.nix
-@@ -0,0 +1,47 @@
-+{ stdenv, fetchurl, ocaml, findlib, opam, uutf }:
++++ b/pkgs/development/ocaml-modules/gg/default.nix
+@@ -0,0 +1,48 @@
++{ stdenv, fetchurl, ocaml, findlib, opam }:
 +
 +let
 +  inherit (stdenv.lib) getVersion versionAtLeast;
 +
-+  pname = "otfm";
-+  version = "0.2.0";
++  pname = "gg";
++  version = "0.9.0";
 +  webpage = "http://erratique.ch/software/${pname}";
 +in
 +
@@ -42,10 +42,10 @@ index 000000000000..dbe9146d8501
 +
 +  src = fetchurl {
 +    url = "${webpage}/releases/${pname}-${version}.tbz";
-+    sha256 = "1wgi9plf98gd7x3b7fzjxds089sivsap97bl1bw2lj73nxwnyb9c";
++    sha256 = "055pza6jbjjj7wgzf7pbn0ccxw76i8w5b2bcnaz8b9m4x6jaa6gh";
 +  };
 +
-+  buildInputs = [ ocaml findlib opam uutf ];
++  buildInputs = [ ocaml findlib opam ];
 +
 +  createFindlibDestdir = true;
 +
@@ -59,11 +59,12 @@ index 000000000000..dbe9146d8501
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "OpenType font decoder for OCaml";
++    description = "Basic types for computer graphics in OCaml";
 +    longDescription = ''
-+      Otfm is an in-memory decoder for the OpenType font data format. It
-+      provides low-level access to font tables and functions to decode some
-+      of them.
++      Gg is an OCaml module providing basic types for computer graphics. It
++      defines types and functions for floats, vectors, points, sizes,
++      matrices, quaternions, axis aligned boxes, colors, color spaces, and
++      raster data.
 +    '';
 +    homepage = "${webpage}";
 +    platforms = ocaml.meta.platforms;
@@ -72,15 +73,15 @@ index 000000000000..dbe9146d8501
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4343f147a479..9c28ec83c85c 100644
+index 9c28ec83c85c..d36099eb5bf6 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3605,6 +3605,8 @@ let
+@@ -3527,6 +3527,8 @@ let
  
-     ocsigen_server = callPackage ../development/ocaml-modules/ocsigen-server { };
+     patoline = callPackage ../tools/typesetting/patoline { };
  
-+    otfm = callPackage ../development/ocaml-modules/otfm { };
++    gg = callPackage ../development/ocaml-modules/gg { };
 +
-     ounit = callPackage ../development/ocaml-modules/ounit { };
+     gmetadom = callPackage ../development/ocaml-modules/gmetadom { };
  
-     tyxml = callPackage ../development/ocaml-modules/tyxml { };
+     js_of_ocaml = callPackage ../development/tools/ocaml/js_of_ocaml { };
