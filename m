@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "flosse" <flosse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpcap: Force detection on Darwin
-Date: Thu, 30 Oct 2014 18:27:22 +0000
-Message-ID: <4707.merged.1414693642@nixpkgs.nixlore.dev>
-In-Reply-To: <4707@nixpkgs.nixlore.dev>
-References: <4707@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] added some node packages
+Date: Thu, 30 Oct 2014 19:36:47 +0000
+Message-ID: <4734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4707
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4734
+X-GitHub-Login: flosse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc4cf2496539b5c14910b3e767a044c975620be1.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4734
+base-commit: 9d5c8a78a2a356b74c32e7b130a2a798a70aaec2
