@@ -1,35 +1,48 @@
-From: "robberer" <robberer@users.noreply.github.com>
+From: "PierreR" <PierreR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: sshd does not start when listenAddresses is set to an bridge interface
-Date: Fri, 31 Oct 2014 10:27:25 +0000
-Message-ID: <4748@nixpkgs.nixlore.dev>
+Subject: GhcMod not working with haskell-ghc-mod-ghc7.8.3-5.1.1.0-shared
+Date: Fri, 31 Oct 2014 10:36:02 +0000
+Message-ID: <4749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4748
-X-GitHub-Login: robberer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4749
+X-GitHub-Login: PierreR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This applies only at boot because sshd is startet before the bridge interfaces are ready.
+I have successfully installed ghc-mod from nixpkgs (unstable channel):
 
 ```
-sshd[1822]: error: Bind to port 64022 on 1.1.1.1 failed: Cannot assign requested address.
-sshd[1822]: error: Bind to port 22 on 192.168.77.222 failed: Cannot assign requested address.
-sshd[1822]: fatal: Cannot bind any address.
-systemd[1]: sshd.service never wrote its PID file. Failing.
-systemd[1]: Failed to start SSH Daemon.
-systemd[1]: Unit sshd.service entered failed state.
-systemd[1]: Started X11 Server.
-kernel: Bridge firewalling registered
-systemd[1]: Found device /sys/subsystem/net/devices/br1.
-systemd[1]: Starting Configuration of br1...
-kernel: device eth0 entered promiscuous mode
-kernel: device eth1 entered promiscuous mode
-systemd[1]: Found device /sys/subsystem/net/devices/br0.
-systemd[1]: Starting Configuration of br0...
-br1-cfg-start[1847]: bringing up interface...
-br0-cfg-start[1848]: bringing up interface...
+@nixos ~ > nix-env -iA nixpkgs.haskellPackages.ghcMod
+installing `haskell-ghc-mod-ghc7.8.3-5.1.1.0-shared'
+building path(s) `/nix/store/pjb6dcvk6vxjmxxa8s6qfam5480rmjy5-user-environment'
+created 4437 symlinks in user environment
+
+nixos ~ > nix-env -q haskell-ghc-mod-ghc7.8.3
+haskell-ghc-mod-ghc7.8.3-5.1.1.0-shared
 ```
+
+But then whenever I try it I have got:
+
+```
+@nixos ~ > ghc-mod      
+ghc-mod: unknown command: `-g'
+```
+
+Here is the output within emacs:
+
+```
+Version: all versions must be the same.
+      ghc.el version v5.1.1.0
+     ghc-mod: unknown command: `-g'
+    ghc-modi version 5.1.1.0 compiled by GHC 7.8.3
+    The Glorious Glasgow Haskell Compilation System, version 7.8.3
+
+Environment variables:
+    PATH=/home/vagrant/bin:/var/setuid-wrappers:/home/vagrant/.nix-profile/bin:/home/vagrant/.nix-profile/sbin:/home/vagrant/.nix-profile/lib/kde4/libexec:/nix/var/nix/profiles/default/bin:/nix/var/nix/profiles/default/sbin:/nix/var/nix/profiles/default/lib/kde4/libexec:/run/current-system/sw/bin:/run/current-system/sw/sbin:/run/current-system/sw/lib/kde4/libexec
+```
+
+Thanks for your help.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/4748
+GitHub: https://github.com/NixOS/nixpkgs/issues/4749
