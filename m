@@ -1,15 +1,17 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "Chobbes" <Chobbes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] changing fcitx to be implemented as a wrapper in order to use plugins
-Date: Fri, 31 Oct 2014 02:25:20 +0000
-Message-ID: <4713.closed.1414722320@nixpkgs.nixlore.dev>
-In-Reply-To: <4713@nixpkgs.nixlore.dev>
-References: <4713@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Add haskellPackages.serialport
+Date: Fri, 31 Oct 2014 04:12:53 +0000
+Message-ID: <4743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4713
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4743
+X-GitHub-Login: Chobbes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Packaged the Haskell serialport library! Let me know if I need to change something. Thanks!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4743
+base-commit: 5b2b008ea9d3c42d40524bc16e44f82e9cb9bb6c
