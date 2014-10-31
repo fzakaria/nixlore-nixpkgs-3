@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "michelk" <michelk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Removed leaveDotGit from fetchgit, since it's broken by design.
-Date: Fri, 31 Oct 2014 14:35:06 +0000
-Message-ID: <4752.c61268941@nixpkgs.nixlore.dev>
-In-Reply-To: <4752@nixpkgs.nixlore.dev>
-References: <4752@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] R: update from 3.1.0 to 3.1.2
+Date: Fri, 31 Oct 2014 14:51:42 +0000
+Message-ID: <4754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4752#issuecomment-61268941
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4754
+X-GitHub-Login: michelk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-+1, maybe add a comment why we remove .git and why it can't never be deterministic.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4754
+base-commit: 919ed14477d2e305d47604be5b6b19a0cbeaed98
