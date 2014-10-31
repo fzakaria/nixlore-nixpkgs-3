@@ -1,17 +1,24 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "madjar" <madjar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Removed leaveDotGit from fetchgit, since it's broken by design.
-Date: Fri, 31 Oct 2014 15:10:27 +0000
-Message-ID: <4752.c61274535@nixpkgs.nixlore.dev>
+Date: Fri, 31 Oct 2014 15:30:14 +0000
+Message-ID: <4752.c61277728@nixpkgs.nixlore.dev>
 In-Reply-To: <4752@nixpkgs.nixlore.dev>
 References: <4752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4752#issuecomment-61274535
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4752#issuecomment-61277728
+X-GitHub-Login: madjar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra: I understand that. However, I think (hope) that such changes happen relatively seldom, and the benefit of having working "git describe" in the build would outweigh that issue.
+For future references, the sources of non-deterministicness I've gathered are the following:
+- .git/log contains dates
+- .git/index contains dates
+- .git/hooks contain the nix store path of git
+- .git/objects contains any object that exist in the remote repository
+- .git/FETCH_HEAD and .git/refs/remotes/origin/master contain the sha of the last commit
 
-Anyway, I'm not against removing leaveDotGit now, as it is broken, but I hope you (and the community) are not against re-adding it if the only remaining determinism issue would be git changing its data format. (In that case, determinism could also be ensured by fixing the git version used in fetchgit. If you really want it...)
+That being said, it's completely possible to tweak all this to make it deterministic. Still, I'm kind of tired of that problem and I decided to work around it for nox. I'll still have to resolve it, or find another workaround, for cargo, so I might come back to it a some point.
+
+In the meantime, for simple cases like "git describe", it would probably be simpler to allow the execution of some hook before the .git is removed to run git describe and store the result in the output path (`$NIX_PREFETCH_GIT_CHECKOUT_HOOK` seems to be just that, but I haven't tired it).
