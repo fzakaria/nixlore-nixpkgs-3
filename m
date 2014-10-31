@@ -1,15 +1,15 @@
 From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix version.h in libmsgpack
-Date: Fri, 31 Oct 2014 05:46:57 +0000
-Message-ID: <4736.merged.1414734417@nixpkgs.nixlore.dev>
-In-Reply-To: <4736@nixpkgs.nixlore.dev>
-References: <4736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] added some node packages
+Date: Fri, 31 Oct 2014 05:49:33 +0000
+Message-ID: <4734.c61221608@nixpkgs.nixlore.dev>
+In-Reply-To: <4734@nixpkgs.nixlore.dev>
+References: <4734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4734#issuecomment-61221608
 X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ccfd6ed623eacee984d61135ad3bb0afdba08dc.
+I'm not sure but you should probably squash the commits into one since the generated code isn't really interesting. Someone else with more intimate knowledge of the nodePackages should chime in before you make that change though.
