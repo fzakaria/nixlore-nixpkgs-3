@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "anderspapitto" <anderspapitto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termite: fixed shebangs
-Date: Fri, 31 Oct 2014 07:41:09 +0000
-Message-ID: <4744.merged.1414741269@nixpkgs.nixlore.dev>
-In-Reply-To: <4744@nixpkgs.nixlore.dev>
-References: <4744@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] add datadiff and termcolor python packages
+Date: Fri, 31 Oct 2014 07:51:43 +0000
+Message-ID: <4745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4744
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4745
+X-GitHub-Login: anderspapitto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 924d66efd648fb9f5d3afc80b3768e93973627ba.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4745
+base-commit: 924d66efd648fb9f5d3afc80b3768e93973627ba
