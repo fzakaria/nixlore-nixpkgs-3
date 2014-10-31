@@ -1,31 +1,17 @@
-From: "Michel Kuhlmann" <michel@kuhlmanns.info>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] R: update from 3.1.0 to 3.1.2
-Date: Fri, 31 Oct 2014 14:51:43 +0000
-Message-ID: <4754.patch.ce5275b72b9a@nixpkgs.nixlore.dev>
-In-Reply-To: <4754@nixpkgs.nixlore.dev>
-References: <4754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Removed leaveDotGit from fetchgit, since it's broken by design.
+Date: Fri, 31 Oct 2014 15:10:27 +0000
+Message-ID: <4752.c61274535@nixpkgs.nixlore.dev>
+In-Reply-To: <4752@nixpkgs.nixlore.dev>
+References: <4752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4754/commits/ce5275b72b9a41cfc0afbc517d24d50a347e7fc0
-X-GitHub-Login: michelk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4752#issuecomment-61274535
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/R/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@edolstra: I understand that. However, I think (hope) that such changes happen relatively seldom, and the benefit of having working "git describe" in the build would outweigh that issue.
 
-diff --git a/pkgs/applications/science/math/R/default.nix b/pkgs/applications/science/math/R/default.nix
-index edba65146a66..ec266ea368e1 100644
---- a/pkgs/applications/science/math/R/default.nix
-+++ b/pkgs/applications/science/math/R/default.nix
-@@ -6,7 +6,7 @@
- }:
- 
- stdenv.mkDerivation rec {
--  name = "R-3.1.0";
-+  name = "R-3.1.2";
- 
-   src = fetchurl {
-     url = "http://cran.r-project.org/src/base/R-3/${name}.tar.gz";
+Anyway, I'm not against removing leaveDotGit now, as it is broken, but I hope you (and the community) are not against re-adding it if the only remaining determinism issue would be git changing its data format. (In that case, determinism could also be ensured by fixing the git version used in fetchgit. If you really want it...)
