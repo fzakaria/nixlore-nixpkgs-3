@@ -1,15 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "ip1981" <ip1981@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell: update imm to 0.6.0.3
-Date: Sat, 01 Nov 2014 16:04:50 +0000
-Message-ID: <4764.closed.1414857890@nixpkgs.nixlore.dev>
-In-Reply-To: <4764@nixpkgs.nixlore.dev>
-References: <4764@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Added pxz
+Date: Sat, 01 Nov 2014 16:12:31 +0000
+Message-ID: <4765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4764
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4765
+X-GitHub-Login: ip1981
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@shlevy ? @rickynils ?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4765
+base-commit: b5f514a3f57c65b8e20a98cac9a93b7b91d063e0
