@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "kaoskorobase" <kaoskorobase@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] R: update from 3.1.0 to 3.1.2
-Date: Sat, 01 Nov 2014 12:42:55 +0000
-Message-ID: <4754.closed.1414845775@nixpkgs.nixlore.dev>
-In-Reply-To: <4754@nixpkgs.nixlore.dev>
-References: <4754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Add more hsc3 related packages
+Date: Sat, 01 Nov 2014 13:24:42 +0000
+Message-ID: <4691.c61368062@nixpkgs.nixlore.dev>
+In-Reply-To: <4691@nixpkgs.nixlore.dev>
+References: <4691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4754
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4691#issuecomment-61368062
+X-GitHub-Login: kaoskorobase
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@krgn OK, I've fixed this and released [version 0.9.1](http://hackage.haskell.org/package/hsc3-server).
