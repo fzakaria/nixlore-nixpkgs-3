@@ -1,16 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "bergey" <bergey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gst-plugins-bad: enable gl plugin
-Date: Sat, 01 Nov 2014 15:42:05 +0000
-Message-ID: <4763.c61372138@nixpkgs.nixlore.dev>
-In-Reply-To: <4763@nixpkgs.nixlore.dev>
-References: <4763@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell: update imm to 0.6.0.3
+Date: Sat, 01 Nov 2014 15:52:52 +0000
+Message-ID: <4764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4763#issuecomment-61372138
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4764
+X-GitHub-Login: bergey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~I have not test this.~~
-safe to merge.
+Was broken since `network-2.6`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4764
+base-commit: f773ebc0161cebf492a28927d201e8bdc11b67ce
