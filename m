@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "titanous" <titanous@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Leiningen depends unnecessarily on Clojure
-Date: Sat, 01 Nov 2014 21:52:46 +0000
-Message-ID: <4732.c61385124@nixpkgs.nixlore.dev>
-In-Reply-To: <4732@nixpkgs.nixlore.dev>
-References: <4732@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] virtualbox: 4.3.16 -> 4.3.18
+Date: Sat, 01 Nov 2014 21:57:46 +0000
+Message-ID: <4769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4732#issuecomment-61385124
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4769
+X-GitHub-Login: titanous
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you have an expression ready, propose a pull request.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4769
+base-commit: 0bba805fa6817479bb0cc4a06d99d08ba98b25ce
