@@ -1,15 +1,15 @@
 From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document the new live cd boot on usb stick
-Date: Sun, 02 Nov 2014 22:25:56 +0000
-Message-ID: <4795.closed.1414967156@nixpkgs.nixlore.dev>
-In-Reply-To: <4795@nixpkgs.nixlore.dev>
-References: <4795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kde installer: enable networkmanager. Closes #3433
+Date: Sun, 02 Nov 2014 22:43:17 +0000
+Message-ID: <4639.c61427477@nixpkgs.nixlore.dev>
+In-Reply-To: <4639@nixpkgs.nixlore.dev>
+References: <4639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4639#issuecomment-61427477
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Added docs in the installation on how to disable networkmanager.
