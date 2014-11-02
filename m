@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixos tests for desktops
-Date: Sun, 02 Nov 2014 10:35:04 +0000
-Message-ID: <4651.c61400984@nixpkgs.nixlore.dev>
-In-Reply-To: <4651@nixpkgs.nixlore.dev>
-References: <4651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-prefetch-git: fix determinism with leaveDotGit
+Date: Sun, 02 Nov 2014 10:43:58 +0000
+Message-ID: <4767.c61401507@nixpkgs.nixlore.dev>
+In-Reply-To: <4767@nixpkgs.nixlore.dev>
+References: <4767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4651#issuecomment-61400984
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4767#issuecomment-61401507
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lethalman I'm marking this for 14.11 release, do you plan to work on it? I guess we should have that configurable and bump when necessary.
+@madjar: Yes, I was thinking of libfaketime too. I think I'll merge this and then play with fake time.
