@@ -1,15 +1,20 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Support bcache volumes in initrd
-Date: Sun, 02 Nov 2014 16:01:29 +0000
-Message-ID: <4742.c61411991@nixpkgs.nixlore.dev>
-In-Reply-To: <4742@nixpkgs.nixlore.dev>
-References: <4742@nixpkgs.nixlore.dev>
+Subject: Broken mono applications
+Date: Sun, 02 Nov 2014 16:15:45 +0000
+Message-ID: <4782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4742#issuecomment-61411991
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4782
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added descriptions to both commits and patch.
+I can’t manage to build neither `fspot` nor `monodoc` (and hence `monodevelop` that depends on `monodoc`). Am I doing something wrong or are these packages broken?
+
+I don’t know how to fix the derivations. They don’t have any maintainer. The packaged version of monodevelop is _very_ outdated (~2005).
+
+Suggestion: remove these three derivations from nixpkgs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/4782
