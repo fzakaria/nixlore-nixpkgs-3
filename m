@@ -1,15 +1,15 @@
 From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Staging is unmergeable
-Date: Sun, 02 Nov 2014 16:22:22 +0000
-Message-ID: <4781.reopened.1414945342@nixpkgs.nixlore.dev>
-In-Reply-To: <4781@nixpkgs.nixlore.dev>
-References: <4781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Support bcache volumes in initrd
+Date: Sun, 02 Nov 2014 16:29:38 +0000
+Message-ID: <4742.merged.1414945778@nixpkgs.nixlore.dev>
+In-Reply-To: <4742@nixpkgs.nixlore.dev>
+References: <4742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4742
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as 560fd3a5b72f4beb96946264d350e27b289ebd3a.
