@@ -1,36 +1,32 @@
-From: "Thomas Hunger" <tehunger@gmail.com>
+From: "Tom Hunger" <tehunger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/13] Removelibiconv from gitlab - it is not needed.
-Date: Sun, 02 Nov 2014 23:33:40 +0000
-Message-ID: <4796.patch.20ce0a290ad6@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/13] Ensure .ssh key directory is created with the correct permissions.
+Date: Sun, 02 Nov 2014 23:33:41 +0000
+Message-ID: <4796.patch.591eaa1e6e91@nixpkgs.nixlore.dev>
 In-Reply-To: <4796@nixpkgs.nixlore.dev>
 References: <4796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4796/commits/20ce0a290ad60f84a998d160c66ad9adcf31e594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4796/commits/591eaa1e6e91905514436cfd9da81431cc6b7cf7
 X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/version-management/gitlab/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ nixos/modules/services/misc/gitlab.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/version-management/gitlab/default.nix b/pkgs/applications/version-management/gitlab/default.nix
-index 2d6dbc33146a..a48328760930 100644
---- a/pkgs/applications/version-management/gitlab/default.nix
-+++ b/pkgs/applications/version-management/gitlab/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, ruby, rubyLibs, libiconv, libxslt, libxml2, pkgconfig, libffi, postgresql, libyaml, ncurses, curl, openssh, redis, zlib, icu, checkinstall, logrotate, docutils, cmake, git, gdbm, readline, unzip, gnumake, which }:
-+{ stdenv, fetchurl, ruby, rubyLibs, libxslt, libxml2, pkgconfig, libffi, postgresql, libyaml, ncurses, curl, openssh, redis, zlib, icu, checkinstall, logrotate, docutils, cmake, git, gdbm, readline, unzip, gnumake, which }:
+diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+index a35425d66218..862634f37ebd 100644
+--- a/nixos/modules/services/misc/gitlab.nix
++++ b/nixos/modules/services/misc/gitlab.nix
+@@ -227,7 +227,8 @@ in {
+         mkdir -p ${cfg.stateDir}/config
+         # TODO: What exactly is gitlab-shell doing with the secret?
+         head -c 20 /dev/urandom > ${cfg.stateDir}/config/gitlab_shell_secret
+-        mkdir -p ${cfg.stateDir}/home
++        mkdir -p ${cfg.stateDir}/home/.ssh
++        touch ${cfg.stateDir}/home/.ssh/authorized_keys
  
- let
-   gemspec = map (gem: fetchurl { url=gem.url; sha256=gem.hash; }) (import ./Gemfile.nix);
-@@ -53,7 +53,6 @@ in stdenv.mkDerivation rec {
- 
-     bundle config build.nokogiri \
-       --use-system-libraries \
--      --with-iconv-dir=${libiconv} \
-       --with-xslt-dir=${libxslt} \
-       --with-xml2-dir=${libxml2} \
-       --with-pkg-config \
+         chown -R gitlab:gitlab ${cfg.stateDir}/
+         chmod -R 755 ${cfg.stateDir}/
