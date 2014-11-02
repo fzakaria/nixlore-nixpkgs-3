@@ -1,15 +1,21 @@
-From: "madjar" <madjar@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-prefetch-git: fix determinism with leaveDotGit
-Date: Sun, 02 Nov 2014 22:06:40 +0000
-Message-ID: <4767.c61426047@nixpkgs.nixlore.dev>
-In-Reply-To: <4767@nixpkgs.nixlore.dev>
-References: <4767@nixpkgs.nixlore.dev>
+Subject: Document the new live cd boot on usb stick
+Date: Sun, 02 Nov 2014 22:23:28 +0000
+Message-ID: <4795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4767#issuecomment-61426047
-X-GitHub-Login: madjar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4795
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, then death to the index. There's no use trying to tweak the values, because it will probably result in a dirty index as before (or worst).
+In git master the hybrid image for the live cd iso has landed. Now it can boot both on usb and efi simply by burning the iso on the usb stick.
+Documentation on the wiki has been updated: https://nixos.org/wiki/Installing_NixOS_from_a_USB_stick
+
+The nixos manual is however outdated for 14.11, and I know nothing about EFI: http://nixos.org/nixos/manual/#idm140067877774400
+
+cc @bobvanderlinden
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/4795
