@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to build poppler
-Date: Sat, 01 Nov 2014 22:52:50 +0000
-Message-ID: <4029.closed.1414882370@nixpkgs.nixlore.dev>
-In-Reply-To: <4029@nixpkgs.nixlore.dev>
-References: <4029@nixpkgs.nixlore.dev>
+Subject: Re: [nixos] Cannot set password after turning off users.mutableUsers
+Date: Sun, 02 Nov 2014 12:45:07 +0000
+Message-ID: <3788.c61405272@nixpkgs.nixlore.dev>
+In-Reply-To: <3788@nixpkgs.nixlore.dev>
+References: <3788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4029
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3788#issuecomment-61405272
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@edolstra is this fixed now?
