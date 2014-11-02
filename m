@@ -1,15 +1,15 @@
 From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: installing haskellPlatform doesn't seem to install any of the actual packages or ghc
-Date: Sun, 02 Nov 2014 13:11:17 +0000
-Message-ID: <2968.c61405933@nixpkgs.nixlore.dev>
-In-Reply-To: <2968@nixpkgs.nixlore.dev>
-References: <2968@nixpkgs.nixlore.dev>
+Subject: Re: nixos-option not recognizing local changed options
+Date: Sun, 02 Nov 2014 13:13:51 +0000
+Message-ID: <2877.c61406003@nixpkgs.nixlore.dev>
+In-Reply-To: <2877@nixpkgs.nixlore.dev>
+References: <2877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2968#issuecomment-61405933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2877#issuecomment-61406003
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti any input?
+@nbp would this be fixed with small documentation addition to the nixos-option manpage?
