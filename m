@@ -1,15 +1,16 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Staging is unmergeable
-Date: Sun, 02 Nov 2014 15:27:09 +0000
-Message-ID: <4781.c61410855@nixpkgs.nixlore.dev>
+Date: Sun, 02 Nov 2014 15:31:46 +0000
+Message-ID: <4781.c61411009@nixpkgs.nixlore.dev>
 In-Reply-To: <4781@nixpkgs.nixlore.dev>
 References: <4781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4781#issuecomment-61410855
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4781#issuecomment-61411009
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have not seen any other failure that looked like a fixable issue (i.e. I saw test failures because the network went down or some other temporary thing). If you have any specific test failure in mind, please don't hesitate to share a specific URL that shows the problem. Also, please feel free re-open the issue at your discretion if you feel that's the best course of action.
+@peti yes all those network failures, but on nixos/trunk-combined network works. If you note, it only happens for installer tests and containers. It must be something that went into staging and broke those tests specifically.
+It's not a transient failure.
