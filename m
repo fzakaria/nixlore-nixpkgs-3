@@ -1,15 +1,15 @@
-From: "jgeerds" <jgeerds@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Akonadi should include MySQL as BuildInput
-Date: Tue, 28 Oct 2014 21:20:00 +0000
-Message-ID: <1053.c60833604@nixpkgs.nixlore.dev>
-In-Reply-To: <1053@nixpkgs.nixlore.dev>
-References: <1053@nixpkgs.nixlore.dev>
+Subject: Re: Provide ability to override editor globally
+Date: Sun, 02 Nov 2014 13:32:16 +0000
+Message-ID: <860.c61406576@nixpkgs.nixlore.dev>
+In-Reply-To: <860@nixpkgs.nixlore.dev>
+References: <860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1053#issuecomment-60833604
-X-GitHub-Login: jgeerds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/860#issuecomment-61406576
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wmertens I'll check this within the next few days
+fcron wants that. Closing since we should probably just patch fcron.
