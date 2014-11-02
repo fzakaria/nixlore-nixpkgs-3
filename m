@@ -1,15 +1,15 @@
 From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cgdb: 0.6.6 -> 0.6.7
-Date: Sun, 02 Nov 2014 21:04:24 +0000
-Message-ID: <4791.merged.1414962264@nixpkgs.nixlore.dev>
-In-Reply-To: <4791@nixpkgs.nixlore.dev>
-References: <4791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xbmc: passthrough desktop and icon files
+Date: Sun, 02 Nov 2014 21:05:08 +0000
+Message-ID: <4789.c61423537@nixpkgs.nixlore.dev>
+In-Reply-To: <4789@nixpkgs.nixlore.dev>
+References: <4789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4789#issuecomment-61423537
 X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1624084288990e917a34f15a9d5a105ec694ad7e.
+This builds(poor travis) correctly and shows an XBMC desktop item in the XFCE menu.
