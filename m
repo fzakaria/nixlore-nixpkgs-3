@@ -1,16 +1,16 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add guile-sdl and bump guile to 2.0.11
-Date: Sun, 02 Nov 2014 04:26:29 +0000
-Message-ID: <4756.c61393939@nixpkgs.nixlore.dev>
-In-Reply-To: <4756@nixpkgs.nixlore.dev>
-References: <4756@nixpkgs.nixlore.dev>
+Subject: xbmc: Desktop file not picked up due to wrapper.
+Date: Sun, 02 Nov 2014 09:49:59 +0000
+Message-ID: <4777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4756#issuecomment-61393939
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4777
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this is required by [sly](https://gitorious.org/sly/sly), a GNU Guile game engine by David Thompson.
-for those who want to try, here is my example [default.nix](https://gitorious.org/sly/iyzsong-sly/source/d191eae86c0b0efe05f8c9849d4bb469da16fc31:default.nix)
+The commit 9d4e344b460935cbdb569f137431b63be322fa28 introduces a regression. Due to a wrapper on top of the base xmbc package, the .desktop file is not picked up by the DE if on has xmbc installed in the profile.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/4777
