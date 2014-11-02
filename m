@@ -1,15 +1,15 @@
-From: "gavinrogers" <gavinrogers@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frostwire: initial working package
-Date: Sun, 02 Nov 2014 20:15:29 +0000
-Message-ID: <4779.c61421612@nixpkgs.nixlore.dev>
-In-Reply-To: <4779@nixpkgs.nixlore.dev>
-References: <4779@nixpkgs.nixlore.dev>
+Subject: Re: sage-6.1.1 URL 404s
+Date: Sun, 02 Nov 2014 20:15:41 +0000
+Message-ID: <4784.c61421618@nixpkgs.nixlore.dev>
+In-Reply-To: <4784@nixpkgs.nixlore.dev>
+References: <4784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4779#issuecomment-61421612
-X-GitHub-Login: gavinrogers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4784#issuecomment-61421618
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iElectric thanks, i've cleaned it up now as per your suggestions, thank you. just waiting to see if it also passes travisCI
+sage 6.1.1 is obsolete. Old versions of sage are hosted at http://www.sagemath.org/src-old/.
