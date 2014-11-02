@@ -1,15 +1,17 @@
-From: "teh" <teh@users.noreply.github.com>
+From: "krgn" <krgn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Add gitlab and gitlab-shell.
-Date: Sun, 02 Nov 2014 23:34:31 +0000
-Message-ID: <4796.c61429394@nixpkgs.nixlore.dev>
-In-Reply-To: <4796@nixpkgs.nixlore.dev>
-References: <4796@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Adds the hsc3-server haskell package to the tree.
+Date: Sun, 02 Nov 2014 23:35:39 +0000
+Message-ID: <4797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4796#issuecomment-61429394
-X-GitHub-Login: teh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4797
+X-GitHub-Login: krgn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is much messier than I'd like it to be. Looking forward to learning how to improve from an experienced nix person :)
+This commit adds [hsc3-server](http://hackage.haskell.org/package/hsc3-server) to the tree.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4797
+base-commit: fae9e793b44e0b9c2e5a212a0d76df33e31a4289
