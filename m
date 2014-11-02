@@ -1,64 +1,222 @@
 From: "Thomas Hunger" <tehunger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/13] Use default host name for gitlab.
-Date: Sun, 02 Nov 2014 23:33:35 +0000
-Message-ID: <4796.patch.b8df780e6494@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/13] Log unicorn output to syslog.
+Date: Sun, 02 Nov 2014 23:33:36 +0000
+Message-ID: <4796.patch.4ecde5971d89@nixpkgs.nixlore.dev>
 In-Reply-To: <4796@nixpkgs.nixlore.dev>
 References: <4796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4796/commits/b8df780e6494a5ccc70746c66492d90da4f680c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4796/commits/4ecde5971d89bcc5563d4bf9a8367f9c3789939f
 X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+I tried various ways of adding a syslog package but the bundler would
+not pick them up. Please fix in a better way if possible.
 ---
- nixos/modules/services/misc/gitlab.nix                  | 8 ++++++++
- pkgs/applications/version-management/gitlab/default.nix | 1 +
- 2 files changed, 9 insertions(+)
+ .../services/misc/defaultUnicornConfig.rb     | 187 +++++++++++++++++-
+ 1 file changed, 185 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-index 8857163af0cb..13837d89295d 100644
---- a/nixos/modules/services/misc/gitlab.nix
-+++ b/nixos/modules/services/misc/gitlab.nix
-@@ -89,6 +89,12 @@ in {
-         default = "example@example.org";
-         description = "The source address for emails sent by gitlab.";
-       };
+diff --git a/nixos/modules/services/misc/defaultUnicornConfig.rb b/nixos/modules/services/misc/defaultUnicornConfig.rb
+index 024c4b8c887e..81abaf336dc0 100644
+--- a/nixos/modules/services/misc/defaultUnicornConfig.rb
++++ b/nixos/modules/services/misc/defaultUnicornConfig.rb
+@@ -1,3 +1,187 @@
++# The following was taken from github.com/crohr/syslogger and is BSD
++# licensed.
++require 'syslog'
++require 'logger'
++require 'thread'
 +
-+      host = mkOption {
-+        type = types.str;
-+        default = config.networking.hostName;
-+        description = "The gitlab host name. Used e.g. for copy-paste URLs.";
-+      };
-     };
-   };
++class Syslogger
++
++  VERSION = "1.6.0"
++
++  attr_reader :level, :ident, :options, :facility, :max_octets
++  attr_accessor :formatter
++
++  MAPPING = {
++    Logger::DEBUG => Syslog::LOG_DEBUG,
++    Logger::INFO => Syslog::LOG_INFO,
++    Logger::WARN => Syslog::LOG_WARNING,
++    Logger::ERROR => Syslog::LOG_ERR,
++    Logger::FATAL => Syslog::LOG_CRIT,
++    Logger::UNKNOWN => Syslog::LOG_ALERT
++  }
++
++  #
++  # Initializes default options for the logger
++  # <tt>ident</tt>:: the name of your program [default=$0].
++  # <tt>options</tt>::  syslog options [default=<tt>Syslog::LOG_PID | Syslog::LOG_CONS</tt>].
++  #                     Correct values are:
++  #                       LOG_CONS    : writes the message on the console if an error occurs when sending the message;
++  #                       LOG_NDELAY  : no delay before sending the message;
++  #                       LOG_PERROR  : messages will also be written on STDERR;
++  #                       LOG_PID     : adds the process number to the message (just after the program name)
++  # <tt>facility</tt>:: the syslog facility [default=nil] Correct values include:
++  #                       Syslog::LOG_DAEMON
++  #                       Syslog::LOG_USER
++  #                       Syslog::LOG_SYSLOG
++  #                       Syslog::LOG_LOCAL2
++  #                       Syslog::LOG_NEWS
++  #                       etc.
++  #
++  # Usage:
++  #   logger = Syslogger.new("my_app", Syslog::LOG_PID | Syslog::LOG_CONS, Syslog::LOG_LOCAL0)
++  #   logger.level = Logger::INFO # use Logger levels
++  #   logger.warn "warning message"
++  #   logger.debug "debug message"
++  #
++  def initialize(ident = $0, options = Syslog::LOG_PID | Syslog::LOG_CONS, facility = nil)
++    @ident = ident
++    @options = options || (Syslog::LOG_PID | Syslog::LOG_CONS)
++    @facility = facility
++    @level = Logger::INFO
++    @mutex = Mutex.new
++    @formatter = Logger::Formatter.new
++  end
++
++  %w{debug info warn error fatal unknown}.each do |logger_method|
++    # Accepting *args as message could be nil.
++    #  Default params not supported in ruby 1.8.7
++    define_method logger_method.to_sym do |*args, &block|
++      return true if @level > Logger.const_get(logger_method.upcase)
++      message = args.first || block && block.call
++      add(Logger.const_get(logger_method.upcase), message)
++    end
++
++    unless logger_method == 'unknown'
++      define_method "#{logger_method}?".to_sym do
++        @level <= Logger.const_get(logger_method.upcase)
++      end
++    end
++  end
++
++  # Log a message at the Logger::INFO level. Useful for use with Rack::CommonLogger
++  def write(msg)
++    add(Logger::INFO, msg)
++  end
++
++  # Logs a message at the Logger::INFO level.
++  def <<(msg)
++    add(Logger::INFO, msg)
++  end
++
++  # Low level method to add a message.
++  # +severity+::  the level of the message. One of Logger::DEBUG, Logger::INFO, Logger::WARN, Logger::ERROR, Logger::FATAL, Logger::UNKNOWN
++  # +message+:: the message string.
++  #             If nil, the method will call the block and use the result as the message string.
++  #             If both are nil or no block is given, it will use the progname as per the behaviour of both the standard Ruby logger, and the Rails BufferedLogger.
++  # +progname+:: optionally, overwrite the program name that appears in the log message.
++  def add(severity, message = nil, progname = nil, &block)
++    if message.nil? && block.nil? && !progname.nil?
++      message, progname = progname, nil
++    end
++    progname ||= @ident
++
++    @mutex.synchronize do
++      Syslog.open(progname, @options, @facility) do |s|
++        s.mask = Syslog::LOG_UPTO(MAPPING[@level])
++        communication = clean(message || block && block.call)
++        if self.max_octets
++          buffer = "#{tags_text}"
++          communication.bytes do |byte|
++            buffer.concat(byte)
++            # if the last byte we added is potentially part of an escape, we'll go ahead and add another byte
++            if buffer.bytesize >= self.max_octets && !['%'.ord,'\\'.ord].include?(byte)
++              s.log(MAPPING[severity],buffer)
++              buffer = ""
++            end
++          end
++          s.log(MAPPING[severity],buffer) unless buffer.empty?
++        else
++          s.log(MAPPING[severity],"#{tags_text}#{communication}")
++        end
++      end
++    end
++  end
++
++  # Set the max octets of the messages written to the log
++  def max_octets=(max_octets)
++    @max_octets = max_octets
++  end
++
++  # Sets the minimum level for messages to be written in the log.
++  # +level+:: one of <tt>Logger::DEBUG</tt>, <tt>Logger::INFO</tt>, <tt>Logger::WARN</tt>, <tt>Logger::ERROR</tt>, <tt>Logger::FATAL</tt>, <tt>Logger::UNKNOWN</tt>
++  def level=(level)
++    level = Logger.const_get(level.to_s.upcase) if level.is_a?(Symbol)
++
++    unless level.is_a?(Fixnum)
++      raise ArgumentError.new("Invalid logger level `#{level.inspect}`")
++    end
++
++    @level = level
++  end
++
++  # Sets the ident string passed along to Syslog
++  def ident=(ident)
++    @ident = ident
++  end
++
++  # Tagging code borrowed from ActiveSupport gem
++  def tagged(*tags)
++    new_tags = push_tags(*tags)
++    yield self
++  ensure
++    pop_tags(new_tags.size)
++  end
++
++  def push_tags(*tags)
++    tags.flatten.reject{ |i| i.respond_to?(:empty?) ? i.empty? : !i }.tap do |new_tags|
++      current_tags.concat new_tags
++    end
++  end
++
++  def pop_tags(size = 1)
++    current_tags.pop size
++  end
++
++  def clear_tags!
++    current_tags.clear
++  end
++
++  protected
++
++  # Borrowed from SyslogLogger.
++  def clean(message)
++    message = message.to_s.dup
++    message.strip! # remove whitespace
++    message.gsub!(/\n/, '\\n') # escape newlines
++    message.gsub!(/%/, '%%') # syslog(3) freaks on % (printf)
++    message.gsub!(/\e\[[^m]*m/, '') # remove useless ansi color codes
++    message
++  end
++
++  private
++
++  def tags_text
++    tags = current_tags
++    if tags.any?
++      tags.collect { |tag| "[#{tag}] " }.join
++    end
++  end
++
++  def current_tags
++    Thread.current[:syslogger_tagged_logging_tags] ||= []
++  end
++end
++
+ worker_processes 2
+ working_directory ENV["GITLAB_PATH"]
+ pid ENV["UNICORN_PATH"] + "/tmp/pids/unicorn.pid"
+@@ -7,8 +191,7 @@ listen "127.0.0.1:8080", :tcp_nopush => true
  
-@@ -135,6 +141,7 @@ in {
-       environment.GITLAB_EMAIL_FROM = "${cfg.emailFrom}";
-       environment.GITLAB_SHELL_CONFIG_PATH = "${cfg.stateDir}/shell/config.yml";
-       environment.GITLAB_SHELL_SECRET_PATH = "${cfg.stateDir}/config/gitlab_shell_secret";
-+      environment.GITLAB_HOST = "${cfg.host}";
-       environment.RAILS_ENV = "production";
-       path = with pkgs; [
-         config.services.postgresql.package
-@@ -165,6 +172,7 @@ in {
-       environment.GITLAB_SHELL_HOOKS_PATH = "${cfg.stateDir}/shell/hooks";
-       environment.BUNDLE_GEMFILE = "${pkgs.gitlab}/share/gitlab/Gemfile";
-       environment.GITLAB_EMAIL_FROM = "${cfg.emailFrom}";
-+      environment.GITLAB_HOST = "${cfg.host}";
-       environment.RAILS_ENV = "production";
-       path = with pkgs; [
-         config.services.postgresql.package
-diff --git a/pkgs/applications/version-management/gitlab/default.nix b/pkgs/applications/version-management/gitlab/default.nix
-index f05da10a7892..1c4604d8fbe2 100644
---- a/pkgs/applications/version-management/gitlab/default.nix
-+++ b/pkgs/applications/version-management/gitlab/default.nix
-@@ -79,6 +79,7 @@ in stdenv.mkDerivation rec {
-     # NB careful with indendation when replacing: yml is whitespace-sensitive.
-     substituteInPlace config/gitlab.yml --replace "# user: git" "user: gitlab"
-     substituteInPlace config/gitlab.yml --replace "bin_path: /usr/bin/git" "bin_path: ${git}/bin/git"
-+    substituteInPlace config/gitlab.yml --replace "host: localhost" "host: <%= ENV['GITLAB_HOST'] %>"
-   '';
+ timeout 60
  
-   meta = with stdenv.lib; {
+-stderr_path ENV["UNICORN_PATH"] + "/log/unicorn.stderr.log"
+-stdout_path ENV["UNICORN_PATH"] + "/log/unicorn.stdout.log"
++logger Syslogger.new
+ 
+ preload_app true
+ 
