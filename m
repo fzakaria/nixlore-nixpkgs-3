@@ -1,15 +1,15 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] nixos: iso-image: use syslinux bootloader for USB booting support
-Date: Sun, 02 Nov 2014 15:53:01 +0000
-Message-ID: <4678.c61411712@nixpkgs.nixlore.dev>
-In-Reply-To: <4678@nixpkgs.nixlore.dev>
-References: <4678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Support bcache volumes in initrd
+Date: Sun, 02 Nov 2014 16:01:29 +0000
+Message-ID: <4742.c61411991@nixpkgs.nixlore.dev>
+In-Reply-To: <4742@nixpkgs.nixlore.dev>
+References: <4742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4678#issuecomment-61411712
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4742#issuecomment-61411991
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lethalman Agreed, I've removed it. In the off-chance that there are files with '=' in them, the ISO generation will fail. I think this is the proper behavior until proper escaping is in place.
+Added descriptions to both commits and patch.
