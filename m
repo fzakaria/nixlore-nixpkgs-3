@@ -1,20 +1,36 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sage fixes
-Date: Sun, 02 Nov 2014 20:21:28 +0000
-Message-ID: <4788@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sage: fix meta information
+Date: Sun, 02 Nov 2014 20:21:29 +0000
+Message-ID: <4788.patch.82ec13eaa325@nixpkgs.nixlore.dev>
+In-Reply-To: <4788@nixpkgs.nixlore.dev>
+References: <4788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4788/commits/82ec13eaa3257ea1d2f340f3f13eed8035c8c704
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These patches fix metadata and updates the download URL for the sage package (see #4784).
-Note that version 6.1.1 is obsolete, but version 6.3 will not build for me.
-I assume 6.1.1 once did build for someone and have opted to fix the url rather
-than do a version bump.
-
+Correct homagepage, description, and license.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/4788
-base-commit: 2b61f0b204d6306a54a002c61d5f285142adc3cf
+ pkgs/applications/science/math/sage/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/science/math/sage/default.nix b/pkgs/applications/science/math/sage/default.nix
+index ced8b6f95bb6..c655ffa6fdc9 100644
+--- a/pkgs/applications/science/math/sage/default.nix
++++ b/pkgs/applications/science/math/sage/default.nix
+@@ -23,9 +23,8 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = {
+-    homepage = http://www.scilab.org/;
+-    description = "Scientific software package for numerical computations (Matlab lookalike)";
+-    # see http://www.scilab.org/legal
+-    license = "SciLab";
++    homepage = "http://www.sagemath.org";
++    description = "A free open source mathematics software system";
++    license = stdenv.lib.licenses.gpl2Plus;
+   };
+ }
