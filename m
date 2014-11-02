@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixos tests for desktops
-Date: Sun, 02 Nov 2014 15:34:06 +0000
-Message-ID: <4651.c61411079@nixpkgs.nixlore.dev>
-In-Reply-To: <4651@nixpkgs.nixlore.dev>
-References: <4651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Support bcache volumes in initrd
+Date: Sun, 02 Nov 2014 15:49:50 +0000
+Message-ID: <4742.c61411614@nixpkgs.nixlore.dev>
+In-Reply-To: <4742@nixpkgs.nixlore.dev>
+References: <4742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4651#issuecomment-61411079
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4742#issuecomment-61411614
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok I just followed what the kde4.nix test does. I left out the hardcoded thing of perl. As far as I understood, that affects machines created on the fly, like for installer tests.
+Well,  I had a new laptop, set up bcache for the root partition and it failed. With this it autodetects partitions and boots successfully.
