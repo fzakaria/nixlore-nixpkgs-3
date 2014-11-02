@@ -1,16 +1,15 @@
 From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Staging is unmergeable
-Date: Sun, 02 Nov 2014 15:04:12 +0000
-Message-ID: <4781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Support bcache volumes in initrd
+Date: Sun, 02 Nov 2014 15:18:57 +0000
+Message-ID: <4742.c61410561@nixpkgs.nixlore.dev>
+In-Reply-To: <4742@nixpkgs.nixlore.dev>
+References: <4742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4742#issuecomment-61410561
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the 14.11 I'm sure people wants staging stuff into master. This is not possible as tests don't pass since a lot of time: http://hydra.nixos.org/jobset/nixos/staging
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/4781
+Tested with and without bcache in available kernel modules. How do you check whether it really works or not?
