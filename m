@@ -1,15 +1,15 @@
-From: "wkennington" <wkennington@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] WIP Make boost 156 the default
-Date: Mon, 03 Nov 2014 19:16:28 +0000
-Message-ID: <4238.c61531544@nixpkgs.nixlore.dev>
-In-Reply-To: <4238@nixpkgs.nixlore.dev>
-References: <4238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby: Fix build on systems with store optimisation
+Date: Mon, 03 Nov 2014 20:57:36 +0000
+Message-ID: <4273.c61547146@nixpkgs.nixlore.dev>
+In-Reply-To: <4273@nixpkgs.nixlore.dev>
+References: <4273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4238#issuecomment-61531544
-X-GitHub-Login: wkennington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4273#issuecomment-61547146
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do we agree that this should be merged now?
+So now that #4709 landed, can we revert this?
