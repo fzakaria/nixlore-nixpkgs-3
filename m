@@ -1,55 +1,98 @@
 From: "Emery Hemingway" <emery@vfemail.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] ocamlPackages.lwt: update 2.4.5 to 2.4.6
-Date: Mon, 03 Nov 2014 14:44:04 +0000
-Message-ID: <4806.patch.d3645e6396c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] initial expressions for ocamlPackages ppx_tools-0.99.2 and rpc-1.5.1
+Date: Mon, 03 Nov 2014 14:44:05 +0000
+Message-ID: <4806.patch.5942bd63360e@nixpkgs.nixlore.dev>
 In-Reply-To: <4806@nixpkgs.nixlore.dev>
 References: <4806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4806/commits/d3645e6396c9d02c1b28291851ecdfc6e3b31981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4806/commits/5942bd63360e69a59c2034c779cc57dea51dc888
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/lwt/default.nix | 17 +++++++----------
- 1 file changed, 7 insertions(+), 10 deletions(-)
+ .../ocaml-modules/ppx_tools/default.nix       | 27 +++++++++++++++++++
+ .../development/ocaml-modules/rpc/default.nix | 20 ++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 +++
+ 3 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/ppx_tools/default.nix
+ create mode 100644 pkgs/development/ocaml-modules/rpc/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/lwt/default.nix b/pkgs/development/ocaml-modules/lwt/default.nix
-index 061dbb398fe2..12aaeb046579 100644
---- a/pkgs/development/ocaml-modules/lwt/default.nix
-+++ b/pkgs/development/ocaml-modules/lwt/default.nix
-@@ -1,25 +1,22 @@
--{stdenv, fetchgit, which, cryptopp, ocaml, findlib, ocaml_react, ocaml_ssl, libev, pkgconfig, ncurses, ocaml_oasis, ocaml_text, glib}:
-+{stdenv, fetchurl, which, cryptopp, ocaml, findlib, ocaml_react, ocaml_ssl, libev, pkgconfig, ncurses, ocaml_oasis, ocaml_text, glib, camlp4, ppx_tools }:
- 
- let
--  version = "2.4.5";
-+  version = "2.4.6";
- in
- 
- stdenv.mkDerivation {
--
--
-   name = "ocaml-lwt-${version}";
- 
--  src = fetchgit {
--    url = git://github.com/ocsigen/lwt;
--    rev = "refs/tags/${version}";
--    sha256 = "2bbf4f216dd62eeb765a89413f3b2b6d417a9c289ca49d595bb4d7a0545e343e";
+diff --git a/pkgs/development/ocaml-modules/ppx_tools/default.nix b/pkgs/development/ocaml-modules/ppx_tools/default.nix
+new file mode 100644
+index 000000000000..f03d3a3f20d9
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/ppx_tools/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv, fetchurl, ocaml, findlib }:
++
++let
++  ocaml_version = (builtins.parseDrvName ocaml.name).version;
++  version = "0.99.2";
++in
++stdenv.mkDerivation {
++  name = "ppx_tools-${version}";
++
 +  src = fetchurl {
-+    url = "https://github.com/ocsigen/lwt/archive/${version}.tar.gz";
-+    sha256 = "1wczlr6akpr6i946p23b5v94brsywc0j724smrdqc0z64srwd44z";
-   };
++    url = "http://github.com/alainfrisch/ppx_tools/archive/ppx_tools_${version}.tar.gz";
++    sha256 = "1v2dgjkqkwjdqj6xp6mc9gn0w806prrrpsv3l9lxfx05x8i804lq";
++  };
++
++  buildInputs = [ ocaml findlib ];
++
++  preBuild = if ocaml_version != "4.02.1" then ''
++    substituteInPlace Makefile --replace "-safe-string" ""
++  '' else null;
++
++  createFindlibDestdir = true;
++  
++  meta = with stdenv.lib;
++    { description = "Tools for authors of ppx rewriters and other syntactic tools";
++      maintainers = with maintainers; [ emery ];
++    };
++}
+diff --git a/pkgs/development/ocaml-modules/rpc/default.nix b/pkgs/development/ocaml-modules/rpc/default.nix
+new file mode 100644
+index 000000000000..b879caa7a79b
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/rpc/default.nix
+@@ -0,0 +1,20 @@
++{ stdenv, fetchurl, ocaml, findlib, ocaml_lwt, ocaml_typeconv, xmlm, camlp4 }:
++
++let version = "1.5.1"; in
++stdenv.mkDerivation {
++  name = "rpc-${version}";
++
++  src = fetchurl {
++    url = "https://github.com/mirage/ocaml-rpc/archive/${version}.tar.gz";
++    sha256 = "1q7mkrrzi1kzidlzqk8wdcx1zhf4l25fl91ajh04mdpzmlw05j25";
++  };
++
++  buildInputs = [ ocaml findlib ocaml_lwt ocaml_typeconv xmlm camlp4 ];
++
++  createFindlibDestdir = true;
++  
++  meta = with stdenv.lib;
++    { description = "Library to deal with RPCs in OCaml";
++      maintainers = with maintainers; [ emery ];
++    };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b55ca2d35af9..12a47655d056 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3716,8 +3716,12 @@ let
  
--  buildInputs = [ocaml_oasis pkgconfig which cryptopp ocaml findlib glib libev ncurses];
-+  buildInputs = [ocaml_oasis pkgconfig which cryptopp ocaml findlib glib libev ncurses camlp4 ppx_tools ];
+     pprint = callPackage ../development/ocaml-modules/pprint { };
  
-   propagatedBuildInputs = [ ocaml_react ocaml_ssl ocaml_text ];
++    ppx_tools = callPackage ../development/ocaml-modules/ppx_tools { };
++
+     pycaml = callPackage ../development/ocaml-modules/pycaml { };
  
--  configureFlags = [ "--enable-all" ];
-+  #configureFlags = [ "--enable-all" ];
++    rpc = callPackage ../development/ocaml-modules/rpc { };
++
+     sqlite3EZ = callPackage ../development/ocaml-modules/sqlite3EZ { };
  
-   createFindlibDestdir = true;
- 
+     twt = callPackage ../development/ocaml-modules/twt { };
