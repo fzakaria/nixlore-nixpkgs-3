@@ -1,15 +1,18 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update the sha256sum of the new MacVim build
-Date: Mon, 03 Nov 2014 13:24:52 +0000
-Message-ID: <4761.c61476279@nixpkgs.nixlore.dev>
-In-Reply-To: <4761@nixpkgs.nixlore.dev>
-References: <4761@nixpkgs.nixlore.dev>
+Subject: Switch to Perl 5.20
+Date: Mon, 03 Nov 2014 13:27:23 +0000
+Message-ID: <4805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4761#issuecomment-61476279
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4805
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome, thanks!
+Master is still on Perl 5.16, which is EOL, so we should update for the upcoming NixOS release.
+
+Jobset: http://hydra.nixos.org/jobset/nixos/perl-5.20
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/4805
