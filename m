@@ -1,15 +1,15 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "jgeerds" <jgeerds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Dont Merge] nixos-iso: Add zfs / btrfs to supportedFilesystems
-Date: Mon, 03 Nov 2014 15:19:05 +0000
-Message-ID: <4213.c61492546@nixpkgs.nixlore.dev>
-In-Reply-To: <4213@nixpkgs.nixlore.dev>
-References: <4213@nixpkgs.nixlore.dev>
+Subject: Re: Firefox and Chromium "set as default" not including wrapper
+Date: Mon, 03 Nov 2014 15:59:18 +0000
+Message-ID: <4370.c61499489@nixpkgs.nixlore.dev>
+In-Reply-To: <4370@nixpkgs.nixlore.dev>
+References: <4370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4213#issuecomment-61492546
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4370#issuecomment-61499489
+X-GitHub-Login: jgeerds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iElectric I have submitted PR #4807 which should solve that issue
+Is there a easy way to fix this? I don't see one
