@@ -1,17 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hplip: update to v3.14.10
-Date: Mon, 03 Nov 2014 03:58:10 +0000
-Message-ID: <4693.c61438413@nixpkgs.nixlore.dev>
-In-Reply-To: <4693@nixpkgs.nixlore.dev>
-References: <4693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/71] Pleasant ruby
+Date: Mon, 03 Nov 2014 04:02:22 +0000
+Message-ID: <4677.c61438549@nixpkgs.nixlore.dev>
+In-Reply-To: <4677@nixpkgs.nixlore.dev>
+References: <4677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4693#issuecomment-61438413
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4677#issuecomment-61438549
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When you updated to 3.14.10, did you fix the binary blob printer driver? It was broken by 3.14.6, which is why I never updated Nixpkgs past 3.14.4. (I never had time to fix it.) @flosse Does your printer require the binary driver?
-
-In general, **hplip should not ever be updated unless you can test the binary driver**. Most of the new printers require it, so updating won't add support for new printers unless it works, and it will break things for existing users otherwise.
+Ok, so I'm about a week late, but I've made some good progress. The last thing I need to do is finish writing a utility to convert Gemfiles to nix expressions (based on @aflatter's Bundix). I'll try to wrap that up tomorrow, and then I can proceed to update any affected packages. Should be done in a couple days.
