@@ -1,123 +1,119 @@
 From: "Emery Hemingway" <emery@vfemail.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] ocaml: update 4.02.1 to 4.02.2
-Date: Mon, 03 Nov 2014 14:43:59 +0000
-Message-ID: <4806.patch.7f4c672c2dd9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] opam: 1.1.1 -> 1.2.0
+Date: Mon, 03 Nov 2014 14:44:00 +0000
+Message-ID: <4806.patch.a7955e28647a@nixpkgs.nixlore.dev>
 In-Reply-To: <4806@nixpkgs.nixlore.dev>
 References: <4806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4806/commits/7f4c672c2dd915edcba134732032351fb953f93b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4806/commits/a7955e28647a81a17c007e9c6e4725c51d54c330
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/ocaml/4.02.1.nix | 74 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  5 +-
- 2 files changed, 78 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/compilers/ocaml/4.02.1.nix
+ pkgs/development/tools/ocaml/opam/1.2.0.nix | 78 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  4 +-
+ 2 files changed, 81 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/tools/ocaml/opam/1.2.0.nix
 
-diff --git a/pkgs/development/compilers/ocaml/4.02.1.nix b/pkgs/development/compilers/ocaml/4.02.1.nix
+diff --git a/pkgs/development/tools/ocaml/opam/1.2.0.nix b/pkgs/development/tools/ocaml/opam/1.2.0.nix
 new file mode 100644
-index 000000000000..85c9e4166035
+index 000000000000..9fbd94ca7965
 --- /dev/null
-+++ b/pkgs/development/compilers/ocaml/4.02.1.nix
-@@ -0,0 +1,74 @@
-+let
-+  safeX11 = stdenv: !(stdenv.isArm || stdenv.isMips);
-+in
++++ b/pkgs/development/tools/ocaml/opam/1.2.0.nix
+@@ -0,0 +1,78 @@
++{ stdenv, fetchurl, ocaml, curl, ncurses, makeWrapper }:
 +
-+{ stdenv, fetchurl, ncurses, buildEnv, libX11, xproto, useX11 ? safeX11 stdenv }:
++# Opam 1.2.0 only works with ocaml >= 4.01 according to ./configure
++assert stdenv.lib.versionAtLeast (stdenv.lib.getVersion ocaml) "4.01";
 +
-+assert useX11 -> !stdenv.isArm && !stdenv.isMips;
++stdenv.mkDerivation {
++  name = "opam-1.2.0";
 +
-+let
-+   useNativeCompilers = !stdenv.isMips;
-+   inherit (stdenv.lib) optionals optionalString;
-+in
-+
-+stdenv.mkDerivation rec {
-+
-+  x11env = buildEnv { name = "x11env"; paths = [libX11 xproto]; };
-+  x11lib = x11env + "/lib";
-+  x11inc = x11env + "/include";
-+
-+  name = "ocaml-4.02.1";
++  buildInputs = [ ocaml curl makeWrapper ];
 +
 +  src = fetchurl {
-+    url = "http://caml.inria.fr/pub/distrib/ocaml-4.02/${name}.tar.xz";
-+    sha256 = "1p7lqvh64xpykh99014mz21q8fs3qyjym2qazhhbq8scwldv1i38";
++    url = https://github.com/ocaml/opam/archive/1.2.0.tar.gz;
++    sha256 = "0qcwi8z7ny69carz5rcnhz58cj9sy7b1yw2xij548y6c4z800j7n";
 +  };
 +
-+  prefixKey = "-prefix ";
-+  configureFlags = optionals useX11 [ "-x11lib" x11lib
-+                                      "-x11include" x11inc ];
++  srcExt =
++    [ (fetchurl {
++        url = "http://ocaml-extlib.googlecode.com/files/extlib-1.5.3.tar.gz";
++        sha256 = "c095eef4202a8614ff1474d4c08c50c32d6ca82d1015387785cf03d5913ec021";
++      })
 +
-+  buildFlags = "world" + optionalString useNativeCompilers " bootstrap world.opt";
-+  buildInputs = [ncurses] ++ optionals useX11 [ libX11 xproto ];
-+  installTargets = "install" + optionalString useNativeCompilers " installopt";
-+  preConfigure = ''
-+    CAT=$(type -tp cat)
-+    sed -e "s@/bin/cat@$CAT@" -i config/auto-aux/sharpbang
++      (fetchurl {
++        url = https://github.com/ocaml/ocaml-re/archive/ocaml-re-1.2.0.tar.gz;
++        sha256 = "a34dd9d6136731436a963bbab5c4bbb16e5d4e21b3b851d34887a3dec451999f";
++      })
++
++      (fetchurl {
++        url = http://erratique.ch/software/cmdliner/releases/cmdliner-0.9.4.tbz;
++        sha256 = "1vv95q76lgnk3z23fpmvz2w1z96dh15373x7jxzc0klqzln5xdpc";
++      })
++
++      (fetchurl {
++        url = http://ocamlgraph.lri.fr/download/ocamlgraph-1.8.5.tar.gz;
++        sha256 = "0bxqxzd5sd7siz57vhzb8bmiz1ddhgdv49gcsmwwfmd16mj4cryi";
++      })
++
++      (fetchurl {
++        url = https://gforge.inria.fr/frs/download.php/file/33593/cudf-0.7.tar.gz;
++        sha256 = "00d76305h8yhzjpjmaq2jadnr5kx290spaqk6lzwgfhbfgnskj4j";
++      })
++
++      (fetchurl {
++        url = https://gforge.inria.fr/frs/download.php/file/33677/dose3-3.2.2.tar.gz;
++        sha256 = "174hzkggvjrqgzrzf9m6ilndzwsir50882fpjvgd33i9kygih2m3";
++      })
++
++      (fetchurl {
++        url = http://erratique.ch/software/uutf/releases/uutf-0.9.3.tbz;
++        sha256 = "0xvq20knmq25902ijpbk91ax92bkymsqkbfklj1537hpn64lydhz";
++      })
++
++      (fetchurl {
++        url = http://erratique.ch/software/jsonm/releases/jsonm-0.9.1.tbz;
++        sha256 = "0wszqrmx8iqlwzvs76fjf4sqh15mv20yjrbyhkd348yq8nhdrm1z";
++      })
++  ];
++
++  postUnpack = ''
++    for s in $srcExt; do
++        stripHash $s
++        ln -sv $s $sourceRoot/src_ext/$strippedName
++    done
 +  '';
-+  postBuild = ''
-+    mkdir -p $out/include
-+    ln -sv $out/lib/ocaml/caml $out/include/caml
++
++  preBuild = "make lib-ext";
++
++  postInstall = ''
++    wrapProgram $out/bin/opam \
++        --prefix LIBRARY_PATH ":" "${ncurses}/lib"
 +  '';
 +
-+  passthru = {
-+    nativeCompilers = useNativeCompilers;
-+  };
-+
-+  meta = {
-+    homepage = http://caml.inria.fr/ocaml;
-+    license = [ "QPL" /* compiler */ "LGPLv2" /* library */ ];
-+    description = "Most popular variant of the Caml language";
-+
-+    longDescription =
-+      ''
-+        OCaml is the most popular variant of the Caml language.  From a
-+        language standpoint, it extends the core Caml language with a
-+        fully-fledged object-oriented layer, as well as a powerful module
-+        system, all connected by a sound, polymorphic type system featuring
-+        type inference.
-+
-+        The OCaml system is an industrial-strength implementation of this
-+        language, featuring a high-performance native-code compiler (ocamlopt)
-+        for 9 processor architectures (IA32, PowerPC, AMD64, Alpha, Sparc,
-+        Mips, IA64, HPPA, StrongArm), as well as a bytecode compiler (ocamlc)
-+        and an interactive read-eval-print loop (ocaml) for quick development
-+        and portability.  The OCaml distribution includes a comprehensive
-+        standard library, a replay debugger (ocamldebug), lexer (ocamllex) and
-+        parser (ocamlyacc) generators, a pre-processor pretty-printer (camlp4)
-+        and a documentation generator (ocamldoc).
-+      '';
-+
-+    platforms = stdenv.lib.platforms.linux ++ stdenv.lib.platforms.darwin;
-+  };
-+
++  meta = with stdenv.lib;
++    { description = "Source-based package manager for OCaml";
++      license     = licenses.lgpl3;
++      maintainers = with maintainers; [ orbitz emery ];
++      platforms   = platforms.all;
++    };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6f8323399ad3..418ad4c2addc 100644
+index 418ad4c2addc..6998ed076298 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3489,6 +3489,8 @@ let
- 
-   ocaml_4_02_0 = callPackage ../development/compilers/ocaml/4.02.0.nix { };
- 
-+  ocaml_4_02_1 = callPackage ../development/compilers/ocaml/4.02.1.nix { };
+@@ -3761,7 +3761,9 @@ let
+   opam_1_1 = callPackage ../development/tools/ocaml/opam/1.1.nix {
+     inherit (ocamlPackages_4_01_0) ocaml;
+   };
+-  opam = opam_1_1;
++  opam_1_2_0 = callPackage ../development/tools/ocaml/opam/1.2.0.nix { };
 +
-   orc = callPackage ../development/compilers/orc { };
++  opam = opam_1_2_0;
  
-   metaocaml_3_09 = callPackage ../development/compilers/ocaml/metaocaml-3.09.nix { };
-@@ -3748,7 +3750,8 @@ let
-   ocamlPackages_4_00_1 = mkOcamlPackages ocaml_4_00_1 pkgs.ocamlPackages_4_00_1;
-   ocamlPackages_4_01_0 = mkOcamlPackages ocaml_4_01_0 pkgs.ocamlPackages_4_01_0;
-   ocamlPackages_4_02_0 = mkOcamlPackages ocaml_4_02_0 pkgs.ocamlPackages_4_02_0;
--  ocamlPackages_latest = ocamlPackages_4_02_0;
-+  ocamlPackages_4_02_1 = mkOcamlPackages ocaml_4_02_1 pkgs.ocamlPackages_4_02_1;
-+  ocamlPackages_latest = ocamlPackages_4_02_1;
- 
-   ocaml_make = callPackage ../development/ocaml-modules/ocamlmake { };
+   ocamlnat = let callPackage = newScope pkgs.ocamlPackages_3_12_1; in callPackage ../development/ocaml-modules/ocamlnat { };
  
