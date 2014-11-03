@@ -1,19 +1,15 @@
-From: "madjar" <madjar@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Do not merge] Rust packaging
-Date: Mon, 03 Nov 2014 14:04:08 +0000
-Message-ID: <4568.c61481089@nixpkgs.nixlore.dev>
-In-Reply-To: <4568@nixpkgs.nixlore.dev>
-References: <4568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add guile-sdl and bump guile to 2.0.11
+Date: Mon, 03 Nov 2014 14:09:27 +0000
+Message-ID: <4756.c61481757@nixpkgs.nixlore.dev>
+In-Reply-To: <4756@nixpkgs.nixlore.dev>
+References: <4756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4568#issuecomment-61481089
-X-GitHub-Login: madjar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4756#issuecomment-61481757
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's merged but not yet implemented.
-
-I'll probably have time to look into it next week, and I'll try to ship something usable.
-
-I'll also try a different approach that uses dependencies overrides instead of cargo fetch.
+You can add sly as sly-git or smth.
