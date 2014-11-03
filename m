@@ -1,17 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Update firefox-bin to 33.0
-Date: Mon, 03 Nov 2014 12:49:05 +0000
-Message-ID: <4540.c61472946@nixpkgs.nixlore.dev>
+Date: Mon, 03 Nov 2014 13:48:45 +0000
+Message-ID: <4540.c61479033@nixpkgs.nixlore.dev>
 In-Reply-To: <4540@nixpkgs.nixlore.dev>
 References: <4540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4540#issuecomment-61472946
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4540#issuecomment-61479033
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Merged #4540.
-
-On top of 33.0.2…
+Could you also merge the update of thunderbird-bin 31.2.0? #4543
