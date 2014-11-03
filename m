@@ -1,23 +1,23 @@
-From: "aherrmann" <aherrmann@users.noreply.github.com>
+From: "flosse" <flosse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boost 1.55: Add Boost.MPI (optional)
-Date: Mon, 03 Nov 2014 10:31:07 +0000
-Message-ID: <4800.c61460265@nixpkgs.nixlore.dev>
-In-Reply-To: <4800@nixpkgs.nixlore.dev>
-References: <4800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hplip: update to v3.14.10
+Date: Mon, 03 Nov 2014 11:18:07 +0000
+Message-ID: <4693.c61464760@nixpkgs.nixlore.dev>
+In-Reply-To: <4693@nixpkgs.nixlore.dev>
+References: <4693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4800#issuecomment-61460265
-X-GitHub-Login: aherrmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4693#issuecomment-61464760
+X-GitHub-Login: flosse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wkennington Thanks for the heads-up. [Like so?](https://github.com/aherrmann/nixpkgs/commit/0ff8a2238d0e5517e330125ca851cb6db226a9b4)
+> @flosse Does your printer require the binary driver?
 
-Am I missing something, or are you not forwarding the arguments to `generic.nix`? At least the following override has no effect:
+yes, but it doesn't work neither with 2.14.4 nor with 3.14.10
 
-```
-  boostMpi = pkgs.boost155.override { mpi = pkgs.openmpi; enableMPI = true; };
-```
+> In general, hplip should not ever be updated unless you can test the binary driver. Most of the new printers require it, so updating won't add support for new printers unless it works, and it will break things for existing users otherwise.
 
-But with [this patch](https://github.com/aherrmann/nixpkgs/commit/26a188d443b8ae2b7cef6ac2445b34b959758b58) it works.
+oh...shame on me :-1: 
+I'll try to have a look at it tonight. 
+@ttuegel Can you give me some hints how I can test if the binary blob works? And maybe you also have some ideas why I get this printing error message `/nix/store/0pin4g5yslgggx2sxpq9qb00y454h0p5-cups-progs/lib/cups/filter/hpps failed`?
