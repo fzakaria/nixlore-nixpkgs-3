@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.postgresql does not work without local authentication
-Date: Tue, 04 Nov 2014 14:45:05 +0000
-Message-ID: <1735.c61649364@nixpkgs.nixlore.dev>
-In-Reply-To: <1735@nixpkgs.nixlore.dev>
-References: <1735@nixpkgs.nixlore.dev>
+Subject: Re: nixos: systemd user services
+Date: Tue, 04 Nov 2014 17:12:08 +0000
+Message-ID: <1689.c61677011@nixpkgs.nixlore.dev>
+In-Reply-To: <1689@nixpkgs.nixlore.dev>
+References: <1689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1735#issuecomment-61649364
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1689#issuecomment-61677011
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The real real fix would be to patch PostgreSQL to be socket activated ;)
+@wmertens correct, sorry for wrong info.
