@@ -1,19 +1,16 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add "fingersMap" option to Synaptics
-Date: Tue, 04 Nov 2014 02:53:49 +0000
-Message-ID: <4746.c61586483@nixpkgs.nixlore.dev>
-In-Reply-To: <4746@nixpkgs.nixlore.dev>
-References: <4746@nixpkgs.nixlore.dev>
+Subject: llvm 3.5
+Date: Tue, 04 Nov 2014 02:59:00 +0000
+Message-ID: <4820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4746#issuecomment-61586483
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4820
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Worked around with:
+llvm needs to be updated, will get it in before the release.
 
-``` nix
-services.xserver.synaptics.fingersMap = [ 0 0 0 ];
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/4820
