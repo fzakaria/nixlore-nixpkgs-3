@@ -1,18 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] KDevelop: Add some propagatedUserEnvPkgs dependencies.
-Date: Tue, 04 Nov 2014 09:48:19 +0000
-Message-ID: <4737.c61615695@nixpkgs.nixlore.dev>
-In-Reply-To: <4737@nixpkgs.nixlore.dev>
-References: <4737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] synaptics: fix tapButtons setting
+Date: Tue, 04 Nov 2014 10:01:26 +0000
+Message-ID: <4823.c61617153@nixpkgs.nixlore.dev>
+In-Reply-To: <4823@nixpkgs.nixlore.dev>
+References: <4823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4737#issuecomment-61615695
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4823#issuecomment-61617153
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is this necessary? All these packages are already added to the system path in `modules/services/x11/desktop-managers/kde4.nix`.
-
-Are you implying that only KDE users could possibly use KDevelop for
-writing a Qt app?
+@lethalman Precisely, it breaks only when trying to disable taps. As for fingersMap and buttonsMap -- that was my change -- I was using different maps for fingers and buttons, so splitting them was more convenient for me.
