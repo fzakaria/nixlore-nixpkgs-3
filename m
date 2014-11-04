@@ -1,8 +1,8 @@
 From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kernel security: set nx bit on module ro segments.
-Date: Tue, 04 Nov 2014 09:20:45 +0000
-Message-ID: <4757.closed.1415092845@nixpkgs.nixlore.dev>
+Date: Tue, 04 Nov 2014 09:20:48 +0000
+Message-ID: <4757.reopened.1415092848@nixpkgs.nixlore.dev>
 In-Reply-To: <4757@nixpkgs.nixlore.dev>
 References: <4757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
