@@ -1,20 +1,15 @@
-From: "bflyblue" <bflyblue@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GhcMod not working with haskell-ghc-mod-ghc7.8.3-5.1.1.0-shared
-Date: Tue, 04 Nov 2014 16:30:14 +0000
-Message-ID: <4749.c61667735@nixpkgs.nixlore.dev>
-In-Reply-To: <4749@nixpkgs.nixlore.dev>
-References: <4749@nixpkgs.nixlore.dev>
+Subject: Re: Can't start X11
+Date: Tue, 04 Nov 2014 16:33:29 +0000
+Message-ID: <4831.c61668468@nixpkgs.nixlore.dev>
+In-Reply-To: <4831@nixpkgs.nixlore.dev>
+References: <4831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4749#issuecomment-61667735
-X-GitHub-Login: bflyblue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4831#issuecomment-61668468
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I should have been more clear and mentioned I was referring to 5.1.1.0.
-
-% ghc-mod
-ghc-mod: unknown command: `-g'
-
-I think in this case we could have rolled back a version until it was fixed upstream.
+I can only see three commits in-between: adding dmenu2 can't break anything, and you probably don't use elixir in you session. That only leaves the kernel config change 0fa57137c, but that one doesn't seem dangerous either. To me it seems like some other factor causes the problem.
