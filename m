@@ -1,19 +1,17 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ZFS improvements
-Date: Tue, 04 Nov 2014 18:15:39 +0000
-Message-ID: <4807.c61687377@nixpkgs.nixlore.dev>
-In-Reply-To: <4807@nixpkgs.nixlore.dev>
-References: <4807@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ati_unfree: update to 14.9
+Date: Tue, 04 Nov 2014 18:29:35 +0000
+Message-ID: <4833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4807#issuecomment-61687377
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4833
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed the following issues as suggested by @wmertens:
-- Use `/dev/urandom` instead of `/dev/random`
-- Simplify generation of /etc/hostid (no point in using sed) and make big endian and little endian expressions match each other for symmetry
+I have not tested this a lot, because this update still does not fix ati on my laptop, can anybody else please check if this drivers still works.
 
-I still don't know if the `isBigEndian` utility function belongs in stdenv, or if it should be defined somewhere else so that stdenv doesn't get rebuilt...
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4833
+base-commit: f9fddf1e78e48f1810a1ac60431adc17ffc62700
