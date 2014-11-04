@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernel security: set nx bit on module ro segments.
-Date: Tue, 04 Nov 2014 09:37:25 +0000
-Message-ID: <4757.c61614415@nixpkgs.nixlore.dev>
-In-Reply-To: <4757@nixpkgs.nixlore.dev>
-References: <4757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] KDevelop: Add some propagatedUserEnvPkgs dependencies.
+Date: Tue, 04 Nov 2014 09:39:09 +0000
+Message-ID: <4737.merged.1415093949@nixpkgs.nixlore.dev>
+In-Reply-To: <4737@nixpkgs.nixlore.dev>
+References: <4737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4757#issuecomment-61614415
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4737
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If it interferes with stuff like dtrace or systemtap, I don't think it should be enabled by default.
+Merged into master as fe624050e8eaa147590df0e1a41e77e8d61ba124.
