@@ -1,15 +1,19 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't start X11
-Date: Tue, 04 Nov 2014 18:02:36 +0000
-Message-ID: <4831.c61685282@nixpkgs.nixlore.dev>
-In-Reply-To: <4831@nixpkgs.nixlore.dev>
-References: <4831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ZFS improvements
+Date: Tue, 04 Nov 2014 18:15:39 +0000
+Message-ID: <4807.c61687377@nixpkgs.nixlore.dev>
+In-Reply-To: <4807@nixpkgs.nixlore.dev>
+References: <4807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4831#issuecomment-61685282
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4807#issuecomment-61687377
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat @lethalman I have not changed any hardware, or kernel (it was 3.17 and it is now the same), or anything else..
+Fixed the following issues as suggested by @wmertens:
+- Use `/dev/urandom` instead of `/dev/random`
+- Simplify generation of /etc/hostid (no point in using sed) and make big endian and little endian expressions match each other for symmetry
+
+I still don't know if the `isBigEndian` utility function belongs in stdenv, or if it should be defined somewhere else so that stdenv doesn't get rebuilt...
