@@ -1,15 +1,15 @@
 From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Haskell - added package unification-fd
-Date: Wed, 05 Nov 2014 22:39:44 +0000
-Message-ID: <4848.merged.1415227184@nixpkgs.nixlore.dev>
-In-Reply-To: <4848@nixpkgs.nixlore.dev>
-References: <4848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Added Hasklig font
+Date: Wed, 05 Nov 2014 22:41:54 +0000
+Message-ID: <4847.c61895242@nixpkgs.nixlore.dev>
+In-Reply-To: <4847@nixpkgs.nixlore.dev>
+References: <4847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4847#issuecomment-61895242
 X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a94baadb48387c8e19524d391f1bb18f19aad938.
+Looks fine to me, just two small questions on the commit.
