@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "sheerun" <sheerun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_mass-replace_`license_=3D_"foo"`_with_licenses.=E2=80=A6?=
-Date: Wed, 05 Nov 2014 14:57:54 +0000
-Message-ID: <2999.closed.1415199474@nixpkgs.nixlore.dev>
-In-Reply-To: <2999@nixpkgs.nixlore.dev>
-References: <2999@nixpkgs.nixlore.dev>
+Subject: Re: Allow nix-env -i to be interrupted using Control-C
+Date: Wed, 05 Nov 2014 15:05:03 +0000
+Message-ID: <2608.c61820233@nixpkgs.nixlore.dev>
+In-Reply-To: <2608@nixpkgs.nixlore.dev>
+References: <2608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2999
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2608#issuecomment-61820233
+X-GitHub-Login: sheerun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@jwiegley It doesn't work on OSX, please reopen. C-z & kill leaves locks and prevents cleanup.
