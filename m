@@ -1,15 +1,15 @@
 From: "sheerun" <sheerun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Allow nix-env -i to be interrupted using Control-C
-Date: Wed, 05 Nov 2014 15:42:58 +0000
-Message-ID: <2608.c61826821@nixpkgs.nixlore.dev>
+Date: Wed, 05 Nov 2014 15:46:07 +0000
+Message-ID: <2608.c61827411@nixpkgs.nixlore.dev>
 In-Reply-To: <2608@nixpkgs.nixlore.dev>
 References: <2608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2608#issuecomment-61826821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2608#issuecomment-61827411
 X-GitHub-Login: sheerun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-iTerm2, Nix 1.7. It works the same way on Terminal too.
+I tried it on Debian in Docker and `nix-env -i znc` won't stop too.
