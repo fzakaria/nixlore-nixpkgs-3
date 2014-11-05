@@ -1,22 +1,15 @@
-From: "flosse" <flosse@users.noreply.github.com>
+From: "dysinger" <dysinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hplip: update to v3.14.10
-Date: Wed, 05 Nov 2014 00:41:21 +0000
-Message-ID: <4693.c61741748@nixpkgs.nixlore.dev>
-In-Reply-To: <4693@nixpkgs.nixlore.dev>
-References: <4693@nixpkgs.nixlore.dev>
+Subject: Re: Forced to set networking.wireless.enable = false; in order to install Gnome but Network Manager isn't working.
+Date: Wed, 05 Nov 2014 01:11:55 +0000
+Message-ID: <4816.c61744542@nixpkgs.nixlore.dev>
+In-Reply-To: <4816@nixpkgs.nixlore.dev>
+References: <4816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4693#issuecomment-61741748
-X-GitHub-Login: flosse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4816#issuecomment-61744542
+X-GitHub-Login: dysinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @flosse Is the problem with 3.14.4 just that it didn't have support for your printer yet? 
-
-I have no idea. Its a Laser Jet Pro 400 451dw.
-
-> Or was you printer supported by that release and it just didn't work in NixOS?
-
-Yes it doesn't work :( Neither with 3.14.4 nor with 3.14.10
-So we should revert the change and stay with 3.14.4 as long as we can't ensure that the new version is working for all users. I'm sorry for the circumstances.
+It turns out I just wasn't in the networkmanager group so I couldn't do anything. If I logged in as root, it's workable.
