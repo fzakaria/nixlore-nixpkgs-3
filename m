@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtcreator: Update from 3.2.0 to 3.2.1
-Date: Wed, 05 Nov 2014 08:08:42 +0000
-Message-ID: <4525.merged.1415174922@nixpkgs.nixlore.dev>
-In-Reply-To: <4525@nixpkgs.nixlore.dev>
-References: <4525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fontconfig: update 2.10.2 -> 2.11.1
+Date: Wed, 05 Nov 2014 11:15:38 +0000
+Message-ID: <4410.c61792663@nixpkgs.nixlore.dev>
+In-Reply-To: <4410@nixpkgs.nixlore.dev>
+References: <4410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4525
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4410#issuecomment-61792663
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 351a43a3d6e312cd932a2179875001d15d03bf26.
+Done and tested c0e2aceef46.
+
+I just wonder why a "command not found" error in `postInstall` would not make the build fail (I had a typo in there). I couldn't reproduce it with other packages, not even with fontconfig-2.10.
