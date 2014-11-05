@@ -1,15 +1,15 @@
-From: "k0ral" <k0ral@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Upgraded termite to v8, and its dependency vte to v0.38.0
-Date: Tue, 04 Nov 2014 22:52:15 +0000
-Message-ID: <4237.c61730086@nixpkgs.nixlore.dev>
-In-Reply-To: <4237@nixpkgs.nixlore.dev>
-References: <4237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtcreator: Update from 3.2.0 to 3.2.1
+Date: Wed, 05 Nov 2014 08:08:42 +0000
+Message-ID: <4525.merged.1415174922@nixpkgs.nixlore.dev>
+In-Reply-To: <4525@nixpkgs.nixlore.dev>
+References: <4525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4237#issuecomment-61730086
-X-GitHub-Login: k0ral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4525
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jagajaga v9 (cf #4837) works fine for me, including insert mode.
+Merged into master as 351a43a3d6e312cd932a2179875001d15d03bf26.
