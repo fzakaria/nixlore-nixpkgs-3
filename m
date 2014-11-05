@@ -1,15 +1,15 @@
-From: "rbvermaa" <rbvermaa@users.noreply.github.com>
+From: "proger" <proger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ec2-ami-tools -> 1.5.6, updated license & homepage
-Date: Wed, 05 Nov 2014 13:46:45 +0000
-Message-ID: <4845.c61808601@nixpkgs.nixlore.dev>
-In-Reply-To: <4845@nixpkgs.nixlore.dev>
-References: <4845@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] amazonsl is unfree-redistributable (section 3.3 is a field-of-use restriction)
+Date: Wed, 05 Nov 2014 13:50:01 +0000
+Message-ID: <4846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4845#issuecomment-61808601
-X-GitHub-Login: rbvermaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4846
+X-GitHub-Login: proger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Didn't see the comments. Sorry for merging. Need (coffee)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4846
+base-commit: ebfdfdb7e4e358ca18484e40482d7c36e395a37b
