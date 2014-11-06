@@ -1,30 +1,17 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Don't conflate dependencies in `setup.sh`
-Date: Thu, 06 Nov 2014 10:52:13 +0000
-Message-ID: <4855@nixpkgs.nixlore.dev>
+Subject: Re: Don't conflate dependencies in `setup.sh`
+Date: Thu, 06 Nov 2014 11:31:03 +0000
+Message-ID: <4855.c61966404@nixpkgs.nixlore.dev>
+In-Reply-To: <4855@nixpkgs.nixlore.dev>
+References: <4855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4855
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4855#issuecomment-61966404
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We currently have the confusing situation that the `buildInputs` attribute gets passed to the builder via the `nativeBuildInputs` environment variable:
-```
-$ nix-shell '<nixpkgs>' -A pan
-[nix-shell:~]$ echo $buildInputs 
+I agree that "native" is confusing, so +1 for changing that.
 
-[nix-shell:~]$ echo $nativeBuildInputs 
-/nix/store/aprw7bdaydpxcv6j3wlr9bnr2s061gq6-pkg-config-0.23 /nix/store/75kv0ac0zn6sxypqh4anwwfdmm3bcw35-gtk+-2.24.24 ...
-```
-(Pan declares a `buildInputs` attribute.)
-
-Also, "native" is somewhat ambiguous: native to the build machine, or native to the target machine? However the GNU terminology (`build` and `host`) is not really better.
-
-Maybe it would be better to always use `buildInputs` for the native (build machine) dependencies, and something like `targetBuildInputs` for the cross-built dependencies. Or not use `buildInputs` in setup.sh at all and use `nativeBuildInputs` and `targetBuildInputs` to prevent confusion.
-
-Ping @viric
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/4855
+But can you explain what is wrong with the GNU terminology? Is there something better? At least the meaning of GNU build/host/target is well documented (and widely used because of autotools), although arguably not _intuitive_. (But I guess nothing is.)
