@@ -1,36 +1,17 @@
-From: =?utf-8?q?=E5=AE=8B=E6=96=87=E6=AD=A6?= <iyzsong@gmail.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] farstream: use python2 version of gst-python
-Date: Thu, 06 Nov 2014 13:53:53 +0000
-Message-ID: <4858.patch.be9b4a7cb579@nixpkgs.nixlore.dev>
-In-Reply-To: <4858@nixpkgs.nixlore.dev>
-References: <4858@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/git-daemon: fix a bug and add 'user' and 'group' options
+Date: Thu, 06 Nov 2014 14:02:01 +0000
+Message-ID: <4859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4858/commits/be9b4a7cb5794fd1bc5e0b69dcc16ad21c327f95
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4859
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+This fixes a bug when using together `exportAll` and `repositories` and adds `user` and `group` options. Latter allow one, e.g., to run gitolite with access rights and git-daemon for pulls in the same gitolite home.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d1f8aa6f59d2..078a03bf9aa4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5016,8 +5016,12 @@ let
- 
-   farstream = callPackage ../development/libraries/farstream {
-     inherit (gst_all_1)
--      gstreamer gst-plugins-base gst-python gst-plugins-good gst-plugins-bad
-+      gstreamer gst-plugins-base gst-plugins-good gst-plugins-bad
-       gst-libav;
-+
-+    gst-python = gst_all_1.gst-python.override {
-+      inherit pythonPackages;
-+    };
-   };
- 
-   fcgi = callPackage ../development/libraries/fcgi { };
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4859
+base-commit: a0696b4536ebba6d221d2daeca07c3a59cbc40da
