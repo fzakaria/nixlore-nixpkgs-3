@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add flannel, etcd backed network fabric for containers
-Date: Wed, 05 Nov 2014 23:02:42 +0000
-Message-ID: <4834.c61898173@nixpkgs.nixlore.dev>
-In-Reply-To: <4834@nixpkgs.nixlore.dev>
-References: <4834@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ccache: update from 3.1.9 to 3.1.10
+Date: Thu, 06 Nov 2014 00:33:59 +0000
+Message-ID: <4849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4834#issuecomment-61898173
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4849
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder, why not GOPATH with deps directories separated by : ? I've seen this symlinking approach multiple times.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4849
+base-commit: 9ad81702f7337716b8fcdee6eb12d9586360b29f
