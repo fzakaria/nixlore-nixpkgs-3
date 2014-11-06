@@ -1,88 +1,52 @@
 From: =?utf-8?q?=E5=AE=8B=E6=96=87=E6=AD=A6?= <iyzsong@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] gst-python: update to 1.4.0, build with python3
-Date: Thu, 06 Nov 2014 13:53:51 +0000
-Message-ID: <4858.patch.5035c6147de3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pitivi: update to 0.94
+Date: Thu, 06 Nov 2014 13:53:52 +0000
+Message-ID: <4858.patch.6d603f07fc02@nixpkgs.nixlore.dev>
 In-Reply-To: <4858@nixpkgs.nixlore.dev>
 References: <4858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4858/commits/5035c6147de3a7853aad8528f5d0d355b5bab8b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4858/commits/6d603f07fc022012ae9f502215e51984d3ac0c78
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/gstreamer/default.nix           |  7 ++++--
- .../libraries/gstreamer/python/default.nix    | 24 +++++++++----------
- 2 files changed, 17 insertions(+), 14 deletions(-)
+ pkgs/applications/video/pitivi/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/default.nix b/pkgs/development/libraries/gstreamer/default.nix
-index 4796ce078dfb..c43dede4fc29 100644
---- a/pkgs/development/libraries/gstreamer/default.nix
-+++ b/pkgs/development/libraries/gstreamer/default.nix
-@@ -1,4 +1,4 @@
--{ callPackage }:
-+{ callPackage, python3Packages }:
- 
- rec {
-   gstreamer = callPackage ./core { };
-@@ -13,7 +13,10 @@ rec {
- 
-   gst-libav = callPackage ./libav { inherit gst-plugins-base; };
- 
--  gst-python = callPackage ./python { inherit gst-plugins-base gstreamer; };
-+  gst-python = callPackage ./python {
-+    inherit gstreamer;
-+    pythonPackages = python3Packages;
-+  };
- 
-   gnonlin = callPackage ./gnonlin { inherit gst-plugins-base; };
- 
-diff --git a/pkgs/development/libraries/gstreamer/python/default.nix b/pkgs/development/libraries/gstreamer/python/default.nix
-index a91b5d81bb32..76425a8252a9 100644
---- a/pkgs/development/libraries/gstreamer/python/default.nix
-+++ b/pkgs/development/libraries/gstreamer/python/default.nix
-@@ -1,30 +1,30 @@
--{ fetchurl, stdenv, pkgconfig, python, gstreamer
--  , gst-plugins-base, pygtk, pygobject3
-+{ stdenv, fetchurl, pkgconfig
-+, gstreamer, pythonPackages
-+, ncurses
+diff --git a/pkgs/applications/video/pitivi/default.nix b/pkgs/applications/video/pitivi/default.nix
+index 7f53aa07db60..828767c3bb1e 100644
+--- a/pkgs/applications/video/pitivi/default.nix
++++ b/pkgs/applications/video/pitivi/default.nix
+@@ -1,17 +1,17 @@
+ { stdenv, fetchurl, pkgconfig, intltool, itstool, makeWrapper
+-, pythonPackages, gst, clutter-gst, clutter-gtk
++, python3Packages, gst, clutter-gst, clutter-gtk
+ , gobjectIntrospection, clutter, gtk3, librsvg
+ , gnome_icon_theme, gnome_icon_theme_symbolic, gnome3
  }:
  
- stdenv.mkDerivation rec {
-   name = "gst-python-1.4.0";
+ let
+-  version = "0.93";
++  version = "0.94";
+ in stdenv.mkDerivation rec {
+   name = "pitivi-${version}";
  
    src = fetchurl {
--    urls = [
--      "${meta.homepage}/src/gst-python/${name}.tar.xz"
--      "mirror://gentoo/distfiles/${name}.tar.xz"
--      ];
-+    url = "${meta.homepage}/src/gst-python/${name}.tar.xz";
-     sha256 = "0gixsp46mv7fvhk669q60wfk9w2lc02sdb1qipq066xlrqlhrr5i";
+     url = "mirror://gnome/sources/pitivi/${version}/${name}.tar.xz";
+-    sha256 = "0z89dwrd7akhkap270i372yszqib8yqcymv78lhdmn3a8bsa7jhp";
++    sha256 = "1v7s0qsibwykkmknspjhpdrj80s987pvbl01kh34k4aspi1hcapm";
    };
  
-   patches = [ ./different-path-with-pygobject.patch ];
- 
--  buildInputs =
--    [ pkgconfig gst-plugins-base pygtk pygobject3 ]
--    ;
-+  buildInputs = with pythonPackages; [
-+    pkgconfig gstreamer python pygobject3
-+    ncurses # FIXME: needed for linking with libpython3.4m.so
-+  ];
- 
-   preConfigure = ''
--    export configureFlags="$configureFlags --with-pygi-overrides-dir=$out/lib/${python.libPrefix}/site-packages/gi/overrides"
-+    export configureFlags="\
-+      --with-pygi-overrides-dir=\
-+        $out/lib/${pythonPackages.python.libPrefix}/site-packages/gi/overrides\
-+    "
-   '';
- 
--  propagatedBuildInputs = [ gstreamer python ];
--
-   meta = {
-     homepage = http://gstreamer.freedesktop.org;
+   meta = with stdenv.lib; {
+@@ -35,7 +35,7 @@ in stdenv.mkDerivation rec {
+     gst-python gst-editing-services
+     gst-plugins-base gst-plugins-good
+     gst-plugins-bad gst-plugins-ugly gst-libav
+-  ]) ++ (with pythonPackages; [
++  ]) ++ (with python3Packages; [
+     python pygobject3 pyxdg numpy pycairo sqlite3
+   ]);
  
