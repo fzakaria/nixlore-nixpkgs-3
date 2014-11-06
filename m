@@ -1,121 +1,67 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] cups-filters: add package
-Date: Thu, 06 Nov 2014 13:43:16 +0000
-Message-ID: <4857.patch.f7ba33de561a@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] epdfview: fix building with cups 2.0
+Date: Thu, 06 Nov 2014 13:43:17 +0000
+Message-ID: <4857.patch.237bf5443fba@nixpkgs.nixlore.dev>
 In-Reply-To: <4857@nixpkgs.nixlore.dev>
 References: <4857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4857/commits/f7ba33de561aac0beccd0eebb7a3a8499aab46eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4857/commits/237bf5443fba2f5565a4486f7cbc3145ea5b3bb7
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/printing/cupsd.nix     |  2 +-
- .../cups/drivers/cups-filters/default.nix     | 35 +++++++++++++++++++
- .../drivers/cups-filters/fix-cups-path.patch  | 26 ++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 4 files changed, 63 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/misc/cups/drivers/cups-filters/default.nix
- create mode 100644 pkgs/misc/cups/drivers/cups-filters/fix-cups-path.patch
+ pkgs/applications/misc/epdfview/default.nix        | 14 ++++++++++++--
+ .../misc/epdfview/glib-top-level-header.patch      | 12 ------------
+ 2 files changed, 12 insertions(+), 14 deletions(-)
+ delete mode 100644 pkgs/applications/misc/epdfview/glib-top-level-header.patch
 
-diff --git a/nixos/modules/services/printing/cupsd.nix b/nixos/modules/services/printing/cupsd.nix
-index fab1318f5b9e..9e0f8a227e9f 100644
---- a/nixos/modules/services/printing/cupsd.nix
-+++ b/nixos/modules/services/printing/cupsd.nix
-@@ -175,7 +175,7 @@ in
-       };
- 
-     services.printing.drivers =
--      [ pkgs.cups pkgs.ghostscript additionalBackends
-+      [ pkgs.cups pkgs.cups-filters pkgs.ghostscript additionalBackends
-         pkgs.perl pkgs.coreutils pkgs.gnused pkgs.bc pkgs.gawk pkgs.gnugrep
-       ];
- 
-diff --git a/pkgs/misc/cups/drivers/cups-filters/default.nix b/pkgs/misc/cups/drivers/cups-filters/default.nix
-new file mode 100644
-index 000000000000..0357b875dc71
---- /dev/null
-+++ b/pkgs/misc/cups/drivers/cups-filters/default.nix
-@@ -0,0 +1,35 @@
-+{ stdenv, fetchurl, autoreconfHook, pkgconfig, cups, libjpeg, ghostscript
-+, dejavu_fonts, libpng, libtiff, glib, lcms, freetype, fontconfig, ijs, poppler
-+, zlib, qpdf, dbus }:
-+
-+stdenv.mkDerivation rec {
-+  name = "cups-filters-1.0.61";
-+
-+  src = fetchurl {
-+    url = "https://www.openprinting.org/download/cups-filters/${name}.tar.gz";
-+    sha256 = "0mri36qih4vniycbga8aczmdf0qkiwyyi5hv8x9mg2f6a9wj8ch9";
-+  };
-+
-+  configureFlags = [ "--with-test-font-path=${dejavu_fonts}/share/fonts/truetype/DejaVuSans.ttf"
-+                     "--with-cups-domainsocket=/var/run/cups/cups.sock"
-+                     "--with-rcdir=no"
-+                   ];
-+
-+  buildInputs = [ ghostscript cups libjpeg libpng libtiff glib lcms freetype fontconfig
-+                  poppler zlib ijs qpdf dbus
-+                ];
-+
-+  patches = [ ./fix-cups-path.patch ];
-+
-+  nativeBuildInputs = [ pkgconfig autoreconfHook ];
-+
-+  doCheck = true;
-+
-+  meta = with stdenv.lib; {
-+    homepage = http://www.linuxfoundation.org/collaborate/workgroups/openprinting/cups-filters;
-+    description = "Backends, filters, and other software that was once part of the core CUPS distribution";
-+    license = "cups-filters";
-+    maintainers = maintainers.abbradar;
-+    platforms = stdenv.lib.platforms.linux;
-+  };
-+}
-diff --git a/pkgs/misc/cups/drivers/cups-filters/fix-cups-path.patch b/pkgs/misc/cups/drivers/cups-filters/fix-cups-path.patch
-new file mode 100644
-index 000000000000..6e6683220611
---- /dev/null
-+++ b/pkgs/misc/cups/drivers/cups-filters/fix-cups-path.patch
-@@ -0,0 +1,26 @@
-+diff -ru3 cups-filters-1.0.61-old/configure.ac cups-filters-1.0.61/configure.ac
-+--- cups-filters-1.0.61-old/configure.ac	2014-11-04 23:48:35.185515564 +0300
-++++ cups-filters-1.0.61/configure.ac	2014-11-05 00:01:57.132038500 +0300
-+@@ -92,11 +92,11 @@
-+ AC_SUBST(CUPS_CFLAGS)
-+ AC_SUBST(CUPS_LIBS)
-+ 
-+-CUPS_DATADIR="`$CUPSCONFIG --datadir`"
-++CUPS_DATADIR="$out/share/cups"
-+ AC_DEFINE_UNQUOTED(CUPS_DATADIR, "$CUPS_DATADIR", [CUPS datadir])
-+ AC_SUBST(CUPS_DATADIR)
-+ 
-+-CUPS_SERVERROOT="`$CUPSCONFIG --serverroot`"
-++CUPS_SERVERROOT="$out/etc/cups"
-+ AC_DEFINE_UNQUOTED(CUPS_SERVERROOT, "$CUPS_SERVERROOT", [CUPS serverroot])
-+ AC_SUBST(CUPS_SERVERROOT)
-+ 
-+@@ -104,7 +104,7 @@
-+ AC_DEFINE_UNQUOTED(CUPS_FONTPATH, "$CUPS_FONTPATH", [Path to CUPS fonts dir])
-+ AC_SUBST(CUPS_FONTPATH)
-+ 
-+-CUPS_SERVERBIN="`$CUPSCONFIG --serverbin`"
-++CUPS_SERVERBIN="$out/lib/cups"
-+ AC_DEFINE_UNQUOTED(CUPS_SERVERBIN, "$CUPS_SERVERBIN", [Path to CUPS binaries dir])
-+ AC_SUBST(CUPS_SERVERBIN)
-+ 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8128620b2e21..c6548b1b73f2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12314,6 +12314,7 @@ let
- 
-   cups = callPackage ../misc/cups { libusb = libusb1; };
- 
-+  cups-filters = callPackage ../misc/cups/drivers/cups-filters { };
- 
-   crashplan = callPackage ../applications/backup/crashplan { };
- 
+diff --git a/pkgs/applications/misc/epdfview/default.nix b/pkgs/applications/misc/epdfview/default.nix
+index d79162289c3c..7eaec5a8ede0 100644
+--- a/pkgs/applications/misc/epdfview/default.nix
++++ b/pkgs/applications/misc/epdfview/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, pkgconfig, gtk, poppler }:
++{ stdenv, fetchurl, fetchpatch, pkgconfig, gtk, poppler }:
+ stdenv.mkDerivation rec {
+   name = "epdfview-0.1.8";
+   src = fetchurl {
+@@ -6,7 +6,17 @@ stdenv.mkDerivation rec {
+     sha256 = "1w7qybh8ssl4dffi5qfajq8mndw7ipsd92vkim03nywxgjp4i1ll";
+   };
+   buildInputs = [ pkgconfig gtk poppler ];
+-  patches = [ ./glib-top-level-header.patch ];
++  patches = [ (fetchpatch {
++                name = "epdfview-0.1.8-glib2-headers.patch";
++                url = "https://projects.archlinux.org/svntogit/community.git/plain/trunk/epdfview-0.1.8-glib2-headers.patch?h=packages/epdfview&id=40ba115c860bdec31d03a30fa594a7ec2864d634";
++                sha256 = "13ha8l3ysw065wr1gpi33dr3r23pv2w51iczzkx6pnxsqk9cda4f";
++              })
++              (fetchpatch {
++                name = "epdfview-0.1.8-modern-cups.patch";
++                url = "https://projects.archlinux.org/svntogit/community.git/plain/trunk/epdfview-0.1.8-modern-cups.patch?h=packages/epdfview&id=40ba115c860bdec31d03a30fa594a7ec2864d634";
++                sha256 = "15pjriq0ppnjgmr26r9zj9smv301w8szwps6n87sshm0yiw9sli7";
++              })
++            ];
+   meta = {
+     homepage = http://trac.emma-soft.com/epdfview/;
+     description = "A lightweight PDF document viewer using Poppler and GTK+";
+diff --git a/pkgs/applications/misc/epdfview/glib-top-level-header.patch b/pkgs/applications/misc/epdfview/glib-top-level-header.patch
+deleted file mode 100644
+index a321ad3a2b67..000000000000
+--- a/pkgs/applications/misc/epdfview/glib-top-level-header.patch
++++ /dev/null
+@@ -1,12 +0,0 @@
+-diff -Naur epdfview-0.1.8-orig/src/gtk/StockIcons.h epdfview-0.1.8/src/gtk/StockIcons.h
+---- epdfview-0.1.8-orig/src/gtk/StockIcons.h	2011-05-28 06:24:57.000000000 -0400
+-+++ epdfview-0.1.8/src/gtk/StockIcons.h	2012-07-15 11:02:43.946339253 -0400
+-@@ -18,7 +18,7 @@
+- #if !defined (__STOCK_ICONS_H__)
+- #define __STOCK_ICONS_H__
+- 
+--#include <glib/gmacros.h>
+-+#include <glib.h>
+- 
+- G_BEGIN_DECLS
+- 
