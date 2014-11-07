@@ -1,15 +1,15 @@
-From: "wkennington" <wkennington@users.noreply.github.com>
+From: "eikek" <eikek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnupg: Default gnupg1compat to gnupg21 and pin git-annex
-Date: Fri, 07 Nov 2014 21:22:44 +0000
-Message-ID: <4878.c62214005@nixpkgs.nixlore.dev>
-In-Reply-To: <4878@nixpkgs.nixlore.dev>
-References: <4878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add html2text
+Date: Fri, 07 Nov 2014 21:23:47 +0000
+Message-ID: <4864.c62214282@nixpkgs.nixlore.dev>
+In-Reply-To: <4864@nixpkgs.nixlore.dev>
+References: <4864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4878#issuecomment-62214005
-X-GitHub-Login: wkennington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4864#issuecomment-62214282
+X-GitHub-Login: eikek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti Seem alright to you?
+I decided to drop the python script for now. The last release is too outdated for my use anyway. So this turned into one package - one commit PR.
