@@ -1,34 +1,16 @@
-From: "Nikolay Amiantov" <ab@fmap.me>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] release-lib: add option to use another package set
-Date: Fri, 07 Nov 2014 11:30:48 +0000
-Message-ID: <4869.patch.aa14fb638994@nixpkgs.nixlore.dev>
-In-Reply-To: <4869@nixpkgs.nixlore.dev>
-References: <4869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [WIP] Improve printing experience and update related packages
+Date: Fri, 07 Nov 2014 11:40:57 +0000
+Message-ID: <4857.c62131449@nixpkgs.nixlore.dev>
+In-Reply-To: <4857@nixpkgs.nixlore.dev>
+References: <4857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4869/commits/aa14fb638994bb9dac6437e849b6c93f0353c2f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4857#issuecomment-62131449
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/release-lib.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/top-level/release-lib.nix b/pkgs/top-level/release-lib.nix
-index 0a8e7165d663..cc27693ab2be 100644
---- a/pkgs/top-level/release-lib.nix
-+++ b/pkgs/top-level/release-lib.nix
-@@ -1,9 +1,9 @@
--{ supportedSystems }:
-+{ supportedSystems, packageSet ? (import ./all-packages.nix) }:
- 
- rec {
- 
-   # Ensure that we don't build packages marked as unfree.
--  allPackages = args: import ./all-packages.nix (args // {
-+  allPackages = args: packageSet (args // {
-     config.allowUnfree = false;
-   });
- 
+Hydra timeouted on evaluation (http://hydra.nixos.org/jobset/nixpkgs/pr-4857#tabs-errors) -- would it retry evaluation itself or does it need a kick?
+UPD: amended commit with invalid name and it seems to also reschedule evaluation.
