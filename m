@@ -1,15 +1,15 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] new maintainer: sjmackenzie
-Date: Fri, 07 Nov 2014 16:19:22 +0000
-Message-ID: <4874.merged.1415377162@nixpkgs.nixlore.dev>
-In-Reply-To: <4874@nixpkgs.nixlore.dev>
-References: <4874@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] semi-colon in maintainers
+Date: Fri, 07 Nov 2014 16:49:45 +0000
+Message-ID: <4875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4874
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4875
+X-GitHub-Login: sjmackenzie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c088716266ba20c28974c49097f42ba034e4c3b.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4875
+base-commit: 35ea4085bcb955741b59bb5fefc892b10db58f5f
