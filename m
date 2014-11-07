@@ -1,69 +1,67 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] double_conversion: add package
-Date: Fri, 07 Nov 2014 23:37:21 +0000
-Message-ID: <4882.patch.064af530635c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] libiberty: add package
+Date: Fri, 07 Nov 2014 23:37:22 +0000
+Message-ID: <4882.patch.3978aca3541a@nixpkgs.nixlore.dev>
 In-Reply-To: <4882@nixpkgs.nixlore.dev>
 References: <4882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4882/commits/064af530635c3bb26bc4f1bd958eed56f0b9dc0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4882/commits/3978aca3541a5e212a13263a2e00cbf0a9200c45
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/double-conversion/default.nix   | 30 +++++++++++++++++++
+ .../libraries/libiberty/default.nix           | 28 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/libraries/double-conversion/default.nix
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/libraries/libiberty/default.nix
 
-diff --git a/pkgs/development/libraries/double-conversion/default.nix b/pkgs/development/libraries/double-conversion/default.nix
+diff --git a/pkgs/development/libraries/libiberty/default.nix b/pkgs/development/libraries/libiberty/default.nix
 new file mode 100644
-index 000000000000..c43942a5f645
+index 000000000000..b4c256fb340f
 --- /dev/null
-+++ b/pkgs/development/libraries/double-conversion/default.nix
-@@ -0,0 +1,30 @@
-+{ stdenv, fetchurl, cmake }:
++++ b/pkgs/development/libraries/libiberty/default.nix
+@@ -0,0 +1,28 @@
++{ stdenv, fetchurl }:
 +
 +stdenv.mkDerivation rec {
-+  name = "double-conversion-1.1.5";
++  version = "4.8.3";
++  name = "libiberty-${version}";
 +
 +  src = fetchurl {
-+    url = "https://double-conversion.googlecode.com/files/${name}.tar.gz";
-+    sha256 = "0hnlyn9r8vd9b3dafnk01ykz4k7bk6xvmvslv93as1cswf7vdvqv";
++    url = "mirror://gnu/gcc/gcc-${version}/gcc-${version}.tar.bz2";
++    sha256 = "07hg10zs7gnqz58my10ch0zygizqh0z0bz6pv4pgxx45n48lz3ka";
 +  };
 +
-+  unpackPhase = ''
-+    mkdir $name
-+    cd $name
-+    tar xzf $src
++  postUnpack = "sourceRoot=\${sourceRoot}/libiberty";
++
++  enable_shared = 1;
++
++  installPhase = ''
++    mkdir -p $out/lib
++    cp pic/libiberty.a $out/lib/libiberty_pic.a
 +  '';
 +
-+  nativeBuildInputs = [ cmake ];
-+
-+  cmakeFlags = [ "-DBUILD_SHARED_LIBS=ON" ];
-+
-+  enableParallelBuilding = true;
-+
 +  meta = with stdenv.lib; {
-+    description = "Binary-decimal and decimal-binary routines for IEEE doubles";
-+    homepage = https://code.google.com/p/double-conversion/;
-+    license = licenses.bsd3;
-+    platforms = platforms.unix;
++    homepage = http://gcc.gnu.org/;
++    license = licenses.lgpl2;
++    description = "Collection of subroutines used by various GNU programs";
 +    maintainers = maintainers.abbradar;
++    platforms = platforms.unix;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a5314759b714..01d86c4ce1a0 100644
+index 01d86c4ce1a0..8a9ae70b8cce 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -5005,6 +5005,8 @@ let
+@@ -1604,6 +1604,8 @@ let
  
-   dhex = callPackage ../applications/editors/dhex { };
+   libtorrent-git = callPackage ../tools/networking/p2p/libtorrent/git.nix { };
  
-+  double_conversion = callPackage ../development/libraries/double-conversion { };
++  libiberty = callPackage ../development/libraries/libiberty { };
 +
-   dclib = callPackage ../development/libraries/dclib { };
+   libibverbs = callPackage ../development/libraries/libibverbs { };
  
-   dillo = callPackage ../applications/networking/browsers/dillo {
+   librdmacm = callPackage ../development/libraries/librdmacm { };
