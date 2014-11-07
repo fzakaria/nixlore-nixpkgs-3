@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/git-daemon: fix a bug and add 'user' and 'group' options
-Date: Fri, 07 Nov 2014 12:52:34 +0000
-Message-ID: <4859.c62138044@nixpkgs.nixlore.dev>
-In-Reply-To: <4859@nixpkgs.nixlore.dev>
-References: <4859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pasystray: new package
+Date: Fri, 07 Nov 2014 13:33:55 +0000
+Message-ID: <4871.c62142996@nixpkgs.nixlore.dev>
+In-Reply-To: <4871@nixpkgs.nixlore.dev>
+References: <4871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4859#issuecomment-62138044
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4871#issuecomment-62142996
+X-GitHub-Login: cillianderoiste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ouch, that was an old broken set of patches! Pushed the new one.
+Awesome thanks, I'd say the platforms should be linux rather than unix (I don't think OS X users will want/need a PulseAudio system tray), could you add the github project page as the homepage?
