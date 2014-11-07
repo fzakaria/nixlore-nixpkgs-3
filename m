@@ -1,15 +1,17 @@
-From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] new package: ccnx
-Date: Fri, 07 Nov 2014 17:33:20 +0000
-Message-ID: <4868.c62182145@nixpkgs.nixlore.dev>
-In-Reply-To: <4868@nixpkgs.nixlore.dev>
-References: <4868@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] New packages 'morituri' and 'pycdio'
+Date: Fri, 07 Nov 2014 17:47:20 +0000
+Message-ID: <4877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4868#issuecomment-62182145
-X-GitHub-Login: sjmackenzie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4877
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti while you're at it, would you mind merging this one (unless there is anything else to be done)
+Morituri is a CD ripper that is focusing on accuracy over speed. It uses pycdio to discover information about the CD drive.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4877
+base-commit: babd40d7e39201df06e4fdae7488eeec6c2b05cc
