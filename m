@@ -1,20 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cabal builder fails with recent snapshots of ghc 7.9.x
-Date: Sat, 08 Nov 2014 00:20:15 +0000
-Message-ID: <4886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] distributed-process-platform: add package
+Date: Sat, 08 Nov 2014 00:21:25 +0000
+Message-ID: <4881.c62234963@nixpkgs.nixlore.dev>
+In-Reply-To: <4881@nixpkgs.nixlore.dev>
+References: <4881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4886
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4881#issuecomment-62234963
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-Creating package registration file:
-/nix/store/d0wccnkgjgxikh1l4hs9c3s4jnyqfzgq-haskell-hscolour-ghc7.9.20141106-1.20.3-shared/lib/ghc-7.9.20141106/package.conf.d/hscolour-1.20.3.conf
-ghc-pkg: ghc no longer supports single-file style package databases (/nix/store/d0wccnkgjgxikh1l4hs9c3s4jnyqfzgq-haskell-hscolour-ghc7.9.20141106-1.20.3-shared/lib/ghc-7.9.20141106/package.conf.d/hscolour-1.20.3.installedconf) use 'ghc-pkg init' to create the database with the correct format.
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/4886
+@peti No problem, I'll do this then. I had problems with package compilation without `rm`, though (`unexpected > symbol` or something like this). Disclaimer: I haven't really seen >-syntax before, nor have tried `runhaskell`.
