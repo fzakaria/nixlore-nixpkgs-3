@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] racket: update to 6.1
-Date: Sat, 08 Nov 2014 11:57:17 +0000
-Message-ID: <4590.c62255264@nixpkgs.nixlore.dev>
-In-Reply-To: <4590@nixpkgs.nixlore.dev>
-References: <4590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: propagate nix.proxy into daemon environment
+Date: Sat, 08 Nov 2014 12:06:56 +0000
+Message-ID: <4870.merged.1415448416@nixpkgs.nixlore.dev>
+In-Reply-To: <4870@nixpkgs.nixlore.dev>
+References: <4870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4590#issuecomment-62255264
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4870
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fails to build: http://hydra.nixos.org/build/16796282/nixlog/1/raw
+Merged into master as 53667c7b1a928e49a99052b65fa48ae7daa15fb1.
