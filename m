@@ -1,46 +1,60 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] qscintilla: update from 2.8.3 to 2.8.4
-Date: Sat, 08 Nov 2014 20:46:55 +0000
-Message-ID: <4898.patch.b23a6aaab464@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] qgis: update from 2.4.0 to 2.6.1
+Date: Sat, 08 Nov 2014 20:46:56 +0000
+Message-ID: <4898.patch.7ffd6825e1e3@nixpkgs.nixlore.dev>
 In-Reply-To: <4898@nixpkgs.nixlore.dev>
 References: <4898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4898/commits/b23a6aaab4641ec8f974ab3f05c0c834735e6a43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4898/commits/7ffd6825e1e3d3cadac545b44c914057a642939c
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/qscintilla/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/gis/qgis/default.nix | 20 ++++++++++++--------
+ 1 file changed, 12 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/libraries/qscintilla/default.nix b/pkgs/development/libraries/qscintilla/default.nix
-index 52736ba5d344..8c91db74f957 100644
---- a/pkgs/development/libraries/qscintilla/default.nix
-+++ b/pkgs/development/libraries/qscintilla/default.nix
-@@ -2,20 +2,20 @@
+diff --git a/pkgs/applications/gis/qgis/default.nix b/pkgs/applications/gis/qgis/default.nix
+index 231533e580ea..8e36ec9b168c 100644
+--- a/pkgs/applications/gis/qgis/default.nix
++++ b/pkgs/applications/gis/qgis/default.nix
+@@ -1,13 +1,14 @@
+ { stdenv, fetchurl, gdal, cmake, qt4, flex, bison, proj, geos, x11, sqlite, gsl,
+-  pyqt4, qwt, fcgi, python, libspatialindex, libspatialite }:
++  pyqt4, qwt, fcgi, pythonPackages, libspatialindex, libspatialite, qscintilla, postgresql, makeWrapper }:
  
  stdenv.mkDerivation rec {
-   pname = "qscintilla";
--  version = "2.8.3";
-+  version = "2.8.4";
+-  name = "qgis-2.4.0";
++  name = "qgis-2.6.1";
  
-   name = "${pname}-${version}";
+-  buildInputs = [ gdal qt4 flex bison proj geos x11 sqlite gsl pyqt4 qwt
+-    fcgi libspatialindex libspatialite ];
++  buildInputs = [ gdal qt4 flex bison proj geos x11 sqlite gsl pyqt4 qwt qscintilla
++    fcgi libspatialindex libspatialite postgresql ] ++
++    (with pythonPackages; [ numpy psycopg2 ]);
+ 
+-  nativeBuildInputs = [ cmake python ];
++  nativeBuildInputs = [ cmake makeWrapper ];
+ 
+   # fatal error: ui_qgsdelimitedtextsourceselectbase.h: No such file or directory
+   #enableParallelBuilding = true;
+@@ -20,11 +21,14 @@ stdenv.mkDerivation rec {
  
    src = fetchurl {
-     url = "mirror://sourceforge/pyqt/QScintilla2/QScintilla-${version}/QScintilla-gpl-${version}.tar.gz";
--    sha256 = "fb94e6d61c3ccd4bf167d5f092629e619f7069d42207469458998b761a7cf505";
-+    sha256 = "03z8mc7wpk0hyza9b45pyf523gdk0qsqaywkprmp6ffc81s2sywv";
+     url = "http://qgis.org/downloads/${name}.tar.bz2";
+-    sha256 = "711b7d81ddff45b083a21f05c8aa5093a6a38a0ee42dfcc873234fcef1fcdd76";
+-    
+-
++    sha256 = "1avw9mnhrcxsdalqr2yhyif1cacl4dsgcpfc31axkv7vj401djnl";
    };
  
-   buildInputs = [ qt ];
- 
-   preConfigure = ''
-     cd Qt4Qt5
--    sed -i -e "s,\$\$\\[QT_INSTALL_LIBS\\],$out/libs," \
-+    sed -i -e "s,\$\$\\[QT_INSTALL_LIBS\\],$out/lib," \
-            -e "s,\$\$\\[QT_INSTALL_HEADERS\\],$out/include/," \
-            -e "s,\$\$\\[QT_INSTALL_TRANSLATIONS\\],$out/share/qt/translations," \
-            -e "s,\$\$\\[QT_INSTALL_DATA\\],$out/share/qt," \
++  postInstall = ''
++    wrapProgram $out/bin/qgis \
++      --prefix PYTHONPATH : $PYTHONPATH
++  '';
++
+   meta = {
+     description = "User friendly Open Source Geographic Information System";
+     homepage = http://www.qgis.org;
