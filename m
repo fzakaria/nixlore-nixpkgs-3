@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't start X11
-Date: Sat, 08 Nov 2014 17:58:32 +0000
-Message-ID: <4831.c62268804@nixpkgs.nixlore.dev>
-In-Reply-To: <4831@nixpkgs.nixlore.dev>
-References: <4831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ZFS improvements
+Date: Sat, 08 Nov 2014 17:59:49 +0000
+Message-ID: <4807.c62268873@nixpkgs.nixlore.dev>
+In-Reply-To: <4807@nixpkgs.nixlore.dev>
+References: <4807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4831#issuecomment-62268804
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4807#issuecomment-62268873
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fuuzetsu that's not a problem related talk :(
+@wmertens you're right, it doesn't.
