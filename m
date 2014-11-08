@@ -1,15 +1,15 @@
-From: "teh" <teh@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Add gitlab and gitlab-shell.
-Date: Sat, 08 Nov 2014 13:00:13 +0000
-Message-ID: <4796.c62256914@nixpkgs.nixlore.dev>
-In-Reply-To: <4796@nixpkgs.nixlore.dev>
-References: <4796@nixpkgs.nixlore.dev>
+Subject: Re: Don't conflate dependencies in `setup.sh`
+Date: Sat, 08 Nov 2014 13:34:30 +0000
+Message-ID: <4855.c62257848@nixpkgs.nixlore.dev>
+In-Reply-To: <4855@nixpkgs.nixlore.dev>
+References: <4855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4796#issuecomment-62256914
-X-GitHub-Login: teh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4855#issuecomment-62257848
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm logging unicorn output to the syslog now in a really ugly way after wasting hours on trying to add a syslogger module: I just dumped a syslogger class directly in the unicorn config.
+Why not just use `cross` word instead of `target`?
