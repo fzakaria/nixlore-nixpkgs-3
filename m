@@ -1,15 +1,21 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/71] Pleasant ruby
-Date: Sat, 08 Nov 2014 18:57:36 +0000
-Message-ID: <4677.c62270833@nixpkgs.nixlore.dev>
-In-Reply-To: <4677@nixpkgs.nixlore.dev>
-References: <4677@nixpkgs.nixlore.dev>
+Subject: Re: Don't conflate dependencies in `setup.sh`
+Date: Sat, 08 Nov 2014 19:04:50 +0000
+Message-ID: <4855.c62271083@nixpkgs.nixlore.dev>
+In-Reply-To: <4855@nixpkgs.nixlore.dev>
+References: <4855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4677#issuecomment-62270833
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4855#issuecomment-62271083
+X-GitHub-Login: Mathnerd314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cstrahan can't wait! Some docs would also rock.
+I think this sedscript should be sufficient:
+
+```
+s/buildInput/input/;s/BuildInput/Input/;s/nativeInput/buildInput;s/propagatedInput/hostInput/;s/propagatedNativeInput/propagatedBuildInput/
+```
+
+It catches the other variations, e.g. extraNativeBuildInputs.
