@@ -1,15 +1,15 @@
-From: "aristidb" <aristidb@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add Dockerfile, which builds docker with nix package manager
-Date: Sat, 08 Nov 2014 22:47:34 +0000
-Message-ID: <4642.closed.1415486854@nixpkgs.nixlore.dev>
-In-Reply-To: <4642@nixpkgs.nixlore.dev>
-References: <4642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add conntrack-tools and missing dependencies.
+Date: Sat, 08 Nov 2014 23:10:59 +0000
+Message-ID: <4900.merged.1415488259@nixpkgs.nixlore.dev>
+In-Reply-To: <4900@nixpkgs.nixlore.dev>
+References: <4900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4642
-X-GitHub-Login: aristidb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4900
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as c66a63e45c3f02b1b7d5e95c849788aea77bb9d9.
