@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-env -i python2 python3 failed due to bin/2to3
-Date: Sat, 08 Nov 2014 17:42:58 +0000
-Message-ID: <4860.c62266445@nixpkgs.nixlore.dev>
-In-Reply-To: <4860@nixpkgs.nixlore.dev>
-References: <4860@nixpkgs.nixlore.dev>
+Subject: Re: Can't start X11
+Date: Sat, 08 Nov 2014 17:58:32 +0000
+Message-ID: <4831.c62268804@nixpkgs.nixlore.dev>
+In-Reply-To: <4831@nixpkgs.nixlore.dev>
+References: <4831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4860#issuecomment-62266445
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4831#issuecomment-62268804
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yeah, we should probably raise priority. Not sure if for python3.
+@fuuzetsu that's not a problem related talk :(
