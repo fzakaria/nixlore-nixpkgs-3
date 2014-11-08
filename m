@@ -2,14 +2,14 @@ From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Bump poppler to 0.28.1 & remove outdated patches.
 Date: Sat, 08 Nov 2014 21:48:29 +0000
-Message-ID: <4892.c62280165@nixpkgs.nixlore.dev>
+Message-ID: <4892.closed.1415483309@nixpkgs.nixlore.dev>
 In-Reply-To: <4892@nixpkgs.nixlore.dev>
 References: <4892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4892#issuecomment-62280165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4892
 X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commited this directly to master.
+Closed without merging.
