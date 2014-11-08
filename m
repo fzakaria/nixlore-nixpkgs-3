@@ -1,15 +1,19 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "eikek" <eikek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Folly: add package
-Date: Sat, 08 Nov 2014 00:42:21 +0000
-Message-ID: <4882.c62236465@nixpkgs.nixlore.dev>
-In-Reply-To: <4882@nixpkgs.nixlore.dev>
-References: <4882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add html2text
+Date: Sat, 08 Nov 2014 00:49:01 +0000
+Message-ID: <4864.c62236888@nixpkgs.nixlore.dev>
+In-Reply-To: <4864@nixpkgs.nixlore.dev>
+References: <4864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4882#issuecomment-62236465
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4864#issuecomment-62236888
+X-GitHub-Login: eikek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated this according to new Boost split of headers/libraries. Let's wait for Travis to check it -- I think it'll do faster than my outdated laptop.
+Mateusz Kowalczyk writes:
+
+> Closed #4864 via e96df6c6f962df7cfc4c774f430567346fa945f3.
+
+Thanks!
