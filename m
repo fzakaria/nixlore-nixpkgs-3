@@ -1,15 +1,15 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncmpcpp: removed old beta.
-Date: Sun, 09 Nov 2014 20:04:55 +0000
-Message-ID: <4915.merged.1415563495@nixpkgs.nixlore.dev>
-In-Reply-To: <4915@nixpkgs.nixlore.dev>
-References: <4915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cjdns: service tweaks, new NixOS test
+Date: Sun, 09 Nov 2014 20:20:36 +0000
+Message-ID: <4676.c62317693@nixpkgs.nixlore.dev>
+In-Reply-To: <4676@nixpkgs.nixlore.dev>
+References: <4676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4915
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4676#issuecomment-62317693
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 050d9f6e3f3ba0b2f6f592d02302b5d7252c863b.
+Yes, the test has been running properly, I'll be keeping an eye on how hydra does with it.
