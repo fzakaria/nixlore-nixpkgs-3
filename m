@@ -1,43 +1,25 @@
-From: =?utf-8?q?Lengyel_Bal=C3=A1zs?= <ikervagyok@gmail.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Updated texlive-base and texlive-lang to 2014-10-24
-Date: Sun, 09 Nov 2014 13:30:18 +0000
-Message-ID: <4912.patch.c437ad42ad7c@nixpkgs.nixlore.dev>
-In-Reply-To: <4912@nixpkgs.nixlore.dev>
-References: <4912@nixpkgs.nixlore.dev>
+Subject: Re: Can't start X11
+Date: Sun, 09 Nov 2014 13:34:41 +0000
+Message-ID: <4831.c62303589@nixpkgs.nixlore.dev>
+In-Reply-To: <4831@nixpkgs.nixlore.dev>
+References: <4831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4912/commits/c437ad42ad7cf0725d5fbbf6241ab7d50e00fe63
-X-GitHub-Login: ikervagyok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4831#issuecomment-62303589
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/typesetting/tex/texlive/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Wow congrats on finding that, I am very surprised this caused your
+problems. Do you know how this caused problems?
 
-diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
-index dc821fe66607..c89ef6b7f531 100644
---- a/pkgs/tools/typesetting/tex/texlive/default.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/default.nix
-@@ -5,16 +5,16 @@ rec {
-     sha256 = "1c39x059jhn5jsy6i9j3akjbkm1kmmzssy1jyi1aw20rl2vp86w3";
-   };
- 
--  texmfVersion = "2014.20140927";
-+  texmfVersion = "2014.20141024";
-   texmfSrc = fetchurl {
-     url = "mirror://debian/pool/main/t/texlive-base/texlive-base_${texmfVersion}.orig.tar.xz";
--    sha256 = "1g4nzr9rgmw8i0i82svmkwjy2kvbyrc8jgnk2f3cl2wsx7sfrydy";
-+    sha256 = "1a6968myfi81s76n9p1qljgpwia9mi55pkkz1q6lbnwybf97akj1";
-   };
- 
--  langTexmfVersion = "2014.20140927";
-+  langTexmfVersion = "2014.20141024";
-   langTexmfSrc = fetchurl {
-     url = "mirror://debian/pool/main/t/texlive-lang/texlive-lang_${langTexmfVersion}.orig.tar.xz";
--    sha256 = "1ckm8yra96m44n708dc1kgq4xrzi7ginxpsb73ijbwzbjy1yqzwg";
-+    sha256 = "1ydz5m1v40n34g1l31r3vqg74rbr01x2f80drhz4igh21fm7zzpa";
-   };
- 
-   passthru = { inherit texmfSrc langTexmfSrc; };
+On Sat, Nov 8, 2014, 20:41 Arseniy Seroka notifications@github.com wrote:
+
+> Fix is here bc7b191
+> https://github.com/NixOS/nixpkgs/commit/bc7b19111b97bb6e38491fee8222bc1af0aabff1
+> 
+> —
+> Reply to this email directly or view it on GitHub
+> https://github.com/NixOS/nixpkgs/issues/4831#issuecomment-62274037.
