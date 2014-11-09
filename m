@@ -1,15 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "teh" <teh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] update texlive-extra to 2014-10-24
-Date: Sun, 09 Nov 2014 22:20:15 +0000
-Message-ID: <4916.merged.1415571615@nixpkgs.nixlore.dev>
-In-Reply-To: <4916@nixpkgs.nixlore.dev>
-References: <4916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Add gitlab and gitlab-shell.
+Date: Sun, 09 Nov 2014 23:07:00 +0000
+Message-ID: <4796.c62324481@nixpkgs.nixlore.dev>
+In-Reply-To: <4796@nixpkgs.nixlore.dev>
+References: <4796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4916
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4796#issuecomment-62324481
+X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c81b6fc4b82b4c3bdece27180850a204dd849194.
+Patches: Very unlikely upstream would be interested. Running a binary from the git checkout (where all the relative imports work) seems to be the preferred mode of operation in ruby land. 
+
+I'd like to spend 2-3 more days cleaning it up a bit if that's OK?
