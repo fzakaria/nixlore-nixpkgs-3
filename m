@@ -1,15 +1,17 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell-taffybar-ghc7.8.3-0.3.0-shared broken with glib-0.13.0.1
-Date: Sun, 09 Nov 2014 04:56:53 +0000
-Message-ID: <3556.c62291522@nixpkgs.nixlore.dev>
-In-Reply-To: <3556@nixpkgs.nixlore.dev>
-References: <3556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add cross-compilation support for go compiler
+Date: Sun, 09 Nov 2014 14:53:39 +0000
+Message-ID: <3603.c62305871@nixpkgs.nixlore.dev>
+In-Reply-To: <3603@nixpkgs.nixlore.dev>
+References: <3603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3556#issuecomment-62291522
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3603#issuecomment-62305871
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The bug is not nix related and so invalid here. It should have been closed earlier.
+@cstrahan @viric so, what is the best direction to take here, after all the discussion?
+
+@cstrahan I think you have considered the arguments of all the sides, so feel free to merge yourself whatever version you consider the best.
