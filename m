@@ -1,15 +1,17 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages: Enable source patching, patch shebangs, patch versions, fix recursive dependencies runtime
-Date: Mon, 10 Nov 2014 23:35:35 +0000
-Message-ID: <4922.c62476596@nixpkgs.nixlore.dev>
-In-Reply-To: <4922@nixpkgs.nixlore.dev>
-References: <4922@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/ca: add symlink for sublimetext
+Date: Mon, 10 Nov 2014 23:37:18 +0000
+Message-ID: <4928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4922#issuecomment-62476596
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4928
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok first, let's find out what was the case with multiple sources, i can see in npm2nix code that there is such scenario, but what is it used for. I guess in that case both sources are extracted, but i would guess they are installed separatelly?
+This should fix #4343 . It would be good if Sublime user tests it (a co-worker of mine reported that it's fine; however he had created this symlink manually before and maybe it worked because of that).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4928
+base-commit: b77d166b175baebacb7998fe73f3ea4f0d5a7292
