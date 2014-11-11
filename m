@@ -1,67 +1,40 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/57] libtool: update
-Date: Tue, 11 Nov 2014 12:59:45 +0000
-Message-ID: <4943.patch.ff1a5a25282c@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/57] recode: fix build, needing texinfo now
+Date: Tue, 11 Nov 2014 12:59:46 +0000
+Message-ID: <4943.patch.2fd5f06acee8@nixpkgs.nixlore.dev>
 In-Reply-To: <4943@nixpkgs.nixlore.dev>
 References: <4943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4943/commits/ff1a5a25282c11ea6debfb0ac03ce81632b43c0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4943/commits/2fd5f06acee84d44cc6966e794e621eeae8c0b46
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see nothing dangerous in NEWS.
-Also refactored the expression.
+Also make the build inputs native (no references are retained).
 ---
- .../tools/misc/libtool/libtool2.nix           | 22 +++++++++----------
- 1 file changed, 10 insertions(+), 12 deletions(-)
+ pkgs/tools/text/recode/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/libtool/libtool2.nix b/pkgs/development/tools/misc/libtool/libtool2.nix
-index d0cc086a9a6a..443915d71e90 100644
---- a/pkgs/development/tools/misc/libtool/libtool2.nix
-+++ b/pkgs/development/tools/misc/libtool/libtool2.nix
-@@ -1,14 +1,15 @@
--{ stdenv, fetchurl, m4, perl, lzma }:
-+{ stdenv, fetchurl, m4, perl, help2man }:
+diff --git a/pkgs/tools/text/recode/default.nix b/pkgs/tools/text/recode/default.nix
+index 21b35682e4e8..bf95125b208a 100644
+--- a/pkgs/tools/text/recode/default.nix
++++ b/pkgs/tools/text/recode/default.nix
+@@ -1,6 +1,6 @@
+ # XXX: this may need -liconv on non-glibc systems.. 
  
--stdenv.mkDerivation (rec {
--  name = "libtool-2.4.2";
-+stdenv.mkDerivation rec {
-+  name = "libtool-2.4.5";
+-{ stdenv, fetchFromGitHub, python, perl, autoconf, automake, libtool, intltool, flex }:
++{ stdenv, fetchFromGitHub, python, perl, autoconf, automake, libtool, intltool, flex, texinfo }:
  
-   src = fetchurl {
-     url = "mirror://gnu/libtool/${name}.tar.gz";
--    sha256 = "0649qfpzkswgcj9vqkkr9rn4nlcx80faxpyqscy2k1x9c94f93dk";
-+    sha256 = "11v9gl8ancavx7179n6zk4k8hwa0zl4wz4w9z3mffk71gnfb972h";
+ stdenv.mkDerivation rec {
+   name = "recode-3.7-2fd838565";
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+     sha256 = "06vyjqaraamcc5vka66mlvxj27ihccqc74aymv2wn8nphr2rhh03";
    };
  
--  nativeBuildInputs = [ lzma m4 perl ];
-+  propagatedNativeBuildInputs = [ m4 ];
-+  nativeBuildInputs = [ perl help2man ];
+-  buildInputs = [ python perl autoconf automake libtool intltool flex ];
++  nativeBuildInputs = [ python perl autoconf automake libtool intltool flex texinfo ];
  
-   # Don't fixup "#! /bin/sh" in Libtool, otherwise it will use the
-   # "fixed" path in generated files!
-@@ -18,6 +19,10 @@ stdenv.mkDerivation (rec {
-   # leads to the failure of a number of tests.
-   doCheck = false;
- 
-+  # Don't run the native `strip' when cross-compiling.  This breaks at least
-+  # with `.a' files for MinGW.
-+  dontStrip = stdenv ? cross;
-+
-   meta = {
-     description = "GNU Libtool, a generic library support script";
- 
-@@ -39,10 +44,3 @@ stdenv.mkDerivation (rec {
-   };
- }
- 
--//
--
--# Don't run the native `strip' when cross-compiling.  This breaks at least
--# with `.a' files for MinGW.
--(if (stdenv ? cross)
-- then { dontStrip = true; }
-- else { }))
+   preConfigure = ''
+     # fix build with new automake, https://bugs.gentoo.org/show_bug.cgi?id=419455
