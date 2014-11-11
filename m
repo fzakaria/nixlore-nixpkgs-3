@@ -1,15 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "aflatter" <aflatter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ZFS improvements
-Date: Tue, 11 Nov 2014 14:32:02 +0000
-Message-ID: <4807.c62554219@nixpkgs.nixlore.dev>
-In-Reply-To: <4807@nixpkgs.nixlore.dev>
-References: <4807@nixpkgs.nixlore.dev>
+Subject: Re: Python 2.7.8 build fails on OSX Yosemite
+Date: Tue, 11 Nov 2014 14:41:43 +0000
+Message-ID: <4934.c62555648@nixpkgs.nixlore.dev>
+In-Reply-To: <4934@nixpkgs.nixlore.dev>
+References: <4934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4807#issuecomment-62554219
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4934#issuecomment-62555648
+X-GitHub-Login: aflatter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-...starting to look excellent! :grin:
+Same thing here.
