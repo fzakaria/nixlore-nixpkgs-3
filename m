@@ -1,15 +1,15 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Flashrom package contains no binaries
-Date: Tue, 11 Nov 2014 20:55:09 +0000
-Message-ID: <4936.closed.1415739309@nixpkgs.nixlore.dev>
-In-Reply-To: <4936@nixpkgs.nixlore.dev>
-References: <4936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ca: add symlink for sublimetext
+Date: Tue, 11 Nov 2014 21:05:16 +0000
+Message-ID: <4928.c62620465@nixpkgs.nixlore.dev>
+In-Reply-To: <4928@nixpkgs.nixlore.dev>
+References: <4928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4936
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4928#issuecomment-62620465
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Good, it was merged. Sorry for making this PR, I would ask more questions to the actual user before an implementation ^^.
