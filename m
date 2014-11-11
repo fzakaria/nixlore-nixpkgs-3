@@ -1,57 +1,52 @@
 From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Add task that enables automatic device power management
-Date: Tue, 11 Nov 2014 22:16:47 +0000
-Message-ID: <4951.patch.607f4ce50335@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Implement scsi-link-power-management as a systemd service
+Date: Tue, 11 Nov 2014 22:16:48 +0000
+Message-ID: <4951.patch.b268d8b5a9b5@nixpkgs.nixlore.dev>
 In-Reply-To: <4951@nixpkgs.nixlore.dev>
 References: <4951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4951/commits/607f4ce503358e10387bd5371ed30226e5c16500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4951/commits/b268d8b5a9b5cea81a009eb1f045064b625de2e3
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix                 |  1 +
- .../modules/tasks/device-power-management.nix | 19 +++++++++++++++++++
- 2 files changed, 20 insertions(+)
- create mode 100644 nixos/modules/tasks/device-power-management.nix
+ nixos/modules/tasks/scsi-link-power-management.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index c6187125abbf..813ef2f139d6 100755
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -362,6 +362,7 @@
-   ./system/upstart/upstart.nix
-   ./tasks/bcache.nix
-   ./tasks/cpu-freq.nix
-+  ./tasks/device-power-management.nix
-   ./tasks/encrypted-devices.nix
-   ./tasks/filesystems.nix
-   ./tasks/filesystems/btrfs.nix
-diff --git a/nixos/modules/tasks/device-power-management.nix b/nixos/modules/tasks/device-power-management.nix
-new file mode 100644
-index 000000000000..afa502ff0cdf
---- /dev/null
-+++ b/nixos/modules/tasks/device-power-management.nix
-@@ -0,0 +1,19 @@
-+{ config, lib, pkgs, ... }:
+diff --git a/nixos/modules/tasks/scsi-link-power-management.nix b/nixos/modules/tasks/scsi-link-power-management.nix
+index a74023dec21a..258a34899a98 100644
+--- a/nixos/modules/tasks/scsi-link-power-management.nix
++++ b/nixos/modules/tasks/scsi-link-power-management.nix
+@@ -24,14 +24,11 @@ with lib;
+ 
+   config = mkIf (config.powerManagement.scsiLinkPolicy != "") {
+ 
+-    jobs."scsi-link-pm" =
++    systemd.services."scsi-link-pm" =
+       { description = "SCSI Link Power Management Policy";
+ 
+-        startOn = "stopped udevtrigger";
+-
+-        task = true;
+-
+-        unitConfig.ConditionPathIsReadWrite = "/sys/class/scsi_host";
++        requires = [ "systemd-udev-trigger.service" ];
++        wantedBy = [ "multi-user.target" ];
+ 
+         script = ''
+           shopt -s nullglob
+@@ -39,6 +36,11 @@ with lib;
+             echo ${config.powerManagement.scsiLinkPolicy} > $x
+           done
+         '';
 +
-+{
-+  config = lib.mkIf config.powerManagement.enable {
-+    systemd.services."device-pm" = {
-+      description = "Enable automatic device power management";
-+      requires = [ "systemd-udev-trigger.service" ];
-+      wantedBy = [ "multi-user.target" ];
-+      script = ''
-+        shopt -s nullglob
-+        for x in /sys/bus/{pci,usb}/devices/*/power/control ; do echo -n auto >$x ; done
-+      '';
-+      serviceConfig = {
-+        Type = "oneshot";
-+        RemainAfterExit = "yes";
-+      };
-+    };
-+  };
-+}
++        serviceConfig = {
++          Type = "oneshot";
++          RemainAfterExit = "yes";
++        };
+       };
+ 
+   };
