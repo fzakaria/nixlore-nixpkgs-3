@@ -1,34 +1,40 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/57] xf86-video-vmware: drop patch included in update
-Date: Tue, 11 Nov 2014 13:00:05 +0000
-Message-ID: <4943.patch.90979e6aa4a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/57] glib: maintenance update
+Date: Tue, 11 Nov 2014 13:00:06 +0000
+Message-ID: <4943.patch.be1834653418@nixpkgs.nixlore.dev>
 In-Reply-To: <4943@nixpkgs.nixlore.dev>
 References: <4943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4943/commits/90979e6aa4a7663c414640355797a478d614f405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4943/commits/be18346534184a21e5835cb38449528435896f51
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/x11/xorg/overrides.nix | 5 -----
- 1 file changed, 5 deletions(-)
+ pkgs/development/libraries/glib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index 3701bdc461f0..bb3be6e8b51f 100644
---- a/pkgs/servers/x11/xorg/overrides.nix
-+++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -221,11 +221,6 @@ in
+diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
+index 1dff672b3489..4749e2394b5e 100644
+--- a/pkgs/development/libraries/glib/default.nix
++++ b/pkgs/development/libraries/glib/default.nix
+@@ -40,7 +40,7 @@ let
+   '';
  
-   xf86videovmware = attrs: attrs // {
-     buildInputs =  attrs.buildInputs ++ [ args.mesa_drivers ]; # for libxatracker
--    patches = [( args.fetchpatch {
--      url = "http://cgit.freedesktop.org/xorg/driver/xf86-video-vmware/patch/"
--        + "?id=4664412d7a5266d2b392957406b34abc5db95e48";
--      sha256 = "1gix83f1is91iq1zd66nj4k72jm24jjjd9s9l0bzpzhgc8smqdk2";
--    })];
+   ver_maj = "2.42";
+-  ver_min = "1";
++  ver_min = "2";
+ in
+ 
+ stdenv.mkDerivation rec {
+@@ -48,7 +48,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/glib/${ver_maj}/${name}.tar.xz";
+-    sha256 = "16pqvikrps1fvwwqvk0qi4a13mfg7gw6w5qfhk7bhi8f51jhhgwg";
++    sha256 = "1nz7vb549gzkxcpmb7yj9dvg3k8kwwz2kr1aykysj46k5fyixk53";
    };
  
-   xf86videoqxl = attrs: attrs // {
+   patches = optional stdenv.isDarwin ./darwin-compilation.patch ++ optional doCheck ./skip-timer-test.patch;
