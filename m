@@ -1,40 +1,30 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/57] glib: maintenance update
-Date: Tue, 11 Nov 2014 13:00:06 +0000
-Message-ID: <4943.patch.be1834653418@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/57] trustedGrub: fix build by using older automake (again)
+Date: Tue, 11 Nov 2014 13:00:07 +0000
+Message-ID: <4943.patch.fefe6d698328@nixpkgs.nixlore.dev>
 In-Reply-To: <4943@nixpkgs.nixlore.dev>
 References: <4943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4943/commits/be18346534184a21e5835cb38449528435896f51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4943/commits/fefe6d69832861546a73fca9e9b011918601d76f
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/glib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
-index 1dff672b3489..4749e2394b5e 100644
---- a/pkgs/development/libraries/glib/default.nix
-+++ b/pkgs/development/libraries/glib/default.nix
-@@ -40,7 +40,7 @@ let
-   '';
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 70173068432e..4d847b56b3f2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1467,6 +1467,7 @@ let
  
-   ver_maj = "2.42";
--  ver_min = "1";
-+  ver_min = "2";
- in
- 
- stdenv.mkDerivation rec {
-@@ -48,7 +48,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/glib/${ver_maj}/${name}.tar.xz";
--    sha256 = "16pqvikrps1fvwwqvk0qi4a13mfg7gw6w5qfhk7bhi8f51jhhgwg";
-+    sha256 = "1nz7vb549gzkxcpmb7yj9dvg3k8kwwz2kr1aykysj46k5fyixk53";
+   trustedGrub = callPackage_i686 ../tools/misc/grub/trusted.nix {
+     buggyBiosCDSupport = config.grub.buggyBiosCDSupport or true;
++    automake = automake112x; # fails with 13 and 14
    };
  
-   patches = optional stdenv.isDarwin ./darwin-compilation.patch ++ optional doCheck ./skip-timer-test.patch;
+   grub2 = grub2_full;
