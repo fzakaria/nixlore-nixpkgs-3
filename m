@@ -1,37 +1,55 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/57] opencascade-6.5: maintenance update
-Date: Tue, 11 Nov 2014 13:00:25 +0000
-Message-ID: <4943.patch.33fbec14b643@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/57] clang-3.6: provide path to gcc on Linux
+Date: Tue, 11 Nov 2014 13:00:26 +0000
+Message-ID: <4943.patch.55cf0151424b@nixpkgs.nixlore.dev>
 In-Reply-To: <4943@nixpkgs.nixlore.dev>
 References: <4943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4943/commits/33fbec14b643b47a611e13c4d9bf3858c28568c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4943/commits/55cf0151424be6a2dba0eda5459ece0840472f1a
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They claim it's ABI-compatible.
----
- pkgs/development/libraries/opencascade/6.5.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+gcc contains core runtime bits that aren't available elsewhere for Linux.
 
-diff --git a/pkgs/development/libraries/opencascade/6.5.nix b/pkgs/development/libraries/opencascade/6.5.nix
-index a150f53bb860..b0ef9e83242a 100644
---- a/pkgs/development/libraries/opencascade/6.5.nix
-+++ b/pkgs/development/libraries/opencascade/6.5.nix
-@@ -2,10 +2,10 @@
- ftgl, freetype}:
+Refs #6449
+---
+ pkgs/development/compilers/llvm/3.6/clang.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/llvm/3.6/clang.nix b/pkgs/development/compilers/llvm/3.6/clang.nix
+index 49b75d7fe0d6..45ad74457122 100644
+--- a/pkgs/development/compilers/llvm/3.6/clang.nix
++++ b/pkgs/development/compilers/llvm/3.6/clang.nix
+@@ -1,6 +1,8 @@
+ { stdenv, fetch, cmake, libxml2, libedit, llvm, version, clang-tools-extra_src }:
  
- stdenv.mkDerivation rec {
--  name = "opencascade-6.5.4";
-+  name = "opencascade-6.5.5";
-   src = fetchurl {
--    url = http://files.opencascade.com/OCCT/OCC_6.5.4_release/OpenCASCADE654.tar.gz;
--    sha256 = "1di08mc0wly4cdi3rh9kj52bk0bfpyk6dy03c9yfnv04i7z03kmy";
-+    url = http://files.opencascade.com/OCCT/OCC_6.5.5_release/OpenCASCADE655.tgz;
-+    sha256 = "1dnik00adfh6dxvn9kgf35yjda8chbi05f71i9119idmmrcapipm";
-   };
+-stdenv.mkDerivation {
++let
++  gcc = if stdenv.cc.cc.isGNU or false then stdenv.cc.cc else stdenv.cc.cc.gcc;
++in stdenv.mkDerivation {
+   name = "clang-${version}";
  
-   buildInputs = [ mesa tcl tk file libXmu automake autoconf libtool qt4 ftgl freetype ];
+   unpackPhase = ''
+@@ -17,6 +19,8 @@ stdenv.mkDerivation {
+     "-DCMAKE_BUILD_TYPE=Release"
+     "-DCMAKE_CXX_FLAGS=-std=c++11"
+   ] ++
++  # Maybe with compiler-rt this won't be needed?
++  (stdenv.lib.optional stdenv.isLinux "-DGCC_INSTALL_PREFIX=${gcc}") ++
+   (stdenv.lib.optional (stdenv.cc.libc != null) "-DC_INCLUDE_DIRS=${stdenv.cc.libc}/include");
+ 
+   patches = [ ./clang-purity.patch ./clang-exports.patch ];
+@@ -36,6 +40,10 @@ stdenv.mkDerivation {
+ 
+   enableParallelBuilding = true;
+ 
++  passthru = stdenv.lib.optionalAttrs stdenv.isLinux {
++    inherit gcc;
++  };
++
+   meta = {
+     description = "A c, c++, objective-c, and objective-c++ frontend for the llvm compiler";
+     homepage    = http://llvm.org/;
