@@ -1,53 +1,63 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/57] paraview, vtk: fix build after mesa update
-Date: Tue, 11 Nov 2014 13:00:23 +0000
-Message-ID: <4943.patch.33153a216679@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/57] opencascade*: fix build after mesa update
+Date: Tue, 11 Nov 2014 13:00:24 +0000
+Message-ID: <4943.patch.0ea7d9b6f943@nixpkgs.nixlore.dev>
 In-Reply-To: <4943@nixpkgs.nixlore.dev>
 References: <4943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4943/commits/33153a216679f903478ad6a3a9a0b5aea489db91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4943/commits/0ea7d9b6f9437cc2db761967a782786453bc61ba
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/paraview/default.nix | 3 +++
- pkgs/development/libraries/vtk/default.nix      | 5 ++++-
- 2 files changed, 7 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/opencascade/6.5.nix     | 4 +++-
+ pkgs/development/libraries/opencascade/default.nix | 3 +++
+ pkgs/development/libraries/opencascade/oce.nix     | 3 +++
+ 3 files changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/graphics/paraview/default.nix b/pkgs/applications/graphics/paraview/default.nix
-index 40f8d441d7e9..0973893bbec8 100644
---- a/pkgs/applications/graphics/paraview/default.nix
-+++ b/pkgs/applications/graphics/paraview/default.nix
-@@ -29,6 +29,9 @@ stdenv.mkDerivation rec {
-     "-DPARAVIEW_INSTALL_DEVELOPMENT=ON"
-   ];
+diff --git a/pkgs/development/libraries/opencascade/6.5.nix b/pkgs/development/libraries/opencascade/6.5.nix
+index 7cc47a30eb70..a150f53bb860 100644
+--- a/pkgs/development/libraries/opencascade/6.5.nix
++++ b/pkgs/development/libraries/opencascade/6.5.nix
+@@ -20,7 +20,9 @@ stdenv.mkDerivation rec {
  
-+  # https://bugzilla.redhat.com/show_bug.cgi?id=1138466
+   # -fpermissive helps building opencascade, although gcc detects a flaw in the code
+   # and reports an error otherwise. Further versions may fix that.
+-  NIX_CFLAGS_COMPILE = "-fpermissive";
++  NIX_CFLAGS_COMPILE = "-fpermissive"
++  # https://bugs.freedesktop.org/show_bug.cgi?id=83631
++    + " -DGLX_GLXEXT_LEGACY";
+ 
+   configureFlags = [ "--with-tcl=${tcl}/lib" "--with-tk=${tk}/lib" "--with-qt=${qt4}" "--with-ftgl=${ftgl}" "--with-freetype=${freetype}" ];
+ 
+diff --git a/pkgs/development/libraries/opencascade/default.nix b/pkgs/development/libraries/opencascade/default.nix
+index 1ce38ab7b3cf..ec15d9d631e6 100644
+--- a/pkgs/development/libraries/opencascade/default.nix
++++ b/pkgs/development/libraries/opencascade/default.nix
+@@ -14,6 +14,9 @@ stdenv.mkDerivation rec {
+     cmakeFlags="$cmakeFlags -DINSTALL_DIR=$out -D3RDPARTY_TCL_DIR=${tcl} -D3RDPARTY_FREETYPE_DIR=${freetype}"
+   '';
+ 
++  # https://bugs.freedesktop.org/show_bug.cgi?id=83631
++  NIX_CFLAGS_COMPILE = "-DGLX_GLXEXT_LEGACY";
++
+   postInstall = ''
+     mv $out/inc $out/include
+     mkdir -p $out/share/doc/${name}
+diff --git a/pkgs/development/libraries/opencascade/oce.nix b/pkgs/development/libraries/opencascade/oce.nix
+index 480664a0d4d3..4988ee6ef240 100644
+--- a/pkgs/development/libraries/opencascade/oce.nix
++++ b/pkgs/development/libraries/opencascade/oce.nix
+@@ -14,6 +14,9 @@ stdenv.mkDerivation rec {
+     cmakeFlags="$cmakeFlags -DOCE_INSTALL_PREFIX=$out"
+   '';
+ 
++  # https://bugs.freedesktop.org/show_bug.cgi?id=83631
 +  NIX_CFLAGS_COMPILE = "-DGLX_GLXEXT_LEGACY";
 +
    enableParallelBuilding = true;
  
-   buildInputs = [ cmake qt4 hdf5 mpich2 python libxml2 mesa libXt ];
-diff --git a/pkgs/development/libraries/vtk/default.nix b/pkgs/development/libraries/vtk/default.nix
-index 62fce3c1d2d3..59063645232d 100644
---- a/pkgs/development/libraries/vtk/default.nix
-+++ b/pkgs/development/libraries/vtk/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, cmake, mesa, libX11, xproto, libXt
-+{ stdenv, fetchurl, fetchpatch, cmake, mesa, libX11, xproto, libXt
- , qtLib ? null }:
- 
- with stdenv.lib;
-@@ -17,6 +17,9 @@ stdenv.mkDerivation rec {
-     sha256 = "1fxxgsa7967gdphkl07lbfr6dcbq9a72z5kynlklxn7hyp0l18pi";
-   };
- 
-+  # https://bugzilla.redhat.com/show_bug.cgi?id=1138466
-+  postPatch = "sed '/^#define GL_GLEXT_LEGACY/d' -i ./Rendering/vtkOpenGL.h";
-+
-   buildInputs = [ cmake mesa libX11 xproto libXt ]
-     ++ optional (qtLib != null) qtLib;
- 
+   meta = {
