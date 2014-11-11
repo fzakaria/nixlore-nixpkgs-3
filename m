@@ -1,45 +1,36 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/57] haskell-generic-builder.nix: don't add lib64 directories to the search path
-Date: Tue, 11 Nov 2014 12:59:59 +0000
-Message-ID: <4943.patch.5ea3b3e36ff6@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/57] haskell-generic-builder: set LOCALE_ARCHIVE only on Linux
+Date: Tue, 11 Nov 2014 13:00:00 +0000
+Message-ID: <4943.patch.d732039ecc95@nixpkgs.nixlore.dev>
 In-Reply-To: <4943@nixpkgs.nixlore.dev>
 References: <4943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4943/commits/5ea3b3e36ff69925ffd07e5c885d45c606a5f17e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4943/commits/d732039ecc95aaaf4126a33e76b58e592ebb67d1
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Packages that provide 32 and 64-bit libraries in the same store path are rare
-and usually require manual overrides anyway. It seems pointless to try and
-guess proper settings for them. The effect is that we'll end up with bogus
-settings that take more effort to correct that it takes to configure proper
-settings in the first place. Point in case: haskell-cuda and it's configuration
-for "cudatools".
-
-Fixes https://github.com/NixOS/nixpkgs/issues/6564.
 ---
- pkgs/development/haskell-modules/generic-builder.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ pkgs/development/haskell-modules/generic-builder.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index 03535f90b795..509cc0586485 100644
+index 509cc0586485..da07af21c776 100644
 --- a/pkgs/development/haskell-modules/generic-builder.nix
 +++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -147,11 +147,9 @@ stdenv.mkDerivation ({
-       if [ -d "$p/include" ]; then
-         configureFlags+=" --extra-include-dirs=$p/include"
-       fi
--      for d in lib{,64}; do
--        if [ -d "$p/$d" ]; then
--          configureFlags+=" --extra-lib-dirs=$p/$d"
--        fi
--      done
-+      if [ -d "$p/lib" ]; then
-+        configureFlags+=" --extra-lib-dirs=$p/lib"
-+      fi
-     done
-     ghc-pkg --${packageDbFlag}="$packageConfDir" recache
+@@ -120,7 +120,6 @@ stdenv.mkDerivation ({
+   propagatedNativeBuildInputs = optionals hasActiveLibrary propagatedBuildInputs;
  
+   LANG = "en_US.UTF-8";         # GHC needs the locale configured during the Haddock phase.
+-  LOCALE_ARCHIVE = optionalString stdenv.isLinux "${glibcLocales}/lib/locale/locale-archive";
+ 
+   setupCompilerEnvironmentPhase = ''
+     runHook preSetupCompilerEnvironment
+@@ -296,4 +295,5 @@ stdenv.mkDerivation ({
+ // optionalAttrs (postInstall != "")    { inherit postInstall; }
+ // optionalAttrs (preFixup != "")       { inherit preFixup; }
+ // optionalAttrs (postFixup != "")      { inherit postFixup; }
++// optionalAttrs (stdenv.isLinux)       { LOCALE_ARCHIVE = "${glibcLocales}/lib/locale/locale-archive"; }
+ )
