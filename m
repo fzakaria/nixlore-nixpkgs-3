@@ -1,36 +1,34 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/57] gtk2: small maintenance update
-Date: Tue, 11 Nov 2014 13:00:04 +0000
-Message-ID: <4943.patch.c01dd4ab57c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/57] xf86-video-vmware: drop patch included in update
+Date: Tue, 11 Nov 2014 13:00:05 +0000
+Message-ID: <4943.patch.90979e6aa4a7@nixpkgs.nixlore.dev>
 In-Reply-To: <4943@nixpkgs.nixlore.dev>
 References: <4943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4943/commits/c01dd4ab57c82dacee742c0d49bf676df4d97eb1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4943/commits/90979e6aa4a7663c414640355797a478d614f405
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gtk+/2.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/x11/xorg/overrides.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/gtk+/2.x.nix b/pkgs/development/libraries/gtk+/2.x.nix
-index b95de7105be4..c4dec6c2e1e2 100644
---- a/pkgs/development/libraries/gtk+/2.x.nix
-+++ b/pkgs/development/libraries/gtk+/2.x.nix
-@@ -8,11 +8,11 @@ assert xineramaSupport -> xlibs.libXinerama != null;
- assert cupsSupport -> cups != null;
+diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+index 3701bdc461f0..bb3be6e8b51f 100644
+--- a/pkgs/servers/x11/xorg/overrides.nix
++++ b/pkgs/servers/x11/xorg/overrides.nix
+@@ -221,11 +221,6 @@ in
  
- stdenv.mkDerivation rec {
--  name = "gtk+-2.24.25";
-+  name = "gtk+-2.24.26";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gtk+/2.24/${name}.tar.xz";
--    sha256 = "38af1020cb8ff3d10dda2c8807f11e92af9d2fa4045de61c62eedb7fbc7ea5b3";
-+    sha256 = "d84fc0f1e3cd99e8b9ec756e754f42653940638579a8f28d0eabffc37018d133";
+   xf86videovmware = attrs: attrs // {
+     buildInputs =  attrs.buildInputs ++ [ args.mesa_drivers ]; # for libxatracker
+-    patches = [( args.fetchpatch {
+-      url = "http://cgit.freedesktop.org/xorg/driver/xf86-video-vmware/patch/"
+-        + "?id=4664412d7a5266d2b392957406b34abc5db95e48";
+-      sha256 = "1gix83f1is91iq1zd66nj4k72jm24jjjd9s9l0bzpzhgc8smqdk2";
+-    })];
    };
  
-   enableParallelBuilding = true;
+   xf86videoqxl = attrs: attrs // {
