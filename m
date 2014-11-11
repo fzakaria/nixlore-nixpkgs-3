@@ -1,36 +1,16 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "rushmorem" <rushmorem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Autoexpect can't find package Expect
-Date: Tue, 11 Nov 2014 11:13:45 +0000
-Message-ID: <4935@nixpkgs.nixlore.dev>
+Subject: Flashrom package contains no binaries
+Date: Tue, 11 Nov 2014 11:27:07 +0000
+Message-ID: <4936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4935
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4936
+X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Invoking `autoexpect` is producing the following error message:
-
-```
-can't find package Expect
-    while executing
-"package require Expect"
-    (file "/run/current-system/sw/bin/autoexpect" line 6)
-```
-
-`autoexpect` is part of the package `expect` so it's just failing to locate it.
-
-I'm running on NixOS Unstable.
-
-```
-NAME=NixOS
-ID=nixos
-VERSION="14.11pre52020.7bc3005 (Caterpillar)"
-VERSION_ID="14.11pre52020.7bc3005"
-PRETTY_NAME="NixOS 14.11pre52020.7bc3005 (Caterpillar)"
-HOME_URL="http://nixos.org/"
-```
+The package [flashrom](http://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.flashrom.x86_64-linux) has no binaries or any files at all as you can see in the [contents of it's latest build](http://hydra.nixos.org/build/16754155/contents/1).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/4935
+GitHub: https://github.com/NixOS/nixpkgs/issues/4936
