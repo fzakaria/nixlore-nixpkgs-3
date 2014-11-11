@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document passthru
-Date: Tue, 11 Nov 2014 12:45:55 +0000
-Message-ID: <4931.c62541789@nixpkgs.nixlore.dev>
-In-Reply-To: <4931@nixpkgs.nixlore.dev>
-References: <4931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] new package: ndn-cxx
+Date: Tue, 11 Nov 2014 12:46:50 +0000
+Message-ID: <4933.merged.1415710010@nixpkgs.nixlore.dev>
+In-Reply-To: <4933@nixpkgs.nixlore.dev>
+References: <4933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4931#issuecomment-62541789
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4933
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1:
+Merged into master as 0e309af732e12b23da0b36c66dbf5d7c1263e3b7.
