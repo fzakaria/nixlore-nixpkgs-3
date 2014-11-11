@@ -1,15 +1,20 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernel: enable CONFIG_RTC_SYSTOHC
-Date: Tue, 11 Nov 2014 12:49:06 +0000
-Message-ID: <4939.c62542125@nixpkgs.nixlore.dev>
-In-Reply-To: <4939@nixpkgs.nixlore.dev>
-References: <4939@nixpkgs.nixlore.dev>
+Subject: New Linux CVE
+Date: Tue, 11 Nov 2014 12:54:01 +0000
+Message-ID: <4942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4939#issuecomment-62542125
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4942
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It keeps your hardware clock up-to-date without needing a cron job? (Note that it's enables by default in most kernel versions anyway, as far as I know.)
+There are several new CVE, I list just a couple:
+- http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2014-8559 , through 3.17.2
+- http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2014-8481 , before 3.18-rc2
+
+Should update to 3.17.3 as soon as it gets released with the fixes. It's not the default kernel but I know some people is using it.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/4942
