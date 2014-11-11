@@ -1,16 +1,15 @@
-From: "christianlask" <christianlask@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stumpwm: update and refactoring
-Date: Tue, 11 Nov 2014 12:40:57 +0000
-Message-ID: <4387.c62541344@nixpkgs.nixlore.dev>
-In-Reply-To: <4387@nixpkgs.nixlore.dev>
-References: <4387@nixpkgs.nixlore.dev>
+Subject: Re: Bump "npm" to 2.1.4
+Date: Tue, 11 Nov 2014 21:25:19 +0000
+Message-ID: <4454.c62623793@nixpkgs.nixlore.dev>
+In-Reply-To: <4454@nixpkgs.nixlore.dev>
+References: <4454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4387#issuecomment-62541344
-X-GitHub-Login: christianlask
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4454#issuecomment-62623793
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@7c6f434c 
-stumpwm release 0.9.9 has been tagged. Do you still want to help me out with packaging `clx-truetype`? It would be needed for the new `stumpwm-contrib` modules.
+It seems that npm is already at version 2.1.7 in master. See c419b193a2f663572ded292035c5cdc05b85b37d and 8efce598ff5d82a2632dee7878f9a7a137b7d10c
