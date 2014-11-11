@@ -1,80 +1,96 @@
-From: "James Cook" <james.cook@utoronto.ca>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/57] graphviz: Patch to fix CVE-2014-9157 (close #6640)
-Date: Tue, 11 Nov 2014 13:00:14 +0000
-Message-ID: <4943.patch.91fa9b27d57c@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/57] more build fixups concerning automake defaults
+Date: Tue, 11 Nov 2014 13:00:15 +0000
+Message-ID: <4943.patch.856d1ff27f0c@nixpkgs.nixlore.dev>
 In-Reply-To: <4943@nixpkgs.nixlore.dev>
 References: <4943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4943/commits/91fa9b27d57c58d9a7be9b5d49dcb4e767e4c109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4943/commits/856d1ff27f0ca573d9fc26cab6e64a6c659985ca
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../graphics/graphviz/cve-2014-9157.patch     | 24 +++++++++++++++++++
- pkgs/tools/graphics/graphviz/default.nix      | 11 +++++++--
- 2 files changed, 33 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/tools/graphics/graphviz/cve-2014-9157.patch
+ pkgs/tools/security/gnupg/21.nix |  4 ++--
+ pkgs/top-level/all-packages.nix  | 17 +++++++++++++----
+ 2 files changed, 15 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/tools/graphics/graphviz/cve-2014-9157.patch b/pkgs/tools/graphics/graphviz/cve-2014-9157.patch
-new file mode 100644
-index 000000000000..66ce496ca748
---- /dev/null
-+++ b/pkgs/tools/graphics/graphviz/cve-2014-9157.patch
-@@ -0,0 +1,24 @@
-+From https://lists.debian.org/debian-qa-packages/2014/12/msg00048.html , which
-+seems to come from Ubuntu.
-+
-+Subject: Fix format string vulnerability (CVE-2014-9157) in yyerror() routine
-+Origin: https://github.com/ellson/graphviz/commit/99eda421f7ddc27b14e4ac1d2126e5fe41719081
-+Author: Emden R. Gansner
-+
-+---
-+ lib/cgraph/scan.l |    2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+Index: b/lib/cgraph/scan.l
-+===================================================================
-+--- a/lib/cgraph/scan.l
-++++ b/lib/cgraph/scan.l
-+@@ -225,7 +225,7 @@
-+ 	agxbput (&xb, buf);
-+ 	agxbput (&xb, yytext);
-+ 	agxbput (&xb,"'\n");
-+-	agerr(AGERR,agxbuse(&xb));
-++	agerr(AGERR, "%s", agxbuse(&xb));
-+ 	agxbfree(&xb);
-+ }
-+ /* must be here to see flex's macro defns */
-diff --git a/pkgs/tools/graphics/graphviz/default.nix b/pkgs/tools/graphics/graphviz/default.nix
-index 31945c9f232c..2fcea02519a5 100644
---- a/pkgs/tools/graphics/graphviz/default.nix
-+++ b/pkgs/tools/graphics/graphviz/default.nix
-@@ -1,5 +1,6 @@
- { stdenv, fetchurl, pkgconfig, libpng, libjpeg, expat, libXaw
- , yacc, libtool, fontconfig, pango, gd, xlibs, gts, libdevil, gettext, cairo
-+, flex
+diff --git a/pkgs/tools/security/gnupg/21.nix b/pkgs/tools/security/gnupg/21.nix
+index b9f212de26b1..c79414a64568 100644
+--- a/pkgs/tools/security/gnupg/21.nix
++++ b/pkgs/tools/security/gnupg/21.nix
+@@ -1,6 +1,6 @@
+ { fetchurl, stdenv, pkgconfig, libgcrypt, libassuan, libksba, npth
+ , readline ? null, libusb ? null, gnutls ? null, adns ? null, openldap ? null
+-, zlib ? null, bzip2 ? null, pinentry ? null, autoreconfHook, gettext
++, zlib ? null, bzip2 ? null, pinentry ? null, autoreconfHook, texinfo, gettext
  }:
  
- stdenv.mkDerivation rec {
-@@ -11,10 +12,16 @@ stdenv.mkDerivation rec {
-     sha256 = "17l5czpvv5ilmg17frg0w4qwf89jzh2aglm9fgx0l0aakn6j7al1";
+ with stdenv.lib;
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     pkgconfig libgcrypt libassuan libksba npth
+     readline libusb gnutls adns openldap zlib bzip2
+-    autoreconfHook gettext
++    autoreconfHook texinfo gettext
+   ];
+ 
+   configureFlags =
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9f20f2d2389a..7c4a3e30387d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1469,6 +1469,7 @@ let
+ 
+   grub = callPackage_i686 ../tools/misc/grub {
+     buggyBiosCDSupport = config.grub.buggyBiosCDSupport or true;
++    automake = automake112x; # fails with 13 and 14
    };
  
--  patches = [ ./0001-vimdot-lookup-vim-in-PATH.patch ];
-+  patches =
-+    [ ./0001-vimdot-lookup-vim-in-PATH.patch
-+    
-+      # NOTE: Once this patch is removed, flex can probably be removed from
-+      # buildInputs.
-+      ./cve-2014-9157.patch
-+    ];
+   trustedGrub = callPackage_i686 ../tools/misc/grub/trusted.nix {
+@@ -2212,7 +2213,9 @@ let
  
-   buildInputs =
--    [ pkgconfig libpng libjpeg expat yacc libtool fontconfig gd gts libdevil
-+    [ pkgconfig libpng libjpeg expat yacc libtool fontconfig gd gts libdevil flex
-     ] ++ stdenv.lib.optionals (xlibs != null) [ xlibs.xlibs xlibs.libXrender pango libXaw ]
-     ++ stdenv.lib.optional (stdenv.system == "x86_64-darwin") gettext;
+   panomatic = callPackage ../tools/graphics/panomatic { };
  
+-  par2cmdline = callPackage ../tools/networking/par2cmdline { };
++  par2cmdline = callPackage ../tools/networking/par2cmdline {
++    automake = automake112x; # fails with 14
++  };
+ 
+   parallel = callPackage ../tools/misc/parallel { };
+ 
+@@ -2333,7 +2336,9 @@ let
+ 
+   ponysay = callPackage ../tools/misc/ponysay { };
+ 
+-  povray = callPackage ../tools/graphics/povray { };
++  povray = callPackage ../tools/graphics/povray {
++    automake = automake113x; # fails with 14
++  };
+ 
+   ppl = callPackage ../development/libraries/ppl { };
+ 
+@@ -6037,7 +6042,9 @@ let
+ 
+   libassuan = callPackage ../development/libraries/libassuan { };
+ 
+-  libassuan2_1 = callPackage ../development/libraries/libassuan/git.nix { };
++  libassuan2_1 = callPackage ../development/libraries/libassuan/git.nix {
++    automake = automake112x; # fails with 13 and 14
++  };
+ 
+   libatomic_ops = callPackage ../development/libraries/libatomic_ops {};
+ 
+@@ -6632,7 +6639,9 @@ let
+ 
+   libunwindNative = callPackage ../development/libraries/libunwind/native.nix {};
+ 
+-  libuvVersions = recurseIntoAttrs (callPackage ../development/libraries/libuv { });
++  libuvVersions = recurseIntoAttrs (callPackage ../development/libraries/libuv {
++    automake = automake113x; # fails with 14
++  });
+ 
+   libv4l = lowPrio (v4l_utils.override {
+     withQt4 = false;
