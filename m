@@ -1,48 +1,32 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/57] ghc: re-instate code that configures statically linked builds by default
-Date: Tue, 11 Nov 2014 12:59:55 +0000
-Message-ID: <4943.patch.b8bf8e502c21@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/57] haskell-generic-builder: consistently use $TMPDIR to refer to the designated place for temporary files
+Date: Tue, 11 Nov 2014 12:59:56 +0000
+Message-ID: <4943.patch.d3dd218bc2d6@nixpkgs.nixlore.dev>
 In-Reply-To: <4943@nixpkgs.nixlore.dev>
 References: <4943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4943/commits/b8bf8e502c21f24d7a52fe83171d65d8272f4fd5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4943/commits/d3dd218bc2d6bfea1c9365f49b0e78802a249b8a
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The compiler should not expect to have dynamic versions of all libraries
-available, because that configuration doesn't play along nicely with statically
-linked libraries.
-
-Fixes https://github.com/NixOS/nixpkgs/issues/6399.
+Resolves https://github.com/NixOS/nixpkgs/issues/6525.
 ---
- pkgs/development/compilers/ghc/7.8.4.nix | 1 +
- pkgs/development/compilers/ghc/head.nix  | 1 +
- 2 files changed, 2 insertions(+)
+ pkgs/development/haskell-modules/generic-builder.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/ghc/7.8.4.nix b/pkgs/development/compilers/ghc/7.8.4.nix
-index e9e1e1eafd03..c4000fc86c25 100644
---- a/pkgs/development/compilers/ghc/7.8.4.nix
-+++ b/pkgs/development/compilers/ghc/7.8.4.nix
-@@ -18,6 +18,7 @@ stdenv.mkDerivation rec {
-     libraries/integer-gmp_CONFIGURE_OPTS += --configure-option=--with-gmp-includes="${gmp}/include"
-     libraries/terminfo_CONFIGURE_OPTS += --configure-option=--with-curses-includes="${ncurses}/include"
-     libraries/terminfo_CONFIGURE_OPTS += --configure-option=--with-curses-libraries="${ncurses}/lib"
-+    DYNAMIC_BY_DEFAULT = NO
-     ${stdenv.lib.optionalString stdenv.isDarwin ''
-       libraries/base_CONFIGURE_OPTS += --configure-option=--with-iconv-includes="${libiconv}/include"
-       libraries/base_CONFIGURE_OPTS += --configure-option=--with-iconv-libraries="${libiconv}/lib"
-diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
-index 0363855977f7..4cde21dbcc2a 100644
---- a/pkgs/development/compilers/ghc/head.nix
-+++ b/pkgs/development/compilers/ghc/head.nix
-@@ -7,6 +7,7 @@ let
-     libraries/integer-gmp_CONFIGURE_OPTS += --configure-option=--with-gmp-includes="${gmp}/include"
-     libraries/terminfo_CONFIGURE_OPTS += --configure-option=--with-curses-includes="${ncurses}/include"
-     libraries/terminfo_CONFIGURE_OPTS += --configure-option=--with-curses-libraries="${ncurses}/lib"
-+    DYNAMIC_BY_DEFAULT = NO
-     ${stdenv.lib.optionalString stdenv.isDarwin ''
-       libraries/base_CONFIGURE_OPTS += --configure-option=--with-iconv-includes="${libiconv}/include"
-       libraries/base_CONFIGURE_OPTS += --configure-option=--with-iconv-libraries="${libiconv}/lib"
+diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+index 8e730fd37f03..03535f90b795 100644
+--- a/pkgs/development/haskell-modules/generic-builder.nix
++++ b/pkgs/development/haskell-modules/generic-builder.nix
+@@ -129,7 +129,7 @@ stdenv.mkDerivation ({
+     export PATH="${ghc}/bin:$PATH"
+     ${optionalString (hasActiveLibrary && hyperlinkSource) "export PATH=${hscolour}/bin:$PATH"}
+ 
+-    packageConfDir="$TMP/package.conf.d"
++    packageConfDir="$TMPDIR/package.conf.d"
+     mkdir -p $packageConfDir
+ 
+     setupCompileFlags="${concatStringsSep " " setupCompileFlags}"
