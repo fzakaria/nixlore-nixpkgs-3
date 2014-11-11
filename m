@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Use libusb-compat instead of unmaintained libusb
-Date: Tue, 11 Nov 2014 15:03:47 +0000
-Message-ID: <4945.c62558955@nixpkgs.nixlore.dev>
-In-Reply-To: <4945@nixpkgs.nixlore.dev>
-References: <4945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Allow leiningen to build on darwin
+Date: Tue, 11 Nov 2014 15:08:36 +0000
+Message-ID: <4944.c62559663@nixpkgs.nixlore.dev>
+In-Reply-To: <4944@nixpkgs.nixlore.dev>
+References: <4944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4945#issuecomment-62558955
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4944#issuecomment-62559663
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-+1
+If you say it builds... :wink:
