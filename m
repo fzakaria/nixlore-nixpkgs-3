@@ -1,15 +1,15 @@
-From: "dysinger" <dysinger@users.noreply.github.com>
+From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] purescript-0.6.0.2
-Date: Tue, 11 Nov 2014 19:13:43 +0000
-Message-ID: <4948.c62600159@nixpkgs.nixlore.dev>
-In-Reply-To: <4948@nixpkgs.nixlore.dev>
-References: <4948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add Lightum package: MacBook light sensor daemon
+Date: Tue, 11 Nov 2014 19:54:59 +0000
+Message-ID: <4946.merged.1415735699@nixpkgs.nixlore.dev>
+In-Reply-To: <4946@nixpkgs.nixlore.dev>
+References: <4946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4948#issuecomment-62600159
-X-GitHub-Login: dysinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4946
+X-GitHub-Login: cillianderoiste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yay
+Merged into master as d12d84bf78960e4d16a9ae339796b84135ca30be.
