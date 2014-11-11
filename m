@@ -1,39 +1,67 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/57] grep: update
-Date: Tue, 11 Nov 2014 12:59:44 +0000
-Message-ID: <4943.patch.e8288a7e2e52@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/57] libtool: update
+Date: Tue, 11 Nov 2014 12:59:45 +0000
+Message-ID: <4943.patch.ff1a5a25282c@nixpkgs.nixlore.dev>
 In-Reply-To: <4943@nixpkgs.nixlore.dev>
 References: <4943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4943/commits/e8288a7e2e52ee3726388c3a536922f57a3e5624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4943/commits/ff1a5a25282c11ea6debfb0ac03ce81632b43c0b
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The 2.21 update fixes NixOS/nix#464.
+I see nothing dangerous in NEWS.
+Also refactored the expression.
 ---
- pkgs/tools/text/gnugrep/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../tools/misc/libtool/libtool2.nix           | 22 +++++++++----------
+ 1 file changed, 10 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/tools/text/gnugrep/default.nix b/pkgs/tools/text/gnugrep/default.nix
-index 0380d2d2467b..e0dcd4eadf94 100644
---- a/pkgs/tools/text/gnugrep/default.nix
-+++ b/pkgs/tools/text/gnugrep/default.nix
-@@ -1,13 +1,13 @@
- { stdenv, fetchurl, pcre, libiconv }:
+diff --git a/pkgs/development/tools/misc/libtool/libtool2.nix b/pkgs/development/tools/misc/libtool/libtool2.nix
+index d0cc086a9a6a..443915d71e90 100644
+--- a/pkgs/development/tools/misc/libtool/libtool2.nix
++++ b/pkgs/development/tools/misc/libtool/libtool2.nix
+@@ -1,14 +1,15 @@
+-{ stdenv, fetchurl, m4, perl, lzma }:
++{ stdenv, fetchurl, m4, perl, help2man }:
  
--let version = "2.20"; in
-+let version = "2.21"; in
- 
- stdenv.mkDerivation {
-   name = "gnugrep-${version}";
+-stdenv.mkDerivation (rec {
+-  name = "libtool-2.4.2";
++stdenv.mkDerivation rec {
++  name = "libtool-2.4.5";
  
    src = fetchurl {
-     url = "mirror://gnu/grep/grep-${version}.tar.xz";
--    sha256 = "0rcs0spsxdmh6yz8y4frkqp6f5iw19mdbdl9s2v6956hq0mlbbzh";
-+    sha256 = "1pp5n15qwxrw1pibwjhhgsibyv5cafhamf8lwzjygs6y00fa2i2j";
+     url = "mirror://gnu/libtool/${name}.tar.gz";
+-    sha256 = "0649qfpzkswgcj9vqkkr9rn4nlcx80faxpyqscy2k1x9c94f93dk";
++    sha256 = "11v9gl8ancavx7179n6zk4k8hwa0zl4wz4w9z3mffk71gnfb972h";
    };
  
-   buildInputs = [ pcre libiconv ];
+-  nativeBuildInputs = [ lzma m4 perl ];
++  propagatedNativeBuildInputs = [ m4 ];
++  nativeBuildInputs = [ perl help2man ];
+ 
+   # Don't fixup "#! /bin/sh" in Libtool, otherwise it will use the
+   # "fixed" path in generated files!
+@@ -18,6 +19,10 @@ stdenv.mkDerivation (rec {
+   # leads to the failure of a number of tests.
+   doCheck = false;
+ 
++  # Don't run the native `strip' when cross-compiling.  This breaks at least
++  # with `.a' files for MinGW.
++  dontStrip = stdenv ? cross;
++
+   meta = {
+     description = "GNU Libtool, a generic library support script";
+ 
+@@ -39,10 +44,3 @@ stdenv.mkDerivation (rec {
+   };
+ }
+ 
+-//
+-
+-# Don't run the native `strip' when cross-compiling.  This breaks at least
+-# with `.a' files for MinGW.
+-(if (stdenv ? cross)
+- then { dontStrip = true; }
+- else { }))
