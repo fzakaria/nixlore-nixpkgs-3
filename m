@@ -1,57 +1,44 @@
-From: "Benjamin Saunders" <ben.e.saunders@gmail.com>
+From: "koral" <koral@mailoo.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/57] Add LLVM 3.6 to all-packages
-Date: Tue, 11 Nov 2014 13:00:19 +0000
-Message-ID: <4943.patch.de89820f69c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/57] git: 2.3.0 -> 2.3.1
+Date: Tue, 11 Nov 2014 13:00:20 +0000
+Message-ID: <4943.patch.36c1a8a6c7b9@nixpkgs.nixlore.dev>
 In-Reply-To: <4943@nixpkgs.nixlore.dev>
 References: <4943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4943/commits/de89820f69c0d8ed076d9fbd2b79dda90a41e71e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4943/commits/36c1a8a6c7b9fd137f4428dc802978cbc765bdd9
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ .../version-management/git-and-tools/git/default.nix       | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5e9f9247b07a..cefe8cbb26c7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3197,6 +3197,7 @@ let
+diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
+index d31edb04bbe3..310fcbc92e6a 100644
+--- a/pkgs/applications/version-management/git-and-tools/git/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
+@@ -9,11 +9,8 @@
+ }:
  
-   clang = wrapCC llvmPackages.clang;
+ let
+-
+-  version = "2.3.0";
+-
++  version = "2.3.1";
+   svn = subversionClient.override { perlBindings = true; };
+-
+ in
  
-+  clang_36 = wrapCC llvmPackages_36.clang;
-   clang_35 = wrapCC llvmPackages_35.clang;
-   clang_34 = wrapCC llvmPackages_34.clang;
-   clang_33 = wrapCC (clangUnwrapped llvm_33 ../development/compilers/llvm/3.3/clang.nix);
-@@ -3727,12 +3728,14 @@ let
+ stdenv.mkDerivation {
+@@ -21,7 +18,7 @@ stdenv.mkDerivation {
  
-   llvm = llvmPackages.llvm;
- 
-+  llvm_36 = llvmPackages_36.llvm;
-+  llvm_35 = llvmPackages_35.llvm;
-   llvm_34 = llvmPackages_34.llvm;
-   llvm_33 = llvm_v ../development/compilers/llvm/3.3/llvm.nix;
- 
-   llvm_v = path: callPackage path { };
- 
--  llvmPackages = llvmPackages_35;
-+  llvmPackages = llvmPackages_36;
- 
-   llvmPackages_34 = recurseIntoAttrs (import ../development/compilers/llvm/3.4 {
-     inherit stdenv newScope fetchurl;
-@@ -3744,6 +3747,10 @@ let
-     inherit pkgs stdenv newScope fetchurl isl;
+   src = fetchurl {
+     url = "https://www.kernel.org/pub/software/scm/git/git-${version}.tar.xz";
+-    sha256 = "1jhagfsmn9as6bss0c6zppw0iydcalgmadyywz7kdxbdsqa3mcll";
++    sha256 = "1dwqqi3hynf4q8fnlkpvqp3qi5b2fra6gxc03ns3w53n2l2lpk0s";
    };
  
-+  llvmPackages_36 = import ../development/compilers/llvm/3.6 {
-+    inherit pkgs stdenv newScope fetchurl isl;
-+  };
-+
-   manticore = callPackage ../development/compilers/manticore { };
- 
-   mentorToolchains = recurseIntoAttrs (
+   patches = [
