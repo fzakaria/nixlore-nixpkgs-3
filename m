@@ -1,31 +1,25 @@
-From: "Alexander Flatter" <flatter@fastmail.fm>
+From: "aflatter" <aflatter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Allow leiningen to build on darwin
-Date: Tue, 11 Nov 2014 14:45:50 +0000
-Message-ID: <4944.patch.064f10ba3c3d@nixpkgs.nixlore.dev>
-In-Reply-To: <4944@nixpkgs.nixlore.dev>
-References: <4944@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Use libusb-compat instead of unmaintained libusb
+Date: Tue, 11 Nov 2014 14:51:19 +0000
+Message-ID: <4945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4944/commits/064f10ba3c3d17f4d3c28862c42fe4ed935cd7ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4945
 X-GitHub-Login: aflatter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/leiningen/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I had problems building libusb on OS X Yosemite. `libusb-0.1` has not been updated for years, but there's a compatibility layer called `libusb-compat` that wraps around `libusb-1.0`.
 
-diff --git a/pkgs/development/tools/build-managers/leiningen/default.nix b/pkgs/development/tools/build-managers/leiningen/default.nix
-index 7a7755ab2b04..5f3a032051b1 100644
---- a/pkgs/development/tools/build-managers/leiningen/default.nix
-+++ b/pkgs/development/tools/build-managers/leiningen/default.nix
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
-     homepage = http://leiningen.org/;
-     description = "Project automation for Clojure";
-     license = stdenv.lib.licenses.epl10;
--    platforms = stdenv.lib.platforms.linux;
-+    platforms = stdenv.lib.platforms.linux ++ stdenv.lib.platforms.darwin;
-     maintainers = with stdenv.lib.maintainers; [ the-kenny ];
-   };
- }
+```
+ libusb-compat-0.1 is a replacement for libusb-0.1. However, instead of being an actual implementation, libusb-0.1 is more of a compatibility layer (or wrapper) which just converts libusb-0.1 calls into their libusb-1.0 equivalents.
+
+It aims to look, feel and behave exactly like libusb-0.1. As it is a replacement, you cannot install it alongside libusb-0.1 on the same system.
+
+As the compatibility layer implements the exact same ABI and API, no modifications to existing libusb-0.1-based applications are needed. You do not even have to recompile them. This compatibility layer is a drop-in replacement. 
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4945
+base-commit: f9fddf1e78e48f1810a1ac60431adc17ffc62700
