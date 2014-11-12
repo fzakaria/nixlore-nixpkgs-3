@@ -1,15 +1,15 @@
-From: "flazz" <flazz@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jq-1.4:
-Date: Tue, 11 Nov 2014 17:51:13 +0000
-Message-ID: <4052.c62587153@nixpkgs.nixlore.dev>
-In-Reply-To: <4052@nixpkgs.nixlore.dev>
-References: <4052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/network-interfaces: Implement the ability to add arbitrary routes
+Date: Wed, 12 Nov 2014 21:03:51 +0000
+Message-ID: <3929.c62793017@nixpkgs.nixlore.dev>
+In-Reply-To: <3929@nixpkgs.nixlore.dev>
+References: <3929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4052#issuecomment-62587153
-X-GitHub-Login: flazz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3929#issuecomment-62793017
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My problem was that the existing jq isn't/wasn't enabled for darwin.
+What is the state of networkd conversion?
