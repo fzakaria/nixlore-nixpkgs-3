@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS cross-compile support
-Date: Wed, 12 Nov 2014 18:33:08 +0000
-Message-ID: <4963.c62767418@nixpkgs.nixlore.dev>
-In-Reply-To: <4963@nixpkgs.nixlore.dev>
-References: <4963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs: add xsnow
+Date: Wed, 12 Nov 2014 18:40:14 +0000
+Message-ID: <4962.merged.1415817614@nixpkgs.nixlore.dev>
+In-Reply-To: <4962@nixpkgs.nixlore.dev>
+References: <4962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4963#issuecomment-62767418
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4962
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I know no details, but this mostly sounds to me only as tweaking parameters and `$NIX_PATH` for nixos-rebuild. IMHO, for the actual building process it doesn't matter if you build NixOS config or something else.
+Merged into master as 8c0db0fff3464cb005c7ee4785b9770927cbfe29.
