@@ -1,19 +1,17 @@
 From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grsecurity: add GRKERNSEC_DENYUSB option (disabled by default)
-Date: Wed, 12 Nov 2014 05:14:54 +0000
-Message-ID: <4938.c62671464@nixpkgs.nixlore.dev>
-In-Reply-To: <4938@nixpkgs.nixlore.dev>
-References: <4938@nixpkgs.nixlore.dev>
+Subject: Re: An experience with NixOS.
+Date: Wed, 12 Nov 2014 05:24:53 +0000
+Message-ID: <4952.c62672092@nixpkgs.nixlore.dev>
+In-Reply-To: <4952@nixpkgs.nixlore.dev>
+References: <4952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4938#issuecomment-62671464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4952#issuecomment-62672092
 X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think adding it, but disabling it by default is probably the way to go IMO. For features like this I think they tend to reside on the side of "paranoid, and optionally available".
+Oh, and I will leave one mention about the IRC channel: I am not sure in what timezone the OP resides, but realistically from my time contributing I've noticed NixOS has a very large European userbase and a much smaller "not European" userbase. Given the assumption the logs are timestamped to a European timezone, it's perhaps not surprising most people weren't available in the early morning hours.
 
-OTOH, I'm not sure about accessibility... I've been thinking that the grsecurity page on the NixOS wiki really needs an overhaul at this point. It can mention things like this with pretty clear ramifications for people who care - or it can even reference the actual grsecurity wikibook pages. Alternatively, a 'high security mode' may be worth mentioning in the manual itself. I haven't decided if the grsecurity work merits a special section, however.
-
-/cc @wizeman who may have more coherent thoughts about this; I've been in limbo for the past while and not able to tidy up my grsec work as much as I'd have liked.
+So knowing nothing about OP, I imagine this could possibly have some impact on the availability of people to respond. As an American myself, this too has caught me off guard. So yes, the `nix-dev` mailing list may actually be a better place to formulate longer discussions, depending on your availability.
