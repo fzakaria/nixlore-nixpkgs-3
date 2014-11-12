@@ -1,15 +1,20 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "robberer" <robberer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add packages and support for Parallel Guest Tools
-Date: Wed, 12 Nov 2014 13:13:26 +0000
-Message-ID: <4929.c62715588@nixpkgs.nixlore.dev>
-In-Reply-To: <4929@nixpkgs.nixlore.dev>
-References: <4929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xserver: add extraConfig option
+Date: Wed, 12 Nov 2014 13:53:28 +0000
+Message-ID: <4957.c62720248@nixpkgs.nixlore.dev>
+In-Reply-To: <4957@nixpkgs.nixlore.dev>
+References: <4957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4929#issuecomment-62715588
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4957#issuecomment-62720248
+X-GitHub-Login: robberer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:beers:
+Ah, OK, the description implies that the content of this option is the whole xorg.conf .
+`The contents of the configuration file of the X server`
+
+I tested `config` to add a another InputClass. Works.
+
+Will close this PR.
