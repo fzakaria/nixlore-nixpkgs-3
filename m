@@ -1,33 +1,22 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "robberer" <robberer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: root and user got locked
-Date: Wed, 12 Nov 2014 16:30:06 +0000
-Message-ID: <4955.c62746889@nixpkgs.nixlore.dev>
-In-Reply-To: <4955@nixpkgs.nixlore.dev>
-References: <4955@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pkgs: add xsnow
+Date: Wed, 12 Nov 2014 16:55:37 +0000
+Message-ID: <4962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4955#issuecomment-62746889
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4962
+X-GitHub-Login: robberer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is everything related to users:
+Well, I'm in a hurry to get my workstation prepared for Christmas and I was afraid that there is no Nix expression for `xsnow`.
 
-``` nix
-users.mutableUsers = false;
+Tested with:
 
-users.extraUsers.brian = {
-  name = "brian";
-  group = "users";
-  uid = 1000;
-  extraGroups = [ "wheel" ];
-  createHome = true;
-  home = "/home/brian";
-  shell = "/run/current-system/sw/bin/zsh";
-};
+DE: none
+WM: xmonad
 
-users.extraGroups.vboxusers.members = [ "brian" ];
-```
-
-I started off with `mutableUsers = true` to set my passwords but flipped it after I was finished. I then didn't touch anything related to users for a week or two until it broke yesterday.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4962
+base-commit: f6b8460aa483f33b376d332e2a0762687b44c4fb
