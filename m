@@ -1,46 +1,22 @@
-From: "Longrin Wischnewski" <robberer@freakmail.de>
+From: "jkarni" <jkarni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xserver: add extraConfig option
-Date: Wed, 12 Nov 2014 12:05:11 +0000
-Message-ID: <4957.patch.7884ed670669@nixpkgs.nixlore.dev>
-In-Reply-To: <4957@nixpkgs.nixlore.dev>
-References: <4957@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Matching hspec-hspec2
+Date: Wed, 12 Nov 2014 12:09:01 +0000
+Message-ID: <4958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4957/commits/7884ed6706699bd7ee00b6125f47d4ce8669f1dc
-X-GitHub-Login: robberer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4958
+X-GitHub-Login: jkarni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/x11/xserver.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+```
+    Upgraded hspec2 to 0.6.
+    Upgraded hspec to 2.0.1.
+    This allows (recursively) depending on hspec2 and hspec to work nicely,
+    since now hspec2 is just a re-export of hspec.
+```
 
-diff --git a/nixos/modules/services/x11/xserver.nix b/nixos/modules/services/x11/xserver.nix
-index f911d3c81f90..d59efae5c72d 100644
---- a/nixos/modules/services/x11/xserver.nix
-+++ b/nixos/modules/services/x11/xserver.nix
-@@ -381,6 +381,14 @@ in
-           if possible.
-         '';
-       };
-+
-+      extraConfig = mkOption {
-+        type = types.lines;
-+        default = "";
-+        description = ''
-+          Extra configuration. Contents will be added verbatim to the configuration file.
-+        '';
-+      };
-     };
- 
-   };
-@@ -590,6 +598,8 @@ in
-         '')}
- 
-         ${xrandrMonitorSections}
-+
-+        ${cfg.extraConfig}
-       '';
- 
-   };
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4958
+base-commit: f9fddf1e78e48f1810a1ac60431adc17ffc62700
