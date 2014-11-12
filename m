@@ -1,33 +1,40 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Relaxng error output from xmllint is useless
-Date: Wed, 12 Nov 2014 20:48:17 +0000
-Message-ID: <4966.c62790537@nixpkgs.nixlore.dev>
-In-Reply-To: <4966@nixpkgs.nixlore.dev>
-References: <4966@nixpkgs.nixlore.dev>
+Subject: Re: unable to boot with kernel setting INTEL_IOMMU_DEFAULT_ON
+Date: Wed, 12 Nov 2014 20:53:28 +0000
+Message-ID: <4956.c62791349@nixpkgs.nixlore.dev>
+In-Reply-To: <4956@nixpkgs.nixlore.dev>
+References: <4956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4966#issuecomment-62790537
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4956#issuecomment-62791349
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```
-> $ nix-build -A manual pkgs/top-level/release.nix
-> these derivations will be built:
->  /nix/store/4riykn8jv7mc5xwpb6rljspjax7zxl3b-nixpkgs-manual.drv
-> building path(s) ‘/nix/store/5fg5wy6gsz2sllkzyczzsfhbalipkr65-nixpkgs-manual’
-> building /nix/store/5fg5wy6gsz2sllkzyczzsfhbalipkr65-nixpkgs-manual
-> manual.xml:7: element para: Relax-NG validity error : Did not expect element para there
-> manual.xml:16: element section: Relax-NG validity error : Did not expect element section there
-> manual.xml:16: element section: Relax-NG validity error : Element chapter has extra content: section
-> manual.xml:4: element info: Relax-NG validity error : Element book has extra content: info
-> manual.xml fails to validate
-> builder for ‘/nix/store/4riykn8jv7mc5xwpb6rljspjax7zxl3b-nixpkgs-manual.drv’ failed with exit code 3
-> error: build of ‘/nix/store/4riykn8jv7mc5xwpb6rljspjax7zxl3b-nixpkgs-manual.drv’ failed
-> ```
-> 
-> This happens when you mistype a tag name, place something in wrong part of the xml tree, etc.
+Well, in theory the kernel is supposed to correctly enable the iommu only
+if it is present. If you don't set this flag, you have to manually specify
+that you want the iommu enabled at the kernel command line. I have no
+problem disabling this if it is actually breaking boot, I was hoping that
+it would do the correct thing at boot time like it proposes. It worked fine
+for all my hardware, so it wasn't clear if it had known issues. Feel free
+to disable it.
+On Nov 12, 2014 2:59 AM, "robberer" notifications@github.com wrote:
 
-And for the record: the errors were _not_ between lines 4 and 16 and 
-there was a lack of para, not unexpected para element.
+> Since this kernel setting, introduced with commit d88c5ee
+> https://github.com/NixOS/nixpkgs/commit/d88c5eed1d7cb2a6fcd0b10881133b7a79e00a37
+> I'm unable to boot my system. I get errors like dmar: DRHD: handling
+> fault status reg 3 . I'm using a Intel 520 Series SSD.
+> 
+> It took me a while to target the problem down to this commit. Got some
+> help from @7c6f434c https://github.com/7c6f434c .
+> 
+> As a workaround I can use intel_iommu=off .
+> 
+> @wkennington https://github.com/wkennington Why do we need this enabled
+> per default ? If I understand this setting correct it's a feature for VM's
+> . But to use this feature I must be able to boot my real machine first :-)
+> 
+> —
+> Reply to this email directly or view it on GitHub
+> https://github.com/NixOS/nixpkgs/issues/4956.
