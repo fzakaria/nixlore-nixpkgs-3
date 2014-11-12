@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Make section names linkable in documentation
-Date: Wed, 12 Nov 2014 19:46:00 +0000
-Message-ID: <4965.c62780969@nixpkgs.nixlore.dev>
-In-Reply-To: <4965@nixpkgs.nixlore.dev>
-References: <4965@nixpkgs.nixlore.dev>
+Subject: Re: Staging is unmergeable
+Date: Wed, 12 Nov 2014 20:35:10 +0000
+Message-ID: <4781.c62788592@nixpkgs.nixlore.dev>
+In-Reply-To: <4781@nixpkgs.nixlore.dev>
+References: <4781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4965#issuecomment-62780969
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4781#issuecomment-62788592
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Relevant: https://lists.oasis-open.org/archives/docbook-apps/201402/msg00030.html
+Most NixOS tests are OK now.
