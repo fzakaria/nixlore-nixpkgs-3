@@ -1,15 +1,17 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Staging is unmergeable
-Date: Thu, 13 Nov 2014 08:44:40 +0000
-Message-ID: <4781.reopened.1415868280@nixpkgs.nixlore.dev>
+Date: Thu, 13 Nov 2014 09:07:19 +0000
+Message-ID: <4781.c62861448@nixpkgs.nixlore.dev>
 In-Reply-To: <4781@nixpkgs.nixlore.dev>
 References: <4781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4781
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4781#issuecomment-62861448
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+@lethalman The installer tests are all fine (except the rebuildCD thingy): http://hydra.nixos.org/jobset/nixos/staging
+
+I believe the shutdown problem is a pre-existing condition.
