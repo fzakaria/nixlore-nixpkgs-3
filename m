@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "madjar" <madjar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Staging is unmergeable
-Date: Thu, 13 Nov 2014 09:11:09 +0000
-Message-ID: <4781.c62861862@nixpkgs.nixlore.dev>
-In-Reply-To: <4781@nixpkgs.nixlore.dev>
-References: <4781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Matching hspec-hspec2
+Date: Thu, 13 Nov 2014 09:14:40 +0000
+Message-ID: <4958.c62862251@nixpkgs.nixlore.dev>
+In-Reply-To: <4958@nixpkgs.nixlore.dev>
+References: <4958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4781#issuecomment-62861862
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4958#issuecomment-62862251
+X-GitHub-Login: madjar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra on staging yes maybe, but when merging staging into master, they fail. Btw let's merge?
+According to travis, a lot of rebuilding, and some breakage (although the breakage doesn't seem directly related to this change). I recommend trying to run the big nix-build command given by travis, or nox-review, to get a better idea of the changes. Or have hydra build it (it still is the best way to get clear build results).
