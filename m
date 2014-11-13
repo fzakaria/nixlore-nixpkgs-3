@@ -1,15 +1,15 @@
-From: "BlackEdder" <BlackEdder@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dmd: update to 2.066.1
-Date: Thu, 13 Nov 2014 21:27:51 +0000
-Message-ID: <4976.c62969198@nixpkgs.nixlore.dev>
-In-Reply-To: <4976@nixpkgs.nixlore.dev>
-References: <4976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ssh-agent: Limit the amount of time it keeps a key
+Date: Thu, 13 Nov 2014 21:32:02 +0000
+Message-ID: <4981.c62969819@nixpkgs.nixlore.dev>
+In-Reply-To: <4981@nixpkgs.nixlore.dev>
+References: <4981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4976#issuecomment-62969198
-X-GitHub-Login: BlackEdder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4981#issuecomment-62969819
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added updated rdmd version as well. Travis build now passes :)
+How can the timeout be disabled with this patch applied?
