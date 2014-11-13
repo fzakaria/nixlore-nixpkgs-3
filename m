@@ -1,15 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "aristidb" <aristidb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] racket: update to 6.1.1
-Date: Thu, 13 Nov 2014 20:44:35 +0000
-Message-ID: <4980.merged.1415911475@nixpkgs.nixlore.dev>
-In-Reply-To: <4980@nixpkgs.nixlore.dev>
-References: <4980@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] ssh-agent: Limit the amount of time it keeps a key
+Date: Thu, 13 Nov 2014 20:46:49 +0000
+Message-ID: <4981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4980
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4981
+X-GitHub-Login: aristidb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a6d991ea07ac93392199be56b0c2a7527d29d181.
+Default: 1 hour
+
+I think keeping keys indefinitely by default is a security risk.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4981
+base-commit: 62dd6c1d72ccee8f662b311f67f080637a440380
