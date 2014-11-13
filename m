@@ -1,15 +1,17 @@
-From: "BlackEdder" <BlackEdder@users.noreply.github.com>
+From: "christianlask" <christianlask@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dmd: update to 2.066.1
-Date: Thu, 13 Nov 2014 15:31:54 +0000
-Message-ID: <4976.c62907704@nixpkgs.nixlore.dev>
-In-Reply-To: <4976@nixpkgs.nixlore.dev>
-References: <4976@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Caudec
+Date: Thu, 13 Nov 2014 15:47:05 +0000
+Message-ID: <4977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4976#issuecomment-62907704
-X-GitHub-Login: BlackEdder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4977
+X-GitHub-Login: christianlask
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I notice the travis build fails. This is because one of the derivatives (rdmd) fails, since it is out of date. Should I submit a separate pull request for rdmd or add it to this PR?
+This adds a new package expression: caudec, a audio converter toolkit.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4977
+base-commit: 76ed5698756de1074a48532ebed98ccbb8d30867
