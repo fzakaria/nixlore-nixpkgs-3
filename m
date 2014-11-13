@@ -1,15 +1,17 @@
-From: "aristidb" <aristidb@users.noreply.github.com>
+From: "gavinrogers" <gavinrogers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valgrind: Fix running under grsecurity
-Date: Thu, 13 Nov 2014 22:09:56 +0000
-Message-ID: <4906.closed.1415916596@nixpkgs.nixlore.dev>
-In-Reply-To: <4906@nixpkgs.nixlore.dev>
-References: <4906@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zeromq: renamed package from zmq
+Date: Thu, 13 Nov 2014 23:04:07 +0000
+Message-ID: <4982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4906
-X-GitHub-Login: aristidb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4982
+X-GitHub-Login: gavinrogers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+thanks to comments from @bjornfor
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4982
+base-commit: 90172ba07967efd075ea86b6a0d62de2e7a228ce
