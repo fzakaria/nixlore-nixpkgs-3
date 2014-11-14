@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS has gid-uid collisions in modules/misc/ids.nix
-Date: Wed, 12 Nov 2014 22:48:43 +0000
-Message-ID: <3727.c62809966@nixpkgs.nixlore.dev>
-In-Reply-To: <3727@nixpkgs.nixlore.dev>
-References: <3727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gcc-wrapper: Correctly handle response files.
+Date: Fri, 14 Nov 2014 15:03:06 +0000
+Message-ID: <3654.closed.1415977386@nixpkgs.nixlore.dev>
+In-Reply-To: <3654@nixpkgs.nixlore.dev>
+References: <3654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3727#issuecomment-62809966
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3654
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, still an issue..
+Closed without merging.
