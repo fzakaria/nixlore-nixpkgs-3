@@ -1,13 +1,13 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fontconfig: update 2.10.2 -> 2.11.1
+Subject: Re: [PATCH 0/2] libiconv: update to 1.14
 Date: Fri, 14 Nov 2014 15:01:26 +0000
-Message-ID: <4410.closed.1415977286@nixpkgs.nixlore.dev>
-In-Reply-To: <4410@nixpkgs.nixlore.dev>
-References: <4410@nixpkgs.nixlore.dev>
+Message-ID: <4419.closed.1415977286@nixpkgs.nixlore.dev>
+In-Reply-To: <4419@nixpkgs.nixlore.dev>
+References: <4419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4410
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4419
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
