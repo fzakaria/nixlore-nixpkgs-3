@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ssh-agent: Limit the amount of time it keeps a key
-Date: Fri, 14 Nov 2014 10:44:31 +0000
-Message-ID: <4981.c63041273@nixpkgs.nixlore.dev>
-In-Reply-To: <4981@nixpkgs.nixlore.dev>
-References: <4981@nixpkgs.nixlore.dev>
+Subject: Re: llvm 3.5
+Date: Fri, 14 Nov 2014 11:53:23 +0000
+Message-ID: <4820.c63051507@nixpkgs.nixlore.dev>
+In-Reply-To: <4820@nixpkgs.nixlore.dev>
+References: <4820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4981#issuecomment-63041273
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4820#issuecomment-63051507
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Better to use `null` rather than 0.
+Do you mean for the release to use 3.5 by default? (e.g. in mesa etc.) It's possible it will need nontrivial time and work to stabilize the depending packages with 3.5, so it would be best to have a first working 3.5 prototype very soon.
