@@ -1,15 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "robberer" <robberer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] update julia, make it portable accross cpu architectures
-Date: Fri, 14 Nov 2014 17:51:16 +0000
-Message-ID: <4985.merged.1415987476@nixpkgs.nixlore.dev>
-In-Reply-To: <4985@nixpkgs.nixlore.dev>
-References: <4985@nixpkgs.nixlore.dev>
+Subject: Re: unable to boot with kernel setting INTEL_IOMMU_DEFAULT_ON
+Date: Fri, 14 Nov 2014 18:18:17 +0000
+Message-ID: <4956.c63106367@nixpkgs.nixlore.dev>
+In-Reply-To: <4956@nixpkgs.nixlore.dev>
+References: <4956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4985
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4956#issuecomment-63106367
+X-GitHub-Login: robberer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ca96793d54e5faa0feb7c839629e0c7d34387b0.
+I mean, it's not that big problem for me because I know how to solve this issue. But in short term, additional users may stumble across this kernel option too.
+
+How common is the use-case for DMA Remapping Devices ? Kernel default config supports iommu it just has to be enabled. IMO it is safer to do not enable it as a default. Everybody is free to set intel_iommu=on if there is a desire.
+
+I will wait a few days, maybe someone else can make a statement how to proceed further
