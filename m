@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] [WIP] Improve printing experience and update related packages
-Date: Sat, 15 Nov 2014 12:25:44 +0000
-Message-ID: <4857.c63170551@nixpkgs.nixlore.dev>
+Date: Sat, 15 Nov 2014 12:27:40 +0000
+Message-ID: <4857.c63170600@nixpkgs.nixlore.dev>
 In-Reply-To: <4857@nixpkgs.nixlore.dev>
 References: <4857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4857#issuecomment-63170551
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4857#issuecomment-63170600
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(And I don't know if other packages would build with old CUPS)
+Isn't CUPS pdf_filter optional?
