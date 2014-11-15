@@ -1,17 +1,20 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CUPS version bump.
-Date: Sat, 15 Nov 2014 11:24:42 +0000
-Message-ID: <2906.c63169095@nixpkgs.nixlore.dev>
-In-Reply-To: <2906@nixpkgs.nixlore.dev>
-References: <2906@nixpkgs.nixlore.dev>
+Subject: Re: SLiMlock needs suid
+Date: Sat, 15 Nov 2014 22:47:59 +0000
+Message-ID: <2954.c63196202@nixpkgs.nixlore.dev>
+In-Reply-To: <2954@nixpkgs.nixlore.dev>
+References: <2954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2906#issuecomment-63169095
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2954#issuecomment-63196202
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edwtjo ouch, missed new commits. 
+I have a permissions denied issue with `slock` as well. Running `sudo slock` for me locks the screen as the root user, but running `slock` without root privileges just gives me:
 
-You are using updated CUPS now, right? Have you already built it after the staging merge?
+```
+$ slock
+slock: cannot retrieve shadow entry (make sure to suid or sgid slock)
+```
