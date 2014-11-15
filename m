@@ -1,18 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Phreedom" <Phreedom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Our current (after-staging-merge) lacks CC environment variable for the gcc variety
-Date: Sat, 15 Nov 2014 19:44:40 +0000
-Message-ID: <4997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stage-1: fix hibernation for device node symlinks
+Date: Sat, 15 Nov 2014 19:45:45 +0000
+Message-ID: <4995.closed.1416080745@nixpkgs.nixlore.dev>
+In-Reply-To: <4995@nixpkgs.nixlore.dev>
+References: <4995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4997
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4995
+X-GitHub-Login: Phreedom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tex4ht used `$CC -o …` commands; now these work on clangStdenv, but not on gcc stdenv.
-
-I fixed it to use `${CC:-gcc}`. Is the `CC` environment variable situation intentional?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/4997
+Closed without merging.
