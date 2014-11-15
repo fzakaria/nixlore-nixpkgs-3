@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "aristidb" <aristidb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: New error for python 3.4 and pastebinit
-Date: Sat, 15 Nov 2014 10:26:51 +0000
-Message-ID: <4986.closed.1416047211@nixpkgs.nixlore.dev>
-In-Reply-To: <4986@nixpkgs.nixlore.dev>
-References: <4986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ssh-agent: Limit the amount of time it keeps a key
+Date: Sat, 15 Nov 2014 11:14:38 +0000
+Message-ID: <4981.c63168877@nixpkgs.nixlore.dev>
+In-Reply-To: <4981@nixpkgs.nixlore.dev>
+References: <4981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4986
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4981#issuecomment-63168877
+X-GitHub-Login: aristidb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+It's optional now. Any other feedback?
