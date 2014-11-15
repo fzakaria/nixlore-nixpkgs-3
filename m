@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] [WIP] Improve printing experience and update related packages
-Date: Sat, 15 Nov 2014 12:18:35 +0000
-Message-ID: <4857.merged.1416053915@nixpkgs.nixlore.dev>
+Date: Sat, 15 Nov 2014 12:20:28 +0000
+Message-ID: <4857.c63170429@nixpkgs.nixlore.dev>
 In-Reply-To: <4857@nixpkgs.nixlore.dev>
 References: <4857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4857
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4857#issuecomment-63170429
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a7c8d00b2742c8594796a7c3f2c2316db38da1fa.
+Um... I haven't yet tested printing -- this was WIP for a reason. Maybe it would work but I don't know.
