@@ -1,15 +1,21 @@
 From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [WIP] Improve printing experience and update related packages
-Date: Sat, 15 Nov 2014 12:27:40 +0000
-Message-ID: <4857.c63170600@nixpkgs.nixlore.dev>
-In-Reply-To: <4857@nixpkgs.nixlore.dev>
-References: <4857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Optional tor static builds
+Date: Sat, 15 Nov 2014 12:29:05 +0000
+Message-ID: <4699.c63170644@nixpkgs.nixlore.dev>
+In-Reply-To: <4699@nixpkgs.nixlore.dev>
+References: <4699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4857#issuecomment-63170600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4699#issuecomment-63170644
 X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Isn't CUPS pdf_filter optional?
+> Specifically this commit is not mass-rebuild change, it only adds optional static builds to some packages.
+
+I wonder what Travis wante to do then…
+
+> I would also like to have stdenv adapter that enables static builds. The problem for some packages is that you have to add some additional flags to make static builds actually work, so somehow I should be able to check if build is static.
+
+Maybe we should add stdenv.isStatic in the adapter.
