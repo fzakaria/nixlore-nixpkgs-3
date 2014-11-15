@@ -1,17 +1,19 @@
 From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/71] Pleasant ruby
-Date: Sat, 15 Nov 2014 12:04:14 +0000
-Message-ID: <4677.c63170040@nixpkgs.nixlore.dev>
-In-Reply-To: <4677@nixpkgs.nixlore.dev>
-References: <4677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Optional tor static builds
+Date: Sat, 15 Nov 2014 12:10:47 +0000
+Message-ID: <4699.c63170188@nixpkgs.nixlore.dev>
+In-Reply-To: <4699@nixpkgs.nixlore.dev>
+References: <4699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4677#issuecomment-63170040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4699#issuecomment-63170188
 X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Erm. So we have at least to «Pleasant Ruby support» PRs with huge scope and the need to manually rebase from time to time…
+@offlinehacker This is a stdenv mass-rebuild change, right?
 
-I am not a Ruby user so I doubt that I can do this right, but probably some pieces of that could be split off into smaller PRs and be merged while still improving the status quo (and also reducing the hugeness of the bigger Ruby Improvement Projects)?
+@edolstra NixOS is a system primarily for developers (to comfortably run NixOS you need to understand what you are doing on a junior sysadmin level, preferebaly higher). Being able to create a deployment unit while using the same NixPkgs as for everything else is a thing many developers would actually like. 
+
+@edolstra Would you be more inclined to accept an stdenv adapter that does what you showcased recursively?
