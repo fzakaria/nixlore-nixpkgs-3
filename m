@@ -1,15 +1,15 @@
-From: "wkennington" <wkennington@users.noreply.github.com>
+From: "aristidb" <aristidb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boost 1.55: Add Boost.MPI (optional)
-Date: Sat, 15 Nov 2014 08:59:49 +0000
-Message-ID: <4800.merged.1416041989@nixpkgs.nixlore.dev>
-In-Reply-To: <4800@nixpkgs.nixlore.dev>
-References: <4800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ssh-agent: Limit the amount of time it keeps a key
+Date: Sat, 15 Nov 2014 09:55:48 +0000
+Message-ID: <4981.c63166813@nixpkgs.nixlore.dev>
+In-Reply-To: <4981@nixpkgs.nixlore.dev>
+References: <4981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4800
-X-GitHub-Login: wkennington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4981#issuecomment-63166813
+X-GitHub-Login: aristidb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69bf3bd0700f3bef7469a700c222790bbe97dd7b.
+OK I'll make it possible to disable.
