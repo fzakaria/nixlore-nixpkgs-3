@@ -1,15 +1,17 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "drvirgilio" <drvirgilio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Glibc with shell
-Date: Sun, 16 Nov 2014 00:21:17 +0000
-Message-ID: <4998.c63198805@nixpkgs.nixlore.dev>
-In-Reply-To: <4998@nixpkgs.nixlore.dev>
-References: <4998@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] new package: hayland
+Date: Sun, 16 Nov 2014 08:10:27 +0000
+Message-ID: <4999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4998#issuecomment-63198805
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4999
+X-GitHub-Login: drvirgilio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @edolstra
+Haskell bindings for Wayland. I disabled the tests because it requires Weston to be running. Compiling and running the example program indicates that it is working.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/4999
+base-commit: ee9e181ac6b4991d6e548b3a34a6d633a0cb8698
