@@ -1,21 +1,51 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "Nicolas B. Pierron" <nicolas.b.pierron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Add Bugwarrior and its dependencies.
-Date: Sun, 16 Nov 2014 17:09:54 +0000
-Message-ID: <5007@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] Add python-Twiggy 0.4.5.
+Date: Sun, 16 Nov 2014 17:09:55 +0000
+Message-ID: <5007.patch.9e4de807368e@nixpkgs.nixlore.dev>
+In-Reply-To: <5007@nixpkgs.nixlore.dev>
+References: <5007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5007/commits/9e4de807368e8cd9144e72a5a412eaf0cd96dcb1
 X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull requests has one commit for each package.
-
-This include all dependencies which are needed to get bugwarrior working, including a few patch to fix the test suite of python-bugzilla, and a patch to make sure that we bake-in the dependency of taskwarrior in python-taskw (which is useful for running bugwarrior-pull in a service).
-
-The test dependencies of bugwarrior are not all satisfied yet, but so far it is working fine for bugzilla & github on my computer.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/5007
-base-commit: df19564f8b5907ea28e7da4ac53437671c805348
+ pkgs/top-level/python-packages.nix | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
+
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index fcb7eb212a09..7cc0eead923d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9750,6 +9750,28 @@ let
+     };
+   });
+ 
++  twiggy = buildPythonPackage rec {
++    name = "Twiggy-${version}";
++    version = "0.4.5";
++
++    src = pkgs.fetchurl {
++      url    = "https://pypi.python.org/packages/source/T/Twiggy/Twiggy-0.4.5.tar.gz";
++      # md5 = "b0dfbbb7f56342e448af4d22a47a339c"; # provided by pypi website.
++      sha256 = "4e8f1894e5aee522db6cb245ccbfde3c5d1aa08d31330c7e3af783b0e66eec23";
++    };
++
++    doCheck = false;
++
++    meta = {
++      homepage = http://twiggy.wearpants.org;
++      # Taken from http://i.wearpants.org/blog/meet-twiggy/
++      description = "Twiggy is the first totally new design for a logger since log4j";
++      license     = licenses.bsd3;
++      platforms = platforms.all;
++      maintainers = [ maintainers.pierron ];
++    };
++  };
++
+   twitter = buildPythonPackage rec {
+     name = "twitter-${version}";
+     version = "1.15.0";
