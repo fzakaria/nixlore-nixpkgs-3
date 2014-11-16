@@ -1,21 +1,15 @@
-From: "ardumont" <ardumont@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix pidgin-with-plugins derivation
-Date: Sun, 16 Nov 2014 20:21:30 +0000
-Message-ID: <5009.c63236993@nixpkgs.nixlore.dev>
-In-Reply-To: <5009@nixpkgs.nixlore.dev>
-References: <5009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ssh-agent: Limit the amount of time it keeps a key
+Date: Sun, 16 Nov 2014 20:40:13 +0000
+Message-ID: <4981.c63237868@nixpkgs.nixlore.dev>
+In-Reply-To: <4981@nixpkgs.nixlore.dev>
+References: <4981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5009#issuecomment-63236993
-X-GitHub-Login: ardumont
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4981#issuecomment-63237868
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do not know what's wrong with the CI though...
-
-It's still building on my machine (slow network + slow computations...) so I was kind of counting on ci-travis...
-
-anyway :D 
-
-Hoping this helps :D
+IMHO the default should be `null` (no timeout). I don't want to have to re-enter my passphrase all the time, it defeats the whole purpose of ssh-agent.
