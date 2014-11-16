@@ -1,51 +1,95 @@
 From: "Nicolas B. Pierron" <nicolas.b.pierron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] Add python-Twiggy 0.4.5.
-Date: Sun, 16 Nov 2014 17:09:55 +0000
-Message-ID: <5007.patch.9e4de807368e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] Add python-bugzilla 1.1.0.
+Date: Sun, 16 Nov 2014 17:09:56 +0000
+Message-ID: <5007.patch.e778d5dcfb33@nixpkgs.nixlore.dev>
 In-Reply-To: <5007@nixpkgs.nixlore.dev>
 References: <5007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5007/commits/9e4de807368e8cd9144e72a5a412eaf0cd96dcb1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5007/commits/e778d5dcfb33d4a83cbbf578aa3bcc13316b45ec
 X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 22 ++++++++++++++++++++++
- 1 file changed, 22 insertions(+)
+ .../checkPhase-fix-cookie-compare.patch       | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 28 +++++++++++++++++
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/development/python-modules/bugzilla/checkPhase-fix-cookie-compare.patch
 
+diff --git a/pkgs/development/python-modules/bugzilla/checkPhase-fix-cookie-compare.patch b/pkgs/development/python-modules/bugzilla/checkPhase-fix-cookie-compare.patch
+new file mode 100644
+index 000000000000..63c0fdc3c502
+--- /dev/null
++++ b/pkgs/development/python-modules/bugzilla/checkPhase-fix-cookie-compare.patch
+@@ -0,0 +1,30 @@
++From e7ed770363e8769727a915b2390c0ce1ab2ce964 Mon Sep 17 00:00:00 2001
++From: Michal Hlavinka <mhlavink@redhat.com>
++Date: Wed, 18 Jun 2014 20:07:24 -0400
++Subject: tests: Fix cookie comparison on rawhide
++
++Cookie comments changed, so just strip them out
++
++(crobinso: Add commit message, make change more readable)
++
++diff --git a/tests/misc.py b/tests/misc.py
++index 4b4f99d..12da806 100644
++--- a/tests/misc.py
+++++ b/tests/misc.py
++@@ -83,7 +83,12 @@ class MiscAPI(unittest.TestCase):
++ 
++         # Mozilla should be converted inplace to LWP
++         bugzilla.Bugzilla3(url=None, cookiefile=cookiesnew)
++-        self.assertEquals(open(cookiesmoz).read(), open(cookiesnew).read())
+++
+++        def strip_comments(content):
+++            return [l for l in content.split("\n") if not l.startswith("#")]
+++        self.assertEquals(
+++            strip_comments(open(cookiesmoz).read()),
+++            strip_comments(open(cookiesnew).read()))
++ 
++         # Make sure bad cookies raise an error
++         try:
++-- 
++cgit v0.10.2
++
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fcb7eb212a09..7cc0eead923d 100644
+index 7cc0eead923d..a6fa935e68be 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9750,6 +9750,28 @@ let
-     };
-   });
+@@ -1134,6 +1134,34 @@ let
+   #   };
+   # });
  
-+  twiggy = buildPythonPackage rec {
-+    name = "Twiggy-${version}";
-+    version = "0.4.5";
++  bugzilla = buildPythonPackage rec {
++    name = "bugzilla-${version}";
++    version = "1.1.0";
 +
 +    src = pkgs.fetchurl {
-+      url    = "https://pypi.python.org/packages/source/T/Twiggy/Twiggy-0.4.5.tar.gz";
-+      # md5 = "b0dfbbb7f56342e448af4d22a47a339c"; # provided by pypi website.
-+      sha256 = "4e8f1894e5aee522db6cb245ccbfde3c5d1aa08d31330c7e3af783b0e66eec23";
++      url = "https://pypi.python.org/packages/source/p/python-bugzilla/python-${name}.tar.gz";
++      # md5 = "c95befd1fecad21f742beaa8180538c0"; # provided by pypi website.
++      sha256 = "11361635a4f1613803a0b9b93ba9126f7fd36180653f953e2590b1536d107d46";
 +    };
 +
-+    doCheck = false;
++    patches = [ ../development/python-modules/bugzilla/checkPhase-fix-cookie-compare.patch ];
 +
-+    meta = {
-+      homepage = http://twiggy.wearpants.org;
-+      # Taken from http://i.wearpants.org/blog/meet-twiggy/
-+      description = "Twiggy is the first totally new design for a logger since log4j";
-+      license     = licenses.bsd3;
++    buildInputs = with self; [ pep8 coverage logilab_common ];
++    propagatedBuildInputs = [ self.requests2 ];
++
++    preCheck = ''
++      mkdir -p check-phase
++      export HOME=$(pwd)/check-phase
++    '';
++
++    meta = with stdenv.lib; {
++      homepage = https://fedorahosted.org/python-bugzilla/;
++      description = "Bugzilla XMLRPC access module";
++      license = licenses.gpl2;
 +      platforms = platforms.all;
 +      maintainers = [ maintainers.pierron ];
 +    };
 +  };
-+
-   twitter = buildPythonPackage rec {
-     name = "twitter-${version}";
-     version = "1.15.0";
+ 
+   buildout = self.zc_buildout;
+   buildout152 = self.zc_buildout152;
