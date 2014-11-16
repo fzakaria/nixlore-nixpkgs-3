@@ -1,21 +1,21 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "aristidb" <aristidb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Don't conflate dependencies in `setup.sh`
-Date: Sun, 16 Nov 2014 13:42:05 +0000
-Message-ID: <4855.c63219309@nixpkgs.nixlore.dev>
-In-Reply-To: <4855@nixpkgs.nixlore.dev>
-References: <4855@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] remove gcc 3.3 and snx ("SSL Network Extender")
+Date: Sun, 16 Nov 2014 13:59:54 +0000
+Message-ID: <5004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4855#issuecomment-63219309
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5004
+X-GitHub-Login: aristidb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@viric: Ah, I didn't think of that "GNU target" doesn't involve dependencies. So, when talking about build inputs, we have only two platforms to care about, not three. Good.
+SNX is the only package that I could find to depend on GCC 3.3, and it appears to be rather obscure.
 
-@iElectric: I think "cross" is an unfortunate name, because unless you're doing actual cross-compilation, "cross" inputs would be build inputs for the build host, not for the target.
+SNX seems to be pretty obscure and was added and later disowned by @peti. It does not build in the current form but does when adjusting the hash.
 
-@edolstra: I like both your proposals. But seing as derivations have a `.nativeDrv` attribute (at least when cross-compiling), I think I'm leaning towards the `nativeBuildIputs` name. That way we get the most symmetry.
+I plan to merge (remove) this if there is no request to the contrary within 7 days.
 
-When we rename build inputs, I think it'd be good idea to also rename the `.crossDrv` derivation attribute to `.targetDrv`.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5004
+base-commit: 1dfd467c1476d57cf218bad20148d194099c253f
