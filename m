@@ -1,113 +1,57 @@
 From: "Nicolas B. Pierron" <nicolas.b.pierron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] Add python-taskw 0.8.6.
-Date: Sun, 16 Nov 2014 17:09:58 +0000
-Message-ID: <5007.patch.43bbfae9e541@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] Add python-bugwarrior 1.0.2.
+Date: Sun, 16 Nov 2014 17:09:59 +0000
+Message-ID: <5007.patch.ccc089f60114@nixpkgs.nixlore.dev>
 In-Reply-To: <5007@nixpkgs.nixlore.dev>
 References: <5007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5007/commits/43bbfae9e541fd9049a40cd4fe3ce7120dd6a95a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5007/commits/ccc089f60114d80c04a6890c4423f3a2dff73f1e
 X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- ...emplate-for-taskwarrior-install-path.patch | 48 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 28 +++++++++++
- 2 files changed, 76 insertions(+)
- create mode 100644 pkgs/development/python-modules/taskw/use-template-for-taskwarrior-install-path.patch
+ pkgs/top-level/python-packages.nix | 28 ++++++++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
 
-diff --git a/pkgs/development/python-modules/taskw/use-template-for-taskwarrior-install-path.patch b/pkgs/development/python-modules/taskw/use-template-for-taskwarrior-install-path.patch
-new file mode 100644
-index 000000000000..006d964d4016
---- /dev/null
-+++ b/pkgs/development/python-modules/taskw/use-template-for-taskwarrior-install-path.patch
-@@ -0,0 +1,48 @@
-+commit 4de021d049a9b194da93d7e96ff12cc1cbabac83
-+Author: Nicolas B. Pierron <nixos@nbp.name>
-+Date:   Sun Nov 16 15:19:38 2014 +0100
-+
-+    Use a template for taskwarrior install path.
-+
-+diff --git a/taskw/warrior.py b/taskw/warrior.py
-+index 21dde88..e0509f2 100644
-+--- a/taskw/warrior.py
-++++ b/taskw/warrior.py
-+@@ -451,17 +451,17 @@ class TaskWarriorShellout(TaskWarriorBase):
-+     def _execute(self, *args):
-+         """ Execute a given taskwarrior command with arguments
-+ 
-+         Returns a 2-tuple of stdout and stderr (respectively).
-+ 
-+         """
-+         command = (
-+             [
-+-                'task',
-++                '@@taskwarrior@@/bin/task',
-+                 'rc:%s' % self.config_filename,
-+             ]
-+             + self.get_configuration_override_args()
-+             + [six.text_type(arg) for arg in args]
-+         )
-+ 
-+         # subprocess is expecting bytestrings only, so nuke unicode if present
-+         for i in range(len(command)):
-+@@ -525,17 +525,17 @@ class TaskWarriorShellout(TaskWarriorBase):
-+         except OSError:
-+             # OSError is raised if subprocess.Popen fails to find
-+             # the executable.
-+             return False
-+ 
-+     @classmethod
-+     def get_version(cls):
-+         taskwarrior_version = subprocess.Popen(
-+-            ['task', '--version'],
-++            ['@@taskwarrior@@/bin/task', '--version'],
-+             stdout=subprocess.PIPE
-+         ).communicate()[0]
-+         return LooseVersion(taskwarrior_version.decode())
-+ 
-+     def sync(self, init=False):
-+         if self.get_version() < LooseVersion('2.3'):
-+             raise UnsupportedVersionException(
-+                 "'sync' requires version 2.3 of taskwarrior or later."
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c92303c63db7..f5c6ff0e81e3 100644
+index f5c6ff0e81e3..9019c4b4498f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9535,6 +9535,34 @@ let
+@@ -1116,6 +1116,34 @@ let
      };
    };
  
-+  taskw = buildPythonPackage rec {
-+    version = "0.8.6";
-+    name = "taskw-${version}";
++  bugwarrior = buildPythonPackage rec {
++    name = "bugwarrior-${version}";
++    version = "1.0.2";
 +
 +    src = pkgs.fetchurl {
-+      url = "https://pypi.python.org/packages/source/t/taskw/${name}.tar.gz";
-+      # md5 = "9f3ce2eaff9a3986d04632547168894d"; # provided by pypi website.
-+      sha256 = "341a165a1c2ef94fb1c2a49a785357377f04a0d55cabe9563179849497e47146";
++      url = "https://pypi.python.org/packages/source/b/bugwarrior/${name}.tar.gz";
++      # md5 = "09c93f86a27ffc092e69b46889a3bf50"; # provided by pypi website.
++      sha256 = "efe41756c152789f39006f157add9bedfa2b85d2cac15c067e635e37c70cb8f8";
 +    };
 +
-+    patches = [ ../development/python-modules/taskw/use-template-for-taskwarrior-install-path.patch ];
-+    postPatch = ''
-+      substituteInPlace taskw/warrior.py \
-+        --replace '@@taskwarrior@@' '${pkgs.taskwarrior}'
-+    '';
++    buildInputs = with self; [ mock unittest2 nose /* jira megaplan */ ];
++    propagatedBuildInputs = with self; [
++      twiggy requests2 offtrac bugzilla taskw dateutil pytz keyring six
++      jinja2 pycurl dogpile_cache lockfile click
++    ];
 +
-+    buildInputs = with self; [ nose pkgs.taskwarrior ];
-+    propagatedBuildInputs = with self; [ six dateutil pytz ];
++    # for the moment jira>=0.22 and megaplan>=1.4 are missing for running the test suite.
++    doCheck = false;
 +
-+    meta = {
-+      homepage =  http://github.com/ralphbean/taskw;
-+      description = "Python bindings for your taskwarrior database";
++    meta = with stdenv.lib; {
++      homepage =  http://github.com/ralphbean/bugwarrior;
++      description = "Sync github, bitbucket, bugzilla, and trac issues with taskwarrior";
 +      license = licenses.gpl3Plus;
 +      platforms = platforms.all;
 +      maintainers = [ maintainers.pierron ];
 +    };
 +  };
 +
-   tempita = buildPythonPackage rec {
-     version = "0.5.2";
-     name = "tempita-${version}";
+   # bugz = buildPythonPackage (rec {
+   #   name = "bugz-0.9.3";
+   #
