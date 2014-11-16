@@ -1,15 +1,15 @@
 From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ssh-agent: Limit the amount of time it keeps a key
-Date: Sun, 16 Nov 2014 20:40:13 +0000
-Message-ID: <4981.c63237868@nixpkgs.nixlore.dev>
-In-Reply-To: <4981@nixpkgs.nixlore.dev>
-References: <4981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remove gcc 3.3 and snx ("SSL Network Extender")
+Date: Sun, 16 Nov 2014 20:53:15 +0000
+Message-ID: <5004.c63238498@nixpkgs.nixlore.dev>
+In-Reply-To: <5004@nixpkgs.nixlore.dev>
+References: <5004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4981#issuecomment-63237868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5004#issuecomment-63238498
 X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IMHO the default should be `null` (no timeout). I don't want to have to re-enter my passphrase all the time, it defeats the whole purpose of ssh-agent.
+I think it was required by some binary Mozilla plugins or stuff like that. But that no longer seems the case so we should remove it.
