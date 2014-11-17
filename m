@@ -1,37 +1,36 @@
 From: "Mateusz Kowalczyk" <fuuzetsu@fuuzetsu.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] check: update from 0.9.12 to 0.9.14
-Date: Mon, 17 Nov 2014 18:26:01 +0000
-Message-ID: <5019.patch.6e12ae2bc6ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] dropbear: update from 2013.62 to 2014.66
+Date: Mon, 17 Nov 2014 18:26:02 +0000
+Message-ID: <5019.patch.f4c350d26ebc@nixpkgs.nixlore.dev>
 In-Reply-To: <5019@nixpkgs.nixlore.dev>
 References: <5019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5019/commits/6e12ae2bc6ce0dad5402ee1645ab0cfbfe3dac1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5019/commits/f4c350d26ebce68b1ca483693a3ffe4b471da27a
 X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/check/default.nix | 4 ++--
+ pkgs/tools/networking/dropbear/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/check/default.nix b/pkgs/development/libraries/check/default.nix
-index a782ff61e287..5273e88763a8 100644
---- a/pkgs/development/libraries/check/default.nix
-+++ b/pkgs/development/libraries/check/default.nix
-@@ -1,12 +1,12 @@
- { fetchurl, stdenv }:
+diff --git a/pkgs/tools/networking/dropbear/default.nix b/pkgs/tools/networking/dropbear/default.nix
+index 1f7c8a449f3d..c9b0101a7e6c 100644
+--- a/pkgs/tools/networking/dropbear/default.nix
++++ b/pkgs/tools/networking/dropbear/default.nix
+@@ -2,11 +2,11 @@
+ sftpPath ? "/var/run/current-system/sw/libexec/sftp-server" }:
  
--let version = "0.9.12"; in
-+let version = "0.9.14"; in
- stdenv.mkDerivation {
-   name = "check-${version}";
+ stdenv.mkDerivation rec {
+-  name = "dropbear-2013.62";
++  name = "dropbear-2014.66";
  
    src = fetchurl {
-     url = "mirror://sourceforge/check/${version}/check-${version}.tar.gz";
--    sha256 = "18qybf3s25s1gydp2lwbc4icnmdc6f9sj21fllcwm81kw5apxm67";
-+    sha256 = "02l4g79d81s07hzywcv1knwj5dyrwjiq2pgxaz7kidxi8m364wn2";
+     url = "http://matt.ucc.asn.au/dropbear/releases/${name}.tar.bz2";
+-    sha256 = "1ylz0zd68cxdgs4x4cpc2y8h75395y10bxb1qflv0m6cpc166rf6";
++    sha256 = "0xmbcjm2pbhih459667wy8acs4nax4amvzwqwfxw0z2i19ky4gxb";
    };
  
-   # Test can randomly fail: http://hydra.nixos.org/build/7243912
+   dontDisableStatic = enableStatic;
