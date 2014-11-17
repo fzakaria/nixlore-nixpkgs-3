@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ssh-agent: Limit the amount of time it keeps a key
-Date: Mon, 17 Nov 2014 07:20:55 +0000
-Message-ID: <4981.c63268094@nixpkgs.nixlore.dev>
-In-Reply-To: <4981@nixpkgs.nixlore.dev>
-References: <4981@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request for Zoneminder
+Date: Mon, 17 Nov 2014 07:56:55 +0000
+Message-ID: <5005.c63270501@nixpkgs.nixlore.dev>
+In-Reply-To: <5005@nixpkgs.nixlore.dev>
+References: <5005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4981#issuecomment-63268094
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5005#issuecomment-63270501
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did not think of any security scenarios, but from user point of view `24h` default sounds fine to me (although maybe it's almost as "insecure" as the current state).
+Why was the attempt failed?
