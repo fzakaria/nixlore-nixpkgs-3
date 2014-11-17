@@ -1,15 +1,15 @@
-From: "aristidb" <aristidb@users.noreply.github.com>
+From: "MarcWeber" <MarcWeber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] new package: hayland
-Date: Mon, 17 Nov 2014 21:19:17 +0000
-Message-ID: <4999.merged.1416259157@nixpkgs.nixlore.dev>
-In-Reply-To: <4999@nixpkgs.nixlore.dev>
-References: <4999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adding rethinkdb-1.15
+Date: Mon, 17 Nov 2014 22:19:32 +0000
+Message-ID: <5017.c63386969@nixpkgs.nixlore.dev>
+In-Reply-To: <5017@nixpkgs.nixlore.dev>
+References: <5017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4999
-X-GitHub-Login: aristidb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5017#issuecomment-63386969
+X-GitHub-Login: MarcWeber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 560d3d140e1ba39a2a47dd75744a68b4e9d53550.
+You're right, I forgot to remove debugging lines. (fixed)
