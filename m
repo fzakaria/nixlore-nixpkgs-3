@@ -1,27 +1,19 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "ardumont" <ardumont@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webkitgtk: 2.6.1 -> 2.6.2
-Date: Mon, 17 Nov 2014 22:41:26 +0000
-Message-ID: <4738.c63390398@nixpkgs.nixlore.dev>
-In-Reply-To: <4738@nixpkgs.nixlore.dev>
-References: <4738@nixpkgs.nixlore.dev>
+Subject: Re: Why does `nix.proxy` does not also export a basic `no_proxy` env variable?
+Date: Mon, 17 Nov 2014 22:44:39 +0000
+Message-ID: <5021.c63390859@nixpkgs.nixlore.dev>
+In-Reply-To: <5021@nixpkgs.nixlore.dev>
+References: <5021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4738#issuecomment-63390398
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5021#issuecomment-63390859
+X-GitHub-Login: ardumont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed in 927c78c
+I confirm that using for example `environment.variables` could work but the scattered perimeter issue remains...
 
-On Mon, Nov 17, 2014 at 8:26 PM, k0ral notifications@github.com wrote:
+Here is a sample I tested - https://github.com/ardumont/dot-files/blob/master/nixos/dagobah/network.nix#L4-L7.
 
-> Fair enough, thank you for saving me the trouble :) .
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/pull/4738#issuecomment-63360201.
-
-## 
-
-www.debian.org - The Universal Operating System
+(this generates a file sourced from /etc/profile which contains the needed proxy env.)
