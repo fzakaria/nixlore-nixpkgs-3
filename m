@@ -1,17 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "jyp" <jyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix pidgin-with-plugins derivation
-Date: Mon, 17 Nov 2014 10:44:45 +0000
-Message-ID: <5009.c63286998@nixpkgs.nixlore.dev>
-In-Reply-To: <5009@nixpkgs.nixlore.dev>
-References: <5009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add haskell package: parsek
+Date: Mon, 17 Nov 2014 11:17:12 +0000
+Message-ID: <5012.c63290589@nixpkgs.nixlore.dev>
+In-Reply-To: <5012@nixpkgs.nixlore.dev>
+References: <5012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5009#issuecomment-63286998
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5012#issuecomment-63290589
+X-GitHub-Login: jyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Oh course, I was just trying to remember how things were when I've tested it the last time (and maybe it was me who have broken this at some point) -- no offense.
-
-Nikolay.
+Ok, I have rebased. I am a bit new to rebasing, so please let me know if any issue remains.
