@@ -1,20 +1,21 @@
-From: "MarcWeber" <MarcWeber@users.noreply.github.com>
+From: "doublec" <doublec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adding rethinkdb-1.15
-Date: Tue, 18 Nov 2014 00:16:58 +0000
-Message-ID: <5017.c63401535@nixpkgs.nixlore.dev>
-In-Reply-To: <5017@nixpkgs.nixlore.dev>
-References: <5017@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update Tor Browser to 4.0.1
+Date: Tue, 18 Nov 2014 00:54:47 +0000
+Message-ID: <5023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5017#issuecomment-63401535
-X-GitHub-Login: MarcWeber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5023
+X-GitHub-Login: doublec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could it be possible to put these node packages to top-level node-packages?
-> I hit the issue "use an older version" 3 times - so keeping it separate
-> seems to be the best thing to do unless the top-level thing exposes an
-> api: node_modules.force_version { 'package-a' = 2.0 } or such, and then
-> maintaining that global list would be more likely to cause breakage in
-> the future. I could be wrong.
+Updates Tor Browser to 4.0.1. This requires the gcc 4.9 runtime, hence the modification in all-packages.nix.
+
+Add myself to the maintainers.
+
+I have tested this on an x86_64 nixos machine.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5023
+base-commit: 253c54e411c786e261b780464f0a2cad556430d7
