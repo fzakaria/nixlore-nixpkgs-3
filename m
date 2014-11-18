@@ -1,43 +1,36 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] mono: update from 3.2.8 to 3.8.0
-Date: Tue, 18 Nov 2014 22:01:16 +0000
-Message-ID: <5041.patch.46e3a701a53b@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] fsharp: update from 3.1.1.26 to 3.1.1.31
+Date: Tue, 18 Nov 2014 22:01:17 +0000
+Message-ID: <5041.patch.038c7b3fbb64@nixpkgs.nixlore.dev>
 In-Reply-To: <5041@nixpkgs.nixlore.dev>
 References: <5041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5041/commits/46e3a701a53b74d5289a758d87196990bf4a46e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5041/commits/038c7b3fbb6410510d4ed1b3211f631383e551fb
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/mono/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/fsharp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/mono/default.nix b/pkgs/development/compilers/mono/default.nix
-index e098f48a24ce..8137b2a3ab32 100644
---- a/pkgs/development/compilers/mono/default.nix
-+++ b/pkgs/development/compilers/mono/default.nix
-@@ -6,10 +6,10 @@ let
- in
+diff --git a/pkgs/development/compilers/fsharp/default.nix b/pkgs/development/compilers/fsharp/default.nix
+index 179c70a5f47d..f1161dd4dd16 100644
+--- a/pkgs/development/compilers/fsharp/default.nix
++++ b/pkgs/development/compilers/fsharp/default.nix
+@@ -2,11 +2,11 @@
+ 
  stdenv.mkDerivation rec {
-   name = "mono-${version}";
--  version = "3.2.8";
-+  version = "3.8.0";
+   name = "fsharp-${version}";
+-  version = "3.1.1.26";
++  version = "3.1.1.31";
+ 
    src = fetchurl {
-     url = "http://download.mono-project.com/sources/mono/${name}.tar.bz2";
--    sha256 = "0h0s42pmgrhwqaym0b1401h70dcpr179ngcsp7f8i4hl4snqrd7x";
-+    sha256 = "0jraxsjn7ra6z02n4wjpbj21mxm2w50iqviqvfl0ajikbxahvf3i";
+     url = "https://github.com/fsharp/fsharp/archive/${version}.tar.gz";
+-    sha256 = "1yz3cq8ys6ryc6x3a0qyc100swrg2q3az8x8in1lp7c2c0l02zb2";
++    sha256 = "1c38jpisnh8slqaaw1bsccxgllpc6yivrpb86raw4xalcbsc6fcv";
    };
  
-   buildInputs = [bison pkgconfig glib gettext perl libgdiplus libX11 ncurses zlib];
-@@ -45,7 +45,6 @@ stdenv.mkDerivation rec {
-   #http://www.mono-project.com/Config_DllMap
-   postBuild = ''
-     find . -name 'config' -type f | while read i; do
--        sed -i "s@libMonoPosixHelper.so@$out/lib/libMonoPosixHelper.so@g" $i
-         sed -i "s@libX11.so.6@${libX11}/lib/libX11.so.6@g" $i
-         sed -i "s@/.*libgdiplus.so@${libgdiplus}/lib/libgdiplus.so@g" $i
-     done
+   buildInputs = [ mono pkgconfig autoconf automake which ];
