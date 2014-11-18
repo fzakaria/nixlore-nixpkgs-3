@@ -1,134 +1,43 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] Removes gtksourceview-sharp (broken)
-Date: Tue, 18 Nov 2014 22:01:15 +0000
-Message-ID: <5041.patch.6d15aef1e365@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] mono: update from 3.2.8 to 3.8.0
+Date: Tue, 18 Nov 2014 22:01:16 +0000
+Message-ID: <5041.patch.46e3a701a53b@nixpkgs.nixlore.dev>
 In-Reply-To: <5041@nixpkgs.nixlore.dev>
 References: <5041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5041/commits/6d15aef1e3653913e78fb98edadcd831f11e337b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5041/commits/46e3a701a53b74d5289a758d87196990bf4a46e0
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/gtksourceview-sharp/builder.sh  | 11 -----
- .../libraries/gtksourceview-sharp/default.nix | 19 --------
- .../gtksourceview-sharp/prefix.patch          | 46 -------------------
- pkgs/top-level/all-packages.nix               |  5 --
- 4 files changed, 81 deletions(-)
- delete mode 100644 pkgs/development/libraries/gtksourceview-sharp/builder.sh
- delete mode 100644 pkgs/development/libraries/gtksourceview-sharp/default.nix
- delete mode 100644 pkgs/development/libraries/gtksourceview-sharp/prefix.patch
+ pkgs/development/compilers/mono/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/gtksourceview-sharp/builder.sh b/pkgs/development/libraries/gtksourceview-sharp/builder.sh
-deleted file mode 100644
-index 4b8f757540b5..000000000000
---- a/pkgs/development/libraries/gtksourceview-sharp/builder.sh
-+++ /dev/null
-@@ -1,11 +0,0 @@
--source $stdenv/setup
--
--genericBuild
--
--# !!! hack
--export ALL_INPUTS="$out $pkgs"
--
--find $out -name "*.dll.config" | while read configFile; do
--    echo "modifying config file $configFile"
--    $monoDLLFixer "$configFile"
--done
-diff --git a/pkgs/development/libraries/gtksourceview-sharp/default.nix b/pkgs/development/libraries/gtksourceview-sharp/default.nix
-deleted file mode 100644
-index 56c6e1b1ee5b..000000000000
---- a/pkgs/development/libraries/gtksourceview-sharp/default.nix
-+++ /dev/null
-@@ -1,19 +0,0 @@
--{stdenv, fetchurl, pkgconfig, mono, gtksharp, gtksourceview, monoDLLFixer}:
--
--stdenv.mkDerivation {
--  name = "gtksourceview-sharp-0.6-pre40261";
--
--  builder = ./builder.sh;
--  src = fetchurl {
--    url = http://tarballs.nixos.org/gtksourceview-sharp-0.6-pre40261.tar.bz2;
--    md5 = "8bc26c182bd897f50988e110a9a11f34";
--  };
--
--  patches = [ ./prefix.patch ];
--
--  buildInputs = [
--    pkgconfig mono gtksharp gtksourceview
--  ];
--
--  inherit monoDLLFixer;
--}
-diff --git a/pkgs/development/libraries/gtksourceview-sharp/prefix.patch b/pkgs/development/libraries/gtksourceview-sharp/prefix.patch
-deleted file mode 100644
-index b1b692063445..000000000000
---- a/pkgs/development/libraries/gtksourceview-sharp/prefix.patch
-+++ /dev/null
-@@ -1,46 +0,0 @@
--diff -rc gtksourceview-sharp/gtksourceview/Makefile.in gtksourceview-sharp-new/gtksourceview/Makefile.in
--*** gtksourceview-sharp/gtksourceview/Makefile.in	2005-03-08 18:55:15.000000000 +0100
----- gtksourceview-sharp-new/gtksourceview/Makefile.in	2005-03-08 18:59:10.000000000 +0100
--***************
--*** 192,198 ****
--  EXTRA_DIST = $(sources) $(customs) Gtk.metadata gtksourceview-api.raw AssemblyInfo.cs.in
--  DISTCLEANFILES = AssemblyInfo.cs
--  noinst_DATA = gtksourceview-sharp.dll
--! apidir = $(gtksharp_prefix)/share/gapi-2.0
--  api_DATA = gtksourceview-api.xml
--  sources = \
--  GtkSourceView.cs
----- 192,198 ----
--  EXTRA_DIST = $(sources) $(customs) Gtk.metadata gtksourceview-api.raw AssemblyInfo.cs.in
--  DISTCLEANFILES = AssemblyInfo.cs
--  noinst_DATA = gtksourceview-sharp.dll
--! apidir = $(prefix)/share/gapi-2.0
--  api_DATA = gtksourceview-api.xml
--  sources = \
--  GtkSourceView.cs
--Only in gtksourceview-sharp-new/gtksourceview: Makefile.in~
--Only in gtksourceview-sharp-new/gtksourceview: Makefile.in.orig
--Only in gtksourceview-sharp-new/gtksourceview: Makefile.in.rej
--diff -rc gtksourceview-sharp/Makefile.in gtksourceview-sharp-new/Makefile.in
--*** gtksourceview-sharp/Makefile.in	2005-03-08 18:55:16.000000000 +0100
----- gtksourceview-sharp-new/Makefile.in	2005-03-08 18:59:33.000000000 +0100
--***************
--*** 211,217 ****
--  target_vendor = @target_vendor@
--  SUBDIRS = gtksourceview sample doc 
--  EXTRA_DIST = nemerle.lang vbnet.lang gtksourceview-sharp.pc.in gtk-sharp.snk
--! extra_langdir = $(gtksourceview_prefix)/share/gtksourceview-1.0/language-specs
--  extra_lang_DATA = nemerle.lang vbnet.lang
--  pkgconfigdir = $(libdir)/pkgconfig
--  pkgconfig_DATA = gtksourceview-sharp.pc
----- 211,217 ----
--  target_vendor = @target_vendor@
--  SUBDIRS = gtksourceview sample doc 
--  EXTRA_DIST = nemerle.lang vbnet.lang gtksourceview-sharp.pc.in gtk-sharp.snk
--! extra_langdir = $(prefix)/share/gtksourceview-1.0/language-specs
--  extra_lang_DATA = nemerle.lang vbnet.lang
--  pkgconfigdir = $(libdir)/pkgconfig
--  pkgconfig_DATA = gtksourceview-sharp.pc
--Only in gtksourceview-sharp-new/: Makefile.in~
--Only in gtksourceview-sharp-new/: Makefile.in.orig
--Only in gtksourceview-sharp-new/: Makefile.in.rej
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index adbea769ba5d..5bf40ee8fccd 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5605,11 +5605,6 @@ let
-               libgnomeprintui GConf gnomepanel;
+diff --git a/pkgs/development/compilers/mono/default.nix b/pkgs/development/compilers/mono/default.nix
+index e098f48a24ce..8137b2a3ab32 100644
+--- a/pkgs/development/compilers/mono/default.nix
++++ b/pkgs/development/compilers/mono/default.nix
+@@ -6,10 +6,10 @@ let
+ in
+ stdenv.mkDerivation rec {
+   name = "mono-${version}";
+-  version = "3.2.8";
++  version = "3.8.0";
+   src = fetchurl {
+     url = "http://download.mono-project.com/sources/mono/${name}.tar.bz2";
+-    sha256 = "0h0s42pmgrhwqaym0b1401h70dcpr179ngcsp7f8i4hl4snqrd7x";
++    sha256 = "0jraxsjn7ra6z02n4wjpbj21mxm2w50iqviqvfl0ajikbxahvf3i";
    };
  
--  gtksourceviewsharp = callPackage ../development/libraries/gtksourceview-sharp {
--    inherit (gnome) gtksourceview;
--    gtksharp = gtk-sharp;
--  };
--
-   gtkspell = callPackage ../development/libraries/gtkspell { };
- 
-   gtkspell3 = callPackage ../development/libraries/gtkspell/3.nix { };
+   buildInputs = [bison pkgconfig glib gettext perl libgdiplus libX11 ncurses zlib];
+@@ -45,7 +45,6 @@ stdenv.mkDerivation rec {
+   #http://www.mono-project.com/Config_DllMap
+   postBuild = ''
+     find . -name 'config' -type f | while read i; do
+-        sed -i "s@libMonoPosixHelper.so@$out/lib/libMonoPosixHelper.so@g" $i
+         sed -i "s@libX11.so.6@${libX11}/lib/libX11.so.6@g" $i
+         sed -i "s@/.*libgdiplus.so@${libgdiplus}/lib/libgdiplus.so@g" $i
+     done
