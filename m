@@ -1,33 +1,54 @@
-From: "Nikolay Amiantov" <ab@fmap.me>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sane: fix multifunctional devices rights conflict with cups
-Date: Tue, 18 Nov 2014 14:55:11 +0000
-Message-ID: <5036.patch.88d731925d62@nixpkgs.nixlore.dev>
-In-Reply-To: <5036@nixpkgs.nixlore.dev>
-References: <5036@nixpkgs.nixlore.dev>
+Subject: Swap error
+Date: Tue, 18 Nov 2014 15:08:24 +0000
+Message-ID: <5037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5036/commits/88d731925d62b162fc7b7b1bc8c75a519a9ac718
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5037
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/sane/backends.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hello! I have
 
-diff --git a/pkgs/applications/graphics/sane/backends.nix b/pkgs/applications/graphics/sane/backends.nix
-index 28d2f1e200b2..743215493187 100644
---- a/pkgs/applications/graphics/sane/backends.nix
-+++ b/pkgs/applications/graphics/sane/backends.nix
-@@ -33,8 +33,8 @@ stdenv.mkDerivation rec {
-   postInstall = ''
-     if test "$udevSupport" = "1"; then
-       mkdir -p $out/etc/udev/rules.d/
--      ./tools/sane-desc -m udev > $out/etc/udev/rules.d/60-libsane.rules || \
--      cp tools/udev/libsane.rules $out/etc/udev/rules.d/60-libsane.rules
-+      ./tools/sane-desc -m udev > $out/etc/udev/rules.d/49-libsane.rules || \
-+      cp tools/udev/libsane.rules $out/etc/udev/rules.d/49-libsane.rules
-     fi
-   '';
- 
+```
+ swapDevices =
+   [ { device = "/dev/md126p2"; }
+   ];
+```
+
+But last updates i'm getting
+
+```
+A dependency job for swap.target failed. See 'journalctl -xn' for details.
+warning: the following units failed: dev-disk-byx2did-mdx2duuidx2d503ce7ae:e0e0c113:0fbd5ce4:232cb0e3x2dpart2.swap, dev-disk-byx2duuid-650f9b63x2d68e4x2d45fcx2d97c7x2d00e73ec5470d.swap
+
+● dev-disk-byx2did-mdx2duuidx2d503ce7ae:e0e0c113:0fbd5ce4:232cb0e3x2dpart2.swap - /dev/disk/byx2did/mdx2duuidx2d503ce7ae:e0e0c113:0fbd5ce4:232cb0e3x2dpart2
+   Loaded: loaded
+   Active: failed (Result: exit-code) since Tue 2014-11-18 18:05:52 MSK; 12ms ago
+     What: /dev/disk/byx2did/mdx2duuidx2d503ce7ae:e0e0c113:0fbd5ce4:232cb0e3x2dpart2
+  Process: 27814 ExecActivate=/nix/store/ash6ha16a2rb2jyasxc8ljjjhp3iancv-util-linux-2.25.1/sbin/swapon /dev/disk/byx2did/mdx2duuidx2d503ce7ae:e0e0c113:0fbd5ce4:232cb0e3x2dpart2 (code=exited, status=255)
+
+Nov 18 18:05:52 nixos swapon[27814]: swapon: stat failed /dev/disk/byx2did/mdx2duuidx2d503ce7ae:e0e0c113:0fbd5ce4:232cb0e3x2dpart2: No such file or directory
+Nov 18 18:05:52 nixos systemd[1]: dev-disk-byx2did-mdx2duuidx2d503ce7ae:e0e0c113:0fbd5ce4:232cb0e3x2dpart2.swap swap process exited, code=exited status=255
+Nov 18 18:05:52 nixos systemd[1]: Failed to activate swap /dev/disk/byx2did/mdx2duuidx2d503ce7ae:e0e0c113:0fbd5ce4:232cb0e3x2dpart2.
+Nov 18 18:05:52 nixos systemd[1]: Unit dev-disk-byx2did-mdx2duuidx2d503ce7ae:e0e0c113:0fbd5ce4:232cb0e3x2dpart2.swap entered failed state.
+
+● dev-disk-byx2duuid-650f9b63x2d68e4x2d45fcx2d97c7x2d00e73ec5470d.swap - /dev/disk/byx2duuid/650f9b63x2d68e4x2d45fcx2d97c7x2d00e73ec5470d
+   Loaded: loaded
+   Active: failed (Result: exit-code) since Tue 2014-11-18 18:05:52 MSK; 317ms ago
+     What: /dev/disk/byx2duuid/650f9b63x2d68e4x2d45fcx2d97c7x2d00e73ec5470d
+  Process: 27813 ExecActivate=/nix/store/ash6ha16a2rb2jyasxc8ljjjhp3iancv-util-linux-2.25.1/sbin/swapon /dev/disk/byx2duuid/650f9b63x2d68e4x2d45fcx2d97c7x2d00e73ec5470d (code=exited, status=255)
+
+Nov 18 18:05:52 nixos systemd[1]: dev-disk-byx2duuid-650f9b63x2d68e4x2d45fcx2d97c7x2d00e73ec5470d.swap swap process exited, code=exited status=255
+Nov 18 18:05:52 nixos systemd[1]: Failed to activate swap /dev/disk/byx2duuid/650f9b63x2d68e4x2d45fcx2d97c7x2d00e73ec5470d.
+Nov 18 18:05:52 nixos systemd[1]: Unit dev-disk-byx2duuid-650f9b63x2d68e4x2d45fcx2d97c7x2d00e73ec5470d.swap entered failed state.
+Nov 18 18:05:52 nixos swapon[27813]: swapon: stat failed /dev/disk/byx2duuid/650f9b63x2d68e4x2d45fcx2d97c7x2d00e73ec5470d: No such file or directory
+warning: error(s) occured while switching to the new configuration
+```
+
+But my swap is running and system is updated. What's that?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/5037
