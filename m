@@ -1,20 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SLiMlock needs suid
-Date: Sat, 15 Nov 2014 22:47:59 +0000
-Message-ID: <2954.c63196202@nixpkgs.nixlore.dev>
-In-Reply-To: <2954@nixpkgs.nixlore.dev>
-References: <2954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CUPS version bump.
+Date: Tue, 18 Nov 2014 21:26:14 +0000
+Message-ID: <2906.c63547815@nixpkgs.nixlore.dev>
+In-Reply-To: <2906@nixpkgs.nixlore.dev>
+References: <2906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2954#issuecomment-63196202
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2906#issuecomment-63547815
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a permissions denied issue with `slock` as well. Running `sudo slock` for me locks the screen as the root user, but running `slock` without root privileges just gives me:
-
-```
-$ slock
-slock: cannot retrieve shadow entry (make sure to suid or sgid slock)
-```
+For me even the patch in cups fails to apply. Perhaps I'm doing something wrong, but the PR needs update also because of ijs and qpdf added to master...
