@@ -1,21 +1,15 @@
-From: "doublec" <doublec@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update aliceml to use git version of Alice ML
-Date: Tue, 18 Nov 2014 03:34:53 +0000
-Message-ID: <5013.c63417977@nixpkgs.nixlore.dev>
-In-Reply-To: <5013@nixpkgs.nixlore.dev>
-References: <5013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-generate-config: add 'lib' to module template
+Date: Tue, 18 Nov 2014 07:48:30 +0000
+Message-ID: <5016.merged.1416296910@nixpkgs.nixlore.dev>
+In-Reply-To: <5016@nixpkgs.nixlore.dev>
+References: <5016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5013#issuecomment-63417977
-X-GitHub-Login: doublec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5016
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just did a chroot build of aliceml with:
-
-```
-nix-build --option build-use-chroot true
-```
-
-and it built fine, no errors. Any thoughts what could be causing the issue? What can I do to closely reproduce the build to get the same failure?
+Merged into master as 8daa0767fa056242ce68435bc280a06090f32c34.
