@@ -1,28 +1,17 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "j-keck" <j-keck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GTK3 apps have no widget themes
-Date: Wed, 19 Nov 2014 17:42:21 +0000
-Message-ID: <5053@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sbt: update to version 0.13.7
+Date: Wed, 19 Nov 2014 17:53:58 +0000
+Message-ID: <5054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5053
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5054
+X-GitHub-Login: j-keck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GTK3 apps have no themes when run outside of Gnome. For example, with `gnome_themes_standard` installed in the user profile and the theme set to Adwaita, running
-
-```
-evince
-```
-
-has no theming. If you set `GTK_DATA_PREFIX` instead,
-
-```
-GTK_DATA_PREFIX=$HOME/.nix-profile evince
-```
-
-it is themed correctly. If the theme is installed in the system profile, set `GTK_DATA_PREFIX` appropriately.
+update from 0.13.6 to 0.13.7
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/5053
+GitHub: https://github.com/NixOS/nixpkgs/pull/5054
+base-commit: 8be7b23cb3535811b42f917c0b80cacb2eea9f18
