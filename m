@@ -1,12 +1,12 @@
 From: "drvirgilio" <drvirgilio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] new package: hayland
-Date: Wed, 19 Nov 2014 03:37:29 +0000
-Message-ID: <4999.c63587624@nixpkgs.nixlore.dev>
-In-Reply-To: <4999@nixpkgs.nixlore.dev>
-References: <4999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] new package: wayland-tracker
+Date: Wed, 19 Nov 2014 03:41:18 +0000
+Message-ID: <5001.c63587837@nixpkgs.nixlore.dev>
+In-Reply-To: <5001@nixpkgs.nixlore.dev>
+References: <5001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4999#issuecomment-63587624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5001#issuecomment-63587837
 X-GitHub-Login: drvirgilio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
