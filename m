@@ -1,50 +1,60 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/80] glibc: improve nscd version check after e316672dcb
-Date: Wed, 19 Nov 2014 17:06:17 +0000
-Message-ID: <5052.patch.975a82277889@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/80] linux-headers: Update to 3.12.32
+Date: Wed, 19 Nov 2014 17:06:18 +0000
+Message-ID: <5052.patch.cef0bcefc654@nixpkgs.nixlore.dev>
 In-Reply-To: <5052@nixpkgs.nixlore.dev>
 References: <5052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5052/commits/975a822778896c086438e22532fe58652c019499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5052/commits/cef0bcefc6544513fec9dec49686932ef15f1734
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+We can do this because bootstrap-tools contains an unxz program now
+(via busybox).
 ---
- pkgs/development/libraries/glibc/common.nix                | 7 +++++--
- .../libraries/glibc/glibc-remove-datetime-from-nscd.patch  | 2 +-
- 2 files changed, 6 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/kernel-headers/3.12.nix      | 6 +++---
+ pkgs/stdenv/linux/scripts/unpack-bootstrap-tools.sh | 7 ++++++-
+ 2 files changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
-index 2559dea26539..da1d4f08fa2f 100644
---- a/pkgs/development/libraries/glibc/common.nix
-+++ b/pkgs/development/libraries/glibc/common.nix
-@@ -69,8 +69,11 @@ stdenv.mkDerivation ({
-     + ''
-       echo "LDFLAGS-nscd += -static-libgcc" >> nscd/Makefile
-     ''
--    # Replace the date and time in nscd by $out.
--    #  It is used as a protocol compatibility check.
-+    # Replace the date and time in nscd by a prefix of $out.
-+    # It is used as a protocol compatibility check.
-+    # Note: the size of the struct changes, but using only a part
-+    # would break hash-rewriting. When receiving stats it does check
-+    # that the struct sizes match and can't cause overflow or something.
-     + ''
-       cat ${./glibc-remove-datetime-from-nscd.patch} \
-         | sed "s,@out@,$out," | patch -p1
-diff --git a/pkgs/development/libraries/glibc/glibc-remove-datetime-from-nscd.patch b/pkgs/development/libraries/glibc/glibc-remove-datetime-from-nscd.patch
-index 0a5456ea5c42..db010e62366b 100644
---- a/pkgs/development/libraries/glibc/glibc-remove-datetime-from-nscd.patch
-+++ b/pkgs/development/libraries/glibc/glibc-remove-datetime-from-nscd.patch
-@@ -5,7 +5,7 @@
-  
-  /* We use this to make sure the receiver is the same.  */
- -static const char compilation[21] = __DATE__ " " __TIME__;
--+static const char compilation[21] = "@out@";
-++static const char compilation[] = "@out@";
-  
-  /* Statistic data for one database.  */
-  struct dbstat
+diff --git a/pkgs/os-specific/linux/kernel-headers/3.12.nix b/pkgs/os-specific/linux/kernel-headers/3.12.nix
+index 9bf189c40eda..2fd34c68edc6 100644
+--- a/pkgs/os-specific/linux/kernel-headers/3.12.nix
++++ b/pkgs/os-specific/linux/kernel-headers/3.12.nix
+@@ -4,7 +4,7 @@ assert cross == null -> stdenv.isLinux;
+ 
+ let
+ 
+-  version = "3.12.6";
++  version = "3.12.32";
+ 
+   kernelHeadersBaseConfig =
+     if cross == null
+@@ -17,8 +17,8 @@ stdenv.mkDerivation {
+   name = "linux-headers-${version}";
+ 
+   src = fetchurl {
+-    url = "mirror://kernel/linux/kernel/v3.x/linux-${version}.tar.bz2";
+-    sha256 = "1qh6f1az0flfrbkdjx1i9r7yf31ad0gxigax91nd33z2jmd6h4df";
++    url = "mirror://kernel/linux/kernel/v3.x/linux-${version}.tar.xz";
++    sha256 = "1hzws2bf267hfk81ywqcxspkyi1lg56x63izdc0pv1338xcfas53";
+   };
+ 
+   targetConfig = if cross != null then cross.config else null;
+diff --git a/pkgs/stdenv/linux/scripts/unpack-bootstrap-tools.sh b/pkgs/stdenv/linux/scripts/unpack-bootstrap-tools.sh
+index 9db5d2c88e5d..52953c9b88da 100644
+--- a/pkgs/stdenv/linux/scripts/unpack-bootstrap-tools.sh
++++ b/pkgs/stdenv/linux/scripts/unpack-bootstrap-tools.sh
+@@ -55,4 +55,9 @@ echo "#! $out/bin/sh" > $out/bin/egrep
+ echo "exec $out/bin/grep -E \"\$@\"" >> $out/bin/egrep
+ echo "#! $out/bin/sh" > $out/bin/fgrep
+ echo "exec $out/bin/grep -F \"\$@\"" >> $out/bin/fgrep
+-chmod +x $out/bin/egrep $out/bin/fgrep
++
++# Provide xz (actually only xz -d will work).
++echo "#! $out/bin/sh" > $out/bin/xz
++echo "exec $builder unxz \"\$@\"" >> $out/bin/xz
++
++chmod +x $out/bin/egrep $out/bin/fgrep $out/bin/xz
