@@ -1,15 +1,18 @@
-From: "levicc00123" <levicc00123@users.noreply.github.com>
+From: "goblin" <goblin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Added memcache, a memcache client library for haskell. (from hackage)
-Date: Wed, 19 Nov 2014 19:50:45 +0000
-Message-ID: <4899.closed.1416426645@nixpkgs.nixlore.dev>
-In-Reply-To: <4899@nixpkgs.nixlore.dev>
-References: <4899@nixpkgs.nixlore.dev>
+Subject: openssh fails because anonscm.debian.org is down
+Date: Wed, 19 Nov 2014 21:16:06 +0000
+Message-ID: <5055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4899
-X-GitHub-Login: levicc00123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5055
+X-GitHub-Login: goblin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Can't build openssh since I can't get `CVE-2014-2653.patch` since anonscm.debian.org is down, and apparently has been for a while.
+
+Can anyone please provide an alternative location?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/5055
