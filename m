@@ -1,12 +1,12 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/80] xorg.xf86-video-vmware: fix build against glibc-2.20
-Date: Wed, 19 Nov 2014 17:06:07 +0000
-Message-ID: <5052.patch.4cc61d6d080a@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/80] xorg.xf86-input-vmmouse: fix build with glibc-2.20
+Date: Wed, 19 Nov 2014 17:06:08 +0000
+Message-ID: <5052.patch.95b475da0925@nixpkgs.nixlore.dev>
 In-Reply-To: <5052@nixpkgs.nixlore.dev>
 References: <5052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5052/commits/4cc61d6d080a10c80267463a340dbe42f0ad0174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5052/commits/95b475da0925230b6610330d6f6b7fec4729a6dd
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,18 +17,18 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index 246ed94cd1ab..19c119ad74c6 100644
+index 19c119ad74c6..ca3d16d1f9be 100644
 --- a/pkgs/servers/x11/xorg/overrides.nix
 +++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -203,6 +203,11 @@ in
- 
-   xf86videovmware = attrs: attrs // {
-     buildInputs =  attrs.buildInputs ++ [ args.mesa_drivers ]; # for libxatracker
+@@ -188,6 +188,11 @@ in
+       "--with-xorg-conf-dir=$(out)/share/X11/xorg.conf.d"
+       "--with-udev-rules-dir=$(out)/lib/udev/rules.d"
+     ];
 +    patches = [( args.fetchpatch {
-+      url = "http://cgit.freedesktop.org/xorg/driver/xf86-video-vmware/patch/"
-+        + "?id=4664412d7a5266d2b392957406b34abc5db95e48";
-+      sha256 = "1gix83f1is91iq1zd66nj4k72jm24jjjd9s9l0bzpzhgc8smqdk2";
++      url = "http://cgit.freedesktop.org/xorg/driver/xf86-input-vmmouse/patch/"
++        + "?id=1cbbc03c4b37d57760c57bd2e0b0f89d744a5795";
++      sha256 = "1qkhwj2yal0cz15lv9557d10ylvxlq05ibq43pm2rrvqdg3mb6h4";
 +    })];
    };
  
-   xf86videoqxl = attrs: attrs // {
+   xf86videoati = attrs: attrs // {
