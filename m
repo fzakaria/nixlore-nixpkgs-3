@@ -1,23 +1,19 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use nixos.pool.ntp.org instead of pool.ntp.org per default
-Date: Wed, 19 Nov 2014 13:16:16 +0000
-Message-ID: <4824.c63637712@nixpkgs.nixlore.dev>
-In-Reply-To: <4824@nixpkgs.nixlore.dev>
-References: <4824@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libcurl: Honor $SSL_CERT_FILE
+Date: Wed, 19 Nov 2014 13:47:34 +0000
+Message-ID: <5047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4824#issuecomment-63637712
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5047
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Vendor Zone status:
+This makes libcurl search `getenv("SSL_CERT_FILE")` for https urls. 
 
-```
-nixos
-Organization: NixOS
-Status: New
-```
+I'm submitting this as a pull request as I'm not 100% sure there aren't any security implications from this.
 
-so, still not processed :-/
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5047
+base-commit: 5e5346bfd7afb9857b864c8b35fd12057c88f70c
