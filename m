@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package FlowType: static type checker for javascript
-Date: Wed, 19 Nov 2014 01:51:10 +0000
-Message-ID: <5042.c63579742@nixpkgs.nixlore.dev>
-In-Reply-To: <5042@nixpkgs.nixlore.dev>
-References: <5042@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/18] systemd: Add ability to define networks
+Date: Wed, 19 Nov 2014 03:08:26 +0000
+Message-ID: <5043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5042#issuecomment-63579742
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5043
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Explain relations with nix?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5043
+base-commit: 20487919b2d349895798af6579b1097528f17ad2
