@@ -1,15 +1,16 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "Gonzih" <Gonzih@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Provide ability to override editor globally
-Date: Sun, 02 Nov 2014 13:32:16 +0000
-Message-ID: <860.closed.1414935136@nixpkgs.nixlore.dev>
-In-Reply-To: <860@nixpkgs.nixlore.dev>
-References: <860@nixpkgs.nixlore.dev>
+Subject: Re: Teamviewer 8 doesn't start
+Date: Wed, 19 Nov 2014 09:44:30 +0000
+Message-ID: <785.c63614388@nixpkgs.nixlore.dev>
+In-Reply-To: <785@nixpkgs.nixlore.dev>
+References: <785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/860
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/785#issuecomment-63614388
+X-GitHub-Login: Gonzih
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+It's also relevant to teamviewer9. Is it possible to add teamviewer service from package?
+Would be great of course to have something like services.teamviewer.enabled = true and everything just works. Not sure how hard is it to implement something like that.
