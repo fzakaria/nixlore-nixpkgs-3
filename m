@@ -1,50 +1,86 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 57/80] mesa: use upstream patch to fix doCheck again
-Date: Wed, 19 Nov 2014 17:06:44 +0000
-Message-ID: <5052.patch.5c01205bf767@nixpkgs.nixlore.dev>
+Subject: [PATCH 58/80] docbook5: Install a catalog.xml
+Date: Wed, 19 Nov 2014 17:06:45 +0000
+Message-ID: <5052.patch.9adc6fe27666@nixpkgs.nixlore.dev>
 In-Reply-To: <5052@nixpkgs.nixlore.dev>
 References: <5052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5052/commits/5c01205bf767b4dd3230a4085f2f03acfe2ba2a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5052/commits/9adc6fe2766669330c5287a276e93c4777fed902
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/mesa/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ .../sgml+xml/schemas/docbook-5.0/builder.sh   | 17 -----------
+ .../sgml+xml/schemas/docbook-5.0/default.nix  | 28 +++++++++++++++++--
+ 2 files changed, 25 insertions(+), 20 deletions(-)
+ delete mode 100644 pkgs/data/sgml+xml/schemas/docbook-5.0/builder.sh
 
-diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-index 4536316b8018..a3b40eb612c2 100644
---- a/pkgs/development/libraries/mesa/default.nix
-+++ b/pkgs/development/libraries/mesa/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgconfig, intltool, flex, bison, autoreconfHook, substituteAll
-+{ stdenv, fetchurl, fetchpatch, pkgconfig, intltool, flex, bison, autoreconfHook, substituteAll
- , python, libxml2Python, file, expat, makedepend
- , libdrm, xorg, wayland, udev, llvm, libffi
- , libvdpau, libelf
-@@ -45,6 +45,12 @@ stdenv.mkDerivation {
-     ./glx_ro_text_segm.patch # fix for grsecurity/PaX
-    # TODO: revive ./dricore-gallium.patch when it gets ported (from Ubuntu),
-    #  as it saved ~35 MB in $drivers; watch https://launchpad.net/ubuntu/+source/mesa/+changelog
-+    (fetchpatch {
-+      name = "fix-lp_test_arit.diff";
-+      url = "http://cgit.freedesktop.org/mesa/mesa/patch/"
-+        + "?id=8148a06b8fdb734f7f9a11ce787ee6505939fdaa";
-+      sha256 = "0k2bnl7d28nx2y88jchw6jj4f3xfdjjvz4vpvhc40060c2iz8fla";
-+    })
-   ] ++ optional stdenv.isLinux
-       (substituteAll {
-         src = ./dlopen-absolute-paths.diff;
-@@ -103,7 +109,7 @@ stdenv.mkDerivation {
-     ;
+diff --git a/pkgs/data/sgml+xml/schemas/docbook-5.0/builder.sh b/pkgs/data/sgml+xml/schemas/docbook-5.0/builder.sh
+deleted file mode 100644
+index 96ad77eaa57c..000000000000
+--- a/pkgs/data/sgml+xml/schemas/docbook-5.0/builder.sh
++++ /dev/null
+@@ -1,17 +0,0 @@
+-source $stdenv/setup
+-
+-unpackFile $src
+-
+-cd docbook-*
+-
+-mkdir -p $out/xml/rng
+-cp -prv rng $out/xml/rng/docbook
+-
+-mkdir -p $out/xml/dtd
+-cp -prv dtd $out/xml/dtd/docbook
+-
+-mkdir -p $out/share/doc
+-cp -prv docs $out/share/doc/docbook
+-
+-mkdir -p $out/share/docbook
+-cp -prv tools $out/share/docbook/
+diff --git a/pkgs/data/sgml+xml/schemas/docbook-5.0/default.nix b/pkgs/data/sgml+xml/schemas/docbook-5.0/default.nix
+index 1e0103a93059..a9d09945d7ff 100644
+--- a/pkgs/data/sgml+xml/schemas/docbook-5.0/default.nix
++++ b/pkgs/data/sgml+xml/schemas/docbook-5.0/default.nix
+@@ -1,13 +1,35 @@
+-{stdenv, fetchurl, unzip}:
++{ lib, stdenv, fetchurl, unzip }:
  
-   enableParallelBuilding = true;
--  #doCheck = true; # https://bugs.freedesktop.org/show_bug.cgi?id=67672
-+  doCheck = true;
+ stdenv.mkDerivation {
+   name = "docbook5-5.0";
+-  builder = ./builder.sh;
  
-   # move gallium-related stuff to $drivers, so $out doesn't depend on LLVM;
-   #   also move libOSMesa to $osmesa, as it's relatively big
+   src = fetchurl {
+     url = http://www.docbook.org/xml/5.0/docbook-5.0.zip;
+     sha256 = "13i04dkd709f0p5f2413sf2y9321pfi4y85ynf8wih6ryphnbk9x";
+   };
+ 
+-  buildInputs = [unzip];
++  buildInputs = [ unzip ];
++
++  installPhase =
++    ''
++      dst=$out/share/xml/docbook-5.0
++      mkdir -p $dst
++      cp -prv * $dst/
++
++      substituteInPlace $dst/catalog.xml --replace 'uri="' "uri=\"$dst/"
++
++      rm -rf $dst/docs $dst/ChangeLog
++
++      # Backwards compatibility. Will remove eventually.
++      mkdir -p $out/xml/rng $out/xml/dtd
++      ln -s $dst/rng $out/xml/rng/docbook
++      ln -s $dst/dtd $out/xml/dtd/docbook
++    '';
++
++  meta = {
++    description = "Schemas for DocBook 5.0, a semantic markup language for technical documentation";
++    homepage = http://docbook.org/xml/5.0/;
++    maintainers = [ lib.maintainers.eelco ];
++    platforms = lib.platforms.all;
++  };
+ }
