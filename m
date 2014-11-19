@@ -1,56 +1,49 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 60/80] docbook-xsl-ns: Cleanup
-Date: Wed, 19 Nov 2014 17:06:47 +0000
-Message-ID: <5052.patch.880616c35363@nixpkgs.nixlore.dev>
+Subject: [PATCH 61/80] libxslt: Fix propagation of the libxml2 setup hook
+Date: Wed, 19 Nov 2014 17:06:48 +0000
+Message-ID: <5052.patch.1e5242931b93@nixpkgs.nixlore.dev>
 In-Reply-To: <5052@nixpkgs.nixlore.dev>
 References: <5052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5052/commits/880616c353630fabb54ca33f8ef61b6be7274b13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5052/commits/1e5242931b938e2e5ae79ee7c7d2cf567024090b
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../stylesheets/xslt/docbook-xsl-ns/default.nix   | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/libxslt/default.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/data/sgml+xml/stylesheets/xslt/docbook-xsl-ns/default.nix b/pkgs/data/sgml+xml/stylesheets/xslt/docbook-xsl-ns/default.nix
-index bfe454a49fe1..36d2cc48c9f0 100644
---- a/pkgs/data/sgml+xml/stylesheets/xslt/docbook-xsl-ns/default.nix
-+++ b/pkgs/data/sgml+xml/stylesheets/xslt/docbook-xsl-ns/default.nix
-@@ -1,8 +1,8 @@
--{stdenv, fetchurl}:
-+{ lib, stdenv, fetchurl }:
+diff --git a/pkgs/development/libraries/libxslt/default.nix b/pkgs/development/libraries/libxslt/default.nix
+index fd84c53c88fd..c5b91f3c4910 100644
+--- a/pkgs/development/libraries/libxslt/default.nix
++++ b/pkgs/development/libraries/libxslt/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, libxml2 }:
++{ stdenv, fetchurl, libxml2, findXMLCatalogs }:
  
  stdenv.mkDerivation rec {
-   name = "docbook-xsl-ns-1.78.1";
--  
-+
-   src = fetchurl {
-     url = "mirror://sourceforge/docbook/${name}.tar.bz2";
-     sha256 = "1x3sc0axk9z3i6n0jhlsmzlmb723a4sjgslm9g12by6phirdx3ng";
-@@ -12,13 +12,20 @@ stdenv.mkDerivation rec {
+   name = "libxslt-1.1.28";
+@@ -10,6 +10,8 @@ stdenv.mkDerivation rec {
  
-   installPhase =
-     ''
-+      dst=$out/share/xml/docbook-xsl-ns
-+      mkdir -p $dst
-+      rm -rf RELEASE* README* INSTALL TODO NEWS* BUGS install.sh svn* tools log Makefile tests extensions webhelp
-+      mv * $dst/
-+
-+      # Backwards compatibility. Will remove eventually.
-       mkdir -p $out/xml/xsl
--      cd ..
--      mv docbook-xsl-ns-* $out/xml/xsl/docbook
-+      ln -s $dst $out/xml/xsl/docbook
-     '';
+   buildInputs = [ libxml2 ];
  
++  propagatedBuildInputs = [ findXMLCatalogs ];
++
+   patches = stdenv.lib.optionals stdenv.isSunOS [ ./patch-ah.patch ];
+ 
+   configureFlags = [
+@@ -21,11 +23,6 @@ stdenv.mkDerivation rec {
+     "--without-debugger"
+   ];
+ 
+-  postInstall = ''
+-    mkdir -p $out/nix-support
+-    ln -s ${libxml2}/nix-support/setup-hook $out/nix-support/
+-  '';
+-
    meta = {
-     homepage = http://wiki.docbook.org/topic/DocBookXslStylesheets;
-     description = "XSL stylesheets for transforming DocBook documents into HTML and various other formats";
-+    maintainers = [ lib.maintainers.eelco ];
-+    platforms = lib.platforms.all;
-   };
- }
+     homepage = http://xmlsoft.org/XSLT/;
+     description = "A C library and tools to do XSL transformations";
