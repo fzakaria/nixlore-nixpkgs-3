@@ -1,60 +1,89 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 64/80] fontconfig: drop infinality (for now), close #5140
-Date: Wed, 19 Nov 2014 17:06:51 +0000
-Message-ID: <5052.patch.3ef186bdb415@nixpkgs.nixlore.dev>
+Subject: [PATCH 65/80] *: fix builds by disregarding warning from new glibc
+Date: Wed, 19 Nov 2014 17:06:52 +0000
+Message-ID: <5052.patch.a68c1adc3592@nixpkgs.nixlore.dev>
 In-Reply-To: <5052@nixpkgs.nixlore.dev>
 References: <5052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5052/commits/3ef186bdb415ba9324d461ff0c182d1e97c7a3d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5052/commits/a68c1adc35920fa9ee7faf4311f2ad5311a92e99
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also the simplify the expression when we rebuild anyway.
+Says: #warning "_BSD_SOURCE and _SVID_SOURCE are deprecated, use _DEFAULT_SOURCE"
+CC: #4803. There will likely appear more of these errors on Hydra in time.
 ---
- .../libraries/fontconfig/default.nix          | 22 +++++--------------
- 1 file changed, 6 insertions(+), 16 deletions(-)
+ pkgs/applications/networking/browsers/netsurf/libwapcaplet.nix | 2 ++
+ pkgs/development/compilers/go/default.nix                      | 2 ++
+ pkgs/development/tools/misc/tcptrack/default.nix               | 2 ++
+ pkgs/os-specific/linux/kernel/perf.nix                         | 2 ++
+ pkgs/tools/networking/inadyn/default.nix                       | 2 ++
+ 5 files changed, 10 insertions(+)
 
-diff --git a/pkgs/development/libraries/fontconfig/default.nix b/pkgs/development/libraries/fontconfig/default.nix
-index bb8289b661ee..158c3dcf07dd 100644
---- a/pkgs/development/libraries/fontconfig/default.nix
-+++ b/pkgs/development/libraries/fontconfig/default.nix
-@@ -23,22 +23,12 @@ stdenv.mkDerivation rec {
-     sha256 = "16baa4g5lswkyjlyf1h5lwc0zjap7c4d8grw79349a5w6dsl8qnw";
-   };
+diff --git a/pkgs/applications/networking/browsers/netsurf/libwapcaplet.nix b/pkgs/applications/networking/browsers/netsurf/libwapcaplet.nix
+index 8d19d1c1ef24..5aa15d7b80d0 100644
+--- a/pkgs/applications/networking/browsers/netsurf/libwapcaplet.nix
++++ b/pkgs/applications/networking/browsers/netsurf/libwapcaplet.nix
+@@ -7,6 +7,8 @@ stdenv.mkDerivation {
+                (fetchurl { url = "http://mawercer.de/~nix/repos/libwapcaplet-9721.tar.gz"; sha256 = "7f9f32ca772c939d67f3bc8bf0705544c2b2950760da3fe6a4e069ad0f77d91a"; });
+   # END
  
--  infinality_patch =
--    let subvers = "1";
--      in fetchurl {
--        url = http://www.infinality.net/fedora/linux/zips/fontconfig-infinality-1-20130104_1.tar.bz2;
--        sha256 = "1fm5xx0mx2243jrq5rxk4v0ajw2nawpj23399h710bx6hd1rviq7";
--      }
--    ;
--
-   patches = [
--    (fetchpatch ({
--        url = "http://cgit.freedesktop.org/fontconfig/patch/?id=f44157c809d280e2a0ce87fb078fc4b278d24a67";
--        sha256 = "19s5irclg4irj2yxd7xw9yikbazs9263px8qbv4r21asw06nfalv";
--      } // stdenv.lib.optionalAttrs (!stdenv.isLinux) {
--        name = "fc-cache-bug-77252.patch"; # TODO: collapse on mass rebuild
--      }
--    ))
-+    (fetchpatch {
-+      name = "fc-cache-bug-77252.patch"; # TODO: collapse on mass rebuild
-+      url = "http://cgit.freedesktop.org/fontconfig/patch/?id=f44157c809d280e2a0ce87fb078fc4b278d24a67";
-+      sha256 = "19s5irclg4irj2yxd7xw9yikbazs9263px8qbv4r21asw06nfalv";
-+    })
-     (substituteAll {
-       src = ./config-compat.patch;
-       inherit configVersion;
-@@ -72,7 +62,7 @@ stdenv.mkDerivation rec {
-   installFlags = "fc_cachedir=$(TMPDIR)/dummy RUN_FC_CACHE_TEST=false";
++  NIX_CFLAGS_COMPILE = "-Wno-error=cpp";
++
+   installPhase = "make PREFIX=$out install";
+   buildInputs = [];
  
-   postInstall = ''
--    cd "$out/etc/fonts" && tar xvf ${infinality_patch}
-+    cd "$out/etc/fonts"
-     rm conf.d/{50-user,51-local}.conf
-     "${libxslt}/bin/xsltproc" --stringparam fontDirectories "${fontbhttf}" \
-       --stringparam fontconfig "$out" \
+diff --git a/pkgs/development/compilers/go/default.nix b/pkgs/development/compilers/go/default.nix
+index e289ce14ee11..b35159c10e79 100644
+--- a/pkgs/development/compilers/go/default.nix
++++ b/pkgs/development/compilers/go/default.nix
+@@ -60,6 +60,8 @@ stdenv.mkDerivation {
+           else throw "Unsupported system";
+   GOARM = stdenv.lib.optionalString (stdenv.system == "armv5tel-linux") "5";
+ 
++  NIX_CFLAGS_COMPILE = "-Wno-error=cpp";
++
+   installPhase = ''
+     mkdir -p "$out/bin"
+     export GOROOT="$(pwd)/"
+diff --git a/pkgs/development/tools/misc/tcptrack/default.nix b/pkgs/development/tools/misc/tcptrack/default.nix
+index 645bd0611777..a6e40a4809ab 100644
+--- a/pkgs/development/tools/misc/tcptrack/default.nix
++++ b/pkgs/development/tools/misc/tcptrack/default.nix
+@@ -12,6 +12,8 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ ncurses libpcap ];
+ 
++  NIX_CFLAGS_COMPILE = "-Wno-error=cpp";
++
+   meta = with stdenv.lib; {
+     description = "libpcap based program for live TCP connection monitoring";
+     homepage = http://www.rhythm.cx/~steve/devel/tcptrack/; # dead link
+diff --git a/pkgs/os-specific/linux/kernel/perf.nix b/pkgs/os-specific/linux/kernel/perf.nix
+index 8b8f7e1e78db..be375ea310f1 100644
+--- a/pkgs/os-specific/linux/kernel/perf.nix
++++ b/pkgs/os-specific/linux/kernel/perf.nix
+@@ -25,6 +25,8 @@ stdenv.mkDerivation {
+   buildInputs = [ elfutils python perl newt slang pkgconfig] ++
+     stdenv.lib.optional withGtk gtk;
+ 
++  NIX_CFLAGS_COMPILE = "-Wno-error=cpp";
++
+   installFlags = "install install-man ASCIIDOC8=1";
+ 
+   inherit elfutils;
+diff --git a/pkgs/tools/networking/inadyn/default.nix b/pkgs/tools/networking/inadyn/default.nix
+index a821684e5b4b..7e4d5fbe5f05 100644
+--- a/pkgs/tools/networking/inadyn/default.nix
++++ b/pkgs/tools/networking/inadyn/default.nix
+@@ -17,6 +17,8 @@ stdenv.mkDerivation {
+ 
+   buildInputs = [ gnutls ];
+ 
++  NIX_CFLAGS_COMPILE = "-Wno-error=cpp";
++
+   meta = {
+     homepage = http://inadyn.sourceforge.net/;
+     description = "Free dynamic DNS client";
