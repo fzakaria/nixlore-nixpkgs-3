@@ -1,43 +1,82 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] eaglemode: update and fix 404
-Date: Wed, 19 Nov 2014 12:49:34 +0000
-Message-ID: <5046.patch.a726dd7697df@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] mutt-with-sidebar: simplify, fix checksum
+Date: Wed, 19 Nov 2014 12:49:35 +0000
+Message-ID: <5046.patch.9c658343dd2a@nixpkgs.nixlore.dev>
 In-Reply-To: <5046@nixpkgs.nixlore.dev>
 References: <5046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5046/commits/a726dd7697df2f190d0f513b710a04476a66cb33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5046/commits/9c658343dd2a6bc27e6e98c4c255fb44561151ca
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/eaglemode/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../networking/mailreaders/mutt/default.nix   | 22 +++++++++----------
+ pkgs/top-level/all-packages.nix               |  1 -
+ 2 files changed, 11 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/applications/misc/eaglemode/default.nix b/pkgs/applications/misc/eaglemode/default.nix
-index ea9383a6e10f..9d9b22abcb19 100644
---- a/pkgs/applications/misc/eaglemode/default.nix
-+++ b/pkgs/applications/misc/eaglemode/default.nix
-@@ -1,16 +1,16 @@
- { stdenv, fetchurl, perl, libX11, libjpeg, libpng, libtiff, pkgconfig,
--librsvg, glib, gtk, libXext, libXxf86vm, poppler }:
-+librsvg, glib, gtk, libXext, libXxf86vm, poppler, xineLib }:
+diff --git a/pkgs/applications/networking/mailreaders/mutt/default.nix b/pkgs/applications/networking/mailreaders/mutt/default.nix
+index 4091876cbe3c..7c60864b486c 100644
+--- a/pkgs/applications/networking/mailreaders/mutt/default.nix
++++ b/pkgs/applications/networking/mailreaders/mutt/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, ncurses, which, perl, automake, autoconf
++{ stdenv, fetchurl, ncurses, which, perl, autoreconfHook
+ , sslSupport ? true
+ , imapSupport ? true
+ , headerCache ? true
+@@ -14,6 +14,7 @@
+ assert headerCache -> gdbm != null;
+ assert sslSupport -> openssl != null;
+ assert saslSupport -> cyrus_sasl != null;
++assert gpgmeSupport -> gpgme != null;
  
- stdenv.mkDerivation rec {
--  name = "eaglemode-0.85.0";
-+  name = "eaglemode-0.86.0";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/eaglemode/${name}.tar.bz2";
--    sha256 = "0mz4rg2k36wvcv55dg0a5znaczpl5h4gwkkb34syj89xk8jlbwsc";
-+    sha256 = "1a2hzyck95g740qg4p4wd4fjwsmlknh75i9sbx5r5v9pyr4i3m4f";
+ let
+   version = "1.5.23";
+@@ -26,15 +27,14 @@ stdenv.mkDerivation rec {
+     sha256 = "0dzx4qk50pjfsb6cs5jahng96a52k12f7pm0sc78iqdrawg71w1s";
    };
  
-   buildInputs = [ perl libX11 libjpeg libpng libtiff pkgconfig
--    librsvg glib gtk libXxf86vm libXext poppler ];
-+    librsvg glib gtk libXxf86vm libXext poppler xineLib ];
+-  buildInputs = [
+-    ncurses which perl
+-    (if headerCache then gdbm else null)
+-    (if sslSupport then openssl else null)
+-    (if saslSupport then cyrus_sasl else null)
+-    (if gpgmeSupport then gpgme else null)
+-  ]
+-  ++ (stdenv.lib.optionals withSidebar [automake autoconf])
+-  ;
++  buildInputs = with stdenv.lib;
++    [ ncurses which perl ]
++    ++ optional headerCache gdbm
++    ++ optional sslSupport openssl
++    ++ optional saslSupport cyrus_sasl
++    ++ optional gpgmeSupport gpgme;
++
++  nativeBuildInputs = stdenv.lib.optional withSidebar autoreconfHook;
  
-   # The program tries to dlopen both Xxf86vm and Xext, so we use the
-   # trick on NIX_LDFLAGS and dontPatchELF to make it find them.
+   configureFlags = [
+     "--with-mailpath=" "--enable-smtp"
+@@ -59,7 +59,7 @@ stdenv.mkDerivation rec {
+   patches = [] ++
+     (stdenv.lib.optional withSidebar (fetchurl {
+       url = http://lunar-linux.org/~tchan/mutt/patch-1.5.23.sidebar.20140412.txt;
+-      sha256 = "0bq556sycl0qkr5vg5c3l16bh2bifqc2j7d64n4hw19q0ba2b45w";
++      sha256 = "1i2r7dj0pd1k0z3jjxn2szi6sf0k28i8dwhr4f65pn8r2lh3wisz";
+     }));
+ 
+   meta = with stdenv.lib; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3fc9ee5746b5..ac8834062e57 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10227,7 +10227,6 @@ let
+   mutt = callPackage ../applications/networking/mailreaders/mutt { };
+   mutt-with-sidebar = callPackage ../applications/networking/mailreaders/mutt {
+     withSidebar = true;
+-    automake = automake113x;
+   };
+ 
+   namecoin = callPackage ../applications/misc/namecoin { };
