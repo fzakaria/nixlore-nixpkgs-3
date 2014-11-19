@@ -1,19 +1,52 @@
-From: "the-kenny" <the-kenny@users.noreply.github.com>
+From: "Moritz Ulrich" <moritz@tarn-vedra.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libcurl: Honor $SSL_CERT_FILE
-Date: Wed, 19 Nov 2014 13:47:34 +0000
-Message-ID: <5047@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libcurl: Honor $SSL_CERT_FILE
+Date: Wed, 19 Nov 2014 13:47:35 +0000
+Message-ID: <5047.patch.f4ab3dc223ed@nixpkgs.nixlore.dev>
+In-Reply-To: <5047@nixpkgs.nixlore.dev>
+References: <5047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5047/commits/f4ab3dc223ede44cb9d20ed0638d7528219b04fa
 X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes libcurl search `getenv("SSL_CERT_FILE")` for https urls. 
-
-I'm submitting this as a pull request as I'm not 100% sure there aren't any security implications from this.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/5047
-base-commit: 5e5346bfd7afb9857b864c8b35fd12057c88f70c
+ pkgs/tools/networking/curl/7.15.nix    | 6 ++++++
+ pkgs/tools/networking/curl/default.nix | 5 +++++
+ 2 files changed, 11 insertions(+)
+
+diff --git a/pkgs/tools/networking/curl/7.15.nix b/pkgs/tools/networking/curl/7.15.nix
+index 0a87eaa944cd..df42b7d290ea 100644
+--- a/pkgs/tools/networking/curl/7.15.nix
++++ b/pkgs/tools/networking/curl/7.15.nix
+@@ -32,6 +32,12 @@ stdenv.mkDerivation rec {
+   preConfigure = ''
+     sed -e 's|/usr/bin|/no-such-path|g' -i.bak configure
+   '';
++
++  # make curl honor CURL_CA_BUNDLE & SSL_CERT_FILE
++  postConfigure = ''
++    echo  '#define CURL_CA_BUNDLE (getenv("CURL_CA_BUNDLE") || getenv("SSL_CERT_FILE"))' >> lib/curl_config.h
++  '';
++
+   configureFlags = [
+       ( if sslSupport then "--with-ssl=${openssl}" else "--without-ssl" )
+       ( if scpSupport then "--with-libssh2=${libssh2}" else "--without-libssh2" )
+diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
+index 85b935ebd767..f055680a2f0c 100644
+--- a/pkgs/tools/networking/curl/default.nix
++++ b/pkgs/tools/networking/curl/default.nix
+@@ -36,6 +36,11 @@ stdenv.mkDerivation rec {
+     rm src/tool_hugehelp.c
+   '';
+ 
++  # make curl honor CURL_CA_BUNDLE & SSL_CERT_FILE
++  postConfigure = ''
++    echo  '#define CURL_CA_BUNDLE (getenv("CURL_CA_BUNDLE") || getenv("SSL_CERT_FILE"))' >> lib/curl_config.h
++  '';
++
+   configureFlags = [
+       ( if sslSupport then "--with-ssl=${openssl}" else "--without-ssl" )
+       ( if scpSupport then "--with-libssh2=${libssh2}" else "--without-libssh2" )
