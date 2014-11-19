@@ -1,276 +1,342 @@
 From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/18] systemd: Enable more network services
-Date: Wed, 19 Nov 2014 03:08:28 +0000
-Message-ID: <5043.patch.a332c4eac5c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/18] systemd-network: Add assertions for user clarity
+Date: Wed, 19 Nov 2014 03:08:29 +0000
+Message-ID: <5043.patch.045132a9b096@nixpkgs.nixlore.dev>
 In-Reply-To: <5043@nixpkgs.nixlore.dev>
 References: <5043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5043/commits/a332c4eac5c958c04a3873559988e892caa8c6d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5043/commits/045132a9b096a22cb6f84210fcd5223b9a770d62
 X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/config/networking.nix           | 17 +++-
- nixos/modules/services/networking/dnsmasq.nix |  2 +-
- .../system/boot/systemd-unit-options.nix      |  9 ++
- nixos/modules/system/boot/systemd.nix         | 95 ++++++++++++++++---
- nixos/modules/tasks/network-interfaces.nix    |  8 +-
- 5 files changed, 112 insertions(+), 19 deletions(-)
+ .../system/boot/systemd-unit-options.nix      | 215 ++++++++++++++++--
+ 1 file changed, 192 insertions(+), 23 deletions(-)
 
-diff --git a/nixos/modules/config/networking.nix b/nixos/modules/config/networking.nix
-index 136a5bda7459..21e211e1685c 100644
---- a/nixos/modules/config/networking.nix
-+++ b/nixos/modules/config/networking.nix
-@@ -43,6 +43,10 @@ in
- 
-   config = {
- 
-+    warnings =
-+      optional (config.services.resolved.enable && config.environment.etc ? "resolvconf.conf")
-+        "Openresolv is disabled if resolved is used, so resolvconf.conf is not referenced.";
-+
-     environment.etc =
-       { # /etc/services: TCP/UDP port assignments.
-         "services".source = pkgs.iana_etc + "/etc/services";
-@@ -62,7 +66,16 @@ in
-             ''}
-             ${cfg.extraHosts}
-           '';
--
-+      } // (if config.services.resolved.enable && dnsmasqResolve then {
-+        "dnsmasq-resolv.conf".source = "/run/systemd/resolve/resolv.conf";
-+      } else {}) // (if config.services.resolved.enable then {
-+        # /etc/resolv.conf: Configuration for systemd-resolved.
-+        "resolv.conf" = if hasLocalResolver then {
-+            text = "nameserver 127.0.0.1";
-+          } else {
-+            source = "/run/systemd/resolve/resolv.conf";
-+          };
-+      } else {
-         # /etc/resolvconf.conf: Configuration for openresolv.
-         "resolvconf.conf".text =
-             ''
-@@ -84,7 +97,7 @@ in
-               dnsmasq_conf=/etc/dnsmasq-conf.conf
-               dnsmasq_resolv=/etc/dnsmasq-resolv.conf
-             '';
--      };
-+      });
- 
-     # The ‘ip-up’ target is started when we have IP connectivity.  So
-     # services that depend on IP connectivity (like ntpd) should be
-diff --git a/nixos/modules/services/networking/dnsmasq.nix b/nixos/modules/services/networking/dnsmasq.nix
-index 5c68dd89fb12..fbb211911f1c 100644
---- a/nixos/modules/services/networking/dnsmasq.nix
-+++ b/nixos/modules/services/networking/dnsmasq.nix
-@@ -82,7 +82,7 @@ in
- 
-     systemd.services.dnsmasq = {
-         description = "dnsmasq daemon";
--        after = [ "network.target" ];
-+        after = [ "network.target" "systemd-resolved.conf" ];
-         wantedBy = [ "multi-user.target" ];
-         path = [ dnsmasq ];
-         preStart = ''
 diff --git a/nixos/modules/system/boot/systemd-unit-options.nix b/nixos/modules/system/boot/systemd-unit-options.nix
-index b8d04953e9ea..4aceaad9e9fb 100644
+index 4aceaad9e9fb..52ad71a66c79 100644
 --- a/nixos/modules/system/boot/systemd-unit-options.nix
 +++ b/nixos/modules/system/boot/systemd-unit-options.nix
-@@ -140,6 +140,15 @@ in rec {
-       '';
-     };
+@@ -4,15 +4,184 @@ with lib;
  
-+    requisite = mkOption {
-+      default = [];
-+      type = types.listOf types.str;
-+      description = ''
-+        Similar to requires. However if the units listed are not started,
-+        they will not be started and the transaction will fail.
-+      '';
-+    };
-+
-     unitConfig = mkOption {
-       default = {};
-       example = { RequiresMountsFor = "/data"; };
-diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index a24edf2b1915..8c53d342b368 100644
---- a/nixos/modules/system/boot/systemd.nix
-+++ b/nixos/modules/system/boot/systemd.nix
-@@ -98,6 +98,9 @@ let
+ let
  
-       # Networking
-       "systemd-networkd.service"
-+      "systemd-networkd-wait-online.service"
-+      "systemd-resolved.service"
-+      "systemd-timesyncd.service"
- 
-       # Filesystems.
-       "systemd-fsck@.service"
-@@ -215,6 +218,8 @@ let
-           { PartOf = toString config.partOf; }
-         // optionalAttrs (config.conflicts != [])
-           { Conflicts = toString config.conflicts; }
-+        // optionalAttrs (config.requisite != [])
-+          { Requisite = toString config.requisite; }
-         // optionalAttrs (config.restartTriggers != [])
-           { X-Restart-Triggers = toString config.restartTriggers; }
-         // optionalAttrs (config.description != "") {
-@@ -568,8 +573,9 @@ let
-         mkdir -p $out/getty.target.wants/
-         ln -s ../autovt@tty1.service $out/getty.target.wants/
- 
--        ln -s ../local-fs.target ../remote-fs.target ../network.target ../nss-lookup.target \
--              ../nss-user-lookup.target ../swap.target $out/multi-user.target.wants/
-+        ln -s ../local-fs.target ../remote-fs.target ../network.target \
-+        ../nss-lookup.target ../nss-user-lookup.target ../swap.target \
-+        $out/multi-user.target.wants/
-       ''}
-     ''; # */
- 
-@@ -786,6 +792,22 @@ in
-       '';
-     };
- 
-+    services.resolved.enable = mkOption {
-+      default = false;
-+      type = types.bool;
-+      description = ''
-+        Enables the systemd dns resolver daemon.
-+      '';
-+    };
+-  checkService = v:
+-    let assertValueOneOf = name: values: attr:
+-          let val = attr.${name};
+-          in optional (attr ? ${name} && !elem val values) "Systemd service field `${name}' cannot have value `${val}'.";
+-        checkType = assertValueOneOf "Type" ["simple" "forking" "oneshot" "dbus" "notify" "idle"];
+-        checkRestart = assertValueOneOf "Restart" ["no" "on-success" "on-failure" "on-abort" "always"];
+-        errors = concatMap (c: c v) [checkType checkRestart];
+-    in if errors == [] then true
+-       else builtins.trace (concatStringsSep "\n" errors) false;
++  boolValues = [true false "yes" "no"];
 +
-+    services.timesyncd.enable = mkOption {
-+      default = false;
-+      type = types.bool;
-+      description = ''
-+        Enables the systemd ntp client daemon.
-+      '';
-+    };
++  assertValueOneOf = name: values: group: attr:
++    optional (attr ? ${name} && !elem attr.${name} values)
++      "Systemd ${group} field `${name}' cannot have value `${attr.${name}}'.";
 +
-     systemd.tmpfiles.rules = mkOption {
-       type = types.listOf types.str;
-       default = [];
-@@ -842,7 +864,7 @@ in
- 
-   ###### implementation
- 
--  config = {
-+  config = mkMerge [ {
- 
-     warnings = concatLists (mapAttrsToList (name: service:
-       optional (service.serviceConfig.Type or "" == "oneshot" && service.serviceConfig.Restart or "no" != "no")
-@@ -949,14 +971,6 @@ in
-     users.extraUsers.systemd-journal-gateway.uid = config.ids.uids.systemd-journal-gateway;
-     users.extraGroups.systemd-journal-gateway.gid = config.ids.gids.systemd-journal-gateway;
- 
--    # Networkd
--    users.extraUsers.systemd-network.uid = config.ids.uids.systemd-network;
--    users.extraGroups.systemd-network.gid = config.ids.gids.systemd-network;
--    systemd.services.systemd-networkd.wantedBy =
--      optional config.systemd.network.enable "multi-user.target";
--    systemd.services.systemd-networkd.restartTriggers =
--      [ config.environment.etc."systemd/network".source ];
--
-     # Generate timer units for all services that have a ‘startAt’ value.
-     systemd.timers =
-       mapAttrs (name: service:
-@@ -990,5 +1004,62 @@ in
-     systemd.services.systemd-remount-fs.restartIfChanged = false;
-     systemd.services.systemd-journal-flush.restartIfChanged = false;
- 
--  };
-+  }
-+  (mkIf config.systemd.network.enable {
-+    users.extraUsers.systemd-network.uid = config.ids.uids.systemd-network;
-+    users.extraGroups.systemd-network.gid = config.ids.gids.systemd-network;
++  assertHasField = name: group: attr:
++    optional (!(attr ? ${name}))
++      "Systemd ${group} field `${name}' must exist.";
 +
-+    systemd.services.systemd-networkd = {
-+      wantedBy = [ "multi-user.target" ];
-+      restartTriggers = [ config.environment.etc."systemd/network".source ];
-+    };
++  assertOnlyFields = fields: group: attr:
++    let badFields = filter (name: ! elem name fields) (attrNames attr); in
++    optional (badFields != [ ])
++      "Systemd ${group} has extra fields [${concatStringsSep " " badFields}].";
 +
-+    systemd.services.systemd-networkd-wait-online.wantedBy = [ "network-online.target" ];
++  assertRange = name: min: max: group: attr:
++    optional (attr ? ${name} && !(min <= attr.${name} && max >= attr.${name}))
++      "Systemd ${group} field `${name}' is outside the range [${toString min},${toString max}]";
 +
-+    systemd.services."systemd-network-wait-online@" = {
-+      description = "Wait for Network Interface %I to be Configured";
-+      conflicts = [ "shutdown.target" ];
-+      requisite = [ "systemd-networkd.service" ];
-+      after = [ "systemd-networkd.service" ];
-+      serviceConfig = {
-+        Type = "oneshot";
-+        RemainAfterExit = true;
-+        ExecStart = "${config.systemd.package}/lib/systemd/systemd-networkd-wait-online -i %I";
-+      };
-+    };
++  digits = map toString (range 0 9);
 +
-+    services.resolved.enable = mkDefault true;
-+    services.timesyncd.enable = mkDefault config.services.ntp.enable;
-+  })
-+  (mkIf config.services.resolved.enable {
-+    users.extraUsers.systemd-resolve.uid = config.ids.uids.systemd-resolve;
-+    users.extraGroups.systemd-resolve.gid = config.ids.gids.systemd-resolve;
++  isByteFormat = s:
++    let
++      l = reverseList (stringToCharacters s);
++      suffix = head l;
++      nums = tail l;
++    in elem suffix (["K" "M" "G" "T"] ++ digits)
++      && all (num: elem num digits) nums;
 +
-+    systemd.services.systemd-resolved = {
-+      wantedBy = [ "multi-user.target" ];
-+      restartTriggers = [ config.environment.etc."systemd/resolved.conf".source ];
-+    };
++  assertByteFormat = name: group: attr:
++    optional (attr ? ${name} && ! isByteFormat attr.${name})
++      "Systemd ${group} field `${name}' must be in byte format [0-9]+[KMGT].";
 +
-+    environment.etc."systemd/resolved.conf".text = ''
-+      [Resolve]
-+      DNS=${concatStringsSep " " config.networking.nameservers}
-+    '';
-+  })
-+  (mkIf config.services.timesyncd.enable {
-+    users.extraUsers.systemd-timesync.uid = config.ids.uids.systemd-timesync;
-+    users.extraGroups.systemd-timesync.gid = config.ids.gids.systemd-timesync;
++  hexChars = stringToCharacters "0123456789abcdefABCDEF";
 +
-+    systemd.services.systemd-timesyncd = {
-+      wantedBy = [ "sysinit.target" ];
-+      restartTriggers = [ config.environment.etc."systemd/timesyncd.conf".source ];
-+    };
++  isMacAddress = s: stringLength s == 17
++    && flip all (splitString ":" s) (bytes:
++      all (byte: elem byte hexChars) (stringToCharacters bytes)
++    );
 +
-+    environment.etc."systemd/timesyncd.conf".text = ''
-+      [Time]
-+      NTP=${concatStringsSep " " config.services.ntp.servers}
-+    '';
++  assertMacAddress = name: group: attr:
++    optional (attr ? ${name} && ! isMacAddress attr.${name})
++      "Systemd ${group} field `${name}' must be a valid mac address.";
 +
-+    systemd.services.ntpd.enable = false;
-+  })
++  checkUnitConfig = group: checks: v:
++    let errors = concatMap (c: c group v) checks; in
++    if errors == [] then true
++      else builtins.trace (concatStringsSep "\n" errors) false;
++
++  checkService = checkUnitConfig "Service" [
++    (assertValueOneOf "Type" [
++      "simple" "forking" "oneshot" "dbus" "notify" "idle"
++    ])
++    (assertValueOneOf "Restart" [
++      "no" "on-success" "on-failure" "on-abort" "always"
++    ])
 +  ];
- }
-diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
-index 9579eaa77d06..6b22cf96e1da 100644
---- a/nixos/modules/tasks/network-interfaces.nix
-+++ b/nixos/modules/tasks/network-interfaces.nix
-@@ -581,8 +581,8 @@ in
-           { description = "Networking Setup";
++
++  checkLink = checkUnitConfig "Link" [
++    (assertOnlyFields [
++      "Description" "Alias" "MACAddressPolicy" "MACAddress" "NamePolicy" "Name"
++      "MTUBytes" "BitsPerSecond" "Duplex" "WakeOnLan"
++    ])
++    (assertValueOneOf "MACAddressPolicy" ["persistent" "random"])
++    (assertMacAddress "MACAddress")
++    (assertValueOneOf "NamePolicy" [
++      "kernel" "database" "onboard" "slot" "path" "mac"
++    ])
++    (assertByteFormat "MTUBytes")
++    (assertByteFormat "BitsPerSecond")
++    (assertValueOneOf "Duplex" ["half" "full"])
++    (assertValueOneOf "WakeOnLan" ["phy" "magic" "off"])
++  ];
++
++  checkNetdev = checkUnitConfig "Netdev" [
++    (assertOnlyFields [
++      "Description" "Name" "Kind" "MTUBytes" "MACAddress"
++    ])
++    (assertHasField "Name")
++    (assertHasField "Kind")
++    (assertValueOneOf "Kind" [
++      "bridge" "bond" "vlan" "macvlan" "vxlan" "ipip"
++      "gre" "sit" "vti" "veth" "tun" "tap" "dummy"
++    ])
++    (assertByteFormat "MTUBytes")
++    (assertMacAddress "MACAddress")
++  ];
++
++  checkVlan = checkUnitConfig "VLAN" [
++    (assertOnlyFields ["Id"])
++    (assertRange "Id" 0 4094)
++  ];
++
++  checkMacvlan = checkUnitConfig "MACVLAN" [
++    (assertOnlyFields ["Mode"])
++    (assertValueOneOf "Mode" ["private" "vepa" "bridge" "passthru"])
++  ];
++
++  checkVxlan = checkUnitConfig "VXLAN" [
++    (assertOnlyFields ["Id" "Group" "TOS" "TTL" "MacLearning"])
++    (assertRange "TTL" 0 255)
++    (assertValueOneOf "MacLearning" boolValues)
++  ];
++
++  checkTunnel = checkUnitConfig "Tunnel" [
++    (assertOnlyFields ["Local" "Remote" "TOS" "TTL" "DiscoverPathMTU"])
++    (assertRange "TTL" 0 255)
++    (assertValueOneOf "DiscoverPathMTU" boolValues)
++  ];
++
++  checkPeer = checkUnitConfig "Peer" [
++    (assertOnlyFields ["Name" "MACAddress"])
++    (assertMacAddress "MACAddress")
++  ];
++
++  tunTapChecks = [
++    (assertOnlyFields ["OneQueue" "MultiQueue" "PacketInfo" "User" "Group"])
++    (assertValueOneOf "OneQueue" boolValues)
++    (assertValueOneOf "MultiQueue" boolValues)
++    (assertValueOneOf "PacketInfo" boolValues)
++  ];
++
++  checkTun = checkUnitConfig "Tun" tunTapChecks;
++
++  checkTap = checkUnitConfig "Tap" tunTapChecks;
++
++  checkBond = checkUnitConfig "Bond" [
++    (assertOnlyFields [
++      "Mode" "TransmitHashPolicy" "LACPTransmitRate" "MIIMonitorSec"
++      "UpDelaySec" "DownDelaySec"
++    ])
++    (assertValueOneOf "Mode" [
++      "balance-rr" "active-backup" "balance-xor"
++      "broadcast" "802.3ad" "balance-tlb" "balance-alb"
++    ])
++    (assertValueOneOf "TransmitHashPolicy" [
++      "layer2" "layer3+4" "layer2+3" "encap2+3" "802.3ad" "encap3+4"
++    ])
++    (assertValueOneOf "LACPTransmitRate" ["slow" "fast"])
++  ];
++
++  checkNetwork = checkUnitConfig "Network" [
++    (assertOnlyFields [
++      "Description" "DHCP" "DHCPServer" "IPv4LL" "IPv4LLRoute"
++      "LLMNR" "Domains" "Bridge" "Bond"
++    ])
++    (assertValueOneOf "DHCP" ["both" "none" "v4" "v6"])
++    (assertValueOneOf "DHCPServer" boolValues)
++    (assertValueOneOf "IPv4LL" boolValues)
++    (assertValueOneOf "IPv4LLRoute" boolValues)
++    (assertValueOneOf "LLMNR" boolValues)
++  ];
++
++  checkAddress = checkUnitConfig "Address" [
++    (assertOnlyFields ["Address" "Peer" "Broadcast" "Label"])
++    (assertHasField "Address")
++  ];
++
++  checkRoute = checkUnitConfig "Route" [
++    (assertOnlyFields ["Gateway" "Destination" "Metric"])
++    (assertHasField "Gateway")
++  ];
++
++  checkDhcp = checkUnitConfig "DHCP" [
++    (assertOnlyFields [
++      "UseDNS" "UseMTU" "SendHostname" "UseHostname" "UseDomains" "UseRoutes"
++      "CriticalConnections" "VendorClassIdentifier" "RequestBroadcast"
++      "RouteMetric"
++    ])
++    (assertValueOneOf "UseDNS" boolValues)
++    (assertValueOneOf "UseMTU" boolValues)
++    (assertValueOneOf "SendHostname" boolValues)
++    (assertValueOneOf "UseHostname" boolValues)
++    (assertValueOneOf "UseDomains" boolValues)
++    (assertValueOneOf "UseRoutes" boolValues)
++    (assertValueOneOf "CriticalConnections" boolValues)
++    (assertValueOneOf "RequestBroadcast" boolValues)
++  ];
  
-             after = [ "network-interfaces.target" ];
--            before = [ "network.target" ];
--            wantedBy = [ "network.target" ];
-+            before = [ "network.target" "network-online.target" ];
-+            wantedBy = [ "network.target" "network-online.target" ];
- 
-             unitConfig.ConditionCapability = "CAP_NET_ADMIN";
- 
-@@ -592,7 +592,7 @@ in
-             serviceConfig.RemainAfterExit = true;
- 
-             script =
--              ''
-+              (optionalString (!config.services.resolved.enable) ''
-                 # Set the static DNS configuration, if given.
-                 ${pkgs.openresolv}/sbin/resolvconf -m 1 -a static <<EOF
-                 ${optionalString (cfg.nameservers != [] && cfg.domain != "") ''
-@@ -603,7 +603,7 @@ in
-                   nameserver ${ns}
-                 '')}
-                 EOF
--
-+              '') + ''
-                 # Disable or enable IPv6.
-                 ${optionalString (!config.boot.isContainer) ''
-                   if [ -e /proc/sys/net/ipv6/conf/all/disable_ipv6 ]; then
+   unitOption = mkOptionType {
+     name = "systemd option";
+@@ -482,7 +651,7 @@ in rec {
+     linkConfig = mkOption {
+       default = {};
+       example = { MACAddress = "00:ff:ee:aa:cc:dd"; };
+-      type = types.attrsOf unitOption;
++      type = types.addCheck (types.attrsOf unitOption) checkLink;
+       description = ''
+         Each attribute in this set specifies an option in the
+         <literal>[Link]</literal> section of the unit.  See
+@@ -498,7 +667,7 @@ in rec {
+     netdevConfig = mkOption {
+       default = {};
+       example = { Name = "mybridge"; Kind = "bridge"; };
+-      type = types.attrsOf unitOption;
++      type = types.addCheck (types.attrsOf unitOption) checkNetdev;
+       description = ''
+         Each attribute in this set specifies an option in the
+         <literal>[Netdev]</literal> section of the unit.  See
+@@ -510,7 +679,7 @@ in rec {
+     vlanConfig = mkOption {
+       default = {};
+       example = { Id = "4"; };
+-      type = types.attrsOf unitOption;
++      type = types.addCheck (types.attrsOf unitOption) checkVlan;
+       description = ''
+         Each attribute in this set specifies an option in the
+         <literal>[VLAN]</literal> section of the unit.  See
+@@ -522,7 +691,7 @@ in rec {
+     macvlanConfig = mkOption {
+       default = {};
+       example = { Mode = "private"; };
+-      type = types.attrsOf unitOption;
++      type = types.addCheck (types.attrsOf unitOption) checkMacvlan;
+       description = ''
+         Each attribute in this set specifies an option in the
+         <literal>[MACVLAN]</literal> section of the unit.  See
+@@ -534,7 +703,7 @@ in rec {
+     vxlanConfig = mkOption {
+       default = {};
+       example = { Id = "4"; };
+-      type = types.attrsOf unitOption;
++      type = types.addCheck (types.attrsOf unitOption) checkVxlan;
+       description = ''
+         Each attribute in this set specifies an option in the
+         <literal>[VXLAN]</literal> section of the unit.  See
+@@ -546,7 +715,7 @@ in rec {
+     tunnelConfig = mkOption {
+       default = {};
+       example = { Remote = "192.168.1.1"; };
+-      type = types.attrsOf unitOption;
++      type = types.addCheck (types.attrsOf unitOption) checkTunnel;
+       description = ''
+         Each attribute in this set specifies an option in the
+         <literal>[Tunnel]</literal> section of the unit.  See
+@@ -558,7 +727,7 @@ in rec {
+     peerConfig = mkOption {
+       default = {};
+       example = { Name = "veth2"; };
+-      type = types.attrsOf unitOption;
++      type = types.addCheck (types.attrsOf unitOption) checkPeer;
+       description = ''
+         Each attribute in this set specifies an option in the
+         <literal>[Peer]</literal> section of the unit.  See
+@@ -570,7 +739,7 @@ in rec {
+     tunConfig = mkOption {
+       default = {};
+       example = { User = "openvpn"; };
+-      type = types.attrsOf unitOption;
++      type = types.addCheck (types.attrsOf unitOption) checkTun;
+       description = ''
+         Each attribute in this set specifies an option in the
+         <literal>[Tun]</literal> section of the unit.  See
+@@ -582,7 +751,7 @@ in rec {
+     tapConfig = mkOption {
+       default = {};
+       example = { User = "openvpn"; };
+-      type = types.attrsOf unitOption;
++      type = types.addCheck (types.attrsOf unitOption) checkTap;
+       description = ''
+         Each attribute in this set specifies an option in the
+         <literal>[Tap]</literal> section of the unit.  See
+@@ -594,7 +763,7 @@ in rec {
+     bondConfig = mkOption {
+       default = {};
+       example = { Mode = "802.3ad"; };
+-      type = types.attrsOf unitOption;
++      type = types.addCheck (types.attrsOf unitOption) checkBond;
+       description = ''
+         Each attribute in this set specifies an option in the
+         <literal>[Bond]</literal> section of the unit.  See
+@@ -610,7 +779,7 @@ in rec {
+     addressConfig = mkOption {
+       default = {};
+       example = { Address = "192.168.0.100/24"; };
+-      type = types.attrsOf unitOption;
++      type = types.addCheck (types.attrsOf unitOption) checkAddress;
+       description = ''
+         Each attribute in this set specifies an option in the
+         <literal>[Address]</literal> section of the unit.  See
+@@ -626,7 +795,7 @@ in rec {
+     routeConfig = mkOption {
+       default = {};
+       example = { Gateway = "192.168.0.1"; };
+-      type = types.attrsOf unitOption;
++      type = types.addCheck (types.attrsOf unitOption) checkRoute;
+       description = ''
+         Each attribute in this set specifies an option in the
+         <literal>[Route]</literal> section of the unit.  See
+@@ -642,7 +811,7 @@ in rec {
+     networkConfig = mkOption {
+       default = {};
+       example = { Description = "My Network"; };
+-      type = types.attrsOf unitOption;
++      type = types.addCheck (types.attrsOf unitOption) checkNetwork;
+       description = ''
+         Each attribute in this set specifies an option in the
+         <literal>[Network]</literal> section of the unit.  See
+@@ -654,7 +823,7 @@ in rec {
+     dhcpConfig = mkOption {
+       default = {};
+       example = { UseDNS = true; UseRoutes = true; };
+-      type = types.attrsOf unitOption;
++      type = types.addCheck (types.attrsOf unitOption) checkDhcp;
+       description = ''
+         Each attribute in this set specifies an option in the
+         <literal>[DHCP]</literal> section of the unit.  See
