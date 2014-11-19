@@ -1,34 +1,36 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 51/80] dbus: small update, fixing boot on slow machines
-Date: Wed, 19 Nov 2014 17:06:38 +0000
-Message-ID: <5052.patch.443e0fcbeafa@nixpkgs.nixlore.dev>
+Subject: [PATCH 52/80] harfbuzz: small update
+Date: Wed, 19 Nov 2014 17:06:39 +0000
+Message-ID: <5052.patch.af379076ceed@nixpkgs.nixlore.dev>
 In-Reply-To: <5052@nixpkgs.nixlore.dev>
 References: <5052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5052/commits/443e0fcbeafa576d1d521d79dd1c5ab4d79baa96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5052/commits/af379076ceed818f08ffba175b9e4eceb5c35ee2
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See http://cgit.freedesktop.org/dbus/dbus/tree/NEWS?h=dbus-1.8
 ---
- pkgs/development/libraries/dbus/default.nix | 4 ++--
+ pkgs/development/libraries/harfbuzz/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/dbus/default.nix b/pkgs/development/libraries/dbus/default.nix
-index 31e271277841..d332321a22ad 100644
---- a/pkgs/development/libraries/dbus/default.nix
-+++ b/pkgs/development/libraries/dbus/default.nix
-@@ -3,8 +3,8 @@
- , libX11, libICE, libSM, useX11 ? (stdenv.isLinux || stdenv.isDarwin) }:
+diff --git a/pkgs/development/libraries/harfbuzz/default.nix b/pkgs/development/libraries/harfbuzz/default.nix
+index 45cdc5be02b1..9c7244fdc6ed 100644
+--- a/pkgs/development/libraries/harfbuzz/default.nix
++++ b/pkgs/development/libraries/harfbuzz/default.nix
+@@ -8,11 +8,11 @@
+ # (icu is a ~30 MB dependency, the rest is very small in comparison)
  
- let
--  version = "1.8.10";
--  sha256 = "13mgvwigm931r8n9363imnn0vn6dvc0m322k3p8fs5c8nvyqggqh";
-+  version = "1.8.12";
-+  sha256 = "07jhcalg00i2rx5zrgk73rg0vm7lzi5q5z2gscrbl999ipr2h569";
+ stdenv.mkDerivation rec {
+-  name = "harfbuzz-0.9.35";
++  name = "harfbuzz-0.9.36";
  
-   inherit (stdenv) lib;
+   src = fetchurl {
+     url = "http://www.freedesktop.org/software/harfbuzz/release/${name}.tar.bz2";
+-    sha256 = "1v86596994bnb9hx7laykhw4ipixqz9ckwzyyqf340pmlsmsi88a";
++    sha256 = "3bfbf7b016167ee6b2a2f83948fef75cc1253081873d6a91022161815956b9be";
+   };
  
+   configureFlags = [
