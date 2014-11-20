@@ -1,105 +1,112 @@
 From: "Oliver Charles" <ollie@ocharles.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/13] scollector: New NixOS module
-Date: Thu, 20 Nov 2014 15:07:02 +0000
-Message-ID: <5064.patch.8fc06a438b58@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/13] Add a NixOS module to run bosun
+Date: Thu, 20 Nov 2014 15:07:03 +0000
+Message-ID: <5064.patch.72c37de4178c@nixpkgs.nixlore.dev>
 In-Reply-To: <5064@nixpkgs.nixlore.dev>
 References: <5064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5064/commits/8fc06a438b582857acc55f4e75d476c9746cdc88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5064/commits/72c37de4178cfd1a688cafe910a817482921d2fc
 X-GitHub-Login: ocharles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/misc/ids.nix                    |  2 +
- nixos/modules/module-list.nix                 |  1 +
- .../services/monitoring/scollector.nix        | 88 +++++++++++++++++++
- 3 files changed, 91 insertions(+)
- create mode 100644 nixos/modules/services/monitoring/scollector.nix
+ nixos/modules/misc/ids.nix                  |   2 +
+ nixos/modules/module-list.nix               |   1 +
+ nixos/modules/services/monitoring/bosun.nix | 121 ++++++++++++++++++++
+ 3 files changed, 124 insertions(+)
+ create mode 100644 nixos/modules/services/monitoring/bosun.nix
 
 diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
-index c5de390edf2f..d9afa246fd4e 100644
+index d9afa246fd4e..4a4900935c96 100644
 --- a/nixos/modules/misc/ids.nix
 +++ b/nixos/modules/misc/ids.nix
-@@ -161,6 +161,7 @@
-       dnscrypt-proxy = 151;
+@@ -162,6 +162,7 @@
        hbase = 152;
        opentsdb = 153;
-+      scollector = 154;
+       scollector = 154;
++      bosun = 155;
  
        # When adding a uid, make sure it doesn't match an existing gid. And don't use uids above 399!
  
-@@ -288,6 +289,7 @@
-       seeks = 148;
+@@ -290,6 +291,7 @@
        prosody = 149;
        i2pd = 150;
-+      scollector = 151;
+       scollector = 151;
++      bosun = 152;
  
        # When adding a gid, make sure it doesn't match an existing uid. And don't use gids above 399!
  
 diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index b29f1e2b61e2..df2ccbe25d47 100755
+index df2ccbe25d47..73e3e5ababf9 100755
 --- a/nixos/modules/module-list.nix
 +++ b/nixos/modules/module-list.nix
-@@ -195,6 +195,7 @@
-   ./services/monitoring/nagios.nix
-   ./services/monitoring/riemann.nix
-   ./services/monitoring/riemann-dash.nix
-+  ./services/monitoring/scollector.nix
-   ./services/monitoring/smartd.nix
-   ./services/monitoring/statsd.nix
-   ./services/monitoring/systemhealth.nix
-diff --git a/nixos/modules/services/monitoring/scollector.nix b/nixos/modules/services/monitoring/scollector.nix
+@@ -187,6 +187,7 @@
+   ./services/misc/uhub.nix
+   ./services/misc/zookeeper.nix
+   ./services/monitoring/apcupsd.nix
++  ./services/monitoring/bosun.nix
+   ./services/monitoring/collectd.nix
+   ./services/monitoring/dd-agent.nix
+   ./services/monitoring/graphite.nix
+diff --git a/nixos/modules/services/monitoring/bosun.nix b/nixos/modules/services/monitoring/bosun.nix
 new file mode 100644
-index 000000000000..3d52631538b0
+index 000000000000..90fa573e9cd1
 --- /dev/null
-+++ b/nixos/modules/services/monitoring/scollector.nix
-@@ -0,0 +1,88 @@
++++ b/nixos/modules/services/monitoring/bosun.nix
+@@ -0,0 +1,121 @@
 +{ config, lib, pkgs, ... }:
 +
 +with lib;
 +
 +let
-+  cfg = config.services.scollector;
++  cfg = config.services.bosun;
++
++  configFile = pkgs.writeText "bosun.conf" ''
++    tsdbHost = ${cfg.opentsdbHost}
++    httpListen = ${cfg.listenAddress}
++    stateFile = ${cfg.stateFile}
++    checkFrequency = 5m
++  '';
 +
 +in {
 +
 +  options = {
 +
-+    services.scollector = {
++    services.bosun = {
 +
 +      enable = mkOption {
 +        type = types.bool;
 +        default = false;
 +        description = ''
-+          Whether to run scollector.
++          Whether to run bosun.
 +        '';
 +      };
 +
 +      package = mkOption {
 +        type = types.package;
-+        default = pkgs.scollector;
-+        example = literalExample "pkgs.scollector";
++        default = pkgs.bosun;
++        example = literalExample "pkgs.bosun";
 +        description = ''
-+          scollector binary to use.
++          bosun binary to use.
 +        '';
 +      };
 +
 +      user = mkOption {
 +        type = types.string;
-+        default = "scollector";
++        default = "bosun";
 +        description = ''
-+          User account under which scollector runs.
++          User account under which bosun runs.
 +        '';
 +      };
 +
 +      group = mkOption {
 +        type = types.string;
-+        default = "scollector";
++        default = "bosun";
 +        description = ''
-+          Group account under which scollector runs.
++          Group account under which bosun runs.
 +        '';
 +      };
 +
@@ -107,8 +114,23 @@ index 000000000000..3d52631538b0
 +        type = types.string;
 +        default = "localhost:4242";
 +        description = ''
-+          Host and port of the OpenTSDB database that will store the collected
-+          data.
++          Host and port of the OpenTSDB database that stores bosun data.
++        '';
++      };
++
++      listenAddress = mkOption {
++        type = types.string;
++        default = ":8070";
++        description = ''
++          The host address and port that bosun's web interface will listen on.
++        '';
++      };
++
++      stateFile = mkOption {
++        type = types.string;
++        default = "/var/lib/bosun/bosun.state";
++        description = ''
++          Path to bosun's state file.
 +        '';
 +      };
 +
@@ -116,31 +138,42 @@ index 000000000000..3d52631538b0
 +
 +  };
 +
-+  config = mkIf config.services.scollector.enable {
++  config = mkIf config.services.bosun.enable {
 +
-+    systemd.services.scollector = {
-+      description = "scollector metrics collector (part of Bosun)";
++
++    systemd.services.bosun = {
++      description = "bosun metrics collector (part of Bosun)";
 +      wantedBy = [ "multi-user.target" ];
 +
-+      path = [ pkgs.coreutils pkgs.iproute ];
++      preStart =
++        ''
++        mkdir -p `dirname ${cfg.stateFile}`;
++        touch ${cfg.stateFile}
++        touch ${cfg.stateFile}.tmp
++
++        if [ "$(id -u)" = 0 ]; then
++          chown ${cfg.user}:${cfg.group} ${cfg.stateFile}
++          chown ${cfg.user}:${cfg.group} ${cfg.stateFile}.tmp
++        fi
++        '';
 +
 +      serviceConfig = {
 +        PermissionsStartOnly = true;
 +        User = cfg.user;
 +        Group = cfg.group;
 +        ExecStart = ''
-+          ${cfg.package}/bin/scollector -h=${cfg.opentsdbHost}
++          ${cfg.package}/bin/bosun -c ${configFile}
 +        '';
 +      };
 +    };
 +
-+    users.extraUsers.scollector = {
-+      description = "scollector user";
-+      group = "scollector";
-+      uid = config.ids.uids.scollector;
++    users.extraUsers.bosun = {
++      description = "bosun user";
++      group = "bosun";
++      uid = config.ids.uids.bosun;
 +    };
 +
-+    users.extraGroups.scollector.gid = config.ids.gids.scollector;
++    users.extraGroups.bosun.gid = config.ids.gids.bosun;
 +
 +  };
 +
