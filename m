@@ -1,15 +1,15 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] new package: pond
-Date: Thu, 20 Nov 2014 08:51:37 +0000
-Message-ID: <4372.merged.1416473497@nixpkgs.nixlore.dev>
-In-Reply-To: <4372@nixpkgs.nixlore.dev>
-References: <4372@nixpkgs.nixlore.dev>
+Subject: Re: optimising store breaks ruby?
+Date: Thu, 20 Nov 2014 11:55:38 +0000
+Message-ID: <4266.c63797797@nixpkgs.nixlore.dev>
+In-Reply-To: <4266@nixpkgs.nixlore.dev>
+References: <4266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4372
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4266#issuecomment-63797797
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf399c1d68a0e2d5653b453a333dc5b56b644c50.
+Ruby people might be interested in c14dee5.
