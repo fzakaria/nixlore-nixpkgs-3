@@ -1,15 +1,15 @@
-From: "madjar" <madjar@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbt: update to version 0.13.7
-Date: Thu, 20 Nov 2014 09:53:42 +0000
-Message-ID: <5054.merged.1416477222@nixpkgs.nixlore.dev>
-In-Reply-To: <5054@nixpkgs.nixlore.dev>
-References: <5054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] systemd: Add ability to define networks
+Date: Thu, 20 Nov 2014 10:16:41 +0000
+Message-ID: <5043.c63787227@nixpkgs.nixlore.dev>
+In-Reply-To: <5043@nixpkgs.nixlore.dev>
+References: <5043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5054
-X-GitHub-Login: madjar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5043#issuecomment-63787227
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 99988e173bf60cfdcabeea879ce455b282e1e187.
+This should be good to go and will only be enabled at this point by setting systemd.network.enable.
