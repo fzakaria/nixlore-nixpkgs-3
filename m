@@ -1,22 +1,17 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "ocharles" <ocharles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] First attempt at fixing haskell packages collision issues with native ghc packages.
-Date: Thu, 20 Nov 2014 13:33:39 +0000
-Message-ID: <5060.c63808022@nixpkgs.nixlore.dev>
-In-Reply-To: <5060@nixpkgs.nixlore.dev>
-References: <5060@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] Add Bosun, scollector, OpenTSDB and HBase
+Date: Thu, 20 Nov 2014 15:06:57 +0000
+Message-ID: <5064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5060#issuecomment-63808022
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5064
+X-GitHub-Login: ocharles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anyone knows if there are projects to solve this kind of problem in a declarative way at the package manager level? 
+I've bundled all of these services up in to one pull request, as ultimately I was interested in getting Bosun working. I've got this running locally, and I can confirm `scollector` works, pushes data into `bosun`, which is storing data in OpenTSDB via HBase. Phew. So all parts seem to work! Would like someone to have a look over this before I merge it though.
 
-In essence, the whole issue is that some packages ships built-ins with other packages which are to be externalized as well and that these packages (same name, same version, same file name, same identifiers) are also available individually. Necessarily this leads to conflicts. Should a package
-make the assumption that this problem does not exist?
-
-What if one could instead describe the _to be externalized_ list of built-in subpackage delivered with a given package and that the package manager would recognize this listing in a generic way. Couldn't
-it use some kind of (customizable) default policy to do something similar to what I do here, but
-instead at the moment of combining package outputs sets?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5064
+base-commit: db25ecfcfe9ccecd01c8455e7492dc00c23a9731
