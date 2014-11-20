@@ -1,73 +1,34 @@
 From: "Oliver Charles" <ollie@ocharles.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/13] hbase should use dataDir to specify where to store data
-Date: Thu, 20 Nov 2014 15:07:06 +0000
-Message-ID: <5064.patch.5d490fb9ff2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/13] OpenTSDB should create its schema on start up
+Date: Thu, 20 Nov 2014 15:07:07 +0000
+Message-ID: <5064.patch.9964b994e285@nixpkgs.nixlore.dev>
 In-Reply-To: <5064@nixpkgs.nixlore.dev>
 References: <5064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5064/commits/5d490fb9ff2ae6d6259c2f1cf6209ecca15fb7e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5064/commits/9964b994e28529358a72035bb5d4afb9a68d34a4
 X-GitHub-Login: ocharles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/databases/hbase.nix | 33 +++++++++++++++++++++-
- 1 file changed, 32 insertions(+), 1 deletion(-)
+ nixos/modules/services/databases/opentsdb.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/nixos/modules/services/databases/hbase.nix b/nixos/modules/services/databases/hbase.nix
-index 1bee9895e36a..ccfabc9de0b5 100644
---- a/nixos/modules/services/databases/hbase.nix
-+++ b/nixos/modules/services/databases/hbase.nix
-@@ -5,6 +5,26 @@ with lib;
- let
-   cfg = config.services.hbase;
- 
-+  configFile = pkgs.writeText "hbase-site.xml" ''
-+    <configuration>
-+      <property>
-+        <name>hbase.rootdir</name>
-+        <value>file://${cfg.dataDir}/hbase</value>
-+      </property>
-+      <property>
-+        <name>hbase.zookeeper.property.dataDir</name>
-+        <value>${cfg.dataDir}/zookeeper</value>
-+      </property>
-+    </configuration>
-+  '';
-+
-+  configDir = pkgs.runCommand "hbase-config-dir" {} ''
-+    mkdir -p $out
-+    cp ${cfg.package}/conf/* $out/
-+    rm $out/hbase-site.xml
-+    ln -s ${configFile} $out/hbase-site.xml
-+  '' ;
-+
- in {
- 
-   ###### interface
-@@ -82,11 +102,22 @@ in {
-         HBASE_LOG_DIR = cfg.logDir;
-       };
+diff --git a/nixos/modules/services/databases/opentsdb.nix b/nixos/modules/services/databases/opentsdb.nix
+index dce2d1936418..fc037b58c0e0 100644
+--- a/nixos/modules/services/databases/opentsdb.nix
++++ b/nixos/modules/services/databases/opentsdb.nix
+@@ -74,6 +74,11 @@ in {
+       environment.JAVA_HOME = "${pkgs.jre}";
+       path = [ pkgs.gnuplot ];
  
 +      preStart =
 +        ''
-+        mkdir -p ${cfg.dataDir};
-+        mkdir -p ${cfg.logDir};
-+
-+        if [ "$(id -u)" = 0 ]; then
-+          chown ${cfg.user}:${cfg.group} ${cfg.dataDir}
-+          chown ${cfg.user}:${cfg.group} ${cfg.logDir}
-+        fi
++        COMPRESSION=NONE HBASE_HOME=${config.services.hbase.package} ${cfg.package}/share/opentsdb/tools/create_table.sh
 +        '';
 +
        serviceConfig = {
          PermissionsStartOnly = true;
          User = cfg.user;
-         Group = cfg.group;
--        ExecStart = "${cfg.package}/bin/hbase master start";
-+        ExecStart = "${cfg.package}/bin/hbase --config ${configDir} master start";
-       };
-     };
- 
