@@ -1,17 +1,20 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "wolverian" <wolverian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing /run/opengl-driver/lib/dri/vboxvideo_dri.so
-Date: Thu, 20 Nov 2014 13:00:02 +0000
-Message-ID: <5051.c63804037@nixpkgs.nixlore.dev>
-In-Reply-To: <5051@nixpkgs.nixlore.dev>
-References: <5051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add packages and support for Parallel Guest Tools
+Date: Thu, 20 Nov 2014 13:23:50 +0000
+Message-ID: <4929.c63806811@nixpkgs.nixlore.dev>
+In-Reply-To: <4929@nixpkgs.nixlore.dev>
+References: <4929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5051#issuecomment-63804037
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4929#issuecomment-63806811
+X-GitHub-Login: wolverian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iElectric I run gnome3 on vbox, opengl works just fine using llvmpipe I think or something like that. But that vboxvideo_dri maybe makes use of the host graphics card somehow, not sure. 
+How do I install or test this? 
 
-I think it may be worth adding it to `/run/opengl-driver/lib/dri` and see what happens.
+```
+~/src/nixpkgs % nix-build -A prl-tools
+error: attribute `prl-tools' in selection path `prl-tools' not found
+```
