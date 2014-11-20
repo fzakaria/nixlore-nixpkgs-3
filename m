@@ -1,119 +1,81 @@
 From: "Oliver Charles" <ollie@ocharles.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/13] New packages: bosun and scollector
-Date: Thu, 20 Nov 2014 15:07:00 +0000
-Message-ID: <5064.patch.94ffb661ac0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/13] opentsdb: Upgrade to 2.1.0-RC1
+Date: Thu, 20 Nov 2014 15:07:01 +0000
+Message-ID: <5064.patch.cc12c5957988@nixpkgs.nixlore.dev>
 In-Reply-To: <5064@nixpkgs.nixlore.dev>
 References: <5064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5064/commits/94ffb661ac0b7eb477a3095e003d1a4c92a7c485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5064/commits/cc12c5957988592e8199c3f40063a8b1a15d45fb
 X-GitHub-Login: ocharles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/monitoring/bosun/default.nix    | 35 ++++++++++++++++++++
- pkgs/servers/monitoring/bosun/scollector.nix | 27 +++++++++++++++
- pkgs/top-level/all-packages.nix              |  5 ++-
- 3 files changed, 66 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/servers/monitoring/bosun/default.nix
- create mode 100644 pkgs/servers/monitoring/bosun/scollector.nix
+ nixos/modules/services/databases/opentsdb.nix |  7 ++++++-
+ pkgs/tools/misc/opentsdb/default.nix          | 17 +++++++++++------
+ 2 files changed, 17 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/bosun/default.nix b/pkgs/servers/monitoring/bosun/default.nix
-new file mode 100644
-index 000000000000..5b1fe0cd806d
---- /dev/null
-+++ b/pkgs/servers/monitoring/bosun/default.nix
-@@ -0,0 +1,35 @@
-+{ stdenv, fetchgit, fetchurl, go }:
-+let
-+  go-fs = fetchgit {
-+    url = git://github.com/rakyll/statik.git;
-+    rev = "f19d7c21cd036701d42ec176b13e0946cc9591b0";
-+    sha256 = "0vaa8xzkmj1dgiayg7ccrniapz4f4rhsizx2hybyc5rgmalfj9ac";
-+  };
-+
-+in stdenv.mkDerivation rec {
-+  name = "bosun-20141114233454";
-+  src = fetchurl {
-+    url = https://github.com/bosun-monitor/bosun/archive/20141114233453.tar.gz;
-+    sha256 = "0sd4gqfclasdw3z5j67lh2i7gyxyshgakpi9bj0mb3jz3lvcz4wb";
-+  };
-+  buildInputs = [ go ];
-+
-+  sourceRoot = ".";
-+
-+  buildPhase = ''
-+    mkdir -p src/github.com/bosun-monitor
-+    mv bosun-20141114233453 src/github.com/bosun-monitor/bosun
-+
-+    mkdir -p src/github.com/rakyll
-+    ln -s ${go-fs} src/github.com/rakyll/statik
-+
-+    export GOPATH=$PWD
-+    go build -v -o bosun src/github.com/bosun-monitor/bosun/main.go
+diff --git a/nixos/modules/services/databases/opentsdb.nix b/nixos/modules/services/databases/opentsdb.nix
+index 93980dc7b124..dce2d1936418 100644
+--- a/nixos/modules/services/databases/opentsdb.nix
++++ b/nixos/modules/services/databases/opentsdb.nix
+@@ -5,6 +5,10 @@ with lib;
+ let
+   cfg = config.services.opentsdb;
+ 
++  configFile = pkgs.writeText "opentsdb.conf" ''
++    tsd.core.auto_create_metrics = true
 +  '';
 +
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp bosun $out/bin
+ in {
+ 
+   ###### interface
+@@ -68,12 +72,13 @@ in {
+       requires = [ "hbase.service" ];
+ 
+       environment.JAVA_HOME = "${pkgs.jre}";
++      path = [ pkgs.gnuplot ];
+ 
+       serviceConfig = {
+         PermissionsStartOnly = true;
+         User = cfg.user;
+         Group = cfg.group;
+-        ExecStart = "${cfg.package}/bin/tsdb tsd --staticroot=${cfg.package}/share/opentsdb/static --cachedir=/tmp/opentsdb --port=${toString cfg.port}";
++        ExecStart = "${cfg.package}/bin/tsdb tsd --staticroot=${cfg.package}/share/opentsdb/static --cachedir=/tmp/opentsdb --port=${toString cfg.port} --config=${configFile}";
+       };
+     };
+ 
+diff --git a/pkgs/tools/misc/opentsdb/default.nix b/pkgs/tools/misc/opentsdb/default.nix
+index b1d022330462..2e388f2186f6 100644
+--- a/pkgs/tools/misc/opentsdb/default.nix
++++ b/pkgs/tools/misc/opentsdb/default.nix
+@@ -1,16 +1,21 @@
+-{ stdenv, fetchurl, curl, jdk, jre, makeWrapper, nettools, python }:
++{ stdenv, autoconf, automake, fetchurl, curl, jdk, jre, makeWrapper, nettools, python }:
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+-  name = "opentsdb-2.0.1";
++  name = "opentsdb-2.1.0-rc1";
+ 
+   src = fetchurl {
+-    url = https://github.com/OpenTSDB/opentsdb/releases/download/v2.0.1/opentsdb-2.0.1.tar.gz;
+-    sha256 = "1q2gkl72yjzd8yrggl0018m9s8mc9zwnz3d8ias54vqh3irypc2c";
++    url = https://github.com/OpenTSDB/opentsdb/archive/v2.1.0RC1.tar.gz;
++    sha256 = "01li02j8kjanmas2gxkcz3gsn54nyfyvqdylxz3fqqjgg6y7hrm7";
+   };
+ 
+-  buildPhase = "find .";
++  buildInputs = [ autoconf automake curl jdk makeWrapper nettools python ];
+ 
+-  buildInputs = [ curl jdk makeWrapper nettools python ];
++  configurePhase = ''
++    ./bootstrap
++    mkdir build
++    cd build
++    ../configure --prefix=$out
 +  '';
-+
-+}
-diff --git a/pkgs/servers/monitoring/bosun/scollector.nix b/pkgs/servers/monitoring/bosun/scollector.nix
-new file mode 100644
-index 000000000000..6d4414efab37
---- /dev/null
-+++ b/pkgs/servers/monitoring/bosun/scollector.nix
-@@ -0,0 +1,27 @@
-+{ stdenv, fetchgit, fetchurl, go }:
-+let
-+
-+in stdenv.mkDerivation rec {
-+  name = "scollector-20141119233025";
-+  src = fetchurl {
-+    url = https://github.com/bosun-monitor/scollector/archive/20141119233025.tar.gz;
-+    sha256 = "13f7hg4mswcdl76ksx8ds3297rslsswb1hq327b3xm1wyr42k6wa";
-+  };
-+  buildInputs = [ go ];
-+
-+  sourceRoot = ".";
-+
-+  buildPhase = ''
-+    mkdir -p src/github.com/bosun-monitor
-+    mv scollector-20141119233025 src/github.com/bosun-monitor/scollector
-+
-+    export GOPATH=$PWD
-+    go build -v -o scollector src/github.com/bosun-monitor/scollector/main.go
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp scollector $out/bin
-+  '';
-+
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 86e4f6574145..f59db35e8398 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5865,7 +5865,7 @@ let
-   libnatspec = callPackage ../development/libraries/libnatspec { };
  
-   libndp = callPackage ../development/libraries/libndp { };
--  
-+
-   libnfc = callPackage ../development/libraries/libnfc { };
- 
-   libnfsidmap = callPackage ../development/libraries/libnfsidmap { };
-@@ -7470,6 +7470,9 @@ let
- 
-   bird = callPackage ../servers/bird { };
- 
-+  bosun = callPackage ../servers/monitoring/bosun {};
-+  scollector = callPackage ../servers/monitoring/bosun/scollector.nix {};
-+
-   couchdb = callPackage ../servers/http/couchdb {
-     spidermonkey = spidermonkey_185;
-     python = python27;
+   installPhase = ''
+     make install
