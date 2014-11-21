@@ -1,15 +1,27 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add vimus
-Date: Thu, 20 Nov 2014 23:43:09 +0000
-Message-ID: <5068.merged.1416526989@nixpkgs.nixlore.dev>
-In-Reply-To: <5068@nixpkgs.nixlore.dev>
-References: <5068@nixpkgs.nixlore.dev>
+Subject: Re: Update to latest rust snapshot
+Date: Fri, 21 Nov 2014 00:53:46 +0000
+Message-ID: <5056.c63908127@nixpkgs.nixlore.dev>
+In-Reply-To: <5056@nixpkgs.nixlore.dev>
+References: <5056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5068
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5056#issuecomment-63908127
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ffa7a81e4189d001d95eb0bdfaba2be02e77c70.
+Hi Michael,
+
+I have a proposed update in this commit: https://github.com/wizeman/nixpkgs/commit/855241400cf09d7f20c875e693ce7e2f04f272e6
+I will push the update as soon as I confirm that rust compiles and all tests pass.
+
+To answer your question, you can obtain the sha256 for `fetchgit` by running the following command:
+```
+$ nix-prefetch-git --fetch-submodules --url git://github.com/rust-lang/rust [ --rev <commit-hash> ]
+```
+You can convert the sha256 that `nix-prefetch-git` outputs to base32 by doing:
+```
+$ nix-hash --type sha256 --to-base32 <hash>
+```
