@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add Wayland Support
-Date: Fri, 21 Nov 2014 11:58:31 +0000
-Message-ID: <5071.c63960904@nixpkgs.nixlore.dev>
-In-Reply-To: <5071@nixpkgs.nixlore.dev>
-References: <5071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdwarf: upgrade to the latest version
+Date: Fri, 21 Nov 2014 12:11:11 +0000
+Message-ID: <5065.merged.1416571871@nixpkgs.nixlore.dev>
+In-Reply-To: <5065@nixpkgs.nixlore.dev>
+References: <5065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5071#issuecomment-63960904
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5065
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IIRC gtk3 supports wayland natively, so I presume most gtk3 apps should just work out of the box. The whole gnome3 stack should be a low-hanging fruit (because upstream supports it). The WMs you listed are packaged, only they may need some (X)wayland tweaks.
+Merged into master as db25ecfcfe9ccecd01c8455e7492dc00c23a9731.
