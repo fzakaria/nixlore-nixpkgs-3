@@ -1,15 +1,15 @@
 From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add sqliteman package
-Date: Sat, 22 Nov 2014 21:52:59 +0000
-Message-ID: <5083.c64096965@nixpkgs.nixlore.dev>
-In-Reply-To: <5083@nixpkgs.nixlore.dev>
-References: <5083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cjdns: update 20141023 -> 20141121
+Date: Sat, 22 Nov 2014 21:53:35 +0000
+Message-ID: <5076.merged.1416693215@nixpkgs.nixlore.dev>
+In-Reply-To: <5076@nixpkgs.nixlore.dev>
+References: <5076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5083#issuecomment-64096965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5076
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please use tarball instead of git: https://github.com/pvanek/sqliteman/archive/1.2.0.tar.gz
+Merged into master as 10592215a71183507c35489e970175f3feef0c9d.
