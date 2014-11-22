@@ -1,37 +1,168 @@
 From: "Igor Pashev" <pashev.igor@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] strongSwan needs python for building (Closes #4940)
-Date: Sat, 22 Nov 2014 19:24:11 +0000
-Message-ID: <5085.patch.4f9111e91f18@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Added strongSwan service
+Date: Sat, 22 Nov 2014 19:24:12 +0000
+Message-ID: <5085.patch.4c33004e1f96@nixpkgs.nixlore.dev>
 In-Reply-To: <5085@nixpkgs.nixlore.dev>
 References: <5085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5085/commits/4f9111e91f180165aa43cc9dafb7f95b79686215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5085/commits/4c33004e1f962d44a5f3f1f4efb057f385b3b764
 X-GitHub-Login: ip1981
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/strongswan/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/module-list.nix                 |   1 +
+ .../services/networking/strongswan.nix        | 130 ++++++++++++++++++
+ 2 files changed, 131 insertions(+)
+ create mode 100644 nixos/modules/services/networking/strongswan.nix
 
-diff --git a/pkgs/tools/networking/strongswan/default.nix b/pkgs/tools/networking/strongswan/default.nix
-index 426396367024..13941ae64424 100644
---- a/pkgs/tools/networking/strongswan/default.nix
-+++ b/pkgs/tools/networking/strongswan/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, gmp, pkgconfig }:
-+{ stdenv, fetchurl, gmp, pkgconfig, python }:
- 
- stdenv.mkDerivation rec {
-   name = "strongswan-5.2.1";
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
- 
-   dontPatchELF = true;
- 
--  buildInputs = [ gmp pkgconfig ];
-+  buildInputs = [ gmp pkgconfig python ];
- 
-   configureFlags = [ "--enable-swanctl" "--enable-cmd" ];
- 
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 3965dc3e53ef..85afcb824fb7 100755
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -274,6 +274,7 @@
+   ./services/networking/spiped.nix
+   ./services/networking/ssh/lshd.nix
+   ./services/networking/ssh/sshd.nix
++  ./services/networking/strongswan.nix
+   ./services/networking/supybot.nix
+   ./services/networking/syncthing.nix
+   ./services/networking/tcpcrypt.nix
+diff --git a/nixos/modules/services/networking/strongswan.nix b/nixos/modules/services/networking/strongswan.nix
+new file mode 100644
+index 000000000000..4ceb8254b1ec
+--- /dev/null
++++ b/nixos/modules/services/networking/strongswan.nix
+@@ -0,0 +1,130 @@
++{ config, lib, pkgs, ... }:
++
++let
++
++  inherit (builtins) toFile;
++  inherit (lib) concatMapStringsSep concatStringsSep mapAttrsToList
++                mkIf mkEnableOption mkOption types;
++
++  cfg = config.services.strongswan;
++
++  ipsecSecrets = secrets: toFile "ipsec.secrets" (
++    concatMapStringsSep "\n" (f: "include ${f}") secrets
++  );
++
++  ipsecConf = {setup, connections, ca}:
++    let
++      # https://wiki.strongswan.org/projects/strongswan/wiki/IpsecConf
++      makeSections = type: sections: concatStringsSep "\n\n" (
++        mapAttrsToList (sec: attrs:
++          "${type} ${sec}\n" +
++            (concatStringsSep "\n" ( mapAttrsToList (k: v: "  ${k}=${v}") attrs ))
++        ) sections
++      );
++      setupConf       = makeSections "config" { inherit setup; };
++      connectionsConf = makeSections "conn" connections;
++      caConf          = makeSections "ca" ca;
++
++    in
++    builtins.toFile "ipsec.conf" ''
++      ${setupConf}
++      ${connectionsConf}
++      ${caConf}
++    '';
++
++  strongswanConf = {setup, connections, ca, secrets}: toFile "strongswan.conf" ''
++    charon {
++      plugins {
++        stroke {
++          secrets_file = ${ipsecSecrets secrets}
++        }
++      }
++    }
++
++    starter {
++      config_file = ${ipsecConf { inherit setup connections ca; }}
++    }
++  '';
++
++in
++{
++  options.services.strongswan = {
++    enable = mkEnableOption "strongSwan";
++
++    secrets = mkOption {
++      type = types.listOf types.path;
++      default = [];
++      example = [ "/run/keys/ipsec-foo.secret" ];
++      description = ''
++        A list of paths to IPSec secret files. These
++        files will be included into the main ipsec.secrets file
++        with the `include' directive. It is safer if these paths are absolute.
++      '';
++    };
++
++    setup = mkOption {
++      type = types.attrsOf types.str;
++      default = {};
++      example = { cachecrls = "yes"; strictcrlpolicy = "yes"; };
++      description = ''
++        A set of options for the `config setup' section of
++        the `ipsec.conf' file. Defines general configuration parameters.
++      '';
++    };
++
++    connections = mkOption {
++      type = types.attrsOf (types.attrsOf types.str);
++      default = {};
++      example = {
++        "%default" = {
++          keyexchange = "ikev2";
++          keyingtries = "1";
++        };
++        roadwarrior = {
++          auto       = "add";
++          leftcert   = "/run/keys/moonCert.pem";
++          leftid     = "@moon.strongswan.org";
++          leftsubnet = "10.1.0.0/16";
++          right      = "%any";
++        };
++      };
++      description = ''
++        A set of connections and their options for the `conn xxx'
++        sections of the `ipsec.conf' file.
++      '';
++    };
++
++    ca = mkOption {
++      type = types.attrsOf (types.attrsOf types.str);
++      default = {};
++      example = {
++        strongswan = {
++          auto   = "add";
++          cacert = "/run/keys/strongswanCert.pem";
++          crluri = "http://crl2.strongswan.org/strongswan.crl";
++        };
++      };
++      description = ''
++        A set of CAs (certification authorities) and their options
++        for the `ca xxx' sections of the `ipsec.conf' file.
++      '';
++    };
++  };
++
++  config = with cfg; mkIf enable {
++    systemd.services.strongswan = {
++      description = "strongSwan IPSec service";
++      wantedBy = [ "multi-user.target" ];
++      path = with pkgs; [ kmod ]; # XXX Linux
++      wants = [ "keys.target" ];
++      after = [ "network.target" "keys.target" ];
++      environment = {
++        STRONGSWAN_CONF = strongswanConf { inherit setup connections ca secrets; };
++      };
++      serviceConfig = {
++        ExecStart  = "${pkgs.strongswan}/sbin/ipsec start --nofork";
++      };
++    };
++  };
++}
++
