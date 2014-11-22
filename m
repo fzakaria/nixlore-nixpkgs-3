@@ -1,90 +1,52 @@
-From: "Tobias Geerinckx-Rice" <tobias.geerinckx.rice@gmail.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Add eid-viewer: Java reader for Belgian eID identity cards
-Date: Sat, 22 Nov 2014 02:19:51 +0000
-Message-ID: <5077.patch.d72f6c85e45a@nixpkgs.nixlore.dev>
-In-Reply-To: <5077@nixpkgs.nixlore.dev>
-References: <5077@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] CRAN R packages, rewritten
+Date: Sat, 22 Nov 2014 02:40:15 +0000
+Message-ID: <5078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5077/commits/d72f6c85e45a38249d4db888f092e91b20f3f099
-X-GitHub-Login: nckx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5078
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/maintainers.nix                        |  1 +
- pkgs/tools/security/eid-viewer/default.nix | 38 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 3 files changed, 41 insertions(+)
- create mode 100644 pkgs/tools/security/eid-viewer/default.nix
+Packages for CRAN, the Comprehensive R Archive Network.
+I have managed to compile 5000+ packages and masked ~300 packages which cannot be installed due to lack of dependencies or other reasons.
 
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index e5960eaf470e..8631c4ba83c5 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -108,6 +108,7 @@
-   MP2E = "Cray Elliott <MP2E@archlinux.us>";
-   msackman = "Matthew Sackman <matthew@wellquite.org>";
-   nathan-gs = "Nathan Bijnens <nathan@nathan.gs>";
-+  nckx = "Tobias Geerinckx-Rice <tobias.geerinckx.rice@gmail.com>";
-   notthemessiah = "Brian Cohen <brian.cohen.88@gmail.com>";
-   nslqqq = "Nikita Mikhailov <nslqqq@gmail.com>";
-   ocharles = "Oliver Charles <ollie@ocharles.org.uk>";
-diff --git a/pkgs/tools/security/eid-viewer/default.nix b/pkgs/tools/security/eid-viewer/default.nix
-new file mode 100644
-index 000000000000..cb8b9db908bd
---- /dev/null
-+++ b/pkgs/tools/security/eid-viewer/default.nix
-@@ -0,0 +1,38 @@
-+{ stdenv, fetchurl, jre, makeWrapper, pcsclite }:
-+
-+stdenv.mkDerivation rec {
-+  # TODO: find out what the version components actually mean, if anything:
-+  package = "eid-viewer-4.0.7-195";
-+  build = "tcm406-258907";
-+  name = "${package}-${build}";
-+
-+  src = fetchurl {
-+    url = "http://eid.belgium.be/en/binaries/${package}.src.tar_${build}.gz";
-+    sha256 = "e263e6751ef7c185e278a607fdc46c207306d9a56c6ddb2ce6f58fb4464a2893";
-+  };
-+
-+  buildInputs = [ jre makeWrapper pcsclite ];
-+
-+  unpackPhase = "tar -xzf ${src} --strip-components=1";
-+
-+  preConfigure = ''
-+    substituteInPlace eid-viewer.sh.in --replace "exec java" "exec ${jre}/bin/java"
-+  '';
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/eid-viewer --suffix LD_LIBRARY_PATH : ${pcsclite}/lib
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Belgian electronic identity card (eID) viewer";
-+    homepage = http://eid.belgium.be/en/using_your_eid/installing_the_eid_software/linux/;
-+    license = with licenses; lgpl3;
-+    longDescription = ''
-+      A simple, graphical Java application to view, print and save data from
-+      Belgian electronic identity cards. Independent of the eid-mw package,
-+      which is required to actually use your eID for authentication or signing.
-+    '';
-+    maintainers = with maintainers; [ nckx ];
-+    platforms = with platforms; linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 912decd2afc7..89f24ea39a7a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1063,6 +1063,8 @@ let
- 
-   edk2 = callPackage ../development/compilers/edk2 { };
- 
-+  eid-viewer = callPackage ../tools/security/eid-viewer { };
-+
-   emscripten = callPackage ../development/compilers/emscripten { };
- 
-   emscriptenfastcomp = callPackage ../development/compilers/emscripten-fastcomp { };
+The files are organized as follows:
+- cran-packages.nix: entry point
+- sources.nix: source file definitions, auto-generated
+- generate_sources.R: generator script for sources.nix
+- generic-builder.nix: builder script, `R CMD INSTALL` with appropriate options and environment variables
+- wrapper.nix: wrapper generator that combines R and CRAN packages
+- packagesWithNativeBuildInputs.nix: additional `nativeBuildInputs` definitions for native library dependencies
+- packagesWithBuildInputs.nix: additional `buildInputs` definitions for executable command dependencies
+- packagesRequireingX.nix: list of packages requireing X to be running while installation
+- packagesToSkipTests.nix: list of packages requireing special setup (e.g. MPI processes) for testing
+- defaultOverrides.nix: other ad-hoc tweaks
+- patches/: ad-hoc patches
+- maskedPackages.nix: list of packages which cannot be compiled
+
+I have checked that all packages are compiled with following `~/.nixpkgs/config.nix`.
+
+```
+{ 
+  packageOverrides = pkgs: rec {
+    rWrapper = pkgs.rWrapper.override {
+      packages = map (name: builtins.getAttr name pkgs.rPackages) (builtins.attrNames pkgs.rPackages);
+    };
+  };
+
+  ...
+}
+```
+
+That does not mean that all packages do work properly; some packages may lack optional features, run slower than it can, or even worse crash with runtime error.
+
+Note that Nix cannnot build a package with thousands of dependencies due to a limitation of shell script, so that building `rWrapper` with `~/.nixpkgs/config.nix` above result in `Argument list too long` after building all dependencies.
+
+Unfortunately, some packages may update source archives without changing version numbers, so that installation may fail with a hash verification error.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5078
+base-commit: 88d4ae98ae6f8043572a2afc0b21f33bbaab532c
