@@ -1,17 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "titanous" <titanous@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Adds Kst
-Date: Sat, 22 Nov 2014 20:41:48 +0000
-Message-ID: <5066.c64094656@nixpkgs.nixlore.dev>
-In-Reply-To: <5066@nixpkgs.nixlore.dev>
-References: <5066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] makemkv: Update 1.8.14 -> 1.9.0
+Date: Sat, 22 Nov 2014 21:25:14 +0000
+Message-ID: <5086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5066#issuecomment-64094656
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5086
+X-GitHub-Login: titanous
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-White-space issue fixed. Thanks.
-
-Tested (builds and runs) on fedora linux and NixOS.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5086
+base-commit: d562934ee7eb8df8fd9c9c6c4c5527045427411f
