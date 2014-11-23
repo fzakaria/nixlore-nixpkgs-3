@@ -1,15 +1,21 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.hspecContrib: add 0.2.0
-Date: Sun, 23 Nov 2014 19:41:24 +0000
-Message-ID: <5095.c64131245@nixpkgs.nixlore.dev>
-In-Reply-To: <5095@nixpkgs.nixlore.dev>
-References: <5095@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] buildEnv: Check the content of colliding paths.
+Date: Sun, 23 Nov 2014 19:52:56 +0000
+Message-ID: <5096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5095#issuecomment-64131245
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5096
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will do ... just a minute.
+Originally wanted to include `ignoreCollisions` in cups-progs, but I think it's better if we use `ignoreCollisions` only if there are _real_ collisions between files with different contents.
+
+Of course, we also check whether the file permissions match, so you get a collision if contents are the same but the permissions are different.
+
+Cc for review to @edolstra and @domenkozar
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5096
+base-commit: 48fad440f105df36160a433868e6a0b1928d1c50
