@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jyp" <jyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Github does not highlight Nix anymore
-Date: Mon, 24 Nov 2014 10:18:20 +0000
-Message-ID: <5109.c64173856@nixpkgs.nixlore.dev>
-In-Reply-To: <5109@nixpkgs.nixlore.dev>
-References: <5109@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell: typography-geometry: new package
+Date: Mon, 24 Nov 2014 10:22:58 +0000
+Message-ID: <5110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5109#issuecomment-64173856
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5110
+X-GitHub-Login: jyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, that's unlucky!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5110
+base-commit: 9dff67eed7238e338ec28a1d8341b0ce438b2663
