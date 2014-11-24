@@ -1,36 +1,21 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] added gpl1. not sure if spdx should be in there, like gpl1Plus and gpl1. I left it out for now.
-Date: Mon, 24 Nov 2014 05:03:24 +0000
-Message-ID: <5103.patch.75078a719faf@nixpkgs.nixlore.dev>
-In-Reply-To: <5103@nixpkgs.nixlore.dev>
-References: <5103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add faust, the functional audio stream programming language
+Date: Mon, 24 Nov 2014 05:04:39 +0000
+Message-ID: <5104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5103/commits/75078a719fafd3a84218971a0faced71d2364a70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5104
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/licenses.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+This package has just the bare Faust compiler, which will compile a faust.dsp file to a c++ file.
+A full Faust development environment includes a group of scripts that compile that c++ file to a binary.
+As there are around 30 of these, with lot's of dependencies, which are all optional, it was decided on IRC that these would be made into a separate package. Work has been done on that as well.
 
-diff --git a/lib/licenses.nix b/lib/licenses.nix
-index 75a8149b7b92..6e3b3ac30b4f 100644
---- a/lib/licenses.nix
-+++ b/lib/licenses.nix
-@@ -134,6 +134,13 @@ lib.mapAttrs (n: v: v // { shortName = n; }) rec {
-     fullName = "Unspecified free software license";
-   };
- 
-+  gpl1 = {
-+    shortName = "GPLv1";
-+    fullName = "GNU General Public License version 1";
-+    url = http://www.gnu.org/licenses/old-licenses/gpl-1.0.html;
-+  };
-+
-+
-   gpl1Plus = spdx {
-     spdxId = "GPL-1.0+";
-     fullName = "GNU General Public License v1.0 or later";
+PS: this is my first pull-request ever, plus I'm new to NixOS. My apologies for any errors in form or content.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5104
+base-commit: c07f81ce894bbaa05ab42a0d92a4ffdd924ce35a
