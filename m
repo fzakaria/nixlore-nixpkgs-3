@@ -1,15 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Adopt a new naming scheme to better allign with upstream:
-Date: Mon, 24 Nov 2014 21:01:39 +0000
-Message-ID: <5113.c64263715@nixpkgs.nixlore.dev>
-In-Reply-To: <5113@nixpkgs.nixlore.dev>
-References: <5113@nixpkgs.nixlore.dev>
+Subject: $CC gone since merge of 'staging'?
+Date: Mon, 24 Nov 2014 21:32:07 +0000
+Message-ID: <5117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5113#issuecomment-64263715
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5117
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, sure. I only saw one faust-related package in nixpkgs, so that confused me.
+Example breakage, 'sloccount':
+
+http://hydra.nixos.org/build/16931642
+
+The 'sloccount' expression substitutes 'gcc' with '$CC', which is empty. Didn't I see someone say something about $CC recently? Was it you, @edolstra?
+
+Should this be fixed by adding $CC to stdenv or stop expressions depending on $CC?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/5117
