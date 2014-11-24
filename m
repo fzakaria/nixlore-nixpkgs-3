@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] new haskell package: logging-facade-0.0.0
-Date: Mon, 24 Nov 2014 09:30:52 +0000
-Message-ID: <5107.merged.1416821452@nixpkgs.nixlore.dev>
-In-Reply-To: <5107@nixpkgs.nixlore.dev>
-References: <5107@nixpkgs.nixlore.dev>
+Subject: Re: [ATI] X11 broken: display sleeps and won't wake
+Date: Mon, 24 Nov 2014 09:32:18 +0000
+Message-ID: <5101.c64169238@nixpkgs.nixlore.dev>
+In-Reply-To: <5101@nixpkgs.nixlore.dev>
+References: <5101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5107
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5101#issuecomment-64169238
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9084dc581cc14720c0725ae0e60461bf1c26007e.
+Why don't you define `videoDrivers`? I thought it was a required thing, at least if one wants to use the ati driver (I guess that's what you wanted).
