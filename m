@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Adopt a new naming scheme to better allign with upstream:
-Date: Mon, 24 Nov 2014 21:01:18 +0000
-Message-ID: <5113.closed.1416862878@nixpkgs.nixlore.dev>
+Date: Mon, 24 Nov 2014 21:01:39 +0000
+Message-ID: <5113.c64263715@nixpkgs.nixlore.dev>
 In-Reply-To: <5113@nixpkgs.nixlore.dev>
 References: <5113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5113#issuecomment-64263715
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Ah, sure. I only saw one faust-related package in nixpkgs, so that confused me.
