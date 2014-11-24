@@ -1,60 +1,48 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "falsifian" <falsifian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] remove unused stuff leave only faust itself, it's libraries, and cpp architecture files that can be used as examples.
-Date: Mon, 24 Nov 2014 05:04:41 +0000
-Message-ID: <5104.patch.3e714701e5f5@nixpkgs.nixlore.dev>
-In-Reply-To: <5104@nixpkgs.nixlore.dev>
-References: <5104@nixpkgs.nixlore.dev>
+Subject: Re: [ATI] X11 broken: display sleeps and won't wake
+Date: Mon, 24 Nov 2014 05:23:10 +0000
+Message-ID: <5101.c64153353@nixpkgs.nixlore.dev>
+In-Reply-To: <5101@nixpkgs.nixlore.dev>
+References: <5101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5104/commits/3e714701e5f59a86bcb42b1beca298366f2005ca
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5101#issuecomment-64153353
+X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/maintainers.nix                       | 1 +
- pkgs/applications/audio/faust/default.nix | 8 ++++++--
- 2 files changed, 7 insertions(+), 2 deletions(-)
+More notes:
 
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index 8631c4ba83c5..d02e2cec53d5 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -98,6 +98,7 @@
-   lovek323 = "Jason O'Conal <jason@oconal.id.au>";
-   ludo = "Ludovic Courtès <ludo@gnu.org>";
-   madjar = "Georges Dubus <georges.dubus@compiletoi.net>";
-+  magnetophon = "Bart Brouns <bart@magnetophon.nl>";
-   manveru = "Michael Fellinger <m.fellinger@gmail.com>";
-   marcweber = "Marc Weber <marco-oweber@gmx.de>";
-   matejc = "Matej Cotman <cotman.matej@gmail.com>";
-diff --git a/pkgs/applications/audio/faust/default.nix b/pkgs/applications/audio/faust/default.nix
-index e9f47088f527..bcfd6020a4fc 100644
---- a/pkgs/applications/audio/faust/default.nix
-+++ b/pkgs/applications/audio/faust/default.nix
-@@ -1,4 +1,4 @@
--{ fetchurl, stdenv, unzip, pkgconfig,  gcc }:
-+{ fetchurl, stdenv, unzip }:
- 
- stdenv.mkDerivation rec {
- 
-@@ -9,13 +9,17 @@ stdenv.mkDerivation rec {
-     sha256 = "068vl9536zn0j4pknwfcchzi90rx5pk64wbcbd67z32w0csx8xm1";
-   };
- 
--  buildInputs = [ unzip pkgconfig gcc ];
-+  buildInputs = [ unzip ];
- 
-   patchPhase=''
-+    sed -i '77,101d' Makefile
-     sed -i 's#?= $(shell uname -s)#:= Linux#g'  architecture/osclib/oscpack/Makefile
-     sed -e "s@\$FAUST_INSTALL /usr/local /usr /opt /opt/local@$out@g" -i tools/faust2appls/faustpath
-     '';
- 
-+  postInstallPhase=''
-+    rm -rf $out/include/
-+    '';
-   
-   makeFlags="PREFIX=$(out)";
- 
+```
+$ uname -a
+Linux angel-nixos 3.17.4 #1-NixOS SMP Thu Jan 1 00:00:01 UTC 1970 x86_64 GNU/Linux
+```
+
+I tried adding the kernel parameter `radeon.dpm=0` as suggested here: https://bbs.archlinux.org/viewtopic.php?id=178307 .  It does not fix the problem, although I don't see the rv770_restrict... messages in dmsg any more.  I haven't tried `nomodeset` yet.
+
+https://www.libreoffice.org/bugzilla/show_bug.cgi?format=multiple&id=69120 mentions the same error message, but not the symptom I have.
+
+I have two monitors connected by DVI.  The left one is rotated.  xorg.conf:
+
+```
+# Thanks to http://manual.aptosid.com/en/hw-dev-mon-en.htm accessed 20130129.
+
+Section "Monitor"
+    Identifier "Monitor0"
+    Option "Rotate" "Left"
+    Option "PreferredMode" "1680x1050"
+EndSection
+
+Section "Monitor"
+    Identifier "Monitor1"
+    Option "RightOf" "Monitor0"
+    Option "PreferredMode" "1920x1200"
+EndSection
+
+Section "Device"
+    Identifier "TheDevice"
+    Option "Monitor-DVI-0" "Monitor0"
+    Option "Monitor-DVI-1" "Monitor1"
+EndSection
+```
