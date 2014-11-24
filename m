@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "jyp" <jyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add vimus
-Date: Mon, 24 Nov 2014 07:36:03 +0000
-Message-ID: <5068.c64158949@nixpkgs.nixlore.dev>
-In-Reply-To: <5068@nixpkgs.nixlore.dev>
-References: <5068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell: polynomials-bernstein: new package
+Date: Mon, 24 Nov 2014 07:37:45 +0000
+Message-ID: <5106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5068#issuecomment-64158949
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5106
+X-GitHub-Login: jyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joachifm, okay, thanks for the pointer. I've created https://github.com/NixOS/cabal2nix/issues/109 to track this feature.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5106
+base-commit: 34a10f532a4e7a721d4871de3cdf343a245a5c39
