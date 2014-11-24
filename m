@@ -1,15 +1,17 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "gavinrogers" <gavinrogers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/80] GNOME 3.14
-Date: Mon, 24 Nov 2014 15:02:59 +0000
-Message-ID: <5052.c64205619@nixpkgs.nixlore.dev>
-In-Reply-To: <5052@nixpkgs.nixlore.dev>
-References: <5052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zmq: initial package
+Date: Mon, 24 Nov 2014 16:09:54 +0000
+Message-ID: <4969.c64216852@nixpkgs.nixlore.dev>
+In-Reply-To: <4969@nixpkgs.nixlore.dev>
+References: <4969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5052#issuecomment-64205619
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4969#issuecomment-64216852
+X-GitHub-Login: gavinrogers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream bug about gdm propagated environment variables: https://bugzilla.gnome.org/show_bug.cgi?id=740632
+That's my bad as well. I grepped in all-packages.nix for zmq and just jumped into creating the expression.
+
+The one that is there is way better anyways.
