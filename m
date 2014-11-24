@@ -1,15 +1,15 @@
-From: "aristidb" <aristidb@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Starting my NixOS container fails since systemd 217 update
-Date: Mon, 24 Nov 2014 19:24:43 +0000
-Message-ID: <5116.closed.1416857083@nixpkgs.nixlore.dev>
-In-Reply-To: <5116@nixpkgs.nixlore.dev>
-References: <5116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Adopt a new naming scheme to better allign with upstream:
+Date: Mon, 24 Nov 2014 21:01:18 +0000
+Message-ID: <5113.closed.1416862878@nixpkgs.nixlore.dev>
+In-Reply-To: <5113@nixpkgs.nixlore.dev>
+References: <5113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5116
-X-GitHub-Login: aristidb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5113
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
