@@ -1,21 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "soenkehahn" <soenkehahn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Changing versions of libraries shipped with GHC is hard
-Date: Mon, 24 Nov 2014 07:48:33 +0000
-Message-ID: <5099.c64159613@nixpkgs.nixlore.dev>
-In-Reply-To: <5099@nixpkgs.nixlore.dev>
-References: <5099@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] new haskell package: logging-facade-0.0.0
+Date: Mon, 24 Nov 2014 08:22:46 +0000
+Message-ID: <5107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5099#issuecomment-64159613
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5107
+X-GitHub-Login: soenkehahn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's impossible to replace GHC core libraries via Nix unless we patch and re-build GHC. GHC itself depends on those libraries, i.e. it's own core libraries refer to each other. Note the error message you quoted:
-
-```
-package ghc-7.8.3 requires transformers-0.3.0.0
-```
-
-There is nothing we can do about that.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5107
+base-commit: 35d5e4de762598d3fe309dccd20992cb58f855cb
