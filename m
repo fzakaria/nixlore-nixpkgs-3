@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: $CC gone since merge of 'staging'?
-Date: Mon, 24 Nov 2014 21:38:28 +0000
-Message-ID: <5117.c64269280@nixpkgs.nixlore.dev>
-In-Reply-To: <5117@nixpkgs.nixlore.dev>
-References: <5117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Nvidia drivers update
+Date: Mon, 24 Nov 2014 21:41:26 +0000
+Message-ID: <5070.c64269773@nixpkgs.nixlore.dev>
+In-Reply-To: <5070@nixpkgs.nixlore.dev>
+References: <5070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5117#issuecomment-64269280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5070#issuecomment-64269773
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I remember this was already discussed somewhere recently, but I can't find it. It was Eelco, I think.
+Pushed long-lived update and new legacy alias. Adding the STS branch remains, but I would leave that after branching off release-14.11, which is certainly supposed to happen this week.
