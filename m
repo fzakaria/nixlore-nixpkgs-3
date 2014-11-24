@@ -1,15 +1,15 @@
-From: "ocharles" <ocharles@users.noreply.github.com>
+From: "aroben" <aroben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Add Bosun, scollector, OpenTSDB and HBase
-Date: Mon, 24 Nov 2014 14:41:30 +0000
-Message-ID: <5064.closed.1416840090@nixpkgs.nixlore.dev>
-In-Reply-To: <5064@nixpkgs.nixlore.dev>
-References: <5064@nixpkgs.nixlore.dev>
+Subject: Re: Github does not highlight Nix anymore
+Date: Mon, 24 Nov 2014 15:02:31 +0000
+Message-ID: <5109.c64205566@nixpkgs.nixlore.dev>
+In-Reply-To: <5109@nixpkgs.nixlore.dev>
+References: <5109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5064
-X-GitHub-Login: ocharles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5109#issuecomment-64205566
+X-GitHub-Login: aroben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Sorry about that! Do you know of any TextMate/Sublime Text/Atom grammars for Nix? It doesn't look like it would be too hard to translate the Pygments lexer if not. I'm happy to help if you go that route.
