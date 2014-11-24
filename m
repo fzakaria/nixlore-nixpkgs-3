@@ -1,21 +1,32 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "rrnewton" <rrnewton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Adopt a new naming scheme to better allign with upstream:
-Date: Mon, 24 Nov 2014 18:24:32 +0000
-Message-ID: <5113.c64239048@nixpkgs.nixlore.dev>
-In-Reply-To: <5113@nixpkgs.nixlore.dev>
-References: <5113@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] racket: add libreadline to ffi libs - enables xrepl.
+Date: Mon, 24 Nov 2014 19:03:15 +0000
+Message-ID: <5115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5113#issuecomment-64239048
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5115
+X-GitHub-Login: rrnewton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The complete NixOS package will be called faust too, but internally it'll be using faust-compiler.
+The Racket derivation already includes a bunch of extra libs in the `ffiSharedLibs` field.  However, `libreadline` was missing.  This adds it.  A test of whether this works is the following:
+```
+$ racket
+Welcome to Racket v6.1.1.
+-> (require xrepl)
+->
+```
+If that succeeds without warning or error, you have readline loaded.  Alternatively:
+```
+$ racket
+Welcome to Racket v6.1.1.
+-> (require ffi/unsafe)
+-> (ffi-lib "libreadline.so")
+#<ffi-lib>
+```
+Note that this patch was built not against head, but against the last working copy of Racket.  Because [Racket 6.1.1 recently started failing its builds](http://hydra.nixos.org/build/16967627).  (cc @samth)  However, as a patch against the last working rev (557a3c92e3cb5f81e9), the readline support worked fine for me.
 
-Reason:
-
-faust has quite a lot of optional dependencies, see http://faust.grame.fr/index.php/documentation/references/12-documentation/reference/52-arch-files-reference-art
-Most people will only use a subset of these, so people on irc suggested I make two packages.
-The other package will depend on this one, and have (most of) the rest of it's dependencies optional.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5115
+base-commit: 4e46e4cb593812d5a2885141cdd1d5a2113585d7
