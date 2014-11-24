@@ -1,20 +1,17 @@
-From: "MP2E" <MP2E@users.noreply.github.com>
+From: "nckx" <nckx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: myEnvFun is broken
-Date: Mon, 24 Nov 2014 11:08:48 +0000
-Message-ID: <5111@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add fatrace: reports system-wide file access events
+Date: Mon, 24 Nov 2014 11:10:36 +0000
+Message-ID: <5112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5111
-X-GitHub-Login: MP2E
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5112
+X-GitHub-Login: nckx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-myEnvFun appears to be broken since this commit : 1014620bcec75f07ee8836f517cf6aa7dd66b4c3
-
-upon loading the environment, it states that cat and rm could not be found
-
-ewemoa on #nixos IRC has a bunch of information on this topic
+Builds and runs on x86-64.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/5111
+GitHub: https://github.com/NixOS/nixpkgs/pull/5112
+base-commit: 8309aa04b25287fbc61a271f3354f2762a484224
