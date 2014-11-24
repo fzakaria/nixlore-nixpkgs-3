@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell: polynomials-bernstein: new package
-Date: Mon, 24 Nov 2014 08:38:24 +0000
-Message-ID: <5106.merged.1416818304@nixpkgs.nixlore.dev>
-In-Reply-To: <5106@nixpkgs.nixlore.dev>
-References: <5106@nixpkgs.nixlore.dev>
+Subject: Re: i3status needs a default configuration file
+Date: Mon, 24 Nov 2014 08:39:03 +0000
+Message-ID: <5093.c64164539@nixpkgs.nixlore.dev>
+In-Reply-To: <5093@nixpkgs.nixlore.dev>
+References: <5093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5106
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5093#issuecomment-64164539
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a92cb25467dc7f9f41a6e66b1088692f878037b.
+You have to write the config file yourself
