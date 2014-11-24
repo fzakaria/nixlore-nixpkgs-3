@@ -1,15 +1,18 @@
-From: "aroben" <aroben@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Github does not highlight Nix anymore
-Date: Mon, 24 Nov 2014 15:02:31 +0000
-Message-ID: <5109.c64205566@nixpkgs.nixlore.dev>
-In-Reply-To: <5109@nixpkgs.nixlore.dev>
-References: <5109@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Adopt a new naming scheme to better allign with upstream:
+Date: Mon, 24 Nov 2014 15:04:39 +0000
+Message-ID: <5113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5109#issuecomment-64205566
-X-GitHub-Login: aroben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5113
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry about that! Do you know of any TextMate/Sublime Text/Atom grammars for Nix? It doesn't look like it would be too hard to translate the Pygments lexer if not. I'm happy to help if you go that route.
+faustCompiler is just the compiler, faustTools will be the build scripts
+plus environment, and faust will contain both.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5113
+base-commit: ac616e17b356627b92c29367f3fa7d693b39b056
