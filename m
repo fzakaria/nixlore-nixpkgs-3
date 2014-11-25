@@ -1,15 +1,19 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Move c2hs/c2hsc into tools, update
-Date: Tue, 25 Nov 2014 22:29:48 +0000
-Message-ID: <5128.c64483026@nixpkgs.nixlore.dev>
-In-Reply-To: <5128@nixpkgs.nixlore.dev>
-References: <5128@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Let git use SSL_CERT_FILE
+Date: Tue, 25 Nov 2014 23:33:38 +0000
+Message-ID: <5130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5128#issuecomment-64483026
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5130
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, this had been an update before I rebased this onto master. Nevertheless, c2hs now doesn't need jailbreak, passes tests and I have also moved them to tools.
+See also #5047 and if you're interested the previous attempt with wrapping at #4440.
+
+Tested on Linux.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5130
+base-commit: 35bd5e6d0dd835de93415bfdea96896063986411
