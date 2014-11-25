@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Github does not highlight Nix anymore
-Date: Tue, 25 Nov 2014 13:26:40 +0000
-Message-ID: <5109.c64398810@nixpkgs.nixlore.dev>
-In-Reply-To: <5109@nixpkgs.nixlore.dev>
-References: <5109@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] performous: new package
+Date: Tue, 25 Nov 2014 13:41:52 +0000
+Message-ID: <5124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5109#issuecomment-64398810
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5124
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately not. @aroben we'd love to get Nix support back into github. Are there any docs how to write grammar for TextMate/Sublime/Atom?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5124
+base-commit: 28b29f173dda5e99ecd70a0988837ba8c86e605e
