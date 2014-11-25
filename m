@@ -1,22 +1,25 @@
-From: "aherrmann" <aherrmann@users.noreply.github.com>
+From: "rened" <rened@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: myEnvFun is broken
-Date: Tue, 25 Nov 2014 14:46:47 +0000
-Message-ID: <5111.c64409494@nixpkgs.nixlore.dev>
-In-Reply-To: <5111@nixpkgs.nixlore.dev>
-References: <5111@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] julia -> 0.3.3
+Date: Tue, 25 Nov 2014 16:40:58 +0000
+Message-ID: <5126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5111#issuecomment-64409494
-X-GitHub-Login: aherrmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5126
+X-GitHub-Login: rened
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure if related, but I just noticed, that myEnvFun prints the following error on load.
-
+@7c6f434c could you please try to build this and check whether
 ```
-$ load-env-myenv
-/nix/store/q97va58l565nhccqwbprf84hx05zbrvp-env-myenv/dev-envs/myenv: line 41: rm: command not found
+strace -ttT julia -e "exit()" 2>&1 | grep sys.so
 ```
+returns something like
+```
+open("/nix/store/48784vljgxgfkywrgrhs0s6fpk2i3r26-julia-0.3.3/bin/../lib/julia/sys.so", O_RDONLY|O_CLOEXEC) = 14 <0.000223
+```
+For whatever reason `sys.so` was not part of the `0.3.2` nix build from hydra, although it is present when I build the nix expression myself. Not clear to me why.
 
-`stdenv` is part of the `buildInputs` of that environment.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5126
+base-commit: 60e661074dc88ed43ffe56c8952c6740d5c67601
