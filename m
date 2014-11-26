@@ -1,15 +1,15 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yed: add package
-Date: Wed, 26 Nov 2014 21:04:07 +0000
-Message-ID: <5138.c64710338@nixpkgs.nixlore.dev>
-In-Reply-To: <5138@nixpkgs.nixlore.dev>
-References: <5138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fontconfig: don't enable Infinality unconditionally
+Date: Wed, 26 Nov 2014 21:05:54 +0000
+Message-ID: <5140.c64710561@nixpkgs.nixlore.dev>
+In-Reply-To: <5140@nixpkgs.nixlore.dev>
+References: <5140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5138#issuecomment-64710338
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5140#issuecomment-64710561
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to the Xmonad FAQ you should only need to setWMName "LG3D" in your startupHook to avoid the blankess. I see the window fine using that setting.
+Looks good, staged 3ef186b.
