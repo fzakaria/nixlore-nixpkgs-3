@@ -1,24 +1,34 @@
-From: "nckx" <nckx@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add eid-mw: authenticate & sign with Belgian eID identity cards
-Date: Wed, 26 Nov 2014 12:31:05 +0000
-Message-ID: <5125.c64597710@nixpkgs.nixlore.dev>
-In-Reply-To: <5125@nixpkgs.nixlore.dev>
-References: <5125@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] [WIP] Add an option to build externally Haskell libraries bundled with GHC
+Date: Wed, 26 Nov 2014 13:14:37 +0000
+Message-ID: <5134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5125#issuecomment-64597710
-X-GitHub-Login: nckx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5134
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh! Definitely. "[A]s root" was part of a previous attempt to use /etc/pki/nssdb/, and should have been removed with the rest of that.
+This is the first approach to the problem, so this is for discussion, not for merge.
 
-I'm happy to include a shell script for now. In a future where I feel far more confident with Nix (I've only been using it for 1.5 weeks!), I'd like to take a closer look at how this might be improved.
+This allows one to set `config.haskell.buildCoreLibraries`, which builds updated versions of some libraries bundled with GHC from Hackage. My main interest is to work on my projects with updated `transformers`.
 
-The options I see:
-1) using the global NSS database in /etc/pki/nssdb/ instead of the per-user one in ~/.pki/nssdb/. Relatively easy, I suspect, once I figure out how modules work. Not sure if that's a solution for non-NixOS users, though. Not very pure, though: all browsers use the current state.
-2) adding some code to the supported browserWrappers to use a well-defined NSS database location. More pure than the previous option, but it might involve patching: at least Chromium doesn't seem to have a --use-this-nssdb-too option. Maybe there's an environment variable for libnss. I really don't like patching.
-3) Keep the decision in the user's hands, like it is now, and make it as easy as possible. Less work for us, and it may pleasure the paranoid to know that we're not messing around with their certificate store behind their backs.
+Not all core libraries can be rebuilt as is. `Cabal` package and all things which it depends on (`time`, `filepath` and `deepseq`) cannot be built because we need to somehow bootstrap them (say, build `Setup.hs`'s with builtin `Cabal` version). I don't see this as much of an issue for now (there are no big updates of those packages anyway).
 
-That was a lot more than I expected to write, and might have been better as a separate issue. I'll write a helper script that's installed in the user's $PATH and implements option (3).
+The main problem of this approach is that it is incompatible with `hackage4nix` -- it removes all my changes from libraries. This would increase cost of maintainership, and I don't think this feature outweights the time that would be spent on it. Potential improvements might be:
+
+1) Move these changes to `haskell-packages.nix` in form of overrides.
+2) Add support for them to `cabal2nix`.
+2a) Detect `ghc` and `doctest` dependencies (pretty much only causes of failures) and disable checking/building with this flag automatically (but then we'd skip testing of packages that can perform partial tests without `doctest` and have according flags).
+2b) Add additional options (`doCheckExternal`, `configureFlagsExternal`, `brokenExternal`) and better support for them to remove conditionals like `optional self.buildCoreLibraries`.
+
+I've run a few iterations of builds on Hydra and fixed/disabled all affected packages. The changes are split into many commits to show better what packages are affected and how. There is also a temporary patch for my Hydra to crunch things faster, ignore it.
+
+How can this be improved? Is this of any interest at all? I'm willing to try to make needed changes. Probably better naming of all things added would also be needed (I'm always bad at naming things).
+
+cc @peti , previous discussion at https://github.com/NixOS/nixpkgs/issues/5099 .
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5134
+base-commit: 78a73ab041afda85fe5c209268b1272b45a33fe4
