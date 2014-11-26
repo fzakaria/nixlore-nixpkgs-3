@@ -1,31 +1,30 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] haskell-mtl: update for 7.8.3/buildCorePackages
-Date: Wed, 26 Nov 2014 13:14:39 +0000
-Message-ID: <5134.patch.47018e49f350@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] haskell-hslogger-template: fix for new mtl
+Date: Wed, 26 Nov 2014 13:14:40 +0000
+Message-ID: <5134.patch.723cf8c62339@nixpkgs.nixlore.dev>
 In-Reply-To: <5134@nixpkgs.nixlore.dev>
 References: <5134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5134/commits/47018e49f350c22cd2ff0106e9033635eaee1665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5134/commits/723cf8c62339ac32ca7c9047dbd79b9a4830da6d
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/haskell-defaults.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/haskell/hslogger-template/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/top-level/haskell-defaults.nix b/pkgs/top-level/haskell-defaults.nix
-index 2f4289747a93..2641b7e30e12 100644
---- a/pkgs/top-level/haskell-defaults.nix
-+++ b/pkgs/top-level/haskell-defaults.nix
-@@ -28,7 +28,7 @@ rec {
-     cabalInstall_1_20_0_3 = super.cabalInstall_1_20_0_3.override { Cabal = self.Cabal_1_20_0_2; };
-     codex = super.codex.override { hackageDb = super.hackageDb.override { Cabal = self.Cabal_1_20_0_2; }; };
-     MonadRandom = self.MonadRandom_0_2_0_1; # newer versions require transformers >= 0.4.x
--    mtl = self.mtl_2_1_3_1;
-+    mtl = if buildCoreLibraries then super.mtl else self.mtl_2_1_3_1;
-   };
- 
-   ghc763Prefs = self : super : ghc783Prefs self super // {
+diff --git a/pkgs/development/libraries/haskell/hslogger-template/default.nix b/pkgs/development/libraries/haskell/hslogger-template/default.nix
+index a2116051cdec..60c3a95eef6d 100644
+--- a/pkgs/development/libraries/haskell/hslogger-template/default.nix
++++ b/pkgs/development/libraries/haskell/hslogger-template/default.nix
+@@ -7,6 +7,7 @@ cabal.mkDerivation (self: {
+   version = "2.0.2";
+   sha256 = "0qkyclj9fajvzbfcs0ik8ncy66x916r40jd85r4wi5nh482i7sp3";
+   buildDepends = [ hslogger mtl ];
++  jailbreak = true;
+   meta = {
+     description = "Automatic generation of hslogger functions";
+     license = self.stdenv.lib.licenses.publicDomain;
