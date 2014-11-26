@@ -1,15 +1,18 @@
-From: "gavinrogers" <gavinrogers@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zmq: initial package
-Date: Wed, 26 Nov 2014 11:48:54 +0000
-Message-ID: <4969.c64592745@nixpkgs.nixlore.dev>
-In-Reply-To: <4969@nixpkgs.nixlore.dev>
-References: <4969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/80] GNOME 3.14
+Date: Wed, 26 Nov 2014 13:19:38 +0000
+Message-ID: <5052.c64602801@nixpkgs.nixlore.dev>
+In-Reply-To: <5052@nixpkgs.nixlore.dev>
+References: <5052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4969#issuecomment-64592745
-X-GitHub-Login: gavinrogers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5052#issuecomment-64602801
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lethalman thank you. I'll start doing that. When i get more confident, I might add that as a tip to the contributors guidebook.
+The problem about epiphany and evolution is that they use the gnome-themes-standard Adwaita theme, which has an empty gtk.css, instead of the default gtk theme.
+The good news is that on non-nixos apps are themed, I think. The bad news is that I don't know if we have to somehow delete Adwaita from gnome-themes-standard.
+
+Seems like debian has an empty gnome-themes-standard: https://packages.debian.org/sid/amd64/gnome-themes-standard/filelist
