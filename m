@@ -1,25 +1,15 @@
-From: "atanasi" <atanasi@users.noreply.github.com>
+From: "jeremyjh" <jeremyjh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Building OpenJDK fails when using non-standard store directory
-Date: Tue, 25 Nov 2014 23:54:35 +0000
-Message-ID: <5127.c64493195@nixpkgs.nixlore.dev>
-In-Reply-To: <5127@nixpkgs.nixlore.dev>
-References: <5127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-distributed-process-monad-control add from Hackage
+Date: Wed, 26 Nov 2014 02:58:09 +0000
+Message-ID: <5119.c64508276@nixpkgs.nixlore.dev>
+In-Reply-To: <5119@nixpkgs.nixlore.dev>
+References: <5119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5127#issuecomment-64493195
-X-GitHub-Login: atanasi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5119#issuecomment-64508276
+X-GitHub-Login: jeremyjh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to use the following config file override the bootstrap compiler with the system compiler:
-{ packageOverrides = pkgs:
-  {openjdk = (pkgs.callPackage <nixpkgs/pkgs/development/compilers/openjdk> {
-    jdk = pkgs.runCommand "openjdk-bootstrap" {} ''
-     mkdir -p $out/bin
-     ln -s /usr/bin/{idlj,jar,java,javac,javah,javap,rmic} $out/bin
-     ln -s /usr/lib/jvm/java-1.7.0-openjdk-amd64/{lib,include,jre} $out
-'';
-    }) // { outputs = [ "out" ]; };};
-}
-However, the build still failed with an obscure incompatibility.
+@peti - Sorry about that, it should be fixed now.
