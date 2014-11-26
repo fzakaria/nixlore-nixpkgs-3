@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "rened" <rened@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] New package: git-extras
-Date: Wed, 26 Nov 2014 07:41:30 +0000
-Message-ID: <5131.merged.1416987690@nixpkgs.nixlore.dev>
-In-Reply-To: <5131@nixpkgs.nixlore.dev>
-References: <5131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] julia -> 0.3.3
+Date: Wed, 26 Nov 2014 08:15:10 +0000
+Message-ID: <5126.c64528190@nixpkgs.nixlore.dev>
+In-Reply-To: <5126@nixpkgs.nixlore.dev>
+References: <5126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5131
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5126#issuecomment-64528190
+X-GitHub-Login: rened
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f4f44d85a89a7cf50fdd74f1f3eee08f9348398.
+Sorry, my bad - 0.3.2 from hydra _does_ contain `sys.so`, I must have looked at some other / outdated build. so everything is fine.
