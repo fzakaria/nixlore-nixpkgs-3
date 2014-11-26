@@ -1,73 +1,63 @@
-From: "Spencer Whitt" <sw@swhitt.me>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] New package: git-extras
-Date: Wed, 26 Nov 2014 03:26:46 +0000
-Message-ID: <5131.patch.fdbd5e132315@nixpkgs.nixlore.dev>
-In-Reply-To: <5131@nixpkgs.nixlore.dev>
-References: <5131@nixpkgs.nixlore.dev>
+Subject: nix-shell creates invalid store paths which is inconsitent with nix-build behavior
+Date: Wed, 26 Nov 2014 04:23:01 +0000
+Message-ID: <5132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5131/commits/fdbd5e132315521df402ee85d6b51f9ed63a5e2c
-X-GitHub-Login: spwhitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5132
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/maintainers.nix                           |  1 +
- .../git-and-tools/default.nix                 |  2 ++
- .../git-and-tools/git-extras/default.nix      | 23 +++++++++++++++++++
- 3 files changed, 26 insertions(+)
- create mode 100644 pkgs/applications/version-management/git-and-tools/git-extras/default.nix
+When I use `nix-shell` to debug a package, it creates an invalid path in the store which
+couldn't / wouldn't be reused when I perform subsequent `nix-build`. Here is a very simple
+example of the problem:
+```
+nix-shell '<nixpkgs>' -A hello --pure
+genericBuild
+```
+The build is successful and installed in `/nix/store/w08118q0kp26qdcz5cdl2rx6chghawam-hello-2.9/bin/hello` store path.
 
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index d02e2cec53d5..e64ecce1b4e3 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -147,6 +147,7 @@
-   skeidel = "Sven Keidel <svenkeidel@gmail.com>";
-   smironov = "Sergey Mironov <ierton@gmail.com>";
-   sprock = "Roger Mason <rmason@mun.ca>";
-+  spwhitt = "Spencer Whitt <sw@swhitt.me>";
-   sztupi = "Attila Sztupak <attila.sztupak@gmail.com>";
-   tailhook = "Paul Colomiets <paul@colomiets.name>";
-   thammers = "Tobias Hammerschmidt <jawr@gmx.de>";
-diff --git a/pkgs/applications/version-management/git-and-tools/default.nix b/pkgs/applications/version-management/git-and-tools/default.nix
-index 4cabe3a4e2ab..71fb75a21576 100644
---- a/pkgs/applications/version-management/git-and-tools/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/default.nix
-@@ -99,4 +99,6 @@ rec {
-   git-remote-hg = callPackage ./git-remote-hg { };
- 
-   gitRemoteGcrypt = callPackage ./git-remote-gcrypt { };
-+
-+  git-extras = callPackage ./git-extras { };
- }
-diff --git a/pkgs/applications/version-management/git-and-tools/git-extras/default.nix b/pkgs/applications/version-management/git-and-tools/git-extras/default.nix
-new file mode 100644
-index 000000000000..3392c1c00217
---- /dev/null
-+++ b/pkgs/applications/version-management/git-and-tools/git-extras/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, fetchurl }:
-+
-+stdenv.mkDerivation rec {
-+  name = "git-extras-${version}";
-+  version = "2.2.0";
-+
-+  src = fetchurl {
-+    url = "https://github.com/tj/git-extras/archive/${version}.tar.gz";
-+    sha256 = "0qwgaj0r9lsmwricpnma9rm7llfrcqarcfk5iq3ilxkns8a334va";
-+  };
-+
-+  phases = [ "unpackPhase" "installPhase" ];
-+
-+  makeFlags = "DESTDIR=$(out) PREFIX=";
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/tj/git-extras;
-+    description = "GIT utilities -- repo summary, repl, changelog population, author commit percentages and more";
-+    license = licenses.mit;
-+    platforms = platforms.all;
-+    maintainers = [ maintainers.spwhitt ];
-+  };
-+}
+I then validate the store path with the following command:
+```
+nix-store --verify-path /nix/store/w08118q0kp26qdcz5cdl2rx6chghawam-hello-2.9
+```
+resulting in:
+
+> error: path `/nix/store/w08118q0kp26qdcz5cdl2rx6chghawam-hello-2.9' is not valid
+
+Now, I try to use the exact same command, but with nix-build.
+```
+nix-build '<nixpkgs>' -A hello --pure
+```
+Again, the build is successful and installed in `/nix/store/w08118q0kp26qdcz5cdl2rx6chghawam-hello-2.9/bin/hello` store path.
+
+Performing yet again the store path validation
+```
+nix-store --verify-path /nix/store/w08118q0kp26qdcz5cdl2rx6chghawam-hello-2.9
+```
+now, everything seems fine (no stderr).
+
+Note that also that I would have assumed that as the path `/nix/store/w08118q0kp26qdcz5cdl2rx6chghawam-hello-2.9` was already in the store, it should have been
+used by the `nix-build` command instead of restarting from scratch.
+
+Is there something I do not understand there? Is there some other command to perform after
+`genericBuild` to register the path with the nix store?
+
+To have this kind of workflow available would be of great help when you want to quickly experiment
+on the sources of a package iteratively using the incremental build capability of `nix-shell` and once
+satisfied, test the integration of this expression in a the system as a whole using `nix-build` in combination with `myEnvFun` without a whole restart of the package you just compiled minutes ago.
+
+I know this kind of workflow may be reproduced in some way using only `myEnvFun` but then:
+-  `myEnvFun` target the development on a single package.
+-  You have to resort to direct use of the specific builder and parametrize it so that it matches current
+   system configuration. Lead to stuff like
+   `cabal configure --enable-shared --enable-executable-dynamic --allow-newer`.
+-   You still have to find a yet specific way to install this package so that other packages
+    are able to interact with it. This may imply setting some LD paths, changing PATH
+    , registering a library to the compiler, etc... In other words, all of the stuff that comes
+    for free using `nix-shell`'s generic phases.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/5132
