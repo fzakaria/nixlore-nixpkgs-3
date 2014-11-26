@@ -1,33 +1,39 @@
 From: "Boris Sukholitko" <boriss@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] talloc: export archive to allow static linkage
-Date: Wed, 26 Nov 2014 18:47:40 +0000
-Message-ID: <5142.patch.b1b5712c4342@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] proot: allow static build
+Date: Wed, 26 Nov 2014 18:47:41 +0000
+Message-ID: <5142.patch.9bc82e0952c2@nixpkgs.nixlore.dev>
 In-Reply-To: <5142@nixpkgs.nixlore.dev>
 References: <5142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5142/commits/b1b5712c4342e9f771fd96ebc60082269b9f3ee8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5142/commits/9bc82e0952c270c9ae0d4294a866ad25e38e2672
 X-GitHub-Login: bosu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/talloc/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/tools/system/proot/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/talloc/default.nix b/pkgs/development/libraries/talloc/default.nix
-index 2459284b2703..97b633cbff13 100644
---- a/pkgs/development/libraries/talloc/default.nix
-+++ b/pkgs/development/libraries/talloc/default.nix
-@@ -27,6 +27,10 @@ stdenv.mkDerivation rec {
-     "--builtin-libraries=replace"
-   ];
+diff --git a/pkgs/tools/system/proot/default.nix b/pkgs/tools/system/proot/default.nix
+index 3eaa85e41eaa..4faf8e561d86 100644
+--- a/pkgs/tools/system/proot/default.nix
++++ b/pkgs/tools/system/proot/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchgit, talloc }:
++{ stdenv, fetchgit, talloc, enableStatic ? false }:
  
-+  postInstall = ''
-+    ar qf $out/lib/libtalloc.a bin/default/talloc_5.o
-+  '';
-+
-   meta = with stdenv.lib; {
-     description = "Hierarchical pool based memory allocator with destructors";
-     homepage = http://tdb.samba.org/;
+ stdenv.mkDerivation rec {
+   name = "proot-${version}";
+@@ -12,7 +12,9 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ talloc ];
+ 
+-  preBuild = ''
++  preBuild = stdenv.lib.optionalString enableStatic ''
++    export LDFLAGS="-static -L${talloc}/lib"
++  '' + ''
+     substituteInPlace GNUmakefile --replace "/usr/local" "$out"
+   '';
+ 
