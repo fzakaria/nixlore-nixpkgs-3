@@ -1,17 +1,17 @@
-From: "falsifian" <falsifian@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [ATI] X11 broken: display sleeps and won't wake
-Date: Wed, 26 Nov 2014 23:37:01 +0000
-Message-ID: <5101.c64726357@nixpkgs.nixlore.dev>
+Date: Thu, 27 Nov 2014 00:01:45 +0000
+Message-ID: <5101.c64728296@nixpkgs.nixlore.dev>
 In-Reply-To: <5101@nixpkgs.nixlore.dev>
 References: <5101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5101#issuecomment-64726357
-X-GitHub-Login: falsifian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5101#issuecomment-64728296
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat Unfortunately I'm away from that computer until Sunday night and it can't boot unattended.  For now, here's one more existing X.0.log log: https://gist.github.com/falsifian/45f66a135d6273011c1b
+Hmm, that log looks very good to me (I see no critical error). 3.17 is new enough, I think.
 
-I _think_ this is with `[ "ati" ]`.  There aren't any kernel parameters (the log file confirms that).  It's only for kernel 3.17.4 though.  One additional note is that X.0.log.old was generated just 1 second earlier.
+But from reading changelog of xserver-1.16.2, I suspect that bump might help. I wanted to get that bugfix into release this week anyway. I'll CC this issue in the commit, so you can find it during weekend.
