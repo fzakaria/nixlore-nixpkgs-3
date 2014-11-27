@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "sivteck" <sivteck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add neovim
-Date: Thu, 27 Nov 2014 20:54:53 +0000
-Message-ID: <5152.c64829610@nixpkgs.nixlore.dev>
-In-Reply-To: <5152@nixpkgs.nixlore.dev>
-References: <5152@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] add old-locale haskell package
+Date: Thu, 27 Nov 2014 20:56:20 +0000
+Message-ID: <5158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5152#issuecomment-64829610
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5158
+X-GitHub-Login: sivteck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Check your commit - there is no `neovim`.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5158
+base-commit: aecd509ae30807113a680ca90150fe23498fea66
