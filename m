@@ -1,15 +1,26 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ardumont" <ardumont@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libc++abi: Fix importing includes from libc++.
-Date: Fri, 28 Nov 2014 17:57:30 +0000
-Message-ID: <5167.c64917709@nixpkgs.nixlore.dev>
-In-Reply-To: <5167@nixpkgs.nixlore.dev>
-References: <5167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Create a networking.proxy option
+Date: Fri, 28 Nov 2014 17:59:17 +0000
+Message-ID: <5058.c64917818@nixpkgs.nixlore.dev>
+In-Reply-To: <5058@nixpkgs.nixlore.dev>
+References: <5058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5167#issuecomment-64917709
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5058#issuecomment-64917818
+X-GitHub-Login: ardumont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good and builds, thanks for this one!
+ok!
+
+tony / @ardumont
+
+On Fri, Nov 28, 2014 at 6:56 PM, Arseniy Seroka notifications@github.com
+wrote:
+
+> Maybe squash commits? :)
+> 
+> —
+> Reply to this email directly or view it on GitHub
+> https://github.com/NixOS/nixpkgs/pull/5058#issuecomment-64917631.
