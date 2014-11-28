@@ -1,15 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Create a networking.proxy option
-Date: Fri, 28 Nov 2014 20:15:46 +0000
-Message-ID: <5058.c64925787@nixpkgs.nixlore.dev>
-In-Reply-To: <5058@nixpkgs.nixlore.dev>
-References: <5058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Altcoins
+Date: Fri, 28 Nov 2014 20:25:36 +0000
+Message-ID: <5169.c64926319@nixpkgs.nixlore.dev>
+In-Reply-To: <5169@nixpkgs.nixlore.dev>
+References: <5169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5058#issuecomment-64925787
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5169#issuecomment-64926319
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1: I'd merge but I'm on phone and not ready to deal with possible fallout.
+Darkcoin seems to fail https://travis-ci.org/NixOS/nixpkgs/builds/42424112
