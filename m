@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cairo 1.14.0 causes Racket builds to fail.
-Date: Fri, 28 Nov 2014 20:06:06 +0000
-Message-ID: <5165.c64925291@nixpkgs.nixlore.dev>
-In-Reply-To: <5165@nixpkgs.nixlore.dev>
-References: <5165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Create a networking.proxy option
+Date: Fri, 28 Nov 2014 20:15:46 +0000
+Message-ID: <5058.c64925787@nixpkgs.nixlore.dev>
+In-Reply-To: <5058@nixpkgs.nixlore.dev>
+References: <5058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5165#issuecomment-64925291
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5058#issuecomment-64925787
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is you who found the solution :-)
+:+1: I'd merge but I'm on phone and not ready to deal with possible fallout.
