@@ -1,40 +1,25 @@
-From: "Corey O'Connor" <coreyoconnor@gmail.com>
+From: "bluescreen303" <bluescreen303@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] add automake113x and autoconf to systemd build inputs
-Date: Fri, 28 Nov 2014 01:56:23 +0000
-Message-ID: <5162.patch.9b7f5be5f5ff@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add systemd system sleep hook dir
+Date: Fri, 28 Nov 2014 06:30:23 +0000
+Message-ID: <5162.c64859532@nixpkgs.nixlore.dev>
 In-Reply-To: <5162@nixpkgs.nixlore.dev>
 References: <5162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5162/commits/9b7f5be5f5ffc7d04539b690b576cfb85e2cd185
-X-GitHub-Login: coreyoconnor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5162#issuecomment-64859532
+X-GitHub-Login: bluescreen303
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/systemd/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+This sounds quite impure to me. I feel such a directory below /etc should only be used by user custom scripts. Stuff inside nixos should just use the normal systemd suspend/resume/post-resume targets. That way nixos and systemd know about the dependency.
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 39ff36ba2b29..854b2220f8ac 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -2,6 +2,8 @@
- , xz, pam, acl, cryptsetup, libuuid, m4, utillinux
- , glib, kbd, libxslt, coreutils, libgcrypt, sysvtools
- , kexectools, libmicrohttpd, linuxHeaders
-+, automake113x
-+, autoconf
- , pythonPackages ? null, pythonSupport ? false
- }:
- 
-@@ -33,7 +35,7 @@ stdenv.mkDerivation rec {
-   buildInputs =
-     [ pkgconfig intltool gperf libcap kmod xz pam acl
-       /* cryptsetup */ libuuid m4 glib libxslt libgcrypt
--      libmicrohttpd linuxHeaders
-+      libmicrohttpd linuxHeaders automake113x autoconf
-     ] ++ stdenv.lib.optionals pythonSupport [pythonPackages.python pythonPackages.lxml];
- 
-   configureFlags =
+Just add the following to services/tasks that need to be run on resume:
+
+```
+wantedBy = ["post-resume.target"]
+after = [ "post-resume.service" ]
+```
+
+More info:
+https://github.com/NixOS/nixos/commit/d860f9f78e93952dbd1a5a86692a515b1894eaf0#commitcomment-3938587
