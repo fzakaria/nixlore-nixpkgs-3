@@ -1,16 +1,15 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use nixos.pool.ntp.org instead of pool.ntp.org per default
-Date: Fri, 28 Nov 2014 15:40:58 +0000
-Message-ID: <4824.c64906000@nixpkgs.nixlore.dev>
-In-Reply-To: <4824@nixpkgs.nixlore.dev>
-References: <4824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/80] GNOME 3.14
+Date: Fri, 28 Nov 2014 17:50:23 +0000
+Message-ID: <5052.c64917225@nixpkgs.nixlore.dev>
+In-Reply-To: <5052@nixpkgs.nixlore.dev>
+References: <5052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4824#issuecomment-64906000
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5052#issuecomment-64917225
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@abh "Comments and questions to Ask Bjørn Hansen" - great: Our Zone ID is 1160 :-)
-@vcunat: Yep, shouldn't be a too big issue to change ;-)
+Ready! However we cannot merge due to a networkmanager regression in 0.9.10.0. GNOME 3.14 does not work with 0.9.8.10 :(. The regression shows vboxnet interfaces in the NM applet, as stated by @iElectric
