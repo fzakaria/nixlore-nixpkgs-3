@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "abh" <abh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/80] GNOME 3.14
-Date: Fri, 28 Nov 2014 17:52:20 +0000
-Message-ID: <5052.c64917373@nixpkgs.nixlore.dev>
-In-Reply-To: <5052@nixpkgs.nixlore.dev>
-References: <5052@nixpkgs.nixlore.dev>
+Subject: Re: Use nixos.pool.ntp.org instead of pool.ntp.org per default
+Date: Fri, 28 Nov 2014 18:21:59 +0000
+Message-ID: <4824.c64919204@nixpkgs.nixlore.dev>
+In-Reply-To: <4824@nixpkgs.nixlore.dev>
+References: <4824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5052#issuecomment-64917373
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4824#issuecomment-64919204
+X-GitHub-Login: abh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iElectric debian has a patch, as always: http://ftp.de.debian.org/debian/pool/main/n/network-manager/network-manager_0.9.10.0-3.debian.tar.xz It's the 0005. Cannot try it right now.
+@aszlig You were missing a last "click submit" button for me to see it in the system, but I processed it now. :-)
