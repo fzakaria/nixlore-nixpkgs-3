@@ -1,15 +1,34 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xrandr-invert-colors, a tool to invert the colors of your screen
-Date: Fri, 28 Nov 2014 12:57:30 +0000
-Message-ID: <5141.merged.1417179450@nixpkgs.nixlore.dev>
-In-Reply-To: <5141@nixpkgs.nixlore.dev>
-References: <5141@nixpkgs.nixlore.dev>
+Subject: Re: Filesystems assertion
+Date: Fri, 28 Nov 2014 15:38:35 +0000
+Message-ID: <5164.c64905777@nixpkgs.nixlore.dev>
+In-Reply-To: <5164@nixpkgs.nixlore.dev>
+References: <5164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5141
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5164#issuecomment-64905777
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7174debe394ad59c5c375fd2dae8fac7acbd4b3.
+This was my idea of solution, yeah :)
+
+On November 28, 2014 3:39:34 PM "William A. Kennington III"
+notifications@github.com wrote:
+
+> I think it would make more sense to not just provide an assertion, but
+> handle common case filesystems and include the needed mount.<fstype>
+> binaries.
+> On Nov 28, 2014 4:15 AM, "Arseniy Seroka" notifications@github.com wrote:
+>
+> > If it is a good idea, I will do it. So I need a feedback :)
+> >
+> > —
+> > Reply to this email directly or view it on GitHub
+> > https://github.com/NixOS/nixpkgs/issues/5164#issuecomment-64888008.
+>
+> ---
+>
+> Reply to this email directly or view it on GitHub:
+> https://github.com/NixOS/nixpkgs/issues/5164#issuecomment-64889843
