@@ -1,15 +1,15 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Faust plus compiler
-Date: Fri, 28 Nov 2014 09:42:04 +0000
-Message-ID: <5137.merged.1417167724@nixpkgs.nixlore.dev>
-In-Reply-To: <5137@nixpkgs.nixlore.dev>
-References: <5137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xrandr-invert-colors, a tool to invert the colors of your screen
+Date: Fri, 28 Nov 2014 09:58:54 +0000
+Message-ID: <5141.c64875735@nixpkgs.nixlore.dev>
+In-Reply-To: <5141@nixpkgs.nixlore.dev>
+References: <5141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5137
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5141#issuecomment-64875735
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98f3e185f2210e8831c761446fbc3c691249ffa3.
+done
