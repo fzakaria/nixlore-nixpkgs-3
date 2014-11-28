@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cairo 1.14.0 causes Racket builds to fail.
-Date: Fri, 28 Nov 2014 18:20:59 +0000
-Message-ID: <5165.c64919149@nixpkgs.nixlore.dev>
-In-Reply-To: <5165@nixpkgs.nixlore.dev>
-References: <5165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos: add kubernetes module
+Date: Fri, 28 Nov 2014 18:32:52 +0000
+Message-ID: <5088.c64919928@nixpkgs.nixlore.dev>
+In-Reply-To: <5088@nixpkgs.nixlore.dev>
+References: <5088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5165#issuecomment-64919149
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5088#issuecomment-64919928
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the noise; I attempted to build without the patch by mistake (I'm working on many fixes in parallel).
+I get following error while testing kubernetes `dial tcp: lookup node: too many open files`. This error only shows up if running test with `nix-build`, it works if running interactivelly with test-driver. Does anybody know how can i fix this?
