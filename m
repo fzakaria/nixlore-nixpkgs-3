@@ -1,15 +1,15 @@
-From: "teh" <teh@users.noreply.github.com>
+From: "MarcWeber" <MarcWeber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Add gitlab and gitlab-shell.
-Date: Sat, 29 Nov 2014 11:44:57 +0000
-Message-ID: <4796.c64949305@nixpkgs.nixlore.dev>
-In-Reply-To: <4796@nixpkgs.nixlore.dev>
-References: <4796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adding rethinkdb-1.15
+Date: Sat, 29 Nov 2014 11:56:37 +0000
+Message-ID: <5017.c64949543@nixpkgs.nixlore.dev>
+In-Reply-To: <5017@nixpkgs.nixlore.dev>
+References: <5017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4796#issuecomment-64949305
-X-GitHub-Login: teh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5017#issuecomment-64949543
+X-GitHub-Login: MarcWeber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased but haven't tested latest rebase yet.
+I guess I should close this then.
