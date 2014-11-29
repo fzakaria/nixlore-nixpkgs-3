@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update to latest rust snapshot
-Date: Sat, 29 Nov 2014 05:38:19 +0000
-Message-ID: <5056.c64942425@nixpkgs.nixlore.dev>
-In-Reply-To: <5056@nixpkgs.nixlore.dev>
-References: <5056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ccl: fix paths to coreutils
+Date: Sat, 29 Nov 2014 06:20:30 +0000
+Message-ID: <5174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5056#issuecomment-64942425
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5174
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Isn't this version actually `0.13-pre`? `rustc --version` says `rustc 0.13.0-dev`, so they might have changed the versioning system a bit too.
+Makefile used references to /bin/rm, which breaks build on pure systems.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5174
+base-commit: 88d4ae98ae6f8043572a2afc0b21f33bbaab532c
