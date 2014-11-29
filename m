@@ -1,17 +1,38 @@
-From: "nckx" <nckx@users.noreply.github.com>
+From: "ruediger" <ruediger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add eid-mw: authenticate & sign with Belgian eID identity cards
-Date: Sat, 29 Nov 2014 19:38:42 +0000
-Message-ID: <5125.c64962735@nixpkgs.nixlore.dev>
-In-Reply-To: <5125@nixpkgs.nixlore.dev>
-References: <5125@nixpkgs.nixlore.dev>
+Subject: KDE and PulseAudio Not Working
+Date: Sat, 29 Nov 2014 19:50:42 +0000
+Message-ID: <5180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5125#issuecomment-64962735
-X-GitHub-Login: nckx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5180
+X-GitHub-Login: ruediger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So... it grew into a bit more than a "little script" because I needed a friendly UI for other users. I'm not saying the code is great or even nice (shell is... not my native language), but it should do the job in all reasonable scenarios.
+I'm trying to use KDE4 with PulseAudio but I won't get any sound. PulseAudio works fine with non-KDE applications, such as MPlayer, Flash, Steam. But if I try to use the test function in the "Device Preference" or "Audio Hardware Setup" sections in the Multimedia setting, I don't hear any sound. If run Clementine it crashes as soon as I try to play an audio file with the message
 
-Edited to add: if there's a better place for most of the current longDescription, let me know.
+```
+(clementine:7560): GStreamer-CRITICAL **: gst_object_unref: assertion 'object != NULL' failed
+```
+
+I have tried using the vlc back end but the results are the same.  I'm not sure if gstreamer even comes with pulse support.  If I try
+
+```
+$ gst-inspect pulsesink
+No such element or plugin 'pulsesink'
+```
+
+I'm using
+
+```
+$ nixos-version
+14.11pre52840.c347f1c (Caterpillar)
+```
+
+but it has been broken for a while (not sure if it ever worked for me). The option `hardware.pulseaudio.enable` is set to `true`.
+
+Another user confirmed the same behavior on IRC.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/5180
