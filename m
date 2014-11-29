@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Altcoins
-Date: Sat, 29 Nov 2014 00:33:40 +0000
-Message-ID: <5169.c64936405@nixpkgs.nixlore.dev>
-In-Reply-To: <5169@nixpkgs.nixlore.dev>
-References: <5169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos: add kubernetes module
+Date: Sat, 29 Nov 2014 01:28:31 +0000
+Message-ID: <5088.c64937744@nixpkgs.nixlore.dev>
+In-Reply-To: <5088@nixpkgs.nixlore.dev>
+References: <5088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5169#issuecomment-64936405
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5088#issuecomment-64937744
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, there is a HUGE modification on how Litecoin builds now. I will update it accordingly.
+Ok, i've fixed nixos test, i will merge this tomorrow.
