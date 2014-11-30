@@ -1,70 +1,306 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] New Fontconfig NixOS module, with fontconfig-ultimate
-Date: Sun, 30 Nov 2014 20:13:53 +0000
-Message-ID: <5194@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] Add fontconfig-ultimate-20141123
+Date: Sun, 30 Nov 2014 20:13:54 +0000
+Message-ID: <5194.patch.27f56edeb42e@nixpkgs.nixlore.dev>
+In-Reply-To: <5194@nixpkgs.nixlore.dev>
+References: <5194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5194/commits/27f56edeb42e042f22df3a06a3d7d5f97c47e185
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Requesting feedback before I push to staging. /cc @vcunat @lethalman who have expressed interest in the past.
-
-Let me summarize the most controversial changes first:
-- `fonts.enableFontConfig` becomes `fonts.fontconfig.enable` because all the other Fontconfig settings are going under `fonts.fontconfig`. Old configurations will still build, but a warning will be generated.
-- `fontconfig-ultimate` (formerly Infinality) is enabled by default, with full hinting. It looks infinitely better than our old default rendering (slight hinting, Infinality disabled). Some people will not like how it looks, but it's easy to change.
-- DejaVu replaces Bitstream Vera in the default install. DejaVu has better Unicode coverage and better hinting. It is used for the generic `monospace`, `sans-serif`, and `serif` faces.
-
-Here is a comprehensive description of the options I added (from the commit messages):
-- The option `fonts.enableFontConfig` has (finally) been renamed
-  `fonts.fontconfig.enable`.
-- Configurations are loaded in this order: first the Fontconfig-upstream
-  configuration is loaded, then the NixOS-specific font directories are
-  set, the system-wide default configuration is loaded, and finally the
-  user configuration is loaded (if enabled).
-- The NixOS options `fonts.fontconfig.defaultFonts.monospace`,
-  `fonts.fontconfig.defaultFonts.sansSerif` and
-  `fonts.fontconfig.defaultFonts.serif` are added to allow setting the
-  default system-wide font used for these generic faces. The defaults
-  are the appropriate faces from the DejaVu collection because of their
-  comprehensive Unicode coverage, clean rendering, and excellent
-  legibility.
-- The NixOS option `fonts.fontconfig.antialias` can be used to disable
-  antialiasing (it is enabled by default).
-- The options `fonts.fontconfig.subpixel.rgba` and
-  `fonts.fontconfig.subpixel.lcdfilter` control the system-wide default
-  settings for subpixel order and LCD filtering algorithm,
-  respectively.
-- `fonts.fontconfig.hinting.enable` can be used to disable TrueType font
-  hinting (it is enabled by default).
-  `fonts.fontconfig.hinting.autohint` controls the FreeType autohinter.
-  `fonts.fontconfig.hinting.style` controls the hint style; it is "full"
-  by default.
-- User configurations can be disabled system-wide by setting
-  `fonts.fontconfig.includeUserConf = false`. They are enabled by
-  default so users can set Fontconfig options in the desktop environment
-  of their choice.
-- The option `fonts.fontconfig.ultimate.enable` can be used to disable
-  the fontconfig-ultimate configuration.
-- The user-configurable options provided by fontconfig-ultimate are
-  exposed in the NixOS module: `allowBitmaps` (default: true),
-  `allowType1` (default: false), `useEmbeddedBitmaps` (default: false),
-  `forceAutohint` (default: false), `renderMonoTTFAsBitmap` (default:
-  false).
-- Upstream provides three substitution modes for substituting TrueType
-  fonts for Type 1 fonts (which do not render well). The default,
-  "free", substitutes free fonts for Type 1 fonts. The option "ms"
-  substitutions Microsoft fonts for Type 1 fonts. The option "combi"
-  uses a combination of Microsoft and free fonts. Substitutions can also
-  be disabled.
-- All 21 of the Infinality rendering modes supported by fontconfig-ultimate
-  or by the original Infinality distribution can be selected through
-  `fonts.fontconfig.ultimate.rendering`. The default is the medium style
-  provided by fontconfig-ultimate. Any of the modes may be customized,
-  or Infinality rendering can be disabled entirely.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/5194
-base-commit: 43c4d78bc6e19476c122efc82316122722e988aa
+ .../libraries/fontconfig-ultimate/confd.nix   |  33 +++
+ .../libraries/fontconfig-ultimate/default.nix |   6 +
+ .../fontconfig-ultimate/rendering.nix         | 212 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   2 +
+ 4 files changed, 253 insertions(+)
+ create mode 100644 pkgs/development/libraries/fontconfig-ultimate/confd.nix
+ create mode 100644 pkgs/development/libraries/fontconfig-ultimate/default.nix
+ create mode 100644 pkgs/development/libraries/fontconfig-ultimate/rendering.nix
+
+diff --git a/pkgs/development/libraries/fontconfig-ultimate/confd.nix b/pkgs/development/libraries/fontconfig-ultimate/confd.nix
+new file mode 100644
+index 000000000000..ce734527162a
+--- /dev/null
++++ b/pkgs/development/libraries/fontconfig-ultimate/confd.nix
+@@ -0,0 +1,33 @@
++{ stdenv, fetchurl }:
++
++stdenv.mkDerivation {
++  name = "fontconfig-ultimate-20141123";
++  src = fetchurl {
++    url = "https://github.com/bohoomil/fontconfig-ultimate/archive/2014-11-23.tar.gz";
++    sha256 = "0czfm3hxc41x5mscwrba7p1vhm2w62j1qg7z8kfdrf21z8fvgznw";
++  };
++
++  phases = "$prePhases unpackPhase installPhase $postPhases";
++  installPhase = ''
++    mkdir -p $out/etc/fonts/conf.d
++    cp conf.d.infinality/*.conf $out/etc/fonts/conf.d
++
++    # Base rendering settings will be determined by NixOS module
++    rm $out/etc/fonts/conf.d/10-base-rendering.conf
++
++    # Options controlled by NixOS module
++    rm $out/etc/fonts/conf.d/82-*.conf
++    rm $out/etc/fonts/conf.d/83-*.conf
++
++    # Inclusion of local and user configs handled by global configuration
++    rm $out/etc/fonts/conf.d/97-local.conf
++    rm $out/etc/fonts/conf.d/98-user.conf
++
++    cp fontconfig_patches/fonts-settings/*.conf $out/etc/fonts/conf.d
++
++    mkdir -p $out/etc/fonts/presets/{combi,free,ms}
++    cp fontconfig_patches/combi/*.conf $out/etc/fonts/presets/combi
++    cp fontconfig_patches/free/*.conf $out/etc/fonts/presets/free
++    cp fontconfig_patches/ms/*.conf $out/etc/fonts/presets/ms
++  '';
++}
+diff --git a/pkgs/development/libraries/fontconfig-ultimate/default.nix b/pkgs/development/libraries/fontconfig-ultimate/default.nix
+new file mode 100644
+index 000000000000..aa799d850d7d
+--- /dev/null
++++ b/pkgs/development/libraries/fontconfig-ultimate/default.nix
+@@ -0,0 +1,6 @@
++{ callPackage }:
++
++{
++  confd = callPackage ./confd.nix {};
++  rendering = callPackage ./rendering.nix {};
++}
+diff --git a/pkgs/development/libraries/fontconfig-ultimate/rendering.nix b/pkgs/development/libraries/fontconfig-ultimate/rendering.nix
+new file mode 100644
+index 000000000000..435716b8c8d5
+--- /dev/null
++++ b/pkgs/development/libraries/fontconfig-ultimate/rendering.nix
+@@ -0,0 +1,212 @@
++{}:
++
++rec {
++  default = {
++    INFINALITY_FT_FILTER_PARAMS="11 22 38 22 11";
++    INFINALITY_FT_GRAYSCALE_FILTER_STRENGTH="0";
++    INFINALITY_FT_FRINGE_FILTER_STRENGTH="0";
++    INFINALITY_FT_AUTOHINT_HORIZONTAL_STEM_DARKEN_STRENGTH="10";
++    INFINALITY_FT_AUTOHINT_VERTICAL_STEM_DARKEN_STRENGTH="25";
++    INFINALITY_FT_WINDOWS_STYLE_SHARPENING_STRENGTH="10";
++    INFINALITY_FT_CHROMEOS_STYLE_SHARPENING_STRENGTH="0";
++    INFINALITY_FT_STEM_ALIGNMENT_STRENGTH="25";
++    INFINALITY_FT_STEM_FITTING_STRENGTH="25";
++    INFINALITY_FT_GAMMA_CORRECTION="0 100";
++    INFINALITY_FT_BRIGHTNESS="0";
++    INFINALITY_FT_CONTRAST="0";
++    INFINALITY_FT_USE_VARIOUS_TWEAKS="true";
++    INFINALITY_FT_AUTOHINT_INCREASE_GLYPH_HEIGHTS="true";
++    INFINALITY_FT_AUTOHINT_SNAP_STEM_HEIGHT="100";
++    INFINALITY_FT_STEM_SNAPPING_SLIDING_SCALE="40";
++    INFINALITY_FT_USE_KNOWN_SETTINGS_ON_SELECTED_FONTS="true";
++    INFINALITY_FT_GLOBAL_EMBOLDEN_X_VALUE="0";
++    INFINALITY_FT_GLOBAL_EMBOLDEN_Y_VALUE="0";
++    INFINALITY_FT_BOLD_EMBOLDEN_X_VALUE="0";
++    INFINALITY_FT_BOLD_EMBOLDEN_Y_VALUE="0";
++  };
++
++  osx = default // {
++    INFINALITY_FT_FILTER_PARAMS="03 32 38 32 03";
++    INFINALITY_FT_GRAYSCALE_FILTER_STRENGTH="25";
++    INFINALITY_FT_WINDOWS_STYLE_SHARPENING_STRENGTH="0";
++    INFINALITY_FT_STEM_ALIGNMENT_STRENGTH="0";
++    INFINALITY_FT_STEM_FITTING_STRENGTH="0";
++    INFINALITY_FT_GAMMA_CORRECTION="1000 80";
++    INFINALITY_FT_BRIGHTNESS="10";
++    INFINALITY_FT_CONTRAST="20";
++    INFINALITY_FT_USE_VARIOUS_TWEAKS="false";
++    INFINALITY_FT_AUTOHINT_INCREASE_GLYPH_HEIGHTS="false";
++    INFINALITY_FT_AUTOHINT_SNAP_STEM_HEIGHT="0";
++    INFINALITY_FT_STEM_SNAPPING_SLIDING_SCALE="0";
++    INFINALITY_FT_USE_KNOWN_SETTINGS_ON_SELECTED_FONTS="false";
++    INFINALITY_FT_GLOBAL_EMBOLDEN_Y_VALUE="8";
++    INFINALITY_FT_BOLD_EMBOLDEN_X_VALUE="16";
++  };
++
++  ipad = default // {
++    INFINALITY_FT_FILTER_PARAMS="00 00 100 00 00";
++    INFINALITY_FT_GRAYSCALE_FILTER_STRENGTH="100";
++    INFINALITY_FT_AUTOHINT_HORIZONTAL_STEM_DARKEN_STRENGTH="0";
++    INFINALITY_FT_AUTOHINT_VERTICAL_STEM_DARKEN_STRENGTH="0";
++    INFINALITY_FT_WINDOWS_STYLE_SHARPENING_STRENGTH="0";
++    INFINALITY_FT_STEM_ALIGNMENT_STRENGTH="0";
++    INFINALITY_FT_STEM_FITTING_STRENGTH="0";
++    INFINALITY_FT_GAMMA_CORRECTION="1000 80";
++    INFINALITY_FT_USE_VARIOUS_TWEAKS="false";
++    INFINALITY_FT_AUTOHINT_INCREASE_GLYPH_HEIGHTS="false";
++    INFINALITY_FT_AUTOHINT_SNAP_STEM_HEIGHT="0";
++    INFINALITY_FT_STEM_SNAPPING_SLIDING_SCALE="0";
++    INFINALITY_FT_USE_KNOWN_SETTINGS_ON_SELECTED_FONTS="false";
++  };
++
++  ubuntu = default // {
++    INFINALITY_FT_WINDOWS_STYLE_SHARPENING_STRENGTH="0";
++    INFINALITY_FT_STEM_ALIGNMENT_STRENGTH="0";
++    INFINALITY_FT_STEM_FITTING_STRENGTH="0";
++    INFINALITY_FT_GAMMA_CORRECTION="1000 80";
++    INFINALITY_FT_BRIGHTNESS="-10";
++    INFINALITY_FT_CONTRAST="15";
++    INFINALITY_FT_USE_VARIOUS_TWEAKS="false";
++    INFINALITY_FT_AUTOHINT_INCREASE_GLYPH_HEIGHTS="false";
++    INFINALITY_FT_AUTOHINT_SNAP_STEM_HEIGHT="0";
++    INFINALITY_FT_STEM_SNAPPING_SLIDING_SCALE="0";
++    INFINALITY_FT_USE_KNOWN_SETTINGS_ON_SELECTED_FONTS="false";
++  };
++
++  linux = default // {
++    INFINALITY_FT_FILTER_PARAMS="06 25 44 25 06";
++    INFINALITY_FT_WINDOWS_STYLE_SHARPENING_STRENGTH="0";
++    INFINALITY_FT_STEM_ALIGNMENT_STRENGTH="0";
++    INFINALITY_FT_STEM_FITTING_STRENGTH="0";
++    INFINALITY_FT_AUTOHINT_INCREASE_GLYPH_HEIGHTS="false";
++    INFINALITY_FT_AUTOHINT_SNAP_STEM_HEIGHT="100";
++    INFINALITY_FT_USE_KNOWN_SETTINGS_ON_SELECTED_FONTS="false";
++  };
++
++  winxplight = default // {
++    INFINALITY_FT_FILTER_PARAMS="06 25 44 25 06";
++    INFINALITY_FT_FRINGE_FILTER_STRENGTH="100";
++    INFINALITY_FT_WINDOWS_STYLE_SHARPENING_STRENGTH="65";
++    INFINALITY_FT_STEM_ALIGNMENT_STRENGTH="15";
++    INFINALITY_FT_STEM_FITTING_STRENGTH="15";
++    INFINALITY_FT_GAMMA_CORRECTION="1000 120";
++    INFINALITY_FT_BRIGHTNESS="20";
++    INFINALITY_FT_CONTRAST="30";
++    INFINALITY_FT_AUTOHINT_INCREASE_GLYPH_HEIGHTS="false";
++    INFINALITY_FT_STEM_SNAPPING_SLIDING_SCALE="30";
++  };
++
++  win7light = default // {
++    INFINALITY_FT_FILTER_PARAMS="20 25 38 25 05";
++    INFINALITY_FT_FRINGE_FILTER_STRENGTH="100";
++    INFINALITY_FT_WINDOWS_STYLE_SHARPENING_STRENGTH="100";
++    INFINALITY_FT_STEM_ALIGNMENT_STRENGTH="0";
++    INFINALITY_FT_STEM_FITTING_STRENGTH="0";
++    INFINALITY_FT_GAMMA_CORRECTION="1000 160";
++    INFINALITY_FT_CONTRAST="20";
++    INFINALITY_FT_AUTOHINT_INCREASE_GLYPH_HEIGHTS="false";
++    INFINALITY_FT_STEM_SNAPPING_SLIDING_SCALE="30";
++  };
++
++  winxp = default // {
++    INFINALITY_FT_FILTER_PARAMS="06 25 44 25 06";
++    INFINALITY_FT_FRINGE_FILTER_STRENGTH="100";
++    INFINALITY_FT_WINDOWS_STYLE_SHARPENING_STRENGTH="65";
++    INFINALITY_FT_STEM_ALIGNMENT_STRENGTH="15";
++    INFINALITY_FT_STEM_FITTING_STRENGTH="15";
++    INFINALITY_FT_GAMMA_CORRECTION="1000 120";
++    INFINALITY_FT_BRIGHTNESS="10";
++    INFINALITY_FT_CONTRAST="20";
++    INFINALITY_FT_AUTOHINT_INCREASE_GLYPH_HEIGHTS="false";
++    INFINALITY_FT_STEM_SNAPPING_SLIDING_SCALE="30";
++  };
++
++  win7 = default // {
++    INFINALITY_FT_FILTER_PARAMS="20 25 42 25 06";
++    INFINALITY_FT_FRINGE_FILTER_STRENGTH="100";
++    INFINALITY_FT_WINDOWS_STYLE_SHARPENING_STRENGTH="65";
++    INFINALITY_FT_STEM_ALIGNMENT_STRENGTH="0";
++    INFINALITY_FT_STEM_FITTING_STRENGTH="0";
++    INFINALITY_FT_GAMMA_CORRECTION="1000 120";
++    INFINALITY_FT_BRIGHTNESS="10";
++    INFINALITY_FT_CONTRAST="20";
++    INFINALITY_FT_AUTOHINT_INCREASE_GLYPH_HEIGHTS="false";
++    INFINALITY_FT_STEM_SNAPPING_SLIDING_SCALE="0";
++  };
++
++  vanilla = default // {
++    INFINALITY_FT_FILTER_PARAMS="06 25 38 25 06";
++    INFINALITY_FT_AUTOHINT_HORIZONTAL_STEM_DARKEN_STRENGTH="0";
++    INFINALITY_FT_AUTOHINT_VERTICAL_STEM_DARKEN_STRENGTH="0";
++    INFINALITY_FT_WINDOWS_STYLE_SHARPENING_STRENGTH="0";
++    INFINALITY_FT_STEM_ALIGNMENT_STRENGTH="0";
++    INFINALITY_FT_STEM_FITTING_STRENGTH="0";
++    INFINALITY_FT_USE_VARIOUS_TWEAKS="false";
++    INFINALITY_FT_AUTOHINT_INCREASE_GLYPH_HEIGHTS="false";
++    INFINALITY_FT_AUTOHINT_SNAP_STEM_HEIGHT="0";
++    INFINALITY_FT_STEM_SNAPPING_SLIDING_SCALE="0";
++    INFINALITY_FT_USE_KNOWN_SETTINGS_ON_SELECTED_FONTS="false";
++  };
++
++  classic = default // {
++    INFINALITY_FT_FILTER_PARAMS="06 25 38 25 06";
++    INFINALITY_FT_AUTOHINT_HORIZONTAL_STEM_DARKEN_STRENGTH="0";
++    INFINALITY_FT_AUTOHINT_VERTICAL_STEM_DARKEN_STRENGTH="0";
++    INFINALITY_FT_WINDOWS_STYLE_SHARPENING_STRENGTH="0";
++    INFINALITY_FT_STEM_ALIGNMENT_STRENGTH="0";
++    INFINALITY_FT_STEM_FITTING_STRENGTH="0";
++    INFINALITY_FT_STEM_SNAPPING_SLIDING_SCALE="0";
++    INFINALITY_FT_USE_KNOWN_SETTINGS_ON_SELECTED_FONTS="false";
++  };
++
++  nudge = default // {
++    INFINALITY_FT_WINDOWS_STYLE_SHARPENING_STRENGTH="0";
++    INFINALITY_FT_STEM_SNAPPING_SLIDING_SCALE="30";
++    INFINALITY_FT_USE_KNOWN_SETTINGS_ON_SELECTED_FONTS="false";
++  };
++
++  push = default // {
++    INFINALITY_FT_WINDOWS_STYLE_SHARPENING_STRENGTH="0";
++    INFINALITY_FT_STEM_ALIGNMENT_STRENGTH="75";
++    INFINALITY_FT_STEM_FITTING_STRENGTH="50";
++    INFINALITY_FT_STEM_SNAPPING_SLIDING_SCALE="30";
++  };
++
++  infinality = default // {
++    INFINALITY_FT_WINDOWS_STYLE_SHARPENING_STRENGTH="5";
++  };
++
++  shove = default // {
++    INFINALITY_FT_WINDOWS_STYLE_SHARPENING_STRENGTH="0";
++    INFINALITY_FT_STEM_ALIGNMENT_STRENGTH="100";
++    INFINALITY_FT_STEM_FITTING_STRENGTH="100";
++    INFINALITY_FT_STEM_SNAPPING_SLIDING_SCALE="0";
++  };
++
++  sharpened = default // {
++    INFINALITY_FT_WINDOWS_STYLE_SHARPENING_STRENGTH="65";
++  };
++
++  ultimate = {
++    INFINALITY_FT_FILTER_PARAMS="08 24 36 24 08";
++    INFINALITY_FT_FRINGE_FILTER_STRENGTH="50";
++    INFINALITY_FT_USE_VARIOUS_TWEAKS="true";
++    INFINALITY_FT_CHROMEOS_STYLE_SHARPENING_STRENGTH="20";
++  };
++
++  ultimate-lighter = ultimate // {
++    INFINALITY_FT_FILTER_PARAMS="06 22 36 22 06";
++  };
++
++  ultimate-lightest = ultimate // {
++    INFINALITY_FT_FILTER_PARAMS="06 22 36 22 06";
++  };
++
++  ultimate-darker = ultimate // {
++    INFINALITY_FT_FILTER_PARAMS="10 25 37 25 10";
++  };
++
++  ultimate-darkest = ultimate // {
++    INFINALITY_FT_FILTER_PARAMS="12 28 42 28 12";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 018f26a7201a..c530e11a79ad 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5144,6 +5144,8 @@ let
+ 
+   fontconfig = callPackage ../development/libraries/fontconfig { };
+ 
++  fontconfig-ultimate = callPackage ../development/libraries/fontconfig-ultimate {};
++
+   folly = callPackage ../development/libraries/folly { };
+ 
+   makeFontsConf = let fontconfig_ = fontconfig; in {fontconfig ? fontconfig_, fontDirectories}:
