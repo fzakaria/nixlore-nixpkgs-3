@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] node packages: pg, connect, sjcl, ng-di, request, socket.io, bluebird, sodium, vhost
-Date: Sat, 29 Nov 2014 01:54:40 +0000
-Message-ID: <4271.closed.1417226080@nixpkgs.nixlore.dev>
-In-Reply-To: <4271@nixpkgs.nixlore.dev>
-References: <4271@nixpkgs.nixlore.dev>
+Subject: Re: Nixos does not ensure bashInteractive is installed when the default shell isn't bash
+Date: Sun, 30 Nov 2014 14:22:19 +0000
+Message-ID: <4260.c64986741@nixpkgs.nixlore.dev>
+In-Reply-To: <4260@nixpkgs.nixlore.dev>
+References: <4260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4271
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4260#issuecomment-64986741
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Another option is wrap nix-shell with bashInteractive.
