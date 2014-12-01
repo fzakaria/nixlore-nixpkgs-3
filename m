@@ -1,15 +1,19 @@
-From: "wkennington" <wkennington@users.noreply.github.com>
+From: "madjar" <madjar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: transient failure in nixos installer tests: swap.target unit fails to start
-Date: Mon, 01 Dec 2014 08:49:56 +0000
-Message-ID: <5193.c65035024@nixpkgs.nixlore.dev>
-In-Reply-To: <5193@nixpkgs.nixlore.dev>
-References: <5193@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cloud-init: add expression and service
+Date: Mon, 01 Dec 2014 10:39:07 +0000
+Message-ID: <5196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5193#issuecomment-65035024
-X-GitHub-Login: wkennington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5196
+X-GitHub-Login: madjar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It actually has nothing to do with btrfs, and all to do with the swap startup unit failing. This happens for all of the installer tests somewhat randomly. I have absolutely no idea why swap would sometimes not come up at boot. From what I can tell, it looks like it is trying to mount the swap partition before the device is available.
+Cloud-init designed to run on cloud instances. I do a bunch of stuff to make the system behave well (resize filesystem, set hostname, ssh keys, etc).
+
+I've included a basic configuration, which is the default with NixOS-incompatible modules pruned.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5196
+base-commit: 9f30d7d0386cc2621d95ce7501055f4fdc0d3e69
