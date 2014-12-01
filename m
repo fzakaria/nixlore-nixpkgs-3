@@ -1,17 +1,16 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cloud-init: add expression and service
-Date: Mon, 01 Dec 2014 12:42:02 +0000
-Message-ID: <5196.c65059345@nixpkgs.nixlore.dev>
-In-Reply-To: <5196@nixpkgs.nixlore.dev>
-References: <5196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] CRAN R packages, rewritten
+Date: Mon, 01 Dec 2014 13:15:36 +0000
+Message-ID: <5078.c65062789@nixpkgs.nixlore.dev>
+In-Reply-To: <5078@nixpkgs.nixlore.dev>
+References: <5078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5196#issuecomment-65059345
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5078#issuecomment-65062789
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not opposed to having this in the tree but I just wonder what the benefit is. What can you do with cloudinit that you can't do with NixOps? Wouldn't cloudinit encourage an imperative approach?
-
-Also, to set the hostname and ssh keys, shouldn't this take the cloudinit settings and write them into `configuration.nix`, then running `nixos-rebuild`?
+Two packages, auto-generated one and hand-written one, is acceptable.
+Combined `cran-packages.nix` and `default-overrides.nix` into `default.nix` and renamed `sources.nix` to `cran-packages.nix`.
