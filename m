@@ -1,91 +1,15 @@
-From: "Artyom Shalkhakov" <artyom.shalkhakov@gmail.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] Both gdnc and gdomap seem to work.
-Date: Mon, 01 Dec 2014 15:49:54 +0000
-Message-ID: <5197.patch.48ec39a434b8@nixpkgs.nixlore.dev>
-In-Reply-To: <5197@nixpkgs.nixlore.dev>
-References: <5197@nixpkgs.nixlore.dev>
+Subject: Re: Github does not highlight Nix anymore
+Date: Mon, 01 Dec 2014 17:39:24 +0000
+Message-ID: <5109.c65103040@nixpkgs.nixlore.dev>
+In-Reply-To: <5109@nixpkgs.nixlore.dev>
+References: <5109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5197/commits/48ec39a434b8277ec250fac978f1fe19385f8cb6
-X-GitHub-Login: ashalkhakov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5109#issuecomment-65103040
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/gdomap.nix | 19 ++++++++-----------
- nixos/modules/services/x11/gdnc.nix          |  5 ++---
- 2 files changed, 10 insertions(+), 14 deletions(-)
-
-diff --git a/nixos/modules/services/networking/gdomap.nix b/nixos/modules/services/networking/gdomap.nix
-index da78810f6b21..7b5ba4fcf100 100644
---- a/nixos/modules/services/networking/gdomap.nix
-+++ b/nixos/modules/services/networking/gdomap.nix
-@@ -4,7 +4,6 @@ with lib;
- 
- let
-   cfg = config.services.gdomap;
--  pidFile = "${cfg.pidDir}/gdomap.pid";
- in
- {
-   #
-@@ -20,9 +19,11 @@ in
- 	  Note that gdomap runs as root.
-         ";
-       };
--      pidDir = mkOption {
--        default = "/var/run/gdomap";
--	description = "Location of the file which stores the PID of gdomap";
-+
-+      pidfile = mkOption {
-+        type = types.path;
-+        default = "/tmp/gdomap.pid";
-+	description = "Location of the pid file for gdomap daemon";
-       };
-     };
-   };
-@@ -37,15 +38,11 @@ in
-       wantedBy = [ "multi-user.target" ];
-       after = [ "network.target" ];
-       path  = [ pkgs.gnustep_base ];
--      preStart = ''
--        mkdir -m 0700 -p ${cfg.pidDir}
--	chown -R nobody:nobody ${cfg.pidDir}
--      '';
-       serviceConfig = {
-+        PIDFile = cfg.pidfile;
-         ExecStart = "@${pkgs.gnustep_base}/bin/gdomap"
- 	  + " -d -p"
--	  + " -I ${pidFile}";
--#	  + " -j ${cfg.pidDir}";
-+	  + " -I ${cfg.pidfile}";
- 	Restart = "always";
- 	RestartSec = 2;
- 	TimeoutStartSec = "30";
-@@ -53,4 +50,4 @@ in
-       };
-     };
-   };
--}
-\ No newline at end of file
-+}
-diff --git a/nixos/modules/services/x11/gdnc.nix b/nixos/modules/services/x11/gdnc.nix
-index 87f34972df2f..dc17374191bd 100644
---- a/nixos/modules/services/x11/gdnc.nix
-+++ b/nixos/modules/services/x11/gdnc.nix
-@@ -24,12 +24,11 @@ in {
-       requires = [ "gdomap.service" ];
-       wantedBy = [ "multi-user.target" ];
-       serviceConfig = {
--        ExecStart = ''${pkgs.gnustep_base}/bin/gdnc --verbose'';
-+        ExecStart = ''${pkgs.gnustep_base}/bin/gdnc -f'';
-         Restart = "always";
- 	RestartSec = 10;
- 	TimeoutStartSec = "30";
--	Type = "simple";
-       };
-     };
-   };
--}
-\ No newline at end of file
-+}
+Impressive turnaround time @aroben :beers:! I opened https://github.com/github/linguist/pull/1802.
