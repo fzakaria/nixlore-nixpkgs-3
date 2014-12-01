@@ -1,17 +1,15 @@
-From: "aroben" <aroben@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Github does not highlight Nix anymore
-Date: Mon, 01 Dec 2014 13:58:12 +0000
-Message-ID: <5109.c65067520@nixpkgs.nixlore.dev>
-In-Reply-To: <5109@nixpkgs.nixlore.dev>
-References: <5109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cloud-init: add expression and service
+Date: Mon, 01 Dec 2014 15:47:54 +0000
+Message-ID: <5196.c65083623@nixpkgs.nixlore.dev>
+In-Reply-To: <5196@nixpkgs.nixlore.dev>
+References: <5196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5109#issuecomment-65067520
-X-GitHub-Login: aroben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5196#issuecomment-65083623
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It doesn't accept YAML grammars currently; I'll look into adding that.
-
-YAML grammars can now be used directly with Lightshow.
+I would like to see mapping betwene nixos configuration and cloud-init configuration
