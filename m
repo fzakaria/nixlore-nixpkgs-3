@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xmonad: make a wrapper
-Date: Sun, 30 Nov 2014 22:32:17 +0000
-Message-ID: <5025.c65003499@nixpkgs.nixlore.dev>
-In-Reply-To: <5025@nixpkgs.nixlore.dev>
-References: <5025@nixpkgs.nixlore.dev>
+Subject: Re: nix-env -i python2 python3 failed due to bin/2to3
+Date: Mon, 01 Dec 2014 09:51:42 +0000
+Message-ID: <4860.c65041449@nixpkgs.nixlore.dev>
+In-Reply-To: <4860@nixpkgs.nixlore.dev>
+References: <4860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5025#issuecomment-65003499
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4860#issuecomment-65041449
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removed stray cabal2nix comment.
+@Kehlyos please reopen with more information how to reproduce the bug on master branch or unstable channel.
