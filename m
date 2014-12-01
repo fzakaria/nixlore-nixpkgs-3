@@ -1,15 +1,21 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ccl: fix paths to coreutils
-Date: Mon, 01 Dec 2014 18:36:53 +0000
-Message-ID: <5174.merged.1417459013@nixpkgs.nixlore.dev>
-In-Reply-To: <5174@nixpkgs.nixlore.dev>
-References: <5174@nixpkgs.nixlore.dev>
+Subject: tested job does not evaluate
+Date: Mon, 01 Dec 2014 20:54:39 +0000
+Message-ID: <5198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5174
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5198
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a410c4d795384e185f0ff6eaa6bdf0c4aeeddc0.
+`tested` job on hydra trunk-combined jobset doesn't evaluate at the moment.
+
+Traceback: https://gist.github.com/6461594418fccbf67bb3
+Example patch fixing the issue: https://gist.github.com/07bbd7257a64639efdbd
+
+Looking at the traceback, generating options xml actually evaluates the package option and thus fails for the two packages supported only on 64bit linux.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/5198
