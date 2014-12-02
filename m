@@ -1,15 +1,15 @@
-From: "aroben" <aroben@users.noreply.github.com>
+From: "vandenoever" <vandenoever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Github does not highlight Nix anymore
-Date: Tue, 02 Dec 2014 20:57:12 +0000
-Message-ID: <5109.c65303047@nixpkgs.nixlore.dev>
-In-Reply-To: <5109@nixpkgs.nixlore.dev>
-References: <5109@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update gnumeric.
+Date: Tue, 02 Dec 2014 21:08:10 +0000
+Message-ID: <5211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5109#issuecomment-65303047
-X-GitHub-Login: aroben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5211
+X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Highlighting should be working now.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5211
+base-commit: fad761979932a2c0a9308ac6932c2b92cc9d2843
