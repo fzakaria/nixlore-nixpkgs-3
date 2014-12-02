@@ -1,17 +1,15 @@
-From: "teh" <teh@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Add gitlab and gitlab-shell.
-Date: Tue, 02 Dec 2014 18:48:44 +0000
-Message-ID: <4796.c65282303@nixpkgs.nixlore.dev>
-In-Reply-To: <4796@nixpkgs.nixlore.dev>
-References: <4796@nixpkgs.nixlore.dev>
+Subject: Re: GTK3 apps have no widget themes
+Date: Tue, 02 Dec 2014 19:24:52 +0000
+Message-ID: <5053.c65288322@nixpkgs.nixlore.dev>
+In-Reply-To: <5053@nixpkgs.nixlore.dev>
+References: <5053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4796#issuecomment-65282303
-X-GitHub-Login: teh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5053#issuecomment-65288322
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've tested this on a pristine server and it worked. I'm giving it one more spin right now.
-
-Generally I'm not sure this is ready for inclusion into a "stable" system. If we ship with the next release I'd prefer there to be a big "experimental" warning somewhere!
+Right now, I'm setting the gtk3 theme system-wide and pointing `GTK_DATA_PREFIX` at the store path for that theme. I don't know what's different about gtk2--I have never had theme problems there.
