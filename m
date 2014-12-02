@@ -1,17 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "teh" <teh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GTK3 apps have no widget themes
-Date: Tue, 02 Dec 2014 18:38:37 +0000
-Message-ID: <5053.c65280560@nixpkgs.nixlore.dev>
-In-Reply-To: <5053@nixpkgs.nixlore.dev>
-References: <5053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Add gitlab and gitlab-shell.
+Date: Tue, 02 Dec 2014 18:48:44 +0000
+Message-ID: <4796.c65282303@nixpkgs.nixlore.dev>
+In-Reply-To: <4796@nixpkgs.nixlore.dev>
+References: <4796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5053#issuecomment-65280560
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4796#issuecomment-65282303
+X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, I forgot that. Well, even patching GTK around this shouldn't be too hard, although perhaps it isn't realistic for this release.
+I've tested this on a pristine server and it worked. I'm giving it one more spin right now.
 
-At the very least we should document this way of setting up a gtk3 theme :-) Do you have a better "solution" for now?
+Generally I'm not sure this is ready for inclusion into a "stable" system. If we ship with the next release I'd prefer there to be a big "experimental" warning somewhere!
