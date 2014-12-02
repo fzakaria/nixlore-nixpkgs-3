@@ -1,15 +1,15 @@
-From: "teh" <teh@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Add gitlab and gitlab-shell.
-Date: Tue, 02 Dec 2014 20:00:45 +0000
-Message-ID: <4796.c65294400@nixpkgs.nixlore.dev>
-In-Reply-To: <4796@nixpkgs.nixlore.dev>
-References: <4796@nixpkgs.nixlore.dev>
+Subject: Re: GTK3 apps have no widget themes
+Date: Tue, 02 Dec 2014 20:01:39 +0000
+Message-ID: <5053.c65294534@nixpkgs.nixlore.dev>
+In-Reply-To: <5053@nixpkgs.nixlore.dev>
+References: <5053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4796#issuecomment-65294400
-X-GitHub-Login: teh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5053#issuecomment-65294534
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@offlinehacker I'm away for a few days, let me know if I can do anything else!
+For the moment (14.12) I thought we would define `GTK_DATA_PREFIX=$HOME/.nix-profile` and document that the user should install themes into his/her profile. Or we can just document that the user should do both :-)
