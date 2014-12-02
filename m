@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "aherrmann" <aherrmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Add mayavi Python package and its dependencies.
-Date: Mon, 01 Dec 2014 23:24:32 +0000
-Message-ID: <4430.c65156428@nixpkgs.nixlore.dev>
-In-Reply-To: <4430@nixpkgs.nixlore.dev>
-References: <4430@nixpkgs.nixlore.dev>
+Subject: Re: nix-shell: multiple matplotlib backends are broken
+Date: Tue, 02 Dec 2014 13:16:44 +0000
+Message-ID: <4500.c65228804@nixpkgs.nixlore.dev>
+In-Reply-To: <4500@nixpkgs.nixlore.dev>
+References: <4500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4430#issuecomment-65156428
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4500#issuecomment-65228804
+X-GitHub-Login: aherrmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`PYTHONPATH` should be set by `python` setup-hook, if you put it as `buildInput`. I'm sure other two envvars could be refactored without polluting the builder
+Adding `python27Packages.pyqt4` and `sip` to `buildDepends` it also works for `nix-shell -argstr plotBackend Qt4Agg`. I could also produce a plot. However, I do get the same error message with Gtk3 (both cairo, and agg).
