@@ -1,119 +1,35 @@
-From: "Emery Hemingway" <emery@vfemail.net>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos: iPXE client for GRUB
-Date: Tue, 02 Dec 2014 17:10:14 +0000
-Message-ID: <5208.patch.a72988fa65c4@nixpkgs.nixlore.dev>
-In-Reply-To: <5208@nixpkgs.nixlore.dev>
-References: <5208@nixpkgs.nixlore.dev>
+Subject: Re: `~/.profile` never gets called
+Date: Tue, 02 Dec 2014 18:21:51 +0000
+Message-ID: <5200.c65277845@nixpkgs.nixlore.dev>
+In-Reply-To: <5200@nixpkgs.nixlore.dev>
+References: <5200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5208/commits/a72988fa65c4196891ba6a51b02c493b4369191c
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5200#issuecomment-65277845
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix bug in grub/install-grub.pl that would replace @bootRoot@ with an invalid string
----
- nixos/modules/module-list.nix                 |  1 +
- .../system/boot/loader/grub/install-grub.pl   |  3 +-
- .../modules/system/boot/loader/grub/ipxe.nix  | 64 +++++++++++++++++++
- 3 files changed, 67 insertions(+), 1 deletion(-)
- create mode 100644 nixos/modules/system/boot/loader/grub/ipxe.nix
+It may indeed be a misunderstanding of sort. However, the following
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 9f4f33d137f6..3eba3d52a223 100755
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -358,6 +358,7 @@
-   ./system/boot/loader/efi.nix
-   ./system/boot/loader/generations-dir/generations-dir.nix
-   ./system/boot/loader/grub/grub.nix
-+  ./system/boot/loader/grub/ipxe.nix
-   ./system/boot/loader/grub/memtest.nix
-   ./system/boot/loader/gummiboot/gummiboot.nix
-   ./system/boot/loader/init-script/init-script.nix
-diff --git a/nixos/modules/system/boot/loader/grub/install-grub.pl b/nixos/modules/system/boot/loader/grub/install-grub.pl
-index 981b60c004c2..ffee0271e93b 100644
---- a/nixos/modules/system/boot/loader/grub/install-grub.pl
-+++ b/nixos/modules/system/boot/loader/grub/install-grub.pl
-@@ -341,8 +341,9 @@ addEntry("NixOS - Default", $defaultConfig);
- 
- $conf .= "$extraEntries\n" unless $extraEntriesBeforeNixOS;
- 
-+my $grubBootPath = $grubBoot->path;
- # extraEntries could refer to @bootRoot@, which we have to substitute
--$conf =~ s/\@bootRoot\@/$grubBoot->path/g;
-+$conf =~ s/\@bootRoot\@/$grubBootPath/g;
- 
- # Emit submenus for all system profiles.
- sub addProfile {
-diff --git a/nixos/modules/system/boot/loader/grub/ipxe.nix b/nixos/modules/system/boot/loader/grub/ipxe.nix
-new file mode 100644
-index 000000000000..036fc4f670ea
---- /dev/null
-+++ b/nixos/modules/system/boot/loader/grub/ipxe.nix
-@@ -0,0 +1,64 @@
-+# This module adds a scripted iPXE entry to the GRUB boot menu.
-+
-+{ config, lib, pkgs, ... }:
-+
-+with lib;
-+
-+let
-+  scripts = builtins.attrNames config.boot.loader.grub.ipxe;
-+
-+  grubEntry = name:
-+    ''
-+      menuentry "iPXE - ${name}" {
-+        linux16 @bootRoot@/ipxe.lkrn
-+        initrd16 @bootRoot@/${name}.ipxe
-+      }
-+
-+    '';
-+
-+    scriptFile = name:
-+      let
-+        value = builtins.getAttr name config.boot.loader.grub.ipxe;
-+      in
-+      if builtins.typeOf value == "path" then value
-+      else builtins.toFile "${name}.ipxe" value;
-+in
-+{
-+  options =
-+    { boot.loader.grub.ipxe = mkOption {
-+        type = types.attrsOf (types.either types.path types.str);
-+        description =
-+          ''
-+            Set of iPXE scripts available for
-+            booting from the GRUB boot menu.
-+          '';
-+        default = { };
-+        example = literalExample ''
-+          { demo = '''
-+              #!ipxe
-+              dhcp
-+              chain http://boot.ipxe.org/demo/boot.php
-+            ''';
-+          };
-+        '';
-+      };
-+    };
-+
-+  config = mkIf (builtins.length scripts != 0) {
-+
-+    boot.loader.grub.extraEntries =
-+      if config.boot.loader.grub.version == 2 then
-+        toString (map grubEntry scripts)
-+      else
-+        throw "iPXE is not supported with GRUB 1.";
-+
-+      boot.loader.grub.extraFiles =
-+        { "ipxe.lkrn" = "${pkgs.ipxe}/ipxe.lkrn"; }
-+        //
-+        (builtins.listToAttrs ( map
-+          (name: { name = name+".ipxe"; value = scriptFile name; })
-+          scripts
-+        ));
-+  };
-+
-+}
+> subsequently gets passed to all child processes (including all usual shells)
+
+is not occurring for some reason. When in a login shell, I indeed get the proper environment
+established by `.profile`. However, after login (in desktop manager xfce in that instance), when
+I launch a new terminal, the terminal does not get the proper environment as you suggest
+it should. It would mean that none of the launched application gets the environment defined
+by `.profile`.
+
+On the `man bash` page, I could read the following:
+
+> When  bash  is  invoked  as  an interactive login shell, or as a non-interactive shell with the --login option, it first reads and executes commands from the file /etc/profile, if that file exists.  After reading that file, it
+>        looks for ~/.bash_profile, ~/.bash_login, and ~/.profile, in that order, and reads and executes commands from the first one that exists and is readable.  The --noprofile option may be used when the shell is started to  inhibit
+>        this behavior.
+
+`~/.bash_profile` or `~/.bash_login` are not part of my home directory.
+
+The behavior I get is as if the `--noprofile` option is passed systematically to bash.
+
+In any event, I already have a solution. However, it seem pretty unusual behavior to me.
