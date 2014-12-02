@@ -1,15 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Github does not highlight Nix anymore
-Date: Tue, 02 Dec 2014 21:40:27 +0000
-Message-ID: <5109.c65309824@nixpkgs.nixlore.dev>
-In-Reply-To: <5109@nixpkgs.nixlore.dev>
-References: <5109@nixpkgs.nixlore.dev>
+Subject: Re: Bridge networking fails in tests
+Date: Tue, 02 Dec 2014 22:18:59 +0000
+Message-ID: <5204.c65316028@nixpkgs.nixlore.dev>
+In-Reply-To: <5204@nixpkgs.nixlore.dev>
+References: <5204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5109#issuecomment-65309824
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5204#issuecomment-65316028
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I can see it in the web-editor. However, I see no highlighting in regular file view, e.g. https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/all-packages.nix (but I do so e.g. for xml).
+This is due to the testing libraries automatically defining ips for the vlan interfaces. Just override eth2 to not have ips.
+`networking.interfaces.eth2.ip4 = mkOverride 0 [ ];`
