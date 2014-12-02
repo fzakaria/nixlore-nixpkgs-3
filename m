@@ -1,15 +1,15 @@
-From: "photex" <photex@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OSX 10.10 fails to build anything relying on `gnum4`
-Date: Tue, 02 Dec 2014 20:51:07 +0000
-Message-ID: <5210.c65302066@nixpkgs.nixlore.dev>
-In-Reply-To: <5210@nixpkgs.nixlore.dev>
-References: <5210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-bin: update to version 34.0.5; thunderbird-bin: update to version 31.3.0
+Date: Tue, 02 Dec 2014 20:51:45 +0000
+Message-ID: <5207.closed.1417553505@nixpkgs.nixlore.dev>
+In-Reply-To: <5207@nixpkgs.nixlore.dev>
+References: <5207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5210#issuecomment-65302066
-X-GitHub-Login: photex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5207
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hi @vcunat I didn't mean to beat a dead horse. I've literally only downloaded and started learning about Nix today. :)
+Closed without merging.
