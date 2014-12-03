@@ -1,47 +1,15 @@
-From: "Erik Timan" <dev@timan.info>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Add pythonPackages.azure
-Date: Wed, 03 Dec 2014 10:54:11 +0000
-Message-ID: <5213.patch.ce45fd97d41d@nixpkgs.nixlore.dev>
-In-Reply-To: <5213@nixpkgs.nixlore.dev>
-References: <5213@nixpkgs.nixlore.dev>
+Subject: Re: Github does not highlight Nix anymore
+Date: Wed, 03 Dec 2014 11:20:14 +0000
+Message-ID: <5109.c65393247@nixpkgs.nixlore.dev>
+In-Reply-To: <5109@nixpkgs.nixlore.dev>
+References: <5109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5213/commits/ce45fd97d41de45b82d5007e21f4baaa94f1dcc8
-X-GitHub-Login: olcai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5109#issuecomment-65393247
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
-
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fd25f470a0b0..09b654752bae 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -587,6 +587,24 @@ let
-     };
-   }));
- 
-+  azure = buildPythonPackage rec {
-+    version = "0.9.0";
-+    name = "azure-${version}";
-+
-+    src = pkgs.fetchurl {
-+      url = "https://pypi.python.org/packages/source/a/azure/${name}.zip";
-+      md5 = "9616767cf45c1c00794624e2a0889f23";
-+    };
-+
-+    propagatedBuildInputs = with self; [ dateutil ];
-+
-+    meta = with stdenv.lib; {
-+      description = "Microsoft Azure SDK for Python";
-+      homepage = "http://azure.microsoft.com/en-us/develop/python/";
-+      license = licenses.asl20;
-+    };
-+  };
-+
-   backports_ssl_match_hostname_3_4_0_2 = self.buildPythonPackage rec {
-     name = "backports.ssl_match_hostname-3.4.0.2";
- 
+@aroben another question, the online editor seems to be using the old highlighter, any way to update that? It has problems with complex embedded strings.
