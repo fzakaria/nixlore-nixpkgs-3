@@ -1,24 +1,22 @@
-From: "wkennington" <wkennington@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/generate-config: Don't generate swap devices
-Date: Wed, 03 Dec 2014 17:47:09 +0000
-Message-ID: <5202.c65454234@nixpkgs.nixlore.dev>
-In-Reply-To: <5202@nixpkgs.nixlore.dev>
-References: <5202@nixpkgs.nixlore.dev>
+Subject: Re: Github does not highlight Nix anymore
+Date: Wed, 03 Dec 2014 19:13:29 +0000
+Message-ID: <5109.c65469194@nixpkgs.nixlore.dev>
+In-Reply-To: <5109@nixpkgs.nixlore.dev>
+References: <5109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5202#issuecomment-65454234
-X-GitHub-Login: wkennington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5109#issuecomment-65469194
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ultimately don't want to obsolete it, just remove it until systems fixes
-the regression. Maybe the better approach is to handle this for the
-installer tests only since people don't generally depend on swap.target
- On Dec 3, 2014 9:43 AM, "Domen Kožar" notifications@github.com wrote:
+Nice :)
+On Dec 3, 2014 5:26 PM, "Domen Kožar" notifications@github.com wrote:
 
-> We should also mark the option as obsolete in renames.nix
+> Closed #5109 https://github.com/NixOS/nixpkgs/issues/5109.
 > 
 > —
 > Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/pull/5202#issuecomment-65453573.
+> https://github.com/NixOS/nixpkgs/issues/5109#event-202041943.
