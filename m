@@ -1,15 +1,15 @@
-From: "aragnon" <aragnon@users.noreply.github.com>
+From: "mstarzyk" <mstarzyk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `~/.profile` never gets called
-Date: Wed, 03 Dec 2014 20:01:52 +0000
-Message-ID: <5200.c65478838@nixpkgs.nixlore.dev>
-In-Reply-To: <5200@nixpkgs.nixlore.dev>
-References: <5200@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell-git-annex: update to version 5.20141203
+Date: Wed, 03 Dec 2014 21:05:02 +0000
+Message-ID: <5216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5200#issuecomment-65478838
-X-GitHub-Login: aragnon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5216
+X-GitHub-Login: mstarzyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-.xprofile should not source .profile. That should be left to the user. In short, .xprofile and .profile should be unrelated.  I also think these discussions should not be done here. I suggest we close this issue, because it's really just the ignorance of the issue starter which is the problem here.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5216
+base-commit: ee1542c948cd7db67c1a0a279761ad26c9efbd53
