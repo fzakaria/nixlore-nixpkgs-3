@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Switch to Perl 5.20
-Date: Wed, 03 Dec 2014 13:24:28 +0000
-Message-ID: <4805.c65405773@nixpkgs.nixlore.dev>
-In-Reply-To: <4805@nixpkgs.nixlore.dev>
-References: <4805@nixpkgs.nixlore.dev>
+Subject: Re: Our current (after-staging-merge) lacks CC environment variable for the gcc variety
+Date: Wed, 03 Dec 2014 14:51:04 +0000
+Message-ID: <4997.c65419059@nixpkgs.nixlore.dev>
+In-Reply-To: <4997@nixpkgs.nixlore.dev>
+References: <4997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4805#issuecomment-65405773
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4997#issuecomment-65419059
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra I believe this is a blocker for merging the staging branch
+Another possible case is #5214
