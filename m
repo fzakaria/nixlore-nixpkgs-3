@@ -1,15 +1,15 @@
-From: "hesselink" <hesselink@users.noreply.github.com>
+From: "rbvermaa" <rbvermaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ghc-7.8.3 fails to build on OSX Yosemite
-Date: Wed, 03 Dec 2014 09:58:23 +0000
-Message-ID: <5122.c65382172@nixpkgs.nixlore.dev>
-In-Reply-To: <5122@nixpkgs.nixlore.dev>
-References: <5122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cloud-init: add expression and service
+Date: Wed, 03 Dec 2014 10:10:21 +0000
+Message-ID: <5196.c65383827@nixpkgs.nixlore.dev>
+In-Reply-To: <5196@nixpkgs.nixlore.dev>
+References: <5196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5122#issuecomment-65382172
-X-GitHub-Login: hesselink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5196#issuecomment-65383827
+X-GitHub-Login: rbvermaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also seeing this when building from the current master on OS X 10.9.
+@madjar Sure, except for the typo that I commented.
