@@ -1,15 +1,36 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "henrytill" <henrytill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spark: update to 1.1.1, simplify a lot
-Date: Thu, 04 Dec 2014 16:34:52 +0000
-Message-ID: <5221.c65660144@nixpkgs.nixlore.dev>
-In-Reply-To: <5221@nixpkgs.nixlore.dev>
-References: <5221@nixpkgs.nixlore.dev>
+Subject: dunst: doesn't read ~/.config/dunst/dunstrc
+Date: Thu, 04 Dec 2014 16:37:58 +0000
+Message-ID: <5222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5221#issuecomment-65660144
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5222
+X-GitHub-Login: henrytill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thoughtpolice Can you also check that updated expression works for you, i've only tested it with running python on mesos cluster, but tools like spark-shell spark-submit and others seems to work fine. Also starting master and workers using spark-class works just fine.
+The man pages for dunst say: 
+
+```
+CONFIGURATION
+An example configuration file is included (usually /usr/share/dunst/dunstrc).  
+To change the configuration, copy this file to ~/.config/dunst/dunstrc and 
+edit it accordingly.
+```
+
+However, the current expression patches the source to hard-code the example configuration as the default settings:
+
+```
+patchPhase = ''
+  substituteInPlace "settings.c" \
+    --replace "xdgConfigOpen(\"dunst/dunstrc\", \"r\", &xdg" "fopen(\"$out/share/dunst/dunstrc\", \"r\""
+'';
+```
+
+This prevents dunst from reading a user's local settings.  I understand the desire for nice defaults, but this breaks the program's expected functionality.
+
+cc @iElectric
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/5222
