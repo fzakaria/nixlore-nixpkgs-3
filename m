@@ -1,25 +1,43 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] New Fontconfig NixOS module, with fontconfig-ultimate
-Date: Thu, 04 Dec 2014 15:05:55 +0000
-Message-ID: <5194.c65644565@nixpkgs.nixlore.dev>
-In-Reply-To: <5194@nixpkgs.nixlore.dev>
-References: <5194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] CRAN R packages, rewritten
+Date: Thu, 04 Dec 2014 15:16:56 +0000
+Message-ID: <5078.c65646390@nixpkgs.nixlore.dev>
+In-Reply-To: <5078@nixpkgs.nixlore.dev>
+References: <5078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5194#issuecomment-65644565
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5078#issuecomment-65646390
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Default rendering style
+The use of a chroot requires that Nix is run as root (see description for `build-use-chroot` option in [Nix User's Guide](http://nixos.org/nix/manual/)).
+`xvfb-run` with `-a` option allocates a fresh display number for the server. Unfortunately, allocation logic below simply scans lock files in `/tmp` but not create a lock file. `Xvfb` does create the lock file with given display number. If two processes try to allocate display numbers simultaneously, they result in the same display number. `Xvfb` fails if it cannot create a lock file.
 
-@madjar: to me certainly the worst-looking is http://i.imgur.com/TjV5Vla.png (original one), at least in the bolder parts, e.g. the "e"s in ttuegel in title and "@majdar" -- I see uneven spacings, shapes too much modified. IIRC slight/full hinting especially affects each font a bit differently (there are often per-font overrides to choose what is better).
+```
+# Find a free server number by looking at .X*-lock files in /tmp.
+find_free_servernum() {
+    # Sadly, the "local" keyword is not POSIX.  Leave the next line commented in
+    # the hope Debian Policy eventually changes to allow it in /bin/sh scripts
+    # anyway.
+    #local i
 
-Certainly, there's no single correct or single best rendering. To quote original Infinality:
+    i=$SERVERNUM
+    while [ -f /tmp/.X$i-lock ]; do
+        i=$(($i + 1))
+    done
+    echo $i
+}
+...
+SERVERNUM=$(find_free_servernum)
+...
+XAUTHORITY=$AUTHFILE Xvfb ":$SERVERNUM" $XVFBARGS $LISTENTCP >>"$ERRORFILE" \
+  2>&1 &
+...
+DISPLAY=:$SERVERNUM XAUTHORITY=$AUTHFILE "$@" 2>&1
+```
 
-> There is no "correct" way to rasterize fonts onto the screen. Everything is personal taste. One man's "sharp" is another man's "grainy". One man's "smooth" is another man's "blurry". My goal is to provide as many options as people want, so that they can render fonts they way they want, even if I disagree that it is technically correct or looks nice.
+(from `$(xvfb_run)/bin/.xvfb-run-wrapped`)
 
-... but by doing some survey we should arrive at a default that's good for most people. Or we could "steal" some such generic setting from somewhere, for example. Maybe the "ultimate" setting is too aggressive as a default (too different style from what people were getting so far).
-
-I also think that the subpixel filter effect also depends on the particular screen (e.g. changing "contrast" on my monitor destroys the rendering), so I quite liked that ClearType wizard I once ran in Win XP -- several times you choose your best from several renderings, and it converges to a setting that _you_ like. (Creating such a tool is perhaps too far from reality ATM.)
+I encountered several errors when I ran `nix-env` with `-j 4` option before introducing the `flock`.
