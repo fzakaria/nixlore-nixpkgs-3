@@ -1,19 +1,18 @@
 From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] [Do not merge] Rust packaging
-Date: Thu, 04 Dec 2014 16:15:24 +0000
-Message-ID: <4568.c65656830@nixpkgs.nixlore.dev>
+Date: Thu, 04 Dec 2014 16:18:48 +0000
+Message-ID: <4568.c65657408@nixpkgs.nixlore.dev>
 In-Reply-To: <4568@nixpkgs.nixlore.dev>
 References: <4568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4568#issuecomment-65656830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4568#issuecomment-65657408
 X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe patch cargo and create a PR there? Explain why deteemenistic is 
-useful to them?
+Or patch cargo to use local db and pass it to it?
 
 On December 4, 2014 6:13:38 PM Georges Dubus notifications@github.com wrote:
 
