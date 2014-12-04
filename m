@@ -1,17 +1,17 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "Gonzih" <Gonzih@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] New Fontconfig NixOS module, with fontconfig-ultimate
-Date: Thu, 04 Dec 2014 16:53:10 +0000
-Message-ID: <5194.c65663239@nixpkgs.nixlore.dev>
-In-Reply-To: <5194@nixpkgs.nixlore.dev>
-References: <5194@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Add mopidy-mopify package
+Date: Thu, 04 Dec 2014 17:23:37 +0000
+Message-ID: <5223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5194#issuecomment-65663239
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5223
+X-GitHub-Login: Gonzih
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I also think that the subpixel filter effect also depends on the particular screen (e.g. changing "contrast" on my monitor destroys the rendering), so I quite liked that ClearType wizard I once ran in Win XP -- several times you choose your best from several renderings, and it converges to a setting that you like. (Creating such a tool is perhaps too far from reality ATM.)
+My first nixos package. I'm not really sure how to test it as a mopidy plugin. Any tips?
 
-I don't think it would be too hard to make some kind of A/B testing tool to generate Fontconfig configurations and display them in side-by-side windows of some font previewing program by setting `FONTCONFIG_FILE`. But that's not the problem we need to solve here, just another yak for the pen :-)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5223
+base-commit: 1b67655f074d20a1ef3c60808d03f84040d4858a
