@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "olcai" <olcai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Refactoring vim plugins again:
-Date: Thu, 04 Dec 2014 07:56:21 +0000
-Message-ID: <5212.c65549174@nixpkgs.nixlore.dev>
-In-Reply-To: <5212@nixpkgs.nixlore.dev>
-References: <5212@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add pythonPackages.icalendar
+Date: Thu, 04 Dec 2014 08:04:44 +0000
+Message-ID: <5218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5212#issuecomment-65549174
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5218
+X-GitHub-Login: olcai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will using `/tmp/vim2nix` cause conflict if multiple users are using this at the same time?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5218
+base-commit: f595a7eb58519ec6f3987f37ae5677cf347b81cb
