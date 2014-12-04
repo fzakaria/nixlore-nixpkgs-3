@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] New Fontconfig NixOS module, with fontconfig-ultimate
-Date: Thu, 04 Dec 2014 13:52:41 +0000
-Message-ID: <5194.c65634152@nixpkgs.nixlore.dev>
-In-Reply-To: <5194@nixpkgs.nixlore.dev>
-References: <5194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-git-annex: update to version 5.20141203
+Date: Thu, 04 Dec 2014 13:56:01 +0000
+Message-ID: <5216.c65634590@nixpkgs.nixlore.dev>
+In-Reply-To: <5216@nixpkgs.nixlore.dev>
+References: <5216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5194#issuecomment-65634152
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5216#issuecomment-65634590
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@madjar I think the default rendering is _darker_, but equally blurry. However, I concede that my personal judgment should not be the deciding factor here. I think this is one of the rare occasions where a survey is actually called for. I'll take some screenshots with different settings and put something together.
+Merged in 81cb2c1.
