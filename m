@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] New Fontconfig NixOS module, with fontconfig-ultimate
-Date: Fri, 05 Dec 2014 15:32:41 +0000
-Message-ID: <5194.c65805621@nixpkgs.nixlore.dev>
+Date: Fri, 05 Dec 2014 15:35:24 +0000
+Message-ID: <5194.c65806013@nixpkgs.nixlore.dev>
 In-Reply-To: <5194@nixpkgs.nixlore.dev>
 References: <5194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5194#issuecomment-65805621
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5194#issuecomment-65806013
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lethalman KDE4 does
+Ok then my bad, didn't think of that.
