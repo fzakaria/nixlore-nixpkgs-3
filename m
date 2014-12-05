@@ -1,15 +1,15 @@
-From: "Shados" <Shados@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE and PulseAudio Not Working
-Date: Fri, 05 Dec 2014 08:50:54 +0000
-Message-ID: <5180.c65762193@nixpkgs.nixlore.dev>
-In-Reply-To: <5180@nixpkgs.nixlore.dev>
-References: <5180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add systemd system sleep hook dir
+Date: Fri, 05 Dec 2014 09:18:24 +0000
+Message-ID: <5162.c65764760@nixpkgs.nixlore.dev>
+In-Reply-To: <5162@nixpkgs.nixlore.dev>
+References: <5162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5180#issuecomment-65762193
-X-GitHub-Login: Shados
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5162#issuecomment-65764760
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iyzsong: I'm still seeing the same issue with Clementine as ruediger, after updating my nixpkgs and confirming it has f151f4c.
+Btw, what about rewriting the upower sleep hook as a systemd suspend service before sleep.target? I don't like the idea of these scripts. I'm sure there must be some systemd upower service for doing that somewhere.
