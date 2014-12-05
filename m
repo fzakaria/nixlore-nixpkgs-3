@@ -1,15 +1,15 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spark: update to 1.1.1, simplify a lot
-Date: Thu, 04 Dec 2014 23:15:12 +0000
-Message-ID: <5221.c65721342@nixpkgs.nixlore.dev>
-In-Reply-To: <5221@nixpkgs.nixlore.dev>
-References: <5221@nixpkgs.nixlore.dev>
+Subject: Re: KDE and PulseAudio Not Working
+Date: Fri, 05 Dec 2014 01:22:22 +0000
+Message-ID: <5180.c65733841@nixpkgs.nixlore.dev>
+In-Reply-To: <5180@nixpkgs.nixlore.dev>
+References: <5180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5221#issuecomment-65721342
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5180#issuecomment-65733841
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sick, much cleaner. I am +1 - I'll test later, but feel free to go ahead and merge (I'll fix something if it borks on my end).
+iirc, it should be in unstable channel now. @iElectric
