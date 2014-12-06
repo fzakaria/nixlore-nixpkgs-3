@@ -1,20 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Switch to Perl 5.20
-Date: Sat, 06 Dec 2014 13:36:01 +0000
-Message-ID: <4805.c65897153@nixpkgs.nixlore.dev>
-In-Reply-To: <4805@nixpkgs.nixlore.dev>
-References: <4805@nixpkgs.nixlore.dev>
+Subject: Re: ISO boot: frequent graphics problems
+Date: Sat, 06 Dec 2014 13:38:13 +0000
+Message-ID: <4659.c65897210@nixpkgs.nixlore.dev>
+In-Reply-To: <4659@nixpkgs.nixlore.dev>
+References: <4659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4805#issuecomment-65897153
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4659#issuecomment-65897210
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks stable.
+> Hmm, yes, giving a few most useful combinations might be best. Some people also report they need to blacklist `nouveau`.
 
-```
-$ nix-env --version
-nix-env (Nix) 1.7
-```
+By the way, I wonder if booting bootloader in text mode would be better
+- I would like curses Qemu to work for NixOS tests at least with 
+  a minimal ISO...
