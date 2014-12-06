@@ -1,15 +1,15 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "aragnon" <aragnon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plan9port: make it actually work
-Date: Sat, 06 Dec 2014 15:46:59 +0000
-Message-ID: <5245.merged.1417880819@nixpkgs.nixlore.dev>
-In-Reply-To: <5245@nixpkgs.nixlore.dev>
-References: <5245@nixpkgs.nixlore.dev>
+Subject: Re: Useless error message in nix-build
+Date: Sat, 06 Dec 2014 16:45:55 +0000
+Message-ID: <5240.c65904757@nixpkgs.nixlore.dev>
+In-Reply-To: <5240@nixpkgs.nixlore.dev>
+References: <5240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5245
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5240#issuecomment-65904757
+X-GitHub-Login: aragnon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4687494b7cdb08b97744581250db3904e94b56d6.
+@peti Your communication style makes me label you as someone who whines too much. You sound like the kind of wife nobody wants to have.
