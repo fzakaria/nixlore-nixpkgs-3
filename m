@@ -1,15 +1,32 @@
 From: "aragnon" <aragnon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Useless error message in nix-build
-Date: Sat, 06 Dec 2014 13:52:38 +0000
-Message-ID: <5240.c65897604@nixpkgs.nixlore.dev>
-In-Reply-To: <5240@nixpkgs.nixlore.dev>
-References: <5240@nixpkgs.nixlore.dev>
+Subject: Re: mysql.initialScript appears to be broken
+Date: Sat, 06 Dec 2014 14:00:24 +0000
+Message-ID: <5227.c65897825@nixpkgs.nixlore.dev>
+In-Reply-To: <5227@nixpkgs.nixlore.dev>
+References: <5227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5240#issuecomment-65897604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5227#issuecomment-65897825
 X-GitHub-Login: aragnon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti 1) I'd prefer you would actually read what I have written. 2) I'd also prefer you to don't waste time on discussions about what you would qualify as "useless". The only distinction which matters is whether or not it is already as good as it can be.
+Fully contained configuration.nix (still for virtualbox image):
+```
+{ config, pkgs, ... }:
+let foo = pkgs.writeText "a.sql"
+''
+CREATE USER 'jeffrey'@'localhost';
+'';
+in
+ rec {
+  imports = [ <nixos/modules/installer/virtualbox-demo.nix> ];
+  services.sshd.enable = true;
+  services.mysql.enable = true;
+  services.ntp.enable = false;
+  services.mysql.package = pkgs.mysql55;
+  services.mysql.initialScript = "$foo/a.sql"; 
+}
+```
+I expect the `jeffrey` user exists after running `nixos-rebuild switch` with the above configuration.
