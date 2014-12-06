@@ -1,20 +1,17 @@
-From: "aragnon" <aragnon@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: VM tests should not depend on any specific VM technology
-Date: Sat, 06 Dec 2014 11:58:43 +0000
-Message-ID: <5241@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Adds Coq contribs
+Date: Sat, 06 Dec 2014 12:37:07 +0000
+Message-ID: <5242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5241
-X-GitHub-Login: aragnon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5242
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was trying to run some of the tests, which run some virtual machines with a virtual network automatically, but since the virtualbox module is already loaded, those don't work. 
-
-The way this should work is that the system should detect which virtualization technologies are supported on the host system (which _might_ be NixOS) and then it should use whatever candidate works best. 
-
-I am thinking of Xen, Virtualbox, and KVM.
+About 160 Coq libraries.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/5241
+GitHub: https://github.com/NixOS/nixpkgs/pull/5242
+base-commit: cb7cd012df2ba77510a198dff136e895df2cc683
