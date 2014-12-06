@@ -1,38 +1,36 @@
-From: "rzetterberg" <rzetterberg@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-option: stack overflow (likely due to infinite loop)
-Date: Sat, 06 Dec 2014 12:48:46 +0000
-Message-ID: <5243@nixpkgs.nixlore.dev>
+Subject: Re: VM tests should not depend on any specific VM technology
+Date: Sat, 06 Dec 2014 13:15:32 +0000
+Message-ID: <5241.c65896542@nixpkgs.nixlore.dev>
+In-Reply-To: <5241@nixpkgs.nixlore.dev>
+References: <5241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5243
-X-GitHub-Login: rzetterberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5241#issuecomment-65896542
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello!
+This happened to me as well. Btw I would be even fine to manually specify
+what virtualization to use from command line.
 
-I have added a custom theme for slim in my configuration.nix, like so:
+On Sat, Dec 6, 2014 at 12:58 PM, aragnon notifications@github.com wrote:
 
-```
- 37     displayManager = {
- 38       slim = {
- 39         enable = true;
- 40         theme = pkgs.fetchurl {
- 41           url    = "https://github.com/jagajaga/nixos-slim-theme/archive/Final.tar.gz";
- 42           sha256 = "4cab5987a7f1ad3cc463780d9f1ee3fbf43603105e6a6e538e4c2147bde3ee6b";
- 43         };
- 44       };
-```
+> I was trying to run some of the tests, which run some virtual machines
+> with a virtual network automatically, but since the virtualbox module is
+> already loaded, those don't work.
+> 
+> The way this should work is that the system should detect which
+> virtualization technologies are supported on the host system (which
+> _might_ be NixOS) and then it should use whatever candidate works best.
+> 
+> I am thinking of Xen, Virtualbox, and KVM.
+> 
+> —
+> Reply to this email directly or view it on GitHub
+> https://github.com/NixOS/nixpkgs/issues/5241.
 
-There are no problems downloading and adding the theme when I run `nixos-rebuild switch`. However, when I check the value with `nixos-option` there is a stack overflow error:
+## 
 
-```
-[rzetterberg@nixos:~]$ nixos-option services.xserver.displayManager.slim.theme
-error: stack overflow (possible infinite recursion)
-```
-
-I'm using a fresh install of NixOS that I downloaded today.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/5243
+NixOS Linux http://nixos.org
