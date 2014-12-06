@@ -1,15 +1,19 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "ftrvxmtrx" <ftrvxmtrx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-option: stack overflow (likely due to infinite loop)
-Date: Sat, 06 Dec 2014 15:08:07 +0000
-Message-ID: <5243.reopened.1417878487@nixpkgs.nixlore.dev>
-In-Reply-To: <5243@nixpkgs.nixlore.dev>
-References: <5243@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plan9port: make it actually work
+Date: Sat, 06 Dec 2014 15:23:02 +0000
+Message-ID: <5245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5243
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5245
+X-GitHub-Login: ftrvxmtrx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+- Add "which" dependency, otherwise it builds with lots of "command not found" errors.
+- -lgcc_s, otherwise many commands basically fail without pthread_cancel.
+- Fix X11 dependencies, otherwise it would be plan9port with none of UI programs working.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5245
+base-commit: 041242192ce766aa97fdb97e06767837c0b9aa0a
