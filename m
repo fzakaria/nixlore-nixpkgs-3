@@ -1,15 +1,15 @@
-From: "prikhi" <prikhi@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clearlooks-phenix: Fix the Meta Description
-Date: Sun, 07 Dec 2014 23:18:34 +0000
-Message-ID: <5257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add the Dina font
+Date: Sun, 07 Dec 2014 23:18:35 +0000
+Message-ID: <5256.c65960657@nixpkgs.nixlore.dev>
+In-Reply-To: <5256@nixpkgs.nixlore.dev>
+References: <5256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5257
-X-GitHub-Login: prikhi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5256#issuecomment-65960657
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/5257
-base-commit: c349c78a5df86e0d71d1ed583d46809635a67bcd
+Travis passed. Thanks.
