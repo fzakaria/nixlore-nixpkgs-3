@@ -1,15 +1,17 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "ashalkhakov" <ashalkhakov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update Powertop: 2.6.1 -> 2.7
-Date: Sun, 07 Dec 2014 16:41:36 +0000
-Message-ID: <5251.c65943362@nixpkgs.nixlore.dev>
-In-Reply-To: <5251@nixpkgs.nixlore.dev>
-References: <5251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] GNUstep packages for NixOS
+Date: Sun, 07 Dec 2014 17:00:18 +0000
+Message-ID: <5197.c65944075@nixpkgs.nixlore.dev>
+In-Reply-To: <5197@nixpkgs.nixlore.dev>
+References: <5197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5251#issuecomment-65943362
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5197#issuecomment-65944075
+X-GitHub-Login: ashalkhakov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Travis passed fine :) Thanks.
+Made some changes to make things easier to build. Could anybody review? @lethalman do you have any recommendations to share, please?
+
+(I followed NodeJS builder instead -- seemed easier to tackle.)
