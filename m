@@ -1,15 +1,15 @@
-From: "rushmorem" <rushmorem@users.noreply.github.com>
+From: "matejc" <matejc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hwdb.bin does not exist, please run udevadm hwdb --update
-Date: Mon, 08 Dec 2014 11:48:12 +0000
-Message-ID: <5260.c66105964@nixpkgs.nixlore.dev>
-In-Reply-To: <5260@nixpkgs.nixlore.dev>
-References: <5260@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] connman: update to 1.26
+Date: Mon, 08 Dec 2014 11:50:33 +0000
+Message-ID: <5261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5260#issuecomment-66105964
-X-GitHub-Login: rushmorem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5261
+X-GitHub-Login: matejc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's what I thought as well but @vcunat's X11 server is still running fine according to that issue.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5261
+base-commit: 5da22f6d0c86653e0a862c021d0efc02f646c910
