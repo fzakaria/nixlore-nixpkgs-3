@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hibernate resume no longer works
-Date: Mon, 08 Dec 2014 20:29:46 +0000
-Message-ID: <5219.c66181383@nixpkgs.nixlore.dev>
-In-Reply-To: <5219@nixpkgs.nixlore.dev>
-References: <5219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add haskellPackages.ofx at version 0.4.0.0
+Date: Mon, 08 Dec 2014 20:56:07 +0000
+Message-ID: <5267.merged.1418072167@nixpkgs.nixlore.dev>
+In-Reply-To: <5267@nixpkgs.nixlore.dev>
+References: <5267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5219#issuecomment-66181383
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5267
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat will you have time to work on this until Sunday?
+Merged into master as 388c3aa5ec15092bdb8c63ef3c27dff266937a24.
