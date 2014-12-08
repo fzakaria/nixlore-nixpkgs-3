@@ -1,15 +1,15 @@
 From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Switch to Perl 5.20
-Date: Mon, 08 Dec 2014 18:54:32 +0000
-Message-ID: <4805.closed.1418064872@nixpkgs.nixlore.dev>
-In-Reply-To: <4805@nixpkgs.nixlore.dev>
-References: <4805@nixpkgs.nixlore.dev>
+Subject: Re: ISO boot: frequent graphics problems
+Date: Mon, 08 Dec 2014 20:30:37 +0000
+Message-ID: <4659.c66181524@nixpkgs.nixlore.dev>
+In-Reply-To: <4659@nixpkgs.nixlore.dev>
+References: <4659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4659#issuecomment-66181524
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Is anyone using Nvidia able to use noveau?
