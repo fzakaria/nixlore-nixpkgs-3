@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Package for the Polari IRC app
-Date: Mon, 08 Dec 2014 16:04:02 +0000
-Message-ID: <5264.c66137459@nixpkgs.nixlore.dev>
-In-Reply-To: <5264@nixpkgs.nixlore.dev>
-References: <5264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] New Fontconfig NixOS module, with fontconfig-ultimate
+Date: Mon, 08 Dec 2014 16:46:46 +0000
+Message-ID: <5194.c66144858@nixpkgs.nixlore.dev>
+In-Reply-To: <5194@nixpkgs.nixlore.dev>
+References: <5194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5264#issuecomment-66137459
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5194#issuecomment-66144858
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Polari is an official GNOME app tied to the specific GNOME version, as such it should go under `gnome-3/3.12/apps`.
+@iElectric I need to fix the user config issue here to merge into master for the release. To fix this properly, I would have to trigger a mass-rebuild on fontconfig. If a mass-rebuild is not acceptable at this point, I can provide a zero-rebuild workaround instead. Please let me know which you would prefer.
