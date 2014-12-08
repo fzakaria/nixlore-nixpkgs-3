@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "josiah14" <josiah14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chromium dev 37.0.2054.3 crashes on print
-Date: Mon, 08 Dec 2014 10:25:36 +0000
-Message-ID: <3219.closed.1418034336@nixpkgs.nixlore.dev>
-In-Reply-To: <3219@nixpkgs.nixlore.dev>
-References: <3219@nixpkgs.nixlore.dev>
+Subject: Re: ghc-mod 4.0.2 or 4.1.3 not working within emacs (errors with vim)
+Date: Mon, 08 Dec 2014 17:46:08 +0000
+Message-ID: <3146.c66154739@nixpkgs.nixlore.dev>
+In-Reply-To: <3146@nixpkgs.nixlore.dev>
+References: <3146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3219
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3146#issuecomment-66154739
+X-GitHub-Login: josiah14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@benzrf This makes it sound like an issue with vimproc.  A ticket should probably be logged there rather than bugging people here who haven't much to do with that project besides their use of it.
