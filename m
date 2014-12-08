@@ -1,15 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add eid-mw: authenticate & sign with Belgian eID identity cards
-Date: Mon, 08 Dec 2014 15:40:54 +0000
-Message-ID: <5125.merged.1418053254@nixpkgs.nixlore.dev>
-In-Reply-To: <5125@nixpkgs.nixlore.dev>
-References: <5125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] GNOME 3.14
+Date: Mon, 08 Dec 2014 16:01:02 +0000
+Message-ID: <5192.c66136929@nixpkgs.nixlore.dev>
+In-Reply-To: <5192@nixpkgs.nixlore.dev>
+References: <5192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5125
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5192#issuecomment-66136929
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 24924e4fdfd9729097beae118aa33502fecaaf07.
+Rebased to new staging.
