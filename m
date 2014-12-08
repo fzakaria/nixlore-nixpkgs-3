@@ -1,15 +1,16 @@
-From: "aherrman" <aherrman@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: myEnvFun is broken
-Date: Mon, 08 Dec 2014 14:20:09 +0000
-Message-ID: <5111.c66121336@nixpkgs.nixlore.dev>
-In-Reply-To: <5111@nixpkgs.nixlore.dev>
-References: <5111@nixpkgs.nixlore.dev>
+Subject: Changelog for 14.12 release
+Date: Mon, 08 Dec 2014 15:34:17 +0000
+Message-ID: <5263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5111#issuecomment-66121336
-X-GitHub-Login: aherrman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5263
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think you meant @aherrmann
+Should go into https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-1412.xml
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/5263
