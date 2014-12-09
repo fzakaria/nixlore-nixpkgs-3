@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Added SoundTouch library
-Date: Tue, 09 Dec 2014 09:25:31 +0000
-Message-ID: <5269.c66255018@nixpkgs.nixlore.dev>
-In-Reply-To: <5269@nixpkgs.nixlore.dev>
-References: <5269@nixpkgs.nixlore.dev>
+Subject: Re: Changelog for 14.12 release
+Date: Tue, 09 Dec 2014 09:25:59 +0000
+Message-ID: <5263.c66255070@nixpkgs.nixlore.dev>
+In-Reply-To: <5263@nixpkgs.nixlore.dev>
+References: <5263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5269#issuecomment-66255018
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5263#issuecomment-66255070
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Travis passed. Thanks.
+VirtualBox bump needs `rm -rf /tmp.vbox*` to be ran
