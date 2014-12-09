@@ -1,15 +1,15 @@
-From: "prikhi" <prikhi@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dina-font: fix the installPhase
-Date: Tue, 09 Dec 2014 22:11:51 +0000
-Message-ID: <5268.c66367983@nixpkgs.nixlore.dev>
-In-Reply-To: <5268@nixpkgs.nixlore.dev>
-References: <5268@nixpkgs.nixlore.dev>
+Subject: Re: firefoxWrapper cannot download install_flash_player_11_linux.i386.tar.gz from any mirror
+Date: Tue, 09 Dec 2014 23:14:26 +0000
+Message-ID: <5275.c66376822@nixpkgs.nixlore.dev>
+In-Reply-To: <5275@nixpkgs.nixlore.dev>
+References: <5275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5268#issuecomment-66367983
-X-GitHub-Login: prikhi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5275#issuecomment-66376822
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was able to successfully install this through `environment.systemPackages`, I believe it is ready for merging.
+Please also report `nixos-version`
