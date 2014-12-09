@@ -1,15 +1,15 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "rushmorem" <rushmorem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Changelog for 14.12 release
-Date: Tue, 09 Dec 2014 10:00:43 +0000
-Message-ID: <5263.c66259080@nixpkgs.nixlore.dev>
-In-Reply-To: <5263@nixpkgs.nixlore.dev>
-References: <5263@nixpkgs.nixlore.dev>
+Subject: Re: ati_unfree doesn't support xorg-server 1.16
+Date: Tue, 09 Dec 2014 10:28:48 +0000
+Message-ID: <5266.c66262419@nixpkgs.nixlore.dev>
+In-Reply-To: <5266@nixpkgs.nixlore.dev>
+References: <5266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5263#issuecomment-66259080
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5266#issuecomment-66262419
+X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- To override the python packages available to a custom python you now use pkgs.pythonFull.buildEnv.override instead of pkgs.pythonFull.override.
+If I try any other driver that's not `ati_unfree` my machine can't even boot. How do I downgrade xorg-server or upgrade to fglrx beta?
