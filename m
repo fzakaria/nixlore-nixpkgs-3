@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "rushmorem" <rushmorem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Postgresql: multiple instances, OpenSSL, flexible configuration
-Date: Tue, 09 Dec 2014 12:26:23 +0000
-Message-ID: <5271.c66275139@nixpkgs.nixlore.dev>
-In-Reply-To: <5271@nixpkgs.nixlore.dev>
-References: <5271@nixpkgs.nixlore.dev>
+Subject: Re: ati_unfree doesn't support xorg-server 1.16
+Date: Tue, 09 Dec 2014 12:43:24 +0000
+Message-ID: <5266.c66277050@nixpkgs.nixlore.dev>
+In-Reply-To: <5266@nixpkgs.nixlore.dev>
+References: <5266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5271#issuecomment-66275139
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5266#issuecomment-66277050
+X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would prefer not to have two PostgreSQL modules. I would prefer changing the existing one to support multiple instances, e.g. by adding `services.postgresql.instances` and mapping `services.postgresql.*` to `services.postgresql.instances.default` if `services.postgresql.enable == true`.
+I'm rebuilding right now. Will let you know how it goes.
