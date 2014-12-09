@@ -1,27 +1,26 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "jgeerds" <jgeerds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Package for the Polari IRC app
-Date: Tue, 09 Dec 2014 17:01:57 +0000
-Message-ID: <5264.c66317057@nixpkgs.nixlore.dev>
-In-Reply-To: <5264@nixpkgs.nixlore.dev>
-References: <5264@nixpkgs.nixlore.dev>
+Subject: Re: ati_unfree doesn't support xorg-server 1.16
+Date: Tue, 09 Dec 2014 17:07:15 +0000
+Message-ID: <5266.c66318043@nixpkgs.nixlore.dev>
+In-Reply-To: <5266@nixpkgs.nixlore.dev>
+References: <5266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5264#issuecomment-66317057
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5266#issuecomment-66318043
+X-GitHub-Login: jgeerds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This new version adds the `XDG_DATA_DIRS` variable to the wrapper. It also packages telepathy_idle, an hidden dependency of polari. The new problem is:
-```
-$ ./result/bin/polari 
+@iElectric The new ATI driver doesn't work for me. I have to figure out whats wrong but I haven't much time today. Machine boots fine but `glxgears` throws this error:
 
-(polari:29369): Gdk-WARNING **: The GDK_NATIVE_WINDOWS environment variable is not supported in GTK3.
-See the documentation for gdk_window_ensure_native() on how to get native windows.
-
-(polari:29369): Gjs-WARNING **: JS ERROR: TelepathyGLib.Error: Protocol 'irc' not found on CM 'idle'
-ConnectionDetails<._createAccount/<@/nix/store/1vic5bv8ks1lznhqmwxkp4799gb2rw4n-polari-3.12.2/share/polari/js/connections.js:284
-start@/nix/store/1vic5bv8ks1lznhqmwxkp4799gb2rw4n-polari-3.12.2/share/polari/js/main.js:8
-@<command line>:1
 ```
-It looks like polari can't find telepathy_idle.
+$ glxgears 
+X Error of failed request:  BadRequest (invalid request code or no such operation)
+  Major opcode of failed request:  155 (GLX)
+  Minor opcode of failed request:  19 (X_GLXQueryServerString)
+  Serial number of failed request:  16
+  Current serial number in output stream:  16
+```
+
+performance is horrible, so I don't think the driver is actually running. Probably we've to fix the builder
