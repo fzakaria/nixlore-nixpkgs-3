@@ -1,16 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "ip1981" <ip1981@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: apparmor doesn't build
-Date: Tue, 09 Dec 2014 11:10:17 +0000
-Message-ID: <5270@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Postgresql: multiple instances, OpenSSL, flexible configuration
+Date: Tue, 09 Dec 2014 11:25:31 +0000
+Message-ID: <5271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5270
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5271
+X-GitHub-Login: ip1981
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thoughtpolice said he would take a look.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/5270
+GitHub: https://github.com/NixOS/nixpkgs/pull/5271
+base-commit: 637b4d76f7f9546de38107c9092be1cdc691398c
