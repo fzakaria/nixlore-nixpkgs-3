@@ -1,33 +1,29 @@
-From: "Trevor L. McDonell" <tmcdonell@cse.unsw.edu.au>
+From: "jgeerds" <jgeerds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Update c2hs to 0.20.1
-Date: Wed, 10 Dec 2014 21:05:00 +0000
-Message-ID: <5285.patch.01d274e7bd75@nixpkgs.nixlore.dev>
-In-Reply-To: <5285@nixpkgs.nixlore.dev>
-References: <5285@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ati-driver: Update to 4.12
+Date: Wed, 10 Dec 2014 21:08:54 +0000
+Message-ID: <5286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5285/commits/01d274e7bd75a485519d066ffd7bb0608e4344a4
-X-GitHub-Login: tmcdonell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5286
+X-GitHub-Login: jgeerds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/haskell/c2hs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Tested with a HD 7850 on a x86_64 system with the following kernels:
+- 3.12
+- 3.14
+- 3.16
+- 3.17
+- 3.18
 
-diff --git a/pkgs/development/tools/haskell/c2hs/default.nix b/pkgs/development/tools/haskell/c2hs/default.nix
-index fe8992e9989f..830283d6420a 100644
---- a/pkgs/development/tools/haskell/c2hs/default.nix
-+++ b/pkgs/development/tools/haskell/c2hs/default.nix
-@@ -6,8 +6,8 @@
- 
- cabal.mkDerivation (self: {
-   pname = "c2hs";
--  version = "0.19.1";
--  sha256 = "18vk4q43bn4n59mcjid382dlm113nwll94hsqhqvk52sp1jkmjn3";
-+  version = "0.20.1";
-+  sha256 = "1w2w9zxirzjd5lniwqakq59glgsh4mw3565x2l9qrin0bfjxkn3h";
-   isLibrary = false;
-   isExecutable = true;
-   buildDepends = [ dlist filepath languageC ];
+glxgears and minecraft works. The gentoo patch is no longer required. However, to support 3.17 (and 3.18) I added a small patch from arch linux.
+
+see also #5266
+
+@iElectric I think this should also be merged into 14.12 release branch, right?
+cc @MarcWeber @offlinehacker
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5286
+base-commit: 9768adaf1e91e223bf4f3b1a107463c758dff1c8
