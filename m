@@ -1,15 +1,17 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add ftop: show progress of open files and file systems
-Date: Wed, 10 Dec 2014 08:37:35 +0000
-Message-ID: <5278.c66419480@nixpkgs.nixlore.dev>
-In-Reply-To: <5278@nixpkgs.nixlore.dev>
-References: <5278@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ffmpeg: update from 2.4.4 to 2.5
+Date: Wed, 10 Dec 2014 09:08:21 +0000
+Message-ID: <5279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5278#issuecomment-66419480
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5279
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Travis passed. Thanks.
+Let's see what Travis has to say. I imagine quite a few things might not like this.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5279
+base-commit: 7080a9cae853bca5158c3fc2f551f793820b9d2e
