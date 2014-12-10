@@ -1,19 +1,15 @@
-From: "rzetterberg" <rzetterberg@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-shell: Can't find latest version of package even though nix-env does.
-Date: Wed, 10 Dec 2014 23:01:13 +0000
-Message-ID: <5289.c66540947@nixpkgs.nixlore.dev>
-In-Reply-To: <5289@nixpkgs.nixlore.dev>
-References: <5289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-c2hs: update to 0.20.1
+Date: Wed, 10 Dec 2014 23:06:23 +0000
+Message-ID: <5285.c66541611@nixpkgs.nixlore.dev>
+In-Reply-To: <5285@nixpkgs.nixlore.dev>
+References: <5285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5289#issuecomment-66540947
-X-GitHub-Login: rzetterberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5285#issuecomment-66541611
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wmertens Thanks for the quick reply! 
-
-Just tried running channel update as root and then rebuild switch, but I got the same problem.
-
-I looked at the list of channels as normal user and root. Under normal user I have one channel and that is the `nixpkgs http://nixos.org/channels/nixpkgs-unstable`. However when looking at the channel list as root I had both the `nixos` channel from install and the `nixpkgs` channel. Could that have something to do with it?
+Travis is unreliable; it doesn't mean much if it fails on a PR. :-(
