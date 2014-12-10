@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: check resumeDevice is absolute path and document
-Date: Wed, 10 Dec 2014 10:58:56 +0000
-Message-ID: <5280.c66435570@nixpkgs.nixlore.dev>
-In-Reply-To: <5280@nixpkgs.nixlore.dev>
-References: <5280@nixpkgs.nixlore.dev>
+Subject: Re: firefoxWrapper cannot download install_flash_player_11_linux.i386.tar.gz from any mirror
+Date: Wed, 10 Dec 2014 10:59:20 +0000
+Message-ID: <5275.c66435608@nixpkgs.nixlore.dev>
+In-Reply-To: <5275@nixpkgs.nixlore.dev>
+References: <5275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5280#issuecomment-66435570
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5275#issuecomment-66435608
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @abbradar
+@vcunat  TBH a lot of that went over my head, but now that I know where flash is downloaded, I think I can fix this myself. I'll probably do a PR later today.
