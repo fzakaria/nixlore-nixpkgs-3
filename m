@@ -1,68 +1,33 @@
 From: "Nicolas B. Pierron" <nicolas.b.pierron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/31] Firefox Sync Server: Create the private config file as non-world readable.
-Date: Thu, 11 Dec 2014 23:07:03 +0000
-Message-ID: <5301.patch.1a1fc1795751@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/31] Disable configparser backport on pypy.
+Date: Thu, 11 Dec 2014 23:07:04 +0000
+Message-ID: <5301.patch.28f4ef2a5fda@nixpkgs.nixlore.dev>
 In-Reply-To: <5301@nixpkgs.nixlore.dev>
 References: <5301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5301/commits/1a1fc17957516956949f019292b994aebfda6779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5301/commits/28f4ef2a5fda5d65e3567a0ab48ff17656cf9eac
 X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/firefox/sync-server.nix        | 20 ++++++++++---------
- 1 file changed, 11 insertions(+), 9 deletions(-)
+ pkgs/top-level/python-packages.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/nixos/modules/services/networking/firefox/sync-server.nix b/nixos/modules/services/networking/firefox/sync-server.nix
-index 0d2306c69949..b357eac98b91 100644
---- a/nixos/modules/services/networking/firefox/sync-server.nix
-+++ b/nixos/modules/services/networking/firefox/sync-server.nix
-@@ -4,10 +4,9 @@ with lib;
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3758c04f835d..294fe3f9e138 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1600,6 +1600,10 @@ let
+     name = "configparser-${version}";
+     version = "3.3.0r2";
  
- let
-   cfg = config.services.firefox.syncserver;
--  syncServerSecretFile = "/etc/firefox/syncserver-secret.ini";
-   syncServerIni = pkgs.writeText "syncserver.ini" ''
-     [DEFAULT]
--    overrides = ${cfg.privateConfig} ${syncServerSecretFile}
-+    overrides = ${cfg.privateConfig}
- 
-     [server:main]
-     use = egg:Paste#http
-@@ -100,12 +99,14 @@ in
-       };
- 
-       privateConfig = mkOption {
--        type = types.separatedString " ";
--        default = "";
-+        type = types.str;
-+        default = "/etc/firefox/syncserver-secret.ini";
-         description = ''
-           If defined, this file would be used to set all fields which were omitted in the
-           generated ini files used for configuring the syncserver.  This file is useful
--          for storing secrets, such as the syncserver.secret or the syncserver.sqluri
-+          for storing secrets, such as the syncserver.secret or the syncserver.sqluri.
++    # running install_egg_info
++    # error: [Errno 9] Bad file descriptor: '<stdout>'
++    disabled = isPyPy;
 +
-+          If this file does not exists, it would be created with a unique secret.
-         '';
-       };
-     };
-@@ -120,10 +121,11 @@ in
-       path = [ pkgs.pythonPackages.pasteScript pkgs.coreutils ];
-       environment.PYTHONPATH = "${pkgs.pythonPackages.syncserver}/lib/${pkgs.pythonPackages.python.libPrefix}/site-packages";
-       preStart = ''
--        if ! test -e ${syncServerSecretFile}; then
--          mkdir -p $(dirname ${syncServerSecretFile})
--          echo  > ${syncServerSecretFile} '[syncserver]'
--          echo >> ${syncServerSecretFile} "secret = $(head -c 20 /dev/urandom | sha1sum | tr -d ' -')"
-+        if ! test -e ${cfg.privateConfig}; then
-+          umask u=rwx,g=x,o=x
-+          mkdir -p $(dirname ${cfg.privateConfig})
-+          echo  > ${cfg.privateConfig} '[syncserver]'
-+          echo >> ${cfg.privateConfig} "secret = $(head -c 20 /dev/urandom | sha1sum | tr -d ' -')"
-         fi
-       '';
-       serviceConfig.ExecStart = "paster serve ${syncServerIni}";
+     src = pkgs.fetchurl {
+       url = "https://pypi.python.org/packages/source/c/configparser/${name}.tar.gz";
+       sha256 = "6a2318590dfc4013fc5bf53c2bec14a8cb455a232295eb282a13f94786c4b0b2";
