@@ -1,17 +1,18 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "ip1981" <ip1981@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Updated haskell-wreq to 0.3.0
-Date: Thu, 11 Dec 2014 13:13:20 +0000
-Message-ID: <5293.c66616861@nixpkgs.nixlore.dev>
-In-Reply-To: <5293@nixpkgs.nixlore.dev>
-References: <5293@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Patch concurrent-extra
+Date: Thu, 11 Dec 2014 13:21:47 +0000
+Message-ID: <5295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5293#issuecomment-66616861
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5295
+X-GitHub-Login: ip1981
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We don't want to keep multiple versions of the same package unless we absolutely have to. The way to deal with the current situation is to notify upstream and ask them to release an update for the packages blocking the wreq update.
+- it works with random > 1.1 just fine, and testFramework requires > 1.1
+- `block` is removed from Control.Exception
 
-If those maintainers don't respond, then we can try adding `jailbreak = true` to the offending packages to see whether they just build with the new wreq version.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5295
+base-commit: dfbb2b37b569be6ffe697573c002c42da28f72b2
