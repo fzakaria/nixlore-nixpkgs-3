@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ati-driver: Update to 4.12
-Date: Thu, 11 Dec 2014 12:53:54 +0000
-Message-ID: <5286.c66614809@nixpkgs.nixlore.dev>
-In-Reply-To: <5286@nixpkgs.nixlore.dev>
-References: <5286@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add python package mutag
+Date: Thu, 11 Dec 2014 13:04:12 +0000
+Message-ID: <5294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5286#issuecomment-66614809
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5294
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's merge this, 64bit support is better than none.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5294
+base-commit: 9ed097ab50201f75a6b81a3d0b5c74ad4b163f53
