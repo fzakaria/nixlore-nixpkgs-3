@@ -1,33 +1,15 @@
-From: "Nicolas B. Pierron" <nicolas.b.pierron@gmail.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/31] Disable configparser backport on pypy.
-Date: Thu, 11 Dec 2014 23:07:04 +0000
-Message-ID: <5301.patch.28f4ef2a5fda@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/31] Merge remote-tracking branch 'origin/master' into syncserver
+Date: Thu, 11 Dec 2014 23:07:05 +0000
+Message-ID: <5301.patch.42c3c205c4b0@nixpkgs.nixlore.dev>
 In-Reply-To: <5301@nixpkgs.nixlore.dev>
 References: <5301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5301/commits/28f4ef2a5fda5d65e3567a0ab48ff17656cf9eac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5301/commits/42c3c205c4b0047f7dd3e39b43f5e5bd0f0b9502
 X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3758c04f835d..294fe3f9e138 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1600,6 +1600,10 @@ let
-     name = "configparser-${version}";
-     version = "3.3.0r2";
- 
-+    # running install_egg_info
-+    # error: [Errno 9] Bad file descriptor: '<stdout>'
-+    disabled = isPyPy;
-+
-     src = pkgs.fetchurl {
-       url = "https://pypi.python.org/packages/source/c/configparser/${name}.tar.gz";
-       sha256 = "6a2318590dfc4013fc5bf53c2bec14a8cb455a232295eb282a13f94786c4b0b2";
+[nixlore: commit 42c3c205c4b0047f7dd3e39b43f5e5bd0f0b9502 is a merge and has no patch of its own.]
