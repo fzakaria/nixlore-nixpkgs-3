@@ -1,15 +1,19 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "bbarker" <bbarker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ati-driver: Update to 4.12
-Date: Thu, 11 Dec 2014 00:54:34 +0000
-Message-ID: <5286.c66552705@nixpkgs.nixlore.dev>
-In-Reply-To: <5286@nixpkgs.nixlore.dev>
-References: <5286@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] keeping gradle updated
+Date: Thu, 11 Dec 2014 03:25:06 +0000
+Message-ID: <5290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5286#issuecomment-66552705
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5290
+X-GitHub-Login: bbarker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@offlinehacker maybe?
+There is now a difference from 2.1 in terms of how JNI (native plugins) work, so we should try to stay current.
+
+As always, packages using older versions of gradle will work through gradle wrapper scripts.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5290
+base-commit: 27281f660c5f8ea589f13e5d40494228d174e79a
