@@ -1,45 +1,41 @@
-From: "Nicolas B. Pierron" <nicolas.b.pierron@gmail.com>
+From: =?utf-8?q?Alexis_M=C3=A9taireau?= <alexis@notmyidea.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/31] Add memcache 1.6.3
-Date: Thu, 11 Dec 2014 23:06:45 +0000
-Message-ID: <5301.patch.b8bb7e6db9b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/31] Add pyramid_hawkauth v 1.0
+Date: Thu, 11 Dec 2014 23:06:46 +0000
+Message-ID: <5301.patch.45a785201878@nixpkgs.nixlore.dev>
 In-Reply-To: <5301@nixpkgs.nixlore.dev>
 References: <5301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5301/commits/b8bb7e6db9b585e9a076d53a156dc31528ca5699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5301/commits/45a785201878a1ced795c58c6f0797902a9f7007
 X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ pkgs/top-level/python-packages.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6ded9f433708..e698d02da889 100644
+index e698d02da889..d799051a6e87 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9887,6 +9887,22 @@ let
+@@ -3022,6 +3022,18 @@ let
      };
    };
  
-+  umemcache = buildPythonPackage rec {
-+    name = "umemcache-${version}";
-+    version = "1.6.3";
-+
-+    src = pkgs.fetchurl {
-+      url = "https://pypi.python.org/packages/source/u/umemcache/${name}.zip";
-+      sha256 = "211031a03576b7796bf277dbc9c9e3e754ba066bbb7fb601ab5c6291b8ec1918";
++  pyramid_hawkauth = buildPythonPackage rec {
++    name = "pyramidhawkauth-${version}";
++    version = "0.1.0";
++    src = pkgs.fetchgit {
++      url = https://github.com/mozilla-services/pyramid_hawkauth.git;
++      rev = "refs/tags/v${version}";
++      sha256 = "1ic7xl72qnz382xaqhcy9ql17gx7pxbs78znp8xr66sp3dcx2s3c";
 +    };
 +
-+    meta = {
-+      description = "Ultra fast memcache client written in highly optimized C++ with Python bindings";
-+      homepage = https://github.com/esnme/ultramemcache;
-+      license = licenses.bsdOriginal;
-+    };
++    propagatedBuildInputs = with self; [ pyramid hawkauthlib tokenlib webtest ];
 +  };
 +
-   unittest2 = buildPythonPackage rec {
-     version = "0.5.1";
-     name = "unittest2-${version}";
+   radicale = buildPythonPackage rec {
+     name = "radicale-${version}";
+     namePrefix = "";
