@@ -1,51 +1,45 @@
 From: "Nicolas B. Pierron" <nicolas.b.pierron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/31] Add tokenserver 1.2.11
-Date: Thu, 11 Dec 2014 23:06:44 +0000
-Message-ID: <5301.patch.5f488a16ffa4@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/31] Add memcache 1.6.3
+Date: Thu, 11 Dec 2014 23:06:45 +0000
+Message-ID: <5301.patch.b8bb7e6db9b5@nixpkgs.nixlore.dev>
 In-Reply-To: <5301@nixpkgs.nixlore.dev>
 References: <5301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5301/commits/5f488a16ffa40171e7b3e5526e986504a8fc0014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5301/commits/b8bb7e6db9b585e9a076d53a156dc31528ca5699
 X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 22 ++++++++++++++++++++++
- 1 file changed, 22 insertions(+)
+ pkgs/top-level/python-packages.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2c37db40ea69..6ded9f433708 100644
+index 6ded9f433708..e698d02da889 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11184,6 +11184,28 @@ let
-     doCheck = false;
+@@ -9887,6 +9887,22 @@ let
+     };
    };
  
-+  tokenserver = buildPythonPackage rec {
-+    name = "tokenserver-${version}";
-+    version = "1.2.11";
++  umemcache = buildPythonPackage rec {
++    name = "umemcache-${version}";
++    version = "1.6.3";
 +
-+    src = pkgs.fetchgit {
-+      url = https://github.com/mozilla-services/tokenserver.git;
-+      rev = "refs/tags/${version}";
-+      sha256 = "1pjrw7xhhqx7h4s08h1lsaa499r2ymc41zdknjimn6zlqdjdk1fb";
++    src = pkgs.fetchurl {
++      url = "https://pypi.python.org/packages/source/u/umemcache/${name}.zip";
++      sha256 = "211031a03576b7796bf277dbc9c9e3e754ba066bbb7fb601ab5c6291b8ec1918";
 +    };
-+
-+    doCheck = false;
-+    propagatedBuildInputs = with self; [ cornice mozsvc pybrowserid ];
-+
-+    patchPhase = ''
-+      sed -i "s|'testfixtures'||" setup.py
-+    '';
 +
 +    meta = {
-+      maintainers = [ ];
-+      platforms = stdenv.lib.platforms.all;
++      description = "Ultra fast memcache client written in highly optimized C++ with Python bindings";
++      homepage = https://github.com/esnme/ultramemcache;
++      license = licenses.bsdOriginal;
 +    };
 +  };
- 
-   tissue = buildPythonPackage rec {
-     name = "tissue-0.9.2";
++
+   unittest2 = buildPythonPackage rec {
+     version = "0.5.1";
+     name = "unittest2-${version}";
