@@ -1,15 +1,15 @@
-From: "jgeerds" <jgeerds@users.noreply.github.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] Add Firefox Sync service
-Date: Thu, 11 Dec 2014 23:10:03 +0000
-Message-ID: <5301.c66706344@nixpkgs.nixlore.dev>
-In-Reply-To: <5301@nixpkgs.nixlore.dev>
-References: <5301@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] virtualbox: Unbreak the nixos module.
+Date: Thu, 11 Dec 2014 23:18:16 +0000
+Message-ID: <5302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5301#issuecomment-66706344
-X-GitHub-Login: jgeerds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5302
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome! :beer: Tests would be nice too
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5302
+base-commit: 8b512261be9cfbbdc8a55f0a10efc1c83502222c
