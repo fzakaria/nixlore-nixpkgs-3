@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-c2hs: update to 0.20.1
-Date: Wed, 10 Dec 2014 23:06:35 +0000
-Message-ID: <5285.merged.1418252795@nixpkgs.nixlore.dev>
-In-Reply-To: <5285@nixpkgs.nixlore.dev>
-References: <5285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ati-driver: Update to 4.12
+Date: Thu, 11 Dec 2014 00:54:34 +0000
+Message-ID: <5286.c66552705@nixpkgs.nixlore.dev>
+In-Reply-To: <5286@nixpkgs.nixlore.dev>
+References: <5286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5285
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5286#issuecomment-66552705
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb6279974a523ebef11b43904a5b81f1a11ba5de.
+@offlinehacker maybe?
