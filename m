@@ -1,15 +1,17 @@
-From: "bflyblue" <bflyblue@users.noreply.github.com>
+From: "michelk" <michelk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Updated haskell-wreq to 0.3.0
-Date: Thu, 11 Dec 2014 13:37:47 +0000
-Message-ID: <5293.c66619492@nixpkgs.nixlore.dev>
-In-Reply-To: <5293@nixpkgs.nixlore.dev>
-References: <5293@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gdal: update to 1.11.1 and compiling with proj
+Date: Thu, 11 Dec 2014 14:18:22 +0000
+Message-ID: <5296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5293#issuecomment-66619492
-X-GitHub-Login: bflyblue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5296
+X-GitHub-Login: michelk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Grep also tells me ekg-bosun is the only package to depend on wreq. I've tested it with 0.3.0 and sent a pull request upstream to the maintainer (ocharles).
+proj is needed by ogr2ogr to convert in between coordinate systems
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5296
+base-commit: 604ab0387a82a6734da431120200fa07df37d13f
