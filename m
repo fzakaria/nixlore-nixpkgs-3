@@ -1,20 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Gnat does not compile
-Date: Fri, 12 Dec 2014 09:57:26 +0000
-Message-ID: <5307@nixpkgs.nixlore.dev>
+Subject: Re: "virtualbox: Enable hardening by default" breaks VirtualBox
+Date: Fri, 12 Dec 2014 10:10:56 +0000
+Message-ID: <5283.closed.1418379056@nixpkgs.nixlore.dev>
+In-Reply-To: <5283@nixpkgs.nixlore.dev>
+References: <5283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5307
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5283
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Being gnat part of the gcc collection, I think it's important to have it in 14.12. Build failure here: http://hydra.nixos.org/build/16945069
-
-Checking the config.log I see: `cc1: error: unrecognized command line option "-Wno-builtin-macro-redefined"`
-
-I believe that this gnat version requires a more recent gcc for bootstrap, cc @edolstra @iElectric
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/5307
+Closed.
