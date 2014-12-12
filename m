@@ -1,15 +1,15 @@
-From: "jgeerds" <jgeerds@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [ATI] X11 broken: display sleeps and won't wake
-Date: Fri, 12 Dec 2014 23:43:01 +0000
-Message-ID: <5101.c66852487@nixpkgs.nixlore.dev>
-In-Reply-To: <5101@nixpkgs.nixlore.dev>
-References: <5101@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xca: not broken anymore
+Date: Fri, 12 Dec 2014 23:57:53 +0000
+Message-ID: <5319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5101#issuecomment-66852487
-X-GitHub-Login: jgeerds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5319
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@offlinehacker Did it ever work with NixOS or other distributions?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5319
+base-commit: d8ee91cb54c267a5a119d59746e80ca61015775e
