@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "jkarni" <jkarni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [14.12] nixos: move kubernetes & fleet to services/cluster
-Date: Fri, 12 Dec 2014 14:37:16 +0000
-Message-ID: <5310.merged.1418395036@nixpkgs.nixlore.dev>
-In-Reply-To: <5310@nixpkgs.nixlore.dev>
-References: <5310@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update servant packages to 0.2
+Date: Fri, 12 Dec 2014 15:03:50 +0000
+Message-ID: <5311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5310
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5311
+X-GitHub-Login: jkarni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-14.12 as 6c406b9425433967be71e3fa226880c1f53a185f.
+I'm not quite sure what the deprecation policy for nix is, but servant has had a new release (0.2) which is incompatible with previous helper packages, and adds some new ones instead.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5311
+base-commit: e3b84d8dfc8af18e0eb507d13084f9ef4db0965f
