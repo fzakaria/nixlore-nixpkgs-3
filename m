@@ -1,14 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Broadcom drivers do not build on 3.18
-Date: Fri, 12 Dec 2014 18:55:30 +0000
-Message-ID: <5315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [14.12] nixos: Add gitlab and gitlab-shell
+Date: Fri, 12 Dec 2014 18:56:44 +0000
+Message-ID: <5314.c66817606@nixpkgs.nixlore.dev>
+In-Reply-To: <5314@nixpkgs.nixlore.dev>
+References: <5314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5315
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5314#issuecomment-66817606
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/5315
+Sure, it's just new files.
