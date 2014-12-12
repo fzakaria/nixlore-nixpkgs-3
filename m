@@ -1,15 +1,15 @@
 From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [14.12] Containers fixes
-Date: Fri, 12 Dec 2014 17:49:17 +0000
-Message-ID: <5309.c66807982@nixpkgs.nixlore.dev>
-In-Reply-To: <5309@nixpkgs.nixlore.dev>
-References: <5309@nixpkgs.nixlore.dev>
+Subject: Re: [ATI] X11 broken: display sleeps and won't wake
+Date: Fri, 12 Dec 2014 18:06:38 +0000
+Message-ID: <5101.c66810281@nixpkgs.nixlore.dev>
+In-Reply-To: <5101@nixpkgs.nixlore.dev>
+References: <5101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5309#issuecomment-66807982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5101#issuecomment-66810281
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's 2 days until the release, please test this ASAP if we want to get it in :)
+Yeah. @falsifian could you try using `ati_unfree` with latest master? Then we can tackle `ati` driver.
