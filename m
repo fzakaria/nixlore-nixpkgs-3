@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Patch concurrent-extra
-Date: Fri, 12 Dec 2014 09:15:58 +0000
-Message-ID: <5295.c66748601@nixpkgs.nixlore.dev>
-In-Reply-To: <5295@nixpkgs.nixlore.dev>
-References: <5295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] Add Firefox Sync service
+Date: Fri, 12 Dec 2014 09:17:44 +0000
+Message-ID: <5301.c66748778@nixpkgs.nixlore.dev>
+In-Reply-To: <5301@nixpkgs.nixlore.dev>
+References: <5301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5295#issuecomment-66748601
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5301#issuecomment-66748778
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Test builds of 6fe436d are running.
+Travis doesn't pass. I think those python packages are not supported for python 3.
