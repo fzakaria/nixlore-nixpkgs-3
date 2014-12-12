@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "rickynils" <rickynils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openjdk: Read SSL truststore from JAVAX_NET_SSL_TRUSTSTORE
-Date: Thu, 11 Dec 2014 23:47:26 +0000
-Message-ID: <5282.c66710352@nixpkgs.nixlore.dev>
+Date: Fri, 12 Dec 2014 00:21:23 +0000
+Message-ID: <5282.c66713673@nixpkgs.nixlore.dev>
 In-Reply-To: <5282@nixpkgs.nixlore.dev>
 References: <5282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5282#issuecomment-66710352
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5282#issuecomment-66713673
+X-GitHub-Login: rickynils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Minor nit: the documentation that you wrote into the pull request should probably be part of the commit message itself, so that people looking at the git log can see it.
+Commit message updated with more details.
