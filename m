@@ -1,17 +1,17 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "teh" <teh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add the Profile Sync Daemon Package & NixOS Module
-Date: Sat, 13 Dec 2014 12:25:23 +0000
-Message-ID: <5316.c66874817@nixpkgs.nixlore.dev>
-In-Reply-To: <5316@nixpkgs.nixlore.dev>
-References: <5316@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add hyperdex.
+Date: Sat, 13 Dec 2014 12:36:28 +0000
+Message-ID: <5320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5316#issuecomment-66874817
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5320
+X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think putting it under `nixos/modules/services/desktop` would be a better fit?
+It might make sense to pull out replicant into its own top-level package because it can be used as a stand-alone server but then I have to move libe, ibpo6, etc., too and it's not clear how useful those are in isolation.
 
-Please make changes as you see fit and squash, then I'll merge.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5320
+base-commit: 604ab0387a82a6734da431120200fa07df37d13f
