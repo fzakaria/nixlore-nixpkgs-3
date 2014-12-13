@@ -1,17 +1,15 @@
-From: "prikhi" <prikhi@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add the Profile Sync Daemon Package & NixOS Module
-Date: Sat, 13 Dec 2014 13:18:48 +0000
-Message-ID: <5316.c66876048@nixpkgs.nixlore.dev>
-In-Reply-To: <5316@nixpkgs.nixlore.dev>
-References: <5316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Create service abstraction layer (proposal, prototype)
+Date: Sat, 13 Dec 2014 13:50:08 +0000
+Message-ID: <5246.c66876848@nixpkgs.nixlore.dev>
+In-Reply-To: <5246@nixpkgs.nixlore.dev>
+References: <5246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5316#issuecomment-66876048
-X-GitHub-Login: prikhi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5246#issuecomment-66876848
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the feedback, will make changes and push a new version.
-
-Also I forgot to ask, is it safe to assume /run is mounted as a tmpfs? It was on my VM, but I don't want to make any assumptions
+Also, I think this is the best time for thinking about multiple-instances of services? Instead of having `services.mongodb` have `services.mongodb.<instance>`, where the default one is `services.mongodb.default`.
