@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] Add gitlab and gitlab-shell.
-Date: Fri, 12 Dec 2014 17:05:38 +0000
-Message-ID: <4796.closed.1418403938@nixpkgs.nixlore.dev>
+Date: Sat, 13 Dec 2014 14:00:20 +0000
+Message-ID: <4796.c66877148@nixpkgs.nixlore.dev>
 In-Reply-To: <4796@nixpkgs.nixlore.dev>
 References: <4796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4796
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4796#issuecomment-66877148
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Fails to build on i686: http://hydra.nixos.org/build/17868922
