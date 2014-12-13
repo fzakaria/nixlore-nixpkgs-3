@@ -1,15 +1,15 @@
-From: "prikhi" <prikhi@users.noreply.github.com>
+From: "teh" <teh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add the Profile Sync Daemon Package & NixOS Module
-Date: Sat, 13 Dec 2014 14:20:33 +0000
-Message-ID: <5316.c66877779@nixpkgs.nixlore.dev>
-In-Reply-To: <5316@nixpkgs.nixlore.dev>
-References: <5316@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add pycosat.
+Date: Sat, 13 Dec 2014 14:53:47 +0000
+Message-ID: <5321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5316#issuecomment-66877779
-X-GitHub-Login: prikhi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5321
+X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated w/ timer option, /bin instead of /usr/bin, module recategorization and config generation refactoring
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5321
+base-commit: 707ee5e0ec048800ba07e89acd3f7ed15e8f04ab
