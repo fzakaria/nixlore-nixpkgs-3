@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] j: Fix building libj.so
-Date: Sat, 13 Dec 2014 07:49:30 +0000
-Message-ID: <5288.merged.1418456970@nixpkgs.nixlore.dev>
-In-Reply-To: <5288@nixpkgs.nixlore.dev>
-References: <5288@nixpkgs.nixlore.dev>
+Subject: Re: "virtualbox: Enable hardening by default" breaks VirtualBox
+Date: Sat, 13 Dec 2014 07:53:49 +0000
+Message-ID: <5283.c66868869@nixpkgs.nixlore.dev>
+In-Reply-To: <5283@nixpkgs.nixlore.dev>
+References: <5283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5288
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5283#issuecomment-66868869
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fbceebd868dbb621d138320f81945222748d78ce.
+FTR my issue was due to some permissions going wrong on /tmp/.vbox-$USER-ipc in case anyone wonders in the future. Removing the file made the problem fix itself.
+
+And pushed fix works for the issue at hand too ;)
