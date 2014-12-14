@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Create service abstraction layer (proposal, prototype)
-Date: Sun, 14 Dec 2014 22:44:00 +0000
-Message-ID: <5246.c66933723@nixpkgs.nixlore.dev>
-In-Reply-To: <5246@nixpkgs.nixlore.dev>
-References: <5246@nixpkgs.nixlore.dev>
+Subject: Re: nixos-option: stack overflow (likely due to infinite loop)
+Date: Sun, 14 Dec 2014 23:01:22 +0000
+Message-ID: <5243.c66934392@nixpkgs.nixlore.dev>
+In-Reply-To: <5243@nixpkgs.nixlore.dev>
+References: <5243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5246#issuecomment-66933723
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5243#issuecomment-66934392
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lethalman can you explain multiple-instances of services in more detail?
+@rzetterberg , Thanks for opening an issue and providing a test case.  I will see what I can do.
