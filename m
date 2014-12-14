@@ -1,18 +1,15 @@
-From: "manpages" <manpages@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Pavucontrol doesn't render icons
-Date: Sun, 14 Dec 2014 12:58:46 +0000
-Message-ID: <5330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] if users.mutableUsers is false, require root password to be set
+Date: Sun, 14 Dec 2014 13:15:29 +0000
+Message-ID: <5329.c66912889@nixpkgs.nixlore.dev>
+In-Reply-To: <5329@nixpkgs.nixlore.dev>
+References: <5329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5330
-X-GitHub-Login: manpages
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5329#issuecomment-66912889
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here is result of `λ cat /tmp/pavucontrol.strace  | grep icons` —
-https://gist.github.com/anonymous/9c7fb1ef9ed106ea0864#file-pavucontrol-no-icons-strace-L35
-I'll try to do something about it when I have time but it'll most likely be next year, so please go ahead and fix it if you have time for minor issues.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/5330
+@iElectric what if one does not want to put the hashed password in the nix store? Not possible with `mutableUsers = false` ?
