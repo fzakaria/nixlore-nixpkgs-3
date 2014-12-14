@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add the Wyrd Front-End for Remind
-Date: Sun, 14 Dec 2014 10:31:46 +0000
-Message-ID: <5324.merged.1418553106@nixpkgs.nixlore.dev>
-In-Reply-To: <5324@nixpkgs.nixlore.dev>
-References: <5324@nixpkgs.nixlore.dev>
+Subject: Re: KDE and PulseAudio Not Working
+Date: Sun, 14 Dec 2014 11:25:09 +0000
+Message-ID: <5180.c66909959@nixpkgs.nixlore.dev>
+In-Reply-To: <5180@nixpkgs.nixlore.dev>
+References: <5180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5324
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5180#issuecomment-66909959
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 60d3660f71ac8418d7fb7820795f03f8b2c9775a.
+Any takers?
