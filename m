@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitlab: fix i686-linux build and module
-Date: Sun, 14 Dec 2014 08:48:44 +0000
-Message-ID: <5323.merged.1418546924@nixpkgs.nixlore.dev>
-In-Reply-To: <5323@nixpkgs.nixlore.dev>
-References: <5323@nixpkgs.nixlore.dev>
+Subject: Re: Broadcom drivers do not build on 3.18
+Date: Sun, 14 Dec 2014 09:53:31 +0000
+Message-ID: <5315.closed.1418550811@nixpkgs.nixlore.dev>
+In-Reply-To: <5315@nixpkgs.nixlore.dev>
+References: <5315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5323
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5315
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba5fad6dfaeea257ed06a0f30ad6dcd39654e6f9.
+Closed.
