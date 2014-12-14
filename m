@@ -1,15 +1,17 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] if users.mutableUsers is false, require root password to be set
-Date: Sun, 14 Dec 2014 22:07:36 +0000
-Message-ID: <5329.c66932223@nixpkgs.nixlore.dev>
-In-Reply-To: <5329@nixpkgs.nixlore.dev>
-References: <5329@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Bumped PHPStorm to 8.0.2
+Date: Sun, 14 Dec 2014 22:26:05 +0000
+Message-ID: <5336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5329#issuecomment-66932223
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5336
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But it shouldn't be necessary to have a root password at all. For instance, you can have a locked root account and only do root stuff via sudo.
+- also removed fsnotifier from global bin to prevent colisions when multiple Jetbrains IDEs are installed
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5336
+base-commit: 934afff8fbc388253fd09a3714b273296c519b73
