@@ -1,45 +1,39 @@
-From: "Stewart Mackenzie" <setori88@gmail.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libcouchbase version bump from 2.4.1 -> 2.4.4
-Date: Mon, 15 Dec 2014 06:02:21 +0000
-Message-ID: <5339.patch.5175d04977ec@nixpkgs.nixlore.dev>
-In-Reply-To: <5339@nixpkgs.nixlore.dev>
-References: <5339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Create service abstraction layer (proposal, prototype)
+Date: Mon, 15 Dec 2014 07:03:42 +0000
+Message-ID: <5246.c66956420@nixpkgs.nixlore.dev>
+In-Reply-To: <5246@nixpkgs.nixlore.dev>
+References: <5246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5339/commits/5175d04977ecdf7dd12c51cf24f2564301b03e9a
-X-GitHub-Login: sjmackenzie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5246#issuecomment-66956420
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libcouchbase/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+> The one defined in "sal" contains most of the logic for starting a service, but none of the logic for making it secure when we are capable of expressing the need of a new user associated with the service.  The user name is not always something which appear last in a configuration, and as such I do not think it should be a second citizen option.
 
-diff --git a/pkgs/development/libraries/libcouchbase/default.nix b/pkgs/development/libraries/libcouchbase/default.nix
-index a29107c38967..841edd3dff61 100644
---- a/pkgs/development/libraries/libcouchbase/default.nix
-+++ b/pkgs/development/libraries/libcouchbase/default.nix
-@@ -2,11 +2,11 @@
- pkgconfig, perl, git, libevent, openssl}:
- 
- stdenv.mkDerivation {
--  name = "libcouchbase-2.4.1";
-+  name = "libcouchbase-2.4.4";
-   src = fetchgit {
-     url = "https://github.com/couchbase/libcouchbase.git";
--    rev = "bd3a20f9e18a69dca199134956fd4ad3e1b80ca8";
--    sha256 = "0gimvfxvbmhm6zy4vgs2630ygilhryxl8apfmv3iqs23pafwzm8r";
-+    rev = "4410eebcd813844b6cd6f9c7eeb4ab3dfa2ab8ac";
-+    sha256 = "02lzv5l6fvnqr2l9bqfha0pzkzlzjfddn3w5zcbjz36kw4p2p4h9";
-     leaveDotGit = true;
-   };
- 
-@@ -24,6 +24,5 @@ stdenv.mkDerivation {
-     homepage = "https://github.com/couchbase/libcouchbase";
-     license = stdenv.lib.licenses.asl20;
-     platforms = stdenv.lib.platforms.unix;
--
-   };
- }
-\ No newline at end of file
+About user name being second class citizen: in a sense, it is a second
+class citizen. It is not something to be reasonably used on all systems.
+
+Maybe this could be handled less radically, but the distinction is
+there.
+
+> The other part are the systemd option definitions, why do they have to be out-side the first MongoDB module? I guess I should put mock-up system as part of the module logic … and not as part of any mock-up module.
+
+Well, there will always be modules that can be made to work only inside
+NixOS-on-SystemD (most of them are not strictly service modules, but 
+still currently implemented as SystemD units).
+
+Either these have to be made pseudo-SAL-services with little plans for
+portability and some extra effort to access unportable features in a SAL
+compatible way (we need to make it easier to use portable features than
+unportable ones for normal services, so access to unportable features
+has to come as an afterthought),
+
+Or NixOS will have its own service list with some of the services being
+explicitly wrapped from SAL.
+
+(I currently care only about SAL and don't care for NixOS-with-SystemD
+anymore, so I have no idea which option is better)
