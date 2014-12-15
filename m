@@ -1,62 +1,60 @@
 From: "Pavan Rikhi" <pavan.rikhi+agit@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] python html5lib: v0.95 -> v0.999
-Date: Mon, 15 Dec 2014 09:13:14 +0000
-Message-ID: <5341.patch.9b034c96c3a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] python bleach: add expression
+Date: Mon, 15 Dec 2014 09:13:15 +0000
+Message-ID: <5341.patch.9c811b5afd18@nixpkgs.nixlore.dev>
 In-Reply-To: <5341@nixpkgs.nixlore.dev>
 References: <5341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5341/commits/9b034c96c3a26e23a29942bfdb5c95fac0c68b65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5341/commits/9c811b5afd18390df37ada0197be2911a5198634
 X-GitHub-Login: prikhi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 28 +++++++++++++++++++++-------
- 1 file changed, 21 insertions(+), 7 deletions(-)
+ pkgs/top-level/python-packages.nix | 31 ++++++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2be717594155..d9cc0d386ea5 100644
+index d9cc0d386ea5..7248e39f9e73 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4733,18 +4733,32 @@ let
- 
- 
-   html5lib = buildPythonPackage (rec {
--    name = "html5lib-0.95";
-+    version = "0.999";
-+    name = "html5lib-${version}";
- 
-     src = pkgs.fetchurl {
--      url = "http://pypi.python.org/packages/source/h/html5lib/${name}.tar.gz";
--      md5 = "fe607f9917d81763e842f818f23464ee";
-+      url = "http://github.com/html5lib/html5lib-python/archive/${version}.tar.gz";
-+      sha256 = "1kxl36p0csssaf37zbbc9p4h8l1s7yb1qnfv3d4nixplvrxqkybp";
+@@ -972,6 +972,37 @@ let
      };
+   };
  
--    meta = {
--      homepage = http://code.google.com/p/html5lib/;
-+    buildInputs = with self; [ nose flake8 ];
-+    propagatedBuildInputs = with self; [
-+      six
-+    ] ++ optionals isPy26 [ ordereddict ];
++  bleach = buildPythonPackage rec {
++    version = "v1.4";
++    name = "bleach-${version}";
 +
-+    checkPhase = "nosetests";
++    src = pkgs.fetchurl {
++      url = "http://github.com/jsocol/bleach/archive/${version}.tar.gz";
++      sha256 = "19v0zhvchz89w179rwkc4ah3cj2gbcng9alwa2yla89691g8b0b0";
++    };
++
++    propagatedBuildInputs = with self; [ six html5lib ];
 +
 +    meta = with stdenv.lib; {
-+      homepage = https://github.com/html5lib/html5lib-python;
-+      downloadPage = https://github.com/html5lib/html5lib-python/releases;
-       description = "HTML parser based on WHAT-WG HTML5 specification";
--      license = stdenv.lib.licenses.mit;
--      maintainers = [ stdenv.lib.maintainers.iElectric ];
++      description = "An easy, HTML5, whitelisting HTML sanitizer.";
 +      longDescription = ''
-+        html5lib is a pure-python library for parsing HTML. It is designed to
-+        conform to the WHATWG HTML specification, as is implemented by all
-+        major web browsers.
++        Bleach is an HTML sanitizing library that escapes or strips markup and
++        attributes based on a white list. Bleach can also linkify text safely,
++        applying filters that Django's urlize filter cannot, and optionally
++        setting rel attributes, even on links already in the text.
++
++        Bleach is intended for sanitizing text from untrusted sources. If you
++        find yourself jumping through hoops to allow your site administrators
++        to do lots of things, you're probably outside the use cases. Either
++        trust those users, or don't.
 +      '';
-+      license = licenses.mit;
-+      maintainers = with maintainers; [ iElectric prikhi ];
-     };
-   });
++      homepage = https://github.com/jsocol/bleach;
++      downloadPage = https://github.com/jsocol/bleach/releases;
++      license = licenses.asl20;
++      maintainers = with maintainers; [ prikhi ];
++      platforms = platforms.linux;
++    };
++  };
  
+   blinker = buildPythonPackage rec {
+     name = "blinker-${version}";
