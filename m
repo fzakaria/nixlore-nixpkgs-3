@@ -1,62 +1,62 @@
 From: "Pavan Rikhi" <pavan.rikhi+agit@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] python future: add expression
-Date: Mon, 15 Dec 2014 09:13:13 +0000
-Message-ID: <5341.patch.f397b00f005e@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] python html5lib: v0.95 -> v0.999
+Date: Mon, 15 Dec 2014 09:13:14 +0000
+Message-ID: <5341.patch.9b034c96c3a2@nixpkgs.nixlore.dev>
 In-Reply-To: <5341@nixpkgs.nixlore.dev>
 References: <5341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5341/commits/f397b00f005ea0f46b0640ba373e17ac5f29ff51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5341/commits/9b034c96c3a26e23a29942bfdb5c95fac0c68b65
 X-GitHub-Login: prikhi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 33 ++++++++++++++++++++++++++++++
- 1 file changed, 33 insertions(+)
+ pkgs/top-level/python-packages.nix | 28 +++++++++++++++++++++-------
+ 1 file changed, 21 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ce1829fc62bd..2be717594155 100644
+index 2be717594155..d9cc0d386ea5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4284,6 +4284,39 @@ let
-     };
-   });
+@@ -4733,18 +4733,32 @@ let
  
-+  future = buildPythonPackage rec {
-+    version = "v0.14.3";
-+    name = "future-${version}";
+ 
+   html5lib = buildPythonPackage (rec {
+-    name = "html5lib-0.95";
++    version = "0.999";
++    name = "html5lib-${version}";
+ 
+     src = pkgs.fetchurl {
+-      url = "http://pypi.python.org/packages/source/h/html5lib/${name}.tar.gz";
+-      md5 = "fe607f9917d81763e842f818f23464ee";
++      url = "http://github.com/html5lib/html5lib-python/archive/${version}.tar.gz";
++      sha256 = "1kxl36p0csssaf37zbbc9p4h8l1s7yb1qnfv3d4nixplvrxqkybp";
+     };
+ 
+-    meta = {
+-      homepage = http://code.google.com/p/html5lib/;
++    buildInputs = with self; [ nose flake8 ];
++    propagatedBuildInputs = with self; [
++      six
++    ] ++ optionals isPy26 [ ordereddict ];
 +
-+    src = pkgs.fetchurl {
-+      url = "http://github.com/PythonCharmers/python-future/archive/${version}.tar.gz";
-+      sha256 = "0hgp9kq7h4ipw8ax5xvvkyh3bkqw361d3rndvb9xix01h9j9mi3p";
-+    };
-+
-+    propagatedBuildInputs = with self; optionals isPy26 [ importlib argparse ];
-+    doCheck = false;
++    checkPhase = "nosetests";
 +
 +    meta = with stdenv.lib; {
-+      description = "Clean single-source support for Python 3 and 2";
++      homepage = https://github.com/html5lib/html5lib-python;
++      downloadPage = https://github.com/html5lib/html5lib-python/releases;
+       description = "HTML parser based on WHAT-WG HTML5 specification";
+-      license = stdenv.lib.licenses.mit;
+-      maintainers = [ stdenv.lib.maintainers.iElectric ];
 +      longDescription = ''
-+        python-future is the missing compatibility layer between Python 2 and
-+        Python 3. It allows you to use a single, clean Python 3.x-compatible
-+        codebase to support both Python 2 and Python 3 with minimal overhead.
-+
-+        It provides future and past packages with backports and forward ports
-+        of features from Python 3 and 2. It also comes with futurize and
-+        pasteurize, customized 2to3-based scripts that helps you to convert
-+        either Py2 or Py3 code easily to support both Python 2 and 3 in a
-+        single clean Py3-style codebase, module by module.
++        html5lib is a pure-python library for parsing HTML. It is designed to
++        conform to the WHATWG HTML specification, as is implemented by all
++        major web browsers.
 +      '';
-+      homepage = https://python-future.org;
-+      downloadPage = https://github.com/PythonCharmers/python-future/releases;
 +      license = licenses.mit;
-+      maintainers = with maintainers; [ prikhi ];
-+      platforms = platforms.linux;
-+    };
-+  };
-+
-   futures = buildPythonPackage rec {
-     name = "futures-2.1.6";
++      maintainers = with maintainers; [ iElectric prikhi ];
+     };
+   });
  
