@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdal: update to 1.11.1 and compiling with proj
-Date: Mon, 15 Dec 2014 12:36:32 +0000
-Message-ID: <5296.merged.1418646992@nixpkgs.nixlore.dev>
-In-Reply-To: <5296@nixpkgs.nixlore.dev>
-References: <5296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed: add development version
+Date: Mon, 15 Dec 2014 13:11:21 +0000
+Message-ID: <5342.c66991821@nixpkgs.nixlore.dev>
+In-Reply-To: <5342@nixpkgs.nixlore.dev>
+References: <5342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5296
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5342#issuecomment-66991821
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fed9a36f74d622f625ae097fa5611f30ed83074f.
+It is Nixpkgs policy not to include prerelease/development versions unless there is a really good reason (like upstream not make stable releases anymore). Is that the case here?
+
+Also, `dev` is not a valid version string (versions have to start with a digit).
