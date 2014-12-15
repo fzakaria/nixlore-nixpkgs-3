@@ -1,15 +1,17 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "amandasystems" <amandasystems@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: terminus_font is not in fontcache
-Date: Mon, 15 Dec 2014 15:19:30 +0000
-Message-ID: <5340.closed.1418656770@nixpkgs.nixlore.dev>
-In-Reply-To: <5340@nixpkgs.nixlore.dev>
-References: <5340@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update syncthing to latest version (0.10.11) and disable tests.
+Date: Mon, 15 Dec 2014 15:22:49 +0000
+Message-ID: <5344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5340
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5344
+X-GitHub-Login: amandasystems
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Also, switched to track the master Github repo, please change if appropriate. All unit tests pass, except "predictable random", which for some reason fails.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5344
+base-commit: 0d3a229baad71be1d700478a424312005f85a5ca
