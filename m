@@ -1,17 +1,20 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "paraseba" <paraseba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dwb: switch to a maintained fork
-Date: Tue, 16 Dec 2014 07:13:08 +0000
-Message-ID: <5343.c67121046@nixpkgs.nixlore.dev>
-In-Reply-To: <5343@nixpkgs.nixlore.dev>
-References: <5343@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Compile binary utility in xf86videointel
+Date: Tue, 16 Dec 2014 09:08:10 +0000
+Message-ID: <5352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5343#issuecomment-67121046
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5352
+X-GitHub-Login: paraseba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I use dwb and this is OK with me. dwb stopped being mantained some months ago and PRs were no longer accepted: even bugs I was hitting with open PRs were just left to be.
+Added build dependencies so intel-virtual-output binary gets generated.
 
-The repo in question seems to be the accepted fork repository by the community.
+intel-virtual-output is a recent addition to the driver, useful in cases like
+laptops using NVidia's Optimus
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5352
+base-commit: 80838029ac4312b378270df363dc17ed54d21eae
