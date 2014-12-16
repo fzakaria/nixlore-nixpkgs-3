@@ -1,19 +1,16 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "MP2E" <MP2E@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cups 1.7.5 cannot print due to incompatible configuration
-Date: Tue, 16 Dec 2014 14:01:37 +0000
-Message-ID: <5350.c67163053@nixpkgs.nixlore.dev>
-In-Reply-To: <5350@nixpkgs.nixlore.dev>
-References: <5350@nixpkgs.nixlore.dev>
+Subject: chromiumWrapper : Flash not found, garbage collected?
+Date: Tue, 16 Dec 2014 14:04:09 +0000
+Message-ID: <5355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5350#issuecomment-67163053
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5355
+X-GitHub-Login: MP2E
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Copy cups' default.nix to tmp.nix, modify it, and replace `inherit (pkgs) cups;` in the NixOS module with
+'Shockwave Flash has crashed' appears on the top whenever I visit almost any website, including github, I have 'enablePepperFlash = true;' set in my configuration.nix and it was working as of 3 weeks ago until I updated to the latest git HEAD yesterday
 
-```
-  cups = pkgs.callPackage ../../../../pkgs/misc/cups/tmp.nix { libusb = pkgs.libusb1; };
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/5355
