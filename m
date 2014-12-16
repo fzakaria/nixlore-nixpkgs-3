@@ -1,15 +1,22 @@
-From: "rand00" <rand00@users.noreply.github.com>
+From: "jgeerds" <jgeerds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zim pkg fails to start -
-Date: Mon, 15 Dec 2014 14:08:53 +0000
-Message-ID: <4786.c66998408@nixpkgs.nixlore.dev>
-In-Reply-To: <4786@nixpkgs.nixlore.dev>
-References: <4786@nixpkgs.nixlore.dev>
+Subject: Re: Make section names linkable in documentation
+Date: Tue, 16 Dec 2014 23:21:29 +0000
+Message-ID: <4965.c67251637@nixpkgs.nixlore.dev>
+In-Reply-To: <4965@nixpkgs.nixlore.dev>
+References: <4965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4786#issuecomment-66998408
-X-GitHub-Login: rand00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4965#issuecomment-67251637
+X-GitHub-Login: jgeerds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm sorry, I don't have a computer with NixOs at the moment
+Is this really a good idea?
+
+```
+That use case sounds reasonable, although in my opinion making
+headings links to themselves sounds a little confusing to users.
+```
+
+What about a per-section TOC with all chapters of the current section?
