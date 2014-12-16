@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "jgeerds" <jgeerds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VirtualBox is built without hardening (NOT recommended for distro packages)
-Date: Tue, 09 Dec 2014 12:12:07 +0000
-Message-ID: <2462.c66273628@nixpkgs.nixlore.dev>
-In-Reply-To: <2462@nixpkgs.nixlore.dev>
-References: <2462@nixpkgs.nixlore.dev>
+Subject: Re: texLive cannot compile TikZ examples any more
+Date: Tue, 16 Dec 2014 23:46:58 +0000
+Message-ID: <2292.c67254385@nixpkgs.nixlore.dev>
+In-Reply-To: <2292@nixpkgs.nixlore.dev>
+References: <2292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2462#issuecomment-66273628
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2292#issuecomment-67254385
+X-GitHub-Login: jgeerds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aszlig: Thanks for fixing this!
+The issue is still present (although the generated file looks very good).
