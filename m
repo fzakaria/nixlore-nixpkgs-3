@@ -1,15 +1,15 @@
-From: "aycanirican" <aycanirican@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs24Packages.haskellMode updated to latest git.
-Date: Wed, 17 Dec 2014 12:42:40 +0000
-Message-ID: <5367.merged.1418820160@nixpkgs.nixlore.dev>
-In-Reply-To: <5367@nixpkgs.nixlore.dev>
-References: <5367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add a script to add git branches for each channel.
+Date: Wed, 17 Dec 2014 12:45:15 +0000
+Message-ID: <5362.c67317067@nixpkgs.nixlore.dev>
+In-Reply-To: <5362@nixpkgs.nixlore.dev>
+References: <5362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5367
-X-GitHub-Login: aycanirican
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5362#issuecomment-67317067
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a837382f6cf6715a753770f347fb24c27ffbdf10.
+Those were deleted few second ago, see discussion on https://botbot.me/freenode/nixos/2014-12-17/?msg=27786881&page=4
