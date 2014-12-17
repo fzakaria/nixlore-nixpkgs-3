@@ -1,15 +1,15 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mediainfo(-gui): Add packages and dependencies
-Date: Wed, 17 Dec 2014 09:05:44 +0000
-Message-ID: <5363.c67294438@nixpkgs.nixlore.dev>
-In-Reply-To: <5363@nixpkgs.nixlore.dev>
-References: <5363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Create service abstraction layer (proposal, prototype)
+Date: Wed, 17 Dec 2014 09:12:50 +0000
+Message-ID: <5246.c67295174@nixpkgs.nixlore.dev>
+In-Reply-To: <5246@nixpkgs.nixlore.dev>
+References: <5246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5363#issuecomment-67294438
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5246#issuecomment-67295174
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good, can you add yourself as the maintainer?
+New supervisors should translate from SAL in the same way for every service, i.e. there must be a single function sal -> supervisor. The only maintenance burden is that single function.
