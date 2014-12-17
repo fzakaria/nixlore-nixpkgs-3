@@ -1,29 +1,18 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "KoviRobi" <KoviRobi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Bash autocomplete is too clever
-Date: Wed, 17 Dec 2014 13:33:38 +0000
-Message-ID: <5369@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Added package 'fatsort'.
+Date: Wed, 17 Dec 2014 13:56:22 +0000
+Message-ID: <5370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5369
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5370
+X-GitHub-Login: KoviRobi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/commit/ee8e15fe76a235ae3583d4e8cb4bb370f28c5eae
-
-> Hm, not sure this is a good idea. The auto-completion does not seem to work very well. For instance:
->
-> ```
-> $ mkdir "foo bar" "foo xyzzy"
-> $ cd foo<TAB>
-> =>
-> $ cd foo\ 
-> ```
->
-> after which pressing `b<TAB>` does not complete to `foo bar`. With `enableCompletion = false`, it works fine.
->
-> It's also annoying that completion tries to be too clever, e.g. `unzip foo<TAB>` will ignore `foo.cbz` (even though it's a zip file).
+Fatsort sorts partition table on FAT12/16/32 partitions for devices that
+don't sort the files for themselves (e.g. some media players).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/5369
+GitHub: https://github.com/NixOS/nixpkgs/pull/5370
+base-commit: 374a9cc16271d234a85fc90c11b6cc106237b68a
