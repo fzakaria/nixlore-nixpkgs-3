@@ -1,66 +1,68 @@
 From: "devhell" <^@regexmail.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] mediainfo: Add myself to meta.maintainers.
-Date: Wed, 17 Dec 2014 00:54:47 +0000
-Message-ID: <5363.patch.858b5e54c7be@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] mediainfo-gui: Add package
+Date: Wed, 17 Dec 2014 00:54:48 +0000
+Message-ID: <5363.patch.162c9a545548@nixpkgs.nixlore.dev>
 In-Reply-To: <5363@nixpkgs.nixlore.dev>
 References: <5363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5363/commits/858b5e54c7be9bfefd72b34297f8022869a6b8bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5363/commits/162c9a5455486c90caca105071a365bf66d12f6e
 X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/maintainers.nix                                 | 1 +
- pkgs/applications/misc/mediainfo/default.nix        | 1 +
- pkgs/development/libraries/libmediainfo/default.nix | 1 +
- pkgs/development/libraries/libzen/default.nix       | 1 +
- 4 files changed, 4 insertions(+)
+ .../misc/mediainfo-gui/default.nix            | 29 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/applications/misc/mediainfo-gui/default.nix
 
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index c948de91cd74..b4f82822d13a 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -50,6 +50,7 @@
-   davidrusu = "David Rusu <davidrusu.me@gmail.com>";
-   dbohdan = "Danyil Bohdan <danyil.bohdan@gmail.com>";
-   DerGuteMoritz = "Moritz Heidkamp <moritz@twoticketsplease.de>";
-+  devhell = "devhell <\"^\"@regexmail.net>";
-   dmalikov = "Dmitry Malikov <malikov.d.y@gmail.com>";
-   doublec = "Chris Double <chris.double@double.co.nz>";
-   ederoyd46 = "Matthew Brown <matt@ederoyd.co.uk>";
-diff --git a/pkgs/applications/misc/mediainfo/default.nix b/pkgs/applications/misc/mediainfo/default.nix
-index 6b6769746591..cad5aa1951ee 100644
---- a/pkgs/applications/misc/mediainfo/default.nix
-+++ b/pkgs/applications/misc/mediainfo/default.nix
-@@ -25,5 +25,6 @@ stdenv.mkDerivation {
-     homepage = http://mediaarena.net/;
-     license = stdenv.lib.licenses.bsd2;
-     platforms = stdenv.lib.platforms.linux;
+diff --git a/pkgs/applications/misc/mediainfo-gui/default.nix b/pkgs/applications/misc/mediainfo-gui/default.nix
+new file mode 100644
+index 000000000000..8013cbe3669d
+--- /dev/null
++++ b/pkgs/applications/misc/mediainfo-gui/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv, fetchurl, automake, autoconf, libtool, pkgconfig, libzen, libmediainfo, wxGTK, desktop_file_utils, libSM, imagemagick }:
++
++let version = "0.7.71"; in
++
++stdenv.mkDerivation {
++  name = "mediainfo-gui-${version}";
++  src = fetchurl {
++    url = "http://mediaarea.net/download/source/mediainfo/${version}/mediainfo_${version}.tar.bz2";
++    sha256 = "0sf0ym0v5ds5w4bxk66712adybr1prxxqwvrf9clm57ibs602jfq";
++  };
++
++  buildInputs = [ automake autoconf libtool pkgconfig libzen libmediainfo wxGTK desktop_file_utils libSM imagemagick ];
++
++  sourceRoot = "./MediaInfo/Project/GNU/GUI/";
++
++  preConfigure = "sh autogen";
++
++  meta = {
++    description = "Supplies technical and tag information about a video or audio file (GUI version)";
++    longDescription = ''
++      MediaInfo is a convenient unified display of the most relevant technical
++      and tag data for video and audio files.
++    '';
++    homepage = http://mediaarea.net/;
++    license = stdenv.lib.licenses.bsd2;
++    platforms = stdenv.lib.platforms.linux;
 +    maintainers = [ stdenv.lib.maintainers.devhell ];
-   };
- }
-diff --git a/pkgs/development/libraries/libmediainfo/default.nix b/pkgs/development/libraries/libmediainfo/default.nix
-index 070f7c9e60c0..0dd42bb093ec 100644
---- a/pkgs/development/libraries/libmediainfo/default.nix
-+++ b/pkgs/development/libraries/libmediainfo/default.nix
-@@ -25,5 +25,6 @@ stdenv.mkDerivation {
-     homepage = http://mediaarena.net/;
-     license = stdenv.lib.licenses.bsd2;
-     platforms = stdenv.lib.platforms.linux;
-+    maintainers = [ stdenv.lib.maintainers.devhell ];
-   };
- }
-diff --git a/pkgs/development/libraries/libzen/default.nix b/pkgs/development/libraries/libzen/default.nix
-index 9d3633eb7559..79649a024570 100644
---- a/pkgs/development/libraries/libzen/default.nix
-+++ b/pkgs/development/libraries/libzen/default.nix
-@@ -20,5 +20,6 @@ stdenv.mkDerivation {
-     homepage = http://mediaarena.net/;
-     license = stdenv.lib.licenses.bsd2;
-     platforms = stdenv.lib.platforms.linux;
-+    maintainers = [ stdenv.lib.maintainers.devhell ];
-   };
- }
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3ab1eae073e0..65586f9695bc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10185,6 +10185,8 @@ let
+ 
+   mediainfo = callPackage ../applications/misc/mediainfo { };
+ 
++  mediainfo-gui = callPackage ../applications/misc/mediainfo-gui { };
++
+   meld = callPackage ../applications/version-management/meld {
+     inherit (gnome) scrollkeeper;
+     pygtk = pyGtkGlade;
