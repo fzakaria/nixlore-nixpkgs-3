@@ -1,15 +1,29 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Run patchShebangs function also in patchPhase
-Date: Wed, 17 Dec 2014 13:25:58 +0000
-Message-ID: <5368.c67321346@nixpkgs.nixlore.dev>
-In-Reply-To: <5368@nixpkgs.nixlore.dev>
-References: <5368@nixpkgs.nixlore.dev>
+Subject: Bash autocomplete is too clever
+Date: Wed, 17 Dec 2014 13:33:38 +0000
+Message-ID: <5369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5368#issuecomment-67321346
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5369
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why not in patchPhase, postUnpack is an hook for users.
+See https://github.com/NixOS/nixpkgs/commit/ee8e15fe76a235ae3583d4e8cb4bb370f28c5eae
+
+> Hm, not sure this is a good idea. The auto-completion does not seem to work very well. For instance:
+>
+> ```
+> $ mkdir "foo bar" "foo xyzzy"
+> $ cd foo<TAB>
+> =>
+> $ cd foo\ 
+> ```
+>
+> after which pressing `b<TAB>` does not complete to `foo bar`. With `enableCompletion = false`, it works fine.
+>
+> It's also annoying that completion tries to be too clever, e.g. `unzip foo<TAB>` will ignore `foo.cbz` (even though it's a zip file).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/5369
