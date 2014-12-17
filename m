@@ -1,19 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Create service abstraction layer (proposal, prototype)
-Date: Wed, 17 Dec 2014 06:57:17 +0000
-Message-ID: <5246.c67284143@nixpkgs.nixlore.dev>
-In-Reply-To: <5246@nixpkgs.nixlore.dev>
-References: <5246@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libcouchbase: support for 2.4.1 & 2.4.4
+Date: Wed, 17 Dec 2014 07:31:31 +0000
+Message-ID: <5364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5246#issuecomment-67284143
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5364
+X-GitHub-Login: sjmackenzie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @7c6f434c in fact there is another way, the way I understand @offlinehacker is doing it, namely the SAL adapts the config to the needs of the supervisor. This implies that as much of the logic as possible should go into the SAL.
-
-I think this logic will have to become libraries that process a full 
-config into a tailored one, because otherwise each new supervisor will
-create a maintenance burden for almost every service.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5364
+base-commit: 0d5bd2a0f33b10bd3f985716744777da5dddd402
