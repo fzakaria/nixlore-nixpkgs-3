@@ -1,15 +1,30 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "paraseba" <paraseba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: /run/opengl-driver contains udev
-Date: Wed, 17 Dec 2014 16:43:30 +0000
-Message-ID: <5371.c67351598@nixpkgs.nixlore.dev>
-In-Reply-To: <5371@nixpkgs.nixlore.dev>
-References: <5371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Compile binary utility in xf86videointel
+Date: Wed, 17 Dec 2014 18:12:01 +0000
+Message-ID: <5352.c67365878@nixpkgs.nixlore.dev>
+In-Reply-To: <5352@nixpkgs.nixlore.dev>
+References: <5352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5371#issuecomment-67351598
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5352#issuecomment-67365878
+X-GitHub-Login: paraseba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`libsystemd-daemon`  depends on Glibc 2.20, so having it in LD_LIBRARY_PATH causes OpenVPN to use a mix of 2.19 and 2.20.
+@vcunat if you look at the relevant configure.ac it's clear that the regular expressions in `generate-expr-from-tarballs.pl` are not capturing the needed dependencies.
+
+One way to fix it would be to manually add all the missed dependencies (like 5 or 6) to overrides.nix. Other way would be to add an extra regex like this:
+``` patch
+--- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
++++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
+@@ -207,6 +207,7 @@ while (<>) {
+     process \@requires, $1 while $file =~ /XDMCP_MODULES=\"(.*)\"/g;
+     process \@requires, $1 while $file =~ /XORG_MODULES=\"(.*)\"/g;
+     process \@requires, $1 while $file =~ /NEEDED=\"(.*)\"/g;
++    process \@requires, $1 while $file =~ /ivo_requires=\"(.*)\"/g;
+     process \@requires, $1 while $file =~ /XORG_DRIVER_CHECK_EXT\([^,]*,([^\)]*)\)/g;
+
+     push @requires, "libxslt" if $pkg =~ /libxcb/;
+```
+I'm leaning towards the second approach. Do you have an opinion?
