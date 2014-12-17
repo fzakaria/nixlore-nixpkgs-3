@@ -1,15 +1,17 @@
-From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
+From: "paraseba" <paraseba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Change default timezone to UTC.
-Date: Wed, 17 Dec 2014 01:24:30 +0000
-Message-ID: <5332.c67263657@nixpkgs.nixlore.dev>
-In-Reply-To: <5332@nixpkgs.nixlore.dev>
-References: <5332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Compile binary utility in xf86videointel
+Date: Wed, 17 Dec 2014 02:19:49 +0000
+Message-ID: <5352.c67267983@nixpkgs.nixlore.dev>
+In-Reply-To: <5352@nixpkgs.nixlore.dev>
+References: <5352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5332#issuecomment-67263657
-X-GitHub-Login: Mathnerd314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5352#issuecomment-67267983
+X-GitHub-Login: paraseba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It requires a lot less Googling to find out that I'm in UTC-7 than to calculate that I'm in CET-9. But I'm probably just sampling error.
+@edolstra what is the correct way to do this? I see commits like 4a62542f559a8d5d3e432660b5d9071fc24a752c that are also adding dependencies directly in default.nix. Could you point me in the right direction?
+
+Thanks
