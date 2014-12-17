@@ -1,30 +1,25 @@
-From: "paraseba" <paraseba@users.noreply.github.com>
+From: "aycanirican" <aycanirican@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Compile binary utility in xf86videointel
-Date: Wed, 17 Dec 2014 18:12:01 +0000
-Message-ID: <5352.c67365878@nixpkgs.nixlore.dev>
-In-Reply-To: <5352@nixpkgs.nixlore.dev>
-References: <5352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs24Packages.haskellMode updated to latest git.
+Date: Wed, 17 Dec 2014 18:45:01 +0000
+Message-ID: <5367.c67370766@nixpkgs.nixlore.dev>
+In-Reply-To: <5367@nixpkgs.nixlore.dev>
+References: <5367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5352#issuecomment-67365878
-X-GitHub-Login: paraseba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5367#issuecomment-67370766
+X-GitHub-Login: aycanirican
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat if you look at the relevant configure.ac it's clear that the regular expressions in `generate-expr-from-tarballs.pl` are not capturing the needed dependencies.
+You're right Peter. Let me propose a new release from haskell mode
+maintainers. Then I'll update it to use fetch url.
+On 17 Dec 2014 16:53, "Peter Simons" notifications@github.com wrote:
 
-One way to fix it would be to manually add all the missed dependencies (like 5 or 6) to overrides.nix. Other way would be to add an extra regex like this:
-``` patch
---- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-+++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -207,6 +207,7 @@ while (<>) {
-     process \@requires, $1 while $file =~ /XDMCP_MODULES=\"(.*)\"/g;
-     process \@requires, $1 while $file =~ /XORG_MODULES=\"(.*)\"/g;
-     process \@requires, $1 while $file =~ /NEEDED=\"(.*)\"/g;
-+    process \@requires, $1 while $file =~ /ivo_requires=\"(.*)\"/g;
-     process \@requires, $1 while $file =~ /XORG_DRIVER_CHECK_EXT\([^,]*,([^\)]*)\)/g;
-
-     push @requires, "libxslt" if $pkg =~ /libxcb/;
-```
-I'm leaning towards the second approach. Do you have an opinion?
+> The problem with git URLs is that users who are behind a firewall usually
+> cannot access them. HTTP access typically works fine, though. As such, I'd
+> rather not depend on git to fetch this package.
+> 
+> —
+> Reply to this email directly or view it on GitHub
+> https://github.com/NixOS/nixpkgs/pull/5367#issuecomment-67332807.
