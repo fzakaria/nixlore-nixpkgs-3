@@ -1,15 +1,15 @@
-From: "robberer" <robberer@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php: make curl wrappers optional
-Date: Thu, 18 Dec 2014 09:40:18 +0000
-Message-ID: <5383.c67462376@nixpkgs.nixlore.dev>
-In-Reply-To: <5383@nixpkgs.nixlore.dev>
-References: <5383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs24Packages.haskellMode update to use fetchurl
+Date: Thu, 18 Dec 2014 10:20:28 +0000
+Message-ID: <5382.c67466705@nixpkgs.nixlore.dev>
+In-Reply-To: <5382@nixpkgs.nixlore.dev>
+References: <5382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5383#issuecomment-67462376
-X-GitHub-Login: robberer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5382#issuecomment-67466705
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wmertens I think this should be applied for 14.12 too. I spent hours to figure out why PHP did such nasty things with fopen(url) on NixOS.
+Using fetchurl on GitHub zipfiles is not recommended because those zipfiles can change. It's better to use fetchFromGitHub.
