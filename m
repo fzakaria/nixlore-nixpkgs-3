@@ -1,17 +1,32 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-install: fix -I flag
-Date: Thu, 18 Dec 2014 19:47:46 +0000
-Message-ID: <5390@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-install: fix -I flag
+Date: Thu, 18 Dec 2014 19:47:47 +0000
+Message-ID: <5390.patch.22eb0e22d3d7@nixpkgs.nixlore.dev>
+In-Reply-To: <5390@nixpkgs.nixlore.dev>
+References: <5390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5390/commits/22eb0e22d3d7bd980450bbbeca5b7f8fd8e2ad86
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Current processing of -I flag in `nixos-install` breaks `name=value`-style parameters -- from reading the code, it's actually completely broken (as it appends /mnt for path that would be already used in chroot). This removes that additional processing, though if someone uses relative paths, I can try to improve this further.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/5390
-base-commit: 86971fd33bfb127981645d86d2a066e6b020171a
+ nixos/modules/installer/tools/nixos-install.sh | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
+index b685da6a083f..9dfc322b9f74 100644
+--- a/nixos/modules/installer/tools/nixos-install.sh
++++ b/nixos/modules/installer/tools/nixos-install.sh
+@@ -30,8 +30,7 @@ while [ "$#" -gt 0 ]; do
+     case "$i" in
+         -I)
+             given_path="$1"; shift 1
+-            absolute_path=$(readlink -m $given_path)
+-            extraBuildFlags+=("$i" "/mnt$absolute_path")
++            extraBuildFlags+=("$i" "$given_path")
+             ;;
+         --root)
+             mountPoint="$1"; shift 1
