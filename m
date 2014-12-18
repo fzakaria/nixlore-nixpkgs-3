@@ -1,15 +1,17 @@
-From: "aycanirican" <aycanirican@users.noreply.github.com>
+From: "bluescreen303" <bluescreen303@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Generics sop cabal problem
-Date: Thu, 18 Dec 2014 14:37:37 +0000
-Message-ID: <5387.c67493758@nixpkgs.nixlore.dev>
-In-Reply-To: <5387@nixpkgs.nixlore.dev>
-References: <5387@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/qemu-vm: make networking options configurable
+Date: Thu, 18 Dec 2014 15:25:16 +0000
+Message-ID: <5388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5387#issuecomment-67493758
-X-GitHub-Login: aycanirican
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5388
+X-GitHub-Login: bluescreen303
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @peti.
+I use this to setup a fleet of vms that use bridged networking and virtio drivers.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5388
+base-commit: a8c726da560f0ae81e08b96c9770cd43860870ee
