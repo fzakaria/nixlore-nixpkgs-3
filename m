@@ -1,31 +1,17 @@
-From: "Aycan iRiCAN" <iricanaycan@gmail.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] remove broken, add myself to maintainers
-Date: Thu, 18 Dec 2014 14:18:53 +0000
-Message-ID: <5387.patch.bf91ab12576c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Generics sop cabal problem
+Date: Thu, 18 Dec 2014 14:30:57 +0000
+Message-ID: <5387.c67492851@nixpkgs.nixlore.dev>
 In-Reply-To: <5387@nixpkgs.nixlore.dev>
 References: <5387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5387/commits/bf91ab12576c32c283de0a8107184b6d23b3d276
-X-GitHub-Login: aycanirican
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5387#issuecomment-67492851
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/haskell/generics-sop/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+The new version fixes the build error. See https://github.com/well-typed/generics-sop/issues/3 for details.
 
-diff --git a/pkgs/development/libraries/haskell/generics-sop/default.nix b/pkgs/development/libraries/haskell/generics-sop/default.nix
-index cfd3afa1abe7..8574ba7ebe44 100644
---- a/pkgs/development/libraries/haskell/generics-sop/default.nix
-+++ b/pkgs/development/libraries/haskell/generics-sop/default.nix
-@@ -11,7 +11,6 @@ cabal.mkDerivation (self: {
-     description = "Generic Programming using True Sums of Products";
-     license = self.stdenv.lib.licenses.bsd3;
-     platforms = self.ghc.meta.platforms;
--    maintainers = with self.stdenv.lib.maintainers; [ ocharles ];
--    broken = true;
-+    maintainers = with self.stdenv.lib.maintainers; [ ocharles aycanirican ];
-   };
- })
+Oh, and one more thing: Please do _not_ edit Haskell expressions manually! These kind of changes should be made only via cabal2nix, otherwise your edits will be lost the next time the package set is re-generated.
