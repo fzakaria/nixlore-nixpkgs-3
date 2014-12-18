@@ -1,15 +1,18 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "robberer" <robberer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] attic: fix path to OPENSSL headers.
-Date: Thu, 18 Dec 2014 07:54:52 +0000
-Message-ID: <5374.c67451986@nixpkgs.nixlore.dev>
-In-Reply-To: <5374@nixpkgs.nixlore.dev>
-References: <5374@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] php: make curl wrappers optional
+Date: Thu, 18 Dec 2014 08:15:04 +0000
+Message-ID: <5383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5374#issuecomment-67451986
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5383
+X-GitHub-Login: robberer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What about `meta.platforms` and ideally `.maintainers` as well? Otherwise packages tend to break after some time without anyone noticing.
+cURL wrappers are experimental and break any application/library
+that rely on $http_response_header
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5383
+base-commit: 1fde0738ca9b4ca6148f97dd4233b0ecd0ac551a
