@@ -1,15 +1,15 @@
-From: "robberer" <robberer@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php: make curl wrappers optional
-Date: Thu, 18 Dec 2014 17:03:04 +0000
-Message-ID: <5383.c67518438@nixpkgs.nixlore.dev>
-In-Reply-To: <5383@nixpkgs.nixlore.dev>
-References: <5383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Enable DRI3 in xorg-server
+Date: Thu, 18 Dec 2014 17:17:55 +0000
+Message-ID: <5381.closed.1418923075@nixpkgs.nixlore.dev>
+In-Reply-To: <5381@nixpkgs.nixlore.dev>
+References: <5381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5383#issuecomment-67518438
-X-GitHub-Login: robberer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5381
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not aware of any distribution that has this "feature" built-in, so I guess there will be no breakage because this PR reduce the breakage factor.
+Closed without merging.
