@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Changelog for 14.12 release
-Date: Thu, 18 Dec 2014 11:49:44 +0000
-Message-ID: <5263.c67475699@nixpkgs.nixlore.dev>
-In-Reply-To: <5263@nixpkgs.nixlore.dev>
-References: <5263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [14.12] Containers fixes
+Date: Thu, 18 Dec 2014 11:51:21 +0000
+Message-ID: <5309.c67475851@nixpkgs.nixlore.dev>
+In-Reply-To: <5309@nixpkgs.nixlore.dev>
+References: <5309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5263#issuecomment-67475699
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5309#issuecomment-67475851
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No release blockers :-D
+What's the status with merging this to release?
