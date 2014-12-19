@@ -1,15 +1,15 @@
-From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcouchbase: support for 2.4.1 & 2.4.4
-Date: Fri, 19 Dec 2014 09:48:53 +0000
-Message-ID: <5364.c67617905@nixpkgs.nixlore.dev>
-In-Reply-To: <5364@nixpkgs.nixlore.dev>
-References: <5364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] added package attribute to ejabberd.nix module
+Date: Fri, 19 Dec 2014 09:49:24 +0000
+Message-ID: <5351.c67617954@nixpkgs.nixlore.dev>
+In-Reply-To: <5351@nixpkgs.nixlore.dev>
+References: <5351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5364#issuecomment-67617905
-X-GitHub-Login: sjmackenzie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5351#issuecomment-67617954
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was under the impression we could/should support multiple versions. There were some public API breakages. I wanted to make sure potential users of 2.4.1 didn't get shafted by my update to 2.4.4. I suppose the right way is for people update their code. Feel free to abandon this PR.
+The PR is needed if you need it, on the mailing list it was a suggestion for you. But the implementation is useless as is, because you don't use that option anywhere in the service.
