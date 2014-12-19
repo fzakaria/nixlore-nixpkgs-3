@@ -1,76 +1,66 @@
 From: "Daniel Bergey" <bergey@alum.mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] add TeX Gyre fonts
-Date: Fri, 19 Dec 2014 19:33:43 +0000
-Message-ID: <5401.patch.a2db5ebf20bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] add LaTeX Project Public License v1.3c for Gyre
+Date: Fri, 19 Dec 2014 19:33:44 +0000
+Message-ID: <5401.patch.4c064b547810@nixpkgs.nixlore.dev>
 In-Reply-To: <5401@nixpkgs.nixlore.dev>
 References: <5401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5401/commits/a2db5ebf20bf3104514033c22155fef3c23e8851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5401/commits/4c064b547810869575e59c9ae0f981d2c30be137
 X-GitHub-Login: bergey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+use lib.maintainers
 ---
- pkgs/data/fonts/gyre/default.nix | 37 ++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix  |  2 ++
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/data/fonts/gyre/default.nix
+ lib/licenses.nix                   | 5 +++++
+ pkgs/data/fonts/gyre/default.nix   | 5 ++---
+ pkgs/data/fonts/nafees/default.nix | 2 +-
+ 3 files changed, 8 insertions(+), 4 deletions(-)
 
+diff --git a/lib/licenses.nix b/lib/licenses.nix
+index 1596c319bd0a..e3b551953fdd 100644
+--- a/lib/licenses.nix
++++ b/lib/licenses.nix
+@@ -255,6 +255,11 @@ lib.mapAttrs (n: v: v // { shortName = n; }) rec {
+     fullName = "LaTeX Project Public License v1.2";
+   };
+ 
++  lppl13c = spdx {
++    spdxId = "LPPL-1.3c";
++    fullName = "LaTeX Project Public License v1.3c";
++  };
++
+   lpl-102 = spdx {
+     spdxId = "LPL-1.02";
+     fullName = "Lucent Public License v1.02";
 diff --git a/pkgs/data/fonts/gyre/default.nix b/pkgs/data/fonts/gyre/default.nix
-new file mode 100644
-index 000000000000..95f6ccd6820a
---- /dev/null
+index 95f6ccd6820a..2fc94f8f355d 100644
+--- a/pkgs/data/fonts/gyre/default.nix
 +++ b/pkgs/data/fonts/gyre/default.nix
-@@ -0,0 +1,37 @@
-+{stdenv, fetchurl, unzip}:
-+
-+stdenv.mkDerivation rec {
-+  name = "gyre-fonts";
-+
-+  src = fetchurl {
-+    url = "http://www.gust.org.pl/projects/e-foundry/tex-gyre/whole/tg-2.005otf.zip";
-+    sha256 = "0kph9l3g7jb2bpmxdbdg5zl56wacmnvdvsdn7is1gc750sqvsn31";
-+  };
-+
-+  buildInputs = [unzip];
-+
-+  sourceRoot = ".";
-+
-+  installPhase = ''
-+    mkdir -p $out/share/fonts/truetype
-+    cp *.otf $out/share/fonts/truetype
-+  '';
-+
-+  meta = {
-+    description = "OpenType fonts from the Gyre project, suitable for use with (La)TeX";
-+
-+    longDescription = ''The Gyre project started in 2006, and will
-+    eventually include enhanced releases of all 35 freely available
-+    PostScript fonts distributed with Ghostscript v4.00.  These are
-+    being converted to OpenType and extended with diacritical marks
-+    covering all modern European languages and then some'';
-+
-+    homepage = "http://www.gust.org.pl/projects/e-foundry/tex-gyre/index_html#Readings";
-+
-+    # GUST Font License: http://www.gust.org.pl/projects/e-foundry/licenses
-+    license = "unknown";
-+
-+    platforms = stdenv.lib.platforms.all;
-+    maintainers = [ "Daniel Bergey <bergey@teallabs.org>" ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2e2abac049bc..81958152bf0c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8904,6 +8904,8 @@ let
+@@ -28,10 +28,9 @@ stdenv.mkDerivation rec {
  
-   inherit (gnome3) gsettings_desktop_schemas;
+     homepage = "http://www.gust.org.pl/projects/e-foundry/tex-gyre/index_html#Readings";
  
-+  gyre-fonts = callPackage ../data/fonts/gyre {};
-+
-   hicolor_icon_theme = callPackage ../data/icons/hicolor-icon-theme { };
+-    # GUST Font License: http://www.gust.org.pl/projects/e-foundry/licenses
+-    license = "unknown";
++    license = stdenv.lib.licenses.lppl13c;
  
-   inconsolata = callPackage ../data/fonts/inconsolata {};
+     platforms = stdenv.lib.platforms.all;
+-    maintainers = [ "Daniel Bergey <bergey@teallabs.org>" ];
++    maintainers = with stdenv.lib.maintainers; [ bergey ];
+   };
+ }
+diff --git a/pkgs/data/fonts/nafees/default.nix b/pkgs/data/fonts/nafees/default.nix
+index aa0c1dbd77ba..bcbf57498106 100644
+--- a/pkgs/data/fonts/nafees/default.nix
++++ b/pkgs/data/fonts/nafees/default.nix
+@@ -54,6 +54,6 @@ stdenv.mkDerivation rec {
+     license = "unknown";
+ 
+     platforms = stdenv.lib.platforms.all;
+-    maintainers = [ "Daniel Bergey <bergey@teallabs.org>" ];
++    maintainers = with stdenv.lib.maintainers; [ bergey ];
+   };
+ }
