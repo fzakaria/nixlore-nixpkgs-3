@@ -1,66 +1,52 @@
 From: "Daniel Bergey" <bergey@alum.mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] add LaTeX Project Public License v1.3c for Gyre
-Date: Fri, 19 Dec 2014 19:33:44 +0000
-Message-ID: <5401.patch.4c064b547810@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] include version number in name
+Date: Fri, 19 Dec 2014 19:33:45 +0000
+Message-ID: <5401.patch.79c8cc4bf42d@nixpkgs.nixlore.dev>
 In-Reply-To: <5401@nixpkgs.nixlore.dev>
 References: <5401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5401/commits/4c064b547810869575e59c9ae0f981d2c30be137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5401/commits/79c8cc4bf42d103475dd41a4d6a48bff3d975f77
 X-GitHub-Login: bergey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-use lib.maintainers
+league provides no version number, so use date
 ---
- lib/licenses.nix                   | 5 +++++
- pkgs/data/fonts/gyre/default.nix   | 5 ++---
- pkgs/data/fonts/nafees/default.nix | 2 +-
- 3 files changed, 8 insertions(+), 4 deletions(-)
+ pkgs/data/fonts/gyre/default.nix                    | 6 ++++--
+ pkgs/data/fonts/league-of-moveable-type/default.nix | 4 +++-
+ 2 files changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/lib/licenses.nix b/lib/licenses.nix
-index 1596c319bd0a..e3b551953fdd 100644
---- a/lib/licenses.nix
-+++ b/lib/licenses.nix
-@@ -255,6 +255,11 @@ lib.mapAttrs (n: v: v // { shortName = n; }) rec {
-     fullName = "LaTeX Project Public License v1.2";
-   };
- 
-+  lppl13c = spdx {
-+    spdxId = "LPPL-1.3c";
-+    fullName = "LaTeX Project Public License v1.3c";
-+  };
-+
-   lpl-102 = spdx {
-     spdxId = "LPL-1.02";
-     fullName = "Lucent Public License v1.02";
 diff --git a/pkgs/data/fonts/gyre/default.nix b/pkgs/data/fonts/gyre/default.nix
-index 95f6ccd6820a..2fc94f8f355d 100644
+index 2fc94f8f355d..46b947ce77a2 100644
 --- a/pkgs/data/fonts/gyre/default.nix
 +++ b/pkgs/data/fonts/gyre/default.nix
-@@ -28,10 +28,9 @@ stdenv.mkDerivation rec {
+@@ -1,8 +1,10 @@
+ {stdenv, fetchurl, unzip}:
  
-     homepage = "http://www.gust.org.pl/projects/e-foundry/tex-gyre/index_html#Readings";
+ stdenv.mkDerivation rec {
+-  name = "gyre-fonts";
+-
++  baseName = "gyre-fonts";
++  version = "2.005";
++  name="${baseName}-${version}";
++  
+   src = fetchurl {
+     url = "http://www.gust.org.pl/projects/e-foundry/tex-gyre/whole/tg-2.005otf.zip";
+     sha256 = "0kph9l3g7jb2bpmxdbdg5zl56wacmnvdvsdn7is1gc750sqvsn31";
+diff --git a/pkgs/data/fonts/league-of-moveable-type/default.nix b/pkgs/data/fonts/league-of-moveable-type/default.nix
+index 6de7d44ff52c..c592ac2d38b8 100644
+--- a/pkgs/data/fonts/league-of-moveable-type/default.nix
++++ b/pkgs/data/fonts/league-of-moveable-type/default.nix
+@@ -1,7 +1,9 @@
+ {stdenv, fetchurl, unzip}:
  
--    # GUST Font License: http://www.gust.org.pl/projects/e-foundry/licenses
--    license = "unknown";
-+    license = stdenv.lib.licenses.lppl13c;
+ stdenv.mkDerivation rec {
+-  name = "league-of-moveable-type";
++  baseName = "league-of-moveable-type";
++  version = "2014-12";
++  name="${baseName}-${version}";
  
-     platforms = stdenv.lib.platforms.all;
--    maintainers = [ "Daniel Bergey <bergey@teallabs.org>" ];
-+    maintainers = with stdenv.lib.maintainers; [ bergey ];
-   };
- }
-diff --git a/pkgs/data/fonts/nafees/default.nix b/pkgs/data/fonts/nafees/default.nix
-index aa0c1dbd77ba..bcbf57498106 100644
---- a/pkgs/data/fonts/nafees/default.nix
-+++ b/pkgs/data/fonts/nafees/default.nix
-@@ -54,6 +54,6 @@ stdenv.mkDerivation rec {
-     license = "unknown";
- 
-     platforms = stdenv.lib.platforms.all;
--    maintainers = [ "Daniel Bergey <bergey@teallabs.org>" ];
-+    maintainers = with stdenv.lib.maintainers; [ bergey ];
-   };
- }
+   srcs = [(fetchurl {
+     url = "https://www.theleagueofmoveabletype.com/league-gothic/download";
