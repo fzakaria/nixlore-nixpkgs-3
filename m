@@ -1,17 +1,19 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qemu-vm: make networking options configurable
-Date: Fri, 19 Dec 2014 09:32:58 +0000
-Message-ID: <5388.c67616392@nixpkgs.nixlore.dev>
-In-Reply-To: <5388@nixpkgs.nixlore.dev>
-References: <5388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] added package attribute to ejabberd.nix module
+Date: Fri, 19 Dec 2014 09:36:06 +0000
+Message-ID: <5351.c67616688@nixpkgs.nixlore.dev>
+In-Reply-To: <5351@nixpkgs.nixlore.dev>
+References: <5351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5388#issuecomment-67616392
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5351#issuecomment-67616688
+X-GitHub-Login: sjmackenzie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why `virtualisation.qemuNetworkingOptions` instead of `virtualisation.qemu.networkingOptions`? There is a qemu namespace, use it.
-
-Also it doesn't make sense to merge your own PR when the last comment was about 1 day ago honestly. If you are asking for review, don't be in a hurry.
+As per the mailing list:
+"Add a "package" option in ejabberd.nix to specify which package to use
+for the ejabberd service. So that you can do services.ejabberd.package =
+chaaz-ejabberd;
+This is an acceptable change in nixpkgs itself if you issue a PR."
