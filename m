@@ -1,17 +1,15 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: docs: mention nix-shell works only when setup.py file is present
-Date: Fri, 19 Dec 2014 13:07:36 +0000
-Message-ID: <5394.c67635685@nixpkgs.nixlore.dev>
-In-Reply-To: <5394@nixpkgs.nixlore.dev>
-References: <5394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Change occurrences of gcc to the more general cc
+Date: Fri, 19 Dec 2014 13:28:22 +0000
+Message-ID: <5392.c67637563@nixpkgs.nixlore.dev>
+In-Reply-To: <5392@nixpkgs.nixlore.dev>
+References: <5392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5394#issuecomment-67635685
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5392#issuecomment-67637563
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It depends on the method used and there are various methods mentioned across the wiki (`buildPythonPackage` vs. `mkDerivation`).
-
-I just find it easier to use raw `mkDerivation` instead.
+I don't really object to this, but I do think that the name `stdenv.cc` is actually worse than `stdenv.gcc`, because it incorrectly implies that it can be any C compiler, while in fact it can only be a compiler with a GCC-compatible command line interface. `stdenv.gcc` should really be read as "a compiler that behaves like GCC".
