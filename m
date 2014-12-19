@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "bergey" <bergey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] synaptics: fix tapButtons setting
-Date: Fri, 19 Dec 2014 20:52:53 +0000
-Message-ID: <4823.c67695628@nixpkgs.nixlore.dev>
-In-Reply-To: <4823@nixpkgs.nixlore.dev>
-References: <4823@nixpkgs.nixlore.dev>
+Subject: Re: Cannot install clojure and leiningen into the same environment
+Date: Fri, 19 Dec 2014 23:06:28 +0000
+Message-ID: <4720.c67710524@nixpkgs.nixlore.dev>
+In-Reply-To: <4720@nixpkgs.nixlore.dev>
+References: <4720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4823#issuecomment-67695628
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4720#issuecomment-67710524
+X-GitHub-Login: bergey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My usecase was to disable three-buttons tap, but not click -- evolved from my habit of semi-consciously tapping on touchpad while thinking.
+Can someone close this?  The commits mentioned above resolve the issue.
