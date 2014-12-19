@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Device power management tasks
-Date: Fri, 19 Dec 2014 17:00:38 +0000
-Message-ID: <4951.closed.1419008438@nixpkgs.nixlore.dev>
-In-Reply-To: <4951@nixpkgs.nixlore.dev>
-References: <4951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] synaptics: fix tapButtons setting
+Date: Fri, 19 Dec 2014 20:39:07 +0000
+Message-ID: <4823.c67694084@nixpkgs.nixlore.dev>
+In-Reply-To: <4823@nixpkgs.nixlore.dev>
+References: <4823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4951
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4823#issuecomment-67694084
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I just wonder what is the usecase for having different maps for taps and clicks…
