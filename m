@@ -1,49 +1,42 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "Nicolas B. Pierron" <nicolas.b.pierron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] nixos-options: Handle submodules
-Date: Sat, 20 Dec 2014 18:35:00 +0000
-Message-ID: <5415@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] nixos-option: Print the outPath of derivation for option values.
+Date: Sat, 20 Dec 2014 18:35:01 +0000
+Message-ID: <5415.patch.9db6a84f0bcc@nixpkgs.nixlore.dev>
+In-Reply-To: <5415@nixpkgs.nixlore.dev>
+References: <5415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5415/commits/9db6a84f0bcce1602f17eca3fa17f5a016a93aac
 X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request is made on top of the pull request #5405, it solve the issue https://github.com/NixOS/nixos/issues/192 .  So, before we had something like:
-
-```
-$ nixos-option systemd.services.rpcbind.enable
-An error occurred while looking for attribute names.
-true
-$ nixos-option fileSystems./.fsType
-error: attempt to call something which is not a function but a set, at (string):1:1
-```
-
-and now we have
-
-```
-$ nixos-option systemd.services.rpcbind.enable
-Value:
-true
-
-Default:
-true
-
-[…]
-
-$ nixos-option fileSystems./.fsType
-Value:
-"ext4"
-
-Default:
-"auto"
-
-[…]
-```
-
-The way this branch is doing is by walking the option and the config at the same time to build accessors which are then inlined in the code which is given to the next calls of nix-instantiate.  These accessors are based on either the attribute name when this is a definition, or on the `(….type.getSubOptions "")`.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/5415
-base-commit: b9331b010010bf631665e2ae00e5966c48026087
+ nixos/modules/installer/tools/nixos-option.sh | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/installer/tools/nixos-option.sh b/nixos/modules/installer/tools/nixos-option.sh
+index 96d09c3a6058..a2b963d7661b 100644
+--- a/nixos/modules/installer/tools/nixos-option.sh
++++ b/nixos/modules/installer/tools/nixos-option.sh
+@@ -76,7 +76,18 @@ evalAttr(){
+   local prefix="$1"
+   local strict="$2"
+   local suffix="$3"
+-  echo "(import <nixos> {}).$prefix${option:+.$option}${suffix:+.$suffix}" | evalNix ${strict:+--strict}
++  evalNix ${strict:+--strict} <<EOF
++let
++  reach = attrs: attrs${option:+.$option}${suffix:+.$suffix};
++  nixos = import <nixos> {};
++  nixpkgs = import <nixpkgs> {};
++  cleanOutput = x: with nixpkgs.lib;
++    if isDerivation x then x.outPath
++    else if isFunction x then "<CODE>"
++    else x;
++in
++  cleanOutput (reach nixos.$prefix)
++EOF
+ }
+ 
+ evalOpt(){
