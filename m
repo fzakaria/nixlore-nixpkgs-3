@@ -1,80 +1,148 @@
 From: "tv" <tv@shackspace.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tlsdate: add version 0.0.12
-Date: Sat, 20 Dec 2014 13:06:12 +0000
-Message-ID: <5411.patch.263a179946c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos: Add tlsdated service
+Date: Sat, 20 Dec 2014 13:06:13 +0000
+Message-ID: <5411.patch.3fdd9250638b@nixpkgs.nixlore.dev>
 In-Reply-To: <5411@nixpkgs.nixlore.dev>
 References: <5411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5411/commits/263a179946c23fddb000851e1631c7071f44b5d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5411/commits/3fdd9250638b77ef46eb9860f655013907fe4842
 X-GitHub-Login: 4z3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/tlsdate/default.nix | 41 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 ++
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/tools/networking/tlsdate/default.nix
+ nixos/modules/module-list.nix                 |   1 +
+ .../modules/services/networking/tlsdated.nix  | 110 ++++++++++++++++++
+ 2 files changed, 111 insertions(+)
+ create mode 100644 nixos/modules/services/networking/tlsdated.nix
 
-diff --git a/pkgs/tools/networking/tlsdate/default.nix b/pkgs/tools/networking/tlsdate/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 2a2a7b004163..ff535c973e99 100755
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -290,6 +290,7 @@
+   ./services/networking/tcpcrypt.nix
+   ./services/networking/teamspeak3.nix
+   ./services/networking/tftpd.nix
++  ./services/networking/tlsdated.nix
+   ./services/networking/tox-bootstrapd.nix
+   ./services/networking/unbound.nix
+   ./services/networking/unifi.nix
+diff --git a/nixos/modules/services/networking/tlsdated.nix b/nixos/modules/services/networking/tlsdated.nix
 new file mode 100644
-index 000000000000..eea7dfcccacf
+index 000000000000..f2d0c9f35c9c
 --- /dev/null
-+++ b/pkgs/tools/networking/tlsdate/default.nix
-@@ -0,0 +1,41 @@
-+{ stdenv, fetchgit
-+, autoconf
-+, automake
-+, libevent
-+, libtool
-+, pkgconfig
-+, openssl
-+}:
++++ b/nixos/modules/services/networking/tlsdated.nix
+@@ -0,0 +1,110 @@
++{ config, lib, pkgs, ... }:
 +
-+stdenv.mkDerivation {
-+  name = "tlsdate-0.0.12";
++with lib;
 +
-+  src = fetchgit {
-+    url = https://github.com/ioerror/tlsdate;
-+    rev = "fd04f48ed60eb773c8e34d27ef2ee12ee7559a41";
-+    sha256 = "d97b7cc6fe64799c12c31a9ebd3a69c9bc954de2eaa7f70d113d39544472854d";
++let
++  inherit (pkgs) coreutils tlsdate;
++
++  cfg = config.services.tlsdated;
++in
++
++{
++
++  ###### interface
++
++  options = {
++
++    services.tlsdated = {
++
++      enable = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Enable tlsdated daemon.
++        '';
++      };
++
++      extraOptions = mkOption {
++        type = types.string;
++        description = ''
++          Additional command line arguments to pass to tlsdated.
++        '';
++      };
++
++      sources = mkOption {
++        type = types.listOf (types.submodule {
++          options = {
++            host = mkOption {
++              type = types.string;
++              description = ''
++                Remote hostname.
++              '';
++            };
++            port = mkOption {
++              type = types.int;
++              description = ''
++                Remote port.
++              '';
++            };
++            proxy = mkOption {
++              type = types.nullOr types.string;
++              default = null;
++              description = ''
++                The proxy argument expects HTTP, SOCKS4A or SOCKS5 formatted as followed:
++
++                 http://127.0.0.1:8118
++                 socks4a://127.0.0.1:9050
++                 socks5://127.0.0.1:9050
++
++                The proxy support should not leak DNS requests and is suitable for use with Tor.
++              '';
++            };
++          };
++        });
++        default = [
++          {
++            host = "www.ptb.de";
++            port = 443;
++            proxy = null;
++          }
++        ];
++        description = ''
++          You can list one or more sources to fetch time from.
++        '';
++      };
++
++    };
++
 +  };
 +
-+  buildInputs = [
-+    autoconf
-+    automake
-+    libevent
-+    libtool
-+    pkgconfig
-+    openssl
-+  ];
++  ###### implementation
 +
-+  preConfigure = ''
-+    export COMPILE_DATE=0
-+    ./autogen.sh
-+  '';
++  config = mkIf cfg.enable {
 +
-+  doCheck = true;
++    # Make tools such as tlsdate available in the system path
++    environment.systemPackages = [ tlsdate ];
 +
-+  meta = {
-+    description = "Secure parasitic rdate replacement";
-+    homepage = https://github.com/ioerror/tlsdate;
-+    platforms = stdenv.lib.platforms.all;
-+    maintainers = [ stdenv.lib.maintainers.tv ];
++    systemd.services.tlsdated = {
++      description = "tlsdated daemon";
++      wantedBy = [ "multi-user.target" ];
++      serviceConfig = {
++        # XXX because pkgs.tlsdate is compiled to run as nobody:nogroup, we
++        # hard-code base-path to /tmp and use PrivateTmp.
++        ExecStart = "${tlsdate}/bin/tlsdated -f ${pkgs.writeText "tlsdated.confg" ''
++          base-path /tmp
++
++          ${concatMapStrings (src: ''
++          source
++              host    ${src.host}
++              port    ${toString src.port}
++              proxy   ${if src.proxy == null then "none" else src.proxy}
++          end
++          '') cfg.sources}
++        ''} ${cfg.extraOptions}";
++        PrivateTmp = "yes";
++      };
++    };
++
 +  };
++
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e2cdbf6b0600..5292c3ef77ff 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2623,6 +2623,8 @@ let
- 
-   tiny8086 = callPackage ../applications/virtualization/8086tiny { };
- 
-+  tlsdate = callPackage ../tools/networking/tlsdate { };
-+
-   tmpwatch = callPackage ../tools/misc/tmpwatch  { };
- 
-   tmux = callPackage ../tools/misc/tmux { };
