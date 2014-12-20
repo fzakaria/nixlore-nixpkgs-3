@@ -1,24 +1,17 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ALSA permission errors after update
-Date: Sat, 20 Dec 2014 06:07:05 +0000
-Message-ID: <5408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Change occurrences of gcc to the more general cc
+Date: Sat, 20 Dec 2014 08:01:51 +0000
+Message-ID: <5392.c67728608@nixpkgs.nixlore.dev>
+In-Reply-To: <5392@nixpkgs.nixlore.dev>
+References: <5392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5408
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5392#issuecomment-67728608
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Often if I `nixos-rebuild switch` and something gets updated (kernel?), I end up with:
+I believe that calling the attribute `gcc` is confusing if we accept clang inside it, especially since until recently nothing but gcc was usable in the place. I would prefer to use generic `cc` strings and let the range of supported compilers+versions on each part/package of nixpkgs separately (it could be extended in future).
 
-```
-ALSA lib pcm_direct.c:1137:(snd1_pcm_direct_initialize_poll_fd) unable to open timer 'hw:CLASS=3,SCLASS=0,CARD=1,DEV=7,SUBDEV=0'
-ALSA lib pcm_dmix.c:1099:(snd_pcm_dmix_open) unable to initialize poll_fd
-[ao/alsa] Playback open error: Permission denied
-```
-
-The workaround is to reboot but it is very annoying to do so.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/5408
+What we assume from the compiler... somehow comes implicitly from what compilers we actually use actively. IMHO many packages will have problems even with clang, just because upstream didn't think of the option, and other compilers will be mostly unusable (without patching).
