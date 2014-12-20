@@ -1,33 +1,15 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos-options: Handle submodules
-Date: Sat, 20 Dec 2014 18:58:01 +0000
-Message-ID: <5415.c67745849@nixpkgs.nixlore.dev>
-In-Reply-To: <5415@nixpkgs.nixlore.dev>
-References: <5415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Change occurrences of gcc to the more general cc
+Date: Sat, 20 Dec 2014 19:04:40 +0000
+Message-ID: <5392.c67746045@nixpkgs.nixlore.dev>
+In-Reply-To: <5392@nixpkgs.nixlore.dev>
+References: <5392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5415#issuecomment-67745849
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5392#issuecomment-67746045
+X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The last patch is used to produce nicer error messages with the new system, currently the new system only handle nice error messages if there is a typo in the last attribute, but not if there is a typo in one of the attributes before that.
-
-Before:
-
-```
-$ nixos-option services.xserve.foo
-[…]/nixos-option: eval: line 136: unexpected EOF while looking for matching ``'
-[…]/nixos-option: eval: line 137: syntax error: unexpected end of file
-An error occurred while looking for attribute names.
-error: undefined variable `config' at (string):11:11
-```
-
-After:
-
-```
-$ nixos-option services.xserve.foo
-An error occurred while looking for attribute names.
-error: attribute `config.services.xserve.foo' missing
-```
+@copumpkin If @edolstra decides he is willing to accept "cc" instead of "gcc", then we will make the change globally, in a programmatic way, independent of the Darwin work.  By not having any renaming in our branch anymore, there would be no conflicts in merging in such a change from upstream.
