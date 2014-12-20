@@ -1,15 +1,17 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Change occurrences of gcc to the more general cc
-Date: Sat, 20 Dec 2014 15:38:31 +0000
-Message-ID: <5392.c67739392@nixpkgs.nixlore.dev>
-In-Reply-To: <5392@nixpkgs.nixlore.dev>
-References: <5392@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mediainfo, libmediainfo, libzen: fix typo
+Date: Sat, 20 Dec 2014 15:43:51 +0000
+Message-ID: <5413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5392#issuecomment-67739392
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5413
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry I've been away from this convo, but :-1: from me on the change to `gcc`. `cc` seems the best option here, it's unfortunate that it's overloaded to also mean a c++ compiler nowadays but as a C compiler it's even posix-specified :)
+This fixes a typo in the URL name.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5413
+base-commit: 7357f0ae24ff0408d5b0f6e3a8f10ea60e9d94c5
