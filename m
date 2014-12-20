@@ -1,34 +1,33 @@
-From: "Nicolas B. Pierron" <nicolas.b.pierron@gmail.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] nixos-option: Use <nixpkgs/nixos> instead of <nixpkgs>.
-Date: Sat, 20 Dec 2014 18:35:06 +0000
-Message-ID: <5415.patch.974edc505661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos-options: Handle submodules
+Date: Sat, 20 Dec 2014 18:58:01 +0000
+Message-ID: <5415.c67745849@nixpkgs.nixlore.dev>
 In-Reply-To: <5415@nixpkgs.nixlore.dev>
 References: <5415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5415/commits/974edc5056616e3a6250277459f40974dfeba705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5415#issuecomment-67745849
 X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/installer/tools/nixos-option.sh | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+The last patch is used to produce nicer error messages with the new system, currently the new system only handle nice error messages if there is a typo in the last attribute, but not if there is a typo in one of the attributes before that.
 
-diff --git a/nixos/modules/installer/tools/nixos-option.sh b/nixos/modules/installer/tools/nixos-option.sh
-index ffd624227fbd..3016536ecddf 100644
---- a/nixos/modules/installer/tools/nixos-option.sh
-+++ b/nixos/modules/installer/tools/nixos-option.sh
-@@ -83,9 +83,8 @@ EOF
-   fi
- }
- 
--header="
--let
--  nixos = import <nixos> {};
-+header="let
-+  nixos = import <nixpkgs/nixos> {};
-   nixpkgs = import <nixpkgs> {};
- in with nixpkgs.lib;
- "
+Before:
+
+```
+$ nixos-option services.xserve.foo
+[…]/nixos-option: eval: line 136: unexpected EOF while looking for matching ``'
+[…]/nixos-option: eval: line 137: syntax error: unexpected end of file
+An error occurred while looking for attribute names.
+error: undefined variable `config' at (string):11:11
+```
+
+After:
+
+```
+$ nixos-option services.xserve.foo
+An error occurred while looking for attribute names.
+error: attribute `config.services.xserve.foo' missing
+```
