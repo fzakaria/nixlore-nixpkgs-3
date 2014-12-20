@@ -1,15 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "ts468" <ts468@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos-option: Print the outPath of derivation for option values.
-Date: Sat, 20 Dec 2014 17:43:24 +0000
-Message-ID: <5405.c67743476@nixpkgs.nixlore.dev>
-In-Reply-To: <5405@nixpkgs.nixlore.dev>
-References: <5405@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Upgrade: EFL 0.11.3 -> 0.12.2 and Enlightenment 0.19.0 -> 0.19.2
+Date: Sat, 20 Dec 2014 18:30:34 +0000
+Message-ID: <5414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5405#issuecomment-67743476
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5414
+X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good stuff! :+1:
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5414
+base-commit: b9331b010010bf631665e2ae00e5966c48026087
