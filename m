@@ -1,15 +1,30 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "paraseba" <paraseba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eletrum: drop python-... prefix from name
-Date: Sat, 20 Dec 2014 10:53:08 +0000
-Message-ID: <5406.merged.1419072788@nixpkgs.nixlore.dev>
-In-Reply-To: <5406@nixpkgs.nixlore.dev>
-References: <5406@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Bumblebee config to enable multiple monitors
+Date: Sat, 20 Dec 2014 11:13:45 +0000
+Message-ID: <5410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5406
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5410
+X-GitHub-Login: paraseba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e9e4388959bb75a55bcc6e8b417cbad180dab891.
+Added configurations to `bumblebee` package to easy multiple monitors on Optimus
+machines. By default bumblebee doesn't use EDID, which makes things harder.
+
+The behaviour of the default `bumblebee` package hasn't change, so this change
+is backwards compatible. Users who want to connect a monitor to their discrete
+card should use the package `bumblebee_monitor` instead.
+
+Also added new configuration option to nixos bumblebee module:
+
+```
+hardware.bumblebee.connectMonitor = true
+```
+
+will enable the new configuration, but the default is still false.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5410
+base-commit: c2af4f3ea8cbeaf30b67e9391c318fce5b555079
