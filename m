@@ -1,17 +1,15 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] synaptics: fix tapButtons setting
-Date: Sat, 20 Dec 2014 08:13:47 +0000
-Message-ID: <4823.c67728817@nixpkgs.nixlore.dev>
-In-Reply-To: <4823@nixpkgs.nixlore.dev>
-References: <4823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/71] Pleasant ruby
+Date: Sat, 20 Dec 2014 10:24:14 +0000
+Message-ID: <4677.c67731463@nixpkgs.nixlore.dev>
+In-Reply-To: <4677@nixpkgs.nixlore.dev>
+References: <4677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4823#issuecomment-67728817
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4677#issuecomment-67731463
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> My usecase was to disable three-buttons tap, but not click -- evolved from my habit of semi-consciously tapping on touchpad while thinking.
-
-Wow, that’s handy! I should probably do that as well.
+This pr looks nice, can't wait for better ruby support.
