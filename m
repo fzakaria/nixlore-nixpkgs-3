@@ -1,27 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cups does not detect my wireless printer
-Date: Sat, 20 Dec 2014 09:37:38 +0000
-Message-ID: <5409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fonts
+Date: Sat, 20 Dec 2014 10:19:16 +0000
+Message-ID: <5401.c67731363@nixpkgs.nixlore.dev>
+In-Reply-To: <5401@nixpkgs.nixlore.dev>
+References: <5401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5409
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5401#issuecomment-67731363
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have an Epson L355 wireless printer that is not being detected by cups on my nixos system. It is detected in both arch linux and gentoo linux. What should I do to have it detected in nixos?
-
-```
-$ nixos-version
-15.05pre54730.cbe467e (Caterpillar)
-```
-
-Under gentoo and arch it is detected as `lpd://192.168.1.129:515/PASSTHRU`
-
-Among the changes included in CUPS 2.0.1 there is the entry _Added systemd support for cups-lpd_. Can it be related? gentoo has cups-2.0.1, but nixos has cups-1.7.5. Would it help if cups is updated from version 1.7.5 to version 2.0.1 in nixos?
-
-/cc @peti
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/5409
+Looks OK, except that I would avoid unversioned packages. If they don't provide any version, let's have at least `-2014.12` (for example).
