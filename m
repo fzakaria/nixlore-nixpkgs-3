@@ -1,49 +1,68 @@
 From: "Nicolas B. Pierron" <nicolas.b.pierron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] nixos-option: Produce nicer error messages in case of typos.
-Date: Sat, 20 Dec 2014 19:35:17 +0000
-Message-ID: <5416.patch.c9682a22ffc9@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] nixos-option: Support -I option.
+Date: Sat, 20 Dec 2014 19:35:18 +0000
+Message-ID: <5416.patch.82a5f54c0de9@nixpkgs.nixlore.dev>
 In-Reply-To: <5416@nixpkgs.nixlore.dev>
 References: <5416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5416/commits/c9682a22ffc93a89b66c12cc4df7d0e022d17043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5416/commits/82a5f54c0de9bcdd01a6c7971fdd73e98c2738cb
 X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/installer/tools/nixos-option.sh | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ nixos/modules/installer/tools/nixos-option.sh | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/modules/installer/tools/nixos-option.sh b/nixos/modules/installer/tools/nixos-option.sh
-index e565eca97204..ffd624227fbd 100644
+index ffd624227fbd..86210ecacae0 100644
 --- a/nixos/modules/installer/tools/nixos-option.sh
 +++ b/nixos/modules/installer/tools/nixos-option.sh
-@@ -94,7 +94,7 @@ in with nixpkgs.lib;
- # the user into accessors for reaching the definition and the declaration
- # corresponding to this option.
- generateAccessors(){
--  evalNix --strict --show-trace <<EOF
-+  if result=$(evalNix --strict --show-trace <<EOF
- $header
+@@ -13,6 +13,7 @@ usage () {
  
- let
-@@ -129,6 +129,17 @@ let
- in
-   ''let option = \${walkResult.opt}; config = \${walkResult.cfg}; in''
+ xml=false
+ verbose=false
++nixPath=""
+ 
+ option=""
+ 
+@@ -26,6 +27,7 @@ for arg; do
+         while test "$sarg" != "-"; do
+           case $sarg in
+             --*) longarg=$arg; sarg="--";;
++            -I) argfun="include_nixpath";;
+             -*) usage;;
+           esac
+           # remove the first letter option
+@@ -53,6 +55,9 @@ for arg; do
+         var=$(echo $argfun | sed 's,^set_,,')
+         eval $var=$arg
+         ;;
++      include_nixpath)
++        nixPath="-I $arg $nixPath"
++        ;;
+     esac
+     argfun=""
+   fi
+@@ -69,14 +74,17 @@ fi
+ #############################
+ 
+ evalNix(){
+-  result=$(nix-instantiate - --eval-only "$@" 2>&1)
++  result=$(nix-instantiate ${nixPath:+$nixPath} - --eval-only "$@" 2>&1)
+   if test $? -eq 0; then
+       cat <<EOF
+ $result
  EOF
-+)
-+  then
-+      echo $result
-+  else
-+      # In case of error we want to ignore the error message roduced by the
-+      # script above, as it is iterating over each attribute, which does not
-+      # produce a nice error message.  The following code is a fallback
-+      # solution which is cause a nicer error message in the next
-+      # evaluation.
-+      echo "\"let option = nixos.options${option:+.$option}; config = nixos.config${option:+.$option}; in\""
-+  fi
- }
- 
- header="$header
+       return 0;
+   else
+-      sed -n '/error/ { s/, at (string):[0-9]*:[0-9]*//; p; }' <<EOF
++      sed -n '
++  /^error/ { s/, at (string):[0-9]*:[0-9]*//; p; };
++  /^warning: Nix search path/ { p; };
++' <<EOF
+ $result
+ EOF
+       return 1;
