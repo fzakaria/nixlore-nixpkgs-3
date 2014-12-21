@@ -1,13 +1,13 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [documentation] misleading section in the manual
-Date: Sun, 14 Dec 2014 11:00:09 +0000
-Message-ID: <2715.closed.1418554809@nixpkgs.nixlore.dev>
-In-Reply-To: <2715@nixpkgs.nixlore.dev>
-References: <2715@nixpkgs.nixlore.dev>
+Subject: Re: nixos-option not recognizing local changed options
+Date: Sun, 21 Dec 2014 23:11:52 +0000
+Message-ID: <2877.closed.1419203512@nixpkgs.nixlore.dev>
+In-Reply-To: <2877@nixpkgs.nixlore.dev>
+References: <2877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2715
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2877
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
