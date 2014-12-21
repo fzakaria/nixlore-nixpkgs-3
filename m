@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Update tribler
-Date: Sun, 21 Dec 2014 14:28:26 +0000
-Message-ID: <5418.c67772014@nixpkgs.nixlore.dev>
-In-Reply-To: <5418@nixpkgs.nixlore.dev>
-References: <5418@nixpkgs.nixlore.dev>
+Subject: Re: ledger-3.0.2.a0c5addbbd is broken
+Date: Sun, 21 Dec 2014 14:30:45 +0000
+Message-ID: <5322.closed.1419172245@nixpkgs.nixlore.dev>
+In-Reply-To: <5322@nixpkgs.nixlore.dev>
+References: <5322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5418#issuecomment-67772014
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5322
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You probably haven't tried your last update, because it fails as travis says. fetchgit does not support tags or branches, only revisions in the `rev` attribute.
+Closed.
