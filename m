@@ -1,28 +1,46 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "Nicolas B. Pierron" <nicolas.b.pierron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] modules: Add mkSinkUndeclaredOptions.
-Date: Sun, 21 Dec 2014 13:58:11 +0000
-Message-ID: <5421@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] modules: Add mkSinkUndeclaredOptions.
+Date: Sun, 21 Dec 2014 13:58:12 +0000
+Message-ID: <5421.patch.2f365923d674@nixpkgs.nixlore.dev>
+In-Reply-To: <5421@nixpkgs.nixlore.dev>
+References: <5421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5421/commits/2f365923d674cab9a935c62652c7dc4ee003d243
 X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This option is made to create a Sink option which can accept anything and ignores everything.  An error is thrown if one of the module attempt to read anything out of it.  An error is also thrown by the module system if other option declarations are made either at the depth or deeper inside this option:
-
-```
-# Add systemd = mkSinkUndeclaredOptions {}; in installer/tools/tools.nix
-$ nixos-option systemd
-error: The option `systemd' in `/home/nicolas/nixos-dev/nixpkgs/nixos/modules/installer/tools/tools.nix' is a prefix of options in `/home/nicolas/nixos-dev/nixpkgs/nixos/modules/testing/service-runner.nix'.
-```
-
-This is convenient for cases where one person might want to add another option with an identical prefix.
-This is also convenient for ignoring option which are made for another module-set (sal / NixOS / NixUP / …)
-
-cc: @offlinehacker
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/5421
-base-commit: 86213a1f237426bb25b63f2584e3c1c7f34586a2
+ lib/options.nix | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/lib/options.nix b/lib/options.nix
+index ecbd81cd997f..939f9948ceef 100644
+--- a/lib/options.nix
++++ b/lib/options.nix
+@@ -31,6 +31,23 @@ rec {
+     type = lib.types.bool;
+   };
+ 
++  # This option accept anything, but it does not produce any result.  This
++  # is useful for sharing a module across different module sets without
++  # having to implement similar features as long as the value of the options
++  # are not expected.
++  mkSinkUndeclaredOptions = attrs: mkOption ({
++    internal = true;
++    visible = false;
++    default = false;
++    description = "Sink for option definitions.";
++    type = mkOptionType {
++      name = "sink";
++      check = x: true;
++      merge = loc: defs: false;
++    };
++    apply = x: throw "Option value is not readable because the option is not declared.";
++  } // attrs);
++
+   mergeDefaultOption = loc: defs:
+     let list = getValues defs; in
+     if length list == 1 then head list
