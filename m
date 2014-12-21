@@ -1,16 +1,15 @@
-From: "bluescreen303" <bluescreen303@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Update tribler
-Date: Sun, 21 Dec 2014 16:43:23 +0000
-Message-ID: <5418.c67776104@nixpkgs.nixlore.dev>
-In-Reply-To: <5418@nixpkgs.nixlore.dev>
-References: <5418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Change occurrences of gcc to the more general cc
+Date: Sun, 21 Dec 2014 16:46:51 +0000
+Message-ID: <5392.c67776228@nixpkgs.nixlore.dev>
+In-Reply-To: <5392@nixpkgs.nixlore.dev>
+References: <5392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5418#issuecomment-67776104
-X-GitHub-Login: bluescreen303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5392#issuecomment-67776228
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fetchgit supports tags just fine.
-For an example, see: https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/linux/iproute/default.nix
+@edolstra @jwiegley So, POSIX specifies [c99](http://pubs.opengroup.org/onlinepubs/9699919799/utilities/c99.html), a c compiler with the familiar command line interface supporting the 1999 standard. How about we call the attribute `gc11`, a c compiler with the familiar command line interface supporting GNU C and c11? Or is that too convoluted?
