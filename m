@@ -1,22 +1,18 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] modules: Add mkSinkUndeclaredOptions.
-Date: Sun, 21 Dec 2014 14:16:44 +0000
-Message-ID: <5421.c67771748@nixpkgs.nixlore.dev>
+Date: Sun, 21 Dec 2014 14:22:11 +0000
+Message-ID: <5421.c67771874@nixpkgs.nixlore.dev>
 In-Reply-To: <5421@nixpkgs.nixlore.dev>
 References: <5421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5421#issuecomment-67771748
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5421#issuecomment-67771874
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, we need this for sal services :)
-On Dec 21, 2014 3:11 PM, "lethalman" notifications@github.com wrote:
+@lethalman 
+The use case is to have _one_ module which is refining its backend options based in the module set in which it is used.  This implies that we do not have to query what each module set provide and just assume that they are capable of providing the service that they claim.
 
-> I fail to see the usefulness here, didn't understand the use case.
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/pull/5421#issuecomment-67771613.
+This new type of option is made to accept anything, and thus avoid the "option is defined but not declared" error messages.
