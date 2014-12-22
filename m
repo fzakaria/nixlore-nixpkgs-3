@@ -1,15 +1,15 @@
-From: "mcmtroffaes" <mcmtroffaes@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: shotwell: not storing configuration ("Using the 'memory' GSettings backend")
-Date: Mon, 22 Dec 2014 10:10:25 +0000
-Message-ID: <5433.closed.1419243025@nixpkgs.nixlore.dev>
-In-Reply-To: <5433@nixpkgs.nixlore.dev>
-References: <5433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tox-bootstrapd
+Date: Mon, 22 Dec 2014 10:16:44 +0000
+Message-ID: <5419.merged.1419243404@nixpkgs.nixlore.dev>
+In-Reply-To: <5419@nixpkgs.nixlore.dev>
+References: <5419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5433
-X-GitHub-Login: mcmtroffaes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5419
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as d0fdad5f36ceac69ce2b8a3f9a7d2622ad70fbff.
