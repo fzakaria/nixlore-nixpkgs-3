@@ -1,22 +1,15 @@
-From: "mcmtroffaes" <mcmtroffaes@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: shotwell: not storing configuration ("Using the 'memory' GSettings backend")
-Date: Mon, 22 Dec 2014 08:56:23 +0000
-Message-ID: <5433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shotwell: uses icons from gnome3.gnome_icon_theme and gnome3.gnome_icon_theme_symbolic
+Date: Mon, 22 Dec 2014 09:09:57 +0000
+Message-ID: <5432.merged.1419239397@nixpkgs.nixlore.dev>
+In-Reply-To: <5432@nixpkgs.nixlore.dev>
+References: <5432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5433
-X-GitHub-Login: mcmtroffaes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5432
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Shotwell does not store its configuration when running under nix. Specifically, on startup, it says:
-
-```
-GLib-GIO-Message: Using the 'memory' GSettings backend.  Your settings will not be saved or shared with other applications.
-```
-
-Is there a standard way of fixing such issue in nix? In case it's relevant, I'm not running nixos, but the nixpkgs unstable channel on a Fedora box.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/5433
+Merged into master as 924b55c6a77bd2218c2845039b19070560bf8f77.
