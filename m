@@ -1,31 +1,87 @@
 From: "Igor Pashev" <pashev.igor@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] Strongswan: updown script uses ip and iptables utilities
-Date: Mon, 22 Dec 2014 20:31:23 +0000
-Message-ID: <5440.patch.2b91b9b5941d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] Strongswan: preserve PATH
+Date: Mon, 22 Dec 2014 20:31:24 +0000
+Message-ID: <5440.patch.17d8029150b2@nixpkgs.nixlore.dev>
 In-Reply-To: <5440@nixpkgs.nixlore.dev>
 References: <5440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5440/commits/2b91b9b5941d9ef31ab4e0772ffa03c023abd2cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5440/commits/17d8029150b246d9cd67174120900ea6bdbedda4
 X-GitHub-Login: ip1981
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/strongswan.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/networking/strongswan/default.nix  |  2 ++
+ .../networking/strongswan/ext_auth-path.patch | 13 ++++++++++
+ .../networking/strongswan/updown-path.patch   | 26 +++++++++++++++++++
+ 3 files changed, 41 insertions(+)
+ create mode 100644 pkgs/tools/networking/strongswan/ext_auth-path.patch
+ create mode 100644 pkgs/tools/networking/strongswan/updown-path.patch
 
-diff --git a/nixos/modules/services/networking/strongswan.nix b/nixos/modules/services/networking/strongswan.nix
-index 19ad635d07e7..8778b0364f9a 100644
---- a/nixos/modules/services/networking/strongswan.nix
-+++ b/nixos/modules/services/networking/strongswan.nix
-@@ -118,7 +118,7 @@ in
-     systemd.services.strongswan = {
-       description = "strongSwan IPSec Service";
-       wantedBy = [ "multi-user.target" ];
--      path = with pkgs; [ kmod ]; # XXX Linux
-+      path = with pkgs; [ kmod iproute iptables utillinux ]; # XXX Linux
-       wants = [ "keys.target" ];
-       after = [ "network.target" "keys.target" ];
-       environment = {
+diff --git a/pkgs/tools/networking/strongswan/default.nix b/pkgs/tools/networking/strongswan/default.nix
+index c8cdac76f419..871cd3e8f473 100644
+--- a/pkgs/tools/networking/strongswan/default.nix
++++ b/pkgs/tools/networking/strongswan/default.nix
+@@ -13,7 +13,9 @@ stdenv.mkDerivation rec {
+   buildInputs = [ gmp pkgconfig python autoreconfHook ];
+ 
+   patches = [
++    ./ext_auth-path.patch
+     ./firewall_defaults.patch
++    ./updown-path.patch
+   ];
+ 
+   configureFlags = [ "--enable-swanctl" "--enable-cmd" ];
+diff --git a/pkgs/tools/networking/strongswan/ext_auth-path.patch b/pkgs/tools/networking/strongswan/ext_auth-path.patch
+new file mode 100644
+index 000000000000..397537ad8d84
+--- /dev/null
++++ b/pkgs/tools/networking/strongswan/ext_auth-path.patch
+@@ -0,0 +1,13 @@
++Index: strongswan-5.2.1/src/libcharon/plugins/ext_auth/ext_auth_listener.c
++===================================================================
++--- strongswan-5.2.1.orig/src/libcharon/plugins/ext_auth/ext_auth_listener.c
+++++ strongswan-5.2.1/src/libcharon/plugins/ext_auth/ext_auth_listener.c
++@@ -101,6 +101,8 @@ METHOD(listener_t, authorize, bool,
++ 
++ 		*success = FALSE;
++ 
+++		push_env(envp, countof(envp), "PATH=%s", getenv("PATH"));
+++
++ 		push_env(envp, countof(envp), "IKE_UNIQUE_ID=%u",
++ 				 ike_sa->get_unique_id(ike_sa));
++ 		push_env(envp, countof(envp), "IKE_NAME=%s",
+diff --git a/pkgs/tools/networking/strongswan/updown-path.patch b/pkgs/tools/networking/strongswan/updown-path.patch
+new file mode 100644
+index 000000000000..f01da7d7bce6
+--- /dev/null
++++ b/pkgs/tools/networking/strongswan/updown-path.patch
+@@ -0,0 +1,26 @@
++Index: strongswan-5.2.1/src/_updown/_updown.in
++===================================================================
++--- strongswan-5.2.1.orig/src/_updown/_updown.in
+++++ strongswan-5.2.1/src/_updown/_updown.in
++@@ -125,7 +125,7 @@
++ #
++ 
++ # define a minimum PATH environment in case it is not set
++-PATH="/sbin:/bin:/usr/sbin:/usr/bin:@sbindir@"
+++PATH="${PATH:-/sbin:/bin:/usr/sbin:/usr/bin}"
++ export PATH
++ 
++ # uncomment to log VPN connections
++Index: strongswan-5.2.1/src/libcharon/plugins/updown/updown_listener.c
++===================================================================
++--- strongswan-5.2.1.orig/src/libcharon/plugins/updown/updown_listener.c
+++++ strongswan-5.2.1/src/libcharon/plugins/updown/updown_listener.c
++@@ -240,6 +240,8 @@ static void invoke_once(private_updown_l
++ 	process_t *process;
++ 	char *envp[128] = {};
++ 
+++	push_env(envp, countof(envp), "PATH=%s", getenv("PATH"));
+++
++ 	me = ike_sa->get_my_host(ike_sa);
++ 	other = ike_sa->get_other_host(ike_sa);
++ 
