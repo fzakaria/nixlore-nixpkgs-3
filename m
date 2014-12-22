@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] easytag: Fix "Using the 'memory' GSettings backend" (see issue #4415).
-Date: Mon, 22 Dec 2014 15:14:04 +0000
-Message-ID: <5436.c67847572@nixpkgs.nixlore.dev>
-In-Reply-To: <5436@nixpkgs.nixlore.dev>
-References: <5436@nixpkgs.nixlore.dev>
+Subject: Re: shotwell: not storing configuration ("Using the 'memory' GSettings backend")
+Date: Mon, 22 Dec 2014 15:16:53 +0000
+Message-ID: <5433.reopened.1419261413@nixpkgs.nixlore.dev>
+In-Reply-To: <5433@nixpkgs.nixlore.dev>
+References: <5433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5436#issuecomment-67847572
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5433
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks.
+Reopened.
