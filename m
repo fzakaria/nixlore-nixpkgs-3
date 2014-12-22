@@ -1,15 +1,19 @@
-From: "aristidb" <aristidb@users.noreply.github.com>
+From: "bdimcheff" <bdimcheff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Unison: Use HTTPS, not HTTP
-Date: Mon, 22 Dec 2014 00:34:13 +0000
-Message-ID: <5417.c67791661@nixpkgs.nixlore.dev>
-In-Reply-To: <5417@nixpkgs.nixlore.dev>
-References: <5417@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fix compiled-in /bin/bash in foomatic filters
+Date: Mon, 22 Dec 2014 01:51:49 +0000
+Message-ID: <5428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5417#issuecomment-67791661
-X-GitHub-Login: aristidb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5428
+X-GitHub-Login: bdimcheff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why would it be good?
+Foomatic filters contained a 64-char c string hardcoded to /bin/bash.  This caused some filters (at least pdftops) to fail.
+
+I also had to increase the size of the string because nix paths are too long to fit in 64 chars.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5428
+base-commit: 6a7971bee73a560b6cb5ced97bbe364b01e3cd6d
