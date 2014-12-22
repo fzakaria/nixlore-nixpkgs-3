@@ -1,96 +1,50 @@
-From: "Charles Strahan" <charles.c.strahan@gmail.com>
+From: "tarsierscripter" <tarsierscripter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] mailcore2: new package
-Date: Mon, 22 Dec 2014 04:59:38 +0000
-Message-ID: <5430.patch.8ded25c82695@nixpkgs.nixlore.dev>
-In-Reply-To: <5430@nixpkgs.nixlore.dev>
-References: <5430@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Added Game_Music_Emu, a decoder plugin for mpd.
+Date: Mon, 22 Dec 2014 07:20:33 +0000
+Message-ID: <5431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5430/commits/8ded25c8269518f6afef7ee7b5500897b10095d5
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5431
+X-GitHub-Login: tarsierscripter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-MailCore 2 provides a simple and asynchronous API to work with e-mail
-protocols IMAP, POP and SMTP.
----
- .../libraries/mailcore2/default.nix           | 55 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/development/libraries/mailcore2/default.nix
+Added is a library for playing video game music and an option to the mpd package to support it. From the Game_Music_Emu website:
 
-diff --git a/pkgs/development/libraries/mailcore2/default.nix b/pkgs/development/libraries/mailcore2/default.nix
-new file mode 100644
-index 000000000000..a2891f9207d3
---- /dev/null
-+++ b/pkgs/development/libraries/mailcore2/default.nix
-@@ -0,0 +1,55 @@
-+{ stdenv, lib, fetchFromGitHub, cmake, libetpan, icu, cyrus_sasl, libctemplate
-+, libuchardet, pkgconfig, glib, libtidy, libxml2, libuuid, openssl
-+}:
-+
-+stdenv.mkDerivation rec {
-+  name = "mailcore2-${version}";
-+
-+  version = "0.5";
-+
-+  src = fetchFromGitHub {
-+    owner  = "MailCore";
-+    repo   = "mailcore2";
-+    rev    = version;
-+    sha256 = "1f2kpw8ha4j43jlimw0my9b7x1gbik7yyg1m87q6nhbbsci78qly";
-+  };
-+
-+  buildInputs = [
-+    libetpan cmake icu cyrus_sasl libctemplate libuchardet pkgconfig glib
-+    libtidy libxml2 libuuid openssl
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+       --replace "tidy/tidy.h" "tidy.h" \
-+       --replace "/usr/include/tidy" "${libtidy}/include" \
-+       --replace "/usr/include/libxml2" "${libxml2}/include/libxml2" \
-+  '';
-+
-+  cmakeFlags = [
-+    "-DBUILD_SHARED_LIBS=ON"
-+  ];
-+
-+  installPhase = ''
-+    mkdir $out
-+    cp -r src/include $out
-+
-+    mkdir $out/lib
-+    cp src/libMailCore.so $out/lib
-+  '';
-+
-+  doCheck = true;
-+  checkPhase = ''
-+    (
-+      cd unittest
-+      LD_LIBRARY_PATH="$(cd ../src; pwd)" TZ=PST8PDT ./unittestcpp ../../unittest/data
-+    )
-+  '';
-+
-+  meta = with lib; {
-+    description = "A simple and asynchronous API to work with e-mail protocols IMAP, POP and SMTP";
-+    homepage    = http://libmailcore.com;
-+    license     = licenses.bsd3;
-+    maintainers = with maintainers; [ cstrahan ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3d24427c3f39..c6c2145efdae 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12589,6 +12589,8 @@ let
- 
-   lilypond = callPackage ../misc/lilypond { guile = guile_1_8; };
- 
-+  mailcore2 = callPackage ../development/libraries/mailcore2 { };
-+
-   martyr = callPackage ../development/libraries/martyr { };
- 
-   mess = callPackage ../misc/emulators/mess {
+Game_Music_Emu is a collection of video game music file emulators that support the following formats and systems:
+
+AY  ZX Spectrum/Amstrad CPC
+GBS     Nintendo Game Boy
+GYM     Sega Genesis/Mega Drive
+HES     NEC TurboGrafx-16/PC Engine
+KSS     MSX Home Computer/other Z80 systems (doesn't support FM sound)
+NSF/NSFE    Nintendo NES/Famicom (with VRC 6, Namco 106, and FME-7 sound)
+SAP     Atari systems using POKEY sound chip
+SPC     Super Nintendo/Super Famicom
+VGM/VGZ     Sega Master System/Mark III, Sega Genesis/Mega Drive,BBC Micro
+
+Features:
+
+```
+Can be used in C and C++ code
+High emphasis has been placed on making the library very easy to use
+One set of common functions work with all emulators the same way
+Several code examples, including music player using SDL
+Portable code for use on any system with modern or older C++ compilers
+Adjustable output sample rate using quality band-limited resampling
+Uniform access to text information fields and track timing information
+End-of-track fading and automatic look ahead silence detection
+Treble/bass and stereo echo for AY/GBS/HES/KSS/NSF/NSFE/SAP/VGM
+Tempo can be adjusted and individual voices can be muted while playing
+Can read music data from file, memory, or custom reader function/class
+Can access track information without having to load into full emulator
+M3U track listing support for multi-track formats
+Modular design allows elimination of unneeded emulators/features 
+```
+
+This library has been used in game music players for Windows, Linux on several architectures, Mac OS, MorphOS, Xbox, PlayStation Portable, GP2X, and Nintendo DS.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5431
+base-commit: e0a6beef87b92ec0f3d931edc62f8525a4946758
