@@ -1,64 +1,68 @@
 From: "Charles Strahan" <charles.c.strahan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] libctemplate: bump version to 2.3
-Date: Mon, 22 Dec 2014 04:59:34 +0000
-Message-ID: <5430.patch.780114947ba8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] libtidy: new package
+Date: Mon, 22 Dec 2014 04:59:35 +0000
+Message-ID: <5430.patch.9a3a1b94e61b@nixpkgs.nixlore.dev>
 In-Reply-To: <5430@nixpkgs.nixlore.dev>
 References: <5430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5430/commits/780114947ba8ad7c7b6c741985179cae85ebcdfe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5430/commits/9a3a1b94e61b1a413c01235851cff87a6da140fa
 X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes some C++11 issues.
+A library and CLI to validate, correct, and pretty-print HTML files.
 ---
- .../libraries/libctemplate/default.nix        | 29 ++++++++++++-------
- 1 file changed, 18 insertions(+), 11 deletions(-)
+ .../development/libraries/libtidy/default.nix | 28 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/libraries/libtidy/default.nix
 
-diff --git a/pkgs/development/libraries/libctemplate/default.nix b/pkgs/development/libraries/libctemplate/default.nix
-index 36652f7abc7e..142025c1e51d 100644
---- a/pkgs/development/libraries/libctemplate/default.nix
-+++ b/pkgs/development/libraries/libctemplate/default.nix
-@@ -1,22 +1,29 @@
--{ stdenv, fetchurl }:
-+{ stdenv, fetchsvn, python }:
- 
- stdenv.mkDerivation rec {
-+  name = "ctemplate-${version}";
+diff --git a/pkgs/development/libraries/libtidy/default.nix b/pkgs/development/libraries/libtidy/default.nix
+new file mode 100644
+index 000000000000..412f34008f11
+--- /dev/null
++++ b/pkgs/development/libraries/libtidy/default.nix
+@@ -0,0 +1,28 @@
++{ stdenv, lib, fetchcvs, cmake, libtool, automake, autoconf }:
 +
-+  version = "2.3";
++stdenv.mkDerivation rec {
++  name = "libtidy-${version}";
 +
-+  src = fetchsvn {
-+    url = "http://ctemplate.googlecode.com/svn/tags/${name}";
-+    sha256 = "1kvh82mhazf4qz7blnv0rcax7vi524dmz6v6rp89z2h3qjilbvc7";
++  version = "1.46";
++
++  src = fetchcvs {
++    cvsRoot = ":pserver:anonymous@tidy.cvs.sourceforge.net:/cvsroot/tidy";
++    module  = "tidy";
++    date    = "2009-03-25";
++    sha256  = "0bnxn1qgjx1pfyn2q4y24yj1gwqq5bxwf5ksjljqzqzrmjv3q46x";
 +  };
 +
-+  buildInputs = [ python ];
-+
-+  postPatch = ''
-+    patchShebangs .
++  preConfigure = ''
++    source build/gnuauto/setup.sh
 +  '';
 +
-   meta = {
-     description = "A simple but powerful template language for C++";
-     longDescription = ''
-       CTemplate is a simple but powerful template language for C++. It
-       emphasizes separating logic from presentation: it is impossible to
--      embed application logic in this template language.  '';
-+      embed application logic in this template language.
-+    '';
-     homepage = http://code.google.com/p/google-ctemplate/;
-     license = "bsd";
-   };
--
--  pname = "ctemplate";
--  version = "2.2";
--  name = "${pname}-${version}";
--
--  src = fetchurl {
--    url = "http://ctemplate.googlecode.com/files/${name}.tar.gz";
--    sha256 = "0vv8gvyndppm9m5s1i5k0jvwcz41l1vfgg04r7nssdpzyz0cpwq4";
--  };
- }
++  buildInputs = [ libtool automake autoconf ];
++
++  meta = with lib; {
++    description = "Validate, correct, and pretty-print HTML files";
++    homepage    = http://tidy.sourceforge.net;
++    license     = licenses.mit;
++    platforms   = platforms.linux;
++    maintainers = with maintainers; [ cstrahan ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e4079defa3e2..16f845e52e26 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1644,6 +1644,8 @@ let
+ 
+   liboauth = callPackage ../development/libraries/liboauth { };
+ 
++  libtidy = callPackage ../development/libraries/libtidy { };
++
+   libtirpc = callPackage ../development/libraries/ti-rpc { };
+ 
+   libshout = callPackage ../development/libraries/libshout { };
