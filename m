@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Nvidia drivers update
-Date: Tue, 23 Dec 2014 23:07:44 +0000
-Message-ID: <5070.closed.1419376064@nixpkgs.nixlore.dev>
-In-Reply-To: <5070@nixpkgs.nixlore.dev>
-References: <5070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] attic: fix sha256
+Date: Tue, 23 Dec 2014 23:17:04 +0000
+Message-ID: <5429.c68009348@nixpkgs.nixlore.dev>
+In-Reply-To: <5429@nixpkgs.nixlore.dev>
+References: <5429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5429#issuecomment-68009348
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I wonder why the hash changed. IIRC it did work a few days ago. Are these tarballs generated on-demand? (And thus needing `fetchFromGithub` to be deterministic?)
