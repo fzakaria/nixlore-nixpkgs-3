@@ -1,15 +1,17 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/71] Pleasant ruby
-Date: Sat, 20 Dec 2014 10:24:14 +0000
-Message-ID: <4677.c67731463@nixpkgs.nixlore.dev>
-In-Reply-To: <4677@nixpkgs.nixlore.dev>
-References: <4677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Symbola: bump from 7.17 to 7.18
+Date: Tue, 23 Dec 2014 15:18:56 +0000
+Message-ID: <5034.c67960807@nixpkgs.nixlore.dev>
+In-Reply-To: <5034@nixpkgs.nixlore.dev>
+References: <5034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4677#issuecomment-67731463
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5034#issuecomment-67960807
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pr looks nice, can't wait for better ruby support.
+Uh, ah, I think that’s totally not great that both hinted and unhinted ttf’s are installed at the same time. How is it possible to chose which one I want? I guess, font config will just pick the first one in some order.
+
+That’s unfortunate that this was merged without #3504.
