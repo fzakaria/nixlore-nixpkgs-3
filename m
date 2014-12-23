@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upgrade gqrx 2.3.0 -> 2.3.2
-Date: Tue, 23 Dec 2014 09:27:58 +0000
-Message-ID: <5423.closed.1419326878@nixpkgs.nixlore.dev>
-In-Reply-To: <5423@nixpkgs.nixlore.dev>
-References: <5423@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add package 'trash-cli'.
+Date: Tue, 23 Dec 2014 09:29:40 +0000
+Message-ID: <5442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5423
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5442
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+A handy command line tool for managing the freedesktop.org trash can.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5442
+base-commit: 3bd2c4dabf8e103910f2b1a479ac373319cda80d
