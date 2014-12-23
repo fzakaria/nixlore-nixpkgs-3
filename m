@@ -1,23 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Stripping in stdenv should not ignore errors
-Date: Tue, 23 Dec 2014 16:50:56 +0000
-Message-ID: <5447@nixpkgs.nixlore.dev>
+Subject: Re: Pavucontrol doesn't render icons
+Date: Tue, 23 Dec 2014 17:10:40 +0000
+Message-ID: <5330.c67974435@nixpkgs.nixlore.dev>
+In-Reply-To: <5330@nixpkgs.nixlore.dev>
+References: <5330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5447
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5330#issuecomment-67974435
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ignoring errors is a source of non-determinism. E.g. if the disk is full:
-
-```
-strip:/nix/store/8zwj00xk91rl30g532pq00xvvnkvm58d-opencollada-1.3-18da7f4109a8eafaa290a33f5550501cc4c8bae8/lib/opencollada/steBji1n: No space left on device
-strip: cannot create tempdir for archive copying (error: No space left on device)
-```
-
-after which the build succeeds, but with a different result than if the disk had not been full.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/5447
+Fixed in master.
