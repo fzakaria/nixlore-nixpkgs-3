@@ -1,111 +1,79 @@
 From: "Tobias Geerinckx-Rice" <tobias.geerinckx.rice@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Add Gtk2 (and required Pango, Cairo & Glib) Perl bindings
-Date: Tue, 23 Dec 2014 14:30:22 +0000
-Message-ID: <5444.patch.119b73068561@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Add remotebox: VirtualBox client with remote management
+Date: Tue, 23 Dec 2014 14:30:23 +0000
+Message-ID: <5444.patch.d94aae21de77@nixpkgs.nixlore.dev>
 In-Reply-To: <5444@nixpkgs.nixlore.dev>
 References: <5444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5444/commits/119b73068561f1a2a9e21cdcd86fdd219e29ff21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5444/commits/d94aae21de77ce22a71c9220c9c5506432c72b08
 X-GitHub-Login: nckx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 61 ++++++++++++++++++++++++++++++++
- 1 file changed, 61 insertions(+)
+ .../virtualization/remotebox/default.nix      | 40 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/applications/virtualization/remotebox/default.nix
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 062f5af4e311..827e8ce830ad 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -548,6 +548,21 @@ let self = _self // overrides; _self = with self; {
-     };
-   };
- 
-+  Cairo = buildPerlPackage rec {
-+    name = "Cairo-1.105";
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/X/XA/XAOC/${name}.tar.gz";
-+      sha256 = "0im025wy1346w7b7hi6im08bfn6x4ma0cxmjz6xnk8riizm1s84q";
-+    };
-+    buildInputs = [ ExtUtilsDepends ExtUtilsPkgConfig pkgs.cairo ];
-+    meta = {
-+      homepage = http://gtk2-perl.sourceforge.net/;
-+      description = "Perl interface to the cairo 2d vector graphics library";
-+      maintainers = with maintainers; [ nckx ];
-+      license = with stdenv.lib.licenses; [ lgpl21Plus ];
-+    };
+diff --git a/pkgs/applications/virtualization/remotebox/default.nix b/pkgs/applications/virtualization/remotebox/default.nix
+new file mode 100644
+index 000000000000..a257ef27e9fd
+--- /dev/null
++++ b/pkgs/applications/virtualization/remotebox/default.nix
+@@ -0,0 +1,40 @@
++{ stdenv, fetchurl, perl, perlPackages }:
++
++stdenv.mkDerivation rec {
++  version = "1.9";
++  name = "remotebox-${version}";
++
++  src = fetchurl {
++    url = "${meta.homepage}/downloads/RemoteBox-${version}.tar.bz2";
++    sha256 = "0vsfz2qmha9nz60fyksgqqyrw4lz9z2d5isnwqc6afn8z3i1qmkp";
 +  };
 +
-   cam_pdf = buildPerlPackage rec {
-     name = "CAM-PDF-1.60";
-     src = fetchurl {
-@@ -3993,6 +4008,21 @@ let self = _self // overrides; _self = with self; {
-     };
-   };
- 
-+  Glib = buildPerlPackage rec {
-+    name = "Glib-1.306";
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/X/XA/XAOC/${name}.tar.gz";
-+      sha256 = "0j4kf707vy9vhpifwl6icc7rqyf75z2lhc626af7ag8srqva81ic";
-+    };
-+    buildInputs = [ ExtUtilsDepends ExtUtilsPkgConfig pkgs.glib ];
-+    meta = {
-+      homepage = http://gtk2-perl.sourceforge.net/;
-+      description = "Perl wrappers for the GLib utility and Object libraries";
-+      maintainers = with maintainers; [ nckx ];
-+      license = with stdenv.lib.licenses; [ lgpl3Plus ];
-+    };
-+  };
++  buildInputs = [ perl perlPackages.Gtk2 perlPackages.SOAPLite ];
 +
-   GnuPG = buildPerlPackage {
-     name = "GnuPG-0.19";
-     src = fetchurl {
-@@ -4058,6 +4088,21 @@ let self = _self // overrides; _self = with self; {
-     buildInputs = [ DataUUID CryptCBC ];
-   };
- 
-+  Gtk2 = buildPerlPackage rec {
-+    name = "Gtk2-1.2493";
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/X/XA/XAOC/${name}.tar.gz";
-+      sha256 = "1zhrvwl584yrf0b1rrkli0k2ly221xhdyix8ykmm9zs674gain0z";
-+    };
-+    buildInputs = [ ExtUtilsDepends ExtUtilsPkgConfig Pango pkgs.gtk2 ];
-+    meta = {
-+      homepage = http://gtk2-perl.sourceforge.net/
-+      description = "Perl interface to the 2.x series of the Gimp Toolkit library";
-+      maintainers = with maintainers; [ nckx ];
-+      license = with stdenv.lib.licenses; [ lgpl21Plus ];
-+    };
-+  };
++  installPhase = ''
++    mkdir -p $out/bin
++    cp -a docs/ share/ $out
 +
-   Guard = buildPerlPackage {
-     name = "Guard-1.022";
-     src = fetchurl {
-@@ -7093,6 +7138,22 @@ let self = _self // overrides; _self = with self; {
-     };
-   };
- 
-+  Pango = buildPerlPackage rec {
-+    name = "Pango-1.226";
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/X/XA/XAOC/${name}.tar.gz";
-+      sha256 = "0r4jx7d6gj6ixk2r5yr70biy1lpjxir08aywkw02g85wg6zkjw4z";
-+    };
-+    buildInputs = [ ExtUtilsDepends ExtUtilsPkgConfig pkgs.pango ];
-+    propagatedBuildInputs = [ Cairo Glib ];
-+    meta = {
-+      homepage = http://gtk2-perl.sourceforge.net/;
-+      description = "Layout and render international text";
-+      maintainers = with maintainers; [ nckx ];
-+      license = with stdenv.lib.licenses; [ lgpl21Plus ];
-+    };
-+  };
++    substituteInPlace remotebox --replace "\$Bin/" "\$Bin/../"
++    install -t $out/bin remotebox
 +
-   ParamsClassify = buildPerlPackage rec {
-     name = "Params-Classify-0.013";
-     src = fetchurl {
++    mkdir -p $out/share/applications
++    cp -p packagers-readme/*.desktop $out/share/applications
++  '';
++
++  meta = with stdenv.lib; {
++    description = "VirtualBox client with remote management";
++    homepage = http://remotebox.knobgoblin.org.uk/;
++    license = with licenses; gpl2Plus;
++    longDescription = ''
++      VirtualBox is traditionally considered to be a virtualization solution
++      aimed at the desktop.  While it is certainly possible to install
++      VirtualBox on a server, it offers few remote management features beyond
++      using the vboxmanage command line.
++      RemoteBox aims to fill this gap by providing a graphical VirtualBox
++      client which is able to manage a VirtualBox server installation.
++    '';
++    maintainers = with maintainers; [ nckx ];
++    platforms = with platforms; all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 91a70516eb0e..80d8ea8bca0e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2274,6 +2274,8 @@ let
+ 
+   remmina = callPackage ../applications/networking/remote/remmina {};
+ 
++  remotebox = callPackage ../applications/virtualization/remotebox {};
++
+   renameutils = callPackage ../tools/misc/renameutils { };
+ 
+   replace = callPackage ../tools/text/replace { };
