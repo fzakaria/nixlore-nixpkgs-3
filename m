@@ -1,79 +1,31 @@
-From: "Tobias Geerinckx-Rice" <tobias.geerinckx.rice@gmail.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Add remotebox: VirtualBox client with remote management
-Date: Tue, 23 Dec 2014 14:30:23 +0000
-Message-ID: <5444.patch.d94aae21de77@nixpkgs.nixlore.dev>
-In-Reply-To: <5444@nixpkgs.nixlore.dev>
-References: <5444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Create service abstraction layer (proposal, prototype)
+Date: Tue, 23 Dec 2014 14:43:45 +0000
+Message-ID: <5246.c67957240@nixpkgs.nixlore.dev>
+In-Reply-To: <5246@nixpkgs.nixlore.dev>
+References: <5246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5444/commits/d94aae21de77ce22a71c9220c9c5506432c72b08
-X-GitHub-Login: nckx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5246#issuecomment-67957240
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../virtualization/remotebox/default.nix      | 40 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/applications/virtualization/remotebox/default.nix
+> I'm not in favor of a service abstraction layer. We've already had one (`jobs`) and it doesn't work very well, because you can't really prevent the semantics of the underlying init system from leaking through. For instance, the `jobs` attribute exposed Upstart's notion of dependencies between services, which is very different from systemd's.
 
-diff --git a/pkgs/applications/virtualization/remotebox/default.nix b/pkgs/applications/virtualization/remotebox/default.nix
-new file mode 100644
-index 000000000000..a257ef27e9fd
---- /dev/null
-+++ b/pkgs/applications/virtualization/remotebox/default.nix
-@@ -0,0 +1,40 @@
-+{ stdenv, fetchurl, perl, perlPackages }:
-+
-+stdenv.mkDerivation rec {
-+  version = "1.9";
-+  name = "remotebox-${version}";
-+
-+  src = fetchurl {
-+    url = "${meta.homepage}/downloads/RemoteBox-${version}.tar.bz2";
-+    sha256 = "0vsfz2qmha9nz60fyksgqqyrw4lz9z2d5isnwqc6afn8z3i1qmkp";
-+  };
-+
-+  buildInputs = [ perl perlPackages.Gtk2 perlPackages.SOAPLite ];
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp -a docs/ share/ $out
-+
-+    substituteInPlace remotebox --replace "\$Bin/" "\$Bin/../"
-+    install -t $out/bin remotebox
-+
-+    mkdir -p $out/share/applications
-+    cp -p packagers-readme/*.desktop $out/share/applications
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "VirtualBox client with remote management";
-+    homepage = http://remotebox.knobgoblin.org.uk/;
-+    license = with licenses; gpl2Plus;
-+    longDescription = ''
-+      VirtualBox is traditionally considered to be a virtualization solution
-+      aimed at the desktop.  While it is certainly possible to install
-+      VirtualBox on a server, it offers few remote management features beyond
-+      using the vboxmanage command line.
-+      RemoteBox aims to fill this gap by providing a graphical VirtualBox
-+      client which is able to manage a VirtualBox server installation.
-+    '';
-+    maintainers = with maintainers; [ nckx ];
-+    platforms = with platforms; all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 91a70516eb0e..80d8ea8bca0e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2274,6 +2274,8 @@ let
- 
-   remmina = callPackage ../applications/networking/remote/remmina {};
- 
-+  remotebox = callPackage ../applications/virtualization/remotebox {};
-+
-   renameutils = callPackage ../tools/misc/renameutils { };
- 
-   replace = callPackage ../tools/text/replace { };
+And the reason was that we didn't have two implementations to see the
+problems clearly from the very beginning.
+
+> Worse, this will condemn us to using no more than the greatest common denominator of init systems, which is pretty small. It means we won't be able to use any of systemd's great features (e.g. socket activation, startup notification, reliable stopping of services, sandboxing, etc.).
+
+Actually, SAL is able to provide more information for the supervisors 
+that want to use it.
+
+> It also doesn't provide advantages on NixOS, since it only supports systemd.
+
+Which could be improved, too.
+
+Also, just like we try to keep most packages in NixPkgs portable to
+non-NixOS, it can be a good idea to keep most simple services in NixOS
+portable to other supervisors.
