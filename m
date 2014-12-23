@@ -1,24 +1,26 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "pmahoney" <pmahoney@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nodePackages: are (mostly) broken
-Date: Tue, 23 Dec 2014 21:25:26 +0000
-Message-ID: <5450.c68000194@nixpkgs.nixlore.dev>
-In-Reply-To: <5450@nixpkgs.nixlore.dev>
-References: <5450@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update skarnet.org software for 2.0 release.
+Date: Tue, 23 Dec 2014 21:26:42 +0000
+Message-ID: <5453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5450#issuecomment-68000194
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5453
+X-GitHub-Login: pmahoney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well sander has changed a lot of things in generated expressions, he made
-his own buildNodePackage, now i would like to know what are integration
-plans of his work.
-On Dec 23, 2014 9:31 PM, "Domen Kožar" notifications@github.com wrote:
+New build system using configure script and GNU Make 4.0, and new
+releases of the following using the new build system:
 
-> What help do you need?
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/issues/5450#issuecomment-67995384.
+execline 2.0.0.0
+s6 2.0.0.0
+s6-dns 2.0.0.0
+s6-linux-utils 2.0.0.0
+s6-networking 2.0.0.0
+s6-portable-utils 2.0.0.0
+skalibs 2.0.0.0
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5453
+base-commit: d682779be7f419d125d6949250bc3a18d0d79d7e
