@@ -1,29 +1,15 @@
-From: "bawolk" <bawolk@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vim segfaults when executing python command
-Date: Tue, 23 Dec 2014 23:04:29 +0000
-Message-ID: <5457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Nvidia drivers update
+Date: Tue, 23 Dec 2014 23:07:44 +0000
+Message-ID: <5070.closed.1419376064@nixpkgs.nixlore.dev>
+In-Reply-To: <5070@nixpkgs.nixlore.dev>
+References: <5070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5457
-X-GitHub-Login: bawolk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5070
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After installing  python and vim_configrable via
-$ nix-env -iA nixos.pkgs.pythonFull
-$ nix-env -iA nixos.pkgs.vimNox
-
-I ran
-$ vim
-which seemed functional until I tried the command
-:python print "Hi"
-which immediatelty segfaulted
-
-[bruce@nixos:~]$ vim
-Vim: Caught deadly signal SEGV
-Vim: Finished.
-Segmentation fault
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/5457
+Closed without merging.
