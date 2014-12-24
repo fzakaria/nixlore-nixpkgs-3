@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "mvcisback" <mvcisback@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mutableUsers = false, but users can still set their passwords
-Date: Wed, 24 Dec 2014 08:50:56 +0000
-Message-ID: <5459.c68037481@nixpkgs.nixlore.dev>
-In-Reply-To: <5459@nixpkgs.nixlore.dev>
-References: <5459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Rawdog RSS Reader
+Date: Wed, 24 Dec 2014 19:14:22 +0000
+Message-ID: <5460.c68070289@nixpkgs.nixlore.dev>
+In-Reply-To: <5460@nixpkgs.nixlore.dev>
+References: <5460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5459#issuecomment-68037481
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5460#issuecomment-68070289
+X-GitHub-Login: mvcisback
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/issues/3788#issuecomment-53424314
+@iElectric done
