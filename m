@@ -1,31 +1,22 @@
-From: "Marcell Vazquez-Chanlatte" <mvc@linux.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] setting namePrefix = "" in rawdog
-Date: Wed, 24 Dec 2014 03:32:44 +0000
-Message-ID: <5460.patch.8622b76dbffc@nixpkgs.nixlore.dev>
-In-Reply-To: <5460@nixpkgs.nixlore.dev>
-References: <5460@nixpkgs.nixlore.dev>
+Subject: Re: mutableUsers = false, but users can still set their passwords
+Date: Wed, 24 Dec 2014 05:40:47 +0000
+Message-ID: <5459.c68028251@nixpkgs.nixlore.dev>
+In-Reply-To: <5459@nixpkgs.nixlore.dev>
+References: <5459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5460/commits/8622b76dbffc92403fb6dff1099558de821e15b3
-X-GitHub-Login: mvcisback
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5459#issuecomment-68028251
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/feedreaders/rawdog/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Could you try adding `passwd` to `environmant.systemPackages`
+(well, actually the `shadow` package) and 
+`security.setuidPrograms`? Maybe you would need to 
+`mount --bind` a writeable copy of `/etc/shadow` over 
+generated `/etc/shadow`. 
 
-diff --git a/pkgs/applications/networking/feedreaders/rawdog/default.nix b/pkgs/applications/networking/feedreaders/rawdog/default.nix
-index 8861e5e95b5f..fc494c6aebc0 100644
---- a/pkgs/applications/networking/feedreaders/rawdog/default.nix
-+++ b/pkgs/applications/networking/feedreaders/rawdog/default.nix
-@@ -9,6 +9,8 @@ pythonPackages.buildPythonPackage rec {
-   };
- 
-   propagatedBuildInputs = with pythonPackages; [ feedparser ];
-+
-+  namePrefix = "";
-   
-   meta = {
-     homepage = "http://offog.org/code/rawdog/";
+It won't work across rebuilds/reboots, but if it works at least
+temporarily, we would know whether a simple fix is enough.
