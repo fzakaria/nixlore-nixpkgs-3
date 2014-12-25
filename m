@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nodePackages: are (mostly) broken
-Date: Thu, 25 Dec 2014 12:35:17 +0000
-Message-ID: <5450.c68101999@nixpkgs.nixlore.dev>
-In-Reply-To: <5450@nixpkgs.nixlore.dev>
-References: <5450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modules: Add mkSinkUndeclaredOptions.
+Date: Thu, 25 Dec 2014 22:21:57 +0000
+Message-ID: <5421.c68114303@nixpkgs.nixlore.dev>
+In-Reply-To: <5421@nixpkgs.nixlore.dev>
+References: <5421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5450#issuecomment-68101999
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5421#issuecomment-68114303
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@svanderburg What's the benefit behind this smart version detection for recursive dependencies? As far as i understand it should not matter if only exact versions are matched, then it's up to npm to choose what he wants and from nix point of view it works.
+I used "Sink" to mean that anything which does inside never exit.
