@@ -1,32 +1,40 @@
 From: "Ryan Trinkle" <ryan.trinkle@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/68] Another try at fixing the install_name_tool issue.
-Date: Thu, 25 Dec 2014 03:05:49 +0000
-Message-ID: <5463.patch.fa211963ed52@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/68] Fix ca-bundle.crt file location.
+Date: Thu, 25 Dec 2014 03:05:50 +0000
+Message-ID: <5463.patch.ebf364acfcfa@nixpkgs.nixlore.dev>
 In-Reply-To: <5463@nixpkgs.nixlore.dev>
 References: <5463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5463/commits/fa211963ed52a092836ee5bdd1423f99d620cf3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5463/commits/ebf364acfcfa4b1d8f25cf8fff6f4c87c51e379b
 X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/cabal/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/development/tools/haskell/ghcjs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/cabal/default.nix b/pkgs/build-support/cabal/default.nix
-index d73b4a1f364c..9b0ed44a6e67 100644
---- a/pkgs/build-support/cabal/default.nix
-+++ b/pkgs/build-support/cabal/default.nix
-@@ -275,8 +275,7 @@ assert !enableStaticLibraries -> versionOlder "7.7" ghc.version;
- 
-               ${optionalString (self.enableSharedExecutables && self.isExecutable && self.stdenv.isDarwin) ''
-                 for exe in "$out/bin/"* ; do
--                  install_name_tool -add_rpath \
--                    $out/lib/${ghc.ghc.name}/${self.pname}-${self.version} $exe
-+                  install_name_tool -add_rpath $out/lib/${ghc.ghc.name}/${self.pname}-${self.version} $exe || true # Ignore failures, which seem to be due to hitting bash scripts rather than binaries
-                 done
-               ''}
- 
+diff --git a/pkgs/development/tools/haskell/ghcjs/default.nix b/pkgs/development/tools/haskell/ghcjs/default.nix
+index e3f5f29f6f94..13fe5e61c2ea 100644
+--- a/pkgs/development/tools/haskell/ghcjs/default.nix
++++ b/pkgs/development/tools/haskell/ghcjs/default.nix
+@@ -8,7 +8,7 @@
+ , regexPosix, alex, happy, git, gnumake, gcc, autoconf, patch
+ , automake, libtool, cabalInstallGhcjs, gmp, base16Bytestring
+ , cryptohash, executablePath, transformersCompat
+-, haddock, hspec, xhtml, primitive
++, haddock, hspec, xhtml, primitive, cacert
+ }:
+ cabal.mkDerivation (self: rec {
+   pname = "ghcjs";
+@@ -79,7 +79,7 @@ cabal.mkDerivation (self: rec {
+   '';
+   postInstall = ''
+     export HOME=$(pwd)
+-    export GIT_SSL_CAINFO=/etc/ssl/certs/ca-bundle.crt
++    export GIT_SSL_CAINFO=${cacert}/etc/ca-bundle.crt
+     git clone git://github.com/ghcjs/ghcjs-boot.git
+     cd ghcjs-boot
+     git checkout f9f79d0cf40212943bcc1ad2672f2e0a7af2b7c9
