@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/68] Add support for GHCJS
-Date: Thu, 25 Dec 2014 20:22:59 +0000
-Message-ID: <5463.c68112098@nixpkgs.nixlore.dev>
-In-Reply-To: <5463@nixpkgs.nixlore.dev>
-References: <5463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fldigi 3.21.83 -> 3.22.02
+Date: Thu, 25 Dec 2014 22:12:14 +0000
+Message-ID: <5464.merged.1419545534@nixpkgs.nixlore.dev>
+In-Reply-To: <5464@nixpkgs.nixlore.dev>
+References: <5464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5463#issuecomment-68112098
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5464
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't merge cleanly.
+Merged into master as 67b56ea5d8eda9bb49e3006a7c09565adbe9c8f9.
