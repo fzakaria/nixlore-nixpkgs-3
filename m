@@ -1,36 +1,32 @@
 From: "Ryan Trinkle" <ryan.trinkle@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/68] Ensure regex-posix is available to build ghcjs even if tests are disabled.
-Date: Thu, 25 Dec 2014 03:05:47 +0000
-Message-ID: <5463.patch.81a5395c230d@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/68] Prevent install_name_tool from causing a failure when it encounters a non-Mach-O file (e.g.: a bash script).
+Date: Thu, 25 Dec 2014 03:05:48 +0000
+Message-ID: <5463.patch.bc92dcd08c2e@nixpkgs.nixlore.dev>
 In-Reply-To: <5463@nixpkgs.nixlore.dev>
 References: <5463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5463/commits/81a5395c230d95f6ad07a6a100fffbb9d5b4e4d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5463/commits/bc92dcd08c2e02610297cd607274fcd57c30c823
 X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/haskell/ghcjs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/build-support/cabal/ghcjs.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/haskell/ghcjs/default.nix b/pkgs/development/tools/haskell/ghcjs/default.nix
-index 4feffcd7f4c4..e3f5f29f6f94 100644
---- a/pkgs/development/tools/haskell/ghcjs/default.nix
-+++ b/pkgs/development/tools/haskell/ghcjs/default.nix
-@@ -64,11 +64,11 @@ cabal.mkDerivation (self: rec {
-     alex happy git gnumake gcc autoconf automake libtool patch gmp
-     base16Bytestring cryptohash executablePath haddockInternal
-     transformersCompat QuickCheck haddock hspec xhtml
--    ghcjsPrim
-+    ghcjsPrim regexPosix
-   ];
-   buildTools = [ nodejs git ];
-   testDepends = [
--    HUnit regexPosix testFramework testFrameworkHunit
-+    HUnit testFramework testFrameworkHunit
-   ];
-   postConfigure = ''
-     echo Patching ghcjs with absolute paths to the Nix store
+diff --git a/pkgs/build-support/cabal/ghcjs.nix b/pkgs/build-support/cabal/ghcjs.nix
+index d74c30180e29..f7fc515432e3 100644
+--- a/pkgs/build-support/cabal/ghcjs.nix
++++ b/pkgs/build-support/cabal/ghcjs.nix
+@@ -259,8 +259,7 @@ in
+ 
+               ${optionalString (self.enableSharedExecutables && self.isExecutable && self.stdenv.isDarwin) ''
+                 for exe in $out/bin/* ; do
+-                  install_name_tool -add_rpath \
+-                    $out/lib/${ghc.ghc.name}/${self.pname}-${self.version} $exe
++                  install_name_tool -add_rpath $out/lib/${ghc.ghc.name}/${self.pname}-${self.version} $exe || true # Ignore failures, which seem to be due to hitting bash scripts rather than binaries
+                 done
+               ''}
+ 
