@@ -1,40 +1,36 @@
 From: "Ryan Trinkle" <ryan.trinkle@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/68] ...
-Date: Thu, 25 Dec 2014 03:05:46 +0000
-Message-ID: <5463.patch.00b108871df4@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/68] Ensure regex-posix is available to build ghcjs even if tests are disabled.
+Date: Thu, 25 Dec 2014 03:05:47 +0000
+Message-ID: <5463.patch.81a5395c230d@nixpkgs.nixlore.dev>
 In-Reply-To: <5463@nixpkgs.nixlore.dev>
 References: <5463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5463/commits/00b108871df4361645a9d34e1b808d08ca2b53ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5463/commits/81a5395c230d95f6ad07a6a100fffbb9d5b4e4d5
 X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/haskell-defaults.nix | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+ pkgs/development/tools/haskell/ghcjs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/haskell-defaults.nix b/pkgs/top-level/haskell-defaults.nix
-index fa71db6ae584..16879a174dd4 100644
---- a/pkgs/top-level/haskell-defaults.nix
-+++ b/pkgs/top-level/haskell-defaults.nix
-@@ -31,15 +31,8 @@
-       extension = self: super: {
-         noHaddock = true;
-         hyperlinkSource = false;
--      };
--    };
--
--    # Temporary workaround for https://github.com/NixOS/nixpkgs/issues/3540
--    systemFileio = super.systemFileio.override {
--      cabal = super.cabal.override {
--        extension = self: super: {
--          doCheck = false;
--        };
-+        # Temporary workaround for https://github.com/NixOS/nixpkgs/issues/3540
-+        doCheck = false;
-       };
-     };
-   });
+diff --git a/pkgs/development/tools/haskell/ghcjs/default.nix b/pkgs/development/tools/haskell/ghcjs/default.nix
+index 4feffcd7f4c4..e3f5f29f6f94 100644
+--- a/pkgs/development/tools/haskell/ghcjs/default.nix
++++ b/pkgs/development/tools/haskell/ghcjs/default.nix
+@@ -64,11 +64,11 @@ cabal.mkDerivation (self: rec {
+     alex happy git gnumake gcc autoconf automake libtool patch gmp
+     base16Bytestring cryptohash executablePath haddockInternal
+     transformersCompat QuickCheck haddock hspec xhtml
+-    ghcjsPrim
++    ghcjsPrim regexPosix
+   ];
+   buildTools = [ nodejs git ];
+   testDepends = [
+-    HUnit regexPosix testFramework testFrameworkHunit
++    HUnit testFramework testFrameworkHunit
+   ];
+   postConfigure = ''
+     echo Patching ghcjs with absolute paths to the Nix store
