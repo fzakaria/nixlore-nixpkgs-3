@@ -1,15 +1,15 @@
-From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update aliceml to use git version of Alice ML
-Date: Fri, 26 Dec 2014 11:22:01 +0000
-Message-ID: <5013.c68136861@nixpkgs.nixlore.dev>
-In-Reply-To: <5013@nixpkgs.nixlore.dev>
-References: <5013@nixpkgs.nixlore.dev>
+Subject: Re: ISO boot: frequent graphics problems
+Date: Fri, 26 Dec 2014 20:48:30 +0000
+Message-ID: <4659.c68157515@nixpkgs.nixlore.dev>
+In-Reply-To: <4659@nixpkgs.nixlore.dev>
+References: <4659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5013#issuecomment-68136861
-X-GitHub-Login: sjmackenzie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4659#issuecomment-68157515
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you so much @7c6f434c
+Well, mine is unable to find firmware regardless of the kernel version, I think there is a bigger problem with the driver rework in the newest kernels.
