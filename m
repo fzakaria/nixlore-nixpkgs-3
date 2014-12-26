@@ -1,15 +1,21 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/sudo: preserve $MODULE_DIR
-Date: Fri, 26 Dec 2014 18:53:35 +0000
-Message-ID: <5466.c68153214@nixpkgs.nixlore.dev>
+Date: Fri, 26 Dec 2014 19:32:56 +0000
+Message-ID: <5466.c68154659@nixpkgs.nixlore.dev>
 In-Reply-To: <5466@nixpkgs.nixlore.dev>
 References: <5466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5466#issuecomment-68153214
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5466#issuecomment-68154659
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What are the security implications of passing a potentially untrusted MODULES_DIR?
+Hm, I didn't think of that. sudo already preserves SSH_AUTH_SOCK, so I just assumed it would be OK to preserve environment variables like that.
+
+Thinking...
+
+If the user is allowed to use sudo in the first place, there is nothing stopping that user from running "sudo MODULE_DIR=/something/bad modprobe" anyway?
+
+I think malicious environment variables are only dangerous when setuid binaries are involved, not with sudo.
