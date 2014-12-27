@@ -1,16 +1,17 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "eduarrrd" <eduarrrd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Does it make sense for propagatedBuildInputs to get written out in fixupPhase?
-Date: Sat, 27 Dec 2014 18:01:57 +0000
-Message-ID: <5483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add photoqt-1.1.0.1
+Date: Sat, 27 Dec 2014 18:15:22 +0000
+Message-ID: <5479.c68185804@nixpkgs.nixlore.dev>
+In-Reply-To: <5479@nixpkgs.nixlore.dev>
+References: <5479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5483
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5479#issuecomment-68185804
+X-GitHub-Login: eduarrrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The nixpkgs documentation says it does typical fixuppy things, like stripping executables. I was very confused when my `propagatedBuildInputs` specification turned out to be a no-op when I disabled `fixupPhase` in my expression. I eventually figured it out, but it seems counterintuitive and like a questionable place for that behavior to happen. Is there somewhere better for it?
+@bjornfor All done. Thanks!
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/5483
+Also, graphicsmagick functionality works now.
