@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add photoqt-1.1.0.1
-Date: Sat, 27 Dec 2014 12:16:53 +0000
-Message-ID: <5479.c68176820@nixpkgs.nixlore.dev>
-In-Reply-To: <5479@nixpkgs.nixlore.dev>
-References: <5479@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hammer: version bump
+Date: Sat, 27 Dec 2014 13:37:48 +0000
+Message-ID: <5481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5479#issuecomment-68176820
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5481
+X-GitHub-Login: sjmackenzie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eduarrrd: You can try `preConfigure = "export FOO=bar"`.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5481
+base-commit: 8a1347c47a639b5859a3bc866808b5ba62a90bf4
