@@ -1,17 +1,22 @@
-From: "rzetterberg" <rzetterberg@users.noreply.github.com>
+From: "teh" <teh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS installer: ata5 error "READ DMA EXT" failed on healthy disk
-Date: Sun, 28 Dec 2014 12:40:53 +0000
-Message-ID: <5474.c68206090@nixpkgs.nixlore.dev>
-In-Reply-To: <5474@nixpkgs.nixlore.dev>
-References: <5474@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update elm to 0.14.
+Date: Sun, 28 Dec 2014 13:40:09 +0000
+Message-ID: <5488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5474#issuecomment-68206090
-X-GitHub-Login: rzetterberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5488
+X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I switched SATA-connectors on the disks to see whether anything changed, but that didn't make a difference. 
+Note that elm now has a different package split: The existing hackage
+Elm 0.13 package was split into elm-compiler, elm-make and
+elm-package.
 
-The drive is 4 years old, maybe it is about to fail but the older toolchain in Debian does not detect these early signs?
+I kept the 0.13 version of elm around in case someone depends
+on it.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5488
+base-commit: 0dcdb3c76aee0be90b1be739ad160b010706fc00
