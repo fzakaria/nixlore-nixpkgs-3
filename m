@@ -1,57 +1,37 @@
-From: "tensorfields" <tensorfields@users.noreply.github.com>
+From: "matejc" <matejc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-install: "error: the group `nixbld' specified in `build-users-group' does not exist"
-Date: Sun, 28 Dec 2014 22:49:36 +0000
-Message-ID: <5494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd-journal-gatewayd: add systemd-journal group
+Date: Sun, 28 Dec 2014 22:50:31 +0000
+Message-ID: <5486.c68222415@nixpkgs.nixlore.dev>
+In-Reply-To: <5486@nixpkgs.nixlore.dev>
+References: <5486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5494
-X-GitHub-Login: tensorfields
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5486#issuecomment-68222415
+X-GitHub-Login: matejc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When trying to install a NixOS 14.12.219 with a stock configuration, `gummiboot-builder.py` fails during the `nixos-install` process:
+I just re-tested your theory
+1. remove `/var/log/journal` folder
+2. remove the third line, so it now looks like this:
+
 ```
-[root@nixos:~]# nixos-install
-building the system configuration...
-copying NixOS/Nixpkgs sources...
-finalising the installation...
-Copied /nix/store/szix6xpdmvabf0fs57162issprrbj2c3-gummiboot-45/lib/gummiboot/gummibootx64.efi to /boot/EFI/gummiboot/gummibootx64.efi.
-Copied /nix/store/szix6xpdmvabf0fs57162issprrbj2c3-gummiboot-45/lib/gummiboot/gummibootx64.efi to /boot/EFI/Boot/BOOTX64.EFI.
-Created EFI boot entry "Linux Boot Manager".
-error: the group ‘nixbld’ specified in ‘build-users-group’ does not exist
-Traceback (most recent call last):
-  File "/nix/store/m94d69c16xswpfbnxd8422z323cd1hkq-gummiboot-builder.py", line 111, in <module>
-    gens = get_generations("system")
-  File "/nix/store/m94d69c16xswpfbnxd8422z323cd1hkq-gummiboot-builder.py", line 66, in get_generations
-    "/nix/var/nix/profiles/%s" % (profile)
-  File "/nix/store/rhghn8brqrz4j5ndkhwnm4afqjvk7zi8-python-2.7.9/lib/python2.7/subprocess.py", line 573, in check_output
-    raise CalledProcessError(retcode, cmd, output=output)
-subprocess.CalledProcessError: Command '['/nix/store/2v5ck8fgz2m38l9fg6m9d4x0afsydfk6-nix-1.8/bin/nix-env', '--list-generations', '-p', '/nix/var/nix/profiles/system']' returned non-zero exit status 1
+  z /var/log/journal 2755 root systemd-journal - -
+  z /var/log/journal/%m 2755 root systemd-journal - -
 ```
-Running the failing commands manually returns a zero exit status,
+1. rebuild and reboot
+   (all this done to get the cleanest environment)
+   and I get the following output:
+
 ```
-[root@nixos:~]# /mnt/nix/store/2v5ck8fgz2m38l9fg6m9d4x0afsydfk6-nix-1.8/bin/nix-env --list-generations -p /mnt/nix/var/nix/profiles/system
-   1   2014-12-28 06:19:02   
-   2   2014-12-28 06:23:26   
-   3   2014-12-28 06:33:20   
-   4   2014-12-28 06:38:02   
-   5   2014-12-28 06:40:53   
-   6   2014-12-28 06:46:02   
-   7   2014-12-28 06:50:25   
-   8   2014-12-28 06:52:05   
-   9   2014-12-28 06:52:46   
-  10   2014-12-28 06:58:40   
-  11   2014-12-28 06:59:18   
-  12   2014-12-28 06:59:38   
-  13   2014-12-28 07:02:06   
-  14   2014-12-28 07:17:10   
-  15   2014-12-28 23:24:42   
-  16   2014-12-28 23:25:26   (current)
-```
-```
-[root@nixos:~]# /mnt/nix/store/m94d69c16xswpfbnxd8422z323cd1hkq-gummiboot-builder.py /mnt/etc/nixos/configuration.nix
+$ ls -lah /var/log/journal/3db2b25a095d40a5afdaa4e550baca33
+total 8.1M
+drwxr-sr-x+ 2 root systemd-journal 4.0K Dec 28 23:39 .
+drwxr-sr-x+ 3 root systemd-journal 4.0K Dec 28 23:39 ..
+-rw-r-----+ 1 root root            8.0M Dec 28 23:39 system.journal
 ```
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/5494
+and the web interface is not working therefore user with group `systemd-journal` can not read journals
+
+The [link](http://lists.freedesktop.org/archives/systemd-devel/2014-April/018720.html) I gave is the other solution, replace `z` with `Z` in second line (making it recursive).. but than everybody can then read the logs because of `2755` and not to mention there are executable flags for logs.
