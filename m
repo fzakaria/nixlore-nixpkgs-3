@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd-journal-gatewayd: add systemd-journal group
-Date: Sun, 28 Dec 2014 10:23:38 +0000
-Message-ID: <5486.c68203383@nixpkgs.nixlore.dev>
-In-Reply-To: <5486@nixpkgs.nixlore.dev>
-References: <5486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] btsync groups
+Date: Sun, 28 Dec 2014 11:06:03 +0000
+Message-ID: <5487.c68204201@nixpkgs.nixlore.dev>
+In-Reply-To: <5487@nixpkgs.nixlore.dev>
+References: <5487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5486#issuecomment-68203383
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5487#issuecomment-68204201
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you positive this affects fresh nixos installs?
+@luke-clifton: the group should have the same id as the user (113)
