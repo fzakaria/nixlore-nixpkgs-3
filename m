@@ -1,23 +1,17 @@
-From: "matejc" <matejc@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] systemd-journal-gatewayd: add systemd-journal group
-Date: Sun, 28 Dec 2014 17:53:05 +0000
-Message-ID: <5486.c68214050@nixpkgs.nixlore.dev>
+Date: Sun, 28 Dec 2014 19:02:50 +0000
+Message-ID: <5486.c68215985@nixpkgs.nixlore.dev>
 In-Reply-To: <5486@nixpkgs.nixlore.dev>
 References: <5486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5486#issuecomment-68214050
-X-GitHub-Login: matejc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5486#issuecomment-68215985
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please do not -1, on a working solution, and we are not using `systemd.conf` at all, if you want to use it, do:
+Why not? A "-1" is just a vote. (I didn't close the PR.) There are many ways to get something working, and some ways are better/worse than others. I'm just expressing my opinion.
 
-```
-  environment = {
-    etc."tmpfiles.d/systemd.conf".text = builtins.readFile "${config.systemd.package}/example/tmpfiles.d/systemd.conf";
-  }
-```
-
-and `/etc/tmpfiles.d/nixos.conf` is empty
+If systemd is incompletely packaged on nixos (lacking tmpfiles.d config), adding another (non-standard) config doesn't seem like a right way to go (in the long run). I'd rather see systemd handle this the way it was designed to. And that will fix permissions for newly created files too, so we don't have to rely on the activation script to fixup permissions on files that journald creates at runtime.
