@@ -1,49 +1,47 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] python: Add new package discogs_client.
-Date: Mon, 29 Dec 2014 00:26:18 +0000
-Message-ID: <5496.patch.dc243f9d30a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] python: Add new package audiotools.
+Date: Mon, 29 Dec 2014 00:26:19 +0000
+Message-ID: <5496.patch.f8702f3207b7@nixpkgs.nixlore.dev>
 In-Reply-To: <5496@nixpkgs.nixlore.dev>
 References: <5496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5496/commits/dc243f9d30a794f6707e5e67b27d4be4f923683e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5496/commits/f8702f3207b7d09b4902b57d4d7c03b681f45ba2
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needed in order to fetch Discogs album information in beets.
+This is needed for the replaygain plugin in beets.
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- pkgs/top-level/python-packages.nix | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ pkgs/top-level/python-packages.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1f7f04585e58..44d698676e1b 100644
+index 44d698676e1b..1f84bf222200 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2168,6 +2168,23 @@ let
+@@ -546,6 +546,21 @@ let
      };
    };
  
-+  discogs_client = buildPythonPackage rec {
-+    name = "discogs-client-2.0.2";
++  audiotools = buildPythonPackage rec {
++    name = "audiotools-2.22";
 +
 +    src = pkgs.fetchurl {
-+      url = "https://pypi.python.org/packages/source/d/discogs-client/${name}.tar.gz";
-+      md5 = "2cc57e1d134aa93404e779b9311676fa";
++      url = "mirror://sourceforge/audiotools/${name}.tar.gz";
++      sha256 = "1c52pggsbxdbj8h92njf4h0jgfndh4yv58ad723pidys47nw1y71";
 +    };
 +
-+    propagatedBuildInputs = with self; [ oauth2 requests ];
-+
 +    meta = {
-+      description = "Official Python API client for Discogs";
-+      license = licenses.bsd2;
-+      homepage = "https://github.com/discogs/discogs_client";
++      description = "Utilities and Python modules for handling audio.";
++      homepage = "http://audiotools.sourceforge.net/";
++      license = stdenv.lib.licenses.gpl2Plus;
 +    };
 +  };
 +
-   dns = buildPythonPackage rec {
-     name = "dnspython-${version}";
-     version = "1.12.0";
+   autopep8 = buildPythonPackage (rec {
+     name = "autopep8-1.0.4";
+ 
