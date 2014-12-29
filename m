@@ -1,123 +1,191 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] gnumake: add version 4.1
-Date: Mon, 29 Dec 2014 00:27:03 +0000
-Message-ID: <5496.patch.ac55bb22bef2@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] s6: don't depend on GNU Make 4.0
+Date: Mon, 29 Dec 2014 00:27:04 +0000
+Message-ID: <5496.patch.37ae6de95da8@nixpkgs.nixlore.dev>
 In-Reply-To: <5496@nixpkgs.nixlore.dev>
 References: <5496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5496/commits/ac55bb22bef25fad6780cc89d77033bde05a2edc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5496/commits/37ae6de95da8e4f6dcfd00dd6dfc728fe974323f
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The website gives no indication that version 4.x is required to build
+this package, and even it if were, then there should be an override in
+all-packages.nix instead of referring to the 'gnumake40' attribute
+directly in this expression.
 ---
- .../build-managers/gnumake/4.1/default.nix    | 41 +++++++++++++++++++
- .../gnumake/4.1/impure-dirs.patch             | 34 +++++++++++++++
- pkgs/top-level/all-packages.nix               |  3 +-
- 3 files changed, 77 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/tools/build-managers/gnumake/4.1/default.nix
- create mode 100644 pkgs/development/tools/build-managers/gnumake/4.1/impure-dirs.patch
+ pkgs/development/libraries/skalibs/default.nix    |  7 +------
+ pkgs/os-specific/linux/s6-linux-utils/default.nix |  8 +-------
+ pkgs/servers/s6/default.nix                       |  9 +--------
+ pkgs/tools/misc/execline/default.nix              |  8 +-------
+ pkgs/tools/misc/s6-portable-utils/default.nix     |  8 +-------
+ pkgs/tools/networking/s6-dns/default.nix          |  8 +-------
+ pkgs/tools/networking/s6-networking/default.nix   | 10 +---------
+ 7 files changed, 7 insertions(+), 51 deletions(-)
 
-diff --git a/pkgs/development/tools/build-managers/gnumake/4.1/default.nix b/pkgs/development/tools/build-managers/gnumake/4.1/default.nix
-new file mode 100644
-index 000000000000..edcee1f465f0
---- /dev/null
-+++ b/pkgs/development/tools/build-managers/gnumake/4.1/default.nix
-@@ -0,0 +1,41 @@
+diff --git a/pkgs/development/libraries/skalibs/default.nix b/pkgs/development/libraries/skalibs/default.nix
+index 3fe8e275ea9c..aaa7b3a3d260 100644
+--- a/pkgs/development/libraries/skalibs/default.nix
++++ b/pkgs/development/libraries/skalibs/default.nix
+@@ -1,7 +1,4 @@
+-{ stdenv
+-, fetchurl
+-, gnumake40
+-}:
 +{ stdenv, fetchurl }:
-+
-+let
-+  version = "4.1";
-+in
-+stdenv.mkDerivation {
-+  name = "gnumake-${version}";
-+
-+  src = fetchurl {
-+    url = "mirror://gnu/make/make-${version}.tar.bz2";
-+    sha256 = "19gwwhik3wdwn0r42b7xcihkbxvjl9r2bdal8nifc3k5i4rn3iqb";
-+  };
-+
-+  patchFlags = "-p0";
-+  patches = [
-+    # Purity: don't look for library dependencies (of the form `-lfoo') in /lib
-+    # and /usr/lib. It's a stupid feature anyway. Likewise, when searching for
-+    # included Makefiles, don't look in /usr/include and friends.
-+    ./impure-dirs.patch
-+  ];
-+
-+  meta = {
-+    homepage = http://www.gnu.org/software/make/;
-+    description = "A tool to control the generation of non-source files from sources";
-+    license = stdenv.lib.licenses.gpl3Plus;
-+
-+    longDescription = ''
-+      Make is a tool which controls the generation of executables and
-+      other non-source files of a program from the program's source files.
-+
-+      Make gets its knowledge of how to build your program from a file
-+      called the makefile, which lists each of the non-source files and
-+      how to compute it from other files. When you write a program, you
-+      should write a makefile for it, so that it is possible to use Make
-+      to build and install the program.
-+    '';
-+
-+    maintainers = with stdenv.lib.maintainers; [ ludo simons ];
-+    platforms = stdenv.lib.platforms.all;
-+  };
-+}
-diff --git a/pkgs/development/tools/build-managers/gnumake/4.1/impure-dirs.patch b/pkgs/development/tools/build-managers/gnumake/4.1/impure-dirs.patch
-new file mode 100644
-index 000000000000..f6646f1d0126
---- /dev/null
-+++ b/pkgs/development/tools/build-managers/gnumake/4.1/impure-dirs.patch
-@@ -0,0 +1,34 @@
-+diff -rc read.c read.c
-+*** read.c	2006-03-17 15:24:20.000000000 +0100
-+--- read.c	2007-05-24 17:16:31.000000000 +0200
-+***************
-+*** 99,107 ****
-+--- 99,109 ----
-+  #endif
-+      INCLUDEDIR,
-+  #ifndef _AMIGA
-++ #if 0    
-+      "/usr/gnu/include",
-+      "/usr/local/include",
-+      "/usr/include",
-++ #endif    
-+  #endif
-+      0
-+    };
-+diff -rc reremake.c
-+*** remake.c	2006-03-20 03:36:37.000000000 +0100
-+--- remake.c	2007-05-24 17:06:54.000000000 +0200
-+***************
-+*** 1452,1460 ****
-+--- 1452,1462 ----
-+    static char *dirs[] =
-+      {
-+  #ifndef _AMIGA
-++ #if 0
-+        "/lib",
-+        "/usr/lib",
-+  #endif
-++ #endif
-+  #if defined(WINDOWS32) && !defined(LIBDIR)
-+  /*
-+   * This is completely up to the user at product install time. Just define
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1a297e485a4b..1ab5cab16317 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4577,7 +4577,8 @@ let
-   gnumake380 = callPackage ../development/tools/build-managers/gnumake/3.80 { };
-   gnumake381 = callPackage ../development/tools/build-managers/gnumake/3.81 { };
-   gnumake382 = callPackage ../development/tools/build-managers/gnumake/3.82 { };
--  gnumake40  = callPackage ../development/tools/build-managers/gnumake/4.0  { };
-+  gnumake40 = callPackage ../development/tools/build-managers/gnumake/4.0 { };
-+  gnumake41 = callPackage ../development/tools/build-managers/gnumake/4.1 { };
-   gnumake = gnumake382;
  
-   gob2 = callPackage ../development/tools/misc/gob2 { };
+ let
+ 
+@@ -18,8 +15,6 @@ in stdenv.mkDerivation rec {
+ 
+   dontDisableStatic = true;
+ 
+-  buildInputs = [ gnumake40 ];
+-
+   configureFlags = [
+     "--enable-force-devr"       # assume /dev/random works
+     "--libdir=\${prefix}/lib"
+diff --git a/pkgs/os-specific/linux/s6-linux-utils/default.nix b/pkgs/os-specific/linux/s6-linux-utils/default.nix
+index 76f46a32125b..42a4357c74cf 100644
+--- a/pkgs/os-specific/linux/s6-linux-utils/default.nix
++++ b/pkgs/os-specific/linux/s6-linux-utils/default.nix
+@@ -1,8 +1,4 @@
+-{ stdenv
+-, fetchurl
+-, gnumake40
+-, skalibs
+-}:
++{ stdenv, fetchurl, skalibs }:
+ 
+ let
+ 
+@@ -19,8 +15,6 @@ in stdenv.mkDerivation rec {
+ 
+   dontDisableStatic = true;
+ 
+-  buildInputs = [ gnumake40 ];
+-
+   configureFlags = [
+     "--includedir=\${prefix}/include"
+     "--with-sysdeps=${skalibs}/lib/skalibs/sysdeps"
+diff --git a/pkgs/servers/s6/default.nix b/pkgs/servers/s6/default.nix
+index 87235dcd696b..32d219bf4aaf 100644
+--- a/pkgs/servers/s6/default.nix
++++ b/pkgs/servers/s6/default.nix
+@@ -1,9 +1,4 @@
+-{ stdenv
+-, execline
+-, fetchurl
+-, gnumake40
+-, skalibs
+-}:
++{ stdenv, execline, fetchurl, skalibs }:
+ 
+ let
+ 
+@@ -20,8 +15,6 @@ in stdenv.mkDerivation rec {
+ 
+   dontDisableStatic = true;
+ 
+-  buildInputs = [ gnumake40 ];
+-
+   configureFlags = [
+     "--with-sysdeps=${skalibs}/lib/skalibs/sysdeps"
+     "--with-include=${skalibs}/include"
+diff --git a/pkgs/tools/misc/execline/default.nix b/pkgs/tools/misc/execline/default.nix
+index b2bca22433cc..961262334587 100644
+--- a/pkgs/tools/misc/execline/default.nix
++++ b/pkgs/tools/misc/execline/default.nix
+@@ -1,8 +1,4 @@
+-{ stdenv
+-, fetchurl
+-, gnumake40
+-, skalibs
+-}:
++{ stdenv, fetchurl, skalibs }:
+ 
+ let
+ 
+@@ -19,8 +15,6 @@ in stdenv.mkDerivation rec {
+ 
+   dontDisableStatic = true;
+ 
+-  buildInputs = [ gnumake40 ];
+-
+   configureFlags = [
+     "--libdir=\${prefix}/lib"
+     "--includedir=\${prefix}/include"
+diff --git a/pkgs/tools/misc/s6-portable-utils/default.nix b/pkgs/tools/misc/s6-portable-utils/default.nix
+index 4d871cf79118..755cfce3d8b8 100644
+--- a/pkgs/tools/misc/s6-portable-utils/default.nix
++++ b/pkgs/tools/misc/s6-portable-utils/default.nix
+@@ -1,8 +1,4 @@
+-{ stdenv
+-, fetchurl
+-, gnumake40
+-, skalibs
+-}:
++{ stdenv, fetchurl, skalibs }:
+ 
+ let
+ 
+@@ -19,8 +15,6 @@ in stdenv.mkDerivation rec {
+ 
+   dontDisableStatic = true;
+ 
+-  buildInputs = [ gnumake40 ];
+-
+   configureFlags = [
+     "--with-sysdeps=${skalibs}/lib/skalibs/sysdeps"
+     "--with-include=${skalibs}/include"
+diff --git a/pkgs/tools/networking/s6-dns/default.nix b/pkgs/tools/networking/s6-dns/default.nix
+index 4ffa2d931a11..4dae1a1c8c30 100644
+--- a/pkgs/tools/networking/s6-dns/default.nix
++++ b/pkgs/tools/networking/s6-dns/default.nix
+@@ -1,8 +1,4 @@
+-{ stdenv
+-, fetchurl
+-, gnumake40
+-, skalibs
+-}:
++{ stdenv, fetchurl, skalibs }:
+ 
+ let
+ 
+@@ -19,8 +15,6 @@ in stdenv.mkDerivation rec {
+ 
+   dontDisableStatic = true;
+ 
+-  buildInputs = [ gnumake40 ];
+-
+   configureFlags = [
+     "--includedir=\${prefix}/include"
+     "--libdir=\${prefix}/lib"
+diff --git a/pkgs/tools/networking/s6-networking/default.nix b/pkgs/tools/networking/s6-networking/default.nix
+index 87dd783636d6..09d9e722245b 100644
+--- a/pkgs/tools/networking/s6-networking/default.nix
++++ b/pkgs/tools/networking/s6-networking/default.nix
+@@ -1,10 +1,4 @@
+-{ stdenv
+-, execline
+-, fetchurl
+-, gnumake40
+-, s6Dns
+-, skalibs
+-}:
++{ stdenv, execline, fetchurl, s6Dns, skalibs }:
+ 
+ let
+ 
+@@ -21,8 +15,6 @@ in stdenv.mkDerivation rec {
+ 
+   dontDisableStatic = true;
+ 
+-  buildInputs = [ gnumake40 ];
+-
+   configureFlags = [
+     "--with-sysdeps=${skalibs}/lib/skalibs/sysdeps"
+     "--with-include=${skalibs}/include"
