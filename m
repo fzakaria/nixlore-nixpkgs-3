@@ -1,52 +1,65 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] beets: Check plugin definitions against package.
-Date: Mon, 29 Dec 2014 00:26:23 +0000
-Message-ID: <5496.patch.7ae9c48254a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] beets: Check dependencies on activated plugins.
+Date: Mon, 29 Dec 2014 00:26:24 +0000
+Message-ID: <5496.patch.41e965ea48b8@nixpkgs.nixlore.dev>
 In-Reply-To: <5496@nixpkgs.nixlore.dev>
 References: <5496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5496/commits/7ae9c48254a963bb7c92c270ca3a4c756f9473d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5496/commits/41e965ea48b82a5fc9c02ad36662db5abe936123
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The reason for doing this is in order to not forget about possible
-dependencies in new upstream releases, so if upstream is introducing a
-new plugin where we're lacking dependencies, the build will fail on our
-side and we can check whether we'll need those.
+Beets tries to load oll activated plugins on "beet config -e" (however
+only on the second run, thus the dummy), so we just pass all activated
+plugins into a generated config file and bail out on any errors.
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- pkgs/tools/audio/beets/default.nix | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ pkgs/tools/audio/beets/default.nix | 24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
 
 diff --git a/pkgs/tools/audio/beets/default.nix b/pkgs/tools/audio/beets/default.nix
-index a052a994afda..fa08f5980c3f 100644
+index fa08f5980c3f..7e14154eb201 100644
 --- a/pkgs/tools/audio/beets/default.nix
 +++ b/pkgs/tools/audio/beets/default.nix
-@@ -115,6 +115,23 @@ in buildPythonPackage rec {
+@@ -53,6 +53,10 @@ let
+   enabledOptionalPlugins = attrNames (filterAttrs (_: id) optionalPlugins);
  
-   doCheck = true;
- 
-+  preCheck = ''
-+    (${concatMapStrings (s: "echo \"${s}\";") allPlugins}) \
-+      | sort -u > plugins_defined
-+    find beetsplug -mindepth 1 \
-+      \! -path 'beetsplug/__init__.py' -a \
-+      \( -name '*.py' -o -path 'beetsplug/*/__init__.py' \) -print \
-+      | sed -n -re 's|^beetsplug/([^/.]+).*|\1|p' \
-+      | sort -u > plugins_available
+   allPlugins = pluginsWithoutDeps ++ attrNames optionalPlugins;
++  allEnabledPlugins = pluginsWithoutDeps ++ enabledOptionalPlugins;
 +
-+    if ! mismatches="$(diff -y plugins_defined plugins_available)"; then
-+      echo "The the list of defined plugins (left side) doesn't match" \
-+           "the list of available plugins (right side):" >&2
-+      echo "$mismatches" >&2
-+      exit 1
-+    fi
++  # Discogs plugin wants to have an API token, so skip install checks.
++  allTestablePlugins = remove "discogs" allEnabledPlugins;
+ 
+   testShell = "${bashInteractive}/bin/bash --norc";
+   completion = "${bashCompletion}/share/bash-completion/bash_completion";
+@@ -143,6 +147,26 @@ in buildPythonPackage rec {
+     runHook postCheck
+   '';
+ 
++  doInstallCheck = true;
++
++  installCheckPhase = ''
++    runHook preInstallCheck
++
++    tmphome="$(mktemp -d)"
++
++    EDITOR="${writeScript "beetconfig.sh" ''
++      #!${stdenv.shell}
++      cat > "$1" <<CFG
++      plugins: ${concatStringsSep " " allTestablePlugins}
++      musicbrainz:
++        user: dummy
++        pass: dummy
++      CFG
++    ''}" HOME="$tmphome" "$out/bin/beet" config -e
++    EDITOR=true HOME="$tmphome" "$out/bin/beet" config -e
++
++    runHook postInstallCheck
 +  '';
-+
-   checkPhase = ''
-     runHook preCheck
  
+   meta = {
+     homepage = http://beets.radbox.org;
