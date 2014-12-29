@@ -1,40 +1,43 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] Release notes
-Date: Mon, 29 Dec 2014 00:26:07 +0000
-Message-ID: <5496.patch.19ba5a06fae4@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] Drop reference to obsolete ControlGroupAttribute option
+Date: Mon, 29 Dec 2014 00:26:08 +0000
+Message-ID: <5496.patch.27260cca0ced@nixpkgs.nixlore.dev>
 In-Reply-To: <5496@nixpkgs.nixlore.dev>
 References: <5496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5496/commits/19ba5a06fae4ecdb7fe6b5beb20a00c6e4a0e26b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5496/commits/27260cca0ced218980937cc32f7e52fb31e1bb92
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-1412.xml | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ nixos/doc/manual/administration/control-groups.xml | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-1412.xml b/nixos/doc/manual/release-notes/rl-1412.xml
-index 208f722e1868..d3927e84220d 100644
---- a/nixos/doc/manual/release-notes/rl-1412.xml
-+++ b/nixos/doc/manual/release-notes/rl-1412.xml
-@@ -23,9 +23,14 @@ Nix has been updated to 1.8.</link></para></listitem>
+diff --git a/nixos/doc/manual/administration/control-groups.xml b/nixos/doc/manual/administration/control-groups.xml
+index 86c684cdfe5d..0d7b8ae910a7 100644
+--- a/nixos/doc/manual/administration/control-groups.xml
++++ b/nixos/doc/manual/administration/control-groups.xml
+@@ -58,12 +58,10 @@ controls memory allocation limits; by default, all processes are in
+ the top-level cgroup, so any service or session can exhaust all
+ available memory.  Per-cgroup memory limits can be specified in
+ <filename>configuration.nix</filename>; for instance, to limit
+-<literal>httpd.service</literal> to 512 MiB of RAM (excluding swap)
+-and 640 MiB of RAM (including swap):
++<literal>httpd.service</literal> to 512 MiB of RAM (excluding swap):
  
- <listitem><para>The default Linux kernel has been updated to 3.14.</para></listitem>
+ <programlisting>
+ systemd.services.httpd.serviceConfig.MemoryLimit = "512M";
+-systemd.services.httpd.serviceConfig.ControlGroupAttribute = [ "memory.memsw.limit_in_bytes 640M" ];
+ </programlisting>
  
--<listitem><para><option>users.mutableUsers</option> set to <literal>true</literal> now respect any changes
--made after initial creation of a user or a group.
--</para></listitem>
-+<listitem><para>If <option>users.mutableUsers</option> is enabled (the
-+default), changes made to the declaration of a user or group will be
-+correctly realised when running <command>nixos-rebuild</command>. For
-+instance, removing a user specification from
-+<filename>configuration.nix</filename> will cause the actual user
-+account to be deleted. If <option>users.mutableUsers</option> is
-+disabled, it is no longer necessary to specify UIDs or GIDs; if
-+omitted, they are allocated dynamically.</para></listitem>
+ </para>
+@@ -72,4 +70,4 @@ systemd.services.httpd.serviceConfig.ControlGroupAttribute = [ "memory.memsw.lim
+ continuously updated list of all cgroups with their CPU and memory
+ usage.</para>
  
- </itemizedlist></para>
- 
+-</chapter>
+\ No newline at end of file
++</chapter>
