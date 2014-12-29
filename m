@@ -1,22 +1,17 @@
-From: "vandenoever" <vandenoever@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: backport fixed port for nfs mountd to 14.04
-Date: Mon, 29 Dec 2014 01:34:41 +0000
-Message-ID: <5498@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos: When generating /etc/fstab, ZFS and NFS filesystems shouldn't be checked
+Date: Mon, 29 Dec 2014 02:06:24 +0000
+Message-ID: <5499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5498
-X-GitHub-Login: vandenoever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5499
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could this patch
-  a735c308b69f4809eada30622279ae9fff03b016
-be backported to nfsd.nix in release-14.04?
-
-A similar patch for lockd was also backported:
-https://github.com/NixOS/nixpkgs/commits/master/nixos/modules/services/network-filesystems/nfsd.nix
-https://github.com/NixOS/nixpkgs/commits/release-14.04/nixos/modules/services/network-filesystems/nfsd.nix
+This cleans up `systemd-fstab-generator` warnings such as `Checking was requested for "192.168.1.10:/mntpoint", but it is not a device.`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/5498
+GitHub: https://github.com/NixOS/nixpkgs/pull/5499
+base-commit: f637e27138d4af7769650a929f203ae87eb9c1ca
