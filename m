@@ -1,49 +1,40 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Michael Raskin" <7c6f434c@mail.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] ocaml-camlpdf: update from 1.7.2 to 2.1.1
-Date: Mon, 29 Dec 2014 00:26:31 +0000
-Message-ID: <5496.patch.c0fe8aa939cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] libgphoto2: 2.5.5.1 -> 2.5.6
+Date: Mon, 29 Dec 2014 00:26:32 +0000
+Message-ID: <5496.patch.4fe7b8904e7b@nixpkgs.nixlore.dev>
 In-Reply-To: <5496@nixpkgs.nixlore.dev>
 References: <5496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5496/commits/c0fe8aa939cc9c148d9053aa9f435d04afb3703a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5496/commits/4fe7b8904e7b4935d40182eff590716c4b9cb3eb
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/camlpdf/default.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ pkgs/development/libraries/libgphoto2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/camlpdf/default.nix b/pkgs/development/ocaml-modules/camlpdf/default.nix
-index 9c6bae89f689..9946366de01f 100644
---- a/pkgs/development/ocaml-modules/camlpdf/default.nix
-+++ b/pkgs/development/ocaml-modules/camlpdf/default.nix
-@@ -1,11 +1,12 @@
--{stdenv, fetchgit, ocaml, findlib, ncurses}:
-+{ stdenv, fetchgit, ocaml, findlib, ncurses }:
+diff --git a/pkgs/development/libraries/libgphoto2/default.nix b/pkgs/development/libraries/libgphoto2/default.nix
+index 24017d6f1c4b..eef6ea1541f8 100644
+--- a/pkgs/development/libraries/libgphoto2/default.nix
++++ b/pkgs/development/libraries/libgphoto2/default.nix
+@@ -5,7 +5,7 @@ stdenv.mkDerivation rec {
  
--stdenv.mkDerivation {
--  name = "ocaml-camlpdf-1.7.2";
-+stdenv.mkDerivation rec {
-+  version = "2.1.1";
-+  name = "ocaml-camlpdf-${version}";
-   src = fetchgit {
-     url = https://github.com/johnwhitington/camlpdf.git;
--    rev = "73ee0c4cc71e4d5f2f046d0b41d301e0df1d78d9";
--    sha256 = "0n3jpkwbh0qi282hvsvgz0hv9lwwd8rqy3pwgmpqr0rmbim8wss5";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "118656hc3zv5nwmbhr6llvb7q2pbxk2hz95bv8x4879a9qsnb4xr";
+   src = fetchurl {
+     url = "mirror://sourceforge/gphoto/${name}.tar.bz2";
+-    sha256 = "0ij80nixichihv3iic7cgdq3irssk8waz1c25m6yypjl4kg6n3k0";
++    sha256 = "1ww6d6myir37fm6pk0n77kdx5hi13yaiymxcs9mf97amdyl58cgw";
    };
  
-   buildInputs = [ ocaml findlib ncurses ];
-@@ -16,7 +17,7 @@ stdenv.mkDerivation {
-     3c3
-     < version="1.7.1"
-     ---
--    > version="1.7.2"
-+    > version="${version}"
-     EOF
-   '';
- 
+   nativeBuildInputs = [ pkgconfig gettext ];
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+       MTP, and other vendor specific protocols for controlling and transferring data
+       from digital cameras.
+     '';
+-    version = "2.5.5.1";
++    version = "2.5.6";
+     # XXX: the homepage claims LGPL, but several src files are lgpl21Plus
+     license = stdenv.lib.licenses.lgpl21Plus;
+     platforms = with stdenv.lib.platforms; unix;
