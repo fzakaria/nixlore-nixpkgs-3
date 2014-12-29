@@ -1,68 +1,84 @@
 From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] krb5: 1.12.2 -> 1.13
-Date: Mon, 29 Dec 2014 00:25:57 +0000
-Message-ID: <5496.patch.41a4f1fa3b96@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] cyrus_sasl: Enable kerberos
+Date: Mon, 29 Dec 2014 00:25:58 +0000
+Message-ID: <5496.patch.fbac211a2c26@nixpkgs.nixlore.dev>
 In-Reply-To: <5496@nixpkgs.nixlore.dev>
 References: <5496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5496/commits/41a4f1fa3b96524be5095390a1119df43e2699b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5496/commits/fbac211a2c2606c3ba0ecd26e87b5925cc6db3ae
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/kerberos/krb5.nix | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ pkgs/development/libraries/cyrus-sasl/default.nix | 11 ++++++-----
+ pkgs/top-level/all-packages.nix                   | 13 +++++++++++--
+ 2 files changed, 17 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/libraries/kerberos/krb5.nix b/pkgs/development/libraries/kerberos/krb5.nix
-index e1b4798dc0c1..dda9d17852ba 100644
---- a/pkgs/development/libraries/kerberos/krb5.nix
-+++ b/pkgs/development/libraries/kerberos/krb5.nix
-@@ -1,8 +1,8 @@
--{stdenv, fetchurl, perl, ncurses, yacc}:
-+{ stdenv, fetchurl, pkgconfig, perl, ncurses, yacc, openssl, openldap }:
+diff --git a/pkgs/development/libraries/cyrus-sasl/default.nix b/pkgs/development/libraries/cyrus-sasl/default.nix
+index 391638548fb7..5470797b42f9 100644
+--- a/pkgs/development/libraries/cyrus-sasl/default.nix
++++ b/pkgs/development/libraries/cyrus-sasl/default.nix
+@@ -1,7 +1,8 @@
+-{ lib, stdenv, fetchurl, openssl, db, gettext, pam, fixDarwinDylibNames }:
++{ lib, stdenv, fetchurl, openssl, kerberos, db, gettext, pam, fixDarwinDylibNames }:
  
- let
-   pname = "krb5";
--  version = "1.12.2";
-+  version = "1.13";
-   name = "${pname}-${version}";
-   webpage = http://web.mit.edu/kerberos/;
- in
-@@ -11,11 +11,11 @@ stdenv.mkDerivation (rec {
-   inherit name;
++with stdenv.lib;
+ stdenv.mkDerivation rec {
+-  name = "cyrus-sasl-2.1.26";
++  name = "cyrus-sasl-2.1.26${optionalString (kerberos == null) "-without-kerberos"}";
  
    src = fetchurl {
--    url = "${webpage}dist/krb5/1.12/${name}-signed.tar";
--    sha256 = "0i1p9xx5s9q0sqnnz7f3rba07882zciw0mwc6yvv7hmm0w0iig89";
-+    url = "${webpage}dist/krb5/1.13/${name}-signed.tar";
-+    sha256 = "10lmbbcrzknzjnhlfjgb4rc3vzncqhmd0kp82pwd0xxpkap7k3yw";
+     url = "ftp://ftp.cyrusimap.org/cyrus-sasl/${name}.tar.gz";
+@@ -9,7 +10,7 @@ stdenv.mkDerivation rec {
    };
  
--  buildInputs = [ perl ncurses yacc ];
-+  buildInputs = [ pkgconfig perl ncurses yacc openssl openldap ];
+   buildInputs =
+-    [ openssl db gettext ]
++    [ openssl db gettext kerberos ]
+     ++ lib.optional stdenv.isLinux pam
+     ++ lib.optional stdenv.isDarwin fixDarwinDylibNames;
  
-   unpackPhase = ''
-     tar -xf $src
-@@ -23,15 +23,15 @@ stdenv.mkDerivation (rec {
-     cd ${name}/src
-   '';
- 
--  configureFlags = "--with-tcl=no";
--
--  #doCheck = true; # report: No suitable file for testing purposes
-+  configureFlags = [ "--with-tcl=no" ];
- 
-   enableParallelBuilding = true;
- 
--  meta = {
-+  meta = with stdenv.lib; {
-     description = "MIT Kerberos 5";
-     homepage = webpage;
-     license = "MPL";
+@@ -30,7 +31,7 @@ stdenv.mkDerivation rec {
+   meta = {
+     homepage = "http://cyrusimap.web.cmu.edu/";
+     description = "library for adding authentication support to connection-based protocols";
+-    platforms = stdenv.lib.platforms.unix;
+-    maintainers = [ stdenv.lib.maintainers.simons ];
 +    platforms = platforms.unix;
-+    maintainers = with maintainers; [ wkennington ];
++    maintainers = with maintainers; [ simons ];
    };
- })
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3cb69f50be99..dc5d21eddd25 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5532,7 +5532,12 @@ let
+   # TODO : Add MIT Kerberos and let admin choose.
+   kerberos = heimdal;
+ 
+-  heimdal = callPackage ../development/libraries/kerberos/heimdal.nix { };
++  heimdal = callPackage ../development/libraries/kerberos/heimdal.nix {
++    openldap = openldap.override {
++      cyrus_sasl = cyrus_sasl.override { kerberos = null; };
++    };
++    cyrus_sasl = cyrus_sasl.override { kerberos = null; };
++  };
+ 
+   harfbuzz = callPackage ../development/libraries/harfbuzz { };
+   harfbuzz-icu = callPackage ../development/libraries/harfbuzz {
+@@ -5640,7 +5645,11 @@ let
+     automake = automake111x;
+   };
+ 
+-  krb5 = callPackage ../development/libraries/kerberos/krb5.nix { };
++  krb5 = callPackage ../development/libraries/kerberos/krb5.nix {
++    openldap = openldap.override {
++      cyrus_sasl = cyrus_sasl.override { kerberos = null; };
++    };
++  };
+ 
+   LASzip = callPackage ../development/libraries/LASzip { };
+ 
