@@ -1,54 +1,52 @@
-From: "koral" <koral@mailoo.org>
+From: "Karn Kallio" <kkallio@skami.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] fast-export: update to last revision from upstream
-Date: Mon, 29 Dec 2014 00:26:04 +0000
-Message-ID: <5496.patch.63a77f25d75f@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] openjdk : Patch to extend valid currency change dates to 20 years.
+Date: Mon, 29 Dec 2014 00:26:05 +0000
+Message-ID: <5496.patch.330a4a28dd88@nixpkgs.nixlore.dev>
 In-Reply-To: <5496@nixpkgs.nixlore.dev>
 References: <5496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5496/commits/63a77f25d75f3b398d3f594b3073cc7222b671c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5496/commits/330a4a28dd88276fc9b9ea670874ea486f7cb57e
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../git-and-tools/fast-export/default.nix         | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ .../compilers/openjdk/currency-date-range.patch    | 14 ++++++++++++++
+ pkgs/development/compilers/openjdk/default.nix     |  1 +
+ 2 files changed, 15 insertions(+)
+ create mode 100644 pkgs/development/compilers/openjdk/currency-date-range.patch
 
-diff --git a/pkgs/applications/version-management/git-and-tools/fast-export/default.nix b/pkgs/applications/version-management/git-and-tools/fast-export/default.nix
-index 562917ec0737..5bd6995d2046 100644
---- a/pkgs/applications/version-management/git-and-tools/fast-export/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/fast-export/default.nix
-@@ -1,12 +1,13 @@
- {stdenv, fetchgit, mercurial, coreutils, git, makeWrapper, subversion}:
+diff --git a/pkgs/development/compilers/openjdk/currency-date-range.patch b/pkgs/development/compilers/openjdk/currency-date-range.patch
+new file mode 100644
+index 000000000000..b1c461591d1e
+--- /dev/null
++++ b/pkgs/development/compilers/openjdk/currency-date-range.patch
+@@ -0,0 +1,14 @@
++diff -Naur openjdk-7u65-b32-upstream/jdk/make/tools/src/build/tools/generatecurrencydata/GenerateCurrencyData.java openjdk-7u65-b32/jdk/make/tools/src/build/tools/generatecurrencydata/GenerateCurrencyData.java
++--- openjdk-7u65-b32-upstream/jdk/make/tools/src/build/tools/generatecurrencydata/GenerateCurrencyData.java	2014-07-17 05:42:14.000000000 -0430
+++++ openjdk-7u65-b32/jdk/make/tools/src/build/tools/generatecurrencydata/GenerateCurrencyData.java	2014-12-30 10:15:50.327905933 -0430
++@@ -281,8 +281,8 @@
++             checkCurrencyCode(newCurrency);
++             String timeString = currencyInfo.substring(4, length - 4);
++             long time = format.parse(timeString).getTime();
++-            if (Math.abs(time - System.currentTimeMillis()) > ((long) 10) * 365 * 24 * 60 * 60 * 1000) {
++-                throw new RuntimeException("time is more than 10 years from present: " + time);
+++            if (Math.abs(time - System.currentTimeMillis()) > ((long) 20) * 365 * 24 * 60 * 60 * 1000) {
+++                throw new RuntimeException("time is more than 20 years from present: " + time);
++             }
++             specialCaseCutOverTimes[specialCaseCount] = time;
++             specialCaseOldCurrencies[specialCaseCount] = oldCurrency;
+diff --git a/pkgs/development/compilers/openjdk/default.nix b/pkgs/development/compilers/openjdk/default.nix
+index 3c0ace0ac934..b2350bcc6817 100644
+--- a/pkgs/development/compilers/openjdk/default.nix
++++ b/pkgs/development/compilers/openjdk/default.nix
+@@ -66,6 +66,7 @@ stdenv.mkDerivation rec {
+     ./fix-java-home.patch
+     ./paxctl.patch
+     ./read-truststore-from-env.patch
++    ./currency-date-range.patch
+   ];
  
-+with stdenv.lib;
- stdenv.mkDerivation {
-   name = "fast-export";
- 
-   src = fetchgit {
--    url = "git://repo.or.cz/fast-export.git";
--    rev = "aaccfba";
--    sha256 = "c9d1498e31d32b8271c1e651175794718611f93b4843dea569d831005de0a750";
-+    url = git://repo.or.cz/fast-export.git;
-+    rev = "d202200fd9daa75cdb37d4cf067d4ca00e269535";
-+    sha256 = "1ci0jbprs7hqqzq4mqi5b9vlc43lmk2bn2kjx49bdjkqajvlicd7";
-   };
- 
-   buildInputs = [mercurial.python mercurial makeWrapper subversion];
-@@ -30,10 +31,10 @@ stdenv.mkDerivation {
-     done
-   '';
- 
--  # usage:
-   meta = {
--      description = "import svn, mercurial into git";
--      homepage = "http://repo.or.cz/w/fast-export.git";
--      license = stdenv.lib.licenses.gpl2;
-+    description = "Import svn, mercurial into git";
-+    homepage = http://repo.or.cz/w/fast-export.git;
-+    license = licenses.gpl2;
-+    maintainers = [ maintainers.koral ];
-   };
- }
+   NIX_NO_SELF_RPATH = true;
