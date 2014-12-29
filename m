@@ -1,92 +1,54 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "koral" <koral@mailoo.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] xidel: new package
-Date: Mon, 29 Dec 2014 00:26:03 +0000
-Message-ID: <5496.patch.b9152bb714c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] fast-export: update to last revision from upstream
+Date: Mon, 29 Dec 2014 00:26:04 +0000
+Message-ID: <5496.patch.63a77f25d75f@nixpkgs.nixlore.dev>
 In-Reply-To: <5496@nixpkgs.nixlore.dev>
 References: <5496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5496/commits/b9152bb714c811d48678cce9ce6fe8c50f9556a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5496/commits/63a77f25d75f3b398d3f594b3073cc7222b671c1
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Command line tool to download and extract data from html/xml page.
-
-http://videlibri.sourceforge.net/xidel.html
 ---
- pkgs/tools/text/xidel/default.nix | 51 +++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  1 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/tools/text/xidel/default.nix
+ .../git-and-tools/fast-export/default.nix         | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/tools/text/xidel/default.nix b/pkgs/tools/text/xidel/default.nix
-new file mode 100644
-index 000000000000..89adcc75b195
---- /dev/null
-+++ b/pkgs/tools/text/xidel/default.nix
-@@ -0,0 +1,51 @@
-+{ stdenv, fetchurl, dpkg, patchelf }:
-+
-+stdenv.mkDerivation rec {
-+  name = "xidel-${version}";
-+  version = "0.8.4";
-+
-+  ## Source archive lacks file (manageUtils.sh), using pre-built package for now.
-+  #src = fetchurl {
-+  #  url = "mirror://sourceforge/videlibri/Xidel/Xidel%20${version}/${name}.src.tar.gz";
-+  #  sha256 = "1h5xn16lgzx0s94iyhxa50lk05yf0af44nzm5w5k57615nd82kz2";
-+  #};
-+
-+  src =
-+    if stdenv.system == "x86_64-linux" then
-+      fetchurl {
-+        url = "mirror://sourceforge/videlibri/Xidel/Xidel%20${version}/xidel_${version}-1_amd64.deb";
-+        sha256 = "0gq95ag2661hsw8b7ii6z07ian832cz8g21lvq2cvps4a80ql1gi";
-+      }
-+    else if stdenv.system == "i686-linux" then
-+      fetchurl {
-+        url = "mirror://sourceforge/videlibri/Xidel/Xidel%20${version}/xidel_${version}-1_i386.deb";
-+        sha256 = "07yk5sk1p4jm0jmgjwdm2wq8d2wybi1wkn1qq5j5y03z1pdc3fi6";
-+      }
-+    else throw "xidel is not supported on ${stdenv.system}";
-+
-+  buildInputs = [ dpkg patchelf ];
-+
-+  unpackPhase = ''
-+    dpkg-deb -x ${src} ./
-+  '';
-+
-+  buildPhase = "true";
-+
-+  installPhase = ''
-+    mkdir -p "$out/bin"
-+    cp -a usr/* "$out/"
-+    interpreter="$(echo ${stdenv.glibc}/lib/ld-linux*)"
-+    patchelf --set-interpreter "$interpreter" "$out/bin/xidel"
-+    patchelf --set-rpath "${stdenv.lib.makeLibraryPath [stdenv.glibc]}" "$out/bin/xidel"
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Command line tool to download and extract data from html/xml pages";
-+    homepage = http://videlibri.sourceforge.net/xidel.html;
-+    # source contains no license info (AFAICS), but sourceforge says GPLv2
+diff --git a/pkgs/applications/version-management/git-and-tools/fast-export/default.nix b/pkgs/applications/version-management/git-and-tools/fast-export/default.nix
+index 562917ec0737..5bd6995d2046 100644
+--- a/pkgs/applications/version-management/git-and-tools/fast-export/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/fast-export/default.nix
+@@ -1,12 +1,13 @@
+ {stdenv, fetchgit, mercurial, coreutils, git, makeWrapper, subversion}:
+ 
++with stdenv.lib;
+ stdenv.mkDerivation {
+   name = "fast-export";
+ 
+   src = fetchgit {
+-    url = "git://repo.or.cz/fast-export.git";
+-    rev = "aaccfba";
+-    sha256 = "c9d1498e31d32b8271c1e651175794718611f93b4843dea569d831005de0a750";
++    url = git://repo.or.cz/fast-export.git;
++    rev = "d202200fd9daa75cdb37d4cf067d4ca00e269535";
++    sha256 = "1ci0jbprs7hqqzq4mqi5b9vlc43lmk2bn2kjx49bdjkqajvlicd7";
+   };
+ 
+   buildInputs = [mercurial.python mercurial makeWrapper subversion];
+@@ -30,10 +31,10 @@ stdenv.mkDerivation {
+     done
+   '';
+ 
+-  # usage:
+   meta = {
+-      description = "import svn, mercurial into git";
+-      homepage = "http://repo.or.cz/w/fast-export.git";
+-      license = stdenv.lib.licenses.gpl2;
++    description = "Import svn, mercurial into git";
++    homepage = http://repo.or.cz/w/fast-export.git;
 +    license = licenses.gpl2;
-+    # more platforms will be supported when we switch to source build
-+    platforms = [ "i686-linux" "x86_64-linux" ];
-+    maintainers = [ maintainers.bjornfor ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dc5d21eddd25..5fac760a480c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4323,6 +4323,7 @@ let
-       inherit fetchurl stdenv cabextract;
-     });
- 
-+  xidel = callPackage ../tools/text/xidel { };
- 
-   ### DEVELOPMENT / TOOLS
- 
++    maintainers = [ maintainers.koral ];
+   };
+ }
