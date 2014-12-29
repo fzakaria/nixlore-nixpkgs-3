@@ -1,52 +1,31 @@
-From: "Karn Kallio" <kkallio@skami.org>
+From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] openjdk : Patch to extend valid currency change dates to 20 years.
-Date: Mon, 29 Dec 2014 00:26:05 +0000
-Message-ID: <5496.patch.330a4a28dd88@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] Release date
+Date: Mon, 29 Dec 2014 00:26:06 +0000
+Message-ID: <5496.patch.9039363c60bd@nixpkgs.nixlore.dev>
 In-Reply-To: <5496@nixpkgs.nixlore.dev>
 References: <5496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5496/commits/330a4a28dd88276fc9b9ea670874ea486f7cb57e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5496/commits/9039363c60bd0468df7150fed87e317908717b5a
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/openjdk/currency-date-range.patch    | 14 ++++++++++++++
- pkgs/development/compilers/openjdk/default.nix     |  1 +
- 2 files changed, 15 insertions(+)
- create mode 100644 pkgs/development/compilers/openjdk/currency-date-range.patch
+ nixos/doc/manual/release-notes/rl-1412.xml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/openjdk/currency-date-range.patch b/pkgs/development/compilers/openjdk/currency-date-range.patch
-new file mode 100644
-index 000000000000..b1c461591d1e
---- /dev/null
-+++ b/pkgs/development/compilers/openjdk/currency-date-range.patch
-@@ -0,0 +1,14 @@
-+diff -Naur openjdk-7u65-b32-upstream/jdk/make/tools/src/build/tools/generatecurrencydata/GenerateCurrencyData.java openjdk-7u65-b32/jdk/make/tools/src/build/tools/generatecurrencydata/GenerateCurrencyData.java
-+--- openjdk-7u65-b32-upstream/jdk/make/tools/src/build/tools/generatecurrencydata/GenerateCurrencyData.java	2014-07-17 05:42:14.000000000 -0430
-++++ openjdk-7u65-b32/jdk/make/tools/src/build/tools/generatecurrencydata/GenerateCurrencyData.java	2014-12-30 10:15:50.327905933 -0430
-+@@ -281,8 +281,8 @@
-+             checkCurrencyCode(newCurrency);
-+             String timeString = currencyInfo.substring(4, length - 4);
-+             long time = format.parse(timeString).getTime();
-+-            if (Math.abs(time - System.currentTimeMillis()) > ((long) 10) * 365 * 24 * 60 * 60 * 1000) {
-+-                throw new RuntimeException("time is more than 10 years from present: " + time);
-++            if (Math.abs(time - System.currentTimeMillis()) > ((long) 20) * 365 * 24 * 60 * 60 * 1000) {
-++                throw new RuntimeException("time is more than 20 years from present: " + time);
-+             }
-+             specialCaseCutOverTimes[specialCaseCount] = time;
-+             specialCaseOldCurrencies[specialCaseCount] = oldCurrency;
-diff --git a/pkgs/development/compilers/openjdk/default.nix b/pkgs/development/compilers/openjdk/default.nix
-index 3c0ace0ac934..b2350bcc6817 100644
---- a/pkgs/development/compilers/openjdk/default.nix
-+++ b/pkgs/development/compilers/openjdk/default.nix
-@@ -66,6 +66,7 @@ stdenv.mkDerivation rec {
-     ./fix-java-home.patch
-     ./paxctl.patch
-     ./read-truststore-from-env.patch
-+    ./currency-date-range.patch
-   ];
+diff --git a/nixos/doc/manual/release-notes/rl-1412.xml b/nixos/doc/manual/release-notes/rl-1412.xml
+index 324a3e6bdc2f..208f722e1868 100644
+--- a/nixos/doc/manual/release-notes/rl-1412.xml
++++ b/nixos/doc/manual/release-notes/rl-1412.xml
+@@ -4,7 +4,7 @@
+         version="5.0"
+         xml:id="sec-release-14.12">
  
-   NIX_NO_SELF_RPATH = true;
+-<title>Release 14.12 (“Caterpillar”, 2014/12/??)</title>
++<title>Release 14.12 (“Caterpillar”, 2014/12/30)</title>
+ 
+ <para>In addition to numerous new and upgraded packages, this release has the following highlights:
+ 
