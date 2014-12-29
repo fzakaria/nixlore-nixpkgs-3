@@ -1,15 +1,22 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "vandenoever" <vandenoever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etcd: upgrade server and ctl
-Date: Mon, 29 Dec 2014 01:09:44 +0000
-Message-ID: <5497.merged.1419815384@nixpkgs.nixlore.dev>
-In-Reply-To: <5497@nixpkgs.nixlore.dev>
-References: <5497@nixpkgs.nixlore.dev>
+Subject: backport fixed port for nfs mountd to 14.04
+Date: Mon, 29 Dec 2014 01:34:41 +0000
+Message-ID: <5498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5497
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5498
+X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d477b4c51ca98ec171554f570781639314eabffa.
+Could this patch
+  a735c308b69f4809eada30622279ae9fff03b016
+be backported to nfsd.nix in release-14.04?
+
+A similar patch for lockd was also backported:
+https://github.com/NixOS/nixpkgs/commits/master/nixos/modules/services/network-filesystems/nfsd.nix
+https://github.com/NixOS/nixpkgs/commits/release-14.04/nixos/modules/services/network-filesystems/nfsd.nix
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/5498
