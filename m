@@ -1,50 +1,72 @@
 From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] net_snmp: 5.7.2.1 -> 5.7.3
-Date: Mon, 29 Dec 2014 00:26:43 +0000
-Message-ID: <5496.patch.9cf82f30df80@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] 389-ds-base: Add derivation
+Date: Mon, 29 Dec 2014 00:26:44 +0000
+Message-ID: <5496.patch.89130335b0dd@nixpkgs.nixlore.dev>
 In-Reply-To: <5496@nixpkgs.nixlore.dev>
 References: <5496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5496/commits/9cf82f30df806578b0789895c7cb10313ca7290b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5496/commits/89130335b0ddecb56c0231320a808d0d4b6dd0b5
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/monitoring/net-snmp/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/servers/ldap/389/default.nix | 33 +++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix   |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/servers/ldap/389/default.nix
 
-diff --git a/pkgs/servers/monitoring/net-snmp/default.nix b/pkgs/servers/monitoring/net-snmp/default.nix
-index 9e3ebc3795d8..28ad58194387 100644
---- a/pkgs/servers/monitoring/net-snmp/default.nix
-+++ b/pkgs/servers/monitoring/net-snmp/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, autoreconfHook, file, openssl, perl, unzip }:
- 
- stdenv.mkDerivation rec {
--  name = "net-snmp-5.7.2.1";
-+  name = "net-snmp-5.7.3";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/net-snmp/${name}.zip";
--    sha256 = "1nj3b2x4fhsh82nra99128vqp2lfw5wx91ka8nqwzxvik59hb4dc";
-+    sha256 = "0gkss3zclm23zwpqfhddca8278id7pk6qx1mydpimdrrcndwgpz8";
-   };
- 
-   preConfigure =
-@@ -31,9 +31,11 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  meta = {
+diff --git a/pkgs/servers/ldap/389/default.nix b/pkgs/servers/ldap/389/default.nix
+new file mode 100644
+index 000000000000..1c0b0cd00430
+--- /dev/null
++++ b/pkgs/servers/ldap/389/default.nix
+@@ -0,0 +1,33 @@
++{ stdenv, fetchurl, pkgconfig, perl, pam, nspr, nss, openldap, db, cyrus_sasl
++, svrcore, icu, net_snmp, krb5, pcre
++}:
++
++stdenv.mkDerivation rec {
++  name = "389-ds-base-1.3.3.5";
++
++  src = fetchurl {
++    url = "http://directory.fedoraproject.org/binaries/${name}.tar.bz2";
++    sha256 = "09w81salyr56njsvq9p96ijrrs0vwsczd43jf6384ylzj1jrxxl5";
++  };
++
++  buildInputs = [
++    pkgconfig perl pam nspr nss openldap db cyrus_sasl svrcore icu
++    net_snmp krb5 pcre
++  ];
++
++  configureFlags = [
++    "--sysconfdir=/etc"
++    "--with-openldap=${openldap}"
++    "--with-db=${db}"
++    "--with-sasl=${cyrus_sasl}"
++    "--with-netsnmp=${net_snmp}"
++  ];
++  
 +  meta = with stdenv.lib; {
-     description = "Clients and server for the SNMP network monitoring protocol";
-     homepage = http://net-snmp.sourceforge.net/;
--    license = "bsd";
-+    license = licenses.bsd3;
-+    platforms = platforms.unix;
++    homepage = https://directory.fedoraproject.org/;
++    description = "enterprise-class Open Source LDAP server for Linux";
++    license = licenses.gpl2;
++    platforms = platforms.linux;
 +    maintainers = with maintainers; [ wkennington ];
-   };
- }
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 29a9ee39c288..1710557614fb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7534,6 +7534,8 @@ let
+ 
+   ### SERVERS
+ 
++  "389-ds-base" = callPackage ../servers/ldap/389 { };
++
+   rdf4store = callPackage ../servers/http/4store { };
+ 
+   apacheHttpd = pkgs.apacheHttpd_2_4;
