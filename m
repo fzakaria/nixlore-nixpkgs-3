@@ -1,67 +1,66 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] Adds ocaml-safepass-1.3
-Date: Mon, 29 Dec 2014 00:25:41 +0000
-Message-ID: <5496.patch.4c4768c4b04a@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] Adds ocaml-magick-0.34
+Date: Mon, 29 Dec 2014 00:25:42 +0000
+Message-ID: <5496.patch.8f2588f0ce6f@nixpkgs.nixlore.dev>
 In-Reply-To: <5496@nixpkgs.nixlore.dev>
 References: <5496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5496/commits/4c4768c4b04afadf91d39da359985208e843181f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5496/commits/8f2588f0ce6fc842640163bf3124c4403ecc1226
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OCaml-safepass is a library offering facilities for the safe storage of
-user passwords. By "safe" we mean that passwords are salted and hashed
-using the Bcrypt algorithm. Salting prevents rainbow-table based
-attacks, whereas hashing by a very time-consuming algorithm such as
-Bcrypt renders brute-force password cracking impractical.
+This package aims to provide the ImageMagick methods to OCaml
 
-Homepage: http://ocaml-safepass.forge.ocamlcore.org/
+Homepage: http://www.linux-nantes.org/~fmonnier/OCaml/ImageMagick/
 ---
- .../ocaml-modules/safepass/default.nix        | 21 +++++++++++++++++++
+ .../ocaml-modules/magick/default.nix          | 24 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/safepass/default.nix
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/magick/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/safepass/default.nix b/pkgs/development/ocaml-modules/safepass/default.nix
+diff --git a/pkgs/development/ocaml-modules/magick/default.nix b/pkgs/development/ocaml-modules/magick/default.nix
 new file mode 100644
-index 000000000000..7fc5dadda74e
+index 000000000000..2d24fefa2053
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/safepass/default.nix
-@@ -0,0 +1,21 @@
-+{ stdenv, fetchurl, ocaml, findlib }:
++++ b/pkgs/development/ocaml-modules/magick/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, fetchurl, which, pkgconfig, ocaml, findlib, imagemagick }:
 +
 +stdenv.mkDerivation {
-+  name = "ocaml-safepass-1.3";
++  name = "ocaml-magick-0.34";
 +  src = fetchurl {
-+    url = http://forge.ocamlcore.org/frs/download.php/1432/ocaml-safepass-1.3.tgz;
-+    sha256 = "0lb8xbpyc5d1zml7s7mmcr6y2ipwdp7qz73lkv9asy7dyi6cj15g";
++    url = http://www.linux-nantes.org/~fmonnier/OCaml/ImageMagick/ImageMagick/OCaml-ImageMagick-0.34.tgz;
++    sha256 = "0gn9l2qdr8gby2x8c2mb59x1kipb2plr45rbq6ymcxyi0wmzfh3q";
 +  };
 +
-+  buildInputs = [ ocaml findlib ];
++  nativeBuildInputs = [ which pkgconfig ];
++  buildInputs = [ ocaml findlib imagemagick ];
 +
 +  createFindlibDestdir = true;
 +
++  installTargets = [ "find_install" ];
++
 +  meta = {
-+    homepage = http://ocaml-safepass.forge.ocamlcore.org/;
-+    description = "An OCaml library offering facilities for the safe storage of user passwords";
-+    license = stdenv.lib.licenses.lgpl21;
-+    platforms = ocaml.meta.platforms;
++    homepage = http://www.linux-nantes.org/~fmonnier/OCaml/ImageMagick/;
++    description = "ImageMagick Binding for OCaml";
++    license = stdenv.lib.licenses.mit;
++    platforms = imagemagick.meta.platforms;
 +    maintainers = with stdenv.lib.maintainers; [ vbgl ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 42bdc4787fad..832db1b71e4d 100644
+index 832db1b71e4d..30573b4aff91 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3809,6 +3809,8 @@ let
+@@ -3707,6 +3707,8 @@ let
  
-     pycaml = callPackage ../development/ocaml-modules/pycaml { };
+     macaque = callPackage ../development/ocaml-modules/macaque { };
  
-+    safepass = callPackage ../development/ocaml-modules/safepass { };
++    magick = callPackage ../development/ocaml-modules/magick { };
 +
-     sqlite3EZ = callPackage ../development/ocaml-modules/sqlite3EZ { };
+     menhir = callPackage ../development/ocaml-modules/menhir { };
  
-     twt = callPackage ../development/ocaml-modules/twt { };
+     merlin = callPackage ../development/tools/ocaml/merlin { };
