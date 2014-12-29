@@ -1,37 +1,38 @@
 From: "Michael Raskin" <7c6f434c@mail.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] mdds: 0.11.1 -> 0.11.2
-Date: Mon, 29 Dec 2014 00:26:36 +0000
-Message-ID: <5496.patch.98c5e1370752@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] librevenge: 0.0.1->0.0.2
+Date: Mon, 29 Dec 2014 00:26:37 +0000
+Message-ID: <5496.patch.8b9357d6bba1@nixpkgs.nixlore.dev>
 In-Reply-To: <5496@nixpkgs.nixlore.dev>
 References: <5496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5496/commits/98c5e1370752f2c096ea90f5fe916c574edf4201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5496/commits/8b9357d6bba192f4335527e1f1d427a52ef0ae45
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/mdds/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/librevenge/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/mdds/default.nix b/pkgs/development/libraries/mdds/default.nix
-index 25e1eb0c7269..8bf41584bdf5 100644
---- a/pkgs/development/libraries/mdds/default.nix
-+++ b/pkgs/development/libraries/mdds/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl }:
- 
- stdenv.mkDerivation rec {
--  version = "0.11.1";
-+  version = "0.11.2";
-   name = "mdds-${version}";
- 
-   src = fetchurl {
-     url = "http://kohei.us/files/mdds/src/mdds_${version}.tar.bz2";
--    sha256 = "1xr74ss8vr67nmwxls4a54hgljwrc8fs485ablh0bxykf6dyr0j1";
-+    sha256 = "1ax50ahgl549gw76p8kbd5cb0kkihrn59638mppq4raxng40s2nd";
+diff --git a/pkgs/development/libraries/librevenge/default.nix b/pkgs/development/libraries/librevenge/default.nix
+index 8ddf026a1bc8..465b03b88fd1 100644
+--- a/pkgs/development/libraries/librevenge/default.nix
++++ b/pkgs/development/libraries/librevenge/default.nix
+@@ -3,11 +3,11 @@ let
+   s = # Generated upstream information
+   rec {
+     baseName="librevenge";
+-    version="0.0.1";
++    version="0.0.2";
+     name="${baseName}-${version}";
+-    hash="0zgfxvbqf11pypyc0vmcan73x197f7ia1ywin9qqy9hvvmrjgchc";
+-    url="mirror://sourceforge/project/libwpd/librevenge/librevenge-0.0.1/librevenge-0.0.1.tar.xz";
+-    sha256="0zgfxvbqf11pypyc0vmcan73x197f7ia1ywin9qqy9hvvmrjgchc";
++    hash="03ygxyb0vfjv8raif5q62sl33b54wkr5rzgadb8slijm6k281wpn";
++    url="mirror://sourceforge/project/libwpd/librevenge/librevenge-0.0.2/librevenge-0.0.2.tar.xz";
++    sha256="03ygxyb0vfjv8raif5q62sl33b54wkr5rzgadb8slijm6k281wpn";
    };
- 
-   postInstall = ''
+   buildInputs = [
+     boost pkgconfig cppunit zlib
