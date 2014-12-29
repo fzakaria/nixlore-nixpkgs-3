@@ -1,97 +1,78 @@
-From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
+From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] Document small channels
-Date: Mon, 29 Dec 2014 00:26:16 +0000
-Message-ID: <5496.patch.d01a381e417c@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] python: Add pyacoustid and dependencies.
+Date: Mon, 29 Dec 2014 00:26:17 +0000
+Message-ID: <5496.patch.51eacc8a96be@nixpkgs.nixlore.dev>
 In-Reply-To: <5496@nixpkgs.nixlore.dev>
 References: <5496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5496/commits/d01a381e417c25cf6d543ae0981b695f8028869d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5496/commits/51eacc8a96be57ee61e50d2c7a363d7ef3974157
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/installation/upgrading.xml | 36 ++++++++++++++++-----
- 1 file changed, 28 insertions(+), 8 deletions(-)
+We're going to need this for fingerprinting support in beets.
 
-diff --git a/nixos/doc/manual/installation/upgrading.xml b/nixos/doc/manual/installation/upgrading.xml
-index 46d3af56b570..5a9d1f24f7c7 100644
---- a/nixos/doc/manual/installation/upgrading.xml
-+++ b/nixos/doc/manual/installation/upgrading.xml
-@@ -14,8 +14,8 @@ been built.  These channels are:
+Signed-off-by: aszlig <aszlig@redmoonstudios.org>
+---
+ pkgs/top-level/python-packages.nix | 39 ++++++++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 80a7513193b5..1f7f04585e58 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -531,6 +531,21 @@ let
+     };
+   });
  
- <itemizedlist>
-   <listitem>
--    <para>Stable channels, such as <literal
--    xlink:href="https://nixos.org/channels/nixos-14.04">nixos-14.04</literal>.
-+    <para><emphasis>Stable channels</emphasis>, such as <literal
-+    xlink:href="https://nixos.org/channels/nixos-14.12">nixos-14.12</literal>.
-     These only get conservative bug fixes and package upgrades.  For
-     instance, a channel update may cause the Linux kernel on your
-     system to be upgraded from 3.4.66 to 3.4.67 (a minor bug fix), but
-@@ -23,14 +23,28 @@ been built.  These channels are:
-     3.11.<replaceable>x</replaceable> (a major change that has the
-     potential to break things).  Stable channels are generally
-     maintained until the next stable branch is created.</para>
-+    <para></para>
-   </listitem>
-   <listitem>
--    <para>The unstable channel, <literal
-+    <para>The <emphasis>unstable channel</emphasis>, <literal
-     xlink:href="https://nixos.org/channels/nixos-unstable">nixos-unstable</literal>.
-     This corresponds to NixOS’s main development branch, and may thus
-     see radical changes between channel updates.  It’s not recommended
-     for production systems.</para>
-   </listitem>
-+  <listitem>
-+    <para><emphasis>Small channels</emphasis>, such as <literal
-+    xlink:href="https://nixos.org/channels/nixos-14.12-small">nixos-14.12-small</literal>
-+    or <literal
-+    xlink:href="https://nixos.org/channels/nixos-unstable-small">nixos-unstable-small</literal>. These
-+    are identical to the stable and unstable channels described above,
-+    except that they contain fewer binary packages. This means they
-+    get updated faster than the regular channels (for instance, when a
-+    critical security patch is committed to NixOS’s source tree), but
-+    may require more packages to be built from source than
-+    usual. They’re mostly intended for server environments and as such
-+    contain few GUI applications.</para>
-+  </listitem>
- </itemizedlist>
- 
- To see what channels are available, go to <link
-@@ -41,8 +55,8 @@ appliances.)</para>
- 
- <para>When you first install NixOS, you’re automatically subscribed to
- the NixOS channel that corresponds to your installation source.   For
--instance, if you installed from a 14.04 ISO, you will be subscribed to
--the <literal>nixos-14.04</literal> channel.  To see which NixOS
-+instance, if you installed from a 14.12 ISO, you will be subscribed to
-+the <literal>nixos-14.12</literal> channel.  To see which NixOS
- channel you’re subscribed to, run the following as root:
- 
- <screen>
-@@ -57,13 +71,19 @@ $ nix-channel --add https://nixos.org/channels/<replaceable>channel-name</replac
- </screen>
- 
- (Be sure to include the <literal>nixos</literal> parameter at the
--end.)  For instance, to use the NixOS 14.04 stable channel:
-+end.)  For instance, to use the NixOS 14.12 stable channel:
++  audioread = buildPythonPackage rec {
++    name = "audioread-1.2.1";
 +
-+<screen>
-+$ nix-channel --add https://nixos.org/channels/nixos-14.12 nixos
-+</screen>
++    src = pkgs.fetchurl {
++      url = "https://pypi.python.org/packages/source/a/audioread/${name}.tar.gz";
++      md5 = "01a80357f38dbd9bf8d7403802df89ac";
++    };
 +
-+If you have a server, you may want to use the “small” channel instead:
++    meta = {
++      description = "Cross-platform audio decoding";
++      homepage = "https://github.com/sampsyo/audioread";
++      license = stdenv.lib.licenses.mit;
++    };
++  };
++
+   autopep8 = buildPythonPackage (rec {
+     name = "autopep8-1.0.4";
  
- <screen>
--$ nix-channel --add https://nixos.org/channels/nixos-14.04 nixos
-+$ nix-channel --add https://nixos.org/channels/nixos-14.12-small nixos
- </screen>
+@@ -6946,6 +6961,30 @@ let
+   };
  
--But if you want to live on the bleeding edge:
-+And if you want to live on the bleeding edge:
  
- <screen>
- $ nix-channel --add https://nixos.org/channels/nixos-unstable nixos
++  pyacoustid = buildPythonPackage rec {
++    name = "pyacoustid-1.1.0";
++
++    src = pkgs.fetchurl {
++      url = "https://pypi.python.org/packages/source/p/pyacoustid/${name}.tar.gz";
++      md5 = "b27c714d530300b917eb869726334226";
++    };
++
++    propagatedBuildInputs = with self; [ requests audioread ];
++
++    postPatch = ''
++      sed -i \
++          -e '/^FPCALC_COMMAND *=/s|=.*|= "${pkgs.chromaprint}/bin/fpcalc"|' \
++          acoustid.py
++    '';
++
++    meta = {
++      description = "Bindings for Chromaprint acoustic fingerprinting";
++      homepage = "https://github.com/sampsyo/pyacoustid";
++      license = stdenv.lib.licenses.mit;
++    };
++  };
++
++
+   pyalgotrade = buildPythonPackage {
+     name = "pyalogotrade-0.16";
+ 
