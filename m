@@ -1,42 +1,37 @@
-From: =?utf-8?q?Llu=C3=ADs_Batlle_i_Rossell?= <viric@viric.name>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] Fix gltron. Sinterklaas present for iElectric.
-Date: Mon, 29 Dec 2014 00:26:29 +0000
-Message-ID: <5496.patch.209f2fa4464c@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] alt-ergo: update from 0.95.2 to 0.99.1
+Date: Mon, 29 Dec 2014 00:26:30 +0000
+Message-ID: <5496.patch.3a13b70dd588@nixpkgs.nixlore.dev>
 In-Reply-To: <5496@nixpkgs.nixlore.dev>
 References: <5496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5496/commits/209f2fa4464c4673d4755eed145ea6f152facbe5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5496/commits/3a13b70dd5886ac1ed4671d6fbfd981c219b5058
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 013705113bb95f5e43b779c94c231f4f0f3b89fc)
 ---
- pkgs/games/gltron/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/applications/science/logic/alt-ergo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/games/gltron/default.nix b/pkgs/games/gltron/default.nix
-index ebdd95f70735..77d122b36117 100644
---- a/pkgs/games/gltron/default.nix
-+++ b/pkgs/games/gltron/default.nix
-@@ -9,6 +9,11 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/applications/science/logic/alt-ergo/default.nix b/pkgs/applications/science/logic/alt-ergo/default.nix
+index ca1602d6e58e..3bbcda9de110 100644
+--- a/pkgs/applications/science/logic/alt-ergo/default.nix
++++ b/pkgs/applications/science/logic/alt-ergo/default.nix
+@@ -2,12 +2,12 @@
  
-   patches = [ ./gentoo-prototypes.patch ];
+ stdenv.mkDerivation rec {
+   name = "alt-ergo-${version}";
+-  version = "0.95.2";
++  version = "0.99.1";
  
-+  postPatch = ''
-+     # Fix http://sourceforge.net/p/gltron/bugs/15
-+     sed -i /__USE_MISC/d lua/src/lib/liolib.c
-+  '';
-+
-   # The build fails, unless we disable the default -Wall -Werror
-   configureFlags = "--disable-warn";
- 
-@@ -20,6 +25,5 @@ stdenv.mkDerivation rec {
-     license = stdenv.lib.licenses.gpl2Plus;
-     maintainers = with stdenv.lib.maintainers; [viric];
-     platforms = with stdenv.lib.platforms; linux;
--    broken = true; # see http://sourceforge.net/p/gltron/bugs/15
+   src = fetchurl {
+     url    = "http://alt-ergo.ocamlpro.com/download_manager.php?target=${name}.tar.gz";
+     name   = "${name}.tar.gz";
+-    sha256 = "1b7f0rh3jgm67g0x2m3wv7gnnqmz9cjlrfm136z56ihlkhsd8v2s";
++    sha256 = "0lnlf56ysisa45dxvbwzhl4fgyxyfz35psals2kv9x8gyq54zwpm";
    };
- }
+ 
+   buildInputs = with ocamlPackages;
