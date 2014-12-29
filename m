@@ -1,31 +1,33 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] openafs-client: un-confuse Emacs syntax highlighting
-Date: Mon, 29 Dec 2014 00:26:56 +0000
-Message-ID: <5496.patch.628a10480fa0@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] openafs-client: drop trailing whitespace
+Date: Mon, 29 Dec 2014 00:26:57 +0000
+Message-ID: <5496.patch.975e623e31e0@nixpkgs.nixlore.dev>
 In-Reply-To: <5496@nixpkgs.nixlore.dev>
 References: <5496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5496/commits/628a10480fa0cabb37c6e4cf156c2f93f8689f45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5496/commits/975e623e31e0afc003e100c0a4c59b8b2629457f
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/openafs-client/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/servers/openafs-client/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/openafs-client/default.nix b/pkgs/servers/openafs-client/default.nix
-index b5568e6a2ca3..ca9c4b83071e 100644
+index ca9c4b83071e..09c6468956f2 100644
 --- a/pkgs/servers/openafs-client/default.nix
 +++ b/pkgs/servers/openafs-client/default.nix
-@@ -22,7 +22,7 @@ stdenv.mkDerivation {
-   buildInputs = [ autoconf automake flex yacc ncurses perl which ];
- 
-   preConfigure = ''
--    ln -s ${kernel.dev}/lib/modules/*/build $TMP/linux
-+    ln -s "${kernel.dev}/lib/modules/"*/build $TMP/linux
- 
-     patchShebangs .
-     for i in `grep -l -R '/usr/\(include\|src\)' .`; do
+@@ -11,8 +11,8 @@ stdenv.mkDerivation {
+     url = http://www.openafs.org/dl/openafs/1.6.9/openafs-1.6.9-src.tar.bz2;
+     sha256 = "1isgw7znp10w0mr3sicnjzbc12bd1gdwfqqr667w6p3syyhs6bkv";
+   };
+- 
+-  patches = [ 
++
++  patches = [
+    ./f3c0f74186f4a323ffc5f125d961fe384d396cac.patch
+    ./ae86b07f827d6f3e2032a412f5f6cb3951a27d2d.patch
+    ./I5558c64760e4cad2bd3dc648067d81020afc69b6.patch
