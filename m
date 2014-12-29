@@ -1,17 +1,15 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/68] Add support for GHCJS
-Date: Mon, 29 Dec 2014 02:38:38 +0000
-Message-ID: <5463.c68228399@nixpkgs.nixlore.dev>
-In-Reply-To: <5463@nixpkgs.nixlore.dev>
-References: <5463@nixpkgs.nixlore.dev>
+Subject: Re: nixos-install: "error: the group `nixbld' specified in `build-users-group' does not exist"
+Date: Mon, 29 Dec 2014 09:22:43 +0000
+Message-ID: <5494.c68242693@nixpkgs.nixlore.dev>
+In-Reply-To: <5494@nixpkgs.nixlore.dev>
+References: <5494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5463#issuecomment-68228399
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5494#issuecomment-68242693
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @peti, just wanted to make sure you didn't miss my last request for review.
-
-When this is merged, I can submit a corresponding PR to your haskell-ng branch, if you'd like.
+cc @shlevy
