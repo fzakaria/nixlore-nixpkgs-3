@@ -1,40 +1,36 @@
 From: "Michael Raskin" <7c6f434c@mail.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] libgphoto2: 2.5.5.1 -> 2.5.6
-Date: Mon, 29 Dec 2014 00:26:32 +0000
-Message-ID: <5496.patch.4fe7b8904e7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] baresip: 0.4.11 -> 0.4.12
+Date: Mon, 29 Dec 2014 00:26:33 +0000
+Message-ID: <5496.patch.9c09984f5dfd@nixpkgs.nixlore.dev>
 In-Reply-To: <5496@nixpkgs.nixlore.dev>
 References: <5496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5496/commits/4fe7b8904e7b4935d40182eff590716c4b9cb3eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5496/commits/9c09984f5dfd11281451d20d49f395611318bef5
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libgphoto2/default.nix | 4 ++--
+ .../networking/instant-messengers/baresip/default.nix         | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libgphoto2/default.nix b/pkgs/development/libraries/libgphoto2/default.nix
-index 24017d6f1c4b..eef6ea1541f8 100644
---- a/pkgs/development/libraries/libgphoto2/default.nix
-+++ b/pkgs/development/libraries/libgphoto2/default.nix
-@@ -5,7 +5,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/gphoto/${name}.tar.bz2";
--    sha256 = "0ij80nixichihv3iic7cgdq3irssk8waz1c25m6yypjl4kg6n3k0";
-+    sha256 = "1ww6d6myir37fm6pk0n77kdx5hi13yaiymxcs9mf97amdyl58cgw";
+diff --git a/pkgs/applications/networking/instant-messengers/baresip/default.nix b/pkgs/applications/networking/instant-messengers/baresip/default.nix
+index ef414899aae0..e759b3f88060 100644
+--- a/pkgs/applications/networking/instant-messengers/baresip/default.nix
++++ b/pkgs/applications/networking/instant-messengers/baresip/default.nix
+@@ -4,11 +4,11 @@
+ , gsm, speex, portaudio, spandsp, libuuid
+ }:
+ stdenv.mkDerivation rec {
+-  version = "0.4.11";
++  version = "0.4.12";
+   name = "baresip-${version}";
+   src=fetchurl {
+     url = "http://www.creytiv.com/pub/baresip-${version}.tar.gz";
+-    sha256 = "1ql5h9ily9jncp9w302v3b2ldx613kc60zlqv0v0ln8hsm8q6bc5";
++    sha256 = "0f4jfpyvlgvq47yha3ys3kbrpd6c20yxaqki70hl6b91jbhmq9i2";
    };
- 
-   nativeBuildInputs = [ pkgconfig gettext ];
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
-       MTP, and other vendor specific protocols for controlling and transferring data
-       from digital cameras.
-     '';
--    version = "2.5.5.1";
-+    version = "2.5.6";
-     # XXX: the homepage claims LGPL, but several src files are lgpl21Plus
-     license = stdenv.lib.licenses.lgpl21Plus;
-     platforms = with stdenv.lib.platforms; unix;
+   buildInputs = [zlib openssl libre librem pkgconfig
+     cairo mpg123 gstreamer gst_ffmpeg gst_plugins_base gst_plugins_bad gst_plugins_good
