@@ -1,71 +1,74 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] Adds hop 2.5.1
-Date: Mon, 29 Dec 2014 00:27:16 +0000
-Message-ID: <5496.patch.0ed2a253f195@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] icedtea: Make major version nonspecific attrs
+Date: Mon, 29 Dec 2014 00:27:17 +0000
+Message-ID: <5496.patch.862711009144@nixpkgs.nixlore.dev>
 In-Reply-To: <5496@nixpkgs.nixlore.dev>
 References: <5496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5496/commits/0ed2a253f195453e60d910227b13c7f69e38d3ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5496/commits/86271100914411f21f32d98e79b5782e756745e8
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-HOP is a multi-tier programming language for the Web 2.0 and the
-so-called diffuse Web.
-
-Homepage: http://hop.inria.fr/
 ---
- pkgs/development/compilers/hop/default.nix | 28 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/compilers/hop/default.nix
+ nixos/modules/services/networking/unifi.nix |  2 +-
+ pkgs/top-level/all-packages.nix             | 10 +++++++---
+ 2 files changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/compilers/hop/default.nix b/pkgs/development/compilers/hop/default.nix
-new file mode 100644
-index 000000000000..3db916e6003c
---- /dev/null
-+++ b/pkgs/development/compilers/hop/default.nix
-@@ -0,0 +1,28 @@
-+{ stdenv, fetchurl, bigloo }:
-+
-+stdenv.mkDerivation rec {
-+  name = "hop-2.5.1";
-+  src = fetchurl {
-+    url = "ftp://ftp-sop.inria.fr/indes/fp/Hop/${name}.tar.gz";
-+    sha256 = "1bvp7pc71bln5yvfj87s8750c6l53wjl6f8m12v62q9926adhwys";
-+  };
-+
-+  buildInputs = [ bigloo ];
-+
-+  preConfigure = ''
-+    export NIX_LDFLAGS="$NIX_LDFLAGS -lbigloogc-4.1a";
-+  '';
-+
-+  configureFlags = [
-+    "--bigloo=${bigloo}/bin/bigloo"
-+    "--bigloolibdir=${bigloo}/lib/bigloo/4.1a/"
-+  ];
-+
-+  meta = with stdenv.lib; {
-+    description = "A multi-tier programming language for the Web 2.0 and the so-called diffuse Web";
-+    homepage = http://hop.inria.fr/;
-+    license = licenses.gpl2Plus;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ vbgl ];
-+  };
-+}
+diff --git a/nixos/modules/services/networking/unifi.nix b/nixos/modules/services/networking/unifi.nix
+index 8905ff1598ba..d6c8e0dc7a5c 100644
+--- a/nixos/modules/services/networking/unifi.nix
++++ b/nixos/modules/services/networking/unifi.nix
+@@ -3,7 +3,7 @@ with lib;
+ let
+   cfg = config.services.unifi;
+   stateDir = "/var/lib/unifi";
+-  cmd = "@${pkgs.icedtea7_jre}/bin/java java -jar ${stateDir}/lib/ace.jar";
++  cmd = "@${pkgs.jre}/bin/java java -jar ${stateDir}/lib/ace.jar";
+   mountPoints = [
+     {
+       what = "${pkgs.unifi}/dl";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1ab5cab16317..1a6718f036b9 100644
+index 1a6718f036b9..6e73cdd56d16 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3381,6 +3381,8 @@ let
-   hhvm = callPackage ../development/compilers/hhvm { };
-   hiphopvm = hhvm; /* Compatibility alias */
+@@ -3428,6 +3428,10 @@ let
+     xulrunner = firefox;
+   };
  
-+  hop = callPackage ../development/compilers/hop { };
++  icedtea_jdk = icedtea7_jdk;
++  icedtea_jre = icedtea7_jre;
++  icedtea_web = icedtea7_web;
 +
-   falcon = callPackage ../development/interpreters/falcon { };
+   ikarus = callPackage ../development/compilers/ikarus { };
  
-   fsharp = callPackage ../development/compilers/fsharp {};
+   hugs = callPackage ../development/compilers/hugs { };
+@@ -7579,7 +7583,7 @@ let
+   cassandra = callPackage ../servers/nosql/cassandra { };
+ 
+   apache-jena = callPackage ../servers/nosql/apache-jena/binary.nix {
+-    java = icedtea7_jdk;
++    java = icedtea_jdk;
+   };
+ 
+   apcupsd = callPackage ../servers/apcupsd { };
+@@ -11178,7 +11182,7 @@ let
+   vorbisTools = callPackage ../applications/audio/vorbis-tools { };
+ 
+   vue = callPackage ../applications/misc/vue {
+-    jre = icedtea7_jre;
++    jre = icedtea_jre;
+   };
+ 
+   vwm = callPackage ../applications/window-managers/vwm { };
+@@ -11257,7 +11261,7 @@ let
+           ++ lib.optional (cfg.enableMPlayer or false) (MPlayerPlugin browser)
+           ++ lib.optional (cfg.enableGeckoMediaPlayer or false) gecko_mediaplayer
+           ++ lib.optional (supportsJDK && jre && jrePlugin ? mozillaPlugin) jrePlugin
+-          ++ lib.optional icedtea icedtea7_web
++          ++ lib.optional icedtea icedtea_web
+           ++ lib.optional (cfg.enableGoogleTalkPlugin or false) google_talk_plugin
+           ++ lib.optional (cfg.enableFriBIDPlugin or false) fribid
+           ++ lib.optional (cfg.enableGnomeExtensions or false) gnome3.gnome_shell
