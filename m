@@ -1,15 +1,54 @@
-From: "k0ral" <k0ral@users.noreply.github.com>
+From: "koral" <koral@mailoo.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fast-export: update to last revision from upstream
-Date: Tue, 30 Dec 2014 13:54:37 +0000
-Message-ID: <5510@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fast-export: update to last revision from upstream
+Date: Tue, 30 Dec 2014 13:54:38 +0000
+Message-ID: <5510.patch.10b3d1ad7b5a@nixpkgs.nixlore.dev>
+In-Reply-To: <5510@nixpkgs.nixlore.dev>
+References: <5510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5510/commits/10b3d1ad7b5ae70d3c764599a72bddf63b19c7da
 X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/5510
-base-commit: 7f06428544897f9064db5520433393a8cb16a72f
+ .../git-and-tools/fast-export/default.nix         | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/fast-export/default.nix b/pkgs/applications/version-management/git-and-tools/fast-export/default.nix
+index 562917ec0737..5bd6995d2046 100644
+--- a/pkgs/applications/version-management/git-and-tools/fast-export/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/fast-export/default.nix
+@@ -1,12 +1,13 @@
+ {stdenv, fetchgit, mercurial, coreutils, git, makeWrapper, subversion}:
+ 
++with stdenv.lib;
+ stdenv.mkDerivation {
+   name = "fast-export";
+ 
+   src = fetchgit {
+-    url = "git://repo.or.cz/fast-export.git";
+-    rev = "aaccfba";
+-    sha256 = "c9d1498e31d32b8271c1e651175794718611f93b4843dea569d831005de0a750";
++    url = git://repo.or.cz/fast-export.git;
++    rev = "d202200fd9daa75cdb37d4cf067d4ca00e269535";
++    sha256 = "1ci0jbprs7hqqzq4mqi5b9vlc43lmk2bn2kjx49bdjkqajvlicd7";
+   };
+ 
+   buildInputs = [mercurial.python mercurial makeWrapper subversion];
+@@ -30,10 +31,10 @@ stdenv.mkDerivation {
+     done
+   '';
+ 
+-  # usage:
+   meta = {
+-      description = "import svn, mercurial into git";
+-      homepage = "http://repo.or.cz/w/fast-export.git";
+-      license = stdenv.lib.licenses.gpl2;
++    description = "Import svn, mercurial into git";
++    homepage = http://repo.or.cz/w/fast-export.git;
++    license = licenses.gpl2;
++    maintainers = [ maintainers.koral ];
+   };
+ }
