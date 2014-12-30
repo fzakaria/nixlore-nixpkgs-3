@@ -1,15 +1,15 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VirtualBox: Segmentation fault when open a file dialog
-Date: Tue, 30 Dec 2014 21:14:58 +0000
-Message-ID: <5508.c68399218@nixpkgs.nixlore.dev>
-In-Reply-To: <5508@nixpkgs.nixlore.dev>
-References: <5508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] New haskell package: webkitgtk3
+Date: Tue, 30 Dec 2014 21:33:35 +0000
+Message-ID: <5513.c68400911@nixpkgs.nixlore.dev>
+In-Reply-To: <5513@nixpkgs.nixlore.dev>
+References: <5513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5508#issuecomment-68399218
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5513#issuecomment-68400911
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@robberer: Any luck yet? Haven't been able to reproduce it yet :-/
+I coincidentally wrote this yesterday but didn't submit a PR for it. Thanks :+1:
