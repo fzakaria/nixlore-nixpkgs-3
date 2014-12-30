@@ -1,15 +1,22 @@
-From: "rworkman" <rworkman@users.noreply.github.com>
+From: "eduarrrd" <eduarrrd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GnuPG 2.0 and 2.1 incompatibilities
-Date: Sat, 27 Dec 2014 22:59:30 +0000
-Message-ID: <4888.c68192841@nixpkgs.nixlore.dev>
-In-Reply-To: <4888@nixpkgs.nixlore.dev>
-References: <4888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/57] Switch default version of GNU Make to 4.x
+Date: Tue, 30 Dec 2014 14:50:49 +0000
+Message-ID: <4943.c68362029@nixpkgs.nixlore.dev>
+In-Reply-To: <4943@nixpkgs.nixlore.dev>
+References: <4943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4888#issuecomment-68192841
-X-GitHub-Login: rworkman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4943#issuecomment-68362029
+X-GitHub-Login: eduarrrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For now at least, setting GPG_AGENT_INFO to $HOME/.gnupg/S.gpg-agent seems to make claws-mail work.
+Didn't know we had pretty printing. I'd be interested in the new flag:
+
+> New command line option: --output-sync (-O) enables grouping of output by
+> target or by recursive make.  This is useful during parallel builds to avoid
+> mixing output from different jobs together giving hard-to-understand
+> results.
+
+Also I think that some performance regressions from 3.82 are fixed in both 4.0 and 4.1.
