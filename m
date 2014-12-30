@@ -1,31 +1,32 @@
 From: "Russell O'Connor" <oconnorr@google.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] google-comute-image.nix: set umask 077 when downloading private keys from the metadata server.
-Date: Tue, 30 Dec 2014 22:19:44 +0000
-Message-ID: <5515.patch.b19ab1f0465e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] google-compute-image.nix: unconditionally clean up /root/key.pub /root/authorized-keys-metadata
+Date: Tue, 30 Dec 2014 22:19:45 +0000
+Message-ID: <5515.patch.6382e16014af@nixpkgs.nixlore.dev>
 In-Reply-To: <5515@nixpkgs.nixlore.dev>
 References: <5515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5515/commits/b19ab1f0465ec026cd4f33b08567aeaa9a9e1ed8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5515/commits/6382e16014af0e33e33c2e8bdd4fc52fe18c195c
 X-GitHub-Login: oconnorr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/virtualisation/google-compute-image.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ nixos/modules/virtualisation/google-compute-image.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/nixos/modules/virtualisation/google-compute-image.nix b/nixos/modules/virtualisation/google-compute-image.nix
-index 41337c7467ef..808b64501829 100644
+index 808b64501829..287081be01b7 100644
 --- a/nixos/modules/virtualisation/google-compute-image.nix
 +++ b/nixos/modules/virtualisation/google-compute-image.nix
-@@ -135,6 +135,8 @@ in
-       path  = [ pkgs.wget ];
-       script =
-         ''
-+          # When dealing with cryptographic keys, we want to keep things private.
-+          umask 077
-           wget="wget --retry-connrefused -t 6 --waitretry=10"
-           # Don't download the SSH key if it has already been downloaded
-           if ! [ -e /root/.ssh/authorized_keys ]; then
+@@ -150,8 +150,8 @@ in
+                         echo "new key added to authorized_keys"
+                     fi
+                     chmod 600 /root/.ssh/authorized_keys
+-                    rm -f /root/key.pub /root/authorized-keys-metadata
+                 fi
++                rm -f /root/key.pub /root/authorized-keys-metadata
+           fi
+ 
+           echo "obtaining SSH private host key..."
