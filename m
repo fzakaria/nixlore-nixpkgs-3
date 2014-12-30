@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs: unbound 1.4.22 -> 1.5.1
-Date: Tue, 30 Dec 2014 08:02:14 +0000
-Message-ID: <5495.c68337438@nixpkgs.nixlore.dev>
-In-Reply-To: <5495@nixpkgs.nixlore.dev>
-References: <5495@nixpkgs.nixlore.dev>
+Subject: Re: enableParallelBuilding should be enabled by default
+Date: Tue, 30 Dec 2014 09:14:55 +0000
+Message-ID: <5489.c68340964@nixpkgs.nixlore.dev>
+In-Reply-To: <5489@nixpkgs.nixlore.dev>
+References: <5489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5495#issuecomment-68337438
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5489#issuecomment-68340964
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mcox thanks
+@7c6f434c: I agree that the very first step, if any at all, has to be to change the default of `nix.buildCores` from 1 to 0. (Currently there's no make-level parallelism by default on a new system.) IIRC there were very painful discussion about these things (years ago).
