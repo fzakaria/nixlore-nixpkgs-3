@@ -1,15 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "tarsierscripter" <tarsierscripter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] New haskell package: webkitgtk3
-Date: Thu, 01 Jan 2015 18:50:16 +0000
-Message-ID: <5513.merged.1420138216@nixpkgs.nixlore.dev>
-In-Reply-To: <5513@nixpkgs.nixlore.dev>
-References: <5513@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Added jack support flag for mpd.
+Date: Thu, 01 Jan 2015 19:49:19 +0000
+Message-ID: <5522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5513
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5522
+X-GitHub-Login: tarsierscripter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0def54ca4d145c33595c50b17ca7d274d88c182.
+Added flag to allow mpd to output audio to jack.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5522
+base-commit: 37ae6de95da8e4f6dcfd00dd6dfc728fe974323f
