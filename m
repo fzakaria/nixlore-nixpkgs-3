@@ -1,31 +1,15 @@
-From: "Shea Levy" <shea@shealevy.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] proot: Don't hard-code git-export
-Date: Thu, 01 Jan 2015 13:35:16 +0000
-Message-ID: <5521.patch.664d0fbbba2e@nixpkgs.nixlore.dev>
-In-Reply-To: <5521@nixpkgs.nixlore.dev>
-References: <5521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: When generating /etc/fstab, ZFS and NFS filesystems shouldn't be checked
+Date: Thu, 01 Jan 2015 14:37:48 +0000
+Message-ID: <5499.c68488001@nixpkgs.nixlore.dev>
+In-Reply-To: <5499@nixpkgs.nixlore.dev>
+References: <5499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5521/commits/664d0fbbba2e94bf63372751a029b05dd190ba7b
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5499#issuecomment-68488001
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/proot/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/system/proot/default.nix b/pkgs/tools/system/proot/default.nix
-index 3eaa85e41eaa..172da395374d 100644
---- a/pkgs/tools/system/proot/default.nix
-+++ b/pkgs/tools/system/proot/default.nix
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-     substituteInPlace GNUmakefile --replace "/usr/local" "$out"
-   '';
- 
--  sourceRoot = "git-export/src";
-+  sourceRoot = "proot/src";
- 
-   meta = with stdenv.lib; {
-     homepage = http://proot.me;
+This is ok, but the expression is starting to get unwieldy. Would you mind moving it to a `let checkPhase=...` and maybe others too? Perhaps using a list of filesystems to skip?
