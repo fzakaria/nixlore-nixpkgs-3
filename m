@@ -1,15 +1,15 @@
 From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fetchgit: give output a nicer name
-Date: Thu, 01 Jan 2015 15:00:17 +0000
-Message-ID: <5521.c68488499@nixpkgs.nixlore.dev>
+Date: Thu, 01 Jan 2015 15:04:41 +0000
+Message-ID: <5521.c68488570@nixpkgs.nixlore.dev>
 In-Reply-To: <5521@nixpkgs.nixlore.dev>
 References: <5521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5521#issuecomment-68488499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5521#issuecomment-68488570
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat concerns addressed.
+rebased
