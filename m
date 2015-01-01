@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/68] Add support for GHCJS
-Date: Thu, 01 Jan 2015 14:47:25 +0000
-Message-ID: <5463.c68488215@nixpkgs.nixlore.dev>
-In-Reply-To: <5463@nixpkgs.nixlore.dev>
-References: <5463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchgit: give output a nicer name
+Date: Thu, 01 Jan 2015 14:48:24 +0000
+Message-ID: <5521.c68488234@nixpkgs.nixlore.dev>
+In-Reply-To: <5521@nixpkgs.nixlore.dev>
+References: <5521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5463#issuecomment-68488215
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5521#issuecomment-68488234
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cstrahan, could you please rebase this branch relative to `master` and force push the update?
+`proot` build failure is due to hard-coding `git-export`, not a problem with this patch. I'll fix it and update the PR.
