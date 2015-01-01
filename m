@@ -1,46 +1,36 @@
-From: "Eduard Bachmakov" <e.bachmakov@gmail.com>
+From: "eduarrrd" <eduarrrd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] qt-creator: 3.2.1 -> 3.3.0
-Date: Thu, 01 Jan 2015 23:43:38 +0000
-Message-ID: <5524.patch.642973f72a8a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP: qtcreator 3.3
+Date: Thu, 01 Jan 2015 23:45:30 +0000
+Message-ID: <5524.c68502595@nixpkgs.nixlore.dev>
 In-Reply-To: <5524@nixpkgs.nixlore.dev>
 References: <5524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5524/commits/642973f72a8a4dccb3c45c7db938f8cf451db4f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5524#issuecomment-68502595
 X-GitHub-Login: eduarrrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TODO: unbreak documentation
----
- pkgs/development/qtcreator/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Looks like docs aren't happy any more ...
 
-diff --git a/pkgs/development/qtcreator/default.nix b/pkgs/development/qtcreator/default.nix
-index 47564a112ee4..f47ecee68565 100644
---- a/pkgs/development/qtcreator/default.nix
-+++ b/pkgs/development/qtcreator/default.nix
-@@ -1,10 +1,10 @@
--{ stdenv, fetchurl, qtLib, sdkBuild ? false, withDocumentation ? true }:
-+{ stdenv, fetchurl, qtLib, sdkBuild ? false, withDocumentation ? false }:
- 
- with stdenv.lib;
- 
- let
--  baseVersion = "3.2";
--  revision = "1";
-+  baseVersion = "3.3";
-+  revision = "0";
-   version = "${baseVersion}.${revision}";
- in
- 
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "http://download.qt-project.org/official_releases/qtcreator/${baseVersion}/${version}/qt-creator-opensource-src-${version}.tar.gz";
--    sha256 = "0kp7czn9mzncdpq8bx15s3sy13g4xlcdz7y7zy0s9350g4ijs8fx";
-+    sha256 = "0njjj3ixmpmm8vyys2wvz7k4vpl6aqqzhis02dczk5dbby0wi997";
-   };
- 
-   # This property can be used in a nix development environment to refer to the Qt package
+```
+make flags: SHELL=/nix/store/r5sxfcwq9324xvcd1z312kb9kkddqvld-bash-4.3-p30/bin/bash    docs 
+building html_docs
+SRCDIR=/tmp/nix-build-qtcreator-3.2.1.drv-0/qt-creator-opensource-src-3.2.1/doc OUTDIR=/tmp/nix-build-qtcreator-3.2.1.drv-0/qt-creator-opensource-src-3.2.1/doc/html QTC_VERSION=3.2.1 QTC_VERSION_TAG=321 QTC_LICENSE_TYPE=opensource QT_INSTALL_DOCS=/nix/store/37nvcxk6dyzfn3h3603qd2kbz2m4z069-qt-5.3.2/doc QDOC_INDEX_DIR=/nix/store/37nvcxk6dyzfn3h3603qd2kbz2m4z069-qt-5.3.2/doc /nix/store/37nvcxk6dyzfn3h3603qd2kbz2m4z069-qt-5.3.2/bin/qdoc /tmp/nix-build-qtcreator-3.2.1.drv-0/qt-creator-opensource-src-3.2.1/doc/qtcreator.qdocconf
+/tmp/nix-build-qtcreator-3.2.1.drv-0/qt-creator-opensource-src-3.2.1/doc/qtcreator.qdocconf:3: error: Cannot open file '/nix/store/37nvcxk6dyzfn3h3603qd2kbz2m4z069-qt-5.3.2/doc/global/qt-html-templates-offline.qdocconf': No such file or directory
+Cannot open file '/nix/store/37nvcxk6dyzfn3h3603qd2kbz2m4z069-qt-5.3.2/doc/global/qt-html-templates-offline.qdocconf': No such file or directory
+
+Aborting
+building dev_html_docs
+SRCDIR=/tmp/nix-build-qtcreator-3.2.1.drv-0/qt-creator-opensource-src-3.2.1/doc OUTDIR=/tmp/nix-build-qtcreator-3.2.1.drv-0/qt-creator-opensource-src-3.2.1/doc/html-dev QTC_VERSION=3.2.1 QTC_VERSION_TAG=321 QTC_LICENSE_TYPE=opensource QT_INSTALL_DOCS=/nix/store/37nvcxk6dyzfn3h3603qd2kbz2m4z069-qt-5.3.2/doc QDOC_INDEX_DIR=/nix/store/37nvcxk6dyzfn3h3603qd2kbz2m4z069-qt-5.3.2/doc /nix/store/37nvcxk6dyzfn3h3603qd2kbz2m4z069-qt-5.3.2/bin/qdoc /tmp/nix-build-qtcreator-3.2.1.drv-0/qt-creator-opensource-src-3.2.1/doc/api/qtcreator-dev.qdocconf
+make: *** [html_docs] Error 1
+make: *** Waiting for unfinished jobs....
+/tmp/nix-build-qtcreator-3.2.1.drv-0/qt-creator-opensource-src-3.2.1/doc/api/qtcreator-dev.qdocconf:3: error: Cannot open file '/nix/store/37nvcxk6dyzfn3h3603qd2kbz2m4z069-qt-5.3.2/doc/global/qt-html-templates-offline.qdocconf': No such file or directory
+Cannot open file '/nix/store/37nvcxk6dyzfn3h3603qd2kbz2m4z069-qt-5.3.2/doc/global/qt-html-templates-offline.qdocconf': No such file or directory
+
+Aborting
+make: *** [dev_html_docs] Error 1
+builder for ‘/nix/store/wavv45bh437hxsr3q9hvrvlmpys0caaq-qtcreator-3.2.1.drv’ failed with exit code 2
+error: build of ‘/nix/store/wavv45bh437hxsr3q9hvrvlmpys0caaq-qtcreator-3.2.1.drv’ failed
+```
