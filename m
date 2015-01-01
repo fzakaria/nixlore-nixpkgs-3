@@ -1,15 +1,17 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: When generating /etc/fstab, ZFS and NFS filesystems shouldn't be checked
-Date: Thu, 01 Jan 2015 14:37:48 +0000
-Message-ID: <5499.c68488001@nixpkgs.nixlore.dev>
-In-Reply-To: <5499@nixpkgs.nixlore.dev>
-References: <5499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchgit: give output a nicer name
+Date: Thu, 01 Jan 2015 14:40:23 +0000
+Message-ID: <5521.c68488048@nixpkgs.nixlore.dev>
+In-Reply-To: <5521@nixpkgs.nixlore.dev>
+References: <5521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5499#issuecomment-68488001
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5521#issuecomment-68488048
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is ok, but the expression is starting to get unwieldy. Would you mind moving it to a `let checkPhase=...` and maybe others too? Perhaps using a list of filesystems to skip?
+- I tested this by building proot, but it does **not** work (and it builds on master).
+- Dependency on nix-1.8 seems fine for master now, although we might prefer to keep that requirement only for fetchgit ATM (not whole nixpkgs).
+- It might be nice to extend the name by a dash and the first few characters from `rev`.
