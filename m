@@ -1,48 +1,31 @@
 From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fetchgit: give output a nicer name
-Date: Thu, 01 Jan 2015 13:35:15 +0000
-Message-ID: <5521.patch.a8603605aaaf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] proot: Don't hard-code git-export
+Date: Thu, 01 Jan 2015 13:35:16 +0000
+Message-ID: <5521.patch.664d0fbbba2e@nixpkgs.nixlore.dev>
 In-Reply-To: <5521@nixpkgs.nixlore.dev>
 References: <5521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5521/commits/a8603605aaaf780aa45edd0f16c8c9588455ccf2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5521/commits/664d0fbbba2e94bf63372751a029b05dd190ba7b
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Instead of git-export, we get the basename of the repo, plus the
-shortrev if the commit-ish is a rev.
 ---
- pkgs/build-support/fetchgit/default.nix | 20 +++++++++++++++++---
- 1 file changed, 17 insertions(+), 3 deletions(-)
+ pkgs/tools/system/proot/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
-index c52a26b7165d..2ba48189833e 100644
---- a/pkgs/build-support/fetchgit/default.nix
-+++ b/pkgs/build-support/fetchgit/default.nix
-@@ -1,6 +1,20 @@
--{stdenv, git, cacert}:
--{url, rev ? "HEAD", md5 ? "", sha256 ? "", leaveDotGit ? false, fetchSubmodules ? true
--, name ? "git-export"
-+{stdenv, git, cacert}: let
-+  urlToName = url: rev: let
-+    base = baseNameOf url;
-+
-+    matched = (builtins.match or (x: y:
-+      abort "This version of fetchgit requires Nix >= 1.8, please upgrade!"
-+    )) "(.*).git" base;
-+
-+    short = builtins.substring 0 7 rev;
-+
-+    appendShort = if (builtins.match "[a-f0-9]*" rev) != null
-+      then "-${short}"
-+      else "";
-+  in "${if matched == null then base else builtins.head matched}${appendShort}";
-+in {url, rev ? "HEAD", md5 ? "", sha256 ? "", leaveDotGit ? false
-+, fetchSubmodules ? true
-+, name ? urlToName url rev
- }:
+diff --git a/pkgs/tools/system/proot/default.nix b/pkgs/tools/system/proot/default.nix
+index 3eaa85e41eaa..172da395374d 100644
+--- a/pkgs/tools/system/proot/default.nix
++++ b/pkgs/tools/system/proot/default.nix
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+     substituteInPlace GNUmakefile --replace "/usr/local" "$out"
+   '';
  
- /* NOTE:
+-  sourceRoot = "git-export/src";
++  sourceRoot = "proot/src";
+ 
+   meta = with stdenv.lib; {
+     homepage = http://proot.me;
