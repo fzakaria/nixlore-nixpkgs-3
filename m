@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] util-linux: fix rtcwake(8) to search $PATH for shutdown(8)
-Date: Fri, 02 Jan 2015 10:10:25 +0000
-Message-ID: <5523.c68517444@nixpkgs.nixlore.dev>
-In-Reply-To: <5523@nixpkgs.nixlore.dev>
-References: <5523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Clean up / normalize java references and make icedtea the default jre / jdk
+Date: Fri, 02 Jan 2015 10:59:21 +0000
+Message-ID: <5526.c68519518@nixpkgs.nixlore.dev>
+In-Reply-To: <5526@nixpkgs.nixlore.dev>
+References: <5526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5523#issuecomment-68517444
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5526#issuecomment-68519518
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`rtcwake` calls 'shutdown' as `root`? How can it do that (unless it has been run by `root` itself)?
+What's the motivation for using icedtea instead of openjdk?
