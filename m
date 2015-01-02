@@ -1,15 +1,15 @@
-From: "alicerum" <alicerum@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Added openarena 0.8.8
-Date: Fri, 02 Jan 2015 08:11:46 +0000
-Message-ID: <5461.c68512995@nixpkgs.nixlore.dev>
-In-Reply-To: <5461@nixpkgs.nixlore.dev>
-References: <5461@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] Clean up / normalize java references and make icedtea the default jre / jdk
+Date: Fri, 02 Jan 2015 08:28:03 +0000
+Message-ID: <5526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5461#issuecomment-68512995
-X-GitHub-Login: alicerum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5526
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wmertens i'm definitely sure travis build was successful on my pr. i was also quite happy about that fact.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5526
+base-commit: e0098e8408fc032a0c7b1d5b7a3cd3b4f1e226ef
