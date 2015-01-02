@@ -1,33 +1,30 @@
 From: "John Wiegley" <johnw@newartisans.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/15] adns: on darwin, patch the library with install_name_tool
-Date: Fri, 02 Jan 2015 20:53:17 +0000
-Message-ID: <5535.patch.bdf18c10445f@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/15] mpfr: add gmp to LDFLAGS
+Date: Fri, 02 Jan 2015 20:53:18 +0000
+Message-ID: <5535.patch.a8ea864ff20f@nixpkgs.nixlore.dev>
 In-Reply-To: <5535@nixpkgs.nixlore.dev>
 References: <5535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5535/commits/bdf18c10445f19a0921f785f0c5ab89611b8e7ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5535/commits/a8ea864ff20f5a10bd309a602ae34e82ba826f73
 X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/adns/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/libraries/mpfr/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/libraries/adns/default.nix b/pkgs/development/libraries/adns/default.nix
-index 8c9c6a5b9ef9..fc8b2efd5aea 100644
---- a/pkgs/development/libraries/adns/default.nix
-+++ b/pkgs/development/libraries/adns/default.nix
-@@ -21,6 +21,10 @@ stdenv.mkDerivation {
-   # http://thread.gmane.org/gmane.linux.distributions.nixos/1328 for details.
-   doCheck = false;
+diff --git a/pkgs/development/libraries/mpfr/default.nix b/pkgs/development/libraries/mpfr/default.nix
+index d999ba0cda5c..b8cabd01281f 100644
+--- a/pkgs/development/libraries/mpfr/default.nix
++++ b/pkgs/development/libraries/mpfr/default.nix
+@@ -11,6 +11,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [ gmp ];
  
-+  postInstall = stdenv.lib.optionalString stdenv.isDarwin ''
-+    install_name_tool -id $out/lib/libadns.so.1.3 $out/lib/libadns.so.1.3
-+  '';
-+
-   meta = {
-     homepage = "http://www.chiark.greenend.org.uk/~ian/adns/";
-     description = "Asynchronous DNS Resolver Library";
+   CFLAGS = "-I${gmp}/include";
++  LDFLAGS = if stdenv.isDarwin then "-L${gmp}/lib" else null;
+ 
+   configureFlags =
+     /* Work around a FreeBSD bug that otherwise leads to segfaults in the test suite:
