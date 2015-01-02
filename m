@@ -1,651 +1,425 @@
 From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] java: Add home passthru
-Date: Fri, 02 Jan 2015 08:28:04 +0000
-Message-ID: <5526.patch.dfc74b1797cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] java: Normalize to the default jre / jdk
+Date: Fri, 02 Jan 2015 08:28:05 +0000
+Message-ID: <5526.patch.0e9c99bf4719@nixpkgs.nixlore.dev>
 In-Reply-To: <5526@nixpkgs.nixlore.dev>
 References: <5526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5526/commits/dfc74b1797ccc7dd53b3be160cb1bafe10e8b39b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5526/commits/0e9c99bf47190c4d5191152abf7c809fc8f67d83
 X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/compilers/icedtea/default.nix | 282 +++++++++--------
- .../compilers/openjdk-darwin/default.nix      |   2 +-
- .../development/compilers/openjdk/default.nix | 298 +++++++++---------
- .../compilers/oraclejdk/jdk-linux-base.nix    |   2 +
- 4 files changed, 295 insertions(+), 289 deletions(-)
+ nixos/modules/services/monitoring/riemann.nix          |  2 +-
+ nixos/modules/services/search/solr.nix                 |  2 +-
+ nixos/release-small.nix                                |  2 +-
+ pkgs/applications/editors/idea/default.nix             |  4 +---
+ pkgs/applications/editors/jedit/default.nix            |  2 +-
+ pkgs/applications/editors/netbeans/default.nix         |  4 ++--
+ pkgs/applications/networking/remote/ssvnc/default.nix  |  4 ++--
+ pkgs/applications/office/libreoffice/default.nix       |  2 +-
+ .../version-management/smartgithg/default.nix          |  4 +---
+ pkgs/build-support/release/ant-build.nix               |  2 +-
+ pkgs/development/compilers/aldor/default.nix           |  6 +++---
+ pkgs/development/interpreters/octave/default.nix       |  4 ++--
+ pkgs/development/libraries/portmidi/default.nix        |  6 +++---
+ .../development/mobile/titaniumenv/titaniumsdk-3.1.nix |  2 +-
+ .../development/mobile/titaniumenv/titaniumsdk-3.2.nix |  2 +-
+ .../development/mobile/titaniumenv/titaniumsdk-3.3.nix |  2 +-
+ .../development/mobile/titaniumenv/titaniumsdk-3.4.nix |  2 +-
+ pkgs/development/tools/neoload/default.nix             | 10 +++++-----
+ pkgs/servers/monitoring/munin/default.nix              |  6 +++---
+ pkgs/top-level/all-packages.nix                        | 10 ++++------
+ 20 files changed, 36 insertions(+), 42 deletions(-)
 
-diff --git a/pkgs/development/compilers/icedtea/default.nix b/pkgs/development/compilers/icedtea/default.nix
-index 8f556c89fb46..5e947ef1b37c 100644
---- a/pkgs/development/compilers/icedtea/default.nix
-+++ b/pkgs/development/compilers/icedtea/default.nix
-@@ -34,147 +34,149 @@ let
-   bundleFun = name: "--with-${name}-src-zip=" + builtins.getAttr name sources;
-   bundleFlags = map bundleFun bundleNames;
+diff --git a/nixos/modules/services/monitoring/riemann.nix b/nixos/modules/services/monitoring/riemann.nix
+index ab37d717b86d..ac5d0134a80d 100644
+--- a/nixos/modules/services/monitoring/riemann.nix
++++ b/nixos/modules/services/monitoring/riemann.nix
+@@ -17,7 +17,7 @@ let
  
--in
-+  icedtea = stdenv.mkDerivation (with srcInfo; {
-+    name = pkgName;
+   launcher = writeScriptBin "riemann" ''
+     #!/bin/sh
+-    exec ${openjdk}/bin/java ${concatStringsSep "\n" cfg.extraJavaOpts} \
++    exec ${jdk}/bin/java ${concatStringsSep "\n" cfg.extraJavaOpts} \
+       -cp ${classpath} \
+       riemann.bin ${writeText "riemann-config.clj" riemannConfig}
+   '';
+diff --git a/nixos/modules/services/search/solr.nix b/nixos/modules/services/search/solr.nix
+index 38d9dedbe3cf..bc5cbe83cff6 100644
+--- a/nixos/modules/services/search/solr.nix
++++ b/nixos/modules/services/search/solr.nix
+@@ -22,7 +22,7 @@ let
+       cp common/lib/*.jar $out/lib/
+       ln -s ${pkgs.ant}/lib/ant/lib/ant.jar $out/lib/
+       ln -s ${cfg.solrPackage}/lib/ext/* $out/lib/
+-      ln -s ${pkgs.openjdk}/lib/openjdk/lib/tools.jar $out/lib/
++      ln -s ${pkgs.jdk.home}/lib/tools.jar $out/lib/
+     '' + optionalString (cfg.extraJars != []) ''
+       for f in ${concatStringsSep " " cfg.extraJars}; do
+          cp $f $out/lib
+diff --git a/nixos/release-small.nix b/nixos/release-small.nix
+index 07cd672843ea..7f53a101bdfc 100644
+--- a/nixos/release-small.nix
++++ b/nixos/release-small.nix
+@@ -61,12 +61,12 @@ in rec {
+       gettext
+       git
+       imagemagick
++      jdk
+       linux
+       mysql51
+       mysql55
+       nginx
+       nodejs
+-      openjdk
+       openssh
+       php
+       postgresql92
+diff --git a/pkgs/applications/editors/idea/default.nix b/pkgs/applications/editors/idea/default.nix
+index 032f70786e42..1a83f81bd38b 100644
+--- a/pkgs/applications/editors/idea/default.nix
++++ b/pkgs/applications/editors/idea/default.nix
+@@ -70,9 +70,7 @@ let
+       cp -va . "$out/$name"
+       ln -s "$out/$name/bin/${loName}.png" "$out/share/pixmaps/"
  
--with srcInfo; stdenv.mkDerivation {
--  name = pkgName;
--
--  src = fetchurl {
--    inherit url sha256;
--  };
--
--  outputs = [ "out" "jre" ];
-+    src = fetchurl {
-+      inherit url sha256;
-+    };
-+
-+    outputs = [ "out" "jre" ];
-+
-+    # TODO: Probably some more dependencies should be on this list but are being
-+    # propagated instead
-+    buildInputs = [
-+      jdk ant wget zip unzip cpio file libxslt pkgconfig procps automake
-+      autoconf which perl coreutils xorg.lndir
-+      zlib libjpeg libpng giflib lcms2 kerberos attr alsaLib cups
-+      xorg.libX11 xorg.libXtst gtk2
-+    ];
-+
-+    configureFlags = bundleFlags ++ [
-+      "--disable-bootstrap"
-+      "--disable-downloading"
+-      [ -d ${jdk}/lib/openjdk ] \
+-        && jdk=${jdk}/lib/openjdk \
+-        || jdk=${jdk}
++      jdk=${jdk.home}
  
--  # TODO: Probably some more dependencies should be on this list but are being
--  # propagated instead
--  buildInputs = [
--    jdk ant wget zip unzip cpio file libxslt pkgconfig procps automake
--    autoconf which perl coreutils xorg.lndir
--    zlib libjpeg libpng giflib lcms2 kerberos attr alsaLib cups
--    xorg.libX11 xorg.libXtst gtk2
--  ];
--
--  configureFlags = bundleFlags ++ [
--    "--disable-bootstrap"
--    "--disable-downloading"
--
--    "--without-rhino"
--    "--with-pax=paxctl"
--    "--with-jdk-home=${jdkPath}"
--  ];
--
--  preConfigure = ''
--    unset JAVA_HOME JDK_HOME CLASSPATH JAVAC JAVACFLAGS
--
--    substituteInPlace javac.in --replace '#!/usr/bin/perl' '#!${perl}/bin/perl'
--    substituteInPlace javah.in --replace '#!/usr/bin/perl' '#!${perl}/bin/perl'
--
--    ./autogen.sh
--  '';
--
--  preBuild = ''
--    make stamps/extract.stamp
--
--    substituteInPlace openjdk/jdk/make/common/shared/Defs-utils.gmk --replace '/bin/echo' '${coreutils}/bin/echo'
--    substituteInPlace openjdk/corba/make/common/shared/Defs-utils.gmk --replace '/bin/echo' '${coreutils}/bin/echo'
--
--    patch -p0 < ${./cppflags-include-fix.patch}
--    patch -p0 < ${./fix-java-home.patch}
--    patch -p0 < ${./currency-date-range.patch}
--  '';
--
--  NIX_NO_SELF_RPATH = true;
--
--  makeFlags = [
--    "ALSA_INCLUDE=${alsaLib}/include/alsa/version.h"
--    "ALT_UNIXCOMMAND_PATH="
--    "ALT_USRBIN_PATH="
--    "ALT_DEVTOOLS_PATH="
--    "ALT_COMPILER_PATH="
--    "ALT_CUPS_HEADERS_PATH=${cups}/include"
--    "ALT_OBJCOPY=${binutils}/bin/objcopy"
--    "SORT=${coreutils}/bin/sort"
--    "UNLIMITED_CRYPTO=1"
--  ];
--
--  installPhase = ''
--    mkdir -p $out/lib/icedtea $out/share $jre/lib/icedtea
--
--    cp -av openjdk.build/j2sdk-image/* $out/lib/icedtea
--
--    # Move some stuff to top-level.
--    mv $out/lib/icedtea/include $out/include
--    mv $out/lib/icedtea/man $out/share/man
--
--    # jni.h expects jni_md.h to be in the header search path.
--    ln -s $out/include/linux/*_md.h $out/include/
--
--    # Remove some broken manpages.
--    rm -rf $out/share/man/ja*
--
--    # Remove crap from the installation.
--    rm -rf $out/lib/icedtea/demo $out/lib/icedtea/sample
--
--    # Move the JRE to a separate output.
--    mv $out/lib/icedtea/jre $jre/lib/icedtea/
--    mkdir $out/lib/icedtea/jre
--    lndir $jre/lib/icedtea/jre $out/lib/icedtea/jre
--
--    # The following files cannot be symlinked, as it seems to violate Java security policies
--    rm $out/lib/icedtea/jre/lib/ext/*
--    cp $jre/lib/icedtea/jre/lib/ext/* $out/lib/icedtea/jre/lib/ext/
--
--    rm -rf $out/lib/icedtea/jre/bin
--    ln -s $out/lib/icedtea/bin $out/lib/icedtea/jre/bin
--
--    # Remove duplicate binaries.
--    for i in $(cd $out/lib/icedtea/bin && echo *); do
--      if [ "$i" = java ]; then continue; fi
--      if cmp -s $out/lib/icedtea/bin/$i $jre/lib/icedtea/jre/bin/$i; then
--        ln -sfn $jre/lib/icedtea/jre/bin/$i $out/lib/icedtea/bin/$i
--      fi
--    done
--
--    # Generate certificates.
--    pushd $jre/lib/icedtea/jre/lib/security
--    rm cacerts
--    perl ${./generate-cacerts.pl} $jre/lib/icedtea/jre/bin/keytool ${cacert}/etc/ca-bundle.crt
--    popd
--
--    ln -s $out/lib/icedtea/bin $out/bin
--    ln -s $jre/lib/icedtea/jre/bin $jre/bin
--  '';
--
--  # FIXME: this is unnecessary once the multiple-outputs branch is merged.
--  preFixup = ''
--    prefix=$jre stripDirs "$stripDebugList" "''${stripDebugFlags:--S}"
--    patchELF $jre
--    propagatedNativeBuildInputs+=" $jre"
--
--    # Propagate the setJavaClassPath setup hook from the JRE so that
--    # any package that depends on the JRE has $CLASSPATH set up
--    # properly.
--    mkdir -p $jre/nix-support
--    echo -n "${setJavaClassPath}" > $jre/nix-support/propagated-native-build-inputs
--
--    # Set JAVA_HOME automatically.
--    mkdir -p $out/nix-support
--    cat <<EOF > $out/nix-support/setup-hook
--    if [ -z "\$JAVA_HOME" ]; then export JAVA_HOME=$out/lib/icedtea; fi
--    EOF
--  '';
--
--  meta = {
--    description = "Free Java development kit based on OpenJDK 7.0 and the IcedTea project";
--    longDescription = ''
--      Free Java environment based on OpenJDK 7.0 and the IcedTea project.
--      - Full Java runtime environment
--      - Needed for executing Java Webstart programs and the free Java web browser plugin.
-+      "--without-rhino"
-+      "--with-pax=paxctl"
-+      "--with-jdk-home=${jdkPath}"
-+    ];
-+
-+    preConfigure = ''
-+      unset JAVA_HOME JDK_HOME CLASSPATH JAVAC JAVACFLAGS
-+
-+      substituteInPlace javac.in --replace '#!/usr/bin/perl' '#!${perl}/bin/perl'
-+      substituteInPlace javah.in --replace '#!/usr/bin/perl' '#!${perl}/bin/perl'
-+
-+      ./autogen.sh
-     '';
--    homepage = http://icedtea.classpath.org;
--    maintainers = with stdenv.lib.maintainers; [ wizeman ];
--    platforms = stdenv.lib.platforms.linux;
--  };
+       makeWrapper "$out/$name/bin/${loName}.sh" "$out/bin/${loName}" \
+         --prefix PATH : "${jdk}/bin:${coreutils}/bin:${gnugrep}/bin:${which}/bin:${git}/bin" \
+diff --git a/pkgs/applications/editors/jedit/default.nix b/pkgs/applications/editors/jedit/default.nix
+index 0e11c577fc85..b19723177046 100644
+--- a/pkgs/applications/editors/jedit/default.nix
++++ b/pkgs/applications/editors/jedit/default.nix
+@@ -50,7 +50,7 @@ stdenv.mkDerivation {
+     patch package-files/linux/jedit << EOF
+     5a6,8
+     > # specify the correct JAVA_HOME
+-    > JAVA_HOME=${jdk.jre}/lib/openjdk/jre
++    > JAVA_HOME=${jdk.jre.home}/jre
+     > 
+     EOF
+     sed -i "s|/usr/share/jEdit/@jar.filename@|$out/share/jEdit/jedit.jar|g" package-files/linux/jedit
+diff --git a/pkgs/applications/editors/netbeans/default.nix b/pkgs/applications/editors/netbeans/default.nix
+index 5a2afebdd5cf..79dbb589d236 100644
+--- a/pkgs/applications/editors/netbeans/default.nix
++++ b/pkgs/applications/editors/netbeans/default.nix
+@@ -26,8 +26,8 @@ stdenv.mkDerivation {
+     mkdir -p $out/bin
+     makeWrapper $out/netbeans/bin/netbeans $out/bin/netbeans \
+       --prefix PATH : ${jdk}/bin:${which}/bin \
+-      --prefix JAVA_HOME : ${jdk}/lib/openjdk \
+-      --add-flags "--jdkhome ${jdk}/lib/openjdk"
++      --prefix JAVA_HOME : ${jdk.home} \
++      --add-flags "--jdkhome ${jdk.home}"
+       
+     # Create desktop item, so we can pick it from the KDE/GNOME menu
+     mkdir -p $out/share/applications
+diff --git a/pkgs/applications/networking/remote/ssvnc/default.nix b/pkgs/applications/networking/remote/ssvnc/default.nix
+index f142395aa57b..fad7ef90ceb5 100644
+--- a/pkgs/applications/networking/remote/ssvnc/default.nix
++++ b/pkgs/applications/networking/remote/ssvnc/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, imake, zlib, openjdk, libX11, libXt, libXmu
++{ stdenv, fetchurl, imake, zlib, jdk, libX11, libXt, libXmu
+ , libXaw, libXext, libXpm, openjpeg, openssl, tcl, tk }:
  
--  passthru = { inherit architecture; };
--}
-+    preBuild = ''
-+      make stamps/extract.stamp
-+
-+      substituteInPlace openjdk/jdk/make/common/shared/Defs-utils.gmk --replace '/bin/echo' '${coreutils}/bin/echo'
-+      substituteInPlace openjdk/corba/make/common/shared/Defs-utils.gmk --replace '/bin/echo' '${coreutils}/bin/echo'
-+
-+      patch -p0 < ${./cppflags-include-fix.patch}
-+      patch -p0 < ${./fix-java-home.patch}
-+      patch -p0 < ${./currency-date-range.patch}
-+    '';
-+
-+    NIX_NO_SELF_RPATH = true;
-+
-+    makeFlags = [
-+      "ALSA_INCLUDE=${alsaLib}/include/alsa/version.h"
-+      "ALT_UNIXCOMMAND_PATH="
-+      "ALT_USRBIN_PATH="
-+      "ALT_DEVTOOLS_PATH="
-+      "ALT_COMPILER_PATH="
-+      "ALT_CUPS_HEADERS_PATH=${cups}/include"
-+      "ALT_OBJCOPY=${binutils}/bin/objcopy"
-+      "SORT=${coreutils}/bin/sort"
-+      "UNLIMITED_CRYPTO=1"
-+    ];
-+
-+    installPhase = ''
-+      mkdir -p $out/lib/icedtea $out/share $jre/lib/icedtea
-+
-+      cp -av openjdk.build/j2sdk-image/* $out/lib/icedtea
-+
-+      # Move some stuff to top-level.
-+      mv $out/lib/icedtea/include $out/include
-+      mv $out/lib/icedtea/man $out/share/man
-+
-+      # jni.h expects jni_md.h to be in the header search path.
-+      ln -s $out/include/linux/*_md.h $out/include/
-+
-+      # Remove some broken manpages.
-+      rm -rf $out/share/man/ja*
-+
-+      # Remove crap from the installation.
-+      rm -rf $out/lib/icedtea/demo $out/lib/icedtea/sample
-+
-+      # Move the JRE to a separate output.
-+      mv $out/lib/icedtea/jre $jre/lib/icedtea/
-+      mkdir $out/lib/icedtea/jre
-+      lndir $jre/lib/icedtea/jre $out/lib/icedtea/jre
-+
-+      # The following files cannot be symlinked, as it seems to violate Java security policies
-+      rm $out/lib/icedtea/jre/lib/ext/*
-+      cp $jre/lib/icedtea/jre/lib/ext/* $out/lib/icedtea/jre/lib/ext/
-+
-+      rm -rf $out/lib/icedtea/jre/bin
-+      ln -s $out/lib/icedtea/bin $out/lib/icedtea/jre/bin
-+
-+      # Remove duplicate binaries.
-+      for i in $(cd $out/lib/icedtea/bin && echo *); do
-+        if [ "$i" = java ]; then continue; fi
-+        if cmp -s $out/lib/icedtea/bin/$i $jre/lib/icedtea/jre/bin/$i; then
-+          ln -sfn $jre/lib/icedtea/jre/bin/$i $out/lib/icedtea/bin/$i
-+        fi
-+      done
-+
-+      # Generate certificates.
-+      pushd $jre/lib/icedtea/jre/lib/security
-+      rm cacerts
-+      perl ${./generate-cacerts.pl} $jre/lib/icedtea/jre/bin/keytool ${cacert}/etc/ca-bundle.crt
-+      popd
-+
-+      ln -s $out/lib/icedtea/bin $out/bin
-+      ln -s $jre/lib/icedtea/jre/bin $jre/bin
-+    '';
-+
-+    # FIXME: this is unnecessary once the multiple-outputs branch is merged.
-+    preFixup = ''
-+      prefix=$jre stripDirs "$stripDebugList" "''${stripDebugFlags:--S}"
-+      patchELF $jre
-+      propagatedNativeBuildInputs+=" $jre"
-+
-+      # Propagate the setJavaClassPath setup hook from the JRE so that
-+      # any package that depends on the JRE has $CLASSPATH set up
-+      # properly.
-+      mkdir -p $jre/nix-support
-+      echo -n "${setJavaClassPath}" > $jre/nix-support/propagated-native-build-inputs
-+
-+      # Set JAVA_HOME automatically.
-+      mkdir -p $out/nix-support
-+      cat <<EOF > $out/nix-support/setup-hook
-+      if [ -z "\$JAVA_HOME" ]; then export JAVA_HOME=$out/lib/icedtea; fi
-+      EOF
-+    '';
-+
-+    meta = {
-+      description = "Free Java development kit based on OpenJDK 7.0 and the IcedTea project";
-+      longDescription = ''
-+        Free Java environment based on OpenJDK 7.0 and the IcedTea project.
-+        - Full Java runtime environment
-+        - Needed for executing Java Webstart programs and the free Java web browser plugin.
-+      '';
-+      homepage = http://icedtea.classpath.org;
-+      maintainers = with stdenv.lib.maintainers; [ wizeman ];
-+      platforms = stdenv.lib.platforms.linux;
-+    };
-+
-+    passthru = {
-+      inherit architecture;
-+      home = "${icedtea}/lib/icedtea";
-+    };
-+  });
-+in icedtea
-diff --git a/pkgs/development/compilers/openjdk-darwin/default.nix b/pkgs/development/compilers/openjdk-darwin/default.nix
-index 8d3cbef75d41..05a51c4e7eb3 100644
---- a/pkgs/development/compilers/openjdk-darwin/default.nix
-+++ b/pkgs/development/compilers/openjdk-darwin/default.nix
-@@ -31,7 +31,7 @@ let
-       EOF
-     '';
- 
--    passthru.jre = jdk;
-+    passthru = { jre = jdk; };
- 
-   };
- in jdk
-diff --git a/pkgs/development/compilers/openjdk/default.nix b/pkgs/development/compilers/openjdk/default.nix
-index b2350bcc6817..8ba2b3a379fd 100644
---- a/pkgs/development/compilers/openjdk/default.nix
-+++ b/pkgs/development/compilers/openjdk/default.nix
-@@ -27,155 +27,157 @@ let
-     md5 = "de3006e5cf1ee78a9c6145ce62c4e982";
+ stdenv.mkDerivation rec {
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+     sha256 = "74df32eb8eaa68b07c9693a232ebe42154617c7f3cbe1d4e68d3fe7c557d618d";
    };
  
--in
--
--stdenv.mkDerivation rec {
--  name = "openjdk-7u${update}b${build}";
--
--  src = fetchurl {
--    url = "http://tarballs.nixos.org/openjdk-7u${update}-b${build}.tar.xz";
--    sha256 = "0lyp75sl5w4b9azphb2nq5cwzli85inpksq4943q4j349rkmdprx";
--  };
--
--  outputs = [ "out" "jre" ];
-+  openjdk = stdenv.mkDerivation rec {
-+    name = "openjdk-7u${update}b${build}";
-+
-+    src = fetchurl {
-+      url = "http://tarballs.nixos.org/openjdk-7u${update}-b${build}.tar.xz";
-+      sha256 = "0lyp75sl5w4b9azphb2nq5cwzli85inpksq4943q4j349rkmdprx";
-+    };
-+
-+    outputs = [ "out" "jre" ];
-+
-+    buildInputs =
-+      [ unzip procps ant which zip cpio nettools alsaLib
-+        xorg.libX11 xorg.libXt xorg.libXext xorg.libXrender xorg.libXtst
-+        xorg.libXi xorg.libXinerama xorg.libXcursor xorg.lndir
-+        fontconfig perl file
-+      ];
-+
-+    NIX_LDFLAGS = "-lfontconfig -lXcursor -lXinerama";
-+
-+    postUnpack = ''
-+      sed -i -e "s@/usr/bin/test@${coreutils}/bin/test@" \
-+        -e "s@/bin/ls@${coreutils}/bin/ls@" \
-+        openjdk*/hotspot/make/linux/makefiles/sa.make
-+
-+      sed -i "s@/bin/echo -e@${coreutils}/bin/echo -e@" \
-+        openjdk*/{jdk,corba}/make/common/shared/Defs-utils.gmk
-+
-+      tar xf ${cupsSrc}
-+      cupsDir=$(echo $(pwd)/cups-*)
-+      makeFlagsArray+=(CUPS_HEADERS_PATH=$cupsDir)
-+    '';
-+
-+    patches = [
-+      ./cppflags-include-fix.patch
-+      ./fix-java-home.patch
-+      ./paxctl.patch
-+      ./read-truststore-from-env.patch
-+      ./currency-date-range.patch
-+    ];
+-  buildInputs = [ imake zlib openjdk libX11 libXt libXmu libXaw libXext libXpm openjpeg openssl ];
++  buildInputs = [ imake zlib jdk libX11 libXt libXmu libXaw libXext libXpm openjpeg openssl ];
  
--  buildInputs =
--    [ unzip procps ant which zip cpio nettools alsaLib
--      xorg.libX11 xorg.libXt xorg.libXext xorg.libXrender xorg.libXtst
--      xorg.libXi xorg.libXinerama xorg.libXcursor xorg.lndir
--      fontconfig perl file
-+    NIX_NO_SELF_RPATH = true;
-+
-+    makeFlags = [
-+      "SORT=${coreutils}/bin/sort"
-+      "ALSA_INCLUDE=${alsaLib}/include/alsa/version.h"
-+      "FREETYPE_HEADERS_PATH=${freetype}/include"
-+      "FREETYPE_LIB_PATH=${freetype}/lib"
-+      "MILESTONE=u${update}"
-+      "BUILD_NUMBER=b${build}"
-+      "USRBIN_PATH="
-+      "COMPILER_PATH="
-+      "DEVTOOLS_PATH="
-+      "UNIXCOMMAND_PATH="
-+      "BOOTDIR=${jdk}"
-+      "STATIC_CXX=false"
-+      "UNLIMITED_CRYPTO=1"
-+      "FULL_DEBUG_SYMBOLS=0"
-     ];
+   configurePhase = "makeFlags=PREFIX=$out";
  
--  NIX_LDFLAGS = "-lfontconfig -lXcursor -lXinerama";
--
--  postUnpack = ''
--    sed -i -e "s@/usr/bin/test@${coreutils}/bin/test@" \
--      -e "s@/bin/ls@${coreutils}/bin/ls@" \
--      openjdk*/hotspot/make/linux/makefiles/sa.make
--
--    sed -i "s@/bin/echo -e@${coreutils}/bin/echo -e@" \
--      openjdk*/{jdk,corba}/make/common/shared/Defs-utils.gmk
--
--    tar xf ${cupsSrc}
--    cupsDir=$(echo $(pwd)/cups-*)
--    makeFlagsArray+=(CUPS_HEADERS_PATH=$cupsDir)
--  '';
--
--  patches = [
--    ./cppflags-include-fix.patch
--    ./fix-java-home.patch
--    ./paxctl.patch
--    ./read-truststore-from-env.patch
--    ./currency-date-range.patch
--  ];
--
--  NIX_NO_SELF_RPATH = true;
--
--  makeFlags = [
--    "SORT=${coreutils}/bin/sort"
--    "ALSA_INCLUDE=${alsaLib}/include/alsa/version.h"
--    "FREETYPE_HEADERS_PATH=${freetype}/include"
--    "FREETYPE_LIB_PATH=${freetype}/lib"
--    "MILESTONE=u${update}"
--    "BUILD_NUMBER=b${build}"
--    "USRBIN_PATH="
--    "COMPILER_PATH="
--    "DEVTOOLS_PATH="
--    "UNIXCOMMAND_PATH="
--    "BOOTDIR=${jdk}"
--    "STATIC_CXX=false"
--    "UNLIMITED_CRYPTO=1"
--    "FULL_DEBUG_SYMBOLS=0"
--  ];
--
--  configurePhase = "true";
--
--  preBuild = ''
--    # We also need to PaX-mark in the middle of the build
--    substituteInPlace hotspot/make/linux/makefiles/launcher.make \
--       --replace XXX_PAXFLAGS_XXX ${paxflags}
--    substituteInPlace jdk/make/common/Program.gmk  \
--       --replace XXX_PAXFLAGS_XXX ${paxflags}
--  '';
--
--  installPhase = ''
--    mkdir -p $out/lib/openjdk $out/share $jre/lib/openjdk
--
--    cp -av build/*/j2sdk-image/* $out/lib/openjdk
--
--    # Move some stuff to top-level.
--    mv $out/lib/openjdk/include $out/include
--    mv $out/lib/openjdk/man $out/share/man
--
--    # jni.h expects jni_md.h to be in the header search path.
--    ln -s $out/include/linux/*_md.h $out/include/
--
--    # Remove some broken manpages.
--    rm -rf $out/share/man/ja*
--
--    # Remove crap from the installation.
--    rm -rf $out/lib/openjdk/demo $out/lib/openjdk/sample
--
--    # Move the JRE to a separate output.
--    mv $out/lib/openjdk/jre $jre/lib/openjdk/
--    mkdir $out/lib/openjdk/jre
--    lndir $jre/lib/openjdk/jre $out/lib/openjdk/jre
--
--    rm -rf $out/lib/openjdk/jre/bin
--    ln -s $out/lib/openjdk/bin $out/lib/openjdk/jre/bin
--
--    # Set PaX markings
--    exes=$(file $out/lib/openjdk/bin/* $jre/lib/openjdk/jre/bin/* 2> /dev/null | grep -E 'ELF.*(executable|shared object)' | sed -e 's/: .*$//')
--    echo "to mark: *$exes*"
--    for file in $exes; do
--      echo "marking *$file*"
--      paxmark ${paxflags} "$file"
--    done
--
--    # Remove duplicate binaries.
--    for i in $(cd $out/lib/openjdk/bin && echo *); do
--      if [ "$i" = java ]; then continue; fi
--      if cmp -s $out/lib/openjdk/bin/$i $jre/lib/openjdk/jre/bin/$i; then
--        ln -sfn $jre/lib/openjdk/jre/bin/$i $out/lib/openjdk/bin/$i
--      fi
--    done
--
--    # Generate certificates.
--    pushd $jre/lib/openjdk/jre/lib/security
--    rm cacerts
--    perl ${./generate-cacerts.pl} $jre/lib/openjdk/jre/bin/keytool ${cacert}/etc/ca-bundle.crt
--    popd
--
--    ln -s $out/lib/openjdk/bin $out/bin
--    ln -s $jre/lib/openjdk/jre/bin $jre/bin
--  ''; # */
--
--  # FIXME: this is unnecessary once the multiple-outputs branch is merged.
--  preFixup = ''
--    prefix=$jre stripDirs "$stripDebugList" "''${stripDebugFlags:--S}"
--    patchELF $jre
--    propagatedNativeBuildInputs+=" $jre"
--
--    # Propagate the setJavaClassPath setup hook from the JRE so that
--    # any package that depends on the JRE has $CLASSPATH set up
--    # properly.
--    mkdir -p $jre/nix-support
--    echo -n "${setJavaClassPath}" > $jre/nix-support/propagated-native-build-inputs
--
--    # Set JAVA_HOME automatically.
--    mkdir -p $out/nix-support
--    cat <<EOF > $out/nix-support/setup-hook
--    if [ -z "\$JAVA_HOME" ]; then export JAVA_HOME=$out/lib/openjdk; fi
--    EOF
--  '';
--
--  meta = {
--    homepage = http://openjdk.java.net/;
--    license = stdenv.lib.licenses.gpl2;
--    description = "The open-source Java Development Kit";
--    maintainers = [ stdenv.lib.maintainers.eelco stdenv.lib.maintainers.shlevy ];
--    platforms = stdenv.lib.platforms.linux;
-+    configurePhase = "true";
-+
-+    preBuild = ''
-+      # We also need to PaX-mark in the middle of the build
-+      substituteInPlace hotspot/make/linux/makefiles/launcher.make \
-+         --replace XXX_PAXFLAGS_XXX ${paxflags}
-+      substituteInPlace jdk/make/common/Program.gmk  \
-+         --replace XXX_PAXFLAGS_XXX ${paxflags}
-+    '';
-+
-+    installPhase = ''
-+      mkdir -p $out/lib/openjdk $out/share $jre/lib/openjdk
-+
-+      cp -av build/*/j2sdk-image/* $out/lib/openjdk
-+
-+      # Move some stuff to top-level.
-+      mv $out/lib/openjdk/include $out/include
-+      mv $out/lib/openjdk/man $out/share/man
-+
-+      # jni.h expects jni_md.h to be in the header search path.
-+      ln -s $out/include/linux/*_md.h $out/include/
-+
-+      # Remove some broken manpages.
-+      rm -rf $out/share/man/ja*
-+
-+      # Remove crap from the installation.
-+      rm -rf $out/lib/openjdk/demo $out/lib/openjdk/sample
-+
-+      # Move the JRE to a separate output.
-+      mv $out/lib/openjdk/jre $jre/lib/openjdk/
-+      mkdir $out/lib/openjdk/jre
-+      lndir $jre/lib/openjdk/jre $out/lib/openjdk/jre
-+
-+      rm -rf $out/lib/openjdk/jre/bin
-+      ln -s $out/lib/openjdk/bin $out/lib/openjdk/jre/bin
-+
-+      # Set PaX markings
-+      exes=$(file $out/lib/openjdk/bin/* $jre/lib/openjdk/jre/bin/* 2> /dev/null | grep -E 'ELF.*(executable|shared object)' | sed -e 's/: .*$//')
-+      echo "to mark: *$exes*"
-+      for file in $exes; do
-+        echo "marking *$file*"
-+        paxmark ${paxflags} "$file"
-+      done
-+
-+      # Remove duplicate binaries.
-+      for i in $(cd $out/lib/openjdk/bin && echo *); do
-+        if [ "$i" = java ]; then continue; fi
-+        if cmp -s $out/lib/openjdk/bin/$i $jre/lib/openjdk/jre/bin/$i; then
-+          ln -sfn $jre/lib/openjdk/jre/bin/$i $out/lib/openjdk/bin/$i
-+        fi
-+      done
-+
-+      # Generate certificates.
-+      pushd $jre/lib/openjdk/jre/lib/security
-+      rm cacerts
-+      perl ${./generate-cacerts.pl} $jre/lib/openjdk/jre/bin/keytool ${cacert}/etc/ca-bundle.crt
-+      popd
-+
-+      ln -s $out/lib/openjdk/bin $out/bin
-+      ln -s $jre/lib/openjdk/jre/bin $jre/bin
-+    ''; # */
-+
-+    # FIXME: this is unnecessary once the multiple-outputs branch is merged.
-+    preFixup = ''
-+      prefix=$jre stripDirs "$stripDebugList" "''${stripDebugFlags:--S}"
-+      patchELF $jre
-+      propagatedNativeBuildInputs+=" $jre"
-+
-+      # Propagate the setJavaClassPath setup hook from the JRE so that
-+      # any package that depends on the JRE has $CLASSPATH set up
-+      # properly.
-+      mkdir -p $jre/nix-support
-+      echo -n "${setJavaClassPath}" > $jre/nix-support/propagated-native-build-inputs
-+
-+      # Set JAVA_HOME automatically.
-+      mkdir -p $out/nix-support
-+      cat <<EOF > $out/nix-support/setup-hook
-+      if [ -z "\$JAVA_HOME" ]; then export JAVA_HOME=$out/lib/openjdk; fi
-+      EOF
-+    '';
-+
-+    meta = {
-+      homepage = http://openjdk.java.net/;
-+      license = stdenv.lib.licenses.gpl2;
-+      description = "The open-source Java Development Kit";
-+      maintainers = [ stdenv.lib.maintainers.eelco stdenv.lib.maintainers.shlevy ];
-+      platforms = stdenv.lib.platforms.linux;
-+    };
-+
-+    passthru = {
-+      inherit architecture;
-+      home = "${openjdk}/lib/openjdk";
-+    };
+diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
+index 950d0c6ac497..68fcd3838c5a 100644
+--- a/pkgs/applications/office/libreoffice/default.nix
++++ b/pkgs/applications/office/libreoffice/default.nix
+@@ -213,7 +213,7 @@ stdenv.mkDerivation rec {
+     "--disable-postgresql-sdbc"
+     "--with-package-format=native"
+     "--enable-epm"
+-    "--with-jdk-home=${jdk}/lib/openjdk"
++    "--with-jdk-home=${jdk.home}"
+     "--with-ant-home=${ant}/lib/ant"
+     "--without-fonts"
+     "--without-myspell-dicts"
+diff --git a/pkgs/applications/version-management/smartgithg/default.nix b/pkgs/applications/version-management/smartgithg/default.nix
+index 2ddb1b5773f1..5bb201b60d00 100644
+--- a/pkgs/applications/version-management/smartgithg/default.nix
++++ b/pkgs/applications/version-management/smartgithg/default.nix
+@@ -44,9 +44,7 @@ stdenv.mkDerivation rec {
+     # unpacking should have produced a dir named 'smartgit'
+     cp -a smartgit/* ${pkg_path}
+     mkdir -pv ${bin_path}
+-    [ -d ${jre}/lib/openjdk ] \
+-      && jre=${jre}/lib/openjdk \
+-      || jre=${jre}
++    jre=${jre.home}
+     makeWrapper ${pkg_path}/bin/smartgit.sh ${bin_path}/smartgit \
+       --prefix PATH : ${runtime_paths} \
+       --prefix LD_LIBRARY_PATH : ${runtime_lib_paths} \
+diff --git a/pkgs/build-support/release/ant-build.nix b/pkgs/build-support/release/ant-build.nix
+index 346e139d35de..06875f6b7654 100644
+--- a/pkgs/build-support/release/ant-build.nix
++++ b/pkgs/build-support/release/ant-build.nix
+@@ -9,7 +9,7 @@
+ , antBuildInputs ? []
+ , buildfile ? "build.xml"
+ , ant ? pkgs.ant
+-, jre ? pkgs.openjdk
++, jre ? pkgs.jdk
+ , hydraAntLogger ? pkgs.hydraAntLogger
+ , zip ? pkgs.zip
+ , unzip ? pkgs.unzip
+diff --git a/pkgs/development/compilers/aldor/default.nix b/pkgs/development/compilers/aldor/default.nix
+index b1809c9a6d9d..1c915fb5a1d2 100644
+--- a/pkgs/development/compilers/aldor/default.nix
++++ b/pkgs/development/compilers/aldor/default.nix
+@@ -1,5 +1,5 @@
+ { fetchgit, stdenv, gmp, which, flex, bison, makeWrapper
+-, autoconf, automake, libtool, openjdk, perl }:
++, autoconf, automake, libtool, jdk, perl }:
+ 
+ stdenv.mkDerivation {
+   name = "aldor-1.2.0";
+@@ -11,7 +11,7 @@ stdenv.mkDerivation {
    };
--
--  passthru = { inherit architecture; };
--}
-+in openjdk
-diff --git a/pkgs/development/compilers/oraclejdk/jdk-linux-base.nix b/pkgs/development/compilers/oraclejdk/jdk-linux-base.nix
-index cabfaff7a1e2..f51107a2b29e 100644
---- a/pkgs/development/compilers/oraclejdk/jdk-linux-base.nix
-+++ b/pkgs/development/compilers/oraclejdk/jdk-linux-base.nix
-@@ -180,6 +180,8 @@ let result = stdenv.mkDerivation rec {
  
-   passthru.jre = result; # FIXME: use multiple outputs or return actual JRE package
+   buildInputs = [ gmp which flex bison makeWrapper autoconf automake libtool
+-                  openjdk perl ];
++                  jdk perl ];
  
-+  passthru.home = result;
-+
-   meta.license = stdenv.lib.licenses.unfree;
+   preConfigure = ''
+     cd aldor ;
+@@ -22,7 +22,7 @@ stdenv.mkDerivation {
+     for prog in aldor unicl javagen ;
+     do
+       wrapProgram $out/bin/$prog --set ALDORROOT $out \
+-        --prefix PATH : ${openjdk}/bin \
++        --prefix PATH : ${jdk}/bin \
+         --prefix PATH : ${stdenv.cc}/bin ;
+     done
+   '';
+diff --git a/pkgs/development/interpreters/octave/default.nix b/pkgs/development/interpreters/octave/default.nix
+index d302a2a6e183..7545e80fd117 100644
+--- a/pkgs/development/interpreters/octave/default.nix
++++ b/pkgs/development/interpreters/octave/default.nix
+@@ -2,7 +2,7 @@
+ , libX11, graphicsmagick, pcre, liblapack, pkgconfig, mesa, fltk
+ , fftw, fftwSinglePrec, zlib, curl, qrupdate
+ , qt ? null, qscintilla ? null, ghostscript ? null, llvm ? null, hdf5 ? null,glpk ? null
+-, suitesparse ? null, gnuplot ? null, openjdk ? null, python ? null
++, suitesparse ? null, gnuplot ? null, jdk ? null, python ? null
+ }:
  
- }; in result
+ stdenv.mkDerivation rec {
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+     ++ (stdenv.lib.optional (hdf5 != null) hdf5)
+     ++ (stdenv.lib.optional (glpk != null) glpk)
+     ++ (stdenv.lib.optional (suitesparse != null) suitesparse)
+-    ++ (stdenv.lib.optional (openjdk != null) openjdk)
++    ++ (stdenv.lib.optional (jdk != null) jdk)
+     ++ (stdenv.lib.optional (gnuplot != null) gnuplot)
+     ++ (stdenv.lib.optional (python != null) python)
+     ;
+diff --git a/pkgs/development/libraries/portmidi/default.nix b/pkgs/development/libraries/portmidi/default.nix
+index 19eb390388bb..518eeee92538 100644
+--- a/pkgs/development/libraries/portmidi/default.nix
++++ b/pkgs/development/libraries/portmidi/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, unzip, cmake, /*openjdk,*/ alsaLib }:
++{ stdenv, fetchurl, unzip, cmake, /*jdk,*/ alsaLib }:
+ 
+ stdenv.mkDerivation rec {
+   name = "portmidi-${version}";
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   cmakeFlags = let
+-    #base = "${openjdk}/jre/lib/${openjdk.architecture}";
++    #base = "${jdk}/jre/lib/${jdk.architecture}";
+   in [
+     "-DPORTMIDI_ENABLE_JAVA=0"
+     /* TODO: Fix Java support.
+@@ -44,7 +44,7 @@ stdenv.mkDerivation rec {
+     ln -s libportmidi.so "$out/lib/libporttime.so"
+   '';
+ 
+-  buildInputs = [ unzip cmake /*openjdk*/ alsaLib ];
++  buildInputs = [ unzip cmake /*jdk*/ alsaLib ];
+ 
+   meta = {
+     homepage = "http://portmedia.sourceforge.net/portmidi/";
+diff --git a/pkgs/development/mobile/titaniumenv/titaniumsdk-3.1.nix b/pkgs/development/mobile/titaniumenv/titaniumsdk-3.1.nix
+index 0fc6b7dca504..b46dcfb5b04c 100644
+--- a/pkgs/development/mobile/titaniumenv/titaniumsdk-3.1.nix
++++ b/pkgs/development/mobile/titaniumenv/titaniumsdk-3.1.nix
+@@ -64,7 +64,7 @@ stdenv.mkDerivation {
+     import os, sys
+     
+     os.environ['PYTHONPATH'] = '$(echo ${python.modules.sqlite3}/lib/python*/site-packages)'
+-    os.environ['JAVA_HOME'] = '${if stdenv.system == "x86_64-darwin" then jdk else "${jdk}/lib/openjdk"}'
++    os.environ['JAVA_HOME'] = '${jdk.home}'
+     
+     os.execv('$(pwd)/.builder.py', sys.argv)
+     EOF
+diff --git a/pkgs/development/mobile/titaniumenv/titaniumsdk-3.2.nix b/pkgs/development/mobile/titaniumenv/titaniumsdk-3.2.nix
+index b8f288131ed0..beeb7fed995c 100644
+--- a/pkgs/development/mobile/titaniumenv/titaniumsdk-3.2.nix
++++ b/pkgs/development/mobile/titaniumenv/titaniumsdk-3.2.nix
+@@ -61,7 +61,7 @@ stdenv.mkDerivation {
+     import os, sys
+     
+     os.environ['PYTHONPATH'] = '$(echo ${python.modules.sqlite3}/lib/python*/site-packages)'
+-    os.environ['JAVA_HOME'] = '${if stdenv.system == "x86_64-darwin" then jdk else "${jdk}/lib/openjdk"}'
++    os.environ['JAVA_HOME'] = '${jdk.home}'
+     
+     os.execv('$(pwd)/.builder.py', sys.argv)
+     EOF
+diff --git a/pkgs/development/mobile/titaniumenv/titaniumsdk-3.3.nix b/pkgs/development/mobile/titaniumenv/titaniumsdk-3.3.nix
+index 2d1cd049b141..13009265e076 100644
+--- a/pkgs/development/mobile/titaniumenv/titaniumsdk-3.3.nix
++++ b/pkgs/development/mobile/titaniumenv/titaniumsdk-3.3.nix
+@@ -61,7 +61,7 @@ stdenv.mkDerivation {
+     import os, sys
+     
+     os.environ['PYTHONPATH'] = '$(echo ${python.modules.sqlite3}/lib/python*/site-packages)'
+-    os.environ['JAVA_HOME'] = '${if stdenv.system == "x86_64-darwin" then jdk else "${jdk}/lib/openjdk"}'
++    os.environ['JAVA_HOME'] = '${jdk.home}'
+     
+     os.execv('$(pwd)/.builder.py', sys.argv)
+     EOF
+diff --git a/pkgs/development/mobile/titaniumenv/titaniumsdk-3.4.nix b/pkgs/development/mobile/titaniumenv/titaniumsdk-3.4.nix
+index c8fbb435f306..aba5ab0f6970 100644
+--- a/pkgs/development/mobile/titaniumenv/titaniumsdk-3.4.nix
++++ b/pkgs/development/mobile/titaniumenv/titaniumsdk-3.4.nix
+@@ -61,7 +61,7 @@ stdenv.mkDerivation {
+     import os, sys
+     
+     os.environ['PYTHONPATH'] = '$(echo ${python.modules.sqlite3}/lib/python*/site-packages)'
+-    os.environ['JAVA_HOME'] = '${if stdenv.system == "x86_64-darwin" then jdk else "${jdk}/lib/openjdk"}'
++    os.environ['JAVA_HOME'] = '${jdk.home}'
+     
+     os.execv('$(pwd)/.builder.py', sys.argv)
+     EOF
+diff --git a/pkgs/development/tools/neoload/default.nix b/pkgs/development/tools/neoload/default.nix
+index fc9446408deb..9c781e6f7577 100644
+--- a/pkgs/development/tools/neoload/default.nix
++++ b/pkgs/development/tools/neoload/default.nix
+@@ -14,8 +14,8 @@ else assert licenseAccepted;
+ 
+ # the installer is very picky and demands 1.7.0.07
+ let dotInstall4j = path: writeTextFile { name = "dot-install4j"; text = ''
+-      JRE_VERSION	${jre}${path}	1	7	0	7
+-      JRE_INFO	${jre}${path}	94
++      JRE_VERSION	${path}	1	7	0	7
++      JRE_INFO	${path}	94
+     ''; };
+ 
+     responseVarfile = writeTextFile { name = "response.varfile"; text = ''
+@@ -55,20 +55,20 @@ in stdenv.mkDerivation rec {
+     sed -e 's/^if \[ -f jre.tar.gz/if false          /' $src > installer
+     chmod a+x installer
+ 
+-    cp ${dotInstall4j ""} .install4j
++    cp ${dotInstall4j jre} .install4j
+     chmod u+w .install4j
+ 
+     sed -e "s|INSTALLDIR|$out|" ${responseVarfile} > response.varfile
+ 
+     export HOME=`pwd`
+-    export INSTALL4J_JAVA_HOME=${jre}
++    export INSTALL4J_JAVA_HOME=${jre.home}
+     export FONTCONFIG_FILE=${fontsConf}
+     bash -ic './installer -q -varfile response.varfile'
+ 
+     sed -i 's/Xmx450m/Xmx900m/;s/Xss192k/Xss384k/' $out/lib/neoload/conf/agent.properties
+ 
+     for i in $out/bin/*; do
+-      wrapProgram $i --run 'cp ${dotInstall4j "/lib/openjdk/jre"} ~/.install4j' \
++      wrapProgram $i --run 'cp ${dotInstall4j "${jre.home}/jre"} ~/.install4j' \
+                      --run 'chmod u+w ~/.install4j'
+     done
+ 
+diff --git a/pkgs/servers/monitoring/munin/default.nix b/pkgs/servers/monitoring/munin/default.nix
+index b671fbf877ac..4d3065b6542c 100644
+--- a/pkgs/servers/monitoring/munin/default.nix
++++ b/pkgs/servers/monitoring/munin/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, makeWrapper, which, coreutils, rrdtool, perl, perlPackages
+-, python, ruby, openjdk, nettools
++, python, ruby, jre, nettools
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
+     perlPackages.DBDPg
+     python
+     ruby
+-    openjdk
++    jre
+     # tests
+     perlPackages.TestLongString
+     perlPackages.TestDifferences
+@@ -91,7 +91,7 @@ stdenv.mkDerivation rec {
+     PERL=${perl}/bin/perl
+     PYTHON=${python}/bin/python
+     RUBY=${ruby}/bin/ruby
+-    JAVARUN=${openjdk}/bin/java
++    JAVARUN=${jre}/bin/java
+     PLUGINUSER=munin
+   '';
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b5ad94aa70cc..c9d9be1a5b0e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1360,7 +1360,7 @@ let
+   grafx2 = callPackage ../applications/graphics/grafx2 {};
+ 
+   grails = callPackage ../development/web/grails {
+-    jdkPath = "${openjdk}/lib/openjdk";
++    jdkPath = jdk.home;
+   };
+ 
+   graphviz = callPackage ../tools/graphics/graphviz { };
+@@ -3438,7 +3438,7 @@ let
+ 
+   icedtea7_jdk = callPackage ../development/compilers/icedtea rec {
+     jdk = openjdk;
+-    jdkPath = "${openjdk}/lib/openjdk";
++    jdkPath = openjdk.home;
+     giflib = giflib_5_0;
+   } // { outputs = [ "out" ]; };
+ 
+@@ -7613,7 +7613,7 @@ let
+   cassandra = callPackage ../servers/nosql/cassandra { };
+ 
+   apache-jena = callPackage ../servers/nosql/apache-jena/binary.nix {
+-    java = icedtea_jdk;
++    java = jdk;
+   };
+ 
+   apcupsd = callPackage ../servers/apcupsd { };
+@@ -11261,9 +11261,7 @@ let
+ 
+   vorbisTools = callPackage ../applications/audio/vorbis-tools { };
+ 
+-  vue = callPackage ../applications/misc/vue {
+-    jre = icedtea_jre;
+-  };
++  vue = callPackage ../applications/misc/vue { };
+ 
+   vwm = callPackage ../applications/window-managers/vwm { };
+ 
