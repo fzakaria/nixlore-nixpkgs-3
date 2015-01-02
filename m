@@ -1,17 +1,47 @@
-From: "ryantrinkle" <ryantrinkle@users.noreply.github.com>
+From: "Ryan Trinkle" <ryan.trinkle@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Work around issues that appear when compiling the 'split' and 'dependent-map' packages with ghcjs
-Date: Fri, 02 Jan 2015 19:34:19 +0000
-Message-ID: <5534@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Work around issues that appear when compiling the 'split' and 'dependent-map' packages with ghcjs
+Date: Fri, 02 Jan 2015 19:34:20 +0000
+Message-ID: <5534.patch.e50802323c3a@nixpkgs.nixlore.dev>
+In-Reply-To: <5534@nixpkgs.nixlore.dev>
+References: <5534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5534/commits/e50802323c3ae38ef7ecce2d438c365bde6c6b0e
 X-GitHub-Login: ryantrinkle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These packages work in ghc but not in ghcjs; I've reported the issue to the ghcjs team, and these workarounds can be removed when nixpkgs updates ghcjs to a version that fixes them.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/5534
-base-commit: ab18f1509ac150e2fa649f7e198923d46c89a23b
+ pkgs/top-level/haskell-defaults.nix | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
+diff --git a/pkgs/top-level/haskell-defaults.nix b/pkgs/top-level/haskell-defaults.nix
+index 9851a0fcdf31..2c97feca6c03 100644
+--- a/pkgs/top-level/haskell-defaults.nix
++++ b/pkgs/top-level/haskell-defaults.nix
+@@ -303,6 +303,24 @@
+         unix = null;
+         unorderedContainers = null;
+         vector = null;
++
++        # GHCJS-specific workarounds
++        split = super.split.override {
++          cabal = self.cabal.override {
++            extension = self: super: {
++              doCheck = false; # Under ghcjs, the tests hang
++            };
++          };
++        };
++        dependentMap = super.dependentMap.override {
++          cabal = self.cabal.override {
++            extension = self: super: {
++              preConfigure = ''
++                sed -i 's/^.*ghc-options:.*$//' *.cabal
++              ''; # Without this, we get "target ‘base’ is not a module name or a source file"
++            };
++          };
++        };
+       };
+     };
+ 
