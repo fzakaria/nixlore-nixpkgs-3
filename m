@@ -1,34 +1,31 @@
 From: "John Wiegley" <johnw@newartisans.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/15] pycrypto: preConfigure patch ups
-Date: Fri, 02 Jan 2015 20:53:20 +0000
-Message-ID: <5535.patch.783e27e32ae4@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/15] dovecot: conditionalize some dependencies for Linux
+Date: Fri, 02 Jan 2015 20:53:21 +0000
+Message-ID: <5535.patch.7715e7e1087c@nixpkgs.nixlore.dev>
 In-Reply-To: <5535@nixpkgs.nixlore.dev>
 References: <5535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5535/commits/783e27e32ae45163288509f0f35124cd78214685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5535/commits/7715e7e1087ce070860a3e7a595f37785caa5117
 X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pycrypto/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/servers/mail/dovecot/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pycrypto/default.nix b/pkgs/development/python-modules/pycrypto/default.nix
-index 59bd9affef67..4faaf20d29c3 100644
---- a/pkgs/development/python-modules/pycrypto/default.nix
-+++ b/pkgs/development/python-modules/pycrypto/default.nix
-@@ -9,6 +9,11 @@ buildPythonPackage rec {
-     sha256 = "0g0ayql5b9mkjam8hym6zyg6bv77lbh66rv1fyvgqb17kfc1xkpj";
-   };
+diff --git a/pkgs/servers/mail/dovecot/default.nix b/pkgs/servers/mail/dovecot/default.nix
+index 5f779c754723..bd179490c18b 100644
+--- a/pkgs/servers/mail/dovecot/default.nix
++++ b/pkgs/servers/mail/dovecot/default.nix
+@@ -3,7 +3,7 @@
+ stdenv.mkDerivation rec {
+   name = "dovecot-2.1.17";
  
-+  preConfigure = ''
-+    sed -i 's,/usr/include,/no-such-dir,' configure
-+    sed -i "s!,'/usr/include/'!!" setup.py
-+  '';
-+
-   buildInputs = stdenv.lib.optional (!python.isPypy or false) gmp; # optional for pypy
+-  buildInputs = [openssl pam bzip2 zlib inotifyTools openldap];
++  buildInputs = [openssl bzip2 zlib openldap] ++ stdenv.lib.optionals stdenv.isLinux [pam inotifyTools];
  
-   doCheck = !(python.isPypy or stdenv.isDarwin); # error: AF_UNIX path too long
+   src = fetchurl {
+     url = "http://dovecot.org/releases/2.1/${name}.tar.gz";
