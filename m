@@ -1,47 +1,21 @@
-From: "Ryan Trinkle" <ryan.trinkle@gmail.com>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Work around issues that appear when compiling the 'split' and 'dependent-map' packages with ghcjs
-Date: Fri, 02 Jan 2015 19:34:20 +0000
-Message-ID: <5534.patch.e50802323c3a@nixpkgs.nixlore.dev>
-In-Reply-To: <5534@nixpkgs.nixlore.dev>
-References: <5534@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/15] More patches from the darwin support work
+Date: Fri, 02 Jan 2015 20:53:09 +0000
+Message-ID: <5535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5534/commits/e50802323c3ae38ef7ecce2d438c365bde6c6b0e
-X-GitHub-Login: ryantrinkle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5535
+X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/haskell-defaults.nix | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+This collection of minor changes all originated from the Darwin work being done to support Yosemite.  I believe they are all minor and can be merged without incident, but I would like some overview before bringing in this number of changes.
 
-diff --git a/pkgs/top-level/haskell-defaults.nix b/pkgs/top-level/haskell-defaults.nix
-index 9851a0fcdf31..2c97feca6c03 100644
---- a/pkgs/top-level/haskell-defaults.nix
-+++ b/pkgs/top-level/haskell-defaults.nix
-@@ -303,6 +303,24 @@
-         unix = null;
-         unorderedContainers = null;
-         vector = null;
-+
-+        # GHCJS-specific workarounds
-+        split = super.split.override {
-+          cabal = self.cabal.override {
-+            extension = self: super: {
-+              doCheck = false; # Under ghcjs, the tests hang
-+            };
-+          };
-+        };
-+        dependentMap = super.dependentMap.override {
-+          cabal = self.cabal.override {
-+            extension = self: super: {
-+              preConfigure = ''
-+                sed -i 's/^.*ghc-options:.*$//' *.cabal
-+              ''; # Without this, we get "target ‘base’ is not a module name or a source file"
-+            };
-+          };
-+        };
-       };
-     };
- 
+Once these are approved, I'll bring in the next set which contains more substantive modifications.
+
+Pinging @edolstra @copumpkin @gridaphobe @joelteon @peti @shlevy.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5535
+base-commit: f0986011b4c966e039e72469fd2ccc83b2bcdbde
