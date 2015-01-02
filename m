@@ -1,22 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Clean up / normalize java references and make icedtea the default jre / jdk
-Date: Fri, 02 Jan 2015 11:44:28 +0000
-Message-ID: <5526.c68521466@nixpkgs.nixlore.dev>
-In-Reply-To: <5526@nixpkgs.nixlore.dev>
-References: <5526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchgit: give output a nicer name
+Date: Fri, 02 Jan 2015 11:48:37 +0000
+Message-ID: <5521.c68521686@nixpkgs.nixlore.dev>
+In-Reply-To: <5521@nixpkgs.nixlore.dev>
+References: <5521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5526#issuecomment-68521466
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5521#issuecomment-68521686
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't have a /etc/.java and I've never had issues with that.
-
-Some version of VUE with some version of OpenJDK did require it; then it
-stopped working but openjdk->icedtea change helped.
-
-/jdk/src/solaris/classes/java/util/prefs/FileSystemPreferences.java
-has references to /etc/.java/ and I was in a situtation where it 
-actually lead to attempts to write to the /etc/.java/ directory.
+Why is it important to have a "nice" name of fetchgit output? It's typically only used as input to other derivations, so not something that end users see.
