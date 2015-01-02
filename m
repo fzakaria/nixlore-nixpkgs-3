@@ -1,46 +1,97 @@
 From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] java: Use icedtea by default on linux
-Date: Fri, 02 Jan 2015 08:28:06 +0000
-Message-ID: <5526.patch.647f64cb26d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] jdkPath: Remove in favor of jdk.home
+Date: Fri, 02 Jan 2015 08:28:07 +0000
+Message-ID: <5526.patch.32656af2d161@nixpkgs.nixlore.dev>
 In-Reply-To: <5526@nixpkgs.nixlore.dev>
 References: <5526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5526/commits/647f64cb26d16ac8fe30a044ac0e910f72478e19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5526/commits/32656af2d1611fa59a17e4ea3ad7219eabaeb83f
 X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+ pkgs/development/compilers/icedtea/default.nix |  4 ++--
+ pkgs/development/web/grails/default.nix        | 13 ++++++-------
+ pkgs/top-level/all-packages.nix                |  5 +----
+ 3 files changed, 9 insertions(+), 13 deletions(-)
 
+diff --git a/pkgs/development/compilers/icedtea/default.nix b/pkgs/development/compilers/icedtea/default.nix
+index 5e947ef1b37c..87f42c9aa311 100644
+--- a/pkgs/development/compilers/icedtea/default.nix
++++ b/pkgs/development/compilers/icedtea/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, jdk, jdkPath, ant, wget, zip, unzip, cpio, file, libxslt
++{ stdenv, fetchurl, jdk, ant, wget, zip, unzip, cpio, file, libxslt
+ , xorg, zlib, pkgconfig, libjpeg, libpng, giflib, lcms2, gtk2, kerberos, attr
+ , alsaLib, procps, automake, autoconf, cups, which, perl, coreutils, binutils
+ , cacert, setJavaClassPath
+@@ -58,7 +58,7 @@ let
+ 
+       "--without-rhino"
+       "--with-pax=paxctl"
+-      "--with-jdk-home=${jdkPath}"
++      "--with-jdk-home=${jdk.home}"
+     ];
+ 
+     preConfigure = ''
+diff --git a/pkgs/development/web/grails/default.nix b/pkgs/development/web/grails/default.nix
+index b1ff7064003d..357e77009c4d 100644
+--- a/pkgs/development/web/grails/default.nix
++++ b/pkgs/development/web/grails/default.nix
+@@ -1,14 +1,13 @@
+ { stdenv, fetchurl, unzip
+-# If jdkPath is null, require JAVA_HOME in runtime environment, else store
+-# JAVA_HOME=${jdkPath} into grails.
+-, jdkPath ? null
++# If jdk is null, require JAVA_HOME in runtime environment, else store
++# JAVA_HOME=${jdk.home} into grails.
++, jdk ? null
+ , coreutils, ncurses, gnused, gnugrep  # for purity
+ }:
+ 
+ let
+   binpath = stdenv.lib.makeSearchPath "bin"
+-    ([ coreutils ncurses gnused gnugrep ]
+-    ++ stdenv.lib.optional (jdkPath != null) jdkPath);
++    ([ coreutils ncurses gnused gnugrep ] ++ stdenv.lib.optional (jdk != null) jdk);
+ in
+ stdenv.mkDerivation rec {
+   name = "grails-2.4.3";
+@@ -29,9 +28,9 @@ stdenv.mkDerivation rec {
+     rm -f "$out"/bin/*.bat
+     # Improve purity
+     sed -i -e '2iPATH=${binpath}:\$PATH' "$out"/bin/grails
+-  '' + stdenv.lib.optionalString (jdkPath != null) ''
++  '' + stdenv.lib.optionalString (jdk != null) ''
+     # Inject JDK path into grails
+-    sed -i -e '2iJAVA_HOME=${jdkPath}' "$out"/bin/grails
++    sed -i -e '2iJAVA_HOME=${jdk.home}' "$out"/bin/grails
+   '';
+ 
+   preferLocalBuild = true;
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c9d9be1a5b0e..c76090337302 100644
+index c76090337302..67d884c5d75f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3476,12 +3476,17 @@ let
-     { description = "The open-source Java Runtime Environment"; }
-     pkgs.openjdk.jre)) // { outputs = [ "jre" ]; };
+@@ -1359,9 +1359,7 @@ let
  
--  jdk = if stdenv.isDarwin || stdenv.system == "i686-linux" || stdenv.system == "x86_64-linux"
--    then pkgs.openjdk
--    else pkgs.oraclejdk;
--  jre = if stdenv.isDarwin || stdenv.system == "i686-linux" || stdenv.system == "x86_64-linux"
--    then pkgs.openjre
--    else pkgs.oraclejre;
-+  jdk = if stdenv.system == "i686-linux" || stdenv.system == "x86_64-linux"
-+    then pkgs.icedtea_jdk
-+    else if stdenv.isDarwin
-+      then pkgs.openjdk # TODO: Use icedtea for darwin
-+      else pkgs.oraclejdk;
-+
-+  jre = if stdenv.system == "i686-linux" || stdenv.system == "x86_64-linux"
-+    then pkgs.icedtea_jre
-+    else if stdenv.isDarwin
-+      then pkgs.openjre # TODO: Use icedtea for darwin
-+      else pkgs.oraclejre;
+   grafx2 = callPackage ../applications/graphics/grafx2 {};
  
-   oraclejdk = pkgs.jdkdistro true false;
+-  grails = callPackage ../development/web/grails {
+-    jdkPath = jdk.home;
+-  };
++  grails = callPackage ../development/web/grails { jdk = null; };
+ 
+   graphviz = callPackage ../tools/graphics/graphviz { };
+ 
+@@ -3438,7 +3436,6 @@ let
+ 
+   icedtea7_jdk = callPackage ../development/compilers/icedtea rec {
+     jdk = openjdk;
+-    jdkPath = openjdk.home;
+     giflib = giflib_5_0;
+   } // { outputs = [ "out" ]; };
  
