@@ -1,15 +1,19 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "nckx" <nckx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] duff: fix syntax error causing ugly error message (no failures)
-Date: Fri, 02 Jan 2015 22:13:28 +0000
-Message-ID: <5536.c68567588@nixpkgs.nixlore.dev>
-In-Reply-To: <5536@nixpkgs.nixlore.dev>
-References: <5536@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perl: Glib 1.306 -> 1.307, Gtk2 1.2923 -> 1.2494
+Date: Fri, 02 Jan 2015 22:18:11 +0000
+Message-ID: <5537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5536#issuecomment-68567588
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5537
+X-GitHub-Login: nckx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems ok, travis passed, thanks.
+Bugfix for FreeBSD systems.
+
+(Should I be bothering committers with such PRs? No idea. Have a PR.)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5537
+base-commit: 9438fa4d3f61617905210de51090400d6e4eed6e
