@@ -1,39 +1,29 @@
-From: "Kosyrev Serge" <_deepfire@feelingofgreen.ru>
+From: "deepfire" <deepfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] 404 | debootstrap: 1.0.64.tar.xz -> 1.0.66.tar.gz
-Date: Sat, 03 Jan 2015 15:45:18 +0000
-Message-ID: <5548.patch.313918dc2f43@nixpkgs.nixlore.dev>
-In-Reply-To: <5548@nixpkgs.nixlore.dev>
-References: <5548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] 404 | debootstrap: 1.0.64.tar.xz -> 1.0.66.tar.gz
+Date: Sat, 03 Jan 2015 15:47:17 +0000
+Message-ID: <5547.c68598820@nixpkgs.nixlore.dev>
+In-Reply-To: <5547@nixpkgs.nixlore.dev>
+References: <5547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5548/commits/313918dc2f43276ab2a3190babc983c7e5ae4812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5547#issuecomment-68598820
 X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/debootstrap/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Jolly good.. Hell if I can see what goes on:
 
-diff --git a/pkgs/tools/misc/debootstrap/default.nix b/pkgs/tools/misc/debootstrap/default.nix
-index 834dfcb7e3a4..e1664bb10841 100644
---- a/pkgs/tools/misc/debootstrap/default.nix
-+++ b/pkgs/tools/misc/debootstrap/default.nix
-@@ -32,13 +32,13 @@ in
- 
- stdenv.mkDerivation {
- 
--  name = "debootstrap-1.0.64";
-+  name = "debootstrap-1.0.66";
- 
-   src = fetchurl {
-     # git clone git://git.debian.org/d-i/debootstrap.git
-     # I'd like to use the source. However it's lacking the lanny script ? (still true?)
--    url = http://ftp.de.debian.org/debian/pool/main/d/debootstrap/debootstrap_1.0.64.tar.xz;
--    sha256 = "0yrdgggqgb7g1h677zipaxs17iyw4fmnmhh0l5n17d8x39pqjkd8";
-+    url = http://ftp.de.debian.org/debian/pool/main/d/debootstrap/debootstrap_1.0.66.tar.gz;
-+    sha256 = "15gh6pvk7f0fib8ggz2zx53pg2jzqk4x0s8ihkpqxqdf4rlns91k";
-   };
- 
-   buildInputs = [ dpkg gettext gawk perl ];
+```
+chmod 755 dev
+
+(cd dev && /nix/store/ndq9mp5wiafb8rcqg8kcsw9493z473hz-makedev-for-debootstrap/sbin/MAKEDEV std ptmx fd consoleonly)
+
+make: *** [devices.tar.gz] Segmentation fault
+
+builder for ‘/nix/store/n3ngqsi0zcjzricyq3lxwi3kzzg0k52r-debootstrap-1.0.66.drv’ failed with exit code 2
+
+error: build of ‘/nix/store/n3ngqsi0zcjzricyq3lxwi3kzzg0k52r-debootstrap-1.0.66.drv’ failed
+
+The invocation of "nix-build -A debootstrap /home/travis/.nox/nixpkgs" failed
+```
