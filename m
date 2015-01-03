@@ -1,62 +1,81 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] libfprint: add package
-Date: Sat, 03 Jan 2015 16:54:39 +0000
-Message-ID: <5550.patch.7452a03ba946@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] fprintd: add package
+Date: Sat, 03 Jan 2015 16:54:40 +0000
+Message-ID: <5550.patch.63af25130e81@nixpkgs.nixlore.dev>
 In-Reply-To: <5550@nixpkgs.nixlore.dev>
 References: <5550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5550/commits/7452a03ba94657133bc1f6bd0f7ea83b4628e029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5550/commits/63af25130e8185d5948f0bcab7f5d57c284acbfd
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libfprint/default.nix           | 23 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/libraries/libfprint/default.nix
+ pkgs/tools/security/fprintd/default.nix | 25 +++++++++++++++++++++++++
+ pkgs/tools/security/fprintd/pod.patch   |  9 +++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 3 files changed, 36 insertions(+)
+ create mode 100644 pkgs/tools/security/fprintd/default.nix
+ create mode 100644 pkgs/tools/security/fprintd/pod.patch
 
-diff --git a/pkgs/development/libraries/libfprint/default.nix b/pkgs/development/libraries/libfprint/default.nix
+diff --git a/pkgs/tools/security/fprintd/default.nix b/pkgs/tools/security/fprintd/default.nix
 new file mode 100644
-index 000000000000..ffbed7945997
+index 000000000000..bc3fae3d4777
 --- /dev/null
-+++ b/pkgs/development/libraries/libfprint/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, fetchurl, pkgconfig, libusb, glib, nss, nspr, gdk_pixbuf }:
++++ b/pkgs/tools/security/fprintd/default.nix
+@@ -0,0 +1,25 @@
++{ stdenv, fetchurl, pkgconfig, libfprint, intltool, glib, dbus_glib, polkit, nss, pam, systemd }:
 +
 +stdenv.mkDerivation rec {
-+  name = "libfprint-0.5.1";
++  name = "fprintd-0.5.1";
 +
 +  src = fetchurl {
 +    url = "http://people.freedesktop.org/~hadess/${name}.tar.xz";
-+    sha256 = "1cwgaswqcvvbclahk2m2qr09k7lf7l8jwvgf3svq92w8j4xmc4kd";
++    sha256 = "0n3fh28cvqrhjig30lz1p075g0wd7jnhvz1j34n37c0cwc7rfmlj";
 +  };
 +
-+  buildInputs = [ libusb glib nss nspr gdk_pixbuf ];
-+  nativeBuildInputs = [ pkgconfig ];
++  patches = [ ./pod.patch ];
 +
-+  configureFlags = [ "--with-udev-rules-dir=$(out)/lib/udev/rules.d" ];
++  buildInputs = [ libfprint glib dbus_glib polkit nss pam systemd ];
++  nativeBuildInputs = [ pkgconfig intltool ];
++
++  configureFlags = [ "--with-systemdsystemunitdir=$(out)/lib/systemd/system" ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = "http://www.freedesktop.org/wiki/Software/fprint/libfprint/";
-+    description = "A library designed to make it easy to add support for consumer fingerprint readers";
-+    license = licenses.lgpl2;
++    homepage = "http://www.freedesktop.org/wiki/Software/fprint/fprintd/";
++    description = "D-Bus daemon that offers libfprint functionality over the D-Bus interprocess communication bus";
++    license = licenses.gpl2;
 +    platforms = platforms.linux;
 +    maintainers = with maintainers; [ abbradar ];
 +  };
 +}
+diff --git a/pkgs/tools/security/fprintd/pod.patch b/pkgs/tools/security/fprintd/pod.patch
+new file mode 100644
+index 000000000000..34cf6560cc54
+--- /dev/null
++++ b/pkgs/tools/security/fprintd/pod.patch
+@@ -0,0 +1,9 @@
++diff -u -r fprintd-0.5.1/data/fprintd.pod fprintd-0.5.1-pod/data/fprintd.pod
++--- fprintd-0.5.1/data/fprintd.pod	2013-06-26 13:10:17.000000000 +0200
+++++ fprintd-0.5.1-pod/data/fprintd.pod	2013-08-17 12:17:36.330332635 +0200
++@@ -100,3 +100,5 @@
++ =over 8
++ 
++ =item B<dbus-daemon>, B<gnome-about-me>
+++
+++=back
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 14a057ef1358..e45f4043f825 100644
+index e45f4043f825..9b01b6fae61b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -5848,6 +5848,8 @@ let
-     extraOnly = true;
-   };
+@@ -1218,6 +1218,8 @@ let
  
-+  libfprint = callPackage ../development/libraries/libfprint { };
+   fprot = callPackage ../tools/security/fprot { };
+ 
++  fprintd = callPackage ../tools/security/fprintd { };
 +
-   libgadu = callPackage ../development/libraries/libgadu { };
+   freeipmi = callPackage ../tools/system/freeipmi {};
  
-   libgdata = gnome3.libgdata;
+   freetalk = callPackage ../applications/networking/instant-messengers/freetalk {
