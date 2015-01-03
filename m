@@ -1,15 +1,15 @@
 From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitAndTools.hub: Update to 2.x
-Date: Sat, 03 Jan 2015 23:33:52 +0000
-Message-ID: <5565.c68614030@nixpkgs.nixlore.dev>
-In-Reply-To: <5565@nixpkgs.nixlore.dev>
-References: <5565@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xkb-switch: Update
+Date: Sat, 03 Jan 2015 23:51:05 +0000
+Message-ID: <5566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5565#issuecomment-68614030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5566
 X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The update is a rather major one since upstream moved to a different coding environment. I wasn’t sure what to do with `maintainers` in this case. Ping @the-kenny.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5566
+base-commit: 6b8b0fd544ee7b72da7c89151f5e5cff826ebc8a
