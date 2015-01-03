@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "nckx" <nckx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add package 'flashbench'.
-Date: Sat, 03 Jan 2015 22:04:40 +0000
-Message-ID: <5556.merged.1420322680@nixpkgs.nixlore.dev>
-In-Reply-To: <5556@nixpkgs.nixlore.dev>
-References: <5556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add gdrivefs (Python Google Drive FUSE client) and dependencies
+Date: Sat, 03 Jan 2015 22:10:51 +0000
+Message-ID: <5563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5556
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5563
+X-GitHub-Login: nckx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b8b0fd544ee7b72da7c89151f5e5cff826ebc8a.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5563
+base-commit: 757071af5bd1bf2563748be38f6248d0effa5fcc
