@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Altcoins - a new category of applications
-Date: Fri, 02 Jan 2015 18:35:11 +0000
-Message-ID: <5333.c68549768@nixpkgs.nixlore.dev>
+Date: Sat, 03 Jan 2015 10:35:58 +0000
+Message-ID: <5333.c68590352@nixpkgs.nixlore.dev>
 In-Reply-To: <5333@nixpkgs.nixlore.dev>
 References: <5333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5333#issuecomment-68549768
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5333#issuecomment-68590352
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why Travis is failing so much? :(
+The last one doesn't seem an error but rather a timeout (50 minutes). @offlinehacker: ping.
