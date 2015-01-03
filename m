@@ -1,15 +1,17 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "bergey" <bergey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add package 'unpaper'.
-Date: Sat, 03 Jan 2015 20:50:58 +0000
-Message-ID: <5561.c68609115@nixpkgs.nixlore.dev>
-In-Reply-To: <5561@nixpkgs.nixlore.dev>
-References: <5561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Allow customizing PS1 in myEnvFun subshell
+Date: Sat, 03 Jan 2015 20:51:51 +0000
+Message-ID: <5562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5561#issuecomment-68609115
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5562
+X-GitHub-Login: bergey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I'm still not completely "git fluent". I think I have correctly rebased it on master now and did a force-push. Please let me know if I messed up further.
+closes https://github.com/NixOS/nixpkgs/issues/5153
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5562
+base-commit: 9395a4c645530d17e21b76f46384954d2417a668
