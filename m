@@ -1,80 +1,60 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] fprintd: add package
-Date: Sat, 03 Jan 2015 16:54:40 +0000
-Message-ID: <5550.patch.63af25130e81@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] fprint_demo: add package
+Date: Sat, 03 Jan 2015 16:54:41 +0000
+Message-ID: <5550.patch.006dceba1433@nixpkgs.nixlore.dev>
 In-Reply-To: <5550@nixpkgs.nixlore.dev>
 References: <5550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5550/commits/63af25130e8185d5948f0bcab7f5d57c284acbfd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5550/commits/006dceba1433a5d88cd71a9101edf569a528cfc5
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/fprintd/default.nix | 25 +++++++++++++++++++++++++
- pkgs/tools/security/fprintd/pod.patch   |  9 +++++++++
- pkgs/top-level/all-packages.nix         |  2 ++
- 3 files changed, 36 insertions(+)
- create mode 100644 pkgs/tools/security/fprintd/default.nix
- create mode 100644 pkgs/tools/security/fprintd/pod.patch
+ pkgs/tools/security/fprint_demo/default.nix | 22 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/tools/security/fprint_demo/default.nix
 
-diff --git a/pkgs/tools/security/fprintd/default.nix b/pkgs/tools/security/fprintd/default.nix
+diff --git a/pkgs/tools/security/fprint_demo/default.nix b/pkgs/tools/security/fprint_demo/default.nix
 new file mode 100644
-index 000000000000..bc3fae3d4777
+index 000000000000..20413ca626c2
 --- /dev/null
-+++ b/pkgs/tools/security/fprintd/default.nix
-@@ -0,0 +1,25 @@
-+{ stdenv, fetchurl, pkgconfig, libfprint, intltool, glib, dbus_glib, polkit, nss, pam, systemd }:
++++ b/pkgs/tools/security/fprint_demo/default.nix
+@@ -0,0 +1,22 @@
++{ stdenv, fetchgit, autoreconfHook, pkgconfig, libfprint, gtk2 }:
 +
 +stdenv.mkDerivation rec {
-+  name = "fprintd-0.5.1";
++  name = "fprint_demo";
 +
-+  src = fetchurl {
-+    url = "http://people.freedesktop.org/~hadess/${name}.tar.xz";
-+    sha256 = "0n3fh28cvqrhjig30lz1p075g0wd7jnhvz1j34n37c0cwc7rfmlj";
++  src = fetchgit {
++    url = "git://github.com/dsd/fprint_demo";
++    rev = "5d86c3f778bf97a29b73bdafbebd1970e560bfb0";
++    sha256 = "fe5bbf8d062fedd6fa796e50c5bd95fef49580eb0a890f78d6f55bd51cc94234";
 +  };
 +
-+  patches = [ ./pod.patch ];
-+
-+  buildInputs = [ libfprint glib dbus_glib polkit nss pam systemd ];
-+  nativeBuildInputs = [ pkgconfig intltool ];
-+
-+  configureFlags = [ "--with-systemdsystemunitdir=$(out)/lib/systemd/system" ];
++  buildInputs = [ libfprint gtk2 ];
++  nativeBuildInputs = [ pkgconfig autoreconfHook ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = "http://www.freedesktop.org/wiki/Software/fprint/fprintd/";
-+    description = "D-Bus daemon that offers libfprint functionality over the D-Bus interprocess communication bus";
++    homepage = "http://www.freedesktop.org/wiki/Software/fprint/fprint_demo/";
++    description = "A simple GTK+ application to demonstrate and test libfprint's capabilities";
 +    license = licenses.gpl2;
 +    platforms = platforms.linux;
 +    maintainers = with maintainers; [ abbradar ];
 +  };
 +}
-diff --git a/pkgs/tools/security/fprintd/pod.patch b/pkgs/tools/security/fprintd/pod.patch
-new file mode 100644
-index 000000000000..34cf6560cc54
---- /dev/null
-+++ b/pkgs/tools/security/fprintd/pod.patch
-@@ -0,0 +1,9 @@
-+diff -u -r fprintd-0.5.1/data/fprintd.pod fprintd-0.5.1-pod/data/fprintd.pod
-+--- fprintd-0.5.1/data/fprintd.pod	2013-06-26 13:10:17.000000000 +0200
-++++ fprintd-0.5.1-pod/data/fprintd.pod	2013-08-17 12:17:36.330332635 +0200
-+@@ -100,3 +100,5 @@
-+ =over 8
-+ 
-+ =item B<dbus-daemon>, B<gnome-about-me>
-++
-++=back
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e45f4043f825..9b01b6fae61b 100644
+index 9b01b6fae61b..103c7747f5f2 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1218,6 +1218,8 @@ let
+@@ -1220,6 +1220,8 @@ let
  
-   fprot = callPackage ../tools/security/fprot { };
+   fprintd = callPackage ../tools/security/fprintd { };
  
-+  fprintd = callPackage ../tools/security/fprintd { };
++  fprint_demo = callPackage ../tools/security/fprint_demo { };
 +
    freeipmi = callPackage ../tools/system/freeipmi {};
  
