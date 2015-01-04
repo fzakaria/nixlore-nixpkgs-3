@@ -1,22 +1,17 @@
-From: "jgeerds" <jgeerds@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS base images seem awfully big
-Date: Sun, 04 Jan 2015 21:39:50 +0000
-Message-ID: <5581.c68650319@nixpkgs.nixlore.dev>
-In-Reply-To: <5581@nixpkgs.nixlore.dev>
-References: <5581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] Add profanity and dependencies
+Date: Sun, 04 Jan 2015 21:41:47 +0000
+Message-ID: <5582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5581#issuecomment-68650319
-X-GitHub-Login: jgeerds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5582
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python is required to generate boot entries on UEFI/gummiboot machines:
+This adds the ncurses irssi-style XMPP client profanity. This commit also includes the dependency libstrophe.
 
-https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/boot/loader/gummiboot/gummiboot-builder.py
-
-## 
-
-  Jascha Geerds
-  jg@ekby.de
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5582
+base-commit: 6765d797ff5a670967d84ca678dedd948083ace9
