@@ -1,31 +1,30 @@
 From: "dev.hell" <devhell@mailfresser.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] libstrophe: Fix typo
-Date: Sun, 04 Jan 2015 21:41:50 +0000
-Message-ID: <5582.patch.b89b6d1599bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] libstrophe: Add "platforms" meta information
+Date: Sun, 04 Jan 2015 21:41:51 +0000
+Message-ID: <5582.patch.6ba674911fb3@nixpkgs.nixlore.dev>
 In-Reply-To: <5582@nixpkgs.nixlore.dev>
 References: <5582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5582/commits/b89b6d1599bd509656246a30d451b6ff49d33693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5582/commits/6ba674911fb3a34f23ddde8cd54bb3c7ebfb1085
 X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libstrophe/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/libstrophe/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/libraries/libstrophe/default.nix b/pkgs/development/libraries/libstrophe/default.nix
-index 1df9342610b9..548ff7ac403d 100644
+index 548ff7ac403d..b47578318990 100644
 --- a/pkgs/development/libraries/libstrophe/default.nix
 +++ b/pkgs/development/libraries/libstrophe/default.nix
-@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
-       minimal dependencies and is configurable for various environments. It
-       runs well on both Linux, Unix, and Windows based platforms.
+@@ -28,6 +28,7 @@ stdenv.mkDerivation rec {
      '';
--    hompeage = http://strophe.im/libstrophe/;
-+    homepage = http://strophe.im/libstrophe/;
+     homepage = http://strophe.im/libstrophe/;
      license = stdenv.lib.licenses.gpl3;
++    platforms = stdenv.lib.platforms.linux;
      maintainers = [ stdenv.lib.maintainers.devhell ];
    };
+ }
