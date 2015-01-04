@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add package 'unpaper'.
-Date: Sun, 04 Jan 2015 14:20:36 +0000
-Message-ID: <5561.merged.1420381236@nixpkgs.nixlore.dev>
-In-Reply-To: <5561@nixpkgs.nixlore.dev>
-References: <5561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] update Calibre to latest version 2.15.0
+Date: Sun, 04 Jan 2015 16:31:25 +0000
+Message-ID: <5576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5561
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5576
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7af2eee47202965d53aa957cab4fcc32cf809cd1.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5576
+base-commit: a6673133efda088c44d73f0c1ae752f59587e3f4
