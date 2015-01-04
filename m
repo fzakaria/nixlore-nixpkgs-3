@@ -1,15 +1,32 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xkb-switch: Update
-Date: Sun, 04 Jan 2015 01:35:44 +0000
-Message-ID: <5566.merged.1420335344@nixpkgs.nixlore.dev>
-In-Reply-To: <5566@nixpkgs.nixlore.dev>
-References: <5566@nixpkgs.nixlore.dev>
+Subject: Packages can't be built with GHC > 7.8
+Date: Sun, 04 Jan 2015 01:49:39 +0000
+Message-ID: <5568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5566
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5568
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a3f6d58ec85c7d9e202688b46a55d34892cfe4b.
+Filing an issue to be more accessible.
+
+Using GHC > 7.8 to build packages results in:
+
+```
+haddock: internal error: ./package.cache: openBinaryFile: does not exist
+```
+
+This is because lots has changed, even in 7.10-RC1:
+
+https://www.mail-archive.com/nix-dev@lists.science.uu.nl/msg13895.html
+
+@peti has already solved this problem with haskell-ng branch:
+
+https://github.com/peti/nixpkgs/tree/haskell-ng
+
+It seems like it needs some more work before it's ready to merge, though.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/5568
