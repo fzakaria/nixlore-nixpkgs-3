@@ -1,46 +1,45 @@
-From: "dev.hell" <devhell@mailfresser.de>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] profanity: Add libnotifySupport config option
-Date: Sun, 04 Jan 2015 21:41:55 +0000
-Message-ID: <5582.patch.429dd8e8847c@nixpkgs.nixlore.dev>
-In-Reply-To: <5582@nixpkgs.nixlore.dev>
-References: <5582@nixpkgs.nixlore.dev>
+Subject: Regression caused by "xorg-server: enable DRI3 (close #5381)"
+Date: Sun, 04 Jan 2015 21:47:53 +0000
+Message-ID: <5583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5582/commits/429dd8e8847c87b264430a08c5275500ed104750
-X-GitHub-Login: devhell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5583
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds support for profanity to be optionally built with libnotify.
----
- .../instant-messengers/profanity/default.nix          | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+Tonight I git bisected, on branch release-14.12, an issue that turned
+out to be caused by commit 9ec8d3e0ac978b4a69570cc395c9e979d10770b8
+("xorg-server: enable DRI3 (close #5381)").
 
-diff --git a/pkgs/applications/networking/instant-messengers/profanity/default.nix b/pkgs/applications/networking/instant-messengers/profanity/default.nix
-index b6e78eb7a000..f36fd5c8130a 100644
---- a/pkgs/applications/networking/instant-messengers/profanity/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/profanity/default.nix
-@@ -1,5 +1,11 @@
--{ stdenv, fetchurl, automake, autoconf, pkgconfig, glib, openssl, expat, ncurses, libnotify, libotr, curl, libstrophe, libXScrnSaver, libX11 }:
-+{ stdenv, fetchurl, automake, autoconf, pkgconfig, glib, openssl, expat, ncurses, libotr, curl, libstrophe,
-+libnotifySupport ? false, libnotify ? null, libXScrnSaver ? null, libX11 ? null, gdk_pixbuf ? null}:
- 
-+assert libnotifySupport -> (libnotify != null && libXScrnSaver != null && libX11 != null && gdk_pixbuf != null);
-+
-+let
-+  optional = stdenv.lib.optional;
-+in
- stdenv.mkDerivation rec {
-   name = "profanity-${version}";
-   version = "0.4.5";
-@@ -9,7 +15,8 @@ stdenv.mkDerivation rec {
-     sha256 = "0qzwqxcxf695z3gf94psd2x619vlp4hkkjmkrpsla1ns0f6v6dkl";
-   };
- 
--  buildInputs = [ automake autoconf pkgconfig glib openssl expat ncurses libnotify libotr curl libstrophe libXScrnSaver libX11 ];
-+  buildInputs = [ automake autoconf pkgconfig glib openssl expat ncurses libotr curl libstrophe ]
-+    ++ optional libnotifySupport [ libnotify libXScrnSaver libX11 gdk_pixbuf ];
- 
-   preConfigure = "sh bootstrap.sh";
- 
+Input from the keyboard (and mouse wheel) seem "delayed" somehow. It
+affects the GUI terminals; I tested 'gnome-terminal' and 'terminator'. The
+virtual consoles (ctrl-alt-f1 etc.) are not affected. Neither are GUI
+programs. I tested both chromium and gedit and they both receive input
+characters without any "delays".
+
+The delays hold back input characters a little, making them first appear
+either after an idle time of about 1 second, or that another input
+character "pushes through the pipe".
+
+It seems that the delay is based on a window of two characters; the
+first character typed is delayed for up to 1 sec, but the next one is
+immediately displayed. So char N is delayed, N+1 is immediate. And N+1
+possibly brings with it the previous character, if it wasn't already
+shown.
+
+Continuously holding down a key, I notice that updates come in groups of
+two, instead of normal continuous flow of (single) chars.
+
+This happens on both my machines, which both have Intel graphics.
+
+While bisecting, I also tested with "nixos-rebuild build-vm". The issue is not reproducible in the VM, making it clear to me that this has something to do with (Intel?) hardware. (I run GNOME 3 desktop if that matters.)
+
+Does anyone else have this issue?
+
+PS: A small  input delay like this may seem insignificant, but believe me, it makes working on the terminal a real pain :-)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/5583
