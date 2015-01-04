@@ -1,73 +1,67 @@
 From: "dev.hell" <devhell@mailfresser.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] libstrophe: Add new package
-Date: Sun, 04 Jan 2015 21:41:48 +0000
-Message-ID: <5582.patch.ee36ef9891e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] profanity: Add profanity, a ncurses XMPP client
+Date: Sun, 04 Jan 2015 21:41:49 +0000
+Message-ID: <5582.patch.19aa2b5b0f5f@nixpkgs.nixlore.dev>
 In-Reply-To: <5582@nixpkgs.nixlore.dev>
 References: <5582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5582/commits/ee36ef9891e1220d8875302a0886fc77f25e5515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5582/commits/19aa2b5b0f5f18d67919485a9fa0ae45ad9efdad
 X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds libstrophe as a dependency to the profanity XMPP client.
+This adds profanity, a ncurses irssi-style XMPP client, which depends on
+libstrophe.
 ---
- .../libraries/libstrophe/default.nix          | 33 +++++++++++++++++++
+ .../instant-messengers/profanity/default.nix  | 26 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/libraries/libstrophe/default.nix
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/applications/networking/instant-messengers/profanity/default.nix
 
-diff --git a/pkgs/development/libraries/libstrophe/default.nix b/pkgs/development/libraries/libstrophe/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/profanity/default.nix b/pkgs/applications/networking/instant-messengers/profanity/default.nix
 new file mode 100644
-index 000000000000..1df9342610b9
+index 000000000000..8f28c572b000
 --- /dev/null
-+++ b/pkgs/development/libraries/libstrophe/default.nix
-@@ -0,0 +1,33 @@
-+{ stdenv, fetchFromGitHub, automake, autoconf, libtool, openssl, expat, pkgconfig, check }:
++++ b/pkgs/applications/networking/instant-messengers/profanity/default.nix
+@@ -0,0 +1,26 @@
++{ stdenv, fetchurl, automake, autoconf, pkgconfig, glib, openssl, expat, ncurses, libnotify, libotr, curl, libstrophe }:
 +
 +stdenv.mkDerivation rec {
-+  name = "libstrophe-${version}";
-+  version = "0.8.7";
++  name = "profanity-${version}";
++  version = "0.4.5";
 +
-+  src = fetchFromGitHub {
-+    owner = "strophe";
-+    repo = "libstrophe";
-+    rev = version;
-+    sha256 = "1iic8xbcxh21dzns8m9kkz0cj5f3ppn414gnhyh4y2wcjsz6hp8l";
++  src = fetchurl {
++    url = "http://www.profanity.im/profanity-${version}.tar.gz";
++    sha256 = "0qzwqxcxf695z3gf94psd2x619vlp4hkkjmkrpsla1ns0f6v6dkl";
 +  };
 +
-+  buildInputs = [ automake autoconf openssl expat libtool pkgconfig check ];
++  buildInputs = [ automake autoconf pkgconfig glib openssl expat ncurses libnotify libotr curl libstrophe ];
 +
-+  dontDisableStatic = true;
-+
-+  preConfigure = "mkdir m4 && sh bootstrap.sh";
-+
-+  doCheck = true;
++  preConfigure = "sh bootstrap.sh";
 +
 +  meta = {
-+    description = "A simple, lightweight C library for writing XMPP clients";
++    description = "A console based XMPP client";
 +    longDescription = ''
-+      libstrophe is a lightweight XMPP client library written in C. It has
-+      minimal dependencies and is configurable for various environments. It
-+      runs well on both Linux, Unix, and Windows based platforms.
++      Profanity is a console based XMPP client written in C using ncurses and
++      libstrophe, inspired by Irssi.
 +    '';
-+    hompeage = http://strophe.im/libstrophe/;
-+    license = stdenv.lib.licenses.gpl3;
++    homepage = http://profanity.im/;
++    license = stdenv.lib.licenses.gpl3Plus;
 +    maintainers = [ stdenv.lib.maintainers.devhell ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c7813320b14d..14a7fb0fd493 100644
+index 14a7fb0fd493..80abefbc1020 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -6164,6 +6164,8 @@ let
+@@ -10579,6 +10579,8 @@ let
+   # And I don't want to rewrite all rules
+   procmail = callPackage ../applications/misc/procmail { };
  
-   libstartup_notification = callPackage ../development/libraries/startup-notification { };
- 
-+  libstrophe = callPackage ../development/libraries/libstrophe { };
++  profanity = callPackage ../applications/networking/instant-messengers/profanity { };
 +
-   libspatialindex = callPackage ../development/libraries/libspatialindex { };
+   pstree = callPackage ../applications/misc/pstree { };
  
-   libspatialite = callPackage ../development/libraries/libspatialite { };
+   pulseview = callPackage ../applications/science/electronics/pulseview { };
