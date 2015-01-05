@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "oconnorr" <oconnorr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx: syslog extension, fix git revision
-Date: Mon, 05 Jan 2015 12:25:00 +0000
-Message-ID: <5555.merged.1420460700@nixpkgs.nixlore.dev>
-In-Reply-To: <5555@nixpkgs.nixlore.dev>
-References: <5555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] GCE updates to ntp server and to fetch all ssh keys
+Date: Mon, 05 Jan 2015 17:54:03 +0000
+Message-ID: <5515.c68746794@nixpkgs.nixlore.dev>
+In-Reply-To: <5515@nixpkgs.nixlore.dev>
+References: <5515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5555
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5515#issuecomment-68746794
+X-GitHub-Login: oconnorr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a6fd4673b05fecb9569e7b9e4a8e77423f02b51e.
+I've rebased my changes past https://github.com/NixOS/nixpkgs/commit/ea9530b5c702da6123c0736f6e1b5e1776ff03b5
