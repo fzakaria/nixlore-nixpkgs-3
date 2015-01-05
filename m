@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS base images seem awfully big
-Date: Mon, 05 Jan 2015 14:25:58 +0000
-Message-ID: <5581.c68713891@nixpkgs.nixlore.dev>
-In-Reply-To: <5581@nixpkgs.nixlore.dev>
-References: <5581@nixpkgs.nixlore.dev>
+Subject: Re: all-packages.nix has an invalid kde declaration. Broke nix-env -qa.
+Date: Mon, 05 Jan 2015 14:40:49 +0000
+Message-ID: <5589.c68715893@nixpkgs.nixlore.dev>
+In-Reply-To: <5589@nixpkgs.nixlore.dev>
+References: <5589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5581#issuecomment-68713891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5589#issuecomment-68715893
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For reference, this-year multiple-output status & progress: https://gist.github.com/vcunat/6139ee17ae1dec684fd3#comment-1318994. I expect to go back to it this month and hopefully integrate it into master in February.
+I'm unable to reproduce any of the problems on 14.12, master, or that particular 597373b version. I wonder what's different.
