@@ -1,25 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: texLive: use more system packages
-Date: Mon, 05 Jan 2015 09:33:38 +0000
-Message-ID: <5586.c68685243@nixpkgs.nixlore.dev>
-In-Reply-To: <5586@nixpkgs.nixlore.dev>
-References: <5586@nixpkgs.nixlore.dev>
+Subject: Re: NixOS base images seem awfully big
+Date: Mon, 05 Jan 2015 09:57:34 +0000
+Message-ID: <5581.c68687560@nixpkgs.nixlore.dev>
+In-Reply-To: <5581@nixpkgs.nixlore.dev>
+References: <5581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5586#issuecomment-68685243
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5581#issuecomment-68687560
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Watching the configure script scroll by, I noticed `checking for generic libraries to build... lua52 luajit libpng gd cairo teckit`. 
+Yeah, multiple outputs will reduce closure sizes a lot. For instance, it will allow us to get rid of most of GCC in the ISO. 
 
-I am not sure I have watched this since I have written the expression
-initially. There was enough to catch for this to slip by...
+In the meantime, I notice that the linux-dev output is present in the ISO, which should not be the case. Getting rid of it would save 38 MB.
 
-I guess you are right, it should be worth it to try passing these to
-TeXLive build, I hope the build wouldn't fail as a few others where 
-passing NixPkgs versions doesn't always work.
-
-Are you willing to test-run a fixed build or will you wait until I get
-to running this test?
++1 on removing vim, it doesn't sound like something that should be included in a minimal CD. We have nano after all :-)
