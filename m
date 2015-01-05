@@ -1,25 +1,19 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "nckx" <nckx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS base images seem awfully big
-Date: Mon, 05 Jan 2015 07:48:23 +0000
-Message-ID: <5581.c68677061@nixpkgs.nixlore.dev>
-In-Reply-To: <5581@nixpkgs.nixlore.dev>
-References: <5581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Add libkeyfinder and keyfinder{,-cli} interfaces
+Date: Mon, 05 Jan 2015 07:58:32 +0000
+Message-ID: <5587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5581#issuecomment-68677061
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5587
+X-GitHub-Login: nckx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are currently almost no optimizations (Besides trying to keep the package set minimal). 
+A very useful library, CLI tool, and Qt 5 GUI to automatically detect the key of _most_ audio files.
 
-What you can disable:
-- all hardware switch
-- vim
-- spidermonkey (probably compiled for javascript support in elinks or w3m)
-- python (non-uefi)
+The `{lib,}keyfinder` packages are both MacOS X projects that also build and run fine on Linux (with a few hiccups left in the GUI). However, `.platforms` is currently limited to Linux because I have never owned a Mac in my life. Help welcome.
 
-You could go one step further and remove all `$out/include`, `$out/share` directories and see if they are needed at all.
-
-See `nixos/modules/profiles/base.nix`
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5587
+base-commit: 45a34f65fe143f0e68e74719165d3935ba5731d4
