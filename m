@@ -1,34 +1,15 @@
-From: "lfont" <lfont@users.noreply.github.com>
+From: "bergey" <bergey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: all-packages.nix has an invalid kde declaration. Broke nix-env -qa.
-Date: Mon, 05 Jan 2015 13:18:22 +0000
-Message-ID: <5589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add haskell diagrams-builder package and its wrapper.
+Date: Mon, 05 Jan 2015 13:36:16 +0000
+Message-ID: <5585.c68708028@nixpkgs.nixlore.dev>
+In-Reply-To: <5585@nixpkgs.nixlore.dev>
+References: <5585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5589
-X-GitHub-Login: lfont
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5585#issuecomment-68708028
+X-GitHub-Login: bergey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ubuntu 14.04
-Nix 1.8
-nixpkgs-unstable (14.12 seems to have the same issue).
-
-`nix-env -qa`
-_error: attribute ‘rekonq’ missing, at "/nix/store/i99ncvcy3p4awz7b0m35gcknkizzrpag-nixpkgs-15.05pre55083.597373b/nixpkgs/pkgs/top-level/all-packages.nix":12861:15_
-
-The problem is that rekonq is not found in kde4.
-
-I can get `nix-env -qa` to work by explicitly use kde414 (I almost be sure that this is not the good way of doing it but I'm new to nix):
-`rekonqWrapper = wrapFirefox {
-  browser = kde414.rekonq; browserName = "rekonq"; desktopName = "Rekonq";
-};`
-
-Now I can list some packages but all kde packages are missing.
-`nix-env -qa 'kde.*'`
-_error: selector 'kde._' matches no derivations*
-
-The definition of kde4 in all-packages.nix does not work.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/5589
+@jraygauthier Thanks!  As an alternative to the wrapper, `diagrams-builder` inside `nix-shell` picks up Haskell packages available in the subshell, with `eval "$configurePhase"`.  This is how I build the Diagrams website.  (I think having the wrapper also is fine.)
