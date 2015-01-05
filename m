@@ -1,78 +1,81 @@
 From: "Tobias Geerinckx-Rice" <tobias.geerinckx.rice@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] Add libkeyfinder: musical key detection library
-Date: Mon, 05 Jan 2015 07:58:33 +0000
-Message-ID: <5587.patch.be42ead349b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] Add keyfinder: musical key detection gui
+Date: Mon, 05 Jan 2015 07:58:34 +0000
+Message-ID: <5587.patch.7ccc6a3620e4@nixpkgs.nixlore.dev>
 In-Reply-To: <5587@nixpkgs.nixlore.dev>
 References: <5587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5587/commits/be42ead349b05a4a2ca0bb2da97b23bfaadc271d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5587/commits/7ccc6a3620e4888c33a7e119347aa5aaac711349
 X-GitHub-Login: nckx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libkeyfinder/default.nix        | 39 +++++++++++++++++++
+ pkgs/applications/audio/keyfinder/default.nix | 42 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/libraries/libkeyfinder/default.nix
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/applications/audio/keyfinder/default.nix
 
-diff --git a/pkgs/development/libraries/libkeyfinder/default.nix b/pkgs/development/libraries/libkeyfinder/default.nix
+diff --git a/pkgs/applications/audio/keyfinder/default.nix b/pkgs/applications/audio/keyfinder/default.nix
 new file mode 100644
-index 000000000000..50de473c1eba
+index 000000000000..08e9a9f35451
 --- /dev/null
-+++ b/pkgs/development/libraries/libkeyfinder/default.nix
-@@ -0,0 +1,39 @@
-+{ stdenv, fetchFromGitHub, boost, fftw, qt5 }:
++++ b/pkgs/applications/audio/keyfinder/default.nix
+@@ -0,0 +1,42 @@
++{ stdenv, fetchFromGitHub, libav_0_8, libkeyfinder, qt5, taglib }:
 +
 +stdenv.mkDerivation rec {
-+  version = "0.11.0-20141105";
-+  name = "libkeyfinder-${version}";
++  version = "1.25-17-gf670607";
++  name = "keyfinder-${version}";
 +
 +  src = fetchFromGitHub {
-+    repo = "libKeyFinder";
++    repo = "is_KeyFinder";
 +    owner = "ibsh";
-+    rev = "592ef1f3d3ada489f80814d5ccfbc8de6029dc9d";
-+    sha256 = "0xcqpizwbn6wik3w7h9k1lvgrp3r3w6yyy55flvnwwwgvkry48as";
++    rev = "f6706074435ac14c5238ee3f0dd22ac22d72af9c";
++    sha256 = "1sfnywc6jdpm03344i6i4pz13mqa4i5agagj4k6252m63cqmjkrc";
 +  };
 +
 +  meta = with stdenv.lib; {
-+    description = "Musical key detection for digital audio (C++ library)";
++    description = "Musical key detection for digital audio (graphical UI)";
++    longDescription = ''
++      KeyFinder is an open source key detection tool, for DJs interested in
++      harmonic and tonal mixing. Designed primarily for electronic and dance
++      music, it is highly configurable and can be applied to many genres. It
++      supports a huge range of codecs thanks to LibAV, and writes to metadata
++      tags using TagLib. It's intended to be very focused: no library
++      management, no track suggestions, no media player. Just a fast,
++      efficient workflow tool.
++    '';
 +    homepage = http://www.ibrahimshaath.co.uk/keyfinder/;
 +    license = with licenses; gpl3Plus;
 +    platforms = with platforms; linux;
 +    maintainers = with maintainers; [ nckx ];
 +  };
 +
-+  buildInputs = [ fftw qt5 ];
-+  propagatedBuildInputs = [ boost ];
-+
-+  patchPhase = ''
-+    substituteInPlace LibKeyFinder.pro --replace "/usr/local" "$out"
-+  '';
++  # TODO: upgrade libav when "Audio sample format conversion failed" is fixed
++  buildInputs = [ libav_0_8 libkeyfinder qt5 taglib ];
 +
 +  configurePhase = ''
++    substituteInPlace is_KeyFinder.pro \
++       --replace "keyfinder.0" "keyfinder" \
++       --replace '$$[QT_INSTALL_PREFIX]' "$out"
 +    qmake
 +  '';
 +
 +  enableParallelBuilding = true;
-+
-+  postInstall = ''
-+    mkdir -p $out/include/keyfinder
-+    cp *.h $out/include/keyfinder
-+  '';
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fb92cebb0822..39af3631df03 100644
+index 39af3631df03..b3c369ad4738 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -6172,6 +6172,8 @@ let
+@@ -10344,6 +10344,8 @@ let
  
-   libkate = callPackage ../development/libraries/libkate { };
+   kermit = callPackage ../tools/misc/kermit { };
  
-+  libkeyfinder = callPackage ../development/libraries/libkeyfinder { };
++  keyfinder = callPackage ../applications/audio/keyfinder { };
 +
-   libksba = callPackage ../development/libraries/libksba { };
+   keymon = callPackage ../applications/video/key-mon { };
  
-   libmad = callPackage ../development/libraries/libmad { };
+   kid3 = callPackage ../applications/audio/kid3 {
