@@ -1,80 +1,70 @@
 From: "Tobias Geerinckx-Rice" <tobias.geerinckx.rice@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Add keyfinder: musical key detection gui
-Date: Mon, 05 Jan 2015 07:58:34 +0000
-Message-ID: <5587.patch.7ccc6a3620e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Add keyfinder-cli: musical key detection
+Date: Mon, 05 Jan 2015 07:58:35 +0000
+Message-ID: <5587.patch.5f7ebd07c647@nixpkgs.nixlore.dev>
 In-Reply-To: <5587@nixpkgs.nixlore.dev>
 References: <5587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5587/commits/7ccc6a3620e4888c33a7e119347aa5aaac711349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5587/commits/5f7ebd07c647b16563aaabcb6a6bcd5566b0549a
 X-GitHub-Login: nckx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/keyfinder/default.nix | 42 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/applications/audio/keyfinder/default.nix
+ .../audio/keyfinder-cli/default.nix           | 32 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/applications/audio/keyfinder-cli/default.nix
 
-diff --git a/pkgs/applications/audio/keyfinder/default.nix b/pkgs/applications/audio/keyfinder/default.nix
+diff --git a/pkgs/applications/audio/keyfinder-cli/default.nix b/pkgs/applications/audio/keyfinder-cli/default.nix
 new file mode 100644
-index 000000000000..08e9a9f35451
+index 000000000000..a6e843d0db8d
 --- /dev/null
-+++ b/pkgs/applications/audio/keyfinder/default.nix
-@@ -0,0 +1,42 @@
-+{ stdenv, fetchFromGitHub, libav_0_8, libkeyfinder, qt5, taglib }:
++++ b/pkgs/applications/audio/keyfinder-cli/default.nix
+@@ -0,0 +1,32 @@
++{ stdenv, fetchFromGitHub, libav, libkeyfinder }:
 +
 +stdenv.mkDerivation rec {
-+  version = "1.25-17-gf670607";
-+  name = "keyfinder-${version}";
++  version = "20150125";
++  name = "keyfinder-cli-${version}";
 +
 +  src = fetchFromGitHub {
-+    repo = "is_KeyFinder";
-+    owner = "ibsh";
-+    rev = "f6706074435ac14c5238ee3f0dd22ac22d72af9c";
-+    sha256 = "1sfnywc6jdpm03344i6i4pz13mqa4i5agagj4k6252m63cqmjkrc";
++    repo = "keyfinder-cli";
++    owner = "EvanPurkhiser";
++    rev = "3a6f598b3661fdba73ada81cd200a6e56c23ddca";
++    sha256 = "05k4g9zdzi4q81p8lax9b2j4bcg1bpp04sdbza5i5pfz2fng2cf7";
 +  };
 +
 +  meta = with stdenv.lib; {
-+    description = "Musical key detection for digital audio (graphical UI)";
++    description = "Musical key detection for digital audio (command-line tool)";
 +    longDescription = ''
-+      KeyFinder is an open source key detection tool, for DJs interested in
-+      harmonic and tonal mixing. Designed primarily for electronic and dance
-+      music, it is highly configurable and can be applied to many genres. It
-+      supports a huge range of codecs thanks to LibAV, and writes to metadata
-+      tags using TagLib. It's intended to be very focused: no library
-+      management, no track suggestions, no media player. Just a fast,
-+      efficient workflow tool.
++      This small utility is the automation-oriented DJ's best friend. By making
++      use of Ibrahim Sha'ath's high quality libKeyFinder library, it can be
++      used to estimate the musical key of many different audio formats.
 +    '';
-+    homepage = http://www.ibrahimshaath.co.uk/keyfinder/;
++    homepage = https://github.com/EvanPurkhiser/keyfinder-cli;
 +    license = with licenses; gpl3Plus;
 +    platforms = with platforms; linux;
 +    maintainers = with maintainers; [ nckx ];
 +  };
 +
-+  # TODO: upgrade libav when "Audio sample format conversion failed" is fixed
-+  buildInputs = [ libav_0_8 libkeyfinder qt5 taglib ];
++  buildInputs = [ libav libkeyfinder ];
 +
-+  configurePhase = ''
-+    substituteInPlace is_KeyFinder.pro \
-+       --replace "keyfinder.0" "keyfinder" \
-+       --replace '$$[QT_INSTALL_PREFIX]' "$out"
-+    qmake
-+  '';
++  makeFlagsArray = "PREFIX=$(out)";
 +
 +  enableParallelBuilding = true;
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 39af3631df03..b3c369ad4738 100644
+index b3c369ad4738..95b3d3e375aa 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10344,6 +10344,8 @@ let
+@@ -10346,6 +10346,8 @@ let
  
-   kermit = callPackage ../tools/misc/kermit { };
+   keyfinder = callPackage ../applications/audio/keyfinder { };
  
-+  keyfinder = callPackage ../applications/audio/keyfinder { };
++  keyfinder-cli = callPackage ../applications/audio/keyfinder-cli { };
 +
    keymon = callPackage ../applications/video/key-mon { };
  
