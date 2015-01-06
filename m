@@ -1,58 +1,40 @@
-From: "Spencer Whitt" <sw@swhitt.me>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Add package 'dtrx'
-Date: Tue, 06 Jan 2015 21:08:33 +0000
-Message-ID: <5613.patch.8b6e6e93b1a1@nixpkgs.nixlore.dev>
-In-Reply-To: <5613@nixpkgs.nixlore.dev>
-References: <5613@nixpkgs.nixlore.dev>
+Subject: Re: Regression caused by "xorg-server: enable DRI3 (close #5381)"
+Date: Tue, 06 Jan 2015 21:45:36 +0000
+Message-ID: <5583.c68939569@nixpkgs.nixlore.dev>
+In-Reply-To: <5583@nixpkgs.nixlore.dev>
+References: <5583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5613/commits/8b6e6e93b1a15610ad830a6755ac298b21c3db5f
-X-GitHub-Login: spwhitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5583#issuecomment-68939569
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/compression/dtrx/default.nix | 19 +++++++++++++++++++
- pkgs/top-level/all-packages.nix         |  2 ++
- 2 files changed, 21 insertions(+)
- create mode 100644 pkgs/tools/compression/dtrx/default.nix
+Nothing special in dmesg.
 
-diff --git a/pkgs/tools/compression/dtrx/default.nix b/pkgs/tools/compression/dtrx/default.nix
-new file mode 100644
-index 000000000000..0d7a0e14e7de
---- /dev/null
-+++ b/pkgs/tools/compression/dtrx/default.nix
-@@ -0,0 +1,19 @@
-+{stdenv, fetchurl, pythonPackages}:
-+
-+pythonPackages.buildPythonPackage rec {
-+  name = "dtrx-${version}";
-+  version = "7.1";
-+
-+  src = fetchurl {
-+    url = "http://brettcsmith.org/2007/dtrx/dtrx-${version}.tar.gz";
-+    sha1 = "05cfe705a04a8b84571b0a5647cd2648720791a4";
-+  };
-+
-+  meta = with stdenv.lib; {
-+    description = "Do The Right Extraction: A tool for taking the hassle out of extracting archives.";
-+    homepage = "http://brettcsmith.org/2007/dtrx/";
-+    license = licenses.gpl3Plus;
-+    maintainers = [ maintainers.spwhitt ];
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 383b5c3f171e..d8c3d590e525 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -703,6 +703,8 @@ let
- 
-   dlx = callPackage ../misc/emulators/dlx { };
- 
-+  dtrx = callPackage ../tools/compression/dtrx { };
-+
-   duperemove = callPackage ../tools/filesystems/duperemove {
-     linuxHeaders = linuxHeaders_3_14;
-   };
+But `sudo journalctl -u display-manager -b` contained interesting info. (Thanks for the tip!)
+
+Booting good config gives something like this:
+```
+[snipped]
+(++) Using config file: "/nix/store/6vi4p15aabkj5vlwcjz3i543yxcrc7mw-xserver.conf"
+(==) Using system config directory "/nix/store/8wwsjly5ydfc10c8y90nnzllskdy6jag-xorg-server-1.16.2.901/share/X11/xorg.conf.d"
+(==) ServerLayout "Layout[all]"
+(**) |-->Screen "Screen-ati[0]" (0)
+(**) |   |-->Monitor "<default monitor>"
+(**) |   |-->Device "Device-ati[0]"
+[snipped lots more info]
+```
+But a bad one:
+```
+[snipped]
+(++) Using config file: "/nix/store/4an3iyh95nwzi6p550aavv0s4y94pd3v-xserver.conf"
+(==) Using system config directory "/nix/store/v0ic3nz2qkz30pgcllrgdrb4hrk05vs5-xorg-server-1.16.2.901/share/X11/xorg.conf.d"
+The XKEYBOARD keymap compiler (xkbcomp) reports:
+> Warning:          Type "ONE_LEVEL" has 1 levels, but <RALT> has 2 symbols
+>                   Ignoring extra symbols
+Errors from xkbcomp are not fatal to the X server
+[THE END]
+```
