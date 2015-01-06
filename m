@@ -1,15 +1,17 @@
-From: "dmalikov" <dmalikov@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.xmonadScreenshot: add 0.1.0.0
-Date: Mon, 05 Jan 2015 23:16:38 +0000
-Message-ID: <5591.c68799894@nixpkgs.nixlore.dev>
-In-Reply-To: <5591@nixpkgs.nixlore.dev>
-References: <5591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] modprobe: wrap all of kmod
+Date: Tue, 06 Jan 2015 00:09:35 +0000
+Message-ID: <5593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5591#issuecomment-68799894
-X-GitHub-Login: dmalikov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5593
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Issue's created https://github.com/supki/xmonad-screenshot/issues/6
+This fixes `modprobe` in shell taking `kmod` binary from PATH instead of using our wrapped version.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5593
+base-commit: 0b8ac6b791ce13d841aebb8b42d0f6817fe14448
