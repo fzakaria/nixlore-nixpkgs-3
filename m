@@ -1,15 +1,22 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "peterromfeldhk" <peterromfeldhk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: texLive: use more system packages
-Date: Tue, 06 Jan 2015 02:50:54 +0000
-Message-ID: <5586.c68819013@nixpkgs.nixlore.dev>
-In-Reply-To: <5586@nixpkgs.nixlore.dev>
-References: <5586@nixpkgs.nixlore.dev>
+Subject: missing awscli dependency
+Date: Tue, 06 Jan 2015 05:21:43 +0000
+Message-ID: <5596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5586#issuecomment-68819013
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5596
+X-GitHub-Login: peterromfeldhk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wow :ghost:
+please add groff as dep
+
+problem:
+aws ec2 disassociate-route-table help
+Could not find executable named "groff"
+
+after manual install groff everything works fine
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/5596
