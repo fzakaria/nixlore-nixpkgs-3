@@ -1,17 +1,17 @@
-From: "brendanlong" <brendanlong@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go: Update to 1.4
-Date: Tue, 06 Jan 2015 19:52:06 +0000
-Message-ID: <5598.c68922746@nixpkgs.nixlore.dev>
-In-Reply-To: <5598@nixpkgs.nixlore.dev>
-References: <5598@nixpkgs.nixlore.dev>
+Subject: Re: Regression caused by "xorg-server: enable DRI3 (close #5381)"
+Date: Tue, 06 Jan 2015 20:49:49 +0000
+Message-ID: <5583.c68931172@nixpkgs.nixlore.dev>
+In-Reply-To: <5583@nixpkgs.nixlore.dev>
+References: <5583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5598#issuecomment-68922746
-X-GitHub-Login: brendanlong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5583#issuecomment-68931172
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> /nix/store/frmyf8fdq5xhm035mr87wn6kj0c278g7-stdenv/setup: line 864: 14536 Killed                  nix-instantiate --eval --strict --show-trace ./maintainers/scripts/find-tarballs.nix > /dev/null
+When you experience those issues, does `dmsg` show anything afterwards? Alternatively, does `journalctl -u display-manager-start -b` show anything strange?
 
-I have no idea why this failed. It looks like an automated timeout killed it for taking too long or something?
+I experienced somewhat similar issues on #5272... although, now that I look into it, my problem seems to have happened before the commit you mentioned was commited / authored.
