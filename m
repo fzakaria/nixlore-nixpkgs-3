@@ -1,16 +1,15 @@
-From: "AudriusButkevicius" <AudriusButkevicius@users.noreply.github.com>
+From: "svanderburg" <svanderburg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing: Update to 0.10.17
-Date: Tue, 06 Jan 2015 09:30:52 +0000
-Message-ID: <5599.c68843787@nixpkgs.nixlore.dev>
-In-Reply-To: <5599@nixpkgs.nixlore.dev>
-References: <5599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] FS-UAE (version 2.4.1): New Package
+Date: Tue, 06 Jan 2015 09:59:56 +0000
+Message-ID: <5592.merged.1420538396@nixpkgs.nixlore.dev>
+In-Reply-To: <5592@nixpkgs.nixlore.dev>
+References: <5592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5599#issuecomment-68843787
-X-GitHub-Login: AudriusButkevicius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5592
+X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is, in the same organisation.
-Edit: From your OS perspective, maybe, I don't know.
+Merged into master as af9bb718486bc0941baf41893a81ad1411e8e9f9.
