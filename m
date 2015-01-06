@@ -1,17 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "stephenjudkins" <stephenjudkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Get rid of md5 support for fixed-output derivations
-Date: Mon, 05 Jan 2015 14:47:50 +0000
-Message-ID: <4491.c68716869@nixpkgs.nixlore.dev>
-In-Reply-To: <4491@nixpkgs.nixlore.dev>
-References: <4491@nixpkgs.nixlore.dev>
+Subject: Re: ant: missing dependency on JRE, needed at runtime
+Date: Tue, 06 Jan 2015 19:52:43 +0000
+Message-ID: <4105.c68922862@nixpkgs.nixlore.dev>
+In-Reply-To: <4105@nixpkgs.nixlore.dev>
+References: <4105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4491#issuecomment-68716869
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4105#issuecomment-68922862
+X-GitHub-Login: stephenjudkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think forbidding sha1 is a huge overkill ATM. In most packages there's even no way of securely retrieving the hash/tarball (no signature or https at least).
+I second that ant should explicitly depend on a JDK.  That's how `apache-maven` expression works, why not `apache-ant`? Seems like we should either change maven to work with this weird setup, or preferably change ant to explicitly depend on a JDK.
 
-_If I wanted to attack nixpkgs, I'd become a contributor, so I'd get commit access relatively easily, and then I could sneak in whatever forged hashes I needed (unlikely to be noticed if done well)._
+Who ends up making these decisions? Should someone just make a pull request?
