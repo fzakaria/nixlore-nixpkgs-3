@@ -1,15 +1,21 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postfix: make 2.11 the default, nixos: update postfix config for 2.11
-Date: Wed, 07 Jan 2015 16:27:56 +0000
-Message-ID: <5627.c69047456@nixpkgs.nixlore.dev>
-In-Reply-To: <5627@nixpkgs.nixlore.dev>
-References: <5627@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] make `nix-env -qa` include unfree packages
+Date: Wed, 07 Jan 2015 16:48:33 +0000
+Message-ID: <5628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5627#issuecomment-69047456
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5628
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And the problem with `fifo` is that using fifos between `postfix` and these two daemons changes corresponding inodes' mtimes every time `postfix` wakes them up. Which generates a disk write every minute and another one every five minutes for nothing.
+I leave to discussion whether this would promote unfree packages too much or not.
+
+This makes `nix-env -qa` always include unfree packages. The error is still thrown on package derivation instantiation.
+
+I had to move the check to an ugly place, as even the innermost attrmap was evaluated by `nix-env -qa`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5628
+base-commit: e98a443e71cfa041bf690ed03d5b699c15875a25
