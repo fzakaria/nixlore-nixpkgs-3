@@ -1,33 +1,70 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos: make zsh use fcntl for locking history files by default
-Date: Wed, 07 Jan 2015 11:38:52 +0000
-Message-ID: <5619.patch.b6646f7ba781@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] qastools: add version 0.18.1
+Date: Wed, 07 Jan 2015 11:38:53 +0000
+Message-ID: <5619.patch.e4859ddd9583@nixpkgs.nixlore.dev>
 In-Reply-To: <5619@nixpkgs.nixlore.dev>
 References: <5619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5619/commits/b6646f7ba781fd5290b414aac499c4b835839209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5619/commits/e4859ddd95833388885c9d2e54f810e452dff4b6
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this zsh creates and then unlinks .lock files at each interactive
-input line, which is inhumane with respect to disk.
 ---
- nixos/modules/programs/zsh/zsh.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/audio/qastools/default.nix | 29 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  4 ++++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/tools/audio/qastools/default.nix
 
-diff --git a/nixos/modules/programs/zsh/zsh.nix b/nixos/modules/programs/zsh/zsh.nix
-index 39f9671316ee..edde7a7a757e 100644
---- a/nixos/modules/programs/zsh/zsh.nix
-+++ b/nixos/modules/programs/zsh/zsh.nix
-@@ -100,7 +100,7 @@ in
-         export HISTSIZE=2000
-         export HISTFILE=$HOME/.zsh_history
+diff --git a/pkgs/tools/audio/qastools/default.nix b/pkgs/tools/audio/qastools/default.nix
+new file mode 100644
+index 000000000000..920f6913d090
+--- /dev/null
++++ b/pkgs/tools/audio/qastools/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv, fetchurl, cmake, alsaLib, udev, qt }:
++
++let
++  version = "0.18.1";
++in
++
++stdenv.mkDerivation {
++  name = "qastools-${version}";
++
++  src = fetchurl {
++    url = "mirror://sourceforge/qastools/qastools_${version}.tar.bz2";
++    sha256 = "1sac6a0j1881wgpv4491b2f4jnhqkab6xyldmcg1wfqb5qkdgzvg";
++  };
++
++  buildInputs = [
++    cmake alsaLib udev qt
++  ];
++
++  cmakeFlags = [
++    "-DCMAKE_INSALL_PREFIX=$out"
++    "-DALSA_INCLUDE=${alsaLib}/include/alsa/version.h"
++  ];
++
++  meta = with stdenv.lib; {
++    description = "Collection of desktop applications for ALSA configuration";
++    license = licenses.gpl3;
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 383b5c3f171e..de1c62f622c3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2251,6 +2251,10 @@ let
  
--        setopt HIST_IGNORE_DUPS SHARE_HISTORY
-+        setopt HIST_IGNORE_DUPS SHARE_HISTORY HIST_FCNTL_LOCK
-       '';
+   openmpi = callPackage ../development/libraries/openmpi { };
  
-     };
++  qastools = callPackage ../tools/audio/qastools {
++    qt = qt4;
++  };
++
+   qhull = callPackage ../development/libraries/qhull { };
+ 
+   qjoypad = callPackage ../tools/misc/qjoypad { };
