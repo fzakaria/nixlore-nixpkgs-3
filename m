@@ -1,32 +1,33 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] sylpheed: actually enable gpg support
-Date: Wed, 07 Jan 2015 11:38:51 +0000
-Message-ID: <5619.patch.8cc5279b70fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos: make zsh use fcntl for locking history files by default
+Date: Wed, 07 Jan 2015 11:38:52 +0000
+Message-ID: <5619.patch.b6646f7ba781@nixpkgs.nixlore.dev>
 In-Reply-To: <5619@nixpkgs.nixlore.dev>
 References: <5619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5619/commits/8cc5279b70fe4b93f98b021fafab54809ef95b3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5619/commits/b6646f7ba781fd5290b414aac499c4b835839209
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Without this zsh creates and then unlinks .lock files at each interactive
+input line, which is inhumane with respect to disk.
 ---
- pkgs/applications/networking/mailreaders/sylpheed/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ nixos/modules/programs/zsh/zsh.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/mailreaders/sylpheed/default.nix b/pkgs/applications/networking/mailreaders/sylpheed/default.nix
-index 70d01f5df3ea..0f8b4f00c8ba 100644
---- a/pkgs/applications/networking/mailreaders/sylpheed/default.nix
-+++ b/pkgs/applications/networking/mailreaders/sylpheed/default.nix
-@@ -25,7 +25,8 @@ stdenv.mkDerivation {
-     ++ optional sslSupport openssl
-     ++ optional gpgSupport gpgme;
+diff --git a/nixos/modules/programs/zsh/zsh.nix b/nixos/modules/programs/zsh/zsh.nix
+index 39f9671316ee..edde7a7a757e 100644
+--- a/nixos/modules/programs/zsh/zsh.nix
++++ b/nixos/modules/programs/zsh/zsh.nix
+@@ -100,7 +100,7 @@ in
+         export HISTSIZE=2000
+         export HISTFILE=$HOME/.zsh_history
  
--  configureFlags = optionalString sslSupport "--enable-ssl";
-+  configureFlags = optional sslSupport "--enable-ssl"
-+                ++ optional gpgSupport "--enable-gpgme";
+-        setopt HIST_IGNORE_DUPS SHARE_HISTORY
++        setopt HIST_IGNORE_DUPS SHARE_HISTORY HIST_FCNTL_LOCK
+       '';
  
-   meta = {
-     homepage = http://sylpheed.sraoss.jp/en/;
+     };
