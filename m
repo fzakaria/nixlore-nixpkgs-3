@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] panamax: new package and service
-Date: Wed, 07 Jan 2015 12:45:18 +0000
-Message-ID: <5622.c69016958@nixpkgs.nixlore.dev>
-In-Reply-To: <5622@nixpkgs.nixlore.dev>
-References: <5622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] update to postgres 9.4.0
+Date: Wed, 07 Jan 2015 12:45:32 +0000
+Message-ID: <5620.c69016979@nixpkgs.nixlore.dev>
+In-Reply-To: <5620@nixpkgs.nixlore.dev>
+References: <5620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5622#issuecomment-69016958
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5620#issuecomment-69016979
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Travis failed builds are related to some other depency...
+Yes, please remove the betas.
