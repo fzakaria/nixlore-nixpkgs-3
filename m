@@ -1,34 +1,37 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Various (hopefully) small changes
-Date: Wed, 07 Jan 2015 11:38:49 +0000
-Message-ID: <5619@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] linux kernel: set VFIO_PCI_VGA to `y` for versions > 3.9
+Date: Wed, 07 Jan 2015 11:38:50 +0000
+Message-ID: <5619.patch.774486a14954@nixpkgs.nixlore.dev>
+In-Reply-To: <5619@nixpkgs.nixlore.dev>
+References: <5619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5619/commits/774486a14954d81634b516eec002d1f9e2a7c203
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some random well-tested and useful changes.
-
-zsh change is about being more humane to disk drives (especially SSDs).
-
-I debugged this by running
-
-```
-echo 1 > /sys/kernel/debug/tracing/events/jbd2/jbd2_run_stats/enable
-echo 1 > /sys/kernel/debug/tracing/events/ext4/ext4_journal_start/enable
-... (and similarly for other file systems)
-cat /sys/kernel/debug/tracing/trace_pipe
-```
-
-on a server and then waiting a day without doing anything disk intensive on the machine.
-
-Linux and Sylpheed are about enabling missing features.
-
-Qastools is by request from a colleague.
-
+This allows to passthrough PCI video adapters to KVM virtual machines.
+VFIO_PCI is set to `m` by default, which means this will not affect
+non-users.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/5619
-base-commit: 4bbfa27e5c00339c49d51e61aa00e9086932e362
+ pkgs/os-specific/linux/kernel/common-config.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index ef061459191e..e76ce5bfa9b7 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -326,6 +326,11 @@ with stdenv.lib;
+   ''}
+   VIRT_DRIVERS y
+ 
++  # Device virtualisation.
++  ${optionalString (versionAtLeast version "3.9") ''
++    VFIO_PCI_VGA? y
++  ''}
++
+   # Media support.
+   ${optionalString (versionAtLeast version "3.6") ''
+     MEDIA_DIGITAL_TV_SUPPORT y
