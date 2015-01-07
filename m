@@ -1,15 +1,18 @@
-From: "Havvy" <Havvy@users.noreply.github.com>
+From: "jgeerds" <jgeerds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] make `nix-env -qa` include unfree packages
-Date: Wed, 07 Jan 2015 21:20:25 +0000
-Message-ID: <5628.c69094014@nixpkgs.nixlore.dev>
-In-Reply-To: <5628@nixpkgs.nixlore.dev>
-References: <5628@nixpkgs.nixlore.dev>
+Subject: PulseAudio: Disable flat volume?
+Date: Wed, 07 Jan 2015 21:35:31 +0000
+Message-ID: <5632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5628#issuecomment-69094014
-X-GitHub-Login: Havvy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5632
+X-GitHub-Login: jgeerds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Where would that warning be that it wouldn't be annoying to have to set the configuration option for that?
+Flat volume is enabled by default. I think we should disable it because this option could damage speakers/ears. What do you think?
+
+Here is the relevant reddit post: http://www.reddit.com/r/linux/comments/2rjiaa/horrible_decisions_flat_volumes_in_pulseaudio_a/
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/5632
