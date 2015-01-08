@@ -1,15 +1,17 @@
-From: "gridaphobe" <gridaphobe@users.noreply.github.com>
+From: "nckx" <nckx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add support for building on Mac OS X 10.10 (Yosemite)
-Date: Thu, 08 Jan 2015 21:43:11 +0000
-Message-ID: <5648.c69254689@nixpkgs.nixlore.dev>
-In-Reply-To: <5648@nixpkgs.nixlore.dev>
-References: <5648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add freefall: hard drive protection on HP/Dell laptops
+Date: Thu, 08 Jan 2015 21:43:21 +0000
+Message-ID: <5615.c69254726@nixpkgs.nixlore.dev>
+In-Reply-To: <5615@nixpkgs.nixlore.dev>
+References: <5615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5648#issuecomment-69254689
-X-GitHub-Login: gridaphobe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5615#issuecomment-69254726
+X-GitHub-Login: nckx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can someone with experience in python-on-nix comment on the changes to `python-packages.nix`, `python-packages.json`, and `python-packages-generated.nix`? It all seems a bit redundant, so I'm not sure if we actually need to patch all three files.
+Peh. It turns out that `freefall.c` only exists under that name since July 2014 - before that it was called `hpfall.c`. Travis refused (still does) to load logs on my current browser so I just assumed it was a transient failure.
+
+I'll pop this back out of `linuxPackages`, into a normal top-level package that simply depends on _one_ supported kernel version.
