@@ -1,17 +1,15 @@
-From: "nckx" <nckx@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PulseAudio: Disable flat volume?
-Date: Thu, 08 Jan 2015 00:42:21 +0000
-Message-ID: <5632.c69118801@nixpkgs.nixlore.dev>
-In-Reply-To: <5632@nixpkgs.nixlore.dev>
-References: <5632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs: prosody 0.9.6 -> 0.9.7
+Date: Thu, 08 Jan 2015 00:52:43 +0000
+Message-ID: <5617.merged.1420678363@nixpkgs.nixlore.dev>
+In-Reply-To: <5617@nixpkgs.nixlore.dev>
+References: <5617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5632#issuecomment-69118801
-X-GitHub-Login: nckx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5617
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why not provide a well-documented `pulseaudio.flatVolumes` _that defaults to upstream's_ `true`? There are good reasons for that, too.
-
-The "damage" agument is, well, at least it's original.
+Merged into release-14.12 as 7a5db26b8aceca11c68eeca7833b7b1b991e5680.
