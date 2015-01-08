@@ -1,54 +1,17 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "nckx" <nckx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bugfix. The version in 14.12 doesn't do anything.
-Date: Wed, 07 Jan 2015 22:00:19 +0000
-Message-ID: <5633.patch.52550de8ae25@nixpkgs.nixlore.dev>
-In-Reply-To: <5633@nixpkgs.nixlore.dev>
-References: <5633@nixpkgs.nixlore.dev>
+Subject: Re: PulseAudio: Disable flat volume?
+Date: Thu, 08 Jan 2015 00:42:21 +0000
+Message-ID: <5632.c69118801@nixpkgs.nixlore.dev>
+In-Reply-To: <5632@nixpkgs.nixlore.dev>
+References: <5632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5633/commits/52550de8ae25e8565a4e66500dd2b62ce23670f5
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5632#issuecomment-69118801
+X-GitHub-Login: nckx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/faust/default.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+Why not provide a well-documented `pulseaudio.flatVolumes` _that defaults to upstream's_ `true`? There are good reasons for that, too.
 
-diff --git a/pkgs/applications/audio/faust/default.nix b/pkgs/applications/audio/faust/default.nix
-index 9d25573ccc81..cd115c76a8f0 100644
---- a/pkgs/applications/audio/faust/default.nix
-+++ b/pkgs/applications/audio/faust/default.nix
-@@ -30,6 +30,8 @@ stdenv.mkDerivation rec {
-     install tools/faust2appls/faustoptflags  $out/bin
-     install tools/faust2appls/faust2alsa $out/bin
- 
-+    patchShebangs $out/bin
-+
-     wrapProgram $out/bin/faust2alsaconsole \
-     --prefix PKG_CONFIG_PATH : ${alsaLib}/lib/pkgconfig \
-     --set FAUSTLIB ${faust-compiler}/lib/faust \
-@@ -41,17 +43,16 @@ stdenv.mkDerivation rec {
-     --prefix PKG_CONFIG_PATH :  ${alsaLib}/lib/pkgconfig:$GTK_PKGCONFIG_PATHS \
-     --set FAUSTLIB ${faust-compiler}/lib/faust \
-     --set FAUSTINC ${faust-compiler}/include/ \
--    '' + stdenv.lib.optionalString (!gtkSupport) "rm $out/bin/faust2alsa"
-+    ''
-+    + stdenv.lib.optionalString (!gtkSupport) "rm $out/bin/faust2alsa"
-   ;
- 
-   postInstall = ''
--    find $out/bin/ -name "faust2*" -type f | xargs sed "s@/bin/bash@${bash}/bin/bash@g" -i
--    sed -i "s@/bin/bash@${bash}/bin/bash@g" $out/bin/faustpath
-     sed -e "s@\$FAUST_INSTALL /usr/local /usr /opt /opt/local@${faust-compiler}@g" -i $out/bin/faustpath
-     sed -i "s@/bin/bash@${bash}/bin/bash@g" $out/bin/faustoptflags
--    find $out/bin/ -name "faust2*" -type f | xargs sed "s@pkg-config@${pkgconfig}/bin/pkg-config@g" -i
--    find $out/bin/ -name "faust2*" -type f | xargs sed "s@CXX=g++@CXX=${gcc}/bin/g++@g" -i
--    find $out/bin/ -name "faust2*" -type f | xargs sed "s@faust -i -a @${faust-compiler}/bin/faust -i -a ${faust-compiler}/lib/faust/@g" -i
-+    find $out/bin/ -name "*faust2*" -type f | xargs sed "s@pkg-config@${pkgconfig}/bin/pkg-config@g" -i
-+    find $out/bin/ -name "*faust2*" -type f | xargs sed "s@CXX=g++@CXX=${gcc}/bin/g++@g" -i
-+    find $out/bin/ -name "*faust2*" -type f | xargs sed "s@faust -i -a @${faust-compiler}/bin/faust -i -a ${faust-compiler}/lib/faust/@g" -i
-   '';
- 
-   meta = with stdenv.lib; {
+The "damage" agument is, well, at least it's original.
