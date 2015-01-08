@@ -1,32 +1,755 @@
-From: "John Wiegley" <johnw@newartisans.com>
+From: "Eric Seidel" <gridaphobe@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] No need to conditionalize patches in boost/1.55.nix
-Date: Thu, 08 Jan 2015 21:09:16 +0000
-Message-ID: <5648.patch.e893618d6546@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] remove superfluous additions
+Date: Thu, 08 Jan 2015 21:09:17 +0000
+Message-ID: <5648.patch.0e0e7d45eaa9@nixpkgs.nixlore.dev>
 In-Reply-To: <5648@nixpkgs.nixlore.dev>
 References: <5648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5648/commits/e893618d654698f5482f9b34c29e571adc177a47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5648/commits/0e0e7d45eaa9bf067a6abfe75544ff80964632ad
 X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/boost/1.55.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ .../browsers/firefox-bin/generate_nix.rb      | 219 ------------------
+ .../networking/browsers/firefox/13.0.nix      | 188 ---------------
+ .../thunderbird-bin/generate_nix.rb           | 213 -----------------
+ pkgs/development/compilers/gcc/3.3/builder.sh |  86 -------
+ 4 files changed, 706 deletions(-)
+ delete mode 100644 pkgs/applications/networking/browsers/firefox-bin/generate_nix.rb
+ delete mode 100644 pkgs/applications/networking/browsers/firefox/13.0.nix
+ delete mode 100644 pkgs/applications/networking/mailreaders/thunderbird-bin/generate_nix.rb
+ delete mode 100644 pkgs/development/compilers/gcc/3.3/builder.sh
 
-diff --git a/pkgs/development/libraries/boost/1.55.nix b/pkgs/development/libraries/boost/1.55.nix
-index 5bf17672afe2..a10cd8ce2202 100644
---- a/pkgs/development/libraries/boost/1.55.nix
-+++ b/pkgs/development/libraries/boost/1.55.nix
-@@ -3,8 +3,7 @@
- callPackage ./generic.nix (args // rec {
-   version = "1.55.0";
- 
--  patches = stdenv.lib.optionals stdenv.isDarwin
--    [ ./clang-math.patch ./clang-math-2.patch ];
-+  patches = [ ./clang-math.patch ./clang-math-2.patch ];
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/boost/boost_1_55_0.tar.bz2";
+diff --git a/pkgs/applications/networking/browsers/firefox-bin/generate_nix.rb b/pkgs/applications/networking/browsers/firefox-bin/generate_nix.rb
+deleted file mode 100644
+index 7936741cb3e7..000000000000
+--- a/pkgs/applications/networking/browsers/firefox-bin/generate_nix.rb
++++ /dev/null
+@@ -1,219 +0,0 @@
+-# TODO share code with thunderbird-bin/generate_nix.rb
+-
+-version = if ARGV.empty?
+-            "latest"
+-          else
+-            ARGV[0]
+-          end
+-
+-base_path = "download-installer.cdn.mozilla.net/pub/firefox/releases"
+-
+-arches = ["linux-i686", "linux-x86_64"]
+-
+-arches.each do |arch|
+-  system("wget", "--recursive", "--continue", "--no-parent", "--reject-regex", ".*\\?.*", "--reject", "xpi", "http://#{base_path}/#{version}/#{arch}/")
+-end
+-
+-locales = Dir.glob("#{base_path}/#{version}/#{arches[0]}/*").map do |path|
+-  File.basename(path)
+-end.sort
+-
+-locales.delete("index.html")
+-locales.delete("xpi")
+-
+-# real version number, e.g. "30.0" instead of "latest".
+-real_version = Dir.glob("#{base_path}/#{version}/#{arches[0]}/#{locales[0]}/firefox-*")[0].match(/firefox-([0-9.]*)/)[1][0..-2]
+-
+-locale_arch_path_tuples = locales.flat_map do |locale|
+-  arches.map do |arch|
+-    path = Dir.glob("#{base_path}/#{version}/#{arch}/#{locale}/firefox-*")[0]
+-
+-    [locale, arch, path]
+-  end
+-end
+-
+-paths = locale_arch_path_tuples.map do |tuple| tuple[2] end
+-
+-hashes = IO.popen(["sha256sum", "--binary", *paths]) do |input|
+-  input.each_line.map do |line|
+-    $stderr.puts(line)
+-
+-    line.match(/^[0-9a-f]*/)[0]
+-  end
+-end
+-
+-
+-puts(<<"EOH")
+-# This file is generated from generate_nix.rb. DO NOT EDIT.
+-# Execute the following command in a temporary directory to update the file.
+-#
+-# ruby generate_nix.rb > default.nix
+-
+-{ stdenv, fetchurl, config
+-, alsaLib
+-, atk
+-, cairo
+-, cups
+-, dbus_glib
+-, dbus_libs
+-, fontconfig
+-, freetype
+-, gconf
+-, gdk_pixbuf
+-, glib
+-, glibc
+-, gst_plugins_base
+-, gstreamer
+-, gtk
+-, libX11
+-, libXScrnSaver
+-, libXext
+-, libXinerama
+-, libXrender
+-, libXt
+-, libcanberra
+-, libgnome
+-, libgnomeui
+-, mesa
+-, nspr
+-, nss
+-, pango
+-, heimdal
+-, pulseaudio
+-, systemd
+-}:
+-
+-assert stdenv.isLinux;
+-
+-let
+-  version = "#{real_version}";
+-  sources = [
+-EOH
+-
+-locale_arch_path_tuples.zip(hashes) do |tuple, hash|
+-  locale, arch, path = tuple
+-
+-  puts(%Q|    { locale = "#{locale}"; arch = "#{arch}"; sha256 = "#{hash}"; }|)
+-end
+-
+-puts(<<'EOF')
+-  ];
+-
+-  arch = if stdenv.system == "i686-linux"
+-    then "linux-i686"
+-    else "linux-x86_64";
+-
+-  isPrefixOf = prefix: string:
+-    builtins.substring 0 (builtins.stringLength prefix) string == prefix;
+-
+-  sourceMatches = locale: source:
+-      (isPrefixOf source.locale locale) && source.arch == arch;
+-
+-  systemLocale = config.i18n.defaultLocale or "en-US";
+-
+-  defaultSource = stdenv.lib.findFirst (sourceMatches "en-US") {} sources;
+-
+-  source = stdenv.lib.findFirst (sourceMatches systemLocale) defaultSource sources;
+-
+-in
+-
+-stdenv.mkDerivation {
+-  name = "firefox-bin-${version}";
+-
+-  src = fetchurl {
+-    url = "http://download-installer.cdn.mozilla.net/pub/firefox/releases/${version}/${source.arch}/${source.locale}/firefox-${version}.tar.bz2";
+-    inherit (source) sha256;
+-  };
+-
+-  phases = "unpackPhase installPhase";
+-
+-  libPath = stdenv.lib.makeLibraryPath
+-    [ stdenv.gcc.gcc
+-      alsaLib
+-      atk
+-      cairo
+-      cups
+-      dbus_glib
+-      dbus_libs
+-      fontconfig
+-      freetype
+-      gconf
+-      gdk_pixbuf
+-      glib
+-      glibc
+-      gst_plugins_base
+-      gstreamer
+-      gtk
+-      libX11
+-      libXScrnSaver
+-      libXext
+-      libXinerama
+-      libXrender
+-      libXt
+-      libcanberra
+-      libgnome
+-      libgnomeui
+-      mesa
+-      nspr
+-      nss
+-      pango
+-      heimdal
+-      pulseaudio
+-      systemd
+-    ] + ":" + stdenv.lib.makeSearchPath "lib64" [
+-      stdenv.gcc.gcc
+-    ];
+-
+-  # "strip" after "patchelf" may break binaries.
+-  # See: https://github.com/NixOS/patchelf/issues/10
+-  dontStrip = 1;
+-
+-  installPhase =
+-    ''
+-      mkdir -p "$prefix/usr/lib/firefox-bin-${version}"
+-      cp -r * "$prefix/usr/lib/firefox-bin-${version}"
+-
+-      mkdir -p "$out/bin"
+-      ln -s "$prefix/usr/lib/firefox-bin-${version}/firefox" "$out/bin/"
+-
+-      for executable in \
+-        firefox mozilla-xremote-client firefox-bin plugin-container \
+-        updater crashreporter webapprt-stub
+-      do
+-        patchelf --interpreter "$(cat $NIX_GCC/nix-support/dynamic-linker)" \
+-          "$out/usr/lib/firefox-bin-${version}/$executable"
+-      done
+-
+-      for executable in \
+-        firefox mozilla-xremote-client firefox-bin plugin-container \
+-        updater crashreporter webapprt-stub libxul.so
+-      do
+-        patchelf --set-rpath "$libPath" \
+-          "$out/usr/lib/firefox-bin-${version}/$executable"
+-      done
+-
+-      # Create a desktop item.
+-      mkdir -p $out/share/applications
+-      cat > $out/share/applications/firefox.desktop <<EOF
+-      [Desktop Entry]
+-      Type=Application
+-      Exec=$out/bin/firefox
+-      Icon=$out/lib/firefox-bin-${version}/chrome/icons/default/default256.png
+-      Name=Firefox
+-      GenericName=Web Browser
+-      Categories=Application;Network;
+-      EOF
+-    '';
+-
+-  meta = with stdenv.lib; {
+-    description = "Mozilla Firefox, free web browser";
+-    homepage = http://www.mozilla.org/firefox/;
+-    license = {
+-      shortName = "unfree"; # not sure
+-      fullName = "unfree";
+-      url = http://www.mozilla.org/en-US/foundation/trademarks/policy/;
+-    };
+-    platforms = platforms.linux;
+-  };
+-}
+-EOF
+diff --git a/pkgs/applications/networking/browsers/firefox/13.0.nix b/pkgs/applications/networking/browsers/firefox/13.0.nix
+deleted file mode 100644
+index 51c6104cc6c8..000000000000
+--- a/pkgs/applications/networking/browsers/firefox/13.0.nix
++++ /dev/null
+@@ -1,188 +0,0 @@
+-{ stdenv, fetchurl, pkgconfig, gtk, pango, perl, python, zip, libIDL
+-, libjpeg, libpng, zlib, cairo, dbus, dbus_glib, bzip2, xlibs
+-, freetype, fontconfig, file, alsaLib, nspr, nss, libnotify
+-, yasm, mesa, sqlite, unzip, makeWrapper
+-
+-, # If you want the resulting program to call itself "Firefox" instead
+-  # of "Shiretoko" or whatever, enable this option.  However, those
+-  # binaries may not be distributed without permission from the
+-  # Mozilla Foundation, see
+-  # http://www.mozilla.org/foundation/trademarks/.
+-  enableOfficialBranding ? false
+-}:
+-
+-assert stdenv.cc ? libc && stdenv.cc.libc != null;
+-
+-rec {
+-
+-  firefoxVersion = "13.0.1";
+-  
+-  xulVersion = "13.0.1"; # this attribute is used by other packages
+-
+-  
+-  src = fetchurl {
+-    url = "http://ftp.mozilla.org/pub/mozilla.org/firefox/releases/${firefoxVersion}/source/firefox-${firefoxVersion}.source.tar.bz2";
+-    sha256 = "1qwvs3rdmrnkjnjvhi3vh4mjdpxr43zcm7llc6z5qws9n9yx15n1";
+-  };
+-  
+-  commonConfigureFlags =
+-    [ "--enable-optimize"
+-      "--disable-debug"
+-      "--enable-strip"
+-      "--with-system-jpeg"
+-      "--with-system-zlib"
+-      "--with-system-bz2"
+-      "--with-system-nspr"
+-      "--with-system-nss"
+-      # "--with-system-png" # <-- "--with-system-png won't work because the system's libpng doesn't have APNG support"
+-      # "--enable-system-cairo" # disabled for the moment because our Cairo is too old
+-      "--enable-system-sqlite"
+-      "--disable-crashreporter"
+-      "--disable-tests"
+-      "--disable-necko-wifi" # maybe we want to enable this at some point
+-      "--disable-installer" 
+-      "--disable-updater"
+-    ];
+-
+-
+-  xulrunner = stdenv.mkDerivation rec {
+-    name = "xulrunner-${xulVersion}";
+-    
+-    inherit src;
+-
+-    buildInputs =
+-      [ pkgconfig gtk perl zip libIDL libjpeg libpng zlib cairo bzip2
+-        python dbus dbus_glib pango freetype fontconfig xlibs.libXi
+-        xlibs.libX11 xlibs.libXrender xlibs.libXft xlibs.libXt file
+-        alsaLib nspr nss libnotify xlibs.pixman yasm mesa
+-        xlibs.libXScrnSaver xlibs.scrnsaverproto
+-        xlibs.libXext xlibs.xextproto sqlite unzip makeWrapper
+-      ];
+-
+-    configureFlags =
+-      [ "--enable-application=xulrunner"
+-        "--disable-javaxpcom"
+-      ] ++ commonConfigureFlags;
+-
+-    enableParallelBuilding = true;
+-      
+-    # Hack to work around make's idea of -lbz2 dependency
+-    preConfigure =
+-      ''
+-        find . -name Makefile.in -execdir sed -i '{}' -e '1ivpath %.so ${
+-          stdenv.lib.concatStringsSep ":" 
+-            (map (s : s + "/lib") (buildInputs ++ [stdenv.cc.libc]))
+-        }' ';'
+-
+-        export NIX_LDFLAGS="$NIX_LDFLAGS -L$out/lib/xulrunner-${xulVersion}"
+-
+-        mkdir ../objdir
+-        cd ../objdir
+-        configureScript=../mozilla-release/configure
+-      ''; # */
+-
+-    # !!! Temporary hack.
+-    preBuild =
+-      ''
+-        export NIX_ENFORCE_PURITY=
+-      '';
+-
+-    installFlags = "SKIP_GRE_REGISTRATION=1";
+-
+-    postInstall = ''
+-      # Fix some references to /bin paths in the Xulrunner shell script.
+-      substituteInPlace $out/bin/xulrunner \
+-          --replace /bin/pwd "$(type -tP pwd)" \
+-          --replace /bin/ls "$(type -tP ls)"
+-
+-      # Fix run-mozilla.sh search
+-      libDir=$(cd $out/lib && ls -d xulrunner-[0-9]*)
+-      echo libDir: $libDir
+-      test -n "$libDir"
+-      cd $out/bin
+-      mv xulrunner ../lib/$libDir/
+-
+-      for i in $out/lib/$libDir/*; do 
+-          file $i;
+-          if file $i | grep executable &>/dev/null; then 
+-              echo -e '#! /bin/sh\n"'"$i"'" "$@"' > "$out/bin/$(basename "$i")";
+-              chmod a+x "$out/bin/$(basename "$i")";
+-          fi;
+-      done
+-      for i in $out/lib/$libDir/*.so; do
+-          patchelf --set-rpath "$(patchelf --print-rpath "$i"):$out/lib/$libDir" $i || true
+-      done
+-      for i in $out/lib/$libDir/{xpcshell,plugin-container}; do
+-          wrapProgram $i --prefix LD_LIBRARY_PATH ':' "$out/lib/$libDir"
+-      done
+-      rm -f $out/bin/run-mozilla.sh
+-    ''; # */
+-
+-    meta = {
+-      description = "Mozilla Firefox XUL runner";
+-      homepage = http://www.mozilla.com/en-US/firefox/;
+-    };
+-
+-    passthru = { inherit gtk; version = xulVersion; };
+-  };
+-
+-
+-  firefox = stdenv.mkDerivation rec {
+-    name = "firefox-${firefoxVersion}";
+-
+-    inherit src;
+-
+-    enableParallelBuilding = true;
+-      
+-    buildInputs =
+-      [ pkgconfig gtk perl zip libIDL libjpeg zlib cairo bzip2 python
+-        dbus dbus_glib pango freetype fontconfig alsaLib nspr nss libnotify
+-        xlibs.pixman yasm mesa sqlite file unzip
+-      ];
+-
+-    propagatedBuildInputs = [xulrunner];
+-
+-    configureFlags =
+-      [ "--enable-application=browser"
+-        "--with-libxul-sdk=${xulrunner}/lib/xulrunner-devel-${xulrunner.version}"
+-        "--enable-chrome-format=jar"
+-        "--disable-elf-hack"
+-      ]
+-      ++ commonConfigureFlags
+-      ++ stdenv.lib.optional enableOfficialBranding "--enable-official-branding";
+-
+-    # Hack to work around make's idea of -lbz2 dependency
+-    preConfigure =
+-      ''
+-        find . -name Makefile.in -execdir sed -i '{}' -e '1ivpath %.so ${
+-          stdenv.lib.concatStringsSep ":" 
+-            (map (s : s + "/lib") (buildInputs ++ [stdenv.cc.libc]))
+-        }' ';'
+-      '';
+-
+-    postInstall =
+-      ''
+-        ln -s ${xulrunner}/lib/xulrunner-${xulrunner.version} $(echo $out/lib/firefox-*)/xulrunner
+-        for j in $out/bin/*; do 
+-	    i="$(readlink "$j")";
+-            file $i;
+-            if file $i | grep executable &>/dev/null; then 
+-	        rm "$out/bin/$(basename "$i")"
+-                echo -e '#! /bin/sh\nexec "'"$i"'" "$@"' > "$out/bin/$(basename "$i")"
+-                chmod a+x "$out/bin/$(basename "$i")"
+-            fi;
+-        done;
+-      ''; # */
+-
+-    meta = {
+-      description = "Mozilla Firefox - the browser, reloaded";
+-      homepage = http://www.mozilla.com/en-US/firefox/;
+-      maintainers = [ stdenv.lib.maintainers.eelco ];
+-    };
+-
+-    passthru = {
+-      inherit gtk xulrunner nspr;
+-      isFirefox3Like = true;
+-    };
+-  };
+-}
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird-bin/generate_nix.rb b/pkgs/applications/networking/mailreaders/thunderbird-bin/generate_nix.rb
+deleted file mode 100644
+index fe2ed59389ef..000000000000
+--- a/pkgs/applications/networking/mailreaders/thunderbird-bin/generate_nix.rb
++++ /dev/null
+@@ -1,213 +0,0 @@
+-version = if ARGV.empty?
+-            "latest"
+-          else
+-            ARGV[0]
+-          end
+-
+-base_path = "download-installer.cdn.mozilla.net/pub/thunderbird/releases"
+-
+-arches = ["linux-i686", "linux-x86_64"]
+-
+-arches.each do |arch|
+-  system("wget", "--recursive", "--continue", "--no-parent", "--reject-regex", ".*\\?.*", "--reject", "xpi", "http://#{base_path}/#{version}/#{arch}/")
+-end
+-
+-locales = Dir.glob("#{base_path}/#{version}/#{arches[0]}/*").map do |path|
+-  File.basename(path)
+-end
+-
+-locales.delete("index.html")
+-locales.delete("xpi")
+-
+-real_version = Dir.glob("#{base_path}/#{version}/#{arches[0]}/#{locales[0]}/thunderbird-*")[0].match(/thunderbird-([0-9.]*)/)[1][0..-2]
+-
+-locale_arch_path_tuples = locales.flat_map do |locale|
+-  arches.map do |arch|
+-    path = Dir.glob("#{base_path}/#{version}/#{arch}/#{locale}/thunderbird-*")[0]
+-
+-    [locale, arch, path]
+-  end
+-end
+-
+-paths = locale_arch_path_tuples.map do |tuple| tuple[2] end
+-
+-hashes = IO.popen(["sha256sum", "--binary", *paths]) do |input|
+-  input.each_line.map do |line|
+-    $stderr.puts(line)
+-
+-    line.match(/^[0-9a-f]*/)[0]
+-  end
+-end
+-
+-
+-puts(<<"EOH")
+-# This file is generated from generate_nix.rb. DO NOT EDIT.
+-# Execute the following command in a temporary directory to update the file.
+-#
+-# ruby generate_nix.rb > default.nix
+-
+-{ stdenv, fetchurl, config
+-, gconf
+-, alsaLib
+-, at_spi2_atk
+-, atk
+-, cairo
+-, cups
+-, curl
+-, dbus_glib
+-, dbus_libs
+-, fontconfig
+-, freetype
+-, gdk_pixbuf
+-, glib
+-, glibc
+-, gst_plugins_base
+-, gstreamer
+-, gtk
+-, kerberos
+-, libX11
+-, libXScrnSaver
+-, libXext
+-, libXinerama
+-, libXrender
+-, libXt
+-, libcanberra
+-, libgnome
+-, libgnomeui
+-, mesa
+-, nspr
+-, nss
+-, pango
+-}:
+-
+-assert stdenv.isLinux;
+-
+-let
+-  version = "#{real_version}";
+-  sources = [
+-EOH
+-
+-locale_arch_path_tuples.zip(hashes) do |tuple, hash|
+-  locale, arch, path = tuple
+-
+-  puts(%Q|    { locale = "#{locale}"; arch = "#{arch}"; sha256 = "#{hash}"; }|)
+-end
+-
+-puts(<<'EOF')
+-  ];
+-
+-  arch = if stdenv.system == "i686-linux"
+-    then "linux-i686"
+-    else "linux-x86_64";
+-
+-  isPrefixOf = prefix: string:
+-    builtins.substring 0 (builtins.stringLength prefix) string == prefix;
+-
+-  sourceMatches = locale: source:
+-      (isPrefixOf source.locale locale) && source.arch == arch;
+-
+-  systemLocale = config.i18n.defaultLocale or "en-US";
+-
+-  defaultSource = stdenv.lib.findFirst (sourceMatches "en-US") {} sources;
+-
+-  source = stdenv.lib.findFirst (sourceMatches systemLocale) defaultSource sources;
+-
+-in
+-
+-stdenv.mkDerivation {
+-  name = "thunderbird-bin-${version}";
+-
+-  src = fetchurl {
+-    url = "http://download-installer.cdn.mozilla.net/pub/thunderbird/releases/${version}/${source.arch}/${source.locale}/thunderbird-${version}.tar.bz2";
+-    inherit (source) sha256;
+-  };
+-
+-  phases = "unpackPhase installPhase";
+-
+-  libPath = stdenv.lib.makeLibraryPath
+-    [ stdenv.gcc.gcc
+-      gconf
+-      alsaLib
+-      at_spi2_atk
+-      atk
+-      cairo
+-      cups
+-      curl
+-      dbus_glib
+-      dbus_libs
+-      fontconfig
+-      freetype
+-      gdk_pixbuf
+-      glib
+-      glibc
+-      gst_plugins_base
+-      gstreamer
+-      gtk
+-      kerberos
+-      libX11
+-      libXScrnSaver
+-      libXext
+-      libXinerama
+-      libXrender
+-      libXt
+-      libcanberra
+-      libgnome
+-      libgnomeui
+-      mesa
+-      nspr
+-      nss
+-      pango
+-    ] + ":" + stdenv.lib.makeSearchPath "lib64" [
+-      stdenv.gcc.gcc
+-    ];
+-
+-  installPhase =
+-    ''
+-      mkdir -p "$prefix/usr/lib/thunderbird-bin-${version}"
+-      cp -r * "$prefix/usr/lib/thunderbird-bin-${version}"
+-
+-      mkdir -p "$out/bin"
+-      ln -s "$prefix/usr/lib/thunderbird-bin-${version}/thunderbird" "$out/bin/"
+-
+-      for executable in \
+-        thunderbird mozilla-xremote-client thunderbird-bin plugin-container \
+-        updater
+-      do
+-        patchelf --interpreter "$(cat $NIX_GCC/nix-support/dynamic-linker)" \
+-          "$out/usr/lib/thunderbird-bin-${version}/$executable"
+-      done
+-
+-      for executable in \
+-        thunderbird mozilla-xremote-client thunderbird-bin plugin-container \
+-        updater libxul.so
+-      do
+-        patchelf --set-rpath "$libPath" \
+-          "$out/usr/lib/thunderbird-bin-${version}/$executable"
+-      done
+-
+-      # Create a desktop item.
+-      mkdir -p $out/share/applications
+-      cat > $out/share/applications/thunderbird.desktop <<EOF
+-      [Desktop Entry]
+-      Type=Application
+-      Exec=$out/bin/thunderbird
+-      Icon=$out/lib/thunderbird-bin-${version}/chrome/icons/default/default256.png
+-      Name=Thunderbird
+-      GenericName=Mail Reader
+-      Categories=Application;Network;
+-      EOF
+-    '';
+-
+-  meta = with stdenv.lib; {
+-    description = "Mozilla Thunderbird, a full-featured email client";
+-    homepage = http://www.mozilla.org/thunderbird/;
+-    license = {
+-      shortName = "unfree"; # not sure
+-      fullName = "unfree";
+-      url = http://www.mozilla.org/en-US/foundation/trademarks/policy/;
+-    };
+-    maintainers = with stdenv.lib.maintainers; [ fuuzetsu ];
+-    platforms = platforms.linux;
+-  };
+-}
+-EOF
+diff --git a/pkgs/development/compilers/gcc/3.3/builder.sh b/pkgs/development/compilers/gcc/3.3/builder.sh
+deleted file mode 100644
+index 12e35f88b945..000000000000
+--- a/pkgs/development/compilers/gcc/3.3/builder.sh
++++ /dev/null
+@@ -1,86 +0,0 @@
+-source $stdenv/setup
+-
+-
+-FIXINC_DUMMY=$NIX_BUILD_TOP/dummy
+-mkdir $FIXINC_DUMMY
+-
+-
+-# libstdc++ needs this; otherwise it will use /lib/cpp, which is a Bad
+-# Thing.
+-export CPP="gcc -E"
+-
+-
+-preConfigure() {
+-    
+-    if test "$noSysDirs" = "1"; then
+-        # Disable the standard include directories.
+-        cat >> ./gcc/cppdefault.h <<EOF
+-#undef LOCAL_INCLUDE_DIR
+-#undef SYSTEM_INCLUDE_DIR
+-#undef STANDARD_INCLUDE_DIR
+-EOF
+-    fi
+-
+-    # Determine the frontends to build.
+-    langs="c"
+-    if test -n "$langCC"; then
+-        langs="$langs,c++"
+-    fi
+-    if test -n "$langFortran"; then
+-        langs="$langs,f77"
+-    fi
+-
+-    # Perform the build in a different directory.
+-    mkdir ../build
+-    cd ../build
+-
+-    configureScript=../$sourceRoot/configure
+-    configureFlags="--enable-languages=$langs --disable-multilib"
+-}
+-
+-
+-postConfigure() {
+-    if test "$noSysDirs" = "1"; then
+-        # Patch some of the makefiles to force linking against our own
+-        # glibc.
+-        if test -e $NIX_GCC/nix-support/orig-libc; then
+-
+-            # Figure out what extra flags to pass to the gcc compilers
+-            # being generated to make sure that they use our glibc.
+-	    extraFlags="$(cat $NIX_GCC/nix-support/libc-cflags)"
+-            for i in $(cat $NIX_GCC/nix-support/libc-ldflags) $(cat $NIX_GCC/nix-support/libc-ldflags-before); do
+-	        extraFlags="$extraFlags -Wl,$i"
+-            done
+-
+-            # Use *real* header files, otherwise a limits.h is generated
+-            # that does not include Glibc's limits.h (notably missing
+-            # SSIZE_MAX, which breaks the build).
+-            export FIXINC_DUMMY=$(cat $NIX_GCC/nix-support/orig-libc)/include
+-        fi
+-
+-        mf=Makefile
+-        sed \
+-            -e "s^FLAGS_FOR_TARGET =\(.*\)^FLAGS_FOR_TARGET = \1 $extraFlags^" \
+-            < $mf > $mf.tmp
+-        mv $mf.tmp $mf
+-
+-        mf=gcc/Makefile
+-        sed \
+-            -e "s^X_CFLAGS =\(.*\)^X_CFLAGS = \1 $extraFlags^" \
+-            < $mf > $mf.tmp
+-        mv $mf.tmp $mf
+-
+-        # Patch gcc/Makefile to prevent fixinc.sh from "fixing" system
+-        # header files from /usr/include.
+-        mf=gcc/Makefile
+-        sed \
+-            -e "s^NATIVE_SYSTEM_HEADER_DIR =\(.*\)^NATIVE_SYSTEM_HEADER_DIR = $FIXINC_DUMMY^" \
+-            < $mf > $mf.tmp
+-        mv $mf.tmp $mf
+-    fi
+-}
+-
+-
+-buildFlags="bootstrap"
+-
+-genericBuild
