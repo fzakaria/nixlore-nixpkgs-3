@@ -1,24 +1,51 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Emery Hemingway" <emery@vfemail.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos: mpd: fixes and socket activation
-Date: Thu, 08 Jan 2015 17:28:30 +0000
-Message-ID: <5644@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libmpdclient: 2.9 -> 2.10
+Date: Thu, 08 Jan 2015 17:28:31 +0000
+Message-ID: <5644.patch.7ae97432b8ee@nixpkgs.nixlore.dev>
+In-Reply-To: <5644@nixpkgs.nixlore.dev>
+References: <5644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5644/commits/7ae97432b8eea19a21286e1f1a18b582f4040c2f
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-setting group to audio in mpd config fixes alsa permissions issues
-use real-time priority configuration from upstream
-move client socket configuration to systemd, use socket activation
-
-My first concern was fixing ALSA permissions problems, but then I looked at upstream's systemd files.
-Socket activation is cool and boots a system a little faster, but I can revert that if people don't like it.
-
-@dmalikov you touched the network config last, are you ok with socket activation?
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/5644
-base-commit: d8cd5d34aeae52487f304844b2f46cdb87c942c1
+ pkgs/servers/mpd/clientlib.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/servers/mpd/clientlib.nix b/pkgs/servers/mpd/clientlib.nix
+index bbbe54b95fd9..41e3b547f70e 100644
+--- a/pkgs/servers/mpd/clientlib.nix
++++ b/pkgs/servers/mpd/clientlib.nix
+@@ -6,21 +6,21 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "http://www.musicpd.org/download/libmpdclient/2/${name}.tar.xz";
+-    sha256 = "1jlrfqxqq3gscwrppr2h0xqxd5abl1ypwpwpwnpxs6p9c2jppjbw";
++    sha256 = "10pzs9z815a8hgbbbiliapyiw82bnplsccj5irgqjw5f5plcs22g";
+   };
+ 
+   buildInputs = [ doxygen ];
+ 
+   passthru = {
+     majorVersion = "2";
+-    minorVersion = "9";
++    minorVersion = "10";
+   };
+ 
+-  meta = {
++  meta = with stdenv.lib; {
+     description = "Client library for MPD (music player daemon)";
+-    homepage = http://mpd.wikia.com/wiki/Music_Player_Daemon_Wiki;
+-    license = stdenv.lib.licenses.gpl2;
+-    platforms = with stdenv.lib.platforms; unix;
+-    maintainers = [ stdenv.lib.maintainers.mornfall ];
++    homepage = http://www.musicpd.org/libs/libmpdclient/;
++    license = licenses.gpl2;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ mornfall emery ];
+   };
+ }
