@@ -1,19 +1,238 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "John Wiegley" <johnw@newartisans.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Add support for building on Mac OS X 10.10 (Yosemite)
-Date: Thu, 08 Jan 2015 21:09:14 +0000
-Message-ID: <5648@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] Add support for building on Mac OS X 10.10 (Yosemite)
+Date: Thu, 08 Jan 2015 21:09:15 +0000
+Message-ID: <5648.patch.3616a74c9251@nixpkgs.nixlore.dev>
+In-Reply-To: <5648@nixpkgs.nixlore.dev>
+References: <5648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5648/commits/3616a74c9251f7ee8001d86f6aee43223fe83e2e
 X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These changes are unfortunately rather numerous, but they are nearly all of the remaining fixes necessary to enable building on both 10.9 and 10.10 (I have tested building several hundred packages on both platforms).  Please review as much as you are able to, as it's possible that unintentional and unnecessary changes may have made it past my review.
-
-Pinging @peti @shlevy @edolstra @joelteon @gridaphobe @copumpkin.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/5648
-base-commit: 597393052c60769f17a7d820f6d8f958ad7083e0
+ .../applications/editors/vim/configurable.nix |    4 +-
+ pkgs/applications/editors/vim/macvim.nix      |    2 +-
+ pkgs/applications/editors/vim/qvim.nix        |    4 +-
+ .../browsers/firefox-bin/generate_nix.rb      |  219 +
+ .../networking/browsers/firefox/13.0.nix      |  188 +
+ .../thunderbird-bin/generate_nix.rb           |  213 +
+ pkgs/build-support/clang-wrapper/add-flags    |   24 +
+ pkgs/build-support/clang-wrapper/builder.sh   |  150 +
+ .../clang-wrapper/clang-wrapper.sh            |  158 +
+ pkgs/build-support/clang-wrapper/default.nix  |   88 +
+ .../build-support/clang-wrapper/setup-hook.sh |   36 +
+ .../gnome-3/3.12/core/vte/default.nix         |    2 +
+ pkgs/development/compilers/gcc/3.3/builder.sh |   86 +
+ pkgs/development/compilers/julia/0.3.0.nix    |  157 +
+ .../compilers/julia/git-20131013.nix          |  140 +
+ .../compilers/llvm/3.5/clang-purity.patch     |   22 +
+ .../llvm/3.5/clang-separate-build.patch       |    8 +
+ pkgs/development/compilers/llvm/3.5/clang.nix |   41 +
+ .../compilers/llvm/3.5/default.nix            |   37 +
+ .../compilers/llvm/3.5/dragonegg.nix          |   34 +
+ pkgs/development/compilers/llvm/3.5/lld.nix   |   31 +
+ pkgs/development/compilers/llvm/3.5/lldb.nix  |   44 +
+ .../llvm/3.5/llvm-separate-build.patch        |   12 +
+ pkgs/development/compilers/llvm/3.5/llvm.nix  |   70 +
+ .../llvm/3.5/polly-separate-build.patch       |   12 +
+ pkgs/development/compilers/llvm/3.5/polly.nix |   27 +
+ .../interpreters/perl/5.14/default.nix        |   64 +
+ pkgs/development/libraries/apr/default.nix    |    2 +-
+ .../apr/is-this-a-compiler-bug.patch          |   17 +
+ pkgs/development/libraries/boost/1.55.nix     |    3 +
+ .../libraries/boost/clang-math-2.patch        |   45 +
+ .../libraries/boost/clang-math.patch          |   65 +
+ pkgs/development/libraries/boost/generic.nix  |    3 +-
+ .../libraries/clucene-core/2.x.nix            |    2 +-
+ .../libraries/clucene-core/fix-darwin.patch   |   75 +
+ pkgs/development/libraries/db/generic.nix     |    4 +
+ pkgs/development/libraries/glib/default.nix   |    5 -
+ pkgs/development/libraries/gmp/5.1.x.nix      |    2 +
+ .../libraries/gmp/need-size-t.patch           |   18 +
+ pkgs/development/libraries/libc++/default.nix |   21 +-
+ .../libraries/libc++abi/default.nix           |   54 +-
+ .../libraries/libsodium/default.nix           |    2 +-
+ .../libraries/libtoxcore/default.nix          |    2 +-
+ .../libraries/libunwind/native.nix            |   17 +
+ .../libraries/libxml2/setup-hook.sh           |   27 +
+ .../libraries/pango/yosemite.patch            |   59 +
+ pkgs/development/libraries/pcre/default.nix   |    6 +-
+ .../development/libraries/poppler/default.nix |    4 +-
+ pkgs/development/libraries/qt-5/qt-5.3.nix    |  165 +
+ .../tools/build-managers/cmake/default.nix    |    6 +-
+ .../development/tools/parsing/flex/2.5.39.nix |    5 +-
+ pkgs/development/tools/tradcpp/default.nix    |   20 +
+ .../tools/tradcpp/tradcpp-configure.patch     | 3771 +++++++++++++++++
+ pkgs/os-specific/darwin/adv_cmds/ps.nix       |   35 +
+ .../darwin/bootstrap-cmds/default.nix         |   46 +
+ .../darwin/cctools-port/default.nix           |   64 -
+ .../cctools-port/ld-ignore-rpath-link.patch   |   16 -
+ .../cctools-port/ld-rpath-nonfinal.patch      |   31 -
+ pkgs/os-specific/darwin/cctools/darwin.patch  |  122 +
+ .../darwin/cctools/ld-ignore-rpath-link.patch |   16 +
+ .../darwin/cctools/ld-rpath-nonfinal.patch    |   31 +
+ pkgs/os-specific/darwin/cctools/port.nix      |   83 +
+ .../darwin/command-line-tools/default.nix     |   66 +-
+ pkgs/os-specific/darwin/libc/default.nix      |   40 +
+ pkgs/os-specific/darwin/libc/fileport.patch   |   38 +
+ .../x11/xorg/darwin-imake-setup-hook.sh       |    1 +
+ pkgs/servers/x11/xorg/fix-clang.patch         |   11 +
+ pkgs/servers/x11/xorg/imake.patch             |   18 -
+ pkgs/servers/x11/xorg/overrides.nix           |   10 +-
+ pkgs/stdenv/darwin/default.nix                |  163 +-
+ pkgs/stdenv/darwin/make-bootstrap-tools.nix   |   93 +
+ pkgs/stdenv/darwin/trivialBootstrap.sh        |   66 +
+ pkgs/stdenv/default.nix                       |   23 +-
+ pkgs/tools/networking/cjdns/Werror.patch      |   12 +
+ pkgs/tools/networking/snx/default.nix         |   37 +
+ pkgs/tools/networking/wget/default.nix        |    3 +
+ .../security/gnupg/libcommon-darwin.patch     |   12 +
+ pkgs/tools/text/sgml/opensp/xnew.patch        |   12 +
+ pkgs/top-level/all-packages.nix               |  179 +-
+ pkgs/top-level/python-packages-generated.nix  |    7 +-
+ pkgs/top-level/python-packages.json           |    8 +-
+ pkgs/top-level/python-packages.nix            |   36 +-
+ 82 files changed, 7116 insertions(+), 436 deletions(-)
+ create mode 100644 pkgs/applications/networking/browsers/firefox-bin/generate_nix.rb
+ create mode 100644 pkgs/applications/networking/browsers/firefox/13.0.nix
+ create mode 100644 pkgs/applications/networking/mailreaders/thunderbird-bin/generate_nix.rb
+ create mode 100644 pkgs/build-support/clang-wrapper/add-flags
+ create mode 100644 pkgs/build-support/clang-wrapper/builder.sh
+ create mode 100644 pkgs/build-support/clang-wrapper/clang-wrapper.sh
+ create mode 100644 pkgs/build-support/clang-wrapper/default.nix
+ create mode 100644 pkgs/build-support/clang-wrapper/setup-hook.sh
+ create mode 100644 pkgs/development/compilers/gcc/3.3/builder.sh
+ create mode 100644 pkgs/development/compilers/julia/0.3.0.nix
+ create mode 100644 pkgs/development/compilers/julia/git-20131013.nix
+ create mode 100644 pkgs/development/compilers/llvm/3.5/clang-purity.patch
+ create mode 100644 pkgs/development/compilers/llvm/3.5/clang-separate-build.patch
+ create mode 100644 pkgs/development/compilers/llvm/3.5/clang.nix
+ create mode 100644 pkgs/development/compilers/llvm/3.5/default.nix
+ create mode 100644 pkgs/development/compilers/llvm/3.5/dragonegg.nix
+ create mode 100644 pkgs/development/compilers/llvm/3.5/lld.nix
+ create mode 100644 pkgs/development/compilers/llvm/3.5/lldb.nix
+ create mode 100644 pkgs/development/compilers/llvm/3.5/llvm-separate-build.patch
+ create mode 100644 pkgs/development/compilers/llvm/3.5/llvm.nix
+ create mode 100644 pkgs/development/compilers/llvm/3.5/polly-separate-build.patch
+ create mode 100644 pkgs/development/compilers/llvm/3.5/polly.nix
+ create mode 100644 pkgs/development/interpreters/perl/5.14/default.nix
+ create mode 100644 pkgs/development/libraries/apr/is-this-a-compiler-bug.patch
+ create mode 100644 pkgs/development/libraries/boost/clang-math-2.patch
+ create mode 100644 pkgs/development/libraries/boost/clang-math.patch
+ create mode 100644 pkgs/development/libraries/clucene-core/fix-darwin.patch
+ create mode 100644 pkgs/development/libraries/gmp/need-size-t.patch
+ create mode 100644 pkgs/development/libraries/libunwind/native.nix
+ create mode 100644 pkgs/development/libraries/libxml2/setup-hook.sh
+ create mode 100644 pkgs/development/libraries/pango/yosemite.patch
+ create mode 100644 pkgs/development/libraries/qt-5/qt-5.3.nix
+ create mode 100644 pkgs/development/tools/tradcpp/default.nix
+ create mode 100644 pkgs/development/tools/tradcpp/tradcpp-configure.patch
+ create mode 100644 pkgs/os-specific/darwin/adv_cmds/ps.nix
+ create mode 100644 pkgs/os-specific/darwin/bootstrap-cmds/default.nix
+ delete mode 100644 pkgs/os-specific/darwin/cctools-port/default.nix
+ delete mode 100644 pkgs/os-specific/darwin/cctools-port/ld-ignore-rpath-link.patch
+ delete mode 100644 pkgs/os-specific/darwin/cctools-port/ld-rpath-nonfinal.patch
+ create mode 100644 pkgs/os-specific/darwin/cctools/darwin.patch
+ create mode 100644 pkgs/os-specific/darwin/cctools/ld-ignore-rpath-link.patch
+ create mode 100644 pkgs/os-specific/darwin/cctools/ld-rpath-nonfinal.patch
+ create mode 100644 pkgs/os-specific/darwin/cctools/port.nix
+ create mode 100644 pkgs/os-specific/darwin/libc/default.nix
+ create mode 100644 pkgs/os-specific/darwin/libc/fileport.patch
+ create mode 100644 pkgs/servers/x11/xorg/darwin-imake-setup-hook.sh
+ create mode 100644 pkgs/servers/x11/xorg/fix-clang.patch
+ create mode 100644 pkgs/stdenv/darwin/make-bootstrap-tools.nix
+ create mode 100644 pkgs/stdenv/darwin/trivialBootstrap.sh
+ create mode 100644 pkgs/tools/networking/cjdns/Werror.patch
+ create mode 100644 pkgs/tools/networking/snx/default.nix
+ create mode 100644 pkgs/tools/security/gnupg/libcommon-darwin.patch
+ create mode 100644 pkgs/tools/text/sgml/opensp/xnew.patch
+
+[nixlore: this patch is 291840 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/applications/editors/vim/configurable.nix b/pkgs/applications/editors/vim/configurable.nix
+diff --git a/pkgs/applications/editors/vim/macvim.nix b/pkgs/applications/editors/vim/macvim.nix
+diff --git a/pkgs/applications/editors/vim/qvim.nix b/pkgs/applications/editors/vim/qvim.nix
+diff --git a/pkgs/applications/networking/browsers/firefox-bin/generate_nix.rb b/pkgs/applications/networking/browsers/firefox-bin/generate_nix.rb
+diff --git a/pkgs/applications/networking/browsers/firefox/13.0.nix b/pkgs/applications/networking/browsers/firefox/13.0.nix
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird-bin/generate_nix.rb b/pkgs/applications/networking/mailreaders/thunderbird-bin/generate_nix.rb
+diff --git a/pkgs/build-support/clang-wrapper/add-flags b/pkgs/build-support/clang-wrapper/add-flags
+diff --git a/pkgs/build-support/clang-wrapper/builder.sh b/pkgs/build-support/clang-wrapper/builder.sh
+diff --git a/pkgs/build-support/clang-wrapper/clang-wrapper.sh b/pkgs/build-support/clang-wrapper/clang-wrapper.sh
+diff --git a/pkgs/build-support/clang-wrapper/default.nix b/pkgs/build-support/clang-wrapper/default.nix
+diff --git a/pkgs/build-support/clang-wrapper/setup-hook.sh b/pkgs/build-support/clang-wrapper/setup-hook.sh
+diff --git a/pkgs/desktops/gnome-3/3.12/core/vte/default.nix b/pkgs/desktops/gnome-3/3.12/core/vte/default.nix
+diff --git a/pkgs/development/compilers/gcc/3.3/builder.sh b/pkgs/development/compilers/gcc/3.3/builder.sh
+diff --git a/pkgs/development/compilers/julia/0.3.0.nix b/pkgs/development/compilers/julia/0.3.0.nix
+diff --git a/pkgs/development/compilers/julia/git-20131013.nix b/pkgs/development/compilers/julia/git-20131013.nix
+diff --git a/pkgs/development/compilers/llvm/3.5/clang-purity.patch b/pkgs/development/compilers/llvm/3.5/clang-purity.patch
+diff --git a/pkgs/development/compilers/llvm/3.5/clang-separate-build.patch b/pkgs/development/compilers/llvm/3.5/clang-separate-build.patch
+diff --git a/pkgs/development/compilers/llvm/3.5/clang.nix b/pkgs/development/compilers/llvm/3.5/clang.nix
+diff --git a/pkgs/development/compilers/llvm/3.5/default.nix b/pkgs/development/compilers/llvm/3.5/default.nix
+diff --git a/pkgs/development/compilers/llvm/3.5/dragonegg.nix b/pkgs/development/compilers/llvm/3.5/dragonegg.nix
+diff --git a/pkgs/development/compilers/llvm/3.5/lld.nix b/pkgs/development/compilers/llvm/3.5/lld.nix
+diff --git a/pkgs/development/compilers/llvm/3.5/lldb.nix b/pkgs/development/compilers/llvm/3.5/lldb.nix
+diff --git a/pkgs/development/compilers/llvm/3.5/llvm-separate-build.patch b/pkgs/development/compilers/llvm/3.5/llvm-separate-build.patch
+diff --git a/pkgs/development/compilers/llvm/3.5/llvm.nix b/pkgs/development/compilers/llvm/3.5/llvm.nix
+diff --git a/pkgs/development/compilers/llvm/3.5/polly-separate-build.patch b/pkgs/development/compilers/llvm/3.5/polly-separate-build.patch
+diff --git a/pkgs/development/compilers/llvm/3.5/polly.nix b/pkgs/development/compilers/llvm/3.5/polly.nix
+diff --git a/pkgs/development/interpreters/perl/5.14/default.nix b/pkgs/development/interpreters/perl/5.14/default.nix
+diff --git a/pkgs/development/libraries/apr/default.nix b/pkgs/development/libraries/apr/default.nix
+diff --git a/pkgs/development/libraries/apr/is-this-a-compiler-bug.patch b/pkgs/development/libraries/apr/is-this-a-compiler-bug.patch
+diff --git a/pkgs/development/libraries/boost/1.55.nix b/pkgs/development/libraries/boost/1.55.nix
+diff --git a/pkgs/development/libraries/boost/clang-math-2.patch b/pkgs/development/libraries/boost/clang-math-2.patch
+diff --git a/pkgs/development/libraries/boost/clang-math.patch b/pkgs/development/libraries/boost/clang-math.patch
+diff --git a/pkgs/development/libraries/boost/generic.nix b/pkgs/development/libraries/boost/generic.nix
+diff --git a/pkgs/development/libraries/clucene-core/2.x.nix b/pkgs/development/libraries/clucene-core/2.x.nix
+diff --git a/pkgs/development/libraries/clucene-core/fix-darwin.patch b/pkgs/development/libraries/clucene-core/fix-darwin.patch
+diff --git a/pkgs/development/libraries/db/generic.nix b/pkgs/development/libraries/db/generic.nix
+diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
+diff --git a/pkgs/development/libraries/gmp/5.1.x.nix b/pkgs/development/libraries/gmp/5.1.x.nix
+diff --git a/pkgs/development/libraries/gmp/need-size-t.patch b/pkgs/development/libraries/gmp/need-size-t.patch
+diff --git a/pkgs/development/libraries/libc++/default.nix b/pkgs/development/libraries/libc++/default.nix
+diff --git a/pkgs/development/libraries/libc++abi/default.nix b/pkgs/development/libraries/libc++abi/default.nix
+diff --git a/pkgs/development/libraries/libsodium/default.nix b/pkgs/development/libraries/libsodium/default.nix
+diff --git a/pkgs/development/libraries/libtoxcore/default.nix b/pkgs/development/libraries/libtoxcore/default.nix
+diff --git a/pkgs/development/libraries/libunwind/native.nix b/pkgs/development/libraries/libunwind/native.nix
+diff --git a/pkgs/development/libraries/libxml2/setup-hook.sh b/pkgs/development/libraries/libxml2/setup-hook.sh
+diff --git a/pkgs/development/libraries/pango/yosemite.patch b/pkgs/development/libraries/pango/yosemite.patch
+diff --git a/pkgs/development/libraries/pcre/default.nix b/pkgs/development/libraries/pcre/default.nix
+diff --git a/pkgs/development/libraries/poppler/default.nix b/pkgs/development/libraries/poppler/default.nix
+diff --git a/pkgs/development/libraries/qt-5/qt-5.3.nix b/pkgs/development/libraries/qt-5/qt-5.3.nix
+diff --git a/pkgs/development/tools/build-managers/cmake/default.nix b/pkgs/development/tools/build-managers/cmake/default.nix
+diff --git a/pkgs/development/tools/parsing/flex/2.5.39.nix b/pkgs/development/tools/parsing/flex/2.5.39.nix
+diff --git a/pkgs/development/tools/tradcpp/default.nix b/pkgs/development/tools/tradcpp/default.nix
+diff --git a/pkgs/development/tools/tradcpp/tradcpp-configure.patch b/pkgs/development/tools/tradcpp/tradcpp-configure.patch
+diff --git a/pkgs/os-specific/darwin/adv_cmds/ps.nix b/pkgs/os-specific/darwin/adv_cmds/ps.nix
+diff --git a/pkgs/os-specific/darwin/bootstrap-cmds/default.nix b/pkgs/os-specific/darwin/bootstrap-cmds/default.nix
+diff --git a/pkgs/os-specific/darwin/cctools-port/default.nix b/pkgs/os-specific/darwin/cctools-port/default.nix
+diff --git a/pkgs/os-specific/darwin/cctools-port/ld-ignore-rpath-link.patch b/pkgs/os-specific/darwin/cctools-port/ld-ignore-rpath-link.patch
+diff --git a/pkgs/os-specific/darwin/cctools-port/ld-rpath-nonfinal.patch b/pkgs/os-specific/darwin/cctools-port/ld-rpath-nonfinal.patch
+diff --git a/pkgs/os-specific/darwin/cctools/darwin.patch b/pkgs/os-specific/darwin/cctools/darwin.patch
+diff --git a/pkgs/os-specific/darwin/cctools/ld-ignore-rpath-link.patch b/pkgs/os-specific/darwin/cctools/ld-ignore-rpath-link.patch
+diff --git a/pkgs/os-specific/darwin/cctools/ld-rpath-nonfinal.patch b/pkgs/os-specific/darwin/cctools/ld-rpath-nonfinal.patch
+diff --git a/pkgs/os-specific/darwin/cctools/port.nix b/pkgs/os-specific/darwin/cctools/port.nix
+diff --git a/pkgs/os-specific/darwin/command-line-tools/default.nix b/pkgs/os-specific/darwin/command-line-tools/default.nix
+diff --git a/pkgs/os-specific/darwin/libc/default.nix b/pkgs/os-specific/darwin/libc/default.nix
+diff --git a/pkgs/os-specific/darwin/libc/fileport.patch b/pkgs/os-specific/darwin/libc/fileport.patch
+diff --git a/pkgs/servers/x11/xorg/darwin-imake-setup-hook.sh b/pkgs/servers/x11/xorg/darwin-imake-setup-hook.sh
+diff --git a/pkgs/servers/x11/xorg/fix-clang.patch b/pkgs/servers/x11/xorg/fix-clang.patch
+diff --git a/pkgs/servers/x11/xorg/imake.patch b/pkgs/servers/x11/xorg/imake.patch
+diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+diff --git a/pkgs/stdenv/darwin/make-bootstrap-tools.nix b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
+diff --git a/pkgs/stdenv/darwin/trivialBootstrap.sh b/pkgs/stdenv/darwin/trivialBootstrap.sh
+diff --git a/pkgs/stdenv/default.nix b/pkgs/stdenv/default.nix
+diff --git a/pkgs/tools/networking/cjdns/Werror.patch b/pkgs/tools/networking/cjdns/Werror.patch
+diff --git a/pkgs/tools/networking/snx/default.nix b/pkgs/tools/networking/snx/default.nix
+diff --git a/pkgs/tools/networking/wget/default.nix b/pkgs/tools/networking/wget/default.nix
+diff --git a/pkgs/tools/security/gnupg/libcommon-darwin.patch b/pkgs/tools/security/gnupg/libcommon-darwin.patch
+diff --git a/pkgs/tools/text/sgml/opensp/xnew.patch b/pkgs/tools/text/sgml/opensp/xnew.patch
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+diff --git a/pkgs/top-level/python-packages-generated.nix b/pkgs/top-level/python-packages-generated.nix
+diff --git a/pkgs/top-level/python-packages.json b/pkgs/top-level/python-packages.json
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/3616a74c9251f7ee8001d86f6aee43223fe83e2e.patch
