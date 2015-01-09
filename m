@@ -1,58 +1,17 @@
-From: "Kris Jenkins" <krisajenkins@gmail.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Correcting some non-camel-cased haskell-packages entries.
-Date: Fri, 09 Jan 2015 13:07:28 +0000
-Message-ID: <5662.patch.63951837e745@nixpkgs.nixlore.dev>
-In-Reply-To: <5662@nixpkgs.nixlore.dev>
-References: <5662@nixpkgs.nixlore.dev>
+Subject: Re: Use a newer transformers/mtl than the one bundled with GHC
+Date: Fri, 09 Jan 2015 13:12:39 +0000
+Message-ID: <5649.c69332295@nixpkgs.nixlore.dev>
+In-Reply-To: <5649@nixpkgs.nixlore.dev>
+References: <5649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5662/commits/63951837e7451e4734278615ed7471250e727ceb
-X-GitHub-Login: krisajenkins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5649#issuecomment-69332295
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/haskell-packages.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+`transformers` is a core package of GHC, and other GHC core packages are linked to it. This means that you cannot compile any non-trivial binary with a version of transformers other than the one shipped with GHC, because if you do, you end up pulling in two distinct versions of transformers into the same binary. The `ghc` refers to practically every other core package, for example, and almost all test suites need that library these days to run `doctest` and the like.
 
-diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index 444778ab53a5..1a3519e85ae6 100644
---- a/pkgs/top-level/haskell-packages.nix
-+++ b/pkgs/top-level/haskell-packages.nix
-@@ -570,7 +570,7 @@ self : let callPackage = x : y : modifyPrio (newScope self x y); in
- 
-   csv = callPackage ../development/libraries/haskell/csv {};
- 
--  csv-conduit = callPackage ../development/libraries/haskell/csv-conduit {};
-+  csvConduit = callPackage ../development/libraries/haskell/csv-conduit {};
- 
-   cssText = callPackage ../development/libraries/haskell/css-text {};
- 
-@@ -2161,7 +2161,7 @@ self : let callPackage = x : y : modifyPrio (newScope self x y); in
- 
-   reserve = callPackage ../development/libraries/haskell/reserve {};
- 
--  reverse-apply = callPackage ../development/libraries/haskell/reverse-apply {};
-+  reverseApply = callPackage ../development/libraries/haskell/reverse-apply {};
- 
-   rvar = callPackage ../development/libraries/haskell/rvar {};
- 
-@@ -2316,7 +2316,7 @@ self : let callPackage = x : y : modifyPrio (newScope self x y); in
- 
-   shelly = callPackage ../development/libraries/haskell/shelly {};
- 
--  shell-conduit = callPackage ../development/libraries/haskell/shell-conduit {};
-+  shellConduit = callPackage ../development/libraries/haskell/shell-conduit {};
- 
-   simpleConduit = callPackage ../development/libraries/haskell/simple-conduit {};
- 
-@@ -3104,7 +3104,7 @@ self : let callPackage = x : y : modifyPrio (newScope self x y); in
- 
-   idris = callPackage ../development/compilers/idris/wrapper.nix {};
- 
--  nc-indicators = callPackage ../applications/misc/nc-indicators {};
-+  ncIndicators = callPackage ../applications/misc/nc-indicators {};
- 
-   sloane = callPackage ../applications/science/math/sloane {};
- 
+Note that this is not a Nix-specific issue. You'll have the exact same problem if you're compiling with `cabal-install`. Everyone has that problem, and the people who publish packages that require mtl 2.2.x these days publish software that no released Haskell compiler can reliably compile (until 7.10.x)  comes out.
