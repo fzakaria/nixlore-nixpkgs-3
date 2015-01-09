@@ -1,15 +1,17 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "krisajenkins" <krisajenkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Run patchShebangs function also in patchPhase
-Date: Thu, 08 Jan 2015 10:07:00 +0000
-Message-ID: <5368.c69159273@nixpkgs.nixlore.dev>
-In-Reply-To: <5368@nixpkgs.nixlore.dev>
-References: <5368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell: add csv-conduit, packdeps
+Date: Fri, 09 Jan 2015 09:24:58 +0000
+Message-ID: <5402.c69311129@nixpkgs.nixlore.dev>
+In-Reply-To: <5402@nixpkgs.nixlore.dev>
+References: <5402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5368#issuecomment-69159273
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5402#issuecomment-69311129
+X-GitHub-Login: krisajenkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disable preconfigure shebang patching for every derivation that has `allowedReferences`
+Isn't this incorrectly named in `pkgs/top-level/haskell-packages.nix`? I have a project that depends on `csv-conduit`, and according to `cabal2nix` the nix entry should be camel-cased - `csvConduit`.
+
+(I can sumbit a PR if it's wanted. But I'm a nix n00b, so I thought I'd confirm first...)
