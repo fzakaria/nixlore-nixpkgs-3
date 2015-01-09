@@ -1,20 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: kgpg segfaults when clicking on "Configure KGpg..." in the menu
-Date: Fri, 09 Jan 2015 14:21:35 +0000
-Message-ID: <5664@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dnscrypt-proxy service: update AppArmor profile
+Date: Fri, 09 Jan 2015 14:22:35 +0000
+Message-ID: <5665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5664
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5665
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi.
-
-I had this issue with a fresh nixos installation. I reported the [issue upstream](https://bugs.kde.org/show_bug.cgi?id=342634), it was marked as duplicate of a already solved issue. My solution was to add the unstable channel and install kgpg from there, which solved the whole issue.
-
-I'd like to back-port the `nixos-unstable` version of `kgpg` to the `nixos-14.12` branch, but I don't know how, as I'm a newbie here. If you guys would guide me, I'd love to do it, though!
+Fix the profile path clause and add (currently unused) network rules.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/5664
+GitHub: https://github.com/NixOS/nixpkgs/pull/5665
+base-commit: 90b8267e7ba4f5268e0bd0ff47701a6abddd21f6
