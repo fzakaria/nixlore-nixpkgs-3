@@ -1,15 +1,15 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "nckx" <nckx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add support for building on Mac OS X 10.10 (Yosemite)
-Date: Fri, 09 Jan 2015 02:47:36 +0000
-Message-ID: <5648.closed.1420771656@nixpkgs.nixlore.dev>
-In-Reply-To: <5648@nixpkgs.nixlore.dev>
-References: <5648@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add mp3fs: FUSE FS that transparently transcodes to MP3
+Date: Fri, 09 Jan 2015 03:55:34 +0000
+Message-ID: <5653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5648
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5653
+X-GitHub-Login: nckx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5653
+base-commit: 9438fa4d3f61617905210de51090400d6e4eed6e
