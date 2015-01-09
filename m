@@ -1,15 +1,19 @@
-From: "aaronlevin" <aaronlevin@users.noreply.github.com>
+From: "gridaphobe" <gridaphobe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Bump version of vinyl to 0.5
-Date: Fri, 09 Jan 2015 19:07:58 +0000
-Message-ID: <5671.c69382380@nixpkgs.nixlore.dev>
-In-Reply-To: <5671@nixpkgs.nixlore.dev>
-References: <5671@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] rename gcc-wrapper to cc-wrapper and make compatible with clang
+Date: Fri, 09 Jan 2015 19:28:00 +0000
+Message-ID: <5676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5671#issuecomment-69382380
-X-GitHub-Login: aaronlevin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5676
+X-GitHub-Login: gridaphobe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hmmm. not quite sure why this is failing.
+This is from the darwin-stdenv branch and should be the minimum changes required to make our stdenv usable with the unified cc-wrapper.
+
+/cc @shlevy @jwiegley @joelteon @copumpkin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5676
+base-commit: e38c351f2b06f866537a3d584d1f9b95bdf25a0e
