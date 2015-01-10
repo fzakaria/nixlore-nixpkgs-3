@@ -1,62 +1,43 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] virt-viewer: fix SPICE support
-Date: Sat, 10 Jan 2015 15:15:04 +0000
-Message-ID: <5690.patch.b43e2c752bea@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] nixos/virtualbox: Fix warning on enableHardening.
+Date: Sat, 10 Jan 2015 15:15:05 +0000
+Message-ID: <5690.patch.40e3672258f0@nixpkgs.nixlore.dev>
 In-Reply-To: <5690@nixpkgs.nixlore.dev>
 References: <5690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5690/commits/b43e2c752bea27e29c6716c954bdaa3288f061ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5690/commits/40e3672258f0839ba3f4e49eaf2195318ca9bffe
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Add missing dependency on 'spice_protocol'
+The warning was displayed whenever services.virtualboxHost.enable was
+true, but if people were to enable hardening, they'd still get that
+annoying message.
 
-* Fix new build error which came now that ./configure enables SPICE support:
-
-  building virt-viewer
-    CCLD     virt-viewer
-  /nix/store/b8qhjrwf8sf9ggkjxqqav7f1m6w83bh0-binutils-2.23.1/bin/ld: cannot find -lgdbm
-  /nix/store/b8qhjrwf8sf9ggkjxqqav7f1m6w83bh0-binutils-2.23.1/bin/ld: cannot find -lcap
-  collect2: error: ld returned 1 exit status
-
-  Fix by adding gddbm and libcap as inputs. Yes, libcap is needed
-  _in addition_ to libcap_ng (I tested removing libcap_ng, it failed).
-
-Without this change, virt-viewer cannot be used with guests machines
-that uses SPICE.
-
-(cherry picked from commit 477bc035688ff32e5aa10cc145e65ffdc730a207)
+Signed-off-by: aszlig <aszlig@redmoonstudios.org>
+(cherry picked from commit e36bec661c2dae4c306867fa58faea833806af52)
 ---
- pkgs/applications/virtualization/virt-viewer/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ nixos/modules/programs/virtualbox-host.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/virt-viewer/default.nix b/pkgs/applications/virtualization/virt-viewer/default.nix
-index b49bd40136f3..af1bd6533a91 100644
---- a/pkgs/applications/virtualization/virt-viewer/default.nix
-+++ b/pkgs/applications/virtualization/virt-viewer/default.nix
-@@ -1,8 +1,11 @@
- { stdenv, fetchurl, pkgconfig, intltool, glib, libxml2, gtk3, gtkvnc, gmp
--, libgcrypt, gnupg, cyrus_sasl, spiceSupport ? true, spice_gtk, shared_mime_info
--, libvirt, libcap_ng, yajl
-+, libgcrypt, gnupg, cyrus_sasl, shared_mime_info, libvirt, libcap_ng, yajl
-+, spiceSupport ? true, spice_gtk ? null, spice_protocol ? null, libcap ? null, gdbm ? null
- }:
+diff --git a/nixos/modules/programs/virtualbox-host.nix b/nixos/modules/programs/virtualbox-host.nix
+index dd6fbad48689..c6abc9ddf894 100644
+--- a/nixos/modules/programs/virtualbox-host.nix
++++ b/nixos/modules/programs/virtualbox-host.nix
+@@ -54,12 +54,12 @@ in
+     boot.extraModulePackages = [ virtualbox ];
+     environment.systemPackages = [ virtualbox ];
  
-+assert spiceSupport ->
-+  spice_gtk != null && spice_protocol != null && libcap != null && gdbm != null;
-+
- with stdenv.lib;
+-    warnings = singleton (
++    warnings = mkIf (!cfg.enableHardening) (singleton (
+       "Hardening is currently disabled for VirtualBox, because of some " +
+       "issues in conjunction with host-only-interfaces. If you don't use " +
+       "hostonlyifs, it's strongly recommended to set " +
+       "`services.virtualboxHost.enableHardening = true'!"
+-    );
++    ));
  
- let sourceInfo = rec {
-@@ -24,7 +27,7 @@ stdenv.mkDerivation  {
-   buildInputs = [ 
-     pkgconfig intltool glib libxml2 gtk3 gtkvnc gmp libgcrypt gnupg cyrus_sasl
-     shared_mime_info libvirt libcap_ng yajl
--  ] ++ optional spiceSupport spice_gtk;
-+  ] ++ optionals spiceSupport [ spice_gtk spice_protocol libcap gdbm ];
- 
-   meta = {
-     description = "A viewer for remote virtual machines";
+     security.setuidOwners = let
+       mkVboxStub = program: {
