@@ -1,39 +1,30 @@
 From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] fix quake3 test
-Date: Sat, 10 Jan 2015 15:14:37 +0000
-Message-ID: <5690.patch.fde7e1286e42@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] add chromium test to the tested job
+Date: Sat, 10 Jan 2015 15:14:38 +0000
+Message-ID: <5690.patch.fa4e45f20cc7@nixpkgs.nixlore.dev>
 In-Reply-To: <5690@nixpkgs.nixlore.dev>
 References: <5690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5690/commits/fde7e1286e42a394328e56be36168942be94a578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5690/commits/fa4e45f20cc7049ed99fd81d96fc1f67b2a870f6
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/quake3.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/release-combined.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/tests/quake3.nix b/nixos/tests/quake3.nix
-index b16cb179982a..e0e6d6eaadbf 100644
---- a/nixos/tests/quake3.nix
-+++ b/nixos/tests/quake3.nix
-@@ -15,14 +15,14 @@ in
- rec {
-   name = "quake3";
+diff --git a/nixos/release-combined.nix b/nixos/release-combined.nix
+index e850c1f6cddb..f2f68a11a288 100644
+--- a/nixos/release-combined.nix
++++ b/nixos/release-combined.nix
+@@ -48,6 +48,7 @@ in rec {
+         (all nixos.ova)
  
--  makeCoverageReport = true;
-+  # TODO: lcov doesn't work atm
-+  #makeCoverageReport = true;
- 
-   client =
-     { config, pkgs, ... }:
- 
-     { imports = [ ./common/x11.nix ];
-       hardware.opengl.driSupport = true;
--      services.xserver.defaultDepth = pkgs.lib.mkOverride 0 16;
-       environment.systemPackages = [ pkgs.quake3demo ];
-       nixpkgs.config.packageOverrides = overrides;
-     };
+         #(all nixos.tests.containers)
++        (all nixos.tests.chromium)
+         (all nixos.tests.firefox)
+         (all nixos.tests.firewall)
+         (all nixos.tests.gnome3)
