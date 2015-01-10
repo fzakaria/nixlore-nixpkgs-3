@@ -1,51 +1,55 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] nixos/virtualbox: Disable hardening for now.
-Date: Sat, 10 Jan 2015 15:15:00 +0000
-Message-ID: <5690.patch.c141582aafe1@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] nixos/virtualbox/hostonlyif: Fix writing to /root.
+Date: Sat, 10 Jan 2015 15:15:01 +0000
+Message-ID: <5690.patch.0a5535ffd64d@nixpkgs.nixlore.dev>
 In-Reply-To: <5690@nixpkgs.nixlore.dev>
 References: <5690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5690/commits/c141582aafe1429a8d05f875cfb473492ab6acbe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5690/commits/0a5535ffd64d19bef319a6b439d3e195fe702d51
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should display a big fat warning that people can hardly miss until
-we have fixed the issues with the host-only-interfaces that persist when
-hardining is enabled.
+Creates unnecessary cruft in the root users home directory, which we
+really don't need. Except the log, but therefore we now cat the log to
+stderr and the private temporary directory is cleaned up afterwards.
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
-(cherry picked from commit 5d67b17901ff2c9a18647bd9453c6b0d4294b875)
+(cherry picked from commit d85fabd68cb0477f7bda4af8a528e27ed7914932)
 ---
- nixos/modules/programs/virtualbox-host.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ nixos/modules/programs/virtualbox-host.nix | 3 +++
+ nixos/tests/virtualbox.nix                 | 1 +
+ 2 files changed, 4 insertions(+)
 
 diff --git a/nixos/modules/programs/virtualbox-host.nix b/nixos/modules/programs/virtualbox-host.nix
-index 9b0446c1047c..f4c6b7587bda 100644
+index f4c6b7587bda..dd6fbad48689 100644
 --- a/nixos/modules/programs/virtualbox-host.nix
 +++ b/nixos/modules/programs/virtualbox-host.nix
-@@ -35,7 +35,7 @@ in
+@@ -97,10 +97,13 @@ in
+         path = [ virtualbox ];
+         serviceConfig.RemainAfterExit = true;
+         serviceConfig.Type = "oneshot";
++        serviceConfig.PrivateTmp = true;
++        environment.VBOX_USER_HOME = "/tmp";
+         script =
+           ''
+             if ! [ -e /sys/class/net/vboxnet0 ]; then
+               VBoxManage hostonlyif create
++              cat /tmp/VBoxSVC.log >&2
+             fi
+           '';
+         postStop =
+diff --git a/nixos/tests/virtualbox.nix b/nixos/tests/virtualbox.nix
+index f23f50a2f1c2..1c4765e15f1f 100644
+--- a/nixos/tests/virtualbox.nix
++++ b/nixos/tests/virtualbox.nix
+@@ -348,6 +348,7 @@ in {
  
-     enableHardening = mkOption {
-       type = types.bool;
--      default = true;
-+      default = false;
-       description = ''
-         Enable hardened VirtualBox, which ensures that only the binaries in the
-         system path get access to the devices exposed by the kernel modules
-@@ -54,6 +54,13 @@ in
-     boot.extraModulePackages = [ virtualbox ];
-     environment.systemPackages = [ virtualbox ];
+     subtest "privilege-escalation", sub {
+       $machine->fail("test -e '/root/VirtualBox VMs'");
++      $machine->fail("test -e '/root/.config/VirtualBox'");
+       $machine->succeed("test -e '/home/alice/VirtualBox VMs'");
+     };
  
-+    warnings = singleton (
-+      "Hardening is currently disabled for VirtualBox, because of some " +
-+      "issues in conjunction with host-only-interfaces. If you don't use " +
-+      "hostonlyifs, it's strongly recommended to set " +
-+      "`services.virtualboxHost.enableHardening = true'!"
-+    );
-+
-     security.setuidOwners = let
-       mkVboxStub = program: {
-         inherit program;
