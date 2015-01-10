@@ -1,17 +1,19 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "pmahoney" <pmahoney@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitcoin: avoid incompatible OpenSSL versions
-Date: Sat, 10 Jan 2015 21:22:07 +0000
-Message-ID: <5694.c69472507@nixpkgs.nixlore.dev>
-In-Reply-To: <5694@nixpkgs.nixlore.dev>
-References: <5694@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fswatch
+Date: Sat, 10 Jan 2015 21:31:30 +0000
+Message-ID: <5699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5694#issuecomment-69472507
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5699
+X-GitHub-Login: pmahoney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-May be better to apply:
-- https://github.com/bitcoin/bitcoin/commit/60c51f1c381bbd93c70cfdf41c6688609a7956fc
-- https://github.com/bitcoin/bitcoin/commit/b8e81b7ccd4490155e3345fc73346ff8c3a77524
+A cross-platform file change monitor with multiple backends
+
+fswatch requires gettext 0.19, but `nixpkgs.gettext` is 0.18; not sure if appropriate to bump that, so I added a separate derivation for 0.19.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5699
+base-commit: 0a80cf9e51e247507d431b78ada4511c434df374
