@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkOverridable: Use functors to allow overridable functions
-Date: Sat, 10 Jan 2015 07:44:36 +0000
-Message-ID: <5672.c69447512@nixpkgs.nixlore.dev>
-In-Reply-To: <5672@nixpkgs.nixlore.dev>
-References: <5672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Remove `rust=rustc` alias
+Date: Sat, 10 Jan 2015 07:49:26 +0000
+Message-ID: <5681.c69447610@nixpkgs.nixlore.dev>
+In-Reply-To: <5681@nixpkgs.nixlore.dev>
+References: <5681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5672#issuecomment-69447512
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5681#issuecomment-69447610
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome!
+I can fix the version. Was racer being developed against 0.12? No that 1.0-alpha is out I assume we will want to drop 0.12...
