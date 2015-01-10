@@ -1,35 +1,31 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] dolphin-emu-master: disable unsupported i686 platform
-Date: Sat, 10 Jan 2015 15:13:42 +0000
-Message-ID: <5690.patch.bdf161ed8d21@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] Set the channel for this release
+Date: Sat, 10 Jan 2015 15:13:43 +0000
+Message-ID: <5690.patch.4497f1e7f0a9@nixpkgs.nixlore.dev>
 In-Reply-To: <5690@nixpkgs.nixlore.dev>
 References: <5690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5690/commits/bdf161ed8d2129e7524aea6b57e9ca7f31353067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5690/commits/4497f1e7f0a9277fc6d5815db7178567bca972cf
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e815624b67b8e96ea217abadbdfb4b638707eb18)
-CC maintainer @MP2E.
 ---
- pkgs/misc/emulators/dolphin-emu/master.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ nixos/modules/misc/version.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/misc/emulators/dolphin-emu/master.nix b/pkgs/misc/emulators/dolphin-emu/master.nix
-index becf5e60db6c..1bb23911c86d 100644
---- a/pkgs/misc/emulators/dolphin-emu/master.nix
-+++ b/pkgs/misc/emulators/dolphin-emu/master.nix
-@@ -30,7 +30,9 @@ stdenv.mkDerivation rec {
-     homepage = http://dolphin-emu.org/;
-     description = "Gamecube/Wii/Triforce emulator for x86_64 and ARM";
-     license = stdenv.lib.licenses.gpl2;
--    platforms = stdenv.lib.platforms.linux;
-     maintainers = with stdenv.lib.maintainers; [ MP2E ];
-+    # x86_32 is an unsupported platform.
-+    # Enable generic build if you really want a JIT-less binary.
-+    platforms = [ "x86_64-linux" ];
-   };
- }
+diff --git a/nixos/modules/misc/version.nix b/nixos/modules/misc/version.nix
+index f4271cea853b..8ea6d8339dbf 100644
+--- a/nixos/modules/misc/version.nix
++++ b/nixos/modules/misc/version.nix
+@@ -33,7 +33,7 @@ with lib;
+     system.defaultChannel = mkOption {
+       internal = true;
+       type = types.str;
+-      default = https://nixos.org/channels/nixos-unstable;
++      default = https://nixos.org/channels/nixos-14.12;
+       description = "Default NixOS channel to which the root user is subscribed.";
+     };
+ 
