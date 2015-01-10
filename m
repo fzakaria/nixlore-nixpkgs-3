@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mumble: add pulseaudio support
-Date: Sat, 10 Jan 2015 20:49:21 +0000
-Message-ID: <5698.merged.1420922961@nixpkgs.nixlore.dev>
-In-Reply-To: <5698@nixpkgs.nixlore.dev>
-References: <5698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Remove `rust=rustc` alias
+Date: Sat, 10 Jan 2015 21:11:19 +0000
+Message-ID: <5681.c69472130@nixpkgs.nixlore.dev>
+In-Reply-To: <5681@nixpkgs.nixlore.dev>
+References: <5681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5698
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5681#issuecomment-69472130
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a80cf9e51e247507d431b78ada4511c434df374.
+Ah, hadn't the override in Rust's `callPackage` invocation. I have tested that racer evaluates to a valid derivation this time.
