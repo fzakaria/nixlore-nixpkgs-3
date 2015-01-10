@@ -1,31 +1,31 @@
-From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
+From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] libsepol: fix download url
-Date: Sat, 10 Jan 2015 15:14:42 +0000
-Message-ID: <5690.patch.24cba87e7f82@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] nix-exec: use nix stable
+Date: Sat, 10 Jan 2015 15:14:43 +0000
+Message-ID: <5690.patch.44da04f80d92@nixpkgs.nixlore.dev>
 In-Reply-To: <5690@nixpkgs.nixlore.dev>
 References: <5690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5690/commits/24cba87e7f8247eb4e68ad8c850c1b404a277f13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5690/commits/44da04f80d9253ffab588283ab3713e38f299de3
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit e82aed56f945f7412d011d05b0573f1d19c0e9d9)
 ---
- pkgs/os-specific/linux/libsepol/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/libsepol/default.nix b/pkgs/os-specific/linux/libsepol/default.nix
-index c469fe93493d..29b6d80445a5 100644
---- a/pkgs/os-specific/linux/libsepol/default.nix
-+++ b/pkgs/os-specific/linux/libsepol/default.nix
-@@ -4,7 +4,7 @@ stdenv.mkDerivation rec {
-   name = "libsepol-${version}";
-   version = "2.3";
-   se_release = "20140506";
--  se_url = "${meta.homepage}/releases";
-+  se_url = "https://raw.githubusercontent.com/wiki/SELinuxProject/selinux/files/releases";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 12188544af76..bf7afb4d704f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4026,7 +4026,6 @@ let
+   mujs = callPackage ../development/interpreters/mujs { };
  
-   src = fetchurl {
-     url = "${se_url}/${se_release}/libsepol-${version}.tar.gz";
+   nix-exec = callPackage ../development/interpreters/nix-exec {
+-    nix = nixUnstable;
+     git = gitMinimal;
+   };
+ 
