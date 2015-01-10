@@ -1,46 +1,42 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] cpio: fix CVE-2014-9112 by Fedora patch
-Date: Sat, 10 Jan 2015 15:13:52 +0000
-Message-ID: <5690.patch.3fb1e7ed7ce5@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] libyaml: fix CVE-2014-9130 by upstream patch
+Date: Sat, 10 Jan 2015 15:13:53 +0000
+Message-ID: <5690.patch.55d793f2fb12@nixpkgs.nixlore.dev>
 In-Reply-To: <5690@nixpkgs.nixlore.dev>
 References: <5690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5690/commits/3fb1e7ed7ce50efc84989d4d97e0faab7249c8fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5690/commits/55d793f2fb1237efad3b0eb9c79b17cda2621923
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 225ddcda9a4b6097f3c10ddac3b52aa7ca9a3f97)
+(cherry picked from commit c8a53923fca610ea56c98d58c891fd8161f6ac01)
 ---
- pkgs/tools/archivers/cpio/default.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libyaml/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/archivers/cpio/default.nix b/pkgs/tools/archivers/cpio/default.nix
-index 2f3a1b974878..0bfa81cb9478 100644
---- a/pkgs/tools/archivers/cpio/default.nix
-+++ b/pkgs/tools/archivers/cpio/default.nix
+diff --git a/pkgs/development/libraries/libyaml/default.nix b/pkgs/development/libraries/libyaml/default.nix
+index 33376cbdad3d..667298922ca8 100644
+--- a/pkgs/development/libraries/libyaml/default.nix
++++ b/pkgs/development/libraries/libyaml/default.nix
 @@ -1,4 +1,4 @@
--{stdenv, fetchurl}:
+-{ stdenv, fetchurl }:
 +{ stdenv, fetchurl, fetchpatch }:
- 
- stdenv.mkDerivation {
-   name = "cpio-2.11";
-@@ -8,7 +8,15 @@ stdenv.mkDerivation {
-     sha256 = "bb820bfd96e74fc6ce43104f06fe733178517e7f5d1cdee553773e8eff7d5bbd";
+ let
+   version = "0.1.6";
+ in
+@@ -10,6 +10,12 @@ stdenv.mkDerivation {
+     sha256 = "0j9731s5zjb8mjx7wzf6vh7bsqi38ay564x6s9nri2nh9cdrg9kx";
    };
  
--  patches = [ ./no-gets.patch ] ++ stdenv.lib.optional stdenv.isDarwin ./darwin-fix.patch;
-+  patches = [
-+    ./no-gets.patch
-+    (fetchpatch {
-+      name = "CVE-2014-9112.diff";
-+      url = "http://pkgs.fedoraproject.org/cgit/cpio.git/plain/cpio-2.11"
-+        + "-CVE-2014-9112.patch?h=f21&id=b475b4d6f31c95e073edc95c742a33a39ef4ec95";
-+      sha256 = "0c9yrysvpwbmiq7ph84dk6mv46hddiyvkgya1zsmj76n9ypb1b4i";
-+    })
-+  ] ++ stdenv.lib.optional stdenv.isDarwin ./darwin-fix.patch;
- 
-   meta = {
-     homepage = http://www.gnu.org/software/cpio/;
++  patches = [(fetchpatch {
++    name = "CVE-2014-9130.diff";
++    url = "http://bitbucket.org/xi/libyaml/commits/2b915675/raw/";
++    sha256 = "1vrkga2wk060wccg61c2mj5prcyv181qikgdfi1z4hz8ygmpvl04";
++  })];
++
+   meta = with stdenv.lib; {
+     homepage = http://pyyaml.org/;
+     description = "A YAML 1.1 parser and emitter written in C";
