@@ -1,110 +1,115 @@
 From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] lttng-modules: fix build on kernel 3.18
-Date: Sat, 10 Jan 2015 15:13:35 +0000
-Message-ID: <5690.patch.671efd23de0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] flexget: fix runtime dependencies
+Date: Sat, 10 Jan 2015 15:13:36 +0000
+Message-ID: <5690.patch.fbc784c22cc0@nixpkgs.nixlore.dev>
 In-Reply-To: <5690@nixpkgs.nixlore.dev>
 References: <5690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5690/commits/671efd23de0acc3262da7a98133e0c30fed940f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5690/commits/fbc784c22cc07d3a47ae3dc5c855e9027f84effd
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- ...f2643c40b57280796eaa4fe60ce4f678b6dc.patch | 71 +++++++++++++++++++
- .../linux/lttng-modules/default.nix           |  2 +-
- 2 files changed, 72 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/os-specific/linux/lttng-modules/6f0af2643c40b57280796eaa4fe60ce4f678b6dc.patch
+ pkgs/top-level/python-packages.nix | 45 +++++++++++++++++++++---------
+ 1 file changed, 32 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/lttng-modules/6f0af2643c40b57280796eaa4fe60ce4f678b6dc.patch b/pkgs/os-specific/linux/lttng-modules/6f0af2643c40b57280796eaa4fe60ce4f678b6dc.patch
-new file mode 100644
-index 000000000000..2c9cb9835d1c
---- /dev/null
-+++ b/pkgs/os-specific/linux/lttng-modules/6f0af2643c40b57280796eaa4fe60ce4f678b6dc.patch
-@@ -0,0 +1,71 @@
-+From 6f0af2643c40b57280796eaa4fe60ce4f678b6dc Mon Sep 17 00:00:00 2001
-+From: =?UTF-8?q?Andr=C3=A9=20Goddard=20Rosa?= <andre.goddard@gmail.com>
-+Date: Thu, 13 Nov 2014 21:33:02 -0800
-+Subject: [PATCH] Fix compilation on Linux kernel >= 3.18.0
-+MIME-Version: 1.0
-+Content-Type: text/plain; charset=UTF-8
-+Content-Transfer-Encoding: 8bit
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 55f36979ccaa..092362914884 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -428,13 +428,13 @@ let
+ 
+ 
+   apscheduler = buildPythonPackage rec {
+-    name = "APScheduler-2.1.2";
++    name = "APScheduler-3.0.1";
+ 
+-    propagatedBuildInputs = with self; [ futures tzlocal six pytest mock];
++    propagatedBuildInputs = with self; [ futures tzlocal six pytest mock sqlalchemy9 ];
+ 
+     src = pkgs.fetchurl {
+-      url = "https://pypi.python.org/packages/source/A/APScheduler/APScheduler-2.1.2.tar.gz";
+-      md5 = "6862959d460c16ef325d63e1fc3a6684";
++      url = "https://pypi.python.org/packages/source/A/APScheduler/${name}.tar.gz";
++      sha256 = "1dcyk58svhhd7flpq0fbyzcp0z3a1as4ddmdv1rxqvqng0sxhwaf";
+     };
+ 
+     meta = with pkgs.stdenv.lib; {
+@@ -2033,6 +2033,24 @@ let
+     };
+   });
+ 
++  # flexget requires 2.1
++  dateutil_2_1 = buildPythonPackage (rec {
++    name = "dateutil-2.1";
 +
-+Since kernel commit 8a9522d2fe compilation fails as kvm_age_page
-+tracepoint had its signature changed, so update it accordingly.
++    src = pkgs.fetchurl {
++      url = "http://pypi.python.org/packages/source/p/python-dateutil/python-${name}.tar.gz";
++      sha256 = "1vlx0lpsxjxz64pz87csx800cwfqznjyr2y7nk3vhmzhkwzyqi2c";
++    };
 +
-+Tested pointing to kernels:
-+    git reset --hard v3.17; make init/version.o
-+    git reset --hard v3.18-rc1; make init/version.o
++    propagatedBuildInputs = with self; [ self.six ];
 +
-+Signed-off-by: André Goddard Rosa <andre.goddard@gmail.com>
-+Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-+---
-+ instrumentation/events/lttng-module/kvm.h | 29 +++++++++++++++++++++++++++++
-+ 1 file changed, 29 insertions(+)
-+ mode change 100644 => 100755 instrumentation/events/lttng-module/kvm.h
++    meta = {
++      description = "Powerful extensions to the standard datetime module";
++      homepage = http://pypi.python.org/pypi/python-dateutil;
++      license = "BSD-style";
++    };
++  });
 +
-+diff --git a/instrumentation/events/lttng-module/kvm.h b/instrumentation/events/lttng-module/kvm.h
-+old mode 100644
-+new mode 100755
-+index c0d42e2..4f95095
-+--- a/instrumentation/events/lttng-module/kvm.h
-++++ b/instrumentation/events/lttng-module/kvm.h
-+@@ -232,6 +232,34 @@ LTTNG_TRACEPOINT_EVENT(kvm_fpu,
-+ 	TP_printk("%s", __print_symbolic(__entry->load, kvm_fpu_load_symbol))
-+ )
-+ 
-++#if (LINUX_VERSION_CODE >= KERNEL_VERSION(3,18,0))
-++
-++LTTNG_TRACEPOINT_EVENT(kvm_age_page,
-++	TP_PROTO(ulong gfn, int level, struct kvm_memory_slot *slot, int ref),
-++	TP_ARGS(gfn, level, slot, ref),
-++
-++	TP_STRUCT__entry(
-++		__field(        u64,    hva             )
-++		__field(        u64,    gfn             )
-++		__field(        u8,     level           )
-++		__field(        u8,     referenced      )
-++	),
-++
-++	TP_fast_assign(
-++		tp_assign(gfn, gfn)
-++		tp_assign(level, level)
-++		tp_assign(hva, ((gfn - slot->base_gfn) <<
-++			PAGE_SHIFT) + slot->userspace_addr)
-++		tp_assign(referenced, ref)
-++	),
-++
-++	TP_printk("hva %llx gfn %llx level %u %s",
-++		__entry->hva, __entry->gfn, __entry->level,
-++		__entry->referenced ? "YOUNG" : "OLD")
-++)
-++
-++#else
-++
-+ LTTNG_TRACEPOINT_EVENT(kvm_age_page,
-+ 	TP_PROTO(ulong hva, struct kvm_memory_slot *slot, int ref),
-+ 	TP_ARGS(hva, slot, ref),
-+@@ -254,6 +282,7 @@ LTTNG_TRACEPOINT_EVENT(kvm_age_page,
-+ 		  __entry->referenced ? "YOUNG" : "OLD")
-+ )
-+ #endif
-++#endif
-+ 
-+ #if (LINUX_VERSION_CODE >= KERNEL_VERSION(2,6,38))
-+ 
-diff --git a/pkgs/os-specific/linux/lttng-modules/default.nix b/pkgs/os-specific/linux/lttng-modules/default.nix
-index b41b6261b16f..871edf87b7a0 100644
---- a/pkgs/os-specific/linux/lttng-modules/default.nix
-+++ b/pkgs/os-specific/linux/lttng-modules/default.nix
-@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
+ 
+   decorator = buildPythonPackage rec {
+     name = "decorator-3.4.0";
+@@ -3975,21 +3993,22 @@ let
    };
  
-   # from upstream ML, should be in the next release
--  patches = [ ./build-fix.patch ];
-+  patches = [ ./build-fix.patch ./6f0af2643c40b57280796eaa4fe60ce4f678b6dc.patch ];
+   flexget = buildPythonPackage rec {
+-    version = "1.2.201";
++    version = "1.2.234";
+     name = "FlexGet-${version}";
+     disabled = isPy3k;
  
-   preConfigure = ''
-     export KERNELDIR="${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+     src = pkgs.fetchurl {
+       url = "https://pypi.python.org/packages/source/F/FlexGet/${name}.tar.gz";
+-      md5 = "e940845fc38ee602109a876455a02084";
++      md5 = "0897b6db25e8a28e809d131a8ad017e4";
+     };
+ 
++    doCheck = false;
++
+     buildInputs = with self; [ nose ];
+-    propagatedBuildInputs = with self; [ paver feedparser sqlalchemy pyyaml rpyc
++    propagatedBuildInputs = with self; [ paver feedparser sqlalchemy9 pyyaml rpyc
+ 	    beautifulsoup4 html5lib pyrss2gen pynzb progressbar jinja2 flask
+-	    cherrypy requests dateutil_1_5 jsonschema python_tvrage tmdb3
+-            guessit pathpy
+-        ]
++	    cherrypy requests dateutil_2_1 jsonschema python_tvrage tmdb3
++      guessit pathpy apscheduler ]
+ 	# enable deluge and transmission plugin support, if they're installed
+ 	++ stdenv.lib.optional (pkgs.config.pythonPackages.deluge or false)
+ 	    pythonpackages.deluge
+@@ -4462,17 +4481,17 @@ let
+   };
+ 
+   guessit = buildPythonPackage rec {
+-    version = "0.9.3";
++    version = "0.9.4";
+     name = "guessit-${version}";
+     disabled = isPy3k;
+ 
+     src = pkgs.fetchurl {
+       url = "http://pypi.python.org/packages/source/g/guessit/${name}.tar.gz";
+-      sha256 = "16kbxdz5zm3mfn739ynis04zw76x2gn1lz5d7vcwh8hzaj16yyk6";
++      sha256 = "068d3dmyk4v04p2zna0340lsdnpkm10gyza62apd9akgjh9rfs48";
+     };
+ 
+     propagatedBuildInputs = with self; [
+-      dateutil_1_5 requests stevedore babelfish pyyaml
++      dateutil_2_1 requests stevedore babelfish pyyaml
+     ];
+ 
+     # A unicode test fails
