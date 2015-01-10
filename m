@@ -1,15 +1,26 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kgpg segfaults when clicking on "Configure KGpg..." in the menu
-Date: Sat, 10 Jan 2015 10:12:12 +0000
-Message-ID: <5664.c69450786@nixpkgs.nixlore.dev>
-In-Reply-To: <5664@nixpkgs.nixlore.dev>
-References: <5664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs: added gimp development version
+Date: Sat, 10 Jan 2015 13:45:40 +0000
+Message-ID: <5647.c69456235@nixpkgs.nixlore.dev>
+In-Reply-To: <5647@nixpkgs.nixlore.dev>
+References: <5647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5664#issuecomment-69450786
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5647#issuecomment-69456235
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You mean to the nixos-14.12 channel? If so, this issue can be closed (I can test this if you want me to, and if you tell me how to - is removing the unstable channel enough?)
+@7c6f434c: I don't "insist on making nixpkgs less useful [...]" (hey, that sounded like a really loaded question!). I just think having git HEAD snapshots in addition to latest stable releases is a bad idea in general. If we disagree then that's OK. I just wanted to share my opinion.
+
+@flosse: Ok. I see. Maybe that can be solved by adding something extra to preConfigure?
+
+Btw, if this is going to be merged, please use a "git describe"-like version number (base-version '-' number-of-commits-since-base-version, e.g. 1.2.3-101), so that the relation to the stable release is obvious. I don't think we want to se this when querying packages:
+
+```
+package-1.2.3
+package-a53df89
+```
+
+Because there is no way of knowing what the 2nd package is, unless you have the git repo.
