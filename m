@@ -1,49 +1,50 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Massimo Zaniboni" <massimo.zaniboni@asterisell.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] virtualbox: Unbreak the nixos module.
-Date: Sat, 10 Jan 2015 15:14:07 +0000
-Message-ID: <5690.patch.c19ca69ac85d@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] redmine: use libc libciconv implementation on Linux.
+Date: Sat, 10 Jan 2015 15:14:08 +0000
+Message-ID: <5690.patch.a3ed55b99aab@nixpkgs.nixlore.dev>
 In-Reply-To: <5690@nixpkgs.nixlore.dev>
 References: <5690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5690/commits/c19ca69ac85dc59e51f6e4d8e85ed7038159ecbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5690/commits/a3ed55b99aab69257b79d178b96daa98566a7f25
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 65393ca8d3b959657e16e402a3db3ac8f1fdb6ed)
+(cherry picked from commit 32f9644943e8772b33a58a4f7105b3dc7f38723d)
 Signed-off-by: Domen Kožar <domen@dev.si>
 ---
- nixos/modules/programs/virtualbox-host.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/version-management/redmine/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/programs/virtualbox-host.nix b/nixos/modules/programs/virtualbox-host.nix
-index 45d5ec01d302..25f17e3c0607 100644
---- a/nixos/modules/programs/virtualbox-host.nix
-+++ b/nixos/modules/programs/virtualbox-host.nix
-@@ -16,7 +16,7 @@ in
-     };
-   };
+diff --git a/pkgs/applications/version-management/redmine/default.nix b/pkgs/applications/version-management/redmine/default.nix
+index 4655a16671ee..a4254384e5b8 100644
+--- a/pkgs/applications/version-management/redmine/default.nix
++++ b/pkgs/applications/version-management/redmine/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, ruby, rubyLibs, libiconv, libxslt, libxml2, pkgconfig, libffi, imagemagickBig, postgresql }:
++{ stdenv, fetchurl, ruby, rubyLibs, libiconv, libiconvOrNull, libiconvOrLibc, libxslt, libxml2, pkgconfig, libffi, glibc, imagemagickBig, postgresql }:
  
--  config = mkIf config.services.virtualboxHost.enable {
-+  config = mkIf config.services.virtualboxHost.enable (mkMerge [{
-     boot.kernelModules = [ "vboxdrv" "vboxnetadp" "vboxnetflt" ];
-     boot.extraModulePackages = [ virtualbox ];
-     environment.systemPackages = [ virtualbox ];
-@@ -51,7 +51,7 @@ in
-       '';
+ let
+   gemspec = map (gem: fetchurl { url=gem.url; sha256=gem.hash; }) (import ./Gemfile.nix);
+@@ -25,7 +25,9 @@ in stdenv.mkDerivation rec {
+   '';
  
-     # Since we lack the right setuid binaries, set up a host-only network by default.
--  } // mkIf config.services.virtualboxHost.addNetworkInterface {
-+  } (mkIf config.services.virtualboxHost.addNetworkInterface {
-     systemd.services."vboxnet0" =
-       { description = "VirtualBox vboxnet0 Interface";
-         requires = [ "dev-vboxnetctl.device" ];
-@@ -73,5 +73,5 @@ in
-       };
+   buildInputs = [
+-    ruby rubyLibs.bundler libiconv libxslt libxml2 pkgconfig libffi
++    ruby rubyLibs.bundler 
++  ] ++ (if (libiconvOrNull != null) then [libiconv] else []) ++ [
++    libxslt libxml2 pkgconfig libffi
+     imagemagickBig postgresql
+   ];
  
-     networking.interfaces.vboxnet0.ip4 = [ { address = "192.168.56.1"; prefixLength = 24; } ];
--  };
-+  })]);
- }
+@@ -46,7 +48,7 @@ in stdenv.mkDerivation rec {
+ 
+     bundle config build.nokogiri \
+       --use-system-libraries \
+-      --with-iconv-dir=${libiconv} \
++      --with-iconv-dir=${libiconvOrLibc} \
+       --with-xslt-dir=${libxslt} \
+       --with-xml2-dir=${libxml2} \
+       --with-pkg-config \
