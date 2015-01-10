@@ -1,47 +1,55 @@
-From: "aszlig" <aszlig@redmoonstudios.org>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] tomahawk: Fix resolver signature verification.
-Date: Sat, 10 Jan 2015 15:13:32 +0000
-Message-ID: <5690.patch.6757f0c7fcdb@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] nixos: check resumeDevice is absolute path and document
+Date: Sat, 10 Jan 2015 15:13:33 +0000
+Message-ID: <5690.patch.0681d61c3730@nixpkgs.nixlore.dev>
 In-Reply-To: <5690@nixpkgs.nixlore.dev>
 References: <5690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5690/commits/6757f0c7fcdb20a9037b44bd71d47aea7207ab44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5690/commits/0681d61c3730c686548df3af9a7dc1a59abaf371
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Requires the OpenSSL QCA plugin, otherwise QCA is unable to load the
-Tomahawk public key.
-
-Signed-off-by: aszlig <aszlig@redmoonstudios.org>
+Fixes #5219 after merging #4995.
 ---
- pkgs/applications/audio/tomahawk/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ nixos/modules/system/boot/stage-1.nix | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/audio/tomahawk/default.nix b/pkgs/applications/audio/tomahawk/default.nix
-index 7428bc8b8e36..eb26e2b66c4d 100644
---- a/pkgs/applications/audio/tomahawk/default.nix
-+++ b/pkgs/applications/audio/tomahawk/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchurl, cmake, pkgconfig, attica, boost, gnutls, libechonest
--, liblastfm, lucenepp, phonon, phonon_backend_vlc, qca2, qjson, qt4, qtkeychain
--, quazip, sparsehash, taglib, websocketpp, makeWrapper
-+, liblastfm, lucenepp, phonon, phonon_backend_vlc, qca2, qca2_ossl, qjson, qt4
-+, qtkeychain, quazip, sparsehash, taglib, websocketpp, makeWrapper
+diff --git a/nixos/modules/system/boot/stage-1.nix b/nixos/modules/system/boot/stage-1.nix
+index cf2114046498..cd30ce1b7cef 100644
+--- a/nixos/modules/system/boot/stage-1.nix
++++ b/nixos/modules/system/boot/stage-1.nix
+@@ -240,8 +240,9 @@ in
+       example = "/dev/sda3";
+       description = ''
+         Device for manual resume attempt during boot. This should be used primarily
+-        if you want to resume from file. Specify here the device where the file
+-        resides. You should also use <varname>boot.kernelParams</varname> to specify
++        if you want to resume from file. If left empty, the swap partitions are used.
++        Specify here the device where the file resides.
++        You should also use <varname>boot.kernelParams</varname> to specify
+         <literal><replaceable>resume_offset</replaceable></literal>.
+       '';
+     };
+@@ -355,10 +356,17 @@ in
  
- , enableXMPP      ? true,  libjreen     ? null
- , enableKDE       ? false, kdelibs      ? null
-@@ -36,7 +36,10 @@ in stdenv.mkDerivation rec {
-     ++ stdenv.lib.optional enableTelepathy telepathy_qt;
+   config = mkIf (!config.boot.isContainer) {
  
-   postInstall = let
--    pluginPath = "${phonon_backend_vlc}/lib/kde4/plugins";
-+    pluginPath = stdenv.lib.concatStringsSep ":" [
-+      "${phonon_backend_vlc}/lib/kde4/plugins"
-+      "${qca2_ossl}/lib/qt4/plugins"
+-    assertions = singleton
++    assertions = [
+       { assertion = any (fs: fs.mountPoint == "/") (attrValues config.fileSystems);
+         message = "The ‘fileSystems’ option does not specify your root file system.";
+-      };
++      }
++      { assertion = let inherit (config.boot) resumeDevice; in
++          resumeDevice == "" || builtins.substring 0 1 resumeDevice == "/";
++        message = "boot.resumeDevice has to be an absolute path."
++          + " Old \"x:y\" style is no longer supported.";
++      }
 +    ];
-   in ''
-     for i in "$out"/bin/*; do
-       wrapProgram "$i" --prefix QT_PLUGIN_PATH : "${pluginPath}"
++
+ 
+     system.build.bootStage1 = bootStage1;
+     system.build.initialRamdisk = initialRamdisk;
