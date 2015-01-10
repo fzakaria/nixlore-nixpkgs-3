@@ -1,39 +1,15 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] afuse: change from git to tarball source
-Date: Sat, 10 Jan 2015 23:47:49 +0000
-Message-ID: <5702.patch.2f1a9ef41f4b@nixpkgs.nixlore.dev>
-In-Reply-To: <5702@nixpkgs.nixlore.dev>
-References: <5702@nixpkgs.nixlore.dev>
+Subject: Re: Update afuse
+Date: Sat, 10 Jan 2015 23:48:38 +0000
+Message-ID: <5670.c69477142@nixpkgs.nixlore.dev>
+In-Reply-To: <5670@nixpkgs.nixlore.dev>
+References: <5670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5702/commits/2f1a9ef41f4b9741415bb6329e9669ea19979828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5670#issuecomment-69477142
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/afuse/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/afuse/default.nix b/pkgs/os-specific/linux/afuse/default.nix
-index 0fcfc5d05119..4cf533110705 100644
---- a/pkgs/os-specific/linux/afuse/default.nix
-+++ b/pkgs/os-specific/linux/afuse/default.nix
-@@ -1,12 +1,11 @@
--{ stdenv, fetchgit, pkgconfig, autoreconfHook, fuse }:
-+{ stdenv, fetchurl, pkgconfig, autoreconfHook, fuse }:
- 
- stdenv.mkDerivation {
-   name = "afuse-0.4.1";
- 
--  src = fetchgit {
--    url = git://github.com/pcarrier/afuse.git;
--    rev = "a0892f5506ddcca2031825aff24f1518c8c2f1c8";
--    sha256 = "12071ff5171d4d5ce4d8835385f50e8079b25e885816b8ad6f22eb46c6497b28";
-+  src = fetchurl {
-+    url = https://github.com/pcarrier/afuse/archive/v0.4.1.tar.gz;
-+    sha256 = "1sfhicmxppkvdd4z9klfn63snb71gr9hff6xij1gzk94xg6m0ycc";
-   };
- 
-   buildInputs = [ autoreconfHook pkgconfig fuse ];
+@StijnDW I updated the build configuration to be afuse 0.4.1 . Can you please test my update?
