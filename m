@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove `rust=rustc` alias
-Date: Sat, 10 Jan 2015 21:11:19 +0000
-Message-ID: <5681.c69472130@nixpkgs.nixlore.dev>
-In-Reply-To: <5681@nixpkgs.nixlore.dev>
-References: <5681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitcoin: avoid incompatible OpenSSL versions
+Date: Sat, 10 Jan 2015 21:18:58 +0000
+Message-ID: <5694.c69472389@nixpkgs.nixlore.dev>
+In-Reply-To: <5694@nixpkgs.nixlore.dev>
+References: <5694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5681#issuecomment-69472130
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5694#issuecomment-69472389
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, hadn't the override in Rust's `callPackage` invocation. I have tested that racer evaluates to a valid derivation this time.
+that means it won't build currently.
