@@ -1,34 +1,42 @@
-From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
+From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] pypy: disable cpickle test..
-Date: Sat, 10 Jan 2015 15:14:48 +0000
-Message-ID: <5690.patch.59fa67e5a020@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] Fix using Apache httpd 2.2
+Date: Sat, 10 Jan 2015 15:14:49 +0000
+Message-ID: <5690.patch.84cc6a14a948@nixpkgs.nixlore.dev>
 In-Reply-To: <5690@nixpkgs.nixlore.dev>
 References: <5690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5690/commits/59fa67e5a02017f72fe70dcce005370af9abee2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5690/commits/84cc6a14a94825d31a2e1dd58e30e70843d00e3b
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5819f2987574cffa3551ca95dd502bda07ad4578)
-Signed-off-by: Domen Kožar <domen@dev.si>
+(cherry picked from commit cfe26e4438ec1a3cfa37b22eb95f3430190b7c07)
 ---
- pkgs/development/interpreters/pypy/2.4/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ nixos/modules/services/web-servers/apache-httpd/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/interpreters/pypy/2.4/default.nix b/pkgs/development/interpreters/pypy/2.4/default.nix
-index 31024b179251..2c027919258a 100644
---- a/pkgs/development/interpreters/pypy/2.4/default.nix
-+++ b/pkgs/development/interpreters/pypy/2.4/default.nix
-@@ -73,7 +73,8 @@ let
-        # disable test_urllib2net and test_urllibnet because it requires networking (example.com)
-        # disable test_zipfile64 because it randomly timeouts
-        # disable test_default_ciphers because of error message mismatch
--      ./pypy-c ./pypy/test_all.py --pypy=./pypy-c -k 'not (test_sqlite or test_default_ciphers or test_urllib2net or test_urllibnet or test_socket or test_os or test_shutil or test_mhlib or test_multiprocessing or test_zipfile64)' lib-python
-+       # disable test_cpickle because timeouts
-+      ./pypy-c ./pypy/test_all.py --pypy=./pypy-c -k 'not (test_cpickle or test_sqlite or test_default_ciphers or test_urllib2net or test_urllibnet or test_socket or test_os or test_shutil or test_mhlib or test_multiprocessing or test_zipfile64)' lib-python
-     '';
+diff --git a/nixos/modules/services/web-servers/apache-httpd/default.nix b/nixos/modules/services/web-servers/apache-httpd/default.nix
+index 5adfb8f0f96a..d5a57eddd5e7 100644
+--- a/nixos/modules/services/web-servers/apache-httpd/default.nix
++++ b/nixos/modules/services/web-servers/apache-httpd/default.nix
+@@ -98,9 +98,6 @@ let
+       # Authorization: is the user allowed access?
+       "authz_user" "authz_groupfile" "authz_host"
  
-     installPhase = ''
+-      # For compatibility with old configurations, the new module mod_access_compat is provided.
+-      (if version24 then "access_compat" else "")
+-
+       # Other modules.
+       "ext_filter" "include" "log_config" "env" "mime_magic"
+       "cern_meta" "expires" "headers" "usertrack" /* "unique_id" */ "setenvif"
+@@ -115,6 +112,8 @@ let
+       "cache" "cache_disk"
+       "slotmem_shm"
+       "socache_shmcb"
++      # For compatibility with old configurations, the new module mod_access_compat is provided.
++      "access_compat"
+     ]
+     ++ (if mainCfg.multiProcessingModule == "prefork" then [ "cgi" ] else [ "cgid" ])
+     ++ optional enableSSL "ssl"
