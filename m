@@ -1,70 +1,110 @@
 From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] v4l2loopback: fix build in kernel 3.18
-Date: Sat, 10 Jan 2015 15:13:34 +0000
-Message-ID: <5690.patch.cab4205ad793@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] lttng-modules: fix build on kernel 3.18
+Date: Sat, 10 Jan 2015 15:13:35 +0000
+Message-ID: <5690.patch.671efd23de0a@nixpkgs.nixlore.dev>
 In-Reply-To: <5690@nixpkgs.nixlore.dev>
 References: <5690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5690/commits/cab4205ad793d41eb39637df48781a632643c97d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5690/commits/671efd23de0acc3262da7a98133e0c30fed940f6
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../linux/v4l2loopback/default.nix            |  2 ++
- .../linux/v4l2loopback/kernel-3.18-fix.patch  | 31 +++++++++++++++++++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/os-specific/linux/v4l2loopback/kernel-3.18-fix.patch
+ ...f2643c40b57280796eaa4fe60ce4f678b6dc.patch | 71 +++++++++++++++++++
+ .../linux/lttng-modules/default.nix           |  2 +-
+ 2 files changed, 72 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/os-specific/linux/lttng-modules/6f0af2643c40b57280796eaa4fe60ce4f678b6dc.patch
 
-diff --git a/pkgs/os-specific/linux/v4l2loopback/default.nix b/pkgs/os-specific/linux/v4l2loopback/default.nix
-index 5b88d4c75560..127341412abe 100644
---- a/pkgs/os-specific/linux/v4l2loopback/default.nix
-+++ b/pkgs/os-specific/linux/v4l2loopback/default.nix
-@@ -14,6 +14,8 @@ stdenv.mkDerivation rec {
-     sed -i '/depmod/d' Makefile
-     export PATH=${kmod}/sbin:$PATH
-   '';
-+
-+  patches = [ ./kernel-3.18-fix.patch ];
-   
-   buildInputs = [ kmod ];
-   
-diff --git a/pkgs/os-specific/linux/v4l2loopback/kernel-3.18-fix.patch b/pkgs/os-specific/linux/v4l2loopback/kernel-3.18-fix.patch
+diff --git a/pkgs/os-specific/linux/lttng-modules/6f0af2643c40b57280796eaa4fe60ce4f678b6dc.patch b/pkgs/os-specific/linux/lttng-modules/6f0af2643c40b57280796eaa4fe60ce4f678b6dc.patch
 new file mode 100644
-index 000000000000..9f6dc57f322a
+index 000000000000..2c9cb9835d1c
 --- /dev/null
-+++ b/pkgs/os-specific/linux/v4l2loopback/kernel-3.18-fix.patch
-@@ -0,0 +1,31 @@
-+From 21195cd6d1ff767a271359dfa7d201078f766611 Mon Sep 17 00:00:00 2001
-+From: tatokis <tasos@tasossah.com>
-+Date: Mon, 24 Nov 2014 16:28:33 +0200
-+Subject: [PATCH] Updated v4l2loopback.c to compile on >= 3.18 kernel
++++ b/pkgs/os-specific/linux/lttng-modules/6f0af2643c40b57280796eaa4fe60ce4f678b6dc.patch
+@@ -0,0 +1,71 @@
++From 6f0af2643c40b57280796eaa4fe60ce4f678b6dc Mon Sep 17 00:00:00 2001
++From: =?UTF-8?q?Andr=C3=A9=20Goddard=20Rosa?= <andre.goddard@gmail.com>
++Date: Thu, 13 Nov 2014 21:33:02 -0800
++Subject: [PATCH] Fix compilation on Linux kernel >= 3.18.0
++MIME-Version: 1.0
++Content-Type: text/plain; charset=UTF-8
++Content-Transfer-Encoding: 8bit
 +
++Since kernel commit 8a9522d2fe compilation fails as kvm_age_page
++tracepoint had its signature changed, so update it accordingly.
++
++Tested pointing to kernels:
++    git reset --hard v3.17; make init/version.o
++    git reset --hard v3.18-rc1; make init/version.o
++
++Signed-off-by: André Goddard Rosa <andre.goddard@gmail.com>
++Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 +---
-+ v4l2loopback.c | 9 +++++++--
-+ 1 file changed, 7 insertions(+), 2 deletions(-)
++ instrumentation/events/lttng-module/kvm.h | 29 +++++++++++++++++++++++++++++
++ 1 file changed, 29 insertions(+)
++ mode change 100644 => 100755 instrumentation/events/lttng-module/kvm.h
 +
-+diff --git a/v4l2loopback.c b/v4l2loopback.c
-+index bb228bb..67f6ed4 100644
-+--- a/v4l2loopback.c
-++++ b/v4l2loopback.c
-+@@ -498,10 +498,15 @@ static ssize_t attr_store_maxopeners(struct device *cd,
-+ {
-+ 	struct v4l2_loopback_device *dev = NULL;
-+ 	unsigned long curr = 0;
-+-
-++	
-++	#if LINUX_VERSION_CODE >= KERNEL_VERSION(3,18,0)
-++	if (kstrtoul(buf, 0, &curr))
-++		return -EINVAL;
-++	#else
-+ 	if (strict_strtoul(buf, 0, &curr))
-+ 		return -EINVAL;
-+-
-++	#endif
-++	
-+ 	dev = v4l2loopback_cd2dev(cd);
++diff --git a/instrumentation/events/lttng-module/kvm.h b/instrumentation/events/lttng-module/kvm.h
++old mode 100644
++new mode 100755
++index c0d42e2..4f95095
++--- a/instrumentation/events/lttng-module/kvm.h
+++++ b/instrumentation/events/lttng-module/kvm.h
++@@ -232,6 +232,34 @@ LTTNG_TRACEPOINT_EVENT(kvm_fpu,
++ 	TP_printk("%s", __print_symbolic(__entry->load, kvm_fpu_load_symbol))
++ )
 + 
-+ 	if (dev->max_openers == curr)
+++#if (LINUX_VERSION_CODE >= KERNEL_VERSION(3,18,0))
+++
+++LTTNG_TRACEPOINT_EVENT(kvm_age_page,
+++	TP_PROTO(ulong gfn, int level, struct kvm_memory_slot *slot, int ref),
+++	TP_ARGS(gfn, level, slot, ref),
+++
+++	TP_STRUCT__entry(
+++		__field(        u64,    hva             )
+++		__field(        u64,    gfn             )
+++		__field(        u8,     level           )
+++		__field(        u8,     referenced      )
+++	),
+++
+++	TP_fast_assign(
+++		tp_assign(gfn, gfn)
+++		tp_assign(level, level)
+++		tp_assign(hva, ((gfn - slot->base_gfn) <<
+++			PAGE_SHIFT) + slot->userspace_addr)
+++		tp_assign(referenced, ref)
+++	),
+++
+++	TP_printk("hva %llx gfn %llx level %u %s",
+++		__entry->hva, __entry->gfn, __entry->level,
+++		__entry->referenced ? "YOUNG" : "OLD")
+++)
+++
+++#else
+++
++ LTTNG_TRACEPOINT_EVENT(kvm_age_page,
++ 	TP_PROTO(ulong hva, struct kvm_memory_slot *slot, int ref),
++ 	TP_ARGS(hva, slot, ref),
++@@ -254,6 +282,7 @@ LTTNG_TRACEPOINT_EVENT(kvm_age_page,
++ 		  __entry->referenced ? "YOUNG" : "OLD")
++ )
++ #endif
+++#endif
++ 
++ #if (LINUX_VERSION_CODE >= KERNEL_VERSION(2,6,38))
++ 
+diff --git a/pkgs/os-specific/linux/lttng-modules/default.nix b/pkgs/os-specific/linux/lttng-modules/default.nix
+index b41b6261b16f..871edf87b7a0 100644
+--- a/pkgs/os-specific/linux/lttng-modules/default.nix
++++ b/pkgs/os-specific/linux/lttng-modules/default.nix
+@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   # from upstream ML, should be in the next release
+-  patches = [ ./build-fix.patch ];
++  patches = [ ./build-fix.patch ./6f0af2643c40b57280796eaa4fe60ce4f678b6dc.patch ];
+ 
+   preConfigure = ''
+     export KERNELDIR="${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
