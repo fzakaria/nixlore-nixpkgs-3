@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add uWSGI application server
-Date: Fri, 09 Jan 2015 15:40:10 +0000
-Message-ID: <5277.c69350533@nixpkgs.nixlore.dev>
-In-Reply-To: <5277@nixpkgs.nixlore.dev>
-References: <5277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Create service abstraction layer (proposal, prototype)
+Date: Sat, 10 Jan 2015 01:53:13 +0000
+Message-ID: <5246.c69432866@nixpkgs.nixlore.dev>
+In-Reply-To: <5246@nixpkgs.nixlore.dev>
+References: <5246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5277#issuecomment-69350533
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5246#issuecomment-69432866
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, @iElectric , do we need to support more than one instance or emperor mode should be enough? Maybe with some additional support from the module side?
+A bit of progress has been made, added docker and supervisor process managers. There are still bugs, don't expect it to work.
