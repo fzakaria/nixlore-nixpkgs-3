@@ -1,38 +1,44 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] virtualbox package: Disable hardening by default.
-Date: Sat, 10 Jan 2015 15:14:57 +0000
-Message-ID: <5690.patch.6fe6960d1914@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] nixos/virtualbox: Note about "vboxusers" group.
+Date: Sat, 10 Jan 2015 15:14:58 +0000
+Message-ID: <5690.patch.d50a7cc5bb86@nixpkgs.nixlore.dev>
 In-Reply-To: <5690@nixpkgs.nixlore.dev>
 References: <5690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5690/commits/6fe6960d19149a36cadcc0b07257eb1805bfa15a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5690/commits/d50a7cc5bb86b55d18a550282efc00e3bb8a044b
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, this is only on the package level, so it's possible to use
-VirtualBox for example installed by nix-env -i, which of course doesn't
-have access to the functionality provided by the various VirtualBox
-kernel modules.
-
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
-(cherry picked from commit a199eedfced8ab4e1aa8f8ceea7728dbcbcc19b2)
+(cherry picked from commit 245baeb2f63796f5001272c78224d0669df33a26)
 ---
- pkgs/applications/virtualization/virtualbox/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/programs/virtualbox-host.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
-index cbdf13b21589..beda175b8634 100644
---- a/pkgs/applications/virtualization/virtualbox/default.nix
-+++ b/pkgs/applications/virtualization/virtualbox/default.nix
-@@ -6,7 +6,7 @@
- , pythonBindings ? false, python ? null
- , enableExtensionPack ? false, requireFile ? null, patchelf ? null, fakeroot ? null
- , pulseSupport ? false, pulseaudio ? null
--, enableHardening ? true
-+, enableHardening ? false
- }:
+diff --git a/nixos/modules/programs/virtualbox-host.nix b/nixos/modules/programs/virtualbox-host.nix
+index c0cf49e2aacf..9b0446c1047c 100644
+--- a/nixos/modules/programs/virtualbox-host.nix
++++ b/nixos/modules/programs/virtualbox-host.nix
+@@ -12,7 +12,18 @@ in
  
- with stdenv.lib;
+ {
+   options.services.virtualboxHost = {
+-    enable = mkEnableOption "VirtualBox Host support";
++    enable = mkOption {
++      type = types.bool;
++      default = false;
++      description = ''
++        Whether to enable host-side support for VirtualBox.
++
++        <note><para>
++          In order to pass USB devices from the host to the guests, the user
++          needs to be in the <literal>vboxusers</literal> group.
++        </para></note>
++      '';
++    };
+ 
+     addNetworkInterface = mkOption {
+       type = types.bool;
