@@ -1,37 +1,31 @@
-From: "Emery Hemingway" <emery@vfemail.net>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] glibc_multi: fix package name (close #5284)
-Date: Sat, 10 Jan 2015 15:13:48 +0000
-Message-ID: <5690.patch.7a0036d12952@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] vimus: disable Linux 32 bit builds
+Date: Sat, 10 Jan 2015 15:13:49 +0000
+Message-ID: <5690.patch.1bfa102c9be1@nixpkgs.nixlore.dev>
 In-Reply-To: <5690@nixpkgs.nixlore.dev>
 References: <5690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5690/commits/7a0036d129527feb298d95b483e98184b70b0e09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5690/commits/1bfa102c9be1050a5d54f6e13f369ef5f7544f7a
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-"multi" should be between the "glibc" and the version
-
-(cherry picked from commit be2060f1e73e8162c6d442500329980518200c71)
+https://ghc.haskell.org/trac/ghc/ticket/9825
+(cherry picked from commit 57c5b8f5e179a758d9e9eb7f856e5f5bdb2fc5a3)
 ---
- pkgs/development/libraries/glibc/multi.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/applications/audio/vimus/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/libraries/glibc/multi.nix b/pkgs/development/libraries/glibc/multi.nix
-index ad4a34152b65..e0a9fa46b969 100644
---- a/pkgs/development/libraries/glibc/multi.nix
-+++ b/pkgs/development/libraries/glibc/multi.nix
-@@ -1,7 +1,10 @@
- { runCommand, glibc, glibc32
- }:
- 
--runCommand "${glibc.name}-multi"
-+let
-+  nameVersion = builtins.parseDrvName glibc.name;
-+in
-+runCommand "${nameVersion.name}-multi-${nameVersion.version}"
-   { inherit glibc32;
-    glibc64 = glibc;
-   }
+diff --git a/pkgs/applications/audio/vimus/default.nix b/pkgs/applications/audio/vimus/default.nix
+index 6bd51760e884..7118f1876dcf 100644
+--- a/pkgs/applications/audio/vimus/default.nix
++++ b/pkgs/applications/audio/vimus/default.nix
+@@ -25,5 +25,6 @@ cabal.mkDerivation (self: {
+     license = self.stdenv.lib.licenses.mit;
+     platforms = self.ghc.meta.platforms;
+     maintainers = with self.stdenv.lib.maintainers; [ jzellner ];
++    broken = self.stdenv.isLinux && self.stdenv.isi686;
+   };
+ })
