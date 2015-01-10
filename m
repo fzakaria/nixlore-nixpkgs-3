@@ -1,15 +1,15 @@
-From: "matejc" <matejc@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd journal is no longer readable by users in "systemd-journal" group
-Date: Sun, 28 Dec 2014 17:54:00 +0000
-Message-ID: <2865.c68214077@nixpkgs.nixlore.dev>
-In-Reply-To: <2865@nixpkgs.nixlore.dev>
-References: <2865@nixpkgs.nixlore.dev>
+Subject: Re: Custom nixpkgs channels
+Date: Sat, 10 Jan 2015 14:08:53 +0000
+Message-ID: <2793.c69456964@nixpkgs.nixlore.dev>
+In-Reply-To: <2793@nixpkgs.nixlore.dev>
+References: <2793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2865#issuecomment-68214077
-X-GitHub-Login: matejc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2793#issuecomment-69456964
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/5486#issuecomment-68214050
+I guess this issue is (at least partly) solved as well, anyone caring about closing this one?
