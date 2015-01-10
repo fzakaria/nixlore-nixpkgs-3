@@ -1,48 +1,49 @@
-From: "aszlig" <aszlig@redmoonstudios.org>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] nixos-install: Pass CA cert bundle to chroot.
-Date: Sat, 10 Jan 2015 15:14:05 +0000
-Message-ID: <5690.patch.4504b12bc112@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] virtualbox: Allow disabling the network interface.
+Date: Sat, 10 Jan 2015 15:14:06 +0000
+Message-ID: <5690.patch.268f3f4cc798@nixpkgs.nixlore.dev>
 In-Reply-To: <5690@nixpkgs.nixlore.dev>
 References: <5690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5690/commits/4504b12bc112a236dad621545871a3ecadc5258a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5690/commits/268f3f4cc798529823c15ca67022bba952a055ce
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since we're using HTTPS for the binary cache (introduced in faf0797) by
-default, the binary cache should also be available during installation.
+The current nixos module for VirtualBox unconditionally configures a vboxnet0
+network interface at boot. This may be undesired, especially when the user wants
+to manage network interfaces in a centralized manner.
 
-The file that is defined in SSL_CERT_FILE outside of the chroot is
-copied over to /tmp/ca-cert.crt inside the chroot, so we have an
-absolute path we can reference during nixos-install. However, this might
-end up with the file not being cleaned up properly from outside of the
-store, but neither would be /tmp/root so the cleanup issue needs to be
-solved in another place (or commit to be more exact).
-
-Signed-off-by: aszlig <aszlig@redmoonstudios.org>
-(cherry picked from commit cf7f15c92ca07d2d6d249fd2965b9e1950fb11a5)
+(cherry picked from commit 9fa2c35ec8199951f217296e40f534c1e2e0f336)
 Signed-off-by: Domen Kožar <domen@dev.si>
 ---
- nixos/modules/installer/tools/nixos-install.sh | 6 ++++++
- 1 file changed, 6 insertions(+)
+ nixos/modules/programs/virtualbox-host.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
-index bd334c2a3cb4..a7333fbd541d 100644
---- a/nixos/modules/installer/tools/nixos-install.sh
-+++ b/nixos/modules/installer/tools/nixos-install.sh
-@@ -89,6 +89,12 @@ ln -s /run $mountPoint/var/run
- rm -f $mountPoint/etc/{resolv.conf,hosts}
- cp -Lf /etc/resolv.conf /etc/hosts $mountPoint/etc/
+diff --git a/nixos/modules/programs/virtualbox-host.nix b/nixos/modules/programs/virtualbox-host.nix
+index ea962d5d6cee..45d5ec01d302 100644
+--- a/nixos/modules/programs/virtualbox-host.nix
++++ b/nixos/modules/programs/virtualbox-host.nix
+@@ -9,6 +9,11 @@ in
+ {
+   options = {
+     services.virtualboxHost.enable = mkEnableOption "VirtualBox Host support";
++    services.virtualboxHost.addNetworkInterface = mkOption {
++      type = types.bool;
++      default = true;
++      description = "Automatically set up a vboxnet0 host-only network interface.";
++    };
+   };
  
-+if [ -e "$SSL_CERT_FILE" ]; then
-+    cp -Lf "$SSL_CERT_FILE" "$mountPoint/tmp/ca-cert.crt"
-+    export SSL_CERT_FILE=/tmp/ca-cert.crt
-+    # For Nix 1.7
-+    export CURL_CA_BUNDLE=/tmp/ca-cert.crt
-+fi
+   config = mkIf config.services.virtualboxHost.enable {
+@@ -46,7 +51,7 @@ in
+       '';
  
- if [ -n "$runChroot" ]; then
-     if ! [ -L $mountPoint/nix/var/nix/profiles/system ]; then
+     # Since we lack the right setuid binaries, set up a host-only network by default.
+-
++  } // mkIf config.services.virtualboxHost.addNetworkInterface {
+     systemd.services."vboxnet0" =
+       { description = "VirtualBox vboxnet0 Interface";
+         requires = [ "dev-vboxnetctl.device" ];
