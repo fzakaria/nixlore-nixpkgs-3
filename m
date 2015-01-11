@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request for Zoneminder
-Date: Sat, 10 Jan 2015 16:12:11 +0000
-Message-ID: <5005.c69460965@nixpkgs.nixlore.dev>
-In-Reply-To: <5005@nixpkgs.nixlore.dev>
-References: <5005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/71] Pleasant ruby
+Date: Sun, 11 Jan 2015 06:51:56 +0000
+Message-ID: <4677.c69485651@nixpkgs.nixlore.dev>
+In-Reply-To: <4677@nixpkgs.nixlore.dev>
+References: <4677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5005#issuecomment-69460965
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4677#issuecomment-69485651
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wwat: Can you post a link to your tree?
+@cstrahan status?
