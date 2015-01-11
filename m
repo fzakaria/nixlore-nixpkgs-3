@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "eduarrrd" <eduarrrd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot use nix-env from a user account
-Date: Sun, 11 Jan 2015 20:30:39 +0000
-Message-ID: <5713.c69509965@nixpkgs.nixlore.dev>
-In-Reply-To: <5713@nixpkgs.nixlore.dev>
-References: <5713@nixpkgs.nixlore.dev>
+Subject: Re: Installing python-bsddb-2.7.9 fails with unrecognized command line option to gcc
+Date: Sun, 11 Jan 2015 20:48:52 +0000
+Message-ID: <5701.c69510758@nixpkgs.nixlore.dev>
+In-Reply-To: <5701@nixpkgs.nixlore.dev>
+References: <5701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5713#issuecomment-69509965
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5701#issuecomment-69510758
+X-GitHub-Login: eduarrrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the overall level of support for non-bash shells (as the default user shell) is rather low ATM.
+@rycee certainly looks that way!
