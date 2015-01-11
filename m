@@ -1,22 +1,30 @@
 From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cannot use nix-shell from a user account
-Date: Sun, 11 Jan 2015 19:06:22 +0000
-Message-ID: <5712@nixpkgs.nixlore.dev>
+Subject: Cannot use nix-env from a user account
+Date: Sun, 11 Jan 2015 19:10:06 +0000
+Message-ID: <5713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5713
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I get the following error:
+All of this is with `mutableUsers = false`:
+
+The following error is thrown:
 
 ```
-Error in tempdir() using /run/user/0/nix-shell.XXXXXX: Could not create directory /run/user/0/nix-shell.xmEBqu: Permission denied at /nix/store/5xk3w1b9np5s5r7y67bc32mrbnpd7gly-nix-1.8/lib/perl5/site_perl/5.20.1/x86_64-linux-thread-multi/Nix/Utils.pm line 45.
+error: Nix database directory ‘/nix/var/nix/db’ is not writable: Permission denied
 ```
 
-`-v` doesn’t give any more information.
+It works, once I manually set
+
+```
+export NIX_REMOTE=daemon
+```
+
+So this probably needs to be set somewhere.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/5712
+GitHub: https://github.com/NixOS/nixpkgs/issues/5713
