@@ -1,15 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "madjar" <madjar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update 'svtplay-dl' version to 0.10.2015.01.05.
-Date: Sun, 11 Jan 2015 10:31:54 +0000
-Message-ID: <5707.merged.1420972314@nixpkgs.nixlore.dev>
-In-Reply-To: <5707@nixpkgs.nixlore.dev>
-References: <5707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nox: Do not wrap
+Date: Sun, 11 Jan 2015 11:36:00 +0000
+Message-ID: <5673.c69491390@nixpkgs.nixlore.dev>
+In-Reply-To: <5673@nixpkgs.nixlore.dev>
+References: <5673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5707
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5673#issuecomment-69491390
+X-GitHub-Login: madjar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as efbe928ac384253c3812ce231080437bad30950b.
+Nice catch. This is a remnant from before 1.8 was released. Since nox required it, there was an explicit dependency to nixUnstable. But since this is over, I guess we just assume that nix is available (that doesn't seem to be a crazy assumption).
+
+That didn't work in non-nixos installs, where nix is not necessarily the one from nixpkgs.
