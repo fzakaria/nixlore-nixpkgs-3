@@ -1,17 +1,15 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] Updated chromium-browser versions
-Date: Sun, 11 Jan 2015 22:05:23 +0000
-Message-ID: <5717@nixpkgs.nixlore.dev>
+Subject: Re: fontforge needs libpng at runtime
+Date: Sun, 11 Jan 2015 22:08:56 +0000
+Message-ID: <5716.c69514154@nixpkgs.nixlore.dev>
+In-Reply-To: <5716@nixpkgs.nixlore.dev>
+References: <5716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5717
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5716#issuecomment-69514154
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Latest chromium-browser versions for dev, beta and stable channels as per ./update.sh
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/5717
-base-commit: ebc0ecd50a3cbf0f1b3b2e95033601fbc64a5bea
+Would you test this patch: 27a5365648e61?
