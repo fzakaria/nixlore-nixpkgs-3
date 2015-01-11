@@ -1,15 +1,15 @@
-From: "lostdj" <lostdj@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: packageOverrides not being called from nixos-rebuild
-Date: Sat, 10 Jan 2015 14:01:53 +0000
-Message-ID: <4132.closed.1420898513@nixpkgs.nixlore.dev>
-In-Reply-To: <4132@nixpkgs.nixlore.dev>
-References: <4132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] new package: clash
+Date: Sun, 11 Jan 2015 07:11:34 +0000
+Message-ID: <4548.c69485961@nixpkgs.nixlore.dev>
+In-Reply-To: <4548@nixpkgs.nixlore.dev>
+References: <4548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4132
-X-GitHub-Login: lostdj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4548#issuecomment-69485961
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+cc @peti
