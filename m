@@ -1,38 +1,25 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot use nix-env from a user account
-Date: Sun, 11 Jan 2015 19:13:07 +0000
-Message-ID: <5713.c69506674@nixpkgs.nixlore.dev>
-In-Reply-To: <5713@nixpkgs.nixlore.dev>
-References: <5713@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stdenv substitute: avoid using a temporary file
+Date: Sun, 11 Jan 2015 19:23:02 +0000
+Message-ID: <5714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5713#issuecomment-69506674
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5714
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You are probably using a shell that does not honor /etc/profile.
+- IMO using a temporary is not needed here (anymore),
+- temporary at that location can cause a problem (in a specific case):
+  for example, when using the substituteAll function from nixpkgs
+  on a single file directly under /nix/store/ (or ./foo-file),
+  the stdenv's substitute tries to create a temporary directly under
+  /nix/store, which causes problems on chrooted darwin
+  (according to @copumpkin earlier today on IRC)
 
-On Sun, Jan 11, 2015 at 8:10 PM, Profpatsch notifications@github.com
-wrote:
+Any thoughts? @edolstra or others?
 
-> All of this is with mutableUsers = false:
-> 
-> The following error is thrown:
-> 
-> error: Nix database directory ‘/nix/var/nix/db’ is not writable: Permission denied
-> 
-> It works, once I manually set
-> 
-> export NIX_REMOTE=daemon
-> 
-> So this probably needs to be set somewhere.
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/issues/5713.
-
-## 
-
-NixOS Linux http://nixos.org
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5714
+base-commit: 71c3c1963899e0bc6e18e32a7191670993c3e583
