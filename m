@@ -1,23 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 'bower' utility is broken
-Date: Sun, 11 Jan 2015 09:51:22 +0000
-Message-ID: <5629.c69488891@nixpkgs.nixlore.dev>
-In-Reply-To: <5629@nixpkgs.nixlore.dev>
-References: <5629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postfix: make 2.11 the default, nixos: update postfix config for 2.11
+Date: Sun, 11 Jan 2015 10:28:26 +0000
+Message-ID: <5627.c69489748@nixpkgs.nixlore.dev>
+In-Reply-To: <5627@nixpkgs.nixlore.dev>
+References: <5627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5629#issuecomment-69488891
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5627#issuecomment-69489748
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cool, that's probably because nix detected same version and didn't update
-package, despite builder being fixed for recursive dependencies.
-On Jan 11, 2015 8:30 AM, "bburdette" notifications@github.com wrote:
-
-> Closed #5629 https://github.com/NixOS/nixpkgs/issues/5629.
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/issues/5629#event-217056299.
+Let's find out what happens ... :-)
