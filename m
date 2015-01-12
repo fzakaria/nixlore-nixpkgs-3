@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Custom nixpkgs channels
-Date: Sat, 10 Jan 2015 14:08:53 +0000
-Message-ID: <2793.c69456964@nixpkgs.nixlore.dev>
-In-Reply-To: <2793@nixpkgs.nixlore.dev>
-References: <2793@nixpkgs.nixlore.dev>
+Subject: Re: Use ghcWithPackages for cabal builder?
+Date: Mon, 12 Jan 2015 21:10:23 +0000
+Message-ID: <2577.c69646484@nixpkgs.nixlore.dev>
+In-Reply-To: <2577@nixpkgs.nixlore.dev>
+References: <2577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2793#issuecomment-69456964
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2577#issuecomment-69646484
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess this issue is (at least partly) solved as well, anyone caring about closing this one?
+This is solved by the haskell-ng refactoring (see mailing list thread for details), so closing.
