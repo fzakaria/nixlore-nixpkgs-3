@@ -1,50 +1,19 @@
-From: "devhell" <^@regexmail.net>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] enhanced-ctorrent: Add package
-Date: Mon, 12 Jan 2015 20:39:58 +0000
-Message-ID: <5736.patch.5ad211fcb272@nixpkgs.nixlore.dev>
-In-Reply-To: <5736@nixpkgs.nixlore.dev>
-References: <5736@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Add note that admin-pub-key for gitolite has to be written in one line
+Date: Mon, 12 Jan 2015 22:12:07 +0000
+Message-ID: <5737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5736/commits/5ad211fcb272b57ac090c502b82d901a87faeeed
-X-GitHub-Login: devhell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5737
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds enhanced-ctorrent (ctorrent) which is a CLI-based bittorrent
-client written in C++. It is very fast for those times when one wants to
-simply add a torrent quick'n'dirty-style.
----
- .../networking/enhanced-ctorrent/default.nix  | 22 +++++++++++++++++++
- 1 file changed, 22 insertions(+)
- create mode 100644 pkgs/applications/networking/enhanced-ctorrent/default.nix
+Would be nice to have that note in the option description.
 
-diff --git a/pkgs/applications/networking/enhanced-ctorrent/default.nix b/pkgs/applications/networking/enhanced-ctorrent/default.nix
-new file mode 100644
-index 000000000000..fedbfeb957ce
---- /dev/null
-+++ b/pkgs/applications/networking/enhanced-ctorrent/default.nix
-@@ -0,0 +1,22 @@
-+{ stdenv, fetchurl }:
-+
-+stdenv.mkDerivation rec {
-+  version = "dnh3.3.2";
-+  name = "enhanced-ctorrent";
-+  src = fetchurl {
-+    url = "http://www.rahul.net/dholmes/ctorrent/ctorrent-dnh3.3.2.tar.gz";
-+    sha256 = "0qs8waqwllk56i3yy3zhncy7nsnhmf09a494p5siz4vm2k4ncwy8";
-+  };
-+
-+  meta = {
-+    description = "BitTorrent client written in C++";
-+    longDescription = ''
-+      CTorrent, a BitTorrent client implemented in C++, with bugfixes and
-+      performance enhancements.
-+    '';
-+    homepage = http://www.rahul.net/dholmes/ctorrent/;
-+    license = stdenv.lib.licenses.gpl2Plus;
-+    platforms = stdenv.lib.platforms.unix;
-+    maintainers = [ stdenv.lib.maintainers.devhell ];
-+  };
-+}
+I don't know whether the wording is appropriate, though!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5737
+base-commit: 3dc5be9ec53814f8f81a391c9225313bd5c9069c
