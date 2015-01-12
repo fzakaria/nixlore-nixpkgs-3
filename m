@@ -1,36 +1,46 @@
-From: "Ben Moseley" <ben@borde.rs>
+From: "maxxk" <maxxk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Upgrading Grafana 1.8.0-rc1 -> 1.9.1
-Date: Mon, 12 Jan 2015 09:22:24 +0000
-Message-ID: <5724.patch.80ab18f2692f@nixpkgs.nixlore.dev>
-In-Reply-To: <5724@nixpkgs.nixlore.dev>
-References: <5724@nixpkgs.nixlore.dev>
+Subject: docs: add examples of overriding attrsets and functions
+Date: Mon, 12 Jan 2015 09:43:19 +0000
+Message-ID: <5725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5724/commits/80ab18f2692f4b80eb512ddf87bafa5bd656ceec
-X-GitHub-Login: benmos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5725
+X-GitHub-Login: maxxk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/grafana/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Is it possible to override xorg packages in `packageOverrides`?
 
-diff --git a/pkgs/development/tools/misc/grafana/default.nix b/pkgs/development/tools/misc/grafana/default.nix
-index 9337bf4052fe..ecfd0e1fb8bd 100644
---- a/pkgs/development/tools/misc/grafana/default.nix
-+++ b/pkgs/development/tools/misc/grafana/default.nix
-@@ -4,11 +4,11 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   name = "grafana-${version}";
--  version = "1.8.0-rc1";
-+  version = "1.9.1";
- 
-   src = fetchurl {
-     url = "http://grafanarel.s3.amazonaws.com/${name}.zip";
--    sha256 = "1wx4zwkpgvb8lxcrkp67zgqd8aqms4bnxzwz3i9190sl55j1yf4i";
-+    sha256 = "1zyzsbspxrzaf2kk6fysp6c3y025s6nd75rc2p9qq9q95dv8fj23";
-   };
- 
-   buildInputs = [ unzip ];
+I was trying to get git version of ati driver with:
+
+```
+nixpkgs.config.packageOverrides = pkgs: {
+    xorg.xf86videoati = pkgs.lib.overrideDerivation pkgs.xorg.xf86videoati (attrs: attrs // {
+      name = "xf86-video-ati-7.5.99";
+      src = pkgs.fetchgit {
+        url = "git://anongit.freedesktop.org/xorg/driver/xf86-video-ati";
+        rev = "04da199231bb3f11cf17f94574a8df05855a7b82";
+        sha256 = "45a76a7019ef503617c58218ced8308ef4fa4355218596ef4d8ea7ecfcb14c5e";
+      };
+      preConfigure = ''
+        ./autogen.sh
+      '';
+      buildInputs = attrs.buildInputs ++ [ pkgs.autoreconfHook pkgs.xorg.utilmacros ];
+    });
+};
+```
+
+but `nix-rebuild` shows an error:
+
+``` shell
+$ sudo nixos-rebuild switch --cores 8
+building Nix...
+error: attribute ‘libXinerama’ missing, at "/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs/pkgs/development/libraries/gtk+/2.x.nix":7:27
+(use ‘--show-trace’ to show detailed location information)
+```
+
+Forking nixpkgs and changing `pkgs/servers/x11/xorg/overrides.nix` instead of overriding works fine.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/5725
