@@ -1,15 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkOverridable: Use functors to allow overridable functions
-Date: Mon, 12 Jan 2015 20:36:14 +0000
-Message-ID: <5672.c69641012@nixpkgs.nixlore.dev>
-In-Reply-To: <5672@nixpkgs.nixlore.dev>
-References: <5672@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] enhanced-ctorrent: Add package
+Date: Mon, 12 Jan 2015 20:39:56 +0000
+Message-ID: <5736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5672#issuecomment-69641012
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5736
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra, if we define every Haskell build as a function, then we'll end with 7500 functions + 7500 derivations = 15,000 attributes. Is that going to be more efficient that 7500 derivations plus ~200 overrides?
+This adds `enhanced-ctorrent` (ctorrent) which is a CLI-based bittorrent client written in C++. It is very fast for those times when one wants to simply add a torrent quick'n'dirty-style.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5736
+base-commit: 757071af5bd1bf2563748be38f6248d0effa5fcc
