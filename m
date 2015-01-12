@@ -1,21 +1,35 @@
-From: "nckx" <nckx@users.noreply.github.com>
+From: "Tobias Geerinckx-Rice" <tobias.geerinckx.rice@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coan: don't double-gzip man page
-Date: Mon, 12 Jan 2015 03:54:32 +0000
-Message-ID: <5722@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coan: don't double-gzip man page
+Date: Mon, 12 Jan 2015 03:54:33 +0000
+Message-ID: <5722.patch.9b7a58e1f973@nixpkgs.nixlore.dev>
+In-Reply-To: <5722@nixpkgs.nixlore.dev>
+References: <5722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5722/commits/9b7a58e1f97315fb160854ba1d633512b50b463f
 X-GitHub-Login: nckx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`make install` gzips `coan.1` with the wrong extension (`.1`).
-So Nix re-compresses it.
-Result: `coan.1.1.gz`, and a screen full of gobbledygook.
-
-(But not while testing, of course... :unamused: )
-
+`make install` gzips coan.1 with the wrong extension (.1). So Nix re-
+compresses it. Result: coan.1.1.gz, and a screen full of gobbledygook.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/5722
-base-commit: 757071af5bd1bf2563748be38f6248d0effa5fcc
+ pkgs/development/tools/analysis/coan/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/tools/analysis/coan/default.nix b/pkgs/development/tools/analysis/coan/default.nix
+index 0c0f60a507ab..202109cdbf68 100644
+--- a/pkgs/development/tools/analysis/coan/default.nix
++++ b/pkgs/development/tools/analysis/coan/default.nix
+@@ -13,6 +13,10 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
++  postInstall = ''
++    mv -v $out/share/man/man1/coan.1.{1,gz}
++  '';
++
+   meta = with stdenv.lib; {
+     description = "The C preprocessor chainsaw";
+     longDescription = ''
