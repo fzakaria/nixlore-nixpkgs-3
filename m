@@ -1,35 +1,18 @@
-From: "Tobias Geerinckx-Rice" <tobias.geerinckx.rice@gmail.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coan: don't double-gzip man page
-Date: Mon, 12 Jan 2015 03:54:33 +0000
-Message-ID: <5722.patch.9b7a58e1f973@nixpkgs.nixlore.dev>
-In-Reply-To: <5722@nixpkgs.nixlore.dev>
-References: <5722@nixpkgs.nixlore.dev>
+Subject: Poor signal-to-noise ratio in nix build log
+Date: Mon, 12 Jan 2015 04:56:33 +0000
+Message-ID: <5723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5722/commits/9b7a58e1f97315fb160854ba1d633512b50b463f
-X-GitHub-Login: nckx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5723
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`make install` gzips coan.1 with the wrong extension (.1). So Nix re-
-compresses it. Result: coan.1.1.gz, and a screen full of gobbledygook.
----
- pkgs/development/tools/analysis/coan/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+This all falls under the nix usability umbrella, but it would be nice if by default most packages hid command output unless something went wrong, only giving me high-level feedback unless I asked for more verbosity. The log output currently makes it almost impossible to figure out what's going on unless you use search functionality to skip over all the noise.
 
-diff --git a/pkgs/development/tools/analysis/coan/default.nix b/pkgs/development/tools/analysis/coan/default.nix
-index 0c0f60a507ab..202109cdbf68 100644
---- a/pkgs/development/tools/analysis/coan/default.nix
-+++ b/pkgs/development/tools/analysis/coan/default.nix
-@@ -13,6 +13,10 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
-+  postInstall = ''
-+    mv -v $out/share/man/man1/coan.1.{1,gz}
-+  '';
-+
-   meta = with stdenv.lib; {
-     description = "The C preprocessor chainsaw";
-     longDescription = ''
+I imagine fixing this would amount to wrapping the calls to the various `*phase` values in buffering wrappers that save their subprocess output but discard it if there are no errors (or write it to a log file). Not sure if some people like seeing all that output, but it doesn't seem like a great default.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/5723
