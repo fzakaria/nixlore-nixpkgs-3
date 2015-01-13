@@ -1,40 +1,30 @@
 From: "Tom Hunger" <tehunger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] haskellng: Fix elm ecosytem by adding a few special cases.
-Date: Tue, 13 Jan 2015 18:37:59 +0000
-Message-ID: <5747.patch.ffe05e74763b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] haskellng: disable safecopy's broken tests.
+Date: Tue, 13 Jan 2015 18:38:00 +0000
+Message-ID: <5747.patch.381ba6b22f7a@nixpkgs.nixlore.dev>
 In-Reply-To: <5747@nixpkgs.nixlore.dev>
 References: <5747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5747/commits/ffe05e74763b0cac1ebdece1485985394739a4f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5747/commits/381ba6b22f7a947c382ed7b60361ed98a0c61ee1
 X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-common.nix         | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ pkgs/development/haskell-modules/configuration-common.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index efb2a2a89dbf..3be34a38bbf7 100644
+index 3be34a38bbf7..fc2fd874dd9d 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -26,6 +26,18 @@ self: super: {
-   # Doesn't compile with lua 5.2.
-   hslua = super.hslua.override { lua = pkgs.lua5_1; };
+@@ -38,6 +38,8 @@ self: super: {
+   # release: bumped language-ecmascript's limit in git already.
+   elm-compiler = doJailbreak super.elm-compiler;
  
-+  # Please also remove optparse-applicative special case from
-+  # cabal2nix/hackage2nix.hs when removing the following.
-+  elm-make = super.elm-make.override {
-+    optparse-applicative = optparse-applicative_0_10_0;
-+  };
-+  elm-package = super.elm-package.override {
-+    optparse-applicative = optparse-applicative_0_10_0;
-+  };
-+  # elm-compiler jail-break can be removed after next elm-compiler
-+  # release: bumped language-ecmascript's limit in git already.
-+  elm-compiler = doJailbreak super.elm-compiler;
++  safecopy = dontCheck super.safecopy;
 +
    # "curl" means pkgs.curl
    git-annex = super.git-annex.override { inherit (pkgs) git rsync gnupg1 curl lsof openssh which bup perl wget; };
