@@ -1,17 +1,17 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "matejc" <matejc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv substitute: avoid using a temporary file
-Date: Tue, 13 Jan 2015 14:46:17 +0000
-Message-ID: <5714.c69754192@nixpkgs.nixlore.dev>
-In-Reply-To: <5714@nixpkgs.nixlore.dev>
-References: <5714@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rage: fix video for gstreamer engine
+Date: Tue, 13 Jan 2015 14:49:20 +0000
+Message-ID: <5745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5714#issuecomment-69754192
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5745
+X-GitHub-Login: matejc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you're sure that has the same end result, I'm fine with that :smile: 
+with this fix there are 2 working engines supported: xine and gstreamer
 
-If only we had a `pushf` and `popf` to push and pop file flags!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5745
+base-commit: 51b9c9b262a85e2658303d8706f56fa16fab04db
