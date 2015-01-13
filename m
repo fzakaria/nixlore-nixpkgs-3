@@ -1,17 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetchgit: give output a nicer name
-Date: Tue, 13 Jan 2015 16:48:34 +0000
-Message-ID: <5521.c69776249@nixpkgs.nixlore.dev>
-In-Reply-To: <5521@nixpkgs.nixlore.dev>
-References: <5521@nixpkgs.nixlore.dev>
+Subject: Re: "sudo modprobe" fails on NixOS, wrongly tries to access /lib/modules
+Date: Tue, 13 Jan 2015 18:14:42 +0000
+Message-ID: <5492.c69791101@nixpkgs.nixlore.dev>
+In-Reply-To: <5492@nixpkgs.nixlore.dev>
+References: <5492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5521#issuecomment-69776249
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5492#issuecomment-69791101
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed packages referring to "git-export", tested them, and pushed.
+Ah, thanks for this issue. I kept trying to modprobe a module but it would always fail. Got it working by just letting environment variables through:
 
-TODO: it might be suitable to adapt nix-prefetch-git.
+``` bash
+sudo -E modprobe v4l2loopback
+```
+
+:fireworks:
