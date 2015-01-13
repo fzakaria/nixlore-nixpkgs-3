@@ -1,17 +1,32 @@
-From: "matejc" <matejc@users.noreply.github.com>
+From: "Matej Cotman" <cotman.matej@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rage: fix video for gstreamer engine
-Date: Tue, 13 Jan 2015 14:49:20 +0000
-Message-ID: <5745@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rage: fix video for gstreamer engine
+Date: Tue, 13 Jan 2015 14:49:21 +0000
+Message-ID: <5745.patch.d4635ce9684f@nixpkgs.nixlore.dev>
+In-Reply-To: <5745@nixpkgs.nixlore.dev>
+References: <5745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5745/commits/d4635ce9684f2f7f25869215a9119d3268bc91d4
 X-GitHub-Login: matejc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-with this fix there are 2 working engines supported: xine and gstreamer
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/5745
-base-commit: 51b9c9b262a85e2658303d8706f56fa16fab04db
+ pkgs/desktops/e19/rage.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/desktops/e19/rage.nix b/pkgs/desktops/e19/rage.nix
+index 6cb6d3d24e83..2a5189f53f2c 100644
+--- a/pkgs/desktops/e19/rage.nix
++++ b/pkgs/desktops/e19/rage.nix
+@@ -27,7 +27,8 @@ stdenv.mkDerivation rec {
+   GST_PLUGIN_PATH = lib.makeSearchPath "lib/gstreamer-1.0" [
+     gst_all_1.gst-plugins-base
+     gst_all_1.gst-plugins-good
+-    gst_all_1.gst-plugins-bad ];
++    gst_all_1.gst-plugins-bad
++    gst_all_1.gst-libav ];
+   configurePhase = ''
+     ./autogen.sh --prefix=$out
+   '';
