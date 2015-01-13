@@ -1,32 +1,15 @@
-From: "Matej Cotman" <cotman.matej@gmail.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rage: fix video for gstreamer engine
-Date: Tue, 13 Jan 2015 14:49:21 +0000
-Message-ID: <5745.patch.d4635ce9684f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rage: fix video for gstreamer engine
+Date: Tue, 13 Jan 2015 15:12:11 +0000
+Message-ID: <5745.merged.1421161931@nixpkgs.nixlore.dev>
 In-Reply-To: <5745@nixpkgs.nixlore.dev>
 References: <5745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5745/commits/d4635ce9684f2f7f25869215a9119d3268bc91d4
-X-GitHub-Login: matejc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5745
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/e19/rage.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/desktops/e19/rage.nix b/pkgs/desktops/e19/rage.nix
-index 6cb6d3d24e83..2a5189f53f2c 100644
---- a/pkgs/desktops/e19/rage.nix
-+++ b/pkgs/desktops/e19/rage.nix
-@@ -27,7 +27,8 @@ stdenv.mkDerivation rec {
-   GST_PLUGIN_PATH = lib.makeSearchPath "lib/gstreamer-1.0" [
-     gst_all_1.gst-plugins-base
-     gst_all_1.gst-plugins-good
--    gst_all_1.gst-plugins-bad ];
-+    gst_all_1.gst-plugins-bad
-+    gst_all_1.gst-libav ];
-   configurePhase = ''
-     ./autogen.sh --prefix=$out
-   '';
+Merged into master as 2d586477dd82d977a531449b4e5af077a0364539.
