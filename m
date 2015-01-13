@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "j-keck" <j-keck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnuplot: bump to 5.0.0, allow choosing qt version
-Date: Tue, 13 Jan 2015 13:42:29 +0000
-Message-ID: <5703.c69745172@nixpkgs.nixlore.dev>
-In-Reply-To: <5703@nixpkgs.nixlore.dev>
-References: <5703@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] add kpcli: KeePass Command Line Interface
+Date: Tue, 13 Jan 2015 13:47:10 +0000
+Message-ID: <5742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5703#issuecomment-69745172
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5742
+X-GitHub-Login: j-keck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built locally successfully.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5742
+base-commit: 0ca664e99662d44ddbf52d798602d3fb97ab19e1
