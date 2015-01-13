@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing: Update to 0.10.20.
-Date: Tue, 13 Jan 2015 23:35:45 +0000
-Message-ID: <5753.merged.1421192145@nixpkgs.nixlore.dev>
-In-Reply-To: <5753@nixpkgs.nixlore.dev>
-References: <5753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] network-manager: update to 1.0.0
+Date: Tue, 13 Jan 2015 23:41:19 +0000
+Message-ID: <5754.c69844021@nixpkgs.nixlore.dev>
+In-Reply-To: <5754@nixpkgs.nixlore.dev>
+References: <5754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5753
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5754#issuecomment-69844021
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dfc048877275c941760fa29837ff06e4046962a3.
+Also can't you just use networkmanagerapplet as build input for plugins etc. instead of that libnm-gtk? The plugins derivations are not needed in networkmanagerapplet. Those symlinks are done in nixos and I think should be just removed from this expression, not even commented out.
