@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "nckx" <nckx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nodejs packages regression
-Date: Tue, 13 Jan 2015 22:21:11 +0000
-Message-ID: <5751.c69832351@nixpkgs.nixlore.dev>
-In-Reply-To: <5751@nixpkgs.nixlore.dev>
-References: <5751@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add lz4: very fast lossless compression
+Date: Tue, 13 Jan 2015 23:06:37 +0000
+Message-ID: <5752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5751#issuecomment-69832351
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5752
+X-GitHub-Login: nckx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Confirming it's not a nix 1.8 issue, older commit bd0d1e8 works fine.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5752
+base-commit: ca1116d29703769c950c0e32d420de1417216c08
