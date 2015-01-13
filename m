@@ -1,15 +1,17 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gst_plugins_good doesn't have libsoup support
-Date: Tue, 13 Jan 2015 21:57:02 +0000
-Message-ID: <5749.c69828384@nixpkgs.nixlore.dev>
-In-Reply-To: <5749@nixpkgs.nixlore.dev>
-References: <5749@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Wrap 'tig' command to add with git to PATH.
+Date: Tue, 13 Jan 2015 22:08:23 +0000
+Message-ID: <5750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5749#issuecomment-69828384
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5750
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat thank you!
+This ensures that git is added as a run-time dependency of tig and allows tig to find the git command even if git is not installed in the user environment. Fixes #5741.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5750
+base-commit: ca1116d29703769c950c0e32d420de1417216c08
