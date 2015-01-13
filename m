@@ -1,33 +1,17 @@
-From: "Tom Hunger" <tehunger@gmail.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] haskellng: Make haskell-zeromq4 pick up the correct zeromq nix package.
-Date: Tue, 13 Jan 2015 18:38:01 +0000
-Message-ID: <5747.patch.123039c22eb7@nixpkgs.nixlore.dev>
-In-Reply-To: <5747@nixpkgs.nixlore.dev>
-References: <5747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] New Haskell package: yesod-markdown
+Date: Tue, 13 Jan 2015 19:07:43 +0000
+Message-ID: <5679.c69799997@nixpkgs.nixlore.dev>
+In-Reply-To: <5679@nixpkgs.nixlore.dev>
+References: <5679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5747/commits/123039c22eb7f67d55b24842fbb23a27a0d35647
-X-GitHub-Login: teh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5679#issuecomment-69799997
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Personally, I stopped updating Haskell packages outside of `pkgs/development/haskell-modules` because I don't use them any more. So unless someone else picks up the task of running `hackage4nix` on that tree once in a while, those Haskell expressions will no longer be re-generated automatically, which means that you're free to edit them as you please. It's the wild west out there now. :-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index fc2fd874dd9d..839c17191ac3 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -40,6 +40,10 @@ self: super: {
- 
-   safecopy = dontCheck super.safecopy;
- 
-+  zeromq4-haskell = super.zeromq4-haskell.override {
-+       zeromq = pkgs.zeromq4;
-+  };
-+
-   # "curl" means pkgs.curl
-   git-annex = super.git-annex.override { inherit (pkgs) git rsync gnupg1 curl lsof openssh which bup perl wget; };
- 
+@nkaretnikov, if you feel that the license of that package is not properly specified in the Cabal file, then IMHO the best thing to do is to inform the upstream author about this issue so that he can fix his package. Ultimately, editing these files manually is not going to scale with 8000 Haskell packages out there. We have a strong interest in helping to make the Cabal files consistent (and other distributions have the same interest).
