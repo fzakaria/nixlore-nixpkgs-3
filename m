@@ -1,15 +1,16 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix haskell-ng on darwin
-Date: Tue, 13 Jan 2015 21:35:44 +0000
-Message-ID: <5746.c69824826@nixpkgs.nixlore.dev>
-In-Reply-To: <5746@nixpkgs.nixlore.dev>
-References: <5746@nixpkgs.nixlore.dev>
+Subject: Re: gst_plugins_good doesn't have libsoup support
+Date: Tue, 13 Jan 2015 21:50:45 +0000
+Message-ID: <5749.c69827304@nixpkgs.nixlore.dev>
+In-Reply-To: <5749@nixpkgs.nixlore.dev>
+References: <5749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5746#issuecomment-69824826
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5749#issuecomment-69827304
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting. This feels a little crazy, but apparently that's how it is. Thanks for the build log! I've added the `--with-gcc` flag in commit 67312f83ad8171579e25772e577c81b3fb8abdb9. I used a slightly different syntax to avoid triggering an all-out rebuild on Linux.
+- For gst-1 the logs show libsoup is detected and used,
+- for gst-0.10 it isn't in `buildInputs`.
