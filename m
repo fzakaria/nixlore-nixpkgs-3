@@ -1,21 +1,15 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "commandodev" <commandodev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "sudo modprobe" fails on NixOS, wrongly tries to access /lib/modules
-Date: Tue, 13 Jan 2015 18:14:42 +0000
-Message-ID: <5492.c69791101@nixpkgs.nixlore.dev>
-In-Reply-To: <5492@nixpkgs.nixlore.dev>
-References: <5492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Latest version of mvc
+Date: Wed, 14 Jan 2015 08:24:24 +0000
+Message-ID: <5520.closed.1421223864@nixpkgs.nixlore.dev>
+In-Reply-To: <5520@nixpkgs.nixlore.dev>
+References: <5520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5492#issuecomment-69791101
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5520
+X-GitHub-Login: commandodev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, thanks for this issue. I kept trying to modprobe a module but it would always fail. Got it working by just letting environment variables through:
-
-``` bash
-sudo -E modprobe v4l2loopback
-```
-
-:fireworks:
+Closed without merging.
