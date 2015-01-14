@@ -1,21 +1,15 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't install ghc-7.8.4 on Mac Os : Yosemite
-Date: Wed, 14 Jan 2015 18:20:23 +0000
-Message-ID: <5768.c69963935@nixpkgs.nixlore.dev>
-In-Reply-To: <5768@nixpkgs.nixlore.dev>
-References: <5768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchFromGitHub: add option for custom name
+Date: Wed, 14 Jan 2015 18:21:15 +0000
+Message-ID: <5770.merged.1421259675@nixpkgs.nixlore.dev>
+In-Reply-To: <5770@nixpkgs.nixlore.dev>
+References: <5770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5768#issuecomment-69963935
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5770
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, this error is exactly what indicates that the command-line tools have not been installed.
-
-Run these two commands:
-- `xcode-select --install`
-- `sudo clang`
-
-Once both work, you should be good to go.
+Merged into master as 1b34559ff57eeccfd05e441df69fdb2b1cd81899.
