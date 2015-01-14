@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't install ghc-7.8.4 on Mac Os : Yosemite
-Date: Wed, 14 Jan 2015 16:42:33 +0000
-Message-ID: <5768.c69946681@nixpkgs.nixlore.dev>
-In-Reply-To: <5768@nixpkgs.nixlore.dev>
-References: <5768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] awscli: bump version and fix missing runtime dependency
+Date: Wed, 14 Jan 2015 16:43:17 +0000
+Message-ID: <5678.c69946830@nixpkgs.nixlore.dev>
+In-Reply-To: <5678@nixpkgs.nixlore.dev>
+References: <5678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5768#issuecomment-69946681
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5678#issuecomment-69946830
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nix support on Darwin is heavily under construction. My understanding is that you'll have to follow a different branch in order to build on Yosemite. I hope @joelteon or @jwiegley can point you into the right direction.
+(travis failure due to unrelated pypy problems, as far as I can tell)
