@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "commandodev" <commandodev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdal: fix the build
-Date: Wed, 14 Jan 2015 08:30:35 +0000
-Message-ID: <5761.merged.1421224235@nixpkgs.nixlore.dev>
-In-Reply-To: <5761@nixpkgs.nixlore.dev>
-References: <5761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Haskell: Bump 'mvc' to 1.0.3
+Date: Wed, 14 Jan 2015 08:30:39 +0000
+Message-ID: <5762.c69884072@nixpkgs.nixlore.dev>
+In-Reply-To: <5762@nixpkgs.nixlore.dev>
+References: <5762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5761
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5762#issuecomment-69884072
+X-GitHub-Login: commandodev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f31f8a9f3cc0d76b5b5166657fca570834333af.
+Thanks @k0001!
