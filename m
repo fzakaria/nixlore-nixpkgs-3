@@ -1,15 +1,18 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "ocharles" <ocharles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Atom: updated to 0.171.0
-Date: Wed, 14 Jan 2015 10:29:01 +0000
-Message-ID: <5756.c69896840@nixpkgs.nixlore.dev>
-In-Reply-To: <5756@nixpkgs.nixlore.dev>
-References: <5756@nixpkgs.nixlore.dev>
+Subject: haskellngPackages: Should `env` provide `cabal-install`?
+Date: Wed, 14 Jan 2015 10:30:28 +0000
+Message-ID: <5764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5756#issuecomment-69896840
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5764
+X-GitHub-Login: ocharles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems that 0.172.0 is out already.
+The new `haskellngPackages` gives us the very nice `env` attribute, and when combined with `cabal2nix --shell` it's trivial to enter a build environment for projects. However, the build environment doesn't contain `cabal` itself, which means that we have to manually edit the `shell.nix` to bring that tool in.
+
+@peti, what do you think about having `env` always depend on `cabal-install`?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/5764
