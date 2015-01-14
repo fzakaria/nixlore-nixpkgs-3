@@ -1,15 +1,15 @@
-From: "maxigit" <maxigit@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't install ghc-7.8.4 on Mac Os : Yosemite
-Date: Wed, 14 Jan 2015 16:59:34 +0000
-Message-ID: <5768.c69949864@nixpkgs.nixlore.dev>
-In-Reply-To: <5768@nixpkgs.nixlore.dev>
-References: <5768@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plan9port: fix acme font loading
+Date: Wed, 14 Jan 2015 16:59:57 +0000
+Message-ID: <5771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5768#issuecomment-69949864
-X-GitHub-Login: maxigit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5771
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm new to nix, could you explain ? I guess you mean subscribe to another channel , but how exactly ?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5771
+base-commit: 0ab270770bceb681836767d8b09216afb0423b30
