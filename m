@@ -1,15 +1,15 @@
-From: "commandodev" <commandodev@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Haskell: Bump 'mvc' to 1.0.3
-Date: Wed, 14 Jan 2015 08:30:39 +0000
-Message-ID: <5762.c69884072@nixpkgs.nixlore.dev>
-In-Reply-To: <5762@nixpkgs.nixlore.dev>
-References: <5762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdal: fix the build
+Date: Wed, 14 Jan 2015 08:31:10 +0000
+Message-ID: <5761.c69884124@nixpkgs.nixlore.dev>
+In-Reply-To: <5761@nixpkgs.nixlore.dev>
+References: <5761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5762#issuecomment-69884072
-X-GitHub-Login: commandodev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5761#issuecomment-69884124
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @k0001!
+Awesome, thanks!
