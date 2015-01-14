@@ -1,17 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "nckx" <nckx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] network-manager: update to 1.0.0
-Date: Wed, 14 Jan 2015 08:57:16 +0000
-Message-ID: <5754.c69886624@nixpkgs.nixlore.dev>
-In-Reply-To: <5754@nixpkgs.nixlore.dev>
-References: <5754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add stress-ng 0.03.09: stress test a computer system
+Date: Wed, 14 Jan 2015 09:02:48 +0000
+Message-ID: <5763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5754#issuecomment-69886624
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5763
+X-GitHub-Login: nckx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Damn I think you were right, I was fooled by these symlinks: https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/networking/networkmanager.nix#L136
-
-But they do not include the libs. So I guess your previous libnm-gtk was the right approach, sorry :-( I will test it once I go back home, unless @iElectric does it first.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5763
+base-commit: 0f31f8a9f3cc0d76b5b5166657fca570834333af
