@@ -1,23 +1,17 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "madjar" <madjar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix fetchFromGithub to work with revs that contain '/'
-Date: Wed, 14 Jan 2015 16:26:47 +0000
-Message-ID: <5769.c69943655@nixpkgs.nixlore.dev>
-In-Reply-To: <5769@nixpkgs.nixlore.dev>
-References: <5769@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fetchFromGitHub: add option for custom name
+Date: Wed, 14 Jan 2015 16:39:31 +0000
+Message-ID: <5770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5769#issuecomment-69943655
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5770
+X-GitHub-Login: madjar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably we should just make `name` overridable, e.g.
+This is necessary when the rev name contains a "/"
 
-```
-fetchFromGitHub = { owner, repo, rev, sha256, name ? "${repo}-${rev}-src"  }: fetchzip {
-  inherit name;
- ...
-```
-
-That's similar to `fetchurl` which also sometimes needs an overriden `name`.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5770
+base-commit: 0ab270770bceb681836767d8b09216afb0423b30
