@@ -1,15 +1,20 @@
-From: "ocharles" <ocharles@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How do I regenerate hackage-packages.nix?
-Date: Wed, 14 Jan 2015 13:35:28 +0000
-Message-ID: <5765.c69916271@nixpkgs.nixlore.dev>
-In-Reply-To: <5765@nixpkgs.nixlore.dev>
-References: <5765@nixpkgs.nixlore.dev>
+Subject: Issue when upgrading and dbus not starting
+Date: Wed, 14 Jan 2015 14:17:55 +0000
+Message-ID: <5767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5765#issuecomment-69916271
-X-GitHub-Login: ocharles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5767
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's certainly no room for interpretation error, that's for sure :)
+```
+Unit dbus.service cannot be reloaded because it is inactive.
+```
+
+I think this has to do with the system activation of systemd services during nixos-rebuild. I think it happens when dbus needs to be first stopped. cc @edolstra perhaps ignoring the error when reloading dbus is fine?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/5767
