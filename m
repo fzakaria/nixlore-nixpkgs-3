@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: avahi-daemon does not start at boot
-Date: Wed, 14 Jan 2015 23:48:05 +0000
-Message-ID: <5721.closed.1421279285@nixpkgs.nixlore.dev>
-In-Reply-To: <5721@nixpkgs.nixlore.dev>
-References: <5721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scala: update to 2.11.5
+Date: Thu, 15 Jan 2015 00:10:59 +0000
+Message-ID: <5774.merged.1421280659@nixpkgs.nixlore.dev>
+In-Reply-To: <5774@nixpkgs.nixlore.dev>
+References: <5774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5721
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5774
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as e38c351f2b06f866537a3d584d1f9b95bdf25a0e.
