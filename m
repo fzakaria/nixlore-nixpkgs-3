@@ -1,38 +1,19 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "brendanlong" <brendanlong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] redshift: disable a failing phase (hidden by #7524)
-Date: Thu, 15 Jan 2015 22:48:57 +0000
-Message-ID: <5796.patch.cba76fa50042@nixpkgs.nixlore.dev>
-In-Reply-To: <5796@nixpkgs.nixlore.dev>
-References: <5796@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go: Update to version 1.4.1.
+Date: Thu, 15 Jan 2015 23:37:14 +0000
+Message-ID: <5797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5796/commits/cba76fa500423d70699ea8686976d8197c8daf7b
-X-GitHub-Login: pmahoney
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5797
+X-GitHub-Login: brendanlong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The wrapped file $out/bin/redshift-gtk doesn't exist.
-/cc maintainer @mornfall and #7655.
----
- pkgs/applications/misc/redshift/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Also had to fix the code that was trying to make sure the go-\* folders get renamed to just "go". The problem was that the postUnpack step was creating the "go" directory, which caused `if [ ! -d go ]` to always fail.
 
-diff --git a/pkgs/applications/misc/redshift/default.nix b/pkgs/applications/misc/redshift/default.nix
-index 6070c560815d..c5095d9f9eea 100644
---- a/pkgs/applications/misc/redshift/default.nix
-+++ b/pkgs/applications/misc/redshift/default.nix
-@@ -23,11 +23,11 @@ stdenv.mkDerivation rec {
-   preInstall = ''
-     substituteInPlace src/redshift-gtk/redshift-gtk python --replace "/usr/bin/env python" "${python}/bin/${python.executable}"
-   '';
--
-+/*
-   postInstall = ''
-     wrapProgram "$out/bin/redshift-gtk" --prefix PYTHONPATH : $PYTHONPATH:${pygtk}/lib/${python.libPrefix}/site-packages/gtk-2.0:${pyxdg}/lib/${python.libPrefix}/site-packages/pyxdg:$out/lib/${python.libPrefix}/site-packages
-   '';
--
-+*/
-   meta = with stdenv.lib; {
-     description = "changes the color temperature of your screen gradually";
-     longDescription = ''
+I also removed the -v from the `cp` since it was annoying and made it hard to debug.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5797
+base-commit: 415b32311f1f35e1cca63735ed093d2b5a7ae1a9
