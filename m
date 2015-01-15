@@ -1,41 +1,40 @@
-From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] openssl: Update to 1.0.1n
-Date: Thu, 15 Jan 2015 22:48:40 +0000
-Message-ID: <5796.patch.415407bd9328@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] gtk3: maintenance update
+Date: Thu, 15 Jan 2015 22:48:41 +0000
+Message-ID: <5796.patch.2e0373ee660b@nixpkgs.nixlore.dev>
 In-Reply-To: <5796@nixpkgs.nixlore.dev>
 References: <5796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5796/commits/415407bd9328f9685d5abe5f0ff841af42dec017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5796/commits/2e0373ee660bb51882ee3d0eaf87a1304773a404
 X-GitHub-Login: pmahoney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CVE-2015-4000, CVE-2015-1788, CVE-2015-1789, CVE-2015-1790, CVE-2015-1792, CVE-2015-1791, CVE-2014-8176
 ---
- pkgs/development/libraries/openssl/default.nix | 4 ++--
+ pkgs/development/libraries/gtk+/3.x.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index d475f7ae8331..e8ecb5a57753 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
-@@ -2,7 +2,7 @@
- , withCryptodev ? false, cryptodevHeaders }:
+diff --git a/pkgs/development/libraries/gtk+/3.x.nix b/pkgs/development/libraries/gtk+/3.x.nix
+index 4bc31b99e828..ac0fc53e755f 100644
+--- a/pkgs/development/libraries/gtk+/3.x.nix
++++ b/pkgs/development/libraries/gtk+/3.x.nix
+@@ -10,7 +10,7 @@ assert cupsSupport -> cups != null;
  
  let
--  name = "openssl-1.0.1m";
-+  name = "openssl-1.0.1n";
+   ver_maj = "3.16";
+-  ver_min = "3";
++  ver_min = "4";
+   version = "${ver_maj}.${ver_min}";
+ in
+ stdenv.mkDerivation rec {
+@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
  
-   opensslCrossSystem = stdenv.lib.attrByPath [ "openssl" "system" ]
-     (throw "openssl needs its platform name cross building" null)
-@@ -23,7 +23,7 @@ stdenv.mkDerivation {
-       "http://www.openssl.org/source/${name}.tar.gz"
-       "http://openssl.linux-mirror.org/source/${name}.tar.gz"
-     ];
--    sha256 = "0x7gvyybmqm4lv62mlhlm80f1rn7il2qh8224rahqv0i15xhnpq9";
-+    sha1 = "2f6ea1e0f2724aca1805392e4387df8361442ace";
+   src = fetchurl {
+     url = "mirror://gnome/sources/gtk+/${ver_maj}/gtk+-${version}.tar.xz";
+-    sha256 = "195ykv53sl2gsc847wcnd79zilm1yzcc2cfjxnrakhh2dd5gshr9";
++    sha256 = "13pwj12m55mbhdaiar57q2ivdsm3lm5ycyhvm8gak0fblkbxpr8y";
    };
  
-   patches = (patchesCross false) ++ extraPatches;
+   nativeBuildInputs = [ pkgconfig gettext gobjectIntrospection perl ];
