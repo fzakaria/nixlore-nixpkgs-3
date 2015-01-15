@@ -1,75 +1,57 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] xorg {xorg-docs,kbproto}: minor updates
-Date: Thu, 15 Jan 2015 22:47:45 +0000
-Message-ID: <5796.patch.471a2a7ee7cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] xorg.x11perf: larger update
+Date: Thu, 15 Jan 2015 22:47:46 +0000
+Message-ID: <5796.patch.0e270def52fe@nixpkgs.nixlore.dev>
 In-Reply-To: <5796@nixpkgs.nixlore.dev>
 References: <5796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5796/commits/471a2a7ee7cfdaba691471acf2556a5bc48b105a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5796/commits/0e270def52fe334c271a339a1004d3569542a320
 X-GitHub-Login: pmahoney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Seems to run fine.
 ---
- pkgs/servers/x11/xorg/default.nix       | 12 ++++++------
- pkgs/servers/x11/xorg/tarballs-7.7.list |  4 ++--
- 2 files changed, 8 insertions(+), 8 deletions(-)
+ pkgs/servers/x11/xorg/default.nix       | 10 +++++-----
+ pkgs/servers/x11/xorg/tarballs-7.7.list |  2 +-
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index f16bc23d76a7..f996db7f9afe 100644
+index f996db7f9afe..8834a5e59fb6 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -545,11 +545,11 @@ let
+@@ -1145,14 +1145,14 @@ let
    }) // {inherit ;};
  
-   kbproto = (mkDerivation "kbproto" {
--    name = "kbproto-1.0.6";
-+    name = "kbproto-1.0.7";
+   x11perf = (mkDerivation "x11perf" {
+-    name = "x11perf-1.5.4";
++    name = "x11perf-1.6.0";
      builder = ./builder.sh;
      src = fetchurl {
--      url = mirror://xorg/X11R7.7/src/everything/kbproto-1.0.6.tar.bz2;
--      sha256 = "0yal11hhpiisy3w8wmacsdzzzcnc3xwnswxz8k7zri40xc5aqz03";
-+      url = mirror://xorg/individual/proto/kbproto-1.0.7.tar.bz2;
-+      sha256 = "0mxqj1pzhjpz9495vrjnpi10kv2n1s4vs7di0sh3yvipfq5j30pq";
+-      url = mirror://xorg/X11R7.7/src/everything/x11perf-1.5.4.tar.bz2;
+-      sha256 = "111iwpxhnxjiq44w96zf0kszg5zpgv1g3ayx18v4nhdzl9bqivi4";
++      url = mirror://xorg/individual/app/x11perf-1.6.0.tar.bz2;
++      sha256 = "0lb716yfdb8f11h4cz93d1bapqdxf1xplsb21kbp4xclq7g9hw78";
      };
-     buildInputs = [pkgconfig ];
-   }) // {inherit ;};
-@@ -2055,11 +2055,11 @@ let
-   }) // {inherit ;};
+-    buildInputs = [pkgconfig libX11 libXext libXft libXmu libXrender ];
+-  }) // {inherit libX11 libXext libXft libXmu libXrender ;};
++    buildInputs = [pkgconfig libX11 libXext libXft libXmu xproto libXrender ];
++  }) // {inherit libX11 libXext libXft libXmu xproto libXrender ;};
  
-   xorgdocs = (mkDerivation "xorgdocs" {
--    name = "xorg-docs-1.7";
-+    name = "xorg-docs-1.7.1";
-     builder = ./builder.sh;
-     src = fetchurl {
--      url = mirror://xorg/X11R7.7/src/everything/xorg-docs-1.7.tar.bz2;
--      sha256 = "0prphdba6kgr1bxk7r07wxxx6x6pqjw6prr5qclypsb5sf5r3cdr";
-+      url = mirror://xorg/individual/doc/xorg-docs-1.7.1.tar.bz2;
-+      sha256 = "0jrc4jmb4raqawx0j9jmhgasr0k6sxv0bm2hrxjh9hb26iy6gf14";
-     };
-     buildInputs = [pkgconfig ];
-   }) // {inherit ;};
+   xauth = (mkDerivation "xauth" {
+     name = "xauth-1.0.9";
 diff --git a/pkgs/servers/x11/xorg/tarballs-7.7.list b/pkgs/servers/x11/xorg/tarballs-7.7.list
-index 5821390110e9..39ea8caa60a6 100644
+index 39ea8caa60a6..baded542cab3 100644
 --- a/pkgs/servers/x11/xorg/tarballs-7.7.list
 +++ b/pkgs/servers/x11/xorg/tarballs-7.7.list
-@@ -49,7 +49,7 @@ mirror://xorg/X11R7.7/src/everything/font-xfree86-type1-1.0.4.tar.bz2
- mirror://xorg/individual/proto/glproto-1.4.17.tar.bz2
- mirror://xorg/individual/app/iceauth-1.0.7.tar.bz2
- mirror://xorg/individual/proto/inputproto-2.3.1.tar.bz2
--mirror://xorg/X11R7.7/src/everything/kbproto-1.0.6.tar.bz2
-+mirror://xorg/individual/proto/kbproto-1.0.7.tar.bz2
- mirror://xorg/X11R7.7/src/everything/libAppleWM-1.4.1.tar.bz2
- mirror://xorg/individual/lib/libdmx-1.1.3.tar.bz2
- mirror://xorg/individual/lib/libxshmfence-1.2.tar.bz2
-@@ -177,7 +177,7 @@ mirror://xorg/individual/app/xlsclients-1.1.3.tar.bz2
- mirror://xorg/individual/app/xlsfonts-1.0.5.tar.bz2
- mirror://xorg/individual/app/xmag-1.0.6.tar.bz2
- mirror://xorg/individual/app/xmodmap-1.0.9.tar.bz2
--mirror://xorg/X11R7.7/src/everything/xorg-docs-1.7.tar.bz2
-+mirror://xorg/individual/doc/xorg-docs-1.7.1.tar.bz2
- mirror://xorg/individual/xserver/xorg-server-1.16.4.tar.bz2
- mirror://xorg/X11R7.7/src/everything/xorg-sgml-doctools-1.11.tar.bz2
- mirror://xorg/X11R7.7/src/everything/xpr-1.0.4.tar.bz2
+@@ -102,7 +102,7 @@ mirror://xorg/individual/app/twm-1.0.9.tar.bz2
+ mirror://xorg/individual/util/util-macros-1.19.0.tar.bz2
+ mirror://xorg/individual/proto/videoproto-2.3.2.tar.bz2
+ mirror://xorg/X11R7.7/src/everything/windowswmproto-1.0.4.tar.bz2
+-mirror://xorg/X11R7.7/src/everything/x11perf-1.5.4.tar.bz2
++mirror://xorg/individual/app/x11perf-1.6.0.tar.bz2
+ mirror://xorg/individual/app/xauth-1.0.9.tar.bz2
+ mirror://xorg/individual/app/xbacklight-1.2.1.tar.bz2
+ mirror://xorg/X11R7.7/src/everything/xbitmaps-1.1.1.tar.bz2
