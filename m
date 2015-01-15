@@ -1,120 +1,95 @@
 From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] openssl: Cleanup some old, untested patches
-Date: Thu, 15 Jan 2015 22:48:02 +0000
-Message-ID: <5796.patch.afa585971691@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] openssl: Remove References to OPENSSL_X509_CERT_FILE
+Date: Thu, 15 Jan 2015 22:48:03 +0000
+Message-ID: <5796.patch.867d2c5c464f@nixpkgs.nixlore.dev>
 In-Reply-To: <5796@nixpkgs.nixlore.dev>
 References: <5796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5796/commits/afa5859716914cce8e3d8b13a6692c100bd96723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5796/commits/867d2c5c464fd87268f71942beded17d7e1e5b9c
 X-GitHub-Login: pmahoney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../openssl/cert-file-path-max.patch          | 34 ----------------
- .../libraries/openssl/cert-file.patch         | 39 -------------------
- .../development/libraries/openssl/default.nix | 25 +-----------
- pkgs/development/libraries/openssl/gnu.patch  | 25 ------------
- .../libraries/openssl/hurd-target.patch       | 12 ------
- .../libraries/openssl/kfreebsd-gnu.patch      | 36 -----------------
- 6 files changed, 1 insertion(+), 170 deletions(-)
- delete mode 100644 pkgs/development/libraries/openssl/cert-file-path-max.patch
- delete mode 100644 pkgs/development/libraries/openssl/cert-file.patch
- delete mode 100644 pkgs/development/libraries/openssl/gnu.patch
- delete mode 100644 pkgs/development/libraries/openssl/hurd-target.patch
- delete mode 100644 pkgs/development/libraries/openssl/kfreebsd-gnu.patch
+ nixos/modules/programs/venus.nix              |  2 +-
+ nixos/modules/security/ca.nix                 |  2 --
+ .../cluster/panamax/api/default.nix           |  1 -
+ .../instant-messengers/tkabber/default.nix    |  2 +-
+ .../git-and-tools/git/cert-path.patch         |  2 +-
+ .../development/libraries/openssl/1.0.2.x.nix | 25 +------------------
+ .../lwp-protocol-https-cert-file.patch        |  6 ++---
+ 7 files changed, 7 insertions(+), 33 deletions(-)
 
-diff --git a/pkgs/development/libraries/openssl/cert-file-path-max.patch b/pkgs/development/libraries/openssl/cert-file-path-max.patch
-deleted file mode 100644
-index 50621c5cb820..000000000000
---- a/pkgs/development/libraries/openssl/cert-file-path-max.patch
-+++ /dev/null
-@@ -1,34 +0,0 @@
--This patch, to be applied after `cert-file.patch', fixes compilation
--on GNU/Hurd where `PATH_MAX' is not defined.
--
--diff -ubB --show-c-function openssl-1.0.0e/crypto/x509/x509_def.c.orig openssl-1.0.0e/crypto/x509/x509_def.c
----- openssl-1.0.0e/crypto/x509/x509_def.c.orig	2012-01-06 00:08:48.000000000 +0100
--+++ openssl-1.0.0e/crypto/x509/x509_def.c	2012-01-06 00:11:29.000000000 +0100
--@@ -58,6 +58,7 @@
-- 
-- #include <stdio.h>
-- #include <stdlib.h>
--+#include <string.h>
-- #include <limits.h>
-- #include <unistd.h>
-- #include <sys/types.h>
--@@ -76,14 +77,16 @@ const char *X509_get_default_cert_dir(vo
-- 
-- const char *X509_get_default_cert_file(void)
-- 	{
---	static char buf[PATH_MAX] = X509_CERT_FILE;
--+	static char *buf;
-- 	static int init = 0;
-- 	if (!init) {
-- 	    init = 1;
-- 	    char * s = getenv("OPENSSL_X509_CERT_FILE");
-- 	    if (s && getuid() == geteuid()) {
---		strncpy(buf, s, sizeof(buf));
---		buf[sizeof(buf) - 1] = 0;
--+	         buf = strdup(s);
--+	    }
--+	    if (!s) {
--+	         buf = strdup(X509_CERT_FILE);
-- 	    }
-- 	}
-- 	return buf;
-diff --git a/pkgs/development/libraries/openssl/cert-file.patch b/pkgs/development/libraries/openssl/cert-file.patch
-deleted file mode 100644
-index e6e661112015..000000000000
---- a/pkgs/development/libraries/openssl/cert-file.patch
-+++ /dev/null
-@@ -1,39 +0,0 @@
--diff -ru openssl-1.0.1m-orig/crypto/x509/x509_def.c openssl-1.0.1m/crypto/x509/x509_def.c
----- openssl-1.0.1m-orig/crypto/x509/x509_def.c	2015-03-19 14:19:00.000000000 +0100
--+++ openssl-1.0.1m/crypto/x509/x509_def.c	2015-03-19 15:50:44.676683616 +0100
--@@ -57,6 +57,10 @@
--  */
-- 
-- #include <stdio.h>
--+#include <stdlib.h>
--+#include <limits.h>
--+#include <unistd.h>
--+#include <sys/types.h>
-- #include "cryptlib.h"
-- #include <openssl/crypto.h>
-- #include <openssl/x509.h>
--@@ -78,7 +82,23 @@
-- 
-- const char *X509_get_default_cert_file(void)
-- {
---    return (X509_CERT_FILE);
--+    static char buf[PATH_MAX] = X509_CERT_FILE;
--+    static int init = 0;
--+    if (!init) {
--+        init = 1;
--+        char * s = getenv("OPENSSL_X509_CERT_FILE");
--+        if (s) {
--+#ifndef OPENSSL_SYS_WINDOWS
--+            if (getuid() == geteuid()) {
--+#endif
--+                strncpy(buf, s, sizeof(buf));
--+                buf[sizeof(buf) - 1] = 0;
--+#ifndef OPENSSL_SYS_WINDOWS
--+            }
--+#endif
--+        }
--+    }
--+    return buf;
-- }
-- 
-- const char *X509_get_default_cert_dir_env(void)
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index 7f428fd584b9..68ddcb68f475 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
+diff --git a/nixos/modules/programs/venus.nix b/nixos/modules/programs/venus.nix
+index 2b70a795f4fd..3b5ae07e82f7 100644
+--- a/nixos/modules/programs/venus.nix
++++ b/nixos/modules/programs/venus.nix
+@@ -166,7 +166,7 @@ in
+         script = "exec venus-planet ${configFile}";
+         serviceConfig.User = "${cfg.user}";
+         serviceConfig.Group = "${cfg.group}";
+-        environment.OPENSSL_X509_CERT_FILE = "/etc/ssl/certs/ca-bundle.crt";
++        environment.SSL_CERT_FILE = "/etc/ssl/certs/ca-bundle.crt";
+         startAt = cfg.dates;
+       };
+ 
+diff --git a/nixos/modules/security/ca.nix b/nixos/modules/security/ca.nix
+index 595b9476fa5f..dec5a62dcf04 100644
+--- a/nixos/modules/security/ca.nix
++++ b/nixos/modules/security/ca.nix
+@@ -66,8 +66,6 @@ in
+ 
+     environment.sessionVariables =
+       { SSL_CERT_FILE          = "/etc/ssl/certs/ca-certificates.crt";
+-        # FIXME: unneeded - remove eventually.
+-        OPENSSL_X509_CERT_FILE = "/etc/ssl/certs/ca-certificates.crt";
+         # FIXME: unneeded - remove eventually.
+         GIT_SSL_CAINFO         = "/etc/ssl/certs/ca-certificates.crt";
+       };
+diff --git a/pkgs/applications/networking/cluster/panamax/api/default.nix b/pkgs/applications/networking/cluster/panamax/api/default.nix
+index dae0315a31b2..8bb19cb3eb89 100644
+--- a/pkgs/applications/networking/cluster/panamax/api/default.nix
++++ b/pkgs/applications/networking/cluster/panamax/api/default.nix
+@@ -62,7 +62,6 @@ stdenv.mkDerivation rec {
+       --prefix "PATH" : "$out/share/panamax-api/bin:${env.ruby}/bin:$PATH" \
+       --prefix "HOME" : "$out/share/panamax-api" \
+       --prefix "GEM_HOME" : "${env}/${env.ruby.gemPath}" \
+-      --prefix "OPENSSL_X509_CERT_FILE" : "${cacert}/ca-bundle.crt" \
+       --prefix "SSL_CERT_FILE" : "${cacert}/ca-bundle.crt" \
+       --prefix "GEM_PATH" : "$out/share/panamax-api:${bundler}/${env.ruby.gemPath}"
+   '';
+diff --git a/pkgs/applications/networking/instant-messengers/tkabber/default.nix b/pkgs/applications/networking/instant-messengers/tkabber/default.nix
+index 2b3703bc2799..d0cc333c71b6 100644
+--- a/pkgs/applications/networking/instant-messengers/tkabber/default.nix
++++ b/pkgs/applications/networking/instant-messengers/tkabber/default.nix
+@@ -43,7 +43,7 @@ in mkTkabber (main // {
+   postPatch = ''
+     substituteInPlace login.tcl --replace \
+       "custom::defvar loginconf(sslcacertstore) \"\"" \
+-      "custom::defvar loginconf(sslcacertstore) \$env(OPENSSL_X509_CERT_FILE)"
++      "custom::defvar loginconf(sslcacertstore) \$env(SSL_CERT_FILE)"
+   '' + optionalString (theme != null) ''
+     themePath="$out/share/doc/tkabber/examples/xrdb/${theme}.xrdb"
+     sed -i '/^if.*load_default_xrdb/,/^}$/ {
+diff --git a/pkgs/applications/version-management/git-and-tools/git/cert-path.patch b/pkgs/applications/version-management/git-and-tools/git/cert-path.patch
+index 846752f5bfe3..7d5dca9abfeb 100644
+--- a/pkgs/applications/version-management/git-and-tools/git/cert-path.patch
++++ b/pkgs/applications/version-management/git-and-tools/git/cert-path.patch
+@@ -5,7 +5,7 @@ diff -ru -x '*~' git-1.9.2-orig/git-send-email.perl git-1.9.2/git-send-email.per
+  		return;
+  	}
+  
+-+	$smtp_ssl_cert_path //= $ENV{'OPENSSL_X509_CERT_FILE'};
+++	$smtp_ssl_cert_path //= $ENV{'SSL_CERT_FILE'};
+ +
+  	if (!defined $smtp_ssl_cert_path) {
+  		# use the OpenSSL defaults
+diff --git a/pkgs/development/libraries/openssl/1.0.2.x.nix b/pkgs/development/libraries/openssl/1.0.2.x.nix
+index 18c533ea1886..a1645189161a 100644
+--- a/pkgs/development/libraries/openssl/1.0.2.x.nix
++++ b/pkgs/development/libraries/openssl/1.0.2.x.nix
 @@ -10,30 +10,7 @@ let
  
    patchesCross = isCross: let
@@ -147,94 +122,24 @@ index 7f428fd584b9..68ddcb68f475 100644
  
    extraPatches = stdenv.lib.optional stdenv.isCygwin ./1.0.1-cygwin64.patch;
  in
-diff --git a/pkgs/development/libraries/openssl/gnu.patch b/pkgs/development/libraries/openssl/gnu.patch
-deleted file mode 100644
-index 3cc6d049c944..000000000000
---- a/pkgs/development/libraries/openssl/gnu.patch
-+++ /dev/null
-@@ -1,25 +0,0 @@
--Patch to fix compilation on GNU/Hurd and GNU/kFreeBSD.
--
----- openssl-1.0.0e/Configure	2012-01-06 00:39:49.000000000 +0100
--+++ openssl-1.0.0e/Configure	2012-01-06 00:39:51.000000000 +0100
--@@ -563,7 +563,7 @@ my %table=(
-- "newsos4-gcc","gcc:-O -DB_ENDIAN::(unknown):NEWS4:-lmld -liberty:BN_LLONG RC4_CHAR RC4_CHUNK DES_PTR DES_RISC1 DES_UNROLL BF_PTR::::",
-- 
-- ##### GNU Hurd
---"hurd-x86",  "gcc:-DL_ENDIAN -DTERMIOS -O3 -fomit-frame-pointer -march=i486 -Wall::-D_REENTRANT::-ldl:BN_LLONG ${x86_gcc_des} ${x86_gcc_opts}:${x86_elf_asm}:dlfcn:linux-shared:-fPIC",
--+"hurd-x86",  "gcc:-DL_ENDIAN -DTERMIOS -O3 -fomit-frame-pointer -march=i486 -Wall::-D_REENTRANT::-ldl:BN_LLONG ${x86_gcc_des} ${x86_gcc_opts}:${x86_elf_asm}:dlfcn:linux-shared:-fPIC::.so.\$(SHLIB_MAJOR).\$(SHLIB_MINOR)",
-- 
-- ##### OS/2 EMX
-- "OS2-EMX", "gcc::::::::",
--
----- openssl-1.0.0e/crypto/dso/dso_dlfcn.c	2012-01-06 00:05:47.000000000 +0100
--+++ openssl-1.0.0e/crypto/dso/dso_dlfcn.c	2012-01-06 00:21:05.000000000 +0100
--@@ -60,7 +60,7 @@
--    that handle _GNU_SOURCE and other similar macros.  Defining it later
--    is simply too late, because those headers are protected from re-
--    inclusion.  */
---#ifdef __linux
--+#if defined __linux || defined __GNU__ || defined __GLIBC__
-- # ifndef _GNU_SOURCE
-- #  define _GNU_SOURCE	/* make sure dladdr is declared */
-- # endif
-diff --git a/pkgs/development/libraries/openssl/hurd-target.patch b/pkgs/development/libraries/openssl/hurd-target.patch
-deleted file mode 100644
-index 399a37a69ed9..000000000000
---- a/pkgs/development/libraries/openssl/hurd-target.patch
-+++ /dev/null
-@@ -1,12 +0,0 @@
--diff -Naur openssl-1.0.0d-orig/Configure openssl-1.0.0d/Configure
----- openssl-1.0.0d-orig/Configure	2010-11-30 17:19:26.000000000 -0500
--+++ openssl-1.0.0d/Configure	2011-11-16 13:52:57.614416683 -0500
--@@ -563,7 +563,7 @@
-- "newsos4-gcc","gcc:-O -DB_ENDIAN::(unknown):NEWS4:-lmld -liberty:BN_LLONG RC4_CHAR RC4_CHUNK DES_PTR DES_RISC1 DES_UNROLL BF_PTR::::",
-- 
-- ##### GNU Hurd
---"hurd-x86",  "gcc:-DL_ENDIAN -DTERMIOS -O3 -fomit-frame-pointer -march=i486 -Wall::-D_REENTRANT::-ldl:BN_LLONG ${x86_gcc_des} ${x86_gcc_opts}:${x86_elf_asm}:dlfcn:linux-shared:-fPIC",
--+"hurd-x86","gcc:-DL_ENDIAN -DTERMIOS -O3 -Wa,--noexecstack -g -mtune=i486 -Wall::-D_REENTRANT::-ldl:BN_LLONG ${x86_gcc_des} ${x86_gcc_opts}:${x86_elf_asm}:dlfcn:linux-shared:-fPIC::.so.\$(SHLIB_MAJOR).\$(SHLIB_MINOR)",
-- 
-- ##### OS/2 EMX
-- "OS2-EMX", "gcc::::::::",
-diff --git a/pkgs/development/libraries/openssl/kfreebsd-gnu.patch b/pkgs/development/libraries/openssl/kfreebsd-gnu.patch
-deleted file mode 100644
-index 66cedf746ba5..000000000000
---- a/pkgs/development/libraries/openssl/kfreebsd-gnu.patch
-+++ /dev/null
-@@ -1,36 +0,0 @@
--Allow compilation on GNU/kFreeBSD.  Ideally, there'd be a single way to process
--all glibc-based system, but the build system is soooo broken.
--
----- openssl-1.0.0i/config
--+++ openssl-1.0.0i/config
--@@ -170,6 +170,10 @@ case "${SYSTEM}:${RELEASE}:${VERSION}:${
-- 	echo "${MACHINE}-whatever-linux1"; exit 0
-- 	;;
-- 
--+    GNU/kFreeBSD*)
--+    	echo "kfreebsd-gnu"; exit 0;
--+    	;;
--+
--     GNU*)
-- 	echo "hurd-x86"; exit 0;
-- 	;;
--@@ -810,6 +814,7 @@ case "$GUESSOS" in
--   beos-*) OUT="$GUESSOS" ;;
--   x86pc-*-qnx6) OUT="QNX6-i386" ;;
--   *-*-qnx6) OUT="QNX6" ;;
--+  kfreebsd-gnu) OUT="kfreebsd-gnu";;
--   *) OUT=`echo $GUESSOS | awk -F- '{print $3}'`;;
-- esac
-- 
--
----- openssl-1.0.0i/Configure
--+++ openssl-1.0.0i/Configure
--@@ -565,6 +565,9 @@ my %table=(
-- ##### GNU Hurd
-- "hurd-x86",  "gcc:-DL_ENDIAN -DTERMIOS -O3 -fomit-frame-pointer -march=i486 -Wall::-D_REENTRANT::-ldl:BN_LLONG ${x86_gcc_des} ${x86_gcc_opts}:${x86_elf_asm}:dlfcn:linux-shared:-fPIC",
-- 
--+##### GNU/kFreeBSD on x86_64, copied from "linux-x86_64"
--+"kfreebsd-gnu",	"gcc:-m64 -DL_ENDIAN -DTERMIOS -O3 -Wall -DMD32_REG_T=int::-D_REENTRANT::-ldl:SIXTY_FOUR_BIT_LONG RC4_CHUNK DES_INT DES_UNROLL:${x86_64_asm}:elf:dlfcn:linux-shared:-fPIC:-m64:.so.\$(SHLIB_MAJOR).\$(SHLIB_MINOR):::64",
--+
-- ##### OS/2 EMX
-- "OS2-EMX", "gcc::::::::",
+diff --git a/pkgs/development/perl-modules/lwp-protocol-https-cert-file.patch b/pkgs/development/perl-modules/lwp-protocol-https-cert-file.patch
+index c0fa85ecce87..4a4b49a829d2 100644
+--- a/pkgs/development/perl-modules/lwp-protocol-https-cert-file.patch
++++ b/pkgs/development/perl-modules/lwp-protocol-https-cert-file.patch
+@@ -1,4 +1,4 @@
+-Use $OPENSSL_X509_CERT_FILE to get the CA certificates.
++Use $SSL_CERT_FILE to get the CA certificates.
+ 
+ diff -ru -x '*~' LWP-Protocol-https-6.02-orig/lib/LWP/Protocol/https.pm LWP-Protocol-https-6.02/lib/LWP/Protocol/https.pm
+ --- LWP-Protocol-https-6.02-orig/lib/LWP/Protocol/https.pm	2011-03-27 13:54:01.000000000 +0200
+@@ -7,8 +7,8 @@ diff -ru -x '*~' LWP-Protocol-https-6.02-orig/lib/LWP/Protocol/https.pm LWP-Prot
+      }
+      if ($ssl_opts{SSL_verify_mode}) {
+  	unless (exists $ssl_opts{SSL_ca_file} || exists $ssl_opts{SSL_ca_path}) {
+-+            if (defined $ENV{'OPENSSL_X509_CERT_FILE'}) {
+-+                $ssl_opts{SSL_ca_file} = $ENV{'OPENSSL_X509_CERT_FILE'};
+++            if (defined $ENV{'SSL_CERT_FILE'}) {
+++                $ssl_opts{SSL_ca_file} = $ENV{'SSL_CERT_FILE'};
+ +            }
+ +        }
+ +	unless (exists $ssl_opts{SSL_ca_file} || exists $ssl_opts{SSL_ca_path}) {
