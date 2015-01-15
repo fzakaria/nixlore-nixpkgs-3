@@ -1,36 +1,40 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] libdrm: small update
-Date: Thu, 15 Jan 2015 22:47:39 +0000
-Message-ID: <5796.patch.d35bd55ab791@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] mesa: maintenance update
+Date: Thu, 15 Jan 2015 22:47:40 +0000
+Message-ID: <5796.patch.cbb365f722b4@nixpkgs.nixlore.dev>
 In-Reply-To: <5796@nixpkgs.nixlore.dev>
 References: <5796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5796/commits/d35bd55ab7919841fa2f0777e9225ac77908db16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5796/commits/cbb365f722b493091dea522925529df5088608bc
 X-GitHub-Login: pmahoney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libdrm/default.nix | 4 ++--
+ pkgs/development/libraries/mesa/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libdrm/default.nix b/pkgs/development/libraries/libdrm/default.nix
-index 5ffdd9303e0c..b223bd962e7e 100644
---- a/pkgs/development/libraries/libdrm/default.nix
-+++ b/pkgs/development/libraries/libdrm/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, pkgconfig, libpthreadstubs, libpciaccess, udev }:
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index 1e84276ec00d..e5626c3d263f 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -23,7 +23,7 @@ else
+ */
  
- stdenv.mkDerivation rec {
--  name = "libdrm-2.4.60";
-+  name = "libdrm-2.4.61";
- 
-   src = fetchurl {
-     url = "http://dri.freedesktop.org/libdrm/${name}.tar.bz2";
--    sha256 = "12cqnmssi6mbr93n29mm84k8wix5nx6zs82k7wcmj7z3r335ymwr";
-+    sha256 = "8b549092c8961a393a7e1d9a1bccddcea8e2af67c0d7d7c67babb9fc3b47699c";
+ let
+-  version = "10.5.4";
++  version = "10.5.6";
+   # this is the default search path for DRI drivers
+   driverLink = "/run/opengl-driver" + stdenv.lib.optionalString stdenv.isi686 "-32";
+   clang = if llvmPackages ? clang-unwrapped then llvmPackages.clang-unwrapped else llvmPackages.clang;
+@@ -38,7 +38,7 @@ stdenv.mkDerivation {
+       "https://launchpad.net/mesa/trunk/${version}/+download/mesa-${version}.tar.xz"
+       "ftp://ftp.freedesktop.org/pub/mesa/${version}/mesa-${version}.tar.xz"
+     ];
+-    sha256 = "00v89jna7m6r2w1yrnx09isc97r2bd1hkn4jib445n1078zp47mm";
++    sha256 = "66017853bde5f7a6647db3eede30512a091a3491daa1708e0ad8027c328ba595";
    };
  
-   nativeBuildInputs = [ pkgconfig ];
+   prePatch = "patchShebangs .";
