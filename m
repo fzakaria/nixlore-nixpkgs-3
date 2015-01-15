@@ -1,17 +1,18 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "eduarrrd" <eduarrrd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prefetch-scripts: improve purity
-Date: Thu, 15 Jan 2015 02:29:41 +0000
-Message-ID: <5779.c70030821@nixpkgs.nixlore.dev>
-In-Reply-To: <5779@nixpkgs.nixlore.dev>
-References: <5779@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add package pshs-0.2.5
+Date: Thu, 15 Jan 2015 03:46:11 +0000
+Message-ID: <5780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5779#issuecomment-70030821
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5780
+X-GitHub-Login: eduarrrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/issues/5777 for the inspiration for the PR.
+Announcement blog post:
+http://sources.gentoo.org/cgi-bin/viewvc.cgi/gentoo-x86/licenses/
 
-Thoughts?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5780
+base-commit: e38c351f2b06f866537a3d584d1f9b95bdf25a0e
