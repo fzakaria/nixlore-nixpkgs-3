@@ -1,30 +1,31 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] Fix stdenv build
-Date: Thu, 15 Jan 2015 22:47:23 +0000
-Message-ID: <5796.patch.24aa3551b0e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] groff: Mark as unsafe for parallel building
+Date: Thu, 15 Jan 2015 22:47:24 +0000
+Message-ID: <5796.patch.0cc883f2ee12@nixpkgs.nixlore.dev>
 In-Reply-To: <5796@nixpkgs.nixlore.dev>
 References: <5796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5796/commits/24aa3551b0e68c05b8291e61075e612b38586069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5796/commits/0cc883f2ee12b8454bfff63d0d26c99bc8da2ca7
 X-GitHub-Login: pmahoney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/stdenv/linux/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/tools/text/groff/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
-index d432206a9e13..e4d79fce7448 100644
---- a/pkgs/stdenv/linux/default.nix
-+++ b/pkgs/stdenv/linux/default.nix
-@@ -285,6 +285,7 @@ rec {
-       [ gzip bzip2 xz bash binutils coreutils diffutils findutils gawk
-         glibc gnumake gnused gnutar gnugrep gnupatch patchelf attr acl
-         paxctl zlib pcre linuxHeaders ed gcc gcc.cc libsigsegv
-+        stage3.pkgs.isl_0_11 stage3.pkgs.cloog_0_18_0
-       ];
+diff --git a/pkgs/tools/text/groff/default.nix b/pkgs/tools/text/groff/default.nix
+index 90beca862c03..b0421a8ed0d4 100644
+--- a/pkgs/tools/text/groff/default.nix
++++ b/pkgs/tools/text/groff/default.nix
+@@ -8,6 +8,8 @@ stdenv.mkDerivation rec {
+     sha256 = "1998v2kcs288d3y7kfxpvl369nqi06zbbvjzafyvyl3pr7bajj1s";
+   };
  
-     overrides = pkgs: {
++  enableParallelBuilding = false;
++
+   buildInputs = [ ghostscript ];
+   nativeBuildInputs = [ perl ];
+ 
