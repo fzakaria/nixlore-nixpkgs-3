@@ -1,34 +1,62 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/30] add GFDL-1.2 license
-Date: Thu, 15 Jan 2015 16:15:29 +0000
-Message-ID: <5786.patch.8fb5401c5b9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/30] clementine: wrap for GST_PLUGINS_PATH
+Date: Thu, 15 Jan 2015 16:15:30 +0000
+Message-ID: <5786.patch.d06b75b4212b@nixpkgs.nixlore.dev>
 In-Reply-To: <5786@nixpkgs.nixlore.dev>
 References: <5786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5786/commits/8fb5401c5b9ad00d8efddabad511beeee646ab09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5786/commits/d06b75b4212b4d33e385d75575ae6593dea3f02d
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/licenses.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/applications/audio/clementine/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/lib/licenses.nix b/lib/licenses.nix
-index e3b551953fdd..abe168bc2e4f 100644
---- a/lib/licenses.nix
-+++ b/lib/licenses.nix
-@@ -130,6 +130,11 @@ lib.mapAttrs (n: v: v // { shortName = n; }) rec {
-     fullName = "Eclipse Public License 1.0";
-   };
+diff --git a/pkgs/applications/audio/clementine/default.nix b/pkgs/applications/audio/clementine/default.nix
+index 604c35f46ce9..857aa2edaf5e 100644
+--- a/pkgs/applications/audio/clementine/default.nix
++++ b/pkgs/applications/audio/clementine/default.nix
+@@ -1,7 +1,8 @@
+ { stdenv, fetchurl, boost, cmake, gettext, gstreamer, gst_plugins_base
++, gst_plugins_good, gst_plugins_bad, gst_plugins_ugly, gst_ffmpeg
+ , liblastfm, qt4, taglib, fftw, glew, qjson, sqlite, libgpod, libplist
+ , usbmuxd, libmtp, gvfs, libcdio, protobuf, libspotify, qca2, pkgconfig
+-, sparsehash, config }:
++, sparsehash, config, makeWrapper }:
  
-+  fdl12 = spdx {
-+    spdxId = "GFDL-1.2";
-+    fullName = "GNU Free Documentation License v1.2";
-+  };
+ let withSpotify = config.clementine.spotify or false;
+ in
+@@ -22,6 +23,9 @@ stdenv.mkDerivation {
+     gettext
+     glew
+     gst_plugins_base
++    gst_plugins_good
++    gst_plugins_ugly
++    gst_ffmpeg
+     gstreamer
+     gvfs
+     libcdio
+@@ -29,6 +33,7 @@ stdenv.mkDerivation {
+     liblastfm
+     libmtp
+     libplist
++    makeWrapper
+     pkgconfig
+     protobuf
+     qca2
+@@ -42,6 +47,11 @@ stdenv.mkDerivation {
+ 
+   enableParallelBuilding = true;
+ 
++  postInstall = ''
++    wrapProgram $out/bin/clementine \
++      --set GST_PLUGIN_SYSTEM_PATH "$GST_PLUGIN_SYSTEM_PATH"
++  '';
 +
-   free = {
-     fullName = "Unspecified free software license";
-   };
+   meta = with stdenv.lib; {
+     homepage = "http://www.clementine-player.org";
+     description = "A multiplatform music player";
