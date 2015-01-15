@@ -1,17 +1,30 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "lfont" <lfont@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add cortex in applications/misc
-Date: Thu, 15 Jan 2015 11:23:29 +0000
-Message-ID: <5773.c70072347@nixpkgs.nixlore.dev>
-In-Reply-To: <5773@nixpkgs.nixlore.dev>
-References: <5773@nixpkgs.nixlore.dev>
+Subject: btsync crash on startup
+Date: Thu, 15 Jan 2015 11:36:35 +0000
+Message-ID: <5781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5773#issuecomment-70072347
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5781
+X-GitHub-Login: lfont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added myself as maintainer and as maintainer of the package.
+nix-1.8
+nixpkgs-unstable
 
-**Please tell me before merging, so I can clean up the history of this PR!**
+I can run `btsync --help` but all others invocations does not work.
+btsync just exits with an error code 1.
+
+`ldd` gives me:
+        _linux-vdso.so.1 =>  (0x00007fe857092000)
+        librt.so.1 => /nix/store/nrxyygy0wqski1klq0305d3h523k41ps-glibc-2.20/lib/librt.so.1 (0x00007fe856e88000)
+        libcrypt.so.1 => /nix/store/nrxyygy0wqski1klq0305d3h523k41ps-glibc-2.20/lib/libcrypt.so.1 (0x00007fe856c4c000)
+        libdl.so.2 => /nix/store/nrxyygy0wqski1klq0305d3h523k41ps-glibc-2.20/lib/libdl.so.2 (0x00007fe856a48000)
+        libm.so.6 => /nix/store/nrxyygy0wqski1klq0305d3h523k41ps-glibc-2.20/lib/libm.so.6 (0x00007fe856745000)
+        libpthread.so.0 => /nix/store/nrxyygy0wqski1klq0305d3h523k41ps-glibc-2.20/lib/libpthread.so.0 (0x00007fe856529000)
+        libc.so.6 => /nix/store/nrxyygy0wqski1klq0305d3h523k41ps-glibc-2.20/lib/libc.so.6 (0x00007fe85618b000)
+        /nix/store/nrxyygy0wqski1klq0305d3h523k41ps-glibc-2.20/lib/ld-linux-x86-64.so.2 => /lib64/ld-linux-x86-64.so.2 (0x00007fe857094000)_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/5781
