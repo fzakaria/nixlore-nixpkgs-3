@@ -1,86 +1,209 @@
-From: "William A. Kennington III" <william@wkennington.com>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] ncurses: Add gcc-5 patch
-Date: Thu, 15 Jan 2015 22:48:45 +0000
-Message-ID: <5796.patch.33e70ad68a13@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] ghc: move gcc-clang-wrapper.sh script into the ghc directory tree since it's the only user of that script
+Date: Thu, 15 Jan 2015 22:48:46 +0000
+Message-ID: <5796.patch.85ae0cb07062@nixpkgs.nixlore.dev>
 In-Reply-To: <5796@nixpkgs.nixlore.dev>
 References: <5796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5796/commits/33e70ad68a13efc14187a0657d447c26cf765cb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5796/commits/85ae0cb070628bcb98e63e6166fd6f52045f385a
 X-GitHub-Login: pmahoney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/libraries/ncurses/default.nix |  3 +-
- .../development/libraries/ncurses/gcc-5.patch | 46 +++++++++++++++++++
- 2 files changed, 48 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/libraries/ncurses/gcc-5.patch
+ .../compilers/ghc/7.0.4-binary.nix            |  2 +-
+ pkgs/development/compilers/ghc/7.0.4.nix      |  2 +-
+ pkgs/development/compilers/ghc/7.2.2.nix      |  2 +-
+ .../compilers/ghc/7.4.2-binary.nix            |  2 +-
+ pkgs/development/compilers/ghc/7.4.2.nix      |  2 +-
+ pkgs/development/compilers/ghc/7.6.3.nix      |  2 +-
+ .../compilers/ghc/gcc-clang-wrapper.sh        | 46 +++++++++++++++++++
+ .../haskell-modules/gcc-clang-wrapper.sh      | 46 -------------------
+ 8 files changed, 52 insertions(+), 52 deletions(-)
+ create mode 100755 pkgs/development/compilers/ghc/gcc-clang-wrapper.sh
+ delete mode 100755 pkgs/development/haskell-modules/gcc-clang-wrapper.sh
 
-diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
-index 19b1b5fe33b0..0c789fc4460c 100644
---- a/pkgs/development/libraries/ncurses/default.nix
-+++ b/pkgs/development/libraries/ncurses/default.nix
-@@ -17,7 +17,8 @@ stdenv.mkDerivation rec {
-     sha256 = "0fsn7xis81za62afan0vvm38bvgzg5wfmv1m86flqcj0nj7jjilh";
-   };
+diff --git a/pkgs/development/compilers/ghc/7.0.4-binary.nix b/pkgs/development/compilers/ghc/7.0.4-binary.nix
+index a1cdd6171eee..7a6f1b78fa49 100644
+--- a/pkgs/development/compilers/ghc/7.0.4-binary.nix
++++ b/pkgs/development/compilers/ghc/7.0.4-binary.nix
+@@ -90,7 +90,7 @@ stdenv.mkDerivation rec {
+   configurePhase = ''
+     ./configure --prefix=$out \
+       --with-gmp-libraries=${gmp}/lib --with-gmp-includes=${gmp}/include \
+-      ${stdenv.lib.optionalString stdenv.isDarwin "--with-gcc=${../../haskell-modules/gcc-clang-wrapper.sh}"}
++      ${stdenv.lib.optionalString stdenv.isDarwin "--with-gcc=${./gcc-clang-wrapper.sh}"}
+   '';
  
--  patches = [ ./clang.patch ];
-+  # gcc-5.patch should be removed after 5.9
-+  patches = [ ./clang.patch ./gcc-5.patch ];
+   # Stripping combined with patchelf breaks the executables (they die
+diff --git a/pkgs/development/compilers/ghc/7.0.4.nix b/pkgs/development/compilers/ghc/7.0.4.nix
+index c28359af16fa..281e5ca66a2c 100644
+--- a/pkgs/development/compilers/ghc/7.0.4.nix
++++ b/pkgs/development/compilers/ghc/7.0.4.nix
+@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
+     export NIX_LDFLAGS+=" -no_dtrace_dof"
+   '';
  
-   configureFlags =
-     [ "--with-shared" "--without-debug" "--enable-pc-files" "--enable-symlinks" ]
-diff --git a/pkgs/development/libraries/ncurses/gcc-5.patch b/pkgs/development/libraries/ncurses/gcc-5.patch
-new file mode 100644
-index 000000000000..2448229b88e1
+-  configureFlags = if stdenv.isDarwin then "--with-gcc=${../../haskell-modules/gcc-clang-wrapper.sh}"
++  configureFlags = if stdenv.isDarwin then "--with-gcc=${./gcc-clang-wrapper.sh}"
+                                       else "--with-gcc=${stdenv.cc}/bin/gcc";
+ 
+   NIX_CFLAGS_COMPILE = "-fomit-frame-pointer";
+diff --git a/pkgs/development/compilers/ghc/7.2.2.nix b/pkgs/development/compilers/ghc/7.2.2.nix
+index 651cf200a8d0..7276f413967f 100644
+--- a/pkgs/development/compilers/ghc/7.2.2.nix
++++ b/pkgs/development/compilers/ghc/7.2.2.nix
+@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
+     export NIX_LDFLAGS+=" -no_dtrace_dof"
+   '';
+ 
+-  configureFlags = if stdenv.isDarwin then "--with-gcc=${../../haskell-modules/gcc-clang-wrapper.sh}"
++  configureFlags = if stdenv.isDarwin then "--with-gcc=${./gcc-clang-wrapper.sh}"
+                                       else "--with-gcc=${stdenv.cc}/bin/gcc";
+ 
+   NIX_CFLAGS_COMPILE = "-fomit-frame-pointer";
+diff --git a/pkgs/development/compilers/ghc/7.4.2-binary.nix b/pkgs/development/compilers/ghc/7.4.2-binary.nix
+index 2b8d403701f6..25c9dd0a65a9 100644
+--- a/pkgs/development/compilers/ghc/7.4.2-binary.nix
++++ b/pkgs/development/compilers/ghc/7.4.2-binary.nix
+@@ -90,7 +90,7 @@ stdenv.mkDerivation rec {
+   configurePhase = ''
+     ./configure --prefix=$out \
+       --with-gmp-libraries=${gmp}/lib --with-gmp-includes=${gmp}/include \
+-      ${stdenv.lib.optionalString stdenv.isDarwin "--with-gcc=${../../haskell-modules/gcc-clang-wrapper.sh}"}
++      ${stdenv.lib.optionalString stdenv.isDarwin "--with-gcc=${./gcc-clang-wrapper.sh}"}
+   '';
+ 
+   # Stripping combined with patchelf breaks the executables (they die
+diff --git a/pkgs/development/compilers/ghc/7.4.2.nix b/pkgs/development/compilers/ghc/7.4.2.nix
+index 4e4a5f6024ea..b2abcb08ec3a 100644
+--- a/pkgs/development/compilers/ghc/7.4.2.nix
++++ b/pkgs/development/compilers/ghc/7.4.2.nix
+@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
+     export NIX_LDFLAGS+=" -no_dtrace_dof"
+   '';
+ 
+-  configureFlags = if stdenv.isDarwin then "--with-gcc=${../../haskell-modules/gcc-clang-wrapper.sh}"
++  configureFlags = if stdenv.isDarwin then "--with-gcc=${./gcc-clang-wrapper.sh}"
+                                       else "--with-gcc=${stdenv.cc}/bin/gcc";
+ 
+   # required, because otherwise all symbols from HSffi.o are stripped, and
+diff --git a/pkgs/development/compilers/ghc/7.6.3.nix b/pkgs/development/compilers/ghc/7.6.3.nix
+index 4eb6e425f354..366c0044a67a 100644
+--- a/pkgs/development/compilers/ghc/7.6.3.nix
++++ b/pkgs/development/compilers/ghc/7.6.3.nix
+@@ -52,7 +52,7 @@ in stdenv.mkDerivation rec {
+     export NIX_LDFLAGS+=" -no_dtrace_dof"
+   '';
+ 
+-  configureFlags = if stdenv.isDarwin then "--with-gcc=${../../haskell-modules/gcc-clang-wrapper.sh}"
++  configureFlags = if stdenv.isDarwin then "--with-gcc=${./gcc-clang-wrapper.sh}"
+                                       else "--with-gcc=${stdenv.cc}/bin/gcc";
+ 
+   postInstall = ''
+diff --git a/pkgs/development/compilers/ghc/gcc-clang-wrapper.sh b/pkgs/development/compilers/ghc/gcc-clang-wrapper.sh
+new file mode 100755
+index 000000000000..d081be231a1c
 --- /dev/null
-+++ b/pkgs/development/libraries/ncurses/gcc-5.patch
++++ b/pkgs/development/compilers/ghc/gcc-clang-wrapper.sh
 @@ -0,0 +1,46 @@
-+https://bugs.gentoo.org/545114
++#!/bin/sh
 +
-+extracted from the upstream change (which had many unrelated commits in one)
++inPreprocessorMode () {
++    hasE=0
++    hasU=0
++    hasT=0
++    for arg in "$@"
++    do
++        if [ 'x-E' = "x$arg" ];             then hasE=1; fi
++        if [ 'x-undef' = "x$arg" ];         then hasU=1; fi
++        if [ 'x-traditional' = "x$arg" ];   then hasT=1; fi
++    done
++    [ "$hasE$hasU$hasT" = '111' ]
++}
 +
-+From 97bb4678dc03e753290b39bbff30ba2825df9517 Mon Sep 17 00:00:00 2001
-+From: "Thomas E. Dickey" <dickey@invisible-island.net>
-+Date: Sun, 7 Dec 2014 03:10:09 +0000
-+Subject: [PATCH] ncurses 5.9 - patch 20141206
++extraClangArgs="-Wno-invalid-pp-token -Wno-unicode -Wno-trigraphs"
 +
-++ modify MKlib_gen.sh to work around change in development version of
-+  gcc introduced here:
-+	  https://gcc.gnu.org/ml/gcc-patches/2014-06/msg02185.html
-+	  https://gcc.gnu.org/ml/gcc-patches/2014-07/msg00236.html
-+  (reports by Marcus Shawcroft, Maohui Lei).
++adjustPreprocessorLanguage () {
++    newArgs=''
++    while [ $# -gt 0 ]
++    do
++        newArgs="$newArgs $1"
++        if [ "$1" = '-x' ]
++        then
++            shift
++            if [ $# -gt 0 ]
++            then
++                if [ "$1" = 'c' ]
++                then
++                    newArgs="$newArgs assembler-with-cpp"
++                else
++                    newArgs="$newArgs $1"
++                fi
++            fi
++        fi
++        shift
++    done
++    echo $newArgs
++}
 +
-+diff --git a/ncurses/base/MKlib_gen.sh b/ncurses/base/MKlib_gen.sh
-+index d8cc3c9..b91398c 100755
-+--- a/ncurses/base/MKlib_gen.sh
-++++ b/ncurses/base/MKlib_gen.sh
-+@@ -474,11 +474,22 @@ sed -n -f $ED1 \
-+ 	-e 's/gen_$//' \
-+ 	-e 's/  / /g' >>$TMP
-+ 
-++cat >$ED1 <<EOF
-++s/  / /g
-++s/^ //
-++s/ $//
-++s/P_NCURSES_BOOL/NCURSES_BOOL/g
-++EOF
-++
-++# A patch discussed here:
-++#	https://gcc.gnu.org/ml/gcc-patches/2014-06/msg02185.html
-++# introduces spurious #line markers.  Work around that by ignoring the system's
-++# attempt to define "bool" and using our own symbol here.
-++sed -e 's/bool/P_NCURSES_BOOL/g' $TMP > $ED2
-++cat $ED2 >$TMP
-++
-+ $preprocessor $TMP 2>/dev/null \
-+-| sed \
-+-	-e 's/  / /g' \
-+-	-e 's/^ //' \
-+-	-e 's/_Bool/NCURSES_BOOL/g' \
-++| sed -f $ED1 \
-+ | $AWK -f $AW2 \
-+ | sed -f $ED3 \
-+ | sed \
++if inPreprocessorMode "$@"
++then
++    exec clang $extraClangArgs `adjustPreprocessorLanguage "$@"`
++else
++    exec clang $extraClangArgs "${@/-nodefaultlibs/}"
++fi
+diff --git a/pkgs/development/haskell-modules/gcc-clang-wrapper.sh b/pkgs/development/haskell-modules/gcc-clang-wrapper.sh
+deleted file mode 100755
+index d081be231a1c..000000000000
+--- a/pkgs/development/haskell-modules/gcc-clang-wrapper.sh
++++ /dev/null
+@@ -1,46 +0,0 @@
+-#!/bin/sh
+-
+-inPreprocessorMode () {
+-    hasE=0
+-    hasU=0
+-    hasT=0
+-    for arg in "$@"
+-    do
+-        if [ 'x-E' = "x$arg" ];             then hasE=1; fi
+-        if [ 'x-undef' = "x$arg" ];         then hasU=1; fi
+-        if [ 'x-traditional' = "x$arg" ];   then hasT=1; fi
+-    done
+-    [ "$hasE$hasU$hasT" = '111' ]
+-}
+-
+-extraClangArgs="-Wno-invalid-pp-token -Wno-unicode -Wno-trigraphs"
+-
+-adjustPreprocessorLanguage () {
+-    newArgs=''
+-    while [ $# -gt 0 ]
+-    do
+-        newArgs="$newArgs $1"
+-        if [ "$1" = '-x' ]
+-        then
+-            shift
+-            if [ $# -gt 0 ]
+-            then
+-                if [ "$1" = 'c' ]
+-                then
+-                    newArgs="$newArgs assembler-with-cpp"
+-                else
+-                    newArgs="$newArgs $1"
+-                fi
+-            fi
+-        fi
+-        shift
+-    done
+-    echo $newArgs
+-}
+-
+-if inPreprocessorMode "$@"
+-then
+-    exec clang $extraClangArgs `adjustPreprocessorLanguage "$@"`
+-else
+-    exec clang $extraClangArgs "${@/-nodefaultlibs/}"
+-fi
