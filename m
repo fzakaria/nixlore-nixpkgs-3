@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: avahi-daemon does not start at boot
-Date: Thu, 15 Jan 2015 07:03:07 +0000
-Message-ID: <5721.c70047485@nixpkgs.nixlore.dev>
-In-Reply-To: <5721@nixpkgs.nixlore.dev>
-References: <5721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Python: jedi: update 0.8.0-final0 -> 0.8.1
+Date: Thu, 15 Jan 2015 09:10:04 +0000
+Message-ID: <5759.c70057849@nixpkgs.nixlore.dev>
+In-Reply-To: <5759@nixpkgs.nixlore.dev>
+References: <5759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5721#issuecomment-70047485
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5759#issuecomment-70057849
+X-GitHub-Login: cillianderoiste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What about the stable branch? Is there something we can backport?
+Thanks to @madjar for fixing pypy!
