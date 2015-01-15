@@ -1,152 +1,76 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/30] kde5: simplify package list
-Date: Thu, 15 Jan 2015 16:15:57 +0000
-Message-ID: <5786.patch.a55543711e98@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/30] add stable attrs for plasma5, kf5, and kdeApps
+Date: Thu, 15 Jan 2015 16:15:58 +0000
+Message-ID: <5786.patch.63ec1a9677ad@nixpkgs.nixlore.dev>
 In-Reply-To: <5786@nixpkgs.nixlore.dev>
 References: <5786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5786/commits/a55543711e98a16e6611e4eea60581ea6c503dbe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5786/commits/63ec1a9677adc730df58ef60dfce09e253fb3dbf
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/x11/desktop-managers/kde5.nix    | 107 +++---------------
- 1 file changed, 18 insertions(+), 89 deletions(-)
+ nixos/modules/services/x11/desktop-managers/kde5.nix | 6 +++---
+ pkgs/top-level/all-packages.nix                      | 7 +++++--
+ 2 files changed, 8 insertions(+), 5 deletions(-)
 
 diff --git a/nixos/modules/services/x11/desktop-managers/kde5.nix b/nixos/modules/services/x11/desktop-managers/kde5.nix
-index 2aa697e3abcc..c5fc711b779c 100644
+index c5fc711b779c..6d6479da2a1f 100644
 --- a/nixos/modules/services/x11/desktop-managers/kde5.nix
 +++ b/nixos/modules/services/x11/desktop-managers/kde5.nix
-@@ -74,9 +74,7 @@ in
-     services.xserver.desktopManager.session = singleton {
-       name = "kde5";
-       bgSupport = true;
--      start = ''
--        exec ${plasma5.startkde}/bin/startkde;
--      '';
-+      start = ''exec ${plasma5.startkde}/bin/startkde;'';
-     };
+@@ -33,11 +33,11 @@ let
+   phononBackendPackages = flip concatMap cfg.phononBackends
+     (name: attrByPath [name] (throw "unknown phonon backend `${name}'") phononBackends);
  
-     security.setuidOwners = singleton {
-@@ -88,101 +86,32 @@ in
-     };
+-  kf5 = pkgs.kf55;
++  kf5 = pkgs.kf5_stable;
  
-     environment.systemPackages = with plasma5; with kf5;
-+      (builtins.attrValues
-+        (removeAttrs plasma5
-+          [ "deepOverride" "override" "overrideDerivation"
-+            "recurseForDerivations" "scope"
-+          ]))
-+      ++
-+      (builtins.attrValues
-+        (removeAttrs kf5
-+          [ "deepOverride" "extra-cmake-modules" "mkDerivation" "override"
-+            "overrideDerivation" "recurseForDerivations" "scope"
-+          ]))
-+      ++
-       [
--        # Plasma packages
--        baloo
--        breeze-qt4
--        breeze-qt5
--        kde-cli-tools
--        kdeplasma-addons
--        kfilemetadata
--        khelpcenter
--        khotkeys
--        kinfocenter
--        kio-extras
--        kmenuedit
--        ksysguard
--        kwin
--        kwrited
--        libkscreen
--        libksysguard
--        libmm-qt
--        libnm-qt
--        milou
--        oxygen
--        plasma-desktop
--        plasma-workspace
--        plasma-workspace-wallpapers
--        powerdevil
--        qt5
--        pkgs.qt4 # qtconfig is the only way to set the theme for Qt 4 programs
--        systemsettings
--
--        # Frameworks packages
--        attica
--        frameworkintegration
--        kactivities
--        karchive
--        kauth
--        kbookmarks
--        kcmutils
--        kcodecs
--        kcompletion
--        kconfig
--        kconfigwidgets
--        kcoreaddons
--        kcrash
--        kdbusaddons
--        kdeclarative
--        kded
--        kdesignerplugin
--        kdesu
--        kdewebkit
--        kdnssd
--        kemoticons
--        kglobalaccel
--        kguiaddons
--        khtml
--        kiconthemes
--        kidletime
--        kimageformats
--        kinit
--        kio
--        kitemmodels
--        kjobwidgets
--        kjs
--        kjsembed
--        kmediaplayer
--        knewstuff
--        knotifications
--        knotifyconfig
--        kparts
--        kplotting
--        kpty
--        kross
--        krunner
--        kservice
--        ktexteditor
--        ktextwidgets
--        kunitconversion
--        kwallet
--        kwidgetsaddons
--        kwindowsystem
--        kxmlgui
--        plasma-framework
--        solid
--        sonnet
--        threadweaver
-+        pkgs.qt4 # qtconfig is the only way to set Qt 4 theme
+-  plasma5 = pkgs.plasma51;
++  plasma5 = pkgs.plasma5_stable;
  
-         kdeApps.kde-baseapps
-         kdeApps.kde-base-artwork
-+        kdeApps.kde-workspace
-+        kdeApps.kde-runtime
-+        kdeApps.kmix
-         kdeApps.konsole
-         kdeApps.oxygen-icons
+-  kdeApps = pkgs.kdeApps_14_12;
++  kdeApps = pkgs.kdeApps_stable;
  
-         pkgs.hicolor_icon_theme
+ in
  
--        # GTK theme, nearly identical to Breeze
--        pkgs.orion
-+        pkgs.orion # GTK theme, nearly identical to Breeze
-       ]
-       ++ (optional config.networking.networkmanager.enable plasma-nm)
-       ++ phononBackendPackages;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c6e8bea0ef7e..26cb9eda76ab 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5813,6 +5813,7 @@ let
+     stdenv = overrideGCC stdenv gccStdInc;
+   });
+   kf5_latest = kf55;
++  kf5_stable = kf55;
+ 
+   krb5 = callPackage ../development/libraries/kerberos/krb5.nix {
+     openldap = openldap.override {
+@@ -10373,10 +10374,11 @@ let
+     boost = boost155;
+   };
+ 
+-  kdeApps_latest = kdeApps_14_12;
+   kdeApps_14_12 = recurseIntoAttrs (callPackage ../applications/kde-apps-14.12 {
+     stdenv = overrideGCC stdenv gccStdInc;
+   });
++  kdeApps_latest = kdeApps_14_12;
++  kdeApps_stable = kdeApps_14_12;
+ 
+   keepnote = callPackage ../applications/office/keepnote {
+     pygtk = pyGtkGlade;
+@@ -12451,10 +12453,11 @@ let
+ 
+   mate-themes = callPackage ../misc/themes/mate-themes { };
+ 
+-  plasma5_latest = plasma51;
+   plasma51 = recurseIntoAttrs (callPackage ../desktops/plasma-5.1 {
+     stdenv = overrideGCC stdenv gccStdInc;
+   });
++  plasma5_latest = plasma51;
++  plasma5_stable = plasma51;
+ 
+   kde5 = kf55 // plasma51 // kdeApps_14_12;
+ 
