@@ -1,38 +1,61 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/30] environment: set paths for Qt plugins and QML
-Date: Thu, 15 Jan 2015 16:15:31 +0000
-Message-ID: <5786.patch.849647a3eb44@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/30] libdbusmenu_qt: add Qt 5 version
+Date: Thu, 15 Jan 2015 16:15:32 +0000
+Message-ID: <5786.patch.c63594acf161@nixpkgs.nixlore.dev>
 In-Reply-To: <5786@nixpkgs.nixlore.dev>
 References: <5786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5786/commits/849647a3eb44dcf475da30e7de671121a13e3c01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5786/commits/c63594acf16143b6004b6c59b8b7d7b945e6949c
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/programs/environment.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ .../libraries/libdbusmenu-qt/qt5.nix          | 23 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/development/libraries/libdbusmenu-qt/qt5.nix
 
-diff --git a/nixos/modules/programs/environment.nix b/nixos/modules/programs/environment.nix
-index a5ec387df647..4d93d2d35b46 100644
---- a/nixos/modules/programs/environment.nix
-+++ b/nixos/modules/programs/environment.nix
-@@ -46,12 +46,14 @@ in
-         PERL5LIB = [ "/lib/perl5/site_perl" ];
-         KDEDIRS = [ "" ];
-         STRIGI_PLUGIN_PATH = [ "/lib/strigi/" ];
--        QT_PLUGIN_PATH = [ "/lib/qt4/plugins" "/lib/kde4/plugins" ];
-+        QT_PLUGIN_PATH = [ "/lib/qt4/plugins" "/lib/kde4/plugins" "/lib/qt5/plugins" ];
-+        QML2_IMPORT_PATH = [ "/lib/qml" ];
-         QTWEBKIT_PLUGIN_PATH = [ "/lib/mozilla/plugins/" ];
-         GTK_PATH = [ "/lib/gtk-2.0" "/lib/gtk-3.0" ];
-         XDG_CONFIG_DIRS = [ "/etc/xdg" ];
-         XDG_DATA_DIRS = [ "/share" ];
-         MOZ_PLUGIN_PATH = [ "/lib/mozilla/plugins" ];
-+        LIBEXEC_PATH = [ "/lib/libexec" ];
-       };
+diff --git a/pkgs/development/libraries/libdbusmenu-qt/qt5.nix b/pkgs/development/libraries/libdbusmenu-qt/qt5.nix
+new file mode 100644
+index 000000000000..99a13edf8f4a
+--- /dev/null
++++ b/pkgs/development/libraries/libdbusmenu-qt/qt5.nix
+@@ -0,0 +1,23 @@
++{ stdenv, fetchbzr, qt5, cmake }:
++
++stdenv.mkDerivation {
++  name = "libdbusmenu-qt-0.9.3+14";
++
++  src = fetchbzr {
++    url = "http://bazaar.launchpad.net/~dbusmenu-team/libdbusmenu-qt/trunk";
++    rev = "ps-jenkins@lists.canonical.com-20140619090718-mppiiax5atpnb8i2";
++    sha256 = "1dbhaljyivbv3wc184zpjfjmn24zb6aj72wgg1gg1xl5f783issd";
++  };
++
++  buildInputs = [ qt5 ];
++  nativeBuildInputs = [ cmake ];
++
++  cmakeFlags = "-DWITH_DOC=OFF";
++
++  meta = with stdenv.lib; {
++    homepage = "http://launchpad.net/libdbusmenu-qt";
++    description = "Provides a Qt implementation of the DBusMenu spec";
++    maintainers = [ maintainers.ttuegel ];
++    inherit (qt5.meta) platforms;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b07c71f6e512..51c99b030364 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5915,6 +5915,7 @@ let
+   };
  
-     environment.extraInit =
+   libdbusmenu_qt = callPackage ../development/libraries/libdbusmenu-qt { };
++  libdbusmenu_qt5 = callPackage ../development/libraries/libdbusmenu-qt/qt5.nix {};
+ 
+   libdc1394 = callPackage ../development/libraries/libdc1394 { };
+ 
