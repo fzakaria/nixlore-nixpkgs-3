@@ -1,72 +1,80 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] lame: fix build on 32-bit with gcc 4.9
-Date: Thu, 15 Jan 2015 22:48:10 +0000
-Message-ID: <5796.patch.aaaa9f0041c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] gst-plugins-base-0.10: fix 32-bit build with gcc-4.9
+Date: Thu, 15 Jan 2015 22:48:11 +0000
+Message-ID: <5796.patch.646ee283e803@nixpkgs.nixlore.dev>
 In-Reply-To: <5796@nixpkgs.nixlore.dev>
 References: <5796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5796/commits/aaaa9f0041c28c465dcd0f5e524062025663b6f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5796/commits/646ee283e803ca2daa90b2ba507928ec661f58f6
 X-GitHub-Login: pmahoney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/lame/default.nix   |  2 ++
- pkgs/development/libraries/lame/gcc-4.9.patch | 33 +++++++++++++++++++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/libraries/lame/gcc-4.9.patch
+ .../legacy/gst-plugins-base/default.nix       |  3 +-
+ .../legacy/gst-plugins-base/gcc-4.9.patch     | 38 +++++++++++++++++++
+ 2 files changed, 40 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/libraries/gstreamer/legacy/gst-plugins-base/gcc-4.9.patch
 
-diff --git a/pkgs/development/libraries/lame/default.nix b/pkgs/development/libraries/lame/default.nix
-index 4a61d188ef69..1f8ad2e67c9b 100644
---- a/pkgs/development/libraries/lame/default.nix
-+++ b/pkgs/development/libraries/lame/default.nix
-@@ -30,6 +30,8 @@ stdenv.mkDerivation rec {
-     sha256 = "1zr3kadv35ii6liia0bpfgxpag27xcivp571ybckpbz4b10nnd14";
+diff --git a/pkgs/development/libraries/gstreamer/legacy/gst-plugins-base/default.nix b/pkgs/development/libraries/gstreamer/legacy/gst-plugins-base/default.nix
+index 59ee86da86d4..040cf20c4ea4 100644
+--- a/pkgs/development/libraries/gstreamer/legacy/gst-plugins-base/default.nix
++++ b/pkgs/development/libraries/gstreamer/legacy/gst-plugins-base/default.nix
+@@ -18,9 +18,10 @@ stdenv.mkDerivation rec {
    };
  
-+  patches = [ ./gcc-4.9.patch ];
+   patchPhase = ''
+-
+     sed -i 's@/bin/echo@echo@g' configure
+     sed -i -e 's/^   /\t/' docs/{libs,plugins}/Makefile.in
 +
-   nativeBuildInputs = [ ]
-     ++ optional nasmSupport nasm;
++    patch -p1 < ${./gcc-4.9.patch}
+   '';
  
-diff --git a/pkgs/development/libraries/lame/gcc-4.9.patch b/pkgs/development/libraries/lame/gcc-4.9.patch
+   # TODO : v4l, libvisual
+diff --git a/pkgs/development/libraries/gstreamer/legacy/gst-plugins-base/gcc-4.9.patch b/pkgs/development/libraries/gstreamer/legacy/gst-plugins-base/gcc-4.9.patch
 new file mode 100644
-index 000000000000..59f8e00e4a8e
+index 000000000000..fd9f6ea240d2
 --- /dev/null
-+++ b/pkgs/development/libraries/lame/gcc-4.9.patch
-@@ -0,0 +1,33 @@
-+fix sse optimizations build on 32-bit with gcc 4.9
-+http://git.videolan.org/gitweb.cgi/vlc.git/?a=commit;h=351af417bae0d09bd5a3753d1237f03adf591933
++++ b/pkgs/development/libraries/gstreamer/legacy/gst-plugins-base/gcc-4.9.patch
+@@ -0,0 +1,38 @@
++https://bugzilla.gnome.org/show_bug.cgi?id=670690
 +
-+xmm_quantize_sub.c: In function 'init_xrpow_core_sse':
-+xmm_quantize_sub.c:65:18: warning: SSE vector return without SSE enabled changes the ABI [-W
-+psabi]
-+     const __m128 vec_fabs_mask = _mm_loadu_ps(&fabs_mask._float[0]);
-+                  ^
-+In file included from xmm_quantize_sub.c:37:0:
-+/usr/lib/gcc/i686-w64-mingw32/4.9.0/include/xmmintrin.h:933:1: error: inlining failed in call to always_inline '_mm_loadu_ps': target specific option mismatch
-+ _mm_loadu_ps (float const *__P)
-+ ^
-+xmm_quantize_sub.c:65:18: error: called from here
-+     const __m128 vec_fabs_mask = _mm_loadu_ps(&fabs_mask._float[0]);
-+                  ^
-+--- lame/libmp3lame/vector/xmm_quantize_sub.c.orig	2014-06-08 12:16:19.455468042 -0700
-++++ lame/libmp3lame/vector/xmm_quantize_sub.c	2014-06-08 12:16:09.592356980 -0700
-+@@ -35,6 +35,7 @@
-+ #ifdef HAVE_XMMINTRIN_H
++From 9bd5a7ae5435469c3557a3d70e762791cb3dc5c7 Mon Sep 17 00:00:00 2001
++From: Antoine Jacoutot <ajacoutot@gnome.org>
++Date: Mon, 20 Jan 2014 15:44:09 +0100
++Subject: [PATCH] audioresample: fix build on BSD
++
++On i386, EMMINTRIN is defined but not usable without sse so check for
++__SSE__ and __SSE2__ as well.
++
++https://bugzilla.gnome.org/show_bug.cgi?id=670690
++---
++ gst/audioresample/resample.c | 4 ++--
++ 1 file changed, 2 insertions(+), 2 deletions(-)
++
++diff --git a/gst/audioresample/resample.c b/gst/audioresample/resample.c
++index 98d006c..481fa01 100644
++--- a/gst/audioresample/resample.c
+++++ b/gst/audioresample/resample.c
++@@ -77,13 +77,13 @@
++ #define EXPORT G_GNUC_INTERNAL
 + 
-+ #include <xmmintrin.h>
-++#pragma GCC target("sse")
++ #ifdef _USE_SSE
++-#ifndef HAVE_XMMINTRIN_H
+++#if !defined(__SSE__) || !defined(HAVE_XMMINTRIN_H)
++ #undef _USE_SSE
++ #endif
++ #endif
 + 
-+ typedef union {
-+     int32_t _i_32[4]; /* unions are initialized by its first member */
-+@@ -124,6 +125,7 @@
-+ }
-+ 
-+ 
-++#pragma GCC target("sse2")
-+ void
-+ fht_SSE2(FLOAT * fz, int n)
-+ {
++ #ifdef _USE_SSE2
++-#ifndef HAVE_EMMINTRIN_H
+++#if !defined(__SSE2__) || !defined(HAVE_XMMINTRIN_H)
++ #undef _USE_SSE2
++ #endif
++ #endif
++-- 
++1.8.5.3
++
