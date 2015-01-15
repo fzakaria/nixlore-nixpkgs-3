@@ -1,15 +1,16 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "maxigit" <maxigit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: avahi-daemon does not start at boot
-Date: Thu, 15 Jan 2015 13:39:27 +0000
-Message-ID: <5721.c70086338@nixpkgs.nixlore.dev>
-In-Reply-To: <5721@nixpkgs.nixlore.dev>
-References: <5721@nixpkgs.nixlore.dev>
+Subject: Re: Can't install ghc-7.8.4 on Mac Os : Yosemite
+Date: Thu, 15 Jan 2015 14:14:10 +0000
+Message-ID: <5768.c70090596@nixpkgs.nixlore.dev>
+In-Reply-To: <5768@nixpkgs.nixlore.dev>
+References: <5768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5721#issuecomment-70086338
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5768#issuecomment-70090596
+X-GitHub-Login: maxigit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will investigate if this can be backported, but right now I don't even know what commit fixed it!
+Problem sorted ... a few hours of compiling later ...
+Thank you guys. You've been really helpful.
