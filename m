@@ -1,45 +1,45 @@
 From: "Patrick Mahoney" <pat@polycrystal.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] s6: update to 2.0.1.0
-Date: Thu, 15 Jan 2015 22:28:43 +0000
-Message-ID: <5795.patch.50c746f98386@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] s6-dns: update to 2.0.0.2
+Date: Thu, 15 Jan 2015 22:28:44 +0000
+Message-ID: <5795.patch.ffed4e93bef0@nixpkgs.nixlore.dev>
 In-Reply-To: <5795@nixpkgs.nixlore.dev>
 References: <5795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5795/commits/50c746f983866559090068c039a0e74ed9c4c4af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5795/commits/ffed4e93bef0090c4df980f78887d64b998cb2bd
 X-GitHub-Login: pmahoney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/s6/default.nix | 13 ++++++++-----
+ pkgs/tools/networking/s6-dns/default.nix | 13 ++++++++-----
  1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/servers/s6/default.nix b/pkgs/servers/s6/default.nix
-index 32d219bf4aaf..1452f82573e9 100644
---- a/pkgs/servers/s6/default.nix
-+++ b/pkgs/servers/s6/default.nix
+diff --git a/pkgs/tools/networking/s6-dns/default.nix b/pkgs/tools/networking/s6-dns/default.nix
+index 4dae1a1c8c30..2339ac5ff054 100644
+--- a/pkgs/tools/networking/s6-dns/default.nix
++++ b/pkgs/tools/networking/s6-dns/default.nix
 @@ -1,20 +1,23 @@
--{ stdenv, execline, fetchurl, skalibs }:
-+{ stdenv, execline, fetchgit, skalibs }:
+-{ stdenv, fetchurl, skalibs }:
++{ stdenv, fetchgit, skalibs }:
  
  let
  
 -  version = "2.0.0.0";
-+  version = "2.0.1.0";
++  version = "2.0.0.2";
  
  in stdenv.mkDerivation rec {
  
-   name = "s6-${version}";
+   name = "s6-dns-${version}";
  
 -  src = fetchurl {
--    url = "http://www.skarnet.org/software/s6/${name}.tar.gz";
--    sha256 = "14x4l3xp152c9v34zs7nzxzacizfpp0k0lzwh40rxm0w5wz4x0ls";
+-    url = "http://www.skarnet.org/software/s6-dns/${name}.tar.gz";
+-    sha256 = "07k6rzgsgcxr0bq209as79sjn2nrcjj9mlmk9vvy1hvsag0xnkcq";
 +  src = fetchgit {
-+    url = "git://git.skarnet.org/s6";
++    url = "git://git.skarnet.org/s6-dns";
 +    rev = "refs/tags/v${version}";
-+    sha256 = "1x7za0b1a2i6xn06grpb5j361s9bl4524bp5mz3zcdg8s9nil50d";
++    sha256 = "0y76gvgvg2y3hhr3pk2nkki1idjj6sxxcnvd29yd79v0419p2dl3";
    };
  
    dontDisableStatic = true;
@@ -47,5 +47,5 @@ index 32d219bf4aaf..1452f82573e9 100644
 +  enableParallelBuilding = true;
 +
    configureFlags = [
-     "--with-sysdeps=${skalibs}/lib/skalibs/sysdeps"
-     "--with-include=${skalibs}/include"
+     "--includedir=\${prefix}/include"
+     "--libdir=\${prefix}/lib"
