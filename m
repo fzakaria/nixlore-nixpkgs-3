@@ -1,86 +1,57 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/30] kf5, plasma5, kdeApps: add documentation for maintainers
-Date: Thu, 15 Jan 2015 16:15:46 +0000
-Message-ID: <5786.patch.5a52ddb243ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/30] gcc-wrapper: comment on alternate setup hook
+Date: Thu, 15 Jan 2015 16:15:47 +0000
+Message-ID: <5786.patch.1fbecd1295d7@nixpkgs.nixlore.dev>
 In-Reply-To: <5786@nixpkgs.nixlore.dev>
 References: <5786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5786/commits/5a52ddb243ef1119f14e93b21ed7a6a451f32d68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5786/commits/1fbecd1295d75476ab92c7be483bd4c3dcdc2a87
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+We now have an alternate setup hook for gcc-wrapper that uses -I to add
+include paths rather than -isystem. The latter flag can change the
+search order specified by the build system. For KDE 5 packages, we don't
+want that!
 ---
- pkgs/applications/kde-apps-14.12/default.nix       | 14 ++++++++++++++
- pkgs/desktops/plasma-5.1/default.nix               | 14 ++++++++++++++
- .../libraries/kde-frameworks-5.5/default.nix       | 14 ++++++++++++++
- 3 files changed, 42 insertions(+)
+ pkgs/build-support/gcc-wrapper/setup-hook-stdinc.sh | 6 ++++++
+ pkgs/top-level/all-packages.nix                     | 9 +++++++++
+ 2 files changed, 15 insertions(+)
 
-diff --git a/pkgs/applications/kde-apps-14.12/default.nix b/pkgs/applications/kde-apps-14.12/default.nix
-index d98072f59eaa..13324196e49d 100644
---- a/pkgs/applications/kde-apps-14.12/default.nix
-+++ b/pkgs/applications/kde-apps-14.12/default.nix
-@@ -1,3 +1,17 @@
-+# Maintainer's Notes:
-+#
-+# Minor updates:
-+#  1. Edit ./manifest.sh to point to the updated URL. Upstream sometimes
-+#     releases updates that include only the changed packages; in this case,
-+#     multiple URLs can be provided and the results will be merged.
-+#  2. Run ./manifest.sh and ./dependencies.sh.
-+#  3. Build and enjoy.
-+#
-+# Major updates:
-+#  We prefer not to immediately overwrite older versions with major updates, so
-+#  make a copy of this directory first. After copying, be sure to delete ./tmp
-+#  if it exists. Then follow the minor update instructions.
+diff --git a/pkgs/build-support/gcc-wrapper/setup-hook-stdinc.sh b/pkgs/build-support/gcc-wrapper/setup-hook-stdinc.sh
+index b6a6673575bb..22e778b06904 100644
+--- a/pkgs/build-support/gcc-wrapper/setup-hook-stdinc.sh
++++ b/pkgs/build-support/gcc-wrapper/setup-hook-stdinc.sh
+@@ -1,3 +1,9 @@
++# This is an alternate setup hook for gcc-wrapper that uses the -I flag to
++# add include search paths instead of -isystem. We need this for some packages
++# because -isystem can change the search order specified by prior -I flags.
++# Changing the search order can point gcc to the wrong package's headers.
++# The -I flag will never change the order of prior flags.
 +
- { autonix, kde4, kf55, pkgs, qt4, stdenv, debug ? false }:
+ export NIX_CC=@out@
  
- with stdenv.lib; with autonix;
-diff --git a/pkgs/desktops/plasma-5.1/default.nix b/pkgs/desktops/plasma-5.1/default.nix
-index 3c72cbb32be4..864cc32f7793 100644
---- a/pkgs/desktops/plasma-5.1/default.nix
-+++ b/pkgs/desktops/plasma-5.1/default.nix
-@@ -1,3 +1,17 @@
-+# Maintainer's Notes:
-+#
-+# Minor updates:
-+#  1. Edit ./manifest.sh to point to the updated URL. Upstream sometimes
-+#     releases updates that include only the changed packages; in this case,
-+#     multiple URLs can be provided and the results will be merged.
-+#  2. Run ./manifest.sh and ./dependencies.sh.
-+#  3. Build and enjoy.
-+#
-+# Major updates:
-+#  We prefer not to immediately overwrite older versions with major updates, so
-+#  make a copy of this directory first. After copying, be sure to delete ./tmp
-+#  if it exists. Then follow the minor update instructions.
-+
- { autonix, kf55, pkgs, stdenv, debug ? false }:
+ addCVars () {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d5ce6423c8e9..12d28eaeab6e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4089,6 +4089,15 @@ let
+       inherit stdenv gcc binutils libc shell name cross;
+     });
  
- with stdenv.lib; with autonix;
-diff --git a/pkgs/development/libraries/kde-frameworks-5.5/default.nix b/pkgs/development/libraries/kde-frameworks-5.5/default.nix
-index 088c6a9b1216..aabbba409808 100644
---- a/pkgs/development/libraries/kde-frameworks-5.5/default.nix
-+++ b/pkgs/development/libraries/kde-frameworks-5.5/default.nix
-@@ -1,3 +1,17 @@
-+# Maintainer's Notes:
-+#
-+# Minor updates:
-+#  1. Edit ./manifest.sh to point to the updated URL. Upstream sometimes
-+#     releases updates that include only the changed packages; in this case,
-+#     multiple URLs can be provided and the results will be merged.
-+#  2. Run ./manifest.sh and ./dependencies.sh.
-+#  3. Build and enjoy.
-+#
-+# Major updates:
-+#  We prefer not to immediately overwrite older versions with major updates, so
-+#  make a copy of this directory first. After copying, be sure to delete ./tmp
-+#  if it exists. Then follow the minor update instructions.
-+
- { autonix, fetchurl, pkgs, qt5, stdenv, debug ? false }:
- 
- with stdenv.lib; with autonix;
++  /* Alternative GCC wrapper that uses the standard -I include flag instead of
++   * -isystem. The -isystem flag can change the search order specified by prior
++   * -I flags. For KDE 5 packages, we don't want to interfere with the include
++   * search path order specified by the build system. Some packages depend on
++   * Qt 4 and Qt 5 simultaneously; because the two Qt versions provide headers
++   * with the same filenames, we must respect the search order specified by the
++   * build system so that the Qt 4 components find the Qt 4 headers and the Qt 5
++   * components find the Qt 5 headers.
++   */
+   wrapGCCStdInc = glibc: baseGCC: (import ../build-support/gcc-wrapper) {
+     nativeTools = stdenv.cc.nativeTools or false;
+     nativeLibc = stdenv.cc.nativeLibc or false;
