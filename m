@@ -1,36 +1,38 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] glib hooks: move gsettings-schemas if on wrong place
-Date: Thu, 15 Jan 2015 22:48:56 +0000
-Message-ID: <5796.patch.653cdac274ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] redshift: disable a failing phase (hidden by #7524)
+Date: Thu, 15 Jan 2015 22:48:57 +0000
+Message-ID: <5796.patch.cba76fa50042@nixpkgs.nixlore.dev>
 In-Reply-To: <5796@nixpkgs.nixlore.dev>
 References: <5796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5796/commits/653cdac274ef2ccb46712eea5e0b7dba6c30eb7e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5796/commits/cba76fa500423d70699ea8686976d8197c8daf7b
 X-GitHub-Login: pmahoney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #7325.
+The wrapped file $out/bin/redshift-gtk doesn't exist.
+/cc maintainer @mornfall and #7655.
 ---
- pkgs/development/libraries/glib/setup-hook.sh | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/applications/misc/redshift/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/glib/setup-hook.sh b/pkgs/development/libraries/glib/setup-hook.sh
-index f173744e5ca6..ca7e326bd02e 100644
---- a/pkgs/development/libraries/glib/setup-hook.sh
-+++ b/pkgs/development/libraries/glib/setup-hook.sh
-@@ -11,6 +11,12 @@ make_glib_find_gsettings_schemas() {
- envHooks+=(make_glib_find_gsettings_schemas)
- 
- glibPreFixupPhase() {
-+    # Move gschemas in case the install flag didn't help
-+    if [ -d "$out/share/glib-2.0/schemas" ]; then
-+        mkdir -p "$out/share/gsettings-schemas/$name/glib-2.0"
-+        mv "$out/share/glib-2.0/schemas" "$out/share/gsettings-schemas/$name/glib-2.0/"
-+    fi
-+
-     addToSearchPath GSETTINGS_SCHEMAS_PATH "$out/share/gsettings-schemas/$name"
- }
- 
+diff --git a/pkgs/applications/misc/redshift/default.nix b/pkgs/applications/misc/redshift/default.nix
+index 6070c560815d..c5095d9f9eea 100644
+--- a/pkgs/applications/misc/redshift/default.nix
++++ b/pkgs/applications/misc/redshift/default.nix
+@@ -23,11 +23,11 @@ stdenv.mkDerivation rec {
+   preInstall = ''
+     substituteInPlace src/redshift-gtk/redshift-gtk python --replace "/usr/bin/env python" "${python}/bin/${python.executable}"
+   '';
+-
++/*
+   postInstall = ''
+     wrapProgram "$out/bin/redshift-gtk" --prefix PYTHONPATH : $PYTHONPATH:${pygtk}/lib/${python.libPrefix}/site-packages/gtk-2.0:${pyxdg}/lib/${python.libPrefix}/site-packages/pyxdg:$out/lib/${python.libPrefix}/site-packages
+   '';
+-
++*/
+   meta = with stdenv.lib; {
+     description = "changes the color temperature of your screen gradually";
+     longDescription = ''
