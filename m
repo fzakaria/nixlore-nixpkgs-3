@@ -1,16 +1,15 @@
-From: "ocharles" <ocharles@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python.gevent broken since upgrading to Python 2.7.9
-Date: Thu, 15 Jan 2015 12:33:53 +0000
-Message-ID: <5782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] awscli: bump version and fix missing runtime dependency
+Date: Thu, 15 Jan 2015 13:00:22 +0000
+Message-ID: <5678.c70082124@nixpkgs.nixlore.dev>
+In-Reply-To: <5678@nixpkgs.nixlore.dev>
+References: <5678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5782
-X-GitHub-Login: ocharles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5678#issuecomment-70082124
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/gevent/gevent/issues/477 is the upstream issue. Suggest we apply https://bazaar.launchpad.net/~ubuntu-branches/ubuntu/utopic/python-gevent/utopic/view/head:/debian/patches/sslwrap.py in the meantime.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/5782
+Builds now on travis.
