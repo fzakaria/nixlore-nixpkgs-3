@@ -1,62 +1,38 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/30] clementine: wrap for GST_PLUGINS_PATH
-Date: Thu, 15 Jan 2015 16:15:30 +0000
-Message-ID: <5786.patch.d06b75b4212b@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/30] environment: set paths for Qt plugins and QML
+Date: Thu, 15 Jan 2015 16:15:31 +0000
+Message-ID: <5786.patch.849647a3eb44@nixpkgs.nixlore.dev>
 In-Reply-To: <5786@nixpkgs.nixlore.dev>
 References: <5786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5786/commits/d06b75b4212b4d33e385d75575ae6593dea3f02d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5786/commits/849647a3eb44dcf475da30e7de671121a13e3c01
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/clementine/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ nixos/modules/programs/environment.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/audio/clementine/default.nix b/pkgs/applications/audio/clementine/default.nix
-index 604c35f46ce9..857aa2edaf5e 100644
---- a/pkgs/applications/audio/clementine/default.nix
-+++ b/pkgs/applications/audio/clementine/default.nix
-@@ -1,7 +1,8 @@
- { stdenv, fetchurl, boost, cmake, gettext, gstreamer, gst_plugins_base
-+, gst_plugins_good, gst_plugins_bad, gst_plugins_ugly, gst_ffmpeg
- , liblastfm, qt4, taglib, fftw, glew, qjson, sqlite, libgpod, libplist
- , usbmuxd, libmtp, gvfs, libcdio, protobuf, libspotify, qca2, pkgconfig
--, sparsehash, config }:
-+, sparsehash, config, makeWrapper }:
+diff --git a/nixos/modules/programs/environment.nix b/nixos/modules/programs/environment.nix
+index a5ec387df647..4d93d2d35b46 100644
+--- a/nixos/modules/programs/environment.nix
++++ b/nixos/modules/programs/environment.nix
+@@ -46,12 +46,14 @@ in
+         PERL5LIB = [ "/lib/perl5/site_perl" ];
+         KDEDIRS = [ "" ];
+         STRIGI_PLUGIN_PATH = [ "/lib/strigi/" ];
+-        QT_PLUGIN_PATH = [ "/lib/qt4/plugins" "/lib/kde4/plugins" ];
++        QT_PLUGIN_PATH = [ "/lib/qt4/plugins" "/lib/kde4/plugins" "/lib/qt5/plugins" ];
++        QML2_IMPORT_PATH = [ "/lib/qml" ];
+         QTWEBKIT_PLUGIN_PATH = [ "/lib/mozilla/plugins/" ];
+         GTK_PATH = [ "/lib/gtk-2.0" "/lib/gtk-3.0" ];
+         XDG_CONFIG_DIRS = [ "/etc/xdg" ];
+         XDG_DATA_DIRS = [ "/share" ];
+         MOZ_PLUGIN_PATH = [ "/lib/mozilla/plugins" ];
++        LIBEXEC_PATH = [ "/lib/libexec" ];
+       };
  
- let withSpotify = config.clementine.spotify or false;
- in
-@@ -22,6 +23,9 @@ stdenv.mkDerivation {
-     gettext
-     glew
-     gst_plugins_base
-+    gst_plugins_good
-+    gst_plugins_ugly
-+    gst_ffmpeg
-     gstreamer
-     gvfs
-     libcdio
-@@ -29,6 +33,7 @@ stdenv.mkDerivation {
-     liblastfm
-     libmtp
-     libplist
-+    makeWrapper
-     pkgconfig
-     protobuf
-     qca2
-@@ -42,6 +47,11 @@ stdenv.mkDerivation {
- 
-   enableParallelBuilding = true;
- 
-+  postInstall = ''
-+    wrapProgram $out/bin/clementine \
-+      --set GST_PLUGIN_SYSTEM_PATH "$GST_PLUGIN_SYSTEM_PATH"
-+  '';
-+
-   meta = with stdenv.lib; {
-     homepage = "http://www.clementine-player.org";
-     description = "A multiplatform music player";
+     environment.extraInit =
