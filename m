@@ -1,64 +1,85 @@
-From: "William A. Kennington III" <william@wkennington.com>
+From: "Tuomas Tynkkynen" <tuomas.tynkkynen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] bcache-tools: Add gcc5 compatability patch
-Date: Thu, 15 Jan 2015 22:48:52 +0000
-Message-ID: <5796.patch.dce591e0b8f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] gmp: Fix build on ARM
+Date: Thu, 15 Jan 2015 22:48:53 +0000
+Message-ID: <5796.patch.c240556a24f6@nixpkgs.nixlore.dev>
 In-Reply-To: <5796@nixpkgs.nixlore.dev>
 References: <5796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5796/commits/dce591e0b8f99322b2063940c39c892cb03e6d27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5796/commits/c240556a24f6e358992a0c7169592c2ccc3c4e60
 X-GitHub-Login: pmahoney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../filesystems/bcache-tools/default.nix      |  5 ++++-
- .../filesystems/bcache-tools/fix-static.patch | 22 +++++++++++++++++++
- 2 files changed, 26 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/tools/filesystems/bcache-tools/fix-static.patch
+The config.guess script tries to detect various ARM optimization flags
+via /proc/cpuinfo. This is not only impure, but the detection is also
+broken on multicore machines; on my quad-core system the machine type is
+autodetected as 'neon neon neon neon-unknown-linux-gnueabihf':
 
-diff --git a/pkgs/tools/filesystems/bcache-tools/default.nix b/pkgs/tools/filesystems/bcache-tools/default.nix
-index a4b1363d841d..14d8d282c81c 100644
---- a/pkgs/tools/filesystems/bcache-tools/default.nix
-+++ b/pkgs/tools/filesystems/bcache-tools/default.nix
-@@ -21,7 +21,10 @@ stdenv.mkDerivation rec {
-         -i Makefile
-   '';
+checking build system type... Invalid configuration `neon': machine `neon' not recognized
+configure: error: /nix/store/bafimhdj1yaxj6m1hvq7wvhwwizc939x-bootstrap-tools/bin/sh ./config.sub neon
+neon
+neon
+neon-unknown-linux-gnueabihf failed
+builder for ‘/nix/store/1npm2358bpvclj5w7fqjjwg72vbb0d79-gmp-6.0.0a.drv’ failed with exit code 1
+
+Override the system type with the output of GNU config.guess to avoid
+the autodetection.
+---
+ pkgs/development/libraries/gmp/5.1.x.nix | 9 ++++++++-
+ pkgs/development/libraries/gmp/6.x.nix   | 9 ++++++++-
+ 2 files changed, 16 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/gmp/5.1.x.nix b/pkgs/development/libraries/gmp/5.1.x.nix
+index 0df1a4f8cd83..7b393067ff52 100644
+--- a/pkgs/development/libraries/gmp/5.1.x.nix
++++ b/pkgs/development/libraries/gmp/5.1.x.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchurl, m4, cxx ? true, withStatic ? true }:
  
--  patches = [ ./bcache-udev-modern.patch ];
-+  patches = [
-+    ./bcache-udev-modern.patch
-+    ./fix-static.patch
-+  ];
+-with { inherit (stdenv.lib) optional; };
++with { inherit (stdenv.lib) optional optionalString; };
  
-   preBuild = ''
-     export makeFlags="$makeFlags PREFIX=\"$out\" UDEVLIBDIR=\"$out/lib/udev/\"";
-diff --git a/pkgs/tools/filesystems/bcache-tools/fix-static.patch b/pkgs/tools/filesystems/bcache-tools/fix-static.patch
-new file mode 100644
-index 000000000000..e5dd2df5299d
---- /dev/null
-+++ b/pkgs/tools/filesystems/bcache-tools/fix-static.patch
-@@ -0,0 +1,22 @@
-+diff --git a/bcache.c b/bcache.c
-+index 8f37445..79806d8 100644
-+--- a/bcache.c
-++++ b/bcache.c
-+@@ -26,7 +26,7 @@
-+  * x^7 + x^4 + x + 1
-+ */
-+ 
-+-static const uint64_t crc_table[256] = {
-++const uint64_t crc_table[256] = {
-+ 	0x0000000000000000ULL, 0x42F0E1EBA9EA3693ULL, 0x85E1C3D753D46D26ULL,
-+ 	0xC711223CFA3E5BB5ULL, 0x493366450E42ECDFULL, 0x0BC387AEA7A8DA4CULL,
-+ 	0xCCD2A5925D9681F9ULL, 0x8E224479F47CB76AULL, 0x9266CC8A1C85D9BEULL,
-+@@ -115,7 +115,7 @@ static const uint64_t crc_table[256] = {
-+ 	0x9AFCE626CE85B507ULL
-+ };
-+ 
-+-inline uint64_t crc64(const void *_data, size_t len)
-++uint64_t crc64(const void *_data, size_t len)
-+ {
-+ 	uint64_t crc = 0xFFFFFFFFFFFFFFFFULL;
-+ 	const unsigned char *data = _data;
+ stdenv.mkDerivation rec {
+   name = "gmp-5.1.3";
+@@ -28,6 +28,13 @@ stdenv.mkDerivation rec {
+     ++ optional stdenv.is64bit "--with-pic"
+     ;
+ 
++  # The config.guess in GMP tries to runtime-detect various
++  # ARM optimization flags via /proc/cpuinfo (and is also
++  # broken on multicore CPUs). Avoid this impurity.
++  preConfigure = optionalString stdenv.isArm ''
++      configureFlagsArray+=("--build=$(./configfsf.guess)")
++    '';
++
+   doCheck = true;
+ 
+   dontDisableStatic = withStatic;
+diff --git a/pkgs/development/libraries/gmp/6.x.nix b/pkgs/development/libraries/gmp/6.x.nix
+index b7350c19960a..171611e12498 100644
+--- a/pkgs/development/libraries/gmp/6.x.nix
++++ b/pkgs/development/libraries/gmp/6.x.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchurl, m4, cxx ? true, withStatic ? true }:
+ 
+-with { inherit (stdenv.lib) optional; };
++with { inherit (stdenv.lib) optional optionalString; };
+ 
+ stdenv.mkDerivation rec {
+   name = "gmp-6.0.0a";
+@@ -26,6 +26,13 @@ stdenv.mkDerivation rec {
+     ++ optional stdenv.is64bit "--with-pic"
+     ;
+ 
++  # The config.guess in GMP tries to runtime-detect various
++  # ARM optimization flags via /proc/cpuinfo (and is also
++  # broken on multicore CPUs). Avoid this impurity.
++  preConfigure = optionalString stdenv.isArm ''
++      configureFlagsArray+=("--build=$(./configfsf.guess)")
++    '';
++
+   doCheck = true;
+ 
+   dontDisableStatic = withStatic;
