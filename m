@@ -1,99 +1,75 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] xlsfonts: generate along with xorg stuff
-Date: Thu, 15 Jan 2015 22:47:44 +0000
-Message-ID: <5796.patch.e5fa9ab0fd43@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] xorg {xorg-docs,kbproto}: minor updates
+Date: Thu, 15 Jan 2015 22:47:45 +0000
+Message-ID: <5796.patch.471a2a7ee7cf@nixpkgs.nixlore.dev>
 In-Reply-To: <5796@nixpkgs.nixlore.dev>
 References: <5796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5796/commits/e5fa9ab0fd432f661ba1bbb13bee461ca95038b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5796/commits/471a2a7ee7cfdaba691471acf2556a5bc48b105a
 X-GitHub-Login: pmahoney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also a minor update.
-/cc maintainer @viric.
 ---
- pkgs/applications/misc/xlsfonts/default.nix | 23 ---------------------
- pkgs/servers/x11/xorg/default.nix           | 10 +++++++++
- pkgs/servers/x11/xorg/tarballs-7.7.list     |  1 +
- pkgs/top-level/all-packages.nix             |  2 +-
- 4 files changed, 12 insertions(+), 24 deletions(-)
- delete mode 100644 pkgs/applications/misc/xlsfonts/default.nix
+ pkgs/servers/x11/xorg/default.nix       | 12 ++++++------
+ pkgs/servers/x11/xorg/tarballs-7.7.list |  4 ++--
+ 2 files changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/misc/xlsfonts/default.nix b/pkgs/applications/misc/xlsfonts/default.nix
-deleted file mode 100644
-index 7584ebf72fb1..000000000000
---- a/pkgs/applications/misc/xlsfonts/default.nix
-+++ /dev/null
-@@ -1,23 +0,0 @@
--# This program used to come with xorg releases, but now I could only find it
--# at http://www.x.org/releases/individual/.
--# That is why this expression is not inside pkgs.xorg
--
--{stdenv, fetchurl, libX11, pkgconfig}:
--stdenv.mkDerivation rec {
--  name = "xlsfonts-1.0.4";
--
--  src = fetchurl {
--    url = "mirror://xorg/individual/app/${name}.tar.bz2";
--    sha256 = "1lhcx600z9v65nk93xaxfzi79bm4naynabb52gz1vy1bxj2r25r8";
--  };
--
--  buildInputs = [libX11 pkgconfig];
--
--  meta = {
--    homepage = http://www.x.org/;
--    description = "Lists the fonts available in the X server";
--    license = stdenv.lib.licenses.free;
--    maintainers = with stdenv.lib.maintainers; [viric];
--    platforms = with stdenv.lib.platforms; linux ++ darwin;
--  };
--}
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index d01caddd7109..f16bc23d76a7 100644
+index f16bc23d76a7..f996db7f9afe 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -2004,6 +2004,16 @@ let
-     buildInputs = [pkgconfig libxcb ];
-   }) // {inherit libxcb ;};
+@@ -545,11 +545,11 @@ let
+   }) // {inherit ;};
  
-+  xlsfonts = (mkDerivation "xlsfonts" {
-+    name = "xlsfonts-1.0.5";
-+    builder = ./builder.sh;
-+    src = fetchurl {
-+      url = mirror://xorg/individual/app/xlsfonts-1.0.5.tar.bz2;
-+      sha256 = "1yi774g6r1kafsbnxbkrwyndd3i60362ck1fps9ywz076pn5naa0";
-+    };
-+    buildInputs = [pkgconfig libX11 xproto ];
-+  }) // {inherit libX11 xproto ;};
-+
-   xmag = (mkDerivation "xmag" {
-     name = "xmag-1.0.6";
+   kbproto = (mkDerivation "kbproto" {
+-    name = "kbproto-1.0.6";
++    name = "kbproto-1.0.7";
      builder = ./builder.sh;
+     src = fetchurl {
+-      url = mirror://xorg/X11R7.7/src/everything/kbproto-1.0.6.tar.bz2;
+-      sha256 = "0yal11hhpiisy3w8wmacsdzzzcnc3xwnswxz8k7zri40xc5aqz03";
++      url = mirror://xorg/individual/proto/kbproto-1.0.7.tar.bz2;
++      sha256 = "0mxqj1pzhjpz9495vrjnpi10kv2n1s4vs7di0sh3yvipfq5j30pq";
+     };
+     buildInputs = [pkgconfig ];
+   }) // {inherit ;};
+@@ -2055,11 +2055,11 @@ let
+   }) // {inherit ;};
+ 
+   xorgdocs = (mkDerivation "xorgdocs" {
+-    name = "xorg-docs-1.7";
++    name = "xorg-docs-1.7.1";
+     builder = ./builder.sh;
+     src = fetchurl {
+-      url = mirror://xorg/X11R7.7/src/everything/xorg-docs-1.7.tar.bz2;
+-      sha256 = "0prphdba6kgr1bxk7r07wxxx6x6pqjw6prr5qclypsb5sf5r3cdr";
++      url = mirror://xorg/individual/doc/xorg-docs-1.7.1.tar.bz2;
++      sha256 = "0jrc4jmb4raqawx0j9jmhgasr0k6sxv0bm2hrxjh9hb26iy6gf14";
+     };
+     buildInputs = [pkgconfig ];
+   }) // {inherit ;};
 diff --git a/pkgs/servers/x11/xorg/tarballs-7.7.list b/pkgs/servers/x11/xorg/tarballs-7.7.list
-index 15568733cbec..5821390110e9 100644
+index 5821390110e9..39ea8caa60a6 100644
 --- a/pkgs/servers/x11/xorg/tarballs-7.7.list
 +++ b/pkgs/servers/x11/xorg/tarballs-7.7.list
-@@ -174,6 +174,7 @@ mirror://xorg/individual/data/xkeyboard-config/xkeyboard-config-2.11.tar.bz2
- mirror://xorg/individual/app/xkill-1.0.4.tar.bz2
- mirror://xorg/individual/app/xlsatoms-1.1.2.tar.bz2
- mirror://xorg/individual/app/xlsclients-1.1.3.tar.bz2
-+mirror://xorg/individual/app/xlsfonts-1.0.5.tar.bz2
+@@ -49,7 +49,7 @@ mirror://xorg/X11R7.7/src/everything/font-xfree86-type1-1.0.4.tar.bz2
+ mirror://xorg/individual/proto/glproto-1.4.17.tar.bz2
+ mirror://xorg/individual/app/iceauth-1.0.7.tar.bz2
+ mirror://xorg/individual/proto/inputproto-2.3.1.tar.bz2
+-mirror://xorg/X11R7.7/src/everything/kbproto-1.0.6.tar.bz2
++mirror://xorg/individual/proto/kbproto-1.0.7.tar.bz2
+ mirror://xorg/X11R7.7/src/everything/libAppleWM-1.4.1.tar.bz2
+ mirror://xorg/individual/lib/libdmx-1.1.3.tar.bz2
+ mirror://xorg/individual/lib/libxshmfence-1.2.tar.bz2
+@@ -177,7 +177,7 @@ mirror://xorg/individual/app/xlsclients-1.1.3.tar.bz2
+ mirror://xorg/individual/app/xlsfonts-1.0.5.tar.bz2
  mirror://xorg/individual/app/xmag-1.0.6.tar.bz2
  mirror://xorg/individual/app/xmodmap-1.0.9.tar.bz2
- mirror://xorg/X11R7.7/src/everything/xorg-docs-1.7.tar.bz2
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 339563fddf19..72158197107b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11049,7 +11049,7 @@ let
-   freepv = callPackage ../applications/graphics/freepv { };
- 
-   xfontsel = callPackage ../applications/misc/xfontsel { };
--  xlsfonts = callPackage ../applications/misc/xlsfonts { };
-+  inherit (xorg) xlsfonts;
- 
-   freerdp = callPackage ../applications/networking/remote/freerdp {
-     ffmpeg = ffmpeg_1;
+-mirror://xorg/X11R7.7/src/everything/xorg-docs-1.7.tar.bz2
++mirror://xorg/individual/doc/xorg-docs-1.7.1.tar.bz2
+ mirror://xorg/individual/xserver/xorg-server-1.16.4.tar.bz2
+ mirror://xorg/X11R7.7/src/everything/xorg-sgml-doctools-1.11.tar.bz2
+ mirror://xorg/X11R7.7/src/everything/xpr-1.0.4.tar.bz2
