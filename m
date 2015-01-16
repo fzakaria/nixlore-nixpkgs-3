@@ -1,40 +1,52 @@
 From: "Tobias Geerinckx-Rice" <tobias.geerinckx.rice@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] Python: psycopg2 2.5.3 -> 2.5.4
-Date: Fri, 16 Jan 2015 14:45:25 +0000
-Message-ID: <5806.patch.6a2175e4f244@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] Python: add pgcli 0.13.0: command line interface for Postgres
+Date: Fri, 16 Jan 2015 14:45:26 +0000
+Message-ID: <5806.patch.4a3c873e1718@nixpkgs.nixlore.dev>
 In-Reply-To: <5806@nixpkgs.nixlore.dev>
 References: <5806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5806/commits/6a2175e4f2448ee036eb30048329ea06d91229e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5806/commits/4a3c873e171846d015f315920fb762528548c7a2
 X-GitHub-Login: nckx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/python-packages.nix | 23 +++++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index deed4b93d930..cc807daa2576 100644
+index cc807daa2576..7194083e45d2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7336,7 +7336,7 @@ let
- 
- 
-   psycopg2 = buildPythonPackage rec {
--    name = "psycopg2-2.5.3";
-+    name = "psycopg2-2.5.4";
-     disabled = isPyPy;
- 
-     # error: invalid command 'test'
-@@ -7344,7 +7344,7 @@ let
- 
-     src = pkgs.fetchurl {
-       url = "https://pypi.python.org/packages/source/p/psycopg2/${name}.tar.gz";
--      sha256 = "02h33barxigsczpympnwa0yvw9hgdv8d63bxm5x251ri26xz6b9s";
-+      sha256 = "07ivzl7bq8bjcq5n90w4bsl29gjfm5l8yamw0paxh25si8r3zfi4";
+@@ -7078,6 +7078,29 @@ let
      };
+   };
  
-     propagatedBuildInputs = with self; [ pkgs.postgresql ];
++  pgcli = buildPythonPackage rec {
++    name = "pgcli-${version}";
++    version = "0.13.0";
++
++    src = pkgs.fetchurl {
++      url = "https://pypi.python.org/packages/source/p/pgcli/${name}.tar.gz";
++      sha256 = "15qw4as8ryl4qv3p3diq31xwa7kygrnsx4ixlfijgvfwr2pcmgxm";
++    };
++
++    propagatedBuildInputs = with self; [ click jedi prompt_toolkit psycopg2 pygments sqlparse ];
++
++    meta = with stdenv.lib; {
++      description = "Command-line interface for PostgreSQL";
++      longDescription = ''
++        Rich command-line interface for PostgreSQL with auto-completion and
++        syntax highlighting.
++      '';
++      homepage = http://pgcli.com/about;
++      license = with licenses; [ bsd3 ];
++      maintainers = with maintainers; [ nckx ];
++    };
++  };
++
+   pip = buildPythonPackage rec {
+     version = "1.5.6";
+     name = "pip-${version}";
