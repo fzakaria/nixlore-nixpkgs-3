@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yesod-pagination: add Haskell package
-Date: Fri, 16 Jan 2015 08:50:35 +0000
-Message-ID: <5788.merged.1421398235@nixpkgs.nixlore.dev>
-In-Reply-To: <5788@nixpkgs.nixlore.dev>
-References: <5788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add package xbrightness
+Date: Fri, 16 Jan 2015 08:53:39 +0000
+Message-ID: <5801.c70224869@nixpkgs.nixlore.dev>
+In-Reply-To: <5801@nixpkgs.nixlore.dev>
+References: <5801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5788
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5801#issuecomment-70224869
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7397bb8d633fb7302e5b6d6f0ebb22859921ec87.
+Don't use a custom builder.sh please. The buildPhase is already `make $makeFlags` you don't need to reimplement it. You can specify configurePhase and installPhase directly in the derivation.
