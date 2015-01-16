@@ -1,15 +1,25 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "user318" <user318@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Haskell: Bump 'mvc' to 1.0.3
-Date: Fri, 16 Jan 2015 21:32:43 +0000
-Message-ID: <5762.merged.1421443963@nixpkgs.nixlore.dev>
-In-Reply-To: <5762@nixpkgs.nixlore.dev>
-References: <5762@nixpkgs.nixlore.dev>
+Subject: ssh server secure configuration
+Date: Fri, 16 Jan 2015 22:35:09 +0000
+Message-ID: <5809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5762
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5809
+X-GitHub-Login: user318
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d91f7f47f58cbcb91632cfb797ee7c878b51ce9.
+Currently, by default only DSA and ECDSA host keys are generated for ssh server. But this schemes are considered less secure than RSA or ED25519.
+This is good overview article:
+https://stribika.github.io/2015/01/04/secure-secure-shell.html
+Points there are:
+- DSA have weak 1024-bit key
+- ECDSA is using suspicious curve
+
+This is interesting too:
+http://security.stackexchange.com/questions/5096/rsa-vs-dsa-for-ssh-authentication-keys
+It referes that DSA and ECDSA keys in some situation can lead to leakage of private key.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/5809
