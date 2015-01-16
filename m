@@ -1,20 +1,19 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "ocharles" <ocharles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Installing NixOS in a Macbook Pro Retina using unetbootin results in a boot error message.
-Date: Fri, 16 Jan 2015 09:05:40 +0000
-Message-ID: <5798.c70225977@nixpkgs.nixlore.dev>
-In-Reply-To: <5798@nixpkgs.nixlore.dev>
-References: <5798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add package xbrightness
+Date: Fri, 16 Jan 2015 09:32:37 +0000
+Message-ID: <5801.c70228789@nixpkgs.nixlore.dev>
+In-Reply-To: <5801@nixpkgs.nixlore.dev>
+References: <5801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5798#issuecomment-70225977
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5801#issuecomment-70228789
+X-GitHub-Login: ocharles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Having re-read the instructions, I believe they don't make much sense. 
+We should try and be a little more helpful when people are sending their first pull request, especially as we have good documentation on this :) 
 
-AFAIK, the second part refers to the a file that you can edit after using unetbootin to prepare the usb stick:
-"Edit loader/entries/nixos-livecd.conf on the drive and change the root= field in the options line to point to your drive (see the documentation on root= in the kernel documentation for more details)."
+We have a phase of `stdenv.mkDerivation` called [`configurePhase`](http://nixos.org/releases/nixpkgs/nixpkgs-15.05pre55774.b6f8d1f/manual/#idm140351253493472). As mentioned in the fourth paragraph [here](http://nixos.org/releases/nixpkgs/nixpkgs-15.05pre55774.b6f8d1f/manual/#idm140351253930688).
 
-I don't have access to a system with UEFI, but I'm sure I've used unetbooting and edited this file previously when helping others to install NixOS on a system using UEFI. It would be great if someone could clarify the situation.
+Other than that, once we've dropped the customer builder this looks good to me.
