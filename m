@@ -1,122 +1,56 @@
-From: "tv@shackspace.de" <tv@shackspace.de>
+From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] nixos/cupsd: use cups-files.conf
-Date: Sat, 17 Jan 2015 10:39:11 +0000
-Message-ID: <5811.patch.b0a2c6281ac0@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] cups-filters: Fix banners
+Date: Sat, 17 Jan 2015 10:39:12 +0000
+Message-ID: <5811.patch.c981a89bce64@nixpkgs.nixlore.dev>
 In-Reply-To: <5811@nixpkgs.nixlore.dev>
 References: <5811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5811/commits/b0a2c6281ac02975dc8ebe6afe8352897c93dda9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5811/commits/c981a89bce644695d6ad65ecd1b5be9dd08973f2
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b71f3c431556d7082b2673947e492aa762d4ff3c)
+It was looking in cups' prefix for the PDF templates. So for instance
+printing a CUPS test page wouldn't work.
+
+(cherry picked from commit 0aa452e1797c811adb3038f086908c7c03079a0b)
 Signed-off-by: Domen Kožar <domen@dev.si>
 ---
- nixos/modules/services/printing/cupsd.nix | 46 +++++++++++++++++------
- 1 file changed, 34 insertions(+), 12 deletions(-)
+ pkgs/misc/cups/filters.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/printing/cupsd.nix b/nixos/modules/services/printing/cupsd.nix
-index 226677394943..3a9524d7c378 100644
---- a/nixos/modules/services/printing/cupsd.nix
-+++ b/nixos/modules/services/printing/cupsd.nix
-@@ -90,6 +90,15 @@ in
-         '';
-       };
+diff --git a/pkgs/misc/cups/filters.nix b/pkgs/misc/cups/filters.nix
+index 31ef0bc0efcd..6ec1840fb6c6 100644
+--- a/pkgs/misc/cups/filters.nix
++++ b/pkgs/misc/cups/filters.nix
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+     sha256 = "1bq48nnrarlbf6qc93bz1n5wlh6j420gppbck3r45sinwhz5wa7m";
+   };
  
-+      cupsFilesConf = mkOption {
-+        type = types.lines;
-+        default = "";
-+        description = ''
-+          The contents of the configuration file of the CUPS daemon
-+          (<filename>cups-files.conf</filename>).
-+        '';
-+      };
+-  buildInputs = [ 
++  buildInputs = [
+     pkgconfig cups poppler fontconfig libjpeg libpng perl
+     ijs qpdf dbus
+   ];
+@@ -18,9 +18,19 @@ stdenv.mkDerivation rec {
+   preBuild = ''
+     substituteInPlace Makefile --replace "/etc/rc.d" "$out/etc/rc.d"
+   '';
 +
-       extraConf = mkOption {
-         type = types.lines;
-         default = "";
-@@ -159,6 +168,12 @@ in
-       { source = pkgs.writeText "client.conf" cfg.clientConf;
-         target = "cups/client.conf";
-       }
-+      { source = pkgs.writeText "cups-files.conf" cfg.cupsFilesConf;
-+        target = "cups/cups-files.conf";
-+      }
-+      { source = pkgs.writeText "cupsd.conf" cfg.cupsdConf;
-+        target = "cups/cupsd.conf";
-+      }
-     ];
- 
-     services.dbus.packages = [ cups ];
-@@ -177,6 +192,10 @@ in
- 
-         path = [ cups ];
- 
-+        environment = {
-+          CUPS_SERVERROOT = "/etc/cups";
-+        };
+   configureFlags = "--with-pdftops=pdftops --enable-imagefilters";
 +
-         preStart =
-           ''
-             mkdir -m 0755 -p /etc/cups
-@@ -186,7 +205,7 @@ in
-           '';
+   makeFlags = "CUPS_SERVERBIN=$(out)/lib/cups CUPS_DATADIR=$(out)/share/cups CUPS_SERVERROOT=$(out)/etc/cups";
  
-         serviceConfig.Type = "forking";
--        serviceConfig.ExecStart = "@${cups}/sbin/cupsd cupsd -c ${pkgs.writeText "cupsd.conf" cfg.cupsdConf}";
-+        serviceConfig.ExecStart = "@${cups}/sbin/cupsd cupsd -c /etc/cups/cupsd.conf";
-       };
- 
-     services.printing.drivers =
-@@ -194,27 +213,18 @@ in
-         pkgs.perl pkgs.coreutils pkgs.gnused pkgs.bc pkgs.gawk pkgs.gnugrep
-       ];
- 
--    services.printing.cupsdConf =
-+    services.printing.cupsFilesConf =
-       ''
--        LogLevel info
--
-         SystemGroup root wheel
- 
--        ${concatMapStrings (addr: ''
--          Listen ${addr}
--        '') cfg.listenAddresses}
--        Listen /var/run/cups/cups.sock
--
-         # Note: we can't use ${cups}/etc/cups as the ServerRoot, since
-         # CUPS will write in the ServerRoot when e.g. adding new printers
-         # through the web interface.
--        ServerRoot /etc/cups
-+        #ServerRoot /etc/cups
- 
-         ServerBin ${bindir}/lib/cups
-         DataDir ${bindir}/share/cups
- 
--        SetEnv PATH ${bindir}/lib/cups/filter:${bindir}/bin:${bindir}/sbin
--
-         AccessLog syslog
-         ErrorLog syslog
-         PageLog syslog
-@@ -227,6 +237,18 @@ in
-         # these programs to run as `lp' as well.
-         User cups
-         Group lp
-+      '';
++  # Ensure that bannertopdf can find the PDF templates in $out. (By
++  # default, it assumes that cups and cups-filters are installed in
++  # the same prefix.)
++  postConfigure =
++    ''
++      substituteInPlace config.h --replace ${cups}/share/cups/data $out/share/cups/data
++    '';
 +
-+    services.printing.cupsdConf =
-+      ''
-+        LogLevel info
-+
-+        ${concatMapStrings (addr: ''
-+          Listen ${addr}
-+        '') cfg.listenAddresses}
-+        Listen /var/run/cups/cups.sock
-+
-+        SetEnv PATH ${bindir}/lib/cups/filter:${bindir}/bin:${bindir}/sbin
- 
-         Browsing On
-         BrowseOrder allow,deny
+   meta = {
+     homepage = http://www.linuxfoundation.org/collaborate/workgroups/openprinting/cups-filters;
+     description = "Backends, filters, and other software that was once part of the core CUPS distribution but is no longer maintained by Apple Inc";
