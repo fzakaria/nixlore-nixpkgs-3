@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Release 14.12 - adding configFile option for the dovecot so that absolute path could be used
-Date: Sat, 17 Jan 2015 11:19:02 +0000
-Message-ID: <5812.c70363343@nixpkgs.nixlore.dev>
-In-Reply-To: <5812@nixpkgs.nixlore.dev>
-References: <5812@nixpkgs.nixlore.dev>
+Subject: Re: Difference between `pkgs/applications/misc` and `pkgs/tools/misc`?
+Date: Sat, 17 Jan 2015 12:48:23 +0000
+Message-ID: <5791.c70365826@nixpkgs.nixlore.dev>
+In-Reply-To: <5791@nixpkgs.nixlore.dev>
+References: <5791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5812#issuecomment-70363343
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5791#issuecomment-70365826
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@arno01 np it's not straightforward to get a clean PR in github across different branches... you tried the hard path :P
+Yup.
