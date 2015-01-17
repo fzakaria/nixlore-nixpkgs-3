@@ -1,32 +1,34 @@
-From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
+From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] Fix ANSI escape in warning messages
-Date: Sat, 17 Jan 2015 10:38:42 +0000
-Message-ID: <5811.patch.f82ab5981c3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] pypy: disable cpickle test..
+Date: Sat, 17 Jan 2015 10:38:43 +0000
+Message-ID: <5811.patch.59fa67e5a020@nixpkgs.nixlore.dev>
 In-Reply-To: <5811@nixpkgs.nixlore.dev>
 References: <5811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5811/commits/f82ab5981c3c56569a43e00dcb0f51753140f5de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5811/commits/59fa67e5a02017f72fe70dcce005370af9abee2b
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to have been broken by accident in 7d1ddae58e465a1708967c9fee651c33819969c6.
+(cherry picked from commit 5819f2987574cffa3551ca95dd502bda07ad4578)
+Signed-off-by: Domen Kožar <domen@dev.si>
 ---
- nixos/modules/system/activation/top-level.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/interpreters/pypy/2.4/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/system/activation/top-level.nix b/nixos/modules/system/activation/top-level.nix
-index b8ea7fd7b9ad..d7a1e205b4d4 100644
---- a/nixos/modules/system/activation/top-level.nix
-+++ b/nixos/modules/system/activation/top-level.nix
-@@ -88,7 +88,7 @@ let
+diff --git a/pkgs/development/interpreters/pypy/2.4/default.nix b/pkgs/development/interpreters/pypy/2.4/default.nix
+index 31024b179251..2c027919258a 100644
+--- a/pkgs/development/interpreters/pypy/2.4/default.nix
++++ b/pkgs/development/interpreters/pypy/2.4/default.nix
+@@ -73,7 +73,8 @@ let
+        # disable test_urllib2net and test_urllibnet because it requires networking (example.com)
+        # disable test_zipfile64 because it randomly timeouts
+        # disable test_default_ciphers because of error message mismatch
+-      ./pypy-c ./pypy/test_all.py --pypy=./pypy-c -k 'not (test_sqlite or test_default_ciphers or test_urllib2net or test_urllibnet or test_socket or test_os or test_shutil or test_mhlib or test_multiprocessing or test_zipfile64)' lib-python
++       # disable test_cpickle because timeouts
++      ./pypy-c ./pypy/test_all.py --pypy=./pypy-c -k 'not (test_cpickle or test_sqlite or test_default_ciphers or test_urllib2net or test_urllibnet or test_socket or test_os or test_shutil or test_mhlib or test_multiprocessing or test_zipfile64)' lib-python
+     '';
  
-   failed = map (x: x.message) (filter (x: !x.assertion) config.assertions);
- 
--  showWarnings = res: fold (w: x: builtins.trace "^[[1;31mwarning: ${w}^[[0m" x) res config.warnings;
-+  showWarnings = res: fold (w: x: builtins.trace "[1;31mwarning: ${w}[0m" x) res config.warnings;
- 
-   # Putting it all together.  This builds a store path containing
-   # symlinks to the various parts of the built configuration (the
+     installPhase = ''
