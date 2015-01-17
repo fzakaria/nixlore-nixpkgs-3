@@ -1,47 +1,72 @@
-From: "Peter Simons" <simons@cryp.to>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] haskell-ng: fix transformers-compat for GHC 7.6.x
-Date: Sat, 17 Jan 2015 11:00:14 +0000
-Message-ID: <5812.patch.2f4dc089a95c@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] stdenv: refactor code for evaluation errors (no hash changes)
+Date: Sat, 17 Jan 2015 11:00:15 +0000
+Message-ID: <5812.patch.123a8bf9a58e@nixpkgs.nixlore.dev>
 In-Reply-To: <5812@nixpkgs.nixlore.dev>
 References: <5812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5812/commits/2f4dc089a95cbea8451007585d10c39c43e5553f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5812/commits/123a8bf9a58e817b694d35dc2622045e096c93fd
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/haskell-modules/configuration-ghc-7.6.x.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/stdenv/generic/default.nix | 32 ++++++++++++++------------------
+ 1 file changed, 14 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-7.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-7.6.x.nix
-index 2a919789cbb8..55d2395cdcb0 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-7.6.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-7.6.x.nix
-@@ -16,6 +16,7 @@ self: super: {
-   directory = null;
-   filepath = null;
-   ghc-prim = null;
-+  haskeline = self.haskeline_0_7_1_3;   # GHC's version is broken: https://github.com/NixOS/nixpkgs/issues/5616.
-   haskell2010 = null;
-   haskell98 = null;
-   hoopl = null;
-@@ -27,13 +28,14 @@ self: super: {
-   process = null;
-   rts = null;
-   template-haskell = null;
-+  terminfo = self.terminfo_0_4_0_0;     # GHC's version is broken: https://github.com/NixOS/nixpkgs/issues/5616.
-   time = null;
-   unix = null;
+diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
+index d50ac9f430e5..04c05162bb63 100644
+--- a/pkgs/stdenv/generic/default.nix
++++ b/pkgs/stdenv/generic/default.nix
+@@ -27,15 +27,6 @@ let
  
--  terminfo = self.terminfo_0_4_0_0;
--  haskeline = self.haskeline_0_7_1_3;
-+  # transformers is not a core library for this compiler.
-   transformers = self.transformers_0_4_2_0;
-   mtl = self.mtl_2_2_1;
-+  transformers-compat = disableCabalFlag super.transformers-compat "three";
+   allowBroken = config.allowBroken or false || builtins.getEnv "NIXPKGS_ALLOW_BROKEN" == "1";
  
-   # https://github.com/haskell/cabal/issues/2322
-   Cabal_1_22_0_0 = super.Cabal_1_22_0_0.override { binary = self.binary_0_7_2_3; };
+-  forceEvalHelp = unfreeOrBroken:
+-    assert (unfreeOrBroken == "Unfree" || unfreeOrBroken == "Broken");
+-    ''
+-      You can set
+-        { nixpkgs.config.allow${unfreeOrBroken} = true; }
+-      in configuration.nix to override this. If you use Nix standalone, you can add
+-        { allow${unfreeOrBroken} = true; }
+-      to ~/.nixpkgs/config.nix.'';
+-
+   unsafeGetAttrPos = builtins.unsafeGetAttrPos or (n: as: null);
+ 
+   isUnfree = licenses: lib.lists.any (l:
+@@ -61,19 +52,24 @@ let
+         else
+           unsafeGetAttrPos "name" attrs;
+       pos' = if pos != null then "‘" + pos.file + ":" + toString pos.line + "’" else "«unknown-file»";
++
++      throwEvalHelp = unfreeOrBroken: whatIsWrong:
++        assert (unfreeOrBroken == "Unfree" || unfreeOrBroken == "Broken");
++        throw ''
++          Package ‘${attrs.name}’ in ${pos'} ${whatIsWrong}, refusing to evaluate.
++          You can set
++            { nixpkgs.config.allow${unfreeOrBroken} = true; }
++          in configuration.nix to override this. If you use Nix standalone, you can add
++            { allow${unfreeOrBroken} = true; }
++          to ~/.nixpkgs/config.nix.
++        '';
+     in
+     if !allowUnfree && isUnfree (lib.lists.toList attrs.meta.license or []) && !allowUnfreePredicate attrs then
+-      throw ''
+-        Package ‘${attrs.name}’ in ${pos'} has an unfree license, refusing to evaluate.
+-        ${forceEvalHelp "Unfree"}''
++      throwEvalHelp "Unfree" "has an unfree license"
+     else if !allowBroken && attrs.meta.broken or false then
+-      throw ''
+-        Package ‘${attrs.name}’ in ${pos'} is marked as broken, refusing to evaluate.
+-        ${forceEvalHelp "Broken"}''
++      throwEvalHelp "Broken" "is marked as broken"
+     else if !allowBroken && attrs.meta.platforms or null != null && !lib.lists.elem result.system attrs.meta.platforms then
+-      throw ''
+-        Package ‘${attrs.name}’ in ${pos'} is not supported on ‘${result.system}’, refusing to evaluate.
+-        ${forceEvalHelp "Broken"}''
++      throwEvalHelp "Broken" "is not supported on ‘${result.system}’"
+     else
+       lib.addPassthru (derivation (
+         (removeAttrs attrs ["meta" "passthru" "crossAttrs"])
