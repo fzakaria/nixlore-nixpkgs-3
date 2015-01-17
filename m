@@ -1,48 +1,77 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] virtualbox: Fix hardcoded /sbin/ifconfig path.
-Date: Sat, 17 Jan 2015 10:39:50 +0000
-Message-ID: <5811.patch.6c4d5f7e4dde@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] virtualbox: Allow to easily change the build type.
+Date: Sat, 17 Jan 2015 10:39:51 +0000
+Message-ID: <5811.patch.20d02244ce27@nixpkgs.nixlore.dev>
 In-Reply-To: <5811@nixpkgs.nixlore.dev>
 References: <5811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5811/commits/6c4d5f7e4ddeaf7571f3b31339ba4b3113ee6b2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5811/commits/20d02244ce2723230f6cfe2ab2a192e66e8d0b0f
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just accidentally found this while debugging and it's needed for
-fetching a few interface details, not sure however whether because of
-this anything has been broken so far.
+Not really changes anything in functionality, but makes it easier to
+change the build type to "debug", for example.
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
-(cherry picked from commit 14ef3446e163b3afecf7d676282cc496ec7c430d)
+(cherry picked from commit b69ac6c15955ef5115360baf6f7ec361a9037d49)
 ---
- pkgs/applications/virtualization/virtualbox/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ .../virtualization/virtualbox/default.nix       | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
-index 8756b043f1f2..d43a60d7564e 100644
+index d43a60d7564e..7f12d2fa8f8c 100644
 --- a/pkgs/applications/virtualization/virtualbox/default.nix
 +++ b/pkgs/applications/virtualization/virtualbox/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchurl, lib, iasl, dev86, pam, libxslt, libxml2, libX11, xproto, libXext
- , libXcursor, libXmu, qt4, libIDL, SDL, libcap, zlib, libpng, glib, kernel, lvm2
--, which, alsaLib, curl, libvpx, gawk
-+, which, alsaLib, curl, libvpx, gawk, nettools
- , xorriso, makeself, perl, pkgconfig, nukeReferences
- , javaBindings ? false, jdk ? null
- , pythonBindings ? false, python ? null
-@@ -87,6 +87,11 @@ in stdenv.mkDerivation {
+@@ -12,24 +12,25 @@
+ with stdenv.lib;
  
-   patches = optional enableHardening ./hardened.patch;
+ let
++  buildType = "release";
  
-+  postPatch = ''
-+    sed -i -e 's|/sbin/ifconfig|${nettools}/bin/ifconfig|' \
-+      src/apps/adpctl/VBoxNetAdpCtl.cpp
-+  '';
-+
-   configurePhase = ''
-     cat >> LocalConfig.kmk <<LOCAL_CONFIG
-     VBOX_WITH_TESTCASES            :=
+   version = "4.3.20"; # changes ./guest-additions as well
+ 
+   forEachModule = action: ''
+     for mod in \
+-      out/linux.*/release/bin/src/vboxdrv \
+-      out/linux.*/release/bin/src/vboxpci \
+-      out/linux.*/release/bin/src/vboxnetadp \
+-      out/linux.*/release/bin/src/vboxnetflt
++      out/linux.*/${buildType}/bin/src/vboxdrv \
++      out/linux.*/${buildType}/bin/src/vboxpci \
++      out/linux.*/${buildType}/bin/src/vboxnetadp \
++      out/linux.*/${buildType}/bin/src/vboxnetflt
+     do
+       if [ "x$(basename "$mod")" != xvboxdrv -a ! -e "$mod/Module.symvers" ]
+       then
+-        cp -v out/linux.*/release/bin/src/vboxdrv/Module.symvers \
++        cp -v out/linux.*/${buildType}/bin/src/vboxdrv/Module.symvers \
+           "$mod/Module.symvers"
+       fi
+       INSTALL_MOD_PATH="$out" INSTALL_MOD_DIR=misc \
+       make -C "$MODULES_BUILD_DIR" DEPMOD=/do_not_use_depmod \
+-        "M=\$(PWD)/$mod" ${action}
++        "M=\$(PWD)/$mod" BUILD_TYPE="${buildType}" ${action}
+     done
+   '';
+ 
+@@ -129,7 +130,7 @@ in stdenv.mkDerivation {
+ 
+   buildPhase = ''
+     source env.sh
+-    kmk
++    kmk BUILD_TYPE="${buildType}"
+     ${forEachModule "modules"}
+   '';
+ 
+@@ -139,7 +140,7 @@ in stdenv.mkDerivation {
+ 
+     # Install VirtualBox files
+     mkdir -p "$libexec"
+-    find out/linux.*/release/bin -mindepth 1 -maxdepth 1 \
++    find out/linux.*/${buildType}/bin -mindepth 1 -maxdepth 1 \
+       -name src -o -exec cp -avt "$libexec" {} +
+ 
+     # Install kernel modules
