@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python switch from gcc to cc cause distutils to fail compilation of C code
-Date: Sat, 17 Jan 2015 07:42:05 +0000
-Message-ID: <5655.c70358355@nixpkgs.nixlore.dev>
-In-Reply-To: <5655@nixpkgs.nixlore.dev>
-References: <5655@nixpkgs.nixlore.dev>
+Subject: Re: Better documentation for python.buildEnv / virtualenv
+Date: Sat, 17 Jan 2015 13:41:15 +0000
+Message-ID: <5623.c70367316@nixpkgs.nixlore.dev>
+In-Reply-To: <5623@nixpkgs.nixlore.dev>
+References: <5623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5655#issuecomment-70358355
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5623#issuecomment-70367316
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for ping. I got delayed with this, and github doesn't notify of new commits in PRs.
+Yes, indeed, there are many ways with Nix. Best practices are opinionated, but I agree we could provide some guidance and differences between the approaches.
+
+Imho `myEnvFun` shouldn't be used/shown since it's not documented.
