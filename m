@@ -1,63 +1,63 @@
-From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] nix-repl: Update
-Date: Sat, 17 Jan 2015 10:38:27 +0000
-Message-ID: <5811.patch.b1f8f90e5270@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] broadcom_sta: fix build with kernel 3.18 (close #5315)
+Date: Sat, 17 Jan 2015 10:38:28 +0000
+Message-ID: <5811.patch.2d600bd18444@nixpkgs.nixlore.dev>
 In-Reply-To: <5811@nixpkgs.nixlore.dev>
 References: <5811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5811/commits/b1f8f90e527006627094e28882b9f7d248cd79ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5811/commits/2d600bd184443928f8966f65553984856a4b1f5c
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bd0d1e836c92c197e384937cd906bdbdb058ffed)
-Signed-off-by: Domen Kožar <domen@dev.si>
----
- .../package-management/nix-repl/default.nix   | 23 ++++++++++---------
- 1 file changed, 12 insertions(+), 11 deletions(-)
+I couldn't find any source that looked reliable, but I guess it's better
+than nothing: it's fairly simple patch that fixes the build.
 
-diff --git a/pkgs/tools/package-management/nix-repl/default.nix b/pkgs/tools/package-management/nix-repl/default.nix
-index f812ea58a0b0..6877e01f3e19 100644
---- a/pkgs/tools/package-management/nix-repl/default.nix
-+++ b/pkgs/tools/package-management/nix-repl/default.nix
-@@ -1,17 +1,18 @@
--{ stdenv, fetchgit, nix, readline, boehmgc }:
-+{ lib, stdenv, fetchFromGitHub, nix, readline, boehmgc }:
+(cherry picked from commit 274a9419c16c45cd392a6fb09b77d3f5b714915c)
+---
+ .../cfg80211_inform_bss-3.18.patch            | 21 +++++++++++++++++++
+ .../linux/broadcom-sta/default.nix            |  1 +
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/broadcom-sta/cfg80211_inform_bss-3.18.patch
+
+diff --git a/pkgs/os-specific/linux/broadcom-sta/cfg80211_inform_bss-3.18.patch b/pkgs/os-specific/linux/broadcom-sta/cfg80211_inform_bss-3.18.patch
+new file mode 100644
+index 000000000000..100ac9161a6f
+--- /dev/null
++++ b/pkgs/os-specific/linux/broadcom-sta/cfg80211_inform_bss-3.18.patch
+@@ -0,0 +1,21 @@
++Found on a random place http://web.archiveorange.com/archive/v/CcRuxYExfvTxfKcBFLah
++Nicolas Viéville, Oct 27 2014
++diff -Naur hybrid-v35_64-nodebug-pcoem-6_30_223_248.orig/src/wl/sys/wl_cfg80211_hybrid.c hybrid-v35_64-nodebug-pcoem-6_30_223_248/src/wl/sys/wl_cfg80211_hybrid.c
++--- hybrid-v35_64-nodebug-pcoem-6_30_223_248.orig/src/wl/sys/wl_cfg80211_hybrid.c	2014-09-10 19:27:13.301316000 +0200
+++++ hybrid-v35_64-nodebug-pcoem-6_30_223_248/src/wl/sys/wl_cfg80211_hybrid.c	2014-10-27 11:21:58.213536239 +0100
++@@ -2025,7 +2025,15 @@
++ 	notify_ie = (u8 *)bi + le16_to_cpu(bi->ie_offset);
++ 	notify_ielen = le32_to_cpu(bi->ie_length);
+++#if LINUX_VERSION_CODE >= KERNEL_VERSION(3, 18, 0)
+++	cbss = cfg80211_inform_bss(wiphy, channel,
+++		(mgmt_type == IEEE80211_STYPE_PROBE_RESP) ? CFG80211_BSS_FTYPE_PRESP : CFG80211_BSS_FTYPE_BEACON,
+++		(const u8 *)(bi->BSSID.octet),
+++		0, beacon_proberesp->capab_info, beacon_proberesp->beacon_int,
+++		(const u8 *)notify_ie, notify_ielen, signal, GFP_KERNEL);
+++#else
++ 	cbss = cfg80211_inform_bss(wiphy, channel, (const u8 *)(bi->BSSID.octet),
++ 		0, beacon_proberesp->capab_info, beacon_proberesp->beacon_int,
++ 		(const u8 *)notify_ie, notify_ielen, signal, GFP_KERNEL);
+++#endif
++ 	if (unlikely(!cbss))
++ 		return -ENOMEM;
+diff --git a/pkgs/os-specific/linux/broadcom-sta/default.nix b/pkgs/os-specific/linux/broadcom-sta/default.nix
+index e88b41a36ae7..94f519112952 100644
+--- a/pkgs/os-specific/linux/broadcom-sta/default.nix
++++ b/pkgs/os-specific/linux/broadcom-sta/default.nix
+@@ -20,6 +20,7 @@ stdenv.mkDerivation {
+     ./license.patch
+     ./cfg80211_ibss_joined-channel-parameter.patch
+     ./netdev-3.17.patch
++    ./cfg80211_inform_bss-3.18.patch
+   ];
  
--with stdenv.lib;
-+let rev = "f92408136ed08804bab14b3e2a2def9b8effd7eb"; in
- 
--stdenv.mkDerivation rec {
--  name = "nix-repl-${getVersion nix}-${substring 0 7 src.rev}";
-+stdenv.mkDerivation {
-+  name = "nix-repl-${lib.getVersion nix}-${lib.substring 0 7 rev}";
- 
--  src = fetchgit {
--    url = https://github.com/edolstra/nix-repl.git;
--    rev = "1734e8a1491ef831c83c2620b6b0f4a590b67c1f";
--    sha256 = "12fld2780jh3ww2n59s9z7afwjkmfhwh4dqn3wjva4ff8fx3n0mf";
-+  src = fetchFromGitHub {
-+    owner = "edolstra";
-+    repo = "nix-repl";
-+    inherit rev;
-+    sha256 = "1vl36d3n7hrw4vy2n358zx210ygkj4lmd8zsiifna6x7w7q388bj";
-   };
- 
--  buildInputs = [ nix readline boehmgc ];
-+  buildInputs = [ nix readline ];
- 
-   buildPhase = "true";
- 
-@@ -29,8 +30,8 @@ stdenv.mkDerivation rec {
-   meta = {
-     homepage = https://github.com/edolstra/nix-repl;
-     description = "An interactive environment for evaluating and building Nix expressions";
--    maintainers = [ maintainers.eelco ];
--    license = licenses.gpl3;
-+    maintainers = [ lib.maintainers.eelco ];
-+    license = lib.licenses.gpl3;
-     platforms = nix.meta.platforms;
-   };
- }
+   makeFlags = "KBASE=${kernel.dev}/lib/modules/${kernel.modDirVersion}";
