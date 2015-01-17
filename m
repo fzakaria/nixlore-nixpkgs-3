@@ -1,39 +1,31 @@
-From: "Mathijs Kwik" <mathijs@bluescreen303.nl>
+From: "Jaka Hudoklin" <jakahudoklin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] ghc-head: upgrade to 2014-12-10
-Date: Sat, 17 Jan 2015 10:38:21 +0000
-Message-ID: <5811.patch.a1b77e0f9ae9@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] nixos/kubernetes: fix test, make more deterministic by having more ram
+Date: Sat, 17 Jan 2015 10:38:22 +0000
+Message-ID: <5811.patch.e048d38d4ed2@nixpkgs.nixlore.dev>
 In-Reply-To: <5811@nixpkgs.nixlore.dev>
 References: <5811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5811/commits/a1b77e0f9ae9a6cd9f289f5c3cb88f48a9e5cb19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5811/commits/e048d38d4ed2a5fcfb458fff3c40664ca1488f9c
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 04f73ed2e4b1ca0e03b3a16619baa934fbb506c5)
 ---
- pkgs/development/compilers/ghc/head.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/tests/kubernetes.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
-index c50a79b84747..63f43014dea1 100644
---- a/pkgs/development/compilers/ghc/head.nix
-+++ b/pkgs/development/compilers/ghc/head.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, ghc, perl, gmp, ncurses, happy, alex }:
- 
- stdenv.mkDerivation rec {
--  version = "7.9.20141106";
-+  version = "7.9.20141210";
-   name = "ghc-${version}";
- 
-   src = fetchurl {
--    url = "http://deb.haskell.org/dailies/2014-11-06/ghc_${version}.orig.tar.bz2";
--    sha256 = "1si8wx8a2lrg5ba13vwpisssxa3rcxi5a7fqxhgapa8d2i2w7gaz";
-+    url = "http://deb.haskell.org/dailies/2014-12-10/ghc_${version}.orig.tar.bz2";
-+    sha256 = "0487x0rvpz6c47v9qvc7rgk3hnabmali6c66mzh2bizkgmy1qpk0";
-   };
- 
-   buildInputs = [ ghc perl gmp ncurses happy alex ];
+diff --git a/nixos/tests/kubernetes.nix b/nixos/tests/kubernetes.nix
+index 1ca6153bcb9e..8bc7c8d618ad 100644
+--- a/nixos/tests/kubernetes.nix
++++ b/nixos/tests/kubernetes.nix
+@@ -47,7 +47,7 @@ import ./make-test.nix rec {
+     master =
+       { config, pkgs, lib, nodes, ... }:
+         {
+-          virtualisation.memorySize = 512;
++          virtualisation.memorySize = 768;
+           services.kubernetes = {
+             roles = ["master" "node"];
+             controllerManager.machines = ["master" "node"];
