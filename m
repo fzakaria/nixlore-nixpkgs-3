@@ -1,58 +1,65 @@
-From: "aszlig" <aszlig@redmoonstudios.org>
+From: "Rob Vermaas" <rob.vermaas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] nixos/tests/blivet: Fix by avoiding "nix-store".
-Date: Sat, 17 Jan 2015 10:39:44 +0000
-Message-ID: <5811.patch.876b0828fcb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] Fix sysstat build.
+Date: Sat, 17 Jan 2015 10:39:45 +0000
+Message-ID: <5811.patch.597007f8b7cf@nixpkgs.nixlore.dev>
 In-Reply-To: <5811@nixpkgs.nixlore.dev>
 References: <5811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5811/commits/876b0828fcb740035ab1686deb2e1cbd2c183852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5811/commits/597007f8b7cf60d4571b859adb3972292e2fa0ff
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The "nix-store" command within the VM test is running without
-NIX_REMOTE=daemon and since Nix 1.8 tries to open the store database in
-read-write mode even for nix-store -qR.
-
-Now, we're doing this properly and rely on setup hooks, which is the
-same method that's used when you're building a library which depends on
-blivet.
-
-Signed-off-by: aszlig <aszlig@redmoonstudios.org>
-(cherry picked from commit 2af435b5cd74140bf8ee6c476793ee6ed7c1cba4)
 ---
- nixos/tests/blivet.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ pkgs/os-specific/linux/sysstat/default.nix   |  8 +++++---
+ pkgs/os-specific/linux/sysstat/install.patch | 13 +++++++++++++
+ 2 files changed, 18 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/os-specific/linux/sysstat/install.patch
 
-diff --git a/nixos/tests/blivet.nix b/nixos/tests/blivet.nix
-index acaf4fec614f..72c2a33f87eb 100644
---- a/nixos/tests/blivet.nix
-+++ b/nixos/tests/blivet.nix
-@@ -43,11 +43,6 @@ import ./make-test.nix ({ pkgs, ... }: with pkgs.pythonPackages; rec {
-     TMPDIR=/tmp/xchg/bigtmp
-     export TMPDIR
- 
--    mkPythonPath() {
--      nix-store -qR "$@" \
--        | sed -e 's|$|/lib/${pkgs.python.libPrefix}/site-packages|'
--    }
+diff --git a/pkgs/os-specific/linux/sysstat/default.nix b/pkgs/os-specific/linux/sysstat/default.nix
+index 69940ceb1328..a79b31f52c57 100644
+--- a/pkgs/os-specific/linux/sysstat/default.nix
++++ b/pkgs/os-specific/linux/sysstat/default.nix
+@@ -1,5 +1,4 @@
+ { stdenv, fetchurl, gettext, bzip2 }:
 -
-     cp -Rd "${blivet.src}/tests" .
+ stdenv.mkDerivation rec {
+   name = "sysstat-11.0.1";
  
-     # Skip SELinux tests
-@@ -73,8 +68,11 @@ import ./make-test.nix ({ pkgs, ... }: with pkgs.pythonPackages; rec {
-       -e 's|_STORE_FILE_PATH = .*|_STORE_FILE_PATH = tempfile.gettempdir()|' \
-       tests/loopbackedtestcase.py
- 
--    PYTHONPATH=".:$(mkPythonPath "${blivet}" "${mock}" | paste -sd :)" \
--      python "${pythonTestRunner}"
-+    PYTHONPATH=".:$(< "${pkgs.stdenv.mkDerivation {
-+      name = "blivet-pythonpath";
-+      buildInputs = [ blivet mock ];
-+      buildCommand = "echo \"$PYTHONPATH\" > \"$out\"";
-+    }}")" python "${pythonTestRunner}"
+@@ -15,10 +14,13 @@ stdenv.mkDerivation rec {
+     export PATH_CHKCONFIG=/no-such-program
+     export BZIP=${bzip2}/bin/bzip2
+     export SYSTEMCTL=systemctl
+-    makeFlagsArray=(DESTDIR=$out SYSCONFIG_DIR=$out/etc IGNORE_MAN_GROUP=y CHOWN=true)
+-    installTargets="install_base install_nls install_man"
    '';
  
-   testScript = ''
++  makeFlags = "SYSCONFIG_DIR=$(out)/etc IGNORE_MAN_GROUP=y CHOWN=true";
++  installTargets = "install_base install_nls install_man";
++
++  patches = [ ./install.patch ];
++
+   meta = {
+     homepage = http://sebastien.godard.pagesperso-orange.fr/;
+     description = "A collection of performance monitoring tools for Linux (such as sar, iostat and pidstat)";
+diff --git a/pkgs/os-specific/linux/sysstat/install.patch b/pkgs/os-specific/linux/sysstat/install.patch
+new file mode 100644
+index 000000000000..473fa30b98b4
+--- /dev/null
++++ b/pkgs/os-specific/linux/sysstat/install.patch
+@@ -0,0 +1,13 @@
++diff -rc sysstat-11.0.1/Makefile.in sysstat-11.0.1-new/Makefile.in
++*** sysstat-11.0.1/Makefile.in	2014-08-30 15:38:39.000000000 +0200
++--- sysstat-11.0.1-new/Makefile.in	2014-12-18 14:40:45.466349009 +0100
++***************
++*** 331,337 ****
++  install_base: all sa1 sa2 sysstat.sysconfig install_man install_nls \
++  	contrib/isag/isag
++  	mkdir -p $(DESTDIR)$(SA_LIB_DIR)
++- 	mkdir -p $(DESTDIR)$(SA_DIR)
++  ifeq ($(CLEAN_SA_DIR),y)
++  	find $(DESTDIR)$(SA_DIR) \( -name 'sar??' -o -name 'sa??' -o -name 'sar??.gz' -o -name 'sa??.gz' \) \
++  		-exec rm -f {} \;
++--- 331,336 ----
