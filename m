@@ -1,33 +1,44 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] haskell-ng: jailbreak AbortT-transformers to fix the build
-Date: Sat, 17 Jan 2015 11:00:12 +0000
-Message-ID: <5812.patch.4cd9c8c3aec2@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] hackage-packages.nix: re-generate to fix ALUT
+Date: Sat, 17 Jan 2015 11:00:13 +0000
+Message-ID: <5812.patch.f49fa1f20b40@nixpkgs.nixlore.dev>
 In-Reply-To: <5812@nixpkgs.nixlore.dev>
 References: <5812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5812/commits/4cd9c8c3aec2ab108c15d9281bd67699535582c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5812/commits/f49fa1f20b40655f14ec31b3683e617d279b95bc
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/haskell-modules/hackage-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 11bbbbacb1bb..1b54e8690332 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -100,6 +100,10 @@ self: super: {
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 1945d5510b50..8e3a7fd9d544 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -390,18 +390,18 @@ self: {
+      }) {};
  
-   # https://github.com/techtangents/ablist/issues/1
-   ABList = dontCheck super.ABList;
-+
-+  # https://github.com/gcross/AbortT-transformers/issues/1
-+  AbortT-transformers = doJailbreak super.AbortT-transformers;
-+
- }
- // {
-   # Not on Hackage yet.
+   "ALUT" = callPackage
+-    ({ mkDerivation, alut, base, OpenAL, OpenGL }:
++    ({ mkDerivation, base, freealut, OpenAL, OpenGL }:
+      mkDerivation {
+        pname = "ALUT";
+        version = "2.3.0.2";
+        sha256 = "02kfyb4g7sfjfzqlddxqbjffrj4a0gfrzkisdpbj2lw67j1gq5dp";
+        buildDepends = [ base OpenAL OpenGL ];
+-       extraLibraries = [ alut ];
++       extraLibraries = [ freealut ];
+        configureFlags = [ "-fusenativewindowslibraries" ];
+        homepage = "https://github.com/haskell-openal/ALUT";
+        description = "A binding for the OpenAL Utility Toolkit";
+        license = stdenv.lib.licenses.bsd3;
+-     }) { alut = null; };
++     }) {};
+ 
+   "AMI" = callPackage
+     ({ mkDerivation, base, bytestring, containers, mtl, network
