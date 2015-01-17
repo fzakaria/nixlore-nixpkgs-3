@@ -1,39 +1,32 @@
 From: "Tobias Geerinckx-Rice" <tobias.geerinckx.rice@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] libnetfilter_conntrack: propagate buildInput libnfnetlink
-Date: Sat, 17 Jan 2015 16:12:41 +0000
-Message-ID: <5814.patch.6b957783a5eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] netsniff-ng: flowtop is now included
+Date: Sat, 17 Jan 2015 16:12:42 +0000
+Message-ID: <5814.patch.b37e3f6233ca@nixpkgs.nixlore.dev>
 In-Reply-To: <5814@nixpkgs.nixlore.dev>
 References: <5814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5814/commits/6b957783a5ebce405cd7934c63254537b26bb5db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5814/commits/b37e3f6233ca1c02d64154ecf3c3ce6533d4449e
 X-GitHub-Login: nckx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libnetfilter_conntrack/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/tools/networking/netsniff-ng/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libnetfilter_conntrack/default.nix b/pkgs/development/libraries/libnetfilter_conntrack/default.nix
-index da32903c94e7..f6908cd514cc 100644
---- a/pkgs/development/libraries/libnetfilter_conntrack/default.nix
-+++ b/pkgs/development/libraries/libnetfilter_conntrack/default.nix
-@@ -8,7 +8,8 @@ stdenv.mkDerivation rec {
-     sha256 = "0zcwjav1qgr7ikmvfmy7g3nc7s1kj4j4939d18mpyha9mwy4mv6r";
-   };
+diff --git a/pkgs/tools/networking/netsniff-ng/default.nix b/pkgs/tools/networking/netsniff-ng/default.nix
+index b7d9cada2591..0c63a32ae164 100644
+--- a/pkgs/tools/networking/netsniff-ng/default.nix
++++ b/pkgs/tools/networking/netsniff-ng/default.nix
+@@ -16,8 +16,7 @@ stdenv.mkDerivation rec {
+   # ./configure is not autoGNU but some home-brewn magic
+   preConfigure = "patchShebangs configure";
  
--  buildInputs = [ pkgconfig libnfnetlink libmnl ];
-+  buildInputs = [ pkgconfig libmnl ];
-+  propagatedBuildInputs = [ libnfnetlink ];
+-  # FIXME: missing nacl/libcli and a *working* libnetfilter_conntrack
+-  # The following tools will be missing: curvetun flowtop mausezahn
++  # FIXME: add missing nacl to build curvetun
+   buildInputs = [ bison flex geoip libcli libnet libnl libnetfilter_conntrack
+     libpcap liburcu ncurses perl pkgconfig which zlib ];
  
-   meta = {
-     description = "Userspace library providing an API to the in-kernel connection tracking state table";
-@@ -22,5 +23,6 @@ stdenv.mkDerivation rec {
-     license = stdenv.lib.licenses.gpl2Plus;
- 
-     platforms = stdenv.lib.platforms.linux;
-+    maintainers = stdenv.lib.maintainers.nckx;
-   };
- }
