@@ -1,59 +1,73 @@
 From: "Eduard Bachmakov" <e.bachmakov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Add package: SDL_stretch-0.3.1
-Date: Sat, 17 Jan 2015 17:38:07 +0000
-Message-ID: <5815.patch.825f976b272d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Add 3dfsb
+Date: Sat, 17 Jan 2015 17:38:08 +0000
+Message-ID: <5815.patch.9b049948fa4b@nixpkgs.nixlore.dev>
 In-Reply-To: <5815@nixpkgs.nixlore.dev>
 References: <5815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5815/commits/825f976b272d833275a04236247e8fe8345616fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5815/commits/9b049948fa4b52c868c2bcfed89a180ca1536f5c
 X-GitHub-Login: eduarrrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added in preparation for 3dfsb.
 ---
- .../libraries/SDL_stretch/default.nix         | 19 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 21 insertions(+)
- create mode 100644 pkgs/development/libraries/SDL_stretch/default.nix
+ pkgs/applications/misc/3dfsb/default.nix | 32 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  4 +++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/applications/misc/3dfsb/default.nix
 
-diff --git a/pkgs/development/libraries/SDL_stretch/default.nix b/pkgs/development/libraries/SDL_stretch/default.nix
+diff --git a/pkgs/applications/misc/3dfsb/default.nix b/pkgs/applications/misc/3dfsb/default.nix
 new file mode 100644
-index 000000000000..52c43da9d16e
+index 000000000000..96bcfbd6bfe6
 --- /dev/null
-+++ b/pkgs/development/libraries/SDL_stretch/default.nix
-@@ -0,0 +1,19 @@
-+{ stdenv, fetchurl, SDL }:
++++ b/pkgs/applications/misc/3dfsb/default.nix
+@@ -0,0 +1,32 @@
++{ stdenv, makeWrapper, glibc, fetchgit, pkgconfig, SDL, SDL_image, SDL_stretch,
++  mesa, mesa_glu, freeglut, gst_all_1, gtk2, file, imagemagick }:
 +
 +stdenv.mkDerivation {
-+  name = "SDL_stretch-0.3.1";
++  name = "3dfsb-1.0";
 +
-+  src = fetchurl {
-+    url = "mirror://sourceforge/sdl-stretch/0.3.1/SDL_stretch-0.3.1.tar.bz2";
-+    sha256 = "1mzw68sn4yxbp8429jg2h23h8xw2qjid51z1f5pdsghcn3x0pgvw";
++  meta = with stdenv.lib; {
++    description = "3D File System Browser - cleaned up and improved fork of the old tdfsb which runs on GNU/Linux and should also run on BeOS/Haiku and FreeBSD";
++    homepage = "https://github.com/tomvanbraeckel/3dfsb";
++    license = licenses.gpl2;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ eduarrrd ];
 +  };
 +
-+  buildInputs = [ SDL ];
-+
-+  meta = {
-+     description = "Stretch Functions For SDL";
-+     homepage = "http://sdl-stretch.sourceforge.net/";
-+     license = stdenv.lib.licenses.lgpl2;
-+     platforms = stdenv.lib.platforms.linux;
++  src = fetchgit {
++    url = "git://github.com/tomvanbraeckel/3dfsb.git";
++    rev = "a69a9dfad42acbe2816328d11b58b65f4186c4c5";
++    sha256 = "191ndg4vfanjfx4qh186sszyy4pphx3l41rchins9mg8y5rm5ffp";
 +  };
++
++  buildInputs = with gst_all_1; [ makeWrapper glibc pkgconfig SDL SDL_image SDL_stretch mesa_glu freeglut gstreamer gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugins-ugly gst-libav gtk2 file imagemagick ];
++
++  buildPhase = "sh ./compile.sh";
++  dontStrip = true;
++
++  installPhase = "mkdir $out/bin/ && cp 3dfsb $out/bin/";
++
++  preFixup = ''
++    wrapProgram $out/bin/3dfsb \
++     --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0" \
++    '';
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c7813320b14d..261dec92aba5 100644
+index 261dec92aba5..54f694e462e7 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -6840,6 +6840,8 @@ let
+@@ -444,6 +444,10 @@ let
  
-   SDL_sound = callPackage ../development/libraries/SDL_sound { };
+   ### TOOLS
  
-+  SDL_stretch= callPackage ../development/libraries/SDL_stretch { };
++  "3dfsb" = callPackage ../applications/misc/3dfsb {
++    glibc = glibc.override { debugSymbols = true; };
++  };
 +
-   SDL_ttf = callPackage ../development/libraries/SDL_ttf { };
+   abduco = callPackage ../tools/misc/abduco { };
  
-   SDL2 = callPackage ../development/libraries/SDL2 {
+   acct = callPackage ../tools/system/acct { };
