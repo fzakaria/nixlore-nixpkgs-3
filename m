@@ -1,57 +1,76 @@
-From: "William A. Kennington III" <william@wkennington.com>
+From: "Charles Strahan" <charles.c.strahan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] kernel: 3.14.27 -> 3.14.28
-Date: Sat, 17 Jan 2015 11:00:35 +0000
-Message-ID: <5812.patch.97783b87c074@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] capnproto: update to 0.5.0
+Date: Sat, 17 Jan 2015 11:00:36 +0000
+Message-ID: <5812.patch.96fd899fea75@nixpkgs.nixlore.dev>
 In-Reply-To: <5812@nixpkgs.nixlore.dev>
 References: <5812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5812/commits/97783b87c074cf57c60775ae05cc23c2607077e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5812/commits/96fd899fea7540afd681125f307416618ac9a0de
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-3.14.nix | 4 ++--
- pkgs/os-specific/linux/kernel/patches.nix    | 6 +++---
- 2 files changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/capnproto/default.nix | 15 ++++++++-------
+ pkgs/top-level/python-packages.nix               |  6 +++---
+ 2 files changed, 11 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-3.14.nix b/pkgs/os-specific/linux/kernel/linux-3.14.nix
-index 7d4c741193f9..3ed4bf211071 100644
---- a/pkgs/os-specific/linux/kernel/linux-3.14.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-3.14.nix
-@@ -1,13 +1,13 @@
- { stdenv, fetchurl, ... } @ args:
+diff --git a/pkgs/development/libraries/capnproto/default.nix b/pkgs/development/libraries/capnproto/default.nix
+index 8a067f148d9b..c6bd7e4f4d49 100644
+--- a/pkgs/development/libraries/capnproto/default.nix
++++ b/pkgs/development/libraries/capnproto/default.nix
+@@ -1,7 +1,13 @@
+ { stdenv, fetchurl }:
  
- import ./generic.nix (args // rec {
--  version = "3.14.27";
-+  version = "3.14.28";
-   # Remember to update grsecurity!
-   extraMeta.branch = "3.14";
+-stdenv.mkDerivation {
+-  name = "capnproto-0.4.1";
++stdenv.mkDerivation rec {
++  name = "capnproto-${version}";
++  version = "0.5.0";
++
++  src = fetchurl {
++    url = "https://capnproto.org/capnproto-c++-${version}.tar.gz";
++    sha256 = "01fsf60zlyc6rlhnrh8gd9jj5gs52ancb50ml3w7gwq55zgx2rf7";
++  };
  
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v3.x/linux-${version}.tar.xz";
--    sha256 = "09fxykm280zy3jq2zak6qiglsgv4756ryqwmx23hl014rk8bzszn";
-+    sha256 = "08akxzqpj3708ixraxks81bwd5c69nzz4n6ysb53zpsl6h7vybbp";
+   meta = with stdenv.lib; {
+     homepage    = "http://kentonv.github.io/capnproto";
+@@ -15,9 +21,4 @@ stdenv.mkDerivation {
+     platforms   = platforms.all;
+     maintainers = with maintainers; [ cstrahan ];
    };
+-
+-  src = fetchurl {
+-    url = "https://capnproto.org/capnproto-c++-0.4.1.tar.gz";
+-    sha256 = "8453e8d508906062f113dbdfff552f41e08083ccf7c9407778a8d107675cd468";
+-  };
+ }
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 357aa8d73832..47160cb6be17 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7440,19 +7440,19 @@ let
  
-   features.iwlwifi = true;
-diff --git a/pkgs/os-specific/linux/kernel/patches.nix b/pkgs/os-specific/linux/kernel/patches.nix
-index 24fbc0f4e50a..13a98a1aed7f 100644
---- a/pkgs/os-specific/linux/kernel/patches.nix
-+++ b/pkgs/os-specific/linux/kernel/patches.nix
-@@ -60,10 +60,10 @@ rec {
-   };
  
-   grsecurity_stable = grsecPatch
--    { kversion  = "3.14.27";
--      revision  = "201501042018";
-+    { kversion  = "3.14.28";
-+      revision  = "201501111421";
-       branch    = "stable";
--      sha256    = "111f5nsql36f2w2wkf5zbl12ndcrv5r5q6v1n96v9j5cf45rbr9w";
-+      sha256    = "147zcp8xql41n6gwh562sva27xy4i1zragpragkcvci7lkwpra0r";
+   pycapnp = buildPythonPackage rec {
+-    name = "pycapnp-0.4.4";
++    name = "pycapnp-0.5.1";
+     disabled = isPyPy || isPy3k;
+ 
+     src = pkgs.fetchurl {
+       url = "https://pypi.python.org/packages/source/p/pycapnp/${name}.tar.gz";
+-      sha256 = "33b2b79438bb9bf37097966e1c90403c34ab49be1eb647ee251b62f362ee3537";
++      sha256 = "1kp97il34419gcrhn866n6a10lvh8qr13bnllnnh9473n4cq0cvk";
      };
  
-   grsecurity_unstable = grsecPatch
+     buildInputs = with pkgs; [ capnproto self.cython ];
+ 
+     # import setuptools as soon as possible, to minimize monkeypatching mayhem.
+     postConfigure = ''
+-      sed -i '2iimport setuptools' setup.py
++      sed -i '3iimport setuptools' setup.py
+     '';
+ 
+     meta = with stdenv.lib; {
