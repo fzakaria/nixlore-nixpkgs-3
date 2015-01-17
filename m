@@ -1,37 +1,35 @@
-From: "Peter Simons" <simons@cryp.to>
+From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] haskell-lib.nix: fix doCheck helper
-Date: Sat, 17 Jan 2015 11:00:27 +0000
-Message-ID: <5812.patch.87eba920fa9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] hub: Fix build with chrooted Nix.
+Date: Sat, 17 Jan 2015 11:00:28 +0000
+Message-ID: <5812.patch.947a4c582ee0@nixpkgs.nixlore.dev>
 In-Reply-To: <5812@nixpkgs.nixlore.dev>
 References: <5812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5812/commits/87eba920fa9f537744e4900578f3bd6383eb7bca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5812/commits/947a4c582ee00f874bde61eb3938574c1c7ec1e0
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/lib.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The build script is a shell script which has a shebang using
+/usr/bin/env, which isn't available in a chrooted Nix daemon.
 
-diff --git a/pkgs/development/haskell-modules/lib.nix b/pkgs/development/haskell-modules/lib.nix
-index 157bc9c51174..fb0ed2cfd38e 100644
---- a/pkgs/development/haskell-modules/lib.nix
-+++ b/pkgs/development/haskell-modules/lib.nix
-@@ -12,12 +12,12 @@ rec {
-   doJailbreak = drv: overrideCabal drv (drv: { jailbreak = true; });
-   dontJailbreak = drv: overrideCabal drv (drv: { jailbreak = false; });
+Signed-off-by: aszlig <aszlig@redmoonstudios.org>
+---
+ .../version-management/git-and-tools/hub/default.nix            | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/hub/default.nix b/pkgs/applications/version-management/git-and-tools/hub/default.nix
+index 8f8b9fa56754..3d8d3cb43559 100644
+--- a/pkgs/applications/version-management/git-and-tools/hub/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/hub/default.nix
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+   phases = [ "unpackPhase" "buildPhase" "installPhase" ];
  
--  doCheck = drv: overrideCabal drv (drv: { doCheck = false; });
-+  doCheck = drv: overrideCabal drv (drv: { doCheck = true; });
-   dontCheck = drv: overrideCabal drv (drv: { doCheck = false; });
+   buildPhase = ''
+-    ./script/build
++    sh script/build
+   '';
  
-   dontDistribute = drv: overrideCabal drv (drv: { hydraPlatforms = []; });
- 
--  appendConfigureFlag = drv: x: overrideCabal drv (drv: { configureFlags = drv.configureFlags or [] ++ [x]; });
-+  appendConfigureFlag = drv: x: overrideCabal drv (drv: { configureFlags = (drv.configureFlags or []) ++ [x]; });
-   removeConfigureFlag = drv: x: overrideCabal drv (drv: { configureFlags = pkgs.stdenv.lib.remove x (drv.configureFlags or []); });
- 
-   enableCabalFlag = drv: x: appendConfigureFlag (removeConfigureFlag drv "-f-${x}") "-f${x}";
+   installPhase = ''
