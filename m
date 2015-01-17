@@ -1,47 +1,31 @@
-From: "aszlig" <aszlig@redmoonstudios.org>
+From: "devhell" <^@regexmail.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] lighttpd: Fix building with magnet support.
-Date: Sat, 17 Jan 2015 11:01:12 +0000
-Message-ID: <5812.patch.c5354fafcead@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] top-level: Add enhanced-ctorrent
+Date: Sat, 17 Jan 2015 11:01:13 +0000
+Message-ID: <5812.patch.13b3fb2acab3@nixpkgs.nixlore.dev>
 In-Reply-To: <5812@nixpkgs.nixlore.dev>
 References: <5812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5812/commits/c5354fafceadbac60c2dcc263fb1d97e550ae7c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5812/commits/13b3fb2acab3b9c2c843751c5443d24bae49c9f6
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't build with LUA 5.2, so lets explicitly set LUA 5.1 as a
-dependency.
-
-Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- pkgs/servers/http/lighttpd/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/servers/http/lighttpd/default.nix b/pkgs/servers/http/lighttpd/default.nix
-index 8803b8134f7a..f564cb0d483c 100644
---- a/pkgs/servers/http/lighttpd/default.nix
-+++ b/pkgs/servers/http/lighttpd/default.nix
-@@ -1,9 +1,9 @@
- { stdenv, fetchurl, pkgconfig, pcre, libxml2, zlib, attr, bzip2, which, file
--, openssl, enableMagnet ? false, lua5 ? null
-+, openssl, enableMagnet ? false, lua5_1 ? null
- , enableMysql ? false, mysql ? null
- }:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 85826cc5a46c..dd9dc457a01f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9736,6 +9736,8 @@ let
  
--assert enableMagnet -> lua5 != null;
-+assert enableMagnet -> lua5_1 != null;
- assert enableMysql -> mysql != null;
+   inherit (gnome3) empathy;
  
- stdenv.mkDerivation rec {
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
-   };
++  enhanced-ctorrent = callPackage ../applications/networking/enhanced-ctorrent { };
++
+   epdfview = callPackage ../applications/misc/epdfview { };
  
-   buildInputs = [ pkgconfig pcre libxml2 zlib attr bzip2 which file openssl ]
--             ++ stdenv.lib.optional enableMagnet lua5
-+             ++ stdenv.lib.optional enableMagnet lua5_1
-              ++ stdenv.lib.optional enableMysql mysql;
- 
-   configureFlags = [ "--with-openssl" ]
+   inherit (gnome3) epiphany;
