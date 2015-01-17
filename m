@@ -1,49 +1,41 @@
-From: "Ricardo M. Correia" <rcorreia@wizy.org>
+From: "Tom Hunger" <tehunger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] flashplayer: Update from 11.2.202.425 -> 11.2.202.429
-Date: Sat, 17 Jan 2015 11:01:46 +0000
-Message-ID: <5812.patch.7d1d89e53227@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] haskellng: Fix elm ecosytem by adding a few special cases.
+Date: Sat, 17 Jan 2015 11:01:47 +0000
+Message-ID: <5812.patch.ffe05e74763b@nixpkgs.nixlore.dev>
 In-Reply-To: <5812@nixpkgs.nixlore.dev>
 References: <5812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5812/commits/7d1d89e532272d426c3441f1cafd21e579323b15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5812/commits/ffe05e74763b0cac1ebdece1485985394739a4f1
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../browsers/mozilla-plugins/flashplayer-11/default.nix     | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../haskell-modules/configuration-common.nix         | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer-11/default.nix b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer-11/default.nix
-index e8b0b2bb5d57..ff056a66ce9b 100644
---- a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer-11/default.nix
-+++ b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer-11/default.nix
-@@ -36,7 +36,7 @@
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index efb2a2a89dbf..3be34a38bbf7 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -26,6 +26,18 @@ self: super: {
+   # Doesn't compile with lua 5.2.
+   hslua = super.hslua.override { lua = pkgs.lua5_1; };
  
- let
-   # -> http://get.adobe.com/flashplayer/
--  version = "11.2.202.425";
-+  version = "11.2.202.429";
- 
-   src =
-     if stdenv.system == "x86_64-linux" then
-@@ -47,7 +47,7 @@ let
-       else rec {
-         inherit version;
-         url = "http://fpdownload.macromedia.com/get/flashplayer/pdc/${version}/install_flash_player_11_linux.x86_64.tar.gz";
--        sha256 = "1bk0xh213jbinq0y587m01vklsbxskhqfgi2a2x8w8a7qyw42alf";
-+        sha256 = "0nz2rqibgby1xm1c363j9ms9371lk000aaj337cplslx8s4ryrqb";
-       }
-     else if stdenv.system == "i686-linux" then
-       if debug then
-@@ -60,7 +60,7 @@ let
-       else rec {
-         inherit version;
-         url = "http://fpdownload.macromedia.com/get/flashplayer/pdc/${version}/install_flash_player_11_linux.i386.tar.gz";
--        sha256 = "0jcip60g0dwca304y4vmzyfw06zdagpyzvm66jxqy1sy6j78br0b";
-+        sha256 = "0r706sq6w3rv44hdaanappa3krq9z1mfxc96ifapqfg0wf2w2fb4";
-       }
-     else throw "Flash Player is not supported on this platform";
++  # Please also remove optparse-applicative special case from
++  # cabal2nix/hackage2nix.hs when removing the following.
++  elm-make = super.elm-make.override {
++    optparse-applicative = optparse-applicative_0_10_0;
++  };
++  elm-package = super.elm-package.override {
++    optparse-applicative = optparse-applicative_0_10_0;
++  };
++  # elm-compiler jail-break can be removed after next elm-compiler
++  # release: bumped language-ecmascript's limit in git already.
++  elm-compiler = doJailbreak super.elm-compiler;
++
+   # "curl" means pkgs.curl
+   git-annex = super.git-annex.override { inherit (pkgs) git rsync gnupg1 curl lsof openssh which bup perl wget; };
  
