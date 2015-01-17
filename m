@@ -1,44 +1,47 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] hackage-packages.nix: re-generate to fix ALUT
-Date: Sat, 17 Jan 2015 11:00:13 +0000
-Message-ID: <5812.patch.f49fa1f20b40@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] haskell-ng: fix transformers-compat for GHC 7.6.x
+Date: Sat, 17 Jan 2015 11:00:14 +0000
+Message-ID: <5812.patch.2f4dc089a95c@nixpkgs.nixlore.dev>
 In-Reply-To: <5812@nixpkgs.nixlore.dev>
 References: <5812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5812/commits/f49fa1f20b40655f14ec31b3683e617d279b95bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5812/commits/2f4dc089a95cbea8451007585d10c39c43e5553f
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/hackage-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../development/haskell-modules/configuration-ghc-7.6.x.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 1945d5510b50..8e3a7fd9d544 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -390,18 +390,18 @@ self: {
-      }) {};
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-7.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-7.6.x.nix
+index 2a919789cbb8..55d2395cdcb0 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-7.6.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-7.6.x.nix
+@@ -16,6 +16,7 @@ self: super: {
+   directory = null;
+   filepath = null;
+   ghc-prim = null;
++  haskeline = self.haskeline_0_7_1_3;   # GHC's version is broken: https://github.com/NixOS/nixpkgs/issues/5616.
+   haskell2010 = null;
+   haskell98 = null;
+   hoopl = null;
+@@ -27,13 +28,14 @@ self: super: {
+   process = null;
+   rts = null;
+   template-haskell = null;
++  terminfo = self.terminfo_0_4_0_0;     # GHC's version is broken: https://github.com/NixOS/nixpkgs/issues/5616.
+   time = null;
+   unix = null;
  
-   "ALUT" = callPackage
--    ({ mkDerivation, alut, base, OpenAL, OpenGL }:
-+    ({ mkDerivation, base, freealut, OpenAL, OpenGL }:
-      mkDerivation {
-        pname = "ALUT";
-        version = "2.3.0.2";
-        sha256 = "02kfyb4g7sfjfzqlddxqbjffrj4a0gfrzkisdpbj2lw67j1gq5dp";
-        buildDepends = [ base OpenAL OpenGL ];
--       extraLibraries = [ alut ];
-+       extraLibraries = [ freealut ];
-        configureFlags = [ "-fusenativewindowslibraries" ];
-        homepage = "https://github.com/haskell-openal/ALUT";
-        description = "A binding for the OpenAL Utility Toolkit";
-        license = stdenv.lib.licenses.bsd3;
--     }) { alut = null; };
-+     }) {};
+-  terminfo = self.terminfo_0_4_0_0;
+-  haskeline = self.haskeline_0_7_1_3;
++  # transformers is not a core library for this compiler.
+   transformers = self.transformers_0_4_2_0;
+   mtl = self.mtl_2_2_1;
++  transformers-compat = disableCabalFlag super.transformers-compat "three";
  
-   "AMI" = callPackage
-     ({ mkDerivation, base, bytestring, containers, mtl, network
+   # https://github.com/haskell/cabal/issues/2322
+   Cabal_1_22_0_0 = super.Cabal_1_22_0_0.override { binary = self.binary_0_7_2_3; };
