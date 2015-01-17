@@ -1,69 +1,58 @@
-From: "aszlig" <aszlig@redmoonstudios.org>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] nixos/tests/virtualbox: Improve logging.
-Date: Sat, 17 Jan 2015 10:38:57 +0000
-Message-ID: <5811.patch.000c24a43fef@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] avr8-burn-omat: update to version 2.1.2
+Date: Sat, 17 Jan 2015 10:38:58 +0000
+Message-ID: <5811.patch.9e678dde0606@nixpkgs.nixlore.dev>
 In-Reply-To: <5811@nixpkgs.nixlore.dev>
 References: <5811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5811/commits/000c24a43fef598f04cc9435de09a818dfedfdba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5811/commits/9e678dde0606809ab14c1821a00fb78b609bde78
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also makes showvminfo obsolete, as we get the same information from
-the hosts log.
+* Update homepage / download url
+* Set meta.platforms (= all)
 
-Signed-off-by: aszlig <aszlig@redmoonstudios.org>
-(cherry picked from commit 8bbf1dc80e92df4374fc97dbc03bfee07bf67ff1)
+(cherry picked from commit 39dc9053106d0e104df5c721695343a2497d7535)
 ---
- nixos/tests/virtualbox.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ pkgs/development/misc/avr8-burn-omat/default.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/tests/virtualbox.nix b/nixos/tests/virtualbox.nix
-index 1c4765e15f1f..e4c3de146e93 100644
---- a/nixos/tests/virtualbox.nix
-+++ b/nixos/tests/virtualbox.nix
-@@ -60,6 +60,12 @@ import ./make-test.nix ({ pkgs, ... }: with pkgs.lib; let
-     ];
+diff --git a/pkgs/development/misc/avr8-burn-omat/default.nix b/pkgs/development/misc/avr8-burn-omat/default.nix
+index a0466091a526..e074a4c46468 100644
+--- a/pkgs/development/misc/avr8-burn-omat/default.nix
++++ b/pkgs/development/misc/avr8-burn-omat/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchurl, unzip }:
+ 
+ stdenv.mkDerivation {
+-  name = "avr8-burn-omat-2.0.1";
++  name = "avr8-burn-omat-2.1.2";
+ 
+   src = fetchurl {
+-    url = http://avr8-burn-o-mat.brischalle.de/AVR8_Burn-O-Mat_2_0_1.zip;
+-    sha256 = "0nqlrbsx7z5r3b9y9wb6b7wawa3yxwx07zn7l4g4s59scxah2skk";
++    url = http://avr8-burn-o-mat.aaabbb.de/AVR8_Burn-O-Mat_2_1_2.zip;
++    sha256 = "1sik243xqx7kbdddcq3va8h8q2wijf9ffhgp752hx725x3pjh9ss";
    };
  
-+  mkLog = logfile: tag: let
-+    rotated = map (i: "${logfile}.${toString i}") (range 1 9);
-+    all = concatMapStringsSep " " (f: "\"${f}\"") ([logfile] ++ rotated);
-+    logcmd = "tail -F ${all} 2> /dev/null | logger -t \"${tag}\"";
-+  in "$machine->execute(ru '${logcmd} & disown');";
-+
-   testVM = vmName: vmScript: let
-     cfg = (import ../lib/eval-config.nix {
-       system = "i686-linux";
-@@ -166,7 +172,7 @@ import ./make-test.nix ({ pkgs, ... }: with pkgs.lib; let
-           description = "VirtualBox Test Machine Log";
-           serviceConfig.StandardInput = "socket";
-           serviceConfig.StandardOutput = "syslog";
--          serviceConfig.SyslogIdentifier = "vbox-${name}";
-+          serviceConfig.SyslogIdentifier = "GUEST-${name}";
-           serviceConfig.ExecStart = "${pkgs.coreutils}/bin/cat";
-         };
-       });
-@@ -195,8 +201,9 @@ import ./make-test.nix ({ pkgs, ... }: with pkgs.lib; let
-         vbm("storageattach ${name} ${diskFlags}");
-         vbm("sharedfolder add ${name} ${sharedFlags}");
-         vbm("sharedfolder add ${name} ${nixstoreFlags}");
--        vbm("showvminfo ${name} >&2");
-         cleanup_${name};
-+
-+        ${mkLog "$HOME/VirtualBox VMs/${name}/Logs/VBox.log" "HOST-${name}"}
-       }
+-  buildInputs = [unzip];
++  buildInputs = [ unzip ];
  
-       sub destroyVM_${name} {
-@@ -314,6 +321,8 @@ in {
+   phases = "unpackPhase installPhase";
  
-     $machine->waitForX;
+@@ -24,9 +24,10 @@ stdenv.mkDerivation {
+     chmod +x $out/bin/avr8-burn-omat
+   '';
  
-+    ${mkLog "$HOME/.config/VirtualBox/VBoxSVC.log" "HOST-SVC"}
-+
-     createVM_simple;
- 
-     subtest "simple-gui", sub {
+-  meta = { 
++  meta = with stdenv.lib; {
+     description = "GUI tool for avrdude";
+-    homepage = http://avr8-burn-o-mat.brischalle.de/avr8_burn_o_mat_avrdude_gui_en.html;
++    homepage = http://avr8-burn-o-mat.aaabbb.de/avr8_burn_o_mat_avrdude_gui_en.html;
+     license = stdenv.lib.licenses.gpl3;
++    platforms = platforms.all;
+   };
+ }
