@@ -1,46 +1,37 @@
-From: "mokasin" <mokasin@posteo.eu>
+From: "Brendan Long" <self@brendanlong.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] Add auto-start option to containers.
-Date: Sat, 17 Jan 2015 11:01:01 +0000
-Message-ID: <5812.patch.dd6dfde57554@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] syncthing: Update to version 0.10.19.
+Date: Sat, 17 Jan 2015 11:01:02 +0000
+Message-ID: <5812.patch.2b597f385758@nixpkgs.nixlore.dev>
 In-Reply-To: <5812@nixpkgs.nixlore.dev>
 References: <5812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5812/commits/dd6dfde5755469a2ba0cfe87f3d4854287054f5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5812/commits/2b597f385758b4ced42dd37cf7e62def59829564
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/virtualisation/containers.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/applications/networking/syncthing/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/virtualisation/containers.nix b/nixos/modules/virtualisation/containers.nix
-index 994a00fb028f..3b7f3e248d5a 100644
---- a/nixos/modules/virtualisation/containers.nix
-+++ b/nixos/modules/virtualisation/containers.nix
-@@ -111,6 +111,13 @@ in
-               '';
-             };
+diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
+index 5f45c3a8d043..709e97cf3ce3 100644
+--- a/pkgs/applications/networking/syncthing/default.nix
++++ b/pkgs/applications/networking/syncthing/default.nix
+@@ -2,12 +2,12 @@
  
-+            autoStart = mkOption {
-+              type = types.bool;
-+              default = false;
-+              description = ''
-+                Wether the container is automatically started at boot-time.
-+              '';
-+            };
-           };
+ stdenv.mkDerivation rec {
+   name = "syncthing-${version}";
+-  version = "0.10.18";
++  version = "0.10.19";
  
-           config = mkMerge
-@@ -305,6 +312,9 @@ in
-                 LOCAL_ADDRESS=${cfg.localAddress}
-               ''}
-             ''}
-+           ${optionalString cfg.autoStart ''
-+             AUTO_START=1
-+           ''}
-           '';
-       }) config.containers;
+   src = fetchgit {
+     url = "git://github.com/syncthing/syncthing.git";
+     rev = "refs/tags/v${version}";
+-    sha256 = "145i7rrqjly6h07b5kf0zwlxy8gh0jlpq6pwfgjmf0kilrvncla1";
++    sha256 = "e89d618ddbcbab2a4c6d0430b98e792a1780ebd40c19ee6f4644df2fdeea0601";
+   };
  
+   buildInputs = [ go ];
