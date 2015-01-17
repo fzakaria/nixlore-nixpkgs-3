@@ -1,41 +1,37 @@
 From: "Rob Vermaas" <rob.vermaas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] nodejs: update from 0.10.32 to 0.10.33, potentially fixes CVE-2014-7192
-Date: Sat, 17 Jan 2015 10:39:21 +0000
-Message-ID: <5811.patch.8e527b5ef810@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] icecast: update from 2.4.0 to 2.4.1, potentially fixes CVE-2014-9018
+Date: Sat, 17 Jan 2015 10:39:22 +0000
+Message-ID: <5811.patch.b2d5e79e6d2d@nixpkgs.nixlore.dev>
 In-Reply-To: <5811@nixpkgs.nixlore.dev>
 References: <5811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5811/commits/8e527b5ef810b2c6d02831be3819c8aef90ba4c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5811/commits/b2d5e79e6d2d40355e4549f44c9fb6c48cac0b61
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 81f6af4a54e525e6c29b9fab0908e21226a52972)
+(cherry picked from commit f72c7e93ce81d92573af406b335a6dbace05e579)
 ---
- pkgs/development/web/nodejs/default.nix | 4 ++--
+ pkgs/servers/icecast/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/default.nix b/pkgs/development/web/nodejs/default.nix
-index f796567b5556..06aeec77fbdf 100644
---- a/pkgs/development/web/nodejs/default.nix
-+++ b/pkgs/development/web/nodejs/default.nix
-@@ -8,7 +8,7 @@ let
-     ln -sv /usr/sbin/dtrace $out/bin
-   '';
+diff --git a/pkgs/servers/icecast/default.nix b/pkgs/servers/icecast/default.nix
+index 6b8a75e6901a..4a89c5ad83b1 100644
+--- a/pkgs/servers/icecast/default.nix
++++ b/pkgs/servers/icecast/default.nix
+@@ -3,11 +3,11 @@
+ , libvorbis, libtheora, speex, libkate, libopus }:
  
--  version = if unstableVersion then "0.11.13" else "0.10.32";
-+  version = if unstableVersion then "0.11.13" else "0.10.33";
+ stdenv.mkDerivation rec {
+-  name = "icecast-2.4.0";
++  name = "icecast-2.4.1";
  
-   # !!! Should we also do shared libuv?
-   deps = {
-@@ -37,7 +37,7 @@ in stdenv.mkDerivation {
-     url = "http://nodejs.org/dist/v${version}/node-v${version}.tar.gz";
-     sha256 = if unstableVersion
-              then "1642zj3sajhqflfhb8fsvy84w9mm85wagm8w8300gydd2q6fkmhm"
--             else "040g0gh2nl593ml1fcqp68vxa5kj7aiw1nqirda1c69d7l70s4n2";
-+             else "07h8vl750svjg8x5zhxhwjkx03jpy2m6h3fbj7fd1rj4671jdp3m";
+   src = fetchurl {
+     url = "http://downloads.xiph.org/releases/icecast/${name}.tar.gz";
+-    sha256 = "0chg8v3c0wkbakjcw73rsfccx13f28arrmmbz9p5fsmiw5bykdqp";
++    sha256 = "0js5lylrgklhvvaksx46zc8lc975qb1bns8h1ms545nv071rxy23";
    };
  
-   configureFlags = concatMap sharedConfigureFlags (builtins.attrNames deps);
+   buildInputs = [ libxml2 libxslt curl libvorbis libtheora speex libkate libopus ];
