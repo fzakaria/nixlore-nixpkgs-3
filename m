@@ -1,65 +1,34 @@
-From: "Rob Vermaas" <rob.vermaas@gmail.com>
+From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] Fix sysstat build.
-Date: Sat, 17 Jan 2015 10:39:45 +0000
-Message-ID: <5811.patch.597007f8b7cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] Fix container test
+Date: Sat, 17 Jan 2015 10:39:46 +0000
+Message-ID: <5811.patch.b57ea539c682@nixpkgs.nixlore.dev>
 In-Reply-To: <5811@nixpkgs.nixlore.dev>
 References: <5811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5811/commits/597007f8b7cf60d4571b859adb3972292e2fa0ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5811/commits/b57ea539c682c8f9dfd7b242639d01b82c6d988c
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+http://hydra.nixos.org/build/17989795
+(cherry picked from commit bf0f2adbebabd20c3ccec57c2427815d2312249d)
+Signed-off-by: Domen Kožar <domen@dev.si>
 ---
- pkgs/os-specific/linux/sysstat/default.nix   |  8 +++++---
- pkgs/os-specific/linux/sysstat/install.patch | 13 +++++++++++++
- 2 files changed, 18 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/os-specific/linux/sysstat/install.patch
+ nixos/tests/containers.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/sysstat/default.nix b/pkgs/os-specific/linux/sysstat/default.nix
-index 69940ceb1328..a79b31f52c57 100644
---- a/pkgs/os-specific/linux/sysstat/default.nix
-+++ b/pkgs/os-specific/linux/sysstat/default.nix
-@@ -1,5 +1,4 @@
- { stdenv, fetchurl, gettext, bzip2 }:
--
- stdenv.mkDerivation rec {
-   name = "sysstat-11.0.1";
+diff --git a/nixos/tests/containers.nix b/nixos/tests/containers.nix
+index e0add8a936fc..e40a8100a06c 100644
+--- a/nixos/tests/containers.nix
++++ b/nixos/tests/containers.nix
+@@ -43,7 +43,7 @@ import ./make-test.nix {
+       $machine->fail("curl --fail --connect-timeout 2 http://$ip/ > /dev/null");
  
-@@ -15,10 +14,13 @@ stdenv.mkDerivation rec {
-     export PATH_CHKCONFIG=/no-such-program
-     export BZIP=${bzip2}/bin/bzip2
-     export SYSTEMCTL=systemctl
--    makeFlagsArray=(DESTDIR=$out SYSCONFIG_DIR=$out/etc IGNORE_MAN_GROUP=y CHOWN=true)
--    installTargets="install_base install_nls install_man"
-   '';
+       # Make sure we have a NixOS tree (required by ‘nixos-container create’).
+-      $machine->succeed("nix-env -qa -A nixos.pkgs.hello >&2");
++      $machine->succeed("PAGER=cat nix-env -qa -A nixos.pkgs.hello >&2");
  
-+  makeFlags = "SYSCONFIG_DIR=$(out)/etc IGNORE_MAN_GROUP=y CHOWN=true";
-+  installTargets = "install_base install_nls install_man";
-+
-+  patches = [ ./install.patch ];
-+
-   meta = {
-     homepage = http://sebastien.godard.pagesperso-orange.fr/;
-     description = "A collection of performance monitoring tools for Linux (such as sar, iostat and pidstat)";
-diff --git a/pkgs/os-specific/linux/sysstat/install.patch b/pkgs/os-specific/linux/sysstat/install.patch
-new file mode 100644
-index 000000000000..473fa30b98b4
---- /dev/null
-+++ b/pkgs/os-specific/linux/sysstat/install.patch
-@@ -0,0 +1,13 @@
-+diff -rc sysstat-11.0.1/Makefile.in sysstat-11.0.1-new/Makefile.in
-+*** sysstat-11.0.1/Makefile.in	2014-08-30 15:38:39.000000000 +0200
-+--- sysstat-11.0.1-new/Makefile.in	2014-12-18 14:40:45.466349009 +0100
-+***************
-+*** 331,337 ****
-+  install_base: all sa1 sa2 sysstat.sysconfig install_man install_nls \
-+  	contrib/isag/isag
-+  	mkdir -p $(DESTDIR)$(SA_LIB_DIR)
-+- 	mkdir -p $(DESTDIR)$(SA_DIR)
-+  ifeq ($(CLEAN_SA_DIR),y)
-+  	find $(DESTDIR)$(SA_DIR) \( -name 'sar??' -o -name 'sa??' -o -name 'sar??.gz' -o -name 'sa??.gz' \) \
-+  		-exec rm -f {} \;
-+--- 331,336 ----
+       # Create some containers imperatively.
+       my $id1 = $machine->succeed("nixos-container create foo --ensure-unique-name");
