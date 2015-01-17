@@ -1,55 +1,39 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] /etc/ssh/ssh_known_hosts: refactor and fix #5612
-Date: Sat, 17 Jan 2015 11:00:17 +0000
-Message-ID: <5812.patch.72d2d59cd4d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] afuse: change from git to tarball source
+Date: Sat, 17 Jan 2015 11:00:18 +0000
+Message-ID: <5812.patch.2f1a9ef41f4b@nixpkgs.nixlore.dev>
 In-Reply-To: <5812@nixpkgs.nixlore.dev>
 References: <5812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5812/commits/72d2d59cd4d10cab69bc981c95a1db1a7ab61930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5812/commits/2f1a9ef41f4b9741415bb6329e9669ea19979828
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Generating the file was refactored to be completely in nix.
-Functionally it should create the same content as before,
-only adding the newlines.
-
-CC recent updaters: @aszlig, @rickynils.
 ---
- nixos/modules/services/networking/ssh/sshd.nix | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+ pkgs/os-specific/linux/afuse/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
-index 4db8d1e25450..c0ad9e17c413 100644
---- a/nixos/modules/services/networking/ssh/sshd.nix
-+++ b/nixos/modules/services/networking/ssh/sshd.nix
-@@ -17,13 +17,11 @@ let
+diff --git a/pkgs/os-specific/linux/afuse/default.nix b/pkgs/os-specific/linux/afuse/default.nix
+index 0fcfc5d05119..4cf533110705 100644
+--- a/pkgs/os-specific/linux/afuse/default.nix
++++ b/pkgs/os-specific/linux/afuse/default.nix
+@@ -1,12 +1,11 @@
+-{ stdenv, fetchgit, pkgconfig, autoreconfHook, fuse }:
++{ stdenv, fetchurl, pkgconfig, autoreconfHook, fuse }:
  
-   knownHosts = map (h: getAttr h cfg.knownHosts) (attrNames cfg.knownHosts);
+ stdenv.mkDerivation {
+   name = "afuse-0.4.1";
  
--  knownHostsFile = pkgs.runCommand "ssh_known_hosts" {} ''
--    touch "$out"
--    ${flip concatMapStrings knownHosts (h: ''
--      pubkeyfile=${builtins.toFile "host.pub" (if h.publicKey == null then readFile h.publicKeyFile else h.publicKey)}
--      ${pkgs.gnused}/bin/sed 's/^/${concatStringsSep "," h.hostNames} /' $pubkeyfile >> "$out"
--    '')}
--  '';
-+  knownHostsText = flip (concatMapStringsSep "\n") knownHosts
-+    (h:
-+      concatStringsSep "," h.hostNames + " "
-+      + (if h.publicKey != null then h.publicKey else readFile h.publicKeyFile)
-+    );
+-  src = fetchgit {
+-    url = git://github.com/pcarrier/afuse.git;
+-    rev = "a0892f5506ddcca2031825aff24f1518c8c2f1c8";
+-    sha256 = "12071ff5171d4d5ce4d8835385f50e8079b25e885816b8ad6f22eb46c6497b28";
++  src = fetchurl {
++    url = https://github.com/pcarrier/afuse/archive/v0.4.1.tar.gz;
++    sha256 = "1sfhicmxppkvdd4z9klfn63snb71gr9hff6xij1gzk94xg6m0ycc";
+   };
  
-   userOptions = {
- 
-@@ -301,7 +299,7 @@ in
-       { source = "${cfgc.package}/etc/ssh/moduli";
-         target = "ssh/moduli";
-       }
--      { source = knownHostsFile;
-+      { text = knownHostsText;
-         target = "ssh/ssh_known_hosts";
-       }
-     ];
+   buildInputs = [ autoreconfHook pkgconfig fuse ];
