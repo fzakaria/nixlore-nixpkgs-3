@@ -1,48 +1,42 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] Fix CentOS 6.5 URLs
-Date: Sat, 17 Jan 2015 11:00:44 +0000
-Message-ID: <5812.patch.02df7cdaa0e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] Remove RHEL 7 RC
+Date: Sat, 17 Jan 2015 11:00:45 +0000
+Message-ID: <5812.patch.872f8c0431ec@nixpkgs.nixlore.dev>
 In-Reply-To: <5812@nixpkgs.nixlore.dev>
 References: <5812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5812/commits/02df7cdaa0e17ec4d4bb6080ee59a53e29340a8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5812/commits/872f8c0431ec60696976ac3cbaedb29cdfbed0c0
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It no longer exists on the RedHat FTP site.
 ---
- pkgs/build-support/vm/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/build-support/vm/default.nix | 12 ------------
+ 1 file changed, 12 deletions(-)
 
 diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
-index 8ee489a30d15..51d53f9216e1 100644
+index 51d53f9216e1..782751e1157d 100644
 --- a/pkgs/build-support/vm/default.nix
 +++ b/pkgs/build-support/vm/default.nix
-@@ -1097,10 +1097,10 @@ rec {
-       name = "centos-6.5-i386";
-       fullName = "CentOS 6.5 (i386)";
-       packagesList = fetchurl {
--        url = http://mirror.centos.org/centos/6.5/os/i386/repodata/a89f27cc7d3cea431f3bd605a1e9309c32d5d409abc1b51a7b5c71c05f18a0c2-primary.xml.gz;
-+        url = http://vault.centos.org/6.5/os/i386/repodata/a89f27cc7d3cea431f3bd605a1e9309c32d5d409abc1b51a7b5c71c05f18a0c2-primary.xml.gz;
-         sha256 = "1hm031gw0wawgcdbbhdb17adaclw63ls21fn7cgl7siwgp62g7x8";
-       };
--      urlPrefix = http://mirror.centos.org/centos/6.5/os/i386/ ;
-+      urlPrefix = http://vault.centos.org/6.5/os/i386;
-       archs = ["noarch" "i386"];
+@@ -1117,18 +1117,6 @@ rec {
        packages = commonCentOSPackages;
      };
-@@ -1109,10 +1109,10 @@ rec {
-       name = "centos-6.5-x86_64";
-       fullName = "CentOS 6.5 (x86_64)";
-       packagesList = fetchurl {
--        url = http://mirror.centos.org/centos/6.5/os/x86_64/repodata/3353e378f5cb4bb6c3b3dd2ca266c6d68a1e29c36cf99f76aea3d8e158626024-primary.xml.gz;
-+        url = http://vault.centos.org/6.5/os/x86_64/repodata/3353e378f5cb4bb6c3b3dd2ca266c6d68a1e29c36cf99f76aea3d8e158626024-primary.xml.gz;
-         sha256 = "0930c9cf3n53mrv9zybcqclix2nnqrka4b6xng1vcjybymwf6lrk";
-       };
--      urlPrefix = http://mirror.centos.org/centos/6.5/os/x86_64/ ;
-+      urlPrefix = http://vault.centos.org/6.5/os/x86_64/;
-       archs = ["noarch" "x86_64"];
-       packages = commonCentOSPackages;
-     };
+ 
+-    rhel7x86_64 = {
+-      name = "rhel-7rc-x86_64";
+-      fullName = "RHEL 7 rc (x86_64)";
+-      packagesList = fetchurl {
+-        url = http://ftp.redhat.com/redhat/rhel/rc/7/Server/x86_64/os/repodata/81f41fc6206a8477235dc7b5099ffe0867f71802415d66d6c0a213a41cae27c3-primary.xml.gz;
+-        sha256 = "1hr7mqfa84x2q3b6cpa108cgfrq8zsghkdf7blipg13a4331zx41";
+-      };
+-      urlPrefix = http://ftp.redhat.com/redhat/rhel/rc/7/Server/x86_64/os ;
+-      archs = ["noarch" "x86_64"];
+-      packages = commonRHELPackages;
+-    };
+-
+   };
+ 
+ 
