@@ -1,43 +1,39 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] nixos/virtualbox: Fix warning on enableHardening.
-Date: Sat, 17 Jan 2015 10:39:00 +0000
-Message-ID: <5811.patch.40e3672258f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] virtualbox: Fix extension pack without hardening.
+Date: Sat, 17 Jan 2015 10:39:01 +0000
+Message-ID: <5811.patch.d3c277710eeb@nixpkgs.nixlore.dev>
 In-Reply-To: <5811@nixpkgs.nixlore.dev>
 References: <5811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5811/commits/40e3672258f0839ba3f4e49eaf2195318ca9bffe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5811/commits/d3c277710eebb3cd59fa2866e608255b64675148
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The warning was displayed whenever services.virtualboxHost.enable was
-true, but if people were to enable hardening, they'd still get that
-annoying message.
+We divert to the $out/share/virtualbox directory only if we have
+hardening enabled, so let's put the extension pack into
+$out/libexec/virtualbox instead if we're compiling without hardening.
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
-(cherry picked from commit e36bec661c2dae4c306867fa58faea833806af52)
+(cherry picked from commit eb561f0798a3fb512cd93598e53f178fa19922d4)
 ---
- nixos/modules/programs/virtualbox-host.nix | 4 ++--
+ pkgs/applications/virtualization/virtualbox/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/programs/virtualbox-host.nix b/nixos/modules/programs/virtualbox-host.nix
-index dd6fbad48689..c6abc9ddf894 100644
---- a/nixos/modules/programs/virtualbox-host.nix
-+++ b/nixos/modules/programs/virtualbox-host.nix
-@@ -54,12 +54,12 @@ in
-     boot.extraModulePackages = [ virtualbox ];
-     environment.systemPackages = [ virtualbox ];
+diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
+index beda175b8634..583fed442fce 100644
+--- a/pkgs/applications/virtualization/virtualbox/default.nix
++++ b/pkgs/applications/virtualization/virtualbox/default.nix
+@@ -129,8 +129,8 @@ in stdenv.mkDerivation {
+   '';
  
--    warnings = singleton (
-+    warnings = mkIf (!cfg.enableHardening) (singleton (
-       "Hardening is currently disabled for VirtualBox, because of some " +
-       "issues in conjunction with host-only-interfaces. If you don't use " +
-       "hostonlyifs, it's strongly recommended to set " +
-       "`services.virtualboxHost.enableHardening = true'!"
--    );
-+    ));
+   installPhase = ''
+-    libexec=$out/libexec/virtualbox
+-    share=$out/share/virtualbox
++    libexec="$out/libexec/virtualbox"
++    share="${if enableHardening then "$out/share/virtualbox" else "$libexec"}"
  
-     security.setuidOwners = let
-       mkVboxStub = program: {
+     # Install VirtualBox files
+     cd out/linux.*/release/bin
