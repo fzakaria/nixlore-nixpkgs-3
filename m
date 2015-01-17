@@ -1,55 +1,69 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] nixos/virtualbox/hostonlyif: Fix writing to /root.
-Date: Sat, 17 Jan 2015 10:38:56 +0000
-Message-ID: <5811.patch.0a5535ffd64d@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] nixos/tests/virtualbox: Improve logging.
+Date: Sat, 17 Jan 2015 10:38:57 +0000
+Message-ID: <5811.patch.000c24a43fef@nixpkgs.nixlore.dev>
 In-Reply-To: <5811@nixpkgs.nixlore.dev>
 References: <5811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5811/commits/0a5535ffd64d19bef319a6b439d3e195fe702d51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5811/commits/000c24a43fef598f04cc9435de09a818dfedfdba
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Creates unnecessary cruft in the root users home directory, which we
-really don't need. Except the log, but therefore we now cat the log to
-stderr and the private temporary directory is cleaned up afterwards.
+This also makes showvminfo obsolete, as we get the same information from
+the hosts log.
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
-(cherry picked from commit d85fabd68cb0477f7bda4af8a528e27ed7914932)
+(cherry picked from commit 8bbf1dc80e92df4374fc97dbc03bfee07bf67ff1)
 ---
- nixos/modules/programs/virtualbox-host.nix | 3 +++
- nixos/tests/virtualbox.nix                 | 1 +
- 2 files changed, 4 insertions(+)
+ nixos/tests/virtualbox.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/programs/virtualbox-host.nix b/nixos/modules/programs/virtualbox-host.nix
-index f4c6b7587bda..dd6fbad48689 100644
---- a/nixos/modules/programs/virtualbox-host.nix
-+++ b/nixos/modules/programs/virtualbox-host.nix
-@@ -97,10 +97,13 @@ in
-         path = [ virtualbox ];
-         serviceConfig.RemainAfterExit = true;
-         serviceConfig.Type = "oneshot";
-+        serviceConfig.PrivateTmp = true;
-+        environment.VBOX_USER_HOME = "/tmp";
-         script =
-           ''
-             if ! [ -e /sys/class/net/vboxnet0 ]; then
-               VBoxManage hostonlyif create
-+              cat /tmp/VBoxSVC.log >&2
-             fi
-           '';
-         postStop =
 diff --git a/nixos/tests/virtualbox.nix b/nixos/tests/virtualbox.nix
-index f23f50a2f1c2..1c4765e15f1f 100644
+index 1c4765e15f1f..e4c3de146e93 100644
 --- a/nixos/tests/virtualbox.nix
 +++ b/nixos/tests/virtualbox.nix
-@@ -348,6 +348,7 @@ in {
+@@ -60,6 +60,12 @@ import ./make-test.nix ({ pkgs, ... }: with pkgs.lib; let
+     ];
+   };
  
-     subtest "privilege-escalation", sub {
-       $machine->fail("test -e '/root/VirtualBox VMs'");
-+      $machine->fail("test -e '/root/.config/VirtualBox'");
-       $machine->succeed("test -e '/home/alice/VirtualBox VMs'");
-     };
++  mkLog = logfile: tag: let
++    rotated = map (i: "${logfile}.${toString i}") (range 1 9);
++    all = concatMapStringsSep " " (f: "\"${f}\"") ([logfile] ++ rotated);
++    logcmd = "tail -F ${all} 2> /dev/null | logger -t \"${tag}\"";
++  in "$machine->execute(ru '${logcmd} & disown');";
++
+   testVM = vmName: vmScript: let
+     cfg = (import ../lib/eval-config.nix {
+       system = "i686-linux";
+@@ -166,7 +172,7 @@ import ./make-test.nix ({ pkgs, ... }: with pkgs.lib; let
+           description = "VirtualBox Test Machine Log";
+           serviceConfig.StandardInput = "socket";
+           serviceConfig.StandardOutput = "syslog";
+-          serviceConfig.SyslogIdentifier = "vbox-${name}";
++          serviceConfig.SyslogIdentifier = "GUEST-${name}";
+           serviceConfig.ExecStart = "${pkgs.coreutils}/bin/cat";
+         };
+       });
+@@ -195,8 +201,9 @@ import ./make-test.nix ({ pkgs, ... }: with pkgs.lib; let
+         vbm("storageattach ${name} ${diskFlags}");
+         vbm("sharedfolder add ${name} ${sharedFlags}");
+         vbm("sharedfolder add ${name} ${nixstoreFlags}");
+-        vbm("showvminfo ${name} >&2");
+         cleanup_${name};
++
++        ${mkLog "$HOME/VirtualBox VMs/${name}/Logs/VBox.log" "HOST-${name}"}
+       }
  
+       sub destroyVM_${name} {
+@@ -314,6 +321,8 @@ in {
+ 
+     $machine->waitForX;
+ 
++    ${mkLog "$HOME/.config/VirtualBox/VBoxSVC.log" "HOST-SVC"}
++
+     createVM_simple;
+ 
+     subtest "simple-gui", sub {
