@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] monad-control: 0.3.3.0 -> 1.0.0.1 + reverse dependency upgrades
-Date: Sat, 17 Jan 2015 14:26:21 +0000
-Message-ID: <5790.c70368852@nixpkgs.nixlore.dev>
-In-Reply-To: <5790@nixpkgs.nixlore.dev>
-References: <5790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: loader: added generic config.boot.loader.timeout option
+Date: Sat, 17 Jan 2015 14:28:07 +0000
+Message-ID: <5772.c70368920@nixpkgs.nixlore.dev>
+In-Reply-To: <5772@nixpkgs.nixlore.dev>
+References: <5772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5790#issuecomment-70368852
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5772#issuecomment-70368920
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What effect do these updates have on other packages?
+Looks ok to me. Unfortunately we cannot do deprecation using rename.nix because it doesn't support one option deprecating two. cc @edolstra
