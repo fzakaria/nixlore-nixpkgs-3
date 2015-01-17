@@ -1,56 +1,37 @@
-From: "Mathijs Kwik" <mathijs@bluescreen303.nl>
+From: "Rob Vermaas" <rob.vermaas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] nixos: allow adding extra modules through environment
-Date: Sat, 17 Jan 2015 10:39:19 +0000
-Message-ID: <5811.patch.40b9186d58d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] docker: update from 1.3.1 to 1.3.3, potentially fixes CVE-2014-6407, CVE-2014-6408
+Date: Sat, 17 Jan 2015 10:39:20 +0000
+Message-ID: <5811.patch.f41c34529f6b@nixpkgs.nixlore.dev>
 In-Reply-To: <5811@nixpkgs.nixlore.dev>
 References: <5811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5811/commits/40b9186d58d30074f88b08dea8f3c95492b8ce5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5811/commits/f41c34529f6bbb1e3f3074c0044cd18b112a289c
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is useful for adding extra functionality or defaults to _every_
-nixos evaluation.
-
-My use case is overriding behaviour for all nixos tests, for example
-setting packageOverrides to newer versions and changing some default
-dependencies/settings.
-
-By making this accessible through an environment variable, this can now
-be fully accomplished externally. No more need to fork
-nixos/nixpkgs (which becomes a maintenance burden), just use the channel
-instead and plug in via this envvar.
-
-(cherry picked from commit 73f18fd42f6d266f586c4b80b596a0f761a904df)
+(cherry picked from commit 90c3dc79c50a8a2c4f0dbcc42e768864bf8de0cd)
 ---
- nixos/lib/eval-config.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/applications/virtualization/docker/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/lib/eval-config.nix b/nixos/lib/eval-config.nix
-index 0fa00637a93a..08adcf3a0078 100644
---- a/nixos/lib/eval-config.nix
-+++ b/nixos/lib/eval-config.nix
-@@ -11,15 +11,16 @@
- , prefix ? []
- }:
+diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
+index 354666f3374b..3483b0ac6d20 100644
+--- a/pkgs/applications/virtualization/docker/default.nix
++++ b/pkgs/applications/virtualization/docker/default.nix
+@@ -3,11 +3,11 @@ btrfsProgs, iptables, bash, e2fsprogs, xz}:
  
--let extraArgs_ = extraArgs; pkgs_ = pkgs; system_ = system; in
--
--rec {
-+let extraArgs_ = extraArgs; pkgs_ = pkgs; system_ = system;
-+    extraModules = let e = builtins.getEnv "NIXOS_EXTRA_MODULE_PATH";
-+                   in if e == "" then [] else [(import (builtins.toPath e))];
-+in rec {
+ stdenv.mkDerivation rec {
+   name = "docker-${version}";
+-  version = "1.3.1";
++  version = "1.3.3";
  
-   # Merge the option definitions in all modules, forming the full
-   # system configuration.
-   inherit (pkgs.lib.evalModules {
-     inherit prefix;
--    modules = modules ++ baseModules;
-+    modules = modules ++ extraModules ++ baseModules;
-     args = extraArgs;
-     check = check && options.environment.checkConfigurationOptions.value;
-   }) config options;
+   src = fetchurl {
+     url = "https://github.com/dotcloud/docker/archive/v${version}.tar.gz";
+-    sha256 = "0w1gz1apkcrmhgng2rkkzy7wmxm68zgs6a16bi4cx3a38n4mgday";
++    sha256 = "1jxvbm81zinh0achh8r2aac3x650aqiwn3w6iq1fg57fir1lw1cw";
+   };
+ 
+   buildInputs = [ makeWrapper go sqlite lxc iproute bridge_utils devicemapper btrfsProgs iptables e2fsprogs];
