@@ -1,35 +1,55 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] stdenv: improve message on evaluation check (no hash changes)
-Date: Sat, 17 Jan 2015 11:00:16 +0000
-Message-ID: <5812.patch.e98a443e71cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] /etc/ssh/ssh_known_hosts: refactor and fix #5612
+Date: Sat, 17 Jan 2015 11:00:17 +0000
+Message-ID: <5812.patch.72d2d59cd4d1@nixpkgs.nixlore.dev>
 In-Reply-To: <5812@nixpkgs.nixlore.dev>
 References: <5812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5812/commits/e98a443e71cfa041bf690ed03d5b699c15875a25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5812/commits/72d2d59cd4d10cab69bc981c95a1db1a7ab61930
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/stdenv/generic/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Generating the file was refactored to be completely in nix.
+Functionally it should create the same content as before,
+only adding the newlines.
 
-diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
-index 04c05162bb63..53940d211199 100644
---- a/pkgs/stdenv/generic/default.nix
-+++ b/pkgs/stdenv/generic/default.nix
-@@ -57,9 +57,10 @@ let
-         assert (unfreeOrBroken == "Unfree" || unfreeOrBroken == "Broken");
-         throw ''
-           Package ‘${attrs.name}’ in ${pos'} ${whatIsWrong}, refusing to evaluate.
--          You can set
-+          For `nixos-rebuild` you can set
-             { nixpkgs.config.allow${unfreeOrBroken} = true; }
--          in configuration.nix to override this. If you use Nix standalone, you can add
-+          in configuration.nix to override this.
-+          For `nix-env` you can add
-             { allow${unfreeOrBroken} = true; }
-           to ~/.nixpkgs/config.nix.
-         '';
+CC recent updaters: @aszlig, @rickynils.
+---
+ nixos/modules/services/networking/ssh/sshd.nix | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
+
+diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
+index 4db8d1e25450..c0ad9e17c413 100644
+--- a/nixos/modules/services/networking/ssh/sshd.nix
++++ b/nixos/modules/services/networking/ssh/sshd.nix
+@@ -17,13 +17,11 @@ let
+ 
+   knownHosts = map (h: getAttr h cfg.knownHosts) (attrNames cfg.knownHosts);
+ 
+-  knownHostsFile = pkgs.runCommand "ssh_known_hosts" {} ''
+-    touch "$out"
+-    ${flip concatMapStrings knownHosts (h: ''
+-      pubkeyfile=${builtins.toFile "host.pub" (if h.publicKey == null then readFile h.publicKeyFile else h.publicKey)}
+-      ${pkgs.gnused}/bin/sed 's/^/${concatStringsSep "," h.hostNames} /' $pubkeyfile >> "$out"
+-    '')}
+-  '';
++  knownHostsText = flip (concatMapStringsSep "\n") knownHosts
++    (h:
++      concatStringsSep "," h.hostNames + " "
++      + (if h.publicKey != null then h.publicKey else readFile h.publicKeyFile)
++    );
+ 
+   userOptions = {
+ 
+@@ -301,7 +299,7 @@ in
+       { source = "${cfgc.package}/etc/ssh/moduli";
+         target = "ssh/moduli";
+       }
+-      { source = knownHostsFile;
++      { text = knownHostsText;
+         target = "ssh/ssh_known_hosts";
+       }
+     ];
