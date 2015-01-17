@@ -1,15 +1,15 @@
 From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add netsniff-ng 0.5.9-rc4-40-g5107740: Linux networking toolkit
-Date: Sat, 17 Jan 2015 14:22:16 +0000
-Message-ID: <5789.merged.1421504536@nixpkgs.nixlore.dev>
-In-Reply-To: <5789@nixpkgs.nixlore.dev>
-References: <5789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] monad-control: 0.3.3.0 -> 1.0.0.1 + reverse dependency upgrades
+Date: Sat, 17 Jan 2015 14:22:23 +0000
+Message-ID: <5790.c70368733@nixpkgs.nixlore.dev>
+In-Reply-To: <5790@nixpkgs.nixlore.dev>
+References: <5790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5790#issuecomment-70368733
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 60f83499eb6890965a42203a200f054f714249c8.
+@peti
