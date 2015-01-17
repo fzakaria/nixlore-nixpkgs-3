@@ -1,45 +1,40 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] cupsd.nix: Clean up environment.etc
-Date: Sat, 17 Jan 2015 10:39:15 +0000
-Message-ID: <5811.patch.eb375fdec35d@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] cups: Get rid of obsolete banners
+Date: Sat, 17 Jan 2015 10:39:16 +0000
+Message-ID: <5811.patch.ca042d2c185e@nixpkgs.nixlore.dev>
 In-Reply-To: <5811@nixpkgs.nixlore.dev>
 References: <5811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5811/commits/eb375fdec35dd998c5ef42bd0572247f2efce15e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5811/commits/ca042d2c185e9431fda585f43fbab83342258f56
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dc6c8b97146660019e779d915470c03e5c40aac4)
+These use bannertops, which no longer exists. And they conflicted with
+the working banners in cups-filters.
+
+(cherry picked from commit ffdabf02b94adf4b841211b56cbaea76e0e45467)
 Signed-off-by: Domen Kožar <domen@dev.si>
 ---
- nixos/modules/services/printing/cupsd.nix | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
+ pkgs/misc/cups/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/nixos/modules/services/printing/cupsd.nix b/nixos/modules/services/printing/cupsd.nix
-index 3a9524d7c378..190be6b9830f 100644
---- a/nixos/modules/services/printing/cupsd.nix
-+++ b/nixos/modules/services/printing/cupsd.nix
-@@ -164,17 +164,9 @@ in
+diff --git a/pkgs/misc/cups/default.nix b/pkgs/misc/cups/default.nix
+index 0f99902badb7..8e34f4d5ae8e 100644
+--- a/pkgs/misc/cups/default.nix
++++ b/pkgs/misc/cups/default.nix
+@@ -38,6 +38,12 @@ stdenv.mkDerivation {
+       "CUPS_PRIMARY_SYSTEM_GROUP=root"
+     ];
  
-     environment.variables.CUPS_SERVERROOT = "/etc/cups";
- 
--    environment.etc = [
--      { source = pkgs.writeText "client.conf" cfg.clientConf;
--        target = "cups/client.conf";
--      }
--      { source = pkgs.writeText "cups-files.conf" cfg.cupsFilesConf;
--        target = "cups/cups-files.conf";
--      }
--      { source = pkgs.writeText "cupsd.conf" cfg.cupsdConf;
--        target = "cups/cupsd.conf";
--      }
--    ];
-+    environment.etc."cups/client.conf".text = cfg.clientConf;
-+    environment.etc."cups/cups-files.conf".text = cfg.cupsFilesConf;
-+    environment.etc."cups/cupsd.conf".text = cfg.cupsdConf;
- 
-     services.dbus.packages = [ cups ];
- 
++  postInstall =
++    ''
++      # Delete obsolete stuff that conflicts with cups-filters.
++      rm -rf $out/share/cups/banners $out/share/cups/data/testprint
++    '';
++
+   meta = {
+     homepage = "http://www.cups.org/";
+     description = "A standards-based printing system for UNIX";
