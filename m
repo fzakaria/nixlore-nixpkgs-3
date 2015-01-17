@@ -1,43 +1,32 @@
 From: "Matej Cotman" <cotman.matej@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] enlightenment: fix media preview
-Date: Sat, 17 Jan 2015 11:01:38 +0000
-Message-ID: <5812.patch.4e6efec4b44b@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] rage: fix video for gstreamer engine
+Date: Sat, 17 Jan 2015 11:01:39 +0000
+Message-ID: <5812.patch.d4635ce9684f@nixpkgs.nixlore.dev>
 In-Reply-To: <5812@nixpkgs.nixlore.dev>
 References: <5812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5812/commits/4e6efec4b44baad89287e302d31211861278dc68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5812/commits/d4635ce9684f2f7f25869215a9119d3268bc91d4
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/x11/desktop-managers/e19.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/desktops/e19/rage.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/x11/desktop-managers/e19.nix b/nixos/modules/services/x11/desktop-managers/e19.nix
-index dd9becb0f6ca..2d5c7b192bc6 100644
---- a/nixos/modules/services/x11/desktop-managers/e19.nix
-+++ b/nixos/modules/services/x11/desktop-managers/e19.nix
-@@ -7,6 +7,11 @@ let
-   xcfg = config.services.xserver;
-   cfg = xcfg.desktopManager.e19;
-   e19_enlightenment = pkgs.e19.enlightenment.override { set_freqset_setuid = true; };
-+  GST_PLUGIN_PATH = lib.makeSearchPath "lib/gstreamer-1.0" [
-+    pkgs.gst_all_1.gst-plugins-base
-+    pkgs.gst_all_1.gst-plugins-good
-+    pkgs.gst_all_1.gst-plugins-bad
-+    pkgs.gst_all_1.gst-libav ];
- 
- in
- 
-@@ -45,6 +50,8 @@ in
-         export GTK_PATH=${config.system.path}/lib/gtk-3.0:${config.system.path}/lib/gtk-2.0
-         export XDG_MENU_PREFIX=enlightenment
- 
-+        export GST_PLUGIN_PATH="${GST_PLUGIN_PATH}"
-+
-         # make available for D-BUS user services
-         #export XDG_DATA_DIRS=$XDG_DATA_DIRS''${XDG_DATA_DIRS:+:}:${config.system.path}/share:${pkgs.e19.efl}/share
- 
+diff --git a/pkgs/desktops/e19/rage.nix b/pkgs/desktops/e19/rage.nix
+index 6cb6d3d24e83..2a5189f53f2c 100644
+--- a/pkgs/desktops/e19/rage.nix
++++ b/pkgs/desktops/e19/rage.nix
+@@ -27,7 +27,8 @@ stdenv.mkDerivation rec {
+   GST_PLUGIN_PATH = lib.makeSearchPath "lib/gstreamer-1.0" [
+     gst_all_1.gst-plugins-base
+     gst_all_1.gst-plugins-good
+-    gst_all_1.gst-plugins-bad ];
++    gst_all_1.gst-plugins-bad
++    gst_all_1.gst-libav ];
+   configurePhase = ''
+     ./autogen.sh --prefix=$out
+   '';
