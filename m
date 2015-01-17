@@ -1,56 +1,122 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "tv@shackspace.de" <tv@shackspace.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] xorg-server: security update to RC1 of 1.16.3
-Date: Sat, 17 Jan 2015 10:39:10 +0000
-Message-ID: <5811.patch.4a261914e6bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] nixos/cupsd: use cups-files.conf
+Date: Sat, 17 Jan 2015 10:39:11 +0000
+Message-ID: <5811.patch.b0a2c6281ac0@nixpkgs.nixlore.dev>
 In-Reply-To: <5811@nixpkgs.nixlore.dev>
 References: <5811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5811/commits/4a261914e6bf2d1b92c0d416740df24e0d618975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5811/commits/b0a2c6281ac02975dc8ebe6afe8352897c93dda9
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Close #5292. There are almost no other changes since 1.16.2
-than fixing that CVE-2014-8092. See also:
-http://www.x.org/wiki/Development/Security/Advisory-2014-12-09/
-
-(cherry picked from commit 84d6debf46a22cf08710e094dce0bfc652f729d3)
+(cherry picked from commit b71f3c431556d7082b2673947e492aa762d4ff3c)
+Signed-off-by: Domen Kožar <domen@dev.si>
 ---
- pkgs/servers/x11/xorg/default.nix       | 6 +++---
- pkgs/servers/x11/xorg/tarballs-7.7.list | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ nixos/modules/services/printing/cupsd.nix | 46 +++++++++++++++++------
+ 1 file changed, 34 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 8e4566d906d4..b0d84da35474 100644
---- a/pkgs/servers/x11/xorg/default.nix
-+++ b/pkgs/servers/x11/xorg/default.nix
-@@ -1985,11 +1985,11 @@ let
-   }) // {inherit ;};
+diff --git a/nixos/modules/services/printing/cupsd.nix b/nixos/modules/services/printing/cupsd.nix
+index 226677394943..3a9524d7c378 100644
+--- a/nixos/modules/services/printing/cupsd.nix
++++ b/nixos/modules/services/printing/cupsd.nix
+@@ -90,6 +90,15 @@ in
+         '';
+       };
  
-   xorgserver = (mkDerivation "xorgserver" {
--    name = "xorg-server-1.16.2";
-+    name = "xorg-server-1.16.2.901";
-     builder = ./builder.sh;
-     src = fetchurl {
--      url = mirror://xorg/individual/xserver/xorg-server-1.16.2.tar.bz2;
--      sha256 = "0r6fhyvlifmg4zw9gm0pf4qybwbkmslhn060ivbwwsjmplz0qvj4";
-+      url = mirror://xorg/individual/xserver/xorg-server-1.16.2.901.tar.bz2;
-+      sha256 = "19jb8v26wc332ramwjdg5vjh3s36kr7n46s6fdfaxrj1wif5m27g";
-     };
-     buildInputs = [pkgconfig renderproto libdrm openssl libX11 libXau libXaw libxcb xcbutil xcbutilwm xcbutilimage xcbutilkeysyms libXdmcp libXfixes libxkbfile libXmu libXpm libXrender libXres libxshmfence libXt ];
-   }) // {inherit renderproto libdrm openssl libX11 libXau libXaw libxcb xcbutil xcbutilwm xcbutilimage xcbutilkeysyms libXdmcp libXfixes libxkbfile libXmu libXpm libXrender libXres libxshmfence libXt ;};
-diff --git a/pkgs/servers/x11/xorg/tarballs-7.7.list b/pkgs/servers/x11/xorg/tarballs-7.7.list
-index 746880171528..0630488dcfac 100644
---- a/pkgs/servers/x11/xorg/tarballs-7.7.list
-+++ b/pkgs/servers/x11/xorg/tarballs-7.7.list
-@@ -171,7 +171,7 @@ mirror://xorg/X11R7.7/src/everything/xlsatoms-1.1.1.tar.bz2
- mirror://xorg/individual/app/xlsclients-1.1.3.tar.bz2
- mirror://xorg/individual/app/xmodmap-1.0.8.tar.bz2
- mirror://xorg/X11R7.7/src/everything/xorg-docs-1.7.tar.bz2
--mirror://xorg/individual/xserver/xorg-server-1.16.2.tar.bz2
-+mirror://xorg/individual/xserver/xorg-server-1.16.2.901.tar.bz2
- mirror://xorg/X11R7.7/src/everything/xorg-sgml-doctools-1.11.tar.bz2
- mirror://xorg/X11R7.7/src/everything/xpr-1.0.4.tar.bz2
- mirror://xorg/individual/app/xprop-1.2.2.tar.bz2
++      cupsFilesConf = mkOption {
++        type = types.lines;
++        default = "";
++        description = ''
++          The contents of the configuration file of the CUPS daemon
++          (<filename>cups-files.conf</filename>).
++        '';
++      };
++
+       extraConf = mkOption {
+         type = types.lines;
+         default = "";
+@@ -159,6 +168,12 @@ in
+       { source = pkgs.writeText "client.conf" cfg.clientConf;
+         target = "cups/client.conf";
+       }
++      { source = pkgs.writeText "cups-files.conf" cfg.cupsFilesConf;
++        target = "cups/cups-files.conf";
++      }
++      { source = pkgs.writeText "cupsd.conf" cfg.cupsdConf;
++        target = "cups/cupsd.conf";
++      }
+     ];
+ 
+     services.dbus.packages = [ cups ];
+@@ -177,6 +192,10 @@ in
+ 
+         path = [ cups ];
+ 
++        environment = {
++          CUPS_SERVERROOT = "/etc/cups";
++        };
++
+         preStart =
+           ''
+             mkdir -m 0755 -p /etc/cups
+@@ -186,7 +205,7 @@ in
+           '';
+ 
+         serviceConfig.Type = "forking";
+-        serviceConfig.ExecStart = "@${cups}/sbin/cupsd cupsd -c ${pkgs.writeText "cupsd.conf" cfg.cupsdConf}";
++        serviceConfig.ExecStart = "@${cups}/sbin/cupsd cupsd -c /etc/cups/cupsd.conf";
+       };
+ 
+     services.printing.drivers =
+@@ -194,27 +213,18 @@ in
+         pkgs.perl pkgs.coreutils pkgs.gnused pkgs.bc pkgs.gawk pkgs.gnugrep
+       ];
+ 
+-    services.printing.cupsdConf =
++    services.printing.cupsFilesConf =
+       ''
+-        LogLevel info
+-
+         SystemGroup root wheel
+ 
+-        ${concatMapStrings (addr: ''
+-          Listen ${addr}
+-        '') cfg.listenAddresses}
+-        Listen /var/run/cups/cups.sock
+-
+         # Note: we can't use ${cups}/etc/cups as the ServerRoot, since
+         # CUPS will write in the ServerRoot when e.g. adding new printers
+         # through the web interface.
+-        ServerRoot /etc/cups
++        #ServerRoot /etc/cups
+ 
+         ServerBin ${bindir}/lib/cups
+         DataDir ${bindir}/share/cups
+ 
+-        SetEnv PATH ${bindir}/lib/cups/filter:${bindir}/bin:${bindir}/sbin
+-
+         AccessLog syslog
+         ErrorLog syslog
+         PageLog syslog
+@@ -227,6 +237,18 @@ in
+         # these programs to run as `lp' as well.
+         User cups
+         Group lp
++      '';
++
++    services.printing.cupsdConf =
++      ''
++        LogLevel info
++
++        ${concatMapStrings (addr: ''
++          Listen ${addr}
++        '') cfg.listenAddresses}
++        Listen /var/run/cups/cups.sock
++
++        SetEnv PATH ${bindir}/lib/cups/filter:${bindir}/bin:${bindir}/sbin
+ 
+         Browsing On
+         BrowseOrder allow,deny
