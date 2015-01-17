@@ -1,39 +1,60 @@
-From: "aszlig" <aszlig@redmoonstudios.org>
+From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] virtualbox: Fix extension pack without hardening.
-Date: Sat, 17 Jan 2015 10:39:01 +0000
-Message-ID: <5811.patch.d3c277710eeb@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] kdepimlibs: Get rid of a dependency on boost.dev
+Date: Sat, 17 Jan 2015 10:39:02 +0000
+Message-ID: <5811.patch.237f9fc866f3@nixpkgs.nixlore.dev>
 In-Reply-To: <5811@nixpkgs.nixlore.dev>
 References: <5811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5811/commits/d3c277710eebb3cd59fa2866e608255b64675148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5811/commits/237f9fc866f3ae662631eb7dafe7e42cd57aa9f3
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We divert to the $out/share/virtualbox directory only if we have
-hardening enabled, so let's put the extension pack into
-$out/libexec/virtualbox instead if we're compiling without hardening.
-
-Signed-off-by: aszlig <aszlig@redmoonstudios.org>
-(cherry picked from commit eb561f0798a3fb512cd93598e53f178fa19922d4)
+(cherry picked from commit 0e8373143eeb77d2806c8ee9be1b47b68675bde9)
 ---
- pkgs/applications/virtualization/virtualbox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/kde-4.14/kdelibs/baloo.nix | 4 ++--
+ pkgs/desktops/kde-4.14/kdepimlibs.nix    | 7 +++++--
+ 2 files changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
-index beda175b8634..583fed442fce 100644
---- a/pkgs/applications/virtualization/virtualbox/default.nix
-+++ b/pkgs/applications/virtualization/virtualbox/default.nix
-@@ -129,8 +129,8 @@ in stdenv.mkDerivation {
-   '';
+diff --git a/pkgs/desktops/kde-4.14/kdelibs/baloo.nix b/pkgs/desktops/kde-4.14/kdelibs/baloo.nix
+index 0976639e8033..8883c03274df 100644
+--- a/pkgs/desktops/kde-4.14/kdelibs/baloo.nix
++++ b/pkgs/desktops/kde-4.14/kdelibs/baloo.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, kde, kdelibs, pkgconfig, doxygen, kdepimlibs, xapian, qjson, akonadi, kfilemetadata
++{ stdenv, kde, kdelibs, pkgconfig, doxygen, kdepimlibs, xapian, qjson, akonadi, kfilemetadata, boost
+ }:
  
-   installPhase = ''
--    libexec=$out/libexec/virtualbox
--    share=$out/share/virtualbox
-+    libexec="$out/libexec/virtualbox"
-+    share="${if enableHardening then "$out/share/virtualbox" else "$libexec"}"
+ kde {
+@@ -6,7 +6,7 @@ kde {
+ # TODO: qmobipocket
  
-     # Install VirtualBox files
-     cd out/linux.*/release/bin
+   buildInputs = [
+-    kdelibs kdepimlibs xapian qjson akonadi kfilemetadata
++    kdelibs kdepimlibs xapian qjson akonadi kfilemetadata boost
+   ];
+ 
+   nativeBuildInputs = [ pkgconfig doxygen ];
+diff --git a/pkgs/desktops/kde-4.14/kdepimlibs.nix b/pkgs/desktops/kde-4.14/kdepimlibs.nix
+index 8301e9f4b188..e0f355acdd95 100644
+--- a/pkgs/desktops/kde-4.14/kdepimlibs.nix
++++ b/pkgs/desktops/kde-4.14/kdepimlibs.nix
+@@ -6,11 +6,14 @@ kde {
+   nativeBuildInputs = [ pkgconfig ];
+ 
+   buildInputs =
+-    [ gpgme libical libxslt qjson prison
++    [ boost gpgme libical libxslt qjson prison
+       openldap cyrus_sasl akonadi shared_desktop_ontologies
+     ];
+ 
+-  propagatedBuildInputs = [ kdelibs nepomuk_core boost ];
++  propagatedBuildInputs = [ kdelibs nepomuk_core ];
++
++  # Prevent a dependency on boost.dev. FIXME: move this cmake file to .dev.
++  postInstall = "rm $out/lib/gpgmepp/GpgmeppConfig.cmake";
+ 
+   meta = {
+     description = "KDE PIM libraries";
