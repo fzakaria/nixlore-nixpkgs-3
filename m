@@ -1,37 +1,31 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Release 14.12 - opendkim --> libmilter IPv6 enabling
-Date: Sat, 17 Jan 2015 10:38:12 +0000
-Message-ID: <5811@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] whitespace change to fix k2pdfopt build
+Date: Sat, 17 Jan 2015 10:38:13 +0000
+Message-ID: <5811.patch.896036d8e5ec@nixpkgs.nixlore.dev>
+In-Reply-To: <5811@nixpkgs.nixlore.dev>
+References: <5811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5811/commits/896036d8e5ec2ad35e74fc43da3d6305ef43b253
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-by default libmilter isn't compiled with the IPv6 support, because of that OpenDKIM fails to verify and postfix won't accept email:
-
-```
-Jan 17 10:01:39 mail opendkim[5628]: OpenDKIM Filter: connect[140678164576000]: unknown family 54
-```
-
-To remedy this following patch has to be applied:
-
-```
-[root@mail:~]# diff -u nixpkgs/pkgs/development/libraries/libmilter/default.nix.orig nixpkgs/pkgs/development/libraries/libmilter/default.nix
---- nixpkgs/pkgs/development/libraries/libmilter/default.nix.orig   2015-01-17 08:49:25.457835023 +0100
-+++ nixpkgs/pkgs/development/libraries/libmilter/default.nix    2015-01-17 10:21:06.368600700 +0100
-@@ -23,6 +23,7 @@
-       define(\`confUBINDIR', \`$out/bin')
-       define(\`confINCGRP', \`root')
-       define(\`confLIBGRP', \`root')
-+      APPENDDEF(\`confENVDEF', \`-DNETINET6')
-     EOF
-     sh Build -f ./a.m4
-   '';
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/5811
-base-commit: ca6434dcaae1c622f3d332f78aeaff1690db80a1
+ pkgs/applications/misc/k2pdfopt/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/k2pdfopt/default.nix b/pkgs/applications/misc/k2pdfopt/default.nix
+index 6c5371a62990..9c592fcbb2d0 100644
+--- a/pkgs/applications/misc/k2pdfopt/default.nix
++++ b/pkgs/applications/misc/k2pdfopt/default.nix
+@@ -96,7 +96,7 @@ in stdenv.mkDerivation rec {
+             -ljbig2dec -ljpeg -lopenjp2 -lpng -lfreetype -lpthread -lmujs \
+             -lPgm2asc -llept -ltesseract -lcrypto
+ 
+-    mkdir -p $out/bin
++    mkdir -p $out/bin 
+     cp k2pdfopt $out/bin
+   '';
+ 
