@@ -1,25 +1,17 @@
-From: "k0ral" <k0ral@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] monad-control: 0.3.3.0 -> 1.0.0.1 + reverse dependency upgrades
-Date: Sun, 18 Jan 2015 12:09:07 +0000
-Message-ID: <5790.c70405736@nixpkgs.nixlore.dev>
-In-Reply-To: <5790@nixpkgs.nixlore.dev>
-References: <5790@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add package 'pytrainer'.
+Date: Sun, 18 Jan 2015 12:10:03 +0000
+Message-ID: <5824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5790#issuecomment-70405736
-X-GitHub-Login: k0ral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5824
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From the changelog:
+Application for logging and graphing sporting excursions.
 
-```
-Switch the associated data types StT and StM to associated type synonyms.
-
-This is an API breaking change. To fix your MonadTransControl or
-MonadBaseControl instances simply remove the StT or StM constructors
-and deconstructors for your monad transformers or monad.
-```
-
-I have included some impacted packages in this PR, but there may be others (among the [196](http://packdeps.haskellers.com/reverse/monad-control) reverse dependencies as of today), I've only checked those I use on a daily basis. Perhaps I should have used the staging branch ?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5824
+base-commit: 35e5f59aeebb6636fdfa4f2d5e881d53d015360b
