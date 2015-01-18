@@ -1,17 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Enables /etc/rc.local compatibility via systemd
-Date: Sun, 18 Jan 2015 14:22:50 +0000
-Message-ID: <5825.c70409964@nixpkgs.nixlore.dev>
+Date: Sun, 18 Jan 2015 14:34:28 +0000
+Message-ID: <5825.c70410365@nixpkgs.nixlore.dev>
 In-Reply-To: <5825@nixpkgs.nixlore.dev>
 References: <5825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5825#issuecomment-70409964
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5825#issuecomment-70410365
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm a bit unsure if this is a good idea. Traditional rc.local was being run synchronously in a particular phase of the boot, typically towards the end. This PR adds a rc.local that will run asynchronously _somewhere_ during the boot (after network.target). How does one know what is available and what is not at the time rc.local is run?
+Yes, `exit 0` is intentionally there, so that systemd will know that `/etc/rc.local` has been executed so that `systemctl status rc-local.service` will show it with its childs.
 
-Is it intentional to mask errors with "exit 0"? I personally would prefer to get notified if the script fails, not hide the fact.
+The `/etc/rc.local` file can have dozens or more commands and if one of them will fail it doesn't mean that the other ones have failed too.
+
+Also, in several Linux distros I've seen `exit 0` by default in `/etc/rc.local` file and it asked to place commands before `exit 0`.
