@@ -1,38 +1,24 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "purefn" <purefn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Enables /etc/rc.local compatibility via systemd
-Date: Sun, 18 Jan 2015 19:24:37 +0000
-Message-ID: <5825.c70421541@nixpkgs.nixlore.dev>
-In-Reply-To: <5825@nixpkgs.nixlore.dev>
-References: <5825@nixpkgs.nixlore.dev>
+Subject: Blank screen after choosing NixOS on LiveCD
+Date: Sun, 18 Jan 2015 20:07:35 +0000
+Message-ID: <5829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5825#issuecomment-70421541
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5829
+X-GitHub-Login: purefn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti I just did reboot my server and everything is working totally fine
+I have been trying to get NixOS 14.12 on my computer where I'm currently running Arch Linux.  It is an older Apple tower, with a GeForce 8800 GT video card.
 
-```
-[root@mail:~]# systemctl status rc-local.service
-● rc-local.service - Execute /etc/rc.local
-   Loaded: loaded (/nix/store/hash-unit-rc-local.service/rc-local.service)
-   Active: active (exited) since Sun 2015-01-18 20:21:04 CET; 20s ago
-  Process: 1275 ExecStart=/etc/rc.local (code=exited, status=0/SUCCESS)
- Main PID: 1275 (code=exited, status=0/SUCCESS)
-   CGroup: /system.slice/rc-local.service
-           ├─1289 /run/current-system/sw/bin/opendkim -x /etc/opendkim.conf -u opendkim -P /var/run/opendkim/opendkim.pid -l
-           └─1290 /run/current-system/sw/bin/opendkim -x /etc/opendkim.conf -u opendkim -P /var/run/opendkim/opendkim.pid -l
+I first tried the graphical live CD.  It boots, gets to grub, then says "error: no suitable video mode found. Booting in blind mode."
 
-Jan 18 20:21:04 mail systemd[1]: Started Execute /etc/rc.local.
+I gave up on the graphical live CD and tried the minimal CD instead.  Similarly, the grub menu displays and then tries to boot the kernel.  But this time I just get a blank screen.
 
-[root@mail:~]# cat /sys/block/sda/queue/scheduler
-noop cfq [deadline] 
+I was booting from a USB key and tried creating it with both unetbootin and doing the "alternative" grub install described on the USB install page.  I also tried blacklisting the nouveau with `modprobe.blacklist=nouveau`.  I tried other variations like `nouvea.blacklist=1` and `nomodeset` after googling for similar issues.  Nothing seemed to improved the situation.
 
-[root@mail:~]# uptime 
- 20:21pm  up   0:00,  1 user,  load average: 0.40, 0.11, 0.04
+At this point, I'm stuck.
 
-```
-
-`After=network.target` I took from https://lists.debian.org/debian-user/2014/08/msg01366.html
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/5829
