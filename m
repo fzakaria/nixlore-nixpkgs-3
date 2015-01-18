@@ -1,24 +1,15 @@
 From: "purefn" <purefn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Blank screen after choosing NixOS on LiveCD
-Date: Sun, 18 Jan 2015 20:07:35 +0000
-Message-ID: <5829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] disable tests on haskellngPackages.http-media and jwt
+Date: Sun, 18 Jan 2015 20:12:11 +0000
+Message-ID: <5818.c70423592@nixpkgs.nixlore.dev>
+In-Reply-To: <5818@nixpkgs.nixlore.dev>
+References: <5818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5818#issuecomment-70423592
 X-GitHub-Login: purefn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have been trying to get NixOS 14.12 on my computer where I'm currently running Arch Linux.  It is an older Apple tower, with a GeForce 8800 GT video card.
-
-I first tried the graphical live CD.  It boots, gets to grub, then says "error: no suitable video mode found. Booting in blind mode."
-
-I gave up on the graphical live CD and tried the minimal CD instead.  Similarly, the grub menu displays and then tries to boot the kernel.  But this time I just get a blank screen.
-
-I was booting from a USB key and tried creating it with both unetbootin and doing the "alternative" grub install described on the USB install page.  I also tried blacklisting the nouveau with `modprobe.blacklist=nouveau`.  I tried other variations like `nouvea.blacklist=1` and `nomodeset` after googling for similar issues.  Nothing seemed to improved the situation.
-
-At this point, I'm stuck.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/5829
+@peti A few more haskellngPackages with broken test suites. Not quite sure what to make of the jwt one as it complains about a missing module, but the module is definitely there and exists.
