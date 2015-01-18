@@ -1,15 +1,18 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "mpickering" <mpickering@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] disable tests on haskellngPackages.http-media and jwt
-Date: Sun, 18 Jan 2015 22:18:28 +0000
-Message-ID: <5818.c70429078@nixpkgs.nixlore.dev>
-In-Reply-To: <5818@nixpkgs.nixlore.dev>
-References: <5818@nixpkgs.nixlore.dev>
+Subject: ghcHEAD isn't HEAD
+Date: Sun, 18 Jan 2015 22:46:07 +0000
+Message-ID: <5836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5818#issuecomment-70429078
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5836
+X-GitHub-Login: mpickering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Very cool, thank you for fixing these build failures.
+I was starting to build the `ghcHEAD` derivation but noticed that the date seemed quite old. Looking at the source it appears to actually build `ghc-7.10.20141222` which I think is the first release candidate for `ghc-7.10`. 
+
+Maybe this package could have a better name or am I missing the intended purpose?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/5836
