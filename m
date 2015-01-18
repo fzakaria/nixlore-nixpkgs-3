@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add optional backends to matplotlib.
-Date: Sat, 17 Jan 2015 14:11:40 +0000
-Message-ID: <5437.closed.1421503900@nixpkgs.nixlore.dev>
-In-Reply-To: <5437@nixpkgs.nixlore.dev>
-References: <5437@nixpkgs.nixlore.dev>
+Subject: Re: Group `netdev` is missing when using Avahi
+Date: Sun, 18 Jan 2015 13:47:05 +0000
+Message-ID: <5404.c70408873@nixpkgs.nixlore.dev>
+In-Reply-To: <5404@nixpkgs.nixlore.dev>
+References: <5404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5437
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5404#issuecomment-70408873
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Relevant issue from Arch (about "plugdev" group): https://bugs.archlinux.org/task/35602
