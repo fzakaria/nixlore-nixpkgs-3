@@ -1,100 +1,70 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nginx service doesn't start on reboot
-Date: Sun, 18 Jan 2015 21:54:45 +0000
-Message-ID: <5832.c70428066@nixpkgs.nixlore.dev>
+Date: Sun, 18 Jan 2015 21:57:03 +0000
+Message-ID: <5832.c70428184@nixpkgs.nixlore.dev>
 In-Reply-To: <5832@nixpkgs.nixlore.dev>
 References: <5832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5832#issuecomment-70428066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5832#issuecomment-70428184
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've also got NixOS 14.12.
-
-My config is probably special as I'm setting the IPv6 address and the IPv6 GW manually, as follows
-
-#### main config
+Again, after the server reboot:
 
 ```
-[root@www:~]# cat /etc/nixos/configuration.nix 
-...
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-      ./nginx-config.nix
-      ./postfix-config.nix
-    ];
-...
-  networking = {
-    hostName = "www";
-    domain = "####";
-    hostId = "####";
+[root@www:~]# systemctl status nginx.service
+● nginx.service - Nginx Web Server
+   Loaded: loaded (/nix/store/1g3dbqzryg1l2fzqnblabb9imkk838k0-unit-nginx.service/nginx.service)
+   Active: failed (Result: exit-code) since Sun 2015-01-18 22:46:45 CET; 38s ago
+  Process: 1296 ExecStart=/nix/store/3d84smddcfa8k3kr73sagvqap8w8vz1p-nginx-1.6.2/bin/nginx -c /nix/store/50yx9bqzivmjkm20aspxfw22y6cc5kwa-nginx.conf -p /var/spool/nginx (code=exited, status=1/FAILURE)
+  Process: 1281 ExecStartPre=/nix/store/pdfqw0qjr19fvbzfpxwyjhdlaiafxcy5-unit-script/bin/nginx-pre-start (code=exited, status=0/SUCCESS)
+ Main PID: 1296 (code=exited, status=1/FAILURE)
 
-    firewall.allowedTCPPorts = [ 25 80 443 587 ];
-    firewall.allowPing = true;
+Jan 18 22:46:45 www systemd[1]: Started Nginx Web Server.
+Jan 18 22:46:45 www nginx[1296]: nginx: [emerg] bind() to ##.##.###.###:80 failed (99: Cannot assign requested address)
+Jan 18 22:46:45 www systemd[1]: nginx.service: main process exited, code=exited, status=1/FAILURE
+Jan 18 22:46:45 www systemd[1]: Unit nginx.service entered failed state.
+Jan 18 22:46:45 www systemd[1]: nginx.service failed.
 
-    #
-    # manually setup IPv6
-    # IPv6 address: ####:####:#:###::####/64
-    # IPv6 gateway: ####:####:#::1
-    #
-    localCommands = 
-    ''
-    ip -6 addr add ####:####:#:###::####/64 dev eth0
-    ip -6 route add ####:####:#::1 dev eth0
-    ip -6 route add default via ####:####:#::1 dev eth0
-    '';
-  };
+[root@www:~]# journalctl -b |grep -v 'rejected connection' |less
+...
+Jan 18 22:46:45 www systemd[1]: Started Networking Setup.
+Jan 18 22:46:45 www systemd[1]: Starting Extra networking commands....
+Jan 18 22:46:45 www dhcpcd[1261]: eth0: soliciting an IPv6 router
+Jan 18 22:46:45 www systemd[1]: Started Extra networking commands..
+Jan 18 22:46:45 www systemd[1]: Starting Network.
+Jan 18 22:46:45 www systemd[1]: Reached target Network.
+Jan 18 22:46:45 www systemd[1]: Starting Postfix mail server...
+Jan 18 22:46:45 www systemd[1]: Starting Execute /etc/rc.local...
+Jan 18 22:46:45 www systemd[1]: Starting Nginx Web Server...
+Jan 18 22:46:45 www systemd[1]: Started Execute /etc/rc.local.
+Jan 18 22:46:45 www kernel: io scheduler deadline registered
+Jan 18 22:46:45 www systemd[1]: Started Nginx Web Server.
+Jan 18 22:46:45 www nginx[1296]: nginx: [emerg] bind() to ##.##.###.###:80 failed (99: Cannot assign requested address)
+Jan 18 22:46:45 www systemd[1]: nginx.service: main process exited, code=exited, status=1/FAILURE
+Jan 18 22:46:45 www systemd[1]: Unit nginx.service entered failed state.
+Jan 18 22:46:45 www systemd[1]: nginx.service failed.
+...
 ```
 
-#### nginx config
+Apparantly it didn't start after server reboot, so I started it manually.
 
 ```
-[root@www:~]# cat /etc/nixos/nginx-config.nix
-{ config, pkgs, ... }:
+[root@www:~]# systemctl start nginx.service
 
-{
-  services.nginx.enable = true;
+[root@www:~]# systemctl status nginx.service
+● nginx.service - Nginx Web Server
+   Loaded: loaded (/nix/store/1g3dbqzryg1l2fzqnblabb9imkk838k0-unit-nginx.service/nginx.service)
+   Active: active (running) since Sun 2015-01-18 22:47:29 CET; 3s ago
+  Process: 1492 ExecStartPre=/nix/store/pdfqw0qjr19fvbzfpxwyjhdlaiafxcy5-unit-script/bin/nginx-pre-start (code=exited, status=0/SUCCESS)
+ Main PID: 1496 (nginx)
+   CGroup: /system.slice/nginx.service
+           ├─1496 nginx: master process /nix/store/3d84smddcfa8k3kr73sagvqap8w8vz1p-nginx-1.6.2/bin/nginx -c /nix/store/50yx9bqzivmjkm20aspxfw22y6cc5kwa-nginx.conf -p /var/spool/nginx
+           └─1499 nginx: worker process
 
-  services.phpfpm.poolConfigs = {
-...
-  };
-
-  #services.nginx.config = pkgs.lib.readFile /etc/nginx.conf;
-  services.nginx.config =
-''
-pid /var/run/nginx.pid;
-
-worker_processes 1;
-
-events {
-        worker_connections 512;
-        multi_accept on;
-        use epoll;
-}
-
-http {
-        include ${pkgs.nginx}/conf/mime.types;
-        default_type application/octet-stream;
-...
-        ##
-        # by default return 444 (== The connection was reset)
-        ##
-        server {
-            listen ##.##.###.###:80 default;
-            listen [####:####:#:###::####]:80 default;
-            return 444;
-        }
-
-        server {
-            listen ##.##.###.###:443 ssl default;
-            listen [####:####:#:###::####]:443 ssl default;
-            return 444;
-        }
-...
-
-}
+Jan 18 22:47:29 www systemd[1]: Starting Nginx Web Server...
+Jan 18 22:47:29 www systemd[1]: Started Nginx Web Server.
 ```
