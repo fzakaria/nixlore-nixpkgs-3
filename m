@@ -1,113 +1,33 @@
-From: "Matthew William Cox" <sui@mattcox.ca>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixpkgs: patch unbound 1.5.1 for linux < 3.15
-Date: Sun, 18 Jan 2015 20:57:46 +0000
-Message-ID: <5831.patch.3ae922a50c16@nixpkgs.nixlore.dev>
-In-Reply-To: <5831@nixpkgs.nixlore.dev>
-References: <5831@nixpkgs.nixlore.dev>
+Subject: nginx service doesn't start on reboot
+Date: Sun, 18 Jan 2015 21:01:30 +0000
+Message-ID: <5832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5831/commits/3ae922a50c166cec55b2dec421e8dabf2cd9ae68
-X-GitHub-Login: mklca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5832
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #5728
----
- pkgs/tools/networking/unbound/default.nix     |  9 +++
- .../linux-pre-3.15-unbound-1.5.1.patch        | 66 +++++++++++++++++++
- 2 files changed, 75 insertions(+)
- create mode 100644 pkgs/tools/networking/unbound/linux-pre-3.15-unbound-1.5.1.patch
+nginx service doesn't start on reboot as it can't bind.
+once solution is found, it might be also applied to the dovecot service https://github.com/NixOS/nixpkgs/issues/5830
 
-diff --git a/pkgs/tools/networking/unbound/default.nix b/pkgs/tools/networking/unbound/default.nix
-index e1a7a685b140..e15947332681 100644
---- a/pkgs/tools/networking/unbound/default.nix
-+++ b/pkgs/tools/networking/unbound/default.nix
-@@ -11,6 +11,15 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [openssl expat libevent];
- 
-+  patches = [
-+    # This patch fixes unbound 1.5.1 on linux versions previous to 3.15 which
-+    # do not implement IP_PMTUDISC_OMIT.
-+    #
-+    # It should be discarded when this support makes it into a released
-+    # version.
-+    ./linux-pre-3.15-unbound-1.5.1.patch
-+  ];
-+
-   configureFlags = [
-     "--with-ssl=${openssl}"
-     "--with-libexpat=${expat}"
-diff --git a/pkgs/tools/networking/unbound/linux-pre-3.15-unbound-1.5.1.patch b/pkgs/tools/networking/unbound/linux-pre-3.15-unbound-1.5.1.patch
-new file mode 100644
-index 000000000000..619568078999
---- /dev/null
-+++ b/pkgs/tools/networking/unbound/linux-pre-3.15-unbound-1.5.1.patch
-@@ -0,0 +1,66 @@
-+--- ./services/listen_dnsport.c	2014-12-10 10:59:31.726514857 +0100
-++++ ./services/listen_dnsport.c	2014-12-10 11:08:45.009071300 +0100
-+@@ -368,29 +368,47 @@
-+  * (and also uses the interface mtu to determine the size of the packets).
-+  * So there won't be any EMSGSIZE error.  Against DNS fragmentation attacks.
-+  * FreeBSD already has same semantics without setting the option. */
-+-#    if defined(IP_PMTUDISC_OMIT)
-+-		int action = IP_PMTUDISC_OMIT;
-+-#    else
-+-		int action = IP_PMTUDISC_DONT;
-+-#    endif
-++		int omit_set = 0;
-++		int action;
-++#   if defined(IP_PMTUDISC_OMIT)
-++		action = IP_PMTUDISC_OMIT;
-+ 		if (setsockopt(s, IPPROTO_IP, IP_MTU_DISCOVER, 
-+ 			&action, (socklen_t)sizeof(action)) < 0) {
-+-			log_err("setsockopt(..., IP_MTU_DISCOVER, "
-+-#    if defined(IP_PMTUDISC_OMIT)
-+-				"IP_PMTUDISC_OMIT"
-++
-++			if (errno != EINVAL) {
-++				log_err("setsockopt(..., IP_MTU_DISCOVER, IP_PMTUDISC_OMIT...) failed: %s",
-++					strerror(errno));
-++
-++#    ifndef USE_WINSOCK
-++				close(s);
-+ #    else
-+-				"IP_PMTUDISC_DONT"
-++				closesocket(s);
-+ #    endif
-+-				"...) failed: %s",
-+-				strerror(errno));
-++				*noproto = 0;
-++				*inuse = 0;
-++				return -1;
-++			}
-++		}
-++		else
-++		{
-++		    omit_set = 1;
-++		}
-++#   endif
-++		if (omit_set == 0) {
-++   			action = IP_PMTUDISC_DONT;
-++			if (setsockopt(s, IPPROTO_IP, IP_MTU_DISCOVER,
-++				&action, (socklen_t)sizeof(action)) < 0) {
-++				log_err("setsockopt(..., IP_MTU_DISCOVER, IP_PMTUDISC_DONT...) failed: %s",
-++					strerror(errno));
-+ #    ifndef USE_WINSOCK
-+-			close(s);
-++				close(s);
-+ #    else
-+-			closesocket(s);
-++				closesocket(s);
-+ #    endif
-+-			*noproto = 0;
-+-			*inuse = 0;
-+-			return -1;
-++				*noproto = 0;
-++				*inuse = 0;
-++				return -1;
-++			}
-+ 		}
-+ #  elif defined(IP_DONTFRAG)
-+ 		int off = 0;
+```
+[root@www:~]# systemctl status nginx.service
+● nginx.service - Nginx Web Server
+   Loaded: loaded (/nix/store/hsmfgxipqhc5sx2zcxs89rb8yzdnjn5c-unit-nginx.service/nginx.service)
+   Active: failed (Result: exit-code) since Sun 2015-01-18 02:36:12 CET; 1min 15s ago
+  Process: 1305 ExecStart=/nix/store/3d84smddcfa8k3kr73sagvqap8w8vz1p-nginx-1.6.2/bin/nginx -c /nix/store/l0qz6acr98xg0w7k5prw8w8gwvxgzn0v-nginx.conf -p /var/spool/nginx (code=exited, status=1/FAILURE)
+  Process: 1292 ExecStartPre=/nix/store/pdfqw0qjr19fvbzfpxwyjhdlaiafxcy5-unit-script/bin/nginx-pre-start (code=exited, status=0/SUCCESS)
+ Main PID: 1305 (code=exited, status=1/FAILURE)
+
+Jan 18 02:36:12 www systemd[1]: Started Nginx Web Server.
+Jan 18 02:36:12 www nginx[1305]: nginx: [emerg] bind() to #ipv4-address#:80 failed (99: Cannot assign requested address)
+Jan 18 02:36:12 www systemd[1]: nginx.service: main process exited, code=exited, status=1/FAILURE
+Jan 18 02:36:12 www systemd[1]: Unit nginx.service entered failed state.
+Jan 18 02:36:12 www systemd[1]: nginx.service failed.
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/5832
