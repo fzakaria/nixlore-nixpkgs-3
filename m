@@ -1,15 +1,15 @@
-From: "ts468" <ts468@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Generalize GHC to haskellCompiler in the Haskell infrastrucutre of Nix.
-Date: Sun, 18 Jan 2015 13:16:12 +0000
-Message-ID: <4476.c70407887@nixpkgs.nixlore.dev>
-In-Reply-To: <4476@nixpkgs.nixlore.dev>
-References: <4476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] New package: lxqt 0.7
+Date: Sun, 18 Jan 2015 18:54:34 +0000
+Message-ID: <4347.c70420279@nixpkgs.nixlore.dev>
+In-Reply-To: <4347@nixpkgs.nixlore.dev>
+References: <4347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4476#issuecomment-70407887
-X-GitHub-Login: ts468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4347#issuecomment-70420279
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti, thanks for closing the PR, it's outdated by now. I'm following your new Haskell infrastructure development and I'll maybe take a second attempt to integrate Haste similarly to ghcjs.
+@ellis and is there a clean solution?
