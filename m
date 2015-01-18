@@ -1,18 +1,25 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] Enable /etc/rc.local compatibility via systemd
-Date: Sun, 18 Jan 2015 12:06:22 +0000
-Message-ID: <5819.c70405659@nixpkgs.nixlore.dev>
-In-Reply-To: <5819@nixpkgs.nixlore.dev>
-References: <5819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] monad-control: 0.3.3.0 -> 1.0.0.1 + reverse dependency upgrades
+Date: Sun, 18 Jan 2015 12:09:07 +0000
+Message-ID: <5790.c70405736@nixpkgs.nixlore.dev>
+In-Reply-To: <5790@nixpkgs.nixlore.dev>
+References: <5790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5819#issuecomment-70405659
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5790#issuecomment-70405736
+X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @peti is right, I'll try to make that the `services.rc-local` can be advanced by making the `/etc/rc.local` file static and its contents to be generated based on the `services.rc-local.localCommands = '' '';` in `configuration.nix`
+From the changelog:
 
-In that case, please also check and document the difference in baheviour
-with boot.postBootCommands.
+```
+Switch the associated data types StT and StM to associated type synonyms.
+
+This is an API breaking change. To fix your MonadTransControl or
+MonadBaseControl instances simply remove the StT or StM constructors
+and deconstructors for your monad transformers or monad.
+```
+
+I have included some impacted packages in this PR, but there may be others (among the [196](http://packdeps.haskellers.com/reverse/monad-control) reverse dependencies as of today), I've only checked those I use on a daily basis. Perhaps I should have used the staging branch ?
