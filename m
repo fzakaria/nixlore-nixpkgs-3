@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] Add Firefox Sync service
-Date: Sun, 18 Jan 2015 16:47:51 +0000
-Message-ID: <5301.merged.1421599671@nixpkgs.nixlore.dev>
-In-Reply-To: <5301@nixpkgs.nixlore.dev>
-References: <5301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] proot: allow static compilation
+Date: Sun, 18 Jan 2015 21:01:12 +0000
+Message-ID: <5142.c70425712@nixpkgs.nixlore.dev>
+In-Reply-To: <5142@nixpkgs.nixlore.dev>
+References: <5142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5301
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5142#issuecomment-70425712
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b174a40249b5e2c1824d1e5a65cd72d18bf87eb.
+Do we want to make talloc static build unconditional? It is a dependency of many things via samba
