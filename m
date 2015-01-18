@@ -1,15 +1,17 @@
-From: "johbo" <johbo@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dub: Add dub to interact with the D package registry
-Date: Sun, 18 Jan 2015 17:34:52 +0000
-Message-ID: <5820.c70417130@nixpkgs.nixlore.dev>
-In-Reply-To: <5820@nixpkgs.nixlore.dev>
-References: <5820@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [WIP] Crashplan 3.6.4 -> 3.7.0 bump
+Date: Sun, 18 Jan 2015 18:22:01 +0000
+Message-ID: <5827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5820#issuecomment-70417130
-X-GitHub-Login: johbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5827
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pSub thanks for the hint and the pointer to the documentation :-) I have fixed the issue.
+Daemon still doesn't start, complains about null pointer exception.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5827
+base-commit: 23a202519cb1d8704a0b4294d8d13a224efb1a74
