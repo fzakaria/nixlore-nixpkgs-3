@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] miniupnp: update to 1.9
-Date: Mon, 19 Jan 2015 12:43:07 +0000
-Message-ID: <5506.closed.1421671387@nixpkgs.nixlore.dev>
-In-Reply-To: <5506@nixpkgs.nixlore.dev>
-References: <5506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perl: Glib 1.306 -> 1.307, Gtk2 1.2923 -> 1.2494
+Date: Mon, 19 Jan 2015 13:54:02 +0000
+Message-ID: <5537.merged.1421675642@nixpkgs.nixlore.dev>
+In-Reply-To: <5537@nixpkgs.nixlore.dev>
+References: <5537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5506
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5537
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 7fdbd2a3943f8d1996c3bf9a60d52c1e691c1625.
