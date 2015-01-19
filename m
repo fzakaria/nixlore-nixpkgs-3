@@ -1,19 +1,25 @@
-From: "garrison" <garrison@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Don't overspecify the julia version
-Date: Mon, 19 Jan 2015 17:39:24 +0000
-Message-ID: <5842.c70532274@nixpkgs.nixlore.dev>
-In-Reply-To: <5842@nixpkgs.nixlore.dev>
-References: <5842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Enable /etc/rc.local compatibility via systemd
+Date: Mon, 19 Jan 2015 17:41:32 +0000
+Message-ID: <5848.c70532595@nixpkgs.nixlore.dev>
+In-Reply-To: <5848@nixpkgs.nixlore.dev>
+References: <5848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5842#issuecomment-70532274
-X-GitHub-Login: garrison
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5848#issuecomment-70532595
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I'm confused.  Are there parts of the julia testsuite that fail under nixpkgs?
-> 
-> Yes.
+@lethalman right, I've just corrected the code of this PR. Thanks!
 
-As mentioned in PR #5853 (just merged), I got tests working on 0.3.X but was unable to get them to work on 0.2.1. However, the 0.2-release branch is dead (its latest commit was Aug 8) and will receive no more releases.
+just FYI on `Type=oneshot`, based on http://www.freedesktop.org/software/systemd/man/systemd.service.html
+
+```
+Behavior of oneshot is similar to simple; however, it is expected that the process has to exit before systemd starts follow-up units. RemainAfterExit= is particularly useful for this type of service. This is the implied default if neither Type= or ExecStart= are specified.
+
+...
+
+When Type is not oneshot, only one command may and must be given. When Type=oneshot is used, zero or more commands may be specified.
+```
