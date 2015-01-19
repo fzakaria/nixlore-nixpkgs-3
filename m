@@ -1,17 +1,41 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "aherrmann" <aherrmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] proot: allow static compilation
-Date: Sun, 18 Jan 2015 22:00:15 +0000
-Message-ID: <5142.c70428338@nixpkgs.nixlore.dev>
-In-Reply-To: <5142@nixpkgs.nixlore.dev>
-References: <5142@nixpkgs.nixlore.dev>
+Subject: Re: can't download cache info from cache.nixos.org
+Date: Mon, 19 Jan 2015 10:57:19 +0000
+Message-ID: <5349.c70476206@nixpkgs.nixlore.dev>
+In-Reply-To: <5349@nixpkgs.nixlore.dev>
+References: <5349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5142#issuecomment-70428338
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5349#issuecomment-70476206
+X-GitHub-Login: aherrmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Regarding talloc, the change is exporting already built object. talloc build itself is unchanged.
+Hi,
 
-I think it changes an output path of talloc by default.
+I'm having the same issue after I upgraded Nix to 1.9pre4020_f6716e9. I get the following error messages:
+
+```
+could not download ‘https://cache.nixos.org/nix-cache-info’ (Curl error 60)
+could not download ‘https://hydra.nixos.org/nix-cache-info’ (Curl error 60)
+```
+
+with the following `nix.conf`:
+
+```
+binary-caches = https://cache.nixos.org/ https://hydra.nixos.org/
+```
+
+I'm running Nix in single user mode on openSuse, which doesn't seem to offer ca-certs in any of the expected locations. In fact `locate '*.crt'` did not show any globally installed certificate collection.
+
+I was able to work around the issue as follows:
+
+```
+$ nix-env -i cacert
+$ CURL_CA_BUNDLE="$HOME/.nix-profile/etc/ca-bundle.crt" nix-env -i hello
+```
+
+Is that the recommended way of dealing with this issue, or is there a better fix? Specifically, why doesn't Curl just depend on `cacert`?
+
+@gfxmonk as I understand your last comment this issue was resolved for you so that you didn't have to explicitly specify `CURL_CA_BUNDLE` anymore, is that correct?
