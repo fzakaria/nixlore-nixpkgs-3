@@ -1,17 +1,17 @@
-From: "garrison" <garrison@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Don't overspecify the julia version
-Date: Mon, 19 Jan 2015 17:45:42 +0000
-Message-ID: <5842.c70533196@nixpkgs.nixlore.dev>
-In-Reply-To: <5842@nixpkgs.nixlore.dev>
-References: <5842@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix build of 'pyacoustid' under Python 3.
+Date: Mon, 19 Jan 2015 17:46:13 +0000
+Message-ID: <5856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5842#issuecomment-70533196
-X-GitHub-Login: garrison
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5856
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks, I tried and failed (no later than 0.3.1, though)
+The added patch ([source](https://github.com/sampsyo/pyacoustid/commit/19209469a709ec0914f82c9de23137e360e5e804)) ought to fix the Hydra failure for this module under Python 3.
 
-0.3.5 is the latest bugfix release for the 0.3 branch, so there should be no reason to use 0.3.1 if all tests pass on 0.3.5.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5856
+base-commit: 59f107dd5dd73a6b044b2fa7ad03a1b939bf78e2
