@@ -1,15 +1,15 @@
-From: "flosse" <flosse@users.noreply.github.com>
+From: "eduarrrd" <eduarrrd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] added sloc
-Date: Mon, 19 Jan 2015 13:16:08 +0000
-Message-ID: <3803.c70490474@nixpkgs.nixlore.dev>
-In-Reply-To: <3803@nixpkgs.nixlore.dev>
-References: <3803@nixpkgs.nixlore.dev>
+Subject: Re: criu package requires CONFIG_CHECKPOINT_RESTORE kernel option to work
+Date: Mon, 19 Jan 2015 21:52:57 +0000
+Message-ID: <3982.c70567847@nixpkgs.nixlore.dev>
+In-Reply-To: <3982@nixpkgs.nixlore.dev>
+References: <3982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3803#issuecomment-70490474
-X-GitHub-Login: flosse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3982#issuecomment-70567847
+X-GitHub-Login: eduarrrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-uups... now we added it twice (`pkgs/development/tools/sloc/default.nix` and `pkgs/top-level/node-packages.json`). I think we can revert this PR. sorry.
+Maybe we should mark criu as broken while CONFIG_CHECKPOINT_RESTORE is not enabled.
