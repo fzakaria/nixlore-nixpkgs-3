@@ -1,32 +1,18 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dovecot service doesn't start on reboot
-Date: Mon, 19 Jan 2015 05:38:54 +0000
-Message-ID: <5830.c70448434@nixpkgs.nixlore.dev>
-In-Reply-To: <5830@nixpkgs.nixlore.dev>
-References: <5830@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Enable experimental for gst-plugins-good
+Date: Mon, 19 Jan 2015 05:51:51 +0000
+Message-ID: <5840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5830#issuecomment-70448434
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5840
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> -        startOn = "started networking";
-> -        after = [ "network.target" ];
-> - ```
->      wantedBy = [ "multi-user.target" ];
->   ```
-> - ```
->      exec = "${pkgs.dovecot}/sbin/dovecot -F -c ${cfg.configFile}";
->   ```
-> -        serviceConfig = {
-> -          ExecStart = "${pkgs.dovecot}/sbin/dovecot -F -c ${cfg.configFile}";
-> -          Restart = "always";
-> -          RestartSec = "5s";
-> -        };
->   +
+This enables v4l2sink, a way of piping input into v4l2loopback. This is
+useful for using a phone camera as a webcam, for example.
 
-Do I understand correctly that the first part on its own is not enough?
-So it is introducing a timeout but tries to ensure the timeout is not 
-abused?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5840
+base-commit: fb921695b635afccdead9f233994c87eb38b661e
