@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python-wrapper broken by recent re-factoring
-Date: Thu, 18 Dec 2014 11:58:53 +0000
-Message-ID: <1826.c67476541@nixpkgs.nixlore.dev>
-In-Reply-To: <1826@nixpkgs.nixlore.dev>
-References: <1826@nixpkgs.nixlore.dev>
+Subject: Re: Package request: openjdk for Java 1.8
+Date: Mon, 19 Jan 2015 11:26:41 +0000
+Message-ID: <2019.c70479334@nixpkgs.nixlore.dev>
+In-Reply-To: <2019@nixpkgs.nixlore.dev>
+References: <2019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1826#issuecomment-67476541
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2019#issuecomment-70479334
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't have time to fix it for 14.12, but this is high priority.
+See #5833.
