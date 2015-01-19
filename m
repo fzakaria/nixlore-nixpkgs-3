@@ -1,26 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nginx service doesn't start on reboot
-Date: Sun, 18 Jan 2015 23:14:21 +0000
-Message-ID: <5832.c70431406@nixpkgs.nixlore.dev>
-In-Reply-To: <5832@nixpkgs.nixlore.dev>
-References: <5832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add darkstat: light-weight network monitor web interface
+Date: Mon, 19 Jan 2015 00:04:26 +0000
+Message-ID: <5837.c70433289@nixpkgs.nixlore.dev>
+In-Reply-To: <5837@nixpkgs.nixlore.dev>
+References: <5837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5832#issuecomment-70431406
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5837#issuecomment-70433289
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lethalman yeah, it looks like there is something ..
-
-```
-[root@www:~]# systemctl status systemd-networkd-wait-online.service
-● systemd-networkd-wait-online.service - Wait for Network to be Configured
-   Loaded: loaded (/nix/store/m0icqj9ix19jpggj6iy6jj8gd8dbqc3l-systemd-217/example/systemd/system/systemd-networkd-wait-online.service)
-   Active: inactive (dead)
-     Docs: man:systemd-networkd-wait-online.service(8)
-
-```
-
-http://www.freedesktop.org/wiki/Software/systemd/NetworkTarget/
+Not sure why travis fails. It builds for me locally.
