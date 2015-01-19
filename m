@@ -1,18 +1,15 @@
 From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nginx service doesn't start on reboot
-Date: Mon, 19 Jan 2015 15:45:39 +0000
-Message-ID: <5832.c70514344@nixpkgs.nixlore.dev>
-In-Reply-To: <5832@nixpkgs.nixlore.dev>
-References: <5832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx service improvements
+Date: Mon, 19 Jan 2015 15:48:37 +0000
+Message-ID: <5846.c70514824@nixpkgs.nixlore.dev>
+In-Reply-To: <5846@nixpkgs.nixlore.dev>
+References: <5846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5832#issuecomment-70514344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5846#issuecomment-70514824
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Until we have proper dependency for networking I think a Restart on-failure with 1sec delay shouldn't hurt anyone, yes.
-network.target etc. should never block on interfaces being up or not. The network.target is meant to say that the networking stack has started.
-
-For checking whether interfaces are up there's a need for a complete different dependency, which is `NetworkManager-online` or `networkd-online`. And this won't block the boot.
+Can we lower to 1sec? 10 sec is really too much in my opinion.
