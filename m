@@ -1,17 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "nckx" <nckx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dovecot service doesn't start on reboot
-Date: Mon, 19 Jan 2015 00:59:41 +0000
-Message-ID: <5830.c70435338@nixpkgs.nixlore.dev>
-In-Reply-To: <5830@nixpkgs.nixlore.dev>
-References: <5830@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update vnstat 1.11 -> 1.13
+Date: Mon, 19 Jan 2015 01:48:54 +0000
+Message-ID: <5839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5830#issuecomment-70435338
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5839
+X-GitHub-Login: nckx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Weird that it has a dependency on network. This part is inconsistent among most of our services, we should write down a policy.
-
-Rather than `always` I'd use `on-failure`. I'm still uncertain about the `RestartSec`, you can always override such stuff. Again we don't have any policy about this. Since it's overridable easily by the user I have not strong feeling. cc @viric @edolstra
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5839
+base-commit: 0ab226f71c118e06d702670b751b7fb728795ae2
