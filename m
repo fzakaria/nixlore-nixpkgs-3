@@ -1,15 +1,15 @@
-From: "cocreature" <cocreature@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add openjdk8
-Date: Mon, 19 Jan 2015 18:40:25 +0000
-Message-ID: <5833.c70540577@nixpkgs.nixlore.dev>
-In-Reply-To: <5833@nixpkgs.nixlore.dev>
-References: <5833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Don't overspecify the julia version
+Date: Mon, 19 Jan 2015 20:52:37 +0000
+Message-ID: <5842.merged.1421700757@nixpkgs.nixlore.dev>
+In-Reply-To: <5842@nixpkgs.nixlore.dev>
+References: <5842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5833#issuecomment-70540577
-X-GitHub-Login: cocreature
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5842
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I fail at creating a bootstrap package that contains native2ascii (which seems to be necessary with jdk8). Pinging @shlevy and @edolstra as they seem to be maintaining jdk7. I can't even reproduce the build of the old bootstrapjdk using openjdk7 as an input to make-bootstrap.nix.
+Merged into master as ed85662e553a3d9cf075e5dea2fb80012c0fbe09.
