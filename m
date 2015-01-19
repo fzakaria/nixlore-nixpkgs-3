@@ -1,21 +1,23 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "berdario" <berdario@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nix-prefetch-zip fails moving files up
-Date: Mon, 19 Jan 2015 12:54:31 +0000
-Message-ID: <5851@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hoogle-local-wrapper should quote the command argument
+Date: Mon, 19 Jan 2015 13:23:38 +0000
+Message-ID: <5852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5851
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5852
+X-GitHub-Login: berdario
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @cstrahan.
+`hoogle "[a] -> a"`
 
-Moving files one directory up (https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/fetchzip/nix-prefetch-zip#L130) may fail if one of the files has the same name as the parent directory.
+used to fail ("unknown flag: ->"), while
 
-E.g., applied to http://www.lix.polytechnique.fr/coq/pylons/contribs/files/ABP/v8.4/ABP.tar.gz, nix-prefetch-zip fails with:
-mv: cannot move ‘/tmp/tmp.iF77nPUttb/unpacked/ABP.tar.gz/ABP/ABP’ to ‘/tmp/tmp.iF77nPUttb/unpacked/ABP.tar.gz/ABP’: Directory not empty
+`hoogle "[a]->a"`
+
+succeeded.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/5851
+GitHub: https://github.com/NixOS/nixpkgs/pull/5852
+base-commit: e5703d21a7a2d034ff701dec07e8c5f96f5aeb3d
