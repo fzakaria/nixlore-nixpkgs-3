@@ -1,15 +1,15 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] add package MJPG-streamer
-Date: Tue, 20 Jan 2015 09:30:02 +0000
-Message-ID: <5532.c70626373@nixpkgs.nixlore.dev>
-In-Reply-To: <5532@nixpkgs.nixlore.dev>
-References: <5532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-remote-hg: fix compatibility with mercurial 3.2
+Date: Tue, 20 Jan 2015 14:51:53 +0000
+Message-ID: <5458.closed.1421765513@nixpkgs.nixlore.dev>
+In-Reply-To: <5458@nixpkgs.nixlore.dev>
+References: <5458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5532#issuecomment-70626373
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5458
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the suggestion. It now uses `postFixup`.
+Closed without merging.
