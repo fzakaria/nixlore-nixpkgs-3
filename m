@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "prikhi" <prikhi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Added Game_Music_Emu, a decoder plugin for mpd.
-Date: Tue, 20 Jan 2015 15:10:13 +0000
-Message-ID: <5431.c70668025@nixpkgs.nixlore.dev>
-In-Reply-To: <5431@nixpkgs.nixlore.dev>
-References: <5431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add uWSGI application server
+Date: Tue, 20 Jan 2015 16:03:45 +0000
+Message-ID: <5277.c70678154@nixpkgs.nixlore.dev>
+In-Reply-To: <5277@nixpkgs.nixlore.dev>
+References: <5277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5431#issuecomment-70668025
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5277#issuecomment-70678154
+X-GitHub-Login: prikhi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pushed with a few nitpicks. The library is small, so it seems OK to have mpd depend on it by default.
+So the "pure" way to use this with python would be to create a custom package for the project you're deploying and feed this to normal mode?
