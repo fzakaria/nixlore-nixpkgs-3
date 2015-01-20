@@ -1,15 +1,15 @@
-From: "manpages" <manpages@users.noreply.github.com>
+From: "cocreature" <cocreature@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [HaskellNG] Missing glib >=0.13.0.0 && <0.14
-Date: Tue, 20 Jan 2015 15:22:24 +0000
-Message-ID: <5863.c70670258@nixpkgs.nixlore.dev>
-In-Reply-To: <5863@nixpkgs.nixlore.dev>
-References: <5863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add openjdk8
+Date: Tue, 20 Jan 2015 15:25:51 +0000
+Message-ID: <5833.c70670879@nixpkgs.nixlore.dev>
+In-Reply-To: <5833@nixpkgs.nixlore.dev>
+References: <5833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5863#issuecomment-70670258
-X-GitHub-Login: manpages
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5833#issuecomment-70670879
+X-GitHub-Login: cocreature
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti rocks. :green_heart:
+@shlevy I didn't do this because at this point I'm not really sure if I know enough to be a good maintainer. But if you think it's a good idea I will do so, should I create a separate PR for this?
