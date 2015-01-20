@@ -1,15 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] setup-etc.pl: Fail when symlink/rename fails
-Date: Mon, 19 Jan 2015 11:39:41 +0000
-Message-ID: <4394.merged.1421667581@nixpkgs.nixlore.dev>
-In-Reply-To: <4394@nixpkgs.nixlore.dev>
-References: <4394@nixpkgs.nixlore.dev>
+Subject: Re: nix uses deprecated ghc-pkg package databases
+Date: Tue, 20 Jan 2015 22:01:19 +0000
+Message-ID: <4062.c70743107@nixpkgs.nixlore.dev>
+In-Reply-To: <4062@nixpkgs.nixlore.dev>
+References: <4062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4394
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4062#issuecomment-70743107
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3383e48797f5c7e27f74dcb5e8859025580ef24.
+This has been fixed in the `haskell-ng` package set.
