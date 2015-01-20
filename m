@@ -1,40 +1,32 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Andrey Arapov" <arno@nixaid.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Allow users to specify their own SSH moduli file
-Date: Tue, 20 Jan 2015 14:52:13 +0000
-Message-ID: <5870@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Hardening ssh
+Date: Tue, 20 Jan 2015 14:52:14 +0000
+Message-ID: <5870.patch.d2fa06c37a4f@nixpkgs.nixlore.dev>
+In-Reply-To: <5870@nixpkgs.nixlore.dev>
+References: <5870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5870/commits/d2fa06c37a4f1945ae7408c2d6a78fc658d32685
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[ in the wake of https://stribika.github.io/2015/01/04/secure-secure-shell.html ]
-
 Keep only higher than 2048 bits length prime numbers used for the Diffie-Hellman Group Exchange key exchange method
-### Before
-```
-[root@mail:~]# awk '$5 > 2000' /etc/ssh/moduli |wc -l
-176
-[root@mail:~]# awk '$5 < 2000' /etc/ssh/moduli |wc -l
-86
-[root@mail:~]# wc -l /etc/ssh/moduli
-262 /etc/ssh/moduli
-```
-### After
-```
-[root@mail:~/nixpkgs]# git cherry-pick d2fa06c37a4f1945ae7408c2d6a78fc658d32685
-[root@mail:~/nixpkgs]# nixos-rebuild switch -I nixpkgs=/root/nixpkgs
-
-[root@mail:~]# awk '$5 > 2000' /etc/ssh/moduli |wc -l
-176
-[root@mail:~]# awk '$5 < 2000' /etc/ssh/moduli |wc -l
-0
-[root@mail:~]# wc -l /etc/ssh/moduli
-176 /etc/ssh/moduli
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/5870
-base-commit: 98556ef15023fa1a22ce14e066030713b411af67
+ pkgs/tools/networking/openssh/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
+index 19957de5d1c8..164d73c8fdc2 100644
+--- a/pkgs/tools/networking/openssh/default.nix
++++ b/pkgs/tools/networking/openssh/default.nix
+@@ -64,7 +64,7 @@ stdenv.mkDerivation rec {
+       cp contrib/ssh-copy-id.1 $out/share/man/man1/
+ 
+       mkdir -p $out/etc/ssh
+-      cp moduli $out/etc/ssh/
++      [ $(awk '$5 > 2000' moduli |wc -l) -gt 10 ] && ( awk '$5 > 2000' moduli > $out/etc/ssh/moduli ) || cp moduli $out/etc/ssh/
+     '';
+ 
+   installTargets = "install-nosysconf";
