@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "ocharles" <ocharles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: start display-manager doesn't do anything
-Date: Tue, 20 Jan 2015 15:54:27 +0000
-Message-ID: <5872.c70676268@nixpkgs.nixlore.dev>
-In-Reply-To: <5872@nixpkgs.nixlore.dev>
-References: <5872@nixpkgs.nixlore.dev>
+Subject: Re: python.gevent broken since upgrading to Python 2.7.9
+Date: Tue, 20 Jan 2015 16:25:17 +0000
+Message-ID: <5782.reopened.1421771117@nixpkgs.nixlore.dev>
+In-Reply-To: <5782@nixpkgs.nixlore.dev>
+References: <5782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5872#issuecomment-70676268
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5782
+X-GitHub-Login: ocharles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you show the contents of `/var/log/X.0.log`?
+Reopened.
