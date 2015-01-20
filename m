@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "ozanvos" <ozanvos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Allow users to specify their own SSH moduli file
-Date: Tue, 20 Jan 2015 15:05:54 +0000
-Message-ID: <5870.closed.1421766354@nixpkgs.nixlore.dev>
-In-Reply-To: <5870@nixpkgs.nixlore.dev>
-References: <5870@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] New package: avfs-1.0.2
+Date: Tue, 20 Jan 2015 15:08:40 +0000
+Message-ID: <5871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5870
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5871
+X-GitHub-Login: ozanvos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This package allows you to mount archives. [Usage example](http://askubuntu.com/a/94652)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5871
+base-commit: f101f632b71f9c0ae4397bac58b6e94a5795af5b
