@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mpc: name clash causes mutual exclusion in nix-env
-Date: Sat, 17 Jan 2015 08:59:15 +0000
-Message-ID: <2367.c70359913@nixpkgs.nixlore.dev>
-In-Reply-To: <2367@nixpkgs.nixlore.dev>
-References: <2367@nixpkgs.nixlore.dev>
+Subject: Re: Different haskell package versions cause cabal hell
+Date: Tue, 20 Jan 2015 22:02:44 +0000
+Message-ID: <2527.c70743328@nixpkgs.nixlore.dev>
+In-Reply-To: <2527@nixpkgs.nixlore.dev>
+References: <2527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2367#issuecomment-70359913
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2527#issuecomment-70743328
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed in staging, autoclosing when hits master.
+This issue has been remedied, I suppose. Please re-open if I've missed something!
