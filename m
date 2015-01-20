@@ -1,45 +1,30 @@
-From: "matejc" <matejc@users.noreply.github.com>
+From: "Matej Cotman" <cotman.matej@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Owncloud
-Date: Tue, 20 Jan 2015 13:47:06 +0000
-Message-ID: <5869@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] apache-httpd: add restartSec option
+Date: Tue, 20 Jan 2015 13:47:07 +0000
+Message-ID: <5869.patch.6630e3e4fe7b@nixpkgs.nixlore.dev>
+In-Reply-To: <5869@nixpkgs.nixlore.dev>
+References: <5869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5869/commits/6630e3e4fe7b23a6c2b92cd805eb741a349352fc
 X-GitHub-Login: matejc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-to try it out put this inside services:
-
-```
-    postgresql = {
-      enable = true;
-      package = pkgs.postgresql94;
-      authentication = ''
-        local owncloud all trust
-        local all all trust
-      '';
-    };
-
-    httpd = {
-      enable = true;
-      adminAddr = "admin@example.org";
-      restartSec = "5s";
-      extraSubservices =
-        [ {
-          serviceType = "owncloud";
-          dbServer = "localhost:/tmp/.s.PGSQL.5432";
-          dbPassword = "foobar";
-          adminUser = "admin";
-          adminPassword = "admin";
-          libreofficePath = "${pkgs.libreoffice}/bin/libreoffice";
-        } ];
-    };
-```
-
-I added restartSec option because first time it takes more than 100ms (default) with 100ms time limit apache goes into restart loop
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/5869
-base-commit: 1defdb972e3dedb309fd7a67e0774ad3155f5c87
+ nixos/modules/services/web-servers/apache-httpd/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/web-servers/apache-httpd/default.nix b/nixos/modules/services/web-servers/apache-httpd/default.nix
+index d5a57eddd5e7..6a830827fd78 100644
+--- a/nixos/modules/services/web-servers/apache-httpd/default.nix
++++ b/nixos/modules/services/web-servers/apache-httpd/default.nix
+@@ -682,6 +682,7 @@ in
+         serviceConfig.Type = "forking";
+         serviceConfig.PIDFile = "${mainCfg.stateDir}/httpd.pid";
+         serviceConfig.Restart = "always";
++        serviceConfig.RestartSec = "5s";
+       };
+ 
+   };
