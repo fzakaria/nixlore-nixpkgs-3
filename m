@@ -1,15 +1,19 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "berdario" <berdario@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Wrap 'tig' command to add with git to PATH.
-Date: Tue, 20 Jan 2015 13:28:21 +0000
-Message-ID: <5750.c70652681@nixpkgs.nixlore.dev>
-In-Reply-To: <5750@nixpkgs.nixlore.dev>
-References: <5750@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Add redis-3.0.0-rc2
+Date: Tue, 20 Jan 2015 13:44:35 +0000
+Message-ID: <5867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5750#issuecomment-70652681
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5867
+X-GitHub-Login: berdario
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer I pinged @MarcWeber as he did the initial work for tig. I'd like to hear if he had a reason to avoid hardcoding git (for example full git vs minimal git).
+According to [the manual](http://nixos.org/nixpkgs/manual/#sec-versioning), one of the valid cases for having more than one package version in nixpkgs is
+
+> having both the latest stable and latest pre-release version of a package
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5867
+base-commit: f484050a81557ae256959d4c70b65a40269baf96
