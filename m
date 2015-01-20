@@ -1,15 +1,17 @@
-From: "robberer" <robberer@users.noreply.github.com>
+From: "cocreature" <cocreature@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libredirect: add access syscall
-Date: Tue, 20 Jan 2015 18:09:44 +0000
-Message-ID: <5874.c70702333@nixpkgs.nixlore.dev>
-In-Reply-To: <5874@nixpkgs.nixlore.dev>
-References: <5874@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add cocreature as maintainer of openjdk8
+Date: Tue, 20 Jan 2015 18:10:07 +0000
+Message-ID: <5875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5874#issuecomment-70702333
-X-GitHub-Login: robberer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5875
+X-GitHub-Login: cocreature
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, builds fine and do what I expect.
+As requested in #5833
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5875
+base-commit: 1df8208839e55959c6c5bb0984221a2d498af68a
