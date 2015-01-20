@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "manpages" <manpages@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Owncloud
-Date: Tue, 20 Jan 2015 15:20:44 +0000
-Message-ID: <5869.c70669923@nixpkgs.nixlore.dev>
-In-Reply-To: <5869@nixpkgs.nixlore.dev>
-References: <5869@nixpkgs.nixlore.dev>
+Subject: Re: [HaskellNG] Missing glib >=0.13.0.0 && <0.14
+Date: Tue, 20 Jan 2015 15:22:24 +0000
+Message-ID: <5863.c70670258@nixpkgs.nixlore.dev>
+In-Reply-To: <5863@nixpkgs.nixlore.dev>
+References: <5863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5869#issuecomment-70669923
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5863#issuecomment-70670258
+X-GitHub-Login: manpages
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![image](https://cloud.githubusercontent.com/assets/585547/5819726/46fe87fa-a0c0-11e4-9e0c-201f9be92e4e.png)
+@peti rocks. :green_heart:
