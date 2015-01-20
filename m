@@ -1,16 +1,15 @@
-From: "garegin16" <garegin16@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: start display-manager doesn't do anything
-Date: Tue, 20 Jan 2015 15:29:33 +0000
-Message-ID: <5872@nixpkgs.nixlore.dev>
+Subject: Re: [HaskellNG] Missing glib >=0.13.0.0 && <0.14
+Date: Tue, 20 Jan 2015 15:30:59 +0000
+Message-ID: <5863.c70671842@nixpkgs.nixlore.dev>
+In-Reply-To: <5863@nixpkgs.nixlore.dev>
+References: <5863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5872
-X-GitHub-Login: garegin16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5863#issuecomment-70671842
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-after you start from the CD and type in root, start display-manager just returns you back to the prompt. I am running this on Hyper-V/Windows 8.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/5872
+Thanks for the bug report. :smile:
