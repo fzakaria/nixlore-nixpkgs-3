@@ -1,15 +1,17 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "nckx" <nckx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] rename gcc-wrapper to cc-wrapper and make compatible with clang
-Date: Tue, 20 Jan 2015 03:22:29 +0000
-Message-ID: <5676.closed.1421724149@nixpkgs.nixlore.dev>
-In-Reply-To: <5676@nixpkgs.nixlore.dev>
-References: <5676@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Perl: URI 1.60 -> 1.65, TaskPlack 0.25 -> 0.28, hash fixes
+Date: Tue, 20 Jan 2015 05:36:04 +0000
+Message-ID: <5859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5676
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5859
+X-GitHub-Login: nckx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+[WIP, this touches everything and it turns out that everything is out of date.]
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5859
+base-commit: 9395a4c645530d17e21b76f46384954d2417a668
