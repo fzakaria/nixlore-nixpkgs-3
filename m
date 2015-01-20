@@ -1,15 +1,15 @@
-From: "robberer" <robberer@users.noreply.github.com>
+From: "berdario" <berdario@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libredirect: add access syscall
-Date: Tue, 20 Jan 2015 18:13:23 +0000
-Message-ID: <5874.c70702965@nixpkgs.nixlore.dev>
-In-Reply-To: <5874@nixpkgs.nixlore.dev>
-References: <5874@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Update pew to 0.1.14
+Date: Tue, 20 Jan 2015 18:38:07 +0000
+Message-ID: <5876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5874#issuecomment-70702965
-X-GitHub-Login: robberer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5876
+X-GitHub-Login: berdario
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @edolstra
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5876
+base-commit: a11dc2f0a347cbb9bb5baaf7365ece67c27feb66
