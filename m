@@ -1,15 +1,15 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Run tests for eid-{mw,viewer} and lz4
-Date: Tue, 20 Jan 2015 11:27:08 +0000
-Message-ID: <5865.c70640132@nixpkgs.nixlore.dev>
-In-Reply-To: <5865@nixpkgs.nixlore.dev>
-References: <5865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Wrap 'tig' command to add with git to PATH.
+Date: Tue, 20 Jan 2015 12:57:39 +0000
+Message-ID: <5750.c70649315@nixpkgs.nixlore.dev>
+In-Reply-To: <5750@nixpkgs.nixlore.dev>
+References: <5750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5865#issuecomment-70640132
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5750#issuecomment-70649315
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+@lethalman This seems to be ready, doesn't it?
