@@ -1,19 +1,15 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zim pkg fails to start -
-Date: Wed, 21 Jan 2015 11:02:13 +0000
-Message-ID: <4786.c70819274@nixpkgs.nixlore.dev>
-In-Reply-To: <4786@nixpkgs.nixlore.dev>
-References: <4786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Updates mono, fsharp and monodevelop
+Date: Wed, 21 Jan 2015 12:54:37 +0000
+Message-ID: <5041.merged.1421844877@nixpkgs.nixlore.dev>
+In-Reply-To: <5041@nixpkgs.nixlore.dev>
+References: <5041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4786#issuecomment-70819274
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5041
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the same problem since some time. My `XDG_DATA_DIRS` is:
-
-```
-/nix/store/szc6nb8vnf7bxpwjbzl1anzn7pfasafa-gsettings-desktop-schemas-3.12.2/share/gsettings-schemas/gsettings-desktop-schemas-3.12.2:/nix/store/850ckfidvg48a4b4ysq6f0xx83vwaf8b-gtk+3-3.12.2/share/gsettings-schemas/gtk+3-3.12.2:/home/bob/.nix-profile/share:/nix/var/nix/profiles/default/share:/run/current-system/sw/share
-```
+Merged into master as 7edbd7ad1995e1256a6619bd4f1f0417e59c58aa.
