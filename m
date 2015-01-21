@@ -1,16 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add Subdownloader
-Date: Wed, 21 Jan 2015 18:34:47 +0000
-Message-ID: <5667.c70894185@nixpkgs.nixlore.dev>
-In-Reply-To: <5667@nixpkgs.nixlore.dev>
-References: <5667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fixup zfs python scripts
+Date: Wed, 21 Jan 2015 18:40:50 +0000
+Message-ID: <5890.merged.1421865650@nixpkgs.nixlore.dev>
+In-Reply-To: <5890@nixpkgs.nixlore.dev>
+References: <5890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5667#issuecomment-70894185
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5890
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- It might be better to use something else than md5 hashes, as they're deprecated #4491.
-- It looks like some packages would like to use a variant of `buildPythonPackage` (without `--old-and-unmanageable`). If that's likely to occur again (or does already), wouldn't it be better to make `buildPythonPackage` parametrizable in some way to allow it? I know very little about python; CC @iElectric or other pythons?
+Merged into master as 8bb25be9867b02b748890a6d91312d5c2cc96b64.
