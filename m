@@ -1,15 +1,16 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dir2opus: initial package at 0.12.1
-Date: Wed, 21 Jan 2015 16:56:10 +0000
-Message-ID: <5858.c70875037@nixpkgs.nixlore.dev>
-In-Reply-To: <5858@nixpkgs.nixlore.dev>
-References: <5858@nixpkgs.nixlore.dev>
+Subject: Only set NIX_ENFORCE_PURITY when NIX_IGNORE_SYMLINK_STORE is unset
+Date: Wed, 21 Jan 2015 17:29:27 +0000
+Message-ID: <5888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5858#issuecomment-70875037
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5888
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Travis passed, thanks.
+When using `NIX_IGNORE_SYMLINK_STORE`, one probably doesn't want to use `NIX_ENFORCE_PURITY`, because that will always fail because the symlinks get resolved. Should we avoid setting `NIX_ENFORCE_PURITY` in this case?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/5888
