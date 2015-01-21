@@ -1,19 +1,15 @@
-From: "matejc" <matejc@users.noreply.github.com>
+From: "nomosyn" <nomosyn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Owncloud
-Date: Wed, 21 Jan 2015 21:54:10 +0000
-Message-ID: <5869.c70929411@nixpkgs.nixlore.dev>
-In-Reply-To: <5869@nixpkgs.nixlore.dev>
-References: <5869@nixpkgs.nixlore.dev>
+Subject: Re: Building mongodb-2.6.6 fails on OS X
+Date: Wed, 21 Jan 2015 22:22:25 +0000
+Message-ID: <5885.c70933967@nixpkgs.nixlore.dev>
+In-Reply-To: <5885@nixpkgs.nixlore.dev>
+References: <5885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5869#issuecomment-70929411
-X-GitHub-Login: matejc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5885#issuecomment-70933967
+X-GitHub-Login: nomosyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-updates:
-1. make .htaccess available
-2. rebased to master
-
-this is ready to merge
+no: Os X Yosmite
