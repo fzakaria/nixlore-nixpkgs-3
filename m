@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "madjar" <madjar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update HPLIP and fix for CUPS 1.7
-Date: Wed, 21 Jan 2015 13:59:49 +0000
-Message-ID: <5886.merged.1421848789@nixpkgs.nixlore.dev>
-In-Reply-To: <5886@nixpkgs.nixlore.dev>
-References: <5886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update pew to 0.1.14
+Date: Wed, 21 Jan 2015 14:02:50 +0000
+Message-ID: <5876.c70841624@nixpkgs.nixlore.dev>
+In-Reply-To: <5876@nixpkgs.nixlore.dev>
+References: <5876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5886
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5876#issuecomment-70841624
+X-GitHub-Login: madjar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b89fbb61883f600bff4b6ff3615cfa4b542d6470.
+@berdario I guess `disabled = !isPy34;` would do the trick.
