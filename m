@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "aherrmann" <aherrmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Link to mailing list in readme seems broken
-Date: Wed, 21 Jan 2015 10:21:56 +0000
-Message-ID: <5884.closed.1421835716@nixpkgs.nixlore.dev>
-In-Reply-To: <5884@nixpkgs.nixlore.dev>
-References: <5884@nixpkgs.nixlore.dev>
+Subject: Re: h5py fails to build, but hasn't been changed
+Date: Wed, 21 Jan 2015 10:27:06 +0000
+Message-ID: <5854.c70815026@nixpkgs.nixlore.dev>
+In-Reply-To: <5854@nixpkgs.nixlore.dev>
+References: <5854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5884
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5854#issuecomment-70815026
+X-GitHub-Login: aherrmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@iElectric Thanks, I wasn't aware of that issue/pr.
