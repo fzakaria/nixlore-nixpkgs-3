@@ -1,30 +1,19 @@
-From: "cocreature" <cocreature@users.noreply.github.com>
+From: "matejc" <matejc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: structured-haskell-mode doesn't compile with haskell-src-exts
-Date: Wed, 21 Jan 2015 21:47:20 +0000
-Message-ID: <5894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Owncloud
+Date: Wed, 21 Jan 2015 21:54:10 +0000
+Message-ID: <5869.c70929411@nixpkgs.nixlore.dev>
+In-Reply-To: <5869@nixpkgs.nixlore.dev>
+References: <5869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5894
-X-GitHub-Login: cocreature
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5869#issuecomment-70929411
+X-GitHub-Login: matejc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any chance of adding a workaround for that? See https://github.com/chrisdone/structured-haskell-mode/issues/90
-The compile error is
+updates:
+1. make .htaccess available
+2. rebased to master
 
-```
-src/Main.hs:172:21:
-    Not in scope: data constructor ‘IHead’
-    Perhaps you meant ‘DHead’ (imported from Language.Haskell.Exts.Annotated)
-
-src/Main.hs:173:21:
-    Not in scope: data constructor ‘IHead’
-    Perhaps you meant ‘DHead’ (imported from Language.Haskell.Exts.Annotated)
-```
-
-Edit:
-This seems to be a haskellngPackages only problem, I guess the stable one does still use haskell-src-exts 0.15
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/5894
+this is ready to merge
