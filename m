@@ -1,15 +1,23 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [HaskellNG] vty: panic! (the 'impossible' happened) GHC Don't understand library name verify-attribute-ops
-Date: Thu, 22 Jan 2015 16:40:23 +0000
-Message-ID: <5900.c71051172@nixpkgs.nixlore.dev>
-In-Reply-To: <5900@nixpkgs.nixlore.dev>
-References: <5900@nixpkgs.nixlore.dev>
+Subject: Re: [Haskell NG] GHC 7.10 rc not in nixpkgs
+Date: Thu, 22 Jan 2015 16:41:35 +0000
+Message-ID: <5901.c71051435@nixpkgs.nixlore.dev>
+In-Reply-To: <5901@nixpkgs.nixlore.dev>
+References: <5901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5900#issuecomment-71051172
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5901#issuecomment-71051435
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is already on Trac under https://ghc.haskell.org/trac/ghc/ticket/9625 , you may want to close 10013 as duplicate.
+GHC 7.10.1-rc-1 was added in 134d1a80c6a9dbdfb34c01dfb6850b254872994e:
+```
+$ nix-build --no-out-link '<nixpkgs>' -A haskell-ng.compiler.ghc7101
+/nix/store/3iz6dxsamn2srkxrakrkj8775d7y3snh-ghc-7.10.0.20141222
+
+$ nix-build --no-out-link '<nixpkgs>' -A haskell-ng.packages.ghc7101.ghc
+/nix/store/3iz6dxsamn2srkxrakrkj8775d7y3snh-ghc-7.10.0.20141222
+```
+The HEAD expression now refers to 7.11.x.
