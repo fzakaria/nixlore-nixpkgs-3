@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python switch from gcc to cc cause distutils to fail compilation of C code
-Date: Wed, 21 Jan 2015 14:26:10 +0000
-Message-ID: <5655.c70845548@nixpkgs.nixlore.dev>
-In-Reply-To: <5655@nixpkgs.nixlore.dev>
-References: <5655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: mpd: fixes and socket activation
+Date: Thu, 22 Jan 2015 19:36:14 +0000
+Message-ID: <5644.c71083683@nixpkgs.nixlore.dev>
+In-Reply-To: <5644@nixpkgs.nixlore.dev>
+References: <5644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5655#issuecomment-70845548
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5644#issuecomment-71083683
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did check that ldap and pycdio do build with #5676 applied (7dc57a389 is the relevant commit). We'll see more after Hydra finishes building everything. My whole system did build fine days ago, so there should be no huge problems anymore.
+New version came out January 14, so I bumped, and I added CIFS support that is off by default. All the other options are on by default but I left CIFS off by default because I figure samba is pretty heavy.
