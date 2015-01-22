@@ -1,74 +1,106 @@
 From: "Renzo Carbonara" <gnuk0001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] Clean up nixpkgs/development/libraries/hunspell/dictionaries.nix
-Date: Thu, 22 Jan 2015 19:19:52 +0000
-Message-ID: <5905.patch.9aecab08acbf@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] New packages: English Hunspell dictionaries
+Date: Thu, 22 Jan 2015 19:19:53 +0000
+Message-ID: <5905.patch.b7fd631a8499@nixpkgs.nixlore.dev>
 In-Reply-To: <5905@nixpkgs.nixlore.dev>
 References: <5905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5905/commits/9aecab08acbf364825685dc52b945c1bca4f6dd9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5905/commits/b7fd631a849960fc0b18e3aace4778e3acfef8e6
 X-GitHub-Login: k0001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+hunspellDicts.en-us      hunspell-dict-en-us-wordlist-2014.11.17
+hunspellDicts.en-ca      hunspell-dict-en-ca-wordlist-2014.11.17
+hunspellDicts.en-gb-ise  hunspell-dict-en-gb-ise-wordlist-2014.11.17
+hunspellDicts.en-gb-ize  hunspell-dict-en-gb-ize-wordlist-2014.11.17
 ---
- .../libraries/hunspell/dictionaries.nix       | 21 +++++++++++--------
- 1 file changed, 12 insertions(+), 9 deletions(-)
+ .../libraries/hunspell/dictionaries.nix       | 72 +++++++++++++++++++
+ 1 file changed, 72 insertions(+)
 
 diff --git a/pkgs/development/libraries/hunspell/dictionaries.nix b/pkgs/development/libraries/hunspell/dictionaries.nix
-index cc63a7f4a200..fed8b62abcd8 100644
+index fed8b62abcd8..afb8375785b8 100644
 --- a/pkgs/development/libraries/hunspell/dictionaries.nix
 +++ b/pkgs/development/libraries/hunspell/dictionaries.nix
-@@ -9,12 +9,13 @@ let
-       inherit src;
-       version = "0.7";
-       name = "hunspell-dict-${shortName}-rediris-${version}";
--      meta = {
+@@ -71,7 +71,79 @@ let
+       '';
+     };
+ 
++  mkDictFromWordlist =
++    { shortName, shortDescription, dictFileName, src }:
++    stdenv.mkDerivation rec {
++      inherit src;
++      version = "2014.11.17";
++      name = "hunspell-dict-${shortName}-wordlist-${version}";
 +      meta = with stdenv.lib; {
-         description = "Hunspell dictionary for ${shortDescription} from RedIRIS";
--        platforms = stdenv.lib.platforms.all;
-         homepage = https://forja.rediris.es/projects/rla-es/;
--        license = with stdenv.lib.licenses; [ gpl3 lgpl3 mpl11 ];
-+        license = with licenses; [ gpl3 lgpl3 mpl11 ];
++        description = "Hunspell dictionary for ${shortDescription} from Wordlist";
++        homepage =http://wordlist.aspell.net/;
++        license = licenses.bsd3;
 +        platforms = platforms.all;
-       };
++      };
 +      maintainers = [ stdenv.lib.maintainers.renzo ];
-       buildInputs = [ unzip ];
-       phases = "unpackPhase installPhase";
-       unpackCmd = "unzip $src README.txt ${dictFileName}.dic ${dictFileName}.aff";
-@@ -39,13 +40,14 @@ let
-     stdenv.mkDerivation rec {
-       version = "5.2";
-       name = "hunspell-dict-${shortName}-dicollecte-${version}";
--      meta = {
-+      meta = with stdenv.lib; {
-         inherit longDescription;
-         description = "Hunspell dictionary for ${shortDescription} from Dicollecte";
--        platforms = stdenv.lib.platforms.all;
-         homepage = http://www.dicollecte.org/home.php?prj=fr;
--        license = stdenv.lib.licenses.mpl20;
-+        license = licenses.mpl20;
-+        platforms = platforms.all;
-       };
-+      maintainers = [ stdenv.lib.maintainers.renzo ];
-       src = fetchurl {
-          url = "http://www.dicollecte.org/download/fr/hunspell-french-dictionaries-v${version}.zip";
-          sha256 = "c5863f7592a8c4defe8b4ed2b3b45f6f10ef265d34ae9881c1f3bbb3b80bdd02";
-@@ -336,12 +338,13 @@ in {
-         url = mirror://sourceforge/linguistico/italiano_2_4_2007_09_01.zip;
-         md5 = "e7fbd9e2dfb25ea3288cdb918e1e1260";
-       };
--      meta = {
-+      meta = with stdenv.lib; {
-         description = "Hunspell dictionary for 'Italian (Italy)' from Linguistico";
--        platforms = stdenv.lib.platforms.all;
-         homepage = http://sourceforge.net/projects/linguistico/;
--        license = stdenv.lib.licenses.gpl3;
-+        license = licenses.gpl3;
-+        platforms = platforms.all;
-       };
-+      maintainers = [ stdenv.lib.maintainers.renzo ];
-       buildInputs = [ unzip ];
-       phases = "unpackPhase patchPhase installPhase";
-       unpackCmd = "unzip $src it_IT_README.txt it_IT.dic it_IT.aff";
++      buildInputs = [ unzip ];
++      phases = "unpackPhase installPhase";
++      unpackCmd = "unzip $src README_${dictFileName}.txt ${dictFileName}.dic ${dictFileName}.aff";
++      sourceRoot = ".";
++      installPhase = ''
++        # hunspell dicts
++        install -dm755 "$out/share/hunspell"
++        install -m644 ${dictFileName}.dic "$out/share/hunspell/"
++        install -m644 ${dictFileName}.aff "$out/share/hunspell/"
++        # myspell dicts symlinks
++        install -dm755 "$out/share/myspell/dicts"
++        ln -sv "$out/share/hunspell/${dictFileName}.dic" "$out/share/myspell/dicts/"
++        ln -sv "$out/share/hunspell/${dictFileName}.aff" "$out/share/myspell/dicts/"
++        # docs
++        install -dm755 "$out/share/doc"
++        install -m644 README_${dictFileName}.txt "$out/share/doc/${name}.txt"
++      '';
++    };
++
+ in {
++  /* ENGLISH */
++  en-us = mkDictFromWordlist {
++    shortName = "en-us";
++    shortDescription = "English (United States)";
++    dictFileName = "en_US";
++    src = fetchurl {
++      url = mirror://sourceforge/wordlist/speller/2014.11.17/hunspell-en_US-2014.11.17.zip;
++      sha256 = "4ce88a1af457ce0e256110277a150e5da798213f611929438db059c1c81e20f2";
++    };
++  };
++
++  en-ca = mkDictFromWordlist {
++    shortName = "en-ca";
++    shortDescription = "English (Canada)";
++    dictFileName = "en_CA";
++    src = fetchurl {
++      url = mirror://sourceforge/wordlist/speller/2014.11.17/hunspell-en_CA-2014.11.17.zip;
++      sha256 = "59950448440657a6fc3ede15720c1b86c0b66c4ec734bf1bd9157f6a1786673b";
++    };
++  };
++
++  en-gb-ise = mkDictFromWordlist {
++    shortName = "en-gb-ise";
++    shortDescription = "English (United Kingdom, 'ise' ending)";
++    dictFileName = "en_GB-ise";
++    src = fetchurl {
++      url = mirror://sourceforge/wordlist/speller/2014.11.17/hunspell-en_GB-ise-2014.11.17.zip;
++      sha256 = "97f3b25102fcadd626ae4af3cdd97f017ce39264494f98b1f36ad7d96b9d5a94";
++    };
++  };
++
++  en-gb-ize = mkDictFromWordlist {
++    shortName = "en-gb-ize";
++    shortDescription = "English (United Kingdom, 'ize' ending)";
++    dictFileName = "en_GB-ize";
++    src = fetchurl {
++      url = mirror://sourceforge/wordlist/speller/2014.11.17/hunspell-en_GB-ize-2014.11.17.zip;
++      sha256 = "84270673ed7c014445f3ba02f9efdb0ac44cea9ee0bfec76e3e10feae55c4e1c";
++    };
++  };
+ 
+   /* SPANISH */
+ 
