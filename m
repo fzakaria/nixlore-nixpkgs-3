@@ -1,15 +1,24 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "vmandela" <vmandela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add per-package whitelisting for non-free packages
-Date: Thu, 22 Jan 2015 17:41:41 +0000
-Message-ID: <5899.c71063019@nixpkgs.nixlore.dev>
-In-Reply-To: <5899@nixpkgs.nixlore.dev>
-References: <5899@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grabserial: add package
+Date: Thu, 22 Jan 2015 17:48:25 +0000
+Message-ID: <5903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5899#issuecomment-71063019
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5903
+X-GitHub-Login: vmandela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is actually an issue (#4389) about this. I want to solve that issue after #5892 or maybe in one step with #5892.
+This is the grabserial python utility for timestamping serial port output. 
+
+Homepage: https://github.com/tbird20d/grabserial
+
+Please let me know if the package location in nixpkgs needs to be changed or any other change needs to be made.
+
+Thanks and Regards,
+Venkat
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5903
+base-commit: c514182fd4eab1da4de44209540e15cfa0901af0
