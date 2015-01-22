@@ -1,15 +1,15 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] monad-control: 0.3.3.0 -> 1.0.0.1 + reverse dependency upgrades
-Date: Thu, 22 Jan 2015 21:47:25 +0000
-Message-ID: <5790.merged.1421963245@nixpkgs.nixlore.dev>
-In-Reply-To: <5790@nixpkgs.nixlore.dev>
-References: <5790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fixing and updating shake, the haskell make-alike.
+Date: Thu, 22 Jan 2015 21:49:07 +0000
+Message-ID: <5843.merged.1421963347@nixpkgs.nixlore.dev>
+In-Reply-To: <5843@nixpkgs.nixlore.dev>
+References: <5843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5843
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1dc080f7c063a0477f78afc3f475f63fdee757c.
+Merged into master as d975c1ef938838d4495d614dc733baa891cea38b.
