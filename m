@@ -1,12 +1,12 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [HaskellNG] vty: panic! (the 'impossible' happened) GHC Don't understand library name verify-attribute-ops
+Subject: Re: [HaskellNG] gtk-tray-manager misses gtk >=0.12.1 && <0.14
 Date: Thu, 22 Jan 2015 21:40:44 +0000
-Message-ID: <5900.closed.1421962844@nixpkgs.nixlore.dev>
-In-Reply-To: <5900@nixpkgs.nixlore.dev>
-References: <5900@nixpkgs.nixlore.dev>
+Message-ID: <5902.closed.1421962844@nixpkgs.nixlore.dev>
+In-Reply-To: <5902@nixpkgs.nixlore.dev>
+References: <5902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5902
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
