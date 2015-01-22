@@ -1,21 +1,17 @@
-From: "vmandela" <vmandela@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] grabserial: add package
-Date: Thu, 22 Jan 2015 19:44:36 +0000
-Message-ID: <5903.c71085143@nixpkgs.nixlore.dev>
+Date: Thu, 22 Jan 2015 19:49:21 +0000
+Message-ID: <5903.c71086017@nixpkgs.nixlore.dev>
 In-Reply-To: <5903@nixpkgs.nixlore.dev>
 References: <5903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5903#issuecomment-71085143
-X-GitHub-Login: vmandela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5903#issuecomment-71086017
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Travis CI build failed because of a build issue unrelated to grabserial. Can anyone please help me resolve this issue?
+@vmandela: Don't worry about Travis CI, we're used to it fail a lot :-)
 
-Thanks and Regards,
-Venkat
-
-==> Merging PR into base
-error: cannot import ‘/nix/store/zapaadgbk6pbfbxdiq1pk6ax62dra3b0-nixui/default.nix’, since path ‘/nix/store/01rsibv0w4h8yhcm8fv0qfv0p3sw655v-nixui.drv’ is not valid, at "/home/travis/.nox/nixpkgs/pkgs/tools/package-management/nixui/default.nix":13:12
+Btw, I see that grabserial-1.6.0 was released 2014-01-07 (changelog in grabserial script). What's the reason for going with git HEAD instead of the release?
