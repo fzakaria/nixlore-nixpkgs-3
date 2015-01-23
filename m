@@ -1,15 +1,19 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openntpd: add extraConfig and extraOptions
-Date: Fri, 23 Jan 2015 15:43:15 +0000
-Message-ID: <5918.merged.1422027795@nixpkgs.nixlore.dev>
-In-Reply-To: <5918@nixpkgs.nixlore.dev>
-References: <5918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] Add (optional) license white/blacklisting
+Date: Fri, 23 Jan 2015 15:47:20 +0000
+Message-ID: <5892.c71212620@nixpkgs.nixlore.dev>
+In-Reply-To: <5892@nixpkgs.nixlore.dev>
+References: <5892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5918
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5892#issuecomment-71212620
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11a0344e13a908a84046c423908c42088fd73e43.
+I squashed the history. Feel free to test. If you want, I'll remove the `[ci skip]` labels from the commits to CI-build it.
+
+---
+
+Should I add a `Signed-off-by:` tag to the commits?
