@@ -1,15 +1,20 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: "ocharles" <ocharles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meld: bump to 3.12.3 (latest) version
-Date: Fri, 23 Jan 2015 11:22:50 +0000
-Message-ID: <5893.c71180421@nixpkgs.nixlore.dev>
-In-Reply-To: <5893@nixpkgs.nixlore.dev>
-References: <5893@nixpkgs.nixlore.dev>
+Subject: PostgreSQL cannot be reloaded in place for routine configuration changes
+Date: Fri, 23 Jan 2015 11:46:02 +0000
+Message-ID: <5915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5893#issuecomment-71180421
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5915
+X-GitHub-Login: ocharles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds and runs.
+The way we have `services.postgresql` set up currently prohibits in-place reloading (`kill HUP`) of postgres, which is doable for a lot of routine configuration changes (e.g., new `pg_hba` rules). We've put ourself into a hole by symlinking `postgresql.conf` at service startup, so just doing `nixos-rebuild` with `reloadIfChanged = true; restartIfChanged = false;` won't work, because it just reloads the current configuration rather than the new one.
+
+One idea would be to re-symlink on reload. Another might be to copy the configuration files around at system activation time.
+
+Thoughts?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/5915
