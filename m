@@ -1,15 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: When generating /etc/fstab, ZFS and NFS filesystems shouldn't be checked
-Date: Thu, 22 Jan 2015 11:09:22 +0000
-Message-ID: <5499.merged.1421924962@nixpkgs.nixlore.dev>
-In-Reply-To: <5499@nixpkgs.nixlore.dev>
-References: <5499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tlp: add package
+Date: Fri, 23 Jan 2015 23:56:42 +0000
+Message-ID: <5531.c71287238@nixpkgs.nixlore.dev>
+In-Reply-To: <5531@nixpkgs.nixlore.dev>
+References: <5531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5499
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5531#issuecomment-71287238
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8780caadd46e25c92330b61aa586951909b04211.
+Fixed, thanks!
