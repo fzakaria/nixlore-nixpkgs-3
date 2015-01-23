@@ -1,17 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] Fully declarative modules
-Date: Fri, 23 Jan 2015 17:52:41 +0000
-Message-ID: <2563.c71233802@nixpkgs.nixlore.dev>
+Date: Fri, 23 Jan 2015 18:09:23 +0000
+Message-ID: <2563.c71236558@nixpkgs.nixlore.dev>
 In-Reply-To: <2563@nixpkgs.nixlore.dev>
 References: <2563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2563#issuecomment-71233802
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2563#issuecomment-71236558
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One possibility, given limited time/energy, is for @edolstra to tell certain people that he blanket-trusts their judgment on various sorts of things. Thus if @shlevy wanted to make a change like this to the module system, he might be asking for advice/comments, but not for permission. I realize that this PR (and the others that have died on the vine like it) was phrased a request for comments, but I think there's a fairly widespread sense (perhaps unjustified!) that we shouldn't be making deep changes to things like this without @edolstra's approval.
-
-I don't personally know who's credible in what areas of nix, but I'm sure it's easy to figure out, and delegating some of that authority seems like a necessary requisite for this project to scale further, as Eelco has limited time and can't chime in on everything.
+The way I read the comments from @shlevy, @aszlig, @copumpkin, @edwtjo, and @wmertens in this thread feels like you all agree that this PR is useful and that it should be merged. At the same time, it's curious that _everyone of you_ has the ability to press the merge button. So why don't you? If you want that patch in Nixpkgs, then merge it! Don't wait for @edolstra to give you permission. His lack of commentary here is a clear indication that he doesn't have an opinion on this matter, so it's pointless to wait for him to make a decision. Clearly he won't. Someone else has to do it.
