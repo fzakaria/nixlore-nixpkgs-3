@@ -1,15 +1,15 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] Fix fetchzip
-Date: Fri, 23 Jan 2015 22:11:13 +0000
-Message-ID: <5910.closed.1422051073@nixpkgs.nixlore.dev>
-In-Reply-To: <5910@nixpkgs.nixlore.dev>
-References: <5910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv substitute: avoid using a temporary file
+Date: Fri, 23 Jan 2015 22:15:04 +0000
+Message-ID: <5714.c71275822@nixpkgs.nixlore.dev>
+In-Reply-To: <5714@nixpkgs.nixlore.dev>
+References: <5714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5910
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5714#issuecomment-71275822
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+[![LGTM](http://www.lgtm.in/p/aHvZwRekq)](http://www.lgtm.in/i/aHvZwRekq)
