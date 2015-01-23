@@ -1,25 +1,21 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixui: include build files
-Date: Fri, 23 Jan 2015 16:19:18 +0000
-Message-ID: <5917.c71218219@nixpkgs.nixlore.dev>
-In-Reply-To: <5917@nixpkgs.nixlore.dev>
-References: <5917@nixpkgs.nixlore.dev>
+Subject: Re: haskell-ng: utf8-string wrong sha
+Date: Fri, 23 Jan 2015 16:19:58 +0000
+Message-ID: <5920.c71218347@nixpkgs.nixlore.dev>
+In-Reply-To: <5920@nixpkgs.nixlore.dev>
+References: <5920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5917#issuecomment-71218219
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5920#issuecomment-71218347
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, with travis it somehow breaks...
+BTW, when an `editedCabalFile` hash is out of sync, then you can determine the correct one by running:
 
-On Fri Jan 23 2015 at 5:18:42 PM Matej Cotman notifications@github.com
-wrote:
+```
+curl http://hackage.haskell.org/package/utf8-string-0.3.8/utf8-string.cabal | sha256sum
+```
 
-> hum, I packaged it with npm2nix that is inside nixpkgs and I rebuild it on
-> my computer on fixnixui branch that was master at the time of building.
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/pull/5917#issuecomment-71218129.
+It's okay to edit `hackage-packages.nix` manually for this kind of update if it's urgent.
