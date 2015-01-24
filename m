@@ -1,15 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "malyn" <malyn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] Add (optional) license white/blacklisting
-Date: Sat, 24 Jan 2015 19:06:32 +0000
-Message-ID: <5892.merged.1422126392@nixpkgs.nixlore.dev>
-In-Reply-To: <5892@nixpkgs.nixlore.dev>
-References: <5892@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add ccze
+Date: Sat, 24 Jan 2015 19:23:06 +0000
+Message-ID: <5935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5892
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5935
+X-GitHub-Login: malyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be799bb080b3ac1999b2be741185872d0e46aa8a.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5935
+base-commit: 3532d658b5ef2174851a50da6e8ce2be0bd6e494
