@@ -1,15 +1,17 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ruby has a runtime dependency on another ruby
-Date: Fri, 23 Jan 2015 22:18:55 +0000
-Message-ID: <5914.c71276262@nixpkgs.nixlore.dev>
-In-Reply-To: <5914@nixpkgs.nixlore.dev>
-References: <5914@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] haskell: update "distributed-process" family of packages
+Date: Sat, 24 Jan 2015 00:18:09 +0000
+Message-ID: <5923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5914#issuecomment-71276262
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5923
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ugh. Thanks for the heads up.
+@peti We can also remove "distributed-process-platform" (it's deprecated now, splitted into all those packages). If you prefer, I can do further "add cabal2nix'ed library" commits without PRs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5923
+base-commit: f315b7d74afff801766f42cdf7f18f017ec730a9
