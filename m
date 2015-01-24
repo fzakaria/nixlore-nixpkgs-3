@@ -1,17 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "henrytill" <henrytill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] Add (optional) license white/blacklisting
-Date: Sat, 24 Jan 2015 15:06:14 +0000
-Message-ID: <5892.c71321165@nixpkgs.nixlore.dev>
-In-Reply-To: <5892@nixpkgs.nixlore.dev>
-References: <5892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] racket: add missing libs and clean up
+Date: Sat, 24 Jan 2015 15:19:31 +0000
+Message-ID: <5907.c71321839@nixpkgs.nixlore.dev>
+In-Reply-To: <5907@nixpkgs.nixlore.dev>
+References: <5907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5892#issuecomment-71321165
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5907#issuecomment-71321839
+X-GitHub-Login: henrytill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would actually like to keep the "Remove trace calls by outcommenting" commit as seperate commit. If further work needs to be done in this area, one can simply revert this bit and get this going.
-
-If you really want me to squash it I'll do this, though.
+Travis did manage to do a complete build without error (https://travis-ci.org/NixOS/nixpkgs/builds/48163562#L3480), before it had a seemingly unrelated problem evaluating `python2.7-pync-1.4` during the building of a `nixpkgs-tarball` (which looks like it may be a result of the recent changes to Ruby).
