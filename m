@@ -1,15 +1,15 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] haskell: update "distributed-process" family of packages
-Date: Sat, 24 Jan 2015 09:17:14 +0000
-Message-ID: <5923.c71306591@nixpkgs.nixlore.dev>
-In-Reply-To: <5923@nixpkgs.nixlore.dev>
-References: <5923@nixpkgs.nixlore.dev>
+Subject: Re: haskell-ng: utf8-string wrong sha
+Date: Sat, 24 Jan 2015 09:25:45 +0000
+Message-ID: <5920.c71306998@nixpkgs.nixlore.dev>
+In-Reply-To: <5920@nixpkgs.nixlore.dev>
+References: <5920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5923#issuecomment-71306591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5920#issuecomment-71306998
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@abbradar, I switched to `haskell-ng` and consequently don't use the `haskellPackages` set any more. Please feel free to update and/or fix packages in that hierarchy as you please without  going through a PR and without notifying me.
+@manpages, yes, exactly. The `hackage2nix` utility generates all those checksums automatically; so there's no need to go through a PR if you find an outdated one.
