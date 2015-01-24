@@ -1,19 +1,16 @@
-From: "berdario" <berdario@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update pew to 0.1.14
-Date: Sat, 24 Jan 2015 10:45:21 +0000
-Message-ID: <5876.c71310394@nixpkgs.nixlore.dev>
-In-Reply-To: <5876@nixpkgs.nixlore.dev>
-References: <5876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] add sooperlooper
+Date: Sat, 24 Jan 2015 11:49:05 +0000
+Message-ID: <5924.c71313172@nixpkgs.nixlore.dev>
+In-Reply-To: <5924@nixpkgs.nixlore.dev>
+References: <5924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5876#issuecomment-71310394
-X-GitHub-Login: berdario
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5924#issuecomment-71313172
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think that the issue is that pypy doesn't have its python.majorVersion correctly set
-
-This was incorrect: pypy had a `pythonVersion` attribute, and the correct approach for interpreter-agnostic code is to rely on that. That attribute though was missing from the other interpreters.
-
-Now it should be fixed
+tried to squash my commits again, and failed. again...  :(
+this is turning into a bit of a mess, sorry.
