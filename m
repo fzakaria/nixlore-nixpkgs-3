@@ -1,15 +1,20 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "victoredwardocallaghan" <victoredwardocallaghan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: llvmGeneral links against the wrong llvm
-Date: Sun, 25 Jan 2015 12:12:15 +0000
-Message-ID: <5945.c71369628@nixpkgs.nixlore.dev>
-In-Reply-To: <5945@nixpkgs.nixlore.dev>
-References: <5945@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Minor fixes to libbladeRF package
+Date: Sun, 25 Jan 2015 12:27:25 +0000
+Message-ID: <5952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5945#issuecomment-71369628
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5952
+X-GitHub-Login: victoredwardocallaghan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On nixpkgs master I can only see llvm-3.4 (and 3.3). AFAIK 3.5 is still only in the darwin WIP (outside official repo).
+Fix udev rule installation. Make a few cosmetic changes and ensure
+USB 3.0 support is a dependency.
+
+Signed-off-by: Edward O'Callaghan eocallaghan@alterapraxis.com
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5952
+base-commit: 18a317c7a9cbf610e69bc0033adc0547b9897452
