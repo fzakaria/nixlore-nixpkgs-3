@@ -1,15 +1,19 @@
 From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/30] Merge kde5
-Date: Sun, 25 Jan 2015 20:42:11 +0000
-Message-ID: <5786.c71392249@nixpkgs.nixlore.dev>
-In-Reply-To: <5786@nixpkgs.nixlore.dev>
-References: <5786@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefox: set mime-type in desktop entry
+Date: Sun, 25 Jan 2015 20:46:01 +0000
+Message-ID: <5963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5786#issuecomment-71392249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5963
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, that does it for the KDE Applications update. I also fixed an issue with `xdg-open` invoking the wrong `kfmclient`. There is still some weirdness with `kfmclient`, I suspect because it hasn't been ported yet.
+The desktop entry created by `wrapFirefox` didn't set the MIME type. I copied the list of MIME types from the Chromium wrapper; they looked equally applicable.
+
+@edolstra As the maintainer of Firefox, does this look OK to you?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5963
+base-commit: 8408136da7bec07a17f8cf0760f9162df8041e4e
