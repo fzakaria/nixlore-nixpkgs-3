@@ -1,15 +1,17 @@
-From: "bennofs" <bennofs@users.noreply.github.com>
+From: "cocreature" <cocreature@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] Add package: luakit
-Date: Sun, 25 Jan 2015 22:11:36 +0000
-Message-ID: <5805.c71396421@nixpkgs.nixlore.dev>
-In-Reply-To: <5805@nixpkgs.nixlore.dev>
-References: <5805@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Update to openjdk8u31b13
+Date: Sun, 25 Jan 2015 22:16:30 +0000
+Message-ID: <5965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5805#issuecomment-71396421
-X-GitHub-Login: bennofs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5965
+X-GitHub-Login: cocreature
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, found it: https://github.com/bennofs/nixpkgs/commit/4830be369dff3265a4be942100dc9a58ece6b9d3
+If anybody happens to know how to keep track of openjdk releases, it would be great if they could tell me how. There doesn't seem to be anything apart from hg tags and there I am too stupid to figure out which ones are the stable ones. Anyway until I manage to find a better way I'll just track the arch pkgs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5965
+base-commit: ed359e453c745544d6301e4151100b51a6bc127e
