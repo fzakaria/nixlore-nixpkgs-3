@@ -1,15 +1,25 @@
-From: "malyn" <malyn@users.noreply.github.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add ccze
-Date: Sat, 24 Jan 2015 23:04:55 +0000
-Message-ID: <5935.c71342076@nixpkgs.nixlore.dev>
-In-Reply-To: <5935@nixpkgs.nixlore.dev>
-References: <5935@nixpkgs.nixlore.dev>
+Subject: Cross compilation regression due to ccCross
+Date: Sun, 25 Jan 2015 00:23:51 +0000
+Message-ID: <5944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5935#issuecomment-71342076
-X-GitHub-Login: malyn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5944
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done.  Sorry for the hassle -- still getting my feet wet.
+Commit 28b6fb61e651a3e2cca57d087781e7ba6ab45e7c broke cross compilation, since it changed lots of packages to refer to `stdenv.ccCross`, which does not exit. Only `gccCross` does.
+Grepping for `gccCross` reveals a lot of definitions and uses which may not all be related to the `stdenv` meaning, so I'm not sure what the fix is. Maybe just rename _all_ gccCross to ccCross?
+
+Simple test case:
+
+```
+[ambro@nixos:/etc/nixos/nixpkgs/pkgs/stdenv/linux]$ nix-build make-bootstrap-tools-crosspi.nix -A build -o ~/bootstrap-tools
+error: attribute ‘ccCross.libc’ missing, at "/etc/nixos/nixpkgs/pkgs/tools/misc/coreutils/default.nix":30:22
+(use ‘--show-trace’ to show detailed location information)
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/5944
