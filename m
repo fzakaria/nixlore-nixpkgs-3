@@ -1,15 +1,43 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "baccenfutter" <baccenfutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cross compilation regression due to CC and CXX being set
-Date: Sun, 25 Jan 2015 19:19:35 +0000
-Message-ID: <5949.c71387137@nixpkgs.nixlore.dev>
-In-Reply-To: <5949@nixpkgs.nixlore.dev>
-References: <5949@nixpkgs.nixlore.dev>
+Subject: Openldap service not starting with extraConfig options
+Date: Sun, 25 Jan 2015 19:37:39 +0000
+Message-ID: <5960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5949#issuecomment-71387137
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5960
+X-GitHub-Login: baccenfutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know much about cross-compilation in nix (that should probably change) but is it regularly tested as part of hydra builds? if not, it probably should be, to prevent things like this from happening again.
+There seems to be even more wrong with openldap as mentioned in #5955
+
+When I declare openldap as follows:
+
+```
+    services.openldap.extraConfig = ''
+      include ${pkgs.openldap}/etc/openldap/schema/core.schema
+      include ${pkgs.openldap}/etc/openldap/schema/cosine.schema
+      include ${pkgs.openldap}/etc/openldap/schema/nis.schema
+      include ${pkgs.openldap}/etc/openldap/schema/inetorgperson.schema
+      pidfile ${pkgs.openldap}/var/run/slapd.pid
+      argsfile ${pkgs.openldap}/var/run/slapd.args
+      database    bdb
+      suffix      "dc=domain,dc=tld"
+      rootdn      "cn=root,dc=domain,dc=tld"
+      rootpw      secret
+      directory   ${pkgs.openldap}/var/openldap-data
+      index       objectClass eq
+    '';
+```
+
+The service won't start due to:
+
+```
+/nix/store/2qv4s7jvnfm6rvanijf09bqd8c5h6d2n-slapd.conf: line 11: invalid path: Read-only file system
+```
+
+Shouldn't the slapd.conf be linked to /etc? It is not.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/5960
