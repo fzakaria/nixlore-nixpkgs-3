@@ -1,15 +1,29 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "victoredwardocallaghan" <victoredwardocallaghan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add documentation for nixpkgs.config settings
-Date: Sun, 25 Jan 2015 20:26:25 +0000
-Message-ID: <5953.closed.1422217585@nixpkgs.nixlore.dev>
-In-Reply-To: <5953@nixpkgs.nixlore.dev>
-References: <5953@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libraries/libbladeRF: Fix documentation build
+Date: Sun, 25 Jan 2015 20:29:14 +0000
+Message-ID: <5962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5953
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5962
+X-GitHub-Login: victoredwardocallaghan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Some of the documentation is built with pandoc using
+some custom bash script. We need to fixup the shebang
+for that script to correctly run. Other parts of the
+documentation is built using help2man and doxygen.
+
+We also make libtecla a dependency for interactive
+help support.
+
+There is an upstream bug that makes builds fail when
+pandoc is in PATH. Most importantly however, the
+man pages should now build and install correctly.
+
+Signed-off-by: Edward O'Callaghan eocallaghan@alterapraxis.com
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5962
+base-commit: 8408136da7bec07a17f8cf0760f9162df8041e4e
