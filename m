@@ -1,15 +1,15 @@
 From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Added haskell-web-routes-happstack, bump haskell-prelude.
-Date: Sun, 25 Jan 2015 21:40:08 +0000
-Message-ID: <5686.c71395073@nixpkgs.nixlore.dev>
-In-Reply-To: <5686@nixpkgs.nixlore.dev>
-References: <5686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] Add package: luakit
+Date: Sun, 25 Jan 2015 22:11:36 +0000
+Message-ID: <5805.c71396421@nixpkgs.nixlore.dev>
+In-Reply-To: <5805@nixpkgs.nixlore.dev>
+References: <5805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5686#issuecomment-71395073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5805#issuecomment-71396421
 X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti Are we still merging haskell package PRs for old haskell-packages since we have Haskell NG now?
+Ah, found it: https://github.com/bennofs/nixpkgs/commit/4830be369dff3265a4be942100dc9a58ece6b9d3
