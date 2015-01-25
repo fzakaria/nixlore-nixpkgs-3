@@ -1,23 +1,29 @@
-From: "tel" <tel@users.noreply.github.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: llvmGeneral links against the wrong llvm
-Date: Sun, 25 Jan 2015 01:05:41 +0000
-Message-ID: <5945@nixpkgs.nixlore.dev>
+Subject: Re: Cross compilation regression due to ccCross
+Date: Sun, 25 Jan 2015 01:09:54 +0000
+Message-ID: <5944.c71345587@nixpkgs.nixlore.dev>
+In-Reply-To: <5944@nixpkgs.nixlore.dev>
+References: <5944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5945
-X-GitHub-Login: tel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5944#issuecomment-71345587
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right now the most up-to-date released llvm-general package links against llvm-3.4, but as nixpkgs' default llvm is llvm-3.5 it can't build. Changing line [1641](https://github.com/NixOS/nixpkgs/blob/b96edd41a51491317e5522967b1d353dff57d2e5/pkgs/top-level/haskell-packages.nix#L1641) 
+This seems to fix the issue (through there are other problems with cross compiling):
 
 ```
--llvmGeneral = callPackage ../development/libraries/haskell/llvm-general { llvmConfig = pkgs.llvm; };
-+llvmGeneral = callPackage ../development/libraries/haskell/llvm-general { llvmConfig = pkgs.llvmPackages_34.llvm; };
+diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
+index 6d8ca55..1f0d728 100644
+--- a/pkgs/stdenv/adapters.nix
++++ b/pkgs/stdenv/adapters.nix
+@@ -114,6 +114,7 @@ rec {
+         };
+     } // {
+       inherit cross gccCross binutilsCross;
++      ccCross = gccCross;
+     };
+
 ```
-
-is all that's required to patch it until the llvm-general package catches up to llvm-3.5.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/5945
