@@ -1,8 +1,8 @@
 From: "skityl" <skityl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Updated version number
-Date: Mon, 26 Jan 2015 14:01:06 +0000
-Message-ID: <5989.closed.1422280866@nixpkgs.nixlore.dev>
+Date: Mon, 26 Jan 2015 14:02:10 +0000
+Message-ID: <5989.reopened.1422280930@nixpkgs.nixlore.dev>
 In-Reply-To: <5989@nixpkgs.nixlore.dev>
 References: <5989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
