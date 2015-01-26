@@ -1,15 +1,15 @@
-From: "gamb" <gamb@users.noreply.github.com>
+From: "matejc" <matejc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Postgis 2.1.4 support
-Date: Mon, 26 Jan 2015 09:08:48 +0000
-Message-ID: <5926.c71431331@nixpkgs.nixlore.dev>
-In-Reply-To: <5926@nixpkgs.nixlore.dev>
-References: <5926@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixui: update to 0.1.1
+Date: Mon, 26 Jan 2015 09:23:32 +0000
+Message-ID: <5983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5926#issuecomment-71431331
-X-GitHub-Login: gamb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5983
+X-GitHub-Login: matejc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, and for what its worth, I build postgis from your branch without error.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/5983
+base-commit: c1ce67561d7a0faf96c905b676f5c256bcb26719
