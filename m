@@ -1,20 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [ruby] Document new ruby infrastructure
-Date: Mon, 26 Jan 2015 10:02:33 +0000
-Message-ID: <5985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] Add package: luakit
+Date: Mon, 26 Jan 2015 10:34:28 +0000
+Message-ID: <5805.c71441501@nixpkgs.nixlore.dev>
+In-Reply-To: <5805@nixpkgs.nixlore.dev>
+References: <5805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5985
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5805#issuecomment-71441501
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixpkgs documentation is outdated: http://nixos.org/nixpkgs/manual/#ssec-language-ruby
-
-Announcement for new ruby infrastructure: http://lists.science.uu.nl/pipermail/nix-dev/2015-January/015780.html
-
-I have one question: how do we handle packages that depend on a single rubt lib? See 9a5b521
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/5985
+@bennofs Nice! Would you mind if I integrate this in my patch? I'd add a "Suggested-by:" tag in the commit message.
