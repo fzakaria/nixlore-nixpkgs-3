@@ -1,549 +1,305 @@
 From: "Thomas Strobel" <ts468@cam.ac.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] Update NixOS modules for XEN + necessary changes
-Date: Mon, 26 Jan 2015 23:45:09 +0000
-Message-ID: <5998.patch.029a23a5fea8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] Add target parameter to grub installation chain
+Date: Mon, 26 Jan 2015 23:45:10 +0000
+Message-ID: <5998.patch.6fd9dc35933e@nixpkgs.nixlore.dev>
 In-Reply-To: <5998@nixpkgs.nixlore.dev>
 References: <5998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5998/commits/029a23a5fea8afe0e05271f13c0f643ebfa8c39b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5998/commits/6fd9dc35933e824802b6e48f3b6d59a277f211fd
 X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix                 |   2 +-
- .../modules/system/boot/loader/grub/grub.nix  |  23 +-
- .../system/boot/loader/grub/install-grub.pl   |  17 +-
- nixos/modules/virtualisation/xen-dom0.nix     | 232 +++++++++++++-----
- .../virtualization/xen/default.nix            |  12 +-
- .../linux/kernel/common-config.nix            |  54 ++++
- pkgs/top-level/all-packages.nix               |  15 ++
- 7 files changed, 279 insertions(+), 76 deletions(-)
+ .../modules/system/boot/loader/grub/grub.nix  |  19 ++-
+ .../system/boot/loader/grub/install-grub.pl   | 117 ++++++++++++++++--
+ pkgs/tools/misc/grub/2.0x.nix                 |  13 ++
+ pkgs/top-level/perl-packages.nix              |   8 ++
+ 4 files changed, 142 insertions(+), 15 deletions(-)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 503dd87ad4d9..95b8945f05f1 100755
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -414,5 +414,5 @@
-   ./virtualisation/openvswitch.nix
-   ./virtualisation/parallels-guest.nix
-   ./virtualisation/virtualbox-guest.nix
--  #./virtualisation/xen-dom0.nix
-+  ./virtualisation/xen-dom0.nix
- ]
 diff --git a/nixos/modules/system/boot/loader/grub/grub.nix b/nixos/modules/system/boot/loader/grub/grub.nix
-index 3ea00e40c3b3..bb14a4e34986 100644
+index bb14a4e34986..70d386e51841 100644
 --- a/nixos/modules/system/boot/loader/grub/grub.nix
 +++ b/nixos/modules/system/boot/loader/grub/grub.nix
-@@ -6,8 +6,10 @@ let
+@@ -9,7 +9,7 @@ let
+   efi = config.boot.loader.efi;
  
-   cfg = config.boot.loader.grub;
- 
-+  efi = config.boot.loader.efi;
-+
    realGrub = if cfg.version == 1 then pkgs.grub
--    else pkgs.grub2.override { zfsSupport = cfg.zfsSupport; };
-+    else pkgs.grub2.override { zfsSupport = cfg.zfsSupport; efiSupport = cfg.efiSupport; };
+-    else pkgs.grub2.override { zfsSupport = cfg.zfsSupport; efiSupport = cfg.efiSupport; };
++    else pkgs.grub2.override { zfsSupport = cfg.zfsSupport; };
  
    grub =
      # Don't include GRUB if we're only generating a GRUB menu (e.g.,
-@@ -23,16 +25,17 @@ let
+@@ -18,13 +18,22 @@ let
+     then null
+     else realGrub;
+ 
++  grubEfi =
++    # EFI version of Grub v2
++    if (cfg.devices != ["nodev"]) && cfg.efiSupport && (cfg.version == 2)
++    then pkgs.grub2.override { zfsSupport = cfg.zfsSupport; efiSupport = cfg.efiSupport; }
++    else null;
++
+   f = x: if x == null then "" else "" + x;
+ 
+   grubConfig = pkgs.writeText "grub-config.xml" (builtins.toXML
+     { splashImage = f config.boot.loader.grub.splashImage;
        grub = f grub;
++      grubTarget = f grub.grubTarget;
        shell = "${pkgs.stdenv.shell}";
        fullVersion = (builtins.parseDrvName realGrub.name).version;
-+      inherit (efi) efiSysMountPoint canTouchEfiVariables;
++      grubEfi = f grubEfi;
++      grubTargetEfi = if cfg.efiSupport && (cfg.version == 2) then f grubEfi.grubTarget else "";
+       inherit (efi) efiSysMountPoint canTouchEfiVariables;
        inherit (cfg)
          version extraConfig extraPerEntryConfig extraEntries
-         extraEntriesBeforeNixOS extraPrepareConfig configurationLimit copyKernels timeout
--        default devices fsIdentifier;
--      path = (makeSearchPath "bin" [
-+        default devices fsIdentifier efiSupport;
-+      path = (makeSearchPath "bin" ([
+@@ -32,7 +41,7 @@ let
+         default devices fsIdentifier efiSupport;
+       path = (makeSearchPath "bin" ([
          pkgs.coreutils pkgs.gnused pkgs.gnugrep pkgs.findutils pkgs.diffutils pkgs.btrfsProgs
--        pkgs.utillinux
--      ]) + ":" + (makeSearchPath "sbin" [
-+        pkgs.utillinux ] ++ (if cfg.efiSupport then [pkgs.efibootmgr ] else [])) )
-+        + ":" + (makeSearchPath "sbin" [
+-        pkgs.utillinux ] ++ (if cfg.efiSupport then [pkgs.efibootmgr ] else [])) )
++        pkgs.utillinux ] ++ (if cfg.efiSupport && (cfg.version == 2) then [pkgs.efibootmgr ] else [])) )
+         + ":" + (makeSearchPath "sbin" [
          pkgs.mdadm pkgs.utillinux
--      ]);
-+        ]);
-     });
- 
- in
-@@ -234,6 +237,14 @@ in
+         ]);
+@@ -234,6 +243,8 @@ in
+         type = types.bool;
+         description = ''
+           Whether grub should be build against libzfs.
++          ZFS support is only available for GRUB v2.
++          This option is ignored for GRUB v1.
          '';
        };
  
-+      efiSupport = mkOption {
-+        default = false;
-+        type = types.bool;
-+        description = ''
-+          Whether grub should be build with EFI support.
-+        '';
-+      };
-+
-       enableCryptodisk = mkOption {
-         default = false;
+@@ -242,6 +253,8 @@ in
          type = types.bool;
+         description = ''
+           Whether grub should be build with EFI support.
++          EFI support is only available for GRUB v2.
++          This option is ignored for GRUB v1.
+         '';
+       };
+ 
+@@ -280,7 +293,7 @@ in
+         if cfg.devices == [] then
+           throw "You must set the option ‘boot.loader.grub.device’ to make the system bootable."
+         else
+-          "PERL5LIB=${makePerlPath (with pkgs.perlPackages; [ FileSlurp XMLLibXML XMLSAX ])} " +
++          "PERL5LIB=${makePerlPath (with pkgs.perlPackages; [ FileSlurp XMLLibXML XMLSAX ListCompare ])} " +
+           (if cfg.enableCryptodisk then "GRUB_ENABLE_CRYPTODISK=y " else "") +
+           "${pkgs.perl}/bin/perl ${./install-grub.pl} ${grubConfig}";
+ 
 diff --git a/nixos/modules/system/boot/loader/grub/install-grub.pl b/nixos/modules/system/boot/loader/grub/install-grub.pl
-index ffee0271e93b..c52a1285c6a4 100644
+index c52a1285c6a4..0e4e77c877f8 100644
 --- a/nixos/modules/system/boot/loader/grub/install-grub.pl
 +++ b/nixos/modules/system/boot/loader/grub/install-grub.pl
-@@ -50,6 +50,9 @@ my $copyKernels = get("copyKernels") eq "true";
+@@ -7,6 +7,7 @@ use File::Path;
+ use File::stat;
+ use File::Copy;
+ use File::Slurp;
++require List::Compare;
+ use POSIX;
+ use Cwd;
+ 
+@@ -39,6 +40,7 @@ sub runCommand {
+ 
+ my $grub = get("grub");
+ my $grubVersion = int(get("version"));
++my $grubTarget = get("grubTarget");
+ my $extraConfig = get("extraConfig");
+ my $extraPrepareConfig = get("extraPrepareConfig");
+ my $extraPerEntryConfig = get("extraPerEntryConfig");
+@@ -50,7 +52,8 @@ my $copyKernels = get("copyKernels") eq "true";
  my $timeout = int(get("timeout"));
  my $defaultEntry = int(get("default"));
  my $fsIdentifier = get("fsIdentifier");
-+my $efiSupport = get("efiSupport");
-+my $canTouchEfiVariables = get("canTouchEfiVariables");
-+my $efiSysMountPoint = get("efiSysMountPoint");
+-my $efiSupport = get("efiSupport");
++my $grubEfi = get("grubEfi");
++my $grubTargetEfi = get("grubTargetEfi");
+ my $canTouchEfiVariables = get("canTouchEfiVariables");
+ my $efiSysMountPoint = get("efiSysMountPoint");
  $ENV{'PATH'} = get("path");
+@@ -407,24 +410,114 @@ foreach my $fn (glob "/boot/kernels/*") {
+ }
  
- die "unsupported GRUB version\n" if $grubVersion != 1 && $grubVersion != 2;
-@@ -103,6 +106,8 @@ sub GetFs {
  
-         # Skip the read-only bind-mount on /nix/store.
-         next if $mountPoint eq "/nix/store" && (grep { $_ eq "rw" } @superOptions) && (grep { $_ eq "ro" } @mountOptions);
-+        # Skip mount point generated by systemd-efi-boot-generator?
-+        next if $fsType eq "autofs";
- 
-         # Ensure this matches the intended directory
-         next unless PathInMount($dir, $mountPoint);
-@@ -410,8 +415,16 @@ if (($ENV{'NIXOS_INSTALL_GRUB'} // "") eq "1" || get("fullVersion") ne $prevVers
+-# Install GRUB if the version changed from the last time we installed
+-# it.  FIXME: shouldn't we reinstall if ‘devices’ changed?
+-my $prevVersion = readFile("/boot/grub/version") // "";
+-if (($ENV{'NIXOS_INSTALL_GRUB'} // "") eq "1" || get("fullVersion") ne $prevVersion) {
++#
++# Install GRUB if the parameters changed from the last time we installed it.
++#
++
++struct(GrubState => {
++    version => '$',
++    efi => '$',
++    devices => '$',
++    efiMountPoint => '$',
++});
++sub readGrubState {
++    my $defaultGrubState = GrubState->new(version => "", efi => "", devices => "", efiMountPoint => "" );
++    open FILE, "</boot/grub/state" or return $defaultGrubState;
++    local $/ = "\n";
++    my $line;
++    $line = <FILE>;
++    my $version = chomp($line);
++    $line = <FILE>;
++    my $efi = chomp($line);
++    $line = <FILE>;
++    my @devices = chomp($line);
++    $line = <FILE>;
++    my $efiMountPoint = chomp($line);
++    close FILE;
++    my $grubState = GrubState->new(version => $version, efi => $efi, devices => @devices, efiMountPoint => $efiMountPoint );
++    return $grubState
++}
++
++sub getDeviceTargets {
++    my @devices = ();
+     foreach my $dev ($dom->findnodes('/expr/attrs/attr[@name = "devices"]/list/string/@value')) {
          $dev = $dev->findvalue(".") or die;
++        push(@devices, $dev);
++    }
++    return @devices;
++}
++
++# check whether to install GRUB EFI or not
++sub getEfiTarget {
++    if (($grub ne "") && ($grubEfi ne "")) {
++        # EFI can only be installed when target is set;
++        # A target is also required then for non-EFI grub
++        if (($grubTarget eq "") || ($grubTargetEfi eq "")) { die }
++        else { return "both" }
++    } elsif (($grub ne "") && ($grubEfi eq "")) {
++        # TODO: It would be safer to disallow non-EFI grub installation if no taget is given.
++        #       If no target is given, then grub auto-detects the target which can lead to errors.
++        #       E.g. it seems as if grub would auto-detect a EFI target based on the availability
++        #       of a EFI partition.
++        #       However, it seems as auto-detection is currently relied on for non-x86_64 and non-i386
++        #       architectures in NixOS. That would have to be fixed in the nixos modules first.
++        return "no"
++    } elsif (($grub eq "") && ($grubEfi ne "")) {
++        # EFI can only be installed when target is set;
++        if ($grubTargetEfi eq "") { die }
++        else {return "only" }
++    } else {
++        # at least one grub target has to be given
++        die
++    }
++}
++
++my @deviceTargets = getDeviceTargets();
++my $efiTarget = getEfiTarget();
++my $prevGrubState = readGrubState();
++my @prevDeviceTargets = split/:/, $prevGrubState->devices;
++
++my $devicesDiffer = scalar (List::Compare->new( '-u', '-a', \@deviceTargets, \@prevDeviceTargets)->get_symmetric_difference() );
++my $versionDiffer = (get("fullVersion") ne \$prevGrubState->version);
++my $efiDiffer = ($efiTarget ne \$prevGrubState->efi);
++my $efiMountPointDiffer = ($efiSysMountPoint ne \$prevGrubState->efiMountPoint);
++my $requireNewInstall = $devicesDiffer || $versionDiffer || $efiDiffer || (($ENV{'NIXOS_INSTALL_GRUB'} // "") eq "1");
++
++# install non-EFI GRUB
++if (($requireNewInstall != 0) && ($efiTarget eq "no" || $efiTarget eq "both")) {
++    foreach my $dev (@deviceTargets) {
          next if $dev eq "nodev";
          print STDERR "installing the GRUB $grubVersion boot loader on $dev...\n";
--        system("$grub/sbin/grub-install", "--recheck", Cwd::abs_path($dev)) == 0
--            or die "$0: installation of GRUB on $dev failed\n";
-+        if ($efiSupport eq "true" && $canTouchEfiVariables eq "true" ) {
-+            system("$grub/sbin/grub-install", "--recheck", "--efi-directory=$efiSysMountPoint", Cwd::abs_path($dev)) == 0
-+                or die "$0: installation of GRUB on $dev failed\n";
-+        } elsif ($efiSupport eq "true") {
-+            system("$grub/sbin/grub-install", "--recheck", "--efi-directory=$efiSysMountPoint", "--no-nvram", Cwd::abs_path($dev)) == 0
-+                or die "$0: installation of GRUB on $dev failed\n";
-+        } else {
+-        if ($efiSupport eq "true" && $canTouchEfiVariables eq "true" ) {
+-            system("$grub/sbin/grub-install", "--recheck", "--efi-directory=$efiSysMountPoint", Cwd::abs_path($dev)) == 0
+-                or die "$0: installation of GRUB on $dev failed\n";
+-        } elsif ($efiSupport eq "true") {
+-            system("$grub/sbin/grub-install", "--recheck", "--efi-directory=$efiSysMountPoint", "--no-nvram", Cwd::abs_path($dev)) == 0
++        if ($grubTarget eq "") {
 +            system("$grub/sbin/grub-install", "--recheck", Cwd::abs_path($dev)) == 0
-+                or die "$0: installation of GRUB on $dev failed\n";
-+        }
-     }
-     writeFile("/boot/grub/version", get("fullVersion"));
- }
-diff --git a/nixos/modules/virtualisation/xen-dom0.nix b/nixos/modules/virtualisation/xen-dom0.nix
-index 566059472c9f..53063a1c8b48 100644
---- a/nixos/modules/virtualisation/xen-dom0.nix
-+++ b/nixos/modules/virtualisation/xen-dom0.nix
-@@ -10,12 +10,12 @@ let
- 
-   xen = pkgs.xen;
- 
--  xendConfig = pkgs.writeText "xend-config.sxp"
--    ''
--      (loglevel DEBUG)
--      (network-script network-bridge)
--      (vif-script vif-bridge)
--    '';
-+ #xendConfig = pkgs.writeText "xend-config.sxp"
-+ #  ''
-+ #    (loglevel DEBUG)
-+ #    (network-script network-bridge)
-+ #    (vif-script vif-bridge)
-+ #  '';
- 
- in
- 
-@@ -58,6 +58,23 @@ in
-           '';
-       };
- 
-+    virtualisation.xen.storaged =
-+      mkOption {
-+        default = "${pkgs.xen}/bin/oxenstored";
-+        description =
-+          ''
-+            Xen storage daemon to use.
-+          '';
-+      };
-+
-+    virtualisation.xen.trace =
-+      mkOption {
-+        default = false;
-+        description =
-+          ''
-+            Enable Xen tracing.
-+          '';
-+      };
-   };
- 
- 
-@@ -67,14 +84,16 @@ in
- 
-     environment.systemPackages = [ xen ];
- 
--    # Domain 0 requires a pvops-enabled kernel.
--    boot.kernelPackages = pkgs.linuxPackages_3_2_xen;
-+    # Make sure Domain 0 gets the required configuration
-+    #boot.kernelPackages = pkgs.boot.kernelPackages.override { features={xen_dom0=true;}; };
- 
-     boot.kernelModules =
--      [ "xen_evtchn" "xen_gntdev" "xen_blkback" "xen_netback" "xen_pciback"
--        "blktap" "tun"
-+      [ "xen-evtchn" "xen-gntdev" "xen-gntalloc" "xen-blkback" "xen-netback"
-+        "xen-pciback" "evtchn" "gntdev" "netbk" "blkbk" "xen-scsibk"
-+        "usbbk" "pciback" "xen-acpi-processor" "blktap2" "tun"
-       ];
- 
-+
-     # The radeonfb kernel module causes the screen to go black as soon
-     # as it's loaded, so don't load it.
-     boot.blacklistedKernelModules = [ "radeonfb" ];
-@@ -102,68 +121,37 @@ in
-       ''
-         if [ -d /proc/xen ]; then
-             ${pkgs.sysvtools}/bin/mountpoint -q /proc/xen || \
--                ${pkgs.utillinux}/bin/mount -t xenfs none /proc/xen
-+                ${pkgs.utillinux}/bin/mount -t xenfs xenfs /proc/xen
-         fi
-       '';
- 
--    jobs.xend =
--      { description = "Xen Control Daemon";
--
--        startOn = "stopped udevtrigger";
--
--        path =
--          [ pkgs.bridge_utils pkgs.gawk pkgs.iproute pkgs.nettools
--            pkgs.utillinux pkgs.bash xen pkgs.pciutils pkgs.procps
--          ];
--
--        environment.XENCONSOLED_TRACE = "hv";
--
--        preStart =
--          ''
--            mkdir -p /var/log/xen/console -m 0700
--
--            ${xen}/sbin/xend start
--
--            # Wait until Xend is running.
--            for ((i = 0; i < 60; i++)); do echo "waiting for xend..."; ${xen}/sbin/xend status && break; done
--
--            ${xen}/sbin/xend status || exit 1
--          '';
--
--        postStop = "${xen}/sbin/xend stop";
--      };
--
--    jobs.xendomains =
--      { description = "Automatically starts, saves and restores Xen domains on startup/shutdown";
--
--        startOn = "started xend";
--
--        stopOn = "starting shutdown and stopping xend";
--
--        restartIfChanged = false;
--        
--        path = [ pkgs.xen ];
--
--        environment.XENDOM_CONFIG = "${xen}/etc/sysconfig/xendomains";
--
--        preStart =
--          ''
--            mkdir -p /var/lock/subsys -m 755
--            ${xen}/etc/init.d/xendomains start
--          '';
--
--        postStop = "${xen}/etc/init.d/xendomains stop";
--      };
-+    # Domain 0 requires a pvops-enabled kernel.
-+    system.requiredKernelConfig = with config.lib.kernelConfig;
-+      [ (isYes "XEN")
-+        (isYes "X86_IO_APIC")
-+        (isYes "ACPI")
-+        (isYes "ACPI_PROCFS")
-+        (isYes "XEN_DOM0")
-+        (isYes "PCI_XEN")
-+        (isYes "XEN_DEV_EVTCHN")
-+        (isYes "XENFS")
-+        (isYes "XEN_COMPAT_XENFS")
-+        (isYes "XEN_SYS_HYPERVISOR")
-+        (isYes "XEN_GNTDEV")
-+        (isYes "XEN_BACKEND")
-+        (isModule "XEN_NETDEV_BACKEND")
-+        (isModule "XEN_BLKDEV_BACKEND")
-+        (isModule "XEN_PCIDEV_BACKEND")
-+        (isYes "XEN_PRIVILEGED_GUEST")
-+        (isYes "XEN_BALLOON")
-+        (isYes "XEN_SCRUB_PAGES")
-+      ];
- 
--    # To prevent a race between dhcpcd and xend's bridge setup script
--    # (which renames eth* to peth* and recreates eth* as a virtual
--    # device), start dhcpcd after xend.
--    jobs.dhcpcd.startOn = mkOverride 50 "started xend";
- 
-     environment.etc =
--      [ { source = xendConfig;
--          target = "xen/xend-config.sxp";
--        }
-+      [ #{ source = xendConfig;
-+        #  target = "xen/xend-config.sxp";
-+        #}
-         { source = "${xen}/etc/xen/scripts";
-           target = "xen/scripts";
+                 or die "$0: installation of GRUB on $dev failed\n";
+         } else {
+-            system("$grub/sbin/grub-install", "--recheck", Cwd::abs_path($dev)) == 0
++            system("$grub/sbin/grub-install", "--recheck", "--target=$grubTarget", Cwd::abs_path($dev)) == 0
+                 or die "$0: installation of GRUB on $dev failed\n";
          }
-@@ -174,6 +162,118 @@ in
- 
-     services.udev.path = [ pkgs.bridge_utils pkgs.iproute ];
- 
-+
-+    systemd.services.xen-storage = {
-+      description = "Xen Storage Daemon";
-+      wantedBy = [ "multi-user.target" ];
-+      preStart = ''
-+        export XENSTORED_ROOTDIR="/var/lib/xenstored"
-+        rm -f "$XENSTORED_ROOTDIR"/tdb* &>/dev/null
-+
-+        mkdir -p /var/run/xen
-+        '';
-+      serviceConfig.ExecStart = ''
-+        ${cfg.storaged}${optionalString cfg.trace " -T /var/log/xen/xenstored-trace.log"} --no-fork --pid-file /var/run/xen/xenstored.pid
-+        '';
-+      postStart = ''
-+        local time=0
-+        local timeout=30
-+        # Wait for xenstored to actually come up, timing out after 30 seconds
-+        while [ $time -lt $timeout ] && ! `${pkgs.xen}/bin/xenstore-read -s / >/dev/null 2>&1` ; do
-+            time=$(($time+1))
-+            sleep 1
-+        done
-+
-+        # Exit if we timed out
-+        if ! [ $time -lt $timeout ] ; then
-+            echo "Could not start Xenstore Daemon"
-+            exit 1
-+        fi
-+
-+        ${pkgs.xen}/bin/xenstore-write "/local/domain/0/name" "Domain-0"
-+        ${pkgs.xen}/bin/xenstore-write "/local/domain/0/domid" 0
-+        '';
-+      postStop = ''
-+          rm -f /var/run/xen/xenstored.pid
-+        '';
-+    };
+     }
+-    writeFile("/boot/grub/version", get("fullVersion"));
++}
 +
 +
-+    systemd.services.xen-console = {
-+      description = "Xen Console Daemon";
-+      wantedBy = [ "multi-user.target" ];
-+      after = [ "xen-storage.service" ];
-+      preStart = ''
-+          mkdir -p /var/run/xen
-+        '';
-+      serviceConfig.ExecStart = ''
-+        ${cfg.storaged}${optionalString cfg.trace " --log=all"} --pid-file /var/run/xen/xenconsoled.pid
-+        '';
-+      serviceConfig.Type = "forking";
-+      serviceConfig.PIDFile = "/var/run/xen/xenconsoled.pid";
-+      postStop = ''
-+          rm -f /var/run/xen/xenconsoled.pid
-+        '';
-+    };
++# install EFI GRUB
++if (($requireNewInstall != 0) && ($efiTarget eq "only" || $efiTarget eq "both")) {
++    print STDERR "installing the GRUB $grubVersion EFI boot loader into $efiSysMountPoint...\n";
++    if ($canTouchEfiVariables eq "true") {
++        system("$grubEfi/sbin/grub-install", "--recheck", "--target=$grubTargetEfi", "--efi-directory=$efiSysMountPoint") == 0
++                or die "$0: installation of GRUB EFI into $efiSysMountPoint failed\n";
++    } else {
++        system("$grubEfi/sbin/grub-install", "--recheck", "--target=$grubTargetEfi", "--efi-directory=$efiSysMountPoint", "--no-nvram") == 0
++                or die "$0: installation of GRUB EFI into $efiSysMountPoint failed\n";
++    }
++}
 +
 +
-+    systemd.services.xen-qemu = {
-+      description = "Xen Qemu Daemon";
-+      wantedBy = [ "multi-user.target" ];
-+      after = [ "xen-console.service" ];
-+      preStart = ''
-+          mkdir -p /var/run/xen
-+        '';
-+      serviceConfig.ExecStart = ''
-+        ${pkgs.xen}/lib/xen/bin/qemu-system-i386 -xen-domid 0 -xen-attach -name dom0 -nographic -M xenpv \
-+           -monitor /dev/null -serial /dev/null -parallel /dev/null \
-+           -pidfile /var/run/xen/qemu-dom0.pid
-+        '';
-+      postStop = ''
-+          rm -f /var/run/xen/qemu-dom0.pid
-+        '';
-+    };
-+
-+
-+    systemd.services.xen-watchdog = {
-+      description = "Xen Watchdog Daemon";
-+      wantedBy = [ "multi-user.target" ];
-+      after = [ "xen-qemu.service" ];
-+      preStart = ''
-+          mkdir -p /var/run/xen
-+        '';
-+      serviceConfig.ExecStart = ''
-+        ${pkgs.xen}/bin/xenwatchdogd 30 15
-+        echo $! > /var/run/xen/xenwatchdogd.pid
-+      '';
-+      serviceConfig.Type = "forking";
-+      serviceConfig.PIDFile = "rm -f /var/run/xen/xenwatchdogd.pid";
-+      serviceConfig.Restart = "always";
-+      postStop = ''
-+          rm -f /var/run/xen/xenwatchdogd.pid
-+        '';
-+    };
-+
-+
-+    systemd.services.xen-domains = {
-+      description = "Automatically starts, saves and restores Xen domains on startup/shutdown";
-+      wantedBy = [ "multi-user.target" ];
-+      after = [ "xen-qemu.service" ];
-+      ## To prevent a race between dhcpcd and xend's bridge setup script
-+      ## (which renames eth* to peth* and recreates eth* as a virtual
-+      ## device), start dhcpcd after xend.
-+      #before = [ "dhcpd.service" ];
-+      restartIfChanged = false;
-+      serviceConfig.RemainAfterExit = "yes";
-+      path = [ pkgs.xen ];
-+      environment.XENDOM_CONFIG = "${pkgs.xen}/etc/sysconfig/xendomains";
-+      preStart = ''
-+          mkdir -p /var/lock/subsys -m 755
-+          ${pkgs.xen}/etc/init.d/xendomains start
-+        '';
-+      postStop = "${pkgs.xen}/etc/init.d/xendomains stop";
-+    };
-+
-   };
- 
++# update GRUB state file
++if ($requireNewInstall != 0) {
++    open FILE, ">/boot/grub/state" or die "cannot create /boot/grub/state: $!\n";
++    print get("fullVersion"), "\n" or die;
++    print FILE $efiTarget, "\n" or die;
++    print FILE join( ":", @deviceTargets ), "\n" or die;
++    print FILE $efiSysMountPoint, "\n" or die;
++    close FILE or die;
  }
-diff --git a/pkgs/applications/virtualization/xen/default.nix b/pkgs/applications/virtualization/xen/default.nix
-index 5b0a2845e9c3..a65e04c08121 100644
---- a/pkgs/applications/virtualization/xen/default.nix
-+++ b/pkgs/applications/virtualization/xen/default.nix
-@@ -136,6 +136,12 @@ stdenv.mkDerivation {
-       substituteInPlace tools/ioemu-qemu-xen/xen-hooks.mak \
-         --replace /usr/include/pci ${pciutils}/include/pci
+diff --git a/pkgs/tools/misc/grub/2.0x.nix b/pkgs/tools/misc/grub/2.0x.nix
+index 1dbdfff7448d..0f2f9fc7bf38 100644
+--- a/pkgs/tools/misc/grub/2.0x.nix
++++ b/pkgs/tools/misc/grub/2.0x.nix
+@@ -7,12 +7,18 @@
  
-+      substituteInPlace tools/hotplug/Linux/xen-backend.rules \
-+        --replace /etc/xen/scripts $out/etc/xen/scripts
+ with stdenv.lib;
+ let
++  pcSystems = {
++    "i686-linux".target = "i386";
++    "x86_64-linux".target = "i386";
++  };
 +
-+      # blktap is not provided by xen, but by xapi
-+      sed -i '/blktap/d' tools/hotplug/Linux/xen-backend.rules
-+
-       # Work around a bug in our GCC wrapper: `gcc -MF foo -v' doesn't
-       # print the GCC version number properly.
-       substituteInPlace xen/Makefile \
-@@ -157,6 +163,8 @@ stdenv.mkDerivation {
-       # overriden at runtime.
-       substituteInPlace tools/hotplug/Linux/init.d/xendomains \
-         --replace 'XENDOM_CONFIG=/etc/sysconfig/xendomains' "" \
-+        --replace 'XENDOM_CONFIG=/etc/default/xendomains' "" \
-+        --replace /etc/xen/scripts/hotplugpath.sh $out/etc/xen/scripts/hotplugpath.sh \
-         --replace /bin/ls ls
- 
-       # Xen's tools and firmares need various git repositories that it
-@@ -192,9 +200,11 @@ stdenv.mkDerivation {
-       mkdir -p $out
-       cp -prvd dist/install/nix/store/*/* $out/
-       cp -prvd dist/install/boot $out/boot
--      cp -prvd dist/install/etc $out/etc
-+      cp -prvd dist/install/etc $out
-       cp -dR docs/man1 docs/man5 $out/share/man/
-       wrapPythonPrograms
-+      substituteInPlace $out/etc/xen/scripts/hotplugpath.sh \
-+        --replace SBINDIR=\"$out/sbin\" SBINDIR=\"$out/bin\"
-     ''; # */
- 
-   meta = {
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index ef061459191e..25bd30a98f50 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -317,6 +317,60 @@ with stdenv.lib;
-   ''}
-   XEN? y
-   XEN_DOM0? y
-+  ${optionalString ("xen_dom0" ? features && features.xen_dom0 ) ''
-+    X86_IO_APIC y
-+    ACPI y
-+    ACPI_PROCFS y
-+    PCI_XEN y
-+    XEN_DEV_EVTCHN y
-+    XENFS y
-+    XEN_COMPAT_XENFS y
-+    XEN_SYS_HYPERVISOR y
-+    XEN_GNTDEV y
-+    XEN_BACKEND y
-+    XEN_NETDEV_BACKEND y
-+    XEN_BLKDEV_BACKEND y
-+    XEN_PCIDEV_BACKEND y
-+    XEN_PRIVILEGED_GUEST y
-+    XEN_BALLOON y
-+    XEN_SCRUB_PAGES y
-+    X86_64_XEN y
-+    X86_XEN_MCE y
-+    XEN_PCIDEV_FRONTEND y
-+    NETXEN_NIC y
-+    TCG_XEN y
-+    XEN_INTERFACE_VERSION 0x00030207
-+    XEN_PRIVCMD y
-+    XEN_XENBUS_DEV y
-+    XEN_NETDEV_ACCEL_SFC_UTIL y
-+    XEN_BLKDEV_TAP y
-+    XEN_BLKDEV_TAP2 y
-+    XEN_BLKBACK_PAGEMAP y
-+    XEN_NETDEV_TX_SHIFT 10
-+    XEN_NETDEV_ACCEL_SFC_BACKEND y
-+    XEN_NETDEV_LOOPBACK y
-+    XEN_PCIDEV_BACKEND_VPCI y
-+    XEN_TPMDEV_BACKEND y
-+    XEN_SCSI_BACKEND y
-+    XEN_USB_BACKEND y
-+    XEN_BLKDEV_FRONTEND y
-+    XEN_NETDEV_FRONTEND y
-+    XEN_NETDEV_ACCEL_SFC_FRONTEND y
-+    XEN_SCSI_FRONTEND y
-+    XEN_USB_FRONTEND y
-+    XEN_GRANT_DEV y
-+    XEN_FRAMEBUFFER y
-+    XEN_KEYBOARD y
-+    XEN_SYSFS y
-+    XEN_NR_GUEST_DEVICES 2048
-+    XEN_COMPAT_030300_AND_LATER y
-+    XEN_COMPAT 0x030300
-+    XEN_VCPU_INFO_PLACEMENT y
-+    XEN_SMPBOOT y
-+    XEN_DEVMEM y
-+  ''}
-+
-+
-   KSM y
-   ${optionalString (!stdenv.is64bit) ''
-     HIGHMEM64G? y # We need 64 GB (PAE) support for Xen guest support.
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 383b5c3f171e..464bb7d4f8ef 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8396,6 +8396,20 @@ let
-       ];
+   efiSystems = {
+     "i686-linux".target = "i386";
+     "x86_64-linux".target = "x86_64";
    };
  
-+  linux_3_18_xen = makeOverridable (import ../os-specific/linux/kernel/linux-3.18.nix) {
-+    inherit fetchurl stdenv perl buildLinux;
-+    kernelPatches = lib.optionals ((platform.kernelArch or null) == "mips")
-+      [ kernelPatches.mips_fpureg_emu
-+        kernelPatches.mips_fpu_sigill
-+        kernelPatches.mips_ext3_n32
-+      ];
-+    features = {
-+      xen = true;
-+      xenDom0 = true;
-+      xenDomU = false;
+   canEfi = any (system: stdenv.system == system) (mapAttrsToList (name: _: name) efiSystems);
++  inPCSystems = any (system: stdenv.system == system) (mapAttrsToList (name: _: name) pcSystems);
+ 
+   prefix = "grub${if efiSupport then "-efi" else ""}${optionalString zfsSupport "-zfs"}";
+ 
+@@ -82,6 +88,13 @@ stdenv.mkDerivation rec {
+   configureFlags = optional zfsSupport "--enable-libzfs"
+     ++ optionals efiSupport [ "--with-platform=efi" "--target=${efiSystems.${stdenv.system}.target}" "--program-prefix=" ];
+ 
++  # save target that grub is compiled for
++  grubTarget = if efiSupport
++               then "${efiSystems.${stdenv.system}.target}-efi"
++               else if inPCSystems
++                    then "${pcSystems.${stdenv.system}.target}-pc"
++                    else "";
++
+   doCheck = false;
+   enableParallelBuilding = true;
+ 
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 801f105952f6..72d5e42c63ac 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -227,6 +227,14 @@ let self = _self // overrides; _self = with self; {
+     };
+   };
+ 
++  ListCompare = buildPerlPackage {
++    name = "List-Compare-1.18";
++    src = fetchurl {
++      url = mirro://cpan/authors/id/J/JK/JKEENAN/List-Compare-0.39.tar.gz;
++      sha256 = "1v4gn176faanzf1kr9axdp1220da7nkvz0d66mnk34nd0skjjxcl";
 +    };
 +  };
 +
-   linux_testing = makeOverridable (import ../os-specific/linux/kernel/linux-testing.nix) {
-     inherit fetchurl stdenv perl buildLinux;
-     kernelPatches = lib.optionals ((platform.kernelArch or null) == "mips")
-@@ -8549,6 +8563,7 @@ let
-   linuxPackages_3_14 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_3_14 linuxPackages_3_14);
-   linuxPackages_3_17 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_3_17 linuxPackages_3_17);
-   linuxPackages_3_18 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_3_18 linuxPackages_3_18);
-+  linuxPackages_3_18_xen = recurseIntoAttrs (linuxPackagesFor pkgs.linux_3_18_xen linuxPackages_3_18_xen);
-   linuxPackages_testing = recurseIntoAttrs (linuxPackagesFor pkgs.linux_testing linuxPackages_testing);
- 
-   # grsecurity flavors
+   ArchiveCpio = buildPerlPackage {
+     name = "Archive-Cpio-0.09";
+     src = fetchurl {
