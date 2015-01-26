@@ -1,15 +1,15 @@
-From: "bennofs" <bennofs@users.noreply.github.com>
+From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] Add package: luakit
-Date: Mon, 26 Jan 2015 12:22:24 +0000
-Message-ID: <5805.c71452960@nixpkgs.nixlore.dev>
-In-Reply-To: <5805@nixpkgs.nixlore.dev>
-References: <5805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swftools: 0.8.1 -> 0.9.2
+Date: Mon, 26 Jan 2015 12:26:34 +0000
+Message-ID: <5987.merged.1422275194@nixpkgs.nixlore.dev>
+In-Reply-To: <5987@nixpkgs.nixlore.dev>
+References: <5987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5805#issuecomment-71452960
-X-GitHub-Login: bennofs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5987
+X-GitHub-Login: cillianderoiste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not at all, feel free to use it in any way you wish, that's why I posted it in the first place.
+Merged into master as b6c1d73aece7927f8eb551501f271f78a03a82ee.
