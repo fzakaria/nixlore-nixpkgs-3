@@ -1,15 +1,15 @@
 From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Openldap service not starting with extraConfig options
+Subject: Re: [PATCH 0/1] openldap: add dataDir, use cfg.user and cfg.group to run slapd
 Date: Mon, 26 Jan 2015 09:33:57 +0000
-Message-ID: <5960.closed.1422264837@nixpkgs.nixlore.dev>
-In-Reply-To: <5960@nixpkgs.nixlore.dev>
-References: <5960@nixpkgs.nixlore.dev>
+Message-ID: <5982.merged.1422264837@nixpkgs.nixlore.dev>
+In-Reply-To: <5982@nixpkgs.nixlore.dev>
+References: <5982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5982
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 9df1bdefef09000c797f514feeb750321dba6dbc.
