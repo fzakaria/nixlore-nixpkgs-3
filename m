@@ -1,15 +1,15 @@
-From: "matejc" <matejc@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] default applications for xserver specified by mime types
-Date: Mon, 26 Jan 2015 06:23:35 +0000
-Message-ID: <5966.c71418875@nixpkgs.nixlore.dev>
-In-Reply-To: <5966@nixpkgs.nixlore.dev>
-References: <5966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper: Fix for cross-compiling
+Date: Mon, 26 Jan 2015 06:58:58 +0000
+Message-ID: <5977.c71420821@nixpkgs.nixlore.dev>
+In-Reply-To: <5977@nixpkgs.nixlore.dev>
+References: <5977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5966#issuecomment-71418875
-X-GitHub-Login: matejc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5977#issuecomment-71420821
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please do try it out in your desktop environment.
+Isn't it weird to have these two scripts depend on each other? Wouldn't it be better to make sure the cross script runs later and moves CC to BUILD_CC etc? Or would that be more error people?
