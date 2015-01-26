@@ -1,15 +1,15 @@
-From: "robberer" <robberer@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Openldap service not starting with extraConfig options
-Date: Mon, 26 Jan 2015 07:52:36 +0000
-Message-ID: <5960.c71424247@nixpkgs.nixlore.dev>
-In-Reply-To: <5960@nixpkgs.nixlore.dev>
-References: <5960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] Updated chromium-browser versions
+Date: Mon, 26 Jan 2015 08:09:43 +0000
+Message-ID: <5717.closed.1422259783@nixpkgs.nixlore.dev>
+In-Reply-To: <5717@nixpkgs.nixlore.dev>
+References: <5717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5960#issuecomment-71424247
-X-GitHub-Login: robberer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5717
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, looking at the module I would suggest using `directory /var/db/openldap`. This directory is automatically created by systemd service and gets the right permissions.
+Closed without merging.
