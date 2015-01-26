@@ -1,305 +1,240 @@
 From: "Thomas Strobel" <ts468@cam.ac.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] Add target parameter to grub installation chain
-Date: Mon, 26 Jan 2015 23:45:10 +0000
-Message-ID: <5998.patch.6fd9dc35933e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] Update QEMU Nixos Virtual Machine
+Date: Mon, 26 Jan 2015 23:45:11 +0000
+Message-ID: <5998.patch.9b85177ffd60@nixpkgs.nixlore.dev>
 In-Reply-To: <5998@nixpkgs.nixlore.dev>
 References: <5998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5998/commits/6fd9dc35933e824802b6e48f3b6d59a277f211fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5998/commits/9b85177ffd60fbc14318f38b90b11ed97c22d3f9
 X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The Nixos Qemu VM that are used for VM tests can now start without
+boot menu even when using a bootloader.
+The Nixos Qemu VM with bootloader can emulate a EFI boot now.
 ---
- .../modules/system/boot/loader/grub/grub.nix  |  19 ++-
- .../system/boot/loader/grub/install-grub.pl   | 117 ++++++++++++++++--
- pkgs/tools/misc/grub/2.0x.nix                 |  13 ++
- pkgs/top-level/perl-packages.nix              |   8 ++
- 4 files changed, 142 insertions(+), 15 deletions(-)
+ nixos/modules/virtualisation/qemu-vm.nix      | 84 +++++++++++++++----
+ .../virtualization/OVMF/default.nix           | 30 ++++++-
+ pkgs/top-level/all-packages.nix               |  6 +-
+ 3 files changed, 98 insertions(+), 22 deletions(-)
 
-diff --git a/nixos/modules/system/boot/loader/grub/grub.nix b/nixos/modules/system/boot/loader/grub/grub.nix
-index bb14a4e34986..70d386e51841 100644
---- a/nixos/modules/system/boot/loader/grub/grub.nix
-+++ b/nixos/modules/system/boot/loader/grub/grub.nix
-@@ -9,7 +9,7 @@ let
-   efi = config.boot.loader.efi;
+diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+index 33c64cc890e0..3a588bc181e6 100644
+--- a/nixos/modules/virtualisation/qemu-vm.nix
++++ b/nixos/modules/virtualisation/qemu-vm.nix
+@@ -43,6 +43,20 @@ let
+       cd $TMPDIR
+       mkdir -p $TMPDIR/xchg
  
-   realGrub = if cfg.version == 1 then pkgs.grub
--    else pkgs.grub2.override { zfsSupport = cfg.zfsSupport; efiSupport = cfg.efiSupport; };
-+    else pkgs.grub2.override { zfsSupport = cfg.zfsSupport; };
- 
-   grub =
-     # Don't include GRUB if we're only generating a GRUB menu (e.g.,
-@@ -18,13 +18,22 @@ let
-     then null
-     else realGrub;
- 
-+  grubEfi =
-+    # EFI version of Grub v2
-+    if (cfg.devices != ["nodev"]) && cfg.efiSupport && (cfg.version == 2)
-+    then pkgs.grub2.override { zfsSupport = cfg.zfsSupport; efiSupport = cfg.efiSupport; }
-+    else null;
++      ${if cfg.useBootLoader then ''
++        # Create a writable copy/snapshot of the boot disk
++        # A writable boot disk can be booted from automatically
++        ${pkgs.qemu_kvm}/bin/qemu-img create -f qcow2 -b ${bootDisk}/disk.img $TMPDIR/disk.img || exit 1
 +
-   f = x: if x == null then "" else "" + x;
- 
-   grubConfig = pkgs.writeText "grub-config.xml" (builtins.toXML
-     { splashImage = f config.boot.loader.grub.splashImage;
-       grub = f grub;
-+      grubTarget = f grub.grubTarget;
-       shell = "${pkgs.stdenv.shell}";
-       fullVersion = (builtins.parseDrvName realGrub.name).version;
-+      grubEfi = f grubEfi;
-+      grubTargetEfi = if cfg.efiSupport && (cfg.version == 2) then f grubEfi.grubTarget else "";
-       inherit (efi) efiSysMountPoint canTouchEfiVariables;
-       inherit (cfg)
-         version extraConfig extraPerEntryConfig extraEntries
-@@ -32,7 +41,7 @@ let
-         default devices fsIdentifier efiSupport;
-       path = (makeSearchPath "bin" ([
-         pkgs.coreutils pkgs.gnused pkgs.gnugrep pkgs.findutils pkgs.diffutils pkgs.btrfsProgs
--        pkgs.utillinux ] ++ (if cfg.efiSupport then [pkgs.efibootmgr ] else [])) )
-+        pkgs.utillinux ] ++ (if cfg.efiSupport && (cfg.version == 2) then [pkgs.efibootmgr ] else [])) )
-         + ":" + (makeSearchPath "sbin" [
-         pkgs.mdadm pkgs.utillinux
-         ]);
-@@ -234,6 +243,8 @@ in
-         type = types.bool;
-         description = ''
-           Whether grub should be build against libzfs.
-+          ZFS support is only available for GRUB v2.
-+          This option is ignored for GRUB v1.
-         '';
-       };
- 
-@@ -242,6 +253,8 @@ in
-         type = types.bool;
-         description = ''
-           Whether grub should be build with EFI support.
-+          EFI support is only available for GRUB v2.
-+          This option is ignored for GRUB v1.
-         '';
-       };
- 
-@@ -280,7 +293,7 @@ in
-         if cfg.devices == [] then
-           throw "You must set the option ‘boot.loader.grub.device’ to make the system bootable."
-         else
--          "PERL5LIB=${makePerlPath (with pkgs.perlPackages; [ FileSlurp XMLLibXML XMLSAX ])} " +
-+          "PERL5LIB=${makePerlPath (with pkgs.perlPackages; [ FileSlurp XMLLibXML XMLSAX ListCompare ])} " +
-           (if cfg.enableCryptodisk then "GRUB_ENABLE_CRYPTODISK=y " else "") +
-           "${pkgs.perl}/bin/perl ${./install-grub.pl} ${grubConfig}";
- 
-diff --git a/nixos/modules/system/boot/loader/grub/install-grub.pl b/nixos/modules/system/boot/loader/grub/install-grub.pl
-index c52a1285c6a4..0e4e77c877f8 100644
---- a/nixos/modules/system/boot/loader/grub/install-grub.pl
-+++ b/nixos/modules/system/boot/loader/grub/install-grub.pl
-@@ -7,6 +7,7 @@ use File::Path;
- use File::stat;
- use File::Copy;
- use File::Slurp;
-+require List::Compare;
- use POSIX;
- use Cwd;
- 
-@@ -39,6 +40,7 @@ sub runCommand {
- 
- my $grub = get("grub");
- my $grubVersion = int(get("version"));
-+my $grubTarget = get("grubTarget");
- my $extraConfig = get("extraConfig");
- my $extraPrepareConfig = get("extraPrepareConfig");
- my $extraPerEntryConfig = get("extraPerEntryConfig");
-@@ -50,7 +52,8 @@ my $copyKernels = get("copyKernels") eq "true";
- my $timeout = int(get("timeout"));
- my $defaultEntry = int(get("default"));
- my $fsIdentifier = get("fsIdentifier");
--my $efiSupport = get("efiSupport");
-+my $grubEfi = get("grubEfi");
-+my $grubTargetEfi = get("grubTargetEfi");
- my $canTouchEfiVariables = get("canTouchEfiVariables");
- my $efiSysMountPoint = get("efiSysMountPoint");
- $ENV{'PATH'} = get("path");
-@@ -407,24 +410,114 @@ foreach my $fn (glob "/boot/kernels/*") {
- }
- 
- 
--# Install GRUB if the version changed from the last time we installed
--# it.  FIXME: shouldn't we reinstall if ‘devices’ changed?
--my $prevVersion = readFile("/boot/grub/version") // "";
--if (($ENV{'NIXOS_INSTALL_GRUB'} // "") eq "1" || get("fullVersion") ne $prevVersion) {
-+#
-+# Install GRUB if the parameters changed from the last time we installed it.
-+#
++        ${if cfg.useEFIBoot then ''
++          # VM needs a writable flash BIOS
++          cp ${bootDisk}/bios.bin $TMPDIR || exit 1
++          chmod 0644 $TMPDIR/bios.bin || exit 1
++        '' else ''
++        ''}
++      '' else ''
++      ''}
 +
-+struct(GrubState => {
-+    version => '$',
-+    efi => '$',
-+    devices => '$',
-+    efiMountPoint => '$',
-+});
-+sub readGrubState {
-+    my $defaultGrubState = GrubState->new(version => "", efi => "", devices => "", efiMountPoint => "" );
-+    open FILE, "</boot/grub/state" or return $defaultGrubState;
-+    local $/ = "\n";
-+    my $line;
-+    $line = <FILE>;
-+    my $version = chomp($line);
-+    $line = <FILE>;
-+    my $efi = chomp($line);
-+    $line = <FILE>;
-+    my @devices = chomp($line);
-+    $line = <FILE>;
-+    my $efiMountPoint = chomp($line);
-+    close FILE;
-+    my $grubState = GrubState->new(version => $version, efi => $efi, devices => @devices, efiMountPoint => $efiMountPoint );
-+    return $grubState
-+}
-+
-+sub getDeviceTargets {
-+    my @devices = ();
-     foreach my $dev ($dom->findnodes('/expr/attrs/attr[@name = "devices"]/list/string/@value')) {
-         $dev = $dev->findvalue(".") or die;
-+        push(@devices, $dev);
-+    }
-+    return @devices;
-+}
-+
-+# check whether to install GRUB EFI or not
-+sub getEfiTarget {
-+    if (($grub ne "") && ($grubEfi ne "")) {
-+        # EFI can only be installed when target is set;
-+        # A target is also required then for non-EFI grub
-+        if (($grubTarget eq "") || ($grubTargetEfi eq "")) { die }
-+        else { return "both" }
-+    } elsif (($grub ne "") && ($grubEfi eq "")) {
-+        # TODO: It would be safer to disallow non-EFI grub installation if no taget is given.
-+        #       If no target is given, then grub auto-detects the target which can lead to errors.
-+        #       E.g. it seems as if grub would auto-detect a EFI target based on the availability
-+        #       of a EFI partition.
-+        #       However, it seems as auto-detection is currently relied on for non-x86_64 and non-i386
-+        #       architectures in NixOS. That would have to be fixed in the nixos modules first.
-+        return "no"
-+    } elsif (($grub eq "") && ($grubEfi ne "")) {
-+        # EFI can only be installed when target is set;
-+        if ($grubTargetEfi eq "") { die }
-+        else {return "only" }
-+    } else {
-+        # at least one grub target has to be given
-+        die
-+    }
-+}
-+
-+my @deviceTargets = getDeviceTargets();
-+my $efiTarget = getEfiTarget();
-+my $prevGrubState = readGrubState();
-+my @prevDeviceTargets = split/:/, $prevGrubState->devices;
-+
-+my $devicesDiffer = scalar (List::Compare->new( '-u', '-a', \@deviceTargets, \@prevDeviceTargets)->get_symmetric_difference() );
-+my $versionDiffer = (get("fullVersion") ne \$prevGrubState->version);
-+my $efiDiffer = ($efiTarget ne \$prevGrubState->efi);
-+my $efiMountPointDiffer = ($efiSysMountPoint ne \$prevGrubState->efiMountPoint);
-+my $requireNewInstall = $devicesDiffer || $versionDiffer || $efiDiffer || (($ENV{'NIXOS_INSTALL_GRUB'} // "") eq "1");
-+
-+# install non-EFI GRUB
-+if (($requireNewInstall != 0) && ($efiTarget eq "no" || $efiTarget eq "both")) {
-+    foreach my $dev (@deviceTargets) {
-         next if $dev eq "nodev";
-         print STDERR "installing the GRUB $grubVersion boot loader on $dev...\n";
--        if ($efiSupport eq "true" && $canTouchEfiVariables eq "true" ) {
--            system("$grub/sbin/grub-install", "--recheck", "--efi-directory=$efiSysMountPoint", Cwd::abs_path($dev)) == 0
--                or die "$0: installation of GRUB on $dev failed\n";
--        } elsif ($efiSupport eq "true") {
--            system("$grub/sbin/grub-install", "--recheck", "--efi-directory=$efiSysMountPoint", "--no-nvram", Cwd::abs_path($dev)) == 0
-+        if ($grubTarget eq "") {
-+            system("$grub/sbin/grub-install", "--recheck", Cwd::abs_path($dev)) == 0
-                 or die "$0: installation of GRUB on $dev failed\n";
-         } else {
--            system("$grub/sbin/grub-install", "--recheck", Cwd::abs_path($dev)) == 0
-+            system("$grub/sbin/grub-install", "--recheck", "--target=$grubTarget", Cwd::abs_path($dev)) == 0
-                 or die "$0: installation of GRUB on $dev failed\n";
+       idx=2
+       extraDisks=""
+       ${flip concatMapStrings cfg.emptyDiskImages (size: ''
+@@ -52,7 +66,6 @@ let
+       '')}
+ 
+       # Start QEMU.
+-      # "-boot menu=on" is there, because I don't know how to make qemu boot from 2nd hd.
+       exec ${pkgs.qemu_kvm}/bin/qemu-kvm \
+           -name ${vmName} \
+           -m ${toString config.virtualisation.memorySize} \
+@@ -63,8 +76,11 @@ let
+           -virtfs local,path=''${SHARED_DIR:-$TMPDIR/xchg},security_model=none,mount_tag=shared \
+           ${if cfg.useBootLoader then ''
+             -drive index=0,id=drive1,file=$NIX_DISK_IMAGE,if=virtio,cache=writeback,werror=report \
+-            -drive index=1,id=drive2,file=${bootDisk}/disk.img,if=virtio,readonly \
+-            -boot menu=on \
++            -drive index=1,id=drive2,file=$TMPDIR/disk.img,media=disk \
++            ${if cfg.useEFIBoot then ''
++              -pflash $TMPDIR/bios.bin \
++            '' else ''
++            ''}
+           '' else ''
+             -drive file=$NIX_DISK_IMAGE,if=virtio,cache=writeback,werror=report \
+             -kernel ${config.system.build.toplevel}/kernel \
+@@ -74,7 +90,8 @@ let
+           $extraDisks \
+           ${qemuGraphics} \
+           ${toString config.virtualisation.qemu.options} \
+-          $QEMU_OPTS
++          $QEMU_OPTS \
++          $@
+     '';
+ 
+ 
+@@ -98,23 +115,44 @@ let
+             ''
+               mkdir $out
+               diskImage=$out/disk.img
+-              ${pkgs.qemu_kvm}/bin/qemu-img create -f qcow2 $diskImage "32M"
++              bootFlash=$out/bios.bin
++              ${pkgs.qemu_kvm}/bin/qemu-img create -f qcow2 $diskImage "40M"
++              ${if cfg.useEFIBoot then ''
++                cp ${pkgs.OVMF-CSM}/FV/OVMF.fd $bootFlash
++                chmod 0644 $bootFlash
++              '' else ''
++              ''}
+             '';
+           buildInputs = [ pkgs.utillinux ];
++          QEMU_OPTS = if cfg.useEFIBoot
++                      then "-pflash $out/bios.bin -nographic -serial pty"
++                      else "-nographic -serial pty";
          }
-     }
--    writeFile("/boot/grub/version", get("fullVersion"));
-+}
+         ''
+-          # Create a single /boot partition.
+-          ${pkgs.parted}/sbin/parted /dev/vda mklabel msdos
+-          ${pkgs.parted}/sbin/parted /dev/vda -- mkpart primary ext2 1M -1s
+-          . /sys/class/block/vda1/uevent
+-          mknod /dev/vda1 b $MAJOR $MINOR
++          # Create a /boot EFI partition with 40M
++          ${pkgs.gptfdisk}/sbin/sgdisk -G /dev/vda
++          ${pkgs.gptfdisk}/sbin/sgdisk -a 1 -n 1:34:2047 -c 1:"BIOS Boot Partition" -t 1:ef02 /dev/vda
++          ${pkgs.gptfdisk}/sbin/sgdisk -a 512 -N 2 -c 2:"EFI System" -t 2:ef00 /dev/vda
++          ${pkgs.gptfdisk}/sbin/sgdisk -A 1:set:1 /dev/vda
++          ${pkgs.gptfdisk}/sbin/sgdisk -A 2:set:2 /dev/vda
++          ${pkgs.gptfdisk}/sbin/sgdisk -h 2 /dev/vda
++          ${pkgs.gptfdisk}/sbin/sgdisk -C /dev/vda
++          ${pkgs.utillinux}/bin/sfdisk /dev/vda -A 2
++          . /sys/class/block/vda2/uevent
++          mknod /dev/vda2 b $MAJOR $MINOR
+           . /sys/class/block/vda/uevent
+-          ${pkgs.e2fsprogs}/sbin/mkfs.ext4 -L boot /dev/vda1
+-          ${pkgs.e2fsprogs}/sbin/tune2fs -c 0 -i 0 /dev/vda1
+-
+-          # Mount /boot.
++          ${pkgs.dosfstools}/bin/mkfs.fat -F16 /dev/vda2
++          export MTOOLS_SKIP_CHECK=1
++          ${pkgs.mtools}/bin/mlabel -i /dev/vda2 ::boot
 +
-+
-+# install EFI GRUB
-+if (($requireNewInstall != 0) && ($efiTarget eq "only" || $efiTarget eq "both")) {
-+    print STDERR "installing the GRUB $grubVersion EFI boot loader into $efiSysMountPoint...\n";
-+    if ($canTouchEfiVariables eq "true") {
-+        system("$grubEfi/sbin/grub-install", "--recheck", "--target=$grubTargetEfi", "--efi-directory=$efiSysMountPoint") == 0
-+                or die "$0: installation of GRUB EFI into $efiSysMountPoint failed\n";
-+    } else {
-+        system("$grubEfi/sbin/grub-install", "--recheck", "--target=$grubTargetEfi", "--efi-directory=$efiSysMountPoint", "--no-nvram") == 0
-+                or die "$0: installation of GRUB EFI into $efiSysMountPoint failed\n";
-+    }
-+}
-+
-+
-+# update GRUB state file
-+if ($requireNewInstall != 0) {
-+    open FILE, ">/boot/grub/state" or die "cannot create /boot/grub/state: $!\n";
-+    print get("fullVersion"), "\n" or die;
-+    print FILE $efiTarget, "\n" or die;
-+    print FILE join( ":", @deviceTargets ), "\n" or die;
-+    print FILE $efiSysMountPoint, "\n" or die;
-+    close FILE or die;
- }
-diff --git a/pkgs/tools/misc/grub/2.0x.nix b/pkgs/tools/misc/grub/2.0x.nix
-index 1dbdfff7448d..0f2f9fc7bf38 100644
---- a/pkgs/tools/misc/grub/2.0x.nix
-+++ b/pkgs/tools/misc/grub/2.0x.nix
-@@ -7,12 +7,18 @@
++          # Mount /boot; load necessary modules first.
++          ${pkgs.module_init_tools}/sbin/insmod ${pkgs.linux}/lib/modules/*/kernel/fs/nls/nls_cp437.ko || true
++          ${pkgs.module_init_tools}/sbin/insmod ${pkgs.linux}/lib/modules/*/kernel/fs/nls/nls_iso8859-1.ko || true
++          ${pkgs.module_init_tools}/sbin/insmod ${pkgs.linux}/lib/modules/*/kernel/fs/fat/fat.ko || true
++          ${pkgs.module_init_tools}/sbin/insmod ${pkgs.linux}/lib/modules/*/kernel/fs/fat/vfat.ko || true
++          ${pkgs.module_init_tools}/sbin/insmod ${pkgs.linux}/lib/modules/*/kernel/fs/efivarfs/efivarfs.ko || true
+           mkdir /boot
+-          mount /dev/vda1 /boot
++          mount /dev/vda2 /boot
  
- with stdenv.lib;
+           # This is needed for GRUB 0.97, which doesn't know about virtio devices.
+           mkdir /boot/grub
+@@ -287,6 +325,17 @@ in
+           '';
+       };
+ 
++    virtualisation.useEFIBoot =
++      mkOption {
++        default = false;
++        description =
++          ''
++            If enabled, the virtual machine will provide a EFI boot
++            manager.
++            useEFIBoot is ignored if useBootLoader == false.
++          '';
++      };
++
+   };
+ 
+   config = {
+@@ -379,8 +428,8 @@ in
+           };
+       } // optionalAttrs cfg.useBootLoader
+       { "/boot" =
+-          { device = "/dev/disk/by-label/boot";
+-            fsType = "ext4";
++          { device = "/dev/vdb2";
++            fsType = "vfat";
+             options = "ro";
+             noCheck = true; # fsck fails on a r/o filesystem
+           };
+@@ -413,6 +462,7 @@ in
+ 
+     # Wireless won't work in the VM.
+     networking.wireless.enable = mkVMOverride false;
++    networking.connman.enable = mkVMOverride false;
+ 
+     # Speed up booting by not waiting for ARP.
+     networking.dhcpcd.extraConfig = "noarp";
+diff --git a/pkgs/applications/virtualization/OVMF/default.nix b/pkgs/applications/virtualization/OVMF/default.nix
+index 388248c5aa86..e29ab11947fd 100644
+--- a/pkgs/applications/virtualization/OVMF/default.nix
++++ b/pkgs/applications/virtualization/OVMF/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, edk2, nasm, iasl }:
++{ stdenv, edk2, nasm, iasl, seabios, openssl, secureBoot ? false }:
+ 
  let
-+  pcSystems = {
-+    "i686-linux".target = "i386";
-+    "x86_64-linux".target = "i386";
-+  };
+ 
+@@ -14,14 +14,36 @@ in
+ stdenv.mkDerivation (edk2.setup "OvmfPkg/OvmfPkg${targetArch}.dsc" {
+   name = "OVMF-2014-12-10";
+ 
+-  buildInputs = [nasm iasl];
++  # TODO: properly include openssl for secureBoot
++  buildInputs = [nasm iasl] ++ stdenv.lib.optionals (secureBoot == true) [ openssl ];
 +
-   efiSystems = {
-     "i686-linux".target = "i386";
-     "x86_64-linux".target = "x86_64";
-   };
- 
-   canEfi = any (system: stdenv.system == system) (mapAttrsToList (name: _: name) efiSystems);
-+  inPCSystems = any (system: stdenv.system == system) (mapAttrsToList (name: _: name) pcSystems);
- 
-   prefix = "grub${if efiSupport then "-efi" else ""}${optionalString zfsSupport "-zfs"}";
- 
-@@ -82,6 +88,13 @@ stdenv.mkDerivation rec {
-   configureFlags = optional zfsSupport "--enable-libzfs"
-     ++ optionals efiSupport [ "--with-platform=efi" "--target=${efiSystems.${stdenv.system}.target}" "--program-prefix=" ];
- 
-+  # save target that grub is compiled for
-+  grubTarget = if efiSupport
-+               then "${efiSystems.${stdenv.system}.target}-efi"
-+               else if inPCSystems
-+                    then "${pcSystems.${stdenv.system}.target}-pc"
-+                    else "";
+   unpackPhase = ''
+     for file in \
+-      "${edk2.src}"/{OvmfPkg,UefiCpuPkg,MdeModulePkg,IntelFrameworkModulePkg,PcAtChipsetPkg,FatBinPkg,EdkShellBinPkg,MdePkg,ShellPkg,OptionRomPkg,IntelFrameworkPkg};
++      "${edk2.src}"/{UefiCpuPkg,MdeModulePkg,IntelFrameworkModulePkg,PcAtChipsetPkg,FatBinPkg,EdkShellBinPkg,MdePkg,ShellPkg,OptionRomPkg,IntelFrameworkPkg};
+     do
+       ln -sv "$file" .
+     done
+-  '';
 +
-   doCheck = false;
-   enableParallelBuilding = true;
- 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 801f105952f6..72d5e42c63ac 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -227,6 +227,14 @@ let self = _self // overrides; _self = with self; {
-     };
-   };
- 
-+  ListCompare = buildPerlPackage {
-+    name = "List-Compare-1.18";
-+    src = fetchurl {
-+      url = mirro://cpan/authors/id/J/JK/JKEENAN/List-Compare-0.39.tar.gz;
-+      sha256 = "1v4gn176faanzf1kr9axdp1220da7nkvz0d66mnk34nd0skjjxcl";
-+    };
-+  };
++    ${if (seabios == false) then ''
++        ln -sv ${edk2.src}/OvmfPkg .
++      '' else ''
++        cp -r ${edk2.src}/OvmfPkg .
++        chmod +w OvmfPkg/Csm/Csm16
++        cp ${seabios}/Csm16.bin OvmfPkg/Csm/Csm16/Csm16.bin
++      ''}
 +
-   ArchiveCpio = buildPerlPackage {
-     name = "Archive-Cpio-0.09";
-     src = fetchurl {
++    ${if (secureBoot == true) then ''
++        ln -sv ${edk2.src}/SecurityPkg .
++        ln -sv ${edk2.src}/CryptoPkg .
++      '' else ''
++      ''}
++    '';
++
++  buildPhase = if (seabios == false) then ''
++      build ${if secureBoot then "-DSECURE_BOOT_ENABLE=TRUE" else ""}
++    '' else ''
++      build -D CSM_ENABLE -D FD_SIZE_2MB ${if secureBoot then "-DSECURE_BOOT_ENABLE=TRUE" else ""}
++    '';
+ 
+   meta = {
+     description = "Sample UEFI firmware for QEMU and KVM";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 464bb7d4f8ef..3245891fdb4d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7840,7 +7840,11 @@ let
+ 
+   oracleXE = callPackage ../servers/sql/oracle-xe { };
+ 
+-  OVMF = callPackage ../applications/virtualization/OVMF { };
++  OVMF = callPackage ../applications/virtualization/OVMF { seabios=false; openssl=null; };
++  OVMF-CSM = callPackage ../applications/virtualization/OVMF { openssl=null; };
++  #WIP: OVMF-secureBoot = callPackage ../applications/virtualization/OVMF { seabios=false; secureBoot=true; };
++
++  seabios = callPackage ../applications/virtualization/seabios { };
+ 
+   pgpool92 = callPackage ../servers/sql/pgpool/default.nix {
+     postgresql = postgresql92;
