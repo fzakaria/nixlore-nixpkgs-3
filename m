@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't install xmonad and xmobar due to GHC errors
-Date: Tue, 27 Jan 2015 09:38:04 +0000
-Message-ID: <5980.closed.1422351484@nixpkgs.nixlore.dev>
-In-Reply-To: <5980@nixpkgs.nixlore.dev>
-References: <5980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moreutils: 0.54 -> 0.55
+Date: Tue, 27 Jan 2015 09:38:07 +0000
+Message-ID: <6000.c71616509@nixpkgs.nixlore.dev>
+In-Reply-To: <6000@nixpkgs.nixlore.dev>
+References: <6000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5980
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6000#issuecomment-71616509
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@joeyh are moreutils 0.55 tarballs somewhere distributed?
