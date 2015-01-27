@@ -1,65 +1,33 @@
 From: "Nikita Karetnikov" <nikita@karetnikov.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] haskell-yesod-core: update to version 1.4.7.2
-Date: Tue, 27 Jan 2015 23:04:38 +0000
-Message-ID: <6009.patch.fcdcb01d0270@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] haskell-yesod: update to version 1.4.1.4
+Date: Tue, 27 Jan 2015 23:04:39 +0000
+Message-ID: <6009.patch.a2f6a768f2d1@nixpkgs.nixlore.dev>
 In-Reply-To: <6009@nixpkgs.nixlore.dev>
 References: <6009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6009/commits/fcdcb01d02709648189d8fac0ac62f03b8ec2a9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6009/commits/a2f6a768f2d1bdfe4b0e37b435cf41b877f89249
 X-GitHub-Login: nkaretnikov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/haskell/yesod-core/default.nix  | 24 +++++++++----------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+ pkgs/development/libraries/haskell/yesod/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/haskell/yesod-core/default.nix b/pkgs/development/libraries/haskell/yesod-core/default.nix
-index 8c87981a6932..571778cfdc4e 100644
---- a/pkgs/development/libraries/haskell/yesod-core/default.nix
-+++ b/pkgs/development/libraries/haskell/yesod-core/default.nix
-@@ -3,18 +3,18 @@
- { cabal, aeson, async, autoUpdate, blazeBuilder, blazeHtml
- , blazeMarkup, caseInsensitive, cereal, clientsession, conduit
- , conduitExtra, cookie, dataDefault, deepseq, exceptions
--, fastLogger, hspec, httpTypes, HUnit, liftedBase, monadControl
--, monadLogger, mtl, mwcRandom, network, parsec, pathPieces
--, primitive, QuickCheck, random, resourcet, safe, shakespeare
--, streamingCommons, text, time, transformers, transformersBase
--, unixCompat, unorderedContainers, vector, wai, waiExtra, waiLogger
--, warp, word8
-+, fastLogger, hspec, hspecExpectations, httpTypes, HUnit
-+, liftedBase, monadControl, monadLogger, mtl, mwcRandom, network
-+, parsec, pathPieces, primitive, QuickCheck, random, resourcet
-+, safe, shakespeare, streamingCommons, text, time, transformers
-+, transformersBase, unixCompat, unorderedContainers, vector, wai
-+, waiExtra, waiLogger, warp, word8
- }:
+diff --git a/pkgs/development/libraries/haskell/yesod/default.nix b/pkgs/development/libraries/haskell/yesod/default.nix
+index 04b4ebee52f1..4b5679512a9f 100644
+--- a/pkgs/development/libraries/haskell/yesod/default.nix
++++ b/pkgs/development/libraries/haskell/yesod/default.nix
+@@ -9,8 +9,8 @@
  
  cabal.mkDerivation (self: {
-   pname = "yesod-core";
--  version = "1.4.6";
--  sha256 = "1xlqqiyn2p0c1qxrkx0mlkp4cra0adhlpw27y03icvj0c93xi27g";
-+  version = "1.4.7.2";
-+  sha256 = "0k6zsjds594zy0cvnryz071nis3zmv1sjiyn14cc80j0rvjll46y";
+   pname = "yesod";
+-  version = "1.4.1.1";
+-  sha256 = "0p95f6gjpcl28ysl82hbyxh7fjql6lr5csndmnrd264h2pd88pxx";
++  version = "1.4.1.4";
++  sha256 = "1av6s5nanq5y9fqlzq2yq95989gg1fyqlpzg6y5pl4dcc45srm1x";
    buildDepends = [
-     aeson autoUpdate blazeBuilder blazeHtml blazeMarkup caseInsensitive
-     cereal clientsession conduit conduitExtra cookie dataDefault
-@@ -25,11 +25,11 @@ cabal.mkDerivation (self: {
-     word8
-   ];
-   testDepends = [
--    async blazeBuilder conduit conduitExtra hspec httpTypes HUnit
--    liftedBase mwcRandom network pathPieces QuickCheck random resourcet
--    shakespeare streamingCommons text transformers wai waiExtra
-+    async blazeBuilder clientsession conduit conduitExtra cookie hspec
-+    hspecExpectations httpTypes HUnit liftedBase mwcRandom network
-+    pathPieces QuickCheck random resourcet shakespeare streamingCommons
-+    text transformers wai waiExtra
-   ];
--  jailbreak = true;
-   meta = {
-     homepage = "http://www.yesodweb.com/";
-     description = "Creation of type-safe, RESTful web applications";
+     aeson blazeHtml blazeMarkup conduitExtra dataDefault fastLogger
+     monadControl monadLogger safe semigroups shakespeare
