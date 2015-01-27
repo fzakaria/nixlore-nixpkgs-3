@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ts468" <ts468@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixui: update to 0.1.2
-Date: Tue, 27 Jan 2015 17:22:10 +0000
-Message-ID: <6005.c71688201@nixpkgs.nixlore.dev>
-In-Reply-To: <6005@nixpkgs.nixlore.dev>
-References: <6005@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update path in udev rule of mdadm
+Date: Tue, 27 Jan 2015 17:26:23 +0000
+Message-ID: <6006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6005#issuecomment-71688201
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6006
+X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You should get permissions to push yourself, especially such updates.
+Could you please check if that change makes sense? Something like that was required by nixos-rebuild.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6006
+base-commit: 45c52b7312562836ad5db2f67d2bff63acd03861
