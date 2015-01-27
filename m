@@ -1,15 +1,17 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "benmos" <benmos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] new package: leocad
-Date: Tue, 27 Jan 2015 11:59:28 +0000
-Message-ID: <5911.c71636287@nixpkgs.nixlore.dev>
-In-Reply-To: <5911@nixpkgs.nixlore.dev>
-References: <5911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Postgis 2.1.4 support
+Date: Tue, 27 Jan 2015 12:03:43 +0000
+Message-ID: <5926.c71637014@nixpkgs.nixlore.dev>
+In-Reply-To: <5926@nixpkgs.nixlore.dev>
+References: <5926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5911#issuecomment-71636287
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5926#issuecomment-71637014
+X-GitHub-Login: benmos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built locally, thanks.
+Sounds reasonable. Shall we say 1 week? - ie 3rd Feb?
+
+Should we be publicising this anywhere else?
