@@ -1,35 +1,35 @@
-From: "Thomas Strobel" <ts468@cam.ac.uk>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Update path in udev rule of mdadm
-Date: Tue, 27 Jan 2015 17:26:24 +0000
-Message-ID: <6006.patch.c9364fdbb77a@nixpkgs.nixlore.dev>
-In-Reply-To: <6006@nixpkgs.nixlore.dev>
-References: <6006@nixpkgs.nixlore.dev>
+Subject: haskell-ng: fix naming conflicts between buildDepends and pkgconfigDepends
+Date: Tue, 27 Jan 2015 17:55:42 +0000
+Message-ID: <6007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6006/commits/c9364fdbb77a2f1bb6ee3b714d62ae6e8d949f7a
-X-GitHub-Login: ts468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6007
+X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/mdadm/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+In (the automatically generated) `hackage-packages.nix`, some packages won't build because of improper naming of their dependencies.
+For example, the `gio` package is defined as follows:
 
-diff --git a/pkgs/os-specific/linux/mdadm/default.nix b/pkgs/os-specific/linux/mdadm/default.nix
-index 48e1c1784900..a3e29ba92a7e 100644
---- a/pkgs/os-specific/linux/mdadm/default.nix
-+++ b/pkgs/os-specific/linux/mdadm/default.nix
-@@ -22,6 +22,12 @@ stdenv.mkDerivation rec {
-       fi
-     '';
- 
-+  preInstall =
-+    ''
-+    substituteInPlace udev-md-raid-assembly.rules --replace "/sbin/mdadm" "$out/sbin/mdadm"
-+    substituteInPlace udev-md-raid-arrays.rules --replace "/sbin/mdadm" "$out/sbin/mdadm"
-+    '';
-+
-   meta = {
-     description = "Programs for managing RAID arrays under Linux";
-     homepage = http://neil.brown.name/blog/mdadm;
+``` nix
+  "gio" = callPackage
+    ({ mkDerivation, array, base, bytestring, containers, glib
+     , gtk2hs-buildtools, mtl
+     }:
+     mkDerivation {
+       # (...)
+       buildDepends = [ array base bytestring containers glib mtl ];
+       buildTools = [ gtk2hs-buildtools ];
+       pkgconfigDepends = [ glib ];
+       # (...)
+     }) { inherit (pkgs) glib;};
+
+```
+
+Here, the name `glib` is used in both `pkgconfigDepends` and `buildDepends`, which is wrong since the former expects the C library derivation, while the latter expects the haskell package derivation. I guess the intention was to let `callPackage` look-up the `glib` haskell derivation, but here it is explicitly fed with `pkgs.glib`.
+There are multiple other impacted packages, but since fixing the `hackage-packages.nix` generator should fix them all, I won't bother enumerating them :) .
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/6007
