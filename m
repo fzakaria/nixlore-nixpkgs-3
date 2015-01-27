@@ -1,41 +1,22 @@
-From: "Nikita Karetnikov" <nikita@karetnikov.org>
+From: "k0001" <k0001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] haskell-xml-conduit: update to version 1.2.3.1
-Date: Tue, 27 Jan 2015 23:04:40 +0000
-Message-ID: <6009.patch.8f8258eeab0b@nixpkgs.nixlore.dev>
-In-Reply-To: <6009@nixpkgs.nixlore.dev>
-References: <6009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] New packages: Hunspell dictionaries for English, Spanish, Italian and French.
+Date: Tue, 27 Jan 2015 23:05:05 +0000
+Message-ID: <5905.c71747647@nixpkgs.nixlore.dev>
+In-Reply-To: <5905@nixpkgs.nixlore.dev>
+References: <5905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6009/commits/8f8258eeab0ba80b0a72ed4918455134f61ba18c
-X-GitHub-Login: nkaretnikov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5905#issuecomment-71747647
+X-GitHub-Login: k0001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/haskell/xml-conduit/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+I went ahead and added English dictionaries too. There's a bit of repetition in the `installPhase` of some derivations, but haven't figured out a proper way to abstract that away. I'm still not that confortable with writing package derivations.
 
-diff --git a/pkgs/development/libraries/haskell/xml-conduit/default.nix b/pkgs/development/libraries/haskell/xml-conduit/default.nix
-index a6e0cdfa3b06..8a352a27ba3a 100644
---- a/pkgs/development/libraries/haskell/xml-conduit/default.nix
-+++ b/pkgs/development/libraries/haskell/xml-conduit/default.nix
-@@ -7,8 +7,8 @@
- 
- cabal.mkDerivation (self: {
-   pname = "xml-conduit";
--  version = "1.2.3";
--  sha256 = "1knwmvs9hczlknyi27hciy1xkn219s6niv3w7q0wkw6rxz2q555v";
-+  version = "1.2.3.1";
-+  sha256 = "10cqhqpc85zx87jc0hapzkvwm76drpxqsjliipvlah2a0x8l4ai8";
-   buildDepends = [
-     attoparsec blazeBuilder blazeHtml blazeMarkup conduit conduitExtra
-     dataDefault deepseq monadControl resourcet systemFilepath text
-@@ -18,7 +18,6 @@ cabal.mkDerivation (self: {
-     blazeMarkup conduit hspec HUnit resourcet text transformers
-     xmlTypes
-   ];
--  jailbreak = true;
-   meta = {
-     homepage = "http://github.com/snoyberg/xml";
-     description = "Pure-Haskell utilities for dealing with XML with the conduit package";
+```
+hunspellDicts.en-us      hunspell-dict-en-us-wordlist-2014.11.17
+hunspellDicts.en-ca      hunspell-dict-en-ca-wordlist-2014.11.17
+hunspellDicts.en-gb-ise  hunspell-dict-en-gb-ise-wordlist-2014.11.17
+hunspellDicts.en-gb-ize  hunspell-dict-en-gb-ize-wordlist-2014.11.17
+```
