@@ -1,24 +1,15 @@
-From: "gamb" <gamb@users.noreply.github.com>
+From: "ts468" <ts468@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Postgis 2.1.4 support
-Date: Tue, 27 Jan 2015 12:08:36 +0000
-Message-ID: <5926.c71637862@nixpkgs.nixlore.dev>
-In-Reply-To: <5926@nixpkgs.nixlore.dev>
-References: <5926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update EFL and Enlightenment
+Date: Tue, 27 Jan 2015 12:28:24 +0000
+Message-ID: <6003.c71640305@nixpkgs.nixlore.dev>
+In-Reply-To: <6003@nixpkgs.nixlore.dev>
+References: <6003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5926#issuecomment-71637862
-X-GitHub-Login: gamb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6003#issuecomment-71640305
+X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm happy with that, running 2.1.4 (thanks to this patch!)
-
-> On 27 Jan 2015, at 12:03, Ben Moseley notifications@github.com wrote:
-> 
-> Sounds reasonable. Shall we say 1 week? - ie 3rd Feb?
-> 
-> Should we be publicising this anywhere else?
-> 
-> —
-> Reply to this email directly or view it on GitHub.
+builds fine locally
