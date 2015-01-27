@@ -1,15 +1,18 @@
-From: "matejc" <matejc@users.noreply.github.com>
+From: "ts468" <ts468@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: *.drv is not valid
-Date: Tue, 27 Jan 2015 11:00:45 +0000
-Message-ID: <5996.closed.1422356445@nixpkgs.nixlore.dev>
-In-Reply-To: <5996@nixpkgs.nixlore.dev>
-References: <5996@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update EFL and Enlightenment
+Date: Tue, 27 Jan 2015 11:05:12 +0000
+Message-ID: <6003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5996
-X-GitHub-Login: matejc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6003
+X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+EFL: 1.12.2 -> 1.12.3
+Enlightenment: 0.19.2 -> 0.19.3
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6003
+base-commit: d593f9e3efdff068e07325e65459d32b5d301109
