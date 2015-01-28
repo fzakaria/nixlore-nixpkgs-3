@@ -1,19 +1,16 @@
-From: "MP2E" <MP2E@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add 'target' parameter for GRUB installation chain
-Date: Wed, 28 Jan 2015 03:29:57 +0000
-Message-ID: <5994.c71775347@nixpkgs.nixlore.dev>
-In-Reply-To: <5994@nixpkgs.nixlore.dev>
-References: <5994@nixpkgs.nixlore.dev>
+Subject: Re: xhtml package still clash with that shipped with GHC 7.8.4
+Date: Wed, 28 Jan 2015 03:33:57 +0000
+Message-ID: <6012.c71775677@nixpkgs.nixlore.dev>
+In-Reply-To: <6012@nixpkgs.nixlore.dev>
+References: <6012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5994#issuecomment-71775347
-X-GitHub-Login: MP2E
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6012#issuecomment-71775677
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Travis failed due to a build timeout, so it can be safely disregarded.
-
-I have tested this change locally on my BIOS machine and everything is working as it was before, and everything looks good to me. This also only causes grub to rebuild.
-
-I'd like a second opinion before merging, just to be safe, so I've marked this as feedback-requested.
+Added the `xhtml = null` attribute to `ghc784Prefs` in `hakell-defaults.nix` allowed the build to
+proceed.
