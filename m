@@ -1,38 +1,39 @@
 From: "Edward O'Callaghan" <eocallaghan@alterapraxis.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] ircdHybrid: update from 7.2.3 to 8.2.2
-Date: Wed, 28 Jan 2015 08:23:00 +0000
-Message-ID: <6019.patch.c12983f85c50@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] zd1211fw: update from 1.4 to 1.5
+Date: Wed, 28 Jan 2015 08:23:01 +0000
+Message-ID: <6019.patch.39304fa3b6cf@nixpkgs.nixlore.dev>
 In-Reply-To: <6019@nixpkgs.nixlore.dev>
 References: <6019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6019/commits/c12983f85c50ceb5fa237547864402626dfe6315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6019/commits/39304fa3b6cfcb38b4ffc3331ea81d7372072a6f
 X-GitHub-Login: victoredwardocallaghan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Potentially fixes CVE-2013-0238.
+Potentially fixes CVE-2012-2187.
 ---
- pkgs/servers/irc/ircd-hybrid/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/firmware/zd1211/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/irc/ircd-hybrid/default.nix b/pkgs/servers/irc/ircd-hybrid/default.nix
-index f27bb009a434..512cee4b016c 100644
---- a/pkgs/servers/irc/ircd-hybrid/default.nix
-+++ b/pkgs/servers/irc/ircd-hybrid/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, openssl, zlib }:
+diff --git a/pkgs/os-specific/linux/firmware/zd1211/default.nix b/pkgs/os-specific/linux/firmware/zd1211/default.nix
+index cb4466dc20f4..96e534e3b805 100644
+--- a/pkgs/os-specific/linux/firmware/zd1211/default.nix
++++ b/pkgs/os-specific/linux/firmware/zd1211/default.nix
+@@ -2,13 +2,13 @@
  
- stdenv.mkDerivation {
--  name = "ircd-hybrid-7.2.3";
-+  name = "ircd-hybrid-8.2.2";
+ stdenv.mkDerivation rec {
+   pname = "zd1211-firmware";
+-  version = "1.4";
++  version = "1.5";
  
+   name = "${pname}-${version}";
+   
    src = fetchurl {
--    url = mirror://sourceforge/ircd-hybrid/ircd-hybrid-7.2.3.tgz;
--    sha256 = "0w28w10vx3j2s6h2p0qx2p08gafyad7ddxa4f8i94vmx193l7w37";
-+    url = mirror://sourceforge/ircd-hybrid/ircd-hybrid-8.2.2.tgz;
-+    sha256 = "0k9w2mxgi03cpnmagshcr5v6qjgnmyidf966b50dd6yn1fgqcibm";
+     url = "mirror://sourceforge/zd1211/${name}.tar.bz2";
+-    sha256 = "866308f6f59f7075f075d4959dff2ede47735c751251fecd1496df1ba4d338e1";
++    sha256 = "04ibs0qw8bh6h6zmm5iz6lddgknwhsjq8ib3gyck6a7psw83h7gi";
    };
- 
-   buildInputs = [ openssl zlib ];
+   
+   buildPhase = "true";
