@@ -1,24 +1,15 @@
-From: "MP2E" <MP2E@users.noreply.github.com>
+From: "paholg" <paholg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cannot use GHC 7.10.1-RC2 with xmonad (or any environment)
-Date: Wed, 28 Jan 2015 05:21:47 +0000
-Message-ID: <6015@nixpkgs.nixlore.dev>
+Subject: Re: Installing NixOS in a Macbook Pro Retina using unetbootin results in a boot error message.
+Date: Wed, 28 Jan 2015 06:58:13 +0000
+Message-ID: <5798.c71789759@nixpkgs.nixlore.dev>
+In-Reply-To: <5798@nixpkgs.nixlore.dev>
+References: <5798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6015
-X-GitHub-Login: MP2E
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5798#issuecomment-71789759
+X-GitHub-Login: paholg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I understand GHC 7.10.1 isn't production-ready yet, but I think the issue is on our end.
-
-I get this error message when attempting to use GHC 7.10.1-RC2 to rebuild my system, after every library individually compiled and installed to store : 
-http://lpaste.net/119368
-
-This is what my configs look like:
-https://github.com/MP2E/nix-projects/commit/dd0048842f9f7d7ce7a953ae056a88cd86702460
-
-Very similar errors happen if I try to install haskellEnv(also in that commit) via nix-env. Both of these environments work fine under GHC 7.8.4
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/6015
+@shlevy @puffnfresh Using unetbootin and then labeling my usb drive "NIXOS_ISO" (as outlined in the guide) worked fine for me with UEFI.
