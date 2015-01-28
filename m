@@ -1,15 +1,22 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "joeyh" <joeyh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: Fix for cross-compiling
-Date: Wed, 28 Jan 2015 18:48:10 +0000
-Message-ID: <5977.merged.1422470890@nixpkgs.nixlore.dev>
-In-Reply-To: <5977@nixpkgs.nixlore.dev>
-References: <5977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moreutils: 0.54 -> 0.55
+Date: Wed, 28 Jan 2015 19:42:18 +0000
+Message-ID: <6000.c71901320@nixpkgs.nixlore.dev>
+In-Reply-To: <6000@nixpkgs.nixlore.dev>
+References: <6000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5977
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6000#issuecomment-71901320
+X-GitHub-Login: joeyh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 9bccb95a82de93d0419495acaf0ae0af581d4642.
+Dear Domen,
+
+the moreutils-0.55 tar archive is no available at
+
+http://ftp.debian.org/debian/pool/main/m/moreutils/moreutils_0.55.orig.tar.gz
+
+Kind regards,
+Nicolas
