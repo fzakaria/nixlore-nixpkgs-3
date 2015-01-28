@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "matejc" <matejc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [groovy 2.3.9] cannot build, bad sha256 hash
-Date: Tue, 27 Jan 2015 23:32:31 +0000
-Message-ID: <5997.c71751595@nixpkgs.nixlore.dev>
-In-Reply-To: <5997@nixpkgs.nixlore.dev>
-References: <5997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixui: update to 0.1.2
+Date: Wed, 28 Jan 2015 00:51:33 +0000
+Message-ID: <6005.c71761086@nixpkgs.nixlore.dev>
+In-Reply-To: <6005@nixpkgs.nixlore.dev>
+References: <6005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5997#issuecomment-71751595
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6005#issuecomment-71761086
+X-GitHub-Login: matejc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this is just another instance of Mac OS builds being generally broken, right?
+done
