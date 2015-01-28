@@ -1,16 +1,15 @@
-From: "k0ral" <k0ral@users.noreply.github.com>
+From: "falsifian" <falsifian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rmlint: 1.0.8 -> 2.0.0
-Date: Wed, 28 Jan 2015 16:49:39 +0000
-Message-ID: <5967.c71869787@nixpkgs.nixlore.dev>
-In-Reply-To: <5967@nixpkgs.nixlore.dev>
-References: <5967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitcoin: avoid incompatible OpenSSL versions
+Date: Wed, 28 Jan 2015 17:23:22 +0000
+Message-ID: <5694.c71876286@nixpkgs.nixlore.dev>
+In-Reply-To: <5694@nixpkgs.nixlore.dev>
+References: <5694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5967#issuecomment-71869787
-X-GitHub-Login: k0ral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5694#issuecomment-71876286
+X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I thought the derivation name was whatever I chose to write in the `name` attribute, regardless of the way I fetch the source code.
-Anyway, I've updated the pull request to use a tarball + patch.
+Thanks for looking into this. Have bitcoin people said it's reasonable to cherry-pick those commits onto 0.9.3?
