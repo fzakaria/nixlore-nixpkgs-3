@@ -1,12 +1,12 @@
 From: "Edward O'Callaghan" <eocallaghan@alterapraxis.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] version-management/gitolite: Bump version 3.6.1 -> 3.6.2
-Date: Wed, 28 Jan 2015 08:22:55 +0000
-Message-ID: <6019.patch.e30731b8bf6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] libraries/bullet: Bump version 2.80 -> 2.82
+Date: Wed, 28 Jan 2015 08:22:56 +0000
+Message-ID: <6019.patch.6fef24071a72@nixpkgs.nixlore.dev>
 In-Reply-To: <6019@nixpkgs.nixlore.dev>
 References: <6019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6019/commits/e30731b8bf6be18c4d09bc3a0262393db6b216da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6019/commits/6fef24071a725ceefcfce2f576ad07f198de9695
 X-GitHub-Login: victoredwardocallaghan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,24 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Edward O'Callaghan <eocallaghan@alterapraxis.com>
 ---
- pkgs/applications/version-management/gitolite/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/bullet/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/version-management/gitolite/default.nix b/pkgs/applications/version-management/gitolite/default.nix
-index 67e3cba70ca0..72640662ead6 100644
---- a/pkgs/applications/version-management/gitolite/default.nix
-+++ b/pkgs/applications/version-management/gitolite/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/libraries/bullet/default.nix b/pkgs/development/libraries/bullet/default.nix
+index 6320dd58e4c6..c22d78fdd26c 100644
+--- a/pkgs/development/libraries/bullet/default.nix
++++ b/pkgs/development/libraries/bullet/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchurl, cmake, mesa, freeglut }:
  
  stdenv.mkDerivation rec {
-   name = "gitolite-${version}";
--  version = "3.6.1";
-+  version = "3.6.2";
- 
+-  name = "bullet-2.80"; # vdrift 2012-07-22 doesn't build with 2.81
++  name = "bullet-2.82"; # vdrift 2012-07-22 doesn't build with 2.81
+   rev = "2531";
    src = fetchurl {
-     url = "https://github.com/sitaramc/gitolite/archive/v${version}.tar.gz";
--    sha256 = "0sizzv705aypasi9vf9kmdbzcl3gmyfxg9dwdl5prn64biqkvq3y";
-+    sha256 = "1gsgzi9ayb4rablki3mqr11b0h8db4xg43df660marfpacmkfb01";
-   };
- 
-   buildInputs = [ perl git ];
+     url = "http://bullet.googlecode.com/files/${name}-rev${rev}.tgz";
