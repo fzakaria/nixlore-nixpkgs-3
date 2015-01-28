@@ -1,15 +1,19 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/containers: make containers in containers possible
-Date: Wed, 28 Jan 2015 15:07:17 +0000
-Message-ID: <5939.merged.1422457637@nixpkgs.nixlore.dev>
-In-Reply-To: <5939@nixpkgs.nixlore.dev>
-References: <5939@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Plasma 5.2 preview
+Date: Wed, 28 Jan 2015 15:08:19 +0000
+Message-ID: <6029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5939
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6029
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0eff1de61dcacaa7023e9800f8e3a8a2c76231a.
+This is a preview of Plasma 5.2 and KDE Frameworks 5.6. They are not set as the default, but you can build a Plasma 5.2 desktop by overriding `plasma5_stable = plasma5_latest` and `kf5_stable = kf5_latest`.
+
+The major runtime bugs have been patched, so this is suitable for testing, but probably not for daily use.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6029
+base-commit: c0eff1de61dcacaa7023e9800f8e3a8a2c76231a
