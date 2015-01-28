@@ -1,41 +1,89 @@
 From: "Edward O'Callaghan" <eocallaghan@alterapraxis.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] php: update from 5.4.35 to 5.4.37
-Date: Wed, 28 Jan 2015 08:23:02 +0000
-Message-ID: <6019.patch.2e63d019f52c@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] openssl: update from 1.0.1k to 1.0.2
+Date: Wed, 28 Jan 2015 08:23:03 +0000
+Message-ID: <6019.patch.3bfe517d83ae@nixpkgs.nixlore.dev>
 In-Reply-To: <6019@nixpkgs.nixlore.dev>
 References: <6019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6019/commits/2e63d019f52ca77113de141c6000c1257591958e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6019/commits/3bfe517d83aed11e6aee83ab32b9c08c489c01cb
 X-GitHub-Login: victoredwardocallaghan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Potentially fixes CVE-2014-8142, CVE-2014-9427, CVE-2015-0231, CVE-2015-0232
+Potentially fixes CVE-2012-2110, CVE-2012-2333, CVE-2012-2686, CVE-2013-0166,
+CVE-2013-0169, CVE-2013-4353, CVE-2013-6449, CVE-2013-6450, CVE-2014-0160,
+CVE-2014-0195, CVE-2014-0198, CVE-2014-0221, CVE-2014-0224, CVE-2014-3470,
+CVE-2014-3505, CVE-2014-3506, CVE-2014-3507, CVE-2014-3508, CVE-2014-3509,
+CVE-2014-3510, CVE-2014-3511, CVE-2014-3512, CVE-2014-3513, CVE-2014-3567,
+CVE-2014-3568, CVE-2014-5139, CVE-2010-5298, CVE-2012-2333, CVE-2012-2686,
+CVE-2013-0166, CVE-2013-0169, CVE-2013-4353, CVE-2013-6449, CVE-2013-6450,
+CVE-2014-0160, CVE-2014-0195, CVE-2014-0198, CVE-2014-0221, CVE-2014-0224,
+CVE-2014-3470, CVE-2014-3505, CVE-2014-3506, CVE-2014-3507, CVE-2014-3508,
+CVE-2014-3509, CVE-2014-3510, CVE-2014-3511, CVE-2014-3512, CVE-2014-3513,
+CVE-2014-3567, CVE-2014-3568, CVE-2014-3570, CVE-2014-3571, CVE-2014-3572,
+CVE-2014-5139, CVE-2014-8275, CVE-2010-5298, CVE-2012-2333, CVE-2012-2686,
+CVE-2013-0166, CVE-2013-0169, CVE-2013-4353, CVE-2013-6449, CVE-2013-6450,
+CVE-2014-0160, CVE-2014-0195, CVE-2014-0198, CVE-2014-0221, CVE-2014-0224,
+CVE-2014-3470, CVE-2014-3505, CVE-2014-3506, CVE-2014-3507, CVE-2014-3508,
+CVE-2014-3509, CVE-2014-3510, CVE-2014-3511, CVE-2014-3512, CVE-2014-3513,
+CVE-2014-3567, CVE-2014-3568, CVE-2014-3570, CVE-2014-3571, CVE-2014-3572,
+CVE-2014-5139, CVE-2014-8275, CVE-2010-5298, CVE-2012-2686, CVE-2013-0166,
+CVE-2013-0169, CVE-2013-4353, CVE-2013-6449, CVE-2013-6450, CVE-2014-0160,
+CVE-2014-0195, CVE-2014-0198, CVE-2014-0221, CVE-2014-0224, CVE-2014-3470,
+CVE-2014-3505, CVE-2014-3506, CVE-2014-3507, CVE-2014-3508, CVE-2014-3509,
+CVE-2014-3510, CVE-2014-3511, CVE-2014-3512, CVE-2014-3513, CVE-2014-3567,
+CVE-2014-3568, CVE-2014-3570, CVE-2014-3571, CVE-2014-3572, CVE-2014-5139,
+CVE-2014-8275, CVE-2010-5298, CVE-2013-4353, CVE-2013-6449, CVE-2013-6450,
+CVE-2014-0160, CVE-2014-0195, CVE-2014-0198, CVE-2014-0221, CVE-2014-0224,
+CVE-2014-3470, CVE-2014-3505, CVE-2014-3506, CVE-2014-3507, CVE-2014-3508,
+CVE-2014-3509, CVE-2014-3510, CVE-2014-3511, CVE-2014-3512, CVE-2014-3513,
+CVE-2014-3567, CVE-2014-3568, CVE-2014-3570, CVE-2014-3571, CVE-2014-3572,
+CVE-2014-5139, CVE-2014-8275, CVE-2010-5298, CVE-2013-4353, CVE-2013-6449,
+CVE-2013-6450, CVE-2014-0160, CVE-2014-0195, CVE-2014-0198, CVE-2014-0221,
+CVE-2014-0224, CVE-2014-3470, CVE-2014-3505, CVE-2014-3506, CVE-2014-3507,
+CVE-2014-3508, CVE-2014-3509, CVE-2014-3510, CVE-2014-3511, CVE-2014-3512,
+CVE-2014-3513, CVE-2014-3567, CVE-2014-3568, CVE-2014-3570, CVE-2014-3571,
+CVE-2014-3572, CVE-2014-5139, CVE-2014-8275, CVE-2010-5298, CVE-2014-0160,
+CVE-2014-0195, CVE-2014-0198, CVE-2014-0221, CVE-2014-0224, CVE-2014-3470,
+CVE-2014-3505, CVE-2014-3506, CVE-2014-3507, CVE-2014-3508, CVE-2014-3509,
+CVE-2014-3510, CVE-2014-3511, CVE-2014-3512, CVE-2014-3513, CVE-2014-3567,
+CVE-2014-3568, CVE-2014-3570, CVE-2014-3571, CVE-2014-3572, CVE-2014-5139,
+CVE-2014-8275, CVE-2010-5298, CVE-2014-0195, CVE-2014-0198, CVE-2014-0221,
+CVE-2014-0224, CVE-2014-3470, CVE-2014-3505, CVE-2014-3506, CVE-2014-3507,
+CVE-2014-3508, CVE-2014-3509, CVE-2014-3510, CVE-2014-3511, CVE-2014-3512,
+CVE-2014-3513, CVE-2014-3567, CVE-2014-3568, CVE-2014-3570, CVE-2014-3571,
+CVE-2014-3572, CVE-2014-5139, CVE-2014-8275, CVE-2010-5298, CVE-2014-3505,
+CVE-2014-3506, CVE-2014-3507, CVE-2014-3508, CVE-2014-3509, CVE-2014-3510,
+CVE-2014-3511, CVE-2014-3512, CVE-2014-3513, CVE-2014-3567, CVE-2014-3568,
+CVE-2014-3570, CVE-2014-3571, CVE-2014-3572, CVE-2014-5139, CVE-2014-8275,
+CVE-2014-3513, CVE-2014-3567, CVE-2014-3568, CVE-2014-3570, CVE-2014-3571,
+CVE-2014-3572, CVE-2014-8275, CVE-2014-3569, CVE-2014-3570, CVE-2014-3571,
+CVE-2014-3572, CVE-2014-8275.
 ---
- pkgs/development/interpreters/php/5.4.nix | 4 ++--
+ pkgs/development/libraries/openssl/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/php/5.4.nix b/pkgs/development/interpreters/php/5.4.nix
-index 1945fc007c41..611ff0e6d639 100644
---- a/pkgs/development/interpreters/php/5.4.nix
-+++ b/pkgs/development/interpreters/php/5.4.nix
-@@ -9,7 +9,7 @@ in
+diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+index c78cd25e1287..5b139eeafe75 100644
+--- a/pkgs/development/libraries/openssl/default.nix
++++ b/pkgs/development/libraries/openssl/default.nix
+@@ -2,7 +2,7 @@
+ , withCryptodev ? false, cryptodevHeaders }:
  
- composableDerivation.composableDerivation {} ( fixed : let inherit (fixed.fixed) version; in {
+ let
+-  name = "openssl-1.0.1k";
++  name = "openssl-1.0.2";
  
--  version = "5.4.35";
-+  version = "5.4.37";
- 
-   name = "php-${version}";
- 
-@@ -253,7 +253,7 @@ composableDerivation.composableDerivation {} ( fixed : let inherit (fixed.fixed)
- 
-   src = fetchurl {
-     url = "http://www.php.net/distributions/php-${version}.tar.bz2";
--    sha256 = "0svlp5alqvm3fxzf2044ygziacy2ks9vbrnimkpqnxqgrmjl5nwc";
-+    sha256 = "0vfhvwn84lrz9psf10sjnwljbna1r7yqxq3lmsh5qajifl3lraxd";
+   opensslCrossSystem = stdenv.lib.attrByPath [ "openssl" "system" ]
+     (throw "openssl needs its platform name cross building" null)
+@@ -43,7 +43,7 @@ stdenv.mkDerivation {
+       "http://www.openssl.org/source/${name}.tar.gz"
+       "http://openssl.linux-mirror.org/source/${name}.tar.gz"
+     ];
+-    sha256 = "0754wzmzr90hiiqs5cy6g3cf8as75ljkhppgyirfg26hpapax7wg";
++    sha256 = "1s988w1h1yxh7lhrhh164hv6vil94lkwzh6g2rfm03dypbrvlj4c";
    };
  
-   meta = {
+   patches = patchesCross false;
