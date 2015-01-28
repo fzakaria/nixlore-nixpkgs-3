@@ -1,15 +1,15 @@
 From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zeal: new package
-Date: Wed, 28 Jan 2015 09:21:16 +0000
-Message-ID: <6010.merged.1422436876@nixpkgs.nixlore.dev>
+Date: Wed, 28 Jan 2015 09:21:20 +0000
+Message-ID: <6010.c71803474@nixpkgs.nixlore.dev>
 In-Reply-To: <6010@nixpkgs.nixlore.dev>
 References: <6010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6010#issuecomment-71803474
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f395150eb33249244d44fbeb4bdacb7ff9cddac.
+Travis passed, thanks.
