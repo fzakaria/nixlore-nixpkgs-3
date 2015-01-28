@@ -1,15 +1,17 @@
-From: "cocreature" <cocreature@users.noreply.github.com>
+From: "victoredwardocallaghan" <victoredwardocallaghan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update to openjdk8u31b13
-Date: Wed, 28 Jan 2015 08:03:16 +0000
-Message-ID: <5965.c71795077@nixpkgs.nixlore.dev>
-In-Reply-To: <5965@nixpkgs.nixlore.dev>
-References: <5965@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] version-management/gitolite: Bump version 3.6.1 -> 3.6.2
+Date: Wed, 28 Jan 2015 08:03:32 +0000
+Message-ID: <6018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5965#issuecomment-71795077
-X-GitHub-Login: cocreature
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6018
+X-GitHub-Login: victoredwardocallaghan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added a fix for i686 builds. The current build failed on hydra.
+Signed-off-by: Edward O'Callaghan eocallaghan@alterapraxis.com
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6018
+base-commit: ed359e453c745544d6301e4151100b51a6bc127e
