@@ -1,37 +1,38 @@
 From: "Edward O'Callaghan" <eocallaghan@alterapraxis.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] nfs-utils: update from 1.2.5 to 1.3.1
-Date: Wed, 28 Jan 2015 08:22:59 +0000
-Message-ID: <6019.patch.6c4dcc6ab199@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] ircdHybrid: update from 7.2.3 to 8.2.2
+Date: Wed, 28 Jan 2015 08:23:00 +0000
+Message-ID: <6019.patch.c12983f85c50@nixpkgs.nixlore.dev>
 In-Reply-To: <6019@nixpkgs.nixlore.dev>
 References: <6019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6019/commits/6c4dcc6ab199aa72fab0c276f3476fc526474931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6019/commits/c12983f85c50ceb5fa237547864402626dfe6315
 X-GitHub-Login: victoredwardocallaghan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Potentially fixes CVE-2013-1923.
+Potentially fixes CVE-2013-0238.
 ---
- pkgs/os-specific/linux/nfs-utils/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/irc/ircd-hybrid/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/nfs-utils/default.nix b/pkgs/os-specific/linux/nfs-utils/default.nix
-index 6b30104b0833..69d2ec8b36f6 100644
---- a/pkgs/os-specific/linux/nfs-utils/default.nix
-+++ b/pkgs/os-specific/linux/nfs-utils/default.nix
-@@ -3,11 +3,11 @@
- }:
+diff --git a/pkgs/servers/irc/ircd-hybrid/default.nix b/pkgs/servers/irc/ircd-hybrid/default.nix
+index f27bb009a434..512cee4b016c 100644
+--- a/pkgs/servers/irc/ircd-hybrid/default.nix
++++ b/pkgs/servers/irc/ircd-hybrid/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, openssl, zlib }:
  
- stdenv.mkDerivation rec {
--  name = "nfs-utils-1.2.5";
-+  name = "nfs-utils-1.3.1";
+ stdenv.mkDerivation {
+-  name = "ircd-hybrid-7.2.3";
++  name = "ircd-hybrid-8.2.2";
  
    src = fetchurl {
-     url = "mirror://sourceforge/nfs/${name}.tar.bz2";
--    sha256 = "16ssfkj36ljifyaskgwpd3ys8ylhi5gasq88aha3bhg5dr7yv59m";
-+    sha256 = "1lxfjl6mzdfn7kw2hcn40q9xn40a539iv7spzqbj1sfkvzxlm33l";
+-    url = mirror://sourceforge/ircd-hybrid/ircd-hybrid-7.2.3.tgz;
+-    sha256 = "0w28w10vx3j2s6h2p0qx2p08gafyad7ddxa4f8i94vmx193l7w37";
++    url = mirror://sourceforge/ircd-hybrid/ircd-hybrid-8.2.2.tgz;
++    sha256 = "0k9w2mxgi03cpnmagshcr5v6qjgnmyidf966b50dd6yn1fgqcibm";
    };
  
-   buildInputs =
+   buildInputs = [ openssl zlib ];
