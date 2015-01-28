@@ -1,39 +1,41 @@
 From: "Edward O'Callaghan" <eocallaghan@alterapraxis.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] zd1211fw: update from 1.4 to 1.5
-Date: Wed, 28 Jan 2015 08:23:01 +0000
-Message-ID: <6019.patch.39304fa3b6cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] php: update from 5.4.35 to 5.4.37
+Date: Wed, 28 Jan 2015 08:23:02 +0000
+Message-ID: <6019.patch.2e63d019f52c@nixpkgs.nixlore.dev>
 In-Reply-To: <6019@nixpkgs.nixlore.dev>
 References: <6019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6019/commits/39304fa3b6cfcb38b4ffc3331ea81d7372072a6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6019/commits/2e63d019f52ca77113de141c6000c1257591958e
 X-GitHub-Login: victoredwardocallaghan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Potentially fixes CVE-2012-2187.
+Potentially fixes CVE-2014-8142, CVE-2014-9427, CVE-2015-0231, CVE-2015-0232
 ---
- pkgs/os-specific/linux/firmware/zd1211/default.nix | 4 ++--
+ pkgs/development/interpreters/php/5.4.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/firmware/zd1211/default.nix b/pkgs/os-specific/linux/firmware/zd1211/default.nix
-index cb4466dc20f4..96e534e3b805 100644
---- a/pkgs/os-specific/linux/firmware/zd1211/default.nix
-+++ b/pkgs/os-specific/linux/firmware/zd1211/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/interpreters/php/5.4.nix b/pkgs/development/interpreters/php/5.4.nix
+index 1945fc007c41..611ff0e6d639 100644
+--- a/pkgs/development/interpreters/php/5.4.nix
++++ b/pkgs/development/interpreters/php/5.4.nix
+@@ -9,7 +9,7 @@ in
  
- stdenv.mkDerivation rec {
-   pname = "zd1211-firmware";
--  version = "1.4";
-+  version = "1.5";
+ composableDerivation.composableDerivation {} ( fixed : let inherit (fixed.fixed) version; in {
  
-   name = "${pname}-${version}";
-   
+-  version = "5.4.35";
++  version = "5.4.37";
+ 
+   name = "php-${version}";
+ 
+@@ -253,7 +253,7 @@ composableDerivation.composableDerivation {} ( fixed : let inherit (fixed.fixed)
+ 
    src = fetchurl {
-     url = "mirror://sourceforge/zd1211/${name}.tar.bz2";
--    sha256 = "866308f6f59f7075f075d4959dff2ede47735c751251fecd1496df1ba4d338e1";
-+    sha256 = "04ibs0qw8bh6h6zmm5iz6lddgknwhsjq8ib3gyck6a7psw83h7gi";
+     url = "http://www.php.net/distributions/php-${version}.tar.bz2";
+-    sha256 = "0svlp5alqvm3fxzf2044ygziacy2ks9vbrnimkpqnxqgrmjl5nwc";
++    sha256 = "0vfhvwn84lrz9psf10sjnwljbna1r7yqxq3lmsh5qajifl3lraxd";
    };
-   
-   buildPhase = "true";
+ 
+   meta = {
