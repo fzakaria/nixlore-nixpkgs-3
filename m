@@ -1,31 +1,163 @@
 From: "Badi' Abdul-Wahid" <abdulwahidc@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/14] cleanup description
-Date: Wed, 28 Jan 2015 07:43:10 +0000
-Message-ID: <6017.patch.4845e7b2ecec@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/14] rename to default.nix
+Date: Wed, 28 Jan 2015 07:43:11 +0000
+Message-ID: <6017.patch.35b183ae9198@nixpkgs.nixlore.dev>
 In-Reply-To: <6017@nixpkgs.nixlore.dev>
 References: <6017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6017/commits/4845e7b2ececeeac4bfefae8f09632bcd65401ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6017/commits/35b183ae919803a480e8423dd03c9fbb1f666ea3
 X-GitHub-Login: paholg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/mendeley/mendeley.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/office/mendeley/default.nix | 65 +++++++++++++++++++
+ .../applications/office/mendeley/mendeley.nix | 65 -------------------
+ 2 files changed, 65 insertions(+), 65 deletions(-)
+ create mode 100644 pkgs/applications/office/mendeley/default.nix
+ delete mode 100644 pkgs/applications/office/mendeley/mendeley.nix
 
-diff --git a/pkgs/applications/office/mendeley/mendeley.nix b/pkgs/applications/office/mendeley/mendeley.nix
-index 8074f57e75ac..0ef157f82b06 100644
---- a/pkgs/applications/office/mendeley/mendeley.nix
-+++ b/pkgs/applications/office/mendeley/mendeley.nix
-@@ -58,7 +58,7 @@ stdenv.mkDerivation {
- 
-   meta = {
-     homepage = http://www.mendeley.com;
--    description = "Mendeley is a free reference manager and academic social network.";
+diff --git a/pkgs/applications/office/mendeley/default.nix b/pkgs/applications/office/mendeley/default.nix
+new file mode 100644
+index 000000000000..0ef157f82b06
+--- /dev/null
++++ b/pkgs/applications/office/mendeley/default.nix
+@@ -0,0 +1,65 @@
++{ fetchurl, stdenv, dpkg, makeWrapper, which
++,gcc, xlibs, qt4, zlib
++, ...}:
++
++assert stdenv.system == "i686-linux" || stdenv.system == "x86_64-linux";
++
++let
++  arch32 = "i686-linux";
++  arch64 = "x86_64-linux";
++
++  arch = if stdenv.system == arch32
++    then "i386"
++    else "amd64";
++
++  shortVersion = "1.13.1-stable";
++
++  version = "${shortVersion}_${arch}";
++
++  url = "http://desktop-download.mendeley.com/download/apt/pool/main/m/mendeleydesktop/mendeleydesktop_${version}.deb";
++  sha256 = if stdenv.system == arch32
++    then "21491da1608daf58da23e7e5eb7619b494b10192acc0f81575daff2a38720f50"
++    else "8db101b26dd2978e991421260a2e55d849014f64005930b2528080bbbaa78600";
++
++  deps = [
++    gcc.gcc
++    qt4
++    xlibs.libX11
++    zlib
++  ];
++
++in
++
++stdenv.mkDerivation {
++  name = "mendeley-${version}";
++
++  src = fetchurl {
++    url = url;
++    sha256 = sha256;
++  };
++
++  buildInputs = [ dpkg makeWrapper which ];
++
++  unpackPhase = "true";
++
++  installPhase = ''
++    dpkg-deb -x $src $out
++    mv $out/opt/mendeleydesktop/{bin,lib,plugins,share} $out
++
++    interpreter=$(patchelf --print-interpreter $(readlink -f $(which patchelf)))
++    patchelf --set-interpreter $interpreter $out/bin/mendeleydesktop
++
++    librarypath="${stdenv.lib.makeLibraryPath deps}:$out/lib:$out/lib/qt"
++    wrapProgram $out/bin/mendeleydesktop --prefix LD_LIBRARY_PATH : "$librarypath"
++  '';
++
++  dontStrip = true;
++  dontPatchElf = true;
++
++  meta = {
++    homepage = http://www.mendeley.com;
 +    description = "A reference manager and academic social network";
-     license = stdenv.lib.licenses.unfree;
-   };
- 
++    license = stdenv.lib.licenses.unfree;
++  };
++
++}
+diff --git a/pkgs/applications/office/mendeley/mendeley.nix b/pkgs/applications/office/mendeley/mendeley.nix
+deleted file mode 100644
+index 0ef157f82b06..000000000000
+--- a/pkgs/applications/office/mendeley/mendeley.nix
++++ /dev/null
+@@ -1,65 +0,0 @@
+-{ fetchurl, stdenv, dpkg, makeWrapper, which
+-,gcc, xlibs, qt4, zlib
+-, ...}:
+-
+-assert stdenv.system == "i686-linux" || stdenv.system == "x86_64-linux";
+-
+-let
+-  arch32 = "i686-linux";
+-  arch64 = "x86_64-linux";
+-
+-  arch = if stdenv.system == arch32
+-    then "i386"
+-    else "amd64";
+-
+-  shortVersion = "1.13.1-stable";
+-
+-  version = "${shortVersion}_${arch}";
+-
+-  url = "http://desktop-download.mendeley.com/download/apt/pool/main/m/mendeleydesktop/mendeleydesktop_${version}.deb";
+-  sha256 = if stdenv.system == arch32
+-    then "21491da1608daf58da23e7e5eb7619b494b10192acc0f81575daff2a38720f50"
+-    else "8db101b26dd2978e991421260a2e55d849014f64005930b2528080bbbaa78600";
+-
+-  deps = [
+-    gcc.gcc
+-    qt4
+-    xlibs.libX11
+-    zlib
+-  ];
+-
+-in
+-
+-stdenv.mkDerivation {
+-  name = "mendeley-${version}";
+-
+-  src = fetchurl {
+-    url = url;
+-    sha256 = sha256;
+-  };
+-
+-  buildInputs = [ dpkg makeWrapper which ];
+-
+-  unpackPhase = "true";
+-
+-  installPhase = ''
+-    dpkg-deb -x $src $out
+-    mv $out/opt/mendeleydesktop/{bin,lib,plugins,share} $out
+-
+-    interpreter=$(patchelf --print-interpreter $(readlink -f $(which patchelf)))
+-    patchelf --set-interpreter $interpreter $out/bin/mendeleydesktop
+-
+-    librarypath="${stdenv.lib.makeLibraryPath deps}:$out/lib:$out/lib/qt"
+-    wrapProgram $out/bin/mendeleydesktop --prefix LD_LIBRARY_PATH : "$librarypath"
+-  '';
+-
+-  dontStrip = true;
+-  dontPatchElf = true;
+-
+-  meta = {
+-    homepage = http://www.mendeley.com;
+-    description = "A reference manager and academic social network";
+-    license = stdenv.lib.licenses.unfree;
+-  };
+-
+-}
