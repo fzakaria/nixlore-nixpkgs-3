@@ -1,31 +1,30 @@
 From: "Badi' Abdul-Wahid" <abdulwahidc@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/14] typo fix
-Date: Wed, 28 Jan 2015 07:43:12 +0000
-Message-ID: <6017.patch.89c36b235883@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/14] restrict platforms to Linux
+Date: Wed, 28 Jan 2015 07:43:13 +0000
+Message-ID: <6017.patch.342bf1e46161@nixpkgs.nixlore.dev>
 In-Reply-To: <6017@nixpkgs.nixlore.dev>
 References: <6017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6017/commits/89c36b235883c908d690a59cf3a75d3882c7075b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6017/commits/342bf1e46161a0b0e9acfb422659dc17ca1bf0dc
 X-GitHub-Login: paholg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/office/mendeley/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 24c3742b8b4a..9540fbf5a9a0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10527,7 +10527,7 @@ let
+diff --git a/pkgs/applications/office/mendeley/default.nix b/pkgs/applications/office/mendeley/default.nix
+index 0ef157f82b06..32123d23c5b7 100644
+--- a/pkgs/applications/office/mendeley/default.nix
++++ b/pkgs/applications/office/mendeley/default.nix
+@@ -60,6 +60,7 @@ stdenv.mkDerivation {
+     homepage = http://www.mendeley.com;
+     description = "A reference manager and academic social network";
+     license = stdenv.lib.licenses.unfree;
++    platforms = stdenv.lib.platforms.linux;
+   };
  
-   mcomix = callPackage ../applications/graphics/mcomix { };
- 
--  mendeley = callPackage ../application/office/mendeley { };
-+  mendeley = callPackage ../applications/office/mendeley { };
- 
-   mercurial = callPackage ../applications/version-management/mercurial {
-     inherit (pythonPackages) curses docutils;
+ }
