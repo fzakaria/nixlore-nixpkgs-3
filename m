@@ -1,73 +1,89 @@
-From: "Tobias Geerinckx-Rice" <tobias.geerinckx.rice@gmail.com>
+From: "Sven Keidel" <svenkeidel@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/14] Add exfat-utils 1.1.1: free exFAT file system utilities
-Date: Wed, 28 Jan 2015 07:43:15 +0000
-Message-ID: <6017.patch.9cd61d21439a@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/14] zeal: new package
+Date: Wed, 28 Jan 2015 07:43:16 +0000
+Message-ID: <6017.patch.f2e6b3cb4129@nixpkgs.nixlore.dev>
 In-Reply-To: <6017@nixpkgs.nixlore.dev>
 References: <6017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6017/commits/9cd61d21439a7077c161ef2270bd3768788f7ca1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6017/commits/f2e6b3cb412951a7cfbfcb9b39a6c2b8b2a95858
 X-GitHub-Login: paholg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/filesystems/exfat-utils/default.nix | 34 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/tools/filesystems/exfat-utils/default.nix
+ pkgs/data/documentation/zeal/default.nix | 50 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 +
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/data/documentation/zeal/default.nix
 
-diff --git a/pkgs/tools/filesystems/exfat-utils/default.nix b/pkgs/tools/filesystems/exfat-utils/default.nix
+diff --git a/pkgs/data/documentation/zeal/default.nix b/pkgs/data/documentation/zeal/default.nix
 new file mode 100644
-index 000000000000..a767ba36b3fa
+index 000000000000..5489d1ef1b1d
 --- /dev/null
-+++ b/pkgs/tools/filesystems/exfat-utils/default.nix
-@@ -0,0 +1,34 @@
-+{ stdenv, fetchurl, scons }:
++++ b/pkgs/data/documentation/zeal/default.nix
+@@ -0,0 +1,50 @@
++{ stdenv, fetchFromGitHub, pkgconfig, qt5, libarchive }:
 +
-+let version = "1.1.1"; in
 +stdenv.mkDerivation rec {
-+  name = "exfat-utils-${version}";
++  version = "20141123";
++  name = "zeal-${version}";
 +
-+  src = fetchurl {
-+    sha256 = "0ck2snhlhp965bb9a4y1g2lpl979sw1yznm79wbavyv174458i66";
-+    url = "https://docs.google.com/uc?export=download&id=0B7CLI-REKbE3UzNtSkRvdHBpdjQ";
-+    name = "${name}.tar.gz";
++  src = fetchFromGitHub {
++    owner = "zealdocs";
++    repo = "zeal";
++    rev = "76405f8387d6a82697faab9630c78f31417d8450";
++    sha256 = "1057py3j2flzxyiks031s0mwm9h82v033iqn5cq8sycmrb3ihj2s";
 +  };
 +
-+  meta = with stdenv.lib; {
-+    description = "Free exFAT file system utilities";
-+    longDescription = ''
-+      Full-featured exFAT file system implementation for GNU/Linux and other
-+      Unix-like systems.
-+    '';
-+    homepage = https://code.google.com/p/exfat;
-+    license = with licenses; gpl2Plus;
-+    platforms = with platforms; linux;
-+    maintainers = with maintainers; [ nckx ];
-+  };
++  buildInputs = [ pkgconfig qt5 libarchive ];
 +
-+  buildInputs = [ scons ];
-+
-+  buildPhase = ''
-+    export CCFLAGS="-std=c99"
-+    mkdir -pv $out/sbin
-+    scons DESTDIR=$out/sbin install
++  patchPhase = ''
++    substituteInPlace src/main.cpp \
++      --replace /usr/share/pixmaps/zeal $out/share/pixmaps/zeal
 +  '';
 +
-+  installPhase = ":";
++  buildPhase = ''
++    qmake PREFIX=$out
++    make
++  '';
++
++  installPhase = ''
++    make INSTALL_ROOT=$out install
++  '';
++
++  preFixup = ''
++    mv $out/usr/bin $out/bin
++    mv $out/usr/share $out/share
++    rmdir $out/usr
++  '';
++
++  enableParallelBuilding = true;
++
++  meta = {
++    description = "Zeal is a simple offline API documentation browser";
++    longDescription = ''
++      Zeal is a simple offline API documentation browser inspired by Dash (OS X
++      app), available for Linux and Windows.
++    '';
++    homepage = "http://zealdocs.org/";
++    licenses = with stdenv.lib.licenses; [ gpl3 ];
++    platforms = stdenv.lib.platforms.linux;
++    maintainers = with stdenv.lib.maintainers; [ skeidel ];
++  };
 +}
++
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 99a8014e7355..665e63f0a95c 100644
+index 665e63f0a95c..895f483d684c 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1157,6 +1157,8 @@ let
+@@ -9343,6 +9343,8 @@ let
  
-   exercism = callPackage ../development/tools/exercism { };
+   xkeyboard_config = xorg.xkeyboardconfig;
  
-+  exfat-utils = callPackage ../tools/filesystems/exfat-utils { };
++  zeal = callPackage ../data/documentation/zeal { };
 +
-   exif = callPackage ../tools/graphics/exif { };
  
-   exiftags = callPackage ../tools/graphics/exiftags { };
+   ### APPLICATIONS
+ 
