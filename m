@@ -1,34 +1,19 @@
-From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] new package: nfd
-Date: Wed, 28 Jan 2015 18:46:59 +0000
-Message-ID: <4954.c71891294@nixpkgs.nixlore.dev>
-In-Reply-To: <4954@nixpkgs.nixlore.dev>
-References: <4954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Updates mono, fsharp and monodevelop
+Date: Wed, 28 Jan 2015 19:56:15 +0000
+Message-ID: <5041.c71903895@nixpkgs.nixlore.dev>
+In-Reply-To: <5041@nixpkgs.nixlore.dev>
+References: <5041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4954#issuecomment-71891294
-X-GitHub-Login: sjmackenzie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5041#issuecomment-71903895
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-travis said: 
+@vbgl I might, or might not be an idiot, but I'm unable to actually run a project within monodevelop. 
 
-```
-[ 41/104] Compiling daemon/mgmt/internal-face.cpp
+When running monodevelop a red circle appears on the top right of the status window that, when clicked on, says: "A platform service implementation has not been found." Pressing on the shiny Play Button results in the Error Console simply stating that "Build canceled". Expected behavior would be that a terminal opens where the program run (i.e., hello world with a Console.ReadLine(); to stop it from closing).
 
-g++: internal compiler error: Killed (program cc1plus)
-Please submit a full bug report,
-with preprocessed source if appropriate.
-```
-
-I presume C++ ran out of memory.
-Please could someone try this out on their localhost and merge if the build succeeds.
-
-Please note line 19 of the patch:
-
-```
- --sysconfdir=$out/etc \
-```
-
-I presume using $out/etc suffices?
+I'm not very good at debugging IDEs, so if there's anything I can help with let me know. I very much appreciate it that you have packaged mono/monodevelop for NixOS ;-)
