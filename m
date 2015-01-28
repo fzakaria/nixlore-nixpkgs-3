@@ -1,64 +1,60 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] kf56.kpackage: patch to allow external paths
-Date: Wed, 28 Jan 2015 15:08:22 +0000
-Message-ID: <6029.patch.41d579747859@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] kf56, plasma52: use ordinary stdenv
+Date: Wed, 28 Jan 2015 15:08:23 +0000
+Message-ID: <6029.patch.aa308252ac8f@nixpkgs.nixlore.dev>
 In-Reply-To: <6029@nixpkgs.nixlore.dev>
 References: <6029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6029/commits/41d579747859f9a97ce453c71564236e98bc983e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6029/commits/aa308252ac8ff9f2cfde1038b10f9287c1b1b9fc
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/kde-frameworks-5.6/default.nix  |  2 ++
- .../kpackage/0001-allow-external-paths.patch  | 25 +++++++++++++++++++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.6/kpackage/0001-allow-external-paths.patch
+ pkgs/desktops/plasma-5.2/default.nix | 4 ----
+ pkgs/top-level/all-packages.nix      | 8 ++------
+ 2 files changed, 2 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/libraries/kde-frameworks-5.6/default.nix b/pkgs/development/libraries/kde-frameworks-5.6/default.nix
-index 237dbdcc713e..a6f3d4ea389d 100644
---- a/pkgs/development/libraries/kde-frameworks-5.6/default.nix
-+++ b/pkgs/development/libraries/kde-frameworks-5.6/default.nix
-@@ -163,6 +163,8 @@ let
+diff --git a/pkgs/desktops/plasma-5.2/default.nix b/pkgs/desktops/plasma-5.2/default.nix
+index 28bdc26bd4e6..4646fda268d9 100644
+--- a/pkgs/desktops/plasma-5.2/default.nix
++++ b/pkgs/desktops/plasma-5.2/default.nix
+@@ -127,10 +127,6 @@ let
+           substituteInPlace kcms/dateandtime/helper.cpp \
+             --subst-var-by hwclock "${utillinux}/sbin/hwclock"
+         '';
+-        enableParallelBuilding = false;
+-        NIX_CFLAGS_COMPILE =
+-          (super.plasma-desktop.NIX_CFLAGS_COMPILE or "")
+-          + " -Wno-error=return-type";
+       };
  
-       kinit = super.kinit // { patches = [ ./kinit/kinit-libpath.patch ]; };
+       plasma-workspace = with pkgs; super.plasma-workspace // {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 302033144861..de8804484819 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5814,9 +5814,7 @@ let
+   kf55 = recurseIntoAttrs (callPackage ../development/libraries/kde-frameworks-5.5 {
+     stdenv = overrideGCC stdenv gccStdInc;
+   });
+-  kf56 = recurseIntoAttrs (callPackage ../development/libraries/kde-frameworks-5.6 {
+-    stdenv = overrideGCC stdenv gccStdInc;
+-  });
++  kf56 = recurseIntoAttrs (callPackage ../development/libraries/kde-frameworks-5.6 {});
+   kf5_latest = kf56;
+   kf5_stable = kf55;
  
-+      kpackage = super.kpackage // { patches = [ ./kpackage/0001-allow-external-paths.patch ]; };
-+
-       kservice = super.kservice // {
-         buildInputs = super.kservice.buildInputs ++ [kf5.kwindowsystem];
-         patches =
-diff --git a/pkgs/development/libraries/kde-frameworks-5.6/kpackage/0001-allow-external-paths.patch b/pkgs/development/libraries/kde-frameworks-5.6/kpackage/0001-allow-external-paths.patch
-new file mode 100644
-index 000000000000..440e979c0086
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.6/kpackage/0001-allow-external-paths.patch
-@@ -0,0 +1,25 @@
-+From fbf10d2059fa1f19a0f0cfa2fda0abb6c435fa78 Mon Sep 17 00:00:00 2001
-+From: Thomas Tuegel <ttuegel@gmail.com>
-+Date: Wed, 28 Jan 2015 07:15:30 -0600
-+Subject: [PATCH] allow external paths
-+
-+---
-+ src/kpackage/package.cpp | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/src/kpackage/package.cpp b/src/kpackage/package.cpp
-+index eb4a09b..f70f1a1 100644
-+--- a/src/kpackage/package.cpp
-++++ b/src/kpackage/package.cpp
-+@@ -758,7 +758,7 @@ PackagePrivate::PackagePrivate()
-+     : QSharedData(),
-+       fallbackPackage(0),
-+       metadata(0),
-+-      externalPaths(false),
-++      externalPaths(true),
-+       valid(false),
-+       checkedValid(false)
-+ {
-+-- 
-+2.1.4
-+
+@@ -12462,9 +12460,7 @@ let
+   plasma51 = recurseIntoAttrs (callPackage ../desktops/plasma-5.1 {
+     stdenv = overrideGCC stdenv gccStdInc;
+   });
+-  plasma52 = recurseIntoAttrs (callPackage ../desktops/plasma-5.2 {
+-    stdenv = overrideGCC stdenv gccStdInc;
+-  });
++  plasma52 = recurseIntoAttrs (callPackage ../desktops/plasma-5.2 {});
+   plasma5_latest = plasma52;
+   plasma5_stable = plasma51;
+ 
