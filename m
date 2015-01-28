@@ -1,32 +1,38 @@
 From: "Edward O'Callaghan" <eocallaghan@alterapraxis.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] libraries/bullet: Bump version 2.80 -> 2.82
-Date: Wed, 28 Jan 2015 08:22:56 +0000
-Message-ID: <6019.patch.6fef24071a72@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] gnupatch: update from 2.7.1 to 2.7.3
+Date: Wed, 28 Jan 2015 08:22:57 +0000
+Message-ID: <6019.patch.969945beab9c@nixpkgs.nixlore.dev>
 In-Reply-To: <6019@nixpkgs.nixlore.dev>
 References: <6019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6019/commits/6fef24071a725ceefcfce2f576ad07f198de9695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6019/commits/969945beab9c1f7a35225388f419e7ea2f5f9baa
 X-GitHub-Login: victoredwardocallaghan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Edward O'Callaghan <eocallaghan@alterapraxis.com>
+Potentially fixes CVE-2015-1196.
 ---
- pkgs/development/libraries/bullet/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/text/gnupatch/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/bullet/default.nix b/pkgs/development/libraries/bullet/default.nix
-index 6320dd58e4c6..c22d78fdd26c 100644
---- a/pkgs/development/libraries/bullet/default.nix
-+++ b/pkgs/development/libraries/bullet/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchurl, cmake, mesa, freeglut }:
+diff --git a/pkgs/tools/text/gnupatch/default.nix b/pkgs/tools/text/gnupatch/default.nix
+index 7b38227cfcc1..138126cf4aaa 100644
+--- a/pkgs/tools/text/gnupatch/default.nix
++++ b/pkgs/tools/text/gnupatch/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, ed }:
  
  stdenv.mkDerivation rec {
--  name = "bullet-2.80"; # vdrift 2012-07-22 doesn't build with 2.81
-+  name = "bullet-2.82"; # vdrift 2012-07-22 doesn't build with 2.81
-   rev = "2531";
+-  name = "patch-2.7.1";
++  name = "patch-2.7.3";
+ 
    src = fetchurl {
-     url = "http://bullet.googlecode.com/files/${name}-rev${rev}.tgz";
+-    url = "mirror://gnu/patch/${name}.tar.gz";
+-    sha256 = "1m9r83b5c154xnxbvgjg4lfff58xjapanj6dmmivqx1liik2hpy0";
++    url = "mirror://gnu/patch/${name}.tar.bz2";
++    sha256 = "0za8wh4lgjk8k9s0rd7y5gjid99126myrh3nkifpi4ny6rkj9xh2";
+   };
+ 
+   buildInputs = stdenv.lib.optional doCheck ed;
