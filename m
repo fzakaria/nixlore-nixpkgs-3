@@ -1,46 +1,24 @@
-From: "Michael Alyn Miller" <malyn@strangeGizmo.com>
+From: "MP2E" <MP2E@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] i3lock: Make sure that man pages get installed
-Date: Wed, 28 Jan 2015 04:53:26 +0000
-Message-ID: <6014.patch.264da9e50923@nixpkgs.nixlore.dev>
-In-Reply-To: <6014@nixpkgs.nixlore.dev>
-References: <6014@nixpkgs.nixlore.dev>
+Subject: Cannot use GHC 7.10.1-RC2 with xmonad (or any environment)
+Date: Wed, 28 Jan 2015 05:21:47 +0000
+Message-ID: <6015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6014/commits/264da9e50923b6ceede0185b18257229adb179fd
-X-GitHub-Login: malyn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6015
+X-GitHub-Login: MP2E
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/i3/lock.nix | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+I understand GHC 7.10.1 isn't production-ready yet, but I think the issue is on our end.
 
-diff --git a/pkgs/applications/window-managers/i3/lock.nix b/pkgs/applications/window-managers/i3/lock.nix
-index 5af4519af03a..d61e71b0cbfa 100644
---- a/pkgs/applications/window-managers/i3/lock.nix
-+++ b/pkgs/applications/window-managers/i3/lock.nix
-@@ -14,13 +14,17 @@ stdenv.mkDerivation rec {
- 
-   makeFlags = "all";
-   installFlags = "PREFIX=\${out} SYSCONFDIR=\${out}/etc";
-+  postInstall = ''
-+    mkdir -p $out/man/man1
-+    cp *.1 $out/man/man1
-+  '';
- 
--  meta = {
--    description = "i3 is a tiling window manager";
--    homepage = http://i3wm.org;
--    maintainers = [ stdenv.lib.maintainers.garbas ];
--    license = stdenv.lib.licenses.bsd3;
--    platforms = stdenv.lib.platforms.all;
-+  meta = with stdenv.lib; {
-+    description = "i3lock is a simple screen locker like slock";
-+    homepage = http://i3wm.org/i3lock/;
-+    maintainers = with maintainers; [ garbas malyn ];
-+    license = licenses.bsd3;
-+    platforms = platforms.all;
-   };
- 
- }
+I get this error message when attempting to use GHC 7.10.1-RC2 to rebuild my system, after every library individually compiled and installed to store : 
+http://lpaste.net/119368
+
+This is what my configs look like:
+https://github.com/MP2E/nix-projects/commit/dd0048842f9f7d7ce7a953ae056a88cd86702460
+
+Very similar errors happen if I try to install haskellEnv(also in that commit) via nix-env. Both of these environments work fine under GHC 7.8.4
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/6015
