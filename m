@@ -1,38 +1,37 @@
 From: "Edward O'Callaghan" <eocallaghan@alterapraxis.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] gnupatch: update from 2.7.1 to 2.7.3
-Date: Wed, 28 Jan 2015 08:22:57 +0000
-Message-ID: <6019.patch.969945beab9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] lirc: update from 0.9.1a to 0.9.2
+Date: Wed, 28 Jan 2015 08:22:58 +0000
+Message-ID: <6019.patch.17d2cb94eb9c@nixpkgs.nixlore.dev>
 In-Reply-To: <6019@nixpkgs.nixlore.dev>
 References: <6019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6019/commits/969945beab9c1f7a35225388f419e7ea2f5f9baa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6019/commits/17d2cb94eb9c1c052d45d84271975e798ae28239
 X-GitHub-Login: victoredwardocallaghan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Potentially fixes CVE-2015-1196.
+Potentially fixes CVE-2013-6404.
 ---
- pkgs/tools/text/gnupatch/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/lirc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/text/gnupatch/default.nix b/pkgs/tools/text/gnupatch/default.nix
-index 7b38227cfcc1..138126cf4aaa 100644
---- a/pkgs/tools/text/gnupatch/default.nix
-+++ b/pkgs/tools/text/gnupatch/default.nix
+diff --git a/pkgs/development/libraries/lirc/default.nix b/pkgs/development/libraries/lirc/default.nix
+index 278eb8e9e523..9f849735083f 100644
+--- a/pkgs/development/libraries/lirc/default.nix
++++ b/pkgs/development/libraries/lirc/default.nix
 @@ -1,11 +1,11 @@
- { stdenv, fetchurl, ed }:
+ { stdenv, fetchurl, alsaLib, bash, help2man }:
  
  stdenv.mkDerivation rec {
--  name = "patch-2.7.1";
-+  name = "patch-2.7.3";
+-  name = "lirc-0.9.1a";
++  name = "lirc-0.9.2";
  
    src = fetchurl {
--    url = "mirror://gnu/patch/${name}.tar.gz";
--    sha256 = "1m9r83b5c154xnxbvgjg4lfff58xjapanj6dmmivqx1liik2hpy0";
-+    url = "mirror://gnu/patch/${name}.tar.bz2";
-+    sha256 = "0za8wh4lgjk8k9s0rd7y5gjid99126myrh3nkifpi4ny6rkj9xh2";
+     url = "mirror://sourceforge/lirc/${name}.tar.bz2";
+-    sha256 = "191vhgsds221rzpzjibj005pfr182hq65hniqfd0qqsl5h1zwq8r";
++    sha256 = "1pd1a7v426hhnj6i6n6xjf2y8yydnw63y53ij40cwvgfrn7r8gsf";
    };
  
-   buildInputs = stdenv.lib.optional doCheck ed;
+   patches = [
