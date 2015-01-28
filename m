@@ -1,24 +1,27 @@
-From: "ts468" <ts468@users.noreply.github.com>
+From: "paholg" <paholg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] New linuxPackages_custom helper function
-Date: Wed, 28 Jan 2015 11:32:16 +0000
-Message-ID: <5999.c71819608@nixpkgs.nixlore.dev>
-In-Reply-To: <5999@nixpkgs.nixlore.dev>
-References: <5999@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] add xflux
+Date: Wed, 28 Jan 2015 11:36:55 +0000
+Message-ID: <6024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5999#issuecomment-71819608
-X-GitHub-Login: ts468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6024
+X-GitHub-Login: paholg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As an example, I use linuxPackages_custom in my /etc/nixos/configuration.nix as in the example below. Is there another configuration option that achieves the same and is already included in NixOS?
+I created a package for [xflux](https://justgetflux.com/linux.html).
 
-boot.kernelPackages = pkgs.linuxPackages_custom {
-    version = "3.18.1-xen";
-    src = pkgs.fetchurl {
-      url = "mirror://kernel/linux/kernel/v3.x/linux-3.18.1.tar.xz";
-      sha256 = "13m0s2m0zg304w86yvcmxgbjl41c4kc420044avi8rnr1xwcscsq";
-    };
-    configfile = /etc/nixos/customKernel.config;
-  };
+> [xflux] makes the color of your computer's display adapt to the time of day, warm at night and like sunlight during the day. 
+
+I'm new to this, so please let me know if I did anything wrong.
+
+I could change the url point to [this github repository](https://github.com/Kilian/f.lux-indicator-applet), which is distinct from the creator of the program, but is linked to from their website.
+
+I think I did the licensing correct (as unfortunate as it is), but it's available [here](https://justgetflux.com/news/pages/eula/).
+
+(Recreating because I screwed up the last one)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6024
+base-commit: 7e045d412aa192187a81f4a3b60d3d8a70b4aa7a
