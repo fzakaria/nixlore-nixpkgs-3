@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] xflux: new package
-Date: Wed, 28 Jan 2015 11:09:23 +0000
-Message-ID: <6017.c71816994@nixpkgs.nixlore.dev>
-In-Reply-To: <6017@nixpkgs.nixlore.dev>
-References: <6017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update firefox-bin to 35.0.1
+Date: Wed, 28 Jan 2015 11:10:31 +0000
+Message-ID: <6011.merged.1422443431@nixpkgs.nixlore.dev>
+In-Reply-To: <6011@nixpkgs.nixlore.dev>
+References: <6011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6017#issuecomment-71816994
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6011
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's ok with that `unpackPhase = true`. Yes please cleanup the PR, it's unmergeable like this because github messed up with the commits.
+Merged into master as fcd3270737940a8aa4c4cdabfc21a244a76a781d.
