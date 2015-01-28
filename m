@@ -1,22 +1,15 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libsigsegv tests fail with recent kernels
-Date: Wed, 28 Jan 2015 15:04:37 +0000
-Message-ID: <6028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: loader: added generic config.boot.loader.timeout option
+Date: Wed, 28 Jan 2015 15:07:03 +0000
+Message-ID: <5772.c71849238@nixpkgs.nixlore.dev>
+In-Reply-To: <5772@nixpkgs.nixlore.dev>
+References: <5772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6028
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5772#issuecomment-71849238
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When using kernel `3.14.29`, the check phase fails with exactly the same errors as was recently reported in their mailing list:
-
-https://lists.gnu.org/archive/html/bug-libsigsegv/2015-01/msg00001.html
-
-The original bug reporter suggested this fix:
-
-https://build.opensuse.org/package/view_file/devel:libraries:c_c++/libsigsegv/libsigsegv-kernel-3.18.2.patch?expand=1
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/6028
+`gummiboot.timeout` seems to behave differently than described. I tried to set it to `null`, `-1` and `0`, but all of these resulted in the menu being skipped instead of shown indefinitely. I'm not entirely sure why, because the code http://cgit.freedesktop.org/gummiboot/tree/src/efi/gummiboot.c#n583 seems to suggest otherwise. Anyway, Lethalman suggested this was another issue entirely, so will not be fixed here.
