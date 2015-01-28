@@ -1,91 +1,21 @@
-From: "Paho Lurie-Gregg" <paho@paholg.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] add xflux
-Date: Wed, 28 Jan 2015 11:36:56 +0000
-Message-ID: <6024.patch.f504d12b29d3@nixpkgs.nixlore.dev>
-In-Reply-To: <6024@nixpkgs.nixlore.dev>
-References: <6024@nixpkgs.nixlore.dev>
+Subject: Re: xhtml package still clash with that shipped with GHC 7.8.4
+Date: Wed, 28 Jan 2015 11:40:11 +0000
+Message-ID: <6012.c71820744@nixpkgs.nixlore.dev>
+In-Reply-To: <6012@nixpkgs.nixlore.dev>
+References: <6012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6024/commits/f504d12b29d35f1abec04464a8c09637cff8e974
-X-GitHub-Login: paholg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6012#issuecomment-71820744
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/maintainers.nix               |  1 +
- pkgs/tools/misc/xflux/default.nix | 39 +++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  2 ++
- 3 files changed, 42 insertions(+)
- create mode 100644 pkgs/tools/misc/xflux/default.nix
+@jraygauthier, thank you very much for the detailed bug report. I appreciate the effort you've put into clarifying the issue. I have a couple of comments in no particular order:
+- The fact that `haskell-defaults.nix` is lacking a `xhtml = null` override is a bug. `xhtml` is a core library in GHC 7.8.4 just like `base` is, and it's a mistake to try and build the exact same version as a user and try to make builds use that one instead of the one that comes with the compiler.
+- Generally speaking, the `haskellPackages` set is slightly unmaintained. I wouldn't say it's dead, but it's smelling funny, IMHO, and you should probably switch to `haskellngPackages` instead, which doesn't have this problem.
+- I have no idea what @slyfox means by calling `xhtml` a "private library". According to `ghc-pkg describe xhtml`, it's by no means private: it's a core library everyone is free to use. As such, he's doing his users no favor by inventing directory trickery that allows them to install another version of `xhtml`, because they'll end up with broken binaries if they ever pick a combination of packages that links both the core and non-core variant of `xhtml` at the same time.
+- GHC's `lib` directory is not a "private" directory. No collision occur when you install different versions of the same library into that place. Collisions occur only if you try to install the exact same library twice -- and this is a good thing, because an installation that provides two competing copies of the same library is inherently broken.
 
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index 8db7c33d1a5d..4621e719cfd9 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -129,6 +129,7 @@
-   olcai = "Erik Timan <dev@timan.info>";
-   orbitz = "Malcolm Matalka <mmatalka@gmail.com>";
-   page = "Carles Pagès <page@cubata.homelinux.net>";
-+  paholg = "Paho Lurie-Gregg <paho@paholg.com>";
-   pashev = "Igor Pashev <pashev.igor@gmail.com>";
-   phreedom = "Evgeny Egorochkin <phreedom@yandex.ru>";
-   pierron = "Nicolas B. Pierron <nixos@nbp.name>";
-diff --git a/pkgs/tools/misc/xflux/default.nix b/pkgs/tools/misc/xflux/default.nix
-new file mode 100644
-index 000000000000..c08947fc1077
---- /dev/null
-+++ b/pkgs/tools/misc/xflux/default.nix
-@@ -0,0 +1,39 @@
-+{stdenv, fetchurl, libXxf86vm, libXext, libX11, libXrandr}:
-+stdenv.mkDerivation {
-+  name = "xflux";
-+  src = fetchurl {
-+    url = https://justgetflux.com/linux/xflux64.tgz;
-+    sha256 = "cc50158fabaeee58c331f006cc1c08fd2940a126e99d37b76c8e878ef20c2021";
-+  };
-+
-+  libPath = stdenv.lib.makeLibraryPath [
-+    stdenv.cc.gcc
-+    libXxf86vm
-+    libXext
-+    libX11
-+    libXrandr
-+  ];
-+
-+  unpackPhase = ''
-+    unpackFile $src;
-+  '';
-+  installPhase = ''
-+    mkdir -p "$out/bin"
-+    cp  xflux "$out/bin"
-+  '';
-+  postFixup = ''
-+    patchelf --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) --set-rpath "$libPath" "$out/bin/xflux"
-+  '';
-+  meta = {
-+    description = "Adjusts your screen to emit warmer light at night";
-+    longDescription = ''
-+      xflux changes the color temperature of your screen to be much warmer
-+      when the sun sets, and then changes it back its colder temperature
-+      when the sun rises.
-+    '';
-+    homepage = https://justgetflux.com/;
-+    license = stdenv.lib.licenses.unfree;
-+    platforms = stdenv.lib.platforms.linux;
-+    maintainers = [ stdenv.lib.maintainers.paholg ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 490a0969ae7d..090a25884160 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2966,6 +2966,8 @@ let
- 
-   xdummy = callPackage ../tools/misc/xdummy { };
- 
-+  xflux = callPackage ../tools/misc/xflux { };
-+
-   xfsprogs = callPackage ../tools/filesystems/xfsprogs { };
- 
-   xml2 = callPackage ../tools/text/xml/xml2 { };
+I hope this helps.
