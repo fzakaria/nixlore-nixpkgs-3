@@ -1,15 +1,15 @@
 From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can we make "mtr" use a setuid wrapper?
-Date: Wed, 28 Jan 2015 21:40:16 +0000
-Message-ID: <6034.c71921941@nixpkgs.nixlore.dev>
-In-Reply-To: <6034@nixpkgs.nixlore.dev>
-References: <6034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add influxdb-backup
+Date: Wed, 28 Jan 2015 21:41:21 +0000
+Message-ID: <6031.merged.1422481281@nixpkgs.nixlore.dev>
+In-Reply-To: <6031@nixpkgs.nixlore.dev>
+References: <6031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6034#issuecomment-71921941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6031
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You could refactor nixos/modules/security/setuid-wrappers.nix to get that support outside of NixOS, but  the wrappers would have to be stored outside /nix/store
+Merged into master as 2d51fe4005b9e7e0ba80ea0d69e685419b40a9ee.
