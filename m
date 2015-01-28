@@ -1,15 +1,15 @@
-From: "paholg" <paholg@users.noreply.github.com>
+From: "cocreature" <cocreature@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/14] Merge branch 'master' of git://github.com/NixOS/nixpkgs
-Date: Wed, 28 Jan 2015 07:43:18 +0000
-Message-ID: <6017.patch.3b259da42e67@nixpkgs.nixlore.dev>
-In-Reply-To: <6017@nixpkgs.nixlore.dev>
-References: <6017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update to openjdk8u31b13
+Date: Wed, 28 Jan 2015 08:03:16 +0000
+Message-ID: <5965.c71795077@nixpkgs.nixlore.dev>
+In-Reply-To: <5965@nixpkgs.nixlore.dev>
+References: <5965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6017/commits/3b259da42e6744d76b22fc2414f4a2bd3c3d00ba
-X-GitHub-Login: paholg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5965#issuecomment-71795077
+X-GitHub-Login: cocreature
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 3b259da42e6744d76b22fc2414f4a2bd3c3d00ba is a merge and has no patch of its own.]
+I added a fix for i686 builds. The current build failed on hydra.
