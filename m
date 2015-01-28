@@ -1,39 +1,30 @@
-From: "Paho Lurie-Gregg" <paho@paholg.com>
+From: "Andrey Arapov" <arno@nixaid.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/14] clean up xflux
-Date: Wed, 28 Jan 2015 07:43:07 +0000
-Message-ID: <6017.patch.a96bddd52a67@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/14] Enable IPv6 in libmilter
+Date: Wed, 28 Jan 2015 07:43:08 +0000
+Message-ID: <6017.patch.ccaefe4b2522@nixpkgs.nixlore.dev>
 In-Reply-To: <6017@nixpkgs.nixlore.dev>
 References: <6017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6017/commits/a96bddd52a67877ccc37246a0c1b6fdec48a8f2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6017/commits/ccaefe4b2522169d50ca0f4b1378a5f705546e7f
 X-GitHub-Login: paholg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/xflux/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/development/libraries/libmilter/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/tools/misc/xflux/default.nix b/pkgs/tools/misc/xflux/default.nix
-index 3c799e912dcd..c08947fc1077 100644
---- a/pkgs/tools/misc/xflux/default.nix
-+++ b/pkgs/tools/misc/xflux/default.nix
-@@ -14,7 +14,6 @@ stdenv.mkDerivation {
-     libXrandr
-   ];
- 
--  phases = [ "unpackPhase" "installPhase" "fixupPhase" ];
-   unpackPhase = ''
-     unpackFile $src;
+diff --git a/pkgs/development/libraries/libmilter/default.nix b/pkgs/development/libraries/libmilter/default.nix
+index 7f925cd9b2a7..23083ec77ac3 100644
+--- a/pkgs/development/libraries/libmilter/default.nix
++++ b/pkgs/development/libraries/libmilter/default.nix
+@@ -23,6 +23,7 @@ stdenv.mkDerivation rec {
+       define(\`confUBINDIR', \`$out/bin')
+       define(\`confINCGRP', \`root')
+       define(\`confLIBGRP', \`root')
++      APPENDDEF(\`confENVDEF', \`-DNETINET6')
+     EOF
+     sh Build -f ./a.m4
    '';
-@@ -22,7 +21,7 @@ stdenv.mkDerivation {
-     mkdir -p "$out/bin"
-     cp  xflux "$out/bin"
-   '';
--  fixupPhase = ''
-+  postFixup = ''
-     patchelf --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) --set-rpath "$libPath" "$out/bin/xflux"
-   '';
-   meta = {
