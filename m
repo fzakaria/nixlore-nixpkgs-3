@@ -1,15 +1,30 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "bstrik" <bstrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xhtml package still clash with that shipped with GHC 7.8.4
-Date: Wed, 28 Jan 2015 11:44:01 +0000
-Message-ID: <6012.closed.1422445441@nixpkgs.nixlore.dev>
-In-Reply-To: <6012@nixpkgs.nixlore.dev>
-References: <6012@nixpkgs.nixlore.dev>
+Subject: windowmaker not properly defined
+Date: Wed, 28 Jan 2015 11:56:53 +0000
+Message-ID: <6025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6012
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6025
+X-GitHub-Login: bstrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+New user of NixOS so bare with me.
+
+I've noticed that I can not use: "services.xserver.windowManager.windowmaker.enable = true".
+I get the following error:
+
+error: The option `services.xserver.windowManager.windowmaker' defined in`/etc/nixos/configuration.nix' does not exist.
+(use ‘--show-trace’ to show detailed location information)
+
+I've tried to do some research and I think this is because in the following file:
+
+nixpkgs/nixos/modules/services/x11/window-managers/default.nix
+
+windowmaker is not defined in the imports.
+
+Can someone please look into this problem or help me find a solution.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/6025
