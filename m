@@ -1,69 +1,73 @@
 From: "Tobias Geerinckx-Rice" <tobias.geerinckx.rice@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/14] Add clex 4.6.patch6: full-screen terminal file manager
-Date: Wed, 28 Jan 2015 07:43:14 +0000
-Message-ID: <6017.patch.d5c90ce68677@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/14] Add exfat-utils 1.1.1: free exFAT file system utilities
+Date: Wed, 28 Jan 2015 07:43:15 +0000
+Message-ID: <6017.patch.9cd61d21439a@nixpkgs.nixlore.dev>
 In-Reply-To: <6017@nixpkgs.nixlore.dev>
 References: <6017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6017/commits/d5c90ce686775c7773a788b525c585137a4cc5af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6017/commits/9cd61d21439a7077c161ef2270bd3768788f7ca1
 X-GitHub-Login: paholg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/clex/default.nix | 30 ++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix  |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/tools/misc/clex/default.nix
+ .../tools/filesystems/exfat-utils/default.nix | 34 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/tools/filesystems/exfat-utils/default.nix
 
-diff --git a/pkgs/tools/misc/clex/default.nix b/pkgs/tools/misc/clex/default.nix
+diff --git a/pkgs/tools/filesystems/exfat-utils/default.nix b/pkgs/tools/filesystems/exfat-utils/default.nix
 new file mode 100644
-index 000000000000..9c32d3c54667
+index 000000000000..a767ba36b3fa
 --- /dev/null
-+++ b/pkgs/tools/misc/clex/default.nix
-@@ -0,0 +1,30 @@
-+{ stdenv, fetchurl, ncurses }:
++++ b/pkgs/tools/filesystems/exfat-utils/default.nix
+@@ -0,0 +1,34 @@
++{ stdenv, fetchurl, scons }:
 +
-+let version = "4.6.patch6"; in
++let version = "1.1.1"; in
 +stdenv.mkDerivation rec {
-+  name = "clex-${version}";
++  name = "exfat-utils-${version}";
 +
 +  src = fetchurl {
-+    sha256 = "0bqa2hc9721d62cfsy5c7a5pzgh9b4px7g4q60xlybkwll19qbbp";
-+    url = "${meta.homepage}/download/${name}.tar.gz";
++    sha256 = "0ck2snhlhp965bb9a4y1g2lpl979sw1yznm79wbavyv174458i66";
++    url = "https://docs.google.com/uc?export=download&id=0B7CLI-REKbE3UzNtSkRvdHBpdjQ";
++    name = "${name}.tar.gz";
 +  };
 +
 +  meta = with stdenv.lib; {
-+    description = "File manager with full-screen terminal interface";
++    description = "Free exFAT file system utilities";
 +    longDescription = ''
-+      CLEX (pronounced KLEKS) displays directory contents including the file
-+      status details and provides features like command history, filename
-+      insertion, or name completion in order to help users to create commands
-+      to be executed by the shell. There are no built-in commands, CLEX is an
-+      add-on to your favorite shell.
++      Full-featured exFAT file system implementation for GNU/Linux and other
++      Unix-like systems.
 +    '';
-+    homepage = http://www.clex.sk;
++    homepage = https://code.google.com/p/exfat;
 +    license = with licenses; gpl2Plus;
 +    platforms = with platforms; linux;
 +    maintainers = with maintainers; [ nckx ];
 +  };
 +
-+  buildInputs = [ ncurses ];
++  buildInputs = [ scons ];
 +
-+  enableParallelBuilding = true;
++  buildPhase = ''
++    export CCFLAGS="-std=c99"
++    mkdir -pv $out/sbin
++    scons DESTDIR=$out/sbin install
++  '';
++
++  installPhase = ":";
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9540fbf5a9a0..99a8014e7355 100644
+index 99a8014e7355..665e63f0a95c 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -925,6 +925,8 @@ let
+@@ -1157,6 +1157,8 @@ let
  
-   clamav = callPackage ../tools/security/clamav { };
+   exercism = callPackage ../development/tools/exercism { };
  
-+  clex = callPackage ../tools/misc/clex { };
++  exfat-utils = callPackage ../tools/filesystems/exfat-utils { };
 +
-   cloc = callPackage ../tools/misc/cloc {
-     inherit (perlPackages) perl AlgorithmDiff RegexpCommon;
-   };
+   exif = callPackage ../tools/graphics/exif { };
+ 
+   exiftags = callPackage ../tools/graphics/exiftags { };
