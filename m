@@ -1,19 +1,19 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "psibi" <psibi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] x11basic: pin C17 instead of gcc 13
-Date: Mon, 14 Dec 2026 20:02:11 +0000
-Message-ID: <594883.r6338560627@nixpkgs.nixlore.dev>
-In-Reply-To: <594883@nixpkgs.nixlore.dev>
-References: <594883@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update default.nix
+Date: Thu, 29 Jan 2015 12:55:32 +0000
+Message-ID: <6056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594883#pullrequestreview-6338560627
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6056
+X-GitHub-Login: psibi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Change it to lowercase to according to the convention presented here: http://nixos.org/nixpkgs/manual/#chap-conventions
 
-old compilers = stinky
+Thanks to goibhniu from #nixos for pointing me this.
 
-Reviewed-by: pyrox0 <pyrox0@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6056
+base-commit: d72047882e5bbf852d0310c12ac315be07356dee
