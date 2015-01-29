@@ -1,15 +1,30 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] nixos: iso-image: use syslinux bootloader for USB booting support
-Date: Wed, 28 Jan 2015 21:50:21 +0000
-Message-ID: <4678.c71923807@nixpkgs.nixlore.dev>
-In-Reply-To: <4678@nixpkgs.nixlore.dev>
-References: <4678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] new package: nfd
+Date: Thu, 29 Jan 2015 00:35:29 +0000
+Message-ID: <4954.c71947043@nixpkgs.nixlore.dev>
+In-Reply-To: <4954@nixpkgs.nixlore.dev>
+References: <4954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4678#issuecomment-71923807
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4954#issuecomment-71947043
+X-GitHub-Login: sjmackenzie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is awesome, did anyone run the tests and see if the live cd boot works as a basic test?
+Okay the sysconfigdir is `$out/etc/ndn`.
+I need to `cp $out/etc/ndn/ndn.conf.sample /etc/ndn/ndn.conf` as per this example: http://named-data.net/doc/NFD/current/INSTALL.html#general
+Then set 
+
+```
+./waf configure \
++ --boost-includes=${boost.dev}/include \
++ --boost-libs=${boost.lib}/lib \
++ --with-libpcap=${libpcap} \
++ --sysconfdir=/etc/ndn \
++ --prefix=$out
+```
+
+I do not have permission to create the `/etc/ndn` folder. 
+
+Please advise.
