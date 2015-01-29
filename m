@@ -1,15 +1,19 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "victoredwardocallaghan" <victoredwardocallaghan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: help2man seems to be broken
-Date: Thu, 29 Jan 2015 12:17:26 +0000
-Message-ID: <5988.reopened.1422533846@nixpkgs.nixlore.dev>
-In-Reply-To: <5988@nixpkgs.nixlore.dev>
-References: <5988@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnupatch: update from 2.7.1 to 2.7.3
+Date: Thu, 29 Jan 2015 12:51:31 +0000
+Message-ID: <6048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5988
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6048
+X-GitHub-Login: victoredwardocallaghan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Potentially fixes CVE-2015-1196.
+
+Signed-off-by: Edward O'Callaghan eocallaghan@alterapraxis.com
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6048
+base-commit: d72047882e5bbf852d0310c12ac315be07356dee
