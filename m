@@ -1,10 +1,12 @@
-From: "victoredwardocallaghan" <victoredwardocallaghan@users.noreply.github.com>
+From: "Edward O'Callaghan" <eocallaghan@alterapraxis.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openssl: update from 1.0.1k to 1.0.2
-Date: Thu, 29 Jan 2015 12:52:39 +0000
-Message-ID: <6052@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openssl: update from 1.0.1k to 1.0.2
+Date: Thu, 29 Jan 2015 12:52:40 +0000
+Message-ID: <6052.patch.4729040bb3ea@nixpkgs.nixlore.dev>
+In-Reply-To: <6052@nixpkgs.nixlore.dev>
+References: <6052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6052/commits/4729040bb3ea7b04efbbc4517f66605d8084e2a3
 X-GitHub-Login: victoredwardocallaghan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -60,8 +62,30 @@ CVE-2014-3513, CVE-2014-3567, CVE-2014-3568, CVE-2014-3570, CVE-2014-3571,
 CVE-2014-3572, CVE-2014-8275, CVE-2014-3569, CVE-2014-3570, CVE-2014-3571,
 CVE-2014-3572, CVE-2014-8275.
 
-Signed-off-by: Edward O'Callaghan eocallaghan@alterapraxis.com
-
+Signed-off-by: Edward O'Callaghan <eocallaghan@alterapraxis.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/6052
-base-commit: d72047882e5bbf852d0310c12ac315be07356dee
+ pkgs/development/libraries/openssl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+index c78cd25e1287..5b139eeafe75 100644
+--- a/pkgs/development/libraries/openssl/default.nix
++++ b/pkgs/development/libraries/openssl/default.nix
+@@ -2,7 +2,7 @@
+ , withCryptodev ? false, cryptodevHeaders }:
+ 
+ let
+-  name = "openssl-1.0.1k";
++  name = "openssl-1.0.2";
+ 
+   opensslCrossSystem = stdenv.lib.attrByPath [ "openssl" "system" ]
+     (throw "openssl needs its platform name cross building" null)
+@@ -43,7 +43,7 @@ stdenv.mkDerivation {
+       "http://www.openssl.org/source/${name}.tar.gz"
+       "http://openssl.linux-mirror.org/source/${name}.tar.gz"
+     ];
+-    sha256 = "0754wzmzr90hiiqs5cy6g3cf8as75ljkhppgyirfg26hpapax7wg";
++    sha256 = "1s988w1h1yxh7lhrhh164hv6vil94lkwzh6g2rfm03dypbrvlj4c";
+   };
+ 
+   patches = patchesCross false;
