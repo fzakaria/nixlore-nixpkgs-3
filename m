@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "solatis" <solatis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl: update from 1.0.1k to 1.0.2
-Date: Thu, 29 Jan 2015 22:20:58 +0000
-Message-ID: <6052.c72116304@nixpkgs.nixlore.dev>
-In-Reply-To: <6052@nixpkgs.nixlore.dev>
-References: <6052@nixpkgs.nixlore.dev>
+Subject: Re: k3b misses cdrkit dependency
+Date: Fri, 30 Jan 2015 01:12:58 +0000
+Message-ID: <6002.c72137158@nixpkgs.nixlore.dev>
+In-Reply-To: <6002@nixpkgs.nixlore.dev>
+References: <6002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6052#issuecomment-72116304
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6002#issuecomment-72137158
+X-GitHub-Login: solatis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably not. From the log it seems the release included some patch that we apply.
+I might be missing something, but wouldn't just adding cdrkit as a dependency solve the problem? If you look at this:
+
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/cd-dvd/cdrkit/default.nix#L19
+
+it makes wodin alias to cdrecord, which seems to work just fine in this case.
