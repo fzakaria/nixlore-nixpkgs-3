@@ -1,26 +1,22 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos: loader: added generic config.boot.loader.timeout option
-Date: Fri, 30 Jan 2015 12:47:50 +0000
-Message-ID: <5772.c72195905@nixpkgs.nixlore.dev>
-In-Reply-To: <5772@nixpkgs.nixlore.dev>
-References: <5772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update EFL and Enlightenment
+Date: Fri, 30 Jan 2015 14:31:44 +0000
+Message-ID: <6003.c72209289@nixpkgs.nixlore.dev>
+In-Reply-To: <6003@nixpkgs.nixlore.dev>
+References: <6003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5772#issuecomment-72195905
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6003#issuecomment-72209289
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! I'll integrate this into the syslinux PR.
+Cool. But not enough, if I’m not mistaken. Following instructions from http://docs.enlightenment.org/auto/elementary/group__Start.html yields an error when running `make`:
 
-On Fri, Jan 30, 2015 at 10:41 AM, lethalman notifications@github.com
-wrote:
-
-> Merged manually in a239775
-> https://github.com/NixOS/nixpkgs/commit/a239775488722bc8325e9d5bdfefd20bfab38164
-> . I changed the gummiboot timeout from 1000 to 10000. Thanks.
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/pull/5772#issuecomment-72176450.
+```
+cc -DHAVE_CONFIG_H -I. -I.   -I/nix/store/xyiiynmkbf8v0mlcccsc13zzkzmrqdhg-elementary-1.12.3/include/elementary-1  -g -O2 -MT myapp-main.o -MD -MP -MF .deps/myapp-main.Tpo -c -o myapp-main.o `test -f 'main.c' || echo './'`main.c
+In file included from main.c:1:0:
+/nix/store/xyiiynmkbf8v0mlcccsc13zzkzmrqdhg-elementary-1.12.3/include/elementary-1/Elementary.h:66:24: fatal error: Efl_Config.h: No such file or directory
+ #include "Efl_Config.h"
+```
