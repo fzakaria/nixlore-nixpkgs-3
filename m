@@ -1,15 +1,16 @@
-From: "matejc" <matejc@users.noreply.github.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] default applications for xserver specified by mime types
-Date: Fri, 30 Jan 2015 20:09:37 +0000
-Message-ID: <5966.c72262646@nixpkgs.nixlore.dev>
-In-Reply-To: <5966@nixpkgs.nixlore.dev>
-References: <5966@nixpkgs.nixlore.dev>
+Subject: Re: Cross compilation regression due to ccCross
+Date: Fri, 30 Jan 2015 20:56:57 +0000
+Message-ID: <5944.c72268994@nixpkgs.nixlore.dev>
+In-Reply-To: <5944@nixpkgs.nixlore.dev>
+References: <5944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5966#issuecomment-72262646
-X-GitHub-Login: matejc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5944#issuecomment-72268994
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I like the `pkgs.mkDefaultApps` idea. I will refactor few things that are bothering me and move the script somewhere else (any suggestions?), but I will leave `services.xserver.defaultApps`, at least for now.
+Could we just merge this? It's a one-liner :)
+One could even argue that it's fine the way it is, since cross-compilation is only supported with gcc.
