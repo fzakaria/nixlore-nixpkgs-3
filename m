@@ -1,16 +1,15 @@
-From: "ambrop72" <ambrop72@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [WIP] Some work on getting the ARM bootstrap tools working.
-Date: Fri, 30 Jan 2015 01:34:52 +0000
-Message-ID: <6042.c72139168@nixpkgs.nixlore.dev>
-In-Reply-To: <6042@nixpkgs.nixlore.dev>
-References: <6042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] rename gcc-wrapper to cc-wrapper and make compatible with clang
+Date: Fri, 30 Jan 2015 06:12:05 +0000
+Message-ID: <5676.c72158785@nixpkgs.nixlore.dev>
+In-Reply-To: <5676@nixpkgs.nixlore.dev>
+References: <5676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6042#issuecomment-72139168
-X-GitHub-Login: ambrop72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5676#issuecomment-72158785
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah yes, I was mistakenly expecting it to work in a chroot.
-I've did some more changes, and at this point it seems to be working - by that I mean, I am 10 minutes into a compile of Perl using these bootstrap-tools.
+@edolstra @rbvermaa  tried to delete the jobset to no effect, can you guys nuke it in the db?
