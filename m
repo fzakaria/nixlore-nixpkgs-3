@@ -1,26 +1,15 @@
-From: "joehillen" <joehillen@users.noreply.github.com>
+From: "jgeerds" <jgeerds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: DNS fails during nixos-install in Virtualbox
-Date: Fri, 30 Jan 2015 00:02:31 +0000
-Message-ID: <6066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtoxcore, utox, qtox, toxic: Update to the newest Dev version
+Date: Fri, 30 Jan 2015 09:38:02 +0000
+Message-ID: <6065.c72176141@nixpkgs.nixlore.dev>
+In-Reply-To: <6065@nixpkgs.nixlore.dev>
+References: <6065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6066
-X-GitHub-Login: joehillen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6065#issuecomment-72176141
+X-GitHub-Login: jgeerds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been trying to automate building a NixOS Vagrant image [here](https://github.com/joehillen/nixbox), and I'm running into an issue with DNS.
-
-https://gist.github.com/joehillen/93c3798956a633ecb3fa#file-nixos-install-log-L2799
-
-To reproduce, install virtualbox and [packer](https://www.packer.io/) and run:
-
-```
-git clone https://github.com/joehillen/nixbox
-cd  nixbox
-make
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/6066
+tox is a bit complicated due to missing stable releases. It's very likely that this PR will break qtox, toxic and tox-bootstrapd. Could you please check if these packages work with the newer libtoxcore version? Shouldn't be a big deal. Just try to build the packages and check whether you can start it
