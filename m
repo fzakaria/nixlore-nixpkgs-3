@@ -1,15 +1,15 @@
-From: "jgeerds" <jgeerds@users.noreply.github.com>
+From: "maxigit" <maxigit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: 2015.01.25 -> 2015.01.30.2
-Date: Sat, 31 Jan 2015 10:29:00 +0000
-Message-ID: <6074.merged.1422700140@nixpkgs.nixlore.dev>
-In-Reply-To: <6074@nixpkgs.nixlore.dev>
-References: <6074@nixpkgs.nixlore.dev>
+Subject: Re: Can't activate php in httpd
+Date: Sat, 31 Jan 2015 10:31:47 +0000
+Message-ID: <6073.c72312642@nixpkgs.nixlore.dev>
+In-Reply-To: <6073@nixpkgs.nixlore.dev>
+References: <6073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6074
-X-GitHub-Login: jgeerds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6073#issuecomment-72312642
+X-GitHub-Login: maxigit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7ef048ebe4a5648aad6464af4823b6ebd3a2e21.
+I added this line and its working now. Thank you very much.
