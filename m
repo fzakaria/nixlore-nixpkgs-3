@@ -1,32 +1,23 @@
 From: "ashalkhakov" <ashalkhakov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] GNUstep packages for NixOS
-Date: Fri, 30 Jan 2015 11:07:47 +0000
-Message-ID: <5197.c72185931@nixpkgs.nixlore.dev>
+Date: Sat, 31 Jan 2015 10:04:18 +0000
+Message-ID: <5197.c72311901@nixpkgs.nixlore.dev>
 In-Reply-To: <5197@nixpkgs.nixlore.dev>
 References: <5197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5197#issuecomment-72185931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5197#issuecomment-72311901
 X-GitHub-Login: ashalkhakov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suppose it does something more complicated. Having Gorm in PATH is not
-sufficient. I'll take a look at this issue after tackling NSNotifications
-not working.
+I think I've tracked down the following issue. GWorkspace, when run, fails with "Problem posting notification", with the reason being: NSURL initFileURLWithPath nil string parameter.
 
-2015-01-30 16:57 GMT+06:00 lethalman notifications@github.com:
+This is due to the call [ws fullPathForApplication: wsname] yielding nil (GWorkspace/Dock/Dock.m:132), where wsname = @".GWorkspace-wrapped". Had wsname been @"GWorkspace", things would go as expected. So, I started thinking about alternatives to makeWrapper.
 
-> Does it run just a gorm executable, or needs some lib etc.? If it's just
-> an executable, then forget about gorm in project center. The user will
-> eventually install gorm and will be IN PATH for projectcenter.
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/pull/5197#issuecomment-72184924.
+I've introduced NIX_GNUSTEP_\* variables, and the runtime wrapper will only export GNUSTEP_CONFIG_FILE, containing definitions of these variables.
 
-## 
+Is it possible to have NixOS maintain NIX_GNUSTEP_\* environment variables automatically? Say a user installs gworkspace, then their NIX_GNUSTEP_SYSTEM_APPS points to ~/.nix-profile/bin. If no GNUstep package is installed, then the NIX_GNUSTEP_SYSTEM_APPS is null (not set). Likewise, if gworkspace is installed system-wide, then NIX_GNUSTEP_SYSTEM_APPS points to a directory under the system-wide profile. Obviously this is only a rough idea.
 
-Cheers,
-Artyom Shalkhakov
+An alternative would be setting these variables manually (e.g. in extraCmds of myEnvFun). Which approach would you recommend, @lethalman?
