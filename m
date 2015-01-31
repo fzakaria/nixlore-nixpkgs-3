@@ -1,37 +1,18 @@
-From: "wyvie" <elijahrum@gmail.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mudlet version
-Date: Sat, 31 Jan 2015 14:09:29 +0000
-Message-ID: <6079.patch.629357c04a7e@nixpkgs.nixlore.dev>
-In-Reply-To: <6079@nixpkgs.nixlore.dev>
-References: <6079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Use newer kernel headers for cross compilation.
+Date: Sat, 31 Jan 2015 14:29:43 +0000
+Message-ID: <6080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6079/commits/629357c04a7e7c6422866f3e6cb42b62afaea880
-X-GitHub-Login: alicerum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6080
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/mudlet/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This is needed for ARMv7/BeagleBone since the old version does not have the `omap2plus_defconfig`.
+I don't know if this breaks anything (I wouldn't worry about it considering cross compilation has been generally broken lately).
 
-diff --git a/pkgs/games/mudlet/default.nix b/pkgs/games/mudlet/default.nix
-index fd8948276f1b..530776903ac5 100644
---- a/pkgs/games/mudlet/default.nix
-+++ b/pkgs/games/mudlet/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "mudlet-${version}";
--  version = "3.0";
-+  version = "3.0.0-delta";
- 
-   src = fetchurl {
--    url = "https://github.com/Mudlet/Mudlet/archive/6bc55dde0499cffab48b0021f27dcff1d57b0b66.zip";
--    sha256 = "c7b9a383d2cf393da730ce07ac8f06478eaec1fdf730054e837e58c598222d38";
-+    url = "https://github.com/Mudlet/Mudlet/archive/Mudlet-${version}.tar.gz";
-+    sha256 = "08fhqd323kgz5s17ac5z9dhkjxcmwvcmvhzy0x1vw4rayhijfrd7";
-   };
- 
-   buildInputs = [ pkgs.unzip qt5 lua5_1 hunspell libzip yajl boost makeWrapper luafilesystem luazip lrexlib luasqlite3 ];
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6080
+base-commit: 59d1d46088e7eea23012a966acde7a055c6955d0
