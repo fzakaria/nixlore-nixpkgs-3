@@ -1,35 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "falsifian" <falsifian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request for Zoneminder
-Date: Sat, 31 Jan 2015 22:34:29 +0000
-Message-ID: <5005.c72340330@nixpkgs.nixlore.dev>
-In-Reply-To: <5005@nixpkgs.nixlore.dev>
-References: <5005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] nixos: iso-image: use syslinux bootloader for USB booting support
+Date: Sat, 31 Jan 2015 23:07:31 +0000
+Message-ID: <4678.c72341673@nixpkgs.nixlore.dev>
+In-Reply-To: <4678@nixpkgs.nixlore.dev>
+References: <4678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5005#issuecomment-72340330
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4678#issuecomment-72341673
+X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here is my tree:
-
-https://github.com/bjornfor/nixpkgs/commits/zoneminder3
-
-Status is that it's still not working properly. There is a webui that talks to the backend, and my web camera seems active (LED is on), but I cannot get live preview in the webui. (And probably other issues I haven't gotten to yet.)
-
-From one of my commit messages (regarding missing live preview in the webui):
-
-```
-I get this in the log:
-
-  lighttpd[21443]: (mod_fastcgi.c.2695) FastCGI-stderr: PHP message: ERR [socket_sendto( /tmp/zm/zms-500183s.sock ) failed: No such file or directory]
-
-And according to this[1], it's because zms (CGI script) isn't running.
-
-[1]: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=741738
-```
-
-At that point I thought to contact upstream for help, but I haven't gotten to it yet.
-
-The tree I linked to above currently adds zoneminder as a lighttpd sub-service. To test it you must add `services.lighttpd = { enable = true; zoneminder.enable = true; }` to configuration.nix.
+@bobvanderlinden On hardware with a USB stick, minimal, using dd (following your "just to be sure" instructions to @kylescottmcgill except for the qemu part). There's a "UEFI boot" option in the BIOS, and it boots with it both enabled and disabled.
