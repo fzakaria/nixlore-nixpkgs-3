@@ -1,34 +1,19 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/20] nixos: iso-image: use syslinux bootloader for USB booting support
-Date: Sat, 31 Jan 2015 13:12:53 +0000
-Message-ID: <4678.c72317281@nixpkgs.nixlore.dev>
+Date: Sat, 31 Jan 2015 19:31:33 +0000
+Message-ID: <4678.c72332341@nixpkgs.nixlore.dev>
 In-Reply-To: <4678@nixpkgs.nixlore.dev>
 References: <4678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4678#issuecomment-72317281
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4678#issuecomment-72332341
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-QEMU tests:
-- `qemu-kvm -cdrom minimal.iso` OK
-- `qemu-system-x86_64 -enable-kvm -bios ovmf.bin -cdrom minimal.iso`, OK, failing for @kylescottmcgill 
-- `qemu-kvm -device piix3-usb-uhci -drive id=my_usb_disk,file=minimal.iso,if=none -device usb-storage,drive=my_usb_disk` OK
-- `qemu-kvm -bios ovmf.bin -device piix3-usb-uhci -drive id=my_usb_disk,file=minimal.iso,if=none -device usb-storage,drive=my_usb_disk` OK
+Thanks for giving it a go. I think it's best to determine what exactly goes wrong. I've put up a speadsheet with the combinations of the different related variables, which should give us some idea what to test. I've filled in @lethalman and @falsifian, please confirm this is indeed correct. If anyone is doing more tests, please fill them into the speadsheet.
 
-Real eeepc x86-64 hardware:
-- `cp minimal.iso /dev/sdc && sync`, FAIL, I get the same problem of @kylescottmcgill. It cannot find the filesystem:
+https://docs.google.com/spreadsheets/d/103doEIjC_Sk_nkmSq9stkVD3tbh4st_4JKYLlXAel84/edit?usp=sharing
 
-```
-mount: mounting /mnt-root/iso/nix-store.squashfs on /mnt-root/nix/.ro-store failed: No such file or directory
-```
-
-And also some other errors before that hinting that the filesystem could not be found.
-
-**Note**: after trying multiple times, it eventually booted. It must be some general timing problem, probably not related to the bootloader.
-- With unetbootin installed on /dev/sdc1, OK!
-
-**Memtest**: doesn't work neither with qemu nor with real hardware. Whatever key I press, it reboots.
-Additionally, the unetbootin memtest entry will boot nixos instead of memtest.
+For me the memtest did boot, but once I started the actual testing, it would reboot. Not sure why yet.
