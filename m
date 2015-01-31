@@ -1,15 +1,15 @@
-From: "maxigit" <maxigit@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't activate php in httpd
-Date: Sat, 31 Jan 2015 11:52:34 +0000
-Message-ID: <6073.reopened.1422705154@nixpkgs.nixlore.dev>
-In-Reply-To: <6073@nixpkgs.nixlore.dev>
-References: <6073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flashplayer: minor update (sha256 correction)
+Date: Sat, 31 Jan 2015 12:17:53 +0000
+Message-ID: <6075.c72315643@nixpkgs.nixlore.dev>
+In-Reply-To: <6075@nixpkgs.nixlore.dev>
+References: <6075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6073
-X-GitHub-Login: maxigit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6075#issuecomment-72315643
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Thanks!
