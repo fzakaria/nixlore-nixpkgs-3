@@ -1,15 +1,16 @@
-From: "svenkeidel" <svenkeidel@users.noreply.github.com>
+From: "maxigit" <maxigit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cool-old-term: rename to cool-retro-term
-Date: Sat, 31 Jan 2015 09:13:16 +0000
-Message-ID: <6071.c72310561@nixpkgs.nixlore.dev>
-In-Reply-To: <6071@nixpkgs.nixlore.dev>
-References: <6071@nixpkgs.nixlore.dev>
+Subject: Can't activate php in httpd
+Date: Sat, 31 Jan 2015 09:25:23 +0000
+Message-ID: <6073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6071#issuecomment-72310561
-X-GitHub-Login: svenkeidel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6073
+X-GitHub-Login: maxigit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The wrong SHA error is interesting. I built the expression like a hundred times and didn't get this error.
+I'm trying to setup a LAMP machine using NixOs. I've managed to install/activate mysql and apache (httpd). However I can't figure out how to activate PHP. I tried `enablePHP=true` in the `service.httpd` sections but it's not recognize. Can someone help or provide me with an example of a working configuration. (I've been trying for 2 days and close to give up on NixOS ..)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/6073
