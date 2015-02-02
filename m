@@ -1,16 +1,48 @@
-From: "alicerum" <alicerum@users.noreply.github.com>
+From: "robberer" <robberer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mudlet version
-Date: Mon, 02 Feb 2015 08:20:42 +0000
-Message-ID: <6079.c72420461@nixpkgs.nixlore.dev>
-In-Reply-To: <6079@nixpkgs.nixlore.dev>
-References: <6079@nixpkgs.nixlore.dev>
+Subject: Re: services.httpd.phpOptions doesn't seem to work.
+Date: Mon, 02 Feb 2015 08:45:00 +0000
+Message-ID: <6089.c72422680@nixpkgs.nixlore.dev>
+In-Reply-To: <6089@nixpkgs.nixlore.dev>
+References: <6089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6079#issuecomment-72420461
-X-GitHub-Login: alicerum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6089#issuecomment-72422680
+X-GitHub-Login: robberer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's the same pre-3.0 version, just another, more stable and bugless build.
-Still waiting for official 3.0 to come. Do you think that might be better to be of version 3.0-delta or anything?
+AFAIK phpOptions and enablePHP does only work on submodules.
+
+I do not use any of these options to get a working php.ini because I had the same issue 1 year ago
+
+```
+{config, pkgs, ...}:
+
+let
+
+phpOptions = pkgs.writeText "php.ini" ''
+  date.timezone = "Europe/Berlin"
+'';
+
+phpIni = pkgs.runCommand "php.ini"
+{
+
+}
+''
+  cat ${pkgs.php}/etc/php-recommended.ini > $out
+  cat ${phpOptions} >> $out
+'';
+in
+
+with pkgs.lib;
+
+{
+  environment.etc.phpIniFile = {
+    source = phpIni;
+    target = "php.ini";
+  };
+}
+```
+
+This writes a /etc/php.ini file which is used by PHP automatically.
