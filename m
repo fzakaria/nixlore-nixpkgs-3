@@ -1,55 +1,33 @@
-From: "Marko Durkovic" <marko@miding.de>
+From: "Florian Friesdorf" <flo@chaoflow.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/27] cygwin: libatomic_ops: add missing interlibrary dep
-Date: Mon, 02 Feb 2015 15:04:24 +0000
-Message-ID: <6101.patch.95943bf8a09c@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/27] cygwin: disable gnumake check because of hanging test
+Date: Mon, 02 Feb 2015 15:04:25 +0000
+Message-ID: <6101.patch.0dde82a0f916@nixpkgs.nixlore.dev>
 In-Reply-To: <6101@nixpkgs.nixlore.dev>
 References: <6101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6101/commits/95943bf8a09cf008b751b477c01d726385b3c02b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6101/commits/0dde82a0f916f8e0e103f55f71b05f0206cff1e0
 X-GitHub-Login: chaoflow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libatomic_ops/default.nix         | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+ .../development/tools/build-managers/gnumake/3.82/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libatomic_ops/default.nix b/pkgs/development/libraries/libatomic_ops/default.nix
-index 35ffe6d5fa59..cf74ed3b5f65 100644
---- a/pkgs/development/libraries/libatomic_ops/default.nix
-+++ b/pkgs/development/libraries/libatomic_ops/default.nix
-@@ -1,4 +1,4 @@
--{stdenv, fetchurl}:
-+{ stdenv, fetchurl, autoconf, automake, libtool }:
- let
-   s = # Generated upstream information
-   rec {
-@@ -9,15 +9,22 @@ let
-     url="http://www.ivmaisoft.com/_bin/atomic_ops/libatomic_ops-7.4.2.tar.gz";
-     sha256="1pdm0h1y7bgkczr8byg20r6bq15m5072cqm5pny4f9crc9gn3yh4";
+diff --git a/pkgs/development/tools/build-managers/gnumake/3.82/default.nix b/pkgs/development/tools/build-managers/gnumake/3.82/default.nix
+index fa7bb9e122ad..ce5eff878ead 100644
+--- a/pkgs/development/tools/build-managers/gnumake/3.82/default.nix
++++ b/pkgs/development/tools/build-managers/gnumake/3.82/default.nix
+@@ -10,8 +10,8 @@ stdenv.mkDerivation {
    };
--  buildInputs = [
--  ];
--in
--stdenv.mkDerivation {
-+  
-+  buildInputs = stdenv.lib.optionals stdenv.isCygwin [ autoconf automake libtool ];
-+
-+in stdenv.mkDerivation {
-   inherit (s) name version;
-   inherit buildInputs;
-+
-   src = fetchurl {
-     inherit (s) url sha256;
-   };
-+
-+  preConfigure = if stdenv.isCygwin then ''
-+      sed -i -e "/libatomic_ops_gpl_la_SOURCES/a libatomic_ops_gpl_la_LIBADD = libatomic_ops.la" src/Makefile.am
-+      ./autogen.sh
-+  '' else null;
-+
-   meta = {
-     inherit (s) version;
-     description = ''A library for semi-portable access to hardware-provided atomic memory update operations'';
+ 
+   /* On Darwin, there are 3 test failures that haven't been investigated
+-     yet.  */
+-  doCheck = !stdenv.isDarwin && !stdenv.isFreeBSD;
++     yet. On cygwin at least parallelsim test hangs. */
++  doCheck = !stdenv.isDarwin && !stdenv.isFreeBSD && !stdenv.isCygwin;
+ 
+   patches =
+     [
