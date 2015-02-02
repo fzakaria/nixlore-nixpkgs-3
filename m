@@ -1,31 +1,31 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellng-mysql: fix build
-Date: Mon, 02 Feb 2015 22:48:36 +0000
-Message-ID: <6111@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellng-mysql: fix build
+Date: Mon, 02 Feb 2015 22:48:37 +0000
+Message-ID: <6111.patch.0ea5bb810cb5@nixpkgs.nixlore.dev>
+In-Reply-To: <6111@nixpkgs.nixlore.dev>
+References: <6111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6111/commits/0ea5bb810cb53b658db4e489dea82d4bab788f60
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should be fixed somewhere in `cabal2nix` instead, but I don't know how exactly. Maybe
-
-```
-buildTools = Set.insert "mysqlConfig" buildTools
-```
-
-just should be replaced with
-
-```
-buildTools = Set.insert "mysql" buildTools
-```
-
-or something like that at https://github.com/NixOS/cabal2nix/blob/ed71c5aecbc767c1740e1b908e1317e45a362bd9/src/Cabal2Nix/PostProcess.hs#L81 
-
-cc @peti
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/6111
-base-commit: b9cc04329b19119ae0b2a410868d014f3f82cf10
+ pkgs/development/haskell-modules/hackage-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index c59e2fe79e87..1c00deb28cd6 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -82872,7 +82872,7 @@ self: {
+        description = "A low-level MySQL client library";
+        license = stdenv.lib.licenses.bsd3;
+        hydraPlatforms = stdenv.lib.platforms.none;
+-     }) { mysqlConfig = null;  inherit (pkgs) zlib;};
++     }) { mysqlConfig = pkgs.mysql; inherit (pkgs) zlib; };
+ 
+   "mysql-effect" = callPackage
+     ({ mkDerivation, base, bytestring, extensible-effects, mysql
