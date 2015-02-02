@@ -1,31 +1,102 @@
-From: "Florian Friesdorf" <flo@chaoflow.net>
+From: "U-user-PC\\user" <flo@chaoflow.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/27] cygwin: asciidoc otherwise tries to install to //nix and fails on cygwin
-Date: Mon, 02 Feb 2015 15:04:32 +0000
-Message-ID: <6101.patch.f3cb5b1d25ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/27] cygwin: popt patches
+Date: Mon, 02 Feb 2015 15:04:33 +0000
+Message-ID: <6101.patch.c38f1d1df3b2@nixpkgs.nixlore.dev>
 In-Reply-To: <6101@nixpkgs.nixlore.dev>
 References: <6101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6101/commits/f3cb5b1d25ace6e1d724a238e99e68d6e085d92e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6101/commits/c38f1d1df3b2967e992e59ceb1d9a47fc3a3c780
 X-GitHub-Login: chaoflow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-'//' on cygwin is the beginning of a SAMBA path
 ---
- pkgs/tools/typesetting/asciidoc/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ .../libraries/popt/1.16-cygwin.patch          | 11 ++++++
+ .../libraries/popt/1.16-vpath.patch           | 34 +++++++++++++++++++
+ pkgs/development/libraries/popt/default.nix   |  7 +++-
+ 3 files changed, 51 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/libraries/popt/1.16-cygwin.patch
+ create mode 100644 pkgs/development/libraries/popt/1.16-vpath.patch
 
-diff --git a/pkgs/tools/typesetting/asciidoc/default.nix b/pkgs/tools/typesetting/asciidoc/default.nix
-index 370f0efb32a0..81a457d0d2d5 100644
---- a/pkgs/tools/typesetting/asciidoc/default.nix
-+++ b/pkgs/tools/typesetting/asciidoc/default.nix
-@@ -255,6 +255,7 @@ stdenv.mkDerivation rec {
-   '';
+diff --git a/pkgs/development/libraries/popt/1.16-cygwin.patch b/pkgs/development/libraries/popt/1.16-cygwin.patch
+new file mode 100644
+index 000000000000..9c084f0b8eaa
+--- /dev/null
++++ b/pkgs/development/libraries/popt/1.16-cygwin.patch
+@@ -0,0 +1,11 @@
++--- origsrc/poptconfig.c	2009-05-20 08:18:07.000000000 -0500
+++++ src/poptconfig.c	2012-03-29 18:13:46.869286100 -0500
++@@ -42,7 +42,7 @@ extern int glob_pattern_p (const char *_
++ /*@=declundef =exportheader =incondefs =protoparammatch =redecl =type @*/
++ #endif	/* __LCLINT__ */
++ 
++-#if !defined(__GLIBC__)
+++#if !defined(__GLIBC__) && !defined(__CYGWIN__)
++ /* Return nonzero if PATTERN contains any metacharacters.
++    Metacharacters can be quoted with backslashes if QUOTE is nonzero.  */
++ static int
+diff --git a/pkgs/development/libraries/popt/1.16-vpath.patch b/pkgs/development/libraries/popt/1.16-vpath.patch
+new file mode 100644
+index 000000000000..4cfa1c8fb4db
+--- /dev/null
++++ b/pkgs/development/libraries/popt/1.16-vpath.patch
+@@ -0,0 +1,34 @@
++--- origsrc/Doxyfile.in	2008-04-26 16:57:32.000000000 -0500
+++++ src/Doxyfile.in	2012-03-29 18:15:56.649709100 -0500
++@@ -460,14 +460,14 @@ WARN_LOGFILE           =
++ # with spaces.
++ 
++ INPUT                  = \
++-                        ./popt.c \
++-                        ./popt.h \
++-                        ./poptconfig.c \
++-                        ./popthelp.c \
++-                        ./poptint.c \
++-                        ./poptint.h \
++-                        ./poptparse.c \
++-			./system.h
+++                        @srcdir@/popt.c \
+++                        @srcdir@/popt.h \
+++                        @srcdir@/poptconfig.c \
+++                        @srcdir@/popthelp.c \
+++                        @srcdir@/poptint.c \
+++                        @srcdir@/poptint.h \
+++                        @srcdir@/poptparse.c \
+++			@srcdir@/system.h
++ 
++ # If the value of the INPUT tag contains directories, you can use the 
++ # FILE_PATTERNS tag to specify one or more wildcard pattern (like *.cpp 
++@@ -658,7 +658,7 @@ HTML_HEADER            =
++ # each generated HTML page. If it is left blank doxygen will generate a 
++ # standard footer.
++ 
++-HTML_FOOTER            = footer_no_timestamp.html
+++HTML_FOOTER            = @srcdir@/footer_no_timestamp.html
++ 
++ # The HTML_STYLESHEET tag can be used to specify a user-defined cascading 
++ # style sheet that is used by each HTML page. It can be used to 
+diff --git a/pkgs/development/libraries/popt/default.nix b/pkgs/development/libraries/popt/default.nix
+index 03f917daa23f..f99514f054a5 100644
+--- a/pkgs/development/libraries/popt/default.nix
++++ b/pkgs/development/libraries/popt/default.nix
+@@ -2,12 +2,17 @@
  
-   preInstall = "mkdir -p $out/etc/vim";
-+  makeFlags = if stdenv.isCygwin then "DESTDIR=/." else null;
+ stdenv.mkDerivation rec {
+   name = "popt-1.16";
+-  
++
+   src = fetchurl {
+     url = "http://rpm5.org/files/popt/${name}.tar.gz";
+     sha256 = "1j2c61nn2n351nhj4d25mnf3vpiddcykq005w2h6kw79dwlysa77";
+   };
  
-   meta = with stdenv.lib; {
-     description = "Text-based document generation system";
++  patches = if stdenv.isCygwin then [
++    ./1.16-cygwin.patch
++    ./1.16-vpath.patch
++  ] else null;
++
+   meta = {
+     description = "command line option parsing library";
+   };
