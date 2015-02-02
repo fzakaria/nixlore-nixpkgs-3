@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Binary-cache-less folk suffers from source repository availability/structure variance
-Date: Mon, 02 Feb 2015 17:32:39 +0000
-Message-ID: <6102.c72499493@nixpkgs.nixlore.dev>
-In-Reply-To: <6102@nixpkgs.nixlore.dev>
-References: <6102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] owncloud: update to 1.7.1
+Date: Mon, 02 Feb 2015 17:35:56 +0000
+Message-ID: <6106.c72500141@nixpkgs.nixlore.dev>
+In-Reply-To: <6106@nixpkgs.nixlore.dev>
+References: <6106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6102#issuecomment-72499493
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6106#issuecomment-72500141
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some hash-addressed fetchurl sources are cached on http://tarballs.nixos.org, but I'm unsure what is stored in there.
+humm, Travis CI build failed on `g++: internal compiler error: Killed (program cc1plus)` , strange? :)
