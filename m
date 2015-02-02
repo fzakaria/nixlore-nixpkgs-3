@@ -1,67 +1,59 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] fprintd: update package
-Date: Mon, 02 Feb 2015 19:05:48 +0000
-Message-ID: <6107.patch.0867c43294be@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] double-conversion: update package
+Date: Mon, 02 Feb 2015 19:05:49 +0000
+Message-ID: <6107.patch.b6dfcaa08ed4@nixpkgs.nixlore.dev>
 In-Reply-To: <6107@nixpkgs.nixlore.dev>
 References: <6107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6107/commits/0867c43294bef1e8b5321e43582bd5500fd2e6af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6107/commits/b6dfcaa08ed4728dfa4c43102c5cd42bcfe9dd7b
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/fprintd/default.nix | 18 ++++++++++--------
- pkgs/tools/security/fprintd/pod.patch   |  9 ---------
- 2 files changed, 10 insertions(+), 17 deletions(-)
- delete mode 100644 pkgs/tools/security/fprintd/pod.patch
+ .../libraries/double-conversion/default.nix   | 21 ++++++++-----------
+ 1 file changed, 9 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/tools/security/fprintd/default.nix b/pkgs/tools/security/fprintd/default.nix
-index bc3fae3d4777..3535aef39e06 100644
---- a/pkgs/tools/security/fprintd/default.nix
-+++ b/pkgs/tools/security/fprintd/default.nix
-@@ -1,17 +1,19 @@
--{ stdenv, fetchurl, pkgconfig, libfprint, intltool, glib, dbus_glib, polkit, nss, pam, systemd }:
-+{ stdenv, fetchgit, automake, autoconf, libtool, pkgconfig, gtk_doc
-+, libfprint, intltool, glib, dbus_glib, polkit, nss, pam, systemd }:
+diff --git a/pkgs/development/libraries/double-conversion/default.nix b/pkgs/development/libraries/double-conversion/default.nix
+index c43942a5f645..07f11d9fa393 100644
+--- a/pkgs/development/libraries/double-conversion/default.nix
++++ b/pkgs/development/libraries/double-conversion/default.nix
+@@ -1,19 +1,16 @@
+-{ stdenv, fetchurl, cmake }:
++{ stdenv, fetchFromGitHub, cmake }:
  
  stdenv.mkDerivation rec {
--  name = "fprintd-0.5.1";
-+  name = "fprintd";
+-  name = "double-conversion-1.1.5";
++  version = "2.0.1";
++  name = "double-conversion-${version}";
  
 -  src = fetchurl {
--    url = "http://people.freedesktop.org/~hadess/${name}.tar.xz";
--    sha256 = "0n3fh28cvqrhjig30lz1p075g0wd7jnhvz1j34n37c0cwc7rfmlj";
-+  src = fetchgit {
-+    url = "git://anongit.freedesktop.org/libfprint/fprintd";
-+    rev = "f7c51b0d585eb63702f0d005081e53f44325df86";
-+    sha256 = "1gmnn72ablfxvv13s0rms5f39hc4y2z97aq44d7l9hblnfn6wq12";
+-    url = "https://double-conversion.googlecode.com/files/${name}.tar.gz";
+-    sha256 = "0hnlyn9r8vd9b3dafnk01ykz4k7bk6xvmvslv93as1cswf7vdvqv";
++  src = fetchFromGitHub {
++    owner = "floitsch";
++    repo = "double-conversion";
++    rev = "v${version}";
++    sha256 = "05x5rdwndgp1vdq2z1bpvng0dd8pn93kw4vhl6nsvv9vsara2q4b";
    };
  
--  patches = [ ./pod.patch ];
+-  unpackPhase = ''
+-    mkdir $name
+-    cd $name
+-    tar xzf $src
+-  '';
 -
-   buildInputs = [ libfprint glib dbus_glib polkit nss pam systemd ];
--  nativeBuildInputs = [ pkgconfig intltool ];
-+  nativeBuildInputs = [ automake libtool autoconf gtk_doc pkgconfig intltool ];
-+
-+  configureScript = "./autogen.sh";
+   nativeBuildInputs = [ cmake ];
  
-   configureFlags = [ "--with-systemdsystemunitdir=$(out)/lib/systemd/system" ];
+   cmakeFlags = [ "-DBUILD_SHARED_LIBS=ON" ];
+@@ -22,7 +19,7 @@ stdenv.mkDerivation rec {
  
-diff --git a/pkgs/tools/security/fprintd/pod.patch b/pkgs/tools/security/fprintd/pod.patch
-deleted file mode 100644
-index 34cf6560cc54..000000000000
---- a/pkgs/tools/security/fprintd/pod.patch
-+++ /dev/null
-@@ -1,9 +0,0 @@
--diff -u -r fprintd-0.5.1/data/fprintd.pod fprintd-0.5.1-pod/data/fprintd.pod
----- fprintd-0.5.1/data/fprintd.pod	2013-06-26 13:10:17.000000000 +0200
--+++ fprintd-0.5.1-pod/data/fprintd.pod	2013-08-17 12:17:36.330332635 +0200
--@@ -100,3 +100,5 @@
-- =over 8
-- 
-- =item B<dbus-daemon>, B<gnome-about-me>
--+
--+=back
+   meta = with stdenv.lib; {
+     description = "Binary-decimal and decimal-binary routines for IEEE doubles";
+-    homepage = https://code.google.com/p/double-conversion/;
++    homepage = https://github.com/floitsch/double-conversion;
+     license = licenses.bsd3;
+     platforms = platforms.unix;
+     maintainers = maintainers.abbradar;
