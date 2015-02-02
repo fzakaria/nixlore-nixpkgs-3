@@ -1,20 +1,15 @@
-From: "deepfire" <deepfire@users.noreply.github.com>
+From: "rdesfo" <rdesfo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Binary-cache-less folk suffers from source repository availability/structure variance
-Date: Mon, 02 Feb 2015 16:01:54 +0000
-Message-ID: <6102@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell: updated yi-language to 0.1.1.0
+Date: Mon, 02 Feb 2015 16:12:21 +0000
+Message-ID: <6103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6102
-X-GitHub-Login: deepfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6103
+X-GitHub-Login: rdesfo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Repositories don't have perfect availability, and even if so, directory layouts change -- ergo, during large rebuild-switch-es it is more of a rule that some source URLs mentioned in the Nix package descriptions become unavailable.
-
-The situation somewhat fits within the tolerance margins on master.. but when one is unable to build a release branch.. it makes one sad indeed.
-
-A global source repository caching layer, that would be tracking central branches would serve a lot of good to those poor souls who insist on compiling from source..
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/6102
+GitHub: https://github.com/NixOS/nixpkgs/pull/6103
+base-commit: 7ee3e777c3c88e4631b653338a7e1d9db108ae5a
