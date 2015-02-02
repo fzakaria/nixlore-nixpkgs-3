@@ -1,49 +1,41 @@
 From: "Marko Durkovic" <marko@miding.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/27] cygwin: libffi
-Date: Mon, 02 Feb 2015 15:04:27 +0000
-Message-ID: <6101.patch.260fd1e11d6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/27] cygwin: opensp
+Date: Mon, 02 Feb 2015 15:04:28 +0000
+Message-ID: <6101.patch.1ecac7440de3@nixpkgs.nixlore.dev>
 In-Reply-To: <6101@nixpkgs.nixlore.dev>
 References: <6101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6101/commits/260fd1e11d6b7d626ee471ee6df985803a95fb5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6101/commits/1ecac7440de328ae4ce0d693eacb4cf8fc86d84c
 X-GitHub-Login: chaoflow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libffi/3.2.1-cygwin.patch | 10 ++++++++++
- pkgs/development/libraries/libffi/default.nix        |  2 ++
- 2 files changed, 12 insertions(+)
- create mode 100644 pkgs/development/libraries/libffi/3.2.1-cygwin.patch
+ pkgs/tools/text/sgml/opensp/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libffi/3.2.1-cygwin.patch b/pkgs/development/libraries/libffi/3.2.1-cygwin.patch
-new file mode 100644
-index 000000000000..f3b38dbd1c16
---- /dev/null
-+++ b/pkgs/development/libraries/libffi/3.2.1-cygwin.patch
-@@ -0,0 +1,10 @@
-+--- libffi-3.2.1/src/closures.c	2014-11-08 13:47:24.000000000 +0100
-++++ libffi-3.2.1/src/closures.c	2015-05-19 10:15:50.059325900 +0200
-+@@ -212,6 +212,7 @@
-+ #include <sys/mman.h>
-+ 
-+ /* Cygwin is Linux-like, but not quite that Linux-like.  */
-++#define is_emutramp_enabled() 0
-+ #define is_selinux_enabled() 0
-+ 
-+ #endif /* !defined(X86_WIN32) && !defined(X86_WIN64) */
-diff --git a/pkgs/development/libraries/libffi/default.nix b/pkgs/development/libraries/libffi/default.nix
-index bc15e88ba2f8..668ac138be83 100644
---- a/pkgs/development/libraries/libffi/default.nix
-+++ b/pkgs/development/libraries/libffi/default.nix
-@@ -8,6 +8,8 @@ stdenv.mkDerivation rec {
-     sha256 = "0dya49bnhianl0r65m65xndz6ls2jn1xngyn72gd28ls3n7bnvnh";
-   };
+diff --git a/pkgs/tools/text/sgml/opensp/default.nix b/pkgs/tools/text/sgml/opensp/default.nix
+index 4b807718baae..92b506aa2c35 100644
+--- a/pkgs/tools/text/sgml/opensp/default.nix
++++ b/pkgs/tools/text/sgml/opensp/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, xmlto, docbook_xml_dtd_412, libxslt, docbook_xsl }:
++{ lib, stdenv, fetchurl, xmlto, docbook_xml_dtd_412, libxslt, docbook_xsl, autoconf, automake, gettext, libiconv, libtool}:
  
-+  patches = if stdenv.isCygwin then [ ./3.2.1-cygwin.patch ] else null;
+ stdenv.mkDerivation {
+   name = "opensp-1.5.2";
+@@ -26,7 +26,11 @@ stdenv.mkDerivation {
+     sed -i -e 's/name="idm.*"//g' $out/share/doc/OpenSP/releasenotes.html
+     '';
+ 
+-  buildInputs = [ xmlto docbook_xml_dtd_412 libxslt docbook_xsl ];
++  preConfigure = if stdenv.isCygwin then "autoreconf -fi" else null;
 +
-   buildInputs = stdenv.lib.optional doCheck dejagnu;
++  # need autoconf, automake, gettext, and libtool for reconfigure
++  buildInputs = stdenv.lib.optionals stdenv.isCygwin [ autoconf automake gettext libiconv libtool ]
++    ++ [ xmlto docbook_xml_dtd_412 libxslt docbook_xsl ];
  
-   configureFlags = [
+   meta = {
+     description = "A suite of SGML/XML processing tools";
