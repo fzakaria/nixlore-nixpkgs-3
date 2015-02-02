@@ -1,102 +1,47 @@
-From: "U-user-PC\\user" <flo@chaoflow.net>
+From: "Florian Friesdorf" <flo@chaoflow.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/27] cygwin: popt patches
-Date: Mon, 02 Feb 2015 15:04:33 +0000
-Message-ID: <6101.patch.c38f1d1df3b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/27] cygwin: zip
+Date: Mon, 02 Feb 2015 15:04:34 +0000
+Message-ID: <6101.patch.f02f971bb26a@nixpkgs.nixlore.dev>
 In-Reply-To: <6101@nixpkgs.nixlore.dev>
 References: <6101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6101/commits/c38f1d1df3b2967e992e59ceb1d9a47fc3a3c780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6101/commits/f02f971bb26a1c317a76ec57bc3b218ed2967705
 X-GitHub-Login: chaoflow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/popt/1.16-cygwin.patch          | 11 ++++++
- .../libraries/popt/1.16-vpath.patch           | 34 +++++++++++++++++++
- pkgs/development/libraries/popt/default.nix   |  7 +++-
- 3 files changed, 51 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/libraries/popt/1.16-cygwin.patch
- create mode 100644 pkgs/development/libraries/popt/1.16-vpath.patch
+ pkgs/tools/archivers/zip/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/popt/1.16-cygwin.patch b/pkgs/development/libraries/popt/1.16-cygwin.patch
-new file mode 100644
-index 000000000000..9c084f0b8eaa
---- /dev/null
-+++ b/pkgs/development/libraries/popt/1.16-cygwin.patch
-@@ -0,0 +1,11 @@
-+--- origsrc/poptconfig.c	2009-05-20 08:18:07.000000000 -0500
-++++ src/poptconfig.c	2012-03-29 18:13:46.869286100 -0500
-+@@ -42,7 +42,7 @@ extern int glob_pattern_p (const char *_
-+ /*@=declundef =exportheader =incondefs =protoparammatch =redecl =type @*/
-+ #endif	/* __LCLINT__ */
-+ 
-+-#if !defined(__GLIBC__)
-++#if !defined(__GLIBC__) && !defined(__CYGWIN__)
-+ /* Return nonzero if PATTERN contains any metacharacters.
-+    Metacharacters can be quoted with backslashes if QUOTE is nonzero.  */
-+ static int
-diff --git a/pkgs/development/libraries/popt/1.16-vpath.patch b/pkgs/development/libraries/popt/1.16-vpath.patch
-new file mode 100644
-index 000000000000..4cfa1c8fb4db
---- /dev/null
-+++ b/pkgs/development/libraries/popt/1.16-vpath.patch
-@@ -0,0 +1,34 @@
-+--- origsrc/Doxyfile.in	2008-04-26 16:57:32.000000000 -0500
-++++ src/Doxyfile.in	2012-03-29 18:15:56.649709100 -0500
-+@@ -460,14 +460,14 @@ WARN_LOGFILE           =
-+ # with spaces.
-+ 
-+ INPUT                  = \
-+-                        ./popt.c \
-+-                        ./popt.h \
-+-                        ./poptconfig.c \
-+-                        ./popthelp.c \
-+-                        ./poptint.c \
-+-                        ./poptint.h \
-+-                        ./poptparse.c \
-+-			./system.h
-++                        @srcdir@/popt.c \
-++                        @srcdir@/popt.h \
-++                        @srcdir@/poptconfig.c \
-++                        @srcdir@/popthelp.c \
-++                        @srcdir@/poptint.c \
-++                        @srcdir@/poptint.h \
-++                        @srcdir@/poptparse.c \
-++			@srcdir@/system.h
-+ 
-+ # If the value of the INPUT tag contains directories, you can use the 
-+ # FILE_PATTERNS tag to specify one or more wildcard pattern (like *.cpp 
-+@@ -658,7 +658,7 @@ HTML_HEADER            =
-+ # each generated HTML page. If it is left blank doxygen will generate a 
-+ # standard footer.
-+ 
-+-HTML_FOOTER            = footer_no_timestamp.html
-++HTML_FOOTER            = @srcdir@/footer_no_timestamp.html
-+ 
-+ # The HTML_STYLESHEET tag can be used to specify a user-defined cascading 
-+ # style sheet that is used by each HTML page. It can be used to 
-diff --git a/pkgs/development/libraries/popt/default.nix b/pkgs/development/libraries/popt/default.nix
-index 03f917daa23f..f99514f054a5 100644
---- a/pkgs/development/libraries/popt/default.nix
-+++ b/pkgs/development/libraries/popt/default.nix
-@@ -2,12 +2,17 @@
+diff --git a/pkgs/tools/archivers/zip/default.nix b/pkgs/tools/archivers/zip/default.nix
+index 92d8a22fa476..e4da0236cdfe 100644
+--- a/pkgs/tools/archivers/zip/default.nix
++++ b/pkgs/tools/archivers/zip/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, enableNLS ? true, libnatspec ? null }:
++{ stdenv, fetchurl, enableNLS ? true, libnatspec ? null, libiconv }:
  
- stdenv.mkDerivation rec {
-   name = "popt-1.16";
--  
-+
-   src = fetchurl {
-     url = "http://rpm5.org/files/popt/${name}.tar.gz";
-     sha256 = "1j2c61nn2n351nhj4d25mnf3vpiddcykq005w2h6kw79dwlysa77";
+ assert enableNLS -> libnatspec != null;
+ 
+@@ -13,13 +13,16 @@ stdenv.mkDerivation {
+     sha256 = "0sb3h3067pzf3a7mlxn1hikpcjrsvycjcnj9hl9b1c3ykcgvps7h";
    };
  
-+  patches = if stdenv.isCygwin then [
-+    ./1.16-cygwin.patch
-+    ./1.16-vpath.patch
-+  ] else null;
-+
++  # should be makeFlags on all archs, not changed yet to prevent rebuild
+   buildFlags="-f unix/Makefile generic";
++  makeFlags = if stdenv.isCygwin then "-f unix/Makefile ${if stdenv.isCygwin then "cygwin" else "generic"}" else null;
+ 
+   installFlags="-f unix/Makefile prefix=$(out) INSTALL=cp";
+ 
+-  patches = if enableNLS then [ ./natspec-gentoo.patch.bz2 ] else [];
++  patches = if (enableNLS && !stdenv.isCygwin) then [ ./natspec-gentoo.patch.bz2 ] else [];
+ 
+-  buildInputs = if enableNLS then [ libnatspec ] else [];
++  buildInputs = stdenv.lib.optional enableNLS libnatspec
++    ++ stdenv.lib.optional stdenv.isCygwin libiconv;
+ 
    meta = {
-     description = "command line option parsing library";
-   };
+     description = "Compressor/archiver for creating and modifying zipfiles";
