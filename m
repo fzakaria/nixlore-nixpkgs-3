@@ -1,93 +1,119 @@
 From: "Luca Bruno" <lethalman88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/22] Port gocode to buildGoPackage
-Date: Tue, 03 Feb 2015 17:16:58 +0000
-Message-ID: <6119.patch.9896829c4954@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/22] Fix and port bosun and scollector to buildGoPackage
+Date: Tue, 03 Feb 2015 17:16:59 +0000
+Message-ID: <6119.patch.df097fe2c3e0@nixpkgs.nixlore.dev>
 In-Reply-To: <6119@nixpkgs.nixlore.dev>
 References: <6119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6119/commits/9896829c49546dd04c418a201c933501237f0f0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6119/commits/df097fe2c3e034956b4beb2fc0620823793704b2
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/gocode/default.nix | 28 ++++++++++-------------
- pkgs/development/tools/gocode/deps.nix    | 27 ----------------------
- 2 files changed, 12 insertions(+), 43 deletions(-)
- delete mode 100644 pkgs/development/tools/gocode/deps.nix
+ pkgs/servers/monitoring/bosun/default.nix    | 37 +++++++------------
+ pkgs/servers/monitoring/bosun/scollector.nix | 39 ++++++++------------
+ 2 files changed, 29 insertions(+), 47 deletions(-)
 
-diff --git a/pkgs/development/tools/gocode/default.nix b/pkgs/development/tools/gocode/default.nix
-index 30e4b79ee38b..0472f5aaaa3f 100644
---- a/pkgs/development/tools/gocode/default.nix
-+++ b/pkgs/development/tools/gocode/default.nix
-@@ -1,23 +1,19 @@
--{ stdenv, lib, go, fetchurl, fetchgit, fetchhg, fetchbzr, fetchFromGitHub }:
-+{ lib, goPackages, fetchFromGitHub }:
- 
+diff --git a/pkgs/servers/monitoring/bosun/default.nix b/pkgs/servers/monitoring/bosun/default.nix
+index b6a6ef8f3bb7..bbe92bd1329b 100644
+--- a/pkgs/servers/monitoring/bosun/default.nix
++++ b/pkgs/servers/monitoring/bosun/default.nix
+@@ -1,29 +1,20 @@
+-{ stdenv, fetchurl, go }:
 -stdenv.mkDerivation rec {
--  name = "gocode";
-+with goPackages;
- 
--  src = import ./deps.nix {
--    inherit stdenv lib fetchgit fetchhg fetchbzr fetchFromGitHub;
-+buildGoPackage rec {
-+  rev = "9b760fdb16f18eafbe0cd274527efd2bd89dfa78";
-+  name = "gocode-${lib.strings.substring 0 7 rev}";
-+  goPackagePath = "github.com/nsf/gocode";
-+  src = fetchFromGitHub {
-+    inherit rev;
-+    owner = "nsf";
-+    repo = "gocode";
-+    sha256 = "0d1wl0x8jkaav6lcfzs70cr6gy0p88cbk5n3p19l6d0h9xz464ax";
-   };
- 
+-  name = "bosun-${version}";
+-  version = "20141215200935";
+-  src = fetchurl {
+-    url = "https://github.com/bosun-monitor/bosun/archive/${version}.tar.gz";
+-    sha256 = "1py4plx5wi4mp05g4c1aa1wa8ny538kp2p4fzhalz33zm2qxbbx9";
+-  };
 -  buildInputs = [ go ];
 -
+-  sourceRoot = ".";
++{ lib, fetchFromGitHub, goPackages }:
+ 
 -  buildPhase = ''
--    export GOPATH=$src
--    go build -v -o gocode github.com/nsf/gocode
+-    mkdir -p src
+-    mv bosun-${version} src/bosun.org
++with goPackages;
+ 
+-    export GOPATH=$PWD
+-    go build -v -o bosun src/bosun.org/cmd/bosun/main.go
 -  '';
 -
 -  installPhase = ''
 -    mkdir -p $out/bin
--    mv gocode $out/bin
+-    cp bosun $out/bin
 -  '';
-+  subPackages = [ "./" ];
++buildGoPackage rec {
++  rev = "20150202222550";
++  name = "bosun-${rev}";
++  goPackagePath = "bosun.org";
++  src = fetchFromGitHub {
++    inherit rev;
++    owner = "bosun-monitor";
++    repo = "bosun";
++    sha256 = "0xrnyq85nxj6rddrhd19r2bz59pzxci6bnjh61j4z8hd6ryp8j2c";
++  };
++  subPackages = [ "cmd/bosun" ];
  
-   meta = with lib; {
-     description = "An autocompletion daemon for the Go programming language";
-diff --git a/pkgs/development/tools/gocode/deps.nix b/pkgs/development/tools/gocode/deps.nix
-deleted file mode 100644
-index 4fd0578496d4..000000000000
---- a/pkgs/development/tools/gocode/deps.nix
-+++ /dev/null
-@@ -1,27 +0,0 @@
--{ stdenv, lib, fetchgit, fetchhg, fetchbzr, fetchFromGitHub }:
--
--let
--  goDeps = [
--    {
--      root = "github.com/nsf/gocode";
--      src = fetchFromGitHub {
--        owner = "nsf";
--        repo = "gocode";
--        rev = "9b760fdb16f18eafbe0cd274527efd2bd89dfa78";
--        sha256 = "0d1wl0x8jkaav6lcfzs70cr6gy0p88cbk5n3p19l6d0h9xz464ax";
--      };
--    }
--  ];
--
--in
--
+-  meta = with stdenv.lib; {
++  meta = with lib; {
+     description = "Time series alerting framework";
+     longDescription = ''
+       An advanced, open-source monitoring and alerting system by Stack Exchange.
+diff --git a/pkgs/servers/monitoring/bosun/scollector.nix b/pkgs/servers/monitoring/bosun/scollector.nix
+index 176d42d382a2..f7e5c99c91de 100644
+--- a/pkgs/servers/monitoring/bosun/scollector.nix
++++ b/pkgs/servers/monitoring/bosun/scollector.nix
+@@ -1,32 +1,23 @@
+-{ stdenv, fetchurl, go }:
 -stdenv.mkDerivation rec {
--  name = "go-deps";
+-  name = "scollector-${version}";
+-  version = "20141204222654";
+-  src = fetchurl {
+-    url = "https://github.com/bosun-monitor/bosun/archive/${version}.tar.gz";
+-    sha256 = "1jwhfwf24zhncrirna3q1vhap4f955bqx3sws3ryk5gp1w99l36n";
+-  };
+-  buildInputs = [ go ];
 -
--  buildCommand =
--    lib.concatStrings
--      (map (dep: ''
--              mkdir -p $out/src/`dirname ${dep.root}`
--              ln -s ${dep.src} $out/src/${dep.root}
--            '') goDeps);
--}
+-  sourceRoot = ".";
++{ lib, fetchFromGitHub, goPackages }:
+ 
+-  buildPhase = ''
+-    mkdir -p src
+-    mv bosun-${version} src/bosun.org
++with goPackages;
+ 
+-    export GOPATH=$PWD
+-    go build -v -o scollector src/bosun.org/cmd/scollector/main.go
+-  '';
+-
+-  installPhase = ''
+-    mkdir -p $out/bin
+-    cp scollector $out/bin
+-  '';
++buildGoPackage rec {
++  rev = "20150202222550";
++  name = "bosun-${rev}";
++  goPackagePath = "bosun.org";
++  src = fetchFromGitHub {
++    inherit rev;
++    owner = "bosun-monitor";
++    repo = "bosun";
++    sha256 = "0xrnyq85nxj6rddrhd19r2bz59pzxci6bnjh61j4z8hd6ryp8j2c";
++  };
++  subPackages = [ "cmd/scollector" ];
+ 
+-  meta = with stdenv.lib; {
++  meta = with lib; {
+     description = "Collect system information and store it in OpenTSDB or Bosun";
+     homepage = http://bosun.org/scollector;
+     license = licenses.mit;
+-    platforms = stdenv.lib.platforms.linux;
++    platforms = platforms.linux;
+   };
+ }
