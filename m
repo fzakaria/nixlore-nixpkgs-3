@@ -1,15 +1,15 @@
 From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ircdHybrid: update from 7.2.3 to 8.2.2
-Date: Tue, 03 Feb 2015 12:34:45 +0000
-Message-ID: <6057.c72643039@nixpkgs.nixlore.dev>
-In-Reply-To: <6057@nixpkgs.nixlore.dev>
-References: <6057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Update my packages
+Date: Tue, 03 Feb 2015 12:36:59 +0000
+Message-ID: <6107.c72643285@nixpkgs.nixlore.dev>
+In-Reply-To: <6107@nixpkgs.nixlore.dev>
+References: <6107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6057#issuecomment-72643039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6107#issuecomment-72643285
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok merging, got no reply from the maintainer. We can always revert. Thanks.
+Just push your own updates, as long as they don't cause mass rebuilds. Push only if each of them can be built with nix-build in chroot.
