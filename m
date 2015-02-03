@@ -1,34 +1,19 @@
-From: "MP2E" <MP2E@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libsigsegv fails 2 tests
-Date: Tue, 03 Feb 2015 21:31:53 +0000
-Message-ID: <6129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Haskell: Correct dependencies for hzk and haskakafka libraries
+Date: Tue, 03 Feb 2015 21:48:20 +0000
+Message-ID: <6123.c72742140@nixpkgs.nixlore.dev>
+In-Reply-To: <6123@nixpkgs.nixlore.dev>
+References: <6123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6129
-X-GitHub-Login: MP2E
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6123#issuecomment-72742140
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-/nix/store/ysmyi3fafm9ngnq7hpzg6pkag4k8bi3h-bootstrap-tools/bin/sh: line 5: 18428 Bus error               ${dir}$tst
-FAIL: stackoverflow1
-/nix/store/ysmyi3fafm9ngnq7hpzg6pkag4k8bi3h-bootstrap-tools/bin/sh: line 5: 18452 Bus error               ${dir}$tst
-FAIL: stackoverflow2
-===================
-2 of 5 tests failed
-===================
-make[2]: *** [check-TESTS] Error 1
-make[2]: Leaving directory `/tmp/nix-build-libsigsegv-2.10.drv-0/libsigsegv-2.10/tests'
-make[1]: *** [check-am] Error 2
-make[1]: Leaving directory `/tmp/nix-build-libsigsegv-2.10.drv-0/libsigsegv-2.10/tests'
-make: *** [check-recursive] Error 1
-builder for ‘/nix/store/p5nrsbpq04cfdbn0ffwx13ld4nqrzjls-libsigsegv-2.10.drv’ failed with exit code 2
-cannot build derivation ‘/nix/store/lg6phvkvazj26alfl2h5p9z3cbnxlihk-stdenv.drv’: 1 dependencies couldn't be built
-cannot build derivation ‘/nix/store/kc8nmhjqjr2b1hy0dsxlbv4z3nrq63cz-chromium-binary-plugins.drv’: 1 dependencies couldn't be built
-error: build of ‘/nix/store/kc8nmhjqjr2b1hy0dsxlbv4z3nrq63cz-chromium-binary-plugins.drv’ failed
-(use ‘--show-trace’ to show detailed location information)
-```
+Now that I think about it, you are right: there's no good solution other than editing the `hackage-packages.nix` file. You need the `= null` overrides gone to make your packages build.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/6129
+I guess, one could run `hackage2nix` to re-generate the file from scratch. The downside is that this would probably introduce some package updates as a side-effect that you don't want.
+
+Interesting problem ... there's no good alternative to manually editing the file. The danger I see with the manual edits is that the re-generation process may come up with some output that isn't what you expected, and then the builds might be broken without you noticing.
