@@ -1,15 +1,15 @@
-From: "lukaslihotzki" <lukaslihotzki@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nvidia: install selected version of 32-bit library
-Date: Tue, 03 Feb 2015 21:11:51 +0000
-Message-ID: <6120.closed.1422997911@nixpkgs.nixlore.dev>
-In-Reply-To: <6120@nixpkgs.nixlore.dev>
-References: <6120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Kafka and c libraries for kafka and zookeeper
+Date: Tue, 03 Feb 2015 21:13:10 +0000
+Message-ID: <6121.c72735863@nixpkgs.nixlore.dev>
+In-Reply-To: <6121@nixpkgs.nixlore.dev>
+References: <6121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6120
-X-GitHub-Login: lukaslihotzki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6121#issuecomment-72735863
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Did you forget to put the two libraries into `all-packages.nix`?
