@@ -1,63 +1,65 @@
 From: "Ben Ford" <ben@perurbis.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] Fix haskakafka library to use rdkafka
-Date: Tue, 03 Feb 2015 18:44:22 +0000
-Message-ID: <6123.patch.5af5d8a8e72b@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] Update hzk to use correct zookeeper_mt
+Date: Tue, 03 Feb 2015 18:44:23 +0000
+Message-ID: <6123.patch.1bb91efe470e@nixpkgs.nixlore.dev>
 In-Reply-To: <6123@nixpkgs.nixlore.dev>
 References: <6123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6123/commits/5af5d8a8e72b07e0b51b3f946db7cf65387979c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6123/commits/1bb91efe470eba1e77fc97f5d8dcdc6befba051d
 X-GitHub-Login: commandodev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 6 ++++++
+ pkgs/development/haskell-modules/configuration-common.nix | 8 +++++++-
  pkgs/development/haskell-modules/hackage-packages.nix     | 2 +-
  pkgs/top-level/all-packages.nix                           | 2 ++
- 3 files changed, 9 insertions(+), 1 deletion(-)
+ 3 files changed, 10 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index ff4d163519a6..14ade0aee3fb 100644
+index 14ade0aee3fb..e9fb90efb817 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -53,6 +53,12 @@ self: super: {
+@@ -53,7 +53,13 @@ self: super: {
  
    # Won't find it's header files without help.
    sfml-audio = appendConfigureFlag super.sfml-audio "--extra-include-dirs=${pkgs.openal}/include/AL";
-+  
-+  haskakafka = overrideCabal super.haskakafka (drv: {
-+    preConfigure = "sed -i -e /extra-lib-dirs/d -e /include-dirs/d haskakafka.cabal";
-+    configureFlags =  "--extra-include-dirs=${pkgs.rdkafka}/include/librdkafka";
+-  
++
++  hzk = overrideCabal super.hzk (drv: {
++    preConfigure = "sed -i -e /include-dirs/d hzk.cabal";
++    configureFlags =  "--extra-include-dirs=${pkgs.zookeeper_mt}/include/zookeeper";
 +    doCheck = false;
-+   });
- 
-   # Foreign dependency name clashes with another Haskell package.
-   libarchive-conduit = super.libarchive-conduit.override { archive = pkgs.libarchive; };
++  });
++       
+   haskakafka = overrideCabal super.haskakafka (drv: {
+     preConfigure = "sed -i -e /extra-lib-dirs/d -e /include-dirs/d haskakafka.cabal";
+     configureFlags =  "--extra-include-dirs=${pkgs.rdkafka}/include/librdkafka";
 diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index c59e2fe79e87..8d2047d003b2 100644
+index 8d2047d003b2..03454695aa10 100644
 --- a/pkgs/development/haskell-modules/hackage-packages.nix
 +++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -54823,7 +54823,7 @@ self: {
-        description = "Kafka bindings for Haskell";
-        license = stdenv.lib.licenses.mit;
+@@ -67455,7 +67455,7 @@ self: {
+        description = "Haskell client library for Apache Zookeeper";
+        license = stdenv.lib.licenses.bsd3;
         hydraPlatforms = stdenv.lib.platforms.none;
--     }) { rdkafka = null;};
+-     }) { zookeeper_mt = null;};
 +     }) { };
  
-   "haskanoid" = callPackage
-     ({ mkDerivation, base, freenect, hcwiid, IfElse, MissingH, mtl, SDL
+   "hzulip" = callPackage
+     ({ mkDerivation, aeson, async, base, bytestring, conduit
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9b68e327e277..a4f1fc1cdee6 100644
+index a4f1fc1cdee6..0fd01a06f235 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7925,6 +7925,8 @@ let
+@@ -8241,6 +8241,8 @@ let
  
-   kafka = callPackage ../servers/kafka { };
+   zookeeper = callPackage ../servers/zookeeper { };
  
-+  rdkafka = callPackage ../development/libraries/rdkafka { };
-+
-   leafnode = callPackage ../servers/news/leafnode { };
++  zookeeper_mt = callPackage ../development/libraries/zookeeper_mt { };
++  
+   xquartz = callPackage ../servers/x11/xquartz { };
+   quartz-wm = callPackage ../servers/x11/quartz-wm { stdenv = clangStdenv; };
  
-   lighttpd = callPackage ../servers/http/lighttpd { };
