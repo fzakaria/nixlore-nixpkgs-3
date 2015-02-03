@@ -1,119 +1,109 @@
 From: "Luca Bruno" <lethalman88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/22] Fix and port bosun and scollector to buildGoPackage
-Date: Tue, 03 Feb 2015 17:16:59 +0000
-Message-ID: <6119.patch.df097fe2c3e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/22] Port gox to buildGoPackage
+Date: Tue, 03 Feb 2015 17:17:00 +0000
+Message-ID: <6119.patch.a594f0bcd5a1@nixpkgs.nixlore.dev>
 In-Reply-To: <6119@nixpkgs.nixlore.dev>
 References: <6119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6119/commits/df097fe2c3e034956b4beb2fc0620823793704b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6119/commits/a594f0bcd5a1e4a9bc36375caa5619130fa06ceb
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/monitoring/bosun/default.nix    | 37 +++++++------------
- pkgs/servers/monitoring/bosun/scollector.nix | 39 ++++++++------------
- 2 files changed, 29 insertions(+), 47 deletions(-)
+ pkgs/development/compilers/go/gox.nix | 56 +++++++--------------------
+ pkgs/top-level/go-packages.nix        | 12 ++++++
+ 2 files changed, 25 insertions(+), 43 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/bosun/default.nix b/pkgs/servers/monitoring/bosun/default.nix
-index b6a6ef8f3bb7..bbe92bd1329b 100644
---- a/pkgs/servers/monitoring/bosun/default.nix
-+++ b/pkgs/servers/monitoring/bosun/default.nix
-@@ -1,29 +1,20 @@
--{ stdenv, fetchurl, go }:
--stdenv.mkDerivation rec {
--  name = "bosun-${version}";
--  version = "20141215200935";
--  src = fetchurl {
--    url = "https://github.com/bosun-monitor/bosun/archive/${version}.tar.gz";
--    sha256 = "1py4plx5wi4mp05g4c1aa1wa8ny538kp2p4fzhalz33zm2qxbbx9";
--  };
--  buildInputs = [ go ];
--
--  sourceRoot = ".";
-+{ lib, fetchFromGitHub, goPackages }:
+diff --git a/pkgs/development/compilers/go/gox.nix b/pkgs/development/compilers/go/gox.nix
+index 932c3967726c..5e0ff97eada3 100644
+--- a/pkgs/development/compilers/go/gox.nix
++++ b/pkgs/development/compilers/go/gox.nix
+@@ -1,49 +1,19 @@
+-{ stdenv, lib, go_1_3, fetchFromGitHub }:
++{ lib, goPackages, fetchFromGitHub }:
  
--  buildPhase = ''
--    mkdir -p src
--    mv bosun-${version} src/bosun.org
+-let
+-  goDeps = [
+-    {
+-      root = "github.com/mitchellh/gox";
+-      src = fetchFromGitHub {
+-        owner = "mitchellh";
+-        repo = "gox";
+-        rev = "c7329055e2aeb253a947e5cc876586ff4ca19199";
+-        sha256 = "0zhb88jjxqn3sdc4bpzvajqvgi9igp5gk03q12gaksaxhy2wl4jy";
+-      };
+-    }
+-    {
+-      root = "github.com/mitchellh/iochan";
+-      src = fetchFromGitHub {
+-        owner = "mitchellh";
+-        repo = "iochan";
+-        rev = "b584a329b193e206025682ae6c10cdbe03b0cd77";
+-        sha256 = "1fcwdhfci41ibpng2j4c1bqfng578cwzb3c00yw1lnbwwhaq9r6b";
+-      };
+-    }
+-  ];
+-  sources = stdenv.mkDerivation rec {
+-    name = "go-deps";
+-    buildCommand =
+-      lib.concatStrings
+-        (map (dep: ''
+-                mkdir -p $out/src/`dirname ${dep.root}`
+-                ln -s ${dep.src} $out/src/${dep.root}
+-              '') goDeps);
+-  };
+-in
+-
+-stdenv.mkDerivation rec {
+-  name = "gox";
 +with goPackages;
  
--    export GOPATH=$PWD
--    go build -v -o bosun src/bosun.org/cmd/bosun/main.go
--  '';
+-  src = sources;
 -
--  installPhase = ''
--    mkdir -p $out/bin
--    cp bosun $out/bin
--  '';
+-  propagatedBuildInputs = [ go_1_3 ];
 +buildGoPackage rec {
-+  rev = "20150202222550";
-+  name = "bosun-${rev}";
-+  goPackagePath = "bosun.org";
++  rev = "c7329055e2aeb253a947e5cc876586ff4ca19199";
++  name = "gox-${lib.strings.substring 0 7 rev}";
++  goPackagePath = "github.com/mitchellh/gox";
 +  src = fetchFromGitHub {
 +    inherit rev;
-+    owner = "bosun-monitor";
-+    repo = "bosun";
-+    sha256 = "0xrnyq85nxj6rddrhd19r2bz59pzxci6bnjh61j4z8hd6ryp8j2c";
++    owner = "mitchellh";
++    repo = "gox";
++    sha256 = "0zhb88jjxqn3sdc4bpzvajqvgi9igp5gk03q12gaksaxhy2wl4jy";
 +  };
-+  subPackages = [ "cmd/bosun" ];
  
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     description = "Time series alerting framework";
-     longDescription = ''
-       An advanced, open-source monitoring and alerting system by Stack Exchange.
-diff --git a/pkgs/servers/monitoring/bosun/scollector.nix b/pkgs/servers/monitoring/bosun/scollector.nix
-index 176d42d382a2..f7e5c99c91de 100644
---- a/pkgs/servers/monitoring/bosun/scollector.nix
-+++ b/pkgs/servers/monitoring/bosun/scollector.nix
-@@ -1,32 +1,23 @@
--{ stdenv, fetchurl, go }:
--stdenv.mkDerivation rec {
--  name = "scollector-${version}";
--  version = "20141204222654";
--  src = fetchurl {
--    url = "https://github.com/bosun-monitor/bosun/archive/${version}.tar.gz";
--    sha256 = "1jwhfwf24zhncrirna3q1vhap4f955bqx3sws3ryk5gp1w99l36n";
--  };
--  buildInputs = [ go ];
--
--  sourceRoot = ".";
-+{ lib, fetchFromGitHub, goPackages }:
- 
--  buildPhase = ''
--    mkdir -p src
--    mv bosun-${version} src/bosun.org
-+with goPackages;
- 
--    export GOPATH=$PWD
--    go build -v -o scollector src/bosun.org/cmd/scollector/main.go
--  '';
--
 -  installPhase = ''
 -    mkdir -p $out/bin
--    cp scollector $out/bin
+-    export GOPATH=$src
+-    go build -v -o $out/bin/gox github.com/mitchellh/gox
 -  '';
-+buildGoPackage rec {
-+  rev = "20150202222550";
-+  name = "bosun-${rev}";
-+  goPackagePath = "bosun.org";
-+  src = fetchFromGitHub {
-+    inherit rev;
-+    owner = "bosun-monitor";
-+    repo = "bosun";
-+    sha256 = "0xrnyq85nxj6rddrhd19r2bz59pzxci6bnjh61j4z8hd6ryp8j2c";
-+  };
-+  subPackages = [ "cmd/scollector" ];
++  buildInputs = [ iochan ];
  
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     description = "Collect system information and store it in OpenTSDB or Bosun";
-     homepage = http://bosun.org/scollector;
-     license = licenses.mit;
--    platforms = stdenv.lib.platforms.linux;
-+    platforms = platforms.linux;
+   meta = with lib; {
+     description = "A simple, no-frills tool for Go cross compilation that behaves a lot like standard go build";
+diff --git a/pkgs/top-level/go-packages.nix b/pkgs/top-level/go-packages.nix
+index d08ebb452ed5..b347252611dd 100644
+--- a/pkgs/top-level/go-packages.nix
++++ b/pkgs/top-level/go-packages.nix
+@@ -216,6 +216,18 @@ let self = _self // overrides; _self = with self; {
+     };
    };
- }
+ 
++  iochan = buildGoPackage rec {
++    rev = "b584a329b193e206025682ae6c10cdbe03b0cd77";
++    name = "iochan-${stdenv.lib.strings.substring 0 7 rev}";
++    goPackagePath = "github.com/mitchellh/iochan";
++    src = fetchFromGitHub {
++      inherit rev;
++      owner = "mitchellh";
++      repo = "iochan";
++      sha256 = "1fcwdhfci41ibpng2j4c1bqfng578cwzb3c00yw1lnbwwhaq9r6b";
++    };
++  };
++
+   log4go = buildGoPackage rec {
+     rev = "48";
+     name = "log4go-${rev}";
