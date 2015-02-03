@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos: mpd: fixes and socket activation
-Date: Mon, 02 Feb 2015 03:18:43 +0000
-Message-ID: <5644.c72401680@nixpkgs.nixlore.dev>
-In-Reply-To: <5644@nixpkgs.nixlore.dev>
-References: <5644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add rubyLibs.synapse and its dependencies
+Date: Tue, 03 Feb 2015 08:25:10 +0000
+Message-ID: <5569.c72611587@nixpkgs.nixlore.dev>
+In-Reply-To: <5569@nixpkgs.nixlore.dev>
+References: <5569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5644#issuecomment-72401680
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5569#issuecomment-72611587
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bennofs I'm not sure if has any effect, systemd starts mpd as the mpd user.
+meh
