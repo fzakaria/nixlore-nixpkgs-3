@@ -1,95 +1,45 @@
 From: "Luca Bruno" <lethalman88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/22] Port syncthing to buildGoPackage
-Date: Tue, 03 Feb 2015 17:17:10 +0000
-Message-ID: <6119.patch.e6e4c867e5f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/22] Use buildFlags in buildGoPackage instead of makeFlags
+Date: Tue, 03 Feb 2015 17:17:11 +0000
+Message-ID: <6119.patch.4ce497e74f3a@nixpkgs.nixlore.dev>
 In-Reply-To: <6119@nixpkgs.nixlore.dev>
 References: <6119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6119/commits/e6e4c867e5f9a4971a3234c0db2f8be712236673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6119/commits/4ce497e74f3aaf2fb1c0c9521505568c61a7ccbb
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/syncthing/default.nix          | 34 +++++++------------
- .../go-modules/generic/default.nix            |  4 +--
- 2 files changed, 14 insertions(+), 24 deletions(-)
+ pkgs/applications/networking/pond/default.nix | 2 +-
+ pkgs/tools/misc/ngrok/default.nix             | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
-index e3c8d148ed8d..643100545551 100644
---- a/pkgs/applications/networking/syncthing/default.nix
-+++ b/pkgs/applications/networking/syncthing/default.nix
-@@ -1,40 +1,30 @@
--{ stdenv, fetchgit, go }:
-+{ lib, fetchgit, goPackages }:
+diff --git a/pkgs/applications/networking/pond/default.nix b/pkgs/applications/networking/pond/default.nix
+index cec1619f32ef..8e89d75dd546 100644
+--- a/pkgs/applications/networking/pond/default.nix
++++ b/pkgs/applications/networking/pond/default.nix
+@@ -16,7 +16,7 @@ buildGoPackage rec {
  
--stdenv.mkDerivation rec {
-+with goPackages;
-+
-+buildGoPackage rec {
-   name = "syncthing-${version}";
-   version = "0.10.21";
--
-+  goPackagePath = "github.com/syncthing/syncthing";
-   src = fetchgit {
-     url = "git://github.com/syncthing/syncthing.git";
-     rev = "refs/tags/v${version}";
-     sha256 = "60cd8607cf7d2837252680f6c2879aba1f35a2c74a47c2f2ea874d6eed2adaa5";
-   };
+   buildInputs = [ trousers net crypto protobuf ed25519 ];
+     
+-  makeFlags = "--tags nogui";
++  buildFlags = "--tags nogui";
  
--  buildInputs = [ go ];
--
--  buildPhase = ''
--    mkdir -p "./dependencies/src/github.com/syncthing/syncthing"
--    cp -r internal "./dependencies/src/github.com/syncthing/syncthing"
--
--    export GOPATH="`pwd`/Godeps/_workspace:`pwd`/dependencies"
--
--    go run build.go test
-+  subPackages = [ "cmd/syncthing" ];
+   meta = with lib; {
+     description = "Forward secure, asynchronous messaging for the discerning";
+diff --git a/pkgs/tools/misc/ngrok/default.nix b/pkgs/tools/misc/ngrok/default.nix
+index e91278c5037c..fa890cfe0fc1 100644
+--- a/pkgs/tools/misc/ngrok/default.nix
++++ b/pkgs/tools/misc/ngrok/default.nix
+@@ -27,7 +27,7 @@ buildGoPackage rec {
+   buildInputs = [ git log4go websocket go-vhost mousetrap termbox-go rcrowley.go-metrics
+                   yaml-v1 go-bindata go-update binarydist osext ];
  
--    mkdir ./bin
-+  buildFlagsArray = "-ldflags=-w -X main.Version v${version}";
+-  makeFlags = "-tags release";
++  buildFlags = "-tags release";
  
--    go build -o ./bin/syncthing -ldflags "-w -X main.Version v${version}" ./cmd/syncthing
--  '';
-+  preBuild = "export GOPATH=$GOPATH:$NIX_BUILD_TOP/go/src/${goPackagePath}/Godeps/_workspace";
- 
--  installPhase = ''
--    mkdir -p $out/bin
--    cp -r ./bin $out
--  '';
-+  doCheck = true;
- 
-   meta = {
-     homepage = http://syncthing.net/;
-     description = "Replaces Dropbox and BitTorrent Sync with something open, trustworthy and decentralized";
--    license = with stdenv.lib.licenses; mit;
--    maintainers = with stdenv.lib.maintainers; [ matejc ];
--    platforms = with stdenv.lib.platforms; linux;
-+    license = with lib.licenses; mit;
-+    maintainers = with lib.maintainers; [ matejc ];
-+    platforms = with lib.platforms; linux;
-   };
- }
-diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
-index 8259de05cf16..fcf991f12f28 100644
---- a/pkgs/development/go-modules/generic/default.nix
-+++ b/pkgs/development/go-modules/generic/default.nix
-@@ -28,12 +28,12 @@ go.stdenv.mkDerivation ( args // {
- 
-     if [ -n "$subPackages" ] ; then
- 	for p in $subPackages ; do
--            go install $makeFlags -p $NIX_BUILD_CORES -v $goPackagePath/$p
-+            go install $buildFlags "''${buildFlagsArray[@]}" -p $NIX_BUILD_CORES -v $goPackagePath/$p
- 	done
-     else
- 	find . -type d | while read d; do
-             for i in $d/*.go; do
--                go install $makeFlags -p $NIX_BUILD_CORES -v $d
-+                go install $buildFlags "''${buildFlagsArray[@]}" -p $NIX_BUILD_CORES -v $d
-                 break
- 	    done
- 	done
+   meta = with stdenv.lib; {
+     description = "Reverse proxy that creates a secure tunnel between from a public endpoint t
