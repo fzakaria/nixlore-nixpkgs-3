@@ -1,15 +1,15 @@
 From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sabnzbd Change service to systemd
-Date: Tue, 03 Feb 2015 12:33:00 +0000
-Message-ID: <6078.c72642854@nixpkgs.nixlore.dev>
-In-Reply-To: <6078@nixpkgs.nixlore.dev>
-References: <6078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update NixOS module files to include WindowMaker
+Date: Tue, 03 Feb 2015 12:34:07 +0000
+Message-ID: <6072.c72642974@nixpkgs.nixlore.dev>
+In-Reply-To: <6072@nixpkgs.nixlore.dev>
+References: <6072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6078#issuecomment-72642854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6072#issuecomment-72642974
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't know how to cc the maintainer of this service, can't find the account on github. Looks fine to me. Thanks.
+@AndersonTorres I'd prefer only the windowmaker change, yes.
