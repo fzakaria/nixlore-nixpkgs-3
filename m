@@ -1,15 +1,17 @@
-From: "ambrop72" <ambrop72@users.noreply.github.com>
+From: "MP2E" <MP2E@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [WIP] Some work on getting the ARM bootstrap tools working.
-Date: Tue, 03 Feb 2015 18:00:38 +0000
-Message-ID: <6042.c72701028@nixpkgs.nixlore.dev>
-In-Reply-To: <6042@nixpkgs.nixlore.dev>
-References: <6042@nixpkgs.nixlore.dev>
+Subject: Re: Cannot use GHC 7.10.1-RC2 with xmonad (or any environment)
+Date: Tue, 03 Feb 2015 20:40:44 +0000
+Message-ID: <6015.c72730058@nixpkgs.nixlore.dev>
+In-Reply-To: <6015@nixpkgs.nixlore.dev>
+References: <6015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6042#issuecomment-72701028
-X-GitHub-Login: ambrop72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6015#issuecomment-72730058
+X-GitHub-Login: MP2E
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One more thing, as far as I can tell, the `unpack` code in the native `make-bootstrap-tools.nix` (both current and the older version you're working with) is dead code only used for the test. The real unpack code is in `default.nix`. If we want the test it should be updated to use the non-dead code.
+@peti Sorry about that. I'll test more before pushing next time.
+
+Works as intended now
