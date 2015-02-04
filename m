@@ -1,34 +1,17 @@
-From: "Joachim Fasting" <joachifm@fastmail.fm>
+From: "cresh" <cresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell-monad-logger: version bump
-Date: Wed, 04 Feb 2015 03:05:53 +0000
-Message-ID: <6134.patch.40b4b1490ded@nixpkgs.nixlore.dev>
-In-Reply-To: <6134@nixpkgs.nixlore.dev>
-References: <6134@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Fix i3 and rxvt-unicode on OS X.
+Date: Wed, 04 Feb 2015 07:07:02 +0000
+Message-ID: <6135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6134/commits/40b4b1490ded164c3a627545a83987c65f8a8a37
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6135
+X-GitHub-Login: cresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The previous version fails to build.
----
- pkgs/development/libraries/haskell/monad-logger/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+These are fixes I made for [joelteon/nixpkgs](https://github.com/joelteon/nixpkgs) that haven't made it over to upstream master, yet.  I've cherry-picked them into this pull request.  You can find the original pull requests and discussions at [https://github.com/joelteon/nixpkgs/pull/16](https://github.com/joelteon/nixpkgs/pull/16) and [https://github.com/joelteon/nixpkgs/pull/19](https://github.com/joelteon/nixpkgs/pull/19).
 
-diff --git a/pkgs/development/libraries/haskell/monad-logger/default.nix b/pkgs/development/libraries/haskell/monad-logger/default.nix
-index 68e3c0164c08..7988819b81cd 100644
---- a/pkgs/development/libraries/haskell/monad-logger/default.nix
-+++ b/pkgs/development/libraries/haskell/monad-logger/default.nix
-@@ -7,8 +7,8 @@
- 
- cabal.mkDerivation (self: {
-   pname = "monad-logger";
--  version = "0.3.11";
--  sha256 = "0ydxv4pdq660dh3cdmsd5lgjkfhh7c62kb5vcl8jl6qmjf8kvmdq";
-+  version = "0.3.11.1";
-+  sha256 = "1vh847ivymhb20sly9aplcm35zcmn7xmibv8lkv1ws9y7s1951p7";
-   buildDepends = [
-     blazeBuilder conduit conduitExtra exceptions fastLogger liftedBase
-     monadControl monadLoops mtl resourcet stm stmChans text
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6135
+base-commit: d593f9e3efdff068e07325e65459d32b5d301109
