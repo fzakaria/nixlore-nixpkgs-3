@@ -1,19 +1,21 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Switch default llvm to 3.5
-Date: Wed, 04 Feb 2015 16:32:50 +0000
-Message-ID: <6133.c72887386@nixpkgs.nixlore.dev>
-In-Reply-To: <6133@nixpkgs.nixlore.dev>
-References: <6133@nixpkgs.nixlore.dev>
+Subject: Memtest86+ 5.01 reboots when started
+Date: Wed, 04 Feb 2015 16:33:56 +0000
+Message-ID: <6145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6133#issuecomment-72887386
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6145
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat fixed the issue, testing the build locally now. I'll merge once it's working as the X dependency isn't an issue.
+This first occurred in #4678, but after testing it seems that this is an issue unrelated to the syslinux bootloading since it also occurs in grub with iso_minimal on commit 2d19af8.
 
-No idea about the RTTI stuff, @copumpkin or @gridaphobe?
+I see 3 possible solutions:
+1. Fixing memtest86+ 5.01 somehow
+2. Reverting to memtest86+ 4.20
+3. Switching the ISO to memtest86 instead of memtest86+
 
-Would be good to update to 3.5.1 but if there's not an immediate need I'd rather wait until the upcoming darwin churn has calmed down a bit and people aren't using long-term forks any more.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/6145
