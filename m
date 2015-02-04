@@ -1,18 +1,15 @@
-From: "k0ral" <k0ral@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termite: added a derivation to install the terminfo only.
-Date: Wed, 04 Feb 2015 17:36:36 +0000
-Message-ID: <6141.c72900266@nixpkgs.nixlore.dev>
-In-Reply-To: <6141@nixpkgs.nixlore.dev>
-References: <6141@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs.gcc fails to build on OS X
+Date: Wed, 04 Feb 2015 17:47:24 +0000
+Message-ID: <6148.c72902360@nixpkgs.nixlore.dev>
+In-Reply-To: <6148@nixpkgs.nixlore.dev>
+References: <6148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6141#issuecomment-72900266
-X-GitHub-Login: k0ral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6148#issuecomment-72902360
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm sorry but that doesn't make sense to me, and from what I've tested, it doesn't work as you describe.
-The build/install steps are executed through a makefile, ie in bash, not in nix language, how would that benefit from laziness ?
-
-On my system, `nix-env -iA nixos.pkgs.rxvt_unicode.terminfo` fetched, built and installed both rxvt-unicode and its terminfo.
+Yeah, building gcc is kind of tricky on recent Mac OS, I think. It's [on our todo list](https://github.com/copumpkin/nixpkgs/issues/5).
