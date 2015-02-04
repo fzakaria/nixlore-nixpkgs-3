@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "meditans" <meditans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] util-linux: fix unshare -r on linux >=3.19
-Date: Wed, 04 Feb 2015 10:08:23 +0000
-Message-ID: <6130.c72829453@nixpkgs.nixlore.dev>
-In-Reply-To: <6130@nixpkgs.nixlore.dev>
-References: <6130@nixpkgs.nixlore.dev>
+Subject: Re: nixOS: keyboard not working after boot
+Date: Wed, 04 Feb 2015 10:12:26 +0000
+Message-ID: <6132.c72830062@nixpkgs.nixlore.dev>
+In-Reply-To: <6132@nixpkgs.nixlore.dev>
+References: <6132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6130#issuecomment-72829453
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6132#issuecomment-72830062
+X-GitHub-Login: meditans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to https://git.kernel.org/cgit/utils/util-linux/util-linux.git/ , it's not yet. From looking at timestamps there, it is usually several months from the first rc till the release.
+Well, it's the integrated keyboard of the laptop.. is there a command that I can use to give you more data?
