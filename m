@@ -1,19 +1,18 @@
-From: "tel" <tel@users.noreply.github.com>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell library system-fileio tests fail
-Date: Wed, 04 Feb 2015 17:08:11 +0000
-Message-ID: <6144.c72894727@nixpkgs.nixlore.dev>
-In-Reply-To: <6144@nixpkgs.nixlore.dev>
-References: <6144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] termite: added a derivation to install the terminfo only.
+Date: Wed, 04 Feb 2015 17:36:36 +0000
+Message-ID: <6141.c72900266@nixpkgs.nixlore.dev>
+In-Reply-To: <6141@nixpkgs.nixlore.dev>
+References: <6141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6144#issuecomment-72894727
-X-GitHub-Login: tel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6141#issuecomment-72900266
+X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't. My nix-fu is weak, but it appears to be a nix packaging issue?
+I'm sorry but that doesn't make sense to me, and from what I've tested, it doesn't work as you describe.
+The build/install steps are executed through a makefile, ie in bash, not in nix language, how would that benefit from laziness ?
 
-Or is the policy to try to convince library authors to ensure that all of their extra files are properly caught by cabal2nix?
-
-A similar problem was occuring with `shake` a little while back, but I haven't tested it recently.
+On my system, `nix-env -iA nixos.pkgs.rxvt_unicode.terminfo` fetched, built and installed both rxvt-unicode and its terminfo.
