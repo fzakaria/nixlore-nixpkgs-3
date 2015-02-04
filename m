@@ -1,17 +1,15 @@
-From: "tel" <tel@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SHA hash incorrect for ghcjs-boot
-Date: Wed, 04 Feb 2015 18:15:09 +0000
-Message-ID: <6143.c72907512@nixpkgs.nixlore.dev>
-In-Reply-To: <6143@nixpkgs.nixlore.dev>
-References: <6143@nixpkgs.nixlore.dev>
+Subject: Re: Binary-cache-less folk suffers from source repository availability/structure variance
+Date: Wed, 04 Feb 2015 18:36:36 +0000
+Message-ID: <6102.c72911503@nixpkgs.nixlore.dev>
+In-Reply-To: <6102@nixpkgs.nixlore.dev>
+References: <6102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6143#issuecomment-72907512
-X-GitHub-Login: tel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6102#issuecomment-72911503
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ha, on `case-insensitive` of all places. Good catch, though!
-
-As `case-insensitive` itself is a submodule of ghcjs-boot it could be nothing more than getting ghcjs-boot to pull a version past that fix.
+Good. That's quite some nontrivial mirroring, which fixes most of this issue, I guess.
