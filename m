@@ -1,31 +1,36 @@
 From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Switch default llvm to 3.5
-Date: Wed, 04 Feb 2015 01:02:07 +0000
-Message-ID: <6133.patch.a1f1d0d44210@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] llvm-3.5: Don't try to use libc++ on linux
+Date: Wed, 04 Feb 2015 01:02:08 +0000
+Message-ID: <6133.patch.0e225c0e3717@nixpkgs.nixlore.dev>
 In-Reply-To: <6133@nixpkgs.nixlore.dev>
 References: <6133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6133/commits/a1f1d0d442100c2f9199f9a9427fbc34e978cd17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6133/commits/0e225c0e37175ed450525dd6c39c3746b6a0268c
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/compilers/llvm/3.5/llvm.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c6ae8dcb0bb1..e355c21596d3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3638,7 +3638,7 @@ let
+diff --git a/pkgs/development/compilers/llvm/3.5/llvm.nix b/pkgs/development/compilers/llvm/3.5/llvm.nix
+index c1b2d69c5da0..00de67c60529 100644
+--- a/pkgs/development/compilers/llvm/3.5/llvm.nix
++++ b/pkgs/development/compilers/llvm/3.5/llvm.nix
+@@ -42,9 +42,11 @@ in stdenv.mkDerivation rec {
+     "-DLLVM_BUILD_TESTS=ON"
+     "-DLLVM_ENABLE_FFI=ON"
+     "-DLLVM_BINUTILS_INCDIR=${binutils}/include"
+-    "-DCMAKE_CXX_FLAGS=-stdlib=libc++"
+   ] ++ stdenv.lib.optional (!isDarwin) "-DBUILD_SHARED_LIBS=ON"
+-    ++ stdenv.lib.optional ( isDarwin) "-DCAN_TARGET_i386=false";
++    ++ stdenv.lib.optionals ( isDarwin) [
++    "-DCMAKE_CXX_FLAGS=-stdlib=libc++"
++    "-DCAN_TARGET_i386=false"
++  ];
  
-   llvm_v = path: callPackage path { };
- 
--  llvmPackages = if stdenv.isDarwin then llvmPackages_35 else llvmPackages_34;
-+  llvmPackages = llvmPackages_35;
- 
-   llvmPackages_34 = recurseIntoAttrs (import ../development/compilers/llvm/3.4 {
-     inherit stdenv newScope fetchurl;
+   postBuild = ''
+     rm -fR $out
