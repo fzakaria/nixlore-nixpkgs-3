@@ -1,15 +1,27 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Switch default llvm to 3.5
-Date: Wed, 04 Feb 2015 16:49:21 +0000
-Message-ID: <6133.merged.1423068561@nixpkgs.nixlore.dev>
-In-Reply-To: <6133@nixpkgs.nixlore.dev>
-References: <6133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bundler-env: add .env
+Date: Wed, 04 Feb 2015 16:51:18 +0000
+Message-ID: <6147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6133
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6147
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e225c0e37175ed450525dd6c39c3746b6a0268c.
+This adds `.env` to `bundlerEnv`-generated derivations, allowing one to do
+
+```
+> nix-shell -A mygem.env
+```
+
+and have all environment of `mygem` inside a shell (with all required gems including itself), with working `irb`. The idea was shamelessly taken from @peti's `haskell-ng`.
+
+I have found no other way to make a shell which would have needed gems -- maybe I have overlooked something? Also, I don't have big Ruby and gems expertise, so I've probably done something in ugly or plain wrong way.
+
+cc @cstrahan
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6147
+base-commit: b45aa294d430af6588d65878c82e1eabc33e8576
