@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "gridaphobe" <gridaphobe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arduino: new package (2nd attempt)
-Date: Wed, 04 Feb 2015 23:11:24 +0000
-Message-ID: <6159.c72960538@nixpkgs.nixlore.dev>
-In-Reply-To: <6159@nixpkgs.nixlore.dev>
-References: <6159@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fix xorgserver / xquartz on darwin
+Date: Wed, 04 Feb 2015 23:16:53 +0000
+Message-ID: <6160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6159#issuecomment-72960538
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6160
+X-GitHub-Login: gridaphobe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Making a PR to let travis check it for me.
+@shlevy mind glancing at this real quick to make sure the addition of `bootstrap_cmds` won't force a rebuild of anything on linux?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6160
+base-commit: e14d39b97bdd08911eff64482ce3837e3a028ef1
