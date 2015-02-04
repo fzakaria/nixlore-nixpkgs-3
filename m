@@ -1,15 +1,25 @@
-From: "cresh" <cresh@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Fix i3 and rxvt-unicode on OS X.
-Date: Wed, 04 Feb 2015 19:52:02 +0000
-Message-ID: <6135.c72925608@nixpkgs.nixlore.dev>
-In-Reply-To: <6135@nixpkgs.nixlore.dev>
-References: <6135@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] android-udev-rules: add package
+Date: Wed, 04 Feb 2015 20:11:57 +0000
+Message-ID: <6153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6135#issuecomment-72925608
-X-GitHub-Login: cresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6153
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the detailed review, I've rebased according to your suggestions.
+This allows one to do
+
+```
+  environment.udev.packages = with pkgs; [ android-udev-rules ];
+  users.extraGroups.adbusers = {};
+  users.extraUsers.myuser.extraGroups = [ "adbusers" ];
+```
+
+and access his device (with `fastboot` or `adb`) without root rights.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6153
+base-commit: b22a1ff683c8fe97aa80df8ee1fbb171e5f5fdea
