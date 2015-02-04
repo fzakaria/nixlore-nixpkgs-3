@@ -1,27 +1,19 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] New darwin stdenv
-Date: Wed, 04 Feb 2015 16:30:58 +0000
-Message-ID: <6131.c72887025@nixpkgs.nixlore.dev>
-In-Reply-To: <6131@nixpkgs.nixlore.dev>
-References: <6131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Switch default llvm to 3.5
+Date: Wed, 04 Feb 2015 16:32:50 +0000
+Message-ID: <6133.c72887386@nixpkgs.nixlore.dev>
+In-Reply-To: <6133@nixpkgs.nixlore.dev>
+References: <6133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6131#issuecomment-72887025
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6133#issuecomment-72887386
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had the same error, I had installed the cli tools using the gui.
-Installing them from CLI with the instructions from the wiki made it work.
+@vcunat fixed the issue, testing the build locally now. I'll merge once it's working as the X dependency isn't an issue.
 
-On Wed, Feb 4, 2015, 5:09 PM Eric Seidel notifications@github.com wrote:
+No idea about the RTTI stuff, @copumpkin or @gridaphobe?
 
-> Do you have the command-line tools installed? We only look for system
-> libraries in /usr at the moment. I believe the pure-darwin branch will
-> remove this dependence on the CLI tools, but I'm a bit out of the loop
-> there.
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/pull/6131#issuecomment-72882636.
+Would be good to update to 3.5.1 but if there's not an immediate need I'd rather wait until the upcoming darwin churn has calmed down a bit and people aren't using long-term forks any more.
