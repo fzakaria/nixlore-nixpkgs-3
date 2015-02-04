@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] util-linux: fix unshare -r on linux >=3.19
-Date: Wed, 04 Feb 2015 10:13:02 +0000
-Message-ID: <6130.c72830152@nixpkgs.nixlore.dev>
-In-Reply-To: <6130@nixpkgs.nixlore.dev>
-References: <6130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] Go packages, buildGoPackage
+Date: Wed, 04 Feb 2015 10:17:09 +0000
+Message-ID: <6119.c72830734@nixpkgs.nixlore.dev>
+In-Reply-To: <6119@nixpkgs.nixlore.dev>
+References: <6119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6130#issuecomment-72830152
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6119#issuecomment-72830734
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I was confused by the existence of https://www.kernel.org/pub/linux/utils/util-linux/v2.26/.
+Nice, the last thing we would need is go2nix fixed for a new format.
