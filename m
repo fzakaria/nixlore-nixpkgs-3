@@ -1,15 +1,15 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add rubyLibs.synapse and its dependencies
-Date: Tue, 03 Feb 2015 08:25:10 +0000
-Message-ID: <5569.closed.1422951910@nixpkgs.nixlore.dev>
-In-Reply-To: <5569@nixpkgs.nixlore.dev>
-References: <5569@nixpkgs.nixlore.dev>
+Subject: Re: Python switch from gcc to cc cause distutils to fail compilation of C code
+Date: Wed, 04 Feb 2015 20:49:55 +0000
+Message-ID: <5655.c72936000@nixpkgs.nixlore.dev>
+In-Reply-To: <5655@nixpkgs.nixlore.dev>
+References: <5655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5569
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5655#issuecomment-72936000
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+The mentioned packages build fine on master now.
