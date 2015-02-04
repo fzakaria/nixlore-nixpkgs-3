@@ -1,40 +1,32 @@
 From: "Marcus Crestani" <crestani@informatik.uni-tuebingen.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] IPCRun, JSONXS: Enable on OS X.
-Date: Wed, 04 Feb 2015 07:07:04 +0000
-Message-ID: <6135.patch.ecc7d50e26bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] i3: Set checkPhase only when on Linux.
+Date: Wed, 04 Feb 2015 07:07:05 +0000
+Message-ID: <6135.patch.8e2fb7c81658@nixpkgs.nixlore.dev>
 In-Reply-To: <6135@nixpkgs.nixlore.dev>
 References: <6135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6135/commits/ecc7d50e26bf6e0ee3568252325622d51daf9604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6135/commits/8e2fb7c81658da0419569bce8a1efe4d2410c38b
 X-GitHub-Login: cresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/window-managers/i3/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 18e50ffdfa4e..ea0fd0c59c6b 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -4745,7 +4745,7 @@ let self = _self // overrides; _self = with self; {
-       homepage = http://search.cpan.org/perldoc?CPAN::Meta::Spec;
-       description = "System() and background procs w/ piping, redirs, ptys (Unix, Win32)";
-       license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
--      platforms = stdenv.lib.platforms.linux;
-+      platforms = stdenv.lib.platforms.linux ++ stdenv.lib.platforms.darwin;
-     };
-   };
+diff --git a/pkgs/applications/window-managers/i3/default.nix b/pkgs/applications/window-managers/i3/default.nix
+index 19d72559c5fe..f07c1d223109 100644
+--- a/pkgs/applications/window-managers/i3/default.nix
++++ b/pkgs/applications/window-managers/i3/default.nix
+@@ -24,7 +24,8 @@ stdenv.mkDerivation rec {
  
-@@ -4958,7 +4958,7 @@ let self = _self // overrides; _self = with self; {
-     propagatedBuildInputs = [ CommonSense ];
-     meta = {
-       homepage = http://search.cpan.org/perldoc?CPAN::Meta::Spec;
--      platforms = stdenv.lib.platforms.linux;
-+      platforms = stdenv.lib.platforms.linux ++ stdenv.lib.platforms.darwin;
-     };
-   };
+   doCheck = stdenv.system == "x86_64-linux";
  
+-  checkPhase = ''
++  checkPhase = stdenv.lib.optionalString (stdenv.system == "x86_64-linux")
++  ''
+     ln -sf "${xdummy}/bin/xdummy" testcases/Xdummy
+     (cd testcases && perl complete-run.pl -p 1)
+     ! grep -q '^not ok' testcases/latest/complete-run.log
