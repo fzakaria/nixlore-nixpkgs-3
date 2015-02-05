@@ -1,15 +1,15 @@
-From: "bennofs" <bennofs@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] Go packages, buildGoPackage
-Date: Thu, 05 Feb 2015 15:40:59 +0000
-Message-ID: <6119.c73067055@nixpkgs.nixlore.dev>
-In-Reply-To: <6119@nixpkgs.nixlore.dev>
-References: <6119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam: replace steamdeps
+Date: Thu, 05 Feb 2015 15:41:23 +0000
+Message-ID: <6176.c73067136@nixpkgs.nixlore.dev>
+In-Reply-To: <6176@nixpkgs.nixlore.dev>
+References: <6176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6119#issuecomment-73067055
-X-GitHub-Login: bennofs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6176#issuecomment-73067136
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lethalman no problem, as long as it works :)
+I've run into this while working at #6177 , steam just wasn't running without this patch trying to install its deps. Maybe it's a recent change in its behaviour.
