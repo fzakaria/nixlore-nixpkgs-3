@@ -1,127 +1,199 @@
 From: "Ambroz Bizjak" <ambrop7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] Consolidate the unpack scripts for the bootstrap tools.
-Date: Thu, 05 Feb 2015 20:48:33 +0000
-Message-ID: <6184.patch.810b416d8954@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] Make the bootstrap-tools test use the real unpacking derivation.
+Date: Thu, 05 Feb 2015 20:48:34 +0000
+Message-ID: <6184.patch.93e018cbe919@nixpkgs.nixlore.dev>
 In-Reply-To: <6184@nixpkgs.nixlore.dev>
 References: <6184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6184/commits/810b416d895477de01c2a984da827a9c98590b35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6184/commits/93e018cbe919c835938c131933db1790ea057b68
 X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/stdenv/linux/default.nix                 |  5 +-
- .../scripts/unpack-bootstrap-tools-arm.sh     | 66 -------------------
- .../linux/scripts/unpack-bootstrap-tools.sh   |  4 +-
- 3 files changed, 3 insertions(+), 72 deletions(-)
- delete mode 100644 pkgs/stdenv/linux/scripts/unpack-bootstrap-tools-arm.sh
+ pkgs/stdenv/linux/default.nix              | 56 ++++++++++++-
+ pkgs/stdenv/linux/make-bootstrap-tools.nix | 94 ++--------------------
+ 2 files changed, 60 insertions(+), 90 deletions(-)
 
 diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
-index f2d7747b03d2..6cf716586f0e 100644
+index 6cf716586f0e..1876a8957e9a 100644
 --- a/pkgs/stdenv/linux/default.nix
 +++ b/pkgs/stdenv/linux/default.nix
-@@ -42,10 +42,7 @@ rec {
+@@ -7,12 +7,14 @@
+ # The function defaults are for easy testing.
+ { system ? builtins.currentSystem
+ , allPackages ? import ../../top-level/all-packages.nix
+-, platform ? null, config ? {}, lib ? (import ../../../lib) }:
++, platform ? null, config ? {}, lib ? (import ../../../lib)
++, customBootstrapFiles ? null }:
  
-     builder = bootstrapFiles.busybox;
+ rec {
  
--    args = if system == "armv5tel-linux" || system == "armv6l-linux"
--        || system == "armv7l-linux"
--      then [ "ash" "-e" ./scripts/unpack-bootstrap-tools-arm.sh ]
--      else [ "ash" "-e" ./scripts/unpack-bootstrap-tools.sh ];
-+    args = [ "ash" "-e" ./scripts/unpack-bootstrap-tools.sh ];
+   bootstrapFiles =
+-    if system == "i686-linux" then import ./bootstrap/i686.nix
++    if customBootstrapFiles != null then customBootstrapFiles
++    else if system == "i686-linux" then import ./bootstrap/i686.nix
+     else if system == "x86_64-linux" then import ./bootstrap/x86_64.nix
+     else if system == "armv5tel-linux" then import ./bootstrap/armv5tel.nix
+     else if system == "armv6l-linux" then import ./bootstrap/armv6l.nix
+@@ -293,5 +295,53 @@ rec {
+         attr acl paxctl zlib pcre;
+     };
+   };
+-
++  
++  
++  testBootstrapTools = let
++    defaultPkgs = allPackages { inherit system platform; };
++  in derivation {
++    name = "test-bootstrap-tools";
++    inherit system;
++    builder = bootstrapFiles.busybox;
++    args = [ "ash" "-e" "-c" "eval \"$buildCommand\"" ];
++
++    buildCommand = ''
++      export PATH=${bootstrapTools}/bin
++      
++      ls -l
++      mkdir $out
++      mkdir $out/bin
++      sed --version
++      find --version
++      diff --version
++      patch --version
++      make --version
++      awk --version
++      grep --version
++      gcc --version
++      curl --version
++
++      ldlinux=$(echo ${bootstrapTools}/lib/ld-linux*.so.?)
++      export CPP="cpp -idirafter ${bootstrapTools}/include-glibc -B${bootstrapTools}"
++      export CC="gcc -idirafter ${bootstrapTools}/include-glibc -B${bootstrapTools} -Wl,-dynamic-linker,$ldlinux -Wl,-rpath,${bootstrapTools}/lib"
++      export CXX="g++ -idirafter ${bootstrapTools}/include-glibc -B${bootstrapTools} -Wl,-dynamic-linker,$ldlinux -Wl,-rpath,${bootstrapTools}/lib"
++
++      echo '#include <stdio.h>' >> foo.c
++      echo '#include <limits.h>' >> foo.c
++      echo 'int main() { printf("Hello World\\n"); return 0; }' >> foo.c
++      $CC -o $out/bin/foo foo.c
++      $out/bin/foo
++
++      echo '#include <iostream>' >> bar.cc
++      echo 'int main() { std::cout << "Hello World\\n"; }' >> bar.cc
++      $CXX -v -o $out/bin/bar bar.cc
++      $out/bin/bar
++
++      tar xvf ${defaultPkgs.hello.src}
++      cd hello-*
++      ./configure --prefix=$out
++      make
++      make install
++    '';
++  };
+ }
+diff --git a/pkgs/stdenv/linux/make-bootstrap-tools.nix b/pkgs/stdenv/linux/make-bootstrap-tools.nix
+index a836f6fdd378..3ad81476c2e9 100644
+--- a/pkgs/stdenv/linux/make-bootstrap-tools.nix
++++ b/pkgs/stdenv/linux/make-bootstrap-tools.nix
+@@ -154,92 +154,12 @@ rec {
+       allowedReferences = [];
+     };
  
-     tarball = bootstrapFiles.bootstrapTools;
- 
-diff --git a/pkgs/stdenv/linux/scripts/unpack-bootstrap-tools-arm.sh b/pkgs/stdenv/linux/scripts/unpack-bootstrap-tools-arm.sh
-deleted file mode 100644
-index a44ed7522814..000000000000
---- a/pkgs/stdenv/linux/scripts/unpack-bootstrap-tools-arm.sh
-+++ /dev/null
-@@ -1,66 +0,0 @@
--# TBD: It should be OK to mv this file to unpack-bootstrap-tools.sh,
--# except for a mass rebuild.
 -
--# Unpack the bootstrap tools tarball.
--echo Unpacking the bootstrap tools...
--$builder mkdir $out
--< $tarball $builder unxz | $builder tar x -C $out
+-  unpack =
 -
--# Set the ELF interpreter / RPATH in the bootstrap binaries.
--echo Patching the bootstrap tools...
+-    derivation {
+-      name = "unpack";
+-      inherit system;
+-      builder = "${build}/on-server/busybox";
+-      args = [ "ash" "-e" "-c" "eval \"$buildCommand\"" ];
 -
--if test -f $out/lib/ld.so.?; then
--   # MIPS case
--   LD_BINARY=$out/lib/ld.so.?
--else
--   # i686, x86_64 and armv5tel
--   LD_BINARY=$out/lib/ld-*so.?
--fi
+-      buildCommand = ''
+-        export PATH=${build}/on-server:$out/bin
 -
--# On x86_64, ld-linux-x86-64.so.2 barfs on patchelf'ed programs.  So
--# use a copy of patchelf.
--LD_LIBRARY_PATH=$out/lib $LD_BINARY $out/bin/cp $out/bin/patchelf .
+-        busybox mkdir $out
+-        < ${build}/on-server/bootstrap-tools.tar.xz busybox unxz | busybox tar x -C $out
 -
--for i in $out/bin/* $out/libexec/gcc/*/*/*; do
--    if [ -L "$i" ]; then continue; fi
--    if [ -z "${i##*/liblto*}" ]; then continue; fi
--    echo patching "$i"
--    LD_LIBRARY_PATH=$out/lib $LD_BINARY \
--        $out/bin/patchelf --set-interpreter $LD_BINARY --set-rpath $out/lib --force-rpath "$i"
--done
+-        for i in $out/bin/* $out/libexec/gcc/*/*/*; do
+-            if [ -L "$i" ]; then continue; fi
+-            if [ -z "''${i##*/liblto*}" ]; then continue; fi
+-            echo patching "$i"
+-            LD_LIBRARY_PATH=$out/lib $out/lib/ld-linux*.so.2 \
+-                $out/bin/patchelf --set-interpreter $out/lib/ld-linux*.so.2 --set-rpath $out/lib --force-rpath "$i"
+-        done
 -
--for i in $out/lib/librt-*.so $out/lib/libpcre*; do
--    if [ -L "$i" ]; then continue; fi
--    echo patching "$i"
--    $out/bin/patchelf --set-rpath $out/lib --force-rpath "$i"
--done
+-        for i in $out/lib/libpcre*; do
+-            if [ -L "$i" ]; then continue; fi
+-            echo patching "$i"
+-            $out/bin/patchelf --set-rpath $out/lib --force-rpath "$i"
+-        done
 -
--# Fix the libc linker script.
--export PATH=$out/bin
--cat $out/lib/libc.so | sed "s|/nix/store/e*-[^/]*/|$out/|g" > $out/lib/libc.so.tmp
--mv $out/lib/libc.so.tmp $out/lib/libc.so
--cat $out/lib/libpthread.so | sed "s|/nix/store/e*-[^/]*/|$out/|g" > $out/lib/libpthread.so.tmp
--mv $out/lib/libpthread.so.tmp $out/lib/libpthread.so
+-        # Fix the libc linker script.
+-        for i in $out/lib/libc.so; do
+-            cat $i | sed "s|/nix/store/e*-[^/]*/|$out/|g" > $i.tmp
+-            mv $i.tmp $i
+-        done
+-      ''; # " */
 -
--# Provide some additional symlinks.
--ln -s bash $out/bin/sh
--ln -s bzip2 $out/bin/bunzip2
+-      allowedReferences = ["out"];
+-    };
 -
--# Provide a gunzip script.
--cat > $out/bin/gunzip <<EOF
--#!$out/bin/sh
--exec $out/bin/gzip -d "\$@"
--EOF
--chmod +x $out/bin/gunzip
 -
--# Provide fgrep/egrep.
--echo "#! $out/bin/sh" > $out/bin/egrep
--echo "exec $out/bin/grep -E \"\$@\"" >> $out/bin/egrep
--echo "#! $out/bin/sh" > $out/bin/fgrep
--echo "exec $out/bin/grep -F \"\$@\"" >> $out/bin/fgrep
+-  test =
 -
--# Provide xz (actually only xz -d will work).
--echo "#! $out/bin/sh" > $out/bin/xz
--echo "exec $builder unxz \"\$@\"" >> $out/bin/xz
+-    derivation {
+-      name = "test";
+-      inherit system;
+-      builder = "${build}/on-server/busybox";
+-      args = [ "ash" "-e" "-c" "eval \"$buildCommand\"" ];
 -
--chmod +x $out/bin/egrep $out/bin/fgrep $out/bin/xz
-diff --git a/pkgs/stdenv/linux/scripts/unpack-bootstrap-tools.sh b/pkgs/stdenv/linux/scripts/unpack-bootstrap-tools.sh
-index 52953c9b88da..efec363c5c79 100644
---- a/pkgs/stdenv/linux/scripts/unpack-bootstrap-tools.sh
-+++ b/pkgs/stdenv/linux/scripts/unpack-bootstrap-tools.sh
-@@ -22,11 +22,11 @@ for i in $out/bin/* $out/libexec/gcc/*/*/*; do
-     if [ -L "$i" ]; then continue; fi
-     if [ -z "${i##*/liblto*}" ]; then continue; fi
-     echo patching "$i"
--    LD_LIBRARY_PATH=$out/lib $out/lib/ld-linux*.so.2 \
-+    LD_LIBRARY_PATH=$out/lib $LD_BINARY \
-         $out/bin/patchelf --set-interpreter $LD_BINARY --set-rpath $out/lib --force-rpath "$i"
- done
- 
--for i in $out/lib/libpcre*; do
-+for i in $out/lib/librt-*.so $out/lib/libpcre*; do
-     if [ -L "$i" ]; then continue; fi
-     echo patching "$i"
-     $out/bin/patchelf --set-rpath $out/lib --force-rpath "$i"
+-      buildCommand = ''
+-        export PATH=${unpack}/bin
+-        ls -l
+-        mkdir $out
+-        mkdir $out/bin
+-        sed --version
+-        find --version
+-        diff --version
+-        patch --version
+-        make --version
+-        awk --version
+-        grep --version
+-        gcc --version
+-        curl --version
+-
+-        ldlinux=$(echo ${unpack}/lib/ld-linux*.so.2)
+-
+-        export CPP="cpp -idirafter ${unpack}/include-glibc -B${unpack}"
+-        export CC="gcc -idirafter ${unpack}/include-glibc -B${unpack} -Wl,-dynamic-linker,$ldlinux -Wl,-rpath,${unpack}/lib"
+-        export CXX="g++ -idirafter ${unpack}/include-glibc -B${unpack} -Wl,-dynamic-linker,$ldlinux -Wl,-rpath,${unpack}/lib"
+-
+-        echo '#include <stdio.h>' >> foo.c
+-        echo '#include <limits.h>' >> foo.c
+-        echo 'int main() { printf("Hello World\\n"); return 0; }' >> foo.c
+-        $CC -o $out/bin/foo foo.c
+-        $out/bin/foo
+-
+-        echo '#include <iostream>' >> bar.cc
+-        echo 'int main() { std::cout << "Hello World\\n"; }' >> bar.cc
+-        $CXX -v -o $out/bin/bar bar.cc
+-        $out/bin/bar
+-
+-        tar xvf ${hello.src}
+-        cd hello-*
+-        ./configure --prefix=$out
+-        make
+-        make install
+-      ''; # */
++  test = ((import ./default.nix) {
++    inherit system;
++    
++    customBootstrapFiles = {
++      busybox = "${build}/on-server/busybox";
++      bootstrapTools = "${build}/on-server/bootstrap-tools.tar.xz";
+     };
+-
++  }).testBootstrapTools;
+ }
