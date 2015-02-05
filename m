@@ -1,18 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: LLVM 3.5 incompatible with GHC
-Date: Thu, 05 Feb 2015 12:24:26 +0000
-Message-ID: <6169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] Go packages, buildGoPackage
+Date: Thu, 05 Feb 2015 12:25:51 +0000
+Message-ID: <6119.c73038218@nixpkgs.nixlore.dev>
+In-Reply-To: <6119@nixpkgs.nixlore.dev>
+References: <6119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6169
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6119#issuecomment-73038218
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LLVM 3.5 became the default in https://github.com/NixOS/nixpkgs/pull/6133. This change breaks GHC: https://ghc.haskell.org/trac/ghc/ticket/9142.
-
-Cc: @shlevy
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/6169
+Also I wouldn't touch kubernetes either.
