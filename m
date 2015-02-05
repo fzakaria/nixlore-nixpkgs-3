@@ -1,12 +1,12 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnupatch: update from 2.7.1 to 2.7.3
-Date: Thu, 05 Feb 2015 23:07:35 +0000
-Message-ID: <6048.c73149727@nixpkgs.nixlore.dev>
-In-Reply-To: <6048@nixpkgs.nixlore.dev>
-References: <6048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bison: Update to 3.0.4.
+Date: Thu, 05 Feb 2015 23:07:45 +0000
+Message-ID: <6035.c73149745@nixpkgs.nixlore.dev>
+In-Reply-To: <6035@nixpkgs.nixlore.dev>
+References: <6035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6048#issuecomment-73149727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6035#issuecomment-73149745
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
