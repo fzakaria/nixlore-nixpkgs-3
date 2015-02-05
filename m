@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upgrade google-musicmanager to beta_1.0.129.6633-r0
-Date: Thu, 05 Feb 2015 15:42:38 +0000
-Message-ID: <6158.c73067404@nixpkgs.nixlore.dev>
-In-Reply-To: <6158@nixpkgs.nixlore.dev>
-References: <6158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam: replace steamdeps
+Date: Thu, 05 Feb 2015 15:44:39 +0000
+Message-ID: <6176.c73067800@nixpkgs.nixlore.dev>
+In-Reply-To: <6176@nixpkgs.nixlore.dev>
+References: <6176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6158#issuecomment-73067404
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6176#issuecomment-73067800
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you.
+Fixed naming of the log file.
