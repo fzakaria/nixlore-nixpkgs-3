@@ -1,36 +1,34 @@
 From: "Ambroz Bizjak" <ambrop7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] bison: Update to 3.0.4.
-Date: Thu, 05 Feb 2015 20:48:28 +0000
-Message-ID: <6184.patch.d56d92ed6bcb@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] binutils: Move bison to nativeBuildInputs.
+Date: Thu, 05 Feb 2015 20:48:29 +0000
+Message-ID: <6184.patch.ec38dbe64b7b@nixpkgs.nixlore.dev>
 In-Reply-To: <6184@nixpkgs.nixlore.dev>
 References: <6184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6184/commits/d56d92ed6bcb35c2e725b4738be466080639581b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6184/commits/ec38dbe64b7bd81e5e06b1a4c6b637689de22158
 X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/parsing/bison/3.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/misc/binutils/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/parsing/bison/3.x.nix b/pkgs/development/tools/parsing/bison/3.x.nix
-index 49602a232010..b38751ba99e4 100644
---- a/pkgs/development/tools/parsing/bison/3.x.nix
-+++ b/pkgs/development/tools/parsing/bison/3.x.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, m4, perl }:
+diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
+index adff07ac35a7..f740c60c4877 100644
+--- a/pkgs/development/tools/misc/binutils/default.nix
++++ b/pkgs/development/tools/misc/binutils/default.nix
+@@ -36,9 +36,8 @@ stdenv.mkDerivation rec {
+     ./pt-pax-flags-20121023.patch
+   ];
  
- stdenv.mkDerivation rec {
--  name = "bison-3.0.2";
-+  name = "bison-3.0.4";
+-  buildInputs =
+-    [ zlib ]
+-    ++ optional gold bison;
++  nativeBuildInputs = optional gold bison;
++  buildInputs = [ zlib ];
  
-   src = fetchurl {
-     url = "mirror://gnu/bison/${name}.tar.gz";
--    sha256 = "1vc17y6242jlwp0gdj7wsim3nvc1ws7q3j0v3065nz8g9hd9vwnd";
-+    sha256 = "b67fd2daae7a64b5ba862c66c07c1addb9e6b1b05c5f2049392cfd8a2172952e";
-   };
+   inherit noSysDirs;
  
-   nativeBuildInputs = [ m4 perl ];
