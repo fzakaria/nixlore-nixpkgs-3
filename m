@@ -1,15 +1,21 @@
-From: "roconnor" <roconnor@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bitcoin-0.9.3 fails on test suite (release-14.12)
-Date: Thu, 05 Feb 2015 14:44:42 +0000
-Message-ID: <5957.c73056932@nixpkgs.nixlore.dev>
-In-Reply-To: <5957@nixpkgs.nixlore.dev>
-References: <5957@nixpkgs.nixlore.dev>
+Subject: Re: libsigsegv tests fail with recent kernels
+Date: Thu, 05 Feb 2015 15:17:03 +0000
+Message-ID: <6028.c73062689@nixpkgs.nixlore.dev>
+In-Reply-To: <6028@nixpkgs.nixlore.dev>
+References: <6028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5957#issuecomment-73056932
-X-GitHub-Login: roconnor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6028#issuecomment-73062689
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll try to prepare a patch that will build bitcoin against OpenSSL 1.0.1j.
+can also confirm that this is an issue for unstable, both for 3.18.3 and 3.14.29.
+working around it temporarily with:
+packageOverrides = pkgs: rec {
+  libsigsegv = pkgs.stdenv.lib.overrideDerivation pkgs.libsigsegv (oldAttrs : {
+    doCheck = false;
+  }));
+};
