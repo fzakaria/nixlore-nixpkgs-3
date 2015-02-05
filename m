@@ -1,19 +1,30 @@
-From: "ambrop72" <ambrop72@users.noreply.github.com>
+From: "Ambroz Bizjak" <ambrop7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] Bootstrap tools improvements to cross-compile for ARM
-Date: Thu, 05 Feb 2015 20:48:24 +0000
-Message-ID: <6184@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] Fix cross compiling regression due to gcc->cc renaming.
+Date: Thu, 05 Feb 2015 20:48:25 +0000
+Message-ID: <6184.patch.0a8ca604b416@nixpkgs.nixlore.dev>
+In-Reply-To: <6184@nixpkgs.nixlore.dev>
+References: <6184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6184/commits/0a8ca604b4163a0f0854d14e4463a7aff9f843d0
 X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With all these patches, it is possible to cross-compile working bootstrap tools for ARMv7 (and presumably also v6 and v5).
-
-NOTE: Somebody with the authority should rebuild the tools for the ARM architectures and update the download URLs. I've set download links to my own builds (armv6,v7) which is probably not okay to merge.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/6184
-base-commit: dee90b2c251aebb4557f1d0fb55c40cf67e85381
+ pkgs/stdenv/adapters.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
+index 282d59d590a6..81231fdf97a1 100644
+--- a/pkgs/stdenv/adapters.nix
++++ b/pkgs/stdenv/adapters.nix
+@@ -114,6 +114,7 @@ rec {
+         };
+     } // {
+       inherit cross gccCross binutilsCross;
++      ccCross = gccCross;
+     };
+ 
+ 
