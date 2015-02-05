@@ -1,40 +1,36 @@
 From: "Ambroz Bizjak" <ambrop7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] libelf: Fix cross-compile by adding glibc as a native build input. TBD: This can probably be unconditional but I put it into crossAttrs to avoid a rebuild of native stuff.
-Date: Thu, 05 Feb 2015 20:48:27 +0000
-Message-ID: <6184.patch.349a25fb2cfc@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] bison: Update to 3.0.4.
+Date: Thu, 05 Feb 2015 20:48:28 +0000
+Message-ID: <6184.patch.d56d92ed6bcb@nixpkgs.nixlore.dev>
 In-Reply-To: <6184@nixpkgs.nixlore.dev>
 References: <6184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6184/commits/349a25fb2cfca581e03ebf52569f5d6472a1b510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6184/commits/d56d92ed6bcb35c2e725b4738be466080639581b
 X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libelf/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/development/tools/parsing/bison/3.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libelf/default.nix b/pkgs/development/libraries/libelf/default.nix
-index 407b367d6b7f..4a34ac6bdec7 100644
---- a/pkgs/development/libraries/libelf/default.nix
-+++ b/pkgs/development/libraries/libelf/default.nix
-@@ -1,4 +1,4 @@
--{ fetchurl, stdenv, gettext }:
-+{ fetchurl, stdenv, gettext, glibc }:
+diff --git a/pkgs/development/tools/parsing/bison/3.x.nix b/pkgs/development/tools/parsing/bison/3.x.nix
+index 49602a232010..b38751ba99e4 100644
+--- a/pkgs/development/tools/parsing/bison/3.x.nix
++++ b/pkgs/development/tools/parsing/bison/3.x.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, m4, perl }:
  
- stdenv.mkDerivation (rec {
-   name = "libelf-0.8.13";
-@@ -9,6 +9,11 @@ stdenv.mkDerivation (rec {
+ stdenv.mkDerivation rec {
+-  name = "bison-3.0.2";
++  name = "bison-3.0.4";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/bison/${name}.tar.gz";
+-    sha256 = "1vc17y6242jlwp0gdj7wsim3nvc1ws7q3j0v3065nz8g9hd9vwnd";
++    sha256 = "b67fd2daae7a64b5ba862c66c07c1addb9e6b1b05c5f2049392cfd8a2172952e";
    };
  
-   doCheck = true;
-+  
-+  # For cross-compiling, native glibc is needed for the "gencat" program.
-+  crossAttrs = {
-+    nativeBuildInputs = [ glibc ];
-+  };
- 
-   meta = {
-     description = "ELF object file access library";
+   nativeBuildInputs = [ m4 perl ];
