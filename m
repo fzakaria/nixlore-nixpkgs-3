@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cc-wrapper around clang doesn't suppress default search paths
-Date: Fri, 06 Feb 2015 17:05:53 +0000
-Message-ID: <6164.c73272822@nixpkgs.nixlore.dev>
-In-Reply-To: <6164@nixpkgs.nixlore.dev>
-References: <6164@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Jack2v1.9.10
+Date: Fri, 06 Feb 2015 17:30:26 +0000
+Message-ID: <6204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6164#issuecomment-73272822
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6204
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll probably do it sooner :smile: but if I don't get to it, happy to give it to you!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6204
+base-commit: dfd0a083e7e41d53d1626fc9ec52a662b19ab642
