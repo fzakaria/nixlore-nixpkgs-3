@@ -1,20 +1,27 @@
 From: "eamsden" <eamsden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixpkgs.haskell-ng.packages.ghc784.gtk3 fails to build with missing pkg-config package
-Date: Fri, 06 Feb 2015 03:48:53 +0000
-Message-ID: <6190@nixpkgs.nixlore.dev>
+Subject: Gnome3 Activities window crashes
+Date: Fri, 06 Feb 2015 04:02:16 +0000
+Message-ID: <6191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6191
 X-GitHub-Login: eamsden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Attempting to install the haskell gtk3 bindings from the haskell-ng packageset results in
+The Gnome3 activities window crashes randomly (i.e. not every time) but frequently. Occasionally this results in a broken session with undecorated windows and no Gnome shell. This is a fresh NixOS install on a new Thinkpad Y50-70 UHD.
+
+X.0.log: https://gist.github.com/eamsden/1740508003759572f80f
+journalctl -b | grep gnome: https://gist.github.com/eamsden/016852973799db9758d3
+
+In particular the journalctl line
 
 ```
-setup: The pkg-config package gtk+-3.0 is required but it could not be found.
+gnome-session-wrapped[2548]: WARNING: Application 'gnome-shell.desktop' killed by signal 5
 ```
+
+seems relevant.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/6190
+GitHub: https://github.com/NixOS/nixpkgs/issues/6191
