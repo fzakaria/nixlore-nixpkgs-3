@@ -1,23 +1,84 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Add release-notes for unstable revision
-Date: Fri, 06 Feb 2015 00:11:44 +0000
-Message-ID: <6187@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] manual/release-notes: add unstable release notes with first entries
+Date: Fri, 06 Feb 2015 00:11:45 +0000
+Message-ID: <6187.patch.540e3a63e493@nixpkgs.nixlore.dev>
+In-Reply-To: <6187@nixpkgs.nixlore.dev>
+References: <6187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6187/commits/540e3a63e493ff0178cbc8e31f9247d7b9fcabfa
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a followup of a discussion with @wmertens [1] . The idea is to have an "unstable" release notes, which would be copied into new file, cleaned up and started over on each release. Meanwhile one would have where to add notes, so we won't need to write everything from scratch right before a release. I haven't looked into documentation before that; it's possible we've had something like this before somewhere and I've just missed it.
-
-I've also added some first notes to it regarding renames (and new semantics) of some packages. I have a question regarding them -- should I leave old names for compatibility at all, and how should I mark them as "deprecated" if so? For NixOS we have `rename.nix`, but there's no mechanism like this in plain `nixpkgs` AFAIK. For now I've included here a patch to remove old aliases at all -- as one course of action.
-
-A written policy regarding this would be very nice indeed.
-
-1: https://github.com/abbradar/nixpkgs/commit/627f8178b8b779b639a64716dbe13c7a64ad56f0#commitcomment-9611181
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/6187
-base-commit: 37a39e9cb4217e2abb945d612791adfe92195d7d
+ .../manual/release-notes/release-notes.xml    |  4 +-
+ .../doc/manual/release-notes/rl-unstable.xml  | 41 +++++++++++++++++++
+ 2 files changed, 44 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/doc/manual/release-notes/rl-unstable.xml
+
+diff --git a/nixos/doc/manual/release-notes/release-notes.xml b/nixos/doc/manual/release-notes/release-notes.xml
+index 231a3b4c2e21..a988a5b0199c 100644
+--- a/nixos/doc/manual/release-notes/release-notes.xml
++++ b/nixos/doc/manual/release-notes/release-notes.xml
+@@ -7,9 +7,11 @@
+ <title>Release Notes</title>
+ 
+ <partintro>
+-<para>This section lists the release notes for each stable version of NixOS.</para>
++<para>This section lists the release notes for each stable version of NixOS
++and current unstable revision.</para>
+ </partintro>
+ 
++<xi:include href="rl-unstable.xml" />
+ <xi:include href="rl-1412.xml" />
+ <xi:include href="rl-1404.xml" />
+ <xi:include href="rl-1310.xml" />
+diff --git a/nixos/doc/manual/release-notes/rl-unstable.xml b/nixos/doc/manual/release-notes/rl-unstable.xml
+new file mode 100644
+index 000000000000..34ffe1d6d323
+--- /dev/null
++++ b/nixos/doc/manual/release-notes/rl-unstable.xml
+@@ -0,0 +1,41 @@
++<chapter xmlns="http://docbook.org/ns/docbook"
++        xmlns:xlink="http://www.w3.org/1999/xlink"
++        xmlns:xi="http://www.w3.org/2001/XInclude"
++        version="5.0"
++        xml:id="sec-release-unstable">
++
++<title>Unstable revision</title>
++
++<para>In addition to numerous new and upgraded packages, this release has the following highlights:
++
++<!--<itemizedlist>
++
++</itemizedlist>-->
++</para>
++
++<para>Following new services were added since the last release:
++
++<!--<itemizedlist>
++
++</itemizedlist>-->
++</para>
++
++<para>When upgrading from a previous release, please be aware of the
++following incompatible changes:
++
++<itemizedlist>
++
++<listitem><para>Steam now doesn't need root rights to work. Instead of using
++<literal>*-steam-chrootenv</literal>, you should now just run <literal>steam</literal>.
++<literal>steamChrootEnv</literal> package was renamed to <literal>steam</literal>,
++and old <literal>steam</literal> package -- to <literal>steamOriginal</literal>.
++</para></listitem>
++
++<listitem><para>CMPlayer has been renamed to bomi upstream. Package <literal>cmplayer</literal>
++was accordingly renamed to <literal>bomi</literal>
++</para></listitem>
++
++</itemizedlist>
++</para>
++
++</chapter>
