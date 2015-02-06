@@ -1,36 +1,36 @@
-From: "Joachim Fasting" <joachifm@fastmail.fm>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clamav: bump to version 0.98.6
-Date: Fri, 06 Feb 2015 08:13:21 +0000
-Message-ID: <6198.patch.37649e76e32b@nixpkgs.nixlore.dev>
-In-Reply-To: <6198@nixpkgs.nixlore.dev>
-References: <6198@nixpkgs.nixlore.dev>
+Subject: Re: Gnome3 Activities window crashes
+Date: Fri, 06 Feb 2015 09:12:00 +0000
+Message-ID: <6191.c73207647@nixpkgs.nixlore.dev>
+In-Reply-To: <6191@nixpkgs.nixlore.dev>
+References: <6191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6198/commits/37649e76e32bd2f5112fe58a5f5c9bae66b5a43e
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6191#issuecomment-73207647
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/clamav/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+On 06/02/2015 05:02, Edward Amsden wrote:
 
-diff --git a/pkgs/tools/security/clamav/default.nix b/pkgs/tools/security/clamav/default.nix
-index 1a76008f8894..11e08d502ed9 100644
---- a/pkgs/tools/security/clamav/default.nix
-+++ b/pkgs/tools/security/clamav/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, zlib, bzip2, libiconvOrNull, libxml2, openssl, ncurses, curl }:
- stdenv.mkDerivation rec {
-   name = "clamav-${version}";
--  version = "0.98.5";
-+  version = "0.98.6";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/clamav/clamav-${version}.tar.gz";
--    sha256 = "0kdaimnbbb0hymg7d15a3iwk17r8555nyzr3d1j96cwhzbakfbww";
-+    sha256 = "0l99a0shgzpl8rvrrgbm1ki2zxlb7g1n82bhq7f2snj4amfj94b5";
-   };
- 
-   buildInputs = [ zlib bzip2 libxml2 openssl ncurses curl ]
+> The Gnome3 activities window crashes randomly (i.e. not every time)
+> but frequently. Occasionally this results in a broken session with
+> undecorated windows and no Gnome shell. This is a fresh NixOS install
+> on a new Thinkpad Y50-70 UHD.
+> 
+> X.0.log: https://gist.github.com/eamsden/1740508003759572f80f
+> journalctl -b | grep gnome:
+> https://gist.github.com/eamsden/016852973799db9758d3
+> 
+> In particular the journalctl line
+> 
+> |gnome-session-wrapped[2548]: WARNING: Application 'gnome-shell.desktop' killed by signal 5
+> |
+> 
+> seems relevant.
+> 
+> It's weird, I'm using gnome 3 since months and never had this problem.
+> How much ram do you have? Also it seems it could be triggered by
+> gnome-terminal misbehaving with X, could you try not using
+> gnome-terminal for a while and see if it crashes again?
