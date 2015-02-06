@@ -1,15 +1,15 @@
-From: "garrison" <garrison@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inkscape: 0.48.5 -> 0.91
-Date: Fri, 06 Feb 2015 01:24:17 +0000
-Message-ID: <6167.c73165028@nixpkgs.nixlore.dev>
-In-Reply-To: <6167@nixpkgs.nixlore.dev>
-References: <6167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Added mdp-0.93
+Date: Fri, 06 Feb 2015 01:47:42 +0000
+Message-ID: <6185.c73167222@nixpkgs.nixlore.dev>
+In-Reply-To: <6185@nixpkgs.nixlore.dev>
+References: <6185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6167#issuecomment-73165028
-X-GitHub-Login: garrison
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6185#issuecomment-73167222
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This at least worked for me on my local machine.  I have no idea why Travis is giving "internal compiler errors."
+Please squash commits into one, and force push it to update PR.
