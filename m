@@ -1,15 +1,18 @@
-From: "bdimcheff" <bdimcheff@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: Update all channels to latest versions
-Date: Fri, 06 Feb 2015 16:57:10 +0000
-Message-ID: <6178.c73270708@nixpkgs.nixlore.dev>
-In-Reply-To: <6178@nixpkgs.nixlore.dev>
-References: <6178@nixpkgs.nixlore.dev>
+Subject: Channel update goes back in time
+Date: Fri, 06 Feb 2015 16:58:22 +0000
+Message-ID: <6203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6178#issuecomment-73270708
-X-GitHub-Login: bdimcheff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6203
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-aha!  so should I close this one?
+Repo: https://github.com/NixOS/nixos-channel-scripts
+
+Check how to elimnate the problem when updated channel gets a build restarted and thus channel update script pulls older channel and marks it as the latest one
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/6203
