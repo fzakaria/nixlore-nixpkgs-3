@@ -1,18 +1,15 @@
-From: "falsifian" <falsifian@users.noreply.github.com>
+From: "gridaphobe" <gridaphobe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: xdg-utils vulnerable to CVE-2014-9622
-Date: Fri, 06 Feb 2015 05:38:58 +0000
-Message-ID: <6193@nixpkgs.nixlore.dev>
+Subject: Re: cc-wrapper around clang doesn't suppress default search paths
+Date: Fri, 06 Feb 2015 05:46:20 +0000
+Message-ID: <6164.c73186023@nixpkgs.nixlore.dev>
+In-Reply-To: <6164@nixpkgs.nixlore.dev>
+References: <6164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6193
-X-GitHub-Login: falsifian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6164#issuecomment-73186023
+X-GitHub-Login: gridaphobe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://bugs.freedesktop.org/show_bug.cgi?id=66670
-
-It's not clear to me how grave this is. But piecing together the various git commits referenced in that bug thread could probably give you a patch.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/6193
+Well, the gcc patch seems quite small, so by hasty-generalization I suspect the clang patch may also be small :smile:
