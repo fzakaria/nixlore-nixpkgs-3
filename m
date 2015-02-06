@@ -1,17 +1,15 @@
-From: "jcbrand" <jcbrand@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot build mozilla: (error: 'RemoveEntry' was not declared in this scope)
-Date: Fri, 06 Feb 2015 12:42:25 +0000
-Message-ID: <6199.c73230953@nixpkgs.nixlore.dev>
-In-Reply-To: <6199@nixpkgs.nixlore.dev>
-References: <6199@nixpkgs.nixlore.dev>
+Subject: Re: overrideScope on haskell-ng packages only passes in Haskell package arguments
+Date: Fri, 06 Feb 2015 12:48:15 +0000
+Message-ID: <6192.c73231581@nixpkgs.nixlore.dev>
+In-Reply-To: <6192@nixpkgs.nixlore.dev>
+References: <6192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6199#issuecomment-73230953
-X-GitHub-Login: jcbrand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6192#issuecomment-73231581
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, I want to get the http://emusic.com download manager to work. It's built on XULRunner and mozilla.
-
-Once I can get the damn thing to run I'll create a derivation for it.
+The override you've posted should work fine. Could you please post a complete example -- say, on pastebin or as a gist -- so that I can try to re-produce exactly what you're doing?
