@@ -1,15 +1,15 @@
 From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clamav: bump to version 0.98.6
-Date: Fri, 06 Feb 2015 09:37:43 +0000
-Message-ID: <6198.c73210774@nixpkgs.nixlore.dev>
-In-Reply-To: <6198@nixpkgs.nixlore.dev>
-References: <6198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Php update 5.5/5.6
+Date: Fri, 06 Feb 2015 09:49:35 +0000
+Message-ID: <6182.merged.1423216175@nixpkgs.nixlore.dev>
+In-Reply-To: <6182@nixpkgs.nixlore.dev>
+References: <6182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6198#issuecomment-73210774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6182
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Travis passed, thanks.
+Merged into master as 4060b86bcf39b578e3c5cd99621af844f4a8ded2.
