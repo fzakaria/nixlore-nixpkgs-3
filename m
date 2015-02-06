@@ -1,45 +1,15 @@
-From: "Nikolay Amiantov" <ab@fmap.me>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] steamOriginal: rename to steam-original
-Date: Fri, 06 Feb 2015 00:49:03 +0000
-Message-ID: <6189.patch.fd99962abbcc@nixpkgs.nixlore.dev>
-In-Reply-To: <6189@nixpkgs.nixlore.dev>
-References: <6189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add non-root temporary FHS chrootenv
+Date: Fri, 06 Feb 2015 00:50:27 +0000
+Message-ID: <6177.c73161657@nixpkgs.nixlore.dev>
+In-Reply-To: <6177@nixpkgs.nixlore.dev>
+References: <6177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6189/commits/fd99962abbcc382faa26f37e4271110b6d77a747
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6177#issuecomment-73161657
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/steam/chrootenv.nix  | 2 +-
- pkgs/top-level/all-packages.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/games/steam/chrootenv.nix b/pkgs/games/steam/chrootenv.nix
-index 7ebd07752920..685304564626 100644
---- a/pkgs/games/steam/chrootenv.nix
-+++ b/pkgs/games/steam/chrootenv.nix
-@@ -4,7 +4,7 @@ buildFHSUserEnv {
-   name = "steam";
- 
-   targetPkgs = pkgs:
--    [ pkgs.steamOriginal
-+    [ pkgs.steam-original
-       pkgs.corefonts
-       pkgs.curl
-       pkgs.dbus
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 37b5f45412b0..405e20783d41 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12153,7 +12153,7 @@ let
- 
-   stardust = callPackage ../games/stardust {};
- 
--  steamOriginal = callPackage ../games/steam { };
-+  steam-original = callPackage ../games/steam { };
- 
-   steam = callPackage ../games/steam/chrootenv.nix { };
- 
+I know that feel :)
