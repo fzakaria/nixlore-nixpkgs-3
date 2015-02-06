@@ -1,15 +1,19 @@
 From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arduino: new package (2nd attempt)
-Date: Fri, 06 Feb 2015 16:35:54 +0000
-Message-ID: <6159.c73265904@nixpkgs.nixlore.dev>
-In-Reply-To: <6159@nixpkgs.nixlore.dev>
-References: <6159@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unison: update from 2.40.102 to 2.48.3
+Date: Fri, 06 Feb 2015 16:38:19 +0000
+Message-ID: <6202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6159#issuecomment-73265904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6202
 X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds reasonable. I have no machine with darwin available. Would be really nice to have some free & legal testing solution for darwin.
+Not sure if this breaks backwards compatibility somehow.
+
+cc @viric
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6202
+base-commit: dfd0a083e7e41d53d1626fc9ec52a662b19ab642
