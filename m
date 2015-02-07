@@ -1,34 +1,34 @@
 From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/19] haskell-resource-pool: bump to 0.2.3.2
-Date: Sat, 07 Feb 2015 19:29:59 +0000
-Message-ID: <6220.patch.f1951f932da7@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/19] haskell-persistent: bump to 2.1.1.4
+Date: Sat, 07 Feb 2015 19:30:00 +0000
+Message-ID: <6220.patch.94b179362af8@nixpkgs.nixlore.dev>
 In-Reply-To: <6220@nixpkgs.nixlore.dev>
 References: <6220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6220/commits/f1951f932da7c22e835a827a569be6e3f19646b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6220/commits/94b179362af8e6398d4e6e8804c79094ebca2788
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes build error.
+Fix build error
 ---
- pkgs/development/libraries/haskell/resource-pool/default.nix | 4 ++--
+ pkgs/development/libraries/haskell/persistent/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/haskell/resource-pool/default.nix b/pkgs/development/libraries/haskell/resource-pool/default.nix
-index cb43b927c2e8..76492381c7a1 100644
---- a/pkgs/development/libraries/haskell/resource-pool/default.nix
-+++ b/pkgs/development/libraries/haskell/resource-pool/default.nix
-@@ -6,8 +6,8 @@
+diff --git a/pkgs/development/libraries/haskell/persistent/default.nix b/pkgs/development/libraries/haskell/persistent/default.nix
+index 21c49c457f90..9775f510d425 100644
+--- a/pkgs/development/libraries/haskell/persistent/default.nix
++++ b/pkgs/development/libraries/haskell/persistent/default.nix
+@@ -9,8 +9,8 @@
  
  cabal.mkDerivation (self: {
-   pname = "resource-pool";
--  version = "0.2.3.1";
--  sha256 = "02fpw5jfzcdhijx8mfpb6j4c8sxl36f04i2nx3cbivh9yhbgqr92";
-+  version = "0.2.3.2";
-+  sha256 = "04mw8b9djb14zp4rdi6h7mc3zizh597ffiinfbr4m0m8psifw9w6";
+   pname = "persistent";
+-  version = "2.1.1";
+-  sha256 = "0wmvjizz0zx5i9q5sh8hvsks14q6if4s0dnk63f9mw03jb8jpdd1";
++  version = "2.1.1.4";
++  sha256 = "0nknyrxh28i4cf50fj6mclgd4qnrqsby1w1bzj8jmg8snbyp69d2";
    buildDepends = [
-     hashable monadControl stm time transformers transformersBase vector
-   ];
+     aeson attoparsec base64Bytestring blazeHtml blazeMarkup conduit
+     exceptions fastLogger liftedBase monadControl monadLogger mtl
