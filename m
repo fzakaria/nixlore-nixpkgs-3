@@ -1,38 +1,34 @@
 From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/19] haskell-list-t: version bump
-Date: Sat, 07 Feb 2015 19:30:07 +0000
-Message-ID: <6220.patch.51606074cd20@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/19] haskell-higher-leveldb: version bump
+Date: Sat, 07 Feb 2015 19:30:08 +0000
+Message-ID: <6220.patch.a964403dae8d@nixpkgs.nixlore.dev>
 In-Reply-To: <6220@nixpkgs.nixlore.dev>
 References: <6220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6220/commits/51606074cd20f413966d699a2e49f7a45c4f0359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6220/commits/a964403dae8de0e6098d6012c847294061526a20
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes build failure
 ---
- pkgs/development/libraries/haskell/list-t/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/haskell/higher-leveldb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/haskell/list-t/default.nix b/pkgs/development/libraries/haskell/list-t/default.nix
-index 9df455650f5d..442ffc2028ac 100644
---- a/pkgs/development/libraries/haskell/list-t/default.nix
-+++ b/pkgs/development/libraries/haskell/list-t/default.nix
-@@ -6,12 +6,12 @@
+diff --git a/pkgs/development/libraries/haskell/higher-leveldb/default.nix b/pkgs/development/libraries/haskell/higher-leveldb/default.nix
+index 07afeea6a928..a25a37741d39 100644
+--- a/pkgs/development/libraries/haskell/higher-leveldb/default.nix
++++ b/pkgs/development/libraries/haskell/higher-leveldb/default.nix
+@@ -6,8 +6,8 @@
  
  cabal.mkDerivation (self: {
-   pname = "list-t";
--  version = "0.3.0";
--  sha256 = "091gz47gisajd2p0iwx0mw99bivfl7wpyddg1ypsvjv2qax94cm9";
-+  version = "0.4.2";
-+  sha256 = "0n6zc7n5znjas9mgh3a9bn44xv55910i6c3b2l83n4pl9fnad03v";
+   pname = "higher-leveldb";
+-  version = "0.2.0.0";
+-  sha256 = "1al8l96ysmcjx3g93ryfr939jqhjqk8g5bvww5gj9mx6pdkqrcm3";
++  version = "0.2.1.0";
++  sha256 = "13bwh9jg7smh8vwgrih79ivi073690l9nn478r5m0w64gbkvdm5p";
    buildDepends = [
-     basePrelude mmorph monadControl transformers transformersBase
-   ];
--  testDepends = [ basePrelude HTF mtlPrelude ];
-+  testDepends = [ basePrelude HTF mmorph mtlPrelude ];
-   meta = {
-     homepage = "https://github.com/nikita-volkov/list-t";
-     description = "ListT done right";
+     cereal dataDefault leveldbHaskell liftedBase monadControl mtl
+     resourcet transformers transformersBase
