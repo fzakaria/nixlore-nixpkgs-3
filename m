@@ -1,19 +1,34 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/19] Fix several haskellPackages build failures
-Date: Sat, 07 Feb 2015 19:29:58 +0000
-Message-ID: <6220@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/19] haskell-resource-pool: bump to 0.2.3.2
+Date: Sat, 07 Feb 2015 19:29:59 +0000
+Message-ID: <6220.patch.f1951f932da7@nixpkgs.nixlore.dev>
+In-Reply-To: <6220@nixpkgs.nixlore.dev>
+References: <6220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6220/commits/f1951f932da7c22e835a827a569be6e3f19646b9
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are updates to haskellPackages that address build failures only. I have successfully built all the updated packages, but I lack the resources to perform a complete rebuild of haskellPackages.
-
-(I suppose haskellPackages is kind of obsolete by now, but it seems to make sense to keep it mostly building as long as its in-tree).
-
+Fixes build error.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/6220
-base-commit: 50c8d1c495def4a527866a5cd4f19774e231e44c
+ pkgs/development/libraries/haskell/resource-pool/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/haskell/resource-pool/default.nix b/pkgs/development/libraries/haskell/resource-pool/default.nix
+index cb43b927c2e8..76492381c7a1 100644
+--- a/pkgs/development/libraries/haskell/resource-pool/default.nix
++++ b/pkgs/development/libraries/haskell/resource-pool/default.nix
+@@ -6,8 +6,8 @@
+ 
+ cabal.mkDerivation (self: {
+   pname = "resource-pool";
+-  version = "0.2.3.1";
+-  sha256 = "02fpw5jfzcdhijx8mfpb6j4c8sxl36f04i2nx3cbivh9yhbgqr92";
++  version = "0.2.3.2";
++  sha256 = "04mw8b9djb14zp4rdi6h7mc3zizh597ffiinfbr4m0m8psifw9w6";
+   buildDepends = [
+     hashable monadControl stm time transformers transformersBase vector
+   ];
