@@ -1,15 +1,15 @@
-From: "ambrop72" <ambrop72@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sane: Fix evaluation on ARM.
-Date: Sat, 07 Feb 2015 16:51:57 +0000
-Message-ID: <6216.c73371993@nixpkgs.nixlore.dev>
-In-Reply-To: <6216@nixpkgs.nixlore.dev>
-References: <6216@nixpkgs.nixlore.dev>
+Subject: Re: Is the nixos/gui folder still alive?
+Date: Sat, 07 Feb 2015 16:53:11 +0000
+Message-ID: <6207.c73372044@nixpkgs.nixlore.dev>
+In-Reply-To: <6207@nixpkgs.nixlore.dev>
+References: <6207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6216#issuecomment-73371993
-X-GitHub-Login: ambrop72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6207#issuecomment-73372044
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've submitted a general fix to catch evaluation errors of option defaults for the manual (https://github.com/NixOS/nixpkgs/pull/6218), but I think this PR still makes sense.
+I see. TBC, I'm asking more from the angle of "is this dead code in the repo that we could remove" than "what should I do instead"?
