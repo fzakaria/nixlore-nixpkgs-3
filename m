@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "pikajude" <pikajude@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Is the nixos/gui folder still alive?
-Date: Sat, 07 Feb 2015 17:50:34 +0000
-Message-ID: <6207.c73374623@nixpkgs.nixlore.dev>
-In-Reply-To: <6207@nixpkgs.nixlore.dev>
-References: <6207@nixpkgs.nixlore.dev>
+Subject: Re: overrideScope on haskell-ng packages only passes in Haskell package arguments
+Date: Sat, 07 Feb 2015 18:10:21 +0000
+Message-ID: <6192.c73375526@nixpkgs.nixlore.dev>
+In-Reply-To: <6192@nixpkgs.nixlore.dev>
+References: <6192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6207#issuecomment-73374623
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6192#issuecomment-73375526
+X-GitHub-Login: pikajude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1:
+So I have to explicitly `inherit` anything that's not a Haskell package, and only when using `overrideScope`? Is that by design?
