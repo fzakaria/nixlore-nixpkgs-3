@@ -1,43 +1,15 @@
-From: "valeriangalliat" <valeriangalliat@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: A stop job is running for Container
-Date: Sat, 07 Feb 2015 09:42:26 +0000
-Message-ID: <6212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Change download URL for IDEA editor
+Date: Sat, 07 Feb 2015 10:33:58 +0000
+Message-ID: <6211.c73358860@nixpkgs.nixlore.dev>
+In-Reply-To: <6211@nixpkgs.nixlore.dev>
+References: <6211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6212
-X-GitHub-Login: valeriangalliat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6211#issuecomment-73358860
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
-
-I'm using declarative NixOS containers, and everytime I reboot, systemd waits 1min 30s with the following message:
-
-```
-A stop job is running for Container '{name}' ({elapsed} / 1min 30s)
-```
-
-However if I run `nixos-container stop {name}; reboot`, it's instantaneous.
-
-I'm using the `unstable` channel. Here's the minimal configuration to reproduce:
-
-``` nix
-{ config, pkgs, ... }: {
-  # Hardware, GRUB, networking, users.
-
-  containers.web = {
-    autoStart = true;
-
-    config = { config, pkgs, ... }: {
-      services.httpd = {
-        enable = true;
-        adminAddr = "admin@example.com";
-      };
-    };
-  };
-}
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/6212
+The hash you've changed to is the same as the one in the current expression, also download and download-ln redirects to the same cloudfront instance.
