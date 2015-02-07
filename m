@@ -1,12 +1,12 @@
 From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/19] haskell-rest-client: version bump
-Date: Sat, 07 Feb 2015 19:30:09 +0000
-Message-ID: <6220.patch.71f8367b2889@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/19] haskell-stm-conduit: version bump
+Date: Sat, 07 Feb 2015 19:30:10 +0000
+Message-ID: <6220.patch.a2c87d374f7d@nixpkgs.nixlore.dev>
 In-Reply-To: <6220@nixpkgs.nixlore.dev>
 References: <6220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6220/commits/71f8367b28892db08a00f6a090f92525fb85f04a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6220/commits/a2c87d374f7d8a857d4d72612215b1b9ad6a4578
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,21 +14,21 @@ Content-Transfer-Encoding: 8bit
 
 Fixes build failure
 ---
- pkgs/development/libraries/haskell/rest-client/default.nix | 4 ++--
+ pkgs/development/libraries/haskell/stm-conduit/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/haskell/rest-client/default.nix b/pkgs/development/libraries/haskell/rest-client/default.nix
-index 248acc362265..a1a1ce6287b1 100644
---- a/pkgs/development/libraries/haskell/rest-client/default.nix
-+++ b/pkgs/development/libraries/haskell/rest-client/default.nix
+diff --git a/pkgs/development/libraries/haskell/stm-conduit/default.nix b/pkgs/development/libraries/haskell/stm-conduit/default.nix
+index da79b401fc6a..c13aa9923173 100644
+--- a/pkgs/development/libraries/haskell/stm-conduit/default.nix
++++ b/pkgs/development/libraries/haskell/stm-conduit/default.nix
 @@ -8,8 +8,8 @@
  
  cabal.mkDerivation (self: {
-   pname = "rest-client";
--  version = "0.4.0.1";
--  sha256 = "1bn2kgyr6q0wxlp3kman20wn7jgz5dc6m8rq5xf0mknpbh8rrnpc";
-+  version = "0.4.0.5";
-+  sha256 = "11rsy9an7ck94ijafqd2ddichz0xgb01w2ybyg3iiwy5ckiy384s";
+   pname = "stm-conduit";
+-  version = "2.5.2";
+-  sha256 = "1r8l9nznavxd0cg30mj7qdp9nq8jlcr0vcv8ljn6lfw67s0pk82x";
++  version = "2.5.3";
++  sha256 = "1jsij92i3rw2wz1166i58p0lxrbx0jndf1hi3kj92ccvnc3zg1iw";
    buildDepends = [
-     aesonUtils caseInsensitive dataDefault exceptionTransformers
-     httpConduit httpTypes hxt hxtPickleUtils monadControl mtl primitive
+     async cereal cerealConduit conduit conduitExtra liftedAsync
+     liftedBase monadControl monadLoops resourcet stm stmChans
