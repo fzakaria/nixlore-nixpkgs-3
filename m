@@ -1,25 +1,27 @@
 From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: All stdenvs should have a generic libc attribute
-Date: Sat, 07 Feb 2015 20:08:03 +0000
-Message-ID: <6221@nixpkgs.nixlore.dev>
+Subject: Re: All stdenvs should have a generic libc attribute
+Date: Sat, 07 Feb 2015 20:09:26 +0000
+Message-ID: <6221.c73380687@nixpkgs.nixlore.dev>
+In-Reply-To: <6221@nixpkgs.nixlore.dev>
+References: <6221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6221#issuecomment-73380687
 X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently, the linux stdenv has 
+As an example, this would help with 
 
 ``` nix
-extraAttrs = {
-      inherit (stage4.pkgs) glibc;
-      ...
-};
+  wrapCC = wrapCCWith (makeOverridable (import ../build-support/cc-wrapper)) glibc;
 ```
 
-which gives it a glibc attribute, but now that we're getting a proper darwin stdenv, it would be nice to be able to refer to its standard library generically. Darwin's stdenv already has a `libc` in its `extraAttrs`, so I think the solution to this would be as simple as putting that attribute into the linux stdenv's `extraAttrs`, or into the generic stdenv builder. Adding attributes to the various bootstrap phases will cause a massive linux rebuild though...
+which could turn into
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/6221
+``` nix
+  wrapCC = wrapCCWith (makeOverridable (import ../build-support/cc-wrapper)) stdenv.libc;
+```
+
+Same with many other unnecessary `glibc` assumptions throughout the package universe.
