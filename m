@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd-journal-gatewayd: add systemd-journal group
-Date: Sat, 07 Feb 2015 14:52:31 +0000
-Message-ID: <5486.merged.1423320751@nixpkgs.nixlore.dev>
-In-Reply-To: <5486@nixpkgs.nixlore.dev>
-References: <5486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-firmware: add ibt-hw firmware
+Date: Sun, 08 Feb 2015 22:59:09 +0000
+Message-ID: <5530.merged.1423436349@nixpkgs.nixlore.dev>
+In-Reply-To: <5530@nixpkgs.nixlore.dev>
+References: <5530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5486
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5530
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 769fb8a1411bb3979ddc87d300e1ba664ed9a34a.
+Merged into master as 8405d37d9ac42a65cd8073a3cdf531ca8eb0ce2a.
