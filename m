@@ -1,20 +1,25 @@
-From: "falsifian" <falsifian@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nix-env -u replaced go with go-yaml
-Date: Sun, 08 Feb 2015 21:21:21 +0000
-Message-ID: <6243@nixpkgs.nixlore.dev>
+Subject: Users can't run "nix-collect-garbage -d" any more
+Date: Sun, 08 Feb 2015 21:28:26 +0000
+Message-ID: <6244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6243
-X-GitHub-Login: falsifian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6244
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just ran nix-env -u --always * and saw this:
+I used to be able to run `nix-collect-garbage -d` as a normal user, but now I get this error message when I try:
 
-upgrading ‘go-1.4.1’ to ‘go-1.4.1-yaml-v1-b0c168a’
+```
+[simons@latitude:~]$ nix-collect-garbage -d
+removing old generations of profile /nix/var/nix/profiles/default
+error: opening lock file ‘/nix/var/nix/profiles/default.lock’: Permission denied
+Died at /run/current-system/sw/bin/nix-collect-garbage line 43.
+```
 
-Paging @lethalman because you made the yaml expression... I don't know whether this was a pre-existing problem though. I don't really use go.
+I'm running NixOS 15.05pre57108.96d6344 (Dingo).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/6243
+GitHub: https://github.com/NixOS/nixpkgs/issues/6244
