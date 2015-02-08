@@ -1,15 +1,19 @@
-From: "wkennington" <wkennington@users.noreply.github.com>
+From: "nathanielbaxter" <nathanielbaxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faad2: refactor and add drm optional
-Date: Sun, 08 Feb 2015 22:34:52 +0000
-Message-ID: <6241.merged.1423434892@nixpkgs.nixlore.dev>
-In-Reply-To: <6241@nixpkgs.nixlore.dev>
-References: <6241@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flashplayer: Minor security update to 11.2.202.442
+Date: Sun, 08 Feb 2015 23:14:10 +0000
+Message-ID: <6248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6241
-X-GitHub-Login: wkennington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6248
+X-GitHub-Login: nathanielbaxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bbefc61f7179a0251e68f7bac339ac4dd8b9f353.
+Security update for flashplayer, already in master, add back to release.
+
+Maintainer: @wizeman
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6248
+base-commit: 0e860da001e960e1b7cd4ca3ab9940a8dacd98de
