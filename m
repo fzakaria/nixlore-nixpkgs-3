@@ -1,15 +1,15 @@
-From: "falsifian" <falsifian@users.noreply.github.com>
+From: "codyopel" <codyopel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Please test if you use PPP: Update to 2.4.7.
-Date: Sun, 08 Feb 2015 20:53:36 +0000
-Message-ID: <6224.c73431141@nixpkgs.nixlore.dev>
-In-Reply-To: <6224@nixpkgs.nixlore.dev>
-References: <6224@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] faad2: refactor and add drm optional
+Date: Sun, 08 Feb 2015 21:09:51 +0000
+Message-ID: <6241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6224#issuecomment-73431141
-X-GitHub-Login: falsifian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6241
+X-GitHub-Login: codyopel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cherry-pick to release-14.12 at https://github.com/NixOS/nixpkgs/pull/6240
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6241
+base-commit: ac99fefae1e9300a24bbe76ba2cf6f5d390b6a20
