@@ -1,19 +1,24 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chroot environments have no `/usr/bin/env`?
-Date: Sun, 08 Feb 2015 16:10:11 +0000
-Message-ID: <6227.c73417371@nixpkgs.nixlore.dev>
-In-Reply-To: <6227@nixpkgs.nixlore.dev>
-References: <6227@nixpkgs.nixlore.dev>
+Subject: xfs regressions on stable kernels
+Date: Sun, 08 Feb 2015 16:51:08 +0000
+Message-ID: <6231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6227#issuecomment-73417371
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6231
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wmertens: I think that was just an example. If the code is written in nix to begin with, I agree, use ${stdenv.shell}. But what if the code came from an upstream project?
+This is more of a heads up, as it's all out of my scope.
 
-patchShebangs doesn't automatically solve all problems. It cannot handle scripts that are generated and run in the middle of a build.
+Stable kernel updates seem to break xfs. In nixos tests, one can see it e.g. on unstable http://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.installer.lvm.x86_64-linux, but the problem has been also backported to 14.04 and 14.12 branches.
 
-If an /usr/bin/env script is placed in $out, fixupPhase will rewrite the shebang. So I don't think having /usr/bin/env shebangs in builders changes the hash-based dependency in any way.
+I tried the job locally, getting:
+- 3.14.30 OK, .31 and .32 fails;
+- 3.12.36 OK, and .37 fails.
+
+It seems the problem isn't just NixOS-specific https://forum.manjaro.org/index.php?topic=20211.0, but I've found practically no other mention.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/6231
