@@ -1,30 +1,16 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libtool on darwin
-Date: Sun, 08 Feb 2015 12:44:29 +0000
-Message-ID: <6163.c73409301@nixpkgs.nixlore.dev>
-In-Reply-To: <6163@nixpkgs.nixlore.dev>
-References: <6163@nixpkgs.nixlore.dev>
+Subject: chroot environments have no `/usr/bin/env`?
+Date: Sun, 08 Feb 2015 12:50:31 +0000
+Message-ID: <6227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6163#issuecomment-73409301
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6227
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@copumpkin how is this handled in pure-darwin? If the package uses Apple
-libtool on Darwin and GNU libtool elsewhere that should be codified or
-patched, right?
+This may be a stupid question, but I just realized that Nix chroot environments (as configured by NixOS) have no `/usr/bin/env` path. This comes as a surprise to me. Has this always been this way? How are scripts supposed to specify a portable shebang to, say `bash`, without having a reliable path to `env`?
 
-On Thu Feb 05 2015 at 2:12:42 AM Anthony Cowley notifications@github.com
-wrote:
-
-> In order to build crypto++ on darwin, I had to override nativeBuildInputs
-> to use binutils instead of libtool. The problem, I think, is that the
-> libtool dependency pulls in GNU libtool which takes different flags than
-> Apple's libtool. Tweaking the definition of libtool in all-packages is
-> tricky as it tends to run into infinite recursion.
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/issues/6163.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/6227
