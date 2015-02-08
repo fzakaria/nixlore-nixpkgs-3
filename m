@@ -1,45 +1,60 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "Georges Dubus" <georges.dubus@compiletoi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] ffmpeg-2.2: update (still used by vlc)
-Date: Sun, 08 Feb 2015 19:21:28 +0000
-Message-ID: <6237.patch.474aeb0b3d2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] Exercism: update to 1.9.2
+Date: Sun, 08 Feb 2015 19:21:29 +0000
+Message-ID: <6237.patch.a50e21dcc7fc@nixpkgs.nixlore.dev>
 In-Reply-To: <6237@nixpkgs.nixlore.dev>
 References: <6237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6237/commits/474aeb0b3d2ea05b7c15fb3e1d00924db3524967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6237/commits/a50e21dcc7fcfce33f4dbf88dfce7c388e1616fc
 X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/ffmpeg/2.2.x.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/exercism/default.nix | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/libraries/ffmpeg/2.2.x.nix b/pkgs/development/libraries/ffmpeg/2.2.x.nix
-index 51a6bb8c880c..d6e3c6a7db9d 100644
---- a/pkgs/development/libraries/ffmpeg/2.2.x.nix
-+++ b/pkgs/development/libraries/ffmpeg/2.2.x.nix
-@@ -5,12 +5,12 @@
- }:
- 
+diff --git a/pkgs/development/tools/exercism/default.nix b/pkgs/development/tools/exercism/default.nix
+index 6c9093825227..9c1b3027252a 100644
+--- a/pkgs/development/tools/exercism/default.nix
++++ b/pkgs/development/tools/exercism/default.nix
+@@ -3,28 +3,28 @@
  stdenv.mkDerivation rec {
--  version = "2.2.11";
-+  version = "2.2.12";
-   name = "ffmpeg-${version}";
+   name = "exercism-${version}";
  
-   src = fetchurl {
-     url = "http://www.ffmpeg.org/releases/${name}.tar.bz2";
--    sha256 = "06sli7xvihh97ss6a2mkdq4dcj3rg1w8zffrmjfc1hvyjxhc8f2r";
-+    sha256 = "1a1ki0v7c94l68blbimh3xl5adz599ql8nrdm2q0g285qy6mqxck";
-   };
+-  version = "1.6.2";
++  version = "1.9.2";
  
-   subtitleSupport = config.ffmpeg.subtitle or true;
-@@ -104,6 +104,6 @@ stdenv.mkDerivation rec {
-     license = if (fdkAACSupport || faacSupport) then stdenv.lib.licenses.unfree else stdenv.lib.licenses.gpl2Plus;
-     platforms = stdenv.lib.platforms.linux;
-     maintainers = with stdenv.lib.maintainers; [ fuuzetsu ];
--    branch = "2.3";
-+    branch = "2.2";
-   };
- }
+   src =
+     if stdenv.system == "x86_64-darwin" then
+       fetchurl {
+-        url = "https://github.com/exercism/cli/releases/download/v${version}/exercism-darwin-amd64.tgz";
+-        sha256 = "1w9jw52nhb5mlcj6ampzwjscdr9rja5mdn5ga2r4z2qzsqzwkpm2";
++        url = "https://github.com/exercism/cli/releases/download/v${version}/exercism-mac-64bit.tgz";
++        sha256 = "01ddwblq1kqxhjv8mp8r1zy6p78p6pysf1mbsyjxw1y8skfdapnp";
+       }
+     else if stdenv.system == "i686-darwin" then
+       fetchurl {
+-        url = "https://github.com/exercism/cli/releases/download/v${version}/exercism-darwin-386.tgz";
+-        sha256 = "1g5cy53mrdzq047b8hlkjrkc4bp7yhipvhf4lnw0x2jr50z73bzd";
++        url = "https://github.com/exercism/cli/releases/download/v${version}/exercism-mac-32bit.tgz";
++        sha256 = "0nkpnvbyi3c3dkw3149jiwil06x997wml844i9m0d6q1wblk0qdd";
+       }
+     else if stdenv.system == "i686-linux" then
+       fetchurl {
+-        url = "https://github.com/exercism/cli/releases/download/v1.6.2/exercism-linux-386.tgz";
+-        sha256 = "1akdggla9kn7v4dwkyz63bp84dihcgyph546zskiyh9bz67l5liz";
++        url = "https://github.com/exercism/cli/releases/download/v${version}/exercism-linux-32bit.tgz";
++        sha256 = "0szrn28sb0w88j0kbras10wm76rsndg9j4328p01f60rabq9q3z6";
+       }
+     else if stdenv.system == "x86_64-linux" then
+       fetchurl {
+-        url = "https://github.com/exercism/cli/releases/download/v1.6.2/exercism-linux-amd64.tgz";
+-        sha256 = "00kp0r9xy9bw9b2854csy35pk9sxvbivxmwiy97wl9gh0acva5ng";
++        url = "https://github.com/exercism/cli/releases/download/v${version}/exercism-linux-64bit.tgz";
++        sha256 = "17iah373ssd9313irmw27jq1a2gpxf8w3chjmgcgiarqfpyny5bz";
+       }
+     else throw "Platform: ${stdenv.system} not supported!";
+ 
