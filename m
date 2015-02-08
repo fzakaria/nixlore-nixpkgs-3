@@ -1,40 +1,45 @@
-From: "koral" <koral@mailoo.org>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] impressive: 0.10.3 -> 0.10.5
-Date: Sun, 08 Feb 2015 13:25:31 +0000
-Message-ID: <6228.patch.4bb77ffbcd95@nixpkgs.nixlore.dev>
-In-Reply-To: <6228@nixpkgs.nixlore.dev>
-References: <6228@nixpkgs.nixlore.dev>
+Subject: Re: chroot environments have no `/usr/bin/env`?
+Date: Sun, 08 Feb 2015 13:38:06 +0000
+Message-ID: <6227.c73411101@nixpkgs.nixlore.dev>
+In-Reply-To: <6227@nixpkgs.nixlore.dev>
+References: <6227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6228/commits/4bb77ffbcd9539141894c928a7f3a9511dccba24
-X-GitHub-Login: k0ral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6227#issuecomment-73411101
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/impressive/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@peti I'm not 100% sure I follow, you want to run scripts from your homedir
+in a build environment?
 
-diff --git a/pkgs/applications/office/impressive/default.nix b/pkgs/applications/office/impressive/default.nix
-index 24b144413df8..8cc7e9b32536 100644
---- a/pkgs/applications/office/impressive/default.nix
-+++ b/pkgs/applications/office/impressive/default.nix
-@@ -2,7 +2,7 @@
- , xpdf, pil, pyopengl, pygame
- , setuptools, mesa, freeglut }:
- 
--let version = "0.10.3";
-+let version = "0.10.5";
- in
-  stdenv.mkDerivation {
-     # This project was formerly known as KeyJNote.
-@@ -12,7 +12,7 @@ in
- 
-     src = fetchurl {
-       url = "mirror://sourceforge/impressive/Impressive-${version}.tar.gz";
--      sha256 = "0ppr9bckswpi3gav56dhrk91ibxvqbfhpxmm0zikzpxhdlvnaj5v";
-+      sha256 = "0fz1zahxlfjang53wn06svy4s4aw28c79v24gwadvjvv3h1g5wam";
-     };
- 
-     # Note: We need to have `setuptools' in the path to be able to use
+Could you post a simple step-by-step illustrating why not having env is a
+problem?
+
+On Sun Feb 08 2015 at 2:21:38 PM Peter Simons notifications@github.com
+wrote:
+
+> @wmertens https://github.com/wmertens, I feel it's important that
+> well-written portable scripts can run in a Nix build environment without
+> the need for patching. The path /bin/sh makes this possible for Bourne
+> shell scripts. But how do you run an interpreter other than sh? The
+> universally accepted way to accomplish that is /usr/bin/env bash, for
+> example, and this is considered a well-written portable script, IMHO. So it
+> should run in a Nix build environment without patching!
+> 
+> Another problem is that people use the /usr/bin/env interpreter approach
+> in scripts, too, that are generated programatically to be run later, and
+> patchShebang cannnot fix those cases because the time the hook runs the
+> script doesn't exist yet. In fact, I just have build failures in a Haskell
+> library which did precisely that: it wrote a script and ran it (using the
+> /usr/bin/env trampoline). The only way to make that program work is to
+> patch the Haskell source code. That sucks, IMHO. I don't see what
+> advantages the absence of /usr/bin/env provides us with -- but I see the
+> disadvantages, namely the fact that I as a maintainer have to put extra
+> work into making code work that otherwise functions just fine on NixOS.
+> 
+> —
+> Reply to this email directly or view it on GitHub
+> https://github.com/NixOS/nixpkgs/issues/6227#issuecomment-73410536.
