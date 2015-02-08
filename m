@@ -1,50 +1,95 @@
-From: =?utf-8?q?Edward_Tj=C3=B6rnhammar?= <ed@cflags.cc>
+From: "Luca Bruno" <lethalman88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] i2pd: 0.6.0 -> 0.7.0 nixos: i2pd.service, fix string escaping
-Date: Sun, 08 Feb 2015 19:21:31 +0000
-Message-ID: <6237.patch.83925c33f6e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] Port syncthing to buildGoPackage
+Date: Sun, 08 Feb 2015 19:21:32 +0000
+Message-ID: <6237.patch.e6e4c867e5f9@nixpkgs.nixlore.dev>
 In-Reply-To: <6237@nixpkgs.nixlore.dev>
 References: <6237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6237/commits/83925c33f6e54b0ceb9c83f54ea6d49e9eb8f12d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6237/commits/e6e4c867e5f9a4971a3234c0db2f8be712236673
 X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/i2pd.nix | 2 +-
- pkgs/tools/networking/i2pd/default.nix     | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ .../networking/syncthing/default.nix          | 34 +++++++------------
+ .../go-modules/generic/default.nix            |  4 +--
+ 2 files changed, 14 insertions(+), 24 deletions(-)
 
-diff --git a/nixos/modules/services/networking/i2pd.nix b/nixos/modules/services/networking/i2pd.nix
-index 95b0ae59ff3c..7ee78f01d497 100644
---- a/nixos/modules/services/networking/i2pd.nix
-+++ b/nixos/modules/services/networking/i2pd.nix
-@@ -8,7 +8,7 @@ let
+diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
+index e3c8d148ed8d..643100545551 100644
+--- a/pkgs/applications/networking/syncthing/default.nix
++++ b/pkgs/applications/networking/syncthing/default.nix
+@@ -1,40 +1,30 @@
+-{ stdenv, fetchgit, go }:
++{ lib, fetchgit, goPackages }:
  
-   homeDir = "/var/lib/i2pd";
- 
--  extip = "EXTIP=$(${pkgs.curl}/bin/curl -sf "http://jsonip.com" | ${pkgs.gawk}/bin/awk -F'\"' '{print $4}')";
-+  extip = "EXTIP=\$(${pkgs.curl}/bin/curl -sf \"http://jsonip.com\" | ${pkgs.gawk}/bin/awk -F'\"' '{print $4}')";
- 
-   i2pSh = pkgs.writeScriptBin "i2pd" ''
-     #!/bin/sh
-diff --git a/pkgs/tools/networking/i2pd/default.nix b/pkgs/tools/networking/i2pd/default.nix
-index b4b92f5ba95d..da055edc380a 100644
---- a/pkgs/tools/networking/i2pd/default.nix
-+++ b/pkgs/tools/networking/i2pd/default.nix
-@@ -3,11 +3,11 @@
- stdenv.mkDerivation rec {
- 
-   name = "i2pd-${version}";
--  version = "0.6.0";
-+  version = "0.7.0";
- 
-   src = fetchurl {
-     url = "https://github.com/PrivacySolutions/i2pd/archive/${version}.tar.gz";
--    sha256 = "1dy3yw2x5smmnb9jna5fi4yqp5lydj8fqvm0ms43kg0fhwnqr6hl";
-+    sha256 = "1fic1jxdr48b0jfaamwbfkldbfi7awfbrqga2k7gvpncq32v0aj6";
+-stdenv.mkDerivation rec {
++with goPackages;
++
++buildGoPackage rec {
+   name = "syncthing-${version}";
+   version = "0.10.21";
+-
++  goPackagePath = "github.com/syncthing/syncthing";
+   src = fetchgit {
+     url = "git://github.com/syncthing/syncthing.git";
+     rev = "refs/tags/v${version}";
+     sha256 = "60cd8607cf7d2837252680f6c2879aba1f35a2c74a47c2f2ea874d6eed2adaa5";
    };
  
-   buildInputs = [ boost cryptopp ];
+-  buildInputs = [ go ];
+-
+-  buildPhase = ''
+-    mkdir -p "./dependencies/src/github.com/syncthing/syncthing"
+-    cp -r internal "./dependencies/src/github.com/syncthing/syncthing"
+-
+-    export GOPATH="`pwd`/Godeps/_workspace:`pwd`/dependencies"
+-
+-    go run build.go test
++  subPackages = [ "cmd/syncthing" ];
+ 
+-    mkdir ./bin
++  buildFlagsArray = "-ldflags=-w -X main.Version v${version}";
+ 
+-    go build -o ./bin/syncthing -ldflags "-w -X main.Version v${version}" ./cmd/syncthing
+-  '';
++  preBuild = "export GOPATH=$GOPATH:$NIX_BUILD_TOP/go/src/${goPackagePath}/Godeps/_workspace";
+ 
+-  installPhase = ''
+-    mkdir -p $out/bin
+-    cp -r ./bin $out
+-  '';
++  doCheck = true;
+ 
+   meta = {
+     homepage = http://syncthing.net/;
+     description = "Replaces Dropbox and BitTorrent Sync with something open, trustworthy and decentralized";
+-    license = with stdenv.lib.licenses; mit;
+-    maintainers = with stdenv.lib.maintainers; [ matejc ];
+-    platforms = with stdenv.lib.platforms; linux;
++    license = with lib.licenses; mit;
++    maintainers = with lib.maintainers; [ matejc ];
++    platforms = with lib.platforms; linux;
+   };
+ }
+diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
+index 8259de05cf16..fcf991f12f28 100644
+--- a/pkgs/development/go-modules/generic/default.nix
++++ b/pkgs/development/go-modules/generic/default.nix
+@@ -28,12 +28,12 @@ go.stdenv.mkDerivation ( args // {
+ 
+     if [ -n "$subPackages" ] ; then
+ 	for p in $subPackages ; do
+-            go install $makeFlags -p $NIX_BUILD_CORES -v $goPackagePath/$p
++            go install $buildFlags "''${buildFlagsArray[@]}" -p $NIX_BUILD_CORES -v $goPackagePath/$p
+ 	done
+     else
+ 	find . -type d | while read d; do
+             for i in $d/*.go; do
+-                go install $makeFlags -p $NIX_BUILD_CORES -v $d
++                go install $buildFlags "''${buildFlagsArray[@]}" -p $NIX_BUILD_CORES -v $d
+                 break
+ 	    done
+ 	done
