@@ -1,191 +1,492 @@
-From: "Russell O'Connor" <oconnorr@google.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] Bitcoin 0.9.3 won't work with OpenSSL 1.0.1k. This patch restores OpenSSL 1.0.1j and builds Bitcoin against it.
-Date: Sun, 08 Feb 2015 19:21:54 +0000
-Message-ID: <6237.patch.af3c4a2744bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] buildFHSChrootEnv: split environment and chroot scripts
+Date: Sun, 08 Feb 2015 19:21:55 +0000
+Message-ID: <6237.patch.b3ee378f5038@nixpkgs.nixlore.dev>
 In-Reply-To: <6237@nixpkgs.nixlore.dev>
 References: <6237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6237/commits/af3c4a2744bf1b9adc1c2ff56fe7f8266ddb4192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6237/commits/b3ee378f5038886d08b2a17eb4ab5130ba7f77b8
 X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/openssl/1.0.1j.nix | 114 ++++++++++++++++++
- .../openssl/no-date-in-library.patch          |  12 ++
- pkgs/top-level/all-packages.nix               |  13 +-
- 3 files changed, 137 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/development/libraries/openssl/1.0.1j.nix
- create mode 100644 pkgs/development/libraries/openssl/no-date-in-library.patch
+ .../build-fhs-chrootenv/default.nix           | 185 +-----------------
+ .../build-fhs-chrootenv/destroy.sh.in         |   4 +-
+ .../build-support/build-fhs-chrootenv/env.nix | 176 +++++++++++++++++
+ .../build-fhs-chrootenv/init.sh.in            |   6 +-
+ pkgs/top-level/all-packages.nix               |  14 +-
+ 5 files changed, 194 insertions(+), 191 deletions(-)
+ create mode 100644 pkgs/build-support/build-fhs-chrootenv/env.nix
 
-diff --git a/pkgs/development/libraries/openssl/1.0.1j.nix b/pkgs/development/libraries/openssl/1.0.1j.nix
+diff --git a/pkgs/build-support/build-fhs-chrootenv/default.nix b/pkgs/build-support/build-fhs-chrootenv/default.nix
+index a4ba456d7a53..8f24ab5e63c7 100644
+--- a/pkgs/build-support/build-fhs-chrootenv/default.nix
++++ b/pkgs/build-support/build-fhs-chrootenv/default.nix
+@@ -1,97 +1,6 @@
+-{ buildEnv, nixpkgs, nixpkgs_i686, system
+-, stdenv, glibc, glibc_multi, glibcLocales
+-, bashInteractive, coreutils, less, shadow, su
+-, gawk, gcc, gcc_multi, diffutils, findutils, gnused, gnugrep
+-, gnutar, gzip, bzip2, xz
+-} :
+-{ name, pkgs ? [], profile ? ""
+-, targetPkgs ? null, multiPkgs ? null
+-, extraBuildCommands ? "", extraBuildCommandsMulti ? ""
+-}:
+-
+-assert pkgs       != []   -> targetPkgs == null && multiPkgs == null;
+-assert targetPkgs != null -> multiPkgs  != null;
+-assert multiPkgs  != null -> targetPkgs != null;
+-assert targetPkgs != null -> pkgs       == [];
+-
+-
+-# HOWTO:
+-# If pkgs is defined buildFHSChrootEnv will run in legacy mode. This means
+-# it will build all pkgs contained in pkgs and basePkgs and then just merge
+-# all of their contents together via buildEnv.
+-#
+-# The new way is to define both targetPkgs and multiPkgs. These two are
+-# functions which get a pkgs environment supplied and should then return a list
+-# of packages based this environment.
+-# For example: targetPkgs = pkgs: [ pkgs.nmap ];
+-#
+-# All packages (most likeley programs) placed in targetPkgs will only be
+-# installed once--matching the hosts architecture (64bit on x86_64 and 32bit on
+-# x86). These packages will populate the chroot directory tree.
+-#
+-# Packages (most likeley libraries) defined in multiPkgs will be installed once
+-# on x86 systems and twice on x86_64 systems.
+-# On x86 they will just be merge with the packages defined in targetPkgs.
+-# On x86_64 they will be added to targetPkgs and in addition their 32bit
+-# versions will also be installed. The final directory should look as follows:
+-# /lib will include 32bit libraries from multiPkgs
+-# /lib32 will link to /lib
+-# /lib64 will include 64bit libraries from multiPkgs and targetPkgs
+-# /x86 will contain a complete 32bit environment composed by multiPkgs
++{ stdenv } : { env } :
+ 
+ let
+-  is64Bit       = system == "x86_64-linux";
+-  # enable multi builds on x86_64 hosts if pakgs_target/multi are defined
+-  isMultiBuild  = is64Bit && targetPkgs != null;
+-  isTargetBuild = !isMultiBuild;
+-
+-  # list of packages (usually programs) which will only be installed for the
+-  # hosts architecture
+-  targetPaths = if targetPkgs == null
+-                  then pkgs
+-                  else targetPkgs nixpkgs ++ multiPkgs nixpkgs;
+-
+-  # list of pckages which should be build for both x86 and x86_64 on x86_64
+-  # systems
+-  multiPaths = if isMultiBuild
+-                  then multiPkgs nixpkgs_i686
+-                  else [];
+-
+-  # base packages of the chroot
+-  # these match the hosts architecture, gcc/glibc_multi will be choosen
+-  # on multi builds
+-  choosenGcc = if isMultiBuild then gcc_multi else gcc;
+-  basePkgs =
+-    [ (if isMultiBuild then glibc_multi else glibc)
+-      choosenGcc
+-      bashInteractive coreutils less shadow su
+-      gawk diffutils findutils gnused gnugrep
+-      gnutar gzip bzip2 xz
+-    ];
+-
+-  # Compose a global profile for the chroot environment
+-  profilePkg = nixpkgs.stdenv.mkDerivation {
+-    name         = "${name}-chrootenv-profile";
+-    buildCommand = ''
+-      mkdir -p $out/etc
+-      cat >> $out/etc/profile << "EOF"
+-      export PS1='${name}-chrootenv:\u@\h:\w\$ '
+-      ${profile}
+-      EOF
+-    '';
+-  };
+-
+-  # Composes a /usr like directory structure
+-  staticUsrProfileTarget = buildEnv {
+-    name = "system-profile-target";
+-    paths = basePkgs ++ [ profilePkg ] ++ targetPaths;
+-  };
+-
+-  staticUsrProfileMulti = buildEnv {
+-    name = "system-profile-multi";
+-    paths = multiPaths;
+-  };
+-
+   # References to shell scripts that set up or tear down the environment
+   initSh    = ./init.sh.in;
+   mountSh   = ./mount.sh.in;
+@@ -99,89 +8,15 @@ let
+   umountSh  = ./umount.sh.in;
+   destroySh = ./destroy.sh.in;
+ 
+-  linkProfile = profile: ''
+-    for i in ${profile}/{etc,bin,sbin,share,var}; do
+-        if [ -x "$i" ]
+-        then
+-            ln -s "$i"
+-        fi
+-    done
+-  '';
+-
+-  # the target profile is the actual profile that will be used for the chroot
+-  setupTargetProfile = ''
+-    ${linkProfile staticUsrProfileTarget}
+-    ${setupLibDirs}
+-
+-    mkdir -m0755 usr
+-    cd usr
+-    ${linkProfile staticUsrProfileTarget}
+-    ${setupLibDirs}
+-    cd ..
+-  '';
+-
+-  # this will happen on x86_64 host:
+-  # /x86         -> links to the whole profile defined by multiPaths
+-  # /lib, /lib32 -> links to 32bit binaries
+-  # /lib64       -> links to 64bit binaries
+-  # /usr/lib*    -> same as above
+-  setupMultiProfile = if isTargetBuild then "" else ''
+-    mkdir -m0755 x86
+-    cd x86
+-    ${linkProfile staticUsrProfileMulti}
+-    cd ..
+-  '';
+-
+-  setupLibDirs = if isTargetBuild then setupLibDirs_target
+-                                  else setupLibDirs_multi;
+-
+-  # setup library paths only for the targeted architecture
+-  setupLibDirs_target = ''
+-    mkdir -m0755 lib
+-
+-    # copy content of targetPaths
+-    cp -rsf ${staticUsrProfileTarget}/lib/* lib/
+-  '';
+-
+-  # setup /lib, /lib32 and /lib64
+-  setupLibDirs_multi = ''
+-    mkdir -m0755 lib
+-    mkdir -m0755 lib64
+-    ln -s lib lib32
+-
+-    # copy glibc stuff
+-    cp -rsf ${staticUsrProfileTarget}/lib/32/* lib/
+-
+-    # copy content of multiPaths (32bit libs)
+-    cp -rsf ${staticUsrProfileMulti}/lib/* lib/
+-
+-    # copy content of targetPaths (64bit libs)
+-    cp -rsf ${staticUsrProfileTarget}/lib/* lib64/
+-
+-    # most 64bit only libs put their stuff into /lib
+-    # some pkgs (like gcc_multi) put 32bit libs into and /lib 64bit libs into /lib64
+-    # by overwriting these we will hopefully catch all these cases
+-    # in the end /lib should only contain 32bit and /lib64 only 64bit libs
+-    cp -rsf ${staticUsrProfileTarget}/lib64/* lib64/
+-
+-    # copy gcc libs (and may overwrite exitsting wrongly placed libs)
+-    cp -rsf ${choosenGcc.cc}/lib/*   lib/
+-    cp -rsf ${choosenGcc.cc}/lib64/* lib64/
+-  '';
++  name = env.pname;
+ 
+ in stdenv.mkDerivation {
+   name         = "${name}-chrootenv";
+   buildCommand = ''
+-    mkdir -p "$out/sw"
+-    cd "$out/sw"
+-    ${setupTargetProfile}
+-    ${setupMultiProfile}
+-    cd ..
++    mkdir -p $out/bin
++    cd $out/bin
+ 
+-    mkdir -p bin
+-    cd bin
+-
+-    sed -e "s|@chrootEnv@|$out|g" \
++    sed -e "s|@chrootEnv@|${env}|g" \
+         -e "s|@name@|${name}|g" \
+         -e "s|@shell@|${stdenv.shell}|g" \
+         ${initSh} > init-${name}-chrootenv
+@@ -202,18 +37,10 @@ in stdenv.mkDerivation {
+         ${umountSh} > umount-${name}-chrootenv
+     chmod +x umount-${name}-chrootenv
+ 
+-    sed -e "s|@chrootEnv@|$out|g" \
++    sed -e "s|@chrootEnv@|${env}|g" \
+         -e "s|@shell@|${stdenv.shell}|g" \
+         -e "s|@name@|${name}|g" \
+         ${destroySh} > destroy-${name}-chrootenv
+     chmod +x destroy-${name}-chrootenv
+-
+-    cd ..
+-
+-    cd "$out/sw"
+-    ${extraBuildCommands}
+-    cd "$out/sw"
+-    ${if isMultiBuild then extraBuildCommandsMulti else ""}
+-    cd ..
+   '';
+ }
+diff --git a/pkgs/build-support/build-fhs-chrootenv/destroy.sh.in b/pkgs/build-support/build-fhs-chrootenv/destroy.sh.in
+index 8ddf350913eb..015f742d85a5 100644
+--- a/pkgs/build-support/build-fhs-chrootenv/destroy.sh.in
++++ b/pkgs/build-support/build-fhs-chrootenv/destroy.sh.in
+@@ -6,9 +6,9 @@ chrootenvDest=/run/chrootenv/@name@
+ rmdir $chrootenvDest/{dev,nix/store,nix,proc,sys,host-etc,home,var,run,tmp}
+ 
+ # Remove symlinks to the software that should be part of the chroot system profile
+-for i in @chrootEnv@/sw/*
++for i in @chrootEnv@/*
+ do
+-    if [ "$i" != "@chrootEnv@/sw/etc" ] && [ "$i" != "@chrootEnv@/sw/var" ]
++    if [ "$i" != "@chrootEnv@/etc" ] && [ "$i" != "@chrootEnv@/var" ]
+     then
+         rm $chrootenvDest/$(basename $i)
+     fi
+diff --git a/pkgs/build-support/build-fhs-chrootenv/env.nix b/pkgs/build-support/build-fhs-chrootenv/env.nix
 new file mode 100644
-index 000000000000..29656f7ef888
+index 000000000000..12c0fff7510a
 --- /dev/null
-+++ b/pkgs/development/libraries/openssl/1.0.1j.nix
-@@ -0,0 +1,114 @@
-+{ stdenv, fetchurl, perl
-+, withCryptodev ? false, cryptodevHeaders }:
++++ b/pkgs/build-support/build-fhs-chrootenv/env.nix
+@@ -0,0 +1,176 @@
++{ nixpkgs, nixpkgs_i686, system
++} :
++{ name, pkgs ? [], profile ? ""
++, targetPkgs ? null, multiPkgs ? null
++, extraBuildCommands ? "", extraBuildCommandsMulti ? ""
++}:
++
++assert pkgs       != []   -> targetPkgs == null && multiPkgs == null;
++assert targetPkgs != null -> multiPkgs  != null;
++assert multiPkgs  != null -> targetPkgs != null;
++assert targetPkgs != null -> pkgs       == [];
++
++
++# HOWTO:
++# If pkgs is defined buildFHSEnv will run in legacy mode. This means
++# it will build all pkgs contained in pkgs and basePkgs and then just merge
++# all of their contents together via buildEnv.
++#
++# The new way is to define both targetPkgs and multiPkgs. These two are
++# functions which get a pkgs environment supplied and should then return a list
++# of packages based this environment.
++# For example: targetPkgs = pkgs: [ pkgs.nmap ];
++#
++# All packages (most likely programs) placed in targetPkgs will only be
++# installed once--matching the hosts architecture (64bit on x86_64 and 32bit on
++# x86). These packages will populate the chroot directory tree.
++#
++# Packages (most likeley libraries) defined in multiPkgs will be installed once
++# on x86 systems and twice on x86_64 systems.
++# On x86 they will just be merge with the packages defined in targetPkgs.
++# On x86_64 they will be added to targetPkgs and in addition their 32bit
++# versions will also be installed. The final directory should look as follows:
++# /lib will include 32bit libraries from multiPkgs
++# /lib32 will link to /lib
++# /lib64 will include 64bit libraries from multiPkgs and targetPkgs
++# /x86 will contain a complete 32bit environment composed by multiPkgs
 +
 +let
-+  name = "openssl-1.0.1j";
++  is64Bit       = system == "x86_64-linux";
++  # enable multi builds on x86_64 hosts if pakgs_target/multi are defined
++  isMultiBuild  = is64Bit && targetPkgs != null;
++  isTargetBuild = !isMultiBuild;
 +
-+  opensslCrossSystem = stdenv.lib.attrByPath [ "openssl" "system" ]
-+    (throw "openssl needs its platform name cross building" null)
-+    stdenv.cross;
++  # list of packages (usually programs) which will only be installed for the
++  # hosts architecture
++  targetPaths = if targetPkgs == null
++                  then pkgs
++                  else targetPkgs nixpkgs ++ multiPkgs nixpkgs;
 +
-+  patchesCross = isCross: let
-+    isDarwin = stdenv.isDarwin || (isCross && stdenv.cross.libc == "libSystem");
-+  in
-+    [ # Allow the location of the X509 certificate file (the CA
-+      # bundle) to be set through the environment variable
-+      # ‘OPENSSL_X509_CERT_FILE’.  This is necessary because the
-+      # default location ($out/ssl/cert.pem) doesn't exist, and
-+      # hardcoding something like /etc/ssl/cert.pem is impure and
-+      # cannot be overriden per-process.  For security, the
-+      # environment variable is ignored for setuid binaries.
-+      ./cert-file.patch
-+      # Remove the compilation time from the library
-+      ./no-date-in-library.patch
-+    ]
++  # list of pckages which should be build for both x86 and x86_64 on x86_64
++  # systems
++  multiPaths = if isMultiBuild
++                  then multiPkgs nixpkgs_i686
++                  else [];
 +
-+    ++ stdenv.lib.optionals (isCross && opensslCrossSystem == "hurd-x86")
-+         [ ./cert-file-path-max.patch # merge with `cert-file.patch' eventually
-+           ./gnu.patch                # submitted upstream
-+         ]
-+
-+    ++ stdenv.lib.optionals (stdenv.system == "x86_64-kfreebsd-gnu")
-+        [ ./gnu.patch
-+          ./kfreebsd-gnu.patch
-+        ]
-+
-+    ++ stdenv.lib.optional isDarwin ./darwin-arch.patch;
-+
-+in
-+
-+stdenv.mkDerivation {
-+  inherit name;
-+
-+  src = fetchurl {
-+    urls = [
-+      "http://www.openssl.org/source/${name}.tar.gz"
-+      "http://openssl.linux-mirror.org/source/${name}.tar.gz"
++  # base packages of the chroot
++  # these match the hosts architecture, gcc/glibc_multi will be choosen
++  # on multi builds
++  chosenGcc = if isMultiBuild then nixpkgs.gcc_multi else nixpkgs.gcc;
++  basePkgs = with nixpkgs;
++    [ (if isMultiBuild then glibc_multi else glibc)
++      chosenGcc
++      bashInteractive coreutils less shadow su
++      gawk diffutils findutils gnused gnugrep
++      gnutar gzip bzip2 xz
 +    ];
-+    sha256 = "1wzdaiix40lz0rsyf51qv0wiq4ywp29j5ni0xzl06vxsi63wlq0v";
++
++  # Compose a global profile for the chroot environment
++  profilePkg = nixpkgs.stdenv.mkDerivation {
++    name         = "${name}-chrootenv-profile";
++    buildCommand = ''
++      mkdir -p $out/etc
++      cat >> $out/etc/profile << "EOF"
++      export PS1='${name}-chrootenv:\u@\h:\w\$ '
++      ${profile}
++      EOF
++    '';
 +  };
 +
-+  patches = patchesCross false;
++  # Composes a /usr like directory structure
++  staticUsrProfileTarget = nixpkgs.buildEnv {
++    name = "system-profile-target";
++    paths = basePkgs ++ [ profilePkg ] ++ targetPaths;
++  };
 +
-+  buildInputs = stdenv.lib.optional withCryptodev cryptodevHeaders;
++  staticUsrProfileMulti = nixpkgs.buildEnv {
++    name = "system-profile-multi";
++    paths = multiPaths;
++  };
 +
-+  nativeBuildInputs = [ perl ];
-+
-+  # On x86_64-darwin, "./config" misdetects the system as
-+  # "darwin-i386-cc".  So specify the system type explicitly.
-+  configureScript =
-+    if stdenv.system == "x86_64-darwin" then "./Configure darwin64-x86_64-cc"
-+    else if stdenv.system == "x86_64-solaris" then "./Configure solaris64-x86_64-gcc"
-+    else "./config";
-+
-+  configureFlags = "shared --libdir=lib --openssldir=etc/ssl" +
-+    stdenv.lib.optionalString withCryptodev " -DHAVE_CRYPTODEV -DUSE_CRYPTODEV_DIGESTS" +
-+    stdenv.lib.optionalString (stdenv.system == "x86_64-cygwin") " no-asm";
-+
-+  preBuild = stdenv.lib.optionalString (stdenv.system == "x86_64-cygwin") ''
-+    sed -i -e "s|-march=i486|-march=x86-64|g" Makefile
++  linkProfile = profile: ''
++    for i in ${profile}/{etc,bin,sbin,share,var}; do
++        if [ -x "$i" ]
++        then
++            ln -s "$i"
++        fi
++    done
 +  '';
 +
-+  makeFlags = "MANDIR=$(out)/share/man";
++  # the target profile is the actual profile that will be used for the chroot
++  setupTargetProfile = ''
++    ${linkProfile staticUsrProfileTarget}
++    ${setupLibDirs}
 +
-+  # Parallel building is broken in OpenSSL.
-+  enableParallelBuilding = false;
++    mkdir -m0755 usr
++    cd usr
++    ${linkProfile staticUsrProfileTarget}
++    ${setupLibDirs}
++    cd ..
++  '';
 +
-+  postInstall =
-+    ''
-+      # If we're building dynamic libraries, then don't install static
-+      # libraries.
-+      if [ -n "$(echo $out/lib/*.so $out/lib/*.dylib)" ]; then
-+          rm $out/lib/*.a
-+      fi
-+    ''; # */
++  # this will happen on x86_64 host:
++  # /x86         -> links to the whole profile defined by multiPaths
++  # /lib, /lib32 -> links to 32bit binaries
++  # /lib64       -> links to 64bit binaries
++  # /usr/lib*    -> same as above
++  setupMultiProfile = if isTargetBuild then "" else ''
++    mkdir -m0755 x86
++    cd x86
++    ${linkProfile staticUsrProfileMulti}
++    cd ..
++  '';
 +
-+  crossAttrs = {
-+    patches = patchesCross true;
++  setupLibDirs = if isTargetBuild then setupLibDirs_target
++                                  else setupLibDirs_multi;
 +
-+    preConfigure=''
-+      # It's configure does not like --build or --host
-+      export configureFlags="--libdir=lib --cross-compile-prefix=${stdenv.cross.config}- shared ${opensslCrossSystem}"
-+    '';
++  # setup library paths only for the targeted architecture
++  setupLibDirs_target = ''
++    mkdir -m0755 lib
 +
-+    postInstall = ''
-+      # Openssl installs readonly files, which otherwise we can't strip.
-+      # This could at some stdenv hash change be put out of crossAttrs, too
-+      chmod -R +w $out
++    # copy content of targetPaths
++    cp -rsf ${staticUsrProfileTarget}/lib/* lib/
++  '';
 +
-+      # Remove references to perl, to avoid depending on it at runtime
-+      rm $out/bin/c_rehash $out/ssl/misc/CA.pl $out/ssl/misc/tsget
-+    '';
-+    configureScript = "./Configure";
-+  } // stdenv.lib.optionalAttrs (opensslCrossSystem == "darwin64-x86_64-cc") {
-+    CC = "gcc";
-+  };
++  # setup /lib, /lib32 and /lib64
++  setupLibDirs_multi = ''
++    mkdir -m0755 lib
++    mkdir -m0755 lib64
++    ln -s lib lib32
 +
-+  meta = {
-+    homepage = http://www.openssl.org/;
-+    description = "A cryptographic library that implements the SSL and TLS protocols";
-+    platforms = stdenv.lib.platforms.all;
-+    maintainers = [ stdenv.lib.maintainers.simons ];
-+    priority = 10; # resolves collision with ‘man-pages’
++    # copy glibc stuff
++    cp -rsf ${staticUsrProfileTarget}/lib/32/* lib/
++
++    # copy content of multiPaths (32bit libs)
++    cp -rsf ${staticUsrProfileMulti}/lib/* lib/
++
++    # copy content of targetPaths (64bit libs)
++    cp -rsf ${staticUsrProfileTarget}/lib/* lib64/
++
++    # most 64bit only libs put their stuff into /lib
++    # some pkgs (like gcc_multi) put 32bit libs into and /lib 64bit libs into /lib64
++    # by overwriting these we will hopefully catch all these cases
++    # in the end /lib should only contain 32bit and /lib64 only 64bit libs
++    cp -rsf ${staticUsrProfileTarget}/lib64/* lib64/
++
++    # copy gcc libs (and may overwrite exitsting wrongly placed libs)
++    cp -rsf ${chosenGcc.cc}/lib/*   lib/
++    cp -rsf ${chosenGcc.cc}/lib64/* lib64/
++  '';
++
++in nixpkgs.stdenv.mkDerivation {
++  name         = "${name}-fhs";
++  buildCommand = ''
++    mkdir -p $out
++    cd $out
++    ${setupTargetProfile}
++    ${setupMultiProfile}
++    cd $out
++    ${extraBuildCommands}
++    cd $out
++    ${if isMultiBuild then extraBuildCommandsMulti else ""}
++  '';
++  passthru = {
++    pname = name;
 +  };
 +}
-diff --git a/pkgs/development/libraries/openssl/no-date-in-library.patch b/pkgs/development/libraries/openssl/no-date-in-library.patch
-new file mode 100644
-index 000000000000..3eb501dfa020
---- /dev/null
-+++ b/pkgs/development/libraries/openssl/no-date-in-library.patch
-@@ -0,0 +1,12 @@
-+diff -ur openssl-1.0.1f.orig/crypto/Makefile openssl-1.0.1f/crypto/Makefile
-+--- openssl-1.0.1f.orig/crypto/Makefile	2014-01-06 15:35:56.000000000 +0100
-++++ openssl-1.0.1f/crypto/Makefile	2014-04-09 13:05:28.071346204 +0200
-+@@ -57,7 +57,7 @@
-+ 	echo '  /* auto-generated by crypto/Makefile for crypto/cversion.c */'; \
-+ 	echo '  #define CFLAGS "$(CC) $(CFLAG)"'; \
-+ 	echo '  #define PLATFORM "$(PLATFORM)"'; \
-+-	echo "  #define DATE \"`LC_ALL=C LC_TIME=C date`\""; \
-++	echo "  #define DATE \"Thu Jan  1 00:00:01 UTC 1970\""; \
-+ 	echo '#endif' ) >buildinf.h
-+ 
-+ x86cpuid.s:	x86cpuid.pl perlasm/x86asm.pl
+diff --git a/pkgs/build-support/build-fhs-chrootenv/init.sh.in b/pkgs/build-support/build-fhs-chrootenv/init.sh.in
+index 079ec09d60f7..f3bdad85fa74 100644
+--- a/pkgs/build-support/build-fhs-chrootenv/init.sh.in
++++ b/pkgs/build-support/build-fhs-chrootenv/init.sh.in
+@@ -6,9 +6,9 @@ chrootenvDest=/run/chrootenv/@name@
+ mkdir -p $chrootenvDest/{nix/store,dev,proc,sys,host-etc,home,var,run}
+ 
+ # Symlink the software that should be part of the chroot system profile
+-for i in @chrootEnv@/sw/*
++for i in @chrootEnv@/*
+ do
+-    if [ "$i" != "@chrootEnv@/sw/etc" ] && [ "$i" != "@chrootEnv@/sw/var" ]
++    if [ "$i" != "@chrootEnv@/etc" ] && [ "$i" != "@chrootEnv@/var" ]
+     then
+         ln -s "$i" "$chrootenvDest"
+     fi
+@@ -18,7 +18,7 @@ done
+ 
+ mkdir $chrootenvDest/etc
+ 
+-for i in @chrootEnv@/sw/etc/*
++for i in @chrootEnv@/etc/*
+ do
+     ln -s "$i" $chrootenvDest/etc
+ done
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4ac6232575d2..17c0b15e5061 100644
+index 4ac6232575d2..16f2c4af7308 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -6845,6 +6845,15 @@ let
-     };
+@@ -260,17 +260,17 @@ let
+     inherit (pkgs) runCommand perl;
    };
  
-+  # bitcoin 0.9.3 requires openssl 1.0.1j
-+  openssl_1_0_1j = callPackage ../development/libraries/openssl/1.0.1j.nix {
-+    fetchurl = fetchurlBoot;
-+    cryptodevHeaders = linuxPackages.cryptodev.override {
-+      fetchurl = fetchurlBoot;
-+      onlyHeaders = true;
-+    };
+-  buildFHSChrootEnv = import ../build-support/build-fhs-chrootenv {
+-    inherit buildEnv system;
+-    inherit stdenv glibc glibc_multi glibcLocales;
+-    inherit bashInteractive coreutils less shadow su;
+-    inherit gawk gcc gcc_multi diffutils findutils gnused gnugrep;
+-    inherit gnutar gzip bzip2 xz;
+-
++  buildFHSEnv = callPackage ../build-support/build-fhs-chrootenv/env.nix {
+     nixpkgs      = pkgs;
+     nixpkgs_i686 = pkgsi686Linux;
+   };
+ 
++  chrootFHSEnv = callPackage ../build-support/build-fhs-chrootenv { };
++
++  buildFHSChrootEnv = args: chrootFHSEnv {
++    env = buildFHSEnv args;
 +  };
 +
-   ortp = callPackage ../development/libraries/ortp {
-     srtp = srtp_linphone;
-   };
-@@ -9507,8 +9516,8 @@ let
- 
-   bibletime = callPackage ../applications/misc/bibletime { };
- 
--  bitcoin = callPackage ../applications/misc/bitcoin {};
--  bitcoind = callPackage ../applications/misc/bitcoin { gui = false; };
-+  bitcoin = callPackage ../applications/misc/bitcoin { openssl = openssl_1_0_1j; };
-+  bitcoind = callPackage ../applications/misc/bitcoin { openssl = openssl_1_0_1j; gui = false; };
- 
-   altcoins = recurseIntoAttrs (
-     (callPackage ../applications/misc/bitcoin/altcoins.nix {}) //
+   dotnetenv = import ../build-support/dotnetenv {
+     inherit stdenv;
+     dotnetfx = dotnetfx40;
