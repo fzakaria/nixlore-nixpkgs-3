@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add consul alerts
-Date: Sat, 07 Feb 2015 21:03:52 +0000
-Message-ID: <6032.merged.1423343032@nixpkgs.nixlore.dev>
-In-Reply-To: <6032@nixpkgs.nixlore.dev>
-References: <6032@nixpkgs.nixlore.dev>
+Subject: Re: Cross compilation regression due to ccCross
+Date: Sun, 08 Feb 2015 13:46:19 +0000
+Message-ID: <5944.c73411388@nixpkgs.nixlore.dev>
+In-Reply-To: <5944@nixpkgs.nixlore.dev>
+References: <5944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6032
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5944#issuecomment-73411388
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ffa55ebd8105c402f225184fccf7f3bda49b29c.
+@ambrop72 can you open a PR then? :smile:
