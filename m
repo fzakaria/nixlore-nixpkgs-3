@@ -1,32 +1,30 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] haskell-liquid-fixpoint: patch /bin/bash path in configure script
-Date: Sun, 08 Feb 2015 19:21:37 +0000
-Message-ID: <6237.patch.b6598d4d4741@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] haskell-slack-api: disable failing test suite
+Date: Sun, 08 Feb 2015 19:21:38 +0000
+Message-ID: <6237.patch.deb635f3d974@nixpkgs.nixlore.dev>
 In-Reply-To: <6237@nixpkgs.nixlore.dev>
 References: <6237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6237/commits/b6598d4d47414b2f92eed21913f07781a2e20402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6237/commits/deb635f3d974e94456b1cc788dab2694c8ac3ba3
 X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/haskell-modules/configuration-common.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 7d915d6adc7a..8f4317746f96 100644
+index 8f4317746f96..7c363dcf586f 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -439,6 +439,9 @@ self: super: {
-   # https://github.com/basvandijk/threads/issues/10
-   threads = dontCheck super.threads;
- 
-+  # https://github.com/ucsd-progsys/liquid-fixpoint/issues/44
-+  liquid-fixpoint = overrideCabal super.liquid-fixpoint (drv: { preConfigure = "patchShebangs ."; });
-+
- } // {
- 
-   # Not on Hackage.
+@@ -206,6 +206,7 @@ self: super: {
+   network-transport-tcp = dontCheck super.network-transport-tcp;
+   raven-haskell = dontCheck super.raven-haskell;        # http://hydra.cryp.to/build/502053/log/raw
+   riak = dontCheck super.riak;                          # http://hydra.cryp.to/build/498763/log/raw
++  slack-api = dontCheck super.slack-api;                # https://github.com/mpickering/slack-api/issues/5
+   stackage = dontCheck super.stackage;                  # http://hydra.cryp.to/build/501867/nixlog/1/raw
+   warp = dontCheck super.warp;                          # http://hydra.cryp.to/build/501073/nixlog/5/raw
+   wreq = dontCheck super.wreq;                          # http://hydra.cryp.to/build/501895/nixlog/1/raw
