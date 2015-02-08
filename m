@@ -1,38 +1,31 @@
 From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] samba4: Add libbsd for string manipulation functions
-Date: Sun, 08 Feb 2015 19:22:13 +0000
-Message-ID: <6237.patch.07bf8ad03ed0@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] samba_light: Use samba4 instead of samba3
+Date: Sun, 08 Feb 2015 19:22:14 +0000
+Message-ID: <6237.patch.28d8af438a61@nixpkgs.nixlore.dev>
 In-Reply-To: <6237@nixpkgs.nixlore.dev>
 References: <6237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6237/commits/07bf8ad03ed0415da21787d03fcdf569eddcee77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6237/commits/28d8af438a61d1c1fc1c825cd48c4f8f8cca8820
 X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/samba/4.x.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
-index 0fece7e39ac4..283951fa7180 100644
---- a/pkgs/servers/samba/4.x.nix
-+++ b/pkgs/servers/samba/4.x.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchurl, python, pkgconfig, perl, libxslt, docbook_xsl_ns
- , docbook_xml_dtd_42, readline, talloc, ntdb, tdb, tevent, ldb, popt, iniparser
--, pythonPackages
-+, pythonPackages, libbsd
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3a7cacce40b5..36dd0f295b97 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8159,7 +8159,7 @@ let
+     libcap = null;
+   });
  
- # source3/wscript optionals
- , heimdal ? null # Samba only supports heimdal for kerberos although mit-krb5 is being worked on
-@@ -46,6 +46,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     python pkgconfig perl libxslt docbook_xsl_ns docbook_xml_dtd_42
-     readline talloc ntdb tdb tevent ldb popt iniparser pythonPackages.subunit
-+    libbsd
+-  samba_light = samba3_light;
++  samba_light = samba4_light;
  
-     heimdal openldap cups pam avahi acl libaio fam ctdb ceph glusterfs
+   serfdom = callPackage ../servers/serfdom { };
  
