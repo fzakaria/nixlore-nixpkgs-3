@@ -1,59 +1,36 @@
-From: "William A. Kennington III" <william@wkennington.com>
+From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] nixos/tinc: Fix key generation behavior and use tinc 1.1 by default
-Date: Sun, 08 Feb 2015 19:22:29 +0000
-Message-ID: <6237.patch.3e280f20898e@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] dnscrypt-proxy: bump to version 1.4.3
+Date: Sun, 08 Feb 2015 19:22:30 +0000
+Message-ID: <6237.patch.681f373fb710@nixpkgs.nixlore.dev>
 In-Reply-To: <6237@nixpkgs.nixlore.dev>
 References: <6237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6237/commits/3e280f20898e344c3a0258b54ffeaa3b91936074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6237/commits/681f373fb710164997ba7d50efc327354eca2f72
 X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/tinc.nix | 20 ++++++++++++++------
- 1 file changed, 14 insertions(+), 6 deletions(-)
+ pkgs/tools/networking/dnscrypt-proxy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/networking/tinc.nix b/nixos/modules/services/networking/tinc.nix
-index 16cf1f68fcaa..f9ca796ea652 100644
---- a/nixos/modules/services/networking/tinc.nix
-+++ b/nixos/modules/services/networking/tinc.nix
-@@ -71,7 +71,7 @@ in
-           };
+diff --git a/pkgs/tools/networking/dnscrypt-proxy/default.nix b/pkgs/tools/networking/dnscrypt-proxy/default.nix
+index 50c8dae902cf..818c764b1be0 100644
+--- a/pkgs/tools/networking/dnscrypt-proxy/default.nix
++++ b/pkgs/tools/networking/dnscrypt-proxy/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, libsodium }:
  
-           package = mkOption {
--            default = pkgs.tinc;
-+            default = pkgs.tinc_pre;
-             description = ''
-               The package to use for the tinc daemon's binary.
-             '';
-@@ -131,14 +131,22 @@ in
-         preStart = ''
-           mkdir -p /etc/tinc/${network}/hosts
+ stdenv.mkDerivation rec {
+-  name = "dnscrypt-proxy-1.4.1";
++  name = "dnscrypt-proxy-1.4.3";
  
--          # Prefer ED25519 keys (only in 1.1+)
--          [ -f "/etc/tinc/${network}/ed25519_key.priv" ] || tinc -n ${network} generate-ed25519-keys
-+          # Determine how we should generate our keys
-+          if type tinc >/dev/null 2>&1; then
-+            # Tinc 1.1+ uses the tinc helper application for key generation
+   src = fetchurl {
+     url = "http://download.dnscrypt.org/dnscrypt-proxy/${name}.tar.bz2";
+-    sha256 = "00cf5c520c8a5a71ad4916b33aa0c8f9f55434039304f4ba10d7fffc620563f8";
++    sha256 = "0cij80ryxnikpmm6s79c2fqg6bdiz1wdy50xrnd7w954vw9mhr0b";
+   };
  
--          # Otherwise use RSA keys
--          [ -f "/etc/tinc/${network}/rsa_key.priv" ] || tinc -n ${network} generate-rsa-keys 4096
-+            # Prefer ED25519 keys (only in 1.1+)
-+            [ -f "/etc/tinc/${network}/ed25519_key.priv" ] || tinc -n ${network} generate-ed25519-keys
-+
-+            # Otherwise use RSA keys
-+            [ -f "/etc/tinc/${network}/rsa_key.priv" ] || tinc -n ${network} generate-rsa-keys 4096
-+          else
-+            # Tinc 1.0 uses the tincd application
-+            [ -f "/etc/tinc/${network}/rsa_key.priv" ] || tincd -n ${network} -K 4096
-+          fi
-         '';
-         script = ''
--          ${data.package}/sbin/tincd -D -U tinc.${network} -n ${network} --pidfile /run/tinc.${network}.pid -d ${toString data.debugLevel}
-+          tincd -D -U tinc.${network} -n ${network} --pidfile /run/tinc.${network}.pid -d ${toString data.debugLevel}
-         '';
-       })
-     );
+   buildInputs = [ libsodium ];
