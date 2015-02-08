@@ -1,45 +1,45 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] remove old aliases of some packages
-Date: Sun, 08 Feb 2015 19:22:17 +0000
-Message-ID: <6237.patch.4b1a60b7b157@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] steamOriginal: rename to steam-original
+Date: Sun, 08 Feb 2015 19:22:18 +0000
+Message-ID: <6237.patch.fd99962abbcc@nixpkgs.nixlore.dev>
 In-Reply-To: <6237@nixpkgs.nixlore.dev>
 References: <6237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6237/commits/4b1a60b7b157f28685b5faee131dfd52552842d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6237/commits/fd99962abbcc382faa26f37e4271110b6d77a747
 X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 9 ---------
- 1 file changed, 9 deletions(-)
+ pkgs/games/steam/chrootenv.nix  | 2 +-
+ pkgs/top-level/all-packages.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
+diff --git a/pkgs/games/steam/chrootenv.nix b/pkgs/games/steam/chrootenv.nix
+index 7ebd07752920..685304564626 100644
+--- a/pkgs/games/steam/chrootenv.nix
++++ b/pkgs/games/steam/chrootenv.nix
+@@ -4,7 +4,7 @@ buildFHSUserEnv {
+   name = "steam";
+ 
+   targetPkgs = pkgs:
+-    [ pkgs.steamOriginal
++    [ pkgs.steam-original
+       pkgs.corefonts
+       pkgs.curl
+       pkgs.dbus
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 36dd0f295b97..8c630ef430f6 100644
+index 37b5f45412b0..405e20783d41 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9619,7 +9619,6 @@ let
-     stdenv = overrideCC stdenv gcc49;
-     pulseSupport = config.pulseaudio or false;
-   };
--  cmplayer = bomi;
+@@ -12153,7 +12153,7 @@ let
  
-   cmus = callPackage ../applications/audio/cmus { };
+   stardust = callPackage ../games/stardust {};
  
-@@ -12166,14 +12165,6 @@ let
+-  steamOriginal = callPackage ../games/steam { };
++  steam-original = callPackage ../games/steam { };
  
    steam = callPackage ../games/steam/chrootenv.nix { };
  
--  steamChrootEnv = steam.overrideDerivation (args: {
--    buildCommand = ''
--      ${args.buildCommand}
--      echo >&2 "'steamChrootEnv' is replaced with 'steam' now"
--      echo >&2 "You now need just to run 'steam' without root rights"
--    '';
--  });
--
-   stuntrally = callPackage ../games/stuntrally { };
- 
-   superTux = callPackage ../games/super-tux { };
