@@ -1,15 +1,31 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chroot environments have no `/usr/bin/env`?
-Date: Sun, 08 Feb 2015 13:04:35 +0000
-Message-ID: <6227.c73409950@nixpkgs.nixlore.dev>
-In-Reply-To: <6227@nixpkgs.nixlore.dev>
-References: <6227@nixpkgs.nixlore.dev>
+Subject: Re: overrideScope on haskell-ng packages only passes in Haskell package arguments
+Date: Sun, 08 Feb 2015 13:08:43 +0000
+Message-ID: <6192.c73410092@nixpkgs.nixlore.dev>
+In-Reply-To: <6192@nixpkgs.nixlore.dev>
+References: <6192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6227#issuecomment-73409950
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6192#issuecomment-73410092
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not inconsistent, it's counter-intuitive maybe. Tell people to enable chroot builds and that's it. For me this issue can be closed, unless you want better docs in the nix manual.
+Okay, here is the problem: https://github.com/peti/nixpkgs/commit/bbb422af92305137a12e898c406a3b11371c264c fixes the scope lookup, but with that patch applied `nix-env` generates lots of warning because of freaky memory consumption:
+
+```
+$ nix-env -qaP -A haskellngPackages 2>&1 | head -n 10
+GC Warning: Repeated allocation of very large block (appr. size 192512):
+        May lead to memory leak and poor performance.
+GC Warning: Repeated allocation of very large block (appr. size 192512):
+        May lead to memory leak and poor performance.
+GC Warning: Repeated allocation of very large block (appr. size 188416):
+        May lead to memory leak and poor performance.
+GC Warning: Repeated allocation of very large block (appr. size 307200):
+        May lead to memory leak and poor performance.
+GC Warning: Repeated allocation of very large block (appr. size 192512):
+        May lead to memory leak and poor performance.
+```
+
+So what do we do now? :confused:
