@@ -1,79 +1,41 @@
-From: "Jaka Hudoklin" <jakahudoklin@gmail.com>
+From: "Rok Garbas" <rok@garbas.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] Add sauce-connect, sauce labs secure tunnel
-Date: Sun, 08 Feb 2015 19:22:59 +0000
-Message-ID: <6237.patch.4150a5eaf746@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] vimPlugins.YouCompleteMe: name should reflect revision
+Date: Sun, 08 Feb 2015 19:23:00 +0000
+Message-ID: <6237.patch.525a318a0f76@nixpkgs.nixlore.dev>
 In-Reply-To: <6237@nixpkgs.nixlore.dev>
 References: <6237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6237/commits/4150a5eaf746d5fd3039cc91f73ba7040ce5ee60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6237/commits/525a318a0f7696d8ebce2843de80f0feaed9c130
 X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/sauce-connect/default.nix           | 40 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/tools/sauce-connect/default.nix
+ pkgs/misc/vim-plugins/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/sauce-connect/default.nix b/pkgs/development/tools/sauce-connect/default.nix
-new file mode 100644
-index 000000000000..e41b45dff68f
---- /dev/null
-+++ b/pkgs/development/tools/sauce-connect/default.nix
-@@ -0,0 +1,40 @@
-+{ stdenv, lib, fetchurl, zlib }:
-+
-+with lib;
-+
-+stdenv.mkDerivation rec {
-+  name = "sauce-connect-${version}";
-+  version = "4.3.6";
-+
-+  src = fetchurl (
-+    if stdenv.system == "x86_64-linux" then {
-+      url = "https://saucelabs.com/downloads/sc-${version}-linux.tar.gz";
-+      sha1 = "0d7d2dc12766ac137e62a3e4dad3025b590f9782";
-+    } else {
-+      url = "https://saucelabs.com/downloads/sc-${version}-linux32.tar.gz";
-+      sha1 = "ee2c3002eae3b29df801a2ac1db77bb5f1c97bcc";
-+    }
-+  );
-+
-+  patchPhase = ''
-+    patchelf \
-+      --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
-+      --set-rpath "$out/lib:${makeLibraryPath [zlib]}" \
-+      bin/sc
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out
-+    cp -r * $out
-+  '';
-+
-+  dontStrip = true;
-+
-+  meta = {
-+    description = "A secure tunneling app for executing tests securely when testing behind firewalls";
-+    license = "unfree";
-+    homepage = https://docs.saucelabs.com/reference/sauce-connect/;
-+    maintainers = with maintainers; [offline];
-+    platforms = with platforms; platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 485689b600d6..f4b0d392c7e0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4994,6 +4994,8 @@ let
+diff --git a/pkgs/misc/vim-plugins/default.nix b/pkgs/misc/vim-plugins/default.nix
+index 3bd90143f1bf..ae9a671f70be 100644
+--- a/pkgs/misc/vim-plugins/default.nix
++++ b/pkgs/misc/vim-plugins/default.nix
+@@ -527,14 +527,15 @@ rec {
+     };
+   };
  
-   saleae-logic = callPackage ../development/tools/misc/saleae-logic { };
+-  YouCompleteMe = addRtp "${rtpPath}/youcompleteme" (stdenv.mkDerivation {
++  YouCompleteMe = addRtp "${rtpPath}/youcompleteme" (stdenv.mkDerivation rec {
++    rev = "035b6ca862da3bba0ab8aad388a485758311a464";
+     src = fetchgit {
++      inherit rev;
+       url = "https://github.com/Valloric/YouCompleteMe.git";
+-      rev = "035b6ca862da3bba0ab8aad388a485758311a464";
+       sha256 = "9cd8fc8bb9b35e7a164d62fa8e3a1bd3be7e18f4d46c78b5827612f32b9541d5";
+      };
  
-+  sauce-connect = callPackage ../development/tools/sauce-connect { };
-+
-   # couldn't find the source yet
-   seleniumRCBin = callPackage ../development/tools/selenium/remote-control {
-     jre = jdk;
+-    name = "vimplugin-youcompleteme-2014-10-06";
++    name = "vimplugin-youcompleteme-${rev}";
+ 
+     buildInputs = [ python cmake llvmPackages.clang ];
+ 
