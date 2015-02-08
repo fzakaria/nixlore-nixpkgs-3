@@ -1,28 +1,28 @@
 From: "Emil Rangden" <emil.rangden@chas.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] add php 5.5
-Date: Sun, 08 Feb 2015 19:22:08 +0000
-Message-ID: <6237.patch.90e8287ce6a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] add php 5.6
+Date: Sun, 08 Feb 2015 19:22:09 +0000
+Message-ID: <6237.patch.36ceb0117671@nixpkgs.nixlore.dev>
 In-Reply-To: <6237@nixpkgs.nixlore.dev>
 References: <6237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6237/commits/90e8287ce6a448139867fdd14b8796c650f68a70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6237/commits/36ceb0117671e8cbb8b9723d49c36d158a8f3aee
 X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/php/5.5.nix | 265 ++++++++++++++++++++++
+ pkgs/development/interpreters/php/5.6.nix | 265 ++++++++++++++++++++++
  pkgs/top-level/all-packages.nix           |   2 +
  2 files changed, 267 insertions(+)
- create mode 100644 pkgs/development/interpreters/php/5.5.nix
+ create mode 100644 pkgs/development/interpreters/php/5.6.nix
 
-diff --git a/pkgs/development/interpreters/php/5.5.nix b/pkgs/development/interpreters/php/5.5.nix
+diff --git a/pkgs/development/interpreters/php/5.6.nix b/pkgs/development/interpreters/php/5.6.nix
 new file mode 100644
-index 000000000000..70380889bd3c
+index 000000000000..bf0f2076c1c4
 --- /dev/null
-+++ b/pkgs/development/interpreters/php/5.5.nix
++++ b/pkgs/development/interpreters/php/5.6.nix
 @@ -0,0 +1,265 @@
 +{ stdenv, fetchurl, composableDerivation, autoconf, automake, flex, bison
 +, apacheHttpd, mysql, libxml2, readline, zlib, curl, postgresql, gettext
@@ -36,7 +36,7 @@ index 000000000000..70380889bd3c
 +
 +composableDerivation.composableDerivation {} ( fixed : let inherit (fixed.fixed) version; in {
 +
-+  version = "5.5.21";
++  version = "5.6.5";
 +
 +  name = "php-${version}";
 +
@@ -277,7 +277,7 @@ index 000000000000..70380889bd3c
 +
 +  src = fetchurl {
 +    url = "http://www.php.net/distributions/php-${version}.tar.bz2";
-+    sha256 = "1zl3valcak5hb4fmivpfa66arwpvi19js1d5cxq5vjn4fncl5sb2";
++    sha256 = "0vfhvwn84lrz9psf10sjnwljbna1r7yqxq3lmsh5qajifl3lraxd";
 +  };
 +
 +  meta = {
@@ -290,14 +290,14 @@ index 000000000000..70380889bd3c
 +
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4ac6232575d2..02295fd319da 100644
+index 02295fd319da..bc169a83c04b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4317,6 +4317,8 @@ let
+@@ -4319,6 +4319,8 @@ let
  
-   php54 = callPackage ../development/interpreters/php/5.4.nix { };
+   php55 = callPackage ../development/interpreters/php/5.5.nix { };
  
-+  php55 = callPackage ../development/interpreters/php/5.5.nix { };
++  php56 = callPackage ../development/interpreters/php/5.6.nix { };
 +
    picolisp = callPackage ../development/interpreters/picolisp {};
  
