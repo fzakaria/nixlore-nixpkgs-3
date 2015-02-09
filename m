@@ -1,15 +1,16 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "bluescreen303" <bluescreen303@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Spidermonkey fails to compile on ARMv7
-Date: Mon, 09 Feb 2015 07:38:24 +0000
-Message-ID: <6257.c73468137@nixpkgs.nixlore.dev>
-In-Reply-To: <6257@nixpkgs.nixlore.dev>
-References: <6257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] IPv6 containers and NAT
+Date: Mon, 09 Feb 2015 08:02:44 +0000
+Message-ID: <6208.c73470219@nixpkgs.nixlore.dev>
+In-Reply-To: <6208@nixpkgs.nixlore.dev>
+References: <6208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6257#issuecomment-73468137
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6208#issuecomment-73470219
+X-GitHub-Login: bluescreen303
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it's used by w3m/links webbrowser
+why would you NAT IPv6?
+Even end-user subscribers receive /64 subnets
