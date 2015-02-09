@@ -1,15 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-env -u replaced go with go-yaml
-Date: Mon, 09 Feb 2015 06:54:26 +0000
-Message-ID: <6243.c73464873@nixpkgs.nixlore.dev>
-In-Reply-To: <6243@nixpkgs.nixlore.dev>
-References: <6243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Modified SDL2 derivation to work on Mac OSX darwin
+Date: Mon, 09 Feb 2015 07:01:06 +0000
+Message-ID: <6232.c73465345@nixpkgs.nixlore.dev>
+In-Reply-To: <6232@nixpkgs.nixlore.dev>
+References: <6232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6243#issuecomment-73464873
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6232#issuecomment-73465345
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is due to the version number being before the rest of the package name. I wonder if nix-env can be made to store attribute names instead of looking up names.
+Seems to work, thanks! It might need more work with the upcoming pure darwin stdenv, but I'll make a note to myself to take a closer look when that rolls around.
