@@ -1,15 +1,15 @@
-From: "madjar" <madjar@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add bitdeli badge
-Date: Mon, 09 Feb 2015 15:53:22 +0000
-Message-ID: <6261.c73532215@nixpkgs.nixlore.dev>
-In-Reply-To: <6261@nixpkgs.nixlore.dev>
-References: <6261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kill libiconvOr*
+Date: Mon, 09 Feb 2015 16:03:55 +0000
+Message-ID: <6166.c73534376@nixpkgs.nixlore.dev>
+In-Reply-To: <6166@nixpkgs.nixlore.dev>
+References: <6166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6261#issuecomment-73532215
-X-GitHub-Login: madjar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6166#issuecomment-73534376
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since the last post on their blog (http://blog.bitdeli.com/) is one year old and says their badge isn't really going to work any more, I'm not sure this is a good idea.
+@shlevy, Darwin support is not one of my core interests because, frankly, I don't own a Mac. I am totally in favor of supporting the platform, but whether the new Darwin stdenv arrives in `master` today, tomorrow, or in a month from now makes no difference to me. What _does_ make a difference to me, however, is if I have to re-download my entire system every few couple of days, and I really don't want that. So please do me the favor and try to batch stdenv changes.
