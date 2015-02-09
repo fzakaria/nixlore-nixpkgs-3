@@ -1,38 +1,29 @@
-From: "Tomasz Kontusz" <tomasz.kontusz@gmail.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Bump TaskWarrior to 2.4.0
-Date: Mon, 09 Feb 2015 20:27:05 +0000
-Message-ID: <6271.patch.9fa910521eea@nixpkgs.nixlore.dev>
-In-Reply-To: <6271@nixpkgs.nixlore.dev>
-References: <6271@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] types.nix: better error message for non-paths
+Date: Mon, 09 Feb 2015 20:54:32 +0000
+Message-ID: <6272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6271/commits/9fa910521eeaaecb68bd23d7e4f5b91edbacb980
-X-GitHub-Login: ktosiek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6272
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/taskwarrior/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This improves error messages when a set or a list is used where a path
+was expected. For an example, if you used a package set (as opposed to a
+single package) in systemPackages before this commit, the error was:
 
-diff --git a/pkgs/applications/misc/taskwarrior/default.nix b/pkgs/applications/misc/taskwarrior/default.nix
-index 35bba7ee28cc..fa8b11adbf85 100644
---- a/pkgs/applications/misc/taskwarrior/default.nix
-+++ b/pkgs/applications/misc/taskwarrior/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "taskwarrior-${version}";
--  version = "2.3.0";
-+  version = "2.4.0";
- 
-   enableParallelBuilding = true;
- 
-   src = fetchurl {
-     url = "http://www.taskwarrior.org/download/task-${version}.tar.gz";
--    sha256 = "0wxcfq0n96vmcbwrlk2x377k8cc5k4i64ca6p02y74g6168ji6ib";
-+    sha256 = "17hiv7zld06zb5xmyp96bw9xl6vp178fhffs660fxxpxn3srb9bg";
-   };
- 
-   nativeBuildInputs = [ cmake libuuid gnutls ];
+```
+cannot coerce a list to a string, at "/home/nixpkgs/lib/types.nix":103:37
+```
+
+Now, the error message reads:
+
+```
+The option value `environment.systemPackages' in `/etc/nixos/configuration.nix' is not a list of paths.
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6272
+base-commit: 77250457bc29cc8f21003ef2568daada539abd70
