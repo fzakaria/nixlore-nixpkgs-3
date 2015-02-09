@@ -1,15 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stage-1-init: better warnings
-Date: Mon, 09 Feb 2015 20:56:17 +0000
-Message-ID: <6266.merged.1423515377@nixpkgs.nixlore.dev>
-In-Reply-To: <6266@nixpkgs.nixlore.dev>
-References: <6266@nixpkgs.nixlore.dev>
+Subject: Re: Cannot boot live cd
+Date: Mon, 09 Feb 2015 21:18:24 +0000
+Message-ID: <6265.c73592097@nixpkgs.nixlore.dev>
+In-Reply-To: <6265@nixpkgs.nixlore.dev>
+References: <6265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6266
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6265#issuecomment-73592097
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b65c29710fea29795620bbed5f1d5104bfd1b0e.
+USB Issues should be fixed in b556983eb74c07c3168600eaa8ee5fb9f28f6bb6
