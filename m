@@ -1,15 +1,24 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Users can't run "nix-collect-garbage -d" any more
-Date: Mon, 09 Feb 2015 14:25:17 +0000
-Message-ID: <6244.c73516220@nixpkgs.nixlore.dev>
-In-Reply-To: <6244@nixpkgs.nixlore.dev>
-References: <6244@nixpkgs.nixlore.dev>
+Subject: Re: chroot environments have no `/usr/bin/env`?
+Date: Mon, 09 Feb 2015 14:32:15 +0000
+Message-ID: <6227.c73517372@nixpkgs.nixlore.dev>
+In-Reply-To: <6227@nixpkgs.nixlore.dev>
+References: <6227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6244#issuecomment-73516220
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6227#issuecomment-73517372
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue has disappeared on my machine. I contemplated deleting the `default` profile, because I don't use it anyway, and so I ended up listing its contents and found some ancient package installed in there, which I probably added months ago for some temporary purposes, but then I forget to remove it again. Anyway, I removed that  package from the profile -- which is now empty -- and since then garbage collection works fine, like it used to. Now what?
+As a data point, I've had actual failures in my pure-Darwin work as a result of it using the global shell
+
+> On Feb 9, 2015, at 06:08, Vladimír Čunát notifications@github.com wrote:
+> 
+> Having sh closure from the build machine seems a nontrivial impurity. Personally, I'd prefer to keep env instead in build-chroot-dirs (perhaps a statically-linked version to avoid the glibc problem) and use that to find (ba)sh on $PATH, typically provided by stdenv.
+> 
+> Of course, it's probably best to avoid any (/usr)/bin references when possible (stdenv.shell, patchShebangs).
+> 
+> —
+> Reply to this email directly or view it on GitHub.
