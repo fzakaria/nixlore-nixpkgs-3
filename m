@@ -1,17 +1,24 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot boot live cd
-Date: Mon, 09 Feb 2015 17:01:48 +0000
-Message-ID: <6265.c73545966@nixpkgs.nixlore.dev>
-In-Reply-To: <6265@nixpkgs.nixlore.dev>
-References: <6265@nixpkgs.nixlore.dev>
+Subject: Re: xfs regressions on stable kernels
+Date: Mon, 09 Feb 2015 17:02:40 +0000
+Message-ID: <6231.c73546145@nixpkgs.nixlore.dev>
+In-Reply-To: <6231@nixpkgs.nixlore.dev>
+References: <6231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6265#issuecomment-73545966
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6231#issuecomment-73546145
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same problem from @kylescottmcgill even with screenshot (thanks!):
+Are you sure? Doing this make it work:
 
-https://cloud.githubusercontent.com/assets/245931/5970091/51603af2-a892-11e4-8d17-55fcea30a481.JPG
+<pre># modprobe crc32c
+# modprobe xfs</pre>
+
+I think it is more related to crypto ?!?
+
+[crypto-add-missing-crypto-module-aliases.patch](http://git.kernel.org/cgit/linux/kernel/git/stable/stable-queue.git/tree/releases/3.14.31/crypto-add-missing-crypto-module-aliases.patch)
+[crypto-include-crypto-module-prefix-in-template.patch](http://git.kernel.org/cgit/linux/kernel/git/stable/stable-queue.git/tree/releases/3.14.31/crypto-include-crypto-module-prefix-in-template.patch)
+[crypto-prefix-module-autoloading-with-crypto.patch](http://git.kernel.org/cgit/linux/kernel/git/stable/stable-queue.git/tree/releases/3.14.31/crypto-prefix-module-autoloading-with-crypto.patch)
