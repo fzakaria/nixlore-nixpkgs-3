@@ -1,19 +1,19 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "valeriangalliat" <valeriangalliat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kill libiconvOr*
-Date: Mon, 09 Feb 2015 08:14:26 +0000
-Message-ID: <6166.c73471306@nixpkgs.nixlore.dev>
-In-Reply-To: <6166@nixpkgs.nixlore.dev>
-References: <6166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] IPv6 containers and NAT
+Date: Mon, 09 Feb 2015 08:19:08 +0000
+Message-ID: <6208.c73471759@nixpkgs.nixlore.dev>
+In-Reply-To: <6208@nixpkgs.nixlore.dev>
+References: <6208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6166#issuecomment-73471306
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6208#issuecomment-73471759
+X-GitHub-Login: valeriangalliat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@shlevy, the advantage of `staging` is that binaries are already available when that branch gets merged into `master`, because Hydra has already built them. If you go to `master` directly, then everyone who doesn't have the ability to re-compile the whole world is essentially blocked from updating their system (or even individual packages) for the next few days.
+I use containers to manage my services internally, but I want them to appear on the same public IP (both v4 and v6), that is the main server IP. That's why I use IPv6 NAT.
 
-Another important reason for using `staging` is that we, as a community, set that branch up to be used for the collecting mass-rebuilding changes, and there is value in adhering to the rules that a community gives itself, even if those rules might be inconvenient for an individual at a given time, because if individuals frequently don't play by those rules, then they set an example for others to do the same thing, and eventually the community might fall apart in the sense that it no longer even tries to act as a collective.
+Lennart Pottering explains the point in a comment on [this post](https://plus.google.com/+LennartPoetteringTheOneAndOnly/posts/TJXfHmMUmbM), I just copy the comment here since I can't link to a specific comment on Google+:
 
-In other words, `staging` is useful from both a technical and a social point of view.
+> Well, if you consider nspawn containers less "autonomous machines on their own" and more "appliance sandboxes" then it might very well make sense to deploy IPv6 NAT for this, so that for the outside everything appears to be coming from the same host, instead of dumping onto the outside via the address namespace how the system is internally partitioned into containers.
