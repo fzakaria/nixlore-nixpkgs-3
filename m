@@ -1,78 +1,96 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libdbus calls the wrong dbus-launch binary (was gnome-keyring-daemon[1898]: couldn't connect to dbus session bus)
-Date: Sun, 08 Feb 2015 17:41:37 +0000
-Message-ID: <4414.c73421676@nixpkgs.nixlore.dev>
-In-Reply-To: <4414@nixpkgs.nixlore.dev>
-References: <4414@nixpkgs.nixlore.dev>
+Subject: Re: Get rid of builderDefsPackage
+Date: Mon, 09 Feb 2015 05:44:09 +0000
+Message-ID: <4210.c73460242@nixpkgs.nixlore.dev>
+In-Reply-To: <4210@nixpkgs.nixlore.dev>
+References: <4210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4414#issuecomment-73421676
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4210#issuecomment-73460242
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lethalman doesn't look like... I've just tried a clean install in qemu and here what I've got again
-
-``` bash
-[root@nixos-qemu:~]# journalctl -b |grep -i gnome-keyr
-Feb 08 18:30:25 nixos-qemu gnome-keyring-daemon[1542]: GLib-GIO: Using the 'memory' GSettings backend.  Your settings will not be saved or shared with other applications.
-Feb 08 18:30:25 nixos-qemu gnome-keyring-daemon[1542]: couldn't connect to dbus session bus: Unable to autolaunch a dbus-daemon without a $DISPLAY for X11
-Feb 08 18:30:25 nixos-qemu gnome-keyring-daemon[1542]: couldn't connect to dbus session bus: Unable to autolaunch a dbus-daemon without a $DISPLAY for X11
-Feb 08 18:30:26 nixos-qemu gnome-keyring-daemon[1542]: The GPG agent was already initialized
-Feb 08 18:30:26 nixos-qemu gnome-keyring-daemon[1542]: couldn't connect to dbus session bus: /nix/store/lnpz29inqp7fn4pra8r4d75xp9sllxax-dbus-libs-1.8.12/bin/dbus-launch terminated abnormally without any error message
-Feb 08 18:30:26 nixos-qemu gnome-keyring-daemon[1542]: The SSH agent was already initialized
-Feb 08 18:30:26 nixos-qemu gnome-keyring-daemon[1542]: The PKCS#11 component was already initialized
-
-[root@nixos-qemu:~]# date
-Sun Feb  8 18:31:10 CET 2015
-
-[root@nixos-qemu:~]# nixos-version 
-14.12.374.61adf9e (Caterpillar)
-```
-
-`/etc/nixos/configuration.nix`
+78 left:
 
 ```
-{ config, pkgs, ... }:
-
-{
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-    ];
-
-  boot.loader.grub.enable = true;
-  boot.loader.grub.version = 2;
-  boot.loader.grub.device = "/dev/sda";
-
-  networking.hostName = "nixos-qemu";
-  networking.hostId = "0b1bb429";
-
-  services.openssh.enable = true;
-
-  services.xserver.enable = true;
-  services.xserver.layout = "us";
-
-  services.xserver.displayManager.gdm.enable = true;
-  services.xserver.desktopManager.gnome3.enable = true;
-}
+pkgs/applications/misc/vue/default.nix:builderDefsPackage
+pkgs/applications/networking/instant-messengers/oneteam/default.nix:builderDefsPackage
+pkgs/applications/networking/instant-messengers/vacuum/default.nix:builderDefsPackage
+pkgs/applications/science/logic/cvc3/default.nix:builderDefsPackage
+pkgs/applications/science/logic/iprover/default.nix:builderDefsPackage
+pkgs/applications/science/logic/leo2/default.nix:builderDefsPackage
+pkgs/applications/science/logic/minisat/default.nix:builderDefsPackage
+pkgs/applications/science/logic/opensmt/default.nix:builderDefsPackage
+pkgs/applications/science/logic/satallax/default.nix:builderDefsPackage
+pkgs/applications/science/logic/spass/default.nix:builderDefsPackage
+pkgs/applications/science/logic/tptp/default.nix:builderDefsPackage
+pkgs/applications/science/math/gap/default.nix:builderDefsPackage
+pkgs/applications/science/math/singular/default.nix:builderDefsPackage
+pkgs/applications/version-management/veracity/default.nix:builderDefsPackage
+pkgs/applications/window-managers/fbpanel/default.nix:builderDefsPackage
+pkgs/applications/window-managers/stalonetray/default.nix:builderDefsPackage
+pkgs/build-support/builder-defs/template-auto-callable.nix:builderDefsPackage
+pkgs/data/fonts/andagii/default.nix:builderDefsPackage
+pkgs/data/fonts/anonymous-pro/default.nix:builderDefsPackage
+pkgs/data/fonts/cm-unicode/default.nix:builderDefsPackage
+pkgs/data/fonts/eb-garamond/default.nix:builderDefsPackage
+pkgs/data/fonts/gentium/default.nix:builderDefsPackage
+pkgs/data/fonts/inconsolata/default.nix:builderDefsPackage
+pkgs/data/fonts/oldstandard/default.nix:builderDefsPackage
+pkgs/data/fonts/source-code-pro/default.nix:builderDefsPackage
+pkgs/data/fonts/tempora-lgc/default.nix:builderDefsPackage
+pkgs/data/fonts/theano/default.nix:builderDefsPackage
+pkgs/development/compilers/eql/default.nix:builderDefsPackage
+pkgs/development/interpreters/angelscript/default.nix:builderDefsPackage
+pkgs/development/interpreters/j/default.nix:builderDefsPackage
+pkgs/development/interpreters/kona/default.nix:builderDefsPackage
+pkgs/development/interpreters/picolisp/default.nix:builderDefsPackage
+pkgs/development/interpreters/regina/default.nix:builderDefsPackage
+pkgs/development/libraries/allegro/5-unstable.nix:builderDefsPackage
+pkgs/development/libraries/allegro/5.nix:builderDefsPackage
+pkgs/development/libraries/allegro/default.nix:builderDefsPackage
+pkgs/development/libraries/box2d/2.0.1.nix:builderDefsPackage
+pkgs/development/libraries/box2d/default.nix:builderDefsPackage
+pkgs/development/libraries/cgui/default.nix:builderDefsPackage
+pkgs/development/libraries/dssi/default.nix:builderDefsPackage
+pkgs/development/libraries/geoclue/default.nix:builderDefsPackage
+pkgs/development/libraries/ggz_base_libs/default.nix:builderDefsPackage
+pkgs/development/libraries/libfixposix/default.nix:builderDefsPackage
+pkgs/development/libraries/libgdata/0.6.nix:builderDefsPackage
+pkgs/development/libraries/ois/default.nix:builderDefsPackage
+pkgs/development/libraries/openscenegraph/default.nix:builderDefsPackage
+pkgs/development/libraries/speech-tools/default.nix:builderDefsPackage
+pkgs/development/libraries/srtp/default.nix:builderDefsPackage
+pkgs/development/libraries/unicap/default.nix:builderDefsPackage
+pkgs/development/tools/build-managers/bam/default.nix:builderDefsPackage
+pkgs/games/atanks/default.nix:builderDefsPackage
+pkgs/games/gl-117/default.nix:builderDefsPackage
+pkgs/games/glestae/default.nix:builderDefsPackage
+pkgs/games/sauerbraten/default.nix:builderDefsPackage
+pkgs/games/soi/default.nix:builderDefsPackage
+pkgs/games/stardust/default.nix:builderDefsPackage
+pkgs/games/the-butterfly-effect/default.nix:builderDefsPackage
+pkgs/games/warmux/default.nix:builderDefsPackage
+pkgs/games/xconq/default.nix:builderDefsPackage
+pkgs/misc/drivers/foo2zjs/default.nix:builderDefsPackage
+pkgs/os-specific/linux/untie/default.nix:builderDefsPackage
+pkgs/servers/http/4store/default.nix:builderDefsPackage
+pkgs/servers/http/joseki/default.nix:builderDefsPackage
+pkgs/tools/filesystems/smbnetfs/default.nix:builderDefsPackage
+pkgs/tools/filesystems/udftools/default.nix:builderDefsPackage
+pkgs/tools/filesystems/xtreemfs/default.nix:builderDefsPackage
+pkgs/tools/graphics/barcode/default.nix:builderDefsPackage
+pkgs/tools/graphics/welkin/default.nix:builderDefsPackage
+pkgs/tools/graphics/zbar/default.nix:builderDefsPackage
+pkgs/tools/misc/xdaliclock/default.nix:builderDefsPackage
+pkgs/tools/networking/altermime/default.nix:builderDefsPackage
+pkgs/tools/networking/mtr/default.nix:builderDefsPackage
+pkgs/tools/networking/philter/default.nix:builderDefsPackage
+pkgs/tools/networking/ripmime/default.nix:builderDefsPackage
+pkgs/tools/networking/tftp-hpa/default.nix:builderDefsPackage
+pkgs/tools/networking/wavemon/default.nix:builderDefsPackage
+pkgs/tools/system/ioping/default.nix:builderDefsPackage
+pkgs/tools/typesetting/tex/disser/default.nix:builderDefsPackage
 ```
-
-### Checking the error message further
-
-``` bash
-[root@nixos-qemu:~]# ls -la /nix/store/lnpz29inqp7fn4pra8r4d75xp9sllxax-dbus-libs-1.8.12/bin/dbus-launch
-ls: cannot access /nix/store/lnpz29inqp7fn4pra8r4d75xp9sllxax-dbus-libs-1.8.12/bin/dbus-launch: No such file or directory
-
-[root@nixos-qemu:~]# ls -la /nix/store/*/bin/dbus-launch
-lrwxrwxrwx 1 root nixbld    77 Jan  1  1970 /nix/store/12bbnls9xci5bvhikp4dwcs8x89pd282-system-path/bin/dbus-launch -> /nix/store/qa5hh3mfca7cmqzwy9psg2k7pibkg5sx-dbus-tools-1.8.12/bin/dbus-launch
-lrwxrwxrwx 1 root nixbld    77 Jan  1  1970 /nix/store/pfggm4anqpns2cd7qhy20awx1b0dz86h-system-path/bin/dbus-launch -> /nix/store/qa5hh3mfca7cmqzwy9psg2k7pibkg5sx-dbus-tools-1.8.12/bin/dbus-launch
--r-xr-xr-x 1 root root   30680 Jan  1  1970 /nix/store/qa5hh3mfca7cmqzwy9psg2k7pibkg5sx-dbus-tools-1.8.12/bin/dbus-launch
-```
-
-`gnome-keyring-daemon` is looking for the `dbus-launch` in the `dbus-libs` instead of `dbus-tools`.
-
-either pkg-config argument has to be changed at some point of `gnome-keyring-daemon` build or maybe to play with `BuildInputs` to include `dbus.libs` there for the `nixpkgs/pkgs/desktops/gnome-3/3.12/core/gnome-keyring/default.nix`  (the same way as it is in `nixpkgs/pkgs/desktops/gnome-2/desktop/gnome-keyring/default.nix`)
-
-Pitty it takes so much time to compile every dependency of `gnome-keyring-daemon`... is there a way to leverage ccache with nix ? ( I checked in IRC logs, seems jack_c managed to use it, see http://nixos.org/irc/logs/log.20121203 )
