@@ -1,17 +1,18 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "marcinfalkiewicz" <marcinfalkiewicz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kill libiconvOr*
-Date: Mon, 09 Feb 2015 15:48:54 +0000
-Message-ID: <6166.c73531315@nixpkgs.nixlore.dev>
-In-Reply-To: <6166@nixpkgs.nixlore.dev>
-References: <6166@nixpkgs.nixlore.dev>
+Subject: CONFIG_IRQ_REMAP in default kernel configuration
+Date: Mon, 09 Feb 2015 15:51:25 +0000
+Message-ID: <6264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6166#issuecomment-73531315
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6264
+X-GitHub-Login: marcinfalkiewicz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These changes have been brewing for months and the longer they stay off master, the longer we don't have working darwin on nixpkgs and the further divergence there is, creating more work to merge it in. Nothing requires you to use the latest stdenv when testing new non-stdenv changes, and the whole reason we have a stable branch is so that we can move quickly on master. Why make everyone batch it up, you can batch it up at your own convenience by simply pinning stdenv where you like it until you're ready for a change.
+Is there any particular reason why interrupt remapping isn't enabled by default?
 
-Changes have sat in staging/stdenv-updates for months to years. As long as these changes are not in master, we can't reasonably move forward with the work of upstreaming pure-darwin.
+There is workaround by using  allow_unsafe_interrupts=1 option of vfio_iommu_type1, but it's not ideal and can lead to crash of the host or escalate their privileges on the host (VM's on NixOS are running as root user; it can be changed in qemu.conf).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/6264
