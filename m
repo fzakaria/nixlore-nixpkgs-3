@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Users can't run "nix-collect-garbage -d" any more
-Date: Mon, 09 Feb 2015 08:47:01 +0000
-Message-ID: <6244.c73474505@nixpkgs.nixlore.dev>
-In-Reply-To: <6244@nixpkgs.nixlore.dev>
-References: <6244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] IPv6 containers and NAT
+Date: Mon, 09 Feb 2015 08:52:50 +0000
+Message-ID: <6208.c73475129@nixpkgs.nixlore.dev>
+In-Reply-To: <6208@nixpkgs.nixlore.dev>
+References: <6208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6244#issuecomment-73474505
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6208#issuecomment-73475129
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wild guess: different version of something (perl? nix-env?) behaves differently about failure states when removing generations ("-d"). BTW, it's probably more of a nix issue than nixpkgs/nixos.
+@wkennington what do you think about this? I never used ip6tables otherwise it's :+1: for me
