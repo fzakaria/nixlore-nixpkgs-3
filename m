@@ -1,17 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-env -u replaced go with go-yaml
-Date: Mon, 09 Feb 2015 08:57:28 +0000
-Message-ID: <6243.c73475649@nixpkgs.nixlore.dev>
-In-Reply-To: <6243@nixpkgs.nixlore.dev>
-References: <6243@nixpkgs.nixlore.dev>
+Subject: Re: chroot environments have no `/usr/bin/env`?
+Date: Mon, 09 Feb 2015 08:58:48 +0000
+Message-ID: <6227.c73475788@nixpkgs.nixlore.dev>
+In-Reply-To: <6227@nixpkgs.nixlore.dev>
+References: <6227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6243#issuecomment-73475649
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6227#issuecomment-73475788
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Btw python does something similar, e.g. `python3.4-Pillow-2.3.0`. So I guess I'm going to remove the dash between go and the version, but not putting it after the package name. Otherwise you get the same behavior except with go 1.4 and go 1.3 for the same package.
-
-Considering this a bug.
+@7c6f434c, I'm not aware of any LD_LIBRARY_PATH-related failures. When do these occur?
