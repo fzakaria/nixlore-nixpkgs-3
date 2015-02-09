@@ -1,19 +1,17 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "codyopel" <codyopel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kill libiconvOr*
-Date: Mon, 09 Feb 2015 15:04:59 +0000
-Message-ID: <6166.c73523093@nixpkgs.nixlore.dev>
-In-Reply-To: <6166@nixpkgs.nixlore.dev>
-References: <6166@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gsm: fix include directory
+Date: Mon, 09 Feb 2015 15:31:53 +0000
+Message-ID: <6262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6166#issuecomment-73523093
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6262
+X-GitHub-Login: codyopel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't understand why we need to wait. In principle, combining the changes obfuscates where breakages come from and adds an extra level of indirection. In practice, staging (and stdenv-updates, which we got rid of for a reason and then revived it not a few months later) actually delays changes getting in, both because there is no clear point at which we can say "yes, we're done, let's merge" and because things break on top of each other and no one person is responsible. Unless you're proposing something that changes the situation as it's been for years, why should I think things will suddenly be different now?
+fix 'includes' -> 'include' and install header in 'gsm' sub directory
 
-And what consensus?
-
-And, again, what is hurt by going this route? The binaries will be available before any merge to master, the jobs will be tested before any merge to master.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6262
+base-commit: a81cfcc47527d222e6ae7fd5a5e22b70760f0227
