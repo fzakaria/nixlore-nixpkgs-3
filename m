@@ -1,17 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kill libiconvOr*
-Date: Mon, 09 Feb 2015 14:12:12 +0000
-Message-ID: <6166.c73514092@nixpkgs.nixlore.dev>
-In-Reply-To: <6166@nixpkgs.nixlore.dev>
-References: <6166@nixpkgs.nixlore.dev>
+Subject: Re: Users can't run "nix-collect-garbage -d" any more
+Date: Mon, 09 Feb 2015 14:15:34 +0000
+Message-ID: <6244.c73514614@nixpkgs.nixlore.dev>
+In-Reply-To: <6244@nixpkgs.nixlore.dev>
+References: <6244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6166#issuecomment-73514092
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6244#issuecomment-73514614
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti I'm not suggesting to merge this before hydra has had a chance to build it. The idea is to make a jobset for the PR and then merge when it's done.
-
-If the binaries are available, how exactly is the community harmed here?
+Also noticed this today though didn't think much of it.
