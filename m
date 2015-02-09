@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kill libiconvOr*
-Date: Mon, 09 Feb 2015 16:36:05 +0000
-Message-ID: <6166.c73540677@nixpkgs.nixlore.dev>
-In-Reply-To: <6166@nixpkgs.nixlore.dev>
-References: <6166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: 7.39.0 -> 7.40.0
+Date: Mon, 09 Feb 2015 16:36:23 +0000
+Message-ID: <6171.c73540747@nixpkgs.nixlore.dev>
+In-Reply-To: <6171@nixpkgs.nixlore.dev>
+References: <6171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6166#issuecomment-73540677
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6171#issuecomment-73540747
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We have this ability to do really flexible things with nix, and instead we keep to a model that has proven to slow things down considerably. Show me that the staging process has actually been streamlined, or that it provides a benefit that can't be achieved by just setting a packageOverride, or that I'm really going agains the entire will of the community here, and I'll back off. But frankly this seems like a case where we're slowing down improvements so that people can stick to outdated workflows.
+Merged to staging in 7fc94dd3bb79f1ad3086daeb6d47702131717e01.
