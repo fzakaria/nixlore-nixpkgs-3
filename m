@@ -1,25 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chroot environments have no `/usr/bin/env`?
-Date: Mon, 09 Feb 2015 08:28:24 +0000
-Message-ID: <6227.c73472639@nixpkgs.nixlore.dev>
-In-Reply-To: <6227@nixpkgs.nixlore.dev>
-References: <6227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kill libiconvOr*
+Date: Mon, 09 Feb 2015 08:34:40 +0000
+Message-ID: <6166.c73473234@nixpkgs.nixlore.dev>
+In-Reply-To: <6166@nixpkgs.nixlore.dev>
+References: <6166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6227#issuecomment-73472639
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6166#issuecomment-73473234
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@copumpkin, I don't know how I'd prefer to remedy this issue, I haven't formed an opinion yet. So far, the options we are aware of are:
-1. Add `/usr/bin/env` into the chroot environment.
-   
-   _Pro:_ Some builds that currently fail or require patching would succeed without patching.
-   _Con:_ Builds that succeed unmodified only when `/usr/bin/env` is available might generate a broken derivation, so it would have been better to have them fail in the first place.
-2. Remove `/bin/sh` from the chroot environment.
-   
-   _Pro:_ I can't think of anything.
-   _Con:_ Some builds that currently succeed and generate working derivations would then require patching.
+@bluescreen303: noone prevents interested people from merging staging (or a slightly older version of it) as soon as most of it is rebuilt. Typically there aren't any big regressions in that branch.
 
-Are there any alternative suggestions? Further pros or cons that I missed?
+IMHO most of the delays are just because Hydra needs lots of time to do full rebuilds, which is also helped by staging, because it bulks several mass-rebuild changes in one rebuild.
