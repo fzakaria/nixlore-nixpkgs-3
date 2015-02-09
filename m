@@ -1,17 +1,25 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kill libiconvOr*
-Date: Mon, 09 Feb 2015 08:34:40 +0000
-Message-ID: <6166.c73473234@nixpkgs.nixlore.dev>
-In-Reply-To: <6166@nixpkgs.nixlore.dev>
-References: <6166@nixpkgs.nixlore.dev>
+Subject: Re: chroot environments have no `/usr/bin/env`?
+Date: Mon, 09 Feb 2015 08:38:45 +0000
+Message-ID: <6227.c73473640@nixpkgs.nixlore.dev>
+In-Reply-To: <6227@nixpkgs.nixlore.dev>
+References: <6227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6166#issuecomment-73473234
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6227#issuecomment-73473640
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bluescreen303: noone prevents interested people from merging staging (or a slightly older version of it) as soon as most of it is rebuilt. Typically there aren't any big regressions in that branch.
+> 1. Remove `/bin/sh` from the chroot environment.
+>    
+>    _Pro:_ I can't think of anything.
 
-IMHO most of the delays are just because Hydra needs lots of time to do full rebuilds, which is also helped by staging, because it bulks several mass-rebuild changes in one rebuild.
+Pro: weird LD_LIBRARY_PATH-related failures on glibc updates go away.
+
+These are chrooted Nix-on-NixOS build failures.
+
+>   _Con:_ Some builds that currently succeed and generate working derivations would then require patching.
+> 
+> Are there any alternative suggestions? Further pros or cons that I missed?
