@@ -1,10 +1,12 @@
-From: "mdorman" <mdorman@users.noreply.github.com>
+From: "Michael Alan Dorman" <mdorman@ironicdesign.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix initial-install issues with couchdb.nix.
-Date: Tue, 10 Feb 2015 15:13:16 +0000
-Message-ID: <6283@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fix initial-install issues with couchdb.nix.
+Date: Tue, 10 Feb 2015 15:13:17 +0000
+Message-ID: <6283.patch.f21cab27a43e@nixpkgs.nixlore.dev>
+In-Reply-To: <6283@nixpkgs.nixlore.dev>
+References: <6283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6283/commits/f21cab27a43ed58ffd865737bdcc5d907622216c
 X-GitHub-Login: mdorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,7 +27,39 @@ failure.
 As a bonus I made a small change in the description of the configFile
 attribute, in the hopes of making it a little more obvious why it
 existed.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/6283
-base-commit: 505ab03a1e45d265c506322bedd69ab206d7e276
+ nixos/modules/services/databases/couchdb.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/databases/couchdb.nix b/nixos/modules/services/databases/couchdb.nix
+index e1fe6be6f6a3..2b1d07c355ef 100644
+--- a/nixos/modules/services/databases/couchdb.nix
++++ b/nixos/modules/services/databases/couchdb.nix
+@@ -131,8 +131,8 @@ in {
+         type = types.string;
+         default = "/var/lib/couchdb/couchdb.ini";
+         description = ''
+-          Custom configuration file. File needs to be readable and writable
+-          from couchdb user/group.
++          Configuration file for persisting runtime changes. File
++          needs to be readable and writable from couchdb user/group.
+         '';
+       };
+ 
+@@ -157,12 +157,15 @@ in {
+         mkdir -p ${cfg.databaseDir};
+         mkdir -p ${cfg.viewIndexDir};
+         touch ${cfg.configFile}
++        touch -a ${cfg.logFile}
+ 
+         if [ "$(id -u)" = 0 ]; then
+-          chown ${cfg.user}:${cfg.group} ${cfg.uriFile}
++          chown ${cfg.user}:${cfg.group} `dirname ${cfg.uriFile}`;
++          (-f ${cfg.uriFile} && chown ${cfg.user}:${cfg.group} ${cfg.uriFile}) || true
+           chown ${cfg.user}:${cfg.group} ${cfg.databaseDir}
+           chown ${cfg.user}:${cfg.group} ${cfg.viewIndexDir}
+           chown ${cfg.user}:${cfg.group} ${cfg.configFile}
++          chown ${cfg.user}:${cfg.group} ${cfg.logFile}
+         fi
+         '';
+ 
