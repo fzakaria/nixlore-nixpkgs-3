@@ -1,39 +1,76 @@
 From: "Thomas Strobel" <ts468@cam.ac.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] New flag for compiling libyaml-cpp as PIC.
-Date: Tue, 10 Feb 2015 16:12:53 +0000
-Message-ID: <6285.patch.eda4cb1645c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] New package: Calamares
+Date: Tue, 10 Feb 2015 16:12:54 +0000
+Message-ID: <6285.patch.cfedd441730a@nixpkgs.nixlore.dev>
 In-Reply-To: <6285@nixpkgs.nixlore.dev>
 References: <6285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6285/commits/eda4cb1645c55b2e8ae4b1a94e80380d2fb3d845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6285/commits/cfedd441730a70184e9fd06b0256cadf4eab1d00
 X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Add Calamares, a distribution independent installer framework.
 ---
- pkgs/development/libraries/libyaml-cpp/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/calamares/default.nix | 32 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  6 +++++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/tools/misc/calamares/default.nix
 
-diff --git a/pkgs/development/libraries/libyaml-cpp/default.nix b/pkgs/development/libraries/libyaml-cpp/default.nix
-index 1ba31a7a6d52..ca58d35b6273 100644
---- a/pkgs/development/libraries/libyaml-cpp/default.nix
-+++ b/pkgs/development/libraries/libyaml-cpp/default.nix
-@@ -1,6 +1,6 @@
--{ stdenv, fetchurl, cmake, boost }:
-+{ stdenv, fetchurl, cmake, boost, makePIC ? false }:
- 
--stdenv.mkDerivation {
-+stdenv.mkDerivation ({
-   name = "libyaml-cpp-0.5.1";
- 
-   src = fetchurl {
-@@ -17,4 +17,6 @@ stdenv.mkDerivation {
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ wkennington ];
+diff --git a/pkgs/tools/misc/calamares/default.nix b/pkgs/tools/misc/calamares/default.nix
+new file mode 100644
+index 000000000000..27b177408744
+--- /dev/null
++++ b/pkgs/tools/misc/calamares/default.nix
+@@ -0,0 +1,32 @@
++{ stdenv, fetchgit, cmake, qt5, polkit_qt5, libyamlcpp, python, boost, parted }:
++
++stdenv.mkDerivation rec {
++  name = "calamares-${version}";
++  version = "1.0";
++
++  src = fetchgit {
++    url = "https://github.com/calamares/calamares.git";
++    rev = "dabfb68a68cb012a90cd7b94a22e1ea08f7dd8ad";
++    sha256 = "2851ce487aaac61d2df342a47f91ec87fe52ff036227ef697caa7056fe5f188c";
++  };
++
++  buildInputs = [
++    cmake qt5 libyamlcpp python boost polkit_qt5 parted
++  ];
++
++  cmakeFlags = [
++    "-DPYTHON_LIBRARY=${python}/lib/libpython${python.majorVersion}m.so"
++    "-DPYTHON_INCLUDE_DIR=${python}/include/python${python.majorVersion}m"
++  ];
++
++  preInstall = ''
++    substituteInPlace cmake_install.cmake --replace "${polkit_qt5}" "$out"
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Distribution-independent installer framework";
++    license = licenses.gpl3;
++    maintainers = with stdenv.lib.maintainers; [ tstrobel ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 740e23368d64..dbbd3cb7dc06 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1449,6 +1449,12 @@ let
+     ghostscript = null;
    };
--}
-+} // (if makePIC then {
-+  cmakeFlags = [ "-DCMAKE_C_FLAGS=-fPIC" "-DCMAKE_CXX_FLAGS=-fPIC" ];
-+} else {}))
+ 
++  calamares = callPackage ../tools/misc/calamares rec {
++    python = python3;
++    boost = callPackage ../development/libraries/boost/1.57.nix { python=python3; };
++    libyamlcpp = callPackage ../development/libraries/libyaml-cpp { makePIC=true; boost=boost; };
++  };
++
+   grub = callPackage_i686 ../tools/misc/grub {
+     buggyBiosCDSupport = config.grub.buggyBiosCDSupport or true;
+   };
