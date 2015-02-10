@@ -1,21 +1,17 @@
-From: "valeriangalliat" <valeriangalliat@users.noreply.github.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] IPv6 containers and NAT
-Date: Tue, 10 Feb 2015 23:02:21 +0000
-Message-ID: <6208.c73803276@nixpkgs.nixlore.dev>
-In-Reply-To: <6208@nixpkgs.nixlore.dev>
-References: <6208@nixpkgs.nixlore.dev>
+Subject: Re: [sourceforge down] netcat-0.7.1 sha256 differs from the real thing
+Date: Tue, 10 Feb 2015 23:09:59 +0000
+Message-ID: <6291.c73804377@nixpkgs.nixlore.dev>
+In-Reply-To: <6291@nixpkgs.nixlore.dev>
+References: <6291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6208#issuecomment-73803276
-X-GitHub-Login: valeriangalliat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6291#issuecomment-73804377
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I amended the "IPv6 NAT" commit to make it optional (and disabled by default), and unify `forwardIPv6Ports` and `forwardPorts` (now we can pass IPv6 destinations to `forwardPorts` if `networking.nat.enableIPv6` is true, it will figure out which ones to pass to iptables or ip6tables).
+SourceForge is broken. Homebrew is having the same problems:
 
-Also I refactored the code with `mk*` functions to avoid copy/paste; these functions takes `iptables` as parameter (either the string `iptables` or `ip6tables`), and any other parameters that might be different between IPv4 and IPv6.
-
----
-
-I also tried to setup a public IPv6 inside the container, but I don't know how to do with this virtual ethernet device. Whatever I try, I can't get the container to speak with the outside world without doing NAT. Any idea (maybe @bluescreen303)?
+https://github.com/Homebrew/homebrew/issues/36703
