@@ -1,21 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Boost 1_57 download url returns 403
-Date: Tue, 10 Feb 2015 18:11:54 +0000
-Message-ID: <6286.c73751386@nixpkgs.nixlore.dev>
-In-Reply-To: <6286@nixpkgs.nixlore.dev>
-References: <6286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] types.nix: better error message for non-paths
+Date: Tue, 10 Feb 2015 18:26:20 +0000
+Message-ID: <6272.c73753982@nixpkgs.nixlore.dev>
+In-Reply-To: <6272@nixpkgs.nixlore.dev>
+References: <6272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6286#issuecomment-73751386
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6272#issuecomment-73753982
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For now you can work around that by grabbing the file elsewhere, e.g.
-
-```
-$ nix-prefetch-url http://ftp.osuosl.org/pub/blfs/svn/b/boost_1_57_0.tar.bz2
-```
-
-and restarting the build afterwards.
+Ok, changed systemPackages to use `listOf package` and used `isString` check for `path`. Not sure if there are any other places where we use path but really want package?
