@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "hphilm" <hphilm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add cdemu packages and module
-Date: Tue, 10 Feb 2015 13:39:29 +0000
-Message-ID: <6278.c73699980@nixpkgs.nixlore.dev>
-In-Reply-To: <6278@nixpkgs.nixlore.dev>
-References: <6278@nixpkgs.nixlore.dev>
+Subject: Re: xfs regressions on stable kernels
+Date: Tue, 10 Feb 2015 13:44:19 +0000
+Message-ID: <6231.c73700650@nixpkgs.nixlore.dev>
+In-Reply-To: <6231@nixpkgs.nixlore.dev>
+References: <6231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6278#issuecomment-73699980
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6231#issuecomment-73700650
+X-GitHub-Login: hphilm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gnome-icon-theme has the setup-hook to fill XDG_ICON_DIRS. This is going to be moved in hicolor-icon-theme instead, ready in the gnome 3.14 branch. gdkpixbuf has the setup-hook for filling the pixbuf loader, so adding librsvg will add svg loaders.
+Yeah, it got malformed. It is now adopted by upstream also. [v3.10.69](http://git.kernel.org/cgit/linux/kernel/git/stable/stable-queue.git/commit/?id=ed5c0dc8682ce5da1b0064b16c9c1d811c0e05b7), [v3.14.32](http://git.kernel.org/cgit/linux/kernel/git/stable/stable-queue.git/commit/?id=57260611c720c99b29a1aae7c32b289126343650)
