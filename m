@@ -1,15 +1,15 @@
-From: "gridaphobe" <gridaphobe@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs.gcc fails to build on OS X
-Date: Tue, 10 Feb 2015 21:59:34 +0000
-Message-ID: <6148.c73793090@nixpkgs.nixlore.dev>
-In-Reply-To: <6148@nixpkgs.nixlore.dev>
-References: <6148@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] fetchFromGitorious, evil-mode, helm
+Date: Tue, 10 Feb 2015 22:03:58 +0000
+Message-ID: <6293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6148#issuecomment-73793090
-X-GitHub-Login: gridaphobe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6293
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tel `nix-shell '<nixpkgs>' -A gcc` will put you in a shell for `gcc-wrapper`, which requires a fully-built `gcc`. Try `nix-shell '<nixpkgs>' -A gcc.cc` instead.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6293
+base-commit: 0f18322026a3fc6db8c9659f8a77a726885792e0
