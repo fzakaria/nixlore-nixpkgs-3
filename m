@@ -1,23 +1,15 @@
-From: "wkennington" <wkennington@users.noreply.github.com>
+From: "j-keck" <j-keck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot boot live cd
-Date: Tue, 10 Feb 2015 09:45:59 +0000
-Message-ID: <6265.c73671300@nixpkgs.nixlore.dev>
-In-Reply-To: <6265@nixpkgs.nixlore.dev>
-References: <6265@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kpcli: 2.7 -> 2.8
+Date: Tue, 10 Feb 2015 09:48:02 +0000
+Message-ID: <6279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6265#issuecomment-73671300
-X-GitHub-Login: wkennington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6279
+X-GitHub-Login: j-keck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Default yes, but I use the new kernel iso
-On Feb 10, 2015 1:31 AM, "lethalman" notifications@github.com wrote:
-
-> @wkennington https://github.com/wkennington but nixos live cd doesn't
-> use 3.18 by default, does it? Default linux is 3.14 currently.
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/issues/6265#issuecomment-73669247.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6279
+base-commit: 7614b2f9848345a5b3fef361867af6c3d1a760de
