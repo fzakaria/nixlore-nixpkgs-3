@@ -1,15 +1,15 @@
-From: "bennofs" <bennofs@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] types.nix: better error message for non-paths
-Date: Tue, 10 Feb 2015 14:15:03 +0000
-Message-ID: <6272.c73705288@nixpkgs.nixlore.dev>
-In-Reply-To: <6272@nixpkgs.nixlore.dev>
-References: <6272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Add cdemu packages and module
+Date: Tue, 10 Feb 2015 14:33:06 +0000
+Message-ID: <6278.merged.1423578786@nixpkgs.nixlore.dev>
+In-Reply-To: <6278@nixpkgs.nixlore.dev>
+References: <6278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6272#issuecomment-73705288
-X-GitHub-Login: bennofs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6278
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra systemPackages is of type `listOf path`, so I thought it was for derivations. So `systemPackages` should rather use `listOf package` then?
+Merged into master as c1d22c947e5097c24b20424fefede4a53cc0f9ff.
