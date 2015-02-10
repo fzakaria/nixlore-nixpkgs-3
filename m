@@ -1,19 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvpx: refactor and add git version
-Date: Tue, 10 Feb 2015 18:53:56 +0000
-Message-ID: <6213.c73759143@nixpkgs.nixlore.dev>
-In-Reply-To: <6213@nixpkgs.nixlore.dev>
-References: <6213@nixpkgs.nixlore.dev>
+Subject: rsnapshot fails due to no permission to write /var/log/rsnapshot
+Date: Tue, 10 Feb 2015 19:03:03 +0000
+Message-ID: <6289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6213#issuecomment-73759143
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6289
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, OK, let's have it.
+This issue is simalar to #6277.
 
-As for darwin, standard builds are not cross-built, but I see our libvpx didn't have dawin in meta.platforms for quite some time now. If some want it, they'll have to fix it.
+`rsnapshot -v -c /nix/store/<hash>-gen-rsnapshot.conf hourly` fails with:
+```
+Could not open logfile /var/log/rsnapshot for writing
+Do you have write permission for this file?
+```
 
-The rebuild impact doesn't look too big: mainly some ffmpeg users, including whole KDE.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/6289
