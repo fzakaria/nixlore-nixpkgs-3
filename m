@@ -1,152 +1,55 @@
 From: "Herwig Hochleitner" <herwig@bendlas.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] Move cdemu module into programs
-Date: Tue, 10 Feb 2015 05:56:13 +0000
-Message-ID: <6278.patch.983fddcea892@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] Fix cdemu ui gsettings schema paths
+Date: Tue, 10 Feb 2015 05:56:14 +0000
+Message-ID: <6278.patch.67f9c8b02545@nixpkgs.nixlore.dev>
 In-Reply-To: <6278@nixpkgs.nixlore.dev>
 References: <6278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6278/commits/983fddcea892485949923f6e0c947d2bee6ba09c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6278/commits/67f9c8b0254569db56eba0c7069975d1a36fd5a7
 X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix             |  2 +-
- nixos/modules/programs/cdemu.nix          | 49 +++++++++++++++++++++++
- nixos/modules/services/hardware/cdemu.nix | 49 -----------------------
- 3 files changed, 50 insertions(+), 50 deletions(-)
- create mode 100644 nixos/modules/programs/cdemu.nix
- delete mode 100644 nixos/modules/services/hardware/cdemu.nix
+ pkgs/misc/emulators/cdemu/analyzer.nix | 6 +++---
+ pkgs/misc/emulators/cdemu/gui.nix      | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 9c5cb6de83c3..244d1b25f52d 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -55,6 +55,7 @@
-   ./programs/atop.nix
-   ./programs/bash/bash.nix
-   ./programs/blcr.nix
-+  ./programs/cdemu.nix
-   ./programs/command-not-found/command-not-found.nix
-   ./programs/dconf.nix
-   ./programs/environment.nix
-@@ -144,7 +145,6 @@
-   ./services/games/minecraft-server.nix
-   ./services/hardware/acpid.nix
-   ./services/hardware/amd-hybrid-graphics.nix
--  ./services/hardware/cdemu.nix
-   ./services/hardware/bluetooth.nix
-   ./services/hardware/freefall.nix
-   ./services/hardware/nvidia-optimus.nix
-diff --git a/nixos/modules/programs/cdemu.nix b/nixos/modules/programs/cdemu.nix
-new file mode 100644
-index 000000000000..d1b1915eea91
---- /dev/null
-+++ b/nixos/modules/programs/cdemu.nix
-@@ -0,0 +1,49 @@
-+{ config, lib, pkgs, ... }:
-+
-+with lib;
-+
-+let cfg = config.programs.cdemu;
-+in {
-+
-+  options = {
-+    programs.cdemu = {
-+      enable = mkOption {
-+        default = false;
-+        description = "Whether to enable cdemu for users of appropriate group (default cdrom)";
-+      };
-+      group = mkOption {
-+        default = "cdrom";
-+        description = "Required group for users of cdemu";
-+      };
-+      gui = mkOption {
-+        default = true;
-+        description = "Whether to install cdemu GUI (gCDEmu)";
-+      };
-+      image-analyzer = mkOption {
-+        default = true;
-+        description = "Whether to install image analyzer";
-+      };
-+    };
-+  };
-+
-+  config = mkIf cfg.enable {
-+
-+    boot = {
-+      extraModulePackages = [ pkgs.linuxPackages.vhba ];
-+      kernelModules = [ "vhba" ];
-+    };
-+
-+    services = {
-+      udev.extraRules = ''
-+        KERNEL=="vhba_ctl", MODE="0660", OWNER="root", GROUP="${cfg.group}"
-+      '';
-+      dbus.packages = [ pkgs.cdemu-daemon ];
-+    };
-+
-+    environment.systemPackages =
-+      [ pkgs.cdemu-daemon pkgs.cdemu-client ]
-+      ++ optional cfg.gui pkgs.gcdemu
-+      ++ optional cfg.image-analyzer pkgs.image-analyzer;
-+  };
-+
-+}
-diff --git a/nixos/modules/services/hardware/cdemu.nix b/nixos/modules/services/hardware/cdemu.nix
-deleted file mode 100644
-index bca78f6e8033..000000000000
---- a/nixos/modules/services/hardware/cdemu.nix
-+++ /dev/null
-@@ -1,49 +0,0 @@
--{ config, lib, pkgs, ... }:
--
--with lib;
--
--let cfg = config.services.cdemu;
--in {
--
--  options = {
--    services.cdemu = {
--      enable = mkOption {
--        default = false;
--        description = "Whether to enable cdemu for users of appropriate group (default cdrom)";
--      };
--      group = mkOption {
--        default = "cdrom";
--        description = "Required group for users of cdemu";
--      };
--      gui = mkOption {
--        default = true;
--        description = "Whether to install cdemu GUI (gCDEmu)";
--      };
--      image-analyzer = mkOption {
--        default = true;
--        description = "Whether to install image analyzer";
--      };
--    };
--  };
--
--  config = mkIf cfg.enable {
--
--    boot = {
--      extraModulePackages = [ pkgs.linuxPackages.vhba ];
--      kernelModules = [ "vhba" ];
--    };
--
--    services = {
--      udev.extraRules = ''
--        KERNEL=="vhba_ctl", MODE="0660", OWNER="root", GROUP="${cfg.group}"
--      '';
--      dbus.packages = [ pkgs.cdemu-daemon ];
--    };
--
--    environment.systemPackages =
--      [ pkgs.cdemu-daemon pkgs.cdemu-client ]
--      ++ optional cfg.gui pkgs.gcdemu
--      ++ optional cfg.image-analyzer pkgs.image-analyzer;
--  };
--
--}
+diff --git a/pkgs/misc/emulators/cdemu/analyzer.nix b/pkgs/misc/emulators/cdemu/analyzer.nix
+index 30d622ca46fb..5962102d58bc 100644
+--- a/pkgs/misc/emulators/cdemu/analyzer.nix
++++ b/pkgs/misc/emulators/cdemu/analyzer.nix
+@@ -1,15 +1,15 @@
+-{ callPackage, gtk3, libxml2, gnuplot, makeWrapper, stdenv }:
++{ callPackage, gtk3, glib, libxml2, gnuplot, makeWrapper, stdenv }:
+ let pkg = import ./base.nix {
+   version = "3.0.0";
+   pkgName = "image-analyzer";
+   pkgSha256 = "1rb3f7c08dxc02zrwrkfvq7qlzlmm0kd2ah1fhxj6ajiyshi8q4v";
+ };
+ in callPackage pkg {
+-  buildInputs = [ gtk3 libxml2 gnuplot (callPackage ./libmirage.nix {}) makeWrapper ];
++  buildInputs = [ glib gtk3 libxml2 gnuplot (callPackage ./libmirage.nix {}) makeWrapper ];
+   drvParams = {
+     postFixup = ''
+       wrapProgram $out/bin/image-analyzer \
+-        --set XDG_DATA_DIRS "$out/share:${gtk3}/share/gsettings-schemas/${gtk3.name}:$XDG_DATA_DIRS"
++        --prefix XDG_DATA_DIRS : "$out/share:$GSETTINGS_SCHEMAS_PATH:$XDG_DATA_DIRS"
+     '';
+   };
+ }
+diff --git a/pkgs/misc/emulators/cdemu/gui.nix b/pkgs/misc/emulators/cdemu/gui.nix
+index 44c128e8c209..825c82d8de20 100644
+--- a/pkgs/misc/emulators/cdemu/gui.nix
++++ b/pkgs/misc/emulators/cdemu/gui.nix
+@@ -11,7 +11,7 @@ in callPackage pkg {
+       wrapProgram $out/bin/gcdemu \
+         --set PYTHONPATH "$PYTHONPATH" \
+         --set GI_TYPELIB_PATH "$GI_TYPELIB_PATH" \
+-        --set XDG_DATA_DIRS "$out/share:$XDG_DATA_DIRS"
++        --prefix XDG_DATA_DIRS : "$out/share:$GSETTINGS_SCHEMAS_PATH:$XDG_DATA_DIRS"
+     '';
+     # TODO AppIndicator
+   };
