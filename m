@@ -1,15 +1,15 @@
-From: "ts468" <ts468@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update: Xen 4.5 + NixOS Xen modules
-Date: Wed, 11 Feb 2015 00:19:33 +0000
-Message-ID: <6046.c73813050@nixpkgs.nixlore.dev>
-In-Reply-To: <6046@nixpkgs.nixlore.dev>
-References: <6046@nixpkgs.nixlore.dev>
+Subject: Re: [groovy 2.3.9] cannot build, bad sha256 hash
+Date: Wed, 11 Feb 2015 11:02:36 +0000
+Message-ID: <5997.c73864369@nixpkgs.nixlore.dev>
+In-Reply-To: <5997@nixpkgs.nixlore.dev>
+References: <5997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6046#issuecomment-73813050
-X-GitHub-Login: ts468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5997#issuecomment-73864369
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra, thanks! I've pushed an updated version. Apparently Xen builds fine with the default GCC.
+Does this problem persists with groovy-2.4.0?
