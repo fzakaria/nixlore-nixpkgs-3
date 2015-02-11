@@ -1,15 +1,15 @@
-From: "vandenoever" <vandenoever@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: failing test in coreutils
-Date: Wed, 11 Feb 2015 16:54:30 +0000
-Message-ID: <6306.c73917292@nixpkgs.nixlore.dev>
-In-Reply-To: <6306@nixpkgs.nixlore.dev>
-References: <6306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchFromGitorious: add helper
+Date: Wed, 11 Feb 2015 16:56:08 +0000
+Message-ID: <6294.c73917622@nixpkgs.nixlore.dev>
+In-Reply-To: <6294@nixpkgs.nixlore.dev>
+References: <6294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6306#issuecomment-73917292
-X-GitHub-Login: vandenoever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6294#issuecomment-73917622
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-aea1254f96b068d370cb0dbc16638e7cef8ba84c seems to be the first problematic commit. The preceding commit, c45372f038bc89c69390bdbc6a4b0bfdb63b1423 can install coreutils, but it might have been retrieved from a binary cache.
+closed via 3934bef1384d7e6d6a8df4afb900484101ff67fe
