@@ -1,17 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "lovek323" <lovek323@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update NixOS module files to include WindowMaker
-Date: Wed, 11 Feb 2015 01:36:50 +0000
-Message-ID: <6072.c73820857@nixpkgs.nixlore.dev>
-In-Reply-To: <6072@nixpkgs.nixlore.dev>
-References: <6072@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] amazonGlacierCmdInterface: add expression
+Date: Wed, 11 Feb 2015 02:44:49 +0000
+Message-ID: <6295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6072#issuecomment-73820857
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6295
+X-GitHub-Login: lovek323
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-<@AndersonTorres when you commit to the PR we don't get notified.>
+Not sure whether to leave it in top-level `all-packages.nix`, so I'm happy to remove from there if it's not desirable.
 
-So, I need to open a new pull-request? It is a bit "counterproducent". Or there is another way?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6295
+base-commit: 9395a4c645530d17e21b76f46384954d2417a668
