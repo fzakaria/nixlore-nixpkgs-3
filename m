@@ -1,8 +1,8 @@
 From: "dasuxullebt" <dasuxullebt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Submit/x2goclient
-Date: Wed, 11 Feb 2015 14:45:43 +0000
-Message-ID: <6301.closed.1423665943@nixpkgs.nixlore.dev>
+Date: Wed, 11 Feb 2015 14:45:51 +0000
+Message-ID: <6301.reopened.1423665951@nixpkgs.nixlore.dev>
 In-Reply-To: <6301@nixpkgs.nixlore.dev>
 References: <6301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
