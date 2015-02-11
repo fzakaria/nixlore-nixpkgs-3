@@ -1,30 +1,17 @@
-From: "Tobias Geerinckx-Rice" <tobias.geerinckx.rice@gmail.com>
+From: "falsifian" <falsifian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kernel: common-config.nix: enable FANOTIFY
-Date: Wed, 11 Feb 2015 04:33:14 +0000
-Message-ID: <6296.patch.a43db5fa2025@nixpkgs.nixlore.dev>
-In-Reply-To: <6296@nixpkgs.nixlore.dev>
-References: <6296@nixpkgs.nixlore.dev>
+Subject: Re: tinc module fails if private key missing
+Date: Wed, 11 Feb 2015 04:36:41 +0000
+Message-ID: <6195.c73833261@nixpkgs.nixlore.dev>
+In-Reply-To: <6195@nixpkgs.nixlore.dev>
+References: <6195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6296/commits/a43db5fa2025c998ce0d72dc7dd425152d26ad59
-X-GitHub-Login: nckx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6195#issuecomment-73833261
+X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/common-config.nix | 1 +
- 1 file changed, 1 insertion(+)
+Correction to what I wrote before: I had to set the tinc package to `pkgs.tinc` to get my configuration working. But I'm not sure it's related to this module.
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 2836325abe10..2afbed13cae6 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -147,6 +147,7 @@ with stdenv.lib;
- 
-   # Filesystem options - in particular, enable extended attributes and
-   # ACLs for all filesystems that support them.
-+  FANOTIFY y
-   EXT2_FS_XATTR y
-   EXT2_FS_POSIX_ACL y
-   EXT2_FS_SECURITY y
+I'm closing this bug because I'm not sure tinc_pre works with my tinc network with any configuration at all, but please consider my note in the previous comment about not creating an ED25519 key if there's already an RSA key :-)
