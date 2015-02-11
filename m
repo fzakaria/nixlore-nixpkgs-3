@@ -1,15 +1,15 @@
 From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] applications/misc/yate: Bump from version 2 to 5.4.x
-Date: Wed, 11 Feb 2015 14:08:39 +0000
-Message-ID: <5990.c73885858@nixpkgs.nixlore.dev>
-In-Reply-To: <5990@nixpkgs.nixlore.dev>
-References: <5990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add redis-3.0.0-rc2
+Date: Wed, 11 Feb 2015 14:14:44 +0000
+Message-ID: <5867.c73886798@nixpkgs.nixlore.dev>
+In-Reply-To: <5867@nixpkgs.nixlore.dev>
+References: <5867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5990#issuecomment-73885858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5867#issuecomment-73886798
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't even built this locally, given that you didn't change the sha of the package.
+@berdario you didn't test the change, 3.nix is still called. Also there's an rc3 if you're interested in it. Thanks.
