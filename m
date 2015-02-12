@@ -1,17 +1,31 @@
-From: "pikajude" <pikajude@users.noreply.github.com>
+From: "Joel Taylor" <me@joelt.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Link against lua correctly
-Date: Thu, 12 Feb 2015 01:03:04 +0000
-Message-ID: <6311@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] link against lua correctly
+Date: Thu, 12 Feb 2015 01:03:05 +0000
+Message-ID: <6311.patch.dcfe908be389@nixpkgs.nixlore.dev>
+In-Reply-To: <6311@nixpkgs.nixlore.dev>
+References: <6311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6311/commits/dcfe908be3899e14e480db50984d41f0f05641ab
 X-GitHub-Login: pikajude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only `liblua.5.2.3.dylib` is produced on Darwin and as far as I can tell this solution should work for Linux too
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/6311
-base-commit: 9395a4c645530d17e21b76f46384954d2417a668
+ pkgs/development/interpreters/lua-5/5.2.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/interpreters/lua-5/5.2.nix b/pkgs/development/interpreters/lua-5/5.2.nix
+index 1812ccbf7d6e..b5c8004b2efe 100644
+--- a/pkgs/development/interpreters/lua-5/5.2.nix
++++ b/pkgs/development/interpreters/lua-5/5.2.nix
+@@ -49,7 +49,7 @@ stdenv.mkDerivation rec {
+     Description: An Extensible Extension Language
+     Version: ${version}
+     Requires:
+-    Libs: -L$out/lib -llua -lm
++    Libs: -L$out/lib -llua.${version} -lm
+     Cflags: -I$out/include
+     EOF
+   '';
