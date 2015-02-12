@@ -1,15 +1,15 @@
-From: "tel" <tel@users.noreply.github.com>
+From: "gridaphobe" <gridaphobe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs.gcc fails to build on OS X
-Date: Thu, 12 Feb 2015 16:40:48 +0000
-Message-ID: <6148.c74104218@nixpkgs.nixlore.dev>
-In-Reply-To: <6148@nixpkgs.nixlore.dev>
-References: <6148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] add package.el-based emacs package builder
+Date: Thu, 12 Feb 2015 16:42:38 +0000
+Message-ID: <6250.c74104606@nixpkgs.nixlore.dev>
+In-Reply-To: <6250@nixpkgs.nixlore.dev>
+References: <6250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6148#issuecomment-74104218
-X-GitHub-Login: tel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6250#issuecomment-74104606
+X-GitHub-Login: gridaphobe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, well I'll patch it personally by just adding binutils I suppose. I think with this fix I'll get `ghcjs` and be able to ditch my experiments in `js_of_ocaml`, haha.
+@oxij as I understand it (the overall builder structure was stolen from @peti's excellent cabal builder), the `self` business does some fancy knot-tying to allow the default attributes and the custom attributes to reference each other. Whether this is required is a good question.. I notice that the new haskellng builder does _not_ do this anymore. I'll experiment a bit this weekend (and will add some `meta` info!)
