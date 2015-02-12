@@ -1,15 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "pikajude" <pikajude@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Port over Haskell fixes relating to Darwin to NG
-Date: Thu, 12 Feb 2015 20:01:38 +0000
-Message-ID: <6162.c74141734@nixpkgs.nixlore.dev>
-In-Reply-To: <6162@nixpkgs.nixlore.dev>
-References: <6162@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Linker flags for sbcl on Darwin
+Date: Thu, 12 Feb 2015 20:14:55 +0000
+Message-ID: <6321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6162#issuecomment-74141734
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6321
+X-GitHub-Login: pikajude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping?
+@jwiegley
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6321
+base-commit: d3b25752f18087868ba78f18a90220914ac1d9c5
