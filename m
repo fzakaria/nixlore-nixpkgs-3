@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kill libiconvOr*
-Date: Thu, 12 Feb 2015 00:39:01 +0000
-Message-ID: <6166.c73996001@nixpkgs.nixlore.dev>
-In-Reply-To: <6166@nixpkgs.nixlore.dev>
-References: <6166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] writeTextFile: support large files,
+Date: Thu, 12 Feb 2015 00:48:38 +0000
+Message-ID: <6303.c73997042@nixpkgs.nixlore.dev>
+In-Reply-To: <6303@nixpkgs.nixlore.dev>
+References: <6303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6166#issuecomment-73996001
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6303#issuecomment-73997042
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/commit/127efcd6f6bf5870b43efe588e37c28994ea94fa
+@MarcWeber if you writeTextFile "${foo} ${bar} ${baz}" and the split happens in between a nix store hash, you lose a runtime dependency.
