@@ -1,15 +1,17 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "pikajude" <pikajude@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] writeTextFile: support large files,
-Date: Thu, 12 Feb 2015 00:48:38 +0000
-Message-ID: <6303.c73997042@nixpkgs.nixlore.dev>
-In-Reply-To: <6303@nixpkgs.nixlore.dev>
-References: <6303@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Link against lua correctly
+Date: Thu, 12 Feb 2015 01:03:04 +0000
+Message-ID: <6311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6303#issuecomment-73997042
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6311
+X-GitHub-Login: pikajude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MarcWeber if you writeTextFile "${foo} ${bar} ${baz}" and the split happens in between a nix store hash, you lose a runtime dependency.
+Only `liblua.5.2.3.dylib` is produced on Darwin and as far as I can tell this solution should work for Linux too
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6311
+base-commit: 9395a4c645530d17e21b76f46384954d2417a668
