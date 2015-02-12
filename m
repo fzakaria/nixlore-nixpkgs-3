@@ -1,36 +1,15 @@
-From: "wkennington" <wkennington@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/consul: add consul-alerts service
-Date: Thu, 12 Feb 2015 18:53:46 +0000
-Message-ID: <6317.c74129027@nixpkgs.nixlore.dev>
-In-Reply-To: <6317@nixpkgs.nixlore.dev>
-References: <6317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Build GHC HEAD from git checkout
+Date: Thu, 12 Feb 2015 19:16:13 +0000
+Message-ID: <6309.c74133323@nixpkgs.nixlore.dev>
+In-Reply-To: <6309@nixpkgs.nixlore.dev>
+References: <6309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6317#issuecomment-74129027
-X-GitHub-Login: wkennington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6309#issuecomment-74133323
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM
-On Feb 12, 2015 10:16 AM, "Jaka Hudoklin" notifications@github.com wrote:
-
-> ---
-> 
-> You can view, comment on, or merge this pull request online at:
-> 
->   https://github.com/NixOS/nixpkgs/pull/6317
-> Commit Summary
-> - nixos/consul: add consul-alerts service
-> 
-> File Changes
-> - _M_ nixos/modules/services/networking/consul.nix
->   https://github.com/NixOS/nixpkgs/pull/6317/files#diff-0 (46)
-> 
-> Patch Links:
-> - https://github.com/NixOS/nixpkgs/pull/6317.patch
-> - https://github.com/NixOS/nixpkgs/pull/6317.diff
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/pull/6317.
+The new version doesn't compile: http://hydra.nixos.org/build/19594431/nixlog/1/raw. Reverted in 15416dd .
