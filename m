@@ -1,15 +1,15 @@
-From: "pikajude" <pikajude@users.noreply.github.com>
+From: "sorokin" <sorokin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Build GHC HEAD from git checkout
-Date: Thu, 12 Feb 2015 19:20:43 +0000
-Message-ID: <6309.c74134151@nixpkgs.nixlore.dev>
-In-Reply-To: <6309@nixpkgs.nixlore.dev>
-References: <6309@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bash-completion: fix bad array subscript error. Closes #6117
+Date: Thu, 12 Feb 2015 19:22:31 +0000
+Message-ID: <6319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6309#issuecomment-74134151
-X-GitHub-Login: pikajude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6319
+X-GitHub-Login: sorokin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should just be a simple `patchShebangs .` in `postUnpack`, surely? Can push a fix
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6319
+base-commit: 15416dd2eca1bc3d214649b0f034e40a1daee2ab
