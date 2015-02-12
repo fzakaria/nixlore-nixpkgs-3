@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] impressive: 0.10.3 -> 0.10.5
-Date: Thu, 12 Feb 2015 09:44:55 +0000
-Message-ID: <6228.c74043243@nixpkgs.nixlore.dev>
-In-Reply-To: <6228@nixpkgs.nixlore.dev>
-References: <6228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update: usb-modeswitch 2.2.0 -> 2.2.1
+Date: Thu, 12 Feb 2015 11:42:54 +0000
+Message-ID: <6310.c74058081@nixpkgs.nixlore.dev>
+In-Reply-To: <6310@nixpkgs.nixlore.dev>
+References: <6310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6228#issuecomment-74043243
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6310#issuecomment-74058081
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On non-nixos you should set up `/run/opengl-driver` properly.
+Please, change as @nckx suggested :)
