@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] X265br
-Date: Fri, 13 Feb 2015 00:22:16 +0000
-Message-ID: <6324.merged.1423786936@nixpkgs.nixlore.dev>
-In-Reply-To: <6324@nixpkgs.nixlore.dev>
-References: <6324@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opensmtpd: 5.4.2p1 -> 5.4.4p1
+Date: Fri, 13 Feb 2015 00:24:50 +0000
+Message-ID: <6325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6324
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6325
+X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b2d17156bbf84ad6fd8aeec1a2f985a3b77f1e2c.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6325
+base-commit: 92f3ec3ba5761d00138a439787948c7a17935c3c
