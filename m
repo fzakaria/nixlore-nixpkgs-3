@@ -1,15 +1,19 @@
-From: "marcinfalkiewicz" <marcinfalkiewicz@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] Merge remote-tracking branch 'upstream/master'
-Date: Fri, 13 Feb 2015 19:28:37 +0000
-Message-ID: <6332.patch.5c06f822a6e5@nixpkgs.nixlore.dev>
-In-Reply-To: <6332@nixpkgs.nixlore.dev>
-References: <6332@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [WIP] Add mkcast
+Date: Fri, 13 Feb 2015 19:40:52 +0000
+Message-ID: <6333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6332/commits/5c06f822a6e50e14c8986d7ef458cce4949fddaf
-X-GitHub-Login: marcinfalkiewicz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6333
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 5c06f822a6e50e14c8986d7ef458cce4949fddaf is a merge and has no patch of its own.]
+See:https://github.com/KeyboardFire/mkcast
+
+Current problem: When `mkcast` is launched no error output is generated, but it exists immediately.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6333
+base-commit: 9395a4c645530d17e21b76f46384954d2417a668
