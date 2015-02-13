@@ -1,15 +1,15 @@
-From: "k0ral" <k0ral@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensmtpd: 5.4.2p1 -> 5.4.4p1
-Date: Fri, 13 Feb 2015 11:39:33 +0000
-Message-ID: <6325.c74241484@nixpkgs.nixlore.dev>
-In-Reply-To: <6325@nixpkgs.nixlore.dev>
-References: <6325@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Pharo launcher 0.2.1 --> 0.2.4
+Date: Fri, 13 Feb 2015 11:49:30 +0000
+Message-ID: <6328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6325#issuecomment-74241484
-X-GitHub-Login: k0ral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6328
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added `libasr` derivation and fixed `opensmtpd` dependency.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6328
+base-commit: 92f3ec3ba5761d00138a439787948c7a17935c3c
