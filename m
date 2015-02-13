@@ -1,15 +1,19 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "meditans" <meditans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensmtpd: 5.4.2p1 -> 5.4.4p1
-Date: Fri, 13 Feb 2015 13:28:04 +0000
-Message-ID: <6325.merged.1423834084@nixpkgs.nixlore.dev>
-In-Reply-To: <6325@nixpkgs.nixlore.dev>
-References: <6325@nixpkgs.nixlore.dev>
+Subject: Incorrect information in `nix-channel --help`
+Date: Fri, 13 Feb 2015 13:32:07 +0000
+Message-ID: <6330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6325
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6330
+X-GitHub-Login: meditans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7b01c8526a7c7ee4cb489f124429297d19ccd04.
+Hi,
+in `nix-channel --help`, the quick overview of the options, on the top, mentions (incorrectly) that the option `--remove` has to be used with an `url`.
+
+In the complete explanation of the options, however, it correctly mentions that `--remove` has to be used with the `name` of the channel (like nixpkgs).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/6330
