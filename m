@@ -1,15 +1,17 @@
-From: "ardumont" <ardumont@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add microscheme
-Date: Sat, 14 Feb 2015 21:58:55 +0000
-Message-ID: <6342.c74393723@nixpkgs.nixlore.dev>
-In-Reply-To: <6342@nixpkgs.nixlore.dev>
-References: <6342@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rdfind: Add new package
+Date: Sat, 14 Feb 2015 22:21:12 +0000
+Message-ID: <6346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6342#issuecomment-74393723
-X-GitHub-Login: ardumont
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6346
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am sorry but I am not able to determine if the CI broke because of this PR or not...
+rdfind is a very fast duplicate file finder/remover/hardlinker.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6346
+base-commit: 34413a142b3d6e75cb320ef256533728a45123d2
