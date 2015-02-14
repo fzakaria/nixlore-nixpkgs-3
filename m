@@ -1,15 +1,17 @@
-From: "pikajude" <pikajude@users.noreply.github.com>
+From: "4z3" <4z3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Properly build GHC 7.x and some packages in the Darwin sandbox
-Date: Sat, 14 Feb 2015 02:02:42 +0000
-Message-ID: <6268.c74356546@nixpkgs.nixlore.dev>
-In-Reply-To: <6268@nixpkgs.nixlore.dev>
-References: <6268@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sec: update to version 2.7.7
+Date: Sat, 14 Feb 2015 08:07:04 +0000
+Message-ID: <6337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6268#issuecomment-74356546
-X-GitHub-Login: pikajude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6337
+X-GitHub-Login: 4z3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti opened issues and added comments
+SSIA
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6337
+base-commit: 23e1b46f17eaf7bd087558c74dfcc07d0f42e9c2
