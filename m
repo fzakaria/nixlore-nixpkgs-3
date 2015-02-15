@@ -1,15 +1,17 @@
-From: "falsifian" <falsifian@users.noreply.github.com>
+From: "ts468" <ts468@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Add: XAPI (or Xenserver or XCP) + dependencies
-Date: Sun, 15 Feb 2015 05:28:40 +0000
-Message-ID: <5529.c74404824@nixpkgs.nixlore.dev>
+Date: Sun, 15 Feb 2015 09:40:06 +0000
+Message-ID: <5529.c74410658@nixpkgs.nixlore.dev>
 In-Reply-To: <5529@nixpkgs.nixlore.dev>
 References: <5529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5529#issuecomment-74404824
-X-GitHub-Login: falsifian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5529#issuecomment-74410658
+X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree with @peti, it would be much better to get all this stuff using fetchurl or fetchgit or something similar. Also, please squash or rebase so this giant commit doesn't end up in the the repository's history; the size is nontrivial. (Thanks for the hard work!)
+@falsifian, thanks for your encouraging feedback! In a local repository I've already replaced the fetchurl/fetchgit parts of the commit. The init scripts for the XAPI tool chain will have to be fixed later on though. With this PR I will just try to get the packages in place.
+
+I'm just waiting for #5995 and #6046 to be merged before I rebase this one. Of course it would be great if you could help me with that two PRs first. :)
