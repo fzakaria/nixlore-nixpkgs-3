@@ -1,20 +1,19 @@
-From: "smola" <smola@users.noreply.github.com>
+From: "nathanielbaxter" <nathanielbaxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Conflict between IDEA packages
-Date: Sun, 15 Feb 2015 11:00:06 +0000
-Message-ID: <6354@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.flexget: update to 1.2.278
+Date: Sun, 15 Feb 2015 11:01:03 +0000
+Message-ID: <6355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6354
-X-GitHub-Login: smola
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6355
+X-GitHub-Login: nathanielbaxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IDEA packages (pycharm, idea-ultimate, idea-community, etc) have a conflict on fsnotifier/fsnotifier64.
+Been a couple of months since this has been updated. :)
 
-idea-community and idea-ultimate also conflict because both create "idea" wrapper.
-
-pycharm-professional and pycharm-community have the same conflict.
+Maintainer: @iElectric
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/6354
+GitHub: https://github.com/NixOS/nixpkgs/pull/6355
+base-commit: 2e4b5ba1eae6a07e5199c9216d5a2cff08b42357
