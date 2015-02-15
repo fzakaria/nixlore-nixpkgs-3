@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Altcoins - a new category of applications
-Date: Sat, 14 Feb 2015 23:49:39 +0000
-Message-ID: <5333.c74397254@nixpkgs.nixlore.dev>
-In-Reply-To: <5333@nixpkgs.nixlore.dev>
-References: <5333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-prefetch-git: set deepClone if leaveDotGit is set
+Date: Sun, 15 Feb 2015 12:42:42 +0000
+Message-ID: <5252.c74415928@nixpkgs.nixlore.dev>
+In-Reply-To: <5252@nixpkgs.nixlore.dev>
+References: <5252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5333#issuecomment-74397254
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5252#issuecomment-74415928
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How about that commit? I wanna add some other altcoins to it.
+Now I think it would be better to leave defaults alone, and instead expose a new deepClone parameter in fetchgit. (Closing this PR.)
