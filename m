@@ -1,15 +1,15 @@
-From: "miguel-negrao" <miguel-negrao@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellngPackages - ghc-mod doesn't seem to pick up libraries
-Date: Mon, 16 Feb 2015 11:46:47 +0000
-Message-ID: <6358.closed.1424087207@nixpkgs.nixlore.dev>
-In-Reply-To: <6358@nixpkgs.nixlore.dev>
-References: <6358@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Umlet 13.1 -> 13.2
+Date: Mon, 16 Feb 2015 12:01:48 +0000
+Message-ID: <6365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6358
-X-GitHub-Login: miguel-negrao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6365
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6365
+base-commit: 9dc36774b3e55fac8e808d17f4528acded3725bf
