@@ -1,31 +1,28 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "Phreedom" <Phreedom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Unable to compile/link on darwin
-Date: Wed, 28 Jan 2015 20:02:32 +0000
-Message-ID: <3592.c71905066@nixpkgs.nixlore.dev>
-In-Reply-To: <3592@nixpkgs.nixlore.dev>
-References: <3592@nixpkgs.nixlore.dev>
+Subject: Re: NixOS Azure image
+Date: Mon, 16 Feb 2015 15:06:44 +0000
+Message-ID: <3986.c74521531@nixpkgs.nixlore.dev>
+In-Reply-To: <3986@nixpkgs.nixlore.dev>
+References: <3986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3592#issuecomment-71905066
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3986#issuecomment-74521531
+X-GitHub-Login: Phreedom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pmahoney try building nix with a --pure nix-shell? That's what I needed
-under 1.9 to make it build...
+The current status is: if you provide the right custom data, the image boots, 
+obtains IPs and otherwise works.
 
-On Wed Jan 28 2015 at 3:39:35 PM pmahoney notifications@github.com wrote:
+Agent is still a todo item and without it, the vm is going to be permanently 
+"provisioning" and will fail load balancer health checks.
 
-> Sure. I'm still using a similar patch to compile anything on my 10.8
-> system. But I'm stuck on Nix 1.7 since I can't get 1.8 to build, and the
-> binary package seems to require 10.9 and up. (And nixpkgs now requires Nix
-> 1.8, so I'll either be upgrading to 10.10 at some point, unless the
-> pure-darwin effort pulls through and supports 10.8...)
-> 
-> But the whole thing is irrelevant since Nixpkgs only supports 10.9 and up
-> (I think?).
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/pull/3592#issuecomment-71844353.
+Unfortunately, the agent is a mess. It insists on rewriting files, making 
+substantial config changes. It isn't that hard to stub/comment out the unwanted 
+things, but it's a very flaky solution because there are many of them and an 
+agent update can arrive at any time. Reimplementing the relevant functionality 
+also doesn't look very feasible either :(
+
+Luckily, we still have basic functionality working without it, so at least the 
+chance of bricking hundreds of vms is low.
