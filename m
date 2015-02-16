@@ -1,17 +1,19 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "nckx" <nckx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Okular's PDF rendering is awful
-Date: Mon, 16 Feb 2015 15:50:36 +0000
-Message-ID: <6366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update: usb-modeswitch 2.2.0 -> 2.2.1
+Date: Mon, 16 Feb 2015 16:04:27 +0000
+Message-ID: <6310.c74530808@nixpkgs.nixlore.dev>
+In-Reply-To: <6310@nixpkgs.nixlore.dev>
+References: <6310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6366
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6310#issuecomment-74530808
+X-GitHub-Login: nckx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okular's PDF rendering is singularly awful. Font shapes are distorted and there is no graphics anti-aliasing. The lack of graphics anti-aliasing is a real deal-breaker: it's common for scientific journals to scan old articles at fairly low resolution and rely on client-side anti-aliasing to make text legible.
-Evince, which also uses Poppler to render PDFs, has correct rendering. Okular does not have this problem on other Linux distributions, e.g. Gentoo. This affects KDE 4 and KDE 5.
+Sadly, no. My understanding of `name` is that it's a relic from the time when attribute names weren't descriptive enough to map to common package names. The main problem was that dashes weren't allowed.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/6366
+That's no longer the case, and actual use of `name` by users is slow and discouraged. I've heard talk - no idea where or by whom - of getting rid of `name` entirely, presumably in favour of an unambiguous `version` attribute. I think that's the right way to go.
+
+Meanwhile, this method, my preferred `let version = "2"; in`, or just `name = "foo-2"` are all accepted.
