@@ -1,15 +1,15 @@
-From: "falsifian" <falsifian@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnscrypt-proxy service: update AppArmor profile
-Date: Sun, 15 Feb 2015 06:02:31 +0000
-Message-ID: <5665.merged.1423980151@nixpkgs.nixlore.dev>
-In-Reply-To: <5665@nixpkgs.nixlore.dev>
-References: <5665@nixpkgs.nixlore.dev>
+Subject: Re: nixos-generate-config should ensure that nix.nrBuildUsers >= autodetected nix.maxJobs
+Date: Mon, 16 Feb 2015 11:03:57 +0000
+Message-ID: <5637.closed.1424084637@nixpkgs.nixlore.dev>
+In-Reply-To: <5637@nixpkgs.nixlore.dev>
+References: <5637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5665
-X-GitHub-Login: falsifian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5637
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33550b6efe59164af6171bf90aade03d84ee6caf.
+Closed.
