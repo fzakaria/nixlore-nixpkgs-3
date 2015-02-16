@@ -1,18 +1,15 @@
-From: "eduarrrd" <eduarrrd@users.noreply.github.com>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Mesa updates! 10.2.9 -> 10.4.4
-Date: Mon, 16 Feb 2015 20:44:02 +0000
-Message-ID: <6367.c74569654@nixpkgs.nixlore.dev>
-In-Reply-To: <6367@nixpkgs.nixlore.dev>
-References: <6367@nixpkgs.nixlore.dev>
+Subject: Re: SecurityTool won't build
+Date: Mon, 16 Feb 2015 20:47:24 +0000
+Message-ID: <6247.c74570081@nixpkgs.nixlore.dev>
+In-Reply-To: <6247@nixpkgs.nixlore.dev>
+References: <6247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6367#issuecomment-74569654
-X-GitHub-Login: eduarrrd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6247#issuecomment-74570081
+X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe this is my lack of understanding speaking but when I run `find /nix/store/*mesa-noglu-10.2.9* -name '*egl*'` none of the results are in `-drivers/`. Same from the other prespective:
-`libEGL.so -> /nix/store/m1pbnsg9iw0jhb4z0smjsmqvjds3kzlr-mesa-noglu-10.2.9/lib/libEGL.so` in `/run/opengl-driver/`.
-
-What am I supposed to see?
+Do we know what changed to cause this failure, so that I could at least revert it locally?  I'm reading through the diff but nothing is jumping out at me.
