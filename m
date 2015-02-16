@@ -1,21 +1,19 @@
-From: "ardumont" <ardumont@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] add microscheme
-Date: Mon, 16 Feb 2015 21:54:41 +0000
-Message-ID: <6342.c74578360@nixpkgs.nixlore.dev>
+Date: Mon, 16 Feb 2015 22:17:31 +0000
+Message-ID: <6342.c74581012@nixpkgs.nixlore.dev>
 In-Reply-To: <6342@nixpkgs.nixlore.dev>
 References: <6342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6342#issuecomment-74578360
-X-GitHub-Login: ardumont
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6342#issuecomment-74581012
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I will remove them if this is not needed, it's all the less to maintain.
+Pushed to master!
 
-Done.
+(I couldn't build it at master branch due to libsigsegv failure (https://github.com/NixOS/nixpkgs/issues/6028). But `nix-env -f . -qa '*' --meta --xml --drv-path --show-trace >/dev/null` didn't show any errors.)
 
-> I will also adapt accordingly.
-
-And done!
+@ardumont: Thanks for taking all suggestions into account.
