@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim-plugins: add wakatime
-Date: Mon, 16 Feb 2015 10:54:07 +0000
-Message-ID: <6360.merged.1424084047@nixpkgs.nixlore.dev>
-In-Reply-To: <6360@nixpkgs.nixlore.dev>
-References: <6360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-daemon: Sanity check maxJobs vs nrBuildUsers
+Date: Mon, 16 Feb 2015 11:04:19 +0000
+Message-ID: <6357.c74491880@nixpkgs.nixlore.dev>
+In-Reply-To: <6357@nixpkgs.nixlore.dev>
+References: <6357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6360
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6357#issuecomment-74491880
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a0208d117b43fa2c67f1cd935c7123b45b92aff.
+I've done just that in 5d7000d.
