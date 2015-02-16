@@ -1,19 +1,20 @@
-From: "ardumont" <ardumont@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add microscheme
-Date: Mon, 16 Feb 2015 22:29:43 +0000
-Message-ID: <6342.c74582449@nixpkgs.nixlore.dev>
-In-Reply-To: <6342@nixpkgs.nixlore.dev>
-References: <6342@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] Fix names (use date instead of revs) and update pkgs
+Date: Mon, 16 Feb 2015 23:25:46 +0000
+Message-ID: <6376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6342#issuecomment-74582449
-X-GitHub-Login: ardumont
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6376
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great news!
+Guys, please see, that it's not a good idea to use rev is a part of the name (as version). See https://github.com/NixOS/nixpkgs/pull/4499#issuecomment-58805580. Use date of the commit (the pkg's one, not nixpkgs's one) insted.
 
-Thanks for the exchange @bjornfor, I learned a great deal with your suggestions.
+@iElectric there are some pkgs in `python-packages`. Maybe I'll fix them too?
+@lethalman there are some pkgs in `go-packages`. Maybe I'll fix them too? :)
 
-Cheers,
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6376
+base-commit: c21991d478e9b81fdbc9fb460ee4ed6443c1f5ed
