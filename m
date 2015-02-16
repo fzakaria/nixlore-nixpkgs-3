@@ -1,32 +1,18 @@
-From: "Anders Papitto" <anderspapitto@gmail.com>
+From: "berdario" <berdario@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] replace use of `which` with `command -v` in i3 scripts
-Date: Mon, 16 Feb 2015 08:17:19 +0000
-Message-ID: <6363.patch.ec437bff924e@nixpkgs.nixlore.dev>
-In-Reply-To: <6363@nixpkgs.nixlore.dev>
-References: <6363@nixpkgs.nixlore.dev>
+Subject: Missing symbol for glxinfo
+Date: Mon, 16 Feb 2015 10:01:43 +0000
+Message-ID: <6364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6363/commits/ec437bff924eebcad69fad9743297c256de3fc81
-X-GitHub-Login: anderspapitto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6364
+X-GitHub-Login: berdario
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/i3/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+It never worked on my machine... this is a bit weird, since I cannot find anyone else with the same issue by googling
 
-diff --git a/pkgs/applications/window-managers/i3/default.nix b/pkgs/applications/window-managers/i3/default.nix
-index f07c1d223109..fa6975c36ad2 100644
---- a/pkgs/applications/window-managers/i3/default.nix
-+++ b/pkgs/applications/window-managers/i3/default.nix
-@@ -37,6 +37,9 @@ stdenv.mkDerivation rec {
-     wrapProgram "$out/bin/i3-save-tree" --prefix PERL5LIB ":" "$PERL5LIB"
-     mkdir -p $out/man/man1
-     cp man/*.1 $out/man/man1
-+    for program in $out/bin/i3-sensible-*; do
-+      sed -i 's/which/command -v/' $program
-+    done
-   '';
- 
-   meta = with stdenv.lib; {
+`glxinfo: relocation error: /nix/store/la5imi1602jxhpds9675n2n2d0683lbq-glibc-2.20/lib/libpthread.so.0: symbol __libc_vfork, version GLIBC_PRIVATE not defined in file libc.so.6 with link time reference`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/6364
