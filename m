@@ -1,15 +1,17 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "nckx" <nckx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-daemon: Sanity check maxJobs vs nrBuildUsers
-Date: Sun, 15 Feb 2015 23:35:58 +0000
-Message-ID: <6357.c74443881@nixpkgs.nixlore.dev>
-In-Reply-To: <6357@nixpkgs.nixlore.dev>
-References: <6357@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vim-plugins: add wakatime
+Date: Mon, 16 Feb 2015 01:50:25 +0000
+Message-ID: <6360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6357#issuecomment-74443881
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6360
+X-GitHub-Login: nckx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The thing is, nixpkgs doesn't have many warnings at the moment, and this is a pretty limited use case. If you specify more build jobs than users, it will abort and tell you to adjust. Immediate feedback on a just-changed value and therefore no warning needed.
+Not sure if I need to add something more for "proper" integration - it works here.™
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6360
+base-commit: dff06cdd43f09c489e8fc15c96f62951dd440aae
