@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add io.js
-Date: Mon, 16 Feb 2015 14:00:01 +0000
-Message-ID: <6234.c74511825@nixpkgs.nixlore.dev>
-In-Reply-To: <6234@nixpkgs.nixlore.dev>
-References: <6234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update OUnit to version 2.0.0
+Date: Mon, 16 Feb 2015 14:15:04 +0000
+Message-ID: <6349.merged.1424096104@nixpkgs.nixlore.dev>
+In-Reply-To: <6349@nixpkgs.nixlore.dev>
+References: <6349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6234#issuecomment-74511825
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6349
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Of course, as long as io.js also uses NODE_PATH :P
+Merged into master as 0c4ac4b936d36eb8eb704d20efc03e651d1b3690.
