@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "jgeerds" <jgeerds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fontforge needs libpng at runtime
-Date: Tue, 17 Feb 2015 20:26:40 +0000
-Message-ID: <5716.c74745889@nixpkgs.nixlore.dev>
-In-Reply-To: <5716@nixpkgs.nixlore.dev>
-References: <5716@nixpkgs.nixlore.dev>
+Subject: Re: vboxnet0.service failed
+Date: Tue, 17 Feb 2015 21:12:23 +0000
+Message-ID: <6037.c74754420@nixpkgs.nixlore.dev>
+In-Reply-To: <6037@nixpkgs.nixlore.dev>
+References: <6037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5716#issuecomment-74745889
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6037#issuecomment-74754420
+X-GitHub-Login: jgeerds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cherry-pick to release-14.12?
+Any idea @aszlig ?
