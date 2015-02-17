@@ -1,31 +1,15 @@
-From: "Marcell Vazquez-Chanlatte" <mvc@linux.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] more-itertools test uses python2 specific syntax.
-Date: Tue, 17 Feb 2015 06:18:24 +0000
-Message-ID: <6384.patch.2c8d8f45bdac@nixpkgs.nixlore.dev>
-In-Reply-To: <6384@nixpkgs.nixlore.dev>
-References: <6384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kill libiconvOr*
+Date: Tue, 17 Feb 2015 06:33:01 +0000
+Message-ID: <6166.c74623211@nixpkgs.nixlore.dev>
+In-Reply-To: <6166@nixpkgs.nixlore.dev>
+References: <6166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6384/commits/2c8d8f45bdac17090f97711c8711a83faeeeffc5
-X-GitHub-Login: mvcisback
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6166#issuecomment-74623211
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d06e9fbaa046..4d9a5bb528a6 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -13115,7 +13115,7 @@ let
-       sha256 = "4606417182e0a1289e23fb7f964a64ca9fdaafb7c1999034dc4fa0cc5850c478";
-     };
-    
--    propagatedBuildInputs = with self; [ nose ];
-+    doCheck = false;
- 
-     meta = {
-       homepage = "https://more-itertools.readthedocs.org";
+Is this not in master yet?
