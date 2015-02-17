@@ -1,15 +1,16 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CONFIG_IRQ_REMAP in default kernel configuration
-Date: Tue, 17 Feb 2015 10:33:42 +0000
-Message-ID: <6264.c74647429@nixpkgs.nixlore.dev>
-In-Reply-To: <6264@nixpkgs.nixlore.dev>
-References: <6264@nixpkgs.nixlore.dev>
+Subject: Build haskell-hmatrix with OpenBLAS instead of ATLAS/liblapack
+Date: Tue, 17 Feb 2015 10:34:48 +0000
+Message-ID: <6392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6264#issuecomment-74647429
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6392
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iElectric I don't really know what this does, but it seems fine to enable it...
+See https://github.com/NixOS/nixpkgs/commit/380bd3f48aa47d91f4a67c8cf8e17d1ade121c92 as a reference.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/6392
