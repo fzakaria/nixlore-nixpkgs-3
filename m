@@ -1,42 +1,17 @@
-From: "AndersonTorres" <torres.anderson.85@gmail.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Small fixups on window-managers module
-Date: Tue, 17 Feb 2015 00:36:34 +0000
-Message-ID: <6378.patch.51d9d114d4bd@nixpkgs.nixlore.dev>
-In-Reply-To: <6378@nixpkgs.nixlore.dev>
-References: <6378@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rbtools: update to 0.7.1
+Date: Tue, 17 Feb 2015 00:44:43 +0000
+Message-ID: <6379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6378/commits/51d9d114d4bd35b7e6261ac251bf872bb4560f44
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6379
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It adds some window managers to NixOS, declaring them
-on "nixos/modules/services/x11/window-managers/default.nix".
----
- nixos/modules/services/x11/window-managers/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+[https://reviewable.io/review_button.png](https://reviewable.io/reviews/nixos/nixpkgs/6379)
 
-diff --git a/nixos/modules/services/x11/window-managers/default.nix b/nixos/modules/services/x11/window-managers/default.nix
-index 628d475c9684..4ed2306331f8 100644
---- a/nixos/modules/services/x11/window-managers/default.nix
-+++ b/nixos/modules/services/x11/window-managers/default.nix
-@@ -8,12 +8,17 @@ in
- 
- {
-   imports = [
-+    ./afterstep.nix
-+    ./awesome.nix
-     ./bspwm.nix
-     ./compiz.nix
-+    ./fluxbox.nix
-     ./herbstluftwm.nix
-     ./i3.nix
-+    ./icewm.nix
-     ./metacity.nix
-     ./openbox.nix
-+    ./ratpoison.nix
-     ./sawfish.nix
-     ./stumpwm.nix
-     ./twm.nix
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6379
+base-commit: 172d78923b8213af39ceb0198d6766d2fc311120
