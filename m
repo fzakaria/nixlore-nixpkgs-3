@@ -1,15 +1,23 @@
-From: "bluescreen303" <bluescreen303@users.noreply.github.com>
+From: "jgeerds" <jgeerds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Conflicting documentation about wpa_supplicant.conf
-Date: Tue, 17 Feb 2015 21:17:00 +0000
-Message-ID: <6298.closed.1424207820@nixpkgs.nixlore.dev>
-In-Reply-To: <6298@nixpkgs.nixlore.dev>
-References: <6298@nixpkgs.nixlore.dev>
+Subject: D-Bus connection created before QCoreApplication
+Date: Tue, 17 Feb 2015 21:19:36 +0000
+Message-ID: <6405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6298
-X-GitHub-Login: bluescreen303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6405
+X-GitHub-Login: jgeerds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I just noticed this message in my `~/.xsession-errors` while starting different KDE applications:
+
+```
+$ konsole
+QDBusConnection: session D-Bus connection created before QCoreApplication. Application may misbehave.
+```
+
+Good news is that applications seems to work without problems. Does anyone have the same warn message?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/6405
