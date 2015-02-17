@@ -1,30 +1,16 @@
-From: "bstrik" <dutchman55@gmx.com>
+From: "jgeerds" <jgeerds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Add myself to the maintainers
-Date: Tue, 17 Feb 2015 21:22:29 +0000
-Message-ID: <6406.patch.929335e32f5c@nixpkgs.nixlore.dev>
-In-Reply-To: <6406@nixpkgs.nixlore.dev>
-References: <6406@nixpkgs.nixlore.dev>
+Subject: Login issues with KDM
+Date: Tue, 17 Feb 2015 21:36:31 +0000
+Message-ID: <6407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6406/commits/929335e32f5c3ec56a9832ca103e8adb4b361ffb
-X-GitHub-Login: bstrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6407
+X-GitHub-Login: jgeerds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/maintainers.nix | 1 +
- 1 file changed, 1 insertion(+)
+It happens from time to time that KDM asks me a second time for my login credentials. I've no idea how to debug this issue. Any ideas?
 
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index 174c776b17a4..d913a28c999d 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -39,6 +39,7 @@
-   bodil = "Bodil Stokke <nix@bodil.org>";
-   boothead = "Ben Ford <ben@perurbis.com>";
-   bosu = "Boris Sukholitko <boriss@gmail.com>";
-+  bstrik = "Berno Strik <dutchman55@gmx.com>";
-   calrama = "Moritz Maxeiner <moritz@ucworks.org>";
-   campadrenalin = "Philip Horger <campadrenalin@gmail.com>";
-   cdepillabout = "Dennis Gosnell <cdep.illabout@gmail.com>";
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/6407
