@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "aycanirican" <aycanirican@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GHC on MacOSX Yosemite can't include <math.h> because it lives in /usr/include, which isn't searched
-Date: Tue, 17 Feb 2015 13:24:14 +0000
-Message-ID: <6390.c74666662@nixpkgs.nixlore.dev>
-In-Reply-To: <6390@nixpkgs.nixlore.dev>
-References: <6390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] disable tests for haskellngPackages.http-streams since it doesn't includ...
+Date: Tue, 17 Feb 2015 13:29:55 +0000
+Message-ID: <6398.merged.1424179795@nixpkgs.nixlore.dev>
+In-Reply-To: <6398@nixpkgs.nixlore.dev>
+References: <6398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6390#issuecomment-74666662
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6398
+X-GitHub-Login: aycanirican
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you have the command-line tools installed? Until we merge in pure-darwin, standard headers like that come from Apple's package.
+Merged into master as ae5e377eb3b3ea610946e4cedbb52f47c653e129.
