@@ -1,33 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Static linking haskell binaries?
-Date: Tue, 17 Feb 2015 16:45:16 +0000
-Message-ID: <6399@nixpkgs.nixlore.dev>
+Subject: Re: fetchgit needs a 'deepClone' parameter
+Date: Tue, 17 Feb 2015 16:58:03 +0000
+Message-ID: <6395.c74703788@nixpkgs.nixlore.dev>
+In-Reply-To: <6395@nixpkgs.nixlore.dev>
+References: <6395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6399
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6395#issuecomment-74703788
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With:
-``` nix
-haskellPackages.override {
-  extension = self: super: {
-    cabal = super.cabal.override {
-      enableSharedExecutables = false;
-      enableSharedExecutables = false;
-    };
-  };
-}
-```
-, building the `optparse-applicative` package fails with:
-
-> Loading package transformers-compat-0.3.3 ... <command line>: can't load .so/.DLL for: libHStransformers-compat-0.3.3.so (libHStransformers-compat-0.3.3.so: cannot open shared object file: No such file or directory)
-
-How am I meant to do this?
-
-@peti
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/6399
+I think you are right. I wrote https://github.com/NixOS/nixpkgs/pull/5252, but later decided it's probably better to have explicit deepClone argument (because it's less intrusive). Just like you suggest.
