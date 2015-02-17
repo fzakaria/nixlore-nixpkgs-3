@@ -1,15 +1,15 @@
-From: "aycanirican" <aycanirican@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/3]_Merge_branch_'httpStreamsFix'_of_github.com:aycanir?= =?utf-8?q?ican/nixpkgs_into_=E2=80=A6?=
-Date: Tue, 17 Feb 2015 13:23:58 +0000
-Message-ID: <6398.patch.60cbac103e13@nixpkgs.nixlore.dev>
-In-Reply-To: <6398@nixpkgs.nixlore.dev>
-References: <6398@nixpkgs.nixlore.dev>
+Subject: Re: GHC on MacOSX Yosemite can't include <math.h> because it lives in /usr/include, which isn't searched
+Date: Tue, 17 Feb 2015 13:24:14 +0000
+Message-ID: <6390.c74666662@nixpkgs.nixlore.dev>
+In-Reply-To: <6390@nixpkgs.nixlore.dev>
+References: <6390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6398/commits/60cbac103e13c86b7b827f859527a36bcecfa8fe
-X-GitHub-Login: aycanirican
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6390#issuecomment-74666662
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 60cbac103e13c86b7b827f859527a36bcecfa8fe is a merge and has no patch of its own.]
+Do you have the command-line tools installed? Until we merge in pure-darwin, standard headers like that come from Apple's package.
