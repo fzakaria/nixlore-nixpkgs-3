@@ -1,15 +1,17 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "codyopel" <codyopel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] winetricks: update
-Date: Tue, 17 Feb 2015 02:31:24 +0000
-Message-ID: <6375.c74608305@nixpkgs.nixlore.dev>
-In-Reply-To: <6375@nixpkgs.nixlore.dev>
-References: <6375@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docker: fix shebangs, closes #6368
+Date: Tue, 17 Feb 2015 02:44:11 +0000
+Message-ID: <6380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6375#issuecomment-74608305
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6380
+X-GitHub-Login: codyopel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream merged the patch, good -- removed it, too.
+Upstream changed the directory name (hack -> project), and added a symlink for hack to the project directory.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6380
+base-commit: 172d78923b8213af39ceb0198d6766d2fc311120
