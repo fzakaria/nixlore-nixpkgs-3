@@ -1,90 +1,64 @@
 From: "Benjamin Staffin" <ben@folsomlabs.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] New package: prometheus-pushgateway
-Date: Tue, 17 Feb 2015 22:59:05 +0000
-Message-ID: <6408.patch.6564dd81992f@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] New package: prometheus-cli
+Date: Tue, 17 Feb 2015 22:59:06 +0000
+Message-ID: <6408.patch.d11bb482348a@nixpkgs.nixlore.dev>
 In-Reply-To: <6408@nixpkgs.nixlore.dev>
 References: <6408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6408/commits/6564dd81992f948c64dea1c02d0f7f488365f703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6408/commits/d11bb482348a2343c32d3ddab04a3687a8406179
 X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../prometheus/pushgateway/default.nix        | 51 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/servers/monitoring/prometheus/pushgateway/default.nix
+ .../monitoring/prometheus/cli/default.nix     | 25 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/servers/monitoring/prometheus/cli/default.nix
 
-diff --git a/pkgs/servers/monitoring/prometheus/pushgateway/default.nix b/pkgs/servers/monitoring/prometheus/pushgateway/default.nix
+diff --git a/pkgs/servers/monitoring/prometheus/cli/default.nix b/pkgs/servers/monitoring/prometheus/cli/default.nix
 new file mode 100644
-index 000000000000..db66e963208e
+index 000000000000..f1f5ef9975c5
 --- /dev/null
-+++ b/pkgs/servers/monitoring/prometheus/pushgateway/default.nix
-@@ -0,0 +1,51 @@
++++ b/pkgs/servers/monitoring/prometheus/cli/default.nix
+@@ -0,0 +1,25 @@
 +{ stdenv, lib, goPackages, fetchFromGitHub }:
 +
-+with goPackages;
-+
-+buildGoPackage rec {
-+  name = "prometheus-pushgateway-${version}";
-+  version = "0.1.0";
-+  goPackagePath = "github.com/prometheus/pushgateway";
-+  rev = "3f1d42dade342ddb88381607358bae61a0a6b6c7";
-+
++goPackages.buildGoPackage rec {
++  name = "prometheus-cli-0.2.0";
++  goPackagePath = "github.com/prometheus/prometheus_cli";
 +  src = fetchFromGitHub {
-+    inherit rev;
 +    owner = "prometheus";
-+    repo = "pushgateway";
-+    sha256 = "1wqxbl9rlnxszp9ylvdbx6f5lyj2z0if3x099fnjahbqmz8yhnf4";
++    repo = "prometheus_cli";
++    rev = "b36c21d2301cf686bff81953573a29a6d5a0a883";
++    sha256 = "190dlc6fyrfgxab4xj3gaz4jwx33jhzg57d8h36xjx56gbvp7iyk";
 +  };
 +
 +  buildInputs = [
-+    go-bindata
-+    protobuf
-+    httprouter
-+    golang_protobuf_extensions
-+    prometheus.client_golang
++    goPackages.prometheus.client_model
++    goPackages.prometheus.client_golang
 +  ];
 +
-+  buildFlagsArray = ''
-+    -ldflags=
-+        -X main.buildVersion ${version}
-+        -X main.buildRev ${rev}
-+        -X main.buildBranch master
-+        -X main.buildUser nix@nixpkgs
-+        -X main.buildDate 20150101-00:00:00
-+        -X main.goVersion ${lib.getVersion go}
-+  '';
-+
-+  preBuild = ''
-+  (
-+    cd "go/src/$goPackagePath"
-+    go-bindata ./resources/
-+  )
-+  '';
-+
 +  meta = with lib; {
-+    description =
-+      "Allows ephemeral and batch jobs to expose metrics to Prometheus";
-+    homepage = https://github.com/prometheus/pushgateway;
++    description = "Command line tool for querying the Prometheus HTTP API";
++    homepage = https://github.com/prometheus/prometheus_cli;
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ benley ];
 +    platforms = platforms.unix;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 74930f357e83..c56340229fe2 100644
+index c56340229fe2..bff75e5131cd 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8387,6 +8387,8 @@ let
+@@ -8385,6 +8385,8 @@ let
+   prometheus = callPackage ../servers/monitoring/prometheus { };
+   prometheus-alertmanager =
      callPackage ../servers/monitoring/prometheus/alertmanager { };
++  prometheus-cli =
++    callPackage ../servers/monitoring/prometheus/cli { };
    prometheus-haproxy-exporter =
      callPackage ../servers/monitoring/prometheus/haproxy_exporter { };
-+  prometheus-pushgateway =
-+    callPackage ../servers/monitoring/prometheus/pushgateway { };
- 
-   psqlodbc = callPackage ../servers/sql/postgresql/psqlodbc { };
- 
+   prometheus-pushgateway =
