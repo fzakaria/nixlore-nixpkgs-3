@@ -1,21 +1,42 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "Wout Mertens" <Wout.Mertens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] writeTextFile: Use passAsFile if available
-Date: Wed, 18 Feb 2015 00:14:10 +0000
-Message-ID: <6411@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] writeTextFile: Use passAsFile if available
+Date: Wed, 18 Feb 2015 00:14:11 +0000
+Message-ID: <6411.patch.5c9319ddac96@nixpkgs.nixlore.dev>
+In-Reply-To: <6411@nixpkgs.nixlore.dev>
+References: <6411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6411/commits/5c9319ddac964ae78d947a47b3f0b36fd0efda51
 X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will work once we get https://github.com/NixOS/nix/commit/bd9106415099b32a51f66be886d18271e65ac9dd in our nixUnstable.
-
-Since we don't have that yet, this code is untested :grin:. Please eyeball @lethalman @edolstra.
-
-I believe this will cause quite a serious rebuild, shame we can't use a fixed-output derivation for files with known content...
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/6411
-base-commit: cebe937b1e58625cc69e6c17463badcc3d353524
+ pkgs/build-support/trivial-builders.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
+index 78e671e8d229..7e73f98db782 100644
+--- a/pkgs/build-support/trivial-builders.nix
++++ b/pkgs/build-support/trivial-builders.nix
+@@ -20,13 +20,18 @@ rec {
+     }:
+     runCommand name
+       { inherit text executable;
++        passAsFile = [ "text" ];
+         # Pointless to do this on a remote machine.
+         preferLocalBuild = true;
+       }
+       ''
+         n=$out${destination}
+         mkdir -p "$(dirname "$n")"
+-        echo -n "$text" > "$n"
++        if [ -e "$textPath" ]; then
++          mv "$textPath" "$n"
++        else
++          echo -n "$text" > "$n"
++        fi
+         (test -n "$executable" && chmod +x "$n") || true
+       '';
+ 
