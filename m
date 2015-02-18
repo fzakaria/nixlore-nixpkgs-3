@@ -1,17 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "bstrik" <bstrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bundler-head: fix sha256
-Date: Wed, 18 Feb 2015 21:05:32 +0000
-Message-ID: <6409.c74947682@nixpkgs.nixlore.dev>
-In-Reply-To: <6409@nixpkgs.nixlore.dev>
-References: <6409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] windowmaker dockapps
+Date: Wed, 18 Feb 2015 21:06:45 +0000
+Message-ID: <6441.c74947907@nixpkgs.nixlore.dev>
+In-Reply-To: <6441@nixpkgs.nixlore.dev>
+References: <6441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6409#issuecomment-74947682
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6441#issuecomment-74947907
+X-GitHub-Login: bstrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It should be deterministic now (since november). In theory :-)
-
-At least, my (simple) test cases haven't been able to prove that it is non-deterministic.
+I'm just starting with git and was following this [guide](https://nixos.org/wiki/Contributing_to_nixpkgs)
+I will have to study git a bit so at the moment it was easier for me to start all over.
+When I have more experience I will certainly follow your advice.
+Thank you for beying so kind to a newbie.
+I have filed a new pull request [6443](https://github.com/NixOS/nixpkgs/pull/6443) so please close this one.
