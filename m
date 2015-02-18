@@ -1,15 +1,15 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vboxnet0.service failed
-Date: Wed, 18 Feb 2015 06:49:09 +0000
-Message-ID: <6037.c74820959@nixpkgs.nixlore.dev>
-In-Reply-To: <6037@nixpkgs.nixlore.dev>
-References: <6037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add option to display git revision to nixos-version
+Date: Wed, 18 Feb 2015 10:53:30 +0000
+Message-ID: <5704.c74845838@nixpkgs.nixlore.dev>
+In-Reply-To: <5704@nixpkgs.nixlore.dev>
+References: <5704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6037#issuecomment-74820959
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5704#issuecomment-74845838
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, this will take a while longer, the connection here is **very** unstable... :-/
+Try "nixos-rebuild switch -I nixpkgs=/path/to/nixpkgs"
