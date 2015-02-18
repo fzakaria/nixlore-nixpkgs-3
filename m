@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Okular's PDF rendering is awful
-Date: Wed, 18 Feb 2015 20:27:14 +0000
-Message-ID: <6366.c74941211@nixpkgs.nixlore.dev>
-In-Reply-To: <6366@nixpkgs.nixlore.dev>
-References: <6366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kill libiconvOr*
+Date: Wed, 18 Feb 2015 20:27:48 +0000
+Message-ID: <6166.c74941319@nixpkgs.nixlore.dev>
+In-Reply-To: <6166@nixpkgs.nixlore.dev>
+References: <6166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6366#issuecomment-74941211
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6166#issuecomment-74941319
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is it still hanging around in your user profile? If Okular can find that Poppler plugin _anywhere_ it will load it, and it might not be the one you're trying to test.
+In case (a) doesn't apply for a long time, one can merge some older successful version of staging.
