@@ -1,47 +1,15 @@
-From: "Marcell Vazquez-Chanlatte" <mvc@linux.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Add uncertainties python package
-Date: Wed, 18 Feb 2015 17:30:31 +0000
-Message-ID: <6439.patch.7e4e671c5403@nixpkgs.nixlore.dev>
-In-Reply-To: <6439@nixpkgs.nixlore.dev>
-References: <6439@nixpkgs.nixlore.dev>
+Subject: Re: Okular's PDF rendering is awful
+Date: Wed, 18 Feb 2015 17:54:19 +0000
+Message-ID: <6366.c74912357@nixpkgs.nixlore.dev>
+In-Reply-To: <6366@nixpkgs.nixlore.dev>
+References: <6366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6439/commits/7e4e671c54038eca7e86b09ef94f10651aad85ce
-X-GitHub-Login: mvcisback
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6366#issuecomment-74912357
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
-
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b49048d226f0..10e56be1f284 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -13143,6 +13143,24 @@ let
-     };
-   };
- 
-+  uncertainties = buildPythonPackage rec {
-+    name = "uncertainties-2.4.6.1";
-+
-+    src = pkgs.fetchurl {
-+       url = "https://github.com/lebigot/uncertainties/archive/2.4.6.1.tar.gz";
-+       sha256 = "993ad1a380185ff9548510401ed89fe96cf1f18ca48b44657356c8dcd3ad5032";
-+    };
-+
-+    buildInputs = with self; [ nose numpy ];
-+   
-+    meta = {
-+      homepage = "http://pythonhosted.org/uncertainties/";
-+      description = "Transparent calculations with uncertainties on the quantities involved (aka error propagation)";
-+      license = licenses.bsd3;
-+    };
-+  };
-+
-+
- # python2.7 specific packages
- } // optionalAttrs isPy27 (
-   with self;
+I also just checked if including `poppler_data` would help, with no success. I don't really know why it would. By the way, recent versions of Poppler can detect the data package at runtime, so we should probably start including it by default as a `buildInput`. The way it's built now, one must set an environment variable that isn't even set by default on NixOS. The data package is small, and this would help users with unusual encodings.
