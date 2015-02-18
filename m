@@ -1,21 +1,18 @@
-From: "mvcisback" <mvcisback@users.noreply.github.com>
+From: "Havvy" <Havvy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Python: bluetooth support is missing
-Date: Wed, 18 Feb 2015 01:45:03 +0000
-Message-ID: <6414@nixpkgs.nixlore.dev>
+Subject: Update node.js; Add io.js
+Date: Wed, 18 Feb 2015 03:01:22 +0000
+Message-ID: <6415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6414
-X-GitHub-Login: mvcisback
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6415
+X-GitHub-Login: Havvy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> self.conn = socket.socket(socket.AF_BLUETOOTH, socket.SOCK_STREAM,
-> AttributeError: 'module' object has no attribute 'AF_BLUETOOTH'
+The node.js package is pointing at version 0.10.33. They recently released version 0.12.0.
 
-Have not tested with other python versions.
-
-I have `hardware.bluetooth.enable = true` and the modules seem to be loaded
+Furthermore, there's a fork of node.js called io.js, which should also be added.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/6414
+GitHub: https://github.com/NixOS/nixpkgs/issues/6415
