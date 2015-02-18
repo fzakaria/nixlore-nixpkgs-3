@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rpcbind: update and adopt
-Date: Wed, 18 Feb 2015 16:24:28 +0000
-Message-ID: <6433.merged.1424276668@nixpkgs.nixlore.dev>
-In-Reply-To: <6433@nixpkgs.nixlore.dev>
-References: <6433@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aria2: added c-ares dependency + link ssl certificates.
+Date: Wed, 18 Feb 2015 16:55:14 +0000
+Message-ID: <6436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6433
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6436
+X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c83ca208796d73c2d87014fe1bf1eea16d74042.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6436
+base-commit: c5a71157215fb009b7230311f8d0e8301c49efc9
