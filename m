@@ -1,53 +1,68 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] rPackages: remove Xvfb where it's not needed
-Date: Wed, 18 Feb 2015 12:46:19 +0000
-Message-ID: <6432.patch.0f9c0348af19@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] rPackages: nicer override* functions
+Date: Wed, 18 Feb 2015 12:46:20 +0000
+Message-ID: <6432.patch.88ab59eb7362@nixpkgs.nixlore.dev>
 In-Reply-To: <6432@nixpkgs.nixlore.dev>
 References: <6432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6432/commits/0f9c0348af199f9baed6585be0502ad61c6f7e04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6432/commits/88ab59eb736220a57bdf2efa98ec70220f60d57a
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/r-modules/default.nix         | 4 ++--
- pkgs/development/r-modules/generic-builder.nix | 7 ++++---
- 2 files changed, 6 insertions(+), 5 deletions(-)
+ pkgs/development/r-modules/default.nix | 32 ++++++++------------------
+ 1 file changed, 10 insertions(+), 22 deletions(-)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 0bb02d0f989d..1d23bb692cf1 100644
+index 1d23bb692cf1..dce680b10560 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -3,9 +3,9 @@
- { R, pkgs, overrides }:
+@@ -51,17 +51,11 @@ let
+   #   });
+   # }
+   overrideNativeBuildInputs = overrides: old:
+-    let
+-      attrNames = builtins.attrNames overrides;
+-      nameValuePairs = map (name: rec {
+-        inherit name;
+-        nativeBuildInputs = builtins.getAttr name overrides;
+-        value = (builtins.getAttr name old).overrideDerivation (attrs: {
+-          nativeBuildInputs = attrs.nativeBuildInputs ++ nativeBuildInputs;
+-        });
+-      }) attrNames;
+-    in
+-      builtins.listToAttrs nameValuePairs;
++    lib.mapAttrs (name: value:
++      (builtins.getAttr name old).overrideDerivation (attrs: {
++        nativeBuildInputs = attrs.nativeBuildInputs ++ value;
++      })
++    ) overrides;
  
- let
--  inherit (pkgs) fetchurl stdenv lib xvfb_run utillinux;
-+  inherit (pkgs) fetchurl stdenv lib;
+   # Overrides package definitions with buildInputs.
+   # For example,
+@@ -78,17 +72,11 @@ let
+   #   });
+   # }
+   overrideBuildInputs = overrides: old:
+-    let
+-      attrNames = builtins.attrNames overrides;
+-      nameValuePairs = map (name: rec {
+-        inherit name;
+-        buildInputs = builtins.getAttr name overrides;
+-        value = (builtins.getAttr name old).overrideDerivation (attrs: {
+-          buildInputs = attrs.buildInputs ++ buildInputs;
+-        });
+-      }) attrNames;
+-    in
+-      builtins.listToAttrs nameValuePairs;
++    lib.mapAttrs (name: value:
++      (builtins.getAttr name old).overrideDerivation (attrs: {
++        buildInputs = attrs.buildInputs ++ value;
++      })
++    ) overrides;
  
--  buildRPackage = import ./generic-builder.nix { inherit R xvfb_run utillinux ; };
-+  buildRPackage = pkgs.callPackage ./generic-builder.nix { inherit R; };
- 
-   # Package template
-   #
-diff --git a/pkgs/development/r-modules/generic-builder.nix b/pkgs/development/r-modules/generic-builder.nix
-index bca7c10e0fd2..45c377635c90 100644
---- a/pkgs/development/r-modules/generic-builder.nix
-+++ b/pkgs/development/r-modules/generic-builder.nix
-@@ -1,9 +1,10 @@
--{ R, xvfb_run, utillinux }:
-+{ stdenv, R, xvfb_run, utillinux }:
- 
- { name, buildInputs ? [], ... } @ attrs:
- 
--R.stdenv.mkDerivation ({
--  buildInputs = buildInputs ++ [R xvfb_run utillinux];
-+stdenv.mkDerivation ({
-+  buildInputs = buildInputs ++ [R] ++
-+                stdenv.lib.optionals attrs.requireX [utillinux xvfb_run];
- 
-   configurePhase = ''
-     runHook preConfigure
+   # Overrides package definition requiring X running to install.
+   # For example,
