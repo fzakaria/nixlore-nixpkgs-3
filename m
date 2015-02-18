@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] winetricks: update
-Date: Wed, 18 Feb 2015 23:29:54 +0000
-Message-ID: <6375.merged.1424302194@nixpkgs.nixlore.dev>
-In-Reply-To: <6375@nixpkgs.nixlore.dev>
-References: <6375@nixpkgs.nixlore.dev>
+Subject: Re: Cannot boot live cd
+Date: Wed, 18 Feb 2015 23:34:52 +0000
+Message-ID: <6265.c74972120@nixpkgs.nixlore.dev>
+In-Reply-To: <6265@nixpkgs.nixlore.dev>
+References: <6265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6375
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6265#issuecomment-74972120
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aec96d46c128bcc491098dfd19125c304a74e365.
+This might be of interest here as well. It seems an image based on 96d6344  ([comment](https://github.com/NixOS/nixpkgs/pull/4678#issuecomment-74645168)) doesn't boot with UEFI, but an image based on 2d19af84de ([comment](https://github.com/NixOS/nixpkgs/pull/4678#issuecomment-74961931)) does boot. Do note that these are not the standard grub-based images, but syslinux-based images. The same problems have popped up for syslinux-based images as described in this thread.
