@@ -1,31 +1,34 @@
 From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] haskell-happstack-hamlet: mark as broken
-Date: Wed, 18 Feb 2015 10:20:02 +0000
-Message-ID: <6428.patch.fbe66014abf8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] haskell-happstack-lite: version bump
+Date: Wed, 18 Feb 2015 10:20:03 +0000
+Message-ID: <6428.patch.45b9432f8288@nixpkgs.nixlore.dev>
 In-Reply-To: <6428@nixpkgs.nixlore.dev>
 References: <6428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6428/commits/fbe66014abf80dc7ea86916a6b27abef3c38f5de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6428/commits/45b9432f828863f9e4b956395223bb4c1abec3aa
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No upstream version supports happstack-server >= 7.4
+Fixes build
 ---
- .../libraries/haskell/happstack/happstack-hamlet.nix            | 2 ++
- 1 file changed, 2 insertions(+)
+ .../libraries/haskell/happstack/happstack-lite.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/haskell/happstack/happstack-hamlet.nix b/pkgs/development/libraries/haskell/happstack/happstack-hamlet.nix
-index e81235cf0979..3567b418ba32 100644
---- a/pkgs/development/libraries/haskell/happstack/happstack-hamlet.nix
-+++ b/pkgs/development/libraries/haskell/happstack/happstack-hamlet.nix
-@@ -12,5 +12,7 @@ cabal.mkDerivation (self: {
-     description = "Support for Hamlet HTML templates in Happstack";
-     license = self.stdenv.lib.licenses.bsd3;
-     platforms = self.ghc.meta.platforms;
-+    hydraPlatforms = self.stdenv.lib.platforms.none;
-+    broken = true;
-   };
- })
+diff --git a/pkgs/development/libraries/haskell/happstack/happstack-lite.nix b/pkgs/development/libraries/haskell/happstack/happstack-lite.nix
+index fa904e0434a4..d0d4de909efb 100644
+--- a/pkgs/development/libraries/haskell/happstack/happstack-lite.nix
++++ b/pkgs/development/libraries/haskell/happstack/happstack-lite.nix
+@@ -4,8 +4,8 @@
+ 
+ cabal.mkDerivation (self: {
+   pname = "happstack-lite";
+-  version = "7.3.5";
+-  sha256 = "1gkzkmg1ad5k9hb4gix2afq1k4j996qpp8mm1jzqk03a5njdpb4b";
++  version = "7.3.6";
++  sha256 = "1mvzpbmjgf5gv9ls5kmg0s6cr765jl701vy2kmbynjkg6jimjmp8";
+   buildDepends = [ happstackServer mtl text ];
+   meta = {
+     homepage = "http://www.happstack.com/";
