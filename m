@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "j-keck" <j-keck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Integrate mailchimp.
-Date: Thu, 19 Feb 2015 14:01:14 +0000
-Message-ID: <6339.c75055856@nixpkgs.nixlore.dev>
-In-Reply-To: <6339@nixpkgs.nixlore.dev>
-References: <6339@nixpkgs.nixlore.dev>
+Subject: Re: c2hs doesn't build under 32bit
+Date: Thu, 19 Feb 2015 14:10:16 +0000
+Message-ID: <6343.c75057187@nixpkgs.nixlore.dev>
+In-Reply-To: <6343@nixpkgs.nixlore.dev>
+References: <6343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6339#issuecomment-75055856
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6343#issuecomment-75057187
+X-GitHub-Login: j-keck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks fine to me, not sure about setuptools and python buildInputs, @iElectric ?
+tests upstream fixed, new release scheduled for next week.
