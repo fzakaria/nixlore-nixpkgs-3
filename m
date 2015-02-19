@@ -1,17 +1,23 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "henrytill" <henrytill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing symbol for glxinfo
-Date: Thu, 19 Feb 2015 19:43:55 +0000
-Message-ID: <6364.c75121608@nixpkgs.nixlore.dev>
-In-Reply-To: <6364@nixpkgs.nixlore.dev>
-References: <6364@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hsetroot: fix libX11 error
+Date: Thu, 19 Feb 2015 19:49:53 +0000
+Message-ID: <6461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6364#issuecomment-75121608
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6461
+X-GitHub-Login: henrytill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems due to some kind of glibc mismatch - when binaries depending on different glibc versions are dynamically linked together. A comment with a hint https://bugs.archlinux.org/task/42188#comment128158.
+The current expression for `hsetroot` results in a broken binary which fails to set the background and instead returns the following error: 
 
-I no longer remember the linking mechanisms to see how to avoid the problem, and it might be nontrivial, as using multiple glibc versions on one system isn't too common AFAIK.
+```
+hsetroot: error while loading shared libraries: libX11.so.6: cannot open shared object file: No such file or directory
+```
+
+The updated expression applies a [patch](http://www.gtlib.gatech.edu/pub/gentoo/gentoo-x86-portage/x11-misc/hsetroot/files/hsetroot-1.0.2-underlinking.patch) from Gentoo to use `pkg-config` to find `libX11`, which also fixes our problem.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6461
+base-commit: 1aed33f68b055180d0d52ff04699b0ca0ab05257
