@@ -1,17 +1,17 @@
-From: "robberer" <robberer@users.noreply.github.com>
+From: "rushmorem" <rushmorem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flightgear: bump version to 3.4
-Date: Thu, 19 Feb 2015 08:31:31 +0000
-Message-ID: <6385.c75014452@nixpkgs.nixlore.dev>
-In-Reply-To: <6385@nixpkgs.nixlore.dev>
-References: <6385@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] New package: Mesos marathon framework
+Date: Thu, 19 Feb 2015 09:41:07 +0000
+Message-ID: <6451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6385#issuecomment-75014452
-X-GitHub-Login: robberer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6451
+X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed. This PR is updated and tested.
+[Mesos marathon frameork](https://mesosphere.github.io/marathon) package and systemd module.
 
-Flightgear 3.4.0 now depends on QT5.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6451
+base-commit: 99eb8705cd796f976001403f36934dfcf815f208
