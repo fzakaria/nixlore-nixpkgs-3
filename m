@@ -1,15 +1,25 @@
-From: "pikajude" <pikajude@users.noreply.github.com>
+From: "eduarrrd" <eduarrrd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GHC on MacOSX Yosemite can't include <math.h> because it lives in /usr/include, which isn't searched
-Date: Thu, 19 Feb 2015 04:38:18 +0000
-Message-ID: <6390.c74998230@nixpkgs.nixlore.dev>
-In-Reply-To: <6390@nixpkgs.nixlore.dev>
-References: <6390@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ddclient module: fix module
+Date: Thu, 19 Feb 2015 04:49:32 +0000
+Message-ID: <6448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6390#issuecomment-74998230
-X-GitHub-Login: pikajude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6448
+X-GitHub-Login: eduarrrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gridaphobe Just saying there's a precedent for stuff that doesn't work in a user-env being installable
+- rewrite to systemd.services
+- disable forking to give systemd better control
+- verifiably run as ddclient user
+- expose ssl option
+- unset default value for dyndns server
+- rename option "web" to "use" to be consistent with ddclient docs
+- add descriptions
+- add types to options
+- clean up formatting
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6448
+base-commit: a9b2dee6e6fa86fde332daf3c264a50e8613c621
