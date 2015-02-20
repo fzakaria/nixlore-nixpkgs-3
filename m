@@ -1,15 +1,17 @@
-From: "michalpalka" <michalpalka@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: z3: not installing z3_algebraic.h and other headers
-Date: Fri, 20 Feb 2015 10:41:34 +0000
-Message-ID: <6139.c75219029@nixpkgs.nixlore.dev>
-In-Reply-To: <6139@nixpkgs.nixlore.dev>
-References: <6139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] Fix names (use date instead of revs) and update pkgs
+Date: Fri, 20 Feb 2015 10:42:02 +0000
+Message-ID: <6376.c75219075@nixpkgs.nixlore.dev>
+In-Reply-To: <6376@nixpkgs.nixlore.dev>
+References: <6376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6139#issuecomment-75219029
-X-GitHub-Login: michalpalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6376#issuecomment-75219075
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I managed to install libz3 and compile the Haskell z3 package with it. My changes are in this commit: michalpalka/nixpkgs@24ab87886c3c6098c06c8d570c8dac75a4871f4f . I needed to use fixDarwinDylibNames to be able to link against libz3 on OS X (I only tested this on OS X by the way). Note that this patch is based on me making educated guesses, and should be reviewed by somebody competent in nix/nixpkgs.
+Hmm, I see the dash style a lot in nixpkgs. Personally I find `20150220` not too readable and prefer `2015.02.20` (or dashes), as it resembles a standard version and our release numbering, but this dot style seems rare in nixpkgs.
+
+It's true that for consistency we might agree on one preferred style and document it.
