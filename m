@@ -1,42 +1,51 @@
 From: "Arseniy Seroka" <ars.seroka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] swh-lv2: fix name (use date)
-Date: Fri, 20 Feb 2015 19:20:34 +0000
-Message-ID: <6480.patch.bbbb9c0f93c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] twmn: fix name (use date) and update pkg
+Date: Fri, 20 Feb 2015 19:20:35 +0000
+Message-ID: <6480.patch.6cd330b3e703@nixpkgs.nixlore.dev>
 In-Reply-To: <6480@nixpkgs.nixlore.dev>
 References: <6480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6480/commits/bbbb9c0f93c3cde0b1297f35e0a0c817ea66b613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6480/commits/6cd330b3e7034ad99d9d0930249362677d7f7009
 X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/swh-lv2/default.nix | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+ pkgs/applications/misc/twmn/default.nix | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/audio/swh-lv2/default.nix b/pkgs/applications/audio/swh-lv2/default.nix
-index 9b18ab31abf4..2955a9371ff6 100644
---- a/pkgs/applications/audio/swh-lv2/default.nix
-+++ b/pkgs/applications/audio/swh-lv2/default.nix
-@@ -1,15 +1,12 @@
- { stdenv, fetchgit, fftwSinglePrec, libxslt, lv2, pkgconfig }:
+diff --git a/pkgs/applications/misc/twmn/default.nix b/pkgs/applications/misc/twmn/default.nix
+index 65c2ccb5ff0b..c8a48eb3f650 100644
+--- a/pkgs/applications/misc/twmn/default.nix
++++ b/pkgs/applications/misc/twmn/default.nix
+@@ -1,19 +1,20 @@
+-{ fetchurl, stdenv, fetchgit, qt4, pkgconfig, boost, dbus }:
++{ fetchurl, stdenv, fetchgit, qt5, pkgconfig, boost }:
  
--let
--  rev = "ec6b85e19e24ed";
--in
  stdenv.mkDerivation rec {
--  name = "swh-lv2-${rev}";
-+  name = "swh-lv2-git-2013-05-17";
+-  rev = "9f52882688ba03d7aaab2e3fd83cb05cfbf1a374";
+-  name = "twmn-${rev}";
++  name = "twmn-git-2014-09-23";
  
    src = fetchgit {
--    url = "git://github.com/swh/lv2.git";
 -    inherit rev;
--    sha256 = "d0d918ee642cd9649215737fcc008ce2bf55f4ea893a1897138b33775ea60d17";
-+    url = "https://github.com/swh/lv2.git";
-+    rev = "978d5d8f549fd22048157a6d044af0faeaacbd7f";
-+    sha256 = "3a9c042785b856623339aedafa5bc019b41beb8034d8594c7bbd6c9c26368065";
+     url = "https://github.com/sboli/twmn.git";
+-    sha256 = "1jd2y0ydcpjdmjbx77lw35710sqfwbgyrnpv66mi3gwvrbyiwpf3";
++    rev = "9492a47e25547e602dd57efd807033677c90b150";
++    sha256 = "9c91e9d3d6d7f9d90d34da6f1a4b9f3dee65605c1e43729417d6921c54dded6b";
    };
  
-   patchPhase = ''
+-  buildInputs = [ qt4 pkgconfig boost ];
+-  propagatedBuildInputs = [ dbus ];
++  buildInputs = [ qt5 pkgconfig boost ];
+ 
+-  configurePhase = "qmake";
++  configurePhase = ''
++    sed -i s/-Werror// twmnd/twmnd.pro
++    qmake
++  '';
+ 
+   installPhase = ''
+     mkdir -p "$out/bin"
