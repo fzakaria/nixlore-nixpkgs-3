@@ -1,15 +1,19 @@
 From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] Fix names (use date instead of revs) and update pkgs
-Date: Fri, 20 Feb 2015 19:15:17 +0000
-Message-ID: <6376.closed.1424459717@nixpkgs.nixlore.dev>
-In-Reply-To: <6376@nixpkgs.nixlore.dev>
-References: <6376@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Fix names (use date instead of revs) and update pkgs (cont)
+Date: Fri, 20 Feb 2015 19:20:32 +0000
+Message-ID: <6480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6480
 X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+So see https://github.com/NixOS/nixpkgs/pull/6376
+(I've rebased agains master and previous PR closed :cry:)
+cc @iElectric @edolstra @lethalman @vcunat
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6480
+base-commit: 29fc0daa27c927ae5692be574a36c87d56946a2c
