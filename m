@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ts468" <ts468@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fontforge needs libpng at runtime
-Date: Thu, 19 Feb 2015 19:54:53 +0000
-Message-ID: <5716.c75123673@nixpkgs.nixlore.dev>
-In-Reply-To: <5716@nixpkgs.nixlore.dev>
-References: <5716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update: Xen 4.5 + NixOS Xen modules
+Date: Fri, 20 Feb 2015 07:56:20 +0000
+Message-ID: <6046.c75201931@nixpkgs.nixlore.dev>
+In-Reply-To: <6046@nixpkgs.nixlore.dev>
+References: <6046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5716#issuecomment-75123673
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6046#issuecomment-75201931
+X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, it's a rather large update, but considering it didn't work well before and few things depend on it, I'll pick it.
+@edolstra, is there anything I can help with to get this PR merged? Is there a way to tell Hydra to only build one version of Xen to reduce the load?
