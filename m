@@ -1,15 +1,15 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "rushmorem" <rushmorem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] New package PLM: Programmer's Learning Machine
-Date: Fri, 20 Feb 2015 08:17:27 +0000
-Message-ID: <6338.merged.1424420247@nixpkgs.nixlore.dev>
-In-Reply-To: <6338@nixpkgs.nixlore.dev>
-References: <6338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add jshon package
+Date: Fri, 20 Feb 2015 08:20:32 +0000
+Message-ID: <6455.c75203933@nixpkgs.nixlore.dev>
+In-Reply-To: <6455@nixpkgs.nixlore.dev>
+References: <6455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6338
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6455#issuecomment-75203933
+X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc58f50eab06cb564a90455c1fb7da1a07fbefb3.
+Sorry, I'm still new at this. I had pushed the other fix after I had created the pull request. I think I now know the drill... I have created another pull request https://github.com/NixOS/nixpkgs/pull/6469.
