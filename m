@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "auntieNeo" <auntieNeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Mesa updates! 10.2.9 -> 10.4.4
-Date: Fri, 20 Feb 2015 20:57:31 +0000
-Message-ID: <6367.c75317839@nixpkgs.nixlore.dev>
-In-Reply-To: <6367@nixpkgs.nixlore.dev>
-References: <6367@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Packaged nkf (network kanji filter)
+Date: Fri, 20 Feb 2015 21:28:36 +0000
+Message-ID: <6482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6367#issuecomment-75317839
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6482
+X-GitHub-Login: auntieNeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now I'm running this and some other mass-rebuild changes; it seems good. I expect to polish it and push to staging tomorrow.
+Added a simple package for nkf tool. Useful for converting ShiftJIS/EUC-JP/utf8 encoding ugliness.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6482
+base-commit: d67ba6c5aba1157ec24154ed3a722aef43463843
