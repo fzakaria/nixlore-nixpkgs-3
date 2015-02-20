@@ -1,40 +1,17 @@
-From: "rushmorem" <rushmore@webenchanter.com>
+From: "ts468" <ts468@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix marathon package
-Date: Fri, 20 Feb 2015 16:31:19 +0000
-Message-ID: <6475.patch.b0277e5b0dbf@nixpkgs.nixlore.dev>
-In-Reply-To: <6475@nixpkgs.nixlore.dev>
-References: <6475@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Change kernel config: improve squashfs support of kernel
+Date: Fri, 20 Feb 2015 16:37:00 +0000
+Message-ID: <6476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6475/commits/b0277e5b0dbf6faa7bba85196dde0dc060761249
-X-GitHub-Login: rushmorem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6476
+X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Please check if that changes break anything, but things seem to build fine locally on my machine.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8d4973563d7c..211601bd2403 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10027,8 +10027,6 @@ let
- 
-     magit = callPackage ../applications/editors/emacs-modes/magit { };
- 
--    marathon = callPackage ../applications/networking/cluster/marathon { };
--
-     maudeMode = callPackage ../applications/editors/emacs-modes/maude { };
- 
-     metaweblog = callPackage ../applications/editors/emacs-modes/metaweblog { };
-@@ -10744,6 +10742,8 @@ let
- 
-   makeself = callPackage ../applications/misc/makeself { };
- 
-+  marathon = callPackage ../applications/networking/cluster/marathon { };
-+
-   matchbox = callPackage ../applications/window-managers/matchbox { };
- 
-   mcpp = callPackage ../development/compilers/mcpp { };
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6476
+base-commit: 0a83c2a2a9bfd682dbe3bd74c3b493821170ec25
