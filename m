@@ -1,15 +1,22 @@
 From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] new package: pybcrypt
-Date: Fri, 20 Feb 2015 20:49:14 +0000
-Message-ID: <6431.merged.1424465354@nixpkgs.nixlore.dev>
-In-Reply-To: <6431@nixpkgs.nixlore.dev>
-References: <6431@nixpkgs.nixlore.dev>
+Subject: Creating home happens before /home is mounted
+Date: Fri, 20 Feb 2015 20:56:47 +0000
+Message-ID: <6481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6481
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d67ba6c5aba1157ec24154ed3a722aef43463843.
+If `/home` is a separate partition, users and groups activation script would create `/home/user` before `/home` would be mounted.
+
+I guess that `/home` is mounted via systemd and users-and-groups are an activation scripts, which leads to potential racing condition.
+
+Is that a sign that activationScripts should be a systemd task?
+
+cc @goodwillcoding @edolstra
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/6481
