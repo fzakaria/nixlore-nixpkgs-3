@@ -1,50 +1,30 @@
 From: "Fedor Pakhomov" <pakhfn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] Changes in meta for ddccontrol
-Date: Fri, 20 Feb 2015 14:07:26 +0000
-Message-ID: <6472.patch.0baa4eba330a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] Added a maintainer
+Date: Fri, 20 Feb 2015 14:07:27 +0000
+Message-ID: <6472.patch.b85beb698461@nixpkgs.nixlore.dev>
 In-Reply-To: <6472@nixpkgs.nixlore.dev>
 References: <6472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6472/commits/0baa4eba330a12172eab602d3d20c2ffc367d693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6472/commits/b85beb6984618c6c04099cc0fe32a4196422645c
 X-GitHub-Login: pakhfn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/ddccontrol/ddccontrol-db.nix | 2 ++
- pkgs/tools/misc/ddccontrol/default.nix       | 2 ++
- 2 files changed, 4 insertions(+)
+ lib/maintainers.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/tools/misc/ddccontrol/ddccontrol-db.nix b/pkgs/tools/misc/ddccontrol/ddccontrol-db.nix
-index 66a9a5024c01..199ed5b7eb00 100644
---- a/pkgs/tools/misc/ddccontrol/ddccontrol-db.nix
-+++ b/pkgs/tools/misc/ddccontrol/ddccontrol-db.nix
-@@ -29,7 +29,9 @@ stdenv.mkDerivation {
- 
-   meta = with stdenv.lib; {
-     description = "Monitor database for DDCcontrol";
-+    homepage = "http://http://ddccontrol.sourceforge.net/";
-     license = licenses.gpl2;
-     platforms = platforms.linux;
-+    maintainers = [ stdenv.lib.maintainers.pakhfn ];
-   };
- }
-\ No newline at end of file
-diff --git a/pkgs/tools/misc/ddccontrol/default.nix b/pkgs/tools/misc/ddccontrol/default.nix
-index 80d925cf0f98..3da2a14f4c7d 100644
---- a/pkgs/tools/misc/ddccontrol/default.nix
-+++ b/pkgs/tools/misc/ddccontrol/default.nix
-@@ -50,8 +50,10 @@ stdenv.mkDerivation {
-    
-   meta = with stdenv.lib; {
-     description = "A program used to control monitor parameters by software";
-+    homepage = "http://http://ddccontrol.sourceforge.net/";
-     license = licenses.gpl2;
-     platforms = platforms.linux;
-+    maintainers = [ stdenv.lib.maintainers.pakhfn ];
-   };
- }
- 	 
-\ No newline at end of file
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index 4621e719cfd9..591349a6118a 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -130,6 +130,7 @@
+   orbitz = "Malcolm Matalka <mmatalka@gmail.com>";
+   page = "Carles Pagès <page@cubata.homelinux.net>";
+   paholg = "Paho Lurie-Gregg <paho@paholg.com>";
++  pakhfn = "Fedor Pakhomov <pakhfn@gmail.com>";
+   pashev = "Igor Pashev <pashev.igor@gmail.com>";
+   phreedom = "Evgeny Egorochkin <phreedom@yandex.ru>";
+   pierron = "Nicolas B. Pierron <nixos@nbp.name>";
