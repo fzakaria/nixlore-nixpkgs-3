@@ -1,15 +1,15 @@
-From: "javier-lopez" <javier-lopez@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Single sh script nix package doesn't export the binary
-Date: Fri, 20 Feb 2015 10:10:40 +0000
-Message-ID: <6471.closed.1424427040@nixpkgs.nixlore.dev>
-In-Reply-To: <6471@nixpkgs.nixlore.dev>
-References: <6471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add sikulix
+Date: Fri, 20 Feb 2015 10:33:03 +0000
+Message-ID: <6463.c75218061@nixpkgs.nixlore.dev>
+In-Reply-To: <6463@nixpkgs.nixlore.dev>
+References: <6463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6471
-X-GitHub-Login: javier-lopez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6463#issuecomment-75218061
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Don't merge this yet, this package has a few problems, releated to not pointing to deterministic urls. I will try to fix this upstream.
