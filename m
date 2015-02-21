@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Creating home happens before /home is mounted
-Date: Sat, 21 Feb 2015 01:27:38 +0000
-Message-ID: <6481.c75348308@nixpkgs.nixlore.dev>
-In-Reply-To: <6481@nixpkgs.nixlore.dev>
-References: <6481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kino-1.3.4 fixes; thanks to gentoo
+Date: Sat, 21 Feb 2015 01:59:00 +0000
+Message-ID: <6483.c75350019@nixpkgs.nixlore.dev>
+In-Reply-To: <6483@nixpkgs.nixlore.dev>
+References: <6483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6481#issuecomment-75348308
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6483#issuecomment-75350019
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well then just for users and groups
+@codyopel why do you think so?
