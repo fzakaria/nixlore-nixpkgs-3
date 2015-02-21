@@ -1,15 +1,17 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makebootfat: initial package at version 1.4
-Date: Sat, 21 Feb 2015 22:17:38 +0000
-Message-ID: <6502.merged.1424557058@nixpkgs.nixlore.dev>
-In-Reply-To: <6502@nixpkgs.nixlore.dev>
-References: <6502@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gcc-arm-embedded: Update to 4.9-2014q4.
+Date: Sat, 21 Feb 2015 22:50:27 +0000
+Message-ID: <6503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6502
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6503
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c71f19f8c0139ed4b3b76e75cce56d1d2c443a33.
+TEST: My APrinter firmware seems to build and run all right.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6503
+base-commit: c71f19f8c0139ed4b3b76e75cce56d1d2c443a33
