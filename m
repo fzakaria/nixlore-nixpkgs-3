@@ -1,15 +1,15 @@
-From: "ryantrinkle" <ryantrinkle@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: SHA hash incorrect for ghcjs-boot
-Date: Sat, 21 Feb 2015 18:32:21 +0000
-Message-ID: <6143.c75385255@nixpkgs.nixlore.dev>
+Date: Sat, 21 Feb 2015 18:36:43 +0000
+Message-ID: <6143.c75385465@nixpkgs.nixlore.dev>
 In-Reply-To: <6143@nixpkgs.nixlore.dev>
 References: <6143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6143#issuecomment-75385255
-X-GitHub-Login: ryantrinkle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6143#issuecomment-75385465
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We will need a PR to actually bump the ghcjs-boot version.  I'm working on this, but with haskell-ng.  Do we want to try to maintain the old haskellPackages-based version?
+The old Haskell code is going to be removed from Nixpkgs, eventually; at latest when we switch to GHC 7.10.x because it doesn't support that compiler. Personally, I wouldn't bother trying to support it.
