@@ -1,33 +1,31 @@
 From: "Alexander V. Nikolaev" <avn@daemon.hole.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Fix build for perl-Alien-Wx and friends
-Date: Sat, 21 Feb 2015 16:29:49 +0000
-Message-ID: <6499.patch.a1ca3dbd0856@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Proper default path for XKB config files
+Date: Sat, 21 Feb 2015 16:29:50 +0000
+Message-ID: <6499.patch.279d5af11908@nixpkgs.nixlore.dev>
 In-Reply-To: <6499@nixpkgs.nixlore.dev>
 References: <6499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6499/commits/a1ca3dbd085615989a7b6e3f9699b59ed01fbe10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6499/commits/279d5af11908c39f426bc9151a56ac2d053f29a0
 X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should fix at least one problem, preventing build master on
-Travis-CI.
 ---
- pkgs/top-level/perl-packages.nix | 2 +-
+ pkgs/servers/x11/xorg/overrides.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index e996d35b80e4..2b3afb094122 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -101,7 +101,7 @@ let self = _self // overrides; _self = with self; {
-       url = "mirror://cpan/authors/id/M/MD/MDOOTSON/${name}.tar.gz";
-       sha256 = "0h4g7jl0p8a35kyvsji3qlb75mbcfqpvvmwh7s9krkbqklqjlxxl";
-     };
--    propagatedBuildInputs = [ pkgs.pkgconfig pkgs.gtk2 pkgs.wxGTK ];
-+    propagatedBuildInputs = [ pkgs.pkgconfig pkgs.gtk2 pkgs.wxGTK ModulePluggable ];
+diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+index c91f0c32c3cd..3701bdc461f0 100644
+--- a/pkgs/servers/x11/xorg/overrides.nix
++++ b/pkgs/servers/x11/xorg/overrides.nix
+@@ -241,7 +241,7 @@ in
    };
  
-   AnyEvent = buildPerlPackage {
+   xkbcomp = attrs: attrs // {
+-    NIX_CFLAGS_COMPILE = "-DDFLT_XKB_CONFIG_ROOT=\".\"";
++    configureFlags = "--with-xkb-config-root=${xorg.xkeyboardconfig}/share/X11/xkb"; 
+   };
+ 
+   xkeyboardconfig = attrs: attrs // {
