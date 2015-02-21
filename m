@@ -1,15 +1,15 @@
 From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kino-1.3.4 fixes; thanks to gentoo
-Date: Sat, 21 Feb 2015 01:59:00 +0000
-Message-ID: <6483.c75350019@nixpkgs.nixlore.dev>
-In-Reply-To: <6483@nixpkgs.nixlore.dev>
-References: <6483@nixpkgs.nixlore.dev>
+Subject: Re: buildFHSUserEnv fails running cp if multiPkgs is empty list
+Date: Sat, 21 Feb 2015 02:00:20 +0000
+Message-ID: <6486.c75350085@nixpkgs.nixlore.dev>
+In-Reply-To: <6486@nixpkgs.nixlore.dev>
+References: <6486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6483#issuecomment-75350019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6486#issuecomment-75350085
 X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@codyopel why do you think so?
+cc @abbradar
