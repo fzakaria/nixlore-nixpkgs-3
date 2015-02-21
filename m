@@ -1,15 +1,29 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kino-1.3.4 fixes; thanks to gentoo
-Date: Sat, 21 Feb 2015 10:32:40 +0000
-Message-ID: <6483.merged.1424514760@nixpkgs.nixlore.dev>
-In-Reply-To: <6483@nixpkgs.nixlore.dev>
-References: <6483@nixpkgs.nixlore.dev>
+Subject: Re: rubyLibs are now broken
+Date: Sat, 21 Feb 2015 10:44:12 +0000
+Message-ID: <6340.c75366245@nixpkgs.nixlore.dev>
+In-Reply-To: <6340@nixpkgs.nixlore.dev>
+References: <6340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6483
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6340#issuecomment-75366245
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18ec13d9d2c9c10f9fc9370cb384d5750f8ccf8b.
+I'm using compass for building sass in production. As long there's no
+suitable alternative for ruby gems, rubyLibs from @marcw should ne kept.
+After that all the packages should be migrated.
+On Feb 21, 2015 10:15 AM, "cillianderoiste" notifications@github.com
+wrote:
+
+> @cstrahan https://github.com/cstrahan I tried to package jekyll
+> following the instructions in the mailing list, but ran into trouble:
+> http://comments.gmane.org/gmane.linux.distributions.nixos/15702
+> I use jekyll regularly at work, so it would be really great to have it
+> back in nixpkgs.
+> 
+> —
+> Reply to this email directly or view it on GitHub
+> https://github.com/NixOS/nixpkgs/issues/6340#issuecomment-75363318.
