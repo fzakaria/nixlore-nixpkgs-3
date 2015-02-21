@@ -1,15 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teyjus: 2.0-b2
-Date: Sat, 21 Feb 2015 07:37:56 +0000
-Message-ID: <6492.closed.1424504276@nixpkgs.nixlore.dev>
-In-Reply-To: <6492@nixpkgs.nixlore.dev>
-References: <6492@nixpkgs.nixlore.dev>
+Subject: Re: GHC on MacOSX Yosemite can't include <math.h> because it lives in /usr/include, which isn't searched
+Date: Sat, 21 Feb 2015 07:43:45 +0000
+Message-ID: <6390.c75360757@nixpkgs.nixlore.dev>
+In-Reply-To: <6390@nixpkgs.nixlore.dev>
+References: <6390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6492
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6390#issuecomment-75360757
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@peti nope, no good reasons, and it'll get fixed as soon as we merge the pure stdenv or someone takes the time to carry the fix over to the intermediate one
