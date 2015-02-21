@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia: install selected version of 32-bit library
-Date: Sat, 21 Feb 2015 15:36:05 +0000
-Message-ID: <6127.c75376808@nixpkgs.nixlore.dev>
-In-Reply-To: <6127@nixpkgs.nixlore.dev>
-References: <6127@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Proper default path for XKB config files
+Date: Sat, 21 Feb 2015 16:29:48 +0000
+Message-ID: <6499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6127#issuecomment-75376808
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6499
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for noticing this! I resolved it in a way avoiding multiple version switches (for better maintainability).
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6499
+base-commit: c639b834c2a39769ea36a473658f8fd1a37bcea2
