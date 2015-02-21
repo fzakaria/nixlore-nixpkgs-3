@@ -1,16 +1,15 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "psibi" <psibi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rubyLibs are now broken
-Date: Sat, 21 Feb 2015 09:15:49 +0000
-Message-ID: <6340.c75363318@nixpkgs.nixlore.dev>
-In-Reply-To: <6340@nixpkgs.nixlore.dev>
-References: <6340@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] new package: passlib
+Date: Sat, 21 Feb 2015 09:41:03 +0000
+Message-ID: <6494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6340#issuecomment-75363318
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6494
+X-GitHub-Login: psibi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cstrahan I tried to package jekyll following the instructions in the mailing list, but ran into trouble: http://comments.gmane.org/gmane.linux.distributions.nixos/15702
-I use jekyll regularly at work, so it would be really great to have it back in nixpkgs.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6494
+base-commit: 6f30dcd456cf2d3ba43f20662006c380cd523771
