@@ -1,17 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Static linking haskell binaries?
-Date: Sun, 22 Feb 2015 19:18:23 +0000
-Message-ID: <6399.c75452102@nixpkgs.nixlore.dev>
-In-Reply-To: <6399@nixpkgs.nixlore.dev>
-References: <6399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Mesa updates! 10.2.9 -> 10.4.4
+Date: Sun, 22 Feb 2015 19:20:27 +0000
+Message-ID: <6367.c75452219@nixpkgs.nixlore.dev>
+In-Reply-To: <6367@nixpkgs.nixlore.dev>
+References: <6367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6399#issuecomment-75452102
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6367#issuecomment-75452219
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can re-produce the problem, but I'm not sure what's causing it. If I had to guess, then my money would be on https://github.com/NixOS/nixpkgs/commit/db4cb021c024b65c08a3791edf2d4c613e8d44d8#diff-398fce2e9f7a8a55bb55ff6988d6aa08L21, which removed the `DYNAMIC_BY_DEFAULT = NO` setting from the compiler configuration. 
+I squashed the mesa updates, including a .5 bump (only tested it builds); and leaving the authorship with you, as it was mostly your work.
 
-@joelteon, just out of curiosity, is there any particular reason why you've made that change? Is it required to build on Darwin?
+It's in staging now, included with some other mass-rebuild changes. My whole system built and runs fine (including KDE4, some Xfce and GNOME3 components), so I expect no further larger problems. I tested nouveau and nvidia to cover both mesa and non-mesa drivers.
