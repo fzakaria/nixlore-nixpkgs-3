@@ -1,15 +1,15 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "fkz" <fkz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot boot live cd
-Date: Sun, 22 Feb 2015 22:38:06 +0000
-Message-ID: <6265.c75467574@nixpkgs.nixlore.dev>
-In-Reply-To: <6265@nixpkgs.nixlore.dev>
-References: <6265@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] add edbrowse to all packages
+Date: Sun, 22 Feb 2015 22:46:36 +0000
+Message-ID: <6524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6265#issuecomment-75467574
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6524
+X-GitHub-Login: fkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iElectric could you reference the code that fixes this problem? I'm a bit confused on what the problem was and what fixed it.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6524
+base-commit: c0db1fec7c106196a5fdac66a383ccdfcd01b918
