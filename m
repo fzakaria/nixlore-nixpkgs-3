@@ -1,15 +1,16 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "acertain" <acertain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot boot live cd
-Date: Sun, 22 Feb 2015 17:53:10 +0000
-Message-ID: <6265.closed.1424627590@nixpkgs.nixlore.dev>
-In-Reply-To: <6265@nixpkgs.nixlore.dev>
-References: <6265@nixpkgs.nixlore.dev>
+Subject: option to disable the initrd
+Date: Sun, 22 Feb 2015 17:54:56 +0000
+Message-ID: <6520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6265
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6520
+X-GitHub-Login: acertain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Since I'm using a custom kernel with everything needed to boot compiled in, I'd like to disable the initrd.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/6520
