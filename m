@@ -1,15 +1,15 @@
 From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add jshon package
-Date: Sun, 22 Feb 2015 13:10:08 +0000
-Message-ID: <6469.merged.1424610608@nixpkgs.nixlore.dev>
-In-Reply-To: <6469@nixpkgs.nixlore.dev>
-References: <6469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] replace use of `which` with `command -v` in i3 scripts
+Date: Sun, 22 Feb 2015 13:16:29 +0000
+Message-ID: <6363.c75434941@nixpkgs.nixlore.dev>
+In-Reply-To: <6363@nixpkgs.nixlore.dev>
+References: <6363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6363#issuecomment-75434941
 X-GitHub-Login: cillianderoiste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d44573e16f3072d02714e1beeaf34e24fc808a62.
+@anderspapitto if you haven't tested this, what issue does it solve?
