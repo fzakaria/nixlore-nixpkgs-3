@@ -1,19 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "valeriangalliat" <valeriangalliat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Creating home happens before /home is mounted
-Date: Sun, 22 Feb 2015 13:30:28 +0000
-Message-ID: <6481.c75435490@nixpkgs.nixlore.dev>
-In-Reply-To: <6481@nixpkgs.nixlore.dev>
-References: <6481@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Update io.js
+Date: Sun, 22 Feb 2015 13:41:36 +0000
+Message-ID: <6516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6481#issuecomment-75435490
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6516
+X-GitHub-Login: valeriangalliat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @7c6f434c 
-> those two are just most common examples, I've seen use cases outside just /home and /var
+Update io.js to 1.3.0 (and update nightly version too).
 
-Well, we can checking that all prefixes are mounted if they are
-mountpoints.
+I also added a script to automatically find the latest io.js stable/nightly versions and update the Nix expression (including hashs). Is `mainteners/scripts` the ritgh place for this?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6516
+base-commit: c0db1fec7c106196a5fdac66a383ccdfcd01b918
