@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "valeriangalliat" <valeriangalliat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avr-gcc-with-avr-libc: Update to latest versions.
-Date: Sun, 22 Feb 2015 11:20:51 +0000
-Message-ID: <6509.closed.1424604051@nixpkgs.nixlore.dev>
-In-Reply-To: <6509@nixpkgs.nixlore.dev>
-References: <6509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add io.js
+Date: Sun, 22 Feb 2015 11:24:16 +0000
+Message-ID: <6234.c75430931@nixpkgs.nixlore.dev>
+In-Reply-To: <6234@nixpkgs.nixlore.dev>
+References: <6234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6509
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6234#issuecomment-75430931
+X-GitHub-Login: valeriangalliat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+BTW [libuv](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/libuv/default.nix) seems to be packaged already, but io.js uses libuv 1.4.0 which is not in nixpkgs yet.
