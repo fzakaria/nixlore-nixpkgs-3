@@ -1,37 +1,26 @@
-From: "Nathaniel Baxter" <nathaniel.baxter@gmail.com>
+From: "nathanielbaxter" <nathanielbaxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ffmpeg: update 2.5.3 to 2.5.4
-Date: Sun, 22 Feb 2015 01:26:43 +0000
-Message-ID: <6505.patch.798a42a3ee8a@nixpkgs.nixlore.dev>
-In-Reply-To: <6505@nixpkgs.nixlore.dev>
-References: <6505@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libbluray: fix aacs support
+Date: Sun, 22 Feb 2015 04:00:22 +0000
+Message-ID: <6506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6505/commits/798a42a3ee8ae508cb13121170239170c1009b22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6506
 X-GitHub-Login: nathanielbaxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ffmpeg/2.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fixes 3 issues found when trying to play aacs encoded blurays with a player such as vlc, via libbluray.
+- libbluray searches for the BDJ jarfile in an impure location. Added a patch for that.
+- jdk home was not set correctly for BDJ
+- libbluray couldn't find libaacs
 
-diff --git a/pkgs/development/libraries/ffmpeg/2.x.nix b/pkgs/development/libraries/ffmpeg/2.x.nix
-index f3104757fe8b..55747061406c 100644
---- a/pkgs/development/libraries/ffmpeg/2.x.nix
-+++ b/pkgs/development/libraries/ffmpeg/2.x.nix
-@@ -5,12 +5,12 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "2.5.3";
-+  version = "2.5.4";
-   name = "ffmpeg-${version}";
- 
-   src = fetchurl {
-     url = "http://www.ffmpeg.org/releases/${name}.tar.bz2";
--    sha256 = "06j1cgw9h9ya5z8gpcf9v9zik3l4xz7sr4wshj06kznzz5z3sf4x";
-+    sha256 = "11m2hbhdgphjxjp6hk438cxmipqjg5ixbr1kqnn9mbdhq9kc34fc";
-   };
- 
-   subtitleSupport = config.ffmpeg.subtitle or true;
+As withAACS is an optional flag, set to false by default, travis output will not be helpful. Tested with vlc (and bomi) with the command below. If you want to decode commerical bluray's then you need to download a ~/.config/aacs/KEYDB.cfg file. A warning that that decryption may or may not be legal in your country.
+```
+nix-build -E 'with import '<nixpkgs>' {}; vlc.override { libbluray = libbluray.override { withAACS = true; }; }'
+```
+Maintainer: @abbradar
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6506
+base-commit: d15d0bebc3950a2a1494a5b5fbb34b6507d176d8
