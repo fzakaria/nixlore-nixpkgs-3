@@ -1,15 +1,19 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "nathanielbaxter" <nathanielbaxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] new package: teyjus 2.0-b2
-Date: Sun, 22 Feb 2015 01:07:19 +0000
-Message-ID: <6493.c75411168@nixpkgs.nixlore.dev>
-In-Reply-To: <6493@nixpkgs.nixlore.dev>
-References: <6493@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ffmpeg: update 2.5.3 to 2.5.4
+Date: Sun, 22 Feb 2015 01:26:42 +0000
+Message-ID: <6505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6493#issuecomment-75411168
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6505
+X-GitHub-Login: nathanielbaxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done.
+I haven't built all the packages that depend on ffmpeg locally, as it's a lot. Lets see if travis finds anything broken.
+
+maintainer: @Fuuzetsu
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6505
+base-commit: 045013be8922bb25e18a69a50bc30a6ddfd1307d
