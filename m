@@ -1,31 +1,25 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "valeriangalliat" <valeriangalliat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/haproxy: remove broken default 'config'
-Date: Sun, 22 Feb 2015 12:19:53 +0000
-Message-ID: <6512.c75432892@nixpkgs.nixlore.dev>
-In-Reply-To: <6512@nixpkgs.nixlore.dev>
-References: <6512@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Shared libuv in io.js and Node.js
+Date: Sun, 22 Feb 2015 12:33:31 +0000
+Message-ID: <6513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6512#issuecomment-75432892
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6513
+X-GitHub-Login: valeriangalliat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-warning: the following units failed: haproxy.service
+**Fair warning:** I have currently very little experience with Nix. ![I have ngo idea what I'm doing](http://i.kinja-img.com/gawker-media/image/upload/s--4AFOppDu--/c_fit,fl_progressive,q_80,w_320/18ugghs76a5otjpg.jpg).
 
-● haproxy.service - HAProxy
-   Loaded: loaded (/nix/store/nqfgq564lhiqq79as0ajj35p8q3mm551-unit-haproxy.service/haproxy.service)
-   Active: failed (Result: exit-code) since Sun 2015-02-22 13:19:25 CET; 22ms ago
-  Process: 21698 ExecStartPre=/nix/store/d4xbznirb1nyni66lf3c7yh2rvq639cy-haproxy-1.4.25/sbin/haproxy -c -q -f /nix/store/nf290dvw0g56iv1m9f5qhf0jc0p59p5b-haproxy.conf (code=exited, status=1/FAILURE)
+---
 
-Feb 22 13:19:25 mini systemd[1]: Starting HAProxy...
-Feb 22 13:19:25 mini systemd[1]: haproxy.service: control process exited, code=exited status=1
-Feb 22 13:19:25 mini systemd[1]: Failed to start HAProxy.
-Feb 22 13:19:25 mini systemd[1]: Unit haproxy.service entered failed state.
-Feb 22 13:19:25 mini systemd[1]: haproxy.service failed.
-Feb 22 13:19:25 mini haproxy[21698]: [ALERT] 052/131925 (21698) : config : no <listen> line. Nothing to do !
-Feb 22 13:19:25 mini haproxy[21698]: [ALERT] 052/131925 (21698) : Fatal errors found in configuration.
-warning: error(s) occured while switching to the new configuration
-```
+Following #6234, I'm trying to build Node.js and io.js with a shared libuv instead of the one statically included in the source.
+
+I could build both `iojs` and `nodejs` on NixOS with these updated expressions. I also successfully built `iojsPackages.npm` and `nodePackages.npm` and they seem to work properly.
+
+I currently have a `nox-review wip` build running, however I believe it will fail like #6234 since (at least) the `stream-splitter-transform` package is currently broken.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6513
+base-commit: 6e070cb9d90b56c1e4079274a4579c1e5b8d3125
