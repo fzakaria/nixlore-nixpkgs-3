@@ -1,37 +1,33 @@
-From: "Aistis Raulinaitis" <sheganinans@gmail.com>
+From: "valeriangalliat" <valeriangalliat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Ur/Web version bump
-Date: Mon, 23 Feb 2015 10:41:03 +0000
-Message-ID: <6530.patch.9adb387327ca@nixpkgs.nixlore.dev>
-In-Reply-To: <6530@nixpkgs.nixlore.dev>
-References: <6530@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [WIP] Fix naming conflict between Node and io.js packages
+Date: Mon, 23 Feb 2015 10:41:38 +0000
+Message-ID: <6531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6530/commits/9adb387327ca2f4f1650b1e8b3fb769026619e65
-X-GitHub-Login: sheganinans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6531
+X-GitHub-Login: valeriangalliat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/urweb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Reference "issue": https://github.com/NixOS/nixpkgs/pull/6513#issuecomment-75516885
+- Added `prefix` and `binPrefix` parameters to `build-node-package`, defaulting to respectively `node-` and `bin-`. It's backward compatible for `nodePackages`.
+- On `top-level`, `iojsPackages` set them to respectively `iojs-` and `iojs-bin-`. This is not consistent with `nodePackages`, since `bin-` would conflict; shouldn't binary Node packages be prefixed with `bin-node-` instead? This wouldn't be BC though.
+- `node-packages.nix` will "proxy" the `prefix` and `binPrefix` to `build-node-package`, and defines the same default values. Any idea how to avoid repeating the default values here while stile making these parameters optional?
+- About this line:
+  
+  ``` nix
+  if bin == true then binPrefix else if bin == false then prefix else ""
+  ```
+  
+  I just made the prefixes configurable, but I'm curious about the final `else`; I don't know if `bin` is supposed to be ever neither true nor false, but if this can happen, packages will still conflict… maybe this should be enough?
+  
+  ``` nix
+  if bin == true then binPrefix else prefix
+  ```
 
-diff --git a/pkgs/development/compilers/urweb/default.nix b/pkgs/development/compilers/urweb/default.nix
-index e6460b5d509a..71271ee7ed87 100644
---- a/pkgs/development/compilers/urweb/default.nix
-+++ b/pkgs/development/compilers/urweb/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "urweb";
--  version = "20141206";
-+  version = "20150214";
-   name = "${pname}-${version}";
- 
-   src = fetchurl {
-     url = "http://www.impredicative.com/ur/${name}.tgz";
--    sha256 = "077yakksxvdjlmwgc9wlz9jnkr345sikqjchvmxyv0axga5bw4rj";
-+    sha256 = "f7b7587fe72c04f14581ded11588777f7bb61e392634966cc0354e13d69f236d";
-   };
- 
-   buildInputs = [ stdenv.cc file openssl mlton mysql postgresql sqlite ];
+_PR not tested yet, I can try it only tonight but I already wanted to raise some questions about the implementation._
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6531
+base-commit: 6b71d166aa7d7cc303267a83c9b6f4ca1d234d40
