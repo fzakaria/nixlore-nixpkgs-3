@@ -1,15 +1,20 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "nathanielbaxter" <nathanielbaxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add information about git-based pkgs
-Date: Mon, 23 Feb 2015 21:38:45 +0000
-Message-ID: <6539.c75640014@nixpkgs.nixlore.dev>
-In-Reply-To: <6539@nixpkgs.nixlore.dev>
-References: <6539@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Libvirt security updates
+Date: Mon, 23 Feb 2015 21:43:55 +0000
+Message-ID: <6542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6539#issuecomment-75640014
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6542
+X-GitHub-Login: nathanielbaxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor the ideas of `COMMITS_SINCE_RELEASE` seems to be nice and easy to implement. I think we have to provide these things in `nix-prefetch-git`.
+See #6416 
+
+Edit:
+There's a 1.2.9.2 maintenance release that is meant to fix the CVE's listed in the previous PR. Should we push the update to 1.2.12 or use the maintenance release for stable?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6542
+base-commit: c64c2ff25470736036c371822ddc1e0ec95f1128
