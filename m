@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] Fix naming conflict between Node and io.js packages
-Date: Mon, 23 Feb 2015 10:44:22 +0000
-Message-ID: <6531.c75521144@nixpkgs.nixlore.dev>
-In-Reply-To: <6531@nixpkgs.nixlore.dev>
-References: <6531@nixpkgs.nixlore.dev>
+Subject: Re: For HaskellNG, packageConfDir uses $TMP not $TMPDIR
+Date: Mon, 23 Feb 2015 10:47:33 +0000
+Message-ID: <6525.c75521540@nixpkgs.nixlore.dev>
+In-Reply-To: <6525@nixpkgs.nixlore.dev>
+References: <6525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6531#issuecomment-75521144
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6525#issuecomment-75521540
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changing the bin prefix of nodejs breaks backward compatibility with nix-env, doable but not that necessary for now.
+Good catch, thank you! d3dd218 is in `staging`.
