@@ -1,36 +1,26 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "codyopel" <codyopel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/haproxy: remove broken default 'config'
-Date: Mon, 23 Feb 2015 08:36:12 +0000
-Message-ID: <6512.c75505617@nixpkgs.nixlore.dev>
-In-Reply-To: <6512@nixpkgs.nixlore.dev>
-References: <6512@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] remove stdenv.isBSD
+Date: Mon, 23 Feb 2015 09:09:23 +0000
+Message-ID: <6528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6512#issuecomment-75505617
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6528
+X-GitHub-Login: codyopel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Quoting Bjørn Forsman (2015-02-22 13:53:05)
+Darwin is a BSD derived OS, however there are vast differences between Darwin and open source BSDs (e.g. the graphics stack), so adding Darwin to `isBSD` diminishes its usefulness.
 
-> @garbas: And you agree that a default config is "impossible" for HAProxy?
-> 
-> Do you think there is any benefit in configuring haproxy.conf with multiple
-> nixos options, rather than having the user provide the full text contents of
-> that file? I haven't used haproxy before, so I don't know all its "knobs", and
-> whether some parts of it will benefit from nixos options. My first impression
-> is that it is less confusing if we just tell users to provide the plain text
-> config themselves. (That way the upstream documentation can be used directly.)
+Darwin was added to `isBSD` by this commit for Darwin fixes: 3e8344d334d42824ac3061a919ac15b19a1bf21d
 
-there is no default haproxy.
+Adding Darwin to `isBSD` more or less broke the functionality of the following:
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/archivers/zpaq/default.nix
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/archivers/zpaq/zpaqd.nix
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/system/tree/default.nix
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/compilers/chicken/default.nix3
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/libffi/default.nix
 
-what we could do (as we do for other modules) is to provide some nice
-configuration options which would make sure sensible defaults are set. but also
-there should be an option to just specify your own custom config.
-
-whatever you do its fine with me :)
-
-## 
-
-Rok Garbas - http://www.garbas.si
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6528
+base-commit: 9240070334d27f82497d8f3ed48ab733215bd4fd
