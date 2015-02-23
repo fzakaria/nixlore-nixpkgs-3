@@ -1,17 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Altcoins - a new category of applications
-Date: Fri, 20 Feb 2015 01:30:30 +0000
-Message-ID: <5333.c75174773@nixpkgs.nixlore.dev>
-In-Reply-To: <5333@nixpkgs.nixlore.dev>
-References: <5333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] GNOME 3.14
+Date: Mon, 23 Feb 2015 21:02:35 +0000
+Message-ID: <5308.c75630973@nixpkgs.nixlore.dev>
+In-Reply-To: <5308@nixpkgs.nixlore.dev>
+References: <5308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5333#issuecomment-75174773
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5308#issuecomment-75630973
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IN fact, Wikipedia says this in a confused manner: Wiki admits cryptocurrencies are alternatives to physical money, but says altcoins as all digital currencies except BTC.
-
-Well, maybe we can just use digitalCurrency instead of altcoin?
+Sigh, NM regression still not fixed...
