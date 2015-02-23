@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add edbrowse to all packages
-Date: Mon, 23 Feb 2015 16:43:39 +0000
-Message-ID: <6524.merged.1424709819@nixpkgs.nixlore.dev>
-In-Reply-To: <6524@nixpkgs.nixlore.dev>
-References: <6524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/haproxy: remove broken default 'config'
+Date: Mon, 23 Feb 2015 17:03:56 +0000
+Message-ID: <6512.c75584034@nixpkgs.nixlore.dev>
+In-Reply-To: <6512@nixpkgs.nixlore.dev>
+References: <6512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6524
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6512#issuecomment-75584034
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2550304bb62f0d1c51ab4551b190a0e953721cdb.
+Ok. Then I'll merge this PR and cherry-pick to release-14.12.
