@@ -1,38 +1,40 @@
 From: "Michel Kuhlmann" <michel@kuhlmanns.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] qscintilla: update to 2.9
-Date: Mon, 23 Feb 2015 12:35:40 +0000
-Message-ID: <6535.patch.4f2b5c57c634@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] qgis: update from 2.6.1 to 2.8.1
+Date: Mon, 23 Feb 2015 12:35:41 +0000
+Message-ID: <6535.patch.fb26f771c69d@nixpkgs.nixlore.dev>
 In-Reply-To: <6535@nixpkgs.nixlore.dev>
 References: <6535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6535/commits/4f2b5c57c63468deb712ef53c08bd1a7df178f44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6535/commits/fb26f771c69d8a3a6b131d6870d6608af95393eb
 X-GitHub-Login: michelk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/qscintilla/default.nix | 4 ++--
+ pkgs/applications/gis/qgis/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/qscintilla/default.nix b/pkgs/development/libraries/qscintilla/default.nix
-index 8c91db74f957..8c7301e3c407 100644
---- a/pkgs/development/libraries/qscintilla/default.nix
-+++ b/pkgs/development/libraries/qscintilla/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/applications/gis/qgis/default.nix b/pkgs/applications/gis/qgis/default.nix
+index 8e36ec9b168c..f3141a30bf15 100644
+--- a/pkgs/applications/gis/qgis/default.nix
++++ b/pkgs/applications/gis/qgis/default.nix
+@@ -2,7 +2,7 @@
+   pyqt4, qwt, fcgi, pythonPackages, libspatialindex, libspatialite, qscintilla, postgresql, makeWrapper }:
  
  stdenv.mkDerivation rec {
-   pname = "qscintilla";
--  version = "2.8.4";
-+  version = "2.9";
+-  name = "qgis-2.6.1";
++  name = "qgis-2.8.1";
  
-   name = "${pname}-${version}";
+   buildInputs = [ gdal qt4 flex bison proj geos x11 sqlite gsl pyqt4 qwt qscintilla
+     fcgi libspatialindex libspatialite postgresql ] ++
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
  
    src = fetchurl {
-     url = "mirror://sourceforge/pyqt/QScintilla2/QScintilla-${version}/QScintilla-gpl-${version}.tar.gz";
--    sha256 = "03z8mc7wpk0hyza9b45pyf523gdk0qsqaywkprmp6ffc81s2sywv";
-+    sha256 = "d7c32e32582f93779de861006d87467b38b9ebc06e3d0b32e981cb24369fa417";
+     url = "http://qgis.org/downloads/${name}.tar.bz2";
+-    sha256 = "1avw9mnhrcxsdalqr2yhyif1cacl4dsgcpfc31axkv7vj401djnl";
++    sha256 = "19acb74e4e2739238b87bf64f2750e10e366e9d61d070a4b8ca341ce01ca9741";
    };
  
-   buildInputs = [ qt ];
+   postInstall = ''
