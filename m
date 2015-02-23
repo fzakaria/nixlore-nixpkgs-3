@@ -1,39 +1,35 @@
-From: "Michel Kuhlmann" <michel@kuhlmanns.info>
+From: "mdorman" <mdorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gdal: enabling geos
-Date: Mon, 23 Feb 2015 11:36:07 +0000
-Message-ID: <6533.patch.3e87b82fe2eb@nixpkgs.nixlore.dev>
-In-Reply-To: <6533@nixpkgs.nixlore.dev>
-References: <6533@nixpkgs.nixlore.dev>
+Subject: CouchDB service does not start
+Date: Mon, 23 Feb 2015 11:39:51 +0000
+Message-ID: <6534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6533/commits/3e87b82fe2eb1cff82789368952385416b3c83e4
-X-GitHub-Login: michelk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6534
+X-GitHub-Login: mdorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In order to use ogr2ogr for clipping, this options needs to be
-enabled.
----
- pkgs/development/libraries/gdal/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+I have enabled the CouchDB service in NixOS like so:
 
-diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
-index 34b36aacfee3..a59b526fee16 100644
---- a/pkgs/development/libraries/gdal/default.nix
-+++ b/pkgs/development/libraries/gdal/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, composableDerivation, unzip, libjpeg, libtiff, zlib
--, postgresql, mysql, libgeotiff, python, pythonPackages, proj}:
-+, postgresql, mysql, libgeotiff, python, pythonPackages, proj, geos}:
- 
- composableDerivation.composableDerivation {} (fixed: rec {
-   version = "1.11.2";
-@@ -26,6 +26,7 @@ composableDerivation.composableDerivation {} (fixed: rec {
-     "--with-geotiff=${libgeotiff}"
-     "--with-python"               # optional
-     "--with-static-proj4=${proj}" # optional
-+    "--with-geos=${geos}/bin/geos-config"# optional
-   ];
- 
-   meta = {
+/etc/nixos/configuration.nix:
+  services.couchdb.enable = true;
+
+When I reboot my system, the CouchDB service does not start correctly; the pre-start script throws errors:
+
+● couchdb.service - CouchDB Server
+   Loaded: loaded (/nix/store/lp706fcng23pys4h1fa79hlmf60xhbj0-unit-couchdb.service/couchdb.service)
+   Active: failed (Result: exit-code) since Sun 2015-02-22 20:59:39 EST; 9h ago
+  Process: 1530 ExecStartPre=/nix/store/4ldw1jy2f0sqb8yqgqpi8asydkws197q-unit-script/bin/couchdb-pre-start (code=exited, status=1/FAILURE)
+
+Feb 22 20:59:39 aching systemd[1]: Starting CouchDB Server...
+Feb 22 20:59:39 aching couchdb-pre-start[1530]: chown: cannot access ‘/var/run/couchdb/couchdb.uri’: No such file or directory
+Feb 22 20:59:39 aching systemd[1]: couchdb.service: control process exited, code=exited status=1
+Feb 22 20:59:39 aching systemd[1]: Failed to start CouchDB Server.
+Feb 22 20:59:39 aching systemd[1]: Unit couchdb.service entered failed state.
+Feb 22 20:59:39 aching systemd[1]: couchdb.service failed.
+
+My pull request, #6283 should resolve this issue.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/6534
