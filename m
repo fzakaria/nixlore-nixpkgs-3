@@ -1,37 +1,19 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "nathanielbaxter" <nathanielbaxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add information about git-based pkgs
-Date: Tue, 24 Feb 2015 10:11:42 +0000
-Message-ID: <6539.c75730276@nixpkgs.nixlore.dev>
-In-Reply-To: <6539@nixpkgs.nixlore.dev>
-References: <6539@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nvidia_x11: fix xorg glx missing lib regression
+Date: Tue, 24 Feb 2015 10:39:29 +0000
+Message-ID: <6546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6539#issuecomment-75730276
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6546
+X-GitHub-Login: nathanielbaxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm working on changing it.
+77986803a63a95505658e942d5e59d78279f1818 moved some code around in the nvidia build script, which caused it to delete some libs instead of moving them, including libglx which meant that xorg loaded without glx extentions, so RIP vidya games. :)
 
-On 24 February 2015 13:03:31 Eelco Dolstra notifications@github.com wrote:
+Maintainer: @vcunat
 
-> If we're documenting current practice: the most prevalent form of 
-> date-based version in Nixpkgs at the moment is `YYYYMMDD` (i.e. no 
-> interpunction):
-> 
-> ```
-> $ nix-env -qa | grep '201[0-9][0-9][0-9]' | wc -l
-> 207
-> 
-> $ nix-env -qa | grep '201[0-9]-[0-9][0-9]' | wc -l
-> 73
-> 
-> $ nix-env -qa | grep '201[0-9]\.[0-9][0-9]' | wc -l
-> 22
-> ```
-> 
-> ---
-> 
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/pull/6539#issuecomment-75729048
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6546
+base-commit: ee41f35c40e4f9b1727d87f22dff498e32dbbf52
