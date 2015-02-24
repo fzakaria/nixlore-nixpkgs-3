@@ -1,21 +1,30 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Libvirt security updates
-Date: Tue, 24 Feb 2015 16:46:48 +0000
-Message-ID: <6542.c75793717@nixpkgs.nixlore.dev>
-In-Reply-To: <6542@nixpkgs.nixlore.dev>
-References: <6542@nixpkgs.nixlore.dev>
+Subject: Re: `su` causes PAM error: "illegal module type: window=5"
+Date: Tue, 24 Feb 2015 16:52:02 +0000
+Message-ID: <6551.c75794871@nixpkgs.nixlore.dev>
+In-Reply-To: <6551@nixpkgs.nixlore.dev>
+References: <6551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6542#issuecomment-75793717
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6551#issuecomment-75794871
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at the changelog[1] between 1.2.9 and 1.2.12, although it is very long and I couldn't read all, the entries under "new features" are very few. And they don't mention any backwards compatibility issues (in the changelog at least). The other sections in the changelog are "security", "documentation", "improvements", "bug fixes". So, it seems safe enough to go to 1.2.12, IMHO.
+Look what happens when I run this:
 
-But then again, why did they make 1.2.9.2, if 1.2.12 seems so safe? :-)
+```
+# cat /etc/pam.d/* | grep window
+ window=5 usersfile=/etc/users.oath
+ window=5 usersfile=/etc/users.oath
+ window=5 usersfile=/etc/users.oath
+(...)
+```
 
-Btw, for backporting commits, Eelco prefers "cherry-pick -x" (which I completely understand). (I can do that myself, it's just FYI.)
+It seems to have been a typo in the commit. This should probably fix it:
 
-1: http://libvirt.org/news.html
+``` diff
+-              "auth sufficient ${pkgs.oathToolkit}/lib/security/pam_oath.so"} window=5 usersfile=/etc/users.oath
++              "auth sufficient ${pkgs.oathToolkit}/lib/security/pam_oath.so window=5 usersfile=/etc/users.oath"}
+```
