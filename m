@@ -1,15 +1,40 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "desiderius" <desiderius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia_x11: fix xorg glx missing lib regression
-Date: Tue, 24 Feb 2015 12:24:10 +0000
-Message-ID: <6546.c75747114@nixpkgs.nixlore.dev>
-In-Reply-To: <6546@nixpkgs.nixlore.dev>
-References: <6546@nixpkgs.nixlore.dev>
+Subject: python-packages: Sphinx 1.2.3 - pypy 2.4 & 2.5 - ImportError: No module named pkg_resources
+Date: Tue, 24 Feb 2015 13:29:09 +0000
+Message-ID: <6548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6546#issuecomment-75747114
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6548
+X-GitHub-Login: desiderius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GTK stuff wasn't touched by this yet. @edolstra: I guess the default should be gtk2 only with a wrapper to ensure it? I don't feel strongly about this at all, as the nvidia package is quite heavy by itself, so the added single dependency doesn't seem to make much difference.
+The package **pypy2.4-Sphinx-1.2.3** appears to be broken in the stable channel (as well as in the master branch of the repository with pypy 2.5).
+
+My config.nix:
+```
+{
+    packageOverrides = pkgs: with pkgs; {
+        pypySphinxEnv = pkgs.myEnvFun {
+        name = "pypySphinx";
+        buildInputs = [
+            pypy
+            pypyPackages.sphinx
+            ];
+        };
+    };
+}
+```
+$ load-env-pypySphinx
+$ sphinx-quickstart
+```
+Traceback (most recent call last):
+  File "app_main.py", line 75, in run_toplevel
+  File "/nix/store/9c3qjvkgpn34kvvg0zd3g46bjqdnxyb2-pypy2.4-Sphinx-1.2.3/bin/sphinx-quickstart", line 5, in <module>
+from pkg_resources import load_entry_point
+ImportError: No module named pkg_resources
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/6548
