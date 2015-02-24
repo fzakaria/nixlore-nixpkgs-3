@@ -1,19 +1,15 @@
-From: "falsifian" <falsifian@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Build qemu-vm without KVM. Require KVM only for execution of VM.
-Date: Tue, 24 Feb 2015 07:12:45 +0000
-Message-ID: <6498.c75709823@nixpkgs.nixlore.dev>
-In-Reply-To: <6498@nixpkgs.nixlore.dev>
-References: <6498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Mesa updates! 10.2.9 -> 10.4.4
+Date: Tue, 24 Feb 2015 09:21:08 +0000
+Message-ID: <6367.c75723142@nixpkgs.nixlore.dev>
+In-Reply-To: <6367@nixpkgs.nixlore.dev>
+References: <6367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6498#issuecomment-75709823
-X-GitHub-Login: falsifian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6367#issuecomment-75723142
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm confused --- won't qemu_kvm still be built if you try to use this module, since it's used by the startVM script? What does this commit let you build that won't cause qemu_kvm to be built?
-
-Also, it looks like this change would cause two copies of qemu to exist in the store.
-
-I don't think I have the full context here... it would probably be better to page someone who's worked on this file. (Though I'm personally curious to know the context, i.e. why you want the change.)
+I've found through years of nixpkgs work that it doesn't pay off investing much energy into fixing package tests. In most cases I get no reasonable reaction from upstream (I don't count pointless requests for reproducing against latest master as reasonable). Mesa's probably above average in this, but still...
