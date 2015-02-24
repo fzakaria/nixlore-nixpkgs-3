@@ -1,30 +1,29 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "viric" <viric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: `su` causes PAM error: "illegal module type: window=5"
-Date: Tue, 24 Feb 2015 16:52:02 +0000
-Message-ID: <6551.c75794871@nixpkgs.nixlore.dev>
+Date: Tue, 24 Feb 2015 16:53:58 +0000
+Message-ID: <6551.c75795354@nixpkgs.nixlore.dev>
 In-Reply-To: <6551@nixpkgs.nixlore.dev>
 References: <6551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6551#issuecomment-75794871
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6551#issuecomment-75795354
+X-GitHub-Login: viric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Look what happens when I run this:
+Oops! I pushed a fix.
 
-```
-# cat /etc/pam.d/* | grep window
- window=5 usersfile=/etc/users.oath
- window=5 usersfile=/etc/users.oath
- window=5 usersfile=/etc/users.oath
-(...)
-```
+On Tue, Feb 24, 2015 at 08:46:51AM -0800, Ricardo M. Correia wrote:
 
-It seems to have been a typo in the commit. This should probably fix it:
+> BTW, I have **not** set `security.pam.enableOATH = true;` in my config.
+> 
+> ---
+> 
+> Reply to this email directly or view it on GitHub:
+> https://github.com/NixOS/nixpkgs/issues/6551#issuecomment-75793705
 
-``` diff
--              "auth sufficient ${pkgs.oathToolkit}/lib/security/pam_oath.so"} window=5 usersfile=/etc/users.oath
-+              "auth sufficient ${pkgs.oathToolkit}/lib/security/pam_oath.so window=5 usersfile=/etc/users.oath"}
-```
+## 
+
+Escriu-me sempre xifrat / Write always ciphered
+PGP key D4831A8A - https://emailselfdefense.fsf.org/
