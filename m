@@ -1,17 +1,27 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell-cuda cannot find cuda headers.
-Date: Wed, 25 Feb 2015 13:20:59 +0000
-Message-ID: <6562.c75958191@nixpkgs.nixlore.dev>
-In-Reply-To: <6562@nixpkgs.nixlore.dev>
-References: <6562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefox-bin: update to version 36.0; thunderbird-bin: update to version 31.5.0
+Date: Wed, 25 Feb 2015 13:47:27 +0000
+Message-ID: <6563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6562#issuecomment-75958191
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6563
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This error occurs because http://hackage.haskell.org/package/cuda/ doesn't specify a dependency on the these system headers / libraries in its cabal file. As a result, the necessary packages aren't included in the build environment. IMHO, this is a bug that should be fixed upstream.
+[Firefox 36.0](https://www.mozilla.org/en-US/firefox/36.0/releasenotes/)
+- Syncing pinned tiles
+- HTTP/2
+- Uzbek locale
+- -remote option removed
+- No longer accept insecure RC4 ciphers whenever possible
+- Phasing out Certificates with 1024-bit RSA Keys
 
-Anyway, I'll commit a work-around for Nix momentarily.
+Thunderbird 31.5.0
+No release notes yet?
+https://www.mozilla.org/en-US/thunderbird/releases/
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6563
+base-commit: 36d0f367defd885e7bdaf3833758b6fd76c072d4
