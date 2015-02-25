@@ -1,23 +1,17 @@
-From: "ts468" <ts468@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] OracleJDK: use fetchurl instead of requireFile
-Date: Wed, 25 Feb 2015 13:08:17 +0000
-Message-ID: <6557.c75956509@nixpkgs.nixlore.dev>
-In-Reply-To: <6557@nixpkgs.nixlore.dev>
-References: <6557@nixpkgs.nixlore.dev>
+Subject: Re: haskell-cuda cannot find cuda headers.
+Date: Wed, 25 Feb 2015 13:20:59 +0000
+Message-ID: <6562.c75958191@nixpkgs.nixlore.dev>
+In-Reply-To: <6562@nixpkgs.nixlore.dev>
+References: <6562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6557#issuecomment-75956509
-X-GitHub-Login: ts468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6562#issuecomment-75958191
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra, thanks for the hint on curlOpts, I'll change that.
+This error occurs because http://hackage.haskell.org/package/cuda/ doesn't specify a dependency on the these system headers / libraries in its cabal file. As a result, the necessary packages aren't included in the build environment. IMHO, this is a bug that should be fixed upstream.
 
-But before I go ahead and make the changes, I would like to have a decision on the licensing issue and on whether to download OracleJDK automatically, or not.
-
-Of course I would be strongly in favor of it!
-
-In my opinion NixOS would only distribute a build tool, and I don't see a problem in that. At the moment one has to set "allowUnfree=true;", so that the user has to take a conscious decision on whether to use software that requires an EULA.
-It might be worth thinking about a general framework where the user can accept individual licenses, like suggested by @nbp on the mailing list.
-But for now, I would just want to replace "requireFile" with "fetchurl".
+Anyway, I'll commit a work-around for Nix momentarily.
