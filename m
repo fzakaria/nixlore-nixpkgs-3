@@ -1,15 +1,16 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-bin: update to version 36.0; thunderbird-bin: update to version 31.5.0
-Date: Wed, 25 Feb 2015 13:51:50 +0000
-Message-ID: <6563.merged.1424872310@nixpkgs.nixlore.dev>
-In-Reply-To: <6563@nixpkgs.nixlore.dev>
-References: <6563@nixpkgs.nixlore.dev>
+Subject: haskell-ng: use of "lib64" in the generic builder broken
+Date: Wed, 25 Feb 2015 14:08:24 +0000
+Message-ID: <6564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6563
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6564
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c863acb3af748c787de37a49b6c62ab26551ba89.
+The generic builder adds both `lib` and `lib64` into the search path if the latter directory exists. This breaks 64 bit builds, of `cuda`, because the 32 bit variants of the libraries are found first. The least we can do is to specify `lib64` first. To be honest, though, trying to support `lib64` generically is probably a mistake in the first place. Instead, packages that utilitze this rare feature ought to be configured explicitly.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/6564
