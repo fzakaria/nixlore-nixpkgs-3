@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python-packages: update sphinxcontrib
-Date: Wed, 25 Feb 2015 08:29:15 +0000
-Message-ID: <6549.merged.1424852955@nixpkgs.nixlore.dev>
-In-Reply-To: <6549@nixpkgs.nixlore.dev>
-References: <6549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cherrytree: update to 0.35.7
+Date: Wed, 25 Feb 2015 08:55:35 +0000
+Message-ID: <6537.merged.1424854535@nixpkgs.nixlore.dev>
+In-Reply-To: <6537@nixpkgs.nixlore.dev>
+References: <6537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6549
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6537
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6919be40bde965443acc6a39f965f454d5594b63.
+Merged into master as 5db0a40bfa4aefc6468ab69651fb552a2368bde7.
