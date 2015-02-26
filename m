@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddclient module: fix module
-Date: Thu, 26 Feb 2015 16:24:34 +0000
-Message-ID: <6448.c76208900@nixpkgs.nixlore.dev>
-In-Reply-To: <6448@nixpkgs.nixlore.dev>
-References: <6448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/haproxy: remove broken default 'config'
+Date: Thu, 26 Feb 2015 16:29:01 +0000
+Message-ID: <6512.c76209868@nixpkgs.nixlore.dev>
+In-Reply-To: <6512@nixpkgs.nixlore.dev>
+References: <6512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6448#issuecomment-76208900
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6512#issuecomment-76209868
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eduarrrd I was replying to @bjornfor . It's preferable to use foreground processes for systemd exactly for better logging, so it's fine what you did.
+@lethalman: Why not? The current default does not work and causes the service to fail at startup. Isn't it better then to provide an error message at configuration time, telling the user that (s)he needs to configure haproxy?
