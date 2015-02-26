@@ -1,15 +1,15 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Set MAIL to mailspool
-Date: Thu, 26 Feb 2015 16:55:10 +0000
-Message-ID: <6571.c76216394@nixpkgs.nixlore.dev>
-In-Reply-To: <6571@nixpkgs.nixlore.dev>
-References: <6571@nixpkgs.nixlore.dev>
+Subject: Re: backintime: can't choose udev schedule
+Date: Thu, 26 Feb 2015 16:55:36 +0000
+Message-ID: <6572.c76216499@nixpkgs.nixlore.dev>
+In-Reply-To: <6572@nixpkgs.nixlore.dev>
+References: <6572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6571#issuecomment-76216394
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6572#issuecomment-76216499
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The only valid setting with this postfix configuration is /var/spool/mail.
+I believe dynamic udev rules should be added to `/run/udev/rules.d`, or something like that.
