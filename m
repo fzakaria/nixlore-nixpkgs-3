@@ -1,15 +1,29 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "desiderius" <desiderius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: backintime: can't choose udev schedule
-Date: Thu, 26 Feb 2015 16:55:36 +0000
-Message-ID: <6572.c76216499@nixpkgs.nixlore.dev>
-In-Reply-To: <6572@nixpkgs.nixlore.dev>
-References: <6572@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] python-packages: updates for existing packages and new ones
+Date: Thu, 26 Feb 2015 17:09:49 +0000
+Message-ID: <6573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6572#issuecomment-76216499
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6573
+X-GitHub-Login: desiderius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe dynamic udev rules should be added to `/run/udev/rules.d`, or something like that.
+Updates the following packages to the latest version:
+- coverage
+- cov-core
+
+Adds the following packages:
+- elasticsearch
+- elasticsearch-dsl
+- falcon
+- ddt
+- nosexcover
+- pyaml
+- pytest-cov
+- python3-pika
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6573
+base-commit: f91fbe311753854bff7e2e61d0da663ac6d196b4
