@@ -1,51 +1,36 @@
 From: "desiderius" <didier@devroye.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] python-packages: add elasticsearch-1.4.0
-Date: Thu, 26 Feb 2015 17:09:55 +0000
-Message-ID: <6573.patch.94024b4c7d9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] python-packages: update coverage-3.6 to 3.7
+Date: Thu, 26 Feb 2015 17:09:56 +0000
+Message-ID: <6573.patch.486ee6e2523d@nixpkgs.nixlore.dev>
 In-Reply-To: <6573@nixpkgs.nixlore.dev>
 References: <6573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6573/commits/94024b4c7d9f216dff2a8c069c07276f8e1ff17c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6573/commits/486ee6e2523dd0a3bee54ea60e27ee0538740eb4
 X-GitHub-Login: desiderius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 22 ++++++++++++++++++++++
- 1 file changed, 22 insertions(+)
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 76c14eb7c9e6..c57d7f3ba8c6 100644
+index c57d7f3ba8c6..1d18798f4bda 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2550,6 +2550,28 @@ let
+@@ -1766,11 +1766,11 @@ let
    };
  
+   coverage = buildPythonPackage rec {
+-    name = "coverage-3.6";
++    name = "coverage-3.7";
  
-+  elasticsearch = buildPythonPackage (rec {
-+    name = "elasticsearch-1.4.0";
-+
-+    src = pkgs.fetchurl {
-+      url = "https://pypi.python.org/packages/source/e/elasticsearch/${name}.tar.gz";
-+      md5 = "14a758debd2296d923cb6c958db98eba";
-+    };
-+
-+    # Check is disabled because running them destroy the content of the local cluster!
-+    # https://github.com/elasticsearch/elasticsearch-py/tree/master/test_elasticsearch
-+    doCheck = false;
-+
-+    meta = {
-+      description = "Official low-level client for Elasticsearch";
-+
-+      homepage = https://github.com/elasticsearch/elasticsearch-py;
-+
-+      license = stdenv.lib.licenses.asl20;
-+    };
-+  });
-+
-+
-   evdev = buildPythonPackage rec {
-     version = "0.4.6";
-     name = "evdev-${version}";
+     src = pkgs.fetchurl {
+       url = "http://pypi.python.org/packages/source/c/coverage/${name}.tar.gz";
+-      md5 = "67d4e393f4c6a5ffc18605409d2aa1ac";
++      md5 = "c47b36ceb17eaff3ecfab3bcd347d0df";
+     };
+ 
+     meta = {
