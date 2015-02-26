@@ -1,15 +1,15 @@
 From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockapps for windowmaker
-Date: Thu, 26 Feb 2015 09:00:02 +0000
-Message-ID: <6443.c76143299@nixpkgs.nixlore.dev>
-In-Reply-To: <6443@nixpkgs.nixlore.dev>
-References: <6443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add lua package for json module written in C
+Date: Thu, 26 Feb 2015 09:01:58 +0000
+Message-ID: <6412.merged.1424941318@nixpkgs.nixlore.dev>
+In-Reply-To: <6412@nixpkgs.nixlore.dev>
+References: <6412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6443#issuecomment-76143299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6412
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Travis passed, thanks.
+Merged into master as 92bbf0f76ca45b3ee26bc42e02b84cf50d24ca86.
