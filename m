@@ -1,48 +1,49 @@
 From: "desiderius" <didier@devroye.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] python-packages: add pytest-cov-1.8.1
-Date: Thu, 26 Feb 2015 17:09:58 +0000
-Message-ID: <6573.patch.70eb7cf0120e@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] python-packages: add elasticsearch-dsl-0.0.3
+Date: Thu, 26 Feb 2015 17:09:59 +0000
+Message-ID: <6573.patch.a80e6b0eca31@nixpkgs.nixlore.dev>
 In-Reply-To: <6573@nixpkgs.nixlore.dev>
 References: <6573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6573/commits/70eb7cf0120e9ae0b5088277f29581ba6a0500b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6573/commits/a80e6b0eca31a4e52ffe684c39cc0b6fb3c5551b
 X-GitHub-Login: desiderius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+ pkgs/top-level/python-packages.nix | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4e474376f872..6fc91187b8cd 100644
+index 6fc91187b8cd..8f0ab4df11e6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2007,6 +2007,25 @@ let
-     };
-   };
+@@ -2591,6 +2591,26 @@ let
+   });
  
-+  pytestcov = buildPythonPackage (rec {
-+    name = "pytest-cov-1.8.1";
+ 
++  elasticsearchdsl = buildPythonPackage (rec {
++    name = "elasticsearch-dsl-0.0.3";
 +
 +    src = pkgs.fetchurl {
-+      url = "https://pypi.python.org/packages/source/p/pytest-cov/${name}.tar.gz";
-+      md5 = "76c778afa2494088270348be42d759fc";
++      url = "https://pypi.python.org/packages/source/e/elasticsearch-dsl/${name}.tar.gz";
++      md5 = "6cbc9ed7aefb3ef804be4e3b318b2570";
 +    };
 +
-+   buildInputs = with self; [ covCore pytest ];
++    buildInputs = with self; [ covCore dateutil elasticsearch mock pytest pytestcov urllib3 ];
 +
 +    meta = {
-+      description = "py.test plugin for coverage reporting with support for both centralised and distributed testing, including subprocesses and multiprocessing";
++      description = "Python client for Elasticsearch";
 +
-+      homepage = https://github.com/schlamar/pytest-cov;
++      homepage = https://github.com/elasticsearch/elasticsearch-dsl-py;
 +
-+      license = stdenv.lib.licenses.mit;
++      license = stdenv.lib.licenses.asl20;
 +    };
 +  });
 +
-   pytest_xdist = buildPythonPackage rec {
-     name = "pytest-xdist-1.8";
- 
++
+   evdev = buildPythonPackage rec {
+     version = "0.4.6";
+     name = "evdev-${version}";
