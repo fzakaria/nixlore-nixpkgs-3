@@ -1,15 +1,15 @@
-From: "rushmorem" <rushmorem@users.noreply.github.com>
+From: "psibi" <psibi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add cassandra 2.0
-Date: Thu, 26 Feb 2015 10:14:52 +0000
-Message-ID: <6565.c76153220@nixpkgs.nixlore.dev>
-In-Reply-To: <6565@nixpkgs.nixlore.dev>
-References: <6565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] new package: hatt
+Date: Thu, 26 Feb 2015 10:17:57 +0000
+Message-ID: <6569.c76153623@nixpkgs.nixlore.dev>
+In-Reply-To: <6569@nixpkgs.nixlore.dev>
+References: <6569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6565#issuecomment-76153220
-X-GitHub-Login: rushmorem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6569#issuecomment-76153623
+X-GitHub-Login: psibi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How do I keep committing to this pull request without ending up with one more than one commit? I know I can rebase but will I be able to push that change? Sorry, I'm still new at this...
+CC: @peti  Any idea on why this failed in Travis ? Works locally for me in ghc-7.8.4.
