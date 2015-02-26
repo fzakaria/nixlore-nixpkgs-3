@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add cassandra 2.0
-Date: Thu, 26 Feb 2015 10:52:42 +0000
-Message-ID: <6565.c76158343@nixpkgs.nixlore.dev>
-In-Reply-To: <6565@nixpkgs.nixlore.dev>
-References: <6565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] new package: hatt
+Date: Thu, 26 Feb 2015 11:06:27 +0000
+Message-ID: <6569.c76160127@nixpkgs.nixlore.dev>
+In-Reply-To: <6569@nixpkgs.nixlore.dev>
+References: <6569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6565#issuecomment-76158343
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6569#issuecomment-76160127
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built locally, thanks.
+Everything is in `pkgs/development/haskell-modules/hackage-packages.nix`. See the "A Journey into the Haskell NG infrastructure" postings in https://github.com/NixOS/nixpkgs/issues/4941 for further details.
