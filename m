@@ -1,24 +1,22 @@
-From: "devhell" <devhell@users.noreply.github.com>
+From: "KaiSforza" <KaiSforza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: profile-sync-daemon: New version available and useOverlayFS?
-Date: Thu, 26 Feb 2015 19:13:37 +0000
-Message-ID: <6576@nixpkgs.nixlore.dev>
+Subject: Ruby-1.9.3 and bundler install issues
+Date: Thu, 26 Feb 2015 20:11:07 +0000
+Message-ID: <6577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6576
-X-GitHub-Login: devhell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6577
+X-GitHub-Login: KaiSforza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hereby pinging @prikhi,
+So I was working on installing ruby for a development environment, and it requires ruby 1.9.x, which is fine because nixos has a 1.9.3 version available to install. However, this comes with an issue.
 
-While searching for my original issue (which was finding the `clean` option for `psd`; which was implemented in a later version than we are shipping) I stumbled upon the following:
+The `ruby-1.9.3-p547` package works fine, contains `bin/ruby` as expected. But as soon as I ran `nix-env -u` to upgrade, things got weird.
 
-I've noticed that there is an oddity with the github page for profile-sync-daemon. Specifically the [README.md](https://github.com/graysky2/profile-sync-daemon/blob/master/README.md) mentions that we supposedly have `useOverlayFS = true/false`, however, I was not able to find that to be the case.
+There's another package, `ruby-1.9.3-p547-bundler-1.7.9`. Now in nix package specifications, this is the same package as `ruby-1.9.3-p547`, just with a different version number. The `bundler` part of this package _needs_ to be specified before the version number 1.9.3, or `ruby-$VERSION` needs to become `ruby$VERSION`.
 
-Also, it seems that the author has implemented some NixOS specific modifications in the meantime.
-
-Thanks!
+Correct me if I'm wrong, but those are the two real solutions for this issue here...
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/6576
+GitHub: https://github.com/NixOS/nixpkgs/issues/6577
