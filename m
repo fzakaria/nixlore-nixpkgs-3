@@ -1,31 +1,33 @@
-From: "Thomas Strobel" <ts468@cam.ac.uk>
+From: "fmap" <fmap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix: Build Xen only for x86_64 Linux platforms.
-Date: Fri, 27 Feb 2015 07:14:16 +0000
-Message-ID: <6583.patch.6ad73af7a2cc@nixpkgs.nixlore.dev>
-In-Reply-To: <6583@nixpkgs.nixlore.dev>
-References: <6583@nixpkgs.nixlore.dev>
+Subject: haskell-ng: 'amazonkaEnv' is broken
+Date: Fri, 27 Feb 2015 08:24:55 +0000
+Message-ID: <6584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6583/commits/6ad73af7a2cc9af294012b7acf4b9b518067dd29
-X-GitHub-Login: ts468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6584
+X-GitHub-Login: fmap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/xen/generic.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Given this minimal arrangement:
 
-diff --git a/pkgs/applications/virtualization/xen/generic.nix b/pkgs/applications/virtualization/xen/generic.nix
-index c90f6609973d..711fd505efa4 100644
---- a/pkgs/applications/virtualization/xen/generic.nix
-+++ b/pkgs/applications/virtualization/xen/generic.nix
-@@ -199,7 +199,7 @@ stdenv.mkDerivation {
-   meta = {
-     homepage = http://www.xen.org/;
-     description = "Xen hypervisor and management tools for Dom0";
--    platforms = [ "i686-linux" "x86_64-linux" ];
-+    platforms = [ "x86_64-linux" ];
-     maintainers = with stdenv.lib.maintainers; [ eelco tstrobel ];
-   };
- }
+https://gist.github.com/fmap/f8bdc0c731cf9b45763a
+
+`nix-shell` fails citing a collision:
+
+```
+% nix-shell 
+these derivations will be built:
+  /nix/store/b1wy90qsbl77y6679fq69w9c90l2xzv5-ghc-7.8.4.drv
+building path(s) ‘/nix/store/hbx5wsd7cghkycfrawc88sbmkx4b9xz8-ghc-7.8.4’
+collision between `/nix/store/d2hs4w7hhf7kj9c61q78w8b0z73zm5f1-ghc-7.8.4/lib/ghc-7.8.4/directory-1.2.1.0/libHSdirectory-1.2.1.0-ghc7.8.4.so' and `/nix/store/vir49a9c5znyq42nw27nqsfs84vmbcr0-haskell-directory-1.2.1.0/lib/ghc-7.8.4/directory-1.2.1.0/libHSdirectory-1.2.1.0-ghc7.8.4.so' at /nix/store/9z6d76pz8rr7gci2n3igh5dqi7ac5xqj-builder.pl line 72.
+builder for ‘/nix/store/b1wy90qsbl77y6679fq69w9c90l2xzv5-ghc-7.8.4.drv’ failed with exit code 2
+error: build of ‘/nix/store/b1wy90qsbl77y6679fq69w9c90l2xzv5-ghc-7.8.4.drv’ failed
+/run/current-system/sw/bin/nix-shell: failed to build all dependencies
+```
+
+Cc: @peti @shlevy
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/6584
