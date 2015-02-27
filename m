@@ -1,15 +1,15 @@
-From: "ts468" <ts468@users.noreply.github.com>
+From: "pikajude" <pikajude@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add 'host' input parameter to nixos modules and nixpkgs
-Date: Fri, 27 Feb 2015 15:36:23 +0000
-Message-ID: <6497.closed.1425051383@nixpkgs.nixlore.dev>
-In-Reply-To: <6497@nixpkgs.nixlore.dev>
-References: <6497@nixpkgs.nixlore.dev>
+Subject: Re: gawk segfault
+Date: Fri, 27 Feb 2015 17:38:06 +0000
+Message-ID: <6554.c76437583@nixpkgs.nixlore.dev>
+In-Reply-To: <6554@nixpkgs.nixlore.dev>
+References: <6554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6497
-X-GitHub-Login: ts468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6554#issuecomment-76437583
+X-GitHub-Login: pikajude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This prevents installation of any package on all Darwin systems that use 10.10.
