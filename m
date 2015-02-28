@@ -1,15 +1,15 @@
-From: "tel" <tel@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell library system-fileio tests fail
-Date: Sat, 28 Feb 2015 17:14:36 +0000
-Message-ID: <6144.c76535145@nixpkgs.nixlore.dev>
-In-Reply-To: <6144@nixpkgs.nixlore.dev>
-References: <6144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add package: khard
+Date: Sat, 28 Feb 2015 17:20:00 +0000
+Message-ID: <6314.c76535401@nixpkgs.nixlore.dev>
+In-Reply-To: <6314@nixpkgs.nixlore.dev>
+References: <6314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6144#issuecomment-76535145
-X-GitHub-Login: tel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6314#issuecomment-76535401
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I've been just sitting on it since then. It seems like a Mac+Unicode kind of thing.
+Can someone tell me what went wrong here and how to fix the bug?
