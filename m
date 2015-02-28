@@ -1,33 +1,15 @@
-From: "Bob van der Linden" <bobvanderlinden@gmail.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lirc: fix python reference in build tools
-Date: Sat, 28 Feb 2015 17:02:08 +0000
-Message-ID: <6608.patch.186348f83127@nixpkgs.nixlore.dev>
-In-Reply-To: <6608@nixpkgs.nixlore.dev>
-References: <6608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fluxbox: update to 1.3.7
+Date: Sat, 28 Feb 2015 17:02:16 +0000
+Message-ID: <6604.merged.1425142936@nixpkgs.nixlore.dev>
+In-Reply-To: <6604@nixpkgs.nixlore.dev>
+References: <6604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6608/commits/186348f83127c6db3abab2ab70dcd0a1de3002ef
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6604
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/lirc/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/development/libraries/lirc/default.nix b/pkgs/development/libraries/lirc/default.nix
-index b9b810ca92c0..d84e0219294d 100644
---- a/pkgs/development/libraries/lirc/default.nix
-+++ b/pkgs/development/libraries/lirc/default.nix
-@@ -8,6 +8,10 @@ stdenv.mkDerivation rec {
-     sha256 = "011nwpxm5d12rsapljg3pjf9pgb0j8ngmc3zg69q4kv61hkx2zim";
-   };
- 
-+  patchPhase = ''
-+    sed -e 's|^#!/usr/bin/env python3$|#!${python3}/bin/python3|g' -i tools/*.py
-+  '';
-+
-   preBuild = "patchShebangs .";
- 
-   buildInputs = [ alsaLib help2man pkgconfig x11 python3 ];
+Merged into master as e3c2b4ecbfd97bee5b749fadea3bc3b25fbfcfdb.
