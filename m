@@ -1,16 +1,15 @@
-From: "gcerar" <gcerar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Adding mount options for swap
-Date: Sat, 28 Feb 2015 12:00:33 +0000
-Message-ID: <6603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg: refactor to generic
+Date: Sat, 28 Feb 2015 12:18:34 +0000
+Message-ID: <6602.c76523825@nixpkgs.nixlore.dev>
+In-Reply-To: <6602@nixpkgs.nixlore.dev>
+References: <6602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6603
-X-GitHub-Login: gcerar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6602#issuecomment-76523825
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is it possible to implement mount options for swap partition? This feature could be useful for machines with SSD only drive(s). User could change to `defaults,discard` options for automatic trimming. [Man pages](http://man7.org/linux/man-pages/man8/swapon.8.html) of this feature.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/6603
+Ah, I forgot you use that `null`-style switching. It's probably not much worth investing time into detailing the deps more.
