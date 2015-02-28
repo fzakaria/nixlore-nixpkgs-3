@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg: refactor to generic
-Date: Sat, 28 Feb 2015 12:18:34 +0000
-Message-ID: <6602.c76523825@nixpkgs.nixlore.dev>
-In-Reply-To: <6602@nixpkgs.nixlore.dev>
-References: <6602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fluxbox: update to 1.3.7
+Date: Sat, 28 Feb 2015 14:08:48 +0000
+Message-ID: <6604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6602#issuecomment-76523825
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6604
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, I forgot you use that `null`-style switching. It's probably not much worth investing time into detailing the deps more.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6604
+base-commit: 4129886f2e0c2551f8f44c2ce72649621f53c3fc
