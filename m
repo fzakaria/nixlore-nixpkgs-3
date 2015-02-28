@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "4z3" <4z3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Any chances to reduce verbosity of `nixos-rebuild switch`?
-Date: Sat, 28 Feb 2015 07:26:22 +0000
-Message-ID: <6592.closed.1425108382@nixpkgs.nixlore.dev>
-In-Reply-To: <6592@nixpkgs.nixlore.dev>
-References: <6592@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] urlwatch: update to version 1.18
+Date: Sat, 28 Feb 2015 07:55:03 +0000
+Message-ID: <6599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6592
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6599
+X-GitHub-Login: 4z3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+SSIA
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6599
+base-commit: bd81885f706dae5cdeb8c03845fa43d8b74fa57c
