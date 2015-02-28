@@ -1,16 +1,15 @@
 From: "joelmo" <joelmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pygtk: cannot import gtk
-Date: Sat, 28 Feb 2015 14:51:41 +0000
-Message-ID: <6607@nixpkgs.nixlore.dev>
+Subject: Re: Adding mount options for swap
+Date: Sat, 28 Feb 2015 14:59:13 +0000
+Message-ID: <6603.c76529288@nixpkgs.nixlore.dev>
+In-Reply-To: <6603@nixpkgs.nixlore.dev>
+References: <6603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6603#issuecomment-76529288
 X-GitHub-Login: joelmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a python script that requires gtk, I installed pygtk but, the gtk module isn't directly available, instead it's put under a directory gtk-2.0 in site-packages, should the gtk directory there be moved outside, and then link gtk-2.0/gtk to site-packages?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/6607
+I think this is what you want https://github.com/NixOS/nixos/blob/master/modules/tasks/filesystems.nix#L43
