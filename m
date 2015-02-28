@@ -1,15 +1,15 @@
 From: "joelmo" <joelmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Adding mount options for swap
-Date: Sat, 28 Feb 2015 14:59:13 +0000
-Message-ID: <6603.c76529288@nixpkgs.nixlore.dev>
-In-Reply-To: <6603@nixpkgs.nixlore.dev>
-References: <6603@nixpkgs.nixlore.dev>
+Subject: Re: pygtk: cannot import gtk
+Date: Sat, 28 Feb 2015 15:46:43 +0000
+Message-ID: <6607.c76531156@nixpkgs.nixlore.dev>
+In-Reply-To: <6607@nixpkgs.nixlore.dev>
+References: <6607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6603#issuecomment-76529288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6607#issuecomment-76531156
 X-GitHub-Login: joelmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this is what you want https://github.com/NixOS/nixos/blob/master/modules/tasks/filesystems.nix#L43
+In ubuntu it was availible so you can do `import gtk`, otherwise it's availible if I call `pygtk.require('2.0')`
