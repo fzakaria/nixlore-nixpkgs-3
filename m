@@ -1,33 +1,15 @@
-From: "Aistis Raulinaitis" <sheganinans@gmail.com>
+From: "sheganinans" <sheganinans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] purescript version bump
-Date: Sun, 01 Mar 2015 22:21:34 +0000
-Message-ID: <6620.patch.46b4a38a5250@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] Merge branch 'master' of http://github.com/NixOS/nixpkgs
+Date: Sun, 01 Mar 2015 22:21:35 +0000
+Message-ID: <6620.patch.6a0d7b3a0902@nixpkgs.nixlore.dev>
 In-Reply-To: <6620@nixpkgs.nixlore.dev>
 References: <6620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6620/commits/46b4a38a52509838757fa8937951575457e77ffa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6620/commits/6a0d7b3a09026d2be66aac56945fa3ff00d777cb
 X-GitHub-Login: sheganinans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/haskell/purescript/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/haskell/purescript/default.nix b/pkgs/development/libraries/haskell/purescript/default.nix
-index fd6fe516de79..ec3e3f8052d9 100644
---- a/pkgs/development/libraries/haskell/purescript/default.nix
-+++ b/pkgs/development/libraries/haskell/purescript/default.nix
-@@ -7,8 +7,8 @@
- 
- cabal.mkDerivation (self: {
-   pname = "purescript";
--  version = "0.6.3";
--  sha256 = "0hd6aslsfw2jd06wyfzi1kr86vfj91ywvgl9rv9cyawzczk7l7v4";
-+  version = "0.6.8";
-+  sha256 = "02bcy8qfcsaxz0ygcajskj9dmpyl291vgvjp0jlrjsfcv8ym4izl";
-   isLibrary = true;
-   isExecutable = true;
-   buildDepends = [
+[nixlore: commit 6a0d7b3a09026d2be66aac56945fa3ff00d777cb is a merge and has no patch of its own.]
