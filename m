@@ -1,15 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "nckx" <nckx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add package: scim
-Date: Sun, 01 Mar 2015 13:42:15 +0000
-Message-ID: <6615.c76597178@nixpkgs.nixlore.dev>
-In-Reply-To: <6615@nixpkgs.nixlore.dev>
-References: <6615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] VirtualBox 4.3.22 version bump
+Date: Sun, 01 Mar 2015 13:44:38 +0000
+Message-ID: <6560.c76597257@nixpkgs.nixlore.dev>
+In-Reply-To: <6560@nixpkgs.nixlore.dev>
+References: <6560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6615#issuecomment-76597178
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6560#issuecomment-76597257
+X-GitHub-Login: nckx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you guys want me to, I can move the package definition to another subdir... I'm not sure whether it fits in `applications/misc`  ... maybe `applications/office` would fit better?
+@auntieNeo: just bumping the version won't work. The Guest Additions have changed in a way that breaks the NixOS module.
+
+Soon.
