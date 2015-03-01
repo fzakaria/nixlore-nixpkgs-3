@@ -1,15 +1,25 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lirc: upgraded to 0.9.2a
-Date: Sun, 01 Mar 2015 16:11:20 +0000
-Message-ID: <6608.c76604813@nixpkgs.nixlore.dev>
-In-Reply-To: <6608@nixpkgs.nixlore.dev>
-References: <6608@nixpkgs.nixlore.dev>
+Subject: Docker: fails because no /var/run/docker.sock
+Date: Sun, 01 Mar 2015 16:18:49 +0000
+Message-ID: <6616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6608#issuecomment-76604813
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6616
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, not sure what is going on. Not sure what's up with my setup, but it with the latest fix it should work with or without chroot. It works here either way. Travis seems to be failing on a different (unrelated?) packages. Could you give it a try?
+I'm not sure about this one:
+
+``` bash
+$ nix-env -iA nixpkgs.docker
+installing ‘docker-1.4.1’
+building path(s) ‘/nix/store/bcrdv9sqsby0x3y4z2m5dp5y3yhhwz1z-user-environment’
+created 147 symlinks in user environment
+$ docker pull diet/docker-chromium
+FATA[0000] Post http:///var/run/docker.sock/v1.16/images/create?fromImage=diet%2Fdocker-chromium%3Alatest: dial unix /var/run/docker.sock: no such file or directory
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/6616
