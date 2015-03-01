@@ -1,25 +1,20 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Docker: fails because no /var/run/docker.sock
-Date: Sun, 01 Mar 2015 16:18:49 +0000
-Message-ID: <6616@nixpkgs.nixlore.dev>
+Subject: Resume from Hibernation Fails
+Date: Sun, 01 Mar 2015 17:53:34 +0000
+Message-ID: <6617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6616
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6617
+X-GitHub-Login: cillianderoiste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure about this one:
+I haven't been able to resume from hibernation since 3bcd3ed01 and 448c6fc317 (I tried setting the resumeDevice to /dev/sdb3 and leaving it empty). Reverting these commits and using the device major and minor numbers works for me. It would be great to restore the option to specify the resumeDevice by major and minor numbers and also to support specifying the device by path. 
 
-``` bash
-$ nix-env -iA nixpkgs.docker
-installing ‘docker-1.4.1’
-building path(s) ‘/nix/store/bcrdv9sqsby0x3y4z2m5dp5y3yhhwz1z-user-environment’
-created 147 symlinks in user environment
-$ docker pull diet/docker-chromium
-FATA[0000] Post http:///var/run/docker.sock/v1.16/images/create?fromImage=diet%2Fdocker-chromium%3Alatest: dial unix /var/run/docker.sock: no such file or directory
-```
+@abbradar have you got some thought on this?
+
+Related to #5219 #4995
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/6616
+GitHub: https://github.com/NixOS/nixpkgs/issues/6617
