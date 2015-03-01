@@ -1,17 +1,15 @@
-From: "giogadi" <giogadi@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot update nixpkgs channel
-Date: Sat, 28 Feb 2015 23:10:11 +0000
-Message-ID: <3379.c76555852@nixpkgs.nixlore.dev>
-In-Reply-To: <3379@nixpkgs.nixlore.dev>
-References: <3379@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs.haskellPackages.systemFileio does not build on OS X 10.9
+Date: Sun, 01 Mar 2015 19:37:07 +0000
+Message-ID: <3540.c76626027@nixpkgs.nixlore.dev>
+In-Reply-To: <3540@nixpkgs.nixlore.dev>
+References: <3540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3379#issuecomment-76555852
-X-GitHub-Login: giogadi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3540#issuecomment-76626027
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm trying to install nix on Ubuntu 12.04. There was an issue with libstdc++ on nix-1.8, so I went back and tried nix-1.7, and now I get this issue. I suspect I'm having the opposite problem: nix-1.7 is trying to use http, but the channel requires https.
-
-Is there a way around this?
+It would be great to address this issue _upstream_.
