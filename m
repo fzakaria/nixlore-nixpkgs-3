@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "jcf" <jcf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] replace use of `which` with `command -v` in i3 scripts
-Date: Sun, 01 Mar 2015 19:36:02 +0000
-Message-ID: <6363.merged.1425238562@nixpkgs.nixlore.dev>
-In-Reply-To: <6363@nixpkgs.nixlore.dev>
-References: <6363@nixpkgs.nixlore.dev>
+Subject: Re: gawk segfault
+Date: Sun, 01 Mar 2015 19:41:48 +0000
+Message-ID: <6554.c76626280@nixpkgs.nixlore.dev>
+In-Reply-To: <6554@nixpkgs.nixlore.dev>
+References: <6554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6363
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6554#issuecomment-76626280
+X-GitHub-Login: jcf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d8a586427bf04e819b5dae4c49daa5da5f03fd6a.
+@joelteon is there a workaround I can use until this is fixed?
