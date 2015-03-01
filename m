@@ -1,85 +1,99 @@
 From: "Arseniy Seroka" <ars.seroka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] slurm: add pkg
-Date: Sun, 01 Mar 2015 01:17:37 +0000
-Message-ID: <6611.patch.7ce77b57527c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] munge: add service
+Date: Sun, 01 Mar 2015 01:17:38 +0000
+Message-ID: <6611.patch.69e59e99629c@nixpkgs.nixlore.dev>
 In-Reply-To: <6611@nixpkgs.nixlore.dev>
 References: <6611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6611/commits/7ce77b57527ce3d7ce5bddcaede76547401c8421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6611/commits/69e59e99629c3ddf6d0b1070e80662e95e663cf9
 X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix            |  1 +
- pkgs/servers/computing/slurm/default.nix | 33 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 ++
- 3 files changed, 36 insertions(+)
- create mode 100644 pkgs/servers/computing/slurm/default.nix
+ nixos/modules/module-list.nix             |  1 +
+ nixos/modules/services/security/munge.nix | 61 +++++++++++++++++++++++
+ 2 files changed, 62 insertions(+)
+ create mode 100644 nixos/modules/services/security/munge.nix
 
 diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index c41ae69c1ace..c94c07e4130a 100644
+index c94c07e4130a..87dd91971e48 100644
 --- a/nixos/modules/module-list.nix
 +++ b/nixos/modules/module-list.nix
-@@ -108,6 +108,7 @@
-   ./services/cluster/panamax.nix
-   ./services/computing/torque/server.nix
-   ./services/computing/torque/mom.nix
-+  ./services/computing/slurm/slurm.nix
-   ./services/continuous-integration/jenkins/default.nix
-   ./services/continuous-integration/jenkins/slave.nix
-   ./services/databases/4store-endpoint.nix
-diff --git a/pkgs/servers/computing/slurm/default.nix b/pkgs/servers/computing/slurm/default.nix
+@@ -326,6 +326,7 @@
+   ./services/security/fprot.nix
+   ./services/security/frandom.nix
+   ./services/security/haveged.nix
++  ./services/security/munge.nix
+   ./services/security/torify.nix
+   ./services/security/tor.nix
+   ./services/security/torsocks.nix
+diff --git a/nixos/modules/services/security/munge.nix b/nixos/modules/services/security/munge.nix
 new file mode 100644
-index 000000000000..74701dc6dbe4
+index 000000000000..919c2c2b0e15
 --- /dev/null
-+++ b/pkgs/servers/computing/slurm/default.nix
-@@ -0,0 +1,33 @@
-+{ stdenv, fetchurl, python, munge, perl, pam, openssl, mysql }:
++++ b/nixos/modules/services/security/munge.nix
+@@ -0,0 +1,61 @@
++{ config, lib, pkgs, ... }:
 +
-+#TODO: add sview support based on gtk2
++with lib;
 +
-+stdenv.mkDerivation rec {
-+  name = "slurm-llnl-${version}";
-+  version = "14.11.4";
++let
 +
-+  src = fetchurl {
-+    url = "http://www.schedmd.com/download/latest/slurm-${version}.tar.bz2";
-+    sha256 = "1w454j92j2fnh7xmg63275qcszq8ywiq51sm2rpyf175jrxv6ina";
++  cfg = config.services.munge;
++
++in
++
++{
++
++  ###### interface
++
++  options = {
++
++    services.munge = {
++      enable = mkEnableOption "munge service";
++
++      password = mkOption {
++        default = "/etc/munge/munge.key";
++        type = types.string;
++        description = ''
++          The path to a daemon's secret key.
++        '';
++      };
++
++    };
++
 +  };
 +
-+  buildInputs = [ python munge perl pam openssl mysql ];
++  ###### implementation
 +
-+  configureFlags = ''
-+    --with-munge=${munge}
-+    --with-ssl=${openssl}
-+  '';
++  config = mkIf cfg.enable {
 +
-+  preConfigure = ''
-+    substituteInPlace ./doc/html/shtml2html.py --replace "/usr/bin/env python" "${python.interpreter}"
-+    substituteInPlace ./doc/man/man2html.py --replace "/usr/bin/env python" "${python.interpreter}"
-+  '';
++    environment.systemPackages = [ pkgs.munge ];
 +
-+  meta = with stdenv.lib; {
-+    homepage = http://www.schedmd.com/;
-+    description = "Simple Linux Utility for Resource Management";
-+    platforms = platforms.linux;
-+    license = licenses.gpl2;
-+    maintainers = [ maintainers.jagajaga ];
++    systemd.services.munged = { 
++      wantedBy = [ "multi-user.target" ];
++      after = [ "network.target" ];
++
++      path = [ pkgs.munge pkgs.coreutils ];
++
++      preStart = ''
++        chmod 0700 ${cfg.password}
++        mkdir -p /var/lib/munge -m 0711
++        mkdir -p /var/log/munge -m 0700
++        mkdir -p /run/munge -m 0755
++      '';
++
++      serviceConfig = {
++        ExecStart = "${pkgs.munge}/bin/munged --syslog --key-file ${cfg.password}";
++        PIDFile = "/run/munge/munged.pid";
++        ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
++      };
++
++    };
++
 +  };
++
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4d813cb2618c..02e965b70333 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8340,6 +8340,8 @@ let
-   thttpd = callPackage ../servers/http/thttpd { };
- 
-   storm = callPackage ../servers/computing/storm { };
-+  
-+  slurm-llnl = callPackage ../servers/computing/slurm { };
- 
-   tomcat5 = callPackage ../servers/http/tomcat/5.0.nix { };
- 
