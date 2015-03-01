@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Installing meld and leafpad results in conflicts
-Date: Sun, 01 Mar 2015 11:56:21 +0000
-Message-ID: <6595.c76593660@nixpkgs.nixlore.dev>
-In-Reply-To: <6595@nixpkgs.nixlore.dev>
-References: <6595@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bind: 9.9.5-W1 -> 9.10.2 + added rndc key
+Date: Sun, 01 Mar 2015 11:57:52 +0000
+Message-ID: <6613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6595#issuecomment-76593660
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6613
+X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have to fix the glib setup hook to use that simple mv instead of relying on the makefile.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6613
+base-commit: d8a586427bf04e819b5dae4c49daa5da5f03fd6a
