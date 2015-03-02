@@ -1,58 +1,51 @@
-From: "William A. Kennington III" <william@wkennington.com>
+From: =?utf-8?q?Llu=C3=ADs_Batlle_i_Rossell?= <viric@viric.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] kernel: 3.14.28 -> 3.14.29
-Date: Mon, 02 Mar 2015 08:18:30 +0000
-Message-ID: <6626.patch.b7393c939dc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] Updating megatools to 1.9.94.
+Date: Mon, 02 Mar 2015 08:18:31 +0000
+Message-ID: <6626.patch.87c637ae156e@nixpkgs.nixlore.dev>
 In-Reply-To: <6626@nixpkgs.nixlore.dev>
 References: <6626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6626/commits/b7393c939dc1444c593dfad43d0f702c24bd9303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6626/commits/87c637ae156e456ae97e96e6839fd984b10b82b2
 X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2c02b7caff97c8fee6fea07ca64d06bafae8a005)
----
- pkgs/os-specific/linux/kernel/linux-3.14.nix | 4 ++--
- pkgs/os-specific/linux/kernel/patches.nix    | 6 +++---
- 2 files changed, 5 insertions(+), 5 deletions(-)
+Fixing the glib network part splice, which wasn't working.
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-3.14.nix b/pkgs/os-specific/linux/kernel/linux-3.14.nix
-index 7d4c741193f9..b4fd4eeefbc6 100644
---- a/pkgs/os-specific/linux/kernel/linux-3.14.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-3.14.nix
-@@ -1,13 +1,13 @@
- { stdenv, fetchurl, ... } @ args:
+(cherry picked from commit 8aaac406bf294e1c3ed76fb67037a88428d7d981)
+---
+ pkgs/tools/networking/megatools/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/networking/megatools/default.nix b/pkgs/tools/networking/megatools/default.nix
+index 2fa8ca33e86b..10a951f84fc1 100644
+--- a/pkgs/tools/networking/megatools/default.nix
++++ b/pkgs/tools/networking/megatools/default.nix
+@@ -3,20 +3,21 @@
  
- import ./generic.nix (args // rec {
--  version = "3.14.27";
-+  version = "3.14.29";
-   # Remember to update grsecurity!
-   extraMeta.branch = "3.14";
+ stdenv.mkDerivation rec {
+   name = "megatools-${version}";
+-  version = "1.9.93";
++  version = "1.9.94";
  
    src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v3.x/linux-${version}.tar.xz";
--    sha256 = "09fxykm280zy3jq2zak6qiglsgv4756ryqwmx23hl014rk8bzszn";
-+    sha256 = "0hklzp0bv7f1pbhwgi84k2iqv9lb2aai1jgxzdrzilp6sz9z8f5v";
+     url = "http://megatools.megous.com/builds/${name}.tar.gz";
+-    sha256 = "0xm57pgjvfifq1j5lyvrcs6x0vxhqzr399s7paj4g7nspj0dbll9";
++    sha256 = "1kms0k652sszcbzmx5nmz07gc8zbqqiskh8hvmvf6xaga7y3lgrx";
    };
  
-   features.iwlwifi = true;
-diff --git a/pkgs/os-specific/linux/kernel/patches.nix b/pkgs/os-specific/linux/kernel/patches.nix
-index 848f1f199265..903c72f57474 100644
---- a/pkgs/os-specific/linux/kernel/patches.nix
-+++ b/pkgs/os-specific/linux/kernel/patches.nix
-@@ -60,10 +60,10 @@ rec {
-   };
+-  buildInputs = [ pkgconfig glib fuse curl makeWrapper ];
++  buildInputs = [ pkgconfig glib fuse curl makeWrapper
++      gsettings_desktop_schemas ];
  
-   grsecurity_stable = grsecPatch
--    { kversion  = "3.14.27";
--      revision  = "201412170659";
-+    { kversion  = "3.14.29";
-+      revision  = "201501182217";
-       branch    = "stable";
--      sha256    = "0a6zyq1wvpkny7bwvjqqpvn9i87cidpjld7cn04wd1n0w1h4zyb3";
-+      sha256    = "1g3ijwrclcli2hxv3f9yhvcxcxzs5mmzsw3632zq4pd9vcmsn8iz";
-     };
+   postInstall = ''
+     for i in $(find $out/bin/ -type f); do
+       wrapProgram "$i" \
+             --prefix GIO_EXTRA_MODULES : "${glib_networking}/lib/gio/modules" \
+-            --prefix XDG_DATA_DIRS : "${gsettings_desktop_schemas}/share"
++            --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH"
+     done
+   '';
  
-   grsecurity_unstable = grsecPatch
