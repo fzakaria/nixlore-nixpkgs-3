@@ -1,17 +1,19 @@
-From: "woehr" <woehr@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Upgrade Rust compiler
-Date: Mon, 02 Mar 2015 17:19:36 +0000
-Message-ID: <6623.c76755267@nixpkgs.nixlore.dev>
-In-Reply-To: <6623@nixpkgs.nixlore.dev>
-References: <6623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: grsec-lock service fixes
+Date: Mon, 02 Mar 2015 17:46:33 +0000
+Message-ID: <6624.c76760814@nixpkgs.nixlore.dev>
+In-Reply-To: <6624@nixpkgs.nixlore.dev>
+References: <6624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6623#issuecomment-76755267
-X-GitHub-Login: woehr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6624#issuecomment-76760814
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has a single commit now. Everything built successfully on my x86 vm last night too.
+@lethalman a typo, sorry. I originally used ConditionPathExists, but changed to IsReadWrite before submitting the PR and somehow lost the "Path" part.
 
-Let me know if there is anything else that needs to be done.
+I did a nixos-rebuild and systemctl restart grsec-lock before submitting, but there was no warning from systemd (systemctl cat grsec-lock confirms that the unit configuration it has loaded contains the typo) ...
+
+Anyway, I've updated the PR sans the typo.
