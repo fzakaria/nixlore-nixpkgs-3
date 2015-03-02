@@ -1,52 +1,77 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] Update Debian to 7.8
-Date: Mon, 02 Mar 2015 08:18:16 +0000
-Message-ID: <6626.patch.a71ce6abb50e@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] Paranoia
+Date: Mon, 02 Mar 2015 08:18:17 +0000
+Message-ID: <6626.patch.bc195e2feb51@nixpkgs.nixlore.dev>
 In-Reply-To: <6626@nixpkgs.nixlore.dev>
 References: <6626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6626/commits/a71ce6abb50e6bc770d3fd8ca0df64323f7573b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6626/commits/bc195e2feb51949e957802d2cf2878dfeac86dac
 X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1b1e015e6eff37de85624a6bcd1deb6f7855f47a)
----
- pkgs/build-support/vm/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+(cherry picked from commit efa8fc2b0a5e94fd22e26c31c82b643d2352e92a)
 
-diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
-index 51d53f9216e1..ea31e16a3780 100644
---- a/pkgs/build-support/vm/default.nix
-+++ b/pkgs/build-support/vm/default.nix
-@@ -1616,22 +1616,22 @@ rec {
-     debian70x86_64 = debian7x86_64;
+Conflicts:
+	nixos/modules/virtualisation/google-compute-image.nix
+---
+ nixos/modules/system/boot/stage-2-init.sh             | 1 +
+ nixos/modules/virtualisation/ec2-data.nix             | 2 +-
+ nixos/modules/virtualisation/google-compute-image.nix | 2 +-
+ nixos/tests/installer.nix                             | 3 +++
+ 4 files changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/system/boot/stage-2-init.sh b/nixos/modules/system/boot/stage-2-init.sh
+index 3a8b46e3c39a..bc36508258f9 100644
+--- a/nixos/modules/system/boot/stage-2-init.sh
++++ b/nixos/modules/system/boot/stage-2-init.sh
+@@ -91,6 +91,7 @@ mkdir -m 01777 -p /tmp
+ mkdir -m 0755 -p /var /var/log /var/lib /var/db
+ mkdir -m 0755 -p /nix/var
+ mkdir -m 0700 -p /root
++chmod 0700 /root
+ mkdir -m 0755 -p /bin # for the /bin/sh symlink
+ mkdir -m 0755 -p /home
+ mkdir -m 0755 -p /etc/nixos
+diff --git a/nixos/modules/virtualisation/ec2-data.nix b/nixos/modules/virtualisation/ec2-data.nix
+index 93a83a3e42af..15114b1e76ac 100644
+--- a/nixos/modules/virtualisation/ec2-data.nix
++++ b/nixos/modules/virtualisation/ec2-data.nix
+@@ -44,7 +44,7 @@ with lib;
+             # into the image (a Nova feature).
+             if ! [ -e /root/.ssh/authorized_keys ]; then
+                 echo "obtaining SSH key..."
+-                mkdir -p /root/.ssh
++                mkdir -m 0700 -p /root/.ssh
+                 $wget http://169.254.169.254/1.0/meta-data/public-keys/0/openssh-key > /root/key.pub
+                 if [ $? -eq 0 -a -e /root/key.pub ]; then
+                     if ! grep -q -f /root/key.pub /root/.ssh/authorized_keys; then
+diff --git a/nixos/modules/virtualisation/google-compute-image.nix b/nixos/modules/virtualisation/google-compute-image.nix
+index 5dbb7693fa13..4fd267dfddcf 100644
+--- a/nixos/modules/virtualisation/google-compute-image.nix
++++ b/nixos/modules/virtualisation/google-compute-image.nix
+@@ -137,7 +137,7 @@ in
+           # Don't download the SSH key if it has already been downloaded
+           if ! [ -e /root/.ssh/authorized_keys ]; then
+                 echo "obtaining SSH key..."
+-                mkdir -p /root/.ssh
++                mkdir -m 0700 -p /root/.ssh
+                 $wget -O /root/authorized-keys-metadata http://metadata/0.1/meta-data/authorized-keys
+                 if [ $? -eq 0 -a -e /root/authorized-keys-metadata ]; then
+                     cat /root/authorized-keys-metadata | cut -d: -f2- > /root/key.pub
+diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
+index 641ff924e14e..af9e6365a9fe 100644
+--- a/nixos/tests/installer.nix
++++ b/nixos/tests/installer.nix
+@@ -190,6 +190,9 @@ let
  
-     debian7i386 = {
--      name = "debian-7.7-wheezy-i386";
--      fullName = "Debian 7.7 Wheezy (i386)";
-+      name = "debian-7.8-wheezy-i386";
-+      fullName = "Debian 7.8 Wheezy (i386)";
-       packagesList = fetchurl {
-         url = mirror://debian/dists/wheezy/main/binary-i386/Packages.bz2;
--        sha256 = "f2fd890597b6f0d82c5d66ccc8b12a963937a0576a377dd0ccbe47de4c1b09c8";
-+        sha256 = "d86c28cb4f1aa178e678c253944c674a60991a367349e58a90d9a3e939e4e4bc";
-       };
-       urlPrefix = mirror://debian;
-       packages = commonDebianPackages;
-     };
+       $machine->succeed("test -e /boot/grub");
  
-     debian7x86_64 = {
--      name = "debian-7.7-wheezy-amd64";
--      fullName = "Debian 7.7 Wheezy (amd64)";
-+      name = "debian-7.8-wheezy-amd64";
-+      fullName = "Debian 7.8 Wheezy (amd64)";
-       packagesList = fetchurl {
-         url = mirror://debian/dists/wheezy/main/binary-amd64/Packages.bz2;
--        sha256 = "8ce14e88febc58310a1c13350f016ce583f068d10031ed4f0cb50985707786d8";
-+        sha256 = "c8257d74c9411e2f0b9891a21f5dbf5fb088b46d1df043907a4d390b32da2931";
-       };
-       urlPrefix = mirror://debian;
-       packages = commonDebianPackages;
++      # Check whether /root has correct permissions.
++      $machine->succeed("stat -c '%a' /root") =~ /700/ or die;
++
+       # Did the swap device get activated?
+       # uncomment once https://bugs.freedesktop.org/show_bug.cgi?id=86930 is resolved
+       #$machine->waitForUnit("swap.target");
