@@ -1,44 +1,76 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] Drop reference to obsolete ControlGroupAttribute option
-Date: Mon, 02 Mar 2015 08:16:58 +0000
-Message-ID: <6626.patch.6126aadbe932@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] Create AMIs in the lb-nixos account
+Date: Mon, 02 Mar 2015 08:16:59 +0000
+Message-ID: <6626.patch.8775f104f5dd@nixpkgs.nixlore.dev>
 In-Reply-To: <6626@nixpkgs.nixlore.dev>
 References: <6626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6626/commits/6126aadbe932f7f387cfa28d931800073bb63fa8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6626/commits/8775f104f5dd96ad84b65270fd67b298cba853ef
 X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit adf62ba9c17285a498467e83a19243e52dfc36d3)
+(cherry picked from commit 512d788a687180c4c354c60582c5bec0832bdc60)
 ---
- nixos/doc/manual/administration/control-groups.xml | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ nixos/maintainers/scripts/ec2/create-ebs-amis.py | 10 +++++-----
+ nixos/maintainers/scripts/ec2/ebs-creator.nix    |  3 +--
+ 2 files changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/nixos/doc/manual/administration/control-groups.xml b/nixos/doc/manual/administration/control-groups.xml
-index 86c684cdfe5d..0d7b8ae910a7 100644
---- a/nixos/doc/manual/administration/control-groups.xml
-+++ b/nixos/doc/manual/administration/control-groups.xml
-@@ -58,12 +58,10 @@ controls memory allocation limits; by default, all processes are in
- the top-level cgroup, so any service or session can exhaust all
- available memory.  Per-cgroup memory limits can be specified in
- <filename>configuration.nix</filename>; for instance, to limit
--<literal>httpd.service</literal> to 512 MiB of RAM (excluding swap)
--and 640 MiB of RAM (including swap):
-+<literal>httpd.service</literal> to 512 MiB of RAM (excluding swap):
+diff --git a/nixos/maintainers/scripts/ec2/create-ebs-amis.py b/nixos/maintainers/scripts/ec2/create-ebs-amis.py
+index 6c91aa68694d..8c686139fef8 100755
+--- a/nixos/maintainers/scripts/ec2/create-ebs-amis.py
++++ b/nixos/maintainers/scripts/ec2/create-ebs-amis.py
+@@ -34,13 +34,13 @@ ebs_size = 20
+ # Start a NixOS machine in the given region.
+ f = open("ebs-creator-config.nix", "w")
+ f.write('''{{
+-  resources.ec2KeyPairs.keypair.accessKeyId = "logicblox-dev";
++  resources.ec2KeyPairs.keypair.accessKeyId = "lb-nixos";
+   resources.ec2KeyPairs.keypair.region = "{0}";
  
- <programlisting>
- systemd.services.httpd.serviceConfig.MemoryLimit = "512M";
--systemd.services.httpd.serviceConfig.ControlGroupAttribute = [ "memory.memsw.limit_in_bytes 640M" ];
- </programlisting>
+   machine =
+     {{ pkgs, ... }}:
+     {{
+-      deployment.ec2.accessKeyId = "logicblox-dev";
++      deployment.ec2.accessKeyId = "lb-nixos";
+       deployment.ec2.region = "{0}";
+       deployment.ec2.blockDeviceMapping."/dev/xvdg".size = pkgs.lib.mkOverride 10 {1};
+     }};
+@@ -161,16 +161,16 @@ f.write(
+     {{
+       network.description = "NixOS EBS test";
  
- </para>
-@@ -72,4 +70,4 @@ systemd.services.httpd.serviceConfig.ControlGroupAttribute = [ "memory.memsw.lim
- continuously updated list of all cgroups with their CPU and memory
- usage.</para>
+-      resources.ec2KeyPairs.keypair.accessKeyId = "logicblox-dev";
++      resources.ec2KeyPairs.keypair.accessKeyId = "lb-nixos";
+       resources.ec2KeyPairs.keypair.region = "{0}";
  
--</chapter>
-\ No newline at end of file
-+</chapter>
+       machine = {{ config, pkgs, resources, ... }}: {{
+         deployment.targetEnv = "ec2";
+-        deployment.ec2.accessKeyId = "logicblox-dev";
++        deployment.ec2.accessKeyId = "lb-nixos";
+         deployment.ec2.region = "{0}";
+         deployment.ec2.instanceType = "{2}";
+         deployment.ec2.keyPair = resources.ec2KeyPairs.keypair.name;
+-        deployment.ec2.securityGroups = [ "admin" ];
++        deployment.ec2.securityGroups = [ "public-ssh" ];
+         deployment.ec2.ami = "{1}";
+       }};
+     }}
+diff --git a/nixos/maintainers/scripts/ec2/ebs-creator.nix b/nixos/maintainers/scripts/ec2/ebs-creator.nix
+index 37795d5d5b4a..7bb13695fa78 100644
+--- a/nixos/maintainers/scripts/ec2/ebs-creator.nix
++++ b/nixos/maintainers/scripts/ec2/ebs-creator.nix
+@@ -5,10 +5,9 @@
+     { config, pkgs, resources, ... }:
+     { deployment.targetEnv = "ec2";
+       deployment.ec2.instanceType = "c3.large";
+-      deployment.ec2.securityGroups = [ "admin" ];
++      deployment.ec2.securityGroups = [ "public-ssh" ];
+       deployment.ec2.ebsBoot = false;
+       deployment.ec2.keyPair = resources.ec2KeyPairs.keypair.name;
+-      deployment.ec2.zone = "us-east-1e";
+       environment.systemPackages = [ pkgs.parted ];
+     };
+ }
