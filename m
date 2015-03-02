@@ -1,47 +1,58 @@
-From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
+From: "Michael Raskin" <7c6f434c@mail.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] Set stricter permissions on /nix/store
-Date: Mon, 02 Mar 2015 08:17:55 +0000
-Message-ID: <6626.patch.066758758e7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] LibreOffice: 4.3.3.2->4.3.5.2
+Date: Mon, 02 Mar 2015 08:17:56 +0000
+Message-ID: <6626.patch.df3d687a8159@nixpkgs.nixlore.dev>
 In-Reply-To: <6626@nixpkgs.nixlore.dev>
 References: <6626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6626/commits/066758758e7c0768ff8da51d208cdae0f33b368c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6626/commits/df3d687a81594ffbb66dbb136d62158219c36a2d
 X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The nixbld group doesn't need read permission, it only needs write and
-execute permission.
+(cherry picked from commit d7bc5835c81af1db0b4f81b7d73107bfa0e48e08)
 ---
- nixos/modules/installer/tools/nixos-install.sh | 2 +-
- nixos/modules/system/boot/stage-2-init.sh      | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/office/libreoffice/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
-index 9dfc322b9f74..d138f16926cf 100644
---- a/nixos/modules/installer/tools/nixos-install.sh
-+++ b/nixos/modules/installer/tools/nixos-install.sh
-@@ -127,7 +127,7 @@ mkdir -m 0755 -p \
-     $mountPoint/nix/var/nix/db \
-     $mountPoint/nix/var/log/nix/drvs
+diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
+index 78eaa78ee10a..0a2c23ae5bd2 100644
+--- a/pkgs/applications/office/libreoffice/default.nix
++++ b/pkgs/applications/office/libreoffice/default.nix
+@@ -24,7 +24,7 @@ let
+   langsSpaces = stdenv.lib.concatStringsSep " " langs;
+   major = "4";
+   minor = "3";
+-  patch = "3";
++  patch = "5";
+   tweak = "2";
+   subdir = "${major}.${minor}.${patch}";
+   version = "${subdir}${if tweak == "" then "" else "."}${tweak}";
+@@ -80,14 +80,14 @@ let
  
--mkdir -m 1775 -p $mountPoint/nix/store
-+mkdir -m 1735 -p $mountPoint/nix/store
- chown root:nixbld $mountPoint/nix/store
+     translations = fetchSrc {
+       name = "translations";
+-      sha256 = "0jpkkb71fbiid12r2dpvak304hlvx4ws1bk2yrb3narz15wzcvjr";
++      sha256 = "0xqvfmfab0hq3hcq76hs7ybv32i02lzl8xghilbjf12k1wgqy96c";
+     };
  
+     # TODO: dictionaries
  
-diff --git a/nixos/modules/system/boot/stage-2-init.sh b/nixos/modules/system/boot/stage-2-init.sh
-index 3762bda94a5c..3a8b46e3c39a 100644
---- a/nixos/modules/system/boot/stage-2-init.sh
-+++ b/nixos/modules/system/boot/stage-2-init.sh
-@@ -51,7 +51,7 @@ echo "booting system configuration $systemConfig" > /dev/kmsg
- # the Nix store.  Note that we can't use "chown root:nixbld" here
- # because users/groups might not exist yet.
- chown 0:30000 /nix/store
--chmod 1775 /nix/store
-+chmod 1735 /nix/store
- if [ -n "@readOnlyStore@" ]; then
-     if ! readonly-mountpoint /nix/store; then
-         mount --bind /nix/store /nix/store
+     help = fetchSrc {
+       name = "help";
+-      sha256 = "0vd4ndnqy7xjlxh9flfp84jy82bvaq80pxcsx6lsarxsb4cvw7sz";
++      sha256 = "14kdhd9pjy0a7dkyx03a73m5iy3qr3ki2xqkinhml24f3n9qddbq";
+     };
+ 
+   };
+@@ -97,7 +97,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "http://download.documentfoundation.org/libreoffice/src/${subdir}/libreoffice-${version}.tar.xz";
+-    sha256 = "0abmrn8iwwsbvi9dxq1pnirclxvfb33ngg7lpsj0y5lf0jpgpbb0";
++    sha256 = "0dr6xzdnnyhhysayz1yhnmv0l3c14kpnlhwd5h66qyzkd4d85rkq";
+   };
+ 
+   # Openoffice will open libcups dynamically, so we link it directly
