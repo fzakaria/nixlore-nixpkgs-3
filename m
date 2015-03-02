@@ -1,40 +1,32 @@
-From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] fix manual
-Date: Mon, 02 Mar 2015 08:17:20 +0000
-Message-ID: <6626.patch.65157bfe9d23@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] t1lib: Use metalab mirrors (close #5552)
+Date: Mon, 02 Mar 2015 08:17:21 +0000
+Message-ID: <6626.patch.a2b7bc284195@nixpkgs.nixlore.dev>
 In-Reply-To: <6626@nixpkgs.nixlore.dev>
 References: <6626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6626/commits/65157bfe9d235ee7b3ef2030d099865ca53f7b66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6626/commits/a2b7bc284195fcb396dd12ed9c9fb3e50b73f4f0
 X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3d7ff07258fac0957fa9bba96f397aab211fd93b)
-Signed-off-by: Domen Kožar <domen@dev.si>
+(cherry picked from commit 261e31c186870f2e47210124f621b7568bc99f93)
 ---
- nixos/modules/config/users-groups.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/t1lib/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
-index aee9bb7722a0..f585a2774799 100644
---- a/nixos/modules/config/users-groups.nix
-+++ b/nixos/modules/config/users-groups.nix
-@@ -385,13 +385,13 @@ in {
-         according to <literal>users.extraUsers</literal>, but existing passwords
-         will not be changed.
+diff --git a/pkgs/development/libraries/t1lib/default.nix b/pkgs/development/libraries/t1lib/default.nix
+index ebd8699dc17c..6470ebd3b466 100644
+--- a/pkgs/development/libraries/t1lib/default.nix
++++ b/pkgs/development/libraries/t1lib/default.nix
+@@ -4,7 +4,7 @@ stdenv.mkDerivation {
+   name = "t1lib-5.1.2";
  
--        <warning>
-+        <warning><para>
-         If set to <literal>false</literal>, the contents of the user and
-         group files will simply be replaced on system activation. This also
-         holds for the user passwords; all changed
-         passwords will be reset according to the
-         <literal>users.extraUsers</literal> configuration on activation.
--        </warning>
-+        </para></warning>
-       '';
-     };
+   src = fetchurl {
+-    url = "ftp://ftp.nluug.nl/pub/metalab/libs/graphics/t1lib-5.1.2.tar.gz";
++    url = "mirror://metalab/libs/graphics/t1lib-5.1.2.tar.gz";
+     sha256 = "0nbvjpnmcznib1nlgg8xckrmsw3haa154byds2h90y2g0nsjh4w2";
+   };
  
