@@ -1,98 +1,111 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] Document small channels
-Date: Mon, 02 Mar 2015 08:17:03 +0000
-Message-ID: <6626.patch.a750cf4e020b@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] blender: Add OpenCOLLADA support
+Date: Mon, 02 Mar 2015 08:17:04 +0000
+Message-ID: <6626.patch.35c15d6e9678@nixpkgs.nixlore.dev>
 In-Reply-To: <6626@nixpkgs.nixlore.dev>
 References: <6626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6626/commits/a750cf4e020b15ce28119f1fe9c870713ebf40ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6626/commits/35c15d6e96784fc89f6e1089a4fb731da4622bbc
 X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3370ee6a1322dfc353119c534c25a2c2861053c7)
+(cherry picked from commit 49f53f63f5b5ae771822f05f80d150068cb57284)
 ---
- nixos/doc/manual/installation/upgrading.xml | 36 ++++++++++++++++-----
- 1 file changed, 28 insertions(+), 8 deletions(-)
+ pkgs/applications/misc/blender/default.nix    | 10 ++++---
+ .../libraries/opencollada/default.nix         | 28 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 3 files changed, 36 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/development/libraries/opencollada/default.nix
 
-diff --git a/nixos/doc/manual/installation/upgrading.xml b/nixos/doc/manual/installation/upgrading.xml
-index 46d3af56b570..5a9d1f24f7c7 100644
---- a/nixos/doc/manual/installation/upgrading.xml
-+++ b/nixos/doc/manual/installation/upgrading.xml
-@@ -14,8 +14,8 @@ been built.  These channels are:
+diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
+index 01f9b861bf27..4c48324baba9 100644
+--- a/pkgs/applications/misc/blender/default.nix
++++ b/pkgs/applications/misc/blender/default.nix
+@@ -4,6 +4,7 @@
+ , zlib, fftw
+ , jackaudioSupport ? false, jack2
+ , cudaSupport ? false, cudatoolkit6
++, colladaSupport ? true, opencollada
+ }:
  
- <itemizedlist>
-   <listitem>
--    <para>Stable channels, such as <literal
--    xlink:href="https://nixos.org/channels/nixos-14.04">nixos-14.04</literal>.
-+    <para><emphasis>Stable channels</emphasis>, such as <literal
-+    xlink:href="https://nixos.org/channels/nixos-14.12">nixos-14.12</literal>.
-     These only get conservative bug fixes and package upgrades.  For
-     instance, a channel update may cause the Linux kernel on your
-     system to be upgraded from 3.4.66 to 3.4.67 (a minor bug fix), but
-@@ -23,14 +23,28 @@ been built.  These channels are:
-     3.11.<replaceable>x</replaceable> (a major change that has the
-     potential to break things).  Stable channels are generally
-     maintained until the next stable branch is created.</para>
-+    <para></para>
-   </listitem>
-   <listitem>
--    <para>The unstable channel, <literal
-+    <para>The <emphasis>unstable channel</emphasis>, <literal
-     xlink:href="https://nixos.org/channels/nixos-unstable">nixos-unstable</literal>.
-     This corresponds to NixOS’s main development branch, and may thus
-     see radical changes between channel updates.  It’s not recommended
-     for production systems.</para>
-   </listitem>
-+  <listitem>
-+    <para><emphasis>Small channels</emphasis>, such as <literal
-+    xlink:href="https://nixos.org/channels/nixos-14.12-small">nixos-14.12-small</literal>
-+    or <literal
-+    xlink:href="https://nixos.org/channels/nixos-unstable-small">nixos-unstable-small</literal>. These
-+    are identical to the stable and unstable channels described above,
-+    except that they contain fewer binary packages. This means they
-+    get updated faster than the regular channels (for instance, when a
-+    critical security patch is committed to NixOS’s source tree), but
-+    may require more packages to be built from source than
-+    usual. They’re mostly intended for server environments and as such
-+    contain few GUI applications.</para>
-+  </listitem>
- </itemizedlist>
+ with lib;
+@@ -22,7 +23,8 @@ stdenv.mkDerivation rec {
+       opencolorio openexr openimageio /* openjpeg */ python zlib fftw
+     ]
+     ++ optional jackaudioSupport jack2
+-    ++ optional cudaSupport cudatoolkit6;
++    ++ optional cudaSupport cudatoolkit6
++    ++ optional colladaSupport opencollada;
  
- To see what channels are available, go to <link
-@@ -41,8 +55,8 @@ appliances.)</para>
+   postUnpack =
+     ''
+@@ -30,8 +32,7 @@ stdenv.mkDerivation rec {
+     '';
  
- <para>When you first install NixOS, you’re automatically subscribed to
- the NixOS channel that corresponds to your installation source.   For
--instance, if you installed from a 14.04 ISO, you will be subscribed to
--the <literal>nixos-14.04</literal> channel.  To see which NixOS
-+instance, if you installed from a 14.12 ISO, you will be subscribed to
-+the <literal>nixos-14.12</literal> channel.  To see which NixOS
- channel you’re subscribed to, run the following as root:
+   cmakeFlags =
+-    [ "-DWITH_OPENCOLLADA=OFF"
+-      "-DWITH_MOD_OCEANSIM=ON"
++    [ "-DWITH_MOD_OCEANSIM=ON"
+       "-DWITH_CODEC_FFMPEG=ON"
+       "-DWITH_CODEC_SNDFILE=ON"
+       "-DWITH_INSTALL_PORTABLE=OFF"
+@@ -41,7 +42,8 @@ stdenv.mkDerivation rec {
+       "-DPYTHON_VERSION=${python.majorVersion}"
+     ]
+     ++ optional jackaudioSupport "-DWITH_JACK=ON"
+-    ++ optional cudaSupport "-DWITH_CYCLES_CUDA_BINARIES=ON";
++    ++ optional cudaSupport "-DWITH_CYCLES_CUDA_BINARIES=ON"
++    ++ optional colladaSupport "-DWITH_OPENCOLLADA=ON";
  
- <screen>
-@@ -57,13 +71,19 @@ $ nix-channel --add https://nixos.org/channels/<replaceable>channel-name</replac
- </screen>
+   NIX_CFLAGS_COMPILE = "-I${ilmbase}/include/OpenEXR -I${python}/include/${python.libPrefix}m";
  
- (Be sure to include the <literal>nixos</literal> parameter at the
--end.)  For instance, to use the NixOS 14.04 stable channel:
-+end.)  For instance, to use the NixOS 14.12 stable channel:
+diff --git a/pkgs/development/libraries/opencollada/default.nix b/pkgs/development/libraries/opencollada/default.nix
+new file mode 100644
+index 000000000000..20003f238745
+--- /dev/null
++++ b/pkgs/development/libraries/opencollada/default.nix
+@@ -0,0 +1,28 @@
++{ lib, stdenv, fetchFromGitHub, cmake, pkgconfig, libxml2, pcre }:
 +
-+<screen>
-+$ nix-channel --add https://nixos.org/channels/nixos-14.12 nixos
-+</screen>
++# The exact revision specified by Blender's install_deps.sh script.
++let rev = "18da7f4109a8eafaa290a33f5550501cc4c8bae8"; in
 +
-+If you have a server, you may want to use the “small” channel instead:
++stdenv.mkDerivation {
++  name = "opencollada-1.3-${rev}";
++
++  src = fetchFromGitHub {
++    owner = "KhronosGroup";
++    repo = "OpenCOLLADA";
++    inherit rev;
++    sha256 = "0ach32ws95mh0ijd8sr22kxka3riq72bb9ng46vs3615dxn7h18d";
++  };
++
++  buildInputs = [ cmake pkgconfig ];
++
++  propagatedBuildInputs = [ libxml2 pcre ];
++
++  enableParallelBuilding = true;
++
++  meta = {
++    description = "A library for handling the COLLADA file format";
++    homepage = https://github.com/KhronosGroup/OpenCOLLADA/;
++    maintainers = [ stdenv.lib.maintainers.eelco ];
++    platforms = stdenv.lib.platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 724e3063b4b8..d0f30964d277 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6505,6 +6505,8 @@ let
  
- <screen>
--$ nix-channel --add https://nixos.org/channels/nixos-14.04 nixos
-+$ nix-channel --add https://nixos.org/channels/nixos-14.12-small nixos
- </screen>
+   opencascade_oce = callPackage ../development/libraries/opencascade/oce.nix { };
  
--But if you want to live on the bleeding edge:
-+And if you want to live on the bleeding edge:
++  opencollada = callPackage ../development/libraries/opencollada { };
++
+   opencsg = callPackage ../development/libraries/opencsg { };
  
- <screen>
- $ nix-channel --add https://nixos.org/channels/nixos-unstable nixos
+   openct = callPackage ../development/libraries/openct { };
