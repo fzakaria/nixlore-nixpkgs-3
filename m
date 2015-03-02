@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: glibc TODO: update to 2.21 or fix security
-Date: Mon, 02 Mar 2015 22:20:49 +0000
-Message-ID: <6578.c76839322@nixpkgs.nixlore.dev>
-In-Reply-To: <6578@nixpkgs.nixlore.dev>
-References: <6578@nixpkgs.nixlore.dev>
+Subject: Re: systemd timer units should be started / restarted on switch
+Date: Mon, 02 Mar 2015 22:21:50 +0000
+Message-ID: <6632.c76839513@nixpkgs.nixlore.dev>
+In-Reply-To: <6632@nixpkgs.nixlore.dev>
+References: <6632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6578#issuecomment-76839322
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6632#issuecomment-76839513
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For now I'm testing with valgrind-less llvm.
+You should make your timer wanted by `timers.target`. Then it will be started automatically by `switch-to-configuration`.
