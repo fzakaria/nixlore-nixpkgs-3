@@ -1,36 +1,38 @@
-From: "Evgeny Egorochkin" <phreedom@yandex.ru>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] kde4: fix silent missing kde-workspace dependencies needed for kfontinst and kfontview
-Date: Mon, 02 Mar 2015 08:18:22 +0000
-Message-ID: <6626.patch.5836ed0ea6d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] taskwarrior: enable bash completion
+Date: Mon, 02 Mar 2015 08:18:23 +0000
+Message-ID: <6626.patch.7ad4af120a74@nixpkgs.nixlore.dev>
 In-Reply-To: <6626@nixpkgs.nixlore.dev>
 References: <6626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6626/commits/5836ed0ea6d3bad8230e4ce46f7b8ff10d26162b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6626/commits/7ad4af120a74e95883c6c73c2406ee9cd2cfbc8c
 X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/kde-4.14/kde-workspace.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+By adding the missing link between the (already installed) completion
+script and $out/etc/bash_completion.d/.
 
-diff --git a/pkgs/desktops/kde-4.14/kde-workspace.nix b/pkgs/desktops/kde-4.14/kde-workspace.nix
-index 4231a1d7c0b9..c3af4f714427 100644
---- a/pkgs/desktops/kde-4.14/kde-workspace.nix
-+++ b/pkgs/desktops/kde-4.14/kde-workspace.nix
-@@ -6,11 +6,12 @@
+(cherry picked from commit 02458a939ac5cdf362a964656d2e5896f4693469)
+---
+ pkgs/applications/misc/taskwarrior/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/applications/misc/taskwarrior/default.nix b/pkgs/applications/misc/taskwarrior/default.nix
+index 51bb13eb55e1..35bba7ee28cc 100644
+--- a/pkgs/applications/misc/taskwarrior/default.nix
++++ b/pkgs/applications/misc/taskwarrior/default.nix
+@@ -13,6 +13,11 @@ stdenv.mkDerivation rec {
  
- kde {
- #todo: wayland, xmms,   libusb isn't found
-+#note: xorg.libXft is needed to build kfontview and kfontinst though this isn't reflected in the build log
-   buildInputs =
-     [ kdelibs qimageblitz libdbusmenu_qt xorg.libxcb xorg.xcbutilimage libjpeg
-       xorg.xcbutilrenderutil xorg.xcbutilkeysyms xorg.libpthreadstubs xorg.libXdmcp
-       xorg.libxkbfile xorg.libXcomposite  xorg.libXtst
--      xorg.libXdamage
-+      xorg.libXdamage xorg.libXft
+   nativeBuildInputs = [ cmake libuuid gnutls ];
  
-       python boost qjson lm_sensors gpsd libraw1394 pciutils udev
-       akonadi pam libusb1 libqalculate kdepimlibs  prison
++  postInstall = ''
++    mkdir -p "$out/etc/bash_completion.d"
++    ln -s "../../share/doc/task/scripts/bash/task.sh" "$out/etc/bash_completion.d/"
++  '';
++
+   meta = {
+     description = "GTD (getting things done) implementation";
+     homepage = http://taskwarrior.org;
