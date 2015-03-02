@@ -1,15 +1,15 @@
-From: "falsifian" <falsifian@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphviz: Patch to fix CVE-2014-9157.
-Date: Mon, 02 Mar 2015 08:20:51 +0000
-Message-ID: <6625.c76673189@nixpkgs.nixlore.dev>
-In-Reply-To: <6625@nixpkgs.nixlore.dev>
-References: <6625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xfce: 4.10 -> 4.12
+Date: Mon, 02 Mar 2015 09:36:23 +0000
+Message-ID: <6610.c76682021@nixpkgs.nixlore.dev>
+In-Reply-To: <6610@nixpkgs.nixlore.dev>
+References: <6610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6625#issuecomment-76673189
-X-GitHub-Login: falsifian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6610#issuecomment-76682021
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cherry-pick to 14.12: https://github.com/NixOS/nixpkgs/pull/6627
+Does it use only GTK 2 or 3 (rather than both)? I see references to both `gtk` and `gtk3`...
