@@ -1,37 +1,102 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] haskell-configuration-ghc-7.9.x: improve configuration to fix some builds
-Date: Mon, 02 Mar 2015 08:17:52 +0000
-Message-ID: <6626.patch.7e43433012a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] Add GHC 7.8.4 and create haskellPackages_ghc784 package set.
+Date: Mon, 02 Mar 2015 08:17:53 +0000
+Message-ID: <6626.patch.8ab68f8f91f7@nixpkgs.nixlore.dev>
 In-Reply-To: <6626@nixpkgs.nixlore.dev>
 References: <6626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6626/commits/7e43433012a8132171eb02f97653783d9746c7ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6626/commits/8ab68f8f91f799d5971acaa7e3203e7ecdd6205e
 X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 197e7672e647bf5f5492785048d7d8de1b14e227)
+(cherry picked from commit 83119737597c06844fc47b949af74ca47294c4ed)
 ---
- .../haskell-modules/configuration-ghc-7.9.x.nix            | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/compilers/ghc/7.8.4.nix | 44 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  1 +
+ pkgs/top-level/haskell-defaults.nix      |  7 ++++
+ 3 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/compilers/ghc/7.8.4.nix
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-7.9.x.nix b/pkgs/development/haskell-modules/configuration-ghc-7.9.x.nix
-index 671bd87ba078..65da7abf05ec 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-7.9.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-7.9.x.nix
-@@ -33,6 +33,13 @@ self: super: {
-   # haddock: internal error: expectJust getPackageDetails
-   mkDerivation = drv: super.mkDerivation (drv // { noHaddock = true; });
+diff --git a/pkgs/development/compilers/ghc/7.8.4.nix b/pkgs/development/compilers/ghc/7.8.4.nix
+new file mode 100644
+index 000000000000..ccc3f4c875ba
+--- /dev/null
++++ b/pkgs/development/compilers/ghc/7.8.4.nix
+@@ -0,0 +1,44 @@
++{ stdenv, fetchurl, ghc, perl, gmp, ncurses }:
++
++stdenv.mkDerivation rec {
++  version = "7.8.4";
++  name = "ghc-${version}";
++
++  src = fetchurl {
++    url = "http://www.haskell.org/ghc/dist/7.8.4/${name}-src.tar.xz";
++    sha256 = "1i4254akbb4ym437rf469gc0m40bxm31blp6s1z1g15jmnacs6f3";
++  };
++
++  buildInputs = [ ghc perl gmp ncurses ];
++
++  enableParallelBuilding = true;
++
++  buildMK = ''
++    libraries/integer-gmp_CONFIGURE_OPTS += --configure-option=--with-gmp-libraries="${gmp}/lib"
++    libraries/integer-gmp_CONFIGURE_OPTS += --configure-option=--with-gmp-includes="${gmp}/include"
++    DYNAMIC_BY_DEFAULT = NO
++  '';
++
++  preConfigure = ''
++    echo "${buildMK}" > mk/build.mk
++    sed -i -e 's|-isysroot /Developer/SDKs/MacOSX10.5.sdk||' configure
++  '' + stdenv.lib.optionalString (!stdenv.isDarwin) ''
++    export NIX_LDFLAGS="$NIX_LDFLAGS -rpath $out/lib/ghc-${version}"
++  '';
++
++  # required, because otherwise all symbols from HSffi.o are stripped, and
++  # that in turn causes GHCi to abort
++  stripDebugFlags = [ "-S" "--keep-file-symbols" ];
++
++  meta = with stdenv.lib; {
++    homepage = "http://haskell.org/ghc";
++    description = "The Glasgow Haskell Compiler";
++    maintainers = [ maintainers.marcweber maintainers.andres maintainers.simons ];
++    inherit (ghc.meta) license;
++    # Filter old "i686-darwin" platform which is unsupported these days.
++    platforms = filter (x: elem x platforms.all) ghc.meta.platforms;
++    # Disable Darwin builds: <https://github.com/NixOS/nixpkgs/issues/2689>.
++    hydraPlatforms = filter (x: !elem x platforms.darwin) meta.platforms;
++  };
++
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bc19b77ab3e7..650f79b3e34e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3342,6 +3342,7 @@ let
+   haskellPackages_ghc783_no_profiling = recurseIntoAttrs haskell.packages_ghc783.noProfiling;
+   haskellPackages_ghc783_profiling    = recurseIntoAttrs haskell.packages_ghc783.profiling;
+   haskellPackages_ghc783              = recurseIntoAttrs haskell.packages_ghc783.highPrio;
++  haskellPackages_ghc784  = haskell.packages_ghc784;
+   haskellPackages_ghcHEAD = haskell.packages_ghcHEAD;
+   haskellPackages = haskellPackages_ghc783;
  
-+  # These used to be a core packages in GHC 7.8.x.
-+  old-locale = self.old-locale_1_0_0_7;
-+  old-time = self.old-time_1_1_0_3;
+diff --git a/pkgs/top-level/haskell-defaults.nix b/pkgs/top-level/haskell-defaults.nix
+index 9edabc13037f..48634448f557 100644
+--- a/pkgs/top-level/haskell-defaults.nix
++++ b/pkgs/top-level/haskell-defaults.nix
+@@ -229,6 +229,13 @@
+                prefFun = ghc783Prefs;
+              };
+ 
 +
-+  # We have transformers 4.x, so we can use the latest mtl.
-+  mtl = self.mtl_2_2_1;
++  packages_ghc784 =
++    packages { ghcPath = ../development/compilers/ghc/7.8.4.nix;
++               ghcBinary = if stdenv.isDarwin then ghc783Binary else ghc742Binary;
++               prefFun = ghc783Prefs;
++             };
 +
-   # Setup: At least the following dependencies are missing: base <4.8
-   hspec-expectations = overrideCabal super.hspec-expectations (drv: {
-     patchPhase = "sed -i -e 's|base < 4.8|base|' hspec-expectations.cabal";
+   packages_ghc763 =
+     packages { ghcPath = ../development/compilers/ghc/7.6.3.nix;
+                ghcBinary = ghc704Binary;
