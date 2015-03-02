@@ -1,52 +1,38 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] python-llfuse: new package
-Date: Mon, 02 Mar 2015 08:17:13 +0000
-Message-ID: <6626.patch.967867d6d744@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] attic: add missing dependency on 'llfuse'
+Date: Mon, 02 Mar 2015 08:17:14 +0000
+Message-ID: <6626.patch.6bce6bb45276@nixpkgs.nixlore.dev>
 In-Reply-To: <6626@nixpkgs.nixlore.dev>
 References: <6626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6626/commits/967867d6d744778a908381e351504dd09e024e8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6626/commits/6bce6bb4527678909d21038a3de34b58e4dc18ab
 X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python bindings for the low-level FUSE API. (Needed by attic, the backup
-program.)
+Without this one cannot mount the backup repository:
 
-(cherry picked from commit b8e860682bbb1b368b11dd90b51c1565e35ce41a)
+ $ attic mount /backups/backup.attic mnt
+ attic: the "llfuse" module is required to use this feature
+ attic: Exiting with failure status due to previous errors
+
+(cherry picked from commit ca9d370f5604d76da19d10a4b669c851fc39d889)
 ---
- pkgs/top-level/python-packages.nix | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+ pkgs/tools/backup/attic/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 79bf98b03f37..ee9a31a9a82b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5029,6 +5029,25 @@ let
-     };
+diff --git a/pkgs/tools/backup/attic/default.nix b/pkgs/tools/backup/attic/default.nix
+index 99190021e23c..40882f04d161 100644
+--- a/pkgs/tools/backup/attic/default.nix
++++ b/pkgs/tools/backup/attic/default.nix
+@@ -10,7 +10,7 @@ python3Packages.buildPythonPackage rec {
    };
  
-+  llfuse = buildPythonPackage rec {
-+    name = "llfuse-0.40";
-+
-+    src = pkgs.fetchurl {
-+      url = "https://pypi.python.org/packages/source/l/llfuse/${name}.tar.bz2";
-+      sha256 = "0mx87n6j2g63mgiimjqn0gj6jgqfdkc04xkxc56r1azjlqji32zf";
-+    };
-+
-+    buildInputs = [ pkgs.pkgconfig pkgs.fuse pkgs.attr ];
-+
-+    meta = with stdenv.lib; {
-+      description = "Python bindings for the low-level FUSE API";
-+      homepage = https://code.google.com/p/python-llfuse/;
-+      license = licenses.lgpl2Plus;
-+      platforms = platforms.unix;
-+      maintainers = [ maintainers.bjornfor ];
-+    };
-+  };
-+
-   locustio = buildPythonPackage rec {
-     name = "locustio-0.7.2";
+   propagatedBuildInputs = with python3Packages;
+-    [ cython msgpack openssl acl ];
++    [ cython msgpack openssl acl llfuse ];
  
+   preConfigure = ''
+     export ATTIC_OPENSSL_PREFIX="${openssl}"
