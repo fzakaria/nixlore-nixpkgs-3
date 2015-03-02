@@ -1,33 +1,50 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] handbrake: fix download URL
-Date: Mon, 02 Mar 2015 08:17:09 +0000
-Message-ID: <6626.patch.d6d7876cfbce@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] eclipse: add webkit as dependency
+Date: Mon, 02 Mar 2015 08:17:10 +0000
+Message-ID: <6626.patch.7196511abcb3@nixpkgs.nixlore.dev>
 In-Reply-To: <6626@nixpkgs.nixlore.dev>
 References: <6626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6626/commits/d6d7876cfbce5b08060be37bbc99c15735f64b46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6626/commits/7196511abcb3b8e5504c350ca0ccf008ecfe73db
 X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 04d410cc4d21881da49ca3e52e292aec2b5da38e)
----
- pkgs/applications/video/handbrake/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+This makes the Eclipse internal web browser work.
 
-diff --git a/pkgs/applications/video/handbrake/default.nix b/pkgs/applications/video/handbrake/default.nix
-index 297da6738ee4..be10cc7744a5 100644
---- a/pkgs/applications/video/handbrake/default.nix
-+++ b/pkgs/applications/video/handbrake/default.nix
-@@ -52,8 +52,7 @@ stdenv.mkDerivation rec {
+The internal web browser is the default browser, and Eclipse requires
+manual configuration for any other (external) web browser. To me this
+means the internal browser should be working by default, unless users
+will get an error popup if they click any links.
+
+This change increases the closure size from 714 to 880 MiB
+(attribute eclipses.eclipse_cpp_43).
+
+(cherry picked from commit f364e3f8e8b34cd5fe402f008e02be3acf3a8839)
+---
+ pkgs/applications/editors/eclipse/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/editors/eclipse/default.nix b/pkgs/applications/editors/eclipse/default.nix
+index 6073dc42c698..e04e438b8bad 100644
+--- a/pkgs/applications/editors/eclipse/default.nix
++++ b/pkgs/applications/editors/eclipse/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv, fetchurl, makeDesktopItem, makeWrapper
+ , freetype, fontconfig, libX11, libXext, libXrender, zlib
+ , glib, gtk, libXtst, jre
++, webkitgtk2 ? null  # for internal web browser
+ }:
  
+ assert stdenv ? glibc;
+@@ -44,7 +45,7 @@ let
+         
+         makeWrapper $out/eclipse/eclipse $out/bin/eclipse \
+           --prefix PATH : ${jre}/bin \
+-          --prefix LD_LIBRARY_PATH : ${glib}/lib:${gtk}/lib:${libXtst}/lib \
++          --prefix LD_LIBRARY_PATH : ${glib}/lib:${gtk}/lib:${libXtst}/lib${stdenv.lib.optionalString (webkitgtk2 != null) ":${webkitgtk2}/lib"} \
+           --add-flags "-configuration \$HOME/.eclipse/''${productId}_$productVersion/configuration"
  
-   src = fetchurl {
--    name = "HandBrake-${version}.tar.bz2";
--    url = "http://handbrake.fr/rotation.php?file=HandBrake-${version}.tar.bz2";
-+    url = "http://download.handbrake.fr/releases/${version}/HandBrake-${version}.tar.bz2";
-     sha256 = "1crmm1c32vx60jfl2bqzg59q4qqx6m83b08snp7h1njc21sdf7d7";
-   };
- 
+         # Create desktop item.
