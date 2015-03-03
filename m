@@ -1,21 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xfce: 4.10 -> 4.12
-Date: Tue, 03 Mar 2015 10:28:48 +0000
-Message-ID: <6610.c76921424@nixpkgs.nixlore.dev>
-In-Reply-To: <6610@nixpkgs.nixlore.dev>
-References: <6610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] purescript bump
+Date: Tue, 03 Mar 2015 10:31:49 +0000
+Message-ID: <6637.c76921829@nixpkgs.nixlore.dev>
+In-Reply-To: <6637@nixpkgs.nixlore.dev>
+References: <6637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6610#issuecomment-76921424
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6637#issuecomment-76921829
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps this could be fixed:
+Note that we have the latest version of purescript as `haskell-ng.packages.ghc784.purescript` already.
 
-```
-(xfce4-session:942): xfce4-session-WARNING **: Failed to running discard command "/bin/true": Failed to execute child process "/bin/true" (No such file or directory)
-```
-
-Heh, "Failed to running" sounds wrong by itself :-)
+GHC 7.8.4 cannot compile it, though, because the package depends on the latest version of `transformers`. That is a core library of GHC, so it cannnot be updated. Upstream should probably use `transformers-compat` instead.
