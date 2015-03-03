@@ -1,165 +1,93 @@
 From: "Joel Taylor" <me@joelt.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/19] add several darwin-specific deps
-Date: Tue, 03 Mar 2015 22:09:03 +0000
-Message-ID: <6653.patch.edbbce514ea5@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/19] add more darwin dependencies
+Date: Tue, 03 Mar 2015 22:09:04 +0000
+Message-ID: <6653.patch.0866a397e2fd@nixpkgs.nixlore.dev>
 In-Reply-To: <6653@nixpkgs.nixlore.dev>
 References: <6653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6653/commits/edbbce514ea50abe9169a225f08b017aeb5fefb4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6653/commits/0866a397e2fd4a0f13d86f379997b09fb02138e1
 X-GitHub-Login: pikajude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libusb/default.nix     | 3 ++-
- pkgs/development/libraries/libusb1/default.nix    | 5 +++--
- pkgs/development/libraries/libuv/default.nix      | 8 ++++++--
- pkgs/development/tools/misc/pkgconfig/default.nix | 4 +++-
- pkgs/tools/graphics/transfig/builder.sh           | 3 +++
- pkgs/tools/security/gnupg/20.nix                  | 3 ++-
- pkgs/tools/security/pinentry/default.nix          | 4 ++--
- pkgs/top-level/all-packages.nix                   | 4 +++-
- 8 files changed, 24 insertions(+), 10 deletions(-)
+ .../interpreters/ruby/ruby-1.9.3.nix          |  5 +++--
+ pkgs/development/web/nodejs/default.nix       | 19 ++++++++-----------
+ 2 files changed, 11 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/libraries/libusb/default.nix b/pkgs/development/libraries/libusb/default.nix
-index 7aec64d596fc..8e52c9637cc8 100644
---- a/pkgs/development/libraries/libusb/default.nix
-+++ b/pkgs/development/libraries/libusb/default.nix
-@@ -1,9 +1,10 @@
--{stdenv, fetchurl, pkgconfig, libusb1}:
-+{stdenv, fetchurl, pkgconfig, libusb1, darwin}:
- 
- stdenv.mkDerivation {
-   name = "libusb-compat-0.1.5";
- 
-   nativeBuildInputs = [ pkgconfig ];
-+  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ darwin.libobjc darwin.IOKit ];
-   propagatedBuildInputs = [ libusb1 ];
- 
-   src = fetchurl {
-diff --git a/pkgs/development/libraries/libusb1/default.nix b/pkgs/development/libraries/libusb1/default.nix
-index 884db2b3b25a..56ce9209965c 100644
---- a/pkgs/development/libraries/libusb1/default.nix
-+++ b/pkgs/development/libraries/libusb1/default.nix
+diff --git a/pkgs/development/interpreters/ruby/ruby-1.9.3.nix b/pkgs/development/interpreters/ruby/ruby-1.9.3.nix
+index db807ebbd8b3..8c5406afa072 100644
+--- a/pkgs/development/interpreters/ruby/ruby-1.9.3.nix
++++ b/pkgs/development/interpreters/ruby/ruby-1.9.3.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgconfig, udev ? null }:
-+{ stdenv, fetchurl, pkgconfig, darwin, udev ? null }:
+-{ stdenv, lib, fetchurl, fetchFromGitHub
++{ stdenv, lib, fetchurl, fetchFromGitHub, darwin
+ , zlib, zlibSupport ? true
+ , openssl, opensslSupport ? true
+ , gdbm, gdbmSupport ? true
+@@ -44,7 +44,8 @@ stdenv.mkDerivation rec {
+     # support is not enabled, so add readline to the build inputs if curses
+     # support is disabled (if it's enabled, we already have it) and we're
+     # running on darwin
+-    ++ (op (!cursesSupport && stdenv.isDarwin) readline);
++    ++ (op (!cursesSupport && stdenv.isDarwin) readline)
++    ++ (op stdenv.isDarwin darwin.libobjc);
  
- stdenv.mkDerivation rec {
-   name = "libusb-1.0.19";
-@@ -8,7 +8,8 @@ stdenv.mkDerivation rec {
-     sha256 = "0h38p9rxfpg9vkrbyb120i1diq57qcln82h5fr7hvy82c20jql3c";
-   };
+   enableParallelBuilding = true;
  
--  buildInputs = [ pkgconfig ];
-+  buildInputs = [ pkgconfig ] ++
-+    stdenv.lib.optionals stdenv.isDarwin [ darwin.libobjc darwin.IOKit ];
-   propagatedBuildInputs = stdenv.lib.optional stdenv.isLinux udev;
- 
-   NIX_LDFLAGS = stdenv.lib.optionalString stdenv.isLinux "-lgcc_s";
-diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
-index 3ce377dfb08a..b35cf1f7d8d7 100644
---- a/pkgs/development/libraries/libuv/default.nix
-+++ b/pkgs/development/libraries/libuv/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchFromGitHub, autoconf, automake, libtool, pkgconfig }:
-+{ stdenv, lib, fetchFromGitHub, autoconf, automake, libtool, pkgconfig, darwin }:
+diff --git a/pkgs/development/web/nodejs/default.nix b/pkgs/development/web/nodejs/default.nix
+index 53d09178fc9d..6d32e6157dbf 100644
+--- a/pkgs/development/web/nodejs/default.nix
++++ b/pkgs/development/web/nodejs/default.nix
+@@ -1,13 +1,8 @@
+-{ stdenv, fetchurl, openssl, python, zlib, libuv, v8, utillinux, http-parser
+-, pkgconfig, runCommand, which, unstableVersion ? false
++{ stdenv, fetchurl, openssl, python, zlib, libuv, v8, utillinux, http-parser, libtool,
++darwin, pkgconfig, runCommand, which, unstableVersion ? false
+ }:
  
  let
-   stable = "stable";
-@@ -59,7 +59,11 @@ let
-   mkWithAutotools = stability: version: sha256: stdenv.mkDerivation {
-     name = mkName stability version;
-     src = mkSrc version sha256;
--    buildInputs = [ automake autoconf libtool pkgconfig ];
-+    buildInputs = [ automake autoconf libtool pkgconfig ] ++
-+      stdenv.lib.optionals stdenv.isDarwin [
-+        darwin.apple_sdk.frameworks.CoreServices
-+        darwin.apple_sdk.frameworks.ApplicationServices
-+      ];
-     preConfigure = ''
-       LIBTOOLIZE=libtoolize ./autogen.sh
-     '';
-diff --git a/pkgs/development/tools/misc/pkgconfig/default.nix b/pkgs/development/tools/misc/pkgconfig/default.nix
-index 2ce1fd7b6e4d..2bbaa581802c 100644
---- a/pkgs/development/tools/misc/pkgconfig/default.nix
-+++ b/pkgs/development/tools/misc/pkgconfig/default.nix
-@@ -1,4 +1,4 @@
--{stdenv, fetchurl, automake, vanilla ? false}:
-+{stdenv, fetchurl, automake, libiconv, vanilla ? false}:
+-  dtrace = runCommand "dtrace-native" {} ''
+-    mkdir -p $out/bin
+-    ln -sv /usr/sbin/dtrace $out/bin
+-  '';
+-
+   version = if unstableVersion then "0.11.13" else "0.12.0";
  
- stdenv.mkDerivation (rec {
-   name = "pkg-config-0.28";
-@@ -10,6 +10,8 @@ stdenv.mkDerivation (rec {
-     sha256 = "0igqq5m204w71m11y0nipbdf5apx87hwfll6axs12hn4dqfb6vkb";
-   };
+   deps = {
+@@ -24,7 +19,7 @@ let
+     "--shared-${name}"
+     "--shared-${name}-includes=${builtins.getAttr name deps}/include"
+     "--shared-${name}-libpath=${builtins.getAttr name deps}/lib"
+-  ];
++  ] ++ stdenv.lib.optional stdenv.isDarwin "--without-dtrace";
  
-+  buildInputs = [ libiconv ];
+   inherit (stdenv.lib) concatMap optional optionals maintainers licenses platforms;
+ in stdenv.mkDerivation {
+@@ -40,7 +35,7 @@ in stdenv.mkDerivation {
+   configureFlags = concatMap sharedConfigureFlags (builtins.attrNames deps);
+ 
+   prePatch = ''
+-    sed -e 's|^#!/usr/bin/env python$|#!${python}/bin/python|g' -i configure
++    patchShebangs .
+   '';
+ 
+   patches = if stdenv.isDarwin then [ ./no-xcode.patch ] else null;
+@@ -49,11 +44,13 @@ in stdenv.mkDerivation {
+     (cd tools/gyp; patch -Np1 -i ${../../python-modules/gyp/no-darwin-cflags.patch})
+   '' else null;
+ 
+-  buildInputs = [ python which ]
++  buildInputs = [ python which libtool ]
+     ++ (optional stdenv.isLinux utillinux)
+-    ++ optionals stdenv.isDarwin [ pkgconfig openssl dtrace ];
++    ++ optionals stdenv.isDarwin [ pkgconfig openssl ];
+   setupHook = ./setup-hook.sh;
+ 
++  enableParallelBuilding = true;
 +
-   configureFlags = [ "--with-internal-glib" ];
- 
-   patches = if vanilla then [] else [
-diff --git a/pkgs/tools/graphics/transfig/builder.sh b/pkgs/tools/graphics/transfig/builder.sh
-index c466f759446c..a7aad1ee8c2e 100644
---- a/pkgs/tools/graphics/transfig/builder.sh
-+++ b/pkgs/tools/graphics/transfig/builder.sh
-@@ -27,6 +27,9 @@ configureImakefiles() {
- buildPhase() {
-     xmkmf
-     make Makefiles
-+    for file in $(find . -name Makefile); do
-+      substituteInPlace $file --replace /usr/bin/cc cc
-+    done
-     make
- }
- 
-diff --git a/pkgs/tools/security/gnupg/20.nix b/pkgs/tools/security/gnupg/20.nix
-index 0fcf334bee0b..0e28253a73c5 100644
---- a/pkgs/tools/security/gnupg/20.nix
-+++ b/pkgs/tools/security/gnupg/20.nix
-@@ -31,7 +31,8 @@ stdenv.mkDerivation rec {
- 
-   checkPhase="GNUPGHOME=`pwd` ./agent/gpg-agent --daemon make check";
- 
--  doCheck = true;
-+  # on darwin, sandbox prevents unix socket binding
-+  doCheck = !stdenv.isDarwin;
+   passthru.interpreterName = "nodejs";
  
    meta = {
-     homepage = "http://gnupg.org/";
-diff --git a/pkgs/tools/security/pinentry/default.nix b/pkgs/tools/security/pinentry/default.nix
-index bd81b61e12ad..a867601d2c28 100644
---- a/pkgs/tools/security/pinentry/default.nix
-+++ b/pkgs/tools/security/pinentry/default.nix
-@@ -1,4 +1,4 @@
--{ fetchurl, stdenv, pkgconfig, glib
-+{ fetchurl, stdenv, pkgconfig, glib, libiconv
- , useGtk ? !stdenv.isDarwin, gtk
- , useNcurses ? true, ncurses
- , useQt4 ? false, qt4 }:
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
-     sha256 = "1awhajq21hcjgqfxg9czaxg555gij4bba6axrwg8w6lfmc3ml14h";
-   };
- 
--  buildInputs = let opt = stdenv.lib.optional; in []
-+  buildInputs = let opt = stdenv.lib.optional; in [libiconv]
-     ++ opt useGtk glib
-     ++ opt useGtk gtk
-     ++ opt useNcurses ncurses
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5c67e6af1eba..739fa9548ca8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6632,7 +6632,9 @@ let
-     then darwin.libunwind
-     else callPackage ../development/libraries/libunwind { };
- 
--  libuvVersions = recurseIntoAttrs (callPackage ../development/libraries/libuv { });
-+  libuvVersions = recurseIntoAttrs (callPackage ../development/libraries/libuv {
-+    libtool = if stdenv.isDarwin then libtool_2 else libtool;
-+  });
- 
-   libv4l = lowPrio (v4l_utils.override {
-     withQt4 = false;
