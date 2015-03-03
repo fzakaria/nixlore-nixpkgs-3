@@ -1,15 +1,17 @@
-From: "totherme" <totherme@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add option to build old androidndk r8e.
-Date: Tue, 03 Mar 2015 15:34:55 +0000
-Message-ID: <6645.c76967996@nixpkgs.nixlore.dev>
-In-Reply-To: <6645@nixpkgs.nixlore.dev>
-References: <6645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Somewhat more generic emacs packages' builder and a bunch of new emacs packages and metas
+Date: Tue, 03 Mar 2015 16:00:43 +0000
+Message-ID: <6641.c76973503@nixpkgs.nixlore.dev>
+In-Reply-To: <6641@nixpkgs.nixlore.dev>
+References: <6641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6645#issuecomment-76967996
-X-GitHub-Login: totherme
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6641#issuecomment-76973503
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks -- I've pulled the r8e version into a separate file. Let me know if I should factor common stuff into an androidndk_common.nix file, or if you want me to squash those two commits together.
+@gridaphobe Yep, that would be nice.
+
+Note for merger/reviewer: note that github view sorts commits with the same commiter date in a strange way (most notably, "reorganize" and "refactor" commits must be swapped for this changeset to make sense), yet "Files changes" are correct. I hope that merging with "merge" button does exactly git-merge.
