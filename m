@@ -1,23 +1,28 @@
-From: "nckx" <nckx@users.noreply.github.com>
+From: "dasuxullebt" <dasuxullebt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add information about git-based pkgs
-Date: Tue, 03 Mar 2015 04:54:40 +0000
-Message-ID: <6539.c76887152@nixpkgs.nixlore.dev>
-In-Reply-To: <6539@nixpkgs.nixlore.dev>
-References: <6539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Submit/x2goclient
+Date: Tue, 03 Mar 2015 12:14:28 +0000
+Message-ID: <6301.c76934682@nixpkgs.nixlore.dev>
+In-Reply-To: <6301@nixpkgs.nixlore.dev>
+References: <6301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6539#issuecomment-76887152
-X-GitHub-Login: nckx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6301#issuecomment-76934682
+X-GitHub-Login: dasuxullebt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some form of standard date-based versioning for the vast majority of VCS packages is sorely needed. I also agree with adding a mandatory, uniform tag, whether it's `-nixpkg` or something else, to all "unofficial" versions
+On 01.03.2015 04:21, Tobias Geerinckx-Rice wrote:
 
-_That said..._
+> Hi @dasuxullebt https://github.com/dasuxullebt, are you still working
+> on this?
 
-**< :bike: >**
+Not currently. The computer where I installed NixOS is broken. Maybe I 
+will soon try to continue it in a VM, but feel free to continue it.
 
-Some packages use `git describe` or similar to provide a more descriptive version string in their interface and/or documentation. In those specific cases, it would be a tiny step back (or downright confusing) to enforce a different scheme at the packaging level, and it would be nice to have a (documented!) way around that formatting **must**. The tag would remain in all cases.
+Regards
+CSS
 
-**</ :bike: >**
+> —
+> Reply to this email directly or view it on GitHub
+> https://github.com/NixOS/nixpkgs/pull/6301#issuecomment-76567919.
