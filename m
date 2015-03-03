@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "totherme" <totherme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: llvmPackages.lldb is broken in master
-Date: Tue, 03 Mar 2015 15:10:42 +0000
-Message-ID: <6636.c76962951@nixpkgs.nixlore.dev>
-In-Reply-To: <6636@nixpkgs.nixlore.dev>
-References: <6636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add option to build old androidndk r8e.
+Date: Tue, 03 Mar 2015 15:34:55 +0000
+Message-ID: <6645.c76967996@nixpkgs.nixlore.dev>
+In-Reply-To: <6645@nixpkgs.nixlore.dev>
+References: <6645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6636#issuecomment-76962951
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6645#issuecomment-76967996
+X-GitHub-Login: totherme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-3.5.1 update doesn't fix it by itself.
+Thanks -- I've pulled the r8e version into a separate file. Let me know if I should factor common stuff into an androidndk_common.nix file, or if you want me to squash those two commits together.
