@@ -1,15 +1,20 @@
-From: "falsifian" <falsifian@users.noreply.github.com>
+From: "svenkeidel" <svenkeidel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphviz: Patch to fix CVE-2014-9157 (release-14.12)
-Date: Tue, 03 Mar 2015 17:29:20 +0000
-Message-ID: <6627.merged.1425403760@nixpkgs.nixlore.dev>
-In-Reply-To: <6627@nixpkgs.nixlore.dev>
-References: <6627@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eclipse: update to 4.4.2
+Date: Tue, 03 Mar 2015 17:58:01 +0000
+Message-ID: <6648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6627
-X-GitHub-Login: falsifian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6648
+X-GitHub-Login: svenkeidel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-14.12 as e4971bb7139de6661b42a0c60b0e194f231d8eb8.
+I updated eclipse to version 4.4.2. I calculated the hash for the 32bit version with `nix-hash --type sha256 eclipse-SDK-4.4.2-linux-gtk.tar.gz`. Hope that is ok since `sha256sum eclipse-SDK-4.4.2-linux-gtk.tar.gz` returns a different result.
+
+Best,
+Sven
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6648
+base-commit: c6d31ad7229344ba50086ccdcf6b86f47a3e2ded
