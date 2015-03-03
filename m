@@ -1,15 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "totherme" <totherme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: glibc TODO: update to 2.21 or fix security
-Date: Tue, 03 Mar 2015 11:15:53 +0000
-Message-ID: <6578.c76927507@nixpkgs.nixlore.dev>
-In-Reply-To: <6578@nixpkgs.nixlore.dev>
-References: <6578@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add option to build old androidndk r8e.
+Date: Tue, 03 Mar 2015 14:11:48 +0000
+Message-ID: <6645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6578#issuecomment-76927507
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6645
+X-GitHub-Login: totherme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I pushed (and tested) the update atop staging, together with a few other changes that looked safe. However, with the build queue that long, it might take a week or more to have binaries.
+This version is the one required to build mobile Firefox. See build
+documentation here:
+
+https://wiki.mozilla.org/Mobile/Fennec/Android/Detailed_build_instructions#Install_Android_NDK
+
+@svanderburg
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6645
+base-commit: b9c02fe7a3029def1f5ffbf99c780b121bdf0acc
