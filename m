@@ -1,12 +1,12 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] add browse-kill-ring emacs package
-Date: Tue, 03 Mar 2015 06:08:57 +0000
-Message-ID: <6641.patch.e7061857c113@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] add ido-ubiquitous emacs package
+Date: Tue, 03 Mar 2015 06:08:58 +0000
+Message-ID: <6641.patch.34e69a2572c7@nixpkgs.nixlore.dev>
 In-Reply-To: <6641@nixpkgs.nixlore.dev>
 References: <6641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6641/commits/e7061857c11374bd4ecab86f352141ae137f353a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6641/commits/34e69a2572c7a09fb53fb4033cbfe2d7ef47ee66
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,29 +17,29 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 16 insertions(+)
 
 diff --git a/pkgs/top-level/emacs-packages.nix b/pkgs/top-level/emacs-packages.nix
-index 458978932bf4..f33033d12d23 100644
+index f33033d12d23..2b96e0bb14a0 100644
 --- a/pkgs/top-level/emacs-packages.nix
 +++ b/pkgs/top-level/emacs-packages.nix
-@@ -171,6 +171,22 @@ let self = _self // overrides;
+@@ -512,6 +512,22 @@ let self = _self // overrides;
      meta = { licence = gpl3Plus; };
    };
  
-+  browse-kill-ring = melpaBuild rec {
-+    pname   = "browse-kill-ring";
-+    version = "20140104";
++  ido-ubiquitous = melpaBuild rec {
++    pname   = "ido-ubiquitous";
++    version = "2.17";
 +    src = fetchFromGitHub {
-+      owner  = pname;
++      owner  = "DarwinAwardWinner";
 +      repo   = pname;
-+      rev    = "f81ca5f14479fa9e938f89bf8f6baa3c4bdfb755";
-+      sha256 = "149g4qs5dqy6yzdj5smb39id5f72bz64qfv5bjf3ssvhwl2rfba8";
++      rev    = "323e4cddc05d5a4546c1b64132b2b1e9f8896452";
++      sha256 = "0wdjz3cqzrxhrk68g5gyvc9j2rb6f4yw00xbjgw9ldwlhmkwy5ja";
 +    };
 +    meta = {
-+      description = "Interactively insert items from Emacs kill-ring";
-+      homepage = https://github.com/browse-kill-ring/browse-kill-ring/;
-+      license = gpl2Plus;
++      description = "Does what you expected ido-everywhere to do in Emacs";
++      homepage = https://github.com/DarwinAwardWinner/ido-ubiquitous/;
++      license = gpl3Plus;
 +    };
 +  };
 +
-   change-inner = melpaBuild rec {
-     pname   = "change-inner";
-     version = "20130208";
+   idris-mode = melpaBuild rec {
+     pname   = "idris-mode";
+     version = "0.9.15";
