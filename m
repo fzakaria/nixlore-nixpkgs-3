@@ -1,15 +1,17 @@
-From: "svenkeidel" <svenkeidel@users.noreply.github.com>
+From: "mirdhyn" <mirdhyn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eclipse: update to 4.4.2
-Date: Tue, 03 Mar 2015 17:59:12 +0000
-Message-ID: <6648.c76998595@nixpkgs.nixlore.dev>
-In-Reply-To: <6648@nixpkgs.nixlore.dev>
-References: <6648@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] new package: heroku-toolbelt
+Date: Tue, 03 Mar 2015 18:25:07 +0000
+Message-ID: <6649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6648#issuecomment-76998595
-X-GitHub-Login: svenkeidel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6649
+X-GitHub-Login: mirdhyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess Travis will tell us which sha is correct.
+Adding heroku-toolbelt package (+ myself as maintainer)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6649
+base-commit: 066d6146fc4d84848095b2633d4a82330c271121
