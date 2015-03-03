@@ -1,16 +1,15 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mkForce on environment.etc.*.source does not have "forcing" effect
-Date: Tue, 03 Mar 2015 19:34:24 +0000
-Message-ID: <6161.c77017261@nixpkgs.nixlore.dev>
-In-Reply-To: <6161@nixpkgs.nixlore.dev>
-References: <6161@nixpkgs.nixlore.dev>
+Subject: Re: bloomfilter-2.0.0.0 won't build on 32-bit machines
+Date: Tue, 03 Mar 2015 20:46:52 +0000
+Message-ID: <6292.c77030935@nixpkgs.nixlore.dev>
+In-Reply-To: <6292@nixpkgs.nixlore.dev>
+References: <6292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6161#issuecomment-77017261
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6292#issuecomment-77030935
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No I did not change anything.
-I do not see any modification which could explain such difference.
+@xplat, please feel free to submit a PR that implements a better solution..
