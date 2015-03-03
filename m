@@ -1,12 +1,12 @@
 From: "Eric Seidel" <gridaphobe@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/19] add tracking of impurities to stdenv.
-Date: Tue, 03 Mar 2015 22:08:49 +0000
-Message-ID: <6653.patch.5de7e00f9d6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/19] enable building binutils on darwin
+Date: Tue, 03 Mar 2015 22:08:50 +0000
+Message-ID: <6653.patch.bf95587247e0@nixpkgs.nixlore.dev>
 In-Reply-To: <6653@nixpkgs.nixlore.dev>
 References: <6653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6653/commits/5de7e00f9d6f528d50795acda0a9aa643ffa6f8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6653/commits/bf95587247e0a65d4cafd19c8891aa836058101b
 X-GitHub-Login: pikajude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,71 +14,60 @@ Content-Transfer-Encoding: 8bit
 
 work done by @copumpkin
 ---
- pkgs/stdenv/generic/default.nix | 20 ++++++++++++++++++--
- 1 file changed, 18 insertions(+), 2 deletions(-)
+ pkgs/development/tools/misc/binutils/default.nix | 8 ++++----
+ pkgs/top-level/all-packages.nix                  | 8 +++-----
+ 2 files changed, 7 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
-index 751366e38d23..a432d3fd460c 100644
---- a/pkgs/stdenv/generic/default.nix
-+++ b/pkgs/stdenv/generic/default.nix
-@@ -10,6 +10,8 @@ let lib = import ../../../lib; in lib.makeOverridable (
- , setupScript ? ./setup.sh
- 
- , extraBuildInputs ? []
-+, __stdenvImpureHostDeps ? []
-+, __extraImpureHostDeps ? []
+diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
+index f740c60c4877..995ced933f92 100644
+--- a/pkgs/development/tools/misc/binutils/default.nix
++++ b/pkgs/development/tools/misc/binutils/default.nix
+@@ -1,9 +1,8 @@
+ { stdenv, fetchurl, noSysDirs, zlib
+ , cross ? null, gold ? true, bison ? null
++, libintlOrEmpty
  }:
  
- let
-@@ -71,14 +73,13 @@ let
+-assert !stdenv.isDarwin;
+-
+ let basename = "binutils-2.23.1"; in
  
-   unsafeGetAttrPos = builtins.unsafeGetAttrPos or (n: as: null);
+ with { inherit (stdenv.lib) optional optionals optionalString; };
+@@ -37,7 +36,7 @@ stdenv.mkDerivation rec {
+   ];
  
--  defaultNativeBuildInputs = extraBuildInputs ++
-+  defaultNativeBuildInputs = [ cc ] ++ extraBuildInputs ++
-     [ ../../build-support/setup-hooks/move-docs.sh
-       ../../build-support/setup-hooks/compress-man-pages.sh
-       ../../build-support/setup-hooks/strip.sh
-       ../../build-support/setup-hooks/patch-shebangs.sh
-       ../../build-support/setup-hooks/move-sbin.sh
-       ../../build-support/setup-hooks/move-lib64.sh
--      cc
-     ];
+   nativeBuildInputs = optional gold bison;
+-  buildInputs = [ zlib ];
++  buildInputs = [ zlib ] ++ libintlOrEmpty;
  
-   # Add a utility function to produce derivations that use this
-@@ -128,6 +129,12 @@ let
-           propagatedBuildInputs = attrs.propagatedBuildInputs or [];
-           propagatedNativeBuildInputs = attrs.propagatedNativeBuildInputs or [];
-           crossConfig = attrs.crossConfig or null;
+   inherit noSysDirs;
+ 
+@@ -56,7 +55,8 @@ stdenv.mkDerivation rec {
+ 
+   # As binutils takes part in the stdenv building, we don't want references
+   # to the bootstrap-tools libgcc (as uses to happen on arm/mips)
+-  NIX_CFLAGS_COMPILE = "-static-libgcc";
++  NIX_CFLAGS_COMPILE = if (!stdenv.isDarwin) then "-static-libgcc" else
++    "-Wno-string-plus-int -Wno-deprecated-declarations";
+ 
+   configureFlags =
+     [ "--enable-shared" "--enable-deterministic-archives" ]
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9fcacf55c043..5f9f576a788f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4704,11 +4704,9 @@ let
+ 
+   bam = callPackage ../development/tools/build-managers/bam {};
+ 
+-  binutils = if stdenv.isDarwin
+-    then import ../build-support/native-darwin-cctools-wrapper {inherit stdenv;}
+-    else callPackage ../development/tools/misc/binutils {
+-      inherit noSysDirs;
+-    };
++  binutils = if stdenv.isDarwin then darwin.binutils else binutils-raw;
 +
-+          __impureHostDeps = attrs.__impureHostDeps or [];
-+          __propagatedImpureHostDeps = attrs.__propagatedImpureHostDeps or [];
-+
-+          computedImpureHostDeps           = lib.concatMap (input: input.__propagatedImpureHostDeps or []) (extraBuildInputs ++ buildInputs ++ nativeBuildInputs);
-+          computedPropagatedImpureHostDeps = lib.concatMap (input: input.__propagatedImpureHostDeps or []) (propagatedBuildInputs ++ propagatedNativeBuildInputs);
-         in
-         {
-           builder = attrs.realBuilder or shell;
-@@ -144,6 +151,14 @@ let
-           nativeBuildInputs = nativeBuildInputs ++ (if crossConfig == null then buildInputs else []);
-           propagatedNativeBuildInputs = propagatedNativeBuildInputs ++
-             (if crossConfig == null then propagatedBuildInputs else []);
-+
-+          __impureHostDeps = lib.unique (lib.sort (x: y: x < y) (computedImpureHostDeps ++ computedPropagatedImpureHostDeps ++ __propagatedImpureHostDeps ++ __impureHostDeps ++ __extraImpureHostDeps ++ [
-+            "/dev/zero"
-+            "/dev/random"
-+            "/dev/urandom"
-+            "/bin/sh"
-+          ]));
-+          __propagatedImpureHostDeps = lib.unique (lib.sort (x: y: x < y) (computedPropagatedImpureHostDeps ++ __propagatedImpureHostDeps));
-         }))) (
-       {
-         # The meta attribute is passed in the resulting attribute set,
-@@ -168,6 +183,7 @@ let
-     (if isNull allowedRequisites then {} else { allowedRequisites = allowedRequisites ++ defaultNativeBuildInputs; }) //
-     {
-       inherit system name;
-+      __impureHostDeps = __stdenvImpureHostDeps;
++  binutils-raw = callPackage ../development/tools/misc/binutils { inherit noSysDirs; };
  
-       builder = shell;
- 
+   binutils_nogold = lowPrio (callPackage ../development/tools/misc/binutils {
+     inherit noSysDirs;
