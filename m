@@ -1,15 +1,16 @@
-From: "xplat" <xplat@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bloomfilter-2.0.0.0 won't build on 32-bit machines
-Date: Tue, 03 Mar 2015 18:08:17 +0000
-Message-ID: <6292.c77000448@nixpkgs.nixlore.dev>
-In-Reply-To: <6292@nixpkgs.nixlore.dev>
-References: <6292@nixpkgs.nixlore.dev>
+Subject: Re: mkForce on environment.etc.*.source does not have "forcing" effect
+Date: Tue, 03 Mar 2015 19:34:24 +0000
+Message-ID: <6161.c77017261@nixpkgs.nixlore.dev>
+In-Reply-To: <6161@nixpkgs.nixlore.dev>
+References: <6161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6292#issuecomment-77000448
-X-GitHub-Login: xplat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6161#issuecomment-77017261
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Making all the reverse deps of bloomfilter 64-bit only is not a fix for this issue.
+No I did not change anything.
+I do not see any modification which could explain such difference.
