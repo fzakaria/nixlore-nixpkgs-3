@@ -1,12 +1,12 @@
 From: "Eric Seidel" <gridaphobe@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/19] add/update various darwin-specific tools
-Date: Tue, 03 Mar 2015 22:08:56 +0000
-Message-ID: <6653.patch.da7693359404@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/19] add pure-darwin stdenv
+Date: Tue, 03 Mar 2015 22:08:57 +0000
+Message-ID: <6653.patch.7e7ff560c927@nixpkgs.nixlore.dev>
 In-Reply-To: <6653@nixpkgs.nixlore.dev>
 References: <6653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6653/commits/da7693359404e519aa3fc5afcefa20f7326df3db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6653/commits/7e7ff560c927587228bca16cb7c111cead5dc35a
 X-GitHub-Login: pikajude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,511 +14,567 @@ Content-Transfer-Encoding: 8bit
 
 work done by @copumpkin
 ---
- pkgs/os-specific/darwin/apple-sdk/default.nix | 119 ++++++++++++++++++
- .../darwin/apple-sdk/frameworks.nix           | 119 ++++++++++++++++++
- pkgs/os-specific/darwin/binutils/default.nix  |  39 ++++++
- pkgs/os-specific/darwin/cctools/port.nix      |  12 +-
- .../darwin/command-line-tools/default.nix     |  43 -------
- pkgs/os-specific/darwin/cxxfilt/default.nix   |   9 ++
- pkgs/os-specific/darwin/libtool/default.nix   |  10 ++
- pkgs/os-specific/darwin/sw_vers/default.nix   |  27 ++++
- pkgs/top-level/all-packages.nix               |  13 +-
- 9 files changed, 337 insertions(+), 54 deletions(-)
- create mode 100644 pkgs/os-specific/darwin/apple-sdk/default.nix
- create mode 100644 pkgs/os-specific/darwin/apple-sdk/frameworks.nix
- create mode 100644 pkgs/os-specific/darwin/binutils/default.nix
- delete mode 100644 pkgs/os-specific/darwin/command-line-tools/default.nix
- create mode 100644 pkgs/os-specific/darwin/cxxfilt/default.nix
- create mode 100644 pkgs/os-specific/darwin/libtool/default.nix
- create mode 100644 pkgs/os-specific/darwin/sw_vers/default.nix
+ pkgs/stdenv/darwin/default.nix              | 368 ++++++++++++++------
+ pkgs/stdenv/darwin/make-bootstrap-tools.nix |  16 +-
+ pkgs/stdenv/darwin/prehook.nix              |   9 -
+ pkgs/stdenv/darwin/trivialBootstrap.sh      |  66 ----
+ 4 files changed, 276 insertions(+), 183 deletions(-)
+ delete mode 100644 pkgs/stdenv/darwin/prehook.nix
+ delete mode 100644 pkgs/stdenv/darwin/trivialBootstrap.sh
 
-diff --git a/pkgs/os-specific/darwin/apple-sdk/default.nix b/pkgs/os-specific/darwin/apple-sdk/default.nix
-new file mode 100644
-index 000000000000..785ae3ec3e01
---- /dev/null
-+++ b/pkgs/os-specific/darwin/apple-sdk/default.nix
-@@ -0,0 +1,119 @@
-+{ stdenv, fetchurl, xar, gzip, cpio }:
-+
-+let
-+  # I'd rather not "export" this, since they're somewhat monolithic and encourage bad habits.
-+  # Also, the include directory inside here should be captured (almost?) entirely by our more
-+  # precise Apple package structure, so with any luck it's unnecessary.
-+  sdk = stdenv.mkDerivation rec {
-+    version = "10.9";
-+    name    = "MacOS_SDK-${version}";
-+
-+    src = fetchurl {
-+      url    = "http://swcdn.apple.com/content/downloads/00/14/031-07556/i7hoqm3awowxdy48l34uel4qvwhdq8lgam/DevSDK_OSX109.pkg";
-+      sha256 = "0x6r61h78r5cxk9dbw6fnjpn6ydi4kcajvllpczx3mi52crlkm4x";
-+    };
-+
-+    buildInputs = [ xar gzip cpio ];
-+
-+    phases = [ "unpackPhase" "installPhase" "fixupPhase" ];
-+
-+    unpackPhase = ''
-+      xar -x -f $src
-+    '';
-+
-+    installPhase = ''
-+      start="$(pwd)"
-+      mkdir -p $out
-+      cd $out
-+      cat $start/Payload | gzip -d | cpio -idm
-+
-+      mv usr/* .
-+      rmdir usr
-+
-+      mv System/* .
-+      rmdir System
-+
-+      cd Library/Frameworks/QuartzCore.framework/Versions/A/Headers
-+      for file in CI*.h; do
-+        rm $file
-+        ln -s ../Frameworks/CoreImage.framework/Versions/A/Headers/$file
-+      done
-+    '';
-+
-+    meta = with stdenv.lib; {
-+      description = "Apple SDK ${version}";
-+      maintainers = with maintainers; [ copumpkin ];
-+      platforms   = platforms.darwin;
-+    };
-+  };
-+
-+  framework = name: deps: stdenv.mkDerivation {
-+    name = "apple-framework-${name}";
-+
-+    phases = [ "installPhase" "fixupPhase" ];
-+
-+    installPhase = ''
-+      linkFramework() {
-+        local path="$1"
-+        local dest="$out/Library/Frameworks/$path"
-+        local name="$(basename "$path" .framework)"
-+        local current="$(readlink "/System/Library/Frameworks/$path/Versions/Current")"
-+
-+        mkdir -p "$dest"
-+        pushd "$dest" >/dev/null
-+
-+        ln -s "${sdk}/Library/Frameworks/$path/Versions/$current/Headers"
-+        ln -s -L "/System/Library/Frameworks/$path/Versions/$current/$name"
-+        ln -s -L "/System/Library/Frameworks/$path/Versions/$current/Resources"
-+
-+        if [ -f "/System/Library/Frameworks/$path/module.map" ]; then
-+          ln -s "/System/Library/Frameworks/$path/module.map"
-+        fi
-+
-+        pushd "${sdk}/Library/Frameworks/$path/Versions/$current" >/dev/null
-+        local children=$(echo Frameworks/*.framework)
-+        popd >/dev/null
-+
-+        for child in $children; do
-+          childpath="$path/Versions/$current/$child"
-+          linkFramework "$childpath"
-+        done
-+
-+        if [ -d "$dest/Versions/$current" ]; then
-+          mv $dest/Versions/$current/* .
-+        fi
-+
-+        popd >/dev/null
-+      }
-+
-+      linkFramework "${name}.framework"
-+    '';
-+
-+    propagatedBuildInputs = deps;
-+
-+    # Not going to bother being more precise than this...
-+    __propagatedImpureHostDeps = [ "/System/Library/Frameworks/${name}.framework/Versions" ];
-+
-+    meta = with stdenv.lib; {
-+      description = "Apple SDK framework ${name}";
-+      maintainers = with maintainers; [ copumpkin ];
-+      platforms   = platforms.darwin;
-+    };
-+  };
-+in rec {
-+  libs = {
-+    xpc = stdenv.mkDerivation {
-+      name   = "apple-lib-xpc";
-+      phases = [ "installPhase" "fixupPhase" ];
-+
-+      installPhase = ''
-+        mkdir -p $out/include
-+        pushd $out/include >/dev/null
-+        ln -s "${sdk}/include/xpc"
-+        popd >/dev/null
-+      '';
-+    };
-+  };
-+
-+  frameworks = stdenv.lib.mapAttrs framework (import ./frameworks.nix { inherit frameworks libs; });
-+}
-diff --git a/pkgs/os-specific/darwin/apple-sdk/frameworks.nix b/pkgs/os-specific/darwin/apple-sdk/frameworks.nix
-new file mode 100644
-index 000000000000..839996c6f2ea
---- /dev/null
-+++ b/pkgs/os-specific/darwin/apple-sdk/frameworks.nix
-@@ -0,0 +1,119 @@
-+# Current as of 10.9
-+# Epic weird knot-tying happening here.
-+# TODO: clean up the process for generating this and include it
-+
-+{ frameworks, libs }:
-+
-+with frameworks; with libs; {
-+  AGL                     = [ Carbon OpenGL ];
-+  AVFoundation            = [ ApplicationServices CoreGraphics ];
-+  AVKit                   = [];
-+  Accounts                = [];
-+  AddressBook             = [ Carbon CoreFoundation ];
-+  AppKit                  = [ QuartzCore ];
-+  AppKitScripting         = [];
-+  AppleScriptKit          = [];
-+  AppleScriptObjC         = [];
-+  AppleShareClientCore    = [ CoreServices ];
-+  AudioToolbox            = [ AudioUnit CoreAudio CoreFoundation CoreMIDI ];
-+  AudioUnit               = [ AudioToolbox Carbon CoreAudio CoreFoundation ];
-+  AudioVideoBridging      = [ Foundation ];
-+  Automator               = [];
-+  CFNetwork               = [ CoreFoundation ];
-+  CalendarStore           = [];
-+  Cocoa                   = [];
-+  Collaboration           = [];
-+  CoreAudio               = [ CoreFoundation IOKit ];
-+  CoreAudioKit            = [ AudioUnit ];
-+  CoreData                = [];
-+  CoreFoundation          = [];
-+  CoreGraphics            = [ CoreFoundation IOKit IOSurface ];
-+  CoreLocation            = [];
-+  CoreMIDI                = [ CoreFoundation ];
-+  CoreMIDIServer          = [];
-+  CoreMedia               = [ ApplicationServices AudioToolbox CoreAudio CoreFoundation CoreGraphics CoreVideo ];
-+  CoreMediaIO             = [ CoreFoundation CoreMedia ];
-+  CoreText                = [ CoreFoundation CoreGraphics ];
-+  CoreVideo               = [ ApplicationServices CoreFoundation CoreGraphics IOSurface OpenGL ];
-+  CoreWLAN                = [];
-+  DVComponentGlue         = [ CoreServices QuickTime ];
-+  DVDPlayback             = [];
-+  DirectoryService        = [ CoreFoundation ];
-+  DiscRecording           = [ CoreFoundation CoreServices IOKit ];
-+  DiscRecordingUI         = [];
-+  DiskArbitration         = [ CoreFoundation IOKit ];
-+  DrawSprocket            = [ Carbon ];
-+  EventKit                = [];
-+  ExceptionHandling       = [];
-+  FWAUserLib              = [];
-+  ForceFeedback           = [ CoreFoundation IOKit ];
-+  Foundation              = [ CoreFoundation Security ApplicationServices AppKit ];
-+  GLKit                   = [ CoreFoundation ];
-+  GLUT                    = [ GL OpenGL ];
-+  GSS                     = [];
-+  GameController          = [];
-+  GameKit                 = [ Foundation ];
-+  ICADevices              = [ Carbon CoreFoundation IOBluetooth ];
-+  IMServicePlugIn         = [];
-+  IOBluetoothUI           = [ IOBluetooth ];
-+  IOKit                   = [ CoreFoundation ];
-+  IOSurface               = [ CoreFoundation IOKit xpc ];
-+  ImageCaptureCore        = [];
-+  ImageIO                 = [ CoreFoundation CoreGraphics ];
-+  InputMethodKit          = [ Carbon ];
-+  InstallerPlugins        = [];
-+  InstantMessage          = [];
-+  JavaFrameEmbedding      = [];
-+  JavaScriptCore          = [ CoreFoundation ];
-+  Kerberos                = [];
-+  Kernel                  = [ CoreFoundation IOKit UserNotification ];
-+  LDAP                    = [];
-+  LatentSemanticMapping   = [ Carbon CoreFoundation ];
-+  MapKit                  = [];
-+  MediaAccessibility      = [ CoreFoundation CoreGraphics CoreText QuartzCore ];
-+  MediaToolbox            = [ AudioToolbox CoreFoundation CoreMedia ];
-+  NetFS                   = [ CoreFoundation ];
-+  OSAKit                  = [ Carbon ];
-+  OpenAL                  = [];
-+  OpenCL                  = [ CL IOSurface OpenGL ];
-+  OpenGL                  = [];
-+  PCSC                    = [];
-+  PreferencePanes         = [];
-+  PubSub                  = [];
-+  Python                  = [ ApplicationServices ];
-+  QTKit                   = [ QuickTime ];
-+  QuickLook               = [ ApplicationServices CoreFoundation ];
-+  QuickTime               = [ ApplicationServices AudioUnit Carbon CoreAudio CoreServices OpenGL QuartzCore ];
-+  Ruby                    = [];
-+  RubyCocoa               = [];
-+  SceneKit                = [];
-+  ScreenSaver             = [];
-+  Scripting               = [];
-+  ScriptingBridge         = [];
-+  Security                = [ CoreFoundation ];
-+  SecurityFoundation      = [];
-+  SecurityInterface       = [ Security ];
-+  ServiceManagement       = [ CoreFoundation Security ];
-+  Social                  = [];
-+  SpriteKit               = [];
-+  StoreKit                = [];
-+  SyncServices            = [];
-+  SystemConfiguration     = [ CoreFoundation Security ];
-+  TWAIN                   = [ Carbon ];
-+  Tcl                     = [];
-+  Tk                      = [ ApplicationServices Carbon X11 ];
-+  VideoDecodeAcceleration = [ CoreFoundation CoreVideo ];
-+  VideoToolbox            = [ CoreFoundation CoreMedia CoreVideo ];
-+  WebKit                  = [ ApplicationServices Carbon JavaScriptCore OpenGL X11 ];
-+
-+  # Umbrellas
-+  Accelerate          = [ CoreGraphics ];
-+  ApplicationServices = [ CoreFoundation CoreServices CoreText ImageIO ];
-+  Carbon              = [ ApplicationServices CoreFoundation CoreServices HIToolbox Help IOKit Security ];
-+  CoreServices        = [ CFNetwork CoreFoundation DiskArbitration Security ];
-+  IOBluetooth         = [ IOKit ];
-+  JavaVM              = [];
-+  OpenDirectory       = [ CoreFoundation Foundation ];
-+  Quartz              = [ QuickLook ];
-+  QuartzCore          = [ ApplicationServices CoreFoundation CoreVideo ];
-+}
-\ No newline at end of file
-diff --git a/pkgs/os-specific/darwin/binutils/default.nix b/pkgs/os-specific/darwin/binutils/default.nix
-new file mode 100644
-index 000000000000..abe4aa67b143
---- /dev/null
-+++ b/pkgs/os-specific/darwin/binutils/default.nix
-@@ -0,0 +1,39 @@
-+{ stdenv, binutils-raw, cctools }:
-+
-+stdenv.mkDerivation {
-+  name = "cctools-binutils-darwin";
-+  buildCommand = ''
-+    mkdir -p $out/bin $out/include
-+
-+    ln -s ${binutils-raw}/bin/c++filt $out/bin/c++filt
-+
-+    # We specifically need:
-+    # - ld: binutils doesn't provide it on darwin
-+    # - as: as above
-+    # - ar: the binutils one prodices .a files that the cctools ld doesn't like
-+    # - ranlib: for compatibility with ar
-+    # - dsymutil: soon going away once it goes into LLVM (this one is fake anyway)
-+    # - otool: we use it for some of our name mangling
-+    # - install_name_tool: we use it to rewrite stuff in our bootstrap tools
-+    # - strip: the binutils one seems to break mach-o files
-+    # - lipo: gcc build assumes it exists
-+    # - nm: the gnu one doesn't understand many new load commands
-+    for i in ar ranlib as dsymutil install_name_tool ld strip otool lipo nm strings size; do
-+      ln -sf "${cctools}/bin/$i" "$out/bin/$i"
-+    done
-+
-+    for i in ${binutils-raw}/include/*.h; do
-+      ln -s "$i" "$out/include/$(basename $i)"
-+    done
-+
-+    for i in ${cctools}/include/*; do
-+      ln -s "$i" "$out/include/$(basename $i)"
-+    done
-+
-+    # FIXME: this will give us incorrect man pages for bits of cctools
-+    ln -s ${binutils-raw}/share $out/share
-+    ln -s ${binutils-raw}/lib $out/lib
-+
-+    ln -s ${cctools}/libexec $out/libexec
-+  '';
-+}
-diff --git a/pkgs/os-specific/darwin/cctools/port.nix b/pkgs/os-specific/darwin/cctools/port.nix
-index bfb389ef37cf..e8d113db3658 100644
---- a/pkgs/os-specific/darwin/cctools/port.nix
-+++ b/pkgs/os-specific/darwin/cctools/port.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, autoconf, automake, libtool
-+{ stdenv, fetchFromGitHub, autoconf, automake, libtool
- , llvm, libcxx, libcxxabi, clang, openssl, libuuid
- , libobjc ? null
+diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+index 2502882123eb..9f3933ed6807 100644
+--- a/pkgs/stdenv/darwin/default.nix
++++ b/pkgs/stdenv/darwin/default.nix
+@@ -4,137 +4,307 @@
+ , config      ? {}
  }:
-@@ -8,14 +8,11 @@ let
-     name = "cctools-port-${version}";
-     version = "862";
  
--    src = let
--      # Should be fetchFromGitHub but it was whining so this will do for now
-+    src = fetchFromGitHub {
-       owner  = "tpoechtrager";
-       repo   = "cctools-port";
-       rev    = "59d21d2c793c51d205c8b4ab14b9b28e63c72445";
--    in fetchurl {
--      url    = "https://github.com/${owner}/${repo}/archive/${rev}.tar.gz";
--      sha256 = "01f31ijpnplbiyp7ldwzy8vbkn3j3m56n5blsvsav5nlp4lp2g71";
-+      sha256 = "11cfn49k30kla9z4sr094cfsfj41jryq2wj80sb761v596q6ai4r";
-     };
- 
-     buildInputs = [ autoconf automake libtool openssl libuuid ] ++
-@@ -32,7 +29,8 @@ let
-     configureFlags = stdenv.lib.optionals (!stdenv.isDarwin) [ "CXXFLAGS=-I${libcxx}/include/c++/v1" ];
- 
-     postPatch = ''
--      sed -i -e 's/addStandardLibraryDirectories = true/addStandardLibraryDirectories = false/' cctools/ld64/src/ld/Options.cpp
-+      substituteInPlace cctools/ld64/src/ld/Options.cpp \
-+        --replace "addStandardLibraryDirectories = true" "addStandardLibraryDirectories = false"
- 
-       # FIXME: there are far more absolute path references that I don't want to fix right now
-       substituteInPlace cctools/configure.ac \
-diff --git a/pkgs/os-specific/darwin/command-line-tools/default.nix b/pkgs/os-specific/darwin/command-line-tools/default.nix
-deleted file mode 100644
-index c437c76cfd6a..000000000000
---- a/pkgs/os-specific/darwin/command-line-tools/default.nix
-+++ /dev/null
-@@ -1,43 +0,0 @@
--{ stdenv, fetchurl, xar, gzip, cpio }:
+-rec {
+-  allPackages = import ../../top-level/all-packages.nix;
 -
--let
--  pkg = { name, sha256 }: stdenv.mkDerivation {
--    inherit name;
+-  bootstrapTools = derivation {
+-    inherit system;
 -
--    src = fetchurl {
--      url = "http://swcdn.apple.com/content/downloads/00/14/031-07556/i7hoqm3awowxdy48l34uel4qvwhdq8lgam/${name}.pkg";
--      inherit sha256;
+-    name    = "trivial-bootstrap-tools";
+-    builder = "/bin/sh";
+-    args    = [ ./trivialBootstrap.sh ];
+-
+-    mkdir   = "/bin/mkdir";
+-    ln      = "/bin/ln";
+-  };
+-
+-  # The simplest stdenv possible to run fetchadc and get the Apple command-line tools
+-  stage0 = rec {
+-    fetchurl = import ../../build-support/fetchurl {
+-      inherit stdenv;
+-      curl = bootstrapTools;
 -    };
 -
--    buildInputs = [ xar gzip cpio ];
--
--    phases = [ "unpackPhase" "installPhase" ];
--
--    unpackPhase = ''
--      xar -x -f $src
--    '';
--
--    installPhase = ''
--      start="$(pwd)"
--      mkdir -p $out
--      cd $out
--      cat $start/Payload | gzip -d | cpio -idm
--    '';
--
--    meta = with stdenv.lib; {
--      description = "Apple developer tools ${name}";
--      maintainers = with maintainers; [ copumpkin ];
--      platforms   = platforms.darwin;
+-    stdenv = import ../generic {
+-      inherit system config;
+-      name         = "stdenv-darwin-boot-0";
+-      shell        = "/bin/bash";
+-      initialPath  = [ bootstrapTools ];
+-      fetchurlBoot = fetchurl;
+-      cc           = "/no-such-path";
 -    };
--  };
--in rec {
--  tools = pkg {
--    name   = "CLTools_Executables";
--    sha256 = "1rqrgip9pwr9d6p1hkd027lzxpymr1qm54jjnkldjjb8m4nps7bp";
--  };
--
--  sdk = pkg {
--    name   = "DevSDK_OSX109";
--    sha256 = "0x6r61h78r5cxk9dbw6fnjpn6ydi4kcajvllpczx3mi52crlkm4x";
--  };
--}
-diff --git a/pkgs/os-specific/darwin/cxxfilt/default.nix b/pkgs/os-specific/darwin/cxxfilt/default.nix
-new file mode 100644
-index 000000000000..86b5f1ec91b7
---- /dev/null
-+++ b/pkgs/os-specific/darwin/cxxfilt/default.nix
-@@ -0,0 +1,9 @@
-+{ stdenv, binutils_raw }:
-+
-+stdenv.mkDerivation {
-+  name = "cxxfilt";
-+  buildCommand = ''
-+    mkdir -p $out/bin
-+    ln -s ${binutils_raw}/bin/c++filt $out/bin/c++filt
-+  '';
-+}
-\ No newline at end of file
-diff --git a/pkgs/os-specific/darwin/libtool/default.nix b/pkgs/os-specific/darwin/libtool/default.nix
-new file mode 100644
-index 000000000000..27b41966f6d2
---- /dev/null
-+++ b/pkgs/os-specific/darwin/libtool/default.nix
-@@ -0,0 +1,10 @@
-+{ stdenv, cctools }:
-+
-+stdenv.mkDerivation {
-+  name = "libtool-darwin-862";
-+
-+  buildCommand = ''
-+    mkdir -p $out/bin
-+    ln -s ${cctools}/bin/libtool $out/bin/libtool
-+  '';
-+}
-\ No newline at end of file
-diff --git a/pkgs/os-specific/darwin/sw_vers/default.nix b/pkgs/os-specific/darwin/sw_vers/default.nix
-new file mode 100644
-index 000000000000..91597f6b36ab
---- /dev/null
-+++ b/pkgs/os-specific/darwin/sw_vers/default.nix
-@@ -0,0 +1,27 @@
-+{ stdenv, binutils_raw }:
-+
-+stdenv.mkDerivation {
-+  name = "sw_vers";
-+  buildCommand = ''
-+    mkdir -p $out/bin
-+    cat >$out/bin/sw_vers <<EOF
-+    #!${stdenv.shell}
-+    if test "\$#" -eq 0 ;
-+    then 
-+      echo "ProductName:    Mac OS X"
-+      echo "ProductVersion: 10.7.5"
-+      echo "BuildVersion:   11G63"
-+    elif [ "\$1" = "-productName" ];
-+    then
-+        echo "Mac OS X"
-+    elif [ "\$1" = "-productVersion" ];
-+    then
-+        echo "10.7.5"
-+    elif [ "\$1" = "-buildVersion" ];
-+    then
-+        echo "11G63"
-+    fi
-+    EOF
-+    chmod a+x $out/bin/sw_vers
-+  '';
-+}
-\ No newline at end of file
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5626dccd9d21..631740b68ed3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6629,11 +6629,9 @@ let
-   libusb1 = callPackage ../development/libraries/libusb1 { };
- 
-   libunwind = if stdenv.isDarwin
--    then callPackage ../development/libraries/libunwind/native.nix {}
-+    then darwin.libunwind
-     else callPackage ../development/libraries/libunwind { };
- 
--  libunwindNative = callPackage ../development/libraries/libunwind/native.nix {};
--
-   libuvVersions = recurseIntoAttrs (callPackage ../development/libraries/libuv { });
- 
-   libv4l = lowPrio (v4l_utils.override {
-@@ -8540,7 +8538,7 @@ let
-       xctoolchain = xcode.toolchain;
-     };
- 
--    cctools = (callPackage ../os-specific/darwin/cctools/port.nix {}).native;
-+    cctools = (callPackage ../os-specific/darwin/cctools/port.nix { inherit libobjc; }).native;
- 
-     maloader = callPackage ../os-specific/darwin/maloader {
-       inherit opencflite;
-@@ -8558,7 +8556,14 @@ let
-     cmdline_sdk   = cmdline.sdk;
-     cmdline_tools = cmdline.tools;
- 
-+    apple_sdk = callPackage ../os-specific/darwin/apple-sdk {};
-+
-     libobjc = apple-source-releases.objc4;
-+
-+    binutils = callPackage ../os-specific/darwin/binutils { inherit cctools; };
-+    libtool = callPackage ../os-specific/darwin/libtool { inherit cctools; };
-+
-+    sw_vers = callPackage ../os-specific/darwin/sw_vers {};
++let
++  fetch = { file, sha256 }: import <nix/fetchurl.nix> {
++    url = "https://dl.dropboxusercontent.com/u/361503/${file}";
++    inherit sha256;
++    executable = true;
    };
  
-   devicemapper = lvm2;
+-  buildTools = import ../../os-specific/darwin/command-line-tools {
+-    inherit (stage0) stdenv fetchurl;
+-    xar  = bootstrapTools;
+-    gzip = bootstrapTools;
+-    cpio = bootstrapTools;
++  bootstrapFiles = {
++    sh    = fetch { file = "sh";    sha256 = "1amnaql1rc6fdsxyav7hmhj8ylf4ccmgsl7v23x4sgw94pkipz78"; };
++    bzip2 = fetch { file = "bzip2"; sha256 = "1f4npmrhx37jnv90by8b39727cam3n811lvglsc6da9xm80g2f5l"; };
++    mkdir = fetch { file = "mkdir"; sha256 = "0x9jqf4rmkykbpkybp40x4d0v0dq99i0r5yk8096mjn1m7s7xa0p"; };
++    cpio  = fetch { file = "cpio";  sha256 = "1a5s8bs14jhhmgrf4cwn92iq8sbz40qhjzj7y35ri84prp9clkc3"; };
+   };
++  tarball = fetch { file = "bootstrap-tools.9.cpio.bz2"; sha256 = "1qfcdavsmfvai6izg5fl0d3j9r61h2hnkmnr8gzqzjjrl71zyhky"; };
++in rec {
++  allPackages = import ../../top-level/all-packages.nix;
+ 
+-  preHook = ''
++  commonPreHook = ''
++    export NIX_ENFORCE_PURITY=1
+     export NIX_IGNORE_LD_THROUGH_GCC=1
+-    export NIX_DONT_SET_RPATH=1
+-    export NIX_NO_SELF_RPATH=1
+-    dontFixLibtool=1
+     stripAllFlags=" " # the Darwin "strip" command doesn't know "-s"
+-    xargsFlags=" "
+     export MACOSX_DEPLOYMENT_TARGET=10.7
+     export SDKROOT=
+-    export SDKROOT_X=/ # FIXME: impure!
+-    export NIX_CFLAGS_COMPILE+=" --sysroot=/var/empty -idirafter $SDKROOT_X/usr/include -F$SDKROOT_X/System/Library/Frameworks -Wno-multichar -Wno-deprecated-declarations"
+-    export NIX_LDFLAGS_AFTER+=" -L$SDKROOT_X/usr/lib"
+     export CMAKE_OSX_ARCHITECTURES=x86_64
+   '';
+ 
+-  # A stdenv that wraps the Apple command-line tools and our other trivial symlinked bootstrap tools
+-  stage1 = rec {
+-    nativePrefix = "${buildTools.tools}/Library/Developer/CommandLineTools/usr";
+-
+-    stdenv = import ../generic {
+-      name = "stdenv-darwin-boot-1";
+-
+-      inherit system config;
+-      inherit (stage0.stdenv) shell initialPath fetchurlBoot;
+-
+-      preHook = preHook + "\n" + ''
+-        export NIX_LDFLAGS_AFTER+=" -L/usr/lib"
+-        export NIX_ENFORCE_PURITY=
+-        export NIX_CFLAGS_COMPILE+=" -isystem ${nativePrefix}/include/c++/v1 -stdlib=libc++"
+-        export NIX_CFLAGS_LINK+=" -stdlib=libc++ -Wl,-rpath,${nativePrefix}/lib"
+-      '';
+-
+-      cc = import ../../build-support/cc-wrapper {
+-        nativeTools  = true;
+-        nativePrefix = nativePrefix;
+-        nativeLibc   = true;
+-        stdenv       = stage0.stdenv;
+-        shell        = "/bin/bash";
+-        cc           = {
+-          name    = "clang-9.9.9";
+-          cc      = "/usr";
+-          outPath = "${buildTools.tools}/Library/Developer/CommandLineTools/usr";
++  # libSystem and its transitive dependencies. Get used to this; it's a recurring theme in darwin land
++  libSystemClosure = [
++    "/usr/lib/libSystem.dylib"
++    "/usr/lib/libSystem.B.dylib"
++    "/usr/lib/libobjc.A.dylib"
++    "/usr/lib/libobjc.dylib"
++    "/usr/lib/libauto.dylib"
++    "/usr/lib/libc++abi.dylib"
++    "/usr/lib/libc++.1.dylib"
++    "/usr/lib/libDiagnosticMessagesClient.dylib"
++    "/usr/lib/system"
++  ];
++
++  # The one dependency of /bin/sh :(
++  binShClosure = [ "/usr/lib/libncurses.5.4.dylib" ];
++
++  bootstrapTools = derivation rec {
++    inherit system tarball;
++
++    name    = "bootstrap-tools";
++    builder = bootstrapFiles.sh; # Not a filename! Attribute 'sh' on bootstrapFiles
++    args    = [ ./unpack-bootstrap-tools.sh ];
++
++    inherit (bootstrapFiles) mkdir bzip2 cpio;
++
++    __impureHostDeps  = binShClosure ++ libSystemClosure;
++  };
++
++  stageFun = step: last: {shell             ? "${bootstrapTools}/bin/sh",
++                          overrides         ? (pkgs: {}),
++                          extraPreHook      ? "",
++                          extraBuildInputs  ? with last.pkgs; [ xz darwin.CF libcxx ],
++                          extraInitialPath  ? [],
++                          allowedRequisites ? null}:
++    let
++      thisStdenv = import ../generic {
++        inherit system config shell extraBuildInputs allowedRequisites;
++
++        name = "stdenv-darwin-boot-${toString step}";
++
++        cc = if isNull last then "/no-such-path" else import ../../build-support/cc-wrapper {
++          inherit shell;
++          inherit (last) stdenv;
++          inherit (last.pkgs.darwin) dyld;
++
++          nativeTools  = true;
++          nativePrefix = bootstrapTools;
++          nativeLibc   = false;
++          libc         = last.pkgs.darwin.Libsystem;
++          cc           = { name = "clang-9.9.9"; outPath = bootstrapTools; };
++        };
++
++        preHook = stage0.stdenv.lib.optionalString (shell == "${bootstrapTools}/bin/sh") ''
++          # Don't patch #!/interpreter because it leads to retained
++          # dependencies on the bootstrapTools in the final stdenv.
++          dontPatchShebangs=1
++        '' + ''
++          ${commonPreHook}
++          ${extraPreHook}
++        '';
++        initialPath  = extraInitialPath ++ [ bootstrapTools ];
++        fetchurlBoot = import ../../build-support/fetchurl {
++          stdenv = stage0.stdenv;
++          curl   = bootstrapTools;
++        };
++
++        # The stdenvs themselves don't use mkDerivation, so I need to specify this here
++        __stdenvImpureHostDeps = binShClosure ++ libSystemClosure;
++        __extraImpureHostDeps  = binShClosure ++ libSystemClosure;
++
++        extraAttrs = { inherit platform; };
++        overrides  = pkgs: (overrides pkgs) // { fetchurl = thisStdenv.fetchurlBoot; };
++      };
++
++      thisPkgs = allPackages {
++        inherit system platform;
++        bootStdenv = thisStdenv;
++      };
++    in { stdenv = thisStdenv; pkgs = thisPkgs; };
++
++  stage0 = stageFun 0 null {
++    overrides = orig: with stage0; rec {
++      darwin = orig.darwin // {
++        Libsystem = stdenv.mkDerivation {
++          name = "bootstrap-Libsystem";
++          buildCommand = ''
++            mkdir -p $out
++            ln -s ${bootstrapTools}/lib $out/lib
++            ln -s ${bootstrapTools}/include-Libsystem $out/include
++          '';
+         };
++        dyld = bootstrapTools;
++      };
++
++      libcxx = stdenv.mkDerivation {
++        name = "bootstrap-libcxx";
++        phases = [ "installPhase" "fixupPhase" ];
++        installPhase = ''
++          mkdir -p $out/lib $out/include
++          ln -s ${bootstrapTools}/lib/libc++.dylib $out/lib/libc++.dylib
++          ln -s ${bootstrapTools}/include/c++      $out/include/c++
++        '';
++        setupHook = ../../development/compilers/llvm/3.5/libc++/setup-hook.sh;
++      };
++
++      libcxxabi = stdenv.mkDerivation {
++        name = "bootstrap-libcxxabi";
++        buildCommand = ''
++          mkdir -p $out/lib
++          ln -s ${bootstrapTools}/lib/libc++abi.dylib $out/lib/libc++abi.dylib
++        '';
+       };
++
++      xz = stdenv.mkDerivation {
++        name = "bootstrap-xz";
++        buildCommand = ''
++          mkdir -p $out/bin
++          ln -s ${bootstrapTools}/bin/xz $out/bin/xz
++        '';
++      };
++    };
++
++    extraBuildInputs = [];
++  };
++
++  persistent0 = _: { inherit (stage0.pkgs) xz; };
++
++  stage1 = with stage0; stageFun 1 stage0 {
++    extraPreHook = "export NIX_CFLAGS_COMPILE+=\" -F${bootstrapTools}/Library/Frameworks\"";
++    extraBuildInputs = [ pkgs.libcxx ];
++
++    allowedRequisites =
++      [ bootstrapTools ] ++ (with pkgs; [ libcxx libcxxabi ]) ++ [ pkgs.darwin.Libsystem ];
++
++    overrides = persistent0;
++  };
++
++  persistent1 = orig: with stage1.pkgs; {
++    inherit
++      zlib patchutils m4 scons flex perl bison unifdef unzip openssl icu python
++      libxml2 gettext sharutils gmp libarchive ncurses pkg-config libedit groff
++      openssh sqlite sed serf openldap db cyrus-sasl expat apr-util subversion xz
++      findfreetype libssh curl cmake autoconf automake libtool ed cpio coreutils;
++
++    darwin = orig.darwin // {
++      inherit (darwin)
++        dyld Libsystem xnu configd libdispatch libclosure launchd;
+     };
+-    pkgs = allPackages {
+-      inherit system platform;
+-      bootStdenv = stdenv;
++  };
++
++  stage2 = with stage1; stageFun 2 stage1 {
++    allowedRequisites =
++      [ bootstrapTools ] ++
++      (with pkgs; [ xz libcxx libcxxabi icu ]) ++
++      (with pkgs.darwin; [ dyld Libsystem CF ]);
++
++    overrides = persistent1;
++  };
++
++  persistent2 = orig: with stage2.pkgs; {
++    inherit
++      patchutils m4 scons flex perl bison unifdef unzip openssl python
++      gettext sharutils libarchive pkg-config groff bash subversion
++      openssh sqlite sed serf openldap db cyrus-sasl expat apr-util
++      findfreetype libssh curl cmake autoconf automake libtool cpio
++      libcxx libcxxabi;
++
++    darwin = orig.darwin // {
++      inherit (darwin)
++        dyld Libsystem xnu configd libdispatch libclosure launchd;
+     };
+   };
+ 
+-  stage2 = rec {
+-    stdenv = import ../generic {
+-      name = "stdenv-darwin-boot-2";
++  stage3 = with stage2; stageFun 3 stage2 {
++    shell = "${pkgs.bash}/bin/bash";
++
++    # We have a valid shell here (this one has no bootstrap-tools runtime deps) so stageFun
++    # enables patchShebangs above. Unfortunately, patchShebangs ignores our $SHELL setting
++    # and instead goes by $PATH, which happens to contain bootstrapTools. So it goes and
++    # patches our shebangs back to point at bootstrapTools. This makes sure bash comes first.
++    extraInitialPath = [ pkgs.bash ];
++
++    allowedRequisites =
++      [ bootstrapTools ] ++
++      (with pkgs; [ icu bash libcxx libcxxabi ]) ++
++      (with pkgs.darwin; [ dyld Libsystem ]);
++
++    overrides = persistent2;
++  };
+ 
+-      inherit system config;
+-      inherit (stage1.stdenv) shell fetchurlBoot preHook cc;
++  persistent3 = orig: with stage3.pkgs; {
++    inherit
++      gnumake gzip gnused bzip2 gnutar gawk ed xz patch libiconv bash
++      libcxxabi libcxx ncurses libffi zlib icu llvm gmp pcre gnugrep
++      coreutils findutils diffutils patchutils;
+ 
+-      initialPath = [ stage1.pkgs.xz ] ++ stage1.stdenv.initialPath;
++    llvmPackages = orig.llvmPackages // {
++      inherit (llvmPackages) llvm clang;
+     };
+-    pkgs = allPackages {
+-      inherit system platform;
+-      bootStdenv = stdenv;
++
++    darwin = orig.darwin // {
++      inherit (darwin) dyld Libsystem CF;
+     };
+   };
+ 
+-  # Use stage1 to build a whole set of actual tools so we don't have to rely on the Apple prebuilt ones or
+-  # the ugly symlinked bootstrap tools anymore.
+-  stage3 = with stage2; import ../generic {
+-    name = "stdenv-darwin-boot-3";
++  stage4 = with stage3; stageFun 4 stage3 {
++    shell = "${pkgs.bash}/bin/bash";
++    extraInitialPath = [ pkgs.bash ];
++    overrides = persistent3;
++  };
++
++  persistent4 = orig: with stage4.pkgs; {
++    inherit
++      gnumake gzip gnused bzip2 gnutar gawk ed xz patch libiconv bash
++      libcxxabi libcxx ncurses libffi zlib icu llvm gmp pcre gnugrep
++      coreutils findutils diffutils patchutils binutils binutils-raw;
++
++    llvmPackages = orig.llvmPackages // {
++      inherit (llvmPackages) llvm clang;
++    };
++
++    darwin = orig.darwin // {
++      inherit (darwin) dyld Libsystem cctools CF;
++    };
++  };
+ 
++  stage5 = with stage4; import ../generic rec {
+     inherit system config;
+     inherit (stdenv) fetchurlBoot;
+ 
+-    initialPath = (import ../common-path.nix) { inherit pkgs; };
++    name = "stdenv-darwin";
+ 
+-    preHook = preHook + "\n" + ''
+-      export NIX_ENFORCE_PURITY=1
+-    '';
++    preHook = commonPreHook;
++
++    __stdenvImpureHostDeps = binShClosure ++ libSystemClosure;
++    __extraImpureHostDeps  = binShClosure ++ libSystemClosure;
++
++    initialPath = import ../common-path.nix { inherit pkgs; };
++    shell       = "${pkgs.bash}/bin/bash";
+ 
+     cc = import ../../build-support/cc-wrapper {
+-      inherit stdenv;
+-      nativeTools  = false;
+-      nativeLibc   = true;
+-      binutils  = pkgs.darwin.cctools;
+-      cc        = pkgs.llvmPackages.clang;
+-      coreutils = pkgs.coreutils;
+-      shell     = "${pkgs.bash}/bin/bash";
+-      extraPackages = [ pkgs.libcxx ];
++      inherit stdenv shell;
++      nativeTools = false;
++      nativeLibc  = false;
++      inherit (pkgs) coreutils binutils;
++      inherit (pkgs.darwin) dyld;
++      cc   = pkgs.llvmPackages.clang;
++      libc = pkgs.darwin.Libsystem;
+     };
+ 
+-    shell = "${pkgs.bash}/bin/bash";
++    extraBuildInputs = with pkgs; [ darwin.CF libcxx ];
++
++    extraAttrs = {
++      inherit platform bootstrapTools;
++      libc         = pkgs.darwin.Libsystem;
++      shellPackage = pkgs.bash;
++    };
++
++    allowedRequisites = (with pkgs; [
++      xz libcxx libcxxabi icu gmp gnumake findutils bzip2 llvm zlib libffi
++      coreutils ed diffutils gnutar gzip ncurses libiconv gnused bash gawk
++      gnugrep llvmPackages.clang patch pcre binutils-raw binutils gettext
++    ]) ++ (with pkgs.darwin; [
++      dyld Libsystem CF cctools
++    ]);
++
++    overrides = orig: persistent4 orig // {
++      clang = cc;
++      inherit cc;
++
++      # TODO: do this more generally (requires some cleverness due to libtool depending on cctools
++      # depending on libtool)
++      inherit (pkgs.darwin) libtool;
++    };
+   };
+ 
+-  stdenvDarwin = stage3;
++  stdenvDarwin = stage5;
+ }
+diff --git a/pkgs/stdenv/darwin/make-bootstrap-tools.nix b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
+index 636410fdd788..ed32093adbf6 100644
+--- a/pkgs/stdenv/darwin/make-bootstrap-tools.nix
++++ b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
+@@ -4,9 +4,7 @@ with import ../../top-level/all-packages.nix {inherit system;};
+ 
+ rec {
+   # We want coreutils without ACL support.
+-  coreutils_ = coreutils.override (orig: {
+-    aclSupport = false;
+-  });
++  coreutils_ = coreutils.override (orig: { aclSupport = false; });
+ 
+   build = stdenv.mkDerivation {
+     name = "build";
+@@ -84,19 +82,19 @@ rec {
+ 
+       # Copy binutils.
+       for i in as ld ar ranlib nm strip otool install_name_tool dsymutil; do
+-        cp ${darwin.cctools}/bin/$i $out/bin
++        cp ${darwin.binutils}/bin/$i $out/bin
+       done
+ 
+-      cp -rd ${pkgs.darwin.CF}/Library $out
++      cp -rd ${darwin.CF}/Library $out
+ 
+       chmod -R u+w $out
+ 
+       nuke-refs $out/bin/*
+ 
+       rpathify() {
+-        local libs=$(${darwin.cctools}/bin/otool -L "$1" | tail -n +2 | grep -o "$NIX_STORE.*-\S*") || true
++        local libs=$(otool -L "$1" | tail -n +2 | grep -o "$NIX_STORE.*-\S*") || true
+         for lib in $libs; do
+-          ${darwin.cctools}/bin/install_name_tool -change $lib "@rpath/$(basename $lib)" "$1"
++          install_name_tool -change $lib "@rpath/$(basename $lib)" "$1"
+         done
+       }
+ 
+@@ -107,7 +105,7 @@ rec {
+ 
+       # Strip executables even further
+       for i in $out/bin/*; do
+-        if test -x $i -a ! -L $i; then
++        if test ! -L $i; then
+           chmod +w $i
+ 
+           fix_dyld $i
+@@ -116,7 +114,7 @@ rec {
+       done
+ 
+       for i in $out/bin/* $out/lib/*.dylib $out/lib/clang/3.5.0/lib/darwin/*.dylib $out/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation; do
+-        if test -x $i -a ! -L $i; then
++        if test ! -L $i; then
+           echo "Adding rpath to $i"
+           rpathify $i
+         fi
+diff --git a/pkgs/stdenv/darwin/prehook.nix b/pkgs/stdenv/darwin/prehook.nix
+deleted file mode 100644
+index f38cd517f00e..000000000000
+--- a/pkgs/stdenv/darwin/prehook.nix
++++ /dev/null
+@@ -1,9 +0,0 @@
+-''
+-  dontFixLibtool=1
+-  stripAllFlags=" " # the Darwin "strip" command doesn't know "-s"
+-  xargsFlags=" "
+-  export MACOSX_DEPLOYMENT_TARGET=10.9
+-  export SDKROOT=$(/usr/bin/xcrun --sdk macosx10.9 --show-sdk-path 2> /dev/null || true)
+-  export NIX_CFLAGS_COMPILE+=" --sysroot=/var/empty -idirafter $SDKROOT/usr/include -F$SDKROOT/System/Library/Frameworks -Wno-multichar -Wno-deprecated-declarations"
+-  export NIX_LDFLAGS_AFTER+=" -L$SDKROOT/usr/lib"
+-''
+diff --git a/pkgs/stdenv/darwin/trivialBootstrap.sh b/pkgs/stdenv/darwin/trivialBootstrap.sh
+deleted file mode 100644
+index 0915b378d4f0..000000000000
+--- a/pkgs/stdenv/darwin/trivialBootstrap.sh
++++ /dev/null
+@@ -1,66 +0,0 @@
+-
+-# Building bootstrap tools
+-echo Building the trivial bootstrap environment...
+-$mkdir -p $out/bin
+-
+-$ln -s $ln $out/bin/ln
+-
+-PATH=$out/bin/
+-
+-cd $out/bin
+-
+-ln -s $mkdir
+-ln -s /bin/sh
+-ln -s /bin/cp
+-ln -s /bin/mv
+-ln -s /bin/rm
+-ln -s /bin/ls
+-ln -s /bin/ps
+-ln -s /bin/cat
+-ln -s /bin/bash
+-ln -s /bin/echo
+-ln -s /bin/expr
+-ln -s /bin/test
+-ln -s /bin/date
+-ln -s /bin/chmod
+-ln -s /bin/rmdir
+-ln -s /bin/sleep
+-ln -s /bin/hostname
+-
+-ln -s /usr/bin/id
+-ln -s /usr/bin/od
+-ln -s /usr/bin/tr
+-ln -s /usr/bin/wc
+-ln -s /usr/bin/cut
+-ln -s /usr/bin/cmp
+-ln -s /usr/bin/sed
+-ln -s /usr/bin/tar
+-ln -s /usr/bin/xar
+-ln -s /usr/bin/awk
+-ln -s /usr/bin/env
+-ln -s /usr/bin/tee
+-ln -s /usr/bin/comm
+-ln -s /usr/bin/cpio
+-ln -s /usr/bin/curl
+-ln -s /usr/bin/find
+-ln -s /usr/bin/grep
+-ln -s /usr/bin/gzip
+-ln -s /usr/bin/head
+-ln -s /usr/bin/tail
+-ln -s /usr/bin/sort
+-ln -s /usr/bin/uniq
+-ln -s /usr/bin/less
+-ln -s /usr/bin/true
+-ln -s /usr/bin/diff
+-ln -s /usr/bin/egrep
+-ln -s /usr/bin/fgrep
+-ln -s /usr/bin/patch
+-ln -s /usr/bin/uname
+-ln -s /usr/bin/touch
+-ln -s /usr/bin/split
+-ln -s /usr/bin/xargs
+-ln -s /usr/bin/which
+-ln -s /usr/bin/install
+-ln -s /usr/bin/basename
+-ln -s /usr/bin/dirname
+-ln -s /usr/bin/readlink
+\ No newline at end of file
