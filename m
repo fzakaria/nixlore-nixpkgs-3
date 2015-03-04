@@ -1,109 +1,89 @@
 From: "Remy Goldschmidt" <taktoa@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] Added Numix/Numix-Circle icon theme
-Date: Wed, 04 Mar 2015 02:17:09 +0000
-Message-ID: <6654.patch.3876279b1068@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] Added Numix GTK theme, removed unnecessary ls -lah in Numix/Numix-Circle icon themes
+Date: Wed, 04 Mar 2015 02:17:10 +0000
+Message-ID: <6654.patch.7648cb24563c@nixpkgs.nixlore.dev>
 In-Reply-To: <6654@nixpkgs.nixlore.dev>
 References: <6654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6654/commits/3876279b1068cd07d82ca8024e77519b0921a428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6654/commits/7648cb24563c91b1685c8248e6538126bdd48c45
 X-GitHub-Login: taktoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../icons/numix-icon-theme-circle/default.nix | 30 +++++++++++++++++++
- pkgs/data/icons/numix-icon-theme/default.nix  | 30 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 +++
- 3 files changed, 64 insertions(+)
- create mode 100644 pkgs/data/icons/numix-icon-theme-circle/default.nix
- create mode 100644 pkgs/data/icons/numix-icon-theme/default.nix
+ .../icons/numix-icon-theme-circle/default.nix |  1 -
+ pkgs/data/icons/numix-icon-theme/default.nix  |  1 -
+ pkgs/misc/themes/gtk3/numix/default.nix       | 24 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 4 files changed, 26 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/misc/themes/gtk3/numix/default.nix
 
 diff --git a/pkgs/data/icons/numix-icon-theme-circle/default.nix b/pkgs/data/icons/numix-icon-theme-circle/default.nix
-new file mode 100644
-index 000000000000..807c1e128321
---- /dev/null
+index 807c1e128321..927812e43886 100644
+--- a/pkgs/data/icons/numix-icon-theme-circle/default.nix
 +++ b/pkgs/data/icons/numix-icon-theme-circle/default.nix
-@@ -0,0 +1,30 @@
-+{ stdenv, fetchurl, unzip }:
-+
-+stdenv.mkDerivation rec {
-+  version = "d7e8c4cdcf";
-+
-+  package-name = "numix-icon-theme-circle";
-+  
-+  name = "${package-name}-${version}";
-+
-+  buildInputs = [ unzip ];
-+  
-+  src = fetchurl {
-+    url = "https://github.com/numixproject/${package-name}/archive/${version}.zip";
-+    sha256 = "672d6f4d000c4c75a64e0297f9609afab1035d082d7ab4f7abe3e2173cba9324";
-+  };
-+
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    ls -lah
-+    install -dm 755 $out/usr/share/icons
-+    cp -dr --no-preserve='ownership' Numix-Circle{,-Light} $out/usr/share/icons/
-+  '';
-+  
-+  meta = {
-+    description = "Numix icon theme (circle version)";
-+    homepage = https://numixproject.org;
-+    platforms = stdenv.lib.platforms.linux;
-+  };
-+}
+@@ -17,7 +17,6 @@ stdenv.mkDerivation rec {
+   dontBuild = true;
+ 
+   installPhase = ''
+-    ls -lah
+     install -dm 755 $out/usr/share/icons
+     cp -dr --no-preserve='ownership' Numix-Circle{,-Light} $out/usr/share/icons/
+   '';
 diff --git a/pkgs/data/icons/numix-icon-theme/default.nix b/pkgs/data/icons/numix-icon-theme/default.nix
-new file mode 100644
-index 000000000000..a28a6dd2de83
---- /dev/null
+index a28a6dd2de83..fa4139492cab 100644
+--- a/pkgs/data/icons/numix-icon-theme/default.nix
 +++ b/pkgs/data/icons/numix-icon-theme/default.nix
-@@ -0,0 +1,30 @@
-+{ stdenv, fetchurl, unzip }:
+@@ -17,7 +17,6 @@ stdenv.mkDerivation rec {
+   dontBuild = true;
+ 
+   installPhase = ''
+-    ls -lah
+     install -dm 755 $out/usr/share/icons
+     cp -dr --no-preserve='ownership' Numix{,-Light} $out/usr/share/icons/
+   '';
+diff --git a/pkgs/misc/themes/gtk3/numix/default.nix b/pkgs/misc/themes/gtk3/numix/default.nix
+new file mode 100644
+index 000000000000..1a9077d36caf
+--- /dev/null
++++ b/pkgs/misc/themes/gtk3/numix/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, fetchurl }:
 +
 +stdenv.mkDerivation rec {
-+  version = "2c11fbfcee";
-+
-+  package-name = "numix-icon-theme";
-+  
-+  name = "${package-name}-${version}";
-+
-+  buildInputs = [ unzip ];
++  version = "2.2.3";
++  name = "numix-${version}";
 +  
 +  src = fetchurl {
-+    url = "https://github.com/numixproject/${package-name}/archive/${version}.zip";
-+    sha256 = "61dc170b8a70b20a9075f06e1668d6bd8907a6db0ef9e3568c473296d0f351e1";
++    url = "https://github.com/shimmerproject/Numix/archive/v${version}.tar.gz";
++    sha256 = "b0acc2d81300b898403766456d3406304553cc7016677381f3179dbeb1192a2d";
 +  };
 +
 +  dontBuild = true;
 +
 +  installPhase = ''
-+    ls -lah
-+    install -dm 755 $out/usr/share/icons
-+    cp -dr --no-preserve='ownership' Numix{,-Light} $out/usr/share/icons/
++    install -dm 755 $out/usr/share/themes/Numix
++    cp -dr --no-preserve='ownership' {LICENSE,CREDITS,index.theme,gtk-2.0,gtk-3.0,metacity-1,openbox-3,unity,xfce-notify-4.0,xfwm4} $out/usr/share/themes/Numix/
 +  '';
 +  
 +  meta = {
-+    description = "Numix icon theme";
++    description = "Numix GTK theme";
 +    homepage = https://numixproject.org;
 +    platforms = stdenv.lib.platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9fcacf55c043..eb00c59f9cf1 100644
+index eb00c59f9cf1..9e4cfbdf7bbd 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9527,6 +9527,10 @@ let
+@@ -12841,6 +12841,8 @@ let
  
-   nafees = callPackage ../data/fonts/nafees { };
+   mate-themes = callPackage ../misc/themes/mate-themes { };
  
-+  numix_icon_theme = callPackage ../data/icons/numix-icon-theme { };
++  numix = callPackage ../misc/themes/gtk3/numix { };
 +
-+  numix_icon_theme_circle = callPackage ../data/icons/numix-icon-theme-circle { };
-+
-   oldstandard = callPackage ../data/fonts/oldstandard { };
- 
-   open-dyslexic = callPackage ../data/fonts/open-dyslexic { };
+   plasma52 = recurseIntoAttrs (callPackage ../desktops/plasma-5.2 {
+     qt5 = qt54;
+     kf5 = kf57;
