@@ -1,15 +1,18 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autojump: Update to 22.2.4
-Date: Wed, 04 Mar 2015 16:24:12 +0000
-Message-ID: <6656.c77190128@nixpkgs.nixlore.dev>
-In-Reply-To: <6656@nixpkgs.nixlore.dev>
-References: <6656@nixpkgs.nixlore.dev>
+Subject: nix-prefetch-all-fixed?
+Date: Wed, 04 Mar 2015 16:38:35 +0000
+Message-ID: <6658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6656#issuecomment-77190128
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6658
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built locally, thanks.
+I'm not sure how best to implement this, but say I'm about to fly around the world and want to do some nix work. What I would like is to be able to say "prefetch me all the fixed-output dependencies of this build" and have it do sensible things.
+
+Is there already a nix incantation that will do that? If not, how painful would one be?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/6658
