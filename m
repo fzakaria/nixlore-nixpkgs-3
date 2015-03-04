@@ -1,17 +1,16 @@
-From: "sheganinans" <sheganinans@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] purescript bump
-Date: Wed, 04 Mar 2015 18:25:13 +0000
-Message-ID: <6637.c77215170@nixpkgs.nixlore.dev>
-In-Reply-To: <6637@nixpkgs.nixlore.dev>
-References: <6637@nixpkgs.nixlore.dev>
+Subject: A hydra-managed unstable branch?
+Date: Wed, 04 Mar 2015 18:27:49 +0000
+Message-ID: <6659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6637#issuecomment-77215170
-X-GitHub-Login: sheganinans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6659
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti That makes sense that it would be in haskellng.
+I'm wondering if we could have hydra bump a branch whenever it would update the unstable channel, so we have an easy way to refer to a near-master state with proper binary artifacts.
 
-I guess the main trouble is that nox does not list the packages in haskell-ng, so I keep defaulting to the packages in haskellPackages on occasion. Since haskellPackages is doomed to be deprecated, should we just close the pull?
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/6659
