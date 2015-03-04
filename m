@@ -1,23 +1,25 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "philipdexter" <philipdexter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-hoodle: update to version 0.4
-Date: Wed, 04 Mar 2015 11:18:45 +0000
-Message-ID: <6574.c77140980@nixpkgs.nixlore.dev>
-In-Reply-To: <6574@nixpkgs.nixlore.dev>
-References: <6574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] regex-applicative: update to 0.3.1
+Date: Wed, 04 Mar 2015 11:37:06 +0000
+Message-ID: <6647.c77143171@nixpkgs.nixlore.dev>
+In-Reply-To: <6647@nixpkgs.nixlore.dev>
+References: <6647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6574#issuecomment-77140980
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6647#issuecomment-77143171
+X-GitHub-Login: philipdexter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wavewave, we're getting build errors in `hoodle-extra-0.1`:
+Oh, no I did not. I've never heard of haskell-ng. I just started using nix
+and I don't think that was mentioned in the wiki. I'll look into it now,
+thanks! And sorry for the redundant pull request
+On Mar 4, 2015 5:53 AM, "Peter Simons" notifications@github.com wrote:
 
-```
-Preprocessing executable 'idfilepathdb' for hoodle-extra-0.1...
-
-exe/idfilepathdb.hs:35:18:
-    Could not find module ‘DiffDB’
-    Use -v to see a list of the files searched for.
-```
+> Do you realize that we have that version already at
+> haskell-ng.packages.ghc784.regex-applicative?
+> 
+> —
+> Reply to this email directly or view it on GitHub
+> https://github.com/NixOS/nixpkgs/pull/6647#issuecomment-77137282.
