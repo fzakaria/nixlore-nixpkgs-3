@@ -1,15 +1,19 @@
-From: "wavewave" <wavewave@users.noreply.github.com>
+From: "madjar" <madjar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-hoodle: update to version 0.4
-Date: Wed, 04 Mar 2015 13:41:52 +0000
-Message-ID: <6574.c77159034@nixpkgs.nixlore.dev>
-In-Reply-To: <6574@nixpkgs.nixlore.dev>
-References: <6574@nixpkgs.nixlore.dev>
+Subject: Re: Travis build fails more often than it doesn't
+Date: Wed, 04 Mar 2015 14:17:34 +0000
+Message-ID: <6652.c77164743@nixpkgs.nixlore.dev>
+In-Reply-To: <6652@nixpkgs.nixlore.dev>
+References: <6652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6574#issuecomment-77159034
-X-GitHub-Login: wavewave
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6652#issuecomment-77164743
+X-GitHub-Login: madjar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hoodle-extra needed to be upgraded. I haven't updated it with the new version of hoodle (in fact, many of its features got included in main hoodle) Thanks for the report!
+Hello there
+
+The travis job check that the tarball still build (`nix-build pkgs/top-level/release.nix -A tarball`), but this has been broken for a month. Also, on my local machine, this requires 2Go of RAM, so it fails on travis which is much more limited.
+
+As a quick fix, I'll disable that check, but I think those two problems should also be fixed.
