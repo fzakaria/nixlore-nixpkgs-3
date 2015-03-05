@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stage-1: fix hibernation
-Date: Thu, 05 Mar 2015 15:03:23 +0000
-Message-ID: <6675.c77378944@nixpkgs.nixlore.dev>
-In-Reply-To: <6675@nixpkgs.nixlore.dev>
-References: <6675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] purescript bump
+Date: Thu, 05 Mar 2015 15:23:16 +0000
+Message-ID: <6637.c77382748@nixpkgs.nixlore.dev>
+In-Reply-To: <6637@nixpkgs.nixlore.dev>
+References: <6637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6675#issuecomment-77378944
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6637#issuecomment-77382748
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Basically what this does is gets minor/major device numbers from udev and uses them, both when autodetecting resume partition and when having it explicitly set.
+Personally, I'd prefer people to switch to the NG package set ASAP, so, yeah, let's close this PR.
