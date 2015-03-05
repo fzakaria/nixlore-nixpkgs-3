@@ -1,44 +1,15 @@
-From: "koral" <koral@mailoo.org>
+From: "nkaretnikov" <nkaretnikov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git: 2.3.0 -> 2.3.1
-Date: Thu, 05 Mar 2015 10:59:57 +0000
-Message-ID: <6669.patch.dc39ddbf44df@nixpkgs.nixlore.dev>
-In-Reply-To: <6669@nixpkgs.nixlore.dev>
-References: <6669@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] New Haskell package: fullstop
+Date: Thu, 05 Mar 2015 11:11:24 +0000
+Message-ID: <6670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6669/commits/dc39ddbf44df38c7ed60a9ad462cee20b4e79408
-X-GitHub-Login: k0ral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6670
+X-GitHub-Login: nkaretnikov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../version-management/git-and-tools/git/default.nix       | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
-index d31edb04bbe3..310fcbc92e6a 100644
---- a/pkgs/applications/version-management/git-and-tools/git/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
-@@ -9,11 +9,8 @@
- }:
- 
- let
--
--  version = "2.3.0";
--
-+  version = "2.3.1";
-   svn = subversionClient.override { perlBindings = true; };
--
- in
- 
- stdenv.mkDerivation {
-@@ -21,7 +18,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "https://www.kernel.org/pub/software/scm/git/git-${version}.tar.xz";
--    sha256 = "1jhagfsmn9as6bss0c6zppw0iydcalgmadyywz7kdxbdsqa3mcll";
-+    sha256 = "1dwqqi3hynf4q8fnlkpvqp3qi5b2fra6gxc03ns3w53n2l2lpk0s";
-   };
- 
-   patches = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/6670
+base-commit: 17479728ecf1e7b435f914a59a7e6ce9f3228fe2
