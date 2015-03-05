@@ -1,15 +1,16 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] LLVM, clang, and lldb 3.6
-Date: Thu, 05 Mar 2015 11:35:01 +0000
-Message-ID: <6668.c77349371@nixpkgs.nixlore.dev>
-In-Reply-To: <6668@nixpkgs.nixlore.dev>
-References: <6668@nixpkgs.nixlore.dev>
+Subject: systemd: update to 227
+Date: Thu, 05 Mar 2015 11:35:50 +0000
+Message-ID: <6671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6668#issuecomment-77349371
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6671
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will test on master.
+@vito already updated our systemd patches to 219: https://github.com/edolstra/systemd/issues/3
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/6671
