@@ -1,19 +1,44 @@
-From: "k0ral" <k0ral@users.noreply.github.com>
+From: "koral" <koral@mailoo.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git: 2.3.0 -> 2.3.1
-Date: Thu, 05 Mar 2015 10:59:56 +0000
-Message-ID: <6669@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git: 2.3.0 -> 2.3.1
+Date: Thu, 05 Mar 2015 10:59:57 +0000
+Message-ID: <6669.patch.dc39ddbf44df@nixpkgs.nixlore.dev>
+In-Reply-To: <6669@nixpkgs.nixlore.dev>
+References: <6669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6669/commits/dc39ddbf44df38c7ed60a9ad462cee20b4e79408
 X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cc maintainers: @the-kenny @wmertens @peti
-
-Moved from #6663 .
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/6669
-base-commit: 2485055a963395f80be238ba7663027fd703e3d2
+ .../version-management/git-and-tools/git/default.nix       | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
+index d31edb04bbe3..310fcbc92e6a 100644
+--- a/pkgs/applications/version-management/git-and-tools/git/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
+@@ -9,11 +9,8 @@
+ }:
+ 
+ let
+-
+-  version = "2.3.0";
+-
++  version = "2.3.1";
+   svn = subversionClient.override { perlBindings = true; };
+-
+ in
+ 
+ stdenv.mkDerivation {
+@@ -21,7 +18,7 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "https://www.kernel.org/pub/software/scm/git/git-${version}.tar.xz";
+-    sha256 = "1jhagfsmn9as6bss0c6zppw0iydcalgmadyywz7kdxbdsqa3mcll";
++    sha256 = "1dwqqi3hynf4q8fnlkpvqp3qi5b2fra6gxc03ns3w53n2l2lpk0s";
+   };
+ 
+   patches = [
