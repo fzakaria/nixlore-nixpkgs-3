@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add package: scim
-Date: Thu, 05 Mar 2015 06:06:32 +0000
-Message-ID: <6615.c77312062@nixpkgs.nixlore.dev>
-In-Reply-To: <6615@nixpkgs.nixlore.dev>
-References: <6615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncmpcpp: 0.6.2 -> 0.6.3
+Date: Thu, 05 Mar 2015 06:17:55 +0000
+Message-ID: <6666.merged.1425536275@nixpkgs.nixlore.dev>
+In-Reply-To: <6666@nixpkgs.nixlore.dev>
+References: <6666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6615#issuecomment-77312062
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6666
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, could you stash these into 1 commit? Thanks!
+Merged into master as 46aa9f1e754579d0f19c237a4945ad8c5dfcfc0f.
