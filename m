@@ -1,19 +1,55 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Fixes for X server to run in tty1 with various display managers
-Date: Thu, 05 Mar 2015 14:52:20 +0000
-Message-ID: <6678@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lightdm: fix tty1
+Date: Thu, 05 Mar 2015 14:52:21 +0000
+Message-ID: <6678.patch.5e7026f17106@nixpkgs.nixlore.dev>
+In-Reply-To: <6678@nixpkgs.nixlore.dev>
+References: <6678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6678/commits/5e7026f17106ab4c452972ff4414fa998193bb8c
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fix `services.xserver.tty` for lightdm. Tried to fix KDM but though it now can run in tty1, for some reason it fails to login on it (it's good with tty7). GDM doesn't run for me at all, so I haven't tried to fix it.
-
-Also this removes `-ac` and `-terminate` options for X server by default -- I don't have any idea why they were added, but it would be nice to hear maintainer's comments. @edolstra ?
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/6678
-base-commit: 066d6146fc4d84848095b2633d4a82330c271121
+ nixos/modules/services/x11/display-managers/lightdm.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/x11/display-managers/lightdm.nix b/nixos/modules/services/x11/display-managers/lightdm.nix
+index 98e3fd6d6a5d..fe253e4a6546 100644
+--- a/nixos/modules/services/x11/display-managers/lightdm.nix
++++ b/nixos/modules/services/x11/display-managers/lightdm.nix
+@@ -4,7 +4,8 @@ with lib;
+ 
+ let
+ 
+-  dmcfg = config.services.xserver.displayManager;
++  xcfg = config.services.xserver;
++  dmcfg = xcfg.displayManager;
+   xEnv = config.systemd.services."display-manager".environment;
+   cfg = dmcfg.lightdm;
+ 
+@@ -15,7 +16,7 @@ let
+     ''
+       #! /bin/sh
+       ${concatMapStrings (n: "export ${n}=\"${getAttr n xEnv}\"\n") (attrNames xEnv)}
+-      exec ${dmcfg.xserverBin} ${dmcfg.xserverArgs}
++      exec ${dmcfg.xserverBin} ${dmcfg.xserverArgs} "$@"
+     '';
+ 
+   # The default greeter provided with this expression is the GTK greeter.
+@@ -56,11 +57,13 @@ let
+       greeter-user = ${config.users.extraUsers.lightdm.name}
+       greeters-directory = ${cfg.greeter.package}
+       sessions-directory = ${dmcfg.session.desktops}
++      minimum-vt = ${toString xcfg.tty}
+ 
+       [SeatDefaults]
+       xserver-command = ${xserverWrapper}
+       session-wrapper = ${dmcfg.session.script}
+       greeter-session = ${cfg.greeter.name}
++      xserver-allow-tcp = ${if xcfg.enableTCP then "true" else "false"}
+     '';
+ 
+ in
