@@ -1,19 +1,15 @@
 From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] LLVM, clang, and lldb 3.6
-Date: Thu, 05 Mar 2015 05:49:13 +0000
-Message-ID: <6668@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Merge pull request #1 from shlevy/llvm-3.6-gcc-ref
+Date: Thu, 05 Mar 2015 05:49:14 +0000
+Message-ID: <6668.patch.41f074f1b36b@nixpkgs.nixlore.dev>
+In-Reply-To: <6668@nixpkgs.nixlore.dev>
+References: <6668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6668/commits/41f074f1b36bd18b30a62a96e0fb4313af457c0f
 X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Clang required a minor patch to fix a bug in their build scripts when operating in standalone mode, which should probably be upstreamed. My nixos machine is on the stable channel, so these haven't been tested on master yet (and I had to test without the stdenv.cc.libc business at clang.nix:20), but that aside things seem to work
-
-I omitted lld, dragonegg, and polly as I don't use them.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/6668
-base-commit: 55cf0151424be6a2dba0eda5459ece0840472f1a
+[nixlore: commit 41f074f1b36bd18b30a62a96e0fb4313af457c0f is a merge and has no patch of its own.]
