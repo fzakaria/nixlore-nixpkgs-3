@@ -1,15 +1,17 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell-ng: 'amazonkaEnv' is broken
-Date: Thu, 05 Mar 2015 01:21:21 +0000
-Message-ID: <6584.c77287532@nixpkgs.nixlore.dev>
-In-Reply-To: <6584@nixpkgs.nixlore.dev>
-References: <6584@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ncmpcpp: 0.6.2 -> 0.6.3
+Date: Thu, 05 Mar 2015 01:34:41 +0000
+Message-ID: <6666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6584#issuecomment-77287532
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6666
+X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will dig into this in detail tomorrow.
+Change was successfully tested.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6666
+base-commit: 7915060d7955975318c99a0ec1de0543ec063d07
