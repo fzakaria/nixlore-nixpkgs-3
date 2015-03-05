@@ -1,15 +1,15 @@
 From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: llvmPackages.lldb is broken in master
-Date: Thu, 05 Mar 2015 11:34:46 +0000
-Message-ID: <6636.c77349339@nixpkgs.nixlore.dev>
-In-Reply-To: <6636@nixpkgs.nixlore.dev>
-References: <6636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] LLVM, clang, and lldb 3.6
+Date: Thu, 05 Mar 2015 11:35:01 +0000
+Message-ID: <6668.c77349371@nixpkgs.nixlore.dev>
+In-Reply-To: <6668@nixpkgs.nixlore.dev>
+References: <6668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6636#issuecomment-77349339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6668#issuecomment-77349371
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@copumpkin Do we need `lldb` specifically on 3.5? If it's working on 3.6 I'm not sure we need to ensure it is on all versions, you know?
+Will test on master.
