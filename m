@@ -1,15 +1,18 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: llvmPackages.lldb is broken in master
-Date: Thu, 05 Mar 2015 01:53:41 +0000
-Message-ID: <6636.c77291251@nixpkgs.nixlore.dev>
-In-Reply-To: <6636@nixpkgs.nixlore.dev>
-References: <6636@nixpkgs.nixlore.dev>
+Subject: Use nixpkgs v8 for nodejs
+Date: Thu, 05 Mar 2015 05:39:24 +0000
+Message-ID: <6667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6636#issuecomment-77291251
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6667
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dug through the cmake code and I have no idea here, sorry.
+[A while ago](https://github.com/NixOS/nixpkgs/commit/925c75c68d72a51c858e59351e7b2b59affe9e5e), we commented out `inherit v8` from nodejs. 
+
+I'm not an expert on node so I'm not clear when that's safe to uncomment, but it seems unfortunate that we have to build a separate v8 package just for node. Can someone who knows more weigh in on whether it's safe to uncomment, or leave more commentary in the package describing when it will be (or that it never will be and why)?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/6667
