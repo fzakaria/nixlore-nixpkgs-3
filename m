@@ -1,36 +1,28 @@
-From: "joelmo" <joelmo@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: stdenvs for ccache, distcc, problem when using glib
-Date: Thu, 05 Mar 2015 12:13:58 +0000
-Message-ID: <6672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] New Haskell package: fullstop
+Date: Thu, 05 Mar 2015 12:46:26 +0000
+Message-ID: <6670.c77357867@nixpkgs.nixlore.dev>
+In-Reply-To: <6670@nixpkgs.nixlore.dev>
+References: <6670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6672
-X-GitHub-Login: joelmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6670#issuecomment-77357867
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Putting this in config: `replaceStdenv = { pkgs }: pkgs.ccacheStdenv;`
-
-If a package needs glib I get:
-
+We have that package in the `haskell-ng` package set already, but it doesn't seem to be able to compile its test suite:
 ```
-[joelmo@ray:~/Documents/nixpkgs]$ nix-shell ~/Documents/nixpkgs/ -A glib --show-trace
-error: while evaluating ‘callPackageWith’ at "/home/joelmo/Documents/nixpkgs/lib/customisation.nix":104:35, called from "/home/joelmo/Documents/nixpkgs/pkg
-s/top-level/all-packages.nix":5777:10:
-while evaluating ‘makeOverridable’ at "/home/joelmo/Documents/nixpkgs/lib/customisation.nix":56:24, called from "/home/joelmo/Documents/nixpkgs/lib/customi
-sation.nix":106:5:
-while evaluating anonymous function at "/home/joelmo/Documents/nixpkgs/pkgs/development/libraries/glib/default.nix":1:1, called from "/home/joelmo/Document
-s/nixpkgs/lib/customisation.nix":58:12:
-assertion failed at "/home/joelmo/Documents/nixpkgs/pkgs/development/libraries/glib/default.nix":10:1
-
-[joelmo@ray:~/Documents/nixpkgs]$ nixos-version  
-15.05pre58357.a869c83 (Dingo)
+nix-build --option extra-binary-caches http://hydra.nixos.org "<nixpkgs>" -A haskell-ng.packages.ghc784.fullstop
+[...]
+test/Tests/NLP/FullStop.hs:41:40:
+    Ambiguous occurrence ‘assertEqual’
+    It could refer to either ‘Test.HUnit.assertEqual’,
+                             imported from ‘Test.HUnit’ at test/Tests/NLP/FullStop.hs:5:1-17
+                             (and originally defined in ‘Test.HUnit.Base’)
+                          or ‘Test.Tasty.HUnit.assertEqual’,
+                             imported from ‘Test.Tasty.HUnit’ at test/Tests/NLP/FullStop.hs:7:1-23
+                             (and originally defined in ‘tasty-hunit-0.9.1:Test.Tasty.HUnit.Orig’)
 ```
-
-That assert is: `assert !stdenv.isDarwin -> stdenv.cc.cc.isGNU or false;`
-
-ccache uses the default compiler in stdenv so it should work, but I think the isGNU attribute isn't there when overriding cc, I don't know how to fix this.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/6672
+This should probably be fixed upstream by Eric Kow.
