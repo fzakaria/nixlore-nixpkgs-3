@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Added Numix/Numix-Circle icon theme and Numix GTK theme
-Date: Thu, 05 Mar 2015 07:00:06 +0000
-Message-ID: <6654.c77316469@nixpkgs.nixlore.dev>
-In-Reply-To: <6654@nixpkgs.nixlore.dev>
-References: <6654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpv: 0.8.0 -> 0.8.2
+Date: Thu, 05 Mar 2015 07:41:01 +0000
+Message-ID: <6665.c77320025@nixpkgs.nixlore.dev>
+In-Reply-To: <6665@nixpkgs.nixlore.dev>
+References: <6665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6654#issuecomment-77316469
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6665#issuecomment-77320025
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged, thanks!
+Works fine, thanks
+
+In e8dd8ac4569f8e22708a45a2057d1ccf04776d07
