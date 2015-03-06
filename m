@@ -1,15 +1,15 @@
-From: "dehaas-j" <dehaas-j@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Updated Arduino to 1.6.0
-Date: Fri, 06 Mar 2015 15:25:41 +0000
-Message-ID: <6657.c77576557@nixpkgs.nixlore.dev>
-In-Reply-To: <6657@nixpkgs.nixlore.dev>
-References: <6657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] LLVM, clang, and lldb 3.6
+Date: Fri, 06 Mar 2015 15:48:14 +0000
+Message-ID: <6668.c77580516@nixpkgs.nixlore.dev>
+In-Reply-To: <6668@nixpkgs.nixlore.dev>
+References: <6668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6657#issuecomment-77576557
-X-GitHub-Login: dehaas-j
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6668#issuecomment-77580516
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think partly my unfamiliarity with packaging with Nix was to blame for using `gccRaw = gcc.cc`. I am now using `stdenv.cc.cc` instead (as is done in the `skype` package for instance)
+Patches welcome :tongue: Not a priority as long as we have the gcc dep anyway, libgcc is all statically compiled tightly-optimized routines
