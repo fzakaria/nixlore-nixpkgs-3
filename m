@@ -1,79 +1,49 @@
 From: "Antoine R. Dumont" <antoine.romain.dumont@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Add tuxguitar derivation
-Date: Sat, 07 Mar 2015 16:54:49 +0000
-Message-ID: <6697.patch.00fb3c0b7ee3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] tuxguitar in $out/bin/ folder
+Date: Sat, 07 Mar 2015 16:54:50 +0000
+Message-ID: <6697.patch.dd71d7b44b99@nixpkgs.nixlore.dev>
 In-Reply-To: <6697@nixpkgs.nixlore.dev>
 References: <6697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6697/commits/00fb3c0b7ee3ea1082cf82ae1bf7a691f0d69874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6697/commits/dd71d7b44b99837ec95fa69cfb0f7d5bd37e53d9
 X-GitHub-Login: ardumont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Tuxguitar was installed in $out (as per default wrapper script)
+Thus installing tuxguitar was not in ~/.nix-profile when installed.
+
+Now tuxguitar appears in ~/.nix-profile when installed.
 ---
- .../editors/music/tuxguitar/default.nix       | 40 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/applications/editors/music/tuxguitar/default.nix
+ .../editors/music/tuxguitar/default.nix            | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/applications/editors/music/tuxguitar/default.nix b/pkgs/applications/editors/music/tuxguitar/default.nix
-new file mode 100644
-index 000000000000..81c7d2e3e1ed
---- /dev/null
+index 81c7d2e3e1ed..09d30ad4e17a 100644
+--- a/pkgs/applications/editors/music/tuxguitar/default.nix
 +++ b/pkgs/applications/editors/music/tuxguitar/default.nix
-@@ -0,0 +1,40 @@
-+{ stdenv, fetchurl, swt, jdk, makeWrapper, alsaLib }:
-+
-+let metadata = if stdenv.system == "i686-linux"
-+               then { arch = "x86"; sha256 = "1qmb51k0538pn7gv4nsvhfv33xik4l4af0qmpllkzrikmj8wvzlb"; }
-+               else if stdenv.system == "x86_64-linux"
-+                    then { arch = "x86_64"; sha256 = "12af47jhlrh9aq5b3d13l7cdhlndgnfpy61gz002hajbq7i00ixh"; }
-+                    else { };
-+in stdenv.mkDerivation rec {
-+  version = "1.2";
-+  name = "tuxguitar-${version}";
-+
-+  src = fetchurl {
-+    url = "mirror://sourceforge/tuxguitar/${name}-linux-${metadata.arch}.tar.gz";
-+    sha256 = metadata.sha256;
-+  };
-+
-+  buildInputs = [ makeWrapper ];
-+
-+  installPhase = ''
-+    mkdir -p $out
-+    cp -r * $out/
-+
-+    wrapProgram $out/tuxguitar \
-+      --set JAVA "${jdk}/bin/java" \
-+      --prefix LD_LIBRARY_PATH : "${swt}/lib:${alsaLib}/lib" \
-+      --prefix CLASSPATH : "${swt}/jars/swt.jar"
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "A multitrack guitar tablature editor";
-+    longDescription = ''
-+      TuxGuitar is a multitrack guitar tablature editor and player written
-+      in Java-SWT. It can open GuitarPro, PowerTab and TablEdit files.
-+    '';
-+    homepage = http://www.tuxguitar.com.ar/;
-+    license = licenses.lgpl2;
-+    maintainers = [ maintainers.ardumont ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 777c5e3d1ead..a8ce9205c5bd 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11693,6 +11693,8 @@ let
+@@ -17,13 +17,17 @@ in stdenv.mkDerivation rec {
+   buildInputs = [ makeWrapper ];
  
-   tribler = callPackage ../applications/networking/p2p/tribler { };
+   installPhase = ''
+-    mkdir -p $out
+-    cp -r * $out/
++    mkdir -p $out/bin
++    cp -r lib share $out/
++    cp tuxguitar $out/bin/tuxguitar
++    cp tuxguitar.jar $out/lib
  
-+  tuxguitar = callPackage ../applications/editors/music/tuxguitar { };
+-    wrapProgram $out/tuxguitar \
++    ln -s $out/share $out/bin/share
 +
-   twister = callPackage ../applications/networking/p2p/twister { };
++    wrapProgram $out/bin/tuxguitar \
+       --set JAVA "${jdk}/bin/java" \
+-      --prefix LD_LIBRARY_PATH : "${swt}/lib:${alsaLib}/lib" \
+-      --prefix CLASSPATH : "${swt}/jars/swt.jar"
++      --prefix LD_LIBRARY_PATH : "$out/lib/:${swt}/lib:${alsaLib}/lib" \
++      --prefix CLASSPATH : "${swt}/jars/swt.jar:$out/lib/tuxguitar.jar:$out/lib/itext.jar"
+   '';
  
-   twmn = callPackage ../applications/misc/twmn { };
+   meta = with stdenv.lib; {
