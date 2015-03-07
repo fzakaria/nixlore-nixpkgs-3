@@ -1,8 +1,8 @@
 From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stage-1: fix hibernation
-Date: Sat, 07 Mar 2015 12:01:44 +0000
-Message-ID: <6675.closed.1425729704@nixpkgs.nixlore.dev>
+Date: Sat, 07 Mar 2015 12:05:13 +0000
+Message-ID: <6675.reopened.1425729913@nixpkgs.nixlore.dev>
 In-Reply-To: <6675@nixpkgs.nixlore.dev>
 References: <6675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
