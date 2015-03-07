@@ -1,49 +1,19 @@
-From: "blueyed" <blueyed@users.noreply.github.com>
+From: "hakuch" <hakuch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox: Gtk-WARNING **: Unable to locate theme engine in module_path: "murrine",
-Date: Sat, 07 Mar 2015 17:41:45 +0000
-Message-ID: <6698.c77700276@nixpkgs.nixlore.dev>
-In-Reply-To: <6698@nixpkgs.nixlore.dev>
-References: <6698@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Samba: Fixed "syncPasswordsByPam".
+Date: Sat, 07 Mar 2015 18:08:26 +0000
+Message-ID: <6699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6698#issuecomment-77700276
-X-GitHub-Login: blueyed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6699
+X-GitHub-Login: hakuch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch makes Firefox pick up the theme engine's path.
+Samba uses "yes" and "no" for boolean configuration flags.
 
-This is probably not the correct approach, but maybe in the right direction?
+On my system, the previous version resulted in `/etc/samba/smb.conf` with `pam password change =` (empty), and this resulted in errors when I attempted to connect to the server with `smbclient`.
 
-```
-diff --git i/pkgs/misc/themes/gtk2/gtk-engine-murrine/default.nix w/pkgs/misc/themes/gtk2/gtk-engine-murrine/default.nix
-index 81609ef..9eab270 100644
---- i/pkgs/misc/themes/gtk2/gtk-engine-murrine/default.nix
-+++ w/pkgs/misc/themes/gtk2/gtk-engine-murrine/default.nix
-@@ -10,6 +10,11 @@ stdenv.mkDerivation {
-
-   buildInputs = [ pkgconfig intltool gtk2 ];
-
-+  # For pkgs/applications/networking/browsers/firefox/wrapper.nix.
-+  passthru = {
-+    gtkModule = "/lib/gtk-2.0/";
-+  };
-+
-   meta = {
-     description = "A very flexible theme engine";
-     license = stdenv.lib.licenses.lgpl3;
-diff --git i/pkgs/top-level/all-packages.nix w/pkgs/top-level/all-packages.nix
-index 04a592a..0c11971 100644
---- i/pkgs/top-level/all-packages.nix
-+++ w/pkgs/top-level/all-packages.nix
-@@ -11628,7 +11628,7 @@ let
-       libs = [ gstreamer gst_plugins_base ] ++ lib.optionals (cfg.enableQuakeLive or false)
-              (with xlibs; [ stdenv.cc libX11 libXxf86dga libXxf86vm libXext libXt alsaLib zlib ]);
-       gst_plugins = [ gst_plugins_base gst_plugins_good gst_plugins_bad gst_plugins_ugly gst_ffmpeg ];
--      gtk_modules = [ libcanberra ];
-+      gtk_modules = [ libcanberra gtk-engine-murrine ];
-     };
-
-   retroArchCores =
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6699
+base-commit: 79d7605311b8a6fb2ea66b279c3f658e9374bdb4
