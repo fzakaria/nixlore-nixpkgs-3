@@ -1,59 +1,46 @@
 From: "Benjamin Staffin" <ben@folsomlabs.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] boto: Apply patch needed to fix docker-registry
-Date: Sat, 07 Mar 2015 07:22:32 +0000
-Message-ID: <6693.patch.5113a065d734@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] Drop obsolete boto-1.9 patch
+Date: Sat, 07 Mar 2015 07:22:33 +0000
+Message-ID: <6693.patch.02712cc3f144@nixpkgs.nixlore.dev>
 In-Reply-To: <6693@nixpkgs.nixlore.dev>
 References: <6693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6693/commits/5113a065d7340f8c2650566bf1400e1863c539e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6693/commits/02712cc3f1443e0b1d6ff6a9d18daab59f98b005
 X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes docker-registry work when backed by S3. It's the same patch
-applied in the docker upstream container image.
-
-Backported from boto/boto#2932
+This has been unreferenced since commit
+d52d71a04bd99794401178acaf164fec94b8e387 from August 2014.
 ---
- .../python-modules/boto/content-length-str.patch | 16 ++++++++++++++++
- pkgs/top-level/python-packages.nix               |  2 ++
- 2 files changed, 18 insertions(+)
- create mode 100644 pkgs/development/python-modules/boto/content-length-str.patch
+ .../python-modules/boto-1.9-python-2.7.patch  | 19 -------------------
+ 1 file changed, 19 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/boto-1.9-python-2.7.patch
 
-diff --git a/pkgs/development/python-modules/boto/content-length-str.patch b/pkgs/development/python-modules/boto/content-length-str.patch
-new file mode 100644
-index 000000000000..7895e223c6b5
---- /dev/null
-+++ b/pkgs/development/python-modules/boto/content-length-str.patch
-@@ -0,0 +1,16 @@
-+Cherry-picked from https://github.com/boto/boto/pull/2932
-+
-+This fix is required for things like docker-registry to interact with S3. Will
-+be obsolete after the next boto release (> 2.36.0)
-+
-+--- a/boto/connection.py
-++++ b/boto/connection.py
-+@@ -381,7 +381,7 @@ class HTTPRequest(object):
-+         if 'Content-Length' not in self.headers:
-+             if 'Transfer-Encoding' not in self.headers or \
-+                     self.headers['Transfer-Encoding'] != 'chunked':
-+-                self.headers['Content-Length'] = len(self.body)
-++                self.headers['Content-Length'] = str(len(self.body))
-+
-+
-+ class HTTPResponse(http_client.HTTPResponse):
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b41732005bfa..200c086ed806 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1110,6 +1110,8 @@ let
-     buildInputs = [ self.nose self.mock ];
-     propagatedBuildInputs = [ self.requests self.httpretty ];
- 
-+    patches = [ ../development/python-modules/boto/content-length-str.patch ];
-+
-     meta = {
-       homepage = https://github.com/boto/boto;
- 
+diff --git a/pkgs/development/python-modules/boto-1.9-python-2.7.patch b/pkgs/development/python-modules/boto-1.9-python-2.7.patch
+deleted file mode 100644
+index 79ff9a7e4afa..000000000000
+--- a/pkgs/development/python-modules/boto-1.9-python-2.7.patch
++++ /dev/null
+@@ -1,19 +0,0 @@
+-Fix Boto 1.9 on Python 2.7.
+-
+-https://github.com/boto/boto/commit/6760075073c34d6dddb7e13b80dfa8d09f0f4f79
+-
+-diff --git a/boto/connection.py b/boto/connection.py
+-index c5779e2..71942f1 100644
+---- a/boto/connection.py
+-+++ b/boto/connection.py
+-@@ -252,8 +252,9 @@ class AWSAuthConnection(object):
+-             # versions, it would append ":443" to the hostname sent
+-             # in the Host header and so we needed to make sure we
+-             # did the same when calculating the V2 signature.  In 2.6
+-+            # (and higher!)
+-             # it no longer does that.  Hence, this kludge.
+--            if sys.version[:3] == "2.6" and port == 443:
+-+            if sys.version[:3] in ('2.6', '2.7') and port == 443:
+-                 signature_host = self.host
+-             else:
+-                 signature_host = '%s:%d' % (self.host, port)
