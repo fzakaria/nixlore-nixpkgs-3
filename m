@@ -1,46 +1,60 @@
 From: "Benjamin Staffin" <ben@folsomlabs.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] docker-registry: update to 0.9.1
-Date: Sat, 07 Mar 2015 07:22:34 +0000
-Message-ID: <6693.patch.65d6eb0f2058@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] euca2ools: bump to 2.1.4, use python27
+Date: Sat, 07 Mar 2015 07:22:35 +0000
+Message-ID: <6693.patch.ed6ce446d03c@nixpkgs.nixlore.dev>
 In-Reply-To: <6693@nixpkgs.nixlore.dev>
 References: <6693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6693/commits/65d6eb0f20584e9e0654860ee304907744897188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6693/commits/ed6ce446d03ce89cffe533aaec02b0325f091d44
 X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Change-Id: I8be644bcf2892e1146c3b3eedea36c5f5e749c16
 ---
- pkgs/top-level/python-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/virtualization/euca2ools/default.nix | 8 +++-----
+ pkgs/top-level/all-packages.nix                 | 2 +-
+ 2 files changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 200c086ed806..f3272fa57000 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2407,12 +2407,12 @@ let
+diff --git a/pkgs/tools/virtualization/euca2ools/default.nix b/pkgs/tools/virtualization/euca2ools/default.nix
+index 84dc7c3c0719..a87dd5683229 100644
+--- a/pkgs/tools/virtualization/euca2ools/default.nix
++++ b/pkgs/tools/virtualization/euca2ools/default.nix
+@@ -1,19 +1,17 @@
+ { stdenv, fetchgit, which, pythonPackages }:
+ 
+ pythonPackages.buildPythonPackage rec {
+-  name = "euca2ools-2.1.3";
++  name = "euca2ools-2.1.4";
+   namePrefix = "";
+ 
+   src = fetchgit {
+     url = https://github.com/eucalyptus/euca2ools.git;
+-    rev = "8ae2ecc";
+-    sha256 = "caef5a3e2c9b515fd815034b5b7304acc878a0b9777ae4208dc033b0bf39da2b";
++    rev = "19cb7eac34dd7efe3a56e4841b9692c03458bf3b";
++    sha256 = "0f52jqw3s79w391lbzlh83lp55j73clvwmn2np4fy6kxc4j49da1";
    };
  
-   docker_registry = buildPythonPackage rec {
--    name = "docker-registry-0.9.0";
-+    name = "docker-registry-0.9.1";
-     disabled = isPy3k;
+   pythonPath = [ pythonPackages.boto pythonPackages.m2crypto ];
  
-     src = pkgs.fetchurl {
-       url = "https://pypi.python.org/packages/source/d/docker-registry/${name}.tar.gz";
--      md5 = "65eb9fd05b94f7f9fbbb5e2e8ca62912";
-+      sha256 = "1svm1h59sg4bwj5cy10m016gj0xpiin15nrz5z66h47sbkndvlw3";
-     };
+-  doCheck = false;
+-
+   meta = {
+     homepage = http://open.eucalyptus.com/downloads;
+     description = "Tools for interacting with Amazon EC2/S3-compatible cloud computing services";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d90b5cbbbf70..30bc8f664f41 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1187,7 +1187,7 @@ let
  
-     DEPS = "loose";
-@@ -2420,7 +2420,7 @@ let
-     doCheck = false; # requires redis server
-     propagatedBuildInputs = with self; [
-       setuptools docker_registry_core blinker flask gevent gunicorn pyyaml
--      requests2 rsa sqlalchemy setuptools backports_lzma pyasn1
-+      requests2 rsa sqlalchemy9 setuptools backports_lzma pyasn1 m2crypto
-     ];
+   ettercap = callPackage ../applications/networking/sniffers/ettercap { };
  
-     patchPhase = "> requirements/main.txt";
+-  euca2ools = callPackage ../tools/virtualization/euca2ools { pythonPackages = python26Packages; };
++  euca2ools = callPackage ../tools/virtualization/euca2ools { };
+ 
+   evtest = callPackage ../applications/misc/evtest { };
+ 
