@@ -1,15 +1,19 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "phile314" <phile314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Why does hasActiveLibrary disable parallel builds for Haskell packages?
-Date: Sun, 08 Mar 2015 12:25:00 +0000
-Message-ID: <6709.c77746016@nixpkgs.nixlore.dev>
-In-Reply-To: <6709@nixpkgs.nixlore.dev>
-References: <6709@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] haskell: Add uhc compiler
+Date: Sun, 08 Mar 2015 12:35:41 +0000
+Message-ID: <6711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6709#issuecomment-77746016
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6711
+X-GitHub-Login: phile314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Because of https://ghc.haskell.org/trac/ghc/ticket/4012 which with nix causes the package id problems if you fetch packages from different sources (such as build some packages locally and fetch some from Hydra). I think it should be safe to turn on parallel builds again for 7.10 though and see if there are any problems with that.
+Adds the UHC haskell compiler.
+
+Based upon the previously removed uhc package (see issue #3565 ), tested on Fedora 21 amd64.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6711
+base-commit: 7b2adc0039e9eb3668cefdf8c4143a15e88e3807
