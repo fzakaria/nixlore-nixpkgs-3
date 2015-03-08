@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg-server: add Xephyr
-Date: Sun, 08 Mar 2015 16:01:09 +0000
-Message-ID: <6715.c77757463@nixpkgs.nixlore.dev>
-In-Reply-To: <6715@nixpkgs.nixlore.dev>
-References: <6715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmonad: cleanup wrapper
+Date: Sun, 08 Mar 2015 16:10:08 +0000
+Message-ID: <6714.merged.1425831008@nixpkgs.nixlore.dev>
+In-Reply-To: <6714@nixpkgs.nixlore.dev>
+References: <6714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6715#issuecomment-77757463
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6714
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You put the flag on a place that doesn't affect darwin (which already did use the flag in some way). I'll look at this.
+Merged into master as f2b2a4171867c15a365958a46c2b35868dbab128.
