@@ -1,15 +1,19 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "desiderius" <desiderius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix id mismatches
-Date: Mon, 09 Mar 2015 11:11:24 +0000
-Message-ID: <6722.c77835407@nixpkgs.nixlore.dev>
-In-Reply-To: <6722@nixpkgs.nixlore.dev>
-References: <6722@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python-packages: updates in response to the closing of #6548
+Date: Mon, 09 Mar 2015 11:33:50 +0000
+Message-ID: <6728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6722#issuecomment-77835407
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6728
+X-GitHub-Login: desiderius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anyway, pruning the list of static ids seems to me a greater undertaking. I suggest merging this PR as a short-term fix and that a separate issue be created to track the pruning (following the criteria outlined above).
+The following packages are working with pypy:
+- sphinxcontrib-httpdomain
+- sphinxcontrib-plantuml
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6728
+base-commit: ecad1023264ca5079cad04ef360ac770de1d1440
