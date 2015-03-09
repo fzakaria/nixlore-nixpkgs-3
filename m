@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "oconnorr" <oconnorr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Some fixes for primus and its support in Steam
-Date: Mon, 09 Mar 2015 20:09:13 +0000
-Message-ID: <6733.merged.1425931753@nixpkgs.nixlore.dev>
-In-Reply-To: <6733@nixpkgs.nixlore.dev>
-References: <6733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Use mktemp to create temporary files to hold ssh host keys and authorized keys
+Date: Mon, 09 Mar 2015 20:31:24 +0000
+Message-ID: <6732.c77935711@nixpkgs.nixlore.dev>
+In-Reply-To: <6732@nixpkgs.nixlore.dev>
+References: <6732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6733
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6732#issuecomment-77935711
+X-GitHub-Login: oconnorr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d5b9c6845ee61900e6c5a5560a24f6d244ef01a.
+What is quite the security issue and why?
