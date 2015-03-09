@@ -1,15 +1,15 @@
-From: "rzetterberg" <rzetterberg@users.noreply.github.com>
+From: "taktoa" <taktoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] django: Adds pypyPackages.django_1_7
-Date: Mon, 09 Mar 2015 18:01:09 +0000
-Message-ID: <6729.closed.1425924069@nixpkgs.nixlore.dev>
-In-Reply-To: <6729@nixpkgs.nixlore.dev>
-References: <6729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix for gtk-update-icon-cache hack
+Date: Mon, 09 Mar 2015 18:10:30 +0000
+Message-ID: <6703.c77909574@nixpkgs.nixlore.dev>
+In-Reply-To: <6703@nixpkgs.nixlore.dev>
+References: <6703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6729
-X-GitHub-Login: rzetterberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6703#issuecomment-77909574
+X-GitHub-Login: taktoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Seems like this doesn't work, closing.
