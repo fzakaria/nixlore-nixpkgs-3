@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Cleanup fhs-chrootenv's environment and workaround Steam's sound issues
-Date: Mon, 09 Mar 2015 19:02:10 +0000
-Message-ID: <6730.merged.1425927730@nixpkgs.nixlore.dev>
-In-Reply-To: <6730@nixpkgs.nixlore.dev>
-References: <6730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghcWithPackages: add withLLVM
+Date: Mon, 09 Mar 2015 19:19:38 +0000
+Message-ID: <6713.c77922884@nixpkgs.nixlore.dev>
+In-Reply-To: <6713@nixpkgs.nixlore.dev>
+References: <6713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6730
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6713#issuecomment-77922884
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 84ab38528b644f311fb255ccbed1370e05b6e5ed.
+Good point! How about this version, then? It also cleans up several overrides. Note that this sets particular LLVM version corresponding to compiler for all package set, but I think that it's the right thing to do.
