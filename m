@@ -1,15 +1,15 @@
-From: "falsifian" <falsifian@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Enable aalib support in mplayer.
-Date: Mon, 09 Mar 2015 07:07:06 +0000
-Message-ID: <6725.c77808780@nixpkgs.nixlore.dev>
-In-Reply-To: <6725@nixpkgs.nixlore.dev>
-References: <6725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: Add vmtest for sudo.
+Date: Mon, 09 Mar 2015 09:23:13 +0000
+Message-ID: <6721.c77821793@nixpkgs.nixlore.dev>
+In-Reply-To: <6721@nixpkgs.nixlore.dev>
+References: <6721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6725#issuecomment-77808780
-X-GitHub-Login: falsifian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6721#issuecomment-77821793
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/cc maintainers @edolstra @urkud.
+Can't reproduce this one...
