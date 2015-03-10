@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "nmikhailov" <nmikhailov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Use mktemp to create temporary files to hold ssh host keys and authorized keys
-Date: Tue, 10 Mar 2015 14:47:10 +0000
-Message-ID: <6732.c78068496@nixpkgs.nixlore.dev>
-In-Reply-To: <6732@nixpkgs.nixlore.dev>
-References: <6732@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] i3: 4.9 -> 4.9.1
+Date: Tue, 10 Mar 2015 15:22:52 +0000
+Message-ID: <6743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6732#issuecomment-78068496
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6743
+X-GitHub-Login: nmikhailov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would use `/run` instead of `/tmp`. Then you don't have to worry about /tmp races.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6743
+base-commit: 581a4da7b50d0b8dfde112b5c615207dbc3e1dbd
