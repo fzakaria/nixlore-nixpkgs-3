@@ -1,50 +1,31 @@
-From: "Ricardo M. Correia" <rcorreia@wizy.org>
+From: =?utf-8?q?Llu=C3=ADs_Batlle_i_Rossell?= <viric@viric.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] flashplayer: Update from 11.2.202.438 -> 11.2.202.440
-Date: Tue, 10 Mar 2015 04:57:05 +0000
-Message-ID: <6736.patch.4a0fa82731a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] Install more rkflashtools.
+Date: Tue, 10 Mar 2015 04:57:06 +0000
+Message-ID: <6736.patch.56e0562cdb41@nixpkgs.nixlore.dev>
 In-Reply-To: <6736@nixpkgs.nixlore.dev>
 References: <6736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6736/commits/4a0fa82731a5e59855001af4648bfbe3132ca9db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6736/commits/56e0562cdb41c160825c700bb0873625db985d55
 X-GitHub-Login: robinbb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f46a6c92c0c4eca4e9cababc26cf44ca508a8c02)
 ---
- .../browsers/mozilla-plugins/flashplayer-11/default.nix     | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/rkflashtool/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer-11/default.nix b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer-11/default.nix
-index 613ee4266460..0894f935ab1c 100644
---- a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer-11/default.nix
-+++ b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer-11/default.nix
-@@ -36,7 +36,7 @@
+diff --git a/pkgs/tools/misc/rkflashtool/default.nix b/pkgs/tools/misc/rkflashtool/default.nix
+index 6b74f9ac5d34..5c56f9accfc1 100644
+--- a/pkgs/tools/misc/rkflashtool/default.nix
++++ b/pkgs/tools/misc/rkflashtool/default.nix
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
  
- let
-   # -> http://get.adobe.com/flashplayer/
--  version = "11.2.202.438";
-+  version = "11.2.202.440";
+   installPhase = ''
+     mkdir -p $out/bin
+-    cp rkunpack rkcrc rkflashtool $out/bin
++    cp rkunpack rkcrc rkflashtool rkparameters rkparametersblock rkunsign rkmisc $out/bin
+   '';
  
-   src =
-     if stdenv.system == "x86_64-linux" then
-@@ -47,7 +47,7 @@ let
-       else rec {
-         inherit version;
-         url = "http://fpdownload.macromedia.com/get/flashplayer/pdc/${version}/install_flash_player_11_linux.x86_64.tar.gz";
--        sha256 = "1dha6dhnjs2ybz17a909id7j34cn64f43nk6amxgbnm45jld08xr";
-+        sha256 = "1sx17b7w3za274r0jxb80qn3m3hvij6faka45say3a60ps8bihc4";
-       }
-     else if stdenv.system == "i686-linux" then
-       if debug then
-@@ -60,7 +60,7 @@ let
-       else rec {
-         inherit version;
-         url = "http://fpdownload.macromedia.com/get/flashplayer/pdc/${version}/install_flash_player_11_linux.i386.tar.gz";
--        sha256 = "0l39pipsyjliabkdg6i0v84253wv0v1acqavk7jjpr7gw00cg9xb";
-+        sha256 = "1qn8sg1kk61cv7vrwn6l5sb1mmczfcas1b85cq2mzzjg4af7wcf4";
-       }
-     else throw "Flash Player is not supported on this platform";
- 
+   meta = {
