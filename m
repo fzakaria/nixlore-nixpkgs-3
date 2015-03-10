@@ -1,33 +1,37 @@
-From: "Jaka Hudoklin" <jakahudoklin@gmail.com>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] nginx: syslog extension, fix git revision
-Date: Tue, 10 Mar 2015 04:55:34 +0000
-Message-ID: <6736.patch.afbef4ff4d47@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] nixos/modules/services/misc/nix-daemon.nix: document meaning of '0' for the buildCores attribute
+Date: Tue, 10 Mar 2015 04:55:35 +0000
+Message-ID: <6736.patch.fa97e9a86129@nixpkgs.nixlore.dev>
 In-Reply-To: <6736@nixpkgs.nixlore.dev>
 References: <6736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6736/commits/afbef4ff4d471bc316fdf6b1dbf93f98e0c22500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6736/commits/fa97e9a86129c1da4f2c49f822c838d0a6b1d721
 X-GitHub-Login: robinbb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit ea94a6d653317cafba6c257c44c52489c170d910)
 ---
- pkgs/servers/http/nginx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/misc/nix-daemon.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/http/nginx/default.nix b/pkgs/servers/http/nginx/default.nix
-index 1d2887bcc210..5d6405f5fe78 100644
---- a/pkgs/servers/http/nginx/default.nix
-+++ b/pkgs/servers/http/nginx/default.nix
-@@ -33,8 +33,8 @@ let
-   syslog-ext = fetchFromGitHub {
-     owner = "yaoweibin";
-     repo = "nginx_syslog_patch";
--    rev = "v0.25";
--    sha256 = "0734f884838wcjyrrddn8wzj834wid1zffrk093jrx18447cryxl";
-+    rev = "3ca5ba65541637f74467038aa032e2586321d0cb";
-+    sha256 = "0y8dxkx8m1jw4v5zsvw1gfah9vh3ryq0hfmrcbjzcmwp5b5lb1i8";
-   };
+diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
+index e9aa10181789..e2548864af5b 100644
+--- a/nixos/modules/services/misc/nix-daemon.nix
++++ b/nixos/modules/services/misc/nix-daemon.nix
+@@ -82,9 +82,10 @@ in
+         description = ''
+           This option defines the maximum number of concurrent tasks during
+           one build. It affects, e.g., -j option for make. The default is 1.
+-          Some builds may become non-deterministic with this option; use with
+-          care! Packages will only be affected if enableParallelBuilding is
+-          set for them.
++          The special value 0 means that the builder should use all
++          available CPU cores in the system. Some builds may become
++          non-deterministic with this option; use with care! Packages will
++          only be affected if enableParallelBuilding is set for them.
+         '';
+       };
  
-   moreheaders-ext = fetchFromGitHub {
