@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] django: Adds pypyPackages.django_1_7 (1.7.6)
-Date: Tue, 10 Mar 2015 10:01:58 +0000
-Message-ID: <6738.merged.1425981718@nixpkgs.nixlore.dev>
-In-Reply-To: <6738@nixpkgs.nixlore.dev>
-References: <6738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskell: Add uhc compiler
+Date: Tue, 10 Mar 2015 10:22:16 +0000
+Message-ID: <6711.merged.1425982936@nixpkgs.nixlore.dev>
+In-Reply-To: <6711@nixpkgs.nixlore.dev>
+References: <6711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6738
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6711
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3eb0dd5a4ce55827b40a9a074b2183c7aaff143d.
+Merged into master as 8196130a1d922f24e77026d88859b824b15e40ba.
