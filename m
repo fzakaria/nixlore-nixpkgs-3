@@ -1,38 +1,45 @@
-From: =?utf-8?q?Llu=C3=ADs_Batlle_i_Rossell?= <viric@viric.name>
+From: "Emery Hemingway" <emery@vfemail.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] Porting the jdk hack about the 10-year timezones to icedtea
-Date: Tue, 10 Mar 2015 04:56:13 +0000
-Message-ID: <6736.patch.5da890f72543@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] cjdns: bump to protocol version 13
+Date: Tue, 10 Mar 2015 04:56:14 +0000
+Message-ID: <6736.patch.96a481b1d029@nixpkgs.nixlore.dev>
 In-Reply-To: <6736@nixpkgs.nixlore.dev>
 References: <6736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6736/commits/5da890f72543d2277f91050e135322b4e0cdc08e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6736/commits/96a481b1d029476a5d2ad819601648ee875a30b1
 X-GitHub-Login: robinbb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Based on 3279579bc4f7fcee4061585a33e637a828c833b8)
+(cherry picked from commit 5b8e1be7baaa36c18b4fcabb636ae51411c2d671)
 ---
- pkgs/development/compilers/icedtea/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/tools/networking/cjdns/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/compilers/icedtea/default.nix b/pkgs/development/compilers/icedtea/default.nix
-index 15cf616cc30d..d662374ced93 100644
---- a/pkgs/development/compilers/icedtea/default.nix
-+++ b/pkgs/development/compilers/icedtea/default.nix
-@@ -78,6 +78,14 @@ with srcInfo; stdenv.mkDerivation {
-     substituteInPlace openjdk/jdk/make/common/shared/Defs-utils.gmk --replace '/bin/echo' '${coreutils}/bin/echo'
-     substituteInPlace openjdk/corba/make/common/shared/Defs-utils.gmk --replace '/bin/echo' '${coreutils}/bin/echo'
+diff --git a/pkgs/tools/networking/cjdns/default.nix b/pkgs/tools/networking/cjdns/default.nix
+index 1fed2caa68d9..54220ea5cb65 100644
+--- a/pkgs/tools/networking/cjdns/default.nix
++++ b/pkgs/tools/networking/cjdns/default.nix
+@@ -1,8 +1,8 @@
+ { stdenv, fetchFromGitHub, nodejs, which, python27, utillinux }:
  
-+    # (Copied from openjdk expression
-+    # Real ugly hack until we can update openjdk. Without this openjdk fails with:
-+    #   Error: time is more than 10 years from present: 1104530400000
-+    # See:
-+    #   http://permalink.gmane.org/gmane.os.netbsd.devel.pkgsrc.user/20888
-+    sed -i 's|TR=TRL;2004-12-31-22-00-00;TRY|TR=TRY|' \
-+        openjdk/jdk/src/share/classes/java/util/CurrencyData.properties
-+
-     patch -p0 < ${./cppflags-include-fix.patch}
-     patch -p0 < ${./fix-java-home.patch}
-   '';
+ let
+-  version = "12"; # see ${src}/util/version/Version.h
+-  date = "20141121";
++  version = "13"; # see ${src}/util/version/Version.h
++  date = "20150102";
+ in
+ stdenv.mkDerivation {
+   name = "cjdns-${version}-${date}";
+@@ -10,8 +10,8 @@ stdenv.mkDerivation {
+   src = fetchFromGitHub {
+     owner = "cjdelisle";
+     repo = "cjdns";
+-    rev = "f176d2c0271d764412bd13c7adf7ea475fa25e0f";
+-    sha256 = "02vp917pr0kkcg41ani2azfbmdv1rjghmlrc7nc07ckkcqg6sk0y";
++    rev = "da108a24c958b6b8f592bcc6f89990923af0099e";
++    sha256 = "0x4161bl4wii4530ja8i1b8qsab9var8yggj7ipvcijd7v3hfvx7";
+   };
+ 
+   buildInputs = [ which python27 nodejs ] ++
