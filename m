@@ -1,58 +1,39 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] geeqie: Revert to 1.1
-Date: Tue, 10 Mar 2015 04:55:36 +0000
-Message-ID: <6736.patch.14f1b057e815@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] gdb: Fix manpages
+Date: Tue, 10 Mar 2015 04:55:37 +0000
+Message-ID: <6736.patch.af8d8673b19f@nixpkgs.nixlore.dev>
 In-Reply-To: <6736@nixpkgs.nixlore.dev>
 References: <6736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6736/commits/14f1b057e8155f3699eb72590d95fa9ce62257d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6736/commits/af8d8673b19fde73a3efa9975bce6a4d71669b78
 X-GitHub-Login: robinbb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version 1.2 has some relatively critical issues:
-
-  https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=762257
-  https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=765437
-
-Until these are fixed, it's better to stick to 1.1.
-
-(cherry picked from commit fee59b1235e658954b207ff6679264654c4708d2)
+(cherry picked from commit 8af48d942800fac47de3cc93724e1f881ef10ea4)
 ---
- pkgs/applications/graphics/geeqie/default.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ pkgs/development/tools/misc/gdb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/graphics/geeqie/default.nix b/pkgs/applications/graphics/geeqie/default.nix
-index 033a2027ec6b..62105c2c09d5 100644
---- a/pkgs/applications/graphics/geeqie/default.nix
-+++ b/pkgs/applications/graphics/geeqie/default.nix
-@@ -1,22 +1,20 @@
--{ stdenv, fetchurl, autoconf, automake, libtool, pkgconfig, gtk, libpng, exiv2
-+{ stdenv, fetchurl, pkgconfig, gtk, libpng, exiv2
- , lcms, intltool, gettext, libchamplain, fbida
- }:
+diff --git a/pkgs/development/tools/misc/gdb/default.nix b/pkgs/development/tools/misc/gdb/default.nix
+index d9af1e3eb548..bc08a32ab1ff 100644
+--- a/pkgs/development/tools/misc/gdb/default.nix
++++ b/pkgs/development/tools/misc/gdb/default.nix
+@@ -1,5 +1,5 @@
+ { fetchurl, stdenv, ncurses, readline, gmp, mpfr, expat, texinfo
+-, dejagnu, python, pkgconfig, guile, target ? null
++, dejagnu, python, perl, pkgconfig, guile, target ? null
  
- stdenv.mkDerivation rec {
-   name = "geeqie-${version}";
--  version = "1.2";
-+  version = "1.1";
+ # Additional dependencies for GNU/Hurd.
+ , mig ? null, hurd ? null
+@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
  
-   src = fetchurl {
--    url = mirror://debian/pool/main/g/geeqie/geeqie_1.2.orig.tar.gz;
--    sha256 = "0wkcpyh3f6ig36x1q6h9iqgq225w37visip48m72j8rpghmv1rn3";
-+    url = "mirror://sourceforge/geeqie/${name}.tar.gz";
-+    sha256 = "1kzy39z9505xkayyx7rjj2wda76xy3ch1s5z35zn8yli54ffhi2m";
-   };
+   # I think python is not a native input, but I leave it
+   # here while I will not need it cross building
+-  nativeBuildInputs = [ texinfo python ]
++  nativeBuildInputs = [ texinfo python perl ]
+     ++ stdenv.lib.optional isGNU mig;
  
-   configureFlags = [ "--enable-gps" ];
- 
--  preConfigure = "./autogen.sh";
--
-   buildInputs = [
--    autoconf automake libtool pkgconfig gtk libpng exiv2 lcms intltool gettext
-+    pkgconfig gtk libpng exiv2 lcms intltool gettext
-     #libchamplain
-   ];
- 
+   buildInputs = [ ncurses readline gmp mpfr expat pkgconfig guile ]
