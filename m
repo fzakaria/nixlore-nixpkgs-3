@@ -1,37 +1,50 @@
-From: =?utf-8?q?Cillian_de_R=C3=B3iste?= <cillian.deroiste@gmail.com>
+From: "Longrin Wischnewski" <robberer@freakmail.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] simplescreenrecorder: update from 0.3.2 to 0.3.3
-Date: Tue, 10 Mar 2015 04:56:42 +0000
-Message-ID: <6736.patch.cc6b4f7094b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] php: make curl wrappers optional
+Date: Tue, 10 Mar 2015 04:56:43 +0000
+Message-ID: <6736.patch.545d71a9bb91@nixpkgs.nixlore.dev>
 In-Reply-To: <6736@nixpkgs.nixlore.dev>
 References: <6736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6736/commits/cc6b4f7094b99c7b56e356d59ab78125da54dd06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6736/commits/545d71a9bb9102a57e569cefbf10c196dd06a3ba
 X-GitHub-Login: robinbb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 523644e48903dd488d2fc15003d7a688f6174972)
----
- pkgs/applications/video/simplescreenrecorder/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+cURL wrappers are experimental and break any application/library
+that rely on $http_response_header
 
-diff --git a/pkgs/applications/video/simplescreenrecorder/default.nix b/pkgs/applications/video/simplescreenrecorder/default.nix
-index 5822390604c1..7320a7f6d74d 100644
---- a/pkgs/applications/video/simplescreenrecorder/default.nix
-+++ b/pkgs/applications/video/simplescreenrecorder/default.nix
-@@ -4,11 +4,11 @@
+(cherry picked from commit 96f4758d098e0bf1cfb3e64111cb5b07fe582da0)
+---
+ pkgs/development/interpreters/php/5.4.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/interpreters/php/5.4.nix b/pkgs/development/interpreters/php/5.4.nix
+index 9c4d1563a61d..a5fbac680f90 100644
+--- a/pkgs/development/interpreters/php/5.4.nix
++++ b/pkgs/development/interpreters/php/5.4.nix
+@@ -41,10 +41,14 @@ composableDerivation.composableDerivation {} ( fixed : let inherit (fixed.fixed)
+       };
  
- stdenv.mkDerivation rec {
-   name = "simplescreenrecorder-${version}";
--  version = "0.3.2";
-+  version = "0.3.3";
+       curl = {
+-        configureFlags = ["--with-curl=${curl}" "--with-curlwrappers"];
++        configureFlags = ["--with-curl=${curl}"];
+         buildInputs = [curl openssl];
+       };
  
-   src = fetchurl {
-     url = "https://github.com/MaartenBaert/ssr/archive/${version}.tar.gz";
--    sha256 = "0g226n09h0m3n36ahfmvm70szwvn8345zywb1f05l1nab6mx6wj3";
-+    sha256 = "09mcmvqbzq2blv404pklv6fc8ci3a9090p42rdsgmlr775bdyxfb";
-   };
- 
-   buildInputs = [
++      curlWrappers = {
++        configureFlags = ["--with-curlwrappers"];
++      };
++
+       zlib = {
+         configureFlags = ["--with-zlib=${zlib}"];
+         buildInputs = [zlib];
+@@ -199,6 +203,7 @@ composableDerivation.composableDerivation {} ( fixed : let inherit (fixed.fixed)
+     bcmathSupport = config.php.bcmath or true;
+     socketsSupport = config.php.sockets or true;
+     curlSupport = config.php.curl or true;
++    curlWrappersSupport = config.php.curlWrappers or false;
+     gettextSupport = config.php.gettext or true;
+     pcntlSupport = config.php.pcntl or true;
+     postgresqlSupport = config.php.postgresql or true;
