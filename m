@@ -1,34 +1,43 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] Disable the macvlan test
-Date: Tue, 10 Mar 2015 04:55:47 +0000
-Message-ID: <6736.patch.d39bae9c3e1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] php: Update to 5.4.36
+Date: Tue, 10 Mar 2015 04:55:48 +0000
+Message-ID: <6736.patch.fc9c486f7b95@nixpkgs.nixlore.dev>
 In-Reply-To: <6736@nixpkgs.nixlore.dev>
 References: <6736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6736/commits/d39bae9c3e1e938922d683110aba07902f332ff6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6736/commits/fc9c486f7b954e0c889b162ead5d53dc9413de33
 X-GitHub-Login: robinbb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This test currently fails and blocks NixOS releases.
+CVE-2014-8142
 
-http://hydra.nixos.org/build/18394742
+(cherry picked from commit e7d4d39c6ee5e44a257fa655ee6270b644f83c86)
 ---
- nixos/release.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/interpreters/php/5.4.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/release.nix b/nixos/release.nix
-index 7e960d6b1849..f545e3149273 100644
---- a/nixos/release.nix
-+++ b/nixos/release.nix
-@@ -277,7 +277,7 @@ in rec {
-   tests.networking.networkd.dhcpOneIf = callTest tests/networking.nix { networkd = true; test = "dhcpOneIf"; };
-   tests.networking.networkd.bond = callTest tests/networking.nix { networkd = true; test = "bond"; };
-   tests.networking.networkd.bridge = callTest tests/networking.nix { networkd = true; test = "bridge"; };
--  tests.networking.networkd.macvlan = callTest tests/networking.nix { networkd = true; test = "macvlan"; };
-+  #tests.networking.networkd.macvlan = callTest tests/networking.nix { networkd = true; test = "macvlan"; };
-   tests.networking.networkd.sit = callTest tests/networking.nix { networkd = true; test = "sit"; };
-   tests.networking.networkd.vlan = callTest tests/networking.nix { networkd = true; test = "vlan"; };
-   tests.networking.scripted.static = callTest tests/networking.nix { networkd = false; test = "static"; };
+diff --git a/pkgs/development/interpreters/php/5.4.nix b/pkgs/development/interpreters/php/5.4.nix
+index 9c4d1563a61d..9110e5d09e38 100644
+--- a/pkgs/development/interpreters/php/5.4.nix
++++ b/pkgs/development/interpreters/php/5.4.nix
+@@ -9,7 +9,7 @@ in
+ 
+ composableDerivation.composableDerivation {} ( fixed : let inherit (fixed.fixed) version; in {
+ 
+-  version = "5.4.35";
++  version = "5.4.36";
+ 
+   name = "php-${version}";
+ 
+@@ -243,7 +243,7 @@ composableDerivation.composableDerivation {} ( fixed : let inherit (fixed.fixed)
+ 
+   src = fetchurl {
+     url = "http://www.php.net/distributions/php-${version}.tar.bz2";
+-    sha256 = "0svlp5alqvm3fxzf2044ygziacy2ks9vbrnimkpqnxqgrmjl5nwc";
++    sha256 = "0h9jw68n9gcpv70ndxjqa87j304ri2dggir4lrwbkbz8qc41d5dh";
+   };
+ 
+   meta = {
