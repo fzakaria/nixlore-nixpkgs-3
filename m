@@ -1,36 +1,37 @@
-From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
+From: =?utf-8?q?Cillian_de_R=C3=B3iste?= <goibhniu@fsfe.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] Fix release notes
-Date: Tue, 10 Mar 2015 04:56:40 +0000
-Message-ID: <6736.patch.dc18915ce8d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] SimpleScreenRecorder: 0.3.1 -> 0.3.2
+Date: Tue, 10 Mar 2015 04:56:41 +0000
+Message-ID: <6736.patch.f15c53531929@nixpkgs.nixlore.dev>
 In-Reply-To: <6736@nixpkgs.nixlore.dev>
 References: <6736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6736/commits/dc18915ce8d6825dc7bbd246624f256caf1e921f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6736/commits/f15c5353192962f24dd376f334107b4f9a98945b
 X-GitHub-Login: robinbb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f637e27138d4af7769650a929f203ae87eb9c1ca)
+(cherry picked from commit 9a5da8168d0bb1cf64fb56f74a173cd135eaa9d6)
 ---
- nixos/doc/manual/release-notes/rl-1412.xml | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/video/simplescreenrecorder/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-1412.xml b/nixos/doc/manual/release-notes/rl-1412.xml
-index 7249317a0c74..36ae48af7592 100644
---- a/nixos/doc/manual/release-notes/rl-1412.xml
-+++ b/nixos/doc/manual/release-notes/rl-1412.xml
-@@ -112,9 +112,9 @@ xlink:href="http://httpd.apache.org/docs/2.4/upgrading.html">Apache’s
- documentation</link> for details. If you wish to continue to use
- httpd 2.2, add the following line to your NixOS configuration:
+diff --git a/pkgs/applications/video/simplescreenrecorder/default.nix b/pkgs/applications/video/simplescreenrecorder/default.nix
+index eaa903d36980..5822390604c1 100644
+--- a/pkgs/applications/video/simplescreenrecorder/default.nix
++++ b/pkgs/applications/video/simplescreenrecorder/default.nix
+@@ -4,11 +4,11 @@
  
--rogramlisting>
--rvices.httpd.package = pkgs.apacheHttpd_2_2;
--programlisting>
-+<programlisting>
-+services.httpd.package = pkgs.apacheHttpd_2_2;
-+</programlisting>
+ stdenv.mkDerivation rec {
+   name = "simplescreenrecorder-${version}";
+-  version = "0.3.1";
++  version = "0.3.2";
  
- </para></listitem>
+   src = fetchurl {
+     url = "https://github.com/MaartenBaert/ssr/archive/${version}.tar.gz";
+-    sha256 = "00ra4isl4yf5l6q1cp97ss46jck1iayv1d23iz4885yzxknvhhjn";
++    sha256 = "0g226n09h0m3n36ahfmvm70szwvn8345zywb1f05l1nab6mx6wj3";
+   };
  
+   buildInputs = [
