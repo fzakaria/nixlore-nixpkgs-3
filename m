@@ -1,34 +1,37 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] haskell-configuration-common: cosmetic
-Date: Tue, 10 Mar 2015 04:55:55 +0000
-Message-ID: <6736.patch.805870f1e6d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] haskell-configuration-ghc-7.9.x: improve configuration to fix some builds
+Date: Tue, 10 Mar 2015 04:55:56 +0000
+Message-ID: <6736.patch.7e43433012a8@nixpkgs.nixlore.dev>
 In-Reply-To: <6736@nixpkgs.nixlore.dev>
 References: <6736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6736/commits/805870f1e6d7bc8e9f649551960dbb7741aa032b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6736/commits/7e43433012a8132171eb02f97653783d9746c7ce
 X-GitHub-Login: robinbb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0811375a69227bda4063410500e96302fe6ddc4e)
+(cherry picked from commit 197e7672e647bf5f5492785048d7d8de1b14e227)
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../haskell-modules/configuration-ghc-7.9.x.nix            | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index a58ace7cca72..b60dcefdb75e 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -5,8 +5,8 @@ with import ./lib.nix;
- self: super: {
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-7.9.x.nix b/pkgs/development/haskell-modules/configuration-ghc-7.9.x.nix
+index 671bd87ba078..65da7abf05ec 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-7.9.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-7.9.x.nix
+@@ -33,6 +33,13 @@ self: super: {
+   # haddock: internal error: expectJust getPackageDetails
+   mkDerivation = drv: super.mkDerivation (drv // { noHaddock = true; });
  
-   # Some packages need a non-core version of Cabal.
--  Cabal_1_20_0_3 = overrideCabal super.Cabal_1_20_0_3 (drv: { doCheck = false;});
--  Cabal_1_22_0_0 = overrideCabal super.Cabal_1_22_0_0 (drv: { doCheck = false;});
-+  Cabal_1_20_0_3 = overrideCabal super.Cabal_1_20_0_3 (drv: { doCheck = false; });
-+  Cabal_1_22_0_0 = overrideCabal super.Cabal_1_22_0_0 (drv: { doCheck = false; });
-   cabal-install = overrideCabal (super.cabal-install.override { Cabal = self.Cabal_1_22_0_0; }) (drv: { doCheck = false; });
-   jailbreak-cabal = super.jailbreak-cabal.override { Cabal = self.Cabal_1_20_0_3; };
- 
++  # These used to be a core packages in GHC 7.8.x.
++  old-locale = self.old-locale_1_0_0_7;
++  old-time = self.old-time_1_1_0_3;
++
++  # We have transformers 4.x, so we can use the latest mtl.
++  mtl = self.mtl_2_2_1;
++
+   # Setup: At least the following dependencies are missing: base <4.8
+   hspec-expectations = overrideCabal super.hspec-expectations (drv: {
+     patchPhase = "sed -i -e 's|base < 4.8|base|' hspec-expectations.cabal";
