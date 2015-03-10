@@ -1,69 +1,56 @@
-From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] openssl: 1.0.1j -> 1.0.1k
-Date: Tue, 10 Mar 2015 04:56:07 +0000
-Message-ID: <6736.patch.70a7d4bd1645@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] Faust: bugfix for 14.12
+Date: Tue, 10 Mar 2015 04:56:08 +0000
+Message-ID: <6736.patch.9c5856496da9@nixpkgs.nixlore.dev>
 In-Reply-To: <6736@nixpkgs.nixlore.dev>
 References: <6736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6736/commits/70a7d4bd16454b8b27d404a109c615462cc4fa9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6736/commits/9c5856496da9a43b8658af58f4c4cd39799719c4
 X-GitHub-Login: robinbb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+use patchshebangs instead of manual patching
+patch .faust2* as well as faust2*
 ---
- pkgs/development/libraries/openssl/default.nix       |  6 ++----
- .../libraries/openssl/no-date-in-library.patch       | 12 ------------
- 2 files changed, 2 insertions(+), 16 deletions(-)
- delete mode 100644 pkgs/development/libraries/openssl/no-date-in-library.patch
+ pkgs/applications/audio/faust/default.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index 29656f7ef888..c78cd25e1287 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
-@@ -2,7 +2,7 @@
- , withCryptodev ? false, cryptodevHeaders }:
+diff --git a/pkgs/applications/audio/faust/default.nix b/pkgs/applications/audio/faust/default.nix
+index 9d25573ccc81..cd115c76a8f0 100644
+--- a/pkgs/applications/audio/faust/default.nix
++++ b/pkgs/applications/audio/faust/default.nix
+@@ -30,6 +30,8 @@ stdenv.mkDerivation rec {
+     install tools/faust2appls/faustoptflags  $out/bin
+     install tools/faust2appls/faust2alsa $out/bin
  
- let
--  name = "openssl-1.0.1j";
-+  name = "openssl-1.0.1k";
++    patchShebangs $out/bin
++
+     wrapProgram $out/bin/faust2alsaconsole \
+     --prefix PKG_CONFIG_PATH : ${alsaLib}/lib/pkgconfig \
+     --set FAUSTLIB ${faust-compiler}/lib/faust \
+@@ -41,17 +43,16 @@ stdenv.mkDerivation rec {
+     --prefix PKG_CONFIG_PATH :  ${alsaLib}/lib/pkgconfig:$GTK_PKGCONFIG_PATHS \
+     --set FAUSTLIB ${faust-compiler}/lib/faust \
+     --set FAUSTINC ${faust-compiler}/include/ \
+-    '' + stdenv.lib.optionalString (!gtkSupport) "rm $out/bin/faust2alsa"
++    ''
++    + stdenv.lib.optionalString (!gtkSupport) "rm $out/bin/faust2alsa"
+   ;
  
-   opensslCrossSystem = stdenv.lib.attrByPath [ "openssl" "system" ]
-     (throw "openssl needs its platform name cross building" null)
-@@ -19,8 +19,6 @@ let
-       # cannot be overriden per-process.  For security, the
-       # environment variable is ignored for setuid binaries.
-       ./cert-file.patch
--      # Remove the compilation time from the library
--      ./no-date-in-library.patch
-     ]
+   postInstall = ''
+-    find $out/bin/ -name "faust2*" -type f | xargs sed "s@/bin/bash@${bash}/bin/bash@g" -i
+-    sed -i "s@/bin/bash@${bash}/bin/bash@g" $out/bin/faustpath
+     sed -e "s@\$FAUST_INSTALL /usr/local /usr /opt /opt/local@${faust-compiler}@g" -i $out/bin/faustpath
+     sed -i "s@/bin/bash@${bash}/bin/bash@g" $out/bin/faustoptflags
+-    find $out/bin/ -name "faust2*" -type f | xargs sed "s@pkg-config@${pkgconfig}/bin/pkg-config@g" -i
+-    find $out/bin/ -name "faust2*" -type f | xargs sed "s@CXX=g++@CXX=${gcc}/bin/g++@g" -i
+-    find $out/bin/ -name "faust2*" -type f | xargs sed "s@faust -i -a @${faust-compiler}/bin/faust -i -a ${faust-compiler}/lib/faust/@g" -i
++    find $out/bin/ -name "*faust2*" -type f | xargs sed "s@pkg-config@${pkgconfig}/bin/pkg-config@g" -i
++    find $out/bin/ -name "*faust2*" -type f | xargs sed "s@CXX=g++@CXX=${gcc}/bin/g++@g" -i
++    find $out/bin/ -name "*faust2*" -type f | xargs sed "s@faust -i -a @${faust-compiler}/bin/faust -i -a ${faust-compiler}/lib/faust/@g" -i
+   '';
  
-     ++ stdenv.lib.optionals (isCross && opensslCrossSystem == "hurd-x86")
-@@ -45,7 +43,7 @@ stdenv.mkDerivation {
-       "http://www.openssl.org/source/${name}.tar.gz"
-       "http://openssl.linux-mirror.org/source/${name}.tar.gz"
-     ];
--    sha256 = "1wzdaiix40lz0rsyf51qv0wiq4ywp29j5ni0xzl06vxsi63wlq0v";
-+    sha256 = "0754wzmzr90hiiqs5cy6g3cf8as75ljkhppgyirfg26hpapax7wg";
-   };
- 
-   patches = patchesCross false;
-diff --git a/pkgs/development/libraries/openssl/no-date-in-library.patch b/pkgs/development/libraries/openssl/no-date-in-library.patch
-deleted file mode 100644
-index 3eb501dfa020..000000000000
---- a/pkgs/development/libraries/openssl/no-date-in-library.patch
-+++ /dev/null
-@@ -1,12 +0,0 @@
--diff -ur openssl-1.0.1f.orig/crypto/Makefile openssl-1.0.1f/crypto/Makefile
----- openssl-1.0.1f.orig/crypto/Makefile	2014-01-06 15:35:56.000000000 +0100
--+++ openssl-1.0.1f/crypto/Makefile	2014-04-09 13:05:28.071346204 +0200
--@@ -57,7 +57,7 @@
-- 	echo '  /* auto-generated by crypto/Makefile for crypto/cversion.c */'; \
-- 	echo '  #define CFLAGS "$(CC) $(CFLAG)"'; \
-- 	echo '  #define PLATFORM "$(PLATFORM)"'; \
---	echo "  #define DATE \"`LC_ALL=C LC_TIME=C date`\""; \
--+	echo "  #define DATE \"Thu Jan  1 00:00:01 UTC 1970\""; \
-- 	echo '#endif' ) >buildinf.h
-- 
-- x86cpuid.s:	x86cpuid.pl perlasm/x86asm.pl
+   meta = with stdenv.lib; {
