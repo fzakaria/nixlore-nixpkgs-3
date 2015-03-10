@@ -1,15 +1,15 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Building cabal-install fails with "duplicate symbols" error
-Date: Tue, 10 Mar 2015 12:18:44 +0000
-Message-ID: <6741.c78042401@nixpkgs.nixlore.dev>
-In-Reply-To: <6741@nixpkgs.nixlore.dev>
-References: <6741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: 2.3.1 -> 2.3.2
+Date: Tue, 10 Mar 2015 12:19:11 +0000
+Message-ID: <6742.merged.1425989951@nixpkgs.nixlore.dev>
+In-Reply-To: <6742@nixpkgs.nixlore.dev>
+References: <6742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6741#issuecomment-78042401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6742
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cc: @joelteon, @copumpkin
+Merged into staging as e457fdb44cef428177423d562591b7b90ab84b78.
