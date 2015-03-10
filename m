@@ -1,30 +1,68 @@
-From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] pypy: trivial change to trigger rebuild
-Date: Tue, 10 Mar 2015 04:55:53 +0000
-Message-ID: <6736.patch.6d99bcdd89b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] Say hello to our brand-new Haskell infrastructure.
+Date: Tue, 10 Mar 2015 04:55:54 +0000
+Message-ID: <6736.patch.e500e7c5c852@nixpkgs.nixlore.dev>
 In-Reply-To: <6736@nixpkgs.nixlore.dev>
 References: <6736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6736/commits/6d99bcdd89b70be20c2394d7e163a4eaed3a6ac9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6736/commits/e500e7c5c85200f8fdefdf2be3965141ba870093
 X-GitHub-Login: robinbb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/pypy/2.4/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+(cherry picked from commit 54baa53df1e2e43f686a54b2ac1b8408d0b26742)
 
-diff --git a/pkgs/development/interpreters/pypy/2.4/default.nix b/pkgs/development/interpreters/pypy/2.4/default.nix
-index 5f00950a9589..2c70f6f556c8 100644
---- a/pkgs/development/interpreters/pypy/2.4/default.nix
-+++ b/pkgs/development/interpreters/pypy/2.4/default.nix
-@@ -64,6 +64,7 @@ let
-        export TERMINFO="${ncurses}/share/terminfo/";
-        export TERM="xterm";
-        export HOME="$TMPDIR";
-+
-        # disable shutils because it assumes gid 0 exists
-        # disable socket because it has two actual network tests that fail
-        # disable test_mhlib because it fails for unknown reason
+Trivial conflict
+
+Conflicts:
+	pkgs/top-level/all-packages.nix
+---
+ .../haskell-modules/compat-layer.nix          |   3846 +
+ .../haskell-modules/configuration-common.nix  |    375 +
+ .../configuration-ghc-7.6.x.nix               |     39 +
+ .../configuration-ghc-7.8.x.nix               |     51 +
+ .../configuration-ghc-7.9.x.nix               |     41 +
+ .../haskell-modules/configuration-ghcjs.nix   |     49 +
+ pkgs/development/haskell-modules/default.nix  |     51 +
+ .../haskell-modules/generic-builder.nix       |    203 +
+ .../haskell-modules/ghc-paths-nix.patch       |     43 +
+ .../haskell-modules/hackage-packages.nix      | 119730 +++++++++++++++
+ pkgs/development/haskell-modules/lib.nix      |      7 +
+ .../haskell-modules/with-packages-wrapper.nix |     79 +
+ pkgs/top-level/all-packages.nix               |      9 +-
+ pkgs/top-level/haskell-ng.nix                 |     51 +
+ 14 files changed, 124572 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/haskell-modules/compat-layer.nix
+ create mode 100644 pkgs/development/haskell-modules/configuration-common.nix
+ create mode 100644 pkgs/development/haskell-modules/configuration-ghc-7.6.x.nix
+ create mode 100644 pkgs/development/haskell-modules/configuration-ghc-7.8.x.nix
+ create mode 100644 pkgs/development/haskell-modules/configuration-ghc-7.9.x.nix
+ create mode 100644 pkgs/development/haskell-modules/configuration-ghcjs.nix
+ create mode 100644 pkgs/development/haskell-modules/default.nix
+ create mode 100644 pkgs/development/haskell-modules/generic-builder.nix
+ create mode 100644 pkgs/development/haskell-modules/ghc-paths-nix.patch
+ create mode 100644 pkgs/development/haskell-modules/hackage-packages.nix
+ create mode 100644 pkgs/development/haskell-modules/lib.nix
+ create mode 100644 pkgs/development/haskell-modules/with-packages-wrapper.nix
+ create mode 100644 pkgs/top-level/haskell-ng.nix
+
+[nixlore: this patch is 4865503 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/haskell-modules/compat-layer.nix b/pkgs/development/haskell-modules/compat-layer.nix
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-7.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-7.6.x.nix
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-7.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-7.8.x.nix
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-7.9.x.nix b/pkgs/development/haskell-modules/configuration-ghc-7.9.x.nix
+diff --git a/pkgs/development/haskell-modules/configuration-ghcjs.nix b/pkgs/development/haskell-modules/configuration-ghcjs.nix
+diff --git a/pkgs/development/haskell-modules/default.nix b/pkgs/development/haskell-modules/default.nix
+diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+diff --git a/pkgs/development/haskell-modules/ghc-paths-nix.patch b/pkgs/development/haskell-modules/ghc-paths-nix.patch
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+diff --git a/pkgs/development/haskell-modules/lib.nix b/pkgs/development/haskell-modules/lib.nix
+diff --git a/pkgs/development/haskell-modules/with-packages-wrapper.nix b/pkgs/development/haskell-modules/with-packages-wrapper.nix
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+diff --git a/pkgs/top-level/haskell-ng.nix b/pkgs/top-level/haskell-ng.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/e500e7c5c85200f8fdefdf2be3965141ba870093.patch
