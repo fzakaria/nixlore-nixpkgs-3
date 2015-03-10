@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-fhs-userenv passes through command line args
-Date: Tue, 10 Mar 2015 16:53:40 +0000
-Message-ID: <6737.c78096837@nixpkgs.nixlore.dev>
-In-Reply-To: <6737@nixpkgs.nixlore.dev>
-References: <6737@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update 'fira' to version 4.002.
+Date: Tue, 10 Mar 2015 18:34:50 +0000
+Message-ID: <6744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6737#issuecomment-78096837
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6744
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks fine, tested it. Thanks.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6744
+base-commit: aad4e6fb844d7b30a1aeaacef63592a6894376f8
