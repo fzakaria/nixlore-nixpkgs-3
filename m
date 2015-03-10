@@ -1,50 +1,55 @@
-From: "Longrin Wischnewski" <robberer@freakmail.de>
+From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] php: make curl wrappers optional
-Date: Tue, 10 Mar 2015 04:56:43 +0000
-Message-ID: <6736.patch.545d71a9bb91@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] chromium: Fix userns patch for kernel 3.18.2.
+Date: Tue, 10 Mar 2015 04:56:44 +0000
+Message-ID: <6736.patch.47c741fa6086@nixpkgs.nixlore.dev>
 In-Reply-To: <6736@nixpkgs.nixlore.dev>
 References: <6736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6736/commits/545d71a9bb9102a57e569cefbf10c196dd06a3ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6736/commits/47c741fa6086c1c580157d97af2a2eb73745896f
 X-GitHub-Login: robinbb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cURL wrappers are experimental and break any application/library
-that rely on $http_response_header
+Writing the gid_map is already non-fatal, but the actual sandbox process
+still tries to setresgid() to nogroup (usually 65534). This however
+fails, because if user namespace sandboxing is present, the namespace
+doesn't have CAP_SETGID at this point.
 
-(cherry picked from commit 96f4758d098e0bf1cfb3e64111cb5b07fe582da0)
+Fortunately, the effective GID is already 65534, so we just need to
+check whether the target gid matches and only(!) setresgid() if it
+doesn't.
+
+So if someone would run a SUID version of the sandbox, it would still
+work nonetheless without a negative impact on security.
+
+Fixes #5730, thanks to @wizeman for reporting and initial debugging.
+
+Signed-off-by: aszlig <aszlig@redmoonstudios.org>
+(cherry picked from commit 536feffc685f3550f7b54f292d629e1643ae8c15)
 ---
- pkgs/development/interpreters/php/5.4.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ .../chromium/source/sandbox_userns_36.patch         | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/pkgs/development/interpreters/php/5.4.nix b/pkgs/development/interpreters/php/5.4.nix
-index 9c4d1563a61d..a5fbac680f90 100644
---- a/pkgs/development/interpreters/php/5.4.nix
-+++ b/pkgs/development/interpreters/php/5.4.nix
-@@ -41,10 +41,14 @@ composableDerivation.composableDerivation {} ( fixed : let inherit (fixed.fixed)
-       };
- 
-       curl = {
--        configureFlags = ["--with-curl=${curl}" "--with-curlwrappers"];
-+        configureFlags = ["--with-curl=${curl}"];
-         buildInputs = [curl openssl];
-       };
- 
-+      curlWrappers = {
-+        configureFlags = ["--with-curlwrappers"];
-+      };
-+
-       zlib = {
-         configureFlags = ["--with-zlib=${zlib}"];
-         buildInputs = [zlib];
-@@ -199,6 +203,7 @@ composableDerivation.composableDerivation {} ( fixed : let inherit (fixed.fixed)
-     bcmathSupport = config.php.bcmath or true;
-     socketsSupport = config.php.sockets or true;
-     curlSupport = config.php.curl or true;
-+    curlWrappersSupport = config.php.curlWrappers or false;
-     gettextSupport = config.php.gettext or true;
-     pcntlSupport = config.php.pcntl or true;
-     postgresqlSupport = config.php.postgresql or true;
+diff --git a/pkgs/applications/networking/browsers/chromium/source/sandbox_userns_36.patch b/pkgs/applications/networking/browsers/chromium/source/sandbox_userns_36.patch
+index 57f5992a3fa8..6f5d52b72af1 100644
+--- a/pkgs/applications/networking/browsers/chromium/source/sandbox_userns_36.patch
++++ b/pkgs/applications/networking/browsers/chromium/source/sandbox_userns_36.patch
+@@ -272,3 +272,16 @@ index 9345287..2db659e 100644
+  
+  static const long kSUIDSandboxApiNumber = 1;
+  static const char kSandboxEnvironmentApiRequest[] = "SBX_CHROME_API_RQ";
++diff --git a/sandbox/linux/suid/sandbox.c b/sandbox/linux/suid/sandbox.c
++index 7410b71..a83593d 100644
++--- a/sandbox/linux/suid/sandbox.c
+++++ b/sandbox/linux/suid/sandbox.c
++@@ -330,7 +330,7 @@ static bool DropRoot() {
++     return false;
++   }
++ 
++-  if (setresgid(rgid, rgid, rgid)) {
+++  if (egid != rgid && setresgid(rgid, rgid, rgid)) {
++     perror("setresgid");
++     return false;
++   }
