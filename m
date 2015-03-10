@@ -1,45 +1,49 @@
-From: "Emery Hemingway" <emery@vfemail.net>
+From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] cjdns: bump to protocol version 13
-Date: Tue, 10 Mar 2015 04:56:14 +0000
-Message-ID: <6736.patch.96a481b1d029@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] Fix CentOS 6.5 URLs
+Date: Tue, 10 Mar 2015 04:56:15 +0000
+Message-ID: <6736.patch.89807d422162@nixpkgs.nixlore.dev>
 In-Reply-To: <6736@nixpkgs.nixlore.dev>
 References: <6736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6736/commits/96a481b1d029476a5d2ad819601648ee875a30b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6736/commits/89807d4221629c9de52b3a8fe3ce6802d2ee7abb
 X-GitHub-Login: robinbb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5b8e1be7baaa36c18b4fcabb636ae51411c2d671)
+(cherry picked from commit 02df7cdaa0e17ec4d4bb6080ee59a53e29340a8d)
 ---
- pkgs/tools/networking/cjdns/default.nix | 8 ++++----
+ pkgs/build-support/vm/default.nix | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/networking/cjdns/default.nix b/pkgs/tools/networking/cjdns/default.nix
-index 1fed2caa68d9..54220ea5cb65 100644
---- a/pkgs/tools/networking/cjdns/default.nix
-+++ b/pkgs/tools/networking/cjdns/default.nix
-@@ -1,8 +1,8 @@
- { stdenv, fetchFromGitHub, nodejs, which, python27, utillinux }:
- 
- let
--  version = "12"; # see ${src}/util/version/Version.h
--  date = "20141121";
-+  version = "13"; # see ${src}/util/version/Version.h
-+  date = "20150102";
- in
- stdenv.mkDerivation {
-   name = "cjdns-${version}-${date}";
-@@ -10,8 +10,8 @@ stdenv.mkDerivation {
-   src = fetchFromGitHub {
-     owner = "cjdelisle";
-     repo = "cjdns";
--    rev = "f176d2c0271d764412bd13c7adf7ea475fa25e0f";
--    sha256 = "02vp917pr0kkcg41ani2azfbmdv1rjghmlrc7nc07ckkcqg6sk0y";
-+    rev = "da108a24c958b6b8f592bcc6f89990923af0099e";
-+    sha256 = "0x4161bl4wii4530ja8i1b8qsab9var8yggj7ipvcijd7v3hfvx7";
-   };
- 
-   buildInputs = [ which python27 nodejs ] ++
+diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
+index 8ee489a30d15..51d53f9216e1 100644
+--- a/pkgs/build-support/vm/default.nix
++++ b/pkgs/build-support/vm/default.nix
+@@ -1097,10 +1097,10 @@ rec {
+       name = "centos-6.5-i386";
+       fullName = "CentOS 6.5 (i386)";
+       packagesList = fetchurl {
+-        url = http://mirror.centos.org/centos/6.5/os/i386/repodata/a89f27cc7d3cea431f3bd605a1e9309c32d5d409abc1b51a7b5c71c05f18a0c2-primary.xml.gz;
++        url = http://vault.centos.org/6.5/os/i386/repodata/a89f27cc7d3cea431f3bd605a1e9309c32d5d409abc1b51a7b5c71c05f18a0c2-primary.xml.gz;
+         sha256 = "1hm031gw0wawgcdbbhdb17adaclw63ls21fn7cgl7siwgp62g7x8";
+       };
+-      urlPrefix = http://mirror.centos.org/centos/6.5/os/i386/ ;
++      urlPrefix = http://vault.centos.org/6.5/os/i386;
+       archs = ["noarch" "i386"];
+       packages = commonCentOSPackages;
+     };
+@@ -1109,10 +1109,10 @@ rec {
+       name = "centos-6.5-x86_64";
+       fullName = "CentOS 6.5 (x86_64)";
+       packagesList = fetchurl {
+-        url = http://mirror.centos.org/centos/6.5/os/x86_64/repodata/3353e378f5cb4bb6c3b3dd2ca266c6d68a1e29c36cf99f76aea3d8e158626024-primary.xml.gz;
++        url = http://vault.centos.org/6.5/os/x86_64/repodata/3353e378f5cb4bb6c3b3dd2ca266c6d68a1e29c36cf99f76aea3d8e158626024-primary.xml.gz;
+         sha256 = "0930c9cf3n53mrv9zybcqclix2nnqrka4b6xng1vcjybymwf6lrk";
+       };
+-      urlPrefix = http://mirror.centos.org/centos/6.5/os/x86_64/ ;
++      urlPrefix = http://vault.centos.org/6.5/os/x86_64/;
+       archs = ["noarch" "x86_64"];
+       packages = commonCentOSPackages;
+     };
