@@ -1,54 +1,94 @@
-From: "aszlig" <aszlig@redmoonstudios.org>
+From: =?utf-8?q?Cillian_de_R=C3=B3iste?= <goibhniu@fsfe.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] chromium: Ensure runtime deps for enabled plugins.
-Date: Tue, 10 Mar 2015 04:56:53 +0000
-Message-ID: <6736.patch.b880176921e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] DISTRHO: remove from 14.12, upstream repo has moved and the build fails
+Date: Tue, 10 Mar 2015 04:56:54 +0000
+Message-ID: <6736.patch.8cf5faeba640@nixpkgs.nixlore.dev>
 In-Reply-To: <6736@nixpkgs.nixlore.dev>
 References: <6736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6736/commits/b880176921e7f441ba186fc0fb1f610a6910ca20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6736/commits/8cf5faeba64062a518e8131801ffa70c6c16013c
 X-GitHub-Login: robinbb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We're propagating the plugin flags by importing from another Nix
-expression file, which in turn exports the Nix path to the wrapper. This
-causes that the store path isn't referenced in the wrapper and the path
-isn't recognized by scanning the wrapper script (only those already
-referenced at build time are).
-
-So let's add the activated plugins to the buildInputs of the wrapper.
-
-Signed-off-by: aszlig <aszlig@redmoonstudios.org>
-(cherry picked from commit 9343f6f4612301f9954ada94252701a2304c271c)
+I will debug and fix this in unstable, but probably won't backport the changes
 ---
- pkgs/applications/networking/browsers/chromium/default.nix | 2 +-
- pkgs/applications/networking/browsers/chromium/plugins.nix | 1 +
- 2 files changed, 2 insertions(+), 1 deletion(-)
+ pkgs/applications/audio/distrho/default.nix | 54 ---------------------
+ pkgs/top-level/all-packages.nix             |  2 -
+ 2 files changed, 56 deletions(-)
+ delete mode 100644 pkgs/applications/audio/distrho/default.nix
 
-diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
-index 8e397d819195..c41b2e2c4e7e 100644
---- a/pkgs/applications/networking/browsers/chromium/default.nix
-+++ b/pkgs/applications/networking/browsers/chromium/default.nix
-@@ -66,7 +66,7 @@ let
- in stdenv.mkDerivation {
-   name = "chromium${suffix}-${chromium.browser.version}";
+diff --git a/pkgs/applications/audio/distrho/default.nix b/pkgs/applications/audio/distrho/default.nix
+deleted file mode 100644
+index aa3a76c3af13..000000000000
+--- a/pkgs/applications/audio/distrho/default.nix
++++ /dev/null
+@@ -1,54 +0,0 @@
+-{ stdenv, fetchgit, alsaLib, fftwSinglePrec, freetype, jack2
+-, libxslt, lv2, pkgconfig, premake3, xlibs }:
+-
+-let
+-  rev = "99efbf0b";
+-in
+-stdenv.mkDerivation rec {
+-  name = "distrho-${rev}";
+-
+-  src = fetchgit {
+-    url = "https://github.com/falkTX/DISTRHO.git";
+-    inherit rev;
+-    sha256 = "ed26a6edca19ebb8260b3dc042f69c32162e1d91179fb9d22da42ec7131936f9";
+-  };
+-
+-  patchPhase = ''
+-    sed -e "s#@./scripts#sh scripts#" -i Makefile
+-  '';
+-
+-  buildInputs = [
+-    alsaLib fftwSinglePrec freetype jack2 pkgconfig premake3
+-    xlibs.libX11 xlibs.libXcomposite xlibs.libXcursor xlibs.libXext
+-    xlibs.libXinerama xlibs.libXrender
+-  ];
+-
+-  buildPhase = ''
+-    sh ./scripts/premake-update.sh linux
+-    make standalone
+-    make lv2
+-  '';
+-
+-  installPhase = ''
+-    mkdir -p $out/bin
+-    cp bin/standalone/* $out/bin/
+-    mkdir -p $out/lib/lv2
+-    cp -a bin/lv2/* $out/lib/lv2/
+-  '';
+-
+-  meta = with stdenv.lib; {
+-    homepage = http://distrho.sourceforge.net;
+-    description = "A collection of cross-platform audio effects and plugins";
+-    longDescription = ''
+-      Includes:
+-      3BandEQ bitmangler drowaudio-distortion drowaudio-flanger
+-      drowaudio-tremolo eqinox juce_pitcher sDelay TAL-Filter
+-      TAL-NoiseMaker TAL-Reverb-2 TAL-Vocoder-2 ThePilgrim
+-      Wolpertinger argotlunar capsaicin drowaudio-distortionshaper
+-      drowaudio-reverb drumsynth highlife JuceDemoPlugin PingPongPan
+-      TAL-Dub-3 TAL-Filter-2 TAL-Reverb TAL-Reverb-3 TheFunction vex
+-    '';
+-    maintainers = [ maintainers.goibhniu ];
+-    platforms = platforms.linux;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 38aee02c97fe..a2e61ce279e3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9321,8 +9321,6 @@ let
  
--  buildInputs = [ makeWrapper ];
-+  buildInputs = [ makeWrapper ] ++ chromium.plugins.enabledPlugins;
+   diffuse = callPackage ../applications/version-management/diffuse { };
  
-   buildCommand = let
-     browserBinary = "${chromium.browser}/libexec/chromium/chromium";
-diff --git a/pkgs/applications/networking/browsers/chromium/plugins.nix b/pkgs/applications/networking/browsers/chromium/plugins.nix
-index ebb5fd5d8dcd..7951f427e5cc 100644
---- a/pkgs/applications/networking/browsers/chromium/plugins.nix
-+++ b/pkgs/applications/networking/browsers/chromium/plugins.nix
-@@ -94,6 +94,7 @@ let
-           else head (tail v);
-       in fold (l: r: zipAttrsWith (_: f) [ l r ]) {};
-     in {
-+      inherit enabledPlugins;
-       settings = mergeAttrsets (map getNix enabledPlugins);
-     };
-   };
+-  distrho = callPackage ../applications/audio/distrho {};
+-
+   djvulibre = callPackage ../applications/misc/djvulibre { };
+ 
+   djvu2pdf = callPackage ../tools/typesetting/djvu2pdf { };
