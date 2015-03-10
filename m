@@ -1,39 +1,48 @@
-From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
+From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] gdb: Fix manpages
-Date: Tue, 10 Mar 2015 04:55:37 +0000
-Message-ID: <6736.patch.af8d8673b19f@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] chromium: Precompile pycs instead of deleting.
+Date: Tue, 10 Mar 2015 04:55:38 +0000
+Message-ID: <6736.patch.5e08d9aa98d3@nixpkgs.nixlore.dev>
 In-Reply-To: <6736@nixpkgs.nixlore.dev>
 References: <6736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6736/commits/af8d8673b19fde73a3efa9975bce6a4d71669b78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6736/commits/5e08d9aa98d3045f93222753f8586844a7b20962
 X-GitHub-Login: robinbb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8af48d942800fac47de3cc93724e1f881ef10ea4)
----
- pkgs/development/tools/misc/gdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is more of an attempt rather than a real fix (or maybe it is? let's
+see) for the corrupted .pyc files during build. I believe the reason we
+get these are likely due to several instances of the Python interpreter
+that run in parallel and one of these processes might still be writing
+the .pyc file.
 
-diff --git a/pkgs/development/tools/misc/gdb/default.nix b/pkgs/development/tools/misc/gdb/default.nix
-index d9af1e3eb548..bc08a32ab1ff 100644
---- a/pkgs/development/tools/misc/gdb/default.nix
-+++ b/pkgs/development/tools/misc/gdb/default.nix
-@@ -1,5 +1,5 @@
- { fetchurl, stdenv, ncurses, readline, gmp, mpfr, expat, texinfo
--, dejagnu, python, pkgconfig, guile, target ? null
-+, dejagnu, python, perl, pkgconfig, guile, target ? null
+So, rather than deleting all .pyc files, we now precompile then in order
+to avoid any build process trying to generate any .pyc file.
+
+Signed-off-by: aszlig <aszlig@redmoonstudios.org>
+(cherry picked from commit 597373bbd5ca3237f3b198c150cf7dbb63183fb1)
+---
+ pkgs/applications/networking/browsers/chromium/common.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index be227fe05793..ee46bb970725 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -186,11 +186,13 @@ let
+     } // (extraAttrs.gypFlags or {}));
  
- # Additional dependencies for GNU/Hurd.
- , mig ? null, hurd ? null
-@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
+     configurePhase = ''
++      # Precompile .pyc files to prevent race conditions during build
++      python -m compileall -q -f . || : # ignore errors
++
+       # This is to ensure expansion of $out.
+       libExecPath="${libExecPath}"
+       python build/linux/unbundle/replace_gyp_files.py ${gypFlags}
+       python build/gyp_chromium -f ninja --depth "$(pwd)" ${gypFlags}
+-      find . -iname '*.py[co]' -delete
+     '';
  
-   # I think python is not a native input, but I leave it
-   # here while I will not need it cross building
--  nativeBuildInputs = [ texinfo python ]
-+  nativeBuildInputs = [ texinfo python perl ]
-     ++ stdenv.lib.optional isGNU mig;
- 
-   buildInputs = [ ncurses readline gmp mpfr expat pkgconfig guile ]
+     buildPhase = let
