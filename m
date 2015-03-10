@@ -1,63 +1,35 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] Remove executable bits from non-executable files
-Date: Tue, 10 Mar 2015 04:56:56 +0000
-Message-ID: <6736.patch.a54b75fc45e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] nixos-rebuild: Update fallback code to update Nix
+Date: Tue, 10 Mar 2015 04:56:57 +0000
+Message-ID: <6736.patch.33152356da12@nixpkgs.nixlore.dev>
 In-Reply-To: <6736@nixpkgs.nixlore.dev>
 References: <6736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6736/commits/a54b75fc45e096be67246b80b3dc407875add83a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6736/commits/33152356da1281fe90222cd21c7c3225ee182142
 X-GitHub-Login: robinbb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6f8fad2253ddb6741fc520f34e02f36d3c69a17f)
+(cherry picked from commit 53710c752a85f00658882531bc90a23a3d1287e4)
 ---
- nixos/modules/module-list.nix                              | 0
- pkgs/applications/audio/mpc/default.nix                    | 0
- pkgs/applications/audio/ncmpc/default.nix                  | 0
- pkgs/applications/audio/vimpc/default.nix                  | 0
- pkgs/build-support/dotnetenv/Wrapper/Wrapper/Wrapper.cs.in | 0
- pkgs/development/libraries/tinyxml/2.6.2-entity.patch      | 0
- pkgs/games/planetaryannihilation/default.nix               | 0
- pkgs/servers/zookeeper/default.nix                         | 0
- pkgs/tools/networking/mailutils/default.nix                | 0
- 9 files changed, 0 insertions(+), 0 deletions(-)
- mode change 100755 => 100644 nixos/modules/module-list.nix
- mode change 100755 => 100644 pkgs/applications/audio/mpc/default.nix
- mode change 100755 => 100644 pkgs/applications/audio/ncmpc/default.nix
- mode change 100755 => 100644 pkgs/applications/audio/vimpc/default.nix
- mode change 100755 => 100644 pkgs/build-support/dotnetenv/Wrapper/Wrapper/Wrapper.cs.in
- mode change 100755 => 100644 pkgs/development/libraries/tinyxml/2.6.2-entity.patch
- mode change 100755 => 100644 pkgs/games/planetaryannihilation/default.nix
- mode change 100755 => 100644 pkgs/servers/zookeeper/default.nix
- mode change 100755 => 100644 pkgs/tools/networking/mailutils/default.nix
+ nixos/modules/installer/tools/nixos-rebuild.sh | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-old mode 100755
-new mode 100644
-diff --git a/pkgs/applications/audio/mpc/default.nix b/pkgs/applications/audio/mpc/default.nix
-old mode 100755
-new mode 100644
-diff --git a/pkgs/applications/audio/ncmpc/default.nix b/pkgs/applications/audio/ncmpc/default.nix
-old mode 100755
-new mode 100644
-diff --git a/pkgs/applications/audio/vimpc/default.nix b/pkgs/applications/audio/vimpc/default.nix
-old mode 100755
-new mode 100644
-diff --git a/pkgs/build-support/dotnetenv/Wrapper/Wrapper/Wrapper.cs.in b/pkgs/build-support/dotnetenv/Wrapper/Wrapper/Wrapper.cs.in
-old mode 100755
-new mode 100644
-diff --git a/pkgs/development/libraries/tinyxml/2.6.2-entity.patch b/pkgs/development/libraries/tinyxml/2.6.2-entity.patch
-old mode 100755
-new mode 100644
-diff --git a/pkgs/games/planetaryannihilation/default.nix b/pkgs/games/planetaryannihilation/default.nix
-old mode 100755
-new mode 100644
-diff --git a/pkgs/servers/zookeeper/default.nix b/pkgs/servers/zookeeper/default.nix
-old mode 100755
-new mode 100644
-diff --git a/pkgs/tools/networking/mailutils/default.nix b/pkgs/tools/networking/mailutils/default.nix
-old mode 100755
-new mode 100644
+diff --git a/nixos/modules/installer/tools/nixos-rebuild.sh b/nixos/modules/installer/tools/nixos-rebuild.sh
+index 93f258f54e3e..8157f8fc7da5 100644
+--- a/nixos/modules/installer/tools/nixos-rebuild.sh
++++ b/nixos/modules/installer/tools/nixos-rebuild.sh
+@@ -148,9 +148,9 @@ if [ -n "$buildNix" ]; then
+             if ! nix-build '<nixpkgs>' -A nix -o $tmpDir/nix "${extraBuildFlags[@]}" > /dev/null; then
+                 machine="$(uname -m)"
+                 if [ "$machine" = x86_64 ]; then
+-                    nixStorePath=/nix/store/d34q3q2zj9nriq4ifhn3dnnngqvinjb3-nix-1.7
++                    nixStorePath=/nix/store/ffig6yaggbh12dh9y5pnf1grf5lqyipz-nix-1.8
+                 elif [[ "$machine" =~ i.86 ]]; then
+-                    nixStorePath=/nix/store/qlah0darpcn6sf3lr2226rl04l1gn4xz-nix-1.7
++                    nixStorePath=/nix/store/lglhfp4mimfa5wzjjf1kqz6f5wlsj2mn-nix-1.8
+                 else
+                     echo "$0: unsupported platform"
+                     exit 1
