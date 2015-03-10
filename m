@@ -1,35 +1,52 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] test-instrumentation.nix: Prevent calling a pager
-Date: Tue, 10 Mar 2015 04:56:19 +0000
-Message-ID: <6736.patch.68378336a6bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] Update Debian to 7.8
+Date: Tue, 10 Mar 2015 04:56:20 +0000
+Message-ID: <6736.patch.a71ce6abb50e@nixpkgs.nixlore.dev>
 In-Reply-To: <6736@nixpkgs.nixlore.dev>
 References: <6736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6736/commits/68378336a6bc8589e5ed3c8f44d3039a4614f6d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6736/commits/a71ce6abb50e6bc770d3fd8ca0df64323f7573b6
 X-GitHub-Login: robinbb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 24ce7ff3eabd012443a1c2d435be6b73e771a6b9)
+(cherry picked from commit 1b1e015e6eff37de85624a6bcd1deb6f7855f47a)
 ---
- nixos/modules/testing/test-instrumentation.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/build-support/vm/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/modules/testing/test-instrumentation.nix b/nixos/modules/testing/test-instrumentation.nix
-index 4b4284d85319..f37bbd0246da 100644
---- a/nixos/modules/testing/test-instrumentation.nix
-+++ b/nixos/modules/testing/test-instrumentation.nix
-@@ -38,6 +38,11 @@ let kernel = config.boot.kernelPackages.kernel; in
-     systemd.services."serial-getty@ttyS0".enable = false;
-     systemd.services."serial-getty@hvc0".enable = false;
+diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
+index 51d53f9216e1..ea31e16a3780 100644
+--- a/pkgs/build-support/vm/default.nix
++++ b/pkgs/build-support/vm/default.nix
+@@ -1616,22 +1616,22 @@ rec {
+     debian70x86_64 = debian7x86_64;
  
-+    # Don't use a pager when executing backdoor actions. Because we
-+    # use a tty, commands like systemctl or nix-store get confused
-+    # into thinking they're running interactively.
-+    environment.variables.PAGER = "";
-+
-     boot.initrd.postDeviceCommands =
-       ''
-         # Using acpi_pm as a clock source causes the guest clock to
+     debian7i386 = {
+-      name = "debian-7.7-wheezy-i386";
+-      fullName = "Debian 7.7 Wheezy (i386)";
++      name = "debian-7.8-wheezy-i386";
++      fullName = "Debian 7.8 Wheezy (i386)";
+       packagesList = fetchurl {
+         url = mirror://debian/dists/wheezy/main/binary-i386/Packages.bz2;
+-        sha256 = "f2fd890597b6f0d82c5d66ccc8b12a963937a0576a377dd0ccbe47de4c1b09c8";
++        sha256 = "d86c28cb4f1aa178e678c253944c674a60991a367349e58a90d9a3e939e4e4bc";
+       };
+       urlPrefix = mirror://debian;
+       packages = commonDebianPackages;
+     };
+ 
+     debian7x86_64 = {
+-      name = "debian-7.7-wheezy-amd64";
+-      fullName = "Debian 7.7 Wheezy (amd64)";
++      name = "debian-7.8-wheezy-amd64";
++      fullName = "Debian 7.8 Wheezy (amd64)";
+       packagesList = fetchurl {
+         url = mirror://debian/dists/wheezy/main/binary-amd64/Packages.bz2;
+-        sha256 = "8ce14e88febc58310a1c13350f016ce583f068d10031ed4f0cb50985707786d8";
++        sha256 = "c8257d74c9411e2f0b9891a21f5dbf5fb088b46d1df043907a4d390b32da2931";
+       };
+       urlPrefix = mirror://debian;
+       packages = commonDebianPackages;
