@@ -1,36 +1,31 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] NixOS containers: Create /root with 700 permission
-Date: Tue, 10 Mar 2015 04:56:22 +0000
-Message-ID: <6736.patch.d693d4432fbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] nixos-install: Create /root with 700 permission
+Date: Tue, 10 Mar 2015 04:56:23 +0000
+Message-ID: <6736.patch.4599bfcc3b45@nixpkgs.nixlore.dev>
 In-Reply-To: <6736@nixpkgs.nixlore.dev>
 References: <6736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6736/commits/d693d4432fbd53a98ffefa1f955136cbf1902336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6736/commits/4599bfcc3b453ced5a47a50082ddd08b037dd91b
 X-GitHub-Login: robinbb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Systemd-nspawn creates /root with 755 permission if it doesn't exist,
-which is bad. So we have to create it ourselves before calling
-systemd-nspawn.
-
-(cherry picked from commit 3ca275d7ba92900fa793d4c9bf017e38394fcfec)
+(cherry picked from commit b9c4569b6b4c7fc3eb96b55cbf4043f2ba35a901)
 ---
- nixos/modules/virtualisation/containers.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/installer/tools/nixos-install.sh | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/modules/virtualisation/containers.nix b/nixos/modules/virtualisation/containers.nix
-index 994a00fb028f..fdd418846cc5 100644
---- a/nixos/modules/virtualisation/containers.nix
-+++ b/nixos/modules/virtualisation/containers.nix
-@@ -187,7 +187,7 @@ in
-         script =
-           ''
-             mkdir -p -m 0755 "$root/etc" "$root/var/lib"
--            mkdir -p -m 0700 "$root/var/lib/private"
-+            mkdir -p -m 0700 "$root/var/lib/private" "$root/root"
-             if ! [ -e "$root/etc/os-release" ]; then
-               touch "$root/etc/os-release"
-             fi
+diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
+index d138f16926cf..8f3de10c6133 100644
+--- a/nixos/modules/installer/tools/nixos-install.sh
++++ b/nixos/modules/installer/tools/nixos-install.sh
+@@ -77,6 +77,7 @@ mkdir -m 0755 -p $mountPoint/dev $mountPoint/proc $mountPoint/sys $mountPoint/et
+ mkdir -m 01777 -p $mountPoint/tmp
+ mkdir -m 0755 -p $mountPoint/tmp/root
+ mkdir -m 0755 -p $mountPoint/var/setuid-wrappers
++mkdir -m 0700 -p $mountPoint/root
+ mount --rbind /dev $mountPoint/dev
+ mount --rbind /proc $mountPoint/proc
+ mount --rbind /sys $mountPoint/sys
