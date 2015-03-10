@@ -1,51 +1,36 @@
-From: =?utf-8?q?Llu=C3=ADs_Batlle_i_Rossell?= <viric@viric.name>
+From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] Updating megatools to 1.9.94.
-Date: Tue, 10 Mar 2015 04:56:35 +0000
-Message-ID: <6736.patch.87c637ae156e@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] eventlet: disable tests, too much of a burden
+Date: Tue, 10 Mar 2015 04:56:36 +0000
+Message-ID: <6736.patch.676e8d7aa4b6@nixpkgs.nixlore.dev>
 In-Reply-To: <6736@nixpkgs.nixlore.dev>
 References: <6736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6736/commits/87c637ae156e456ae97e96e6839fd984b10b82b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6736/commits/676e8d7aa4b689df622bf4dd58b9a828ed0f5d09
 X-GitHub-Login: robinbb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixing the glib network part splice, which wasn't working.
-
-(cherry picked from commit 8aaac406bf294e1c3ed76fb67037a88428d7d981)
 ---
- pkgs/tools/networking/megatools/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/top-level/python-packages.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/networking/megatools/default.nix b/pkgs/tools/networking/megatools/default.nix
-index 2fa8ca33e86b..10a951f84fc1 100644
---- a/pkgs/tools/networking/megatools/default.nix
-+++ b/pkgs/tools/networking/megatools/default.nix
-@@ -3,20 +3,21 @@
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c4b5f93d2ae2..b5b62692e401 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3872,11 +3872,9 @@ let
  
- stdenv.mkDerivation rec {
-   name = "megatools-${version}";
--  version = "1.9.93";
-+  version = "1.9.94";
+     buildInputs = with self; [ nose httplib2 pyopenssl  ];
  
-   src = fetchurl {
-     url = "http://megatools.megous.com/builds/${name}.tar.gz";
--    sha256 = "0xm57pgjvfifq1j5lyvrcs6x0vxhqzr399s7paj4g7nspj0dbll9";
-+    sha256 = "1kms0k652sszcbzmx5nmz07gc8zbqqiskh8hvmvf6xaga7y3lgrx";
-   };
+-    propagatedBuildInputs = optionals (!isPyPy) [ self.greenlet ];
++    doCheck = false;  # too much transient errors to bother
  
--  buildInputs = [ pkgconfig glib fuse curl makeWrapper ];
-+  buildInputs = [ pkgconfig glib fuse curl makeWrapper
-+      gsettings_desktop_schemas ];
+-    preCheck = ''
+-      substituteInPlace tests/__init__.py --replace "TEST_TIMEOUT = 1" "TEST_TIMEOUT = 60"
+-    '';
++    propagatedBuildInputs = optionals (!isPyPy) [ self.greenlet ];
  
-   postInstall = ''
-     for i in $(find $out/bin/ -type f); do
-       wrapProgram "$i" \
-             --prefix GIO_EXTRA_MODULES : "${glib_networking}/lib/gio/modules" \
--            --prefix XDG_DATA_DIRS : "${gsettings_desktop_schemas}/share"
-+            --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH"
-     done
-   '';
- 
+     meta = {
+       homepage = http://pypi.python.org/pypi/eventlet/;
