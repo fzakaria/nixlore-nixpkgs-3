@@ -1,15 +1,20 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: refactor tarsnap backup service module
-Date: Wed, 11 Mar 2015 08:22:32 +0000
-Message-ID: <6739.merged.1426062152@nixpkgs.nixlore.dev>
-In-Reply-To: <6739@nixpkgs.nixlore.dev>
-References: <6739@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Enable Calendar Functions in PHP
+Date: Wed, 11 Mar 2015 10:26:45 +0000
+Message-ID: <6753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6739
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6753
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef37154c821fcce0e3c585044c60047cd8d29886.
+This
+- enables the calendar functions in PHP
+- renames a patch which is valid for all of the versions
+- adds me as maintainer for PHP and rustc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6753
+base-commit: ef37154c821fcce0e3c585044c60047cd8d29886
