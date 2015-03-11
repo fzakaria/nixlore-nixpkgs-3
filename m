@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add dropbox systemd service
-Date: Wed, 11 Mar 2015 08:14:36 +0000
-Message-ID: <5234.closed.1426061676@nixpkgs.nixlore.dev>
-In-Reply-To: <5234@nixpkgs.nixlore.dev>
-References: <5234@nixpkgs.nixlore.dev>
+Subject: Re: ALSA permission errors after update
+Date: Wed, 11 Mar 2015 14:09:04 +0000
+Message-ID: <5408.c78269340@nixpkgs.nixlore.dev>
+In-Reply-To: <5408@nixpkgs.nixlore.dev>
+References: <5408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5234
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5408#issuecomment-78269340
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Almost certainly unless something changed recently that would have fixed it. Do you know of such a thing?
