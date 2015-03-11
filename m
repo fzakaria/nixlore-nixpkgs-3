@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "mvcisback" <mvcisback@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add package: khard
-Date: Wed, 11 Mar 2015 17:01:16 +0000
-Message-ID: <6314.c78306710@nixpkgs.nixlore.dev>
-In-Reply-To: <6314@nixpkgs.nixlore.dev>
-References: <6314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Allow funcy package to be built under python3 and python2
+Date: Wed, 11 Mar 2015 17:38:50 +0000
+Message-ID: <6369.c78314684@nixpkgs.nixlore.dev>
+In-Reply-To: <6369@nixpkgs.nixlore.dev>
+References: <6369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6314#issuecomment-78306710
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6369#issuecomment-78314684
+X-GitHub-Login: mvcisback
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not yet, I have not enough time atm, but I will have a closer look at the weekend.
+@lethalman should be fixed
