@@ -1,33 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Broken bootstrap nix installation, doesn't create the user profile directory
-Date: Wed, 11 Mar 2015 11:19:53 +0000
-Message-ID: <6757@nixpkgs.nixlore.dev>
+Subject: Re: Support `nixos-install -j 4`
+Date: Wed, 11 Mar 2015 11:23:19 +0000
+Message-ID: <6755.c78245761@nixpkgs.nixlore.dev>
+In-Reply-To: <6755@nixpkgs.nixlore.dev>
+References: <6755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6757
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6755#issuecomment-78245761
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using the x86-64 binary tarball:
-
-```
-$ mkdir -m 0755 /nix && chown luca /nix
-$ ./install
-performing a single-user installation of Nix...
-copying Nix to /nix/store..........................
-initialising Nix database...
-installing ‘nix-1.8’
-building path(s) ‘/nix/store/l1jay99nhry9n4y1d7wij405q8rp2p9p-user-environment’
-created 6 symlinks in user environment
-error: opening lock file ‘/nix/var/nix/profiles/per-user/luca/default.lock’: No such file or directory
-./install: unable to install Nix into your default profile
-```
-
-Doing `mkdir /nix/var/nix/profiles/per-user/luca` fixes the problem.
-
-cc @edolstra
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/6757
+Probably best to generalize `extraBuildFlags` so anything can be passed to `nix-env`
