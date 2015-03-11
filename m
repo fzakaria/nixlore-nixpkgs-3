@@ -1,31 +1,43 @@
 From: "Robin Bate Boerop" <me@robinbb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] Add ModulePluggable dep to ConfigMVP Perl module
-Date: Wed, 11 Mar 2015 04:04:49 +0000
-Message-ID: <6751.patch.97de155ecdba@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] Support Perl packages DistZillaPluginsCJM
+Date: Wed, 11 Mar 2015 04:04:50 +0000
+Message-ID: <6751.patch.f9bbdb53fcdf@nixpkgs.nixlore.dev>
 In-Reply-To: <6751@nixpkgs.nixlore.dev>
 References: <6751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6751/commits/97de155ecdbae4b3e9eb80a047ddb479aa69c072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6751/commits/f9bbdb53fcdf69eb4d62df27953c42f6b066505a
 X-GitHub-Login: robinbb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/perl-packages.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 9675c2278125..e715b18680e4 100644
+index e715b18680e4..16c1f93a0982 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -1557,7 +1557,7 @@ let self = _self // overrides; _self = with self; {
-       sha256 = "10hc8v22mv56wqi6drpl4pw3r8y3xrgh80ayrb2gir80ah9s5bvi";
+@@ -3111,6 +3111,20 @@ let self = _self // overrides; _self = with self; {
      };
-     buildInputs = [ TestFatal ];
--    propagatedBuildInputs = [ ClassLoad Moose MooseXOneArgNew ParamsUtil RoleHasMessage RoleIdentifiable Throwable TieIxHash TryTiny ];
-+    propagatedBuildInputs = [ ModulePluggable ClassLoad Moose MooseXOneArgNew ParamsUtil RoleHasMessage RoleIdentifiable Throwable TieIxHash TryTiny ];
-     meta = {
-       homepage = https://github.com/rjbs/config-mvp;
-       description = "Multivalue-property package-oriented configuration";
+   };
+ 
++  DistZillaPluginsCJM = buildPerlPackage {
++    name = "Dist-Zilla-Plugins-CJM-4.26";
++    src = fetchurl {
++      url = mirror://cpan/authors/id/C/CJ/CJM/Dist-Zilla-Plugins-CJM-4.26.tar.gz;
++      sha256 = "0812afa640d5df74d9878b1434ca834a4e4ab1b69d01daeb127bb22c3cbf3e04";
++    };
++    buildInputs = [ DistZilla Filepushd TryTiny ];
++    propagatedBuildInputs = [ DistZilla FileHomeDir Moose PathClass namespaceautoclean ];
++    meta = {
++      description = "CJM's plugins for Dist::Zilla";
++      license = "perl";
++    };
++  };
++
+   EmailAbstract = buildPerlPackage {
+     name = "Email-Abstract-3.007";
+     src = fetchurl {
