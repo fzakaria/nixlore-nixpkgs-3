@@ -1,89 +1,81 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] Add programs.ibus config option to enable ibus and plugins.
-Date: Wed, 11 Mar 2015 21:10:55 +0000
-Message-ID: <6765.patch.f222abea4465@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] Add ibus-anthy.
+Date: Wed, 11 Mar 2015 21:10:56 +0000
+Message-ID: <6765.patch.fde4a0d442b6@nixpkgs.nixlore.dev>
 In-Reply-To: <6765@nixpkgs.nixlore.dev>
 References: <6765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6765/commits/f222abea4465e9fe62c49214c4c238e0d66bca35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6765/commits/fde4a0d442b6beb2f748328bc27e5a8dfd441881
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix   |  1 +
- nixos/modules/programs/ibus.nix | 51 +++++++++++++++++++++++++++++++++
- 2 files changed, 52 insertions(+)
- create mode 100644 nixos/modules/programs/ibus.nix
+ lib/maintainers.nix                           |  1 +
+ .../tools/inputmethods/ibus-anthy/default.nix | 29 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 3 files changed, 32 insertions(+)
+ create mode 100644 pkgs/tools/inputmethods/ibus-anthy/default.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index de86f11c6bbe..23809796878f 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -60,6 +60,7 @@
-   ./programs/dconf.nix
-   ./programs/environment.nix
-   ./programs/info.nix
-+  ./programs/ibus.nix
-   ./programs/light.nix
-   ./programs/nano.nix
-   ./programs/screen.nix
-diff --git a/nixos/modules/programs/ibus.nix b/nixos/modules/programs/ibus.nix
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index a25b20667ca7..cee9f0023e24 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -80,6 +80,7 @@
+   garbas = "Rok Garbas <rok@garbas.si>";
+   garrison = "Jim Garrison <jim@garrison.cc>";
+   gavin = "Gavin Rogers <gavin@praxeology.co.uk>";
++  gebner = "Gabriel Ebner <gebner@gebner.org>";
+   globin = "Robin Gloster <robin@glob.in>";
+   goibhniu = "Cillian de Róiste <cillian.deroiste@gmail.com>";
+   gridaphobe = "Eric Seidel <eric@seidel.io>";
+diff --git a/pkgs/tools/inputmethods/ibus-anthy/default.nix b/pkgs/tools/inputmethods/ibus-anthy/default.nix
 new file mode 100644
-index 000000000000..c9447878993c
+index 000000000000..df0790877acd
 --- /dev/null
-+++ b/nixos/modules/programs/ibus.nix
-@@ -0,0 +1,51 @@
-+{ config, pkgs, lib, ... }:
++++ b/pkgs/tools/inputmethods/ibus-anthy/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv, fetchurl, makeWrapper, ibus, anthy, intltool, pkgconfig, glib, gobjectIntrospection, python, pythonPackages }:
 +
-+with lib;
++let version = "1.5.4";
++in stdenv.mkDerivation {
++  name = "ibus-anthy-${version}";
 +
-+let
-+  cfg = config.programs.ibus;
-+in
-+{
-+  options = {
-+
-+    programs.ibus = {
-+      enable = mkOption {
-+        type = types.bool;
-+        default = false;
-+        example = true;
-+        description = "Enable IBus input method";
-+      };
-+      plugins = mkOption {
-+        type = lib.types.listOf lib.types.path;
-+        default = [];
-+        description = ''
-+          IBus plugin packages
-+        '';
-+      };
-+    };
-+
++  meta = with stdenv.lib; {
++    description = "IBus interface to the anthy input method";
++    homepace    = https://code.google.com/p/ibus/;
++    license     = licenses.gpl2Plus;
++    platforms   = platforms.linux;
++    maintainers = with maintainers; [ gebner ];
 +  };
 +
-+  config = mkIf cfg.enable {
-+    environment.systemPackages = [ pkgs.ibus ];
++  buildInputs = [ makeWrapper ibus anthy intltool pkgconfig glib gobjectIntrospection python pythonPackages.pygobject3 ];
 +
-+    gtkPlugins = [ pkgs.ibus ];
-+    qtPlugins = [ pkgs.ibus ];
++  postFixup = ''
++    for file in "$out"/libexec/*; do
++      wrapProgram "$file" \
++        --prefix PYTHONPATH : $PYTHONPATH \
++        --prefix GI_TYPELIB_PATH : $GI_TYPELIB_PATH:$out/lib/girepository-1.0
++    done
++  '';
 +
-+    environment.variables =
-+      let
-+        env = pkgs.buildEnv {
-+          name = "ibus-env";
-+          paths = [ pkgs.ibus ] ++ cfg.plugins;
-+        };
-+      in {
-+        GTK_IM_MODULE = "ibus";
-+        QT_IM_MODULE = "ibus";
-+        XMODIFIERS = "@im=ibus";
-+
-+        IBUS_COMPONENT_PATH = "${env}/share/ibus/component";
-+      };
-+
-+    services.xserver.displayManager.sessionCommands = "${pkgs.ibus}/bin/ibus-daemon -d -t none";
++  src = fetchurl {
++    url = "https://ibus.googlecode.com/files/ibus-anthy-${version}.tar.gz";
++    sha256 = "4c0a8b88a2c547e72173a7d682d82797f6c65fe712abe5f3b89495d4eec7b031";
 +  };
 +}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c21b2689bece..c83750669207 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -955,6 +955,8 @@ let
+ 
+   anthy = callPackage ../tools/inputmethods/anthy { };
+ 
++  ibus-anthy = callPackage ../tools/inputmethods/ibus-anthy { };
++
+   biosdevname = callPackage ../tools/networking/biosdevname { };
+ 
+   clamav = callPackage ../tools/security/clamav { };
