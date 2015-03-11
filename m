@@ -1,25 +1,33 @@
-From: "datakurre" <datakurre@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Python: how to get a Python packages set that uses an overriden interpreter?
-Date: Wed, 11 Mar 2015 11:15:23 +0000
-Message-ID: <6756@nixpkgs.nixlore.dev>
+Subject: Broken bootstrap nix installation, doesn't create the user profile directory
+Date: Wed, 11 Mar 2015 11:19:53 +0000
+Message-ID: <6757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6756
-X-GitHub-Login: datakurre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6757
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Context: I'd like to define a python environment with some predefined python packages from nixpkgs, but with a custom configured python (e.g. without tk to make the resulted closure more lightweight).
-```
-    with import <nixpkgs> {};
+Using the x86-64 binary tarball:
 
-    python34.buildEnv.override {                                                    
-        extraLibs = [ pkgs.python34Packages.pyramid ];
-        ignoreCollisions = true;
-    }
 ```
-Question: How to override python34 so that it gets applied also to pkgs.python34Packages and how to disable tk in that override?
+$ mkdir -m 0755 /nix && chown luca /nix
+$ ./install
+performing a single-user installation of Nix...
+copying Nix to /nix/store..........................
+initialising Nix database...
+installing ‘nix-1.8’
+building path(s) ‘/nix/store/l1jay99nhry9n4y1d7wij405q8rp2p9p-user-environment’
+created 6 symlinks in user environment
+error: opening lock file ‘/nix/var/nix/profiles/per-user/luca/default.lock’: No such file or directory
+./install: unable to install Nix into your default profile
+```
+
+Doing `mkdir /nix/var/nix/profiles/per-user/luca` fixes the problem.
+
+cc @edolstra
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/6756
+GitHub: https://github.com/NixOS/nixpkgs/issues/6757
