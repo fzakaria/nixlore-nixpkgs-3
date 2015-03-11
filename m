@@ -1,15 +1,17 @@
-From: "giogadi" <giogadi@users.noreply.github.com>
+From: "bstrik" <bstrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchFromGitHub sha256 checksum error
-Date: Wed, 11 Mar 2015 15:36:30 +0000
-Message-ID: <6750.c78287872@nixpkgs.nixlore.dev>
-In-Reply-To: <6750@nixpkgs.nixlore.dev>
-References: <6750@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] 2 more windowmaker dockapps
+Date: Wed, 11 Mar 2015 16:15:24 +0000
+Message-ID: <6759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6750#issuecomment-78287872
-X-GitHub-Login: giogadi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6759
+X-GitHub-Login: bstrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it would be useful if a comment at the fetchFromGitHub definition in all-packages.nix briefly explained how to determine the sha256 field used when calling fetchFromGitHub.
+2 more windowmaker dockapps
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6759
+base-commit: 798e613e16dd6274d301a50d6e9ee6917949050d
