@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support `nixos-install -j 4`
-Date: Wed, 11 Mar 2015 11:23:19 +0000
-Message-ID: <6755.c78245761@nixpkgs.nixlore.dev>
-In-Reply-To: <6755@nixpkgs.nixlore.dev>
-References: <6755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eglibc: Remove as it is now defunct
+Date: Wed, 11 Mar 2015 12:35:41 +0000
+Message-ID: <6735.merged.1426077341@nixpkgs.nixlore.dev>
+In-Reply-To: <6735@nixpkgs.nixlore.dev>
+References: <6735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6755#issuecomment-78245761
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6735
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably best to generalize `extraBuildFlags` so anything can be passed to `nix-env`
+Merged into master as dbbe200691e47c5ecbe29a29230beb6ea0a1cc7a.
