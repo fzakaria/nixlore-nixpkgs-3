@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE and PulseAudio Not Working
-Date: Tue, 10 Mar 2015 18:14:31 +0000
-Message-ID: <5180.closed.1426011271@nixpkgs.nixlore.dev>
-In-Reply-To: <5180@nixpkgs.nixlore.dev>
-References: <5180@nixpkgs.nixlore.dev>
+Subject: Re: ALSA permission errors after update
+Date: Wed, 11 Mar 2015 08:14:02 +0000
+Message-ID: <5408.c78220849@nixpkgs.nixlore.dev>
+In-Reply-To: <5408@nixpkgs.nixlore.dev>
+References: <5408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5180
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5408#issuecomment-78220849
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Do you still have this issue?
