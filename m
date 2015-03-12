@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cupsd: rename `cupsd.service` to `cups.service`
-Date: Thu, 12 Mar 2015 11:49:34 +0000
-Message-ID: <6767.merged.1426160974@nixpkgs.nixlore.dev>
-In-Reply-To: <6767@nixpkgs.nixlore.dev>
-References: <6767@nixpkgs.nixlore.dev>
+Subject: Re: Why do these errors differ in nix-env and nix-shell?
+Date: Thu, 12 Mar 2015 11:53:33 +0000
+Message-ID: <6769.c78466254@nixpkgs.nixlore.dev>
+In-Reply-To: <6769@nixpkgs.nixlore.dev>
+References: <6769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6767
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6769#issuecomment-78466254
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39d397d5782c48ec3df18511b3d79f7c820b2d79.
+I worked around the issue in #6770, but the question remains…
