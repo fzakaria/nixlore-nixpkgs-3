@@ -1,45 +1,26 @@
-From: "Kirill Elagin" <kirelagin@gmail.com>
+From: "nmikhailov" <nmikhailov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cupsd: rename `cupsd.service` to `cups.service`
-Date: Thu, 12 Mar 2015 06:05:58 +0000
-Message-ID: <6767.patch.356810b17830@nixpkgs.nixlore.dev>
-In-Reply-To: <6767@nixpkgs.nixlore.dev>
-References: <6767@nixpkgs.nixlore.dev>
+Subject: nixos: linux file capabilities
+Date: Thu, 12 Mar 2015 06:44:20 +0000
+Message-ID: <6768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6767/commits/356810b17830dbc6c1044ee586350e02bdf51a64
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6768
+X-GitHub-Login: nmikhailov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/printing/cupsd.nix        | 2 +-
- nixos/modules/virtualisation/parallels-guest.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+Hello,
 
-diff --git a/nixos/modules/services/printing/cupsd.nix b/nixos/modules/services/printing/cupsd.nix
-index 679aa81a13da..b573a356b351 100644
---- a/nixos/modules/services/printing/cupsd.nix
-+++ b/nixos/modules/services/printing/cupsd.nix
-@@ -183,7 +183,7 @@ in
-     # gets loaded, and then cups cannot access the printers.
-     boot.blacklistedKernelModules = [ "usblp" ];
- 
--    systemd.services.cupsd =
-+    systemd.services.cups =
-       { description = "CUPS Printing Daemon";
- 
-         wantedBy = [ "multi-user.target" ];
-diff --git a/nixos/modules/virtualisation/parallels-guest.nix b/nixos/modules/virtualisation/parallels-guest.nix
-index 141e70974058..2f40283b3e1d 100644
---- a/nixos/modules/virtualisation/parallels-guest.nix
-+++ b/nixos/modules/virtualisation/parallels-guest.nix
-@@ -82,7 +82,7 @@ in
-     systemd.services.prlshprint = {
-       description = "Parallels Shared Printer Tool";
-       wantedBy = [ "multi-user.target" ];
--      bindsTo = [ "cupsd.service" ];
-+      bindsTo = [ "cups.service" ];
-       serviceConfig = {
-         Type = "forking";
-         ExecStart = "${prl-tools}/bin/prlshprint";
+TLDR: Currently there is no way to set [capabilities](http://linux.die.net/man/7/capabilities) for a program.
+
+After reading #6235, I decided that it will be nice to add nixos module for wireshark.
+Although for many programs and wireshark in particular, its recommended to use granular linux capabilities in favor to more dangerous setuid technique(and I think that we all can agree that additional proxies like setuidWrapper only add more problems security-wise).
+
+It turns out that its impossible to do something like setuidWrapper for capabilities, because of capability inheritance though execv call(eg. you will also need to set capabilities on executed file). So as I see it, capabilities should be set directly in nixstore(which is something that is not currently possible i guess?) and that means that nix daemon should have be able to set capabilities and users should not be able to install packages(at least not special ones). And I guess that should be applied to setuid binaries too, because that situation is not fundamentally different. And that brings up even more problems, eg who should manage groups now(eg i want dumpcap to be executed only by group)?
+
+That being said, I dislike both approaches and i am looking forward to see what can be done about it.
+Thanks
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/6768
