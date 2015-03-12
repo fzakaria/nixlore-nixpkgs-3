@@ -1,17 +1,15 @@
 From: "ts468" <ts468@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add Calamares: A distribution independent installer framework.
-Date: Thu, 12 Mar 2015 17:49:45 +0000
-Message-ID: <6285.c78545594@nixpkgs.nixlore.dev>
-In-Reply-To: <6285@nixpkgs.nixlore.dev>
-References: <6285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Build qemu-vm without KVM. Require KVM only for execution of VM.
+Date: Thu, 12 Mar 2015 18:53:18 +0000
+Message-ID: <6498.c78566443@nixpkgs.nixlore.dev>
+In-Reply-To: <6498@nixpkgs.nixlore.dev>
+References: <6498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6285#issuecomment-78545594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6498#issuecomment-78566443
 X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thoughtpolice, does that mean I have to open a PR against the staging branch?
-
-@7c6f434c, I don't expect the change to break any packages. Either, they use python2 so far, in which case the change is transparent, or they use python3, in which case boost doesn't compile so far.
+@falsifian, thanks for your feedback and efforts for getting this PR merged, and am very sorry to say that I probably made a lot of noise for nothing. When I was trying to work on your comments, my previous problems seemed to be not existent anymore---everything works smoothly without further changes. I don't know what led to my problems in the first place, but for now I'll close the PR. Sorry about that!
