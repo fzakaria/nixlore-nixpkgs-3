@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eglibc: Remove as it is now defunct
-Date: Thu, 12 Mar 2015 18:33:14 +0000
-Message-ID: <6735.c78559234@nixpkgs.nixlore.dev>
-In-Reply-To: <6735@nixpkgs.nixlore.dev>
-References: <6735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grub: make sure grub builds again
+Date: Thu, 12 Mar 2015 18:36:31 +0000
+Message-ID: <6774.c78560385@nixpkgs.nixlore.dev>
+In-Reply-To: <6774@nixpkgs.nixlore.dev>
+References: <6774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6735#issuecomment-78559234
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6774#issuecomment-78560385
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In this particular case, eglibc doesn't look like it should be revived in future (speaking of upstream).
+Is there even a reason to keep grub1 around anymore? Can we just kill this in favor of grub2?
