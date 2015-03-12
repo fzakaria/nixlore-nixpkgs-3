@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell-ng: 'amazonkaEnv' is broken
-Date: Thu, 12 Mar 2015 12:06:04 +0000
-Message-ID: <6584.c78467817@nixpkgs.nixlore.dev>
-In-Reply-To: <6584@nixpkgs.nixlore.dev>
-References: <6584@nixpkgs.nixlore.dev>
+Subject: Re: Why do these errors differ in nix-env and nix-shell?
+Date: Thu, 12 Mar 2015 12:09:45 +0000
+Message-ID: <6769.c78468237@nixpkgs.nixlore.dev>
+In-Reply-To: <6769@nixpkgs.nixlore.dev>
+References: <6769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6584#issuecomment-78467817
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6769#issuecomment-78468237
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe it's fine it have that code in `master` once a real solution is implemented. For the time being, however, I'd rather not advertise packages that seemingly replace GHC core libraries with other versions when, in fact, we have no idea how to use those packages reliably.
+@lethalman Right, then one has to mount aufs (or overlayfs or whatever) over the store first to create the empty dir.
