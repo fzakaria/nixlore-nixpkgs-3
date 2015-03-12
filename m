@@ -1,15 +1,15 @@
-From: "oconnorr" <oconnorr@users.noreply.github.com>
+From: "falsifian" <falsifian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] GCE updates to ntp server and to fetch all ssh keys
-Date: Mon, 09 Mar 2015 18:34:02 +0000
-Message-ID: <5515.c77914473@nixpkgs.nixlore.dev>
-In-Reply-To: <5515@nixpkgs.nixlore.dev>
-References: <5515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add: XAPI (or Xenserver or XCP) + dependencies
+Date: Thu, 12 Mar 2015 06:23:01 +0000
+Message-ID: <5529.c78429834@nixpkgs.nixlore.dev>
+In-Reply-To: <5529@nixpkgs.nixlore.dev>
+References: <5529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5515#issuecomment-77914473
-X-GitHub-Login: oconnorr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5529#issuecomment-78429834
+X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/pull/6732
+It looks like this commit touches a great number of ocaml-related files. Are these really part of this commit? Or did something go wrong with the rebase?
