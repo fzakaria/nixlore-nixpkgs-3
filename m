@@ -1,15 +1,15 @@
-From: "svenkeidel" <svenkeidel@users.noreply.github.com>
+From: "nmikhailov" <nmikhailov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eclipse: update to 4.4.2
-Date: Fri, 13 Mar 2015 13:07:00 +0000
-Message-ID: <6648.c78962680@nixpkgs.nixlore.dev>
-In-Reply-To: <6648@nixpkgs.nixlore.dev>
-References: <6648@nixpkgs.nixlore.dev>
+Subject: Re: nixos: linux file capabilities
+Date: Fri, 13 Mar 2015 13:11:36 +0000
+Message-ID: <6768.c78964215@nixpkgs.nixlore.dev>
+In-Reply-To: <6768@nixpkgs.nixlore.dev>
+References: <6768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6648#issuecomment-78962680
-X-GitHub-Login: svenkeidel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6768#issuecomment-78964215
+X-GitHub-Login: nmikhailov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you explain why `nix-hash --type sha256` returns a different result than `sha256sum`?
+@7c6f434c Won't it cause problems with insufficient privileges in nix-daemon, copy-closure stuff and binary caches?
