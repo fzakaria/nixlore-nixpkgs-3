@@ -1,133 +1,115 @@
 From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/18] nixos: Don't evaluate twice to get the value of config.nixpkgs
-Date: Fri, 13 Mar 2015 23:21:29 +0000
-Message-ID: <6794.patch.e4a06f35b1d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/18] evalModules: Add internal option for the check argument
+Date: Fri, 13 Mar 2015 23:21:30 +0000
+Message-ID: <6794.patch.e3eff53037f1@nixpkgs.nixlore.dev>
 In-Reply-To: <6794@nixpkgs.nixlore.dev>
 References: <6794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6794/commits/e4a06f35b1d88ab98fa8b6962e7a3f802232d165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6794/commits/e3eff53037f1b7abb7a44ba72f59f20649023642
 X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/modules.nix                       |  4 +--
- nixos/lib/eval-config.nix             | 35 ++++++++++++---------------
- nixos/modules/misc/nixpkgs.nix        |  4 ---
- nixos/modules/system/boot/systemd.nix |  2 +-
- 4 files changed, 18 insertions(+), 27 deletions(-)
+ lib/modules.nix                     | 12 +++++++++++-
+ nixos/lib/eval-config.nix           |  3 +--
+ nixos/modules/misc/check-config.nix | 15 ---------------
+ nixos/modules/module-list.nix       |  1 -
+ nixos/modules/rename.nix            |  2 ++
+ 5 files changed, 14 insertions(+), 19 deletions(-)
+ delete mode 100644 nixos/modules/misc/check-config.nix
 
 diff --git a/lib/modules.nix b/lib/modules.nix
-index b514544c1e08..84ca209d3671 100644
+index 84ca209d3671..1d7c7b22765e 100644
 --- a/lib/modules.nix
 +++ b/lib/modules.nix
-@@ -12,10 +12,10 @@ rec {
-      and ‘config’: the nested set of all option values. */
-   evalModules = { modules, prefix ? [], args ? {}, check ? true }:
-     let
--      internalModule = {
-+      internalModule = rec {
-         _file = ./modules.nix;
+@@ -25,6 +25,16 @@ rec {
  
--        key = ./modules.nix;
-+        key = _file;
+             internal = true;
+           };
++
++          __internal.check = mkOption {
++            description = "Whether to check whether all option definitions have matching declarations.";
++
++            type = types.uniq types.bool;
++
++            internal = true;
++
++            default = check;
++          };
+         };
  
-         options = {
-           __internal.args = mkOption {
+         config = {
+@@ -45,7 +55,7 @@ rec {
+           if isOption v then v.value
+           else yieldConfig (prefix ++ [n]) v) set) ["_definedNames"];
+         in
+-        if check && set ? _definedNames then
++        if options.__internal.check.value && set ? _definedNames then
+           fold (m: res:
+             fold (name: res:
+               if set ? ${name} then res else throw "The option `${showOption (prefix ++ [name])}' defined in `${m.file}' does not exist.")
 diff --git a/nixos/lib/eval-config.nix b/nixos/lib/eval-config.nix
-index 08adcf3a0078..460f5601ae76 100644
+index 460f5601ae76..4ee1c61f54ff 100644
 --- a/nixos/lib/eval-config.nix
 +++ b/nixos/lib/eval-config.nix
-@@ -9,18 +9,30 @@
- , modules
- , check ? true
- , prefix ? []
-+, lib ? import ../../lib
- }:
- 
- let extraArgs_ = extraArgs; pkgs_ = pkgs; system_ = system;
-     extraModules = let e = builtins.getEnv "NIXOS_EXTRA_MODULE_PATH";
-                    in if e == "" then [] else [(import (builtins.toPath e))];
-+in
-+
-+let
-+  pkgsModule = rec {
-+    _file = ./eval-config.nix;
-+    key = _file;
-+    config = {
-+      nixpkgs.system = lib.mkDefault system_;
-+    };
-+  };
-+
- in rec {
- 
+@@ -31,10 +31,9 @@ in rec {
    # Merge the option definitions in all modules, forming the full
    # system configuration.
--  inherit (pkgs.lib.evalModules {
-+  inherit (lib.evalModules {
-     inherit prefix;
--    modules = modules ++ extraModules ++ baseModules;
-+    modules = modules ++ extraModules ++ baseModules ++ [ pkgsModule ];
+   inherit (lib.evalModules {
+-    inherit prefix;
++    inherit prefix check;
+     modules = modules ++ extraModules ++ baseModules ++ [ pkgsModule ];
      args = extraArgs;
-     check = check && options.environment.checkConfigurationOptions.value;
+-    check = check && options.environment.checkConfigurationOptions.value;
    }) config options;
-@@ -39,30 +51,13 @@ in rec {
-     utils = import ./utils.nix pkgs;
-   };
  
--  # Import Nixpkgs, allowing the NixOS option nixpkgs.config to
--  # specify the Nixpkgs configuration (e.g., to set package options
--  # such as firefox.enableGeckoMediaPlayer, or to apply global
--  # overrides such as changing GCC throughout the system), and the
--  # option nixpkgs.system to override the platform type.  This is
--  # tricky, because we have to prevent an infinite recursion: "pkgs"
--  # is passed as an argument to NixOS modules, but the value of "pkgs"
--  # depends on config.nixpkgs.config, which we get from the modules.
--  # So we call ourselves here with "pkgs" explicitly set to an
--  # instance that doesn't depend on nixpkgs.config.
-   pkgs =
-     if pkgs_ != null
-     then pkgs_
-     else import ./nixpkgs.nix (
-       let
-         system = if nixpkgsOptions.system != "" then nixpkgsOptions.system else system_;
--        nixpkgsOptions = (import ./eval-config.nix {
--          inherit system extraArgs modules prefix;
--          # For efficiency, leave out most NixOS modules; they don't
--          # define nixpkgs.config, so it's pointless to evaluate them.
--          baseModules = [ ../modules/misc/nixpkgs.nix ../modules/config/no-x-libs.nix ];
--          pkgs = import ./nixpkgs.nix { system = system_; config = {}; };
--          check = false;
--        }).config.nixpkgs;
-+        nixpkgsOptions = config.nixpkgs;
-       in
-       {
-         inherit system;
-diff --git a/nixos/modules/misc/nixpkgs.nix b/nixos/modules/misc/nixpkgs.nix
-index f41c8817ba4a..cbb42c000039 100644
---- a/nixos/modules/misc/nixpkgs.nix
-+++ b/nixos/modules/misc/nixpkgs.nix
-@@ -69,8 +69,4 @@ in
-     };
- 
-   };
+   # These are the extra arguments passed to every module.  In
+diff --git a/nixos/modules/misc/check-config.nix b/nixos/modules/misc/check-config.nix
+deleted file mode 100644
+index e9803de21961..000000000000
+--- a/nixos/modules/misc/check-config.nix
++++ /dev/null
+@@ -1,15 +0,0 @@
+-{ lib, ... }:
 -
--  config = {
--    nixpkgs.system = mkDefault pkgs.stdenv.system;
--  };
- }
-diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index f853a8f6775c..f3ffda023675 100644
---- a/nixos/modules/system/boot/systemd.nix
-+++ b/nixos/modules/system/boot/systemd.nix
-@@ -1,7 +1,7 @@
- { config, lib, pkgs, utils, ... }:
- 
 -with lib;
- with utils;
-+with lib;
- with import ./systemd-unit-options.nix { inherit config lib; };
+-
+-{
+-  options = {
+-    environment.checkConfigurationOptions = mkOption {
+-      type = types.bool;
+-      default = true;
+-      description = ''
+-        Whether to check the validity of the entire configuration.
+-      '';
+-    };
+-  };
+-}
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 23809796878f..95337168d104 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -43,7 +43,6 @@
+   ./installer/tools/nixos-checkout.nix
+   ./installer/tools/tools.nix
+   ./misc/assertions.nix
+-  ./misc/check-config.nix
+   ./misc/crashdump.nix
+   ./misc/ids.nix
+   ./misc/lib.nix
+diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
+index e820b2cb9ce4..b898dc23522d 100644
+--- a/nixos/modules/rename.nix
++++ b/nixos/modules/rename.nix
+@@ -136,6 +136,8 @@ in zipModules ([]
  
- let
+ ++ obsolete [ "services" "mysql55" ] [ "services" "mysql" ]
+ 
++++ obsolete [ "environment" "checkConfigurationOptions" ] [ "__internal" "check" ]
++
+ # Options that are obsolete and have no replacement.
+ ++ obsolete' [ "boot" "loader" "grub" "bootDevice" ]
+ ++ obsolete' [ "boot" "initrd" "luks" "enable" ]
