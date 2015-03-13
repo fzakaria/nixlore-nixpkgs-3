@@ -1,110 +1,117 @@
 From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/18] Add comments about the module system interface
-Date: Fri, 13 Mar 2015 23:21:31 +0000
-Message-ID: <6794.patch.0a0a29fd0bb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/18] Move most extra args out of eval-config.nix
+Date: Fri, 13 Mar 2015 23:21:32 +0000
+Message-ID: <6794.patch.f69ce50529c5@nixpkgs.nixlore.dev>
 In-Reply-To: <6794@nixpkgs.nixlore.dev>
 References: <6794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6794/commits/0a0a29fd0bb8329b33a0b2bb25627d3b3d9b7368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6794/commits/f69ce50529c5108d4dababfd221652ace55264bd
 X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ideally the module system could be configured pretty much completely by
-the contents of the modules themselves, so add comments about avoiding
-complicating it further and possibly removing now-redundant
-configurability from the existing interface.
 ---
- lib/modules.nix           | 16 ++++++++++++++--
- lib/types.nix             |  7 ++++++-
- nixos/lib/eval-config.nix | 22 +++++++++++++++++-----
- 3 files changed, 37 insertions(+), 8 deletions(-)
+ nixos/lib/eval-config.nix              | 20 +++-----------------
+ nixos/modules/misc/extra-arguments.nix | 14 ++++++++++++++
+ nixos/modules/misc/nixpkgs.nix         |  9 +++++++++
+ nixos/modules/module-list.nix          |  1 +
+ 4 files changed, 27 insertions(+), 17 deletions(-)
+ create mode 100644 nixos/modules/misc/extra-arguments.nix
 
-diff --git a/lib/modules.nix b/lib/modules.nix
-index 1d7c7b22765e..26193b269410 100644
---- a/lib/modules.nix
-+++ b/lib/modules.nix
-@@ -9,8 +9,19 @@ rec {
- 
-   /* Evaluate a set of modules.  The result is a set of two
-      attributes: ‘options’: the nested set of all option declarations,
--     and ‘config’: the nested set of all option values. */
--  evalModules = { modules, prefix ? [], args ? {}, check ? true }:
-+     and ‘config’: the nested set of all option values.
-+     !!! Please think twice before adding to this argument list! The more
-+     that is specified here instead of in the modules themselves the harder
-+     it is to transparently move a set of modules to be a submodule of another
-+     config (as the proper arguments need to be replicated at each call to
-+     evalModules) and the less declarative the module set is. */
-+  evalModules = { modules
-+                , prefix ? []
-+                , # !!! This can be specified modularly now, can we remove it?
-+                  args ? {}
-+                , # !!! This can be specified modularly now, can we remove it?
-+                  check ? true
-+                }:
-     let
-       internalModule = rec {
-         _file = ./modules.nix;
-@@ -21,6 +32,7 @@ rec {
-           __internal.args = mkOption {
-             description = "Arguments passed to each module.";
- 
-+            # !!! Should this be types.uniq types.unspecified?
-             type = types.attrsOf types.unspecified;
- 
-             internal = true;
-diff --git a/lib/types.nix b/lib/types.nix
-index 4d336c1d9466..32f332ed21bb 100644
---- a/lib/types.nix
-+++ b/lib/types.nix
-@@ -200,7 +200,12 @@ in rec {
-           let
-             coerce = def: if isFunction def then def else { config = def; };
-             modules = opts' ++ map (def: { _file = def.file; imports = [(coerce def.value)]; }) defs;
--          in (evalModules { inherit modules; args.name = last loc; prefix = loc; }).config;
-+          in (evalModules {
-+            inherit modules;
-+            # !!! See comment about args in lib/modules.nix
-+            args.name = last loc;
-+            prefix = loc;
-+          }).config;
-         getSubOptions = prefix: (evalModules
-           { modules = opts'; inherit prefix;
-             # FIXME: hack to get shit to evaluate.
 diff --git a/nixos/lib/eval-config.nix b/nixos/lib/eval-config.nix
-index 4ee1c61f54ff..b4b251d2581a 100644
+index b4b251d2581a..a157ffd56951 100644
 --- a/nixos/lib/eval-config.nix
 +++ b/nixos/lib/eval-config.nix
-@@ -2,12 +2,24 @@
- # configuration object (`config') from which we can retrieve option
- # values.
+@@ -35,6 +35,7 @@ let
+     key = _file;
+     config = {
+       nixpkgs.system = lib.mkDefault system_;
++      __internal.args.pkgs = lib.mkIf (pkgs_ != null) (lib.mkForce pkgs_);
+     };
+   };
  
--{ system ? builtins.currentSystem
--, pkgs ? null
--, baseModules ? import ../modules/module-list.nix
--, extraArgs ? {}
-+# !!! Please think twice before adding to this argument list!
-+# Ideally eval-config.nix would be an extremely thin wrapper
-+# around lib.evalModules, so that modular systems that have nixos configs
-+# as subcomponents (e.g. the container feature, or nixops if network
-+# expressions are ever made modular at the top level) can just use
-+# types.submodule instead of using eval-config.nix
-+{ # !!! system can be set modularly, would be nice to remove
-+  system ? builtins.currentSystem
-+, # !!! is this argument needed any more? The pkgs argument can
-+  # be set modularly anyway.
-+  pkgs ? null
-+, # !!! what do we gain by making this configurable?
-+  baseModules ? import ../modules/module-list.nix
-+, # !!! See comment about args in lib/modules.nix
-+  extraArgs ? {}
- , modules
--, check ? true
-+, # !!! See comment about check in lib/modules.nix
-+  check ? true
- , prefix ? []
- , lib ? import ../../lib
- }:
+@@ -56,23 +57,8 @@ in rec {
+   # the 64-bit package anyway. However, it would be cleaner to respect
+   # nixpkgs.config here.
+   extraArgs = extraArgs_ // {
+-    inherit pkgs modules baseModules;
+-    modulesPath = ../modules;
+-    pkgs_i686 = import ./nixpkgs.nix { system = "i686-linux"; config.allowUnfree = true; };
+-    utils = import ./utils.nix pkgs;
++    inherit modules baseModules;
+   };
+ 
+-  pkgs =
+-    if pkgs_ != null
+-    then pkgs_
+-    else import ./nixpkgs.nix (
+-      let
+-        system = if nixpkgsOptions.system != "" then nixpkgsOptions.system else system_;
+-        nixpkgsOptions = config.nixpkgs;
+-      in
+-      {
+-        inherit system;
+-        inherit (nixpkgsOptions) config;
+-      });
+-
++  inherit (config.__internal.args) pkgs;
+ }
+diff --git a/nixos/modules/misc/extra-arguments.nix b/nixos/modules/misc/extra-arguments.nix
+new file mode 100644
+index 000000000000..9943a6192a69
+--- /dev/null
++++ b/nixos/modules/misc/extra-arguments.nix
+@@ -0,0 +1,14 @@
++{ lib, pkgs, config, ... }:
++
++{
++  __internal.args = {
++    modulesPath = ../.;
++
++    pkgs_i686 = import ../../lib/nixpkgs.nix {
++      system = "i686-linux";
++      config.allowUnfree = true;
++    };
++
++    utils = import ../../lib/utils.nix pkgs;
++  };
++}
+diff --git a/nixos/modules/misc/nixpkgs.nix b/nixos/modules/misc/nixpkgs.nix
+index cbb42c000039..2b648c1fa4ed 100644
+--- a/nixos/modules/misc/nixpkgs.nix
++++ b/nixos/modules/misc/nixpkgs.nix
+@@ -60,6 +60,7 @@ in
+ 
+     nixpkgs.system = mkOption {
+       type = types.str;
++      default = builtins.currentSystem;
+       description = ''
+         Specifies the Nix platform type for which NixOS should be built.
+         If unset, it defaults to the platform type of your host system.
+@@ -69,4 +70,12 @@ in
+     };
+ 
+   };
++
++  config = {
++    __internal.args.pkgs = import ../../lib/nixpkgs.nix {
++      system = config.nixpkgs.system;
++
++      inherit (config.nixpkgs) config;
++    };
++  };
+ }
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 95337168d104..7a324a2bb306 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -44,6 +44,7 @@
+   ./installer/tools/tools.nix
+   ./misc/assertions.nix
+   ./misc/crashdump.nix
++  ./misc/extra-arguments.nix
+   ./misc/ids.nix
+   ./misc/lib.nix
+   ./misc/locate.nix
