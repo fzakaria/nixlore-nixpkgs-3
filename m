@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "falsifian" <falsifian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Change kernel config: improve squashfs support of kernel
-Date: Thu, 12 Mar 2015 20:41:53 +0000
-Message-ID: <6476.merged.1426192913@nixpkgs.nixlore.dev>
-In-Reply-To: <6476@nixpkgs.nixlore.dev>
-References: <6476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Build qemu-vm without KVM. Require KVM only for execution of VM.
+Date: Fri, 13 Mar 2015 00:21:34 +0000
+Message-ID: <6498.c78711278@nixpkgs.nixlore.dev>
+In-Reply-To: <6498@nixpkgs.nixlore.dev>
+References: <6498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6476
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6498#issuecomment-78711278
+X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ebef57364198d59e0a5a7371d96c36666ccdd534.
+No problem, @ts468. I think it's better to rais the issue than to ignore problems you are encountering, so thanks for investigating :-)
