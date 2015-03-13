@@ -1,16 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "mbbx6spp" <mbbx6spp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: TexLive's updmap fails with "can't locate TeXLive/TMUtils.pm" in @INC
-Date: Fri, 13 Mar 2015 06:32:06 +0000
-Message-ID: <6764.c78831014@nixpkgs.nixlore.dev>
-In-Reply-To: <6764@nixpkgs.nixlore.dev>
-References: <6764@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update oraclejdk8 package to use patch 40 (latest)
+Date: Fri, 13 Mar 2015 07:44:28 +0000
+Message-ID: <6778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6764#issuecomment-78831014
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6778
+X-GitHub-Login: mbbx6spp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The path `/nix/store/qxxh0dlc6rzrvi380fhq73rpjsd45v0b-TeXLive-linkdir/tlpkg` doesn't exist, but I found `TeXLive/TLUtils.pm` in `texlive-core-2014/tlpkg` directory.
-> Well, TeXLive aggregation could include tlpkg then. Do you expect this to help?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6778
+base-commit: e07ea5cf77601325b16f51fb457b90d5aadfab6f
