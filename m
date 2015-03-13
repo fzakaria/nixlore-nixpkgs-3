@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "datakurre" <datakurre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grub: make sure grub builds again
-Date: Thu, 12 Mar 2015 22:07:50 +0000
-Message-ID: <6774.c78648202@nixpkgs.nixlore.dev>
-In-Reply-To: <6774@nixpkgs.nixlore.dev>
-References: <6774@nixpkgs.nixlore.dev>
+Subject: Re: Openssl should not have runtime dependency on perl
+Date: Fri, 13 Mar 2015 01:01:54 +0000
+Message-ID: <6763.c78726253@nixpkgs.nixlore.dev>
+In-Reply-To: <6763@nixpkgs.nixlore.dev>
+References: <6763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6774#issuecomment-78648202
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6763#issuecomment-78726253
+X-GitHub-Login: datakurre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pushed. We can always easily delete it later.
+@vcunat In some conditions the current packaging has post_install to remove those scripts, but I'm not familiar enough with nixpkgs conventions to understand, what those conditions are (and why remote them only sometimes).
