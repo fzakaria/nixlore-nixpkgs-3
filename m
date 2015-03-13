@@ -1,47 +1,36 @@
 From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/18] types.attrsOf: Use mergeDefinitions to handle each element
-Date: Fri, 13 Mar 2015 23:21:26 +0000
-Message-ID: <6794.patch.8737d1783f8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/18] types.loaOf: Update check function
+Date: Fri, 13 Mar 2015 23:21:27 +0000
+Message-ID: <6794.patch.4f5c6330c9f3@nixpkgs.nixlore.dev>
 In-Reply-To: <6794@nixpkgs.nixlore.dev>
 References: <6794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6794/commits/8737d1783f8a8e0c219ec00dd995e8851fd65b3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6794/commits/4f5c6330c9f3df2533daf33ecaf0c52420979674
 X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This simplifes typechecking and allows properties to be used inside of
-the attribute sets.
-
-This fixes the empty synergy-client and synergy-server services
-previously generated on systems with synergy disabled.
+This symplifies typechecking and allows properties to be used inside the
+function body. It also makes possible checking the type of the result.
 ---
- lib/types.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ lib/types.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
 diff --git a/lib/types.nix b/lib/types.nix
-index 58fb05b9f0e5..a5b9d59e30ff 100644
+index a5b9d59e30ff..4d336c1d9466 100644
 --- a/lib/types.nix
 +++ b/lib/types.nix
-@@ -126,12 +126,16 @@ in rec {
- 
-     attrsOf = elemType: mkOptionType {
-       name = "attribute set of ${elemType.name}s";
--      check = x: isAttrs x && all elemType.check (attrValues x);
-+      check = isAttrs;
-       merge = loc: defs:
--        zipAttrsWith (name: elemType.merge (loc ++ [name]))
-+        mapAttrs (n: v: v.value) (filterAttrs (n: v: v ? value) (zipAttrsWith (name: defs:
-+          let
-+            inherit (mergeDefinitions (loc ++ [name]) elemType defs)
-+              defsFinal mergedValue;
-+          in if defsFinal == [] then {} else { value = mergedValue; })
-           # Push down position info.
-           (map (def: listToAttrs (mapAttrsToList (n: def':
--            { name = n; value = { inherit (def) file; value = def'; }; }) def.value)) defs);
-+            { name = n; value = { inherit (def) file; value = def'; }; }) def.value)) defs)));
-       getSubOptions = prefix: elemType.getSubOptions (prefix ++ ["<name>"]);
-       getSubModules = elemType.getSubModules;
-       substSubModules = m: attrsOf (elemType.substSubModules m);
+@@ -159,10 +159,7 @@ in rec {
+         attrOnly = attrsOf elemType;
+       in mkOptionType {
+         name = "list or attribute set of ${elemType.name}s";
+-        check = x:
+-          if isList x       then listOnly.check x
+-          else if isAttrs x then attrOnly.check x
+-          else false;
++        check = x: isList x || isAttrs x;
+         merge = loc: defs: attrOnly.merge loc (imap convertIfList defs);
+         getSubOptions = prefix: elemType.getSubOptions (prefix ++ ["<name?>"]);
+         getSubModules = elemType.getSubModules;
