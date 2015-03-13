@@ -1,78 +1,109 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/18] Module system improvements
-Date: Fri, 13 Mar 2015 23:21:23 +0000
-Message-ID: <6794@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/18] Move property processing, type checking, and merge code into a function
+Date: Fri, 13 Mar 2015 23:21:24 +0000
+Message-ID: <6794.patch.9255c48a0691@nixpkgs.nixlore.dev>
+In-Reply-To: <6794@nixpkgs.nixlore.dev>
+References: <6794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6794/commits/9255c48a06913a064da4e103e6b7c1d94fb4fb90
 X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This branch change mainly 2 things, the way composite types are processed, and the way internal processing of modules is done.
-- **Property evaluation within composite types**: This change is a highly demanded feature, which tend to confuse everybody who used properties with submodules in the past.  Composite types such as `types.attrsOf`, `types.loaOf` and `types.listOf` are now able to have properties within their bodies.  The most interesting use-case involve submodule, such as jobs or file systems options:
-
-  ```
-  {config, lib, ...}:
-  
-  with lib;
-  
-  {
-    options = { … };
-  
-    config = {
-      jobs.ircSession = mkIf config.….enable {
-        …
-      };
-    };
-  }
-  ```
-  This example used to evaluate a submodule with an empty attribute set for unique submodule.  With this change to the evaluation of types, which evaluate properties while merging the types, this problem no longer exists as it is equivalent to having no value to be merged.  This implies that no submodule would be evaluated, and no empty job would be created.
-- **Argument unification between modules and submodules**: This change is a long standing sanity issue which mostly prevented one person to use modules as submodules.  Arguments are now processed by an internal option `_module.args`, which is given to each module.  This implies that any set of modules which can be build in a standalone manner (such as maybe NixUP one day) can also be included as a submodule even if it relies on extra arguments, as long as these arguments are used for the computation of the definitions only.
-
-  This open the door for a feature which I have not yet heard many people mention, but that I wanted to add for a while, which is to share library functions to build the content of option definitions.  For example, the activation script logic can move to the activation script module instead of being part of nixpkgs.
-
-  ```
-  {config, lib, ...}:
-  
-  {
-    _module.args.activationLib = {
-      mkActivationWithDep = deps: str: …;
-    };
-  }
-  ```
-  In addition, to this change, the computation of the `pkgs` argument of NixOS modules moved from being computed out-side the module system to be computed within the module system.  This implies that `nixos/lib/eval-config.nix` no longer has to execute the module system twice.  The first one with a dummy `pkgs` argument, and the second time with the one computed from the first iteration.  This approach is better as it avoid this work-around.
-
-Sadly this last change is coming with a few non-backward compatible changes, which are either not well known, or easy to fix:
-- **mkOption, mkIf**:  These functions are part of the engine of the module system.  As the `pkgs` argument is no longer a special argument, using `pkgs.lib.mkOption` will result in an infinite loop during the evaluation.  Thus module should be written as `{ config, pkgs, lib, ... }:` instead of `{ config, pkgs, ... }:`, `pkgs` can still be kept for finding packages, but functions should use the `lib` argument.  Thus `pkgs.lib.mk…` should be replaced by `lib.mk…`, and identically `with pkgs.lib;` should be replaced by `with lib;`.
-- **Deprecate the modulePath argument**: This attribute is not well known, nor used.  It was introduced before the addition of the `NIX_PATH` environment variable as far as I can recall.  From what I can tell, the only purpose of it was to refer to nixos modules which are not included by default within your own the configuration files.  This can be done as follow:
-
-  ```
-  {
-     imports = [ <nixos/modules/profiles/headless.nix> ];
-  }
-  ```
-- **Explicit argument of modules**: Due to the strictness of the deconstruction of attribute set, modules arguments are computed in a way which is similar to the `callPackage` function.  This implies that one cannot write a module which expects any argument custom argument — other than `config`, `lib` and `options` — which is not explicitly named.
-
-  ```
-  { ... }@args:
-  
-  {
-    foo.description = "${args.name} thing";
-  }
-  ```
-  This example lead to the fact that `name` is not found on the attribute set `args`.  On the other hand, if the attribute is made explicit, then it would be visible.  This is counter intuitive, but hopefully this is not a common pattern.
-
-  ```
-  { name, ... }@args:
-  
-  {
-    foo.description = "${args.name} thing";
-  }
-  ```
-This work is based on the work made by @shlevy in pull request #2563.  Reviewed carefully, rebased, and fixed.
-
+This makes the relationship between property types clearer, and more
+importantly will let option types parameterized by other option types
+reuse the code for delegated type checking and merging.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/6794
-base-commit: a8d0614a602fd00d2e23e0e86fc748cc51c6f696
+ lib/modules.nix | 58 ++++++++++++++++++++++++++++++-------------------
+ 1 file changed, 36 insertions(+), 22 deletions(-)
+
+diff --git a/lib/modules.nix b/lib/modules.nix
+index d0b8f90e5ce6..8bf8016b431f 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -106,12 +106,9 @@ rec {
+               else []
+             ) configs);
+           nrOptions = count (m: isOption m.options) decls;
+-          # Process mkMerge and mkIf properties.
+-          defns' = concatMap (m:
+-            if m.config ? ${name}
+-              then map (m': { inherit (m) file; value = m'; }) (dischargeProperties m.config.${name})
+-              else []
+-            ) configs;
++          # Extract the definitions for this loc
++          defns' = map (m: { inherit (m) file; value = m.config.${name}; })
++            (filter (m: m.config ? ${name}) configs);
+         in
+           if nrOptions == length decls then
+             let opt = fixupOptionType loc (mergeOptionDecls loc decls);
+@@ -177,27 +174,17 @@ rec {
+      config value. */
+   evalOptionValue = loc: opt: defs:
+     let
+-      # Process mkOverride properties, adding in the default
+-      # value specified in the option declaration (if any).
+-      defsFinal' = filterOverrides
+-        ((if opt ? default then [{ file = head opt.declarations; value = mkOptionDefault opt.default; }] else []) ++ defs);
+-      # Sort mkOrder properties.
+-      defsFinal =
+-        # Avoid sorting if we don't have to.
+-        if any (def: def.value._type or "" == "order") defsFinal'
+-        then sortProperties defsFinal'
+-        else defsFinal';
++      # Add in the default value for this option, if any.
++      defs' = (optional (opt ? default)
++        { file = head opt.declarations; value = mkOptionDefault opt.default; }) ++ defs;
++      # Handle properties, check types, and merge everything together
++      inherit (mergeDefinitions loc opt.type defs') defsFinal mergedValue;
+       files = map (def: def.file) defsFinal;
+-      # Type-check the remaining definitions, and merge them if
+-      # possible.
+       merged =
+         if defsFinal == [] then
+           throw "The option `${showOption loc}' is used but not defined."
+         else
+-          fold (def: res:
+-            if opt.type.check def.value then res
+-            else throw "The option value `${showOption loc}' in `${def.file}' is not a ${opt.type.name}.")
+-            (opt.type.merge loc defsFinal) defsFinal;
++          mergedValue;
+       # Finally, apply the ‘apply’ function to the merged
+       # value.  This allows options to yield a value computed
+       # from the definitions.
+@@ -209,6 +196,33 @@ rec {
+         inherit files;
+       };
+ 
++    # Merge definitions of a value of a given type
++    mergeDefinitions = loc: type: defs: rec {
++      defsFinal =
++        let
++          # Process mkMerge and mkIf properties
++          discharged = concatMap (m:
++            map (value: { inherit (m) file; inherit value; }) (dischargeProperties m.value)
++          ) defs;
++
++          # Process mkOverride properties
++          overridden = filterOverrides discharged;
++
++          # Sort mkOrder properties
++          sorted =
++            # Avoid sorting if we don't have to.
++            if any (def: def.value._type or "" == "order") overridden
++            then sortProperties overridden
++            else overridden;
++        in sorted;
++
++        # Type-check the remaining definitions, and merge them
++        mergedValue = fold (def: res:
++          if type.check def.value then res
++          else throw "The option value `${showOption loc}' in `${def.file}' is not a ${type.name}.")
++          (type.merge loc defsFinal) defsFinal;
++    };
++
+   /* Given a config set, expand mkMerge properties, and push down the
+      other properties into the children.  The result is a list of
+      config sets that do not have properties at top-level.  For
