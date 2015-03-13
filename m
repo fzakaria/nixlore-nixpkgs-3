@@ -1,22 +1,19 @@
-From: "ardumont" <ardumont@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [new] sqldeveloper derivation
-Date: Fri, 13 Mar 2015 06:28:32 +0000
-Message-ID: <6777.c78829405@nixpkgs.nixlore.dev>
-In-Reply-To: <6777@nixpkgs.nixlore.dev>
-References: <6777@nixpkgs.nixlore.dev>
+Subject: Re: nixos: linux file capabilities
+Date: Fri, 13 Mar 2015 06:29:15 +0000
+Message-ID: <6768.c78829751@nixpkgs.nixlore.dev>
+In-Reply-To: <6768@nixpkgs.nixlore.dev>
+References: <6768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6777#issuecomment-78829405
-X-GitHub-Login: ardumont
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6768#issuecomment-78829751
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After needing some time for building on latest commit.
-Installed and launched, it still works.
+> Oh I guess the file in the nix store must have inheritable caps set :( So execve wrapper with effective+inheritable caps, and the nix store program with inheritable caps.... 
 
-``` sh
-cd repo/perso/nixpkgs && nix-env -f . -i sqldeveloper && sqldeveloper
-```
+Inheritable capabilities seem to be acceptable for sometimes having in store, compared to other options...
 
-![screenshot_2015-03-13_07-24-50](https://cloud.githubusercontent.com/assets/718812/6634025/69a5b8ea-c952-11e4-877b-1bce2f6fe70f.png)
+Maybe make all this handling a config option.
