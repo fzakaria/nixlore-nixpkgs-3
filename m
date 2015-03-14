@@ -1,18 +1,15 @@
-From: "falsifian" <falsifian@users.noreply.github.com>
+From: "garrison" <garrison@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libarchive (cpio) directory traversal vulnerability
-Date: Sat, 14 Mar 2015 04:06:16 +0000
-Message-ID: <6799@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Package ario
+Date: Sat, 14 Mar 2015 06:47:19 +0000
+Message-ID: <6800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6799
-X-GitHub-Login: falsifian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6800
+X-GitHub-Login: garrison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed at https://github.com/libarchive/libarchive/commit/59357157706d47c365b2227739e17daba3607526 according to a [comment](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=778266#12) on the Debian bug report.
-
-I'm not sure if it has a CVE number; maybe the oss-security discussion linked to from the Debian bug has more info.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/6799
+GitHub: https://github.com/NixOS/nixpkgs/pull/6800
+base-commit: 92501d62f4218da6ea9a215e8b8cb02f9f2926a5
