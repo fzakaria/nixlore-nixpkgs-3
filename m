@@ -1,15 +1,15 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add package: mpdscribble
-Date: Sat, 14 Mar 2015 21:55:07 +0000
-Message-ID: <6804.c80737931@nixpkgs.nixlore.dev>
-In-Reply-To: <6804@nixpkgs.nixlore.dev>
-References: <6804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update lighttable to 0.7.2
+Date: Sat, 14 Mar 2015 21:56:36 +0000
+Message-ID: <6811.c80738452@nixpkgs.nixlore.dev>
+In-Reply-To: <6811@nixpkgs.nixlore.dev>
+References: <6811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6804#issuecomment-80737931
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6811#issuecomment-80738452
+X-GitHub-Login: cillianderoiste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, it's not a policy, I just happened to be applying some other stuff and grabbed it with it. Most people just press the button.
+Looks good to me, thanks!
