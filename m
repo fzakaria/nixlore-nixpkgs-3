@@ -1,38 +1,19 @@
-From: "Lancelot SIX" <lancelot@lancelotsix.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Change current version of uncrustify to 0.61
-Date: Sat, 14 Mar 2015 12:48:22 +0000
-Message-ID: <6805.patch.aa708af8d474@nixpkgs.nixlore.dev>
-In-Reply-To: <6805@nixpkgs.nixlore.dev>
-References: <6805@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Add service: mpdscribble
+Date: Sat, 14 Mar 2015 13:30:03 +0000
+Message-ID: <6806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6805/commits/aa708af8d474cd0c5b7f061db79d184693a716db
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6806
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/uncrustify/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+This is the first service I'm trying to contribute and I did not test this yet, as I don't know why. So please tell me how to install a service from the nixos package git tree.
 
-diff --git a/pkgs/development/tools/misc/uncrustify/default.nix b/pkgs/development/tools/misc/uncrustify/default.nix
-index cf1ec5edbcd9..27e59af34fc6 100644
---- a/pkgs/development/tools/misc/uncrustify/default.nix
-+++ b/pkgs/development/tools/misc/uncrustify/default.nix
-@@ -1,11 +1,12 @@
- { stdenv, fetchurl }:
- 
- stdenv.mkDerivation rec {
--  name = "uncrustify-0.60";
-+  name = "uncrustify";
-+  version = "0.61";
- 
-   src = fetchurl {
--    url = "mirror://sourceforge/uncrustify/${name}.tar.gz";
--    sha256 = "1v3wlkh669mfzbyg68xz7c1hj3kj7l6cavbvbj3jr47ickc3wzsa";
-+    url = "mirror://sourceforge/uncrustify/${name}-${version}.tar.gz";
-+    sha256 = "1df0e5a2716e256f0a4993db12f23d10195b3030326fdf2e07f8e6421e172df9";
-   };
- 
-   meta = with stdenv.lib; {
+Maybe there is also another option how to specify passwords? "goibhniu" on IRC pointed out that I could read the password from a file upon service start, but I don't know how to do this, maybe someone can tell me, too?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6806
+base-commit: 08bdb6fe6d6403252bccc1719e6c8c56de1ca4d4
