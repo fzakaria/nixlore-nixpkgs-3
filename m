@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libarchive (cpio) directory traversal vulnerability
-Date: Sat, 14 Mar 2015 11:25:31 +0000
-Message-ID: <6799.c80354969@nixpkgs.nixlore.dev>
-In-Reply-To: <6799@nixpkgs.nixlore.dev>
-References: <6799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update oraclejdk8 package to use patch 40 (latest)
+Date: Sat, 14 Mar 2015 12:05:24 +0000
+Message-ID: <6778.c80386235@nixpkgs.nixlore.dev>
+In-Reply-To: <6778@nixpkgs.nixlore.dev>
+References: <6778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6799#issuecomment-80354969
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6778#issuecomment-80386235
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems this is just a workaround instead of fixing the "vulnerability" in cpio itself, but we've done that already, I believe. Commit f3bf4505a91 is contained in our master, CVE: https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2015-1197.
-
-I've not gone into any detailed inspection, though.
+The old hashed were simply encoded in another system. Base-16 or base-32 or whatever; I can never remember which is which. It seems your PR just translates these hashes to hex.
