@@ -1,20 +1,20 @@
-From: "manpages" <manpages@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add cockatrice
-Date: Sat, 14 Mar 2015 10:33:26 +0000
-Message-ID: <6801.c80290167@nixpkgs.nixlore.dev>
-In-Reply-To: <6801@nixpkgs.nixlore.dev>
-References: <6801@nixpkgs.nixlore.dev>
+Subject: document design behind `/run/opengl-driver`
+Date: Sat, 14 Mar 2015 10:53:31 +0000
+Message-ID: <6802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6801#issuecomment-80290167
-X-GitHub-Login: manpages
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6802
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, if anyone cares about this package (I just made it to be able to install cockatrice from official repo tbh), a good idea would be to make three distinct (?) packages — 
-- servatrice (that will sate cmake flags to "don't build client, build server");
-- cockatrice (that will build client and oracle);
-- cockatriceFull (ditto)
+There is an explanation of what is going on [here](https://github.com/NixOS/nixpkgs/blob/aa564bbac53fe8977f551b06c39458389747d3e7/pkgs/development/libraries/mesa/default.nix#L14) but I couldn’t find anything on _why_ is it this way.
 
-Ofc, those will be just three calls to the same function in default.nix.
+Currently this adds extra burden on non-NixOS as the symlink has to be maintained. To make things even more complicated the actual destination of the symlink on NixOS is a package that merges multiple drivers and it is not in nixpkgs, it is generated inside a nixos module.
+
+Why is it necessary to find drivers at runtime?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/6802
