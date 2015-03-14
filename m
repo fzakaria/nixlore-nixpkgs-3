@@ -1,15 +1,20 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add service: mpdscribble
-Date: Sat, 14 Mar 2015 22:04:58 +0000
-Message-ID: <6806.c80740830@nixpkgs.nixlore.dev>
-In-Reply-To: <6806@nixpkgs.nixlore.dev>
-References: <6806@nixpkgs.nixlore.dev>
+Subject: Steam: OpenGL seems to have been accidentally broken
+Date: Sat, 14 Mar 2015 22:20:45 +0000
+Message-ID: <6812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6806#issuecomment-80740830
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6812
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW I think this makes more sense as a systemd user service, at least unless you implement something more robust wrt. passwords. MD5 sums are probably too easy to crack to offer any real protection. Even if you can't crack the MD5, you can scrobble on the user's behalf. Of course, if the warning is strong enough, I suppose users can make up their own minds about how important they feel their last.fm account password is (or the ability to scrobble to that account).
+It seems that commit e01cd8f214644f5e0fb877965c3344d6aceaec9b broke all games due to removing the related setting of LD_LIBRARY_PATH. I have tested that function is restored by adding this like (without the `:/lib:/lib32:/lib64`):
+
+```
+export LD_LIBRARY_PATH=/run/opengl-driver/lib:/run/opengl-driver-32/lib
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/6812
