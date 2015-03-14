@@ -1,27 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gpg compatibility issues with password-store
-Date: Sat, 14 Mar 2015 15:20:39 +0000
-Message-ID: <6808.c80530464@nixpkgs.nixlore.dev>
-In-Reply-To: <6808@nixpkgs.nixlore.dev>
-References: <6808@nixpkgs.nixlore.dev>
+Subject: Re: simutrans prints errors (it couldn't load wav files)
+Date: Sat, 14 Mar 2015 16:15:18 +0000
+Message-ID: <6719.c80555452@nixpkgs.nixlore.dev>
+In-Reply-To: <6719@nixpkgs.nixlore.dev>
+References: <6719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6808#issuecomment-80530464
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6719#issuecomment-80555452
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just for reference and completeness:
-
-If one wants to have the override globally, add this as `pass` package to your `systemPackages`:
-
-``` nix
-let
-    pass = pkgs: pkgs.pass.override { gnupg = pkgs.gnupg21; }; # or your gnupg version
-in
-environment.systemPackages = [
-    # ...
-    (pass pkgs)
-];
-```
+We have "enhancement" label, but this _is_ a bug, although I agree the sound isn't important for me.
