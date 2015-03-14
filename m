@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Dropbox seems to have a runtime dependency on "which"
-Date: Tue, 10 Mar 2015 18:22:51 +0000
-Message-ID: <267.closed.1426011771@nixpkgs.nixlore.dev>
-In-Reply-To: <267@nixpkgs.nixlore.dev>
-References: <267@nixpkgs.nixlore.dev>
+Subject: Re: Samba: reduce bloat by linking dynamically
+Date: Sat, 14 Mar 2015 13:16:59 +0000
+Message-ID: <110.c80457008@nixpkgs.nixlore.dev>
+In-Reply-To: <110@nixpkgs.nixlore.dev>
+References: <110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110#issuecomment-80457008
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@wkennington: any ideas about this issue? I see the size of `samba` is ~72MB currently, and we also have `samba_light` with ~113MB size (and less dependencies). I suspect that not supplying some dependencies forces samba to pack more stuff in, so it isn't really clear which is lighter (perhaps depending on other installed packages).
