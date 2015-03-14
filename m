@@ -1,33 +1,56 @@
-From: "giogadi" <giogadi@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GHC on MacOSX Yosemite can't include <math.h> because it lives in /usr/include, which isn't searched
-Date: Fri, 13 Mar 2015 21:41:26 +0000
-Message-ID: <6390.c79438750@nixpkgs.nixlore.dev>
-In-Reply-To: <6390@nixpkgs.nixlore.dev>
-References: <6390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add package: khard
+Date: Sat, 14 Mar 2015 08:56:37 +0000
+Message-ID: <6314.c80174592@nixpkgs.nixlore.dev>
+In-Reply-To: <6314@nixpkgs.nixlore.dev>
+References: <6314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6390#issuecomment-79438750
-X-GitHub-Login: giogadi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6314#issuecomment-80174592
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also having issues with Haskell and OSX.
-
-I installed nix just fine. I then followed these steps to install haskellPackageNg:
-
-http://stackoverflow.com/questions/27968909/how-to-get-cabal-and-nix-work-together/27970684#27970684
-
-And when I run `cabal init`, I get the following error:
+hmm... I'm still getting the backtrace that `argparse` is not found (updated to latest master, which is e30f14b791053a1d8634b0ba049a5e9d49f76452 atm):
 
 ```
-cabal: The program 'ghc' version >=6.4 is required but it could not be found.
+patching script interpreter paths in /nix/store/fam9xzqsf2pc5y0wriwmk7j9z7az5x74-vdirsyncer-0.4.3
+/nix/store/fam9xzqsf2pc5y0wriwmk7j9z7az5x74-vdirsyncer-0.4.3/bin/vdirsyncer
+wrapping `/nix/store/fam9xzqsf2pc5y0wriwmk7j9z7az5x74-vdirsyncer-0.4.3/bin/vdirsyncer'...
+building path(s) ‘/nix/store/qkpr2vafnrkd8ic7x8lbikwnsivn98w5-python2.7-khard-0.2.1’
+unpacking sources
+unpacking source archive /nix/store/c7dlmxjgrf12gixfb961qqy8nxmzlm6v-v0.2.1.tar.gz
+source root is khard-0.2.1
+patching sources
+configuring
+building
+running build
+running build_py
+creating build
+creating build/lib
+creating build/lib/khard
+copying khard/khard.py -> build/lib/khard
+copying khard/helpers.py -> build/lib/khard
+copying khard/config.py -> build/lib/khard
+copying khard/carddav_object.py -> build/lib/khard
+copying khard/__init__.py -> build/lib/khard
+creating build/lib/davcontroller
+copying davcontroller/davcontroller.py -> build/lib/davcontroller
+copying davcontroller/__init__.py -> build/lib/davcontroller
+running tests
+running test
+Searching for argparse
+Reading https://pypi.python.org/simple/argparse/
+Download error on https://pypi.python.org/simple/argparse/: [Errno -2] Name or service not known -- Some packages may not be found!
+Couldn't find index page for 'argparse' (maybe misspelled?)
+Scanning index of all packages (this may take a while)
+Reading https://pypi.python.org/simple/
+Download error on https://pypi.python.org/simple/: [Errno -2] Name or service not known -- Some packages may not be found!
+No local packages or download links found for argparse
+error: Could not find suitable distribution for Requirement.parse('argparse')
+builder for ‘/nix/store/h3vwximp7kqpaavbgacwxpbv4xnmdxna-python2.7-khard-0.2.1.drv’ failed with exit code 1
+error: build of ‘/nix/store/h3vwximp7kqpaavbgacwxpbv4xnmdxna-python2.7-khard-0.2.1.drv’ failed
 ```
 
-Moreover, if I run `cabal build` in a directory where I already have a cabal file (no `cabal init` necessary), building the project fails at linking with the following error:
-
-```
-ld: library not found for -lSystem
-```
-
-Does this latter error have something to do with what you're saying about `libSystem`, @gridaphobe ?
+(previous installation backtrace ommitted)
