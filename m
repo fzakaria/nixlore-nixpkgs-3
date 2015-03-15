@@ -1,29 +1,28 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "giogadi" <giogadi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos: linux file capabilities
-Date: Sun, 15 Mar 2015 20:37:57 +0000
-Message-ID: <6768.c81229919@nixpkgs.nixlore.dev>
-In-Reply-To: <6768@nixpkgs.nixlore.dev>
-References: <6768@nixpkgs.nixlore.dev>
+Subject: cmake does not build libraries with fully-specified install name (Darwin)
+Date: Sun, 15 Mar 2015 21:01:08 +0000
+Message-ID: <6821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6768#issuecomment-81229919
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6821
+X-GitHub-Login: giogadi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a side note, if chroots require root I think this can be changed to use
-CLONE_NEWUSER and not require root anymore.
+This issue only affects Darwin.
 
-On Sat, Mar 14, 2015 at 3:35 PM, Michael Raskin notifications@github.com
-wrote:
+Currently, nix's cmake derivation builds libraries without a fully specified install name. This makes it difficult to link to these libraries and can cause problems, such as issue #2800. This particular issue was fixed by patching the library's CMakeLists.txt file to fully specify the library's install name.
 
-> We already have optional things requiring root access, like chroot builds.
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/issues/6768#issuecomment-80510789.
+This will continue to be an issue for any nix package built with cmake on Darwin. How should this be addressed? One potential solution would be to generalize the solution to #2800 to all cmake derivations by adding this line to cmake/setup_hook.sh:
 
-## 
+```
+cmakeFlags="-DCMAKE_INSTALL_NAME_DIR=$prefix/lib $cmakeFlags"
+```
 
-NixOS Linux http://nixos.org
+This might work just fine, but could cause issues if library authors instead install the library to lib64 or some other non-standard directory.
+
+Does anyone have any ideas? Pinging @jwiegley since he has dealt with this issue before.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/6821
