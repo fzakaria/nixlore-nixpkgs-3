@@ -1,28 +1,22 @@
 From: "giogadi" <giogadi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cmake does not build libraries with fully-specified install name (Darwin)
-Date: Sun, 15 Mar 2015 21:01:08 +0000
-Message-ID: <6821@nixpkgs.nixlore.dev>
+Subject: Re: cmake does not build libraries with fully-specified install name (Darwin)
+Date: Sun, 15 Mar 2015 21:07:39 +0000
+Message-ID: <6821.c81241158@nixpkgs.nixlore.dev>
+In-Reply-To: <6821@nixpkgs.nixlore.dev>
+References: <6821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6821#issuecomment-81241158
 X-GitHub-Login: giogadi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue only affects Darwin.
-
-Currently, nix's cmake derivation builds libraries without a fully specified install name. This makes it difficult to link to these libraries and can cause problems, such as issue #2800. This particular issue was fixed by patching the library's CMakeLists.txt file to fully specify the library's install name.
-
-This will continue to be an issue for any nix package built with cmake on Darwin. How should this be addressed? One potential solution would be to generalize the solution to #2800 to all cmake derivations by adding this line to cmake/setup_hook.sh:
+BTW, if anyone on Darwin wants to verify that this is indeed an issue, try checking the install name of a cmake-built package, such as `ilbc` for instance:
 
 ```
-cmakeFlags="-DCMAKE_INSTALL_NAME_DIR=$prefix/lib $cmakeFlags"
+$ nix-build -A ilbc
+$ otool -D result/lib/libilbc.dylib
 ```
 
-This might work just fine, but could cause issues if library authors instead install the library to lib64 or some other non-standard directory.
-
-Does anyone have any ideas? Pinging @jwiegley since he has dealt with this issue before.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/6821
+The second command above will output `libilbc.dylib` as the install name, which is the problem I'm referring to. This install name means that executables can only load this library if they're in the same directory as the library.
