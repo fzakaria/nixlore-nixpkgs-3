@@ -1,22 +1,24 @@
-From: "giogadi" <giogadi@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cmake does not build libraries with fully-specified install name (Darwin)
-Date: Sun, 15 Mar 2015 21:07:39 +0000
-Message-ID: <6821.c81241158@nixpkgs.nixlore.dev>
-In-Reply-To: <6821@nixpkgs.nixlore.dev>
-References: <6821@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mesos-dns: Update to newer commit
+Date: Sun, 15 Mar 2015 21:08:17 +0000
+Message-ID: <6822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6821#issuecomment-81241158
-X-GitHub-Login: giogadi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6822
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, if anyone on Darwin wants to verify that this is indeed an issue, try checking the install name of a cmake-built package, such as `ilbc` for instance:
+Notable upstream changes:
+- Support for multiple ports per task
+- Records generated for mesos master nodes
+- SRV records resolve to hostnames rather than IPs
+- Query handling is now properly case-insensitive
+- Better AAAA record handling
 
-```
-$ nix-build -A ilbc
-$ otool -D result/lib/libilbc.dylib
-```
+[https://reviewable.io/review_button.png](https://reviewable.io/reviews/nixos/nixpkgs/6822)
 
-The second command above will output `libilbc.dylib` as the install name, which is the problem I'm referring to. This install name means that executables can only load this library if they're in the same directory as the library.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6822
+base-commit: ef95600372bfd43d2a6bb884db3bdba7c7eb24da
