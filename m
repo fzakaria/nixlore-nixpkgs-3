@@ -1,15 +1,17 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "giogadi" <giogadi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Change current version of uncrustify from 0.60 to 0.61
-Date: Sun, 15 Mar 2015 02:23:28 +0000
-Message-ID: <6805.c80801815@nixpkgs.nixlore.dev>
-In-Reply-To: <6805@nixpkgs.nixlore.dev>
-References: <6805@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add Darwin case for java.swt
+Date: Sun, 15 Mar 2015 04:09:46 +0000
+Message-ID: <6815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6805#issuecomment-80801815
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6815
+X-GitHub-Login: giogadi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Squash commits?
+Fixes crash on Darwin when running `nix-env -qas`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6815
+base-commit: 2ecf9aad4a2d2b9e72e72aa9d7911e1b565dc3af
