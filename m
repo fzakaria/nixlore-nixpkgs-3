@@ -1,16 +1,20 @@
-From: "ardumont" <ardumont@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [new] emacs24Packages org-trello & new deps derivations
-Date: Sun, 15 Mar 2015 22:48:19 +0000
-Message-ID: <6818.c81276811@nixpkgs.nixlore.dev>
-In-Reply-To: <6818@nixpkgs.nixlore.dev>
-References: <6818@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hs-mesos: fix build
+Date: Sun, 15 Mar 2015 23:00:45 +0000
+Message-ID: <6824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6818#issuecomment-81276811
-X-GitHub-Login: ardumont
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6824
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Work in progress.
-I'll force push on this branch when ready.
+mesos was propagating the wrong protobuf version, and the cabal file
+referenced some impure paths.
+
+/cc @iand675 @peti
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6824
+base-commit: 79f368928908e8f6bd28ab1e94ae5fe45b762586
