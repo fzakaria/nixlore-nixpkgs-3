@@ -1,33 +1,46 @@
 From: "Robin Bate Boerop" <me@robinbb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] Handle Sqitch manual
-Date: Sun, 15 Mar 2015 15:14:10 +0000
-Message-ID: <6817.patch.d73e5d6fbceb@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] Remove unnecessary propagatedBuildInputs line
+Date: Sun, 15 Mar 2015 15:14:11 +0000
+Message-ID: <6817.patch.566cd9ba19fe@nixpkgs.nixlore.dev>
 In-Reply-To: <6817@nixpkgs.nixlore.dev>
 References: <6817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6817/commits/d73e5d6fbceb8fb7cc055aacf421d955b417c754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6817/commits/566cd9ba19fe9fcc4ea87accf9f99edb2c901392
 X-GitHub-Login: robinbb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/sqitch/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/tools/misc/sqitch/default.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/tools/misc/sqitch/default.nix b/pkgs/development/tools/misc/sqitch/default.nix
-index dcf0710c5d32..bef21abc0f07 100644
+index bef21abc0f07..c4c8e065bc55 100644
 --- a/pkgs/development/tools/misc/sqitch/default.nix
 +++ b/pkgs/development/tools/misc/sqitch/default.nix
-@@ -6,7 +6,9 @@ stdenv.mkDerivation rec {
+@@ -2,7 +2,6 @@
+ stdenv.mkDerivation rec {
+   name = "sqitch-0.999";
+   buildInputs = [ makeWrapper ];
+-  propagatedNativeBuildInputs = [ sqitchModule ];
    builder = writeScript (name + "-builder.sh") ''
      . ${stdenv}/setup
      mkdir -p $out/bin
--    cp ${sqitchModule}/bin/sqitch $out/bin
-+    for d in bin/sqitch etc lib share ; do
-+      ln -s ${sqitchModule}/$d $out/$d
-+    done
+@@ -12,12 +11,10 @@ stdenv.mkDerivation rec {
      fixupPhase
      wrapProgram $out/bin/sqitch \
        --prefix PERL5LIB : \
+-      "$(for i in "$propagatedNativeBuildInputs" ; do
+-           for j in $(cat $i/nix-support/propagated-native-build-inputs) ; do
+-             echo -n "$j"/lib/perl5/site_perl:
+-           done
++      "$(for i in $(cat ${sqitchModule}/nix-support/propagated-native-build-inputs) ; do
++           echo -n "$i"/lib/perl5/site_perl:
+          done
+-         echo "$propagatedNativeBuildInputs"/lib/perl5/site_perl
++         echo ${sqitchModule}/lib/perl5/site_perl
+         )"
+   '';
+ }
