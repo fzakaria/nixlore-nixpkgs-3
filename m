@@ -1,16 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Batti (version 0.3.8): New Package
-Date: Sun, 15 Mar 2015 11:07:19 +0000
-Message-ID: <4031.c80959021@nixpkgs.nixlore.dev>
-In-Reply-To: <4031@nixpkgs.nixlore.dev>
-References: <4031@nixpkgs.nixlore.dev>
+Subject: Re: Nixpkgs performance regression
+Date: Sun, 15 Mar 2015 20:04:39 +0000
+Message-ID: <3594.c81219082@nixpkgs.nixlore.dev>
+In-Reply-To: <3594@nixpkgs.nixlore.dev>
+References: <3594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4031#issuecomment-80959021
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3594#issuecomment-81219082
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, it is not working for me either :)
-For now I am a bit confused with the libsigsegv problem, and almost giving up of using systemPackages entirely...
+I can evaluate master with reverting b2fdcf801ce08bf0c44e63bafe8ae2c720704da7, without that it gets killed by OOM (8GB of ram).
+
+@offlinehacker I'm reverting the commit if you don't find a reasonable argument/solution in a day. We haven't updated unstable channel in 17 days and nixpkgs in 40 days. This is slowing down development of NixOS project quite a bit.
