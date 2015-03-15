@@ -1,15 +1,29 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update oraclejdk8 package to use patch 40 (latest)
-Date: Sun, 15 Mar 2015 20:30:04 +0000
-Message-ID: <6778.c81227039@nixpkgs.nixlore.dev>
-In-Reply-To: <6778@nixpkgs.nixlore.dev>
-References: <6778@nixpkgs.nixlore.dev>
+Subject: Re: nixos: linux file capabilities
+Date: Sun, 15 Mar 2015 20:37:57 +0000
+Message-ID: <6768.c81229919@nixpkgs.nixlore.dev>
+In-Reply-To: <6768@nixpkgs.nixlore.dev>
+References: <6768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6778#issuecomment-81227039
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6768#issuecomment-81229919
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti is correct. Use `nix-hash` to convert between base16 and base32 and you'll see they're the same. If the hashes were wrong, this PR will not fix them.
+As a side note, if chroots require root I think this can be changed to use
+CLONE_NEWUSER and not require root anymore.
+
+On Sat, Mar 14, 2015 at 3:35 PM, Michael Raskin notifications@github.com
+wrote:
+
+> We already have optional things requiring root access, like chroot builds.
+> 
+> —
+> Reply to this email directly or view it on GitHub
+> https://github.com/NixOS/nixpkgs/issues/6768#issuecomment-80510789.
+
+## 
+
+NixOS Linux http://nixos.org
