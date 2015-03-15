@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "cocreature" <cocreature@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix id mismatches
-Date: Sun, 15 Mar 2015 20:03:15 +0000
-Message-ID: <6722.c81218705@nixpkgs.nixlore.dev>
-In-Reply-To: <6722@nixpkgs.nixlore.dev>
-References: <6722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update oraclejdk8 package to use patch 40 (latest)
+Date: Sun, 15 Mar 2015 20:14:45 +0000
+Message-ID: <6778.c81222117@nixpkgs.nixlore.dev>
+In-Reply-To: <6778@nixpkgs.nixlore.dev>
+References: <6778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6722#issuecomment-81218705
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6778#issuecomment-81222117
+X-GitHub-Login: cocreature
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there any interest in this at all/something I need to fix? I'd be happy to help with pruning the list of ids as well, but would need some guidance. I've made an initial list of candidates, but apart from some obvious ones, I'm just not familiar with most of the services in question to make an informed decision. Otherwise, feel free to close this.
+I haven't tested the x86 version but at least for the x64 one I needed to change the hashes when I tried it out a minute ago (I used the hash nix-prefetch-url gave me which is a short one so I'm not sure if this pr works).
