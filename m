@@ -1,16 +1,21 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Bump to ATS-0.2.12
-Date: Mon, 16 Mar 2015 15:06:36 +0000
-Message-ID: <6831.c81722241@nixpkgs.nixlore.dev>
-In-Reply-To: <6831@nixpkgs.nixlore.dev>
-References: <6831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] attic: Refactor and fix SHA
+Date: Mon, 16 Mar 2015 15:19:36 +0000
+Message-ID: <6820.c81730170@nixpkgs.nixlore.dev>
+In-Reply-To: <6820@nixpkgs.nixlore.dev>
+References: <6820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6831#issuecomment-81722241
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6820#issuecomment-81730170
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged in 82ee506f43eb641bdca2a68ad1fa1bcc23d93ded.
-@vbgl Could you mention the commit in the comment next time or just press the merge-button?
+No need for apologies! :-)
+
+Obviously this is a subjective issue, but I personally prefer fetchzip over fetchFromGitHub. I find plain URLs to be abstract enough :-)
+
+I'm still confused about what happened here... The 0.14 tag still exist and doesn't seem to have changed to a different commit, as far as I can see. (Looking at git log surrounding the tag, checking the author/commit date and comparing against a hopefully older clone I had laying around.)
+
+I guess we just have to update the hash :-/
