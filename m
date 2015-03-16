@@ -1,15 +1,35 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Openssl should not have runtime dependency on perl
-Date: Mon, 16 Mar 2015 12:30:33 +0000
-Message-ID: <6763.c81620653@nixpkgs.nixlore.dev>
-In-Reply-To: <6763@nixpkgs.nixlore.dev>
-References: <6763@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Patch gnome-control-center not to override VPN plugin paths.
+Date: Mon, 16 Mar 2015 12:35:36 +0000
+Message-ID: <6829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6763#issuecomment-81620653
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6829
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed in a5fb18473e4178221e6a7a2264308678bd8234e3 and 283164779b9671517cfa9155abf57492129c95ad.
+The network-manager vpn plugin configuration files contain the correct absolute paths to the plugin libraries in the store; however upstream (unsuccessfully) tries to find them in a predefined path.
+
+This is how one of the configuration files, `/etc/NetworkManager/VPN/nm-openvpn-service.name`, looks like--the `GNOME/properties` entry is the issue:
+
+```
+[VPN Connection]
+name=openvpn
+service=org.freedesktop.NetworkManager.openvpn
+program=/nix/store/ffvgfid1nvj937ps444596avargqwsag-NetworkManager-openvpn-gnome-0.9.8.4/libexec/nm-openvpn-service
+
+[GNOME]
+auth-dialog=/nix/store/ffvgfid1nvj937ps444596avargqwsag-NetworkManager-openvpn-gnome-0.9.8.4/libexec/nm-openvpn-auth-dialog
+properties=/nix/store/ffvgfid1nvj937ps444596avargqwsag-NetworkManager-openvpn-gnome-0.9.8.4/lib/NetworkManager/libnm-openvpn-properties
+supports-external-ui-mode=true
+```
+
+Without this patch, when you try to add a VPN connection in gnome-control-center, you get an empty list with "import from file" as the only option since no plugins can be found.  With this patch, I can add an OpenVPN connect and successfully connect.
+
+This seems to be related to #3539.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6829
+base-commit: 42ab5ea077f1a7b4ab2d36cc5007af69bb853000
