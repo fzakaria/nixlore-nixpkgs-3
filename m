@@ -1,15 +1,17 @@
-From: "KoviRobi" <KoviRobi@users.noreply.github.com>
+From: "joelmo" <joelmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rebuild fails due to initrd-kmod-blacklist-ubuntu
-Date: Mon, 16 Mar 2015 19:21:34 +0000
-Message-ID: <6628.c81883020@nixpkgs.nixlore.dev>
-In-Reply-To: <6628@nixpkgs.nixlore.dev>
-References: <6628@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] graph-tool: enable drawing and openmp for algorithms
+Date: Mon, 16 Mar 2015 19:41:03 +0000
+Message-ID: <6839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6628#issuecomment-81883020
-X-GitHub-Login: KoviRobi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6839
+X-GitHub-Login: joelmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the record, re-installing NixOS (from the current one, not a live cd) gave me lot of `Exec format error`s, so doing `nix-store --verify --check-contents --repair`, perhaps this is the problem here too.
+I also replaced lots of arguments using with pkgs;
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6839
+base-commit: 1099ea2d0d7a3e8b3460474614917eb7e4bcda1f
