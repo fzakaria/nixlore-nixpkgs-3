@@ -1,17 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "ashalkhakov" <ashalkhakov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghcjs: support for HaskellNG
-Date: Mon, 16 Mar 2015 13:54:19 +0000
-Message-ID: <6786.c81679798@nixpkgs.nixlore.dev>
-In-Reply-To: <6786@nixpkgs.nixlore.dev>
-References: <6786@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Bump to ATS-0.2.12
+Date: Mon, 16 Mar 2015 13:59:53 +0000
+Message-ID: <6831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6786#issuecomment-81679798
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6831
+X-GitHub-Login: ashalkhakov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cstrahan, could you please rebase this PR relative to the current `master` branch?
+Just a minor version bump.
 
-BTW, 7.10.1-rc3 is about to be merged. I'm testing it right now in d52c1d0.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6831
+base-commit: 1d9d0312546bd680834a1ec83974e10ac8ee60b0
