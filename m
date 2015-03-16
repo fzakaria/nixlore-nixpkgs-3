@@ -1,51 +1,66 @@
-From: "Charles Strahan" <charles.c.strahan@gmail.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hs-mesos: fix build
-Date: Sun, 15 Mar 2015 23:00:46 +0000
-Message-ID: <6824.patch.7e94f7943300@nixpkgs.nixlore.dev>
-In-Reply-To: <6824@nixpkgs.nixlore.dev>
-References: <6824@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] snort: 2.9.7.0 -> 2.9.7.2
+Date: Mon, 16 Mar 2015 00:11:24 +0000
+Message-ID: <6825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6824/commits/7e94f7943300cd292d0ad1f45406807b208a0e10
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6825
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mesos was propagating the wrong protobuf version, and the cabal file
-referenced some impure paths.
----
- pkgs/development/haskell-modules/configuration-common.nix | 6 ++++++
- pkgs/top-level/all-packages.nix                           | 2 +-
- 2 files changed, 7 insertions(+), 1 deletion(-)
+This includes a slight refactor.
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index cd77d8ef2df7..41dc6ef911f1 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -199,6 +199,12 @@ self: super: {
-   # https://github.com/mvoidex/hsdev/issues/11
-   hsdev = dontHaddock super.hsdev;
- 
-+  hs-mesos = overrideCabal super.hs-mesos (drv: {
-+    # Pass _only_ mesos; the correct protobuf is propagated.
-+    extraLibraries = [ pkgs.mesos ];
-+    preConfigure = "sed -i -e /extra-lib-dirs/d -e 's|, /usr/include, /usr/local/include/mesos||' hs-mesos.cabal";
-+  });
-+
-   # Upstream notified by e-mail.
-   permutation = dontCheck super.permutation;
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f813179e7df6..99134afdad32 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4449,7 +4449,7 @@ let
-   mesos = callPackage ../applications/networking/cluster/mesos {
-     sasl = cyrus_sasl;
-     inherit (pythonPackages) python boto setuptools distutils-cfg wrapPython;
--    pythonProtobuf = pythonPackages.protobuf;
-+    pythonProtobuf = pythonPackages.protobuf2_5;
-   };
- 
-   mesos-dns = callPackage ../servers/dns/mesos-dns { };
+2014-11-24 - Snort 2.9.7.2
+[*] New additions
+- Application Identification Preprocessor, when used in conjunction with
+  open app ID detector content, that will identify application protocol,
+  client, server, and web applications (including those using SSL) and
+  include the info in Snort alert data. In addition, a new rule option
+  keyword 'appid' that can be used to constrain Snort rules based on one
+  or more applications that are identified for the connection.
+  See README.appid for details.
+- A new protected_content rule option that is used to match against a content
+  that is hashed.  It can be used to obscure the full context of the rule from
+  the administrator.
+- Protocol Aware Flushing (PAF) improvements for SMTP, POP, and IMAP to
+  more accurately process different portions of email messages and file
+  attachments.
+- Added ability to test normalization behavior without modifying network traffic.
+  When configured using na_policy_mode:inline-test, statistics will be gathered
+  on packet normalizations that would have occurred, allowing less disruptive
+  testing of inline deployments.
+- The HTTP Inspection preprocessor now has the ability to decompress
+  DEFLATE and LZMA compressed flash content and DEFLATE compressed PDF
+  content from http responses when configured with the new decompress_swf
+  and decompress_pdf options. This enhancement can be used with existing rule
+  options that already match against decompressed equivalents.
+- Added improved XFF support to HttpInspect. It is now possible to specify custom
+  HTTP headers to use in place of 'X-Fowarded-For'. In situations where traffic may
+  contain multiple XFF-like headers, it is possible to specify which headers hold
+  precedence.
+- Added control socket command to dump packets.
+- The Stream5 preprocessor functionality is now split between the new Session and Stream preprocessors.
+- Added decoding capaiblity for Cisco FabricPath
+
+[*] Improvements
+- Update active response to allow for responses of 1500+ bytes that span
+  multiple TCP packets.
+- Check limits of multiple configurations to not exceed a maximum ID of 4095.
+- Updated the error output of byte_test, byte_jump, byte_extract to
+  including details on offending options for a given rule.
+- Update build and install scripts to install preprocessor and engine libraries
+  into user specified libdir.
+- Improved performance of IP Reputation preprocessor.
+- The control socket will now report success when reloading empty IP Reputation whitelists/blacklists.
+- All TCP normalizations can now be enabled individually. See README.normalize for details on using
+  the new options. For consistency with other options, the "urp" tcp normalization keyword now
+  enables the normalization instead of disabling it.
+- Lowered memory demand of Unicode -> ASCII mapping in HttpInspect.
+- Updated profiler output to remove duplicate results when using multiple configurations.
+- Improved performance of FTP reassembly.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6825
+base-commit: 79f368928908e8f6bd28ab1e94ae5fe45b762586
