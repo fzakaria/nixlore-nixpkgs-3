@@ -1,29 +1,25 @@
-From: "quamilek" <quamilek@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mysqlWorkbench failing to build
-Date: Mon, 16 Mar 2015 20:51:32 +0000
-Message-ID: <6579.c81929942@nixpkgs.nixlore.dev>
-In-Reply-To: <6579@nixpkgs.nixlore.dev>
-References: <6579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghcjs: support for HaskellNG
+Date: Mon, 16 Mar 2015 21:38:07 +0000
+Message-ID: <6786.c81953361@nixpkgs.nixlore.dev>
+In-Reply-To: <6786@nixpkgs.nixlore.dev>
+References: <6786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6579#issuecomment-81929942
-X-GitHub-Login: quamilek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6786#issuecomment-81953361
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a similar problem
+Well, crap.
+
+~~I just tried building ghcjs with  ghc 7.10.1-rc3, and the bundled Cabal either wasn't updated, or wasn't updated to a version late enough to include https://github.com/haskell/cabal/commit/3c0e6480d5057dd616457a0ac0458e60946c9849.~~
+
+Cabal is up to date... The only explanation I can come up with is that @ryantrinkle's patch is necessary:
 
 ```
-sqlide/recordset_text_storage.cpp:352:67:   required from here
-./sqlide/sqlide_generics.h:235:15: warning: unused parameter 'x' [-Wunused-parameter]
-make[3]: *** [recordset_text_storage.lo] Error 1
-make[3]: Leaving directory `/tmp/nix-build-mysql-workbench-5.2.47.drv-0/mysql-workbench-gpl-5.2.47-src/backend/wbpublic'
-make[2]: *** [all-recursive] Error 1
-make[2]: Leaving directory `/tmp/nix-build-mysql-workbench-5.2.47.drv-0/mysql-workbench-gpl-5.2.47-src/backend'
-make[1]: *** [all-recursive] Error 1
-make[1]: Leaving directory `/tmp/nix-build-mysql-workbench-5.2.47.drv-0/mysql-workbench-gpl-5.2.47-src'
-make: *** [all] Error 2
-builder for ‘/nix/store/cfa6h117dc595r49l4wfp81zp5msfnky-mysql-workbench-5.2.47.drv’ failed with exit code 2
-error: build of ‘/nix/store/cfa6h117dc595r49l4wfp81zp5msfnky-mysql-workbench-5.2.47.drv’ failed
+sed -i 's/HcPkg.useSingleFileDb = .*/HcPkg.useSingleFileDb = False/' libraries/Cabal/Cabal/Distribution/Simple/GHCJS.hs
 ```
+
+I'll rebuild everything with that and see if it works out.
