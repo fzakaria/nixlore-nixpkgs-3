@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "linquize" <linquize@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Users can't run "nix-collect-garbage -d" any more
-Date: Mon, 16 Mar 2015 14:08:44 +0000
-Message-ID: <6244.reopened.1426514924@nixpkgs.nixlore.dev>
-In-Reply-To: <6244@nixpkgs.nixlore.dev>
-References: <6244@nixpkgs.nixlore.dev>
+Subject: Re: clang 3.5 linker failed
+Date: Mon, 16 Mar 2015 15:38:48 +0000
+Message-ID: <6449.c81746644@nixpkgs.nixlore.dev>
+In-Reply-To: <6449@nixpkgs.nixlore.dev>
+References: <6449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6244
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6449#issuecomment-81746644
+X-GitHub-Login: linquize
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Now, `hello.c` can compile and link. Thanks.
