@@ -1,15 +1,15 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] New packages: Prometheus monitoring system
-Date: Sun, 15 Mar 2015 23:57:20 +0000
-Message-ID: <6408.c81305189@nixpkgs.nixlore.dev>
-In-Reply-To: <6408@nixpkgs.nixlore.dev>
-References: <6408@nixpkgs.nixlore.dev>
+Subject: Re: Users can't run "nix-collect-garbage -d" any more
+Date: Mon, 16 Mar 2015 14:08:44 +0000
+Message-ID: <6244.reopened.1426514924@nixpkgs.nixlore.dev>
+In-Reply-To: <6244@nixpkgs.nixlore.dev>
+References: <6244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6408#issuecomment-81305189
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6244
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I should be able to get this switched over to using buildGoPackage soon, just haven't had time to get back to it.
+Reopened.
