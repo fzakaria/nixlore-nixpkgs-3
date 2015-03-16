@@ -1,78 +1,37 @@
 From: "Bence Fabian" <begnoc@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] Add alsa-firmware package
-Date: Mon, 16 Mar 2015 16:50:59 +0000
-Message-ID: <6835.patch.90b083d3871f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] remove /usr prefix in postInstall
+Date: Mon, 16 Mar 2015 16:51:00 +0000
+Message-ID: <6835.patch.66e5b36378ad@nixpkgs.nixlore.dev>
 In-Reply-To: <6835@nixpkgs.nixlore.dev>
 References: <6835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6835/commits/90b083d3871f3552c06fa8d9ad821da6dbc930fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6835/commits/66e5b36378ad2e2abc1e79b90d7f238f92981591
 X-GitHub-Login: bencef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../linux/alsa-firmware/default.nix           | 39 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/os-specific/linux/alsa-firmware/default.nix
+ pkgs/os-specific/linux/alsa-firmware/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/alsa-firmware/default.nix b/pkgs/os-specific/linux/alsa-firmware/default.nix
-new file mode 100644
-index 000000000000..f1d73ac245a4
---- /dev/null
+index f1d73ac245a4..9802992434ec 100644
+--- a/pkgs/os-specific/linux/alsa-firmware/default.nix
 +++ b/pkgs/os-specific/linux/alsa-firmware/default.nix
-@@ -0,0 +1,39 @@
-+{stdenv, fetchurl}:
-+
-+stdenv.mkDerivation rec {
-+  name = "alsa-firmware-1.0.29";
-+
-+  src = fetchurl {
-+    urls = [
-+      "ftp://ftp.alsa-project.org/pub/firmware/${name}.tar.bz2"
-+      "http://alsa.cybermirror.org/firmware/${name}.tar.bz2"
-+    ];
-+    sha256 = "0gfcyj5anckjn030wcxx5v2xk2s219nyf99s9m833275b5wz2piw";
-+  };
-+
-+  configureFlags = ''
-+    --with-hotplug-dir=$(out)/lib/firmware
-+  '';
-+
-+  installFlags = ''
-+    DESTDIR=$(out)
-+  '';
-+
-+  postInstall = ''
-+    # These are lifted from the Arch PKGBUILD
-+    # remove files which conflicts with linux-firmware
-+    rm -rf $out/usr/lib/firmware/{ct{efx,speq}.bin,ess,korg,sb16,yamaha}
-+    # remove broken symlinks (broken upstream)
-+    rm -rf $out/usr/lib/firmware/turtlebeach
-+    # remove empty dir
-+    rm -rf $out/usr/bin
-+  '';
-+
-+  meta = {
-+    homepage = http://www.alsa-project.org/main/index.php/Main_Page;
-+    longDescription = "
-+      Soundcard firmwares from the alsa project.
-+    ";
-+    license = stdenv.lib.licenses.gpl2Plus;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index abb065689a68..9ea536d99503 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8545,6 +8545,8 @@ let
+@@ -22,11 +22,11 @@ stdenv.mkDerivation rec {
+   postInstall = ''
+     # These are lifted from the Arch PKGBUILD
+     # remove files which conflicts with linux-firmware
+-    rm -rf $out/usr/lib/firmware/{ct{efx,speq}.bin,ess,korg,sb16,yamaha}
++    rm -rf $out/lib/firmware/{ct{efx,speq}.bin,ess,korg,sb16,yamaha}
+     # remove broken symlinks (broken upstream)
+-    rm -rf $out/usr/lib/firmware/turtlebeach
++    rm -rf $out/lib/firmware/turtlebeach
+     # remove empty dir
+-    rm -rf $out/usr/bin
++    rm -rf $out/bin
+   '';
  
-   alienfx = callPackage ../os-specific/linux/alienfx { };
- 
-+  alsaFirmware = callPackage ../os-specific/linux/alsa-firmware { };
-+
-   alsaLib = callPackage ../os-specific/linux/alsa-lib { };
- 
-   alsaPlugins = callPackage ../os-specific/linux/alsa-plugins {
+   meta = {
