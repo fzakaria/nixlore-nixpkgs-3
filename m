@@ -1,33 +1,15 @@
-From: "Bence Fabian" <begnoc@gmail.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] remove DESTDIR and don't strip
-Date: Mon, 16 Mar 2015 16:51:01 +0000
-Message-ID: <6835.patch.ba6aee260ebc@nixpkgs.nixlore.dev>
-In-Reply-To: <6835@nixpkgs.nixlore.dev>
-References: <6835@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] add mutt-kz: a fork of mutt with sidebar and notmuch support.
+Date: Mon, 16 Mar 2015 16:53:22 +0000
+Message-ID: <6836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6835/commits/ba6aee260ebcc93c27d050f1afde49b8b02850d9
-X-GitHub-Login: bencef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6836
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/alsa-firmware/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/alsa-firmware/default.nix b/pkgs/os-specific/linux/alsa-firmware/default.nix
-index 9802992434ec..d636e55f3379 100644
---- a/pkgs/os-specific/linux/alsa-firmware/default.nix
-+++ b/pkgs/os-specific/linux/alsa-firmware/default.nix
-@@ -15,9 +15,7 @@ stdenv.mkDerivation rec {
-     --with-hotplug-dir=$(out)/lib/firmware
-   '';
- 
--  installFlags = ''
--    DESTDIR=$(out)
--  '';
-+  dontStrip = true;
- 
-   postInstall = ''
-     # These are lifted from the Arch PKGBUILD
+GitHub: https://github.com/NixOS/nixpkgs/pull/6836
+base-commit: 82ee506f43eb641bdca2a68ad1fa1bcc23d93ded
