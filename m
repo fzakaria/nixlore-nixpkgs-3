@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Electrum 2.0.2
-Date: Mon, 16 Mar 2015 11:04:23 +0000
-Message-ID: <6789.c81581627@nixpkgs.nixlore.dev>
-In-Reply-To: <6789@nixpkgs.nixlore.dev>
-References: <6789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hs-mesos: fix build
+Date: Mon, 16 Mar 2015 11:10:24 +0000
+Message-ID: <6824.merged.1426504224@nixpkgs.nixlore.dev>
+In-Reply-To: <6824@nixpkgs.nixlore.dev>
+References: <6824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6789#issuecomment-81581627
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6824
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Electrum 2.0.3 has been released.
+Merged into master as 3f41103aaf61f202cfea7867fcce0ab7c1cc4b8b.
