@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: happy-1.19.5 test suite fails for me on Fedora 21
-Date: Mon, 16 Mar 2015 20:18:06 +0000
-Message-ID: <6687.c81915274@nixpkgs.nixlore.dev>
-In-Reply-To: <6687@nixpkgs.nixlore.dev>
-References: <6687@nixpkgs.nixlore.dev>
+Subject: Re: nix-env -u fails due to haskell-mtl
+Date: Mon, 16 Mar 2015 20:20:13 +0000
+Message-ID: <6840.c81916398@nixpkgs.nixlore.dev>
+In-Reply-To: <6840@nixpkgs.nixlore.dev>
+References: <6840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6687#issuecomment-81915274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6840#issuecomment-81916398
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Then `build-chroot-dirs` is a crucial option. On NixOS it is generated reasonably, but on other distros I guess one has to do it in some other way. Having `/bin/sh=...` well defined in there is important IIRC (including the whole closure).
+The failure is in the building stage, before considering any environment issues (thus independent of that). I confirm the problem persists even on recent master (channel is a few weeks behind, currently). /cc @peti.
