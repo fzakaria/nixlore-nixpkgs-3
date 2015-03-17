@@ -1,15 +1,15 @@
-From: "yiding" <yiding@users.noreply.github.com>
+From: "giogadi" <giogadi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gettext fails to build on osx 10.10 during stdenv-darwin-boot-*
-Date: Tue, 17 Mar 2015 22:54:59 +0000
-Message-ID: <6596.c82632237@nixpkgs.nixlore.dev>
-In-Reply-To: <6596@nixpkgs.nixlore.dev>
-References: <6596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add Darwin case for java.swt
+Date: Tue, 17 Mar 2015 23:23:57 +0000
+Message-ID: <6815.c82637670@nixpkgs.nixlore.dev>
+In-Reply-To: <6815@nixpkgs.nixlore.dev>
+References: <6815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6596#issuecomment-82632237
-X-GitHub-Login: yiding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6815#issuecomment-82637670
+X-GitHub-Login: giogadi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems fine now.
+Thanks for the advice, @lethalman. That's certainly much cleaner!
