@@ -1,15 +1,18 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "ardumont" <ardumont@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-env -u fails due to haskell-mtl
-Date: Tue, 17 Mar 2015 13:43:22 +0000
-Message-ID: <6840.c82357952@nixpkgs.nixlore.dev>
-In-Reply-To: <6840@nixpkgs.nixlore.dev>
-References: <6840@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update putty derivation
+Date: Tue, 17 Mar 2015 13:52:31 +0000
+Message-ID: <6850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6840#issuecomment-82357952
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6850
+X-GitHub-Login: ardumont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We do that in Haskell NG. :smiley:
+- Use source code tarball instead of svn.
+- Add meta information on package.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6850
+base-commit: 2ed90cd27fa9059d783889bc05617b11b3ca6498
