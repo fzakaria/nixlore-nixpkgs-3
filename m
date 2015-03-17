@@ -1,15 +1,17 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "ragnard" <ragnard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Remove unnecessary uses of static ids
-Date: Tue, 17 Mar 2015 16:38:53 +0000
-Message-ID: <6843.c82460535@nixpkgs.nixlore.dev>
-In-Reply-To: <6843@nixpkgs.nixlore.dev>
-References: <6843@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apache-kafka: Update apache kafka to version 0.8.2.1
+Date: Tue, 17 Mar 2015 16:39:22 +0000
+Message-ID: <6851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6843#issuecomment-82460535
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6851
+X-GitHub-Login: ragnard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, the name/uid mapping is forgotten when you run nixos-rebuild after removing it from the configuration. So there is a possibility that another user name might re-use the uid.
+Also use scala version  recommended in Kafka docs (2.10).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6851
+base-commit: 626c7d8812c250d91200d25eb8c2547b07a92925
