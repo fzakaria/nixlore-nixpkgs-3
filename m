@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: 7.40.0 -> 7.41.0
-Date: Tue, 17 Mar 2015 12:36:17 +0000
-Message-ID: <6849.closed.1426595777@nixpkgs.nixlore.dev>
-In-Reply-To: <6849@nixpkgs.nixlore.dev>
-References: <6849@nixpkgs.nixlore.dev>
+Subject: Re: nix-env -u fails due to haskell-mtl
+Date: Tue, 17 Mar 2015 13:43:22 +0000
+Message-ID: <6840.c82357952@nixpkgs.nixlore.dev>
+In-Reply-To: <6840@nixpkgs.nixlore.dev>
+References: <6840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6849
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6840#issuecomment-82357952
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+We do that in Haskell NG. :smiley:
