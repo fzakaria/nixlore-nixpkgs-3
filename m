@@ -1,24 +1,19 @@
-From: "mdallali" <mdallali@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Adapt the Amazon CloudWatch Monitoring Scripts for Linux to NixOS
-Date: Tue, 17 Mar 2015 10:00:39 +0000
-Message-ID: <6848@nixpkgs.nixlore.dev>
+Subject: Re: Remove unnecessary uses of static ids
+Date: Tue, 17 Mar 2015 10:05:26 +0000
+Message-ID: <6843.c82254784@nixpkgs.nixlore.dev>
+In-Reply-To: <6843@nixpkgs.nixlore.dev>
+References: <6843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6848
-X-GitHub-Login: mdallali
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6843#issuecomment-82254784
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-AWS have created some scripts that allow us to push some unavailable-to-CloudWatch custom linux metrics.
+I am in favor or removing unnecessary ids.
 
-AWS only shares how this can be done in some Linux ditributions and does not include NixOS.
+At the same time, I don't believe that we should have an issue for that subject. That kind of house-keeping is a continuous effort; it's not a one-time task that someone does and then it can be closed.
 
-The documentation about this can be found here : http://docs.aws.amazon.com/AmazonCloudWatch/latest/DeveloperGuide/mon-scripts-perl.html
-
-I have been trying to follow some of the cases described in the link above but ran into some issues installing the needed perl dependencies.
-
-It would be awesome if we can add NixOS to the list of OS that allow us to use this feature.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/6848
+Just my 2 cents.
