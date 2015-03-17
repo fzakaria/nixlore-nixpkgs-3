@@ -1,32 +1,21 @@
-From: "Bence Fabian" <begnoc@gmail.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mplayer: Remove --enable-jack
-Date: Tue, 17 Mar 2015 20:20:45 +0000
-Message-ID: <6863.patch.2aa9da5a063f@nixpkgs.nixlore.dev>
-In-Reply-To: <6863@nixpkgs.nixlore.dev>
-References: <6863@nixpkgs.nixlore.dev>
+Subject: Re: Linux 3.19.1 CVE
+Date: Tue, 17 Mar 2015 20:34:19 +0000
+Message-ID: <6847.c82585821@nixpkgs.nixlore.dev>
+In-Reply-To: <6847@nixpkgs.nixlore.dev>
+References: <6847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6863/commits/2aa9da5a063ff25dd4f0e82d4761d24234b16628
-X-GitHub-Login: bencef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6847#issuecomment-82585821
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If provided then configure won't use the pkgconfig of jack.
----
- pkgs/applications/video/mplayer/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Patch for CVE-2015-1420, not yet upstream (from Sasha Levin):
 
-diff --git a/pkgs/applications/video/mplayer/default.nix b/pkgs/applications/video/mplayer/default.nix
-index 86e5d9cb9eb0..ac106431240d 100644
---- a/pkgs/applications/video/mplayer/default.nix
-+++ b/pkgs/applications/video/mplayer/default.nix
-@@ -154,7 +154,7 @@ stdenv.mkDerivation rec {
-       ${if speexSupport then "--enable-speex" else "--disable-speex"}
-       ${if theoraSupport then "--enable-theora" else "--disable-theora"}
-       ${if x264Support then "--enable-x264 --disable-x264-lavc" else "--disable-x264 --enable-x264-lavc"}
--      ${if jackaudioSupport then "--enable-jack" else "--disable-jack"}
-+      ${if jackaudioSupport then "" else "--disable-jack"}
-       ${if pulseSupport then "--enable-pulse" else "--disable-pulse"}
-       ${optionalString (useUnfreeCodecs && codecs != null) "--codecsdir=${codecs}"}
-       ${optionalString (stdenv.isi686 || stdenv.isx86_64) "--enable-runtime-cpudetection"}
+http://marc.info/?l=linux-kernel&m=142247707318982&w=2
+
+Patch for CVE-2015-1593, upstream in 3.19.1, 3.14.35, 3.18.9, and 3.19.1 (I think this one's fine):
+
+torvalds/linux@4e7c22d447bb6d7e37bfe39ff658486ae78e8d77
