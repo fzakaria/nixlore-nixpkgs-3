@@ -1,17 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "yvesf" <yvesf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages: point to latests longterm kernel 3.18
-Date: Tue, 17 Mar 2015 18:16:43 +0000
-Message-ID: <6858.c82507673@nixpkgs.nixlore.dev>
-In-Reply-To: <6858@nixpkgs.nixlore.dev>
-References: <6858@nixpkgs.nixlore.dev>
+Subject: my-env sets TZ variable to "" even if it was not set to any value before
+Date: Tue, 17 Mar 2015 18:34:13 +0000
+Message-ID: <6859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6858#issuecomment-82507673
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6859
+X-GitHub-Login: yvesf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-+1, unless there are lasting btrfs problems with it, as suggested in d9ce51d8f73 :-)
+In file nixpkgs/pkgs/misc/my-env/loadenv.sh  `"$TZ"` should be only set if it was set before. 
 
-Hmm, to be maintained by [Sasha Levin](https://www.kernel.org/category/releases.html).
+Setting TZ to `""` is different from not setting it at all.
+
+``` bash
+[ -n "$OLDTZ" ] && export TZ="$OLDTZ"
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/6859
