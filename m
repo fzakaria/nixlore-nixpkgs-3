@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "gridaphobe" <gridaphobe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] p2pvc: new package
-Date: Tue, 17 Mar 2015 20:45:23 +0000
-Message-ID: <6862.c82591977@nixpkgs.nixlore.dev>
-In-Reply-To: <6862@nixpkgs.nixlore.dev>
-References: <6862@nixpkgs.nixlore.dev>
+Subject: Re: cmake does not build libraries with fully-specified install name (Darwin)
+Date: Tue, 17 Mar 2015 20:50:15 +0000
+Message-ID: <6821.c82594805@nixpkgs.nixlore.dev>
+In-Reply-To: <6821@nixpkgs.nixlore.dev>
+References: <6821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6862#issuecomment-82591977
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6821#issuecomment-82594805
+X-GitHub-Login: gridaphobe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whyh did you close it?
+@copumpkin any thoughts? I don't know much about cmake our how we deal with it.
