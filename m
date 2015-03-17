@@ -1,45 +1,17 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] luajit: declare lua in propagatedBuildInputs, remove from osrm-backend's buildInputs
-Date: Tue, 17 Mar 2015 22:18:40 +0000
-Message-ID: <6867.patch.5a45003800d0@nixpkgs.nixlore.dev>
-In-Reply-To: <6867@nixpkgs.nixlore.dev>
-References: <6867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add packages for a number of fonts.
+Date: Tue, 17 Mar 2015 22:31:29 +0000
+Message-ID: <6793.c82625458@nixpkgs.nixlore.dev>
+In-Reply-To: <6793@nixpkgs.nixlore.dev>
+References: <6793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6867/commits/5a45003800d0aa9a2546ae0f3658eef1f1ceeccd
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6793#issuecomment-82625458
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/luabind/default.nix | 2 ++
- pkgs/servers/osrm-backend/default.nix          | 2 +-
- 2 files changed, 3 insertions(+), 1 deletion(-)
+Agreed about having either all fonts under the fonts attribute or none. For this I have no preference one way or another, I mainly liked having fonts somewhat more easily discoverable.
 
-diff --git a/pkgs/development/libraries/luabind/default.nix b/pkgs/development/libraries/luabind/default.nix
-index 5afbb71ab65b..edb914123e17 100644
---- a/pkgs/development/libraries/luabind/default.nix
-+++ b/pkgs/development/libraries/luabind/default.nix
-@@ -12,6 +12,8 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ boost-build lua boost ];
- 
-+  propagatedBuildInputs = [ lua ];
-+
-   buildPhase = "LUA_PATH=${lua} bjam release";
- 
-   installPhase = "LUA_PATH=${lua} bjam --prefix=$out release install";
-diff --git a/pkgs/servers/osrm-backend/default.nix b/pkgs/servers/osrm-backend/default.nix
-index 8e33d6e30b99..37d3650f6833 100644
---- a/pkgs/servers/osrm-backend/default.nix
-+++ b/pkgs/servers/osrm-backend/default.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
-     })
-   ];
- 
--  buildInputs = [ cmake luabind luabind.lua libosmpbf stxxl tbb boost expat protobuf bzip2 zlib ];
-+  buildInputs = [ cmake luabind libosmpbf stxxl tbb boost expat protobuf bzip2 zlib ];
- 
-   postInstall = "mkdir -p $out/share/osrm-backend && cp -r ../profiles $out/share/osrm-backend/profiles";
- 
+An additional complication about the fonts config is that you may or may not want to have a particular configuration enabled. For example, if you already have the Microsoft core fonts installed then you may not want to have "Comic Relief" install itself as an alias for "Comic Sans". The way, for example, Debian solves this is to have the font package install its configuration file into `/etc/fonts/conf.avail/` and symlink to it from `/etc/fonts/conf.d/`. If you then don't want a particular configuration enabled you remove the corresponding symlink from `/etc/fonts/conf.d/`.
