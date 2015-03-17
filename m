@@ -1,43 +1,17 @@
-From: =?utf-8?q?Ragnar_Dahl=C3=A9n?= <r.dahlen@gmail.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apache-kafka: Update apache kafka to version 0.8.2.1
-Date: Tue, 17 Mar 2015 16:39:23 +0000
-Message-ID: <6851.patch.3dd03330d1e1@nixpkgs.nixlore.dev>
-In-Reply-To: <6851@nixpkgs.nixlore.dev>
-References: <6851@nixpkgs.nixlore.dev>
+Subject: Re: Remove unnecessary uses of static ids
+Date: Tue, 17 Mar 2015 16:46:44 +0000
+Message-ID: <6843.c82470039@nixpkgs.nixlore.dev>
+In-Reply-To: <6843@nixpkgs.nixlore.dev>
+References: <6843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6851/commits/3dd03330d1e19c7870b10d37941164aebb37e82e
-X-GitHub-Login: ragnard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6843#issuecomment-82470039
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also use scala version  recommended in Kafka docs (2.10).
----
- pkgs/servers/apache-kafka/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Then the problem is not only if you move data between systems.
 
-diff --git a/pkgs/servers/apache-kafka/default.nix b/pkgs/servers/apache-kafka/default.nix
-index b1f732a451f8..f3d0a43c4cff 100755
---- a/pkgs/servers/apache-kafka/default.nix
-+++ b/pkgs/servers/apache-kafka/default.nix
-@@ -1,8 +1,8 @@
- { stdenv, fetchurl, jre, makeWrapper, bash }:
- 
- let
--  kafkaVersion = "0.8.1.1";
--  scalaVersion = "2.8.0";
-+  kafkaVersion = "0.8.2.1";
-+  scalaVersion = "2.10";
- 
- in
- 
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "mirror://apache/kafka/${kafkaVersion}/kafka_${version}.tgz";
--    sha256 = "1bya4qs0ccrqibmdivgdxcsyiay4c3vywddrkci1dz9v3ymrqby9";
-+    sha256 = "1klri23fjxbzv7rmi05vcqqfpy7dzi1spn2084y1dxsi1ypfkvc9";
-   };
- 
-   buildInputs = [ jre makeWrapper bash ];
+Since usernames may get reassigned new `uids`, and since removing a service from `configuration.nix` does not remove any potential on-disk data that the service wrote, then using dynamically-assigned `uids` may cause permission denied errors as long as a service writes _any_ data to disk (even if that data never gets copied to another system).
