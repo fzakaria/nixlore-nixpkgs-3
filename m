@@ -1,17 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix TigerVNC
-Date: Tue, 17 Mar 2015 17:57:34 +0000
-Message-ID: <6852.c82498559@nixpkgs.nixlore.dev>
-In-Reply-To: <6852@nixpkgs.nixlore.dev>
-References: <6852@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages: point to latests longterm kernel 3.18
+Date: Tue, 17 Mar 2015 18:01:59 +0000
+Message-ID: <6858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6852#issuecomment-82498559
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6858
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's possible to parse full version from the name by `(builtins.parseDrvName xorg.xorgserver.name).version` and then extract the major version from that (perhaps during build-time). The server major version doesn't change too often, but I wouldn't guess it should break tigervnc - it still built fine http://hydra.nixos.org/build/20097707#tabs-summary.
+http://www.linux.com/news/software/linux-kernel/815939-linux-kernel-3189-is-now-an-lts-long-term-support-release
 
-/cc maintainer @viric.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6858
+base-commit: 6a230188c65b8b7b0a3bb3303e027a862d93a161
