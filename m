@@ -1,15 +1,17 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update putty derivation
-Date: Tue, 17 Mar 2015 18:03:39 +0000
-Message-ID: <6850.c82501948@nixpkgs.nixlore.dev>
-In-Reply-To: <6850@nixpkgs.nixlore.dev>
-References: <6850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages: point to latests longterm kernel 3.18
+Date: Tue, 17 Mar 2015 18:16:43 +0000
+Message-ID: <6858.c82507673@nixpkgs.nixlore.dev>
+In-Reply-To: <6858@nixpkgs.nixlore.dev>
+References: <6858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6850#issuecomment-82501948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6858#issuecomment-82507673
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, _if_ the code needs to change configure.ac as it does currently, it will need autotools to regenerate stuff from it :-) I just don't know why the changes were there etc. (and whether you/someone want to spend more time with this expression).
++1, unless there are lasting btrfs problems with it, as suggested in d9ce51d8f73 :-)
+
+Hmm, to be maintained by [Sasha Levin](https://www.kernel.org/category/releases.html).
