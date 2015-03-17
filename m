@@ -1,15 +1,17 @@
-From: "KoviRobi" <KoviRobi@users.noreply.github.com>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rebuild fails due to initrd-kmod-blacklist-ubuntu
-Date: Tue, 17 Mar 2015 00:23:53 +0000
-Message-ID: <6628.closed.1426551833@nixpkgs.nixlore.dev>
-In-Reply-To: <6628@nixpkgs.nixlore.dev>
-References: <6628@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] logrotate: 3.8.7 -> 3.8.9
+Date: Tue, 17 Mar 2015 00:30:00 +0000
+Message-ID: <6845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6628
-X-GitHub-Login: KoviRobi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6845
+X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Cc maintainer: @viric
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6845
+base-commit: ca6cf1a79d6627c2a4d5e150eea813949cca5fc6
