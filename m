@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graph-tool: enable drawing and openmp for algorithms
-Date: Tue, 17 Mar 2015 11:00:46 +0000
-Message-ID: <6839.c82277067@nixpkgs.nixlore.dev>
-In-Reply-To: <6839@nixpkgs.nixlore.dev>
-References: <6839@nixpkgs.nixlore.dev>
+Subject: Re: mysqlWorkbench failing to build
+Date: Tue, 17 Mar 2015 11:03:07 +0000
+Message-ID: <6579.c82279748@nixpkgs.nixlore.dev>
+In-Reply-To: <6579@nixpkgs.nixlore.dev>
+References: <6579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6839#issuecomment-82277067
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6579#issuecomment-82279748
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For people reading the expression it's nice to see where the various symbols come from. Having `with pkgs;` at the top defeats that. Also, users of the expressions might want to override a single dependency, say, to pass a different version than the one used by default. This is much harder to do if the function doesn't take it's dependencies individually.
+The above logs are useless, they don't show the actual error. Please look for lines with `error:`. I'm not able to reproduce this problem with git master. What's your nixpkgs commit and on which arch are you building it?
