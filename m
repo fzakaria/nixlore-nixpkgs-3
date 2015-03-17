@@ -1,22 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "gridaphobe" <gridaphobe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cmake does not build libraries with fully-specified install name (Darwin)
-Date: Tue, 17 Mar 2015 20:58:22 +0000
-Message-ID: <6821.c82597709@nixpkgs.nixlore.dev>
-In-Reply-To: <6821@nixpkgs.nixlore.dev>
-References: <6821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tlsdate doesn't build on x86_64-darwin
+Date: Tue, 17 Mar 2015 21:06:56 +0000
+Message-ID: <6600.c82601126@nixpkgs.nixlore.dev>
+In-Reply-To: <6600@nixpkgs.nixlore.dev>
+References: <6600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6821#issuecomment-82597709
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6600#issuecomment-82601126
+X-GitHub-Login: gridaphobe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't either :( it's mostly voodoo to me
-
-> On Mar 17, 2015, at 16:50, Eric Seidel notifications@github.com wrote:
-> 
-> @copumpkin any thoughts? I don't know much about cmake our how we deal with it.
-> 
-> —
-> Reply to this email directly or view it on GitHub.
+According to http://stackoverflow.com/questions/5167269/clock-gettime-alternative-in-mac-os-x, darwin doesn't provide `clock_gettime`, though there appear to be workarounds we could use if someone needs `tlsdate` on darwin.
