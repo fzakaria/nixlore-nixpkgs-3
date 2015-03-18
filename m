@@ -1,15 +1,15 @@
-From: "hmuehlhans" <hmuehlhans@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] p2pvc: new package
-Date: Wed, 18 Mar 2015 09:47:57 +0000
-Message-ID: <6862.c82855906@nixpkgs.nixlore.dev>
-In-Reply-To: <6862@nixpkgs.nixlore.dev>
-References: <6862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidiabl: fix builds for other kernel versions than current
+Date: Wed, 18 Mar 2015 09:49:01 +0000
+Message-ID: <6869.c82856257@nixpkgs.nixlore.dev>
+In-Reply-To: <6869@nixpkgs.nixlore.dev>
+References: <6869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6862#issuecomment-82855906
-X-GitHub-Login: hmuehlhans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6869#issuecomment-82856257
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thank you very much lethalman
+:-D
