@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell hosc
-Date: Wed, 18 Mar 2015 10:12:38 +0000
-Message-ID: <6864.c82870901@nixpkgs.nixlore.dev>
-In-Reply-To: <6864@nixpkgs.nixlore.dev>
-References: <6864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mplayer: add (optionally) jack to NIX_LDFLAGS
+Date: Wed, 18 Mar 2015 10:15:37 +0000
+Message-ID: <6863.c82874175@nixpkgs.nixlore.dev>
+In-Reply-To: <6863@nixpkgs.nixlore.dev>
+References: <6863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6864#issuecomment-82870901
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6863#issuecomment-82874175
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The overrides from `pkgs/top-level/haskell-packages.nix` apply only to the old package set. Haskell NG's configuration lives in `pkgs/development/haskell-modules/configuration-*`, and those files lacked the necessary overrides, indeed.
+jack2 provides a pkgconfig file and there's -ljack already there. Can you please paste the error you get when building with jackaudioSupport?
