@@ -1,17 +1,30 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "Yorick van Pelt" <yorickvanpelt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nvidiabl: fix builds for other kernel versions than current
-Date: Wed, 18 Mar 2015 01:21:43 +0000
-Message-ID: <6869@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nvidiabl: fix builds for other kernel versions than current
+Date: Wed, 18 Mar 2015 01:21:44 +0000
+Message-ID: <6869.patch.4f1e48ab4b51@nixpkgs.nixlore.dev>
+In-Reply-To: <6869@nixpkgs.nixlore.dev>
+References: <6869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6869/commits/4f1e48ab4b51a12d0ff00c0317e60ac28f94a11b
 X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The makefile for this package uses `uname -r` internally, so it won't compile for any other kernel than the currently running one. This PR should fix that using another makeflag.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/6869
-base-commit: fd60b5f496ae7fcfe1c7dc1e9aa107e7dab914d7
+ pkgs/os-specific/linux/nvidiabl/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/os-specific/linux/nvidiabl/default.nix b/pkgs/os-specific/linux/nvidiabl/default.nix
+index 6260134bf111..a5a43926e045 100644
+--- a/pkgs/os-specific/linux/nvidiabl/default.nix
++++ b/pkgs/os-specific/linux/nvidiabl/default.nix
+@@ -15,6 +15,7 @@ stdenv.mkDerivation {
+   makeFlags = [
+     "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+     "DESTDIR=$(out)"
++    "KVER=${kernel.modDirVersion}"
+   ];
+ 
+   meta = {
