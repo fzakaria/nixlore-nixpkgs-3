@@ -1,30 +1,15 @@
-From: "Yorick van Pelt" <yorickvanpelt@gmail.com>
+From: "mbbx6spp" <mbbx6spp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nvidiabl: fix builds for other kernel versions than current
-Date: Wed, 18 Mar 2015 01:21:44 +0000
-Message-ID: <6869.patch.4f1e48ab4b51@nixpkgs.nixlore.dev>
-In-Reply-To: <6869@nixpkgs.nixlore.dev>
-References: <6869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update oraclejdk8 package to use patch 40 (latest)
+Date: Wed, 18 Mar 2015 01:35:32 +0000
+Message-ID: <6778.c82671355@nixpkgs.nixlore.dev>
+In-Reply-To: <6778@nixpkgs.nixlore.dev>
+References: <6778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6869/commits/4f1e48ab4b51a12d0ff00c0317e60ac28f94a11b
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6778#issuecomment-82671355
+X-GitHub-Login: mbbx6spp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/nvidiabl/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/os-specific/linux/nvidiabl/default.nix b/pkgs/os-specific/linux/nvidiabl/default.nix
-index 6260134bf111..a5a43926e045 100644
---- a/pkgs/os-specific/linux/nvidiabl/default.nix
-+++ b/pkgs/os-specific/linux/nvidiabl/default.nix
-@@ -15,6 +15,7 @@ stdenv.mkDerivation {
-   makeFlags = [
-     "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-     "DESTDIR=$(out)"
-+    "KVER=${kernel.modDirVersion}"
-   ];
- 
-   meta = {
+Thanks for clarifying and showing how to validate. I found the source of my confusion. I had been broken on the previous commit to the one on master now and didn't realize it had already been fixed so when I tested my change I thought I should submit. Cheers! :)
