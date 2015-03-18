@@ -1,15 +1,15 @@
 From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] panamax: update, fix module
-Date: Wed, 18 Mar 2015 19:26:38 +0000
-Message-ID: <6873.c83129925@nixpkgs.nixlore.dev>
-In-Reply-To: <6873@nixpkgs.nixlore.dev>
-References: <6873@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rippled: update to 0.27.3-sp2
+Date: Wed, 18 Mar 2015 19:31:19 +0000
+Message-ID: <6881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6873#issuecomment-83129925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6881
 X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matejc check if you see anything fishy here, or i'm going to merge this.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6881
+base-commit: 2bc6af3efccec7ff6087bea7c7b1754c5d2c7393
