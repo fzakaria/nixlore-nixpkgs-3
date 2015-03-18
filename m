@@ -1,15 +1,15 @@
 From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add chef-dk
-Date: Wed, 18 Mar 2015 13:17:55 +0000
-Message-ID: <6621.merged.1426684675@nixpkgs.nixlore.dev>
-In-Reply-To: <6621@nixpkgs.nixlore.dev>
-References: <6621@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] panamax: update, fix module
+Date: Wed, 18 Mar 2015 13:23:58 +0000
+Message-ID: <6873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6873
 X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 506cbf05a9460ae452c29ebd1324eeae04082a2e.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6873
+base-commit: 506cbf05a9460ae452c29ebd1324eeae04082a2e
