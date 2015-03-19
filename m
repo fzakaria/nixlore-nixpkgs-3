@@ -1,15 +1,17 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openssl: security update
-Date: Thu, 19 Mar 2015 19:33:58 +0000
-Message-ID: <6903.c83733134@nixpkgs.nixlore.dev>
+Date: Thu, 19 Mar 2015 19:37:00 +0000
+Message-ID: <6903.c83734654@nixpkgs.nixlore.dev>
 In-Reply-To: <6903@nixpkgs.nixlore.dev>
 References: <6903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6903#issuecomment-83733134
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6903#issuecomment-83734654
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see your version does keep the cert-file patch for 1.0.1j, however I really don't think we should keep old versions of OpenSSL around (see https://github.com/NixOS/nixpkgs/commit/af3c4a2744bf1b9adc1c2ff56fe7f8266ddb4192).
+I was a little surprised to see the vulnerable version in there, but I didn't want to step in to fix bitcoin, so I didn't want to break it at least.
+
+~~Also, this update has been reclassified as "high-severity", so maybe bundling it with a full stdenv rebuild isn't ideal, but less load on Hydra is good as well.~~
