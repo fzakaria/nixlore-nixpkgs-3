@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apache-kafka: Update apache kafka to version 0.8.2.1
-Date: Thu, 19 Mar 2015 10:02:46 +0000
-Message-ID: <6851.c83467929@nixpkgs.nixlore.dev>
-In-Reply-To: <6851@nixpkgs.nixlore.dev>
-References: <6851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add mutt-kz: a fork of mutt with sidebar and notmuch support.
+Date: Thu, 19 Mar 2015 10:32:23 +0000
+Message-ID: <6836.c83496097@nixpkgs.nixlore.dev>
+In-Reply-To: <6836@nixpkgs.nixlore.dev>
+References: <6836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6851#issuecomment-83467929
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6836#issuecomment-83496097
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built locally, thanks.
+@lethalman :  done
