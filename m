@@ -1,25 +1,17 @@
-From: "pjones" <pjones@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] VLC wants a newer version of libdvdnav
-Date: Thu, 19 Mar 2015 13:31:54 +0000
-Message-ID: <6886.c83573230@nixpkgs.nixlore.dev>
-In-Reply-To: <6886@nixpkgs.nixlore.dev>
-References: <6886@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Change uses of apparmor to libapparmor (v2.9)
+Date: Thu, 19 Mar 2015 14:07:54 +0000
+Message-ID: <6897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6886#issuecomment-83573230
-X-GitHub-Login: pjones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6897
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll upgrade mplayer or patch it. 
+I believe these are the only reverse dependencies of libapparmor (outside of apparmor itself). I have built lxc locally against libapparmor, but not RAppArmor.
 
-On March 19, 2015 6:17:37 AM MDT, Peter Simons notifications@github.com wrote:
-
-> This change breaks `mplayer`:
-> http://hydra.cryp.to/build/635252/nixlog/5/raw
-> 
-> ---
-> 
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/pull/6886#issuecomment-83532976
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6897
+base-commit: 5a2fd23b8a32fe22520248f29fee1abb3ad919dc
