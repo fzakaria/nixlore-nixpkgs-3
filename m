@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Some trivial enhancements to startkde
-Date: Thu, 19 Mar 2015 14:59:16 +0000
-Message-ID: <6891.c83616121@nixpkgs.nixlore.dev>
-In-Reply-To: <6891@nixpkgs.nixlore.dev>
-References: <6891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] VLC wants a newer version of libdvdnav
+Date: Thu, 19 Mar 2015 15:36:43 +0000
+Message-ID: <6886.c83636993@nixpkgs.nixlore.dev>
+In-Reply-To: <6886@nixpkgs.nixlore.dev>
+References: <6886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6891#issuecomment-83616121
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6886#issuecomment-83636993
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra KDE provides startkde in plasma-workspace now. The script they provide must be heavily modified to work on NixOS. Rather than maintaining a big diff, I thought it would be easier just to package the modified script separately.
+I can have a look at updating it to the latest SVN snapshot.
