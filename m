@@ -1,15 +1,19 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] New packages for luabind, stxxl and osrm-backend
-Date: Thu, 19 Mar 2015 09:08:57 +0000
-Message-ID: <6867.c83431948@nixpkgs.nixlore.dev>
-In-Reply-To: <6867@nixpkgs.nixlore.dev>
-References: <6867@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Some trivial enhancements to startkde
+Date: Thu, 19 Mar 2015 09:13:11 +0000
+Message-ID: <6891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6867#issuecomment-83431948
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6891
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@risicle inside luaPackages it will be compiled for more than one lua versions. If that's not compatible with luabind then it's ok.
+@ttuegel
+
+To be honest, I didn’t test any of this as I'm not currently using KDE, just thinking about getting back to it.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6891
+base-commit: 1b99f0aeb697e3eb696ac50ff5e8eaae1a48f571
