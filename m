@@ -1,28 +1,15 @@
-From: "Joachim Fasting" <joachifm@fastmail.fm>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kernelPatches: remove unused parameters
-Date: Thu, 19 Mar 2015 14:09:04 +0000
-Message-ID: <6898.patch.cd55b6b5bba7@nixpkgs.nixlore.dev>
-In-Reply-To: <6898@nixpkgs.nixlore.dev>
-References: <6898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Some trivial enhancements to startkde
+Date: Thu, 19 Mar 2015 14:14:36 +0000
+Message-ID: <6891.c83594159@nixpkgs.nixlore.dev>
+In-Reply-To: <6891@nixpkgs.nixlore.dev>
+References: <6891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6898/commits/cd55b6b5bba70a33e87dfb5c79fb4e49d6ed8b33
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6891#issuecomment-83594159
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/patches.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/patches.nix b/pkgs/os-specific/linux/kernel/patches.nix
-index 72ca1a0bb315..19a3b5bd6c37 100644
---- a/pkgs/os-specific/linux/kernel/patches.nix
-+++ b/pkgs/os-specific/linux/kernel/patches.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, fetchgit, apparmor }:
-+{ stdenv, fetchurl }:
- 
- let
- 
+I agree we need to fix the `kdostartupconfig5` path. I don't want to make the shell changes because this is just a modified version of the script provided by upstream. Yes, "quotes should always be there," but if upstream _wants_ weird stuff to happen, I want weird stuff to happen. I think the `GenericConfigLocation` change is OK, though.
