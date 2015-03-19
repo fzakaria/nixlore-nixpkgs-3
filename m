@@ -1,15 +1,22 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "ardumont" <ardumont@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "VLC wants a newer version of libdvdnav"
-Date: Thu, 19 Mar 2015 12:28:32 +0000
-Message-ID: <6896.c83536636@nixpkgs.nixlore.dev>
-In-Reply-To: <6896@nixpkgs.nixlore.dev>
-References: <6896@nixpkgs.nixlore.dev>
+Subject: Re: [xmonad] Update to latest xmonad
+Date: Thu, 19 Mar 2015 12:29:17 +0000
+Message-ID: <6890.c83536724@nixpkgs.nixlore.dev>
+In-Reply-To: <6890@nixpkgs.nixlore.dev>
+References: <6890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6896#issuecomment-83536636
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6890#issuecomment-83536724
+X-GitHub-Login: ardumont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry Peti, +1 for revert
+I ran a
+
+``` sh
+cabal update
+cabal list xmonad
+```
+
+And saw 0.12.
