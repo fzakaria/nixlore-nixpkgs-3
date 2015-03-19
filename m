@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Change uses of apparmor to libapparmor (v2.9)
-Date: Thu, 19 Mar 2015 16:53:27 +0000
-Message-ID: <6897.merged.1426784007@nixpkgs.nixlore.dev>
-In-Reply-To: <6897@nixpkgs.nixlore.dev>
-References: <6897@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] New python package: clf
+Date: Thu, 19 Mar 2015 17:13:30 +0000
+Message-ID: <6900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6897
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6900
+X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48e06786fd1105e944bf6b0255ef9604cf6f8da5.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6900
+base-commit: afb0874e060298f2fadb770201547b931a014336
