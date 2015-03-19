@@ -1,165 +1,22 @@
-From: "Ambroz Bizjak" <ambrop7@gmail.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Avoid using multiple KDE4 kdelibs versions at the same time.
-Date: Thu, 19 Mar 2015 22:33:14 +0000
-Message-ID: <6904.patch.9d194ee29978@nixpkgs.nixlore.dev>
-In-Reply-To: <6904@nixpkgs.nixlore.dev>
-References: <6904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apache-kafka: Update apache kafka to version 0.8.2.1
+Date: Thu, 19 Mar 2015 22:41:14 +0000
+Message-ID: <6851.c83788716@nixpkgs.nixlore.dev>
+In-Reply-To: <6851@nixpkgs.nixlore.dev>
+References: <6851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6904/commits/9d194ee2997833a0aed52a7bde154d67ce5f24c0
-X-GitHub-Login: ambrop72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6851#issuecomment-83788716
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Do not build kdelibs as part of the kdeApps expressions, but rely on kde4.kdelibs.
-- Update kde4.kdelibs to the version in the current KDE Applications release.
+Cool, now we need just nixos module :)
+On Mar 19, 2015 11:02 AM, "lethalman" notifications@github.com wrote:
 
-A side effect of this is that KDE4 applications in kdeApps no longer have a problem with wisget styles.
----
- pkgs/applications/kde-apps-14.12/default.nix  | 34 +++----------------
- .../kdelibs/polkit-install.patch              | 12 -------
- pkgs/desktops/kde-4.14/kde-package/4.14.3.nix |  7 ++--
- .../desktops/kde-4.14/kde-package/default.nix |  3 +-
- 4 files changed, 12 insertions(+), 44 deletions(-)
- delete mode 100644 pkgs/applications/kde-apps-14.12/kdelibs/polkit-install.patch
-
-diff --git a/pkgs/applications/kde-apps-14.12/default.nix b/pkgs/applications/kde-apps-14.12/default.nix
-index 555d4d472bcc..31a3d413d3d9 100644
---- a/pkgs/applications/kde-apps-14.12/default.nix
-+++ b/pkgs/applications/kde-apps-14.12/default.nix
-@@ -27,9 +27,8 @@ let
-   renames =
-     (builtins.removeAttrs
-       (import ./renames.nix {})
--      ["Backend" "CTest"])
-+      ["Backend" "CTest" "KDeclarative"])
-     // {
--      "KDE4" = "kdelibs";
-       "Kexiv2" = "libkexiv2";
-       "Kdcraw" = "libkdcraw";
-       "Kipi" = "libkipi";
-@@ -93,7 +92,9 @@ let
-         HUNSPELL = hunspell;
-         HUpnp = herqq;
-         Jasper = jasper;
-+        KDE4 = kde4.kdelibs;
-         KActivities = kde4.kactivities;
-+        KDeclarative = kde4.kdelibs;
-         LCMS2 = lcms2;
-         Ldap = openldap;
-         LibAttica = attica;
-@@ -145,6 +146,7 @@ let
-         (blacklist ["artikulate"]) # build failure, wrong boost?
-         (blacklist ["kde-dev-scripts" "kde-dev-utils"]) # docbook errors
-         (blacklist ["kdewebdev"]) # unknown build failure
-+        (blacklist ["kdelibs"]) # we use kdelibs from kde4 expressions
-       ];
- 
-   l10nPkgQt4 = orig:
-@@ -152,7 +154,7 @@ let
-     mkDerivation {
-       name = "${drvName.name}-qt4-${drvName.version}";
-       inherit (orig) src;
--      buildInputs = [ kdeApps.kdelibs ];
-+      buildInputs = [ kde4.kdelibs ];
-       nativeBuildInputs = with pkgs; [ cmake gettext perl ];
-       preConfigure = ''
-         cd 4/
-@@ -218,32 +220,6 @@ let
-         meta = { priority = 10; };
-       };
- 
--      kdelibs = with pkgs; super.kdelibs // {
--        buildInputs =
--          super.kdelibs.buildInputs ++ [ attr libxslt polkit_qt4 xz ];
--
--        nativeBuildInputs =
--          super.kdelibs.nativeBuildInputs ++ [ pkgconfig ];
--
--        NIX_CFLAGS_COMPILE = "-I${ilmbase}/include/OpenEXR";
--
--        propagatedBuildInputs =
--          super.kdelibs.propagatedBuildInputs ++ [ qt4 soprano phonon strigi ];
--
--        propagatedNativeBuildInputs =
--          super.kdelibs.propagatedNativeBuildInputs
--          ++ [ automoc4 cmake perl shared_mime_info ];
--
--        patches = [ ./kdelibs/polkit-install.patch ];
--
--        cmakeFlags = [
--          "-DDOCBOOKXML_CURRENTDTD_DIR=${docbook_xml_dtd_42}/xml/dtd/docbook"
--          "-DDOCBOOKXSL_DIR=${docbook_xsl}/xml/xsl/docbook"
--          "-DHUPNP_ENABLED=ON"
--          "-DWITH_SOLID_UDISKS2=ON"
--        ];
--      };
--
-       kdepim = with pkgs; super.kdepim // {
-         buildInputs =
-           super.kdepim.buildInputs ++ [ gpgme libassuan ];
-diff --git a/pkgs/applications/kde-apps-14.12/kdelibs/polkit-install.patch b/pkgs/applications/kde-apps-14.12/kdelibs/polkit-install.patch
-deleted file mode 100644
-index d2ecac663ec5..000000000000
---- a/pkgs/applications/kde-apps-14.12/kdelibs/polkit-install.patch
-+++ /dev/null
-@@ -1,12 +0,0 @@
--diff -ru -x '*~' kdelibs-4.6.90-orig/kdecore/auth/ConfigureChecks.cmake kdelibs-4.6.90/kdecore/auth/ConfigureChecks.cmake
----- kdelibs-4.6.90-orig/kdecore/auth/ConfigureChecks.cmake	2011-05-20 22:24:54.000000000 +0200
--+++ kdelibs-4.6.90/kdecore/auth/ConfigureChecks.cmake	2011-07-12 14:03:00.000000000 +0200
--@@ -139,7 +139,7 @@
--         ${CMAKE_INSTALL_PREFIX} _KDE4_AUTH_POLICY_FILES_INSTALL_DIR
--         ${POLKITQT-1_POLICY_FILES_INSTALL_DIR})
-- 
---    set(KDE4_AUTH_POLICY_FILES_INSTALL_DIR ${_KDE4_AUTH_POLICY_FILES_INSTALL_DIR} CACHE STRING 
--+    set(KDE4_AUTH_POLICY_FILES_INSTALL_DIR "\${CMAKE_INSTALL_PREFIX}/share/polkit-1/actions" CACHE STRING 
--         "Where policy files generated by KAuth will be installed" FORCE)
-- elseif(KDE4_AUTH_BACKEND_NAME STREQUAL "FAKE")
--     set (KAUTH_COMPILING_FAKE_BACKEND TRUE)
-diff --git a/pkgs/desktops/kde-4.14/kde-package/4.14.3.nix b/pkgs/desktops/kde-4.14/kde-package/4.14.3.nix
-index d29840735abc..9c2a453664cf 100644
---- a/pkgs/desktops/kde-4.14/kde-package/4.14.3.nix
-+++ b/pkgs/desktops/kde-4.14/kde-package/4.14.3.nix
-@@ -48,7 +48,7 @@ hashes=builtins.listToAttrs[
-   {name="kdegraphics-mobipocket";value="0m41s8scy5hym6mk0kfmjj54dc3yxahsdrliaadixhp0fx02cx0v";}
-   {name="kdegraphics-strigi-analyzer";value="08d2vrghwqkw4mg4vmgsynfnhygxpavxnscvs3z70hdff7i001f0";}
-   {name="kdegraphics-thumbnailers";value="1lhb7m298mbz7dk50savqdz3p6lkbscn0gi6bqapji24464vlb8k";}
--  {name="kdelibs";value="17pxihhcbinr3jpwvi1iwfnqs2wiqh0jgf1is05yz13122hns87q";}
-+  {name="kdelibs";value="165xn2bv03j2g4j7m287add40kwhccvp2ci5hrar2xfd9sgl24xk";}
-   {name="kdenetwork-filesharing";value="0a8vw6jj0kz0lq96mj3mfzpdvb6xpw8xvccwxhjqp164bzqdz66d";}
-   {name="kdenetwork-strigi-analyzers";value="14px6ddp8flqd40bww0sl71jmn5bfqm9j3v6rqm63ii7z87qk6xl";}
-   {name="kdepim";value="0i7r68r5nzflmpdkkzpj5xc3fwxg5903g1fj5g1yn79v5zx1gzd3";}
-@@ -221,7 +221,7 @@ versions=builtins.listToAttrs[
-   {name="kdegraphics-mobipocket";value="4.14.3";}
-   {name="kdegraphics-strigi-analyzer";value="4.14.3";}
-   {name="kdegraphics-thumbnailers";value="4.14.3";}
--  {name="kdelibs";value="4.14.3";}
-+  {name="kdelibs";value="4.14.6";}
-   {name="kdenetwork-filesharing";value="4.14.3";}
-   {name="kdenetwork-strigi-analyzers";value="4.14.3";}
-   {name="kdepim";value="4.14.3";}
-@@ -344,6 +344,9 @@ versions=builtins.listToAttrs[
-   {name="umbrello";value="4.14.3";}
-   {name="zeroconf-ioslave";value="4.14.3";}
- ];
-+urls=builtins.listToAttrs[
-+  {name="kdelibs";value="mirror://kde/stable/applications/14.12.3/src/kdelibs-4.14.6.tar.xz";}
-+];
- modules=[
- {
-   module="kdemultimedia";
-diff --git a/pkgs/desktops/kde-4.14/kde-package/default.nix b/pkgs/desktops/kde-4.14/kde-package/default.nix
-index c78dfbd8a36a..f548ac56103a 100644
---- a/pkgs/desktops/kde-4.14/kde-package/default.nix
-+++ b/pkgs/desktops/kde-4.14/kde-package/default.nix
-@@ -11,7 +11,8 @@ rec {
- 
-   # src attribute for $name tarball
-   kdesrc = name: version: fetchurl {
--    url = "mirror://kde/" + (if manifest.stable then "" else "un")
-+    url = if hasAttr name manifest.urls then manifest.urls."${name}" else
-+      "mirror://kde/" + (if manifest.stable then "" else "un")
-       + "stable/${release}/src/${name}-${version}.tar.xz";
-     sha256 = getAttr name manifest.hashes;
-   };
+> Built locally, thanks.
+> 
+> —
+> Reply to this email directly or view it on GitHub
+> https://github.com/NixOS/nixpkgs/pull/6851#issuecomment-83467929.
