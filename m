@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] sqitch-pg
-Date: Thu, 19 Mar 2015 12:32:40 +0000
-Message-ID: <6895.c83537273@nixpkgs.nixlore.dev>
-In-Reply-To: <6895@nixpkgs.nixlore.dev>
-References: <6895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "VLC wants a newer version of libdvdnav"
+Date: Thu, 19 Mar 2015 12:34:35 +0000
+Message-ID: <6896.merged.1426768475@nixpkgs.nixlore.dev>
+In-Reply-To: <6896@nixpkgs.nixlore.dev>
+References: <6896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6895#issuecomment-83537273
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6896
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Much better, thanks.
+Merged into master as 5a2fd23b8a32fe22520248f29fee1abb3ad919dc.
