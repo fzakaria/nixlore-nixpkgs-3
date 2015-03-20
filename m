@@ -1,25 +1,31 @@
-From: "utdemir" <utdemir@users.noreply.github.com>
+From: "Utku Demir" <utdemir@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Print 'env .. loaded' to stderr instead of stdout
-Date: Fri, 20 Mar 2015 13:56:28 +0000
-Message-ID: <6910@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Print 'env .. loaded' to stderr instead of stdout
+Date: Fri, 20 Mar 2015 13:56:29 +0000
+Message-ID: <6910.patch.e22fab62e3c2@nixpkgs.nixlore.dev>
+In-Reply-To: <6910@nixpkgs.nixlore.dev>
+References: <6910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6910/commits/e22fab62e3c20f188424a33ac110284419ee7e35
 X-GitHub-Login: utdemir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a debugging output and printing it to stdout caused some headaches to me.
-
-For example, I have an haskell programming environment, and want to use:
-
-```
-load-env-haskell cabal2nix . > default.nix
-```
-
-on my shell. But since load-env prints `env haskell loaded` first, it creates a syntax error in default nix.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/6910
-base-commit: 19cd9f16a0e7908a37efa60ed70dd6f4f2eabc0d
+ pkgs/misc/my-env/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/misc/my-env/default.nix b/pkgs/misc/my-env/default.nix
+index b9b29cdabe3b..ce7813b237cb 100644
+--- a/pkgs/misc/my-env/default.nix
++++ b/pkgs/misc/my-env/default.nix
+@@ -141,7 +141,7 @@ mkDerivation {
+       }
+ 
+       export PATH
+-      echo $name loaded
++      echo $name loaded >&2
+ 
+       trap nix_cleanup EXIT
+     EOF
