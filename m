@@ -1,15 +1,25 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "utdemir" <utdemir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: glibc TODO: update to 2.21 or fix security
-Date: Fri, 20 Mar 2015 13:53:56 +0000
-Message-ID: <6578.closed.1426859636@nixpkgs.nixlore.dev>
-In-Reply-To: <6578@nixpkgs.nixlore.dev>
-References: <6578@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Print 'env .. loaded' to stderr instead of stdout
+Date: Fri, 20 Mar 2015 13:56:28 +0000
+Message-ID: <6910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6578
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6910
+X-GitHub-Login: utdemir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This is a debugging output and printing it to stdout caused some headaches to me.
+
+For example, I have an haskell programming environment, and want to use:
+
+```
+load-env-haskell cabal2nix . > default.nix
+```
+
+on my shell. But since load-env prints `env haskell loaded` first, it creates a syntax error in default nix.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6910
+base-commit: 19cd9f16a0e7908a37efa60ed70dd6f4f2eabc0d
