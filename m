@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "np" <np@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mplayer: add (optionally) jack to NIX_LDFLAGS
-Date: Fri, 20 Mar 2015 12:09:37 +0000
-Message-ID: <6863.c83994581@nixpkgs.nixlore.dev>
-In-Reply-To: <6863@nixpkgs.nixlore.dev>
-References: <6863@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update docker-py to 1.2.2
+Date: Fri, 20 Mar 2015 12:16:49 +0000
+Message-ID: <6908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6863#issuecomment-83994581
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6908
+X-GitHub-Login: np
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The solution here is to remove that `--enable-jack`, then mplayer will automatically take the necessary info from pkg-config. Yes, it's a bad configure script.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6908
+base-commit: 9395a4c645530d17e21b76f46384954d2417a668
