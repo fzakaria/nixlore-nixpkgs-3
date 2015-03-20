@@ -1,15 +1,15 @@
-From: "np" <np@users.noreply.github.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update docker-py to 1.2.2
-Date: Fri, 20 Mar 2015 12:46:45 +0000
-Message-ID: <6908.c84005199@nixpkgs.nixlore.dev>
-In-Reply-To: <6908@nixpkgs.nixlore.dev>
-References: <6908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add: spectrwm window manager
+Date: Fri, 20 Mar 2015 12:47:06 +0000
+Message-ID: <6907.c84005231@nixpkgs.nixlore.dev>
+In-Reply-To: <6907@nixpkgs.nixlore.dev>
+References: <6907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6908#issuecomment-84005199
-X-GitHub-Login: np
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6907#issuecomment-84005231
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There seems to be no error in the log, just a timeout from Travis
+Thanks for the feedback, will fix these up
