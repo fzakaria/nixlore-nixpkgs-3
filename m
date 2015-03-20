@@ -1,31 +1,18 @@
-From: "Utku Demir" <utdemir@gmail.com>
+From: "kevinmarsh" <kevinmarsh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Print 'env .. loaded' to stderr instead of stdout
-Date: Fri, 20 Mar 2015 13:56:29 +0000
-Message-ID: <6910.patch.e22fab62e3c2@nixpkgs.nixlore.dev>
-In-Reply-To: <6910@nixpkgs.nixlore.dev>
-References: <6910@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update Django to latest minor versions
+Date: Fri, 20 Mar 2015 15:31:57 +0000
+Message-ID: <6911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6910/commits/e22fab62e3c20f188424a33ac110284419ee7e35
-X-GitHub-Login: utdemir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6911
+X-GitHub-Login: kevinmarsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/my-env/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This updates Django 1.4, 1.5, 1.6 and 1.7 to their latest versions (1.4.20, 1.5.12, 1.6.11, 1.7.7)
+https://www.djangoproject.com/weblog/2015/mar/18/security-releases/
 
-diff --git a/pkgs/misc/my-env/default.nix b/pkgs/misc/my-env/default.nix
-index b9b29cdabe3b..ce7813b237cb 100644
---- a/pkgs/misc/my-env/default.nix
-+++ b/pkgs/misc/my-env/default.nix
-@@ -141,7 +141,7 @@ mkDerivation {
-       }
- 
-       export PATH
--      echo $name loaded
-+      echo $name loaded >&2
- 
-       trap nix_cleanup EXIT
-     EOF
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6911
+base-commit: 87c86f67118c1b6d7419ffd27bc757ae77f891a7
