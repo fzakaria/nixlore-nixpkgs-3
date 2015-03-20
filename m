@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update util-linux to 2.26
-Date: Fri, 20 Mar 2015 13:53:56 +0000
-Message-ID: <6553.closed.1426859636@nixpkgs.nixlore.dev>
-In-Reply-To: <6553@nixpkgs.nixlore.dev>
-References: <6553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] New packages: Prometheus monitoring system
+Date: Fri, 20 Mar 2015 19:28:13 +0000
+Message-ID: <6408.c84108754@nixpkgs.nixlore.dev>
+In-Reply-To: <6408@nixpkgs.nixlore.dev>
+References: <6408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6553
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6408#issuecomment-84108754
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Won't that break all the existing packages that rely on the older code.google.com/p/protobuf path for imports?  Apologies if I'm misunderstanding something here - it feels like I might be.
