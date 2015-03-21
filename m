@@ -1,15 +1,16 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "johbo" <johbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Replace in-tree AppArmor kernel patches
-Date: Sat, 21 Mar 2015 09:48:08 +0000
-Message-ID: <6872.c84292080@nixpkgs.nixlore.dev>
-In-Reply-To: <6872@nixpkgs.nixlore.dev>
-References: <6872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libatomic_ops: Allow on all unix platforms
+Date: Sat, 21 Mar 2015 10:44:04 +0000
+Message-ID: <6909.c84308454@nixpkgs.nixlore.dev>
+In-Reply-To: <6909@nixpkgs.nixlore.dev>
+References: <6909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6872#issuecomment-84292080
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6909#issuecomment-84308454
+X-GitHub-Login: johbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have implemented a first draft of the AppArmor patch convenience wrapper I had in mind here: https://github.com/joachifm/nixpkgs/tree/apparmor-kernel-patches-convenience. With this changeset, you can apply AppArmor patches to any kernel almost for-free (passing them via kernelPatches from the pkgs toplevel). Linux 3.2 and 3.4 exprs are now both more than halved in size. If you like this, I can bake it into this PR.
+yes, I think so, I am using it on darwing, it was nearly "test driven", since I changed it just because it failed ;-)
+I'll check the wiki, remember some hints about checking things on the local clone of nixpkgs, I'll ping back here once that's followed through.
