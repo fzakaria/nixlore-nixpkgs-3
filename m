@@ -1,27 +1,26 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "goodwillcoding" <goodwillcoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Difficulties installing kdeApps_latest or kdeApps_stable
-Date: Sat, 21 Mar 2015 17:27:20 +0000
-Message-ID: <6899.c84403002@nixpkgs.nixlore.dev>
-In-Reply-To: <6899@nixpkgs.nixlore.dev>
-References: <6899@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] security update for openssl: 1.0.1l -> 1.0.1m
+Date: Sat, 21 Mar 2015 17:47:32 +0000
+Message-ID: <6921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6899#issuecomment-84403002
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6921
+X-GitHub-Login: goodwillcoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I forgot to add: this will install _all_ of the packages in `kdeApps_stable`! This is probably not what you want. You can pick and choose which apps to install by adding them to your list explicitly, e.g.
+Errata: https://github.com/openssl/openssl/blob/OpenSSL_1_0_1-stable/NEWS
 
-```
-environment.systemPackages = with pkgs; [
-    firefox
-    chromium
-    mendeley
-    spotify
-    vlc
-    openttd
-    kdeApps_stable.okular
-  ];
-```
+Major changes between OpenSSL 1.0.1l and OpenSSL 1.0.1m [19 Mar 2015]
+o Segmentation fault in ASN1_TYPE_cmp fix (CVE-2015-0286)
+o ASN.1 structure reuse memory corruption fix (CVE-2015-0287)
+o PKCS7 NULL pointer dereferences fix (CVE-2015-0289)
+o DoS via reachable assert in SSLv2 servers fix (CVE-2015-0293)
+o Use After Free following d2i_ECPrivatekey error fix (CVE-2015-0209)
+o X509_to_X509_REQ NULL pointer deref fix (CVE-2015-0288)
+o Removed the export ciphers from the DEFAULT ciphers
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6921
+base-commit: 535018fab829931fff54e539f8fa422bb76cf82a
