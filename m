@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/57] Switch default version of GNU Make to 4.x
-Date: Thu, 19 Mar 2015 10:14:05 +0000
-Message-ID: <4943.c83481525@nixpkgs.nixlore.dev>
-In-Reply-To: <4943@nixpkgs.nixlore.dev>
-References: <4943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] nixos: iso-image: use syslinux bootloader for USB booting support
+Date: Sat, 21 Mar 2015 21:18:19 +0000
+Message-ID: <4678.c84454209@nixpkgs.nixlore.dev>
+In-Reply-To: <4678@nixpkgs.nixlore.dev>
+References: <4678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4943#issuecomment-83481525
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4678#issuecomment-84454209
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've canceled the darwin jobs - they will get built as part of staging anyway
+It seems the evaluation errors on hydra are resolved: http://hydra.nixos.org/jobset/nixos/trunk-combined#tabs-errors
+
+Is everything ready for a merge?
