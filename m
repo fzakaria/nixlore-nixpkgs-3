@@ -1,26 +1,15 @@
-From: "svenkeidel" <svenkeidel@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: a2j_control fails because dbus is not in the python path
-Date: Sat, 21 Mar 2015 11:21:23 +0000
-Message-ID: <6916@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rippled: expose more options, make compatible with new rippled version
+Date: Sat, 21 Mar 2015 11:59:53 +0000
+Message-ID: <6917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6916
-X-GitHub-Login: svenkeidel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6917
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`a2j_control` is an executable of the a2jmidid project. The exact error message is
-```
-Traceback (most recent call last):
-  File "/home/sven/.nix-profile/bin/a2j_control", line 11, in <module>
-    import dbus
-ImportError: No module named dbus
-```
-I suggest changing `stdenv.mkDerivation` to `buildPythonPackage` and add `pythonDBus` to the `pythonPath`. @cillianderoiste can you please comment on my suggestion?
-
-Best,
-Sven
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/6916
+GitHub: https://github.com/NixOS/nixpkgs/pull/6917
+base-commit: 37c95d6a48b146fe93283b15aa1fd0a5d38dfeaa
