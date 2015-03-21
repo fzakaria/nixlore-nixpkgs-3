@@ -1,37 +1,15 @@
-From: "Joachim Fasting" <joachifm@fastmail.fm>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] picolisp: bump to 3.1.9
-Date: Sat, 21 Mar 2015 22:56:18 +0000
-Message-ID: <6924.patch.262a3ac3c470@nixpkgs.nixlore.dev>
-In-Reply-To: <6924@nixpkgs.nixlore.dev>
-References: <6924@nixpkgs.nixlore.dev>
+Subject: Re: KDE4 libraries duplication/inconsistency
+Date: Sat, 21 Mar 2015 23:06:31 +0000
+Message-ID: <6883.c84468268@nixpkgs.nixlore.dev>
+In-Reply-To: <6883@nixpkgs.nixlore.dev>
+References: <6883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6924/commits/262a3ac3c4707aaf9876041a4b44a459619bfaff
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6883#issuecomment-84468268
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/picolisp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/interpreters/picolisp/default.nix b/pkgs/development/interpreters/picolisp/default.nix
-index adc0261eddbd..ddb2a26bab2e 100644
---- a/pkgs/development/interpreters/picolisp/default.nix
-+++ b/pkgs/development/interpreters/picolisp/default.nix
-@@ -12,12 +12,12 @@ let
-   sourceInfo = rec {
-     baseName="picolisp";
-     tarballBaseName="picoLisp";
--    version="3.1.8";
-+    version="3.1.9";
-     name="${baseName}-${version}";
-     tarballName="${tarballBaseName}-${version}";
-     extension="tgz";
-     url="http://www.software-lab.de/${tarballName}.${extension}";
--    sha256="0bkr1ck157871bv4a8dp9dmcvxigjsikm5rr2khylxc3l6il7s1i";
-+    sha256="1rhfd743ga9qsgn4h2aw1xcgrc7amsllli2zqg8cgm408vxkr6j1";
-   };
- in
- rec {
+@ambrop72 I want to be able to have multiple versions of `kdelibs` in `nixpkgs` at one time so I can have `kdeApps_latest != kdeApps_stable`. If I can only have one `kdelibs` build, I either have to upgrade `kdeApps_stable` to the latest `kdelibs` when it comes out (defeating the purpose of having a stable collection) or I have to re-test everything when I move things from `kdeApps_latest` to `kdeApps_stable` (defeating the purpose of having `kdeApps_latest`). The important point is that everything in `kdeApps_stable` use only one `kdelibs` version, and likewise everything in `kdeApps_latest`.
