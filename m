@@ -1,19 +1,17 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: KDE4 libraries duplication/inconsistency
-Date: Sat, 21 Mar 2015 22:32:10 +0000
-Message-ID: <6883.c84462984@nixpkgs.nixlore.dev>
+Date: Sat, 21 Mar 2015 22:54:51 +0000
+Message-ID: <6883.c84467402@nixpkgs.nixlore.dev>
 In-Reply-To: <6883@nixpkgs.nixlore.dev>
 References: <6883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6883#issuecomment-84462984
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6883#issuecomment-84467402
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-<blockquote>
-I foresee a problem with making kde4 rely on kdeApps.kdelibs, if we have multiple versions of kdeApps (latest, stable). When one uses the newer version but kde4 is using the older version, this problem will recur.
-</blockquote>
+@ttuegel I'm not quite sure what you're planning to do. You said you'll update kdelibs in kde4. Are you planning to update it but leave kdeApps.kdelibs as is? Because that makes no sense to me. If we want to have the same kdelibs version for everything it's most sensible to update kde4.kdelibs and "drop" kdelibs from kdeApps expressions. After all we're already depending on kde4.kdelibs via things like kde4.akonadi and kde4.baloo, there is no reason to bring in another build of kdelibs, it will only cause problems.
 
-This is already a problem for everything that uses Qt. In the KDE Frameworks packages, I solve it by using `override` wherever I call a Qt package from outside the collection. I can do the same here by overriding `kde4` wherever needed.
+I'm not familiar with override, but I think just dropping kdeApps.kdelibs solves the problem at its root rather than fixing up a broken design.
