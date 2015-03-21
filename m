@@ -1,12 +1,12 @@
 From: "goodwillcoding" <goodwillcoding@webhippo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] security update for openssl: 1.0.1l -> 1.0.2m
-Date: Sat, 21 Mar 2015 17:47:33 +0000
-Message-ID: <6921.patch.eaa3934a6abf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] security update for openssl: 1.0.1l -> 1.0.1m
+Date: Sat, 21 Mar 2015 17:47:34 +0000
+Message-ID: <6921.patch.89522dc12df7@nixpkgs.nixlore.dev>
 In-Reply-To: <6921@nixpkgs.nixlore.dev>
 References: <6921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6921/commits/eaa3934a6abf107998558e1440493420edea219d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6921/commits/89522dc12df785d7acb91a5653725c56ed510052
 X-GitHub-Login: goodwillcoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
