@@ -1,23 +1,27 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Problem attempting to mkMultiInstance
-Date: Sat, 21 Mar 2015 17:20:10 +0000
-Message-ID: <6784.c84399598@nixpkgs.nixlore.dev>
-In-Reply-To: <6784@nixpkgs.nixlore.dev>
-References: <6784@nixpkgs.nixlore.dev>
+Subject: Re: Difficulties installing kdeApps_latest or kdeApps_stable
+Date: Sat, 21 Mar 2015 17:27:20 +0000
+Message-ID: <6899.c84403002@nixpkgs.nixlore.dev>
+In-Reply-To: <6899@nixpkgs.nixlore.dev>
+References: <6899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6784#issuecomment-84399598
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6899#issuecomment-84403002
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch expects that all options used by the nginx are declared in the submodule.  This is not the case, and if the content of the instances were evaluated you will have noticed that many options are not defined.
+I forgot to add: this will install _all_ of the packages in `kdeApps_stable`! This is probably not what you want. You can pick and choose which apps to install by adding them to your list explicitly, e.g.
 
-Also, this patch expects that all definitions made within the submodule are visible into the parent module, but this is unfortunately impossible without an infinite recursion in the evaluation.
-
-Also, as the instances config is never used, nor implicitly used, the result is that only the top-level expression is used.
-
-So, to make it clear, if the nginx submodule defines `systemd.services`, the top-level should forward this option definition of each instance to the top-level option `systemd.services`.
-
-The good news is that I might have a solution for this problem, the sad news, is that we would have to enumerate options which are visible within the instances.
+```
+environment.systemPackages = with pkgs; [
+    firefox
+    chromium
+    mendeley
+    spotify
+    vlc
+    openttd
+    kdeApps_stable.okular
+  ];
+```
