@@ -1,32 +1,15 @@
-From: "svenkeidel" <svenkeidel@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: TexLive's updmap fails with "can't locate TeXLive/TMUtils.pm" in @INC
-Date: Sat, 21 Mar 2015 19:44:47 +0000
-Message-ID: <6764.c84443372@nixpkgs.nixlore.dev>
-In-Reply-To: <6764@nixpkgs.nixlore.dev>
-References: <6764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix missing glx with nvidia_x11 (proprietary non-legacy driver)
+Date: Sat, 21 Mar 2015 19:55:00 +0000
+Message-ID: <6920.c84446280@nixpkgs.nixlore.dev>
+In-Reply-To: <6920@nixpkgs.nixlore.dev>
+References: <6920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6764#issuecomment-84443372
-X-GitHub-Login: svenkeidel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6920#issuecomment-84446280
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are the first few lines of `updmap`.
-
-``` perl
-my $TEXMFROOT;
-
-BEGIN {
-  $^W=1;
-  $TEXMFROOT = `kpsewhich -var-value=TEXMFROOT`;
-  if ($?) {
-    print_error("Cannot find TEXMFROOT, aborting!\n");
-    exit 1;
-  }
-  chomp($TEXMFROOT);
-  unshift (@INC, "$TEXMFROOT/tlpkg");
-}
-```
-
-Dynamic dependency resolution does not conform to the nix philosophy anyway. My proposal is to replace `kpsewhich -var-value=TEXMFROOT` with the appropriate `nix/store/...` value. And yes, I think the TeXLive aggregation directory should contain tlpkg.
+This problem was already solved with commits futher. See https://github.com/NixOS/nixpkgs/pull/6546
