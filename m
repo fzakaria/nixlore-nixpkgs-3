@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "svenkeidel" <svenkeidel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix missing glx with nvidia_x11 (proprietary non-legacy driver)
-Date: Sat, 21 Mar 2015 19:55:00 +0000
-Message-ID: <6920.closed.1426967700@nixpkgs.nixlore.dev>
-In-Reply-To: <6920@nixpkgs.nixlore.dev>
-References: <6920@nixpkgs.nixlore.dev>
+Subject: Re: TexLive's updmap fails with "can't locate TeXLive/TMUtils.pm" in @INC
+Date: Sat, 21 Mar 2015 20:17:18 +0000
+Message-ID: <6764.c84448893@nixpkgs.nixlore.dev>
+In-Reply-To: <6764@nixpkgs.nixlore.dev>
+References: <6764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6920
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6764#issuecomment-84448893
+X-GitHub-Login: svenkeidel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I tried to use `substituteAllInPlace $out/libexec/*/updmap --replace 'kpsewhich -var-value=TEXMFROOT' $out` in `aggregate.nix`, but I got a permission error. Where is the correct place to modify updmap?
