@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Difficulties installing kdeApps_latest or kdeApps_stable
-Date: Sat, 21 Mar 2015 23:09:48 +0000
-Message-ID: <6899.c84469157@nixpkgs.nixlore.dev>
-In-Reply-To: <6899@nixpkgs.nixlore.dev>
-References: <6899@nixpkgs.nixlore.dev>
+Subject: Re: KDE4 libraries duplication/inconsistency
+Date: Sat, 21 Mar 2015 23:12:34 +0000
+Message-ID: <6883.c84469773@nixpkgs.nixlore.dev>
+In-Reply-To: <6883@nixpkgs.nixlore.dev>
+References: <6883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6899#issuecomment-84469157
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6883#issuecomment-84469773
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, you're right, that should be `builtins.filter` and `stdenv.lib.isDerivation`.
+Well, not quite defeating the purpose of stable kdeApps - it still works for everything except kdelibs. I don't see having a single kdelibs version as a problem since kdelibs is mature software presumably only receiving bug fixes with minor releases.
