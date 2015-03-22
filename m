@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Small fixups on window-managers module
-Date: Sun, 22 Mar 2015 18:21:35 +0000
-Message-ID: <6378.closed.1427048495@nixpkgs.nixlore.dev>
-In-Reply-To: <6378@nixpkgs.nixlore.dev>
-References: <6378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] firefox: change mimetypes and default icon path
+Date: Sun, 22 Mar 2015 20:23:57 +0000
+Message-ID: <6332.c84693154@nixpkgs.nixlore.dev>
+In-Reply-To: <6332@nixpkgs.nixlore.dev>
+References: <6332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6378
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6332#issuecomment-84693154
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged.
