@@ -1,15 +1,15 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "utdemir" <utdemir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing 0.10.26 -> 0.10.29
-Date: Sun, 22 Mar 2015 16:42:35 +0000
-Message-ID: <6936.merged.1427042555@nixpkgs.nixlore.dev>
-In-Reply-To: <6936@nixpkgs.nixlore.dev>
-References: <6936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Print 'env .. loaded' to stderr instead of stdout
+Date: Sun, 22 Mar 2015 17:08:31 +0000
+Message-ID: <6910.c84655889@nixpkgs.nixlore.dev>
+In-Reply-To: <6910@nixpkgs.nixlore.dev>
+References: <6910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6936
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6910#issuecomment-84655889
+X-GitHub-Login: utdemir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 47df54d618ee469d6552e99e480133a18dbec896.
+Hey, it looks like this build failure is irrelevant of this PR. Can anyone check this?
