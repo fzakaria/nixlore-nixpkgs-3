@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] security update for openssl: 1.0.1l -> 1.0.1m
-Date: Sun, 22 Mar 2015 18:24:24 +0000
-Message-ID: <6921.c84670192@nixpkgs.nixlore.dev>
-In-Reply-To: <6921@nixpkgs.nixlore.dev>
-References: <6921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Dropbox
+Date: Sun, 22 Mar 2015 18:25:05 +0000
+Message-ID: <6937.merged.1427048705@nixpkgs.nixlore.dev>
+In-Reply-To: <6937@nixpkgs.nixlore.dev>
+References: <6937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6921#issuecomment-84670192
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6937
+X-GitHub-Login: cillianderoiste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess any package that detects openssl through cmake should break - I also see e.g. libgit and mysql55.
+Merged into master as 14de7bb1f5dfd43aa96cfab0dd668ebd019ba658.
