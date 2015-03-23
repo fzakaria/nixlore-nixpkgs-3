@@ -1,38 +1,15 @@
-From: "Luis G. Torres" <lgtorres42@gmail.com>
+From: "kevinmarsh" <kevinmarsh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Make cmake install libraries with full install names by default so that executables can find cmake-installed shared libraries at runtime on Darwin. Addresses #6821.
-Date: Mon, 23 Mar 2015 12:58:36 +0000
-Message-ID: <6947.patch.92b293d4f64a@nixpkgs.nixlore.dev>
-In-Reply-To: <6947@nixpkgs.nixlore.dev>
-References: <6947@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add gspread python package
+Date: Mon, 23 Mar 2015 13:51:03 +0000
+Message-ID: <6948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6947/commits/92b293d4f64a2d5be339ec9f177c181817d333f0
-X-GitHub-Login: giogadi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6948
+X-GitHub-Login: kevinmarsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/tools/build-managers/cmake/setup-hook.sh | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/pkgs/development/tools/build-managers/cmake/setup-hook.sh b/pkgs/development/tools/build-managers/cmake/setup-hook.sh
-index 39052fea6cb5..670376efdcab 100755
---- a/pkgs/development/tools/build-managers/cmake/setup-hook.sh
-+++ b/pkgs/development/tools/build-managers/cmake/setup-hook.sh
-@@ -36,6 +36,15 @@ cmakeConfigurePhase() {
-         cmakeFlags="-DCMAKE_CXX_COMPILER=$crossConfig-g++ -DCMAKE_C_COMPILER=$crossConfig-gcc $cmakeFlags"
-     fi
- 
-+    # This installs shared libraries with a fully-specified install
-+    # name. By default, cmake installs shared libraries with just the
-+    # basename as the install name, which means that, on Darwin, they
-+    # can only be found by an executable at runtime if the shared
-+    # libraries are in a system path or in the same directory as the
-+    # executable. This flag makes the shared library accessible from its
-+    # nix/store directory.
-+    cmakeFlags="-DCMAKE_INSTALL_NAME_DIR=$prefix/lib $cmakeFlags"
-+
-     # Avoid cmake resetting the rpath of binaries, on make install
-     # And build always Release, to ensure optimisation flags
-     cmakeFlags="-DCMAKE_BUILD_TYPE=Release -DCMAKE_SKIP_BUILD_RPATH=ON $cmakeFlags"
+GitHub: https://github.com/NixOS/nixpkgs/pull/6948
+base-commit: 433d30b87728313556d8f4d61728e0b9a51063d4
