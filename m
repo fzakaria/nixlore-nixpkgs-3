@@ -1,22 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "svenkeidel" <svenkeidel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Does the EC2 image builder need to run in a VM?
-Date: Mon, 23 Mar 2015 19:38:39 +0000
-Message-ID: <6956@nixpkgs.nixlore.dev>
+Subject: Re: ati_unfree: /etc/ati/amdpcsdb cannot be created or modified
+Date: Mon, 23 Mar 2015 19:42:16 +0000
+Message-ID: <6954.c85163942@nixpkgs.nixlore.dev>
+In-Reply-To: <6954@nixpkgs.nixlore.dev>
+References: <6954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6956
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6954#issuecomment-85163942
+X-GitHub-Login: svenkeidel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently `amazon-image.nix` contains
-
-``` nix
-      pkgs.vmTools.runInLinuxVM (
-```
-
-but only seems to be doing simple mount and copy operations inside it. It seems like it would be a bit simpler if there were no VM in the picture, but I'm probably missing something.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/6956
+The configuration files are copied over [here](https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/linux/ati-drivers/builder.sh#L157-L158).
