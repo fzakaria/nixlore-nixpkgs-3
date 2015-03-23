@@ -1,260 +1,232 @@
 From: "Patrick Mahoney" <pat@polycrystal.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] faust: refactored derivation
-Date: Mon, 23 Mar 2015 17:06:39 +0000
-Message-ID: <6951.patch.04c96957ca8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] faust: add various faust2appl scripts
+Date: Mon, 23 Mar 2015 17:06:40 +0000
+Message-ID: <6951.patch.7503d606e437@nixpkgs.nixlore.dev>
 In-Reply-To: <6951@nixpkgs.nixlore.dev>
 References: <6951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6951/commits/04c96957ca8ed31f54acf00e19afbd708ee3014a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6951/commits/7503d606e437271c70c7fc25d39fb2bdbfe92867
 X-GitHub-Login: pmahoney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/maintainers.nix                       |   1 +
- pkgs/applications/audio/faust/default.nix | 209 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |   2 +
- 3 files changed, 212 insertions(+)
- create mode 100644 pkgs/applications/audio/faust/default.nix
+ pkgs/applications/audio/faust/faust2alqt.nix  | 15 ++++++++++
+ pkgs/applications/audio/faust/faust2alsa.nix  | 29 +++++++++++++++++++
+ .../applications/audio/faust/faust2csound.nix | 20 +++++++++++++
+ .../audio/faust/faust2firefox.nix             | 14 +++++++++
+ pkgs/applications/audio/faust/faust2jack.nix  | 23 +++++++++++++++
+ pkgs/applications/audio/faust/faust2jaqt.nix  | 22 ++++++++++++++
+ pkgs/applications/audio/faust/faust2lv2.nix   | 11 +++++++
+ pkgs/top-level/all-packages.nix               | 14 +++++++++
+ 8 files changed, 148 insertions(+)
+ create mode 100644 pkgs/applications/audio/faust/faust2alqt.nix
+ create mode 100644 pkgs/applications/audio/faust/faust2alsa.nix
+ create mode 100644 pkgs/applications/audio/faust/faust2csound.nix
+ create mode 100644 pkgs/applications/audio/faust/faust2firefox.nix
+ create mode 100644 pkgs/applications/audio/faust/faust2jack.nix
+ create mode 100644 pkgs/applications/audio/faust/faust2jaqt.nix
+ create mode 100644 pkgs/applications/audio/faust/faust2lv2.nix
 
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index 358cbda44e47..501930f8f41a 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -152,6 +152,7 @@
-   pjones = "Peter Jones <pjones@devalot.com>";
-   pkmx = "Chih-Mao Chen <pkmx.tw@gmail.com>";
-   plcplc = "Philip Lykke Carlsen <plcplc@gmail.com>";
-+  pmahoney = "Patrick Mahoney <pat@polycrystal.org>";
-   prikhi = "Pavan Rikhi <pavan.rikhi@gmail.com>";
-   pSub = "Pascal Wittmann <mail@pascal-wittmann.de>";
-   puffnfresh = "Brian McKenna <brian@brianmckenna.org>";
-diff --git a/pkgs/applications/audio/faust/default.nix b/pkgs/applications/audio/faust/default.nix
+diff --git a/pkgs/applications/audio/faust/faust2alqt.nix b/pkgs/applications/audio/faust/faust2alqt.nix
 new file mode 100644
-index 000000000000..722c762b7b44
+index 000000000000..8ac26e488b37
 --- /dev/null
-+++ b/pkgs/applications/audio/faust/default.nix
-@@ -0,0 +1,209 @@
-+{ stdenv
-+, coreutils
-+, fetchgit
-+, makeWrapper
-+, pkgconfig
++++ b/pkgs/applications/audio/faust/faust2alqt.nix
+@@ -0,0 +1,15 @@
++{ faust
++, alsaLib
++, qt4
 +}:
 +
-+with stdenv.lib.strings;
++faust.wrapWithBuildEnv {
 +
-+let
++  baseName = "faust2alqt";
 +
-+  version = "8-1-2015";
++  propagatedBuildInputs = [
++    alsaLib
++    qt4
++  ];
 +
-+  src = fetchgit {
-+    url = git://git.code.sf.net/p/faudiostream/code;
-+    rev = "4db76fdc02b6aec8d15a5af77fcd5283abe963ce";
-+    sha256 = "f1ac92092ee173e4bcf6b2cb1ac385a7c390fb362a578a403b2b6edd5dc7d5d0";
-+  };
++}
+diff --git a/pkgs/applications/audio/faust/faust2alsa.nix b/pkgs/applications/audio/faust/faust2alsa.nix
+new file mode 100644
+index 000000000000..2fe03d73a23c
+--- /dev/null
++++ b/pkgs/applications/audio/faust/faust2alsa.nix
+@@ -0,0 +1,29 @@
++{ faust
++, alsaLib
++, atk
++, cairo
++, fontconfig
++, freetype
++, gdk_pixbuf
++, glib
++, gtk
++, pango
++}:
 +
-+  meta = with stdenv.lib; {
-+    homepage = http://faust.grame.fr/;
-+    downloadPage = http://sourceforge.net/projects/faudiostream/files/;
-+    license = licenses.gpl2;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ magnetophon pmahoney ];
-+  };
++faust.wrapWithBuildEnv {
 +
-+  faust = stdenv.mkDerivation {
++  baseName = "faust2alsa";
 +
-+    name = "faust-${version}";
++  propagatedBuildInputs = [
++    alsaLib
++    atk
++    cairo
++    fontconfig
++    freetype
++    gdk_pixbuf
++    glib
++    gtk
++    pango
++  ];
 +
-+    inherit src;
++}
+diff --git a/pkgs/applications/audio/faust/faust2csound.nix b/pkgs/applications/audio/faust/faust2csound.nix
+new file mode 100644
+index 000000000000..eb5e5831cddd
+--- /dev/null
++++ b/pkgs/applications/audio/faust/faust2csound.nix
+@@ -0,0 +1,20 @@
++{ faust
++, csound
++}:
 +
-+    buildInputs = [ makeWrapper ];
++faust.wrapWithBuildEnv {
 +
-+    passthru = {
-+      inherit wrap wrapWithBuildEnv;
-+    };
++  baseName = "faust2csound";
 +
-+    preConfigure = ''
-+      makeFlags="$makeFlags prefix=$out"
++  propagatedBuildInputs = [
++    csound
++  ];
 +
-+      # The faust makefiles use 'system ?= $(shell uname -s)' but nix
-+      # defines 'system' env var, so undefine that so faust detects the
-+      # correct system.
-+      unset system
-+    '';
++  # faust2csound generated .cpp files have
++  #   #include "csdl.h"
++  # but that file is in the csound/ subdirectory
++  preFixup = ''
++    NIX_CFLAGS_COMPILE="$(printf '%s' "$NIX_CFLAGS_COMPILE" | sed 's%${csound}/include%${csound}/include/csound%')"
++  '';
 +
-+    # Remove most faust2appl scripts since they won't run properly
-+    # without additional paths setup. See faust.wrap,
-+    # faust.wrapWithBuildEnv.
-+    postInstall = ''
-+      # syntax error when eval'd directly
-+      pattern="faust2!(svg)"
-+      (shopt -s extglob; rm "$out"/bin/$pattern)
-+    '';
++}
+diff --git a/pkgs/applications/audio/faust/faust2firefox.nix b/pkgs/applications/audio/faust/faust2firefox.nix
+new file mode 100644
+index 000000000000..b2cc6f464575
+--- /dev/null
++++ b/pkgs/applications/audio/faust/faust2firefox.nix
+@@ -0,0 +1,14 @@
++{ faust
++, xdg_utils
++}:
 +
-+    postFixup = ''
-+      # Set faustpath explicitly.
-+      substituteInPlace "$out"/bin/faustpath \
-+        --replace "/usr/local /usr /opt /opt/local" "$out"
++# This just runs faust2svg, then attempts to open a browser using
++# 'xdg-open'.
 +
-+      # The 'faustoptflags' is 'source'd into other faust scripts and
-+      # not used as an executable, so patch 'uname' usage directly
-+      # rather than use makeWrapper.
-+      substituteInPlace "$out"/bin/faustoptflags \
-+        --replace uname "${coreutils}/bin/uname"
++faust.wrap {
 +
-+      # wrapper for scripts that don't need faust.wrap*
-+      for script in "$out"/bin/faust2*; do
-+        wrapProgram "$script" \
-+          --prefix PATH : "$out"/bin
-+      done
-+    '';
++  baseName = "faust2firefox";
 +
-+    meta = meta // {
-+      description = "A functional programming language for realtime audio signal processing";
-+      longDescription = ''
-+        FAUST (Functional Audio Stream) is a functional programming
-+        language specifically designed for real-time signal processing
-+        and synthesis. FAUST targets high-performance signal processing
-+        applications and audio plug-ins for a variety of platforms and
-+        standards.
-+        The Faust compiler translates DSP specifications into very
-+        efficient C++ code. Thanks to the notion of architecture,
-+        FAUST programs can be easily deployed on a large variety of
-+        audio platforms and plugin formats (jack, alsa, ladspa, maxmsp,
-+        puredata, csound, supercollider, pure, vst, coreaudio) without
-+        any change to the FAUST code.
++  runtimeInputs = [ xdg_utils ];
 +
-+        This package has just the compiler, libraries, and headers.
-+        Install faust2* for specific faust2appl scripts.
-+      '';
-+    };
++}
+diff --git a/pkgs/applications/audio/faust/faust2jack.nix b/pkgs/applications/audio/faust/faust2jack.nix
+new file mode 100644
+index 000000000000..bec523ad0210
+--- /dev/null
++++ b/pkgs/applications/audio/faust/faust2jack.nix
+@@ -0,0 +1,23 @@
++{ faust
++, gtk
++, jack2
++, opencv
++}:
 +
-+  };
++faust.wrapWithBuildEnv {
 +
-+  # Default values for faust2appl.
-+  faust2ApplBase =
-+    { baseName
-+    , dir ? "tools/faust2appls"
-+    , scripts ? [ baseName ]
-+    , ...
-+    }@args:
++  baseName = "faust2jack";
 +
-+    args // {
-+      name = "${baseName}-${version}";
++  scripts = [
++    "faust2jack"
++    "faust2jackinternal"
++    "faust2jackconsole"
++  ];
 +
-+      inherit src;
++  propagatedBuildInputs = [
++    gtk
++    jack2
++    opencv
++  ];
 +
-+      configurePhase = ":";
++}
+diff --git a/pkgs/applications/audio/faust/faust2jaqt.nix b/pkgs/applications/audio/faust/faust2jaqt.nix
+new file mode 100644
+index 000000000000..3590bc6860de
+--- /dev/null
++++ b/pkgs/applications/audio/faust/faust2jaqt.nix
+@@ -0,0 +1,22 @@
++{ faust
++, jack2
++, opencv
++, qt4
++}:
 +
-+      buildPhase = ":";
++faust.wrapWithBuildEnv {
 +
-+      installPhase = ''
-+        runHook preInstall
++  baseName = "faust2jaqt";
 +
-+        mkdir -p "$out/bin"
-+        for script in ${concatStringsSep " " scripts}; do
-+          cp "${dir}/$script" "$out/bin/"
-+        done
++  scripts = [
++    "faust2jaqt"
++    "faust2jackserver"
++  ];
 +
-+        runHook postInstall
-+      '';
++  propagatedBuildInputs = [
++    jack2
++    opencv
++    qt4
++  ];
 +
-+      postInstall = ''
-+        # For the faust2appl script, change 'faustpath' and
-+        # 'faustoptflags' to absolute paths.
-+        for script in "$out"/bin/*; do
-+          substituteInPlace "$script" \
-+            --replace ". faustpath" ". '${faust}/bin/faustpath'" \
-+            --replace ". faustoptflags" ". '${faust}/bin/faustoptflags'"
-+        done
-+      '';
++}
+diff --git a/pkgs/applications/audio/faust/faust2lv2.nix b/pkgs/applications/audio/faust/faust2lv2.nix
+new file mode 100644
+index 000000000000..4d11395e7385
+--- /dev/null
++++ b/pkgs/applications/audio/faust/faust2lv2.nix
+@@ -0,0 +1,11 @@
++{ faust
++, lv2
++}:
 +
-+      meta = meta // {
-+        description = "The ${baseName} script, part of faust functional programming language for realtime audio signal processing";
-+      };
-+    };
++faust.wrapWithBuildEnv {
 +
-+  # Some 'faust2appl' scripts, such as faust2alsa, run faust to
-+  # generate cpp code, then invoke the c++ compiler to build the code.
-+  # This builder wraps these scripts in parts of the stdenv such that
-+  # when the scripts are called outside any nix build, they behave as
-+  # if they were running inside a nix build in terms of compilers and
-+  # paths being configured (e.g. rpath is set so that compiled
-+  # binaries link to the libs inside the nix store)
-+  #
-+  # The function takes two main args: the appl name (e.g.
-+  # 'faust2alsa') and an optional list of propagatedBuildInputs. It
-+  # returns a derivation that contains only the bin/${appl} script,
-+  # wrapped up so that it will run as if it was inside a nix build
-+  # with those build inputs.
-+  #
-+  # The build input 'faust' is automatically added to the
-+  # propagatedBuildInputs.
-+  wrapWithBuildEnv =
-+    { baseName
-+    , propagatedBuildInputs ? [ ]
-+    , ...
-+    }@args:
++  baseName = "faust2lv2";
 +
-+    stdenv.mkDerivation ((faust2ApplBase args) // {
++  propagatedBuildInputs = [ lv2 ];
 +
-+      buildInputs = [ makeWrapper pkgconfig ];
-+
-+      propagatedBuildInputs = [ faust ] ++ propagatedBuildInputs;
-+
-+      postFixup = ''
-+
-+        # export parts of the build environment
-+        for script in "$out"/bin/*; do
-+          wrapProgram "$script" \
-+            --set FAUST_LIB_PATH "${faust}/lib/faust" \
-+            --prefix PATH : "$PATH" \
-+            --prefix PKG_CONFIG_PATH : "$PKG_CONFIG_PATH" \
-+            --set NIX_CFLAGS_COMPILE "\"$NIX_CFLAGS_COMPILE\"" \
-+            --set NIX_LDFLAGS "\"$NIX_LDFLAGS\""
-+        done
-+      '';
-+    });
-+
-+  # Builder for 'faust2appl' scripts, such as faust2firefox that
-+  # simply need to be wrapped with some dependencies on PATH.
-+  #
-+  # The build input 'faust' is automatically added to the PATH.
-+  wrap =
-+    { baseName
-+    , runtimeInputs ? [ ]
-+    , ...
-+    }@args:
-+
-+    let
-+
-+      runtimePath = concatStringsSep ":" (map (p: "${p}/bin") ([ faust ] ++ runtimeInputs));
-+
-+    in stdenv.mkDerivation ((faust2ApplBase args) // {
-+
-+      buildInputs = [ makeWrapper ];
-+
-+      postFixup = ''
-+        for script in "$out"/bin/*; do
-+          wrapProgram "$script" --prefix PATH : "${runtimePath}"
-+        done
-+      '';
-+
-+    });
-+
-+in faust
++}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 755339bf79fa..ac68ef3ec8f2 100644
+index ac68ef3ec8f2..7a00666745ec 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13516,6 +13516,8 @@ let
+@@ -13518,6 +13518,20 @@ let
  
-   fakenes = callPackage ../misc/emulators/fakenes { };
+   faust = callPackage ../applications/audio/faust { };
  
-+  faust = callPackage ../applications/audio/faust { };
++  faust2alqt = callPackage ../applications/audio/faust/faust2alqt.nix { };
++
++  faust2alsa = callPackage ../applications/audio/faust/faust2alsa.nix { };
++
++  faust2csound = callPackage ../applications/audio/faust/faust2csound.nix { };
++
++  faust2firefox = callPackage ../applications/audio/faust/faust2firefox.nix { };
++
++  faust2jack = callPackage ../applications/audio/faust/faust2jack.nix { };
++
++  faust2jaqt = callPackage ../applications/audio/faust/faust2jaqt.nix { };
++
++  faust2lv2 = callPackage ../applications/audio/faust/faust2lv2.nix { };
 +
    fceux = callPackage ../misc/emulators/fceux { };
  
