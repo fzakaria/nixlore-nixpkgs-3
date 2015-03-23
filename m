@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "gridaphobe" <gridaphobe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libcxx[abi]: use clang-override stdenv to build
-Date: Mon, 23 Mar 2015 15:27:08 +0000
-Message-ID: <6942.c85049465@nixpkgs.nixlore.dev>
+Date: Mon, 23 Mar 2015 15:30:11 +0000
+Message-ID: <6942.c85050387@nixpkgs.nixlore.dev>
 In-Reply-To: <6942@nixpkgs.nixlore.dev>
 References: <6942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6942#issuecomment-85049465
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6942#issuecomment-85050387
+X-GitHub-Login: gridaphobe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you know why cmake barfs with the newly-built clang?
+The stdenv in llvmPackages is somehow incomplete, it lacks `make` and `install_name_tool`, and probably other things too. I have no clue why that is though..
