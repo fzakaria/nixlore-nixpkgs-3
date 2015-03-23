@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "kevinmarsh" <kevinmarsh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] New packages for luabind, stxxl and osrm-backend
-Date: Mon, 23 Mar 2015 09:03:16 +0000
-Message-ID: <6867.c84898923@nixpkgs.nixlore.dev>
-In-Reply-To: <6867@nixpkgs.nixlore.dev>
-References: <6867@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update python package requests2 2.5.1 -> 2.6.0
+Date: Mon, 23 Mar 2015 09:32:31 +0000
+Message-ID: <6944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6867#issuecomment-84898923
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6944
+X-GitHub-Login: kevinmarsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built locally, thanks.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6944
+base-commit: 3af17021d4f6379acb2d81cdb015435c202ffa12
