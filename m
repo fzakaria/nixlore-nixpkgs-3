@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "joelmo" <joelmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_error:_build_of_=E2=80=98/nix/store/cpkhlkq5gzm1gz9sgawzqxl?= =?utf-8?q?49hfpqyy3-git-2.3.3.drv=E2=80=99_failed?=
-Date: Mon, 23 Mar 2015 16:00:07 +0000
-Message-ID: <6912.closed.1427126407@nixpkgs.nixlore.dev>
-In-Reply-To: <6912@nixpkgs.nixlore.dev>
-References: <6912@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] searx: update 0.3.0 -> 0.7.0 + fetchgit -> fetchurl
+Date: Mon, 23 Mar 2015 16:26:54 +0000
+Message-ID: <6950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6912
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6950
+X-GitHub-Login: joelmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/6950
+base-commit: 7811c40974b81619fbf26d0c982cab13f8addd30
