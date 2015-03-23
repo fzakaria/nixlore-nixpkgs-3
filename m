@@ -1,15 +1,22 @@
-From: "adnelson" <adnelson@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `buildPythonPackage` does not seem to propagate inputs passed via directory
-Date: Mon, 23 Mar 2015 18:46:17 +0000
-Message-ID: <6955.c85139749@nixpkgs.nixlore.dev>
-In-Reply-To: <6955@nixpkgs.nixlore.dev>
-References: <6955@nixpkgs.nixlore.dev>
+Subject: Does the EC2 image builder need to run in a VM?
+Date: Mon, 23 Mar 2015 19:38:39 +0000
+Message-ID: <6956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6955#issuecomment-85139749
-X-GitHub-Login: adnelson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6956
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar thanks for taking a look :smile:
+Currently `amazon-image.nix` contains
+
+``` nix
+      pkgs.vmTools.runInLinuxVM (
+```
+
+but only seems to be doing simple mount and copy operations inside it. It seems like it would be a bit simpler if there were no VM in the picture, but I'm probably missing something.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/6956
