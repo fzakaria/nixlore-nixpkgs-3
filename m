@@ -1,15 +1,18 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcxx[abi]: use clang-override stdenv to build
-Date: Mon, 23 Mar 2015 13:51:58 +0000
-Message-ID: <6942.c85004793@nixpkgs.nixlore.dev>
-In-Reply-To: <6942@nixpkgs.nixlore.dev>
-References: <6942@nixpkgs.nixlore.dev>
+Subject: libc++abi broken on Darwin
+Date: Mon, 23 Mar 2015 14:45:47 +0000
+Message-ID: <6949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6942#issuecomment-85004793
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6949
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will review this later today or tomorrow morning at latest.
+See http://hydra.nixos.org/build/20597887. Since this is a dependency of stdenv, nothing builds anymore.
+
+May be a cmake issue.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/6949
