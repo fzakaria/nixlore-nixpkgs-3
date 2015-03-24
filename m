@@ -1,15 +1,15 @@
-From: "bdimcheff" <bdimcheff@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add packages brasero and soundjuicer
-Date: Tue, 24 Mar 2015 13:33:04 +0000
-Message-ID: <6913.c85498142@nixpkgs.nixlore.dev>
-In-Reply-To: <6913@nixpkgs.nixlore.dev>
-References: <6913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcxx[abi]: use clang-override stdenv to build
+Date: Tue, 24 Mar 2015 13:41:19 +0000
+Message-ID: <6942.c85500780@nixpkgs.nixlore.dev>
+In-Reply-To: <6942@nixpkgs.nixlore.dev>
+References: <6942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6913#issuecomment-85498142
-X-GitHub-Login: bdimcheff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6942#issuecomment-85500780
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@offlinehacker I think this is all set now
+Rough guess that I can't test yet: the combination of clang with purity patches + nativeTools = true is the problem here.
