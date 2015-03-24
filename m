@@ -1,85 +1,67 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/25] redshift: update 1.9.1 -> git-20150222
-Date: Tue, 24 Mar 2015 22:17:41 +0000
-Message-ID: <6969.patch.a78e22fdd87f@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/25] rss-glx: update 0.8.1 -> 0.9.1, add meta, rename attribute in all-packages
+Date: Tue, 24 Mar 2015 22:17:42 +0000
+Message-ID: <6969.patch.8f937c437239@nixpkgs.nixlore.dev>
 In-Reply-To: <6969@nixpkgs.nixlore.dev>
 References: <6969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6969/commits/a78e22fdd87fdd12224c21b45c5c8b22fcb66026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6969/commits/8f937c4372398c44862e0c291f59f43b9612fa19
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/redshift/default.nix | 22 ++++++++++++---------
- pkgs/top-level/all-packages.nix             |  2 --
- 2 files changed, 13 insertions(+), 11 deletions(-)
+ pkgs/misc/screensavers/rss-glx/default.nix | 20 +++++++++++++++-----
+ pkgs/top-level/all-packages.nix            |  3 ++-
+ 2 files changed, 17 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/misc/redshift/default.nix b/pkgs/applications/misc/redshift/default.nix
-index 6070c560815d..bcc8673917c7 100644
---- a/pkgs/applications/misc/redshift/default.nix
-+++ b/pkgs/applications/misc/redshift/default.nix
-@@ -1,13 +1,15 @@
--{ fetchurl, stdenv, libX11, libXrandr, libXxf86vm, libxcb, pkgconfig, python
-+{ fetchFromGitHub, stdenv, libX11, libXrandr, libXxf86vm, libxcb, pkgconfig, python
- , randrproto, xcbutil, xf86vidmodeproto, autoconf, automake, gettext, glib
- , GConf, dbus, dbus_glib, makeWrapper, gtk, pygtk, pyxdg, geoclue }:
+diff --git a/pkgs/misc/screensavers/rss-glx/default.nix b/pkgs/misc/screensavers/rss-glx/default.nix
+index a41fe5afb9ee..42f543f451fb 100644
+--- a/pkgs/misc/screensavers/rss-glx/default.nix
++++ b/pkgs/misc/screensavers/rss-glx/default.nix
+@@ -1,14 +1,24 @@
+ {stdenv, fetchurl, x11, mesa, pkgconfig, imagemagick, libtiff, bzip2}:
  
- stdenv.mkDerivation rec {
--  version = "1.9.1";
-+  version = "git-20150222";
-   name = "redshift-${version}";
--  src = fetchurl {
--    url = "https://github.com/jonls/redshift/archive/v${version}.tar.gz";
--    sha256 = "0rj7lyg4ikwpk1hr1k2bgk9gjqvvv51z8hydsgpx2k2lqdv6lqri";
-+  src = fetchFromGitHub {
-+    owner = "jonls";
-+    repo  = "redshift";
-+    rev   = "8b0a67a2538d7c79b74086caab07735fa97aa047";
-+    sha256 = "0559ljri81iyig9j5i259nzb0z2ml37hhw5ppclcv6l25bzrkgip";
+-stdenv.mkDerivation {
+-  name = "rss-glx-0.8.1";
+-  
++stdenv.mkDerivation rec {
++  version = "0.9.1";
++  name = "rss-glx-${version}";
++
+   src = fetchurl {
+-    url = mirror://sourceforge/rss-glx/rss-glx_0.8.1.tar.bz2;
+-    sha256 = "1fs2xavyf9i6vcdmdnpyi9rbnrg05ldd49bvlcwpn5igv2g400yg";
++    url = "mirror://sourceforge/rss-glx/rss-glx_${version}.tar.bz2";
++    sha256 = "1aikafjqrfmv23jnrrm5d56dg6injh4l67zjdxzdapv9chw7g3cg";
    };
  
-   buildInputs = [
-@@ -21,11 +23,13 @@ stdenv.mkDerivation rec {
-   '';
+   buildInputs = [x11 mesa pkgconfig imagemagick libtiff bzip2];
  
-   preInstall = ''
--    substituteInPlace src/redshift-gtk/redshift-gtk python --replace "/usr/bin/env python" "${python}/bin/${python.executable}"
-+    substituteInPlace src/redshift-gtk/redshift-gtk python \
-+      --replace "/usr/bin/env python" "${python}/bin/${python.executable}"
-   '';
- 
-   postInstall = ''
--    wrapProgram "$out/bin/redshift-gtk" --prefix PYTHONPATH : $PYTHONPATH:${pygtk}/lib/${python.libPrefix}/site-packages/gtk-2.0:${pyxdg}/lib/${python.libPrefix}/site-packages/pyxdg:$out/lib/${python.libPrefix}/site-packages
-+    wrapProgram "$out/bin/redshift-gtk" \
-+      --prefix PYTHONPATH : $PYTHONPATH:${pygtk}/lib/${python.libPrefix}/site-packages/gtk-2.0:${pyxdg}/lib/${python.libPrefix}/site-packages/pyxdg:$out/lib/${python.libPrefix}/site-packages
-   '';
- 
-   meta = with stdenv.lib; {
-@@ -37,9 +41,9 @@ stdenv.mkDerivation rec {
-       temperature transitions smoothly from night to daytime
-       temperature to allow your eyes to slowly adapt.
-       '';
--    license = stdenv.lib.licenses.gpl3Plus;
-+    license = licenses.gpl3Plus;
-     homepage = http://jonls.dk/redshift;
-     platforms = platforms.linux;
-     maintainers = [ maintainers.mornfall ];
--  }; 
+   NIX_CFLAGS_COMPILE = "-I${imagemagick}/include/ImageMagick";
++
++  meta = {
++    description = "Really Slick Screensavers Port to GLX";
++    longDescription = ''
++      This package currently contains all of the screensavers from the
++      original collection, plus a few others.
++    '';
++    licence = stdenv.lib.licenses.gpl2;
 +  };
  }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 23219e84b153..1d4d1c0454f0 100644
+index 1d4d1c0454f0..5d771be636e3 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13042,8 +13042,6 @@ let
-   };
+@@ -13709,7 +13709,8 @@ let
+     retroarch = retroarchBare;
+   });
  
-   redshift = callPackage ../applications/misc/redshift {
--    inherit (xorg) libX11 libXrandr libxcb randrproto libXxf86vm
--      xf86vidmodeproto;
-     inherit (gnome) GConf;
-     inherit (pythonPackages) pyxdg;
-     geoclue = geoclue2;
+-  rssglx = callPackage ../misc/screensavers/rss-glx { };
++  rss-glx = callPackage ../misc/screensavers/rss-glx { };
++  rssglx = builtins.trace "WARNING: rssglx package was renamed to rss-glx" pkgs.rss-glx;
+ 
+   runit = callPackage ../tools/system/runit { };
+ 
