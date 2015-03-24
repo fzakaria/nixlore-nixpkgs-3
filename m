@@ -1,19 +1,23 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support sensible NixOS-on-EC2 startup from userdata
-Date: Tue, 24 Mar 2015 22:21:01 +0000
-Message-ID: <6662.c85717308@nixpkgs.nixlore.dev>
-In-Reply-To: <6662@nixpkgs.nixlore.dev>
-References: <6662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Easy to check to be unquestionably good changes
+Date: Tue, 24 Mar 2015 22:24:58 +0000
+Message-ID: <6968.c85718570@nixpkgs.nixlore.dev>
+In-Reply-To: <6968@nixpkgs.nixlore.dev>
+References: <6968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6662#issuecomment-85717308
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6968#issuecomment-85718570
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My current status is that I've amended the service in `ec2-data.nix` to inject a file imported from the default configuration.nix from user-data. It then populates the channel and runs `nixos-rebuild switch`. 
+That's a pity because
+a) it is non-modular, e.g. a NixOS module may need a package with some specific feature, if it overrides the package and I override the same package, no one can guarantee what will happen.
+b) I'm working my way into making nixpkgs.config to be as usable as NixOs so that setting
 
-Unfortunately, I can't sensibly run `nixos-rebuild switch` inside a service, because doing so shuts down running services and thus kills itself mid-operation.
+```
+nixpkgs.config.common.wirelessSupport = true;
+```
 
-I'm at a bit of a loss as to how to make it work nicely. It might make sense to have everything happen during `boot.postBootCommands`, but I'm not sure if that'll cause other issues. Anyone have any ideas? @shlevy?
+would configure all the packages that support this option. Much better than overrides IMHO.
