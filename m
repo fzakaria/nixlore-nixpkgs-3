@@ -1,17 +1,17 @@
-From: "rbvermaa" <rbvermaa@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support sensible NixOS-on-EC2 startup from userdata
-Date: Tue, 24 Mar 2015 08:18:36 +0000
-Message-ID: <6662.c85392361@nixpkgs.nixlore.dev>
-In-Reply-To: <6662@nixpkgs.nixlore.dev>
-References: <6662@nixpkgs.nixlore.dev>
+Subject: Re: services.httpd: Improve virtualHosts and subservices.
+Date: Tue, 24 Mar 2015 09:03:01 +0000
+Message-ID: <6960.c85410305@nixpkgs.nixlore.dev>
+In-Reply-To: <6960@nixpkgs.nixlore.dev>
+References: <6960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6662#issuecomment-85392361
-X-GitHub-Login: rbvermaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6960#issuecomment-85410305
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, EBS creation currently is done 'on ec2' and uses a channel. As Amazon EC2 now supports uploading an image for EBS (previously only possible for S3 backed images), we should use this import facility and rewrite the create-ebs-amis.py script to use that.
+Why should we get rid of per-server options?
 
-http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/importing-your-volumes-into-amazon-ebs.html
+We should get rid of `subservices` though. Those should be implemented as regular modules.
