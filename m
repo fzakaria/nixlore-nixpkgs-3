@@ -1,31 +1,31 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/25] qemu: start using config
-Date: Tue, 24 Mar 2015 22:17:36 +0000
-Message-ID: <6969.patch.f4bbe8634811@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/25] pythonPackages: notmuch: fix sourceRoot so that one can use overrides in top-level notmuch and still have this work
+Date: Tue, 24 Mar 2015 22:17:37 +0000
+Message-ID: <6969.patch.02f2ccdbcbef@nixpkgs.nixlore.dev>
 In-Reply-To: <6969@nixpkgs.nixlore.dev>
 References: <6969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6969/commits/f4bbe863481152bd24cc0d3cf381a7772dea8ce6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6969/commits/02f2ccdbcbef20bc17754d2e5fafc9f97572ae0c
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 +-
+ pkgs/top-level/python-packages.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ee2bc9119f13..2bbe30957cbd 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11418,7 +11418,7 @@ let
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c01b3b59ee0f..bdc3be08bc8d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6885,7 +6885,7 @@ let
  
-   eiskaltdcpp = callPackage ../applications/networking/p2p/eiskaltdcpp { lua5 = lua5_1; };
+     src = pkgs.notmuch.src;
  
--  qemu = callPackage ../applications/virtualization/qemu { };
-+  qemu = callPackage ../applications/virtualization/qemu (config.qemu or {});
+-    sourceRoot = "${pkgs.notmuch.name}/bindings/python";
++    sourceRoot = "${pkgs.notmuch.src.name}/bindings/python";
  
-   qmmp = callPackage ../applications/audio/qmmp { };
+     buildInputs = with self; [ python pkgs.notmuch ];
  
