@@ -1,74 +1,63 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/25] tolua++ (toluapp): add version 1.0.92
-Date: Tue, 24 Mar 2015 22:17:39 +0000
-Message-ID: <6969.patch.777415c64842@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/25] physlock: add version git-20150126
+Date: Tue, 24 Mar 2015 22:17:40 +0000
+Message-ID: <6969.patch.5566f01112a2@nixpkgs.nixlore.dev>
 In-Reply-To: <6969@nixpkgs.nixlore.dev>
 References: <6969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6969/commits/777415c64842720918fc4a87b863e51afd85beab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6969/commits/5566f01112a2eaaaec385cc73bd6967260be3375
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/toluapp/default.nix | 33 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  4 +++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/tools/toluapp/default.nix
+ pkgs/misc/screensavers/physlock/default.nix | 24 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/misc/screensavers/physlock/default.nix
 
-diff --git a/pkgs/development/tools/toluapp/default.nix b/pkgs/development/tools/toluapp/default.nix
+diff --git a/pkgs/misc/screensavers/physlock/default.nix b/pkgs/misc/screensavers/physlock/default.nix
 new file mode 100644
-index 000000000000..8aa33b322194
+index 000000000000..683b70120580
 --- /dev/null
-+++ b/pkgs/development/tools/toluapp/default.nix
-@@ -0,0 +1,33 @@
-+{ stdenv, fetchFromGitHub, scons, lua }:
++++ b/pkgs/misc/screensavers/physlock/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, fetchFromGitHub }:
 +
 +stdenv.mkDerivation rec {
-+  version = "1.0.92";
-+  name = "toluapp-${version}";
-+
++  version = "git-20150126";
++  name = "physlock-${version}";
 +  src = fetchFromGitHub {
-+    owner = "eddieringle";
-+    repo  = "toluapp";
-+    rev   = "b1e680dc486c17128a3c21f89db1693ff06c02b1";
-+    sha256 = "1d1a9bll9825dg4mz71vwykvfd3s5zi2yvzbfsvlr3qz1l3zqfwb";
++    owner  = "muennich";
++    repo   = "physlock";
++    rev    = "b64dccc8c22710f8bf01eb5419590cdb0e65cabb";
++    sha256 = "1dapkwj3y6bb4j8q4glms7zsqm7drr37nrnr30sbahwq67rnvzcc";
 +  };
-+
-+  buildInputs = [ lua scons ];
-+
-+  patches = [ /home/oxij/src/toluapp/oxij.patch ];
 +
 +  preConfigure = ''
-+    substituteInPlace config_posix.py \
-+      --replace /usr/local $out
++    substituteInPlace Makefile \
++      --replace /usr/local $out \
++      --replace "-m 4755 -o root -g root" ""
 +  '';
 +
-+  NIX_CFLAGS_COMPILE = "-fPIC";
-+
-+  buildPhase = ''scons''; #--help ; exit 1'';
-+
-+  installPhase = ''scons install'';
-+
-+  meta = {
-+    licence = stdenv.lib.licenses.mit;
++  meta = with stdenv.lib; {
++    description = "A secure suspend/hibernate-friendly alternative to `vlock -an` without PAM support";
++    license = licenses.gpl2;
++    platforms = platforms.linux;
 +  };
-+
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2bbe30957cbd..938e9a210372 100644
+index 938e9a210372..23219e84b153 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4482,6 +4482,10 @@ let
+@@ -13689,6 +13689,8 @@ let
  
-   luarocks = luaPackages.luarocks;
+   phabricator = callPackage ../misc/phabricator { };
  
-+  toluapp = callPackage ../development/tools/toluapp {
-+    lua = lua5_1; # doesn't work with any other :(
-+  };
++  physlock = callPackage ../misc/screensavers/physlock { };
 +
-   ### END OF LUA
+   pjsip = callPackage ../applications/networking/pjsip { };
  
-   lush2 = callPackage ../development/interpreters/lush {};
+   polytable = callPackage ../tools/typesetting/tex/polytable { };
