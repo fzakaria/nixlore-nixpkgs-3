@@ -1,66 +1,108 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/25] dbus: rename useX11 option into x11Support, start using config
-Date: Tue, 24 Mar 2015 22:17:43 +0000
-Message-ID: <6969.patch.aa2fc470edaf@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/25] python 2.7: add x11Support option, start using config
+Date: Tue, 24 Mar 2015 22:17:44 +0000
+Message-ID: <6969.patch.9a75e5d5eae2@nixpkgs.nixlore.dev>
 In-Reply-To: <6969@nixpkgs.nixlore.dev>
 References: <6969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6969/commits/aa2fc470edaf2df6092485e392d7be9c06489c27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6969/commits/9a75e5d5eae2f24438b4659c47d2a8dd8ec71241
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/dbus/default.nix | 10 +++++++---
- pkgs/top-level/all-packages.nix             |  2 +-
- 2 files changed, 8 insertions(+), 4 deletions(-)
+ .../interpreters/python/2.7/default.nix       | 30 +++++++++++++++----
+ pkgs/top-level/all-packages.nix               |  4 +--
+ 2 files changed, 27 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/libraries/dbus/default.nix b/pkgs/development/libraries/dbus/default.nix
-index 8fc75721c23a..ad836ac732d1 100644
---- a/pkgs/development/libraries/dbus/default.nix
-+++ b/pkgs/development/libraries/dbus/default.nix
-@@ -1,6 +1,10 @@
- { stdenv, fetchurl, pkgconfig, autoconf, automake, libtool
- , expat, systemd, glib, dbus_glib, python
--, libX11, libICE, libSM, useX11 ? (stdenv.isLinux || stdenv.isDarwin) }:
-+, libX11 ? null, libICE ? null, libSM ? null, x11Support ? (stdenv.isLinux || stdenv.isDarwin) }:
+diff --git a/pkgs/development/interpreters/python/2.7/default.nix b/pkgs/development/interpreters/python/2.7/default.nix
+index 0d7490d910c1..8b24fe004631 100644
+--- a/pkgs/development/interpreters/python/2.7/default.nix
++++ b/pkgs/development/interpreters/python/2.7/default.nix
+@@ -1,7 +1,19 @@
+-{ stdenv, fetchurl, zlib ? null, zlibSupport ? true, bzip2, includeModules ? false
+-, sqlite, tcl, tk, x11, openssl, readline, db, ncurses, gdbm, libX11, self, callPackage }:
++{ stdenv, fetchurl, self, callPackage
++, bzip2, openssl
 +
-+assert x11Support -> libX11 != null
-+                  && libICE != null
-+                  && libSM != null;
++, includeModules ? false
++
++, db, gdbm, ncurses, sqlite, readline
++
++, tcl ? null, tk ? null, x11 ? null, libX11 ? null, x11Support ? true
++, zlib ? null, zlibSupport ? true
++}:
  
- let
-   version = "1.8.16";
-@@ -8,7 +12,7 @@ let
+ assert zlibSupport -> zlib != null;
++assert x11Support -> tcl != null
++                  && tk != null
++                  && x11 != null
++                  && libX11 != null;
  
-   inherit (stdenv) lib;
+ with stdenv.lib;
  
--  buildInputsX = lib.optionals useX11 [ libX11 libICE libSM ];
-+  buildInputsX = lib.optionals x11Support [ libX11 libICE libSM ];
+@@ -28,7 +40,7 @@ let
+       # if DETERMINISTIC_BUILD env var is set
+       ./deterministic-build.patch
+     ];
+-    
++
+   preConfigure = ''
+       # Purity.
+       for i in /usr /sw /opt /pkg; do
+@@ -48,7 +60,11 @@ let
  
-   # also other parts than "libs" need this statically linked lib
-   makeInternalLib = "(cd dbus && make libdbus-internal.la)";
-@@ -57,7 +61,7 @@ let
-       "--sysconfdir=/etc"
-       "--with-session-socket-dir=/tmp"
-       "--with-systemdsystemunitdir=$(out)/etc/systemd/system"
--    ] ++ lib.optional (!useX11) "--without-x";
-+    ] ++ lib.optional (!x11Support) "--without-x";
+   buildInputs =
+     optional (stdenv ? cc && stdenv.cc.libc != null) stdenv.cc.libc ++
+-    [ bzip2 openssl ] ++ optionals includeModules [ db openssl ncurses gdbm libX11 readline x11 tcl tk sqlite ]
++    [ bzip2 openssl ]
++    ++ optionals includeModules (
++        [ db gdbm ncurses sqlite readline
++        ] ++ optionals x11Support [ tcl tk x11 libX11 ]
++    )
+     ++ optional zlibSupport zlib;
  
-     enableParallelBuilding = true;
+   # Build the basic Python interpreter without modules that have
+@@ -87,7 +103,7 @@ let
+         ln -s $out/share/man/man1/{python2.7.1.gz,python.1.gz}
  
+         paxmark E $out/bin/python${majorVersion}
+-        
++
+         ${ optionalString includeModules "$out/bin/python ./setup.py build_ext"}
+       '';
+ 
+@@ -192,11 +208,15 @@ let
+       deps = [ sqlite ];
+     };
+ 
++  } // optionalAttrs x11Support {
++
+     tkinter = buildInternalPythonModule {
+       moduleName = "tkinter";
+       deps = [ tcl tk x11 libX11 ];
+     };
+ 
++  } // {
++
+     readline = buildInternalPythonModule {
+       moduleName = "readline";
+       internalName = "readline";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5d771be636e3..706bbde53b8b 100644
+index 706bbde53b8b..89f71015baff 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -5543,7 +5543,7 @@ let
-   db6 = db60;
-   db60 = callPackage ../development/libraries/db/db-6.0.nix { };
- 
--  dbus = callPackage ../development/libraries/dbus { };
-+  dbus = callPackage ../development/libraries/dbus (config.dbus or {});
-   dbus_cplusplus  = callPackage ../development/libraries/dbus-cplusplus { };
-   dbus_glib       = callPackage ../development/libraries/dbus-glib { };
-   dbus_java       = callPackage ../development/libraries/java/dbus-java { };
+@@ -4576,9 +4576,9 @@ let
+     db = db47;
+     self = python26;
+   };
+-  python27 = callPackage ../development/interpreters/python/2.7 {
++  python27 = callPackage ../development/interpreters/python/2.7 ({
+     self = python27;
+-  };
++  } // (config.python27 or {}));
+   python32 = callPackage ../development/interpreters/python/3.2 {
+     self = python32;
+   };
