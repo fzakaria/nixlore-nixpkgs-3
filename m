@@ -1,63 +1,85 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/25] physlock: add version git-20150126
-Date: Tue, 24 Mar 2015 22:17:40 +0000
-Message-ID: <6969.patch.5566f01112a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/25] redshift: update 1.9.1 -> git-20150222
+Date: Tue, 24 Mar 2015 22:17:41 +0000
+Message-ID: <6969.patch.a78e22fdd87f@nixpkgs.nixlore.dev>
 In-Reply-To: <6969@nixpkgs.nixlore.dev>
 References: <6969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6969/commits/5566f01112a2eaaaec385cc73bd6967260be3375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6969/commits/a78e22fdd87fdd12224c21b45c5c8b22fcb66026
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/screensavers/physlock/default.nix | 24 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/misc/screensavers/physlock/default.nix
+ pkgs/applications/misc/redshift/default.nix | 22 ++++++++++++---------
+ pkgs/top-level/all-packages.nix             |  2 --
+ 2 files changed, 13 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/misc/screensavers/physlock/default.nix b/pkgs/misc/screensavers/physlock/default.nix
-new file mode 100644
-index 000000000000..683b70120580
---- /dev/null
-+++ b/pkgs/misc/screensavers/physlock/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, fetchFromGitHub }:
-+
-+stdenv.mkDerivation rec {
-+  version = "git-20150126";
-+  name = "physlock-${version}";
+diff --git a/pkgs/applications/misc/redshift/default.nix b/pkgs/applications/misc/redshift/default.nix
+index 6070c560815d..bcc8673917c7 100644
+--- a/pkgs/applications/misc/redshift/default.nix
++++ b/pkgs/applications/misc/redshift/default.nix
+@@ -1,13 +1,15 @@
+-{ fetchurl, stdenv, libX11, libXrandr, libXxf86vm, libxcb, pkgconfig, python
++{ fetchFromGitHub, stdenv, libX11, libXrandr, libXxf86vm, libxcb, pkgconfig, python
+ , randrproto, xcbutil, xf86vidmodeproto, autoconf, automake, gettext, glib
+ , GConf, dbus, dbus_glib, makeWrapper, gtk, pygtk, pyxdg, geoclue }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.9.1";
++  version = "git-20150222";
+   name = "redshift-${version}";
+-  src = fetchurl {
+-    url = "https://github.com/jonls/redshift/archive/v${version}.tar.gz";
+-    sha256 = "0rj7lyg4ikwpk1hr1k2bgk9gjqvvv51z8hydsgpx2k2lqdv6lqri";
 +  src = fetchFromGitHub {
-+    owner  = "muennich";
-+    repo   = "physlock";
-+    rev    = "b64dccc8c22710f8bf01eb5419590cdb0e65cabb";
-+    sha256 = "1dapkwj3y6bb4j8q4glms7zsqm7drr37nrnr30sbahwq67rnvzcc";
++    owner = "jonls";
++    repo  = "redshift";
++    rev   = "8b0a67a2538d7c79b74086caab07735fa97aa047";
++    sha256 = "0559ljri81iyig9j5i259nzb0z2ml37hhw5ppclcv6l25bzrkgip";
+   };
+ 
+   buildInputs = [
+@@ -21,11 +23,13 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   preInstall = ''
+-    substituteInPlace src/redshift-gtk/redshift-gtk python --replace "/usr/bin/env python" "${python}/bin/${python.executable}"
++    substituteInPlace src/redshift-gtk/redshift-gtk python \
++      --replace "/usr/bin/env python" "${python}/bin/${python.executable}"
+   '';
+ 
+   postInstall = ''
+-    wrapProgram "$out/bin/redshift-gtk" --prefix PYTHONPATH : $PYTHONPATH:${pygtk}/lib/${python.libPrefix}/site-packages/gtk-2.0:${pyxdg}/lib/${python.libPrefix}/site-packages/pyxdg:$out/lib/${python.libPrefix}/site-packages
++    wrapProgram "$out/bin/redshift-gtk" \
++      --prefix PYTHONPATH : $PYTHONPATH:${pygtk}/lib/${python.libPrefix}/site-packages/gtk-2.0:${pyxdg}/lib/${python.libPrefix}/site-packages/pyxdg:$out/lib/${python.libPrefix}/site-packages
+   '';
+ 
+   meta = with stdenv.lib; {
+@@ -37,9 +41,9 @@ stdenv.mkDerivation rec {
+       temperature transitions smoothly from night to daytime
+       temperature to allow your eyes to slowly adapt.
+       '';
+-    license = stdenv.lib.licenses.gpl3Plus;
++    license = licenses.gpl3Plus;
+     homepage = http://jonls.dk/redshift;
+     platforms = platforms.linux;
+     maintainers = [ maintainers.mornfall ];
+-  }; 
 +  };
-+
-+  preConfigure = ''
-+    substituteInPlace Makefile \
-+      --replace /usr/local $out \
-+      --replace "-m 4755 -o root -g root" ""
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "A secure suspend/hibernate-friendly alternative to `vlock -an` without PAM support";
-+    license = licenses.gpl2;
-+    platforms = platforms.linux;
-+  };
-+}
+ }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 938e9a210372..23219e84b153 100644
+index 23219e84b153..1d4d1c0454f0 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13689,6 +13689,8 @@ let
+@@ -13042,8 +13042,6 @@ let
+   };
  
-   phabricator = callPackage ../misc/phabricator { };
- 
-+  physlock = callPackage ../misc/screensavers/physlock { };
-+
-   pjsip = callPackage ../applications/networking/pjsip { };
- 
-   polytable = callPackage ../tools/typesetting/tex/polytable { };
+   redshift = callPackage ../applications/misc/redshift {
+-    inherit (xorg) libX11 libXrandr libxcb randrproto libXxf86vm
+-      xf86vidmodeproto;
+     inherit (gnome) GConf;
+     inherit (pythonPackages) pyxdg;
+     geoclue = geoclue2;
