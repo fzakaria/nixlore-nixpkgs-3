@@ -1,36 +1,39 @@
 From: "Chris Double" <chris.double@double.co.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Update tor to 0.2.5.11
-Date: Wed, 25 Mar 2015 00:58:05 +0000
-Message-ID: <6972.patch.9549f1c88f3f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Update tor-browser to 4.0.5
+Date: Wed, 25 Mar 2015 00:58:06 +0000
+Message-ID: <6972.patch.9369daf1343d@nixpkgs.nixlore.dev>
 In-Reply-To: <6972@nixpkgs.nixlore.dev>
 References: <6972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6972/commits/9549f1c88f3f8d4c36c10260a3bb77caa13e1b43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6972/commits/9369daf1343d499242d120f89901db78ce007a5e
 X-GitHub-Login: doublec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/tor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/security/tor/torbrowser.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/security/tor/default.nix b/pkgs/tools/security/tor/default.nix
-index 54a76280a1cc..db3fe3197fa5 100644
---- a/pkgs/tools/security/tor/default.nix
-+++ b/pkgs/tools/security/tor/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, libevent, openssl, zlib, torsocks }:
+diff --git a/pkgs/tools/security/tor/torbrowser.nix b/pkgs/tools/security/tor/torbrowser.nix
+index 750ab3708729..3e6e50281118 100644
+--- a/pkgs/tools/security/tor/torbrowser.nix
++++ b/pkgs/tools/security/tor/torbrowser.nix
+@@ -20,13 +20,13 @@ let
  
- stdenv.mkDerivation rec {
--  name = "tor-0.2.5.10";
-+  name = "tor-0.2.5.11";
+ in stdenv.mkDerivation rec {
+   name = "tor-browser-${version}";
+-  version = "4.0.4";
++  version = "4.0.5";
  
    src = fetchurl {
-     url = "https://archive.torproject.org/tor-package-archive/${name}.tar.gz";
--    sha256 = "0fx8qnwh2f8ykfx0np4hyznjfi4xfy96z59pk96y3zyjvjjh5pdk";
-+    sha256 = "0sb7ai8r9c0nvdagjrbfqpri6x4njfxv954fxrjv46rzkkpgmq5f";
+     url = "https://archive.torproject.org/tor-package-archive/torbrowser/${version}/tor-browser-linux${bits}-${version}_en-US.tar.xz";
+     sha256 = if bits == "64" then
+-      "0f0a07905daaf714322bc54cf25ed0e3b8ef91aeb937ab0df2d39010c9ee7b82" else
+-      "f527b85a057ae402fa1dc84e6c175071e6448300cd2ebdd0d50494e1dd605185";
++      "0w1vq2fvk0ik503vz02znk80ywpnsybx0sc6906q7sbk3i7ggxp1" else
++      "1yljz43kyl6pmri1xnxmfxh6nphczvwgbrdgdsimc05zsfbrh363";
    };
  
-   # Note: torsocks is specified as a dependency, as the distributed
+   patchPhase = ''
