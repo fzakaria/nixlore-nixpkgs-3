@@ -1,39 +1,42 @@
 From: "Spencer Whitt" <sw@swhitt.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] x264: snapshot-20130424-2245-stable -> snapshot-20141218-2245-stable
-Date: Wed, 25 Mar 2015 22:16:18 +0000
-Message-ID: <6984.patch.98bf3f9d395f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] x264: Add option to encode videos as bit depth 10
+Date: Wed, 25 Mar 2015 22:16:19 +0000
+Message-ID: <6984.patch.3630a37dd533@nixpkgs.nixlore.dev>
 In-Reply-To: <6984@nixpkgs.nixlore.dev>
 References: <6984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6984/commits/98bf3f9d395f538d83ae5c335b3a0f251ca84c21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6984/commits/3630a37dd5330fb1c681597b294abe41186362ba
 X-GitHub-Login: spwhitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update fixes configure error on Darwin
+At compile time libx264 must be configured to encode videos in either 8
+bit depth or 10 bit depth. It is not possible to compile libx264 to
+support both bit depths simultaneously. This exposes the bit depth
+compile option.
 ---
- pkgs/development/libraries/x264/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/x264/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/libraries/x264/default.nix b/pkgs/development/libraries/x264/default.nix
-index 51666e3ba6de..c440493072e2 100644
+index c440493072e2..9422a8f9ab01 100644
 --- a/pkgs/development/libraries/x264/default.nix
 +++ b/pkgs/development/libraries/x264/default.nix
-@@ -1,12 +1,12 @@
- {stdenv, fetchurl, yasm}:
+@@ -1,4 +1,4 @@
+-{stdenv, fetchurl, yasm}:
++{stdenv, fetchurl, yasm, enable10bit ? false}:
  
  stdenv.mkDerivation rec {
--  version = "snapshot-20130424-2245-stable";
--  name = "x264-20130424_2245";
-+  version = "snapshot-20141218-2245-stable";
-+  name = "x264-20141218-2245";
+   version = "snapshot-20141218-2245-stable";
+@@ -14,7 +14,8 @@ stdenv.mkDerivation rec {
+   '';
  
-   src = fetchurl {
-     url = "ftp://ftp.videolan.org/pub/videolan/x264/snapshots/x264-${version}.tar.bz2";
--    sha256 = "0vzyqsgrm9k3hzka2p8ib92jl0ha8d4267r2rb3pr9gmpjaj9azk";
-+    sha256 = "1gp1f0382vh2hmgc23ldqyywcfljg8lsgl2849ymr14r6gxfh69m";
-   };
+   configureFlags = [ "--enable-shared" ]
+-    ++ stdenv.lib.optional (!stdenv.isi686) "--enable-pic";
++    ++ stdenv.lib.optional (!stdenv.isi686) "--enable-pic"
++    ++ stdenv.lib.optional (enable10bit) "--bit-depth=10";
  
-   patchPhase = ''
+   buildInputs = [ yasm ];
+ 
