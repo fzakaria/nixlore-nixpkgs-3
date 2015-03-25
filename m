@@ -1,15 +1,15 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ansi-wl-pprint: don't patch anymore
-Date: Wed, 25 Mar 2015 19:36:05 +0000
-Message-ID: <6980.merged.1427312165@nixpkgs.nixlore.dev>
-In-Reply-To: <6980@nixpkgs.nixlore.dev>
-References: <6980@nixpkgs.nixlore.dev>
+Subject: Re: haskellngPackages.pandoc fails due to broken dependencies
+Date: Wed, 25 Mar 2015 19:39:48 +0000
+Message-ID: <6979.c86187562@nixpkgs.nixlore.dev>
+In-Reply-To: <6979@nixpkgs.nixlore.dev>
+References: <6979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6979#issuecomment-86187562
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bdd430487028b4ec616f3d1f1e6f7f8eaf8ed4ea.
+The thread starting with http://lists.science.uu.nl/pipermail/nix-dev/2015-March/016588.html has answers. The short version is: you've hit a bug in GHC and you'll have to garbage collect your compiler and everything that depends on it, then re-download it from Hydra from scratch.
