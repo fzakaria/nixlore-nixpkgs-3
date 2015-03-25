@@ -1,15 +1,15 @@
 From: "gridaphobe" <gridaphobe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CMake complains with "sh: ps: command not found" in Nix on darwin
-Date: Wed, 25 Mar 2015 17:00:31 +0000
-Message-ID: <2561.closed.1427302831@nixpkgs.nixlore.dev>
-In-Reply-To: <2561@nixpkgs.nixlore.dev>
-References: <2561@nixpkgs.nixlore.dev>
+Subject: Re: Darwin: old libstdc++ on 10.6 hydra vs new libc++ on 10.9+ machines in the toolchain wreaking havoc
+Date: Wed, 25 Mar 2015 17:07:27 +0000
+Message-ID: <2593.c86123908@nixpkgs.nixlore.dev>
+In-Reply-To: <2593@nixpkgs.nixlore.dev>
+References: <2593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2593#issuecomment-86123908
 X-GitHub-Login: gridaphobe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+We're now building libc++ as part of our darwin stdenv, so this should no longer be an issue.
