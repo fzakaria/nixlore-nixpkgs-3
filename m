@@ -1,29 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support sensible NixOS-on-EC2 startup from userdata
-Date: Wed, 25 Mar 2015 18:05:21 +0000
-Message-ID: <6662.c86152047@nixpkgs.nixlore.dev>
-In-Reply-To: <6662@nixpkgs.nixlore.dev>
-References: <6662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] RStudio: initial commit at version 0.98.110 (was #6957)
+Date: Wed, 25 Mar 2015 18:19:54 +0000
+Message-ID: <6976.c86157789@nixpkgs.nixlore.dev>
+In-Reply-To: <6976@nixpkgs.nixlore.dev>
+References: <6976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6662#issuecomment-86152047
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6976#issuecomment-86157789
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nope, `restartIfChanged = false` still doesn't help:
-
-``` bash
-$ systemctl cat fetch-ec2-data.service | grep RestartIfChanged
-X-RestartIfChanged=false
-```
-
-``` bash
-$ journalctl -u fetch-ec2-data.service | tail -n3
-systemd[1]: Stopping Fetch EC2 Data...
-fetch-ec2-data-start[1617]: /nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs/nixos/modules/installer/tools/nixos-rebuild.sh: line 1: 11484 Terminated              $pathToConfig/bin/switch-to-configuration "$action"
-systemd[1]: Stopped Fetch EC2 Data.
-```
-
-:frowning:
+Merged in 2ac3b1f, f508639, 9e2b2d9, and 1012505. Thank you very much for the patch!
