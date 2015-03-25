@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rebase mutt-kz on master, as requested in:
-Date: Wed, 25 Mar 2015 13:03:25 +0000
-Message-ID: <6975.c86015090@nixpkgs.nixlore.dev>
-In-Reply-To: <6975@nixpkgs.nixlore.dev>
-References: <6975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Easy to check to be unquestionably good changes
+Date: Wed, 25 Mar 2015 13:22:26 +0000
+Message-ID: <6968.c86021316@nixpkgs.nixlore.dev>
+In-Reply-To: <6968@nixpkgs.nixlore.dev>
+References: <6968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6975#issuecomment-86015090
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6968#issuecomment-86021316
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Travis passed, thanks.
+The practice of mixing up half a dozen unrelated patches in one PR really makes a mess of things. There's is too much stuff going on in this PR, really. This should be split up into multiple PRs that deal with one subject / package each.
