@@ -1,15 +1,15 @@
-From: "bencef" <bencef@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: alsa-lib looking for plugin .so in the wong derivation
-Date: Thu, 26 Mar 2015 09:45:36 +0000
-Message-ID: <6860.c86425329@nixpkgs.nixlore.dev>
-In-Reply-To: <6860@nixpkgs.nixlore.dev>
-References: <6860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youtube-dl: wrap with ffmpeg
+Date: Thu, 26 Mar 2015 10:05:38 +0000
+Message-ID: <6985.merged.1427364338@nixpkgs.nixlore.dev>
+In-Reply-To: <6985@nixpkgs.nixlore.dev>
+References: <6985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6860#issuecomment-86425329
-X-GitHub-Login: bencef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6985
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would like to hear from someone more experienced, but maybe an aggregate package (like for texLive) could solve this.
+Merged into master as 9e91fe45d67c02f3ded7d254e07951096fcbcca8.
