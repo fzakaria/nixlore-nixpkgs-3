@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redshift: update 1.9.1 -> 1.10-git-20150222
-Date: Thu, 26 Mar 2015 17:53:05 +0000
-Message-ID: <6997.c86644882@nixpkgs.nixlore.dev>
-In-Reply-To: <6997@nixpkgs.nixlore.dev>
-References: <6997@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Update jetbrains versions and make them build with openjdk8
+Date: Thu, 26 Mar 2015 18:14:38 +0000
+Message-ID: <7008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6997#issuecomment-86644882
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7008
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was about to ask the same. There's a 1.10 release.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7008
+base-commit: 4932cae34f12d193aaaa66ed3e37f6ebd18142ed
