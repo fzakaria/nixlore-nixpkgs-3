@@ -1,23 +1,32 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Make a configuration management tool based on Nix to manage User Profiles.
-Date: Thu, 26 Mar 2015 20:07:54 +0000
-Message-ID: <4594.c86694709@nixpkgs.nixlore.dev>
-In-Reply-To: <4594@nixpkgs.nixlore.dev>
-References: <4594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] nixos: iso-image: use syslinux bootloader for USB booting support
+Date: Thu, 26 Mar 2015 21:55:42 +0000
+Message-ID: <4678.c86731909@nixpkgs.nixlore.dev>
+In-Reply-To: <4678@nixpkgs.nixlore.dev>
+References: <4678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4594#issuecomment-86694709
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4678#issuecomment-86731909
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am currently doing some clean-up on NixOS, mostly as a way to try a way to include similar work as this one in NixOS (such as within extraUsers).
+@vcunat Since you mention `isolinux.bin` I presume this was on legacy bios hardware? At the moment I only have UEFI hardware available, but I can't reproduce this with qemu. I used commit e19ac24 like you have in v/iso-full.
 
-So far you can already use this branch, but the commands might be a bit raw as you would have to basically type manually what is done by nixos-rebuild — without the nix update.
+I also see differences in the first bytes of isolinux.bin on the ISO compared to the original file. I don't know the details, but it could be intentional. It could have something to do with `eltorito-boot` option, though I'm not sure at this time. I also do not know whether this is indeed related to the problem you're seeing?
 
-I will have to get back to it, and think more on how to make a command line tool which is both similar to `nix-env` and also compatible with the module system.  The idea would be to have something like:
+EDIT: I removed all `result` directories before generating the image. The directory is clean. The image that was generated was named:
 
 ```
-$ nixup extend config ssh.authorizedKeys ./id.pub
+/nix/store/6b50r6vfqnjiwcbjwc30lpx1i5wszi9s-iso9660-image/iso/nixos-minimal-15.05pre56789.gfedcba-x86_64-linux.iso
 ```
+
+I tried it with qemu using:
+
+```
+cp /nix/store/6b50r6vfqnjiwcbjwc30lpx1i5wszi9s-iso9660-image/iso/nixos-minimal-15.05pre56789.gfedcba-x86_64-linux.iso /tmp/
+sudo qemu-system-x86_64 -device piix3-usb-uhci -drive id=my_usb_disk,file=/tmp/nixos-minimal-15.05pre56789.gfedcba-x86_64-linux.iso,if=none -device usb-storage,drive=my_usb_disk
+```
+
+(qemu wants a writable ISO file if it emulates USB, that's why I first copied it)
