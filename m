@@ -1,21 +1,78 @@
-From: "codyopel" <codyopel@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ffmpeg doesn't build on Darwin
-Date: Thu, 26 Mar 2015 22:11:27 +0000
-Message-ID: <7013.c86736105@nixpkgs.nixlore.dev>
-In-Reply-To: <7013@nixpkgs.nixlore.dev>
-References: <7013@nixpkgs.nixlore.dev>
+Subject: StrategoXT installation fails on Mac OS X 10.10.x
+Date: Thu, 26 Mar 2015 23:15:31 +0000
+Message-ID: <7018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7013#issuecomment-86736105
-X-GitHub-Login: codyopel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7018
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't have anyway to test for darwin so there was no guarantee it would work as is, but I definitely want to make sure that it does work.
+Using the master as of today:
 
-As mentioned by @spwhitt the proper solution for SDL at least is to fix SDL to support darwin.  Beyond SDL however I am almost certain there will be more dependencies that won't build on darwin, but they shouldn't cause build failures.  Normally if a dependency isn't available for a given platform (not supported or just fails to build) it will return null and disable the features that depend on it.  In the case with SDL it is probably returning null, but because there is an assert that requires it for ffplay which is enable by default it fails.  Over all there should be very few changes if any need in ffmpeg directly for cross platform support.  Most changes to get ffmpeg to build are need in ffmpeg's dependencies.
+```
+Undefined symbols for architecture x86_64:
+  "_ERR_isErrorError", referenced from:
+      _ERR_fdisplayError in libErrorAPI_la-display.o
+      _ERR_liftError in libErrorAPI_la-lift.o
+  "_ERR_isErrorFatal", referenced from:
+      _ERR_fdisplayError in libErrorAPI_la-display.o
+      _ERR_liftError in libErrorAPI_la-lift.o
+  "_ERR_isErrorInfo", referenced from:
+      _ERR_fdisplayError in libErrorAPI_la-display.o
+      _ERR_liftError in libErrorAPI_la-lift.o
+  "_ERR_isErrorListEmpty", referenced from:
+      _ERR_fdisplaySummary in libErrorAPI_la-display.o
+      _ERR_liftSummary in libErrorAPI_la-lift.o
+  "_ERR_isErrorWarning", referenced from:
+      _ERR_fdisplayError in libErrorAPI_la-display.o
+      _ERR_liftError in libErrorAPI_la-lift.o
+  "_ERR_isLocationAreaInFile", referenced from:
+      _ERR_liftLocation in libErrorAPI_la-lift.o
+  "_ERR_isSubjectListEmpty", referenced from:
+      _ERR_fdisplaySubjects in libErrorAPI_la-display.o
+      _ERR_liftSubjects in libErrorAPI_la-lift.o
+  "_ERR_isSubjectLocalized", referenced from:
+      _ERR_fdisplaySubject in libErrorAPI_la-display.o
+      _ERR_liftSubject in libErrorAPI_la-lift.o
+  "_PERR_isErrorError", referenced from:
+      _PERR_lowerError in libErrorAPI_la-lower.o
+  "_PERR_isErrorFatal", referenced from:
+      _PERR_lowerError in libErrorAPI_la-lower.o
+  "_PERR_isErrorInfo", referenced from:
+      _PERR_lowerError in libErrorAPI_la-lower.o
+  "_PERR_isErrorListEmpty", referenced from:
+      _PERR_lowerErrors in libErrorAPI_la-lower.o
+  "_PERR_isErrorWarning", referenced from:
+      _PERR_lowerError in libErrorAPI_la-lower.o
+  "_PERR_isLexStrCharBackslash", referenced from:
+      _PERR_lowerStrCon in libErrorAPI_la-lower.o
+  "_PERR_isLexStrCharCharsEmpty", referenced from:
+      _PERR_lowerStrCon in libErrorAPI_la-lower.o
+  "_PERR_isLexStrCharDecimal", referenced from:
+      _PERR_lowerStrCon in libErrorAPI_la-lower.o
+  "_PERR_isLexStrCharNewline", referenced from:
+      _PERR_lowerStrCon in libErrorAPI_la-lower.o
+  "_PERR_isLexStrCharNormal", referenced from:
+      _PERR_lowerStrCon in libErrorAPI_la-lower.o
+  "_PERR_isLexStrCharQuote", referenced from:
+      _PERR_lowerStrCon in libErrorAPI_la-lower.o
+  "_PERR_isLexStrCharTab", referenced from:
+      _PERR_lowerStrCon in libErrorAPI_la-lower.o
+  "_PERR_isLocationAreaInFile", referenced from:
+      _PERR_lowerLocation in libErrorAPI_la-lower.o
+  "_PERR_isSubjectListEmpty", referenced from:
+      _PERR_lowerSubjects in libErrorAPI_la-lower.o
+  "_PERR_isSubjectLocalized", referenced from:
+      _PERR_lowerSubject in libErrorAPI_la-lower.o
+ld: symbol(s) not found for architecture x86_64
+clang-3.6: error: linker command failed with exit code 1 (use -v to see invocation)
+Makefile:373: recipe for target 'libErrorAPI.la' failed
+```
 
-In the meantime overriding ffplay and disabling it may be enough to get ffmpeg to build on darwin.
+By all accounts, it looks like StrategoXT has been failing for quite some time. This is frustrating for those of us trying to learn Nix by following the Nix Pills, which use aterm from StrategoXT early on to inspect the content of derivations—a very useful thing to be able to do, and not just for pedagogical reasons!
 
-As for the null switching, it should if the dependency is not available return null and disable the feature.  You can also override any given dependency to be null (same as overriding true to false) which will disable any features that depend on the dependency.  This is very similar to the method of having a variable to enable or disable an optional dependency (e.g. `variable ? true, dependency ? null`).  However the variable is unnecessary when the dependency is enabled by default and only adds complexity.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/7018
