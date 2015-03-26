@@ -1,15 +1,16 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "ocharles" <ocharles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: update
-Date: Thu, 26 Mar 2015 19:55:14 +0000
-Message-ID: <7010.merged.1427399714@nixpkgs.nixlore.dev>
-In-Reply-To: <7010@nixpkgs.nixlore.dev>
-References: <7010@nixpkgs.nixlore.dev>
+Subject: haskellngPackages.idris standard libraries are missing from the derivation
+Date: Thu, 26 Mar 2015 20:08:07 +0000
+Message-ID: <7014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7010
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7014
+X-GitHub-Login: ocharles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b0f27052b6fcb2d434b4c9ce4b58ab781283287.
+The Idris team specifically want to keep the bounds as they are - I'm not sure how Haskell ng would solve this problem.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/7014
