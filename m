@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: wrap with ffmpeg
-Date: Thu, 26 Mar 2015 10:05:38 +0000
-Message-ID: <6985.merged.1427364338@nixpkgs.nixlore.dev>
-In-Reply-To: <6985@nixpkgs.nixlore.dev>
-References: <6985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages: point to latests longterm kernel 3.18
+Date: Thu, 26 Mar 2015 10:19:43 +0000
+Message-ID: <6858.c86439550@nixpkgs.nixlore.dev>
+In-Reply-To: <6858@nixpkgs.nixlore.dev>
+References: <6858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6985
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6858#issuecomment-86439550
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e91fe45d67c02f3ded7d254e07951096fcbcca8.
+I don't really know anything about grsecurity, but it doesn't seem they support 3.18 (anymore): https://grsecurity.net/download.php.
