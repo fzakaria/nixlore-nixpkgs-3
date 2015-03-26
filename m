@@ -1,77 +1,47 @@
-From: "Spencer Whitt" <sw@swhitt.me>
+From: "tel" <tel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsvm: New package
-Date: Thu, 26 Mar 2015 15:43:09 +0000
-Message-ID: <7004.patch.c37f53ed56d4@nixpkgs.nixlore.dev>
-In-Reply-To: <7004@nixpkgs.nixlore.dev>
-References: <7004@nixpkgs.nixlore.dev>
+Subject: Haskell NG GHCjs attribute 'version' missing
+Date: Thu, 26 Mar 2015 16:27:05 +0000
+Message-ID: <7005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7004/commits/c37f53ed56d4d7eb24ff2159c1bb5afcdbebb087
-X-GitHub-Login: spwhitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7005
+X-GitHub-Login: tel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libsvm/default.nix | 38 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/libraries/libsvm/default.nix
+Consider the following `shell.nix`
+``` nix
+let
+  pkgs = import <nixpkgs> {};
+  hEnv = pkgs.haskell-ng.packages.ghc7101.ghcWithPackages (p: with p; [
+    async attoparsec case-insensitive fgl haskell-src
+  ]);
+in
+  pkgs.myEnvFun {
+    name = "my-haskell-project";
+    buildInputs = with pkgs; [
+        hEnv
+      ];
+    }
+```
+It appears to work fine if I call `nix-shell` in a directory containing this file. However, if we update the third line to read
+```
+  hEnv = pkgs.haskell-ng.packages.ghcjs.ghcWithPackages (p: with p; [
+```
+and thus to target GHCjs then `nix-shell --show-trace` fails with the following message
+```
+$ nix-shell --show-trace                                                                                               [12:26:32]
+error: while evaluating the attribute ‘nativeBuildInputs’ of the derivation ‘env-my-haskell-project’ at "/Users/tel/src/nixpkgs/pkgs/misc/my-env/default.nix":71:3:
+while evaluating ‘ghcWithPackages’ at "/Users/tel/src/nixpkgs/pkgs/development/haskell-modules/default.nix":57:27, called from "/Users/tel/tmp/zippppc/shell.nix":3:10:
+while evaluating ‘callPackage’ at "/Users/tel/src/nixpkgs/pkgs/development/haskell-modules/default.nix":50:26, called from "/Users/tel/src/nixpkgs/pkgs/development/haskell-modules/default.nix":57:33:
+while evaluating ‘callPackageWithScope’ at "/Users/tel/src/nixpkgs/pkgs/development/haskell-modules/default.nix":45:42, called from "/Users/tel/src/nixpkgs/pkgs/development/haskell-modules/default.nix":50:32:
+while evaluating ‘callPackageWith’ at "/Users/tel/src/nixpkgs/lib/customisation.nix":104:35, called from "/Users/tel/src/nixpkgs/pkgs/development/haskell-modules/default.nix":45:49:
+while evaluating ‘makeOverridable’ at "/Users/tel/src/nixpkgs/lib/customisation.nix":56:24, called from "/Users/tel/src/nixpkgs/lib/customisation.nix":106:5:
+while evaluating anonymous function at "/Users/tel/src/nixpkgs/pkgs/development/haskell-modules/with-packages-wrapper.nix":1:1, called from "/Users/tel/src/nixpkgs/lib/customisation.nix":58:12:
+while evaluating ‘versionOlder’ at "/Users/tel/src/nixpkgs/lib/strings.nix":184:22, called from "/Users/tel/src/nixpkgs/pkgs/development/haskell-modules/with-packages-wrapper.nix":4:8:
+attribute ‘version’ missing, at "/Users/tel/src/nixpkgs/pkgs/development/haskell-modules/with-packages-wrapper.nix":4:39
+```
 
-diff --git a/pkgs/development/libraries/libsvm/default.nix b/pkgs/development/libraries/libsvm/default.nix
-new file mode 100644
-index 000000000000..9b6e87bd57e6
---- /dev/null
-+++ b/pkgs/development/libraries/libsvm/default.nix
-@@ -0,0 +1,38 @@
-+{stdenv, fetchurl}:
-+
-+stdenv.mkDerivation rec {
-+  name = "libsvm-${version}";
-+  version = "3.20";
-+
-+  src = fetchurl {
-+    url = "http://www.csie.ntu.edu.tw/~cjlin/libsvm/libsvm-${version}.tar.gz";
-+    sha256 = "1gj5v5zp1qnsnv0iwxq0ikhf8262d3s5dq6syr6yqkglps0284hg";
-+  };
-+
-+  buildPhase = ''
-+  make
-+  make lib
-+  '';
-+
-+  installPhase = let
-+    libSuff = if stdenv.isDarwin then "dylib" else "so";
-+  in ''
-+    mkdir -p $out/lib $out/bin $out/include;
-+    cp libsvm.so.2 $out/lib/libsvm.2.${libSuff};
-+    ln -s $out/lib/libsvm.2.${libSuff} $out/lib/libsvm.${libSuff};
-+    cp svm-scale svm-train svm-predict $out/bin;
-+    cp svm.h $out/include;
-+  '';
-+
-+  postFixup = stdenv.lib.optionalString stdenv.isDarwin ''
-+    install_name_tool -id libsvm.2.dylib $out/lib/libsvm.2.dylib;
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "A library for support vector machines";
-+    homepage = "http://www.csie.ntu.edu.tw/~cjlin/libsvm/";
-+    license = licenses.bsd3;
-+    maintainers = [ maintainers.spwhitt ];
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index db1d42c1614d..0b095ded2414 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6694,6 +6694,8 @@ let
- 
-   libstatgrab = callPackage ../development/libraries/libstatgrab { };
- 
-+  libsvm = callPackage ../development/libraries/libsvm { };
-+
-   libtar = callPackage ../development/libraries/libtar { };
- 
-   libtasn1 = callPackage ../development/libraries/libtasn1 { };
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/7005
