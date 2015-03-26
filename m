@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add corresponding llvm to ghc's PATH
-Date: Thu, 26 Mar 2015 10:31:09 +0000
-Message-ID: <6707.closed.1427365869@nixpkgs.nixlore.dev>
-In-Reply-To: <6707@nixpkgs.nixlore.dev>
-References: <6707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] new package: heroku-toolbelt
+Date: Thu, 26 Mar 2015 10:46:24 +0000
+Message-ID: <6649.c86448171@nixpkgs.nixlore.dev>
+In-Reply-To: <6649@nixpkgs.nixlore.dev>
+References: <6649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6707
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6649#issuecomment-86448171
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Would you coordinate with #6964?
