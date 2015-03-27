@@ -1,17 +1,18 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "flosse" <flosse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simutrans: update, refactor, improve, add paksets
-Date: Fri, 27 Mar 2015 16:43:44 +0000
-Message-ID: <7019.c87003099@nixpkgs.nixlore.dev>
-In-Reply-To: <7019@nixpkgs.nixlore.dev>
-References: <7019@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos: prosody service - rename 'enabled' to 'enable'
+Date: Fri, 27 Mar 2015 16:53:24 +0000
+Message-ID: <7032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7019#issuecomment-87003099
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7032
+X-GitHub-Login: flosse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi!
+I'd like to have consistent option names, so I changed `enabled` to `enable`.
+Can we change that without a risk? Or is there a better approach? How to warn users?
 
-I'm really interested in this. Unfortunately I cannot test right now, I'm rather busy atm. Please leave this open until at least next weekend, I think I will be able to test it until then!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7032
+base-commit: 6b64cd207cf25faa167f794ea0d6d89bde689d02
