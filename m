@@ -1,17 +1,15 @@
-From: "spwhitt" <spwhitt@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: ffmpeg doesn't build on Darwin
-Date: Fri, 27 Mar 2015 02:52:02 +0000
-Message-ID: <7013.c86795941@nixpkgs.nixlore.dev>
+Date: Fri, 27 Mar 2015 03:11:14 +0000
+Message-ID: <7013.c86802249@nixpkgs.nixlore.dev>
 In-Reply-To: <7013@nixpkgs.nixlore.dev>
 References: <7013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7013#issuecomment-86795941
-X-GitHub-Login: spwhitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7013#issuecomment-86802249
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> My goal is to have as close as possible to a feature complete ffmpeg package.
-
-I just want to say that I support this. I'm a pretty heavy ffmpeg user. It might be nice to have a default ffmpeg package which is compiled light like most distros, then a ffmpeg-heavy for the crazy people like us :).
+@codyopel fully aligned with the overall goal and know the pain of dealing with gnarly packages, but am still not convinced it all needs to be exposed as explicit nix switches. Do you envision people tweaking it much beyond something like what @spwhitt is proposing?
