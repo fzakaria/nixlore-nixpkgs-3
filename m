@@ -1,23 +1,33 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/18] hackage-packages.nix: re-generate from Hackage state https://github.com/commercialhaskell/all-cabal-files/commit/81d069379a0131fa48cef69046e18cfdcb07c7ef
-Date: Fri, 27 Mar 2015 20:06:13 +0000
-Message-ID: <7037.patch.c434966fe0f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/18] haskell-configuration-ghc-7.10.x: remove obsolete overrides
+Date: Fri, 27 Mar 2015 20:06:14 +0000
+Message-ID: <7037.patch.b2f87068b634@nixpkgs.nixlore.dev>
 In-Reply-To: <7037@nixpkgs.nixlore.dev>
 References: <7037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7037/commits/c434966fe0f81a40b7a7944d4d2ffc38c93293cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7037/commits/b2f87068b634305421ef9b52bf93125f9731e07e
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/hackage-packages.nix      | 2313 ++++++++++++-----
- 1 file changed, 1634 insertions(+), 679 deletions(-)
+ pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
-[nixlore: this patch is 406955 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/c434966fe0f81a40b7a7944d4d2ffc38c93293cb.patch
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix
+index cf896f6ad8b1..497d8010039b 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix
+@@ -155,10 +155,6 @@ self: super: {
+   nats = dontHaddock super.nats;
+   bytestring-builder = dontHaddock super.bytestring-builder;
+ 
+-  # These used to be core packages in GHC 7.8.x.
+-  old-locale = self.old-locale_1_0_0_7;
+-  old-time = self.old-time_1_1_0_3;
+-
+   # We have transformers 4.x
+   mtl = self.mtl_2_2_1;
+   transformers-compat = disableCabalFlag super.transformers-compat "three";
