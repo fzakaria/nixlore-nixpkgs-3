@@ -1,34 +1,96 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/18] haskell-arithmoi: patch for GHC 7.10.1 no longer apply cleanly
-Date: Fri, 27 Mar 2015 20:06:17 +0000
-Message-ID: <7037.patch.0ddba1e0e91c@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/18] haskell-pandoc: remove obsolete patches for ghc-7.10.x support
+Date: Fri, 27 Mar 2015 20:06:18 +0000
+Message-ID: <7037.patch.4299a86a5993@nixpkgs.nixlore.dev>
 In-Reply-To: <7037@nixpkgs.nixlore.dev>
 References: <7037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7037/commits/0ddba1e0e91c97813eaf595a57a796daea33d234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7037/commits/4299a86a59934f0319004c591326d41f2c951976
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See http://hydra.cryp.to/build/729998/nixlog/2/raw.
 ---
- pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ .../configuration-ghc-7.10.x.nix              | 67 -------------------
+ 1 file changed, 67 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix
-index 497d8010039b..ee36324b7749 100644
+index ee36324b7749..0ee299a2257b 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix
-@@ -230,10 +230,6 @@ self: super: {
-   unix-time = dontCheck super.unix-time;
+@@ -67,73 +67,6 @@ self: super: {
+    ];
+   });
  
-   # Until the changes have been pushed to Hackage
--  arithmoi = appendPatch super.arithmoi (pkgs.fetchpatch {
--    url = "https://github.com/cartazio/arithmoi/pull/3.patch";
--    sha256 = "1rqs796sh81inqkg2vadskcjpp6q92j6k8zpn370990wndndzzmq";
+-  # should be fixed in versions > 1.13.2
+-  pandoc = overrideCabal super.pandoc (drv: {
+-    patches = [
+-      (pkgs.fetchpatch {
+-         url = "https://github.com/jgm/pandoc/commit/693f9ab.patch";
+-         sha256 = "1niyrigs47ia1bhk6yrnzf0sq7hz5b7xisc8ph42wkp5sl8x9h1y";
+-      })
+-      (pkgs.fetchpatch {
+-         url = "https://github.com/jgm/pandoc/commit/9c68017.patch";
+-         sha256 = "0zccb6l5vmfyq7p8ii88fgggfhrff32hj43f5pp3w88l479f1qlh";
+-      })
+-      (pkgs.fetchpatch {
+-         url = "https://github.com/jgm/pandoc/commit/dbe1b38.patch";
+-         sha256 = "0d80692liyjx2y56w07k23adjcxb57w6vzcylmc4cfswzy8agrgy";
+-      })
+-      (pkgs.fetchpatch {
+-         url = "https://github.com/jgm/pandoc/commit/5ea3856.patch";
+-         sha256 = "1z15lc0ix9fv278v1xmfw3a6gl85ydahgs8kz61sfvh4jdiacabw";
+-      })
+-      (pkgs.fetchpatch {
+-         url = "https://github.com/jgm/pandoc/commit/c80c9ac.patch";
+-         sha256 = "0fk3j53zx0x88jmh0ism0aghs2w5qf87zcp9cwbfcgg5izh3b344";
+-      })
+-      (pkgs.fetchpatch {
+-         url = "https://github.com/jgm/pandoc/commit/8b9bded.patch";
+-         sha256 = "0f1dh1jmhq55mlv4dawvx3ck330y82qmys06bfkqcpl0jsyd9x1a";
+-      })
+-      (pkgs.fetchpatch {
+-         url = "https://github.com/jgm/pandoc/commit/e4c7894.patch";
+-         sha256 = "1rfdaq6swrl3m9bmbf6yhqq57kv3l3f4927xya3zq29dpvkmmi4z";
+-      })
+-      (pkgs.fetchpatch {
+-         url = "https://github.com/jgm/pandoc/commit/2a6f68f.patch";
+-         sha256 = "0sbh2x9jqvis9ln8r2dr6ihkjdn480mjskm4ny91870vg852228c";
+-      })
+-      (pkgs.fetchpatch {
+-         url = "https://github.com/jgm/pandoc/commit/4e3281c.patch";
+-         sha256 = "0zafhxxijli2mf1h0j7shp7kd7fxqbvlswm1m8ikax3aknvjxymi";
+-      })
+-      (pkgs.fetchpatch {
+-         url = "https://github.com/jgm/pandoc/commit/cd5b1fe.patch";
+-         sha256 = "0nxq7c0gpdiycgdrcj3llbfwxdni6k7hqqniwsbn2ha3h03i8hg1";
+-      })
+-      (pkgs.fetchpatch {
+-         url = "https://github.com/jgm/pandoc/commit/ed7606d.patch";
+-         sha256 = "0gchm46ziyj7vw6ibn3kk49cjzsc78z2lm8k7892g79q2livlc1f";
+-      })
+-      (pkgs.fetchpatch {
+-         url = "https://github.com/jgm/pandoc/commit/b748833.patch";
+-         sha256 = "03gj4qn9c5zyqrxyrw4xh21xlvbx9rbvw6gh8msgf5xk53ibs68b";
+-      })
+-      (pkgs.fetchpatch {
+-         url = "https://github.com/jgm/pandoc/commit/10d5398.patch";
+-         sha256 = "1nhp5b07vywk917bfap6pzahhqnwvvlbbfg5336a2nvb0c8iq6ih";
+-      })
+-      (pkgs.fetchpatch {
+-         url = "https://github.com/jgm/pandoc/commit/f18ceb1.patch";
+-         sha256 = "1vxsy5fn4nscvim9wcx1n78q7yh05x0z8p812csi3v3z79lbabhq";
+-      })
+-    ];
+-    # jailbreak-cabal omits part of the file
+-    # https://github.com/peti/jailbreak-cabal/issues/9
+-    postPatch = ''
+-      sed -i '420i\ \ \ \ \ \ \ \ \ \ \ \ buildable: False' pandoc.cabal
+-    '';
 -  });
-   annotated-wl-pprint = appendPatch super.annotated-wl-pprint (pkgs.fetchpatch {
-     url = "https://patch-diff.githubusercontent.com/raw/david-christiansen/annotated-wl-pprint/pull/2.patch";
-     sha256 = "0n0fbq3vd7b9kfmhg089q0dy40vawq4q88il3zc9ybivhi62nwv4";
+-
+   # ekmett/linear#74
+   linear = overrideCabal super.linear (drv: {
+     prePatch = "sed -i 's/-Werror//g' linear.cabal";
