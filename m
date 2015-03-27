@@ -1,17 +1,17 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "taktoa" <taktoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ffmpeg doesn't build on Darwin
-Date: Fri, 27 Mar 2015 01:04:42 +0000
-Message-ID: <7013.c86778249@nixpkgs.nixlore.dev>
-In-Reply-To: <7013@nixpkgs.nixlore.dev>
-References: <7013@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Added package for willie
+Date: Fri, 27 Mar 2015 02:29:32 +0000
+Message-ID: <7021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7013#issuecomment-86778249
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7021
+X-GitHub-Login: taktoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Normally if a dependency isn't available for a given platform (not supported or just fails to build) it will return null
+Added a package for willie, a python IRC bot
 
-Also, not sure whether you meant it this way, but for any readers who may be confused by it: if something doesn't build on your platform, nix won't magically return null for its derivation. You'll just get an error. Some people have taken additional steps to ensure that certain attributes have null values on certain platforms, but derivations either return a proper completed derivation or fail and return nothing.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7021
+base-commit: 26c7e2605ed7d8b9bcff55d7311ec7f3a4d427a7
