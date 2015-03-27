@@ -1,77 +1,225 @@
 From: "Nikita Mikhailov" <nslqqq@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] doc: explicitly set language for several snippets
-Date: Fri, 27 Mar 2015 18:03:27 +0000
-Message-ID: <7034.patch.dfb974b5cb7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] doc: add selflinks to section headers
+Date: Fri, 27 Mar 2015 18:03:28 +0000
+Message-ID: <7034.patch.efd01f16d9e9@nixpkgs.nixlore.dev>
 In-Reply-To: <7034@nixpkgs.nixlore.dev>
 References: <7034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7034/commits/dfb974b5cb7a61ae4036c8b32b7afa0ffffe5c6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7034/commits/efd01f16d9e9cf4248cd921ca83905df65223f14
 X-GitHub-Login: nmikhailov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/configuration/ad-hoc-network-config.xml | 2 +-
- nixos/doc/manual/configuration/config-file.xml           | 6 +++---
- nixos/doc/manual/configuration/linux-kernel.xml          | 2 +-
- 3 files changed, 5 insertions(+), 5 deletions(-)
+ nixos/doc/manual/default.nix                  |   5 +-
+ nixos/doc/manual/html-customization-layer.xsl | 149 ++++++++++++++++++
+ nixos/doc/manual/programlist-format-html.xsl  |  22 ---
+ 3 files changed, 151 insertions(+), 25 deletions(-)
+ create mode 100644 nixos/doc/manual/html-customization-layer.xsl
+ delete mode 100644 nixos/doc/manual/programlist-format-html.xsl
 
-diff --git a/nixos/doc/manual/configuration/ad-hoc-network-config.xml b/nixos/doc/manual/configuration/ad-hoc-network-config.xml
-index 26a572ba1fb5..5d5bfeb82b36 100644
---- a/nixos/doc/manual/configuration/ad-hoc-network-config.xml
-+++ b/nixos/doc/manual/configuration/ad-hoc-network-config.xml
-@@ -12,7 +12,7 @@ shell commands to be run at the end of
- network configuration not covered by the existing NixOS modules.  For
- instance, to statically configure an IPv6 address:
+diff --git a/nixos/doc/manual/default.nix b/nixos/doc/manual/default.nix
+index 92c27692ced4..a7a3c103dcb8 100644
+--- a/nixos/doc/manual/default.nix
++++ b/nixos/doc/manual/default.nix
+@@ -1,5 +1,4 @@
+-{ pkgs, options, version, revision }:
+-
++{ pkgs, options, version, revision }: 
+ with pkgs;
+ with pkgs.lib;
  
--<programlisting>
-+<programlisting role="nix">
- networking.localCommands =
-   ''
-     ip -6 addr add 2001:610:685:1::1/64 dev eth0
-diff --git a/nixos/doc/manual/configuration/config-file.xml b/nixos/doc/manual/configuration/config-file.xml
-index c5ee5a13f5e9..cdba3baafbbe 100644
---- a/nixos/doc/manual/configuration/config-file.xml
-+++ b/nixos/doc/manual/configuration/config-file.xml
-@@ -8,7 +8,7 @@
+@@ -118,7 +117,7 @@ in rec {
+         --param use.id.as.filename 1 \
+         --stringparam generate.toc "book toc chapter toc appendix toc" \
+         --nonet --xinclude --output $dst/ \
+-        ${./programlist-format-html.xsl} ./manual.xml
++        ${./html-customization-layer.xsl} ./manual.xml
  
- <para>The NixOS configuration file generally looks like this:
- 
--<programlisting>
-+<programlisting role="nix">
- { config, pkgs, ... }:
- 
- { <replaceable>option definitions</replaceable>
-@@ -98,7 +98,7 @@ networking.hostName = "dexter";
-       <para>Multi-line strings can be enclosed in <emphasis>double
-       single quotes</emphasis>, e.g.
- 
--<programlisting>
-+<programlisting role="nix">
- networking.extraHosts =
-   ''
-     127.0.0.2 other-localhost
-@@ -133,7 +133,7 @@ networking.firewall.allowPing = false;
-     <listitem>
-       <para>For example,
- 
--<programlisting>
-+<programlisting role="nix">
- boot.kernel.sysctl."net.ipv4.tcp_keepalive_time" = 60;
- </programlisting>
- 
-diff --git a/nixos/doc/manual/configuration/linux-kernel.xml b/nixos/doc/manual/configuration/linux-kernel.xml
-index ffd7b354efe1..a6cdf0e89ff4 100644
---- a/nixos/doc/manual/configuration/linux-kernel.xml
-+++ b/nixos/doc/manual/configuration/linux-kernel.xml
-@@ -60,7 +60,7 @@ to the initial ramdisk.</para>
- 
- <para>Kernel runtime parameters can be set through
- <option>boot.kernel.sysctl</option>, e.g.
--<programlisting>
-+<programlisting role="nix">
- boot.kernel.sysctl."net.ipv4.tcp_keepalive_time" = 120;
- </programlisting>
- sets the kernel’s TCP keepalive time to 120 seconds.  To see the
+       mkdir -p $dst/images/callouts
+       cp ${docbook5_xsl}/xml/xsl/docbook/images/callouts/*.gif $dst/images/callouts/
+diff --git a/nixos/doc/manual/html-customization-layer.xsl b/nixos/doc/manual/html-customization-layer.xsl
+new file mode 100644
+index 000000000000..5da96b2a89c2
+--- /dev/null
++++ b/nixos/doc/manual/html-customization-layer.xsl
+@@ -0,0 +1,149 @@
++<?xml version="1.0"?>
++
++<xsl:stylesheet
++    xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
++    xmlns:d="http://docbook.org/ns/docbook"
++    version="1.0">
++
++  <xsl:import href="http://docbook.sourceforge.net/release/xsl-ns/current/xhtml/chunkfast.xsl"/>
++
++  <!-- Allow to manually set language in snippet -->
++  <xsl:template match="d:programlisting" mode="class.value">
++    <xsl:value-of select="concat('programlisting ', @role)"/>
++  </xsl:template>
++
++  <xsl:template match="d:screen" mode="class.value">
++    <xsl:value-of select="concat('screen ', @role)"/>
++  </xsl:template>
++
++  <!-- Add highlight and init scripts -->
++  <xsl:param name="html.script" select="'highlight/highlight.pack.js highlight/init.js'"/>
++
++  <xsl:template name="section.heading">
++    <xsl:param name="section" select="."/>
++    <xsl:param name="level" select="1"/>
++    <xsl:param name="allow-anchors" select="1"/>
++    <xsl:param name="title"/>
++    <xsl:param name="class" select="'title'"/>
++
++    <xsl:variable name="id">
++      <xsl:choose>
++        <!-- Make sure the subtitle doesn't get the same id as the title -->
++        <xsl:when test="self::d:subtitle">
++          <xsl:call-template name="object.id">
++            <xsl:with-param name="object" select="."/>
++          </xsl:call-template>
++        </xsl:when>
++        <!-- if title is in an *info wrapper, get the grandparent -->
++        <xsl:when test="contains(local-name(..), 'info')">
++          <xsl:call-template name="object.id">
++            <xsl:with-param name="object" select="../.."/>
++          </xsl:call-template>
++        </xsl:when>
++        <xsl:otherwise>
++          <xsl:call-template name="object.id">
++            <xsl:with-param name="object" select=".."/>
++          </xsl:call-template>
++        </xsl:otherwise>
++      </xsl:choose>
++    </xsl:variable>
++
++    <!-- HTML H level is one higher than section level -->
++    <xsl:variable name="hlevel">
++      <xsl:choose>
++        <!-- highest valid HTML H level is H6; so anything nested deeper
++             than 5 levels down just becomes H6 -->
++        <xsl:when test="$level &gt; 5">6</xsl:when>
++        <xsl:otherwise>
++          <xsl:value-of select="$level + 1"/>
++        </xsl:otherwise>
++      </xsl:choose>
++    </xsl:variable>
++    <xsl:element name="h{$hlevel}" namespace="http://www.w3.org/1999/xhtml">
++      <xsl:attribute name="class"><xsl:value-of select="$class"/></xsl:attribute>
++      <xsl:if test="$css.decoration != '0'">
++        <xsl:if test="$hlevel&lt;3">
++          <xsl:attribute name="style">clear: both</xsl:attribute>
++        </xsl:if>
++      </xsl:if>
++      <xsl:if test="$allow-anchors != 0">
++        <xsl:call-template name="anchor">
++          <xsl:with-param name="node" select="$section"/>
++          <xsl:with-param name="conditional" select="0"/>
++        </xsl:call-template>
++      </xsl:if>
++
++      <a href="#{$id}">
++        <xsl:copy-of select="$title"/>
++      </a>
++    </xsl:element>
++  </xsl:template>
++
++  <xsl:template name="component.title">
++    <xsl:param name="node" select="."/>
++
++    <!-- This handles the case where a component (bibliography, for example)
++         occurs inside a section; will we need parameters for this? -->
++
++    <!-- This "level" is a section level.  To compute <h> level, add 1. -->
++    <xsl:variable name="level">
++      <xsl:choose>
++        <!-- chapters and other book children should get <h1> -->
++        <xsl:when test="$node/parent::d:book">0</xsl:when>
++        <xsl:when test="ancestor::d:section">
++          <xsl:value-of select="count(ancestor::d:section)+1"/>
++        </xsl:when>
++        <xsl:when test="ancestor::d:sect5">6</xsl:when>
++        <xsl:when test="ancestor::d:sect4">5</xsl:when>
++        <xsl:when test="ancestor::d:sect3">4</xsl:when>
++        <xsl:when test="ancestor::d:sect2">3</xsl:when>
++        <xsl:when test="ancestor::d:sect1">2</xsl:when>
++        <xsl:otherwise>1</xsl:otherwise>
++      </xsl:choose>
++    </xsl:variable>
++
++    <xsl:element name="h{$level+1}" namespace="http://www.w3.org/1999/xhtml">
++      <xsl:attribute name="class">title</xsl:attribute>
++      <xsl:call-template name="anchor">
++        <xsl:with-param name="node" select="$node"/>
++        <xsl:with-param name="conditional" select="0"/>
++      </xsl:call-template>
++
++      <xsl:variable name="id">
++        <xsl:call-template name="object.id">
++          <xsl:with-param name="object" select="$node"/>
++        </xsl:call-template>
++      </xsl:variable>
++
++      <a href="#{$id}">
++        <xsl:apply-templates select="$node" mode="object.title.markup">
++          <xsl:with-param name="allow-anchors" select="1"/>
++        </xsl:apply-templates>
++      </a>
++    </xsl:element>
++  </xsl:template>
++
++  <xsl:template name="division.title">
++    <xsl:param name="node" select="."/>
++
++    <h1>
++      <xsl:attribute name="class">title</xsl:attribute>
++      <xsl:call-template name="anchor">
++        <xsl:with-param name="node" select="$node"/>
++        <xsl:with-param name="conditional" select="0"/>
++      </xsl:call-template>
++
++      <xsl:variable name="id">
++        <xsl:call-template name="object.id">
++          <xsl:with-param name="object" select="$node"/>
++        </xsl:call-template>
++      </xsl:variable>
++
++      <a href="#{$id}">
++        <xsl:apply-templates select="$node" mode="object.title.markup">
++          <xsl:with-param name="allow-anchors" select="1"/>
++        </xsl:apply-templates>
++      </a>
++    </h1>
++  </xsl:template>
++</xsl:stylesheet>
+diff --git a/nixos/doc/manual/programlist-format-html.xsl b/nixos/doc/manual/programlist-format-html.xsl
+deleted file mode 100644
+index 74458d5e0df6..000000000000
+--- a/nixos/doc/manual/programlist-format-html.xsl
++++ /dev/null
+@@ -1,22 +0,0 @@
+-<?xml version="1.0"?>
+-
+-<xsl:stylesheet
+-    xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+-    xmlns:d="http://docbook.org/ns/docbook"
+-    version="1.0">
+-
+-  <xsl:import href="http://docbook.sourceforge.net/release/xsl-ns/current/xhtml/chunkfast.xsl"/>
+-
+-  <!-- Allow to manually set language in snippet -->
+-  <xsl:template match="d:programlisting" mode="class.value">
+-    <xsl:value-of select="concat('programlisting ', @role)"/>
+-  </xsl:template>
+-
+-  <xsl:template match="d:screen" mode="class.value">
+-    <xsl:value-of select="concat('screen ', @role)"/>
+-  </xsl:template>
+-
+-  <!-- Add highlight and init scripts -->
+-  <xsl:param name="html.script" select="'highlight/highlight.pack.js highlight/init.js'"/>
+-
+-</xsl:stylesheet>
