@@ -1,15 +1,15 @@
-From: "michelk" <michelk@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [WIP] qgis: update to 2.8.0
-Date: Fri, 27 Mar 2015 09:50:11 +0000
-Message-ID: <6535.c86882849@nixpkgs.nixlore.dev>
-In-Reply-To: <6535@nixpkgs.nixlore.dev>
-References: <6535@nixpkgs.nixlore.dev>
+Subject: Re: haskellMode ghci-ng: <command line>: cannot satisfy -package-id
+Date: Fri, 27 Mar 2015 15:30:22 +0000
+Message-ID: <6466.c86975062@nixpkgs.nixlore.dev>
+In-Reply-To: <6466@nixpkgs.nixlore.dev>
+References: <6466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6535#issuecomment-86882849
-X-GitHub-Login: michelk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6466#issuecomment-86975062
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to 2.8.1.
+I assume that the lack of these variables was the problem.
