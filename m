@@ -1,15 +1,15 @@
-From: "ocharles" <ocharles@users.noreply.github.com>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellngPackages.idris standard libraries are missing from the derivation
-Date: Fri, 27 Mar 2015 15:46:55 +0000
-Message-ID: <7014.c86981253@nixpkgs.nixlore.dev>
-In-Reply-To: <7014@nixpkgs.nixlore.dev>
-References: <7014@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grc: 1.5 -> 1.7
+Date: Fri, 27 Mar 2015 16:00:14 +0000
+Message-ID: <7030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7014#issuecomment-86981253
-X-GitHub-Login: ocharles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7030
+X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They are happy to increase the bounds, but my understanding is they want more than just "it compiles", but more "it has been tested and shown to work".
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7030
+base-commit: 337c6629e671b1dbe6c11bc11d244b8ce970d28d
