@@ -1,15 +1,15 @@
 From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Added package for willie
-Date: Fri, 27 Mar 2015 08:39:55 +0000
-Message-ID: <7021.merged.1427445595@nixpkgs.nixlore.dev>
-In-Reply-To: <7021@nixpkgs.nixlore.dev>
-References: <7021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Trivial package fixes
+Date: Fri, 27 Mar 2015 10:09:16 +0000
+Message-ID: <6994.merged.1427450956@nixpkgs.nixlore.dev>
+In-Reply-To: <6994@nixpkgs.nixlore.dev>
+References: <6994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6994
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba5134c8e0e0f5bd9a22d5f02c1c75fc0cd33227.
+Merged into master as 883ee4dd72594f51c5af20d4fe6be09ce83a7e85.
