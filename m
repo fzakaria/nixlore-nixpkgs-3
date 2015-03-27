@@ -1,46 +1,34 @@
-From: "Spencer Whitt" <sw@swhitt.me>
+From: "codyopel" <codyopel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fftw: Fix Darwin build
-Date: Fri, 27 Mar 2015 06:01:13 +0000
-Message-ID: <7023.patch.4ca6bdfa52bb@nixpkgs.nixlore.dev>
-In-Reply-To: <7023@nixpkgs.nixlore.dev>
-References: <7023@nixpkgs.nixlore.dev>
+Subject: Re: ffmpeg doesn't build on Darwin
+Date: Fri, 27 Mar 2015 06:37:02 +0000
+Message-ID: <7013.c86842273@nixpkgs.nixlore.dev>
+In-Reply-To: <7013@nixpkgs.nixlore.dev>
+References: <7013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7023/commits/4ca6bdfa52bb2787d5df6d549ef96e37b442a190
-X-GitHub-Login: spwhitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7013#issuecomment-86842273
+X-GitHub-Login: codyopel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/fftw/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+Yes, for right now I am probably going to disable everything on darwin that isn't working and fix the dependencies as I get to them.
 
-diff --git a/pkgs/development/libraries/fftw/default.nix b/pkgs/development/libraries/fftw/default.nix
-index 83735376b987..104b7229bb19 100644
---- a/pkgs/development/libraries/fftw/default.nix
-+++ b/pkgs/development/libraries/fftw/default.nix
-@@ -16,16 +16,20 @@ stdenv.mkDerivation rec {
- 
-   configureFlags =
-     [ "--enable-shared" "--disable-static"
--      "--enable-threads" "--enable-openmp" # very small wrappers
-+      "--enable-threads"
-     ]
-     ++ optional (precision != "double") "--enable-${precision}"
-     # all x86_64 have sse2
--    ++ optional stdenv.isx86_64 "--enable-sse2";
-+    ++ optional stdenv.isx86_64 "--enable-sse2"
-+    ++ optional (stdenv.cc.cc.isGNU or false) "--enable-openmp";
- 
-   enableParallelBuilding = true;
- 
--  meta = {
-+  meta = with stdenv.lib; {
-     description = "Fastest Fourier Transform in the West library";
-     homepage = http://www.fftw.org/;
-+    license = licenses.gpl2Plus;
-+    maintainers = [ maintainers.spwhitt ];
-+    platforms = platforms.unix;
-   };
- }
+It looks like the following we should be able to get working on darwin at some point in the future:
+- frei0r-plugins
+- gsm
+- jack audio
+- libssh
+- libvpx (pic needs to be enabled for darwin as well)
+- openal
+- opencv
+- pulseaudio (not sure if pulseaudio is need on osx)
+- rtmpdump (there might be a problem with the package beacuse ffmpeg fails to build on linux with rtmpdump, it is only enabled(/required) if using openssl)
+- wavpack
+- xavs
+
+The non-darwin packages are:
+- alsa
+- libraw1394
+- libva
+- v4l-utils
