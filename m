@@ -1,31 +1,33 @@
-From: "Spencer Whitt" <sw@swhitt.me>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wavpack: build on Darwin
-Date: Sat, 28 Mar 2015 19:35:35 +0000
-Message-ID: <7053.patch.569fdb15747d@nixpkgs.nixlore.dev>
-In-Reply-To: <7053@nixpkgs.nixlore.dev>
-References: <7053@nixpkgs.nixlore.dev>
+Subject: vdrift: Crashes with Segfault at start
+Date: Sat, 28 Mar 2015 19:40:32 +0000
+Message-ID: <7054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7053/commits/569fdb15747da8d369702dad27afc09c7a4db709
-X-GitHub-Login: spwhitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7054
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/wavpack/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+And again, all I know:
 
-diff --git a/pkgs/development/libraries/wavpack/default.nix b/pkgs/development/libraries/wavpack/default.nix
-index 4bfcd3569496..8a63b780b4c2 100644
---- a/pkgs/development/libraries/wavpack/default.nix
-+++ b/pkgs/development/libraries/wavpack/default.nix
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
-     description = "Hybrid audio compression format";
-     homepage    = http://www.wavpack.com/;
-     license     = licenses.bsd3;
--    platforms   = platforms.linux;
-+    platforms   = platforms.unix;
-     maintainers = with maintainers; [ codyopel ];
-   };
- }
+```
+$ vdrift
+INFO: Multi-processor system detected.  Run with -multithreaded argument to enable multithreading (EXPERIMENTAL).
+INFO: Starting VDrift: development-full, Revision: , O/S: Unix
+INFO: Home directory: /home/m
+INFO: Settings file: /home/m/.vdrift/VDrift.config (does not exist, will be created)
+INFO: Data directory: /nix/store/dj55gzh4byl1b0q44zbbhxx5b765j7cd-vdrift-2012-07-22/share/games/vdrift/data
+      DATA_DIR: /nix/store/dj55gzh4byl1b0q44zbbhxx5b765j7cd-vdrift-2012-07-22/share/games/vdrift/data
+INFO: Temporary directory: /home/m/.vdrift/tmp
+INFO: Log file: /home/m/.vdrift/log.txt
+ERROR: Failed to load /home/m/.vdrift/VDrift.config
+INFO: Disabling antialiasing
+Segmentation fault
+```
+
+installed via `nix-env -iA` in my user environment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/7054
