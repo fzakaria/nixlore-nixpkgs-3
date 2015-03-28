@@ -1,15 +1,20 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "henrytill" <henrytill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Easy to check to be unquestionably good changes
-Date: Sat, 28 Mar 2015 16:56:14 +0000
-Message-ID: <6968.c87267342@nixpkgs.nixlore.dev>
-In-Reply-To: <6968@nixpkgs.nixlore.dev>
-References: <6968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg: improve cross platform support & fix licensing issues, resolves #7013
+Date: Sat, 28 Mar 2015 17:13:15 +0000
+Message-ID: <7047.c87270532@nixpkgs.nixlore.dev>
+In-Reply-To: <7047@nixpkgs.nixlore.dev>
+References: <7047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6968#issuecomment-87267342
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7047#issuecomment-87270532
+X-GitHub-Login: henrytill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti as I see, there is an update of `cryptsetup` https://github.com/NixOS/nixpkgs/commit/8ca8b0868c419418cdddc612ef84f93f244bce90
+Confirming @spwhitt's experience:
+
+``` bash
+$ nix-build -A ffmpeg
+error: Package ‘frei0r-plugins-1.4’ in ‘/Users/ht/src/nixpkgs/pkgs/development/libraries/frei0r/default.nix:16’ is not supported on ‘x86_64-darwin’, refusing to evaluate.
+```
