@@ -1,27 +1,15 @@
-From: "spwhitt" <spwhitt@users.noreply.github.com>
+From: "woehr" <woehr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg: improve cross platform support & fix licensing issues, resolves #7013
-Date: Sat, 28 Mar 2015 16:02:10 +0000
-Message-ID: <7047.c87254909@nixpkgs.nixlore.dev>
-In-Reply-To: <7047@nixpkgs.nixlore.dev>
-References: <7047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add crosstool-ng package
+Date: Sat, 28 Mar 2015 16:09:12 +0000
+Message-ID: <6952.c87255768@nixpkgs.nixlore.dev>
+In-Reply-To: <6952@nixpkgs.nixlore.dev>
+References: <6952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7047#issuecomment-87254909
-X-GitHub-Login: spwhitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6952#issuecomment-87255768
+X-GitHub-Login: woehr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently checking if a package is null causes it to evaluate. For instance, the following line:
-
-```
-(mkFlag (v4l_utils != null && isLinux) "0.9" "libv4l2")
-```
-
-contains `v4l_utils != null`. This evaluates the `v4l_utils` package, which results in an error on Darwin since this package is not supported. The easiest way to fix this is to swap the arguments to `&&`:
-
-```
-(mkFlag (isLinux && v4l_utils != null) "0.9" "libv4l2")
-```
-
-but this is potentially brittle.
+What if we patched crosstool-ng to do additional patching that removes the /bin dependencies? That way it should work standalone, but it will also simplify the mkCrossToolchain function since it won't have to extract and patch everything itself.
