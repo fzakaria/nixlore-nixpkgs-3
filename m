@@ -1,15 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghcjs: support for HaskellNG
-Date: Sat, 28 Mar 2015 10:12:33 +0000
-Message-ID: <6786.c87200476@nixpkgs.nixlore.dev>
-In-Reply-To: <6786@nixpkgs.nixlore.dev>
-References: <6786@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add package 'cpulimit'.
+Date: Sat, 28 Mar 2015 10:12:41 +0000
+Message-ID: <7043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6786#issuecomment-87200476
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7043
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Test builds are running at http://hydra.cryp.to/jobset/nixpkgs/haskell-updates-ghcjs.
+This is a simple command line tool for throttling the CPU load of another process.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7043
+base-commit: a639c710aebe51b395154d7694547ccd1009426f
