@@ -1,15 +1,16 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: "nmikhailov" <nmikhailov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cryptsetup broken in extra-utils @ master
-Date: Sat, 28 Mar 2015 20:02:05 +0000
-Message-ID: <7045.c87293521@nixpkgs.nixlore.dev>
-In-Reply-To: <7045@nixpkgs.nixlore.dev>
-References: <7045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Documentation html output enhancements
+Date: Sat, 28 Mar 2015 20:21:38 +0000
+Message-ID: <7034.c87295156@nixpkgs.nixlore.dev>
+In-Reply-To: <7034@nixpkgs.nixlore.dev>
+References: <7034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7045#issuecomment-87293521
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7034#issuecomment-87295156
+X-GitHub-Login: nmikhailov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think that commit is the felon. I got hit by this during nixos-rebuild on ba555339f495bd82ed08f125f68fa5e51fefcba7 and current trying to build extra-utils, last successful switch was on 7b7ab0cdaa8539738cb1be5f6005b086af6f419e. I'm using (Nix) 1.9pre4033_2be7f79.
+Added selflinks to headers as described in #4965.
+Set output mode to single-html as it more user friendly(also discussed in #4965)
