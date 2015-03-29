@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove XBMC expressions in favor of the Kodi ones
-Date: Sun, 29 Mar 2015 21:35:23 +0000
-Message-ID: <7066.c87484789@nixpkgs.nixlore.dev>
-In-Reply-To: <7066@nixpkgs.nixlore.dev>
-References: <7066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] More cleanups
+Date: Sun, 29 Mar 2015 23:22:24 +0000
+Message-ID: <7070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7066#issuecomment-87484789
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7070
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1:
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7070
+base-commit: eb22e54243cbd7e63f17a56a6bb73526d8112ed2
