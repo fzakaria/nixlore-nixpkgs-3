@@ -1,33 +1,43 @@
-From: "Joachim Fasting" <joachifm@fastmail.fm>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos: condition sysctl.kptr_restrict on features.grsecurity
-Date: Sat, 28 Mar 2015 23:38:20 +0000
-Message-ID: <7058.patch.5cb2cee95434@nixpkgs.nixlore.dev>
-In-Reply-To: <7058@nixpkgs.nixlore.dev>
-References: <7058@nixpkgs.nixlore.dev>
+Subject: Can't create iso for offline installation
+Date: Sun, 29 Mar 2015 00:12:16 +0000
+Message-ID: <7059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7058/commits/5cb2cee954342d9ddd67a82e3226f5d1a3207ce6
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7059
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Conditioning `sysctl.kptr_restrict` on `features.grsecurity` supports
-any grsecurity enabled kernel without having to enable the grsecurity
-module.
----
- nixos/modules/config/sysctl.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+_Was on ML, copying here._
 
-diff --git a/nixos/modules/config/sysctl.nix b/nixos/modules/config/sysctl.nix
-index 3b6ccd380c75..e83562a8356e 100644
---- a/nixos/modules/config/sysctl.nix
-+++ b/nixos/modules/config/sysctl.nix
-@@ -64,6 +64,6 @@ in
-     #
-     # Removed under grsecurity.
-     boot.kernel.sysctl."kernel.kptr_restrict" =
--      if config.security.grsecurity.enable then null else 1;
-+      if (config.boot.kernelPackages.kernel.features.grsecurity or false) then null else 1;
-   };
- }
+Using 14.12 branch to generate iso.
+
+My `nixos/modules/installer/cd-dvd/installation-cd-minimal.nix`: https://gist.github.com/jagajaga/b41475f097b0e0b58865
+
+Generating image with `nix-build -A iso_minimal.i686-linux release.nix` (while inside `nixpkgs/nixos` folder).
+
+What I do:
+- Running qemu with generated image (with `-net none` option)
+- Checking that I can run vlc, teamviewer, dropbox, openbox etc (also Xserver is running)
+- Making partition on hard drive
+- Mounting to `/mnt`
+- Editing `/mnt/etc/nixos/configuration.nix` to https://gist.github.com/jagajaga/b91cb0deb04042dbd40f
+- Running `nixos-install`
+
+What I'm getting https://gist.github.com/jagajaga/2a78535bdb9bb6c53b2a
+
+Adding to `installation-cd-minimal.nix`
+- `xlibs.xf86videovmware`
+- `xlibs.xf86videovesa`
+- `xlibs.xf86videointel`
+- `xlibs.xf86videoati`
+  doesn't affect installation.
+
+Ideas?
+
+Generating iso from `unstable` branch giving me error because of trying to download patch for pulseaudio as a dependence for vlc. (which is already included to image, no?).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/7059
