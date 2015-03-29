@@ -1,64 +1,115 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] xl2tpd: add package
-Date: Sun, 29 Mar 2015 02:30:32 +0000
-Message-ID: <7060.patch.fe263f4c7edf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] networkmanager-l2tp: add package
+Date: Sun, 29 Mar 2015 02:30:33 +0000
+Message-ID: <7060.patch.0e8b27ea6d50@nixpkgs.nixlore.dev>
 In-Reply-To: <7060@nixpkgs.nixlore.dev>
 References: <7060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7060/commits/fe263f4c7edff5850da6c036fb7842dbf3798773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7060/commits/0e8b27ea6d50a97bad73935daaed94055d4670b1
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/xl2tpd/default.nix | 25 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/tools/networking/xl2tpd/default.nix
+ .../network-manager/l2tp-purity.patch         | 26 ++++++++++++
+ .../tools/networking/network-manager/l2tp.nix | 42 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 3 files changed, 70 insertions(+)
+ create mode 100644 pkgs/tools/networking/network-manager/l2tp-purity.patch
+ create mode 100644 pkgs/tools/networking/network-manager/l2tp.nix
 
-diff --git a/pkgs/tools/networking/xl2tpd/default.nix b/pkgs/tools/networking/xl2tpd/default.nix
+diff --git a/pkgs/tools/networking/network-manager/l2tp-purity.patch b/pkgs/tools/networking/network-manager/l2tp-purity.patch
 new file mode 100644
-index 000000000000..50b341778eee
+index 000000000000..c9117c5325b6
 --- /dev/null
-+++ b/pkgs/tools/networking/xl2tpd/default.nix
-@@ -0,0 +1,25 @@
-+{ stdenv, fetchFromGitHub, libpcap }:
++++ b/pkgs/tools/networking/network-manager/l2tp-purity.patch
+@@ -0,0 +1,26 @@
++diff --git a/src/nm-l2tp-service.c b/src/nm-l2tp-service.c
++index d2c9dc4..e61d3d2 100644
++--- a/src/nm-l2tp-service.c
+++++ b/src/nm-l2tp-service.c
++@@ -655,9 +655,7 @@ nm_find_ipsec (void)
++ {
++ 	static const char *ipsec_binary_paths[] =
++ 		{
++-			"/sbin/ipsec",
++-			"/usr/sbin/ipsec",
++-			"/usr/local/sbin/ipsec",
+++                        "@strongswan@/bin/ipsec",
++ 			NULL
++ 		};
++ 
++@@ -677,9 +675,7 @@ nm_find_l2tpd (void)
++ {
++ 	static const char *l2tp_binary_paths[] =
++ 		{
++-			"/sbin/xl2tpd",
++-			"/usr/sbin/xl2tpd",
++-			"/usr/local/sbin/xl2tpd",
+++                        "@xl2tpd@/bin/xl2tpd",
++ 			NULL
++ 		};
++ 
+diff --git a/pkgs/tools/networking/network-manager/l2tp.nix b/pkgs/tools/networking/network-manager/l2tp.nix
+new file mode 100644
+index 000000000000..a104f321c12d
+--- /dev/null
++++ b/pkgs/tools/networking/network-manager/l2tp.nix
+@@ -0,0 +1,42 @@
++{ stdenv, fetchFromGitHub, substituteAll, automake, autoconf, libtool, intltool, pkgconfig
++, networkmanager, ppp, xl2tpd, strongswan
++, withGnome ? true, gnome3 }:
 +
-+let version = "1.3.6";
-+in stdenv.mkDerivation {
-+  name = "xl2tpd-${version}";
++stdenv.mkDerivation rec {
++  name = "${pname}${if withGnome then "-gnome" else ""}-${version}";
++  pname = "NetworkManager-l2tp";
++  version = "0.9.8.7";
 +
 +  src = fetchFromGitHub {
-+    owner = "xelerance";
-+    repo = "xl2tpd";
-+    rev = "v${version}";
-+    sha256 = "17lnsk9fsyfp2g5hha7psim6047wj9qs8x4y4w06gl6bbf36jm9z";
++    owner = "seriyps";
++    repo = "NetworkManager-l2tp";
++    rev = version;
++    sha256 = "07gl562p3f6l2wn64f3vvz1ygp3hsfhiwh4sn04c3fahfdys69zx";
 +  };
 +
-+  buildInputs = [ libpcap ];
++  buildInputs = [ networkmanager ppp ]
++    ++ stdenv.lib.optionals withGnome [ gnome3.gtk gnome3.libgnome_keyring ];
 +
-+  makeFlags = [ "PREFIX=$(out)" ];
++  nativeBuildInputs = [ automake autoconf libtool intltool pkgconfig ];
++
++  configureScript = "./autogen.sh";
++
++  configureFlags =
++    if withGnome then "--with-gnome" else "--without-gnome";
++
++  postConfigure = "sed 's/-Werror//g' -i Makefile */Makefile";
++
++  patches =
++    [ ( substituteAll {
++        src = ./l2tp-purity.patch;
++        inherit xl2tpd strongswan;
++      })
++    ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = http://www.xelerance.com/software/xl2tpd/;
-+    description = "Layer 2 Tunnelling Protocol Daemon (RFC 2661)";
-+    platforms = platforms.linux;
++    description = "L2TP plugin for NetworkManager";
++    inherit (networkmanager.meta) platforms;
 +    license = licenses.gpl2;
 +    maintainers = with maintainers; [ abbradar ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4e099d17fb10..03b68e0f7625 100644
+index 03b68e0f7625..464d6a01f925 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2965,6 +2965,8 @@ let
+@@ -2077,6 +2077,8 @@ let
  
-   welkin = callPackage ../tools/graphics/welkin {};
+   networkmanager_pptp = callPackage ../tools/networking/network-manager/pptp.nix { };
  
-+  xl2tpd = callPackage ../tools/networking/xl2tpd { };
++  networkmanager_l2tp = callPackage ../tools/networking/network-manager/l2tp.nix { };
 +
-   testdisk = callPackage ../tools/misc/testdisk { };
+   networkmanager_vpnc = callPackage ../tools/networking/network-manager/vpnc.nix { };
  
-   html2text = callPackage ../tools/text/html2text { };
+   networkmanager_openconnect = callPackage ../tools/networking/network-manager/openconnect.nix { };
