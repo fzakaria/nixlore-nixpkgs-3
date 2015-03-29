@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [ruby] Document new ruby infrastructure
-Date: Sat, 28 Mar 2015 14:51:12 +0000
-Message-ID: <5985.c87240341@nixpkgs.nixlore.dev>
-In-Reply-To: <5985@nixpkgs.nixlore.dev>
-References: <5985@nixpkgs.nixlore.dev>
+Subject: Re: Port GHCJS to Haskell NG package set
+Date: Sun, 29 Mar 2015 01:34:44 +0000
+Message-ID: <5828.closed.1427592884@nixpkgs.nixlore.dev>
+In-Reply-To: <5828@nixpkgs.nixlore.dev>
+References: <5828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5985#issuecomment-87240341
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5828
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I linked to the mailing list announcement on https://nixos.org/wiki/Ruby page as a stop-gap.
+Closed.
