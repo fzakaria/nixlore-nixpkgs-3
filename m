@@ -1,15 +1,17 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cryptsetup broken in extra-utils @ master
-Date: Sun, 29 Mar 2015 18:47:13 +0000
-Message-ID: <7045.c87454850@nixpkgs.nixlore.dev>
-In-Reply-To: <7045@nixpkgs.nixlore.dev>
-References: <7045@nixpkgs.nixlore.dev>
+Subject: Re: `buildPythonPackage` does not seem to propagate inputs passed via directory
+Date: Sun, 29 Mar 2015 18:59:35 +0000
+Message-ID: <6955.c87455336@nixpkgs.nixlore.dev>
+In-Reply-To: <6955@nixpkgs.nixlore.dev>
+References: <6955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7045#issuecomment-87454850
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6955#issuecomment-87455336
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@deepfire beefy amount of output :) It would be more helpful if you added the relevant parts of your configuration nix; More specifically, I suspect the stuff in your boot.initrd. Do you have any extraUtilsCommands?
+@adnelson thanks for so much debugging info. Would be easy to have a reproducible git checkout, but I think following should help:
+
+Change the line `buildInputs = [ ../foo ];` to `buildInputs = [ (import ../foo) ];`
