@@ -1,45 +1,33 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/16] winetricks: update
-Date: Sun, 29 Mar 2015 02:35:48 +0000
-Message-ID: <7062.patch.602ff464034b@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/16] android-udev-rules: update
+Date: Sun, 29 Mar 2015 02:35:49 +0000
+Message-ID: <7062.patch.f0c54d671a0a@nixpkgs.nixlore.dev>
 In-Reply-To: <7062@nixpkgs.nixlore.dev>
 References: <7062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7062/commits/602ff464034bd6c824eaa433221d9af0a5fed133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7062/commits/f0c54d671a0ae0444662f4648d38525cd5ba16a9
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/emulators/wine/winetricks.nix | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+ pkgs/os-specific/linux/android-udev-rules/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/misc/emulators/wine/winetricks.nix b/pkgs/misc/emulators/wine/winetricks.nix
-index e65530e38c3b..34a2a6efbbba 100644
---- a/pkgs/misc/emulators/wine/winetricks.nix
-+++ b/pkgs/misc/emulators/wine/winetricks.nix
-@@ -1,13 +1,15 @@
--{ stdenv, fetchgit, wine, perl, which, coreutils, zenity, curl
-+{ stdenv, fetchFromGitHub, wine, perl, which, coreutils, zenity, curl
- , cabextract, unzip, p7zip, gnused, gnugrep, bash } :
+diff --git a/pkgs/os-specific/linux/android-udev-rules/default.nix b/pkgs/os-specific/linux/android-udev-rules/default.nix
+index 534ba9970043..b30e0f61b1b5 100644
+--- a/pkgs/os-specific/linux/android-udev-rules/default.nix
++++ b/pkgs/os-specific/linux/android-udev-rules/default.nix
+@@ -5,8 +5,8 @@ stdenv.mkDerivation {
  
--stdenv.mkDerivation rec {
--  name = "winetricks-20150206";
-+let version = "20150316";
-+in stdenv.mkDerivation rec {
-+  name = "winetricks-${version}";
- 
--  src = fetchgit {
--    url = "https://code.google.com/p/winetricks/";
--    rev = "483056823093a90c9186b3d1a4867f481acf5fa1";
--    sha256 = "8b86a2a130ced405886775f0f81e7a6b25eb1bc22f357d0fe705fead52fff829";
-+  src = fetchFromGitHub {
-+    owner = "Winetricks";
-+    repo = "winetricks";
-+    rev = version;
-+    sha256 = "00c55jpca6l3v3p02xc0gy5l4xb17gf90282hq5h85nh72kqsbrh";
+   src = fetchgit {
+     url = "git://github.com/M0Rf30/android-udev-rules";
+-    rev = "82f78561f388363a925e6663211988d9527de0c6";
+-    sha256 = "badd7a152acf92c75335917c07125ffb1b5fda0bed5ec1e474d76e48a8d9f0db";
++    rev = "2cc51a456ccfbca338c4e6b76211645aaac631e9";
++    sha256 = "dbf1614cebb466d1adbcc5f17cefc0c37f148f9e3b46443b3e82f6cd19a1514f";
    };
  
-   buildInputs = [ perl which ];
+   installPhase = ''
