@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Shake+
-Date: Mon, 30 Mar 2015 14:49:05 +0000
-Message-ID: <7068.c87708504@nixpkgs.nixlore.dev>
-In-Reply-To: <7068@nixpkgs.nixlore.dev>
-References: <7068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add obs-studio
+Date: Mon, 30 Mar 2015 15:37:02 +0000
+Message-ID: <7079.merged.1427729822@nixpkgs.nixlore.dev>
+In-Reply-To: <7079@nixpkgs.nixlore.dev>
+References: <7079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7068#issuecomment-87708504
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7079
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti thank you. So maybe close this PR?
+Merged into master as ed46e814177bf400dd5f26bdf4701e00295fd644.
