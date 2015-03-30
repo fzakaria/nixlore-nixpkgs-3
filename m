@@ -1,16 +1,21 @@
-From: "henrytill" <henrytill@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cmake does not build libraries with fully-specified install name (Darwin)
-Date: Mon, 30 Mar 2015 18:39:23 +0000
-Message-ID: <6821.c87785155@nixpkgs.nixlore.dev>
-In-Reply-To: <6821@nixpkgs.nixlore.dev>
-References: <6821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add crosstool-ng package
+Date: Mon, 30 Mar 2015 19:22:13 +0000
+Message-ID: <6952.c87798449@nixpkgs.nixlore.dev>
+In-Reply-To: <6952@nixpkgs.nixlore.dev>
+References: <6952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6821#issuecomment-87785155
-X-GitHub-Login: henrytill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6952#issuecomment-87798449
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Relevant docs: 
-- http://www.cmake.org/cmake/help/v2.8.12/cmake.html#variable:CMAKE_INSTALL_NAME_DIR
+@woehr: No ideas, sorry. Interesting, grepping for "termcap" in nixpkgs results in many like these:
+
+```
+sed -i -e "s|-ltermcap|-lncurses|" configure
+```
+
+In fact, all hits are like that. Maybe try that on ct-ng too?
