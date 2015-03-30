@@ -1,31 +1,33 @@
 From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/11] electrum: remove redundant parameter
-Date: Mon, 30 Mar 2015 22:18:52 +0000
-Message-ID: <7094.patch.e40cabf2197b@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] electrum: use config
+Date: Mon, 30 Mar 2015 22:18:53 +0000
+Message-ID: <7094.patch.fdf78917deae@nixpkgs.nixlore.dev>
 In-Reply-To: <7094@nixpkgs.nixlore.dev>
 References: <7094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7094/commits/e40cabf2197b99ae015b3d7a10c0f8869e6d6638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7094/commits/fdf78917deaedf74ad0baffedba9f4ed8f4b2e9a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/electrum/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/misc/electrum/default.nix b/pkgs/applications/misc/electrum/default.nix
-index 75a84698c32d..fb438355c242 100644
---- a/pkgs/applications/misc/electrum/default.nix
-+++ b/pkgs/applications/misc/electrum/default.nix
-@@ -1,6 +1,6 @@
--{ stdenv, fetchurl, buildPythonPackage, pythonPackages, enableTrezor ? false }:
-+{ stdenv, fetchurl, pythonPackages, enableTrezor ? false }:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6a5c1e39941b..b4eefd2137f8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9939,7 +9939,9 @@ let
  
--buildPythonPackage rec {
-+pythonPackages.buildPythonPackage rec {
-   namePrefix = "";
-   name = "electrum-${version}";
-   version = "2.0.4";
+   ekho = callPackage ../applications/audio/ekho { };
+ 
+-  electrum = callPackage ../applications/misc/electrum { };
++  electrum = callPackage ../applications/misc/electrum {
++    enableTrezor = config.electrum.enableTrezor or false;
++  };
+ 
+   elinks = callPackage ../applications/networking/browsers/elinks { };
+ 
