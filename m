@@ -1,15 +1,30 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add packages for python-celery and its dependencies
-Date: Mon, 30 Mar 2015 12:11:19 +0000
-Message-ID: <7084.c87652649@nixpkgs.nixlore.dev>
-In-Reply-To: <7084@nixpkgs.nixlore.dev>
-References: <7084@nixpkgs.nixlore.dev>
+Subject: Initrd size regression
+Date: Mon, 30 Mar 2015 12:54:55 +0000
+Message-ID: <7085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7084#issuecomment-87652649
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7085
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(yes it doesn't seem PyPy passThrus sitePackages)
+The initial ramdisk has gotten much bigger between 14.12 and 15.05.
+
+14.12:
+
+```
+$ du $(nix-build nixos/tests/login.nix -A nodes.machine.config.system.build.initialRamdisk)
+5852    /nix/store/y2zbpv2iff1r593j36wgmddzlbrajj30-initrd
+```
+
+15.05:
+
+```
+$ du $(nix-build nixos/tests/login.nix -A nodes.machine.config.system.build.initialRamdisk)
+18880   /nix/store/v0vgkqf5dqay9cmvygmnh1q2xdsyb574-initrd
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/7085
