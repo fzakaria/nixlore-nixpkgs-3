@@ -1,20 +1,19 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gtk+ fails to build on darwin
-Date: Mon, 30 Mar 2015 04:20:38 +0000
-Message-ID: <7078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] add obs-studio
+Date: Mon, 30 Mar 2015 07:57:35 +0000
+Message-ID: <7079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7078
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7079
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-configure: error: *** XInput2 extension not found. Check 'config.log' for more details.
-```
+Open Broadcaster Software is free and open source software for video recording and live streaming
 
-This is a very new breakage.
+https://obsproject.com/
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/7078
+GitHub: https://github.com/NixOS/nixpkgs/pull/7079
+base-commit: 70a1e3c8377306e19789fa6f279bf45f98883231
