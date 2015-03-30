@@ -1,15 +1,15 @@
-From: "adnelson" <adnelson@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `buildPythonPackage` does not seem to propagate inputs passed via directory
-Date: Mon, 30 Mar 2015 15:59:47 +0000
-Message-ID: <6955.c87735096@nixpkgs.nixlore.dev>
-In-Reply-To: <6955@nixpkgs.nixlore.dev>
-References: <6955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Bump to latest git version to fix bug 482
+Date: Mon, 30 Mar 2015 16:00:21 +0000
+Message-ID: <6853.c87735242@nixpkgs.nixlore.dev>
+In-Reply-To: <6853@nixpkgs.nixlore.dev>
+References: <6853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6955#issuecomment-87735096
-X-GitHub-Login: adnelson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6853#issuecomment-87735242
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yay!! That worked :) Can you explain the difference? What does `import x` change versus just `x`?
+Somebody updated it to 20150319, closing as obsolete.
