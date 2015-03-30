@@ -1,83 +1,76 @@
 From: "Emery Hemingway" <emery@vfemail.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] update slowaes to 0.1a1 and drop redundant package
-Date: Mon, 30 Mar 2015 22:18:48 +0000
-Message-ID: <7094.patch.edab0db942de@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] update ecdsa to 0.13 and drop redundant package
+Date: Mon, 30 Mar 2015 22:18:49 +0000
+Message-ID: <7094.patch.f0b1d0422f03@nixpkgs.nixlore.dev>
 In-Reply-To: <7094@nixpkgs.nixlore.dev>
 References: <7094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7094/commits/edab0db942de974525238b694b25684c50725719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7094/commits/f0b1d0422f03714b8ccbddc5de80a9e98f91e5b4
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/slowaes/default.nix           | 16 ----------------
- pkgs/top-level/all-packages.nix                  |  2 --
- pkgs/top-level/python-packages.nix               | 16 ++++++++++++++++
- 3 files changed, 16 insertions(+), 18 deletions(-)
- delete mode 100644 pkgs/development/python-modules/slowaes/default.nix
+ .../python-modules/ecdsa/default.nix           | 18 ------------------
+ pkgs/top-level/all-packages.nix                |  2 --
+ pkgs/top-level/python-packages.nix             |  4 ++--
+ 3 files changed, 2 insertions(+), 22 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/ecdsa/default.nix
 
-diff --git a/pkgs/development/python-modules/slowaes/default.nix b/pkgs/development/python-modules/slowaes/default.nix
+diff --git a/pkgs/development/python-modules/ecdsa/default.nix b/pkgs/development/python-modules/ecdsa/default.nix
 deleted file mode 100644
-index e45ffdfb2e17..000000000000
---- a/pkgs/development/python-modules/slowaes/default.nix
+index a07eceb45aad..000000000000
+--- a/pkgs/development/python-modules/ecdsa/default.nix
 +++ /dev/null
-@@ -1,16 +0,0 @@
--{ stdenv, fetchurl, buildPythonPackage }:
+@@ -1,18 +0,0 @@
+-{ stdenv, fetchurl, buildPythonPackage, openssl }:
 -
 -buildPythonPackage rec {
--  name = "slowaes-0.1a1";
+-  name = "ecdsa-0.11";
 -
 -  src = fetchurl {
--    url = "https://pypi.python.org/packages/source/s/slowaes/${name}.tar.gz";
--    sha256 = "83658ae54cc116b96f7fdb12fdd0efac3a4e8c7c7064e3fac3f4a881aa54bf09";
+-    url = "https://pypi.python.org/packages/source/e/ecdsa/${name}.tar.gz";
+-    sha256 = "134mbq5xsvx54k9xm7zrizvh9imxmcz1w9mhyfr99p4i7wcnqfwf";
 -  };
 -
+-  buildInputs = [ openssl ];
+-
 -  meta = {
--    homepage = "http://code.google.com/p/slowaes/";
--    description = "AES implemented in pure python";
--    license = stdenv.lib.licenses.asl20;
+-    homepage = "http://github.com/warner/python-ecdsa";
+-    description = "Pure-python ECDSA signature/verification";
+-    license = stdenv.lib.licenses.mit;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2efc9ea27ad9..029af9f5fa07 100644
+index 029af9f5fa07..6a5c1e39941b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7870,8 +7870,6 @@ let
+@@ -7814,8 +7814,6 @@ let
  
-   setuptools = pythonPackages.setuptools;
+   bsddb3 = callPackage ../development/python-modules/bsddb3 { };
  
--  slowaes = callPackage ../development/python-modules/slowaes { };
+-  ecdsa = callPackage ../development/python-modules/ecdsa { };
 -
-   wxPython = pythonPackages.wxPython;
-   wxPython28 = pythonPackages.wxPython28;
+   numeric = callPackage ../development/python-modules/numeric { };
  
+   pil = pythonPackages.pil;
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7c262470400c..32dc6aaf2790 100644
+index 32dc6aaf2790..09a9fbf06844 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10164,6 +10164,22 @@ let
+@@ -3988,11 +3988,11 @@ let
+ 
+   ecdsa = buildPythonPackage rec {
+     name = "ecdsa-${version}";
+-    version = "0.11";
++    version = "0.13";
+ 
+     src = pkgs.fetchurl {
+       url = "http://pypi.python.org/packages/source/e/ecdsa/${name}.tar.gz";
+-      md5 = "8ef586fe4dbb156697d756900cb41d7c";
++      sha256 = "1yj31j0asmrx4an9xvsaj2icdmzy6pw0glfpqrrkrphwdpi1xkv4";
      };
-   });
  
-+  slowaes = buildPythonPackage rec {
-+    name = "slowaes-0.1a1";
-+
-+    src = pkgs.fetchurl {
-+      url = "https://pypi.python.org/packages/source/s/slowaes/${name}.tar.gz";
-+      sha256 = "02dzajm83a7lqgxf6r3hgj64wfmcxz8gs4nvgxpvj5n19kjqlrc3";
-+  };
-+
-+    meta = with stdenv.lib;
-+      { homepage = "http://code.google.com/p/slowaes/";
-+        description = "AES implemented in pure python";
-+        license = licenses.asl20;
-+        maintainers = [ maintainers.emery ];
-+      };
-+  };
-+
-   smartdc = buildPythonPackage rec {
-     name = "smartdc-0.1.12";
- 
+     # Only needed for tests
