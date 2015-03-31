@@ -1,47 +1,40 @@
 From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] electrum: make Qt4 optional
-Date: Tue, 31 Mar 2015 20:34:13 +0000
-Message-ID: <7110.patch.927e64417171@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] electrum: optional text UI
+Date: Tue, 31 Mar 2015 20:34:14 +0000
+Message-ID: <7110.patch.f6cbccb0c51b@nixpkgs.nixlore.dev>
 In-Reply-To: <7110@nixpkgs.nixlore.dev>
 References: <7110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7110/commits/927e64417171680fab050b7de82117c5f9eb6cdb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7110/commits/f6cbccb0c51b05ff9e6c3ff8278581e2245432a5
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/electrum/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/electrum/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/misc/electrum/default.nix b/pkgs/applications/misc/electrum/default.nix
-index 61686d84d78e..9f19be905436 100644
+index 9f19be905436..de6be88fb68a 100644
 --- a/pkgs/applications/misc/electrum/default.nix
 +++ b/pkgs/applications/misc/electrum/default.nix
-@@ -1,4 +1,7 @@
--{ stdenv, fetchurl, pythonPackages, enableTrezor ? false }:
-+{ stdenv, fetchurl, pythonPackages
-+, enableTrezor ? false
-+, enableQt4 ? true
-+}:
+@@ -1,6 +1,7 @@
+ { stdenv, fetchurl, pythonPackages
+ , enableTrezor ? false
+ , enableQt4 ? true
++, enableTextUi ? false
+ }:
  
  pythonPackages.buildPythonPackage rec {
-   namePrefix = "";
-@@ -18,12 +21,13 @@ pythonPackages.buildPythonPackage rec {
-     pyasn1
-     pyasn1-modules
-     pycrypto
--    pyqt4
-     qrcode
-     requests
-     slowaes
+@@ -27,7 +28,8 @@ pythonPackages.buildPythonPackage rec {
      tlslite
--  ] ++ stdenv.lib.optional enableTrezor trezor;
-+  ]
-+  ++ stdenv.lib.optional enableTrezor trezor
-+  ++ stdenv.lib.optional enableQt4 pyqt4;
+   ]
+   ++ stdenv.lib.optional enableTrezor trezor
+-  ++ stdenv.lib.optional enableQt4 pyqt4;
++  ++ stdenv.lib.optional enableQt4 pyqt4
++  ++ stdenv.lib.optional enableTextUi python.modules.curses;
  
    preInstall = ''
      mkdir -p $out/share
