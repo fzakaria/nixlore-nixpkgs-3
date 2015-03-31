@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Electrum
-Date: Tue, 31 Mar 2015 12:49:13 +0000
-Message-ID: <7094.c88071500@nixpkgs.nixlore.dev>
-In-Reply-To: <7094@nixpkgs.nixlore.dev>
-References: <7094@nixpkgs.nixlore.dev>
+Subject: Re: Can't create iso for offline installation
+Date: Tue, 31 Mar 2015 13:30:32 +0000
+Message-ID: <7059.c88085520@nixpkgs.nixlore.dev>
+In-Reply-To: <7059@nixpkgs.nixlore.dev>
+References: <7059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7094#issuecomment-88071500
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7059#issuecomment-88085520
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yea, i tried to bump back the base of the branch but it still sized out.
+@cstrahan same here. Fails because it tries to download smth..
