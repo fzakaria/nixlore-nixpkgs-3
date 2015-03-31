@@ -1,31 +1,15 @@
-From: "Emery Hemingway" <emery@vfemail.net>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] electrum: TREZOR implicitly enable PyQt4
-Date: Mon, 30 Mar 2015 22:18:56 +0000
-Message-ID: <7094.patch.50b081de819f@nixpkgs.nixlore.dev>
-In-Reply-To: <7094@nixpkgs.nixlore.dev>
-References: <7094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc 4.8: add x11Support option so that it would stop evaluating gtk by default
+Date: Tue, 31 Mar 2015 00:20:40 +0000
+Message-ID: <7075.merged.1427761240@nixpkgs.nixlore.dev>
+In-Reply-To: <7075@nixpkgs.nixlore.dev>
+References: <7075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7094/commits/50b081de819ff0cbff909d78ae74746a7fe4fca9
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7075
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/electrum/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/misc/electrum/default.nix b/pkgs/applications/misc/electrum/default.nix
-index c4796869131c..f580d8fb0a4e 100644
---- a/pkgs/applications/misc/electrum/default.nix
-+++ b/pkgs/applications/misc/electrum/default.nix
-@@ -27,7 +27,7 @@ pythonPackages.buildPythonPackage rec {
-     tlslite
-   ]
-   ++ stdenv.lib.optional enableTrezor trezor
--  ++ stdenv.lib.optional enableQt4 pyqt4
-+  ++ stdenv.lib.optional (enableQt4 || enableTrezor) pyqt4
-   ++ stdenv.lib.optional enableTextUi python.modules.curses;
- 
-   preInstall = ''
+Merged into master as 7facba28be882ecf52ba0369c4c5d5a4482d3cad.
