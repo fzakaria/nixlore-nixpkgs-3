@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add nova-filters: LADSPA plugins based on filters of nova
-Date: Tue, 31 Mar 2015 10:33:26 +0000
-Message-ID: <7036.c88035171@nixpkgs.nixlore.dev>
-In-Reply-To: <7036@nixpkgs.nixlore.dev>
-References: <7036@nixpkgs.nixlore.dev>
+Subject: Re: haskellngPackages.idris standard libraries are missing from the derivation
+Date: Tue, 31 Mar 2015 11:56:37 +0000
+Message-ID: <7014.closed.1427802997@nixpkgs.nixlore.dev>
+In-Reply-To: <7014@nixpkgs.nixlore.dev>
+References: <7014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7036#issuecomment-88035171
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7014
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@magnetophon use string in url if you want to use that syntax. `eval "$patchPhase"` in nix-shell.
+Closed.
