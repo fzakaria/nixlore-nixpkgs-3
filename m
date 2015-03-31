@@ -1,31 +1,47 @@
 From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] electrum: remove redundant parameter
-Date: Tue, 31 Mar 2015 20:34:12 +0000
-Message-ID: <7110.patch.11dffa9164e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] electrum: make Qt4 optional
+Date: Tue, 31 Mar 2015 20:34:13 +0000
+Message-ID: <7110.patch.927e64417171@nixpkgs.nixlore.dev>
 In-Reply-To: <7110@nixpkgs.nixlore.dev>
 References: <7110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7110/commits/11dffa9164e46b722fe1758ff61c86342ee21719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7110/commits/927e64417171680fab050b7de82117c5f9eb6cdb
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/electrum/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/electrum/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/misc/electrum/default.nix b/pkgs/applications/misc/electrum/default.nix
-index 6175821da017..61686d84d78e 100644
+index 61686d84d78e..9f19be905436 100644
 --- a/pkgs/applications/misc/electrum/default.nix
 +++ b/pkgs/applications/misc/electrum/default.nix
-@@ -1,6 +1,6 @@
--{ stdenv, fetchurl, buildPythonPackage, pythonPackages, enableTrezor ? false }:
-+{ stdenv, fetchurl, pythonPackages, enableTrezor ? false }:
+@@ -1,4 +1,7 @@
+-{ stdenv, fetchurl, pythonPackages, enableTrezor ? false }:
++{ stdenv, fetchurl, pythonPackages
++, enableTrezor ? false
++, enableQt4 ? true
++}:
  
--buildPythonPackage rec {
-+pythonPackages.buildPythonPackage rec {
+ pythonPackages.buildPythonPackage rec {
    namePrefix = "";
-   name = "electrum-${version}";
-   version = "2.5.1";
+@@ -18,12 +21,13 @@ pythonPackages.buildPythonPackage rec {
+     pyasn1
+     pyasn1-modules
+     pycrypto
+-    pyqt4
+     qrcode
+     requests
+     slowaes
+     tlslite
+-  ] ++ stdenv.lib.optional enableTrezor trezor;
++  ]
++  ++ stdenv.lib.optional enableTrezor trezor
++  ++ stdenv.lib.optional enableQt4 pyqt4;
+ 
+   preInstall = ''
+     mkdir -p $out/share
