@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellngPackages.webkitgtk3 build failure
-Date: Tue, 31 Mar 2015 13:49:13 +0000
-Message-ID: <7108.c88092468@nixpkgs.nixlore.dev>
-In-Reply-To: <7108@nixpkgs.nixlore.dev>
-References: <7108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Enable two modern features of GNU global
+Date: Tue, 31 Mar 2015 13:53:58 +0000
+Message-ID: <7107.c88094725@nixpkgs.nixlore.dev>
+In-Reply-To: <7107@nixpkgs.nixlore.dev>
+References: <7107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7108#issuecomment-88092468
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7107#issuecomment-88094725
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @peti
++1
