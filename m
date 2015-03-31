@@ -1,33 +1,33 @@
-From: "spwhitt" <spwhitt@users.noreply.github.com>
+From: "Spencer Whitt" <sw@swhitt.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] gtk3: fix Darwin build
-Date: Tue, 31 Mar 2015 20:48:54 +0000
-Message-ID: <7112@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pango: compile with gobjectIntrospection on Darwin
+Date: Tue, 31 Mar 2015 20:48:55 +0000
+Message-ID: <7112.patch.f55393de94af@nixpkgs.nixlore.dev>
+In-Reply-To: <7112@nixpkgs.nixlore.dev>
+References: <7112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7112/commits/f55393de94afc0226a15b337d0bfc638cb74fce9
 X-GitHub-Login: spwhitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Update:** this works now, no longer WIP
-
-This is a work in progress effort to fix the gtk3 build on Darwin.
-I'm currently encountering the following build error:
-
-```
-Undefined symbols for architecture x86_64:
-  "_libintl_bind_textdomain_codeset", referenced from:
-      _main in updateiconcache.o
-  "_libintl_bindtextdomain", referenced from:
-      _main in updateiconcache.o
-  "_libintl_gettext", referenced from:
-      _main in updateiconcache.o
-  "_libintl_setlocale", referenced from:
-      _main in updateiconcache.o
-ld: symbol(s) not found for architecture x86_64
-```
-
+Required to make .gir files needed by gtk3
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/7112
-base-commit: 53f1d8147db9af0aaac12deff28544f61dc05c64
+ pkgs/development/libraries/pango/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/pango/default.nix b/pkgs/development/libraries/pango/default.nix
+index 45ca9cb98e8d..87187667a922 100644
+--- a/pkgs/development/libraries/pango/default.nix
++++ b/pkgs/development/libraries/pango/default.nix
+@@ -14,8 +14,7 @@ stdenv.mkDerivation rec {
+     sha256 = "01rdzjh68w8l5zn0648yibyarj8p6g7yfn59nw5awaz1i8dvbnqq";
+   };
+ 
+-  buildInputs = with stdenv.lib;
+-    optional (!stdenv.isDarwin) gobjectIntrospection # build problems of itself and flex
++  buildInputs = with stdenv.lib; [ gobjectIntrospection ]
+     ++ optionals stdenv.isDarwin [ fontconfig ];
+   nativeBuildInputs = [ pkgconfig ];
+ 
