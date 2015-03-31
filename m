@@ -1,38 +1,23 @@
-From: "Luis G. Torres" <lgtorres42@gmail.com>
+From: "stephenmw" <stephenmw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Make cmake install libraries with full install names by default so that executables can find cmake-installed shared libraries at runtime on Darwin. Addresses #6821.
-Date: Tue, 31 Mar 2015 01:27:48 +0000
-Message-ID: <7095.patch.ff35c4a5e2df@nixpkgs.nixlore.dev>
-In-Reply-To: <7095@nixpkgs.nixlore.dev>
-References: <7095@nixpkgs.nixlore.dev>
+Subject: bash completion errors when completing systemd units
+Date: Tue, 31 Mar 2015 01:38:00 +0000
+Message-ID: <7096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7095/commits/ff35c4a5e2df6c3b2c3a6ddcbb756112cb024e62
-X-GitHub-Login: giogadi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7096
+X-GitHub-Login: stephenmw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/tools/build-managers/cmake/setup-hook.sh | 9 +++++++++
- 1 file changed, 9 insertions(+)
+I have bash completion enabled: programs.bash.enableCompletion = true;
 
-diff --git a/pkgs/development/tools/build-managers/cmake/setup-hook.sh b/pkgs/development/tools/build-managers/cmake/setup-hook.sh
-index 39052fea6cb5..670376efdcab 100755
---- a/pkgs/development/tools/build-managers/cmake/setup-hook.sh
-+++ b/pkgs/development/tools/build-managers/cmake/setup-hook.sh
-@@ -36,6 +36,15 @@ cmakeConfigurePhase() {
-         cmakeFlags="-DCMAKE_CXX_COMPILER=$crossConfig-g++ -DCMAKE_C_COMPILER=$crossConfig-gcc $cmakeFlags"
-     fi
- 
-+    # This installs shared libraries with a fully-specified install
-+    # name. By default, cmake installs shared libraries with just the
-+    # basename as the install name, which means that, on Darwin, they
-+    # can only be found by an executable at runtime if the shared
-+    # libraries are in a system path or in the same directory as the
-+    # executable. This flag makes the shared library accessible from its
-+    # nix/store directory.
-+    cmakeFlags="-DCMAKE_INSTALL_NAME_DIR=$prefix/lib $cmakeFlags"
-+
-     # Avoid cmake resetting the rpath of binaries, on make install
-     # And build always Release, to ensure optimisation flags
-     cmakeFlags="-DCMAKE_BUILD_TYPE=Release -DCMAKE_SKIP_BUILD_RPATH=ON $cmakeFlags"
+When I type "sudo systemctl status ssh[tab]" the output is:
+
+sudo systemctl status sshFailed to list unit files: Too many levels of symbolic links
+d.service
+
+While it printed that error to stderr, it still completed the rest (d.service). Press enter and it works. The issue is just the error appearing, everything else works.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/7096
