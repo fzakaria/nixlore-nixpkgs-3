@@ -1,15 +1,17 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Export & Compare NixOS configurations.
-Date: Tue, 31 Mar 2015 04:50:01 +0000
-Message-ID: <7092.c87938062@nixpkgs.nixlore.dev>
-In-Reply-To: <7092@nixpkgs.nixlore.dev>
-References: <7092@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] twelf: fix by actually including the Twelf SML heap image in the package...
+Date: Tue, 31 Mar 2015 05:14:13 +0000
+Message-ID: <7100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7092#issuecomment-87938062
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7100
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps we could just get away with a primop for "evaluation-time closure"? Then you'd have a configuration.nix include a field for its own evaluation-time closure and call it a day. I'm probably skimming over all sorts of hard problems in there though.
+... and referencing the SML interpreter so the smlnj package won't be gc'd
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7100
+base-commit: 9fc4c556202222cd3e533b95ab75e46fab9bba68
