@@ -1,15 +1,17 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellngPackages.webkitgtk3 build failure
-Date: Tue, 31 Mar 2015 20:05:15 +0000
-Message-ID: <7108.closed.1427832315@nixpkgs.nixlore.dev>
-In-Reply-To: <7108@nixpkgs.nixlore.dev>
-References: <7108@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] electrum: trezor wallet support & optional UIs
+Date: Tue, 31 Mar 2015 20:34:07 +0000
+Message-ID: <7110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7108
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7110
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Depends on https://github.com/NixOS/nixpkgs/pull/7094. @ehmry
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7110
+base-commit: 88f5cfc1268dfd75556f8d890d841efe56243fd4
