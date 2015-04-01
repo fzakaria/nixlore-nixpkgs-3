@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages: notmuch: revert 6258728, move sourceRoot setting to top-level
-Date: Wed, 01 Apr 2015 05:14:25 +0000
-Message-ID: <7102.merged.1427865265@nixpkgs.nixlore.dev>
-In-Reply-To: <7102@nixpkgs.nixlore.dev>
-References: <7102@nixpkgs.nixlore.dev>
+Subject: Re: Unable to import xapian bindings in python.
+Date: Wed, 01 Apr 2015 06:54:59 +0000
+Message-ID: <7105.c88371677@nixpkgs.nixlore.dev>
+In-Reply-To: <7105@nixpkgs.nixlore.dev>
+References: <7105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7102
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7105#issuecomment-88371677
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06a810659c32bb21f17528ce9594c0081ceb5971.
+To get a pure environment we can use `nix-shell --pure`.
