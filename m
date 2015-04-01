@@ -1,15 +1,16 @@
 From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python 2.7.9 urlopen error [SSL: CERTIFICATE_VERIFY_FAILED]
-Date: Wed, 01 Apr 2015 16:28:33 +0000
-Message-ID: <7124.c88543115@nixpkgs.nixlore.dev>
-In-Reply-To: <7124@nixpkgs.nixlore.dev>
-References: <7124@nixpkgs.nixlore.dev>
+Subject: Explain how to use Tox with Nix
+Date: Wed, 01 Apr 2015 16:29:07 +0000
+Message-ID: <7125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7124#issuecomment-88543115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7125
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How can I reproduce?
+https://bitbucket.org/hpk42/tox/issue/167/add-an-option-to-run-commands-after
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/7125
