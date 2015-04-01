@@ -1,32 +1,15 @@
-From: "shak-mar" <shakmar@openmailbox.org>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rxvt_unicode_with-plugins: add wrapper for urxvtd
-Date: Wed, 01 Apr 2015 12:34:39 +0000
-Message-ID: <7120.patch.46103aa853fc@nixpkgs.nixlore.dev>
-In-Reply-To: <7120@nixpkgs.nixlore.dev>
-References: <7120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnu-smalltalk: optional emacs support
+Date: Wed, 01 Apr 2015 12:39:56 +0000
+Message-ID: <7119.c88464589@nixpkgs.nixlore.dev>
+In-Reply-To: <7119@nixpkgs.nixlore.dev>
+References: <7119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7120/commits/46103aa853fca5f0619ad065c5eba7833b84bf94
-X-GitHub-Login: photm5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7119#issuecomment-88464589
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/rxvt_unicode/wrapper.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/applications/misc/rxvt_unicode/wrapper.nix b/pkgs/applications/misc/rxvt_unicode/wrapper.nix
-index 140113de64a3..146ac9704f43 100644
---- a/pkgs/applications/misc/rxvt_unicode/wrapper.nix
-+++ b/pkgs/applications/misc/rxvt_unicode/wrapper.nix
-@@ -21,6 +21,8 @@ let
-       fi
-       wrapProgram $out/bin/urxvt \
-         --suffix-each URXVT_PERL_LIB ':' "$out/lib/urxvt/perl"
-+      wrapProgram $out/bin/urxvtd \
-+        --suffix-each URXVT_PERL_LIB ':' "$out/lib/urxvt/perl"
-     '';
-   };
- in stdenv.lib.overrideDerivation drv (x : { buildInputs = x.buildInputs ++ [ makeWrapper ]; })
-\ No newline at end of file
+Don't use `config` for package-specific options please. I could understand `config.emacsSupport`, but not `config.gnu-smalltalk`.
