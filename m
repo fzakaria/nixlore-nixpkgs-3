@@ -1,15 +1,15 @@
-From: "nmikhailov" <nmikhailov@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Documentation html output enhancements
-Date: Wed, 01 Apr 2015 15:37:14 +0000
-Message-ID: <7034.c88525456@nixpkgs.nixlore.dev>
-In-Reply-To: <7034@nixpkgs.nixlore.dev>
-References: <7034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add package for pylibmc, adding cyrus_sasl to libmemcached's propagatedB...
+Date: Wed, 01 Apr 2015 16:42:47 +0000
+Message-ID: <7055.c88549886@nixpkgs.nixlore.dev>
+In-Reply-To: <7055@nixpkgs.nixlore.dev>
+References: <7055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7034#issuecomment-88525456
-X-GitHub-Login: nmikhailov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7055#issuecomment-88549886
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, i don't know, but it seems to be nice thing to do, and its in nix spirit. We use nix to build docs anyway. Now its simpler, but a bit ugly in my opinion. Also that way it will be kinda self documented.
+Travis is sucking at the moment (download speeds of 17KBps?) so this may pass if someone retries it.
