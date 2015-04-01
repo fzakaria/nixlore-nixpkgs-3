@@ -1,22 +1,17 @@
-From: "datakurre" <datakurre@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Python 2.7.9 urlopen error [SSL: CERTIFICATE_VERIFY_FAILED]
-Date: Wed, 01 Apr 2015 16:00:26 +0000
-Message-ID: <7124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages: notmuch: revert 6258728, move sourceRoot setting to top-level
+Date: Wed, 01 Apr 2015 16:20:02 +0000
+Message-ID: <7102.c88540949@nixpkgs.nixlore.dev>
+In-Reply-To: <7102@nixpkgs.nixlore.dev>
+References: <7102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7124
-X-GitHub-Login: datakurre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7102#issuecomment-88540949
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm on OSX with the latest unstable nixpkgs release.
+@vcunat Nope. The thing you describe will become a problem when `src.name` will change (that is, when one overrides the `src` with another version), but the problem I fight here, as the commit message says, is that `fetchurl` and `fetchgit` generate very different derivations (a file and a directory respectively) and that requires more overrides for `notmuch` than one would expect.
 
-I'm getting the following error from a python script build with the default nixpkgs python (using buildPythonPackage):
-```
-    error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed (_ssl.c:581)>
-```
-How should I proceed to debug the issue? I guess changing to Python 2.7.8 (without SSL verification) would be a temporary fix, but I don't know how to change the default python version and cannot find a working documentation for it.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/7124
+I overridden `src`s of all the packages I fixed to my liking with paths to local repos. That's pretty much exactly it.
