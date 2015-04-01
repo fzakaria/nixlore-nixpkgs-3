@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] viber: add pkg
-Date: Tue, 31 Mar 2015 23:01:20 +0000
-Message-ID: <7040.c88278171@nixpkgs.nixlore.dev>
-In-Reply-To: <7040@nixpkgs.nixlore.dev>
-References: <7040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Documentation html output enhancements
+Date: Wed, 01 Apr 2015 05:16:35 +0000
+Message-ID: <7034.c88352688@nixpkgs.nixlore.dev>
+In-Reply-To: <7034@nixpkgs.nixlore.dev>
+References: <7034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7040#issuecomment-88278171
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7034#issuecomment-88352688
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lethalman and what about warnings?
++1, except one-page html (that probably needs a bit more discussion).
