@@ -1,18 +1,19 @@
-From: "svenkeidel" <svenkeidel@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnu-smalltalk: new package
-Date: Wed, 01 Apr 2015 10:16:48 +0000
-Message-ID: <7046.c88427109@nixpkgs.nixlore.dev>
-In-Reply-To: <7046@nixpkgs.nixlore.dev>
-References: <7046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add package for pylibmc, adding cyrus_sasl to libmemcached's propagatedB...
+Date: Wed, 01 Apr 2015 14:31:55 +0000
+Message-ID: <7055.c88506202@nixpkgs.nixlore.dev>
+In-Reply-To: <7055@nixpkgs.nixlore.dev>
+References: <7055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7046#issuecomment-88427109
-X-GitHub-Login: svenkeidel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7055#issuecomment-88506202
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jagajaga if you get emacs support running, shoot me a mail and I will review the code.
+mmm...?
 
-Best,
-Sven
+It can be automatically merged, but the merge failed?
+
+...in a file I didn't touch? (pkgs/tools/misc/cpulimit/default.nix)
