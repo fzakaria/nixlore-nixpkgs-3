@@ -1,17 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Documentation html output enhancements
-Date: Wed, 01 Apr 2015 09:13:15 +0000
-Message-ID: <7034.c88407575@nixpkgs.nixlore.dev>
-In-Reply-To: <7034@nixpkgs.nixlore.dev>
-References: <7034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnu-smalltalk: new package
+Date: Wed, 01 Apr 2015 10:03:48 +0000
+Message-ID: <7046.merged.1427882628@nixpkgs.nixlore.dev>
+In-Reply-To: <7046@nixpkgs.nixlore.dev>
+References: <7046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7034#issuecomment-88407575
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7046
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's how I wrote the highlighter for highlight.js - we can change that for the next version if wanted. I find it nice to highlight only the last option (took the idea from vim highlighter).
-
-See https://github.com/isagalaev/highlight.js/pull/399
+Merged into master as c1c64f70c64d6f9bb44750f1a0b5124932693f13.
