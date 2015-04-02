@@ -1,15 +1,15 @@
-From: "mstrm" <mstrm@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Alsa: add alsa-tools, add option to load firmware on boot
-Date: Thu, 02 Apr 2015 08:41:37 +0000
-Message-ID: <6922.c88827663@nixpkgs.nixlore.dev>
-In-Reply-To: <6922@nixpkgs.nixlore.dev>
-References: <6922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add nova-filters: LADSPA plugins based on filters of nova
+Date: Thu, 02 Apr 2015 15:11:57 +0000
+Message-ID: <7036.merged.1427987517@nixpkgs.nixlore.dev>
+In-Reply-To: <7036@nixpkgs.nixlore.dev>
+References: <7036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6922#issuecomment-88827663
-X-GitHub-Login: mstrm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7036
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@the-kenny: I fixed all the issues you mentioned.
+Merged into master as d080a94b57c064636b0d08416c1d7b4d386cee13.
