@@ -1,15 +1,19 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "giogadi" <giogadi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add: sfsexp - A small, fast s-expression library
-Date: Thu, 02 Apr 2015 21:46:51 +0000
-Message-ID: <7140.merged.1428011211@nixpkgs.nixlore.dev>
-In-Reply-To: <7140@nixpkgs.nixlore.dev>
-References: <7140@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Force cmake to only search for packages in buildInputs
+Date: Thu, 02 Apr 2015 21:58:51 +0000
+Message-ID: <7141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7140
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7141
+X-GitHub-Login: giogadi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18c98b5513d5079321d72941e7272ed6e3571f84.
+Attempt to solve issues like #6925. I can confirm that it stopped cmake from finding libraries in /usr/local in my projects.
+
+Some background on this fix can be found [here](https://github.com/copumpkin/nixpkgs/issues/25#issuecomment-87708174).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7141
+base-commit: 04e39bdb5cc52de47c741c555ec301370abfc113
