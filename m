@@ -1,8 +1,8 @@
 From: "MP2E" <MP2E@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Use sdl2 for crawl tiles.
-Date: Thu, 02 Apr 2015 23:15:33 +0000
-Message-ID: <7116.closed.1428016533@nixpkgs.nixlore.dev>
+Date: Thu, 02 Apr 2015 23:15:36 +0000
+Message-ID: <7116.reopened.1428016536@nixpkgs.nixlore.dev>
 In-Reply-To: <7116@nixpkgs.nixlore.dev>
 References: <7116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
