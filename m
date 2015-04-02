@@ -1,27 +1,621 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "taku0" <mxxouy6x3m_github@tatapa.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] firefox-bin: update to version 37.0; thunderbird-bin: update to version 31.6.0
-Date: Thu, 02 Apr 2015 14:26:48 +0000
-Message-ID: <7135@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] firefox-bin: update to version 37.0; thunderbird-bin: update to version 31.6.0
+Date: Thu, 02 Apr 2015 14:26:49 +0000
+Message-ID: <7135.patch.ce7481e12963@nixpkgs.nixlore.dev>
+In-Reply-To: <7135@nixpkgs.nixlore.dev>
+References: <7135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7135/commits/ce7481e129639c3c374b9c25f92826d6afcc955f
 X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Firefox 37.0
-- Heartbeat user rating system - your feedback about Firefox
-- Improved protection against site impersonation via OneCRL centralized certificate revocation
-- Opportunistically encrypt HTTP traffic where the server supports HTTP/2 AltSvc
-- Disabled insecure TLS version fallback for site security
-
-https://www.mozilla.org/en-US/firefox/37.0/releasenotes/
-
-Thunderbird 31.6.0
-No release notes yet.
-https://www.mozilla.org/en-US/thunderbird/releases/
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/7135
-base-commit: 5275d1e11eb1a09b7f24317e0b172e3ea687bff8
+ .../browsers/firefox-bin/sources.nix          | 358 +++++++++---------
+ .../mailreaders/thunderbird-bin/sources.nix   | 222 +++++------
+ 2 files changed, 290 insertions(+), 290 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox-bin/sources.nix b/pkgs/applications/networking/browsers/firefox-bin/sources.nix
+index de69560338fb..4e1186b5d44e 100644
+--- a/pkgs/applications/networking/browsers/firefox-bin/sources.nix
++++ b/pkgs/applications/networking/browsers/firefox-bin/sources.nix
+@@ -4,185 +4,185 @@
+ # ruby generate_source.rb > source.nix
+ 
+ {
+-  version = "36.0.4";
++  version = "37.0";
+   sources = [
+-    { locale = "ach"; arch = "linux-i686"; sha1 = "07c101a98019482c61d81f08bd27219a96bd1f25"; }
+-    { locale = "ach"; arch = "linux-x86_64"; sha1 = "f8c6b9d816c22c70f8241f8b8f508eb1e521c5e7"; }
+-    { locale = "af"; arch = "linux-i686"; sha1 = "6933a5a4e5320f54cf5d8f17f1b0905d6ca54736"; }
+-    { locale = "af"; arch = "linux-x86_64"; sha1 = "f0cc0f14a46abc0d56a25e4dcd128d0fa60619a0"; }
+-    { locale = "an"; arch = "linux-i686"; sha1 = "1d931bef5349e885d847d31a80d9b432e61c5a22"; }
+-    { locale = "an"; arch = "linux-x86_64"; sha1 = "6d6bf623959c0f24e0f0b81b7c99672083a31f3e"; }
+-    { locale = "ar"; arch = "linux-i686"; sha1 = "96a1f898449c62dec9e9970972d78d42484d4c4b"; }
+-    { locale = "ar"; arch = "linux-x86_64"; sha1 = "3e10f2aef47f239c4fef828b1d72f2f7f549d94a"; }
+-    { locale = "as"; arch = "linux-i686"; sha1 = "6ede4616158426d22adc49daf86cce9411215e3c"; }
+-    { locale = "as"; arch = "linux-x86_64"; sha1 = "71c7d80f995fd1afe4b345d32ed10faa95a52ca2"; }
+-    { locale = "ast"; arch = "linux-i686"; sha1 = "17ccfe25f83845281827df64c046ee26b694ef6c"; }
+-    { locale = "ast"; arch = "linux-x86_64"; sha1 = "f10c7b5ec1f803bec50156b179bb688747772ff1"; }
+-    { locale = "az"; arch = "linux-i686"; sha1 = "5439ded3fc618d45fdcc8e817b54b6da62f4a9f4"; }
+-    { locale = "az"; arch = "linux-x86_64"; sha1 = "74f9d283000d7b7fe7524ed06c335447346908c7"; }
+-    { locale = "be"; arch = "linux-i686"; sha1 = "c1279eeaac489b432a8f1068c7bc1d4d9a8550c9"; }
+-    { locale = "be"; arch = "linux-x86_64"; sha1 = "d22bba42c1ffe3d4a5c70d06aa71bdf5904c9d18"; }
+-    { locale = "bg"; arch = "linux-i686"; sha1 = "0cc9b6b3f9a8b6caea713e4e42dd3a0a95a204e4"; }
+-    { locale = "bg"; arch = "linux-x86_64"; sha1 = "b6d2f2971545a6e669b0ecb970d774ac45cb84e9"; }
+-    { locale = "bn-BD"; arch = "linux-i686"; sha1 = "a1d3d7909152be32058f3f1e9c180daf96656a13"; }
+-    { locale = "bn-BD"; arch = "linux-x86_64"; sha1 = "2df28cf71cd712fd95afbbe86c4f4fb5166c8a34"; }
+-    { locale = "bn-IN"; arch = "linux-i686"; sha1 = "ebc9f6b69bc497dc5419b3bd6d67c42ca2c8de8a"; }
+-    { locale = "bn-IN"; arch = "linux-x86_64"; sha1 = "c2db141bfb5627439344126edd4e93353329aab7"; }
+-    { locale = "br"; arch = "linux-i686"; sha1 = "1b77d4806267e153d1f6d1d4b90076d47edba8db"; }
+-    { locale = "br"; arch = "linux-x86_64"; sha1 = "9901af094c845b9ca9a4759d2a0ba4a241aa663a"; }
+-    { locale = "bs"; arch = "linux-i686"; sha1 = "ce38623e0307c94a6b78f7387862c9cb0541ced7"; }
+-    { locale = "bs"; arch = "linux-x86_64"; sha1 = "08040f7ed45174a53d8f46384781b940c41cee1c"; }
+-    { locale = "ca"; arch = "linux-i686"; sha1 = "3e167560bc466dc24e450cff886d4041495a7064"; }
+-    { locale = "ca"; arch = "linux-x86_64"; sha1 = "e312e2005d302cb390a72062d6314b9243d77b51"; }
+-    { locale = "cs"; arch = "linux-i686"; sha1 = "8ece365b6670826bd8bed8285c0e4d518c7fc97e"; }
+-    { locale = "cs"; arch = "linux-x86_64"; sha1 = "8bbf5abd8b43213c2b07ef0541c004c88483876a"; }
+-    { locale = "cy"; arch = "linux-i686"; sha1 = "84be0b6dc586bec5a05e43f349cf37c6bd9c0b41"; }
+-    { locale = "cy"; arch = "linux-x86_64"; sha1 = "3dc843146b4bd9d938a84ac5d4543c68e2674003"; }
+-    { locale = "da"; arch = "linux-i686"; sha1 = "35dc75cdca3b923d3ea55ad31ecc896546b1a311"; }
+-    { locale = "da"; arch = "linux-x86_64"; sha1 = "d7fb80133739c30a474d380542b8d66ed0e0cb03"; }
+-    { locale = "de"; arch = "linux-i686"; sha1 = "11ef8ef607250e8fc7ffb490499d42ee78985f97"; }
+-    { locale = "de"; arch = "linux-x86_64"; sha1 = "51ed94bb05e362453390e43b67a58b3ca5caed26"; }
+-    { locale = "dsb"; arch = "linux-i686"; sha1 = "31360bcbb170b748bb0e56b9487988c1b620a7c0"; }
+-    { locale = "dsb"; arch = "linux-x86_64"; sha1 = "9876f83cd680a8a9a1c7b30254f49cc81cfe0f96"; }
+-    { locale = "el"; arch = "linux-i686"; sha1 = "1a25c11af8adc49ddacf23373ef227b4a7a54024"; }
+-    { locale = "el"; arch = "linux-x86_64"; sha1 = "ac44f6191a4f78a4e390b7733d7333e026580155"; }
+-    { locale = "en-GB"; arch = "linux-i686"; sha1 = "2d9b564832107409a064620cbeccbffb4cd417fb"; }
+-    { locale = "en-GB"; arch = "linux-x86_64"; sha1 = "e9732da9758c7cb443d9b23a1e816042828a9719"; }
+-    { locale = "en-US"; arch = "linux-i686"; sha1 = "b814bab9571355758dc55c2b1322f09ad2877a71"; }
+-    { locale = "en-US"; arch = "linux-x86_64"; sha1 = "ca70cafbc9ab89704ef2b6b786b9c8c0bba3ff83"; }
+-    { locale = "en-ZA"; arch = "linux-i686"; sha1 = "7317e2078b969d0c8af60d756a1e9c622e6a059b"; }
+-    { locale = "en-ZA"; arch = "linux-x86_64"; sha1 = "5011dfbf020af2ed2a8986bd6976c9964b91fdbc"; }
+-    { locale = "eo"; arch = "linux-i686"; sha1 = "035f427d83e0d847c7a08e33d73f2c28d73bf533"; }
+-    { locale = "eo"; arch = "linux-x86_64"; sha1 = "3dfd3dbbde050591dbee842e64f7bab497028a05"; }
+-    { locale = "es-AR"; arch = "linux-i686"; sha1 = "f84fff5f42c0ab50a50ea561fdcd998846255812"; }
+-    { locale = "es-AR"; arch = "linux-x86_64"; sha1 = "31c485c5aebe893fbf4a1ece7ed0f4eda7c300e3"; }
+-    { locale = "es-CL"; arch = "linux-i686"; sha1 = "efa700b585a9e0e04a8fc01dd465288dc1b9caca"; }
+-    { locale = "es-CL"; arch = "linux-x86_64"; sha1 = "8a55a229924d71c602019382209eb78f972018ae"; }
+-    { locale = "es-ES"; arch = "linux-i686"; sha1 = "8f467c3603088f757f46d37b8138b70c63cfd514"; }
+-    { locale = "es-ES"; arch = "linux-x86_64"; sha1 = "a82f3188718c8166ec4cc7ac6c4e84c7f63e670b"; }
+-    { locale = "es-MX"; arch = "linux-i686"; sha1 = "5d767c2e65390380ed49e76634f5a4e2fd37ebde"; }
+-    { locale = "es-MX"; arch = "linux-x86_64"; sha1 = "a84e26d375d15f9d019187eed28b5c9cb3f60fbd"; }
+-    { locale = "et"; arch = "linux-i686"; sha1 = "5b2eb8e425c30563f59293a1eba56215938eb161"; }
+-    { locale = "et"; arch = "linux-x86_64"; sha1 = "fc63eb3f960c2b2ddd6f12e387976e08fe78209b"; }
+-    { locale = "eu"; arch = "linux-i686"; sha1 = "0969053a42449e957e8d05fc8526b92c5a49a5da"; }
+-    { locale = "eu"; arch = "linux-x86_64"; sha1 = "64a9c961b0246333d6fd55026d547ec77befab2e"; }
+-    { locale = "fa"; arch = "linux-i686"; sha1 = "f00fc446dc3aca2d50cced0a13ff0aaaa54f1716"; }
+-    { locale = "fa"; arch = "linux-x86_64"; sha1 = "afd6a5aba5c1e48eb8ec6909797214b87f755764"; }
+-    { locale = "ff"; arch = "linux-i686"; sha1 = "88daf24a927723587904c76bfe30b93086adfc02"; }
+-    { locale = "ff"; arch = "linux-x86_64"; sha1 = "21459a4cf6827fce2fe9476a8100ac19457dd052"; }
+-    { locale = "fi"; arch = "linux-i686"; sha1 = "31035303cd31cdeb9b73a308b913292ca8923ea9"; }
+-    { locale = "fi"; arch = "linux-x86_64"; sha1 = "af8e942824f8f2a64b1930ff1cfb96b070551288"; }
+-    { locale = "fr"; arch = "linux-i686"; sha1 = "a55bcd868b5f485e6ed0a999337e3b7e2b27838c"; }
+-    { locale = "fr"; arch = "linux-x86_64"; sha1 = "633a8328de12be374378b9193e3008ef0fde6dcc"; }
+-    { locale = "fy-NL"; arch = "linux-i686"; sha1 = "21e9e6619ed54ce1cc0eefe694e5ef2880f9169a"; }
+-    { locale = "fy-NL"; arch = "linux-x86_64"; sha1 = "28746f0b1ea9cf0368a130329d37731ebfe3bf92"; }
+-    { locale = "ga-IE"; arch = "linux-i686"; sha1 = "6699599d8a79991422c64d7fee39bce0af33cfff"; }
+-    { locale = "ga-IE"; arch = "linux-x86_64"; sha1 = "efd72597e9dd9857484bf46ca286985871a32852"; }
+-    { locale = "gd"; arch = "linux-i686"; sha1 = "35fe3bd410d244245e5d4a89afa3b72e5cd2664a"; }
+-    { locale = "gd"; arch = "linux-x86_64"; sha1 = "db0722b10c92ae4e7645df6b331abf420d6b6c8f"; }
+-    { locale = "gl"; arch = "linux-i686"; sha1 = "6abe5f9d2d275f3fea7dfdf7398dae5dfc8cbdb9"; }
+-    { locale = "gl"; arch = "linux-x86_64"; sha1 = "dd401355463f06e85de467310f6585ab1136df9f"; }
+-    { locale = "gu-IN"; arch = "linux-i686"; sha1 = "e101f80e3df8558e017361aadfafc26071122200"; }
+-    { locale = "gu-IN"; arch = "linux-x86_64"; sha1 = "030047ebd6f2b9a320ed552d199cacc83800b4d7"; }
+-    { locale = "he"; arch = "linux-i686"; sha1 = "d6a94c95668245aa92616fd93ea31890a9f7dc02"; }
+-    { locale = "he"; arch = "linux-x86_64"; sha1 = "304be29ae0cdf623f8d87b841551bacb8b3fe496"; }
+-    { locale = "hi-IN"; arch = "linux-i686"; sha1 = "a4dbb31547c675102173d8e52e27cce6546a1946"; }
+-    { locale = "hi-IN"; arch = "linux-x86_64"; sha1 = "a92c5e441bccb6f35e77d1e35f1943637a47c26b"; }
+-    { locale = "hr"; arch = "linux-i686"; sha1 = "743ba73288965b960b7f7db5ee14437515548811"; }
+-    { locale = "hr"; arch = "linux-x86_64"; sha1 = "1bc8197e674e9e0839ebad4d1eca03fef450566f"; }
+-    { locale = "hsb"; arch = "linux-i686"; sha1 = "26bc907a7d9c084732885711c90b63790ad4f094"; }
+-    { locale = "hsb"; arch = "linux-x86_64"; sha1 = "1da9080e67ccfd687a132c42bbbe431610928cf9"; }
+-    { locale = "hu"; arch = "linux-i686"; sha1 = "9693b4971de85ff12953d726af2c28333461460c"; }
+-    { locale = "hu"; arch = "linux-x86_64"; sha1 = "27fa6940ba4244f4c78a6463b1b6f8e744dcf64d"; }
+-    { locale = "hy-AM"; arch = "linux-i686"; sha1 = "2af42b9776d43d688af74d749fede31ac33b09b0"; }
+-    { locale = "hy-AM"; arch = "linux-x86_64"; sha1 = "4a75e6a1ca0c1f2f4901a37196e1da6af13d755a"; }
+-    { locale = "id"; arch = "linux-i686"; sha1 = "2807b1f819c9cefb9375595ceb435897d7e4a7dd"; }
+-    { locale = "id"; arch = "linux-x86_64"; sha1 = "3825a6b08fe710871c7a2a20faf8386a1b30d3c2"; }
+-    { locale = "is"; arch = "linux-i686"; sha1 = "0c19a8f1e80e3acccfdcd9b3dde86580e39238c6"; }
+-    { locale = "is"; arch = "linux-x86_64"; sha1 = "5684deb431acf6e18fdc7f025ed5f323484ad120"; }
+-    { locale = "it"; arch = "linux-i686"; sha1 = "abbaeb2915f098098fe94976dfad17aab7e48775"; }
+-    { locale = "it"; arch = "linux-x86_64"; sha1 = "3a2be07826e851625c02623a04e80cb5bcc8a7b4"; }
+-    { locale = "ja"; arch = "linux-i686"; sha1 = "303f525a2f3c0afa28cdeecb3648813dff77e40b"; }
+-    { locale = "ja"; arch = "linux-x86_64"; sha1 = "d3ef3b46ad3530fa0a748dbf76d306984f834192"; }
+-    { locale = "kk"; arch = "linux-i686"; sha1 = "7d9edcbef8effbcb2b542a86dc5f6efd961fdddc"; }
+-    { locale = "kk"; arch = "linux-x86_64"; sha1 = "29bf7048bf23a698484e56f62e2293e9defc1abe"; }
+-    { locale = "km"; arch = "linux-i686"; sha1 = "1df85a1ff74b55096b6386e931c0a3ce6013496b"; }
+-    { locale = "km"; arch = "linux-x86_64"; sha1 = "a8ed53f03435c971b4d1fca8d41cf0ec2b55c83a"; }
+-    { locale = "kn"; arch = "linux-i686"; sha1 = "46ce48f57d28b04c7dbe888a8d0faa1bb7f1630e"; }
+-    { locale = "kn"; arch = "linux-x86_64"; sha1 = "264d2ec87d2e46d9116e4ddb8cbb7fddf2ef9f75"; }
+-    { locale = "ko"; arch = "linux-i686"; sha1 = "3972269f7fadcf92938bf3f3819360839dd8307b"; }
+-    { locale = "ko"; arch = "linux-x86_64"; sha1 = "b8c0ddad810850fbbb0acab1ec2ecf983cdabfa8"; }
+-    { locale = "lij"; arch = "linux-i686"; sha1 = "5bcf38287b5a350539b169b5069a608bd6d53fd4"; }
+-    { locale = "lij"; arch = "linux-x86_64"; sha1 = "bc86889a61e7252a2d9951a39e371d237990c7fb"; }
+-    { locale = "lt"; arch = "linux-i686"; sha1 = "9bffa4628d1c79013abf94d9d123a93435fc3dd3"; }
+-    { locale = "lt"; arch = "linux-x86_64"; sha1 = "eaf685b6e1147679b6b27f11bcbd6f0458e9998c"; }
+-    { locale = "lv"; arch = "linux-i686"; sha1 = "fe874c7d3c26858585a8e9abe8a8acf1d0a642f0"; }
+-    { locale = "lv"; arch = "linux-x86_64"; sha1 = "e730200d162c2bc46a307389243a444577390c55"; }
+-    { locale = "mai"; arch = "linux-i686"; sha1 = "f91a082128370d7eb067cef5fa32cf3d15269f75"; }
+-    { locale = "mai"; arch = "linux-x86_64"; sha1 = "a7c6a211c87e7acc48a6a33db9350f735356c9c4"; }
+-    { locale = "mk"; arch = "linux-i686"; sha1 = "58d107b05fd47300dca824f93ba04635ed75d98d"; }
+-    { locale = "mk"; arch = "linux-x86_64"; sha1 = "bb7523230a97e5952451cfe47c25bd4103fb3acf"; }
+-    { locale = "ml"; arch = "linux-i686"; sha1 = "e26a244f689f9a0f2cf95fb47851bb00f66180c6"; }
+-    { locale = "ml"; arch = "linux-x86_64"; sha1 = "9a6e38907666c610d5a9e4b9af50d3997e83b088"; }
+-    { locale = "mr"; arch = "linux-i686"; sha1 = "9fa8d90c58006c70a8454457dc321c01dce0aa3a"; }
+-    { locale = "mr"; arch = "linux-x86_64"; sha1 = "39ccd12f257d5a1d87bdb63afc9a9f02a9b5b957"; }
+-    { locale = "ms"; arch = "linux-i686"; sha1 = "e81c3b825aa74e8e15de274b3b5b39aa1a271968"; }
+-    { locale = "ms"; arch = "linux-x86_64"; sha1 = "1ffd3e73c3ee6952d34fe857395027e54fa8e99f"; }
+-    { locale = "nb-NO"; arch = "linux-i686"; sha1 = "6e0a18d5eb0f460d3d81e75c682e8d49efe681c1"; }
+-    { locale = "nb-NO"; arch = "linux-x86_64"; sha1 = "24eb88d2caeeb1ed129f5fbf4b5d2eadb1453717"; }
+-    { locale = "nl"; arch = "linux-i686"; sha1 = "d69104fca536e2ecf71cd8899ee93057c2c968e4"; }
+-    { locale = "nl"; arch = "linux-x86_64"; sha1 = "85cb1c316bb3379fd2a5ff90e50d9a310b8dea8d"; }
+-    { locale = "nn-NO"; arch = "linux-i686"; sha1 = "ca64cdb415adbaf5e91bb5b4e18b35a61444246e"; }
+-    { locale = "nn-NO"; arch = "linux-x86_64"; sha1 = "ecaa3bda5e705e30b00af9d2cf04dd919dfff50e"; }
+-    { locale = "or"; arch = "linux-i686"; sha1 = "7c733f7d65346eb9e6ecc6ac6d3e3645a1eb9bd2"; }
+-    { locale = "or"; arch = "linux-x86_64"; sha1 = "7c4d1d5ff0473892cff420e5737f746591cb1de7"; }
+-    { locale = "pa-IN"; arch = "linux-i686"; sha1 = "f797a2fbb789ee586d7a9aa3288caa982be4dee5"; }
+-    { locale = "pa-IN"; arch = "linux-x86_64"; sha1 = "b06d4dc6e42eacf8d8c5960d208230b3ff1f95e1"; }
+-    { locale = "pl"; arch = "linux-i686"; sha1 = "f479e63503d3d6513a18059ced2aeb56266da49b"; }
+-    { locale = "pl"; arch = "linux-x86_64"; sha1 = "87ea570c3ceb3d7e79ce24789dfc1702dbe387ea"; }
+-    { locale = "pt-BR"; arch = "linux-i686"; sha1 = "1c023fe72c192df118c727ab6646a5882650ef32"; }
+-    { locale = "pt-BR"; arch = "linux-x86_64"; sha1 = "d69ef0da3084fc4c12c057fa2892dbeb83d666dd"; }
+-    { locale = "pt-PT"; arch = "linux-i686"; sha1 = "fca9b7f61c1e1d19358805bf1a31b81a9d246df9"; }
+-    { locale = "pt-PT"; arch = "linux-x86_64"; sha1 = "896626a8269084cfa35080cde367ba20d38a7e06"; }
+-    { locale = "rm"; arch = "linux-i686"; sha1 = "c4fcdb7fe19362d0dc68bf89f3ecc5c5de5f7f7f"; }
+-    { locale = "rm"; arch = "linux-x86_64"; sha1 = "69e7381d36c187ad7823cebdbd0d1f7df49c049a"; }
+-    { locale = "ro"; arch = "linux-i686"; sha1 = "a45f1f9858e0bcff7e071d3e92173283c8038417"; }
+-    { locale = "ro"; arch = "linux-x86_64"; sha1 = "a0bb823fc0a0d4891b71edc4c2cc2fc315d56617"; }
+-    { locale = "ru"; arch = "linux-i686"; sha1 = "daaee48142a463180a9b94468039d5231e315a4c"; }
+-    { locale = "ru"; arch = "linux-x86_64"; sha1 = "886417d5f361a57af0209de6731e3d6f7e8cb437"; }
+-    { locale = "si"; arch = "linux-i686"; sha1 = "eb1a0a28d8c5fe6f789340b5d53da63c3f67ff87"; }
+-    { locale = "si"; arch = "linux-x86_64"; sha1 = "e63f4b81e21f3a9c1b706afcf28410dd0b469205"; }
+-    { locale = "sk"; arch = "linux-i686"; sha1 = "edad04ac1d8afc92190b78567d79fa745854306b"; }
+-    { locale = "sk"; arch = "linux-x86_64"; sha1 = "56cda6a10e26f2f958f24ab09e1b34c1591da0c5"; }
+-    { locale = "sl"; arch = "linux-i686"; sha1 = "78e28912b586b922821faf76785df8d56fc85460"; }
+-    { locale = "sl"; arch = "linux-x86_64"; sha1 = "92ee5a8d02c6bada618b309c1fab09fc764716c4"; }
+-    { locale = "son"; arch = "linux-i686"; sha1 = "a8f48e23c63143fdfa4dba4b569e45f06f50ccca"; }
+-    { locale = "son"; arch = "linux-x86_64"; sha1 = "f6e52004d060f268fdfc25d4de1fad68ebd4b250"; }
+-    { locale = "sq"; arch = "linux-i686"; sha1 = "597cf559e7466f9b40cd93f125fde29636a414c1"; }
+-    { locale = "sq"; arch = "linux-x86_64"; sha1 = "8d2d5ed7a8b4abc67d3dc96456a3625ba9b8ae2e"; }
+-    { locale = "sr"; arch = "linux-i686"; sha1 = "1ac71db3fdc95942e58e93038c606b8f4156db16"; }
+-    { locale = "sr"; arch = "linux-x86_64"; sha1 = "956cd3579ad1e000e3519050122443424c691e46"; }
+-    { locale = "sv-SE"; arch = "linux-i686"; sha1 = "df0651f4d830d1127db54b34accb6b7e61da4c07"; }
+-    { locale = "sv-SE"; arch = "linux-x86_64"; sha1 = "ad21f011767c133b8f9fb6270e79405f96aea7ae"; }
+-    { locale = "ta"; arch = "linux-i686"; sha1 = "37453def3951e2ce5d8cd242d0513fbe0b081f90"; }
+-    { locale = "ta"; arch = "linux-x86_64"; sha1 = "e09dfe3e79e85f3a37150df79f64e3285a73db10"; }
+-    { locale = "te"; arch = "linux-i686"; sha1 = "5d329ecfe87772d85e4f57329cd1505e73ea1d09"; }
+-    { locale = "te"; arch = "linux-x86_64"; sha1 = "83ade2a74e54204a7155d52695f6bd41f350c627"; }
+-    { locale = "th"; arch = "linux-i686"; sha1 = "9e435d3a244f6602546549fd3a64e8229fcc8b17"; }
+-    { locale = "th"; arch = "linux-x86_64"; sha1 = "0ba7a20912068fad8224d59b70c44f124e876199"; }
+-    { locale = "tr"; arch = "linux-i686"; sha1 = "5be128415171825123bfd6c09affd5adbd65fc0a"; }
+-    { locale = "tr"; arch = "linux-x86_64"; sha1 = "2803083c7c064ec5b6f2810fa56f86cfa884171a"; }
+-    { locale = "uk"; arch = "linux-i686"; sha1 = "eb94ca07d84bdcc4f2609b87a9742ed7007d5136"; }
+-    { locale = "uk"; arch = "linux-x86_64"; sha1 = "9167b85241f15911c42d4310961b80659ffb1989"; }
+-    { locale = "uz"; arch = "linux-i686"; sha1 = "216554e565e0527c1aff13a2abb733093b1aa0f6"; }
+-    { locale = "uz"; arch = "linux-x86_64"; sha1 = "c89dca50e3d2fb3d1340791b7932d8ef6008333a"; }
+-    { locale = "vi"; arch = "linux-i686"; sha1 = "6893ef973ead9bd97d0e98bfa71bd5fe7fb4c7b6"; }
+-    { locale = "vi"; arch = "linux-x86_64"; sha1 = "8f521aa6ef56fa26d97d751391b94a9e648a3727"; }
+-    { locale = "xh"; arch = "linux-i686"; sha1 = "c5ecc1b8aa8dfe3ea5611e3194e719c79012cab0"; }
+-    { locale = "xh"; arch = "linux-x86_64"; sha1 = "346e508474653a9493936995e3ad224a94d2fcad"; }
+-    { locale = "zh-CN"; arch = "linux-i686"; sha1 = "5e50c358a8a38d1fa106373d0ab71b716ad75915"; }
+-    { locale = "zh-CN"; arch = "linux-x86_64"; sha1 = "8c170bf247a667ea513306b2d79b95c066c4c6d4"; }
+-    { locale = "zh-TW"; arch = "linux-i686"; sha1 = "ea4bd309c940d87433d96e8d5c77e7578fbd4fd7"; }
+-    { locale = "zh-TW"; arch = "linux-x86_64"; sha1 = "26f3b0500593e6a8aae3ab7f415f929d39466911"; }
++    { locale = "ach"; arch = "linux-i686"; sha1 = "5d2b60601ae9bc1b4349b8bd948e087a8ba6bf56"; }
++    { locale = "ach"; arch = "linux-x86_64"; sha1 = "191498d0b7e1c0c080d773cfd1c378add6fbc6ae"; }
++    { locale = "af"; arch = "linux-i686"; sha1 = "47f0d69a5928c6f4ff7aa9b2e23ddc10eff197cf"; }
++    { locale = "af"; arch = "linux-x86_64"; sha1 = "155af0d300c2caa97d2184fcca7eb4cc35b99f43"; }
++    { locale = "an"; arch = "linux-i686"; sha1 = "7ec25413ada9f4709839cd1d344c8fc17f3a32b8"; }
++    { locale = "an"; arch = "linux-x86_64"; sha1 = "13a93a994a35f3a4dec4fc314d84bd60bc6d8da4"; }
++    { locale = "ar"; arch = "linux-i686"; sha1 = "0b05e5f7ef138032381613abbea6fa47cc872766"; }
++    { locale = "ar"; arch = "linux-x86_64"; sha1 = "8786e8a96f357ac152edb722ec3e8eac17134b4a"; }
++    { locale = "as"; arch = "linux-i686"; sha1 = "b298e887331b0f331e5426e3ba41ffb6807f47b0"; }
++    { locale = "as"; arch = "linux-x86_64"; sha1 = "388b07aa26583d3436fb84a57337c3d8ea748b8d"; }
++    { locale = "ast"; arch = "linux-i686"; sha1 = "88a22b2786e38298dbb383b7235fbd4ebb89637e"; }
++    { locale = "ast"; arch = "linux-x86_64"; sha1 = "ee79c5c8882f98007c20d824ce82f7a947d28dd7"; }
++    { locale = "az"; arch = "linux-i686"; sha1 = "7584efaa704257f9096af85046ba3079f96aa18f"; }
++    { locale = "az"; arch = "linux-x86_64"; sha1 = "846a7d50f5a862ae013f266a9515b2844845c26c"; }
++    { locale = "be"; arch = "linux-i686"; sha1 = "2a9d287dbd51dcf205c556773957d8f45f208827"; }
++    { locale = "be"; arch = "linux-x86_64"; sha1 = "eb3e68114ee7c3186feb3262b1abe119af455c1c"; }
++    { locale = "bg"; arch = "linux-i686"; sha1 = "51cce00ab95a14ceb85e4949e5db05a934dd3c7d"; }
++    { locale = "bg"; arch = "linux-x86_64"; sha1 = "2726ea18f62f2fa22630d9f672c9bd6f7e086365"; }
++    { locale = "bn-BD"; arch = "linux-i686"; sha1 = "f7ad56938ce972f09820a3f4b21135b334bdf0a2"; }
++    { locale = "bn-BD"; arch = "linux-x86_64"; sha1 = "06ebe8d15ff53ac9a3f9d55ab67714ce6c659396"; }
++    { locale = "bn-IN"; arch = "linux-i686"; sha1 = "7407c25de5dd4affed516665f824092048784889"; }
++    { locale = "bn-IN"; arch = "linux-x86_64"; sha1 = "a92eda12c57e93fe0c3958d250d4ef542391dc6f"; }
++    { locale = "br"; arch = "linux-i686"; sha1 = "5ad3c91b6a8e6b039c4e91f5838e4e35ae00151b"; }
++    { locale = "br"; arch = "linux-x86_64"; sha1 = "681a171cafb4a7019689c9bf299751b2b9ae2e58"; }
++    { locale = "bs"; arch = "linux-i686"; sha1 = "c70e5ddb5ab701ab819c7382e356ba37fade9c83"; }
++    { locale = "bs"; arch = "linux-x86_64"; sha1 = "9f729621630d2d5faf671466c927c092a664fc17"; }
++    { locale = "ca"; arch = "linux-i686"; sha1 = "80f5efd9a2d88037fa0eb89b25ddbdc2ffff0f74"; }
++    { locale = "ca"; arch = "linux-x86_64"; sha1 = "6f691f5eaa26572f56a15748a76cd79d53c0c5ea"; }
++    { locale = "cs"; arch = "linux-i686"; sha1 = "cd8a8aeef51921ed5085ba1bed1b214d929e4189"; }
++    { locale = "cs"; arch = "linux-x86_64"; sha1 = "8b05d464d978f4ead45cfb0effe1c68fc6882227"; }
++    { locale = "cy"; arch = "linux-i686"; sha1 = "bdde681f2ed6ed7729bb13d6db16d0e03f3df4ad"; }
++    { locale = "cy"; arch = "linux-x86_64"; sha1 = "a3cfa33490e86bc711e2e19cf38a0b7c49aaaf34"; }
++    { locale = "da"; arch = "linux-i686"; sha1 = "fb5c11f4c51d44b3a6980f2a0c9620e450a2f606"; }
++    { locale = "da"; arch = "linux-x86_64"; sha1 = "0292df20567270dc1e4f53f994ff41d36c6ab026"; }
++    { locale = "de"; arch = "linux-i686"; sha1 = "d8940b779626e4e3ac52ea8810b8ff7511bdeffd"; }
++    { locale = "de"; arch = "linux-x86_64"; sha1 = "013ffdfce217b190aaf92f92960d3f8b23da049d"; }
++    { locale = "dsb"; arch = "linux-i686"; sha1 = "f54b22dbe60c178ad9d572a091e6c0a00a6c7980"; }
++    { locale = "dsb"; arch = "linux-x86_64"; sha1 = "087e3d5699ff487f2161a2e8ba2f1267afdfe2d6"; }
++    { locale = "el"; arch = "linux-i686"; sha1 = "28431a52f75ca6c888f27206549296e9ed549d94"; }
++    { locale = "el"; arch = "linux-x86_64"; sha1 = "4653e030e1c63d1dc49cb93b01f2a7b8bbd0f5f9"; }
++    { locale = "en-GB"; arch = "linux-i686"; sha1 = "0ae80b54f6a6a46d0d558755231b07a146c491c3"; }
++    { locale = "en-GB"; arch = "linux-x86_64"; sha1 = "51eb7fd88ff834b8ddd83623fd1712e4cc37a669"; }
++    { locale = "en-US"; arch = "linux-i686"; sha1 = "64965178b5bf6af2dcd811e398794316c0eaa588"; }
++    { locale = "en-US"; arch = "linux-x86_64"; sha1 = "c9c1e6a701e923dd9bde1d6eec08b7535ae67049"; }
++    { locale = "en-ZA"; arch = "linux-i686"; sha1 = "1430850bdf6cb1e9fc123a863cb63e726b9cdced"; }
++    { locale = "en-ZA"; arch = "linux-x86_64"; sha1 = "6ef536a8a09707aea1f00894338a3d2acaa1484c"; }
++    { locale = "eo"; arch = "linux-i686"; sha1 = "fe60578e2803282cf95a2db8af43a0279be8c62d"; }
++    { locale = "eo"; arch = "linux-x86_64"; sha1 = "2e6e990b0a6fbbb7b5ea1881d63f57efbb19638f"; }
++    { locale = "es-AR"; arch = "linux-i686"; sha1 = "a820515f1fd5605b127c7dcad14bc3ccc7f96104"; }
++    { locale = "es-AR"; arch = "linux-x86_64"; sha1 = "f11a39e4afe2403ef1948b54f47429c7747cb72f"; }
++    { locale = "es-CL"; arch = "linux-i686"; sha1 = "1fd32c619e7fac11f561dfc2f96e929cda11d271"; }
++    { locale = "es-CL"; arch = "linux-x86_64"; sha1 = "6ad2fd9dbd7afb2d3be9492d115f93b225973bce"; }
++    { locale = "es-ES"; arch = "linux-i686"; sha1 = "fc2f1b069c37b1136c7af5c255ae5d059a88882f"; }
++    { locale = "es-ES"; arch = "linux-x86_64"; sha1 = "148f8bf8c15d3d8b4b640d422619e64e24462374"; }
++    { locale = "es-MX"; arch = "linux-i686"; sha1 = "0cbd085548e1fc5664111a9b375d740291a60432"; }
++    { locale = "es-MX"; arch = "linux-x86_64"; sha1 = "14c34d9390e59edc551190758641aa0c1b45755d"; }
++    { locale = "et"; arch = "linux-i686"; sha1 = "fe498760946fb62a2f4de131c10e92020b21f8f5"; }
++    { locale = "et"; arch = "linux-x86_64"; sha1 = "406c88d97d0482193f6c6087f26c5e6a15450814"; }
++    { locale = "eu"; arch = "linux-i686"; sha1 = "35881a960e80970cd0e62647d496c86e0898ba22"; }
++    { locale = "eu"; arch = "linux-x86_64"; sha1 = "1d26245c55285dc80648ec23fa019148c198a8c9"; }
++    { locale = "fa"; arch = "linux-i686"; sha1 = "6b2fa1385fff1d058552f921f4f78332154f9ea2"; }
++    { locale = "fa"; arch = "linux-x86_64"; sha1 = "dd855c0c7788d0625ef618cac0617a973db31f09"; }
++    { locale = "ff"; arch = "linux-i686"; sha1 = "0745ea600884d15f77e20d141e37da32825aac1a"; }
++    { locale = "ff"; arch = "linux-x86_64"; sha1 = "370d8d2eb5fb64107a152cf9d62a2853bead6f04"; }
++    { locale = "fi"; arch = "linux-i686"; sha1 = "8a0c1feb80beab99493d050c59f4ba817244e887"; }
++    { locale = "fi"; arch = "linux-x86_64"; sha1 = "705bf5f34c0df5d44220c5edb9a74e8294fc8550"; }
++    { locale = "fr"; arch = "linux-i686"; sha1 = "61eaa075f3ec236a4f840f80b13a25da836a0e4b"; }
++    { locale = "fr"; arch = "linux-x86_64"; sha1 = "f1c5e4ae29475df60f98f6e4d041704ecdd6a5a2"; }
++    { locale = "fy-NL"; arch = "linux-i686"; sha1 = "28315e64e544fa1d5c7dca05e11499861a0b46e6"; }
++    { locale = "fy-NL"; arch = "linux-x86_64"; sha1 = "6f9ba5e7b23e1c6a16c75bd125eb488c178bbd15"; }
++    { locale = "ga-IE"; arch = "linux-i686"; sha1 = "8d0adba984878791bcbbe39e46f5f95129883f74"; }
++    { locale = "ga-IE"; arch = "linux-x86_64"; sha1 = "441c83d947cafe6b84df09115fcbce7d641834f0"; }
++    { locale = "gd"; arch = "linux-i686"; sha1 = "969d5fa5b443938df4c5d1dc2f692eb4db9af527"; }
++    { locale = "gd"; arch = "linux-x86_64"; sha1 = "1c4ad8f70667c3b1ad3ff06939cdf3960aaf7e6b"; }
++    { locale = "gl"; arch = "linux-i686"; sha1 = "c508e81b919b858909fdf0cee772b1795ba8adf5"; }
++    { locale = "gl"; arch = "linux-x86_64"; sha1 = "c7893dbeef8fa6636ffd53315dd3891cbd478d93"; }
++    { locale = "gu-IN"; arch = "linux-i686"; sha1 = "f92b43e295837a02ec114c52671ff9f7e2734c6e"; }
++    { locale = "gu-IN"; arch = "linux-x86_64"; sha1 = "3adfc6551ea077f38b4eef75bf31ee9826d36811"; }
++    { locale = "he"; arch = "linux-i686"; sha1 = "9e0de938492db1094df78f39a0dec9bd82fa9aff"; }
++    { locale = "he"; arch = "linux-x86_64"; sha1 = "fdbebdab860f522d1b1a1b0cc7daf7cb3759ed1a"; }
++    { locale = "hi-IN"; arch = "linux-i686"; sha1 = "07978292cafc47feed0d169ad316ca753c0bb7c0"; }
++    { locale = "hi-IN"; arch = "linux-x86_64"; sha1 = "cfacba9596f7fc6f567abba16015ea65222d57c5"; }
++    { locale = "hr"; arch = "linux-i686"; sha1 = "aa095e859818e2c914787200ae10911f45cf49cd"; }
++    { locale = "hr"; arch = "linux-x86_64"; sha1 = "6d021aa4e61ea202bc883a303e10d343423c313a"; }
++    { locale = "hsb"; arch = "linux-i686"; sha1 = "a4a8e3c30788db17b8ecc85b8fba994f7a512938"; }
++    { locale = "hsb"; arch = "linux-x86_64"; sha1 = "92665b73ee30c3ac902b44ff9e0b7dc0a6a61cfe"; }
++    { locale = "hu"; arch = "linux-i686"; sha1 = "d11474fd6a8430520868aa03803058354abad5d8"; }
++    { locale = "hu"; arch = "linux-x86_64"; sha1 = "d3bdbfcbbd9306ee484b4fe47498b5af84aba21b"; }
++    { locale = "hy-AM"; arch = "linux-i686"; sha1 = "a23cb9ae96ba66303707d7a86aac7feb99e25a50"; }
++    { locale = "hy-AM"; arch = "linux-x86_64"; sha1 = "9fc04eceb2c092d1e15c1a03282a3bdbfbcca609"; }
++    { locale = "id"; arch = "linux-i686"; sha1 = "af041de5cae41f1e3e5d55c48919ce6048c2e0d6"; }
++    { locale = "id"; arch = "linux-x86_64"; sha1 = "5abd0a01bbc34880b5753e505380bc7acf31618b"; }
++    { locale = "is"; arch = "linux-i686"; sha1 = "4614ed4850ae0678793065fe0080e683e6f57720"; }
++    { locale = "is"; arch = "linux-x86_64"; sha1 = "e43a411422be1443e53d660c8bd4d2e84706df63"; }
++    { locale = "it"; arch = "linux-i686"; sha1 = "f0dc719f34c0167790acaec4844fd224daa1bfec"; }
++    { locale = "it"; arch = "linux-x86_64"; sha1 = "7385137f0d6bea5b88adb38b5f31c729fbee6106"; }
++    { locale = "ja"; arch = "linux-i686"; sha1 = "9c983cef6865a17ee0e446502c8b256281c7ec19"; }
++    { locale = "ja"; arch = "linux-x86_64"; sha1 = "a770272f8f0111b175da41d8c87572ea3087f81c"; }
++    { locale = "kk"; arch = "linux-i686"; sha1 = "71717f5e21b6edc9c3f4ea60a7fbf4c0dc8c3107"; }
++    { locale = "kk"; arch = "linux-x86_64"; sha1 = "f2099437ca553b1457f86960bd7daf26814b9d8d"; }
++    { locale = "km"; arch = "linux-i686"; sha1 = "c577e4163b97e74a5987059b00ad20d73141d758"; }
++    { locale = "km"; arch = "linux-x86_64"; sha1 = "577c4b564b9609b3f7e88a6dcb2224da04544b14"; }
++    { locale = "kn"; arch = "linux-i686"; sha1 = "b64ca61a9cacec5a8aa195c4c4512b9c90d7386a"; }
++    { locale = "kn"; arch = "linux-x86_64"; sha1 = "3544ac9fc6329565ea09197744f33d65beba6d30"; }
++    { locale = "ko"; arch = "linux-i686"; sha1 = "86fa07256fd6782fa55658b1845f18e09acee40d"; }
++    { locale = "ko"; arch = "linux-x86_64"; sha1 = "d697b601a60bacdacbe69778c074ae146f2d2fd0"; }
++    { locale = "lij"; arch = "linux-i686"; sha1 = "8cf4ce87886a9d0de91921cb4d42c124df27b1d8"; }
++    { locale = "lij"; arch = "linux-x86_64"; sha1 = "3e5a5df749b17e1a68fbcf152049669b0d21bd7b"; }
++    { locale = "lt"; arch = "linux-i686"; sha1 = "c203b9e8593626618fc8082dbe8344cc4d4b1760"; }
++    { locale = "lt"; arch = "linux-x86_64"; sha1 = "fc3fa1fe07b1f8a3b727c298b0327892eb35d141"; }
++    { locale = "lv"; arch = "linux-i686"; sha1 = "8820da96ffc484f71cb9f08805056b6a7c402183"; }
++    { locale = "lv"; arch = "linux-x86_64"; sha1 = "0801f592249d3cb2ee48b72197b3117380cea164"; }
++    { locale = "mai"; arch = "linux-i686"; sha1 = "14be8066942dec794ecc35912971ed809c4ed56d"; }
++    { locale = "mai"; arch = "linux-x86_64"; sha1 = "4727bc870c58f342a885153d18d6bfca80fbe7f8"; }
++    { locale = "mk"; arch = "linux-i686"; sha1 = "01562f5b564e559d0282dfa30359874e9a830dad"; }
++    { locale = "mk"; arch = "linux-x86_64"; sha1 = "65cc0536ac13086849322b7060221bab5e9e2639"; }
++    { locale = "ml"; arch = "linux-i686"; sha1 = "60eb3627ca75eaf065f9388fe75d426250cb844e"; }
++    { locale = "ml"; arch = "linux-x86_64"; sha1 = "0990afe38e1edc8f60a5fc19b39b072d633a2d35"; }
++    { locale = "mr"; arch = "linux-i686"; sha1 = "17ef6b7448a461a7f286069c238e898f5b625100"; }
++    { locale = "mr"; arch = "linux-x86_64"; sha1 = "0540589c9e27de96114719eb1dd2ab23f32ae1e5"; }
++    { locale = "ms"; arch = "linux-i686"; sha1 = "526bd31e1edb69a7bb1d8303b8f7ad0b8698e79e"; }
++    { locale = "ms"; arch = "linux-x86_64"; sha1 = "c20e519caa762e210d6978f5cee32b18c3c57274"; }
++    { locale = "nb-NO"; arch = "linux-i686"; sha1 = "9805bd2b59396b939cc8d59e35e932e8181c36b8"; }
++    { locale = "nb-NO"; arch = "linux-x86_64"; sha1 = "93ea968f2e6f6b19071aba2acf9c8098c289e71c"; }
++    { locale = "nl"; arch = "linux-i686"; sha1 = "456d99f79ee4556a0f7b66c7a1cd9efaeab51aea"; }
++    { locale = "nl"; arch = "linux-x86_64"; sha1 = "49b437ef72062d0aa631e3cb269914d46e48e683"; }
++    { locale = "nn-NO"; arch = "linux-i686"; sha1 = "68ccf948ebaa240d9d2bf660ad775dcc63802b8c"; }
++    { locale = "nn-NO"; arch = "linux-x86_64"; sha1 = "91901223e68569558d4b368ee5b4e18813b5b32a"; }
++    { locale = "or"; arch = "linux-i686"; sha1 = "b96e3ee9e09e4fd420c7688e8ff4eca78e55b8ca"; }
++    { locale = "or"; arch = "linux-x86_64"; sha1 = "4a58f0febe5cc23d5682a0c3f6528b707e65a572"; }
++    { locale = "pa-IN"; arch = "linux-i686"; sha1 = "36481ace9e891878cc0febd987f4f418d74e2136"; }
++    { locale = "pa-IN"; arch = "linux-x86_64"; sha1 = "b4c44e0c605ec89bf0d7daa0f9f29d920d42962c"; }
++    { locale = "pl"; arch = "linux-i686"; sha1 = "f952a78e5c8c15816c4d7333d6e4caca27410135"; }
++    { locale = "pl"; arch = "linux-x86_64"; sha1 = "7185c49c293410c91b26f051924061275ffe121c"; }
++    { locale = "pt-BR"; arch = "linux-i686"; sha1 = "0d62d487a03a65266d23e269810dc90c702349cc"; }
++    { locale = "pt-BR"; arch = "linux-x86_64"; sha1 = "4caa6312434b50ceb926c6e52dad7eb4228de515"; }
++    { locale = "pt-PT"; arch = "linux-i686"; sha1 = "68a6779b5d0a942b5d19f0b7f14b483f9edd2012"; }
++    { locale = "pt-PT"; arch = "linux-x86_64"; sha1 = "feb955a6f530e6e4c65e83123bb772febb0a372c"; }
++    { locale = "rm"; arch = "linux-i686"; sha1 = "29d6b44f5eafe1d24f61735de84e640e0d5b9435"; }
++    { locale = "rm"; arch = "linux-x86_64"; sha1 = "465b0f97a78febaf29ed6824df944936ffe83452"; }
++    { locale = "ro"; arch = "linux-i686"; sha1 = "11ec95ae9fb0379fac7e8cdfc784d22e1ec4567d"; }
++    { locale = "ro"; arch = "linux-x86_64"; sha1 = "58bd76bba6e2e16484148e9984a85b55a9cf7e9c"; }
++    { locale = "ru"; arch = "linux-i686"; sha1 = "995d439fdadc805c5be415b11606dec127b61e0b"; }
++    { locale = "ru"; arch = "linux-x86_64"; sha1 = "7ff93f18175abe885a0f8fb9cd84cb2fe45dd674"; }
++    { locale = "si"; arch = "linux-i686"; sha1 = "4234186df898f29f0eb79238427639b5ac55321f"; }
++    { locale = "si"; arch = "linux-x86_64"; sha1 = "31b8ef58e7a5842916111f05ee4a6ad4f20e95af"; }
++    { locale = "sk"; arch = "linux-i686"; sha1 = "e82f47b006219c012c16b5de6dc98f09de254d04"; }
++    { locale = "sk"; arch = "linux-x86_64"; sha1 = "aec4e2552097f715487b8e42f528b9460c8443a1"; }
++    { locale = "sl"; arch = "linux-i686"; sha1 = "670943a1b322cd6fe79c771362fda1b10af3e9e2"; }
++    { locale = "sl"; arch = "linux-x86_64"; sha1 = "bd80e9a4d10da72fe1ca8deac105678aba805fc9"; }
++    { locale = "son"; arch = "linux-i686"; sha1 = "d1af31f1c792f0e61108fb9179abc09e848fc8c9"; }
++    { locale = "son"; arch = "linux-x86_64"; sha1 = "591f414a46055e641163f082ab2c7de5728b459d"; }
++    { locale = "sq"; arch = "linux-i686"; sha1 = "7cc38bb1b939a470629f19f2ea770e2f68bdc755"; }
++    { locale = "sq"; arch = "linux-x86_64"; sha1 = "5bf1d62c83e66ce3c371bceefd23d5d57f46f74c"; }
++    { locale = "sr"; arch = "linux-i686"; sha1 = "95c0dd89a88e81f3a5ef4abfd8ce1c52d1945b7c"; }
++    { locale = "sr"; arch = "linux-x86_64"; sha1 = "59bfb7bdf23b3b89673e57ec6fe38aef1b03d7ea"; }
++    { locale = "sv-SE"; arch = "linux-i686"; sha1 = "f59f210357d4214097eeee36336caeb7ca37e112"; }
++    { locale = "sv-SE"; arch = "linux-x86_64"; sha1 = "1c2b2a7a5189fbb05d29925808e9d05f2c660d47"; }
++    { locale = "ta"; arch = "linux-i686"; sha1 = "52d46fd7328a19f7043b727e515e903269c3c8d4"; }
++    { locale = "ta"; arch = "linux-x86_64"; sha1 = "2581bcf20eff1e50c6238d029ddd5591bb0c0a11"; }
++    { locale = "te"; arch = "linux-i686"; sha1 = "59de2979ae1d83c3397aaa8c676e24ee22e512b3"; }
++    { locale = "te"; arch = "linux-x86_64"; sha1 = "6539cf55c9fb1fda5f834b79ab0e2c2c04285a63"; }
++    { locale = "th"; arch = "linux-i686"; sha1 = "fbe95ae33aa1f317aec3db0b25c820277af22f2c"; }
++    { locale = "th"; arch = "linux-x86_64"; sha1 = "ff2520c16c093eb6ec81b32dc0670905ed8e9da2"; }
++    { locale = "tr"; arch = "linux-i686"; sha1 = "50a6b4df1fa859467dd34ad172ee34d4db952637"; }
++    { locale = "tr"; arch = "linux-x86_64"; sha1 = "8000a1a03adb3dae470127ac6d1277a3bfc9a470"; }
++    { locale = "uk"; arch = "linux-i686"; sha1 = "5ccb76b08aac72c22037e9b2de557176b0af1c96"; }
++    { locale = "uk"; arch = "linux-x86_64"; sha1 = "411fd5482b50d5728738e1cdeada19d55a3073da"; }
++    { locale = "uz"; arch = "linux-i686"; sha1 = "3224b05ea4c4b70c8ae742ca1fe74031bbecea63"; }
++    { locale = "uz"; arch = "linux-x86_64"; sha1 = "9ef5c9511aef7521eb1868aca73c5593efdddd3d"; }
++    { locale = "vi"; arch = "linux-i686"; sha1 = "ba48641fd3f015230e4810b36cfd649d94f4c380"; }
++    { locale = "vi"; arch = "linux-x86_64"; sha1 = "f3f31a6a3b44601ea6ccbb54a22b7c83a0b1dc9e"; }
++    { locale = "xh"; arch = "linux-i686"; sha1 = "2a884c10b693f050e99cc20d0bf2be2258560d18"; }
++    { locale = "xh"; arch = "linux-x86_64"; sha1 = "38261ad105ec54c5c8a6df12d07d86ed25f31d82"; }
++    { locale = "zh-CN"; arch = "linux-i686"; sha1 = "8102c08753c93f77262e9fb57fcf0d3e7833d32a"; }
++    { locale = "zh-CN"; arch = "linux-x86_64"; sha1 = "205c0431fd08549bf1cfb146ffe429644baece60"; }
++    { locale = "zh-TW"; arch = "linux-i686"; sha1 = "5835465bfbfc97885873e5b067564b557d2ce60a"; }
++    { locale = "zh-TW"; arch = "linux-x86_64"; sha1 = "5095bfb035a821c8de0e8e813197ddf37c72f453"; }
+   ];
+ }
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird-bin/sources.nix b/pkgs/applications/networking/mailreaders/thunderbird-bin/sources.nix
+index 919ba008392e..991f8cbd53bd 100644
+--- a/pkgs/applications/networking/mailreaders/thunderbird-bin/sources.nix
++++ b/pkgs/applications/networking/mailreaders/thunderbird-bin/sources.nix
+@@ -4,117 +4,117 @@
+ # ruby generate_source.rb > source.nix
+ 
+ {
+-  version = "31.5.0";
++  version = "31.6.0";
+   sources = [
+-    { locale = "ar"; arch = "linux-i686"; sha1 = "d36881e451b6a2f37d915aad58d05a21bb87f7d7"; }
+-    { locale = "ar"; arch = "linux-x86_64"; sha1 = "21274f27a373bfbef19be027e5d29072ca60c9a1"; }
+-    { locale = "ast"; arch = "linux-i686"; sha1 = "b01f2b2b84fec43aa53b72eb1298b502f7fe710f"; }
+-    { locale = "ast"; arch = "linux-x86_64"; sha1 = "9ca6a14bd622b10e4a44d3aec496f610752c1e87"; }
+-    { locale = "be"; arch = "linux-i686"; sha1 = "194a8808c66a48bf7da08ff119a7000088fe6cc5"; }
+-    { locale = "be"; arch = "linux-x86_64"; sha1 = "4c2b3ee21c098894aea655b428459ae06f9d62ea"; }
+-    { locale = "bg"; arch = "linux-i686"; sha1 = "bc218d49b4e43fd3f05b7c4c8906b3da88e828d9"; }
+-    { locale = "bg"; arch = "linux-x86_64"; sha1 = "8bb02681a93dd6f0607b6a0b9ed53051fc628fa1"; }
+-    { locale = "bn-BD"; arch = "linux-i686"; sha1 = "c5cfd8d422751908cab17b741f4ed964de65a4f4"; }
+-    { locale = "bn-BD"; arch = "linux-x86_64"; sha1 = "80a5486d4150cdc140fc7c215927b9a49de7753c"; }
+-    { locale = "br"; arch = "linux-i686"; sha1 = "401a491875fc0bc8d80650d83f7c70e6650c99df"; }
+-    { locale = "br"; arch = "linux-x86_64"; sha1 = "0a76c907d2bcdf877a73fb098a7a0d269e40a624"; }
+-    { locale = "ca"; arch = "linux-i686"; sha1 = "4da40bb96d58d1465fab3cb23825d298140c81a2"; }
+-    { locale = "ca"; arch = "linux-x86_64"; sha1 = "c9e792e8d871b942e67c7d8b7471a7c40dc1d1de"; }
+-    { locale = "cs"; arch = "linux-i686"; sha1 = "a0da8667faf948049adee23a8c68320eb0af0d4c"; }
+-    { locale = "cs"; arch = "linux-x86_64"; sha1 = "de9c5cb34defca191cba287a3088179b52385e51"; }
+-    { locale = "da"; arch = "linux-i686"; sha1 = "2a4c69398a3aa4dfe2c3d79330021e243893a660"; }
+-    { locale = "da"; arch = "linux-x86_64"; sha1 = "2a24cc02c39be286de1c0407b5187effb3f74cad"; }
+-    { locale = "de"; arch = "linux-i686"; sha1 = "292c4de929c96302d10b235788b985281ed1a36c"; }
+-    { locale = "de"; arch = "linux-x86_64"; sha1 = "30ff8eacbe14d0b7d0fe4c8854d0b20af1fdbddb"; }
+-    { locale = "el"; arch = "linux-i686"; sha1 = "1092950cb1e9297a976b1e81a53b20bfa908c27f"; }
+-    { locale = "el"; arch = "linux-x86_64"; sha1 = "8eb096336f0a585922c31905534e8314dbe69f05"; }
+-    { locale = "en-GB"; arch = "linux-i686"; sha1 = "3c18093229125d47078da68cfbf785c96d8bdcc1"; }
+-    { locale = "en-GB"; arch = "linux-x86_64"; sha1 = "7c9546c119585111c20bf9f0a7da38c1359e8bae"; }
+-    { locale = "en-US"; arch = "linux-i686"; sha1 = "9a8c3ddf64900335a0da340da67e291fd9135c78"; }
+-    { locale = "en-US"; arch = "linux-x86_64"; sha1 = "e00004d79733ba311f7b3586228c4c481935f9e6"; }
+-    { locale = "es-AR"; arch = "linux-i686"; sha1 = "c5a60aaf75baf0cfc56575cd40bb61594c66dad0"; }
+-    { locale = "es-AR"; arch = "linux-x86_64"; sha1 = "e95dad323e8e6c1eb401b9528f16825b6d4defef"; }
+-    { locale = "es-ES"; arch = "linux-i686"; sha1 = "66adbf58ccd65b6b60ef4196e13cf1b246151c6e"; }
+-    { locale = "es-ES"; arch = "linux-x86_64"; sha1 = "35ecf91137560f06445007bbee54cbf8c5b9c438"; }
+-    { locale = "et"; arch = "linux-i686"; sha1 = "d7ab0d4874a95cb2234b076906eeba14d9a76507"; }
+-    { locale = "et"; arch = "linux-x86_64"; sha1 = "82f944cbc95eeb10e6b46a20d8bd5b031800c87b"; }
+-    { locale = "eu"; arch = "linux-i686"; sha1 = "1494e4dfdb95d0e6d62265536016601501277b7a"; }
+-    { locale = "eu"; arch = "linux-x86_64"; sha1 = "ca36606b18739f155a18637f6ce392bf466ba666"; }
+-    { locale = "fi"; arch = "linux-i686"; sha1 = "dce9299b7bc905377566caa7e0289620e2d7e84f"; }
+-    { locale = "fi"; arch = "linux-x86_64"; sha1 = "6477fab8e95032bc57faecbb2240844a8d0314d5"; }
+-    { locale = "fr"; arch = "linux-i686"; sha1 = "e8fbd234f3e35d8dcb0acb2d3fbdd2b03d9c06e1"; }
+-    { locale = "fr"; arch = "linux-x86_64"; sha1 = "e2fb441f96c407371ed02e86d42b63e7e38107fa"; }
+-    { locale = "fy-NL"; arch = "linux-i686"; sha1 = "2798b02de295269ee7a0792bc89c6c9f809bfab0"; }
+-    { locale = "fy-NL"; arch = "linux-x86_64"; sha1 = "ee398047c681098af9c5ad17101d34fe1699d038"; }
+-    { locale = "ga-IE"; arch = "linux-i686"; sha1 = "739d34bf1b8ab785194b6c591e636bc4826b908a"; }
+-    { locale = "ga-IE"; arch = "linux-x86_64"; sha1 = "518bce26ebb68021c4dc6a8472e3f267648746c4"; }
+-    { locale = "gd"; arch = "linux-i686"; sha1 = "5791da2bc93aa945f8f21b2896b80ae3b88f1bf6"; }
+-    { locale = "gd"; arch = "linux-x86_64"; sha1 = "f576688726132e0c0b8b07f37dda5dfdac0dddd7"; }
+-    { locale = "gl"; arch = "linux-i686"; sha1 = "95bff6f384ae2821857b3ae71b76aa5440ddd3e2"; }
+-    { locale = "gl"; arch = "linux-x86_64"; sha1 = "7237149162123580592769f66b48be83ad358df5"; }
+-    { locale = "he"; arch = "linux-i686"; sha1 = "8bf0ba0630601e8773eb4117ea800a2d32e5c920"; }
+-    { locale = "he"; arch = "linux-x86_64"; sha1 = "de5ab889e9ccc204f7abfb7e3e52e4ec6edbcc47"; }
+-    { locale = "hr"; arch = "linux-i686"; sha1 = "3a6030ec8f310e5b1b154e0cfd9b75142df4c282"; }
+-    { locale = "hr"; arch = "linux-x86_64"; sha1 = "0af6b30a39141e887b5ad14fb16bb71047dbd28e"; }
+-    { locale = "hu"; arch = "linux-i686"; sha1 = "bc84640dcf855612668a0c457a01ee0239440447"; }
+-    { locale = "hu"; arch = "linux-x86_64"; sha1 = "a96c48529e7f4a50840903d212d9cacacd5d5d94"; }
+-    { locale = "hy-AM"; arch = "linux-i686"; sha1 = "5ae8b3ad145fd1fe9d83b450b588ae85f3371489"; }
+-    { locale = "hy-AM"; arch = "linux-x86_64"; sha1 = "6c911464a02b65f84da08717cface89029e9a2cf"; }
+-    { locale = "id"; arch = "linux-i686"; sha1 = "19b98a36c5b64a1ac6db72b6d21e6b3c9919b3bb"; }
+-    { locale = "id"; arch = "linux-x86_64"; sha1 = "88bbe2609b8e84050dfab1c6ae313b4ac5c1f619"; }
+-    { locale = "is"; arch = "linux-i686"; sha1 = "24cf25824357b570ddf99445ed6ce5e02f61ac2f"; }
+-    { locale = "is"; arch = "linux-x86_64"; sha1 = "f6cd888e6ae5c67cf35a811f087ace294ca80883"; }
+-    { locale = "it"; arch = "linux-i686"; sha1 = "5fbeb845a3e9237b61a77e552927fd1cf41eb369"; }
+-    { locale = "it"; arch = "linux-x86_64"; sha1 = "77015135696730a9412a2ef180564e53bfc41074"; }
+-    { locale = "ja"; arch = "linux-i686"; sha1 = "df807e1255871ecaa6487853798fb86e4228745c"; }
+-    { locale = "ja"; arch = "linux-x86_64"; sha1 = "cdfaf85e81edad783059b2a7b6a5af19ec48e8f3"; }
+-    { locale = "ko"; arch = "linux-i686"; sha1 = "3cd01ce359c500db39edefa75275bbd42244f344"; }
+-    { locale = "ko"; arch = "linux-x86_64"; sha1 = "52918cadfa61a4f3903f35e34583b9554446ad98"; }
+-    { locale = "lt"; arch = "linux-i686"; sha1 = "ade54d46de66db43de1490523e23434c9cb69103"; }
+-    { locale = "lt"; arch = "linux-x86_64"; sha1 = "52cd293a4329b51b40ff8d992dd2f980f6e8a7cd"; }
+-    { locale = "nb-NO"; arch = "linux-i686"; sha1 = "693b2d513df0a0f6b31adf9349c6627816b5c14b"; }
+-    { locale = "nb-NO"; arch = "linux-x86_64"; sha1 = "be7c2f7a4988998ad19d5a87c28dbe2b06dc7d75"; }
+-    { locale = "nl"; arch = "linux-i686"; sha1 = "3920a26c7ac2f66ab7d2ea5d37d58471d9cea804"; }
+-    { locale = "nl"; arch = "linux-x86_64"; sha1 = "f034ad4e4c347d6e2d4893b932c969c581cd51ad"; }
+-    { locale = "nn-NO"; arch = "linux-i686"; sha1 = "23e21892a7b08fb320c2af2711bbb44347de07e8"; }
+-    { locale = "nn-NO"; arch = "linux-x86_64"; sha1 = "6177e5dca5ee9b703e585489610b874ab16b67d3"; }
+-    { locale = "pa-IN"; arch = "linux-i686"; sha1 = "ab89eca3573f847ce9c4757910303ec3647d010e"; }
+-    { locale = "pa-IN"; arch = "linux-x86_64"; sha1 = "4ccde5395018e719bd5f0d835ead47a272578685"; }
+-    { locale = "pl"; arch = "linux-i686"; sha1 = "b1d15bc7c70deb8e00bf458082a8c2a4577ec6e2"; }
+-    { locale = "pl"; arch = "linux-x86_64"; sha1 = "fd146e4fb01ca78bcfe6ca2cd560a8252c37e561"; }
+-    { locale = "pt-BR"; arch = "linux-i686"; sha1 = "bb63c5a778ab9c819b742393bdd67e347b18943b"; }
+-    { locale = "pt-BR"; arch = "linux-x86_64"; sha1 = "c619bec7acc717dc3fe7718c5b9b27a0aab2bb86"; }
+-    { locale = "pt-PT"; arch = "linux-i686"; sha1 = "42c13c4381d1046d8982f2891e45cc13becc5eab"; }
+-    { locale = "pt-PT"; arch = "linux-x86_64"; sha1 = "610d59c9b8e8bbb61937a205db70605cf99b4684"; }
+-    { locale = "rm"; arch = "linux-i686"; sha1 = "349481180512c188a1114e7c9c5aea6f39793137"; }
+-    { locale = "rm"; arch = "linux-x86_64"; sha1 = "b3bb61a6e2bc36af8521b1be44330f348e6019ab"; }
+-    { locale = "ro"; arch = "linux-i686"; sha1 = "211ef0e28c892f069c79be028cead4f484224977"; }
+-    { locale = "ro"; arch = "linux-x86_64"; sha1 = "9868443f482a00cdd0d68106afcdd002f74d8232"; }
+-    { locale = "ru"; arch = "linux-i686"; sha1 = "1b722932dd8b3b517c61ec50588a917bc7a5d934"; }
+-    { locale = "ru"; arch = "linux-x86_64"; sha1 = "9465eded1480ddf1e807de2ee8b2d10e7bcf9f0f"; }
+-    { locale = "si"; arch = "linux-i686"; sha1 = "ddf30543b88f0dbab951ef76f93d4e9cef47bc00"; }
+-    { locale = "si"; arch = "linux-x86_64"; sha1 = "5e0ecf9899cdbc63530e0b0bc72e585abb721863"; }
+-    { locale = "sk"; arch = "linux-i686"; sha1 = "38d6815aa5837005dfcb78cf25057a1f04b52da4"; }
+-    { locale = "sk"; arch = "linux-x86_64"; sha1 = "c5e2a1c6d67e41c318b13e81cdc7b6dc36d1798a"; }
+-    { locale = "sl"; arch = "linux-i686"; sha1 = "6bc59e32db280aa2300b649b175330c7d503776d"; }
+-    { locale = "sl"; arch = "linux-x86_64"; sha1 = "39f5965ead13d55c0b84f633dff645e8bc2111c0"; }
+-    { locale = "sq"; arch = "linux-i686"; sha1 = "a06151bcacbc504da1351cda4f84539a2ce9afc8"; }
+-    { locale = "sq"; arch = "linux-x86_64"; sha1 = "e453d23bb265d4d5e729fb7f4f65553ec8d72250"; }
+-    { locale = "sr"; arch = "linux-i686"; sha1 = "6c6f0e1bc7e2327d05484628298a204897b379bd"; }
+-    { locale = "sr"; arch = "linux-x86_64"; sha1 = "2044a84b1fdcae2aa2ae5aec9132543ed10792ed"; }
+-    { locale = "sv-SE"; arch = "linux-i686"; sha1 = "ecd19886aed7b721172be2a030e3b9d1a752a648"; }
+-    { locale = "sv-SE"; arch = "linux-x86_64"; sha1 = "904ed03d02ceebed11505f95ccf158aa022d6aa5"; }
+-    { locale = "ta-LK"; arch = "linux-i686"; sha1 = "4f9ec99fdb826957ef109a7665a97fe223a88d50"; }
+-    { locale = "ta-LK"; arch = "linux-x86_64"; sha1 = "0bae36b2aac4e06bdf4b0b210f3179d15a074e8e"; }
+-    { locale = "tr"; arch = "linux-i686"; sha1 = "e0ab549d8f4df80f8b7dc4fa978142935f103140"; }
+-    { locale = "tr"; arch = "linux-x86_64"; sha1 = "2c0b7ca57916bac4846ec1702094c02452a05a0d"; }
+-    { locale = "uk"; arch = "linux-i686"; sha1 = "80af6c1ad5a226249f91b9ad40aa1fa2fae4e4c8"; }
+-    { locale = "uk"; arch = "linux-x86_64"; sha1 = "6a2de95d4e501fa0eed932d36e7e667746e89af5"; }
+-    { locale = "vi"; arch = "linux-i686"; sha1 = "7246575cd970737c8dd9ad84ad28316efcb37b7d"; }
+-    { locale = "vi"; arch = "linux-x86_64"; sha1 = "84f798a483558b24cfcbfe44af8c9d1c0acffc28"; }
+-    { locale = "zh-CN"; arch = "linux-i686"; sha1 = "dda34b5b7026ffcd37b982968ac0815f02c082e2"; }
+-    { locale = "zh-CN"; arch = "linux-x86_64"; sha1 = "6a63ad1c758f639aaa8ee20b3153811514810425"; }
+-    { locale = "zh-TW"; arch = "linux-i686"; sha1 = "a3b378d077ef57ed52130df662c5b68208527cc1"; }
+-    { locale = "zh-TW"; arch = "linux-x86_64"; sha1 = "857cb387742c175e8b31a0b2171de5ab27531141"; }
++    { locale = "ar"; arch = "linux-i686"; sha1 = "4c0c50d5c315f438d09b8bf2ba821c7148552076"; }
++    { locale = "ar"; arch = "linux-x86_64"; sha1 = "d0361df60873c787ebcb487acb65e9e4e7bf6c97"; }
++    { locale = "ast"; arch = "linux-i686"; sha1 = "84e0ab9f62afbf1c673383a6c6c0d07ce369b360"; }
++    { locale = "ast"; arch = "linux-x86_64"; sha1 = "b590ca477b00dd2080a887ee4451d06d59da5e6c"; }
++    { locale = "be"; arch = "linux-i686"; sha1 = "06812c96cbd62c07180062fca293171cf4177d77"; }
++    { locale = "be"; arch = "linux-x86_64"; sha1 = "1cf6501aa77adfa41ad48316f471201f2c2e1976"; }
++    { locale = "bg"; arch = "linux-i686"; sha1 = "322654ebdf12a9d60738e0a5f30dfde77e095951"; }
++    { locale = "bg"; arch = "linux-x86_64"; sha1 = "00fa9855d81a59f7340d69ef25389503b3374c5b"; }
++    { locale = "bn-BD"; arch = "linux-i686"; sha1 = "efd6f1afc8787295071f1577e043fe8ed4824604"; }
++    { locale = "bn-BD"; arch = "linux-x86_64"; sha1 = "0163078b1edc17b3df86d9d80d2dcf1b14e289c5"; }
++    { locale = "br"; arch = "linux-i686"; sha1 = "1051e4faa171ea762dd0d4c79d1f7b6d59fa1343"; }
++    { locale = "br"; arch = "linux-x86_64"; sha1 = "cad5ff8a920a90e79c1e343022aba0d95347a9a6"; }
++    { locale = "ca"; arch = "linux-i686"; sha1 = "1801969f47164e9e40fe611b2b11c664541ea619"; }
++    { locale = "ca"; arch = "linux-x86_64"; sha1 = "8427fdbf5149c7e0a96e6037f3b7690cc43684f1"; }
++    { locale = "cs"; arch = "linux-i686"; sha1 = "8ae6c4b5e97b1a129c178c17ddb787b8a499bbbf"; }
++    { locale = "cs"; arch = "linux-x86_64"; sha1 = "422d73aa8d853afd219c4be983e9d0b0c165d3a7"; }
++    { locale = "da"; arch = "linux-i686"; sha1 = "ee6239de012bb2d581c42e4271736b3565932d2d"; }
++    { locale = "da"; arch = "linux-x86_64"; sha1 = "3e24c6d239e5d55ffefdecab5c280668d36f3c14"; }
++    { locale = "de"; arch = "linux-i686"; sha1 = "474f1b4ce9b6cf635c60ab32dc99268f30bd906b"; }
++    { locale = "de"; arch = "linux-x86_64"; sha1 = "7327c84c0b447cbeb00a57790334dbd4df02441a"; }
++    { locale = "el"; arch = "linux-i686"; sha1 = "a1cced1eb8d290f8f7668839af68a42b47172fda"; }
++    { locale = "el"; arch = "linux-x86_64"; sha1 = "c7a41b26bee1bcf1a1012ab122036983c42223ed"; }
++    { locale = "en-GB"; arch = "linux-i686"; sha1 = "73309ee5d0304762b24b040fea3be934b0193b76"; }
++    { locale = "en-GB"; arch = "linux-x86_64"; sha1 = "79466a14532bac1c5db7de4f1aacd97538b12ccd"; }
++    { locale = "en-US"; arch = "linux-i686"; sha1 = "1886939dd4fa0bd720f209a9280bdd48f2805144"; }
++    { locale = "en-US"; arch = "linux-x86_64"; sha1 = "18090d7adbb45350d47d796ee0d4a52da68629b4"; }
++    { locale = "es-AR"; arch = "linux-i686"; sha1 = "6d5b993c8c5f9a311e128520a2eb1115a1004d72"; }
++    { locale = "es-AR"; arch = "linux-x86_64"; sha1 = "04afb8826d04dc6511a77377d78f9dcdd67bb73f"; }
++    { locale = "es-ES"; arch = "linux-i686"; sha1 = "c49c2175842d40698128da293305317c5d986561"; }
++    { locale = "es-ES"; arch = "linux-x86_64"; sha1 = "65e6d24657a47d69cec4820fc699b948ef7235df"; }
++    { locale = "et"; arch = "linux-i686"; sha1 = "4a066d35ab922587ed1000b770becbaeafb91d39"; }
++    { locale = "et"; arch = "linux-x86_64"; sha1 = "fad64bc6cdf1bbc03ef0e6fd4fac96e0ddd26578"; }
++    { locale = "eu"; arch = "linux-i686"; sha1 = "ac90f02584bedfe3b958020c37d3677b2312b203"; }
++    { locale = "eu"; arch = "linux-x86_64"; sha1 = "7152187af874799ca22dffca1d85afc0346a5f7c"; }
++    { locale = "fi"; arch = "linux-i686"; sha1 = "797c494042986578e79290a827056ee56ad32526"; }
++    { locale = "fi"; arch = "linux-x86_64"; sha1 = "5fec8fc94b8296c5189be29fdc0f43f074c88722"; }
++    { locale = "fr"; arch = "linux-i686"; sha1 = "2f90216459e8bd24fe775bc84f3d3371c64c705e"; }
++    { locale = "fr"; arch = "linux-x86_64"; sha1 = "07176c2825be793521e11dde8a73ead970c58385"; }
++    { locale = "fy-NL"; arch = "linux-i686"; sha1 = "0e7f95afef9fc01667b0e2ee33e2620069662b4b"; }
++    { locale = "fy-NL"; arch = "linux-x86_64"; sha1 = "ff9a84cb2ca4e222a6d75b5591e5337b3b5e3b3b"; }
++    { locale = "ga-IE"; arch = "linux-i686"; sha1 = "a392c2287a3907b5b79c443c67dfb4d8e6624ebf"; }
++    { locale = "ga-IE"; arch = "linux-x86_64"; sha1 = "766035560552bb26b1d9a6c98357acab515153e3"; }
++    { locale = "gd"; arch = "linux-i686"; sha1 = "5f9dcab41f522ca84833cf5dc566ee9679efcc01"; }
++    { locale = "gd"; arch = "linux-x86_64"; sha1 = "46ced4f5c67f560b15341db70dc04d1a19e176cc"; }
++    { locale = "gl"; arch = "linux-i686"; sha1 = "66f1b772f981ce5bbd3c7c2a73d260d2243887a9"; }
++    { locale = "gl"; arch = "linux-x86_64"; sha1 = "2c087b2ba065f06aa4e4e491d92864ef679f14c2"; }
++    { locale = "he"; arch = "linux-i686"; sha1 = "b157e04413ee246304f30b0dc68eeed3e00d5cf3"; }
++    { locale = "he"; arch = "linux-x86_64"; sha1 = "72e77175705052c6102405897edc1c5887f94c58"; }
++    { locale = "hr"; arch = "linux-i686"; sha1 = "f515c41dda71a69974b67d70ca1980987ab895ba"; }
++    { locale = "hr"; arch = "linux-x86_64"; sha1 = "9b560bc16985e8610d11c1aa1df6a8b29a650528"; }
++    { locale = "hu"; arch = "linux-i686"; sha1 = "24b0e2555617b1b0e7dcb601b3f7a8c54bf64524"; }
++    { locale = "hu"; arch = "linux-x86_64"; sha1 = "a1cf5c244fd98a024b2987b72b95671a90c7e0f9"; }
++    { locale = "hy-AM"; arch = "linux-i686"; sha1 = "20a07254d51cc94be8153426e472d8c7b077a014"; }
++    { locale = "hy-AM"; arch = "linux-x86_64"; sha1 = "3e5c41c5239da37ee52070c043b5de2f16859055"; }
++    { locale = "id"; arch = "linux-i686"; sha1 = "bbbc669ead8c716725ad162247dbb35f6b6d3376"; }
++    { locale = "id"; arch = "linux-x86_64"; sha1 = "30c73fff969d9d94e6a24b27fa5b03285104ed38"; }
++    { locale = "is"; arch = "linux-i686"; sha1 = "d8ede481d0f04237b1a36356880d76a5439e6796"; }
++    { locale = "is"; arch = "linux-x86_64"; sha1 = "d5c70452102f0c1f513a45b3b05339b171e7e149"; }
++    { locale = "it"; arch = "linux-i686"; sha1 = "00bad56fb3a4bcc4032b204471a66dc64a9976e9"; }
++    { locale = "it"; arch = "linux-x86_64"; sha1 = "cd15137766f9bdb693743401d14e69c4c990aeab"; }
++    { locale = "ja"; arch = "linux-i686"; sha1 = "eb51ca9c4d5d22ff178c45c99ba35270d9f006d1"; }
++    { locale = "ja"; arch = "linux-x86_64"; sha1 = "ec7bdce8ecba50aa4c6f0495ec4737b032e85688"; }
++    { locale = "ko"; arch = "linux-i686"; sha1 = "ce2a6f518fe69b6cf87ba6a2d5ff7e32f676e516"; }
++    { locale = "ko"; arch = "linux-x86_64"; sha1 = "614808276829835d81f6a330154c3dbf617109e2"; }
++    { locale = "lt"; arch = "linux-i686"; sha1 = "95da07c69121bf0e22b480f3e4df9db3e7676a8b"; }
++    { locale = "lt"; arch = "linux-x86_64"; sha1 = "02dee38474393cf86c78aacfb2c546bfd2130e0a"; }
++    { locale = "nb-NO"; arch = "linux-i686"; sha1 = "cd8b7dc6eda97de0ec1c8a5dde36f4afd60b720a"; }
++    { locale = "nb-NO"; arch = "linux-x86_64"; sha1 = "748030706822a80156e5ffcfbaed413b3905280a"; }
++    { locale = "nl"; arch = "linux-i686"; sha1 = "eafd2b7fa376f58fd5320a8e67bd76c9eb17819e"; }
++    { locale = "nl"; arch = "linux-x86_64"; sha1 = "f04672081b0281dec909fd110f1c1dc8f340cc40"; }
++    { locale = "nn-NO"; arch = "linux-i686"; sha1 = "c51c6a23f5e99181cd2aa6e324165a523c7e7c41"; }
++    { locale = "nn-NO"; arch = "linux-x86_64"; sha1 = "29adc20bbdb3b1de7b0c1a325ded1159f7627478"; }
++    { locale = "pa-IN"; arch = "linux-i686"; sha1 = "b94fc235c3644455ca19238aed9e2e4cff4ce7d2"; }
++    { locale = "pa-IN"; arch = "linux-x86_64"; sha1 = "78bd45bf21196cc4bb400d10d19151931e390681"; }
++    { locale = "pl"; arch = "linux-i686"; sha1 = "0b921d11a43968bc12a31be48baa962fb084be3d"; }
++    { locale = "pl"; arch = "linux-x86_64"; sha1 = "b975d958fdb152c942cf68ed6dbde8df6b6cfe09"; }
++    { locale = "pt-BR"; arch = "linux-i686"; sha1 = "5384bc8f899d1ba75c96b11276dd98cb5049896a"; }
++    { locale = "pt-BR"; arch = "linux-x86_64"; sha1 = "dbd5db203127f01b1ec46259f9b668aa2dec8d63"; }
++    { locale = "pt-PT"; arch = "linux-i686"; sha1 = "eb6590aecd509ee02b02fd6d39aec32a77616b59"; }
++    { locale = "pt-PT"; arch = "linux-x86_64"; sha1 = "750f9d25164f2aae4d5bb3147738cb604c131b94"; }
++    { locale = "rm"; arch = "linux-i686"; sha1 = "5dc246fc1c661d5a965da6eed7d0b57dacbcc643"; }
++    { locale = "rm"; arch = "linux-x86_64"; sha1 = "ca3d7a76564552cab92cf1c3f2098bbb740e6315"; }
++    { locale = "ro"; arch = "linux-i686"; sha1 = "ceb0264ab40dc437c2a44fa03c2f9a3ff18b667c"; }
++    { locale = "ro"; arch = "linux-x86_64"; sha1 = "d2200d241c26059136169850a5ad4f702c273301"; }
++    { locale = "ru"; arch = "linux-i686"; sha1 = "678bae69497e2ab6c4d895192b5093a0d120ddc1"; }
++    { locale = "ru"; arch = "linux-x86_64"; sha1 = "9ca3af62babeeda8a46609ffd265ff0cc059349a"; }
++    { locale = "si"; arch = "linux-i686"; sha1 = "46376507d77af110a63de24a7a136c43b2d6cb1b"; }
++    { locale = "si"; arch = "linux-x86_64"; sha1 = "d43e51c5e504bfa1a0f7370e1cea3bda247b81e0"; }
++    { locale = "sk"; arch = "linux-i686"; sha1 = "e97bc9017953f91f4fc9a158dca36ae1217a8a97"; }
++    { locale = "sk"; arch = "linux-x86_64"; sha1 = "f80a0473ff265295f3eaa8ed8b8fe99a0a71b049"; }
++    { locale = "sl"; arch = "linux-i686"; sha1 = "449cf3770e4eaa4289bac9abbf7f655bbdcdf8ca"; }
++    { locale = "sl"; arch = "linux-x86_64"; sha1 = "ef1092cdef4dd2d4ebf62b29654da4ad08c7a6e0"; }
++    { locale = "sq"; arch = "linux-i686"; sha1 = "0d856fdb66ca1208a08eef5073744f66de7c94f5"; }
++    { locale = "sq"; arch = "linux-x86_64"; sha1 = "346888cbc1428897df1b50651a263ae5cc449475"; }
++    { locale = "sr"; arch = "linux-i686"; sha1 = "3252ea6a0706813d4c536cab9251ec707a46fe47"; }
++    { locale = "sr"; arch = "linux-x86_64"; sha1 = "ea55159965bc8b5fb5c692efc1a30ac3ddd74a48"; }
++    { locale = "sv-SE"; arch = "linux-i686"; sha1 = "5191f311d6324e1fbc98763e80316bb7584999ba"; }
++    { locale = "sv-SE"; arch = "linux-x86_64"; sha1 = "4c8387f5db87776ae6ba322fa81983f7bab14690"; }
++    { locale = "ta-LK"; arch = "linux-i686"; sha1 = "e1fa5437760c8964aa312ed296454c0736009479"; }
++    { locale = "ta-LK"; arch = "linux-x86_64"; sha1 = "1e277512366a60745cfdc409530943e42bb62b11"; }
++    { locale = "tr"; arch = "linux-i686"; sha1 = "8907cb5f77b0dafd6c2c69d63b6f9b72ab58d7d1"; }
++    { locale = "tr"; arch = "linux-x86_64"; sha1 = "b101b37f7fe86686db1813786cbf2ee994bf33c3"; }
++    { locale = "uk"; arch = "linux-i686"; sha1 = "ab0e84cd69808d12efa28f5062372ba8983b8c42"; }
++    { locale = "uk"; arch = "linux-x86_64"; sha1 = "bce4718c183c9fc62f38025f7f9329999ba1f8a4"; }
++    { locale = "vi"; arch = "linux-i686"; sha1 = "7a05e5dd98215dab96746166fe46c96592e8768a"; }
++    { locale = "vi"; arch = "linux-x86_64"; sha1 = "c2c54c1831199ac8b5ba0bbebb564e9dc2ff2563"; }
++    { locale = "zh-CN"; arch = "linux-i686"; sha1 = "3c2a7f6096eb16a00451d1ec71f6ff382910bf43"; }
++    { locale = "zh-CN"; arch = "linux-x86_64"; sha1 = "e3d43d6aa007419d057da99d06fdd200faf8d9c5"; }
++    { locale = "zh-TW"; arch = "linux-i686"; sha1 = "97bc53d2216eb24ad6c0496fed4698da4e481c38"; }
++    { locale = "zh-TW"; arch = "linux-x86_64"; sha1 = "3e5fcc5058646ee326f4b6b1ef885999222ab0b8"; }
+   ];
+ }
