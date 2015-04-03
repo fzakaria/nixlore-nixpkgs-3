@@ -1,15 +1,17 @@
-From: "flosse" <flosse@users.noreply.github.com>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Installing 'nodejs' installs '7f' library instead
-Date: Fri, 03 Apr 2015 10:58:22 +0000
-Message-ID: <7091.c89253291@nixpkgs.nixlore.dev>
-In-Reply-To: <7091@nixpkgs.nixlore.dev>
-References: <7091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git: 2.3.4 -> 2.3.5
+Date: Fri, 03 Apr 2015 11:00:02 +0000
+Message-ID: <7146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7091#issuecomment-89253291
-X-GitHub-Login: flosse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7146
+X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yes, I think we can safely remove the `7f` package, it's not used by any other package.
+Cc maintainers: @peti @the-kenny @wmertens
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7146
+base-commit: f713e7033e963306e62471c5ed5dffb38ca9bed6
