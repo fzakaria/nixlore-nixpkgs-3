@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "wemrysi" <wemrysi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mercurial: 3.3.2 -> 3.3.3
-Date: Fri, 03 Apr 2015 13:15:07 +0000
-Message-ID: <7144.merged.1428066907@nixpkgs.nixlore.dev>
-In-Reply-To: <7144@nixpkgs.nixlore.dev>
-References: <7144@nixpkgs.nixlore.dev>
+Subject: Re: Installing 'nodejs' installs '7f' library instead
+Date: Fri, 03 Apr 2015 14:20:58 +0000
+Message-ID: <7091.c89302310@nixpkgs.nixlore.dev>
+In-Reply-To: <7091@nixpkgs.nixlore.dev>
+References: <7091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7144
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7091#issuecomment-89302310
+X-GitHub-Login: wemrysi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4ab883ab9ee030372048f0753c2aa9a3d5be0dd.
+Would it make sense to rename it instead? Maybe to `lib7f` or `sevenf`? Are there any precedents or guidelines for how to name packages that begin with a number?
