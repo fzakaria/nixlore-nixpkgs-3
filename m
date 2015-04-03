@@ -1,15 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "codyopel" <codyopel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Use libvpx-git on Darwin
-Date: Fri, 03 Apr 2015 19:56:58 +0000
-Message-ID: <7156.c89406464@nixpkgs.nixlore.dev>
-In-Reply-To: <7156@nixpkgs.nixlore.dev>
-References: <7156@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libvpx: refactor & 1.3.0 -> 1.4.0
+Date: Fri, 03 Apr 2015 21:34:24 +0000
+Message-ID: <7159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7156#issuecomment-89406464
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7159
+X-GitHub-Login: codyopel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm incompetent in darwin matters. But as was said, in general, if something depending on libvpx fails due to API changes, it's better than failing all depending stuff because of libvpx itself failing.
+~~Fixed compilation using clang 3.5+
+Fixed building on Darwin
+Removed unnecessary optionals simplifying the build~~
+
+@spwhitt @gridaphobe 
+~~This should resolve compilation using clang 3.5+ for 1.3.0, and hopefully fixes the build on Darwin.  I also refactored the build to simplify everything as much as possible in case more fixes are needed.~~
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7159
+base-commit: 43d114c74b5e945ebfeaf154db664058dc43e61b
