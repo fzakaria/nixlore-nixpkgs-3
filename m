@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox-bin: update to version 37.0; thunderbird-bin: update to version 31.6.0
-Date: Sat, 04 Apr 2015 10:10:55 +0000
-Message-ID: <7135.merged.1428142255@nixpkgs.nixlore.dev>
-In-Reply-To: <7135@nixpkgs.nixlore.dev>
-References: <7135@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tarsnap module: add options for controlling bandwidth
+Date: Sat, 04 Apr 2015 10:14:28 +0000
+Message-ID: <7163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7135
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7163
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42e844aff4eaf1077653147770f39f9582eea80f.
+@thoughtpolice
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7163
+base-commit: 4b0e70f89a550cff131497dcf7f28a75e3d8ac53
