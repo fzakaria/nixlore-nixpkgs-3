@@ -1,25 +1,17 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "OOPMan" <OOPMan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: NixOS Live USB/DVD fails in UEFI mode
-Date: Sat, 04 Apr 2015 14:08:01 +0000
-Message-ID: <7132.c89584177@nixpkgs.nixlore.dev>
+Date: Sat, 04 Apr 2015 14:35:56 +0000
+Message-ID: <7132.c89589817@nixpkgs.nixlore.dev>
 In-Reply-To: <7132@nixpkgs.nixlore.dev>
 References: <7132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7132#issuecomment-89584177
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7132#issuecomment-89589817
+X-GitHub-Login: OOPMan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What we know:
-- 14.12 x86_64 UEFI fails
-- 14.12 x86_64 Bios succeeds
-- master x86_64 UEFI fails
-- ChakraOS UEFI succeeds
+If by gummiboot you refer to the menu with 3 items, the top one being NixOS and the bottom one being EFI firmware interface then yes I do enter that.
 
-When the system fails, it doesn't freeze completely (Ctrl+Alt+Delete still works). So I'm assuming systemd is still working and there is no (hidden) kernel panic.
-
-I presume you do enter gummiboot (the boot menu before the system starts). In there, you can press `e` to temporarily alter the kenel command-line. Can you add `debug` to the end of that line?
-
-If you boot with this change, it'll show debug information from both systemd as well as the kernel. Hopefully it'll give some better understanding to the problem.
+I'll try the debug trick shortly and let you know what turns up :-)
