@@ -1,142 +1,31 @@
-From: "Richard Zetterberg" <richard.zetterberg@googlemail.com>
+From: "miguel-negrao" <miguel-negrao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Adds minetest server service
-Date: Sat, 04 Apr 2015 10:42:02 +0000
-Message-ID: <7164.patch.0b1f994f292e@nixpkgs.nixlore.dev>
-In-Reply-To: <7164@nixpkgs.nixlore.dev>
-References: <7164@nixpkgs.nixlore.dev>
+Subject: ghc-mod doesn't build with haskell-ng.packages.ghc7101
+Date: Sat, 04 Apr 2015 11:32:17 +0000
+Message-ID: <7165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7164/commits/0b1f994f292e4cbf7cb7c8275c9b7512a3090aa2
-X-GitHub-Login: rzetterberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7165
+X-GitHub-Login: miguel-negrao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/module-list.nix                 |   1 +
- .../services/games/minetest-server.nix        | 104 ++++++++++++++++++
- 2 files changed, 105 insertions(+)
- create mode 100644 nixos/modules/services/games/minetest-server.nix
+On commit
+```
+commit 3d60f6401fe698262dfb636c506cc635b1c340dc
+Author: Charles Strahan <charles.c.strahan@gmail.com>
+Date:   Fri Apr 3 18:54:18 2015 -0400
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 33830dbc8102..1963a5f9b112 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -147,6 +147,7 @@
-   ./services/desktops/telepathy.nix
-   ./services/games/ghost-one.nix
-   ./services/games/minecraft-server.nix
-+  ./services/games/minetest-server.nix
-   ./services/hardware/acpid.nix
-   ./services/hardware/amd-hybrid-graphics.nix
-   ./services/hardware/bluetooth.nix
-diff --git a/nixos/modules/services/games/minetest-server.nix b/nixos/modules/services/games/minetest-server.nix
-new file mode 100644
-index 000000000000..996e313386fe
---- /dev/null
-+++ b/nixos/modules/services/games/minetest-server.nix
-@@ -0,0 +1,104 @@
-+{ config, lib, pkgs, ... }:
-+
-+with lib;
-+
-+let
-+  cfg   = config.services.minetest-server;
-+  flag  = val: name: if val != null then "--${name} ${val} " else "";
-+  flags = [ 
-+    (flag cfg.gameId "gameid") 
-+    (flag cfg.world "world") 
-+    (flag cfg.configPath "config") 
-+    (flag cfg.logPath "logfile") 
-+    (flag cfg.port "port") 
-+  ];
-+in
-+{
-+  options = {
-+    services.minetest-server = {
-+      enable = mkOption {
-+        type        = types.bool;
-+        default     = false;
-+        description = "If enabled, starts a Minetest Server.";
-+      };
-+
-+      gameId = mkOption {
-+        type        = types.nullOr types.str;
-+        default     = null;
-+        description = ''
-+          Id of the game to use. To list available games run 
-+          `minetestserver --gameid list`.
-+
-+          If only one game exists, this option can be null.
-+        '';
-+      };
-+
-+      world = mkOption {
-+        type        = types.nullOr types.path;
-+        default     = null;
-+        description = ''
-+          Name of the world to use. To list available worlds run
-+          `minetestserver --world list`.
-+
-+          If only one world exists, this option can be null.
-+        '';
-+      };
-+
-+      configPath = mkOption {
-+        type        = types.nullOr types.path;
-+        default     = null;
-+        description = ''
-+          Path to the config to use.
-+
-+          If set to null, the config of the running user will be used:
-+          `~/.minetest/minetest.conf`.
-+        '';
-+      };
-+
-+      logPath = mkOption {
-+        type        = types.nullOr types.path;
-+        default     = null;
-+        description = ''
-+          Path to logfile for logging. 
-+
-+          If set to null, logging will be output to stdout which means
-+          all output will be catched by systemd.
-+        '';
-+      };
-+
-+      port = mkOption {
-+        type        = types.nullOr types.int;
-+        default     = null;
-+        description = ''
-+          Port number to bind to.
-+
-+          If set to null, the default 30000 will be used.
-+        '';
-+      };
-+    };
-+  };
-+
-+  config = mkIf cfg.enable {
-+    users.extraUsers.minetest = {
-+      description     = "Minetest Server Service user";
-+      home            = "/var/lib/minetest";
-+      createHome      = true;
-+      uid             = config.ids.uids.minetest;
-+    };
-+
-+    systemd.services.minetest-server = {
-+      description   = "Minetest Server Service";
-+      wantedBy      = [ "multi-user.target" ];
-+      after         = [ "network.target" ];
-+
-+      serviceConfig.Restart = "always";
-+      serviceConfig.User    = "minetest";
-+
-+      script = ''
-+        cd /var/lib/minetest
-+
-+        exec ${pkgs.minetest}/bin/minetestserver ${concatStrings flags}
-+      '';
-+    };
-+  };
-+}
+    haskell: fix GHC version check for GHCJS
+```
+I get
+```
+[17 of 38] Compiling Language.Haskell.GhcMod.Cradle ( Language/Haskell/GhcMod/Cradle.hs, dist/build/Language/Haskell/GhcMod/Cradle.o )
+builder for ‘/nix/store/arwx2pjnhwzqjsgqgb816k044y3ygd00-haskell-ghc-mod-5.2.1.2.drv’ failed with exit code 1
+cannot build derivation ‘/nix/store/ba4q8zmi0x4wikhxz78j2b7mqffpn4fp-ghc-7.10.1.drv’: 1 dependencies couldn't be built
+error: build of ‘/nix/store/ba4q8zmi0x4wikhxz78j2b7mqffpn4fp-ghc-7.10.1.drv’ failed
+/home/miguel/.nix-profile/bin/nix-shell: failed to build all dependencies
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/7165
