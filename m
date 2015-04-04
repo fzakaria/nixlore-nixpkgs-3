@@ -1,15 +1,15 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ghc-mod doesn't build with haskell-ng.packages.ghc7101
-Date: Sat, 04 Apr 2015 20:43:21 +0000
-Message-ID: <7165.c89661291@nixpkgs.nixlore.dev>
-In-Reply-To: <7165@nixpkgs.nixlore.dev>
-References: <7165@nixpkgs.nixlore.dev>
+Subject: Re: Useless warnings like File format not recognized
+Date: Sat, 04 Apr 2015 21:11:46 +0000
+Message-ID: <7166.c89668677@nixpkgs.nixlore.dev>
+In-Reply-To: <7166@nixpkgs.nixlore.dev>
+References: <7166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7165#issuecomment-89661291
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7166#issuecomment-89668677
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's the relevant issue from upstream: https://github.com/kazu-yamamoto/ghc-mod/issues/437
+We might exclude files that start with a shebang (just check the fist two bytes). I'm not certain it would catch all cases, but AFAIK we either have ELF executables or shebanged scripts.
