@@ -1,23 +1,15 @@
-From: "wkennington" <wkennington@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/network-interfaces: Implement the ability to add arbitrary routes
-Date: Thu, 26 Mar 2015 09:34:53 +0000
-Message-ID: <3929.c86421104@nixpkgs.nixlore.dev>
-In-Reply-To: <3929@nixpkgs.nixlore.dev>
-References: <3929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add cross-compilation support for go compiler
+Date: Sat, 04 Apr 2015 10:21:48 +0000
+Message-ID: <3603.c89546432@nixpkgs.nixlore.dev>
+In-Reply-To: <3603@nixpkgs.nixlore.dev>
+References: <3603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3929#issuecomment-86421104
-X-GitHub-Login: wkennington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3603#issuecomment-89546432
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's completely out of date with the current networks interfaces but it
-could be done.
-On Mar 26, 2015 2:04 AM, "Arseniy Seroka" notifications@github.com wrote:
-
-> So what about this PR?
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/pull/3929#issuecomment-86414619.
+@cstrahan So? Or is there another solution committed by now?
