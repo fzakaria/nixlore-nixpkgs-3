@@ -1,20 +1,15 @@
-From: "vandenoever" <vandenoever@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Add mind mapping tool XMind.
-Date: Sat, 04 Apr 2015 19:34:02 +0000
-Message-ID: <4971.c89645984@nixpkgs.nixlore.dev>
+Date: Sat, 04 Apr 2015 19:46:16 +0000
+Message-ID: <4971.c89649770@nixpkgs.nixlore.dev>
 In-Reply-To: <4971@nixpkgs.nixlore.dev>
 References: <4971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4971#issuecomment-89645984
-X-GitHub-Login: vandenoever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4971#issuecomment-89649770
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Saturday 04 April 2015 03:32:58 Michael Raskin wrote:
-
-> @vandenoever Do I understand correctly that you never received any reply
-> about XMind license?
-
-yes, there was no reply.
+Pity. I guess we have to close the request then; as-is it seems to be too optimistic about the license, and I am not sure it is not a formal infringement to distribute instructions on altering their proprietary binaries (I mean patchelf in the expressions)
