@@ -1,15 +1,17 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildEnv: Check the content of colliding paths.
-Date: Sat, 04 Apr 2015 14:51:19 +0000
-Message-ID: <5096.c89590409@nixpkgs.nixlore.dev>
-In-Reply-To: <5096@nixpkgs.nixlore.dev>
-References: <5096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] added package attribute to ejabberd.nix module
+Date: Sun, 05 Apr 2015 18:08:59 +0000
+Message-ID: <5351.c89823149@nixpkgs.nixlore.dev>
+In-Reply-To: <5351@nixpkgs.nixlore.dev>
+References: <5351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5096#issuecomment-89590409
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5351#issuecomment-89823149
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would also reduce the noise printed by `buildEnv`. @edolstra any objections?
+@sjmackenzie so this PR does nothing and you found another way to achieve the result you wanted?
+
+Should this PR be closed then?
