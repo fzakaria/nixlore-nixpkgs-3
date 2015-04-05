@@ -1,31 +1,17 @@
-From: "Markus Kohlhase" <mail@markus-kohlhase.de>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixpkgs: zdfmediathk: include the version within the name
-Date: Sun, 05 Apr 2015 12:04:17 +0000
-Message-ID: <7177.patch.cee329735200@nixpkgs.nixlore.dev>
-In-Reply-To: <7177@nixpkgs.nixlore.dev>
-References: <7177@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] KDE5 fixes in staging branch
+Date: Sun, 05 Apr 2015 12:26:40 +0000
+Message-ID: <7178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7177/commits/cee32973520011f54c3e43f7b3760d410e10851f
-X-GitHub-Login: flosse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7178
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/zdfmediathk/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+While trying to build the updated Frameworks 5.8 and Plasma 5.2.2 by cherry-picking from staging I have encountered a couple of problems. With some fixes I have succeeded in building and running the updated versions. Here are the fixes rebased on staging.
 
-diff --git a/pkgs/applications/video/zdfmediathk/default.nix b/pkgs/applications/video/zdfmediathk/default.nix
-index 74a203dc919c..063420751823 100644
---- a/pkgs/applications/video/zdfmediathk/default.nix
-+++ b/pkgs/applications/video/zdfmediathk/default.nix
-@@ -5,7 +5,7 @@ with stdenv;
- mkDerivation rec {
- 
-   version = "9";
--  name = "zdfmediathk";
-+  name = "zdfmediathk-${version}";
-   src = fetchurl {
-     url = "http://downloads.sourceforge.net/project/zdfmediathk/Mediathek/Mediathek%209/MediathekView_${version}.zip";
-     sha256 = "1wff0igr33z9p1mjw7yvb6658smdwnp22dv8klz0y8qg116wx7a4";
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7178
+base-commit: 04e39bdb5cc52de47c741c555ec301370abfc113
