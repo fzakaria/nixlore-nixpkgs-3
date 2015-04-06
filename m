@@ -1,34 +1,30 @@
-From: "Andrey Arapov" <arno@nixaid.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cron: hardening with Canary, PIE, Full RELRO and FORTIFY_SOURCE
-Date: Mon, 06 Apr 2015 15:17:52 +0000
-Message-ID: <7210.patch.1b238798cfe6@nixpkgs.nixlore.dev>
-In-Reply-To: <7210@nixpkgs.nixlore.dev>
-References: <7210@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opendkim and libmilter: hardening with Canary, PIE, Full RELRO and FORTIFY_SOURCE
+Date: Mon, 06 Apr 2015 15:22:39 +0000
+Message-ID: <7211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7210/commits/1b238798cfe6194d779b3f44ca0511a6bc795729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7211
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/cron/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+```
+# checksec --proc opendkim
+        COMMAND    PID RELRO             STACK CANARY           NX/PaX        PIE
+        opendkim   9635 Full RELRO        Canary found           NX enabled    PIE enabled             
+        opendkim   9636 Full RELRO        Canary found           NX enabled    PIE enabled             
 
-diff --git a/pkgs/tools/system/cron/default.nix b/pkgs/tools/system/cron/default.nix
-index 998be45d9c64..b6a130576181 100644
---- a/pkgs/tools/system/cron/default.nix
-+++ b/pkgs/tools/system/cron/default.nix
-@@ -13,6 +13,11 @@ stdenv.mkDerivation {
-     substituteInPlace Makefile --replace ' -o root' ' ' --replace 111 755
-     makeFlags="DESTROOT=$out"
- 
-+    makeFlagsArray=(
-+      CFLAGS="-g -I. -fPIE -fstack-protector-all --param ssp-buffer-size=4 -O2 -D_FORTIFY_SOURCE=2"
-+      LDFLAGS="-pie -z relro -z now"
-+    )
-+
-     # We want to ignore the $glibc/include/paths.h definition of
-     # sendmail path
-     echo "#undef _PATH_SENDMAIL" >> pathnames.h
+# lsof -Pn -p 9635 |grep -i milter
+opendkim 9635 opendkim  mem    REG                8,2    74198 1350935 /nix/store/hash-libmilter-8.14.8/lib/libmilter.so.
+
+# checksec --file /nix/store/hash-libmilter-8.14.8/lib/libmilter.so.
+RELRO           STACK CANARY      NX            PIE             RPATH      RUNPATH      FILE
+Full RELRO      Canary found      NX enabled    DSO             RPATH      RUNPATH      /nix/store/hash-libmilter-8.14.8/lib/libmilter.so.
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7211
+base-commit: 9395a4c645530d17e21b76f46384954d2417a668
