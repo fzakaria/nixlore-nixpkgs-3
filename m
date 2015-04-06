@@ -1,15 +1,18 @@
-From: "the-kenny" <the-kenny@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Higan: minor update
-Date: Mon, 06 Apr 2015 09:51:59 +0000
-Message-ID: <7200.closed.1428313919@nixpkgs.nixlore.dev>
-In-Reply-To: <7200@nixpkgs.nixlore.dev>
-References: <7200@nixpkgs.nixlore.dev>
+Subject: glibc security
+Date: Mon, 06 Apr 2015 09:55:13 +0000
+Message-ID: <7207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7200
-X-GitHub-Login: the-kenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7207
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+We seem to have unpatched vulnerabilities (noticed by nixpkgs monitor):
+- http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2014-7817
+- http://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2014-8121
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/7207
