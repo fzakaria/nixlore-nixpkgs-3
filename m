@@ -1,15 +1,23 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: postfix 2.8.x is out of support since Feb/2015
-Date: Mon, 06 Apr 2015 15:06:58 +0000
-Message-ID: <7205.c90094652@nixpkgs.nixlore.dev>
-In-Reply-To: <7205@nixpkgs.nixlore.dev>
-References: <7205@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cron: hardening with Canary, PIE, Full RELRO and FORTIFY_SOURCE
+Date: Mon, 06 Apr 2015 15:17:51 +0000
+Message-ID: <7210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7205#issuecomment-90094652
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7210
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Personally, I see no  reason to bump postfix in the existing stable branch. Everybody who wants the newer version can easily have it simply by configuring a package override. IMHO, it's fine to ship 2.11 as default in the next release, which is due in May.
+I had to explicitly specify `-g -I.` at the CFLAGS here, otherwise  it is lost.
+
+```
+# checksec --proc cron
+         COMMAND    PID RELRO             STACK CANARY           NX/PaX        PIE
+            cron   6261 Full RELRO        Canary found           NX enabled    PIE enabled  
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7210
+base-commit: 9395a4c645530d17e21b76f46384954d2417a668
