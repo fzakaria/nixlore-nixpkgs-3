@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Regression caused by "xorg-server: enable DRI3 (close #5381)"
-Date: Mon, 06 Apr 2015 19:16:11 +0000
-Message-ID: <5583.c90203648@nixpkgs.nixlore.dev>
+Date: Mon, 06 Apr 2015 20:17:57 +0000
+Message-ID: <5583.c90228122@nixpkgs.nixlore.dev>
 In-Reply-To: <5583@nixpkgs.nixlore.dev>
 References: <5583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5583#issuecomment-90203648
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5583#issuecomment-90228122
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe there has been some maintenance bump that fixes the problem, but if it's difficult to reproduce reliable, it won't be easy to find which one. We/I could try picking all xorg minor bumps, which should be relatively safe, I hope.
+If you can pick some maintenance bumps into release-14.12, that's be great! I can also try some bisecting on master.
+
+I see in my comment above, https://github.com/NixOS/nixpkgs/issues/5583#issuecomment-70321666, that I said it wasn't deterministic. But since then, it's been consistently broken, as far as I've noticed. I don't know what happened back then.
