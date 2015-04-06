@@ -1,38 +1,33 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Check if /proc/sys/kernel/hotplug exists before writing
-Date: Mon, 06 Apr 2015 07:25:13 +0000
-Message-ID: <7204.patch.16d25f4fa690@nixpkgs.nixlore.dev>
-In-Reply-To: <7204@nixpkgs.nixlore.dev>
-References: <7204@nixpkgs.nixlore.dev>
+Subject: postfix 2.8.x is out of support since Feb/2015
+Date: Mon, 06 Apr 2015 08:18:11 +0000
+Message-ID: <7205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7204/commits/16d25f4fa690d2c6a22aff7b6b5d351fec13db13
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7205
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If a kernel without CONFIG_UEVENT_HELPER set is used with NixOS, the file
-/proc/sys/kernel/hotplug does not exist. Before writing to it to disable
-this deprecated mechanism, we have to ensure it actually exists because
-otherwise the activation script will fail.
----
- nixos/modules/services/hardware/udev.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Postfix 2.8.x is out of support since Feb/2015. And the latest patchlevel 20. However current postfix patchlevel is far not the latest, it is 12.
+http://cdn.postfix.johnriley.me/mirrors/postfix-release/index.html
 
-diff --git a/nixos/modules/services/hardware/udev.nix b/nixos/modules/services/hardware/udev.nix
-index a775aed0fdaa..50588e449587 100644
---- a/nixos/modules/services/hardware/udev.nix
-+++ b/nixos/modules/services/hardware/udev.nix
-@@ -237,7 +237,10 @@ in
- 
-     system.activationScripts.udevd =
-       ''
--        echo "" > /proc/sys/kernel/hotplug
-+        # The deprecated hotplug uevent helper is not used anymore
-+        if [ -e /proc/sys/kernel/hotplug ]; then
-+          echo "" > /proc/sys/kernel/hotplug
-+        fi
- 
-         # Regenerate the hardware database /var/lib/udev/hwdb.bin
-         # whenever systemd changes.
+I think we should make postfix 2.11.x the default in stable release-14.12 merging this commit 9b50ef3c69b60c95625feeb4cd4e7ae9947e6605
+
+This commit also makes postfix "SDD-friendly":
+http://postfix.cs.utah.edu/source/official/postfix-2.10.0.RELEASE_NOTES
+
+```
+[Feature 20120924] the default master.cf file now uses "unix" instead
+of "fifo" for the pickup and qmgr services. This avoids periodic
+disk drive spin-up.
+```
+
+I have applied this commit on my personal server where I'm running my own email services for 2+ years, no impact.
+
+**TOFIX**
+One thing that has to be changed is `recipientDelimiter` to be switched to `recipient_delimiter` in `nixos/modules/services/mail/postfix.nix` at the `mainCf` section.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/7205
