@@ -1,18 +1,16 @@
 From: "falsifian" <falsifian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ICU: various security vulnerabilities
-Date: Mon, 06 Apr 2015 05:01:49 +0000
-Message-ID: <7202@nixpkgs.nixlore.dev>
+Subject: GnuTLS vulnerable to CVE-2015-0294 (release-14.12 only)
+Date: Mon, 06 Apr 2015 05:06:44 +0000
+Message-ID: <7203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7203
 X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Debian security advisory DSA 3187-1 lists several; e.g. we are probably vulnerable to CVE-2014-7940 because `icu/default.nix` hasn't been updated since the CVE was released. Impact not clear, but a bunch of the CVEs say "...or unspecified other impact".
-
-(Is this the right way to keep track of security vulnerabilities?)
+The [RedHat bug](https://bugzilla.redhat.com/show_bug.cgi?id=1196323) reports it's fixed in gnutls-3.3.13; we're at 3.2.20.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/7202
+GitHub: https://github.com/NixOS/nixpkgs/issues/7203
