@@ -1,36 +1,37 @@
 From: "codyopel" <codyopel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] mopidy-spotify: 1.2.0 -> 1.3.0
-Date: Mon, 06 Apr 2015 21:22:01 +0000
-Message-ID: <7221.patch.fba10a6654d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] pyspotify: 0.11 -> 0.12
+Date: Mon, 06 Apr 2015 21:22:02 +0000
+Message-ID: <7221.patch.b18cfaf2b81e@nixpkgs.nixlore.dev>
 In-Reply-To: <7221@nixpkgs.nixlore.dev>
 References: <7221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7221/commits/fba10a6654d9fdb3bbcc9fa5faf84e442895bae8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7221/commits/b18cfaf2b81edc804189ac457ec0de0db4eba4c7
 X-GitHub-Login: codyopel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/mopidy-spotify/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/python-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/audio/mopidy-spotify/default.nix b/pkgs/applications/audio/mopidy-spotify/default.nix
-index b16e63dc421b..14818e60ccae 100644
---- a/pkgs/applications/audio/mopidy-spotify/default.nix
-+++ b/pkgs/applications/audio/mopidy-spotify/default.nix
-@@ -3,11 +3,11 @@
- pythonPackages.buildPythonPackage rec {
-   name = "mopidy-spotify-${version}";
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4cdae4ad2f76..8c262fee0042 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13918,11 +13918,11 @@ let
+   pyspotify = buildPythonPackage rec {
+     name = "pyspotify-${version}";
  
--  version = "1.2.0";
-+  version = "1.3.0";
+-    version = "1.11";
++    version = "1.12";
  
-   src = fetchurl {
-     url = "https://github.com/mopidy/mopidy-spotify/archive/v${version}.tar.gz";
--    sha256 = "1fgxakylsx0nggis11v6bxfy8h3dl1n1v86liyfcj0xazb1mx69m";
-+    sha256 = "0pwgg9xw86sjhv6w735fm0k81v0lv3gqlidgw90hr47hc4wajnzx";
-   };
+     src = pkgs.fetchurl {
+-      url = "https://github.com/mopidy/pyspotify/archive/v1.11.tar.gz";
+-      sha256 = "089ml6pqr3f2d15n70jpzbaqjp5pjgqlyv4algkxw92xscjw2izg";
++      url = "https://github.com/mopidy/pyspotify/archive/v${version}.tar.gz";
++      sha256 = "0bj6p4hafj1yp0j5n1rxww39nvi3w6y3azadz8a8nxb3b4a8f1xn";
+     };
  
-   propagatedBuildInputs = [ mopidy pythonPackages.pyspotify ];
+     buildInputs = with self; [ pkgs.libspotify ]
