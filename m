@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "itcowed" <itcowed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RFC: Harden(ed) NixOS
-Date: Mon, 06 Apr 2015 19:43:50 +0000
-Message-ID: <7220.c90213823@nixpkgs.nixlore.dev>
-In-Reply-To: <7220@nixpkgs.nixlore.dev>
-References: <7220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim-plugins: update youcompleteme to build with latest llvmPackages
+Date: Mon, 06 Apr 2015 19:47:02 +0000
+Message-ID: <7217.c90216310@nixpkgs.nixlore.dev>
+In-Reply-To: <7217@nixpkgs.nixlore.dev>
+References: <7217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7220#issuecomment-90213823
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7217#issuecomment-90216310
+X-GitHub-Login: itcowed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From previous discussions, some of the flags (with negligible performance disadvantages) should be easily accepted to be in the defaults, perhaps even without an explicit option to disable them. Some regular distros also do have some of these for all packages IIRC.
-
-Side note: I've seen that generating **non**-deterministic binaries is also used to improve security. I've seen that elsewhere, but wiki also mentions randomization of control flow https://en.wikipedia.org/wiki/Binary_hardening. (I'm no security guy, but I expect such techniques aren't available with unmodified toolchain, and non-determinism is a bit difficult with nix anyway.)
+yeah i'm pretty stumped by that. i'll try to look into it more when i get the time but i looked the build logs and it just says a bunch of times g++ errored out and asks to submit a bug report to the gcc maintainers. i'm really not sure how that could happen or how to debug on my end at this point :/
