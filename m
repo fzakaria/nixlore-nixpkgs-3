@@ -1,16 +1,17 @@
-From: "falsifian" <falsifian@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GnuTLS vulnerable to CVE-2015-0294 (release-14.12 only)
-Date: Mon, 06 Apr 2015 05:06:44 +0000
-Message-ID: <7203@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Check if /proc/sys/kernel/hotplug exists before writing
+Date: Mon, 06 Apr 2015 07:25:12 +0000
+Message-ID: <7204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7203
-X-GitHub-Login: falsifian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7204
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The [RedHat bug](https://bugzilla.redhat.com/show_bug.cgi?id=1196323) reports it's fixed in gnutls-3.3.13; we're at 3.2.20.
+If a kernel without `CONFIG_UEVENT_HELPER` set is used with NixOS, the file `/proc/sys/kernel/hotplug` does not exist. Before writing to it to disable this deprecated mechanism, we have to ensure it actually exists because otherwise the activation script will fail.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/7203
+GitHub: https://github.com/NixOS/nixpkgs/pull/7204
+base-commit: 05a9e34f8a28870fb158650446a61990c9c7b5d5
