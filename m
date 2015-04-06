@@ -1,34 +1,20 @@
-From: "Andrey Arapov" <arno@nixaid.com>
+From: "cwoac" <cwoac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] socat: hardening with Canary, PIE, Full RELRO and FORTIFY_SOURCE
-Date: Mon, 06 Apr 2015 15:32:51 +0000
-Message-ID: <7214.patch.d17dc8b43ef9@nixpkgs.nixlore.dev>
-In-Reply-To: <7214@nixpkgs.nixlore.dev>
-References: <7214@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add support for btsync 2.x branch
+Date: Mon, 06 Apr 2015 15:34:06 +0000
+Message-ID: <7215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7214/commits/d17dc8b43ef9230bcbe696cf9aaf6307944058b7
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7215
+X-GitHub-Login: cwoac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/socat/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+the 2.x branch of bittorrent sync is quite different, so add it as a separate .nix so users can pick.
+I've set the default to 1.4, so existing configs will work as before.
 
-diff --git a/pkgs/tools/networking/socat/default.nix b/pkgs/tools/networking/socat/default.nix
-index 65d3b01e89cf..4186e61053ef 100644
---- a/pkgs/tools/networking/socat/default.nix
-+++ b/pkgs/tools/networking/socat/default.nix
-@@ -12,6 +12,11 @@ stdenv.mkDerivation rec {
- 
-   patches = [ ./enable-ecdhe.patch ];
- 
-+  preConfigure = ''
-+    export CFLAGS="-fPIE -fstack-protector-all --param ssp-buffer-size=4 -O2 -D_FORTIFY_SOURCE=2"
-+    export LDFLAGS="-pie -Wl,-z,relro,-z,now"
-+  '';
-+
-   meta = {
-     description = "A utility for bidirectional data transfer between two independent data channels";
-     homepage = http://www.dest-unreach.org/socat/;
+I also added the choice to override the sync default storage directory.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7215
+base-commit: bed68ea21ea090791a247155f689bab9f7a0c6c8
