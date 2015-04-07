@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "spwhitt" <spwhitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] django: add a django_gis variant which patches django to properly point ...
-Date: Tue, 07 Apr 2015 22:39:38 +0000
-Message-ID: <7170.c90751044@nixpkgs.nixlore.dev>
-In-Reply-To: <7170@nixpkgs.nixlore.dev>
-References: <7170@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] feh and imlib2: Darwin fixes
+Date: Tue, 07 Apr 2015 22:40:22 +0000
+Message-ID: <7251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7170#issuecomment-90751044
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7251
+X-GitHub-Login: spwhitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added dependencies (geos and gdal, together quite big)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7251
+base-commit: 1fa5e7ae3cb990362a8b05a3fdaf5917a4b0b3e6
