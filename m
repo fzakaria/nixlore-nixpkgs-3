@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromaprint: 1.1 -> 1.2
-Date: Tue, 07 Apr 2015 13:03:53 +0000
-Message-ID: <7230.c90542034@nixpkgs.nixlore.dev>
-In-Reply-To: <7230@nixpkgs.nixlore.dev>
-References: <7230@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] CONTRIBUTING.md: initial
+Date: Tue, 07 Apr 2015 13:13:09 +0000
+Message-ID: <7237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7230#issuecomment-90542034
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7237
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1:
+cc @domenkozar
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7237
+base-commit: 75ea4778f5dcb571099c4cd62b34693a88f817a5
