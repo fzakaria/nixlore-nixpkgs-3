@@ -1,17 +1,15 @@
-From: "rzetterberg" <rzetterberg@users.noreply.github.com>
+From: "christianlask" <christianlask@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cairo: Build fails due to hash mismatch of fix-racket.diff (nixos master)
-Date: Tue, 07 Apr 2015 09:36:13 +0000
-Message-ID: <7229.c90484543@nixpkgs.nixlore.dev>
-In-Reply-To: <7229@nixpkgs.nixlore.dev>
-References: <7229@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] isync: adds cyrus_sasl to (re)enable authentication
+Date: Tue, 07 Apr 2015 09:44:22 +0000
+Message-ID: <7232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7229#issuecomment-90484543
-X-GitHub-Login: rzetterberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7232
+X-GitHub-Login: christianlask
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, I see!
-
-In the future, should I open tickets for problems encountered in master? Or should I refrain from doing so, since some things can be work in progress?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7232
+base-commit: 20e8e71c9612b1434de55f1ff4b6ea8eb8675aad
