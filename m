@@ -1,47 +1,30 @@
 From: "Spencer Whitt" <sw@swhitt.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] imlib2: fix Darwin build
-Date: Tue, 07 Apr 2015 22:40:23 +0000
-Message-ID: <7251.patch.52f619ae1fd5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] feh: enable build on Darwin
+Date: Tue, 07 Apr 2015 22:40:24 +0000
+Message-ID: <7251.patch.ce1e7cccb6c1@nixpkgs.nixlore.dev>
 In-Reply-To: <7251@nixpkgs.nixlore.dev>
 References: <7251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7251/commits/52f619ae1fd56e98f910f52cdd0a63a6a2cfe640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7251/commits/ce1e7cccb6c11a6d0b2f5afdb6e8aacd3916191e
 X-GitHub-Login: spwhitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/imlib2/default.nix | 18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
+ pkgs/applications/graphics/feh/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/imlib2/default.nix b/pkgs/development/libraries/imlib2/default.nix
-index 53f978551cdd..50703f907d34 100644
---- a/pkgs/development/libraries/imlib2/default.nix
-+++ b/pkgs/development/libraries/imlib2/default.nix
-@@ -21,7 +21,23 @@ stdenv.mkDerivation rec {
-       --replace "@my_libs@" ""
-   '';
- 
-+  # Do not build amd64 assembly code on Darwin, because it fails to compile
-+  # with unknow directive errors
-+  configureFlags = if stdenv.isDarwin then [ "--enable-amd64=no" ] else null;
-+
-   meta = {
--    hydraPlatforms = stdenv.lib.platforms.linux;
-+    description = "Image manipulation library";
-+
-+    longDescription = ''
-+      This is the Imlib 2 library - a library that does image file loading and
-+      saving as well as rendering, manipulation, arbitrary polygon support, etc.
-+      It does ALL of these operations FAST. Imlib2 also tries to be highly
-+      intelligent about doing them, so writing naive programs can be done
-+      easily, without sacrificing speed.
-+    '';
-+
-+    license = stdenv.lib.licenses.free;
-+    platforms = stdenv.lib.platforms.unix;
-+    maintainers = with stdenv.lib.maintainers; [ spwhitt ];
+diff --git a/pkgs/applications/graphics/feh/default.nix b/pkgs/applications/graphics/feh/default.nix
+index bd77446b1ecb..5b6d745f0e98 100644
+--- a/pkgs/applications/graphics/feh/default.nix
++++ b/pkgs/applications/graphics/feh/default.nix
+@@ -25,6 +25,6 @@ stdenv.mkDerivation rec {
+     homepage = https://derf.homelinux.org/projects/feh/;
+     license = stdenv.lib.licenses.mit;
+     maintainers = with stdenv.lib.maintainers; [viric];
+-    platforms = with stdenv.lib.platforms; linux;
++    platforms = with stdenv.lib.platforms; unix;
    };
  }
