@@ -1,17 +1,15 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "desiderius" <desiderius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hakyll: fix on GHC 7.10
-Date: Tue, 07 Apr 2015 14:33:02 +0000
-Message-ID: <7169.c90586305@nixpkgs.nixlore.dev>
-In-Reply-To: <7169@nixpkgs.nixlore.dev>
-References: <7169@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python-packages: update translationstring 1.1 to 1.3
+Date: Tue, 07 Apr 2015 14:53:19 +0000
+Message-ID: <7241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7169#issuecomment-90586305
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7241
+X-GitHub-Login: desiderius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you please rebase this patch relative to master?
-
-@peti: Done.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7241
+base-commit: 066d6146fc4d84848095b2633d4a82330c271121
