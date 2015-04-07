@@ -1,15 +1,15 @@
-From: "itcowed" <itcowed@users.noreply.github.com>
+From: "4e6" <4e6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim-plugins: update youcompleteme to build with latest llvmPackages
-Date: Tue, 07 Apr 2015 16:02:36 +0000
-Message-ID: <7217.c90621611@nixpkgs.nixlore.dev>
-In-Reply-To: <7217@nixpkgs.nixlore.dev>
-References: <7217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-utils: http-based fetchgit url
+Date: Tue, 07 Apr 2015 16:04:10 +0000
+Message-ID: <7206.c90622182@nixpkgs.nixlore.dev>
+In-Reply-To: <7206@nixpkgs.nixlore.dev>
+References: <7206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7217#issuecomment-90621611
-X-GitHub-Login: itcowed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7206#issuecomment-90622182
+X-GitHub-Login: 4e6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ok so with a fresh head today i looked at things again, i've rebased on master and still get the same error from travis. i found this travvis issue (https://github.com/travis-ci/travis-ci/issues/1972) which discusses g++ ooming the build due to template expansion. i'll try to build the files locally and see how much memory g++ is using, but it looks like we're not in a good place if that's the issue and maybe if others could be kind enough to confirm this builds for them we could merge it? as it were this was failing for me anyway and maybe that failure slipped through because ppl were already ignoring this build failure :P
+First, I wasn't able to reproduce the problem locally with `nix-build -A mkvtoolnix` in this branch. Second, there seems to be a similar issue in #7217, Travis build fails with the same error.
