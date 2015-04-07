@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php: Update to 5.4.39
-Date: Tue, 07 Apr 2015 10:38:05 +0000
-Message-ID: <7187.merged.1428403085@nixpkgs.nixlore.dev>
-In-Reply-To: <7187@nixpkgs.nixlore.dev>
-References: <7187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Wine: add several dependencies
+Date: Tue, 07 Apr 2015 10:43:20 +0000
+Message-ID: <7234.c90503868@nixpkgs.nixlore.dev>
+In-Reply-To: <7234@nixpkgs.nixlore.dev>
+References: <7234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7187
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7234#issuecomment-90503868
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2b5fc4fd7390436a4dc3e12518c0e28480e79bbe.
+BTW, it looks like in `overrideDerivations` `nativeBuildInputs` and `buildInputs` roles are reversed (see `wineStaging` derivation). Strange! Any ideas, anyone?
