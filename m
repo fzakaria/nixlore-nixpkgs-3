@@ -1,37 +1,21 @@
-From: "_1126" <mail@elfsechsundzwanzig.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] isync: adds cyrus_sasl to (re)enable authentication
-Date: Tue, 07 Apr 2015 09:44:23 +0000
-Message-ID: <7232.patch.8b7ef380e54f@nixpkgs.nixlore.dev>
-In-Reply-To: <7232@nixpkgs.nixlore.dev>
-References: <7232@nixpkgs.nixlore.dev>
+Subject: Re: cairo: Build fails due to hash mismatch of fix-racket.diff (nixos master)
+Date: Tue, 07 Apr 2015 09:45:17 +0000
+Message-ID: <7229.c90489217@nixpkgs.nixlore.dev>
+In-Reply-To: <7229@nixpkgs.nixlore.dev>
+References: <7229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7232/commits/8b7ef380e54f75038df26cf9b382a6af70ae4a8a
-X-GitHub-Login: christianlask
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7229#issuecomment-90489217
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/isync/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+No, this was fine. You could hardly know I was updating cairo (the work wasn't in the main repo, and maybe not even on my github account), and I also didn't know there was a problem with the patch.  
 
-diff --git a/pkgs/tools/networking/isync/default.nix b/pkgs/tools/networking/isync/default.nix
-index d5695709a3cd..47efe53c0a97 100644
---- a/pkgs/tools/networking/isync/default.nix
-+++ b/pkgs/tools/networking/isync/default.nix
-@@ -1,4 +1,4 @@
--{ fetchurl, stdenv, openssl, pkgconfig, db }:
-+{ fetchurl, stdenv, openssl, pkgconfig, db, cyrus_sasl }:
- 
- stdenv.mkDerivation rec {
-   name = "isync-1.2.0";
-@@ -8,7 +8,7 @@ stdenv.mkDerivation rec {
-     sha256 = "0n8fwvv88h7ps7qs122kgh1yx5308765fiwqav5h7m272vg7hf43";
-   };
- 
--  buildInputs = [ openssl pkgconfig db ];
-+  buildInputs = [ openssl pkgconfig db cyrus_sasl ];
- 
-   meta = {
-     homepage = http://isync.sourceforge.net/;
+As an alternative workaround, you might want to pick the updating patch 4247ab207.
+
+```
+curl https://github.com/NixOS/nixpkgs/commit/4247ab2076236.patch | git am
+```
