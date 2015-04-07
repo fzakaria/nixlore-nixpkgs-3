@@ -1,23 +1,17 @@
-From: "nmikhailov" <nmikhailov@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] i3: 4.9.1 -> 4.10.1
-Date: Tue, 07 Apr 2015 09:26:11 +0000
-Message-ID: <7194.c90481197@nixpkgs.nixlore.dev>
-In-Reply-To: <7194@nixpkgs.nixlore.dev>
-References: <7194@nixpkgs.nixlore.dev>
+Subject: Re: cairo: Build fails due to hash mismatch of fix-racket.diff (nixos master)
+Date: Tue, 07 Apr 2015 09:30:07 +0000
+Message-ID: <7229.c90482497@nixpkgs.nixlore.dev>
+In-Reply-To: <7229@nixpkgs.nixlore.dev>
+References: <7229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7194#issuecomment-90481197
-X-GitHub-Login: nmikhailov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7229#issuecomment-90482497
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, probably xephyr crashes. I will look in to that as soon as I will
-have some time.
-On Apr 7, 2015 3:24 PM, "Domen Kožar" notifications@github.com wrote:
+That thing isn't weird, as the used `fetchpatch` function strips unimportant stuff from the patch to improve determinism, because some parts tend to change due to (c)git updates, etc.
 
-> @nslqqq https://github.com/nslqqq apparently tests fail to build.
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/pull/7194#issuecomment-90480600.
+I was in the process of testing a release of cairo including the patch inside, and I expect to push it to staging this week with other changes. In the meantime, you can work around it in any way you like: specify the hash it gives, drop the patch (as it's probably only significant for racket), ...
