@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add sikulix
-Date: Sat, 04 Apr 2015 20:52:44 +0000
-Message-ID: <6463.c89663747@nixpkgs.nixlore.dev>
-In-Reply-To: <6463@nixpkgs.nixlore.dev>
-References: <6463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: Don't fail if the default value of an option for the manual cannot be evaluated.
+Date: Tue, 07 Apr 2015 10:36:07 +0000
+Message-ID: <6218.c90502762@nixpkgs.nixlore.dev>
+In-Reply-To: <6218@nixpkgs.nixlore.dev>
+References: <6218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6463#issuecomment-89663747
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6218#issuecomment-90502762
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, versioned builds!
+cc @edolstra
