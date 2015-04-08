@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor: fix for Darwin
-Date: Wed, 08 Apr 2015 10:17:14 +0000
-Message-ID: <7258.merged.1428488234@nixpkgs.nixlore.dev>
-In-Reply-To: <7258@nixpkgs.nixlore.dev>
-References: <7258@nixpkgs.nixlore.dev>
+Subject: Re: Failing VM Installer Tests
+Date: Wed, 08 Apr 2015 10:19:48 +0000
+Message-ID: <7252.c90872053@nixpkgs.nixlore.dev>
+In-Reply-To: <7252@nixpkgs.nixlore.dev>
+References: <7252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7258
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7252#issuecomment-90872053
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e079614ab3974c4212babdfc5a8be88ae459647.
+Can't we remove the default altogether? I don't think it's needed, since `nixos/lib/eval-config.nix` always passes a system value.
