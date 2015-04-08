@@ -1,15 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Phreedom" <Phreedom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING.md: initial
-Date: Wed, 08 Apr 2015 09:38:09 +0000
-Message-ID: <7237.c90862525@nixpkgs.nixlore.dev>
-In-Reply-To: <7237@nixpkgs.nixlore.dev>
-References: <7237@nixpkgs.nixlore.dev>
+Subject: Re: RFC: Harden(ed) NixOS
+Date: Wed, 08 Apr 2015 09:38:55 +0000
+Message-ID: <7220.c90862817@nixpkgs.nixlore.dev>
+In-Reply-To: <7220@nixpkgs.nixlore.dev>
+References: <7220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7237#issuecomment-90862525
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7220#issuecomment-90862817
+X-GitHub-Login: Phreedom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree it's better to have such info in a single place. Maybe make the file very short, or even have it only contain a link to some other place? It would be nicer if we could make github present a link directly to e.g. http://nixos.org/nixos/community.html, but I don't see such an option.
+On Tuesday, April 07, 2015 14:10:20 Austin Seipp wrote:
+
+> Some thoughts: Yes, I fully envision this will be controllable via a flag
+> for `mkDerivation` to opt out of hardening, because there are legitimate
+> cases where it's worth it.
+> +1 for this. Implementing flags is a prequisite to finding out what the default 
+> flag values should be and what packages are "special".
