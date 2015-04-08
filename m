@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: better support for customization of CXXFLAGS and debugging
-Date: Wed, 08 Apr 2015 22:47:49 +0000
-Message-ID: <6033.c91058565@nixpkgs.nixlore.dev>
-In-Reply-To: <6033@nixpkgs.nixlore.dev>
-References: <6033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Attempt at upgrading to redshift 1.10.
+Date: Wed, 08 Apr 2015 23:50:49 +0000
+Message-ID: <6008.c91070823@nixpkgs.nixlore.dev>
+In-Reply-To: <6008@nixpkgs.nixlore.dev>
+References: <6008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6033#issuecomment-91058565
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6008#issuecomment-91070823
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Issue solved?
+Superseeded by #6997
