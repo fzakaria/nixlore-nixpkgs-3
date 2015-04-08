@@ -1,19 +1,15 @@
-From: "desiderius" <desiderius@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python-packages: update translationstring 1.1 to 1.3
-Date: Wed, 08 Apr 2015 09:25:52 +0000
-Message-ID: <7241.c90859461@nixpkgs.nixlore.dev>
-In-Reply-To: <7241@nixpkgs.nixlore.dev>
-References: <7241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg: refactor, ffmpeg -> ffmpeg-full & add ffmpeg (minimal)
+Date: Wed, 08 Apr 2015 09:27:53 +0000
+Message-ID: <7160.c90859734@nixpkgs.nixlore.dev>
+In-Reply-To: <7160@nixpkgs.nixlore.dev>
+References: <7160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7241#issuecomment-90859461
-X-GitHub-Login: desiderius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7160#issuecomment-90859734
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The failures in tests is due to a different behavior between CPython and PyPy.
-
-An issue is open on Bitbucket
-
-https://bitbucket.org/zzzeek/mako/issue/238/2-tests-failed-on-pypy-24-25
+:-) in the meantime I checked it doesn't pull Qt (not even in build-time closure). Jack seems rather small in comparison to many other dependencies. IMO much more will be gained by #7117 techniques which should mainly get rid of development stuff (e.g. now we have libtool in closure and many others).
