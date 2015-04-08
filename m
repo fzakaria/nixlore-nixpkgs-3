@@ -1,15 +1,20 @@
-From: "spwhitt" <spwhitt@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP][DARWIN] libgsm: 1.0.13 -> 1.0.14 & improve cross platform support
-Date: Wed, 08 Apr 2015 03:05:51 +0000
-Message-ID: <7254.c90791074@nixpkgs.nixlore.dev>
-In-Reply-To: <7254@nixpkgs.nixlore.dev>
-References: <7254@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Primecoin (0.8.6): New Package
+Date: Wed, 08 Apr 2015 04:02:36 +0000
+Message-ID: <7255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7254#issuecomment-90791074
-X-GitHub-Login: spwhitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7255
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only the install name comment really matters, the rest is cosmetic. With the install name fix it seems to work for me. I'll test again after the update.
+Primecoin is an altcoin which uses prime-searching as its proof-of-work.
+It is the first energy-multiuse altcoin - normally, the proof-of-work algorithms
+in altcoins are useful only for the coin itself, but the Primecoin algorithm
+is very useful to mathematical research..
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7255
+base-commit: bee0ccd1f53ca69a6f433c0b49927c7e86041179
