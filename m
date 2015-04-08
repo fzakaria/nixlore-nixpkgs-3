@@ -1,15 +1,17 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "KaiSforza" <KaiSforza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Qt: build with -pipe for some amount of parallelism
-Date: Wed, 08 Apr 2015 20:02:45 +0000
-Message-ID: <7277.c91019689@nixpkgs.nixlore.dev>
-In-Reply-To: <7277@nixpkgs.nixlore.dev>
-References: <7277@nixpkgs.nixlore.dev>
+Subject: Re: Infinite recursion due to `lib/modules.nix` changes
+Date: Wed, 08 Apr 2015 20:14:47 +0000
+Message-ID: <7250.c91022983@nixpkgs.nixlore.dev>
+In-Reply-To: <7250@nixpkgs.nixlore.dev>
+References: <7250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7277#issuecomment-91019689
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7250#issuecomment-91022983
+X-GitHub-Login: KaiSforza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you make this PR against staging, please? Rebuilding Qt is a mass-rebuild.
+I have checked that this works in a VM that is not using the amazon linux configurations. Looks like that will need to be updated before this stuff will build.
+
+Moving things, removing the modulePath parts and changing some other stuff gets it to work just fine. Closing this.
