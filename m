@@ -1,15 +1,25 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-imerge: new package
-Date: Wed, 08 Apr 2015 13:53:39 +0000
-Message-ID: <7226.c90923652@nixpkgs.nixlore.dev>
-In-Reply-To: <7226@nixpkgs.nixlore.dev>
-References: <7226@nixpkgs.nixlore.dev>
+Subject: Re: Ruby Bundix does not build on HEAD (maybe non-deterministic build?)
+Date: Wed, 08 Apr 2015 14:02:43 +0000
+Message-ID: <7171.c90926059@nixpkgs.nixlore.dev>
+In-Reply-To: <7171@nixpkgs.nixlore.dev>
+References: <7171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7226#issuecomment-90923652
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7171#issuecomment-90926059
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jwiegley, why did you merge this patch even though there was an outstanding change request from @domenkozar?
+My installation command was wrong. I had
+
+```
+nix-shell -I . -p bundix --pure
+```
+
+when I should have had
+
+```
+nix-shell -I nixpkgs=. -p bundix --pure
+```
