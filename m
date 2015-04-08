@@ -1,17 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "couchemar" <couchemar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Don't build happy or alex with GHCJS
-Date: Wed, 08 Apr 2015 14:26:51 +0000
-Message-ID: <7264.c90932287@nixpkgs.nixlore.dev>
-In-Reply-To: <7264@nixpkgs.nixlore.dev>
-References: <7264@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] erlang/R17 update to 17.5
+Date: Wed, 08 Apr 2015 14:27:36 +0000
+Message-ID: <7267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7264#issuecomment-90932287
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7267
+X-GitHub-Login: couchemar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe `configuration-ghcjs.nix` should re-define attributes like `happy` and `alex` to refer to those from the GHC 7.10.1 package set?
-
-Cc: @cstrahan
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7267
+base-commit: c50d47858f1f1fe99ba0d3e165f78783fcd92a76
