@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg: refactor, ffmpeg -> ffmpeg-full & add ffmpeg (minimal)
-Date: Wed, 08 Apr 2015 09:27:53 +0000
-Message-ID: <7160.c90859734@nixpkgs.nixlore.dev>
-In-Reply-To: <7160@nixpkgs.nixlore.dev>
-References: <7160@nixpkgs.nixlore.dev>
+Subject: Re: Failing VM Installer Tests
+Date: Wed, 08 Apr 2015 09:30:24 +0000
+Message-ID: <7252.c90860527@nixpkgs.nixlore.dev>
+In-Reply-To: <7252@nixpkgs.nixlore.dev>
+References: <7252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7160#issuecomment-90859734
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7252#issuecomment-90860527
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:-) in the meantime I checked it doesn't pull Qt (not even in build-time closure). Jack seems rather small in comparison to many other dependencies. IMO much more will be gained by #7117 techniques which should mainly get rid of development stuff (e.g. now we have libtool in closure and many others).
+ok, so the problem is that we have a default value which is different in function of the architecture that we are targeting.
+
+So, I guess the simple solution is to move the `default = builtins.currentSystem;` to the config part as a `mkOptionDefault builtins.currentSystem`.  Still note that both might still differ if we do not remove the hashes of packages when generating the documentation.
+
+Update: mkDefault -> mkOptionDefault
