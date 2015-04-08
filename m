@@ -1,15 +1,17 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Building gfortran fails on darwin
-Date: Wed, 08 Apr 2015 21:14:38 +0000
-Message-ID: <7261.c91039089@nixpkgs.nixlore.dev>
-In-Reply-To: <7261@nixpkgs.nixlore.dev>
-References: <7261@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fix NixOS manual builds
+Date: Wed, 08 Apr 2015 21:17:42 +0000
+Message-ID: <7278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7261#issuecomment-91039089
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7278
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't remember specifics, but I doubt the solution relies on special PD features. Someone could probably port it over. If you decide to tackle this, please just carry over the exact patches from PD to minimize merge pain and whittle down the diff between PD and master!
+This should fix the issue #7252.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7278
+base-commit: 458c8381e03bfbd8970699a67ee4a77be587a1e1
