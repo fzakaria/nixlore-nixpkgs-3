@@ -1,15 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "spwhitt" <spwhitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Staging] Binutils 2.23.1 -> 2.25 breaks ld
-Date: Wed, 08 Apr 2015 19:04:30 +0000
-Message-ID: <7274.c91005908@nixpkgs.nixlore.dev>
-In-Reply-To: <7274@nixpkgs.nixlore.dev>
-References: <7274@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git-imerge: new package
+Date: Wed, 08 Apr 2015 19:10:54 +0000
+Message-ID: <7276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7274#issuecomment-91005908
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7276
+X-GitHub-Login: spwhitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should revert the `binutils` update from `staging` until that issue has been fixed. `staging` is supposed to be used for tested code only so that we can merge it at any time we want to. With the `binutils` update in place, we cannot do that.
+@jwiegley
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7276
+base-commit: 066d6146fc4d84848095b2633d4a82330c271121
