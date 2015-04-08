@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Migrate Agda infrastructure
-Date: Wed, 08 Apr 2015 12:10:19 +0000
-Message-ID: <7172.c90894036@nixpkgs.nixlore.dev>
-In-Reply-To: <7172@nixpkgs.nixlore.dev>
-References: <7172@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] window-managers: add missing import ratpoison
+Date: Wed, 08 Apr 2015 12:20:35 +0000
+Message-ID: <7265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7172#issuecomment-90894036
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7265
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti, I cannot find `cabal2nix` patch which adds older dependencies.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7265
+base-commit: 3e079614ab3974c4212babdfc5a8be88ae459647
