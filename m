@@ -1,15 +1,16 @@
-From: "KaiSforza" <KaiSforza@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Infinite recursion due to `lib/modules.nix` changes
-Date: Wed, 08 Apr 2015 18:17:27 +0000
-Message-ID: <7250.c90993611@nixpkgs.nixlore.dev>
-In-Reply-To: <7250@nixpkgs.nixlore.dev>
-References: <7250@nixpkgs.nixlore.dev>
+Subject: [Staging] Binutils 2.23.1 -> 2.25 breaks ld
+Date: Wed, 08 Apr 2015 18:29:50 +0000
+Message-ID: <7274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7250#issuecomment-90993611
-X-GitHub-Login: KaiSforza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7274
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had not really seen that. Will test and see what happens. It seems like it has to do with the amazon ec2 configurations that are included. I'll be looking around there for a bit now.
+Some binaries are not being linked correctly after the version bump of binutils in the staging branch. An example is building samba which builds fine if you revert the binutils bump but does not link fine with the current binutils 2.25.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/7274
