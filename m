@@ -1,98 +1,61 @@
-From: "Ryan Scheel (Havvy)" <ryan.havvy@gmail.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Remove nightly derivations for iojs
-Date: Thu, 09 Apr 2015 17:59:59 +0000
-Message-ID: <7295.patch.2d0e753dc7f1@nixpkgs.nixlore.dev>
-In-Reply-To: <7295@nixpkgs.nixlore.dev>
-References: <7295@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update mediainfo{-gui} and dependencies
+Date: Thu, 09 Apr 2015 18:04:25 +0000
+Message-ID: <7296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7295/commits/2d0e753dc7f193f6016277ddad509d97f831d64e
-X-GitHub-Login: Havvy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7296
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/iojs/default.nix | 12 ++++--------
- pkgs/development/web/iojs/update-iojs | 16 ++++++----------
- pkgs/top-level/all-packages.nix       |  1 -
- 3 files changed, 10 insertions(+), 19 deletions(-)
+- mediainfo{-gui} 0.7.72 -> 0.7.73
+- libmediainfo    0.7.72 -> 0.7.73
+- libzen          0.4.30 -> 0.4.31
 
-diff --git a/pkgs/development/web/iojs/default.nix b/pkgs/development/web/iojs/default.nix
-index 45586c1e9bd7..fa9b680f2816 100644
---- a/pkgs/development/web/iojs/default.nix
-+++ b/pkgs/development/web/iojs/default.nix
-@@ -1,18 +1,14 @@
--{ stdenv, fetchurl, python, utillinux, openssl, http-parser, zlib, libuv, nightly ? false }:
-+{ stdenv, fetchurl, python, utillinux, openssl, http-parser, zlib, libuv }:
- 
- let
--  version = if nightly then "1.6.5-nightly20150409ff74931107" else "1.6.4";
-+  version = "1.6.4";
-   inherit (stdenv.lib) optional maintainers licenses platforms;
- in stdenv.mkDerivation {
-   name = "iojs-${version}";
- 
-   src = fetchurl {
--    url = if nightly
--          then "https://iojs.org/download/nightly/v${version}/iojs-v${version}.tar.gz"
--          else "https://iojs.org/dist/v${version}/iojs-v${version}.tar.gz";
--    sha256 = if nightly
--             then "04f7r4iv8p0jfylw4sxg3vsv14rbsi6n9hbqnwvdh6554yrm6d35"
--             else "1qzvf7g457dppzxn23wppjcm09vh1n6bhsvz5szhwgjvl0iv2pc7";
-+    url = "https://iojs.org/dist/v${version}/iojs-v${version}.tar.gz";
-+    sha256 = "1qzvf7g457dppzxn23wppjcm09vh1n6bhsvz5szhwgjvl0iv2pc7";
-   };
- 
-   prePatch = ''
-diff --git a/pkgs/development/web/iojs/update-iojs b/pkgs/development/web/iojs/update-iojs
-index 4e01ecfd63e0..837238f27c62 100755
---- a/pkgs/development/web/iojs/update-iojs
-+++ b/pkgs/development/web/iojs/update-iojs
-@@ -18,7 +18,7 @@ latest() {
- latest_log() {
-     echo "Getting latest $1 version from $2" >&2
-     version=$(latest "$2")
--    echo " -> $version" >&2
-+    echo "version -> $version" >&2
-     echo "$version"
- }
- 
-@@ -35,20 +35,16 @@ hash() {
- hash_log() {
-     echo "Finding hash for $1" >&2
-     value=$(hash "$1")
--    echo " -> $value" >&2
-+    echo "hash -> $value" >&2
-     echo "$value"
- }
- 
--stable=$(latest_log stable 'https://iojs.org/dist/')
--nightly=$(latest_log nightly 'https://iojs.org/download/nightly/')
-+stableVersion=$(latest_log stable 'https://iojs.org/dist/')
-+stableHash=$(hash_log "$(url iojs.src)")
- 
- sed -i \
--    "/version = if nightly/s/then.*/then \"$nightly\" else \"$stable\";/" \
-+    "/version = /s/\"[^\"]*\"/\"$stableVersion\"/" \
-     "$HERE/default.nix"
--
--stableHash=$(hash_log "$(url iojs.src)")
--nightlyHash=$(hash_log "$(url iojs-nightly.src)")
--
- sed -i \
--    "/sha256 = if nightly/{N;s/\"[^\"]*\"/\"$nightlyHash\"/;N;s/\"[^\"]*\";/\"$stableHash\";/}" \
-+    "/sha256 = /s/\"[^\"]*\"/\"$stableHash\"/" \
-     "$HERE/default.nix"
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d7ec3b8fcbf6..d6faea705947 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1813,7 +1813,6 @@ let
-   nodePackages = callPackage ./node-packages.nix { self = nodePackages; };
- 
-   iojs = callPackage ../development/web/iojs { libuv = libuvVersions.v1_4_0; };
--  iojs-nightly = callPackage ../development/web/iojs { libuv = libuvVersions.v1_4_0; nightly = true; };
- 
-   iojsPackages = callPackage ./node-packages.nix { self = iojsPackages; nodejs = iojs; };
- 
+From the mediainfo ChangeLog:
+
+```
+Version 0.7.73, 2015-04-09
+
++ BPG: basic support, thanks to Kurtnoise
++ CAF: basic support of Apple Core Audio Format, sponsored by FlavorSys
++ JPEG-2000: Display of profile (Rsiz)
++ JPEG-2000: detection of XYZ colorspace (based on D-Cinema profile)
++ FFV1 in MOV: more details (version...)
++ MOV/MPEG-4: handling of clcn (little endian nclc) Color parameter type
++ #P84, Matroska: Add TEXTST support to the MKV Parser, thanks to Kurtnoise
++ #P85, MPEG-TS: Add TEXTST support to the MPEG-PSI Parser, thanks to Kurtnoise
++ MediaInfoDLL interface: clean up, more debug features added
++ MediaInfoDLL interface: Giant threads lock removed
++ #F460, VC-3/DNxHD: detection of RGB 444 and other SMPTE ST 2019 (2014) new CIDs
++ VC-3/DNxHD: version number (HVN)
++ Clean aperture size is move from width/height to its own field
++ HEVC: tier
++ MXF: writing library and writing application fields are cleaned up
++ ProRes: support of 4444 profiles
++ CAP: detection of CAP files from Cheetah and Lambda
+x B886, XML and HTML outputs were broken
+x B902: EBU AspectRatio invalid in case of non classic numerator:denominator format
+x #B758, VC-3/DNxHD: wrong color space and subsampling in case of unknown CID, now empty if format version is not known
+x #B903, MXG: Incorrect timecode track used for AS-11 DPP MXF files
+x #B904, MXF: Handling repetition of Header Metadata in MXF files
+x MXF: AFD value was wrong (displaying the complete byte, but AFD is only 4 bits of this byte)
+x DTS: some streams in Little endian were not detected
+x MPEG-4: some files were having an incorrect frame count
+x AVC: Some SCTE 128 caption streams were displayed twice
+x BMP; accepting files with file size information set to -1
+x RF64: samplesCount was not always right
+x MOV: avoid wrong parsing in case of "colr" atom with "prof" color parameter type
+x DCP/IMF: ID has now the AM/PKL CPL order in order in all cases (not only when there is more than one CPL)
+x #B893, MXF: Crash with Panasonic P2 3.0 files
+x DPX: time information was with native ":" character
+x Images sequence: "Delay" field is filled from the number in the name of the first file
+x FLV: some files were not having the right duration
+x DPX: Cineon files were detected as DPX Version 1, version number was not corresponding to the real version
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7296
+base-commit: da158672bde9f76ce9ab81a7ba4c4b8a0835abbb
