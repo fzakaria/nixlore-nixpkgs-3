@@ -1,56 +1,57 @@
 From: "Spencer Whitt" <sw@swhitt.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/17] gstreamer 0.x: fix for Darwin
-Date: Thu, 09 Apr 2015 21:57:26 +0000
-Message-ID: <7299.patch.4318768a101b@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/17] gst-plugins-good 0.x: fix Darwin build
+Date: Thu, 09 Apr 2015 21:57:27 +0000
+Message-ID: <7299.patch.3001119d5326@nixpkgs.nixlore.dev>
 In-Reply-To: <7299@nixpkgs.nixlore.dev>
 References: <7299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7299/commits/4318768a101b01fa92d5b9f9b7f4249e99740f92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7299/commits/3001119d5326c6c4cea983546000b055c110bb75
 X-GitHub-Login: spwhitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../gstreamer/legacy/gstreamer/darwin.patch        | 14 ++++++++++++++
- .../gstreamer/legacy/gstreamer/default.nix         |  5 +++++
- 2 files changed, 19 insertions(+)
- create mode 100644 pkgs/development/libraries/gstreamer/legacy/gstreamer/darwin.patch
+ .../gstreamer/legacy/gst-plugins-good/default.nix      | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/legacy/gstreamer/darwin.patch b/pkgs/development/libraries/gstreamer/legacy/gstreamer/darwin.patch
-new file mode 100644
-index 000000000000..67dfc34434db
---- /dev/null
-+++ b/pkgs/development/libraries/gstreamer/legacy/gstreamer/darwin.patch
-@@ -0,0 +1,14 @@
-+diff --git a/gst/gstdatetime.c b/gst/gstdatetime.c
-+index 60f709f..cdc7e75 100644
-+--- a/gst/gstdatetime.c
-++++ b/gst/gstdatetime.c
-+@@ -21,8 +21,8 @@
-+ #include "config.h"
-+ #endif
-+ 
-+-#include "glib-compat-private.h"
-+ #include "gst_private.h"
-++#include "glib-compat-private.h"
-+ #include "gstdatetime.h"
-+ #include <glib.h>
-+ #include <math.h>
-diff --git a/pkgs/development/libraries/gstreamer/legacy/gstreamer/default.nix b/pkgs/development/libraries/gstreamer/legacy/gstreamer/default.nix
-index b608f891533b..07b846f35b42 100644
---- a/pkgs/development/libraries/gstreamer/legacy/gstreamer/default.nix
-+++ b/pkgs/development/libraries/gstreamer/legacy/gstreamer/default.nix
-@@ -16,6 +16,11 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/gstreamer/legacy/gst-plugins-good/default.nix b/pkgs/development/libraries/gstreamer/legacy/gst-plugins-good/default.nix
+index d4db4fa8de5c..1db7e4dbd550 100644
+--- a/pkgs/development/libraries/gstreamer/legacy/gst-plugins-good/default.nix
++++ b/pkgs/development/libraries/gstreamer/legacy/gst-plugins-good/default.nix
+@@ -1,7 +1,7 @@
+ { fetchurl, stdenv, pkgconfig, gst_plugins_base, aalib, cairo
+ , flac, libjpeg, zlib, speex, libpng, libdv, libcaca, libvpx
+ , libiec61883, libavc1394, taglib, pulseaudio, gdk_pixbuf, orc
+-, glib, gstreamer, bzip2, libsoup
++, glib, gstreamer, bzip2, libsoup, libintlOrEmpty
+ , # Whether to build no plugins that have external dependencies
+   # (except the PulseAudio plugin).
+   minimalDeps ? false
+@@ -23,11 +23,15 @@ stdenv.mkDerivation rec {
+   configureFlags = "--enable-experimental --disable-oss";
  
-   patchPhase = ''
-     sed -i -e 's/^   /\t/' docs/gst/Makefile.in docs/libs/Makefile.in docs/plugins/Makefile.in
-+  ''
-+  + stdenv.lib.optionalString stdenv.isDarwin ''
-+    # Applying this patch manually to avoid a rebuild on Linux. Feel free to refactor later
-+    # See https://trac.macports.org/ticket/40783 for explanation of patch
-+    patch -p1 < ${./darwin.patch}
-   '';
+   buildInputs =
+-    [ pkgconfig glib gstreamer gst_plugins_base pulseaudio ]
++    [ pkgconfig glib gstreamer gst_plugins_base ]
++    ++ stdenv.lib.optional stdenv.isLinux [ pulseaudio ]
++    ++ libintlOrEmpty
+     ++ stdenv.lib.optionals (!minimalDeps)
+       [ aalib libcaca cairo libdv flac libjpeg libpng speex
+         taglib bzip2 libvpx gdk_pixbuf orc libsoup ];
  
-   configureFlags = ''
++  NIX_LDFLAGS = if stdenv.isDarwin then "-lintl" else null;
++
+   enableParallelBuilding = true;
+ 
+   meta = {
+@@ -36,7 +40,7 @@ stdenv.mkDerivation rec {
+     description = "`Good' plug-ins for GStreamer";
+ 
+     maintainers = [stdenv.lib.maintainers.raskin];
+-    platforms = stdenv.lib.platforms.linux;
++    platforms = stdenv.lib.platforms.unix;
+ 
+     license = stdenv.lib.licenses.lgpl2Plus;
+   };
