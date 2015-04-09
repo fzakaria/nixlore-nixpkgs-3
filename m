@@ -1,16 +1,17 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "falsifian" <falsifian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redshift: update 1.9.1 -> 1.10-git-20150222
-Date: Thu, 09 Apr 2015 00:38:07 +0000
-Message-ID: <6997.c91078582@nixpkgs.nixlore.dev>
-In-Reply-To: <6997@nixpkgs.nixlore.dev>
-References: <6997@nixpkgs.nixlore.dev>
+Subject: Re: haskellngPackages.idris standard libraries are missing from the derivation
+Date: Thu, 09 Apr 2015 04:45:41 +0000
+Message-ID: <7014.c91114302@nixpkgs.nixlore.dev>
+In-Reply-To: <7014@nixpkgs.nixlore.dev>
+References: <7014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6997#issuecomment-91078582
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7014#issuecomment-91114302
+X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vandenoever  My fault. Have the same now (I think I've tested old `redshift` :open_mouth:).
-@oxij can you fix this? And create new PR, because this one is closed.
+Their [https://github.com/idris-lang/Idris-dev/blob/master/Setup.hs](Setup.hs) seems to have generalized code intended to handle both `cabal install` and `cabal copy`.
+
+Attempting to ping @david-christiansen (random contributor to Idris's Setup.hs, but GitHub isn't auto-completing it) --- nix-specific stuff aside, does this problem of libraries not being copied over look familiar?
