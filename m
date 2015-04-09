@@ -1,53 +1,45 @@
 From: "Spencer Whitt" <sw@swhitt.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/17] gst-plugins-good 0.x: fix Darwin build
-Date: Thu, 09 Apr 2015 21:57:27 +0000
-Message-ID: <7299.patch.3001119d5326@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/17] gst-plugins-ugly 0.x: fix Darwin build
+Date: Thu, 09 Apr 2015 21:57:28 +0000
+Message-ID: <7299.patch.b2589bb0ba13@nixpkgs.nixlore.dev>
 In-Reply-To: <7299@nixpkgs.nixlore.dev>
 References: <7299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7299/commits/3001119d5326c6c4cea983546000b055c110bb75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7299/commits/b2589bb0ba1308d1b664eac2046943142bcfd449
 X-GitHub-Login: spwhitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../gstreamer/legacy/gst-plugins-good/default.nix      | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ .../gstreamer/legacy/gst-plugins-ugly/default.nix         | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/legacy/gst-plugins-good/default.nix b/pkgs/development/libraries/gstreamer/legacy/gst-plugins-good/default.nix
-index d4db4fa8de5c..1db7e4dbd550 100644
---- a/pkgs/development/libraries/gstreamer/legacy/gst-plugins-good/default.nix
-+++ b/pkgs/development/libraries/gstreamer/legacy/gst-plugins-good/default.nix
-@@ -1,7 +1,7 @@
- { fetchurl, stdenv, pkgconfig, gst_plugins_base, aalib, cairo
- , flac, libjpeg, zlib, speex, libpng, libdv, libcaca, libvpx
- , libiec61883, libavc1394, taglib, pulseaudio, gdk_pixbuf, orc
--, glib, gstreamer, bzip2, libsoup
-+, glib, gstreamer, bzip2, libsoup, libintlOrEmpty
- , # Whether to build no plugins that have external dependencies
-   # (except the PulseAudio plugin).
-   minimalDeps ? false
-@@ -23,11 +23,15 @@ stdenv.mkDerivation rec {
-   configureFlags = "--enable-experimental --disable-oss";
+diff --git a/pkgs/development/libraries/gstreamer/legacy/gst-plugins-ugly/default.nix b/pkgs/development/libraries/gstreamer/legacy/gst-plugins-ugly/default.nix
+index e4411fcefbbd..99ac5a5ec541 100644
+--- a/pkgs/development/libraries/gstreamer/legacy/gst-plugins-ugly/default.nix
++++ b/pkgs/development/libraries/gstreamer/legacy/gst-plugins-ugly/default.nix
+@@ -1,5 +1,5 @@
+ { fetchurl, stdenv, pkgconfig, glib, gstreamer, gst_plugins_base
+-, libmad, libdvdread, libmpeg2, libcdio, a52dec, x264, orc }:
++, libmad, libdvdread, libmpeg2, libcdio, a52dec, x264, orc, libintlOrEmpty }:
+ 
+ stdenv.mkDerivation rec {
+   name = "gst-plugins-ugly-0.10.19";
+@@ -13,7 +13,9 @@ stdenv.mkDerivation rec {
+   };
  
    buildInputs =
--    [ pkgconfig glib gstreamer gst_plugins_base pulseaudio ]
-+    [ pkgconfig glib gstreamer gst_plugins_base ]
-+    ++ stdenv.lib.optional stdenv.isLinux [ pulseaudio ]
-+    ++ libintlOrEmpty
-     ++ stdenv.lib.optionals (!minimalDeps)
-       [ aalib libcaca cairo libdv flac libjpeg libpng speex
-         taglib bzip2 libvpx gdk_pixbuf orc libsoup ];
- 
-+  NIX_LDFLAGS = if stdenv.isDarwin then "-lintl" else null;
+-    [ pkgconfig glib gstreamer gst_plugins_base libmad libdvdread a52dec x264 orc ];
++    [ pkgconfig glib gstreamer gst_plugins_base libmad libdvdread a52dec x264 orc ] ++ libintlOrEmpty;
 +
++  NIX_LDFLAGS = if stdenv.isDarwin then "-lintl" else null;
+ 
    enableParallelBuilding = true;
  
-   meta = {
-@@ -36,7 +40,7 @@ stdenv.mkDerivation rec {
-     description = "`Good' plug-ins for GStreamer";
+@@ -23,7 +25,7 @@ stdenv.mkDerivation rec {
+     description = "‘Ugly’ (potentially patent-encumbered) plug-ins for GStreamer";
  
      maintainers = [stdenv.lib.maintainers.raskin];
 -    platforms = stdenv.lib.platforms.linux;
