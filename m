@@ -1,38 +1,33 @@
 From: "Spencer Whitt" <sw@swhitt.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/17] libiec61883: Set platforms and update license
-Date: Thu, 09 Apr 2015 21:06:58 +0000
-Message-ID: <7298.patch.e7e55cdf9c0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/17] libvdpau: Build shared libraries on Darwin
+Date: Thu, 09 Apr 2015 21:06:59 +0000
+Message-ID: <7298.patch.1cb13195de80@nixpkgs.nixlore.dev>
 In-Reply-To: <7298@nixpkgs.nixlore.dev>
 References: <7298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7298/commits/e7e55cdf9c0faae6aa1c3a08908b50498a2dc3da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7298/commits/1cb13195de807ef3f9812f05b4b0f65b0e70bc16
 X-GitHub-Login: spwhitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Not sure why this flag was breaking shared libraries, but it no longer
+seems to be necessary regardless.
 ---
- pkgs/development/libraries/libiec61883/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/libvdpau/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libiec61883/default.nix b/pkgs/development/libraries/libiec61883/default.nix
-index d13376042603..979561c8194a 100644
---- a/pkgs/development/libraries/libiec61883/default.nix
-+++ b/pkgs/development/libraries/libiec61883/default.nix
-@@ -11,11 +11,12 @@ stdenv.mkDerivation rec {
-   };
+diff --git a/pkgs/development/libraries/libvdpau/default.nix b/pkgs/development/libraries/libvdpau/default.nix
+index 4da60397444f..a6da96dc863e 100644
+--- a/pkgs/development/libraries/libvdpau/default.nix
++++ b/pkgs/development/libraries/libvdpau/default.nix
+@@ -12,8 +12,6 @@ stdenv.mkDerivation rec {
  
-   buildInputs = [ pkgconfig ];
--  
-+
-   propagatedBuildInputs = [ libraw1394 ];
+   propagatedBuildInputs = [ xorg.libX11 ];
  
--  meta = { 
-+  meta = with stdenv.lib; {
-     homepage = http://www.linux1394.org;
--    license = "LGPL";
-+    license = licenses.lgpl21;
-+    platforms = platforms.linux;
-   };
- }
+-  configureFlags = stdenv.lib.optional stdenv.isDarwin "--build=x86_64";
+-
+   meta = with stdenv.lib; {
+     homepage = http://people.freedesktop.org/~aplattner/vdpau/;
+     description = "Library to use the Video Decode and Presentation API for Unix (VDPAU)";
