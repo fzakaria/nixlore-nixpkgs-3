@@ -1,21 +1,22 @@
-From: "devhell" <devhell@users.noreply.github.com>
+From: "devhell" <^@regexmail.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Update mediainfo{-gui} and dependencies
-Date: Thu, 09 Apr 2015 18:04:25 +0000
-Message-ID: <7296@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Update mediainfo{-gui} and dependencies
+Date: Thu, 09 Apr 2015 18:04:26 +0000
+Message-ID: <7296.patch.4c9d7ccbe75f@nixpkgs.nixlore.dev>
+In-Reply-To: <7296@nixpkgs.nixlore.dev>
+References: <7296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7296/commits/4c9d7ccbe75fc38330915b89936a2860afb750b1
 X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- mediainfo{-gui} 0.7.72 -> 0.7.73
-- libmediainfo    0.7.72 -> 0.7.73
-- libzen          0.4.30 -> 0.4.31
+* mediainfo{-gui} 0.7.72 -> 0.7.73
+* libmediainfo    0.7.72 -> 0.7.73
+* libzen          0.4.30 -> 0.4.31
 
 From the mediainfo ChangeLog:
-
 ```
 Version 0.7.73, 2015-04-09
 
@@ -55,7 +56,83 @@ x Images sequence: "Delay" field is filled from the number in the name of the fi
 x FLV: some files were not having the right duration
 x DPX: Cineon files were detected as DPX Version 1, version number was not corresponding to the real version
 ```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/7296
-base-commit: da158672bde9f76ce9ab81a7ba4c4b8a0835abbb
+ pkgs/applications/misc/mediainfo-gui/default.nix    | 4 ++--
+ pkgs/applications/misc/mediainfo/default.nix        | 4 ++--
+ pkgs/development/libraries/libmediainfo/default.nix | 4 ++--
+ pkgs/development/libraries/libzen/default.nix       | 4 ++--
+ 4 files changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/misc/mediainfo-gui/default.nix b/pkgs/applications/misc/mediainfo-gui/default.nix
+index a1ed7b252a2d..ac128b2460ed 100644
+--- a/pkgs/applications/misc/mediainfo-gui/default.nix
++++ b/pkgs/applications/misc/mediainfo-gui/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, automake, autoconf, libtool, pkgconfig, libzen, libmediainfo, wxGTK, desktop_file_utils, libSM, imagemagick }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.7.72";
++  version = "0.7.73";
+   name = "mediainfo-gui-${version}";
+   src = fetchurl {
+     url = "http://mediaarea.net/download/source/mediainfo/${version}/mediainfo_${version}.tar.bz2";
+-    sha256 = "04sqm2cziqvnghbla89f83vy46bmsfcvlq7f4m4kfcs24bjzfwr1";
++    sha256 = "14mbiy1xhj4nlp7hnfqvi518xn1f718b2vbl8xkjqr2sqjdf5jm7";
+   };
+ 
+   buildInputs = [ automake autoconf libtool pkgconfig libzen libmediainfo wxGTK desktop_file_utils libSM imagemagick ];
+diff --git a/pkgs/applications/misc/mediainfo/default.nix b/pkgs/applications/misc/mediainfo/default.nix
+index de83cf22e047..ce2875656b6b 100644
+--- a/pkgs/applications/misc/mediainfo/default.nix
++++ b/pkgs/applications/misc/mediainfo/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, automake, autoconf, libtool, pkgconfig, libzen, libmediainfo, zlib }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.7.72";
++  version = "0.7.73";
+   name = "mediainfo-${version}";
+   src = fetchurl {
+     url = "http://mediaarea.net/download/source/mediainfo/${version}/mediainfo_${version}.tar.bz2";
+-    sha256 = "04sqm2cziqvnghbla89f83vy46bmsfcvlq7f4m4kfcs24bjzfwr1";
++    sha256 = "14mbiy1xhj4nlp7hnfqvi518xn1f718b2vbl8xkjqr2sqjdf5jm7";
+   };
+ 
+   buildInputs = [ automake autoconf libtool pkgconfig libzen libmediainfo zlib ];
+diff --git a/pkgs/development/libraries/libmediainfo/default.nix b/pkgs/development/libraries/libmediainfo/default.nix
+index 100f91d966ff..54862e0482bf 100644
+--- a/pkgs/development/libraries/libmediainfo/default.nix
++++ b/pkgs/development/libraries/libmediainfo/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, automake, autoconf, libtool, pkgconfig, libzen, zlib }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.7.72";
++  version = "0.7.73";
+   name = "libmediainfo-${version}";
+   src = fetchurl {
+     url = "http://mediaarea.net/download/source/libmediainfo/${version}/libmediainfo_${version}.tar.bz2";
+-    sha256 = "1ndfag9a7yl8j1iwxgd2d8slwzc0ifmzg9zf8lg7fsqsa9c3s7m6";
++    sha256 = "1c7yc9m4fdrfdlb80g6157sa8s0wlv892pixrfdzfljsqayxnl6k";
+   };
+ 
+   buildInputs = [ automake autoconf libtool pkgconfig libzen zlib ];
+diff --git a/pkgs/development/libraries/libzen/default.nix b/pkgs/development/libraries/libzen/default.nix
+index 2fdeee7b5dcd..11b77ae08150 100644
+--- a/pkgs/development/libraries/libzen/default.nix
++++ b/pkgs/development/libraries/libzen/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, automake, autoconf, libtool, pkgconfig }:
+ 
+-let version = "0.4.30"; in
++let version = "0.4.31"; in
+ 
+ stdenv.mkDerivation {
+   name = "libzen-${version}";
+   src = fetchurl {
+     url = "http://mediaarea.net/download/source/libzen/${version}/libzen_${version}.tar.bz2";
+-    sha256 = "1ripvyzz2lw9nx2j8mkjgjfpabrz6knwxri52asqf1abnszbry64";
++    sha256 = "1d54bn561dipf16ki1bfq5r72j5bmz1yyx4n1v85jv4qc4cfvl4z";
+   };
+ 
+   buildInputs = [ automake autoconf libtool pkgconfig ];
