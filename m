@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update io.js
-Date: Thu, 09 Apr 2015 16:56:32 +0000
-Message-ID: <7291.c91290117@nixpkgs.nixlore.dev>
-In-Reply-To: <7291@nixpkgs.nixlore.dev>
-References: <7291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP][DARWIN] libgsm: 1.0.13 -> 1.0.14 & improve cross platform support
+Date: Thu, 09 Apr 2015 17:01:19 +0000
+Message-ID: <7254.c91291679@nixpkgs.nixlore.dev>
+In-Reply-To: <7254@nixpkgs.nixlore.dev>
+References: <7254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7291#issuecomment-91290117
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7254#issuecomment-91291679
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks ok to me.
+Well, I see libgsm.so having ~48kB on master. Is it even worth linking that dynamically? We don't save any rebuilds and it doesn't seem used in so many packages anyway.
