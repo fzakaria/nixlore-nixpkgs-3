@@ -1,31 +1,15 @@
-From: "Spencer Whitt" <sw@swhitt.me>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/17] gstreamermm: enable Darwin
-Date: Thu, 09 Apr 2015 21:57:29 +0000
-Message-ID: <7299.patch.626a047b2d1c@nixpkgs.nixlore.dev>
-In-Reply-To: <7299@nixpkgs.nixlore.dev>
-References: <7299@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] awscli: update to 1.7.21
+Date: Thu, 09 Apr 2015 23:25:52 +0000
+Message-ID: <7300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7299/commits/626a047b2d1c7375e40adf7a1ebc57737566e514
-X-GitHub-Login: spwhitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7300
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/gstreamer/legacy/gstreamermm/default.nix          | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/gstreamer/legacy/gstreamermm/default.nix b/pkgs/development/libraries/gstreamer/legacy/gstreamermm/default.nix
-index 97a4638170f9..ea1c31ccab8e 100644
---- a/pkgs/development/libraries/gstreamer/legacy/gstreamermm/default.nix
-+++ b/pkgs/development/libraries/gstreamer/legacy/gstreamermm/default.nix
-@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
-     homepage = http://www.gtkmm.org/;
-     license = stdenv.lib.licenses.lgpl2Plus;
-     maintainers = "Philip Lykke Carlsen <plcplc@gmail.com>";
--    platforms = stdenv.lib.platforms.linux;
-+    platforms = stdenv.lib.platforms.unix;
-   };
- 
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/7300
+base-commit: 00c3a9751a2acbd16144b5ffab68daa0daef09f5
