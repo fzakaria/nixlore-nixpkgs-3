@@ -1,71 +1,31 @@
 From: "Spencer Whitt" <sw@swhitt.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/17] libdv: refactor and Darwin fix
-Date: Thu, 09 Apr 2015 21:07:01 +0000
-Message-ID: <7298.patch.918c40e0689d@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/17] gstreamer 1.x: build on Darwin
+Date: Thu, 09 Apr 2015 21:07:02 +0000
+Message-ID: <7298.patch.3882ff8344ae@nixpkgs.nixlore.dev>
 In-Reply-To: <7298@nixpkgs.nixlore.dev>
 References: <7298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7298/commits/918c40e0689d36c900c5b47870a2891b4266a549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7298/commits/3882ff8344aecc74a1bbc7ad2a65746e0cc66082
 X-GitHub-Login: spwhitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libdv/default.nix | 37 +++++++++++---------
- 1 file changed, 20 insertions(+), 17 deletions(-)
+ pkgs/development/libraries/gstreamer/core/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/libdv/default.nix b/pkgs/development/libraries/libdv/default.nix
-index 3213c0634ba2..71e344294081 100644
---- a/pkgs/development/libraries/libdv/default.nix
-+++ b/pkgs/development/libraries/libdv/default.nix
-@@ -1,28 +1,31 @@
--{ composableDerivation, fetchurl }:
--
--let inherit (composableDerivation) edf; in
--
--composableDerivation.composableDerivation {} {
--
--  flags = { }
--    # TODO! implement flags
--    # I want to get kino and cinelerra working. That's why I don't spend more time on this now
--    // edf { name = "libtool_lock"; } #avoid locking (might break parallel builds)
--    // edf { name ="asm"; } #disable use of architecture specific assembly code
--    // edf { name ="sdl"; } #enable use of SDL for display
--    // edf { name ="gtk"; } #disable use of gtk for display
--    // edf { name ="xv"; } #disable use of XVideo extension for display
--    // edf { name ="gprof"; }; #enable compiler options for gprof profiling
-+{ stdenv, fetchurl, popt }:
- 
-+stdenv.mkDerivation rec {
-   name = "libdv-1.0.0";
- 
-   src = fetchurl {
--    url = mirror://sourceforge/libdv/libdv-1.0.0.tar.gz;
-+    url = "mirror://sourceforge/libdv/${name}.tar.gz";
-     sha256 = "1fl96f2xh2slkv1i1ix7kqk576a0ak1d33cylm0mbhm96d0761d3";
+diff --git a/pkgs/development/libraries/gstreamer/core/default.nix b/pkgs/development/libraries/gstreamer/core/default.nix
+index 5e306f5500fc..5dbcb1cee4b6 100644
+--- a/pkgs/development/libraries/gstreamer/core/default.nix
++++ b/pkgs/development/libraries/gstreamer/core/default.nix
+@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
+     description = "Open source multimedia framework";
+     homepage = "http://gstreamer.freedesktop.org";
+     license = stdenv.lib.licenses.lgpl2Plus;
+-    platforms = stdenv.lib.platforms.linux;
++    platforms = stdenv.lib.platforms.unix;
+     maintainers = with stdenv.lib.maintainers; [ iyzsong ];
    };
  
--  meta = {
-+  # This fixes an undefined symbol: _sched_setscheduler error on compile.
-+  # See the apple docs: http://cl.ly/2HeF bottom of the "Finding Imported Symbols" section
-+  LDFLAGS = stdenv.lib.optionalString stdenv.isDarwin "-undefined dynamic_lookup";
-+
-+  configureFlags = [
-+    "--disable-asm"
-+    "--disable-sdl"
-+    "--disable-gtk"
-+    "--disable-xv"
-+    "--disable-gprof"
-+  ];
-+
-+  buildInputs = [ popt ];
-+
-+  meta = with stdenv.lib; {
-     description = "Software decoder for DV format video, as defined by the IEC 61834 and SMPTE 314M standards";
-     homepage = http://sourceforge.net/projects/libdv/;
-+    license = licenses.lgpl21;
-+    platforms = platforms.unix;
-   };
- }
