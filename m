@@ -1,15 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add packages for a number of fonts.
-Date: Thu, 09 Apr 2015 18:43:18 +0000
-Message-ID: <6793.c91323643@nixpkgs.nixlore.dev>
-In-Reply-To: <6793@nixpkgs.nixlore.dev>
-References: <6793@nixpkgs.nixlore.dev>
+Subject: Re: DBIx::Class test failure
+Date: Thu, 09 Apr 2015 19:23:02 +0000
+Message-ID: <6837.c91333249@nixpkgs.nixlore.dev>
+In-Reply-To: <6837@nixpkgs.nixlore.dev>
+References: <6837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6793#issuecomment-91323643
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6837#issuecomment-91333249
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's ok. Thanks a lot for your input, I'm quite pleased with how it turned out.
+It turns out version `0.082820`'s tests fail in `t/52leaks.t`... _sigh_
