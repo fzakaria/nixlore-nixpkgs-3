@@ -1,19 +1,15 @@
-From: "OOPMan" <OOPMan@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS Live USB/DVD fails in UEFI mode
-Date: Thu, 09 Apr 2015 10:10:51 +0000
-Message-ID: <7132.c91182113@nixpkgs.nixlore.dev>
-In-Reply-To: <7132@nixpkgs.nixlore.dev>
-References: <7132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python-packages: update translationstring 1.1 to 1.3
+Date: Thu, 09 Apr 2015 11:13:30 +0000
+Message-ID: <7241.c91198010@nixpkgs.nixlore.dev>
+In-Reply-To: <7241@nixpkgs.nixlore.dev>
+References: <7241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7132#issuecomment-91182113
-X-GitHub-Login: OOPMan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7241#issuecomment-91198010
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried loglevel=7 debug systemd.unit=rescue.target
-
-Once again, the lock-up occurred. Here's snapshot of the freeze.
-
-![](https://lh5.googleusercontent.com/-J28B8cygPXw/VSZPXQDYktI/AAAAAAAADrM/RTzEP-ajthY/w1145-h859-no/20150408_133338.jpg)
+`nox-review wip` will build reverse dependencies.
