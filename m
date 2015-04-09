@@ -1,17 +1,17 @@
-From: "desiderius" <desiderius@users.noreply.github.com>
+From: "couchemar" <couchemar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python-packages: update translationstring 1.1 to 1.3
-Date: Thu, 09 Apr 2015 07:10:37 +0000
-Message-ID: <7241.c91132836@nixpkgs.nixlore.dev>
-In-Reply-To: <7241@nixpkgs.nixlore.dev>
-References: <7241@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update elixir to 1.0.4
+Date: Thu, 09 Apr 2015 07:23:15 +0000
+Message-ID: <7284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7241#issuecomment-91132836
-X-GitHub-Login: desiderius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7284
+X-GitHub-Login: couchemar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, another build failure but this thime I cannot see why (the log reached the 4 Mb limits). Is there a way to improve my workflow before submitting PR for python modules (I just began my journey with NixOS) ?
+From version 1.0.4 elixir is ready for erlang-17.5 and upcoming erlang-18
 
-Currently I uses a set of .nix files (one for each python version) with the module that I want to update. Then I uses nix-shell for testing. Obviously, in this manner, I only checks that the updated module can be correctly build...
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7284
+base-commit: 2425f27b175d76765c574a66d53d138b9d120cf6
