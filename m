@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "teh" <teh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-unstable channel hasn't updated in over a month
-Date: Fri, 10 Apr 2015 08:59:14 +0000
-Message-ID: <7083.reopened.1428656354@nixpkgs.nixlore.dev>
-In-Reply-To: <7083@nixpkgs.nixlore.dev>
-References: <7083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Update closure-compiler and fix purescript for ghc 7.8
+Date: Fri, 10 Apr 2015 08:59:27 +0000
+Message-ID: <7303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7083
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7303
+X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7303
+base-commit: 659226e86621d7dc54f1ae59b0bf2133ae5f686d
