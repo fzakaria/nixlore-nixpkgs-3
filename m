@@ -1,15 +1,19 @@
-From: "aycanirican" <aycanirican@users.noreply.github.com>
+From: "ragnard" <ragnard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] e19: updated efl elementary evas and rage
-Date: Fri, 10 Apr 2015 08:21:47 +0000
-Message-ID: <7292.merged.1428654107@nixpkgs.nixlore.dev>
-In-Reply-To: <7292@nixpkgs.nixlore.dev>
-References: <7292@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mesos-slave: Docker optional & IP address configurable
+Date: Fri, 10 Apr 2015 08:32:49 +0000
+Message-ID: <7302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7292
-X-GitHub-Login: aycanirican
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7302
+X-GitHub-Login: ragnard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 659226e86621d7dc54f1ae59b0bf2133ae5f686d.
+Two minor improvements:
+- Usage of docker containerizer is currently hardcoded, this PR makes it optional.
+- Make IP address to listen on part of service configuration
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7302
+base-commit: 4d12ea8311c8a55bd905ed4b9d5480481c4c3726
