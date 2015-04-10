@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-unstable channel hasn't updated in over a month
-Date: Fri, 10 Apr 2015 11:57:14 +0000
-Message-ID: <7083.c91532037@nixpkgs.nixlore.dev>
-In-Reply-To: <7083@nixpkgs.nixlore.dev>
-References: <7083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tarsnap module: add options for controlling bandwidth
+Date: Fri, 10 Apr 2015 12:00:01 +0000
+Message-ID: <7163.c91532533@nixpkgs.nixlore.dev>
+In-Reply-To: <7163@nixpkgs.nixlore.dev>
+References: <7163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7083#issuecomment-91532037
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7163#issuecomment-91532533
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wow, a channel update! Very nice. :smile:
+It's a matter of discoverability, IMO. You can do everything with extraConfig, after all, seeing as all the options are trivial mappings. Bandwidth options are special, though, because you're charged by the byte.
