@@ -1,15 +1,15 @@
 From: "aycanirican" <aycanirican@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] e19: updated efl elementary evas and rage
-Date: Fri, 10 Apr 2015 06:25:34 +0000
-Message-ID: <7292.c91448504@nixpkgs.nixlore.dev>
-In-Reply-To: <7292@nixpkgs.nixlore.dev>
-References: <7292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix build of wl-pprint-text on GHC-7.10.1
+Date: Fri, 10 Apr 2015 06:27:41 +0000
+Message-ID: <7249.c91449246@nixpkgs.nixlore.dev>
+In-Reply-To: <7249@nixpkgs.nixlore.dev>
+References: <7249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7292#issuecomment-91448504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7249#issuecomment-91449246
 X-GitHub-Login: aycanirican
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested it on my machine, it works. Travis failed due to a python problem.
+Duplicate of #7288. Closing.
