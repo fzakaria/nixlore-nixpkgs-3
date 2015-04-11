@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireshark: change dependency heimdal -> openssl
-Date: Sat, 11 Apr 2015 11:38:31 +0000
-Message-ID: <7319.c91831368@nixpkgs.nixlore.dev>
-In-Reply-To: <7319@nixpkgs.nixlore.dev>
-References: <7319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg: fix Xephyr
+Date: Sat, 11 Apr 2015 11:41:38 +0000
+Message-ID: <7316.c91831469@nixpkgs.nixlore.dev>
+In-Reply-To: <7316@nixpkgs.nixlore.dev>
+References: <7316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7319#issuecomment-91831368
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7316#issuecomment-91831469
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti: Thanks. There is a security update for wireshark, I'll push that when I've tested that it builds and runs.
+Big thanks! I thought that hangs of `sddm` when ran on Xephyr was sddm-related and so haven't bothered to check it.
