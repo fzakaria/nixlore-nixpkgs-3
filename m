@@ -1,71 +1,56 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/24] gtk+: Don't compile with cups on cross-wingw.
-Date: Sun, 12 Apr 2015 06:45:26 +0000
-Message-ID: <7334.patch.1ea25573ab89@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/24] harfbuzz: Don't use on graphite2 on cross-wingw.
+Date: Sun, 12 Apr 2015 06:45:27 +0000
+Message-ID: <7334.patch.2492affd7158@nixpkgs.nixlore.dev>
 In-Reply-To: <7334@nixpkgs.nixlore.dev>
 References: <7334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7334/commits/1ea25573ab89da28b87b3768466cea82ad3e8354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7334/commits/2492affd71582c1a22eead43302a387afdecb97d
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Windows, we *usually* don't have CUPS, and I'd imagine that GTK+ uses
-the Windows internal printing backend.
+So far I didn't get graphite2 to compile using mingw-w64, so until we
+get it to compile I think we can live without it for now.
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- pkgs/development/libraries/gtk+/2.x.nix | 7 +++++--
- pkgs/development/libraries/gtk+/3.x.nix | 5 ++++-
- 2 files changed, 9 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/harfbuzz/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/gtk+/2.x.nix b/pkgs/development/libraries/gtk+/2.x.nix
-index 774193cc06c8..b3e40d2b336f 100644
---- a/pkgs/development/libraries/gtk+/2.x.nix
-+++ b/pkgs/development/libraries/gtk+/2.x.nix
-@@ -7,7 +7,10 @@
- assert xineramaSupport -> xlibs.libXinerama != null;
- assert cupsSupport -> cups != null;
+diff --git a/pkgs/development/libraries/harfbuzz/default.nix b/pkgs/development/libraries/harfbuzz/default.nix
+index 311bfe2c209d..5b419f7f96ef 100644
+--- a/pkgs/development/libraries/harfbuzz/default.nix
++++ b/pkgs/development/libraries/harfbuzz/default.nix
+@@ -7,7 +7,11 @@
+ # TODO: split non-icu and icu lib into different outputs?
+ # (icu is a ~30 MB dependency, the rest is very small in comparison)
  
 -stdenv.mkDerivation rec {
 +let
 +  isCrossWin = stdenv ? cross && stdenv.cross.libc == "msvcrt";
++  useGraphite2 = withGraphite2 && !isCrossWin;
 +
 +in stdenv.mkDerivation rec {
-   name = "gtk+-2.24.27";
+   name = "harfbuzz-0.9.40";
  
    src = fetchurl {
-@@ -29,7 +32,7 @@ stdenv.mkDerivation rec {
-     ++ optionals stdenv.isDarwin [ x11 libXdamage ]
-     ++ libintlOrEmpty
-     ++ optional xineramaSupport libXinerama
--    ++ optionals cupsSupport [ cups ];
-+    ++ optional (cupsSupport && !isCrossWin) cups;
+@@ -16,14 +20,14 @@ stdenv.mkDerivation rec {
+   };
  
-   configureFlags = if stdenv.isDarwin
-     then "--disable-glibtest --disable-introspection --disable-visibility"
-diff --git a/pkgs/development/libraries/gtk+/3.x.nix b/pkgs/development/libraries/gtk+/3.x.nix
-index 35b40a507a83..70ffc1f773b6 100644
---- a/pkgs/development/libraries/gtk+/3.x.nix
-+++ b/pkgs/development/libraries/gtk+/3.x.nix
-@@ -12,6 +12,9 @@ let
-   ver_maj = "3.12";
-   ver_min = "2";
-   version = "${ver_maj}.${ver_min}";
-+
-+  isCrossWin = stdenv ? cross && stdenv.cross.libc == "msvcrt";
-+
- in
- stdenv.mkDerivation rec {
-   name = "gtk+3-${version}";
-@@ -31,7 +34,7 @@ stdenv.mkDerivation rec {
-     ++ optionals stdenv.isLinux [ wayland ]
-     ++ optional stdenv.isDarwin x11
-     ++ optional xineramaSupport libXinerama
--    ++ optional cupsSupport cups;
-+    ++ optional (cupsSupport && !isCrossWin) cups;
+   configureFlags = [
+-    ( "--with-graphite2=" + (if withGraphite2 then "yes" else "no") ) # not auto-detected by default
++    ( "--with-graphite2=" + (if useGraphite2  then "yes" else "no") ) # not auto-detected by default
+     ( "--with-icu=" +       (if withIcu       then "yes" else "no") )
+   ];
  
-   # demos fail to install, no idea where's the problem
-   preConfigure = "sed '/^SRC_SUBDIRS /s/demos//' -i Makefile.in";
+   buildInputs = [ pkgconfig glib freetype cairo ] # recommended by upstream
+     ++ libintlOrEmpty;
+   propagatedBuildInputs = []
+-    ++ stdenv.lib.optional withGraphite2 graphite2
++    ++ stdenv.lib.optional useGraphite2 graphite2
+     ++ stdenv.lib.optional withIcu icu
+     ;
+ 
