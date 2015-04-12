@@ -1,15 +1,15 @@
-From: "instantepiphany" <instantepiphany@users.noreply.github.com>
+From: "RumataEstor" <RumataEstor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Provide rustc-1.0.0-beta as the default rust package
-Date: Sun, 12 Apr 2015 14:00:28 +0000
-Message-ID: <7330.c92067156@nixpkgs.nixlore.dev>
+Date: Sun, 12 Apr 2015 14:07:36 +0000
+Message-ID: <7330.c92067705@nixpkgs.nixlore.dev>
 In-Reply-To: <7330@nixpkgs.nixlore.dev>
 References: <7330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7330#issuecomment-92067156
-X-GitHub-Login: instantepiphany
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7330#issuecomment-92067705
+X-GitHub-Login: RumataEstor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RumataEstor Of course just after I made my own pull request I saw you had already made one. Is that patch needed for beta? rustc-1.0.0-beta compiled fine on my machine without it.
+@instantepiphany I didn't check without the patch. It may be very well not necessary. I just copied alpha2 and fixed that to build successfully on my machine.
