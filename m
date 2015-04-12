@@ -1,15 +1,15 @@
-From: "mstrm" <mstrm@users.noreply.github.com>
+From: "falsifian" <falsifian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Alsa: add alsa-tools, add option to load firmware on boot
-Date: Fri, 10 Apr 2015 11:52:21 +0000
-Message-ID: <6922.c91530493@nixpkgs.nixlore.dev>
-In-Reply-To: <6922@nixpkgs.nixlore.dev>
-References: <6922@nixpkgs.nixlore.dev>
+Subject: Re: haskellngPackages.idris standard libraries are missing from the derivation
+Date: Sun, 12 Apr 2015 05:16:30 +0000
+Message-ID: <7014.c91993862@nixpkgs.nixlore.dev>
+In-Reply-To: <7014@nixpkgs.nixlore.dev>
+References: <7014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6922#issuecomment-91530493
-X-GitHub-Login: mstrm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7014#issuecomment-91993862
+X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed firmware loader programs in alsa-tools. Rebased.
+Awesome; thanks! So does Haskellng get updated all at once to hackage latest whenever someone runs a script?
