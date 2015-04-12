@@ -1,39 +1,56 @@
 From: "aszlig" <aszlig@redmoonstudios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/24] libxml2: Fix cross-building against mingw-w64.
-Date: Sun, 12 Apr 2015 06:45:23 +0000
-Message-ID: <7334.patch.4041dbbcccaa@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/24] cairo: Override attributes for cross building.
+Date: Sun, 12 Apr 2015 06:45:24 +0000
+Message-ID: <7334.patch.6e6541e0c084@nixpkgs.nixlore.dev>
 In-Reply-To: <7334@nixpkgs.nixlore.dev>
 References: <7334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7334/commits/4041dbbcccaa7eac7b0a158391c9cf52e72bda6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7334/commits/6e6541e0c084a64fa2711f16081b1960c091a4a4
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes undefined references to __imp_xmlFree, which happens due to wrong
-linking flags.
+Here we pass an absolute set of dependencies, because it doesn't make
+sense to throw in a whole bunch of conditionals for checking against
+Windows cross builds.
 
 Signed-off-by: aszlig <aszlig@redmoonstudios.org>
 ---
- pkgs/development/libraries/libxml2/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/libraries/cairo/default.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
-index 153096ee45c0..c4ff7dab347d 100644
---- a/pkgs/development/libraries/libxml2/default.nix
-+++ b/pkgs/development/libraries/libxml2/default.nix
-@@ -28,6 +28,12 @@ stdenv.mkDerivation (rec {
+diff --git a/pkgs/development/libraries/cairo/default.nix b/pkgs/development/libraries/cairo/default.nix
+index e38d996766af..9b32a73bb3c1 100644
+--- a/pkgs/development/libraries/cairo/default.nix
++++ b/pkgs/development/libraries/cairo/default.nix
+@@ -8,9 +8,11 @@
  
-   enableParallelBuilding = true;
+ assert glSupport -> mesa_noglu != null;
  
-+  crossAttrs = stdenv.lib.optionalAttrs (stdenv.cross.libc == "msvcrt") {
-+    postPatch = ''
-+      sed -i 's/LIBXML_STATIC/_WIN32/g' include/libxml/xmlexports.h
-+    '';
+-with { inherit (stdenv.lib) optional optionals; };
++let
++  inherit (stdenv.lib) optional optionals optionalAttrs;
++  isCrossWin = stdenv ? cross && stdenv.cross.libc == "msvcrt";
+ 
+-stdenv.mkDerivation rec {
++in stdenv.mkDerivation rec {
+   name = "cairo-1.14.0";
+ 
+   src = fetchurl {
+@@ -40,6 +42,14 @@ stdenv.mkDerivation rec {
+     ++ optional pdfSupport "--enable-pdf"
+     ;
+ 
++  crossAttrs = optionalAttrs isCrossWin {
++    propagatedBuildInputs = [
++      pixman.crossDrv fontconfig.crossDrv glib.crossDrv zlib.crossDrv
++      libpng.crossDrv
++    ];
++    configureFlags = [];
 +  };
 +
-   meta = {
-     homepage = http://xmlsoft.org/;
-     description = "An XML parsing library for C";
+   preConfigure =
+   # On FreeBSD, `-ldl' doesn't exist.
+     (stdenv.lib.optionalString stdenv.isFreeBSD
