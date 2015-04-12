@@ -1,57 +1,51 @@
-From: "Ian-Woo Kim" <ianwookim@gmail.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell-distributed-process-*: disable several checkPhases and haddockPhases for distributed-process-* packages and cloud-haskell.
-Date: Sun, 12 Apr 2015 12:18:57 +0000
-Message-ID: <7335.patch.d411aaf35e65@nixpkgs.nixlore.dev>
-In-Reply-To: <7335@nixpkgs.nixlore.dev>
-References: <7335@nixpkgs.nixlore.dev>
+Subject: NixOS (postfix) places mail in /var/spool/mail but $MAIL points to /var/mail/*
+Date: Sun, 12 Apr 2015 12:25:07 +0000
+Message-ID: <7336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7335/commits/d411aaf35e6529c6401660fb450f317e77ad486c
-X-GitHub-Login: wavewave
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7336
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-common.nix  | 21 +++++++++++++++++++
- 1 file changed, 21 insertions(+)
+Workaround, run your MUA like this:
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 0601ebdb5c41..9ba5e47106e3 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -530,6 +530,18 @@ self: super: {
-   # Upstream notified by e-mail.
-   MonadCompose = markBrokenVersion "0.2.0.0" super.MonadCompose;
- 
-+  # no haddock since this is an umbrella package.
-+  cloud-haskell = dontHaddock super.cloud-haskell;
-+
-+  # Disable tests which couldn't be built.
-+  distributed-process-async = dontCheck super.distributed-process-async;
-+
-+  # Disable tests which couldn't be built.
-+  distributed-process-client-server = dontCheck super.distributed-process-client-server;
-+
-+  # Disable tests which couldn't be built.
-+  distributed-process-extras = dontCheck super.distributed-process-extras;
-+
-   # Make distributed-process-platform compile until next version
-   distributed-process-platform = overrideCabal super.distributed-process-platform (drv: {
-     patchPhase = "mv Setup.hs Setup.lhs";
-@@ -537,6 +549,15 @@ self: super: {
-     doHaddock = false;
-   });
- 
-+  # Disable tests due to a failure (Sequential Shutdown Ordering test.)
-+  distributed-process-supervisor = dontCheck super.distributed-process-supervisor;
-+
-+  # Disable network test and errorneous haddock.
-+  distributed-process-tests = overrideCabal super.distributed-process-tests (drv: { 
-+    doCheck = false;
-+    doHaddock = false;
-+  });
-+
-   # This packages compiles 4+ hours on a fast machine. That's just unreasonable.
-   CHXHtml = dontDistribute super.CHXHtml;
- 
+`MAIL=/var/spool/mail/$USER mutt`
+
+I tried locating the base path for $MAIL. Grepping nixpkgs yields nothing. Grepping bash sources indicates that there is a ./configure variable called `bash_cv_mail_dir` that can be set. The weird part is that this variable gets initialized like this:
+
+```
+{ $as_echo "$as_me:${as_lineno-$LINENO}: checking for default mail directory" >&5
+$as_echo_n "checking for default mail directory... " >&6; }
+if ${bash_cv_mail_dir+:} false; then :
+  $as_echo_n "(cached) " >&6
+else
+  if test -d /var/mail; then
+   bash_cv_mail_dir=/var/mail
+ elif test -d /var/spool/mail; then
+   bash_cv_mail_dir=/var/spool/mail
+ elif test -d /usr/mail; then
+   bash_cv_mail_dir=/usr/mail
+ elif test -d /usr/spool/mail; then
+   bash_cv_mail_dir=/usr/spool/mail
+ else
+   bash_cv_mail_dir=unknown
+ fi
+
+fi
+```
+
+So I would actually expect it to be set to "unknown", given that hydra (and I) build packages in chroots.
+
+Anyway, I see three ways to solve this:
+- build bash with MAIL=/var/spool/mail
+- add /var/mail -> /var/spool/mail symlink in NixOS
+- change NixOS/postfix mail path from /var/spool/mail to /var/mail
+
+Data point: FHS actually recommends /var/mail:
+http://www.pathname.com/fhs/pub/fhs-2.3.html#VARMAILUSERMAILBOXFILES
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/7336
