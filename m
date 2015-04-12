@@ -1,15 +1,17 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix/xonotic update
-Date: Sun, 12 Apr 2015 20:43:20 +0000
-Message-ID: <7342.c92122386@nixpkgs.nixlore.dev>
-In-Reply-To: <7342@nixpkgs.nixlore.dev>
-References: <7342@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glances: 2.1 -> 2.3
+Date: Sun, 12 Apr 2015 21:06:36 +0000
+Message-ID: <7346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7342#issuecomment-92122386
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7346
+X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use `rebase -i` and `push --force`
+Successfully built locally.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7346
+base-commit: cebf5894625d41eb7332ee69fdd798f407093ba5
