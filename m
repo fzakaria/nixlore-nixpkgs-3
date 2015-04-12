@@ -1,15 +1,15 @@
-From: "instantepiphany" <instantepiphany@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add myself as a rustc maintainer, update cargoSnapshot to 2015-04-02, ad...
-Date: Sun, 12 Apr 2015 14:47:35 +0000
-Message-ID: <7337.closed.1428850055@nixpkgs.nixlore.dev>
-In-Reply-To: <7337@nixpkgs.nixlore.dev>
-References: <7337@nixpkgs.nixlore.dev>
+Subject: Re: Programs run via systemd [user] services see substantially different environment
+Date: Sun, 12 Apr 2015 15:06:44 +0000
+Message-ID: <7329.c92077582@nixpkgs.nixlore.dev>
+In-Reply-To: <7329@nixpkgs.nixlore.dev>
+References: <7329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7337
-X-GitHub-Login: instantepiphany
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7329#issuecomment-92077582
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+The quickest fix here is to call `systemctl --user import-environment` at login (or before starting the service), naming any variables you want your user units to inherit from the calling environment.
