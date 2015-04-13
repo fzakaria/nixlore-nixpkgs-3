@@ -1,108 +1,77 @@
-From: "Jonathan Glines" <auntieNeo@gmail.com>
+From: "Moritz Ulrich" <moritz@tarn-vedra.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/45] Bumped blink version to 1.2.2
-Date: Mon, 13 Apr 2015 09:08:01 +0000
-Message-ID: <7357.patch.e6e3f8b226b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/45] Yubico Suite: Update to latest releases.
+Date: Mon, 13 Apr 2015 09:08:02 +0000
+Message-ID: <7357.patch.1b9948d38207@nixpkgs.nixlore.dev>
 In-Reply-To: <7357@nixpkgs.nixlore.dev>
 References: <7357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7357/commits/e6e3f8b226b36f0fca28bc0a8f3872e894f1750b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7357/commits/1b9948d38207896dca89825c8618a816340db6c1
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+yubico-piv-tool               -> 0.1.6
+yubikey-personalization       -> 1.17.1
+yubikey-personalization-gui-3 -> 3.1.20
 ---
- .../instant-messengers/blink/default.nix      |  7 +++--
- .../instant-messengers/blink/pythonpath.patch | 30 ++++++++++++-------
- pkgs/top-level/python-packages.nix            |  8 ++---
- 3 files changed, 28 insertions(+), 17 deletions(-)
+ pkgs/tools/misc/yubico-piv-tool/default.nix             | 4 ++--
+ pkgs/tools/misc/yubikey-personalization-gui/default.nix | 4 ++--
+ pkgs/tools/misc/yubikey-personalization/default.nix     | 4 ++--
+ 3 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/blink/default.nix b/pkgs/applications/networking/instant-messengers/blink/default.nix
-index a7b5ef6972ef..00a881c0c676 100644
---- a/pkgs/applications/networking/instant-messengers/blink/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/blink/default.nix
-@@ -2,14 +2,17 @@
+diff --git a/pkgs/tools/misc/yubico-piv-tool/default.nix b/pkgs/tools/misc/yubico-piv-tool/default.nix
+index 1f6db50a2dfd..9934620c11f6 100644
+--- a/pkgs/tools/misc/yubico-piv-tool/default.nix
++++ b/pkgs/tools/misc/yubico-piv-tool/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, pkgconfig, openssl, pcsclite }:
  
- pythonPackages.buildPythonPackage rec {
-   name = "blink-${version}";
--  version = "0.9.1";
-+  version = "1.2.2";
-   
+ stdenv.mkDerivation rec {
+-  name = "yubico-piv-tool-0.1.5";
++  name = "yubico-piv-tool-0.1.6";
+ 
    src = fetchurl {
-     url = "http://download.ag-projects.com/BlinkQt/${name}.tar.gz";
--    sha256 = "f578e5186893c3488e7773fbb775028ae54540433a0c51aefa5af983ca2bfdae";
-+    sha256 = "0z7bhfz2775cm7c7s794s5ighp5q7fb6jn8dw025m49vlgqzr78c";
+     url = "https://developers.yubico.com/yubico-piv-tool/Releases/${name}.tar.gz";
+-    sha256 = "1zii90f0d1j9cinvxqlzs9h8w7a856ksd8ghgqz12jywmjz0blxq";
++    sha256 = "1fsr7wkbg2ff9igc3d8bfqijdxj88wpfnj7zlidzgzakj4b6bxzg";
    };
  
-   patches = [ ./pythonpath.patch ];
-+  postPatch = ''
-+    sed -i 's|@out@|'"''${out}"'|g' blink/resources.py
-+  '';
+   buildInputs = [ pkgconfig openssl pcsclite ];
+diff --git a/pkgs/tools/misc/yubikey-personalization-gui/default.nix b/pkgs/tools/misc/yubikey-personalization-gui/default.nix
+index 78d69b792a93..8e606de68c15 100644
+--- a/pkgs/tools/misc/yubikey-personalization-gui/default.nix
++++ b/pkgs/tools/misc/yubikey-personalization-gui/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, pkgconfig, yubikey-personalization, qt, libyubikey }:
  
-   propagatedBuildInputs = [ pyqt4 pythonPackages.cjson pythonPackages.sipsimple twisted ];
+ stdenv.mkDerivation rec {
+-  name = "yubikey-personalization-gui-3.1.18";
++  name = "yubikey-personalization-gui-3.1.20";
  
-diff --git a/pkgs/applications/networking/instant-messengers/blink/pythonpath.patch b/pkgs/applications/networking/instant-messengers/blink/pythonpath.patch
-index 2cf7ba19d383..723e097ea826 100644
---- a/pkgs/applications/networking/instant-messengers/blink/pythonpath.patch
-+++ b/pkgs/applications/networking/instant-messengers/blink/pythonpath.patch
-@@ -1,12 +1,20 @@
--diff --git a/blink/resources.py b/blink/resources.py
--index 524d9e5..c271887 100644
----- a/blink/resources.py
--+++ b/blink/resources.py
--@@ -64,6 +64,7 @@ class Resources(object):
--             if script == '':
--                 application_directory = os.path.realpath(script) # executed in interactive interpreter
-+diff -rupN a/blink/resources.py b/blink/resources.py
-+--- a/blink/resources.py	2015-03-17 03:24:06.000000000 -0600
-++++ b/blink/resources.py	2015-04-07 22:52:06.101096413 -0600
-+@@ -60,14 +60,7 @@ class Resources(object):
-+     @classproperty
-+     def directory(cls):
-+         if cls._cached_directory is None:
-+-            if sys.path[0] == '':
-+-                application_directory = os.path.realpath('') # executed in interactive interpreter
-+-            else:
-+-                binary_directory = os.path.dirname(os.path.realpath(sys.argv[0]))
-+-                if os.path.basename(binary_directory) == 'bin':
-+-                    application_directory = os.path.dirname(binary_directory)
-+-                else:
-+-                    application_directory = binary_directory
-++            application_directory = '@out@'
-+             if os.path.exists(os.path.join(application_directory, 'resources', 'blink.ui')):
-+                 cls._cached_directory = os.path.join(application_directory, 'resources').decode(sys.getfilesystemencoding())
-              else:
--+                script = os.path.join(sys.path[0], script)
--                 binary_directory = os.path.dirname(os.path.realpath(script))
--                 if os.path.basename(binary_directory) == 'bin':
--                     application_directory = os.path.dirname(binary_directory)
-+Binary files a/blink/.resources.py.swp and b/blink/.resources.py.swp differ
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9aaee3f15d44..5d3ba25347be 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10982,19 +10982,19 @@ let
+   src = fetchurl {
+     url = "https://developers.yubico.com/yubikey-personalization-gui/Releases/${name}.tar.gz";
+-    sha256 = "1jxi7izg9j4nd2jxra7pc18wp2b6a9i9zyix8yzvwkl4yjzpbqw3";
++    sha256 = "157ra39m4rv7ni28q9n7v3n102h89fn43kccvs91fmqbj02i3qvh";
+   };
  
-   sipsimple = buildPythonPackage rec {
-     name = "sipsimple-${version}";
--    version = "1.4.2";
-+    version = "2.3.1";
-     disabled = isPy3k;
+   buildInputs = [ pkgconfig yubikey-personalization qt libyubikey ];
+diff --git a/pkgs/tools/misc/yubikey-personalization/default.nix b/pkgs/tools/misc/yubikey-personalization/default.nix
+index e420b1705a13..f6b14635d298 100644
+--- a/pkgs/tools/misc/yubikey-personalization/default.nix
++++ b/pkgs/tools/misc/yubikey-personalization/default.nix
+@@ -2,11 +2,11 @@
  
-     configurePhase = "find -name 'configure' -exec chmod a+x {} \\; ; find -name 'aconfigure' -exec chmod a+x {} \\; ; ${python}/bin/${python.executable} setup.py build_ext --pjsip-clean-compile";
+ stdenv.mkDerivation rec {
+   name = "yubikey-personalization-${version}";
+-  version = "1.16.2";
++  version = "1.17.1";
  
-     src = pkgs.fetchurl {
-       url = "http://download.ag-projects.com/SipClient/python-${name}.tar.gz";
--      sha256 = "f6e6de7ab5f20e8ae08966b8811462e4271833db4f7fbab58ffba4e5c07ab114";
-+      sha256 = "1n3g1zg3zgdybikdla0qdqvpa06vn1ka2asr61lb8kk6xbvqkljv";
-     };
+   src = fetchurl {
+     url = "https://developers.yubico.com/yubikey-personalization/Releases/ykpers-${version}.tar.gz";
+-    sha256 = "0841iddqbs6f43wwr058algkibyhyp143b9c034zagrmslvsfb9b";
++    sha256 = "1i399z23skvyfdr3fp7a340qi3ynfcwdqr1y540swjy9pg1awssm";
+   };
  
--    propagatedBuildInputs = with self; [ cython pkgs.openssl dns dateutil xcaplib msrplib];
-+    propagatedBuildInputs = with self; [ cython pkgs.openssl dns dateutil xcaplib msrplib lxml ];
- 
--    buildInputs = with self; [ pkgs.alsaLib ];
-+    buildInputs = with pkgs; [ alsaLib ffmpeg libv4l pkgconfig sqlite ];
- 
-     installPhase = "${python}/bin/${python.executable} setup.py install --prefix=$out";
- 
+   buildInputs = [ pkgconfig libusb libyubikey json_c ];
