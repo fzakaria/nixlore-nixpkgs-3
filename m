@@ -1,1854 +1,959 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] add kf58
-Date: Mon, 13 Apr 2015 16:25:16 +0000
-Message-ID: <7363.patch.6632b151b8ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] plasma52: update to plasma-5.2.2
+Date: Mon, 13 Apr 2015 16:25:17 +0000
+Message-ID: <7363.patch.77fb55d1f059@nixpkgs.nixlore.dev>
 In-Reply-To: <7363@nixpkgs.nixlore.dev>
 References: <7363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7363/commits/6632b151b8ffaa9b9742bd864ea7c311e903c6df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7363/commits/77fb55d1f059590b15820c44dc5ee1fe46e4ee69
 X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/kde-frameworks-5.8/default.nix  | 207 +++++++
- .../kde-frameworks-5.8/dependencies.nix       | 516 ++++++++++++++++
- .../kde-frameworks-5.8/dependencies.sh        |  22 +
- .../0001-extra-cmake-modules-paths.patch      |  74 +++
- .../kauth/kauth-policy-install.patch          |  13 +
- ...utils-pluginselector-follow-symlinks.patch |  13 +
- ...igwidgets-helpclient-follow-symlinks.patch |  13 +
- .../kdoctools-no-find-docbook-xml.patch       |  12 +
- .../kinit/kinit-libpath.patch                 |  30 +
- .../kpackage/0001-allow-external-paths.patch  |  25 +
- ...service-kbuildsycoca-follow-symlinks.patch |  13 +
- ...ce-kbuildsycoca-no-canonicalize-path.patch |  13 +
- .../0001-no-qcoreapplication.patch            |  48 ++
- .../libraries/kde-frameworks-5.8/manifest.nix | 580 ++++++++++++++++++
- .../libraries/kde-frameworks-5.8/manifest.sh  |  15 +
- .../plasma-framework-external-paths.patch     |  13 +
- .../libraries/kde-frameworks-5.8/renames.nix  |  70 +++
- .../kde-frameworks-5.8/setup-hook.sh          |   1 +
- pkgs/top-level/all-packages.nix               |   3 +-
- 19 files changed, 1680 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.8/default.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.8/dependencies.nix
- create mode 100755 pkgs/development/libraries/kde-frameworks-5.8/dependencies.sh
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.8/extra-cmake-modules/0001-extra-cmake-modules-paths.patch
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.8/kauth/kauth-policy-install.patch
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.8/kcmutils/kcmutils-pluginselector-follow-symlinks.patch
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.8/kconfigwidgets/kconfigwidgets-helpclient-follow-symlinks.patch
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.8/kdoctools/kdoctools-no-find-docbook-xml.patch
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.8/kinit/kinit-libpath.patch
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.8/kpackage/0001-allow-external-paths.patch
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.8/kservice/kservice-kbuildsycoca-follow-symlinks.patch
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.8/kservice/kservice-kbuildsycoca-no-canonicalize-path.patch
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.8/ktexteditor/0001-no-qcoreapplication.patch
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.8/manifest.nix
- create mode 100755 pkgs/development/libraries/kde-frameworks-5.8/manifest.sh
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.8/plasma-framework/plasma-framework-external-paths.patch
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.8/renames.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks-5.8/setup-hook.sh
+ pkgs/desktops/plasma-5.2/default.nix      |   1 +
+ pkgs/desktops/plasma-5.2/dependencies.nix |  22 +-
+ pkgs/desktops/plasma-5.2/manifest.nix     | 683 ++++++----------------
+ pkgs/desktops/plasma-5.2/manifest.sh      |   3 +-
+ 4 files changed, 184 insertions(+), 525 deletions(-)
 
-diff --git a/pkgs/development/libraries/kde-frameworks-5.8/default.nix b/pkgs/development/libraries/kde-frameworks-5.8/default.nix
-new file mode 100644
-index 000000000000..de306e312288
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.8/default.nix
-@@ -0,0 +1,207 @@
-+# Maintainer's Notes:
-+#
-+# Minor updates:
-+#  1. Edit ./manifest.sh to point to the updated URL. Upstream sometimes
-+#     releases updates that include only the changed packages; in this case,
-+#     multiple URLs can be provided and the results will be merged.
-+#  2. Run ./manifest.sh and ./dependencies.sh.
-+#  3. Build and enjoy.
-+#
-+# Major updates:
-+#  We prefer not to immediately overwrite older versions with major updates, so
-+#  make a copy of this directory first. After copying, be sure to delete ./tmp
-+#  if it exists. Then follow the minor update instructions.
-+
-+{ autonix, fetchurl, pkgs, qt5, stdenv, debug ? false }:
-+
-+with stdenv.lib; with autonix;
-+
-+let
-+
-+  mkDerivation = drv:
-+    let inherit (builtins.parseDrvName drv.version) version; in
-+    stdenv.mkDerivation
-+      (drv // {
-+        setupHook = ./setup-hook.sh;
-+
-+        enableParallelBuilding = drv.enableParallelBuilding or true;
-+        cmakeFlags =
-+          (drv.cmakeFlags or [])
-+          ++ [ "-DBUILD_TESTING=OFF"
-+            "-DKDE_DEFAULT_HOME=.kde5"
-+            "-DKDE4_DEFAULT_HOME=.kde"
-+          ]
-+          ++ optional debug "-DCMAKE_BUILD_TYPE=Debug";
-+
-+        meta =
-+          {
-+            license = with stdenv.lib.licenses; [
-+              lgpl21Plus lgpl3Plus bsd2 mit gpl2Plus gpl3Plus fdl12
-+            ];
-+            platforms = stdenv.lib.platforms.linux;
-+            maintainers = with stdenv.lib.maintainers; [ ttuegel ];
-+            homepage = "http://www.kde.org";
-+            inherit version;
-+            branch = intersperse "." (take 2 (splitString "." version));
-+          } // (drv.meta or {});
-+      });
-+
-+  renames = builtins.removeAttrs (import ./renames.nix {}) ["Backend" "CTest"];
-+
-+  scope =
-+    # packages in this collection
-+    (mapAttrs (dep: name: kf5."${name}") renames) //
-+    # packages pinned to this version of Qt 5
-+    {
-+      Phonon4Qt5 = pkgs.phonon_qt5.override { inherit qt5; };
-+      Qt5 = qt5.base;
-+      Qt5Core = qt5.base;
-+      Qt5DBus = qt5.base;
-+      Qt5Gui = qt5.base;
-+      Qt5LinguistTools = qt5.tools;
-+      Qt5Qml = [qt5.declarative qt5.graphicaleffects];
-+      Qt5Quick = [qt5.quickcontrols qt5.graphicaleffects];
-+      Qt5Script = qt5.script;
-+      Qt5Svg = qt5.svg;
-+      Qt5WebkitWidgets = qt5.webkit;
-+      Qt5Widgets = qt5.base;
-+      Qt5X11Extras = qt5.x11extras;
-+      Qt5XmlPatterns = qt5.xmlpatterns;
-+      dbusmenu-qt5 = pkgs.libdbusmenu_qt5.override { inherit qt5; };
-+    } //
-+    # packages from the nixpkgs collection
-+    (with pkgs;
-+      {
-+        inherit cmake epoxy;
-+        Boost = boost155;
-+        GIF = giflib;
-+        GLIB2 = glib;
-+        Gpgme = gpgme;
-+        JPEG = libjpeg;
-+        LibGcrypt = libgcrypt;
-+        LibGit2 = libgit2;
-+        LibIntl = gettext;
-+        LibLZMA = lzma;
-+        NetworkManager = networkmanager;
-+        Perl = perl;
-+        PythonInterp = python;
-+        QImageBlitz = qimageblitz;
-+        SharedMimeInfo = shared_mime_info;
-+        ZLIB = zlib;
-+      }
-+    );
-+
-+  mirror = "mirror://kde";
-+
-+  preResolve = super:
-+    fold (f: x: f x) super
-+      [
-+        (userEnvPkg "SharedMimeInfo")
-+        (userEnvPkg "SharedDesktopOntologies")
-+      ];
-+
-+  postResolve = super:
-+    super // {
-+      extra-cmake-modules = {
-+        inherit (super.extra-cmake-modules) name src;
-+
-+        propagatedNativeBuildInputs = [ pkgs.cmake pkgs.pkgconfig qt5.tools ];
-+        cmakeFlags = ["-DBUILD_TESTING=OFF"];
-+        patches =
-+          [
-+            ./extra-cmake-modules/0001-extra-cmake-modules-paths.patch
-+          ];
-+        meta =
-+          let inherit (parseDrvName super.extra-cmake-modules.name) version; in
-+          {
-+            license = with stdenv.lib.licenses; [ bsd2 ];
-+            platforms = stdenv.lib.platforms.linux;
-+            maintainers = with stdenv.lib.maintainers; [ ttuegel ];
-+            homepage = "http://www.kde.org";
-+            inherit version;
-+            branch = intersperse "." (take 2 (splitString "." version));
-+          };
-+      };
-+
-+      frameworkintegration = super.frameworkintegration // {
-+        buildInputs = with pkgs.xlibs; super.frameworkintegration.buildInputs ++ [ libXcursor ];
-+      };
-+
-+      kauth = super.kauth // {
-+        buildInputs =
-+          super.kauth.buildInputs
-+          ++ [(pkgs.polkit_qt5.override { inherit qt5; })];
-+        patches = [./kauth/kauth-policy-install.patch];
-+      };
-+
-+      kcmutils = super.kcmutils // {
-+        patches =
-+          [./kcmutils/kcmutils-pluginselector-follow-symlinks.patch];
-+      };
-+
-+      kconfigwidgets = super.kconfigwidgets // {
-+        patches =
-+          [./kconfigwidgets/kconfigwidgets-helpclient-follow-symlinks.patch];
-+      };
-+
-+      kdelibs4support = with pkgs; super.kdelibs4support // {
-+        buildInputs =
-+          super.kdelibs4support.buildInputs
-+          ++ [networkmanager xlibs.libSM];
-+        cmakeFlags =
-+          (super.kdelibs4support.cmakeFlags or [])
-+          ++ [
-+            "-DDocBookXML4_DTD_DIR=${docbook_xml_dtd_45}/xml/dtd/docbook"
-+            "-DDocBookXML4_DTD_VERSION=4.5"
-+          ];
-+      };
-+
-+      kdoctools = with pkgs; super.kdoctools // {
-+        propagatedNativeBuildInputs = [ perl perlPackages.URI ];
-+        cmakeFlags =
-+          (super.kdoctools.cmakeFlags or [])
-+          ++ [
-+            "-DDocBookXML4_DTD_DIR=${docbook_xml_dtd_45}/xml/dtd/docbook"
-+            "-DDocBookXML4_DTD_VERSION=4.5"
-+            "-DDocBookXSL_DIR=${docbook5_xsl}/xml/xsl/docbook"
-+          ];
-+        patches = [./kdoctools/kdoctools-no-find-docbook-xml.patch];
-+      };
-+
-+      ki18n = with pkgs; super.ki18n // {
-+        propagatedNativeBuildInputs =
-+          super.ki18n.propagatedNativeBuildInputs ++ [gettext python];
-+      };
-+
-+      kimageformats = with pkgs; super.kimageformats // {
-+        NIX_CFLAGS_COMPILE =
-+          (super.kimageformats.NIX_CFLAGS_COMPILE or "")
-+          + " -I${ilmbase}/include/OpenEXR";
-+      };
-+
-+      kinit = super.kinit // { patches = [ ./kinit/kinit-libpath.patch ]; };
-+
-+      kpackage = super.kpackage // { patches = [ ./kpackage/0001-allow-external-paths.patch ]; };
-+
-+      kservice = super.kservice // {
-+        buildInputs = super.kservice.buildInputs ++ [kf5.kwindowsystem];
-+        patches =
-+          [
-+            ./kservice/kservice-kbuildsycoca-follow-symlinks.patch
-+            ./kservice/kservice-kbuildsycoca-no-canonicalize-path.patch
-+          ];
-+      };
-+
-+      ktexteditor = super.ktexteditor // {
-+        patches = [ ./ktexteditor/0001-no-qcoreapplication.patch ];
-+      };
-+
-+    };
-+
-+  kf5 = generateCollection ./. {
-+    inherit mirror mkDerivation preResolve postResolve renames scope;
-+  };
-+
-+in
-+
-+  kf5 // { inherit mkDerivation qt5 scope; }
-diff --git a/pkgs/development/libraries/kde-frameworks-5.8/dependencies.nix b/pkgs/development/libraries/kde-frameworks-5.8/dependencies.nix
-new file mode 100644
-index 000000000000..babb793f2e8c
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.8/dependencies.nix
-@@ -0,0 +1,516 @@
-+# DO NOT EDIT! This file is generated automatically.
-+{ }:
-+{
-+  attica = {
-+    buildInputs = [ "ECM" "Qt5" "Qt5Core" "Qt5NO_MODULE" "Qt5Network" "Qt5Test" "Qt5Widgets" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [ "Qt5Core" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  extra-cmake-modules = {
-+    buildInputs = [ "AGG" "Blitz" "BlueZ" "ENCHANT" "Eigen2" "FFmpeg" "Flac" "Flex" "GObject" "GStreamer" "LCMS" "LibArt" "OpenEXR" "PCRE" "QCA2" "QImageBlitz" "Qt5Core" "Qt5LinguistTools" "Qt5QUIET" "Sqlite" "Strigi" "USB" "Xine" "Xmms" ];
-+    nativeBuildInputs = [ "LibXslt" "QCOLLECTIONGENERATOR_EXECUTABLE" "SPHINX_EXECUTABLE" "cmake" ];
-+    propagatedBuildInputs = [  ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  frameworkintegration = {
-+    buildInputs = [ "ECM" "KF5Config" "KF5ConfigWidgets" "KF5I18n" "KF5IconThemes" "KF5KIO" "KF5Notifications" "KF5WidgetsAddons" "OxygenFont" "Qt5" "Qt5DBus" "Qt5QUIET" "Qt5Test" "Qt5Widgets" "Qt5X11Extras" "X11" "XCB" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [ "KF5ConfigWidgets" "KF5IconThemes" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  kactivities = {
-+    buildInputs = [ "Boost" "ECM" "KF5" "KF5Config" "KF5CoreAddons" "KF5DBusAddons" "KF5Declarative" "KF5GlobalAccel" "KF5I18n" "KF5KCMUtils" "KF5KIO" "KF5Service" "KF5WindowSystem" "KF5XmlGui" "Qt5" "Qt5Core" "Qt5DBus" "Qt5Gui" "Qt5NO_MODULE" "Qt5Qml" "Qt5Quick" "Qt5Sql" "Qt5Test" "Qt5Widgets" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [ "Qt5Core" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  kapidox = {
-+    buildInputs = [  ];
-+    nativeBuildInputs = [ "PythonInterp" "cmake" ];
-+    propagatedBuildInputs = [  ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  karchive = {
-+    buildInputs = [ "BZip2" "ECM" "KF5Archive" "LibLZMA" "Qt5Core" "Qt5NO_MODULE" "Qt5QUIET" "Qt5Test" "ZLIB" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [ "Qt5Core" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  kauth = {
-+    buildInputs = [ "ECM" "KF5CoreAddons" "Qt5" "Qt5DBus" "Qt5QUIET" "Qt5Test" "Qt5Widgets" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [ "KF5CoreAddons" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  kbookmarks = {
-+    buildInputs = [ "ECM" "KF5ConfigWidgets" "KF5CoreAddons" "KF5IconThemes" "KF5WidgetsAddons" "KF5XmlGui" "Qt5" "Qt5DBus" "Qt5NO_MODULE" "Qt5QUIET" "Qt5Test" "Qt5Widgets" "Qt5Xml" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [ "KF5ConfigWidgets" "KF5IconThemes" "KF5XmlGui" "Qt5Widgets" "Qt5Xml" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  kcmutils = {
-+    buildInputs = [ "ECM" "KF5ConfigWidgets" "KF5CoreAddons" "KF5I18n" "KF5IconThemes" "KF5ItemViews" "KF5Service" "KF5XmlGui" "Qt5" "Qt5DBus" "Qt5NO_MODULE" "Qt5Widgets" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [ "KF5ConfigWidgets" "KF5IconThemes" "KF5ItemViews" "KF5Service" "KF5XmlGui" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  kcodecs = {
-+    buildInputs = [ "ECM" "Qt5Core" "Qt5NO_MODULE" "Qt5QUIET" "Qt5Test" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [ "Qt5Core" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  kcompletion = {
-+    buildInputs = [ "ECM" "KF5Config" "KF5WidgetsAddons" "Qt5" "Qt5NO_MODULE" "Qt5QUIET" "Qt5Test" "Qt5Widgets" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [ "Qt5Widgets" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  kconfig = {
-+    buildInputs = [ "ECM" "Qt5" "Qt5Concurrent" "Qt5Core" "Qt5Gui" "Qt5NO_MODULE" "Qt5QUIET" "Qt5Test" "Qt5Xml" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [ "Qt5Xml" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  kconfigwidgets = {
-+    buildInputs = [ "ECM" "KF5Auth" "KF5Codecs" "KF5Config" "KF5CoreAddons" "KF5DocTools" "KF5GuiAddons" "KF5I18n" "KF5WidgetsAddons" "Qt5" "Qt5Test" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [ "KF5Auth" "KF5Codecs" "KF5Config" "KF5GuiAddons" "KF5I18n" "KF5WidgetsAddons" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  kcoreaddons = {
-+    buildInputs = [ "ECM" "FAM" "Qt5" "Qt5Core" "Qt5QUIET" "Qt5Test" "Qt5Widgets" "SharedMimeInfo" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [ "Qt5Core" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [ "SharedMimeInfo" ];
-+  };
-+
-+  kcrash = {
-+    buildInputs = [ "ECM" "KF5CoreAddons" "KF5WindowSystem" "Qt5" "Qt5Core" "Qt5NO_MODULE" "Qt5QUIET" "Qt5Test" "Qt5Widgets" "Qt5X11Extras" "X11" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [ "Qt5Core" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  kdbusaddons = {
-+    buildInputs = [ "ECM" "Qt5DBus" "Qt5NO_MODULE" "Qt5Test" "Qt5X11Extras" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [ "Qt5DBus" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  kdeclarative = {
-+    buildInputs = [ "ActiveApp" "ECM" "KF5Config" "KF5GlobalAccel" "KF5GuiAddons" "KF5I18n" "KF5IconThemes" "KF5KIO" "KF5Package" "KF5WidgetsAddons" "KF5WindowSystem" "Qt5" "Qt5Gui" "Qt5NO_MODULE" "Qt5Qml" "Qt5Quick" "Qt5Test" "epoxy" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [ "KF5Config" "KF5Package" "Qt5Qml" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  kded = {
-+    buildInputs = [ "ECM" "KF5Config" "KF5CoreAddons" "KF5Crash" "KF5DBusAddons" "KF5DocTools" "KF5Init" "KF5Service" "Qt5" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [  ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  kdelibs4support = {
-+    buildInputs = [ "AGG" "Blitz" "BlueZ" "DocBookXML4" "ECM" "ENCHANT" "Eigen2" "FFmpeg" "Flac" "GObject" "GStreamer" "KDEWin" "KF5Completion" "KF5Config" "KF5ConfigWidgets" "KF5Crash" "KF5DesignerPlugin" "KF5DocTools" "KF5GlobalAccel" "KF5GuiAddons" "KF5I18n" "KF5IconThemes" "KF5KIO" "KF5Notifications" "KF5Parts" "KF5Service" "KF5TextWidgets" "KF5UnitConversion" "KF5WidgetsAddons" "KF5WindowSystem" "KF5XmlGui" "LCMS" "LibArt" "NetworkManager" "OpenEXR" "OpenSSL" "PCRE" "QCA2" "QImageBlitz" "QNtrack" "Qt5" "Qt5Concurrent" "Qt5DBus" "Qt5Designer" "Qt5NO_MODULE" "Qt5Network" "Qt5PrintSupport" "Qt5Svg" "Qt5Test" "Qt5Widgets" "Qt5X11Extras" "Sqlite" "USB" "X11" "Xine" "Xmms" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [ "KDEWin" "KF5Auth" "KF5ConfigWidgets" "KF5CoreAddons" "KF5Crash" "KF5DesignerPlugin" "KF5DocTools" "KF5Emoticons" "KF5GuiAddons" "KF5IconThemes" "KF5Init" "KF5ItemModels" "KF5KDELibs4Support" "KF5Notifications" "KF5Parts" "KF5TextWidgets" "KF5UnitConversion" "KF5WindowSystem" "Qt5DBus" "Qt5PrintSupport" "Qt5Xml" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  kdesignerplugin = {
-+    buildInputs = [ "ECM" "KF5Completion" "KF5Config" "KF5ConfigWidgets" "KF5CoreAddons" "KF5DocTools" "KF5IconThemes" "KF5ItemViews" "KF5KIO" "KF5Plotting" "KF5Sonnet" "KF5TextWidgets" "KF5WebKit" "KF5WidgetsAddons" "KF5XmlGui" "Qt5Core" "Qt5Designer" "Qt5NO_MODULE" "Qt5QUIET" "Qt5Test" "Qt5Widgets" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [  ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  kdesu = {
-+    buildInputs = [ "ECM" "KF5CoreAddons" "KF5Pty" "KF5Service" "Qt5Core" "Qt5NO_MODULE" "X11" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [ "KF5Pty" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  kdewebkit = {
-+    buildInputs = [ "ECM" "KF5Config" "KF5CoreAddons" "KF5JobWidgets" "KF5KIO" "KF5Parts" "KF5Service" "KF5Wallet" "Qt5" "Qt5Core" "Qt5Network" "Qt5WebKitWidgets" "Qt5Widgets" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [ "Qt5WebKitWidgets" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  kdnssd = {
-+    buildInputs = [ "Avahi" "DNSSD" "ECM" "Qt5" "Qt5DBus" "Qt5Network" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [ "Qt5Network" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  kdoctools = {
-+    buildInputs = [ "DocBookXML4" "DocBookXSL" "ECM" "KF5Archive" "KF5DocTools" "KF5I18n" "LibXml2" "Qt5Core" "Qt5NO_MODULE" ];
-+    nativeBuildInputs = [ "LibXslt" "cmake" ];
-+    propagatedBuildInputs = [ "Qt5Core" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  kemoticons = {
-+    buildInputs = [ "ECM" "KF5Archive" "KF5Config" "KF5CoreAddons" "KF5Service" "Qt5" "Qt5Gui" "Qt5Test" "Qt5Widgets" "Qt5Xml" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [ "KF5Archive" "KF5Service" "Qt5Gui" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  kglobalaccel = {
-+    buildInputs = [ "ECM" "KF5Config" "KF5CoreAddons" "KF5Crash" "KF5DBusAddons" "KF5I18n" "KF5WindowSystem" "Qt5" "Qt5DBus" "Qt5Test" "Qt5Widgets" "Qt5X11Extras" "X11" "XCB" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [ "Qt5DBus" "Qt5Widgets" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  kguiaddons = {
-+    buildInputs = [ "ECM" "Qt5" "Qt5Gui" "Qt5NO_MODULE" "Qt5Test" "Qt5Widgets" "Qt5X11Extras" "X11" "XCB" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [ "Qt5Gui" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  khtml = {
-+    buildInputs = [ "ECM" "GIF" "JPEG" "KDEWin" "KF5Archive" "KF5Codecs" "KF5GlobalAccel" "KF5I18n" "KF5IconThemes" "KF5JS" "KF5KIO" "KF5Notifications" "KF5Parts" "KF5Sonnet" "KF5TextWidgets" "KF5Wallet" "KF5WidgetsAddons" "KF5WindowSystem" "KF5XmlGui" "OpenSSL" "PNG" "Phonon4Qt5" "Qt5" "Qt5Test" "Qt5X11Extras" "X11" ];
-+    nativeBuildInputs = [ "Perl" "cmake" ];
-+    propagatedBuildInputs = [ "KF5Archive" "KF5Bookmarks" "KF5GlobalAccel" "KF5I18n" "KF5IconThemes" "KF5JS" "KF5KIO" "KF5Notifications" "KF5Parts" "KF5Sonnet" "KF5Wallet" "KF5WidgetsAddons" "KF5WindowSystem" "Qt5Core" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  ki18n = {
-+    buildInputs = [ "ECM" "LibIntl" "Qt5" "Qt5Concurrent" "Qt5Core" "Qt5Script" "Qt5Test" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [  ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  kiconthemes = {
-+    buildInputs = [ "ECM" "KF5ConfigWidgets" "KF5I18n" "KF5ItemViews" "KF5WidgetsAddons" "Qt5" "Qt5DBus" "Qt5NO_MODULE" "Qt5Svg" "Qt5Test" "Qt5Widgets" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [ "KF5ConfigWidgets" "KF5I18n" "KF5ItemViews" "KF5WidgetsAddons" "Qt5Widgets" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  kidletime = {
-+    buildInputs = [ "ECM" "Qt5" "Qt5DBus" "Qt5Widgets" "Qt5X11Extras" "X11" "X11_XCB" "XCB" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [ "Qt5Core" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  kimageformats = {
-+    buildInputs = [ "ECM" "Jasper" "OpenEXR" "Qt5Gui" "Qt5NO_MODULE" "Qt5PrintSupport" "Qt5QUIET" "Qt5Test" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [  ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  kinit = {
-+    buildInputs = [ "ECM" "KF5Config" "KF5Crash" "KF5DocTools" "KF5I18n" "KF5KIO" "KF5Service" "KF5WindowSystem" "Libcap" "Qt5" "X11" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [  ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  kio = {
-+    buildInputs = [ "ACL" "ECM" "GSSAPI" "KF5Archive" "KF5Bookmarks" "KF5Completion" "KF5Config" "KF5ConfigWidgets" "KF5CoreAddons" "KF5DBusAddons" "KF5DocTools" "KF5I18n" "KF5IconThemes" "KF5ItemViews" "KF5JobWidgets" "KF5Notifications" "KF5Service" "KF5Solid" "KF5TextWidgets" "KF5Wallet" "KF5WidgetsAddons" "KF5WindowSystem" "KF5XmlGui" "LibXml2" "OpenSSL" "Qt5" "Qt5Concurrent" "Qt5Core" "Qt5DBus" "Qt5NO_MODULE" "Qt5Network" "Qt5Script" "Qt5Test" "Qt5Widgets" "Qt5X11Extras" "Qt5Xml" "Strigi" "X11" "ZLIB" ];
-+    nativeBuildInputs = [ "LibXslt" "cmake" ];
-+    propagatedBuildInputs = [ "KF5Bookmarks" "KF5Completion" "KF5Config" "KF5CoreAddons" "KF5ItemViews" "KF5JobWidgets" "KF5Service" "KF5Solid" "KF5XmlGui" "Qt5Network" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  kitemmodels = {
-+    buildInputs = [ "ECM" "Grantlee" "Qt5" "Qt5Core" "Qt5NO_MODULE" "Qt5Script" "Qt5Test" "Qt5Widgets" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [ "Qt5Core" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  kitemviews = {
-+    buildInputs = [ "ECM" "Qt5" "Qt5Test" "Qt5Widgets" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [ "Qt5Widgets" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  kjobwidgets = {
-+    buildInputs = [ "ECM" "KF5CoreAddons" "KF5WidgetsAddons" "Qt5" "Qt5DBus" "Qt5NO_MODULE" "Qt5Test" "Qt5Widgets" "Qt5X11Extras" "X11" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [ "KF5CoreAddons" "Qt5Widgets" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  kjs = {
-+    buildInputs = [ "ECM" "KF5DocTools" "PCRE" "Qt5Core" "Qt5NO_MODULE" "Qt5Test" ];
-+    nativeBuildInputs = [ "Perl" "cmake" ];
-+    propagatedBuildInputs = [ "Qt5Core" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  kjsembed = {
-+    buildInputs = [ "ECM" "KF5DocTools" "KF5I18n" "KF5JS" "Qt5" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [ "KF5I18n" "KF5JS" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  kmediaplayer = {
-+    buildInputs = [ "ECM" "KF5Parts" "KF5XmlGui" "Qt5DBus" "Qt5NO_MODULE" "Qt5Test" "Qt5Widgets" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [ "KF5Parts" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  knewstuff = {
-+    buildInputs = [ "ECM" "KF5Archive" "KF5Attica" "KF5Completion" "KF5Config" "KF5CoreAddons" "KF5I18n" "KF5IconThemes" "KF5ItemViews" "KF5KIO" "KF5TextWidgets" "KF5WidgetsAddons" "KF5XmlGui" "Qt5" "Qt5NO_MODULE" "Qt5Test" "Qt5Widgets" "Qt5Xml" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [ "KF5Archive" "KF5Attica" "KF5KIO" "KF5XmlGui" "Qt5Widgets" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  knotifications = {
-+    buildInputs = [ "ECM" "KF5Codecs" "KF5Config" "KF5CoreAddons" "KF5IconThemes" "KF5Service" "KF5WindowSystem" "Phonon4Qt5" "Qt5" "Qt5DBus" "Qt5NO_MODULE" "Qt5OPTIONAL_COMPONENTS" "Qt5QUIET" "Qt5Test" "Qt5TextToSpeech" "Qt5Widgets" "Qt5X11Extras" "X11" "dbusmenu-qt5" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [ "KF5WindowSystem" "Qt5Widgets" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  knotifyconfig = {
-+    buildInputs = [ "ECM" "KF5Completion" "KF5Config" "KF5ConfigWidgets" "KF5I18n" "KF5KIO" "KF5Notifications" "KF5Service" "KF5WidgetsAddons" "KF5XmlGui" "Phonon4Qt5" "Qt5" "Qt5DBus" "Qt5NO_MODULE" "Qt5OPTIONAL_COMPONENTS" "Qt5QUIET" "Qt5Test" "Qt5TextToSpeech" "Qt5Widgets" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [ "KF5I18n" "KF5KIO" "Qt5Widgets" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  kpackage = {
-+    buildInputs = [ "ECM" "KF5Archive" "KF5Config" "KF5CoreAddons" "KF5DocTools" "KF5I18n" "Qt5" "Qt5Core" "Qt5NO_MODULE" "Qt5Test" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [  ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  kparts = {
-+    buildInputs = [ "ECM" "KF5Config" "KF5CoreAddons" "KF5I18n" "KF5IconThemes" "KF5JobWidgets" "KF5KIO" "KF5Notifications" "KF5Service" "KF5TextWidgets" "KF5WidgetsAddons" "KF5XmlGui" "Qt5" "Qt5Core" "Qt5Test" "Qt5Widgets" "Qt5Xml" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [ "KF5KIO" "KF5Notifications" "KF5TextWidgets" "KF5XmlGui" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  kpeople = {
-+    buildInputs = [ "ECM" "KF5CoreAddons" "KF5I18n" "KF5ItemViews" "KF5Service" "KF5WidgetsAddons" "Qt5" "Qt5DBus" "Qt5Gui" "Qt5Qml" "Qt5Quick" "Qt5Sql" "Qt5Test" "Qt5Widgets" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [ "Qt5Core" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  kplotting = {
-+    buildInputs = [ "ECM" "Qt5" "Qt5NO_MODULE" "Qt5Test" "Qt5Widgets" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [ "Qt5Widgets" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  kpty = {
-+    buildInputs = [ "ECM" "KF5CoreAddons" "KF5I18n" "Qt5" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [ "KF5CoreAddons" "KF5I18n" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  kross = {
-+    buildInputs = [ "ECM" "KF5Completion" "KF5CoreAddons" "KF5DocTools" "KF5I18n" "KF5IconThemes" "KF5KIO" "KF5Parts" "KF5Service" "KF5WidgetsAddons" "KF5XmlGui" "Qt5" "Qt5Core" "Qt5QUIET" "Qt5Script" "Qt5Test" "Qt5UiTools" "Qt5Widgets" "Qt5Xml" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [ "KF5I18n" "KF5IconThemes" "KF5KIO" "KF5Parts" "KF5WidgetsAddons" "Qt5Script" "Qt5Widgets" "Qt5Xml" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  krunner = {
-+    buildInputs = [ "ECM" "KF5Config" "KF5CoreAddons" "KF5I18n" "KF5KIO" "KF5Plasma" "KF5Service" "KF5Solid" "KF5ThreadWeaver" "Qt5" "Qt5Gui" "Qt5NO_MODULE" "Qt5Quick" "Qt5Test" "Qt5Widgets" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [ "KF5Plasma" "Qt5Core" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  kservice = {
-+    buildInputs = [ "ECM" "KF5Config" "KF5CoreAddons" "KF5Crash" "KF5DBusAddons" "KF5DocTools" "KF5I18n" "Qt5" "Qt5Concurrent" "Qt5DBus" "Qt5Test" "Qt5Xml" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [ "KF5Config" "KF5CoreAddons" "KF5DBusAddons" "KF5I18n" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  ktexteditor = {
-+    buildInputs = [ "ECM" "KF5Archive" "KF5Config" "KF5GuiAddons" "KF5I18n" "KF5KIO" "KF5Parts" "KF5Sonnet" "LibGit2" "Qt5" "Qt5Core" "Qt5NO_MODULE" "Qt5PrintSupport" "Qt5Script" "Qt5Test" "Qt5Widgets" "Qt5Xml" "Qt5XmlPatterns" ];
-+    nativeBuildInputs = [ "Perl" "cmake" ];
-+    propagatedBuildInputs = [  ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  ktextwidgets = {
-+    buildInputs = [ "ECM" "KF5Completion" "KF5Config" "KF5ConfigWidgets" "KF5I18n" "KF5IconThemes" "KF5Service" "KF5Sonnet" "KF5WidgetsAddons" "KF5WindowSystem" "Qt5" "Qt5DBus" "Qt5Test" "Qt5Widgets" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [ "KF5Completion" "KF5ConfigWidgets" "KF5I18n" "KF5IconThemes" "KF5Service" "KF5Sonnet" "KF5WindowSystem" "Qt5Widgets" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  kunitconversion = {
-+    buildInputs = [ "ECM" "KF5I18n" "Qt5" "Qt5Core" "Qt5Network" "Qt5Test" "Qt5Xml" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [ "KF5Config" "KF5I18n" "Qt5Core" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  kwallet = {
-+    buildInputs = [ "ECM" "Gpgme" "KF5Config" "KF5CoreAddons" "KF5DBusAddons" "KF5Gpgmepp" "KF5I18n" "KF5IconThemes" "KF5Notifications" "KF5Service" "KF5WidgetsAddons" "KF5WindowSystem" "LibGcrypt" "Qt5" "Qt5DBus" "Qt5Gui" "Qt5Test" "Qt5Widgets" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [ "KF5Config" "KF5WindowSystem" "Qt5Core" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  kwidgetsaddons = {
-+    buildInputs = [ "ECM" "Qt5" "Qt5Test" "Qt5UiTools" "Qt5Widgets" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [ "Qt5Widgets" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  kwindowsystem = {
-+    buildInputs = [ "ECM" "Qt5" "Qt5Test" "Qt5Widgets" "Qt5WinExtras" "Qt5X11Extras" "X11" "XCB" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [ "Qt5Widgets" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  kxmlgui = {
-+    buildInputs = [ "ECM" "KF5Attica" "KF5Config" "KF5ConfigWidgets" "KF5GlobalAccel" "KF5I18n" "KF5IconThemes" "KF5ItemViews" "KF5TextWidgets" "KF5WidgetsAddons" "KF5WindowSystem" "Qt5" "Qt5DBus" "Qt5Network" "Qt5PrintSupport" "Qt5Test" "Qt5Widgets" "Qt5Xml" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [ "KF5Attica" "KF5Config" "KF5ConfigWidgets" "KF5GlobalAccel" "KF5IconThemes" "KF5ItemViews" "KF5TextWidgets" "KF5WindowSystem" "Qt5DBus" "Qt5Xml" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  kxmlrpcclient = {
-+    buildInputs = [ "ECM" "KF5KIO" "Qt5Test" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [ "KF5KIO" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  networkmanager-qt = {
-+    buildInputs = [ "ECM" "KF5NetworkManagerQt" "NetworkManager" "Qt4" "Qt5" "Qt5Core" "Qt5DBus" "Qt5NO_MODULE" "Qt5Network" "Qt5Test" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [ "Qt5Core" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  plasma-framework = {
-+    buildInputs = [ "ECM" "EGL" "Gpgme" "KActivities" "KCoreAddons" "KDE4Support" "KDESu" "KDeclarative" "KF5" "KF5Activities" "KF5Archive" "KF5Auth" "KF5Bookmarks" "KF5Codecs" "KF5Completion" "KF5Config" "KF5ConfigWidgets" "KF5CoreAddons" "KF5Crash" "KF5DBusAddons" "KF5Declarative" "KF5DocTools" "KF5GlobalAccel" "KF5GuiAddons" "KF5I18n" "KF5IconThemes" "KF5IdleTime" "KF5Init" "KF5ItemModels" "KF5ItemViews" "KF5JS" "KF5JobWidgets" "KF5KArchive" "KF5KAuth" "KF5KBookmarks" "KF5KCodecs" "KF5KCompletion" "KF5KConfig" "KF5KConfigWidgets" "KF5KCoreAddons" "KF5KCrash" "KF5KDBusAddons" "KF5KDE4Support" "KF5KDESu" "KF5KDeclarative" "KF5KDocTools" "KF5KF5GlobalAccel" "KF5KGuiAddons" "KF5KI18n" "KF5KIO" "KF5KIconThemes" "KF5KIdleTime" "KF5KInit" "KF5KJS" "KF5KJobWidgets" "KF5KNotifications" "KF5KParts" "KF5KService" "KF5KTextWidgets" "KF5KUnitConversion" "KF5KWallet" "KF5KWidgetsAddons" "KF5KWindowSystem" "KF5Kross" "KF5NO_MODULE" "KF5Notifications" "KF5Package" "KF5Parts" "KF5Service" "KF5Solid" "KF5Sonnet" "KF5Su" "KF5TextWidgets" "KF5ThreadWeaver" "KF5UnitConversion" "KF5Wallet" "KF5WidgetsAddons" "KF5WindowSystem" "KF5XmlGui" "KdepimLibs" "OpenGL" "QCA2" "Qt5" "Qt5Gui" "Qt5NO_MODULE" "Qt5Qml" "Qt5Quick" "Qt5Script" "Qt5Sql" "Qt5Svg" "Qt5Test" "Qt5Widgets" "Qt5X11Extras" "Solid" "X11" "XCB" ];
-+    nativeBuildInputs = [ "SH" "cmake" ];
-+    propagatedBuildInputs = [ "KF5Package" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  solid = {
-+    buildInputs = [ "ECM" "IOKit" "MediaPlayerInfo" "Qt5" "Qt5Concurrent" "Qt5DBus" "Qt5Network" "Qt5QUIET" "Qt5Qml" "Qt5Test" "Qt5Widgets" "Qt5Xml" "UDev" ];
-+    nativeBuildInputs = [ "BISON" "FLEX" "cmake" ];
-+    propagatedBuildInputs = [ "Qt5Core" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  sonnet = {
-+    buildInputs = [ "ASPELL" "ECM" "ENCHANT" "HSPELL" "HUNSPELL" "Qt5" "Qt5NO_MODULE" "Qt5Test" "Qt5Widgets" "ZLIB" ];
-+    nativeBuildInputs = [ "cmake" ];
-+    propagatedBuildInputs = [ "Qt5Core" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+  threadweaver = {
-+    buildInputs = [ "ECM" "KF5ThreadWeaver" "Qt5" "Qt5Core" "Qt5NO_MODULE" "Qt5Network" "Qt5Test" "Qt5Widgets" "Qt5Xml" ];
-+    nativeBuildInputs = [ "SNIPPETEXTRACTOR" "cmake" ];
-+    propagatedBuildInputs = [ "Qt5Core" ];
-+    propagatedNativeBuildInputs = [  ];
-+    propagatedUserEnvPkgs = [  ];
-+  };
-+
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.8/dependencies.sh b/pkgs/development/libraries/kde-frameworks-5.8/dependencies.sh
-new file mode 100755
-index 000000000000..2b220244c596
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.8/dependencies.sh
-@@ -0,0 +1,22 @@
-+#!/bin/sh
-+
-+# This script rebuilds dependencies.nix.
-+# You must run manifest.sh first to download the packages.
-+
-+# Without arguments, this will use the version of autonix-deps-kf5 in nixpkgs.
-+# If you are working on the packages, this is probably what you want.
-+
-+# You can also pass the path to a source tree where you have built
-+# autonix-deps-kf5 yourself. If you are working on autonix-deps-kf5, this is
-+# probably what you want.
-+
-+manifestXML=$(nix-build -E 'with (import ../../../.. {}); autonix.writeManifestXML ./manifest.nix')
-+
-+autonixDepsKf5=""
-+if [[ -z $1 ]]; then
-+    autonixDepsKF5=$(nix-build ../../../.. -A haskellngPackages.autonix-deps-kf5)/bin
-+else
-+    autonixDepsKF5="$1/dist/build/kf5-deps"
-+fi
-+
-+exec ${autonixDepsKF5}/kf5-deps "${manifestXML}"
-diff --git a/pkgs/development/libraries/kde-frameworks-5.8/extra-cmake-modules/0001-extra-cmake-modules-paths.patch b/pkgs/development/libraries/kde-frameworks-5.8/extra-cmake-modules/0001-extra-cmake-modules-paths.patch
-new file mode 100644
-index 000000000000..9717716faf5b
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.8/extra-cmake-modules/0001-extra-cmake-modules-paths.patch
-@@ -0,0 +1,74 @@
-+From 3cc148e878b69fc3e0228f3e3bf1bbe689dad87c Mon Sep 17 00:00:00 2001
-+From: Thomas Tuegel <ttuegel@gmail.com>
-+Date: Fri, 20 Feb 2015 23:17:39 -0600
-+Subject: [PATCH] extra-cmake-modules paths
-+
-+---
-+ kde-modules/KDEInstallDirs.cmake | 37 ++++---------------------------------
-+ 1 file changed, 4 insertions(+), 33 deletions(-)
-+
-+diff --git a/kde-modules/KDEInstallDirs.cmake b/kde-modules/KDEInstallDirs.cmake
-+index b7cd34d..2f868ac 100644
-+--- a/kde-modules/KDEInstallDirs.cmake
-++++ b/kde-modules/KDEInstallDirs.cmake
-+@@ -193,37 +193,8 @@
-+ # (To distribute this file outside of extra-cmake-modules, substitute the full
-+ #  License text for the above reference.)
-+ 
-+-# Figure out what the default install directory for libraries should be.
-+-# This is based on the logic in GNUInstallDirs, but simplified (the
-+-# GNUInstallDirs code deals with re-configuring, but that is dealt with
-+-# by the _define_* macros in this module).
-++# The default library directory on NixOS is *always* /lib.
-+ set(_LIBDIR_DEFAULT "lib")
-+-# Override this default 'lib' with 'lib64' iff:
-+-#  - we are on a Linux, kFreeBSD or Hurd system but NOT cross-compiling
-+-#  - we are NOT on debian
-+-#  - we are on a 64 bits system
-+-# reason is: amd64 ABI: http://www.x86-64.org/documentation/abi.pdf
-+-# For Debian with multiarch, use 'lib/${CMAKE_LIBRARY_ARCHITECTURE}' if
-+-# CMAKE_LIBRARY_ARCHITECTURE is set (which contains e.g. "i386-linux-gnu"
-+-# See http://wiki.debian.org/Multiarch
-+-if((CMAKE_SYSTEM_NAME MATCHES "Linux|kFreeBSD" OR CMAKE_SYSTEM_NAME STREQUAL "GNU")
-+-   AND NOT CMAKE_CROSSCOMPILING)
-+-  if (EXISTS "/etc/debian_version") # is this a debian system ?
-+-    if(CMAKE_LIBRARY_ARCHITECTURE)
-+-      set(_LIBDIR_DEFAULT "lib/${CMAKE_LIBRARY_ARCHITECTURE}")
-+-    endif()
-+-  else() # not debian, rely on CMAKE_SIZEOF_VOID_P:
-+-    if(NOT DEFINED CMAKE_SIZEOF_VOID_P)
-+-      message(AUTHOR_WARNING
-+-        "Unable to determine default LIB_INSTALL_LIBDIR directory because no target architecture is known. "
-+-        "Please enable at least one language before including KDEInstallDirs.")
-+-    else()
-+-      if("${CMAKE_SIZEOF_VOID_P}" EQUAL "8")
-+-        set(_LIBDIR_DEFAULT "lib64")
-+-      endif()
-+-    endif()
-+-  endif()
-+-endif()
-+ 
-+ set(_gnu_install_dirs_vars
-+     BINDIR
-+@@ -445,15 +416,15 @@ if(KDE_INSTALL_USE_QT_SYS_PATHS)
-+         "QtQuick2 imports"
-+         QML_INSTALL_DIR)
-+ else()
-+-    _define_relative(QTPLUGINDIR LIBDIR "plugins"
-++    _define_relative(QTPLUGINDIR LIBDIR "qt5/plugins"
-+         "Qt plugins"
-+         QT_PLUGIN_INSTALL_DIR)
-+ 
-+-    _define_relative(QTQUICKIMPORTSDIR QTPLUGINDIR "imports"
-++    _define_relative(QTQUICKIMPORTSDIR QTPLUGINDIR "qt5/imports"
-+         "QtQuick1 imports"
-+         IMPORTS_INSTALL_DIR)
-+ 
-+-    _define_relative(QMLDIR LIBDIR "qml"
-++    _define_relative(QMLDIR LIBDIR "qt5/qml"
-+         "QtQuick2 imports"
-+         QML_INSTALL_DIR)
-+ endif()
-+-- 
-+2.3.0
-+
-diff --git a/pkgs/development/libraries/kde-frameworks-5.8/kauth/kauth-policy-install.patch b/pkgs/development/libraries/kde-frameworks-5.8/kauth/kauth-policy-install.patch
-new file mode 100644
-index 000000000000..340155256f28
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.8/kauth/kauth-policy-install.patch
-@@ -0,0 +1,13 @@
-+diff --git a/KF5AuthConfig.cmake.in b/KF5AuthConfig.cmake.in
-+index e859ec7..9a8ab18 100644
-+--- a/KF5AuthConfig.cmake.in
-++++ b/KF5AuthConfig.cmake.in
-+@@ -4,7 +4,7 @@ set(KAUTH_STUB_FILES_DIR "${PACKAGE_PREFIX_DIR}/@KF5_DATA_INSTALL_DIR@/kauth/")
-+ 
-+ set(KAUTH_BACKEND_NAME "@KAUTH_BACKEND_NAME@")
-+ set(KAUTH_HELPER_BACKEND_NAME "@KAUTH_HELPER_BACKEND_NAME@")
-+-set(KAUTH_POLICY_FILES_INSTALL_DIR "@KAUTH_POLICY_FILES_INSTALL_DIR@")
-++set(KAUTH_POLICY_FILES_INSTALL_DIR "\${CMAKE_INSTALL_PREFIX}/share/polkit-1/actions")
-+ set(KAUTH_HELPER_INSTALL_DIR "@KAUTH_HELPER_INSTALL_DIR@")
-+ 
-+ find_dependency(KF5CoreAddons "@KF5_DEP_VERSION@")
-diff --git a/pkgs/development/libraries/kde-frameworks-5.8/kcmutils/kcmutils-pluginselector-follow-symlinks.patch b/pkgs/development/libraries/kde-frameworks-5.8/kcmutils/kcmutils-pluginselector-follow-symlinks.patch
-new file mode 100644
-index 000000000000..47b8dfad1800
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.8/kcmutils/kcmutils-pluginselector-follow-symlinks.patch
-@@ -0,0 +1,13 @@
-+diff --git a/src/kpluginselector.cpp b/src/kpluginselector.cpp
-+index c63241b..2243f94 100644
-+--- a/src/kpluginselector.cpp
-++++ b/src/kpluginselector.cpp
-+@@ -304,7 +304,7 @@ void KPluginSelector::addPlugins(const QString &componentName,
-+     QStringList desktopFileNames;
-+     const QStringList dirs = QStandardPaths::locateAll(QStandardPaths::GenericDataLocation, componentName + QStringLiteral("/kpartplugins"), QStandardPaths::LocateDirectory);
-+     Q_FOREACH (const QString &dir, dirs) {
-+-        QDirIterator it(dir, QStringList() << QStringLiteral("*.desktop"), QDir::NoFilter, QDirIterator::Subdirectories);
-++        QDirIterator it(dir, QStringList() << QStringLiteral("*.desktop"), QDir::NoFilter, QDirIterator::Subdirectories | QDirIterator::FollowSymlinks);
-+         while (it.hasNext()) {
-+             desktopFileNames.append(it.next());
-+         }
-diff --git a/pkgs/development/libraries/kde-frameworks-5.8/kconfigwidgets/kconfigwidgets-helpclient-follow-symlinks.patch b/pkgs/development/libraries/kde-frameworks-5.8/kconfigwidgets/kconfigwidgets-helpclient-follow-symlinks.patch
-new file mode 100644
-index 000000000000..3bd946cbd842
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.8/kconfigwidgets/kconfigwidgets-helpclient-follow-symlinks.patch
-@@ -0,0 +1,13 @@
-+diff --git a/src/khelpclient.cpp b/src/khelpclient.cpp
-+index 53a331e..80fbb01 100644
-+--- a/src/khelpclient.cpp
-++++ b/src/khelpclient.cpp
-+@@ -48,7 +48,7 @@ void KHelpClient::invokeHelp(const QString &anchor, const QString &_appname)
-+     QString docPath;
-+     const QStringList desktopDirs = QStandardPaths::standardLocations(QStandardPaths::ApplicationsLocation);
-+     Q_FOREACH (const QString &dir, desktopDirs) {
-+-        QDirIterator it(dir, QStringList() << appname + QLatin1String(".desktop"), QDir::NoFilter, QDirIterator::Subdirectories);
-++        QDirIterator it(dir, QStringList() << appname + QLatin1String(".desktop"), QDir::NoFilter, QDirIterator::Subdirectories | QDirIterator::FollowSymlinks);
-+         while (it.hasNext()) {
-+             const QString desktopPath(it.next());
-+             KDesktopFile desktopFile(desktopPath);
-diff --git a/pkgs/development/libraries/kde-frameworks-5.8/kdoctools/kdoctools-no-find-docbook-xml.patch b/pkgs/development/libraries/kde-frameworks-5.8/kdoctools/kdoctools-no-find-docbook-xml.patch
-new file mode 100644
-index 000000000000..4e3a33efab32
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.8/kdoctools/kdoctools-no-find-docbook-xml.patch
-@@ -0,0 +1,12 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 5c4863c..f731775 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -46,7 +46,6 @@ set_package_properties(LibXml2 PROPERTIES
-+                       )
-+ 
-+ 
-+-find_package(DocBookXML4 "4.5")
-+ 
-+ set_package_properties(DocBookXML4 PROPERTIES
-+                        TYPE REQUIRED
-diff --git a/pkgs/development/libraries/kde-frameworks-5.8/kinit/kinit-libpath.patch b/pkgs/development/libraries/kde-frameworks-5.8/kinit/kinit-libpath.patch
-new file mode 100644
-index 000000000000..a6ccb2085d32
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.8/kinit/kinit-libpath.patch
-@@ -0,0 +1,30 @@
-+diff --git a/src/kdeinit/kinit.cpp b/src/kdeinit/kinit.cpp
-+index 3c3c913..f510620 100644
-+--- a/src/kdeinit/kinit.cpp
-++++ b/src/kdeinit/kinit.cpp
-+@@ -652,15 +652,17 @@ static pid_t launch(int argc, const char *_name, const char *args,
-+         if (!libpath.isEmpty()) {
-+             if (!l.load()) {
-+                 if (libpath_relative) {
-+-                    // NB: Because Qt makes the actual dlopen() call, the
-+-                    //     RUNPATH of kdeinit is *not* respected - see
-+-                    //     https://sourceware.org/bugzilla/show_bug.cgi?id=13945
-+-                    //     - so we try hacking it in ourselves
-+-                    QString install_lib_dir = QFile::decodeName(
-+-                            CMAKE_INSTALL_PREFIX "/" LIB_INSTALL_DIR "/");
-+-                    libpath = install_lib_dir + libpath;
-+-                    l.setFileName(libpath);
-++                  // Use QT_PLUGIN_PATH to find shared library directories
-++                  // For KF5, the plugin path is /lib/plugins, so the kdeinit5
-++                  // shared libraries should be in /lib/plugins/../
-++                  const QRegExp pathSepRegExp(QString::fromLatin1("[:\b]"));
-++                  const QString up = QString::fromLocal8Bit("/../");
-++                  const QStringList paths = QString::fromLocal8Bit(qgetenv("QT_PLUGIN_PATH")).split(pathSepRegExp, QString::KeepEmptyParts);
-++                  Q_FOREACH (const QString &path, paths) {
-++                    l.setFileName(path + up + libpath);
-+                     l.load();
-++                    if (l.isLoaded()) break;
-++                  }
-+                 }
-+             }
-+             if (!l.isLoaded()) {
-diff --git a/pkgs/development/libraries/kde-frameworks-5.8/kpackage/0001-allow-external-paths.patch b/pkgs/development/libraries/kde-frameworks-5.8/kpackage/0001-allow-external-paths.patch
-new file mode 100644
-index 000000000000..440e979c0086
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.8/kpackage/0001-allow-external-paths.patch
-@@ -0,0 +1,25 @@
-+From fbf10d2059fa1f19a0f0cfa2fda0abb6c435fa78 Mon Sep 17 00:00:00 2001
-+From: Thomas Tuegel <ttuegel@gmail.com>
-+Date: Wed, 28 Jan 2015 07:15:30 -0600
-+Subject: [PATCH] allow external paths
-+
-+---
-+ src/kpackage/package.cpp | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/src/kpackage/package.cpp b/src/kpackage/package.cpp
-+index eb4a09b..f70f1a1 100644
-+--- a/src/kpackage/package.cpp
-++++ b/src/kpackage/package.cpp
-+@@ -758,7 +758,7 @@ PackagePrivate::PackagePrivate()
-+     : QSharedData(),
-+       fallbackPackage(0),
-+       metadata(0),
-+-      externalPaths(false),
-++      externalPaths(true),
-+       valid(false),
-+       checkedValid(false)
-+ {
-+-- 
-+2.1.4
-+
-diff --git a/pkgs/development/libraries/kde-frameworks-5.8/kservice/kservice-kbuildsycoca-follow-symlinks.patch b/pkgs/development/libraries/kde-frameworks-5.8/kservice/kservice-kbuildsycoca-follow-symlinks.patch
-new file mode 100644
-index 000000000000..e9bc418544ab
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.8/kservice/kservice-kbuildsycoca-follow-symlinks.patch
-@@ -0,0 +1,13 @@
-+diff --git a/src/kbuildsycoca/kbuildsycoca.cpp b/src/kbuildsycoca/kbuildsycoca.cpp
-+index 69b1427..9c37a49 100644
-+--- a/src/kbuildsycoca/kbuildsycoca.cpp
-++++ b/src/kbuildsycoca/kbuildsycoca.cpp
-+@@ -227,7 +227,7 @@ bool KBuildSycoca::build()
-+         QStringList relFiles;
-+         const QStringList dirs = QStandardPaths::locateAll(QStandardPaths::GenericDataLocation, g_resourceSubdir, QStandardPaths::LocateDirectory);
-+         Q_FOREACH (const QString &dir, dirs) {
-+-            QDirIterator it(dir, QDirIterator::Subdirectories);
-++            QDirIterator it(dir, QDirIterator::Subdirectories | QDirIterator::FollowSymlinks);
-+             while (it.hasNext()) {
-+                 const QString filePath = it.next();
-+                 Q_ASSERT(filePath.startsWith(dir)); // due to the line below...
-diff --git a/pkgs/development/libraries/kde-frameworks-5.8/kservice/kservice-kbuildsycoca-no-canonicalize-path.patch b/pkgs/development/libraries/kde-frameworks-5.8/kservice/kservice-kbuildsycoca-no-canonicalize-path.patch
-new file mode 100644
-index 000000000000..7e21ebfe86f2
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.8/kservice/kservice-kbuildsycoca-no-canonicalize-path.patch
-@@ -0,0 +1,13 @@
-+diff --git a/src/kbuildsycoca/vfolder_menu.cpp b/src/kbuildsycoca/vfolder_menu.cpp
-+index 2eb1275..e39a36f 100644
-+--- a/src/kbuildsycoca/vfolder_menu.cpp
-++++ b/src/kbuildsycoca/vfolder_menu.cpp
-+@@ -412,7 +412,7 @@ VFolderMenu::absoluteDir(const QString &_dir, const QString &baseDir, bool keepR
-+     }
-+ 
-+     if (!relative) {
-+-        QString resolved = QDir(dir).canonicalPath();
-++        QString resolved = QDir::cleanPath(dir);
-+         if (!resolved.isEmpty()) {
-+             dir = resolved;
-+         }
-diff --git a/pkgs/development/libraries/kde-frameworks-5.8/ktexteditor/0001-no-qcoreapplication.patch b/pkgs/development/libraries/kde-frameworks-5.8/ktexteditor/0001-no-qcoreapplication.patch
-new file mode 100644
-index 000000000000..c2e77a537c5a
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.8/ktexteditor/0001-no-qcoreapplication.patch
-@@ -0,0 +1,48 @@
-+From 71e28c7c6fdd1142f04c662f45cc8f779e457cda Mon Sep 17 00:00:00 2001
-+From: Thomas Tuegel <ttuegel@gmail.com>
-+Date: Sun, 15 Feb 2015 19:09:17 -0600
-+Subject: [PATCH] no qcoreapplication
-+
-+---
-+ src/syntax/data/katehighlightingindexer.cpp | 11 ++++-------
-+ 1 file changed, 4 insertions(+), 7 deletions(-)
-+
-+diff --git a/src/syntax/data/katehighlightingindexer.cpp b/src/syntax/data/katehighlightingindexer.cpp
-+index 3f02e8c..d1a865b 100644
-+--- a/src/syntax/data/katehighlightingindexer.cpp
-++++ b/src/syntax/data/katehighlightingindexer.cpp
-+@@ -49,19 +49,16 @@ QStringList readListing(const QString &fileName)
-+ 
-+ int main(int argc, char *argv[])
-+ {
-+-    // get app instance
-+-    QCoreApplication app(argc, argv);
-+-    
-+     // ensure enough arguments are passed
-+-    if (app.arguments().size() < 3)
-++    if (argc < 3)
-+         return 1;
-+ 
-+     // open schema
-+     QXmlSchema schema;
-+-    if (!schema.load(QUrl::fromLocalFile(app.arguments().at(2))))
-++    if (!schema.load(QUrl::fromLocalFile(QString::fromLocal8Bit(argv[2]))))
-+         return 2;
-+ 
-+-    const QString hlFilenamesListing = app.arguments().value(3);
-++    const QString hlFilenamesListing = QString::fromLocal8Bit(argv[3]);
-+     if (hlFilenamesListing.isEmpty()) {
-+         return 1;
-+     }
-+@@ -127,7 +124,7 @@ int main(int argc, char *argv[])
-+         return anyError;
-+     
-+     // create outfile, after all has worked!
-+-    QFile outFile(app.arguments().at(1));
-++    QFile outFile(QString::fromLocal8Bit(argv[1]));
-+     if (!outFile.open(QIODevice::WriteOnly | QIODevice::Truncate))
-+         return 7;
-+ 
-+-- 
-+2.1.4
-+
-diff --git a/pkgs/development/libraries/kde-frameworks-5.8/manifest.nix b/pkgs/development/libraries/kde-frameworks-5.8/manifest.nix
-new file mode 100644
-index 000000000000..86116dff5011
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.8/manifest.nix
-@@ -0,0 +1,580 @@
-+# This file is generated automatically. DO NOT EDIT!
-+{ stdenv, fetchurl, mirror }:
-+[
-+  {
-+    name = stdenv.lib.nameFromURL "kpackage-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/pr2pj0xx1xnxh3bz3zz5zymmmjfvdwks-kpackage-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/kpackage-5.8.0.tar.xz";
-+      sha256 = "1y4y8q5dvny00gyk5sgnack612jkpq8xlq899vp0821wf4df0r1a";
-+      name = "kpackage-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "kdesu-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/jwyz61xs4nl22wb1yahyq5kliqq1idsm-kdesu-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/kdesu-5.8.0.tar.xz";
-+      sha256 = "0bwxhg3bcha94k8bnlsmk0cadpx1aiyrsnzw2ivwswm2nyx1dv3v";
-+      name = "kdesu-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "kcoreaddons-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/7pg9x6wg9j16fqv9n8dhypriqpcssfsz-kcoreaddons-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/kcoreaddons-5.8.0.tar.xz";
-+      sha256 = "0msh83vqprl8lcm1z0jj4gpn2mrfrxrsf9w3dm4l66x0fh972w0f";
-+      name = "kcoreaddons-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "sonnet-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/353pfvh6mzhfkkd3w5fys3s4cabmcq51-sonnet-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/sonnet-5.8.0.tar.xz";
-+      sha256 = "09faq7j3f5divzpjfz103i0sih53fxnywfdbh1yg1wpf53afs1q7";
-+      name = "sonnet-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "kactivities-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/ik33fvbzj7arr9380jig3id3dadjspid-kactivities-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/kactivities-5.8.0.tar.xz";
-+      sha256 = "0jk3kmpsqv0bj7885lfiiwnhxw7vvqqpxnm774s946qgsbscbzsa";
-+      name = "kactivities-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "kio-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/vamd45ddai43sz2r6hqzp7mjvqa87273-kio-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/kio-5.8.0.tar.xz";
-+      sha256 = "08gzsnqfc8ql6183im21w3kb1x41gkxp5rbm9b1xj4sh2bjv12ba";
-+      name = "kio-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "knotifications-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/dxdpmbwhjn7dvs364shhzdx9ckpn8sbc-knotifications-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/knotifications-5.8.0.tar.xz";
-+      sha256 = "06wvwqprq7nr33jm0lcdzgf2nqaqcdq3h353pqqhx100b7j81pvq";
-+      name = "knotifications-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "kinit-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/m7m2cqs903l80zdd4sdgjkx9hph8d14b-kinit-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/kinit-5.8.0.tar.xz";
-+      sha256 = "058rd6n29jkx0fwgg76mnnhddpppby3ap1yaq3sivik5mk4dc2hk";
-+      name = "kinit-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "kitemmodels-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/qhv3rm3j022bqjpz5nwqjvxnkjg8zvsv-kitemmodels-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/kitemmodels-5.8.0.tar.xz";
-+      sha256 = "1m6pgm91baaqqf9vr1z5g649v2dzgms0k8rmq64c2bsp2s58y0gj";
-+      name = "kitemmodels-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "kbookmarks-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/192py0w7pzw5zq2536p1dg5wyk2cw520-kbookmarks-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/kbookmarks-5.8.0.tar.xz";
-+      sha256 = "0brlaim5ja8r9car3yjfsv1aw3g5309x3q0c3c6xhm5wchziyqqi";
-+      name = "kbookmarks-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "kguiaddons-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/mwnyb1bm3vvzn9qlsb3r4m3my9mynirr-kguiaddons-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/kguiaddons-5.8.0.tar.xz";
-+      sha256 = "11d0panxgk02zvanp8pfy9kap3qg9myasanzly1dd1xyvqvdv8w2";
-+      name = "kguiaddons-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "kglobalaccel-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/f2r6rdwgpgcz9hclwpv5pjfy3mv8slmc-kglobalaccel-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/kglobalaccel-5.8.0.tar.xz";
-+      sha256 = "0fw2si9zdq2nigjavfdy0ncwlxzra2wkdl84kyirwnm4mqvwwym4";
-+      name = "kglobalaccel-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "kauth-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/vvfki2y80hbgly49w4j2j3kv8zjxgg8m-kauth-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/kauth-5.8.0.tar.xz";
-+      sha256 = "1vzrafk13w2fyz1qz2xdkm60ajalbkky1ji9jn6bs5dhkywmfzqv";
-+      name = "kauth-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "kwallet-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/fy65566wbdry47fq4vm5ip4zdyraskch-kwallet-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/kwallet-5.8.0.tar.xz";
-+      sha256 = "1hwdfjh86calyq8y86n34ybgzadhx1xw9vpzkmkrdjaqkxd67jy8";
-+      name = "kwallet-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "solid-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/6k08mkbmg1dk1ckljjl2r6mrn20zivyq-solid-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/solid-5.8.0.tar.xz";
-+      sha256 = "07qjih5gla2y4a59x4jb25r00hr0wsk12cs5gbwd9vi5y0345yq3";
-+      name = "solid-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "kidletime-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/zvb2yl00v66ra6p88hg90v2n7h0xlkga-kidletime-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/kidletime-5.8.0.tar.xz";
-+      sha256 = "0bnhpsrf2bs08p9hjv254mxch2gnvv28pp9ab3bfp7crdj5dbrvy";
-+      name = "kidletime-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "kplotting-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/aicz3im9y74y3n0pw7pfqmwks6v1qckb-kplotting-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/kplotting-5.8.0.tar.xz";
-+      sha256 = "15iifzwq9ldimdl1fq4ns2lagmhqyciyi8ycwp7zhwz2a4yga1xi";
-+      name = "kplotting-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "kparts-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/f30idimxzr7vn9x4xqf1q4dnq4xkybi2-kparts-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/kparts-5.8.0.tar.xz";
-+      sha256 = "009qrz8x9j12rsr678yp0n4m61k2vqgpg2x0n4z0jnzl4hp8g4b2";
-+      name = "kparts-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "kdnssd-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/lq5gs7qa5jbzql3d90ny0ns9kvwn5nxq-kdnssd-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/kdnssd-5.8.0.tar.xz";
-+      sha256 = "0z8ssaxfff1ay9q0l3cp221nvnlg1vypd4ms8zdw7vglyzg3cvvg";
-+      name = "kdnssd-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "karchive-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/hplgp8rl8y132ngmb55b357nn18x9684-karchive-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/karchive-5.8.0.tar.xz";
-+      sha256 = "0cjwzmj4h6kf8ip4iy0vx97y49nkj0m68rgmwdp5w6wl9qsdymyr";
-+      name = "karchive-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "kded-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/hah2vldmgkvzxbrzfv5dwfg9wnf5k04r-kded-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/kded-5.8.0.tar.xz";
-+      sha256 = "18d8alv96i8a00rrylc19f7sc862zzrk5hk0dryyqyca7i4is0sv";
-+      name = "kded-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "kconfigwidgets-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/s3vfmb8y5r9ks3br1plpahg3mccxkwb3-kconfigwidgets-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/kconfigwidgets-5.8.0.tar.xz";
-+      sha256 = "08kvg4idmy6h2r49h9zl4s5qm18283i61vk7j9ajpzs2wj8f0yq9";
-+      name = "kconfigwidgets-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "kpty-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/zr8y35s1abk00d072i3wh0lrra7j9miv-kpty-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/kpty-5.8.0.tar.xz";
-+      sha256 = "0ycx73hxf257sc77x597a888ngrv9kw23qrv15pk40k4s9r927wj";
-+      name = "kpty-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "kwidgetsaddons-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/jnph6s99cfp9b1akfw7zg73jm0sjngqp-kwidgetsaddons-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/kwidgetsaddons-5.8.0.tar.xz";
-+      sha256 = "0ay4fxijmaxqaqkdswwqykq0xi99lj76rqllmn14w1vk60v7kc1c";
-+      name = "kwidgetsaddons-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "kcompletion-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/0win9qp98x332z1m2sln9mkqbdiq06jj-kcompletion-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/kcompletion-5.8.0.tar.xz";
-+      sha256 = "13r7zs6rbqx7ylipy8738l7565xi925y12sx8lcbdw7ib0dhz0wb";
-+      name = "kcompletion-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "frameworkintegration-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/m4ra9rcv4jpp60mw0s6ak3zkr1djwncl-frameworkintegration-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/frameworkintegration-5.8.0.tar.xz";
-+      sha256 = "11sbnfs7wy103v46wxsx9njsjskjdig80chx193wqqqyzbdwgq3f";
-+      name = "frameworkintegration-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "networkmanager-qt-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/88lzs61m9a65p1vhbyyvvqsza4pp8y8n-networkmanager-qt-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/networkmanager-qt-5.8.0.tar.xz";
-+      sha256 = "07c9n2clsvb152qcxs8mhinmy8hnzhij52xx9pkd0v0az6xmi23z";
-+      name = "networkmanager-qt-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "plasma-framework-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/mp3740pcgh3q2as67vw8cl6pd1mb7d42-plasma-framework-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/plasma-framework-5.8.0.tar.xz";
-+      sha256 = "1042fn164dx62gqh5fnlcid7vcpv0wqal35c2s5iv89xkpa48x82";
-+      name = "plasma-framework-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "kxmlgui-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/b0frky56prbmwk6v8bxgwya2x1hzi01c-kxmlgui-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/kxmlgui-5.8.0.tar.xz";
-+      sha256 = "1l3svzk312fv4zya7fglmy3wajr0dblfff8fdyrlfa6g4qqv0xzg";
-+      name = "kxmlgui-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "kitemviews-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/fa4nvdny3ca1a0dw23dv88kq1skwydck-kitemviews-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/kitemviews-5.8.0.tar.xz";
-+      sha256 = "1lryy36bm592kd1jiqxgs7s64bzfnn1mlxhi8cggckvcqc20jyfd";
-+      name = "kitemviews-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "kdeclarative-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/cnc3mvxf4xhhxffvdv982wya7ab5g13r-kdeclarative-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/kdeclarative-5.8.0.tar.xz";
-+      sha256 = "18yyhw4d3srlddj7ycn0qi6dcjc7hz0ml66fx2a3z8ljafplhf2n";
-+      name = "kdeclarative-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "kimageformats-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/s2n2g5ig1wqkyd11n0gc0ch3584k9qby-kimageformats-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/kimageformats-5.8.0.tar.xz";
-+      sha256 = "05nnipfq5qpqnh1drfjlbhz673zd3qi61jdx69vym5khfpxb7vaz";
-+      name = "kimageformats-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "kcodecs-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/ll6bzn3mhhf35p8xl32n3wxmcal3dk1i-kcodecs-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/kcodecs-5.8.0.tar.xz";
-+      sha256 = "1ipd85hgm53vv5qhfynzhb2gp6qiz0k4d31ailjm55czrirp02zc";
-+      name = "kcodecs-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "ktextwidgets-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/hkc48gibgnm02ywiddfq6qivwfji988a-ktextwidgets-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/ktextwidgets-5.8.0.tar.xz";
-+      sha256 = "05aigqfnp1dnrlfba59rr3ccbj06jmjfhja4iz8w3vizxpc2imcv";
-+      name = "ktextwidgets-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "threadweaver-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/r7aa4rhlyqhhrwlbnhgqn0w9nrazbva0-threadweaver-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/threadweaver-5.8.0.tar.xz";
-+      sha256 = "0fghim7rkdf50sydzsq2q8kr9fkh7ffldn660rf39amggarhnm1c";
-+      name = "threadweaver-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "kwindowsystem-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/mgb7hh4a1rc01xfilc9i39h0lc3gvx76-kwindowsystem-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/kwindowsystem-5.8.0.tar.xz";
-+      sha256 = "19caaxzps6fzi9w1k9jcyr1i6qq784q5hfkfvi7pz9aj09f89a65";
-+      name = "kwindowsystem-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "knewstuff-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/z00gzak0za0rvl9n98i074c9vn1ifjhq-knewstuff-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/knewstuff-5.8.0.tar.xz";
-+      sha256 = "0pjxia7baapbvx7hzmk2rgh08v5n5rd8cfa4mqqz8l7ak7pvaih8";
-+      name = "knewstuff-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "kcrash-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/7jz5m4rzrjg2sff80y7mvf62648ynd6r-kcrash-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/kcrash-5.8.0.tar.xz";
-+      sha256 = "02qb16pqdmcx5l5mvi6kxh8q00asq7vd2fp5n8rb8x73354njs2r";
-+      name = "kcrash-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "kpeople-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/57l0041ivb40zbx77hcxz0v29argmsx8-kpeople-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/kpeople-5.8.0.tar.xz";
-+      sha256 = "1id2wasxh7him48pnsf6biilakg1hk7by9blylpsxgcj97gzh5h5";
-+      name = "kpeople-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "kunitconversion-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/4lf9qjhf0m1c8r36vrs7xgxc61y0kn9m-kunitconversion-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/kunitconversion-5.8.0.tar.xz";
-+      sha256 = "1yhwrbzbsnw9hlbcx0bpivjgwshxy412sds4gg1fkr8iwl53a353";
-+      name = "kunitconversion-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "ktexteditor-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/d14ixg28zc0kvbrj9pyqjzch8vjqvf1k-ktexteditor-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/ktexteditor-5.8.0.tar.xz";
-+      sha256 = "0hlswklc9h87mj73qm3jdc1hjhrsav58a68rbssmxdzjvq13xz33";
-+      name = "ktexteditor-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "knotifyconfig-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/dbn61n194xfh880pba8dphr5xfxag9lm-knotifyconfig-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/knotifyconfig-5.8.0.tar.xz";
-+      sha256 = "1i7xcr21mjgd5ys6lhfy939v5sccq445bmjmgm3akwhvj98cm6vm";
-+      name = "knotifyconfig-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "kjobwidgets-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/w4fry4a11m0k7agginnj3j9hqjgnad0a-kjobwidgets-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/kjobwidgets-5.8.0.tar.xz";
-+      sha256 = "0fv4w6jb0kx7qcm1yqghxqvzk8zi9h91756b99y4201a8i9aiz67";
-+      name = "kjobwidgets-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "kconfig-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/bby9kv5kw0spadprnafjyyviqaixbk72-kconfig-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/kconfig-5.8.0.tar.xz";
-+      sha256 = "0l0ah29967jkr1ajv0lzjdk0gb97ypghd01fn0z32a8l6in4k8ql";
-+      name = "kconfig-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "kemoticons-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/mkk8jcv0v6qgpj88ngsic033as91bjrb-kemoticons-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/kemoticons-5.8.0.tar.xz";
-+      sha256 = "1c7xjwm99gg8q971wak6qk9xfmd9h365cqazqqkad9sg8ndfg5hj";
-+      name = "kemoticons-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "kdbusaddons-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/zx9ak27yf54asn5v65bkg7mxczpm852m-kdbusaddons-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/kdbusaddons-5.8.0.tar.xz";
-+      sha256 = "1aq0n05cpvx3zapgirbb8b45sfss148x3yshd9dwa9npqx3irjxi";
-+      name = "kdbusaddons-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "kdoctools-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/fg02vk213msvki571pnlbcsjc47dh4id-kdoctools-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/kdoctools-5.8.0.tar.xz";
-+      sha256 = "02qvyz102xyfl4qsfnnpdhg0lrwkd0fp95wgbk0zl7lbh261nm0j";
-+      name = "kdoctools-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "kapidox-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/xahpr44r52smzx3g71ss475qfyll1zw0-kapidox-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/kapidox-5.8.0.tar.xz";
-+      sha256 = "0l2vl6q67kripg3ajrm4lzxgg2hn18dbrgl5i3s34swg0ay668pr";
-+      name = "kapidox-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "extra-cmake-modules-1.8.0.tar.xz" ".tar";
-+    store = "/nix/store/gx034z2gbkgr2kd0kgm0g3yivkmxiqbd-extra-cmake-modules-1.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/extra-cmake-modules-1.8.0.tar.xz";
-+      sha256 = "0spmfcs94xc4wj42sk599c11yfmy6hg9g8c60cfh8gqyk9527g27";
-+      name = "extra-cmake-modules-1.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "attica-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/6p6grsyj3vlynq2800v1ybz5l2qi2dww-attica-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/attica-5.8.0.tar.xz";
-+      sha256 = "11fi00x78z7bm60n0gh3025ii1gplkjihgi4x97yjc6bdvr1xigb";
-+      name = "attica-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "kdewebkit-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/1ylslvzlbn52qszzzb1v5cwbbvj5gk7v-kdewebkit-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/kdewebkit-5.8.0.tar.xz";
-+      sha256 = "1h2qsmbc690apyg9ynff9vc1r3pbpb0369p02gbrn4m6yx40985r";
-+      name = "kdewebkit-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "kiconthemes-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/636lwcspq1ndm8q1dcw4yln7ramj59sn-kiconthemes-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/kiconthemes-5.8.0.tar.xz";
-+      sha256 = "0am9kxgwfnknnjnv7pcba55n0rg73lq6wxc5fyv4nz5g2r5c7rb0";
-+      name = "kiconthemes-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "ki18n-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/i7ls6hsr4a91ppnghn5z8hgb1lq2krfz-ki18n-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/ki18n-5.8.0.tar.xz";
-+      sha256 = "0jlw1bbza0kcnflvpw4nbamqxkj91ij5m31i5kj1kw48sc86l383";
-+      name = "ki18n-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "kcmutils-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/78j3wzxv01vgifmrqv8a9xhsamf1cbcv-kcmutils-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/kcmutils-5.8.0.tar.xz";
-+      sha256 = "0zm14mdg5mkczkihgwjwz99wjx30wm6c85dm75yaqhk2d3w1aj9w";
-+      name = "kcmutils-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "kxmlrpcclient-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/p9p7sks5g2zxqa9v7lphyk0vzxbrg0h8-kxmlrpcclient-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/kxmlrpcclient-5.8.0.tar.xz";
-+      sha256 = "0xdlz8lvi028h8d13l8zqlbsqqrlpm4x940chxhr92jxlicbhaw3";
-+      name = "kxmlrpcclient-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "kservice-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/gjm5i3lpn4h2sfcsjzz4yzm4pw6wzxkj-kservice-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/kservice-5.8.0.tar.xz";
-+      sha256 = "1jk4vh4x7bjr6gqgl118lkkbpmmj1c6y0afysjl9fa45by4bhyz8";
-+      name = "kservice-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "kdesignerplugin-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/vfjf7vs4sc13dwi21m4ikvr6qwvi1wlg-kdesignerplugin-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/kdesignerplugin-5.8.0.tar.xz";
-+      sha256 = "18ckgx4dvb4bzy38q0dsi23rp5yqjvynyz2yaisczi0fi4b4zn44";
-+      name = "kdesignerplugin-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "kjs-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/5kcpxkfv6l75pad56hk73i2aq6dhm98c-kjs-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/portingAids/kjs-5.8.0.tar.xz";
-+      sha256 = "0xy51dm8dmdj7rlz1sxyzbwmxyyv0ydhj6mvzk2a2kn1189dl8kz";
-+      name = "kjs-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "kross-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/x6zhp5010lwmbp8p0f3dg720iqh8d9xk-kross-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/portingAids/kross-5.8.0.tar.xz";
-+      sha256 = "15n2gqpxi96p899k8ggals2p9ym1hlksm1kpz7sjk33idljb9972";
-+      name = "kross-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "krunner-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/mxfd3j3r56048khysr8s5p6plw04g3wk-krunner-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/portingAids/krunner-5.8.0.tar.xz";
-+      sha256 = "0w0s56gaw6s6hiid6dngdgjlr9zzpp9wb6f2v3pk7lg9bxqjwlwh";
-+      name = "krunner-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "kjsembed-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/sxjsvg6x6wa0hsblsynnk6y2fp1f876l-kjsembed-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/portingAids/kjsembed-5.8.0.tar.xz";
-+      sha256 = "04sqva3qngjl73nl1f6mz8np7klbsxp1h6rrqzgln6jd35rzfabx";
-+      name = "kjsembed-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "kdelibs4support-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/w4s7ij8hj943nkgw9xi6i29hyadlg27i-kdelibs4support-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/portingAids/kdelibs4support-5.8.0.tar.xz";
-+      sha256 = "0j3jpz7zb1if9x91rz4fr6gny0a9r1c1z9796j0bn7b4frq7l232";
-+      name = "kdelibs4support-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "kmediaplayer-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/hbam3379ghcyfw7f34gaqx53s4b92khh-kmediaplayer-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/portingAids/kmediaplayer-5.8.0.tar.xz";
-+      sha256 = "0ys7q85942fd7cbpyjqj9wcn947v49f22aj64m8s40h7jiwidkpf";
-+      name = "kmediaplayer-5.8.0.tar.xz";
-+    };
-+  }
-+  {
-+    name = stdenv.lib.nameFromURL "khtml-5.8.0.tar.xz" ".tar";
-+    store = "/nix/store/ajxcmpx2xzy68ls0ilxiy4hslxmbwpc2-khtml-5.8.0.tar.xz";
-+    src = fetchurl {
-+      url = "${mirror}/stable/frameworks/5.8/portingAids/khtml-5.8.0.tar.xz";
-+      sha256 = "0z0123ajf80m99a8kx572nymgmxqrk7svdlja9zrmc9vpbmy643b";
-+      name = "khtml-5.8.0.tar.xz";
-+    };
-+  }
-+]
-diff --git a/pkgs/development/libraries/kde-frameworks-5.8/manifest.sh b/pkgs/development/libraries/kde-frameworks-5.8/manifest.sh
-new file mode 100755
-index 000000000000..9e44b18251af
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.8/manifest.sh
-@@ -0,0 +1,15 @@
-+#!/bin/sh
-+
-+if [ $# -eq 0 ]; then
-+
-+  # The extra slash at the end of the URL is necessary to stop wget
-+  # from recursing over the whole server! (No, it's not a bug.)
-+  $(nix-build ../../../.. -A autonix.manifest) \
-+    http://download.kde.org/stable/frameworks/5.8/ \
-+      -A '*.tar.xz'
-+
-+else
-+
-+  $(nix-build ../../../.. -A autonix.manifest) -A '*.tar.xz' "$@"
-+
-+fi
-diff --git a/pkgs/development/libraries/kde-frameworks-5.8/plasma-framework/plasma-framework-external-paths.patch b/pkgs/development/libraries/kde-frameworks-5.8/plasma-framework/plasma-framework-external-paths.patch
-new file mode 100644
-index 000000000000..9a22c0bdbcd5
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.8/plasma-framework/plasma-framework-external-paths.patch
-@@ -0,0 +1,13 @@
-+diff --git a/src/plasma/package.cpp b/src/plasma/package.cpp
-+index 07b3c90..84417e3 100644
-+--- a/src/plasma/package.cpp
-++++ b/src/plasma/package.cpp
-+@@ -791,7 +791,7 @@ PackagePrivate::PackagePrivate()
-+       servicePrefix("plasma-applet-"),
-+       fallbackPackage(0),
-+       metadata(0),
-+-      externalPaths(false),
-++      externalPaths(true),
-+       valid(false),
-+       checkedValid(false)
-+ {
-diff --git a/pkgs/development/libraries/kde-frameworks-5.8/renames.nix b/pkgs/development/libraries/kde-frameworks-5.8/renames.nix
-new file mode 100644
-index 000000000000..2a3e137c9fe6
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.8/renames.nix
-@@ -0,0 +1,70 @@
-+# DO NOT EDIT! This file is generated automatically.
-+{ }:
-+{
-+"Backend" = "plasma-framework";
-+"CTest" = "attica";
-+"ECM" = "extra-cmake-modules";
-+"KDED" = "kded";
-+"KF5Activities" = "kactivities";
-+"KF5Archive" = "karchive";
-+"KF5Attica" = "attica";
-+"KF5Auth" = "kauth";
-+"KF5Bookmarks" = "kbookmarks";
-+"KF5Codecs" = "kcodecs";
-+"KF5Completion" = "kcompletion";
-+"KF5Config" = "kconfig";
-+"KF5ConfigWidgets" = "kconfigwidgets";
-+"KF5CoreAddons" = "kcoreaddons";
-+"KF5Crash" = "kcrash";
-+"KF5DBusAddons" = "kdbusaddons";
-+"KF5DNSSD" = "kdnssd";
-+"KF5Declarative" = "kdeclarative";
-+"KF5DesignerPlugin" = "kdesignerplugin";
-+"KF5DocTools" = "kdoctools";
-+"KF5Emoticons" = "kemoticons";
-+"KF5FrameworkIntegration" = "frameworkintegration";
-+"KF5GlobalAccel" = "kglobalaccel";
-+"KF5GuiAddons" = "kguiaddons";
-+"KF5I18n" = "ki18n";
-+"KF5IconThemes" = "kiconthemes";
-+"KF5IdleTime" = "kidletime";
-+"KF5Init" = "kinit";
-+"KF5ItemModels" = "kitemmodels";
-+"KF5ItemViews" = "kitemviews";
-+"KF5JS" = "kjs";
-+"KF5JobWidgets" = "kjobwidgets";
-+"KF5JsEmbed" = "kjsembed";
-+"KF5KCMUtils" = "kcmutils";
-+"KF5KDE4Support" = "kdelibs4support";
-+"KF5KDELibs4Support" = "kdelibs4support";
-+"KF5KHtml" = "khtml";
-+"KF5KIO" = "kio";
-+"KF5Kross" = "kross";
-+"KF5MediaPlayer" = "kmediaplayer";
-+"KF5NetworkManagerQt" = "networkmanager-qt";
-+"KF5NewStuff" = "knewstuff";
-+"KF5Notifications" = "knotifications";
-+"KF5NotifyConfig" = "knotifyconfig";
-+"KF5Package" = "kpackage";
-+"KF5Parts" = "kparts";
-+"KF5People" = "kpeople";
-+"KF5Plasma" = "plasma-framework";
-+"KF5PlasmaQuick" = "plasma-framework";
-+"KF5Plotting" = "kplotting";
-+"KF5Pty" = "kpty";
-+"KF5Runner" = "krunner";
-+"KF5Service" = "kservice";
-+"KF5Solid" = "solid";
-+"KF5Sonnet" = "sonnet";
-+"KF5Su" = "kdesu";
-+"KF5TextEditor" = "ktexteditor";
-+"KF5TextWidgets" = "ktextwidgets";
-+"KF5ThreadWeaver" = "threadweaver";
-+"KF5UnitConversion" = "kunitconversion";
-+"KF5Wallet" = "kwallet";
-+"KF5WebKit" = "kdewebkit";
-+"KF5WidgetsAddons" = "kwidgetsaddons";
-+"KF5WindowSystem" = "kwindowsystem";
-+"KF5XmlGui" = "kxmlgui";
-+"KF5XmlRpcClient" = "kxmlrpcclient";
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks-5.8/setup-hook.sh b/pkgs/development/libraries/kde-frameworks-5.8/setup-hook.sh
-new file mode 100644
-index 000000000000..a8d9b7e0e36f
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks-5.8/setup-hook.sh
-@@ -0,0 +1 @@
-+addToSearchPath XDG_DATA_DIRS @out@/share
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d5c695c99fbc..c8c90b71ee1c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6085,7 +6085,8 @@ let
+diff --git a/pkgs/desktops/plasma-5.2/default.nix b/pkgs/desktops/plasma-5.2/default.nix
+index dfaafa06a77a..0b70e816c207 100644
+--- a/pkgs/desktops/plasma-5.2/default.nix
++++ b/pkgs/desktops/plasma-5.2/default.nix
+@@ -163,5 +163,6 @@ in
+     startkde = pkgs.callPackage ./startkde {
+       inherit (kf5) kconfig kinit kservice;
+       inherit (plasma5) plasma-desktop plasma-workspace;
++      inherit qt5;
+     };
+   }
+diff --git a/pkgs/desktops/plasma-5.2/dependencies.nix b/pkgs/desktops/plasma-5.2/dependencies.nix
+index e96a5afbdbc1..cb23102aa1f7 100644
+--- a/pkgs/desktops/plasma-5.2/dependencies.nix
++++ b/pkgs/desktops/plasma-5.2/dependencies.nix
+@@ -18,7 +18,7 @@
    };
  
-   kf57 = recurseIntoAttrs (callPackage ../development/libraries/kde-frameworks-5.7 { });
--  kf5_latest = kf57;
-+  kf58 = recurseIntoAttrs (callPackage ../development/libraries/kde-frameworks-5.8 { });
-+  kf5_latest = kf58;
-   kf5_stable = kf57;
+   breeze = {
+-    buildInputs = [ "ECM" "KDE4" "KDecoration2" "KF5" "KF5Config" "KF5ConfigWidgets" "KF5CoreAddons" "KF5FrameworkIntegration" "KF5I18n" "KF5Service" "KF5WindowSystem" "PkgConfig" "Qt5" "Qt5Core" "Qt5DBus" "Qt5Widgets" "Qt5X11Extras" "XCB" ];
++    buildInputs = [ "ECM" "KDE4" "KDecoration2" "KF5" "KF5Config" "KF5ConfigWidgets" "KF5CoreAddons" "KF5FrameworkIntegration" "KF5GuiAddons" "KF5I18n" "KF5Service" "KF5WindowSystem" "PkgConfig" "Qt5" "Qt5Core" "Qt5DBus" "Qt5Widgets" "Qt5X11Extras" "XCB" ];
+     nativeBuildInputs = [ "cmake" ];
+     propagatedBuildInputs = [  ];
+     propagatedNativeBuildInputs = [  ];
+@@ -34,7 +34,7 @@
+   };
  
-   krb5 = callPackage ../development/libraries/kerberos/krb5.nix {
+   kde-gtk-config = {
+-    buildInputs = [ "ECM" "GTK2" "GTK3" "KF5" "KF5Archive" "KF5ConfigWidgets" "KF5I18n" "KF5KCMUtils" "KF5NewStuff" "Qt5" "Qt5NO_MODULE" "Qt5Test" "Qt5Widgets" ];
++    buildInputs = [ "ECM" "GTK2" "GTK3" "KF5" "KF5Archive" "KF5ConfigWidgets" "KF5I18n" "KF5IconThemes" "KF5KCMUtils" "KF5KIO" "KF5NewStuff" "Qt5" "Qt5NO_MODULE" "Qt5Network" "Qt5Test" "Qt5Widgets" ];
+     nativeBuildInputs = [ "cmake" ];
+     propagatedBuildInputs = [  ];
+     propagatedNativeBuildInputs = [  ];
+@@ -138,7 +138,7 @@
+   };
+ 
+   kwin = {
+-    buildInputs = [ "ECM" "EGL" "KDecoration2" "KF5" "KF5Activities" "KF5Completion" "KF5Config" "KF5ConfigWidgets" "KF5CoreAddons" "KF5Crash" "KF5Declarative" "KF5DocTools" "KF5GlobalAccel" "KF5I18n" "KF5Init" "KF5KCMUtils" "KF5KIO" "KF5NewStuff" "KF5Notifications" "KF5Plasma" "KF5Service" "KF5Wayland" "KF5WidgetsAddons" "KF5WindowSystem" "KF5XmlGui" "Libinput" "Qt5" "Qt5Concurrent" "Qt5Core" "Qt5DBus" "Qt5Multimedia" "Qt5QUIET" "Qt5Quick" "Qt5QuickWidgets" "Qt5Script" "Qt5Test" "Qt5UiTools" "Qt5Widgets" "Qt5X11Extras" "UDev" "Wayland" "X11" "XCB" "XKB" "epoxy" ];
++    buildInputs = [ "ECM" "EGL" "KDecoration2" "KF5" "KF5Activities" "KF5Completion" "KF5Config" "KF5ConfigWidgets" "KF5CoreAddons" "KF5Crash" "KF5Declarative" "KF5DocTools" "KF5GlobalAccel" "KF5I18n" "KF5IconThemes" "KF5Init" "KF5KCMUtils" "KF5KIO" "KF5NewStuff" "KF5Notifications" "KF5Plasma" "KF5Service" "KF5Wayland" "KF5WidgetsAddons" "KF5WindowSystem" "KF5XmlGui" "Libinput" "Qt5" "Qt5Concurrent" "Qt5Core" "Qt5DBus" "Qt5Multimedia" "Qt5QUIET" "Qt5Quick" "Qt5QuickWidgets" "Qt5Script" "Qt5Test" "Qt5UiTools" "Qt5Widgets" "Qt5X11Extras" "UDev" "Wayland" "X11" "XCB" "XKB" "epoxy" ];
+     nativeBuildInputs = [ "cmake" ];
+     propagatedBuildInputs = [  ];
+     propagatedNativeBuildInputs = [  ];
+@@ -186,7 +186,7 @@
+   };
+ 
+   milou = {
+-    buildInputs = [ "ECM" "KF5" "KF5Declarative" "KF5I18n" "KF5Plasma" "KF5Runner" "KdepimLibs" "Qt5" "Qt5NO_MODULE" "Qt5Qml" "Qt5Quick" "Qt5Script" "Qt5Test" "Qt5Widgets" ];
++    buildInputs = [ "ECM" "KF5" "KF5CoreAddons" "KF5Declarative" "KF5I18n" "KF5Plasma" "KF5Runner" "KF5Service" "KdepimLibs" "Qt5" "Qt5NO_MODULE" "Qt5Qml" "Qt5Quick" "Qt5Script" "Qt5Test" "Qt5Widgets" ];
+     nativeBuildInputs = [ "cmake" ];
+     propagatedBuildInputs = [  ];
+     propagatedNativeBuildInputs = [  ];
+@@ -194,7 +194,7 @@
+   };
+ 
+   muon = {
+-    buildInputs = [ "AkabeiClient" "AppstreamQt" "BODEGA" "DebconfKDE" "ECM" "KF5" "KF5Attica" "KF5Config" "KF5ConfigWidgets" "KF5CoreAddons" "KF5DBusAddons" "KF5Declarative" "KF5I18n" "KF5KDELibs4Support" "KF5NewStuff" "KF5Notifications" "KF5Plasma" "KF5Solid" "KF5Wallet" "KF5WidgetsAddons" "Phonon4Qt5" "QApt" "Qca-qt5" "Qt5" "Qt5Concurrent" "Qt5DBus" "Qt5Network" "Qt5Qml" "Qt5QuickWidgets" "Qt5Svg" "Qt5Test" "Qt5Widgets" "Qt5Xml" "QtOAuth" "packagekitqt5" ];
++    buildInputs = [ "AkabeiClient" "AppstreamQt" "BODEGA" "DebconfKDE" "ECM" "KF5" "KF5Attica" "KF5Config" "KF5ConfigWidgets" "KF5CoreAddons" "KF5DBusAddons" "KF5Declarative" "KF5I18n" "KF5IconThemes" "KF5ItemViews" "KF5KDELibs4Support" "KF5KIO" "KF5NewStuff" "KF5Notifications" "KF5Plasma" "KF5Solid" "KF5Wallet" "KF5WidgetsAddons" "Phonon4Qt5" "QApt" "Qca-qt5" "Qt5" "Qt5Concurrent" "Qt5DBus" "Qt5Network" "Qt5Qml" "Qt5QuickWidgets" "Qt5Svg" "Qt5Test" "Qt5Widgets" "Qt5Xml" "QtOAuth" "packagekitqt5" ];
+     nativeBuildInputs = [ "cmake" ];
+     propagatedBuildInputs = [  ];
+     propagatedNativeBuildInputs = [  ];
+@@ -202,7 +202,7 @@
+   };
+ 
+   oxygen = {
+-    buildInputs = [ "ECM" "KDE4" "KDE4Workspace" "KF5" "KF5Completion" "KF5Config" "KF5FrameworkIntegration" "KF5GuiAddons" "KF5I18n" "KF5Service" "KF5WidgetsAddons" "KF5WindowSystem" "PkgConfig" "Qt5" "Qt5Widgets" "Qt5X11Extras" "XCB" ];
++    buildInputs = [ "ECM" "KDE4" "KDE4Workspace" "KF5" "KF5Completion" "KF5Config" "KF5FrameworkIntegration" "KF5GuiAddons" "KF5I18n" "KF5Service" "KF5WidgetsAddons" "KF5WindowSystem" "PkgConfig" "Qt5" "Qt5DBus" "Qt5Widgets" "Qt5X11Extras" "XCB" ];
+     nativeBuildInputs = [ "cmake" ];
+     propagatedBuildInputs = [  ];
+     propagatedNativeBuildInputs = [  ];
+@@ -218,7 +218,7 @@
+   };
+ 
+   plasma-desktop = {
+-    buildInputs = [ "Boost" "ECM" "Fontconfig" "Freetype" "GLIB2" "KDE4" "KF5" "KF5Activities" "KF5Attica" "KF5Auth" "KF5Baloo" "KF5DocTools" "KF5Emoticons" "KF5I18n" "KF5ItemModels" "KF5KCMUtils" "KF5KDELibs4Support" "KF5NewStuff" "KF5NotifyConfig" "KF5Plasma" "KF5PlasmaQuick" "KF5Runner" "KF5Wallet" "KRunnerAppDBusInterface" "KSMServerDBusInterface" "KWinDBusInterface" "LibKWorkspace" "LibTaskManager" "OpenGL" "OpenGLES" "PackageKitQt5" "Phonon4Qt5" "PulseAudio" "Qt4" "Qt5" "Qt5Concurrent" "Qt5DBus" "Qt5Quick" "Qt5QuickWidgets" "Qt5Svg" "Qt5Test" "Qt5Widgets" "Qt5X11Extras" "ScreenSaverDBusInterface" "Strigi" "USB" "X11" "XCB" ];
++    buildInputs = [ "Boost" "ECM" "Fontconfig" "Freetype" "GLIB2" "KDE4" "KF5" "KF5Activities" "KF5Attica" "KF5Auth" "KF5Baloo" "KF5DocTools" "KF5Emoticons" "KF5GlobalAccel" "KF5I18n" "KF5ItemModels" "KF5KCMUtils" "KF5KDELibs4Support" "KF5NewStuff" "KF5NotifyConfig" "KF5Plasma" "KF5PlasmaQuick" "KF5Runner" "KF5Wallet" "KRunnerAppDBusInterface" "KSMServerDBusInterface" "KWinDBusInterface" "LibKWorkspace" "LibTaskManager" "OpenGL" "OpenGLES" "PackageKitQt5" "Phonon4Qt5" "PulseAudio" "Qt4" "Qt5" "Qt5Concurrent" "Qt5DBus" "Qt5Quick" "Qt5QuickWidgets" "Qt5Svg" "Qt5Test" "Qt5Widgets" "Qt5X11Extras" "ScreenSaverDBusInterface" "Strigi" "USB" "X11" "XCB" ];
+     nativeBuildInputs = [ "cmake" ];
+     propagatedBuildInputs = [  ];
+     propagatedNativeBuildInputs = [  ];
+@@ -241,14 +241,6 @@
+     propagatedUserEnvPkgs = [  ];
+   };
+ 
+-  plasma-workspace-wallpaper = {
+-    buildInputs = [ "ECM" ];
+-    nativeBuildInputs = [ "cmake" ];
+-    propagatedBuildInputs = [  ];
+-    propagatedNativeBuildInputs = [  ];
+-    propagatedUserEnvPkgs = [  ];
+-  };
+-
+   plasma-workspace-wallpapers = {
+     buildInputs = [ "ECM" ];
+     nativeBuildInputs = [ "cmake" ];
+diff --git a/pkgs/desktops/plasma-5.2/manifest.nix b/pkgs/desktops/plasma-5.2/manifest.nix
+index 154c1aa98fd1..3a2dcebbc616 100644
+--- a/pkgs/desktops/plasma-5.2/manifest.nix
++++ b/pkgs/desktops/plasma-5.2/manifest.nix
+@@ -2,651 +2,318 @@
+ { stdenv, fetchurl, mirror }:
+ [
+   {
+-    name = stdenv.lib.nameFromURL "kwin-5.2.0.1.tar.xz" ".tar";
+-    store = "/nix/store/n6p747v05l1bs1l6802apii9wad8111v-kwin-5.2.0.1.tar.xz";
++    name = stdenv.lib.nameFromURL "kdecoration-5.2.2.tar.xz" ".tar";
++    store = "/nix/store/cppfn3gd3ff2x6llz9gmnbg2plyhxkgb-kdecoration-5.2.2.tar.xz";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.0/kwin-5.2.0.1.tar.xz";
+-      sha256 = "0jfzrhcnfi4v8qa0hcj0hmvjq0gd7ampq9qvl0s4bd3n6g92pn5f";
+-      name = "kwin-5.2.0.1.tar.xz";
++      url = "${mirror}/stable/plasma/5.2.2/kdecoration-5.2.2.tar.xz";
++      sha256 = "1a4vaflzr1vz0v9pp4w1nxs1qpc1yixl0llj8mjx7f2aw03yjdil";
++      name = "kdecoration-5.2.2.tar.xz";
+     };
+   }
+   {
+-    name = stdenv.lib.nameFromURL "ksshaskpass-5.2.0.tar.xz" ".tar";
+-    store = "/nix/store/gv341fwlrzw3svd2vr5b8wxcjk93r64v-ksshaskpass-5.2.0.tar.xz";
++    name = stdenv.lib.nameFromURL "kdeplasma-addons-5.2.2.tar.xz" ".tar";
++    store = "/nix/store/k0i9hbdiqchd6c4802mgsj6ys0i20cq7-kdeplasma-addons-5.2.2.tar.xz";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.0/ksshaskpass-5.2.0.tar.xz";
+-      sha256 = "17xjlb1gwxcdxzfadv0brr6ainnw25m681p013na182zigx9f9bv";
+-      name = "ksshaskpass-5.2.0.tar.xz";
++      url = "${mirror}/stable/plasma/5.2.2/kdeplasma-addons-5.2.2.tar.xz";
++      sha256 = "0zzzbpgllaj9kqfca9lqqgjmlybhfga5gazfwh4gmfd6vrvsv4zq";
++      name = "kdeplasma-addons-5.2.2.tar.xz";
+     };
+   }
+   {
+-    name = stdenv.lib.nameFromURL "kio-extras-5.2.0.tar.xz" ".tar";
+-    store = "/nix/store/iilra8kczb0waqigff390x2j2svkv5ba-kio-extras-5.2.0.tar.xz";
++    name = stdenv.lib.nameFromURL "powerdevil-5.2.2.tar.xz" ".tar";
++    store = "/nix/store/q64lvc2svj9ab9ghr7vxgs5y6ghnhv26-powerdevil-5.2.2.tar.xz";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.0/kio-extras-5.2.0.tar.xz";
+-      sha256 = "1c5qhp6axzbn5mla9q6qk0aalm0n4hvs6c4d9pclbcv58ysv3vw5";
+-      name = "kio-extras-5.2.0.tar.xz";
++      url = "${mirror}/stable/plasma/5.2.2/powerdevil-5.2.2.tar.xz";
++      sha256 = "07p7rxmfykf03m12mpmxi5whgnizvhxbks888zd4hzy42ln8byvd";
++      name = "powerdevil-5.2.2.tar.xz";
+     };
+   }
+   {
+-    name = stdenv.lib.nameFromURL "kmenuedit-5.2.0.tar.xz" ".tar";
+-    store = "/nix/store/4qcwcvnyqnpa6b7my8aqrp6v2zadz91m-kmenuedit-5.2.0.tar.xz";
++    name = stdenv.lib.nameFromURL "polkit-kde-agent-1-5.2.2.tar.xz" ".tar";
++    store = "/nix/store/vg1jxzylncp5nz0pp41mxc1a6djv9gx5-polkit-kde-agent-1-5.2.2.tar.xz";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.0/kmenuedit-5.2.0.tar.xz";
+-      sha256 = "1qg7dh42lyp6mrckxjz07mmhk589d3wr080vljbm6hkgqm3aq7zr";
+-      name = "kmenuedit-5.2.0.tar.xz";
++      url = "${mirror}/stable/plasma/5.2.2/polkit-kde-agent-1-5.2.2.tar.xz";
++      sha256 = "18krrgcmgmw5ivmhn1i83gl2b90k1pimk91z6sqimcfabsm2207q";
++      name = "polkit-kde-agent-1-5.2.2.tar.xz";
+     };
+   }
+   {
+-    name = stdenv.lib.nameFromURL "libbluedevil-5.2.0.tar.xz" ".tar";
+-    store = "/nix/store/d7nkh5p51ab5ag94yi3ggxjpbwn2k6g3-libbluedevil-5.2.0.tar.xz";
++    name = stdenv.lib.nameFromURL "baloo-5.6.2.tar.xz" ".tar";
++    store = "/nix/store/ghvcq3c2q539avg2n1cm94zs0r4wkkc3-baloo-5.6.2.tar.xz";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.0/libbluedevil-5.2.0.tar.xz";
+-      sha256 = "0s06kn9aqkyyfj1n6cb2hhnnqymwzljavfwj0f88mrkjrdf65bq9";
+-      name = "libbluedevil-5.2.0.tar.xz";
++      url = "${mirror}/stable/plasma/5.2.2/baloo-5.6.2.tar.xz";
++      sha256 = "14sq0fyy1792m8dqasr52syls2i8rbl2h333z6q9vjfp8zg1bgra";
++      name = "baloo-5.6.2.tar.xz";
+     };
+   }
+   {
+-    name = stdenv.lib.nameFromURL "libkscreen-5.2.0.tar.xz" ".tar";
+-    store = "/nix/store/49pgxmxbn2qs5dzgf3iiwcaazj9ipiy3-libkscreen-5.2.0.tar.xz";
++    name = stdenv.lib.nameFromURL "libbluedevil-5.2.2.tar.xz" ".tar";
++    store = "/nix/store/f4awl52gqj3w1lsy73v6pfazzb1rjmca-libbluedevil-5.2.2.tar.xz";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.0/libkscreen-5.2.0.tar.xz";
+-      sha256 = "1v75qi7b0m8fqdj5b38ypwgp1djkg408a4csn57y3pjgp7k69k53";
+-      name = "libkscreen-5.2.0.tar.xz";
++      url = "${mirror}/stable/plasma/5.2.2/libbluedevil-5.2.2.tar.xz";
++      sha256 = "1m0g8i6a40jxjfsf24g2x29xik0qwja80az8i6v42jqjigdxqgsz";
++      name = "libbluedevil-5.2.2.tar.xz";
+     };
+   }
+   {
+-    name = stdenv.lib.nameFromURL "kde-gtk-config-5.2.0.tar.xz" ".tar";
+-    store = "/nix/store/vf2cvrr4p7ydz36ir0cjd3p0yqa3cwpj-kde-gtk-config-5.2.0.tar.xz";
++    name = stdenv.lib.nameFromURL "ksysguard-5.2.2.tar.xz" ".tar";
++    store = "/nix/store/n78bf9pd2cxf0a8jh0snfl8dfqn59lv7-ksysguard-5.2.2.tar.xz";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.0/kde-gtk-config-5.2.0.tar.xz";
+-      sha256 = "1gafqrb5sg6jm4g3kivnwax05lq6gilzg8pc8k6dsnchyqzilbki";
+-      name = "kde-gtk-config-5.2.0.tar.xz";
++      url = "${mirror}/stable/plasma/5.2.2/ksysguard-5.2.2.tar.xz";
++      sha256 = "0sz2zjbh9zm0v16n7nfskrx5q5g0p4szqxh3fxkwvjysafvbbm2j";
++      name = "ksysguard-5.2.2.tar.xz";
+     };
+   }
+   {
+-    name = stdenv.lib.nameFromURL "kdeplasma-addons-5.2.0.tar.xz" ".tar";
+-    store = "/nix/store/4qgb1w08k6ffyipfwbrj19pgpihg3pk7-kdeplasma-addons-5.2.0.tar.xz";
++    name = stdenv.lib.nameFromURL "kwin-5.2.2.tar.xz" ".tar";
++    store = "/nix/store/pdjszd0xl49ak7g2sxs9gy0yxfkqyl7w-kwin-5.2.2.tar.xz";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.0/kdeplasma-addons-5.2.0.tar.xz";
+-      sha256 = "168bl9g1s9piy0bwrx7f8pbvn3jamw1rp90rihydamm3s54p1ykw";
+-      name = "kdeplasma-addons-5.2.0.tar.xz";
++      url = "${mirror}/stable/plasma/5.2.2/kwin-5.2.2.tar.xz";
++      sha256 = "1h78nb9g7ynmsx9w9gi54xzn2v3pn88fc1s9hf7w6bjbj55nmxnc";
++      name = "kwin-5.2.2.tar.xz";
+     };
+   }
+   {
+-    name = stdenv.lib.nameFromURL "plasma-desktop-5.2.0.tar.xz" ".tar";
+-    store = "/nix/store/sjqqnbp8s802rz6ydn3if77hr57njwpk-plasma-desktop-5.2.0.tar.xz";
++    name = stdenv.lib.nameFromURL "oxygen-5.2.2.tar.xz" ".tar";
++    store = "/nix/store/5sjd1yal83dsp0sc5yb118w846ypqs3l-oxygen-5.2.2.tar.xz";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.0/plasma-desktop-5.2.0.tar.xz";
+-      sha256 = "0xld7kxa8p78kw5f1a75nc0n69jn6vfp8nm40qqdhy2y3m5cc8p9";
+-      name = "plasma-desktop-5.2.0.tar.xz";
++      url = "${mirror}/stable/plasma/5.2.2/oxygen-5.2.2.tar.xz";
++      sha256 = "1hkm02plbsmbypywr4f84j8bb4fy9pv91rh8j8g99pahyxqjjkzm";
++      name = "oxygen-5.2.2.tar.xz";
+     };
+   }
+   {
+-    name = stdenv.lib.nameFromURL "systemsettings-5.2.0.tar.xz" ".tar";
+-    store = "/nix/store/b0pjfkpqsvfywawinn6a3q42r675q0gw-systemsettings-5.2.0.tar.xz";
++    name = stdenv.lib.nameFromURL "libksysguard-5.2.2.tar.xz" ".tar";
++    store = "/nix/store/qfim9g5jafl8c0pzd764i4y9mh2aziji-libksysguard-5.2.2.tar.xz";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.0/systemsettings-5.2.0.tar.xz";
+-      sha256 = "0yk1zn0kkjb9rcmqa2n10igcnk2fm06gfn7fgb4mcb2vjvv7a8y0";
+-      name = "systemsettings-5.2.0.tar.xz";
++      url = "${mirror}/stable/plasma/5.2.2/libksysguard-5.2.2.tar.xz";
++      sha256 = "0pa1lqccih6d0axv4k6dbm79jlqcy6alx6zp9npbms04w004fmav";
++      name = "libksysguard-5.2.2.tar.xz";
+     };
+   }
+   {
+-    name = stdenv.lib.nameFromURL "polkit-kde-agent-1-5.2.0.tar.xz" ".tar";
+-    store = "/nix/store/ri0bgnblm2s7jsyvarvn0nrmnsgbv9wv-polkit-kde-agent-1-5.2.0.tar.xz";
++    name = stdenv.lib.nameFromURL "khotkeys-5.2.2.tar.xz" ".tar";
++    store = "/nix/store/1acfqi39blv2phqn5ypsbjfwb4yy6ac9-khotkeys-5.2.2.tar.xz";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.0/polkit-kde-agent-1-5.2.0.tar.xz";
+-      sha256 = "14b5z2ijlrv7h2bh6dxyd6r4qschzh1l2iqix63nbfa5nxyfc67q";
+-      name = "polkit-kde-agent-1-5.2.0.tar.xz";
++      url = "${mirror}/stable/plasma/5.2.2/khotkeys-5.2.2.tar.xz";
++      sha256 = "16g51xs0l2fzqd9vf7qy2kda8hlnknxmxbb30wl8fc566pss4xcj";
++      name = "khotkeys-5.2.2.tar.xz";
+     };
+   }
+   {
+-    name = stdenv.lib.nameFromURL "milou-5.2.0.tar.xz" ".tar";
+-    store = "/nix/store/gsmn9sv15f7iwk8hbh074rnm03ig5yhi-milou-5.2.0.tar.xz";
++    name = stdenv.lib.nameFromURL "plasma-nm-5.2.2.tar.xz" ".tar";
++    store = "/nix/store/h2imh1yn683vahz76y2cxvc53c3zg61m-plasma-nm-5.2.2.tar.xz";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.0/milou-5.2.0.tar.xz";
+-      sha256 = "02gd7012zbiaxhb6wliapfcb4spjrdgnhvhl3y64ixqrx2b032a5";
+-      name = "milou-5.2.0.tar.xz";
++      url = "${mirror}/stable/plasma/5.2.2/plasma-nm-5.2.2.tar.xz";
++      sha256 = "1031l97b652v2rhzwkwrl1zjm2z0lgg12p88r4sfyp8xzbr5vvsd";
++      name = "plasma-nm-5.2.2.tar.xz";
+     };
+   }
+   {
+-    name = stdenv.lib.nameFromURL "kinfocenter-5.2.0.tar.xz" ".tar";
+-    store = "/nix/store/xfnj3gy03ynfaazy82gkxijm9fykwk4x-kinfocenter-5.2.0.tar.xz";
++    name = stdenv.lib.nameFromURL "libmm-qt-5.2.2.tar.xz" ".tar";
++    store = "/nix/store/mpnx11ji4qfgfylm3fy18y0gfcfiyccs-libmm-qt-5.2.2.tar.xz";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.0/kinfocenter-5.2.0.tar.xz";
+-      sha256 = "151flq4w6m94jgfrzbf3w3v11xybx92xd0nv0bdh5vvaxg97dac9";
+-      name = "kinfocenter-5.2.0.tar.xz";
++      url = "${mirror}/stable/plasma/5.2.2/libmm-qt-5.2.2.tar.xz";
++      sha256 = "0z71fn5f5ch4g4bc2nvqx8lj63bw5lxf3axrb6zn4wqviy9345fd";
++      name = "libmm-qt-5.2.2.tar.xz";
+     };
+   }
+   {
+-    name = stdenv.lib.nameFromURL "kdecoration-5.2.0.tar.xz" ".tar";
+-    store = "/nix/store/dqqb6cvwcd43yanifka0kmx1pdhryjcj-kdecoration-5.2.0.tar.xz";
++    name = stdenv.lib.nameFromURL "libkscreen-5.2.2.tar.xz" ".tar";
++    store = "/nix/store/dshgq9mha8j254d0x1w0k6cp2xh12y0y-libkscreen-5.2.2.tar.xz";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.0/kdecoration-5.2.0.tar.xz";
+-      sha256 = "135i1maqp0q9aa312l0dqfkmxjq12mri2zjwg03wzgmmy5b9wm52";
+-      name = "kdecoration-5.2.0.tar.xz";
++      url = "${mirror}/stable/plasma/5.2.2/libkscreen-5.2.2.tar.xz";
++      sha256 = "0ymck8yb7kphp7nd7l2kfas420qjkqay4wwxav80ga8zb5m4v9ky";
++      name = "libkscreen-5.2.2.tar.xz";
+     };
+   }
+   {
+-    name = stdenv.lib.nameFromURL "kde-cli-tools-5.2.0.tar.xz" ".tar";
+-    store = "/nix/store/zfnbl0kbh4x3lpalc7irjgynl53mcf52-kde-cli-tools-5.2.0.tar.xz";
++    name = stdenv.lib.nameFromURL "plasma-workspace-5.2.2.tar.xz" ".tar";
++    store = "/nix/store/g72bj559sk724zyv63mwv97bdkybphwq-plasma-workspace-5.2.2.tar.xz";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.0/kde-cli-tools-5.2.0.tar.xz";
+-      sha256 = "0lr3ir8kfq1x0yn0ahhlks0ikxxqbyj6jdmkdlr8hz5ivcpr64mq";
+-      name = "kde-cli-tools-5.2.0.tar.xz";
++      url = "${mirror}/stable/plasma/5.2.2/plasma-workspace-5.2.2.tar.xz";
++      sha256 = "0wh5m525f5bdcr9mygm9q9cjwnr46irjx1xdsn873v75nxm16x5i";
++      name = "plasma-workspace-5.2.2.tar.xz";
+     };
+   }
+   {
+-    name = stdenv.lib.nameFromURL "kscreen-5.2.0.tar.xz" ".tar";
+-    store = "/nix/store/w2gq2s7lgf637qn0f5a0dh06i7mkjhki-kscreen-5.2.0.tar.xz";
++    name = stdenv.lib.nameFromURL "muon-5.2.2.tar.xz" ".tar";
++    store = "/nix/store/x1lkv4pra7zd0gxqshvfk7fd6p52phgd-muon-5.2.2.tar.xz";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.0/kscreen-5.2.0.tar.xz";
+-      sha256 = "09f77vszpni93ahm31gsb7lg4lidchppa1kd9s8q98yf2rb9hl55";
+-      name = "kscreen-5.2.0.tar.xz";
++      url = "${mirror}/stable/plasma/5.2.2/muon-5.2.2.tar.xz";
++      sha256 = "1p4mamqd3xayffm6h40z5k5s24cda92vdagp916wzgzvqq9rxrl2";
++      name = "muon-5.2.2.tar.xz";
+     };
+   }
+   {
+-    name = stdenv.lib.nameFromURL "plasma-workspace-wallpapers-5.2.0.tar.xz" ".tar";
+-    store = "/nix/store/3rzwgwlzbmin9sjpp614bavjmrqqwk9x-plasma-workspace-wallpapers-5.2.0.tar.xz";
++    name = stdenv.lib.nameFromURL "kio-extras-5.2.2.tar.xz" ".tar";
++    store = "/nix/store/301jm0fc13y1fnaliifrczpb6i3vnq0q-kio-extras-5.2.2.tar.xz";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.0/plasma-workspace-wallpapers-5.2.0.tar.xz";
+-      sha256 = "1xb500w5y9jn6xyayw5v28qsy6xp0pfb3ydciga77h1xd59wp0ym";
+-      name = "plasma-workspace-wallpapers-5.2.0.tar.xz";
++      url = "${mirror}/stable/plasma/5.2.2/kio-extras-5.2.2.tar.xz";
++      sha256 = "18ypgzn7zib0z6gs32l1yzwcgkk7jzwrc66j7yl19nl3j8ijflab";
++      name = "kio-extras-5.2.2.tar.xz";
+     };
+   }
+   {
+-    name = stdenv.lib.nameFromURL "sddm-kcm-5.2.0.tar.xz" ".tar";
+-    store = "/nix/store/q3wbyymqnxwcv9c58fxc4fg2c6pc2d5r-sddm-kcm-5.2.0.tar.xz";
++    name = stdenv.lib.nameFromURL "kscreen-5.2.2.tar.xz" ".tar";
++    store = "/nix/store/dr2k13fzyclv2zfq09s0mhi36mxp1byq-kscreen-5.2.2.tar.xz";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.0/sddm-kcm-5.2.0.tar.xz";
+-      sha256 = "0ds4qlgwzbpa32w3mlhf64p64n1jifm6797v6jb5v3qjnamlpk96";
+-      name = "sddm-kcm-5.2.0.tar.xz";
++      url = "${mirror}/stable/plasma/5.2.2/kscreen-5.2.2.tar.xz";
++      sha256 = "0mg34046p12102kc1kkvv7famxrx3m3zvgvhllbq29pzqrhgyq7c";
++      name = "kscreen-5.2.2.tar.xz";
+     };
+   }
+   {
+-    name = stdenv.lib.nameFromURL "libksysguard-5.2.0.tar.xz" ".tar";
+-    store = "/nix/store/n50iq06yz6z2n2n7wh10ww7cks22zz4z-libksysguard-5.2.0.tar.xz";
++    name = stdenv.lib.nameFromURL "milou-5.2.2.tar.xz" ".tar";
++    store = "/nix/store/whdyjzwz2f2ps9250w0w85rfc2nwakk8-milou-5.2.2.tar.xz";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.0/libksysguard-5.2.0.tar.xz";
+-      sha256 = "0jfyy90zdajpxy5yy9w14n8r8jx7d6bdwss7h8rrkp5zljp9nzwp";
+-      name = "libksysguard-5.2.0.tar.xz";
++      url = "${mirror}/stable/plasma/5.2.2/milou-5.2.2.tar.xz";
++      sha256 = "0j70v090i6qx1y92mhnasrwx6zlwj81nly6csk4zxbrqlk1mpzfr";
++      name = "milou-5.2.2.tar.xz";
+     };
+   }
+   {
+-    name = stdenv.lib.nameFromURL "oxygen-5.2.0.tar.xz" ".tar";
+-    store = "/nix/store/60kb2hhwlmykfx5mc2s8hyd8zh6ngrpv-oxygen-5.2.0.tar.xz";
++    name = stdenv.lib.nameFromURL "kfilemetadata-5.6.2.tar.xz" ".tar";
++    store = "/nix/store/giyrg1kmry1p29l2j39lqqahfrsnnx93-kfilemetadata-5.6.2.tar.xz";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.0/oxygen-5.2.0.tar.xz";
+-      sha256 = "1wad5m36h31y99v4gwx19n3k14xxc0hvp9c4n3g67fyy8pjnr0ax";
+-      name = "oxygen-5.2.0.tar.xz";
++      url = "${mirror}/stable/plasma/5.2.2/kfilemetadata-5.6.2.tar.xz";
++      sha256 = "0nkb4nzpjhpy3b2ma9ikdl29lypqrn0qj1cjn4qvrrgviqd1lj89";
++      name = "kfilemetadata-5.6.2.tar.xz";
+     };
+   }
+   {
+-    name = stdenv.lib.nameFromURL "khelpcenter-5.2.0.tar.xz" ".tar";
+-    store = "/nix/store/dfi8w8dsk5cxbyhm5kznja6kxda23n8j-khelpcenter-5.2.0.tar.xz";
++    name = stdenv.lib.nameFromURL "oxygen-fonts-5.2.2.tar.xz" ".tar";
++    store = "/nix/store/xwld1167hfar6ndwyfpv4iykxkk4fx3l-oxygen-fonts-5.2.2.tar.xz";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.0/khelpcenter-5.2.0.tar.xz";
+-      sha256 = "1a5z2bvxjdwp81jnyrdf7q591k6ql504argl7lg3pbvph08rc0rs";
+-      name = "khelpcenter-5.2.0.tar.xz";
++      url = "${mirror}/stable/plasma/5.2.2/oxygen-fonts-5.2.2.tar.xz";
++      sha256 = "1xrzhg2255zz1hva210wnzsz537dxc2xlzbiqbzwknh3mpp7hb90";
++      name = "oxygen-fonts-5.2.2.tar.xz";
+     };
+   }
+   {
+-    name = stdenv.lib.nameFromURL "baloo-5.6.0.tar.xz" ".tar";
+-    store = "/nix/store/sgm5dcgmw5cwz60hhhqnlgxq1ck1cffh-baloo-5.6.0.tar.xz";
++    name = stdenv.lib.nameFromURL "breeze-5.2.2.tar.xz" ".tar";
++    store = "/nix/store/0k4ljr8hp0xibwhykrqgf6md92f9p172-breeze-5.2.2.tar.xz";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.0/baloo-5.6.0.tar.xz";
+-      sha256 = "1py0npkf8s46zwbg23cn49f777fc9cid1njg8crc8h71md71j614";
+-      name = "baloo-5.6.0.tar.xz";
++      url = "${mirror}/stable/plasma/5.2.2/breeze-5.2.2.tar.xz";
++      sha256 = "0q44bq1j3ap0wj1v582sks87ji2w4m7armb7g9p7jxzjv07hsj2v";
++      name = "breeze-5.2.2.tar.xz";
+     };
+   }
+   {
+-    name = stdenv.lib.nameFromURL "plasma-workspace-5.2.0.tar.xz" ".tar";
+-    store = "/nix/store/g2ar4zpsc36zalpd5frzdpxscgzg727b-plasma-workspace-5.2.0.tar.xz";
++    name = stdenv.lib.nameFromURL "sddm-kcm-5.2.2.tar.xz" ".tar";
++    store = "/nix/store/znayhrzlj9j5pspb7364yql46g0yrkqp-sddm-kcm-5.2.2.tar.xz";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.0/plasma-workspace-5.2.0.tar.xz";
+-      sha256 = "1swii172mv32837kgcxnmafs1blpgpdn6hda07f1aanaz4scxvj3";
+-      name = "plasma-workspace-5.2.0.tar.xz";
++      url = "${mirror}/stable/plasma/5.2.2/sddm-kcm-5.2.2.tar.xz";
++      sha256 = "1wpafks11017m5hqprbr0qbv9wn2516nm9m5bxcs93c572f6dnkr";
++      name = "sddm-kcm-5.2.2.tar.xz";
+     };
+   }
+   {
+-    name = stdenv.lib.nameFromURL "kwrited-5.2.0.tar.xz" ".tar";
+-    store = "/nix/store/r5qz9f2s7q0i00lsp86fv1b500cr2x0n-kwrited-5.2.0.tar.xz";
++    name = stdenv.lib.nameFromURL "kmenuedit-5.2.2.tar.xz" ".tar";
++    store = "/nix/store/29jgl4ygjk8770iqpdxnyfh7f4xaiv2w-kmenuedit-5.2.2.tar.xz";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.0/kwrited-5.2.0.tar.xz";
+-      sha256 = "0rg1ml7m6f2kql4qi9pg8dd66hr7rxqgyjg3rs66diibz383cjzb";
+-      name = "kwrited-5.2.0.tar.xz";
++      url = "${mirror}/stable/plasma/5.2.2/kmenuedit-5.2.2.tar.xz";
++      sha256 = "0hwqjj247yjvxp923bqx3q78q6bav962crhrfs5phf3a22v1s5vw";
++      name = "kmenuedit-5.2.2.tar.xz";
+     };
+   }
+   {
+-    name = stdenv.lib.nameFromURL "libmm-qt-5.2.0.tar.xz" ".tar";
+-    store = "/nix/store/6fzkxwzqysgwjzmiyg16fdasp64gik52-libmm-qt-5.2.0.tar.xz";
++    name = stdenv.lib.nameFromURL "plasma-workspace-wallpapers-5.2.2.tar.xz" ".tar";
++    store = "/nix/store/rdgh3m2w5bl5smc0hwcrhi04yh8x7g43-plasma-workspace-wallpapers-5.2.2.tar.xz";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.0/libmm-qt-5.2.0.tar.xz";
+-      sha256 = "07flvspy3qs2mhjxnwy3l8giw296p3501ad1hr3bnjidm2iykc6s";
+-      name = "libmm-qt-5.2.0.tar.xz";
++      url = "${mirror}/stable/plasma/5.2.2/plasma-workspace-wallpapers-5.2.2.tar.xz";
++      sha256 = "15jw1cb4mgk5fqsmyq8wyl7xc36zyjpr1k585nxg8kqi9376rmlp";
++      name = "plasma-workspace-wallpapers-5.2.2.tar.xz";
+     };
+   }
+   {
+-    name = stdenv.lib.nameFromURL "plasma-nm-5.2.0.tar.xz" ".tar";
+-    store = "/nix/store/9n79gfai09ydrjf12ckqviqaf5jkwar8-plasma-nm-5.2.0.tar.xz";
++    name = stdenv.lib.nameFromURL "kinfocenter-5.2.2.tar.xz" ".tar";
++    store = "/nix/store/a49lq7sggqarnbwcmgx82dvkb6z96zmi-kinfocenter-5.2.2.tar.xz";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.0/plasma-nm-5.2.0.tar.xz";
+-      sha256 = "0br2mqx8g660jcs1hiwssg6fdiddn4zk78kdmcgkpq93y5ysdf5c";
+-      name = "plasma-nm-5.2.0.tar.xz";
++      url = "${mirror}/stable/plasma/5.2.2/kinfocenter-5.2.2.tar.xz";
++      sha256 = "0axh3glf25110ixqgiswlv4x4gj73j61spg4pb9gfvvsi53rcqkl";
++      name = "kinfocenter-5.2.2.tar.xz";
+     };
+   }
+   {
+-    name = stdenv.lib.nameFromURL "kwayland-5.2.0.tar.xz" ".tar";
+-    store = "/nix/store/jidv4bi8f2iyg3zhdqip5f7lkwmgav94-kwayland-5.2.0.tar.xz";
++    name = stdenv.lib.nameFromURL "ksshaskpass-5.2.2.tar.xz" ".tar";
++    store = "/nix/store/zhpxalhlqyz0cwsx2s1b0bzrg7rs2y8m-ksshaskpass-5.2.2.tar.xz";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.0/kwayland-5.2.0.tar.xz";
+-      sha256 = "1w872ask0w9gbw46dx3si124gmzkapj7naysgrb5zdcdf8avcgqy";
+-      name = "kwayland-5.2.0.tar.xz";
++      url = "${mirror}/stable/plasma/5.2.2/ksshaskpass-5.2.2.tar.xz";
++      sha256 = "052apq5l34fa6ibwr9b67jkwj6d4calyv3b20n1556zmfy8skfpj";
++      name = "ksshaskpass-5.2.2.tar.xz";
+     };
+   }
+   {
+-    name = stdenv.lib.nameFromURL "ksysguard-5.2.0.tar.xz" ".tar";
+-    store = "/nix/store/s4xb576g8hjpl39ysbmzlsw19a99zssy-ksysguard-5.2.0.tar.xz";
++    name = stdenv.lib.nameFromURL "kwrited-5.2.2.tar.xz" ".tar";
++    store = "/nix/store/aaa6yzg06wf0nrnbkhsfrlj1lln6jqsd-kwrited-5.2.2.tar.xz";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.0/ksysguard-5.2.0.tar.xz";
+-      sha256 = "0kd103kzxgsgrrhfjacy50gg6wsvqa9ix9xk5nb59bbdzj0b4km1";
+-      name = "ksysguard-5.2.0.tar.xz";
++      url = "${mirror}/stable/plasma/5.2.2/kwrited-5.2.2.tar.xz";
++      sha256 = "1fx162rsydmsqhfvg6mypb6xrnl3xvsgrzss25bi2w51w1wylg6h";
++      name = "kwrited-5.2.2.tar.xz";
+     };
+   }
+   {
+-    name = stdenv.lib.nameFromURL "kfilemetadata-5.6.0.tar.xz" ".tar";
+-    store = "/nix/store/rvjxs89p415z52nhzrmci6s91nb0fy5a-kfilemetadata-5.6.0.tar.xz";
++    name = stdenv.lib.nameFromURL "systemsettings-5.2.2.tar.xz" ".tar";
++    store = "/nix/store/5qb2ifxfz5dp4xl6a0kdxf3yp7rc2bh5-systemsettings-5.2.2.tar.xz";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.0/kfilemetadata-5.6.0.tar.xz";
+-      sha256 = "0vg9lc6d2q6bx53lixcmdhfgwqqr3hfl6g3pvgss237kd3fbb94n";
+-      name = "kfilemetadata-5.6.0.tar.xz";
++      url = "${mirror}/stable/plasma/5.2.2/systemsettings-5.2.2.tar.xz";
++      sha256 = "09217sradvh5ygf0k4sx4j73c7bs4svljmswpsag3b27mhmcr4cz";
++      name = "systemsettings-5.2.2.tar.xz";
+     };
+   }
+   {
+-    name = stdenv.lib.nameFromURL "bluedevil-5.2.0.tar.xz" ".tar";
+-    store = "/nix/store/w4s1zfgmallmqq400pvh6zy9qrss6206-bluedevil-5.2.0.tar.xz";
++    name = stdenv.lib.nameFromURL "kwayland-5.2.2.tar.xz" ".tar";
++    store = "/nix/store/w5w35h0d8bcilmyi246ilfkn3wlzbvh7-kwayland-5.2.2.tar.xz";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.0/bluedevil-5.2.0.tar.xz";
+-      sha256 = "01a3h0jp9nq9fs1zv4wp7jgmpv4nscflb3nkz93dg0g1bis1kgnh";
+-      name = "bluedevil-5.2.0.tar.xz";
++      url = "${mirror}/stable/plasma/5.2.2/kwayland-5.2.2.tar.xz";
++      sha256 = "1ywp5b7v5x1lvnz330fgv8ss6ba6jcc59r75x96g15cpxj4np997";
++      name = "kwayland-5.2.2.tar.xz";
+     };
+   }
+   {
+-    name = stdenv.lib.nameFromURL "breeze-5.2.0.tar.xz" ".tar";
+-    store = "/nix/store/yyq50zwlb2xxahkb6w0zvz41rz2gg4k1-breeze-5.2.0.tar.xz";
++    name = stdenv.lib.nameFromURL "khelpcenter-5.2.2.tar.xz" ".tar";
++    store = "/nix/store/wlzijg52dxs70i3a3ah95jwxp3c3ir82-khelpcenter-5.2.2.tar.xz";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.0/breeze-5.2.0.tar.xz";
+-      sha256 = "1s8381nhszb2d7b0r6rmngnkgw28xxsfhnginbcb6zkljgprnkkh";
+-      name = "breeze-5.2.0.tar.xz";
++      url = "${mirror}/stable/plasma/5.2.2/khelpcenter-5.2.2.tar.xz";
++      sha256 = "0r1jwf3zyqhg3ixg64ankb9k8pb2cm9k2ykjxs6zkdxrmzqczd87";
++      name = "khelpcenter-5.2.2.tar.xz";
+     };
+   }
+   {
+-    name = stdenv.lib.nameFromURL "oxygen-fonts-5.2.0.tar.xz" ".tar";
+-    store = "/nix/store/96is0p4rp0nqv9yllqrk9xhv4fa86gan-oxygen-fonts-5.2.0.tar.xz";
++    name = stdenv.lib.nameFromURL "bluedevil-5.2.2.tar.xz" ".tar";
++    store = "/nix/store/b010icvzwl4m7pxcam4g75l5l68gni0r-bluedevil-5.2.2.tar.xz";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.0/oxygen-fonts-5.2.0.tar.xz";
+-      sha256 = "102hycnk4naysmyj87mv1sm41aq214f3wjzzi429r0i135wdblki";
+-      name = "oxygen-fonts-5.2.0.tar.xz";
++      url = "${mirror}/stable/plasma/5.2.2/bluedevil-5.2.2.tar.xz";
++      sha256 = "193jrrcqkz1v8dh6wmjipnnpcs17fawciy6q285ipxhas1ma93hs";
++      name = "bluedevil-5.2.2.tar.xz";
+     };
+   }
+   {
+-    name = stdenv.lib.nameFromURL "powerdevil-5.2.0.tar.xz" ".tar";
+-    store = "/nix/store/lqny6rqbrgpadkm6d1s52i9959zwhjh8-powerdevil-5.2.0.tar.xz";
++    name = stdenv.lib.nameFromURL "kde-cli-tools-5.2.2.tar.xz" ".tar";
++    store = "/nix/store/5yc85mx30w54d25a8zivbw77s2vhlng8-kde-cli-tools-5.2.2.tar.xz";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.0/powerdevil-5.2.0.tar.xz";
+-      sha256 = "1mi60xn4pgwrq4w3i45gxqjqqfwjxzkkyx89fkwwj1xv68bkwshs";
+-      name = "powerdevil-5.2.0.tar.xz";
++      url = "${mirror}/stable/plasma/5.2.2/kde-cli-tools-5.2.2.tar.xz";
++      sha256 = "0rx7xi5f4cx4y9kry56mjcqkk8sllw1rwv74hq81nyz6wlcq20zm";
++      name = "kde-cli-tools-5.2.2.tar.xz";
+     };
+   }
+   {
+-    name = stdenv.lib.nameFromURL "muon-5.2.0.tar.xz" ".tar";
+-    store = "/nix/store/f7i8c6ig71506aqcmj3mp8yapyid5zki-muon-5.2.0.tar.xz";
++    name = stdenv.lib.nameFromURL "plasma-desktop-5.2.2.tar.xz" ".tar";
++    store = "/nix/store/k5fzvwdsv7s9na2a3rr2cxysh194rbmq-plasma-desktop-5.2.2.tar.xz";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.0/muon-5.2.0.tar.xz";
+-      sha256 = "15vcrm7y5khpc0rngzqbhizg2w0rz6adf5v3cpwafmqaq3iqlcb7";
+-      name = "muon-5.2.0.tar.xz";
++      url = "${mirror}/stable/plasma/5.2.2/plasma-desktop-5.2.2.tar.xz";
++      sha256 = "04zid1d4qmw56210hricn2mf04pv28p2063lhax2z3wxynq0wjyl";
++      name = "plasma-desktop-5.2.2.tar.xz";
+     };
+   }
+   {
+-    name = stdenv.lib.nameFromURL "khotkeys-5.2.0.tar.xz" ".tar";
+-    store = "/nix/store/6sqh6vy8i8xg5xqh0b2ic1a3wb1nv2p8-khotkeys-5.2.0.tar.xz";
++    name = stdenv.lib.nameFromURL "kde-gtk-config-5.2.2.tar.xz" ".tar";
++    store = "/nix/store/fimbgb9rhzcqmbzhspvdfkl818frpklf-kde-gtk-config-5.2.2.tar.xz";
+     src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.0/khotkeys-5.2.0.tar.xz";
+-      sha256 = "187757g70wjq1v9r7nf3fxc6233sb5m28s4aswlm7rjvys5lmkch";
+-      name = "khotkeys-5.2.0.tar.xz";
+-    };
+-  }
+-  {
+-    name = stdenv.lib.nameFromURL "kwin-5.2.0.tar.xz" ".tar";
+-    store = "/nix/store/hrv9ikwphl3mg8sk6i8b9q3wj5ca24ni-kwin-5.2.0.tar.xz";
+-    src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.0/kwin-5.2.0.tar.xz";
+-      sha256 = "0ys76xllgr2034bxpr5m1qm5v8qp8wnzn09f6gghcvnm3lqki79q";
+-      name = "kwin-5.2.0.tar.xz";
+-    };
+-  }
+-  {
+-    name = stdenv.lib.nameFromURL "kio-extras-5.2.1.tar.xz" ".tar";
+-    store = "/nix/store/79invr6hmjir390chxkbqwijfl47sn44-kio-extras-5.2.1.tar.xz";
+-    src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.1/kio-extras-5.2.1.tar.xz";
+-      sha256 = "0b410hrwpanshvnr3qsgcpza142d178nr3hsgb0r0ssfh0wycmm8";
+-      name = "kio-extras-5.2.1.tar.xz";
+-    };
+-  }
+-  {
+-    name = stdenv.lib.nameFromURL "kde-gtk-config-5.2.1.tar.xz" ".tar";
+-    store = "/nix/store/wp46hfmfna4343jryqnxgkx0i73w206m-kde-gtk-config-5.2.1.tar.xz";
+-    src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.1/kde-gtk-config-5.2.1.tar.xz";
+-      sha256 = "0d1ll4wx1wr14rczjmzxpfiwp67i0ljn172c9w8vhvrv7gy579vw";
+-      name = "kde-gtk-config-5.2.1.tar.xz";
+-    };
+-  }
+-  {
+-    name = stdenv.lib.nameFromURL "oxygen-5.2.1.tar.xz" ".tar";
+-    store = "/nix/store/qsi6ridvxykn2qpdq6h8s85dcnn04l1a-oxygen-5.2.1.tar.xz";
+-    src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.1/oxygen-5.2.1.tar.xz";
+-      sha256 = "1aj9y24ii51av8ydkk07nj666xk6igqkqqhlcpcc513qy87l041l";
+-      name = "oxygen-5.2.1.tar.xz";
+-    };
+-  }
+-  {
+-    name = stdenv.lib.nameFromURL "khotkeys-5.2.1.tar.xz" ".tar";
+-    store = "/nix/store/98gn6w9nnzl0901dgs7kzm9j5kgf9i75-khotkeys-5.2.1.tar.xz";
+-    src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.1/khotkeys-5.2.1.tar.xz";
+-      sha256 = "012hnykqwx4asmbsd84kqzrq90bwkpryh7nribpsc99kwlngdgsn";
+-      name = "khotkeys-5.2.1.tar.xz";
+-    };
+-  }
+-  {
+-    name = stdenv.lib.nameFromURL "plasma-desktop-5.2.1.tar.xz" ".tar";
+-    store = "/nix/store/ndkx7f2agaxdgn0l8yz9p3a0ahkhbyy8-plasma-desktop-5.2.1.tar.xz";
+-    src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.1/plasma-desktop-5.2.1.tar.xz";
+-      sha256 = "08pjyvb8lzjd0pmc72k8c6jcgprzq0g8psd5vhmvw614j9pz1a5d";
+-      name = "plasma-desktop-5.2.1.tar.xz";
+-    };
+-  }
+-  {
+-    name = stdenv.lib.nameFromURL "baloo-5.6.1.tar.xz" ".tar";
+-    store = "/nix/store/qjcgng89qgribr5np0vrvj86jvvprsg4-baloo-5.6.1.tar.xz";
+-    src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.1/baloo-5.6.1.tar.xz";
+-      sha256 = "1agf2vqkx9hb95di99c65752q9wjnyhkz1iwwvyk1n1a7jzvdqf2";
+-      name = "baloo-5.6.1.tar.xz";
+-    };
+-  }
+-  {
+-    name = stdenv.lib.nameFromURL "sddm-kcm-5.2.1.tar.xz" ".tar";
+-    store = "/nix/store/g5lazmji9vlyiqkl6sj8h6i0yzdgnx1k-sddm-kcm-5.2.1.tar.xz";
+-    src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.1/sddm-kcm-5.2.1.tar.xz";
+-      sha256 = "0jjis582j1rk8ss64ys94izsg29sik0khv3czzw5zjqns22kn2r3";
+-      name = "sddm-kcm-5.2.1.tar.xz";
+-    };
+-  }
+-  {
+-    name = stdenv.lib.nameFromURL "powerdevil-5.2.1.tar.xz" ".tar";
+-    store = "/nix/store/dv4cbwkmvpinz0v3s9y6p0ifci0q5fh0-powerdevil-5.2.1.tar.xz";
+-    src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.1/powerdevil-5.2.1.tar.xz";
+-      sha256 = "147hpzwmw0vxysp7wv0fhmrgaw1aclap70ii7i5pz05k093xngfm";
+-      name = "powerdevil-5.2.1.tar.xz";
+-    };
+-  }
+-  {
+-    name = stdenv.lib.nameFromURL "plasma-workspace-wallpaper-5.2.1.tar.xz" ".tar";
+-    store = "/nix/store/mfchg5yspiyzvhhp5qh6j3zwfnwpca70-plasma-workspace-wallpaper-5.2.1.tar.xz";
+-    src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.1/plasma-workspace-wallpaper-5.2.1.tar.xz";
+-      sha256 = "0cr6s3rs2gz8cq93q7l2w2g0ibzqqlyh0v1nkzhpyxqq0vggjliw";
+-      name = "plasma-workspace-wallpaper-5.2.1.tar.xz";
+-    };
+-  }
+-  {
+-    name = stdenv.lib.nameFromURL "libbluedevil-5.2.1.tar.xz" ".tar";
+-    store = "/nix/store/iwiksm38d0ywn3x4rvcfjiynknxmy628-libbluedevil-5.2.1.tar.xz";
+-    src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.1/libbluedevil-5.2.1.tar.xz";
+-      sha256 = "1wqk03pxl2bzy4f77fy1zwlrlv3k96x9xz8qnavkir9j0i3ijndp";
+-      name = "libbluedevil-5.2.1.tar.xz";
+-    };
+-  }
+-  {
+-    name = stdenv.lib.nameFromURL "kfilemetadata-5.6.1.tar.xz" ".tar";
+-    store = "/nix/store/m3f02ph2gqj8zw3p1kq86ih6m423i670-kfilemetadata-5.6.1.tar.xz";
+-    src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.1/kfilemetadata-5.6.1.tar.xz";
+-      sha256 = "0w6dzhng4wp4mrxnq6859np6j3h9iydj4dscp1qr3zc0y377blw3";
+-      name = "kfilemetadata-5.6.1.tar.xz";
+-    };
+-  }
+-  {
+-    name = stdenv.lib.nameFromURL "milou-5.2.1.tar.xz" ".tar";
+-    store = "/nix/store/f5979rdy20yxjbh9qif3wf7sylhdfr5i-milou-5.2.1.tar.xz";
+-    src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.1/milou-5.2.1.tar.xz";
+-      sha256 = "1q5bfw7wbgq3gz5r3sdvx7rmsf4cbj501cy1asl6bf1grshjqiyn";
+-      name = "milou-5.2.1.tar.xz";
+-    };
+-  }
+-  {
+-    name = stdenv.lib.nameFromURL "ksysguard-5.2.1.tar.xz" ".tar";
+-    store = "/nix/store/6llw96fvpb79s3482w0v3ahb6qzn8czi-ksysguard-5.2.1.tar.xz";
+-    src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.1/ksysguard-5.2.1.tar.xz";
+-      sha256 = "06sr86siw43ly1c8iqjd672szxxjqxl6n8gnxmf92h3qqh1i8a2k";
+-      name = "ksysguard-5.2.1.tar.xz";
+-    };
+-  }
+-  {
+-    name = stdenv.lib.nameFromURL "kmenuedit-5.2.1.tar.xz" ".tar";
+-    store = "/nix/store/fka4bg5h2hz93knjv2kqvz62dg5pk805-kmenuedit-5.2.1.tar.xz";
+-    src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.1/kmenuedit-5.2.1.tar.xz";
+-      sha256 = "0kpfxgm8jfm2lyf7wxmnnl9flligmds8f6fy1cy36fqxpzhcal98";
+-      name = "kmenuedit-5.2.1.tar.xz";
+-    };
+-  }
+-  {
+-    name = stdenv.lib.nameFromURL "systemsettings-5.2.1.tar.xz" ".tar";
+-    store = "/nix/store/942knn924cz51wwn3jimhcp799zlc7c8-systemsettings-5.2.1.tar.xz";
+-    src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.1/systemsettings-5.2.1.tar.xz";
+-      sha256 = "0ib84irgdbjd3sga7csjx59c2wxg34yr3j9a8ajhqvdq34yb14n4";
+-      name = "systemsettings-5.2.1.tar.xz";
+-    };
+-  }
+-  {
+-    name = stdenv.lib.nameFromURL "muon-5.2.1.tar.xz" ".tar";
+-    store = "/nix/store/fvq7swhq8343kr70vjsl11bv1c3ayw3k-muon-5.2.1.tar.xz";
+-    src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.1/muon-5.2.1.tar.xz";
+-      sha256 = "115a7q2ns0h6lszn1lq84y5bk02fm4ly3alxkig7976jh8rbykxf";
+-      name = "muon-5.2.1.tar.xz";
+-    };
+-  }
+-  {
+-    name = stdenv.lib.nameFromURL "plasma-nm-5.2.1.tar.xz" ".tar";
+-    store = "/nix/store/igw2v8zgczarw9ynxf473mfl76y6wd4j-plasma-nm-5.2.1.tar.xz";
+-    src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.1/plasma-nm-5.2.1.tar.xz";
+-      sha256 = "1c4gkxv24kdl2b5gslljihwh5h0v970f70802swblgrp87819bfj";
+-      name = "plasma-nm-5.2.1.tar.xz";
+-    };
+-  }
+-  {
+-    name = stdenv.lib.nameFromURL "libksysguard-5.2.1.tar.xz" ".tar";
+-    store = "/nix/store/zkrwgpjsa2761wpmic225szjs4503kss-libksysguard-5.2.1.tar.xz";
+-    src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.1/libksysguard-5.2.1.tar.xz";
+-      sha256 = "0f0s3hafdvgvscfbvkkdll95rzxa44j89qm7cmsclaqclmnwcfa2";
+-      name = "libksysguard-5.2.1.tar.xz";
+-    };
+-  }
+-  {
+-    name = stdenv.lib.nameFromURL "polkit-kde-agent-1-5.2.1.tar.xz" ".tar";
+-    store = "/nix/store/gsni5ny5qx2j1vic0q1pa0xb0126x2z0-polkit-kde-agent-1-5.2.1.tar.xz";
+-    src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.1/polkit-kde-agent-1-5.2.1.tar.xz";
+-      sha256 = "0scmsiwwmmz1by8yzh5waa8ngp13hk7yihxh0bf0mfph8zkv3jf4";
+-      name = "polkit-kde-agent-1-5.2.1.tar.xz";
+-    };
+-  }
+-  {
+-    name = stdenv.lib.nameFromURL "kwin-5.2.1.tar.xz" ".tar";
+-    store = "/nix/store/n8bydi50mqc41sxh95v1zyncfh157am1-kwin-5.2.1.tar.xz";
+-    src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.1/kwin-5.2.1.tar.xz";
+-      sha256 = "1cp7rak0y7jjizj9ampx2wcvra0kffxjs7grd2j57s4qy3z9az6i";
+-      name = "kwin-5.2.1.tar.xz";
+-    };
+-  }
+-  {
+-    name = stdenv.lib.nameFromURL "plasma-workspace-wallpapers-5.2.1.tar.xz" ".tar";
+-    store = "/nix/store/cmrfclyx47g0byimi9fk2vgc92mi8vjd-plasma-workspace-wallpapers-5.2.1.tar.xz";
+-    src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.1/plasma-workspace-wallpapers-5.2.1.tar.xz";
+-      sha256 = "0dhbwygbxzjxzklcrqa2429k1harl9gz33l9183bz3q62iwcxf0x";
+-      name = "plasma-workspace-wallpapers-5.2.1.tar.xz";
+-    };
+-  }
+-  {
+-    name = stdenv.lib.nameFromURL "bluedevil-5.2.1.tar.xz" ".tar";
+-    store = "/nix/store/5mj21ln4sm2i32xbhzbadjhgxhig0fjs-bluedevil-5.2.1.tar.xz";
+-    src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.1/bluedevil-5.2.1.tar.xz";
+-      sha256 = "1jahp2a8v4hmar8qfiw04miiih5br5s3jpkqlqmmpc56vn1czx6m";
+-      name = "bluedevil-5.2.1.tar.xz";
+-    };
+-  }
+-  {
+-    name = stdenv.lib.nameFromURL "kinfocenter-5.2.1.tar.xz" ".tar";
+-    store = "/nix/store/cww4i8a48yhm0mddak67lqy9lld20wy3-kinfocenter-5.2.1.tar.xz";
+-    src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.1/kinfocenter-5.2.1.tar.xz";
+-      sha256 = "141mkk1gnhmnxxk0j1mn4p5zzwyjkbbwmwbpqq2adaar18p917i8";
+-      name = "kinfocenter-5.2.1.tar.xz";
+-    };
+-  }
+-  {
+-    name = stdenv.lib.nameFromURL "kscreen-5.2.1.tar.xz" ".tar";
+-    store = "/nix/store/h65gaypalzzqfgq3vcc495cdan9k4p5v-kscreen-5.2.1.tar.xz";
+-    src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.1/kscreen-5.2.1.tar.xz";
+-      sha256 = "164vwvqrvzjczg2nbi9wkpnk8yki240iz2h5j50n5gkqvgg0w7df";
+-      name = "kscreen-5.2.1.tar.xz";
+-    };
+-  }
+-  {
+-    name = stdenv.lib.nameFromURL "oxygen-fonts-5.2.1.tar.xz" ".tar";
+-    store = "/nix/store/hlcr09wkzjs62vwawsi9d611n0gxrixp-oxygen-fonts-5.2.1.tar.xz";
+-    src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.1/oxygen-fonts-5.2.1.tar.xz";
+-      sha256 = "0xnhh135yihmv40imd3mibwzcfdxgbn1mk4rjrsj5fqni113f0lm";
+-      name = "oxygen-fonts-5.2.1.tar.xz";
+-    };
+-  }
+-  {
+-    name = stdenv.lib.nameFromURL "libkscreen-5.2.1.tar.xz" ".tar";
+-    store = "/nix/store/6xs5v03w12rmqpz235sk9scxap51s2db-libkscreen-5.2.1.tar.xz";
+-    src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.1/libkscreen-5.2.1.tar.xz";
+-      sha256 = "0i7vm73gs1f715fnmacrdnvk1hij03d72fr70wwa3x18cdcg4qas";
+-      name = "libkscreen-5.2.1.tar.xz";
+-    };
+-  }
+-  {
+-    name = stdenv.lib.nameFromURL "breeze-5.2.1.tar.xz" ".tar";
+-    store = "/nix/store/8sr3b4ah8ds74wgfna9zcnq6vm5s3kn3-breeze-5.2.1.tar.xz";
+-    src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.1/breeze-5.2.1.tar.xz";
+-      sha256 = "0qdps15mr897s2pcjdci4nyg81n3j90ksz7jybqfkd0gr9l14iy5";
+-      name = "breeze-5.2.1.tar.xz";
+-    };
+-  }
+-  {
+-    name = stdenv.lib.nameFromURL "libmm-qt-5.2.1.tar.xz" ".tar";
+-    store = "/nix/store/cgj3wzm22izb1hvbx3wdd18zw3wswgil-libmm-qt-5.2.1.tar.xz";
+-    src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.1/libmm-qt-5.2.1.tar.xz";
+-      sha256 = "0n3q4bgj4ijrx7hdrnbbhxfnw4w97vgj5ba341qwf89hkhc4dhwn";
+-      name = "libmm-qt-5.2.1.tar.xz";
+-    };
+-  }
+-  {
+-    name = stdenv.lib.nameFromURL "kwrited-5.2.1.tar.xz" ".tar";
+-    store = "/nix/store/l3swq17a373a0z131mvqn4xa0nwsvjp5-kwrited-5.2.1.tar.xz";
+-    src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.1/kwrited-5.2.1.tar.xz";
+-      sha256 = "006y89c7pxzc55lrkjrvyrywj4j95641n3j0b5vjr2mgxcnv8q7a";
+-      name = "kwrited-5.2.1.tar.xz";
+-    };
+-  }
+-  {
+-    name = stdenv.lib.nameFromURL "kdeplasma-addons-5.2.1.tar.xz" ".tar";
+-    store = "/nix/store/06vk8iv3k4xb96rghh6jva6zj8q9a7ha-kdeplasma-addons-5.2.1.tar.xz";
+-    src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.1/kdeplasma-addons-5.2.1.tar.xz";
+-      sha256 = "1lfb6f5h1qjbl0zyqw5q98b27hw16lszyk1nacgncp3ig1y177r3";
+-      name = "kdeplasma-addons-5.2.1.tar.xz";
+-    };
+-  }
+-  {
+-    name = stdenv.lib.nameFromURL "ksshaskpass-5.2.1.tar.xz" ".tar";
+-    store = "/nix/store/fydms9jaal65yga60hngnz7hmz268wi2-ksshaskpass-5.2.1.tar.xz";
+-    src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.1/ksshaskpass-5.2.1.tar.xz";
+-      sha256 = "18wa7naxv7g7zrrkrbh9iljd4h479cq6xmair5iqc0cbbfw7znm0";
+-      name = "ksshaskpass-5.2.1.tar.xz";
+-    };
+-  }
+-  {
+-    name = stdenv.lib.nameFromURL "kde-cli-tools-5.2.1.tar.xz" ".tar";
+-    store = "/nix/store/1rm663f8mdif77m0wrkib534yskj0g6n-kde-cli-tools-5.2.1.tar.xz";
+-    src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.1/kde-cli-tools-5.2.1.tar.xz";
+-      sha256 = "0zxrn1j4lmlj0s6j5245sd0ykg9wa93i0d8qzca4rjxn5mh87v9q";
+-      name = "kde-cli-tools-5.2.1.tar.xz";
+-    };
+-  }
+-  {
+-    name = stdenv.lib.nameFromURL "kdecoration-5.2.1.tar.xz" ".tar";
+-    store = "/nix/store/06pjfn5j8lwbd7dj808mjs2bsfwbc3hr-kdecoration-5.2.1.tar.xz";
+-    src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.1/kdecoration-5.2.1.tar.xz";
+-      sha256 = "0910hgh64xbap213sjj1bbxwmibi74chdyyp2qc149f5anqs3fcy";
+-      name = "kdecoration-5.2.1.tar.xz";
+-    };
+-  }
+-  {
+-    name = stdenv.lib.nameFromURL "kwayland-5.2.1.tar.xz" ".tar";
+-    store = "/nix/store/03np6kr81s99j3ijzq236ywc8nkxpy0j-kwayland-5.2.1.tar.xz";
+-    src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.1/kwayland-5.2.1.tar.xz";
+-      sha256 = "1c7h9csiam65jkrlg81iqi9y7q3mf63af87zkf6nfalbmz6j0p8l";
+-      name = "kwayland-5.2.1.tar.xz";
+-    };
+-  }
+-  {
+-    name = stdenv.lib.nameFromURL "khelpcenter-5.2.1.tar.xz" ".tar";
+-    store = "/nix/store/2ws6508gv1m375l4xcyf6pa8q5c26748-khelpcenter-5.2.1.tar.xz";
+-    src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.1/khelpcenter-5.2.1.tar.xz";
+-      sha256 = "17sl0va35p420s8lmyz1pzyhzmrssvakc3w06xjj7f6hvgh8iqxw";
+-      name = "khelpcenter-5.2.1.tar.xz";
+-    };
+-  }
+-  {
+-    name = stdenv.lib.nameFromURL "plasma-workspace-5.2.1.tar.xz" ".tar";
+-    store = "/nix/store/04b1cp5432y80dl8a55xy4nvw586f33c-plasma-workspace-5.2.1.tar.xz";
+-    src = fetchurl {
+-      url = "${mirror}/stable/plasma/5.2.1/plasma-workspace-5.2.1.tar.xz";
+-      sha256 = "0ldls1q5f88imc4cvxizssizswfgalh9ix95ab7p5f6ylizagp63";
+-      name = "plasma-workspace-5.2.1.tar.xz";
++      url = "${mirror}/stable/plasma/5.2.2/kde-gtk-config-5.2.2.tar.xz";
++      sha256 = "0hyhxm6crzrcdnf06aav4pg6dfvhag5lcxprhhm83cfcrxqi05qb";
++      name = "kde-gtk-config-5.2.2.tar.xz";
+     };
+   }
+ ]
+diff --git a/pkgs/desktops/plasma-5.2/manifest.sh b/pkgs/desktops/plasma-5.2/manifest.sh
+index 9b76cca08406..ec5e9f5ac3e2 100755
+--- a/pkgs/desktops/plasma-5.2/manifest.sh
++++ b/pkgs/desktops/plasma-5.2/manifest.sh
+@@ -5,8 +5,7 @@ if [ $# -eq 0 ]; then
+   # The extra slash at the end of the URL is necessary to stop wget
+   # from recursing over the whole server! (No, it's not a bug.)
+   $(nix-build ../../.. -A autonix.manifest) \
+-      http://download.kde.org/stable/plasma/5.2.0/ \
+-      http://download.kde.org/stable/plasma/5.2.1/ \
++      http://download.kde.org/stable/plasma/5.2.2/ \
+       -A '*.tar.xz'
+ 
+ else
