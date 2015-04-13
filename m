@@ -1,37 +1,38 @@
 From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] libcap: 2.22 -> 2.24
-Date: Mon, 13 Apr 2015 16:25:34 +0000
-Message-ID: <7363.patch.afca88226527@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] file: 5.17 -> 5.22
+Date: Mon, 13 Apr 2015 16:25:35 +0000
+Message-ID: <7363.patch.c167a3be92bf@nixpkgs.nixlore.dev>
 In-Reply-To: <7363@nixpkgs.nixlore.dev>
 References: <7363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7363/commits/afca882265278015a5d3bff67c0b168916399631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7363/commits/c167a3be92bfb886fe9e0a8aa0c9c7562577fa83
 X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/libcap/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/file/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/libcap/default.nix b/pkgs/os-specific/linux/libcap/default.nix
-index 92f15c1ade3d..1ffdaa36e965 100644
---- a/pkgs/os-specific/linux/libcap/default.nix
-+++ b/pkgs/os-specific/linux/libcap/default.nix
-@@ -4,11 +4,11 @@ assert stdenv.isLinux;
+diff --git a/pkgs/tools/misc/file/default.nix b/pkgs/tools/misc/file/default.nix
+index f0a27c8bcbf4..2cf8d50bbe54 100644
+--- a/pkgs/tools/misc/file/default.nix
++++ b/pkgs/tools/misc/file/default.nix
+@@ -1,13 +1,13 @@
+ { stdenv, fetchurl, zlib }:
  
  stdenv.mkDerivation rec {
-   name = "libcap-${version}";
--  version = "2.22";
-+  version = "2.24";
-   
+-  name = "file-5.17";
++  name = "file-5.22";
+ 
+   buildInputs = [ zlib ];
+ 
    src = fetchurl {
--    url = "mirror://gentoo/distfiles/${name}.tar.bz2";
--    sha256 = "03q50j6bg65cc501q87qh328ncav1i8qw2bjig99vxmmfx4bvsvk";
-+    url = "mirror://kernel/linux/libs/security/linux-privs/libcap2/${name}.tar.xz";
-+    sha256 = "0rbc9qbqs5bp9am9s9g83wxj5k4ixps2agy9dxr1v1fwg27mdr6f";
+     url = "ftp://ftp.astron.com/pub/file/${name}.tar.gz";
+-    sha256 = "1jl31jli87s5xnjq14r1fh72qc95562qbr5f63d68yrq3ca9gsrz";
++    sha256 = "02zw14hw3gqlw91w2f2snbirvyrp7r83irvnnkjcb25q9kjaiqy4";
    };
-   
-   nativeBuildInputs = [ perl ];
+ 
+   meta = {
