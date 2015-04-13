@@ -1,67 +1,35 @@
 From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] procps-ng: Refactor a bit
-Date: Mon, 13 Apr 2015 16:25:55 +0000
-Message-ID: <7363.patch.dceff137e107@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] cmake: Remove obsolete openssl patch
+Date: Mon, 13 Apr 2015 16:25:56 +0000
+Message-ID: <7363.patch.22018c40d186@nixpkgs.nixlore.dev>
 In-Reply-To: <7363@nixpkgs.nixlore.dev>
 References: <7363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7363/commits/dceff137e107fdbcf13b0d645be48e3cc4256d7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7363/commits/22018c40d186a0969c9bdcb08f091c7f2d88d639
 X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/procps-ng/default.nix | 26 ++++++++++++++------
- 1 file changed, 18 insertions(+), 8 deletions(-)
+ pkgs/development/tools/build-managers/cmake/default.nix | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/procps-ng/default.nix b/pkgs/os-specific/linux/procps-ng/default.nix
-index bfcb99b7e78a..4018e65f3f72 100644
---- a/pkgs/os-specific/linux/procps-ng/default.nix
-+++ b/pkgs/os-specific/linux/procps-ng/default.nix
-@@ -1,14 +1,14 @@
--{ stdenv, fetchurl, ncurses }:
-+{ stdenv, fetchurl, pkgconfig, ncurses, systemd }:
+diff --git a/pkgs/development/tools/build-managers/cmake/default.nix b/pkgs/development/tools/build-managers/cmake/default.nix
+index 63e08c8133cd..57ccb086d32d 100644
+--- a/pkgs/development/tools/build-managers/cmake/default.nix
++++ b/pkgs/development/tools/build-managers/cmake/default.nix
+@@ -33,11 +33,7 @@ stdenv.mkDerivation rec {
+       url = "http://public.kitware.com/Bug/file_download.php?"
+           + "file_id=4981&type=bug";
+       sha256 = "16acmdr27adma7gs9rs0dxdiqppm15vl3vv3agy7y8s94wyh4ybv";
+-    }) ++
+-    # fix cmake detection of openssl libs
+-    # see: http://public.kitware.com/Bug/bug_relationship_graph.php?bug_id=15386
+-    #      and http://www.cmake.org/gitweb?p=cmake.git;a=commitdiff;h=c5d9a8283cfac15b4a5a07f18d5eb10c1f388505#patch1
+-    [./cmake_find_openssl_for_openssl-1.0.1m_and_up.patch];
++    });
  
--stdenv.mkDerivation {
--  name = "procps-3.3.10";
-+stdenv.mkDerivation rec {
-+  name = "procps-ng-3.3.10";
- 
-   src = fetchurl {
--    url = mirror://sourceforge/procps-ng/procps-ng-3.3.10.tar.xz;
-+    url = "mirror://sourceforge/procps-ng/${name}.tar.xz";
-     sha256 = "013z4rzy3p5m1zp6mmynpblv0c6zlcn91pw4k2vymz2djyc6ybm0";
-   };
- 
--  buildInputs = [ ncurses ];
-+  buildInputs = [ pkgconfig ncurses systemd ];
- 
-   makeFlags = "usrbin_execdir=$(out)/bin";
- 
-@@ -19,11 +19,21 @@ stdenv.mkDerivation {
-   };
- 
-   # Too red
--  configureFlags = [ "--disable-modern-top" ];
--
--  meta = {
-+  configureFlags = [
-+    "--disable-modern-top"
-+    "--enable-watch8bit"
-+    "--with-systemd"
-+    "--enable-skill"
-+    "--enable-oomem"
-+    "--enable-sigwinch"
-+  ];
-+
-+  meta = with stdenv.lib; {
-     homepage = http://sourceforge.net/projects/procps-ng/;
-     description = "Utilities that give information about processes using the /proc filesystem";
-     priority = 10; # less than coreutils, which also provides "kill" and "uptime"
-+    maintainers = with maintainers; [ wkennington ];
-+    license = licenses.gpl;
-+    platforms = platforms.linux;
-   };
- }
+   buildInputs =
+     [ bzip2 curl expat libarchive xz zlib ]
