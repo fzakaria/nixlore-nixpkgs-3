@@ -1,15 +1,15 @@
-From: "ecraven" <ecraven@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] apache-httpd: adding support for sslServerChain
-Date: Mon, 13 Apr 2015 19:23:53 +0000
-Message-ID: <7027.c92468838@nixpkgs.nixlore.dev>
-In-Reply-To: <7027@nixpkgs.nixlore.dev>
-References: <7027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cups-browsed: build with Avahi
+Date: Mon, 13 Apr 2015 20:27:10 +0000
+Message-ID: <6770.c92488613@nixpkgs.nixlore.dev>
+In-Reply-To: <6770@nixpkgs.nixlore.dev>
+References: <6770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7027#issuecomment-92468838
-X-GitHub-Login: ecraven
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6770#issuecomment-92488613
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for merging this!
+Done :boom:
