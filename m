@@ -1,36 +1,45 @@
 From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] xz: 5.2.0 -> 5.2.1
-Date: Mon, 13 Apr 2015 16:25:24 +0000
-Message-ID: <7363.patch.4ec8ce44323a@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] which: 2.20 -> 2.21
+Date: Mon, 13 Apr 2015 16:25:25 +0000
+Message-ID: <7363.patch.2e3a22991526@nixpkgs.nixlore.dev>
 In-Reply-To: <7363@nixpkgs.nixlore.dev>
 References: <7363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7363/commits/4ec8ce44323a3693e8ad8c370622e5f636f63231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7363/commits/2e3a2299152649503f7ddffd5376ca0af398dd53
 X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/compression/xz/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/system/which/default.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/tools/compression/xz/default.nix b/pkgs/tools/compression/xz/default.nix
-index fbafe3301338..69c14023701b 100644
---- a/pkgs/tools/compression/xz/default.nix
-+++ b/pkgs/tools/compression/xz/default.nix
-@@ -1,11 +1,11 @@
+diff --git a/pkgs/tools/system/which/default.nix b/pkgs/tools/system/which/default.nix
+index 6662d90e8bd4..e9199a8f0632 100644
+--- a/pkgs/tools/system/which/default.nix
++++ b/pkgs/tools/system/which/default.nix
+@@ -1,15 +1,16 @@
  { stdenv, fetchurl }:
  
- stdenv.mkDerivation rec {
--  name = "xz-5.2.0";
-+  name = "xz-5.2.1";
- 
+-stdenv.mkDerivation {
+-  name = "which-2.20";
++stdenv.mkDerivation rec {
++  name = "which-2.21";
+   
    src = fetchurl {
-     url = "http://tukaani.org/xz/${name}.tar.bz2";
--    sha256 = "19f4kkydyjv240y78qnvi6vi6pfxf7d2386cnclh4rx1ams7sdgp";
-+    sha256 = "101a1kih58s1ysqfncqw69qnwx1zlbjxwhnfmp0z5gz0jzs4i4b7";
+-    url = mirror://gnu/which/which-2.20.tar.gz;
+-    sha256 = "1y2p50zadb36izzh2zw4dm5hvdiydqf3qa88l8kav20dcmfbc5yl";
++    url = "mirror://gnu/which/${name}.tar.gz";
++    sha256 = "1bgafvy3ypbhhfznwjv1lxmd6mci3x1byilnnkc7gcr486wlb8pl";
    };
  
-   doCheck = true;
+-  meta = {
++  meta = with stdenv.lib; {
+     homepage = http://ftp.gnu.org/gnu/which/;
+-    platforms = stdenv.lib.platforms.all;
++    platforms = platforms.all;
++    license = licenses.gpl3;
+   };
+ }
