@@ -1,33 +1,32 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] substitute: Fix "No such file or directory" message on Darwin
-Date: Mon, 13 Apr 2015 16:25:11 +0000
-Message-ID: <7363.patch.bda440a7b3e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] fix-darwin-dylib-names: Fix all outputs
+Date: Mon, 13 Apr 2015 16:25:12 +0000
+Message-ID: <7363.patch.9c579f691fc9@nixpkgs.nixlore.dev>
 In-Reply-To: <7363@nixpkgs.nixlore.dev>
 References: <7363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7363/commits/bda440a7b3e473de92533e3693e9c32eb011c7a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7363/commits/9c579f691fc9ba06fb6564200349f0bdf08ab069
 X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Darwin, "chmod -f" does not suppress an error message if the file
-doesn't exist. So just check if the file exists.
+This fixes the install names of the Boost dylibs on Darwin.
 ---
- pkgs/stdenv/generic/setup.sh | 2 +-
+ pkgs/build-support/setup-hooks/fix-darwin-dylib-names.sh | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index 82ea0863a707..452a80eadc75 100644
---- a/pkgs/stdenv/generic/setup.sh
-+++ b/pkgs/stdenv/generic/setup.sh
-@@ -370,7 +370,7 @@ substitute() {
-         content="${content//"$pattern"/$replacement}"
-     done
+diff --git a/pkgs/build-support/setup-hooks/fix-darwin-dylib-names.sh b/pkgs/build-support/setup-hooks/fix-darwin-dylib-names.sh
+index 2b64fbf8f093..8fe661026774 100644
+--- a/pkgs/build-support/setup-hooks/fix-darwin-dylib-names.sh
++++ b/pkgs/build-support/setup-hooks/fix-darwin-dylib-names.sh
+@@ -10,7 +10,7 @@
+ # their absolute path (using "install_name_tool -id").  It also
+ # rewrites references in other dylibs to absolute paths.
  
--    chmod -f +w "$output" || true
-+    if [ -e "$output" ]; then chmod +w "$output".tmp; fi
-     printf "%s" "$content" > "$output"
- }
+-postFixupHooks+=('fixDarwinDylibNamesIn $prefix')
++fixupOutputHooks+=('fixDarwinDylibNamesIn $prefix')
  
+ fixDarwinDylibNames() {
+     local flags=()
