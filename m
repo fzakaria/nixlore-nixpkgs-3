@@ -1,43 +1,41 @@
 From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] kbd: Fix missing patch
-Date: Mon, 13 Apr 2015 16:26:33 +0000
-Message-ID: <7363.patch.487e4b13db79@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] cracklib: 2.9.1 -> 2.9.2
+Date: Mon, 13 Apr 2015 16:26:34 +0000
+Message-ID: <7363.patch.3935b43992db@nixpkgs.nixlore.dev>
 In-Reply-To: <7363@nixpkgs.nixlore.dev>
 References: <7363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7363/commits/487e4b13db79dc8f5dfcdc2bc5a31053f185aa21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7363/commits/3935b43992db44f46173cfbf549b9bf8b8dbc0d8
 X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kbd/console-fix.patch | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
- create mode 100644 pkgs/os-specific/linux/kbd/console-fix.patch
+ pkgs/development/libraries/cracklib/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kbd/console-fix.patch b/pkgs/os-specific/linux/kbd/console-fix.patch
-new file mode 100644
-index 000000000000..aefc20ff9140
---- /dev/null
-+++ b/pkgs/os-specific/linux/kbd/console-fix.patch
-@@ -0,0 +1,18 @@
-+diff --git a/src/loadkeys.c b/src/loadkeys.c
-+index 6b23f68..adf65a0 100644
-+--- a/src/loadkeys.c
-++++ b/src/loadkeys.c
-+@@ -166,10 +166,10 @@ main(int argc, char *argv[])
-+ 		exit(EXIT_FAILURE);
-+ 	}
-+ 
-+-	/* get console */
-+-	fd = getfd(console);
-+-
-+ 	if (!(options & OPT_M) && !(options & OPT_B)) {
-++		/* get console */
-++		fd = getfd(console);
-++
-+ 		/* check whether the keyboard is in Unicode mode */
-+ 		if (ioctl(fd, KDGKBMODE, &kbd_mode) ||
-+ 		    ioctl(fd, KDGETMODE, &kd_mode)) {
+diff --git a/pkgs/development/libraries/cracklib/default.nix b/pkgs/development/libraries/cracklib/default.nix
+index e0c8d443ec80..506bb0d70719 100644
+--- a/pkgs/development/libraries/cracklib/default.nix
++++ b/pkgs/development/libraries/cracklib/default.nix
+@@ -1,14 +1,14 @@
+-{ stdenv, fetchurl, libintlOrEmpty }:
++{ stdenv, fetchurl, libintlOrEmpty, zlib, gettext }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "cracklib-2.9.1";
++  name = "cracklib-2.9.2";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/cracklib/${name}.tar.gz";
+-    sha256 = "0mni2sz7350d4acs7gdl8nilfmnb8qhcvmxnpf6dr5wsag10b2a0";
++    sha256 = "1xarjwga2bc4hys4fkspcp1cph699ag8gg6gmv8rjgj43llrkj61";
+   };
+ 
+-  buildInputs = libintlOrEmpty;
++  buildInputs = [ libintlOrEmpty zlib gettext ];
+ 
+   meta = with stdenv.lib; {
+     homepage    = http://sourceforge.net/projects/cracklib;
