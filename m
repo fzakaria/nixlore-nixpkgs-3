@@ -1,110 +1,96 @@
-From: "Luca Bruno" <lucabru@src.gnome.org>
+From: "Luca Bruno" <lethalman88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/45] Add bluetooth to GNOME 3.16
-Date: Mon, 13 Apr 2015 09:08:16 +0000
-Message-ID: <7357.patch.1da15ef8cbe5@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/45] Add gnome3.defaultIconTheme
+Date: Mon, 13 Apr 2015 09:08:17 +0000
+Message-ID: <7357.patch.282304284476@nixpkgs.nixlore.dev>
 In-Reply-To: <7357@nixpkgs.nixlore.dev>
 References: <7357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7357/commits/1da15ef8cbe5920df5005975cef0c2e5750f005e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7357/commits/2823042844767c8154ebe94d73e7f7c9f72e9fdc
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/x11/desktop-managers/gnome3.nix  |  2 ++
- .../3.16/core/gnome-bluetooth/default.nix     | 22 +++++++++++++++++++
- .../core/gnome-control-center/default.nix     |  2 +-
- .../gnome-3/3.16/core/gnome-shell/default.nix |  2 +-
- pkgs/desktops/gnome-3/3.16/default.nix        |  2 ++
- 5 files changed, 28 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/desktops/gnome-3/3.16/core/gnome-bluetooth/default.nix
+ nixos/modules/services/x11/desktop-managers/gnome3.nix    | 3 ++-
+ nixos/modules/services/x11/display-managers/lightdm.nix   | 2 +-
+ .../3.12/core/gnome-icon-theme-symbolic/default.nix       | 2 ++
+ pkgs/desktops/gnome-3/3.12/default.nix                    | 4 ++--
+ pkgs/desktops/gnome-3/3.16/default.nix                    | 8 ++++++--
+ 5 files changed, 13 insertions(+), 6 deletions(-)
 
 diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-index 49757fd551f9..42d335721fad 100644
+index 42d335721fad..cc6344a086b3 100644
 --- a/nixos/modules/services/x11/desktop-managers/gnome3.nix
 +++ b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-@@ -80,6 +80,7 @@ in {
-     services.telepathy.enable = mkDefault true;
-     networking.networkmanager.enable = mkDefault true;
-     services.upower.enable = config.powerManagement.enable;
-+    hardware.bluetooth.enable = mkDefault true;
+@@ -146,7 +146,8 @@ in {
+         gnome3.gnome_settings_daemon
+         gnome3.gnome_shell
+         gnome3.gnome_themes_standard
+-      ] ++ gnome3.icon-themes ++ cfg.sessionPath ++ (removePackagesByName [
++        gnome3.defaultIconTheme
++      ] ++ cfg.sessionPath ++ (removePackagesByName [
+         gnome3.baobab
+         gnome3.empathy
+         gnome3.eog
+diff --git a/nixos/modules/services/x11/display-managers/lightdm.nix b/nixos/modules/services/x11/display-managers/lightdm.nix
+index 6a7b810261da..139013cff50a 100644
+--- a/nixos/modules/services/x11/display-managers/lightdm.nix
++++ b/nixos/modules/services/x11/display-managers/lightdm.nix
+@@ -19,7 +19,7 @@ let
+     '';
  
-     fonts.fonts = [ pkgs.dejavu_fonts pkgs.cantarell_fonts ];
+   theme = pkgs.gnome3.gnome_themes_standard;
+-  icons = pkgs.gnome3.gnome_icon_theme;
++  icons = pkgs.gnome3.defaultIconTheme;
  
-@@ -156,6 +157,7 @@ in {
-         gnome3.totem
-         gnome3.vino
-         gnome3.yelp
-+        gnome3.gnome-bluetooth
-         gnome3.gnome-calculator
-         gnome3.gnome-contacts
-         gnome3.gnome-font-viewer
-diff --git a/pkgs/desktops/gnome-3/3.16/core/gnome-bluetooth/default.nix b/pkgs/desktops/gnome-3/3.16/core/gnome-bluetooth/default.nix
-new file mode 100644
-index 000000000000..ab8f380f672a
---- /dev/null
-+++ b/pkgs/desktops/gnome-3/3.16/core/gnome-bluetooth/default.nix
-@@ -0,0 +1,22 @@
-+{ stdenv, fetchurl, gnome3, pkgconfig, intltool, glib
-+, udev, itstool, libxml2 }:
-+
-+stdenv.mkDerivation rec {
-+  name = "gnome-bluetooth-${gnome3.version}.1";
-+
-+  src = fetchurl {
-+    url = "mirror://gnome/sources/gnome-bluetooth/${gnome3.version}/${name}.tar.xz";
-+    sha256 = "12z0792j5ln238ajhgqx5jrm34wz2yqbbskhlp23p9c0cwnj1srz";
-+  };
-+
-+  buildInputs = with gnome3; [ pkgconfig intltool glib gtk3 udev libxml2
-+                               gsettings_desktop_schemas itstool ];
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://help.gnome.org/users/gnome-bluetooth/stable/index.html.en;
-+    description = "Application that let you manage Bluetooth in the GNOME destkop";
-+    maintainers = with maintainers; [ lethalman ];
-+    license = licenses.gpl2;
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/desktops/gnome-3/3.16/core/gnome-control-center/default.nix b/pkgs/desktops/gnome-3/3.16/core/gnome-control-center/default.nix
-index affe2d6701ac..d3f01d7a69ed 100644
---- a/pkgs/desktops/gnome-3/3.16/core/gnome-control-center/default.nix
-+++ b/pkgs/desktops/gnome-3/3.16/core/gnome-control-center/default.nix
-@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
-       shared_mime_info icu libtool docbook_xsl docbook_xsl_ns gnome3.grilo
-       gdk_pixbuf gnome3.adwaita-icon-theme librsvg clutter clutter_gtk
-       hicolor_icon_theme gnome3.adwaita-icon-theme gnome3.vino udev
--      networkmanager modemmanager makeWrapper  ];
-+      networkmanager modemmanager makeWrapper gnome3.gnome-bluetooth ];
+   # The default greeter provided with this expression is the GTK greeter.
+   # Again, we need a few things in the environment for the greeter to run with
+diff --git a/pkgs/desktops/gnome-3/3.12/core/gnome-icon-theme-symbolic/default.nix b/pkgs/desktops/gnome-3/3.12/core/gnome-icon-theme-symbolic/default.nix
+index 7b9e2097befb..066951c63a68 100644
+--- a/pkgs/desktops/gnome-3/3.12/core/gnome-icon-theme-symbolic/default.nix
++++ b/pkgs/desktops/gnome-3/3.12/core/gnome-icon-theme-symbolic/default.nix
+@@ -20,6 +20,8 @@ stdenv.mkDerivation rec {
  
-   preBuild = ''
-     substituteInPlace tz.h --replace "/usr/share/zoneinfo/zone.tab" "${tzdata}/share/zoneinfo/zone.tab"
-diff --git a/pkgs/desktops/gnome-3/3.16/core/gnome-shell/default.nix b/pkgs/desktops/gnome-3/3.16/core/gnome-shell/default.nix
-index 94d6240f3f5e..faef438587fe 100644
---- a/pkgs/desktops/gnome-3/3.16/core/gnome-shell/default.nix
-+++ b/pkgs/desktops/gnome-3/3.16/core/gnome-shell/default.nix
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
-       clutter networkmanager libstartup_notification telepathy_glib docbook_xsl docbook_xsl_ns
-       libXtst p11_kit networkmanagerapplet gjs mutter pulseaudio caribou evolution_data_server
-       libical libtool nss gobjectIntrospection gtk gstreamer makeWrapper gdm gnome_control_center
--      hicolor_icon_theme adwaita-icon-theme sqlite
-+      hicolor_icon_theme adwaita-icon-theme sqlite gnome3.gnome-bluetooth
-       libgweather # not declared at build time, but typelib is needed at runtime
-       gnome3.gnome-clocks # schemas needed
-       at_spi2_core upower ibus gnome_session gnome_desktop telepathy_logger gnome3.gnome_settings_daemon ];
+   propagatedBuildInputs = [ gnome3.gnome_icon_theme ];
+ 
++  propagatedUserEnvPkgs = [ gnome3.gnome_icon_theme ];
++
+   meta = with stdenv.lib; {
+     platforms = platforms.linux;
+   };
+diff --git a/pkgs/desktops/gnome-3/3.12/default.nix b/pkgs/desktops/gnome-3/3.12/default.nix
+index 88a249956e73..f57b060e103e 100644
+--- a/pkgs/desktops/gnome-3/3.12/default.nix
++++ b/pkgs/desktops/gnome-3/3.12/default.nix
+@@ -16,8 +16,8 @@ rec {
+   orbit = ORBit2;
+   inherit (pkgs) libsoup;
+ 
+-# Simplify the nixos module
+-  icon-themes = [ gnome_icon_theme gnome_icon_theme_symbolic ];
++# Simplify the nixos module and gnome packages
++  defaultIconTheme = gnome_icon_theme_symbolic;
+ 
+ #### Core (http://ftp.acc.umu.se/pub/GNOME/core/)
+ 
 diff --git a/pkgs/desktops/gnome-3/3.16/default.nix b/pkgs/desktops/gnome-3/3.16/default.nix
-index de8b5397d3ba..303c9aef526d 100644
+index 303c9aef526d..29955ab58956 100644
 --- a/pkgs/desktops/gnome-3/3.16/default.nix
 +++ b/pkgs/desktops/gnome-3/3.16/default.nix
-@@ -72,6 +72,8 @@ rec {
+@@ -32,8 +32,12 @@ rec {
  
-   gnome-backgrounds = callPackage ./core/gnome-backgrounds { };
+   version = "3.16";
  
-+  gnome-bluetooth = callPackage ./core/gnome-bluetooth { };
+-# Simplify the nixos module
+-  icon-themes = [ adwaita-icon-theme ];
++# Simplify the nixos module and gnome packages
++  defaultIconTheme = adwaita-icon-theme;
 +
-   gnome-contacts = callPackage ./core/gnome-contacts { };
++# Backward compatibility, must be removed in favor of defaultIconTheme
++  gnome_icon_theme = adwaita-icon-theme;
++  gnome_icon_theme_symbolic = adwaita-icon-theme;
  
-   gnome_control_center = callPackage ./core/gnome-control-center { };
+ #### Core (http://ftp.acc.umu.se/pub/GNOME/core/)
+ 
