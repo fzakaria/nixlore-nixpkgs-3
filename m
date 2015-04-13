@@ -1,32 +1,34 @@
 From: "Spencer Whitt" <sw@swhitt.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/45] libcdr: disable -Werror for clang
-Date: Mon, 13 Apr 2015 09:07:44 +0000
-Message-ID: <7357.patch.60b36e269017@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/45] inkscape: patch to build with clang (Darwin)
+Date: Mon, 13 Apr 2015 09:07:45 +0000
+Message-ID: <7357.patch.5792d1d7b201@nixpkgs.nixlore.dev>
 In-Reply-To: <7357@nixpkgs.nixlore.dev>
 References: <7357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7357/commits/60b36e26901799cb133d4b99cc243d89e20258b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7357/commits/5792d1d7b201c24dec53c323f36c12f4ad7371e6
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libcdr/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/applications/graphics/inkscape/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/libraries/libcdr/default.nix b/pkgs/development/libraries/libcdr/default.nix
-index 23fafb44c81e..21666ed3034e 100644
---- a/pkgs/development/libraries/libcdr/default.nix
-+++ b/pkgs/development/libraries/libcdr/default.nix
-@@ -12,6 +12,9 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/applications/graphics/inkscape/default.nix b/pkgs/applications/graphics/inkscape/default.nix
+index c370cc069c51..ca52a4f2766d 100644
+--- a/pkgs/applications/graphics/inkscape/default.nix
++++ b/pkgs/applications/graphics/inkscape/default.nix
+@@ -16,6 +16,11 @@ stdenv.mkDerivation rec {
  
-   nativeBuildInputs = [ pkgconfig ];
+   postPatch = ''
+     patchShebangs share/extensions
++  ''
++  # Clang gets misdetected, so hardcode the right answer
++  + stdenv.lib.optionalString (stdenv.cc.cc.isClang or false) ''
++    substituteInPlace src/ui/tool/node.h \
++      --replace "#if __cplusplus >= 201103L" "#if true"
+   '';
  
-+  configureFlags = if (stdenv.cc.cc.isClang or false)
-+    then [ "--disable-werror" ] else null;
-+
-   CXXFLAGS="--std=gnu++0x"; # For c++11 constants in lcms2.h
- 
-   meta = {
+   propagatedBuildInputs = [
