@@ -1,42 +1,30 @@
 From: "Spencer Whitt" <sw@swhitt.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/45] librevenge: fix on Darwin
-Date: Mon, 13 Apr 2015 09:07:42 +0000
-Message-ID: <7357.patch.7b9c3b9f6267@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/45] libvisio: build on Darwin
+Date: Mon, 13 Apr 2015 09:07:43 +0000
+Message-ID: <7357.patch.dd3c5f7afc43@nixpkgs.nixlore.dev>
 In-Reply-To: <7357@nixpkgs.nixlore.dev>
 References: <7357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7357/commits/7b9c3b9f62670bc5c14311573580eb767028e3be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7357/commits/dd3c5f7afc432a3307e14534b4d01353b1936d32
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/librevenge/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/libvisio/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/librevenge/default.nix b/pkgs/development/libraries/librevenge/default.nix
-index 465b03b88fd1..ff7886d0513a 100644
---- a/pkgs/development/libraries/librevenge/default.nix
-+++ b/pkgs/development/libraries/librevenge/default.nix
-@@ -19,11 +19,18 @@ stdenv.mkDerivation {
-   src = fetchurl {
-     inherit (s) url sha256;
-   };
-+
-+  # Clang generates warnings in Boost's header files
-+  # -Werror causes these warnings to be interpreted as errors
-+  # Simplest solution: disable -Werror
-+  configureFlags = if (stdenv.cc.cc.isClang or false)
-+    then [ "--disable-werror" ] else null;
-+
+diff --git a/pkgs/development/libraries/libvisio/default.nix b/pkgs/development/libraries/libvisio/default.nix
+index c015e7473bd9..d03fabcc653f 100644
+--- a/pkgs/development/libraries/libvisio/default.nix
++++ b/pkgs/development/libraries/libvisio/default.nix
+@@ -18,6 +18,6 @@ stdenv.mkDerivation rec {
    meta = {
-     inherit (s) version;
-     description = ''A base library for writing document import filters'';
-     license = stdenv.lib.licenses.mpl20 ;
-     maintainers = [stdenv.lib.maintainers.raskin];
--    platforms = stdenv.lib.platforms.linux;
+     description = "A library providing ability to interpret and import visio diagrams into various applications";
+     homepage = http://www.freedesktop.org/wiki/Software/libvisio;
+-    platforms = stdenv.lib.platforms.gnu; # random choice
 +    platforms = stdenv.lib.platforms.unix;
    };
  }
