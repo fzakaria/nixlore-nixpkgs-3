@@ -1,77 +1,35 @@
 From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/45] wiredtiger: Add derivation
-Date: Mon, 13 Apr 2015 09:07:46 +0000
-Message-ID: <7357.patch.4e386574d699@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/45] nginx: 1.6.2 -> 1.6.3
+Date: Mon, 13 Apr 2015 09:07:47 +0000
+Message-ID: <7357.patch.2acf0af9125b@nixpkgs.nixlore.dev>
 In-Reply-To: <7357@nixpkgs.nixlore.dev>
 References: <7357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7357/commits/4e386574d699dff9c5f83ca815fd7d6e1e547e08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7357/commits/2acf0af9125b82b04ec4146f89e925e7d6702024
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/wiredtiger/default.nix          | 38 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/libraries/wiredtiger/default.nix
+ pkgs/servers/http/nginx/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/wiredtiger/default.nix b/pkgs/development/libraries/wiredtiger/default.nix
-new file mode 100644
-index 000000000000..7c9829af7710
---- /dev/null
-+++ b/pkgs/development/libraries/wiredtiger/default.nix
-@@ -0,0 +1,38 @@
-+{ stdenv, fetchFromGitHub, automake, autoconf, libtool
-+, bzip2, snappy, zlib, db
-+}:
-+
-+stdenv.mkDerivation rec {
-+  name = "wiredtiger-${version}";
-+  version = "2.5.2";
-+
-+  src = fetchFromGitHub {
-+    repo = "wiredtiger";
-+    owner = "wiredtiger";
-+    rev = version;
-+    sha256 = "1rk26gfs4zpz88mkbdkhz65q4admpgf46x5zsnghl0ndirmnvq3p";
-+  };
-+
-+  nativeBuildInputs = [ automake autoconf libtool ];
-+  buildInputs = [ bzip2 snappy zlib db ];
-+
-+  configureFlags = [
-+    "--with-berkeleydb=${db}"
-+    "--enable-bzip2"
-+    "--enable-leveldb"
-+    "--enable-snappy"
-+    "--enable-zlib"
-+  ];
-+
-+  preConfigure = ''
-+    ./autogen.sh
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    homepage = http://wiredtiger.com/;
-+    description = "";
-+    license = licenses.gpl2;
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ wkennington ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 683564eb12c0..a2eec8646385 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7746,6 +7746,8 @@ let
+diff --git a/pkgs/servers/http/nginx/default.nix b/pkgs/servers/http/nginx/default.nix
+index ff21c4f508e8..456580cc1997 100644
+--- a/pkgs/servers/http/nginx/default.nix
++++ b/pkgs/servers/http/nginx/default.nix
+@@ -12,10 +12,10 @@
+ with stdenv.lib;
  
-   wildmidi = callPackage ../development/libraries/wildmidi { };
+ let
+-  version = "1.6.2";
++  version = "1.6.3";
+   mainSrc = fetchurl {
+     url = "http://nginx.org/download/nginx-${version}.tar.gz";
+-    sha256 = "060s77qxhkn02fjkcndsr0xppj2bppjzkj0gn84svrykb4lqqq5m";
++    sha256 = "0mz7nx1ffw4f024yb4w9kpjd33z1f16zmq9iyd160kbf6rdyk60a";
+   };
  
-+  wiredtiger = callPackage ../development/libraries/wiredtiger { };
-+
-   wvstreams = callPackage ../development/libraries/wvstreams { };
- 
-   wxGTK = wxGTK28;
+   rtmp-ext = fetchFromGitHub {
