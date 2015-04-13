@@ -1,34 +1,33 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/45] haskellng.llvm-general: fix build
-Date: Mon, 13 Apr 2015 09:07:57 +0000
-Message-ID: <7357.patch.000b8a1f06da@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/45] haskell-ng.llvm-general: style fix
+Date: Mon, 13 Apr 2015 09:07:58 +0000
+Message-ID: <7357.patch.64768860dbef@nixpkgs.nixlore.dev>
 In-Reply-To: <7357@nixpkgs.nixlore.dev>
 References: <7357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7357/commits/000b8a1f06da14ac311b0c718443b15b4848dc34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7357/commits/64768860dbef44b3d9afca4887264d7bcdab8aeb
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #7259
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/haskell-modules/configuration-common.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 7c3c3e5ae421..3f8c74f9e146 100644
+index 3f8c74f9e146..4212b1ba278f 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -714,6 +714,10 @@ self: super: {
+@@ -714,9 +714,7 @@ self: super: {
    # Uses OpenGL in testing
    caramia = dontCheck super.caramia;
  
-+  llvm-general = super.llvm-general.override {
-+                   llvm-config = pkgs.llvmPackages_34.llvm;
-+                 };
-+
+-  llvm-general = super.llvm-general.override {
+-                   llvm-config = pkgs.llvmPackages_34.llvm;
+-                 };
++  llvm-general = super.llvm-general.override { llvm-config = pkgs.llvmPackages_34.llvm; };
+ 
  } // {
  
-   # Not on Hackage.
