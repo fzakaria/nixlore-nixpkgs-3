@@ -1,15 +1,15 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "jgeerds" <jgeerds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cups-browsed: build with Avahi
-Date: Mon, 13 Apr 2015 20:27:10 +0000
-Message-ID: <6770.c92488613@nixpkgs.nixlore.dev>
+Date: Mon, 13 Apr 2015 20:54:14 +0000
+Message-ID: <6770.c92495114@nixpkgs.nixlore.dev>
 In-Reply-To: <6770@nixpkgs.nixlore.dev>
 References: <6770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6770#issuecomment-92488613
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6770#issuecomment-92495114
+X-GitHub-Login: jgeerds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done :boom:
+Thanks!
