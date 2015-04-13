@@ -1,44 +1,43 @@
 From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] kbd: Fix file descriptor issue with the console
-Date: Mon, 13 Apr 2015 16:26:32 +0000
-Message-ID: <7363.patch.265ffd8b3494@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] kbd: Fix missing patch
+Date: Mon, 13 Apr 2015 16:26:33 +0000
+Message-ID: <7363.patch.487e4b13db79@nixpkgs.nixlore.dev>
 In-Reply-To: <7363@nixpkgs.nixlore.dev>
 References: <7363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7363/commits/265ffd8b3494d555473e74a958aa073e50212b0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7363/commits/487e4b13db79dc8f5dfcdc2bc5a31053f185aa21
 X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kbd/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/kbd/console-fix.patch | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/kbd/console-fix.patch
 
-diff --git a/pkgs/os-specific/linux/kbd/default.nix b/pkgs/os-specific/linux/kbd/default.nix
-index e7b9753c6b7b..fba63daf8e5c 100644
---- a/pkgs/os-specific/linux/kbd/default.nix
-+++ b/pkgs/os-specific/linux/kbd/default.nix
-@@ -4,8 +4,8 @@ stdenv.mkDerivation rec {
-   name = "kbd-2.0.2";
- 
-   src = fetchurl {
--    url = "ftp://ftp.altlinux.org/pub/people/legion/kbd/${name}.tar.gz";
--    sha256 = "08f0nc78h6l2z39lr5jddpq7lvm365sc42597nvd6f8hc2bcgr5i";
-+    url = "mirror://kernel/linux/utils/kbd/${name}.tar.xz";
-+    sha256 = "04mrms12nm5sas0nxs94yrr3hz7gmqhnmfgb9ff34bh1jszxmzcx";
-   };
- 
-   /* Get the dvorak programmer keymap (present in X but not in kbd) */
-@@ -26,7 +26,9 @@ stdenv.mkDerivation rec {
-     "--disable-nls"
-   ];
- 
--  patchPhase =
-+  patches = [ ./console-fix.patch ];
-+
-+  postPatch =
-     ''
-       mkdir -p data/keymaps/i386/neo
-       cat "$neoSrc" > data/keymaps/i386/neo/neo.map
+diff --git a/pkgs/os-specific/linux/kbd/console-fix.patch b/pkgs/os-specific/linux/kbd/console-fix.patch
+new file mode 100644
+index 000000000000..aefc20ff9140
+--- /dev/null
++++ b/pkgs/os-specific/linux/kbd/console-fix.patch
+@@ -0,0 +1,18 @@
++diff --git a/src/loadkeys.c b/src/loadkeys.c
++index 6b23f68..adf65a0 100644
++--- a/src/loadkeys.c
+++++ b/src/loadkeys.c
++@@ -166,10 +166,10 @@ main(int argc, char *argv[])
++ 		exit(EXIT_FAILURE);
++ 	}
++ 
++-	/* get console */
++-	fd = getfd(console);
++-
++ 	if (!(options & OPT_M) && !(options & OPT_B)) {
+++		/* get console */
+++		fd = getfd(console);
+++
++ 		/* check whether the keyboard is in Unicode mode */
++ 		if (ioctl(fd, KDGKBMODE, &kbd_mode) ||
++ 		    ioctl(fd, KDGETMODE, &kd_mode)) {
