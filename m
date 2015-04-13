@@ -1,85 +1,58 @@
-From: "Jan Malakhovski" <oxij@oxij.org>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/45] redshift: update 1.9.1 -> 1.10-git-20150222
-Date: Mon, 13 Apr 2015 09:07:55 +0000
-Message-ID: <7357.patch.8fccf82e71ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/45] haskell-ng: fix various packages for 7.10
+Date: Mon, 13 Apr 2015 09:07:56 +0000
+Message-ID: <7357.patch.ecdd217b6014@nixpkgs.nixlore.dev>
 In-Reply-To: <7357@nixpkgs.nixlore.dev>
 References: <7357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7357/commits/8fccf82e71ae6b1a33656a820236b60cc453ff7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7357/commits/ecdd217b6014d08f83d837dee72ae5abae4c55ed
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/redshift/default.nix | 22 ++++++++++++---------
- pkgs/top-level/all-packages.nix             |  2 --
- 2 files changed, 13 insertions(+), 11 deletions(-)
+ .../haskell-modules/configuration-ghc-7.10.x.nix  | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/misc/redshift/default.nix b/pkgs/applications/misc/redshift/default.nix
-index 6070c560815d..5d8e91764d4e 100644
---- a/pkgs/applications/misc/redshift/default.nix
-+++ b/pkgs/applications/misc/redshift/default.nix
-@@ -1,13 +1,15 @@
--{ fetchurl, stdenv, libX11, libXrandr, libXxf86vm, libxcb, pkgconfig, python
-+{ fetchFromGitHub, stdenv, libX11, libXrandr, libXxf86vm, libxcb, pkgconfig, python
- , randrproto, xcbutil, xf86vidmodeproto, autoconf, automake, gettext, glib
- , GConf, dbus, dbus_glib, makeWrapper, gtk, pygtk, pyxdg, geoclue }:
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix
+index de768fa67b24..990066ab6409 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix
+@@ -181,6 +181,7 @@ self: super: {
+     patchPhase = "sed -i -e 's|base >= 3 && < 4.8|base|' utf8-string.cabal";
+   });
+   esqueleto = doJailbreak super.esqueleto;
++  pointfree = doJailbreak super.pointfree;
  
- stdenv.mkDerivation rec {
--  version = "1.9.1";
-+  version = "1.10-git-20150222";
-   name = "redshift-${version}";
--  src = fetchurl {
--    url = "https://github.com/jonls/redshift/archive/v${version}.tar.gz";
--    sha256 = "0rj7lyg4ikwpk1hr1k2bgk9gjqvvv51z8hydsgpx2k2lqdv6lqri";
-+  src = fetchFromGitHub {
-+    owner = "jonls";
-+    repo  = "redshift";
-+    rev   = "8b0a67a2538d7c79b74086caab07735fa97aa047";
-+    sha256 = "0559ljri81iyig9j5i259nzb0z2ml37hhw5ppclcv6l25bzrkgip";
-   };
+   # bos/attoparsec#92
+   attoparsec = dontCheck super.attoparsec;
+@@ -240,9 +241,6 @@ self: super: {
+   unix-time = dontCheck super.unix-time;
  
-   buildInputs = [
-@@ -21,11 +23,13 @@ stdenv.mkDerivation rec {
-   '';
+   # Until the changes have been pushed to Hackage
+-  haskell-src-meta = overrideCabal (doJailbreak (appendPatch super.haskell-src-meta ./haskell-src-meta-ghc710.patch)) (drv: {
+-    prePatch = "sed -i -e 's|template-haskell [^,]\\+|template-haskell|' haskell-src-meta.cabal && cat haskell-src-meta.cabal";
+-  });
+   mono-traversable = appendPatch super.mono-traversable (pkgs.fetchpatch {
+     url = "https://github.com/snoyberg/mono-traversable/pull/68.patch";
+     sha256 = "11hqf6hi3sc34wl0fn4rpigdf7wfklcjv6jwp8c3129yphg8687h";
+@@ -251,10 +249,13 @@ self: super: {
+     url = "https://github.com/fpco/conduit-combinators/pull/16.patch";
+     sha256 = "0jpwpi3shdn5rms3lcr4srajbhhfp5dbwy7pl23c9kmlil3d9mk3";
+   });
+-  yesod-bin = appendPatch super.yesod-bin (pkgs.fetchpatch {
+-    url = "https://github.com/yesodweb/yesod/pull/966.patch";
+-    sha256 = "0mm4swyn7qh30hw7ya8ykz5qvsd4ni4vmipq364yqbsi9ysrc6nb";
+-    stripLen = 1;
++  annotated-wl-pprint = appendPatch super.annotated-wl-pprint (pkgs.fetchpatch {
++    url = "https://patch-diff.githubusercontent.com/raw/david-christiansen/annotated-wl-pprint/pull/2.patch";
++    sha256 = "0n0fbq3vd7b9kfmhg089q0dy40vawq4q88il3zc9ybivhi62nwv4";
++  });
++  ghc-events = appendPatch super.ghc-events (pkgs.fetchpatch {
++    url = "https://patch-diff.githubusercontent.com/raw/haskell/ghc-events/pull/8.patch";
++    sha256 = "1k881jrvzfvs761jgfhf5nsbmbc33c9333l4s0f5088p46ff2n1l";
+   });
  
-   preInstall = ''
--    substituteInPlace src/redshift-gtk/redshift-gtk python --replace "/usr/bin/env python" "${python}/bin/${python.executable}"
-+    substituteInPlace src/redshift-gtk/redshift-gtk python \
-+      --replace "/usr/bin/env python" "${python}/bin/${python.executable}"
-   '';
- 
-   postInstall = ''
--    wrapProgram "$out/bin/redshift-gtk" --prefix PYTHONPATH : $PYTHONPATH:${pygtk}/lib/${python.libPrefix}/site-packages/gtk-2.0:${pyxdg}/lib/${python.libPrefix}/site-packages/pyxdg:$out/lib/${python.libPrefix}/site-packages
-+    wrapProgram "$out/bin/redshift-gtk" \
-+      --prefix PYTHONPATH : $PYTHONPATH:${pygtk}/lib/${python.libPrefix}/site-packages/gtk-2.0:${pyxdg}/lib/${python.libPrefix}/site-packages/pyxdg:$out/lib/${python.libPrefix}/site-packages
-   '';
- 
-   meta = with stdenv.lib; {
-@@ -37,9 +41,9 @@ stdenv.mkDerivation rec {
-       temperature transitions smoothly from night to daytime
-       temperature to allow your eyes to slowly adapt.
-       '';
--    license = stdenv.lib.licenses.gpl3Plus;
-+    license = licenses.gpl3Plus;
-     homepage = http://jonls.dk/redshift;
-     platforms = platforms.linux;
-     maintainers = [ maintainers.mornfall ];
--  }; 
-+  };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 766dd90d25a6..5f60ddb5cce9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13186,8 +13186,6 @@ let
-   };
- 
-   redshift = callPackage ../applications/misc/redshift {
--    inherit (xorg) libX11 libXrandr libxcb randrproto libXxf86vm
--      xf86vidmodeproto;
-     inherit (gnome) GConf;
-     inherit (pythonPackages) pyxdg;
-     geoclue = geoclue2;
+   ghcjs-prim = self.callPackage ({ mkDerivation, fetchgit, primitive }: mkDerivation {
