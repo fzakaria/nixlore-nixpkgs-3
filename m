@@ -1,460 +1,690 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] qt54: update to qt-5.4.1
-Date: Mon, 13 Apr 2015 16:25:14 +0000
-Message-ID: <7363.patch.ad49ea230a63@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] qt5: make qt-5.4.1 default
+Date: Mon, 13 Apr 2015 16:25:15 +0000
+Message-ID: <7363.patch.5d1f6ad57c5f@nixpkgs.nixlore.dev>
 In-Reply-To: <7363@nixpkgs.nixlore.dev>
 References: <7363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7363/commits/ad49ea230a6318f4164bc4bd395018acc61cb81a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7363/commits/5d1f6ad57c5f07b2ed93ad2a3196d2f43455364f
 X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/qt-5/5.4/manifest.nix           | 300 +++++++++---------
- .../libraries/qt-5/5.4/manifest.sh            |   2 +-
- 2 files changed, 151 insertions(+), 151 deletions(-)
+ pkgs/applications/audio/cantata/default.nix   |  2 +-
+ pkgs/applications/audio/keyfinder/default.nix |  2 +-
+ pkgs/applications/editors/sigil/default.nix   |  2 +-
+ .../graphics/luminance-hdr/default.nix        |  6 ++-
+ .../applications/graphics/photoqt/default.nix |  2 +-
+ pkgs/applications/graphics/rapcad/default.nix |  2 +-
+ .../misc/cool-retro-term/default.nix          |  4 +-
+ pkgs/applications/misc/robomongo/default.nix  |  8 ++-
+ pkgs/applications/misc/twmn/default.nix       |  2 +-
+ .../instant-messengers/qtox/default.nix       |  7 ++-
+ .../instant-messengers/teamspeak/client.nix   |  2 +-
+ .../science/astronomy/stellarium/default.nix  |  2 +-
+ .../science/electronics/fritzing/default.nix  |  3 +-
+ pkgs/applications/video/bomi/default.nix      |  3 +-
+ pkgs/data/documentation/zeal/default.nix      |  2 +-
+ pkgs/desktops/plasma-5.2/startkde/default.nix |  3 +-
+ .../haskell-modules/configuration-common.nix  |  2 +-
+ .../libraries/libkeyfinder/default.nix        |  2 +-
+ pkgs/development/libraries/openbr/default.nix |  2 +-
+ .../libraries/phonon/qt4/default.nix          |  9 +---
+ .../libraries/qmltermwidget/default.nix       |  4 +-
+ .../libraries/qt-5/5.4/qt-submodule.nix       |  2 +
+ .../libraries/qt-5/5.4/setup-hook.sh          |  9 ++--
+ pkgs/development/libraries/quazip/default.nix |  2 +-
+ pkgs/games/flightgear/default.nix             |  2 +-
+ pkgs/games/mudlet/default.nix                 |  2 +-
+ pkgs/tools/graphics/gnuplot/default.nix       |  2 +-
+ pkgs/tools/graphics/kst/default.nix           |  2 +-
+ pkgs/tools/networking/cmst/default.nix        |  2 +-
+ pkgs/top-level/all-packages.nix               | 53 +++++++------------
+ pkgs/top-level/python-packages.nix            |  1 +
+ 31 files changed, 73 insertions(+), 75 deletions(-)
 
-diff --git a/pkgs/development/libraries/qt-5/5.4/manifest.nix b/pkgs/development/libraries/qt-5/5.4/manifest.nix
-index 38e5f8972beb..4647c0eef888 100644
---- a/pkgs/development/libraries/qt-5/5.4/manifest.nix
-+++ b/pkgs/development/libraries/qt-5/5.4/manifest.nix
-@@ -2,273 +2,273 @@
- { stdenv, fetchurl, mirror }:
- [
-   {
--    name = stdenv.lib.nameFromURL "qtwebengine-opensource-src-5.4.0.tar.xz" ".tar";
--    store = "/nix/store/108ywq0s80nanyrjs95nmfxvxmp1ijv2-qtwebengine-opensource-src-5.4.0.tar.xz";
-+    name = stdenv.lib.nameFromURL "qtwayland-opensource-src-5.4.1.tar.xz" ".tar";
-+    store = "/nix/store/32jn5sn8im7andkd6m15s95n48ald7pw-qtwayland-opensource-src-5.4.1.tar.xz";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.4/5.4.0/submodules/qtwebengine-opensource-src-5.4.0.tar.xz";
--      sha256 = "0fqmwhl2pxs0w33lqhcwgwdyrj61b8jmd3hc668xwirzsv0ab4db";
--      name = "qtwebengine-opensource-src-5.4.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.4/5.4.1/submodules/qtwayland-opensource-src-5.4.1.tar.xz";
-+      sha256 = "14npf3lclkb83s8ywla67a1129ia1mbib145s1sk5gqw1dh5wfv5";
-+      name = "qtwayland-opensource-src-5.4.1.tar.xz";
-     };
-   }
-   {
--    name = stdenv.lib.nameFromURL "qtwebkit-examples-opensource-src-5.4.0.tar.xz" ".tar";
--    store = "/nix/store/dgy0bd4382cak76d34ins8v1rxvcg2zg-qtwebkit-examples-opensource-src-5.4.0.tar.xz";
-+    name = stdenv.lib.nameFromURL "qtandroidextras-opensource-src-5.4.1.tar.xz" ".tar";
-+    store = "/nix/store/604ifwwrzpm96rffszyl11xjirm0w65j-qtandroidextras-opensource-src-5.4.1.tar.xz";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.4/5.4.0/submodules/qtwebkit-examples-opensource-src-5.4.0.tar.xz";
--      sha256 = "1xp9y3q0p5w3gj372hwbzb606akf6ynic94ppwzyhrhy70yjyamh";
--      name = "qtwebkit-examples-opensource-src-5.4.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.4/5.4.1/submodules/qtandroidextras-opensource-src-5.4.1.tar.xz";
-+      sha256 = "0s12hmn2lnlbp7y47v344lyli6wh670dwazl3kkzv9vdv52df4wp";
-+      name = "qtandroidextras-opensource-src-5.4.1.tar.xz";
-     };
-   }
-   {
--    name = stdenv.lib.nameFromURL "qtsensors-opensource-src-5.4.0.tar.xz" ".tar";
--    store = "/nix/store/3ddk1slwp3sl11q3vrh14vczz1g3k77c-qtsensors-opensource-src-5.4.0.tar.xz";
-+    name = stdenv.lib.nameFromURL "qtgraphicaleffects-opensource-src-5.4.1.tar.xz" ".tar";
-+    store = "/nix/store/wcwaylvnlrfy6d6pc0ka7mkcam846cqb-qtgraphicaleffects-opensource-src-5.4.1.tar.xz";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.4/5.4.0/submodules/qtsensors-opensource-src-5.4.0.tar.xz";
--      sha256 = "0ng1mbvv2ffhk7rs3djiz2i7j297flnn1jkgqk6zpfbjyp6363wa";
--      name = "qtsensors-opensource-src-5.4.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.4/5.4.1/submodules/qtgraphicaleffects-opensource-src-5.4.1.tar.xz";
-+      sha256 = "071mz2w25g5svknb97y6yw55sq9171qqd92n3dp4w2qg2blg1qms";
-+      name = "qtgraphicaleffects-opensource-src-5.4.1.tar.xz";
-     };
-   }
-   {
--    name = stdenv.lib.nameFromURL "qtandroidextras-opensource-src-5.4.0.tar.xz" ".tar";
--    store = "/nix/store/h77c86qj0fxr233x0b4n669mfd1kd14k-qtandroidextras-opensource-src-5.4.0.tar.xz";
-+    name = stdenv.lib.nameFromURL "qtenginio-opensource-src-5.4.1.tar.xz" ".tar";
-+    store = "/nix/store/k7gayy35qqwbaf2yyr1lfydmsp6p9k3i-qtenginio-opensource-src-5.4.1.tar.xz";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.4/5.4.0/submodules/qtandroidextras-opensource-src-5.4.0.tar.xz";
--      sha256 = "0j40409x68bj6hbfrz0vqzafkbplzfcnlb7b7m72ddav0jm4ad3w";
--      name = "qtandroidextras-opensource-src-5.4.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.4/5.4.1/submodules/qtenginio-opensource-src-5.4.1.tar.xz";
-+      sha256 = "0yjpx43qy6yc6hblcrkp6g9jv2ipg2hdd27q86y7s30q54f17nxf";
-+      name = "qtenginio-opensource-src-5.4.1.tar.xz";
-     };
-   }
-   {
--    name = stdenv.lib.nameFromURL "qtxmlpatterns-opensource-src-5.4.0.tar.xz" ".tar";
--    store = "/nix/store/l30dh38cmmhz1laiwawfyx88d2njnf7s-qtxmlpatterns-opensource-src-5.4.0.tar.xz";
-+    name = stdenv.lib.nameFromURL "qtwebengine-opensource-src-5.4.1.tar.xz" ".tar";
-+    store = "/nix/store/0y1p0ssxbd8wp4vyq5ad2f77inh07p1b-qtwebengine-opensource-src-5.4.1.tar.xz";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.4/5.4.0/submodules/qtxmlpatterns-opensource-src-5.4.0.tar.xz";
--      sha256 = "09albq9qj82hzphb3y4ivkkly6gjyxmcbghd7m73i9f7kdxnj73r";
--      name = "qtxmlpatterns-opensource-src-5.4.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.4/5.4.1/submodules/qtwebengine-opensource-src-5.4.1.tar.xz";
-+      sha256 = "1c5akxh6wxgc72md6802fbvd601n03assv6i542siwmmnp5anhij";
-+      name = "qtwebengine-opensource-src-5.4.1.tar.xz";
-     };
-   }
-   {
--    name = stdenv.lib.nameFromURL "qtactiveqt-opensource-src-5.4.0.tar.xz" ".tar";
--    store = "/nix/store/02axrl74rym70hs4ncwbpx520a6y5lfk-qtactiveqt-opensource-src-5.4.0.tar.xz";
-+    name = stdenv.lib.nameFromURL "qtmacextras-opensource-src-5.4.1.tar.xz" ".tar";
-+    store = "/nix/store/0mdhndcp51g2160559kgd5a93c0c3317-qtmacextras-opensource-src-5.4.1.tar.xz";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.4/5.4.0/submodules/qtactiveqt-opensource-src-5.4.0.tar.xz";
--      sha256 = "1kvn8dqyr3iw5w55yba9ljldgc15zsa1ibdkhfwj3rk3579mfxba";
--      name = "qtactiveqt-opensource-src-5.4.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.4/5.4.1/submodules/qtmacextras-opensource-src-5.4.1.tar.xz";
-+      sha256 = "0hivjn3yfidzj4la3rlrqzjawrakxyhc886w2jcf0bjz3vzl9xp2";
-+      name = "qtmacextras-opensource-src-5.4.1.tar.xz";
-     };
-   }
-   {
--    name = stdenv.lib.nameFromURL "qtx11extras-opensource-src-5.4.0.tar.xz" ".tar";
--    store = "/nix/store/xqd394dy8j57iwvixy09a8mlklllf817-qtx11extras-opensource-src-5.4.0.tar.xz";
-+    name = stdenv.lib.nameFromURL "qttranslations-opensource-src-5.4.1.tar.xz" ".tar";
-+    store = "/nix/store/hhana1500hq2h2l8815wq8rfrp7nizpb-qttranslations-opensource-src-5.4.1.tar.xz";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.4/5.4.0/submodules/qtx11extras-opensource-src-5.4.0.tar.xz";
--      sha256 = "0k27q46khwf3hzygb145akns37s8cmwbqyzjff810xxqwb4npim3";
--      name = "qtx11extras-opensource-src-5.4.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.4/5.4.1/submodules/qttranslations-opensource-src-5.4.1.tar.xz";
-+      sha256 = "0hchmz7hjdjx0wn2v9sbgilvi0pigiriklw5pdvfxjabjxgh8k9w";
-+      name = "qttranslations-opensource-src-5.4.1.tar.xz";
-     };
-   }
-   {
--    name = stdenv.lib.nameFromURL "qttranslations-opensource-src-5.4.0.tar.xz" ".tar";
--    store = "/nix/store/hafxaps23gqkpaq1ryh142jc9fh71kxp-qttranslations-opensource-src-5.4.0.tar.xz";
-+    name = stdenv.lib.nameFromURL "qtwebchannel-opensource-src-5.4.1.tar.xz" ".tar";
-+    store = "/nix/store/qfa1hycl1lh8pm2x65frxlms3waqbsfg-qtwebchannel-opensource-src-5.4.1.tar.xz";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.4/5.4.0/submodules/qttranslations-opensource-src-5.4.0.tar.xz";
--      sha256 = "12zrldi5jw6zknwg6p573gvz0f4v22wvwwc5mykj26j8g28qv9xc";
--      name = "qttranslations-opensource-src-5.4.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.4/5.4.1/submodules/qtwebchannel-opensource-src-5.4.1.tar.xz";
-+      sha256 = "0ldjyyp0ym3hndd0bq5mwjry2yilf1cv9iddqb8adz46k3nbkb64";
-+      name = "qtwebchannel-opensource-src-5.4.1.tar.xz";
-     };
-   }
-   {
--    name = stdenv.lib.nameFromURL "qtwayland-opensource-src-5.4.0.tar.xz" ".tar";
--    store = "/nix/store/ffs7rhirwgyqijcwkv2rn9i0f3126qwp-qtwayland-opensource-src-5.4.0.tar.xz";
-+    name = stdenv.lib.nameFromURL "qtdoc-opensource-src-5.4.1.tar.xz" ".tar";
-+    store = "/nix/store/hif7dg37sz0yjj09844f0gyqqsf9cpxx-qtdoc-opensource-src-5.4.1.tar.xz";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.4/5.4.0/submodules/qtwayland-opensource-src-5.4.0.tar.xz";
--      sha256 = "0abgsf67whdppg9q35b359wllz2pfzx6vw2gld6hhnhlx7rgf7k0";
--      name = "qtwayland-opensource-src-5.4.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.4/5.4.1/submodules/qtdoc-opensource-src-5.4.1.tar.xz";
-+      sha256 = "1afg2lxyxgqhq02a58c9yshvkinlk5mw19yff1421fma6j925c8q";
-+      name = "qtdoc-opensource-src-5.4.1.tar.xz";
-     };
-   }
-   {
--    name = stdenv.lib.nameFromURL "qtmultimedia-opensource-src-5.4.0.tar.xz" ".tar";
--    store = "/nix/store/7ap1klckqnjx03i1024jd1nfw1kbdib3-qtmultimedia-opensource-src-5.4.0.tar.xz";
-+    name = stdenv.lib.nameFromURL "qtwebkit-examples-opensource-src-5.4.1.tar.xz" ".tar";
-+    store = "/nix/store/shz5132xvpp2hvmsyl1mhps0qanrgw43-qtwebkit-examples-opensource-src-5.4.1.tar.xz";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.4/5.4.0/submodules/qtmultimedia-opensource-src-5.4.0.tar.xz";
--      sha256 = "0ldgz677apqj8jm6b7cmma18jv97va26hjqjs3r26hg6gaidpfas";
--      name = "qtmultimedia-opensource-src-5.4.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.4/5.4.1/submodules/qtwebkit-examples-opensource-src-5.4.1.tar.xz";
-+      sha256 = "02kj4rw40s7xhdz1ixfy5fc7n5pr2ipqkpwj1kwng71l3jrpn60r";
-+      name = "qtwebkit-examples-opensource-src-5.4.1.tar.xz";
-     };
-   }
-   {
--    name = stdenv.lib.nameFromURL "qtmacextras-opensource-src-5.4.0.tar.xz" ".tar";
--    store = "/nix/store/w526ln2xj4bfqw2xbarhidain51idf3k-qtmacextras-opensource-src-5.4.0.tar.xz";
-+    name = stdenv.lib.nameFromURL "qtbase-opensource-src-5.4.1.tar.xz" ".tar";
-+    store = "/nix/store/nl8rm1q2sqyq5y91h6d9dbks82krykn1-qtbase-opensource-src-5.4.1.tar.xz";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.4/5.4.0/submodules/qtmacextras-opensource-src-5.4.0.tar.xz";
--      sha256 = "0vq4dhsxwi1csy5qnbbjp3fmgmhqb7ah0nzrsickvv37vyfv85hn";
--      name = "qtmacextras-opensource-src-5.4.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.4/5.4.1/submodules/qtbase-opensource-src-5.4.1.tar.xz";
-+      sha256 = "1dxigzgv6xj5lybs654y57ssfbl38dxff3s3wpvw0n89hf9sax45";
-+      name = "qtbase-opensource-src-5.4.1.tar.xz";
-     };
-   }
-   {
--    name = stdenv.lib.nameFromURL "qtimageformats-opensource-src-5.4.0.tar.xz" ".tar";
--    store = "/nix/store/yp6paa7psi4fwaih9mcvfxj9vldlmk5k-qtimageformats-opensource-src-5.4.0.tar.xz";
-+    name = stdenv.lib.nameFromURL "qttools-opensource-src-5.4.1.tar.xz" ".tar";
-+    store = "/nix/store/f9cbf92nhmfkz1q2n4nidh432s5d3pls-qttools-opensource-src-5.4.1.tar.xz";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.4/5.4.0/submodules/qtimageformats-opensource-src-5.4.0.tar.xz";
--      sha256 = "0ip0iyn8fz96w5xi8w6dlxx0lhv1glmkdy5myz7zhi0yyy6ng6y8";
--      name = "qtimageformats-opensource-src-5.4.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.4/5.4.1/submodules/qttools-opensource-src-5.4.1.tar.xz";
-+      sha256 = "0whzcwgzwh1m6fqb7h2gvkx9hi2ijjaz8ap36jqr8cc4ff2hzphi";
-+      name = "qttools-opensource-src-5.4.1.tar.xz";
-     };
-   }
-   {
--    name = stdenv.lib.nameFromURL "qttools-opensource-src-5.4.0.tar.xz" ".tar";
--    store = "/nix/store/1x2lvbyc2h25zmjyvawrfzn5yya13fjl-qttools-opensource-src-5.4.0.tar.xz";
-+    name = stdenv.lib.nameFromURL "qt5-opensource-src-5.4.1.tar.xz" ".tar";
-+    store = "/nix/store/hl5gzwaq43afs2z7ga10161myzz3xrwb-qt5-opensource-src-5.4.1.tar.xz";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.4/5.4.0/submodules/qttools-opensource-src-5.4.0.tar.xz";
--      sha256 = "06klc0vdqfnj8dwqq64602x0wl8ackcim1y33mw6616kzyba11as";
--      name = "qttools-opensource-src-5.4.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.4/5.4.1/submodules/qt5-opensource-src-5.4.1.tar.xz";
-+      sha256 = "01xgf3531q60vrkg1pp07q4p0ildj42zgnw63v8fnwjg7c5m59rd";
-+      name = "qt5-opensource-src-5.4.1.tar.xz";
-     };
-   }
-   {
--    name = stdenv.lib.nameFromURL "qtconnectivity-opensource-src-5.4.0.tar.xz" ".tar";
--    store = "/nix/store/33mxdwaih2ysjzyvjgfgq86ys9bd9s8x-qtconnectivity-opensource-src-5.4.0.tar.xz";
-+    name = stdenv.lib.nameFromURL "qtquick1-opensource-src-5.4.1.tar.xz" ".tar";
-+    store = "/nix/store/9y9qhciiqys5sm502bbflqzrjmvxpqh6-qtquick1-opensource-src-5.4.1.tar.xz";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.4/5.4.0/submodules/qtconnectivity-opensource-src-5.4.0.tar.xz";
--      sha256 = "0f0hkgqr606q4jj8g70xq72lp9q6kdyfw6rdiin8zhnarjxqark3";
--      name = "qtconnectivity-opensource-src-5.4.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.4/5.4.1/submodules/qtquick1-opensource-src-5.4.1.tar.xz";
-+      sha256 = "0ba3r89j75vrjgh8h3ik64x84bhgbckc4bvy1wympwgfhk3j8lzb";
-+      name = "qtquick1-opensource-src-5.4.1.tar.xz";
-     };
-   }
-   {
--    name = stdenv.lib.nameFromURL "qtwebchannel-opensource-src-5.4.0.tar.xz" ".tar";
--    store = "/nix/store/bx82yn9n0srdzlid1blwg196jqyhhgpp-qtwebchannel-opensource-src-5.4.0.tar.xz";
-+    name = stdenv.lib.nameFromURL "qtwebsockets-opensource-src-5.4.1.tar.xz" ".tar";
-+    store = "/nix/store/cmvv503q10qnmmbb8yxvvjlxpqqaswyb-qtwebsockets-opensource-src-5.4.1.tar.xz";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.4/5.4.0/submodules/qtwebchannel-opensource-src-5.4.0.tar.xz";
--      sha256 = "0k2r0qrqrxhw2mjyd9f8r36f04yxfkgw1dmbbdczhw4234jh3sr4";
--      name = "qtwebchannel-opensource-src-5.4.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.4/5.4.1/submodules/qtwebsockets-opensource-src-5.4.1.tar.xz";
-+      sha256 = "0i5bcxlwxbzq9k0kq1m90cbslby05x3j3r6js8xjarz2qnc6zxfs";
-+      name = "qtwebsockets-opensource-src-5.4.1.tar.xz";
-     };
-   }
-   {
--    name = stdenv.lib.nameFromURL "qtserialport-opensource-src-5.4.0.tar.xz" ".tar";
--    store = "/nix/store/3q6b9l2cwszm9jz5csx2jsfqk08nz9nh-qtserialport-opensource-src-5.4.0.tar.xz";
-+    name = stdenv.lib.nameFromURL "qtsensors-opensource-src-5.4.1.tar.xz" ".tar";
-+    store = "/nix/store/9c4zpbngylc7cqqyai2ysglajapphxp7-qtsensors-opensource-src-5.4.1.tar.xz";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.4/5.4.0/submodules/qtserialport-opensource-src-5.4.0.tar.xz";
--      sha256 = "1hsqs1dy8x5v3l4z8zk9rjprz14w8nv13j4yy47r4nsgf7pikihg";
--      name = "qtserialport-opensource-src-5.4.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.4/5.4.1/submodules/qtsensors-opensource-src-5.4.1.tar.xz";
-+      sha256 = "1y6vbvvcgph466whcc896lkyk2lx8lyyqj1qnm76f3jjywp8wjxc";
-+      name = "qtsensors-opensource-src-5.4.1.tar.xz";
-     };
-   }
-   {
--    name = stdenv.lib.nameFromURL "qtdoc-opensource-src-5.4.0.tar.xz" ".tar";
--    store = "/nix/store/bbqvydxnaw4asp2a9j4pq0d5zi1zaqsf-qtdoc-opensource-src-5.4.0.tar.xz";
-+    name = stdenv.lib.nameFromURL "qtx11extras-opensource-src-5.4.1.tar.xz" ".tar";
-+    store = "/nix/store/njkpa0ahd4l5307b4qmqlqiv4nw1by7z-qtx11extras-opensource-src-5.4.1.tar.xz";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.4/5.4.0/submodules/qtdoc-opensource-src-5.4.0.tar.xz";
--      sha256 = "06gx7b3xq3jdprmwfzsy2c1x7klry1wsrfs1iyjgfq9sdja9d1nm";
--      name = "qtdoc-opensource-src-5.4.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.4/5.4.1/submodules/qtx11extras-opensource-src-5.4.1.tar.xz";
-+      sha256 = "0blcdqccxhdqj4v5zp6m34b74nw5n6pfgldyb6wrlpljkzdir9i0";
-+      name = "qtx11extras-opensource-src-5.4.1.tar.xz";
-     };
-   }
-   {
--    name = stdenv.lib.nameFromURL "qtwinextras-opensource-src-5.4.0.tar.xz" ".tar";
--    store = "/nix/store/by4v18v2k0xaz9znh18qfr8fvy8n67qg-qtwinextras-opensource-src-5.4.0.tar.xz";
-+    name = stdenv.lib.nameFromURL "qtmultimedia-opensource-src-5.4.1.tar.xz" ".tar";
-+    store = "/nix/store/q2ji7ilipdvx0p6iyrwhhfczzw1j11ws-qtmultimedia-opensource-src-5.4.1.tar.xz";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.4/5.4.0/submodules/qtwinextras-opensource-src-5.4.0.tar.xz";
--      sha256 = "01p3haicfbsg0nb654s16pxl9hr57dksk2w5h2ijghpivqhlzbh3";
--      name = "qtwinextras-opensource-src-5.4.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.4/5.4.1/submodules/qtmultimedia-opensource-src-5.4.1.tar.xz";
-+      sha256 = "0kjk3q7y2lr8a62rdidhn783jrq1rpj11p1jmfiw8z3j255dsc1q";
-+      name = "qtmultimedia-opensource-src-5.4.1.tar.xz";
-     };
-   }
-   {
--    name = stdenv.lib.nameFromURL "qtbase-opensource-src-5.4.0.tar.xz" ".tar";
--    store = "/nix/store/01rpn59v04bx5f9mw92v6zq2hl4bigcr-qtbase-opensource-src-5.4.0.tar.xz";
-+    name = stdenv.lib.nameFromURL "qtactiveqt-opensource-src-5.4.1.tar.xz" ".tar";
-+    store = "/nix/store/ikxpk38h1arms4x0qlnd7g5g3fg26fg4-qtactiveqt-opensource-src-5.4.1.tar.xz";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.4/5.4.0/submodules/qtbase-opensource-src-5.4.0.tar.xz";
--      sha256 = "1lciiq64qzbgg8kvc2fl98ykpn7fcjv2q6n2ivbw4yz7ll5j9sns";
--      name = "qtbase-opensource-src-5.4.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.4/5.4.1/submodules/qtactiveqt-opensource-src-5.4.1.tar.xz";
-+      sha256 = "14984cvh9cfnrgls40i28fjdhs015izzlvwck9va4167y3ix4zbx";
-+      name = "qtactiveqt-opensource-src-5.4.1.tar.xz";
-     };
-   }
-   {
--    name = stdenv.lib.nameFromURL "qtdeclarative-opensource-src-5.4.0.tar.xz" ".tar";
--    store = "/nix/store/mc0dz5hbaqf3sannvg4j7zxwqcsj3g0f-qtdeclarative-opensource-src-5.4.0.tar.xz";
-+    name = stdenv.lib.nameFromURL "qtxmlpatterns-opensource-src-5.4.1.tar.xz" ".tar";
-+    store = "/nix/store/0a30a874s507fmrsd1jlggbh9j953jb9-qtxmlpatterns-opensource-src-5.4.1.tar.xz";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.4/5.4.0/submodules/qtdeclarative-opensource-src-5.4.0.tar.xz";
--      sha256 = "1dnpz86asklm3qvm1wyjm3w1kyr319yas8w03ry9m1pnn1sr4z76";
--      name = "qtdeclarative-opensource-src-5.4.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.4/5.4.1/submodules/qtxmlpatterns-opensource-src-5.4.1.tar.xz";
-+      sha256 = "062kqs8m9js8mlld1lsm01prq57zs88g7p8fad84a5gisgs2y57m";
-+      name = "qtxmlpatterns-opensource-src-5.4.1.tar.xz";
-     };
-   }
-   {
--    name = stdenv.lib.nameFromURL "qtgraphicaleffects-opensource-src-5.4.0.tar.xz" ".tar";
--    store = "/nix/store/r7hpzw01dxh31px5lm1jv6pz753sawrd-qtgraphicaleffects-opensource-src-5.4.0.tar.xz";
-+    name = stdenv.lib.nameFromURL "qtscript-opensource-src-5.4.1.tar.xz" ".tar";
-+    store = "/nix/store/cbb46kpmk6radk9v8cyngxcxr11g06f6-qtscript-opensource-src-5.4.1.tar.xz";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.4/5.4.0/submodules/qtgraphicaleffects-opensource-src-5.4.0.tar.xz";
--      sha256 = "06cblcjd6c7nbq1lc8b7mydambf16qmpargc1x0bh3hq6bji0gx4";
--      name = "qtgraphicaleffects-opensource-src-5.4.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.4/5.4.1/submodules/qtscript-opensource-src-5.4.1.tar.xz";
-+      sha256 = "1bybzcp9smasw0syvb7vrz85jq124r7gywz2msgjg1kb6z4aqcpl";
-+      name = "qtscript-opensource-src-5.4.1.tar.xz";
-     };
-   }
-   {
--    name = stdenv.lib.nameFromURL "qtquick1-opensource-src-5.4.0.tar.xz" ".tar";
--    store = "/nix/store/f449vw01acb5jjf74fhfjrjhp8z00dby-qtquick1-opensource-src-5.4.0.tar.xz";
-+    name = stdenv.lib.nameFromURL "qtquickcontrols-opensource-src-5.4.1.tar.xz" ".tar";
-+    store = "/nix/store/h5hg9z346lh2w8whf0zgq5kbwffpmnkk-qtquickcontrols-opensource-src-5.4.1.tar.xz";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.4/5.4.0/submodules/qtquick1-opensource-src-5.4.0.tar.xz";
--      sha256 = "1p1js3ck3310kbgvnzsfd0gfd4p9c3fccfas7hzkhcj83iybga6m";
--      name = "qtquick1-opensource-src-5.4.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.4/5.4.1/submodules/qtquickcontrols-opensource-src-5.4.1.tar.xz";
-+      sha256 = "1hpvbjr76q9i2idgmblr80khhjgkn78q0s0d648r3axp232m427y";
-+      name = "qtquickcontrols-opensource-src-5.4.1.tar.xz";
-     };
-   }
-   {
--    name = stdenv.lib.nameFromURL "qt5-opensource-src-5.4.0.tar.xz" ".tar";
--    store = "/nix/store/6nh8apj4l1xpqcjq1lkb9g1n50wd6xsz-qt5-opensource-src-5.4.0.tar.xz";
-+    name = stdenv.lib.nameFromURL "qtimageformats-opensource-src-5.4.1.tar.xz" ".tar";
-+    store = "/nix/store/7vxgal1cag6cakigc7h3rjvvr64b7sd3-qtimageformats-opensource-src-5.4.1.tar.xz";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.4/5.4.0/submodules/qt5-opensource-src-5.4.0.tar.xz";
--      sha256 = "0gw782dvmvz6c8lpgvn7fi0d8wydjrrfarhjrbbwmswa37492s5r";
--      name = "qt5-opensource-src-5.4.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.4/5.4.1/submodules/qtimageformats-opensource-src-5.4.1.tar.xz";
-+      sha256 = "0vw4bg68kwp48v49ds2vxvgjc82i5q5scff4013y5gpbd2smnv1z";
-+      name = "qtimageformats-opensource-src-5.4.1.tar.xz";
-     };
-   }
-   {
--    name = stdenv.lib.nameFromURL "qtscript-opensource-src-5.4.0.tar.xz" ".tar";
--    store = "/nix/store/zc0k3d4s867p17bas7clvabdsh2xblhh-qtscript-opensource-src-5.4.0.tar.xz";
-+    name = stdenv.lib.nameFromURL "qtserialport-opensource-src-5.4.1.tar.xz" ".tar";
-+    store = "/nix/store/pgcv75a5x56s88qclqvbw04dzywcxm73-qtserialport-opensource-src-5.4.1.tar.xz";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.4/5.4.0/submodules/qtscript-opensource-src-5.4.0.tar.xz";
--      sha256 = "1l0f6g1m5p9zgc4pbx6xm5b31ygcl4dayj43hwblpwinxh15gwzm";
--      name = "qtscript-opensource-src-5.4.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.4/5.4.1/submodules/qtserialport-opensource-src-5.4.1.tar.xz";
-+      sha256 = "1zyhlpmh7yisk9qpk8map0myam4bkm4jvp0wcnd4d7pldf19xnbr";
-+      name = "qtserialport-opensource-src-5.4.1.tar.xz";
-     };
-   }
-   {
--    name = stdenv.lib.nameFromURL "qtwebsockets-opensource-src-5.4.0.tar.xz" ".tar";
--    store = "/nix/store/camx69vrzl5ciwmc7rygax1iphcdk474-qtwebsockets-opensource-src-5.4.0.tar.xz";
-+    name = stdenv.lib.nameFromURL "qtwebkit-opensource-src-5.4.1.tar.xz" ".tar";
-+    store = "/nix/store/p8jka7s4la8f83xqnl1a4ivdw95dajb8-qtwebkit-opensource-src-5.4.1.tar.xz";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.4/5.4.0/submodules/qtwebsockets-opensource-src-5.4.0.tar.xz";
--      sha256 = "1pybyksa8gwm98f65l3pa8dxbplz882r13b7i0idsg4q9952gk9a";
--      name = "qtwebsockets-opensource-src-5.4.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.4/5.4.1/submodules/qtwebkit-opensource-src-5.4.1.tar.xz";
-+      sha256 = "1gqrf5g07q5bgr3vnfnsw5qwqd0fjyh4pgqphrvxq4x9z0g221v6";
-+      name = "qtwebkit-opensource-src-5.4.1.tar.xz";
-     };
-   }
-   {
--    name = stdenv.lib.nameFromURL "qtquickcontrols-opensource-src-5.4.0.tar.xz" ".tar";
--    store = "/nix/store/y0n7c5safk5174b14a9p6kqw2p2n3vrs-qtquickcontrols-opensource-src-5.4.0.tar.xz";
-+    name = stdenv.lib.nameFromURL "qtconnectivity-opensource-src-5.4.1.tar.xz" ".tar";
-+    store = "/nix/store/ggn5pkvp89qh12vzhhk572s38vg3zn72-qtconnectivity-opensource-src-5.4.1.tar.xz";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.4/5.4.0/submodules/qtquickcontrols-opensource-src-5.4.0.tar.xz";
--      sha256 = "07p6z9c1cgyx9qx81mpgnh8dim4q9im714lzk8zyghwi68rl77xm";
--      name = "qtquickcontrols-opensource-src-5.4.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.4/5.4.1/submodules/qtconnectivity-opensource-src-5.4.1.tar.xz";
-+      sha256 = "0q13gg7fmfb7cfq403ql8s5qi6s9a4fd86i7v9r6cwgnj2szzi42";
-+      name = "qtconnectivity-opensource-src-5.4.1.tar.xz";
-     };
-   }
-   {
--    name = stdenv.lib.nameFromURL "qtenginio-opensource-src-5.4.0.tar.xz" ".tar";
--    store = "/nix/store/afpm16dyv3bis6xfr4lnhnd0xrflpi86-qtenginio-opensource-src-5.4.0.tar.xz";
-+    name = stdenv.lib.nameFromURL "qtlocation-opensource-src-5.4.1.tar.xz" ".tar";
-+    store = "/nix/store/pnblj6ncfvz4id84asjlnrxb2papsn1v-qtlocation-opensource-src-5.4.1.tar.xz";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.4/5.4.0/submodules/qtenginio-opensource-src-5.4.0.tar.xz";
--      sha256 = "0k4j5nc33ijifjpii074bar105z1mn98qg1vzn8q5lq0y7jm82gs";
--      name = "qtenginio-opensource-src-5.4.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.4/5.4.1/submodules/qtlocation-opensource-src-5.4.1.tar.xz";
-+      sha256 = "113rx43349f7yn4crhgg6ciz6lyvfvfnc0vkdaz09a2r461hr7w8";
-+      name = "qtlocation-opensource-src-5.4.1.tar.xz";
-     };
-   }
-   {
--    name = stdenv.lib.nameFromURL "qtwebkit-opensource-src-5.4.0.tar.xz" ".tar";
--    store = "/nix/store/v0l3znjnhnnlbvbdb33ns3npz1p7dlzw-qtwebkit-opensource-src-5.4.0.tar.xz";
-+    name = stdenv.lib.nameFromURL "qtdeclarative-opensource-src-5.4.1.tar.xz" ".tar";
-+    store = "/nix/store/0bz5yxqc9yg94jyjkvsgn7h7lph99a5v-qtdeclarative-opensource-src-5.4.1.tar.xz";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.4/5.4.0/submodules/qtwebkit-opensource-src-5.4.0.tar.xz";
--      sha256 = "1hc8s6l70ikf7ld2x84p6d2wwyxdfqw2pdqlma42wpaxfq3j4rvc";
--      name = "qtwebkit-opensource-src-5.4.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.4/5.4.1/submodules/qtdeclarative-opensource-src-5.4.1.tar.xz";
-+      sha256 = "05s4imk7whm2qir9byb35dn2ndqb7c5r2cnxpv2qyjla58j4w4hm";
-+      name = "qtdeclarative-opensource-src-5.4.1.tar.xz";
-     };
-   }
-   {
--    name = stdenv.lib.nameFromURL "qtlocation-opensource-src-5.4.0.tar.xz" ".tar";
--    store = "/nix/store/kbgbnl01j85iab7a88x4gi3q2n40n9zr-qtlocation-opensource-src-5.4.0.tar.xz";
-+    name = stdenv.lib.nameFromURL "qtwinextras-opensource-src-5.4.1.tar.xz" ".tar";
-+    store = "/nix/store/xdbwakyhif8cjwyii7v32zkxlrbrksmc-qtwinextras-opensource-src-5.4.1.tar.xz";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.4/5.4.0/submodules/qtlocation-opensource-src-5.4.0.tar.xz";
--      sha256 = "0mnlh6z8hq9j32sxqsd8al811p4iv99wd8bsm97w9nyxbwdhqhp8";
--      name = "qtlocation-opensource-src-5.4.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.4/5.4.1/submodules/qtwinextras-opensource-src-5.4.1.tar.xz";
-+      sha256 = "01ddgvq8wny162njlzqnbphiiw565xsqy6h3s39cipa05c6mxblv";
-+      name = "qtwinextras-opensource-src-5.4.1.tar.xz";
-     };
-   }
-   {
--    name = stdenv.lib.nameFromURL "qtsvg-opensource-src-5.4.0.tar.xz" ".tar";
--    store = "/nix/store/h9qfbbj46sc2nhx24354b9cgq9hnssdc-qtsvg-opensource-src-5.4.0.tar.xz";
-+    name = stdenv.lib.nameFromURL "qtsvg-opensource-src-5.4.1.tar.xz" ".tar";
-+    store = "/nix/store/m3wk5r1ihbrjz9zpi57nllzqzha06c8j-qtsvg-opensource-src-5.4.1.tar.xz";
-     src = fetchurl {
--      url = "${mirror}/official_releases/qt/5.4/5.4.0/submodules/qtsvg-opensource-src-5.4.0.tar.xz";
--      sha256 = "12dpqb67mm1h1x3f4811zvk4dbnswsg58ipl57m3mdn7mhmpdvk8";
--      name = "qtsvg-opensource-src-5.4.0.tar.xz";
-+      url = "${mirror}/official_releases/qt/5.4/5.4.1/submodules/qtsvg-opensource-src-5.4.1.tar.xz";
-+      sha256 = "0b71kngnq7c5ry8bkb0rjlr6xx49h1sd25m4i4s3v1rfrv6912my";
-+      name = "qtsvg-opensource-src-5.4.1.tar.xz";
-     };
-   }
- ]
-diff --git a/pkgs/development/libraries/qt-5/5.4/manifest.sh b/pkgs/development/libraries/qt-5/5.4/manifest.sh
-index 333bb89afb1f..0da13f204ba6 100755
---- a/pkgs/development/libraries/qt-5/5.4/manifest.sh
-+++ b/pkgs/development/libraries/qt-5/5.4/manifest.sh
-@@ -5,7 +5,7 @@ if [ $# -eq 0 ]; then
-   # The extra slash at the end of the URL is necessary to stop wget
-   # from recursing over the whole server! (No, it's not a bug.)
-   $(nix-build ../../../../.. -A autonix.manifest) \
--    http://download.qt.io/official_releases/qt/5.4/5.4.0/submodules/ \
-+    http://download.qt.io/official_releases/qt/5.4/5.4.1/submodules/ \
-       -A '*.tar.xz'
+diff --git a/pkgs/applications/audio/cantata/default.nix b/pkgs/applications/audio/cantata/default.nix
+index 773f3dd82bb3..b23384e92935 100644
+--- a/pkgs/applications/audio/cantata/default.nix
++++ b/pkgs/applications/audio/cantata/default.nix
+@@ -57,7 +57,7 @@ stdenv.mkDerivation rec {
+   buildInputs =
+     [ cmake ]
+     ++ stdenv.lib.optional withQt4 qt4
+-    ++ stdenv.lib.optional withQt5 qt5
++    ++ stdenv.lib.optionals withQt5 (with qt5; [ base svg tools ])
+     ++ stdenv.lib.optional withKDE4 kde4.kdelibs
+     ++ stdenv.lib.optionals withTaglib [ taglib taglib_extras ]
+     ++ stdenv.lib.optionals withReplaygain [ ffmpeg speex mpg123 ]
+diff --git a/pkgs/applications/audio/keyfinder/default.nix b/pkgs/applications/audio/keyfinder/default.nix
+index 08e9a9f35451..33ce627e56ef 100644
+--- a/pkgs/applications/audio/keyfinder/default.nix
++++ b/pkgs/applications/audio/keyfinder/default.nix
+@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
+   };
  
- else
+   # TODO: upgrade libav when "Audio sample format conversion failed" is fixed
+-  buildInputs = [ libav_0_8 libkeyfinder qt5 taglib ];
++  buildInputs = [ libav_0_8 libkeyfinder qt5.base qt5.xmlpatterns taglib ];
+ 
+   configurePhase = ''
+     substituteInPlace is_KeyFinder.pro \
+diff --git a/pkgs/applications/editors/sigil/default.nix b/pkgs/applications/editors/sigil/default.nix
+index 516377f0996e..2af662ded7f2 100644
+--- a/pkgs/applications/editors/sigil/default.nix
++++ b/pkgs/applications/editors/sigil/default.nix
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     unzip cmake pkgconfig
+-    hunspell minizip boost xercesc qt5
++    hunspell minizip boost xercesc qt5.base qt5.tools qt5.webkit qt5.xmlpatterns
+   ];
+ 
+   # XXX: the compiler seems to treat the .h file inappropriately:
+diff --git a/pkgs/applications/graphics/luminance-hdr/default.nix b/pkgs/applications/graphics/luminance-hdr/default.nix
+index cbde1879d312..5e7835b35499 100644
+--- a/pkgs/applications/graphics/luminance-hdr/default.nix
++++ b/pkgs/applications/graphics/luminance-hdr/default.nix
+@@ -19,7 +19,11 @@ stdenv.mkDerivation rec {
+ 
+   NIX_CFLAGS_COMPILE = "-I${ilmbase}/include/OpenEXR";
+ 
+-  buildInputs = [ qt5 boost exiv2 fftwFloat gsl ilmbase lcms2 libraw libtiff openexr ];
++  buildInputs =
++    [
++      qt5.base qt5.declarative qt5.tools qt5.webkit
++      boost exiv2 fftwFloat gsl ilmbase lcms2 libraw libtiff openexr
++    ];
+ 
+   nativeBuildInputs = [ cmake pkgconfig ];
+ 
+diff --git a/pkgs/applications/graphics/photoqt/default.nix b/pkgs/applications/graphics/photoqt/default.nix
+index c16093bfec0e..9e2c3a18a637 100644
+--- a/pkgs/applications/graphics/photoqt/default.nix
++++ b/pkgs/applications/graphics/photoqt/default.nix
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+     sha256 = "1y59ys1dgjppahs7v7kxwva7ik23s0x7j2f6glv6sn23l9cfq9rp";
+   };
+ 
+-  buildInputs = [ cmake qt5 exiv2 graphicsmagick ];
++  buildInputs = [ cmake qt5.base qt5.tools exiv2 graphicsmagick ];
+ 
+   patches = [ ./graphicsmagick-path.patch ];
+ 
+diff --git a/pkgs/applications/graphics/rapcad/default.nix b/pkgs/applications/graphics/rapcad/default.nix
+index b8a07f01e03a..701ad47985bc 100644
+--- a/pkgs/applications/graphics/rapcad/default.nix
++++ b/pkgs/applications/graphics/rapcad/default.nix
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+     sha256 = "15c18jvgbwyrfhv7r35ih0gzx35vjlsbi984h1sckgh2z17hjq8l";
+   };
+   
+-  buildInputs = [qt5 cgal boost gmp mpfr flex bison dxflib readline ];
++  buildInputs = [qt5.base cgal boost gmp mpfr flex bison dxflib readline ];
+ 
+   configurePhase = ''
+     qmake;
+diff --git a/pkgs/applications/misc/cool-retro-term/default.nix b/pkgs/applications/misc/cool-retro-term/default.nix
+index d955e5b76777..bdc13f554b4f 100644
+--- a/pkgs/applications/misc/cool-retro-term/default.nix
++++ b/pkgs/applications/misc/cool-retro-term/default.nix
+@@ -12,10 +12,10 @@ stdenv.mkDerivation rec {
+   };
+ 
+   patchPhase = ''
+-    sed -i -e '/qmltermwidget/d' cool-retro-term.pro 
++    sed -i -e '/qmltermwidget/d' cool-retro-term.pro
+   '';
+ 
+-  buildInputs = [ makeWrapper qt5 qmltermwidget ];
++  buildInputs = [ makeWrapper qt5.base qt5.quick1 qmltermwidget ];
+ 
+   configurePhase = "qmake PREFIX=$out";
+ 
+diff --git a/pkgs/applications/misc/robomongo/default.nix b/pkgs/applications/misc/robomongo/default.nix
+index 8b0ba581612e..26c091a7aa96 100644
+--- a/pkgs/applications/misc/robomongo/default.nix
++++ b/pkgs/applications/misc/robomongo/default.nix
+@@ -9,10 +9,14 @@ stdenv.mkDerivation {
+   };
+ 
+   patches = [ ./robomongo.patch ];
+-  
++
++  postPatch = ''
++    rm ./cmake/FindOpenSSL.cmake
++  '';
++
+   NIX_CFLAGS_COMPILE = "-fno-stack-protector";
+ 
+-  buildInputs = [ cmake boost scons qt5 openssl python pcre bzip2 ];
++  buildInputs = [ cmake boost scons qt5.base openssl python pcre bzip2 ];
+ 
+   meta = {
+     homepage = "http://robomongo.org/";
+diff --git a/pkgs/applications/misc/twmn/default.nix b/pkgs/applications/misc/twmn/default.nix
+index c8a48eb3f650..e2a21822acd7 100644
+--- a/pkgs/applications/misc/twmn/default.nix
++++ b/pkgs/applications/misc/twmn/default.nix
+@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
+     sha256 = "9c91e9d3d6d7f9d90d34da6f1a4b9f3dee65605c1e43729417d6921c54dded6b";
+   };
+ 
+-  buildInputs = [ qt5 pkgconfig boost ];
++  buildInputs = [ qt5.base qt5.x11extras pkgconfig boost ];
+ 
+   configurePhase = ''
+     sed -i s/-Werror// twmnd/twmnd.pro
+diff --git a/pkgs/applications/networking/instant-messengers/qtox/default.nix b/pkgs/applications/networking/instant-messengers/qtox/default.nix
+index 97ea7719af93..9771f29c770f 100644
+--- a/pkgs/applications/networking/instant-messengers/qtox/default.nix
++++ b/pkgs/applications/networking/instant-messengers/qtox/default.nix
+@@ -28,7 +28,12 @@ in stdenv.mkDerivation rec {
+     sha256 = "0a7zkhl4w2r5ifzs7vwws2lpplp6q5c4jllyf4ld64njgiz6jzip";
+   };
+ 
+-  buildInputs = [ pkgconfig libtoxcore qt5 openalSoft opencv libsodium filteraudio libXScrnSaver ];
++  buildInputs =
++    [
++      libtoxcore openalSoft opencv libsodium filteraudio
++      qt5.base qt5.tools libXScrnSaver
++    ];
++  nativeBuildInputs = [ pkgconfig ];
+ 
+   configurePhase = "qmake";
+ 
+diff --git a/pkgs/applications/networking/instant-messengers/teamspeak/client.nix b/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
+index 313d2bce1b75..df4f7054ad3b 100644
+--- a/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
++++ b/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
+@@ -12,7 +12,7 @@ let
+   deps =
+     [ zlib glib libpng freetype xorg.libSM xorg.libICE xorg.libXrender
+       xorg.libXrandr xorg.libXfixes xorg.libXcursor xorg.libXinerama
+-      xlibs.libxcb fontconfig xorg.libXext xorg.libX11 alsaLib qt5 pulseaudio
++      xlibs.libxcb fontconfig xorg.libXext xorg.libX11 alsaLib qt5.base pulseaudio
+     ];
+ 
+ in
+diff --git a/pkgs/applications/science/astronomy/stellarium/default.nix b/pkgs/applications/science/astronomy/stellarium/default.nix
+index d73ebe87b11b..ddcf5ba71523 100644
+--- a/pkgs/applications/science/astronomy/stellarium/default.nix
++++ b/pkgs/applications/science/astronomy/stellarium/default.nix
+@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
+     sha256 = "1asrq1v6vjzxd2zz92brdfs5f5b1qf8zwd7k2dpg3dl4shl8wwg5";
+   };
+ 
+-  buildInputs = [ cmake freetype libpng mesa gettext openssl qt5 perl libiconv ];
++  buildInputs = [ cmake freetype libpng mesa gettext openssl qt5.base qt5.quick1 perl libiconv ];
+ 
+   enableParallelBuilding = true;
+ 
+diff --git a/pkgs/applications/science/electronics/fritzing/default.nix b/pkgs/applications/science/electronics/fritzing/default.nix
+index 0ac189c4ef8e..f5a835423bdd 100644
+--- a/pkgs/applications/science/electronics/fritzing/default.nix
++++ b/pkgs/applications/science/electronics/fritzing/default.nix
+@@ -14,10 +14,11 @@ stdenv.mkDerivation rec {
+     tar xjf ${src}
+   '';
+ 
+-  buildInputs = [ qt5 boost ];
++  buildInputs = [ qt5.base qt5.svg boost ];
+ 
+   configurePhase = ''
+     cd fritzing-${version}.source
++    echo $PATH
+     qmake PREFIX=$out phoenix.pro
+   '';
+ 
+diff --git a/pkgs/applications/video/bomi/default.nix b/pkgs/applications/video/bomi/default.nix
+index 521f50432ff1..e1f09ccc2138 100644
+--- a/pkgs/applications/video/bomi/default.nix
++++ b/pkgs/applications/video/bomi/default.nix
+@@ -42,7 +42,8 @@ stdenv.mkDerivation rec {
+   };
+ 
+   buildInputs = with stdenv.lib;
+-                [ libX11 libxcb qt5 mesa
++                [ libX11 libxcb mesa
++                  qt5.base qt5.quick1 qt5.x11extras
+                   ffmpeg
+                   libchardet
+                   mpg123
+diff --git a/pkgs/data/documentation/zeal/default.nix b/pkgs/data/documentation/zeal/default.nix
+index 5489d1ef1b1d..adcb4fa42e96 100644
+--- a/pkgs/data/documentation/zeal/default.nix
++++ b/pkgs/data/documentation/zeal/default.nix
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+     sha256 = "1057py3j2flzxyiks031s0mwm9h82v033iqn5cq8sycmrb3ihj2s";
+   };
+ 
+-  buildInputs = [ pkgconfig qt5 libarchive ];
++  buildInputs = [ pkgconfig qt5.base qt5.webkit libarchive ];
+ 
+   patchPhase = ''
+     substituteInPlace src/main.cpp \
+diff --git a/pkgs/desktops/plasma-5.2/startkde/default.nix b/pkgs/desktops/plasma-5.2/startkde/default.nix
+index 6337769e1aa7..62f51ec8522e 100644
+--- a/pkgs/desktops/plasma-5.2/startkde/default.nix
++++ b/pkgs/desktops/plasma-5.2/startkde/default.nix
+@@ -11,8 +11,9 @@ stdenv.mkDerivation {
+   name = "startkde-0.1";
+   phases = "installPhase";
+ 
+-  inherit bash gnused gnugrep kconfig kinit kservice qt5 socat;
++  inherit bash gnused gnugrep kconfig kinit kservice socat;
+   inherit (xorg) mkfontdir xmessage xprop xrdb xset xsetroot;
++  qt5 = qt5.base;
+   dbus_tools = dbus.tools;
+   plasmaWorkspace = plasma-workspace;
+   plasmaDesktop = plasma-desktop;
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index a339166fd2d0..534c56ed9a01 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -593,7 +593,7 @@ self: super: {
+   vivid = markBroken super.vivid;
+ 
+   # Test suite wants to connect to $DISPLAY.
+-  hsqml = dontCheck super.hsqml;
++  hsqml = dontCheck (super.hsqml.override { qt5 = pkgs.qt53; });
+ 
+   # https://github.com/megantti/rtorrent-rpc/issues/1
+   rtorrent-rpc = markBroken super.rtorrent-rpc;
+diff --git a/pkgs/development/libraries/libkeyfinder/default.nix b/pkgs/development/libraries/libkeyfinder/default.nix
+index 50de473c1eba..40efafdea3da 100644
+--- a/pkgs/development/libraries/libkeyfinder/default.nix
++++ b/pkgs/development/libraries/libkeyfinder/default.nix
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ nckx ];
+   };
+ 
+-  buildInputs = [ fftw qt5 ];
++  buildInputs = [ fftw qt5.base ];
+   propagatedBuildInputs = [ boost ];
+ 
+   patchPhase = ''
+diff --git a/pkgs/development/libraries/openbr/default.nix b/pkgs/development/libraries/openbr/default.nix
+index 292db910318b..447b5e45dfb1 100644
+--- a/pkgs/development/libraries/openbr/default.nix
++++ b/pkgs/development/libraries/openbr/default.nix
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+     sha256 = "16b3mmsf9r1yqqaw89fx0c3bgfg86dz4phry89wqy2hw05szgda3";
+   };
+ 
+-  buildInputs = [ opencv qt5 ];
++  buildInputs = [ opencv qt5.base qt5.svg ];
+ 
+   nativeBuildInputs = [ cmake ];
+ 
+diff --git a/pkgs/development/libraries/phonon/qt4/default.nix b/pkgs/development/libraries/phonon/qt4/default.nix
+index df32f04bb6c1..a127c063ffbe 100644
+--- a/pkgs/development/libraries/phonon/qt4/default.nix
++++ b/pkgs/development/libraries/phonon/qt4/default.nix
+@@ -1,7 +1,4 @@
+-{ stdenv, fetchurl, cmake, automoc4, pulseaudio
+-, qt4 ? null, qt5 ? null, withQt5 ? false }:
+-
+-assert (withQt5 -> qt5 != null); assert (!withQt5 -> qt4 != null);
++{ stdenv, fetchurl, cmake, automoc4, pulseaudio, qt4 }:
+ 
+ with stdenv.lib;
+ 
+@@ -17,12 +14,10 @@ stdenv.mkDerivation rec {
+     sha256 = "1l97h1jj3gvl1chx1qbipizfvjgqc05wrhdcflc76c2krlk03jmn";
+   };
+ 
+-  buildInputs = [ (if withQt5 then qt5 else qt4) pulseaudio ];
++  buildInputs = [ qt4 pulseaudio ];
+ 
+   nativeBuildInputs = [ cmake automoc4 ];
+ 
+-  cmakeFlags = optional withQt5 "-DPHONON_BUILD_PHONON4QT5=ON";
+-
+   meta = {
+     homepage = http://phonon.kde.org/;
+     description = "Multimedia API for Qt";
+diff --git a/pkgs/development/libraries/qmltermwidget/default.nix b/pkgs/development/libraries/qmltermwidget/default.nix
+index 7fcedab199b2..9c7659efcece 100644
+--- a/pkgs/development/libraries/qmltermwidget/default.nix
++++ b/pkgs/development/libraries/qmltermwidget/default.nix
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+     sha256 = "19pz27jsdpa3pybj8sghmmd1zqgr73js1mp3875rhx158dav37nz";
+   };
+ 
+-  buildInputs = [ qt5 ];
++  buildInputs = [ qt5.base qt5.quick1 ];
+ 
+   patchPhase = ''
+     substituteInPlace qmltermwidget.pro \
+@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
+   configurePhase = "qmake PREFIX=$out";
+ 
+   installPhase=''make INSTALL_ROOT="$out" install'';
+-  
++
+   enableParallelBuilding = true;
+ 
+   meta = {
+diff --git a/pkgs/development/libraries/qt-5/5.4/qt-submodule.nix b/pkgs/development/libraries/qt-5/5.4/qt-submodule.nix
+index e120d0a920c1..b242661270d2 100644
+--- a/pkgs/development/libraries/qt-5/5.4/qt-submodule.nix
++++ b/pkgs/development/libraries/qt-5/5.4/qt-submodule.nix
+@@ -20,9 +20,11 @@ mkDerivation (args // {
+   dontFixLibtool = args.dontFixLibtool or true;
+   configureScript = args.configureScript or "qmake";
+ 
++  /*
+   preConfigure = ''
+     export PATH="$out/bin:$PATH"
+   '';
++  */
+ 
+   postInstall = ''
+     rm "$out/bin/qmake" "$out/bin/qt.conf"
+diff --git a/pkgs/development/libraries/qt-5/5.4/setup-hook.sh b/pkgs/development/libraries/qt-5/5.4/setup-hook.sh
+index ac76590d1174..8ab4071becfb 100644
+--- a/pkgs/development/libraries/qt-5/5.4/setup-hook.sh
++++ b/pkgs/development/libraries/qt-5/5.4/setup-hook.sh
+@@ -28,15 +28,15 @@ addQtModule() {
+         propagatedBuildInputs+=" $1"
+     fi
+ 
+-    if [[ -f "$1/bin/qmake" ]]; then
+-        addToSearchPath PATH "$qtOut/bin"
+-    fi
+-
+     if [[ -d "$1/lib/qt5/qml" ]] || [[ -d "$1/lib/qt5/plugins" ]] || [[ -d "$1/lib/qt5/imports" ]]; then
+         propagatedUserEnvPkgs+=" $1"
+     fi
+ }
+ 
++setQMakePath() {
++    export PATH="$qtOut/bin${PATH:+:}$PATH"
++}
++
+ qtOut=""
+ if [[ -z $qtSubmodule ]]; then
+     qtOut="$PWD/qmake-$name"
+@@ -56,3 +56,4 @@ Qml2Imports = $qtOut/lib/qt5/qml
+ EOF
+ 
+ envHooks+=(addQtModule)
++preConfigurePhases+=" setQMakePath"
+diff --git a/pkgs/development/libraries/quazip/default.nix b/pkgs/development/libraries/quazip/default.nix
+index 4db9d8b4665f..9364b94e355e 100644
+--- a/pkgs/development/libraries/quazip/default.nix
++++ b/pkgs/development/libraries/quazip/default.nix
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+ 
+   installFlags = "INSTALL_ROOT=$(out)";
+ 
+-  buildInputs = [ zlib qt ];
++  buildInputs = [ zlib qt.base ];
+ 
+   meta = {
+     description = "Provides access to ZIP archives from Qt programs";
+diff --git a/pkgs/games/flightgear/default.nix b/pkgs/games/flightgear/default.nix
+index 58649f9220de..b1371e2f4788 100644
+--- a/pkgs/games/flightgear/default.nix
++++ b/pkgs/games/flightgear/default.nix
+@@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     freeglut freealut mesa libICE libjpeg openal openscenegraph plib
+     libSM libunwind libX11 xproto libXext xextproto libXi inputproto
+-    libXmu libXt simgear zlib boost cmake libpng udev fltk13 apr qt5
++    libXmu libXt simgear zlib boost cmake libpng udev fltk13 apr qt5.base
+   ];
+ 
+   preConfigure = ''
+diff --git a/pkgs/games/mudlet/default.nix b/pkgs/games/mudlet/default.nix
+index 530776903ac5..6fa0b8144d43 100644
+--- a/pkgs/games/mudlet/default.nix
++++ b/pkgs/games/mudlet/default.nix
+@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
+     sha256 = "08fhqd323kgz5s17ac5z9dhkjxcmwvcmvhzy0x1vw4rayhijfrd7";
+   };
+ 
+-  buildInputs = [ pkgs.unzip qt5 lua5_1 hunspell libzip yajl boost makeWrapper luafilesystem luazip lrexlib luasqlite3 ];
++  buildInputs = [ pkgs.unzip qt5.base lua5_1 hunspell libzip yajl boost makeWrapper luafilesystem luazip lrexlib luasqlite3 ];
+ 
+   configurePhase = "cd src && qmake";
+ 
+diff --git a/pkgs/tools/graphics/gnuplot/default.nix b/pkgs/tools/graphics/gnuplot/default.nix
+index f8dd35576ff7..fcd8a37382e4 100644
+--- a/pkgs/tools/graphics/gnuplot/default.nix
++++ b/pkgs/tools/graphics/gnuplot/default.nix
+@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
+     ++ lib.optional withTeXLive texLive
+     ++ lib.optional withLua lua
+     ++ lib.optionals withX [ libX11 libXpm libXt libXaw ]
+-    ++ lib.optional withQt [ qt ]
++    ++ lib.optional withQt [ qt.base ]
+     # compiling with wxGTK causes a malloc (double free) error on darwin
+     ++ lib.optional (withWxGTK && !stdenv.isDarwin) wxGTK;
+ 
+diff --git a/pkgs/tools/graphics/kst/default.nix b/pkgs/tools/graphics/kst/default.nix
+index 147206644277..01fb5d829947 100644
+--- a/pkgs/tools/graphics/kst/default.nix
++++ b/pkgs/tools/graphics/kst/default.nix
+@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [ cmake pkgconfig ];
+-  buildInputs = [ qt5 gsl getdata netcdf muparser matio ];
++  buildInputs = [ qt5.base gsl getdata netcdf muparser matio ];
+ 
+   cmakeFlags = "-Dkst_qt5=1 -Dkst_release=1";
+ 
+diff --git a/pkgs/tools/networking/cmst/default.nix b/pkgs/tools/networking/cmst/default.nix
+index 47e4a56380ca..3bfa65cb4724 100644
+--- a/pkgs/tools/networking/cmst/default.nix
++++ b/pkgs/tools/networking/cmst/default.nix
+@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
+     sha256 = "070rxv3kyn41ra7nnk1wbqvy6fjg38h7hrdv4dn71b201kmzd194";
+   };
+ 
+-  buildInputs = [ qt5 makeWrapper ];
++  buildInputs = [ qt5.base makeWrapper ];
+ 
+   configurePhase = ''
+     substituteInPlace ./cmst.pro \
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e23c22f9c57a..d5c695c99fbc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6084,9 +6084,7 @@ let
+     automake = automake111x;
+   };
+ 
+-  kf57 = recurseIntoAttrs (callPackage ../development/libraries/kde-frameworks-5.7 {
+-    qt5 = qt54;
+-  });
++  kf57 = recurseIntoAttrs (callPackage ../development/libraries/kde-frameworks-5.7 { });
+   kf5_latest = kf57;
+   kf5_stable = kf57;
+ 
+@@ -6225,9 +6223,7 @@ let
+   };
+ 
+   libdbusmenu_qt = callPackage ../development/libraries/libdbusmenu-qt { };
+-  libdbusmenu_qt5 = callPackage ../development/libraries/libdbusmenu-qt/qt5.nix {
+-    qt5 = qt54;
+-  };
++  libdbusmenu_qt5 = callPackage ../development/libraries/libdbusmenu-qt/qt5.nix { };
+ 
+   libdc1394 = callPackage ../development/libraries/libdc1394 { };
+ 
+@@ -6942,7 +6938,7 @@ let
+   };
+ 
+   mlt-qt5 = callPackage ../development/libraries/mlt {
+-    qt = qt5;
++    qt = qt53;
+   };
+ 
+   movit = callPackage ../development/libraries/movit { };
+@@ -7122,21 +7118,12 @@ let
+   pdf2xml = callPackage ../development/libraries/pdf2xml {} ;
+ 
+   phonon = callPackage ../development/libraries/phonon/qt4 {};
+-
+   phonon_backend_gstreamer = callPackage ../development/libraries/phonon-backend-gstreamer/qt4 {};
+-
+   phonon_backend_vlc = callPackage ../development/libraries/phonon-backend-vlc/qt4 {};
+ 
+-  phonon_qt5 = callPackage ../development/libraries/phonon/qt5 {
+-    qt5 = qt54;
+-  };
+-
+-  phonon_qt5_backend_gstreamer = callPackage ../development/libraries/phonon-backend-gstreamer/qt5 {
+-    qt5 = qt54;
+-  };
+-  phonon_qt5_backend_vlc = callPackage ../development/libraries/phonon-backend-vlc/qt5 {
+-    qt5 = qt54;
+-  };
++  phonon_qt5 = callPackage ../development/libraries/phonon/qt5 { };
++  phonon_qt5_backend_gstreamer = callPackage ../development/libraries/phonon-backend-gstreamer/qt5 { };
++  phonon_qt5_backend_vlc = callPackage ../development/libraries/phonon-backend-vlc/qt5 { };
+ 
+   physfs = callPackage ../development/libraries/physfs { };
+ 
+@@ -7162,12 +7149,11 @@ let
+ 
+   polkit_qt5 = callPackage ../development/libraries/polkit-qt-1 {
+     withQt5 = true;
+-    qt5 = qt54;
+   };
+ 
+   policykit = callPackage ../development/libraries/policykit { };
+ 
+-  poppler = callPackage ../development/libraries/poppler { lcms = lcms2; qt5 = qt54; };
++  poppler = callPackage ../development/libraries/poppler { lcms = lcms2; };
+   popplerQt4 = poppler.poppler_qt4;
+   poppler_qt5 = poppler.poppler_qt5;
+ 
+@@ -7241,7 +7227,7 @@ let
+     qtLib = qt48Full;
+   };
+ 
+-  qt5 = callPackage ../development/libraries/qt-5/5.3 {
++  qt53 = callPackage ../development/libraries/qt-5/5.3 {
+     mesa = mesa_noglu;
+     cups = if stdenv.isLinux then cups else null;
+     # GNOME dependencies are not used unless gtkStyle == true
+@@ -7251,7 +7237,9 @@ let
+ 
+   qt54 = callPackage ../development/libraries/qt-5/5.4 {};
+ 
+-  qt5Full = appendToName "full" (qt5.override {
++  qt5 = qt54;
++
++  qt5Full = appendToName "full" (qt53.override {
+     buildDocs = true;
+     buildExamples = true;
+     buildTests = true;
+@@ -9904,6 +9892,7 @@ let
+ 
+   calibre = callPackage ../applications/misc/calibre {
+     inherit (pythonPackages) pyqt5 sip_4_16;
++    qt5 = qt53; # depends on pyqt5
+   };
+ 
+   camlistore = callPackage ../applications/misc/camlistore { };
+@@ -10568,7 +10557,7 @@ let
+ 
+   libquvi = callPackage ../applications/video/quvi/library.nix { };
+ 
+-  linssid = callPackage ../applications/networking/linssid { };
++  linssid = callPackage ../applications/networking/linssid { qt5 = qt53; };
+ 
+   mi2ly = callPackage ../applications/audio/mi2ly {};
+ 
+@@ -10821,7 +10810,6 @@ let
+ 
+   kdeApps_14_12 = recurseIntoAttrs (callPackage ../applications/kde-apps-14.12 {
+     kf5 = kf57;
+-    qt5 = qt54;
+     inherit pkgs;
+     kde4 = kde4.override { inherit (kdeApps_14_12) kdelibs; };
+   });
+@@ -11164,7 +11152,7 @@ let
+ 
+   pcmanfm = callPackage ../applications/misc/pcmanfm { };
+ 
+-  shotcut = callPackage ../applications/video/shotcut { mlt = mlt-qt5; };
++  shotcut = callPackage ../applications/video/shotcut { mlt = mlt-qt5; qt5 = qt53; };
+ 
+   smplayer = callPackage ../applications/video/smplayer { };
+ 
+@@ -11414,7 +11402,7 @@ let
+     client = false;
+     withKDE = false;
+     useQt5 = true;
+-    qt = qt54;
++    qt = qt5;
+     dconf = gnome3.dconf;
+     tag = "-qt5";
+   };
+@@ -11584,9 +11572,7 @@ let
+ 
+   copy-com = callPackage ../applications/networking/copy-com { };
+ 
+-  dropbox = callPackage ../applications/networking/dropbox {
+-    qt5 = qt54;
+-  };
++  dropbox = callPackage ../applications/networking/dropbox { };
+ 
+   dropbox-cli = callPackage ../applications/networking/dropbox-cli { };
+ 
+@@ -11607,9 +11593,7 @@ let
+ 
+   printrun = callPackage ../applications/misc/printrun { };
+ 
+-  sddm = callPackage ../applications/display-managers/sddm {
+-    qt5 = qt54;
+-  };
++  sddm = callPackage ../applications/display-managers/sddm { };
+ 
+   slim = callPackage ../applications/display-managers/slim {
+     libpng = libpng12;
+@@ -11635,6 +11619,7 @@ let
+     inherit (pkgs.vamp) vampSDK;
+     inherit (pkgs.xlibs) libX11;
+     fftw = pkgs.fftwSinglePrec;
++    qt5 = qt53;
+   };
+ 
+   sox = callPackage ../applications/misc/audio/sox { };
+@@ -11979,7 +11964,6 @@ let
+ 
+   vlc_qt5 = vlc.override {
+     qt4 = null;
+-    qt5 = qt54;
+     withQt5 = true;
+   };
+ 
+@@ -13027,7 +13011,6 @@ let
+   numix-gtk-theme = callPackage ../misc/themes/gtk3/numix-gtk-theme { };
+ 
+   plasma52 = recurseIntoAttrs (callPackage ../desktops/plasma-5.2 {
+-    qt5 = qt54;
+     kf5 = kf57;
+   });
+   plasma5_latest = plasma52;
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a0490a6f5807..e1434388aebc 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -151,6 +151,7 @@ let
+   pyqt5 = callPackage ../development/python-modules/pyqt/5.x.nix {
+     sip = self.sip_4_16;
+     pythonDBus = self.dbus;
++    qt5 = pkgs.qt53;
+   };
+ 
+   sip = callPackage ../development/python-modules/sip { };
