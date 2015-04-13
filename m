@@ -1,35 +1,31 @@
 From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] cmake: Remove obsolete openssl patch
-Date: Mon, 13 Apr 2015 16:25:56 +0000
-Message-ID: <7363.patch.22018c40d186@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] procps-ng: Fix license
+Date: Mon, 13 Apr 2015 16:25:57 +0000
+Message-ID: <7363.patch.9fc53d95bca7@nixpkgs.nixlore.dev>
 In-Reply-To: <7363@nixpkgs.nixlore.dev>
 References: <7363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7363/commits/22018c40d186a0969c9bdcb08f091c7f2d88d639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7363/commits/9fc53d95bca760918b85250129596434ab35255c
 X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/build-managers/cmake/default.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+ pkgs/os-specific/linux/procps-ng/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/build-managers/cmake/default.nix b/pkgs/development/tools/build-managers/cmake/default.nix
-index 63e08c8133cd..57ccb086d32d 100644
---- a/pkgs/development/tools/build-managers/cmake/default.nix
-+++ b/pkgs/development/tools/build-managers/cmake/default.nix
-@@ -33,11 +33,7 @@ stdenv.mkDerivation rec {
-       url = "http://public.kitware.com/Bug/file_download.php?"
-           + "file_id=4981&type=bug";
-       sha256 = "16acmdr27adma7gs9rs0dxdiqppm15vl3vv3agy7y8s94wyh4ybv";
--    }) ++
--    # fix cmake detection of openssl libs
--    # see: http://public.kitware.com/Bug/bug_relationship_graph.php?bug_id=15386
--    #      and http://www.cmake.org/gitweb?p=cmake.git;a=commitdiff;h=c5d9a8283cfac15b4a5a07f18d5eb10c1f388505#patch1
--    [./cmake_find_openssl_for_openssl-1.0.1m_and_up.patch];
-+    });
- 
-   buildInputs =
-     [ bzip2 curl expat libarchive xz zlib ]
+diff --git a/pkgs/os-specific/linux/procps-ng/default.nix b/pkgs/os-specific/linux/procps-ng/default.nix
+index 4018e65f3f72..9ecc0c5bcb57 100644
+--- a/pkgs/os-specific/linux/procps-ng/default.nix
++++ b/pkgs/os-specific/linux/procps-ng/default.nix
+@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
+     description = "Utilities that give information about processes using the /proc filesystem";
+     priority = 10; # less than coreutils, which also provides "kill" and "uptime"
+     maintainers = with maintainers; [ wkennington ];
+-    license = licenses.gpl;
++    license = licenses.gpl2;
+     platforms = platforms.linux;
+   };
+ }
