@@ -1,77 +1,185 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "Tobias Geerinckx-Rice" <tobias.geerinckx.rice@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/45] GNOME 3.16
-Date: Mon, 13 Apr 2015 09:07:39 +0000
-Message-ID: <7357@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/45] Remove dead mplayer2
+Date: Mon, 13 Apr 2015 09:07:40 +0000
+Message-ID: <7357.patch.af737c6e485d@nixpkgs.nixlore.dev>
+In-Reply-To: <7357@nixpkgs.nixlore.dev>
+References: <7357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7357/commits/af737c6e485de0e00c20dc3ce651ff41509ac316
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not yet ready to merge:
-- [x] Test whether NM 1.0 still has the issue with many vbox interfaces on real hardware
-- [x] NM 1.0 has been packaged stupidly, plugins won't work. The problem is the dependency cycle between the applet and the plugins. Easiest way to solve: create an applet wrapper with plugins. EDIT: turns out this shouldn't be needed, because the etc files refer to the plugin packages themselves. The nixos setup should be enough.
-- [x] NM 1.0 must be tested with other desktops. If it doesn't work, I won't hesitate to add an `nmPackages`. That's however not easy, because nowadays many apps depend on NM libs even indirectly, e.g. webkitgtk.
-- [ ] GDM 3.16 is a different beast, so we're now using GDM 3.14. I've put some files under 3.16-wip for people wanting to make it work.
-- [x] gnome-music needs libmediaart typelib
-- [ ] If the user waits too much to login in GDM, it seems the screen lock is broken and it's unable to restore the login window.
-- [x] Let `gnome3.icon-themes` be a single derivation instead of a list. Also add gnome_icon_theme fallback to gnome 3.16.
-- [ ] Allow the user to override the gdm config, so that we can support auto-login and add a nixos test.
-- [x] Some icons like gnome-photos and gnome-documents are not showing up.
-- [ ] openssh UI agent shows instead of gnome-keyring/seahorse.
-- [x] Eventually update to 3.16.1
-- [ ] Eventually add support for bluetooth. Partially done, gnome doesn't find any adapter.
-- [ ] Eventually add support for colord
-- [x] Haven't compiled empathy, yelp, evolution, bijiben because they need webkit 2.4. Done, compiled.
-- [x] Fix tracker typelib to point to full nix store path of the .so and remove LD_LIBRARY_PATH from gnome-music
-- [x] Remove LD_LIBRARY_PATH from gnome-documents
-- [x] Evolution window doesn't move.
-- [x] Before merging: remove possible testing stuff.
+mplayer2.org is no longer owned by the project, and even when
+using a mirror this two-year-old (!) version fails to build.
 
-Various warnings in the journal:
-
-**Tracker miner warnings**
-```
-machine# [   35.991244] gnome-session[1529]: (.tracker-miner-apps-wrapped:1718): Tracker-WARNIN
-G **: File 'file:///run/current-system/sw/share/desktop-directories/X-GNOME-SystemSettings.dire
-ctory' has been reenqueued more than 2 times. It will not be indexed.
-machine# [   35.994815] gnome-session[1529]: (.tracker-miner-apps-wrapped:1718): Tracker-WARNIN
-G **: Couldn't properly parse desktop file 'file:///run/current-system/sw/share/desktop-directo
-ries': 'Couldn't load desktop file:'/run/current-system/sw/share/desktop-directories''
-...
-```
-**Missing users**
-```
-machine# [    5.869526] dbus-daemon[1211]: Unknown username "pulse" in message bus configuration file
-machine# [    5.873343] dbus-daemon[1211]: Unknown username "nm-openconnect" in message bus configuration file
-```
-**gnome-shell calendar**
-```
-machine# [   59.805873] org.gnome.Shell.CalendarServer[1572]: (.gnome-shell-calendar-server-wra
-pped:1697): libecal-CRITICAL **: e_cal_client_set_default_timezone: assertion 'zone != NULL' fa
-iled
-```
-**gnome-calculator shell search provider**
-``` pkgs/desktops/gnome-3/3.16/apps/gnome-documents/default.nix
-org.gnome.Calculator.SearchProvider[1483]: Error: ErrorCode.UNKNOWN_VARIABLE
-```
-But it works anyway in the activities.
-
-**GDM pam_systemd uses consolekit???**
-```
-Apr 17 07:39:23 nixos gdm-session-worker[1279]: <5>GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.ConsoleKit was not provided by any .service files
-Apr 17 07:39:23 nixos gdm-session-worker[1279]: <3>GLib: g_variant_new_string: assertion 'string != NULL' failed
-Apr 17 07:39:23 nixos gdm-launch-environment][1279]: pam_systemd(gdm-launch-environment:session): Failed to create session: No seat '/org/freedesktop/ConsoleKit/Seat1' known
-```
-**When locking the screen**
-```
-Apr 17 07:51:29 nixos org.gnome.Shell.CalendarServer[1654]: (.gnome-shell-calendar-server-wrapped:1724): libecal-CRITICAL **: e_cal_client_set_default_timezone: assertion 'zone != NULL' failed
-Apr 17 07:51:29 nixos org.gnome.Shell.CalendarServer[1654]: (.gnome-shell-calendar-server-wrapped:1724): libecal-CRITICAL **: e_cal_client_set_default_timezone: assertion 'zone != NULL' failed
-Apr 17 07:51:28 nixos gdm-password][2009]: gkr-pam: no password is available for user
-```
-
+Use mpv instead.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/7357
-base-commit: d8cd5d34aeae52487f304844b2f46cdb87c942c1
+ pkgs/applications/video/mplayer2/default.nix | 140 -------------------
+ pkgs/top-level/all-packages.nix              |   4 -
+ 2 files changed, 144 deletions(-)
+ delete mode 100644 pkgs/applications/video/mplayer2/default.nix
+
+diff --git a/pkgs/applications/video/mplayer2/default.nix b/pkgs/applications/video/mplayer2/default.nix
+deleted file mode 100644
+index 5827e22ea5e0..000000000000
+--- a/pkgs/applications/video/mplayer2/default.nix
++++ /dev/null
+@@ -1,140 +0,0 @@
+-{ stdenv, fetchurl, fetchgit, freetype, pkgconfig, yasm, freefont_ttf, ffmpeg, libass
+-, python3, docutils, which
+-, x11Support ? true, libX11 ? null, libXext ? null, mesa ? null, libXxf86vm ? null
+-, xineramaSupport ? true, libXinerama ? null
+-, xvSupport ? true, libXv ? null
+-, alsaSupport ? true, alsaLib ? null
+-, screenSaverSupport ? true, libXScrnSaver ? null
+-, vdpauSupport ? true, libvdpau ? null
+-, dvdnavSupport ? true, libdvdnav ? null
+-, bluraySupport ? true, libbluray ? null
+-, speexSupport ? true, speex ? null
+-, theoraSupport ? true, libtheora ? null
+-, jackaudioSupport ? false, jack2 ? null
+-, pulseSupport ? true, pulseaudio ? null
+-, bs2bSupport ? false, libbs2b ? null
+-# For screenshots
+-, libpngSupport ? true, libpng ? null
+-, libjpegSupport ? true, libjpeg ? null
+-, useUnfreeCodecs ? false
+-}:
+-
+-assert x11Support -> (libX11 != null && libXext != null && mesa != null && libXxf86vm != null);
+-assert xineramaSupport -> (libXinerama != null && x11Support);
+-assert xvSupport -> (libXv != null && x11Support);
+-assert alsaSupport -> alsaLib != null;
+-assert screenSaverSupport -> libXScrnSaver != null;
+-assert vdpauSupport -> libvdpau != null;
+-assert dvdnavSupport -> libdvdnav != null;
+-assert bluraySupport -> libbluray != null;
+-assert speexSupport -> speex != null;
+-assert theoraSupport -> libtheora != null;
+-assert jackaudioSupport -> jack2 != null;
+-assert pulseSupport -> pulseaudio != null;
+-assert bs2bSupport -> libbs2b != null;
+-assert libpngSupport -> libpng != null;
+-assert libjpegSupport -> libjpeg != null;
+-
+-let
+-
+-  codecs_src =
+-    let
+-      dir = http://www.mplayerhq.hu/MPlayer/releases/codecs/;
+-    in
+-    if stdenv.system == "i686-linux" then fetchurl {
+-      url = "${dir}/essential-20071007.tar.bz2";
+-      sha256 = "18vls12n12rjw0mzw4pkp9vpcfmd1c21rzha19d7zil4hn7fs2ic";
+-    } else if stdenv.system == "x86_64-linux" then fetchurl {
+-      url = "${dir}/essential-amd64-20071007.tar.bz2";
+-      sha256 = "13xf5b92w1ra5hw00ck151lypbmnylrnznq9hhb0sj36z5wz290x";
+-    } else if stdenv.system == "powerpc-linux" then fetchurl {
+-      url = "${dir}/essential-ppc-20071007.tar.bz2";
+-      sha256 = "18mlj8dp4wnz42xbhdk1jlz2ygra6fbln9wyrcyvynxh96g1871z";
+-    } else null;
+-
+-  codecs = if codecs_src != null then stdenv.mkDerivation {
+-    name = "MPlayer-codecs-essential-20071007";
+-
+-    src = codecs_src;
+-
+-    installPhase = ''
+-      mkdir $out
+-      cp -prv * $out
+-    '';
+-
+-    meta.license = stdenv.lib.licenses.unfree;
+-  } else null;
+-
+-in
+-
+-stdenv.mkDerivation rec {
+-  name = "mplayer2-20130428";
+-
+-  src = fetchgit {
+-    url = "git://git.mplayer2.org/mplayer2.git";
+-    rev = "6c87a981baa4972fd71c25dfddea017b5a972e89";
+-    sha256 = "b09c1331141dd0939dfa424ae14dc0bdf82c8a72bb32c78e3ad15e3ee1d2c851";
+-  };
+-
+-  prePatch = ''
+-    sed -i /^_install_strip/d configure
+-
+-    sed -i '/stdlib/a#include <ctype.h>/' sub/sub*.c
+-  '';
+-
+-  buildInputs = with stdenv.lib;
+-    [ freetype pkgconfig ffmpeg libass docutils which ]
+-    ++ optionals x11Support [ libX11 libXext mesa libXxf86vm ]
+-    ++ optional alsaSupport alsaLib
+-    ++ optional xvSupport libXv
+-    ++ optional theoraSupport libtheora
+-    ++ optional xineramaSupport libXinerama
+-    ++ optionals dvdnavSupport [ libdvdnav libdvdnav.libdvdread ]
+-    ++ optional bluraySupport libbluray
+-    ++ optional jackaudioSupport jack2
+-    ++ optional pulseSupport pulseaudio
+-    ++ optional screenSaverSupport libXScrnSaver
+-    ++ optional vdpauSupport libvdpau
+-    ++ optional speexSupport speex
+-    ++ optional bs2bSupport libbs2b
+-    ++ optional libpngSupport libpng
+-    ++ optional libjpegSupport libjpeg
+-    ;
+-
+-  nativeBuildInputs = [ yasm python3 ];
+-
+-  postConfigure = ''
+-    patchShebangs TOOLS
+-  '';
+-
+-  configureFlags = with stdenv.lib;
+-    ''
+-      ${optionalString (useUnfreeCodecs && codecs != null) "--codecsdir=${codecs}"}
+-      ${optionalString (stdenv.isi686 || stdenv.isx86_64) "--enable-runtime-cpudetection"}
+-      ${optionalString dvdnavSupport "--extra-ldflags=-ldvdread"}
+-      ${if xvSupport then "--enable-xv" else "--disable-xv"}
+-      ${if x11Support then "--enable-x11 --enable-gl --extra-cflags=-I${libX11}/include"
+-        else "--disable-x11 --disable-gl"}
+-      --disable-xvid
+-      --disable-ossaudio
+-    '';
+-
+-  NIX_LDFLAGS = stdenv.lib.optionalString x11Support "-lX11 -lXext";
+-
+-  enableParallelBuilding = true;
+-
+-  # Provide a reasonable standard font.  Maybe we should symlink here.
+-  postInstall =
+-    ''
+-      mkdir -p $out/share/mplayer
+-      cp ${freefont_ttf}/share/fonts/truetype/FreeSans.ttf $out/share/mplayer/subfont.ttf
+-    '';
+-
+-  meta = {
+-    description = "A movie player that supports many video formats (MPlayer fork)";
+-    homepage = "http://mplayer2.org";
+-    license = stdenv.lib.licenses.gpl3Plus;
+-    maintainers = [ stdenv.lib.maintainers.viric ];
+-    platforms = stdenv.lib.platforms.linux;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e48c9328a23d..683564eb12c0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11279,10 +11279,6 @@ let
+     pulseSupport = config.pulseaudio or false;
+   } // (config.mplayer or {}));
+ 
+-  mplayer2 = callPackage ../applications/video/mplayer2 {
+-    ffmpeg = libav_9; # see https://trac.macports.org/ticket/44386
+-  };
+-
+   MPlayerPlugin = browser:
+     callPackage ../applications/networking/browsers/mozilla-plugins/mplayerplug-in {
+       inherit browser;
