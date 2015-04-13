@@ -1,62 +1,48 @@
-From: "AndersonTorres" <torres.anderson.85@gmail.com>
+From: "robberer" <robberer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Tcl: 8.5.15 -> 8.6.4
-Date: Mon, 13 Apr 2015 01:41:09 +0000
-Message-ID: <7353.patch.d3e65944cd1a@nixpkgs.nixlore.dev>
-In-Reply-To: <7353@nixpkgs.nixlore.dev>
-References: <7353@nixpkgs.nixlore.dev>
+Subject: openssh.listenAddresses cause an infinite recursion
+Date: Mon, 13 Apr 2015 06:31:12 +0000
+Message-ID: <7354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7353/commits/d3e65944cd1a65d9c8b32f0c79617f8f21336e02
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7354
+X-GitHub-Login: robberer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/tcl/default.nix | 20 +++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
+Hi all,
 
-diff --git a/pkgs/development/interpreters/tcl/default.nix b/pkgs/development/interpreters/tcl/default.nix
-index c9a0fd7546fa..a0018d2bcccf 100644
---- a/pkgs/development/interpreters/tcl/default.nix
-+++ b/pkgs/development/interpreters/tcl/default.nix
-@@ -1,27 +1,31 @@
- { stdenv, fetchurl }:
- 
--stdenv.mkDerivation {
--  name = "tcl-8.5.15";
-+with stdenv.lib;
-+stdenv.mkDerivation rec{
-+  srcName = "tcl${version}-src";
-+  name = "tcl-${version}";
-+  version = "8.6.4";
- 
-   src = fetchurl {
--    url = mirror://sourceforge/tcl/tcl8.5.15-src.tar.gz;
--    sha256 = "0kl8lbfwy4v4q4461wjmva95h0pgiprykislpw4nnpkrc7jalkpj";
-+    url = "mirror://sourceforge/tcl/Tcl/${version}/${srcName}.tar.gz";
-+    sha256 = "13cwa4bc85ylf5gfj9vk182lvgy60qni3f7gbxghq78wk16djvly";
-   };
- 
-   preConfigure = "cd unix";
- 
-   postInstall = ''
-     make install-private-headers
--    ln -s $out/bin/tclsh8.5 $out/bin/tclsh
-+    ln -s $out/bin/tclsh8.6 $out/bin/tclsh
-   '';
-   
-   meta = {
--    description = "The Tcl scription language";
-+    description = "The Tcl scripting language";
-     homepage = http://www.tcl.tk/;
--    license = stdenv.lib.licenses.tcltk;
-+    maintainers = [ maintainers.AndersonTorres ];
-+    license = licenses.tcltk;
-   };
-   
-   passthru = {
--    libdir = "lib/tcl8.5";
-+    libdir = "lib/tcl8.6";
-   };
- }
+with current master branch my nixos modules do not work anymore. I get an "infinite recursion encountered"
+
+`git bisect` tells me that commit 1d62ad474694c0717017c2c8aa79909a890407b5 is the evil one.
+
+My modules look like this:
+
+http://nixpaste.noip.me/raw/Ulg5mEaj
+
+And here is the `--show-trace` output:
+
+http://nixpaste.noip.me/raw/Oa5NzJIt
+
+I import the module in my configuration.nix like this:
+
+```
+imports =
+    [
+      ./hardware-configuration.nix
+      ./snmpd.nix
+      ./kled-hdd.nix
+      ./kled-net.nix
+      ./btrsnap.nix
+      ./dovecot.nix
+      ./fetch-nixos-irc.nix
+      ./htpasswd-file.nix
+      ./containers.nix
+      ./mosix.nix
+    ];
+```
+
+@shlevy
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/7354
