@@ -1,140 +1,60 @@
-From: "Luca Bruno" <lucabru@src.gnome.org>
+From: "Luca Bruno" <lethalman88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/45] Use GNOME 3.16 packages in the networkmanager service
-Date: Mon, 13 Apr 2015 09:08:23 +0000
-Message-ID: <7357.patch.71a6918a75fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/45] Hardcode .so path in gnome-online-accounts typelib
+Date: Mon, 13 Apr 2015 09:08:24 +0000
+Message-ID: <7357.patch.b4d5ef6b9c1c@nixpkgs.nixlore.dev>
 In-Reply-To: <7357@nixpkgs.nixlore.dev>
 References: <7357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7357/commits/71a6918a75fcaf5b36d64992e8b89a37d49ab310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7357/commits/b4d5ef6b9c1c1bb4a9eadb945ca9f19fd5a50434
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/networking/networkmanager.nix    | 33 ++++++++-----------
- .../services/x11/desktop-managers/gnome3.nix  |  7 ++++
- pkgs/desktops/gnome-3/3.12/default.nix        |  4 +++
- pkgs/desktops/gnome-3/3.16/default.nix        |  4 +++
- 4 files changed, 29 insertions(+), 19 deletions(-)
+ pkgs/desktops/gnome-3/3.16/apps/gnome-documents/default.nix  | 5 -----
+ .../gnome-3/3.16/core/gnome-online-accounts/default.nix      | 4 +++-
+ 2 files changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
-index f00c5d1f701d..60f380f024ba 100644
---- a/nixos/modules/services/networking/networkmanager.nix
-+++ b/nixos/modules/services/networking/networkmanager.nix
-@@ -98,13 +98,23 @@ in {
-         '';
-       };
+diff --git a/pkgs/desktops/gnome-3/3.16/apps/gnome-documents/default.nix b/pkgs/desktops/gnome-3/3.16/apps/gnome-documents/default.nix
+index a6b67c5846ed..50fff0cd1d2e 100644
+--- a/pkgs/desktops/gnome-3/3.16/apps/gnome-documents/default.nix
++++ b/pkgs/desktops/gnome-3/3.16/apps/gnome-documents/default.nix
+@@ -29,10 +29,6 @@ stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
  
-+      # Ugly hack for using the correct gnome3 packageSet
-+      basePackages = mkOption {
-+        type = types.attrsOf types.path;
-+        default = { inherit networkmanager modemmanager wpa_supplicant
-+                            networkmanager_openvpn networkmanager_vpnc
-+                            networkmanager_openconnect
-+                            networkmanager_pptp networkmanager_l2tp; };
-+        internal = true;
-+      };
-+
-       packages = mkOption {
-         type = types.listOf types.path;
-         default = [ ];
-         description = ''
-           Extra packages that provide NetworkManager plugins.
-         '';
--        apply = list: [ networkmanager modemmanager wpa_supplicant ] ++ list;
-+        apply = list: (attrValues cfg.basePackages) ++ list;
-       };
+   preFixup =
+-    let
+-      libPath = stdenv.lib.makeLibraryPath
+-        [ evince gtk3 gnome3.tracker gnome3.gnome_online_accounts ];
+-    in
+     ''
+     substituteInPlace $out/bin/gnome-documents --replace gapplication "${glib}/bin/gapplication"
  
-       appendNameservers = mkOption {
-@@ -164,7 +174,7 @@ in {
+@@ -40,7 +36,6 @@ stdenv.mkDerivation rec {
+       wrapProgram "$f" \
+         --set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE" \
+         --prefix GI_TYPELIB_PATH : "$GI_TYPELIB_PATH" \
+-        --prefix LD_LIBRARY_PATH ":" "${libPath}" \
+         --prefix XDG_DATA_DIRS : "${gnome3.gnome_themes_standard}/share:$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH" \
+         --run "if [ -z \"\$XDG_CACHE_DIR\" ]; then XDG_CACHE_DIR=\$HOME/.cache; fi; if [ -w \"\$XDG_CACHE_DIR/..\" ]; then mkdir -p \"\$XDG_CACHE_DIR/gnome-documents\"; fi"
+     done
+diff --git a/pkgs/desktops/gnome-3/3.16/core/gnome-online-accounts/default.nix b/pkgs/desktops/gnome-3/3.16/core/gnome-online-accounts/default.nix
+index 63c904dfaea3..8e0c17096420 100644
+--- a/pkgs/desktops/gnome-3/3.16/core/gnome-online-accounts/default.nix
++++ b/pkgs/desktops/gnome-3/3.16/core/gnome-online-accounts/default.nix
+@@ -18,10 +18,12 @@ stdenv.mkDerivation rec {
  
-     boot.kernelModules = [ "ppp_mppe" ]; # Needed for most (all?) PPTP VPN connections.
+   preAutoreconf = ''
+     sed '/disable-settings/d' -i configure.ac
++    sed "/if HAVE_INTROSPECTION/a INTROSPECTION_COMPILER_ARGS = --shared-library=$out/lib/libgoa-1.0.so" -i src/goa/Makefile.am
+   '';
  
--    environment.etc = [
-+    environment.etc = with cfg.basePackages; [
-       { source = ipUpScript;
-         target = "NetworkManager/dispatcher.d/01nixos-ip-up";
-       }
-@@ -195,14 +205,7 @@ in {
-         target = "NetworkManager/dispatcher.d/${dispatcherTypesSubdirMap.${s.type}}03userscript${lib.fixedWidthNumber 4 i}";
-       }) cfg.dispatcherScripts;
+   buildInputs = [ pkgconfig glib libxslt gtk webkitgtk json_glib rest gnome_common makeWrapper
+-                  libsecret dbus_glib telepathy_glib intltool icu libsoup docbook_xsl_ns docbook_xsl];
++                  libsecret dbus_glib telepathy_glib intltool icu libsoup autoreconfHook
++                  docbook_xsl_ns docbook_xsl ];
  
--    environment.systemPackages = cfg.packages ++ [
--        networkmanager_openvpn
--        networkmanager_vpnc
--        networkmanager_openconnect
--        networkmanager_pptp
--        networkmanager_l2tp
--        modemmanager
--        ];
-+    environment.systemPackages = cfg.packages;
- 
-     users.extraGroups = singleton {
-       name = "networkmanager";
-@@ -238,15 +241,7 @@ in {
- 
-     security.polkit.extraConfig = polkitConf;
- 
--    # openvpn plugin has only dbus interface
--    services.dbus.packages = cfg.packages ++ [
--        networkmanager_openvpn
--        networkmanager_vpnc
--        networkmanager_openconnect
--        networkmanager_pptp
--        networkmanager_l2tp
--        modemmanager
--        ];
-+    services.dbus.packages = cfg.packages;
- 
-     services.udev.packages = cfg.packages;
-   };
-diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-index cc6344a086b3..c951f3eae77a 100644
---- a/nixos/modules/services/x11/desktop-managers/gnome3.nix
-+++ b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-@@ -180,6 +180,13 @@ in {
-         gnome3.nautilus-sendto
-       ] config.environment.gnome3.excludePackages);
- 
-+    # Use the correct gnome3 packageSet
-+    networking.networkmanager.basePackages =
-+      { inherit (pkgs) networkmanager modemmanager wpa_supplicant;
-+        inherit (gnome3) networkmanager_openvpn networkmanager_vpnc
-+                         networkmanager_openconnect networkmanager_pptp
-+                         networkmanager_l2tp; };
-+
-     # Needed for themes and backgrounds
-     environment.pathsToLink = [ "/share" ];
- 
-diff --git a/pkgs/desktops/gnome-3/3.12/default.nix b/pkgs/desktops/gnome-3/3.12/default.nix
-index 457d0ce49021..dce75eb2176d 100644
---- a/pkgs/desktops/gnome-3/3.12/default.nix
-+++ b/pkgs/desktops/gnome-3/3.12/default.nix
-@@ -165,6 +165,10 @@ rec {
-     inherit gnome3;
-   };
- 
-+  networkmanager_l2tp = pkgs.networkmanager_l2tp.override {
-+    inherit gnome3;
-+  };
-+
-   networkmanagerapplet = pkgs.networkmanagerapplet.override {
-     inherit gnome3 gsettings_desktop_schemas glib_networking;
-   };
-diff --git a/pkgs/desktops/gnome-3/3.16/default.nix b/pkgs/desktops/gnome-3/3.16/default.nix
-index 29955ab58956..a26b5263dcda 100644
---- a/pkgs/desktops/gnome-3/3.16/default.nix
-+++ b/pkgs/desktops/gnome-3/3.16/default.nix
-@@ -180,6 +180,10 @@ rec {
-     inherit gnome3;
-   };
- 
-+  networkmanager_l2tp = pkgs.networkmanager_l2tp.override {
-+    inherit gnome3;
-+  };
-+
-   networkmanagerapplet = pkgs.networkmanagerapplet.override {
-     inherit gnome3 gsettings_desktop_schemas glib_networking;
-   };
+   preFixup = ''
+     for f in "$out/libexec/"*; do
