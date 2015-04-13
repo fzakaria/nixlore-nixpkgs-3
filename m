@@ -1,15 +1,17 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nodePackages: Handle change in prepublish semantics
-Date: Mon, 23 Feb 2015 12:35:20 +0000
-Message-ID: <1351.closed.1424694920@nixpkgs.nixlore.dev>
-In-Reply-To: <1351@nixpkgs.nixlore.dev>
-References: <1351@nixpkgs.nixlore.dev>
+Subject: Re: Investigate replacing makeWrapper shell script with an executable
+Date: Mon, 13 Apr 2015 16:49:40 +0000
+Message-ID: <1263.c92422902@nixpkgs.nixlore.dev>
+In-Reply-To: <1263@nixpkgs.nixlore.dev>
+References: <1263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1351
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1263#issuecomment-92422902
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I would mostly need this for wrappers to preserve shell environment. Currently if I run `tox`, it wraps the tox executable in a bash script and it doesn't include current shell environment.
+
+Current workaround is to use `source $(which tox)`
