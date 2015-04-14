@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "spwhitt" <spwhitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghc7101 configurations
-Date: Tue, 14 Apr 2015 19:20:59 +0000
-Message-ID: <7383.merged.1429039259@nixpkgs.nixlore.dev>
-In-Reply-To: <7383@nixpkgs.nixlore.dev>
-References: <7383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-imerge: new package
+Date: Tue, 14 Apr 2015 19:58:32 +0000
+Message-ID: <7276.c93041369@nixpkgs.nixlore.dev>
+In-Reply-To: <7276@nixpkgs.nixlore.dev>
+References: <7276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7383
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7276#issuecomment-93041369
+X-GitHub-Login: spwhitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c5593c409bfc04ac685075a9cb351c919f873ad.
+Updated with suggestions and a wrapper so it uses Nix's python.
