@@ -1,37 +1,21 @@
-From: "Pavan Rikhi" <pavan.rikhi+agit@gmail.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pencil: v2.0.9 -> v2.0.10
-Date: Tue, 14 Apr 2015 11:26:30 +0000
-Message-ID: <7377.patch.8571ce2a8a23@nixpkgs.nixlore.dev>
-In-Reply-To: <7377@nixpkgs.nixlore.dev>
-References: <7377@nixpkgs.nixlore.dev>
+Subject: Re: Extra arguments in `configuration.nix` with default values no longer work
+Date: Tue, 14 Apr 2015 11:28:55 +0000
+Message-ID: <7272.c92776019@nixpkgs.nixlore.dev>
+In-Reply-To: <7272@nixpkgs.nixlore.dev>
+References: <7272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7377/commits/8571ce2a8a23c87eccbc219109d7b0243c445471
-X-GitHub-Login: prikhi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7272#issuecomment-92776019
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/pencil/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@aszlig Right, but you have the luxury of fetching Hydra from github, always from the same location.
 
-diff --git a/pkgs/applications/graphics/pencil/default.nix b/pkgs/applications/graphics/pencil/default.nix
-index 1e51aa136fe6..fc1b5795d40c 100644
---- a/pkgs/applications/graphics/pencil/default.nix
-+++ b/pkgs/applications/graphics/pencil/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, xulrunner }:
- 
- stdenv.mkDerivation rec {
--  version = "2.0.9";
-+  version = "2.0.10";
-   name = "pencil-${version}";
- 
-   src = fetchurl {
-     url = "https://github.com/prikhi/pencil/releases/download/v${version}/Pencil-${version}-linux-pkg.tar.gz";
--    sha256 = "a109d28a695919d2da979de6a6d0baeb4e2820ff795aecd75ba08322f21ed3ee";
-+    sha256 = "b5dcb12986108bf3eb13cdd1ee1fc1f8d1a88c7fadf2a5c44e7a59a254f2b0dd";
-   };
- 
-   buildPhase = "";
+I think the problem here is that the location of my Hydra checkout depends on whether I'm building from my laptop (the default) or from my server (explicitly overriding the location). This used to work, but with the changes from #6794 it doesn't work anymore.
+
+Note that I'm sometimes building Hydra with custom changes. In particular, I just want to modify my git checkout locally, push my changes to my server and have everything just work out transparently.
+
+I don't have (nor do I wish to have) a (private or public) Hydra git repository accessible from both my laptop and home server, as it would either be more insecure, or I'd have to manually be specifying the git rev and hashes all the time. I just want to be able to build from local checkouts...
