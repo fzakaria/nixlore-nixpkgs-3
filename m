@@ -1,15 +1,17 @@
 From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Grsecurity does not work in virtualbox
-Date: Tue, 14 Apr 2015 18:03:20 +0000
-Message-ID: <6905.c93000981@nixpkgs.nixlore.dev>
-In-Reply-To: <6905@nixpkgs.nixlore.dev>
-References: <6905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Replace in-tree AppArmor kernel patches
+Date: Tue, 14 Apr 2015 18:04:52 +0000
+Message-ID: <6872.c93001595@nixpkgs.nixlore.dev>
+In-Reply-To: <6872@nixpkgs.nixlore.dev>
+References: <6872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6905#issuecomment-93000981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6872#issuecomment-93001595
 X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hrm, last time I tried this in vbox the problem was `GRKERNSEC_RANDSTACK`, which messed things up. I'll look into this one, thanks.
+FWIW, in place of this, I'm simply dropping all older kernels in #7220 and promoting AppAmor 2.9 to stable. I think this is the proper way to go.
+
+Sorry for not responding sooner.
