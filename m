@@ -1,15 +1,19 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "teh" <teh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Extra arguments in `configuration.nix` with default values no longer work
-Date: Tue, 14 Apr 2015 16:41:45 +0000
-Message-ID: <7272.c92969083@nixpkgs.nixlore.dev>
-In-Reply-To: <7272@nixpkgs.nixlore.dev>
-References: <7272@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix buildPythonPackage overriding.
+Date: Tue, 14 Apr 2015 16:56:27 +0000
+Message-ID: <7381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7272#issuecomment-92969083
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7381
+X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, was able to reproduce it and it only really happens if the argument is passed to an `imports`.
+makeOverridable takes a function and an argument, the parenthesis
+caused there to be only one argument which works but cannot
+be overridden.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7381
+base-commit: 745b1ce04a09176ebcfcf81257b7f23c5ec55a23
