@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: Add vmtest for sudo.
-Date: Tue, 14 Apr 2015 10:13:28 +0000
-Message-ID: <6721.c92744220@nixpkgs.nixlore.dev>
-In-Reply-To: <6721@nixpkgs.nixlore.dev>
-References: <6721@nixpkgs.nixlore.dev>
+Subject: Re: haskellngPackages.idris standard libraries are missing from the derivation
+Date: Tue, 14 Apr 2015 12:39:37 +0000
+Message-ID: <7014.c92797014@nixpkgs.nixlore.dev>
+In-Reply-To: <7014@nixpkgs.nixlore.dev>
+References: <7014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6721#issuecomment-92744220
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7014#issuecomment-92797014
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This test is simple enough that it might be better to put it in `nixos/tests/misc.nix`.
+@falsifian, I regularly update the Haskell NG package set. Once the Idris team releases a new version with the fix, we'll have it shortly after.
