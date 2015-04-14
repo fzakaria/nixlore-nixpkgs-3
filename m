@@ -1,17 +1,17 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "cwoac" <cwoac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Configure NixOS from EC2 user-data
-Date: Tue, 14 Apr 2015 12:28:04 +0000
-Message-ID: <7370.c92792676@nixpkgs.nixlore.dev>
-In-Reply-To: <7370@nixpkgs.nixlore.dev>
-References: <7370@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Allow allowing local access to mysqld socket
+Date: Tue, 14 Apr 2015 12:40:10 +0000
+Message-ID: <7378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7370#issuecomment-92792676
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7378
+X-GitHub-Login: cwoac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, my only concern is that we can have a single AMI that supports both NixOps and configuration from user data. Note that `nixos/modules/virtualisation/ec2-data.nix` won't be bothered by a Nix expression in the metadata since it greps for some specific lines (e.g. starting with `SSH_HOST_DSA_KEY:`). But `amazon-hvm-userdata-config.nix` will barf on NixOps' metadata, I guess.
+Currently the only way for non root/mysql users to access mysqld is via ip. This patch enables access to the socket (if desired). Default is to deny.
 
-(It would probably be good to move `amazon-hvm-userdata-config.nix` to `nixos/modules/virtualisation/ec2-data.nix` so that we have only one place that deals with user data.)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7378
+base-commit: 066d6146fc4d84848095b2633d4a82330c271121
