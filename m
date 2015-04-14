@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellngPackages.mono-traversable: removing applied patch
-Date: Tue, 14 Apr 2015 12:16:53 +0000
-Message-ID: <7375.merged.1429013813@nixpkgs.nixlore.dev>
-In-Reply-To: <7375@nixpkgs.nixlore.dev>
-References: <7375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Configure NixOS from EC2 user-data
+Date: Tue, 14 Apr 2015 12:17:06 +0000
+Message-ID: <7370.c92788179@nixpkgs.nixlore.dev>
+In-Reply-To: <7370@nixpkgs.nixlore.dev>
+References: <7370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7375
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7370#issuecomment-92788179
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34c4b25e016945734a830a06e747a09c213a5d50.
+@edolstra what if I devise some sort of real transition plan that would allow NixOps to continue to work unchanged for now, but also simultaneously supported the format I wanted (I haven't yet decided how to achieve that). Then there would be no real transition pain, but NixOps would switch over at some point to my proposed format without breaking anyone.
