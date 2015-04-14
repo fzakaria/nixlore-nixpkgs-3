@@ -1,8 +1,8 @@
 From: "utdemir" <utdemir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Update IPython to 3.1.0
-Date: Tue, 14 Apr 2015 13:57:50 +0000
-Message-ID: <7380.closed.1429019870@nixpkgs.nixlore.dev>
+Date: Tue, 14 Apr 2015 13:57:52 +0000
+Message-ID: <7380.reopened.1429019872@nixpkgs.nixlore.dev>
 In-Reply-To: <7380@nixpkgs.nixlore.dev>
 References: <7380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
