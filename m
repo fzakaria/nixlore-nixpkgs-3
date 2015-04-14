@@ -1,47 +1,17 @@
-From: "Oliver Matthews" <oliver@codersoffortune.net>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Allow allowing local access to mysql socket
-Date: Tue, 14 Apr 2015 12:40:11 +0000
-Message-ID: <7378.patch.0144849f678f@nixpkgs.nixlore.dev>
-In-Reply-To: <7378@nixpkgs.nixlore.dev>
-References: <7378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Configure NixOS from EC2 user-data
+Date: Tue, 14 Apr 2015 12:47:12 +0000
+Message-ID: <7370.c92802857@nixpkgs.nixlore.dev>
+In-Reply-To: <7370@nixpkgs.nixlore.dev>
+References: <7370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7378/commits/0144849f678f9ff611c2a2f1538a455bb8ebdf69
-X-GitHub-Login: cwoac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7370#issuecomment-92802857
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/databases/mysql.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
-index 05b13492052a..30d7a77c58b8 100644
---- a/nixos/modules/services/databases/mysql.nix
-+++ b/nixos/modules/services/databases/mysql.nix
-@@ -77,6 +77,14 @@ in
-         description = "Location of the file which stores the PID of the MySQL server";
-       };
- 
-+      enableSocketAccess = mkOption {
-+        type = types.bool;
-+        default = true;
-+        description = ''
-+          Whether to grant local processes access to the mysqld socket.
-+        '';
-+      };
-+
-       extraOptions = mkOption {
-         default = "";
-         example = ''
-@@ -180,7 +188,8 @@ in
-             chown -R ${cfg.user} ${cfg.pidDir}
- 
-             # Make the socket directory
--            mkdir -m 0700 -p /run/mysqld
-+            mkdir -p /run/mysqld
-+            chmod ${if cfg.enableSocketAccess then "0755" else "0700"} /run/mysqld
-             chown -R ${cfg.user} /run/mysqld
-           '';
- 
+How about this:
+- The script reads the user data, filters out any line starting with '#' or `SSH_HOST_*:`, and if the result is non-empty, writes the user data to `/etc/nixos/configuration.nix` (or wherever) and runs nixos-rebuild. If the result is empty, it does nothing.
+- In the future, NixOps prefixes any user data with '#' (e.g. `# SSH_HOST_DSA_KEY: ...`) so it doesn't get confused with a Nix expression.
