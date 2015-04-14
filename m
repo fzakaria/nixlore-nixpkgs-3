@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: Set cabundle in configure. Closes #3382
-Date: Thu, 26 Mar 2015 10:30:10 +0000
-Message-ID: <3384.c86443777@nixpkgs.nixlore.dev>
-In-Reply-To: <3384@nixpkgs.nixlore.dev>
-References: <3384@nixpkgs.nixlore.dev>
+Subject: Re: grsecurity: Kernel version mismatch
+Date: Tue, 14 Apr 2015 18:09:29 +0000
+Message-ID: <3427.c93003994@nixpkgs.nixlore.dev>
+In-Reply-To: <3427@nixpkgs.nixlore.dev>
+References: <3427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/3384#issuecomment-86443777
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3427#issuecomment-93003994
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If #3382 is still an issue, it seems a different solution should be found than hardcoding the CA bundle _by default_ (having the option is certainly fine with me). The bundle is just data that don't need to cause rebuilds, and it's also used by other packages than just curl.
+Okay, I see what's going on here. `CONFIG_GRKERNSEC_GID` is set to the grsecurity ID (a pre-created group), but AppArmor probably isn't part of this group causing `apparmor_parser` to fail since it can't read `/proc`. Simple enough fix.
+
+Keeping this open so I can fix it in #7220.
