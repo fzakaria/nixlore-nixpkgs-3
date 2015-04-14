@@ -1,17 +1,21 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: building ghcjs under linux/32bit fails
-Date: Tue, 14 Apr 2015 16:58:27 +0000
-Message-ID: <7341.c92979867@nixpkgs.nixlore.dev>
-In-Reply-To: <7341@nixpkgs.nixlore.dev>
-References: <7341@nixpkgs.nixlore.dev>
+Subject: Re: Independent applications actually conflict
+Date: Tue, 14 Apr 2015 17:01:52 +0000
+Message-ID: <7325.c92981642@nixpkgs.nixlore.dev>
+In-Reply-To: <7325@nixpkgs.nixlore.dev>
+References: <7325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7341#issuecomment-92979867
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7325#issuecomment-92981642
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I'll push a fix shortly. I don't have a 32-bit system to play with, but the fix seems straight forward.
+/cc @lethalman. This concerns the gschemas handling: the hook in glib tries to make packages install the gschemas in a different location to avoid this, in particular, it sets
 
-Thank you for reporting, @j-keck.
+``` bash
+installFlagsArray+=("gsettingsschemadir=$out/share/gsettings-schemas/$name/glib-2.0/schemas/")
+```
+
+For some reason it seems to fail for meld and virt-manager.
