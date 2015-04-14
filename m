@@ -1,24 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS (postfix) places mail in /var/spool/mail but $MAIL points to /var/mail/*
-Date: Tue, 14 Apr 2015 12:20:39 +0000
-Message-ID: <7336.c92788989@nixpkgs.nixlore.dev>
-In-Reply-To: <7336@nixpkgs.nixlore.dev>
-References: <7336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] IHaskell fixes
+Date: Tue, 14 Apr 2015 12:21:44 +0000
+Message-ID: <7314.merged.1429014104@nixpkgs.nixlore.dev>
+In-Reply-To: <7314@nixpkgs.nixlore.dev>
+References: <7314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7336#issuecomment-92788989
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7314
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What? You don't have $MAIL environment variable at all?
-
-```
-$ echo $MAIL
-/var/mail/bfo
-```
-
-AFAICS, it is bash that has the compiled in $MAIL pointing to /var/mail/*.
-
-After thinking about this for a bit, I guess the /var/mail -> /var/spool/mail symlink is the best option. Then we are the most compatible and don't have to rebuild anything.
+Merged into master as 65822005f01f1b1975255b83a9e7599c07e97e62.
