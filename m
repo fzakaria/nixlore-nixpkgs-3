@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "nrolland" <nrolland@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Replace in-tree AppArmor kernel patches
-Date: Tue, 14 Apr 2015 20:48:52 +0000
-Message-ID: <6872.closed.1429044532@nixpkgs.nixlore.dev>
-In-Reply-To: <6872@nixpkgs.nixlore.dev>
-References: <6872@nixpkgs.nixlore.dev>
+Subject: Re: StrategoXT installation fails on Mac OS X 10.10.x
+Date: Tue, 14 Apr 2015 21:54:51 +0000
+Message-ID: <7018.c93079650@nixpkgs.nixlore.dev>
+In-Reply-To: <7018@nixpkgs.nixlore.dev>
+References: <7018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6872
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7018#issuecomment-93079650
+X-GitHub-Login: nrolland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+may be an earlier version was working. do you know how to indentify and navigate back to a commit of nixpkgs where it was ?
