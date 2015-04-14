@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepass: update from 2.28 to 2.29
-Date: Tue, 14 Apr 2015 09:29:47 +0000
-Message-ID: <7374.merged.1429003787@nixpkgs.nixlore.dev>
-In-Reply-To: <7374@nixpkgs.nixlore.dev>
-References: <7374@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellngPackages.mono-traversable: removing applied patch
+Date: Tue, 14 Apr 2015 09:47:08 +0000
+Message-ID: <7375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7374
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7375
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ddfd81ec8882a49d644d9ce9c8020c93949b475c.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7375
+base-commit: c9556bff3c1d2c587a2ff5b7061be468494eea1e
