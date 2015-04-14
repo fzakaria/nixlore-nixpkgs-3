@@ -1,17 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "robberer" <robberer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dmd update to 2.067.0
-Date: Tue, 14 Apr 2015 08:18:49 +0000
-Message-ID: <7256.c92690810@nixpkgs.nixlore.dev>
-In-Reply-To: <7256@nixpkgs.nixlore.dev>
-References: <7256@nixpkgs.nixlore.dev>
+Subject: Re: openssh.listenAddresses cause an infinite recursion
+Date: Tue, 14 Apr 2015 09:11:03 +0000
+Message-ID: <7354.c92709726@nixpkgs.nixlore.dev>
+In-Reply-To: <7354@nixpkgs.nixlore.dev>
+References: <7354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7256#issuecomment-92690810
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7354#issuecomment-92709726
+X-GitHub-Login: robberer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To test the build locally, you can use `nix-build` or `nix-env -f .` as described in the [Nixpkgs Contributors Guide](http://nixos.org/nixpkgs/manual/#chap-quick-start). The `nox-review` utility (to be found in the `nixpkgs.nox` package) might also help.
+@nbp here is a minimal config that reproduce the sshd error. no custom modules included. I can reproduce this on multiple real hosts.
 
-Also, in your PR branch, please rebase on master rather than merge. Thanks.
+http://nixpaste.noip.me/raw/rxWrMt9u
