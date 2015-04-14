@@ -1,80 +1,38 @@
 From: "Tuomas Tynkkynen" <tuomas.tynkkynen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] agetty: Add autologinUser config option
-Date: Tue, 14 Apr 2015 07:57:32 +0000
-Message-ID: <7372.patch.7d916bb27ece@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Installation CD: automatic log in at virtual consoles
+Date: Tue, 14 Apr 2015 07:57:33 +0000
+Message-ID: <7372.patch.25062f56d465@nixpkgs.nixlore.dev>
 In-Reply-To: <7372@nixpkgs.nixlore.dev>
 References: <7372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7372/commits/7d916bb27ece2f95ae3b06bb3538fe4f00e98347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7372/commits/25062f56d465d864f61b390ecd7647a3028a514a
 X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This option causes the specified user to be automatically logged in at
-the virtual console.
-
-While at it, refactor and make a helper function for building the getty
-command line.
 ---
- nixos/modules/services/ttys/agetty.nix | 23 +++++++++++++++++------
- 1 file changed, 17 insertions(+), 6 deletions(-)
+ nixos/modules/profiles/installation-device.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/ttys/agetty.nix b/nixos/modules/services/ttys/agetty.nix
-index 3958be33df2c..85ee23c1a3dd 100644
---- a/nixos/modules/services/ttys/agetty.nix
-+++ b/nixos/modules/services/ttys/agetty.nix
-@@ -10,6 +10,15 @@ with lib;
+diff --git a/nixos/modules/profiles/installation-device.nix b/nixos/modules/profiles/installation-device.nix
+index 5aab2a2954e7..f1e733080573 100644
+--- a/nixos/modules/profiles/installation-device.nix
++++ b/nixos/modules/profiles/installation-device.nix
+@@ -30,11 +30,14 @@ with lib;
+     # the full glibcLocales package.
+     i18n.supportedLocales = ["en_US.UTF-8/UTF-8" "en_US/ISO-8859-1"];
  
-     services.mingetty = {
- 
-+      autologinUser = mkOption {
-+        type = types.nullOr types.str;
-+        default = null;
-+        description = ''
-+          Username of the account that will be automatically logged in at the console.
-+          If unspecified, a login prompt is shown as usual.
-+        '';
-+      };
++    # Automatically log in at the virtual consoles.
++    services.mingetty.autologinUser = "root";
 +
-       greetingLine = mkOption {
-         type = types.str;
-         default = ''<<< Welcome to NixOS ${config.system.nixosVersion} (\m) - \l >>>'';
-@@ -46,28 +55,30 @@ with lib;
+     # Some more help text.
+     services.mingetty.helpLine =
+       ''
  
-   ###### implementation
- 
--  config = {
--
-+  config = let
-+    autologinArg = optionalString (config.services.mingetty.autologinUser != null) "--autologin ${config.services.mingetty.autologinUser}";
-+    gettyCmd = extraArgs: "@${pkgs.utillinux}/sbin/agetty agetty --login-program ${pkgs.shadow}/bin/login ${autologinArg} ${extraArgs}";
-+  in {
-     systemd.services."getty@" =
--      { serviceConfig.ExecStart = "@${pkgs.utillinux}/sbin/agetty agetty --noclear --login-program ${pkgs.shadow}/bin/login --keep-baud %I 115200,38400,9600 $TERM";
-+      { serviceConfig.ExecStart = gettyCmd "--noclear --keep-baud %I 115200,38400,9600 $TERM";
-         restartIfChanged = false;
-       };
- 
-     systemd.services."serial-getty@" =
-       { serviceConfig.ExecStart =
-           let speeds = concatStringsSep "," (map toString config.services.mingetty.serialSpeed);
--          in "@${pkgs.utillinux}/sbin/agetty agetty --login-program ${pkgs.shadow}/bin/login %I ${speeds} $TERM";
-+          in gettyCmd "%I ${speeds} $TERM";
-         restartIfChanged = false;
-       };
- 
-     systemd.services."container-getty@" =
-       { unitConfig.ConditionPathExists = "/dev/pts/%I"; # Work around being respawned when "machinectl login" exits.
--        serviceConfig.ExecStart = "@${pkgs.utillinux}/sbin/agetty agetty --noclear --login-program ${pkgs.shadow}/bin/login --keep-baud pts/%I 115200,38400,9600 $TERM";
-+        serviceConfig.ExecStart = gettyCmd "--noclear --keep-baud pts/%I 115200,38400,9600 $TERM";
-         restartIfChanged = false;
-       };
- 
-     systemd.services."console-getty" =
--      { serviceConfig.ExecStart = "@${pkgs.utillinux}/sbin/agetty agetty --noclear --login-program ${pkgs.shadow}/bin/login --keep-baud console 115200,38400,9600 $TERM";
-+      { serviceConfig.ExecStart = gettyCmd "--noclear --keep-baud console 115200,38400,9600 $TERM";
-         serviceConfig.Restart = "always";
-         restartIfChanged = false;
- 	enable = mkDefault config.boot.isContainer;
+-        Log in as "root" with an empty password.  ${
++        The "root" account has an empty password.  ${
+           optionalString config.services.xserver.enable
+             "Type `start display-manager' to\nstart the graphical user interface."}
+       '';
