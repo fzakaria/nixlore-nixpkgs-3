@@ -1,19 +1,28 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Forkk" <Forkk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Atari800: 2.2.1 -> 3.1.0
-Date: Wed, 15 Apr 2015 00:09:52 +0000
-Message-ID: <7356.c93119517@nixpkgs.nixlore.dev>
-In-Reply-To: <7356@nixpkgs.nixlore.dev>
-References: <7356@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Add package for Screencloud 1.2.0
+Date: Wed, 15 Apr 2015 00:23:45 +0000
+Message-ID: <7385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7356#issuecomment-93119517
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7385
+X-GitHub-Login: Forkk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As far as I tested, it needs a bunch of roms,  located on /share/atari800, and I passed them to cmdline. I will test others here, but I found an interesting download link:
+Added a package for Screencloud, a program for taking screenshots and
+uploading them to various websites.
 
-http://marc-abramowitz.com/download/atari/OSRoms/
+This package was a bit finicky due to some nonsense in the CMakeLists
+file, but it seems to work properly.
 
-Maybe, to eliminate or separate the "rom downloading" part would be god!
+The package also includes API keys for the screencloud.net website.
+According to the author of the Arch Linux User Repo package for
+screencloud, these keys are only used for usage tracking, so we should
+be fine including them in the package here.
+
+I've also added a package for Qxt, and fixed the QtMobility package.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7385
+base-commit: d480957d2a6ffc01c2e058f2214e4e6762ea8e01
