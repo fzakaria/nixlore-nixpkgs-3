@@ -1,15 +1,15 @@
-From: "nrolland" <nrolland@users.noreply.github.com>
+From: "joelmo" <joelmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] shake haskell : disabling tests as it requires gcc, which fails
-Date: Wed, 15 Apr 2015 10:59:04 +0000
-Message-ID: <7391@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Some i2p changes
+Date: Wed, 15 Apr 2015 11:02:58 +0000
+Message-ID: <7392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7391
-X-GitHub-Login: nrolland
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7392
+X-GitHub-Login: joelmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/7391
-base-commit: 88ce891dc818dcd0fe0a69b7cee8f451e290660b
+GitHub: https://github.com/NixOS/nixpkgs/pull/7392
+base-commit: 8330d64af4d664a0a5971a36ce198a3134c9d912
