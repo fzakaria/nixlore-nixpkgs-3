@@ -1,15 +1,15 @@
-From: "MP2E" <MP2E@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdvdcss: 1.3.0 -> 1.3.99
-Date: Wed, 15 Apr 2015 03:31:14 +0000
-Message-ID: <7281.closed.1429068674@nixpkgs.nixlore.dev>
-In-Reply-To: <7281@nixpkgs.nixlore.dev>
-References: <7281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pencil: v2.0.9 -> v2.0.10
+Date: Wed, 15 Apr 2015 03:35:29 +0000
+Message-ID: <7377.merged.1429068929@nixpkgs.nixlore.dev>
+In-Reply-To: <7377@nixpkgs.nixlore.dev>
+References: <7377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7281
-X-GitHub-Login: MP2E
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7377
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 272f813ec195b6800528052c9e4ce67936835549.
