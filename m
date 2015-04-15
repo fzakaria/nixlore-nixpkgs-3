@@ -1,15 +1,15 @@
-From: "nrolland" <nrolland@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: StrategoXT installation fails on Mac OS X 10.10.x
-Date: Tue, 14 Apr 2015 21:54:51 +0000
-Message-ID: <7018.c93079650@nixpkgs.nixlore.dev>
-In-Reply-To: <7018@nixpkgs.nixlore.dev>
-References: <7018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bring back `rubyLibs`, as people are still using it.
+Date: Wed, 15 Apr 2015 03:00:00 +0000
+Message-ID: <6580.c93167035@nixpkgs.nixlore.dev>
+In-Reply-To: <6580@nixpkgs.nixlore.dev>
+References: <6580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7018#issuecomment-93079650
-X-GitHub-Login: nrolland
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6580#issuecomment-93167035
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-may be an earlier version was working. do you know how to indentify and navigate back to a commit of nixpkgs where it was ?
+I'm fairly confused by the whole bundix thing as someone who just wants to use existing ruby gems for other stuff. It seems quite substantially different from all the other nix language ecosystems and I don't really see compelling reason for it to be. It doesn't seem like the common case is someone developing new ruby stuff using nix, but rather wanting nix to be a package manager and thus finding a bunch of existing ruby packages floating around pre-packaged so they don't have to worry about where they come from or what they depend on.
