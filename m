@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS "auto-update" feature
-Date: Wed, 15 Apr 2015 20:55:39 +0000
-Message-ID: <7369.c93566987@nixpkgs.nixlore.dev>
-In-Reply-To: <7369@nixpkgs.nixlore.dev>
-References: <7369@nixpkgs.nixlore.dev>
+Subject: Re: Split up nix-prefetch-scripts
+Date: Wed, 15 Apr 2015 20:59:47 +0000
+Message-ID: <7399.c93567962@nixpkgs.nixlore.dev>
+In-Reply-To: <7399@nixpkgs.nixlore.dev>
+References: <7399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7369#issuecomment-93566987
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7399#issuecomment-93567962
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe use cron? Or I didn't get your question..
+Make the expression modular so you can disable those?
