@@ -1,15 +1,17 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "flosse" <flosse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS "auto-update" feature
-Date: Wed, 15 Apr 2015 22:54:36 +0000
-Message-ID: <7369.c93591319@nixpkgs.nixlore.dev>
-In-Reply-To: <7369@nixpkgs.nixlore.dev>
-References: <7369@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixpkgs: node v0.10.x: set interpreterName
+Date: Wed, 15 Apr 2015 22:59:53 +0000
+Message-ID: <7403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7369#issuecomment-93591319
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7403
+X-GitHub-Login: flosse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My fault.
+hopefully this solves the problems with building node packages
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7403
+base-commit: 2bc813dc5c19fde9a1842293994e2275cec7d6ff
