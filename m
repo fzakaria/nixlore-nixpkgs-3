@@ -1,28 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix buildPythonPackage overriding.
-Date: Wed, 15 Apr 2015 15:11:42 +0000
-Message-ID: <7381.c93439923@nixpkgs.nixlore.dev>
-In-Reply-To: <7381@nixpkgs.nixlore.dev>
-References: <7381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Some i2p changes
+Date: Wed, 15 Apr 2015 15:13:15 +0000
+Message-ID: <7392.merged.1429110795@nixpkgs.nixlore.dev>
+In-Reply-To: <7392@nixpkgs.nixlore.dev>
+References: <7392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7381#issuecomment-93439923
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7392
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You should be able to do both because of callPackage
-
-On Wed, Apr 15, 2015 at 11:07 AM, teh notifications@github.com wrote:
-
-> OK I think I misunderstood the intention here: you want to be able to
-> override the _output_ of buildPythonPackage while I thought you wanted to
-> be able to override the buildPythonPackage function itself (which is useful
-> to e.g. add a different setuptools).
-> 
-> Sorry for the extra work!
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/pull/7381#issuecomment-93437994.
+Merged into master as 09f9178a78c279977cf9a80b1cfd27b318d2084a.
