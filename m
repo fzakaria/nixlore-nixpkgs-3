@@ -1,15 +1,15 @@
-From: "cwoac" <cwoac@users.noreply.github.com>
+From: "pjones" <pjones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Allow allowing local access to mysqld socket
-Date: Wed, 15 Apr 2015 14:38:00 +0000
-Message-ID: <7378.c93425895@nixpkgs.nixlore.dev>
-In-Reply-To: <7378@nixpkgs.nixlore.dev>
-References: <7378@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] New package: SassC (front-end for libsass)
+Date: Wed, 15 Apr 2015 14:46:00 +0000
+Message-ID: <7393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7378#issuecomment-93425895
-X-GitHub-Login: cwoac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7393
+X-GitHub-Login: pjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, I realised that if you changed your choice and switched with the old code, it would not update the permissions until you restarted (as mkdir will not update the permissions if the directory already exists).
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7393
+base-commit: 2bc813dc5c19fde9a1842293994e2275cec7d6ff
