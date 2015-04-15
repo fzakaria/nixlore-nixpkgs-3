@@ -1,15 +1,15 @@
-From: "the-kenny" <the-kenny@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] shake haskell : disabling tests as it requires gcc, which fails
-Date: Wed, 15 Apr 2015 11:14:56 +0000
-Message-ID: <7391.c93331696@nixpkgs.nixlore.dev>
-In-Reply-To: <7391@nixpkgs.nixlore.dev>
-References: <7391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix Leksah
+Date: Wed, 15 Apr 2015 11:34:05 +0000
+Message-ID: <7063.c93339104@nixpkgs.nixlore.dev>
+In-Reply-To: <7063@nixpkgs.nixlore.dev>
+References: <7063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7391#issuecomment-93331696
-X-GitHub-Login: the-kenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7063#issuecomment-93339104
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually this issue seems to be OSX-Only. It builds fine on NixOS. Can you try to modify this patch so it only disables tests on OSX?
+@abbradar, please feel free to merge any patch you feel comfortable with. IMHO, pull requests are great to get feedback from someone else, but it's by no means necessary to go through a PR every time. Doing that would just slow down development.
