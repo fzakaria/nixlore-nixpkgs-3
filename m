@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Added Asterisk telephony server
-Date: Thu, 16 Apr 2015 23:16:24 +0000
-Message-ID: <7417.c93860419@nixpkgs.nixlore.dev>
-In-Reply-To: <7417@nixpkgs.nixlore.dev>
-References: <7417@nixpkgs.nixlore.dev>
+Subject: Re: OpenJDK 7 out of date (probably vulnerable), references a vulnerable version of cups
+Date: Thu, 16 Apr 2015 23:18:48 +0000
+Message-ID: <7407.c93860702@nixpkgs.nixlore.dev>
+In-Reply-To: <7407@nixpkgs.nixlore.dev>
+References: <7407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7417#issuecomment-93860419
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7407#issuecomment-93860702
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Squash last commit into previous one, please :)
+I cherry-picked to release-14.12
