@@ -1,15 +1,17 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: grub2: Auto-detect other Linux and Windows installations?
-Date: Thu, 16 Apr 2015 14:43:19 +0000
-Message-ID: <7406.reopened.1429195399@nixpkgs.nixlore.dev>
-In-Reply-To: <7406@nixpkgs.nixlore.dev>
-References: <7406@nixpkgs.nixlore.dev>
+Subject: Re: plymouth not useable as a systempkg
+Date: Thu, 16 Apr 2015 14:49:28 +0000
+Message-ID: <7400.c93753510@nixpkgs.nixlore.dev>
+In-Reply-To: <7400@nixpkgs.nixlore.dev>
+References: <7400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7400#issuecomment-93753510
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+NixOS philosophy: installing stuff (e.g. putting into `systemPackages`) doesn't by itself activate any services and such.
+
+Adding it into `systemd.packages` should make systemd consider the units defined in the package, although I'm unsure that's enough in this particular case. Ideally, in future we might have `services.plymouth.enable = true;`.
