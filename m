@@ -1,15 +1,21 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "teh" <teh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: numpy with openblas doesn't seem to actually use openblas
-Date: Thu, 16 Apr 2015 23:22:47 +0000
-Message-ID: <6772.c93861153@nixpkgs.nixlore.dev>
+Date: Thu, 16 Apr 2015 23:30:21 +0000
+Message-ID: <6772.c93861896@nixpkgs.nixlore.dev>
 In-Reply-To: <6772@nixpkgs.nixlore.dev>
 References: <6772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6772#issuecomment-93861153
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6772#issuecomment-93861896
+X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teh Please post the output of `cat /proc/cpuinfo` and specify if you have set `config.openblas.preferLocalBuild` and `config.openblas.target`. Note that OpenBLAS does not support generic (non-CPU-specific) builds, so on x86_64 you are getting an Opteron-optimized build unless you override these options. It looks like that's not compatible with your current CPU. Note that this is why I opposed replacing ATLAS with OpenBLAS in the first place--ATLAS supports generic builds!
+@ttuegel it segfaults on all my CPUs, ec2, gce, and my laptop  which is i5-3230M
+
+I think openblas does support generic builds now, see e.g. how debian do it:
+
+http://anonscm.debian.org/cgit/debian-science/packages/openblas.git/tree/debian/rules
+
+I'll have a look again tomorrow, it's bed time now.
