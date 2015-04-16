@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Okular doesn't open pdf files
-Date: Thu, 16 Apr 2015 14:19:54 +0000
-Message-ID: <7398.c93746263@nixpkgs.nixlore.dev>
-In-Reply-To: <7398@nixpkgs.nixlore.dev>
-References: <7398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dropbox[-cli]: update to latest versions
+Date: Thu, 16 Apr 2015 14:23:53 +0000
+Message-ID: <7415.c93747231@nixpkgs.nixlore.dev>
+In-Reply-To: <7415@nixpkgs.nixlore.dev>
+References: <7415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7398#issuecomment-93746263
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7415#issuecomment-93747231
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Many KDE packages need that you have kde enabled in configuration.nix on NixOS (due to some plugin searching and similar ugly techniques). Maybe using `kde4.wrapper` helps this issue.
+@bendlas Yes, please make a pull request against `release-14.12`. I'm concerned that it may not work, though, because we have different versions of Qt, but hopefully it will be OK. Could you also please add a comment to each of the expressions indicating that they need to be kept up-to-date in release branches?
