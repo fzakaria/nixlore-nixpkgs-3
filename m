@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "aycanirican" <aycanirican@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs: added old stable nodejs v0.10.38
-Date: Thu, 16 Apr 2015 07:49:31 +0000
-Message-ID: <7145.c93669082@nixpkgs.nixlore.dev>
-In-Reply-To: <7145@nixpkgs.nixlore.dev>
-References: <7145@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghcjs-boot doesn't build due to broken submodule ref.
+Date: Thu, 16 Apr 2015 08:31:54 +0000
+Message-ID: <7410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7145#issuecomment-93669082
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7410
+X-GitHub-Login: aycanirican
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hopefully will find some time to finish documentation
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7410
+base-commit: 0520f7a93849c96eaefc592e55c34e71c6e6fca8
