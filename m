@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] r-modules: update from CRAN state at 2015-04-16T11:23:00+0100
-Date: Thu, 16 Apr 2015 11:58:15 +0000
-Message-ID: <7411.c93716933@nixpkgs.nixlore.dev>
-In-Reply-To: <7411@nixpkgs.nixlore.dev>
-References: <7411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mu: 0.9.11 -> 0.9.12
+Date: Thu, 16 Apr 2015 12:14:58 +0000
+Message-ID: <7413.c93719446@nixpkgs.nixlore.dev>
+In-Reply-To: <7413@nixpkgs.nixlore.dev>
+References: <7413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7411#issuecomment-93716933
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7413#issuecomment-93719446
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Test builds run at http://hydra.cryp.to/jobset/nixpkgs/r-packages. I'll merge once the builds are through so that we can be certain no major breakage occurs.
+Thanks. I have create a PR that updates the version number djcb/mu/pull/605.
