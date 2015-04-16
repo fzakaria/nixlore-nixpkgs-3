@@ -1,15 +1,15 @@
-From: "pjones" <pjones@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add expression for Brother DS Series scanner driver
-Date: Wed, 15 Apr 2015 14:52:32 +0000
-Message-ID: <6766.c93431795@nixpkgs.nixlore.dev>
-In-Reply-To: <6766@nixpkgs.nixlore.dev>
-References: <6766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Simplify PHP builds and default to 5.6
+Date: Thu, 16 Apr 2015 07:34:12 +0000
+Message-ID: <6814.c93666257@nixpkgs.nixlore.dev>
+In-Reply-To: <6814@nixpkgs.nixlore.dev>
+References: <6814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6766#issuecomment-93431795
-X-GitHub-Login: pjones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6814#issuecomment-93666257
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've updated the package description to mention `hardware.sane.extraBackends`.  Can this get merged now?
+Updated and rebased on recent changes.
