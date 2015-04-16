@@ -1,15 +1,21 @@
-From: "utdemir" <utdemir@users.noreply.github.com>
+From: "falsifian" <falsifian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update IPython to 3.1.0
-Date: Thu, 16 Apr 2015 06:52:39 +0000
-Message-ID: <7380.c93658943@nixpkgs.nixlore.dev>
-In-Reply-To: <7380@nixpkgs.nixlore.dev>
-References: <7380@nixpkgs.nixlore.dev>
+Subject: CVE-2013-7439: some packages containing copied code might be vulnerable
+Date: Thu, 16 Apr 2015 06:57:39 +0000
+Message-ID: <7408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7380#issuecomment-93658943
-X-GitHub-Login: utdemir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7408
+X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor I just meant to upgrade IPython, but its notebook didn't work without the new versions of pyzmq and tornado(and a new dependency, jsonschema). Should I still split this into three?
+[freedesktop bug](https://bugs.freedesktop.org/show_bug.cgi?id=56508)
+[oss-security e-mail](http://www.openwall.com/lists/oss-security/2015/04/08/4)
+
+The bug is in a C macro, so replaceDependencies magic won't work for direct dependencies.
+
+(I applied the mass-rebuild label. Let me know if it's intended only for pull requests.)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/7408
