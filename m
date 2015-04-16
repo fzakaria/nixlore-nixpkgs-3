@@ -1,15 +1,15 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Adding Danish dictionary to Aspell
-Date: Thu, 16 Apr 2015 17:38:26 +0000
-Message-ID: <7121.closed.1429205906@nixpkgs.nixlore.dev>
-In-Reply-To: <7121@nixpkgs.nixlore.dev>
-References: <7121@nixpkgs.nixlore.dev>
+Subject: Re: Unable to import xapian bindings in python.
+Date: Thu, 16 Apr 2015 17:44:57 +0000
+Message-ID: <7105.c93796273@nixpkgs.nixlore.dev>
+In-Reply-To: <7105@nixpkgs.nixlore.dev>
+References: <7105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7121
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7105#issuecomment-93796273
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This is an issue of documentation. @cwoac did you read documentation in nixpkgs manual about Python?
