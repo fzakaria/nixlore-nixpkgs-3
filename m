@@ -1,17 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Forkk" <Forkk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nix-managed mutable state?
-Date: Thu, 16 Apr 2015 21:54:21 +0000
-Message-ID: <7420.c93848348@nixpkgs.nixlore.dev>
-In-Reply-To: <7420@nixpkgs.nixlore.dev>
-References: <7420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Plex Media Server
+Date: Thu, 16 Apr 2015 22:32:09 +0000
+Message-ID: <7418.c93854065@nixpkgs.nixlore.dev>
+In-Reply-To: <7418@nixpkgs.nixlore.dev>
+References: <7418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7420#issuecomment-93848348
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7418#issuecomment-93854065
+X-GitHub-Login: Forkk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-About the location: just specify a unique tag (string) for the instance, so two evaluations get the same directory iff the specify the same tag (concatenated with the name of service, for example). You don't really need to hash the tag(+service) string, as it probably won't be too long anyway.
+Do not merge yet. I'm waiting to hear back from the Plex guys on whether or not the `Resources` directory is meant to be read-only. (As mentioned in [this tweet](https://twitter.com/plexapp/status/588779473635409920).)
 
-The rest seems just about coding what to do if that path is in some particular state (and needs to be created/upgraded/etc). Note: I only thought about all this for five minutes or so.
+If this is the case (and I really hope it is), then the `Resources` dir problem doesn't exist and some of the hacks employed in this package will be unnecessary.
