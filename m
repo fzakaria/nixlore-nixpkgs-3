@@ -1,17 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "utdemir" <utdemir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coq: update from 8.4pl5 to 8.4pl6
-Date: Thu, 16 Apr 2015 06:50:21 +0000
-Message-ID: <7390.c93658678@nixpkgs.nixlore.dev>
-In-Reply-To: <7390@nixpkgs.nixlore.dev>
-References: <7390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update IPython to 3.1.0
+Date: Thu, 16 Apr 2015 06:52:39 +0000
+Message-ID: <7380.c93658943@nixpkgs.nixlore.dev>
+In-Reply-To: <7380@nixpkgs.nixlore.dev>
+References: <7380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7390#issuecomment-93658678
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7380#issuecomment-93658943
+X-GitHub-Login: utdemir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the Travis build log, we can see that some process get « Killed ». I don’t know why (maybe an out-of-memory?). The `coq` package only gets built correctly.
-
-I have not tested everything locally, but since this update is a bugfix release, I think it should be fine.
+@bjornfor I just meant to upgrade IPython, but its notebook didn't work without the new versions of pyzmq and tornado(and a new dependency, jsonschema). Should I still split this into three?
