@@ -1,28 +1,17 @@
-From: "flosse" <flosse@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs: added old stable nodejs v0.10.38
-Date: Thu, 16 Apr 2015 09:40:51 +0000
-Message-ID: <7145.c93693670@nixpkgs.nixlore.dev>
-In-Reply-To: <7145@nixpkgs.nixlore.dev>
-References: <7145@nixpkgs.nixlore.dev>
+Subject: Re: ihaskell doesn't build on current nixpkgs
+Date: Thu, 16 Apr 2015 09:55:42 +0000
+Message-ID: <7386.c93696355@nixpkgs.nixlore.dev>
+In-Reply-To: <7386@nixpkgs.nixlore.dev>
+References: <7386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7145#issuecomment-93693670
-X-GitHub-Login: flosse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7386#issuecomment-93696355
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Add passthru.interpreterName to nodejs derivation.
+The general idea is that you use something like `ihaskell.packages = self : with self; [ wreq ];` in your `~/.nixpkgs/config.nix`, or `nixpkgs.config.ihaskell.packages = self: with self; [ wreq ];` in `configuration.nix` to override the global `ihaskell` systemPackage, in order to extend the ihaskell package set. Note that you cannot change from the default package set `haskellngPackages`, an alias to `haskell-ng.packages.ghc784`. If you want to use another package set like `haskell-ng.packages.ghc7101` you need to create your own environment wrapper, as you did, or run the nixos service. I was thinking about adding the possibility to override the package set for regular nixpkgs users but was distracted by something shiny. the nixos service configuration would look something like: `services.ihaskell = { enable = true; haskellPackages = pkgs.haskell-ng.ghc7101; extraPackages = self: with self; [ wreq ]}`
 
-...that's what I tried to do but I had no idea how to do so :(
-Unfortunately the nix documentation didn't help but within the wiki I found a hint and now it's working with this:
-
-``` nix
-node = stdenv.lib.overrideDerivation pkgs.nodejs-0_10 (oldAttrs: {
-  interpreterName = "nodejs";
-});
-```
-
-> And you can simply override nodePackages with new nodejs, you shall not import node-packages.nix
-
-I really like to do so, but it doesn't work with `stdenv.lib.overrideDerivation` :( Can you tell me how to do?
+@karshan @utdemir thank you guys for the issue and PR! nixpkgs is like an unruly child which needs constant attention :)
