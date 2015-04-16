@@ -1,15 +1,15 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "nrolland" <nrolland@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] applications/misc/yate: Bump from version 2 to 5.4.x
-Date: Wed, 15 Apr 2015 08:56:24 +0000
-Message-ID: <5990.closed.1429088184@nixpkgs.nixlore.dev>
-In-Reply-To: <5990@nixpkgs.nixlore.dev>
-References: <5990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-ng: hoogleLocal support
+Date: Thu, 16 Apr 2015 12:10:03 +0000
+Message-ID: <5908.c93718618@nixpkgs.nixlore.dev>
+In-Reply-To: <5908@nixpkgs.nixlore.dev>
+References: <5908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5990
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5908#issuecomment-93718618
+X-GitHub-Login: nrolland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+That would be quite valuable to have hoogle... any update on this ? what is the blessed way ?
