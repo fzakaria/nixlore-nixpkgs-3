@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "cwoac" <cwoac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/45] GNOME 3.16
-Date: Fri, 17 Apr 2015 09:18:50 +0000
-Message-ID: <7357.c93950320@nixpkgs.nixlore.dev>
-In-Reply-To: <7357@nixpkgs.nixlore.dev>
-References: <7357@nixpkgs.nixlore.dev>
+Subject: Re: Unable to import xapian bindings in python.
+Date: Fri, 17 Apr 2015 10:09:38 +0000
+Message-ID: <7105.c93958251@nixpkgs.nixlore.dev>
+In-Reply-To: <7105@nixpkgs.nixlore.dev>
+References: <7105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7357#issuecomment-93950320
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7105#issuecomment-93958251
+X-GitHub-Login: cwoac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did some fixes, now building 3.16.1.
+Okay, I'd read the python + pythontalk, but managed to miss the development environment section.
