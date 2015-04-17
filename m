@@ -1,17 +1,15 @@
-From: "jgeerds" <jgeerds@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Preview: Emacs enhancements
-Date: Fri, 17 Apr 2015 20:51:47 +0000
-Message-ID: <7431.c94072726@nixpkgs.nixlore.dev>
-In-Reply-To: <7431@nixpkgs.nixlore.dev>
-References: <7431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] canto-curses: 0.9.1 -> 0.9.3
+Date: Fri, 17 Apr 2015 21:21:11 +0000
+Message-ID: <7433.merged.1429305671@nixpkgs.nixlore.dev>
+In-Reply-To: <7433@nixpkgs.nixlore.dev>
+References: <7433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7431#issuecomment-94072726
-X-GitHub-Login: jgeerds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7433
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I can probably live with dropping unstable MELPA, though.
-
-I find MELPA unstable very useful because a lot of emacs packages don't have a _stable_ version. There are about 1400 packages without a declared version number, that's more than the half
+Merged into master as 5eb73dd736076532e3b028e38e90c107d0d6e103.
