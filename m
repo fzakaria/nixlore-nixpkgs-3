@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] canto-curses: 0.9.1 -> 0.9.3
-Date: Fri, 17 Apr 2015 21:21:11 +0000
-Message-ID: <7433.merged.1429305671@nixpkgs.nixlore.dev>
-In-Reply-To: <7433@nixpkgs.nixlore.dev>
-References: <7433@nixpkgs.nixlore.dev>
+Subject: Re: Port hoogleLocal to haskell-ng
+Date: Fri, 17 Apr 2015 21:21:48 +0000
+Message-ID: <7432.c94077992@nixpkgs.nixlore.dev>
+In-Reply-To: <7432@nixpkgs.nixlore.dev>
+References: <7432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7433
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7432#issuecomment-94077992
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5eb73dd736076532e3b028e38e90c107d0d6e103.
+There is work underway in https://github.com/NixOS/nixpkgs/pull/5908. Personally, I don't know much about Hoogle and can't say much about that topic, I'm afraid.
