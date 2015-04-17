@@ -1,15 +1,15 @@
 From: "auntieNeo" <auntieNeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Added Asterisk telephony server
-Date: Fri, 17 Apr 2015 03:48:52 +0000
-Message-ID: <7417.c93887460@nixpkgs.nixlore.dev>
-In-Reply-To: <7417@nixpkgs.nixlore.dev>
-References: <7417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Added afpfs-ng
+Date: Fri, 17 Apr 2015 04:17:00 +0000
+Message-ID: <7324.c93890112@nixpkgs.nixlore.dev>
+In-Reply-To: <7324@nixpkgs.nixlore.dev>
+References: <7324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7417#issuecomment-93887460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7324#issuecomment-93890112
 X-GitHub-Login: auntieNeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry about that. It should be good now.
+Why github and not a release tarball? There doesn't appear to be an 0.8.2 tarball, and the commit log says that commit 93d8711 is version 0.8.2, not 1a766be... I'm just curious.
