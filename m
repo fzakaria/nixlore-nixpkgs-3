@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RFC: Harden(ed) NixOS
-Date: Fri, 17 Apr 2015 17:40:56 +0000
-Message-ID: <7220.c94035812@nixpkgs.nixlore.dev>
-In-Reply-To: <7220@nixpkgs.nixlore.dev>
-References: <7220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Preview: Emacs enhancements
+Date: Fri, 17 Apr 2015 18:00:24 +0000
+Message-ID: <7431.c94040113@nixpkgs.nixlore.dev>
+In-Reply-To: <7431@nixpkgs.nixlore.dev>
+References: <7431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7220#issuecomment-94035812
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7431#issuecomment-94040113
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was also thinking that we could probably also pull off W^X at the filesystem level.
+Wow, this looks really nice!
