@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Forkk" <Forkk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild fails with "xsltproc: cannot execute binary file: Exec format error" after last upgrade
-Date: Fri, 17 Apr 2015 21:26:13 +0000
-Message-ID: <7339.c94078607@nixpkgs.nixlore.dev>
-In-Reply-To: <7339@nixpkgs.nixlore.dev>
-References: <7339@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plex: add support for managing plugins via Nix
+Date: Fri, 17 Apr 2015 21:29:03 +0000
+Message-ID: <7434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7339#issuecomment-94078607
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7434
+X-GitHub-Login: Forkk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-no idea ?
+Added support for managing Plex Media Server plugins via Nix. This is done via an "extraPlugins" configuration option which takes a list of paths to plugin bundles, which are then symlinked into Plex's plugin directory when the service is started.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7434
+base-commit: 066d6146fc4d84848095b2633d4a82330c271121
