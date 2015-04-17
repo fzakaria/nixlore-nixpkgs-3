@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] r-modules: update from CRAN state at 2015-04-16T11:23:00+0100
-Date: Fri, 17 Apr 2015 13:38:40 +0000
-Message-ID: <7411.closed.1429277920@nixpkgs.nixlore.dev>
-In-Reply-To: <7411@nixpkgs.nixlore.dev>
-References: <7411@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update pharo-vm to add missing PharoV40.sources
+Date: Fri, 17 Apr 2015 13:52:33 +0000
+Message-ID: <7428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7411
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7428
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7428
+base-commit: cc5f5f0fd30805aa793ce48cbd4bc5d3e1d9cbca
