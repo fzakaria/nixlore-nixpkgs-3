@@ -1,15 +1,19 @@
-From: "auntieNeo" <auntieNeo@users.noreply.github.com>
+From: "Forkk" <Forkk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Added afpfs-ng
-Date: Fri, 17 Apr 2015 04:17:00 +0000
-Message-ID: <7324.c93890112@nixpkgs.nixlore.dev>
-In-Reply-To: <7324@nixpkgs.nixlore.dev>
-References: <7324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Plex Media Server
+Date: Fri, 17 Apr 2015 05:05:53 +0000
+Message-ID: <7418.c93893797@nixpkgs.nixlore.dev>
+In-Reply-To: <7418@nixpkgs.nixlore.dev>
+References: <7418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7324#issuecomment-93890112
-X-GitHub-Login: auntieNeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7418#issuecomment-93893797
+X-GitHub-Login: Forkk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why github and not a release tarball? There doesn't appear to be an 0.8.2 tarball, and the commit log says that commit 93d8711 is version 0.8.2, not 1a766be... I'm just curious.
+Alright, I've fixed the issue.
+
+The `Resources` directory remains read-only. The database files are moved to `base_*` and replaced with symlinks to `/var/lib/plex/.skeleton/*`. On startup, the systemd service just throws them all into that folder and Plex doesn't crash due to read-only databases.
+
+At this point, I would consider this ready for merging.
