@@ -1,32 +1,15 @@
-From: "mschristiansen" <mschristiansen@users.noreply.github.com>
+From: "falsifian" <falsifian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Define Fay with Fay Packages
-Date: Fri, 17 Apr 2015 05:52:20 +0000
-Message-ID: <7422@nixpkgs.nixlore.dev>
+Subject: Re: OpenJDK 7 out of date (probably vulnerable), references a vulnerable version of cups
+Date: Fri, 17 Apr 2015 07:10:06 +0000
+Message-ID: <7407.c93926429@nixpkgs.nixlore.dev>
+In-Reply-To: <7407@nixpkgs.nixlore.dev>
+References: <7407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7422
-X-GitHub-Login: mschristiansen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7407#issuecomment-93926429
+X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've just started using Nixos and have an existing Yesod project using Fay and the Fay packages fay-base, fay-text, and fay-jquery.
-
-There are options to use the Fay compiler with commandline arguments `--fay-base` and `--include`, but this doesn't work well with auto compile infrastructure in Yesod.
-
-One solution would be to define a combined package similar to how hoogleLocal is defined. E.g.
-
-```
-fayWithPackages = pkgs.haskellPackages.fay.override {
-  packages = with pkgs.haskellngPackages; [
-    fay-base, fay-text, fay-jquery
-  ];
-};
-```
-
-Could possibly even be defined as `nixpkgs/development/compilers/fay` to keep using cabal2nix for the Fay library.
-
-There might be other options that I'm not aware of. Help would be much appreciated. @peti @ocharles
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/7422
+Are you sure you don't mean OracleJDK? OpenJDK is still at 7u65. (I don't know if the version numbers are the same between OracleJDK and OpenJDK, but the version hasn't been bumped since July 2014.)
