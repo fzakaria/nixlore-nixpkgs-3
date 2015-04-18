@@ -1,36 +1,50 @@
 From: "Tobias Geerinckx-Rice" <tobias.geerinckx.rice@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/58] dejagnu 1.5.1 -> 1.5.3
-Date: Sat, 18 Apr 2015 20:32:59 +0000
-Message-ID: <7451.patch.d384b9bb1591@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/58] reiserfsprogs 3.6.21 -> 3.6.24
+Date: Sat, 18 Apr 2015 20:33:00 +0000
+Message-ID: <7451.patch.086c909159d2@nixpkgs.nixlore.dev>
 In-Reply-To: <7451@nixpkgs.nixlore.dev>
 References: <7451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7451/commits/d384b9bb1591b91848a70b8bf36347da4f56c858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7451/commits/086c909159d27fa9514c6b0257451627b43c2a7d
 X-GitHub-Login: Balletie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/dejagnu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/filesystems/reiserfsprogs/default.nix | 14 +++++---------
+ 1 file changed, 5 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/dejagnu/default.nix b/pkgs/development/tools/misc/dejagnu/default.nix
-index 189df4b298ab..193e5eab627d 100644
---- a/pkgs/development/tools/misc/dejagnu/default.nix
-+++ b/pkgs/development/tools/misc/dejagnu/default.nix
-@@ -1,11 +1,11 @@
- { fetchurl, stdenv, expect, makeWrapper }:
+diff --git a/pkgs/tools/filesystems/reiserfsprogs/default.nix b/pkgs/tools/filesystems/reiserfsprogs/default.nix
+index 0c5ec063b1aa..899f94639518 100644
+--- a/pkgs/tools/filesystems/reiserfsprogs/default.nix
++++ b/pkgs/tools/filesystems/reiserfsprogs/default.nix
+@@ -1,22 +1,18 @@
+ { stdenv, fetchurl, libuuid }:
  
++let version = "3.6.24"; in
  stdenv.mkDerivation rec {
--  name = "dejagnu-1.5.1";
-+  name = "dejagnu-1.5.3";
+-  name = "reiserfsprogs-3.6.21";
++  name = "reiserfsprogs-${version}";
  
    src = fetchurl {
-     url = "mirror://gnu/dejagnu/${name}.tar.gz";
--    sha256 = "1lik8h4qi7x0mhsi8xmj91an1yb63rjbk6v4xrmzgiy5lk8lgrv0";
-+    sha256 = "069z3qrdv35cm2sbnfr5yjzplrqj9f61cchxis7j9mm19hv8x6q9";
+-    url = "http://ftp.be.debian.org/pub/linux/utils/fs/reiserfs/${name}.tar.bz2";
+-    sha256 = "19mqzhh6jsf2gh8zr5scqi9pyk1fwivrxncd11rqnp2148c58jam";
++    url = "https://www.kernel.org/pub/linux/kernel/people/jeffm/reiserfsprogs/v${version}/${name}.tar.xz";
++    sha256 = "0q07df9wxxih8714a3mdp61h5n347l7j2a0l351acs3xapzgwi3y";
    };
  
-   patches = [ ./wrapped-runtest-program-name.patch ];
+   buildInputs = [ libuuid ];
+ 
+-  postInstall =
+-    ''
+-      ln -s reiserfsck $out/sbin/fsck.reiserfs
+-      ln -s mkreiserfs $out/sbin/mkfs.reiserfs
+-    '';
+-
+   meta = {
++    inherit version;
+     homepage = http://www.namesys.com/;
+     description = "ReiserFS utilities";
+     license = stdenv.lib.licenses.gpl2;
