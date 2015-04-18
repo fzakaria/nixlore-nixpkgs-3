@@ -1,38 +1,32 @@
-From: "Nikolay Amiantov" <ab@fmap.me>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/58] haskellng.generic-builder: move jailbreak-cabal to postPatch
-Date: Sat, 18 Apr 2015 20:32:48 +0000
-Message-ID: <7451.patch.8a0019116ce2@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/58] haskell-ShellCheck build has been fixed upstream.
+Date: Sat, 18 Apr 2015 20:32:49 +0000
+Message-ID: <7451.patch.2e0fd72d1265@nixpkgs.nixlore.dev>
 In-Reply-To: <7451@nixpkgs.nixlore.dev>
 References: <7451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7451/commits/8a0019116ce26592760a7cfd63a3c3c8ab929bcc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7451/commits/2e0fd72d1265d8146854b938449121657d544e72
 X-GitHub-Login: Balletie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes https://github.com/NixOS/nixpkgs/pull/7208.
 ---
- pkgs/development/haskell-modules/generic-builder.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index baefedf5a74d..158940348190 100644
---- a/pkgs/development/haskell-modules/generic-builder.nix
-+++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -137,10 +137,12 @@ stdenv.mkDerivation ({
-   prePatch = optionalString (editedCabalFile != null) ''
-     echo "Replace Cabal file with edited version from ${newCabalFileUrl}."
-     cp ${newCabalFile} ${pname}.cabal
--  '' + optionalString jailbreak ''
-+  '' + prePatch;
-+
-+  postPatch = optionalString jailbreak ''
-     echo "Run jailbreak-cabal to lift version restrictions on build inputs."
-     ${jailbreak-cabal}/bin/jailbreak-cabal ${pname}.cabal
--  '' + prePatch;
-+  '' + postPatch;
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix
+index d4b9f8459a28..f0303c00490c 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix
+@@ -269,9 +269,6 @@ self: super: {
+   cmdlib = markBroken super.cmdlib;
+   laborantin-hs = dontDistribute super.laborantin-hs;
  
-   setupCompilerEnvironmentPhase = ''
-     runHook preSetupCompilerEnvironment
+-  # https://github.com/koalaman/shellcheck/issues/352
+-  ShellCheck = markBroken super.ShellCheck;
+-
+   # https://github.com/cartazio/arithmoi/issues/1
+   arithmoi = markBroken super.arithmoi;
+   constructible = dontDistribute super.constructible;
