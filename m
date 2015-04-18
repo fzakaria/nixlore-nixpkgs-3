@@ -1,15 +1,22 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] idris: fix building on GHC 7.8
-Date: Sat, 18 Apr 2015 18:45:24 +0000
-Message-ID: <7444.c94190729@nixpkgs.nixlore.dev>
-In-Reply-To: <7444@nixpkgs.nixlore.dev>
-References: <7444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix grub for "nodev" targets.
+Date: Sat, 18 Apr 2015 18:46:23 +0000
+Message-ID: <7443.c94190758@nixpkgs.nixlore.dev>
+In-Reply-To: <7443@nixpkgs.nixlore.dev>
+References: <7443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7444#issuecomment-94190729
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7443#issuecomment-94190758
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti , would you prefer to pull this by yourself with the next Hackage regeneration, or can I do this? If latter, am I right to use https://github.com/NixOS/cabal2nix/commit/0e784342dd980c08e238fb8bf412e77cec794cd0 commit (with my patch) instead of HEAD for regeneration?
+LGTM
+On Apr 18, 2015 11:19 AM, "lethalman" notifications@github.com wrote:
+
+> Thanks a lot for the quick response. Works for me. Is it ready to merge?
+> 
+> —
+> Reply to this email directly or view it on GitHub
+> https://github.com/NixOS/nixpkgs/pull/7443#issuecomment-94188875.
