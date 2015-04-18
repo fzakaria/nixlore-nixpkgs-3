@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "rdesfo" <rdesfo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] command-line-tools: Update broken URL and packages
-Date: Sat, 18 Apr 2015 20:56:43 +0000
-Message-ID: <7452.closed.1429390603@nixpkgs.nixlore.dev>
-In-Reply-To: <7452@nixpkgs.nixlore.dev>
-References: <7452@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] updated haskell-lens and haskell-kan-extensions
+Date: Sat, 18 Apr 2015 21:11:58 +0000
+Message-ID: <7453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7452
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7453
+X-GitHub-Login: rdesfo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7453
+base-commit: 165456bba21636f04056e6db69e1a6df713018d5
