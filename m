@@ -1,53 +1,36 @@
-From: "Spencer Whitt" <sw@swhitt.me>
+From: "Tobias Geerinckx-Rice" <tobias.geerinckx.rice@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/58] pil, pillow: Patch out Darwin impurities
-Date: Sat, 18 Apr 2015 20:32:58 +0000
-Message-ID: <7451.patch.26c837786948@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/58] dejagnu 1.5.1 -> 1.5.3
+Date: Sat, 18 Apr 2015 20:32:59 +0000
+Message-ID: <7451.patch.d384b9bb1591@nixpkgs.nixlore.dev>
 In-Reply-To: <7451@nixpkgs.nixlore.dev>
 References: <7451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7451/commits/26c83778694872086001c2350c943418ee7068f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7451/commits/d384b9bb1591b91848a70b8bf36347da4f56c858
 X-GitHub-Login: Balletie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ pkgs/development/tools/misc/dejagnu/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 525df740e24e..94411bbf3aad 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8156,6 +8156,12 @@ let
-           -e 's|^FREETYPE_ROOT =.*$|FREETYPE_ROOT = libinclude("${pkgs.freetype}")|g ;
-               s|^JPEG_ROOT =.*$|JPEG_ROOT = libinclude("${pkgs.libjpeg}")|g ;
-               s|^ZLIB_ROOT =.*$|ZLIB_ROOT = libinclude("${pkgs.zlib}")|g ;'
-+    ''
-+    # Remove impurities
-+    + stdenv.lib.optionalString stdenv.isDarwin ''
-+      substituteInPlace setup.py \
-+        --replace '"/Library/Frameworks",' "" \
-+        --replace '"/System/Library/Frameworks"' ""
-     '';
+diff --git a/pkgs/development/tools/misc/dejagnu/default.nix b/pkgs/development/tools/misc/dejagnu/default.nix
+index 189df4b298ab..193e5eab627d 100644
+--- a/pkgs/development/tools/misc/dejagnu/default.nix
++++ b/pkgs/development/tools/misc/dejagnu/default.nix
+@@ -1,11 +1,11 @@
+ { fetchurl, stdenv, expect, makeWrapper }:
  
-     checkPhase = "${python}/bin/${python.executable} selftest.py";
-@@ -8197,10 +8203,16 @@ let
-               s|^LCMS_ROOT =.*$|LCMS_ROOT = _lib_include("${pkgs.libwebp}")|g ;
-               s|^TIFF_ROOT =.*$|TIFF_ROOT = _lib_include("${pkgs.libtiff}")|g ;
-               s|^TCL_ROOT=.*$|TCL_ROOT = _lib_include("${pkgs.tcl}")|g ;'
-+    ''
-+    # Remove impurities
-+    + stdenv.lib.optionalString stdenv.isDarwin ''
-+      substituteInPlace setup.py \
-+        --replace '"/Library/Frameworks",' "" \
-+        --replace '"/System/Library/Frameworks"' ""
-     '';
+ stdenv.mkDerivation rec {
+-  name = "dejagnu-1.5.1";
++  name = "dejagnu-1.5.3";
  
-     meta = {
--      homepage = http://python-imaging.github.com/Pillow;
-+      homepage = "https://python-pillow.github.io/";
+   src = fetchurl {
+     url = "mirror://gnu/dejagnu/${name}.tar.gz";
+-    sha256 = "1lik8h4qi7x0mhsi8xmj91an1yb63rjbk6v4xrmzgiy5lk8lgrv0";
++    sha256 = "069z3qrdv35cm2sbnfr5yjzplrqj9f61cchxis7j9mm19hv8x6q9";
+   };
  
-       description = "Fork of The Python Imaging Library (PIL)";
- 
+   patches = [ ./wrapped-runtest-program-name.patch ];
