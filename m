@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Giving the loopback network interface an alias IP in configuration.nix seems tricky
-Date: Sat, 18 Apr 2015 02:06:04 +0000
-Message-ID: <7227.c94114449@nixpkgs.nixlore.dev>
-In-Reply-To: <7227@nixpkgs.nixlore.dev>
-References: <7227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Bundlerenv fixes
+Date: Sat, 18 Apr 2015 03:13:03 +0000
+Message-ID: <7404.c94121483@nixpkgs.nixlore.dev>
+In-Reply-To: <7404@nixpkgs.nixlore.dev>
+References: <7404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7227#issuecomment-94114449
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7404#issuecomment-94121483
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wkennington
+It looks like the failure in `chefdk` that breaks travis already exists in master, so I'm going to merge this.
