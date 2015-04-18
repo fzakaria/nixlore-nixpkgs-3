@@ -1,43 +1,44 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 51/58] haskell-control-monad-free: use pre 0.6 version on older compilers
-Date: Sat, 18 Apr 2015 20:33:22 +0000
-Message-ID: <7451.patch.4fa1e9ed062d@nixpkgs.nixlore.dev>
+Subject: [PATCH 52/58] haskell-configuration-ghc-7.10.x: clean-up
+Date: Sat, 18 Apr 2015 20:33:23 +0000
+Message-ID: <7451.patch.2ab6620d88d8@nixpkgs.nixlore.dev>
 In-Reply-To: <7451@nixpkgs.nixlore.dev>
 References: <7451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7451/commits/4fa1e9ed062dfd863053c9e64d5313533634629c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7451/commits/2ab6620d88d8eb2bbca93260778f9ed5f1760212
 X-GitHub-Login: Balletie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-ghc-7.4.x.nix | 3 +++
- pkgs/development/haskell-modules/configuration-ghc-7.6.x.nix | 3 +++
- 2 files changed, 6 insertions(+)
+ .../haskell-modules/configuration-ghc-7.10.x.nix  | 15 ++-------------
+ 1 file changed, 2 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-7.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-7.4.x.nix
-index 32a12c29e0f0..a0eb2724074c 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-7.4.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-7.4.x.nix
-@@ -64,4 +64,7 @@ self: super: {
-   # Choose appropriate flags for our version of 'bytestring'.
-   bytestring-builder = disableCabalFlag super.bytestring-builder "bytestring_has_builder";
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix
+index c2889555e536..e73e7e7d7433 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix
+@@ -126,19 +126,8 @@ self: super: {
+   # Test suite fails in "/tokens_bytestring_unicode.g.bin".
+   alex = dontCheck super.alex;
  
-+  # Newer versions require a more recent compiler.
-+  control-monad-free = super.control-monad-free_0_5_3;
-+
- }
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-7.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-7.6.x.nix
-index 52a6fd446892..d23bc99810a3 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-7.6.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-7.6.x.nix
-@@ -71,4 +71,7 @@ self: super: {
-   # The compat library is empty in the presence of mtl 2.2.x.
-   mtl-compat = dontHaddock super.mtl-compat;
+-  # TODO: should eventually update the versions in hackage-packages.nix
+-  haddock-library = overrideCabal super.haddock-library (drv: {
+-    version = "1.2.0";
+-    sha256 = "0kf8qihkxv86phaznb3liq6qhjs53g3iq0zkvz5wkvliqas4ha56";
+-  });
+-  haddock-api = overrideCabal super.haddock-api (drv: {
+-    version = "2.16.0";
+-    sha256 = "0hk42w6fbr6xp8xcpjv00bhi9r75iig5kp34vxbxdd7k5fqxr1hj";
+-  });
+-  haddock = overrideCabal super.haddock (drv: {
+-    version = "2.16.0";
+-    sha256 = "1afb96w1vv3gmvha2f1h3p8zywpdk8dfk6bgnsa307ydzsmsc3qa";
+-  });
++  # TODO: update generation code in cabal2nix
++  haddock-library = self.haddock-library_1_2_0;
  
-+  # Newer versions require a more recent compiler.
-+  control-monad-free = super.control-monad-free_0_5_3;
-+
- }
+   # Upstream was notified about the over-specified constraint on 'base'
+   # but refused to do anything about it because he "doesn't want to
