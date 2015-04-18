@@ -1,17 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Mpd
-Date: Sat, 18 Apr 2015 13:45:14 +0000
-Message-ID: <7430.c94165745@nixpkgs.nixlore.dev>
-In-Reply-To: <7430@nixpkgs.nixlore.dev>
-References: <7430@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] idris: fix building on GHC 7.8
+Date: Sat, 18 Apr 2015 13:49:40 +0000
+Message-ID: <7444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7430#issuecomment-94165745
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7444
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I thought it was confusing that there were defaults on package arguments and in callPackage, and that not all the options were available through 'config.mpd'.
+Requires https://github.com/NixOS/cabal2nix/pull/165
 
-It is more noise, but the default arg function could be generalised so that its not package specific. Part of it is I am interested in using the config argument to nixpkgs more, which I don't see documented.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7444
+base-commit: ec10a5a67540ecd123fcffa23eaf6774b6507c88
