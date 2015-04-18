@@ -1,30 +1,38 @@
-From: "Peter Simons" <simons@cryp.to>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/58] haskell-zlib: fix build by disabling the test suite
-Date: Sat, 18 Apr 2015 20:32:47 +0000
-Message-ID: <7451.patch.e504257894b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/58] haskellng.generic-builder: move jailbreak-cabal to postPatch
+Date: Sat, 18 Apr 2015 20:32:48 +0000
+Message-ID: <7451.patch.8a0019116ce2@nixpkgs.nixlore.dev>
 In-Reply-To: <7451@nixpkgs.nixlore.dev>
 References: <7451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7451/commits/e504257894b543de219430f3137175dc448200fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7451/commits/8a0019116ce26592760a7cfd63a3c3c8ab929bcc
 X-GitHub-Login: Balletie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Closes https://github.com/NixOS/nixpkgs/pull/7208.
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/haskell-modules/generic-builder.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 6a1779dfe354..cb908dbb9627 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -794,4 +794,7 @@ self: super: {
-     license = pkgs.stdenv.lib.licenses.bsd3;
-   };
- 
-+  # Test suite won't compile against tasty 0.10.x.
-+  zlib_0_6_0_0 = dontCheck super.zlib_0_6_0_0;
+diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+index baefedf5a74d..158940348190 100644
+--- a/pkgs/development/haskell-modules/generic-builder.nix
++++ b/pkgs/development/haskell-modules/generic-builder.nix
+@@ -137,10 +137,12 @@ stdenv.mkDerivation ({
+   prePatch = optionalString (editedCabalFile != null) ''
+     echo "Replace Cabal file with edited version from ${newCabalFileUrl}."
+     cp ${newCabalFile} ${pname}.cabal
+-  '' + optionalString jailbreak ''
++  '' + prePatch;
 +
- }
++  postPatch = optionalString jailbreak ''
+     echo "Run jailbreak-cabal to lift version restrictions on build inputs."
+     ${jailbreak-cabal}/bin/jailbreak-cabal ${pname}.cabal
+-  '' + prePatch;
++  '' + postPatch;
+ 
+   setupCompilerEnvironmentPhase = ''
+     runHook preSetupCompilerEnvironment
