@@ -1,15 +1,17 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix grub for "nodev" targets.
-Date: Sat, 18 Apr 2015 18:19:53 +0000
-Message-ID: <7443.c94188875@nixpkgs.nixlore.dev>
-In-Reply-To: <7443@nixpkgs.nixlore.dev>
-References: <7443@nixpkgs.nixlore.dev>
+Subject: Re: Find a better pattern for using Nixpkgs config
+Date: Sat, 18 Apr 2015 18:23:47 +0000
+Message-ID: <7446.c94189419@nixpkgs.nixlore.dev>
+In-Reply-To: <7446@nixpkgs.nixlore.dev>
+References: <7446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7443#issuecomment-94188875
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7446#issuecomment-94189419
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot for the quick response. Works for me. Is it ready to merge?
+I came from Gentoo, and NixOS seems to be better in everyway except this one (but atleast we don't have package block hell).
+
+It sounds like the issue of options and dependencies would imply that options that are applied should be passthrough attributes.
