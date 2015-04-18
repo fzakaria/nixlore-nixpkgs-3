@@ -1,77 +1,33 @@
-From: "codyopel" <codyopel@gmail.com>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/58] pamixer: remove unzip dependency
-Date: Sat, 18 Apr 2015 20:33:11 +0000
-Message-ID: <7451.patch.ed625da0d9c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/58] haskell-annotated-wl-pprint was fixed upstream.
+Date: Sat, 18 Apr 2015 20:33:12 +0000
+Message-ID: <7451.patch.1e47e8415539@nixpkgs.nixlore.dev>
 In-Reply-To: <7451@nixpkgs.nixlore.dev>
 References: <7451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7451/commits/ed625da0d9c9d6c11fd9067189ccb9d0ad066775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7451/commits/1e47e8415539ee9f125b031361bf4a3e5f90a04c
 X-GitHub-Login: Balletie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/pamixer/default.nix | 35 ++++++++++-----------
- 1 file changed, 17 insertions(+), 18 deletions(-)
+ pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/pkgs/applications/audio/pamixer/default.nix b/pkgs/applications/audio/pamixer/default.nix
-index c25e0518f43c..d665b83340cf 100644
---- a/pkgs/applications/audio/pamixer/default.nix
-+++ b/pkgs/applications/audio/pamixer/default.nix
-@@ -1,19 +1,16 @@
--{ stdenv, fetchurl, unzip, pulseaudio, boost }:
--
--let
--  tag = "1.2.1";
--in
-+{ stdenv, fetchurl, boost, pulseaudio }:
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix
+index 17e1ceb724de..6dc578213834 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix
+@@ -154,10 +154,6 @@ self: super: {
+   unix-time = dontCheck super.unix-time;
  
- stdenv.mkDerivation rec {
- 
--  name = "pamixer-${tag}";
-+  name = "pamixer-${version}";
-+  version = "1.2.1";
- 
-   src = fetchurl {
--    url = "https://github.com/cdemoulins/pamixer/archive/1.2.1.zip";
--    sha256 = "2e66bb9810c853ae2d020d5e6eeb2b68cd43c6434b2298ccc423d9810f0cbd6a";
-+    url = "https://github.com/cdemoulins/pamixer/archive/${version}.tar.gz";
-+    sha256 = "1ad6b46hh02hs1978pgihrm2bnq4z2v0imrfm3wy74xdkr6xjxy4";
-   };
- 
--  buildInputs = [ unzip pulseaudio boost ];
-+  buildInputs = [ boost pulseaudio ];
- 
-   installPhase = ''
-     mkdir -p $out/bin
-@@ -21,17 +18,19 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = with stdenv.lib; {
--    description = "Like amixer but for pulseaudio";
--    longDescription = "Features:
--      - Get the current volume of the default sink, the default source or a selected one by his id
--      - Set the volume for the default sink, the default source or any other device
--      - List the sinks
--      - List the sources
--      - Increase / Decrease the volume for a device
--      - Mute or unmute a device";
-+    description = "Pulseaudio command line mixer";
-+    longDescription = ''
-+      Features:
-+        - Get the current volume of the default sink, the default source or a selected one by his id
-+        - Set the volume for the default sink, the default source or any other device
-+        - List the sinks
-+        - List the sources
-+        - Increase / Decrease the volume for a device
-+        - Mute or unmute a device
-+    '';
-     homepage = https://github.com/cdemoulins/pamixer;
-     license = licenses.gpl3;
-+    maintainers = with maintainers; [ _1126 ];
-     platforms = platforms.linux;
--    maintainers = [ maintainers._1126 ];
-   };
- }
+   # Until the changes have been pushed to Hackage
+-  annotated-wl-pprint = appendPatch super.annotated-wl-pprint (pkgs.fetchpatch {
+-    url = "https://patch-diff.githubusercontent.com/raw/david-christiansen/annotated-wl-pprint/pull/2.patch";
+-    sha256 = "0n0fbq3vd7b9kfmhg089q0dy40vawq4q88il3zc9ybivhi62nwv4";
+-  });
+   ghc-events = appendPatch super.ghc-events (pkgs.fetchpatch {
+     url = "https://patch-diff.githubusercontent.com/raw/haskell/ghc-events/pull/8.patch";
+     sha256 = "1k881jrvzfvs761jgfhf5nsbmbc33c9333l4s0f5088p46ff2n1l";
