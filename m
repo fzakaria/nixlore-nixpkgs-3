@@ -1,42 +1,65 @@
-From: "Nikolay Amiantov" <ab@fmap.me>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/58] idris: fix building on GHC 7.8
-Date: Sat, 18 Apr 2015 20:32:54 +0000
-Message-ID: <7451.patch.ce1968c3e2b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/58] gdal: just disable python support instead of marking gdal broken wholesale
+Date: Sat, 18 Apr 2015 20:32:55 +0000
+Message-ID: <7451.patch.bf98cf771621@nixpkgs.nixlore.dev>
 In-Reply-To: <7451@nixpkgs.nixlore.dev>
 References: <7451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7451/commits/ce1968c3e2b8b369e2ffdcc8d895d86a23727189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7451/commits/bf98cf7716210e2c7856d8cc4df8e60514d4634b
 X-GitHub-Login: Balletie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-ghc-7.8.x.nix            | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/gdal/default.nix | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-7.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-7.8.x.nix
-index 2511d163332e..17e881946848 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-7.8.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-7.8.x.nix
-@@ -48,15 +48,16 @@ self: super: {
-   # haddock-api 2.16 requires ghc>=7.10
-   haddock-api = super.haddock-api_2_15_0_2;
+diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
+index f6a49d61f6d9..dda49376fe16 100644
+--- a/pkgs/development/libraries/gdal/default.nix
++++ b/pkgs/development/libraries/gdal/default.nix
+@@ -1,6 +1,9 @@
+ { stdenv, fetchurl, composableDerivation, unzip, libjpeg, libtiff, zlib
+-, postgresql, mysql, libgeotiff, python, pythonPackages, proj, geos, openssl
+-, libpng }:
++, postgresql, mysql, libgeotiff, proj, geos, openssl
++, libpng
++# disabling python for now
++# , python, pythonPackages
++}:
  
--  # Idris requires mtl 2.2.x.
-+  # Idris needs special version of some libraries
-   idris = overrideCabal (super.idris.overrideScope (self: super: {
-     mkDerivation = drv: super.mkDerivation (drv // { doCheck = false; });
--    blaze-markup = self.blaze-markup_0_6_2_0;
-+    annotated-wl-pprint = self.annotated-wl-pprint_0_5_3;
-     blaze-html = self.blaze-html_0_7_0_3;
-+    blaze-markup = self.blaze-markup_0_6_2_0;
-     haskeline = self.haskeline_0_7_2_1;
-     lens = self.lens_4_7_0_1;
-     mtl = self.mtl_2_2_1;
--    transformers = super.transformers_0_4_3_0;
-+    transformers = self.transformers_0_4_3_0;
-     transformers-compat = disableCabalFlag super.transformers-compat "three";
-   })) (drv: {
-     patchPhase = "find . -name '*.hs' -exec sed -i -s 's|-Werror||' {} +";
+ composableDerivation.composableDerivation {} (fixed: rec {
+   version = "1.11.2";
+@@ -11,7 +14,9 @@ composableDerivation.composableDerivation {} (fixed: rec {
+     sha256 = "66bc8192d24e314a66ed69285186d46e6999beb44fc97eeb9c76d82a117c0845";
+   };
+ 
+-  buildInputs = [ unzip libjpeg libtiff libpng python pythonPackages.numpy proj openssl ];
++  buildInputs = [ unzip libjpeg libtiff libpng proj openssl ]
++    # ++ [ python pythonPackages.numpy ]
++  ;
+ 
+   # Don't use optimization for gcc >= 4.3. That's said to be causing segfaults.
+   # Unset CC and CXX as they confuse libtool.
+@@ -26,9 +31,11 @@ composableDerivation.composableDerivation {} (fixed: rec {
+     "--with-pg=${postgresql}/bin/pg_config"
+     "--with-mysql=${mysql.lib}/bin/mysql_config"
+     "--with-geotiff=${libgeotiff}"
+-    "--with-python"               # optional
+     "--with-static-proj4=${proj}" # optional
+     "--with-geos=${geos}/bin/geos-config"# optional
++    # Enabling built-in python bindings causes
++    # http://hydra.nixos.org/build/21344907/nixlog/1/raw - disable for now
++    #"--with-python"               # optional
+   ];
+ 
+   meta = {
+@@ -37,6 +44,5 @@ composableDerivation.composableDerivation {} (fixed: rec {
+     license = stdenv.lib.licenses.mit;
+     maintainers = [ stdenv.lib.maintainers.marcweber ];
+     platforms = stdenv.lib.platforms.linux;
+-    broken = true; # http://hydra.nixos.org/build/21344907/nixlog/1/raw
+   };
+ })
