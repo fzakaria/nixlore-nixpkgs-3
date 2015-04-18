@@ -1,39 +1,50 @@
-From: "Tuomas Tynkkynen" <tuomas.tynkkynen@iki.fi>
+From: =?utf-8?q?Cillian_de_R=C3=B3iste?= <cillian.deroiste@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/58] ddclient: Fix incorrectly capitalized systemd unit key
-Date: Sat, 18 Apr 2015 20:33:14 +0000
-Message-ID: <7451.patch.e65bba37cbad@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/58] qtractor: add LV2 plugin support and upgrade 0.6.5 -> 0.6.6
+Date: Sat, 18 Apr 2015 20:33:15 +0000
+Message-ID: <7451.patch.b689b9e4b653@nixpkgs.nixlore.dev>
 In-Reply-To: <7451@nixpkgs.nixlore.dev>
 References: <7451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7451/commits/e65bba37cbad76e7ac2942fb1bb2cb6735104b95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7451/commits/b689b9e4b6532ebd40b6aa3ac8ca6dcddf8f464b
 X-GitHub-Login: Balletie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This avoids the following warning:
-
-Apr 19 10:53:48 xen systemd[1]: [/nix/store/...-unit-ddclient.service/ddclient.service:19] Unknown lvalue 'type' in section 'Service'
-
-As `Type=simple` is the default in systemd, the assignment to the
-service type can be simply dropped.
+fixes 7384
 ---
- nixos/modules/services/networking/ddclient.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/audio/qtractor/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/services/networking/ddclient.nix b/nixos/modules/services/networking/ddclient.nix
-index f01deb6ee7c8..92f6396b3588 100644
---- a/nixos/modules/services/networking/ddclient.nix
-+++ b/nixos/modules/services/networking/ddclient.nix
-@@ -127,8 +127,8 @@ in
-       wantedBy = [ "multi-user.target" ];
-       after = [ "network.target" ];
-       serviceConfig = {
--        # This may change back to forking if too many problems occur:
--        type = "simple";
-+        # Uncomment this if too many problems occur:
-+        # Type = "forking";
-         User = ddclientUser;
-         Group = "nogroup"; #TODO get this to work
-         PermissionsStartOnly = "true";
+diff --git a/pkgs/applications/audio/qtractor/default.nix b/pkgs/applications/audio/qtractor/default.nix
+index 0ae0c1ef3c8e..763501a74654 100644
+--- a/pkgs/applications/audio/qtractor/default.nix
++++ b/pkgs/applications/audio/qtractor/default.nix
+@@ -1,20 +1,22 @@
+ { alsaLib, autoconf, automake, dssi, fetchurl, gtk, jack2
+ , ladspaH, ladspaPlugins, liblo, libmad, libsamplerate, libsndfile
+-, libtool, libvorbis, pkgconfig, qt4, rubberband, stdenv }:
++, libtool, libvorbis, lilv, lv2, pkgconfig, qt4, rubberband, serd
++, sord, sratom, stdenv, suil }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.6.5";
++  version = "0.6.6";
+   name = "qtractor-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/qtractor/${name}.tar.gz";
+-    sha256 = "0znhm0p9azknmhga6m0qp01qaiahlnfzxya1jf9r05jn9hx5lzf0";
++    sha256 = "1n70hs4bx4hq3cp2p35jq5vlcans4fk2c35w72244vlqlajx05c0";
+   };
+ 
+   buildInputs =
+     [ alsaLib autoconf automake dssi gtk jack2 ladspaH
+       ladspaPlugins liblo libmad libsamplerate libsndfile libtool
+-      libvorbis pkgconfig qt4 rubberband
++      libvorbis lilv lv2 pkgconfig qt4 rubberband serd sord sratom
++      suil
+     ];
+ 
+   meta = with stdenv.lib; {
