@@ -1,36 +1,43 @@
-From: "codyopel" <codyopel@gmail.com>
+From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/58] fdk-aac: 0.1.3 -> 0.1.4
-Date: Sat, 18 Apr 2015 20:33:08 +0000
-Message-ID: <7451.patch.0c6561669630@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/58] hiredis: 0.12.1 -> 0.13.0
+Date: Sat, 18 Apr 2015 20:33:09 +0000
+Message-ID: <7451.patch.ab2bbe4258f9@nixpkgs.nixlore.dev>
 In-Reply-To: <7451@nixpkgs.nixlore.dev>
 References: <7451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7451/commits/0c65616696301515de4dc7c0c0f3a13fd204c732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7451/commits/ab2bbe4258f9ebdfccfef2253b31af31ca81e758
 X-GitHub-Login: Balletie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/fdk-aac/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/hiredis/default.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/fdk-aac/default.nix b/pkgs/development/libraries/fdk-aac/default.nix
-index 2b0b027bda5d..12c21693a799 100644
---- a/pkgs/development/libraries/fdk-aac/default.nix
-+++ b/pkgs/development/libraries/fdk-aac/default.nix
-@@ -5,11 +5,11 @@
- with stdenv.lib;
- stdenv.mkDerivation rec {
-   name = "fdk-aac-${version}";
--  version = "0.1.3";
-+  version = "0.1.4";
+diff --git a/pkgs/development/libraries/hiredis/default.nix b/pkgs/development/libraries/hiredis/default.nix
+index fc4b2b47959f..e8a91f5ef30e 100644
+--- a/pkgs/development/libraries/hiredis/default.nix
++++ b/pkgs/development/libraries/hiredis/default.nix
+@@ -1,13 +1,14 @@
+-{ stdenv, fetchgit }:
++{ stdenv, fetchFromGitHub }:
  
-   src = fetchurl {
-     url = "mirror://sourceforge/opencore-amr/fdk-aac/${name}.tar.gz";
--    sha256 = "138c1l6c571289czihk0vlcfbla7qlac2jd5yyps5dyg08l8gjx9";
-+    sha256 = "1aqmzxri23q83wfmwbbashs27mq1mapvfirz5r9i7jkphrwgw42r";
+ stdenv.mkDerivation rec {
+   name = "hiredis-${version}";
+-  version = "0.12.1";
++  version = "0.13.0";
+ 
+-  src = fetchgit {
+-    url = "git://github.com/redis/hiredis";
+-    rev = "37c06facda57af9bad68f50c18edfa22d6ef76f7";
+-    sha256 = "1z1rzhh1659g8i5bl78k1i1imlz2prwirhzbkn6j7hvq4mxbf2yz";
++  src = fetchFromGitHub {
++    owner = "redis";
++    repo = "hiredis";
++    rev = "v${version}";
++    sha256 = "195ih8jprw0q253nvhnmfv9dsm8pss6pdf4x3c88q4mfsyw8pg76";
    };
  
-   configureFlags = [ ]
+   PREFIX = "\${out}";
