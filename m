@@ -1,15 +1,18 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "Havvy" <Havvy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: Update versions
-Date: Sat, 18 Apr 2015 00:41:27 +0000
-Message-ID: <7402.c94106593@nixpkgs.nixlore.dev>
-In-Reply-To: <7402@nixpkgs.nixlore.dev>
-References: <7402@nixpkgs.nixlore.dev>
+Subject: Update rustc-beta package to 1.0.0-beta2
+Date: Sat, 18 Apr 2015 01:05:40 +0000
+Message-ID: <7438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7402#issuecomment-94106593
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7438
+X-GitHub-Login: Havvy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, takes a bit longer, need to work around https://crbug.com/462153 first :unamused:
+I would do this myself, but I don't know if I need to change the snapshots.
+
+http://www.rust-lang.org/install.html
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/7438
