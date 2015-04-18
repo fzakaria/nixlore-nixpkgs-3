@@ -1,31 +1,23 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/58] Switch haskellngPackages from GHC 7.8.4 to 7.10.1.
-Date: Sat, 18 Apr 2015 20:32:38 +0000
-Message-ID: <7451.patch.8ca93dc20e9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/58] hackage-packages.nix: re-generate from Hackage state https://github.com/commercialhaskell/all-cabal-files/commit/81d069379a0131fa48cef69046e18cfdcb07c7ef
+Date: Sat, 18 Apr 2015 20:32:39 +0000
+Message-ID: <7451.patch.e6863665bed1@nixpkgs.nixlore.dev>
 In-Reply-To: <7451@nixpkgs.nixlore.dev>
 References: <7451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7451/commits/8ca93dc20e9d33433b6f2f9a1cd665bfc326ba21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7451/commits/e6863665bed1f6e3f605291d5fef38e0a195b18d
 X-GitHub-Login: Balletie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../haskell-modules/hackage-packages.nix      | 2313 ++++++++++++-----
+ 1 file changed, 1634 insertions(+), 679 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9fc6c2805409..059941bd4055 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3726,7 +3726,7 @@ let
-   haskellPackages = haskellPackages_ghc784;
- 
-   haskell-ng = callPackage ./haskell-ng.nix { };
--  haskellngPackages = haskell-ng.packages.ghc784.override {
-+  haskellngPackages = haskell-ng.packages.ghc7101.override {
-     overrides = config.haskellPackageOverrides or (self: super: {});
-     provideOldAttributeNames = config.provideOldHaskellAttributeNames or false;
-   };
+[nixlore: this patch is 406955 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/e6863665bed1f6e3f605291d5fef38e0a195b18d.patch
