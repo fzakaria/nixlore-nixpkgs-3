@@ -1,15 +1,15 @@
-From: "MP2E" <MP2E@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Simplify PHP builds and default to 5.6
-Date: Sat, 18 Apr 2015 10:53:58 +0000
-Message-ID: <6814.closed.1429354438@nixpkgs.nixlore.dev>
-In-Reply-To: <6814@nixpkgs.nixlore.dev>
-References: <6814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos: some improvements for dnscrypt-proxy
+Date: Sat, 18 Apr 2015 20:51:23 +0000
+Message-ID: <6702.c94199842@nixpkgs.nixlore.dev>
+In-Reply-To: <6702@nixpkgs.nixlore.dev>
+References: <6702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6814
-X-GitHub-Login: MP2E
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6702#issuecomment-94199842
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I've used these changes for a long time without problems, I believe they should be merged at some point.
