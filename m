@@ -1,61 +1,77 @@
-From: "William A. Kennington III" <william@wkennington.com>
+From: "codyopel" <codyopel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/58] ntfs-3g: 2014.2.15 -> 2015.3.14
-Date: Sat, 18 Apr 2015 20:33:10 +0000
-Message-ID: <7451.patch.dbe75bc0cb1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/58] pamixer: remove unzip dependency
+Date: Sat, 18 Apr 2015 20:33:11 +0000
+Message-ID: <7451.patch.ed625da0d9c9@nixpkgs.nixlore.dev>
 In-Reply-To: <7451@nixpkgs.nixlore.dev>
 References: <7451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7451/commits/dbe75bc0cb1b5540609ca493a79bda243c9fa2aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7451/commits/ed625da0d9c9d6c11fd9067189ccb9d0ad066775
 X-GitHub-Login: Balletie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/filesystems/ntfs-3g/default.nix | 19 +++++++++++--------
- 1 file changed, 11 insertions(+), 8 deletions(-)
+ pkgs/applications/audio/pamixer/default.nix | 35 ++++++++++-----------
+ 1 file changed, 17 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/tools/filesystems/ntfs-3g/default.nix b/pkgs/tools/filesystems/ntfs-3g/default.nix
-index 718e941ec648..f10e05ac4861 100644
---- a/pkgs/tools/filesystems/ntfs-3g/default.nix
-+++ b/pkgs/tools/filesystems/ntfs-3g/default.nix
-@@ -3,15 +3,15 @@
+diff --git a/pkgs/applications/audio/pamixer/default.nix b/pkgs/applications/audio/pamixer/default.nix
+index c25e0518f43c..d665b83340cf 100644
+--- a/pkgs/applications/audio/pamixer/default.nix
++++ b/pkgs/applications/audio/pamixer/default.nix
+@@ -1,19 +1,16 @@
+-{ stdenv, fetchurl, unzip, pulseaudio, boost }:
+-
+-let
+-  tag = "1.2.1";
+-in
++{ stdenv, fetchurl, boost, pulseaudio }:
  
  stdenv.mkDerivation rec {
-   pname = "ntfs-3g";
--  version = "2014.2.15";
-+  version = "2015.3.14";
-   name = "${pname}-${version}";
  
--  buildInputs = [libuuid] ++ stdenv.lib.optionals crypto [gnutls libgcrypt];
-+  buildInputs = [ libuuid ] ++ stdenv.lib.optionals crypto [ gnutls libgcrypt ];
-   nativeBuildInputs = stdenv.lib.optional crypto pkgconfig;
+-  name = "pamixer-${tag}";
++  name = "pamixer-${version}";
++  version = "1.2.1";
  
    src = fetchurl {
-     url = "http://tuxera.com/opensource/ntfs-3g_ntfsprogs-${version}.tgz";
--    sha256 = "0mjv98m2j0kdzkjiqd2ra1akhb8milx8nwcx7hd26jxi1i09jc2c";
-+    sha256 = "1wiqcmy07y02k3iqq56cscnhg5syisbjj9mxfaid85l3bl0rdycp";
+-    url = "https://github.com/cdemoulins/pamixer/archive/1.2.1.zip";
+-    sha256 = "2e66bb9810c853ae2d020d5e6eeb2b68cd43c6434b2298ccc423d9810f0cbd6a";
++    url = "https://github.com/cdemoulins/pamixer/archive/${version}.tar.gz";
++    sha256 = "1ad6b46hh02hs1978pgihrm2bnq4z2v0imrfm3wy74xdkr6xjxy4";
    };
  
-   patchPhase = ''
-@@ -22,11 +22,14 @@ stdenv.mkDerivation rec {
-       --replace /bin/umount ${utillinux}/bin/umount
+-  buildInputs = [ unzip pulseaudio boost ];
++  buildInputs = [ boost pulseaudio ];
+ 
+   installPhase = ''
+     mkdir -p $out/bin
+@@ -21,17 +18,19 @@ stdenv.mkDerivation rec {
    '';
  
--  configureFlags =
--    ''
--      --disable-ldconfig --exec-prefix=''${prefix} --enable-mount-helper
--      --enable-posix-acls --enable-xattr-mappings --${if crypto then "enable" else "disable"}-crypto
--    '';
-+  configureFlags = [
-+    "--disable-ldconfig"
-+    "--exec-prefix=\${prefix}"
-+    "--enable-mount-helper"
-+    "--enable-posix-acls"
-+    "--enable-xattr-mappings"
-+    "--${if crypto then "enable" else "disable"}-crypto"
-+  ];
- 
-   postInstall =
-     ''
+   meta = with stdenv.lib; {
+-    description = "Like amixer but for pulseaudio";
+-    longDescription = "Features:
+-      - Get the current volume of the default sink, the default source or a selected one by his id
+-      - Set the volume for the default sink, the default source or any other device
+-      - List the sinks
+-      - List the sources
+-      - Increase / Decrease the volume for a device
+-      - Mute or unmute a device";
++    description = "Pulseaudio command line mixer";
++    longDescription = ''
++      Features:
++        - Get the current volume of the default sink, the default source or a selected one by his id
++        - Set the volume for the default sink, the default source or any other device
++        - List the sinks
++        - List the sources
++        - Increase / Decrease the volume for a device
++        - Mute or unmute a device
++    '';
+     homepage = https://github.com/cdemoulins/pamixer;
+     license = licenses.gpl3;
++    maintainers = with maintainers; [ _1126 ];
+     platforms = platforms.linux;
+-    maintainers = [ maintainers._1126 ];
+   };
+ }
