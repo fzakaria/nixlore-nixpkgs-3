@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "svend" <svend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS closure size reduction
-Date: Sat, 18 Apr 2015 05:44:40 +0000
-Message-ID: <7117.c94131567@nixpkgs.nixlore.dev>
-In-Reply-To: <7117@nixpkgs.nixlore.dev>
-References: <7117@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update librecad2 package to 2.0.7
+Date: Sat, 18 Apr 2015 06:18:03 +0000
+Message-ID: <7440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7117#issuecomment-94131567
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7440
+X-GitHub-Login: svend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pushed that branch as `closure-size`, and deleted its ancestor `multiple-outputs`.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7440
+base-commit: 80f4b816151f4e3e64e14b7dd994d7f44165e0ef
