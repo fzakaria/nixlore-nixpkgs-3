@@ -1,15 +1,15 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Mpd
-Date: Sat, 18 Apr 2015 14:24:44 +0000
-Message-ID: <7430.c94167814@nixpkgs.nixlore.dev>
-In-Reply-To: <7430@nixpkgs.nixlore.dev>
-References: <7430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add gmusicapi python package
+Date: Sat, 18 Apr 2015 14:36:25 +0000
+Message-ID: <7435.merged.1429367785@nixpkgs.nixlore.dev>
+In-Reply-To: <7435@nixpkgs.nixlore.dev>
+References: <7435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7430#issuecomment-94167814
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7435
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I'd still like to see the version update and the opus + proxy support :)
+Merged into master as 594ce7bc5dd53f1a06b40392ceef1709dc50d786.
