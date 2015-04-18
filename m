@@ -1,15 +1,17 @@
-From: "Balletie" <Balletie@users.noreply.github.com>
+From: "mdorman" <mdorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Attribute nodejs.interpreterName doesn't exist
-Date: Sat, 18 Apr 2015 16:39:06 +0000
-Message-ID: <7279.c94179607@nixpkgs.nixlore.dev>
-In-Reply-To: <7279@nixpkgs.nixlore.dev>
-References: <7279@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jailbreak hjsonschema.
+Date: Sat, 18 Apr 2015 16:58:28 +0000
+Message-ID: <7448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7279#issuecomment-94179607
-X-GitHub-Login: Balletie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7448
+X-GitHub-Login: mdorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have this error too, is there a reason that you closed this?
+Allows building with 7.10.1.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7448
+base-commit: 88ce891dc818dcd0fe0a69b7cee8f451e290660b
