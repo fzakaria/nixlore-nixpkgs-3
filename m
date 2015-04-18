@@ -1,79 +1,53 @@
-From: "Charles Strahan" <charles.c.strahan@gmail.com>
+From: "Spencer Whitt" <sw@swhitt.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/58] gdal: unbreak the python lib
-Date: Sat, 18 Apr 2015 20:32:57 +0000
-Message-ID: <7451.patch.0e25acd14e3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/58] pil, pillow: Patch out Darwin impurities
+Date: Sat, 18 Apr 2015 20:32:58 +0000
+Message-ID: <7451.patch.26c837786948@nixpkgs.nixlore.dev>
 In-Reply-To: <7451@nixpkgs.nixlore.dev>
 References: <7451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7451/commits/0e25acd14e3bc85f29c9032cc91d419d0e308945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7451/commits/26c83778694872086001c2350c943418ee7068f7
 X-GitHub-Login: Balletie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gdal/default.nix  | 18 ++++++++++++++++++
- pkgs/development/libraries/gdal/python.patch | 17 +++++++++++++++++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/libraries/gdal/python.patch
+ pkgs/top-level/python-packages.nix | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
-index dda49376fe16..99b5b8dcea35 100644
---- a/pkgs/development/libraries/gdal/default.nix
-+++ b/pkgs/development/libraries/gdal/default.nix
-@@ -18,6 +18,12 @@ composableDerivation.composableDerivation {} (fixed: rec {
-     # ++ [ python pythonPackages.numpy ]
-   ;
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 525df740e24e..94411bbf3aad 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8156,6 +8156,12 @@ let
+           -e 's|^FREETYPE_ROOT =.*$|FREETYPE_ROOT = libinclude("${pkgs.freetype}")|g ;
+               s|^JPEG_ROOT =.*$|JPEG_ROOT = libinclude("${pkgs.libjpeg}")|g ;
+               s|^ZLIB_ROOT =.*$|ZLIB_ROOT = libinclude("${pkgs.zlib}")|g ;'
++    ''
++    # Remove impurities
++    + stdenv.lib.optionalString stdenv.isDarwin ''
++      substituteInPlace setup.py \
++        --replace '"/Library/Frameworks",' "" \
++        --replace '"/System/Library/Frameworks"' ""
+     '';
  
-+  patches = [
-+    # This ensures that the python package is installed into gdal's prefix,
-+    # rather than trying to install into python's prefix.
-+    ./python.patch
-+  ];
-+
-   # Don't use optimization for gcc >= 4.3. That's said to be causing segfaults.
-   # Unset CC and CXX as they confuse libtool.
-   preConfigure = "export CFLAGS=-O0 CXXFLAGS=-O0; unset CC CXX";
-@@ -38,6 +44,18 @@ composableDerivation.composableDerivation {} (fixed: rec {
-     #"--with-python"               # optional
-   ];
+     checkPhase = "${python}/bin/${python.executable} selftest.py";
+@@ -8197,10 +8203,16 @@ let
+               s|^LCMS_ROOT =.*$|LCMS_ROOT = _lib_include("${pkgs.libwebp}")|g ;
+               s|^TIFF_ROOT =.*$|TIFF_ROOT = _lib_include("${pkgs.libtiff}")|g ;
+               s|^TCL_ROOT=.*$|TCL_ROOT = _lib_include("${pkgs.tcl}")|g ;'
++    ''
++    # Remove impurities
++    + stdenv.lib.optionalString stdenv.isDarwin ''
++      substituteInPlace setup.py \
++        --replace '"/Library/Frameworks",' "" \
++        --replace '"/System/Library/Frameworks"' ""
+     '';
  
-+  # Prevent this:
-+  #
-+  #   Checking .pth file support in /nix/store/xkrmb8xnvqxzjwsdmasqmsdh1a5y2y99-gdal-1.11.2/lib/python2.7/site-packages/
-+  #   /nix/store/pbi1lgank10fy0xpjckbdpgacqw34dsz-python-2.7.9/bin/python -E -c pass
-+  #   TEST FAILED: /nix/store/xkrmb8xnvqxzjwsdmasqmsdh1a5y2y99-gdal-1.11.2/lib/python2.7/site-packages/ does NOT support .pth files
-+  #   error: bad install directory or PYTHONPATH
-+  preBuild = ''
-+    pythonInstallDir=$out/lib/${python.libPrefix}/site-packages
-+    mkdir -p $pythonInstallDir
-+    export PYTHONPATH=''${PYTHONPATH:+''${PYTHONPATH}:}$pythonInstallDir
-+  '';
-+
-   meta = {
-     description = "Translator library for raster geospatial data formats";
-     homepage = http://www.gdal.org/;
-diff --git a/pkgs/development/libraries/gdal/python.patch b/pkgs/development/libraries/gdal/python.patch
-new file mode 100644
-index 000000000000..50504c62eddb
---- /dev/null
-+++ b/pkgs/development/libraries/gdal/python.patch
-@@ -0,0 +1,17 @@
-+diff --git a/swig/python/GNUmakefile.old b/swig/python/GNUmakefile
-+index b4d5e90..2160b83 100644
-+--- a/swig/python/GNUmakefile
-++++ b/swig/python/GNUmakefile
-+@@ -67,11 +67,7 @@ egg:
-+ 	
-+ install:
-+ 
-+-ifeq ($(PY_HAVE_SETUPTOOLS),1)
-+-	$(PYTHON) setup.py install 
-+-else
-+ 	$(PYTHON) setup.py install --prefix=$(DESTDIR)$(prefix)
-+-endif
-+ 
-+ 	for f in $(SCRIPTS) ; do $(INSTALL) ./scripts/$$f $(DESTDIR)$(INST_BIN) ; done
-+ 
-+
+     meta = {
+-      homepage = http://python-imaging.github.com/Pillow;
++      homepage = "https://python-pillow.github.io/";
+ 
+       description = "Fork of The Python Imaging Library (PIL)";
+ 
