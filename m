@@ -1,3390 +1,1462 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] Remove obsolete pkgs/development/libraries/haskell directory.
-Date: Sun, 19 Apr 2015 17:01:01 +0000
-Message-ID: <7465.patch.1028dc7cb668@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] Remove obsolete entries from pkgs/development/tools/haskell.
+Date: Sun, 19 Apr 2015 17:01:02 +0000
+Message-ID: <7465.patch.11bf7502ccbc@nixpkgs.nixlore.dev>
 In-Reply-To: <7465@nixpkgs.nixlore.dev>
 References: <7465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7465/commits/1028dc7cb6689bfed92cfb0fb821c0c54269a4f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7465/commits/11bf7502ccbc0fc1943f5f87594a2ec697548b2d
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/haskell/AC-Vector/default.nix   |  14 ---
- .../libraries/haskell/AES/default.nix         |  15 ---
- .../haskell/BlogLiterately/default.nix        |  28 -----
- .../libraries/haskell/Boolean/default.nix     |  14 ---
- .../libraries/haskell/BoundedChan/default.nix |  14 ---
- .../libraries/haskell/CC-delcont/default.nix  |  16 ---
- .../libraries/haskell/Cabal/1.16.0.3.nix      |  25 ----
- .../libraries/haskell/Cabal/1.18.1.3.nix      |  26 -----
- .../libraries/haskell/Cabal/1.20.0.3.nix      |  25 ----
- .../libraries/haskell/Cabal/1.22.0.0.nix      |  26 -----
- .../libraries/haskell/Chart-cairo/default.nix |  21 ----
- .../haskell/Chart-diagrams/default.nix        |  24 ----
- .../libraries/haskell/Chart-gtk/default.nix   |  20 ----
- .../libraries/haskell/Chart/default.nix       |  19 ----
- .../haskell/ChasingBottoms/default.nix        |  18 ---
- .../libraries/haskell/ConfigFile/default.nix  |  18 ---
- .../libraries/haskell/CouchDB/default.nix     |  20 ----
- .../libraries/haskell/Crypto/default.nix      |  17 ---
- .../libraries/haskell/DAV/default.nix         |  27 -----
- .../libraries/haskell/DRBG/default.nix        |  22 ----
- .../libraries/haskell/Decimal/default.nix     |  22 ----
- .../libraries/haskell/Diff/default.nix        |  14 ---
- .../libraries/haskell/EitherT/default.nix     |  18 ---
- .../libraries/haskell/Extra-lib/default.nix   |  21 ----
- .../libraries/haskell/FerryCore/default.nix   |  15 ---
- .../libraries/haskell/FontyFruity/default.nix |  16 ---
- .../libraries/haskell/GLFW-b/default.nix      |  19 ----
- .../libraries/haskell/GLFW/default.nix        |  17 ---
- .../libraries/haskell/GLURaw/default.nix      |  17 ---
- .../libraries/haskell/GLUT/default.nix        |  19 ----
- .../libraries/haskell/GLUtil/default.nix      |  21 ----
- .../haskell/GenericPretty/default.nix         |  15 ---
- .../libraries/haskell/Glob/default.nix        |  16 ---
- .../libraries/haskell/GlomeVec/default.nix    |  16 ---
- .../libraries/haskell/Graphalyze/default.nix  |  20 ----
- .../libraries/haskell/HDBC/HDBC-odbc.nix      |  21 ----
- .../haskell/HDBC/HDBC-postgresql.nix          |  21 ----
- .../libraries/haskell/HDBC/HDBC-sqlite3.nix   |  19 ----
- .../libraries/haskell/HDBC/HDBC.nix           |  18 ---
- .../libraries/haskell/HFuse/default.nix       |  22 ----
- .../libraries/haskell/HList/default.nix       |  20 ----
- .../libraries/haskell/HPDF/default.nix        |  17 ---
- .../libraries/haskell/HSH/default.nix         |  23 ----
- .../haskell/HStringTemplate/default.nix       |  20 ----
- .../libraries/haskell/HTF/default.nix         |  31 -----
- .../libraries/haskell/HTTP/default.nix        |  26 -----
- .../haskell/HUnit-approx/default.nix          |  17 ---
- .../libraries/haskell/HUnit/default.nix       |  16 ---
- .../libraries/haskell/HaTeX/default.nix       |  21 ----
- .../libraries/haskell/HaXml/default.nix       |  19 ----
- .../haskell/HandsomeSoup/default.nix          |  24 ----
- .../haskell/HaskellForMaths/default.nix       |  16 ---
- .../haskell/HaskellNet-SSL/default.nix        |  16 ---
- .../libraries/haskell/HaskellNet/default.nix  |  18 ---
- .../libraries/haskell/HsOpenSSL/default.nix   |  17 ---
- .../libraries/haskell/HsSyck/0.51.nix         |  16 ---
- .../libraries/haskell/HsSyck/0.52.nix         |  15 ---
- .../libraries/haskell/IORefCAS/default.nix    |  20 ----
- .../libraries/haskell/IOSpec/default.nix      |  15 ---
- .../libraries/haskell/IfElse/default.nix      |  15 ---
- .../libraries/haskell/IntervalMap/default.nix |  18 ---
- .../haskell/JuicyPixels-util/default.nix      |  16 ---
- .../libraries/haskell/JuicyPixels/default.nix |  20 ----
- .../libraries/haskell/List/default.nix        |  16 ---
- .../libraries/haskell/ListLike/default.nix    |  18 ---
- .../libraries/haskell/ListZipper/default.nix  |  15 ---
- .../libraries/haskell/MFlow/default.nix       |  27 -----
- .../libraries/haskell/MaybeT/default.nix      |  15 ---
- .../libraries/haskell/MemoTrie/default.nix    |  16 ---
- .../libraries/haskell/MissingH/default.nix    |  25 ----
- .../haskell/MonadCatchIO-mtl/default.nix      |  17 ---
- .../MonadCatchIO-transformers/default.nix     |  16 ---
- .../libraries/haskell/MonadPrompt/default.nix |  15 ---
- .../libraries/haskell/MonadRandom/0.2.0.1.nix |  16 ---
- .../libraries/haskell/MonadRandom/0.3.0.1.nix |  15 ---
- .../haskell/NumInstances/default.nix          |  15 ---
- .../libraries/haskell/ObjectName/default.nix  |  15 ---
- .../libraries/haskell/OneTuple/default.nix    |  14 ---
- .../libraries/haskell/OpenAL/default.nix      |  17 ---
- .../libraries/haskell/OpenGL/default.nix      |  17 ---
- .../libraries/haskell/OpenGLRaw/default.nix   |  16 ---
- .../libraries/haskell/PSQueue/default.nix     |  14 ---
- .../libraries/haskell/QuickCheck/default.nix  |  18 ---
- .../libraries/haskell/RSA/default.nix         |  22 ----
- .../libraries/haskell/Ranged-sets/default.nix |  16 ---
- .../libraries/haskell/Rasterific/default.nix  |  27 -----
- .../libraries/haskell/ReadArgs/default.nix    |  20 ----
- .../haskell/RefSerialize/default.nix          |  16 ---
- .../libraries/haskell/RepLib/default.nix      |  17 ---
- .../libraries/haskell/SDL-image/default.nix   |  17 ---
- .../libraries/haskell/SDL-mixer/default.nix   |  17 ---
- .../libraries/haskell/SDL-ttf/default.nix     |  17 ---
- .../libraries/haskell/SDL/default.nix         |  17 ---
- .../libraries/haskell/SHA/default.nix         |  17 ---
- .../libraries/haskell/SHA2/default.nix        |  15 ---
- .../libraries/haskell/SMTPClient/default.nix  |  15 ---
- .../haskell/STMonadTrans/default.nix          |  15 ---
- .../libraries/haskell/SVGFonts/default.nix    |  20 ----
- .../haskell/SafeSemaphore/default.nix         |  17 ---
- .../libraries/haskell/Shellac/Shellac.nix     |  16 ---
- .../libraries/haskell/StateVar/default.nix    |  15 ---
- .../Strafunski-StrategyLib/default.nix        |  16 ---
- .../libraries/haskell/Stream/default.nix      |  15 ---
- .../libraries/haskell/TCache/default.nix      |  16 ---
- .../haskell/TableAlgebra/default.nix          |  15 ---
- .../libraries/haskell/Tensor/default.nix      |  15 ---
- .../libraries/haskell/Thrift/default.nix      |  17 ---
- .../libraries/haskell/TypeCompose/default.nix |  16 ---
- .../libraries/haskell/Unixutils/default.nix   |  16 ---
- .../libraries/haskell/Vec/default.nix         |  15 ---
- .../libraries/haskell/WAVE/default.nix        |  19 ----
- .../libraries/haskell/Workflow/default.nix    |  21 ----
- .../libraries/haskell/X11-xft/default.nix     |  19 ----
- .../libraries/haskell/X11/default.nix         |  21 ----
- .../libraries/haskell/Yampa/default.nix       |  16 ---
- .../haskell/abstract-deque-tests/default.nix  |  23 ----
- .../haskell/abstract-deque/default.nix        |  17 ---
- .../haskell/abstract-par/default.nix          |  16 ---
- .../haskell/accelerate-cuda/default.nix       |  25 ----
- .../haskell/accelerate-examples/default.nix   |  32 ------
- .../haskell/accelerate-fft/default.nix        |  17 ---
- .../haskell/accelerate-io/default.nix         |  19 ----
- .../libraries/haskell/accelerate/default.nix  |  22 ----
- .../libraries/haskell/acid-state/default.nix  |  20 ----
- .../acme-lookofdisapproval/default.nix        |  15 ---
- .../libraries/haskell/active/default.nix      |  21 ----
- .../libraries/haskell/ad/default.nix          |  21 ----
- .../libraries/haskell/adjunctions/default.nix |  22 ----
- .../haskell/aeson-pretty/default.nix          |  22 ----
- .../libraries/haskell/aeson-qq/default.nix    |  17 ---
- .../libraries/haskell/aeson-utils/default.nix |  17 ---
- .../libraries/haskell/aeson/0.7.0.4.nix       |  28 -----
- .../libraries/haskell/aeson/0.8.0.2.nix       |  27 -----
- .../libraries/haskell/algebra/default.nix     |  21 ----
- .../libraries/haskell/alsa-core/default.nix   |  17 ---
- .../libraries/haskell/alsa-mixer/default.nix  |  18 ---
- .../libraries/haskell/alsa-pcm/default.nix    |  23 ----
- .../libraries/haskell/amqp/default.nix        |  29 -----
- .../haskell/annotated-wl-pprint/default.nix   |  15 ---
- .../haskell/ansi-terminal/default.nix         |  17 ---
- .../haskell/ansi-wl-pprint/default.nix        |  18 ---
- .../libraries/haskell/appar/default.nix       |  14 ---
- .../haskell/applicative-quoters/default.nix   |  15 ---
- .../libraries/haskell/ariadne/default.nix     |  32 ------
- .../libraries/haskell/arithmoi/default.nix    |  18 ---
- .../libraries/haskell/arrows/default.nix      |  16 ---
- .../libraries/haskell/asn1-data/default.nix   |  18 ---
- .../haskell/asn1-encoding/default.nix         |  20 ----
- .../libraries/haskell/asn1-parse/default.nix  |  16 ---
- .../libraries/haskell/asn1-types/default.nix  |  16 ---
- .../haskell/assert-failure/default.nix        |  17 ---
- .../libraries/haskell/async/2.0.1.4.nix       |  19 ----
- .../libraries/haskell/async/2.0.1.6.nix       |  18 ---
- .../haskell/atomic-primops/default.nix        |  16 ---
- .../libraries/haskell/attempt/default.nix     |  16 ---
- .../libraries/haskell/atto-lisp/default.nix   |  24 ----
- .../haskell/attoparsec-binary/default.nix     |  15 ---
- .../haskell/attoparsec-conduit/default.nix    |  17 ---
- .../haskell/attoparsec-enumerator/default.nix |  16 ---
- .../libraries/haskell/attoparsec/0.10.4.0.nix |  22 ----
- .../libraries/haskell/attoparsec/0.11.3.1.nix |  23 ----
- .../libraries/haskell/attoparsec/0.12.1.2.nix |  22 ----
- .../haskell/authenticate-oauth/default.nix    |  24 ----
- .../haskell/authenticate/default.nix          |  24 ----
- .../libraries/haskell/auto-update/default.nix |  15 ---
- .../libraries/haskell/aws-ec2/default.nix     |  27 -----
- .../libraries/haskell/aws/default.nix         |  40 -------
- .../libraries/haskell/base-compat/default.nix |  16 ---
- .../haskell/base-prelude/default.nix          |  15 ---
- .../haskell/base-unicode-symbols/default.nix  |  15 ---
- .../haskell/base16-bytestring/default.nix     |  15 ---
- .../haskell/base32-bytestring/default.nix     |  18 ---
- .../haskell/base64-bytestring/default.nix     |  22 ----
- .../haskell/base64-string/default.nix         |  15 ---
- .../haskell/basic-prelude/default.nix         |  21 ----
- .../libraries/haskell/benchpress/default.nix  |  17 ---
- .../libraries/haskell/bencode/default.nix     |  15 ---
- .../libraries/haskell/bencoding/default.nix   |  17 ---
- .../libraries/haskell/bert/default.nix        |  26 -----
- .../libraries/haskell/bifunctors/default.nix  |  16 ---
- .../libraries/haskell/bimap/default.nix       |  15 ---
- .../haskell/binary-conduit/default.nix        |  23 ----
- .../haskell/binary-shared/default.nix         |  16 ---
- .../haskell/binary-strict/default.nix         |  16 ---
- .../libraries/haskell/binary/0.7.2.2.nix      |  21 ----
- .../haskell/bindings-DSL/default.nix          |  15 ---
- .../haskell/bindings-GLFW/default.nix         |  22 ----
- .../haskell/bindings-libusb/default.nix       |  17 ---
- .../haskell/bindings-portaudio/default.nix    |  17 ---
- .../haskell/bindings-posix/default.nix        |  15 ---
- .../libraries/haskell/bitarray/default.nix    |  15 ---
- .../libraries/haskell/bitmap/default.nix      |  15 ---
- .../libraries/haskell/bits-atomic/default.nix |  16 ---
- .../libraries/haskell/bits-extras/default.nix |  18 ---
- .../libraries/haskell/bitset/default.nix      |  18 ---
- .../libraries/haskell/bktrees/default.nix     |  14 ---
- .../haskell/blank-canvas/default.nix          |  22 ----
- .../haskell/blaze-builder-conduit/default.nix |  17 ---
- .../blaze-builder-enumerator/default.nix      |  17 ---
- .../haskell/blaze-builder/default.nix         |  16 ---
- .../haskell/blaze-from-html/default.nix       |  18 ---
- .../libraries/haskell/blaze-html/default.nix  |  22 ----
- .../haskell/blaze-markup/default.nix          |  22 ----
- .../libraries/haskell/blaze-svg/default.nix   |  17 ---
- .../haskell/blaze-textual/default.nix         |  22 ----
- .../libraries/haskell/bloomfilter/default.nix |  26 -----
- .../libraries/haskell/bmp/default.nix         |  16 ---
- .../libraries/haskell/bool-extras/default.nix |  15 ---
- .../libraries/haskell/boomerang/default.nix   |  15 ---
- .../libraries/haskell/bound/default.nix       |  26 -----
- .../haskell/boundingboxes/default.nix         |  23 ----
- .../libraries/haskell/boxes/default.nix       |  15 ---
- .../libraries/haskell/brainfuck/default.nix   |  17 ---
- .../libraries/haskell/bson/default.nix        |  25 ----
- .../libraries/haskell/bv/default.nix          |  18 ---
- .../libraries/haskell/byteable/default.nix    |  15 ---
- .../libraries/haskell/bytedump/default.nix    |  17 ---
- .../libraries/haskell/byteorder/default.nix   |  15 ---
- .../libraries/haskell/bytes/default.nix       |  21 ----
- .../haskell/bytestring-lexing/default.nix     |  16 ---
- .../haskell/bytestring-mmap/default.nix       |  15 ---
- .../haskell/bytestring-nums/default.nix       |  17 ---
- .../haskell/bytestring-progress/default.nix   |  17 ---
- .../haskell/bytestring-show/default.nix       |  16 ---
- .../haskell/bytestring-trie/default.nix       |  16 ---
- .../libraries/haskell/bzlib/default.nix       |  15 ---
- .../libraries/haskell/cabal-cargs/default.nix |  26 -----
- .../haskell/cabal-file-th/default.nix         |  18 ---
- .../haskell/cabal-lenses/default.nix          |  16 ---
- .../haskell/cabal-macosx/default.nix          |  19 ----
- .../libraries/haskell/cabalg/default.nix      |  19 ----
- .../libraries/haskell/cairo/default.nix       |  21 ----
- .../libraries/haskell/call/default.nix        |  30 -----
- .../libraries/haskell/carray/default.nix      |  15 ---
- .../haskell/case-insensitive/1.0.0.1.nix      |  21 ----
- .../haskell/case-insensitive/1.0.0.2.nix      |  20 ----
- .../haskell/case-insensitive/1.2.0.1.nix      |  19 ----
- .../libraries/haskell/cassava/default.nix     |  26 -----
- .../libraries/haskell/categories/default.nix  |  18 ---
- .../haskell/cautious-file/default.nix         |  16 ---
- .../haskell/cereal-conduit/default.nix        |  17 ---
- .../libraries/haskell/cereal/default.nix      |  14 ---
- .../libraries/haskell/certificate/default.nix |  23 ----
- .../libraries/haskell/cgi/3001.1.7.5.nix      |  17 ---
- .../libraries/haskell/cgi/3001.2.0.0.nix      |  18 ---
- .../libraries/haskell/cgrep/default.nix       |  23 ----
- .../libraries/haskell/charset/default.nix     |  16 ---
- .../haskell/charsetdetect-ae/default.nix      |  16 ---
- .../haskell/chaselev-deque/default.nix        |  25 ----
- .../libraries/haskell/cheapskate/default.nix  |  24 ----
- .../libraries/haskell/checkers/default.nix    |  15 ---
- .../haskell/chell-quickcheck/default.nix      |  16 ---
- .../libraries/haskell/chell/default.nix       |  20 ----
- .../haskell/chunked-data/default.nix          |  21 ----
- .../libraries/haskell/cipher-aes/default.nix  |  22 ----
- .../haskell/cipher-aes128/default.nix         |  18 ---
- .../haskell/cipher-blowfish/default.nix       |  22 ----
- .../haskell/cipher-camellia/default.nix       |  22 ----
- .../libraries/haskell/cipher-des/default.nix  |  22 ----
- .../libraries/haskell/cipher-rc4/default.nix  |  22 ----
- .../haskell/circle-packing/default.nix        |  14 ---
- .../libraries/haskell/citeproc-hs/default.nix |  23 ----
- .../libraries/haskell/clash-lib/default.nix   |  24 ----
- .../haskell/clash-prelude/default.nix         |  16 ---
- .../classy-prelude-conduit/default.nix        |  23 ----
- .../haskell/classy-prelude-yesod/default.nix  |  22 ----
- .../haskell/classy-prelude/default.nix        |  28 -----
- .../libraries/haskell/clay/default.nix        |  18 ---
- .../haskell/clean-unions/default.nix          |  16 ---
- .../haskell/clientsession/default.nix         |  25 ----
- .../libraries/haskell/clock/default.nix       |  15 ---
- .../libraries/haskell/cmdargs/default.nix     |  18 ---
- .../libraries/haskell/cmdlib/default.nix      |  17 ---
- .../libraries/haskell/cmdtheline/default.nix  |  24 ----
- .../haskell/code-builder/default.nix          |  15 ---
- .../haskell/codec-image-devil/default.nix     |  17 ---
- .../haskell/colorize-haskell/default.nix      |  18 ---
- .../libraries/haskell/colors/default.nix      |  17 ---
- .../libraries/haskell/colour/default.nix      |  15 ---
- .../libraries/haskell/command-qq/default.nix  |  18 ---
- .../haskell/comonad-transformers/default.nix  |  18 ---
- .../libraries/haskell/comonad/default.nix     |  22 ----
- .../libraries/haskell/comonads-fd/default.nix |  17 ---
- .../haskell/compact-string-fix/default.nix    |  15 ---
- .../haskell/compdata-param/default.nix        |  20 ----
- .../libraries/haskell/compdata/default.nix    |  25 ----
- .../libraries/haskell/composition/default.nix |  15 ---
- .../libraries/haskell/compressed/default.nix  |  21 ----
- .../haskell/concatenative/default.nix         |  15 ---
- .../haskell/concreteTyperep/default.nix       |  21 ----
- .../haskell/concurrent-extra/default.nix      |  22 ----
- .../haskell/concurrent-supply/default.nix     |  16 ---
- .../libraries/haskell/cond/default.nix        |  15 ---
- .../haskell/conduit-combinators/default.nix   |  31 -----
- .../haskell/conduit-extra/default.nix         |  28 -----
- .../libraries/haskell/conduit/default.nix     |  24 ----
- .../haskell/configurator/default.nix          |  23 ----
- .../libraries/haskell/connection/default.nix  |  21 ----
- .../libraries/haskell/constraints/default.nix |  16 ---
- .../haskell/continued-fractions/default.nix   |  15 ---
- .../haskell/contravariant/default.nix         |  19 ----
- .../haskell/control-bool/default.nix          |  15 ---
- .../haskell/control-monad-free/default.nix    |  16 ---
- .../haskell/control-monad-loop/default.nix    |  16 ---
- .../libraries/haskell/converge/default.nix    |  15 ---
- .../libraries/haskell/convertible/default.nix |  18 ---
- .../libraries/haskell/cookie/default.nix      |  23 ----
- .../haskell/coroutine-object/default.nix      |  20 ----
- .../libraries/haskell/cprng-aes/default.nix   |  16 ---
- .../libraries/haskell/cpu/default.nix         |  17 ---
- .../libraries/haskell/criterion/default.nix   |  32 ------
- .../libraries/haskell/crypto-api/default.nix  |  16 ---
- .../haskell/crypto-cipher-tests/default.nix   |  26 -----
- .../haskell/crypto-cipher-types/default.nix   |  16 ---
- .../haskell/crypto-conduit/default.nix        |  26 -----
- .../haskell/crypto-numbers/default.nix        |  23 ----
- .../haskell/crypto-pubkey-types/default.nix   |  16 ---
- .../haskell/crypto-pubkey/default.nix         |  26 -----
- .../haskell/crypto-random-api/default.nix     |  16 ---
- .../haskell/crypto-random/default.nix         |  16 ---
- .../haskell/cryptocipher/default.nix          |  21 ----
- .../haskell/cryptohash-conduit/default.nix    |  19 ----
- .../haskell/cryptohash-cryptoapi/default.nix  |  16 ---
- .../libraries/haskell/cryptohash/default.nix  |  21 ----
- .../libraries/haskell/css-text/default.nix    |  17 ---
- .../libraries/haskell/csv-conduit/default.nix |  31 -----
- .../libraries/haskell/csv/default.nix         |  15 ---
- .../libraries/haskell/cuda/default.nix        |  44 -------
- .../libraries/haskell/cufft/default.nix       |  18 ---
- .../libraries/haskell/curl/default.nix        |  15 ---
- .../libraries/haskell/daemons/default.nix     |  25 ----
- .../data-accessor/data-accessor-mtl.nix       |  16 ---
- .../data-accessor/data-accessor-template.nix  |  16 ---
- .../data-accessor-transformers.nix            |  16 ---
- .../haskell/data-accessor/data-accessor.nix   |  17 ---
- .../haskell/data-binary-ieee754/default.nix   |  16 ---
- .../haskell/data-checked/default.nix          |  16 ---
- .../haskell/data-default-class/default.nix    |  14 ---
- .../data-default-instances-base/default.nix   |  15 ---
- .../default.nix                               |  15 ---
- .../data-default-instances-dlist/default.nix  |  15 ---
- .../default.nix                               |  15 ---
- .../haskell/data-default/default.nix          |  22 ----
- .../libraries/haskell/data-fin/default.nix    |  22 ----
- .../libraries/haskell/data-fix/default.nix    |  15 ---
- .../libraries/haskell/data-flags/default.nix  |  14 ---
- .../libraries/haskell/data-hash/default.nix   |  17 ---
- .../haskell/data-inttrie/default.nix          |  15 ---
- .../haskell/data-lens-fd/default.nix          |  16 ---
- .../haskell/data-lens-light/default.nix       |  16 ---
- .../haskell/data-lens-template/default.nix    |  16 ---
- .../libraries/haskell/data-lens/default.nix   |  18 ---
- .../haskell/data-memocombinators/default.nix  |  16 ---
- .../haskell/data-ordlist/default.nix          |  14 ---
- .../libraries/haskell/data-pprint/default.nix |  16 ---
- .../libraries/haskell/data-reify/default.nix  |  17 ---
- .../libraries/haskell/dataenc/default.nix     |  18 ---
- .../libraries/haskell/date-cache/default.nix  |  14 ---
- .../libraries/haskell/datetime/default.nix    |  16 ---
- .../haskell/dbmigrations/default.nix          |  24 ----
- .../libraries/haskell/dbus/default.nix        |  28 -----
- .../haskell/deepseq-generics/default.nix      |  17 ---
- .../libraries/haskell/deepseq-th/default.nix  |  18 ---
- .../libraries/haskell/deepseq/1.2.0.1.nix     |  15 ---
- .../libraries/haskell/deepseq/1.3.0.2.nix     |  14 ---
- .../haskell/dependent-map/default.nix         |  16 ---
- .../dependent-sum-template/default.nix        |  16 ---
- .../haskell/dependent-sum/default.nix         |  15 ---
- .../libraries/haskell/derive/default.nix      |  20 ----
- .../libraries/haskell/derp/default.nix        |  14 ---
- .../haskell/diagrams/builder/default.nix      |  26 -----
- .../haskell/diagrams/builder/wrapper.nix      |  52 ---------
- .../libraries/haskell/diagrams/cairo.nix      |  25 ----
- .../libraries/haskell/diagrams/contrib.nix    |  31 -----
- .../libraries/haskell/diagrams/core.nix       |  23 ----
- .../libraries/haskell/diagrams/diagrams.nix   |  20 ----
- .../libraries/haskell/diagrams/gtk.nix        |  16 ---
- .../libraries/haskell/diagrams/lib.nix        |  27 -----
- .../libraries/haskell/diagrams/postscript.nix |  24 ----
- .../libraries/haskell/diagrams/rasterific.nix |  25 ----
- .../libraries/haskell/diagrams/svg.nix        |  25 ----
- .../libraries/haskell/dice/default.nix        |  17 ---
- .../libraries/haskell/diff3/default.nix       |  21 ----
- .../libraries/haskell/digest-pure/default.nix |  16 ---
- .../libraries/haskell/digest/default.nix      |  15 ---
- .../digestive-functors-aeson/default.nix      |  24 ----
- .../digestive-functors-heist/default.nix      |  20 ----
- .../digestive-functors-snap/default.nix       |  17 ---
- .../haskell/digestive-functors/default.nix    |  23 ----
- .../libraries/haskell/digits/default.nix      |  16 ---
- .../haskell/dimensional-tf/default.nix        |  16 ---
- .../libraries/haskell/dimensional/default.nix |  16 ---
- .../haskell/direct-sqlite/default.nix         |  17 ---
- .../haskell/directory-layout/default.nix      |  25 ----
- .../haskell/directory-tree/default.nix        |  17 ---
- .../default.nix                               |  20 ----
- .../distributed-process-p2p/default.nix       |  23 ----
- .../distributed-process-platform/default.nix  |  37 ------
- .../haskell/distributed-process/default.nix   |  23 ----
- .../haskell/distributed-static/default.nix    |  16 ---
- .../haskell/distributive/default.nix          |  19 ----
- .../libraries/haskell/djinn-ghc/default.nix   |  16 ---
- .../libraries/haskell/djinn-lib/default.nix   |  17 ---
- .../libraries/haskell/djinn/default.nix       |  17 ---
- .../haskell/dlist-instances/default.nix       |  16 ---
- .../libraries/haskell/dlist/default.nix       |  17 ---
- .../libraries/haskell/dns/default.nix         |  26 -----
- .../haskell/doctest-prop/default.nix          |  16 ---
- .../libraries/haskell/doctest/default.nix     |  26 -----
- .../haskell/dom-selector/default.nix          |  24 ----
- .../libraries/haskell/dotgen/default.nix      |  16 ---
- .../haskell/double-conversion/default.nix     |  17 ---
- .../haskell/download-curl/default.nix         |  17 ---
- .../libraries/haskell/download/default.nix    |  18 ---
- .../libraries/haskell/dsp/default.nix         |  21 ----
- .../libraries/haskell/dstring/default.nix     |  18 ---
- .../libraries/haskell/dual-tree/default.nix   |  16 ---
- .../haskell/dynamic-cabal/default.nix         |  22 ----
- .../haskell/dynamic-state/default.nix         |  18 ---
- .../libraries/haskell/dyre/default.nix        |  20 ----
- .../libraries/haskell/easy-file/default.nix   |  16 ---
- .../haskell/edit-distance/default.nix         |  18 ---
- .../libraries/haskell/editline/default.nix    |  17 ---
- .../libraries/haskell/either/default.nix      |  23 ----
- .../libraries/haskell/ekg-bosun/default.nix   |  22 ----
- .../libraries/haskell/ekg-carbon/default.nix  |  21 ----
- .../libraries/haskell/ekg-core/default.nix    |  16 ---
- .../libraries/haskell/ekg/default.nix         |  22 ----
- .../libraries/haskell/elerea/default.nix      |  15 ---
- .../libraries/haskell/elevator/default.nix    |  17 ---
- .../haskell/email-validate/default.nix        |  22 ----
- .../haskell/enclosed-exceptions/default.nix   |  24 ----
- .../libraries/haskell/encoding/default.nix    |  19 ----
- .../haskell/engine-io-snap/default.nix        |  21 ----
- .../libraries/haskell/engine-io/default.nix   |  24 ----
- .../libraries/haskell/entropy/default.nix     |  15 ---
- .../libraries/haskell/enumerator/default.nix  |  16 ---
- .../haskell/enummapset-th/default.nix         |  16 ---
- .../libraries/haskell/enummapset/default.nix  |  19 ----
- .../libraries/haskell/enumset/default.nix     |  16 ---
- .../haskell/equational-reasoning/default.nix  |  17 ---
- .../libraries/haskell/equivalence/default.nix |  22 ----
- .../libraries/haskell/erf/default.nix         |  14 ---
- .../haskell/errorcall-eq-instance/default.nix |  15 ---
- .../libraries/haskell/errors/default.nix      |  16 ---
- .../libraries/haskell/esqueleto/default.nix   |  28 -----
- .../libraries/haskell/event-list/default.nix  |  20 ----
- .../libraries/haskell/ex-pool/default.nix     |  19 ----
- .../haskell/exception-mtl/default.nix         |  16 ---
- .../exception-transformers/default.nix        |  21 ----
- .../libraries/haskell/exceptions/default.nix  |  22 ----
- .../haskell/executable-path/default.nix       |  16 ---
- .../libraries/haskell/exhaustive/default.nix  |  16 ---
- .../haskell/explicit-exception/default.nix    |  18 ---
- .../haskell/extensible-effects/default.nix    |  25 ----
- .../haskell/extensible-exceptions/default.nix |  14 ---
- .../libraries/haskell/extra/default.nix       |  18 ---
- .../libraries/haskell/failure/default.nix     |  17 ---
- .../libraries/haskell/fast-logger/default.nix |  16 ---
- .../libraries/haskell/fastcgi/default.nix     |  18 ---
- .../libraries/haskell/fay-base/default.nix    |  18 ---
- .../libraries/haskell/fay-text/default.nix    |  17 ---
- .../libraries/haskell/fay/default.nix         |  31 -----
- .../libraries/haskell/fb/default.nix          |  32 ------
- .../libraries/haskell/fclabels/default.nix    |  16 ---
- .../libraries/haskell/fdo-notify/default.nix  |  16 ---
- .../libraries/haskell/feed/default.nix        |  16 ---
- .../haskell/fgl-visualize/default.nix         |  15 ---
- .../libraries/haskell/fgl/default.nix         |  16 ---
- .../libraries/haskell/file-embed/default.nix  |  17 ---
- .../haskell/file-location/default.nix         |  17 ---
- .../libraries/haskell/filemanip/default.nix   |  17 ---
- .../libraries/haskell/filestore/default.nix   |  20 ----
- .../haskell/filesystem-conduit/default.nix    |  25 ----
- .../libraries/haskell/final/default.nix       |  16 ---
- .../libraries/haskell/fingertree/default.nix  |  20 ----
- .../haskell/fixed-vector/default.nix          |  16 ---
- .../libraries/haskell/fixed/default.nix       |  15 ---
- .../haskell/flexible-defaults/default.nix     |  16 ---
- .../libraries/haskell/fmlist/default.nix      |  14 ---
- .../libraries/haskell/focus/default.nix       |  15 ---
- .../libraries/haskell/foldl/default.nix       |  16 ---
- .../libraries/haskell/folds/default.nix       |  25 ----
- .../haskell/force-layout/default.nix          |  19 ----
- .../libraries/haskell/formatting/default.nix  |  15 ---
- .../libraries/haskell/free-game/default.nix   |  26 -----
- .../libraries/haskell/free/default.nix        |  23 ----
- .../libraries/haskell/freetype2/default.nix   |  16 ---
- .../libraries/haskell/fsnotify/default.nix    |  23 ----
- .../libraries/haskell/ftphs/default.nix       |  20 ----
- .../libraries/haskell/funcmp/default.nix      |  17 ---
- .../haskell/functor-infix/default.nix         |  15 ---
- .../libraries/haskell/fuzzcheck/default.nix   |  21 ----
- .../libraries/haskell/gamma/default.nix       |  16 ---
- .../libraries/haskell/gd/default.nix          |  17 ---
- .../libraries/haskell/gdiff/default.nix       |  15 ---
- .../haskell/generic-aeson/default.nix         |  21 ----
- .../haskell/generic-deriving/default.nix      |  14 ---
- .../haskell/generics-sop/default.nix          |  18 ---
- .../libraries/haskell/geniplate/default.nix   |  15 ---
- .../libraries/haskell/ghc-core/default.nix    |  18 ---
- .../libraries/haskell/ghc-events/default.nix  |  20 ----
- .../haskell/ghc-heap-view/default.nix         |  21 ----
- .../libraries/haskell/ghc-mod/default.nix     |  52 ---------
- .../libraries/haskell/ghc-mtl/default.nix     |  16 ---
- .../libraries/haskell/ghc-parser/default.nix  |  20 ----
- .../libraries/haskell/ghc-paths/default.nix   |  16 ---
- .../haskell/ghc-paths/ghc-paths-nix.patch     |  43 -------
- .../haskell/ghc-syb-utils/default.nix         |  16 ---
- .../libraries/haskell/ghc-syb/default.nix     |  16 ---
- .../libraries/haskell/ghc-vis/default.nix     |  26 -----
- .../haskell/ghcjs-codemirror/default.nix      |  15 ---
- .../libraries/haskell/ghcjs-prim/default.nix  |  12 --
- .../libraries/haskell/gio/default.nix         |  18 ---
- .../libraries/haskell/git-date/default.nix    |  23 ----
- .../libraries/haskell/github/default.nix      |  25 ----
- .../libraries/haskell/gitit/default.nix       |  32 ------
- .../haskell/gitlib-libgit2/default.nix        |  31 -----
- .../libraries/haskell/gitlib-test/default.nix |  22 ----
- .../libraries/haskell/gitlib/default.nix      |  25 ----
- .../libraries/haskell/gl/default.nix          |  18 ---
- .../libraries/haskell/glade/default.nix       |  22 ----
- .../libraries/haskell/glib/default.nix        |  20 ----
- .../haskell/gloss-accelerate/default.nix      |  16 ---
- .../haskell/gloss-banana/default.nix          |  18 ---
- .../gloss-raster-accelerate/default.nix       |  16 ---
- .../haskell/gloss-raster/default.nix          |  18 ---
- .../haskell/gloss-rendering/default.nix       |  15 ---
- .../libraries/haskell/gloss/default.nix       |  16 ---
- .../libraries/haskell/glpk-hs/default.nix     |  16 ---
- .../libraries/haskell/gnuidn/default.nix      |  19 ----
- .../libraries/haskell/gnuplot/default.nix     |  24 ----
- .../libraries/haskell/gnutls/default.nix      |  18 ---
- .../haskell/graph-wrapper/default.nix         |  15 ---
- .../libraries/haskell/graphscc/default.nix    |  15 ---
- .../libraries/haskell/graphviz/default.nix    |  26 -----
- .../libraries/haskell/greencard/default.nix   |  17 ---
- .../libraries/haskell/grid/default.nix        |  22 ----
- .../libraries/haskell/groom/default.nix       |  15 ---
- .../libraries/haskell/groupoids/default.nix   |  17 ---
- .../libraries/haskell/groups/default.nix      |  14 ---
- .../libraries/haskell/gsasl/default.nix       |  17 ---
- .../haskell/gtk-traymanager/default.nix       |  18 ---
- .../libraries/haskell/gtk/default.nix         |  21 ----
- .../haskell/gtk2hs-buildtools/default.nix     |  19 ----
- .../libraries/haskell/gtk3/default.nix        |  23 ----
- .../libraries/haskell/gtkglext/default.nix    |  22 ----
- .../haskell/gtksourceview2/default.nix        |  21 ----
- .../libraries/haskell/hS3/default.nix         |  23 ----
- .../libraries/haskell/hackage-db/default.nix  |  17 ---
- .../libraries/haskell/haddock-api/default.nix |  19 ----
- .../haskell/haddock-library/default.nix       |  17 ---
- .../libraries/haskell/hakyll/default.nix      |  39 -------
- .../libraries/haskell/half/default.nix        |  15 ---
- .../libraries/haskell/hamlet/default.nix      |  17 ---
- .../libraries/haskell/handa-gdata/default.nix |  27 -----
- .../haskell/happstack/happstack-fastcgi.nix   |  17 ---
- .../haskell/happstack/happstack-hamlet.nix    |  18 ---
- .../haskell/happstack/happstack-lite.nix      |  16 ---
- .../haskell/happstack/happstack-server.nix    |  27 -----
- .../haskell/hashable-extras/default.nix       |  22 ----
- .../libraries/haskell/hashable/default.nix    |  23 ----
- .../haskell/hashed-storage/default.nix        |  22 ----
- .../libraries/haskell/hashtables/default.nix  |  20 ----
- .../libraries/haskell/hask/default.nix        |  17 ---
- .../haskell/haskeline-class/default.nix       |  18 ---
- .../libraries/haskell/haskeline/default.nix   |  18 ---
- .../haskell/haskell-generate/default.nix      |  17 ---
- .../haskell/haskell-lexer/default.nix         |  14 ---
- .../libraries/haskell/haskell-mpi/default.nix |  22 ----
- .../haskell/haskell-names/default.nix         |  30 -----
- .../haskell/haskell-packages/default.nix      |  23 ----
- .../haskell/haskell-src-exts/1.15.0.1.nix     |  24 ----
- .../haskell/haskell-src-exts/1.16.0.1.nix     |  23 ----
- .../haskell/haskell-src-meta/default.nix      |  16 ---
- .../libraries/haskell/haskell-src/default.nix |  16 ---
- .../libraries/haskell/haskelldb/default.nix   |  17 ---
- .../libraries/haskell/haskintex/default.nix   |  22 ----
- .../libraries/haskell/haskoin/default.nix     |  29 -----
- .../libraries/haskell/haskore/default.nix     |  23 ----
- .../libraries/haskell/hastache/default.nix    |  21 ----
- .../haskell/haste-compiler/default.nix        |  29 -----
- .../libraries/haskell/haste-perch/default.nix |  18 ---
- .../libraries/haskell/haxl/default.nix        |  22 ----
- .../libraries/haskell/haxr-th/default.nix     |  18 ---
- .../libraries/haskell/haxr/default.nix        |  22 ----
- .../libraries/haskell/hcltest/default.nix     |  27 -----
- .../libraries/haskell/hdaemonize/default.nix  |  17 ---
- .../libraries/haskell/hedis/default.nix       |  24 ----
- .../libraries/haskell/heist/default.nix       |  25 ----
- .../libraries/haskell/here/default.nix        |  17 ---
- .../libraries/haskell/heredoc/default.nix     |  15 ---
- .../libraries/haskell/hex/default.nix         |  14 ---
- .../libraries/haskell/hexpat/default.nix      |  16 ---
- .../libraries/haskell/hflags/default.nix      |  16 ---
- .../libraries/haskell/hfsevents/default.nix   |  16 ---
- .../libraries/haskell/hgal/default.nix        |  16 ---
- .../libraries/haskell/hi/default.nix          |  27 -----
- .../haskell/higher-leveldb/default.nix        |  25 ----
- .../haskell/highlighting-kate/default.nix     |  24 ----
- .../libraries/haskell/hindent/default.nix     |  22 ----
- .../libraries/haskell/hinotify/default.nix    |  15 ---
- .../libraries/haskell/hint/default.nix        |  24 ----
- .../libraries/haskell/hit/default.nix         |  29 -----
- .../libraries/haskell/hjsmin/default.nix      |  28 -----
- .../libraries/haskell/hledger-lib/default.nix |  29 -----
- .../haskell/hledger-web/build-fix.patch       |  47 --------
- .../libraries/haskell/hledger-web/default.nix |  33 ------
- .../libraries/haskell/hledger/default.nix     |  33 ------
- .../libraries/haskell/hlibgit2/default.nix    |  18 ---
- .../libraries/haskell/hmatrix-gsl/default.nix |  17 ---
- .../haskell/hmatrix-special/default.nix       |  17 ---
- .../libraries/haskell/hmatrix/default.nix     |  21 ----
- .../libraries/haskell/hoauth/default.nix      |  22 ----
- .../libraries/haskell/hoauth2/default.nix     |  24 ----
- .../haskell/holy-project/default.nix          |  32 ------
- .../haskell/hoodle-builder/default.nix        |  21 ----
- .../libraries/haskell/hoodle-core/default.nix |  35 ------
- .../haskell/hoodle-extra/default.nix          |  30 -----
- .../haskell/hoodle-parser/default.nix         |  23 ----
- .../haskell/hoodle-render/default.nix         |  24 ----
- .../haskell/hoodle-types/default.nix          |  17 ---
- .../libraries/haskell/hoogle/4.2.34.nix       |  30 -----
- .../libraries/haskell/hoogle/4.2.36.nix       |  30 -----
- .../haskell/hoogle/hoogle-local-wrapper.sh    |   6 -
- .../libraries/haskell/hoogle/local.nix        | 107 ------------------
- .../libraries/haskell/hoopl/default.nix       |  15 ---
- .../libraries/haskell/hopenssl/default.nix    |  18 ---
- .../libraries/haskell/hosc/default.nix        |  24 ----
- .../libraries/haskell/hostname/default.nix    |  14 ---
- .../libraries/haskell/hourglass/default.nix   |  19 ----
- .../libraries/haskell/hp2any-core/default.nix |  16 ---
- .../haskell/hp2any-graph/default.nix          |  23 ----
- .../libraries/haskell/hplayground/default.nix |  22 ----
- .../libraries/haskell/hs-bibutils/default.nix |  16 ---
- .../haskell/hsbencher-fusion/default.nix      |  23 ----
- .../libraries/haskell/hsbencher/default.nix   |  22 ----
- .../libraries/haskell/hsc3-db/default.nix     |  17 ---
- .../libraries/haskell/hsc3-dot/default.nix    |  16 ---
- .../libraries/haskell/hsc3-lang/default.nix   |  23 ----
- .../haskell/hsc3-process/default.nix          |  22 ----
- .../libraries/haskell/hsc3-server/default.nix |  32 ------
- .../libraries/haskell/hsc3/default.nix        |  21 ----
- .../libraries/haskell/hsdns/default.nix       |  18 ---
- .../libraries/haskell/hse-cpp/default.nix     |  16 ---
- .../libraries/haskell/hsemail/default.nix     |  18 ---
- .../libraries/haskell/hsimport/default.nix    |  24 ----
- .../libraries/haskell/hsini/default.nix       |  22 ----
- .../haskell/hslogger-template/default.nix     |  15 ---
- .../libraries/haskell/hslua/default.nix       |  17 ---
- .../haskell/hspec-attoparsec/default.nix      |  17 ---
- .../haskell/hspec-checkers/default.nix        |  16 ---
- .../haskell/hspec-contrib/default.nix         |  17 ---
- .../libraries/haskell/hspec-core/default.nix  |  27 -----
- .../haskell/hspec-discover/default.nix        |  20 ----
- .../hspec-expectations-lens/default.nix       |  17 ---
- .../haskell/hspec-expectations/default.nix    |  18 ---
- .../libraries/haskell/hspec-laws/default.nix  |  17 ---
- .../libraries/haskell/hspec-meta/default.nix  |  25 ----
- .../libraries/haskell/hspec-wai/default.nix   |  24 ----
- .../libraries/haskell/hspec/default.nix       |  23 ----
- .../libraries/haskell/hspec2/default.nix      |  17 ---
- .../libraries/haskell/hspread/default.nix     |  17 ---
- .../haskell/hsshellscript/default.nix         |  17 ---
- .../libraries/haskell/hstatsd/default.nix     |  16 ---
- .../libraries/haskell/hsyslog/default.nix     |  18 ---
- .../haskell/html-conduit/default.nix          |  23 ----
- .../libraries/haskell/html/default.nix        |  14 ---
- .../haskell/http-attoparsec/default.nix       |  17 ---
- .../haskell/http-client-conduit/default.nix   |  17 ---
- .../haskell/http-client-multipart/default.nix |  17 ---
- .../haskell/http-client-tls/default.nix       |  22 ----
- .../libraries/haskell/http-client/default.nix |  32 ------
- .../libraries/haskell/http-common/default.nix |  21 ----
- .../haskell/http-conduit/default.nix          |  31 -----
- .../libraries/haskell/http-date/default.nix   |  16 ---
- .../libraries/haskell/http-kit/default.nix    |  18 ---
- .../haskell/http-reverse-proxy/default.nix    |  30 -----
- .../haskell/http-streams/default.nix          |  35 ------
- .../libraries/haskell/http-types/default.nix  |  22 ----
- .../libraries/haskell/httpd-shed/default.nix  |  18 ---
- .../libraries/haskell/hweblib/default.nix     |  18 ---
- .../haskell/hxt-charproperties/default.nix    |  15 ---
- .../libraries/haskell/hxt-http/default.nix    |  16 ---
- .../haskell/hxt-pickle-utils/default.nix      |  17 ---
- .../haskell/hxt-regex-xmlschema/default.nix   |  17 ---
- .../libraries/haskell/hxt-tagsoup/default.nix |  16 ---
- .../libraries/haskell/hxt-unicode/default.nix |  16 ---
- .../libraries/haskell/hxt-xpath/default.nix   |  16 ---
- .../libraries/haskell/hxt/default.nix         |  23 ----
- .../haskell/hybrid-vectors/default.nix        |  16 ---
- .../libraries/haskell/iCalendar/default.nix   |  22 ----
- .../libraries/haskell/idna/default.nix        |  15 ---
- .../libraries/haskell/ieee754/default.nix     |  15 ---
- .../libraries/haskell/imm/default.nix         |  28 -----
- .../libraries/haskell/implicit/default.nix    |  26 -----
- .../libraries/haskell/indents/default.nix     |  16 ---
- .../haskell/indexed-free/default.nix          |  17 ---
- .../libraries/haskell/indexed/default.nix     |  16 ---
- .../haskell/instant-generics/default.nix      |  16 ---
- .../libraries/haskell/interlude/default.nix   |  15 ---
- .../libraries/haskell/intern/default.nix      |  17 ---
- .../libraries/haskell/interpolate/default.nix |  20 ----
- .../interpolatedstring-perl6/default.nix      |  15 ---
- .../libraries/haskell/intervals/default.nix   |  17 ---
- .../libraries/haskell/io-choice/default.nix   |  20 ----
- .../libraries/haskell/io-memoize/default.nix  |  16 ---
- .../libraries/haskell/io-storage/default.nix  |  15 ---
- .../libraries/haskell/io-streams/default.nix  |  30 -----
- .../libraries/haskell/ipprint/default.nix     |  18 ---
- .../libraries/haskell/iproute/default.nix     |  21 ----
- .../libraries/haskell/irc/default.nix         |  15 ---
- .../libraries/haskell/iteratee/default.nix    |  29 -----
- .../libraries/haskell/ivor/default.nix        |  18 ---
- .../libraries/haskell/ivory/default.nix       |  17 ---
- .../libraries/haskell/ix-shapable/default.nix |  14 ---
- .../libraries/haskell/ixset/default.nix       |  17 ---
- .../libraries/haskell/jack/default.nix        |  24 ----
- .../haskell/jmacro-rpc-happstack/default.nix  |  22 ----
- .../haskell/jmacro-rpc-snap/default.nix       |  17 ---
- .../libraries/haskell/jmacro-rpc/default.nix  |  22 ----
- .../libraries/haskell/jmacro/default.nix      |  24 ----
- .../libraries/haskell/jpeg/default.nix        |  15 ---
- .../libraries/haskell/js-flot/default.nix     |  16 ---
- .../libraries/haskell/js-jquery/default.nix   |  17 ---
- .../haskell/json-assertions/default.nix       |  18 ---
- .../libraries/haskell/json-rpc/default.nix    |  28 -----
- .../libraries/haskell/json-schema/default.nix |  27 -----
- .../libraries/haskell/json/default.nix        |  15 ---
- .../libraries/haskell/jsonTypes/default.nix   |  15 ---
- .../libraries/haskell/jwt/default.nix         |  30 -----
- .../haskell/kan-extensions/default.nix        |  21 ----
- .../haskell/kansas-comet/default.nix          |  21 ----
- .../libraries/haskell/kansas-lava/default.nix |  25 ----
- .../libraries/haskell/keys/default.nix        |  19 ----
- .../libraries/haskell/knob/default.nix        |  16 ---
- .../haskell/labeled-tree/default.nix          |  15 ---
- .../haskell/lambdabot-utils/default.nix       |  22 ----
- .../libraries/haskell/lambdabot/default.nix   |  37 ------
- .../libraries/haskell/lambdabot/deps.patch    |  21 ----
- .../libraries/haskell/lambdabot/wrapper.nix   |  16 ---
- .../haskell/lambdacube-engine/default.nix     |  23 ----
- .../haskell/language-c-inline/default.nix     |  17 ---
- .../haskell/language-c-quote/default.nix      |  27 -----
- .../libraries/haskell/language-c/default.nix  |  17 ---
- .../haskell/language-ecmascript/default.nix   |  29 -----
- .../haskell/language-glsl/default.nix         |  22 ----
- .../language-haskell-extract/default.nix      |  16 ---
- .../haskell/language-java/default.nix         |  24 ----
- .../haskell/language-javascript/default.nix   |  23 ----
- .../libraries/haskell/largeword/default.nix   |  23 ----
- .../libraries/haskell/lattices/default.nix    |  14 ---
- .../haskell/lazysmallcheck/default.nix        |  15 ---
- .../libraries/haskell/lens-aeson/default.nix  |  24 ----
- .../haskell/lens-datetime/default.nix         |  16 ---
- .../haskell/lens-family-core/default.nix      |  15 ---
- .../haskell/lens-family-th/default.nix        |  15 ---
- .../libraries/haskell/lens-family/default.nix |  15 ---
- .../libraries/haskell/lens/default.nix        |  34 ------
- .../libraries/haskell/lenses/default.nix      |  16 ---
- .../haskell/leveldb-haskell/default.nix       |  28 -----
- .../libraries/haskell/libffi/default.nix      |  15 ---
- .../libraries/haskell/libjenkins/default.nix  |  31 -----
- .../haskell/libjenkins/new-conduit.patch      |  23 ----
- .../libraries/haskell/liblastfm/default.nix   |  27 -----
- .../libraries/haskell/libmpd/default.nix      |  24 ----
- .../libraries/haskell/libnotify/default.nix   |  16 ---
- .../haskell/libsystemd-journal/default.nix    |  24 ----
- .../libraries/haskell/libxml-sax/default.nix  |  18 ---
- .../haskell/lifted-async/default.nix          |  21 ----
- .../libraries/haskell/lifted-base/default.nix |  23 ----
- .../libraries/haskell/lin-alg/default.nix     |  15 ---
- .../haskell/linear-opengl/default.nix         |  18 ---
- .../libraries/haskell/linear/default.nix      |  30 -----
- .../haskell/linux-inotify/default.nix         |  16 ---
- .../libraries/haskell/list-t/default.nix      |  21 ----
- .../libraries/haskell/list-tries/default.nix  |  19 ----
- .../libraries/haskell/listExtras/default.nix  |  15 ---
- .../libraries/haskell/lists/default.nix       |  15 ---
- .../haskell/llvm-general-pure/default.nix     |  22 ----
- .../haskell/llvm-general/default.nix          |  26 -----
- .../libraries/haskell/loch-th/default.nix     |  15 ---
- .../haskell/lockfree-queue/default.nix        |  24 ----
- .../libraries/haskell/logfloat/default.nix    |  15 ---
- .../logging-facade-journald/default.nix       |  25 ----
- .../haskell/logging-facade/default.nix        |  19 ----
- .../libraries/haskell/logging/default.nix     |  21 ----
- .../libraries/haskell/logict/default.nix      |  16 ---
- .../libraries/haskell/logsink/default.nix     |  16 ---
- .../libraries/haskell/loop/default.nix        |  16 ---
- .../libraries/haskell/lrucache/default.nix    |  15 ---
- .../libraries/haskell/lushtags/default.nix    |  19 ----
- .../haskell/lzma-conduit/default.nix          |  25 ----
- .../haskell/lzma-enumerator/default.nix       |  25 ----
- .../libraries/haskell/maccatcher/default.nix  |  17 ---
- .../haskell/machines-directory/default.nix    |  16 ---
- .../libraries/haskell/machines-io/default.nix |  16 ---
- .../libraries/haskell/machines/default.nix    |  21 ----
- .../haskell/mainland-pretty/default.nix       |  17 ---
- .../libraries/haskell/managed/default.nix     |  15 ---
- .../libraries/haskell/map-syntax/default.nix  |  21 ----
- .../haskell/markdown-unlit/default.nix        |  18 ---
- .../libraries/haskell/markdown/default.nix    |  27 -----
- .../haskell/markov-chain/default.nix          |  16 ---
- .../haskell/math-functions/default.nix        |  24 ----
- .../libraries/haskell/matrix/default.nix      |  18 ---
- .../libraries/haskell/maude/default.nix       |  16 ---
- .../libraries/haskell/meep/default.nix        |  21 ----
- .../mersenne-random-pure64/default.nix        |  16 ---
- .../haskell/mersenne-random/default.nix       |  15 ---
- .../libraries/haskell/midi/default.nix        |  25 ----
- .../libraries/haskell/mime-mail/default.nix   |  22 ----
- .../libraries/haskell/mime-types/default.nix  |  16 ---
- .../libraries/haskell/mime/default.nix        |  17 ---
- .../libraries/haskell/minimorph/default.nix   |  17 ---
- .../haskell/minioperational/default.nix       |  17 ---
- .../libraries/haskell/miniutter/default.nix   |  19 ----
- .../libraries/haskell/misfortune/default.nix  |  23 ----
- .../haskell/missing-foreign/default.nix       |  14 ---
- .../libraries/haskell/mmap/default.nix        |  16 ---
- .../libraries/haskell/mmorph/default.nix      |  15 ---
- .../haskell/modular-arithmetic/default.nix    |  14 ---
- .../haskell/monad-control/default.nix         |  16 ---
- .../haskell/monad-coroutine/default.nix       |  16 ---
- .../haskell/monad-extras/default.nix          |  19 ----
- .../haskell/monad-journal/default.nix         |  20 ----
- .../haskell/monad-logger/default.nix          |  23 ----
- .../libraries/haskell/monad-loops/default.nix |  15 ---
- .../haskell/monad-par-extras/default.nix      |  18 ---
- .../libraries/haskell/monad-par/0.1.0.3.nix   |  18 ---
- .../libraries/haskell/monad-par/0.3.4.7.nix   |  29 -----
- .../haskell/monad-parallel/default.nix        |  16 ---
- .../libraries/haskell/monad-peel/default.nix  |  18 ---
- .../libraries/haskell/monad-stm/default.nix   |  15 ---
- .../haskell/monad-supply/default.nix          |  15 ---
- .../libraries/haskell/monad-unify/default.nix |  15 ---
- .../libraries/haskell/monadIO/default.nix     |  15 ---
- .../haskell/monadcryptorandom/default.nix     |  16 ---
- .../libraries/haskell/monadlib/default.nix    |  16 ---
- .../libraries/haskell/monadloc-pp/default.nix |  20 ----
- .../libraries/haskell/monadloc/default.nix    |  16 ---
- .../libraries/haskell/monads-tf/default.nix   |  15 ---
- .../libraries/haskell/mongoDB/default.nix     |  22 ----
- .../haskell/mono-traversable/default.nix      |  27 -----
- .../haskell/monoid-extras/default.nix         |  16 ---
- .../haskell/monoid-transformer/default.nix    |  14 ---
- .../libraries/haskell/monomorphic/default.nix |  16 ---
- .../libraries/haskell/mpppc/default.nix       |  16 ---
- .../libraries/haskell/msgpack/default.nix     |  26 -----
- .../libraries/haskell/mtl-prelude/default.nix |  16 ---
- .../libraries/haskell/mtl/2.1.3.1.nix         |  17 ---
- .../libraries/haskell/mtl/2.2.0.1.nix         |  17 ---
- .../libraries/haskell/mtl/2.2.1.nix           |  17 ---
- .../libraries/haskell/mtlparse/default.nix    |  16 ---
- .../libraries/haskell/mueval/default.nix      |  23 ----
- .../libraries/haskell/mueval/wrapper.nix      |  33 ------
- .../libraries/haskell/multiarg/default.nix    |  16 ---
- .../libraries/haskell/multimap/default.nix    |  15 ---
- .../libraries/haskell/multipart/default.nix   |  17 ---
- .../libraries/haskell/multiplate/default.nix  |  17 ---
- .../libraries/haskell/multirec/default.nix    |  15 ---
- .../libraries/haskell/multiset/default.nix    |  14 ---
- .../libraries/haskell/murmur-hash/default.nix |  15 ---
- .../libraries/haskell/mvc-updates/default.nix |  15 ---
- .../libraries/haskell/mvc/default.nix         |  20 ----
- .../libraries/haskell/mwc-random/default.nix  |  23 ----
- .../haskell/mysql-simple/default.nix          |  21 ----
- .../libraries/haskell/mysql/default.nix       |  17 ---
- .../libraries/haskell/nanospec/default.nix    |  16 ---
- .../libraries/haskell/nat/default.nix         |  14 ---
- .../libraries/haskell/nats/default.nix        |  16 ---
- .../libraries/haskell/naturals/default.nix    |  15 ---
- .../libraries/haskell/ncurses/default.nix     |  19 ----
- .../haskell/netlist-to-vhdl/default.nix       |  15 ---
- .../libraries/haskell/netlist/default.nix     |  15 ---
- .../libraries/haskell/netwire/default.nix     |  23 ----
- .../haskell/network-carbon/default.nix        |  18 ---
- .../haskell/network-conduit-tls/default.nix   |  24 ----
- .../haskell/network-conduit/default.nix       |  17 ---
- .../haskell/network-data/default.nix          |  15 ---
- .../haskell/network-fancy/default.nix         |  15 ---
- .../haskell/network-info/default.nix          |  15 ---
- .../haskell/network-metrics/default.nix       |  17 ---
- .../haskell/network-multicast/default.nix     |  15 ---
- .../haskell/network-protocol-xmpp/default.nix |  21 ----
- .../haskell/network-simple/default.nix        |  18 ---
- .../haskell/network-transport-tcp/default.nix |  21 ----
- .../network-transport-tests/default.nix       |  17 ---
- .../haskell/network-transport/default.nix     |  16 ---
- .../libraries/haskell/network-uri/default.nix |  23 ----
- .../libraries/haskell/network/2.2.1.7.nix     |  16 ---
- .../libraries/haskell/network/2.3.0.13.nix    |  19 ----
- .../libraries/haskell/network/2.5.0.0.nix     |  22 ----
- .../libraries/haskell/network/2.6.0.2.nix     |  16 ---
- .../libraries/haskell/newtype/default.nix     |  14 ---
- .../libraries/haskell/non-empty/default.nix   |  16 ---
- .../haskell/non-negative/default.nix          |  17 ---
- .../libraries/haskell/numbers/default.nix     |  18 ---
- .../haskell/numeric-extras/default.nix        |  15 ---
- .../haskell/numeric-prelude/default.nix       |  24 ----
- .../libraries/haskell/numtype-tf/default.nix  |  15 ---
- .../libraries/haskell/numtype/default.nix     |  15 ---
- .../libraries/haskell/objective/default.nix   |  21 ----
- .../libraries/haskell/oeis/default.nix        |  19 ----
- .../libraries/haskell/ofx/default.nix         |  17 ---
- .../haskell/oo-prototypes/default.nix         |  16 ---
- .../libraries/haskell/opaleye/default.nix     |  27 -----
- .../haskell/openssl-streams/default.nix       |  21 ----
- .../libraries/haskell/operational/default.nix |  18 ---
- .../libraries/haskell/opml/default.nix        |  15 ---
- .../libraries/haskell/options/default.nix     |  18 ---
- .../haskell/optparse-applicative/0.10.0.nix   |  18 ---
- .../haskell/optparse-applicative/0.11.0.1.nix |  17 ---
- .../haskell/pandoc-citeproc/default.nix       |  28 -----
- .../haskell/pandoc-types/default.nix          |  16 ---
- .../libraries/haskell/pandoc/default.nix      |  45 --------
- .../libraries/haskell/pango/default.nix       |  21 ----
- .../libraries/haskell/parallel-io/default.nix |  19 ----
- .../libraries/haskell/parallel/3.2.0.3.nix    |  16 ---
- .../libraries/haskell/parallel/3.2.0.5.nix    |  15 ---
- .../libraries/haskell/parseargs/default.nix   |  17 ---
- .../haskell/parsec-extra/default.nix          |  15 ---
- .../libraries/haskell/parsec/default.nix      |  18 ---
- .../libraries/haskell/parsek/default.nix      |  15 ---
- .../libraries/haskell/parsers/default.nix     |  23 ----
- .../libraries/haskell/parsimony/default.nix   |  15 ---
- .../libraries/haskell/path-pieces/default.nix |  16 ---
- .../libraries/haskell/pathtype/default.nix    |  16 ---
- .../libraries/haskell/patience/default.nix    |  14 ---
- .../haskell/pattern-arrows/default.nix        |  16 ---
- .../libraries/haskell/pbkdf/default.nix       |  17 ---
- .../haskell/pcap-enumerator/default.nix       |  16 ---
- .../libraries/haskell/pcap/default.nix        |  17 ---
- .../libraries/haskell/pcre-light/default.nix  |  16 ---
- .../haskell/pdf-toolbox-content/default.nix   |  21 ----
- .../haskell/pdf-toolbox-core/default.nix      |  21 ----
- .../haskell/pdf-toolbox-document/default.nix  |  22 ----
- .../libraries/haskell/pem/default.nix         |  22 ----
- .../libraries/haskell/permutation/default.nix |  16 ---
- .../haskell/persistent-mysql/default.nix      |  21 ----
- .../haskell/persistent-postgresql/default.nix |  23 ----
- .../haskell/persistent-sqlite/default.nix     |  23 ----
- .../haskell/persistent-template/default.nix   |  26 -----
- .../libraries/haskell/persistent/default.nix  |  32 ------
- .../libraries/haskell/pgm/default.nix         |  16 ---
- .../libraries/haskell/pipes-aeson/default.nix |  23 ----
- .../haskell/pipes-attoparsec/default.nix      |  23 ----
- .../haskell/pipes-binary/default.nix          |  26 -----
- .../haskell/pipes-bytestring/default.nix      |  16 ---
- .../haskell/pipes-concurrency/default.nix     |  17 ---
- .../libraries/haskell/pipes-csv/default.nix   |  24 ----
- .../libraries/haskell/pipes-group/default.nix |  15 ---
- .../libraries/haskell/pipes-http/default.nix  |  17 ---
- .../haskell/pipes-network/default.nix         |  20 ----
- .../libraries/haskell/pipes-parse/default.nix |  16 ---
- .../pipes-postgresql-simple/default.nix       |  21 ----
- .../libraries/haskell/pipes-safe/default.nix  |  16 ---
- .../libraries/haskell/pipes-shell/default.nix |  24 ----
- .../libraries/haskell/pipes-text/default.nix  |  23 ----
- .../libraries/haskell/pipes-zlib/default.nix  |  17 ---
- .../libraries/haskell/pipes/default.nix       |  22 ----
- .../haskell/placeholders/default.nix          |  15 ---
- .../libraries/haskell/plugins/default.nix     |  16 ---
- .../libraries/haskell/pointed/default.nix     |  22 ----
- .../libraries/haskell/pointedlist/default.nix |  15 ---
- .../haskell/polynomials-bernstein/default.nix |  16 ---
- .../libraries/haskell/polyparse/default.nix   |  16 ---
- .../haskell/pool-conduit/default.nix          |  20 ----
- .../libraries/haskell/pop3-client/default.nix |  16 ---
- .../libraries/haskell/poppler/default.nix     |  26 -----
- .../libraries/haskell/posix-paths/default.nix |  15 ---
- .../haskell/postgresql-libpq/default.nix      |  16 ---
- .../haskell/postgresql-simple/default.nix     |  26 -----
- .../libraries/haskell/ppm/default.nix         |  16 ---
- .../libraries/haskell/pqueue/default.nix      |  15 ---
- .../haskell/prelude-extras/default.nix        |  15 ---
- .../haskell/prelude-safeenum/default.nix      |  15 ---
- .../haskell/preprocessor-tools/default.nix    |  16 ---
- .../libraries/haskell/presburger/default.nix  |  17 ---
- .../libraries/haskell/present/default.nix     |  15 ---
- .../libraries/haskell/pretty-show/default.nix |  19 ----
- .../libraries/haskell/prettyclass/default.nix |  14 ---
- .../libraries/haskell/primitive/0.5.0.1.nix   |  16 ---
- .../libraries/haskell/primitive/0.5.1.0.nix   |  16 ---
- .../libraries/haskell/primitive/0.5.3.0.nix   |  16 ---
- .../libraries/haskell/primitive/0.5.4.0.nix   |  15 ---
- .../libraries/haskell/probability/default.nix |  16 ---
- .../haskell/process-conduit/default.nix       |  23 ----
- .../haskell/process-extras/default.nix        |  16 ---
- .../libraries/haskell/process/1.2.0.0.nix     |  16 ---
- .../haskell/product-profunctors/default.nix   |  19 ----
- .../libraries/haskell/profunctors/default.nix |  19 ----
- .../haskell/project-template/default.nix      |  26 -----
- .../haskell/prolog-graph-lib/default.nix      |  18 ---
- .../haskell/prolog-graph/default.nix          |  22 ----
- .../libraries/haskell/prolog/default.nix      |  17 ---
- .../libraries/haskell/protobuf/default.nix    |  25 ----
- .../protocol-buffers-descriptor/default.nix   |  16 ---
- .../haskell/protocol-buffers/default.nix      |  16 ---
- .../libraries/haskell/psqueues/default.nix    |  20 ----
- .../haskell/publicsuffixlist/default.nix      |  17 ---
- .../libraries/haskell/punycode/default.nix    |  18 ---
- .../libraries/haskell/pure-cdb/default.nix    |  17 ---
- .../libraries/haskell/pureMD5/default.nix     |  15 ---
- .../libraries/haskell/purescript/default.nix  |  28 -----
- .../haskell/pwstore-fast/default.nix          |  18 ---
- .../libraries/haskell/qrencode/default.nix    |  16 ---
- .../haskell/quickcheck-assertions/default.nix |  18 ---
- .../haskell/quickcheck-instances/default.nix  |  20 ----
- .../haskell/quickcheck-io/default.nix         |  15 ---
- .../quickcheck-property-monad/default.nix     |  17 ---
- .../haskell/quickcheck-unicode/default.nix    |  16 ---
- .../libraries/haskell/random-fu/default.nix   |  21 ----
- .../haskell/random-shuffle/default.nix        |  15 ---
- .../haskell/random-source/default.nix         |  21 ----
- .../libraries/haskell/random/1.0.1.1.nix      |  16 ---
- .../libraries/haskell/random/1.0.1.3.nix      |  16 ---
- .../libraries/haskell/random/1.1.nix          |  15 ---
- .../libraries/haskell/ranges/default.nix      |  14 ---
- .../haskell/rank1dynamic/default.nix          |  16 ---
- .../haskell/rawStringsQq/default.nix          |  15 ---
- .../haskell/reactive-banana-wx/default.nix    |  20 ----
- .../haskell/reactive-banana/default.nix       |  25 ----
- .../libraries/haskell/readline/default.nix    |  21 ----
- .../libraries/haskell/recaptcha/default.nix   |  16 ---
- .../haskell/recursion-schemes/default.nix     |  16 ---
- .../libraries/haskell/reducers/default.nix    |  23 ----
- .../libraries/haskell/reflection/default.nix  |  16 ---
- .../haskell/regex-applicative/default.nix     |  21 ----
- .../libraries/haskell/regex-base/default.nix  |  16 ---
- .../haskell/regex-compat-tdfa/default.nix     |  16 ---
- .../haskell/regex-compat/default.nix          |  16 ---
- .../haskell/regex-pcre-builtin/default.nix    |  16 ---
- .../libraries/haskell/regex-pcre/default.nix  |  17 ---
- .../libraries/haskell/regex-posix/default.nix |  16 ---
- .../haskell/regex-tdfa-rc/default.nix         |  16 ---
- .../haskell/regex-tdfa-text/default.nix       |  15 ---
- .../libraries/haskell/regex-tdfa/default.nix  |  16 ---
- .../libraries/haskell/regexpr/default.nix     |  16 ---
- .../haskell/regular-xmlpickler/default.nix    |  17 ---
- .../libraries/haskell/regular/default.nix     |  14 ---
- .../libraries/haskell/rematch/default.nix     |  16 ---
- .../libraries/haskell/remote/default.nix      |  19 ----
- .../haskell/repa-algorithms/default.nix       |  18 ---
- .../haskell/repa-examples/default.nix         |  24 ----
- .../libraries/haskell/repa-io/default.nix     |  17 ---
- .../libraries/haskell/repa/default.nix        |  16 ---
- .../libraries/haskell/repr/default.nix        |  19 ----
- .../libraries/haskell/reserve/default.nix     |  23 ----
- .../haskell/resource-pool-catchio/default.nix |  21 ----
- .../haskell/resource-pool/default.nix         |  20 ----
- .../libraries/haskell/resourcet/default.nix   |  22 ----
- .../libraries/haskell/rest-client/default.nix |  24 ----
- .../libraries/haskell/rest-core/default.nix   |  27 -----
- .../libraries/haskell/rest-gen/default.nix    |  31 -----
- .../haskell/rest-happstack/default.nix        |  16 ---
- .../libraries/haskell/rest-snap/default.nix   |  22 ----
- .../haskell/rest-stringmap/default.nix        |  22 ----
- .../libraries/haskell/rest-types/default.nix  |  21 ----
- .../libraries/haskell/rest-wai/default.nix    |  22 ----
- .../libraries/haskell/rethinkdb/default.nix   |  25 ----
- .../libraries/haskell/retry/default.nix       |  23 ----
- .../haskell/reverse-apply/default.nix         |  14 ---
- .../libraries/haskell/rex/default.nix         |  16 ---
- .../libraries/haskell/rfc5051/default.nix     |  16 ---
- .../libraries/haskell/robots-txt/default.nix  |  18 ---
- .../libraries/haskell/rope/default.nix        |  18 ---
- .../libraries/haskell/rosezipper/default.nix  |  14 ---
- .../libraries/haskell/rvar/default.nix        |  16 ---
- .../libraries/haskell/safe/default.nix        |  15 ---
- .../libraries/haskell/safecopy/default.nix    |  21 ----
- .../libraries/haskell/saltine/default.nix     |  22 ----
- .../haskell/sample-frame/default.nix          |  18 ---
- .../libraries/haskell/sbv/default.nix         |  23 ----
- .../libraries/haskell/scientific/0.2.0.2.nix  |  22 ----
- .../libraries/haskell/scientific/0.3.3.3.nix  |  24 ----
- .../haskell/scotty-hastache/default.nix       |  20 ----
- .../libraries/haskell/scotty/default.nix      |  26 -----
- .../libraries/haskell/scrypt/default.nix      |  22 ----
- .../libraries/haskell/sdl2/default.nix        |  17 ---
- .../libraries/haskell/securemem/default.nix   |  16 ---
- .../haskell/semigroupoid-extras/default.nix   |  18 ---
- .../haskell/semigroupoids/default.nix         |  20 ----
- .../libraries/haskell/semigroups/default.nix  |  16 ---
- .../libraries/haskell/sendfile/default.nix    |  16 ---
- .../libraries/haskell/serialport/default.nix  |  17 ---
- .../haskell/servant-client/default.nix        |  27 -----
- .../haskell/servant-docs/default.nix          |  23 ----
- .../haskell/servant-jquery/default.nix        |  22 ----
- .../haskell/servant-server/default.nix        |  31 -----
- .../libraries/haskell/servant/default.nix     |  17 ---
- .../libraries/haskell/setenv/default.nix      |  15 ---
- .../libraries/haskell/setlocale/default.nix   |  15 ---
- .../libraries/haskell/shake/default.nix       |  27 -----
- .../haskell/shakespeare-css/default.nix       |  17 ---
- .../haskell/shakespeare-i18n/default.nix      |  17 ---
- .../haskell/shakespeare-js/default.nix        |  17 ---
- .../haskell/shakespeare-text/default.nix      |  17 ---
- .../libraries/haskell/shakespeare/default.nix |  25 ----
- .../haskell/shell-conduit/default.nix         |  25 ----
- .../libraries/haskell/shellish/default.nix    |  16 ---
- .../libraries/haskell/shellmate/default.nix   |  17 ---
- .../libraries/haskell/shelly/default.nix      |  23 ----
- .../libraries/haskell/show/default.nix        |  15 ---
- .../libraries/haskell/silently/default.nix    |  17 ---
- .../haskell/simple-conduit/default.nix        |  26 -----
- .../haskell/simple-reflect/default.nix        |  15 ---
- .../haskell/simple-sendfile/default.nix       |  19 ----
- .../haskell/simple-sql-parser/default.nix     |  21 ----
- .../libraries/haskell/singletons/default.nix  |  22 ----
- .../libraries/haskell/singletons/test.patch   |  12 --
- .../libraries/haskell/sitemap/default.nix     |  16 ---
- .../libraries/haskell/sized-types/default.nix |  20 ----
- .../libraries/haskell/sized/default.nix       |  18 ---
- .../libraries/haskell/skein/default.nix       |  18 ---
- .../libraries/haskell/slack-api/default.nix   |  19 ----
- .../libraries/haskell/smallcheck/default.nix  |  17 ---
- .../libraries/haskell/smtLib/default.nix      |  15 ---
- .../libraries/haskell/smtp-mail/default.nix   |  21 ----
- .../libraries/haskell/smtps-gmail/default.nix |  23 ----
- .../libraries/haskell/snap-blaze/default.nix  |  16 ---
- .../libraries/haskell/snap-cors/default.nix   |  21 ----
- .../haskell/snap-error-collector/default.nix  |  22 ----
- .../haskell/snap-web-routes/default.nix       |  17 ---
- .../libraries/haskell/snap/core.nix           |  27 -----
- .../libraries/haskell/snap/loader-dynamic.nix |  18 ---
- .../libraries/haskell/snap/loader-static.nix  |  15 ---
- .../libraries/haskell/snap/server.nix         |  29 -----
- .../libraries/haskell/snap/snap.nix           |  30 -----
- .../haskell/snaplet-acid-state/default.nix    |  18 ---
- .../snaplet-postgresql-simple/default.nix     |  24 ----
- .../haskell/snaplet-redis/default.nix         |  21 ----
- .../haskell/snaplet-stripe/default.nix        |  23 ----
- .../libraries/haskell/snowball/default.nix    |  23 ----
- .../haskell/socket-activation/default.nix     |  17 ---
- .../libraries/haskell/socket-io/default.nix   |  21 ----
- .../libraries/haskell/socks/default.nix       |  16 ---
- .../libraries/haskell/sodium/default.nix      |  15 ---
- .../libraries/haskell/sourcemap/default.nix   |  19 ----
- .../libraries/haskell/sparse/default.nix      |  30 -----
- .../libraries/haskell/spawn/default.nix       |  14 ---
- .../libraries/haskell/speculation/default.nix |  16 ---
- .../libraries/haskell/split/0.1.4.3.nix       |  16 ---
- .../libraries/haskell/split/0.2.2.nix         |  16 ---
- .../libraries/haskell/spoon/default.nix       |  15 ---
- .../haskell/sqlite-simple/default.nix         |  22 ----
- .../libraries/haskell/srcloc/default.nix      |  15 ---
- .../libraries/haskell/state-plus/default.nix  |  16 ---
- .../libraries/haskell/stateref/default.nix    |  16 ---
- .../libraries/haskell/statestack/default.nix  |  15 ---
- .../libraries/haskell/statistics/default.nix  |  29 -----
- .../libraries/haskell/statvfs/default.nix     |  14 ---
- .../libraries/haskell/stb-image/default.nix   |  16 ---
- .../libraries/haskell/stm-chans/default.nix   |  16 ---
- .../libraries/haskell/stm-conduit/default.nix |  28 -----
- .../haskell/stm-containers/default.nix        |  27 -----
- .../libraries/haskell/stm-delay/default.nix   |  18 ---
- .../libraries/haskell/stm-stats/default.nix   |  15 ---
- .../libraries/haskell/stm/2.4.2.nix           |  15 ---
- .../libraries/haskell/stm/2.4.3.nix           |  14 ---
- .../haskell/storable-complex/default.nix      |  14 ---
- .../haskell/storable-endian/default.nix       |  15 ---
- .../haskell/storable-record/default.nix       |  19 ----
- .../haskell/streaming-commons/default.nix     |  23 ----
- .../libraries/haskell/streamproc/default.nix  |  16 ---
- .../haskell/strict-concurrency/default.nix    |  18 ---
- .../libraries/haskell/strict/default.nix      |  15 ---
- .../haskell/string-combinators/default.nix    |  15 ---
- .../haskell/string-conversions/default.nix    |  15 ---
- .../libraries/haskell/string-qq/default.nix   |  14 ---
- .../libraries/haskell/stringable/default.nix  |  15 ---
- .../haskell/stringbuilder/default.nix         |  15 ---
- .../libraries/haskell/stringprep/default.nix  |  19 ----
- .../haskell/stringsearch/default.nix          |  15 ---
- .../libraries/haskell/stripe/default.nix      |  23 ----
- .../libraries/haskell/strptime/default.nix    |  15 ---
- .../haskell/stylish-haskell/default.nix       |  26 -----
- .../libraries/haskell/svgcairo/default.nix    |  19 ----
- .../libraries/haskell/syb/0.4.0.nix           |  17 ---
- .../libraries/haskell/syb/0.4.2.nix           |  17 ---
- .../syb/syb-with-class-instances-text.nix     |  15 ---
- .../libraries/haskell/syb/syb-with-class.nix  |  14 ---
- .../libraries/haskell/symbol/default.nix      |  17 ---
- .../libraries/haskell/syntactic/default.nix   |  23 ----
- .../haskell/system-argv0/default.nix          |  16 ---
- .../haskell/system-fileio/default.nix         |  20 ----
- .../haskell/system-filepath/default.nix       |  18 ---
- .../haskell/system-posix-redirect/default.nix |  14 ---
- .../haskell/system-time-monotonic/default.nix |  16 ---
- .../libraries/haskell/syz/default.nix         |  16 ---
- .../libraries/haskell/tables/default.nix      |  26 -----
- .../libraries/haskell/tabular/default.nix     |  17 ---
- .../haskell/tagged-transformer/default.nix    |  21 ----
- .../libraries/haskell/tagged/default.nix      |  15 ---
- .../libraries/haskell/taggy-lens/default.nix  |  19 ----
- .../libraries/haskell/taggy/default.nix       |  26 -----
- .../libraries/haskell/tagshare/default.nix    |  15 ---
- .../libraries/haskell/tagsoup/default.nix     |  18 ---
- .../haskell/tagstream-conduit/default.nix     |  23 ----
- .../libraries/haskell/tar/default.nix         |  16 ---
- .../haskell/tasty-ant-xml/default.nix         |  21 ----
- .../haskell/tasty-golden/default.nix          |  23 ----
- .../libraries/haskell/tasty-hspec/default.nix |  22 ----
- .../libraries/haskell/tasty-hunit/default.nix |  17 ---
- .../haskell/tasty-program/default.nix         |  16 ---
- .../haskell/tasty-quickcheck/default.nix      |  18 ---
- .../libraries/haskell/tasty-rerun/default.nix |  22 ----
- .../haskell/tasty-smallcheck/default.nix      |  17 ---
- .../libraries/haskell/tasty-th/default.nix    |  17 ---
- .../libraries/haskell/tasty/default.nix       |  22 ----
- .../libraries/haskell/tcache-AWS/default.nix  |  16 ---
- .../haskell/template-default/default.nix      |  17 ---
- .../libraries/haskell/template/default.nix    |  15 ---
- .../haskell/temporary-rc/default.nix          |  16 ---
- .../libraries/haskell/temporary/default.nix   |  17 ---
- .../haskell/terminal-progress-bar/default.nix |  21 ----
- .../haskell/terminal-size/default.nix         |  14 ---
- .../libraries/haskell/terminfo/default.nix    |  16 ---
- .../haskell/test-framework-hunit/default.nix  |  16 ---
- .../test-framework-quickcheck2/default.nix    |  19 ----
- .../test-framework-smallcheck/default.nix     |  16 ---
- .../test-framework-th-prime/default.nix       |  15 ---
- .../haskell/test-framework-th/default.nix     |  20 ----
- .../haskell/test-framework/default.nix        |  22 ----
- .../libraries/haskell/test-simple/default.nix |  16 ---
- .../haskell/testing-feat/default.nix          |  15 ---
- .../libraries/haskell/texmath/default.nix     |  21 ----
- .../libraries/haskell/text-binary/default.nix |  16 ---
- .../libraries/haskell/text-format/default.nix |  16 ---
- .../libraries/haskell/text-icu/default.nix    |  23 ----
- .../haskell/text-stream-decode/default.nix    |  17 ---
- .../libraries/haskell/text/0.11.2.3.nix       |  24 ----
- .../libraries/haskell/text/1.1.1.3.nix        |  24 ----
- .../libraries/haskell/text/1.2.0.3.nix        |  23 ----
- .../libraries/haskell/tf-random/default.nix   |  15 ---
- .../libraries/haskell/th-desugar/default.nix  |  19 ----
- .../haskell/th-expand-syns/default.nix        |  15 ---
- .../libraries/haskell/th-extras/default.nix   |  16 ---
- .../haskell/th-lift-instances/default.nix     |  18 ---
- .../libraries/haskell/th-lift/default.nix     |  15 ---
- .../libraries/haskell/th-orphans/default.nix  |  16 ---
- .../haskell/th-reify-many/default.nix         |  16 ---
- .../libraries/haskell/these/default.nix       |  22 ----
- .../libraries/haskell/thespian/default.nix    |  16 ---
- .../haskell/thread-local-storage/default.nix  |  16 ---
- .../haskell/threadmanager/default.nix         |  14 ---
- .../libraries/haskell/threads/default.nix     |  23 ----
- .../haskell/threepenny-gui/default.nix        |  30 -----
- .../libraries/haskell/thyme/default.nix       |  28 -----
- .../libraries/haskell/time-compat/default.nix |  16 ---
- .../haskell/time-recurrence/default.nix       |  21 ----
- .../libraries/haskell/time/1.1.2.4.nix        |  16 ---
- .../libraries/haskell/time/1.5.nix            |  22 ----
- .../libraries/haskell/timeparsers/default.nix |  16 ---
- .../libraries/haskell/timerep/default.nix     |  15 ---
- .../haskell/timezone-olson/default.nix        |  17 ---
- .../haskell/timezone-series/default.nix       |  17 ---
- .../libraries/haskell/tls/default.nix         |  32 ------
- .../libraries/haskell/torrent/default.nix     |  15 ---
- .../libraries/haskell/tostring/default.nix    |  16 ---
- .../haskell/transformers-base/default.nix     |  16 ---
- .../haskell/transformers-compat/default.nix   |  17 ---
- .../haskell/transformers-free/default.nix     |  16 ---
- .../haskell/transformers/0.3.0.0.nix          |  15 ---
- .../haskell/transformers/0.4.2.0.nix          |  15 ---
- .../haskell/traverse-with-class/default.nix   |  16 ---
- .../libraries/haskell/tree-view/default.nix   |  15 ---
- .../libraries/haskell/trifecta/default.nix    |  25 ----
- .../libraries/haskell/trivia/default.nix      |  17 ---
- .../libraries/haskell/tuple/default.nix       |  15 ---
- .../haskell/twitter-conduit/default.nix       |  36 ------
- .../haskell/twitter-types-lens/default.nix    |  16 ---
- .../haskell/twitter-types/default.nix         |  25 ----
- .../haskell/type-aligned/default.nix          |  15 ---
- .../libraries/haskell/type-eq/default.nix     |  17 ---
- .../haskell/type-equality/default.nix         |  15 ---
- .../type-level-natural-number/default.nix     |  14 ---
- .../haskell/type-natural/default.nix          |  20 ----
- .../haskell/typography-geometry/default.nix   |  16 ---
- .../libraries/haskell/tz/default.nix          |  24 ----
- .../libraries/haskell/tzdata/default.nix      |  22 ----
- .../haskell/unbound-generics/default.nix      |  19 ----
- .../libraries/haskell/unbound/default.nix     |  16 ---
- .../haskell/unbounded-delays/default.nix      |  15 ---
- .../haskell/unification-fd/default.nix        |  16 ---
- .../libraries/haskell/union-find/default.nix  |  16 ---
- .../libraries/haskell/uniplate/default.nix    |  16 ---
- .../libraries/haskell/unique/default.nix      |  14 ---
- .../libraries/haskell/uniqueid/default.nix    |  17 ---
- .../libraries/haskell/units/default.nix       |  24 ----
- .../haskell/unix-bytestring/default.nix       |  15 ---
- .../libraries/haskell/unix-compat/default.nix |  15 ---
- .../libraries/haskell/unix-memory/default.nix |  16 ---
- .../haskell/unix-process-conduit/default.nix  |  19 ----
- .../libraries/haskell/unix-time/default.nix   |  16 ---
- .../libraries/haskell/unlambda/default.nix    |  18 ---
- .../haskell/unordered-containers/default.nix  |  23 ----
- .../libraries/haskell/uri-encode/default.nix  |  19 ----
- .../libraries/haskell/uri/default.nix         |  16 ---
- .../libraries/haskell/url/default.nix         |  16 ---
- .../libraries/haskell/urlencoded/default.nix  |  19 ----
- .../libraries/haskell/usb/default.nix         |  17 ---
- .../libraries/haskell/utf8-light/default.nix  |  14 ---
- .../libraries/haskell/utf8-string/default.nix |  20 ----
- .../libraries/haskell/utility-ht/default.nix  |  15 ---
- .../haskell/uu-interleaved/default.nix        |  15 ---
- .../libraries/haskell/uu-options/default.nix  |  20 ----
- .../haskell/uu-parsinglib/default.nix         |  16 ---
- .../libraries/haskell/uuid/default.nix        |  27 -----
- .../libraries/haskell/uulib/default.nix       |  15 ---
- .../haskell/vacuum-cairo/default.nix          |  20 ----
- .../haskell/vacuum-graphviz/default.nix       |  16 ---
- .../libraries/haskell/vacuum/default.nix      |  16 ---
- .../libraries/haskell/vado/default.nix        |  19 ----
- .../libraries/haskell/validation/default.nix  |  21 ----
- .../libraries/haskell/vault/default.nix       |  17 ---
- .../haskell/vcs-revision/default.nix          |  14 ---
- .../libraries/haskell/vcsgui/default.nix      |  18 ---
- .../libraries/haskell/vcswrapper/default.nix  |  19 ----
- .../libraries/haskell/vect/default.nix        |  16 ---
- .../haskell/vector-algorithms/default.nix     |  19 ----
- .../vector-binary-instances/default.nix       |  16 ---
- .../libraries/haskell/vector-fftw/default.nix |  17 ---
- .../haskell/vector-instances/default.nix      |  19 ----
- .../haskell/vector-space-points/default.nix   |  15 ---
- .../haskell/vector-space/default.nix          |  15 ---
- .../haskell/vector-th-unbox/default.nix       |  16 ---
- .../libraries/haskell/vector/0.10.12.2.nix    |  23 ----
- .../libraries/haskell/vector/0.10.9.3.nix     |  18 ---
- .../libraries/haskell/vinyl/default.nix       |  15 ---
- .../haskell/vk-aws-route53/default.nix        |  19 ----
- .../haskell/vk-posix-pty/default.nix          |  17 ---
- .../libraries/haskell/void/default.nix        |  16 ---
- .../libraries/haskell/vty-ui/default.nix      |  24 ----
- .../libraries/haskell/vty/default.nix         |  34 ------
- .../haskell/wai-app-static/default.nix        |  33 ------
- .../libraries/haskell/wai-conduit/default.nix |  16 ---
- .../libraries/haskell/wai-extra/default.nix   |  31 -----
- .../haskell/wai-handler-fastcgi/default.nix   |  17 ---
- .../haskell/wai-handler-launch/default.nix    |  19 ----
- .../libraries/haskell/wai-logger/default.nix  |  22 ----
- .../haskell/wai-middleware-static/default.nix |  17 ---
- .../libraries/haskell/wai-test/default.nix    |  17 ---
- .../libraries/haskell/wai-util/default.nix    |  22 ----
- .../haskell/wai-websockets/default.nix        |  24 ----
- .../libraries/haskell/wai/default.nix         |  17 ---
- .../libraries/haskell/warp-tls/default.nix    |  20 ----
- .../libraries/haskell/warp/default.nix        |  30 -----
- .../libraries/haskell/wcwidth/default.nix     |  19 ----
- .../haskell/web-routes-boomerang/default.nix  |  16 ---
- .../haskell/web-routes-happstack/default.nix  |  15 ---
- .../libraries/haskell/web-routes/default.nix  |  25 ----
- .../libraries/haskell/webdriver/default.nix   |  29 -----
- .../libraries/haskell/webkit/default.nix      |  20 ----
- .../libraries/haskell/webkitgtk3/default.nix  |  20 ----
- .../haskell/websockets-snap/default.nix       |  17 ---
- .../libraries/haskell/websockets/default.nix  |  30 -----
- .../libraries/haskell/wizards/default.nix     |  15 ---
- .../haskell/wl-pprint-extras/default.nix      |  19 ----
- .../haskell/wl-pprint-terminfo/default.nix    |  21 ----
- .../haskell/wl-pprint-text/default.nix        |  16 ---
- .../libraries/haskell/wl-pprint/default.nix   |  14 ---
- .../libraries/haskell/word-trie/default.nix   |  18 ---
- .../libraries/haskell/word8/default.nix       |  15 ---
- .../libraries/haskell/wordexp/default.nix     |  16 ---
- .../libraries/haskell/wreq/default.nix        |  38 -------
- .../haskell/wxHaskell/no-ldconfig.patch       |  10 --
- .../libraries/haskell/wxHaskell/wx.nix        |  17 ---
- .../libraries/haskell/wxHaskell/wxc.nix       |  23 ----
- .../libraries/haskell/wxHaskell/wxcore.nix    |  20 ----
- .../libraries/haskell/wxHaskell/wxdirect.nix  |  19 ----
- .../libraries/haskell/x509-store/default.nix  |  20 ----
- .../libraries/haskell/x509-system/default.nix |  16 ---
- .../haskell/x509-validation/default.nix       |  23 ----
- .../libraries/haskell/x509/default.nix        |  25 ----
- .../libraries/haskell/xdg-basedir/default.nix |  16 ---
- .../libraries/haskell/xdot/default.nix        |  18 ---
- .../libraries/haskell/xhtml/default.nix       |  15 ---
- .../libraries/haskell/xlsx/default.nix        |  28 -----
- .../haskell/xml-conduit-writer/default.nix    |  17 ---
- .../libraries/haskell/xml-conduit/default.nix |  27 -----
- .../libraries/haskell/xml-hamlet/default.nix  |  17 ---
- .../haskell/xml-html-conduit-lens/default.nix |  22 ----
- .../libraries/haskell/xml-lens/default.nix    |  17 ---
- .../libraries/haskell/xml-types/default.nix   |  16 ---
- .../libraries/haskell/xml/default.nix         |  16 ---
- .../libraries/haskell/xmlgen/default.nix      |  18 ---
- .../libraries/haskell/xmlhtml/default.nix     |  19 ----
- .../haskell/xmonad-screenshot/default.nix     |  16 ---
- .../libraries/haskell/xorshift/default.nix    |  15 ---
- .../haskell/xournal-parser/default.nix        |  24 ----
- .../haskell/xournal-types/default.nix         |  17 ---
- .../haskell/xss-sanitize/default.nix          |  23 ----
- .../libraries/haskell/xtest/default.nix       |  16 ---
- .../libraries/haskell/yaml-light/default.nix  |  16 ---
- .../libraries/haskell/yaml/default.nix        |  28 -----
- .../libraries/haskell/yap/default.nix         |  15 ---
- .../haskell/yesod-auth-hashdb/default.nix     |  23 ----
- .../libraries/haskell/yesod-auth/default.nix  |  31 -----
- .../libraries/haskell/yesod-bin/default.nix   |  33 ------
- .../libraries/haskell/yesod-core/default.nix  |  39 -------
- .../haskell/yesod-default/default.nix         |  16 ---
- .../libraries/haskell/yesod-form/default.nix  |  26 -----
- .../libraries/haskell/yesod-json/default.nix  |  16 ---
- .../haskell/yesod-markdown/default.nix        |  21 ----
- .../haskell/yesod-newsfeed/default.nix        |  20 ----
- .../haskell/yesod-pagination/default.nix      |  24 ----
- .../haskell/yesod-persistent/default.nix      |  26 -----
- .../haskell/yesod-routes/default.nix          |  17 ---
- .../haskell/yesod-static/default.nix          |  37 ------
- .../libraries/haskell/yesod-test/default.nix  |  29 -----
- .../libraries/haskell/yesod/default.nix       |  26 -----
- .../haskell/yi-fuzzy-open/default.nix         |  22 ----
- .../libraries/haskell/yi-language/default.nix |  28 -----
- .../libraries/haskell/yi-monokai/default.nix  |  17 ---
- .../libraries/haskell/yi-rope/default.nix     |  21 ----
- .../libraries/haskell/yi-snippet/default.nix  |  17 ---
- .../libraries/haskell/yst/default.nix         |  25 ----
- .../haskell/zeromq-haskell/default.nix        |  21 ----
- .../haskell/zeromq3-haskell/default.nix       |  26 -----
- .../haskell/zeromq4-haskell/default.nix       |  22 ----
- .../libraries/haskell/zip-archive/0.2.2.1.nix |  21 ----
- .../libraries/haskell/zip-archive/0.2.3.5.nix |  20 ----
- .../libraries/haskell/zipper/default.nix      |  16 ---
- .../libraries/haskell/zippers/default.nix     |  17 ---
- .../haskell/zlib-bindings/default.nix         |  17 ---
- .../haskell/zlib-conduit/default.nix          |  17 ---
- .../libraries/haskell/zlib-enum/default.nix   |  18 ---
- .../libraries/haskell/zlib/default.nix        |  15 ---
- 1429 files changed, 27600 deletions(-)
- delete mode 100644 pkgs/development/libraries/haskell/AC-Vector/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/AES/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/BlogLiterately/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/Boolean/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/BoundedChan/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/CC-delcont/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/Cabal/1.16.0.3.nix
- delete mode 100644 pkgs/development/libraries/haskell/Cabal/1.18.1.3.nix
- delete mode 100644 pkgs/development/libraries/haskell/Cabal/1.20.0.3.nix
- delete mode 100644 pkgs/development/libraries/haskell/Cabal/1.22.0.0.nix
- delete mode 100644 pkgs/development/libraries/haskell/Chart-cairo/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/Chart-diagrams/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/Chart-gtk/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/Chart/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/ChasingBottoms/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/ConfigFile/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/CouchDB/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/Crypto/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/DAV/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/DRBG/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/Decimal/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/Diff/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/EitherT/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/Extra-lib/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/FerryCore/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/FontyFruity/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/GLFW-b/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/GLFW/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/GLURaw/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/GLUT/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/GLUtil/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/GenericPretty/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/Glob/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/GlomeVec/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/Graphalyze/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/HDBC/HDBC-odbc.nix
- delete mode 100644 pkgs/development/libraries/haskell/HDBC/HDBC-postgresql.nix
- delete mode 100644 pkgs/development/libraries/haskell/HDBC/HDBC-sqlite3.nix
- delete mode 100644 pkgs/development/libraries/haskell/HDBC/HDBC.nix
- delete mode 100644 pkgs/development/libraries/haskell/HFuse/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/HList/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/HPDF/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/HSH/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/HStringTemplate/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/HTF/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/HTTP/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/HUnit-approx/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/HUnit/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/HaTeX/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/HaXml/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/HandsomeSoup/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/HaskellForMaths/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/HaskellNet-SSL/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/HaskellNet/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/HsOpenSSL/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/HsSyck/0.51.nix
- delete mode 100644 pkgs/development/libraries/haskell/HsSyck/0.52.nix
- delete mode 100644 pkgs/development/libraries/haskell/IORefCAS/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/IOSpec/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/IfElse/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/IntervalMap/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/JuicyPixels-util/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/JuicyPixels/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/List/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/ListLike/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/ListZipper/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/MFlow/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/MaybeT/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/MemoTrie/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/MissingH/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/MonadCatchIO-mtl/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/MonadCatchIO-transformers/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/MonadPrompt/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/MonadRandom/0.2.0.1.nix
- delete mode 100644 pkgs/development/libraries/haskell/MonadRandom/0.3.0.1.nix
- delete mode 100644 pkgs/development/libraries/haskell/NumInstances/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/ObjectName/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/OneTuple/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/OpenAL/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/OpenGL/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/OpenGLRaw/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/PSQueue/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/QuickCheck/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/RSA/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/Ranged-sets/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/Rasterific/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/ReadArgs/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/RefSerialize/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/RepLib/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/SDL-image/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/SDL-mixer/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/SDL-ttf/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/SDL/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/SHA/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/SHA2/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/SMTPClient/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/STMonadTrans/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/SVGFonts/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/SafeSemaphore/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/Shellac/Shellac.nix
- delete mode 100644 pkgs/development/libraries/haskell/StateVar/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/Strafunski-StrategyLib/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/Stream/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/TCache/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/TableAlgebra/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/Tensor/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/Thrift/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/TypeCompose/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/Unixutils/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/Vec/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/WAVE/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/Workflow/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/X11-xft/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/X11/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/Yampa/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/abstract-deque-tests/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/abstract-deque/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/abstract-par/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/accelerate-cuda/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/accelerate-examples/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/accelerate-fft/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/accelerate-io/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/accelerate/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/acid-state/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/acme-lookofdisapproval/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/active/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/ad/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/adjunctions/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/aeson-pretty/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/aeson-qq/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/aeson-utils/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/aeson/0.7.0.4.nix
- delete mode 100644 pkgs/development/libraries/haskell/aeson/0.8.0.2.nix
- delete mode 100644 pkgs/development/libraries/haskell/algebra/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/alsa-core/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/alsa-mixer/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/alsa-pcm/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/amqp/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/annotated-wl-pprint/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/ansi-terminal/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/ansi-wl-pprint/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/appar/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/applicative-quoters/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/ariadne/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/arithmoi/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/arrows/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/asn1-data/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/asn1-encoding/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/asn1-parse/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/asn1-types/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/assert-failure/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/async/2.0.1.4.nix
- delete mode 100644 pkgs/development/libraries/haskell/async/2.0.1.6.nix
- delete mode 100644 pkgs/development/libraries/haskell/atomic-primops/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/attempt/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/atto-lisp/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/attoparsec-binary/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/attoparsec-conduit/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/attoparsec-enumerator/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/attoparsec/0.10.4.0.nix
- delete mode 100644 pkgs/development/libraries/haskell/attoparsec/0.11.3.1.nix
- delete mode 100644 pkgs/development/libraries/haskell/attoparsec/0.12.1.2.nix
- delete mode 100644 pkgs/development/libraries/haskell/authenticate-oauth/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/authenticate/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/auto-update/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/aws-ec2/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/aws/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/base-compat/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/base-prelude/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/base-unicode-symbols/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/base16-bytestring/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/base32-bytestring/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/base64-bytestring/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/base64-string/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/basic-prelude/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/benchpress/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/bencode/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/bencoding/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/bert/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/bifunctors/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/bimap/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/binary-conduit/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/binary-shared/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/binary-strict/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/binary/0.7.2.2.nix
- delete mode 100644 pkgs/development/libraries/haskell/bindings-DSL/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/bindings-GLFW/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/bindings-libusb/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/bindings-portaudio/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/bindings-posix/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/bitarray/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/bitmap/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/bits-atomic/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/bits-extras/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/bitset/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/bktrees/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/blank-canvas/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/blaze-builder-conduit/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/blaze-builder-enumerator/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/blaze-builder/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/blaze-from-html/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/blaze-html/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/blaze-markup/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/blaze-svg/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/blaze-textual/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/bloomfilter/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/bmp/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/bool-extras/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/boomerang/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/bound/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/boundingboxes/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/boxes/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/brainfuck/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/bson/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/bv/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/byteable/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/bytedump/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/byteorder/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/bytes/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/bytestring-lexing/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/bytestring-mmap/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/bytestring-nums/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/bytestring-progress/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/bytestring-show/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/bytestring-trie/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/bzlib/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/cabal-cargs/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/cabal-file-th/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/cabal-lenses/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/cabal-macosx/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/cabalg/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/cairo/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/call/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/carray/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/case-insensitive/1.0.0.1.nix
- delete mode 100644 pkgs/development/libraries/haskell/case-insensitive/1.0.0.2.nix
- delete mode 100644 pkgs/development/libraries/haskell/case-insensitive/1.2.0.1.nix
- delete mode 100644 pkgs/development/libraries/haskell/cassava/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/categories/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/cautious-file/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/cereal-conduit/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/cereal/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/certificate/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/cgi/3001.1.7.5.nix
- delete mode 100644 pkgs/development/libraries/haskell/cgi/3001.2.0.0.nix
- delete mode 100644 pkgs/development/libraries/haskell/cgrep/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/charset/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/charsetdetect-ae/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/chaselev-deque/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/cheapskate/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/checkers/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/chell-quickcheck/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/chell/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/chunked-data/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/cipher-aes/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/cipher-aes128/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/cipher-blowfish/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/cipher-camellia/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/cipher-des/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/cipher-rc4/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/circle-packing/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/citeproc-hs/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/clash-lib/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/clash-prelude/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/classy-prelude-conduit/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/classy-prelude-yesod/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/classy-prelude/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/clay/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/clean-unions/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/clientsession/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/clock/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/cmdargs/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/cmdlib/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/cmdtheline/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/code-builder/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/codec-image-devil/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/colorize-haskell/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/colors/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/colour/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/command-qq/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/comonad-transformers/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/comonad/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/comonads-fd/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/compact-string-fix/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/compdata-param/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/compdata/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/composition/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/compressed/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/concatenative/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/concreteTyperep/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/concurrent-extra/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/concurrent-supply/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/cond/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/conduit-combinators/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/conduit-extra/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/conduit/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/configurator/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/connection/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/constraints/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/continued-fractions/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/contravariant/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/control-bool/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/control-monad-free/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/control-monad-loop/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/converge/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/convertible/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/cookie/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/coroutine-object/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/cprng-aes/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/cpu/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/criterion/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/crypto-api/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/crypto-cipher-tests/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/crypto-cipher-types/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/crypto-conduit/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/crypto-numbers/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/crypto-pubkey-types/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/crypto-pubkey/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/crypto-random-api/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/crypto-random/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/cryptocipher/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/cryptohash-conduit/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/cryptohash-cryptoapi/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/cryptohash/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/css-text/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/csv-conduit/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/csv/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/cuda/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/cufft/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/curl/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/daemons/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/data-accessor/data-accessor-mtl.nix
- delete mode 100644 pkgs/development/libraries/haskell/data-accessor/data-accessor-template.nix
- delete mode 100644 pkgs/development/libraries/haskell/data-accessor/data-accessor-transformers.nix
- delete mode 100644 pkgs/development/libraries/haskell/data-accessor/data-accessor.nix
- delete mode 100644 pkgs/development/libraries/haskell/data-binary-ieee754/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/data-checked/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/data-default-class/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/data-default-instances-base/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/data-default-instances-containers/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/data-default-instances-dlist/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/data-default-instances-old-locale/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/data-default/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/data-fin/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/data-fix/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/data-flags/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/data-hash/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/data-inttrie/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/data-lens-fd/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/data-lens-light/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/data-lens-template/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/data-lens/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/data-memocombinators/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/data-ordlist/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/data-pprint/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/data-reify/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/dataenc/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/date-cache/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/datetime/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/dbmigrations/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/dbus/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/deepseq-generics/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/deepseq-th/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/deepseq/1.2.0.1.nix
- delete mode 100644 pkgs/development/libraries/haskell/deepseq/1.3.0.2.nix
- delete mode 100644 pkgs/development/libraries/haskell/dependent-map/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/dependent-sum-template/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/dependent-sum/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/derive/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/derp/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/diagrams/builder/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/diagrams/builder/wrapper.nix
- delete mode 100644 pkgs/development/libraries/haskell/diagrams/cairo.nix
- delete mode 100644 pkgs/development/libraries/haskell/diagrams/contrib.nix
- delete mode 100644 pkgs/development/libraries/haskell/diagrams/core.nix
- delete mode 100644 pkgs/development/libraries/haskell/diagrams/diagrams.nix
- delete mode 100644 pkgs/development/libraries/haskell/diagrams/gtk.nix
- delete mode 100644 pkgs/development/libraries/haskell/diagrams/lib.nix
- delete mode 100644 pkgs/development/libraries/haskell/diagrams/postscript.nix
- delete mode 100644 pkgs/development/libraries/haskell/diagrams/rasterific.nix
- delete mode 100644 pkgs/development/libraries/haskell/diagrams/svg.nix
- delete mode 100644 pkgs/development/libraries/haskell/dice/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/diff3/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/digest-pure/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/digest/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/digestive-functors-aeson/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/digestive-functors-heist/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/digestive-functors-snap/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/digestive-functors/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/digits/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/dimensional-tf/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/dimensional/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/direct-sqlite/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/directory-layout/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/directory-tree/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/distributed-process-monad-control/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/distributed-process-p2p/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/distributed-process-platform/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/distributed-process/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/distributed-static/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/distributive/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/djinn-ghc/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/djinn-lib/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/djinn/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/dlist-instances/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/dlist/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/dns/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/doctest-prop/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/doctest/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/dom-selector/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/dotgen/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/double-conversion/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/download-curl/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/download/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/dsp/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/dstring/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/dual-tree/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/dynamic-cabal/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/dynamic-state/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/dyre/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/easy-file/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/edit-distance/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/editline/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/either/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/ekg-bosun/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/ekg-carbon/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/ekg-core/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/ekg/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/elerea/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/elevator/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/email-validate/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/enclosed-exceptions/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/encoding/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/engine-io-snap/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/engine-io/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/entropy/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/enumerator/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/enummapset-th/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/enummapset/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/enumset/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/equational-reasoning/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/equivalence/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/erf/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/errorcall-eq-instance/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/errors/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/esqueleto/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/event-list/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/ex-pool/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/exception-mtl/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/exception-transformers/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/exceptions/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/executable-path/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/exhaustive/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/explicit-exception/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/extensible-effects/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/extensible-exceptions/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/extra/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/failure/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/fast-logger/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/fastcgi/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/fay-base/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/fay-text/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/fay/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/fb/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/fclabels/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/fdo-notify/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/feed/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/fgl-visualize/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/fgl/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/file-embed/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/file-location/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/filemanip/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/filestore/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/filesystem-conduit/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/final/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/fingertree/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/fixed-vector/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/fixed/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/flexible-defaults/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/fmlist/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/focus/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/foldl/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/folds/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/force-layout/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/formatting/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/free-game/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/free/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/freetype2/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/fsnotify/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/ftphs/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/funcmp/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/functor-infix/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/fuzzcheck/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/gamma/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/gd/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/gdiff/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/generic-aeson/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/generic-deriving/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/generics-sop/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/geniplate/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/ghc-core/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/ghc-events/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/ghc-heap-view/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/ghc-mod/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/ghc-mtl/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/ghc-parser/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/ghc-paths/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/ghc-paths/ghc-paths-nix.patch
- delete mode 100644 pkgs/development/libraries/haskell/ghc-syb-utils/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/ghc-syb/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/ghc-vis/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/ghcjs-codemirror/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/ghcjs-prim/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/gio/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/git-date/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/github/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/gitit/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/gitlib-libgit2/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/gitlib-test/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/gitlib/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/gl/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/glade/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/glib/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/gloss-accelerate/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/gloss-banana/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/gloss-raster-accelerate/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/gloss-raster/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/gloss-rendering/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/gloss/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/glpk-hs/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/gnuidn/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/gnuplot/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/gnutls/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/graph-wrapper/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/graphscc/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/graphviz/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/greencard/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/grid/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/groom/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/groupoids/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/groups/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/gsasl/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/gtk-traymanager/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/gtk/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/gtk2hs-buildtools/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/gtk3/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/gtkglext/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/gtksourceview2/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hS3/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hackage-db/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/haddock-api/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/haddock-library/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hakyll/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/half/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hamlet/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/handa-gdata/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/happstack/happstack-fastcgi.nix
- delete mode 100644 pkgs/development/libraries/haskell/happstack/happstack-hamlet.nix
- delete mode 100644 pkgs/development/libraries/haskell/happstack/happstack-lite.nix
- delete mode 100644 pkgs/development/libraries/haskell/happstack/happstack-server.nix
- delete mode 100644 pkgs/development/libraries/haskell/hashable-extras/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hashable/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hashed-storage/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hashtables/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hask/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/haskeline-class/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/haskeline/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/haskell-generate/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/haskell-lexer/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/haskell-mpi/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/haskell-names/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/haskell-packages/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/haskell-src-exts/1.15.0.1.nix
- delete mode 100644 pkgs/development/libraries/haskell/haskell-src-exts/1.16.0.1.nix
- delete mode 100644 pkgs/development/libraries/haskell/haskell-src-meta/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/haskell-src/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/haskelldb/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/haskintex/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/haskoin/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/haskore/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hastache/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/haste-compiler/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/haste-perch/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/haxl/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/haxr-th/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/haxr/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hcltest/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hdaemonize/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hedis/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/heist/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/here/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/heredoc/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hex/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hexpat/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hflags/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hfsevents/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hgal/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hi/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/higher-leveldb/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/highlighting-kate/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hindent/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hinotify/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hint/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hit/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hjsmin/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hledger-lib/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hledger-web/build-fix.patch
- delete mode 100644 pkgs/development/libraries/haskell/hledger-web/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hledger/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hlibgit2/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hmatrix-gsl/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hmatrix-special/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hmatrix/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hoauth/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hoauth2/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/holy-project/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hoodle-builder/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hoodle-core/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hoodle-extra/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hoodle-parser/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hoodle-render/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hoodle-types/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hoogle/4.2.34.nix
- delete mode 100644 pkgs/development/libraries/haskell/hoogle/4.2.36.nix
- delete mode 100644 pkgs/development/libraries/haskell/hoogle/hoogle-local-wrapper.sh
- delete mode 100644 pkgs/development/libraries/haskell/hoogle/local.nix
- delete mode 100644 pkgs/development/libraries/haskell/hoopl/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hopenssl/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hosc/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hostname/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hourglass/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hp2any-core/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hp2any-graph/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hplayground/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hs-bibutils/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hsbencher-fusion/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hsbencher/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hsc3-db/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hsc3-dot/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hsc3-lang/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hsc3-process/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hsc3-server/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hsc3/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hsdns/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hse-cpp/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hsemail/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hsimport/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hsini/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hslogger-template/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hslua/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hspec-attoparsec/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hspec-checkers/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hspec-contrib/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hspec-core/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hspec-discover/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hspec-expectations-lens/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hspec-expectations/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hspec-laws/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hspec-meta/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hspec-wai/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hspec/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hspec2/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hspread/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hsshellscript/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hstatsd/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hsyslog/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/html-conduit/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/html/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/http-attoparsec/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/http-client-conduit/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/http-client-multipart/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/http-client-tls/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/http-client/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/http-common/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/http-conduit/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/http-date/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/http-kit/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/http-reverse-proxy/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/http-streams/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/http-types/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/httpd-shed/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hweblib/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hxt-charproperties/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hxt-http/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hxt-pickle-utils/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hxt-regex-xmlschema/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hxt-tagsoup/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hxt-unicode/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hxt-xpath/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hxt/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/hybrid-vectors/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/iCalendar/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/idna/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/ieee754/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/imm/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/implicit/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/indents/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/indexed-free/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/indexed/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/instant-generics/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/interlude/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/intern/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/interpolate/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/interpolatedstring-perl6/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/intervals/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/io-choice/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/io-memoize/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/io-storage/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/io-streams/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/ipprint/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/iproute/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/irc/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/iteratee/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/ivor/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/ivory/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/ix-shapable/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/ixset/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/jack/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/jmacro-rpc-happstack/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/jmacro-rpc-snap/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/jmacro-rpc/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/jmacro/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/jpeg/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/js-flot/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/js-jquery/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/json-assertions/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/json-rpc/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/json-schema/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/json/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/jsonTypes/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/jwt/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/kan-extensions/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/kansas-comet/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/kansas-lava/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/keys/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/knob/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/labeled-tree/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/lambdabot-utils/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/lambdabot/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/lambdabot/deps.patch
- delete mode 100644 pkgs/development/libraries/haskell/lambdabot/wrapper.nix
- delete mode 100644 pkgs/development/libraries/haskell/lambdacube-engine/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/language-c-inline/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/language-c-quote/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/language-c/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/language-ecmascript/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/language-glsl/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/language-haskell-extract/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/language-java/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/language-javascript/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/largeword/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/lattices/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/lazysmallcheck/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/lens-aeson/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/lens-datetime/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/lens-family-core/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/lens-family-th/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/lens-family/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/lens/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/lenses/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/leveldb-haskell/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/libffi/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/libjenkins/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/libjenkins/new-conduit.patch
- delete mode 100644 pkgs/development/libraries/haskell/liblastfm/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/libmpd/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/libnotify/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/libsystemd-journal/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/libxml-sax/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/lifted-async/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/lifted-base/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/lin-alg/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/linear-opengl/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/linear/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/linux-inotify/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/list-t/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/list-tries/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/listExtras/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/lists/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/llvm-general-pure/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/llvm-general/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/loch-th/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/lockfree-queue/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/logfloat/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/logging-facade-journald/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/logging-facade/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/logging/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/logict/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/logsink/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/loop/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/lrucache/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/lushtags/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/lzma-conduit/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/lzma-enumerator/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/maccatcher/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/machines-directory/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/machines-io/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/machines/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/mainland-pretty/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/managed/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/map-syntax/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/markdown-unlit/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/markdown/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/markov-chain/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/math-functions/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/matrix/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/maude/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/meep/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/mersenne-random-pure64/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/mersenne-random/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/midi/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/mime-mail/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/mime-types/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/mime/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/minimorph/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/minioperational/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/miniutter/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/misfortune/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/missing-foreign/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/mmap/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/mmorph/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/modular-arithmetic/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/monad-control/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/monad-coroutine/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/monad-extras/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/monad-journal/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/monad-logger/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/monad-loops/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/monad-par-extras/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/monad-par/0.1.0.3.nix
- delete mode 100644 pkgs/development/libraries/haskell/monad-par/0.3.4.7.nix
- delete mode 100644 pkgs/development/libraries/haskell/monad-parallel/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/monad-peel/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/monad-stm/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/monad-supply/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/monad-unify/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/monadIO/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/monadcryptorandom/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/monadlib/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/monadloc-pp/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/monadloc/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/monads-tf/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/mongoDB/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/mono-traversable/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/monoid-extras/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/monoid-transformer/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/monomorphic/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/mpppc/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/msgpack/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/mtl-prelude/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/mtl/2.1.3.1.nix
- delete mode 100644 pkgs/development/libraries/haskell/mtl/2.2.0.1.nix
- delete mode 100644 pkgs/development/libraries/haskell/mtl/2.2.1.nix
- delete mode 100644 pkgs/development/libraries/haskell/mtlparse/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/mueval/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/mueval/wrapper.nix
- delete mode 100644 pkgs/development/libraries/haskell/multiarg/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/multimap/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/multipart/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/multiplate/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/multirec/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/multiset/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/murmur-hash/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/mvc-updates/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/mvc/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/mwc-random/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/mysql-simple/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/mysql/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/nanospec/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/nat/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/nats/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/naturals/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/ncurses/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/netlist-to-vhdl/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/netlist/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/netwire/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/network-carbon/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/network-conduit-tls/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/network-conduit/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/network-data/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/network-fancy/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/network-info/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/network-metrics/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/network-multicast/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/network-protocol-xmpp/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/network-simple/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/network-transport-tcp/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/network-transport-tests/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/network-transport/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/network-uri/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/network/2.2.1.7.nix
- delete mode 100644 pkgs/development/libraries/haskell/network/2.3.0.13.nix
- delete mode 100644 pkgs/development/libraries/haskell/network/2.5.0.0.nix
- delete mode 100644 pkgs/development/libraries/haskell/network/2.6.0.2.nix
- delete mode 100644 pkgs/development/libraries/haskell/newtype/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/non-empty/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/non-negative/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/numbers/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/numeric-extras/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/numeric-prelude/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/numtype-tf/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/numtype/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/objective/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/oeis/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/ofx/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/oo-prototypes/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/opaleye/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/openssl-streams/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/operational/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/opml/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/options/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/optparse-applicative/0.10.0.nix
- delete mode 100644 pkgs/development/libraries/haskell/optparse-applicative/0.11.0.1.nix
- delete mode 100644 pkgs/development/libraries/haskell/pandoc-citeproc/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/pandoc-types/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/pandoc/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/pango/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/parallel-io/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/parallel/3.2.0.3.nix
- delete mode 100644 pkgs/development/libraries/haskell/parallel/3.2.0.5.nix
- delete mode 100644 pkgs/development/libraries/haskell/parseargs/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/parsec-extra/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/parsec/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/parsek/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/parsers/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/parsimony/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/path-pieces/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/pathtype/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/patience/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/pattern-arrows/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/pbkdf/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/pcap-enumerator/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/pcap/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/pcre-light/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/pdf-toolbox-content/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/pdf-toolbox-core/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/pdf-toolbox-document/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/pem/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/permutation/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/persistent-mysql/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/persistent-postgresql/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/persistent-sqlite/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/persistent-template/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/persistent/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/pgm/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/pipes-aeson/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/pipes-attoparsec/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/pipes-binary/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/pipes-bytestring/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/pipes-concurrency/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/pipes-csv/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/pipes-group/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/pipes-http/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/pipes-network/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/pipes-parse/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/pipes-postgresql-simple/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/pipes-safe/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/pipes-shell/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/pipes-text/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/pipes-zlib/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/pipes/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/placeholders/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/plugins/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/pointed/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/pointedlist/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/polynomials-bernstein/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/polyparse/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/pool-conduit/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/pop3-client/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/poppler/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/posix-paths/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/postgresql-libpq/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/postgresql-simple/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/ppm/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/pqueue/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/prelude-extras/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/prelude-safeenum/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/preprocessor-tools/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/presburger/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/present/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/pretty-show/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/prettyclass/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/primitive/0.5.0.1.nix
- delete mode 100644 pkgs/development/libraries/haskell/primitive/0.5.1.0.nix
- delete mode 100644 pkgs/development/libraries/haskell/primitive/0.5.3.0.nix
- delete mode 100644 pkgs/development/libraries/haskell/primitive/0.5.4.0.nix
- delete mode 100644 pkgs/development/libraries/haskell/probability/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/process-conduit/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/process-extras/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/process/1.2.0.0.nix
- delete mode 100644 pkgs/development/libraries/haskell/product-profunctors/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/profunctors/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/project-template/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/prolog-graph-lib/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/prolog-graph/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/prolog/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/protobuf/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/protocol-buffers-descriptor/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/protocol-buffers/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/psqueues/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/publicsuffixlist/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/punycode/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/pure-cdb/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/pureMD5/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/purescript/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/pwstore-fast/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/qrencode/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/quickcheck-assertions/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/quickcheck-instances/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/quickcheck-io/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/quickcheck-property-monad/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/quickcheck-unicode/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/random-fu/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/random-shuffle/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/random-source/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/random/1.0.1.1.nix
- delete mode 100644 pkgs/development/libraries/haskell/random/1.0.1.3.nix
- delete mode 100644 pkgs/development/libraries/haskell/random/1.1.nix
- delete mode 100644 pkgs/development/libraries/haskell/ranges/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/rank1dynamic/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/rawStringsQq/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/reactive-banana-wx/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/reactive-banana/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/readline/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/recaptcha/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/recursion-schemes/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/reducers/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/reflection/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/regex-applicative/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/regex-base/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/regex-compat-tdfa/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/regex-compat/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/regex-pcre-builtin/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/regex-pcre/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/regex-posix/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/regex-tdfa-rc/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/regex-tdfa-text/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/regex-tdfa/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/regexpr/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/regular-xmlpickler/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/regular/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/rematch/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/remote/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/repa-algorithms/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/repa-examples/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/repa-io/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/repa/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/repr/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/reserve/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/resource-pool-catchio/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/resource-pool/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/resourcet/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/rest-client/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/rest-core/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/rest-gen/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/rest-happstack/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/rest-snap/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/rest-stringmap/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/rest-types/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/rest-wai/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/rethinkdb/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/retry/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/reverse-apply/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/rex/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/rfc5051/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/robots-txt/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/rope/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/rosezipper/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/rvar/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/safe/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/safecopy/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/saltine/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/sample-frame/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/sbv/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/scientific/0.2.0.2.nix
- delete mode 100644 pkgs/development/libraries/haskell/scientific/0.3.3.3.nix
- delete mode 100644 pkgs/development/libraries/haskell/scotty-hastache/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/scotty/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/scrypt/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/sdl2/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/securemem/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/semigroupoid-extras/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/semigroupoids/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/semigroups/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/sendfile/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/serialport/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/servant-client/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/servant-docs/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/servant-jquery/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/servant-server/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/servant/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/setenv/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/setlocale/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/shake/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/shakespeare-css/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/shakespeare-i18n/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/shakespeare-js/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/shakespeare-text/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/shakespeare/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/shell-conduit/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/shellish/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/shellmate/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/shelly/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/show/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/silently/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/simple-conduit/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/simple-reflect/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/simple-sendfile/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/simple-sql-parser/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/singletons/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/singletons/test.patch
- delete mode 100644 pkgs/development/libraries/haskell/sitemap/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/sized-types/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/sized/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/skein/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/slack-api/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/smallcheck/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/smtLib/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/smtp-mail/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/smtps-gmail/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/snap-blaze/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/snap-cors/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/snap-error-collector/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/snap-web-routes/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/snap/core.nix
- delete mode 100644 pkgs/development/libraries/haskell/snap/loader-dynamic.nix
- delete mode 100644 pkgs/development/libraries/haskell/snap/loader-static.nix
- delete mode 100644 pkgs/development/libraries/haskell/snap/server.nix
- delete mode 100644 pkgs/development/libraries/haskell/snap/snap.nix
- delete mode 100644 pkgs/development/libraries/haskell/snaplet-acid-state/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/snaplet-postgresql-simple/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/snaplet-redis/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/snaplet-stripe/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/snowball/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/socket-activation/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/socket-io/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/socks/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/sodium/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/sourcemap/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/sparse/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/spawn/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/speculation/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/split/0.1.4.3.nix
- delete mode 100644 pkgs/development/libraries/haskell/split/0.2.2.nix
- delete mode 100644 pkgs/development/libraries/haskell/spoon/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/sqlite-simple/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/srcloc/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/state-plus/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/stateref/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/statestack/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/statistics/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/statvfs/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/stb-image/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/stm-chans/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/stm-conduit/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/stm-containers/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/stm-delay/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/stm-stats/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/stm/2.4.2.nix
- delete mode 100644 pkgs/development/libraries/haskell/stm/2.4.3.nix
- delete mode 100644 pkgs/development/libraries/haskell/storable-complex/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/storable-endian/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/storable-record/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/streaming-commons/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/streamproc/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/strict-concurrency/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/strict/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/string-combinators/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/string-conversions/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/string-qq/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/stringable/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/stringbuilder/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/stringprep/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/stringsearch/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/stripe/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/strptime/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/stylish-haskell/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/svgcairo/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/syb/0.4.0.nix
- delete mode 100644 pkgs/development/libraries/haskell/syb/0.4.2.nix
- delete mode 100644 pkgs/development/libraries/haskell/syb/syb-with-class-instances-text.nix
- delete mode 100644 pkgs/development/libraries/haskell/syb/syb-with-class.nix
- delete mode 100644 pkgs/development/libraries/haskell/symbol/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/syntactic/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/system-argv0/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/system-fileio/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/system-filepath/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/system-posix-redirect/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/system-time-monotonic/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/syz/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/tables/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/tabular/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/tagged-transformer/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/tagged/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/taggy-lens/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/taggy/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/tagshare/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/tagsoup/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/tagstream-conduit/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/tar/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/tasty-ant-xml/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/tasty-golden/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/tasty-hspec/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/tasty-hunit/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/tasty-program/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/tasty-quickcheck/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/tasty-rerun/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/tasty-smallcheck/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/tasty-th/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/tasty/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/tcache-AWS/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/template-default/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/template/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/temporary-rc/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/temporary/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/terminal-progress-bar/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/terminal-size/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/terminfo/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/test-framework-hunit/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/test-framework-quickcheck2/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/test-framework-smallcheck/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/test-framework-th-prime/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/test-framework-th/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/test-framework/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/test-simple/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/testing-feat/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/texmath/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/text-binary/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/text-format/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/text-icu/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/text-stream-decode/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/text/0.11.2.3.nix
- delete mode 100644 pkgs/development/libraries/haskell/text/1.1.1.3.nix
- delete mode 100644 pkgs/development/libraries/haskell/text/1.2.0.3.nix
- delete mode 100644 pkgs/development/libraries/haskell/tf-random/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/th-desugar/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/th-expand-syns/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/th-extras/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/th-lift-instances/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/th-lift/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/th-orphans/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/th-reify-many/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/these/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/thespian/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/thread-local-storage/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/threadmanager/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/threads/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/threepenny-gui/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/thyme/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/time-compat/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/time-recurrence/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/time/1.1.2.4.nix
- delete mode 100644 pkgs/development/libraries/haskell/time/1.5.nix
- delete mode 100644 pkgs/development/libraries/haskell/timeparsers/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/timerep/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/timezone-olson/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/timezone-series/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/tls/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/torrent/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/tostring/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/transformers-base/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/transformers-compat/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/transformers-free/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/transformers/0.3.0.0.nix
- delete mode 100644 pkgs/development/libraries/haskell/transformers/0.4.2.0.nix
- delete mode 100644 pkgs/development/libraries/haskell/traverse-with-class/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/tree-view/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/trifecta/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/trivia/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/tuple/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/twitter-conduit/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/twitter-types-lens/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/twitter-types/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/type-aligned/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/type-eq/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/type-equality/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/type-level-natural-number/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/type-natural/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/typography-geometry/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/tz/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/tzdata/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/unbound-generics/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/unbound/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/unbounded-delays/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/unification-fd/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/union-find/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/uniplate/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/unique/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/uniqueid/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/units/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/unix-bytestring/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/unix-compat/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/unix-memory/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/unix-process-conduit/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/unix-time/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/unlambda/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/unordered-containers/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/uri-encode/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/uri/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/url/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/urlencoded/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/usb/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/utf8-light/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/utf8-string/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/utility-ht/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/uu-interleaved/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/uu-options/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/uu-parsinglib/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/uuid/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/uulib/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/vacuum-cairo/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/vacuum-graphviz/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/vacuum/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/vado/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/validation/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/vault/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/vcs-revision/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/vcsgui/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/vcswrapper/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/vect/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/vector-algorithms/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/vector-binary-instances/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/vector-fftw/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/vector-instances/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/vector-space-points/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/vector-space/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/vector-th-unbox/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/vector/0.10.12.2.nix
- delete mode 100644 pkgs/development/libraries/haskell/vector/0.10.9.3.nix
- delete mode 100644 pkgs/development/libraries/haskell/vinyl/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/vk-aws-route53/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/vk-posix-pty/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/void/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/vty-ui/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/vty/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/wai-app-static/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/wai-conduit/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/wai-extra/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/wai-handler-fastcgi/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/wai-handler-launch/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/wai-logger/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/wai-middleware-static/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/wai-test/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/wai-util/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/wai-websockets/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/wai/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/warp-tls/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/warp/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/wcwidth/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/web-routes-boomerang/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/web-routes-happstack/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/web-routes/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/webdriver/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/webkit/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/webkitgtk3/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/websockets-snap/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/websockets/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/wizards/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/wl-pprint-extras/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/wl-pprint-terminfo/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/wl-pprint-text/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/wl-pprint/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/word-trie/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/word8/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/wordexp/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/wreq/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/wxHaskell/no-ldconfig.patch
- delete mode 100644 pkgs/development/libraries/haskell/wxHaskell/wx.nix
- delete mode 100644 pkgs/development/libraries/haskell/wxHaskell/wxc.nix
- delete mode 100644 pkgs/development/libraries/haskell/wxHaskell/wxcore.nix
- delete mode 100644 pkgs/development/libraries/haskell/wxHaskell/wxdirect.nix
- delete mode 100644 pkgs/development/libraries/haskell/x509-store/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/x509-system/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/x509-validation/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/x509/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/xdg-basedir/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/xdot/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/xhtml/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/xlsx/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/xml-conduit-writer/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/xml-conduit/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/xml-hamlet/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/xml-html-conduit-lens/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/xml-lens/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/xml-types/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/xml/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/xmlgen/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/xmlhtml/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/xmonad-screenshot/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/xorshift/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/xournal-parser/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/xournal-types/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/xss-sanitize/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/xtest/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/yaml-light/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/yaml/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/yap/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/yesod-auth-hashdb/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/yesod-auth/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/yesod-bin/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/yesod-core/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/yesod-default/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/yesod-form/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/yesod-json/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/yesod-markdown/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/yesod-newsfeed/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/yesod-pagination/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/yesod-persistent/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/yesod-routes/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/yesod-static/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/yesod-test/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/yesod/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/yi-fuzzy-open/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/yi-language/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/yi-monokai/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/yi-rope/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/yi-snippet/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/yst/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/zeromq-haskell/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/zeromq3-haskell/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/zeromq4-haskell/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/zip-archive/0.2.2.1.nix
- delete mode 100644 pkgs/development/libraries/haskell/zip-archive/0.2.3.5.nix
- delete mode 100644 pkgs/development/libraries/haskell/zipper/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/zippers/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/zlib-bindings/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/zlib-conduit/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/zlib-enum/default.nix
- delete mode 100644 pkgs/development/libraries/haskell/zlib/default.nix
+ .../tools/haskell/BNFC/default.nix            | 25 ------------
+ .../tools/haskell/DrIFT/default.nix           | 18 ---------
+ .../tools/haskell/PastePipe/default.nix       | 19 ---------
+ .../tools/haskell/SourceGraph/default.nix     | 23 -----------
+ .../tools/haskell/c2hs/default.nix            | 24 -----------
+ .../tools/haskell/c2hsc/default.nix           | 22 ----------
+ .../tools/haskell/cabal-bounds/default.nix    | 27 -------------
+ .../tools/haskell/cabal-db/default.nix        | 22 ----------
+ .../tools/haskell/cabal-delete/default.nix    | 36 -----------------
+ .../tools/haskell/cabal-ghci/default.nix      | 18 ---------
+ .../tools/haskell/cabal-meta/default.nix      | 20 ----------
+ .../tools/haskell/cabal2ghci/default.nix      | 23 -----------
+ .../tools/haskell/cake3/default.nix           | 25 ------------
+ .../tools/haskell/codex/default.nix           | 26 ------------
+ .../haskell/ghc-events-analyze/default.nix    | 24 -----------
+ .../tools/haskell/ghc-gc-tune/default.nix     | 18 ---------
+ .../tools/haskell/ghcid/default.nix           | 24 -----------
+ .../tools/haskell/graphmod/default.nix        | 18 ---------
+ .../tools/haskell/happy-meta/default.nix      | 16 --------
+ .../tools/haskell/haskdogs/default.nix        | 18 ---------
+ .../tools/haskell/haskell-docs/default.nix    | 26 ------------
+ .../tools/haskell/hasktags/default.nix        | 19 ---------
+ .../tools/haskell/hdevtools/default.nix       | 17 --------
+ .../tools/haskell/hlint/default.nix           | 23 -----------
+ .../tools/haskell/hobbes/default.nix          | 18 ---------
+ .../tools/haskell/hp2any-manager/default.nix  | 24 -----------
+ .../tools/haskell/hsb2hs/default.nix          | 17 --------
+ .../tools/haskell/hscolour/default.nix        | 17 --------
+ .../tools/haskell/hscope/default.nix          | 23 -----------
+ .../tools/haskell/hslogger/default.nix        | 18 ---------
+ .../tools/haskell/ihaskell/default.nix        | 40 -------------------
+ .../tools/haskell/jailbreak-cabal/default.nix | 18 ---------
+ .../tools/haskell/keter/default.nix           | 33 ---------------
+ .../tools/haskell/liquid-fixpoint/default.nix | 26 ------------
+ .../tools/haskell/liquidhaskell/default.nix   | 32 ---------------
+ .../tools/haskell/packdeps/default.nix        | 19 ---------
+ .../tools/haskell/packunused/default.nix      | 23 -----------
+ .../tools/haskell/pointfree/default.nix       | 19 ---------
+ .../tools/haskell/pointful/default.nix        | 18 ---------
+ .../tools/haskell/profiteur/default.nix       | 24 -----------
+ .../tools/haskell/rehoo/default.nix           | 21 ----------
+ .../tools/haskell/splot/default.nix           | 22 ----------
+ .../tools/haskell/threadscope/default.nix     | 24 -----------
+ .../tools/haskell/timeplot/default.nix        | 24 -----------
+ .../development/tools/haskell/una/default.nix | 18 ---------
+ .../tools/haskell/uuagc/bootstrap.nix         | 18 ---------
+ .../development/tools/haskell/uuagc/cabal.nix | 16 --------
+ .../tools/haskell/uuagc/default.nix           | 18 ---------
+ 48 files changed, 1061 deletions(-)
+ delete mode 100644 pkgs/development/tools/haskell/BNFC/default.nix
+ delete mode 100644 pkgs/development/tools/haskell/DrIFT/default.nix
+ delete mode 100644 pkgs/development/tools/haskell/PastePipe/default.nix
+ delete mode 100644 pkgs/development/tools/haskell/SourceGraph/default.nix
+ delete mode 100644 pkgs/development/tools/haskell/c2hs/default.nix
+ delete mode 100644 pkgs/development/tools/haskell/c2hsc/default.nix
+ delete mode 100644 pkgs/development/tools/haskell/cabal-bounds/default.nix
+ delete mode 100644 pkgs/development/tools/haskell/cabal-db/default.nix
+ delete mode 100644 pkgs/development/tools/haskell/cabal-delete/default.nix
+ delete mode 100644 pkgs/development/tools/haskell/cabal-ghci/default.nix
+ delete mode 100644 pkgs/development/tools/haskell/cabal-meta/default.nix
+ delete mode 100644 pkgs/development/tools/haskell/cabal2ghci/default.nix
+ delete mode 100644 pkgs/development/tools/haskell/cake3/default.nix
+ delete mode 100644 pkgs/development/tools/haskell/codex/default.nix
+ delete mode 100644 pkgs/development/tools/haskell/ghc-events-analyze/default.nix
+ delete mode 100644 pkgs/development/tools/haskell/ghc-gc-tune/default.nix
+ delete mode 100644 pkgs/development/tools/haskell/ghcid/default.nix
+ delete mode 100644 pkgs/development/tools/haskell/graphmod/default.nix
+ delete mode 100644 pkgs/development/tools/haskell/happy-meta/default.nix
+ delete mode 100644 pkgs/development/tools/haskell/haskdogs/default.nix
+ delete mode 100644 pkgs/development/tools/haskell/haskell-docs/default.nix
+ delete mode 100644 pkgs/development/tools/haskell/hasktags/default.nix
+ delete mode 100644 pkgs/development/tools/haskell/hdevtools/default.nix
+ delete mode 100644 pkgs/development/tools/haskell/hlint/default.nix
+ delete mode 100644 pkgs/development/tools/haskell/hobbes/default.nix
+ delete mode 100644 pkgs/development/tools/haskell/hp2any-manager/default.nix
+ delete mode 100644 pkgs/development/tools/haskell/hsb2hs/default.nix
+ delete mode 100644 pkgs/development/tools/haskell/hscolour/default.nix
+ delete mode 100644 pkgs/development/tools/haskell/hscope/default.nix
+ delete mode 100644 pkgs/development/tools/haskell/hslogger/default.nix
+ delete mode 100644 pkgs/development/tools/haskell/ihaskell/default.nix
+ delete mode 100644 pkgs/development/tools/haskell/jailbreak-cabal/default.nix
+ delete mode 100644 pkgs/development/tools/haskell/keter/default.nix
+ delete mode 100644 pkgs/development/tools/haskell/liquid-fixpoint/default.nix
+ delete mode 100644 pkgs/development/tools/haskell/liquidhaskell/default.nix
+ delete mode 100644 pkgs/development/tools/haskell/packdeps/default.nix
+ delete mode 100644 pkgs/development/tools/haskell/packunused/default.nix
+ delete mode 100644 pkgs/development/tools/haskell/pointfree/default.nix
+ delete mode 100644 pkgs/development/tools/haskell/pointful/default.nix
+ delete mode 100644 pkgs/development/tools/haskell/profiteur/default.nix
+ delete mode 100644 pkgs/development/tools/haskell/rehoo/default.nix
+ delete mode 100644 pkgs/development/tools/haskell/splot/default.nix
+ delete mode 100644 pkgs/development/tools/haskell/threadscope/default.nix
+ delete mode 100644 pkgs/development/tools/haskell/timeplot/default.nix
+ delete mode 100644 pkgs/development/tools/haskell/una/default.nix
+ delete mode 100644 pkgs/development/tools/haskell/uuagc/bootstrap.nix
+ delete mode 100644 pkgs/development/tools/haskell/uuagc/cabal.nix
+ delete mode 100644 pkgs/development/tools/haskell/uuagc/default.nix
 
-[nixlore: this patch is 1529833 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/libraries/haskell/AC-Vector/default.nix b/pkgs/development/libraries/haskell/AC-Vector/default.nix
-diff --git a/pkgs/development/libraries/haskell/AES/default.nix b/pkgs/development/libraries/haskell/AES/default.nix
-diff --git a/pkgs/development/libraries/haskell/BlogLiterately/default.nix b/pkgs/development/libraries/haskell/BlogLiterately/default.nix
-diff --git a/pkgs/development/libraries/haskell/Boolean/default.nix b/pkgs/development/libraries/haskell/Boolean/default.nix
-diff --git a/pkgs/development/libraries/haskell/BoundedChan/default.nix b/pkgs/development/libraries/haskell/BoundedChan/default.nix
-diff --git a/pkgs/development/libraries/haskell/CC-delcont/default.nix b/pkgs/development/libraries/haskell/CC-delcont/default.nix
-diff --git a/pkgs/development/libraries/haskell/Cabal/1.16.0.3.nix b/pkgs/development/libraries/haskell/Cabal/1.16.0.3.nix
-diff --git a/pkgs/development/libraries/haskell/Cabal/1.18.1.3.nix b/pkgs/development/libraries/haskell/Cabal/1.18.1.3.nix
-diff --git a/pkgs/development/libraries/haskell/Cabal/1.20.0.3.nix b/pkgs/development/libraries/haskell/Cabal/1.20.0.3.nix
-diff --git a/pkgs/development/libraries/haskell/Cabal/1.22.0.0.nix b/pkgs/development/libraries/haskell/Cabal/1.22.0.0.nix
-diff --git a/pkgs/development/libraries/haskell/Chart-cairo/default.nix b/pkgs/development/libraries/haskell/Chart-cairo/default.nix
-diff --git a/pkgs/development/libraries/haskell/Chart-diagrams/default.nix b/pkgs/development/libraries/haskell/Chart-diagrams/default.nix
-diff --git a/pkgs/development/libraries/haskell/Chart-gtk/default.nix b/pkgs/development/libraries/haskell/Chart-gtk/default.nix
-diff --git a/pkgs/development/libraries/haskell/Chart/default.nix b/pkgs/development/libraries/haskell/Chart/default.nix
-diff --git a/pkgs/development/libraries/haskell/ChasingBottoms/default.nix b/pkgs/development/libraries/haskell/ChasingBottoms/default.nix
-diff --git a/pkgs/development/libraries/haskell/ConfigFile/default.nix b/pkgs/development/libraries/haskell/ConfigFile/default.nix
-diff --git a/pkgs/development/libraries/haskell/CouchDB/default.nix b/pkgs/development/libraries/haskell/CouchDB/default.nix
-diff --git a/pkgs/development/libraries/haskell/Crypto/default.nix b/pkgs/development/libraries/haskell/Crypto/default.nix
-diff --git a/pkgs/development/libraries/haskell/DAV/default.nix b/pkgs/development/libraries/haskell/DAV/default.nix
-diff --git a/pkgs/development/libraries/haskell/DRBG/default.nix b/pkgs/development/libraries/haskell/DRBG/default.nix
-diff --git a/pkgs/development/libraries/haskell/Decimal/default.nix b/pkgs/development/libraries/haskell/Decimal/default.nix
-diff --git a/pkgs/development/libraries/haskell/Diff/default.nix b/pkgs/development/libraries/haskell/Diff/default.nix
-diff --git a/pkgs/development/libraries/haskell/EitherT/default.nix b/pkgs/development/libraries/haskell/EitherT/default.nix
-diff --git a/pkgs/development/libraries/haskell/Extra-lib/default.nix b/pkgs/development/libraries/haskell/Extra-lib/default.nix
-diff --git a/pkgs/development/libraries/haskell/FerryCore/default.nix b/pkgs/development/libraries/haskell/FerryCore/default.nix
-diff --git a/pkgs/development/libraries/haskell/FontyFruity/default.nix b/pkgs/development/libraries/haskell/FontyFruity/default.nix
-diff --git a/pkgs/development/libraries/haskell/GLFW-b/default.nix b/pkgs/development/libraries/haskell/GLFW-b/default.nix
-diff --git a/pkgs/development/libraries/haskell/GLFW/default.nix b/pkgs/development/libraries/haskell/GLFW/default.nix
-diff --git a/pkgs/development/libraries/haskell/GLURaw/default.nix b/pkgs/development/libraries/haskell/GLURaw/default.nix
-diff --git a/pkgs/development/libraries/haskell/GLUT/default.nix b/pkgs/development/libraries/haskell/GLUT/default.nix
-diff --git a/pkgs/development/libraries/haskell/GLUtil/default.nix b/pkgs/development/libraries/haskell/GLUtil/default.nix
-diff --git a/pkgs/development/libraries/haskell/GenericPretty/default.nix b/pkgs/development/libraries/haskell/GenericPretty/default.nix
-diff --git a/pkgs/development/libraries/haskell/Glob/default.nix b/pkgs/development/libraries/haskell/Glob/default.nix
-diff --git a/pkgs/development/libraries/haskell/GlomeVec/default.nix b/pkgs/development/libraries/haskell/GlomeVec/default.nix
-diff --git a/pkgs/development/libraries/haskell/Graphalyze/default.nix b/pkgs/development/libraries/haskell/Graphalyze/default.nix
-diff --git a/pkgs/development/libraries/haskell/HDBC/HDBC-odbc.nix b/pkgs/development/libraries/haskell/HDBC/HDBC-odbc.nix
-diff --git a/pkgs/development/libraries/haskell/HDBC/HDBC-postgresql.nix b/pkgs/development/libraries/haskell/HDBC/HDBC-postgresql.nix
-diff --git a/pkgs/development/libraries/haskell/HDBC/HDBC-sqlite3.nix b/pkgs/development/libraries/haskell/HDBC/HDBC-sqlite3.nix
-diff --git a/pkgs/development/libraries/haskell/HDBC/HDBC.nix b/pkgs/development/libraries/haskell/HDBC/HDBC.nix
-diff --git a/pkgs/development/libraries/haskell/HFuse/default.nix b/pkgs/development/libraries/haskell/HFuse/default.nix
-diff --git a/pkgs/development/libraries/haskell/HList/default.nix b/pkgs/development/libraries/haskell/HList/default.nix
-diff --git a/pkgs/development/libraries/haskell/HPDF/default.nix b/pkgs/development/libraries/haskell/HPDF/default.nix
-diff --git a/pkgs/development/libraries/haskell/HSH/default.nix b/pkgs/development/libraries/haskell/HSH/default.nix
-diff --git a/pkgs/development/libraries/haskell/HStringTemplate/default.nix b/pkgs/development/libraries/haskell/HStringTemplate/default.nix
-diff --git a/pkgs/development/libraries/haskell/HTF/default.nix b/pkgs/development/libraries/haskell/HTF/default.nix
-diff --git a/pkgs/development/libraries/haskell/HTTP/default.nix b/pkgs/development/libraries/haskell/HTTP/default.nix
-diff --git a/pkgs/development/libraries/haskell/HUnit-approx/default.nix b/pkgs/development/libraries/haskell/HUnit-approx/default.nix
-diff --git a/pkgs/development/libraries/haskell/HUnit/default.nix b/pkgs/development/libraries/haskell/HUnit/default.nix
-diff --git a/pkgs/development/libraries/haskell/HaTeX/default.nix b/pkgs/development/libraries/haskell/HaTeX/default.nix
-diff --git a/pkgs/development/libraries/haskell/HaXml/default.nix b/pkgs/development/libraries/haskell/HaXml/default.nix
-diff --git a/pkgs/development/libraries/haskell/HandsomeSoup/default.nix b/pkgs/development/libraries/haskell/HandsomeSoup/default.nix
-diff --git a/pkgs/development/libraries/haskell/HaskellForMaths/default.nix b/pkgs/development/libraries/haskell/HaskellForMaths/default.nix
-diff --git a/pkgs/development/libraries/haskell/HaskellNet-SSL/default.nix b/pkgs/development/libraries/haskell/HaskellNet-SSL/default.nix
-diff --git a/pkgs/development/libraries/haskell/HaskellNet/default.nix b/pkgs/development/libraries/haskell/HaskellNet/default.nix
-diff --git a/pkgs/development/libraries/haskell/HsOpenSSL/default.nix b/pkgs/development/libraries/haskell/HsOpenSSL/default.nix
-diff --git a/pkgs/development/libraries/haskell/HsSyck/0.51.nix b/pkgs/development/libraries/haskell/HsSyck/0.51.nix
-diff --git a/pkgs/development/libraries/haskell/HsSyck/0.52.nix b/pkgs/development/libraries/haskell/HsSyck/0.52.nix
-diff --git a/pkgs/development/libraries/haskell/IORefCAS/default.nix b/pkgs/development/libraries/haskell/IORefCAS/default.nix
-diff --git a/pkgs/development/libraries/haskell/IOSpec/default.nix b/pkgs/development/libraries/haskell/IOSpec/default.nix
-diff --git a/pkgs/development/libraries/haskell/IfElse/default.nix b/pkgs/development/libraries/haskell/IfElse/default.nix
-diff --git a/pkgs/development/libraries/haskell/IntervalMap/default.nix b/pkgs/development/libraries/haskell/IntervalMap/default.nix
-diff --git a/pkgs/development/libraries/haskell/JuicyPixels-util/default.nix b/pkgs/development/libraries/haskell/JuicyPixels-util/default.nix
-diff --git a/pkgs/development/libraries/haskell/JuicyPixels/default.nix b/pkgs/development/libraries/haskell/JuicyPixels/default.nix
-diff --git a/pkgs/development/libraries/haskell/List/default.nix b/pkgs/development/libraries/haskell/List/default.nix
-diff --git a/pkgs/development/libraries/haskell/ListLike/default.nix b/pkgs/development/libraries/haskell/ListLike/default.nix
-diff --git a/pkgs/development/libraries/haskell/ListZipper/default.nix b/pkgs/development/libraries/haskell/ListZipper/default.nix
-diff --git a/pkgs/development/libraries/haskell/MFlow/default.nix b/pkgs/development/libraries/haskell/MFlow/default.nix
-diff --git a/pkgs/development/libraries/haskell/MaybeT/default.nix b/pkgs/development/libraries/haskell/MaybeT/default.nix
-diff --git a/pkgs/development/libraries/haskell/MemoTrie/default.nix b/pkgs/development/libraries/haskell/MemoTrie/default.nix
-diff --git a/pkgs/development/libraries/haskell/MissingH/default.nix b/pkgs/development/libraries/haskell/MissingH/default.nix
-diff --git a/pkgs/development/libraries/haskell/MonadCatchIO-mtl/default.nix b/pkgs/development/libraries/haskell/MonadCatchIO-mtl/default.nix
-diff --git a/pkgs/development/libraries/haskell/MonadCatchIO-transformers/default.nix b/pkgs/development/libraries/haskell/MonadCatchIO-transformers/default.nix
-diff --git a/pkgs/development/libraries/haskell/MonadPrompt/default.nix b/pkgs/development/libraries/haskell/MonadPrompt/default.nix
-diff --git a/pkgs/development/libraries/haskell/MonadRandom/0.2.0.1.nix b/pkgs/development/libraries/haskell/MonadRandom/0.2.0.1.nix
-diff --git a/pkgs/development/libraries/haskell/MonadRandom/0.3.0.1.nix b/pkgs/development/libraries/haskell/MonadRandom/0.3.0.1.nix
-diff --git a/pkgs/development/libraries/haskell/NumInstances/default.nix b/pkgs/development/libraries/haskell/NumInstances/default.nix
-diff --git a/pkgs/development/libraries/haskell/ObjectName/default.nix b/pkgs/development/libraries/haskell/ObjectName/default.nix
-diff --git a/pkgs/development/libraries/haskell/OneTuple/default.nix b/pkgs/development/libraries/haskell/OneTuple/default.nix
-diff --git a/pkgs/development/libraries/haskell/OpenAL/default.nix b/pkgs/development/libraries/haskell/OpenAL/default.nix
-diff --git a/pkgs/development/libraries/haskell/OpenGL/default.nix b/pkgs/development/libraries/haskell/OpenGL/default.nix
-diff --git a/pkgs/development/libraries/haskell/OpenGLRaw/default.nix b/pkgs/development/libraries/haskell/OpenGLRaw/default.nix
-diff --git a/pkgs/development/libraries/haskell/PSQueue/default.nix b/pkgs/development/libraries/haskell/PSQueue/default.nix
-diff --git a/pkgs/development/libraries/haskell/QuickCheck/default.nix b/pkgs/development/libraries/haskell/QuickCheck/default.nix
-diff --git a/pkgs/development/libraries/haskell/RSA/default.nix b/pkgs/development/libraries/haskell/RSA/default.nix
-diff --git a/pkgs/development/libraries/haskell/Ranged-sets/default.nix b/pkgs/development/libraries/haskell/Ranged-sets/default.nix
-diff --git a/pkgs/development/libraries/haskell/Rasterific/default.nix b/pkgs/development/libraries/haskell/Rasterific/default.nix
-diff --git a/pkgs/development/libraries/haskell/ReadArgs/default.nix b/pkgs/development/libraries/haskell/ReadArgs/default.nix
-diff --git a/pkgs/development/libraries/haskell/RefSerialize/default.nix b/pkgs/development/libraries/haskell/RefSerialize/default.nix
-diff --git a/pkgs/development/libraries/haskell/RepLib/default.nix b/pkgs/development/libraries/haskell/RepLib/default.nix
-diff --git a/pkgs/development/libraries/haskell/SDL-image/default.nix b/pkgs/development/libraries/haskell/SDL-image/default.nix
-diff --git a/pkgs/development/libraries/haskell/SDL-mixer/default.nix b/pkgs/development/libraries/haskell/SDL-mixer/default.nix
-diff --git a/pkgs/development/libraries/haskell/SDL-ttf/default.nix b/pkgs/development/libraries/haskell/SDL-ttf/default.nix
-diff --git a/pkgs/development/libraries/haskell/SDL/default.nix b/pkgs/development/libraries/haskell/SDL/default.nix
-diff --git a/pkgs/development/libraries/haskell/SHA/default.nix b/pkgs/development/libraries/haskell/SHA/default.nix
-diff --git a/pkgs/development/libraries/haskell/SHA2/default.nix b/pkgs/development/libraries/haskell/SHA2/default.nix
-diff --git a/pkgs/development/libraries/haskell/SMTPClient/default.nix b/pkgs/development/libraries/haskell/SMTPClient/default.nix
-diff --git a/pkgs/development/libraries/haskell/STMonadTrans/default.nix b/pkgs/development/libraries/haskell/STMonadTrans/default.nix
-diff --git a/pkgs/development/libraries/haskell/SVGFonts/default.nix b/pkgs/development/libraries/haskell/SVGFonts/default.nix
-diff --git a/pkgs/development/libraries/haskell/SafeSemaphore/default.nix b/pkgs/development/libraries/haskell/SafeSemaphore/default.nix
-diff --git a/pkgs/development/libraries/haskell/Shellac/Shellac.nix b/pkgs/development/libraries/haskell/Shellac/Shellac.nix
-diff --git a/pkgs/development/libraries/haskell/StateVar/default.nix b/pkgs/development/libraries/haskell/StateVar/default.nix
-diff --git a/pkgs/development/libraries/haskell/Strafunski-StrategyLib/default.nix b/pkgs/development/libraries/haskell/Strafunski-StrategyLib/default.nix
-diff --git a/pkgs/development/libraries/haskell/Stream/default.nix b/pkgs/development/libraries/haskell/Stream/default.nix
-diff --git a/pkgs/development/libraries/haskell/TCache/default.nix b/pkgs/development/libraries/haskell/TCache/default.nix
-diff --git a/pkgs/development/libraries/haskell/TableAlgebra/default.nix b/pkgs/development/libraries/haskell/TableAlgebra/default.nix
-diff --git a/pkgs/development/libraries/haskell/Tensor/default.nix b/pkgs/development/libraries/haskell/Tensor/default.nix
-diff --git a/pkgs/development/libraries/haskell/Thrift/default.nix b/pkgs/development/libraries/haskell/Thrift/default.nix
-diff --git a/pkgs/development/libraries/haskell/TypeCompose/default.nix b/pkgs/development/libraries/haskell/TypeCompose/default.nix
-diff --git a/pkgs/development/libraries/haskell/Unixutils/default.nix b/pkgs/development/libraries/haskell/Unixutils/default.nix
-diff --git a/pkgs/development/libraries/haskell/Vec/default.nix b/pkgs/development/libraries/haskell/Vec/default.nix
-diff --git a/pkgs/development/libraries/haskell/WAVE/default.nix b/pkgs/development/libraries/haskell/WAVE/default.nix
-diff --git a/pkgs/development/libraries/haskell/Workflow/default.nix b/pkgs/development/libraries/haskell/Workflow/default.nix
-diff --git a/pkgs/development/libraries/haskell/X11-xft/default.nix b/pkgs/development/libraries/haskell/X11-xft/default.nix
-diff --git a/pkgs/development/libraries/haskell/X11/default.nix b/pkgs/development/libraries/haskell/X11/default.nix
-diff --git a/pkgs/development/libraries/haskell/Yampa/default.nix b/pkgs/development/libraries/haskell/Yampa/default.nix
-diff --git a/pkgs/development/libraries/haskell/abstract-deque-tests/default.nix b/pkgs/development/libraries/haskell/abstract-deque-tests/default.nix
-diff --git a/pkgs/development/libraries/haskell/abstract-deque/default.nix b/pkgs/development/libraries/haskell/abstract-deque/default.nix
-diff --git a/pkgs/development/libraries/haskell/abstract-par/default.nix b/pkgs/development/libraries/haskell/abstract-par/default.nix
-diff --git a/pkgs/development/libraries/haskell/accelerate-cuda/default.nix b/pkgs/development/libraries/haskell/accelerate-cuda/default.nix
-diff --git a/pkgs/development/libraries/haskell/accelerate-examples/default.nix b/pkgs/development/libraries/haskell/accelerate-examples/default.nix
-diff --git a/pkgs/development/libraries/haskell/accelerate-fft/default.nix b/pkgs/development/libraries/haskell/accelerate-fft/default.nix
-diff --git a/pkgs/development/libraries/haskell/accelerate-io/default.nix b/pkgs/development/libraries/haskell/accelerate-io/default.nix
-diff --git a/pkgs/development/libraries/haskell/accelerate/default.nix b/pkgs/development/libraries/haskell/accelerate/default.nix
-diff --git a/pkgs/development/libraries/haskell/acid-state/default.nix b/pkgs/development/libraries/haskell/acid-state/default.nix
-diff --git a/pkgs/development/libraries/haskell/acme-lookofdisapproval/default.nix b/pkgs/development/libraries/haskell/acme-lookofdisapproval/default.nix
-diff --git a/pkgs/development/libraries/haskell/active/default.nix b/pkgs/development/libraries/haskell/active/default.nix
-diff --git a/pkgs/development/libraries/haskell/ad/default.nix b/pkgs/development/libraries/haskell/ad/default.nix
-diff --git a/pkgs/development/libraries/haskell/adjunctions/default.nix b/pkgs/development/libraries/haskell/adjunctions/default.nix
-diff --git a/pkgs/development/libraries/haskell/aeson-pretty/default.nix b/pkgs/development/libraries/haskell/aeson-pretty/default.nix
-diff --git a/pkgs/development/libraries/haskell/aeson-qq/default.nix b/pkgs/development/libraries/haskell/aeson-qq/default.nix
-diff --git a/pkgs/development/libraries/haskell/aeson-utils/default.nix b/pkgs/development/libraries/haskell/aeson-utils/default.nix
-diff --git a/pkgs/development/libraries/haskell/aeson/0.7.0.4.nix b/pkgs/development/libraries/haskell/aeson/0.7.0.4.nix
-diff --git a/pkgs/development/libraries/haskell/aeson/0.8.0.2.nix b/pkgs/development/libraries/haskell/aeson/0.8.0.2.nix
-diff --git a/pkgs/development/libraries/haskell/algebra/default.nix b/pkgs/development/libraries/haskell/algebra/default.nix
-diff --git a/pkgs/development/libraries/haskell/alsa-core/default.nix b/pkgs/development/libraries/haskell/alsa-core/default.nix
-diff --git a/pkgs/development/libraries/haskell/alsa-mixer/default.nix b/pkgs/development/libraries/haskell/alsa-mixer/default.nix
-diff --git a/pkgs/development/libraries/haskell/alsa-pcm/default.nix b/pkgs/development/libraries/haskell/alsa-pcm/default.nix
-diff --git a/pkgs/development/libraries/haskell/amqp/default.nix b/pkgs/development/libraries/haskell/amqp/default.nix
-diff --git a/pkgs/development/libraries/haskell/annotated-wl-pprint/default.nix b/pkgs/development/libraries/haskell/annotated-wl-pprint/default.nix
-diff --git a/pkgs/development/libraries/haskell/ansi-terminal/default.nix b/pkgs/development/libraries/haskell/ansi-terminal/default.nix
-diff --git a/pkgs/development/libraries/haskell/ansi-wl-pprint/default.nix b/pkgs/development/libraries/haskell/ansi-wl-pprint/default.nix
-diff --git a/pkgs/development/libraries/haskell/appar/default.nix b/pkgs/development/libraries/haskell/appar/default.nix
-diff --git a/pkgs/development/libraries/haskell/applicative-quoters/default.nix b/pkgs/development/libraries/haskell/applicative-quoters/default.nix
-diff --git a/pkgs/development/libraries/haskell/ariadne/default.nix b/pkgs/development/libraries/haskell/ariadne/default.nix
-diff --git a/pkgs/development/libraries/haskell/arithmoi/default.nix b/pkgs/development/libraries/haskell/arithmoi/default.nix
-diff --git a/pkgs/development/libraries/haskell/arrows/default.nix b/pkgs/development/libraries/haskell/arrows/default.nix
-diff --git a/pkgs/development/libraries/haskell/asn1-data/default.nix b/pkgs/development/libraries/haskell/asn1-data/default.nix
-diff --git a/pkgs/development/libraries/haskell/asn1-encoding/default.nix b/pkgs/development/libraries/haskell/asn1-encoding/default.nix
-diff --git a/pkgs/development/libraries/haskell/asn1-parse/default.nix b/pkgs/development/libraries/haskell/asn1-parse/default.nix
-diff --git a/pkgs/development/libraries/haskell/asn1-types/default.nix b/pkgs/development/libraries/haskell/asn1-types/default.nix
-diff --git a/pkgs/development/libraries/haskell/assert-failure/default.nix b/pkgs/development/libraries/haskell/assert-failure/default.nix
-diff --git a/pkgs/development/libraries/haskell/async/2.0.1.4.nix b/pkgs/development/libraries/haskell/async/2.0.1.4.nix
-diff --git a/pkgs/development/libraries/haskell/async/2.0.1.6.nix b/pkgs/development/libraries/haskell/async/2.0.1.6.nix
-diff --git a/pkgs/development/libraries/haskell/atomic-primops/default.nix b/pkgs/development/libraries/haskell/atomic-primops/default.nix
-diff --git a/pkgs/development/libraries/haskell/attempt/default.nix b/pkgs/development/libraries/haskell/attempt/default.nix
-diff --git a/pkgs/development/libraries/haskell/atto-lisp/default.nix b/pkgs/development/libraries/haskell/atto-lisp/default.nix
-diff --git a/pkgs/development/libraries/haskell/attoparsec-binary/default.nix b/pkgs/development/libraries/haskell/attoparsec-binary/default.nix
-diff --git a/pkgs/development/libraries/haskell/attoparsec-conduit/default.nix b/pkgs/development/libraries/haskell/attoparsec-conduit/default.nix
-diff --git a/pkgs/development/libraries/haskell/attoparsec-enumerator/default.nix b/pkgs/development/libraries/haskell/attoparsec-enumerator/default.nix
-diff --git a/pkgs/development/libraries/haskell/attoparsec/0.10.4.0.nix b/pkgs/development/libraries/haskell/attoparsec/0.10.4.0.nix
-diff --git a/pkgs/development/libraries/haskell/attoparsec/0.11.3.1.nix b/pkgs/development/libraries/haskell/attoparsec/0.11.3.1.nix
-diff --git a/pkgs/development/libraries/haskell/attoparsec/0.12.1.2.nix b/pkgs/development/libraries/haskell/attoparsec/0.12.1.2.nix
-diff --git a/pkgs/development/libraries/haskell/authenticate-oauth/default.nix b/pkgs/development/libraries/haskell/authenticate-oauth/default.nix
-diff --git a/pkgs/development/libraries/haskell/authenticate/default.nix b/pkgs/development/libraries/haskell/authenticate/default.nix
-diff --git a/pkgs/development/libraries/haskell/auto-update/default.nix b/pkgs/development/libraries/haskell/auto-update/default.nix
-diff --git a/pkgs/development/libraries/haskell/aws-ec2/default.nix b/pkgs/development/libraries/haskell/aws-ec2/default.nix
-diff --git a/pkgs/development/libraries/haskell/aws/default.nix b/pkgs/development/libraries/haskell/aws/default.nix
-diff --git a/pkgs/development/libraries/haskell/base-compat/default.nix b/pkgs/development/libraries/haskell/base-compat/default.nix
-diff --git a/pkgs/development/libraries/haskell/base-prelude/default.nix b/pkgs/development/libraries/haskell/base-prelude/default.nix
-diff --git a/pkgs/development/libraries/haskell/base-unicode-symbols/default.nix b/pkgs/development/libraries/haskell/base-unicode-symbols/default.nix
-diff --git a/pkgs/development/libraries/haskell/base16-bytestring/default.nix b/pkgs/development/libraries/haskell/base16-bytestring/default.nix
-diff --git a/pkgs/development/libraries/haskell/base32-bytestring/default.nix b/pkgs/development/libraries/haskell/base32-bytestring/default.nix
-diff --git a/pkgs/development/libraries/haskell/base64-bytestring/default.nix b/pkgs/development/libraries/haskell/base64-bytestring/default.nix
-diff --git a/pkgs/development/libraries/haskell/base64-string/default.nix b/pkgs/development/libraries/haskell/base64-string/default.nix
-diff --git a/pkgs/development/libraries/haskell/basic-prelude/default.nix b/pkgs/development/libraries/haskell/basic-prelude/default.nix
-diff --git a/pkgs/development/libraries/haskell/benchpress/default.nix b/pkgs/development/libraries/haskell/benchpress/default.nix
-diff --git a/pkgs/development/libraries/haskell/bencode/default.nix b/pkgs/development/libraries/haskell/bencode/default.nix
-diff --git a/pkgs/development/libraries/haskell/bencoding/default.nix b/pkgs/development/libraries/haskell/bencoding/default.nix
-diff --git a/pkgs/development/libraries/haskell/bert/default.nix b/pkgs/development/libraries/haskell/bert/default.nix
-diff --git a/pkgs/development/libraries/haskell/bifunctors/default.nix b/pkgs/development/libraries/haskell/bifunctors/default.nix
-diff --git a/pkgs/development/libraries/haskell/bimap/default.nix b/pkgs/development/libraries/haskell/bimap/default.nix
-diff --git a/pkgs/development/libraries/haskell/binary-conduit/default.nix b/pkgs/development/libraries/haskell/binary-conduit/default.nix
-diff --git a/pkgs/development/libraries/haskell/binary-shared/default.nix b/pkgs/development/libraries/haskell/binary-shared/default.nix
-diff --git a/pkgs/development/libraries/haskell/binary-strict/default.nix b/pkgs/development/libraries/haskell/binary-strict/default.nix
-diff --git a/pkgs/development/libraries/haskell/binary/0.7.2.2.nix b/pkgs/development/libraries/haskell/binary/0.7.2.2.nix
-diff --git a/pkgs/development/libraries/haskell/bindings-DSL/default.nix b/pkgs/development/libraries/haskell/bindings-DSL/default.nix
-diff --git a/pkgs/development/libraries/haskell/bindings-GLFW/default.nix b/pkgs/development/libraries/haskell/bindings-GLFW/default.nix
-diff --git a/pkgs/development/libraries/haskell/bindings-libusb/default.nix b/pkgs/development/libraries/haskell/bindings-libusb/default.nix
-diff --git a/pkgs/development/libraries/haskell/bindings-portaudio/default.nix b/pkgs/development/libraries/haskell/bindings-portaudio/default.nix
-diff --git a/pkgs/development/libraries/haskell/bindings-posix/default.nix b/pkgs/development/libraries/haskell/bindings-posix/default.nix
-diff --git a/pkgs/development/libraries/haskell/bitarray/default.nix b/pkgs/development/libraries/haskell/bitarray/default.nix
-diff --git a/pkgs/development/libraries/haskell/bitmap/default.nix b/pkgs/development/libraries/haskell/bitmap/default.nix
-diff --git a/pkgs/development/libraries/haskell/bits-atomic/default.nix b/pkgs/development/libraries/haskell/bits-atomic/default.nix
-diff --git a/pkgs/development/libraries/haskell/bits-extras/default.nix b/pkgs/development/libraries/haskell/bits-extras/default.nix
-diff --git a/pkgs/development/libraries/haskell/bitset/default.nix b/pkgs/development/libraries/haskell/bitset/default.nix
-diff --git a/pkgs/development/libraries/haskell/bktrees/default.nix b/pkgs/development/libraries/haskell/bktrees/default.nix
-diff --git a/pkgs/development/libraries/haskell/blank-canvas/default.nix b/pkgs/development/libraries/haskell/blank-canvas/default.nix
-diff --git a/pkgs/development/libraries/haskell/blaze-builder-conduit/default.nix b/pkgs/development/libraries/haskell/blaze-builder-conduit/default.nix
-diff --git a/pkgs/development/libraries/haskell/blaze-builder-enumerator/default.nix b/pkgs/development/libraries/haskell/blaze-builder-enumerator/default.nix
-diff --git a/pkgs/development/libraries/haskell/blaze-builder/default.nix b/pkgs/development/libraries/haskell/blaze-builder/default.nix
-diff --git a/pkgs/development/libraries/haskell/blaze-from-html/default.nix b/pkgs/development/libraries/haskell/blaze-from-html/default.nix
-diff --git a/pkgs/development/libraries/haskell/blaze-html/default.nix b/pkgs/development/libraries/haskell/blaze-html/default.nix
-diff --git a/pkgs/development/libraries/haskell/blaze-markup/default.nix b/pkgs/development/libraries/haskell/blaze-markup/default.nix
-diff --git a/pkgs/development/libraries/haskell/blaze-svg/default.nix b/pkgs/development/libraries/haskell/blaze-svg/default.nix
-diff --git a/pkgs/development/libraries/haskell/blaze-textual/default.nix b/pkgs/development/libraries/haskell/blaze-textual/default.nix
-diff --git a/pkgs/development/libraries/haskell/bloomfilter/default.nix b/pkgs/development/libraries/haskell/bloomfilter/default.nix
-diff --git a/pkgs/development/libraries/haskell/bmp/default.nix b/pkgs/development/libraries/haskell/bmp/default.nix
-diff --git a/pkgs/development/libraries/haskell/bool-extras/default.nix b/pkgs/development/libraries/haskell/bool-extras/default.nix
-diff --git a/pkgs/development/libraries/haskell/boomerang/default.nix b/pkgs/development/libraries/haskell/boomerang/default.nix
-diff --git a/pkgs/development/libraries/haskell/bound/default.nix b/pkgs/development/libraries/haskell/bound/default.nix
-diff --git a/pkgs/development/libraries/haskell/boundingboxes/default.nix b/pkgs/development/libraries/haskell/boundingboxes/default.nix
-diff --git a/pkgs/development/libraries/haskell/boxes/default.nix b/pkgs/development/libraries/haskell/boxes/default.nix
-diff --git a/pkgs/development/libraries/haskell/brainfuck/default.nix b/pkgs/development/libraries/haskell/brainfuck/default.nix
-diff --git a/pkgs/development/libraries/haskell/bson/default.nix b/pkgs/development/libraries/haskell/bson/default.nix
-diff --git a/pkgs/development/libraries/haskell/bv/default.nix b/pkgs/development/libraries/haskell/bv/default.nix
-diff --git a/pkgs/development/libraries/haskell/byteable/default.nix b/pkgs/development/libraries/haskell/byteable/default.nix
-diff --git a/pkgs/development/libraries/haskell/bytedump/default.nix b/pkgs/development/libraries/haskell/bytedump/default.nix
-diff --git a/pkgs/development/libraries/haskell/byteorder/default.nix b/pkgs/development/libraries/haskell/byteorder/default.nix
-diff --git a/pkgs/development/libraries/haskell/bytes/default.nix b/pkgs/development/libraries/haskell/bytes/default.nix
-diff --git a/pkgs/development/libraries/haskell/bytestring-lexing/default.nix b/pkgs/development/libraries/haskell/bytestring-lexing/default.nix
-diff --git a/pkgs/development/libraries/haskell/bytestring-mmap/default.nix b/pkgs/development/libraries/haskell/bytestring-mmap/default.nix
-diff --git a/pkgs/development/libraries/haskell/bytestring-nums/default.nix b/pkgs/development/libraries/haskell/bytestring-nums/default.nix
-diff --git a/pkgs/development/libraries/haskell/bytestring-progress/default.nix b/pkgs/development/libraries/haskell/bytestring-progress/default.nix
-diff --git a/pkgs/development/libraries/haskell/bytestring-show/default.nix b/pkgs/development/libraries/haskell/bytestring-show/default.nix
-diff --git a/pkgs/development/libraries/haskell/bytestring-trie/default.nix b/pkgs/development/libraries/haskell/bytestring-trie/default.nix
-diff --git a/pkgs/development/libraries/haskell/bzlib/default.nix b/pkgs/development/libraries/haskell/bzlib/default.nix
-diff --git a/pkgs/development/libraries/haskell/cabal-cargs/default.nix b/pkgs/development/libraries/haskell/cabal-cargs/default.nix
-diff --git a/pkgs/development/libraries/haskell/cabal-file-th/default.nix b/pkgs/development/libraries/haskell/cabal-file-th/default.nix
-diff --git a/pkgs/development/libraries/haskell/cabal-lenses/default.nix b/pkgs/development/libraries/haskell/cabal-lenses/default.nix
-diff --git a/pkgs/development/libraries/haskell/cabal-macosx/default.nix b/pkgs/development/libraries/haskell/cabal-macosx/default.nix
-diff --git a/pkgs/development/libraries/haskell/cabalg/default.nix b/pkgs/development/libraries/haskell/cabalg/default.nix
-diff --git a/pkgs/development/libraries/haskell/cairo/default.nix b/pkgs/development/libraries/haskell/cairo/default.nix
-diff --git a/pkgs/development/libraries/haskell/call/default.nix b/pkgs/development/libraries/haskell/call/default.nix
-diff --git a/pkgs/development/libraries/haskell/carray/default.nix b/pkgs/development/libraries/haskell/carray/default.nix
-diff --git a/pkgs/development/libraries/haskell/case-insensitive/1.0.0.1.nix b/pkgs/development/libraries/haskell/case-insensitive/1.0.0.1.nix
-diff --git a/pkgs/development/libraries/haskell/case-insensitive/1.0.0.2.nix b/pkgs/development/libraries/haskell/case-insensitive/1.0.0.2.nix
-diff --git a/pkgs/development/libraries/haskell/case-insensitive/1.2.0.1.nix b/pkgs/development/libraries/haskell/case-insensitive/1.2.0.1.nix
-diff --git a/pkgs/development/libraries/haskell/cassava/default.nix b/pkgs/development/libraries/haskell/cassava/default.nix
-diff --git a/pkgs/development/libraries/haskell/categories/default.nix b/pkgs/development/libraries/haskell/categories/default.nix
-diff --git a/pkgs/development/libraries/haskell/cautious-file/default.nix b/pkgs/development/libraries/haskell/cautious-file/default.nix
-diff --git a/pkgs/development/libraries/haskell/cereal-conduit/default.nix b/pkgs/development/libraries/haskell/cereal-conduit/default.nix
-diff --git a/pkgs/development/libraries/haskell/cereal/default.nix b/pkgs/development/libraries/haskell/cereal/default.nix
-diff --git a/pkgs/development/libraries/haskell/certificate/default.nix b/pkgs/development/libraries/haskell/certificate/default.nix
-diff --git a/pkgs/development/libraries/haskell/cgi/3001.1.7.5.nix b/pkgs/development/libraries/haskell/cgi/3001.1.7.5.nix
-diff --git a/pkgs/development/libraries/haskell/cgi/3001.2.0.0.nix b/pkgs/development/libraries/haskell/cgi/3001.2.0.0.nix
-diff --git a/pkgs/development/libraries/haskell/cgrep/default.nix b/pkgs/development/libraries/haskell/cgrep/default.nix
-diff --git a/pkgs/development/libraries/haskell/charset/default.nix b/pkgs/development/libraries/haskell/charset/default.nix
-diff --git a/pkgs/development/libraries/haskell/charsetdetect-ae/default.nix b/pkgs/development/libraries/haskell/charsetdetect-ae/default.nix
-diff --git a/pkgs/development/libraries/haskell/chaselev-deque/default.nix b/pkgs/development/libraries/haskell/chaselev-deque/default.nix
-diff --git a/pkgs/development/libraries/haskell/cheapskate/default.nix b/pkgs/development/libraries/haskell/cheapskate/default.nix
-diff --git a/pkgs/development/libraries/haskell/checkers/default.nix b/pkgs/development/libraries/haskell/checkers/default.nix
-diff --git a/pkgs/development/libraries/haskell/chell-quickcheck/default.nix b/pkgs/development/libraries/haskell/chell-quickcheck/default.nix
-diff --git a/pkgs/development/libraries/haskell/chell/default.nix b/pkgs/development/libraries/haskell/chell/default.nix
-diff --git a/pkgs/development/libraries/haskell/chunked-data/default.nix b/pkgs/development/libraries/haskell/chunked-data/default.nix
-diff --git a/pkgs/development/libraries/haskell/cipher-aes/default.nix b/pkgs/development/libraries/haskell/cipher-aes/default.nix
-diff --git a/pkgs/development/libraries/haskell/cipher-aes128/default.nix b/pkgs/development/libraries/haskell/cipher-aes128/default.nix
-diff --git a/pkgs/development/libraries/haskell/cipher-blowfish/default.nix b/pkgs/development/libraries/haskell/cipher-blowfish/default.nix
-diff --git a/pkgs/development/libraries/haskell/cipher-camellia/default.nix b/pkgs/development/libraries/haskell/cipher-camellia/default.nix
-diff --git a/pkgs/development/libraries/haskell/cipher-des/default.nix b/pkgs/development/libraries/haskell/cipher-des/default.nix
-diff --git a/pkgs/development/libraries/haskell/cipher-rc4/default.nix b/pkgs/development/libraries/haskell/cipher-rc4/default.nix
-diff --git a/pkgs/development/libraries/haskell/circle-packing/default.nix b/pkgs/development/libraries/haskell/circle-packing/default.nix
-diff --git a/pkgs/development/libraries/haskell/citeproc-hs/default.nix b/pkgs/development/libraries/haskell/citeproc-hs/default.nix
-diff --git a/pkgs/development/libraries/haskell/clash-lib/default.nix b/pkgs/development/libraries/haskell/clash-lib/default.nix
-diff --git a/pkgs/development/libraries/haskell/clash-prelude/default.nix b/pkgs/development/libraries/haskell/clash-prelude/default.nix
-diff --git a/pkgs/development/libraries/haskell/classy-prelude-conduit/default.nix b/pkgs/development/libraries/haskell/classy-prelude-conduit/default.nix
-diff --git a/pkgs/development/libraries/haskell/classy-prelude-yesod/default.nix b/pkgs/development/libraries/haskell/classy-prelude-yesod/default.nix
-diff --git a/pkgs/development/libraries/haskell/classy-prelude/default.nix b/pkgs/development/libraries/haskell/classy-prelude/default.nix
-diff --git a/pkgs/development/libraries/haskell/clay/default.nix b/pkgs/development/libraries/haskell/clay/default.nix
-diff --git a/pkgs/development/libraries/haskell/clean-unions/default.nix b/pkgs/development/libraries/haskell/clean-unions/default.nix
-diff --git a/pkgs/development/libraries/haskell/clientsession/default.nix b/pkgs/development/libraries/haskell/clientsession/default.nix
-diff --git a/pkgs/development/libraries/haskell/clock/default.nix b/pkgs/development/libraries/haskell/clock/default.nix
-diff --git a/pkgs/development/libraries/haskell/cmdargs/default.nix b/pkgs/development/libraries/haskell/cmdargs/default.nix
-diff --git a/pkgs/development/libraries/haskell/cmdlib/default.nix b/pkgs/development/libraries/haskell/cmdlib/default.nix
-diff --git a/pkgs/development/libraries/haskell/cmdtheline/default.nix b/pkgs/development/libraries/haskell/cmdtheline/default.nix
-diff --git a/pkgs/development/libraries/haskell/code-builder/default.nix b/pkgs/development/libraries/haskell/code-builder/default.nix
-diff --git a/pkgs/development/libraries/haskell/codec-image-devil/default.nix b/pkgs/development/libraries/haskell/codec-image-devil/default.nix
-diff --git a/pkgs/development/libraries/haskell/colorize-haskell/default.nix b/pkgs/development/libraries/haskell/colorize-haskell/default.nix
-diff --git a/pkgs/development/libraries/haskell/colors/default.nix b/pkgs/development/libraries/haskell/colors/default.nix
-diff --git a/pkgs/development/libraries/haskell/colour/default.nix b/pkgs/development/libraries/haskell/colour/default.nix
-diff --git a/pkgs/development/libraries/haskell/command-qq/default.nix b/pkgs/development/libraries/haskell/command-qq/default.nix
-diff --git a/pkgs/development/libraries/haskell/comonad-transformers/default.nix b/pkgs/development/libraries/haskell/comonad-transformers/default.nix
-diff --git a/pkgs/development/libraries/haskell/comonad/default.nix b/pkgs/development/libraries/haskell/comonad/default.nix
-diff --git a/pkgs/development/libraries/haskell/comonads-fd/default.nix b/pkgs/development/libraries/haskell/comonads-fd/default.nix
-diff --git a/pkgs/development/libraries/haskell/compact-string-fix/default.nix b/pkgs/development/libraries/haskell/compact-string-fix/default.nix
-diff --git a/pkgs/development/libraries/haskell/compdata-param/default.nix b/pkgs/development/libraries/haskell/compdata-param/default.nix
-diff --git a/pkgs/development/libraries/haskell/compdata/default.nix b/pkgs/development/libraries/haskell/compdata/default.nix
-diff --git a/pkgs/development/libraries/haskell/composition/default.nix b/pkgs/development/libraries/haskell/composition/default.nix
-diff --git a/pkgs/development/libraries/haskell/compressed/default.nix b/pkgs/development/libraries/haskell/compressed/default.nix
-diff --git a/pkgs/development/libraries/haskell/concatenative/default.nix b/pkgs/development/libraries/haskell/concatenative/default.nix
-diff --git a/pkgs/development/libraries/haskell/concreteTyperep/default.nix b/pkgs/development/libraries/haskell/concreteTyperep/default.nix
-diff --git a/pkgs/development/libraries/haskell/concurrent-extra/default.nix b/pkgs/development/libraries/haskell/concurrent-extra/default.nix
-diff --git a/pkgs/development/libraries/haskell/concurrent-supply/default.nix b/pkgs/development/libraries/haskell/concurrent-supply/default.nix
-diff --git a/pkgs/development/libraries/haskell/cond/default.nix b/pkgs/development/libraries/haskell/cond/default.nix
-diff --git a/pkgs/development/libraries/haskell/conduit-combinators/default.nix b/pkgs/development/libraries/haskell/conduit-combinators/default.nix
-diff --git a/pkgs/development/libraries/haskell/conduit-extra/default.nix b/pkgs/development/libraries/haskell/conduit-extra/default.nix
-diff --git a/pkgs/development/libraries/haskell/conduit/default.nix b/pkgs/development/libraries/haskell/conduit/default.nix
-diff --git a/pkgs/development/libraries/haskell/configurator/default.nix b/pkgs/development/libraries/haskell/configurator/default.nix
-diff --git a/pkgs/development/libraries/haskell/connection/default.nix b/pkgs/development/libraries/haskell/connection/default.nix
-diff --git a/pkgs/development/libraries/haskell/constraints/default.nix b/pkgs/development/libraries/haskell/constraints/default.nix
-diff --git a/pkgs/development/libraries/haskell/continued-fractions/default.nix b/pkgs/development/libraries/haskell/continued-fractions/default.nix
-diff --git a/pkgs/development/libraries/haskell/contravariant/default.nix b/pkgs/development/libraries/haskell/contravariant/default.nix
-diff --git a/pkgs/development/libraries/haskell/control-bool/default.nix b/pkgs/development/libraries/haskell/control-bool/default.nix
-diff --git a/pkgs/development/libraries/haskell/control-monad-free/default.nix b/pkgs/development/libraries/haskell/control-monad-free/default.nix
-diff --git a/pkgs/development/libraries/haskell/control-monad-loop/default.nix b/pkgs/development/libraries/haskell/control-monad-loop/default.nix
-diff --git a/pkgs/development/libraries/haskell/converge/default.nix b/pkgs/development/libraries/haskell/converge/default.nix
-diff --git a/pkgs/development/libraries/haskell/convertible/default.nix b/pkgs/development/libraries/haskell/convertible/default.nix
-diff --git a/pkgs/development/libraries/haskell/cookie/default.nix b/pkgs/development/libraries/haskell/cookie/default.nix
-diff --git a/pkgs/development/libraries/haskell/coroutine-object/default.nix b/pkgs/development/libraries/haskell/coroutine-object/default.nix
-diff --git a/pkgs/development/libraries/haskell/cprng-aes/default.nix b/pkgs/development/libraries/haskell/cprng-aes/default.nix
-diff --git a/pkgs/development/libraries/haskell/cpu/default.nix b/pkgs/development/libraries/haskell/cpu/default.nix
-diff --git a/pkgs/development/libraries/haskell/criterion/default.nix b/pkgs/development/libraries/haskell/criterion/default.nix
-diff --git a/pkgs/development/libraries/haskell/crypto-api/default.nix b/pkgs/development/libraries/haskell/crypto-api/default.nix
-diff --git a/pkgs/development/libraries/haskell/crypto-cipher-tests/default.nix b/pkgs/development/libraries/haskell/crypto-cipher-tests/default.nix
-diff --git a/pkgs/development/libraries/haskell/crypto-cipher-types/default.nix b/pkgs/development/libraries/haskell/crypto-cipher-types/default.nix
-diff --git a/pkgs/development/libraries/haskell/crypto-conduit/default.nix b/pkgs/development/libraries/haskell/crypto-conduit/default.nix
-diff --git a/pkgs/development/libraries/haskell/crypto-numbers/default.nix b/pkgs/development/libraries/haskell/crypto-numbers/default.nix
-diff --git a/pkgs/development/libraries/haskell/crypto-pubkey-types/default.nix b/pkgs/development/libraries/haskell/crypto-pubkey-types/default.nix
-diff --git a/pkgs/development/libraries/haskell/crypto-pubkey/default.nix b/pkgs/development/libraries/haskell/crypto-pubkey/default.nix
-diff --git a/pkgs/development/libraries/haskell/crypto-random-api/default.nix b/pkgs/development/libraries/haskell/crypto-random-api/default.nix
-diff --git a/pkgs/development/libraries/haskell/crypto-random/default.nix b/pkgs/development/libraries/haskell/crypto-random/default.nix
-diff --git a/pkgs/development/libraries/haskell/cryptocipher/default.nix b/pkgs/development/libraries/haskell/cryptocipher/default.nix
-diff --git a/pkgs/development/libraries/haskell/cryptohash-conduit/default.nix b/pkgs/development/libraries/haskell/cryptohash-conduit/default.nix
-diff --git a/pkgs/development/libraries/haskell/cryptohash-cryptoapi/default.nix b/pkgs/development/libraries/haskell/cryptohash-cryptoapi/default.nix
-diff --git a/pkgs/development/libraries/haskell/cryptohash/default.nix b/pkgs/development/libraries/haskell/cryptohash/default.nix
-diff --git a/pkgs/development/libraries/haskell/css-text/default.nix b/pkgs/development/libraries/haskell/css-text/default.nix
-diff --git a/pkgs/development/libraries/haskell/csv-conduit/default.nix b/pkgs/development/libraries/haskell/csv-conduit/default.nix
-diff --git a/pkgs/development/libraries/haskell/csv/default.nix b/pkgs/development/libraries/haskell/csv/default.nix
-diff --git a/pkgs/development/libraries/haskell/cuda/default.nix b/pkgs/development/libraries/haskell/cuda/default.nix
-diff --git a/pkgs/development/libraries/haskell/cufft/default.nix b/pkgs/development/libraries/haskell/cufft/default.nix
-diff --git a/pkgs/development/libraries/haskell/curl/default.nix b/pkgs/development/libraries/haskell/curl/default.nix
-diff --git a/pkgs/development/libraries/haskell/daemons/default.nix b/pkgs/development/libraries/haskell/daemons/default.nix
-diff --git a/pkgs/development/libraries/haskell/data-accessor/data-accessor-mtl.nix b/pkgs/development/libraries/haskell/data-accessor/data-accessor-mtl.nix
-diff --git a/pkgs/development/libraries/haskell/data-accessor/data-accessor-template.nix b/pkgs/development/libraries/haskell/data-accessor/data-accessor-template.nix
-diff --git a/pkgs/development/libraries/haskell/data-accessor/data-accessor-transformers.nix b/pkgs/development/libraries/haskell/data-accessor/data-accessor-transformers.nix
-diff --git a/pkgs/development/libraries/haskell/data-accessor/data-accessor.nix b/pkgs/development/libraries/haskell/data-accessor/data-accessor.nix
-diff --git a/pkgs/development/libraries/haskell/data-binary-ieee754/default.nix b/pkgs/development/libraries/haskell/data-binary-ieee754/default.nix
-diff --git a/pkgs/development/libraries/haskell/data-checked/default.nix b/pkgs/development/libraries/haskell/data-checked/default.nix
-diff --git a/pkgs/development/libraries/haskell/data-default-class/default.nix b/pkgs/development/libraries/haskell/data-default-class/default.nix
-diff --git a/pkgs/development/libraries/haskell/data-default-instances-base/default.nix b/pkgs/development/libraries/haskell/data-default-instances-base/default.nix
-diff --git a/pkgs/development/libraries/haskell/data-default-instances-containers/default.nix b/pkgs/development/libraries/haskell/data-default-instances-containers/default.nix
-diff --git a/pkgs/development/libraries/haskell/data-default-instances-dlist/default.nix b/pkgs/development/libraries/haskell/data-default-instances-dlist/default.nix
-diff --git a/pkgs/development/libraries/haskell/data-default-instances-old-locale/default.nix b/pkgs/development/libraries/haskell/data-default-instances-old-locale/default.nix
-diff --git a/pkgs/development/libraries/haskell/data-default/default.nix b/pkgs/development/libraries/haskell/data-default/default.nix
-diff --git a/pkgs/development/libraries/haskell/data-fin/default.nix b/pkgs/development/libraries/haskell/data-fin/default.nix
-diff --git a/pkgs/development/libraries/haskell/data-fix/default.nix b/pkgs/development/libraries/haskell/data-fix/default.nix
-diff --git a/pkgs/development/libraries/haskell/data-flags/default.nix b/pkgs/development/libraries/haskell/data-flags/default.nix
-diff --git a/pkgs/development/libraries/haskell/data-hash/default.nix b/pkgs/development/libraries/haskell/data-hash/default.nix
-diff --git a/pkgs/development/libraries/haskell/data-inttrie/default.nix b/pkgs/development/libraries/haskell/data-inttrie/default.nix
-diff --git a/pkgs/development/libraries/haskell/data-lens-fd/default.nix b/pkgs/development/libraries/haskell/data-lens-fd/default.nix
-diff --git a/pkgs/development/libraries/haskell/data-lens-light/default.nix b/pkgs/development/libraries/haskell/data-lens-light/default.nix
-diff --git a/pkgs/development/libraries/haskell/data-lens-template/default.nix b/pkgs/development/libraries/haskell/data-lens-template/default.nix
-diff --git a/pkgs/development/libraries/haskell/data-lens/default.nix b/pkgs/development/libraries/haskell/data-lens/default.nix
-diff --git a/pkgs/development/libraries/haskell/data-memocombinators/default.nix b/pkgs/development/libraries/haskell/data-memocombinators/default.nix
-diff --git a/pkgs/development/libraries/haskell/data-ordlist/default.nix b/pkgs/development/libraries/haskell/data-ordlist/default.nix
-diff --git a/pkgs/development/libraries/haskell/data-pprint/default.nix b/pkgs/development/libraries/haskell/data-pprint/default.nix
-diff --git a/pkgs/development/libraries/haskell/data-reify/default.nix b/pkgs/development/libraries/haskell/data-reify/default.nix
-diff --git a/pkgs/development/libraries/haskell/dataenc/default.nix b/pkgs/development/libraries/haskell/dataenc/default.nix
-diff --git a/pkgs/development/libraries/haskell/date-cache/default.nix b/pkgs/development/libraries/haskell/date-cache/default.nix
-diff --git a/pkgs/development/libraries/haskell/datetime/default.nix b/pkgs/development/libraries/haskell/datetime/default.nix
-diff --git a/pkgs/development/libraries/haskell/dbmigrations/default.nix b/pkgs/development/libraries/haskell/dbmigrations/default.nix
-diff --git a/pkgs/development/libraries/haskell/dbus/default.nix b/pkgs/development/libraries/haskell/dbus/default.nix
-diff --git a/pkgs/development/libraries/haskell/deepseq-generics/default.nix b/pkgs/development/libraries/haskell/deepseq-generics/default.nix
-diff --git a/pkgs/development/libraries/haskell/deepseq-th/default.nix b/pkgs/development/libraries/haskell/deepseq-th/default.nix
-diff --git a/pkgs/development/libraries/haskell/deepseq/1.2.0.1.nix b/pkgs/development/libraries/haskell/deepseq/1.2.0.1.nix
-diff --git a/pkgs/development/libraries/haskell/deepseq/1.3.0.2.nix b/pkgs/development/libraries/haskell/deepseq/1.3.0.2.nix
-diff --git a/pkgs/development/libraries/haskell/dependent-map/default.nix b/pkgs/development/libraries/haskell/dependent-map/default.nix
-diff --git a/pkgs/development/libraries/haskell/dependent-sum-template/default.nix b/pkgs/development/libraries/haskell/dependent-sum-template/default.nix
-diff --git a/pkgs/development/libraries/haskell/dependent-sum/default.nix b/pkgs/development/libraries/haskell/dependent-sum/default.nix
-diff --git a/pkgs/development/libraries/haskell/derive/default.nix b/pkgs/development/libraries/haskell/derive/default.nix
-diff --git a/pkgs/development/libraries/haskell/derp/default.nix b/pkgs/development/libraries/haskell/derp/default.nix
-diff --git a/pkgs/development/libraries/haskell/diagrams/builder/default.nix b/pkgs/development/libraries/haskell/diagrams/builder/default.nix
-diff --git a/pkgs/development/libraries/haskell/diagrams/builder/wrapper.nix b/pkgs/development/libraries/haskell/diagrams/builder/wrapper.nix
-diff --git a/pkgs/development/libraries/haskell/diagrams/cairo.nix b/pkgs/development/libraries/haskell/diagrams/cairo.nix
-diff --git a/pkgs/development/libraries/haskell/diagrams/contrib.nix b/pkgs/development/libraries/haskell/diagrams/contrib.nix
-diff --git a/pkgs/development/libraries/haskell/diagrams/core.nix b/pkgs/development/libraries/haskell/diagrams/core.nix
-diff --git a/pkgs/development/libraries/haskell/diagrams/diagrams.nix b/pkgs/development/libraries/haskell/diagrams/diagrams.nix
-diff --git a/pkgs/development/libraries/haskell/diagrams/gtk.nix b/pkgs/development/libraries/haskell/diagrams/gtk.nix
-diff --git a/pkgs/development/libraries/haskell/diagrams/lib.nix b/pkgs/development/libraries/haskell/diagrams/lib.nix
-diff --git a/pkgs/development/libraries/haskell/diagrams/postscript.nix b/pkgs/development/libraries/haskell/diagrams/postscript.nix
-diff --git a/pkgs/development/libraries/haskell/diagrams/rasterific.nix b/pkgs/development/libraries/haskell/diagrams/rasterific.nix
-diff --git a/pkgs/development/libraries/haskell/diagrams/svg.nix b/pkgs/development/libraries/haskell/diagrams/svg.nix
-diff --git a/pkgs/development/libraries/haskell/dice/default.nix b/pkgs/development/libraries/haskell/dice/default.nix
-diff --git a/pkgs/development/libraries/haskell/diff3/default.nix b/pkgs/development/libraries/haskell/diff3/default.nix
-diff --git a/pkgs/development/libraries/haskell/digest-pure/default.nix b/pkgs/development/libraries/haskell/digest-pure/default.nix
-diff --git a/pkgs/development/libraries/haskell/digest/default.nix b/pkgs/development/libraries/haskell/digest/default.nix
-diff --git a/pkgs/development/libraries/haskell/digestive-functors-aeson/default.nix b/pkgs/development/libraries/haskell/digestive-functors-aeson/default.nix
-diff --git a/pkgs/development/libraries/haskell/digestive-functors-heist/default.nix b/pkgs/development/libraries/haskell/digestive-functors-heist/default.nix
-diff --git a/pkgs/development/libraries/haskell/digestive-functors-snap/default.nix b/pkgs/development/libraries/haskell/digestive-functors-snap/default.nix
-diff --git a/pkgs/development/libraries/haskell/digestive-functors/default.nix b/pkgs/development/libraries/haskell/digestive-functors/default.nix
-diff --git a/pkgs/development/libraries/haskell/digits/default.nix b/pkgs/development/libraries/haskell/digits/default.nix
-diff --git a/pkgs/development/libraries/haskell/dimensional-tf/default.nix b/pkgs/development/libraries/haskell/dimensional-tf/default.nix
-diff --git a/pkgs/development/libraries/haskell/dimensional/default.nix b/pkgs/development/libraries/haskell/dimensional/default.nix
-diff --git a/pkgs/development/libraries/haskell/direct-sqlite/default.nix b/pkgs/development/libraries/haskell/direct-sqlite/default.nix
-diff --git a/pkgs/development/libraries/haskell/directory-layout/default.nix b/pkgs/development/libraries/haskell/directory-layout/default.nix
-diff --git a/pkgs/development/libraries/haskell/directory-tree/default.nix b/pkgs/development/libraries/haskell/directory-tree/default.nix
-diff --git a/pkgs/development/libraries/haskell/distributed-process-monad-control/default.nix b/pkgs/development/libraries/haskell/distributed-process-monad-control/default.nix
-diff --git a/pkgs/development/libraries/haskell/distributed-process-p2p/default.nix b/pkgs/development/libraries/haskell/distributed-process-p2p/default.nix
-diff --git a/pkgs/development/libraries/haskell/distributed-process-platform/default.nix b/pkgs/development/libraries/haskell/distributed-process-platform/default.nix
-diff --git a/pkgs/development/libraries/haskell/distributed-process/default.nix b/pkgs/development/libraries/haskell/distributed-process/default.nix
-diff --git a/pkgs/development/libraries/haskell/distributed-static/default.nix b/pkgs/development/libraries/haskell/distributed-static/default.nix
-diff --git a/pkgs/development/libraries/haskell/distributive/default.nix b/pkgs/development/libraries/haskell/distributive/default.nix
-diff --git a/pkgs/development/libraries/haskell/djinn-ghc/default.nix b/pkgs/development/libraries/haskell/djinn-ghc/default.nix
-diff --git a/pkgs/development/libraries/haskell/djinn-lib/default.nix b/pkgs/development/libraries/haskell/djinn-lib/default.nix
-diff --git a/pkgs/development/libraries/haskell/djinn/default.nix b/pkgs/development/libraries/haskell/djinn/default.nix
-diff --git a/pkgs/development/libraries/haskell/dlist-instances/default.nix b/pkgs/development/libraries/haskell/dlist-instances/default.nix
-diff --git a/pkgs/development/libraries/haskell/dlist/default.nix b/pkgs/development/libraries/haskell/dlist/default.nix
-diff --git a/pkgs/development/libraries/haskell/dns/default.nix b/pkgs/development/libraries/haskell/dns/default.nix
-diff --git a/pkgs/development/libraries/haskell/doctest-prop/default.nix b/pkgs/development/libraries/haskell/doctest-prop/default.nix
-diff --git a/pkgs/development/libraries/haskell/doctest/default.nix b/pkgs/development/libraries/haskell/doctest/default.nix
-diff --git a/pkgs/development/libraries/haskell/dom-selector/default.nix b/pkgs/development/libraries/haskell/dom-selector/default.nix
-diff --git a/pkgs/development/libraries/haskell/dotgen/default.nix b/pkgs/development/libraries/haskell/dotgen/default.nix
-diff --git a/pkgs/development/libraries/haskell/double-conversion/default.nix b/pkgs/development/libraries/haskell/double-conversion/default.nix
-diff --git a/pkgs/development/libraries/haskell/download-curl/default.nix b/pkgs/development/libraries/haskell/download-curl/default.nix
-diff --git a/pkgs/development/libraries/haskell/download/default.nix b/pkgs/development/libraries/haskell/download/default.nix
-diff --git a/pkgs/development/libraries/haskell/dsp/default.nix b/pkgs/development/libraries/haskell/dsp/default.nix
-diff --git a/pkgs/development/libraries/haskell/dstring/default.nix b/pkgs/development/libraries/haskell/dstring/default.nix
-diff --git a/pkgs/development/libraries/haskell/dual-tree/default.nix b/pkgs/development/libraries/haskell/dual-tree/default.nix
-diff --git a/pkgs/development/libraries/haskell/dynamic-cabal/default.nix b/pkgs/development/libraries/haskell/dynamic-cabal/default.nix
-diff --git a/pkgs/development/libraries/haskell/dynamic-state/default.nix b/pkgs/development/libraries/haskell/dynamic-state/default.nix
-diff --git a/pkgs/development/libraries/haskell/dyre/default.nix b/pkgs/development/libraries/haskell/dyre/default.nix
-diff --git a/pkgs/development/libraries/haskell/easy-file/default.nix b/pkgs/development/libraries/haskell/easy-file/default.nix
-diff --git a/pkgs/development/libraries/haskell/edit-distance/default.nix b/pkgs/development/libraries/haskell/edit-distance/default.nix
-diff --git a/pkgs/development/libraries/haskell/editline/default.nix b/pkgs/development/libraries/haskell/editline/default.nix
-diff --git a/pkgs/development/libraries/haskell/either/default.nix b/pkgs/development/libraries/haskell/either/default.nix
-diff --git a/pkgs/development/libraries/haskell/ekg-bosun/default.nix b/pkgs/development/libraries/haskell/ekg-bosun/default.nix
-diff --git a/pkgs/development/libraries/haskell/ekg-carbon/default.nix b/pkgs/development/libraries/haskell/ekg-carbon/default.nix
-diff --git a/pkgs/development/libraries/haskell/ekg-core/default.nix b/pkgs/development/libraries/haskell/ekg-core/default.nix
-diff --git a/pkgs/development/libraries/haskell/ekg/default.nix b/pkgs/development/libraries/haskell/ekg/default.nix
-diff --git a/pkgs/development/libraries/haskell/elerea/default.nix b/pkgs/development/libraries/haskell/elerea/default.nix
-diff --git a/pkgs/development/libraries/haskell/elevator/default.nix b/pkgs/development/libraries/haskell/elevator/default.nix
-diff --git a/pkgs/development/libraries/haskell/email-validate/default.nix b/pkgs/development/libraries/haskell/email-validate/default.nix
-diff --git a/pkgs/development/libraries/haskell/enclosed-exceptions/default.nix b/pkgs/development/libraries/haskell/enclosed-exceptions/default.nix
-diff --git a/pkgs/development/libraries/haskell/encoding/default.nix b/pkgs/development/libraries/haskell/encoding/default.nix
-diff --git a/pkgs/development/libraries/haskell/engine-io-snap/default.nix b/pkgs/development/libraries/haskell/engine-io-snap/default.nix
-diff --git a/pkgs/development/libraries/haskell/engine-io/default.nix b/pkgs/development/libraries/haskell/engine-io/default.nix
-diff --git a/pkgs/development/libraries/haskell/entropy/default.nix b/pkgs/development/libraries/haskell/entropy/default.nix
-diff --git a/pkgs/development/libraries/haskell/enumerator/default.nix b/pkgs/development/libraries/haskell/enumerator/default.nix
-diff --git a/pkgs/development/libraries/haskell/enummapset-th/default.nix b/pkgs/development/libraries/haskell/enummapset-th/default.nix
-diff --git a/pkgs/development/libraries/haskell/enummapset/default.nix b/pkgs/development/libraries/haskell/enummapset/default.nix
-diff --git a/pkgs/development/libraries/haskell/enumset/default.nix b/pkgs/development/libraries/haskell/enumset/default.nix
-diff --git a/pkgs/development/libraries/haskell/equational-reasoning/default.nix b/pkgs/development/libraries/haskell/equational-reasoning/default.nix
-diff --git a/pkgs/development/libraries/haskell/equivalence/default.nix b/pkgs/development/libraries/haskell/equivalence/default.nix
-diff --git a/pkgs/development/libraries/haskell/erf/default.nix b/pkgs/development/libraries/haskell/erf/default.nix
-diff --git a/pkgs/development/libraries/haskell/errorcall-eq-instance/default.nix b/pkgs/development/libraries/haskell/errorcall-eq-instance/default.nix
-diff --git a/pkgs/development/libraries/haskell/errors/default.nix b/pkgs/development/libraries/haskell/errors/default.nix
-diff --git a/pkgs/development/libraries/haskell/esqueleto/default.nix b/pkgs/development/libraries/haskell/esqueleto/default.nix
-diff --git a/pkgs/development/libraries/haskell/event-list/default.nix b/pkgs/development/libraries/haskell/event-list/default.nix
-diff --git a/pkgs/development/libraries/haskell/ex-pool/default.nix b/pkgs/development/libraries/haskell/ex-pool/default.nix
-diff --git a/pkgs/development/libraries/haskell/exception-mtl/default.nix b/pkgs/development/libraries/haskell/exception-mtl/default.nix
-diff --git a/pkgs/development/libraries/haskell/exception-transformers/default.nix b/pkgs/development/libraries/haskell/exception-transformers/default.nix
-diff --git a/pkgs/development/libraries/haskell/exceptions/default.nix b/pkgs/development/libraries/haskell/exceptions/default.nix
-diff --git a/pkgs/development/libraries/haskell/executable-path/default.nix b/pkgs/development/libraries/haskell/executable-path/default.nix
-diff --git a/pkgs/development/libraries/haskell/exhaustive/default.nix b/pkgs/development/libraries/haskell/exhaustive/default.nix
-diff --git a/pkgs/development/libraries/haskell/explicit-exception/default.nix b/pkgs/development/libraries/haskell/explicit-exception/default.nix
-diff --git a/pkgs/development/libraries/haskell/extensible-effects/default.nix b/pkgs/development/libraries/haskell/extensible-effects/default.nix
-diff --git a/pkgs/development/libraries/haskell/extensible-exceptions/default.nix b/pkgs/development/libraries/haskell/extensible-exceptions/default.nix
-diff --git a/pkgs/development/libraries/haskell/extra/default.nix b/pkgs/development/libraries/haskell/extra/default.nix
-diff --git a/pkgs/development/libraries/haskell/failure/default.nix b/pkgs/development/libraries/haskell/failure/default.nix
-diff --git a/pkgs/development/libraries/haskell/fast-logger/default.nix b/pkgs/development/libraries/haskell/fast-logger/default.nix
-diff --git a/pkgs/development/libraries/haskell/fastcgi/default.nix b/pkgs/development/libraries/haskell/fastcgi/default.nix
-diff --git a/pkgs/development/libraries/haskell/fay-base/default.nix b/pkgs/development/libraries/haskell/fay-base/default.nix
-diff --git a/pkgs/development/libraries/haskell/fay-text/default.nix b/pkgs/development/libraries/haskell/fay-text/default.nix
-diff --git a/pkgs/development/libraries/haskell/fay/default.nix b/pkgs/development/libraries/haskell/fay/default.nix
-diff --git a/pkgs/development/libraries/haskell/fb/default.nix b/pkgs/development/libraries/haskell/fb/default.nix
-diff --git a/pkgs/development/libraries/haskell/fclabels/default.nix b/pkgs/development/libraries/haskell/fclabels/default.nix
-diff --git a/pkgs/development/libraries/haskell/fdo-notify/default.nix b/pkgs/development/libraries/haskell/fdo-notify/default.nix
-diff --git a/pkgs/development/libraries/haskell/feed/default.nix b/pkgs/development/libraries/haskell/feed/default.nix
-diff --git a/pkgs/development/libraries/haskell/fgl-visualize/default.nix b/pkgs/development/libraries/haskell/fgl-visualize/default.nix
-diff --git a/pkgs/development/libraries/haskell/fgl/default.nix b/pkgs/development/libraries/haskell/fgl/default.nix
-diff --git a/pkgs/development/libraries/haskell/file-embed/default.nix b/pkgs/development/libraries/haskell/file-embed/default.nix
-diff --git a/pkgs/development/libraries/haskell/file-location/default.nix b/pkgs/development/libraries/haskell/file-location/default.nix
-diff --git a/pkgs/development/libraries/haskell/filemanip/default.nix b/pkgs/development/libraries/haskell/filemanip/default.nix
-diff --git a/pkgs/development/libraries/haskell/filestore/default.nix b/pkgs/development/libraries/haskell/filestore/default.nix
-diff --git a/pkgs/development/libraries/haskell/filesystem-conduit/default.nix b/pkgs/development/libraries/haskell/filesystem-conduit/default.nix
-diff --git a/pkgs/development/libraries/haskell/final/default.nix b/pkgs/development/libraries/haskell/final/default.nix
-diff --git a/pkgs/development/libraries/haskell/fingertree/default.nix b/pkgs/development/libraries/haskell/fingertree/default.nix
-diff --git a/pkgs/development/libraries/haskell/fixed-vector/default.nix b/pkgs/development/libraries/haskell/fixed-vector/default.nix
-diff --git a/pkgs/development/libraries/haskell/fixed/default.nix b/pkgs/development/libraries/haskell/fixed/default.nix
-diff --git a/pkgs/development/libraries/haskell/flexible-defaults/default.nix b/pkgs/development/libraries/haskell/flexible-defaults/default.nix
-diff --git a/pkgs/development/libraries/haskell/fmlist/default.nix b/pkgs/development/libraries/haskell/fmlist/default.nix
-diff --git a/pkgs/development/libraries/haskell/focus/default.nix b/pkgs/development/libraries/haskell/focus/default.nix
-diff --git a/pkgs/development/libraries/haskell/foldl/default.nix b/pkgs/development/libraries/haskell/foldl/default.nix
-diff --git a/pkgs/development/libraries/haskell/folds/default.nix b/pkgs/development/libraries/haskell/folds/default.nix
-diff --git a/pkgs/development/libraries/haskell/force-layout/default.nix b/pkgs/development/libraries/haskell/force-layout/default.nix
-diff --git a/pkgs/development/libraries/haskell/formatting/default.nix b/pkgs/development/libraries/haskell/formatting/default.nix
-diff --git a/pkgs/development/libraries/haskell/free-game/default.nix b/pkgs/development/libraries/haskell/free-game/default.nix
-diff --git a/pkgs/development/libraries/haskell/free/default.nix b/pkgs/development/libraries/haskell/free/default.nix
-diff --git a/pkgs/development/libraries/haskell/freetype2/default.nix b/pkgs/development/libraries/haskell/freetype2/default.nix
-diff --git a/pkgs/development/libraries/haskell/fsnotify/default.nix b/pkgs/development/libraries/haskell/fsnotify/default.nix
-diff --git a/pkgs/development/libraries/haskell/ftphs/default.nix b/pkgs/development/libraries/haskell/ftphs/default.nix
-diff --git a/pkgs/development/libraries/haskell/funcmp/default.nix b/pkgs/development/libraries/haskell/funcmp/default.nix
-diff --git a/pkgs/development/libraries/haskell/functor-infix/default.nix b/pkgs/development/libraries/haskell/functor-infix/default.nix
-diff --git a/pkgs/development/libraries/haskell/fuzzcheck/default.nix b/pkgs/development/libraries/haskell/fuzzcheck/default.nix
-diff --git a/pkgs/development/libraries/haskell/gamma/default.nix b/pkgs/development/libraries/haskell/gamma/default.nix
-diff --git a/pkgs/development/libraries/haskell/gd/default.nix b/pkgs/development/libraries/haskell/gd/default.nix
-diff --git a/pkgs/development/libraries/haskell/gdiff/default.nix b/pkgs/development/libraries/haskell/gdiff/default.nix
-diff --git a/pkgs/development/libraries/haskell/generic-aeson/default.nix b/pkgs/development/libraries/haskell/generic-aeson/default.nix
-diff --git a/pkgs/development/libraries/haskell/generic-deriving/default.nix b/pkgs/development/libraries/haskell/generic-deriving/default.nix
-diff --git a/pkgs/development/libraries/haskell/generics-sop/default.nix b/pkgs/development/libraries/haskell/generics-sop/default.nix
-diff --git a/pkgs/development/libraries/haskell/geniplate/default.nix b/pkgs/development/libraries/haskell/geniplate/default.nix
-diff --git a/pkgs/development/libraries/haskell/ghc-core/default.nix b/pkgs/development/libraries/haskell/ghc-core/default.nix
-diff --git a/pkgs/development/libraries/haskell/ghc-events/default.nix b/pkgs/development/libraries/haskell/ghc-events/default.nix
-diff --git a/pkgs/development/libraries/haskell/ghc-heap-view/default.nix b/pkgs/development/libraries/haskell/ghc-heap-view/default.nix
-diff --git a/pkgs/development/libraries/haskell/ghc-mod/default.nix b/pkgs/development/libraries/haskell/ghc-mod/default.nix
-diff --git a/pkgs/development/libraries/haskell/ghc-mtl/default.nix b/pkgs/development/libraries/haskell/ghc-mtl/default.nix
-diff --git a/pkgs/development/libraries/haskell/ghc-parser/default.nix b/pkgs/development/libraries/haskell/ghc-parser/default.nix
-diff --git a/pkgs/development/libraries/haskell/ghc-paths/default.nix b/pkgs/development/libraries/haskell/ghc-paths/default.nix
-diff --git a/pkgs/development/libraries/haskell/ghc-paths/ghc-paths-nix.patch b/pkgs/development/libraries/haskell/ghc-paths/ghc-paths-nix.patch
-diff --git a/pkgs/development/libraries/haskell/ghc-syb-utils/default.nix b/pkgs/development/libraries/haskell/ghc-syb-utils/default.nix
-diff --git a/pkgs/development/libraries/haskell/ghc-syb/default.nix b/pkgs/development/libraries/haskell/ghc-syb/default.nix
-diff --git a/pkgs/development/libraries/haskell/ghc-vis/default.nix b/pkgs/development/libraries/haskell/ghc-vis/default.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/1028dc7cb6689bfed92cfb0fb821c0c54269a4f1.patch
+diff --git a/pkgs/development/tools/haskell/BNFC/default.nix b/pkgs/development/tools/haskell/BNFC/default.nix
+deleted file mode 100644
+index 4a2ed055cf8f..000000000000
+--- a/pkgs/development/tools/haskell/BNFC/default.nix
++++ /dev/null
+@@ -1,25 +0,0 @@
+-# This file was auto-generated by cabal2nix. Please do NOT edit manually!
+-
+-{ cabal, alex, deepseq, doctest, filepath, happy, hspec, HUnit, mtl
+-, QuickCheck, temporary
+-}:
+-
+-cabal.mkDerivation (self: {
+-  pname = "BNFC";
+-  version = "2.7.1";
+-  sha256 = "1n9l64wzga3i7ifh2k5rwhxp60gb0av5fszygw5mvr31r64cf4fp";
+-  isLibrary = true;
+-  isExecutable = true;
+-  buildDepends = [ deepseq filepath mtl ];
+-  testDepends = [
+-    deepseq doctest filepath hspec HUnit mtl QuickCheck temporary
+-  ];
+-  buildTools = [ alex happy ];
+-  meta = {
+-    homepage = "http://bnfc.digitalgrammars.com/";
+-    description = "A compiler front-end generator";
+-    license = self.stdenv.lib.licenses.gpl2;
+-    platforms = self.ghc.meta.platforms;
+-    maintainers = with self.stdenv.lib.maintainers; [ andres simons ];
+-  };
+-})
+diff --git a/pkgs/development/tools/haskell/DrIFT/default.nix b/pkgs/development/tools/haskell/DrIFT/default.nix
+deleted file mode 100644
+index 6f0f8fb0c600..000000000000
+--- a/pkgs/development/tools/haskell/DrIFT/default.nix
++++ /dev/null
+@@ -1,18 +0,0 @@
+-# This file was auto-generated by cabal2nix. Please do NOT edit manually!
+-
+-{ cabal, filepath, random }:
+-
+-cabal.mkDerivation (self: {
+-  pname = "DrIFT";
+-  version = "2.4.2";
+-  sha256 = "1w0wfmrjifidl2qz998ig07afd4p6yp890lwl8as57bay490nakl";
+-  isLibrary = true;
+-  isExecutable = true;
+-  buildDepends = [ filepath random ];
+-  meta = {
+-    homepage = "http://repetae.net/computer/haskell/DrIFT/";
+-    description = "Program to derive type class instances";
+-    license = self.stdenv.lib.licenses.bsd3;
+-    platforms = self.ghc.meta.platforms;
+-  };
+-})
+diff --git a/pkgs/development/tools/haskell/PastePipe/default.nix b/pkgs/development/tools/haskell/PastePipe/default.nix
+deleted file mode 100644
+index 9d967c30f1cf..000000000000
+--- a/pkgs/development/tools/haskell/PastePipe/default.nix
++++ /dev/null
+@@ -1,19 +0,0 @@
+-# This file was auto-generated by cabal2nix. Please do NOT edit manually!
+-
+-{ cabal, cmdargs, HTTP, network, networkUri }:
+-
+-cabal.mkDerivation (self: {
+-  pname = "PastePipe";
+-  version = "1.7";
+-  sha256 = "0had11n44y7zjhhymdbvahwmxcxxrbxy7c9jxijhw3n7xqhdmva0";
+-  isLibrary = true;
+-  isExecutable = true;
+-  buildDepends = [ cmdargs HTTP network networkUri ];
+-  meta = {
+-    homepage = "http://github.com/Fuuzetsu/pastepipe";
+-    description = "CLI for pasting to lpaste.net";
+-    license = self.stdenv.lib.licenses.gpl3;
+-    platforms = self.ghc.meta.platforms;
+-    maintainers = with self.stdenv.lib.maintainers; [ fuuzetsu ];
+-  };
+-})
+diff --git a/pkgs/development/tools/haskell/SourceGraph/default.nix b/pkgs/development/tools/haskell/SourceGraph/default.nix
+deleted file mode 100644
+index 0ce5872d26a2..000000000000
+--- a/pkgs/development/tools/haskell/SourceGraph/default.nix
++++ /dev/null
+@@ -1,23 +0,0 @@
+-# This file was auto-generated by cabal2nix. Please do NOT edit manually!
+-
+-{ cabal, Cabal, fgl, filepath, Graphalyze, graphviz, haskellSrcExts
+-, mtl, multiset, random
+-}:
+-
+-cabal.mkDerivation (self: {
+-  pname = "SourceGraph";
+-  version = "0.7.0.6";
+-  sha256 = "03psglm6xyqvcgnbimidafy51kwpipk5q6s8ip5vhjm2d5makkhm";
+-  isLibrary = false;
+-  isExecutable = true;
+-  buildDepends = [
+-    Cabal fgl filepath Graphalyze graphviz haskellSrcExts mtl multiset
+-    random
+-  ];
+-  meta = {
+-    description = "Static code analysis using graph-theoretic techniques";
+-    license = "GPL";
+-    platforms = self.ghc.meta.platforms;
+-    broken = true;
+-  };
+-})
+diff --git a/pkgs/development/tools/haskell/c2hs/default.nix b/pkgs/development/tools/haskell/c2hs/default.nix
+deleted file mode 100644
+index 830283d6420a..000000000000
+--- a/pkgs/development/tools/haskell/c2hs/default.nix
++++ /dev/null
+@@ -1,24 +0,0 @@
+-# This file was auto-generated by cabal2nix. Please do NOT edit manually!
+-
+-{ cabal, dlist, filepath, HUnit, languageC, shelly, testFramework
+-, testFrameworkHunit, text, transformers
+-}:
+-
+-cabal.mkDerivation (self: {
+-  pname = "c2hs";
+-  version = "0.20.1";
+-  sha256 = "1w2w9zxirzjd5lniwqakq59glgsh4mw3565x2l9qrin0bfjxkn3h";
+-  isLibrary = false;
+-  isExecutable = true;
+-  buildDepends = [ dlist filepath languageC ];
+-  testDepends = [
+-    filepath HUnit shelly testFramework testFrameworkHunit text
+-    transformers
+-  ];
+-  meta = {
+-    homepage = "https://github.com/haskell/c2hs";
+-    description = "C->Haskell FFI tool that gives some cross-language type safety";
+-    license = self.stdenv.lib.licenses.gpl2;
+-    platforms = self.ghc.meta.platforms;
+-  };
+-})
+diff --git a/pkgs/development/tools/haskell/c2hsc/default.nix b/pkgs/development/tools/haskell/c2hsc/default.nix
+deleted file mode 100644
+index cf56c0bf545f..000000000000
+--- a/pkgs/development/tools/haskell/c2hsc/default.nix
++++ /dev/null
+@@ -1,22 +0,0 @@
+-# This file was auto-generated by cabal2nix. Please do NOT edit manually!
+-
+-{ cabal, cmdargs, filepath, HStringTemplate, languageC, mtl, split
+-, transformers
+-}:
+-
+-cabal.mkDerivation (self: {
+-  pname = "c2hsc";
+-  version = "0.6.5";
+-  sha256 = "0c5hzi4nw9n3ir17swbwymkymnpiw958z8r2hw6656ijwqkxvzgd";
+-  isLibrary = false;
+-  isExecutable = true;
+-  buildDepends = [
+-    cmdargs filepath HStringTemplate languageC mtl split transformers
+-  ];
+-  meta = {
+-    homepage = "https://github.com/jwiegley/c2hsc";
+-    description = "Convert C API header files to .hsc and .hsc.helper.c files";
+-    license = self.stdenv.lib.licenses.bsd3;
+-    platforms = self.ghc.meta.platforms;
+-  };
+-})
+diff --git a/pkgs/development/tools/haskell/cabal-bounds/default.nix b/pkgs/development/tools/haskell/cabal-bounds/default.nix
+deleted file mode 100644
+index 0f10b13c5d11..000000000000
+--- a/pkgs/development/tools/haskell/cabal-bounds/default.nix
++++ /dev/null
+@@ -1,27 +0,0 @@
+-# This file was auto-generated by cabal2nix. Please do NOT edit manually!
+-
+-{ cabal, Cabal, cabalInstall, cabalLenses, cmdargs, either
+-, filepath, Glob, lens, strict, tasty, tastyGolden, transformers
+-, unorderedContainers
+-}:
+-
+-cabal.mkDerivation (self: {
+-  pname = "cabal-bounds";
+-  version = "0.8.9";
+-  sha256 = "1vprf6nsw3qnppqxcm5jwvwxyalkaq364xcmig54ma47rsk23nzk";
+-  isLibrary = true;
+-  isExecutable = true;
+-  buildDepends = [
+-    Cabal cabalLenses cmdargs either lens strict transformers
+-    unorderedContainers
+-  ];
+-  testDepends = [ filepath Glob tasty tastyGolden ];
+-  buildTools = [ cabalInstall ];
+-  jailbreak = true;
+-  doCheck = false;
+-  meta = {
+-    description = "A command line program for managing the bounds/versions of the dependencies in a cabal file";
+-    license = self.stdenv.lib.licenses.bsd3;
+-    platforms = self.ghc.meta.platforms;
+-  };
+-})
+diff --git a/pkgs/development/tools/haskell/cabal-db/default.nix b/pkgs/development/tools/haskell/cabal-db/default.nix
+deleted file mode 100644
+index 61e3cbdd04c9..000000000000
+--- a/pkgs/development/tools/haskell/cabal-db/default.nix
++++ /dev/null
+@@ -1,22 +0,0 @@
+-# This file was auto-generated by cabal2nix. Please do NOT edit manually!
+-
+-{ cabal, ansiWlPprint, Cabal, filepath, mtl, optparseApplicative
+-, tar, utf8String
+-}:
+-
+-cabal.mkDerivation (self: {
+-  pname = "cabal-db";
+-  version = "0.1.11";
+-  sha256 = "0kxj7xf0r1waxxi25g46a2wj43dcd3b1lkdn20l4r7m3r44y1nd7";
+-  isLibrary = false;
+-  isExecutable = true;
+-  buildDepends = [
+-    ansiWlPprint Cabal filepath mtl optparseApplicative tar utf8String
+-  ];
+-  meta = {
+-    homepage = "http://github.com/vincenthz/cabal-db";
+-    description = "query tools for the local cabal database";
+-    license = self.stdenv.lib.licenses.bsd3;
+-    platforms = self.ghc.meta.platforms;
+-  };
+-})
+diff --git a/pkgs/development/tools/haskell/cabal-delete/default.nix b/pkgs/development/tools/haskell/cabal-delete/default.nix
+deleted file mode 100644
+index 7de6c0e6f1c2..000000000000
+--- a/pkgs/development/tools/haskell/cabal-delete/default.nix
++++ /dev/null
+@@ -1,36 +0,0 @@
+-{ cabal, fetchgit, bytestring ? null, containers ? null, directory ? null,
+-  filepath, process ? null, attoparsec, ghcPaths, transformers }:
+-
+-let
+-  tag = "0.5.2.0";
+-in
+-
+-cabal.mkDerivation (self: {
+-  pname = "cabal-delete";
+-  version = "${tag}";
+-  src = fetchgit {
+-    url = git://github.com/iquiw/cabal-delete.git;
+-    rev = "refs/tags/v${tag}";
+-    sha256 = "1ap319isjg8bafm4jz2krfwvvg11hj5yk0g99a3l1a3a36hpdgzw";
+-  };
+-  isLibrary = false;
+-  isExecutable = true;
+-  buildDepends = [
+-      bytestring
+-      containers
+-      directory
+-      filepath
+-      process
+-      attoparsec
+-      ghcPaths
+-      transformers
+-  ];
+-  meta = {
+-    homepage = "https://github.com/iquiw/cabal-delete";
+-    description = "Uninstall packages installed by cabal";
+-    license = self.stdenv.lib.licenses.bsd3;
+-    platforms = self.ghc.meta.platforms;
+-    hydraPlatforms = self.stdenv.lib.platforms.none;
+-    broken = true;
+-  };
+-})
+diff --git a/pkgs/development/tools/haskell/cabal-ghci/default.nix b/pkgs/development/tools/haskell/cabal-ghci/default.nix
+deleted file mode 100644
+index 389318978dac..000000000000
+--- a/pkgs/development/tools/haskell/cabal-ghci/default.nix
++++ /dev/null
+@@ -1,18 +0,0 @@
+-# This file was auto-generated by cabal2nix. Please do NOT edit manually!
+-
+-{ cabal, Cabal, filepath }:
+-
+-cabal.mkDerivation (self: {
+-  pname = "cabal-ghci";
+-  version = "0.3";
+-  sha256 = "1x7fpvvmr2mq7l960wgsijhyrdaiq3lnnl3z6drklc5p73pms8w6";
+-  isLibrary = true;
+-  isExecutable = true;
+-  buildDepends = [ Cabal filepath ];
+-  meta = {
+-    homepage = "http://github.com/atnnn/cabal-ghci";
+-    description = "Set up ghci with options taken from a .cabal file";
+-    license = self.stdenv.lib.licenses.bsd3;
+-    platforms = self.ghc.meta.platforms;
+-  };
+-})
+diff --git a/pkgs/development/tools/haskell/cabal-meta/default.nix b/pkgs/development/tools/haskell/cabal-meta/default.nix
+deleted file mode 100644
+index 9dc0a4fb9af5..000000000000
+--- a/pkgs/development/tools/haskell/cabal-meta/default.nix
++++ /dev/null
+@@ -1,20 +0,0 @@
+-# This file was auto-generated by cabal2nix. Please do NOT edit manually!
+-
+-{ cabal, hspec, shelly, systemFileio, systemFilepath, text }:
+-
+-cabal.mkDerivation (self: {
+-  pname = "cabal-meta";
+-  version = "0.4.1.2";
+-  sha256 = "17ln9j0n9rb0kbnp37fi9yaf932dacrdmf3jrp301r886kh2a7kk";
+-  isLibrary = true;
+-  isExecutable = true;
+-  buildDepends = [ shelly systemFileio systemFilepath text ];
+-  testDepends = [ hspec shelly systemFilepath text ];
+-  doCheck = false;
+-  meta = {
+-    homepage = "http://www.yesodweb.com/";
+-    description = "build multiple packages at once";
+-    license = self.stdenv.lib.licenses.bsd3;
+-    platforms = self.ghc.meta.platforms;
+-  };
+-})
+diff --git a/pkgs/development/tools/haskell/cabal2ghci/default.nix b/pkgs/development/tools/haskell/cabal2ghci/default.nix
+deleted file mode 100644
+index deb9e8d18d98..000000000000
+--- a/pkgs/development/tools/haskell/cabal2ghci/default.nix
++++ /dev/null
+@@ -1,23 +0,0 @@
+-# This file was auto-generated by cabal2nix. Please do NOT edit manually!
+-
+-{ cabal, Cabal, cmdargs, stylishHaskell, systemFileio
+-, systemFilepath, text, unorderedContainers, yaml
+-}:
+-
+-cabal.mkDerivation (self: {
+-  pname = "cabal2ghci";
+-  version = "0.0.1.1";
+-  sha256 = "1fg3pr25f78a6b8nqxvxki4z3fvgx4i6zkmpl992a0iarycqdrsg";
+-  isLibrary = false;
+-  isExecutable = true;
+-  buildDepends = [
+-    Cabal cmdargs stylishHaskell systemFileio systemFilepath text
+-    unorderedContainers yaml
+-  ];
+-  jailbreak = true;
+-  meta = {
+-    description = "A tool to generate .ghci file from .cabal";
+-    license = self.stdenv.lib.licenses.bsd3;
+-    platforms = self.ghc.meta.platforms;
+-  };
+-})
+diff --git a/pkgs/development/tools/haskell/cake3/default.nix b/pkgs/development/tools/haskell/cake3/default.nix
+deleted file mode 100644
+index fba7d2e4d2a6..000000000000
+--- a/pkgs/development/tools/haskell/cake3/default.nix
++++ /dev/null
+@@ -1,25 +0,0 @@
+-# This file was auto-generated by cabal2nix. Please do NOT edit manually!
+-
+-{ cabal, attoparsec, deepseq, filepath, haskellSrcMeta
+-, languageJavascript, mimeTypes, monadloc, mtl, optparseApplicative
+-, parsec, syb, systemFilepath, text, textFormat
+-}:
+-
+-cabal.mkDerivation (self: {
+-  pname = "cake3";
+-  version = "0.5.2.0";
+-  sha256 = "0wr797r7sg8f48r2pjl2nw70vcdkiamqghz2zpfr6awy9018fhgw";
+-  isLibrary = true;
+-  isExecutable = true;
+-  buildDepends = [
+-    attoparsec deepseq filepath haskellSrcMeta languageJavascript
+-    mimeTypes monadloc mtl optparseApplicative parsec syb
+-    systemFilepath text textFormat
+-  ];
+-  meta = {
+-    homepage = "https://github.com/grwlf/cake3";
+-    description = "Third cake the Makefile EDSL";
+-    license = self.stdenv.lib.licenses.bsd3;
+-    platforms = self.ghc.meta.platforms;
+-  };
+-})
+diff --git a/pkgs/development/tools/haskell/codex/default.nix b/pkgs/development/tools/haskell/codex/default.nix
+deleted file mode 100644
+index 902faca957f5..000000000000
+--- a/pkgs/development/tools/haskell/codex/default.nix
++++ /dev/null
+@@ -1,26 +0,0 @@
+-# This file was auto-generated by cabal2nix. Please do NOT edit manually!
+-
+-{ cabal, Cabal, downloadCurl, either, filepath, hackageDb, machines
+-, machinesDirectory, MissingH, monadLoops, monoTraversable, tar
+-, text, transformers, yaml, zlib
+-}:
+-
+-cabal.mkDerivation (self: {
+-  pname = "codex";
+-  version = "0.2.0.2";
+-  sha256 = "0an043cmsxc296i90pv19d8xdl7fg2fvf026lx4rly7bwskzn99x";
+-  isLibrary = true;
+-  isExecutable = true;
+-  buildDepends = [
+-    Cabal downloadCurl either filepath hackageDb machines
+-    machinesDirectory MissingH monadLoops monoTraversable tar text
+-    transformers yaml zlib
+-  ];
+-  jailbreak = true;
+-  meta = {
+-    homepage = "http://github.com/aloiscochard/codex";
+-    description = "A ctags file generator for cabal project dependencies";
+-    license = self.stdenv.lib.licenses.asl20;
+-    platforms = self.ghc.meta.platforms;
+-  };
+-})
+diff --git a/pkgs/development/tools/haskell/ghc-events-analyze/default.nix b/pkgs/development/tools/haskell/ghc-events-analyze/default.nix
+deleted file mode 100644
+index cbf871820ff8..000000000000
+--- a/pkgs/development/tools/haskell/ghc-events-analyze/default.nix
++++ /dev/null
+@@ -1,24 +0,0 @@
+-# This file was auto-generated by cabal2nix. Please do NOT edit manually!
+-
+-{ cabal, diagramsLib, diagramsSvg, filepath, ghcEvents, lens, mtl
+-, optparseApplicative, parsec, SVGFonts, thLift, transformers
+-}:
+-
+-cabal.mkDerivation (self: {
+-  pname = "ghc-events-analyze";
+-  version = "0.2.1";
+-  sha256 = "0lf063p2wj2d1hxb5hx4bcid3a3ni3g9x8sglm5q5kfbmdk7awj4";
+-  isLibrary = false;
+-  isExecutable = true;
+-  buildDepends = [
+-    diagramsLib diagramsSvg filepath ghcEvents lens mtl
+-    optparseApplicative parsec SVGFonts thLift transformers
+-  ];
+-  meta = {
+-    description = "Analyze and visualize event logs";
+-    license = self.stdenv.lib.licenses.bsd3;
+-    platforms = self.ghc.meta.platforms;
+-    hydraPlatforms = self.stdenv.lib.platforms.none;
+-    broken = true;
+-  };
+-})
+diff --git a/pkgs/development/tools/haskell/ghc-gc-tune/default.nix b/pkgs/development/tools/haskell/ghc-gc-tune/default.nix
+deleted file mode 100644
+index e5517854c34d..000000000000
+--- a/pkgs/development/tools/haskell/ghc-gc-tune/default.nix
++++ /dev/null
+@@ -1,18 +0,0 @@
+-# This file was auto-generated by cabal2nix. Please do NOT edit manually!
+-
+-{ cabal, filepath }:
+-
+-cabal.mkDerivation (self: {
+-  pname = "ghc-gc-tune";
+-  version = "0.3";
+-  sha256 = "0ghp3f86m91zi6kl8zq157717s2p73nwdgln4aiclq830m72ys9w";
+-  isLibrary = false;
+-  isExecutable = true;
+-  buildDepends = [ filepath ];
+-  meta = {
+-    homepage = "http://code.haskell.org/~dons/code/ghc-gc-tune";
+-    description = "Graph performance of Haskell programs with different GC flags";
+-    license = self.stdenv.lib.licenses.bsd3;
+-    platforms = self.ghc.meta.platforms;
+-  };
+-})
+diff --git a/pkgs/development/tools/haskell/ghcid/default.nix b/pkgs/development/tools/haskell/ghcid/default.nix
+deleted file mode 100644
+index 2ce069f53c37..000000000000
+--- a/pkgs/development/tools/haskell/ghcid/default.nix
++++ /dev/null
+@@ -1,24 +0,0 @@
+-# This file was auto-generated by cabal2nix. Please do NOT edit manually!
+-
+-{ cabal, cmdargs, extra, filepath, tasty, tastyHunit, terminalSize
+-, time
+-}:
+-
+-cabal.mkDerivation (self: {
+-  pname = "ghcid";
+-  version = "0.3.2";
+-  sha256 = "1kx20la4snldhd709y69za8bs57v90nblghfrxrvmzhrmpvh4bn3";
+-  isLibrary = true;
+-  isExecutable = true;
+-  buildDepends = [ cmdargs extra filepath terminalSize time ];
+-  testDepends = [
+-    cmdargs extra filepath tasty tastyHunit terminalSize time
+-  ];
+-  doCheck = false;
+-  meta = {
+-    homepage = "https://github.com/ndmitchell/ghcid#readme";
+-    description = "GHCi based bare bones IDE";
+-    license = self.stdenv.lib.licenses.bsd3;
+-    platforms = self.ghc.meta.platforms;
+-  };
+-})
+diff --git a/pkgs/development/tools/haskell/graphmod/default.nix b/pkgs/development/tools/haskell/graphmod/default.nix
+deleted file mode 100644
+index 496e854fb864..000000000000
+--- a/pkgs/development/tools/haskell/graphmod/default.nix
++++ /dev/null
+@@ -1,18 +0,0 @@
+-# This file was auto-generated by cabal2nix. Please do NOT edit manually!
+-
+-{ cabal, dotgen, filepath, haskellLexer }:
+-
+-cabal.mkDerivation (self: {
+-  pname = "graphmod";
+-  version = "1.2.6";
+-  sha256 = "02p1x44ywv2mb4l2dsz9z3ybnvv4nns3882lqm3nc8sw2hkib8z3";
+-  isLibrary = false;
+-  isExecutable = true;
+-  buildDepends = [ dotgen filepath haskellLexer ];
+-  meta = {
+-    homepage = "http://github.com/yav/graphmod/wiki";
+-    description = "Present the module dependencies of a program as a \"dot\" graph";
+-    license = self.stdenv.lib.licenses.bsd3;
+-    platforms = self.ghc.meta.platforms;
+-  };
+-})
+diff --git a/pkgs/development/tools/haskell/happy-meta/default.nix b/pkgs/development/tools/haskell/happy-meta/default.nix
+deleted file mode 100644
+index 8241bf121033..000000000000
+--- a/pkgs/development/tools/haskell/happy-meta/default.nix
++++ /dev/null
+@@ -1,16 +0,0 @@
+-# This file was auto-generated by cabal2nix. Please do NOT edit manually!
+-
+-{ cabal, happy, haskellSrcMeta, mtl }:
+-
+-cabal.mkDerivation (self: {
+-  pname = "happy-meta";
+-  version = "0.2.0.7";
+-  sha256 = "12599233lh0ffmvlim0gs5jzg8lly1g11i1cg44lb37bz3l7psh9";
+-  buildDepends = [ haskellSrcMeta mtl ];
+-  buildTools = [ happy ];
+-  meta = {
+-    description = "Quasi-quoter for Happy parsers";
+-    license = self.stdenv.lib.licenses.bsd3;
+-    platforms = self.ghc.meta.platforms;
+-  };
+-})
+diff --git a/pkgs/development/tools/haskell/haskdogs/default.nix b/pkgs/development/tools/haskell/haskdogs/default.nix
+deleted file mode 100644
+index 27e4876ea093..000000000000
+--- a/pkgs/development/tools/haskell/haskdogs/default.nix
++++ /dev/null
+@@ -1,18 +0,0 @@
+-# This file was auto-generated by cabal2nix. Please do NOT edit manually!
+-
+-{ cabal, Cabal, filepath, HSH }:
+-
+-cabal.mkDerivation (self: {
+-  pname = "haskdogs";
+-  version = "0.3.2";
+-  sha256 = "0vl3c66ki9j9ncs2rapdn80kbfk0l3y97qwfraqlnjycdl10sm6r";
+-  isLibrary = false;
+-  isExecutable = true;
+-  buildDepends = [ Cabal filepath HSH ];
+-  meta = {
+-    homepage = "http://github.com/ierton/haskdogs";
+-    description = "Generate ctags file for haskell project directory and it's deps";
+-    license = self.stdenv.lib.licenses.bsd3;
+-    platforms = self.ghc.meta.platforms;
+-  };
+-})
+diff --git a/pkgs/development/tools/haskell/haskell-docs/default.nix b/pkgs/development/tools/haskell/haskell-docs/default.nix
+deleted file mode 100644
+index 9cc92aafc219..000000000000
+--- a/pkgs/development/tools/haskell/haskell-docs/default.nix
++++ /dev/null
+@@ -1,26 +0,0 @@
+-# This file was auto-generated by cabal2nix. Please do NOT edit manually!
+-
+-{ cabal, aeson, Cabal, filepath, ghcPaths, haddock, monadLoops
+-, text, unorderedContainers
+-}:
+-
+-cabal.mkDerivation (self: {
+-  pname = "haskell-docs";
+-  version = "4.2.2";
+-  sha256 = "0w52kzwjzd5jl8v55rjy5550cy2fcyj9j5b7b33vbwjyh06gfrk1";
+-  isLibrary = true;
+-  isExecutable = true;
+-  buildDepends = [
+-    aeson Cabal filepath ghcPaths haddock monadLoops text
+-    unorderedContainers
+-  ];
+-  doCheck = false;
+-  meta = {
+-    homepage = "http://github.com/chrisdone/haskell-docs";
+-    description = "A program to find and display the docs and type of a name";
+-    license = self.stdenv.lib.licenses.bsd3;
+-    platforms = self.ghc.meta.platforms;
+-    hydraPlatforms = self.stdenv.lib.platforms.none;
+-    broken = true;
+-  };
+-})
+diff --git a/pkgs/development/tools/haskell/hasktags/default.nix b/pkgs/development/tools/haskell/hasktags/default.nix
+deleted file mode 100644
+index 03dfaee87861..000000000000
+--- a/pkgs/development/tools/haskell/hasktags/default.nix
++++ /dev/null
+@@ -1,19 +0,0 @@
+-# This file was auto-generated by cabal2nix. Please do NOT edit manually!
+-
+-{ cabal, filepath, json, utf8String }:
+-
+-cabal.mkDerivation (self: {
+-  pname = "hasktags";
+-  version = "0.69.0";
+-  sha256 = "1bba6w5h5a5frc899cdlxcyshiqdni6lcqby618akr1917ih1qh8";
+-  isLibrary = true;
+-  isExecutable = true;
+-  buildDepends = [ filepath json utf8String ];
+-  jailbreak = true;
+-  meta = {
+-    homepage = "http://github.com/MarcWeber/hasktags";
+-    description = "Produces ctags \"tags\" and etags \"TAGS\" files for Haskell programs";
+-    license = self.stdenv.lib.licenses.bsd3;
+-    platforms = self.ghc.meta.platforms;
+-  };
+-})
+diff --git a/pkgs/development/tools/haskell/hdevtools/default.nix b/pkgs/development/tools/haskell/hdevtools/default.nix
+deleted file mode 100644
+index 8f1397775b7e..000000000000
+--- a/pkgs/development/tools/haskell/hdevtools/default.nix
++++ /dev/null
+@@ -1,17 +0,0 @@
+-{ cabal, cmdargs, ghcPaths, network, syb, time, fetchurl }:
+-
+-cabal.mkDerivation (self: {
+-  pname = "hdevtools";
+-  version = "0.1.0.6-pre-github-schell-9e34f7dd";
+-  sha256 = "1a218m817q35f52fv6mn28sfv136i6fm2mzgdidpm24pc0585gl7";
+-  isLibrary = false;
+-  isExecutable = true;
+-  patches = [ (fetchurl { url = "https://github.com/ts468/hdevtools/pull/2.patch"; sha256 = "104vdw6qxl71fdg43ppv0hrg6k17zaijq73vap794178d3gb35al"; }) ];
+-  buildDepends = [ cmdargs ghcPaths network syb time ];
+-  meta = {
+-    homepage = "https://github.com/bitc/hdevtools/";
+-    description = "Persistent GHC powered background server for FAST haskell development tools";
+-    license = self.stdenv.lib.licenses.mit;
+-    platforms = self.ghc.meta.platforms;
+-  };
+-})
+diff --git a/pkgs/development/tools/haskell/hlint/default.nix b/pkgs/development/tools/haskell/hlint/default.nix
+deleted file mode 100644
+index 17813ac1a33a..000000000000
+--- a/pkgs/development/tools/haskell/hlint/default.nix
++++ /dev/null
+@@ -1,23 +0,0 @@
+-# This file was auto-generated by cabal2nix. Please do NOT edit manually!
+-
+-{ cabal, ansiTerminal, cmdargs, cpphs, extra, filepath
+-, haskellSrcExts, hscolour, transformers, uniplate
+-}:
+-
+-cabal.mkDerivation (self: {
+-  pname = "hlint";
+-  version = "1.9.13";
+-  sha256 = "1cj487l3jvrp43acwk3ihc5mzyqwxxa0nqahad27sd3bbmx86p4a";
+-  isLibrary = true;
+-  isExecutable = true;
+-  buildDepends = [
+-    ansiTerminal cmdargs cpphs extra filepath haskellSrcExts hscolour
+-    transformers uniplate
+-  ];
+-  meta = {
+-    homepage = "http://community.haskell.org/~ndm/hlint/";
+-    description = "Source code suggestions";
+-    license = self.stdenv.lib.licenses.bsd3;
+-    platforms = self.ghc.meta.platforms;
+-  };
+-})
+diff --git a/pkgs/development/tools/haskell/hobbes/default.nix b/pkgs/development/tools/haskell/hobbes/default.nix
+deleted file mode 100644
+index a9b48f922c86..000000000000
+--- a/pkgs/development/tools/haskell/hobbes/default.nix
++++ /dev/null
+@@ -1,18 +0,0 @@
+-# This file was auto-generated by cabal2nix. Please do NOT edit manually!
+-
+-{ cabal, filemanip, filepath, fsnotify, systemFilepath, text }:
+-
+-cabal.mkDerivation (self: {
+-  pname = "hobbes";
+-  version = "0.2.2";
+-  sha256 = "1pri63d59q918jv1hdp2ib06m6lzw9a2b6bjyn86b2qrrx2512xd";
+-  isLibrary = false;
+-  isExecutable = true;
+-  buildDepends = [ filemanip filepath fsnotify systemFilepath text ];
+-  meta = {
+-    homepage = "http://github.com/jhickner/hobbes";
+-    description = "A small file watcher for OSX";
+-    license = self.stdenv.lib.licenses.bsd3;
+-    platforms = self.ghc.meta.platforms;
+-  };
+-})
+diff --git a/pkgs/development/tools/haskell/hp2any-manager/default.nix b/pkgs/development/tools/haskell/hp2any-manager/default.nix
+deleted file mode 100644
+index 537550e989fb..000000000000
+--- a/pkgs/development/tools/haskell/hp2any-manager/default.nix
++++ /dev/null
+@@ -1,24 +0,0 @@
+-# This file was auto-generated by cabal2nix. Please do NOT edit manually!
+-
+-{ cabal, cairo, filepath, glade, glib, gtk, gtkglext, hp2anyCore
+-, hp2anyGraph, OpenGL, time
+-}:
+-
+-cabal.mkDerivation (self: {
+-  pname = "hp2any-manager";
+-  version = "0.4.6";
+-  sha256 = "143j3ylvzyq1s2l357vzqrwdcgg6rqhnmv0awb3nvm66c9smaarv";
+-  isLibrary = false;
+-  isExecutable = true;
+-  buildDepends = [
+-    cairo filepath glade glib gtk gtkglext hp2anyCore hp2anyGraph
+-    OpenGL time
+-  ];
+-  meta = {
+-    homepage = "http://www.haskell.org/haskellwiki/Hp2any";
+-    description = "A utility to visualise and compare heap profiles";
+-    license = self.stdenv.lib.licenses.bsd3;
+-    platforms = self.ghc.meta.platforms;
+-    hydraPlatforms = self.stdenv.lib.platforms.none;
+-  };
+-})
+diff --git a/pkgs/development/tools/haskell/hsb2hs/default.nix b/pkgs/development/tools/haskell/hsb2hs/default.nix
+deleted file mode 100644
+index 9efebdf1db76..000000000000
+--- a/pkgs/development/tools/haskell/hsb2hs/default.nix
++++ /dev/null
+@@ -1,17 +0,0 @@
+-# This file was auto-generated by cabal2nix. Please do NOT edit manually!
+-
+-{ cabal, filepath, preprocessorTools }:
+-
+-cabal.mkDerivation (self: {
+-  pname = "hsb2hs";
+-  version = "0.2";
+-  sha256 = "013n3l80449wxmbfmcidg8mdjk4nkxv7s3jcbfy5g4jps6gsg1fx";
+-  isLibrary = false;
+-  isExecutable = true;
+-  buildDepends = [ filepath preprocessorTools ];
+-  meta = {
+-    description = "Preprocesses a file, adding blobs from files as string literals";
+-    license = self.stdenv.lib.licenses.bsd3;
+-    platforms = self.ghc.meta.platforms;
+-  };
+-})
+diff --git a/pkgs/development/tools/haskell/hscolour/default.nix b/pkgs/development/tools/haskell/hscolour/default.nix
+deleted file mode 100644
+index bb00ade3d4c2..000000000000
+--- a/pkgs/development/tools/haskell/hscolour/default.nix
++++ /dev/null
+@@ -1,17 +0,0 @@
+-# This file was auto-generated by cabal2nix. Please do NOT edit manually!
+-
+-{ cabal }:
+-
+-cabal.mkDerivation (self: {
+-  pname = "hscolour";
+-  version = "1.20.3";
+-  sha256 = "15ix93sw4p7g5ln2halcgqppdc0i0vmkzcjzxvqzkk9yp9pq3nrs";
+-  isLibrary = true;
+-  isExecutable = true;
+-  meta = {
+-    homepage = "http://code.haskell.org/~malcolm/hscolour/";
+-    description = "Colourise Haskell code";
+-    license = "GPL";
+-    platforms = self.ghc.meta.platforms;
+-  };
+-})
+diff --git a/pkgs/development/tools/haskell/hscope/default.nix b/pkgs/development/tools/haskell/hscope/default.nix
+deleted file mode 100644
+index a295cc4896ca..000000000000
+--- a/pkgs/development/tools/haskell/hscope/default.nix
++++ /dev/null
+@@ -1,23 +0,0 @@
+-# This file was auto-generated by cabal2nix. Please do NOT edit manually!
+-
+-{ cabal, cereal, cpphs, deepseq, haskellSrcExts, mtl, pureCdb
+-, testSimple, uniplate, Unixutils, vector
+-}:
+-
+-cabal.mkDerivation (self: {
+-  pname = "hscope";
+-  version = "0.4.1";
+-  sha256 = "1m5mp45pvf64pnpc3lsig382177vfc232bbm9g3a8q58jrwridy7";
+-  isLibrary = false;
+-  isExecutable = true;
+-  buildDepends = [
+-    cereal cpphs deepseq haskellSrcExts mtl pureCdb uniplate vector
+-  ];
+-  testDepends = [ mtl testSimple Unixutils ];
+-  meta = {
+-    homepage = "https://github.com/bosu/hscope";
+-    description = "cscope like browser for Haskell code";
+-    license = self.stdenv.lib.licenses.bsd3;
+-    platforms = self.ghc.meta.platforms;
+-  };
+-})
+diff --git a/pkgs/development/tools/haskell/hslogger/default.nix b/pkgs/development/tools/haskell/hslogger/default.nix
+deleted file mode 100644
+index 40ce0f342331..000000000000
+--- a/pkgs/development/tools/haskell/hslogger/default.nix
++++ /dev/null
+@@ -1,18 +0,0 @@
+-# This file was auto-generated by cabal2nix. Please do NOT edit manually!
+-
+-{ cabal, mtl, network, time }:
+-
+-cabal.mkDerivation (self: {
+-  pname = "hslogger";
+-  version = "1.2.6";
+-  sha256 = "0yqw7824bn8vb9iynx8lkgswxd0nz484k4bvcwd02wvakbbfawkk";
+-  isLibrary = true;
+-  isExecutable = true;
+-  buildDepends = [ mtl network time ];
+-  meta = {
+-    homepage = "http://software.complete.org/hslogger";
+-    description = "Versatile logging framework";
+-    license = self.stdenv.lib.licenses.bsd3;
+-    platforms = self.ghc.meta.platforms;
+-  };
+-})
+diff --git a/pkgs/development/tools/haskell/ihaskell/default.nix b/pkgs/development/tools/haskell/ihaskell/default.nix
+deleted file mode 100644
+index 53956a3e098a..000000000000
+--- a/pkgs/development/tools/haskell/ihaskell/default.nix
++++ /dev/null
+@@ -1,40 +0,0 @@
+-# This file was auto-generated by cabal2nix. Please do NOT edit manually!
+-
+-{ cabal, aeson, base64Bytestring, cereal, classyPrelude, cmdargs
+-, filepath, ghcParser, ghcPaths, haskeline, haskellSrcExts, here
+-, hlint, hspec, HTTP, HUnit, MissingH, monoTraversable, mtl, parsec
+-, random, setenv, shelly, split, stm, strict, systemArgv0
+-, systemFilepath, tar, text, transformers, unorderedContainers
+-, utf8String, uuid, vector, zeromq4Haskell
+-}:
+-
+-cabal.mkDerivation (self: {
+-  pname = "ihaskell";
+-  version = "0.4.3.0";
+-  sha256 = "1k6i56cdzv5ikci20brq7qj07nqdpzkfj7xr69lh1gvx7xb24ida";
+-  isLibrary = true;
+-  isExecutable = true;
+-  buildDepends = [
+-    aeson base64Bytestring cereal classyPrelude cmdargs filepath
+-    ghcParser ghcPaths haskeline haskellSrcExts here hlint hspec HTTP
+-    HUnit MissingH monoTraversable mtl parsec random shelly split stm
+-    strict systemArgv0 systemFilepath tar text transformers
+-    unorderedContainers utf8String uuid vector zeromq4Haskell
+-  ];
+-  testDepends = [
+-    aeson base64Bytestring cereal classyPrelude cmdargs filepath
+-    ghcParser ghcPaths haskeline haskellSrcExts here hlint hspec HTTP
+-    HUnit MissingH monoTraversable mtl parsec random setenv shelly
+-    split stm strict systemArgv0 systemFilepath tar text transformers
+-    unorderedContainers utf8String uuid vector zeromq4Haskell
+-  ];
+-  jailbreak = true;
+-  doCheck = false;
+-  meta = {
+-    homepage = "http://gibiansky.github.io/IHaskell/";
+-    description = "A Haskell backend kernel for the IPython project";
+-    license = self.stdenv.lib.licenses.mit;
+-    platforms = self.ghc.meta.platforms;
+-    maintainers = with self.stdenv.lib.maintainers; [ edwtjo ];
+-  };
+-})
+diff --git a/pkgs/development/tools/haskell/jailbreak-cabal/default.nix b/pkgs/development/tools/haskell/jailbreak-cabal/default.nix
+deleted file mode 100644
+index a6986c1cdc54..000000000000
+--- a/pkgs/development/tools/haskell/jailbreak-cabal/default.nix
++++ /dev/null
+@@ -1,18 +0,0 @@
+-# This file was auto-generated by cabal2nix. Please do NOT edit manually!
+-
+-{ cabal, Cabal }:
+-
+-cabal.mkDerivation (self: {
+-  pname = "jailbreak-cabal";
+-  version = "1.1";
+-  sha256 = "0x0dkzfjsgqpjmldgami46ki9k7pgy7ll4slms0kdc89qryzp7dg";
+-  isLibrary = false;
+-  isExecutable = true;
+-  buildDepends = [ Cabal ];
+-  meta = {
+-    homepage = "http://github.com/peti/jailbreak-cabal";
+-    description = "Strip version restrictions from build dependencies in Cabal files";
+-    license = self.stdenv.lib.licenses.bsd3;
+-    platforms = self.ghc.meta.platforms;
+-  };
+-})
+diff --git a/pkgs/development/tools/haskell/keter/default.nix b/pkgs/development/tools/haskell/keter/default.nix
+deleted file mode 100644
+index 9aa35ea940ff..000000000000
+--- a/pkgs/development/tools/haskell/keter/default.nix
++++ /dev/null
+@@ -1,33 +0,0 @@
+-# This file was auto-generated by cabal2nix. Please do NOT edit manually!
+-
+-{ cabal, aeson, async, attoparsec, blazeBuilder, caseInsensitive
+-, conduit, conduitExtra, dataDefault, filepath, fsnotify, hspec
+-, httpClient, httpConduit, httpReverseProxy, httpTypes, liftedBase
+-, mtl, network, networkConduitTls, random, regexTdfa, stm
+-, systemFileio, systemFilepath, tar, text, time, transformers
+-, unixCompat, unorderedContainers, vector, wai, waiAppStatic
+-, waiExtra, warp, warpTls, yaml, zlib
+-}:
+-
+-cabal.mkDerivation (self: {
+-  pname = "keter";
+-  version = "1.3.6";
+-  sha256 = "00g34gazj3kk39nk34vzw88dy04rr3swb0hcl6k6gafwqrpv3i79";
+-  isLibrary = true;
+-  isExecutable = true;
+-  buildDepends = [
+-    aeson async attoparsec blazeBuilder caseInsensitive conduit
+-    conduitExtra dataDefault filepath fsnotify httpClient httpConduit
+-    httpReverseProxy httpTypes liftedBase mtl network networkConduitTls
+-    random regexTdfa stm systemFileio systemFilepath tar text time
+-    transformers unixCompat unorderedContainers vector wai waiAppStatic
+-    waiExtra warp warpTls yaml zlib
+-  ];
+-  testDepends = [ conduit hspec transformers ];
+-  meta = {
+-    homepage = "http://www.yesodweb.com/";
+-    description = "Web application deployment manager, focusing on Haskell web frameworks";
+-    license = self.stdenv.lib.licenses.mit;
+-    platforms = self.ghc.meta.platforms;
+-  };
+-})
+diff --git a/pkgs/development/tools/haskell/liquid-fixpoint/default.nix b/pkgs/development/tools/haskell/liquid-fixpoint/default.nix
+deleted file mode 100644
+index 60a653ef36b5..000000000000
+--- a/pkgs/development/tools/haskell/liquid-fixpoint/default.nix
++++ /dev/null
+@@ -1,26 +0,0 @@
+-# This file was auto-generated by cabal2nix. Please do NOT edit manually!
+-
+-{ cabal, ansiTerminal, attoparsec, bifunctors, cmdargs, deepseq
+-, filemanip, filepath, hashable, intern, mtl, ocaml, parsec, syb
+-, text, textFormat, transformers, unorderedContainers
+-}:
+-
+-cabal.mkDerivation (self: {
+-  pname = "liquid-fixpoint";
+-  version = "0.2.1.0";
+-  sha256 = "11l9750ldxcb5jq34dl0iggpi9dh1zwjnlzgmwg4qvsgcq8cakdf";
+-  isLibrary = true;
+-  isExecutable = true;
+-  buildDepends = [
+-    ansiTerminal attoparsec bifunctors cmdargs deepseq filemanip
+-    filepath hashable intern mtl parsec syb text textFormat
+-    transformers unorderedContainers
+-  ];
+-  buildTools = [ ocaml ];
+-  meta = {
+-    homepage = "https://github.com/ucsd-progsys/liquid-fixpoint";
+-    description = "Predicate Abstraction-based Horn-Clause/Implication Constraint Solver";
+-    license = self.stdenv.lib.licenses.bsd3;
+-    platforms = self.ghc.meta.platforms;
+-  };
+-})
+diff --git a/pkgs/development/tools/haskell/liquidhaskell/default.nix b/pkgs/development/tools/haskell/liquidhaskell/default.nix
+deleted file mode 100644
+index 0fd9408324c0..000000000000
+--- a/pkgs/development/tools/haskell/liquidhaskell/default.nix
++++ /dev/null
+@@ -1,32 +0,0 @@
+-# This file was auto-generated by cabal2nix. Please do NOT edit manually!
+-
+-{ cabal, aeson, ansiTerminal, bifunctors, cmdargs, cpphs
+-, dataDefault, deepseq, Diff, filemanip, filepath, fingertree
+-, ghcPaths, hashable, hscolour, intern, liquidFixpoint, mtl
+-, optparseApplicative, parsec, syb, tagged, tasty, tastyHunit
+-, tastyRerun, text, time, unorderedContainers, vector
+-}:
+-
+-cabal.mkDerivation (self: {
+-  pname = "liquidhaskell";
+-  version = "0.2.1.0";
+-  sha256 = "172ki1pr096jc1azs6hq1p6czjr2gxb0zafmlg9bicn4nwp2h7vy";
+-  isLibrary = true;
+-  isExecutable = true;
+-  buildDepends = [
+-    aeson ansiTerminal bifunctors cmdargs cpphs dataDefault deepseq
+-    Diff filemanip filepath fingertree ghcPaths hashable hscolour
+-    intern liquidFixpoint mtl parsec syb text time unorderedContainers
+-    vector
+-  ];
+-  testDepends = [
+-    filepath optparseApplicative tagged tasty tastyHunit tastyRerun
+-  ];
+-  doCheck = false;
+-  meta = {
+-    homepage = "http://goto.ucsd.edu/liquidhaskell";
+-    description = "Liquid Types for Haskell";
+-    license = self.stdenv.lib.licenses.bsd3;
+-    platforms = self.ghc.meta.platforms;
+-  };
+-})
+diff --git a/pkgs/development/tools/haskell/packdeps/default.nix b/pkgs/development/tools/haskell/packdeps/default.nix
+deleted file mode 100644
+index 292f6af944fc..000000000000
+--- a/pkgs/development/tools/haskell/packdeps/default.nix
++++ /dev/null
+@@ -1,19 +0,0 @@
+-# This file was auto-generated by cabal2nix. Please do NOT edit manually!
+-
+-{ cabal, Cabal, filepath, split, tar, text, time }:
+-
+-cabal.mkDerivation (self: {
+-  pname = "packdeps";
+-  version = "0.4.0.3";
+-  sha256 = "08an9nwg448d3w4yds67l02mgikmjmn52pvva3i386fv4hfkabhp";
+-  isLibrary = true;
+-  isExecutable = true;
+-  buildDepends = [ Cabal filepath split tar text time ];
+-  meta = {
+-    homepage = "http://packdeps.haskellers.com/";
+-    description = "Check your cabal packages for lagging dependencies";
+-    license = self.stdenv.lib.licenses.bsd3;
+-    platforms = self.ghc.meta.platforms;
+-    maintainers = with self.stdenv.lib.maintainers; [ bergey ];
+-  };
+-})
+diff --git a/pkgs/development/tools/haskell/packunused/default.nix b/pkgs/development/tools/haskell/packunused/default.nix
+deleted file mode 100644
+index 9df5b2472bf8..000000000000
+--- a/pkgs/development/tools/haskell/packunused/default.nix
++++ /dev/null
+@@ -1,23 +0,0 @@
+-# This file was auto-generated by cabal2nix. Please do NOT edit manually!
+-
+-{ cabal, Cabal, filepath, haskellSrcExts, optparseApplicative
+-, split
+-}:
+-
+-cabal.mkDerivation (self: {
+-  pname = "packunused";
+-  version = "0.1.1.3";
+-  sha256 = "1f8lc9lzqwyzdz1j8czdan04d4bj393xk1rxfhr39j4a56qskp1c";
+-  isLibrary = false;
+-  isExecutable = true;
+-  buildDepends = [
+-    Cabal filepath haskellSrcExts optparseApplicative split
+-  ];
+-  jailbreak = true;
+-  meta = {
+-    homepage = "https://github.com/hvr/packunused";
+-    description = "Tool for detecting redundant Cabal package dependencies";
+-    license = self.stdenv.lib.licenses.bsd3;
+-    platforms = self.ghc.meta.platforms;
+-  };
+-})
+diff --git a/pkgs/development/tools/haskell/pointfree/default.nix b/pkgs/development/tools/haskell/pointfree/default.nix
+deleted file mode 100644
+index 4eb911ebd621..000000000000
+--- a/pkgs/development/tools/haskell/pointfree/default.nix
++++ /dev/null
+@@ -1,19 +0,0 @@
+-# This file was auto-generated by cabal2nix. Please do NOT edit manually!
+-
+-{ cabal, haskellSrcExts, HUnit, QuickCheck, transformers }:
+-
+-cabal.mkDerivation (self: {
+-  pname = "pointfree";
+-  version = "1.0.4.8";
+-  sha256 = "0nb3mqp6zwnnq6fs27xhcqv4w8h6sr5k01hldkqnkgwz0yyy7ljy";
+-  isLibrary = false;
+-  isExecutable = true;
+-  buildDepends = [ haskellSrcExts transformers ];
+-  testDepends = [ haskellSrcExts HUnit QuickCheck transformers ];
+-  jailbreak = true;
+-  meta = {
+-    description = "Tool for refactoring expressions into pointfree form";
+-    license = "unknown";
+-    platforms = self.ghc.meta.platforms;
+-  };
+-})
+diff --git a/pkgs/development/tools/haskell/pointful/default.nix b/pkgs/development/tools/haskell/pointful/default.nix
+deleted file mode 100644
+index 7f077d160a3c..000000000000
+--- a/pkgs/development/tools/haskell/pointful/default.nix
++++ /dev/null
+@@ -1,18 +0,0 @@
+-# This file was auto-generated by cabal2nix. Please do NOT edit manually!
+-
+-{ cabal, haskellSrc, mtl, syb }:
+-
+-cabal.mkDerivation (self: {
+-  pname = "pointful";
+-  version = "1.0.2";
+-  sha256 = "00xlxgdajkbi5d6gv88wdpwm16xdryshszz5qklryi0p65mmp99p";
+-  isLibrary = false;
+-  isExecutable = true;
+-  buildDepends = [ haskellSrc mtl syb ];
+-  meta = {
+-    homepage = "http://github.com/23Skidoo/pointful";
+-    description = "Pointful refactoring tool";
+-    license = self.stdenv.lib.licenses.bsd3;
+-    platforms = self.ghc.meta.platforms;
+-  };
+-})
+diff --git a/pkgs/development/tools/haskell/profiteur/default.nix b/pkgs/development/tools/haskell/profiteur/default.nix
+deleted file mode 100644
+index b637e563ffb2..000000000000
+--- a/pkgs/development/tools/haskell/profiteur/default.nix
++++ /dev/null
+@@ -1,24 +0,0 @@
+-# This file was auto-generated by cabal2nix. Please do NOT edit manually!
+-
+-{ cabal, aeson, attoparsec, filepath, text, unorderedContainers
+-, vector
+-}:
+-
+-cabal.mkDerivation (self: {
+-  pname = "profiteur";
+-  version = "0.1.2.1";
+-  sha256 = "1108hhh2ivhs85jkga4wps2yscgjnp211sw5w45j4wp9dgpz2hak";
+-  isLibrary = false;
+-  isExecutable = true;
+-  buildDepends = [
+-    aeson attoparsec filepath text unorderedContainers vector
+-  ];
+-  meta = {
+-    homepage = "http://github.com/jaspervdj/profiteur";
+-    description = "Treemap visualiser for GHC prof files";
+-    license = self.stdenv.lib.licenses.bsd3;
+-    platforms = self.ghc.meta.platforms;
+-    hydraPlatforms = self.stdenv.lib.platforms.none;
+-    broken = true;
+-  };
+-})
+diff --git a/pkgs/development/tools/haskell/rehoo/default.nix b/pkgs/development/tools/haskell/rehoo/default.nix
+deleted file mode 100644
+index f7993feddf88..000000000000
+--- a/pkgs/development/tools/haskell/rehoo/default.nix
++++ /dev/null
+@@ -1,21 +0,0 @@
+-# This file was auto-generated by cabal2nix. Please do NOT edit manually!
+-
+-{ cabal, cmdargs, parallelIo, shelly, split, systemFilepath, text
+-}:
+-
+-cabal.mkDerivation (self: {
+-  pname = "rehoo";
+-  version = "0.3.1";
+-  sha256 = "0pwmz1q2866yj8hxbvha4v1smhppkd3jsrrhbhmbxw137l54ijgf";
+-  isLibrary = false;
+-  isExecutable = true;
+-  buildDepends = [
+-    cmdargs parallelIo shelly split systemFilepath text
+-  ];
+-  meta = {
+-    homepage = "https://github.com/jwiegley/rehoo";
+-    description = "Rebuild default.hoo from many .hoo files in the current directory";
+-    license = self.stdenv.lib.licenses.bsd3;
+-    platforms = self.ghc.meta.platforms;
+-  };
+-})
+diff --git a/pkgs/development/tools/haskell/splot/default.nix b/pkgs/development/tools/haskell/splot/default.nix
+deleted file mode 100644
+index 0e984778579d..000000000000
+--- a/pkgs/development/tools/haskell/splot/default.nix
++++ /dev/null
+@@ -1,22 +0,0 @@
+-# This file was auto-generated by cabal2nix. Please do NOT edit manually!
+-
+-{ cabal, bytestringLexing, cairo, colour, HUnit, mtl, strptime
+-, time, vcsRevision
+-}:
+-
+-cabal.mkDerivation (self: {
+-  pname = "splot";
+-  version = "0.3.12";
+-  sha256 = "0xk5p2ikrzrmhvl69cl36sskcqgfnhxbbdlyp7bzl5pny0l0h9in";
+-  isLibrary = false;
+-  isExecutable = true;
+-  buildDepends = [
+-    bytestringLexing cairo colour HUnit mtl strptime time vcsRevision
+-  ];
+-  meta = {
+-    homepage = "http://www.haskell.org/haskellwiki/Splot";
+-    description = "A tool for visualizing the lifecycle of many concurrent multi-staged processes";
+-    license = self.stdenv.lib.licenses.bsd3;
+-    platforms = self.ghc.meta.platforms;
+-  };
+-})
+diff --git a/pkgs/development/tools/haskell/threadscope/default.nix b/pkgs/development/tools/haskell/threadscope/default.nix
+deleted file mode 100644
+index f31ef0d52fa8..000000000000
+--- a/pkgs/development/tools/haskell/threadscope/default.nix
++++ /dev/null
+@@ -1,24 +0,0 @@
+-# This file was auto-generated by cabal2nix. Please do NOT edit manually!
+-
+-{ cabal, binary, cairo, deepseq, filepath, ghcEvents, glib, gtk
+-, mtl, pango, text, time
+-}:
+-
+-cabal.mkDerivation (self: {
+-  pname = "threadscope";
+-  version = "0.2.6";
+-  sha256 = "0pycxvf3gjx86yp948anczxidhi6ra95szkqyvvlfpriay7klfya";
+-  isLibrary = false;
+-  isExecutable = true;
+-  buildDepends = [
+-    binary cairo deepseq filepath ghcEvents glib gtk mtl pango text
+-    time
+-  ];
+-  configureFlags = "--ghc-options=-rtsopts";
+-  meta = {
+-    homepage = "http://www.haskell.org/haskellwiki/ThreadScope";
+-    description = "A graphical tool for profiling parallel Haskell programs";
+-    license = self.stdenv.lib.licenses.bsd3;
+-    platforms = self.ghc.meta.platforms;
+-  };
+-})
+diff --git a/pkgs/development/tools/haskell/timeplot/default.nix b/pkgs/development/tools/haskell/timeplot/default.nix
+deleted file mode 100644
+index bcc7b7c35d69..000000000000
+--- a/pkgs/development/tools/haskell/timeplot/default.nix
++++ /dev/null
+@@ -1,24 +0,0 @@
+-# This file was auto-generated by cabal2nix. Please do NOT edit manually!
+-
+-{ cabal, bytestringLexing, cairo, Chart, ChartCairo, colour
+-, dataDefault, lens, regexTdfa, strptime, time, transformers
+-, vcsRevision
+-}:
+-
+-cabal.mkDerivation (self: {
+-  pname = "timeplot";
+-  version = "1.0.27";
+-  sha256 = "072bxa0pfxyia4xvj0w0h8v3yfk05bbq5j905sj6jf9apjr9h558";
+-  isLibrary = false;
+-  isExecutable = true;
+-  buildDepends = [
+-    bytestringLexing cairo Chart ChartCairo colour dataDefault lens
+-    regexTdfa strptime time transformers vcsRevision
+-  ];
+-  meta = {
+-    homepage = "http://haskell.org/haskellwiki/Timeplot";
+-    description = "A tool for visualizing time series from log files";
+-    license = self.stdenv.lib.licenses.bsd3;
+-    platforms = self.ghc.meta.platforms;
+-  };
+-})
+diff --git a/pkgs/development/tools/haskell/una/default.nix b/pkgs/development/tools/haskell/una/default.nix
+deleted file mode 100644
+index 9b80f6d478a2..000000000000
+--- a/pkgs/development/tools/haskell/una/default.nix
++++ /dev/null
+@@ -1,18 +0,0 @@
+-# This file was auto-generated by cabal2nix. Please do NOT edit manually!
+-
+-{ cabal, cmdargs, filepath, ioStorage }:
+-
+-cabal.mkDerivation (self: {
+-  pname = "una";
+-  version = "2.1.0";
+-  sha256 = "0gpycwd0dgnw7cdicpn19wv1xb4jq3j9dfzry2ilv85h02zkwfvh";
+-  isLibrary = false;
+-  isExecutable = true;
+-  buildDepends = [ cmdargs filepath ioStorage ];
+-  meta = {
+-    homepage = "https://github.com/jwiegley/una";
+-    description = "Universal un-archiver utility";
+-    license = self.stdenv.lib.licenses.bsd3;
+-    platforms = self.ghc.meta.platforms;
+-  };
+-})
+diff --git a/pkgs/development/tools/haskell/uuagc/bootstrap.nix b/pkgs/development/tools/haskell/uuagc/bootstrap.nix
+deleted file mode 100644
+index 5e954c526c41..000000000000
+--- a/pkgs/development/tools/haskell/uuagc/bootstrap.nix
++++ /dev/null
+@@ -1,18 +0,0 @@
+-# This file was auto-generated by cabal2nix. Please do NOT edit manually!
+-
+-{ cabal, filepath, haskellSrcExts, mtl, uulib }:
+-
+-cabal.mkDerivation (self: {
+-  pname = "uuagc-bootstrap";
+-  version = "0.9.40.2";
+-  sha256 = "0zsb8pz2zx7y8sjp392hpdk30dzzmppjizcnlgd1wvq2csacnfxq";
+-  isLibrary = true;
+-  isExecutable = true;
+-  buildDepends = [ filepath haskellSrcExts mtl uulib ];
+-  meta = {
+-    homepage = "http://www.cs.uu.nl/wiki/HUT/WebHome";
+-    description = "Attribute Grammar System of Universiteit Utrecht";
+-    license = self.stdenv.lib.licenses.bsd3;
+-    platforms = self.ghc.meta.platforms;
+-  };
+-})
+diff --git a/pkgs/development/tools/haskell/uuagc/cabal.nix b/pkgs/development/tools/haskell/uuagc/cabal.nix
+deleted file mode 100644
+index ab85b50688b4..000000000000
+--- a/pkgs/development/tools/haskell/uuagc/cabal.nix
++++ /dev/null
+@@ -1,16 +0,0 @@
+-# This file was auto-generated by cabal2nix. Please do NOT edit manually!
+-
+-{ cabal, Cabal, filepath, mtl, uulib }:
+-
+-cabal.mkDerivation (self: {
+-  pname = "uuagc-cabal";
+-  version = "1.0.6.0";
+-  sha256 = "02xqj4vz7hir0llxl8n517qv22jlmilknhqzx4l55gccffg7zj6w";
+-  buildDepends = [ Cabal filepath mtl uulib ];
+-  meta = {
+-    homepage = "http://www.cs.uu.nl/wiki/HUT/WebHome";
+-    description = "Cabal plugin for the Universiteit Utrecht Attribute Grammar System";
+-    license = self.stdenv.lib.licenses.bsd3;
+-    platforms = self.ghc.meta.platforms;
+-  };
+-})
+diff --git a/pkgs/development/tools/haskell/uuagc/default.nix b/pkgs/development/tools/haskell/uuagc/default.nix
+deleted file mode 100644
+index 230174dccbc6..000000000000
+--- a/pkgs/development/tools/haskell/uuagc/default.nix
++++ /dev/null
+@@ -1,18 +0,0 @@
+-# This file was auto-generated by cabal2nix. Please do NOT edit manually!
+-
+-{ cabal, filepath, haskellSrcExts, mtl, uuagcCabal, uulib }:
+-
+-cabal.mkDerivation (self: {
+-  pname = "uuagc";
+-  version = "0.9.51";
+-  sha256 = "07nymg525x41y8pl94d0n990h1yz5km8v0fasiggqv94sd04j22w";
+-  isLibrary = true;
+-  isExecutable = true;
+-  buildDepends = [ filepath haskellSrcExts mtl uuagcCabal uulib ];
+-  meta = {
+-    homepage = "http://www.cs.uu.nl/wiki/HUT/WebHome";
+-    description = "Attribute Grammar System of Universiteit Utrecht";
+-    license = self.stdenv.lib.licenses.bsd3;
+-    platforms = self.ghc.meta.platforms;
+-  };
+-})
