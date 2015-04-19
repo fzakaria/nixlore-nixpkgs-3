@@ -1,31 +1,112 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] pkgs/top-level/release.nix: haskell-ng --> haskell
-Date: Sun, 19 Apr 2015 17:01:03 +0000
-Message-ID: <7465.patch.c0f0a209619a@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] Drop obsolete pkgs/development/compilers/ghc/wrapper.nix.
+Date: Sun, 19 Apr 2015 17:01:04 +0000
+Message-ID: <7465.patch.acb628a07fd0@nixpkgs.nixlore.dev>
 In-Reply-To: <7465@nixpkgs.nixlore.dev>
 References: <7465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7465/commits/c0f0a209619a65d1c9e3848336fa201f65329c1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7465/commits/acb628a07fd0a048353bbec71dbdacd880e7f8a7
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Resolves https://github.com/NixOS/nixpkgs/issues/6575.
 ---
- pkgs/top-level/release.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/compilers/ghc/wrapper.nix | 86 ----------------------
+ 1 file changed, 86 deletions(-)
+ delete mode 100644 pkgs/development/compilers/ghc/wrapper.nix
 
-diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
-index 361b9ab6cc32..b2f1fb152624 100644
---- a/pkgs/top-level/release.nix
-+++ b/pkgs/top-level/release.nix
-@@ -213,7 +213,7 @@ let
-         gnome_vfs = linux;
-       };
- 
--      haskell-ng.compiler = packagePlatforms pkgs.haskell-ng.compiler;
-+      haskell.compiler = packagePlatforms pkgs.haskell-ng.compiler;
- 
-       strategoPackages = {
-         sdf = linux;
+diff --git a/pkgs/development/compilers/ghc/wrapper.nix b/pkgs/development/compilers/ghc/wrapper.nix
+deleted file mode 100644
+index bcfbd49b98a0..000000000000
+--- a/pkgs/development/compilers/ghc/wrapper.nix
++++ /dev/null
+@@ -1,86 +0,0 @@
+-{ stdenv, ghc, makeWrapper, coreutils, writeScript }:
+-
+-let
+-  ghc761OrLater = !stdenv.lib.versionOlder ghc.version "7.6.1";
+-  packageDBFlag = if ghc761OrLater then "-package-db" else "-package-conf";
+-
+-  GHCGetPackages = writeScript "ghc-get-packages.sh" ''
+-    #! ${stdenv.shell}
+-    # Usage:
+-    #  $1: version of GHC
+-    #  $2: invocation path of GHC
+-    #  $3: prefix
+-    version="$1"
+-    if test -z "$3"; then
+-      prefix="${packageDBFlag} "
+-    else
+-      prefix="$3"
+-    fi
+-    PATH="$2:$PATH"
+-    IFS=":"
+-    for p in $PATH; do
+-      PkgDir="$p/../lib/ghc-$version/package.conf.d"
+-      for i in "$PkgDir/"*.installedconf; do
+-        # output takes place here
+-        test -f $i && echo -n " $prefix$i"
+-      done
+-    done
+-    test -f "$2/../lib/ghc-$version/package.conf" && echo -n " $prefix$2/../lib/ghc-$version/package.conf"
+-  '';
+-
+-  GHCPackages = writeScript "ghc-packages.sh" ''
+-    #! ${stdenv.shell} -e
+-    declare -A GHC_PACKAGES_HASH # using bash4 hashs to get uniq paths
+-
+-    for arg in $(${GHCGetPackages} ${ghc.version} "$(dirname $0)"); do
+-      case "$arg" in
+-        ${packageDBFlag}) ;;
+-        *)
+-          CANONICALIZED="$(${coreutils}/bin/readlink -f -- "$arg")"
+-          GHC_PACKAGES_HASH["$CANONICALIZED"]= ;;
+-      esac
+-    done
+-
+-    for path in ''${!GHC_PACKAGES_HASH[@]}; do
+-      echo -n "$path:"
+-    done
+-  '';
+-
+-in
+-stdenv.mkDerivation {
+-  name = "ghc-${ghc.version}-wrapper";
+-
+-  buildInputs = [makeWrapper];
+-  propagatedBuildInputs = [ghc];
+-
+-  unpackPhase = "true";
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/bin
+-    for prg in ghc ghci ghc-${ghc.version} ghci-${ghc.version}; do
+-      makeWrapper $ghc/bin/$prg $out/bin/$prg --add-flags "\$(${GHCGetPackages} ${ghc.version} \"\$(dirname \$0)\")"
+-    done
+-    for prg in runghc runhaskell; do
+-      makeWrapper $ghc/bin/$prg $out/bin/$prg --add-flags "\$(${GHCGetPackages} ${ghc.version} \"\$(dirname \$0)\" \" ${packageDBFlag} --ghc-arg=\")"
+-    done
+-    for prg in ghc-pkg ghc-pkg-${ghc.version}; do
+-      makeWrapper $ghc/bin/$prg $out/bin/$prg --add-flags "\$(${GHCGetPackages} ${ghc.version} \"\$(dirname \$0)\" -${packageDBFlag}=)"
+-    done
+-    for prg in hp2ps hpc hasktags hsc2hs; do
+-      test -x $ghc/bin/$prg && ln -s $ghc/bin/$prg $out/bin/$prg
+-    done
+-
+-    mkdir -p $out/nix-support
+-    ln -s $out/nix-support/propagated-build-inputs $out/nix-support/propagated-user-env-packages
+-
+-    mkdir -p $out/share/doc
+-    ln -s $ghc/lib $out/lib
+-    ln -s $ghc/share/doc/ghc $out/share/doc/ghc-${ghc.version}
+-
+-    runHook postInstall
+-  '';
+-
+-  inherit ghc GHCGetPackages GHCPackages;
+-  inherit (ghc) meta version;
+-}
