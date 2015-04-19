@@ -1,129 +1,73 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] all-packages.nix: drop the NG bit from Haskell
-Date: Sun, 19 Apr 2015 17:01:08 +0000
-Message-ID: <7465.patch.c34b6df8d88a@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] hedgewars: convert the build to Haskell NG
+Date: Sun, 19 Apr 2015 17:01:09 +0000
+Message-ID: <7465.patch.f8743f3dcd90@nixpkgs.nixlore.dev>
 In-Reply-To: <7465@nixpkgs.nixlore.dev>
 References: <7465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7465/commits/c34b6df8d88a6a88b76492447c7cbb44cab40410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7465/commits/f8743f3dcd90754ea2a6c6a9f5db3ad6f50bf602
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Renamed haskell-ng --> haskell and haskellngPackages --> haskellPackages.
 ---
- pkgs/top-level/all-packages.nix | 28 +++++++++++++---------------
- 1 file changed, 13 insertions(+), 15 deletions(-)
+ pkgs/games/hedgewars/default.nix | 16 ++++++++++------
+ pkgs/top-level/all-packages.nix  |  3 +--
+ 2 files changed, 11 insertions(+), 8 deletions(-)
 
+diff --git a/pkgs/games/hedgewars/default.nix b/pkgs/games/hedgewars/default.nix
+index 3768375d6259..042d4f9fd4aa 100644
+--- a/pkgs/games/hedgewars/default.nix
++++ b/pkgs/games/hedgewars/default.nix
+@@ -1,8 +1,13 @@
+-{ SDL_image, SDL_ttf, SDL_net, fpc, qt4 , ghc, ffmpeg, freeglut, network, vector
++{ SDL_image, SDL_ttf, SDL_net, fpc, qt4, ghcWithPackages, ffmpeg, freeglut
+ , stdenv, makeWrapper, fetchurl, cmake, pkgconfig, lua5_1, SDL, SDL_mixer
+-, utf8String, bytestringShow, hslogger, random, dataenc, zlib, libpng, mesa
++, zlib, libpng, mesa
+ }:
+ 
++let
++  ghc = ghcWithPackages (pkgs: with pkgs; [
++          network vector utf8-string bytestring-show random hslogger dataenc
++        ]);
++in
+ stdenv.mkDerivation rec {
+   version = "0.9.20.5";
+   name = "hedgewars-${version}";
+@@ -12,9 +17,8 @@ stdenv.mkDerivation rec {
+   };
+ 
+   buildInputs = [
+-    SDL_ttf SDL_net network vector utf8String bytestringShow hslogger random
+-    cmake pkgconfig lua5_1 SDL SDL_mixer SDL_image fpc qt4 ghc ffmpeg freeglut
+-    dataenc makeWrapper
++    SDL_ttf SDL_net cmake pkgconfig lua5_1 SDL SDL_mixer SDL_image fpc
++    qt4 ghc ffmpeg freeglut makeWrapper
+   ];
+ 
+   patches = [ ./fix-ghc-7.8-build-failure.diff ];
+@@ -64,6 +68,6 @@ stdenv.mkDerivation rec {
+        hedgehog or hedgehogs after a player's or CPU turn is shown only when
+        all movement on the battlefield has ceased).'';
+     maintainers = maintainers.kragniz;
+-    platforms = platforms.all;
++    platforms = ghc.meta.platforms;
+   };
+ }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index adf83147d4b6..3cdc9dd0bc21 100644
+index 3cdc9dd0bc21..47c444b151f2 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -728,7 +728,7 @@ let
+@@ -12915,8 +12915,7 @@ let
+   gtypist = callPackage ../games/gtypist { };
  
-   byobu = callPackage ../tools/misc/byobu { };
- 
--  cabal2nix = haskellngPackages.callPackage ../development/tools/haskell/cabal2nix {};
-+  cabal2nix = haskellPackages.callPackage ../development/tools/haskell/cabal2nix {};
- 
-   capstone = callPackage ../development/libraries/capstone { };
- 
-@@ -1736,7 +1736,7 @@ let
- 
-   ihaskell = callPackage ../development/tools/haskell/ihaskell/wrapper.nix {
-     inherit (pythonPackages) ipython;
--    inherit (haskellngPackages) ihaskell ghcWithPackages;
-+    inherit (haskellPackages) ihaskell ghcWithPackages;
-     packages = config.ihaskell.packages or (self: []);
-   };
- 
-@@ -2362,9 +2362,9 @@ let
- 
-   pal = callPackage ../tools/misc/pal { };
- 
--  pandoc = haskell-ng.lib.overrideCabal haskellngPackages.pandoc (drv: {
-+  pandoc = haskell.lib.overrideCabal haskellPackages.pandoc (drv: {
-     configureFlags = drv.configureFlags or [] ++ ["-fembed_data_files"];
--    buildTools = drv.buildTools or [] ++ [haskellngPackages.hsb2hs];
-+    buildTools = drv.buildTools or [] ++ [haskellPackages.hsb2hs];
-     enableSharedExecutables = false;
-     enableSharedLibraries = false;
-     isLibrary = false;
-@@ -3302,9 +3302,7 @@ let
-   };
- 
-   # To expose more packages for Yi, override the extraPackages arg.
--  yi = callPackage ../applications/editors/yi/wrapper.nix {
--    haskellPackages = haskellngPackages;
--  };
-+  yi = callPackage ../applications/editors/yi/wrapper.nix { };
- 
-   youtube-dl = callPackage ../tools/misc/youtube-dl { };
- 
-@@ -3445,7 +3443,7 @@ let
- 
-   compcert = callPackage ../development/compilers/compcert {};
- 
--  cryptol = haskellngPackages.cryptol;
-+  cryptol = haskellPackages.cryptol;
- 
-   cython = pythonPackages.cython;
-   cython3 = python3Packages.cython;
-@@ -7510,7 +7508,7 @@ let
-   lambdabot = callPackage ../development/tools/haskell/lambdabot { };
- 
-   leksah = callPackage ../development/tools/haskell/leksah {
--    inherit (haskellngPackages) ghcWithPackages;
+   hedgewars = callPackage ../games/hedgewars {
+-    inherit (haskellPackages) ghc network vector utf8String bytestringShow
+-      random hslogger dataenc;
 +    inherit (haskellPackages) ghcWithPackages;
    };
  
-   librdf_raptor = callPackage ../development/libraries/librdf/raptor.nix { };
-@@ -7989,7 +7987,7 @@ let
-   agda = callPackage ../build-support/agda {
-     glibcLocales = if pkgs.stdenv.isLinux then pkgs.glibcLocales else null;
-     extension = self : super : { };
--    inherit (haskell-ng.packages.ghc784) Agda;
-+    inherit (haskell.packages.ghc784) Agda;
-     inherit writeScriptBin;
-   };
- 
-@@ -8000,7 +7998,7 @@ let
-   agdaPrelude = callPackage ../development/libraries/agda/agda-prelude { };
- 
-   AgdaStdlib = callPackage ../development/libraries/agda/agda-stdlib {
--    inherit (haskellngPackages) ghcWithPackages;
-+    inherit (haskellPackages) ghcWithPackages;
-   };
- 
-   AgdaSheaves = callPackage ../development/libraries/agda/Agda-Sheaves { };
-@@ -10385,7 +10383,7 @@ let
- 
-   d4x = callPackage ../applications/misc/d4x { };
- 
--  darcs = haskell-ng.lib.overrideCabal haskellngPackages.darcs (drv: {
-+  darcs = haskell.lib.overrideCabal haskellPackages.darcs (drv: {
-     configureFlags = (stdenv.lib.remove "-flibrary" drv.configureFlags or []) ++ ["-f-library"];
-     enableSharedExecutables = false;
-     isLibrary = false;
-@@ -10675,8 +10673,8 @@ let
- 
-     external = {
-       # FIXME: revert when Agda and ghc-mod are fixed on 7.10
--      inherit (haskell-ng.packages.ghc784) ghc-mod Agda;
--      inherit (haskellngPackages) structured-haskell-mode;
-+      inherit (haskell.packages.ghc784) ghc-mod Agda;
-+      inherit (haskellPackages) structured-haskell-mode;
-     };
-   };
- 
-@@ -12676,7 +12674,7 @@ let
-   xkblayout-state = callPackage ../applications/misc/xkblayout-state { };
- 
-   xmonad-with-packages = callPackage ../applications/window-managers/xmonad/wrapper.nix {
--    inherit (haskellngPackages) ghcWithPackages;
-+    inherit (haskellPackages) ghcWithPackages;
-     packages = self: [];
-   };
- 
+   hexen = callPackage ../games/hexen { };
