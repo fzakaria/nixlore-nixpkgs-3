@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add skydns
-Date: Sun, 19 Apr 2015 08:43:05 +0000
-Message-ID: <6880.merged.1429432985@nixpkgs.nixlore.dev>
-In-Reply-To: <6880@nixpkgs.nixlore.dev>
-References: <6880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update aliceml from git to get fix for tooltips in IDE
+Date: Sun, 19 Apr 2015 08:59:12 +0000
+Message-ID: <6973.c94252609@nixpkgs.nixlore.dev>
+In-Reply-To: <6973@nixpkgs.nixlore.dev>
+References: <6973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6880
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6973#issuecomment-94252609
+X-GitHub-Login: sjmackenzie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca0d1aa9a3c2bf6e421f3fde4c4a4a234e1b9625.
+I can confirm this compiles without an issue. (cc @7c6f434c @pSub @copumpkin)
