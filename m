@@ -1,15 +1,15 @@
-From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update aliceml from git to get fix for tooltips in IDE
-Date: Sun, 19 Apr 2015 08:59:12 +0000
-Message-ID: <6973.c94252609@nixpkgs.nixlore.dev>
-In-Reply-To: <6973@nixpkgs.nixlore.dev>
-References: <6973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] Switch the default Haskell package set to GHC 7.10.1.
+Date: Sun, 19 Apr 2015 15:57:33 +0000
+Message-ID: <7037.merged.1429459053@nixpkgs.nixlore.dev>
+In-Reply-To: <7037@nixpkgs.nixlore.dev>
+References: <7037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6973#issuecomment-94252609
-X-GitHub-Login: sjmackenzie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7037
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm this compiles without an issue. (cc @7c6f434c @pSub @copumpkin)
+Merged into master as d50fe49dede130ef76c613c3827290dd7f21474c.
