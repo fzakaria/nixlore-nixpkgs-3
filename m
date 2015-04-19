@@ -1,16 +1,15 @@
-From: "Sina72" <Sina72@users.noreply.github.com>
+From: "Balletie" <Balletie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: eclipse: download link does not work
-Date: Sun, 19 Apr 2015 21:20:16 +0000
-Message-ID: <7469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Bump SFML to version 2.2, and update MARS game
+Date: Sun, 19 Apr 2015 21:58:46 +0000
+Message-ID: <7468.c94318341@nixpkgs.nixlore.dev>
+In-Reply-To: <7468@nixpkgs.nixlore.dev>
+References: <7468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7469
-X-GitHub-Login: Sina72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7468#issuecomment-94318341
+X-GitHub-Login: Balletie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package download link (url) for the "eclipse-sdk-4.4" is not working.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/7469
+I rebased it into one commit now..
