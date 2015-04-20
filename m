@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Example in nixos-container docs is broken
-Date: Mon, 20 Apr 2015 17:40:34 +0000
-Message-ID: <7421.c94519748@nixpkgs.nixlore.dev>
-In-Reply-To: <7421@nixpkgs.nixlore.dev>
-References: <7421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/45] GNOME 3.16
+Date: Mon, 20 Apr 2015 18:18:03 +0000
+Message-ID: <7357.c94528841@nixpkgs.nixlore.dev>
+In-Reply-To: <7357@nixpkgs.nixlore.dev>
+References: <7357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7421#issuecomment-94519748
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7357#issuecomment-94528841
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's probably better to add `networking.firewall.allowedTCPPorts = [ 80 ];`
+It would be nice to decouple the nixos from UI, but that's probably too time-consuming to do ATM. Does it break the other way around as well? (plugins built against 3.16 in 3.12)
