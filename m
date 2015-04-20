@@ -1,19 +1,17 @@
-From: "PierreR" <PierreR@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix hruby by adding ruby_2_1 dependency
-Date: Mon, 20 Apr 2015 06:00:38 +0000
-Message-ID: <7442.c94364755@nixpkgs.nixlore.dev>
-In-Reply-To: <7442@nixpkgs.nixlore.dev>
-References: <7442@nixpkgs.nixlore.dev>
+Subject: Re: grub2: Auto-detect other Linux and Windows installations?
+Date: Mon, 20 Apr 2015 07:52:38 +0000
+Message-ID: <7406.c94385118@nixpkgs.nixlore.dev>
+In-Reply-To: <7406@nixpkgs.nixlore.dev>
+References: <7406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7442#issuecomment-94364755
-X-GitHub-Login: PierreR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7406#issuecomment-94385118
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti Thanks. I have learned a lot from your fix ;-)
+@therealpxc  You can add persistent ubuntu config: https://help.ubuntu.com/community/Grub2#Custom_Menu_Entries
 
-The tests are actually failing because it does not find a [test ruby file](https://github.com/bartavelle/hruby/blob/master/test/test.rb) ?
-
-Do you know how to fix this ? Add it as an extra files in cabal would do the job ?
+And in particular it suffices to just "import" the nixos config, you don't have to manually copy-paste the contents: http://www.gnu.org/software/grub/manual/grub.html#configfile
