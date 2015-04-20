@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update language-puppet to 1.1.1 from hackage
-Date: Mon, 20 Apr 2015 20:21:30 +0000
-Message-ID: <7490.closed.1429561290@nixpkgs.nixlore.dev>
-In-Reply-To: <7490@nixpkgs.nixlore.dev>
-References: <7490@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix bug in xrandrMonitorSections (head vs last)
+Date: Mon, 20 Apr 2015 20:59:18 +0000
+Message-ID: <7491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7490
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7491
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7491
+base-commit: 066d6146fc4d84848095b2633d4a82330c271121
