@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/45] GNOME 3.16
-Date: Mon, 20 Apr 2015 08:53:06 +0000
-Message-ID: <7357.c94396887@nixpkgs.nixlore.dev>
+Date: Mon, 20 Apr 2015 09:46:06 +0000
+Message-ID: <7357.c94409992@nixpkgs.nixlore.dev>
 In-Reply-To: <7357@nixpkgs.nixlore.dev>
 References: <7357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7357#issuecomment-94396887
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7357#issuecomment-94409992
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar @vcunat I'd like to merge this stuff in staging. About the NM issue, it only shows vboxnet0 now with nm-applet. I think that's acceptable?
+Certainly acceptable from my point of view (and better than delaying this because of it).
