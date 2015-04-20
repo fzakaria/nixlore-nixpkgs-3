@@ -1,23 +1,24 @@
-From: "AlexSKaye" <AlexSKaye@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Missing XTest headers needed for package build
-Date: Mon, 20 Apr 2015 07:39:46 +0000
-Message-ID: <7475@nixpkgs.nixlore.dev>
+Subject: Evaluating networkd fails
+Date: Mon, 20 Apr 2015 09:01:46 +0000
+Message-ID: <7476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7475
-X-GitHub-Login: AlexSKaye
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7476
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been packaging up various g15tools/g15daemon packages for my keyboard LCD. It's been fairly smooth sailing thus far (great tools!), but I've come across a missing X extension header needed to build the last one.
+Since f8dbe5f376978947067283c6d03087d7948c50de it seems that `networkd` will not evaluate. I get the following error:
 
-> checking X11/extensions/XTest.h usability... no
-> checking X11/extensions/XTest.h presence... no
-> checking for X11/extensions/XTest.h... no
-> configure: error: "Xorg XTEST Extension devel headers could not be found. please install the devel package
+```
+hydra-eval-jobs returned exit code 1:
+error: undefined variable ‘makeUnit’ at /nix/store/mxy6pcscj972yfm1ndi6k43i2qriy8j1-git-export/nixos/modules/system/boot/networkd.nix:618:31
+(use ‘--show-trace’ to show detailed location information)
+```
 
-I added `x11` in buildInputs, but I couldn't find XTest anywhere in the packages search. I only started using NixOS on Saturday, so apologies if I'm missing something obvious.
+Thanks!
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/7475
+GitHub: https://github.com/NixOS/nixpkgs/issues/7476
