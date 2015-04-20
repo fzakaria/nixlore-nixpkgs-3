@@ -1,17 +1,17 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: grub2: Auto-detect other Linux and Windows installations?
-Date: Mon, 20 Apr 2015 07:52:38 +0000
-Message-ID: <7406.c94385118@nixpkgs.nixlore.dev>
-In-Reply-To: <7406@nixpkgs.nixlore.dev>
-References: <7406@nixpkgs.nixlore.dev>
+Subject: Re: NixOS closure size reduction
+Date: Mon, 20 Apr 2015 08:12:57 +0000
+Message-ID: <7117.c94388710@nixpkgs.nixlore.dev>
+In-Reply-To: <7117@nixpkgs.nixlore.dev>
+References: <7117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7406#issuecomment-94385118
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7117#issuecomment-94388710
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@therealpxc  You can add persistent ubuntu config: https://help.ubuntu.com/community/Grub2#Custom_Menu_Entries
+Branch status, TL;DR: I can build fairly complex things, such as firefox or qt4. For now, I'm avoiding committing/pushing new splits of more packages except for those that need fixing.
 
-And in particular it suffices to just "import" the nixos config, you don't have to manually copy-paste the contents: http://www.gnu.org/software/grub/manual/grub.html#configfile
+I would like to focus on stabilizing it soon and getting it to master fast, as the benefits seem quite significant already, and we can reiterate afterwards. Soon I want to fixup any remains needed to rebuild my full system; afterwards it might be good to create a Hydra jobset to find more build breakages. I expect most problems to manifest during build time, notable exceptions being `${pkg}/path` strings to be used during runtime (often paths to executables or in wrappers).
