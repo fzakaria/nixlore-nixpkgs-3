@@ -1,15 +1,17 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "seppeljordan" <seppeljordan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] added hwinfo
-Date: Mon, 20 Apr 2015 15:15:34 +0000
-Message-ID: <7479.c94480849@nixpkgs.nixlore.dev>
-In-Reply-To: <7479@nixpkgs.nixlore.dev>
-References: <7479@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Document about packageOverrides (re issue #4505)
+Date: Mon, 20 Apr 2015 15:59:02 +0000
+Message-ID: <7484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7479#issuecomment-94480849
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7484
+X-GitHub-Login: seppeljordan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately they do some magic with git to create a changelog and know the version, which fails when using .tar.gz. I've fixed the version issue, but not the changelog yet. I'll give this another look later tonight (probably use the git repo, instead of .tar.gz).
+I also untabified the file and cleaned whitespaces.  Contact me if the PR does not satisfy the contribution guidlines, i'd be happy to know and implement apropriate changes.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7484
+base-commit: 6bfc1f7380f80e612b9eef369eb2fdfd5c66130e
