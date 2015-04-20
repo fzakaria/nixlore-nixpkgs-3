@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/45] GNOME 3.16
-Date: Mon, 20 Apr 2015 18:18:03 +0000
-Message-ID: <7357.c94528841@nixpkgs.nixlore.dev>
-In-Reply-To: <7357@nixpkgs.nixlore.dev>
-References: <7357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add jaaa: JACK and ALSA Audio Analyser
+Date: Mon, 20 Apr 2015 20:11:12 +0000
+Message-ID: <7436.c94556306@nixpkgs.nixlore.dev>
+In-Reply-To: <7436@nixpkgs.nixlore.dev>
+References: <7436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7357#issuecomment-94528841
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7436#issuecomment-94556306
+X-GitHub-Login: cillianderoiste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be nice to decouple the nixos from UI, but that's probably too time-consuming to do ATM. Does it break the other way around as well? (plugins built against 3.16 in 3.12)
+I wonder why libclthreads and libclxclient in #7361 are different, but replacing
+
+```
+sed -e "s@lib$(SUFFIX)@lib@" -i Makefile
+```
+
+with
+
+```
+sed -e "s@SUFFIX :=.*@SUFFIX =@" -i Makefile
+```
+
+in both places is also enough to fix the build here.
