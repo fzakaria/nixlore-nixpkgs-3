@@ -1,15 +1,15 @@
-From: "KaiSforza" <KaiSforza@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Attribute nodejs.interpreterName doesn't exist
-Date: Mon, 20 Apr 2015 02:33:33 +0000
-Message-ID: <7279.c94342473@nixpkgs.nixlore.dev>
-In-Reply-To: <7279@nixpkgs.nixlore.dev>
-References: <7279@nixpkgs.nixlore.dev>
+Subject: Re: Find a better pattern for using Nixpkgs config
+Date: Mon, 20 Apr 2015 02:37:09 +0000
+Message-ID: <7446.c94342782@nixpkgs.nixlore.dev>
+In-Reply-To: <7446@nixpkgs.nixlore.dev>
+References: <7446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7279#issuecomment-94342473
-X-GitHub-Login: KaiSforza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7446#issuecomment-94342782
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was using `-I...` when I was supposed to use `-f...`
+Well, we do have the regexp primop now, but I worry that it would hurt evualation time to run through a lot of options.
