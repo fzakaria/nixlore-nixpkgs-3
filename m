@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 'nix-env -qP' returns numbers instead of package attr names
-Date: Tue, 21 Apr 2015 18:46:30 +0000
-Message-ID: <7497.c94901104@nixpkgs.nixlore.dev>
-In-Reply-To: <7497@nixpkgs.nixlore.dev>
-References: <7497@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Jaaa master64bit
+Date: Tue, 21 Apr 2015 18:57:45 +0000
+Message-ID: <7502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7497#issuecomment-94901104
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7502
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-However, I find it handy to create named package sets for oneself, e.g. alike to what's [described on wiki](https://nixos.org/wiki/Howto_keep_multiple_packages_up_to_date_at_once). There I actually store "shorthands" for attribute paths of some packages I use.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7502
+base-commit: 052b079c02f75c0bd3ee966464f15c09ef3128c3
