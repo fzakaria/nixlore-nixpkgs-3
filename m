@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/45] GNOME 3.16
-Date: Tue, 21 Apr 2015 18:29:24 +0000
-Message-ID: <7357.c94897083@nixpkgs.nixlore.dev>
-In-Reply-To: <7357@nixpkgs.nixlore.dev>
-References: <7357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add jaaa: JACK and ALSA Audio Analyser
+Date: Tue, 21 Apr 2015 19:09:13 +0000
+Message-ID: <7436.c94909298@nixpkgs.nixlore.dev>
+In-Reply-To: <7436@nixpkgs.nixlore.dev>
+References: <7436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7357#issuecomment-94897083
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7436#issuecomment-94909298
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:-) I wonder why a better error message couldn't be displayed...
+fixed in https://github.com/NixOS/nixpkgs/pull/7503
