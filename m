@@ -1,15 +1,17 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "malyn" <malyn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drbd: hash changed
-Date: Tue, 21 Apr 2015 00:38:07 +0000
-Message-ID: <7485.merged.1429576687@nixpkgs.nixlore.dev>
-In-Reply-To: <7485@nixpkgs.nixlore.dev>
-References: <7485@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add hal-flash package
+Date: Tue, 21 Apr 2015 02:48:17 +0000
+Message-ID: <7493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7485
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7493
+X-GitHub-Login: malyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9eedc31cdb8f93d8d9fa316679c81cb24a56f6a.
+I have a change to enable this in firefoxWrapper and will send a PR for that after this one is on master.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7493
+base-commit: 4277d71a832be3fe9ae16b7cc82b739512ade958
