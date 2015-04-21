@@ -1,31 +1,26 @@
-From: "Bart Brouns" <bart@magnetopon.nl>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix hash of eclipse_sdk_442_hash 32bit
-Date: Tue, 21 Apr 2015 17:39:38 +0000
-Message-ID: <7500.patch.dfa24f75850d@nixpkgs.nixlore.dev>
-In-Reply-To: <7500@nixpkgs.nixlore.dev>
-References: <7500@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/15] Add support for Rust / Cargo packaging
+Date: Tue, 21 Apr 2015 18:03:23 +0000
+Message-ID: <7501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7500/commits/dfa24f75850d72c6ac730d3c3a3e83bcc58020dc
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7501
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/eclipse/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+As I mentioned in a comment in #4568, I continued working on Rust packaging starting from where @madjar left off.
 
-diff --git a/pkgs/applications/editors/eclipse/default.nix b/pkgs/applications/editors/eclipse/default.nix
-index 8964d6c64800..0373791dccaa 100644
---- a/pkgs/applications/editors/eclipse/default.nix
-+++ b/pkgs/applications/editors/eclipse/default.nix
-@@ -298,7 +298,7 @@ in {
-         };
-       "i686-linux" = fetchurl {
-           url = http://download.eclipse.org/eclipse/downloads/drops4/R-4.4.2-201502041700/eclipse-SDK-4.4.2-linux-gtk.tar.gz;
--          sha256 = "9f4238ce9f887a1a57bbc6c6898e43357d14a6d74f59385327813c5e82aa735d";
-+          sha256 = "1hacyjjwhhxi7r3xyhpqgjqpd5r0irw9bfkalz5s5l6shb0lq4i7";
-         };
-     };
-   };
+This took me a lot longer and it was a lot harder and hackier than I thought. It's not in a completely finished and polished state, but at least it seems to work now. It allows Nix to build cargo'ed Rust programs with a minimum of fuss, including `cargo` itself, and it should work in a deterministic way.
+
+Note that the `fetch-cargo-deps` script is probably not very robust yet with respect to git checkouts.
+Specifically, I have not tested building a Rust program that has a git dependency whose repository has submodules (I would be surprised if this worked without some additional fixes). If anyone has an example of such a program, please let me know and I will fix the script.
+
+As @madjar had mentioned, it would be nice to add a `nix-prefetch-cargo` script and documentation, but even in this state I think it would already be useful to anyone who wants to build Rust programs.
+
+A big thanks to @madjar for his initial work!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7501
+base-commit: 066d6146fc4d84848095b2633d4a82330c271121
