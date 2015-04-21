@@ -1,27 +1,19 @@
-From: "ctheune" <ctheune@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: varnishlog does not work
-Date: Tue, 21 Apr 2015 14:42:47 +0000
-Message-ID: <7495@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefox-bin: update to version 37.0.2
+Date: Tue, 21 Apr 2015 14:46:12 +0000
+Message-ID: <7496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7495
-X-GitHub-Login: ctheune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7496
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-varnishd itself works fine and stores its runtime data in /var/spool/varnish.
-
-However, the utilities like varnishlog does not do that by default:
-
-```
-[root@nixbox32:~]# varnishlog 
-Cannot open /nix/store/5h5pxdx1rvimbpranvkq025f3my6d9x8-varnish-3.0.6/var/varnish/nixbox32/_.vsm: No such file or directory
-
-[root@nixbox32:~]# varnishlog  -n /var/spool/varnish
-    0 CLI          - Rd ping
-    0 CLI          - Wr 200 19 PONG 1429627344 1.0
-```
+- Various security fixes
+- Google Maps may render incorrectly in some cases
+- Stability fixes for select graphics hardware and feature sets
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/7495
+GitHub: https://github.com/NixOS/nixpkgs/pull/7496
+base-commit: 32c0d3bd4f40eadb033c107439eee2f784189f59
