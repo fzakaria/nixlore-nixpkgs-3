@@ -1,15 +1,18 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Don't try to build BNFC-meta documentation.
-Date: Tue, 21 Apr 2015 20:05:47 +0000
-Message-ID: <7499.merged.1429646747@nixpkgs.nixlore.dev>
-In-Reply-To: <7499@nixpkgs.nixlore.dev>
-References: <7499@nixpkgs.nixlore.dev>
+Subject: networkd not obtaining DHCP
+Date: Tue, 21 Apr 2015 20:29:05 +0000
+Message-ID: <7505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7499
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7505
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c6dd54183a2b44897f776fa6417280330ee1b2d.
+I guess we still have a problem with `networkd`. I had a chance to check out the last change to it, and as it turns out it won't obtain an IP address. The unit itself is running, but that's it. Rolling back to before 56f66dad97758a049f8f05e734cf41d936f7b476 and f8dbe5f376978947067283c6d03087d7948c50de works.
+
+Thanks!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/7505
