@@ -1,52 +1,55 @@
 From: "Ricardo M. Correia" <rcorreia@wizy.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/15] rustRegistry: 2015-04-23 -> 2015-05-12
-Date: Tue, 21 Apr 2015 18:03:36 +0000
-Message-ID: <7501.patch.548e8db2499f@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/15] cargo: 2015-04-14 -> 2015-05-11
+Date: Tue, 21 Apr 2015 18:03:37 +0000
+Message-ID: <7501.patch.cbdedca255e5@nixpkgs.nixlore.dev>
 In-Reply-To: <7501@nixpkgs.nixlore.dev>
 References: <7501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7501/commits/548e8db2499f38fe1b06a78fad7c1ddb53e0029d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7501/commits/cbdedca255e50dfce0e2e345181e718bbd90b46d
 X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/rust-packages.nix | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+ .../tools/build-managers/cargo/default.nix       | 16 ++++------------
+ 1 file changed, 4 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/top-level/rust-packages.nix b/pkgs/top-level/rust-packages.nix
-index 8cbc4a73d28f..5e3977ab6d68 100644
---- a/pkgs/top-level/rust-packages.nix
-+++ b/pkgs/top-level/rust-packages.nix
-@@ -7,24 +7,21 @@
- { runCommand, fetchgit, git }:
+diff --git a/pkgs/development/tools/build-managers/cargo/default.nix b/pkgs/development/tools/build-managers/cargo/default.nix
+index 05e07b4afa2b..8e7d8cf8ee83 100644
+--- a/pkgs/development/tools/build-managers/cargo/default.nix
++++ b/pkgs/development/tools/build-managers/cargo/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchgit, rustPlatform, file, curl, python, pkgconfig, openssl
+ , cmake, zlib }:
  
- let
--  version = "2015-04-23";
-+  version = "2015-05-12";
+-with ((import ./common.nix) { inherit stdenv; version = "2015-04-14"; });
++with ((import ./common.nix) { inherit stdenv; version = "2015-05-11"; });
+ 
+ with rustPlatform;
+ 
+@@ -10,20 +10,12 @@ buildRustPackage rec {
  
    src = fetchgit {
-       url = git://github.com/rust-lang/crates.io-index.git;
- 
--      rev = "965b634156cc5c6f10c7a458392bfd6f27436e7e";
--      sha256 = "1hbl3g1d6yz6x2fm76dxmcn8rdrmri4l9n6flvv0pkn4hsid7zw1";
--
--      # cargo needs the 'master' branch to exist
--      leaveDotGit = true;
--      branchName = "master";
-+      rev = "9bf9e7f2b242552ccec879b47b2225a76c7c79b0";
-+      sha256 = "14rrpm6and52qasn7fv5fkflhnkyr86xy0k9pjgw407k7xms0cmw";
+     url = "https://github.com/rust-lang/cargo.git";
+-    rev = "d49b44358ed800351647571144257d35ac0886cf";
+-    sha256 = "1kaims28237mvp1qpw2cfgb3684jr54ivkdag0lw8iv9xap4i35y";
++    rev = "a078e01ffab70738eafb7401704d1eaf90b94de2";
++    sha256 = "0vw62kxlmkajyix6n4cdz7w9l26dspjiw2fk4xkj33gzzc8rq9g8";
+     leaveDotGit = true;
    };
  
- in
+-  cargoUpdateHook = ''
+-    # Updating because version 2.1.4 has an invalid Cargo.toml
+-    cargo update -p libressl-pnacl-sys --precise 2.1.5
+-
+-    # Updating because version 0.1.3 has a build failure with recent rustc
+-    cargo update -p threadpool --precise 0.1.4
+-  '';
+-
+-  depsSha256 = "1gj3mnjj17h5p0r1jcm3m3pm3p3l1rbfdz3l7v1cykng78dsabnq";
++  depsSha256 = "1sk79w2wxvpgfkxr0nbrqqxdih4abiqvawdd88r2p9cqzrkdg8by";
  
- runCommand "rustRegistry-${version}-${builtins.substring 0 7 src.rev}" {} ''
-   # For some reason, cargo doesn't like fetchgit's git repositories, not even
--  # if we clone them (tested with registry rev
-+  # if we set leaveDotGit to true, set the fetchgit branch to 'master' and clone
-+  # the repository (tested with registry rev
-   # 965b634156cc5c6f10c7a458392bfd6f27436e7e), failing with the message:
-   #
-   # "Target OID for the reference doesn't exist on the repository"
+   buildInputs = [ file curl pkgconfig python openssl cmake zlib ];
+ 
