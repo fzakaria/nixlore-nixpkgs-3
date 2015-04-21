@@ -1,80 +1,117 @@
 From: "Ricardo M. Correia" <rcorreia@wizy.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/15] rustcMaster: Update from 2015-04-13 -> 2015-04-15
-Date: Tue, 21 Apr 2015 18:03:24 +0000
-Message-ID: <7501.patch.b1b4092ad5d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/15] fetchgit: Add support for specifying branch name
+Date: Tue, 21 Apr 2015 18:03:25 +0000
+Message-ID: <7501.patch.c55c7e1c1e09@nixpkgs.nixlore.dev>
 In-Reply-To: <7501@nixpkgs.nixlore.dev>
 References: <7501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7501/commits/b1b4092ad5d12ee17e934c35fdd84119fce060ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7501/commits/c55c7e1c1e09dfa57e1a44d08c777f995493d2c9
 X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/rustc/head.nix     |  6 +++---
- .../compilers/rustc/patches/head.patch        | 20 ++++++++++++++++---
- 2 files changed, 20 insertions(+), 6 deletions(-)
+This is useful when `leaveDotGit = true` and some other derivation
+expects some branch name to exist.
 
-diff --git a/pkgs/development/compilers/rustc/head.nix b/pkgs/development/compilers/rustc/head.nix
-index 99012ba6d94d..00e87f30e2cd 100644
---- a/pkgs/development/compilers/rustc/head.nix
-+++ b/pkgs/development/compilers/rustc/head.nix
-@@ -2,9 +2,9 @@
- callPackage ./makeRustcDerivation.nix {
-   shortVersion = "1.0.0-dev";
-   isRelease = false;
--  # src rev for master on 2015/04/13
--  srcRev = "0cf99c3e06e84d20d68da649c888d63c72f33971";
--  srcSha = "0brnzsbxmidjnmvi36sz582k3kw6wk813y2y837zpmyxg9fjah0l";
-+  # src rev for master on 2015-04-15
-+  srcRev = "a691f1eefea586f154700be6ee1b991158f82b7f";
-+  srcSha = "1afypvxahhwhva9rssagm2q08wgidv6xcjrx85lqwzy6abyl1hsz";
-   snapshotHashLinux686 = "1ef82402ed16f5a6d2f87a9a62eaa83170e249ec";
-   snapshotHashLinux64 = "ef2154372e97a3cb687897d027fd51c8f2c5f349";
-   snapshotHashDarwin686 = "0310b1a970f2da7e61770fd14dbbbdca3b518234";
-diff --git a/pkgs/development/compilers/rustc/patches/head.patch b/pkgs/development/compilers/rustc/patches/head.patch
-index 3cbf8717cd1d..cd2320e84dfe 100644
---- a/pkgs/development/compilers/rustc/patches/head.patch
-+++ b/pkgs/development/compilers/rustc/patches/head.patch
-@@ -15,7 +15,7 @@ index ca59b1c..65ee7bf 100755
-  # do not fail if one of the above fails, as all we need is a working rustc!
-  exit 0
- diff --git a/src/librustc_back/archive.rs b/src/librustc_back/archive.rs
--index ed44bf8..2b84627 100644
-+index 9f5751c..c98828f 100644
- --- a/src/librustc_back/archive.rs
- +++ b/src/librustc_back/archive.rs
- @@ -57,7 +57,7 @@ fn run_ar(handler: &ErrorHandler, maybe_ar_prog: &Option<String>,
-@@ -28,10 +28,10 @@ index ed44bf8..2b84627 100644
-      let mut cmd = Command::new(ar);
-  
- diff --git a/src/librustc_trans/back/link.rs b/src/librustc_trans/back/link.rs
--index 3087a8e..578448f 100644
-+index ad77735..1764f71 100644
- --- a/src/librustc_trans/back/link.rs
- +++ b/src/librustc_trans/back/link.rs
--@@ -352,8 +352,8 @@ pub fn mangle_internal_name_by_path_and_seq(path: PathElems, flav: &str) -> Stri
-+@@ -360,8 +360,8 @@ pub fn mangle_internal_name_by_path_and_seq(path: PathElems, flav: &str) -> Stri
-  
-  pub fn get_cc_prog(sess: &Session) -> String {
-      match sess.opts.cg.linker {
-@@ -41,3 +41,17 @@ index 3087a8e..578448f 100644
- +        None => "@ccPath@".to_string(),
-      }
-  }
-+ 
-+diff --git a/src/test/run-pass/issue-20797.rs b/src/test/run-pass/issue-20797.rs
-+index 8b5e6f8..480ad79 100644
-+--- a/src/test/run-pass/issue-20797.rs
-++++ b/src/test/run-pass/issue-20797.rs
-+@@ -97,7 +97,7 @@ impl<S: Strategy> Iterator for Subpaths<S> {
-+ }
-+ 
-+ fn _foo() {
-+-    let _walker: Subpaths<Recursive> = Subpaths::walk(&PathBuf::from("/home")).unwrap();
-++    let _walker: Subpaths<Recursive> = Subpaths::walk(&PathBuf::from("/tmp")).unwrap();
-+ }
-+ 
-+ fn main() {}
+Previously, `nix-prefetch-git` always created a branch with a
+hard-coded name (`fetchgit`).
+---
+ pkgs/build-support/fetchgit/builder.sh       |  3 ++-
+ pkgs/build-support/fetchgit/default.nix      |  3 ++-
+ pkgs/build-support/fetchgit/nix-prefetch-git | 12 +++++++++---
+ 3 files changed, 13 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/build-support/fetchgit/builder.sh b/pkgs/build-support/fetchgit/builder.sh
+index 71374d1f2383..64eea4ae1000 100644
+--- a/pkgs/build-support/fetchgit/builder.sh
++++ b/pkgs/build-support/fetchgit/builder.sh
+@@ -9,6 +9,7 @@ header "exporting $url (rev $rev) into $out"
+ $fetcher --builder --url "$url" --out "$out" --rev "$rev" \
+   ${leaveDotGit:+--leave-dotGit} \
+   ${deepClone:+--deepClone} \
+-  ${fetchSubmodules:+--fetch-submodules}
++  ${fetchSubmodules:+--fetch-submodules} \
++  ${branchName:+--branch-name "$branchName"}
+ 
+ stopNest
+diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
+index bb89a8f55329..e5ad7200cecf 100644
+--- a/pkgs/build-support/fetchgit/default.nix
++++ b/pkgs/build-support/fetchgit/default.nix
+@@ -13,6 +13,7 @@
+ in
+ { url, rev ? "HEAD", md5 ? "", sha256 ? "", leaveDotGit ? deepClone
+ , fetchSubmodules ? true, deepClone ? false
++, branchName ? null
+ , name ? urlToName url rev
+ }:
+ 
+@@ -51,7 +52,7 @@ stdenv.mkDerivation {
+   outputHashMode = "recursive";
+   outputHash = if sha256 == "" then md5 else sha256;
+ 
+-  inherit url rev leaveDotGit fetchSubmodules deepClone;
++  inherit url rev leaveDotGit fetchSubmodules deepClone branchName;
+ 
+   GIT_SSL_CAINFO = "${cacert}/etc/ca-bundle.crt";
+ 
+diff --git a/pkgs/build-support/fetchgit/nix-prefetch-git b/pkgs/build-support/fetchgit/nix-prefetch-git
+index 486fd3acafb7..b45ce81f8801 100755
+--- a/pkgs/build-support/fetchgit/nix-prefetch-git
++++ b/pkgs/build-support/fetchgit/nix-prefetch-git
+@@ -8,6 +8,7 @@ deepClone=$NIX_PREFETCH_GIT_DEEP_CLONE
+ leaveDotGit=$NIX_PREFETCH_GIT_LEAVE_DOT_GIT
+ fetchSubmodules=
+ builder=
++branchName=$NIX_PREFETCH_GIT_BRANCH_NAME
+ 
+ if test -n "$deepClone"; then
+     deepClone=true
+@@ -31,6 +32,7 @@ for arg; do
+             --url) argfun=set_url;;
+             --rev) argfun=set_rev;;
+             --hash) argfun=set_hashType;;
++            --branch-name) argfun=set_branchName;;
+             --deepClone) deepClone=true;;
+             --no-deepClone) deepClone=false;;
+             --leave-dotGit) leaveDotGit=true;;
+@@ -108,7 +110,7 @@ checkout_hash(){
+     fi
+ 
+     git fetch ${builder:+--progress} origin || return 1
+-    git checkout -b fetchgit $hash || return 1
++    git checkout -b $branchName $hash || return 1
+ }
+ 
+ # Fetch only a branch/tag and checkout it.
+@@ -131,7 +133,7 @@ checkout_ref(){
+     if test -n "$ref"; then
+         # --depth option is ignored on http repository.
+         git fetch ${builder:+--progress} --depth 1 origin +"$ref" || return 1
+-        git checkout -b fetchgit FETCH_HEAD || return 1
++        git checkout -b $branchName FETCH_HEAD || return 1
+     else
+         return 1
+     fi
+@@ -251,7 +253,7 @@ clone_user_rev() {
+             fi;;
+     esac
+ 
+-    local full_revision=$(cd $dir && (git rev-parse $rev 2> /dev/null || git rev-parse refs/heads/fetchgit) | tail -n1)
++    local full_revision=$(cd $dir && (git rev-parse $rev 2> /dev/null || git rev-parse refs/heads/$branchName) | tail -n1)
+     echo "git revision is $full_revision"
+     echo "git human-readable version is $(cd $dir && (git describe $full_revision 2> /dev/null || git describe --tags $full_revision 2> /dev/null || echo -- none --))" >&2
+     echo "Commit date is $(cd $dir && git show --no-patch --pretty=%ci $full_revision)"
+@@ -268,6 +270,10 @@ clone_user_rev() {
+     fi
+ }
+ 
++if test -z "$branchName"; then
++    branchName=fetchgit
++fi
++
+ if test -n "$builder"; then
+     test -n "$out" -a -n "$url" -a -n "$rev" || usage
+     mkdir $out
