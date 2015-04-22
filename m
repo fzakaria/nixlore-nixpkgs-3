@@ -1,15 +1,15 @@
-From: "purcell" <purcell@users.noreply.github.com>
+From: "KaiSforza" <KaiSforza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Preview: Emacs enhancements
-Date: Wed, 22 Apr 2015 17:13:56 +0000
-Message-ID: <7431.c95268261@nixpkgs.nixlore.dev>
-In-Reply-To: <7431@nixpkgs.nixlore.dev>
-References: <7431@nixpkgs.nixlore.dev>
+Subject: Re: Attribute nodejs.interpreterName doesn't exist
+Date: Wed, 22 Apr 2015 20:09:13 +0000
+Message-ID: <7279.c95322294@nixpkgs.nixlore.dev>
+In-Reply-To: <7279@nixpkgs.nixlore.dev>
+References: <7279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7431#issuecomment-95268261
-X-GitHub-Login: purcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7279#issuecomment-95322294
+X-GitHub-Login: KaiSforza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great, sounds like that's all in hand, then. Just ping me or file a MELPA issue if you need anything.
+Are you using the latest git revision? I'm no longer getting this error with `-I` or with `NIX_PATH`.
