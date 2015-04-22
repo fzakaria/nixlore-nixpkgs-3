@@ -1,15 +1,15 @@
-From: "madjar" <madjar@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Rustc 1.0.0 beta2
-Date: Wed, 22 Apr 2015 12:25:26 +0000
-Message-ID: <7511.merged.1429705526@nixpkgs.nixlore.dev>
-In-Reply-To: <7511@nixpkgs.nixlore.dev>
-References: <7511@nixpkgs.nixlore.dev>
+Subject: Re: Make buildLocalCabal available in haskell-ng
+Date: Wed, 22 Apr 2015 13:03:39 +0000
+Message-ID: <7512.c95167542@nixpkgs.nixlore.dev>
+In-Reply-To: <7512@nixpkgs.nixlore.dev>
+References: <7512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7511
-X-GitHub-Login: madjar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7512#issuecomment-95167542
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d10fb7c7be1dad72510f9a5123247511e0cedefd.
+I've never used `buildLocalCabal` nor am I entire sure of its purpose. What exactly does that function do?
