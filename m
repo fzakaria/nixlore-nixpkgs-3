@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] electrum: trezor wallet support & optional UIs
-Date: Tue, 21 Apr 2015 21:14:17 +0000
-Message-ID: <7110.c94945159@nixpkgs.nixlore.dev>
-In-Reply-To: <7110@nixpkgs.nixlore.dev>
-References: <7110@nixpkgs.nixlore.dev>
+Subject: Re: Attribute nodejs.interpreterName doesn't exist
+Date: Wed, 22 Apr 2015 02:42:08 +0000
+Message-ID: <7279.c95005207@nixpkgs.nixlore.dev>
+In-Reply-To: <7279@nixpkgs.nixlore.dev>
+References: <7279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7110#issuecomment-94945159
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7279#issuecomment-95005207
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have removed the use of config, as that's frowned upon ...
+I'm getting this error with NIX_PATH set to nixos-config=~/src/nix/config/configuration.nix:nixpkgs=~/src/nix/pkgs:nixos=~/src/nix/pkgs/nixos running nix-env -qa. Am I doing something wrong or does this need to be reopened?
