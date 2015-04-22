@@ -1,15 +1,15 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Make buildLocalCabal available in haskell-ng
-Date: Wed, 22 Apr 2015 14:59:38 +0000
-Message-ID: <7512.c95221969@nixpkgs.nixlore.dev>
-In-Reply-To: <7512@nixpkgs.nixlore.dev>
-References: <7512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] IOSpec: remove patch
+Date: Wed, 22 Apr 2015 15:02:49 +0000
+Message-ID: <7514.c95223509@nixpkgs.nixlore.dev>
+In-Reply-To: <7514@nixpkgs.nixlore.dev>
+References: <7514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7512#issuecomment-95221969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7514#issuecomment-95223509
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running `cabal2nix` with the `--shell` argument seems superior, IMHO. The output will be usable with `nix-shell`, and it's trivial to edit so that it works with `nix-build`, too.
+Pulled in at ab55565. Test builds are running.
