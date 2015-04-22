@@ -1,15 +1,15 @@
-From: "madjar" <madjar@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Do not merge] Rust packaging
-Date: Wed, 22 Apr 2015 08:02:20 +0000
-Message-ID: <4568.closed.1429689740@nixpkgs.nixlore.dev>
-In-Reply-To: <4568@nixpkgs.nixlore.dev>
-References: <4568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add support for global LXC config files
+Date: Wed, 22 Apr 2015 10:56:14 +0000
+Message-ID: <4573.c95136621@nixpkgs.nixlore.dev>
+In-Reply-To: <4573@nixpkgs.nixlore.dev>
+References: <4573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4568
-X-GitHub-Login: madjar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4573#issuecomment-95136621
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@fpletz: Ping.
