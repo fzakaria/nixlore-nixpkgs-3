@@ -1,17 +1,23 @@
 From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] Add support for Rust / Cargo packaging
-Date: Thu, 23 Apr 2015 23:12:08 +0000
-Message-ID: <7501.c95744395@nixpkgs.nixlore.dev>
+Date: Thu, 23 Apr 2015 23:22:48 +0000
+Message-ID: <7501.c95746059@nixpkgs.nixlore.dev>
 In-Reply-To: <7501@nixpkgs.nixlore.dev>
 References: <7501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7501#issuecomment-95744395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7501#issuecomment-95746059
 X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@madjar I think we shouldn't delete `rustcMaster`, as it will be required for people who want to test the `master` release channel (also, at the moment some packages still depend on `rustcMaster`: `racerRust` and `cargo`, and I'm not sure if they will support the stable channel before 1.0 is released).
+Ok, I've fixed a new bug that I found, where the local registry was being ignored because cargo sometimes doesn't seem to like repositories downloaded by `fetchgit`, instead giving out an error that it wasn't able to update.
 
-Regarding making this cleaner, I opened rust-lang/cargo#1334 a few months ago, but it was closed and I was told to simply rely on `cargo fetch`...
+I'm not sure why this happens sometimes, I've tried to look into it a bit but I just don't know much about git internals and I wasn't looking forward to start digging into the `libgit2` code. After I spent quite some time trying to find a workaround, I found out that if I locally create a new, from scratch, copy of the repository downloaded with `fetchgit`, it will work fine, so even though this is suboptimal, at least it works reliably for now. Hopefully in the future `cargo`/`libgit2` will get fixed and we'll just be able to use `fetchgit` directly.
+
+On the other hand, I finally got rid of the `/proc/self/cwd` hack and I'm quite happy with the results. This means that `buildRustPackage` will now work on non-Linux architectures.
+
+I also did a few cleanups and I added a bunch of comments explaining what is being done, especially in the `fetch-cargo-deps` script.
+
+Since I was on a roll, I also factored out the patching of the `pkg-config` registry dependency into a more general patching facility, so that in the future we have a global place where we can easily patch dependencies (instead of duplicating all of these patches in each derivation of a Rust program).
