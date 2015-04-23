@@ -1,89 +1,89 @@
 From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] libffcall: port to mkDerivation
-Date: Thu, 23 Apr 2015 21:08:42 +0000
-Message-ID: <7529.patch.fd9c13956f2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] vue: reimplement using mkDerivation
+Date: Thu, 23 Apr 2015 21:08:43 +0000
+Message-ID: <7529.patch.a579886b2b04@nixpkgs.nixlore.dev>
 In-Reply-To: <7529@nixpkgs.nixlore.dev>
 References: <7529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7529/commits/fd9c13956f2e728249421d79f2a71a3e987b5aa2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7529/commits/a579886b2b04908bb0bc95b751bf0e7e3ffeb59d
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also set meta.{license,platforms} (the latter is guesswork).
 ---
- .../libraries/libffcall/default.nix           | 32 +++++++------------
- pkgs/top-level/all-packages.nix               |  4 +--
- 2 files changed, 12 insertions(+), 24 deletions(-)
+ pkgs/applications/misc/vue/default.nix | 55 ++++++++------------------
+ 1 file changed, 16 insertions(+), 39 deletions(-)
 
-diff --git a/pkgs/development/libraries/libffcall/default.nix b/pkgs/development/libraries/libffcall/default.nix
-index 0be604c62461..530b04e8b42e 100644
---- a/pkgs/development/libraries/libffcall/default.nix
-+++ b/pkgs/development/libraries/libffcall/default.nix
-@@ -1,38 +1,28 @@
--a :  
--let 
--  fetchurl = a.fetchurl;
-+{ stdenv, fetchcvs }:
+diff --git a/pkgs/applications/misc/vue/default.nix b/pkgs/applications/misc/vue/default.nix
+index 5133ad3c29eb..c338a101563e 100644
+--- a/pkgs/applications/misc/vue/default.nix
++++ b/pkgs/applications/misc/vue/default.nix
+@@ -1,50 +1,27 @@
+-x@{builderDefsPackage
+-  , jre, unzip
+-  , ...}:
+-builderDefsPackage
+-(a :
+-let
+-  helperArgNames = ["stdenv" "fetchurl" "builderDefsPackage"] ++
+-    [];
++{ stdenv, fetchurl, jre }:
  
--  version = a.lib.attrByPath ["version"] "2009-05-27" a; 
--  buildInputs = with a; [
--    
--  ];
+-  buildInputs = map (n: builtins.getAttr n x)
+-    (builtins.attrNames (builtins.removeAttrs x helperArgNames));
+-  sourceInfo = rec {
+-    baseName="vue";
+-    version="3.2.2";
+-    name="${baseName}-${version}";
+-    url="releases.atech.tufts.edu/jenkins/job/VUE/64/deployedArtifacts/download/artifact.2";
+-    hash="0sb1kgan8fvph2cqfxk3906cwx5wy83zni2vlz4zzi6yg4zvfxld";
++stdenv.mkDerivation rec {
++  name = "vue-${version}";
++  version = "3.2.2";
++  src = fetchurl {
++    url = "releases.atech.tufts.edu/jenkins/job/VUE/64/deployedArtifacts/download/artifact.2";
++    sha256 = "0sb1kgan8fvph2cqfxk3906cwx5wy83zni2vlz4zzi6yg4zvfxld";
+   };
 -in
 -rec {
--  src = a.fetchcvs {
-+stdenv.mkDerivation rec {
-+  name = "libffcall-${version}";
-+  version = "2009-05-27";
-+  src = fetchcvs {
-     cvsRoot = ":pserver:anonymous@cvs.savannah.gnu.org:/sources/libffcall";
-     module = "ffcall";
-     date = version;
--    sha256 = "91bcb5a20c85a9ccab45886aae8fdbbcf1f20f995ef898e8bdd2964448daf724";
-+    sha256 = "097pv94495njppl9iy2yk47z5wdwvf7swsl88nmwrac51jibbg4i";
-   };
- 
--  inherit buildInputs;
--  configureFlags = [];
+-  src = a.fetchurl {
+-    url = sourceInfo.url;
+-    sha256 = sourceInfo.hash;
+-  };
 -
+-  inherit (sourceInfo) name version;
+-  inherit buildInputs;
+ 
 -  /* doConfigure should be removed if not needed */
--  phaseNames = ["doConfigure" "doMakeInstall"];
--      
--  doConfigure = a.fullDepEntry (''
-+  configurePhase = ''
-     for i in ./configure */configure; do
-       cwd="$PWD"
--      cd "$(dirname "$i")"; 
-+      cd "$(dirname "$i")";
-       ( test -f Makefile && make distclean ) || true
-       ./configure --prefix=$out
-       cd "$cwd"
-     done
--  '') a.doConfigure.deps;
+-  phaseNames = ["doDeploy"];
++  phases = "installPhase";
+ 
+-  doDeploy = a.fullDepEntry ''
++  installPhase = ''
+     mkdir -p "$out"/{share/vue,bin}
+     cp ${src} "$out/share/vue/vue.jar"
+-    echo '#!${a.stdenv.shell}' >> "$out/bin/vue"
+-    echo '${a.jre}/bin/java -jar "'"$out/share/vue/vue.jar"'" "$@"' >> "$out/bin/vue"
++    echo '#!${stdenv.shell}' >> "$out/bin/vue"
++    echo '${jre}/bin/java -jar "'"$out/share/vue/vue.jar"'" "$@"' >> "$out/bin/vue"
+     chmod a+x "$out/bin/vue"
+-  '' ["addInputs" "defEnsureDir"];
 +  '';
  
--  name = "libffcall-" + version;
    meta = {
-     description = "Foreign function call library";
-+    license = stdenv.lib.licenses.gpl2;
-+    platforms = stdenv.lib.platforms.unix;
+     description = "Visual Understanding Environment - mind mapping software";
+-    maintainers = with a.lib.maintainers;
+-    [
+-      raskin
+-    ];
+-    platforms = with a.lib.platforms;
+-      linux;
+-    license = a.lib.licenses.free; # Apache License fork, actually
++    maintainers = with stdenv.lib.maintainers; [ raskin ];
++    platforms = with stdenv.lib.platforms; linux;
++    license = stdenv.lib.licenses.free; # Apache License fork, actually
    };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b73c975bd126..9380fb55a4e5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6476,9 +6476,7 @@ let
- 
-   libfixposix = callPackage ../development/libraries/libfixposix {};
- 
--  libffcall = builderDefsPackage (import ../development/libraries/libffcall) {
--    inherit fetchcvs;
--  };
-+  libffcall = callPackage ../development/libraries/libffcall { };
- 
-   libffi = callPackage ../development/libraries/libffi { };
- 
+-}) x
++}
