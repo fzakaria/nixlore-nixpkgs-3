@@ -1,15 +1,15 @@
-From: "hbunke" <hbunke@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python-packages: added geeknote with dependencies
-Date: Thu, 23 Apr 2015 20:47:06 +0000
-Message-ID: <7521.c95714454@nixpkgs.nixlore.dev>
-In-Reply-To: <7521@nixpkgs.nixlore.dev>
-References: <7521@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Some trivial builderDefs->mkDerivation translations
+Date: Thu, 23 Apr 2015 21:08:41 +0000
+Message-ID: <7529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7521#issuecomment-95714454
-X-GitHub-Login: hbunke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7529
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-done and squashed. thanks for guiding a newbie.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7529
+base-commit: 5fade2b6aaee6dbac483e4e642110fa9af19f631
