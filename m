@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hydra package, NixOS service, and NixOS VM test?
-Date: Thu, 23 Apr 2015 11:52:49 +0000
-Message-ID: <7504.c95559062@nixpkgs.nixlore.dev>
-In-Reply-To: <7504@nixpkgs.nixlore.dev>
-References: <7504@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixUnstable: Update to 1.9pre4100_4bbcfaf
+Date: Thu, 23 Apr 2015 11:53:39 +0000
+Message-ID: <7522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7504#issuecomment-95559062
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7522
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If third-party packages came with NixOS modules, we'd definitely want to use those as well :-)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7522
+base-commit: c2096657634aea99464e0a480989209285228789
