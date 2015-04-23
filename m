@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: git-annex cannot build with the latest haskellNG + 7.10
-Date: Thu, 23 Apr 2015 19:15:50 +0000
-Message-ID: <7527.closed.1429816550@nixpkgs.nixlore.dev>
-In-Reply-To: <7527@nixpkgs.nixlore.dev>
-References: <7527@nixpkgs.nixlore.dev>
+Subject: Re: networkd not obtaining DHCP
+Date: Thu, 23 Apr 2015 19:16:48 +0000
+Message-ID: <7505.c95689800@nixpkgs.nixlore.dev>
+In-Reply-To: <7505@nixpkgs.nixlore.dev>
+References: <7505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7527
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7505#issuecomment-95689800
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@auntieNeo I don't think so. From the log you linked it seems that `dhcpcd` is used and successfully acquires a configuration.
