@@ -1,28 +1,23 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/45] GNOME 3.16
-Date: Thu, 23 Apr 2015 17:24:43 +0000
-Message-ID: <7357.c95662173@nixpkgs.nixlore.dev>
-In-Reply-To: <7357@nixpkgs.nixlore.dev>
-References: <7357@nixpkgs.nixlore.dev>
+Subject: Re: NixOS closure size reduction
+Date: Thu, 23 Apr 2015 17:25:11 +0000
+Message-ID: <7117.c95662372@nixpkgs.nixlore.dev>
+In-Reply-To: <7117@nixpkgs.nixlore.dev>
+References: <7117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7357#issuecomment-95662173
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7117#issuecomment-95662372
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see a problem with `webkitgtk24x`: it won't compile on staging, probably due to a glib update.
+You should be able to mostly copy the # Remove superfluous files section
+On Apr 23, 2015 10:18 AM, "Vladimír Čunát" notifications@github.com wrote:
 
-```
-Source/WebCore/platform/graphics/gstreamer/VideoSinkGStreamer.cpp: In function 'gboolean webkitVideoSinkTimeoutCallback(gpointer)':
-Source/WebCore/platform/graphics/gstreamer/VideoSinkGStreamer.cpp:121:5: error: reference to 'GMutexLocker' is ambiguous
-     GMutexLocker lock(priv->bufferMutex);
-     ^
-In file included from /nix/store/a9k7gns05p61g090yy83vs9giysnn3jd-glib-2.44.0/include/glib-2.0/glib/gasyncqueue.h:32:0,
-                 from /nix/store/a9k7gns05p61g090yy83vs9giysnn3jd-glib-2.44.0/include/glib-2.0/glib.h:32,
-                 from /nix/store/a9k7gns05p61g090yy83vs9giysnn3jd-glib-2.44.0/include/glib-2.0/gobject/gbinding.h:28,
-                 from /nix/store/a9k7gns05p61g090yy83vs9giysnn3jd-glib-2.44.0/include/glib-2.0/glib-object.h:23,
-                 from Source/WebCore/platform/graphics/gstreamer/VideoSinkGStreamer.h:25,
-                 from Source/WebCore/platform/graphics/gstreamer/VideoSinkGStreamer.cpp:29:
-```
+> Maybe removing 264 MB of mysql-test would be enough for 14.12. Shall I
+> commit that? /cc @wkennington https://github.com/wkennington.
+> 
+> —
+> Reply to this email directly or view it on GitHub
+> https://github.com/NixOS/nixpkgs/issues/7117#issuecomment-95659989.
