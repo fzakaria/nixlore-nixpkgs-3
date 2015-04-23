@@ -1,89 +1,87 @@
 From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] vue: reimplement using mkDerivation
-Date: Thu, 23 Apr 2015 21:08:43 +0000
-Message-ID: <7529.patch.a579886b2b04@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] ioping: reimplement using mkDerivation
+Date: Thu, 23 Apr 2015 21:08:44 +0000
+Message-ID: <7529.patch.290c21757758@nixpkgs.nixlore.dev>
 In-Reply-To: <7529@nixpkgs.nixlore.dev>
 References: <7529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7529/commits/a579886b2b04908bb0bc95b751bf0e7e3ffeb59d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7529/commits/290c21757758b91be11f587628559418451e06a3
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also
+- set platform unix (upstream claims to support bsd and sun as well)
+- fetch source from GitHub
 ---
- pkgs/applications/misc/vue/default.nix | 55 ++++++++------------------
- 1 file changed, 16 insertions(+), 39 deletions(-)
+ pkgs/tools/system/ioping/default.nix | 55 +++++++---------------------
+ 1 file changed, 14 insertions(+), 41 deletions(-)
 
-diff --git a/pkgs/applications/misc/vue/default.nix b/pkgs/applications/misc/vue/default.nix
-index 5133ad3c29eb..c338a101563e 100644
---- a/pkgs/applications/misc/vue/default.nix
-+++ b/pkgs/applications/misc/vue/default.nix
-@@ -1,50 +1,27 @@
+diff --git a/pkgs/tools/system/ioping/default.nix b/pkgs/tools/system/ioping/default.nix
+index 932b68197ce6..54721f7ce73d 100644
+--- a/pkgs/tools/system/ioping/default.nix
++++ b/pkgs/tools/system/ioping/default.nix
+@@ -1,47 +1,20 @@
 -x@{builderDefsPackage
--  , jre, unzip
 -  , ...}:
 -builderDefsPackage
--(a :
--let
--  helperArgNames = ["stdenv" "fetchurl" "builderDefsPackage"] ++
+-(a :  
+-let 
+-  helperArgNames = ["stdenv" "fetchurl" "builderDefsPackage"] ++ 
 -    [];
-+{ stdenv, fetchurl, jre }:
++{ stdenv, fetchurl }:
  
 -  buildInputs = map (n: builtins.getAttr n x)
 -    (builtins.attrNames (builtins.removeAttrs x helperArgNames));
 -  sourceInfo = rec {
--    baseName="vue";
--    version="3.2.2";
+-    baseName="ioping";
+-    version = "0.9";
 -    name="${baseName}-${version}";
--    url="releases.atech.tufts.edu/jenkins/job/VUE/64/deployedArtifacts/download/artifact.2";
--    hash="0sb1kgan8fvph2cqfxk3906cwx5wy83zni2vlz4zzi6yg4zvfxld";
-+stdenv.mkDerivation rec {
-+  name = "vue-${version}";
-+  version = "3.2.2";
-+  src = fetchurl {
-+    url = "releases.atech.tufts.edu/jenkins/job/VUE/64/deployedArtifacts/download/artifact.2";
-+    sha256 = "0sb1kgan8fvph2cqfxk3906cwx5wy83zni2vlz4zzi6yg4zvfxld";
-   };
+-    url="https://docs.google.com/uc?id=0B_PlDc2qaehFWWtLZ3Z3N1ltdm8&export=download";
+-  };
 -in
 -rec {
 -  src = a.fetchurl {
 -    url = sourceInfo.url;
--    sha256 = sourceInfo.hash;
--  };
--
+-    name = "${sourceInfo.name}.tar.gz";
++stdenv.mkDerivation rec {
++  name = "ioping-${version}";
++  version = "0.9";
++  src = fetchurl {
++    url = "https://github.com/koct9i/ioping/releases/download/v${version}/${name}.tar.gz";
+     sha256 = "0pbp7b3304y9yyv2w41l3898h5q8w77hnnnq1vz8qz4qfl4467lm";
+   };
+ 
 -  inherit (sourceInfo) name version;
 -  inherit buildInputs;
++  makeFlags = "PREFIX=$(out)";
  
 -  /* doConfigure should be removed if not needed */
--  phaseNames = ["doDeploy"];
-+  phases = "installPhase";
- 
--  doDeploy = a.fullDepEntry ''
-+  installPhase = ''
-     mkdir -p "$out"/{share/vue,bin}
-     cp ${src} "$out/share/vue/vue.jar"
--    echo '#!${a.stdenv.shell}' >> "$out/bin/vue"
--    echo '${a.jre}/bin/java -jar "'"$out/share/vue/vue.jar"'" "$@"' >> "$out/bin/vue"
-+    echo '#!${stdenv.shell}' >> "$out/bin/vue"
-+    echo '${jre}/bin/java -jar "'"$out/share/vue/vue.jar"'" "$@"' >> "$out/bin/vue"
-     chmod a+x "$out/bin/vue"
--  '' ["addInputs" "defEnsureDir"];
-+  '';
- 
-   meta = {
-     description = "Visual Understanding Environment - mind mapping software";
+-  phaseNames = ["doMakeInstall"];
+-  makeFlags = [
+-    ''PREFIX="$out"''
+-  ];
+-      
+-  meta = {
+-    description = "Filesystem IO delay time measurer";
 -    maintainers = with a.lib.maintainers;
 -    [
 -      raskin
 -    ];
 -    platforms = with a.lib.platforms;
 -      linux;
--    license = a.lib.licenses.free; # Apache License fork, actually
-+    maintainers = with stdenv.lib.maintainers; [ raskin ];
-+    platforms = with stdenv.lib.platforms; linux;
-+    license = stdenv.lib.licenses.free; # Apache License fork, actually
+-    license = a.lib.licenses.gpl3Plus;
+-    homepage = "http://code.google.com/p/ioping/";
+-    inherit version;
++  meta = with stdenv.lib; {
++    description = "Disk I/O latency measuring tool";
++    maintainers = with maintainers; [ raskin ];
++    platforms = with platforms; unix;
++    license = licenses.gpl3Plus;
++    homepage = https://github.com/koct9i/ioping;
    };
 -}) x
+-
 +}
