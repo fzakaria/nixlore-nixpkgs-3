@@ -1,15 +1,15 @@
-From: "hbunke" <hbunke@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: added vim-jinja
-Date: Thu, 23 Apr 2015 15:19:21 +0000
-Message-ID: <7520.c95622457@nixpkgs.nixlore.dev>
-In-Reply-To: <7520@nixpkgs.nixlore.dev>
-References: <7520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wait for filesystem before starting btsync; bump to new package version
+Date: Thu, 23 Apr 2015 15:22:51 +0000
+Message-ID: <7523.merged.1429802571@nixpkgs.nixlore.dev>
+In-Reply-To: <7523@nixpkgs.nixlore.dev>
+References: <7523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7520#issuecomment-95622457
-X-GitHub-Login: hbunke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7523
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All done. Thanks for the hints!
+Merged into master as a23b6cebfb40d092439f3941e3d47b1c481792c9.
