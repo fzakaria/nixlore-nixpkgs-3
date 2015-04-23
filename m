@@ -1,8 +1,8 @@
 From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Wine: add several dependencies
-Date: Thu, 23 Apr 2015 17:46:04 +0000
-Message-ID: <7234.closed.1429811164@nixpkgs.nixlore.dev>
+Date: Thu, 23 Apr 2015 17:51:55 +0000
+Message-ID: <7234.reopened.1429811515@nixpkgs.nixlore.dev>
 In-Reply-To: <7234@nixpkgs.nixlore.dev>
 References: <7234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
