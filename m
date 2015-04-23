@@ -1,87 +1,83 @@
 From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] ioping: reimplement using mkDerivation
-Date: Thu, 23 Apr 2015 21:08:44 +0000
-Message-ID: <7529.patch.290c21757758@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] ldcpp: reimplement using mkDerivation
+Date: Thu, 23 Apr 2015 21:08:45 +0000
+Message-ID: <7529.patch.d8e0dfdc5b09@nixpkgs.nixlore.dev>
 In-Reply-To: <7529@nixpkgs.nixlore.dev>
 References: <7529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7529/commits/290c21757758b91be11f587628559418451e06a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7529/commits/d8e0dfdc5b09739b1887e56fd32cc543ec01ef3c
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also
-- set platform unix (upstream claims to support bsd and sun as well)
-- fetch source from GitHub
+Also add libnotify support
 ---
- pkgs/tools/system/ioping/default.nix | 55 +++++++---------------------
- 1 file changed, 14 insertions(+), 41 deletions(-)
+ .../networking/p2p/ldcpp/default.nix          | 53 ++++++++-----------
+ 1 file changed, 22 insertions(+), 31 deletions(-)
 
-diff --git a/pkgs/tools/system/ioping/default.nix b/pkgs/tools/system/ioping/default.nix
-index 932b68197ce6..54721f7ce73d 100644
---- a/pkgs/tools/system/ioping/default.nix
-+++ b/pkgs/tools/system/ioping/default.nix
-@@ -1,47 +1,20 @@
--x@{builderDefsPackage
--  , ...}:
--builderDefsPackage
--(a :  
--let 
--  helperArgNames = ["stdenv" "fetchurl" "builderDefsPackage"] ++ 
--    [];
-+{ stdenv, fetchurl }:
+diff --git a/pkgs/applications/networking/p2p/ldcpp/default.nix b/pkgs/applications/networking/p2p/ldcpp/default.nix
+index 6f282b30fa14..14b68d71e79a 100644
+--- a/pkgs/applications/networking/p2p/ldcpp/default.nix
++++ b/pkgs/applications/networking/p2p/ldcpp/default.nix
+@@ -1,37 +1,28 @@
+-{ builderDefs, scons, pkgconfig, gtk, bzip2, libglade, openssl, libX11, boost, zlib }:
++{ stdenv, fetchurl, scons, pkgconfig, gtk, bzip2, libglade, openssl
++, libX11, boost, zlib, libnotify }:
  
--  buildInputs = map (n: builtins.getAttr n x)
--    (builtins.attrNames (builtins.removeAttrs x helperArgNames));
--  sourceInfo = rec {
--    baseName="ioping";
--    version = "0.9";
--    name="${baseName}-${version}";
--    url="https://docs.google.com/uc?id=0B_PlDc2qaehFWWtLZ3Z3N1ltdm8&export=download";
--  };
--in
--rec {
--  src = a.fetchurl {
--    url = sourceInfo.url;
--    name = "${sourceInfo.name}.tar.gz";
-+stdenv.mkDerivation rec {
-+  name = "ioping-${version}";
-+  version = "0.9";
-+  src = fetchurl {
-+    url = "https://github.com/koct9i/ioping/releases/download/v${version}/${name}.tar.gz";
-     sha256 = "0pbp7b3304y9yyv2w41l3898h5q8w77hnnnq1vz8qz4qfl4467lm";
-   };
- 
--  inherit (sourceInfo) name version;
--  inherit buildInputs;
-+  makeFlags = "PREFIX=$(out)";
- 
--  /* doConfigure should be removed if not needed */
--  phaseNames = ["doMakeInstall"];
--  makeFlags = [
--    ''PREFIX="$out"''
--  ];
--      
--  meta = {
--    description = "Filesystem IO delay time measurer";
--    maintainers = with a.lib.maintainers;
--    [
--      raskin
--    ];
--    platforms = with a.lib.platforms;
--      linux;
--    license = a.lib.licenses.gpl3Plus;
--    homepage = "http://code.google.com/p/ioping/";
--    inherit version;
-+  meta = with stdenv.lib; {
-+    description = "Disk I/O latency measuring tool";
-+    maintainers = with maintainers; [ raskin ];
-+    platforms = with platforms; unix;
-+    license = licenses.gpl3Plus;
-+    homepage = https://github.com/koct9i/ioping;
-   };
--}) x
+-with builderDefs;
+-  let localDefs = builderDefs.passthru.function ((rec {
+-    src = /* put a fetchurl here */
+-    fetchurl {
+-      url = http://launchpad.net/linuxdcpp/1.1/1.1.0/+download/linuxdcpp-1.1.0.tar.bz2;
+-      sha256 = "66012740e9347a2e994c8af5609c40ebf3f86f767258e071a03ef39a2314298a";
+-    };
 -
-+}
+-    buildInputs = [scons pkgconfig gtk bzip2 libglade
+-      openssl libX11 boost];
+-    configureFlags = [];
+-    doScons = fullDepEntry (''
+-      mkdir -p $out
+-      export NIX_LDFLAGS="$NIX_LDFLAGS -lX11";
+-      
+-      for i in gettext xgettext msgfmt msgcat; do
+-        echo > $i
+-	chmod a+x $i
+-      done
+-      export PATH=$PATH:$PWD
+-
+-      scons PREFIX=$out 
+-      scons PREFIX=$out install
+-    '') ["minInit" "doUnpack" "addInputs" "defEnsureDir"];
+-  }));
+-  in with localDefs;
+ stdenv.mkDerivation rec {
+   name = "ldcpp-1.1.0";
+-  builder = writeScript (name + "-builder")
+-    (textClosure localDefs 
+-      [doScons doForceShare doPropagate]);
++  src = fetchurl {
++    url = http://launchpad.net/linuxdcpp/1.1/1.1.0/+download/linuxdcpp-1.1.0.tar.bz2;
++    sha256 = "12i92hirmwryl1qy0n3jfrpziwzb82f61xca9jcjwyilx502f0b6";
++  };
++  buildInputs = [ scons pkgconfig gtk bzip2 libglade openssl libX11 boost libnotify ];
++
++  installPhase = ''
++    export NIX_LDFLAGS="$NIX_LDFLAGS -lX11";
++
++    touch gettext xgettext msgfmt msgcat
++    chmod +x gettext xgettext msgfmt msgcat
++    export PATH=$PATH:$PWD
++
++    mkdir -p $out
++    scons PREFIX=$out
++    scons PREFIX=$out install
++  '';
++
+   meta = {
+-    description = "Linux DC++ - Direct Connect client";
++    description = "Direct Connect client";
++    license = stdenv.lib.licenses.gpl2;
+   };
+ }
