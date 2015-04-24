@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghcjs: update revision
-Date: Fri, 24 Apr 2015 12:47:35 +0000
-Message-ID: <7536.closed.1429879655@nixpkgs.nixlore.dev>
-In-Reply-To: <7536@nixpkgs.nixlore.dev>
-References: <7536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apparmor: 2.9.1 -> 2.9.2
+Date: Fri, 24 Apr 2015 12:59:23 +0000
+Message-ID: <7535.c95925560@nixpkgs.nixlore.dev>
+In-Reply-To: <7535@nixpkgs.nixlore.dev>
+References: <7535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7536
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7535#issuecomment-95925560
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Travis error is unrelated (appears to be a transient download failure).
