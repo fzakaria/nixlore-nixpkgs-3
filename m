@@ -1,24 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "statusfailed" <statusfailed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Attribute nodejs.interpreterName doesn't exist
-Date: Fri, 24 Apr 2015 20:55:36 +0000
-Message-ID: <7279.c96062569@nixpkgs.nixlore.dev>
-In-Reply-To: <7279@nixpkgs.nixlore.dev>
-References: <7279@nixpkgs.nixlore.dev>
+Subject: Re: escape sequences displayed verbatim in man ("xterm" terminfo is used)
+Date: Fri, 24 Apr 2015 21:01:13 +0000
+Message-ID: <7269.c96063424@nixpkgs.nixlore.dev>
+In-Reply-To: <7269@nixpkgs.nixlore.dev>
+References: <7269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7279#issuecomment-96062569
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7269#issuecomment-96063424
+X-GitHub-Login: statusfailed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, so if it's not fixed in next unstable release, i will investigate
-this problem.
-On Apr 23, 2015 12:05 PM, "obadz" notifications@github.com wrote:
-
-> I was using nixos-unstable channel (from git) so it's entirely possible
-> they've fixed it since.
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/issues/7279#issuecomment-95523055.
+This also worked for me, but I would agree that it would be nice to have as default.
