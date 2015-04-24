@@ -1,26 +1,33 @@
-From: "svend" <svend@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Unable to disable gnome-keyring
-Date: Fri, 24 Apr 2015 04:54:59 +0000
-Message-ID: <7533@nixpkgs.nixlore.dev>
+Subject: Re: Cabal derivations with `editedCabalFile` field are broken by new hackage metadata revisions
+Date: Fri, 24 Apr 2015 05:27:41 +0000
+Message-ID: <7532.c95805685@nixpkgs.nixlore.dev>
+In-Reply-To: <7532@nixpkgs.nixlore.dev>
+References: <7532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7533
-X-GitHub-Login: svend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7532#issuecomment-95805685
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've set `services.gnome3.gnome-keyring.enable = false` in my configuration.nix, but gnome-keyring is still starting.
+I had a quick glance at hackage2nix / cabal2nix source code and it seems it is pretty much ready
+for this.
 
-```
-$ echo $SSH_AUTH_SOCK
-/run/user/1000/keyring/ssh
-$ ps aux | grep keyring
-svend      944  0.0  0.0 228932  5972 ?        Sl   Apr21   0:00 /nix/store/z74h2j5zrcf9b8xlwxjd7avg206dlggx-gnome-keyring-3.12.2/bin/.gnome-keyring-daemon-wrapped --daemonize
-svend     2182  0.0  0.0 228932  6096 ?        Sl   Apr21   0:00 /nix/store/z74h2j5zrcf9b8xlwxjd7avg206dlggx-gnome-keyring-3.12.2/bin/.gnome-keyring-daemon-wrapped --daemonize
-svend     3491  0.0  0.0 523884  6612 ?        SLl  Apr21   0:00 /nix/store/z74h2j5zrcf9b8xlwxjd7avg206dlggx-gnome-keyring-3.12.2/bin/.gnome-keyring-daemon-wrapped --daemonize
-svend    10078  0.0  0.0 112724  2180 pts/2    S+   21:53   0:00 grep keyring
-```
+`fetchOrFromDB` would have to take into account the optional revision already present in `Source`
+(`sourceRevision`) to generate the url.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/7533
+`Derivation` returned by `cabal2nix` also already have the `revision` field.
+
+Now, there would be `generatePackageSet`'s following snippet to adapt so that
+it tries to find the latest revision and then always fetches it by revision:
+```
+descr = hackage Map.! name Map.! pkgversion
+```
+and then, update `Derivation.revision` with it.
+
+And at the very end, ensure the `revision` field gets printed in:
+```
+return $ nest 2 $ hang (string attr <+> equals <+> text "callPackage") 2 (parens (pPrint drv)) <+> (braces overrides <> semi)
+```
