@@ -1,19 +1,24 @@
-From: "imz" <imz@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Tcl: 8.5.15 -> 8.6.4
-Date: Fri, 24 Apr 2015 18:21:13 +0000
-Message-ID: <7353.c96024120@nixpkgs.nixlore.dev>
-In-Reply-To: <7353@nixpkgs.nixlore.dev>
-References: <7353@nixpkgs.nixlore.dev>
+Subject: Re: Attribute nodejs.interpreterName doesn't exist
+Date: Fri, 24 Apr 2015 20:55:36 +0000
+Message-ID: <7279.c96062569@nixpkgs.nixlore.dev>
+In-Reply-To: <7279@nixpkgs.nixlore.dev>
+References: <7279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7353#issuecomment-96024120
-X-GitHub-Login: imz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7279#issuecomment-96062569
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wkennington
+Okay, so if it's not fixed in next unstable release, i will investigate
+this problem.
+On Apr 23, 2015 12:05 PM, "obadz" notifications@github.com wrote:
 
-Is it correct that [the revision in staging](https://github.com/NixOS/nixpkgs/blob/staging/pkgs/development/interpreters/tcl/default.nix#L25) has `libdir = "lib/tcl8.5";` whereas the new version is 8.6.
-
-This suggested patch had `libdir` being changed, too.
+> I was using nixos-unstable channel (from git) so it's entirely possible
+> they've fixed it since.
+> 
+> —
+> Reply to this email directly or view it on GitHub
+> https://github.com/NixOS/nixpkgs/issues/7279#issuecomment-95523055.
