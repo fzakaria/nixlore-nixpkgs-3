@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stlink: Update to version 1.1.0.
-Date: Fri, 24 Apr 2015 05:51:44 +0000
-Message-ID: <7530.merged.1429854704@nixpkgs.nixlore.dev>
-In-Reply-To: <7530@nixpkgs.nixlore.dev>
-References: <7530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cuetools: 1.3.1 -> 2014-11-30
+Date: Fri, 24 Apr 2015 06:05:17 +0000
+Message-ID: <7462.c95810968@nixpkgs.nixlore.dev>
+In-Reply-To: <7462@nixpkgs.nixlore.dev>
+References: <7462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7530
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7462#issuecomment-95810968
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 05a44cd06e982cc19f496445d574f9498a6b4d31.
+Please also update this pr to 1.4.1
