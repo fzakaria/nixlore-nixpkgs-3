@@ -1,15 +1,15 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "mdorman" <mdorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgs.phpPackages.apc installation failed
-Date: Sat, 25 Apr 2015 10:38:02 +0000
-Message-ID: <7518.c96175315@nixpkgs.nixlore.dev>
-In-Reply-To: <7518@nixpkgs.nixlore.dev>
-References: <7518@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add patch for present not yet on hackage.
+Date: Sat, 25 Apr 2015 10:46:20 +0000
+Message-ID: <7543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7518#issuecomment-96175315
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7543
+X-GitHub-Login: mdorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some more information on this: http://www.devside.net/wamp-server/installing-apc-for-php-5-5
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7543
+base-commit: fd15fe4f09b372541430cf083bb249a83864903b
