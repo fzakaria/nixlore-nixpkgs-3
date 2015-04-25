@@ -1,42 +1,55 @@
-From: "Michael Alan Dorman" <mdorman@ironicdesign.com>
+From: "cheecheeo" <cheecheeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Add temporary patches for gitlib-libgit2 and git-monitor
-Date: Sat, 25 Apr 2015 18:20:35 +0000
-Message-ID: <7569.patch.1c93189db25f@nixpkgs.nixlore.dev>
-In-Reply-To: <7569@nixpkgs.nixlore.dev>
-References: <7569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] curl: ldap and libidn support as `curlFull`
+Date: Sat, 25 Apr 2015 19:15:09 +0000
+Message-ID: <7570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7569/commits/1c93189db25f54855039133764f1f55f759abddb
-X-GitHub-Login: mdorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7570
+X-GitHub-Login: cheecheeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These (small, fairly obvious) patches have been submitted to the
-upstream author as https://github.com/jwiegley/gitlib/pull/44, so this
-is just to fix things up until they make it to hackage.
----
- .../haskell-modules/configuration-ghc-7.10.x.nix       | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+This fixes some of #7248.
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix
-index 386ea60bea44..f1c4228254bf 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix
-@@ -126,6 +126,16 @@ self: super: {
-     url = "https://patch-diff.githubusercontent.com/raw/mokus0/dependent-sum-template/pull/4.patch";
-     sha256 = "1yb1ny4ckl4d3sf4xnvpbsa9rw2dficzgipijs5s3729dnsc3rb0";
-   });
-+  gitlib-libgit2 = appendPatch super.gitlib-libgit2 (pkgs.fetchpatch {
-+    url = "https://github.com/mdorman/gitlib/commit/9acc64e97a7faefdae7d73bdc62ff6acaacda6fc.patch";
-+    sha256 = "14gvavhnqf10n8b4f8pnr2zbq7smpkrvnkkl7ib5ix61i08ir89a";
-+    stripLen = 1;
-+  });
-+  git-monitor = appendPatch super.git-monitor (pkgs.fetchpatch {
-+    url = "https://github.com/mdorman/gitlib/commit/4f0944db2b4725e52b615ead8c28a1a925ce6c4a.patch";
-+    sha256 = "14r8mqdrf7db6fcayf9i23lmrqm7ix2p5hjr77zs6zipb3k5ybxi";
-+    stripLen = 1;
-+  });
-   mueval = appendPatch super.mueval (pkgs.fetchpatch {
-     url = "https://patch-diff.githubusercontent.com/raw/gwern/mueval/pull/10.patch";
-     sha256 = "1gs8p89d1qsrd1qycbhf6kv4qw0sbb8m6dy106dqkmdzcjzcyq74";
+Before:
+
+```
+% nix-env -f $HOME/packages/nixpkgs -iA curl
+replacing old ‘curl-7.41.0’
+installing ‘curl-7.41.0’
+
+% curl -u : --negotiate -I https://example.com
+curl: option --negotiate: the installed libcurl version doesn't support this
+curl: try 'curl --help' for more information
+
+```
+
+After:
+
+```
+% nix-env -f $HOME/packages/nixpkgs -iA curlFull
+replacing old ‘curl-7.41.0’
+installing ‘curl-7.41.0’
+
+% curl -u : --negotiate -I https://example.com
+HTTP/1.1 200 OK
+Accept-Ranges: bytes
+Cache-Control: max-age=604800
+Content-Type: text/html
+Date: Sat, 25 Apr 2015 19:09:20 GMT
+Etag: "359670651"
+Expires: Sat, 02 May 2015 19:09:20 GMT
+Last-Modified: Fri, 09 Aug 2013 23:54:35 GMT
+Server: ECS (rhv/8199)
+X-Cache: HIT
+x-ec-custom-error: 1
+Content-Length: 1270
+
+```
+
+Comments or suggestions are welcome.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7570
+base-commit: 173da15f75d43114743838707f18cd743993e017
