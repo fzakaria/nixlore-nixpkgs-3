@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "viric" <viric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild fails with "gitolite-init Fatal: fingerprinting failed for..."
-Date: Sat, 25 Apr 2015 11:23:53 +0000
-Message-ID: <7340.c96177304@nixpkgs.nixlore.dev>
-In-Reply-To: <7340@nixpkgs.nixlore.dev>
-References: <7340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: fix cjdns json config
+Date: Sat, 25 Apr 2015 13:41:35 +0000
+Message-ID: <7394.merged.1429969295@nixpkgs.nixlore.dev>
+In-Reply-To: <7394@nixpkgs.nixlore.dev>
+References: <7394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7340#issuecomment-96177304
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7394
+X-GitHub-Login: viric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How did you solve this issue?
+Merged into master as dcdd9487ec9ed2c785ac34730b9d3e3bea971afe.
