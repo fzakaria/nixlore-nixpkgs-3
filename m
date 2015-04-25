@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "krisajenkins" <krisajenkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/etcd: fix enable type, so it could be enabled on multiple places
-Date: Sat, 25 Apr 2015 20:14:55 +0000
-Message-ID: <7548.merged.1429992895@nixpkgs.nixlore.dev>
-In-Reply-To: <7548@nixpkgs.nixlore.dev>
-References: <7548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Elm 0.15.
+Date: Sat, 25 Apr 2015 20:16:57 +0000
+Message-ID: <7540.c96273668@nixpkgs.nixlore.dev>
+In-Reply-To: <7540@nixpkgs.nixlore.dev>
+References: <7540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7548
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7540#issuecomment-96273668
+X-GitHub-Login: krisajenkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff12c3274a1d6ed5995ed752e464d691e57c1819.
+Aha. So what should we do @lethalman? Should I push a minor change, just to kick travis again, perhaps?
