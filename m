@@ -1,15 +1,15 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openjdk-8 is missing liberation_ttf
-Date: Fri, 24 Apr 2015 22:31:41 +0000
-Message-ID: <6305.c96084778@nixpkgs.nixlore.dev>
-In-Reply-To: <6305@nixpkgs.nixlore.dev>
-References: <6305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [WIP] qgis: update to 2.8.0
+Date: Sat, 25 Apr 2015 12:35:40 +0000
+Message-ID: <6535.merged.1429965340@nixpkgs.nixlore.dev>
+In-Reply-To: <6535@nixpkgs.nixlore.dev>
+References: <6535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6305#issuecomment-96084778
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6535
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cocreature I've removed you from the maintainer list as you requested. If you have the time and don't mind; why did you drop nix? Thank you for your contribution to nixpkgs.
+Merged into master as 35910404681a3812472d4463128b6adbeac9e0aa.
