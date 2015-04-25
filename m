@@ -1,29 +1,17 @@
-From: "astahfrom" <astahfrom@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: texLiveCore fails to install on Mac OS X
-Date: Sat, 25 Apr 2015 20:17:25 +0000
-Message-ID: <7571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trinity: New package
+Date: Sat, 25 Apr 2015 21:04:40 +0000
+Message-ID: <7572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7571
-X-GitHub-Login: astahfrom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7572
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm running Nix on OS X as instructed [here](https://nixos.org/wiki/Nix_on_OS_X) with nixpkgs from the master branch.
-When trying to install TexLive with the following in `.nixpkgs/config.nix`
-
-```
-{
-  packageOverrides = super: let self = super.pkgs; in {
-    myTexLive = with self; texLiveAggregationFun {
-      paths = [ texLive ];
-    };
-  };
-}
-```
-
-it fails to install Web2C with the error [in this gist](https://gist.github.com/andreasfrom/ea6a7deda0a8b6ddbce5).
+This adds trinity, the system call fuzz tester for the Linux kernel.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/7571
+GitHub: https://github.com/NixOS/nixpkgs/pull/7572
+base-commit: ff12c3274a1d6ed5995ed752e464d691e57c1819
