@@ -1,22 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: enable service/config reload
-Date: Sun, 26 Apr 2015 08:43:03 +0000
-Message-ID: <7555.c96344355@nixpkgs.nixlore.dev>
-In-Reply-To: <7555@nixpkgs.nixlore.dev>
-References: <7555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidEnv.platformTools: add /bin
+Date: Sun, 26 Apr 2015 10:13:57 +0000
+Message-ID: <7515.c96360107@nixpkgs.nixlore.dev>
+In-Reply-To: <7515@nixpkgs.nixlore.dev>
+References: <7515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7555#issuecomment-96344355
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7515#issuecomment-96360107
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, i just include it :)
-On Apr 25, 2015 9:26 PM, "Bjørn Forsman" notifications@github.com wrote:
-
-> Ok :-)
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/pull/7555#issuecomment-96267122.
+We can add another derivation with symlinks. I'd propose then to rename existing `platformTools` as `platformToolsOrig` (I don't think it is used outside of `androidSDK`, so should be harmless), and name this new derivation as `platformTools` for users' convenience.
