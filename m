@@ -1,22 +1,17 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Curl fails with "curl: (7) Failed to connect to ... port 80: Connection refused"
-Date: Mon, 27 Apr 2015 09:39:28 +0000
-Message-ID: <7586.c96584904@nixpkgs.nixlore.dev>
-In-Reply-To: <7586@nixpkgs.nixlore.dev>
-References: <7586@nixpkgs.nixlore.dev>
+Subject: Re: Blender's GPU support
+Date: Mon, 27 Apr 2015 10:34:07 +0000
+Message-ID: <7582.c96601530@nixpkgs.nixlore.dev>
+In-Reply-To: <7582@nixpkgs.nixlore.dev>
+References: <7582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7586#issuecomment-96584904
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7582#issuecomment-96601530
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My first guess would be, that this is a user-agent issue. Try downloading it with the option `--user-agent 'Mozilla/5.0'`. However, I am not able to reproduce your problem.
+I use GPU rendering with blender.
 
-```
-% curl -O http://www.linuxfromscratch.org/patches/blfs/svn/pycairo-1.10.0-waf_unpack-1.patch
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100   597  100   597    0     0   1613      0 --:--:-- --:--:-- --:--:--  1617
-```
+Starting blender as root should not be necessary since a4e0278fcd8c6bd98b4e003fa273c4cd63d7b383.
