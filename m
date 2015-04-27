@@ -1,15 +1,17 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "ctheune" <ctheune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-unstable channel hasn't updated in over 2 weeks
-Date: Mon, 27 Apr 2015 16:15:23 +0000
-Message-ID: <7589.c96728730@nixpkgs.nixlore.dev>
-In-Reply-To: <7589@nixpkgs.nixlore.dev>
-References: <7589@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Submit/update syncthing 0.11.1
+Date: Mon, 27 Apr 2015 16:18:48 +0000
+Message-ID: <7590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7589#issuecomment-96728730
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7590
+X-GitHub-Login: ctheune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar why not? Evidently the test has been scheduled before the glibc build itself.
+Here's to 0.11.1 ...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7590
+base-commit: 6db9c9a2bbb80bd6c3bd0f5b79d987c39c1e5aa6
