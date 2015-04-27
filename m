@@ -1,18 +1,15 @@
-From: "wkennington" <wkennington@users.noreply.github.com>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Find a better pattern for using Nixpkgs config
-Date: Sun, 26 Apr 2015 19:03:06 +0000
-Message-ID: <7446.c96421024@nixpkgs.nixlore.dev>
-In-Reply-To: <7446@nixpkgs.nixlore.dev>
-References: <7446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-imerge: new package
+Date: Mon, 27 Apr 2015 00:51:05 +0000
+Message-ID: <7276.merged.1430095865@nixpkgs.nixlore.dev>
+In-Reply-To: <7276@nixpkgs.nixlore.dev>
+References: <7276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7446#issuecomment-96421024
-X-GitHub-Login: wkennington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7276
+X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I addressed the useqt = false and usegtk = true case:
-"In the case where they want gtk only, it might even be nice if packagers added warnings about certain features being experimental / scary. Then the end user would get the idea that maybe they should enable qt or they can stick with experimental."
-
-And sure, feature flags often remove some very indirect features that you may not have known about.
+Merged into master as de808ae79fcdabe461ab220626b3a2dbd2e0b050.
