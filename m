@@ -1,19 +1,15 @@
-From: "Phreedom" <Phreedom@users.noreply.github.com>
+From: "imz" <imz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Find a better pattern for using Nixpkgs config
-Date: Mon, 27 Apr 2015 12:20:42 +0000
-Message-ID: <7446.c96629222@nixpkgs.nixlore.dev>
-In-Reply-To: <7446@nixpkgs.nixlore.dev>
-References: <7446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Tcl: 8.5.15 -> 8.6.4
+Date: Mon, 27 Apr 2015 12:38:48 +0000
+Message-ID: <7353.c96634754@nixpkgs.nixlore.dev>
+In-Reply-To: <7353@nixpkgs.nixlore.dev>
+References: <7353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7446#issuecomment-96629222
-X-GitHub-Login: Phreedom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7353#issuecomment-96634754
+X-GitHub-Login: imz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah you mean writing something to console while the derivation is being 
-evaluated. That's certainly possible, although nixpkgs users aren't used to 
-looking at build logs. Either way, if you implement feature flags, you 
-automatically implement dependency flags, so noone's stopping you. I still 
-doubt depencency flags will be used much in practice.
+@vcunat Hmm, so I somehow missed a commit of March 27, when I was looking at staging... and my link above (https://github.com/NixOS/nixpkgs/blob/staging/pkgs/development/interpreters/tcl/default.nix#L25) stopped to work.
