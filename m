@@ -1,27 +1,22 @@
-From: "robberer" <robberer@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Curl fails with "curl: (7) Failed to connect to ... port 80: Connection refused"
-Date: Mon, 27 Apr 2015 08:40:23 +0000
-Message-ID: <7586@nixpkgs.nixlore.dev>
+Subject: Re: Curl fails with "curl: (7) Failed to connect to ... port 80: Connection refused"
+Date: Mon, 27 Apr 2015 09:39:28 +0000
+Message-ID: <7586.c96584904@nixpkgs.nixlore.dev>
+In-Reply-To: <7586@nixpkgs.nixlore.dev>
+References: <7586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7586
-X-GitHub-Login: robberer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7586#issuecomment-96584904
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On current master branch `nixos-rebuild` fails due to a curl error:
+My first guess would be, that this is a user-agent issue. Try downloading it with the option `--user-agent 'Mozilla/5.0'`. However, I am not able to reproduce your problem.
 
 ```
-curl: (7) Failed to connect to www.linuxfromscratch.org port 80: Connection refused
-error: cannot download pycairo-1.10.0-waf_unpack-1.patch from any mirror
+% curl -O http://www.linuxfromscratch.org/patches/blfs/svn/pycairo-1.10.0-waf_unpack-1.patch
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   597  100   597    0     0   1613      0 --:--:-- --:--:-- --:--:--  1617
 ```
-
-It's not a local network error because Chrome, Lynx, Links are able to access this file.
-
-I can reproduce this just by running `curl http://www.linuxfromscratch.org/patches/blfs/svn/pycairo-1.10.0-waf_unpack-1.patch`
-
-Any ideas ?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/7586
