@@ -1,21 +1,17 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "ragnard" <ragnard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Blender's GPU support
-Date: Mon, 27 Apr 2015 10:36:01 +0000
-Message-ID: <7582.c96602409@nixpkgs.nixlore.dev>
-In-Reply-To: <7582@nixpkgs.nixlore.dev>
-References: <7582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Issue #7584 Kafka Log Directory Not Writeable
+Date: Mon, 27 Apr 2015 11:58:32 +0000
+Message-ID: <7585.c96621268@nixpkgs.nixlore.dev>
+In-Reply-To: <7585@nixpkgs.nixlore.dev>
+References: <7585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7582#issuecomment-96602409
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7585#issuecomment-96621268
+X-GitHub-Login: ragnard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, your script might need
+Looks good to me, thanks @polynomial 
 
-```
-bpy.context.user_preferences.system.compute_device = 'CUDA_0'
-bpy.context.user_preferences.system.compute_device_type = 'CUDA'
-bpy.context.scene.cycles.device = 'GPU'
-```
+@lethalman What's the process from here? I'm happy for this to get merged.
