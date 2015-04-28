@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS manual on one page, please
-Date: Tue, 28 Apr 2015 16:52:48 +0000
-Message-ID: <7607.c97135579@nixpkgs.nixlore.dev>
-In-Reply-To: <7607@nixpkgs.nixlore.dev>
-References: <7607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wine: add 64 bit build and module
+Date: Tue, 28 Apr 2015 16:52:50 +0000
+Message-ID: <7604.c97135588@nixpkgs.nixlore.dev>
+In-Reply-To: <7604@nixpkgs.nixlore.dev>
+References: <7604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7607#issuecomment-97135579
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7604#issuecomment-97135588
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1:
+@bendlas Oh, it's good then -- `WINEDLLPATH` is exactly the thing which should be set in the module. Perhaps you would add it to the PR?
