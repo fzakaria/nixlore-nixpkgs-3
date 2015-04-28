@@ -1,15 +1,18 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Added innoextract package.
-Date: Tue, 28 Apr 2015 11:23:14 +0000
-Message-ID: <7598.merged.1430220194@nixpkgs.nixlore.dev>
-In-Reply-To: <7598@nixpkgs.nixlore.dev>
-References: <7598@nixpkgs.nixlore.dev>
+Subject: MuseScore 2.0.0: enabled plugins don't appear in the menu
+Date: Tue, 28 Apr 2015 11:26:28 +0000
+Message-ID: <7612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7598
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7612
+X-GitHub-Login: cillianderoiste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44447fdd177319bd62814c30150b96bd3ebecb47.
+I recently updated MuseScore to 2.0.0 but I have since noticed that, although I can select and enable plugins, they don't appear in the plugins menu afterwards. I'll look in to it further.
+
+@vandenoever, hopefully this doesn't break things for you, otherwise feel free to revert.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/7612
