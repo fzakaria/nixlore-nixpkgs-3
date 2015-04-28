@@ -1,15 +1,15 @@
-From: "aflatter" <aflatter@users.noreply.github.com>
+From: "nmikhailov" <nmikhailov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add heroku toolbelt
-Date: Tue, 28 Apr 2015 15:09:39 +0000
-Message-ID: <6964.c97100107@nixpkgs.nixlore.dev>
-In-Reply-To: <6964@nixpkgs.nixlore.dev>
-References: <6964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Documentation html output enhancements
+Date: Tue, 28 Apr 2015 19:26:08 +0000
+Message-ID: <7034.c97176552@nixpkgs.nixlore.dev>
+In-Reply-To: <7034@nixpkgs.nixlore.dev>
+References: <7034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6964#issuecomment-97100107
-X-GitHub-Login: aflatter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7034#issuecomment-97176552
+X-GitHub-Login: nmikhailov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to 3.32.0 and added meta information (maintainers being @mirdhyn and me).
+I separated options and manual as discussed in #7607
