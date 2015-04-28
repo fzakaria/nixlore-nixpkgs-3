@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS manual on one page, please
-Date: Tue, 28 Apr 2015 09:20:02 +0000
-Message-ID: <7607.c96985422@nixpkgs.nixlore.dev>
-In-Reply-To: <7607@nixpkgs.nixlore.dev>
-References: <7607@nixpkgs.nixlore.dev>
+Subject: Re: Curl fails with "curl: (7) Failed to connect to ... port 80: Connection refused"
+Date: Tue, 28 Apr 2015 09:22:44 +0000
+Message-ID: <7586.c96986275@nixpkgs.nixlore.dev>
+In-Reply-To: <7586@nixpkgs.nixlore.dev>
+References: <7586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7607#issuecomment-96985422
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7586#issuecomment-96986275
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra you haven't read my suggestion I guess: let the whole manual be in one page **except nixos options**. That's not gigantic.
+@wwat What is wrong with the current approach and what do you suggest?
