@@ -1,18 +1,21 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: MuseScore 2.0.0: enabled plugins don't appear in the menu
-Date: Tue, 28 Apr 2015 11:26:28 +0000
-Message-ID: <7612@nixpkgs.nixlore.dev>
+Subject: Re: Cannot build many packages under haskell-ng.packages.ghc763
+Date: Tue, 28 Apr 2015 11:28:58 +0000
+Message-ID: <7583.c97026455@nixpkgs.nixlore.dev>
+In-Reply-To: <7583@nixpkgs.nixlore.dev>
+References: <7583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7612
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7583#issuecomment-97026455
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I recently updated MuseScore to 2.0.0 but I have since noticed that, although I can select and enable plugins, they don't appear in the plugins menu afterwards. I'll look in to it further.
+I don't know how to reproduce that error. The command
+```
+$ nix-build "<nixpkgs>" -A haskell-ng.packages.ghc763.HUnit
+```
+succeeds fine on my machine.
 
-@vandenoever, hopefully this doesn't break things for you, otherwise feel free to revert.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/7612
+Could you please be a little more specific with regard to which packages exactly fail to build?
