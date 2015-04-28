@@ -1,15 +1,15 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "katyo" <katyo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] I2p: fix service
-Date: Tue, 28 Apr 2015 13:08:07 +0000
-Message-ID: <7613.c97054532@nixpkgs.nixlore.dev>
-In-Reply-To: <7613@nixpkgs.nixlore.dev>
-References: <7613@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Added PHP Redis pecl extension
+Date: Tue, 28 Apr 2015 13:12:45 +0000
+Message-ID: <7616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7613#issuecomment-97054532
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7616
+X-GitHub-Login: katyo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/all-packages.nix#L3837
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7616
+base-commit: b514f6640091a6650bf6aa99bc36be5b7e485b78
