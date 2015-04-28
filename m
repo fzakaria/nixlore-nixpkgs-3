@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "katyo" <katyo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kubernetes: update to 0.15, module fixes
-Date: Tue, 28 Apr 2015 12:12:53 +0000
-Message-ID: <7545.merged.1430223173@nixpkgs.nixlore.dev>
-In-Reply-To: <7545@nixpkgs.nixlore.dev>
-References: <7545@nixpkgs.nixlore.dev>
+Subject: Re: pkgs.phpPackages.apc installation failed
+Date: Tue, 28 Apr 2015 13:02:15 +0000
+Message-ID: <7518.c97053533@nixpkgs.nixlore.dev>
+In-Reply-To: <7518@nixpkgs.nixlore.dev>
+References: <7518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7545
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7518#issuecomment-97053533
+X-GitHub-Login: katyo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5bc58d733e57e5887e3224de14fa12e44aca84f.
+I fixed this issue for release-14.12 at pl #7615
