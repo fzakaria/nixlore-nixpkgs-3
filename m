@@ -1,8 +1,8 @@
 From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wine: add 64 bit build and module
-Date: Tue, 28 Apr 2015 17:02:04 +0000
-Message-ID: <7604.closed.1430240524@nixpkgs.nixlore.dev>
+Date: Tue, 28 Apr 2015 17:02:08 +0000
+Message-ID: <7604.reopened.1430240528@nixpkgs.nixlore.dev>
 In-Reply-To: <7604@nixpkgs.nixlore.dev>
 References: <7604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
