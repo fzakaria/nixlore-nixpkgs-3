@@ -1,31 +1,36 @@
-From: "Charles Strahan" <charles.c.strahan@gmail.com>
+From: "robberer" <robberer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos: fix infinite recursion in isoImage.isoName
-Date: Tue, 28 Apr 2015 03:13:17 +0000
-Message-ID: <7601.patch.a64e90bdef97@nixpkgs.nixlore.dev>
-In-Reply-To: <7601@nixpkgs.nixlore.dev>
-References: <7601@nixpkgs.nixlore.dev>
+Subject: Re: Curl fails with "curl: (7) Failed to connect to ... port 80: Connection refused"
+Date: Tue, 28 Apr 2015 05:26:32 +0000
+Message-ID: <7586.c96914763@nixpkgs.nixlore.dev>
+In-Reply-To: <7586@nixpkgs.nixlore.dev>
+References: <7586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7601/commits/a64e90bdef978cccb2b5056d3e2421aad6afec6f
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7586#issuecomment-96914763
+X-GitHub-Login: robberer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/installer/cd-dvd/iso-image.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Sorry for the delay and thanks for your responses.
 
-diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
-index d9d7254aba25..c546b8df4744 100644
---- a/nixos/modules/installer/cd-dvd/iso-image.nix
-+++ b/nixos/modules/installer/cd-dvd/iso-image.nix
-@@ -105,7 +105,7 @@ in
-   options = {
- 
-     isoImage.isoName = mkOption {
--      default = "${config.isoImage.isoName}.iso";
-+      default = "${config.isoImage.isoBaseName}.iso";
-       description = ''
-         Name of the generated ISO image file.
-       '';
+```
+# nixos-version 
+15.05.git.5b03e5d (Dingo)
+```
+
+```
+# which curl
+/run/current-system/sw/bin/curl
+```
+
+```
+# curl --version    
+curl 7.39.0 (x86_64-unknown-linux-gnu) libcurl/7.39.0 OpenSSL/1.0.1k zlib/1.2.8 libssh2/1.4.3
+Protocols: dict file ftp ftps gopher http https imap imaps pop3 pop3s rtsp scp sftp smtp smtps telnet tftp 
+Features: IPv6 Largefile NTLM NTLM_WB SSL libz TLS-SRP
+```
+
+@pSub 
+
+You're right. With `--user-agent 'Mozilla/5.0'` I'm able to download the file. But how can I pass this to nixos-rebuild ?
