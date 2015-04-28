@@ -1,27 +1,19 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "robberer" <robberer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Updated smartgithg to version `6.5.7`.
-Date: Tue, 28 Apr 2015 10:36:45 +0000
-Message-ID: <7595.c97009697@nixpkgs.nixlore.dev>
-In-Reply-To: <7595@nixpkgs.nixlore.dev>
-References: <7595@nixpkgs.nixlore.dev>
+Subject: Re: Curl fails with "curl: (7) Failed to connect to ... port 80: Connection refused"
+Date: Tue, 28 Apr 2015 10:49:58 +0000
+Message-ID: <7586.c97014204@nixpkgs.nixlore.dev>
+In-Reply-To: <7586@nixpkgs.nixlore.dev>
+References: <7586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7595#issuecomment-97009697
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7586#issuecomment-97014204
+X-GitHub-Login: robberer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This url leads to 404: download → downloads.
+Good news, I found the problem of this issue after reading some tcpdumps. There seems to be some Round-Robin mechanism that switches between IPv4 and IPv6 adresses. www.linuxfromscratch.org has DNS entries for both protocols but only listen on port 80 for IPv4.
 
-That's bad, I get the same this morning when using the direct link with
-both new and former url.
+Sorry. I think commit e1c65dd can be reverted.
 
-The original reason for the update was that it was complaining
-of different sha. Now I understand what occurred for both
-the original package creator and myself: as we've been
-passing through the site's http://www.syntevo.com/smartgit/download?file=smartgit/smartgit-generic-6_5_7.tar.gz query link to access the download it
-succeed in the delay we tested. Now that the download delay expired,
-it doesn't work anymore.
-
-Do anyone know how to proceed for such problem?
+You guys have a voucher for a free beer. @pSub @wwat
