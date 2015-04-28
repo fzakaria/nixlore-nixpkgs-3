@@ -1,38 +1,20 @@
-From: "Jookia" <166291@gmail.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos-install: Fix chroot flag not defaulting to Bash outside NixOS.
-Date: Tue, 28 Apr 2015 06:47:32 +0000
-Message-ID: <7603.patch.5a4baf0097b6@nixpkgs.nixlore.dev>
-In-Reply-To: <7603@nixpkgs.nixlore.dev>
-References: <7603@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wine: add 64 bit build and module
+Date: Tue, 28 Apr 2015 07:30:17 +0000
+Message-ID: <7604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7603/commits/5a4baf0097b6048db5472935a2c81434b73ffc1b
-X-GitHub-Login: Jookia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7604
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Passing the chroot flag to nixos-install without arguments should now give you a
-Bash shell as intended rather than try an empty path.
+Introduce a nixos module at `config.programs.wine`, where the release
+channel (stable/unstable) and the build (32/64/wow) can be selected.
 
-This was masked by the user's shell (usually /bin/bash) being defaulted to by
-chroot, and being found since their paths used NixOS conventions.
+cc @abbradar @7c6f434c
+
 ---
- nixos/modules/installer/tools/nixos-install.sh | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
-index 86e57f704c1b..097631eda9c9 100644
---- a/nixos/modules/installer/tools/nixos-install.sh
-+++ b/nixos/modules/installer/tools/nixos-install.sh
-@@ -45,7 +45,9 @@ while [ "$#" -gt 0 ]; do
-             ;;
-         --chroot)
-             runChroot=1
--            chrootCommand=("$@")
-+            if [[ "$@" != "" ]]; then
-+                chrootCommand=("$@")
-+            fi
-             break
-             ;;
-         --help)
+GitHub: https://github.com/NixOS/nixpkgs/pull/7604
+base-commit: f550eb7fdea5dd4e3183ce92c4ae993a3352ac48
