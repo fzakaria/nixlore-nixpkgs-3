@@ -1,15 +1,15 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "ip1981" <ip1981@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Curl fails with "curl: (7) Failed to connect to ... port 80: Connection refused"
-Date: Tue, 28 Apr 2015 07:54:13 +0000
-Message-ID: <7586.c96966097@nixpkgs.nixlore.dev>
-In-Reply-To: <7586@nixpkgs.nixlore.dev>
-References: <7586@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Mediawiki updates
+Date: Tue, 28 Apr 2015 08:05:58 +0000
+Message-ID: <7605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7586#issuecomment-96966097
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7605
+X-GitHub-Login: ip1981
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have fixed it in e1c65ddfe11c8070dda00a66f2b4ae45bbddb0bc. I am not sure how you could pass the option to nixos-rebuild, but picking this commit should work.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7605
+base-commit: 06e2fdc62e7639a5dccb8ee3260d3ba76d048c7e
