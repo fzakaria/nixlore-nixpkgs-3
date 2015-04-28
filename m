@@ -1,41 +1,41 @@
-From: "Sam Griffin" <sam.griffin@gmail.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] updating bitcoin to 0.10.1
-Date: Tue, 28 Apr 2015 05:41:43 +0000
-Message-ID: <7602.patch.0171593d449e@nixpkgs.nixlore.dev>
-In-Reply-To: <7602@nixpkgs.nixlore.dev>
-References: <7602@nixpkgs.nixlore.dev>
+Subject: Re: NetworkManager and dnsmasq binary
+Date: Tue, 28 Apr 2015 06:18:34 +0000
+Message-ID: <7593.c96939777@nixpkgs.nixlore.dev>
+In-Reply-To: <7593@nixpkgs.nixlore.dev>
+References: <7593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7602/commits/0171593d449e30f470fd96d34cd13ef561a6dffb
-X-GitHub-Login: sfultong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7593#issuecomment-96939777
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/altcoins/bitcoin.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+Can you make it work from the command line? You have to figure out why nm
+isn't finding dnsmasq. Try running it with strace, looking at fstat or
+open() calls.
 
-diff --git a/pkgs/applications/altcoins/bitcoin.nix b/pkgs/applications/altcoins/bitcoin.nix
-index 0e98e2342147..b888b587be9d 100644
---- a/pkgs/applications/altcoins/bitcoin.nix
-+++ b/pkgs/applications/altcoins/bitcoin.nix
-@@ -6,13 +6,14 @@ with stdenv.lib;
- stdenv.mkDerivation rec{
- 
-   name = "bitcoin" + (toString (optional (!withGui) "d")) + "-" + version;
--  version = "0.10.0";
-+  core_version = "0.10.1";
-+  version = core_version;
- 
-   src = fetchurl {
--    url = [ "https://bitcoin.org/bin/bitcoin-core-0.10.0/bitcoin-${version}.tar.gz"
--            "mirror://sourceforge/bitcoin/Bitcoin/bitcoin-0.10.0/bitcoin-${version}.tar.gz"
-+    url = [ "https://bitcoin.org/bin/bitcoin-core-${core_version}/bitcoin-${version}.tar.gz"
-+            "mirror://sourceforge/bitcoin/Bitcoin/bitcoin-${core_version}/bitcoin-${version}.tar.gz"
-           ];
--    sha256 = "a516cf6d9f58a117607148405334b35d3178df1ba1c59229609d2bcd08d30624";
-+    sha256 = "287873f9ba4fd49cd4e4be7eba070d2606878f1690c5be0273164d37cbf3c138";
-   };
- 
-   buildInputs = [ pkgconfig autoreconfHook openssl db48 boost zlib
+On Tue, Apr 28, 2015, 1:54 AM Stroe Dan Ștefan notifications@github.com
+wrote:
+
+> It seems that I cannot share a connection through NetworkManager due to
+> the following error:
+> 
+> start_sharing(): (enp0s10/enp0s10): failed to start dnsmasq: Could not
+> find dnsmasq binary.
+> 
+> I have tried to make an overrideDerivation for pkgs.networkmanager, adding
+> to configureFlags, after the original flags, the following one:
+> 
+> "--with-dnsmasq=${dnsmasq}/bin/dnsmasq"
+> 
+> but I still get the same message & result.
+> 
+> What can I do to make NetworkManager find the required binary ?
+> 
+> Thanks.
+> 
+> —
+> Reply to this email directly or view it on GitHub
+> https://github.com/NixOS/nixpkgs/issues/7593.
