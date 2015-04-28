@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "svenkeidel" <svenkeidel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libffi: 3.0.13 -> 3.1.2
-Date: Tue, 28 Apr 2015 20:57:49 +0000
-Message-ID: <7609.c97204882@nixpkgs.nixlore.dev>
-In-Reply-To: <7609@nixpkgs.nixlore.dev>
-References: <7609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apache pig: new package
+Date: Tue, 28 Apr 2015 21:54:43 +0000
+Message-ID: <7617.c97236856@nixpkgs.nixlore.dev>
+In-Reply-To: <7617@nixpkgs.nixlore.dev>
+References: <7617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7609#issuecomment-97204882
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7617#issuecomment-97236856
+X-GitHub-Login: svenkeidel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Meh, nevermind, it already IS in staging.
+@edwtjo, thanks for the review, I work in your suggestions tomorrow.
