@@ -1,21 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot build many packages under haskell-ng.packages.ghc763
-Date: Tue, 28 Apr 2015 11:28:58 +0000
-Message-ID: <7583.c97026455@nixpkgs.nixlore.dev>
-In-Reply-To: <7583@nixpkgs.nixlore.dev>
-References: <7583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libffi: 3.0.13 -> 3.1.2
+Date: Tue, 28 Apr 2015 11:31:52 +0000
+Message-ID: <7609.c97026846@nixpkgs.nixlore.dev>
+In-Reply-To: <7609@nixpkgs.nixlore.dev>
+References: <7609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7583#issuecomment-97026455
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7609#issuecomment-97026846
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know how to reproduce that error. The command
-```
-$ nix-build "<nixpkgs>" -A haskell-ng.packages.ghc763.HUnit
-```
-succeeds fine on my machine.
-
-Could you please be a little more specific with regard to which packages exactly fail to build?
+Hm, travis just times out. Seems like this might cause a huge number of rebuilds, maybe I should submit against staging instead ... ?
