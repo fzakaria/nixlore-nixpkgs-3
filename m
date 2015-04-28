@@ -1,15 +1,15 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "nmikhailov" <nmikhailov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Updated smartgithg to version `6.5.7`.
-Date: Tue, 28 Apr 2015 11:11:27 +0000
-Message-ID: <7595.c97022212@nixpkgs.nixlore.dev>
-In-Reply-To: <7595@nixpkgs.nixlore.dev>
-References: <7595@nixpkgs.nixlore.dev>
+Subject: Re: NixOS manual on one page, please
+Date: Tue, 28 Apr 2015 11:12:37 +0000
+Message-ID: <7607.c97022351@nixpkgs.nixlore.dev>
+In-Reply-To: <7607@nixpkgs.nixlore.dev>
+References: <7607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7595#issuecomment-97022212
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7607#issuecomment-97022351
+X-GitHub-Login: nmikhailov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is a bunch of packages using the same pattern when I `git grep requireFile`.
+@lethalman see #7034
