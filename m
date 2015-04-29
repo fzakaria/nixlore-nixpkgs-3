@@ -1,15 +1,18 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "anderspapitto" <anderspapitto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add goimports package
-Date: Wed, 29 Apr 2015 02:15:29 +0000
-Message-ID: <7622.c97284964@nixpkgs.nixlore.dev>
-In-Reply-To: <7622@nixpkgs.nixlore.dev>
-References: <7622@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] package Dirt
+Date: Wed, 29 Apr 2015 05:12:33 +0000
+Message-ID: <7627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7622#issuecomment-97284964
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7627
+X-GitHub-Login: anderspapitto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll pack it.
+Dirt is used with the Tidal audio programming library (already packaged).
+I tested by building and running locally.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7627
+base-commit: 5f149c80f25d733bcefbabc85c1163a3492596c2
