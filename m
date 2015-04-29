@@ -1,15 +1,15 @@
 From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] add goimports package
-Date: Wed, 29 Apr 2015 02:15:15 +0000
-Message-ID: <7622.reopened.1430273715@nixpkgs.nixlore.dev>
+Date: Wed, 29 Apr 2015 02:15:29 +0000
+Message-ID: <7622.c97284964@nixpkgs.nixlore.dev>
 In-Reply-To: <7622@nixpkgs.nixlore.dev>
 References: <7622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7622#issuecomment-97284964
 X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+I'll pack it.
