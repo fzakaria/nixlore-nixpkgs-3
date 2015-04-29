@@ -1,63 +1,60 @@
-From: "Ricardo M. Correia" <rcorreia@wizy.org>
+From: "ip1981" <ip1981@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gprof2dot: Add new package
-Date: Wed, 29 Apr 2015 19:09:20 +0000
-Message-ID: <7632.patch.4cae83bb70b4@nixpkgs.nixlore.dev>
-In-Reply-To: <7632@nixpkgs.nixlore.dev>
-References: <7632@nixpkgs.nixlore.dev>
+Subject: stopping dbus during deploy is a disaster
+Date: Wed, 29 Apr 2015 19:10:28 +0000
+Message-ID: <7633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7632/commits/4cae83bb70b45916063b280289b81a87d0387ba4
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7633
+X-GitHub-Login: ip1981
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gprof2dot is a Python script to convert the output from many profilers
-into a dot graph.
----
- .../tools/profiling/gprof2dot/default.nix     | 19 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  5 +++++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/tools/profiling/gprof2dot/default.nix
+```
+epsilon> Installation finished. No error reported.
+epsilon> stopping the following units: alsa-store.service, cron.service, dbus.service, get-vbox-nixops-client-key.service, kmod-static-nodes.service, network-setup.service, nscd.service, nt
+pd.service, systemd-logind.service, systemd-modules-load.service, systemd-sysctl.service, systemd-tmpfiles-clean.timer, systemd-tmpfiles-setup-dev.service, systemd-udev-settle.service, syst
+emd-udev-trigger.service, systemd-udevd.service, systemd-vconsole-setup.service, virtualbox.service
+epsilon> Warning: Stopping dbus.service, but it can still be activated by:
+epsilon>   dbus.socket
+epsilon> Warning: Stopping systemd-udevd.service, but it can still be activated by:
+epsilon>   systemd-udevd-control.socket
+epsilon>   systemd-udevd-kernel.socket
+epsilon> NOT restarting the following changed units: dhcpcd.service, getty@tty1.service, systemd-journald.service, systemd-random-seed.service, systemd-remount-fs.service, systemd-tmpfiles-
+setup.service, systemd-update-utmp.service, systemd-user-sessions.service, user@0.service
+epsilon> activating the configuration...
+epsilon> setting up /etc...
+epsilon> removing obsolete symlink ‘/etc/fonts/conf.d/00-nixos.conf’...
+epsilon> removing obsolete symlink ‘/etc/polkit-1/rules.d/10-nixos.rules’...
+epsilon> removing obsolete symlink ‘/etc/pam.d/polkit-1’...
+epsilon> warning: not applying UID change of user ‘nscd’
+epsilon> warning: not applying UID change of user ‘ntp’
+epsilon> warning: not applying UID change of user ‘sshd’
+epsilon> removing user ‘polkituser’
+epsilon> regenerating udev hardware database...
+epsilon> restarting systemd...
+epsilon> Failed to execute operation: Connection timed out
+epsilon> Failed to execute operation: Connection timed out
+^Cerror: interrupted
+```
 
-diff --git a/pkgs/development/tools/profiling/gprof2dot/default.nix b/pkgs/development/tools/profiling/gprof2dot/default.nix
-new file mode 100644
-index 000000000000..38315116eeb7
---- /dev/null
-+++ b/pkgs/development/tools/profiling/gprof2dot/default.nix
-@@ -0,0 +1,19 @@
-+{ stdenv, fetchFromGitHub, pythonPackages }:
-+
-+pythonPackages.buildPythonPackage {
-+  name = "gprof2dot-2015-04-27";
-+
-+  src = fetchFromGitHub {
-+    owner = "jrfonseca";
-+    repo = "gprof2dot";
-+    rev = "6fbb81559609c12e7c64ae5dce7d102a414a7514";
-+    sha256 = "1fff7w6dm6lld11hp2ij97f85ma1154h62dvchq19c5jja3zjw3c";
-+  };
-+
-+  meta = with stdenv.lib; {
-+    homepage = "https://github.com/jrfonseca/gprof2dot";
-+    description = "Python script to convert the output from many profilers into a dot graph";
-+    license = licenses.lgpl3Plus;
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 332811bcafe0..166847e6b026 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1553,6 +1553,11 @@ let
- 
-   grails = callPackage ../development/web/grails { jdk = null; };
- 
-+  gprof2dot = callPackage ../development/tools/profiling/gprof2dot {
-+    # Using pypy provides significant performance improvements (~2x)
-+    pythonPackages = pypyPackages;
-+  };
-+
-   graphviz = callPackage ../tools/graphics/graphviz { };
- 
-   graphviz-nox = callPackage ../tools/graphics/graphviz {
+Possible fix below. Note that Debian for example never ever restarts dbus, it just suggests rebooting.
+Of course one can restart dbus later manuaally.
+
+``` diff
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index 29c449d..45daa02 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -1052,6 +1052,7 @@ in
+
+     systemd.services.systemd-remount-fs.restartIfChanged = false;
+     systemd.services.systemd-journal-flush.restartIfChanged = false;
++    systemd.services.dbus.restartIfChanged = false;
+
+   }
+   (mkIf config.systemd.network.enable {
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/7633
