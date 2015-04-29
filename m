@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] update vagrant to 1.7.2
-Date: Wed, 29 Apr 2015 12:55:15 +0000
-Message-ID: <7629.merged.1430312115@nixpkgs.nixlore.dev>
-In-Reply-To: <7629@nixpkgs.nixlore.dev>
-References: <7629@nixpkgs.nixlore.dev>
+Subject: Re: nixos-unstable channel hasn't updated in over 2 weeks
+Date: Wed, 29 Apr 2015 12:59:16 +0000
+Message-ID: <7589.c97419034@nixpkgs.nixlore.dev>
+In-Reply-To: <7589@nixpkgs.nixlore.dev>
+References: <7589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7629
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7589#issuecomment-97419034
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8842cce8640d5858970a2c8605470404b4a1a0b2.
+nixos-unstable is still stuck at the same commit, despite the fixes done so far... so reopening.
