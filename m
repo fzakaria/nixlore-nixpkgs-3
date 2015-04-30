@@ -1,15 +1,15 @@
-From: "jgeerds" <jgeerds@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dvdisaster: Apply debian's patches, fix desktop file and icons
-Date: Thu, 30 Apr 2015 10:13:04 +0000
-Message-ID: <7592.c97728417@nixpkgs.nixlore.dev>
-In-Reply-To: <7592@nixpkgs.nixlore.dev>
-References: <7592@nixpkgs.nixlore.dev>
+Subject: Re: NixOS manual on one page, please
+Date: Thu, 30 Apr 2015 10:13:58 +0000
+Message-ID: <7607.c97728548@nixpkgs.nixlore.dev>
+In-Reply-To: <7607@nixpkgs.nixlore.dev>
+References: <7607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7592#issuecomment-97728417
-X-GitHub-Login: jgeerds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7607#issuecomment-97728548
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat You're right. Fixed with dd6ddfaf0c31812c344995de8afcd93b4e97f2f4
+@edwtjo So an offline search engine? In that case I'm cool with multiple pages. Or, maybe there could be a toggle, between one-page an multi-page? Might be easier to implement.
