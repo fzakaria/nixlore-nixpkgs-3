@@ -1,68 +1,43 @@
-From: =?utf-8?q?Edward_Tj=C3=B6rnhammar?= <ed@cflags.cc>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Document the different license base cases
-Date: Thu, 30 Apr 2015 11:48:35 +0000
-Message-ID: <7645.patch.d2005008616f@nixpkgs.nixlore.dev>
-In-Reply-To: <7645@nixpkgs.nixlore.dev>
-References: <7645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Brother MFC7860DW cups lpr wrapper drivers.
+Date: Thu, 30 Apr 2015 11:57:50 +0000
+Message-ID: <7596.c97748339@nixpkgs.nixlore.dev>
+In-Reply-To: <7596@nixpkgs.nixlore.dev>
+References: <7596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7645/commits/d2005008616fc6b2c067a62af0afd2d252bfc586
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7596#issuecomment-97748339
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/meta.xml | 39 +++++++++++++++++++++++++++++++++------
- 1 file changed, 33 insertions(+), 6 deletions(-)
+Yes indeed, the generic lpr / cup wrapper are:
 
-diff --git a/doc/meta.xml b/doc/meta.xml
-index a0ed3069b680..b5c2b8ec0e4a 100644
---- a/doc/meta.xml
-+++ b/doc/meta.xml
-@@ -137,12 +137,39 @@ hello-2.3  A program that produces a familiar, friendly greeting
- 
-   <varlistentry>
-     <term><varname>license</varname></term>
--    <listitem><para>The license for the package. One from the
--    attribute set defined in <link
--    xlink:href="https://github.com/NixOS/nixpkgs/blob/master/lib/licenses.nix">
--    <filename>nixpkgs/lib/licenses.nix</filename></link>.  Example:
--    <literal>stdenv.lib.licenses.gpl3</literal>. For details, see
--    <xref linkend='sec-meta-license'/>.</para></listitem>
-+    <listitem>
-+      <para>
-+        The license, or licenses, for the package. One from the attribute set
-+        defined in <link
-+          xlink:href="https://github.com/NixOS/nixpkgs/blob/master/lib/licenses.nix">
-+          <filename>nixpkgs/lib/licenses.nix</filename></link>. At this moment
-+        using both a list of licenses and a single license is valid. If the
-+        license field is in the form of a list representation, then it means
-+        that parts of the package are licensed differently.  Each license
-+        should preferably be referenced by their attribute. The non-list
-+        attribute value can also be a space delimited string representation of
-+        the contained attribute shortNames or spdxIds. The following are all valid
-+        examples:
-+        <itemizedlist>
-+          <listitem><para>Single license referenced by attribute (preferred)
-+              <literal>stdenv.lib.licenses.gpl3</literal>.
-+          </para></listitem>
-+          <listitem><para>Single license referenced by its attribute shortName (frowned upon)
-+              <literal>"gpl3"</literal>.
-+          </para></listitem>
-+          <listitem><para>Single license referenced by its attribute spdxId (frowned upon)
-+              <literal>"GPL-3.0"</literal>.
-+          </para></listitem>
-+          <listitem><para>Multiple licenses referenced by attribute (preferred)
-+              <literal>with stdenv.lib.licenses; [ asl20 free ofl ]</literal>.
-+          </para></listitem>
-+          <listitem><para>Multiple licenses referenced as a space delimited string of attribute shortNames (frowned upon)
-+              <literal>"asl20 free ofl"</literal>.
-+          </para></listitem>
-+        </itemizedlist>
-+        For details, see <xref linkend='sec-meta-license'/>.
-+      </para>
-+    </listitem>
-   </varlistentry>
- 
-   <varlistentry>
+```
+brgenml1lpr = callPackage ../misc/cups/drivers/brgenml1lpr {};
+brgenml1cupswrapper = callPackage ../misc/cups/drivers/brgenml1cupswrapper {};
+```
+
+while the specific ones are:
+
+```
+cupswrapperMFC7860DW = callPackage ../misc/cups/drivers/cupswrapperMFC7860DW {};
+brmfc7860dwcups = callPackage ../misc/cups/drivers/brmfc7860dwcups {};
+mfc7860dwlpr = callPackage ../misc/cups/drivers/mfc7860dwlpr {};
+```
+
+where `cupswrapperMFC7860DW` seems to be literally a prebuilt version of `brmfc7860dwcups`.
+
+The generic version seem to work pretty much as well as the specific ones. Maybe the added
+value of the specific one is their cups filters. 
+
+It was unclear to me what was the policy
+about printer drivers on nix. So I though maybe these could be pretty good examples
+for other people adding their own brother specific drivers.
+
+There is however some more work to do for patching binary embedded file paths (highlighted
+in comments) which wasn't clear to me how that could be achieved as the nix path 
+are often longer than the embedded ones. There is a source version for both the 
+generic / specific cup wrappers so that leave only the lpr driver where brother seems 
+adamant keeping their stuff closed source.
