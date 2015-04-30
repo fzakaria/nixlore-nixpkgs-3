@@ -1,35 +1,34 @@
-From: "jtbuchanan" <jtbuchanan@users.noreply.github.com>
+From: "nomosyn" <nomosyn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.rsyslogd.enable = true causes rebuild to fail (hvm instances)
-Date: Thu, 30 Apr 2015 14:26:58 +0000
-Message-ID: <7634.c97817677@nixpkgs.nixlore.dev>
-In-Reply-To: <7634@nixpkgs.nixlore.dev>
-References: <7634@nixpkgs.nixlore.dev>
+Subject: Darwin: Incompatible library version: libnatspec.0.dylib requires version 8.0.0 or later
+Date: Thu, 30 Apr 2015 14:28:17 +0000
+Message-ID: <7646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7634#issuecomment-97817677
-X-GitHub-Login: jtbuchanan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7646
+X-GitHub-Login: nomosyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just ran again, same error.
-
-It seems the issue may be HVM.
-
-Configuration: 
+![capture d ecran 2015-03-20 a 19 44 18](https://cloud.githubusercontent.com/assets/2693150/6758603/8c764e60-cf39-11e4-9e8a-ecab4b2e8136.png)
 
 ```
-[root@ip-172-30-2-16:/etc/nixos]# cat configuration.nix
-{ config, pkgs, ...}:
-{
-  imports = [ ./amazon-base-config.nix ];
-  ec2.hvm = true;
-  services.rsyslogd.enable = true;
-}
+$ cd .../nixpkgs
+
+$ git rev-parse HEAD
+4cdb4a4fef93b54dd41aab93d333c703df4d5803
+
+$ nix-env -u
+
+... [lots of stuff] ...
+Cases: 7  Tried: 7  Errors: 1  Failures: 0
+Test suite test-zip-archive: FAIL
+Test suite logged to: dist/test/zip-archive-0.2.3.7-test-zip-archive.log
+0 of 1 test suites (0 of 1 test cases) passed.
+builder for ‘/nix/store/02sq40ds8vj3v9z2d1lrglr6qi214j49-haskell-zip-archive-0.2.3.7.drv’ failed with exit code 1
+cannot build derivation ‘/nix/store/nln8dljnm2w1cykx5zx1i2zxd6vw9vhx-pandoc-1.13.2.1.drv’: 1 dependencies couldn't be built
+error: build of ‘/nix/store/nln8dljnm2w1cykx5zx1i2zxd6vw9vhx-pandoc-1.13.2.1.drv’ failed
 ```
 
-I just spun up a paravirtual version now, and that works. 
-
-Updating the issue name to represent hvm instances 
-
-Thank you
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/7646
