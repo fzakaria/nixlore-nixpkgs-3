@@ -1,19 +1,15 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Configure NixOS from EC2 user-data
-Date: Wed, 29 Apr 2015 17:06:18 +0000
-Message-ID: <7370.c97505913@nixpkgs.nixlore.dev>
+Date: Thu, 30 Apr 2015 03:12:35 +0000
+Message-ID: <7370.c97647582@nixpkgs.nixlore.dev>
 In-Reply-To: <7370@nixpkgs.nixlore.dev>
 References: <7370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7370#issuecomment-97505913
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7370#issuecomment-97647582
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@copumpkin Thanks!
-
-I don't know what else needs to change in our maintainer scripts and such  to support building EBS-backed AMIs (which must be created from an existing instance), so I'll have to leave that to someone else.
-
-/cc @edolstra
+There are already scripts in in nixpkgs to automate the creation of EBS-backed AMIs as well, near the one I mentioned earlier. All the stuff is in [here](https://github.com/NixOS/nixpkgs/tree/master/nixos/maintainers/scripts/ec2).
