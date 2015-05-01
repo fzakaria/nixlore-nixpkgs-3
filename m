@@ -1,15 +1,15 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postfix service: description enhancement
-Date: Fri, 01 May 2015 21:06:47 +0000
-Message-ID: <7651.c98238895@nixpkgs.nixlore.dev>
-In-Reply-To: <7651@nixpkgs.nixlore.dev>
-References: <7651@nixpkgs.nixlore.dev>
+Subject: Re: builtins.toPath is misbehaving
+Date: Fri, 01 May 2015 21:09:12 +0000
+Message-ID: <7624.c98239480@nixpkgs.nixlore.dev>
+In-Reply-To: <7624@nixpkgs.nixlore.dev>
+References: <7624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7651#issuecomment-98238895
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7624#issuecomment-98239480
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What about just referring to the man page (e.g. `man 5 aliases` or `aliases(5)`) instead of coping the content?
+Or at least document clearly what it's doing. Changing semantics might break existing code.
