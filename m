@@ -1,15 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-unstable channel hasn't updated in over 2 weeks
-Date: Fri, 01 May 2015 21:29:36 +0000
-Message-ID: <7589.c98242421@nixpkgs.nixlore.dev>
-In-Reply-To: <7589@nixpkgs.nixlore.dev>
-References: <7589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix PHP APC pecl package name
+Date: Fri, 01 May 2015 21:35:13 +0000
+Message-ID: <7615.c98243347@nixpkgs.nixlore.dev>
+In-Reply-To: <7615@nixpkgs.nixlore.dev>
+References: <7615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7589#issuecomment-98242421
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7615#issuecomment-98243347
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The nixpkgs-unstable channel should update once the last ~4k jobs finish in the evaluation, as the critical ones succeeded http://hydra.nixos.org/build/21861946#tabs-constituents
+`phpPackages` refers (currently) to php version 5.6. I just realized that we don't have `php54Packages` anymore. Not sure what to do, as we do not build packages for 5.4 anymore and APC is obsolete for newer version we can delete it, I guess.
+@katyo Do you need APC for php5.4?
