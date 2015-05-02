@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-remote-hg: remove dbus, install built docs
-Date: Sat, 02 May 2015 12:44:03 +0000
-Message-ID: <7631.merged.1430570643@nixpkgs.nixlore.dev>
-In-Reply-To: <7631@nixpkgs.nixlore.dev>
-References: <7631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Delete redundant docutils expression
+Date: Sat, 02 May 2015 13:11:16 +0000
+Message-ID: <7656.c98356253@nixpkgs.nixlore.dev>
+In-Reply-To: <7656@nixpkgs.nixlore.dev>
+References: <7656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7631
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7656#issuecomment-98356253
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f69cfbfa15f97bc730555569e8ed59a6332f9eab.
+Now I'm seeing `g++: internal compiler error: Killed (program cc1plus)` during the cmake build. Has to be unrelated.
