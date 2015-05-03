@@ -1,17 +1,17 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "jgeerds" <jgeerds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] update ingen
-Date: Sun, 03 May 2015 21:13:03 +0000
-Message-ID: <7678.c98544889@nixpkgs.nixlore.dev>
-In-Reply-To: <7678@nixpkgs.nixlore.dev>
-References: <7678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Update cups to 2.0.2
+Date: Sun, 03 May 2015 23:29:23 +0000
+Message-ID: <7654.c98556138@nixpkgs.nixlore.dev>
+In-Reply-To: <7654@nixpkgs.nixlore.dev>
+References: <7654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7678#issuecomment-98544889
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7654#issuecomment-98556138
+X-GitHub-Login: jgeerds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cillianderoiste: the svn versions are needed: ingen wanted versions of these pkgs that where not released yet. Ingen gets developed in parallel with some of them I think.
+I've renamed the service back to `cups.service` and cleaned up the history. To be sure I've tested the current state again on my local machine (took some time to rebuild qt and so on :sleeping: )
 
-Maybe we should include the ones that have wider usage (lilv and sord) as secondary versions?
+Should be ready to merge
