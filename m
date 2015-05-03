@@ -1,18 +1,16 @@
-From: "nomosyn" <nomosyn@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: zip-archive test suite fails on Darwin because "libnatspec.0.dylib" cannot be loaded
-Date: Sun, 03 May 2015 13:40:44 +0000
-Message-ID: <7675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Bump Android packages to newest versions, add androidsdk_5_1_1 and androidsdk_5_1_1_extras to env
+Date: Sun, 03 May 2015 14:06:14 +0000
+Message-ID: <7663.c98484609@nixpkgs.nixlore.dev>
+In-Reply-To: <7663@nixpkgs.nixlore.dev>
+References: <7663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7675
-X-GitHub-Login: nomosyn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7663#issuecomment-98484609
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix-env -u` output + system info: 
-
-https://gist.github.com/nomosyn/9e414bfbbbf50d7445f9
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/7675
+Rewritten `/bin/ls` in shell scripts.
+Added `libXtst` to runtime dependency of `monitor` command.
