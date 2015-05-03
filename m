@@ -1,31 +1,17 @@
-From: "Steven Shaw" <steven@steshaw.org>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Correct spelling
-Date: Sun, 03 May 2015 09:16:38 +0000
-Message-ID: <7668.patch.2a8577d7feb3@nixpkgs.nixlore.dev>
-In-Reply-To: <7668@nixpkgs.nixlore.dev>
-References: <7668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Update cups to 2.0.2
+Date: Sun, 03 May 2015 09:38:38 +0000
+Message-ID: <7654.c98460660@nixpkgs.nixlore.dev>
+In-Reply-To: <7654@nixpkgs.nixlore.dev>
+References: <7654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7668/commits/2a8577d7feb36372d0195eb6d13bc9b0a853eb1c
-X-GitHub-Login: steshaw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7654#issuecomment-98460660
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/installer/tools/nixos-generate-config.pl | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> This also solves my issue in detecting remote printers via DNSSD. It doesn't suffice to build `cups-filters` (`cups-browsed`) with DNSSD support. We need to build cups with DNSSD support as well. Otherwise the detected printers won't show up in the web interface.
 
-diff --git a/nixos/modules/installer/tools/nixos-generate-config.pl b/nixos/modules/installer/tools/nixos-generate-config.pl
-index eadaae6715b4..ec3137ede4ff 100644
---- a/nixos/modules/installer/tools/nixos-generate-config.pl
-+++ b/nixos/modules/installer/tools/nixos-generate-config.pl
-@@ -352,7 +352,7 @@ EOF
-     if ($fsType eq "btrfs") {
-         my ($status, @id_info) = runCommand("btrfs subvol show $rootDir$mountPoint");
-         if ($status != 0 || join("", @msg) =~ /ERROR:/) {
--            die "Failed to retreive subvolume info for $mountPoint\n";
-+            die "Failed to retrieve subvolume info for $mountPoint\n";
-         }
-         my @ids = join("", @id_info) =~ m/Object ID:[ \t\n]*([^ \t\n]*)/;
-         if ($#ids > 0) {
+I’m not really sure about this, but this sounds suspicious. All `cups-browsed` does is add a remote IPP printer. Why would CUPS need avahi to use it, when it’s just IPP?
