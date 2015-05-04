@@ -1,30 +1,15 @@
-From: "Philipp Hausmann" <ph_git@314.ch>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell-data-hash: disable broken test suite
-Date: Mon, 04 May 2015 14:33:02 +0000
-Message-ID: <7693.patch.35b3d16bdeba@nixpkgs.nixlore.dev>
-In-Reply-To: <7693@nixpkgs.nixlore.dev>
-References: <7693@nixpkgs.nixlore.dev>
+Subject: Re: NixOS manual on one page, please
+Date: Mon, 04 May 2015 14:33:31 +0000
+Message-ID: <7607.c98728343@nixpkgs.nixlore.dev>
+In-Reply-To: <7607@nixpkgs.nixlore.dev>
+References: <7607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7693/commits/35b3d16bdebaa12340c36c39660b4744c4617ee2
-X-GitHub-Login: phile314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7607#issuecomment-98728343
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index f65e43c9b51e..b0c628b9763a 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -349,6 +349,7 @@ self: super: {
-   conduit-connection = dontCheck super.conduit-connection;
-   craftwerk = dontCheck super.craftwerk;
-   damnpacket = dontCheck super.damnpacket;              # http://hydra.cryp.to/build/496923/log
-+  data-hash = dontCheck super.data-hash;
-   Deadpan-DDP = dontCheck super.Deadpan-DDP;            # http://hydra.cryp.to/build/496418/log/raw
-   DigitalOcean = dontCheck super.DigitalOcean;
-   directory-layout = dontCheck super.directory-layout;
+Or y'all know, don't do cool multi-page at all. Just normal multi-page?
