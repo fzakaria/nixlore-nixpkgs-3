@@ -1,15 +1,15 @@
-From: "seagreen" <seagreen@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Slim uses "Session: xterm" instead of "Session: none + xmonad"
-Date: Fri, 01 May 2015 23:37:32 +0000
-Message-ID: <4300.c98261428@nixpkgs.nixlore.dev>
-In-Reply-To: <4300@nixpkgs.nixlore.dev>
-References: <4300@nixpkgs.nixlore.dev>
+Subject: Re: Document release process for NixOS
+Date: Mon, 04 May 2015 10:34:32 +0000
+Message-ID: <4442.c98672173@nixpkgs.nixlore.dev>
+In-Reply-To: <4442@nixpkgs.nixlore.dev>
+References: <4442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4300#issuecomment-98261428
-X-GitHub-Login: seagreen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4442#issuecomment-98672173
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NoxDeleo: Thanks:)
+We also need to document the release schedule for each release.
