@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: support hdevtools in haskellng infrastructure
-Date: Mon, 04 May 2015 16:48:26 +0000
-Message-ID: <7695.c98776407@nixpkgs.nixlore.dev>
-In-Reply-To: <7695@nixpkgs.nixlore.dev>
-References: <7695@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] update/fix distrho
+Date: Mon, 04 May 2015 17:10:58 +0000
+Message-ID: <7697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7695#issuecomment-98776407
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7697
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does your shell environment have valid settings for `NIX_GHCPKG`, `NIX_GHC_LIBDIR`, and `NIX_GHC`?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7697
+base-commit: 655eed7a9309d909914d32867cecf6bada1dc3db
