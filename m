@@ -1,22 +1,23 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "MarcWeber" <MarcWeber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unify the nixos and nixpkgs channel structures?
-Date: Mon, 04 May 2015 07:46:45 +0000
-Message-ID: <7659.c98613861@nixpkgs.nixlore.dev>
-In-Reply-To: <7659@nixpkgs.nixlore.dev>
-References: <7659@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fix wavpack .pc file
+Date: Mon, 04 May 2015 08:12:04 +0000
+Message-ID: <7684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7659#issuecomment-98613861
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7684
+X-GitHub-Login: MarcWeber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can do `nix-env -iA nixpkgs.pkgs.foo` (I just tried). And the first `nixpkgs` bit comes only from the name **you** give locally to the channel. On one machine, for example, I have `p` instead:
+The .pc file is missing declaration of exec_prefix causing other packages to
+fail such as gst-plugins-good beacuse pkg-config stops processing
+remaining .pc files
 
-```
-$ nix-channel --list
-p http://nixos.org/channels/nixpkgs-unstable
-```
+I notified david at wavpack com
 
-There's a difference independent of this issue: different jobs must succeed in order for a channel to be updated by Hydra.
+enableParallelBuilding = true; also happens to work
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7684
+base-commit: 65775f9a0e2064c1eabd94e0c69694533fbab80b
