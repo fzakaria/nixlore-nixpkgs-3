@@ -1,23 +1,17 @@
 From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [HaskellNG] Document HaskellNG
-Date: Mon, 04 May 2015 12:53:25 +0000
-Message-ID: <7688@nixpkgs.nixlore.dev>
+Subject: Re: NixOS manual on one page, please
+Date: Mon, 04 May 2015 12:58:51 +0000
+Message-ID: <7607.c98699330@nixpkgs.nixlore.dev>
+In-Reply-To: <7607@nixpkgs.nixlore.dev>
+References: <7607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7607#issuecomment-98699330
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is basically no documentation about haskell-ng at the moment.
+I approve of this. Since there is no working search, I relied on browser-search too.
 
-What is needed:
-1. In-code reasoning about how it works internally (I don’t know how much there is)
-2. API- and Function Documentation (where should that go? btw. there should be a nixdocs (read: haddock for nix) soon)
-3. Tutorials
-   - on the wiki
-   - in the language section of the nixpkgs manual
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/7688
+@devhell Nonetheless, it would be advisable to have fulltext or even index-based search over all docuementation (nixos, nix, nixpkgs). Though I’m not sure a JS-based solution is a sensible solution. Though for it to be available offline (read: decentral) is mandatory imho.
