@@ -1,15 +1,15 @@
-From: "PierreR" <PierreR@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package IDs on http://hydra.cryp.to don't seem to match those from nixos.org
-Date: Mon, 04 May 2015 14:40:58 +0000
-Message-ID: <7679.c98735268@nixpkgs.nixlore.dev>
-In-Reply-To: <7679@nixpkgs.nixlore.dev>
-References: <7679@nixpkgs.nixlore.dev>
+Subject: Re: NixOS manual on one page, please
+Date: Mon, 04 May 2015 14:45:27 +0000
+Message-ID: <7607.c98736734@nixpkgs.nixlore.dev>
+In-Reply-To: <7607@nixpkgs.nixlore.dev>
+References: <7607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7679#issuecomment-98735268
-X-GitHub-Login: PierreR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7607#issuecomment-98736734
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It works now ;-)
+@lethalman @devhell Guys, I'm not stopping anyone, how you want to make use of my suggestions is up to you.
