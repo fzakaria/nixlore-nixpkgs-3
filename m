@@ -1,15 +1,15 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-data-hash: disable broken test suite
-Date: Mon, 04 May 2015 16:09:04 +0000
-Message-ID: <7693.merged.1430755744@nixpkgs.nixlore.dev>
-In-Reply-To: <7693@nixpkgs.nixlore.dev>
-References: <7693@nixpkgs.nixlore.dev>
+Subject: Re: Package IDs on http://hydra.cryp.to don't seem to match those from nixos.org
+Date: Mon, 04 May 2015 16:11:32 +0000
+Message-ID: <7679.c98769076@nixpkgs.nixlore.dev>
+In-Reply-To: <7679@nixpkgs.nixlore.dev>
+References: <7679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7679#issuecomment-98769076
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9e31617a39b21e88726496c22f84851ba42864b.
+OK. Thank you for reporting this problem!
