@@ -1,15 +1,15 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tornado: fix breakage from a5b17ec
-Date: Mon, 04 May 2015 21:34:52 +0000
-Message-ID: <7683.c98855046@nixpkgs.nixlore.dev>
-In-Reply-To: <7683@nixpkgs.nixlore.dev>
-References: <7683@nixpkgs.nixlore.dev>
+Subject: Re: sudo nix-channel --update fails on recent unstable-channel
+Date: Mon, 04 May 2015 21:43:18 +0000
+Message-ID: <7669.c98856559@nixpkgs.nixlore.dev>
+In-Reply-To: <7669@nixpkgs.nixlore.dev>
+References: <7669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7683#issuecomment-98855046
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7669#issuecomment-98856559
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great, thanks!
+I can confirm clearing `/nix/var/nix/channel-cache` works. Can we please document this as news and/or in the manual so people on the current channel release aren't caught by this?
