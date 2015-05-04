@@ -1,8 +1,8 @@
 From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Documenting Nix attributes in source files
-Date: Mon, 04 May 2015 13:28:18 +0000
-Message-ID: <7692.closed.1430746098@nixpkgs.nixlore.dev>
+Date: Mon, 04 May 2015 13:28:42 +0000
+Message-ID: <7692.reopened.1430746122@nixpkgs.nixlore.dev>
 In-Reply-To: <7692@nixpkgs.nixlore.dev>
 References: <7692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
