@@ -1,21 +1,15 @@
-From: "shen390s" <shen390s@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Incorrect example in builtinsreadDir path in Nix Package Manager Guide (Version 1.9pre4103_1f795f9)
-Date: Mon, 04 May 2015 13:01:19 +0000
-Message-ID: <7690@nixpkgs.nixlore.dev>
+Subject: Re: NixOS manual on one page, please
+Date: Mon, 04 May 2015 13:04:10 +0000
+Message-ID: <7607.c98700132@nixpkgs.nixlore.dev>
+In-Reply-To: <7607@nixpkgs.nixlore.dev>
+References: <7607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7690
-X-GitHub-Login: shen390s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7607#issuecomment-98700132
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-builtins.readDirpath Returnthecontentsofthedirectorypathasasetmappingdirectoryentriestothecorresponding file type. For instance, if directory A contains a regular file B and another directory C, then builtins.readDir ./A will return the set
-{ A = "regular"; B = "directory"; }
-The possible values for the file type are "regular", "directory", "symlink" and "unknown".
-
-The result should be:
-{ B = "regular"; C = "directory"; }
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/7690
+@Profpatsch why isn't a js solution sensible? Versions are git rev based, which would identify their index, and it would therefore be simple to search nixos/nix/nixpkgs/nixops pages.
