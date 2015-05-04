@@ -1,15 +1,24 @@
-From: "codyopel" <codyopel@users.noreply.github.com>
+From: "dmalikov" <dmalikov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: X won't start with Nvidia or Nouveau drivers on GTX 860M
-Date: Mon, 04 May 2015 19:08:30 +0000
-Message-ID: <7696.c98818541@nixpkgs.nixlore.dev>
-In-Reply-To: <7696@nixpkgs.nixlore.dev>
-References: <7696@nixpkgs.nixlore.dev>
+Subject: Re: support hdevtools in haskellng infrastructure
+Date: Mon, 04 May 2015 19:23:06 +0000
+Message-ID: <7695.c98824198@nixpkgs.nixlore.dev>
+In-Reply-To: <7695@nixpkgs.nixlore.dev>
+References: <7695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7696#issuecomment-98818541
-X-GitHub-Login: codyopel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7695#issuecomment-98824198
+X-GitHub-Login: dmalikov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If it fails again can you provide a snippet of the X.0.log, if it updated to the unstable channel it should have 346.xx instead of 340.xx, in the paths in the log, e.g. `Loading /nix/store/3536xcs59rhrdkj6h286y9pxngv1xnf2-nvidia-x11-340.65-3.14.34/...`
+I'm not quite sure what is valid in this case, but here they are (inside development environment):
+
+```
+>> echo $NIX_GHCPKG
+/nix/store/cfyb8l2qy8wzrv3kah02qgdjy6wir7b7-ghc-7.10.1/bin/ghc-pkg
+>> echo $NIX_GHC_LIBDIR
+/nix/store/cfyb8l2qy8wzrv3kah02qgdjy6wir7b7-ghc-7.10.1/lib/ghc-7.10.1
+>> echo $NIX_GHC
+/nix/store/cfyb8l2qy8wzrv3kah02qgdjy6wir7b7-ghc-7.10.1/bin/ghc
+```
