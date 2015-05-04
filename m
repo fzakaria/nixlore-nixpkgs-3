@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "jgeerds" <jgeerds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbus: Build on Darwin (Regression fix)
-Date: Mon, 04 May 2015 21:14:59 +0000
-Message-ID: <7694.merged.1430774099@nixpkgs.nixlore.dev>
-In-Reply-To: <7694@nixpkgs.nixlore.dev>
-References: <7694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Update cups to 2.0.2
+Date: Mon, 04 May 2015 21:15:19 +0000
+Message-ID: <7654.c98851518@nixpkgs.nixlore.dev>
+In-Reply-To: <7654@nixpkgs.nixlore.dev>
+References: <7654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7694
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7654#issuecomment-98851518
+X-GitHub-Login: jgeerds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0095c4e3765258fe34d58c42ae6b671b92b2d1e1.
+I've rebased the PR against our current nixos-unstable release and added the `defaultShared`, `browsing` and `webInterface` configuration options.
