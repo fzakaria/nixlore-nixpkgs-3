@@ -1,15 +1,23 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Sane default configuration for sabnzbd module
-Date: Mon, 04 May 2015 12:20:14 +0000
-Message-ID: <7680.c98690997@nixpkgs.nixlore.dev>
-In-Reply-To: <7680@nixpkgs.nixlore.dev>
-References: <7680@nixpkgs.nixlore.dev>
+Subject: [HaskellNG] Document HaskellNG
+Date: Mon, 04 May 2015 12:53:25 +0000
+Message-ID: <7688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7680#issuecomment-98690997
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7688
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A minor nitpick is that you could also add a default group
+There is basically no documentation about haskell-ng at the moment.
+
+What is needed:
+1. In-code reasoning about how it works internally (I don’t know how much there is)
+2. API- and Function Documentation (where should that go? btw. there should be a nixdocs (read: haddock for nix) soon)
+3. Tutorials
+   - on the wiki
+   - in the language section of the nixpkgs manual
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/7688
