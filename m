@@ -1,17 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sudo nix-channel --update fails on recent unstable-channel
-Date: Tue, 05 May 2015 04:31:06 +0000
-Message-ID: <7669.c98944873@nixpkgs.nixlore.dev>
-In-Reply-To: <7669@nixpkgs.nixlore.dev>
-References: <7669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] patch-headers: Add fixup hook
+Date: Tue, 05 May 2015 07:35:41 +0000
+Message-ID: <7681.c98983051@nixpkgs.nixlore.dev>
+In-Reply-To: <7681@nixpkgs.nixlore.dev>
+References: <7681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7669#issuecomment-98944873
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7681#issuecomment-98983051
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, clearing the channel cache is a workaround that would have to be done each time `nix-channel --update` is run.
-
-The actual root cause of the bug is in my comment above: https://github.com/NixOS/nixpkgs/issues/7669#issuecomment-98805298.
+I think at this point someone should spin up a hydra jobset with a minimal set of packages in order to validate the behavior is as expected. I'd like to cut this over to staging as soon as possible.
