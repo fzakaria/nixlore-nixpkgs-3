@@ -1,21 +1,19 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] WIP: splitting packages into multiple outputs
-Date: Tue, 05 May 2015 10:17:52 +0000
-Message-ID: <7701.c99020014@nixpkgs.nixlore.dev>
-In-Reply-To: <7701@nixpkgs.nixlore.dev>
-References: <7701@nixpkgs.nixlore.dev>
+Subject: Re: Documenting Nix attributes in source files
+Date: Tue, 05 May 2015 10:38:33 +0000
+Message-ID: <7692.c99029218@nixpkgs.nixlore.dev>
+In-Reply-To: <7692@nixpkgs.nixlore.dev>
+References: <7692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701#issuecomment-99020014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7692#issuecomment-99029218
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I hope the key to making NixOS boot is in understanding these messages:
+I personally think it would be a nice to have a generated reference for nixpkgs functions. In many places there is already a good description before the function, only it's often not very easy to find out where a function is defined.
 
-```
-systemd[722]: Failed at step CHDIR spawning /nix/store/i1k1qs79ib9674mgdh9vw6xjbzxlhyb5-coreutils-8.23/bin/rm: No such file or directory
-```
+I feel people will be much more inclined to keep **short** comments up to date than to meddle with docs in external files. Functional programming style is much about creating many small composable functions, and we can't expect everyone to know all of them by heart. (Example: I find haddock+hayoo a very useful reference whenever doing something in haskell.)
 
-I don't understand that &ndash; the executable does exist on that path, and that path `pkgs.coreutils` is (still) in the default list of packages to be visible by systemd services. Moreover, only `pkgs.coreutils.info` output was added in this branch, as the rest are just the executables and locales (and man pages, but we typically want them and they are relatively small).
+It shouldn't be too hard to take an existing tool (e.g. doxygen) and add some basic support for *.nix files, maybe even using parser spec files from nix.
