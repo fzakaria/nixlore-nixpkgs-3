@@ -1,45 +1,38 @@
 From: "Matthew O'Gorman" <mog@rldn.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] inspectrum: 20160103 -> 20160403
-Date: Tue, 05 May 2015 10:09:18 +0000
-Message-ID: <7701.patch.ea4fb2c88751@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] platformio: 2.8.3 -> 2.8.6
+Date: Tue, 05 May 2015 10:09:19 +0000
+Message-ID: <7701.patch.64205427ce0d@nixpkgs.nixlore.dev>
 In-Reply-To: <7701@nixpkgs.nixlore.dev>
 References: <7701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701/commits/ea4fb2c887516552419fa431c988951eed21199a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701/commits/64205427ce0dabd7c81db17fec3462d9fa0a5137
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/inspectrum/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/inspectrum/default.nix b/pkgs/applications/misc/inspectrum/default.nix
-index 1736581a30f1..536582e4ee71 100644
---- a/pkgs/applications/misc/inspectrum/default.nix
-+++ b/pkgs/applications/misc/inspectrum/default.nix
-@@ -1,17 +1,17 @@
--{ stdenv, fetchFromGitHub, pkgconfig, cmake, fftwFloat, qt5 }:
-+{ stdenv, fetchFromGitHub, pkgconfig, cmake, boost, fftwFloat, qt5, gnuradio }:
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f55d60a21ba5..0e854f0b459d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15595,13 +15595,13 @@ in modules // {
  
- stdenv.mkDerivation rec {
-   name = "inspectrum-${version}";
--  version = "20160103";
-+  version = "20160403";
+   platformio =  buildPythonPackage rec {
+     name = "platformio-${version}";
+-    version="2.8.3";
++    version="2.8.6";
  
-   src = fetchFromGitHub {
-     owner = "miek";
-     repo = "inspectrum";
--    rev = "a60d711b46130d37b7c05074285558cd67a28820";
--    sha256 = "1q7izpyi7c9qszygiaq0zs3swihxlss3n52q7wx2jq97hdi2hmzy";
-+    rev = "27381dbb30f59267a429c04d17d792d3953a6b99";
-+    sha256 = "0y4j62khq6fcv2qqlqi0kn2ix821m5gcqzg72nhc2zzfb3cdm9nm";
-   };
+     disabled = isPy3k || isPyPy;
  
--  buildInputs = [ pkgconfig cmake qt5.qtbase fftwFloat ];
-+  buildInputs = [ pkgconfig cmake qt5.qtbase fftwFloat boost gnuradio ];
-   
-   meta = with stdenv.lib; {
-     description = "Tool for analysing captured signals from sdr receivers";
+     src = pkgs.fetchurl {
+       url = "https://pypi.python.org/packages/source/p/platformio/platformio-${version}.tar.gz";
+-      sha256 = "1lz5f7xc53bk8ri4806xfpisvhyqdxdniwk0ywifinnhzx47jgp7";
++      sha256 = "1l8jcwf8flmx8xcsvly2my8al8nzjr67h3mg5c9wvdr7a42q7dil";
+      };
+ 
+      propagatedBuildInputs = with self; [ click_5 requests2 bottle pyserial lockfile colorama];
