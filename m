@@ -1,15 +1,15 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "Havvy" <Havvy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] broadcom-sta: fixes for kernel version >= 3.18
-Date: Tue, 05 May 2015 19:41:26 +0000
-Message-ID: <7710.c99199798@nixpkgs.nixlore.dev>
-In-Reply-To: <7710@nixpkgs.nixlore.dev>
-References: <7710@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Doc dontDisableStatic variable to configure stage
+Date: Tue, 05 May 2015 19:46:45 +0000
+Message-ID: <7711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7710#issuecomment-99199798
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7711
+X-GitHub-Login: Havvy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I plan to merge this shortly, if there are no objections.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7711
+base-commit: 4a9df12721ab354a61f39f93e99c59e7ca2fc3ee
