@@ -1,63 +1,37 @@
-From: "AndersonTorres" <torres.anderson.85@gmail.com>
+From: "Damien Cassou" <damien@cassou.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] Eterm: init at 0.9.6
-Date: Tue, 05 May 2015 10:09:26 +0000
-Message-ID: <7701.patch.bd7ce5ac7f34@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] pharo-spur: 2016.02.15 -> 2016.04.04
+Date: Tue, 05 May 2015 10:09:27 +0000
+Message-ID: <7701.patch.e1ab998776a5@nixpkgs.nixlore.dev>
 In-Reply-To: <7701@nixpkgs.nixlore.dev>
 References: <7701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701/commits/bd7ce5ac7f34c4230762903e414a990f212f2d59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701/commits/e1ab998776a5b9bf20a7abf8b996d70d190f9cae
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/eterm/default.nix | 24 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/applications/misc/eterm/default.nix
+ pkgs/development/pharo/vm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/eterm/default.nix b/pkgs/applications/misc/eterm/default.nix
-new file mode 100644
-index 000000000000..b622cf46cc82
---- /dev/null
-+++ b/pkgs/applications/misc/eterm/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, fetchurl
-+, libX11, libXext, libXaw
-+, pkgconfig, imlib2, libast }:
-+
-+stdenv.mkDerivation rec {
-+  name = "eterm-${version}";
-+  version = "0.9.6";
-+  srcName = "Eterm-${version}";
-+
-+  src = fetchurl {
-+    url = "http://www.eterm.org/download/${srcName}.tar.gz";
-+    sha256 = "0g71szjklkiczxwzbjjfm59y6v9w4hp8mg7cy99z1g7qcjm0gfbj";
-+  };
-+
-+  buildInputs = [ libX11 libXext libXaw pkgconfig imlib2 ];
-+  propagatedBuildInputs = [ libast ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Terminal emulator";
-+    homepage = "http://www.eterm.org";
-+    license = licenses.bsd2;
-+    maintainers = [ maintainers.AndersonTorres ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6d65344de93e..40984e5ea022 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12210,6 +12210,8 @@ in
- 
-   esniper = callPackage ../applications/networking/esniper { };
- 
-+  eterm = callPackage ../applications/misc/eterm { };
-+
-   etherape = callPackage ../applications/networking/sniffers/etherape {
-     inherit (gnome) gnomedocutils libgnome libglade libgnomeui scrollkeeper;
+diff --git a/pkgs/development/pharo/vm/default.nix b/pkgs/development/pharo/vm/default.nix
+index 0628e8545e73..9e6ae40b67d5 100644
+--- a/pkgs/development/pharo/vm/default.nix
++++ b/pkgs/development/pharo/vm/default.nix
+@@ -16,12 +16,12 @@ rec {
    };
+ 
+   pharo-spur = pharo-vm-build rec {
+-    version = "2016.02.15";
++    version = "2016.04.04";
+     name = "pharo-vm-spur-i386-${version}";
+     binary-basename = "pharo-spur-vm";
+     src = fetchurl {
+       url = "${base-url}/pharo-vm-spur-${version}.tar.bz2";
+-      sha256 = "1lyz6wkxg9cmhgbg32a27kyj1syvk3p3015ga83z98353xlz91rx";
++      sha256 = "1kmf782vdk9xbzi2yn1vpzksv8m04ry8n2ih16jhcihibxzcmz23";
+     };
+   };
+ }
