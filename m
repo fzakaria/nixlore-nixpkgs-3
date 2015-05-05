@@ -1,30 +1,30 @@
-From: "twhitehead" <twhitehead@users.noreply.github.com>
+From: "shen390s" <shen390s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: less-475 upstream sha256 change
-Date: Tue, 05 May 2015 15:23:25 +0000
-Message-ID: <7706@nixpkgs.nixlore.dev>
+Subject: Re: X won't start with Nvidia or Nouveau drivers on GTX 860M
+Date: Tue, 05 May 2015 15:30:15 +0000
+Message-ID: <7696.c99116280@nixpkgs.nixlore.dev>
+In-Reply-To: <7696@nixpkgs.nixlore.dev>
+References: <7696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7706
-X-GitHub-Login: twhitehead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7696#issuecomment-99116280
+X-GitHub-Login: shen390s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm getting a
+It seems that server can not find the correct monitor device:
+[     4.099](**) |   |-->Device "Device-nvidia[0]"
+[     4.099](==) No monitor specified for screen "Screen-nvidia[0]".
+    Using a default monitor configuration.
+[     4.099](**) Option "AllowMouseOpenFail" "on"
 
-> should have sha256 hash ‘1w7d10h6hzgz5zww8g4aja2fbl7xwx30vd07hcg1fcy7hm8yc1q2’, instead has ‘16703m6g5l97af3jwpypgac7gpmh3yjkdpqygf5a2scfip0hxm2g’
+....
 
-for the upstream "http://www.greenwoodsoftware.com/less/less-475.tar.gz".
+[     4.111](EE) No devices detected.
+[     4.111](EE) 
+Fatal server error:
+[     4.111](EE) no screens found(EE) 
+[     4.111](EE) 
+Please consult the The X.Org Foundation support 
 
-This agrees with what I see if I manually download the file
-
-```
-$ wget -d http://www.greenwoodsoftware.com/less/less-475.tar.gz
-$ nix-hash --flat --type sha256 --base32 less-475.tar.gz
-16703m6g5l97af3jwpypgac7gpmh3yjkdpqygf5a2scfip0hxm2g
-```
-
-Not sure what has changed as I don't have the original.  Maybe 475 isn't a stable release point as it isn't actually listed on their [download page](http://www.greenwoodsoftware.com/less/download.html) (the last one listed is 471)?  I guess they could also have got hacked...?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/7706
+you may need to add monitor specification in your screen section and add a monitor section. You may also need to specify your monitor parameters.
