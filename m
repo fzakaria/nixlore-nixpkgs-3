@@ -1,15 +1,61 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] Merge pull request #14485 from mogorman/sopel-6.3.1
-Date: Tue, 05 May 2015 10:09:24 +0000
-Message-ID: <7701.patch.8eaa5fb824c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] libast: init at 0.7
+Date: Tue, 05 May 2015 10:09:25 +0000
+Message-ID: <7701.patch.3e9b101522c1@nixpkgs.nixlore.dev>
 In-Reply-To: <7701@nixpkgs.nixlore.dev>
 References: <7701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701/commits/8eaa5fb824c8d86261800a28e664e326620aa90b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701/commits/3e9b101522c164dd7c5fa4a17a21d6d834b7cf25
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 8eaa5fb824c8d86261800a28e664e326620aa90b is a merge and has no patch of its own.]
+---
+ pkgs/development/libraries/libast/default.nix | 22 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/development/libraries/libast/default.nix
+
+diff --git a/pkgs/development/libraries/libast/default.nix b/pkgs/development/libraries/libast/default.nix
+new file mode 100644
+index 000000000000..d392f9a38e1d
+--- /dev/null
++++ b/pkgs/development/libraries/libast/default.nix
+@@ -0,0 +1,22 @@
++{ stdenv, fetchurl
++, pkgconfig }:
++
++stdenv.mkDerivation rec {
++  name = "libast-${version}";
++  version = "0.7";
++  
++  src = fetchurl {
++    url = "http://www.eterm.org/download/${name}.tar.gz";
++    sha256 = "1w7bs46r4lykfd83kc3bg9i1rxzzlb4ydk23ikf8mx8avz05q1aj";
++  };
++
++  buildInputs = [ pkgconfig ];
++
++  meta = with stdenv.lib; {
++    description = "Library of Assorted Spiffy Things";
++    homepage = "http://www.eterm.org";
++    license = licenses.bsd2;
++    maintainers = [ maintainers.AndersonTorres ];
++  };
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 58cb5d5af746..6d65344de93e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7259,6 +7259,8 @@ in
+ 
+   libass = callPackage ../development/libraries/libass { };
+ 
++  libast = callPackage ../development/libraries/libast { };
++
+   libassuan = callPackage ../development/libraries/libassuan { };
+ 
+   libasyncns = callPackage ../development/libraries/libasyncns { };
