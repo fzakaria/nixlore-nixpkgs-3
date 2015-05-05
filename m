@@ -1,15 +1,19 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "codyopel" <codyopel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openvpn service waits a long time and fails
-Date: Tue, 05 May 2015 14:16:00 +0000
-Message-ID: <7703.c99091642@nixpkgs.nixlore.dev>
-In-Reply-To: <7703@nixpkgs.nixlore.dev>
-References: <7703@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libva-intel-driver: refactor
+Date: Tue, 05 May 2015 14:17:45 +0000
+Message-ID: <7704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7703#issuecomment-99091642
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7704
+X-GitHub-Login: codyopel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra also how does it work on boot for an headless server? That's going to fail, it can't start automatically. Why does one need to provide that password I don't even know what password is it?
+Cleanup patching shebangs
+Add `nativeBuildInputs`
+Explicitly enable flags (don't rely on auto detection unless necessary)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7704
+base-commit: 63286c7d799e1883a36a588524f0134ef6aa99b8
