@@ -1,15 +1,15 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clamav: CVE-2015-2170 CVE-2015-2221 CVE-2015-2222 CVE-2015-2305 CVE-2015...
-Date: Tue, 05 May 2015 13:02:41 +0000
-Message-ID: <7666.c99072615@nixpkgs.nixlore.dev>
-In-Reply-To: <7666@nixpkgs.nixlore.dev>
-References: <7666@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Pharo launcher 0.2.4 -> 0.2.7
+Date: Tue, 05 May 2015 13:17:37 +0000
+Message-ID: <7702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7666#issuecomment-99072615
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7702
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @Phreedom
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7702
+base-commit: 232222536e3137c2ddf5850c2d92daca453aca02
