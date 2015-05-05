@@ -1,50 +1,49 @@
 From: "Tim Steinbach" <tim.steinbach@exinda.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] rsyslog: 8.14.0 -> 8.17.0
-Date: Tue, 05 May 2015 10:08:24 +0000
-Message-ID: <7701.patch.158558e09170@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] README: 15.09 -> 16.03
+Date: Tue, 05 May 2015 10:08:25 +0000
+Message-ID: <7701.patch.bb125c7936c7@nixpkgs.nixlore.dev>
 In-Reply-To: <7701@nixpkgs.nixlore.dev>
 References: <7701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701/commits/158558e09170d66fd05b0615a310d5d5ac94028f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701/commits/bb125c7936c76cf3a3525bf8c99aee3a0cb0849f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/rsyslog/default.nix | 8 ++++----
+ README.md | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/system/rsyslog/default.nix b/pkgs/tools/system/rsyslog/default.nix
-index 5d3dbd861aa1..2f38c9b374af 100644
---- a/pkgs/tools/system/rsyslog/default.nix
-+++ b/pkgs/tools/system/rsyslog/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgconfig, autoreconfHook, libestr, json_c, zlib, pythonPackages
-+{ stdenv, fetchurl, pkgconfig, autoreconfHook, libestr, json_c, zlib, pythonPackages, fastJson
- , libkrb5 ? null, systemd ? null, jemalloc ? null, libmysql ? null, postgresql ? null
- , libdbi ? null, net_snmp ? null, libuuid ? null, curl ? null, gnutls ? null
- , libgcrypt ? null, liblognorm ? null, openssl ? null, librelp ? null, libksi ? null
-@@ -11,18 +11,18 @@ let
-   mkFlag = cond: name: if cond then "--enable-${name}" else "--disable-${name}";
- in
- stdenv.mkDerivation rec {
--  name = "rsyslog-8.14.0";
-+  name = "rsyslog-8.17.0";
+diff --git a/README.md b/README.md
+index 9bd2e9b95c9f..c3187f204624 100644
+--- a/README.md
++++ b/README.md
+@@ -14,12 +14,12 @@ build daemon as so-called channels. To get channel information via git, add
+ ```
  
-   src = fetchurl {
-     url = "http://www.rsyslog.com/files/download/rsyslog/${name}.tar.gz";
--    sha256 = "1hp7ga543m6vhijcnjb4z8v26ddjgypk1lh6km1cvxc45cfmnfs4";
-+    sha256 = "1fazpbllr3wk8aw41zk7b6iirds4h8j3im080nf8my2cjssij7pc";
-   };
+ For stability and maximum binary package support, it is recommended to maintain
+-custom changes on top of one of the channels, e.g. `nixos-15.09` for the latest
++custom changes on top of one of the channels, e.g. `nixos-16.03` for the latest
+ release and `nixos-unstable` for the latest successful build of master:
  
-   #patches = [ ./fix-gnutls-detection.patch ];
+ ```
+ % git remote update channels
+-% git rebase channels/nixos-15.09
++% git rebase channels/nixos-16.03
+ ```
  
-   nativeBuildInputs = [ pkgconfig autoreconfHook ];
-   buildInputs = [
--    libestr json_c zlib pythonPackages.docutils libkrb5 jemalloc libmysql
-+    fastJson libestr json_c zlib pythonPackages.docutils libkrb5 jemalloc libmysql
-     postgresql libdbi net_snmp libuuid curl gnutls libgcrypt liblognorm openssl
-     librelp libgt libksi liblogging libnet hadoop rdkafka libmongo-client czmq
-     rabbitmq-c hiredis
+ For pull-requests, please rebase onto nixpkgs `master`.
+@@ -33,9 +33,9 @@ For pull-requests, please rebase onto nixpkgs `master`.
+ * [Manual (NixOS)](https://nixos.org/nixos/manual/)
+ * [Nix Wiki](https://nixos.org/wiki/)
+ * [Continuous package builds for unstable/master](https://hydra.nixos.org/jobset/nixos/trunk-combined)
+-* [Continuous package builds for 15.09 release](https://hydra.nixos.org/jobset/nixos/release-15.09)
++* [Continuous package builds for 16.03 release](https://hydra.nixos.org/jobset/nixos/release-16.03)
+ * [Tests for unstable/master](https://hydra.nixos.org/job/nixos/trunk-combined/tested#tabs-constituents)
+-* [Tests for 15.09 release](https://hydra.nixos.org/job/nixos/release-15.09/tested#tabs-constituents)
++* [Tests for 16.03 release](https://hydra.nixos.org/job/nixos/release-16.03/tested#tabs-constituents)
+ 
+ Communication:
+ 
