@@ -1,15 +1,15 @@
-From: "vr2262" <vr2262@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: X won't start with Nvidia or Nouveau drivers on GTX 860M
-Date: Tue, 05 May 2015 21:30:30 +0000
-Message-ID: <7696.c99228955@nixpkgs.nixlore.dev>
-In-Reply-To: <7696@nixpkgs.nixlore.dev>
-References: <7696@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] add ir.lv2, a convolution plugin.
+Date: Tue, 05 May 2015 21:44:41 +0000
+Message-ID: <7715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7696#issuecomment-99228955
-X-GitHub-Login: vr2262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7715
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, for what it's worth, I changed to `services.xserver.videoDrivers = [ "nouveau" ];` and encountered the same error: `(EE) No devices detected.` ... `(EE) no screens found`.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7715
+base-commit: 7976c9fffa6731955d9789b1151b062e70442e05
