@@ -1,362 +1,71 @@
-From: "Nicolas Petton" <nicolas@petton.fr>
+From: "Tim Steinbach" <tim.steinbach@exinda.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] Sort node packages in node-packages.json alphabetically
-Date: Tue, 05 May 2015 10:08:55 +0000
-Message-ID: <7701.patch.00cc0cab13ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] liquibase: init at 3.4.2
+Date: Tue, 05 May 2015 10:08:56 +0000
+Message-ID: <7701.patch.54d93ab15a46@nixpkgs.nixlore.dev>
 In-Reply-To: <7701@nixpkgs.nixlore.dev>
 References: <7701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701/commits/00cc0cab13abe2e66da3b3f172fc4bc2b0c5f4c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701/commits/54d93ab15a46dd82aa8aa5ca7ec3e37088ba63d9
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/node-packages.json | 304 +++++++++++++++---------------
- 1 file changed, 152 insertions(+), 152 deletions(-)
+ .../tools/database/liquibase/default.nix      | 32 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/tools/database/liquibase/default.nix
 
-diff --git a/pkgs/top-level/node-packages.json b/pkgs/top-level/node-packages.json
-index 55637a06d059..1b05c05c5633 100644
---- a/pkgs/top-level/node-packages.json
-+++ b/pkgs/top-level/node-packages.json
-@@ -1,187 +1,187 @@
- [
-   "async"
-+, "almond"
-+, "amdefine"
-+, "ansi-remover"
- , "assert"
--, "mocha"
--, "jayschema"
--, "underscore"
--, "extend"
--, "express"
--, "express-form"
--, "s3http"
- , "aws-sdk"
--, "nijs"
--, "amdefine"
--, "smartdc"
--, "optparse"
--, "jsontool"
--, { "swig": "0.14.x" }
--, "coffee-script"
--, "escape-html"
--, "buffertools"
--, "wu"
--, "source-map"
--, "knox"
--, "node-expat"
--, "optimist"
--, "temp"
--, "faye-websocket"
--, "node-uuid"
--, "sockjs"
- , "backbone"
--, "browserchannel"
--, "node-gyp"
--, "semver"
--, { "npm2nix": "git://github.com/NixOS/npm2nix.git#5.12.0" }
--, "ansi-remover"
--, "mkdirp"
--, "jshint"
--, "eslint"
- , "bcrypt"
--, "nconf"
--, "winston"
--, "jade"
--, "view-helpers"
--, "redis"
--, { "mongoose": "3.6.x" }
--, "mongoose-schema-extend"
--, "connect-mongo"
-+, "bip-pod-alchemy"
-+, "bip-pod-chain"
-+, "bip-pod-circonus"
-+, "bip-pod-coindesk"
-+, "bip-pod-craigslist"
-+, "bip-pod-crypto"
-+, "bip-pod-dropbox"
-+, "bip-pod-embedly"
-+, "bip-pod-evernote"
-+, "bip-pod-facebook"
-+, "bip-pod-flickr"
-+, "bip-pod-github"
-+, "bip-pod-github"
-+, "bip-pod-github"
-+, "bip-pod-gmail"
-+, "bip-pod-google"
-+, "bip-pod-google-drive"
-+, "bip-pod-imgur"
-+, "bip-pod-instagram"
-+, "bip-pod-kato"
-+, "bip-pod-keenio"
-+, "bip-pod-mailchimp"
-+, "bip-pod-mailgun"
-+, "bip-pod-mixcloud"
-+, "bip-pod-mongodb"
-+, "bip-pod-numerous"
-+, "bip-pod-pushbullet"
-+, "bip-pod-pusher"
-+, "bip-pod-soundcloud"
-+, "bip-pod-statuscake"
-+, "bip-pod-todoist"
-+, "bip-pod-trello"
-+, "bip-pod-trello"
-+, "bip-pod-twilio"
-+, "bip-pod-twitter"
-+, "bip-pod-witai"
-+, "bip-pod-wordpress"
-+, "bip-pod-zoho"
-+, "bipio"
-+, "bower"
-+, "bower2nix"
-+, "browserchannel"
-+, "browserify"
-+, "buffertools"
-+, "castnow"
-+, "chai"
-+, "coffee-script"
- , "connect-flash"
--, "passport"
--, "passport-local"
--, "passport-http"
--, "gzippo"
--, "walk"
-+, "connect-jade-static"
-+, "connect-mongo"
-+, "cordova"
-+, "coveralls"
-+, "deepmerge"
-+, "docker-registry-server"
-+, "escape-html"
-+, "eslint"
-+, "express"
-+, "express-form"
-+, "extend"
-+, "faye-websocket"
-+, "flatiron"
- , "forever"
- , "forever-monitor"
--, "kue"
--, "should"
--, "nodemon"
--, "timezone"
--, "i18next"
--, "stylus"
--, "nib"
--, "npm"
--, "gridfs-stream"
--, "tar"
--, "flatiron"
--, "ironhorse"
- , "fs-walk"
--, "ungit"
--, { "node-uptime": "https://github.com/fzaninotto/uptime/tarball/1c65756575f90f563a752e2a22892ba2981c79b7" }
--, { "guifi-earth": "https://github.com/jmendeth/guifi-earth/tarball/f3ee96835fd4fb0e3e12fadbd2cb782770d64854 " }
-+, "git-run"
-+, "gridfs-stream"
- , "grunt-cli"
--, "grunt-contrib-jshint"
-+, "grunt-contrib-cssmin"
- , "grunt-contrib-eslint"
--, "grunt-contrib-requirejs"
-+, "grunt-contrib-jshint"
- , "grunt-contrib-less"
--, "grunt-contrib-cssmin"
-+, "grunt-contrib-requirejs"
- , "grunt-contrib-uglify"
- , "grunt-karma"
- , "grunt-sed"
- , "gulp"
--, "webpack"
-+, "gzippo"
-+, "hipache"
-+, "i18next"
-+, "ironhorse"
-+, "istanbul"
-+, "jade"
-+, "jayschema"
-+, "jfs"
-+, "js-yaml"
-+, "jshint"
-+, "json"
-+, "jsontool"
- , "karma"
--, "karma-mocha"
-+, "karma-chrome-launcher"
- , "karma-coverage"
-+, "karma-junit-reporter"
-+, "karma-mocha"
- , "karma-requirejs"
- , "karma-sauce-launcher"
--, "karma-chrome-launcher"
--, "karma-junit-reporter"
--, "almond"
-+, "knox"
-+, "kue"
- , "lcov-result-merger"
--, "coveralls"
--, "js-yaml"
--, "node-inspector"
--, "istanbul"
--, "mocha-unfunk-reporter"
--, "chai"
--, "selenium-webdriver"
--, "webdrvr"
--, "connect-jade-static"
--, "plist-native"
--, "x509"
--, "owl-deepcopy"
--, "meat"
--, "hipache"
--, "posix"
--, "node-protobuf"
--, "rethinkdb"
--, "titanium"
--, "deepmerge"
--, "slasp"
--, "react"
--, "pure"
--, "marked"
--, "browserify"
--, "uglify-js"
- , "less"
-+, "ltx"
-+, "marked"
-+, "meat"
-+, "mkdirp"
-+, "mocha"
- , "mocha-phantomjs"
--, "phantomjs"
--, "sinon"
--, "shelljs"
--, "typescript"
--, "git-run"
--, "bower"
--, "bower2nix"
--, "npm-check-updates"
-+, "mocha-unfunk-reporter"
-+, "mongoose-schema-extend"
-+, "nconf"
-+, "nib"
-+, "nijs"
-+, "node-expat"
-+, "node-gyp"
-+, "node-inspector"
-+, "node-protobuf"
-+, "node-red"
- , "node-stringprep"
--, "ltx"
-+, "node-uuid"
- , "node-xmpp"
- , "node-xmpp-client"
- , "node-xmpp-component"
-+, "node-xmpp-joap"
- , "node-xmpp-server"
- , "node-xmpp-serviceadmin"
--, "node-xmpp-joap"
--, "jfs"
--, "cordova"
--, "sloc"
-+, "nodemon"
-+, "npm"
-+, "npm-check-updates"
-+, "optimist"
-+, "optparse"
-+, "owl-deepcopy"
-+, "parsoid"
-+, "passport"
-+, "passport-http"
-+, "passport-local"
- , "peerflix"
- , "peerflix-server"
--, "castnow"
--, "parsoid"
-+, "phantomjs"
-+, "plist-native"
-+, "posix"
-+, "pure"
-+, "react"
- , "react-tools"
--, "json"
--, "bipio"
--, "bip-pod-flickr"
--, "bip-pod-imgur"
--, "bip-pod-github"
--, "bip-pod-twilio"
--, "bip-pod-coindesk"
--, "bip-pod-twitter"
--, "bip-pod-crypto"
--, "bip-pod-embedly"
--, "bip-pod-mailgun"
--, "bip-pod-chain"
--, "bip-pod-trello"
--, "bip-pod-pusher"
--, "bip-pod-keenio"
--, "bip-pod-numerous"
--, "bip-pod-statuscake"
--, "bip-pod-mongodb"
--, "bip-pod-facebook"
--, "bip-pod-trello"
--, "bip-pod-wordpress"
--, "bip-pod-alchemy"
--, "bip-pod-dropbox"
--, "bip-pod-craigslist"
--, "bip-pod-soundcloud"
--, "bip-pod-mixcloud"
--, "bip-pod-instagram"
--, "bip-pod-witai"
--, "bip-pod-zoho"
--, "bip-pod-circonus"
--, "bip-pod-google"
--, "bip-pod-mailchimp"
--, "bip-pod-pushbullet"
--, "bip-pod-todoist"
--, "bip-pod-kato"
--, "bip-pod-evernote"
--, "bip-pod-gmail"
--, "bip-pod-github"
--, "bip-pod-google-drive"
--, "bip-pod-github"
--, "sleep"
--, "node-red"
-+, "redis"
-+, "rethinkdb"
-+, "s3http"
-+, "selenium-webdriver"
-+, "semver"
-+, "shelljs"
-+, "should"
-+, "sinon"
- , "sinopia"
--, "docker-registry-server"
-+, "slasp"
-+, "sleep"
-+, "sloc"
-+, "smartdc"
-+, "sockjs"
-+, "source-map"
-+, "stylus"
-+, "tar"
-+, "temp"
-+, "timezone"
-+, "titanium"
-+, "typescript"
-+, "uglify-js"
-+, "underscore"
-+, "ungit"
-+, "view-helpers"
-+, "walk"
-+, "webdrvr"
-+, "webpack"
-+, "winston"
-+, "wu"
-+, "x509"
-+, { "guifi-earth": "https://github.com/jmendeth/guifi-earth/tarball/f3ee96835fd4fb0e3e12fadbd2cb782770d64854 " }
-+, { "mongoose": "3.6.x" }
-+, { "node-uptime": "https://github.com/fzaninotto/uptime/tarball/1c65756575f90f563a752e2a22892ba2981c79b7" }
-+, { "npm2nix": "git://github.com/NixOS/npm2nix.git#5.12.0" }
-+, { "swig": "0.14.x" }
- ]
+diff --git a/pkgs/development/tools/database/liquibase/default.nix b/pkgs/development/tools/database/liquibase/default.nix
+new file mode 100644
+index 000000000000..7d89555085d7
+--- /dev/null
++++ b/pkgs/development/tools/database/liquibase/default.nix
+@@ -0,0 +1,32 @@
++{ stdenv, fetchurl, jre, makeWrapper }:
++
++stdenv.mkDerivation rec {
++  name = "${pname}-${version}";
++  pname = "liquibase";
++  version = "3.4.2";
++
++  src = fetchurl {
++    url = "https://github.com/liquibase/liquibase/releases/download/${pname}-parent-${version}/${name}-bin.tar.gz";
++    sha256 = "1kvxqjz8jmqpmb1clhp2asxmgfk6ynqjir8fldc321v9a5wnqby5";
++  };
++
++  buildInputs = [ jre makeWrapper ];
++
++  unpackPhase = ''
++    tar xfz ${src}
++  '';
++
++  installPhase = ''
++    mkdir -p $out/{bin,lib,sdk}
++    mv ./* $out/
++    wrapProgram $out/liquibase --prefix PATH ":" ${jre}/bin --set LIQUIBASE_HOME $out;
++    ln -s $out/liquibase $out/bin/liquibase
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Version Control for your database";
++    homepage = "http://www.liquibase.org/";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ nequissimus ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7b336c9f1a87..3891c41048c3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4464,6 +4464,8 @@ in
+ 
+   lessc = callPackage ../development/compilers/lessc { };
+ 
++  liquibase = callPackage ../development/tools/database/liquibase { };
++
+   llvm = llvmPackages.llvm;
+ 
+   llvm_38 = llvmPackages_38.llvm;
