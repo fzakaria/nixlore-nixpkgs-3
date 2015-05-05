@@ -1,97 +1,52 @@
-From: "ldesgoui" <ldesgoui@gmail.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] discord: init at 0.0.1
-Date: Tue, 05 May 2015 10:08:47 +0000
-Message-ID: <7701.patch.f2a88f89c629@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] vmTools: update debian jessie 8.3 -> 8.4
+Date: Tue, 05 May 2015 10:08:48 +0000
+Message-ID: <7701.patch.aa670eb503a2@nixpkgs.nixlore.dev>
 In-Reply-To: <7701@nixpkgs.nixlore.dev>
 References: <7701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701/commits/f2a88f89c62944ccf3560cb55bfb3c3bfc22ad12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701/commits/aa670eb503a24f64b1c6f5f1c532129809dffeae
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Their in-place updates break download hashes...
 ---
- lib/maintainers.nix                           |  1 +
- .../instant-messengers/discord/default.nix    | 48 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 3 files changed, 50 insertions(+)
- create mode 100644 pkgs/applications/networking/instant-messengers/discord/default.nix
+ pkgs/build-support/vm/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index ae97005c6550..d00e84140a8e 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -186,6 +186,7 @@
-   ktosiek = "Tomasz Kontusz <tomasz.kontusz@gmail.com>";
-   lassulus = "Lassulus <lassulus@gmail.com>";
-   layus = "Guillaume Maudoux <layus.on@gmail.com>";
-+  ldesgoui = "Lucas Desgouilles <ldesgoui@gmail.com>";
-   lebastr = "Alexander Lebedev <lebastr@gmail.com>";
-   leenaars = "Michiel Leenaars <ml.software@leenaa.rs>";
-   leonardoce = "Leonardo Cecchi <leonardo.cecchi@gmail.com>";
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-new file mode 100644
-index 000000000000..a072c4a5d767
---- /dev/null
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -0,0 +1,48 @@
-+{ stdenv, fetchurl
-+, alsaLib, atk, cairo, cups, dbus, expat, fontconfig, freetype, gdk_pixbuf
-+, glib, gnome, gtk, libnotify, libX11, libXcomposite, libXcursor, libXdamage
-+, libXext, libXfixes, libXi, libXrandr, libXrender, libXtst, nspr, nss, pango
-+, udev }:
-+
-+let version = "0.0.1"; in
-+
-+stdenv.mkDerivation {
-+
-+    name = "discord-${version}";
-+
-+    src = fetchurl {
-+        url = "https://storage.googleapis.com/discord-developer/test/discord-canary-${version}.tar.gz";
-+        sha256 = "1skmwc84s4xqyc167qrplhy5ah06kwfa3d3rxiwi4c8rc55vdd0g";
-+    };
-+
-+    libPath = stdenv.lib.makeLibraryPath [
-+        stdenv.cc.cc alsaLib atk cairo cups dbus expat fontconfig freetype
-+        gdk_pixbuf glib gnome.GConf gtk libnotify libX11 libXcomposite
-+        libXcursor libXdamage libXext libXfixes libXi libXrandr libXrender
-+        libXtst nspr nss pango udev
-+     ];
-+
-+    installPhase = ''
-+        mkdir -p $out/bin
-+        mv * $out
-+
-+        # Copying how adobe-reader does it,
-+        # see pkgs/applications/misc/adobe-reader/builder.sh
-+        patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
-+                 --set-rpath "$out:$libPath"                                   \
-+                 $out/DiscordCanary
-+
-+        ln -s $out/DiscordCanary $out/bin/
-+
-+        # Putting udev in the path won't work :(
-+        ln -s ${udev}/lib/libudev.so.1 $out
-+        '';
-+
-+    meta = with stdenv.lib; {
-+        description = "All-in-one voice and text chat for gamers that’s free, secure, and works on both your desktop and phone";
-+        homepage = "https://discordapp.com/";
-+        license = licenses.unfree;
-+        maintainers = [ maintainers.ldesgoui ];
-+        platforms = [ "x86_64-linux" ];
-+    };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7b336c9f1a87..2977f1bc07b8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16471,4 +16471,5 @@ in
+diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
+index 56a13d6787a7..774c1b700c69 100644
+--- a/pkgs/build-support/vm/default.nix
++++ b/pkgs/build-support/vm/default.nix
+@@ -1781,22 +1781,22 @@ rec {
+     };
  
-   togglesg-download = callPackage ../tools/misc/togglesg-download { };
+     debian8i386 = {
+-      name = "debian-8.3-jessie-i386";
+-      fullName = "Debian 8.3 Jessie (i386)";
++      name = "debian-8.4-jessie-i386";
++      fullName = "Debian 8.4 Jessie (i386)";
+       packagesList = fetchurl {
+         url = mirror://debian/dists/jessie/main/binary-i386/Packages.xz;
+-        sha256 = "1240d404bd99afbeec042c08fdab049f0b5a984a393cac7c221553ab08f637f5";
++        sha256 = "1j8swc1nzsi20vbcmya2sv0fzcnz7lhwb32lxabgcwm3xlkzlg58";
+       };
+       urlPrefix = mirror://debian;
+       packages = commonDebianPackages;
+     };
  
-+  discord = callPackage ../applications/networking/instant-messengers/discord { };
- }
+     debian8x86_64 = {
+-      name = "debian-8.3-jessie-amd64";
+-      fullName = "Debian 8.3 Jessie (amd64)";
++      name = "debian-8.4-jessie-amd64";
++      fullName = "Debian 8.4 Jessie (amd64)";
+       packagesList = fetchurl {
+         url = mirror://debian/dists/jessie/main/binary-amd64/Packages.xz;
+-        sha256 = "ec937c1b3bbfe4803f0fa43681b19d089eb6b355455ac7caa17ec8e9ff604e56";
++        sha256 = "0kipisyjkhczghzqj4a8y1n4az9c4c8lsj8sw7js13b053lpj6ga";
+       };
+       urlPrefix = mirror://debian;
+       packages = commonDebianPackages;
