@@ -1,12 +1,12 @@
 From: "Matthew O'Gorman" <mog@rldn.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] platformio: 2.8.3 -> 2.8.6
-Date: Tue, 05 May 2015 10:09:19 +0000
-Message-ID: <7701.patch.64205427ce0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] sopel: 6.3.0 -> 6.3.1
+Date: Tue, 05 May 2015 10:09:20 +0000
+Message-ID: <7701.patch.b3732a77c6a7@nixpkgs.nixlore.dev>
 In-Reply-To: <7701@nixpkgs.nixlore.dev>
 References: <7701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701/commits/64205427ce0dabd7c81db17fec3462d9fa0a5137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701/commits/b3732a77c6a73a6de7e12d20afdfd5b7134d87a7
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,22 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f55d60a21ba5..0e854f0b459d 100644
+index f55d60a21ba5..807b3474969e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -15595,13 +15595,13 @@ in modules // {
+@@ -19957,11 +19957,11 @@ in modules // {
+   };
  
-   platformio =  buildPythonPackage rec {
-     name = "platformio-${version}";
--    version="2.8.3";
-+    version="2.8.6";
- 
-     disabled = isPy3k || isPyPy;
+   sopel = buildPythonPackage rec {
+-    name = "sopel-6.3.0";
++    name = "sopel-6.3.1";
  
      src = pkgs.fetchurl {
-       url = "https://pypi.python.org/packages/source/p/platformio/platformio-${version}.tar.gz";
--      sha256 = "1lz5f7xc53bk8ri4806xfpisvhyqdxdniwk0ywifinnhzx47jgp7";
-+      sha256 = "1l8jcwf8flmx8xcsvly2my8al8nzjr67h3mg5c9wvdr7a42q7dil";
-      };
+       url = "https://pypi.python.org/packages/source/s/sopel/${name}.tar.gz";
+-      sha256 = "10g3p603qiz4whacknnslmkza5y1f7a8blq1q07dfrny4442c6nb";
++      sha256 = "1swvw7xw8n5anb8ah8jilk4vk1y30y62fkibfd9vm9fbk45d1q48";
+     };
  
-      propagatedBuildInputs = with self; [ click_5 requests2 bottle pyserial lockfile colorama];
+     buildInputs = with self; [ pytest ];
