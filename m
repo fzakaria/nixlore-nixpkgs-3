@@ -1,96 +1,64 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] Update AMI creation script
-Date: Tue, 05 May 2015 10:08:44 +0000
-Message-ID: <7701.patch.69c746d06bd9@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] Add 16.03 AMIs
+Date: Tue, 05 May 2015 10:08:45 +0000
+Message-ID: <7701.patch.ab2855b97556@nixpkgs.nixlore.dev>
 In-Reply-To: <7701@nixpkgs.nixlore.dev>
 References: <7701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701/commits/69c746d06bd98cbf2b413aec9064d075f5d82638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701/commits/ab2855b97556051aac466547fbe56bd66c041f50
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/maintainers/scripts/ec2/create-amis.sh | 22 +++++++++++++-------
- 1 file changed, 15 insertions(+), 7 deletions(-)
+ nixos/modules/virtualisation/ec2-amis.nix | 37 +++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
 
-diff --git a/nixos/maintainers/scripts/ec2/create-amis.sh b/nixos/maintainers/scripts/ec2/create-amis.sh
-index 8604091dbcdb..1bf2a9c5830b 100755
---- a/nixos/maintainers/scripts/ec2/create-amis.sh
-+++ b/nixos/maintainers/scripts/ec2/create-amis.sh
-@@ -8,14 +8,15 @@ echo "keeping state in $stateDir"
- mkdir -p $stateDir
- 
- version=$(nix-instantiate --eval --strict '<nixpkgs>' -A lib.nixpkgsVersion | sed s/'"'//g)
--echo "NixOS version is $version"
-+major=${version:0:5}
-+echo "NixOS version is $version ($major)"
- 
- rm -f ec2-amis.nix
- 
- 
- for type in hvm pv; do
-     link=$stateDir/$type
--    imageFile=$link/nixos.img
-+    imageFile=$link/nixos.qcow2
-     system=x86_64-linux
-     arch=x86_64
- 
-@@ -61,12 +62,19 @@ for type in hvm pv; do
-                         # Bundle the image.
-                         imageDir=$stateDir/$type-bundled
- 
-+                        # Convert the image to raw format.
-+                        rawFile=$stateDir/$type.raw
-+                        if ! [ -e $rawFile ]; then
-+                            qemu-img convert -f qcow2 -O raw $imageFile $rawFile.tmp
-+                            mv $rawFile.tmp $rawFile
-+                        fi
+diff --git a/nixos/modules/virtualisation/ec2-amis.nix b/nixos/modules/virtualisation/ec2-amis.nix
+index 15ea7bb19448..e0aad5e42f20 100644
+--- a/nixos/modules/virtualisation/ec2-amis.nix
++++ b/nixos/modules/virtualisation/ec2-amis.nix
+@@ -89,4 +89,41 @@
+   "15.09".us-west-2.hvm-s3 = "ami-2956b849";
+   "15.09".us-west-2.pv-ebs = "ami-005fb160";
+   "15.09".us-west-2.pv-s3 = "ami-cd55bbad";
 +
-                         if ! [ -d $imageDir ]; then
-                             rm -rf $imageDir.tmp
-                             mkdir -p $imageDir.tmp
-                             ec2-bundle-image \
-                                 -d $imageDir.tmp \
--                                -i $imageFile --arch $arch \
-+                                -i $rawFile --arch $arch \
-                                 --user "$AWS_ACCOUNT" -c "$EC2_CERT" -k "$EC2_PRIVATE_KEY"
-                             mv $imageDir.tmp $imageDir
-                         fi
-@@ -75,14 +83,14 @@ for type in hvm pv; do
-                         if ! [ -e $imageDir/uploaded ]; then
-                             echo "uploading bundle to S3..."
-                             ec2-upload-bundle \
--                                -m $imageDir/nixos.img.manifest.xml \
-+                                -m $imageDir/$type.raw.manifest.xml \
-                                 -b "$bucket/$bucketDir" \
-                                 -a "$EC2_ACCESS_KEY" -s "$EC2_SECRET_KEY" \
-                                 --location EU
-                             touch $imageDir/uploaded
-                         fi
- 
--                        extraFlags="$bucket/$bucketDir/nixos.img.manifest.xml"
-+                        extraFlags="$bucket/$bucketDir/$type.raw.manifest.xml"
- 
-                     else
- 
-@@ -90,7 +98,7 @@ for type in hvm pv; do
-                         # to upload a huge raw image.
-                         vhdFile=$stateDir/$type.vhd
-                         if ! [ -e $vhdFile ]; then
--                            qemu-img convert -O vpc $imageFile $vhdFile.tmp
-+                            qemu-img convert -f qcow2 -O vpc $imageFile $vhdFile.tmp
-                             mv $vhdFile.tmp $vhdFile
-                         fi
- 
-@@ -209,7 +217,7 @@ for type in hvm pv; do
-                 prevRegion="$region"
-             fi
- 
--            echo "  \"15.09\".$region.$type-$store = \"$ami\";" >> ec2-amis.nix
-+            echo "  \"$major\".$region.$type-$store = \"$ami\";" >> ec2-amis.nix
-         done
- 
-     done
++  "16.03".ap-northeast-1.hvm-ebs = "ami-885040e6";
++  "16.03".ap-northeast-1.hvm-s3 = "ami-d15a4abf";
++  "16.03".ap-northeast-1.pv-ebs = "ami-7f455511";
++  "16.03".ap-northeast-1.pv-s3 = "ami-6d7d6d03";
++  "16.03".ap-southeast-1.hvm-ebs = "ami-478a5f24";
++  "16.03".ap-southeast-1.hvm-s3 = "ami-b2885dd1";
++  "16.03".ap-southeast-1.pv-ebs = "ami-55b46136";
++  "16.03".ap-southeast-1.pv-s3 = "ami-92b762f1";
++  "16.03".ap-southeast-2.hvm-ebs = "ami-26b09345";
++  "16.03".ap-southeast-2.hvm-s3 = "ami-52ac8f31";
++  "16.03".ap-southeast-2.pv-ebs = "ami-1fb3907c";
++  "16.03".ap-southeast-2.pv-s3 = "ami-49b1922a";
++  "16.03".eu-central-1.hvm-ebs = "ami-2bd63744";
++  "16.03".eu-central-1.hvm-s3 = "ami-82d435ed";
++  "16.03".eu-central-1.pv-ebs = "ami-b729c8d8";
++  "16.03".eu-central-1.pv-s3 = "ami-a12dccce";
++  "16.03".eu-west-1.hvm-ebs = "ami-87c242f4";
++  "16.03".eu-west-1.hvm-s3 = "ami-b6c343c5";
++  "16.03".eu-west-1.pv-ebs = "ami-6bc94918";
++  "16.03".eu-west-1.pv-s3 = "ami-00cb4b73";
++  "16.03".sa-east-1.hvm-ebs = "ami-845cd3e8";
++  "16.03".sa-east-1.hvm-s3 = "ami-8142cded";
++  "16.03".sa-east-1.pv-ebs = "ami-1643cc7a";
++  "16.03".sa-east-1.pv-s3 = "ami-1646c97a";
++  "16.03".us-east-1.hvm-ebs = "ami-2cc4d046";
++  "16.03".us-east-1.hvm-s3 = "ami-9bc9ddf1";
++  "16.03".us-east-1.pv-ebs = "ami-7df4e017";
++  "16.03".us-east-1.pv-s3 = "ami-90f2e6fa";
++  "16.03".us-west-1.hvm-ebs = "ami-d8116db8";
++  "16.03".us-west-1.hvm-s3 = "ami-a7166ac7";
++  "16.03".us-west-1.pv-ebs = "ami-e90c7089";
++  "16.03".us-west-1.pv-s3 = "ami-5b0c703b";
++  "16.03".us-west-2.hvm-ebs = "ami-b339ccd3";
++  "16.03".us-west-2.hvm-s3 = "ami-2c3bce4c";
++  "16.03".us-west-2.pv-ebs = "ami-0625d066";
++  "16.03".us-west-2.pv-s3 = "ami-7414e114";
+ }
