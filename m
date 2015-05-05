@@ -1,15 +1,37 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "=" <anothersms@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] Merge pull request #14451 from NeQuissimus/readme1603
-Date: Tue, 05 May 2015 10:08:26 +0000
-Message-ID: <7701.patch.cf39ca1950a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] drumgizmo: 0.9.9 -> 0.9.10
+Date: Tue, 05 May 2015 10:08:27 +0000
+Message-ID: <7701.patch.9b26566daa10@nixpkgs.nixlore.dev>
 In-Reply-To: <7701@nixpkgs.nixlore.dev>
 References: <7701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701/commits/cf39ca1950a8cd6277ca357b862731d1f6db3e19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701/commits/9b26566daa10f8321c6642b6646071099a3bfc68
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit cf39ca1950a8cd6277ca357b862731d1f6db3e19 is a merge and has no patch of its own.]
+---
+ pkgs/applications/audio/drumgizmo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/drumgizmo/default.nix b/pkgs/applications/audio/drumgizmo/default.nix
+index 08d0afcd3f2b..e6287af497ad 100644
+--- a/pkgs/applications/audio/drumgizmo/default.nix
++++ b/pkgs/applications/audio/drumgizmo/default.nix
+@@ -3,12 +3,12 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.9.9";
++  version = "0.9.10";
+   name = "drumgizmo-${version}";
+ 
+   src = fetchurl {
+     url = "http://www.drumgizmo.org/releases/${name}/${name}.tar.gz";
+-    sha256 = "03dnh2p4s6n107n0r86h9j1jwy85a8qwjkh0288k60qpdqy1c7vp";
++    sha256 = "142si734lsyywxhn7msiz053ir96kl5im3h1jql3vhcb4807f3d1";
+   };
+ 
+   configureFlags = [ "--enable-lv2" ];
