@@ -1,40 +1,43 @@
-From: "Micxjo Funkcio" <micxjo@fastmail.com>
+From: "Tobias Geerinckx-Rice" <tobias.geerinckx.rice@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] playerctl: 0.4.2 -> 0.5.0
-Date: Tue, 05 May 2015 10:08:36 +0000
-Message-ID: <7701.patch.0c059b49735e@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] zpaq: 7.07 -> 7.08
+Date: Tue, 05 May 2015 10:08:37 +0000
+Message-ID: <7701.patch.56ff116f2a9e@nixpkgs.nixlore.dev>
 In-Reply-To: <7701@nixpkgs.nixlore.dev>
 References: <7701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701/commits/0c059b49735e2ffbce80c19059b36e9d9f8c70e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701/commits/56ff116f2a9e1be08596bf72baac4bdec5851692
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changes:
+- Removes multi-part archive support, -nodelete, add -test, and
+  -key prompt.
+- Updated to libzpaq v7.08 (smaller decoder buffer).
+- Updated Makefile to link libzpaq.o statically.
 ---
- pkgs/tools/audio/playerctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/archivers/zpaq/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/audio/playerctl/default.nix b/pkgs/tools/audio/playerctl/default.nix
-index 0e2b11a1f06d..bd5a6b1d592f 100644
---- a/pkgs/tools/audio/playerctl/default.nix
-+++ b/pkgs/tools/audio/playerctl/default.nix
-@@ -2,14 +2,14 @@
-   pkgconfig, gobjectIntrospection }:
- 
- stdenv.mkDerivation rec {
--  name = "playerctl";
--  version = "0.4.2";
-+  name = "playerctl-${version}";
-+  version = "0.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "acrisci";
-     repo = "playerctl";
-     rev = "v${version}";
--    sha256 = "0dy6wc7qr00p53hlhpbg9x40w4ag95r2i7r1nsyb4ym3wzrvskzh";
-+    sha256 = "0b4pg5pwblgbf6kvvynzh9dshfikxy5c2ks7733n7wza5wkpgmng";
+diff --git a/pkgs/tools/archivers/zpaq/default.nix b/pkgs/tools/archivers/zpaq/default.nix
+index 011793248cd7..ed0cd8086341 100644
+--- a/pkgs/tools/archivers/zpaq/default.nix
++++ b/pkgs/tools/archivers/zpaq/default.nix
+@@ -3,11 +3,11 @@ let
+   s = # Generated upstream information
+   rec {
+     baseName="zpaq";
+-    version="707";
++    version="708";
+     name="${baseName}-${version}";
+-    hash="0xbisphv318a33px47vriirdp2jhf99y6hx6gcbfhbhkaqpggjg3";
+-    url="http://mattmahoney.net/dc/zpaq707.zip";
+-    sha256="0xbisphv318a33px47vriirdp2jhf99y6hx6gcbfhbhkaqpggjg3";
++    hash="15qvsr7mmb77n1gfyr2h1mkql6m8a313z2f1j9qv50qiivw2v4i6";
++    url="http://mattmahoney.net/dc/zpaq708.zip";
++    sha256="15qvsr7mmb77n1gfyr2h1mkql6m8a313z2f1j9qv50qiivw2v4i6";
    };
- 
-   buildInputs = [
+ in
+ stdenv.mkDerivation {
