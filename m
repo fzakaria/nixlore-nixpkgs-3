@@ -1,71 +1,52 @@
-From: "Tim Steinbach" <tim.steinbach@exinda.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] liquibase: init at 3.4.2
-Date: Tue, 05 May 2015 10:08:56 +0000
-Message-ID: <7701.patch.54d93ab15a46@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] paprefs: propagate GConf dbus service
+Date: Tue, 05 May 2015 10:08:57 +0000
+Message-ID: <7701.patch.822665f06697@nixpkgs.nixlore.dev>
 In-Reply-To: <7701@nixpkgs.nixlore.dev>
 References: <7701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701/commits/54d93ab15a46dd82aa8aa5ca7ec3e37088ba63d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701/commits/822665f06697d6d73c5d1cce4788518453e99f17
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/database/liquibase/default.nix      | 32 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/tools/database/liquibase/default.nix
+ pkgs/applications/audio/paprefs/default.nix | 4 +++-
+ pkgs/top-level/all-packages.nix             | 2 +-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/database/liquibase/default.nix b/pkgs/development/tools/database/liquibase/default.nix
-new file mode 100644
-index 000000000000..7d89555085d7
---- /dev/null
-+++ b/pkgs/development/tools/database/liquibase/default.nix
-@@ -0,0 +1,32 @@
-+{ stdenv, fetchurl, jre, makeWrapper }:
+diff --git a/pkgs/applications/audio/paprefs/default.nix b/pkgs/applications/audio/paprefs/default.nix
+index b026d8b9e6a6..3ce52806a4e0 100644
+--- a/pkgs/applications/audio/paprefs/default.nix
++++ b/pkgs/applications/audio/paprefs/default.nix
+@@ -1,5 +1,5 @@
+ { fetchurl, stdenv, pkgconfig, libpulseaudio, gtkmm, libglademm
+-, dbus_glib, gconfmm, intltool }:
++, dbus_glib, GConf, gconfmm, intltool }:
+ 
+ stdenv.mkDerivation rec {
+   name = "paprefs-0.9.10";
+@@ -13,6 +13,8 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ pkgconfig intltool ];
+ 
++  propagatedUserEnvPkgs = [ GConf ];
 +
-+stdenv.mkDerivation rec {
-+  name = "${pname}-${version}";
-+  pname = "liquibase";
-+  version = "3.4.2";
-+
-+  src = fetchurl {
-+    url = "https://github.com/liquibase/liquibase/releases/download/${pname}-parent-${version}/${name}-bin.tar.gz";
-+    sha256 = "1kvxqjz8jmqpmb1clhp2asxmgfk6ynqjir8fldc321v9a5wnqby5";
-+  };
-+
-+  buildInputs = [ jre makeWrapper ];
-+
-+  unpackPhase = ''
-+    tar xfz ${src}
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out/{bin,lib,sdk}
-+    mv ./* $out/
-+    wrapProgram $out/liquibase --prefix PATH ":" ${jre}/bin --set LIQUIBASE_HOME $out;
-+    ln -s $out/liquibase $out/bin/liquibase
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Version Control for your database";
-+    homepage = "http://www.liquibase.org/";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ nequissimus ];
-+  };
-+}
+   configureFlags = [ "--disable-lynx" ];
+ 
+   meta = with stdenv.lib; {
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7b336c9f1a87..3891c41048c3 100644
+index 5170ae246acc..af60b1478308 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4464,6 +4464,8 @@ in
+@@ -13329,7 +13329,7 @@ in
+   panotools = callPackage ../applications/graphics/panotools { };
  
-   lessc = callPackage ../development/compilers/lessc { };
+   paprefs = callPackage ../applications/audio/paprefs {
+-    inherit (gnome) libglademm gconfmm;
++    inherit (gnome) libglademm gconfmm GConf;
+   };
  
-+  liquibase = callPackage ../development/tools/database/liquibase { };
-+
-   llvm = llvmPackages.llvm;
- 
-   llvm_38 = llvmPackages_38.llvm;
+   pavucontrol = callPackage ../applications/audio/pavucontrol { };
