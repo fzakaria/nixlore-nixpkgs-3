@@ -1,20 +1,15 @@
 From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: openvpn service waits a long time and fails
-Date: Tue, 05 May 2015 14:07:25 +0000
-Message-ID: <7703@nixpkgs.nixlore.dev>
+Subject: Re: openvpn service waits a long time and fails
+Date: Tue, 05 May 2015 14:08:30 +0000
+Message-ID: <7703.c99088523@nixpkgs.nixlore.dev>
+In-Reply-To: <7703@nixpkgs.nixlore.dev>
+References: <7703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7703#issuecomment-99088523
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So openvpn has been patched to use sd_notify, and the systemd service to be Type=notify. However it doesn't seem to work. systemctl start just hangs until the timeout occurs for the notify event, and it marks the unit as failed, although openvpn started successfully.
-
-Looking at processes, it seems like it's asking for some kind of systemd password, I don't know why...
-
-For now I'm using `Type=simple`.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/7703
+cc @edolstra do you experience this problem? Seems like the notify doesn't work at all, or it's not called through that code path.
