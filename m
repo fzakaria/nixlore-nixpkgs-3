@@ -1,15 +1,22 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "stephenmw" <stephenmw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Improvements to the clementine package.
-Date: Tue, 05 May 2015 02:53:41 +0000
-Message-ID: <7640.c98917147@nixpkgs.nixlore.dev>
-In-Reply-To: <7640@nixpkgs.nixlore.dev>
-References: <7640@nixpkgs.nixlore.dev>
+Subject: gids not consistent between stable and unstable.
+Date: Tue, 05 May 2015 03:39:46 +0000
+Message-ID: <7700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7640#issuecomment-98917147
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7700
+X-GitHub-Login: stephenmw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seem like a nice series of fixes.
+https://github.com/NixOS/nixpkgs-channels/blob/nixos-unstable/nixos/modules/misc/ids.nix#L204
+https://github.com/NixOS/nixpkgs-channels/blob/nixos-unstable/nixos/modules/misc/ids.nix#L398
+https://github.com/NixOS/nixpkgs-channels/blob/nixos-14.12/nixos/modules/misc/ids.nix#L291
+
+While doing some development, I got a merge conflict. That made me look deeper and find this.
+
+Is it standard to change a gid to match the new uid? Does this break anything? I know that I can't upgrade to unstable without nixos failing to boot, might this be a cause?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/7700
