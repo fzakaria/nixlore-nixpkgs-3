@@ -1,93 +1,96 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] nixpkgs manual introduction: improve
-Date: Tue, 05 May 2015 10:08:43 +0000
-Message-ID: <7701.patch.2bbae9696afa@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] Update AMI creation script
+Date: Tue, 05 May 2015 10:08:44 +0000
+Message-ID: <7701.patch.69c746d06bd9@nixpkgs.nixlore.dev>
 In-Reply-To: <7701@nixpkgs.nixlore.dev>
 References: <7701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701/commits/2bbae9696afac559506a2589ec3ea67ca982b8bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701/commits/69c746d06bd98cbf2b413aec9064d075f5d82638
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- make line wrapping more consistent (overlong lines)
-- don't stress the manual is *only* for contributors,
-  as it does contain some user-guide parts, including the intro itself
-- since March our Hydra publishes binaries immediately,
-  not waiting for channel update
 ---
- doc/introduction.md | 39 ++++++++++++++++++++++-----------------
- 1 file changed, 22 insertions(+), 17 deletions(-)
+ nixos/maintainers/scripts/ec2/create-amis.sh | 22 +++++++++++++-------
+ 1 file changed, 15 insertions(+), 7 deletions(-)
 
-diff --git a/doc/introduction.md b/doc/introduction.md
-index 618251a6e156..96a5571b4266 100644
---- a/doc/introduction.md
-+++ b/doc/introduction.md
-@@ -6,13 +6,14 @@ date: 2015-11-25
+diff --git a/nixos/maintainers/scripts/ec2/create-amis.sh b/nixos/maintainers/scripts/ec2/create-amis.sh
+index 8604091dbcdb..1bf2a9c5830b 100755
+--- a/nixos/maintainers/scripts/ec2/create-amis.sh
++++ b/nixos/maintainers/scripts/ec2/create-amis.sh
+@@ -8,14 +8,15 @@ echo "keeping state in $stateDir"
+ mkdir -p $stateDir
  
- # Introduction
+ version=$(nix-instantiate --eval --strict '<nixpkgs>' -A lib.nixpkgsVersion | sed s/'"'//g)
+-echo "NixOS version is $version"
++major=${version:0:5}
++echo "NixOS version is $version ($major)"
  
--The Nix Packages collection (Nixpkgs) is a set of over 30,000 packages for the
--[Nix package manager](http://nixos.org/nix/), released under a [permissive MIT/X11 license](https://github.com/NixOS/nixpkgs/blob/master/COPYING).
--Packages are available for several architectures, and can be used with the Nix package manager
--on most GNU/Linux distributions as well as NixOS.
--
--This manual describes how to write packages for the Nix Packages collection
--(Nixpkgs). Thus it’s for packagers and developers who want to add packages to
-+The Nix Packages collection (Nixpkgs) is a set of thousands of packages for the
-+[Nix package manager](http://nixos.org/nix/), released under a
-+[permissive MIT/X11 license](https://github.com/NixOS/nixpkgs/blob/master/COPYING).
-+Packages are available for several platforms, and can be used with the Nix
-+package manager on most GNU/Linux distributions as well as NixOS.
+ rm -f ec2-amis.nix
+ 
+ 
+ for type in hvm pv; do
+     link=$stateDir/$type
+-    imageFile=$link/nixos.img
++    imageFile=$link/nixos.qcow2
+     system=x86_64-linux
+     arch=x86_64
+ 
+@@ -61,12 +62,19 @@ for type in hvm pv; do
+                         # Bundle the image.
+                         imageDir=$stateDir/$type-bundled
+ 
++                        # Convert the image to raw format.
++                        rawFile=$stateDir/$type.raw
++                        if ! [ -e $rawFile ]; then
++                            qemu-img convert -f qcow2 -O raw $imageFile $rawFile.tmp
++                            mv $rawFile.tmp $rawFile
++                        fi
 +
-+This manual primarily describes how to write packages for the Nix Packages collection
-+(Nixpkgs). Thus it’s mainly for packagers and developers who want to add packages to
- Nixpkgs. If you like to learn more about the Nix package manager and the Nix
- expression language, then you are kindly referred to the [Nix manual](http://nixos.org/nix/manual/).
+                         if ! [ -d $imageDir ]; then
+                             rm -rf $imageDir.tmp
+                             mkdir -p $imageDir.tmp
+                             ec2-bundle-image \
+                                 -d $imageDir.tmp \
+-                                -i $imageFile --arch $arch \
++                                -i $rawFile --arch $arch \
+                                 --user "$AWS_ACCOUNT" -c "$EC2_CERT" -k "$EC2_PRIVATE_KEY"
+                             mv $imageDir.tmp $imageDir
+                         fi
+@@ -75,14 +83,14 @@ for type in hvm pv; do
+                         if ! [ -e $imageDir/uploaded ]; then
+                             echo "uploading bundle to S3..."
+                             ec2-upload-bundle \
+-                                -m $imageDir/nixos.img.manifest.xml \
++                                -m $imageDir/$type.raw.manifest.xml \
+                                 -b "$bucket/$bucketDir" \
+                                 -a "$EC2_ACCESS_KEY" -s "$EC2_SECRET_KEY" \
+                                 --location EU
+                             touch $imageDir/uploaded
+                         fi
  
-@@ -20,29 +21,33 @@ expression language, then you are kindly referred to the [Nix manual](http://nix
+-                        extraFlags="$bucket/$bucketDir/nixos.img.manifest.xml"
++                        extraFlags="$bucket/$bucketDir/$type.raw.manifest.xml"
  
- Nix expressions describe how to build packages from source and are collected in
- the [nixpkgs repository](https://github.com/NixOS/nixpkgs). Also included in the
--collection are Nix expressions for [NixOS modules](http://nixos.org/nixos/manual/index.html#sec-writing-modules). With
--these expressions the Nix package manager can build binary packages.
-+collection are Nix expressions for
-+[NixOS modules](http://nixos.org/nixos/manual/index.html#sec-writing-modules).
-+With these expressions the Nix package manager can build binary packages.
+                     else
  
- Packages, including the Nix packages collection, are distributed through
- [channels](http://nixos.org/nix/manual/#sec-channels). The collection is
- distributed for users of Nix on non-NixOS distributions through the channel
- `nixpkgs`. Users of NixOS generally use one of the `nixos-*` channels, e.g.
--`nixos-15.09`, which includes all packages and modules for the stable NixOS
--15.09. The channels of the stable NixOS releases are generally only given
-+`nixos-16.03`, which includes all packages and modules for the stable NixOS
-+16.03. The purpose of stable NixOS releases are generally only given
- security updates. More up to date packages and modules are available via the
- `nixos-unstable` channel.
+@@ -90,7 +98,7 @@ for type in hvm pv; do
+                         # to upload a huge raw image.
+                         vhdFile=$stateDir/$type.vhd
+                         if ! [ -e $vhdFile ]; then
+-                            qemu-img convert -O vpc $imageFile $vhdFile.tmp
++                            qemu-img convert -f qcow2 -O vpc $imageFile $vhdFile.tmp
+                             mv $vhdFile.tmp $vhdFile
+                         fi
  
- Both `nixos-unstable` and `nixpkgs` follow the `master` branch of the Nixpkgs
--repository, although both do lag the `master` branch by generally [a couple of days](http://howoldis.herokuapp.com/). Updates to a channel are distributed as
--soon as all tests for that channel pass, e.g. [this table](http://hydra.nixos.org/job/nixpkgs/trunk/unstable#tabs-constituents)
-+repository, although both do lag the `master` branch by generally
-+[a couple of days](http://howoldis.herokuapp.com/). Updates to a channel are
-+distributed as soon as all tests for that channel pass, e.g.
-+[this table](http://hydra.nixos.org/job/nixpkgs/trunk/unstable#tabs-constituents)
- shows the status of tests for the `nixpkgs` channel.
+@@ -209,7 +217,7 @@ for type in hvm pv; do
+                 prevRegion="$region"
+             fi
  
- The tests are conducted by a cluster called [Hydra](http://nixos.org/hydra/),
--which also builds binary packages from the Nix expressions in Nixpkgs. As soon
--as a channel is updated, the binaries are made available via a [binary cache](https://cache.nixos.org). Until the channel updates, binaries that have
--already been built, are available via [Hydra's binary cache](https://hydra.nixos.org).
-+which also builds binary packages from the Nix expressions in Nixpkgs for
-+`x86_64-linux`, `i686-linux` and `x86_64-darwin`.
-+The binaries are made available via a [binary cache](https://cache.nixos.org).
+-            echo "  \"15.09\".$region.$type-$store = \"$ami\";" >> ec2-amis.nix
++            echo "  \"$major\".$region.$type-$store = \"$ami\";" >> ec2-amis.nix
+         done
  
- The current Nix expressions of the channels are available in the
- [`nixpkgs-channels`](https://github.com/NixOS/nixpkgs-channels) repository,
- which has branches corresponding to the available channels. There is also the
--Nixpkgs Monitor which keeps track of updates and security vulnerabilities.
-+[Nixpkgs Monitor](http://monitor.nixos.org) which keeps track of updates
-+and security vulnerabilities.
+     done
