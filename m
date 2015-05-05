@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: texLive cannot compile TikZ examples any more
-Date: Sun, 26 Apr 2015 18:52:33 +0000
-Message-ID: <2292.c96420019@nixpkgs.nixlore.dev>
-In-Reply-To: <2292@nixpkgs.nixlore.dev>
-References: <2292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/40] Preview: deterministic build
+Date: Tue, 05 May 2015 02:27:12 +0000
+Message-ID: <2281.c98910952@nixpkgs.nixlore.dev>
+In-Reply-To: <2281@nixpkgs.nixlore.dev>
+References: <2281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2292#issuecomment-96420019
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/2281#issuecomment-98910952
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, thanks for the hint, made the older TeXLive pgf attribute name an alias for pgf3.
+Can we merge a smaller part of this, @alexanderkjeldaas? It would be a pity for this work to rot. If not, can someone enumerate what's preventing this from being merged?
