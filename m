@@ -1,49 +1,15 @@
-From: "Tim Steinbach" <tim.steinbach@exinda.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] README: 15.09 -> 16.03
-Date: Tue, 05 May 2015 10:08:25 +0000
-Message-ID: <7701.patch.bb125c7936c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] Merge pull request #14451 from NeQuissimus/readme1603
+Date: Tue, 05 May 2015 10:08:26 +0000
+Message-ID: <7701.patch.cf39ca1950a8@nixpkgs.nixlore.dev>
 In-Reply-To: <7701@nixpkgs.nixlore.dev>
 References: <7701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701/commits/bb125c7936c76cf3a3525bf8c99aee3a0cb0849f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701/commits/cf39ca1950a8cd6277ca357b862731d1f6db3e19
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- README.md | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/README.md b/README.md
-index 9bd2e9b95c9f..c3187f204624 100644
---- a/README.md
-+++ b/README.md
-@@ -14,12 +14,12 @@ build daemon as so-called channels. To get channel information via git, add
- ```
- 
- For stability and maximum binary package support, it is recommended to maintain
--custom changes on top of one of the channels, e.g. `nixos-15.09` for the latest
-+custom changes on top of one of the channels, e.g. `nixos-16.03` for the latest
- release and `nixos-unstable` for the latest successful build of master:
- 
- ```
- % git remote update channels
--% git rebase channels/nixos-15.09
-+% git rebase channels/nixos-16.03
- ```
- 
- For pull-requests, please rebase onto nixpkgs `master`.
-@@ -33,9 +33,9 @@ For pull-requests, please rebase onto nixpkgs `master`.
- * [Manual (NixOS)](https://nixos.org/nixos/manual/)
- * [Nix Wiki](https://nixos.org/wiki/)
- * [Continuous package builds for unstable/master](https://hydra.nixos.org/jobset/nixos/trunk-combined)
--* [Continuous package builds for 15.09 release](https://hydra.nixos.org/jobset/nixos/release-15.09)
-+* [Continuous package builds for 16.03 release](https://hydra.nixos.org/jobset/nixos/release-16.03)
- * [Tests for unstable/master](https://hydra.nixos.org/job/nixos/trunk-combined/tested#tabs-constituents)
--* [Tests for 15.09 release](https://hydra.nixos.org/job/nixos/release-15.09/tested#tabs-constituents)
-+* [Tests for 16.03 release](https://hydra.nixos.org/job/nixos/release-16.03/tested#tabs-constituents)
- 
- Communication:
- 
+[nixlore: commit cf39ca1950a8cd6277ca357b862731d1f6db3e19 is a merge and has no patch of its own.]
