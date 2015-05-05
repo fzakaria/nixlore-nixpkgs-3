@@ -1,38 +1,40 @@
-From: "=" <anothersms@gmail.com>
+From: "Mathias Schreck" <schreck.mathias@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] telegram-cli: 2015-07-30 -> 2016-03-23
-Date: Tue, 05 May 2015 10:09:30 +0000
-Message-ID: <7701.patch.cfad82119ba1@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] nodejs: 5.10.0 -> 5.10.1
+Date: Tue, 05 May 2015 10:09:31 +0000
+Message-ID: <7701.patch.3d412dd84e9b@nixpkgs.nixlore.dev>
 In-Reply-To: <7701@nixpkgs.nixlore.dev>
 References: <7701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701/commits/cfad82119ba1911d74721ffc8aeca790ee04842f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701/commits/3d412dd84e9bfba82633b76b5c97f52416f11a2b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../instant-messengers/telegram/telegram-cli/default.nix    | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/web/nodejs/v5.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-cli/default.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-cli/default.nix
-index b5bd22f88771..527d61832861 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/telegram-cli/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-cli/default.nix
-@@ -3,12 +3,12 @@
- }:
+diff --git a/pkgs/development/web/nodejs/v5.nix b/pkgs/development/web/nodejs/v5.nix
+index a96e50008292..5cb87ecc0764 100644
+--- a/pkgs/development/web/nodejs/v5.nix
++++ b/pkgs/development/web/nodejs/v5.nix
+@@ -6,7 +6,7 @@
+ assert stdenv.system != "armv5tel-linux";
  
- stdenv.mkDerivation rec {
--  name = "telegram-cli-2015-07-30";
-+  name = "telegram-cli-2016-03-23";
+ let
+-  version = "5.10.0";
++  version = "5.10.1";
  
-   src = fetchgit {
-     url = "https://github.com/vysheng/tg.git";
--    sha256 = "0phn9nl0sf2fylzfwi427xq60cfrnpsvhh8bp55y1wcjkmp0fxsn";
--    rev = "2052f4b381337d75e783facdbfad56b04dec1a9c";
-+    sha256 = "07x6172nyipbz4bk7n417a2ydj5r7y1ch2zl3hp79nckfw11fix7";
-+    rev = "6547c0b21b977b327b3c5e8142963f4bc246187a";
+   deps = {
+     inherit openssl zlib libuv;
+@@ -30,7 +30,7 @@ in stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "http://nodejs.org/dist/v${version}/node-v${version}.tar.gz";
+-    sha256 = "0avn25j04q172ri8mksrryyg4g95k7x2pqzsbmp1nr6ybfpvkblg";
++    sha256 = "1kdaahq3h89c7mz2qbqx43qdigsswl1i8ll5vw6j8g5m2av7iqn6";
    };
  
-   buildInputs = [
+   configureFlags = concatMap sharedConfigureFlags (builtins.attrNames deps) ++ [ "--without-dtrace" ];
