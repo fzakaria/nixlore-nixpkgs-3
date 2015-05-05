@@ -1,52 +1,42 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "Markus Wotringer" <markus@wotringer.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] vmTools: update debian jessie 8.3 -> 8.4
-Date: Tue, 05 May 2015 10:08:48 +0000
-Message-ID: <7701.patch.aa670eb503a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] conkeror: 1.0pre-20150730 -> 1.0pre-20160130
+Date: Tue, 05 May 2015 10:08:49 +0000
+Message-ID: <7701.patch.90624dcf8918@nixpkgs.nixlore.dev>
 In-Reply-To: <7701@nixpkgs.nixlore.dev>
 References: <7701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701/commits/aa670eb503a24f64b1c6f5f1c532129809dffeae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701/commits/90624dcf891809bfafed2f35e5977d66f002d958
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Their in-place updates break download hashes...
 ---
- pkgs/build-support/vm/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ .../networking/browsers/conkeror/default.nix         | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
-index 56a13d6787a7..774c1b700c69 100644
---- a/pkgs/build-support/vm/default.nix
-+++ b/pkgs/build-support/vm/default.nix
-@@ -1781,22 +1781,22 @@ rec {
-     };
+diff --git a/pkgs/applications/networking/browsers/conkeror/default.nix b/pkgs/applications/networking/browsers/conkeror/default.nix
+index 8ade601d4840..322146374468 100644
+--- a/pkgs/applications/networking/browsers/conkeror/default.nix
++++ b/pkgs/applications/networking/browsers/conkeror/default.nix
+@@ -1,12 +1,14 @@
+ { stdenv, fetchgit, unzip, firefox, makeWrapper }:
  
-     debian8i386 = {
--      name = "debian-8.3-jessie-i386";
--      fullName = "Debian 8.3 Jessie (i386)";
-+      name = "debian-8.4-jessie-i386";
-+      fullName = "Debian 8.4 Jessie (i386)";
-       packagesList = fetchurl {
-         url = mirror://debian/dists/jessie/main/binary-i386/Packages.xz;
--        sha256 = "1240d404bd99afbeec042c08fdab049f0b5a984a393cac7c221553ab08f637f5";
-+        sha256 = "1j8swc1nzsi20vbcmya2sv0fzcnz7lhwb32lxabgcwm3xlkzlg58";
-       };
-       urlPrefix = mirror://debian;
-       packages = commonDebianPackages;
-     };
+-stdenv.mkDerivation {
+-  name = "conkeror-1.0pre-20150730";
+-
++stdenv.mkDerivation rec {
++  pkgname = "conkeror";
++  version = "1.0pre-20160130";
++  name = "${pkgname}-${version}";
++ 
+   src = fetchgit {
+     url = git://repo.or.cz/conkeror.git;
+-    rev = "a1f7e879b129df5cf14ea4ce80a9c1407380ed58";
+-    sha256 = "12d8949a81a670037664dd930f7efe3d54b321aad48deea68343eba9aaea8785";
++    rev = "3e4732cd0d15aa70121fe0a0403103b777c964bf";
++    sha256 = "1c4ri6011wqnkkz1gcn4l6dkvz693mycwqgncbanhydmy8pcb7jk";
+   };
  
-     debian8x86_64 = {
--      name = "debian-8.3-jessie-amd64";
--      fullName = "Debian 8.3 Jessie (amd64)";
-+      name = "debian-8.4-jessie-amd64";
-+      fullName = "Debian 8.4 Jessie (amd64)";
-       packagesList = fetchurl {
-         url = mirror://debian/dists/jessie/main/binary-amd64/Packages.xz;
--        sha256 = "ec937c1b3bbfe4803f0fa43681b19d089eb6b355455ac7caa17ec8e9ff604e56";
-+        sha256 = "0kipisyjkhczghzqj4a8y1n4az9c4c8lsj8sw7js13b053lpj6ga";
-       };
-       urlPrefix = mirror://debian;
-       packages = commonDebianPackages;
+   buildInputs = [ unzip makeWrapper ];
