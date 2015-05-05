@@ -1,37 +1,36 @@
-From: "=" <anothersms@gmail.com>
+From: "Tomas Hlavaty" <tom@logand.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] drumgizmo: 0.9.9 -> 0.9.10
-Date: Tue, 05 May 2015 10:08:27 +0000
-Message-ID: <7701.patch.9b26566daa10@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] sbcl: 1.3.3 -> 1.3.4
+Date: Tue, 05 May 2015 10:08:28 +0000
+Message-ID: <7701.patch.08cf0dcb5c9f@nixpkgs.nixlore.dev>
 In-Reply-To: <7701@nixpkgs.nixlore.dev>
 References: <7701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701/commits/9b26566daa10f8321c6642b6646071099a3bfc68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701/commits/08cf0dcb5c9fb3f51a26f7f4912625b017fabd78
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/drumgizmo/default.nix | 4 ++--
+ pkgs/development/compilers/sbcl/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/drumgizmo/default.nix b/pkgs/applications/audio/drumgizmo/default.nix
-index 08d0afcd3f2b..e6287af497ad 100644
---- a/pkgs/applications/audio/drumgizmo/default.nix
-+++ b/pkgs/applications/audio/drumgizmo/default.nix
-@@ -3,12 +3,12 @@
- }:
+diff --git a/pkgs/development/compilers/sbcl/default.nix b/pkgs/development/compilers/sbcl/default.nix
+index ab8e8e08b1a5..b88c7f5c8e2c 100644
+--- a/pkgs/development/compilers/sbcl/default.nix
++++ b/pkgs/development/compilers/sbcl/default.nix
+@@ -8,11 +8,11 @@
  
  stdenv.mkDerivation rec {
--  version = "0.9.9";
-+  version = "0.9.10";
-   name = "drumgizmo-${version}";
+   name    = "sbcl-${version}";
+-  version = "1.3.3";
++  version = "1.3.4";
  
    src = fetchurl {
-     url = "http://www.drumgizmo.org/releases/${name}/${name}.tar.gz";
--    sha256 = "03dnh2p4s6n107n0r86h9j1jwy85a8qwjkh0288k60qpdqy1c7vp";
-+    sha256 = "142si734lsyywxhn7msiz053ir96kl5im3h1jql3vhcb4807f3d1";
+     url    = "mirror://sourceforge/project/sbcl/sbcl/${version}/${name}-source.tar.bz2";
+-    sha256 = "0kzvwzz196ws9z20l8fm15m5gckhmkkc6lxvdib12mfvy80gcf6v";
++    sha256 = "0zx6z43xfnw1b6v5d3bpjrwgqs14wxlji22nl0lr4wmzbfbzvqli";
    };
  
-   configureFlags = [ "--enable-lv2" ];
+   patchPhase = ''
