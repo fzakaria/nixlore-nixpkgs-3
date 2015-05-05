@@ -1,37 +1,105 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Damien Cassou" <damien@cassou.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] why3: 0.86.3 -> 0.87.0
-Date: Tue, 05 May 2015 10:08:40 +0000
-Message-ID: <7701.patch.9dfa26d2cee4@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] emacs25pre: 25.0.50-1b5630e -> 25.0.92
+Date: Tue, 05 May 2015 10:08:41 +0000
+Message-ID: <7701.patch.9b52caaa0c57@nixpkgs.nixlore.dev>
 In-Reply-To: <7701@nixpkgs.nixlore.dev>
 References: <7701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701/commits/9dfa26d2cee4c5309f24e5cc4a5b5185cccbd08a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701/commits/9b52caaa0c57a24a403c436d9e0b7f154af1a097
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/logic/why3/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../applications/editors/emacs-25/default.nix | 29 +++++++------------
+ pkgs/top-level/all-packages.nix               |  3 +-
+ 2 files changed, 12 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/applications/science/logic/why3/default.nix b/pkgs/applications/science/logic/why3/default.nix
-index 0eb51ff1620b..7825fc2761ed 100644
---- a/pkgs/applications/science/logic/why3/default.nix
-+++ b/pkgs/applications/science/logic/why3/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/applications/editors/emacs-25/default.nix b/pkgs/applications/editors/emacs-25/default.nix
+index 472a686b964b..93baa43abc32 100644
+--- a/pkgs/applications/editors/emacs-25/default.nix
++++ b/pkgs/applications/editors/emacs-25/default.nix
+@@ -1,7 +1,7 @@
+-{ stdenv, fetchgit, ncurses, xlibsWrapper, libXaw, libXpm, Xaw3d
++{ stdenv, lib, fetchurl, ncurses, xlibsWrapper, libXaw, libXpm, Xaw3d
+ , pkgconfig, gettext, libXft, dbus, libpng, libjpeg, libungif
+ , libtiff, librsvg, texinfo, gconf, libxml2, imagemagick, gnutls
+-, alsaLib, cairo, acl, gpm, AppKit, Foundation, libobjc
++, alsaLib, cairo, acl, gpm, AppKit, CoreWLAN, Kerberos, GSS, ImageIO
+ , autoconf, automake
+ , withX ? !stdenv.isDarwin
+ , withGTK3 ? false, gtk3 ? null
+@@ -23,17 +23,16 @@ let
+ in
  
  stdenv.mkDerivation rec {
-   name    = "why3-${version}";
--  version = "0.86.3";
-+  version = "0.87.0";
+-  name = "emacs-25.0.50-1b5630e";
++  name = "emacs-25.0.92";
  
-   src = fetchurl {
--    url    = https://gforge.inria.fr/frs/download.php/file/35537/why3-0.86.3.tar.gz;
--    sha256 = "0sph6i4ga9450bk60wpm5cq3psw3g8xprnac7yjfq64iqz1dyz03";
-+    url    = https://gforge.inria.fr/frs/download.php/file/35643/why3-0.87.0.tar.gz;
-+    sha256 = "0c3vhcb70ay7iwvmq0m25fqh38y40c5x7mki4r9pxf13vgbs3xb0";
+   builder = ./builder.sh;
+ 
+-  src = fetchgit {
+-    url = "git://git.savannah.gnu.org/emacs.git";
+-    rev = "1b5630eb47d3f4bade09708c958ab006b83b3fc0";
+-    sha256 = "0n3qbri84akmy7ad1pbv89j4jn4x9pnkz0p4nbhh6m1c37cbz58l";
++  src = fetchurl {
++    url = "ftp://alpha.gnu.org/gnu/emacs/pretest/emacs-25.0.92.tar.xz";
++    sha256 = "13jnj1js2l90k4yk219r3z67fff90r6mniprsp0sgip2kaak75y2";
    };
  
-   buildInputs = (with ocamlPackages; [
+-  patches = stdenv.lib.optionals stdenv.isDarwin [
++  patches = lib.optionals stdenv.isDarwin [
+     ./at-fdcwd.patch
+   ];
+ 
+@@ -52,11 +51,7 @@ stdenv.mkDerivation rec {
+     ++ stdenv.lib.optional (withX && withGTK3) gtk3
+     ++ stdenv.lib.optional (stdenv.isDarwin && withX) cairo;
+ 
+-  propagatedBuildInputs = stdenv.lib.optionals stdenv.isDarwin [ AppKit Foundation libobjc
+-  ];
+-
+-  NIX_LDFLAGS = stdenv.lib.optional stdenv.isDarwin
+-    "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation";
++  propagatedBuildInputs = stdenv.lib.optionals stdenv.isDarwin [ AppKit GSS ImageIO ];
+ 
+   configureFlags =
+     if stdenv.isDarwin
+@@ -81,18 +76,16 @@ stdenv.mkDerivation rec {
+     mv nextstep/Emacs.app $out/Applications
+   '';
+ 
+-  doCheck = !stdenv.isDarwin;
++  # https://github.com/NixOS/nixpkgs/issues/13573
++  doCheck = false;
+ 
+   meta = with stdenv.lib; {
+     description = "GNU Emacs 25 (pre), the extensible, customizable text editor";
+     homepage    = http://www.gnu.org/software/emacs/;
+     license     = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ chaoflow lovek323 simons the-kenny ];
++    maintainers = with maintainers; [ chaoflow lovek323 simons the-kenny jwiegley ];
+     platforms   = platforms.all;
+ 
+-    # So that Exuberant ctags is preferred
+-    priority = 1;
+-
+     longDescription = ''
+       GNU Emacs is an extensible, customizable text editor—and more.  At its
+       core is an interpreter for Emacs Lisp, a dialect of the Lisp
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7f0ab25e92e9..7e006a848d0d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11892,8 +11892,7 @@ in
+     imagemagick = null;
+     acl = null;
+     gpm = null;
+-    inherit (darwin.apple_sdk.frameworks) AppKit Foundation;
+-    inherit (darwin) libobjc;
++    inherit (darwin.apple_sdk.frameworks) AppKit CoreWLAN GSS Kerberos ImageIO;
+   });
+ 
+   emacsPackagesGen = emacs: self: let callPackage = newScope self; in rec {
