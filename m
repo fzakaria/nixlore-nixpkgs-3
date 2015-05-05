@@ -1,40 +1,45 @@
-From: "Micxjo Funkcio" <micxjo@fastmail.com>
+From: "Matthew O'Gorman" <mog@rldn.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] anki: 2.0.33 -> 2.0.35
-Date: Tue, 05 May 2015 10:09:17 +0000
-Message-ID: <7701.patch.a81190237015@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] inspectrum: 20160103 -> 20160403
+Date: Tue, 05 May 2015 10:09:18 +0000
+Message-ID: <7701.patch.ea4fb2c88751@nixpkgs.nixlore.dev>
 In-Reply-To: <7701@nixpkgs.nixlore.dev>
 References: <7701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701/commits/a81190237015922c0a930d2e839aa3dcd46ed688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701/commits/ea4fb2c887516552419fa431c988951eed21199a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/anki/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/inspectrum/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/games/anki/default.nix b/pkgs/games/anki/default.nix
-index f4fff289fec8..a298b379c0f8 100644
---- a/pkgs/games/anki/default.nix
-+++ b/pkgs/games/anki/default.nix
-@@ -7,7 +7,7 @@
- }:
+diff --git a/pkgs/applications/misc/inspectrum/default.nix b/pkgs/applications/misc/inspectrum/default.nix
+index 1736581a30f1..536582e4ee71 100644
+--- a/pkgs/applications/misc/inspectrum/default.nix
++++ b/pkgs/applications/misc/inspectrum/default.nix
+@@ -1,17 +1,17 @@
+-{ stdenv, fetchFromGitHub, pkgconfig, cmake, fftwFloat, qt5 }:
++{ stdenv, fetchFromGitHub, pkgconfig, cmake, boost, fftwFloat, qt5, gnuradio }:
  
- let
--    version = "2.0.33";
-+    version = "2.0.35";
- in
  stdenv.mkDerivation rec {
-     name = "anki-${version}";
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-         "http://ankisrs.net/download/mirror/${name}.tgz"
-         "http://ankisrs.net/download/mirror/archive/${name}.tgz"
-       ];
--      sha256 = "1d5rf5gcw98m38wam6wh3hyh7qd78ws7zipm67xg744flqsjrzmr";
-+      sha256 = "1d7k38xzw1nbg83d1aqxf2f76fv3hn2fry99k3vf4lgmhndj52mv";
-     };
+   name = "inspectrum-${version}";
+-  version = "20160103";
++  version = "20160403";
  
-     pythonPath = [ pyqt4 pysqlite sqlalchemy pyaudio beautifulsoup httplib2 ]
+   src = fetchFromGitHub {
+     owner = "miek";
+     repo = "inspectrum";
+-    rev = "a60d711b46130d37b7c05074285558cd67a28820";
+-    sha256 = "1q7izpyi7c9qszygiaq0zs3swihxlss3n52q7wx2jq97hdi2hmzy";
++    rev = "27381dbb30f59267a429c04d17d792d3953a6b99";
++    sha256 = "0y4j62khq6fcv2qqlqi0kn2ix821m5gcqzg72nhc2zzfb3cdm9nm";
+   };
+ 
+-  buildInputs = [ pkgconfig cmake qt5.qtbase fftwFloat ];
++  buildInputs = [ pkgconfig cmake qt5.qtbase fftwFloat boost gnuradio ];
+   
+   meta = with stdenv.lib; {
+     description = "Tool for analysing captured signals from sdr receivers";
