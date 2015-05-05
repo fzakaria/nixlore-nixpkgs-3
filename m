@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "rbvermaa" <rbvermaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Replace obsolete Haskell code with Haskell NG
-Date: Mon, 04 May 2015 10:45:33 +0000
-Message-ID: <7465.merged.1430736333@nixpkgs.nixlore.dev>
-In-Reply-To: <7465@nixpkgs.nixlore.dev>
-References: <7465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix hash of eclipse_sdk_442_hash 32bit
+Date: Tue, 05 May 2015 09:05:05 +0000
+Message-ID: <7500.merged.1430816705@nixpkgs.nixlore.dev>
+In-Reply-To: <7500@nixpkgs.nixlore.dev>
+References: <7500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7465
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7500
+X-GitHub-Login: rbvermaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23365282b08694861cf24ccba8dbe1943177eadc.
+Merged into master as 8092931f809a119ea413812c3ecea828273657be.
