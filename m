@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unify the nixos and nixpkgs channel structures?
-Date: Wed, 06 May 2015 06:08:04 +0000
-Message-ID: <7659.c99336406@nixpkgs.nixlore.dev>
-In-Reply-To: <7659@nixpkgs.nixlore.dev>
-References: <7659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix #7279, attribute interpreterName missing
+Date: Wed, 06 May 2015 06:37:15 +0000
+Message-ID: <7691.c99343666@nixpkgs.nixlore.dev>
+In-Reply-To: <7691@nixpkgs.nixlore.dev>
+References: <7691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7659#issuecomment-99336406
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7691#issuecomment-99343666
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat @cstrahan I don't see any `haskellngPackages.self` in nix-repl, so I assume the `packageOverrides` idiom can be made to work without making self/pkgs an attribute in the attribute set being overridden? Obviously we want overriding to work, but if it can be done without exposing `pkgs` all the better, as at it confusing and redundant (IMO) to expose self/pkgs as an attribute in the resulting fix-point attribute set.
+I have a local git clone. Tried to revert it to older versions and somehow I still can't reproduce this error. It must depend on some state that I somehow altered. Either that or it's transient..
