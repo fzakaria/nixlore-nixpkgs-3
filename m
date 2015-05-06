@@ -1,15 +1,19 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "ericbmerritt" <ericbmerritt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] update ingen
-Date: Wed, 06 May 2015 17:26:35 +0000
-Message-ID: <7678.merged.1430933195@nixpkgs.nixlore.dev>
-In-Reply-To: <7678@nixpkgs.nixlore.dev>
-References: <7678@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libev: Resolve build problem on OSX 10.9.5
+Date: Wed, 06 May 2015 17:35:58 +0000
+Message-ID: <7732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7678
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7732
+X-GitHub-Login: ericbmerritt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9cb6ebe15ee0a272fe648f8806edbccddbb5c6c1.
+At least on OSX 10.9.5 libev relies on some gnu99 specific
+keywords. Explicitly setting that flag in the CFLAGS variable solves
+the problem.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7732
+base-commit: e50afd12b7647921a18336add9fd81e8798b3d6d
