@@ -1,15 +1,15 @@
-From: "Havvy" <Havvy@users.noreply.github.com>
+From: "Shados" <Shados@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Docs: non-empty value -> true
-Date: Wed, 06 May 2015 03:46:16 +0000
-Message-ID: <7713.c99312731@nixpkgs.nixlore.dev>
-In-Reply-To: <7713@nixpkgs.nixlore.dev>
-References: <7713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grub2: Fix EFI-only installation
+Date: Wed, 06 May 2015 03:55:03 +0000
+Message-ID: <7643.c99313435@nixpkgs.nixlore.dev>
+In-Reply-To: <7643@nixpkgs.nixlore.dev>
+References: <7643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7713#issuecomment-99312731
-X-GitHub-Login: Havvy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7643#issuecomment-99313435
+X-GitHub-Login: Shados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure. The documentation wasn't /wrong/, but it was being pedantically annoying. Sure, any value that evaluates to non-zero works, but it's quicker to parse and understand from a human perspective if we just tell them to use `true`, not to mention the conference of code style.
+@wkennington: `devices` is only used in install-grub.pl when checking if grub's configuration state has changed and when doing grub-bios installation, so this shouldn't have any unexpected effects. That said, probably the option description(s) should be updated to reflect that it's only really used for/required by BIOS installations, not EFI ones.
