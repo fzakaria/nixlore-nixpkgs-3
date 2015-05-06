@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] WIP: splitting packages into multiple outputs
-Date: Wed, 06 May 2015 16:57:57 +0000
-Message-ID: <7701.c99537406@nixpkgs.nixlore.dev>
-In-Reply-To: <7701@nixpkgs.nixlore.dev>
-References: <7701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add ir.lv2, a convolution plugin.
+Date: Wed, 06 May 2015 17:01:29 +0000
+Message-ID: <7715.merged.1430931689@nixpkgs.nixlore.dev>
+In-Reply-To: <7715@nixpkgs.nixlore.dev>
+References: <7715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7701#issuecomment-99537406
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7715
+X-GitHub-Login: cillianderoiste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat perhaps about your mounting problems, you could try not splitting the mount.\* related packages, or btrfs util related packages etc..
+Merged into master as cb9a681131cc31d1393864679d1d493d4728630b.
