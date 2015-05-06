@@ -1,18 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "qknight" <qknight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Add service for taskserver
-Date: Wed, 06 May 2015 14:22:31 +0000
-Message-ID: <7729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postfix service: description enhancement
+Date: Wed, 06 May 2015 15:24:06 +0000
+Message-ID: <7651.c99513188@nixpkgs.nixlore.dev>
+In-Reply-To: <7651@nixpkgs.nixlore.dev>
+References: <7651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7729
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7651#issuecomment-99513188
+X-GitHub-Login: qknight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd like to see taskwarrior/taskserver added as service.
+maybe you are right and we really should not add 8 lines of description as it is too much for git to handle. maybe a grandiose idea not including it, especially since new users will have postfix's manpages already installed before they configure the service.
 
-Anyone looking into this? I'd do it myself if nobody wants to (just asking here, so no work is doubled). Though it could take some while until I get it working as I have not much time atm.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/7729
+but feel free to not include it, google is always there for the rescue ;-)
