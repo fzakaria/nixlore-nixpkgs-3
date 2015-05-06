@@ -1,15 +1,19 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "berdario" <berdario@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix #7279, attribute interpreterName missing
-Date: Wed, 06 May 2015 06:37:15 +0000
-Message-ID: <7691.c99343666@nixpkgs.nixlore.dev>
-In-Reply-To: <7691@nixpkgs.nixlore.dev>
-References: <7691@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Enable old pythons' wide builds
+Date: Wed, 06 May 2015 06:57:57 +0000
+Message-ID: <7724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7691#issuecomment-99343666
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7724
+X-GitHub-Login: berdario
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a local git clone. Tried to revert it to older versions and somehow I still can't reproduce this error. It must depend on some state that I somehow altered. Either that or it's transient..
+You might want to make this configurable for the user, rather than just merging this straight away. Anyhow I think that this should be the default, rather than the narrow builds.
+
+Wide builds are the "correct" choice and won't fail at runtime. They also expose the same behavior as Python >= 3.3 . The tradeoff is obviously memory consumption.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7724
+base-commit: dfaf86119e5886108737e1f04f7d9ad5fae7347f
