@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "qknight" <qknight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Replace obsolete Haskell code with Haskell NG
-Date: Tue, 05 May 2015 21:08:22 +0000
-Message-ID: <7465.c99221829@nixpkgs.nixlore.dev>
-In-Reply-To: <7465@nixpkgs.nixlore.dev>
-References: <7465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] /run/mysqld now 0755 (instead 0700)
+Date: Wed, 06 May 2015 23:51:38 +0000
+Message-ID: <7482.c99650724@nixpkgs.nixlore.dev>
+In-Reply-To: <7482@nixpkgs.nixlore.dev>
+References: <7482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7465#issuecomment-99221829
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7482#issuecomment-99650724
+X-GitHub-Login: qknight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti can we now disable haskell-updates job on hydra?
+@monocell i don't understand your point
+
+edit: oh, now i understand and since i create both with 0755 it does not matter anymore.
