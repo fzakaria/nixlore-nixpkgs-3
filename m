@@ -1,52 +1,68 @@
-From: "Benjamin Saunders" <ben.e.saunders@gmail.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libuv: version 1.4.2
-Date: Wed, 06 May 2015 01:46:24 +0000
-Message-ID: <7720.patch.7f00ab7f674f@nixpkgs.nixlore.dev>
-In-Reply-To: <7720@nixpkgs.nixlore.dev>
-References: <7720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add the google-cloud-sdk package
+Date: Wed, 06 May 2015 01:54:17 +0000
+Message-ID: <7717.c99285758@nixpkgs.nixlore.dev>
+In-Reply-To: <7717@nixpkgs.nixlore.dev>
+References: <7717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7720/commits/7f00ab7f674f29ec220176a094c99161cab6a3a5
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7717#issuecomment-99285758
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libuv/default.nix | 2 +-
- pkgs/top-level/all-packages.nix              | 4 +++-
- 2 files changed, 4 insertions(+), 2 deletions(-)
+Ok, I think something like this would do (though I haven't tested it yet):
 
-diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
-index 3ce377dfb08a..f85c2bef1853 100644
---- a/pkgs/development/libraries/libuv/default.nix
-+++ b/pkgs/development/libraries/libuv/default.nix
-@@ -105,5 +105,5 @@ in
-   //
-   mapAttrs (v: h: mkWithAutotools stable (toVersion v) h) {
-     v1_2_0 = "1nbp8qpgw64gl9nrjzxw0ndv1m64cfms0cy5a2883vw6877kizmx";
--    v1_4_0 = "17k028gn07vb9in440wbf0ar0rdl8bi5v4shm8nhj22vfb18dhl5";
-+    v1_4_2 = "03ffyjyz92ipi2im05hvlx7jypv9c8fyp90zqyr91w7vszskxnxw";
-   }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 648d78749f24..4372d2283cdf 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1884,7 +1884,7 @@ let
-   else
-     nodePackages_0_12;
- 
--  iojs = callPackage ../development/web/iojs { libuv = libuvVersions.v1_4_0; };
-+  iojs = callPackage ../development/web/iojs { libuv = libuvVersions.v1_4_2; };
- 
-   iojsPackages = callPackage ./node-packages.nix { self = iojsPackages; nodejs = iojs; };
- 
-@@ -6936,6 +6936,8 @@ let
-     automake = automake113x; # fails with 14
-   });
- 
-+  libuv = libuvVersions.v1_4_2;
-+
-   libv4l = lowPrio (v4l_utils.override {
-     alsaLib = null;
-     libX11 = null;
+``` nix
+{stdenv, lib, fetchurl, python27, makeWrapper, crcmod ? null}:
+
+# crcmod improves the performance of gsutil
+
+stdenv.mkDerivation rec {
+  version = "0.9.58";
+  name = "google-cloud-sdk-${version}";
+
+  src = fetchurl {
+    url = "https://dl.google.com/dl/cloudsdk/release/packages/google-cloud-sdk-coretools-linux-static-20150429151447.tar.gz";
+    sha256 = "0sak1fmm7z7ry1k2r67a13mpgi55rbnx81s0y0xhd86dm5aw4f48";
+  };
+
+  buildInputs = [python27 makeWrapper];
+
+  phases = [ "unpackPhase" "buildPhase" "fixupPhase" ];
+
+  installPhase = ''
+    mkdir -p "$out"
+
+    # create wrappers with correct env
+    for program in gcloud bq gsutil git-credential-gcloud.sh; do
+      programPath="$out/google-cloud-sdk/bin/$program"
+      wrapper="$out/bin/$program"
+      ${if (crcmod != null) then ''
+      extraArgs="--prefix PYTHONPATH : ${crcmod}/${python27.sitePackages}"
+      '' else ''
+      extraArgs=""
+      ''};
+      makeWrapper "$programPath" "$wrapper" \
+          --set CLOUDSDK_PYTHON "${python27}/bin/python" \
+          $extraAgs
+    done
+
+    # install man pages
+    mv "$out/google-cloud-sdk/help/man" "$out"
+
+    # setup bash completion
+    mkdir -p "$out/etc/bash_completion.d/"
+    mv "$out/google-cloud-sdk/completion.bash.inc" "$out/etc/bash_completion.d/gcloud.inc"
+  '';
+
+  meta = with lib; {
+    description = "Tools for the google cloud platform";
+    longDescription = "The Google Cloud SDK. This package has the programs: gcloud, gsutil, and bq";
+    homepage = "https://cloud.google.com/sdk/";
+    maintainers = with maintainers; [stephenmw];
+    platforms = platforms.all;
+  };
+}
+```
