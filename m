@@ -1,68 +1,108 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add the google-cloud-sdk package
-Date: Wed, 06 May 2015 01:54:17 +0000
-Message-ID: <7717.c99285758@nixpkgs.nixlore.dev>
-In-Reply-To: <7717@nixpkgs.nixlore.dev>
-References: <7717@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] less: Update source package hash
+Date: Wed, 06 May 2015 02:14:29 +0000
+Message-ID: <7721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7717#issuecomment-99285758
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7721
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, I think something like this would do (though I haven't tested it yet):
+Upstream less seems to have changed the distribution package slightly.
 
-``` nix
-{stdenv, lib, fetchurl, python27, makeWrapper, crcmod ? null}:
+This is the diff (got the former package from http://mirror.pistoncloud.com/source/less-475.tar.gz):
 
-# crcmod improves the performance of gsutil
-
-stdenv.mkDerivation rec {
-  version = "0.9.58";
-  name = "google-cloud-sdk-${version}";
-
-  src = fetchurl {
-    url = "https://dl.google.com/dl/cloudsdk/release/packages/google-cloud-sdk-coretools-linux-static-20150429151447.tar.gz";
-    sha256 = "0sak1fmm7z7ry1k2r67a13mpgi55rbnx81s0y0xhd86dm5aw4f48";
-  };
-
-  buildInputs = [python27 makeWrapper];
-
-  phases = [ "unpackPhase" "buildPhase" "fixupPhase" ];
-
-  installPhase = ''
-    mkdir -p "$out"
-
-    # create wrappers with correct env
-    for program in gcloud bq gsutil git-credential-gcloud.sh; do
-      programPath="$out/google-cloud-sdk/bin/$program"
-      wrapper="$out/bin/$program"
-      ${if (crcmod != null) then ''
-      extraArgs="--prefix PYTHONPATH : ${crcmod}/${python27.sitePackages}"
-      '' else ''
-      extraArgs=""
-      ''};
-      makeWrapper "$programPath" "$wrapper" \
-          --set CLOUDSDK_PYTHON "${python27}/bin/python" \
-          $extraAgs
-    done
-
-    # install man pages
-    mv "$out/google-cloud-sdk/help/man" "$out"
-
-    # setup bash completion
-    mkdir -p "$out/etc/bash_completion.d/"
-    mv "$out/google-cloud-sdk/completion.bash.inc" "$out/etc/bash_completion.d/gcloud.inc"
-  '';
-
-  meta = with lib; {
-    description = "Tools for the google cloud platform";
-    longDescription = "The Google Cloud SDK. This package has the programs: gcloud, gsutil, and bq";
-    homepage = "https://cloud.google.com/sdk/";
-    maintainers = with maintainers; [stephenmw];
-    platforms = platforms.all;
-  };
-}
 ```
+diff --git old/less-475/README new/less-475/README
+index 2d25c85..ed2bfb1 100644
+--- old/less-475/README
++++ new/less-475/README
+@@ -1,7 +1,7 @@
+
+                             Less, version 475
+
+-    This is the distribution of less, version 475, released 05 Mar 2015.
++    This is the distribution of less, version 475, released 02 May 2015.
+     This program is part of the GNU project (http://www.gnu.org).
+
+     This program is free software.  You may redistribute it and/or
+diff --git old/less-475/filename.c new/less-475/filename.c
+index 290ba23..7e95d83 100644
+--- old/less-475/filename.c
++++ new/less-475/filename.c
+@@ -979,7 +979,7 @@ close_altfile(altfilename, filename, pipefd)
+            return;
+    if (num_pct_s(lessclose) > 2) 
+    {
+-       error("Invalid LESSCLOSE variable");
++       error("Invalid LESSCLOSE variable", NULL_PARG);
+        return;
+    }
+    len = (int) (strlen(lessclose) + strlen(filename) + strlen(altfilename) + 2);
+diff --git old/less-475/less.man new/less-475/less.man
+index 8c1430a..998c6b1 100644
+--- old/less-475/less.man
++++ new/less-475/less.man
+@@ -1632,4 +1632,4 @@ LESS(1)                     General Commands Manual                    LESS(1)
+
+
+
+-                           Version 475: 05 Mar 2015                    LESS(1)
++                           Version 475: 02 May 2015                    LESS(1)
+diff --git old/less-475/less.nro new/less-475/less.nro
+index 2a703c8..7b00158 100644
+--- old/less-475/less.nro
++++ new/less-475/less.nro
+@@ -1,4 +1,4 @@
+-.TH LESS 1 "Version 475: 05 Mar 2015"
++.TH LESS 1 "Version 475: 02 May 2015"
+ .SH NAME
+ less \- opposite of more
+ .SH SYNOPSIS
+diff --git old/less-475/lessecho.man new/less-475/lessecho.man
+index a5bd9cd..b3a002e 100644
+--- old/less-475/lessecho.man
++++ new/less-475/lessecho.man
+@@ -51,4 +51,4 @@ LESSECHO(1)                 General Commands Manual                LESSECHO(1)
+
+
+
+-                           Version 475: 05 Mar 2015                LESSECHO(1)
++                           Version 475: 02 May 2015                LESSECHO(1)
+diff --git old/less-475/lessecho.nro new/less-475/lessecho.nro
+index 75285df..04b0656 100644
+--- old/less-475/lessecho.nro
++++ new/less-475/lessecho.nro
+@@ -1,4 +1,4 @@
+-.TH LESSECHO 1 "Version 475: 05 Mar 2015"
++.TH LESSECHO 1 "Version 475: 02 May 2015"
+ .SH NAME
+ lessecho \- expand metacharacters
+ .SH SYNOPSIS
+diff --git old/less-475/lesskey.man new/less-475/lesskey.man
+index 76e1fe9..865367b 100644
+--- old/less-475/lesskey.man
++++ new/less-475/lesskey.man
+@@ -355,4 +355,4 @@ LESSKEY(1)                  General Commands Manual                 LESSKEY(1)
+
+
+
+-                           Version 475: 05 Mar 2015                 LESSKEY(1)
++                           Version 475: 02 May 2015                 LESSKEY(1)
+diff --git old/less-475/lesskey.nro new/less-475/lesskey.nro
+index fb62e8d..0f28994 100644
+--- old/less-475/lesskey.nro
++++ new/less-475/lesskey.nro
+@@ -1,4 +1,4 @@
+-.TH LESSKEY 1 "Version 475: 05 Mar 2015"
++.TH LESSKEY 1 "Version 475: 02 May 2015"
+ .SH NAME
+ lesskey \- specify key bindings for less
+ .SH SYNOPSIS
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7721
+base-commit: dfaf86119e5886108737e1f04f7d9ad5fae7347f
