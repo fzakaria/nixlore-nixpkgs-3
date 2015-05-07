@@ -1,15 +1,15 @@
-From: "krisajenkins" <krisajenkins@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix elm-0.15 with ghc 7.10.x
-Date: Thu, 07 May 2015 10:37:59 +0000
-Message-ID: <7639.c99808604@nixpkgs.nixlore.dev>
-In-Reply-To: <7639@nixpkgs.nixlore.dev>
-References: <7639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ARM changes for the Jetson TK1 (and other multiplatform boards)
+Date: Thu, 07 May 2015 10:42:39 +0000
+Message-ID: <7740.c99810282@nixpkgs.nixlore.dev>
+In-Reply-To: <7740@nixpkgs.nixlore.dev>
+References: <7740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7639#issuecomment-99808604
-X-GitHub-Login: krisajenkins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7740#issuecomment-99810282
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW, I've submitted PR #7540 to get Elm 0.15 working with haskellPackages and 7.8.4. I'm surprised the difference for this patch is so large, but I don't know anything about the haskellngPackages setup, or 7.10. Still, while I'm here it seems worth linking these two PRs with a comment. :-)
+@Jookia I believe the distro scripts look for both `extlinux/extlinux.conf` and `boot.scr.uimg`, where the latter is a script wrapped with `mkuimage`. Also, I think an extlinux menu entry can have  `LOCALBOOT`  tag which runs some predefined command from the U-Boot environment.
