@@ -1,15 +1,17 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "qknight" <qknight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: propagatedUserEnvPackages vs. propagatedUserEnvPkgs
-Date: Wed, 15 Apr 2015 11:50:05 +0000
-Message-ID: <776.c93348372@nixpkgs.nixlore.dev>
-In-Reply-To: <776@nixpkgs.nixlore.dev>
-References: <776@nixpkgs.nixlore.dev>
+Subject: Re: kstars - INDI Drivers directory
+Date: Thu, 07 May 2015 10:14:01 +0000
+Message-ID: <714.c99803818@nixpkgs.nixlore.dev>
+In-Reply-To: <714@nixpkgs.nixlore.dev>
+References: <714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/776#issuecomment-93348372
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/714#issuecomment-99803818
+X-GitHub-Login: qknight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kirelagin Whereas every attribute in a derivation gets passed as environment variable to the builder, `passthru` variables are not, that's it. Hence it's used for further metadata for the derivation, that doesn't belong to the `meta` attribute.
+i must have assumed that the software is broken because of that, maybe it is just a issue for computer-controllable telescope stuff then.
+
+thanks
