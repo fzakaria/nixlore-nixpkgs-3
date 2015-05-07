@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powerline: beta -> 2.1
-Date: Thu, 07 May 2015 21:25:32 +0000
-Message-ID: <7751.merged.1431033932@nixpkgs.nixlore.dev>
-In-Reply-To: <7751@nixpkgs.nixlore.dev>
-References: <7751@nixpkgs.nixlore.dev>
+Subject: Re: kopete fails to build on staging
+Date: Thu, 07 May 2015 22:04:42 +0000
+Message-ID: <7754.c100033914@nixpkgs.nixlore.dev>
+In-Reply-To: <7754@nixpkgs.nixlore.dev>
+References: <7754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7751
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7754#issuecomment-100033914
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 356236832d197b02757c2296c963a295a102f1d7.
+@lethalman Looks like it needs this patch: https://bugs.kde.org/show_bug.cgi?id=345162
