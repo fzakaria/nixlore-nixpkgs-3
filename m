@@ -1,15 +1,15 @@
-From: "dmalikov" <dmalikov@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: support hdevtools in haskellng infrastructure
-Date: Thu, 07 May 2015 08:06:22 +0000
-Message-ID: <7695.c99762802@nixpkgs.nixlore.dev>
-In-Reply-To: <7695@nixpkgs.nixlore.dev>
-References: <7695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add wpa_supplicant p2p patch (important fix for wifi users)
+Date: Thu, 07 May 2015 08:52:33 +0000
+Message-ID: <7731.c99778531@nixpkgs.nixlore.dev>
+In-Reply-To: <7731@nixpkgs.nixlore.dev>
+References: <7731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7695#issuecomment-99762802
-X-GitHub-Login: dmalikov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7731#issuecomment-99778531
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti so could these settings be considered valid?
+Please download that patch via `fetchpatch` as part of the build instead of checking it into the Nixpkgs repository.
