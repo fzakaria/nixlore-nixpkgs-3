@@ -1,75 +1,60 @@
 From: "codyopel" <codyopel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] librem: remove static library
-Date: Thu, 07 May 2015 15:48:02 +0000
-Message-ID: <7749.patch.594eeef80cca@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] spandsp: don't propogate audiofile
+Date: Thu, 07 May 2015 15:48:03 +0000
+Message-ID: <7749.patch.f0b3a05e977d@nixpkgs.nixlore.dev>
 In-Reply-To: <7749@nixpkgs.nixlore.dev>
 References: <7749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7749/commits/594eeef80cca366df18377f1d763f8b228bd59f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7749/commits/f0b3a05e977df93b6b926d18b51fa2c6c204425c
 X-GitHub-Login: codyopel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/librem/default.nix | 43 +++++++++++--------
- 1 file changed, 24 insertions(+), 19 deletions(-)
+ .../development/libraries/spandsp/default.nix | 31 ++++++++++---------
+ 1 file changed, 16 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/libraries/librem/default.nix b/pkgs/development/libraries/librem/default.nix
-index 165e16a88238..99fba681900c 100644
---- a/pkgs/development/libraries/librem/default.nix
-+++ b/pkgs/development/libraries/librem/default.nix
-@@ -1,28 +1,33 @@
--{stdenv, fetchurl, zlib, openssl, libre}:
-+{ stdenv, fetchurl, libre, openssl, zlib }:
+diff --git a/pkgs/development/libraries/spandsp/default.nix b/pkgs/development/libraries/spandsp/default.nix
+index 24dc443ca705..3d77d72eef7b 100644
+--- a/pkgs/development/libraries/spandsp/default.nix
++++ b/pkgs/development/libraries/spandsp/default.nix
+@@ -1,21 +1,22 @@
+-{stdenv, fetchurl, audiofile, libtiff}:
++{ stdenv, fetchurl, audiofile, libtiff }:
 +
  stdenv.mkDerivation rec {
--  version = "0.4.6";
-   name = "librem-${version}";
--  src=fetchurl {
-+  version = "0.4.6";
+-  version = "0.0.6";
+-  name = "spandsp-${version}";
++  name = "spandsp-0.0.6";
 +
-+  src = fetchurl {
-     url = "http://www.creytiv.com/pub/rem-${version}.tar.gz";
-     sha256 = "0rgqy9pqn730ijxvz1gk0virsf6jwjmq02s99jqqrfm3p0g6zs3w";
+   src=fetchurl {
+-    url = "http://www.soft-switch.org/downloads/spandsp/spandsp-${version}.tar.gz";
++    url = "http://www.soft-switch.org/downloads/spandsp/${name}.tar.gz";
+     sha256 = "0rclrkyspzk575v8fslzjpgp4y2s4x7xk3r55ycvpi4agv33l1fc";
    };
--  buildInputs = [zlib openssl libre];
-+
-   makeFlags = [
--    "LIBRE_MK=${libre}/share/re/re.mk"
-+    "PREFIX=$(out)"
-     "LIBRE_INC=${libre}/include/re"
--    ''PREFIX=$(out)''
--  ]
--  ++ stdenv.lib.optional (stdenv.cc.cc != null) "SYSROOT_ALT=${stdenv.cc.cc}"
--  ++ stdenv.lib.optional (stdenv.cc.libc != null) "SYSROOT=${stdenv.cc.libc}"
--  ;
+-  buildInputs = [];
+-  propagatedBuildInputs = [audiofile libtiff];
 -  meta = {
--    homepage = "http://www.creytiv.com/rem.html";
+-    homepage = "http://www.creytiv.com/baresip.html";
 -    platforms = with stdenv.lib.platforms; linux;
 -    maintainers = with stdenv.lib.maintainers; [raskin];
--    license = with stdenv.lib.licenses; bsd3;
+-    license = with stdenv.lib.licenses; gpl2;
+-    downloadPage = "http://www.soft-switch.org/downloads/spandsp/";
 -    inherit version;
--    downloadPage = "http://www.creytiv.com/pub/";
 -    updateWalker = true;
--    downloadURLRegexp = "/rem-.*[.]tar[.].*";
-+    "LIBRE_MK=${libre}/share/re/re.mk"
-+  ] ++ stdenv.lib.optional (stdenv.cc.cc != null) "SYSROOT_ALT=${stdenv.cc.cc}"
-+    ++ stdenv.lib.optional (stdenv.cc.libc != null) "SYSROOT=${stdenv.cc.libc}";
 +
-+  buildInputs = [ libre openssl zlib ];
++  buildInputs = [ audiofile ];
 +
-+  postInstall = ''
-+    # Remove static object
-+    rm -f $out/lib/librem.a
-+  '';
++  propagatedBuildInputs = [ libtiff ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Portable generic library for real-time audio and video processing";
-+    homepage = http://www.creytiv.com/rem.html;
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ raskin ];
++    description = "SpanDSP is a library of DSP functions for telephony";
++    homepage = http://www.soft-switch.org/;
 +    platforms = platforms.linux;
++    maintainers = with maintainers; [ raskin ];
++    license = licenses.gpl2;
    };
  }
+-
