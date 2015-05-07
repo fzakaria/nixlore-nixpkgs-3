@@ -1,69 +1,41 @@
-From: "codyopel" <codyopel@gmail.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stxxl: refactor
-Date: Thu, 07 May 2015 10:08:27 +0000
-Message-ID: <7741.patch.e9b093bc9851@nixpkgs.nixlore.dev>
-In-Reply-To: <7741@nixpkgs.nixlore.dev>
-References: <7741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ARM changes for the Jetson TK1 (and other multiplatform boards)
+Date: Thu, 07 May 2015 10:19:21 +0000
+Message-ID: <7740.c99804720@nixpkgs.nixlore.dev>
+In-Reply-To: <7740@nixpkgs.nixlore.dev>
+References: <7740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7741/commits/e9b093bc9851a05eac2e1a0a9340c0c3a8d4e605
-X-GitHub-Login: codyopel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7740#issuecomment-99804720
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/stxxl/default.nix | 30 ++++++++++++++------
- 1 file changed, 22 insertions(+), 8 deletions(-)
+This is my boot script generator in its current form: https://github.com/dezgeg/nixpkgs/commit/296a8f7d09b3579fc138901ca764764be74e3ca6
 
-diff --git a/pkgs/development/libraries/stxxl/default.nix b/pkgs/development/libraries/stxxl/default.nix
-index 23590f17ca88..9fb25aa36e0a 100644
---- a/pkgs/development/libraries/stxxl/default.nix
-+++ b/pkgs/development/libraries/stxxl/default.nix
-@@ -1,24 +1,38 @@
--{stdenv, fetchurl, cmake, parallel ? true }:
-+{ stdenv, fetchurl, cmake
-+, parallel ? true
-+}:
-+
-+let
-+  mkFlag = optset: flag: if optset then "-D${flag}=ON" else "-D${flag}=OFF";
-+in
- 
- stdenv.mkDerivation rec {
--  name = "stxxl-1.4.1";
-+  name = "stxxl-${version}";
-+  version = "1.4.1";
- 
-   src = fetchurl {
--    url = "https://github.com/stxxl/stxxl/archive/1.4.1.tar.gz";
-+    url = "https://github.com/stxxl/stxxl/archive/${version}.tar.gz";
-     sha256 = "54006a5fccd1435abc2f3ec201997a4d7dacddb984d2717f62191798e5372f6c";
-   };
- 
--  buildInputs = [ cmake ];
-+  nativeBuildInputs = [ cmake ];
- 
--  cmakeFlags = let parallel_str = if parallel then "ON" else "OFF"; in "-DUSE_GNU_PARALLEL=${parallel_str}";
-+  cmakeFlags = [
-+    "-DBUILD_SHARED_LIBS=ON"
-+    "-DBUILD_STATIC_LIBS=OFF"
-+    "-DCMAKE_BUILD_TYPE=Release"
-+    (mkFlag parallel "USE_GNU_PARALLEL")
-+  ];
- 
-   passthru = {
-     inherit parallel;
-   };
- 
--  meta = {
--    homepage = https://github.com/stxxl/stxxl;
-+  meta = with stdenv.lib; {
-     description = "An implementation of the C++ standard template library STL for external memory (out-of-core) computations";
--    license = stdenv.lib.licenses.boost;
-+    homepage = https://github.com/stxxl/stxxl;
-+    license = licenses.boost;
-+    maintainers = with maintainers; [ ];
-+    platforms = platforms.all;
-   };
- }
+It copies the kernels, initrds and DTBs (currently every available DTB) to `/boot/kernels`, generates an `/boot/extlinux/extlinux.conf` of this form, directly suitable for U-Boot:
+
+```
+TIMEOUT 50
+
+LABEL NixOS - Default (2015-06-07 13:01 - 15.05.git.d9e5a9dM)
+  LINUX ../kernels/5dc9l85nvk0d3k6q622r2jm5jcch8801-linux-4.0.1-zImage
+  INITRD ../kernels/kjdwl13fcjklmfz555r0vgnfgnr6a0cs-initrd-initrd
+  FDTDIR ../kernels/5dc9l85nvk0d3k6q622r2jm5jcch8801-linux-4.0.1-dtbs
+  APPEND systemConfig=/nix/store/q6qig44lc8a8x13xrpngxpsvajkkakc5-nixos-15.05.git.d9e5a9dM init=/nix/store/q6qig44lc8a8x13xrpngxpsvajkkakc5-nixos-15.05.git.d9e5a9dM/init loglevel=4 console=ttyS0,115200n8
+
+LABEL NixOS - Configuration 2 (2015-06-07 13:01 - 15.05.git.d9e5a9dM)
+  LINUX ../kernels/5dc9l85nvk0d3k6q622r2jm5jcch8801-linux-4.0.1-zImage
+  INITRD ../kernels/kjdwl13fcjklmfz555r0vgnfgnr6a0cs-initrd-initrd
+  FDTDIR ../kernels/5dc9l85nvk0d3k6q622r2jm5jcch8801-linux-4.0.1-dtbs
+  APPEND systemConfig=/nix/store/q6qig44lc8a8x13xrpngxpsvajkkakc5-nixos-15.05.git.d9e5a9dM init=/nix/store/q6qig44lc8a8x13xrpngxpsvajkkakc5-nixos-15.05.git.d9e5a9dM/init loglevel=4 console=ttyS0,115200n8
+
+LABEL NixOS - Configuration 1 (2015-06-07 12:51 - 15.05.git.d9e5a9dM)
+  LINUX ../kernels/5dc9l85nvk0d3k6q622r2jm5jcch8801-linux-4.0.1-zImage
+  INITRD ../kernels/kjdwl13fcjklmfz555r0vgnfgnr6a0cs-initrd-initrd
+  FDTDIR ../kernels/5dc9l85nvk0d3k6q622r2jm5jcch8801-linux-4.0.1-dtbs
+  APPEND systemConfig=/nix/store/i2ffqp1d0ip326yi2khgfl6fddzpww9i-nixos-15.05.git.d9e5a9dM init=/nix/store/i2ffqp1d0ip326yi2khgfl6fddzpww9i-nixos-15.05.git.d9e5a9dM/init loglevel=4 console=ttyS0,115200n8
+```
+
+I believe the `extlinux.conf` format is what upstream U-Boot is in progress of migrating to for cross-distro booting (here's the documentation: http://git.denx.de/?p=u-boot.git;a=blob;f=doc/README.distro;hb=refs/heads/master ). At least my U-Boot for Jetson can boot that out-of-the-box, and I believe the same is for at least RPi2 and Beaglebone.
