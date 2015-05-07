@@ -1,15 +1,15 @@
-From: "viric" <viric@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ARM changes for the Jetson TK1 (and other multiplatform boards)
-Date: Thu, 07 May 2015 13:01:16 +0000
-Message-ID: <7740.c99856504@nixpkgs.nixlore.dev>
-In-Reply-To: <7740@nixpkgs.nixlore.dev>
-References: <7740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsexy: add meta
+Date: Thu, 07 May 2015 13:01:39 +0000
+Message-ID: <7747.merged.1431003699@nixpkgs.nixlore.dev>
+In-Reply-To: <7747@nixpkgs.nixlore.dev>
+References: <7747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7740#issuecomment-99856504
-X-GitHub-Login: viric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7747
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One thing I encountered was the requirement to supply LOADADDR in "make uImage" building linux. It seems that you didn't need that. Is that the case? Do you use "make uImage"?
+Merged into master as 3545321e35bc5bb41617182b6b2bdab43960a02c.
