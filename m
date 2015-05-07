@@ -1,21 +1,46 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "Tuomas Tynkkynen" <tuomas.tynkkynen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] ARM changes for the Jetson TK1 (and other multiplatform boards)
-Date: Thu, 07 May 2015 09:29:12 +0000
-Message-ID: <7740@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] platforms: Add ARMv7 (hard float) multiplatform
+Date: Thu, 07 May 2015 09:29:13 +0000
+Message-ID: <7740.patch.0d5e144210a3@nixpkgs.nixlore.dev>
+In-Reply-To: <7740@nixpkgs.nixlore.dev>
+References: <7740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7740/commits/0d5e144210a3a2b2d486de88c26bff0fcb1e0b33
 X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These add the platform for hardfloat-capable ARMv7 boards that can boot with the `multi_v7_defconfig` kernel configuration. This can successfully build and boot on the nVIDIA Jetson TK1, apart from the boot script generator which I'm still working on.
-
-Even though this touches the kernel stuff this didn't cause any recompiles on x86.
-
-cc @viric @ambrop72 @Jookia (hopefully I won't break your setups :)
-
+Based on the 'multi_v7_defconfig' that supports numerous boards.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/7740
-base-commit: 074c4a7f789449f6212b6e5c5ead26969809e534
+ pkgs/top-level/platforms.nix | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
+diff --git a/pkgs/top-level/platforms.nix b/pkgs/top-level/platforms.nix
+index fc0fe23d4fb1..7127d6bc79d1 100644
+--- a/pkgs/top-level/platforms.nix
++++ b/pkgs/top-level/platforms.nix
+@@ -483,4 +483,22 @@ rec {
+       float = "hard";
+     };
+   };
++
++  armv7l-hf-multiplatform = {
++    name = "armv7l-hf-multiplatform";
++    kernelMajor = "2.6";
++    kernelHeadersBaseConfig = "multi_v7_defconfig";
++    kernelBaseConfig = "multi_v7_defconfig";
++    kernelArch = "arm";
++    kernelAutoModules = false;
++    kernelExtraConfig = "";
++    kernelTarget = "zImage";
++    kernelDTB = true;
++    uboot = null;
++    gcc = {
++      arch = "armv7-a";
++      fpu = "vfpv3-d16";
++      float = "hard";
++    };
++  };
+ }
