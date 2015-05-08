@@ -1,15 +1,15 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "ericbmerritt" <ericbmerritt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add EventStore package
-Date: Thu, 07 May 2015 22:27:19 +0000
-Message-ID: <7752.c100037896@nixpkgs.nixlore.dev>
-In-Reply-To: <7752@nixpkgs.nixlore.dev>
-References: <7752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libev: Resolve build problem on OSX 10.9.5
+Date: Fri, 08 May 2015 00:04:14 +0000
+Message-ID: <7732.c100051912@nixpkgs.nixlore.dev>
+In-Reply-To: <7732@nixpkgs.nixlore.dev>
+References: <7732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7752#issuecomment-100037896
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7732#issuecomment-100051912
+X-GitHub-Login: ericbmerritt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will conflict with #7739.
+@joachifm So your suggestion is to remove the isDarwin and simply set the CFLAGS everywhere? Confirm for me and I will update the patch.
