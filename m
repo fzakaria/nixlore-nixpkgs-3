@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] updating bitcoin to 0.10.1
-Date: Fri, 08 May 2015 10:41:52 +0000
-Message-ID: <7602.merged.1431081712@nixpkgs.nixlore.dev>
-In-Reply-To: <7602@nixpkgs.nixlore.dev>
-References: <7602@nixpkgs.nixlore.dev>
+Subject: Re: kde5: add printer
+Date: Fri, 08 May 2015 11:34:12 +0000
+Message-ID: <7588.c100201977@nixpkgs.nixlore.dev>
+In-Reply-To: <7588@nixpkgs.nixlore.dev>
+References: <7588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7602
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7588#issuecomment-100201977
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de1968122b3a95f32eaebbf137a838b139a33191.
+Is this the KDE 4 or KDE 5 print-manager?
