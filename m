@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Gitolite update
-Date: Fri, 08 May 2015 15:18:44 +0000
-Message-ID: <7755.c100270177@nixpkgs.nixlore.dev>
-In-Reply-To: <7755@nixpkgs.nixlore.dev>
-References: <7755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hackrf: new package
+Date: Fri, 08 May 2015 15:35:53 +0000
+Message-ID: <7762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7755#issuecomment-100270177
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7762
+X-GitHub-Login: sjmackenzie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @thoughtpolice
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7762
+base-commit: 3f88df10ca44d7ec76c97d78bee0b38f28863cea
