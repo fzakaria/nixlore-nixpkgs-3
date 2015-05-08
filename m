@@ -1,23 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Clang 3.6 build fails during configuration when using gcc 5.1 stdenv
-Date: Fri, 08 May 2015 14:02:15 +0000
-Message-ID: <7737.c100241070@nixpkgs.nixlore.dev>
-In-Reply-To: <7737@nixpkgs.nixlore.dev>
-References: <7737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: update default version to 4.9
+Date: Fri, 08 May 2015 14:19:10 +0000
+Message-ID: <7738.c100245290@nixpkgs.nixlore.dev>
+In-Reply-To: <7738@nixpkgs.nixlore.dev>
+References: <7738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7737#issuecomment-100241070
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7738#issuecomment-100245290
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was able to successfully build clang on master with gcc 5.1.Tested by adding this to all-packages.nix:
-
-``` nix
-llvmPackages_gcc51_36 = import ../development/compilers/llvm/3.6 {
-  stdenv = overrideCC stdenv gcc5;
-  inherit pkgs newScope fetchurl isl wrapCC;
-  inherit (stdenvAdapters) overrideCC;
-};
-```
+5.1 seems waaay too bleeding edge for me. Also, we'll have to decide how to deal with the ABI change.
