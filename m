@@ -1,16 +1,15 @@
-From: "codyopel" <codyopel@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add EventStore package
-Date: Fri, 08 May 2015 17:07:43 +0000
-Message-ID: <7752.c100300467@nixpkgs.nixlore.dev>
-In-Reply-To: <7752@nixpkgs.nixlore.dev>
-References: <7752@nixpkgs.nixlore.dev>
+Subject: Re: GITK without rebuilding all of git.
+Date: Fri, 08 May 2015 18:49:05 +0000
+Message-ID: <7726.c100325499@nixpkgs.nixlore.dev>
+In-Reply-To: <7726@nixpkgs.nixlore.dev>
+References: <7726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7752#issuecomment-100300467
-X-GitHub-Login: codyopel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7726#issuecomment-100325499
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a simple example of a generic expression:
-https://github.com/NixOS/nixpkgs/tree/master/pkgs/development/libraries/botan
+Ah, in hindsight looking at `pkgs/applications/version-management/git-and-tools/git/default.nix`, i guess git's build system will just decide based on whether tcl/tk is available?
