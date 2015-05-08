@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Haskell: explicit reflex-dom dependencies for GHCJS
-Date: Fri, 08 May 2015 20:11:01 +0000
-Message-ID: <7767.merged.1431115861@nixpkgs.nixlore.dev>
-In-Reply-To: <7767@nixpkgs.nixlore.dev>
-References: <7767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hackrf: new package
+Date: Fri, 08 May 2015 20:12:13 +0000
+Message-ID: <7762.merged.1431115933@nixpkgs.nixlore.dev>
+In-Reply-To: <7762@nixpkgs.nixlore.dev>
+References: <7762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7767
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7762
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13113b897dfc2a5258f87606ecfba4f8ecabf809.
+Merged into master as 52c1fab46d38e13b73dc6b16eaa204d680e4afdb.
