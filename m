@@ -1,15 +1,15 @@
-From: "jgeerds" <jgeerds@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Update cups to 2.0.2
-Date: Sat, 09 May 2015 22:10:12 +0000
-Message-ID: <7654.c100553917@nixpkgs.nixlore.dev>
-In-Reply-To: <7654@nixpkgs.nixlore.dev>
-References: <7654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsodium: refactor & remove duplicate
+Date: Sat, 09 May 2015 22:23:31 +0000
+Message-ID: <7744.merged.1431210211@nixpkgs.nixlore.dev>
+In-Reply-To: <7744@nixpkgs.nixlore.dev>
+References: <7744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7654#issuecomment-100553917
-X-GitHub-Login: jgeerds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7744
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll merge this PR in the next 24 hours. Last chance to say something about it
+Merged into master as 23d6f8e78e93a043bcdd0e5182c195dbcf6fcceb.
