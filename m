@@ -1,48 +1,42 @@
 From: "Jascha Geerds" <jg@ekby.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] taskserver: Add initial test
-Date: Sat, 09 May 2015 06:16:49 +0000
-Message-ID: <7771.patch.4eb044b057e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] taskserver: Fix awk in taskdctl
+Date: Sat, 09 May 2015 06:16:50 +0000
+Message-ID: <7771.patch.17e54917ce64@nixpkgs.nixlore.dev>
 In-Reply-To: <7771@nixpkgs.nixlore.dev>
 References: <7771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7771/commits/4eb044b057e4dd4c8aa6245e2394a256345a5e22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7771/commits/17e54917ce64b5a3f0a691e2edafcd38d2dcb403
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/taskserver.nix | 23 +++++++++++++++++++++++
- 1 file changed, 23 insertions(+)
- create mode 100644 nixos/tests/taskserver.nix
+ pkgs/servers/misc/taskserver/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/tests/taskserver.nix b/nixos/tests/taskserver.nix
-new file mode 100644
-index 000000000000..b2e031ae3078
---- /dev/null
-+++ b/nixos/tests/taskserver.nix
-@@ -0,0 +1,23 @@
-+import ./make-test.nix {
-+  name = "taskserver";
+diff --git a/pkgs/servers/misc/taskserver/default.nix b/pkgs/servers/misc/taskserver/default.nix
+index 3d34bb8e11f2..0b36eea61023 100644
+--- a/pkgs/servers/misc/taskserver/default.nix
++++ b/pkgs/servers/misc/taskserver/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, cmake, libuuid, gnutls }:
++{ stdenv, fetchurl, cmake, libuuid, gnutls, gawk }:
+ 
+ stdenv.mkDerivation rec {
+   name = "taskserver-${version}";
+@@ -11,7 +11,12 @@ stdenv.mkDerivation rec {
+     sha256 = "1d110q9vw8g5syzihxymik7hd27z1592wkpz55kya6lphzk8i13v";
+   };
+ 
+-  nativeBuildInputs = [ cmake libuuid gnutls ];
++  nativeBuildInputs = [ cmake libuuid gnutls gawk ];
 +
-+  nodes = {
-+    server = { config, pkgs, ... }: {
-+      services.taskserver.enable = true;
-+      networking.firewall.allowedTCPPorts = [ config.services.taskserver.server.port ];
-+    };
-+
-+    client = { config, pkgs, ... }: {
-+      environment.systemPackages = [ pkgs.taskwarrior ];
-+    };
-+
-+  };
-+
-+  testScript = ''
-+    startAll;
-+
-+    $server->waitForUnit("taskserver.service");
-+    $client->waitForUnit("multi-user.target");
++  preFixup = ''
++    substituteInPlace $out/bin/taskdctl \
++      --replace "awk" "${gawk}/bin/awk"
 +  '';
-+
-+}
+ 
+   meta = {
+     description = "Server for synchronising Taskwarrior clients";
