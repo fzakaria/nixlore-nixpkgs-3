@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "seppeljordan" <seppeljordan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Refactor Agda build support
-Date: Sat, 09 May 2015 22:34:08 +0000
-Message-ID: <7769.c100557405@nixpkgs.nixlore.dev>
-In-Reply-To: <7769@nixpkgs.nixlore.dev>
-References: <7769@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update emulationstation 2.0.0.rc1 -> 2.0.1a
+Date: Sat, 09 May 2015 23:51:35 +0000
+Message-ID: <7784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7769#issuecomment-100557405
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7784
+X-GitHub-Login: seppeljordan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It built! [It wasn't ridiculously slow, I was just doing other things in the mean time and didn't notice it finished.]
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7784
+base-commit: 442a271bc9388fe7084e89bbc8d51c3f167f7eb5
