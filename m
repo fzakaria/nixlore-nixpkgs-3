@@ -1,15 +1,19 @@
-From: "giogadi" <giogadi@users.noreply.github.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencv: don't use default /lib64/ when searching for libs
-Date: Sat, 09 May 2015 15:16:47 +0000
-Message-ID: <7698.c100504536@nixpkgs.nixlore.dev>
-In-Reply-To: <7698@nixpkgs.nixlore.dev>
-References: <7698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add EventStore package
+Date: Sat, 09 May 2015 17:50:43 +0000
+Message-ID: <7752.c100523017@nixpkgs.nixlore.dev>
+In-Reply-To: <7752@nixpkgs.nixlore.dev>
+References: <7752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7698#issuecomment-100504536
-X-GitHub-Login: giogadi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7752#issuecomment-100523017
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@KaiSforza Part of the nix derivation for cmake is to do automatically remove all references to impure paths in the CMakeLists.txt files, so that part shouldn't be an issue. I think the problem is that impure paths are still baked pretty deeply into CMake itself, so it's hard to fish out all the places where they pop up.
+@jagajaga squashed and rebased onto master.
+
+I now had to include a patch since master just got upgraded to Mono 4 and EventStore incorrectly would detect it as Mono 2 and refuse to start.
+
+I've tested that v8 doesn't even rebuild; and that both v8_3_24_10 and eventstore seem to work.
