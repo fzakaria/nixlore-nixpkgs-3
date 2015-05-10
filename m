@@ -1,15 +1,27 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Inconistent Haskell Binaries
-Date: Sun, 10 May 2015 18:45:14 +0000
-Message-ID: <7792.c100679833@nixpkgs.nixlore.dev>
-In-Reply-To: <7792@nixpkgs.nixlore.dev>
-References: <7792@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix Hydra build of EventStore
+Date: Sun, 10 May 2015 18:48:17 +0000
+Message-ID: <7796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7792#issuecomment-100679833
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7796
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sent a little bump to the mailing list http://mail.haskell.org/pipermail/ghc-devs/2015-May/008992.html
+Need to patch the build.sh shebang to make it pure.
+
+---
+
+You can see the Hydra job failure here:
+
+https://hydra.nixos.org/build/21992356
+
+```
+/nix/store/jg990hzan73yksf8gghmri5iszdrr8mg-stdenv/setup: ./build.sh: /usr/bin/env: bad interpreter: No such file or directory
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7796
+base-commit: 2818017347433bd222a6a65003bdafc5a940e393
