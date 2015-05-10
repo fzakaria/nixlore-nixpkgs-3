@@ -1,15 +1,15 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ghcjs-base and ghcjs-prim versions seem inconsistent
-Date: Sun, 10 May 2015 20:58:47 +0000
-Message-ID: <7768.c100701248@nixpkgs.nixlore.dev>
-In-Reply-To: <7768@nixpkgs.nixlore.dev>
-References: <7768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix compilation of language-glsl.
+Date: Sun, 10 May 2015 21:34:38 +0000
+Message-ID: <7791.c100704103@nixpkgs.nixlore.dev>
+In-Reply-To: <7791@nixpkgs.nixlore.dev>
+References: <7791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7768#issuecomment-100701248
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7791#issuecomment-100704103
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@purefn I've opened a PR upstream here: https://github.com/ghcjs/ghcjs-prim/pull/5
+@peti yes, but if there is already a PR for the upstream, why not just apply that PRs patch to nixpkgs directly until upstream releases a new version?
