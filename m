@@ -1,41 +1,49 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "seppeljordan" <seppeljordan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Document pypy+cffi problems
-Date: Sun, 10 May 2015 08:09:43 +0000
-Message-ID: <7785@nixpkgs.nixlore.dev>
+Subject: Error while building grub2 menu
+Date: Sun, 10 May 2015 11:02:09 +0000
+Message-ID: <7786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7785
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7786
+X-GitHub-Login: seppeljordan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-if a ppy package depends on pkgs.cffi it results into
+I get this error while executing `nixos-rebuild switch --upgrade`.
+
 ```
-Traceback (most recent call last):
-  File "<builtin>/app_main.py", line 75, in run_toplevel
-  File "setup.py", line 338, in <module>
-    **keywords_with_side_effects(sys.argv)
-  File "/nix/store/r8kqnhfvhgskyixnirgcl0mxh0lynnv7-pypy2.5-distutils.cfg/lib/pypy2.5/site-packages/distutils/core.py", line 151, in setup
-    dist.run_commands()
-  File "/nix/store/r8kqnhfvhgskyixnirgcl0mxh0lynnv7-pypy2.5-distutils.cfg/lib/pypy2.5/site-packages/distutils/dist.py", line 953, in run_commands
-    self.run_command(cmd)
-  File "/nix/store/r8kqnhfvhgskyixnirgcl0mxh0lynnv7-pypy2.5-distutils.cfg/lib/pypy2.5/site-packages/distutils/dist.py", line 971, in run_command
-    cmd_obj.ensure_finalized()
-  File "/nix/store/r8kqnhfvhgskyixnirgcl0mxh0lynnv7-pypy2.5-distutils.cfg/lib/pypy2.5/site-packages/distutils/cmd.py", line 109, in ensure_finalized
-    self.finalize_options()
-  File "setup.py", line 106, in finalize_options
-    self.distribution.ext_modules = get_ext_modules()
-  File "setup.py", line 83, in get_ext_modules
-    from cryptography.hazmat.primitives import constant_time, padding
-  File "/tmp/nix-build-pypy2.5-cryptography-0.6.1.drv-0/cryptography-0.6.1/cryptography/hazmat/primitives/constant_time.py", line 32, in <module>
-    _ffi = cffi.FFI()
-  File "/nix/store/is0m4a80scqhnag2mfkklyzxw6x9y67m-pypy2.5-cffi-0.8.6/lib/pypy2.5/site-packages/cffi/api.py", line 58, in __init__
-    assert backend.__version__ == __version__
-AssertionError
-builder for ‘/nix/store/sihh2ldmqx7mlcylnvx7qsqpiz9y4irl-pypy2.5-cryptography-0.6.1.drv’ failed with exit code 1
+building path(s) ‘/nix/store/hbnq07lwd5gb9pac9x7lzjx1jprz5wv3-unit-dbus.service’
+building path(s) ‘/nix/store/91p8sv4g14rrhnv0pbamw5n1frygig9f-unit-cron.service’
+building path(s) ‘/nix/store/bb77j0ns068nhd350q0b90x6damwhyvs-system-units’
+building path(s) ‘/nix/store/cgg34r0q3bdnk6x5j868sg561vmn3081-etc’
+building path(s) ‘/nix/store/h0zicnlvbx1jnv1nbjbfr1saa49p3501-nixos-15.05pre61987.7bda733’
+updating GRUB 2 menu...
+fileparse(): need a valid pathname at /nix/store/sv3wfwpwiwqpspkl8kyp2qjzg5yf943h-install-grub.pl line 373.
+warning: error(s) occured while switching to the new configuration
 ```
-The solution is not to depend on cffi as pypy already ships with it.
+
+My system is subscribed to `nixos-unstable-small`.  I can boot just fine.  The confusing part is that the mentioned file does not contain `fileparse()`.  Here is an excerpt starting with line 369:
+
+```
+    my $curEntry = 0;
+    foreach my $link (@links) {
+        last if $curEntry++ >= $configurationLimit;
+        my $date = strftime("%F", localtime(lstat($link)->mtime));
+        my $version =                                                           # line 373
+            -e "$link/nixos-version"
+            ? readFile("$link/nixos-version")
+            : basename((glob(dirname(Cwd::abs_path("$link/kernel")) . "/lib/modules/*"))[0]);
+        addEntry("NixOS - Configuration " . nrFromGen($link) . " ($date - $version)", $link);
+    }
+```
+
+The output of nixos-version after this procedure is
+
+```
+$ nixos-version 
+15.05pre61665.4c01e6d (Dingo)
+```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/7785
+GitHub: https://github.com/NixOS/nixpkgs/issues/7786
