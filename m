@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnuradio-osmosdr: add hackrf support
-Date: Sun, 10 May 2015 19:38:00 +0000
-Message-ID: <7790.c100685930@nixpkgs.nixlore.dev>
-In-Reply-To: <7790@nixpkgs.nixlore.dev>
-References: <7790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Refactor Agda build support
+Date: Sun, 10 May 2015 20:14:13 +0000
+Message-ID: <7769.c100692406@nixpkgs.nixlore.dev>
+In-Reply-To: <7769@nixpkgs.nixlore.dev>
+References: <7769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7790#issuecomment-100685930
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7769#issuecomment-100692406
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't manage to spot the cause for the travis build failure. It built fine locally (nixos with chroot builds enabled).
+I'm a bit busy now for the next few days (or at least today and tomorrow), but I'd be happy to work on those next few things once I have time.
