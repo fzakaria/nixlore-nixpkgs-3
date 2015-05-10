@@ -1,93 +1,136 @@
 From: "lassulus" <lass@aidsballs.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] add charybdis to nixpkgs
-Date: Sun, 10 May 2015 12:27:16 +0000
-Message-ID: <7788.patch.caf62e8bfb79@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] add charybdis nixos module
+Date: Sun, 10 May 2015 12:27:17 +0000
+Message-ID: <7788.patch.304cab2b4648@nixpkgs.nixlore.dev>
 In-Reply-To: <7788@nixpkgs.nixlore.dev>
 References: <7788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7788/commits/caf62e8bfb7924f52af0b22f27b899ec9ec1b17b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7788/commits/304cab2b4648070859a3e55b6004fb5d0adadfe8
 X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/irc/charybdis/default.nix        | 34 +++++++++++++++++++
- .../servers/irc/charybdis/remove-setenv.patch | 12 +++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 3 files changed, 48 insertions(+)
- create mode 100644 pkgs/servers/irc/charybdis/default.nix
- create mode 100644 pkgs/servers/irc/charybdis/remove-setenv.patch
+ nixos/modules/module-list.nix                 |  1 +
+ .../modules/services/networking/charybdis.nix | 98 +++++++++++++++++++
+ 2 files changed, 99 insertions(+)
+ create mode 100644 nixos/modules/services/networking/charybdis.nix
 
-diff --git a/pkgs/servers/irc/charybdis/default.nix b/pkgs/servers/irc/charybdis/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index d182359b5cff..6333baf1d6cc 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -252,6 +252,7 @@
+   ./services/networking/bind.nix
+   ./services/networking/bitlbee.nix
+   ./services/networking/btsync.nix
++  ./services/networking/charybdis.nix
+   ./services/networking/chrony.nix
+   ./services/networking/cjdns.nix
+   ./services/networking/cntlm.nix
+diff --git a/nixos/modules/services/networking/charybdis.nix b/nixos/modules/services/networking/charybdis.nix
 new file mode 100644
-index 000000000000..ab0ba4fd9343
+index 000000000000..91729ebd60a5
 --- /dev/null
-+++ b/pkgs/servers/irc/charybdis/default.nix
-@@ -0,0 +1,34 @@
-+{ stdenv, fetchgit, bison, flex, openssl }:
++++ b/nixos/modules/services/networking/charybdis.nix
+@@ -0,0 +1,98 @@
++{ config, lib, pkgs, ... }:
 +
-+stdenv.mkDerivation rec {
-+  name = "charybdis-3.5.0-rc1";
++let
++  inherit (lib) mkEnableOption mkIf mkOption singleton types;
++  inherit (pkgs) coreutils charybdis;
++  cfg = config.services.charybdis;
 +
-+  src = fetchgit {
-+    url = "https://github.com/atheme/charybdis.git";
-+    rev = "43a9b61c427cd0f3fa2c192890b8a48d9ea6fb7f";
-+    sha256 = "ae2c8a72e6a29c901f9b51759b542ee12c4ec918050a2d9d65e5635077a0fcef";
++  configFile = pkgs.writeText "charybdis.conf" ''
++    ${cfg.config}
++  '';
++in
++
++{
++
++  ###### interface
++
++  options = {
++
++    services.charybdis = {
++
++      enable = mkEnableOption "Charybdis IRC daemon";
++
++      config = mkOption {
++        type = types.string;
++        description = ''
++          Charybdis IRC daemon configuration file.
++        '';
++      };
++
++      statedir = mkOption {
++        type = types.string;
++        default = "/var/lib/charybdis";
++        description = ''
++          Location of the state directory of charybdis.
++        '';
++      };
++
++      user = mkOption {
++        type = types.string;
++        default = "ircd";
++        description = ''
++          Charybdis IRC daemon user.
++        '';
++      };
++
++      group = mkOption {
++        type = types.string;
++        default = "ircd";
++        description = ''
++          Charybdis IRC daemon group.
++        '';
++      };
++
++    };
++
 +  };
 +
-+  patches = [
-+     ./remove-setenv.patch
-+  ];
 +
-+  configureFlags = [
-+    "--enable-epoll"
-+    "--enable-ipv6"
-+    "--enable-openssl=${openssl}"
-+    "--with-program-prefix=charybdis-"
-+  ];
++  ###### implementation
 +
-+  buildInputs = [ bison flex openssl ];
++  config = mkIf cfg.enable {
 +
-+  meta = {
-+    description = "An extremely scalable ircd with some cooperation with the ratbox and ircu guys";
-+    homepage    = https://github.com/atheme/charybdis;
-+    license     = stdenv.lib.licenses.gpl2;
-+    maintainers = [ stdenv.lib.maintainers.lassulus ];
-+    platforms   = stdenv.lib.platforms.all;
++    users.extraUsers = singleton {
++      name = cfg.user;
++      description = "Charybdis IRC daemon user";
++      uid = config.ids.uids.ircd;
++      group = cfg.group;
++    };
++
++    users.extraGroups = singleton {
++      name = cfg.group;
++      gid = config.ids.gids.ircd;
++    };
++
++    systemd.services.charybdis = {
++      description = "Charybdis IRC daemon";
++      wantedBy = [ "multi-user.target" ];
++      environment = {
++        BANDB_DBPATH = "${cfg.statedir}/ban.db";
++      };
++      serviceConfig = {
++        ExecStart   = "${charybdis}/bin/charybdis-ircd -foreground -logfile /dev/stdout -configfile ${configFile}";
++        Group = cfg.group;
++        User = cfg.user;
++        PermissionsStartOnly = true; # preStart needs to run with root permissions
++      };
++      preStart = ''
++        if ! test -d /var/lib/charybdis; then
++          ${coreutils}/bin/mkdir -p ${cfg.statedir}
++          ${coreutils}/bin/chown ${cfg.user}:${cfg.group} ${cfg.statedir}
++        fi
++      '';
++
++    };
++
 +  };
-+
 +
 +}
-diff --git a/pkgs/servers/irc/charybdis/remove-setenv.patch b/pkgs/servers/irc/charybdis/remove-setenv.patch
-new file mode 100644
-index 000000000000..c53c1ff294e0
---- /dev/null
-+++ b/pkgs/servers/irc/charybdis/remove-setenv.patch
-@@ -0,0 +1,12 @@
-+diff --git a/src/bandbi.c b/src/bandbi.c
-+index 03dd907..3698e85 100644
-+--- a/src/bandbi.c
-++++ b/src/bandbi.c
-+@@ -82,7 +82,6 @@ start_bandb(void)
-+ 	const char *suffix = "";
-+ #endif
-+ 
-+-	rb_setenv("BANDB_DBPATH", PKGLOCALSTATEDIR "/ban.db", 1);
-+ 	if(bandb_path == NULL)
-+ 	{
-+ 		rb_snprintf(fullpath, sizeof(fullpath), "%s/bandb%s", PKGLIBEXECDIR, suffix);
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9936330936c2..c38831625f69 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8371,6 +8371,8 @@ let
-   bosun = callPackage ../servers/monitoring/bosun {};
-   scollector = callPackage ../servers/monitoring/bosun/scollector.nix {};
- 
-+  charybdis = callPackage ../servers/irc/charybdis {};
-+
-   couchdb = callPackage ../servers/http/couchdb {
-     spidermonkey = spidermonkey_185;
-     python = python27;
