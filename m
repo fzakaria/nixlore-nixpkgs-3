@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wine: add 64 bit build and module
-Date: Sun, 10 May 2015 16:13:37 +0000
-Message-ID: <7604.merged.1431274417@nixpkgs.nixlore.dev>
-In-Reply-To: <7604@nixpkgs.nixlore.dev>
-References: <7604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mesos: 0.21.0 -> 0.22.0
+Date: Sun, 10 May 2015 23:39:53 +0000
+Message-ID: <7722.c100715603@nixpkgs.nixlore.dev>
+In-Reply-To: <7722@nixpkgs.nixlore.dev>
+References: <7722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7604
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7722#issuecomment-100715603
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87b4f9286dd140e33b53a278f54a4ec94b856d10.
+Tested this in a container, and it appears to be working well.
