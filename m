@@ -1,126 +1,159 @@
 From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Inconistent Haskell Binaries
-Date: Sun, 10 May 2015 17:06:23 +0000
-Message-ID: <7792@nixpkgs.nixlore.dev>
+Subject: cabal-helper fails to test
+Date: Sun, 10 May 2015 17:11:38 +0000
+Message-ID: <7793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7793
 X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Using the latest nixos-unstable (`15.05pre61966.75ebc3c (Dingo)`)
-Trying `nix-env -iA nixos.pkgs.haskellngPackages.idris`
+Trying `nix-env -iA nixos.pkgs.haskellngPackages.cabal-helper`
 Getting
 ```
-installing ‘haskell-idris-0.9.17.1’
+installing ‘haskell-cabal-helper-0.3.4.0’
 these derivations will be built:
-  /nix/store/brd7m3c8dy3803cdxp61n2x6g64ylxzz-haskell-idris-0.9.17.1.drv
-building path(s) ‘/nix/store/fi6xncgmy756v3w39p22zq661jxi8zag-haskell-idris-0.9.17.1’
+  /nix/store/v5k6zkzx79ihssdzg4rkk8q23q52xxqx-haskell-cabal-helper-0.3.4.0.drv
+building path(s) ‘/nix/store/lav915naiz6iqpsg8ssjqdw29wmwn649-haskell-cabal-helper-0.3.4.0’
 setupCompilerEnvironmentPhase
 Build with /nix/store/x6vp7154r4m8hc7fhgngakkbg8y8pqnm-ghc-7.10.1.
 unpacking sources
-unpacking source archive /nix/store/gmhl8ya5c73ml4gfixz4v58fxxgpzird-idris-0.9.17.1.tar.gz
-source root is idris-0.9.17.1
+unpacking source archive /nix/store/73gdbpc1g9da9k4z1xrwg58zifx5f2cn-cabal-helper-0.3.4.0.tar.gz
+source root is cabal-helper-0.3.4.0
 patching sources
-Run jailbreak-cabal to lift version restrictions on build inputs.
 compileBuildDriverPhase
-setupCompileFlags: -package-db=/tmp/nix-build-haskell-idris-0.9.17.1.drv-0/package.conf.d -j1 -threaded
-[1 of 1] Compiling Main             ( Setup.hs, /tmp/nix-build-haskell-idris-0.9.17.1.drv-0/Main.o )
+setupCompileFlags: -package-db=/tmp/nix-build-haskell-cabal-helper-0.3.4.0.drv-0/package.conf.d -j1 -threaded
+[1 of 1] Compiling Main             ( Setup.hs, /tmp/nix-build-haskell-cabal-helper-0.3.4.0.drv-0/Main.o )
 Linking Setup ...
 configuring
-configureFlags: --verbose --prefix=/nix/store/fi6xncgmy756v3w39p22zq661jxi8zag-haskell-idris-0.9.17.1 --libdir=$prefix/lib/$compiler --libsubdir=$pkgid --with-gcc=gcc --package-db=/tmp/nix-build-haskell-idris-0.9.17.1.drv-0/package.conf.d --ghc-option=-optl=-Wl,-rpath=/nix/store/fi6xncgmy756v3w39p22zq661jxi8zag-haskell-idris-0.9.17.1/lib/ghc-7.10.1/idris-0.9.17.1 --ghc-option=-j1 --enable-split-objs --disable-library-profiling --enable-shared --enable-library-vanilla --enable-executable-dynamic --enable-tests -fffi -fgmp --extra-include-dirs=/nix/store/4cnb5zg0xziq80s9pqz3z1r9vvnj65ia-boehm-gc-7.2f/include --extra-lib-dirs=/nix/store/4cnb5zg0xziq80s9pqz3z1r9vvnj65ia-boehm-gc-7.2f/lib --extra-include-dirs=/nix/store/fjkshii315nzy8bh74wv0x51di09iadj-gmp-5.1.3/include --extra-lib-dirs=/nix/store/fjkshii315nzy8bh74wv0x51di09iadj-gmp-5.1.3/lib
-Configuring idris-0.9.17.1...
-Flags chosen: execonly=False, ci=False, freestanding=False, release=True,
-curses=False, gmp=True, ffi=True
-Dependency annotated-wl-pprint -any: using annotated-wl-pprint-0.6.0
-Dependency ansi-terminal -any: using ansi-terminal-0.6.2.1
-Dependency ansi-wl-pprint -any: using ansi-wl-pprint-0.6.7.2
-Dependency base -any: using base-4.8.0.0
-Dependency base64-bytestring -any: using base64-bytestring-1.0.0.1
-Dependency binary -any: using binary-0.7.3.0
-Dependency blaze-html -any: using blaze-html-0.7.1.0
-Dependency blaze-markup -any: using blaze-markup-0.6.3.0
+configureFlags: --verbose --prefix=/nix/store/lav915naiz6iqpsg8ssjqdw29wmwn649-haskell-cabal-helper-0.3.4.0 --libdir=$prefix/lib/$compiler --libsubdir=$pkgid --with-gcc=gcc --package-db=/tmp/nix-build-haskell-cabal-helper-0.3.4.0.drv-0/package.conf.d --ghc-option=-optl=-Wl,-rpath=/nix/store/lav915naiz6iqpsg8ssjqdw29wmwn649-haskell-cabal-helper-0.3.4.0/lib/ghc-7.10.1/cabal-helper-0.3.4.0 --ghc-option=-j1 --enable-split-objs --disable-library-profiling --enable-shared --enable-library-vanilla --enable-executable-dynamic --enable-tests
+Configuring cabal-helper-0.3.4.0...
+Dependency Cabal >=1.14 && <1.23: using Cabal-1.22.2.0
+Dependency base >=4.5 && <5: using base-4.8.0.0
 Dependency bytestring -any: using bytestring-0.10.6.0
-Dependency cheapskate -any: using cheapskate-0.1.0.3
-Dependency containers -any: using containers-0.5.6.2
-Dependency deepseq -any: using deepseq-1.4.1.1
+Dependency cabal-helper -any: using cabal-helper-0.3.4.0
+Dependency data-default -any: using data-default-0.5.3
 Dependency directory -any: using directory-1.2.2.0
 Dependency filepath -any: using filepath-1.4.0.0
-Dependency fingertree -any: using fingertree-0.1.0.2
-Dependency haskeline -any: using haskeline-0.7.2.1
-Dependency idris -any: using idris-0.9.17.1
-Dependency lens -any: using lens-4.9.1
-Dependency libffi <0.2: using libffi-0.1
+Dependency ghc-prim -any: using ghc-prim-0.4.0.0
 Dependency mtl -any: using mtl-2.2.1
-Dependency network -any: using network-2.6.1.0
-Dependency optparse-applicative -any: using optparse-applicative-0.11.0.2
-Dependency parsers -any: using parsers-0.12.1.1
-Dependency pretty -any: using pretty-1.1.2.0
 Dependency process -any: using process-1.2.3.0
-Dependency safe -any: using safe-0.3.8
-Dependency split -any: using split-0.2.2
-Dependency text -any: using text-1.2.0.4
-Dependency time -any: using time-1.5.0.1
+Dependency template-haskell -any: using template-haskell-2.10.0.0
+Dependency temporary -any: using temporary-1.2.0.3
 Dependency transformers -any: using transformers-0.4.2.0
-Dependency transformers-compat -any: using transformers-compat-0.4.0.4
-Dependency trifecta -any: using trifecta-1.5.1.3
-Dependency uniplate -any: using uniplate-1.6.12
-Dependency unix <2.8: using unix-2.7.1.0
-Dependency unordered-containers -any: using unordered-containers-0.2.5.1
-Dependency utf8-string -any: using utf8-string-0.3.8
-Dependency vector -any: using vector-0.10.12.3
-Dependency vector-binary-instances -any: using vector-binary-instances-0.2.1.0
-Dependency xml -any: using xml-1.3.14
-Dependency zlib -any: using zlib-0.5.4.2
-Setup: The following installed packages are broken because other packages they
-depend on are missing. These broken packages must be rebuilt before they can
-be used.
-package blaze-html-0.7.1.0 is broken due to missing package
-text-1.2.0.4-98506efb1b9ada233bb5c2b2db516d91
-package blaze-markup-0.6.3.0 is broken due to missing package
-text-1.2.0.4-98506efb1b9ada233bb5c2b2db516d91
-package charset-0.3.7.1 is broken due to missing package
-semigroups-0.16.2.2-9e371001c95378abb50aaaa29107f7f8
-package cheapskate-0.1.0.3 is broken due to missing package
-text-1.2.0.4-98506efb1b9ada233bb5c2b2db516d91
-package css-text-0.1.2.1 is broken due to missing package
-attoparsec-0.12.1.6-2dceb091855fa2d2aff2ca4101afc493,
-text-1.2.0.4-98506efb1b9ada233bb5c2b2db516d91
-package keys-3.10.1 is broken due to missing package
-comonad-4.2.5-7eef189f60ef3ade00c34373cbc94c20,
-free-4.11-d4d8f661de2b62a913b6aa8952ccaf4f,
-semigroupoids-4.3-7d27766d0e4e2d3668a87a193a1b7711,
-semigroups-0.16.2.2-9e371001c95378abb50aaaa29107f7f8
-package parsers-0.12.1.1 is broken due to missing package
-attoparsec-0.12.1.6-2dceb091855fa2d2aff2ca4101afc493,
-text-1.2.0.4-98506efb1b9ada233bb5c2b2db516d91
-package pointed-4.2 is broken due to missing package
-comonad-4.2.5-7eef189f60ef3ade00c34373cbc94c20,
-kan-extensions-4.2.1-cfecbba103d74d41abe43728892ba932,
-semigroupoids-4.3-7d27766d0e4e2d3668a87a193a1b7711,
-semigroups-0.16.2.2-9e371001c95378abb50aaaa29107f7f8
-package reducers-3.10.3.1 is broken due to missing package
-comonad-4.2.5-7eef189f60ef3ade00c34373cbc94c20,
-semigroupoids-4.3-7d27766d0e4e2d3668a87a193a1b7711,
-semigroups-0.16.2.2-9e371001c95378abb50aaaa29107f7f8,
-text-1.2.0.4-98506efb1b9ada233bb5c2b2db516d91
-package tagsoup-0.13.3 is broken due to missing package
-text-1.2.0.4-98506efb1b9ada233bb5c2b2db516d91
-package trifecta-1.5.1.3 is broken due to missing package
-comonad-4.2.5-7eef189f60ef3ade00c34373cbc94c20,
-lens-4.9.1-86f47912bc0540e77144b84a216cfee5,
-semigroups-0.16.2.2-9e371001c95378abb50aaaa29107f7f8
-package xml-1.3.14 is broken due to missing package
-text-1.2.0.4-98506efb1b9ada233bb5c2b2db516d91
-package xss-sanitize-0.3.5.5 is broken due to missing package
-attoparsec-0.12.1.6-2dceb091855fa2d2aff2ca4101afc493,
-text-1.2.0.4-98506efb1b9ada233bb5c2b2db516d91
-builder for ‘/nix/store/brd7m3c8dy3803cdxp61n2x6g64ylxzz-haskell-idris-0.9.17.1.drv’ failed with exit code 1
-error: build of ‘/nix/store/brd7m3c8dy3803cdxp61n2x6g64ylxzz-haskell-idris-0.9.17.1.drv’ failed
+Using Cabal-1.22.2.0 compiled by ghc-7.10
+Using compiler: ghc-7.10.1
+Using install prefix:
+/nix/store/lav915naiz6iqpsg8ssjqdw29wmwn649-haskell-cabal-helper-0.3.4.0
+Binaries installed in:
+/nix/store/lav915naiz6iqpsg8ssjqdw29wmwn649-haskell-cabal-helper-0.3.4.0/bin
+Libraries installed in:
+/nix/store/lav915naiz6iqpsg8ssjqdw29wmwn649-haskell-cabal-helper-0.3.4.0/lib/ghc-7.10.1/cabal-helper-0.3.4.0
+Private binaries installed in:
+/nix/store/lav915naiz6iqpsg8ssjqdw29wmwn649-haskell-cabal-helper-0.3.4.0/libexec
+Data files installed in:
+/nix/store/lav915naiz6iqpsg8ssjqdw29wmwn649-haskell-cabal-helper-0.3.4.0/share/x86_64-linux-ghc-7.10.1/cabal-helper-0.3.4.0
+Documentation installed in:
+/nix/store/lav915naiz6iqpsg8ssjqdw29wmwn649-haskell-cabal-helper-0.3.4.0/share/doc/x86_64-linux-ghc-7.10.1/cabal-helper-0.3.4.0
+Configuration files installed in:
+/nix/store/lav915naiz6iqpsg8ssjqdw29wmwn649-haskell-cabal-helper-0.3.4.0/etc
+No alex found
+Using ar found on system at:
+/nix/store/1j0vizfh6kalnkxjbchladh2f2q3wrgf-binutils-2.23.1/bin/ar
+No c2hs found
+No cpphs found
+Using gcc version 4.8.4 given by user at:
+/nix/store/qq15h6yahg9xjgnm55l66rsyp0bw2hix-gcc-wrapper-4.8.4/bin/gcc
+Using ghc version 7.10.1 found on system at:
+/nix/store/x6vp7154r4m8hc7fhgngakkbg8y8pqnm-ghc-7.10.1/bin/ghc
+Using ghc-pkg version 7.10.1 found on system at:
+/nix/store/x6vp7154r4m8hc7fhgngakkbg8y8pqnm-ghc-7.10.1/bin/ghc-pkg
+No ghcjs found
+No ghcjs-pkg found
+No greencard found
+Using haddock version 2.16.0 found on system at:
+/nix/store/x6vp7154r4m8hc7fhgngakkbg8y8pqnm-ghc-7.10.1/bin/haddock
+No happy found
+Using haskell-suite found on system at: haskell-suite-dummy-location
+Using haskell-suite-pkg found on system at: haskell-suite-pkg-dummy-location
+No hmake found
+Using hpc version 0.67 found on system at:
+/nix/store/x6vp7154r4m8hc7fhgngakkbg8y8pqnm-ghc-7.10.1/bin/hpc
+Using hsc2hs version 0.67 found on system at:
+/nix/store/x6vp7154r4m8hc7fhgngakkbg8y8pqnm-ghc-7.10.1/bin/hsc2hs
+Using hscolour version 1.22 found on system at:
+/nix/store/dn0ndwzsiaj927l1v2a8qnsiw0rwsn06-hscolour-1.22/bin/HsColour
+No jhc found
+Using ld found on system at:
+/nix/store/qq15h6yahg9xjgnm55l66rsyp0bw2hix-gcc-wrapper-4.8.4/bin/ld
+No lhc found
+No lhc-pkg found
+No pkg-config found
+Using strip version 2.23 found on system at:
+/nix/store/1j0vizfh6kalnkxjbchladh2f2q3wrgf-binutils-2.23.1/bin/strip
+Using tar found on system at:
+/nix/store/s16y2pk8lljsm37b55h2dsl6gpbsb62g-gnutar-1.27.1/bin/tar
+No uhc found
+building
+Building cabal-helper-0.3.4.0...
+Preprocessing library cabal-helper-0.3.4.0...
+[1 of 3] Compiling CabalHelper.Types ( CabalHelper/Types.hs, dist/build/CabalHelper/Types.o )
+[2 of 3] Compiling Paths_cabal_helper ( dist/build/autogen/Paths_cabal_helper.hs, dist/build/Paths_cabal_helper.o )
+[3 of 3] Compiling Distribution.Helper ( Distribution/Helper.hs, dist/build/Distribution/Helper.o )
+In-place registering cabal-helper-0.3.4.0...
+Preprocessing executable 'cabal-helper-wrapper' for cabal-helper-0.3.4.0...
+[1 of 5] Compiling CabalHelper.GuessGhc ( CabalHelper/GuessGhc.hs, dist/build/cabal-helper-wrapper/cabal-helper-wrapper-tmp/CabalHelper/GuessGhc.dyn_o )
+[2 of 5] Compiling CabalHelper.Common ( CabalHelper/Common.hs, dist/build/cabal-helper-wrapper/cabal-helper-wrapper-tmp/CabalHelper/Common.dyn_o )
+
+CabalHelper/Common.hs:20:1: Warning:
+    The import of ‘Control.Applicative’ is redundant
+      except perhaps to import instances from ‘Control.Applicative’
+    To import instances alone, use: import Control.Applicative()
+[3 of 5] Compiling CabalHelper.Data ( CabalHelper/Data.hs, dist/build/cabal-helper-wrapper/cabal-helper-wrapper-tmp/CabalHelper/Data.dyn_o )
+
+CabalHelper/Data.hs:22:1: Warning:
+    The import of ‘Data.Functor’ is redundant
+      except perhaps to import instances from ‘Data.Functor’
+    To import instances alone, use: import Data.Functor()
+[4 of 5] Compiling Paths_cabal_helper ( dist/build/autogen/Paths_cabal_helper.hs, dist/build/cabal-helper-wrapper/cabal-helper-wrapper-tmp/Paths_cabal_helper.dyn_o )
+[5 of 5] Compiling Main             ( CabalHelper/Wrapper.hs, dist/build/cabal-helper-wrapper/cabal-helper-wrapper-tmp/Main.dyn_o )
+
+CabalHelper/Wrapper.hs:20:1: Warning:
+    The import of ‘Control.Applicative’ is redundant
+      except perhaps to import instances from ‘Control.Applicative’
+    To import instances alone, use: import Control.Applicative()
+
+CabalHelper/Wrapper.hs:193:28: Warning:
+    Defined but not used: ‘distdir’
+[4 of 5] Compiling CabalHelper.Data ( CabalHelper/Data.hs, dist/build/cabal-helper-wrapper/cabal-helper-wrapper-tmp/CabalHelper/Data.dyn_o )
+
+CabalHelper/Data.hs:22:1: Warning:
+    The import of ‘Data.Functor’ is redundant
+      except perhaps to import instances from ‘Data.Functor’
+    To import instances alone, use: import Data.Functor()
+Linking dist/build/cabal-helper-wrapper/cabal-helper-wrapper ...
+Preprocessing test suite 'spec' for cabal-helper-0.3.4.0...
+[1 of 1] Compiling Main             ( tests/Spec.hs, dist/build/spec/spec-tmp/Main.dyn_o )
+
+tests/Spec.hs:3:1: Warning:
+    Top-level binding with no type signature: main :: IO ()
+Linking dist/build/spec/spec ...
+running tests
+Running 1 test suites...
+Test suite spec: RUNNING...
+cabal-helper-wrapper: /homeless-shelter: createDirectory: permission denied (Permission denied)
+spec: readCreateProcess: /tmp/nix-build-haskell-cabal-helper-0.3.4.0.drv-0/cabal-helper-0.3.4.0/dist/build/cabal-helper-wrapper/cabal-helper-wrapper "./dist" "write-autogen-files" (exit 1): failed
+Test suite spec: FAIL
+Test suite logged to: dist/test/cabal-helper-0.3.4.0-spec.log
+0 of 1 test suites (0 of 1 test cases) passed.
+builder for ‘/nix/store/v5k6zkzx79ihssdzg4rkk8q23q52xxqx-haskell-cabal-helper-0.3.4.0.drv’ failed with exit code 1
+error: build of ‘/nix/store/v5k6zkzx79ihssdzg4rkk8q23q52xxqx-haskell-cabal-helper-0.3.4.0.drv’ failed
+
 ```
 cc @peti
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/7792
+GitHub: https://github.com/NixOS/nixpkgs/issues/7793
