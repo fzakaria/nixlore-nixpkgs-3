@@ -1,15 +1,15 @@
-From: "codyopel" <codyopel@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add EventStore package
-Date: Sat, 09 May 2015 22:31:06 +0000
-Message-ID: <7752.c100556799@nixpkgs.nixlore.dev>
-In-Reply-To: <7752@nixpkgs.nixlore.dev>
-References: <7752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Update cups to 2.0.2
+Date: Sun, 10 May 2015 05:14:49 +0000
+Message-ID: <7654.c100585695@nixpkgs.nixlore.dev>
+In-Reply-To: <7654@nixpkgs.nixlore.dev>
+References: <7654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7752#issuecomment-100556799
-X-GitHub-Login: codyopel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7654#issuecomment-100585695
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice, I'll rebase the v8 fixes I had on top of the generic
+:cool: stuff, bro! :sunglasses: :v:
