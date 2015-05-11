@@ -1,17 +1,43 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "nomosyn" <nomosyn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] update zdoom package
-Date: Mon, 11 May 2015 12:33:52 +0000
-Message-ID: <7797.c100891771@nixpkgs.nixlore.dev>
-In-Reply-To: <7797@nixpkgs.nixlore.dev>
-References: <7797@nixpkgs.nixlore.dev>
+Subject: gpm: support on darwin
+Date: Mon, 11 May 2015 12:49:30 +0000
+Message-ID: <7808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7797#issuecomment-100891771
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7808
+X-GitHub-Login: nomosyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this i the full build.log and the updated default.nix. 
-https://gist.github.com/Lassulus/55beb80f04b1283e0fbc
-I have included SDL and he reports he can find it, the error happens nevertheless.
+```
+error: Package ‘gpm-1.20.7’ in ‘/Users/nomos/Documents/tools/nixpkgs/pkgs/servers/gpm/default.nix:35’ is not supported on ‘x86_64-darwin’, refusing to evaluate.
+For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+For `nix-env` you can add
+  { allowBroken = true; }
+to ~/.nixpkgs/config.nix.
+
+(use ‘--show-trace’ to show detailed location information)
+
+
+----
+
+
+$ cd <path_to>/nixpkgs; git rev-parse HEAD
+c206c9cd95811749ec8ee11905422d0ea046470d
+
+
+----
+
+
+$ sw_vers
+ProductName:    Mac OS X
+ProductVersion: 10.10.3
+BuildVersion:   14D136
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/7808
