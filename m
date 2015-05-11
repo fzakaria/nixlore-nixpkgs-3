@@ -1,43 +1,17 @@
-From: "nomosyn" <nomosyn@users.noreply.github.com>
+From: "desiderius" <desiderius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gpm: support on darwin
-Date: Mon, 11 May 2015 12:49:30 +0000
-Message-ID: <7808@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python-packages: new attrdict-2.0.0 package
+Date: Mon, 11 May 2015 12:54:05 +0000
+Message-ID: <7809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7808
-X-GitHub-Login: nomosyn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7809
+X-GitHub-Login: desiderius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-error: Package ‘gpm-1.20.7’ in ‘/Users/nomos/Documents/tools/nixpkgs/pkgs/servers/gpm/default.nix:35’ is not supported on ‘x86_64-darwin’, refusing to evaluate.
-For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-For `nix-env` you can add
-  { allowBroken = true; }
-to ~/.nixpkgs/config.nix.
-
-(use ‘--show-trace’ to show detailed location information)
-
-
-----
-
-
-$ cd <path_to>/nixpkgs; git rev-parse HEAD
-c206c9cd95811749ec8ee11905422d0ea046470d
-
-
-----
-
-
-$ sw_vers
-ProductName:    Mac OS X
-ProductVersion: 10.10.3
-BuildVersion:   14D136
-
-```
+A dict with attribute-style access.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/7808
+GitHub: https://github.com/NixOS/nixpkgs/pull/7809
+base-commit: 5144f01d4fee5fc1688049dd67a5117f971d473b
