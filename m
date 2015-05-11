@@ -1,15 +1,15 @@
-From: "gridaphobe" <gridaphobe@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] This resolves crypto++ build problems on OSX
-Date: Mon, 11 May 2015 21:19:15 +0000
-Message-ID: <7756.merged.1431379155@nixpkgs.nixlore.dev>
-In-Reply-To: <7756@nixpkgs.nixlore.dev>
-References: <7756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wine: add 64 bit build and module
+Date: Mon, 11 May 2015 23:11:39 +0000
+Message-ID: <7604.c101071815@nixpkgs.nixlore.dev>
+In-Reply-To: <7604@nixpkgs.nixlore.dev>
+References: <7604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7756
-X-GitHub-Login: gridaphobe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7604#issuecomment-101071815
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 84e1c276e6eaeb7ed000d744a7107fc2e84bd455.
+Yes, https://github.com/NixOS/nixpkgs/issues/7798, but I've stalled on the build issue. Will be some time before I get to it again. If you want I can ping you, before I take another stab, so that we don't duplicate work.
