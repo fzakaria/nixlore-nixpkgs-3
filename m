@@ -1,15 +1,17 @@
-From: "itcowed" <itcowed@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: broken dependency(ies) in haskell warp
-Date: Mon, 11 May 2015 19:42:08 +0000
-Message-ID: <7812.c101027988@nixpkgs.nixlore.dev>
-In-Reply-To: <7812@nixpkgs.nixlore.dev>
-References: <7812@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins: update
+Date: Mon, 11 May 2015 19:47:44 +0000
+Message-ID: <7814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7812#issuecomment-101027988
-X-GitHub-Login: itcowed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7814
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see #7792
+Just waiting for travis.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7814
+base-commit: a16cd707bd451ffd7e3414a54352f5e0f5c6d165
