@@ -1,61 +1,52 @@
 From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] openldap: Fix build on gcc-5
-Date: Mon, 11 May 2015 11:43:05 +0000
-Message-ID: <7807.patch.58602f783728@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] perl: Fix Errno.pm on gcc 5.
+Date: Mon, 11 May 2015 11:43:06 +0000
+Message-ID: <7807.patch.42fa0c739aac@nixpkgs.nixlore.dev>
 In-Reply-To: <7807@nixpkgs.nixlore.dev>
 References: <7807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7807/commits/58602f7837285f35bc76eb33df64c4ea296d0e0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7807/commits/42fa0c739aac242740828f7055a30eba55574036
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+See https://rt.perl.org/Ticket/Display.html?id=125223
 ---
- .../libraries/openldap/default.nix            |  3 +++
- .../libraries/openldap/gcc-5.patch            | 21 +++++++++++++++++++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/libraries/openldap/gcc-5.patch
+ pkgs/development/interpreters/perl/5.20/default.nix |  2 ++
+ pkgs/development/interpreters/perl/5.20/gcc-5.patch | 12 ++++++++++++
+ 2 files changed, 14 insertions(+)
+ create mode 100644 pkgs/development/interpreters/perl/5.20/gcc-5.patch
 
-diff --git a/pkgs/development/libraries/openldap/default.nix b/pkgs/development/libraries/openldap/default.nix
-index 3513d83e8679..0d0407922448 100644
---- a/pkgs/development/libraries/openldap/default.nix
-+++ b/pkgs/development/libraries/openldap/default.nix
-@@ -10,6 +10,9 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/interpreters/perl/5.20/default.nix b/pkgs/development/interpreters/perl/5.20/default.nix
+index 0ad955d03630..27fa5c2f48dd 100644
+--- a/pkgs/development/interpreters/perl/5.20/default.nix
++++ b/pkgs/development/interpreters/perl/5.20/default.nix
+@@ -32,6 +32,8 @@ stdenv.mkDerivation rec {
+     [ # Do not look in /usr etc. for dependencies.
+       ./no-sys-dirs.patch
+     ]
++    # https://rt.perl.org/Ticket/Display.html?id=125223
++    ++ optional (stdenv.cc.cc.isGNU or false) ./gcc-5.patch
+     ++ optional stdenv.isSunOS ./ld-shared.patch
+     ++ stdenv.lib.optional stdenv.isDarwin [ ./cpp-precomp.patch ./no-libutil.patch ] ;
  
-   buildInputs = [ openssl cyrus_sasl db groff ];
- 
-+  # http://www.openldap.org/its/index.cgi/Build?id=8056;page=1
-+  patches = [ ./gcc-5.patch ];
-+
-   configureFlags =
-     [ "--enable-overlays"
-       "--disable-dependency-tracking"   # speeds up one-time build
-diff --git a/pkgs/development/libraries/openldap/gcc-5.patch b/pkgs/development/libraries/openldap/gcc-5.patch
+diff --git a/pkgs/development/interpreters/perl/5.20/gcc-5.patch b/pkgs/development/interpreters/perl/5.20/gcc-5.patch
 new file mode 100644
-index 000000000000..c85c35c0c711
+index 000000000000..8afd290ad692
 --- /dev/null
-+++ b/pkgs/development/libraries/openldap/gcc-5.patch
-@@ -0,0 +1,21 @@
-+diff -Naur openldap-2.4.40-orig/configure openldap-2.4.40/configure
-+--- openldap-2.4.40-orig/configure	2014-09-18 21:48:49.000000000 -0400
-++++ openldap-2.4.40/configure	2015-05-24 10:36:21.458674363 -0400
-+@@ -20324,7 +20324,7 @@
-+ __db_version DB_VERSION_MAJOR
++++ b/pkgs/development/interpreters/perl/5.20/gcc-5.patch
+@@ -0,0 +1,12 @@
++diff -Naur perl-5.20.2-orig/ext/Errno/Errno_pm.PL perl-5.20.2/ext/Errno/Errno_pm.PL
++--- perl-5.20.2-orig/ext/Errno/Errno_pm.PL	2015-01-31 14:48:53.000000000 -0500
+++++ perl-5.20.2/ext/Errno/Errno_pm.PL	2015-05-20 07:39:49.255478199 -0400
++@@ -239,7 +239,7 @@
++ 		or die "Cannot exec $cpp";
++         } else {
++ 	    my $cpp = default_cpp();
++-	    open(CPPO,"$cpp < errno.c |")
+++	    open(CPPO,"$cpp -P < errno.c |")
++ 		or die "Cannot exec $cpp";
++ 	}
 + 
-+ _ACEOF
-+-	set X `eval "$ac_cpp conftest.$ac_ext" | $EGREP __db_version` none none
-++	set X `eval "$ac_cpp -P conftest.$ac_ext" | $EGREP __db_version` none none
-+ 	ol_cv_bdb_major=${3}
-+ 
-+ fi
-+@@ -20350,7 +20350,7 @@
-+ __db_version DB_VERSION_MINOR
-+ 
-+ _ACEOF
-+-	set X `eval "$ac_cpp conftest.$ac_ext" | $EGREP __db_version` none none
-++	set X `eval "$ac_cpp -P conftest.$ac_ext" | $EGREP __db_version` none none
-+ 	ol_cv_bdb_minor=${3}
-+ 
-+ fi
