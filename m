@@ -1,8 +1,8 @@
 From: "bluescreen303" <bluescreen303@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: rxvt_unicode should have a dependency on rxvt_unicode.terminfo
-Date: Mon, 11 May 2015 14:58:17 +0000
-Message-ID: <7787.closed.1431356297@nixpkgs.nixlore.dev>
+Date: Mon, 11 May 2015 14:58:22 +0000
+Message-ID: <7787.reopened.1431356302@nixpkgs.nixlore.dev>
 In-Reply-To: <7787@nixpkgs.nixlore.dev>
 References: <7787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
