@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wine: add 64 bit build and module
-Date: Mon, 11 May 2015 13:58:08 +0000
-Message-ID: <7604.c100916936@nixpkgs.nixlore.dev>
-In-Reply-To: <7604@nixpkgs.nixlore.dev>
-References: <7604@nixpkgs.nixlore.dev>
+Subject: Re: [HaskellNG] Document HaskellNG
+Date: Mon, 11 May 2015 17:19:08 +0000
+Message-ID: <7688.closed.1431364748@nixpkgs.nixlore.dev>
+In-Reply-To: <7688@nixpkgs.nixlore.dev>
+References: <7688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7604#issuecomment-100916936
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7688
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, you are already working on it -- nice ^_^
+Closed.
