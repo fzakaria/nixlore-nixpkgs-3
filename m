@@ -1,15 +1,17 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wine: build wineStaging with 64bit support
-Date: Mon, 11 May 2015 14:04:09 +0000
-Message-ID: <7798.c100918122@nixpkgs.nixlore.dev>
-In-Reply-To: <7798@nixpkgs.nixlore.dev>
-References: <7798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [WIP] Switch to gcc 5
+Date: Mon, 11 May 2015 14:08:59 +0000
+Message-ID: <7807.c100919251@nixpkgs.nixlore.dev>
+In-Reply-To: <7807@nixpkgs.nixlore.dev>
+References: <7807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7798#issuecomment-100918122
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7807#issuecomment-100919251
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, no idea, I haven't encountered this before. I've looked quickly though PKGBUILD from AUR but there is nothing in particular that looks relevant.
+The C++ ABI change shouldn't be a problem, IMHO. [As explained](https://gcc.gnu.org/onlinedocs/libstdc++/manual/using_dual_abi.html), the old ABI is kept with the old linking names, and a new one is added. You choose by #defining a macro, so we could even make it use the old ABI by default, but I don't see a reason for that.
+
+In the docs on changes for both 4.9 and 5, I don't see anything likely to cause larger problems, but OTOH undiscovered-bug potential seems hard to predict.
