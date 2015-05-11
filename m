@@ -1,15 +1,21 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] add charybdis nixos module
-Date: Mon, 11 May 2015 09:57:58 +0000
-Message-ID: <7788.merged.1431338278@nixpkgs.nixlore.dev>
-In-Reply-To: <7788@nixpkgs.nixlore.dev>
-References: <7788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] update zdoom package
+Date: Mon, 11 May 2015 10:12:56 +0000
+Message-ID: <7797.c100846867@nixpkgs.nixlore.dev>
+In-Reply-To: <7797@nixpkgs.nixlore.dev>
+References: <7797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7788
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7797#issuecomment-100846867
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0727fb7512ba270b4e8d32933725f11c31d8cee.
+sadly i cant build 2.7.1.
+```
+/tmp/nix-build-zdoom-2.7.1.drv-0/zdoom-2.7.1-src/src/sdl/hardware.cpp:35:17: fatal error: SDL.h: No such file or directory
+#include <SDL.h>
+                 ^
+compilation terminated.
+```
