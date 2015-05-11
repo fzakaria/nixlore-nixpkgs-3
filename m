@@ -1,79 +1,69 @@
-From: "Philipp Middendorf" <pmidden@secure.mailbox.org>
+From: "charles-cooper" <charles-cooper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fcppt: initial import into nixpkgs
-Date: Mon, 11 May 2015 19:26:25 +0000
-Message-ID: <7811.patch.7f2262e9a8f6@nixpkgs.nixlore.dev>
-In-Reply-To: <7811@nixpkgs.nixlore.dev>
-References: <7811@nixpkgs.nixlore.dev>
+Subject: broken dependency(ies) in haskell warp
+Date: Mon, 11 May 2015 19:26:46 +0000
+Message-ID: <7812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7811/commits/7f2262e9a8f65ae7975242860c7ced51677ecb9c
-X-GitHub-Login: pmiddend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7812
+X-GitHub-Login: charles-cooper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/maintainers.nix                          |  1 +
- pkgs/development/libraries/fcppt/default.nix | 27 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 3 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/libraries/fcppt/default.nix
+So on the latest unstable release `15.05pre61966.75ebc3c (Dingo)` haskellng packages depending on text seem to fail
 
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index 641610e6d4fe..bcb07b25c0b6 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -162,6 +162,7 @@
-   pkmx = "Chih-Mao Chen <pkmx.tw@gmail.com>";
-   plcplc = "Philip Lykke Carlsen <plcplc@gmail.com>";
-   pmahoney = "Patrick Mahoney <pat@polycrystal.org>";
-+  pmiddend = "Philipp Middendorf <pmidden@secure.mailbox.org>";
-   prikhi = "Pavan Rikhi <pavan.rikhi@gmail.com>";
-   pSub = "Pascal Wittmann <mail@pascal-wittmann.de>";
-   puffnfresh = "Brian McKenna <brian@brianmckenna.org>";
-diff --git a/pkgs/development/libraries/fcppt/default.nix b/pkgs/development/libraries/fcppt/default.nix
-new file mode 100644
-index 000000000000..5f7d61f36018
---- /dev/null
-+++ b/pkgs/development/libraries/fcppt/default.nix
-@@ -0,0 +1,27 @@
-+{ stdenv, fetchgit, cmake, boost }:
-+
-+stdenv.mkDerivation rec {
-+  name = "fcppt-1.3.0";
-+
-+  src = fetchgit {
-+    url = https://github.com/freundlich/fcppt.git;
-+    rev = "7787733afc7a6278c0de8c0435b3d312e0c0c851";
-+    sha256 = "1vy6nhk6nymbp4yihvw75qn67q9fgmfc518f8dn3h2pq2gfjqrpy";
-+  };
-+
-+  buildInputs = [ cmake boost ];
-+
-+  cmakeFlags = [ "-DENABLE_EXAMPLES=false" "-DENABLE_TEST=false" ];
-+
-+  enableParallelBuilding = true;
-+
-+  meta = {
-+    description = "Freundlich's C++ toolkit";
-+    longDescription = ''
-+      Freundlich's C++ Toolkit (fcppt) is a collection of libraries focusing on improving general C++ code by providing better types, a strong focus on C++11 (non-conforming compilers are mostly not supported) and functional programming (which is both efficient and syntactically affordable in C++11).
-+    '';
-+    homepage = http://fcppt.org;
-+    license = stdenv.lib.licenses.boost;
-+    maintainers = with stdenv.lib.maintainers; [ pmiddend ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 95eabc5a3c4b..e0ad918fad74 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1349,6 +1349,8 @@ let
-     plugins = [ ];
-   };
- 
-+  fcppt = callPackage ../development/libraries/fcppt/default.nix { };
-+
-   fcron = callPackage ../tools/system/fcron { };
- 
-   fdm = callPackage ../tools/networking/fdm {};
+```
+$ cat default.nix
+{ stdenv, haskellngPackages}:
+let
+  env = haskellngPackages.ghcWithPackages (p: with p; [
+      warp
+  ]);
+in
+  stdenv.mkDerivation {
+    name        = "project-name";
+    buildInputs = [env];
+    shellHook   = ''
+      export NIX_GHC="${env}/bin/ghc"
+      export NIX_GHCPKG="${env}/bin/ghc-pkg"
+      export NIX_GHC_DOCDIR="${env}/share/doc/ghc/html"
+      export NIX_GHC_LIBDIR=$( $NIX_GHC --print-libdir )
+      '';
+  }
+$ nix-shell
+these derivations will be built:
+  /nix/store/nmzxd9fym2z7xypcg7iyhj04myrizs0m-ghc-7.10.1.drv
+building path(s) ‘/nix/store/2a4fys3z74vn2ididphc5aayxmk5d53a-ghc-7.10.1’
+created 141 symlinks in user environment
+There are problems in package warp-3.0.13:
+  dependency "text-1.2.0.4-98506efb1b9ada233bb5c2b2db516d91" doesn't exist
+There are problems in package streaming-commons-0.1.12:
+  dependency "text-1.2.0.4-98506efb1b9ada233bb5c2b2db516d91" doesn't exist
+There are problems in package wai-3.0.2.3:
+  dependency "text-1.2.0.4-98506efb1b9ada233bb5c2b2db516d91" doesn't exist
+There are problems in package case-insensitive-1.2.0.4:
+  dependency "text-1.2.0.4-98506efb1b9ada233bb5c2b2db516d91" doesn't exist
+There are problems in package http-date-0.0.6:
+  dependency "attoparsec-0.12.1.6-2dceb091855fa2d2aff2ca4101afc493" doesn't exist
+Warning: haddock-interfaces: /nix/store/swccw1kd02wccn69iwrrpihyjv4qis70-haskell-nats-1/share/doc/x86_64-linux-ghc-7.10.1/nats-1/html/nats.haddock doesn't exist or isn't a file
+Warning: haddock-html: /nix/store/swccw1kd02wccn69iwrrpihyjv4qis70-haskell-nats-1/share/doc/x86_64-linux-ghc-7.10.1/nats-1/html doesn't exist or isn't a directory
+There are problems in package http-types-0.8.6:
+  dependency "text-1.2.0.4-98506efb1b9ada233bb5c2b2db516d91" doesn't exist
+
+The following packages are broken, either because they have a problem
+listed above, or because they depend on a broken package.
+warp-3.0.13
+streaming-commons-0.1.12
+wai-3.0.2.3
+case-insensitive-1.2.0.4
+http-date-0.0.6
+http-types-0.8.6
+builder for ‘/nix/store/nmzxd9fym2z7xypcg7iyhj04myrizs0m-ghc-7.10.1.drv’ failed with exit code 1
+error: build of ‘/nix/store/nmzxd9fym2z7xypcg7iyhj04myrizs0m-ghc-7.10.1.drv’ failed
+/run/current-system/sw/bin/nix-shell: failed to build all dependencies
+```
+
+Any suggestions?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/7812
