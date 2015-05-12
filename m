@@ -1,25 +1,16 @@
-From: "Michel Kuhlmann" <michel@kuhlmanns.info>
+From: "codyopel" <codyopel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] r-modules: regenerate 2015-05-11T14:48:00+0100
-Date: Tue, 12 May 2015 05:51:48 +0000
-Message-ID: <7820.patch.aabee7eb462f@nixpkgs.nixlore.dev>
-In-Reply-To: <7820@nixpkgs.nixlore.dev>
-References: <7820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkvtoolnix: 7.8.0 -> 7.9.0
+Date: Tue, 12 May 2015 07:28:52 +0000
+Message-ID: <7801.c101166283@nixpkgs.nixlore.dev>
+In-Reply-To: <7801@nixpkgs.nixlore.dev>
+References: <7801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7820/commits/aabee7eb462f606329b38b8293012596caac5639
-X-GitHub-Login: michelk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7801#issuecomment-101166283
+X-GitHub-Login: codyopel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/cran-packages.nix | 846 +++++++++++--------
- pkgs/development/r-modules/default.nix       |   3 +-
- 2 files changed, 475 insertions(+), 374 deletions(-)
-
-[nixlore: this patch is 457225 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/r-modules/cran-packages.nix b/pkgs/development/r-modules/cran-packages.nix
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/aabee7eb462f606329b38b8293012596caac5639.patch
+I do agree, but to note that we also already have both `mkvtoolnix`(gui) & `mkvtoolnix-cli` that should handle this for anyone that uses the package.
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/all-packages.nix#L7204L7209
