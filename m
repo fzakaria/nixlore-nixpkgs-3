@@ -1,59 +1,62 @@
 From: "Eric Merritt" <eric@afiniate.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/40] ocaml-pa_ounit: add initial version (112.24.00) to the system
-Date: Tue, 12 May 2015 12:58:16 +0000
-Message-ID: <7823.patch.12c3b11bf4af@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/40] ocaml-custom_printf: add initial version (112.24.00) to the system
+Date: Tue, 12 May 2015 12:58:17 +0000
+Message-ID: <7823.patch.8a9d5637bc8e@nixpkgs.nixlore.dev>
 In-Reply-To: <7823@nixpkgs.nixlore.dev>
 References: <7823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7823/commits/12c3b11bf4afcd33e46615f19ad24dc9ed6cdf8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7823/commits/8a9d5637bc8efc2cb636ffc39a3ccc312f00dbac
 X-GitHub-Login: ericbmerritt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/pa_ounit/default.nix        | 20 +++++++++++++++++++
+ .../ocaml-modules/custom_printf/default.nix   | 23 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/pa_ounit/default.nix
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/custom_printf/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/pa_ounit/default.nix b/pkgs/development/ocaml-modules/pa_ounit/default.nix
+diff --git a/pkgs/development/ocaml-modules/custom_printf/default.nix b/pkgs/development/ocaml-modules/custom_printf/default.nix
 new file mode 100644
-index 000000000000..5970aba1e502
+index 000000000000..05a8ecfe616b
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/pa_ounit/default.nix
-@@ -0,0 +1,20 @@
-+{stdenv, buildOcaml, fetchurl, ounit}:
++++ b/pkgs/development/ocaml-modules/custom_printf/default.nix
+@@ -0,0 +1,23 @@
++{stdenv, buildOcaml, fetchurl, type_conv, sexplib, pa_ounit}:
 +
 +buildOcaml rec {
-+  name = "pa_ounit";
++  name = "custom_printf";
 +  version = "112.24.00";
 +
++  minimumSupportedOcamlVersion = "4.02";
++
 +  src = fetchurl {
-+    url = "https://github.com/janestreet/pa_ounit/archive/${version}.tar.gz";
-+    sha256 = "fa04e72fe1db41e6dc64f9707cf5705cb9b957aa93265120c875c808eb9b9b96";
++    url = "https://github.com/janestreet/custom_printf/archive/${version}.tar.gz";
++    sha256 = "dad3aface92c53e8fbcc12cc9358c4767cb1cb09857d4819a10ed98eccaca8f9";
 +  };
 +
-+  propagatedBuildInputs = [ ounit ];
++  buildInputs = [ pa_ounit ];
++  propagatedBuildInputs = [ type_conv sexplib ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/janestreet/pa_ounit;
-+    description = "OCaml inline testing";
++    homepage = https://github.com/janestreet/custom_printf;
++    description = "Syntax extension for printf format strings";
 +    license = licenses.asl20;
 +    maintainers = [ maintainers.ericbmerritt ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 058a5a49c57d..2bd61bddef80 100644
+index 2bd61bddef80..f0ade1baffc5 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4325,6 +4325,8 @@ let
+@@ -4124,6 +4124,8 @@ let
  
-     ocurl = callPackage ../development/ocaml-modules/ocurl { };
+     csv = callPackage ../development/ocaml-modules/csv { };
  
-+    pa_ounit = callPackage ../development/ocaml-modules/pa_ounit { };
++    custom_printf = callPackage ../development/ocaml-modules/custom_printf { };
 +
-     pprint = callPackage ../development/ocaml-modules/pprint { };
+     deriving = callPackage ../development/tools/ocaml/deriving { };
  
-     pycaml = callPackage ../development/ocaml-modules/pycaml { };
+     dolog = callPackage ../development/ocaml-modules/dolog { };
