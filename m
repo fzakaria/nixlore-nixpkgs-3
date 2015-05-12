@@ -1,15 +1,15 @@
-From: "ericbmerritt" <ericbmerritt@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The link to CLTools 404s
-Date: Tue, 12 May 2015 17:38:08 +0000
-Message-ID: <7620.c101361144@nixpkgs.nixlore.dev>
-In-Reply-To: <7620@nixpkgs.nixlore.dev>
-References: <7620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Update cups to 2.0.2
+Date: Tue, 12 May 2015 18:23:36 +0000
+Message-ID: <7654.c101374831@nixpkgs.nixlore.dev>
+In-Reply-To: <7654@nixpkgs.nixlore.dev>
+References: <7654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7620#issuecomment-101361144
-X-GitHub-Login: ericbmerritt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7654#issuecomment-101374831
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just as a addition. This worked for me in the US a few weeks ago. Now I am visiting family in Peru and it no longer works for me.
+@domenkozar Do those errors have anything to do with CUPS at all?
