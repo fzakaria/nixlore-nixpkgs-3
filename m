@@ -1,17 +1,17 @@
-From: "devhell" <devhell@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libe-book: Add zlib as package requirement
-Date: Tue, 12 May 2015 11:00:01 +0000
-Message-ID: <7815.c101236073@nixpkgs.nixlore.dev>
-In-Reply-To: <7815@nixpkgs.nixlore.dev>
-References: <7815@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_add_fomp:_an_LV2_port_of_the_MCP,_VCO,_FIL,_and_WAH?= =?utf-8?q?_plugins_by_Fons_A=E2=80=A6?=
+Date: Tue, 12 May 2015 11:52:11 +0000
+Message-ID: <7822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7815#issuecomment-101236073
-X-GitHub-Login: devhell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7822
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @7c6f434c (sorry, forgot to summon you earlier)
+…driaensen
 
-Never mind then, @aszlig already pushed his fix in 7d1a4f9.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7822
+base-commit: 8310a8169f64e82dc3c44823acc6ba07a23929f3
