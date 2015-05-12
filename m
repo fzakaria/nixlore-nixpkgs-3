@@ -1,15 +1,21 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "ericbmerritt" <ericbmerritt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_add_fomp:_an_LV2_port_of_the_MCP,_VCO,_FIL,_and?= =?utf-8?q?_WAH_plugins_by_Fons_A=E2=80=A6?=
-Date: Tue, 12 May 2015 12:12:38 +0000
-Message-ID: <7822.merged.1431432758@nixpkgs.nixlore.dev>
-In-Reply-To: <7822@nixpkgs.nixlore.dev>
-References: <7822@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/40] Ocaml enhancements
+Date: Tue, 12 May 2015 12:58:06 +0000
+Message-ID: <7823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7822
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7823
+X-GitHub-Login: ericbmerritt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9837288a1184727ba009913b82f7836e3c856712.
+This adds several ocaml packages to the system, and fixes/refactors a couple. In general the commits go in dependency order. 
+
+I added a commit to upgrade the default ocaml to 4.02.1. Its been out quite a while and is stable. However, this is potentially quite a big change and may have unintended consequences.  So at the maintainers request I will drop it. 
+
+On OSX this requires #7732 to build.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7823
+base-commit: 38bf7f94d03b7d86d7e0157845cb6302506d1fde
