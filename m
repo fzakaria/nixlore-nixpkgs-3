@@ -1,68 +1,68 @@
 From: "Eric Merritt" <eric@afiniate.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/40] ocaml-core_kernel: add initial version (112.24.00) to the system
-Date: Tue, 12 May 2015 12:58:24 +0000
-Message-ID: <7823.patch.ee089a7f19e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/40] ocaml-core: add initial version (112.24.01) to the system
+Date: Tue, 12 May 2015 12:58:25 +0000
+Message-ID: <7823.patch.ed2782db54d7@nixpkgs.nixlore.dev>
 In-Reply-To: <7823@nixpkgs.nixlore.dev>
 References: <7823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7823/commits/ee089a7f19e74de259071af9d8e1408f0915ee7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7823/commits/ed2782db54d715c6ec200292a79b5d157d7aebb9
 X-GitHub-Login: ericbmerritt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/core_kernel/default.nix     | 30 +++++++++++++++++++
+ .../ocaml-modules/core/default.nix            | 30 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
  2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/core_kernel/default.nix
+ create mode 100644 pkgs/development/ocaml-modules/core/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/core_kernel/default.nix b/pkgs/development/ocaml-modules/core_kernel/default.nix
+diff --git a/pkgs/development/ocaml-modules/core/default.nix b/pkgs/development/ocaml-modules/core/default.nix
 new file mode 100644
-index 000000000000..0fed12b195d6
+index 000000000000..96fd80087d66
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/core_kernel/default.nix
++++ b/pkgs/development/ocaml-modules/core/default.nix
 @@ -0,0 +1,30 @@
 +{stdenv, buildOcaml, fetchurl, type_conv,
-+ bin_prot, comparelib, custom_printf, enumerate,
++ core_kernel, bin_prot, comparelib, custom_printf, enumerate,
 + fieldslib, herelib, pa_bench, pa_test, pa_ounit,
 + pipebang, sexplib, typerep, variantslib}:
 +
 +buildOcaml rec {
-+  name = "core_kernel";
-+  version = "112.24.00";
++  name = "core";
++  version = "112.24.01";
 +
 +  minimumSupportedOcamlVersion = "4.02";
 +
 +  src = fetchurl {
-+    url = "https://github.com/janestreet/core_kernel/archive/${version}.tar.gz";
-+    sha256 = "93e1f21e35ade98a2bfbe45ba76eef4a8ad3fed97cdc0769f96e0fcc86d6a761";
++    url = "https://github.com/janestreet/core/archive/${version}.tar.gz";
++    sha256 = "be5d53ebd4fd04ef23ebf9b3b2840c7aeced6bc4cc6cd3f5e89f71c9949000f4";
 +  };
 +
 +  hasSharedObjects = true;
 +
-+  buildInputs = [ pa_test pa_ounit ];
-+  propagatedBuildInputs = [ type_conv pa_bench bin_prot comparelib custom_printf
-+                            enumerate fieldslib herelib pipebang sexplib
-+                            typerep variantslib ];
++  buildInputs = [ pa_bench pa_test pa_ounit ];
++  propagatedBuildInputs = [ type_conv core_kernel bin_prot comparelib
++                            custom_printf enumerate fieldslib herelib
++                            pipebang sexplib typerep variantslib ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/janestreet/core_kernel;
-+    description = "Jane Street Capital's standard library overlay (kernel)";
++    homepage = https://github.com/janestreet/core;
++    description = "Jane Street Capital's standard library overlay";
 +    license = licenses.asl20;
 +    maintainers = [ maintainers.ericbmerritt ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4318cd8f13e1..699ea09806d0 100644
+index 699ea09806d0..deb18155da4b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4226,6 +4226,8 @@ let
+@@ -4228,6 +4228,8 @@ let
  
-     comparelib = callPackage ../development/ocaml-modules/comparelib { };
+     core_kernel = callPackage ../development/ocaml-modules/core_kernel { };
  
-+    core_kernel = callPackage ../development/ocaml-modules/core_kernel { };
++    core = callPackage ../development/ocaml-modules/core { };
 +
      ocaml_cryptgps = callPackage ../development/ocaml-modules/cryptgps { };
  
