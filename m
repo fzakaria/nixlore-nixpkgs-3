@@ -1,61 +1,69 @@
 From: "Eric Merritt" <eric@afiniate.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/40] ocaml-variantslib: add initial version (109.15.03) to the system
-Date: Tue, 12 May 2015 12:58:23 +0000
-Message-ID: <7823.patch.5dc0817b838d@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/40] ocaml-core_kernel: add initial version (112.24.00) to the system
+Date: Tue, 12 May 2015 12:58:24 +0000
+Message-ID: <7823.patch.ee089a7f19e7@nixpkgs.nixlore.dev>
 In-Reply-To: <7823@nixpkgs.nixlore.dev>
 References: <7823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7823/commits/5dc0817b838d36ee229336baa5685bf59f697a87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7823/commits/ee089a7f19e74de259071af9d8e1408f0915ee7d
 X-GitHub-Login: ericbmerritt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/variantslib/default.nix     | 22 +++++++++++++++++++
+ .../ocaml-modules/core_kernel/default.nix     | 30 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/variantslib/default.nix
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/core_kernel/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/variantslib/default.nix b/pkgs/development/ocaml-modules/variantslib/default.nix
+diff --git a/pkgs/development/ocaml-modules/core_kernel/default.nix b/pkgs/development/ocaml-modules/core_kernel/default.nix
 new file mode 100644
-index 000000000000..cb25b844606d
+index 000000000000..0fed12b195d6
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/variantslib/default.nix
-@@ -0,0 +1,22 @@
-+{stdenv, buildOcaml, fetchurl, type_conv}:
++++ b/pkgs/development/ocaml-modules/core_kernel/default.nix
+@@ -0,0 +1,30 @@
++{stdenv, buildOcaml, fetchurl, type_conv,
++ bin_prot, comparelib, custom_printf, enumerate,
++ fieldslib, herelib, pa_bench, pa_test, pa_ounit,
++ pipebang, sexplib, typerep, variantslib}:
 +
 +buildOcaml rec {
-+  name = "variantslib";
-+  version = "109.15.03";
++  name = "core_kernel";
++  version = "112.24.00";
 +
-+  minimumSupportedOcamlVersion = "4.00";
++  minimumSupportedOcamlVersion = "4.02";
 +
 +  src = fetchurl {
-+    url = "https://github.com/janestreet/variantslib/archive/${version}.tar.gz";
-+    sha256 = "a948dcdd4ca54786fe0646386b6e37a9db03bf276c6557ea374d82740bf18055";
++    url = "https://github.com/janestreet/core_kernel/archive/${version}.tar.gz";
++    sha256 = "93e1f21e35ade98a2bfbe45ba76eef4a8ad3fed97cdc0769f96e0fcc86d6a761";
 +  };
 +
-+  propagatedBuildInputs = [ type_conv ];
++  hasSharedObjects = true;
++
++  buildInputs = [ pa_test pa_ounit ];
++  propagatedBuildInputs = [ type_conv pa_bench bin_prot comparelib custom_printf
++                            enumerate fieldslib herelib pipebang sexplib
++                            typerep variantslib ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/janestreet/variantslib;
-+    description = "OCaml variants as first class values";
++    homepage = https://github.com/janestreet/core_kernel;
++    description = "Jane Street Capital's standard library overlay (kernel)";
 +    license = licenses.asl20;
 +    maintainers = [ maintainers.ericbmerritt ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6f3b1781d787..4318cd8f13e1 100644
+index 4318cd8f13e1..699ea09806d0 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4370,6 +4370,8 @@ let
-     uuseg = callPackage ../development/ocaml-modules/uuseg { };
-     uutf = callPackage ../development/ocaml-modules/uutf { };
+@@ -4226,6 +4226,8 @@ let
  
-+    variantslib = callPackage ../development/ocaml-modules/variantslib { };
+     comparelib = callPackage ../development/ocaml-modules/comparelib { };
+ 
++    core_kernel = callPackage ../development/ocaml-modules/core_kernel { };
 +
-     vg = callPackage ../development/ocaml-modules/vg { };
+     ocaml_cryptgps = callPackage ../development/ocaml-modules/cryptgps { };
  
-     xmlm = callPackage ../development/ocaml-modules/xmlm { };
+     ocaml_data_notation = callPackage ../development/ocaml-modules/odn { };
