@@ -1,38 +1,38 @@
 From: "Eric Merritt" <eric@afiniate.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/40] ocaml-atd: add initial version (1.1.2) to the system
-Date: Tue, 12 May 2015 12:58:45 +0000
-Message-ID: <7823.patch.7efe850b1d0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/40] ocaml-atdgen: add minimal version (1.6.0) to the system
+Date: Tue, 12 May 2015 12:58:46 +0000
+Message-ID: <7823.patch.c651e7ff610b@nixpkgs.nixlore.dev>
 In-Reply-To: <7823@nixpkgs.nixlore.dev>
 References: <7823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7823/commits/7efe850b1d0a3428f2feb4eb027049651a1de579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7823/commits/c651e7ff610b48a1f73a6db6da34e12174722bbd
 X-GitHub-Login: ericbmerritt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/ocaml-modules/atd/default.nix | 26 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/atd/default.nix
+ .../ocaml-modules/atdgen/default.nix          | 25 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  3 +++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/atdgen/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/atd/default.nix b/pkgs/development/ocaml-modules/atd/default.nix
+diff --git a/pkgs/development/ocaml-modules/atdgen/default.nix b/pkgs/development/ocaml-modules/atdgen/default.nix
 new file mode 100644
-index 000000000000..c7f8bc3d10f7
+index 000000000000..bab2541fd744
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/atd/default.nix
-@@ -0,0 +1,26 @@
-+{stdenv, menhir, easy-format, buildOcaml, fetchurl, which}:
++++ b/pkgs/development/ocaml-modules/atdgen/default.nix
+@@ -0,0 +1,25 @@
++{stdenv, atd, yojson, menhir, easy-format, biniou, cppo, buildOcaml, fetchurl, which}:
 +
 +buildOcaml rec {
-+  name = "atd";
-+  version = "1.1.2";
++  name = "atdgen";
++  version = "1.6.0";
 +
 +  src = fetchurl {
-+    url = "https://github.com/mjambon/atd/archive/v${version}.tar.gz";
-+    sha256 = "0ef10c63192aed75e9a4274e89c5f9ca27efb1ef230d9949eda53ad4a9a37291";
++    url = "https://github.com/mjambon/atdgen/archive/v${version}.tar.gz";
++    sha256 = "1icdxgb7qqq1pcbfqi0ikryiwaljd594z3acyci8g3bnlq0yc7zn";
 +  };
 +
 +  installPhase = ''
@@ -40,25 +40,26 @@ index 000000000000..c7f8bc3d10f7
 +    make PREFIX=$out install
 +  '';
 +
-+  buildInputs = [ which ];
-+  propagatedBuildInputs = [ menhir easy-format ];
++  buildInputs = [ which atd biniou yojson ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/mjambon/atd;
-+    description = "Syntax for cross-language type definitions";
++    homepage = https://github.com/mjambon/atdgen;
++    description = "Generates optimized boilerplate OCaml code for JSON and Biniou IO from type definitions";
 +    license = licenses.bsd3;
 +    maintainers = [ maintainers.jwilberding ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 07c8c59d874b..59acd04a652a 100644
+index 59acd04a652a..b12d45283e09 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4063,6 +4063,7 @@ let
- 
+@@ -4064,6 +4064,9 @@ let
      async = callPackage ../development/ocaml-modules/async { };
  
-+    atd = callPackage ../development/ocaml-modules/atd { };
+     atd = callPackage ../development/ocaml-modules/atd { };
++
++    atdgen = callPackage ../development/ocaml-modules/atdgen { };
++
      base64 = callPackage ../development/ocaml-modules/base64 { };
  
      bolt = callPackage ../development/ocaml-modules/bolt { };
