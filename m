@@ -1,59 +1,62 @@
 From: "Eric Merritt" <eric@afiniate.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/40] ocaml-pipebang: add initial version (110.01.00) to the system
-Date: Tue, 12 May 2015 12:58:21 +0000
-Message-ID: <7823.patch.48c98e12d2b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/40] ocaml-typerep: add initial version (112.24.00) to the system
+Date: Tue, 12 May 2015 12:58:22 +0000
+Message-ID: <7823.patch.e617429759ce@nixpkgs.nixlore.dev>
 In-Reply-To: <7823@nixpkgs.nixlore.dev>
 References: <7823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7823/commits/48c98e12d2b7651efc93e7f0ccb4d54cb3c8f12a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7823/commits/e617429759ce9917b92b79a2f4199a67f62d46c6
 X-GitHub-Login: ericbmerritt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/pipebang/default.nix        | 20 +++++++++++++++++++
+ .../ocaml-modules/typerep/default.nix         | 23 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/pipebang/default.nix
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/typerep/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/pipebang/default.nix b/pkgs/development/ocaml-modules/pipebang/default.nix
+diff --git a/pkgs/development/ocaml-modules/typerep/default.nix b/pkgs/development/ocaml-modules/typerep/default.nix
 new file mode 100644
-index 000000000000..fa9a9f8f86a6
+index 000000000000..9500579e2458
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/pipebang/default.nix
-@@ -0,0 +1,20 @@
-+{stdenv, buildOcaml, fetchurl}:
++++ b/pkgs/development/ocaml-modules/typerep/default.nix
+@@ -0,0 +1,23 @@
++{stdenv, buildOcaml, fetchurl, type_conv}:
 +
 +buildOcaml rec {
-+  name = "pipebang";
-+  version = "110.01.00";
++  name = "typerep";
++  version = "112.24.00";
 +
 +  minimumSupportedOcamlVersion = "4.00";
 +
 +  src = fetchurl {
-+    url = "https://github.com/janestreet/pipebang/archive/${version}.tar.gz";
-+    sha256 = "a8858d9607c15cdf0a775196be060c8d91de724fc80a347d7a76ef1d38329096";
++    url = "https://github.com/janestreet/typerep/archive/${version}.tar.gz";
++    sha256 = "4f1ab611a00aaf774e9774b26b687233e0c70d91f684415a876f094a9969eada";
 +  };
 +
++  propagatedBuildInputs = [ type_conv ];
++
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/janestreet/pipebang;
-+    description = "Syntax extension to transform x |! f into f x";
++    homepage = https://github.com/janestreet/typerep;
++    description = "Runtime types for OCaml (beta version)";
 +    license = licenses.asl20;
 +    maintainers = [ maintainers.ericbmerritt ];
 +  };
++
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 48631df519d6..1735b1d79397 100644
+index 1735b1d79397..6f3b1781d787 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4335,6 +4335,8 @@ let
+@@ -4355,6 +4355,8 @@ let
  
-     pa_test = callPackage ../development/ocaml-modules/pa_test { };
+     twt = callPackage ../development/ocaml-modules/twt { };
  
-+    pipebang = callPackage ../development/ocaml-modules/pipebang { };
++    typerep = callPackage ../development/ocaml-modules/typerep { };
 +
-     pprint = callPackage ../development/ocaml-modules/pprint { };
+     utop = callPackage ../development/tools/ocaml/utop { };
  
-     pycaml = callPackage ../development/ocaml-modules/pycaml { };
+     sawja = callPackage ../development/ocaml-modules/sawja { };
