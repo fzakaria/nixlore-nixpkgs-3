@@ -1,19 +1,28 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "manpages" <manpages@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell: can't compile warp in ghcWithPackages, maybe problem with nats?
-Date: Mon, 11 May 2015 22:07:42 +0000
-Message-ID: <7240.c101062368@nixpkgs.nixlore.dev>
-In-Reply-To: <7240@nixpkgs.nixlore.dev>
-References: <7240@nixpkgs.nixlore.dev>
+Subject: Re: oraclejdk8, buildpath for archive not recognized
+Date: Tue, 12 May 2015 06:16:59 +0000
+Message-ID: <7382.c101148400@nixpkgs.nixlore.dev>
+In-Reply-To: <7382@nixpkgs.nixlore.dev>
+References: <7382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7240#issuecomment-101062368
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7382#issuecomment-101148400
+X-GitHub-Login: manpages
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We might also try to disable parallel building with 7.10.x first, if these kind of issues continue to pop up frequently.
+Same problem here. 
 
-If you check my last comment on Trac 4012, you'll see that it happens without parallel builds too.
+I'd suggest installing proprietary software into user-local environments though.
 
-But yes, I'd wait too, just putting the thought out there.
+It's basically garbage and garbage should be contained.
+
+Anyway, most certainly I'll look into this issue next weekend.
+
+UPD:
+Builds OK on nixpkgs master: 
+Tue May 12 08:17:51:918738826 sweater@chill / 
+λ nix-env -f /nixpkgs -i oraclejdk
+installing ‘oraclejdk-8u45’
+_snip_
