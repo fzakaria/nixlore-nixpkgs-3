@@ -1,69 +1,64 @@
 From: "Eric Merritt" <eric@afiniate.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/40] ocaml-core: add initial version (112.24.01) to the system
-Date: Tue, 12 May 2015 12:58:25 +0000
-Message-ID: <7823.patch.ed2782db54d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/40] ocaml-async_kernel: add initial version (112.24.00) to the system
+Date: Tue, 12 May 2015 12:58:26 +0000
+Message-ID: <7823.patch.a129ec1b9b30@nixpkgs.nixlore.dev>
 In-Reply-To: <7823@nixpkgs.nixlore.dev>
 References: <7823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7823/commits/ed2782db54d715c6ec200292a79b5d157d7aebb9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7823/commits/a129ec1b9b30b94c28e021412c9afe8e643cc9e2
 X-GitHub-Login: ericbmerritt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/core/default.nix            | 30 +++++++++++++++++++
+ .../ocaml-modules/async_kernel/default.nix    | 25 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/core/default.nix
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/async_kernel/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/core/default.nix b/pkgs/development/ocaml-modules/core/default.nix
+diff --git a/pkgs/development/ocaml-modules/async_kernel/default.nix b/pkgs/development/ocaml-modules/async_kernel/default.nix
 new file mode 100644
-index 000000000000..96fd80087d66
+index 000000000000..8c0d8d7c851e
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/core/default.nix
-@@ -0,0 +1,30 @@
-+{stdenv, buildOcaml, fetchurl, type_conv,
-+ core_kernel, bin_prot, comparelib, custom_printf, enumerate,
-+ fieldslib, herelib, pa_bench, pa_test, pa_ounit,
-+ pipebang, sexplib, typerep, variantslib}:
++++ b/pkgs/development/ocaml-modules/async_kernel/default.nix
+@@ -0,0 +1,25 @@
++{stdenv, buildOcaml, fetchurl, core_kernel,
++ bin_prot, fieldslib, pa_ounit, pa_test,
++ sexplib, herelib}:
 +
 +buildOcaml rec {
-+  name = "core";
-+  version = "112.24.01";
++  name = "async_kernel";
++  version = "112.24.00";
 +
 +  minimumSupportedOcamlVersion = "4.02";
 +
 +  src = fetchurl {
-+    url = "https://github.com/janestreet/core/archive/${version}.tar.gz";
-+    sha256 = "be5d53ebd4fd04ef23ebf9b3b2840c7aeced6bc4cc6cd3f5e89f71c9949000f4";
++    url = "https://github.com/janestreet/async_kernel/archive/${version}.tar.gz";
++    sha256 = "95caf4249b55c5a6b38da56e314845e9ea9a0876eedd4cf0ddcb6c8dd660c6a0";
 +  };
 +
-+  hasSharedObjects = true;
-+
-+  buildInputs = [ pa_bench pa_test pa_ounit ];
-+  propagatedBuildInputs = [ type_conv core_kernel bin_prot comparelib
-+                            custom_printf enumerate fieldslib herelib
-+                            pipebang sexplib typerep variantslib ];
++  buildInputs = [ pa_test pa_ounit ];
++  propagatedBuildInputs = [ core_kernel bin_prot fieldslib herelib sexplib ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/janestreet/core;
-+    description = "Jane Street Capital's standard library overlay";
++    homepage = https://github.com/janestreet/async_kernel;
++    description = "Jane Street Capital's asynchronous execution library (core) ";
 +    license = licenses.asl20;
 +    maintainers = [ maintainers.ericbmerritt ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 699ea09806d0..deb18155da4b 100644
+index deb18155da4b..d7886633af9c 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4228,6 +4228,8 @@ let
+@@ -4047,6 +4047,8 @@ let
  
-     core_kernel = callPackage ../development/ocaml-modules/core_kernel { };
+     asn1-combinators = callPackage ../development/ocaml-modules/asn1-combinators { };
  
-+    core = callPackage ../development/ocaml-modules/core { };
++    async_kernel = callPackage ../development/ocaml-modules/async_kernel { };
 +
-     ocaml_cryptgps = callPackage ../development/ocaml-modules/cryptgps { };
+     base64 = callPackage ../development/ocaml-modules/base64 { };
  
-     ocaml_data_notation = callPackage ../development/ocaml-modules/odn { };
+     bolt = callPackage ../development/ocaml-modules/bolt { };
