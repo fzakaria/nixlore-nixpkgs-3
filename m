@@ -1,65 +1,62 @@
 From: "Eric Merritt" <eric@afiniate.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/40] ocaml-async_extra: add initial version (112.24.00) to the system
-Date: Tue, 12 May 2015 12:58:28 +0000
-Message-ID: <7823.patch.b20b270607a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/40] ocaml-async: add initial version (112.24.00) to the system
+Date: Tue, 12 May 2015 12:58:29 +0000
+Message-ID: <7823.patch.cd0836233ade@nixpkgs.nixlore.dev>
 In-Reply-To: <7823@nixpkgs.nixlore.dev>
 References: <7823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7823/commits/b20b270607a4358e51c24dd69938152d31d83ba2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7823/commits/cd0836233ade87180327194b8903ec3f2532c936
 X-GitHub-Login: ericbmerritt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/async_extra/default.nix     | 26 +++++++++++++++++++
+ .../ocaml-modules/async/default.nix           | 23 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/async_extra/default.nix
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/async/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/async_extra/default.nix b/pkgs/development/ocaml-modules/async_extra/default.nix
+diff --git a/pkgs/development/ocaml-modules/async/default.nix b/pkgs/development/ocaml-modules/async/default.nix
 new file mode 100644
-index 000000000000..2d1e1dea69cc
+index 000000000000..2b84519036c7
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/async_extra/default.nix
-@@ -0,0 +1,26 @@
-+{stdenv, buildOcaml, fetchurl, async_kernel, async_unix,
-+ bin_prot, core, custom_printf, fieldslib, herelib, pa_ounit,
-+ pipebang, pa_test, sexplib}:
++++ b/pkgs/development/ocaml-modules/async/default.nix
+@@ -0,0 +1,23 @@
++{stdenv, buildOcaml, fetchurl, async_kernel,
++ async_unix, async_extra, pa_ounit}:
 +
 +buildOcaml rec {
-+  name = "async_extra";
++  name = "async";
 +  version = "112.24.00";
 +
 +  minimumSupportedOcamlVersion = "4.02";
 +
 +  src = fetchurl {
-+    url = "https://github.com/janestreet/async_extra/archive/${version}.tar.gz";
-+    sha256 = "51f6f67a9ad56fe5dcf09faeeca6ec2fea53a7a975a72bc80504b90841212e28";
++    url = "https://github.com/janestreet/async/archive/${version}.tar.gz";
++    sha256 = "ecc4ca939ab098e689332921b110dbaacd06d9f8d8bf697023dfff3ca37dc1e9";
 +  };
 +
-+  buildInputs = [ pa_test pa_ounit ];
-+  propagatedBuildInputs = [ async_kernel async_unix core bin_prot custom_printf
-+                            fieldslib herelib pipebang sexplib ];
++  propagatedBuildInputs = [ async_kernel async_unix async_extra pa_ounit ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/janestreet/async_extra;
-+    description = "Jane Street Capital's asynchronous execution library (extra)";
++    homepage = https://github.com/janestreet/async;
++    description = "Jane Street Capital's asynchronous execution library";
 +    license = licenses.asl20;
 +    maintainers = [ maintainers.ericbmerritt ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b6b2c063b681..16fe90e9cdbe 100644
+index 16fe90e9cdbe..fcea3eb8c206 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4047,6 +4047,8 @@ let
- 
-     asn1-combinators = callPackage ../development/ocaml-modules/asn1-combinators { };
- 
-+    async_extra = callPackage ../development/ocaml-modules/async_extra { };
-+
-     async_kernel = callPackage ../development/ocaml-modules/async_kernel { };
+@@ -4053,6 +4053,8 @@ let
  
      async_unix = callPackage ../development/ocaml-modules/async_unix { };
+ 
++    async = callPackage ../development/ocaml-modules/async { };
++
+     base64 = callPackage ../development/ocaml-modules/base64 { };
+ 
+     bolt = callPackage ../development/ocaml-modules/bolt { };
