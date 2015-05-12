@@ -1,65 +1,59 @@
 From: "Eric Merritt" <eric@afiniate.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/40] ocaml-conduit: add initial version (0.8.3) to the system
-Date: Tue, 12 May 2015 12:58:34 +0000
-Message-ID: <7823.patch.745bb72050b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/40] ocaml-alcotest: add initial version (0.3.1) to the system
+Date: Tue, 12 May 2015 12:58:35 +0000
+Message-ID: <7823.patch.38cabebc8d80@nixpkgs.nixlore.dev>
 In-Reply-To: <7823@nixpkgs.nixlore.dev>
 References: <7823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7823/commits/745bb72050b0aa9df57533ed0c809164672ee403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7823/commits/38cabebc8d80b1a1bf229376d5dd4fcfa2181696
 X-GitHub-Login: ericbmerritt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/conduit/default.nix         | 24 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 ++++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/conduit/default.nix
+ .../ocaml-modules/alcotest/default.nix        | 20 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/alcotest/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/conduit/default.nix b/pkgs/development/ocaml-modules/conduit/default.nix
+diff --git a/pkgs/development/ocaml-modules/alcotest/default.nix b/pkgs/development/ocaml-modules/alcotest/default.nix
 new file mode 100644
-index 000000000000..dbb83f4c8cf0
+index 000000000000..68edfca25a8a
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/conduit/default.nix
-@@ -0,0 +1,24 @@
-+{stdenv, buildOcaml, fetchurl, sexplib, stringext, uri, cstruct, ipaddr,
-+ async ? null, async_ssl ? null, lwt ? null}:
++++ b/pkgs/development/ocaml-modules/alcotest/default.nix
+@@ -0,0 +1,20 @@
++{stdenv, buildOcaml, fetchurl, ounit, re, cmdliner}:
 +
 +buildOcaml rec {
-+  name = "conduit";
-+  version = "0.8.3";
++  name = "alcotest";
++  version = "0.3.1";
 +
 +  src = fetchurl {
-+    url = "https://github.com/mirage/ocaml-conduit/archive/v${version}.tar.gz";
-+    sha256 = "5cf1a46aa0254345e5143feebe6b54bdef96314e9987f44e69f24618d620faa1";
++    url = "https://github.com/samoht/alcotest/archive/${version}.tar.gz";
++    sha256 = "a0e6c9a33c59b206ecc949655fa6e17bdd1078c8b610b14d8f6f0f1b489b0b43";
 +  };
 +
-+  propagatedBuildInputs = ([ sexplib stringext uri cstruct ipaddr ]
-+                            ++ stdenv.lib.optional (lwt != null) lwt
-+                            ++ stdenv.lib.optional (async != null) async
-+                            ++ stdenv.lib.optional (async_ssl != null) async_ssl);
++  propagatedBuildInputs = [ ounit re cmdliner ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/mirage/ocaml-conduit;
-+    description = "Resolve URIs into communication channels for Async or Lwt ";
-+    license = licenses.mit;
++    homepage = https://github.com/samoht/alcotest;
++    description = "A lightweight and colourful test framework";
++    license = stdenv.lib.licenses.isc;
 +    maintainers = [ maintainers.ericbmerritt ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 81d66fd2c0f4..ad7cd690723c 100644
+index ad7cd690723c..f14bf3c22ad0 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4108,6 +4108,10 @@ let
-     };
-     camlimages = camlimages_4_1;
+@@ -4043,6 +4043,8 @@ let
  
-+    conduit = callPackage ../development/ocaml-modules/conduit {
-+       lwt = ocaml_lwt;
-+    };
+     acgtk = callPackage ../applications/science/logic/acgtk { };
+ 
++    alcotest = callPackage ../development/ocaml-modules/alcotest {};
 +
-     biniou = callPackage ../development/ocaml-modules/biniou { };
+     ansiterminal = callPackage ../development/ocaml-modules/ansiterminal { };
  
-     bin_prot = callPackage ../development/ocaml-modules/bin_prot { };
+     asn1-combinators = callPackage ../development/ocaml-modules/asn1-combinators { };
