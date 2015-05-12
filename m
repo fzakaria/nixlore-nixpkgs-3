@@ -1,142 +1,90 @@
 From: "Eric Merritt" <eric@afiniate.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/40] ocaml-sexplib: upgrade to 112.24.01
-Date: Tue, 12 May 2015 12:58:12 +0000
-Message-ID: <7823.patch.cac000d73a81@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/40] sexplib: rename from ocaml_sexplib to sexplib
+Date: Tue, 12 May 2015 12:58:13 +0000
+Message-ID: <7823.patch.ea0d507935b4@nixpkgs.nixlore.dev>
 In-Reply-To: <7823@nixpkgs.nixlore.dev>
 References: <7823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7823/commits/cac000d73a81e400e9e49cd14fb6070bea34df5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7823/commits/ea0d507935b4deda7faea3ac6d34a11e44f286e8
 X-GitHub-Login: ericbmerritt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+There really isn't any need for it to be named ocaml_sexplib
 ---
- .../ocaml-modules/sexplib/111.25.00.nix       | 29 +++++++++++++++++++
- .../ocaml-modules/sexplib/112.24.01.nix       | 21 ++++++++++++++
- .../ocaml-modules/sexplib/default.nix         | 29 -------------------
- pkgs/top-level/all-packages.nix               |  8 +++--
- 4 files changed, 56 insertions(+), 31 deletions(-)
- create mode 100644 pkgs/development/ocaml-modules/sexplib/111.25.00.nix
- create mode 100644 pkgs/development/ocaml-modules/sexplib/112.24.01.nix
- delete mode 100644 pkgs/development/ocaml-modules/sexplib/default.nix
+ pkgs/development/ocaml-modules/ocaml-ipaddr/default.nix | 8 ++++----
+ pkgs/top-level/all-packages.nix                         | 8 ++------
+ 2 files changed, 6 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/sexplib/111.25.00.nix b/pkgs/development/ocaml-modules/sexplib/111.25.00.nix
-new file mode 100644
-index 000000000000..61d46e205fa6
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/sexplib/111.25.00.nix
-@@ -0,0 +1,29 @@
-+{stdenv, fetchurl, ocaml, findlib, type_conv, camlp4}:
+diff --git a/pkgs/development/ocaml-modules/ocaml-ipaddr/default.nix b/pkgs/development/ocaml-modules/ocaml-ipaddr/default.nix
+index 09cfe1c350dd..6b50f79caf99 100644
+--- a/pkgs/development/ocaml-modules/ocaml-ipaddr/default.nix
++++ b/pkgs/development/ocaml-modules/ocaml-ipaddr/default.nix
+@@ -1,15 +1,15 @@
+-{ocaml, findlib, stdenv, fetchurl, ocaml_sexplib}:
++{ocaml, findlib, stdenv, fetchurl, sexplib}:
+ assert stdenv.lib.versionAtLeast (stdenv.lib.getVersion ocaml) "3.12";
+ stdenv.mkDerivation {
+   name = "ocaml-ipaddr-2.5.0";
+-  
 +
-+let
-+  ocaml_version = (builtins.parseDrvName ocaml.name).version;
-+in
+   src = fetchurl {
+     url = https://github.com/mirage/ocaml-ipaddr/archive/2.5.0.tar.gz;
+     sha256 = "0zpslxzjs5zdw20j3jaf6fr0w2imnidhrzggmnvwp198r76aq917";
+   };
+ 
+   buildInputs = [ocaml findlib];
+-  propagatedBuildInputs = [ocaml_sexplib];
++  propagatedBuildInputs = [sexplib];
+ 
+   createFindlibDestdir = true;
+ 
+@@ -19,5 +19,5 @@ stdenv.mkDerivation {
+     maintainers = [ maintainers.vbgl ];
+     platforms = ocaml.meta.platforms;
+   };
+-  
 +
-+assert stdenv.lib.versionOlder "4.00" ocaml_version;
-+
-+stdenv.mkDerivation {
-+  name = "ocaml-sexplib-111.25.00";
-+
-+  src = fetchurl {
-+    url = https://ocaml.janestreet.com/ocaml-core/111.25.00/individual/sexplib-111.25.00.tar.gz;
-+    sha256 = "0qh0zqp5nakqpmmhh4x7cg03vqj3j2bj4zj0nqdlksai188p9ila";
-+  };
-+
-+  buildInputs = [ocaml findlib];
-+  propagatedBuildInputs = [type_conv camlp4];
-+
-+  createFindlibDestdir = true;
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://ocaml.janestreet.com/;
-+    description = "Library for serializing OCaml values to and from S-expressions";
-+    license = licenses.asl20;
-+    maintainers = [ maintainers.vbgl maintainers.ericbmerritt ];
-+    platforms = ocaml.meta.platforms;
-+  };
-+}
-diff --git a/pkgs/development/ocaml-modules/sexplib/112.24.01.nix b/pkgs/development/ocaml-modules/sexplib/112.24.01.nix
-new file mode 100644
-index 000000000000..b63b5af05e82
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/sexplib/112.24.01.nix
-@@ -0,0 +1,21 @@
-+{stdenv, buildOcaml, fetchurl, type_conv, camlp4}:
-+
-+buildOcaml rec {
-+  minimumSupportedOcamlVersion = "4.02";
-+  name = "sexplib";
-+  version = "112.24.01";
-+
-+  src = fetchurl {
-+    url = "https://github.com/janestreet/sexplib/archive/${version}.tar.gz";
-+    sha256 = "5f776aee295cc51c952aecd4b74b52dd2b850c665cc25b3d69bc42014d3ba073";
-+  };
-+
-+  propagatedBuildInputs = [ type_conv camlp4 ];
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://ocaml.janestreet.com/;
-+    description = "Library for serializing OCaml values to and from S-expressions";
-+    license = licenses.asl20;
-+    maintainers = [ maintainers.ericbmerritt ];
-+  };
-+}
-diff --git a/pkgs/development/ocaml-modules/sexplib/default.nix b/pkgs/development/ocaml-modules/sexplib/default.nix
-deleted file mode 100644
-index f816f80e51ee..000000000000
---- a/pkgs/development/ocaml-modules/sexplib/default.nix
-+++ /dev/null
-@@ -1,29 +0,0 @@
--{stdenv, fetchurl, ocaml, findlib, type_conv, camlp4}:
--
--let
--  ocaml_version = (builtins.parseDrvName ocaml.name).version;
--in
--
--assert stdenv.lib.versionOlder "4.00" ocaml_version;
--
--stdenv.mkDerivation {
--  name = "ocaml-sexplib-111.25.0";
--
--  src = fetchurl {
--    url = https://ocaml.janestreet.com/ocaml-core/111.25.00/individual/sexplib-111.25.00.tar.gz;
--    sha256 = "0qh0zqp5nakqpmmhh4x7cg03vqj3j2bj4zj0nqdlksai188p9ila";
--  };
--
--  buildInputs = [ocaml findlib];
--  propagatedBuildInputs = [type_conv camlp4];
--
--  createFindlibDestdir = true;
--
--  meta = with stdenv.lib; {
--    homepage = https://ocaml.janestreet.com/;
--    description = "Library for serializing OCaml values to and from S-expressions";
--    license = licenses.asl20;
--    maintainers = [ maintainers.vbgl ];
--    platforms = ocaml.meta.platforms;
--  };
--}
+ }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 87bb768d4e68..5abd701501b5 100644
+index 5abd701501b5..b298c8682044 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4304,10 +4304,14 @@ let
-       else null;
+@@ -4118,7 +4118,6 @@ let
  
-     sexplib_108_08_00 = callPackage ../development/ocaml-modules/sexplib/108.08.00.nix { };
-+    sexplib_111_25_00 = callPackage ../development/ocaml-modules/sexplib/111.25.00.nix { };
-+    sexplib_112_24_01 = callPackage ../development/ocaml-modules/sexplib/112.24.01.nix { };
+     cstruct = callPackage ../development/ocaml-modules/cstruct {
+       lwt = ocaml_lwt;
+-      sexplib = ocaml_sexplib;
+     };
  
-     ocaml_sexplib =
--      if lib.versionOlder "4.00" ocaml_version
--      then callPackage ../development/ocaml-modules/sexplib { }
-+      if lib.versionOlder "4.02" ocaml_version
-+      then sexplib_112_24_01
-+      else if lib.versionOlder "4.00" ocaml_version
-+      then sexplib_111_25_00
-       else if lib.versionOlder "3.12" ocaml_version
-       then sexplib_108_08_00
-       else null;
+     csv = callPackage ../development/ocaml-modules/csv { };
+@@ -4141,7 +4140,6 @@ let
+ 
+     ezjsonm = callPackage ../development/ocaml-modules/ezjsonm {
+       lwt = ocaml_lwt;
+-      sexplib = ocaml_sexplib;
+     };
+ 
+     fieldslib = callPackage ../development/ocaml-modules/fieldslib { };
+@@ -4307,7 +4305,7 @@ let
+     sexplib_111_25_00 = callPackage ../development/ocaml-modules/sexplib/111.25.00.nix { };
+     sexplib_112_24_01 = callPackage ../development/ocaml-modules/sexplib/112.24.01.nix { };
+ 
+-    ocaml_sexplib =
++    sexplib =
+       if lib.versionOlder "4.02" ocaml_version
+       then sexplib_112_24_01
+       else if lib.versionOlder "4.00" ocaml_version
+@@ -4349,9 +4347,7 @@ let
+     uucp = callPackage ../development/ocaml-modules/uucp { };
+     uunf = callPackage ../development/ocaml-modules/uunf { };
+ 
+-    uri = callPackage ../development/ocaml-modules/uri {
+-      sexplib = ocaml_sexplib;
+-    };
++    uri = callPackage ../development/ocaml-modules/uri { };
+ 
+     uuseg = callPackage ../development/ocaml-modules/uuseg { };
+     uutf = callPackage ../development/ocaml-modules/uutf { };
