@@ -1,15 +1,17 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wine: add 64 bit build and module
-Date: Mon, 11 May 2015 23:16:38 +0000
-Message-ID: <7604.c101072374@nixpkgs.nixlore.dev>
-In-Reply-To: <7604@nixpkgs.nixlore.dev>
-References: <7604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Update cups to 2.0.2
+Date: Tue, 12 May 2015 15:57:56 +0000
+Message-ID: <7654.c101330155@nixpkgs.nixlore.dev>
+In-Reply-To: <7654@nixpkgs.nixlore.dev>
+References: <7654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7604#issuecomment-101072374
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7654#issuecomment-101330155
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bendlas Yes, please
+Hmm, there are some errors in tests: http://hydra.nixos.org/build/22117790/nixlog/31/raw
+
+I didn't see that when I tested locally
