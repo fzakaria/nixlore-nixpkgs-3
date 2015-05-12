@@ -1,15 +1,15 @@
-From: "nomosyn" <nomosyn@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Darwin can't unpack nghttp2-0.7.13.tar.xz because there's no xz in stdenv
-Date: Tue, 12 May 2015 15:46:06 +0000
-Message-ID: <7825.c101326405@nixpkgs.nixlore.dev>
-In-Reply-To: <7825@nixpkgs.nixlore.dev>
-References: <7825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkvtoolnix: 7.8.0 -> 7.9.0
+Date: Tue, 12 May 2015 16:17:07 +0000
+Message-ID: <7801.c101336149@nixpkgs.nixlore.dev>
+In-Reply-To: <7801@nixpkgs.nixlore.dev>
+References: <7801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7825#issuecomment-101326405
-X-GitHub-Login: nomosyn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7801#issuecomment-101336149
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nope...
+Ah, you're correct.
