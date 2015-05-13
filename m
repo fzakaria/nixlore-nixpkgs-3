@@ -1,23 +1,20 @@
-From: "Stpnbs" <Stpnbs@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wine: build wineStaging with 64bit support
-Date: Wed, 13 May 2015 14:05:17 +0000
-Message-ID: <7798.c101674228@nixpkgs.nixlore.dev>
-In-Reply-To: <7798@nixpkgs.nixlore.dev>
-References: <7798@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] add ladspa-sdk, move ladspaH
+Date: Wed, 13 May 2015 14:39:01 +0000
+Message-ID: <7832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7798#issuecomment-101674228
-X-GitHub-Login: Stpnbs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7832
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi there.
-I had the same issue and did fix it running tools/make_requests which will recreate the needed file : 
-include/wine/server_protocol.h
-from
-server/protocols.def
+ladspaH is part of ladspa-sdk, not ladspaPlugins.
 
-For more details, your wineStaging patchinstall.sh should run this automatically. But if you passed --no-autoconf or if the script was unable to locate tools/make_requests you have to do it manually.
+ladspaPlugins is conventionally called swh-plugins, but changing that would brake backwards compatibility.
+Maybe we should have both, "linked" via all-packages.nix?
 
-My 2cts, hope this help.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7832
+base-commit: 6516cc48c7082700905d23ab32b28a872fdbfa58
