@@ -1,15 +1,15 @@
-From: "KaiSforza" <KaiSforza@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: opencv pulling in impure paths
-Date: Mon, 04 May 2015 17:14:40 +0000
-Message-ID: <6925.c98783922@nixpkgs.nixlore.dev>
-In-Reply-To: <6925@nixpkgs.nixlore.dev>
-References: <6925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Set MAIL to mailspool
+Date: Wed, 13 May 2015 11:11:30 +0000
+Message-ID: <6571.c101629997@nixpkgs.nixlore.dev>
+In-Reply-To: <6571@nixpkgs.nixlore.dev>
+References: <6571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6925#issuecomment-98783922
-X-GitHub-Login: KaiSforza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6571#issuecomment-101629997
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They seem to be opencv specific. At least the changes that I've made. There was talk about this being generalized in #7141, but because flags can change this really only helps opencv.
+I think it's safe to say that this PR is controversial, and despite the fact that several alternative approaches to achieve the desired goal have come up, none of them has been implemented in the last ~3 months, so I'm closing this issue for the time being.
