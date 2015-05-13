@@ -1,15 +1,28 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qgis: update to 2.8.2
-Date: Wed, 13 May 2015 20:49:04 +0000
-Message-ID: <7819.merged.1431550144@nixpkgs.nixlore.dev>
-In-Reply-To: <7819@nixpkgs.nixlore.dev>
-References: <7819@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Fix #7272 - re-Add modulesPath and add error context on module arguments evaluation.
+Date: Wed, 13 May 2015 20:54:18 +0000
+Message-ID: <7835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7819
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7835
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13d78c03d4acc68a781f1be6cba7654b0b7cfac3.
+This modification undo the modifications related to `modulesPath` and use it in the installer to ensure that we do not brake this accidentally.  As there is no module logic for the moment, which can be used to replace the `modulesPath` argument, I prefer to add it back in the mean time.
+
+In addition, this patch add an error context which, display one extra line of information when --show-trace is used.
+
+```
+while evaluating the module argument `pkgs' in "/home/nicolas/nixos-dev/nixpkgs/foo.nix":
+infinite recursion encountered
+```
+
+This error message worked for `modulesPath` before this modification which re-enables it, and it also works for the now deprecated use of `with pkgs.lib;`.
+
+@wizeman, can you confirm if this fix your issues?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7835
+base-commit: ed9455838cff55b6b6cc118b38666bc28fb4d5b8
