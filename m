@@ -1,17 +1,15 @@
-From: "ericbmerritt" <ericbmerritt@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/40] Ocaml enhancements
-Date: Wed, 13 May 2015 21:11:19 +0000
-Message-ID: <7823.c101817448@nixpkgs.nixlore.dev>
-In-Reply-To: <7823@nixpkgs.nixlore.dev>
-References: <7823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix #7272 - re-Add modulesPath and add error context on module arguments evaluation.
+Date: Wed, 13 May 2015 21:42:51 +0000
+Message-ID: <7835.c101824895@nixpkgs.nixlore.dev>
+In-Reply-To: <7835@nixpkgs.nixlore.dev>
+References: <7835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7823#issuecomment-101817448
-X-GitHub-Login: ericbmerritt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7835#issuecomment-101824895
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl I will drop the 4.02.1 update patch then.  On the dontString, its there just because the stripper tries to strip the ocaml binaries, cma, cmxa etc. It doesn't recognize the format so you get a bunch of warnings about those files being unrecognized. Its not a big deal, but just seems dirty. The dontStrip solves it, but there may be some unintended consequences there. 
-
-I will make the rest of your suggested changes and update the PR.
+The second patch add the `importsArgs` feature after all, to filter attributes which should not come from the module system evaluation, even if they are not present in the `extraArgs`.
