@@ -1,15 +1,21 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "joamaki" <joamaki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] networkmanager: enable nmtui, the curses interface
-Date: Wed, 13 May 2015 04:46:04 +0000
-Message-ID: <7818.merged.1431492364@nixpkgs.nixlore.dev>
-In-Reply-To: <7818@nixpkgs.nixlore.dev>
-References: <7818@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] VMWare guest support and open-vm-tools package
+Date: Wed, 13 May 2015 08:37:24 +0000
+Message-ID: <7829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7818
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7829
+X-GitHub-Login: joamaki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7021988dd1d7b5b4e2abf852fee872085ab892da.
+This adds the open-vm-tools package without the kernel modules and
+a service configuration for the vmtoolsd service. 
+
+With this you get copy'n'paste support and monitor resolution automatic
+resizing.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7829
+base-commit: 70c79fa2082b62556b64c9492ab5ddb788610b2a
