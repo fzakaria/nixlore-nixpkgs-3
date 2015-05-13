@@ -1,15 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS closure size reduction
-Date: Wed, 13 May 2015 11:14:37 +0000
-Message-ID: <7117.c101630435@nixpkgs.nixlore.dev>
-In-Reply-To: <7117@nixpkgs.nixlore.dev>
-References: <7117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/45] GNOME 3.16
+Date: Wed, 13 May 2015 15:24:04 +0000
+Message-ID: <7357.c101714280@nixpkgs.nixlore.dev>
+In-Reply-To: <7357@nixpkgs.nixlore.dev>
+References: <7357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7117#issuecomment-101630435
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7357#issuecomment-101714280
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Handy command: `du -scl $(nix-store -qR /nix/var/nix/profiles/system) | sort -n | tail -20 | head -19 | while read size path; do echo $size $path; nix-store -q --referrers $path | sed 's:/nix/store/:   :'; done`
+This PR added GTK+ 3.16. Is there any reason to keep 3.12 around (as the default, even)?
