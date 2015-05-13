@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "ericbmerritt" <ericbmerritt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-bin: update to version 38.0
-Date: Wed, 13 May 2015 13:33:19 +0000
-Message-ID: <7831.merged.1431523999@nixpkgs.nixlore.dev>
-In-Reply-To: <7831@nixpkgs.nixlore.dev>
-References: <7831@nixpkgs.nixlore.dev>
+Subject: Re: Darwin can't unpack nghttp2-0.7.13.tar.xz because there's no xz in stdenv
+Date: Wed, 13 May 2015 13:53:14 +0000
+Message-ID: <7825.c101670260@nixpkgs.nixlore.dev>
+In-Reply-To: <7825@nixpkgs.nixlore.dev>
+References: <7825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7831
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7825#issuecomment-101670260
+X-GitHub-Login: ericbmerritt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb6b9c52aafa720067f9a35c360b8fee89f8332f.
+well it is there. Line 108 of `stdenv/darwin/defualt.nix`. The question is why its not being picked up.
