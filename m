@@ -1,42 +1,52 @@
 From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Add noThrowOnBrokenOrUnfree config flag.
-Date: Wed, 13 May 2015 11:57:39 +0000
-Message-ID: <7830.patch.6944850970f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] buildPythonPackage: Respect noThrowOnBrokenOrUnfree
+Date: Wed, 13 May 2015 11:57:40 +0000
+Message-ID: <7830.patch.b0fd0bbdacb9@nixpkgs.nixlore.dev>
 In-Reply-To: <7830@nixpkgs.nixlore.dev>
 References: <7830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7830/commits/6944850970f34ec38ff1d5058160503215c4dae5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7830/commits/b0fd0bbdacb90d042bba852fd47647e1e8a700e0
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When true (or when NIXPKGS_NO_THROW_ON_BROKEN_OR_UNFREE is 1),
-mkDerivation will not throw an error on a broken or unfree package,
-instead it will hit a failed assertion.
 ---
- pkgs/stdenv/generic/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ .../python-modules/generic/default.nix           | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
-index 7efd2ead2f8f..c01eeceff670 100644
---- a/pkgs/stdenv/generic/default.nix
-+++ b/pkgs/stdenv/generic/default.nix
-@@ -15,6 +15,7 @@ let lib = import ../../../lib; in lib.makeOverridable (
- let
+diff --git a/pkgs/development/python-modules/generic/default.nix b/pkgs/development/python-modules/generic/default.nix
+index b962e9f84727..c63818002b5b 100644
+--- a/pkgs/development/python-modules/generic/default.nix
++++ b/pkgs/development/python-modules/generic/default.nix
+@@ -3,9 +3,17 @@
+    (http://pypi.python.org/pypi/setuptools/), which represents a large
+    number of Python packages nowadays.  */
  
-   allowUnfree = config.allowUnfree or false || builtins.getEnv "NIXPKGS_ALLOW_UNFREE" == "1";
-+  noThrowOnBrokenOrUnfree = config.noThrowOnBrokenOrUnfree or false || builtins.getEnv "NIXPKGS_NO_THROW_ON_BROKEN_OR_UNFREE" == "1";
+-{ python, setuptools, unzip, wrapPython, lib, recursivePthLoader, distutils-cfg }:
+-
+-{ name
++{ python
++, setuptools
++, unzip
++, wrapPython
++, lib
++, recursivePthLoader
++, distutils-cfg
++, config
++}: let
++  noThrowOnDisabled = config.noThrowOnBrokenOrUnfree or false || builtins.getEnv "NIXPKGS_NO_THROW_ON_BROKEN_OR_UNFREE" == "1";
++in { name
  
-   whitelist = config.whitelistedLicenses or [];
-   blacklist = config.blacklistedLicenses or [];
-@@ -104,6 +105,8 @@ let
-       throwEvalHelp = unfreeOrBroken: whatIsWrong:
-         assert builtins.elem unfreeOrBroken ["Unfree" "Broken" "blacklisted"];
+ # by default prefix `name` e.g. "python3.3-${name}"
+ , namePrefix ? python.libPrefix + "-"
+@@ -51,7 +59,7 @@
  
-+        if noThrowOnBrokenOrUnfree then false else
-+
-         throw ("Package ‘${attrs.name or "«name-missing»"}’ in ${pos''} ${whatIsWrong}, refusing to evaluate."
-         + (lib.strings.optionalString (unfreeOrBroken != "blacklisted") ''
  
+ # Keep extra attributes from `attrs`, e.g., `patchPhase', etc.
+-if disabled then throw "${name} not supported for interpreter ${python.executable}" else python.stdenv.mkDerivation (attrs // {
++if disabled && !noThrowOnDisabled then throw "${name} not supported for interpreter ${python.executable}" else assert !disabled; python.stdenv.mkDerivation (attrs // {
+   inherit doCheck;
+ 
+   name = namePrefix + name;
