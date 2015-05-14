@@ -1,15 +1,15 @@
-From: "ericbmerritt" <ericbmerritt@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/40] Ocaml enhancements
-Date: Thu, 14 May 2015 13:10:30 +0000
-Message-ID: <7823.c102030402@nixpkgs.nixlore.dev>
-In-Reply-To: <7823@nixpkgs.nixlore.dev>
-References: <7823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: Fixed a warning caused by the "nix-locale-archive.patch" patch.
+Date: Thu, 14 May 2015 13:30:10 +0000
+Message-ID: <7843.c102036915@nixpkgs.nixlore.dev>
+In-Reply-To: <7843@nixpkgs.nixlore.dev>
+References: <7843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7823#issuecomment-102030402
-X-GitHub-Login: ericbmerritt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7843#issuecomment-102036915
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl this is updated in response to your comments. Be aware though that several of these packages require 4.02.1 so you will have to over ride and set ocaml to 4.02.1 to test these. I also added re2, textutils, and core_extended. I usually don't like adding to a pr once its in flight, but given the nature of this one it made sense.
++1. This should fix https://github.com/NixOS/nixpkgs/issues/7834 (at least the first failure). I guess it should go to staging instead of master though.
