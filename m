@@ -1,16 +1,17 @@
-From: "nomosyn" <nomosyn@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Darwin_error:_build_of_=E2=80=98/nix/store/[...]-pandoc-1.13.2.?= =?utf-8?q?1.drv=E2=80=99_failed?=
-Date: Thu, 14 May 2015 08:44:49 +0000
-Message-ID: <7840@nixpkgs.nixlore.dev>
+Subject: Re: make-bootstrap-tools-cross.nix build failure
+Date: Thu, 14 May 2015 09:03:41 +0000
+Message-ID: <7834.c101978550@nixpkgs.nixlore.dev>
+In-Reply-To: <7834@nixpkgs.nixlore.dev>
+References: <7834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7840
-X-GitHub-Login: nomosyn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7834#issuecomment-101978550
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nix env gist](https://gist.github.com/nomosyn/76cf7959c553b4315a85)
+Ah, open_locale_archive comes from a nixpkgs patch to glibc: https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/glibc/nix-locale-archive.patch
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/7840
+Testing now by changing its declaration from `static int open_locale_archive()` to `static int open_locale_archive(void)` (ref http://stackoverflow.com/questions/42125/function-declaration-isnt-a-prototype).
