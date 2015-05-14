@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "gridaphobe" <gridaphobe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opam: update from 1.2.1 to 1.2.2
-Date: Thu, 14 May 2015 16:40:17 +0000
-Message-ID: <7839.merged.1431621617@nixpkgs.nixlore.dev>
-In-Reply-To: <7839@nixpkgs.nixlore.dev>
-References: <7839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add isGNU and isClang attributes to cc-wrapper
+Date: Thu, 14 May 2015 17:09:07 +0000
+Message-ID: <7817.merged.1431623347@nixpkgs.nixlore.dev>
+In-Reply-To: <7817@nixpkgs.nixlore.dev>
+References: <7817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7839
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7817
+X-GitHub-Login: gridaphobe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d206cd8a269cd5c0e26887e3554642fca1574810.
+Merged into master as 67fe5d46d4cd1c5383462bc136cd3c4ccc8cefc2.
