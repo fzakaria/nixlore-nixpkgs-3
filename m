@@ -1,15 +1,15 @@
 From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] less: Update source package hash
-Date: Thu, 14 May 2015 15:25:11 +0000
-Message-ID: <7721.closed.1431617111@nixpkgs.nixlore.dev>
-In-Reply-To: <7721@nixpkgs.nixlore.dev>
-References: <7721@nixpkgs.nixlore.dev>
+Subject: Re: less-475 upstream sha256 change
+Date: Thu, 14 May 2015 15:25:20 +0000
+Message-ID: <7706.c102070986@nixpkgs.nixlore.dev>
+In-Reply-To: <7706@nixpkgs.nixlore.dev>
+References: <7706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7706#issuecomment-102070986
 X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Fixed via 901849ec
