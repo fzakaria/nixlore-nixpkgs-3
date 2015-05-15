@@ -1,15 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpsl: add darwin to meta.platforms
-Date: Fri, 15 May 2015 08:44:23 +0000
-Message-ID: <7848.merged.1431679463@nixpkgs.nixlore.dev>
-In-Reply-To: <7848@nixpkgs.nixlore.dev>
-References: <7848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: Add isPc helper to replace (isi686 || isx86_64)
+Date: Fri, 15 May 2015 08:53:29 +0000
+Message-ID: <7846.c102321898@nixpkgs.nixlore.dev>
+In-Reply-To: <7846@nixpkgs.nixlore.dev>
+References: <7846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7848
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7846#issuecomment-102321898
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa3db1b19c13d7f20c4b3fd85500a9b7711ca361.
+@edolstra: Why "isX86" and not "isx86" when we have "isx86_64"?
