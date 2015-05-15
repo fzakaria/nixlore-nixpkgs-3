@@ -1,31 +1,23 @@
-From: "Henry Till" <henrytill@gmail.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libpsl: add darwin to meta.platforms
-Date: Fri, 15 May 2015 07:11:54 +0000
-Message-ID: <7848.patch.229c442e2cf0@nixpkgs.nixlore.dev>
-In-Reply-To: <7848@nixpkgs.nixlore.dev>
-References: <7848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: Add isPc helper to replace (isi686 || isx86_64)
+Date: Fri, 15 May 2015 07:27:41 +0000
+Message-ID: <7846.c102298548@nixpkgs.nixlore.dev>
+In-Reply-To: <7846@nixpkgs.nixlore.dev>
+References: <7846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7848/commits/229c442e2cf004c239ef84936d37134f60ef4ea0
-X-GitHub-Login: henrytill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7846#issuecomment-102298548
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libpsl/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+isIA? isIntelArch?
 
-diff --git a/pkgs/development/libraries/libpsl/default.nix b/pkgs/development/libraries/libpsl/default.nix
-index f1c54d5cf5fd..d642309ed746 100644
---- a/pkgs/development/libraries/libpsl/default.nix
-+++ b/pkgs/development/libraries/libpsl/default.nix
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
-     '';
-     homepage = http://rockdaboot.github.io/libpsl/;
-     license = with licenses; mit;
--    platforms = with platforms; linux;
-+    platforms = with platforms; linux ++ darwin;
-     maintainers = with maintainers; [ nckx ];
-   };
- 
+On Fri, May 15, 2015, 7:36 AM Cody Opel notifications@github.com wrote:
+
+> x86 would be more accurate then pc
+> 
+> —
+> Reply to this email directly or view it on GitHub
+> https://github.com/NixOS/nixpkgs/pull/7846#issuecomment-102264616.
