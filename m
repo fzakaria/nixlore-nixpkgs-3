@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "rushmorem" <rushmorem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: Add isPc helper to replace (isi686 || isx86_64)
-Date: Fri, 15 May 2015 17:17:08 +0000
-Message-ID: <7846.c102461604@nixpkgs.nixlore.dev>
-In-Reply-To: <7846@nixpkgs.nixlore.dev>
-References: <7846@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update Mesos Library environment variable
+Date: Fri, 15 May 2015 17:32:23 +0000
+Message-ID: <7853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7846#issuecomment-102461604
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7853
+X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The shed should be purple!!!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7853
+base-commit: ef66f1536dcfd9a78757436807de98be31e6cb48
