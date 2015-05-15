@@ -1,15 +1,15 @@
-From: "stephenmw" <stephenmw@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add the google-cloud-sdk package
-Date: Fri, 15 May 2015 15:35:47 +0000
-Message-ID: <7717.c102434515@nixpkgs.nixlore.dev>
-In-Reply-To: <7717@nixpkgs.nixlore.dev>
-References: <7717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: Add option to build with GTK3
+Date: Fri, 15 May 2015 16:04:49 +0000
+Message-ID: <7743.c102448905@nixpkgs.nixlore.dev>
+In-Reply-To: <7743@nixpkgs.nixlore.dev>
+References: <7743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7717#issuecomment-102434515
-X-GitHub-Login: stephenmw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7743#issuecomment-102448905
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will add a license of "free" and remove all precompiled binaries. They are not used anyways.
+It was supposed to be the default _since_ 3.14, so 3.16 should be the same in that respect.
