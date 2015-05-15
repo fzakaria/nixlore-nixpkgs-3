@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smartmontools: clean up meta, add darwin to meta.platforms
-Date: Fri, 15 May 2015 16:54:58 +0000
-Message-ID: <7852.merged.1431708898@nixpkgs.nixlore.dev>
-In-Reply-To: <7852@nixpkgs.nixlore.dev>
-References: <7852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: Add isPc helper to replace (isi686 || isx86_64)
+Date: Fri, 15 May 2015 17:02:34 +0000
+Message-ID: <7846.c102459276@nixpkgs.nixlore.dev>
+In-Reply-To: <7846@nixpkgs.nixlore.dev>
+References: <7846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7852
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7846#issuecomment-102459276
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66b8d766e359f9b6c56836942ae012b5413c514b.
+I'm just curious, why should only package attributes use dashes?
