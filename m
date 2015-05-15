@@ -1,15 +1,15 @@
-From: "ericbmerritt" <ericbmerritt@users.noreply.github.com>
+From: "gridaphobe" <gridaphobe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/40] Ocaml enhancements
-Date: Fri, 15 May 2015 16:02:47 +0000
-Message-ID: <7823.c102448550@nixpkgs.nixlore.dev>
-In-Reply-To: <7823@nixpkgs.nixlore.dev>
-References: <7823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Darwin: A couple fixes
+Date: Fri, 15 May 2015 16:06:01 +0000
+Message-ID: <7845.merged.1431705961@nixpkgs.nixlore.dev>
+In-Reply-To: <7845@nixpkgs.nixlore.dev>
+References: <7845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7823#issuecomment-102448550
-X-GitHub-Login: ericbmerritt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7845
+X-GitHub-Login: gridaphobe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl this should address your existing comments. A few things to note. I added one more package (jingoo) als renamed ocaml_sexplib to sexplib (your herelib comment struck home and the whole sexplib thing bothered me). Also I noticed that I had duplicated ipaddr, I missed that there was an existing package named ocaml_ipaddr. I merged those in the ipaddr commit.
+Merged into master as f93a8ee1105f4cc3770ce339a8c1a4acea3b2fb6.
