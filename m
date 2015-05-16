@@ -1,50 +1,23 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libncurses.so.5 link disappeared from ncurses derivation after "staging" merge
-Date: Sat, 16 May 2015 15:37:27 +0000
-Message-ID: <7810.c102640192@nixpkgs.nixlore.dev>
-In-Reply-To: <7810@nixpkgs.nixlore.dev>
-References: <7810@nixpkgs.nixlore.dev>
+Subject: Re: Inconistent Haskell Binaries
+Date: Sat, 16 May 2015 16:31:58 +0000
+Message-ID: <7792.c102648724@nixpkgs.nixlore.dev>
+In-Reply-To: <7792@nixpkgs.nixlore.dev>
+References: <7792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7810#issuecomment-102640192
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7792#issuecomment-102648724
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, I looked on ncurses, and it confused me that the links have such a strange date. I thought it impossible, as nix is supposed to normalize them AFAIK, but even after `--check` I get the same:
+> For example, revert d42d643 and try compiling haskell.packages.ghc784.conduit-extra. On my Linux/x86_64 machine, that build always fails
 
-```
-$ ls -l ./result/lib
-total 1852
--r--r--r-- 35 root root     18 Jan  1  1970 libcurses.so
--r--r--r-- 35 root root     18 Jan  1  1970 libcursesw.so
-lrwxrwxrwx 33 root root     10 May 15  2012 libform.a -> libformw.a
--r--r--r-- 33 root root     15 Jan  1  1970 libform.so
--r--r--r--  2 root root 135124 Jan  1  1970 libformw.a
-lrwxrwxrwx 64 root root     13 May 15  2012 libformw.so -> libformw.so.5
-lrwxrwxrwx 32 root root     15 May 15  2012 libformw.so.5 -> libformw.so.5.9
--r-xr-xr-x  2 root root  79968 Jan  1  1970 libformw.so.5.9
-lrwxrwxrwx 33 root root     10 May 15  2012 libmenu.a -> libmenuw.a
--r--r--r-- 33 root root     15 Jan  1  1970 libmenu.so
--r--r--r--  2 root root  69062 Jan  1  1970 libmenuw.a
-lrwxrwxrwx 64 root root     13 May 15  2012 libmenuw.so -> libmenuw.so.5
-lrwxrwxrwx 32 root root     15 May 15  2012 libmenuw.so.5 -> libmenuw.so.5.9
--r-xr-xr-x  2 root root  38273 Jan  1  1970 libmenuw.so.5.9
-lrwxrwxrwx 33 root root     13 May 15  2012 libncurses.a -> libncursesw.a
-lrwxrwxrwx  2 root root     15 Jan  1  1970 libncurses++.a -> libncurses++w.a
--r--r--r-- 35 root root     18 Jan  1  1970 libncurses.so                                                                                        
--r--r--r--  2 root root 167678 Jan  1  1970 libncurses++w.a                                                                                      
--r--r--r--  2 root root 811852 Jan  1  1970 libncursesw.a                                                                                        
-lrwxrwxrwx 64 root root     16 May 15  2012 libncursesw.so -> libncursesw.so.5                                                                   
-lrwxrwxrwx 32 root root     18 May 15  2012 libncursesw.so.5 -> libncursesw.so.5.9                                                               
--r-xr-xr-x  2 root root 456146 Jan  1  1970 libncursesw.so.5.9                                                                                   
-lrwxrwxrwx 33 root root     11 May 15  2012 libpanel.a -> libpanelw.a                                                                            
--r--r--r-- 33 root root     16 Jan  1  1970 libpanel.so                                                                                          
--r--r--r-- 10 root root  27426 Jan  1  1970 libpanelw.a                                                                                          
-lrwxrwxrwx 64 root root     14 May 15  2012 libpanelw.so -> libpanelw.so.5                                                                       
-lrwxrwxrwx 32 root root     16 May 15  2012 libpanelw.so.5 -> libpanelw.so.5.9                                                                   
--r-xr-xr-x  2 root root  14100 Jan  1  1970 libpanelw.so.5.9                                                                                     
-dr-xr-xr-x  1 root root    186 Jan  1  1970 pkgconfig                                                                                            
-lrwxrwxrwx 33 root root     17 May 15  2012 terminfo -> ../share/terminfo
-```
+Ah, I did not know about this. I don't mean to say that 7.8.4 had no issues when parallel builds weren't enabled but I did not know about any actual cases.
+
+> From my point of view, GHC 7.10.x has been more stable than 7.8.x so far.
+
+Sure thing though I wonder if that's because you build the Haskell package set yourself as nixpkgs moves so you end up with consistent env that you then use. Most people are probably going to end up mixing official hydra, local builds and maybe your Hydra too. If you say we should stick with 7.10.1 for now then I trust your decision.
+
+Ideally someone steps up to help on Trac 4012 and we have more reliable 7.10.2 of course. SPJ seems to have some idea of what may be going on here so if someone wants to attempt this, just leave a comment on that Trac ticket. I may have time myself in about a week and already suggested that the ticket should probably be a blocker for 7.10.2.
