@@ -1,65 +1,35 @@
-From: "Jascha Geerds" <jg@ekby.de>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] Add jgeerds to maintainers of khal and vdirsyncer
-Date: Sun, 17 May 2015 17:35:51 +0000
-Message-ID: <7872.patch.2e583a4963f0@nixpkgs.nixlore.dev>
-In-Reply-To: <7872@nixpkgs.nixlore.dev>
-References: <7872@nixpkgs.nixlore.dev>
+Subject: haskell-ng.overrideScope drops all scopes except self
+Date: Sun, 17 May 2015 17:40:40 +0000
+Message-ID: <7873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7872/commits/2e583a4963f03429ca5984946d1e7cad4326553b
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7873
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/khal/default.nix |  7 +++----
- pkgs/tools/misc/vdirsyncer/default.nix  | 11 +++++------
- 2 files changed, 8 insertions(+), 10 deletions(-)
+Example:
+```
+nix-repl> ((import <nixpkgs> {}).haskellngPackages.callPackage ({ stdenv }: stdenv.lib.licenses.bsd3) {}).overrideScope (_: _: {})
+error: anonymous function at "(string)":1:55 called without required argument ‘stdenv’, at "/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs/lib/customisation.nix":58:12
 
-diff --git a/pkgs/applications/misc/khal/default.nix b/pkgs/applications/misc/khal/default.nix
-index 4d09951060f1..7f7f1308eb13 100644
---- a/pkgs/applications/misc/khal/default.nix
-+++ b/pkgs/applications/misc/khal/default.nix
-@@ -25,11 +25,10 @@ pythonPackages.buildPythonPackage rec {
-     python.modules.sqlite3
-   ];
- 
--  meta = {
-+  meta = with stdenv.lib; {
-     homepage = http://lostpackets.de/khal/;
-     description = "CLI calendar application";
--    license = stdenv.lib.licenses.mit;
--    maintainers = with stdenv.lib.maintainers; [ matthiasbeyer ];
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ matthiasbeyer jgeerds ];
-   };
- }
--
-diff --git a/pkgs/tools/misc/vdirsyncer/default.nix b/pkgs/tools/misc/vdirsyncer/default.nix
-index bd3716af2b2e..86e424ad08be 100644
---- a/pkgs/tools/misc/vdirsyncer/default.nix
-+++ b/pkgs/tools/misc/vdirsyncer/default.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchurl, pythonPackages }:
-+{ stdenv, fetchurl, pythonPackages }:
- 
- pythonPackages.buildPythonPackage rec {
-   version = "0.4.3";
-@@ -20,12 +20,11 @@ pythonPackages.buildPythonPackage rec {
-     atomicwrites
-   ];
- 
--  meta = {
-+  meta = with stdenv.lib; {
-     homepage = https://github.com/untitaker/vdirsyncer;
-     description = "Synchronize calendars and contacts";
--    maintainers = [ lib.maintainers.matthiasbeyer ];
--    platforms = lib.platforms.all;
--    license = lib.licenses.mit;
-+    maintainers = with maintainers; [ matthiasbeyer jgeerds ];
-+    platforms = platforms.all;
-+    license = licenses.mit;
-   };
- }
--
+nix-repl> ((import <nixpkgs> {}).haskellngPackages.callPackage ({ stdenv }: stdenv.lib.licenses.bsd3) {})
+{ deepOverride = «lambda»; fullName = "BSD 3-clause \"New\" or \"Revised\" License"; override = «lambda»; overrideDerivation = «lambda»; overrideScope = «lambda»; shortName = "bsd3"; spdxId = "BSD-3-Clause"; url = "http://spdx.org/licenses/BSD-3-Clause"; }
+```
+The reason is that in
+```
+callPackageWithScope = scope: drv: args: (stdenv.lib.callPackageWith scope drv args) // {
+  overrideScope = f: callPackageWithScope (fix (extend scope.__unfix__ f)) drv args;
+};
+
+defaultScope = pkgs // pkgs.xlibs // pkgs.gnome // self;
+callPackage = drv: args: callPackageWithScope defaultScope drv args;
+```
+`callPackageWithScope` will call `__unfix__` on `defaultScope`. But since only `self` has an `__unfix__` attribute, the resulting scope will not contain any attributes from `pkgs`, `pkgs.xlibs` or `pkgs.gnome` anymore, so only the attributes of self are left.
+
+/cc @peti
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/7873
