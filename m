@@ -1,17 +1,17 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add package: khard
-Date: Sun, 17 May 2015 17:05:49 +0000
-Message-ID: <6314.c102823419@nixpkgs.nixlore.dev>
-In-Reply-To: <6314@nixpkgs.nixlore.dev>
-References: <6314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rsnapshot module: Pidfile in /run/rsnapshot/
+Date: Sun, 17 May 2015 17:10:14 +0000
+Message-ID: <6302.c102823582@nixpkgs.nixlore.dev>
+In-Reply-To: <6302@nixpkgs.nixlore.dev>
+References: <6302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6314#issuecomment-102823419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6302#issuecomment-102823582
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated onto latest master and added fixup commit to update to khard version 0.3.3. The mentioned missing argparse error is still present, though.
+I'm not sure we should continue this one.
 
-Any pointers?
+I use rsnapshot without problems for about 3 months now. I'll close this now (after rebasing to latest master, if someone wants to use this patches), reopen if necessary!
