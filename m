@@ -1,15 +1,15 @@
-From: "jgeerds" <jgeerds@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add/voxelands
-Date: Sun, 17 May 2015 10:23:46 +0000
-Message-ID: <7865.c102780007@nixpkgs.nixlore.dev>
-In-Reply-To: <7865@nixpkgs.nixlore.dev>
-References: <7865@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Darwin_error:_build_of_=E2=80=98/nix/store/[...]-pandoc-1.1?= =?utf-8?q?3.2.1.drv=E2=80=99_failed?=
+Date: Sun, 17 May 2015 10:30:26 +0000
+Message-ID: <7840.c102780183@nixpkgs.nixlore.dev>
+In-Reply-To: <7840@nixpkgs.nixlore.dev>
+References: <7840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7865#issuecomment-102780007
-X-GitHub-Login: jgeerds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7840#issuecomment-102780183
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR also updates minetest
+Duplicate of https://github.com/NixOS/nixpkgs/issues/7646.
