@@ -1,70 +1,39 @@
-From: "Tuomas Tynkkynen" <tuomas.tynkkynen@iki.fi>
+From: "purefn" <purefn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] i2c-tools: New package at version 3.1.1
-Date: Sun, 17 May 2015 23:03:08 +0000
-Message-ID: <7880.patch.4591a3a029a0@nixpkgs.nixlore.dev>
-In-Reply-To: <7880@nixpkgs.nixlore.dev>
-References: <7880@nixpkgs.nixlore.dev>
+Subject: ghcjs fails to build on master
+Date: Sun, 17 May 2015 23:59:23 +0000
+Message-ID: <7881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7880/commits/4591a3a029a031c5d22762bcc0623bb049a88477
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7881
+X-GitHub-Login: purefn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/i2c-tools/default.nix | 31 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/os-specific/linux/i2c-tools/default.nix
+```
+Build with /nix/store/cgddwzz9hkdgprvbymphv8yprc66zxk7-ghc-7.10.1.
+unpacking sources
+unpacking source archive /nix/store/3r5nq87phg6414c69hpsg3ar6gih2bjr-ghcjs-d4322c2
+source root is ghcjs-d4322c2
+patching sources
+applying patch /nix/store/52gz6wci2vws1x382rhp1qcmz00x6ssg-ghcjs.patch
+patching file src-bin/Boot.hs
+patching file src/Compiler/Info.hs
+compileBuildDriverPhase
+setupCompileFlags: -package-db=/tmp/nix-build-ghcjs-0.1.0.drv-0/package.conf.d -j1 -threaded
+[1 of 1] Compiling Main             ( Setup.hs, /tmp/nix-build-ghcjs-0.1.0.drv-0/Main.o )
+Linking Setup ...
+configuring
+configureFlags: --verbose --prefix=/nix/store/pv193bjn31xxs4jfwgnpfgynw3lvai7h-ghcjs-0.1.0 --libdir=$prefix/lib/$compiler --libsubdir=$pkgid --with-gcc=gcc --package-db=/tmp/nix-build-ghcjs-0.1.0.drv-0/package.conf.d --ghc-option=-optl=-Wl,-rpath=/nix/store/pv193bjn31xxs4jfwgnpfgynw3lvai7h-ghcjs-0.1.0/lib/ghc-7.10.1/ghcjs-0.1.0 --ghc-option=-j1 --enable-split-objs --disable-library-profiling --enable-shared --enable-library-vanilla --enable-executable-dynamic --disable-tests --extra-lib-dirs=/nix/store/kf1ll233h6yddqk53651g55l3anncx3h-git-2.4.1/lib --extra-include-dirs=/nix/store/q6qy68r2jn577lx43706zcxmf3dk4j87-gnumake-4.1/include --extra-include-dirs=/nix/store/jfxhwznhw4a5qk4b93jrqr11wfv02aw1-libtool-2.4.6/include --extra-lib-dirs=/nix/store/jfxhwznhw4a5qk4b93jrqr11wfv02aw1-libtool-2.4.6/lib --extra-include-dirs=/nix/store/wrwk289fryjq8c42nh5y1fi6lqrjsl16-gmp-5.1.3/include --extra-lib-dirs=/nix/store/wrwk289fryjq8c42nh5y1fi6lqrjsl16-gmp-5.1.3/lib --extra-include-dirs=/nix/store/c2zjp7bqmp5wvpkrpl7p7sfhxbdyfryy-glibc-2.21/include --extra-lib-dirs=/nix/store/c2zjp7bqmp5wvpkrpl7p7sfhxbdyfryy-glibc-2.21/lib --extra-include-dirs=/nix/store/an70qxr58scmac2w6phh0k3zjy6n0lya-nodejs-0.12.0/include --extra-lib-dirs=/nix/store/an70qxr58scmac2w6phh0k3zjy6n0lya-nodejs-0.12.0/lib
+Configuring ghcjs-0.1.0...
+Setup: At least the following dependencies are missing:
+attoparsec ==0.12.*, lens >=4.0 && <4.10
+builder for ‘/nix/store/rm1yp8lms71hm3a3lkha907k8v2lmncy-ghcjs-0.1.0.drv’ failed with exit code 1
+cannot build derivation ‘/nix/store/mw3k20c09lkh7ab9ali4r1wjd3f22f3l-ghcjs-0.1.0.drv’: 1 dependencies couldn't be built
+error: build of ‘/nix/store/mw3k20c09lkh7ab9ali4r1wjd3f22f3l-ghcjs-0.1.0.drv’ failed
+/run/current-system/sw/bin/nix-shell: failed to build all dependencies
+```
+The attoparsec version in nixpkgs is 0.13 and lens is 4.10.
 
-diff --git a/pkgs/os-specific/linux/i2c-tools/default.nix b/pkgs/os-specific/linux/i2c-tools/default.nix
-new file mode 100644
-index 000000000000..5cac6069e727
---- /dev/null
-+++ b/pkgs/os-specific/linux/i2c-tools/default.nix
-@@ -0,0 +1,31 @@
-+{ stdenv, fetchurl, perl, read-edid }:
-+
-+stdenv.mkDerivation rec {
-+  name = "i2c-tools-${version}";
-+  version = "3.1.1";
-+
-+  src = fetchurl {
-+    url = "http://dl.lm-sensors.org/i2c-tools/releases/${name}.tar.bz2";
-+    sha256 = "000pvg995qy1b15ks59gd0klri55hb33kqpg5czy84hw1pbdgm0l";
-+  };
-+
-+  buildInputs = [ perl ];
-+
-+  patchPhase = ''
-+    substituteInPlace eeprom/decode-edid --replace "/usr/sbin/parse-edid" "${read-edid}/bin/parse-edid"
-+    substituteInPlace stub/i2c-stub-from-dump --replace "/sbin/" ""
-+  '';
-+
-+  installPhase = ''
-+    make install prefix=$out
-+    rm -rf $out/include # Installs include/linux/i2c-dev.h that conflics with kernel headers
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Set of I2C tools for Linux";
-+    homepage = http://www.lm-sensors.org/wiki/I2CTools;
-+    license = licenses.gpl2;
-+    maintainers = [ maintainers.dezgeg ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4ea3d7f6e2e0..d63a73178441 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1792,6 +1792,8 @@ let
- 
-   hwinfo = callPackage ../tools/system/hwinfo { };
- 
-+  i2c-tools = callPackage ../os-specific/linux/i2c-tools { };
-+
-   i2p = callPackage ../tools/networking/i2p {};
- 
-   i2pd = callPackage ../tools/networking/i2pd {};
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/7881
