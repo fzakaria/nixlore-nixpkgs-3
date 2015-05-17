@@ -1,34 +1,30 @@
 From: "Jascha Geerds" <jg@ekby.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] vdirsyncer: Propagate dependencies and use requests2
-Date: Sun, 17 May 2015 17:35:49 +0000
-Message-ID: <7872.patch.2a0b05a238ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] khal: Add sqlite3 to dependencies
+Date: Sun, 17 May 2015 17:35:50 +0000
+Message-ID: <7872.patch.446c9fefffd2@nixpkgs.nixlore.dev>
 In-Reply-To: <7872@nixpkgs.nixlore.dev>
 References: <7872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7872/commits/2a0b05a238ad658dfec68d14ce5a55b9b58643cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7872/commits/446c9fefffd2de6c62c254b249d927d6ad16114f
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/vdirsyncer/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/applications/misc/khal/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/tools/misc/vdirsyncer/default.nix b/pkgs/tools/misc/vdirsyncer/default.nix
-index 5312445563a6..bd3716af2b2e 100644
---- a/pkgs/tools/misc/vdirsyncer/default.nix
-+++ b/pkgs/tools/misc/vdirsyncer/default.nix
-@@ -10,10 +10,9 @@ pythonPackages.buildPythonPackage rec {
-     sha256 = "0jrxmq8lq0dvqflmh42hhyvc3jjrg1cg3gzfhdcsskj9zz0m6wai";
-   };
- 
--  pythonPath = with pythonPackages; [
-+  propagatedBuildInputs = with pythonPackages; [
-     icalendar
-     click
--    requests
-     lxml
-     setuptools
+diff --git a/pkgs/applications/misc/khal/default.nix b/pkgs/applications/misc/khal/default.nix
+index 85720f644831..4d09951060f1 100644
+--- a/pkgs/applications/misc/khal/default.nix
++++ b/pkgs/applications/misc/khal/default.nix
+@@ -22,6 +22,7 @@ pythonPackages.buildPythonPackage rec {
      requests_toolbelt
+     tzlocal
+     urwid
++    python.modules.sqlite3
+   ];
+ 
+   meta = {
