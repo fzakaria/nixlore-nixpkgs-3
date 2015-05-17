@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "eikek" <eikek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Darwin_error:_build_of_=E2=80=98/nix/store/[...]-pandoc-1.1?= =?utf-8?q?3.2.1.drv=E2=80=99_failed?=
-Date: Sun, 17 May 2015 10:30:26 +0000
-Message-ID: <7840.closed.1431858626@nixpkgs.nixlore.dev>
-In-Reply-To: <7840@nixpkgs.nixlore.dev>
-References: <7840@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] storebackup 3.4 -> 3.5
+Date: Sun, 17 May 2015 10:44:22 +0000
+Message-ID: <7868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7840
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7868
+X-GitHub-Login: eikek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7868
+base-commit: ec1a281f0a52fc8095b328eb74b57b9aae9c6a9d
