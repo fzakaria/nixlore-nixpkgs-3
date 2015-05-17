@@ -1,15 +1,20 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "codyopel" <codyopel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Encrypted root filesystem regression
-Date: Sat, 16 May 2015 23:38:44 +0000
-Message-ID: <7859.c102711723@nixpkgs.nixlore.dev>
-In-Reply-To: <7859@nixpkgs.nixlore.dev>
-References: <7859@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ffmpeg: update branches
+Date: Sun, 17 May 2015 00:25:01 +0000
+Message-ID: <7861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7859#issuecomment-102711723
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7861
+X-GitHub-Login: codyopel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I thought I'd seen a NixOS test for that functionality
+ffmpeg_0_10: 0.10.15 -> 0.10.16
+ffmpeg_2_2: 2.2.13 -> 2.2.15
+ffmpeg_2_6: 2.6.1 -> 2.6.2
+ffmpeg-full: 2.6.1 -> 2.6.2
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7861
+base-commit: 8145d6abb9d82fbc2fe50f5f52ab91d29b6788f2
