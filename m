@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zip-archive test suite fails on Darwin because "libnatspec.0.dylib" cannot be loaded
-Date: Sun, 17 May 2015 10:44:16 +0000
-Message-ID: <7675.c102782439@nixpkgs.nixlore.dev>
-In-Reply-To: <7675@nixpkgs.nixlore.dev>
-References: <7675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Document the different license base cases
+Date: Mon, 18 May 2015 19:13:35 +0000
+Message-ID: <7645.c103179476@nixpkgs.nixlore.dev>
+In-Reply-To: <7645@nixpkgs.nixlore.dev>
+References: <7645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7675#issuecomment-102782439
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7645#issuecomment-103179476
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti, I was misinformed, apparently the problem still exists.
+@domenkozar good to go?
