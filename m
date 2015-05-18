@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] command-line-tools: Update url
-Date: Mon, 18 May 2015 19:41:11 +0000
-Message-ID: <7896.merged.1431978071@nixpkgs.nixlore.dev>
-In-Reply-To: <7896@nixpkgs.nixlore.dev>
-References: <7896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Integrate wine-staging into 32/64/wow build arch
+Date: Mon, 18 May 2015 19:41:41 +0000
+Message-ID: <7895.merged.1431978101@nixpkgs.nixlore.dev>
+In-Reply-To: <7895@nixpkgs.nixlore.dev>
+References: <7895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7896
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7895
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 282d7b21897312b9bc046b545627a01e574aa06f.
+Merged into master as b0972a00061e41db8fe35b20176b8d380f84975f.
