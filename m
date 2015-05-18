@@ -1,54 +1,66 @@
 From: "Herwig Hochleitner" <herwig@bendlas.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] emacs24: add options for acl and gpm
-Date: Mon, 18 May 2015 18:22:05 +0000
-Message-ID: <7892.patch.b6652996ddc7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] emacs24: add ghostscript to exec-path in site-lisp
+Date: Mon, 18 May 2015 18:22:06 +0000
+Message-ID: <7892.patch.4095dd0e2852@nixpkgs.nixlore.dev>
 In-Reply-To: <7892@nixpkgs.nixlore.dev>
 References: <7892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7892/commits/b6652996ddc72b643716cfcf4f3d581d5c7f2743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7892/commits/4095dd0e28521742512dee02e96c09a1b22cffb2
 X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is nessecary to make doc-view-mode work properly
 ---
- pkgs/applications/editors/emacs-24/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix                | 2 ++
- 2 files changed, 4 insertions(+), 2 deletions(-)
+ .../applications/editors/emacs-24/default.nix | 20 +++++++++++++++++--
+ 1 file changed, 18 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/emacs-24/default.nix b/pkgs/applications/editors/emacs-24/default.nix
-index 01895647a6b8..e0439f45a9c4 100644
+index e0439f45a9c4..f01a23002c79 100644
 --- a/pkgs/applications/editors/emacs-24/default.nix
 +++ b/pkgs/applications/editors/emacs-24/default.nix
 @@ -1,7 +1,7 @@
  { stdenv, fetchurl, ncurses, x11, libXaw, libXpm, Xaw3d
  , pkgconfig, gtk, libXft, dbus, libpng, libjpeg, libungif
  , libtiff, librsvg, texinfo, gconf, libxml2, imagemagick, gnutls
--, alsaLib, cairo
-+, alsaLib, cairo, acl, gpm
+-, alsaLib, cairo, acl, gpm
++, alsaLib, cairo, acl, gpm, ghostscript
  , withX ? !stdenv.isDarwin
  , withGTK3 ? false, gtk3 ? null
  , withGTK2 ? true, gtk2
-@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
-   ];
+@@ -19,6 +19,21 @@ let
+     if withGTK3 then "gtk3"
+     else if withGTK2 then "gtk2"
+     else "lucid";
++  addExecPath = stdenv.lib.filter
++    (p: p != null)
++    (stdenv.lib.optionals withX [
++      ghostscript
++    ]);
++  addSiteLisp = stdenv.lib.optionalString
++    (0 < (stdenv.lib.length addExecPath))
++    ''
++      ;; Where to find additional programs on NixOS
++      (setq exec-path (append exec-path '(
++        ${stdenv.lib.strings.concatMapStringsSep
++          "\n"
++          (p: ''"${p}/bin"'')
++          addExecPath})))
++    '';
+ in
  
-   buildInputs =
--    [ ncurses gconf libxml2 gnutls alsaLib pkgconfig texinfo ]
-+    [ ncurses gconf libxml2 gnutls alsaLib pkgconfig texinfo acl gpm ]
-     ++ stdenv.lib.optional stdenv.isLinux dbus
-     ++ stdenv.lib.optionals withX
-       [ x11 libXaw Xaw3d libXpm libpng libjpeg libungif libtiff librsvg libXft
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4c429a3b238d..17fefc6520fd 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10633,6 +10633,8 @@ let
-     gconf = null;
-     alsaLib = null;
-     imagemagick = null;
-+    acl = null;
-+    gpm = null;
-   };
+ stdenv.mkDerivation rec {
+@@ -54,9 +69,10 @@ stdenv.mkDerivation rec {
+   NIX_CFLAGS_COMPILE = stdenv.lib.optionalString (stdenv.isDarwin && withX)
+     "-I${cairo}/include/cairo";
  
-   emacs24-nox = lowPrio (appendToName "nox" (emacs24.override {
++  inherit addSiteLisp;
+   postInstall = ''
+     mkdir -p $out/share/emacs/site-lisp/
+-    cp ${./site-start.el} $out/share/emacs/site-lisp/site-start.el
++    echo "$addSiteLisp" | cat ${./site-start.el} - > $out/share/emacs/site-lisp/site-start.el
+   '';
+ 
+   doCheck = true;
