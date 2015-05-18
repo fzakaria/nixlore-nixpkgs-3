@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "ctheune" <ctheune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ghcjs fails to build on master
-Date: Mon, 18 May 2015 08:39:26 +0000
-Message-ID: <7881.c102976299@nixpkgs.nixlore.dev>
-In-Reply-To: <7881@nixpkgs.nixlore.dev>
-References: <7881@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update syncthing to 0.11.5
+Date: Mon, 18 May 2015 08:50:26 +0000
+Message-ID: <7885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7881#issuecomment-102976299
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7885
+X-GitHub-Login: ctheune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@purefn, please report this issue upstream.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7885
+base-commit: 9265918feab59e55438d0fe0d7738626e70a935c
