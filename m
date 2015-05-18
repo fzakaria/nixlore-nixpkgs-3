@@ -1,15 +1,15 @@
 From: "ip1981" <ip1981@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Catch Python modules build failures
-Date: Mon, 18 May 2015 06:45:33 +0000
-Message-ID: <7882.closed.1431931533@nixpkgs.nixlore.dev>
-In-Reply-To: <7882@nixpkgs.nixlore.dev>
-References: <7882@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freetds-stable.tgz has gone
+Date: Mon, 18 May 2015 06:48:50 +0000
+Message-ID: <7884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7884
 X-GitHub-Login: ip1981
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7884
+base-commit: 5b7837c0d37622b6ad1888c669039c7dfd5c6229
