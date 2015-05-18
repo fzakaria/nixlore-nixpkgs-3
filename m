@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "thinkpad20" <thinkpad20@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] added flags/switches necessary to get openblas to compile on osx
-Date: Mon, 18 May 2015 22:41:32 +0000
-Message-ID: <7899.c103238273@nixpkgs.nixlore.dev>
+Date: Mon, 18 May 2015 22:43:21 +0000
+Message-ID: <7899.c103238923@nixpkgs.nixlore.dev>
 In-Reply-To: <7899@nixpkgs.nixlore.dev>
 References: <7899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7899#issuecomment-103238273
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7899#issuecomment-103238923
+X-GitHub-Login: thinkpad20
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thinkpad20 You have tested this with the `genericFlags`, and not with local overrides, correct? The `DYNAMIC_ARCH` feature is important for our Hydra builds.
+@ttuegel That's correct. I'm not using any overrides
