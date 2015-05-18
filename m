@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ghcjs fails to build on master
-Date: Mon, 18 May 2015 09:55:31 +0000
-Message-ID: <7881.c103000866@nixpkgs.nixlore.dev>
-In-Reply-To: <7881@nixpkgs.nixlore.dev>
-References: <7881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeal: update to 0.1.1
+Date: Mon, 18 May 2015 10:08:43 +0000
+Message-ID: <7858.c103006345@nixpkgs.nixlore.dev>
+In-Reply-To: <7858@nixpkgs.nixlore.dev>
+References: <7858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7881#issuecomment-103000866
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7858#issuecomment-103006345
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mdorman, I think we should drop https://github.com/NixOS/nixpkgs/commit/13e48c8cc9ff9f8bd894cbebc015872071cc6c66 again. The jailbreak doesn't achieve anything: the build still fails. The only difference is that now it compiles for 30 minutes before failing instead of failing immediately, which is not an improvement, IMHO.
+IMO it's best to keep `fetchFromGitHub` :-) To continue the explanation: currently its implementation just composes URL and uses `fetchzip` [link](https://github.com/NixOS/nixpkgs/blob/3b913df21/pkgs/top-level/all-packages.nix#L372), but it may happen github changes how it offers downloads or we find a better way to fetch from them...
