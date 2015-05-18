@@ -1,15 +1,17 @@
-From: "spwhitt" <spwhitt@users.noreply.github.com>
+From: "PyroLagus" <PyroLagus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] added flags/switches necessary to get openblas to compile on osx
-Date: Mon, 18 May 2015 22:52:59 +0000
-Message-ID: <7899.c103241104@nixpkgs.nixlore.dev>
-In-Reply-To: <7899@nixpkgs.nixlore.dev>
-References: <7899@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] obs-studio: update 0.9.1 -> 0.10.0
+Date: Mon, 18 May 2015 23:14:41 +0000
+Message-ID: <7900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7899#issuecomment-103241104
-X-GitHub-Login: spwhitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7900
+X-GitHub-Login: PyroLagus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thinkpad20 When I attempt to build this, it fails upon building `gfortran`.
+Successfully tested.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7900
+base-commit: 6d52aa7e59d6d6195b9de86ff154b82bba0e774e
