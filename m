@@ -1,15 +1,17 @@
-From: "jgeerds" <jgeerds@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Encrypted root filesystem regression
-Date: Mon, 18 May 2015 18:40:47 +0000
-Message-ID: <7859.c103166274@nixpkgs.nixlore.dev>
-In-Reply-To: <7859@nixpkgs.nixlore.dev>
-References: <7859@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Integrate wine-staging into 32/64/wow build arch
+Date: Mon, 18 May 2015 18:45:59 +0000
+Message-ID: <7895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7859#issuecomment-103166274
-X-GitHub-Login: jgeerds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7895
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There was also a `libgcrypt` specific commit: a71f78acf71b4063be1912b8655ce53acb48f24e (it's a dependency of cryptsetup)
+also update wine and winetricks
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7895
+base-commit: c0e2c4809e49dc3954b7994b1052d626cb9ef0c4
