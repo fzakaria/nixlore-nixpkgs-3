@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "spwhitt" <spwhitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Integrate wine-staging into 32/64/wow build arch
-Date: Mon, 18 May 2015 18:58:18 +0000
-Message-ID: <7895.c103176328@nixpkgs.nixlore.dev>
-In-Reply-To: <7895@nixpkgs.nixlore.dev>
-References: <7895@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] command-line-tools: Update url
+Date: Mon, 18 May 2015 19:10:49 +0000
+Message-ID: <7896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7895#issuecomment-103176328
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7896
+X-GitHub-Login: spwhitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Very nice, thanks! Squash with the first commit and let's merge this -- I'll just need to make a test build.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7896
+base-commit: c0e2c4809e49dc3954b7994b1052d626cb9ef0c4
