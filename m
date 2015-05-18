@@ -1,26 +1,20 @@
-From: "jgeerds" <jgeerds@users.noreply.github.com>
+From: "thinkpad20" <thinkpad20@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [WIP] Add services file for taskwarrior server service
-Date: Mon, 18 May 2015 22:01:28 +0000
-Message-ID: <7771.c103226911@nixpkgs.nixlore.dev>
-In-Reply-To: <7771@nixpkgs.nixlore.dev>
-References: <7771@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] added flags/switches necessary to get openblas to compile on osx
+Date: Mon, 18 May 2015 22:07:21 +0000
+Message-ID: <7899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7771#issuecomment-103226911
-X-GitHub-Login: jgeerds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7899
+X-GitHub-Login: thinkpad20
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's the current state? How can we help you?
+Adds a few fixes to get openblas to compile on OSX:
+- Dependency on `coreutils`. This contains a version of `readlink` that supports `-f`, which otherwise will throw an error.
+- `MACOSX_DEPLOYMENT_TARGET=10.9`. If not set, this will throw an `ld` error.
+- Using `clang` instead of `gcc` for the C compiler.
 
-I see two thing we need to do:
-- add taskwarrior to `nixos/modules/module-list.nix`
-- changelog in `nixos/doc/manual/release-notes/rl-unstable.xml`
-- (optional) write a test for the service
-
-Btw you can find syntax errors very easy with nix-instantiate:
-
-```
-nix-instantiate --eval-only --strict --xml nixos/modules/services/misc/taskserver.nix
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7899
+base-commit: 8be00dc71dbe409447feddc42d26bdfaf38703a4
