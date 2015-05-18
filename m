@@ -1,31 +1,52 @@
-From: "Spencer Whitt" <sw@swhitt.me>
+From: "jgeerds" <jgeerds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] command-line-tools: Update url
-Date: Mon, 18 May 2015 19:10:50 +0000
-Message-ID: <7896.patch.911910365606@nixpkgs.nixlore.dev>
-In-Reply-To: <7896@nixpkgs.nixlore.dev>
-References: <7896@nixpkgs.nixlore.dev>
+Subject: Re: Encrypted root filesystem regression
+Date: Mon, 18 May 2015 19:11:50 +0000
+Message-ID: <7859.c103179162@nixpkgs.nixlore.dev>
+In-Reply-To: <7859@nixpkgs.nixlore.dev>
+References: <7859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7896/commits/9119103656063726e35815ec773b35516cad7b65
-X-GitHub-Login: spwhitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7859#issuecomment-103179162
+X-GitHub-Login: jgeerds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/darwin/command-line-tools/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I think the reason is a71f78a
 
-diff --git a/pkgs/os-specific/darwin/command-line-tools/default.nix b/pkgs/os-specific/darwin/command-line-tools/default.nix
-index 9bbf5882e5dd..2d1eb7b6b3ca 100644
---- a/pkgs/os-specific/darwin/command-line-tools/default.nix
-+++ b/pkgs/os-specific/darwin/command-line-tools/default.nix
-@@ -7,7 +7,7 @@ let
-     src = fetchurl {
-       # Magic url found in:
-       # https://swscan.apple.com/content/catalogs/others/index-10.9-1.sucatalog
--      url = "http://swcdn.apple.com/content/downloads/27/02/031-06182/yiervn212jfs091cp9hwmb7gjq7ky91crs/${name}.pkg";
-+      url = "http://swcdn.apple.com/content/downloads/27/02/031-06182/xxog8vxu8i6af781ivf4uhy6yt1lslex34/${name}.pkg";
-       inherit sha256;
-     };
- 
+`cryptsetup` with current nixos-unstable channel (f93a8ee) is broken:
+
+```
+$ dd if=/dev/zero of=/tmp/encrypted.img bs=50M count=1
+1+0 records in
+1+0 records out
+52428800 bytes (52 MB) copied, 0.0385183 s, 1.4 GB/s
+
+$ sudo cryptsetup -q luksFormat /tmp/encrypted.img 
+Enter passphrase: 
+
+$ nix-build -A cryptsetup
+[...]
+/nix/store/qcw7y4jdd5hcna0j5fjpw3w4q4w5ij15-cryptsetup-1.6.7
+
+$ sudo /nix/store/qcw7y4jdd5hcna0j5fjpw3w4q4w5ij15-cryptsetup-1.6.7/bin/cryptsetup luksOpen /tmp/encrypted.img encrypted
+Cannot initialize device-mapper. Is dm_mod kernel module loaded?
+```
+
+After reverting 0b3af3074ef66724c2083ae0e9c6a0a5567be67a and a71f78acf71b4063be1912b8655ce53acb48f24e
+
+```
+$ git revert 0b3af30
+
+$ git revert a71f78a
+
+$ nix-build -A cryptsetup
+[...]                                   
+/nix/store/84594719cqqz8fgb7y5sp1b8qmjaniy5-cryptsetup-1.6.7
+
+$ sudo /nix/store/84594719cqqz8fgb7y5sp1b8qmjaniy5-cryptsetup-1.6.7/bin/cryptsetup luksOpen /tmp/encrypted.img encrypted
+Enter passphrase for /tmp/encrypted.img:
+
+$ file /dev/mapper/encrypted 
+/dev/mapper/encrypted: symbolic link to `../dm-1'
+```
