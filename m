@@ -1,99 +1,60 @@
 From: "Herwig Hochleitner" <herwig@bendlas.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] emacs24: cleanup
-Date: Mon, 18 May 2015 18:22:07 +0000
-Message-ID: <7892.patch.5785ac88428c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] emacs: add aspell as an optional dependency
+Date: Mon, 18 May 2015 18:22:08 +0000
+Message-ID: <7892.patch.d69b8f51a039@nixpkgs.nixlore.dev>
 In-Reply-To: <7892@nixpkgs.nixlore.dev>
 References: <7892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7892/commits/5785ac88428c068ebb6d29e79dced7da22334c7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7892/commits/d69b8f51a0393689f0ec3ba31ce8b425caf2b291
 X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+for flyspell-mode
 ---
- .../applications/editors/emacs-24/default.nix | 32 +++++++++----------
- 1 file changed, 15 insertions(+), 17 deletions(-)
+ pkgs/applications/editors/emacs-24/default.nix | 10 ++++++----
+ pkgs/top-level/all-packages.nix                |  1 +
+ 2 files changed, 7 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/editors/emacs-24/default.nix b/pkgs/applications/editors/emacs-24/default.nix
-index f01a23002c79..86a6166293fc 100644
+index 86a6166293fc..b0d4c34c8db1 100644
 --- a/pkgs/applications/editors/emacs-24/default.nix
 +++ b/pkgs/applications/editors/emacs-24/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, ncurses, x11, libXaw, libXpm, Xaw3d
-+{ stdenv, lib, fetchurl, ncurses, x11, libXaw, libXpm, Xaw3d
+@@ -1,7 +1,7 @@
+ { stdenv, lib, fetchurl, ncurses, x11, libXaw, libXpm, Xaw3d
  , pkgconfig, gtk, libXft, dbus, libpng, libjpeg, libungif
  , libtiff, librsvg, texinfo, gconf, libxml2, imagemagick, gnutls
- , alsaLib, cairo, acl, gpm, ghostscript
-@@ -19,20 +19,18 @@ let
-     if withGTK3 then "gtk3"
-     else if withGTK2 then "gtk2"
+-, alsaLib, cairo, acl, gpm, ghostscript
++, alsaLib, cairo, acl, gpm, ghostscript, aspell
+ , withX ? !stdenv.isDarwin
+ , withGTK3 ? false, gtk3 ? null
+ , withGTK2 ? true, gtk2
+@@ -21,9 +21,11 @@ let
      else "lucid";
--  addExecPath = stdenv.lib.filter
-+  addExecPath = lib.filter
+   addExecPath = lib.filter
      (p: p != null)
--    (stdenv.lib.optionals withX [
-+    (lib.optionals withX [
-       ghostscript
-     ]);
--  addSiteLisp = stdenv.lib.optionalString
--    (0 < (stdenv.lib.length addExecPath))
-+  addSiteLisp = lib.optionalString
-+    (0 < (lib.length addExecPath))
+-    (lib.optionals withX [
+-      ghostscript
+-    ]);
++    ((lib.optionals withX [
++       ghostscript
++     ]) ++ [
++       aspell
++     ]);
+   addSiteLisp = lib.optionalString
+     (0 < (lib.length addExecPath))
      ''
-       ;; Where to find additional programs on NixOS
-       (setq exec-path (append exec-path '(
--        ${stdenv.lib.strings.concatMapStringsSep
--          "\n"
--          (p: ''"${p}/bin"'')
--          addExecPath})))
-+        ${lib.strings.concatMapStringsSep "\n"
-+          (p: ''"${p}/bin"'') addExecPath})))
-     '';
- in
- 
-@@ -46,19 +44,19 @@ stdenv.mkDerivation rec {
-     sha256 = "0kn3rzm91qiswi0cql89kbv6mqn27rwsyjfb8xmwy9m5s8fxfiyx";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 17fefc6520fd..c9d83dd8702d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10635,6 +10635,7 @@ let
+     imagemagick = null;
+     acl = null;
+     gpm = null;
++    aspell = null;
    };
  
--  patches = stdenv.lib.optionals stdenv.isDarwin [
-+  patches = lib.optionals stdenv.isDarwin [
-     ./at-fdcwd.patch
-   ];
- 
-   buildInputs =
-     [ ncurses gconf libxml2 gnutls alsaLib pkgconfig texinfo acl gpm ]
--    ++ stdenv.lib.optional stdenv.isLinux dbus
--    ++ stdenv.lib.optionals withX
-+    ++ lib.optional stdenv.isLinux dbus
-+    ++ lib.optionals withX
-       [ x11 libXaw Xaw3d libXpm libpng libjpeg libungif libtiff librsvg libXft
-         imagemagick gconf ]
--    ++ stdenv.lib.optional (withX && withGTK2) [ gtk2 ]
--    ++ stdenv.lib.optional (withX && withGTK3) [ gtk3 ]
--    ++ stdenv.lib.optional (stdenv.isDarwin && withX) cairo;
-+    ++ lib.optional (withX && withGTK2) gtk2
-+    ++ lib.optional (withX && withGTK3) gtk3
-+    ++ lib.optional (stdenv.isDarwin && withX) cairo;
- 
-   configureFlags =
-     if withX
-@@ -66,7 +64,7 @@ stdenv.mkDerivation rec {
-       else [ "--with-x=no" "--with-xpm=no" "--with-jpeg=no" "--with-png=no"
-              "--with-gif=no" "--with-tiff=no" ];
- 
--  NIX_CFLAGS_COMPILE = stdenv.lib.optionalString (stdenv.isDarwin && withX)
-+  NIX_CFLAGS_COMPILE = lib.optionalString (stdenv.isDarwin && withX)
-     "-I${cairo}/include/cairo";
- 
-   inherit addSiteLisp;
-@@ -77,7 +75,7 @@ stdenv.mkDerivation rec {
- 
-   doCheck = true;
- 
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     description = "GNU Emacs 24, the extensible, customizable text editor";
-     homepage    = http://www.gnu.org/software/emacs/;
-     license     = licenses.gpl3Plus;
+   emacs24-nox = lowPrio (appendToName "nox" (emacs24.override {
