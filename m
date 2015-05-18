@@ -1,15 +1,18 @@
-From: "svenkeidel" <svenkeidel@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zeal: update to 0.1.1
-Date: Mon, 18 May 2015 10:22:50 +0000
-Message-ID: <7858.c103010168@nixpkgs.nixlore.dev>
-In-Reply-To: <7858@nixpkgs.nixlore.dev>
-References: <7858@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pkgs charybdis: change platforms to linux only
+Date: Mon, 18 May 2015 10:29:55 +0000
+Message-ID: <7887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7858#issuecomment-103010168
-X-GitHub-Login: svenkeidel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7887
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Makes sense. I updated the package to use `fetchFromGitHub`, again ... :)
+hydra complained it cant build on darwin.
+http://hydra.nixos.org/build/22190142
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7887
+base-commit: 6af3e25bb9f1e3e9cbce2f67680573341781d27c
