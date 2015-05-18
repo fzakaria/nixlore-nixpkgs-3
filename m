@@ -1,60 +1,66 @@
 From: "Herwig Hochleitner" <herwig@bendlas.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] emacs: add aspell as an optional dependency
-Date: Mon, 18 May 2015 18:22:08 +0000
-Message-ID: <7892.patch.d69b8f51a039@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] emacs24: use substituteAll for exec-path in site-start.el
+Date: Mon, 18 May 2015 18:22:09 +0000
+Message-ID: <7892.patch.a236091f7fee@nixpkgs.nixlore.dev>
 In-Reply-To: <7892@nixpkgs.nixlore.dev>
 References: <7892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7892/commits/d69b8f51a0393689f0ec3ba31ce8b425caf2b291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7892/commits/a236091f7fee0df9621b3a5fb42a2e3847dc95df
 X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for flyspell-mode
 ---
- pkgs/applications/editors/emacs-24/default.nix | 10 ++++++----
- pkgs/top-level/all-packages.nix                |  1 +
- 2 files changed, 7 insertions(+), 4 deletions(-)
+ pkgs/applications/editors/emacs-24/default.nix   | 16 +++-------------
+ pkgs/applications/editors/emacs-24/site-start.el |  3 +++
+ 2 files changed, 6 insertions(+), 13 deletions(-)
 
 diff --git a/pkgs/applications/editors/emacs-24/default.nix b/pkgs/applications/editors/emacs-24/default.nix
-index 86a6166293fc..b0d4c34c8db1 100644
+index b0d4c34c8db1..513a73e904f0 100644
 --- a/pkgs/applications/editors/emacs-24/default.nix
 +++ b/pkgs/applications/editors/emacs-24/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, lib, fetchurl, ncurses, x11, libXaw, libXpm, Xaw3d
- , pkgconfig, gtk, libXft, dbus, libpng, libjpeg, libungif
- , libtiff, librsvg, texinfo, gconf, libxml2, imagemagick, gnutls
--, alsaLib, cairo, acl, gpm, ghostscript
-+, alsaLib, cairo, acl, gpm, ghostscript, aspell
- , withX ? !stdenv.isDarwin
- , withGTK3 ? false, gtk3 ? null
- , withGTK2 ? true, gtk2
-@@ -21,9 +21,11 @@ let
-     else "lucid";
-   addExecPath = lib.filter
-     (p: p != null)
--    (lib.optionals withX [
--      ghostscript
--    ]);
-+    ((lib.optionals withX [
-+       ghostscript
-+     ]) ++ [
-+       aspell
-+     ]);
-   addSiteLisp = lib.optionalString
-     (0 < (lib.length addExecPath))
-     ''
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 17fefc6520fd..c9d83dd8702d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10635,6 +10635,7 @@ let
-     imagemagick = null;
-     acl = null;
-     gpm = null;
-+    aspell = null;
-   };
+@@ -26,17 +26,7 @@ let
+      ]) ++ [
+        aspell
+      ]);
+-  addSiteLisp = lib.optionalString
+-    (0 < (lib.length addExecPath))
+-    ''
+-      ;; Where to find additional programs on NixOS
+-      (setq exec-path (append exec-path '(
+-        ${lib.strings.concatMapStringsSep "\n"
+-          (p: ''"${p}/bin"'') addExecPath})))
+-    '';
+-in
+-
+-stdenv.mkDerivation rec {
++in stdenv.mkDerivation rec {
+   name = "emacs-24.5";
  
-   emacs24-nox = lowPrio (appendToName "nox" (emacs24.override {
+   builder = ./builder.sh;
+@@ -69,10 +59,10 @@ stdenv.mkDerivation rec {
+   NIX_CFLAGS_COMPILE = lib.optionalString (stdenv.isDarwin && withX)
+     "-I${cairo}/include/cairo";
+ 
+-  inherit addSiteLisp;
++  nixExecPath = map (p: ''"${p}/bin"'') addExecPath;
+   postInstall = ''
+     mkdir -p $out/share/emacs/site-lisp/
+-    echo "$addSiteLisp" | cat ${./site-start.el} - > $out/share/emacs/site-lisp/site-start.el
++    substituteAll ${./site-start.el} $out/share/emacs/site-lisp/site-start.el
+   '';
+ 
+   doCheck = true;
+diff --git a/pkgs/applications/editors/emacs-24/site-start.el b/pkgs/applications/editors/emacs-24/site-start.el
+index 023d6412ed84..4beb44453ddc 100644
+--- a/pkgs/applications/editors/emacs-24/site-start.el
++++ b/pkgs/applications/editors/emacs-24/site-start.el
+@@ -15,3 +15,6 @@
+ ;;; NOTE: You might want to add 
+ (eval-after-load 'tramp
+   '(add-to-list 'tramp-remote-path "/run/current-system/sw/bin"))
++
++;; Path for executables, that emacs shells out to
++(setq exec-path (append exec-path '(@nixExecPath@)))
