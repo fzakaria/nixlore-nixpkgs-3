@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Refactor Agda build support
-Date: Mon, 18 May 2015 18:11:04 +0000
-Message-ID: <7769.c103152564@nixpkgs.nixlore.dev>
-In-Reply-To: <7769@nixpkgs.nixlore.dev>
-References: <7769@nixpkgs.nixlore.dev>
+Subject: Re: Clean up or refactor all-packages.nix
+Date: Mon, 18 May 2015 18:19:41 +0000
+Message-ID: <7866.c103157673@nixpkgs.nixlore.dev>
+In-Reply-To: <7866@nixpkgs.nixlore.dev>
+References: <7866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7769#issuecomment-103152564
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7866#issuecomment-103157673
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, it's rebuilding Agda itself for some reason, and thus the test timed out.
+:+1: :+1: :+1: :+1: :+1: :+1:
