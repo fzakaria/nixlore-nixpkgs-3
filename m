@@ -1,15 +1,15 @@
-From: "mschristiansen" <mschristiansen@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] MongoDB Tools and Go dependencies
-Date: Mon, 18 May 2015 08:32:15 +0000
-Message-ID: <7849.c102974341@nixpkgs.nixlore.dev>
-In-Reply-To: <7849@nixpkgs.nixlore.dev>
-References: <7849@nixpkgs.nixlore.dev>
+Subject: Re: ghcjs fails to build on master
+Date: Mon, 18 May 2015 08:39:26 +0000
+Message-ID: <7881.c102976299@nixpkgs.nixlore.dev>
+In-Reply-To: <7881@nixpkgs.nixlore.dev>
+References: <7881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7849#issuecomment-102974341
-X-GitHub-Login: mschristiansen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7881#issuecomment-102976299
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, this should now be it. Builds with Go v1.4., but not v1.3.
+@purefn, please report this issue upstream.
