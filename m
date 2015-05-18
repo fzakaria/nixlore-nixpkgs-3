@@ -1,15 +1,15 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dropbox: stable 3.4.4 -> 3.4.6
-Date: Mon, 18 May 2015 19:46:22 +0000
-Message-ID: <7894.c103188909@nixpkgs.nixlore.dev>
-In-Reply-To: <7894@nixpkgs.nixlore.dev>
-References: <7894@nixpkgs.nixlore.dev>
+Subject: Re: calibre fails to build (QT incompatibility?)
+Date: Mon, 18 May 2015 20:03:22 +0000
+Message-ID: <7897.c103193951@nixpkgs.nixlore.dev>
+In-Reply-To: <7897@nixpkgs.nixlore.dev>
+References: <7897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7894#issuecomment-103188909
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7897#issuecomment-103193951
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No
+Yes, somehow `libQt5PlatformSupport.a` seems to be missing. I have looked into this yesterday, but without luck so far, but I'll look into this tomorrow again.
