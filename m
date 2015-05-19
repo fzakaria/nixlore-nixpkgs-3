@@ -1,15 +1,15 @@
-From: "cpages" <cpages@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Login fails with lightdm
-Date: Tue, 19 May 2015 16:19:53 +0000
-Message-ID: <7902.c103575058@nixpkgs.nixlore.dev>
-In-Reply-To: <7902@nixpkgs.nixlore.dev>
-References: <7902@nixpkgs.nixlore.dev>
+Subject: Re: openjdk8 no longer builds
+Date: Tue, 19 May 2015 16:23:17 +0000
+Message-ID: <7898.c103577822@nixpkgs.nixlore.dev>
+In-Reply-To: <7898@nixpkgs.nixlore.dev>
+References: <7898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7902#issuecomment-103575058
-X-GitHub-Login: cpages
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7898#issuecomment-103577822
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No luck. In fact the last time I tried it was already after a nixos-rebuild test + display-manager restart, but I double-checked just to be sure.
+gnupatch feature, fixed in e697219d3d5eae7718eceb5e30bda6765a5b170d
