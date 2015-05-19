@@ -1,24 +1,15 @@
-From: "purefn" <purefn@users.noreply.github.com>
+From: "adnelson" <adnelson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openjdk8 no longer builds
-Date: Tue, 19 May 2015 17:25:33 +0000
-Message-ID: <7898.c103601891@nixpkgs.nixlore.dev>
-In-Reply-To: <7898@nixpkgs.nixlore.dev>
-References: <7898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] added flags/switches necessary to get openblas to compile on osx
+Date: Tue, 19 May 2015 17:36:54 +0000
+Message-ID: <7899.c103609081@nixpkgs.nixlore.dev>
+In-Reply-To: <7899@nixpkgs.nixlore.dev>
+References: <7899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7898#issuecomment-103601891
-X-GitHub-Login: purefn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7899#issuecomment-103609081
+X-GitHub-Login: adnelson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great, thank you!
-
-On Tue, May 19, 2015 at 9:23 AM, Edward Tjörnhammar <
-notifications@github.com> wrote:
-
-> Closed #7898 https://github.com/NixOS/nixpkgs/issues/7898.
->
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/issues/7898#event-308648850.
+Ah right, I've been building this with `pure-darwin` (actually come to think of it, it was the reason I switched to `pure-darwin` in the first place...). Well, seeing as technically that's an error with gfortran and not openblas, I'm not sure what the correct approach is. Certainly I could attempt to fix gfortran as well and put that commit on there (putting in a dependency on `binutils` seems pretty simple).
