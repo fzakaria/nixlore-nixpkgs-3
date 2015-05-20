@@ -1,15 +1,15 @@
-From: "codyopel" <codyopel@users.noreply.github.com>
+From: "whiteley" <whiteley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NetworkManager VPN support isn't working
-Date: Wed, 20 May 2015 01:30:50 +0000
-Message-ID: <7908.c103714057@nixpkgs.nixlore.dev>
-In-Reply-To: <7908@nixpkgs.nixlore.dev>
-References: <7908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby: add 2.2.2 and update alias
+Date: Wed, 20 May 2015 01:50:04 +0000
+Message-ID: <7905.c103718721@nixpkgs.nixlore.dev>
+In-Reply-To: <7905@nixpkgs.nixlore.dev>
+References: <7905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7908#issuecomment-103714057
-X-GitHub-Login: codyopel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7905#issuecomment-103718721
+X-GitHub-Login: whiteley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you run the command `nmcli device` does it return an error about the version not matching?
+@vbgl indeed, thanks!
