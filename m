@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellngPackages.lens-action: added missing Type module.
-Date: Wed, 20 May 2015 09:16:06 +0000
-Message-ID: <7911.c103819948@nixpkgs.nixlore.dev>
-In-Reply-To: <7911@nixpkgs.nixlore.dev>
-References: <7911@nixpkgs.nixlore.dev>
+Subject: Re: Update io.js
+Date: Wed, 20 May 2015 11:46:25 +0000
+Message-ID: <7907.c103855239@nixpkgs.nixlore.dev>
+In-Reply-To: <7907@nixpkgs.nixlore.dev>
+References: <7907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7911#issuecomment-103819948
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7907#issuecomment-103855239
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would it be possible to download that file instead of checking it into the Nixpkgs repository?
+The build seems to fail, because a ssl version compatible with openssl 1.0.2a is expected (see https://github.com/nodejs/io.js/issues/1622). I see two options: 1) Wait until this version is packaged 2) use the bundled version by removing `--shared-openssl`.
