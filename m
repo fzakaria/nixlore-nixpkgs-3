@@ -1,19 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GPG_AGENT_INFO and SSH_AUTH_SOCK are not set globally with gnome 3.16 keyring
-Date: Wed, 20 May 2015 12:40:06 +0000
-Message-ID: <7891.c103868870@nixpkgs.nixlore.dev>
-In-Reply-To: <7891@nixpkgs.nixlore.dev>
-References: <7891@nixpkgs.nixlore.dev>
+Subject: Re: networkmanager shows virtual interfaces
+Date: Wed, 20 May 2015 12:47:00 +0000
+Message-ID: <7912.c103871680@nixpkgs.nixlore.dev>
+In-Reply-To: <7912@nixpkgs.nixlore.dev>
+References: <7912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7891#issuecomment-103868870
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7912#issuecomment-103871680
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's weird. I was able to `gpg2 -d` something and gtk pinentry showed... gpg itself started `gpg-agent --server`.  So gnome-keyring correctly is not involved but rather pinentry. What else do you have in your configuration?
-
-Do you have gpg-agent in your PATH?
-
-Also see if there's any file that start with `.gpg` in your home. Also check environment variables for anything about gpg.
+Could it be some virtual interface? (discussed around https://github.com/NixOS/nixpkgs/pull/7357#issuecomment-92288377)
