@@ -1,39 +1,26 @@
-From: "qknight" <qknight@users.noreply.github.com>
+From: "shdpl" <shdpl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: postfix
-Date: Wed, 20 May 2015 21:54:26 +0000
-Message-ID: <7915@nixpkgs.nixlore.dev>
+Subject: jumanji browser runtime dependency failure
+Date: Wed, 20 May 2015 22:34:51 +0000
+Message-ID: <7916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7915
-X-GitHub-Login: qknight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7916
+X-GitHub-Login: shdpl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# adding spamassassin to the postfix pipeline
+I tried to use _jumanji_ browser from nixpkgs, but it looks like it do not specify all dependencies it needs.
+As i can't fix it now, maybe someone would be interesting in repairing this package.
 
-in the postfix nix expression we have this hardcoded masterCf (see below).
+When after successfull installation ( nix-env -i and config.nix leads to same result ) when i tried to run it, i got following result:
 
-in order to add a spamassassin pipeline one has to alter the nix expression, i would like to suggest that we make the masterCf a default value for a mkOption which can be changed from configuration.nix
+> *\* (.jumanji-wrapped:26906): WARNING **: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+> 
+> (.jumanji-wrapped:26906): GLib-GIO-ERROR **: No GSettings schemas are installed on the system
+> Trace/breakpoint trap
 
-what do you think?
-
-<pre>
-masterCf = ''
-    # ==========================================================================
-    # service type  private unpriv  chroot  wakeup  maxproc command + args
-    #               (yes)   (yes)   (yes)   (never) (100)
-    # ==========================================================================
-    smtp      inet  n       -       n       -       -       smtpd
-    #submission inet n       -       n       -       -       smtpd
-    #  -o smtpd_tls_security_level=encrypt
-    #  -o smtpd_sasl_auth_enable=yes
-    #  -o smtpd_client_restrictions=permit_sasl_authenticated,reject
-    #  -o milter_macro_daemon_name=ORIGINATING
-...
-</pre>
-
-https://github.com/NixOS/nixpkgs/blob/release-14.12/nixos/modules/services/mail/postfix.nix
+Some forums say that might be related to gsettings desktop schemas.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/7915
+GitHub: https://github.com/NixOS/nixpkgs/issues/7916
