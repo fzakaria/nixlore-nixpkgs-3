@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING.md: initial
-Date: Wed, 20 May 2015 12:11:25 +0000
-Message-ID: <7237.c103860184@nixpkgs.nixlore.dev>
-In-Reply-To: <7237@nixpkgs.nixlore.dev>
-References: <7237@nixpkgs.nixlore.dev>
+Subject: Re: kde5: keyboard layout control panel not enabled
+Date: Wed, 20 May 2015 13:07:28 +0000
+Message-ID: <7426.c103877587@nixpkgs.nixlore.dev>
+In-Reply-To: <7426@nixpkgs.nixlore.dev>
+References: <7426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7237#issuecomment-103860184
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7426#issuecomment-103877587
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar ping-ping :)
+This is fixed in latest channel update.
