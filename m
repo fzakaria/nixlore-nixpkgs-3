@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NetworkManager VPN support isn't working
-Date: Wed, 20 May 2015 11:58:39 +0000
-Message-ID: <7908.c103858277@nixpkgs.nixlore.dev>
-In-Reply-To: <7908@nixpkgs.nixlore.dev>
-References: <7908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cfr: Update to version 0_101 and remove platform restrictions
+Date: Wed, 20 May 2015 12:10:04 +0000
+Message-ID: <7910.c103859961@nixpkgs.nixlore.dev>
+In-Reply-To: <7910@nixpkgs.nixlore.dev>
+References: <7910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7908#issuecomment-103858277
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7910#issuecomment-103859961
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be fixed in master, please reopen if it's not. When testing, make sure you are really using the new networkmanagerapplet from master. Also remove those vpn plugins from `systemPackages`, it's useless.
+Tested?
