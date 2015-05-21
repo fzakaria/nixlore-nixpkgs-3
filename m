@@ -1,18 +1,21 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "qknight" <qknight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Harden our SSH configuration against Logjam attack
-Date: Thu, 21 May 2015 10:04:59 +0000
-Message-ID: <7920@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] new goPackage(s): pq, goquery, cascadia
+Date: Thu, 21 May 2015 10:14:05 +0000
+Message-ID: <7921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7920
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7921
+X-GitHub-Login: qknight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://stribika.github.io/2015/01/04/secure-secure-shell.html provides some useful suggestions how to defend against weakness in the Deploying Diffie-Hellman key exchange, i.e. removing entries from `/etc/ssh/moduli` that are too small. We should implement those recommends ASAP.
+i've tested all 3 of them using nix-shell:
 
-Also, our version of Firefox appears to be vulnerable: visit https://weakdh.org/ to check.
+<pre>
+ nix-shell -I nixpkgs=$NIXPKGS -p goPackages.pq goPackages.goquery go
+</pre>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/7920
+GitHub: https://github.com/NixOS/nixpkgs/pull/7921
+base-commit: 15faa43f1309e9d19eeb92b4051c3c979399d483
