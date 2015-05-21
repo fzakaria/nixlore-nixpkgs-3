@@ -1,58 +1,19 @@
-From: "codyopel" <codyopel@gmail.com>
+From: "rushmorem" <rushmorem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gyp: svn-1977 -> 2015-05-17
-Date: Thu, 21 May 2015 09:28:45 +0000
-Message-ID: <7919.patch.a305e6855dd8@nixpkgs.nixlore.dev>
-In-Reply-To: <7919@nixpkgs.nixlore.dev>
-References: <7919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update Mesos Library environment variable
+Date: Thu, 21 May 2015 09:57:04 +0000
+Message-ID: <7853.c104208875@nixpkgs.nixlore.dev>
+In-Reply-To: <7853@nixpkgs.nixlore.dev>
+References: <7853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7919/commits/a305e6855dd8723683c77635f45ae28411c8f36c
-X-GitHub-Login: codyopel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7853#issuecomment-104208875
+X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 22 ++++++++++++----------
- 1 file changed, 12 insertions(+), 10 deletions(-)
+@jagajaga Yes, the Travis error is unrelated. The error comes from the Mesos package. See https://github.com/NixOS/nixpkgs/pull/7722. The problem is that `mvn` is trying to create it's repo in the home directory of the user Travis is running as rather than the build directory. I suspect Travis is forking between build phases, hence losing previously set environment variables. This error only affects Travis. The Mesos package builds fine outside Travis.
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 20436811c494..8d6e25e339e4 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5811,23 +5811,25 @@ let
-   };
- 
-   gyp = buildPythonPackage rec {
--    rev = "1977";
--    name = "gyp-r${rev}";
-+    name = "gyp-${version}";
-+    version = "2015-05-15";
- 
--    src = pkgs.fetchsvn {
--      url = "http://gyp.googlecode.com/svn/trunk";
--      inherit rev;
--      sha256 = "0vnr75yd3bidysiwl9lljvf1dv6v9m9xqdnx0hdgyl92w689n9j8";
-+    src = pkgs.fetchgit {
-+      url = "https://chromium.googlesource.com/external/gyp.git";
-+      rev = "9f594095c5b14f8bc518081a660e77890c294861";
-+      sha256 = "1xqi44alnw9c31jg2hz7flz5nabq003b4jyin12h3s9zl82y6vd5";
-     };
- 
-     patches = optionals pkgs.stdenv.isDarwin [
-       ../development/python-modules/gyp/no-darwin-cflags.patch
-     ];
- 
--    meta = {
--      homepage = http://code.google.com/p/gyp;
--      license = stdenv.lib.licenses.bsd3;
--      description = "Generate Your Projects";
-+    meta = with stdenv.lib; {
-+      description = "A tool to generate native build files";
-+      homepage = https://chromium.googlesource.com/external/gyp/+/master/README.md;
-+      license = licenses.bsd3;
-+      maintainers = with maintainers; [ codyopel ];
-+      platforms = platforms.all;
-     };
-   };
- 
+To make it build successfully, we will have to override the `buildPhase` to make sure maven's repo is defined in the same phase it's run. If someone don't beat me to it, I will do this once I get some free time to test it.
+
+This commit is not related to this Travis error in any way. It's only updating a deprecated environment variable.
