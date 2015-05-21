@@ -1,37 +1,21 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "spwhitt" <spwhitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scribus: update from 1.4.4 to 1.4.5
-Date: Thu, 21 May 2015 19:51:16 +0000
-Message-ID: <7930.patch.30d9e6b1445c@nixpkgs.nixlore.dev>
-In-Reply-To: <7930@nixpkgs.nixlore.dev>
-References: <7930@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python-wrapper: Wrap interpreter rather than script
+Date: Thu, 21 May 2015 19:55:22 +0000
+Message-ID: <7931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7930/commits/30d9e6b1445cff3ab605e73a09bc64c8306f1551
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7931
+X-GitHub-Login: spwhitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/scribus/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+A quick implementation of an alternative approach to solving #7366. According to a post on nix-dev, the solution in d4460d130a46d05bf1178320aff2d5e5fe28f515 still causes problems.
 
-diff --git a/pkgs/applications/office/scribus/default.nix b/pkgs/applications/office/scribus/default.nix
-index d0d6fd136efd..720a07afcfa3 100644
---- a/pkgs/applications/office/scribus/default.nix
-+++ b/pkgs/applications/office/scribus/default.nix
-@@ -3,11 +3,11 @@
- , zlib, libpng, xorg, cairo, podofo, aspell, boost, cmake }:
- 
- stdenv.mkDerivation rec {
--  name = "scribus-1.4.4";
-+  name = "scribus-1.4.5";
- 
-   src = fetchurl {
--    url = "mirror://sourceforge/scribus/scribus/${name}.tar.xz";
--    sha256 = "1bhp09x8rgdhyq8b516226nn0p7pxd2arkfkf2vvvklca5arsfx4";
-+    url = "mirror://sourceforge/scribus/scribus/${name}.tar.bz2";
-+    sha256 = "1644ym79q7a1m5xf3xl1wf4kdk870np911jmpqdv2syjc42nyw4z";
-   };
- 
-   enableParallelBuilding = true;
+This was written quite quickly, and it's highly unlikely that it's completely ready for a merge. So please discuss and review carefully.
+
+@domenkozar @aszlig
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7931
+base-commit: 77e07fbbd952c745bea02882185951125c2515bf
