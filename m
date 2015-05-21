@@ -1,15 +1,15 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: networkmanager shows virtual interfaces
-Date: Thu, 21 May 2015 16:10:35 +0000
-Message-ID: <7912.c104336021@nixpkgs.nixlore.dev>
+Date: Thu, 21 May 2015 16:12:31 +0000
+Message-ID: <7912.c104337040@nixpkgs.nixlore.dev>
 In-Reply-To: <7912@nixpkgs.nixlore.dev>
 References: <7912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7912#issuecomment-104336021
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7912#issuecomment-104337040
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've worked on updating nixpkgs to network-manager 1.0.2 in a dedicated branch https://github.com/DamienCassou/nixpkgs/tree/update-networkmanager-1.0.2. Everything compiles and runs fine. But the bug doesn't seem solved as I still see 2 network interfaces.
+@DamienCassou thanks for the effort. I think we can merge the NM update anyway. @vcunat should this go in staging? Will rebuild lot of gnome plus webkit, chromium ecc...
