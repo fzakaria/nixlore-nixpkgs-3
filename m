@@ -1,20 +1,15 @@
-From: "eddyb" <eddyb@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: Set default system include flags for non-gcc c++ on Linux
-Date: Fri, 22 May 2015 10:18:17 +0000
-Message-ID: <6688.c104609440@nixpkgs.nixlore.dev>
-In-Reply-To: <6688@nixpkgs.nixlore.dev>
-References: <6688@nixpkgs.nixlore.dev>
+Subject: Re: systemd: update to 227
+Date: Fri, 22 May 2015 14:22:51 +0000
+Message-ID: <6671.c104672863@nixpkgs.nixlore.dev>
+In-Reply-To: <6671@nixpkgs.nixlore.dev>
+References: <6671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6688#issuecomment-104609440
-X-GitHub-Login: eddyb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6671#issuecomment-104672863
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke ccache-links-wrapper - how could such breakage have been overlooked?
-The generated line is:
-
-``` bash
-NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE ${NIX_CXXSTDLIB_COMPILE--isystem  -isystem /x86_64-unknown-linux-gnu}"
-```
+220 was just released. I've updated the 219 branch to 220, since the changes don't look too dramatic. The 219 -> 220 upgrade went flawless in a container.
