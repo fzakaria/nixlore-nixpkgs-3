@@ -1,40 +1,24 @@
-From: "Spencer Whitt" <sw@swhitt.me>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Readme: Minor grammatical tweaks
-Date: Fri, 22 May 2015 13:11:47 +0000
-Message-ID: <7943.patch.7aeab54129db@nixpkgs.nixlore.dev>
-In-Reply-To: <7943@nixpkgs.nixlore.dev>
-References: <7943@nixpkgs.nixlore.dev>
+Subject: Re: Proposed plan to package the dotNET ecosystem in Nix [Discussion]
+Date: Fri, 22 May 2015 13:22:51 +0000
+Message-ID: <7938.c104659470@nixpkgs.nixlore.dev>
+In-Reply-To: <7938@nixpkgs.nixlore.dev>
+References: <7938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7943/commits/7aeab54129db66e979d85d6fa5820bef82b70a61
-X-GitHub-Login: spwhitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7938#issuecomment-104659470
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- README.md | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I know nothing about nuget or how mono libraries are usually packaged. Anyway it's ok if the nuget zip + copy is the easiest way at the beginning. Indeed using paket would be interesting for autogenerating dependencies somehow by imitating a kind of local mirror.
 
-diff --git a/README.md b/README.md
-index 9486759f468f..672fc7495ded 100644
---- a/README.md
-+++ b/README.md
-@@ -5,7 +5,7 @@
- [![Issue Stats](http://www.issuestats.com/github/nixos/nixpkgs/badge/issue)](http://www.issuestats.com/github/nixos/nixpkgs)
- 
- Nixpkgs is a collection of packages for the [Nix](https://nixos.org/nix/) package
--manager. It is periodically build and tested by the [hydra](http://hydra.nixos.org/)
-+manager. It is periodically built and tested by the [hydra](http://hydra.nixos.org/)
- build daemon as so-called channels. To get channel information via git, add
- [nixpkgs-channels](https://github.com/NixOS/nixpkgs-channels.git) as a remote:
- 
-@@ -15,7 +15,7 @@ build daemon as so-called channels. To get channel information via git, add
- 
- For stability and maximum binary package support, it is recommended to maintain
- custom changes on top of one of the channels, e.g. `nixos-14.12` for the latest
--release and `nixos-unstable` for the latest successfully build master:
-+release and `nixos-unstable` for the latest successful build of master:
- 
- ```
- % git remote update channels
+I would be ok to review any implementation, as long as it's viable for our nixpkgs. What does it mean:
+- it works in most cases
+- maximizes sharing
+- it's easy to package applications and libraries
+- it must work with nix-shell
+- it shouldn't make any assumption about the user environment.
+
+Also make sure to check the actual nixpkgs code for C# libs like gtksharp ecc..
