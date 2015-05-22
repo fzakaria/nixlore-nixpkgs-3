@@ -1,24 +1,20 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING.md: initial
-Date: Thu, 21 May 2015 16:19:57 +0000
-Message-ID: <7237.c104342190@nixpkgs.nixlore.dev>
-In-Reply-To: <7237@nixpkgs.nixlore.dev>
-References: <7237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: Update versions
+Date: Fri, 22 May 2015 01:34:05 +0000
+Message-ID: <7402.c104471501@nixpkgs.nixlore.dev>
+In-Reply-To: <7402@nixpkgs.nixlore.dev>
+References: <7402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7237#issuecomment-104342190
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7402#issuecomment-104471501
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will do this weekend :) Sorry for delays :/
+I tried version `43.0.2357.64` with the current build script, but it fails with
 
-On Wed, May 20, 2015 at 2:11 PM, Arseniy Seroka notifications@github.com
-wrote:
-
-> @domenkozar https://github.com/domenkozar ping-ping :)
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/pull/7237#issuecomment-103860184.
+```
+gyp: Undefined variable GENERATOR_FLAVOR in /tmp/nix-build-chromium-43.0.2357.65.drv-0/chromium-source-43.0.2357.65/breakpad/breakpad.gyp
+gyp: Undefined variable GENERATOR_FLAVOR in /tmp/nix-build-chromium-43.0.2357.65.drv-0/chromium-source-43.0.2357.65/third_party/protobuf/protobuf.gyp
+```
