@@ -1,15 +1,15 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellngPackages.lens-action: added missing Type module.
-Date: Fri, 22 May 2015 20:09:28 +0000
-Message-ID: <7911.closed.1432325368@nixpkgs.nixlore.dev>
-In-Reply-To: <7911@nixpkgs.nixlore.dev>
-References: <7911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fasd: remove pandoc dep (==haskell), update revision
+Date: Fri, 22 May 2015 20:10:24 +0000
+Message-ID: <7948.c104756926@nixpkgs.nixlore.dev>
+In-Reply-To: <7948@nixpkgs.nixlore.dev>
+References: <7948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7948#issuecomment-104756926
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Why did you remove `pandoc`? Is it not required to build documentation?
