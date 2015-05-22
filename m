@@ -1,19 +1,37 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "user318" <user318@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Allow users to specify their own SSH moduli file
-Date: Fri, 22 May 2015 10:59:04 +0000
-Message-ID: <5870.c104621084@nixpkgs.nixlore.dev>
-In-Reply-To: <5870@nixpkgs.nixlore.dev>
-References: <5870@nixpkgs.nixlore.dev>
+Subject: Re: ssh server secure configuration
+Date: Fri, 22 May 2015 11:00:17 +0000
+Message-ID: <5809.c104621298@nixpkgs.nixlore.dev>
+In-Reply-To: <5809@nixpkgs.nixlore.dev>
+References: <5809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5870#issuecomment-104621084
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5809#issuecomment-104621298
+X-GitHub-Login: user318
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OpenSSH still distributes small moduli. Apparently, these cannot be removed from the file because that would render the server incapable of communicating with clients running on old hardware that cannot deal with large primes. IMHO, this means that we cannot throw out small moduli either, because we certainly don't want our users locked out of their server after running `nixos-update switch`. 
+Here is part of my configuration.nix:
 
-Anyway, the available material on the web (http://security.stackexchange.com/questions/41941/consequences-of-tampered-etc-ssh-moduli and http://security.stackexchange.com/questions/79043/is-it-considered-woth-it-to-replace-opensshs-moduli-file in particular) suggests that it's actually more important to use _different moduli_ on every server rather than using very large ones all the time, because attackers have pre-computed their attack vectors for the `moduli` file from OpenSSH long ago.
+<pre>
+  programs.ssh.extraConfig = ''
+    Host *
+      HostKeyAlgorithms ssh-ed25519-cert-v01@openssh.com,ssh-rsa-cert-v01@openssh.com,ssh-rsa-cert-v00@openssh.com,ssh-ed25519,ssh-rsa
+      KexAlgorithms curve25519-sha256@libssh.org,diffie-hellman-group-exchange-sha256
+      Ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes192-ctr,aes128-ctr
+      MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-ripemd160-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-512,hmac-sha2-256,hmac-ripemd160,umac-128@openssh.com
+  '';
+  services.openssh.hostKeys = [
+    { type = "rsa"; bits = 4096; path = "/etc/ssh/ssh_host_rsa_key"; }
+    { type = "ed25519"; bits = 256; path = "/etc/ssh/ssh_host_ed25519_key"; }
+  ];
+  services.openssh.extraConfig = ''
+    KexAlgorithms curve25519-sha256@libssh.org,diffie-hellman-group-exchange-sha256
+    Ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes192-ctr,aes128-ctr
+    MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-ripemd160-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-512,hmac-sha2-256,hmac-ripemd160,umac-128@openssh.com
+  '';
+</pre>
 
-A `moduli` file is easy to generate with `ssh-keygen`, but the process requires lots of memory and takes well over on hour (on a fast machine), so we cannot do it as part of the boot process. We cannot do it as part of the build either, obviously. So, I guess the only thing we can do is offer our users an option to configure their own `moduli` file in NixOS.
+Also, as I said it will be good to do something with moduli file. For example allow to pass custom file.
+And "bits" configuration on keys should be optional, I think.
