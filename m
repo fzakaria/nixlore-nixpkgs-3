@@ -1,17 +1,17 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: liquid haskell can't find module
-Date: Fri, 22 May 2015 18:01:08 +0000
-Message-ID: <7945.c104730080@nixpkgs.nixlore.dev>
-In-Reply-To: <7945@nixpkgs.nixlore.dev>
-References: <7945@nixpkgs.nixlore.dev>
+Subject: Re: ghc-mod: "Unrecognized option --help, try --help"
+Date: Fri, 22 May 2015 18:07:36 +0000
+Message-ID: <7926.c104732757@nixpkgs.nixlore.dev>
+In-Reply-To: <7926@nixpkgs.nixlore.dev>
+References: <7926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7945#issuecomment-104730080
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7926#issuecomment-104732757
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti Why should I do that?
+Jup. Just updated my channels and you're right.
 
-As I said, I don't have anything in `~/.nix-profile` (except a `manifest.nix` symlink, for some reason), not even when I'm inside a `nix-shell`.
+I guess this can be closed now?
