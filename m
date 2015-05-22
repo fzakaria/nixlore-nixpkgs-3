@@ -1,15 +1,21 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fasd: remove pandoc dep (==haskell), update revision
-Date: Fri, 22 May 2015 20:10:24 +0000
-Message-ID: <7948.c104756926@nixpkgs.nixlore.dev>
-In-Reply-To: <7948@nixpkgs.nixlore.dev>
-References: <7948@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] WIP extend gitolite module to allow declarative configuration.
+Date: Fri, 22 May 2015 20:56:03 +0000
+Message-ID: <7949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7948#issuecomment-104756926
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7949
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why did you remove `pandoc`? Is it not required to build documentation?
+I wanted to configure gitolite without the gitolite-admin repo.
+Maybe this could break some old installations, but for me everything worked fine.
+The only attribute that got changed is commonHooks which didn't work anyway (files couldn't be created, hooks had names with hashes, which made it hard to reference them in scripts/other hooks/etc).
+
+feedback is appreciated.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7949
+base-commit: 9395a4c645530d17e21b76f46384954d2417a668
