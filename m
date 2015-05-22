@@ -1,8 +1,8 @@
 From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] chromium: Update versions
-Date: Fri, 22 May 2015 09:42:54 +0000
-Message-ID: <7402.closed.1432287774@nixpkgs.nixlore.dev>
+Date: Fri, 22 May 2015 09:53:02 +0000
+Message-ID: <7402.reopened.1432288382@nixpkgs.nixlore.dev>
 In-Reply-To: <7402@nixpkgs.nixlore.dev>
 References: <7402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
