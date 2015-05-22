@@ -1,15 +1,19 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "bosu" <bosu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: add config.services.openssh.moduliFile option so that users can replace the default file from OpenSSH
-Date: Fri, 22 May 2015 14:32:40 +0000
-Message-ID: <7941.c104674776@nixpkgs.nixlore.dev>
-In-Reply-To: <7941@nixpkgs.nixlore.dev>
-References: <7941@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Upgrade to selenium 2.45
+Date: Fri, 22 May 2015 15:03:50 +0000
+Message-ID: <7944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7941#issuecomment-104674776
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7944
+X-GitHub-Login: bosu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra, right, that's much nicer. I've pushed an updated version.
+Without the upgrade, firefox driver is unusable, due to:
+
+https://code.google.com/p/selenium/issues/detail?id=8399
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7944
+base-commit: f3b68ea7e08853a870ed8187a599e6f06ba2eef2
