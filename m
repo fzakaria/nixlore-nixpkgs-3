@@ -1,38 +1,32 @@
-From: "qknight" <qknight@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: postfix
-Date: Sat, 23 May 2015 10:31:34 +0000
-Message-ID: <7915.c104879747@nixpkgs.nixlore.dev>
-In-Reply-To: <7915@nixpkgs.nixlore.dev>
-References: <7915@nixpkgs.nixlore.dev>
+Subject: Haskell packages lose theire "overrideScope" attribute after a normal "override"
+Date: Sat, 23 May 2015 10:44:55 +0000
+Message-ID: <7953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7915#issuecomment-104879747
-X-GitHub-Login: qknight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7953
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# the problem is this:
+The following override works fine:
 
-the manuals always mention to use:
+```
+hsemail = super.hsemail.overrideScope (self: super: { parsec = super.parsec; });
+```
 
-<pre>
-smtp      inet  n       -       -       -       -       smtpd -o content_filter=spamfilter
-</pre>
+But if a "normal" override is added before the Haskell-specific-one
 
-along with:
+```
+hsemail = (super.hsemail.override {}).overrideScope (self: super: { parsec = super.parsec; });
+```
 
-<pre>
-spamfilter
-          unix  -       n       n       -       -       pipe
-   flags=Rq user=spamd argv=/usr/bin/spamfilter.sh -oi -f ${sender} ${recipient}
-</pre>
+..., then evaluation fails:
 
-**note:** this means that one has to alter main.cf as appending would not overwrite the configuration (i tried that already).
+> error: attribute ‘overrideScope’ missing, at "/home/simons/.nix-defexpr/pkgs/development/haskell-modules/configuration-common.nix":846:13
 
-see:
-https://wiki.apache.org/spamassassin/IntegratedSpamdInPostfix
+The reason is that the `overrideScope` attribute is added by our special `mkDerivation` function from Haskell NG, but `override` is a normal Nixpkgs mechanism that is unaware of this particular feature, i.e. the overridden version of the attribute returned by `override` no longer has `overrideScope`.
 
-# solution
-
-do you have a better idea how to do that? i wonder, don't you use spamassassin?
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/7953
