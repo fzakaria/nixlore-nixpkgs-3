@@ -1,40 +1,62 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] neovim: libmsgpack: Update 0.5.9 -> 1.1.0
-Date: Sat, 23 May 2015 18:17:31 +0000
-Message-ID: <7956.patch.2ea4aaf9f9df@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] neovim: Add libvterm fork from neovim project
+Date: Sat, 23 May 2015 18:17:32 +0000
+Message-ID: <7956.patch.57abf737f29e@nixpkgs.nixlore.dev>
 In-Reply-To: <7956@nixpkgs.nixlore.dev>
 References: <7956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7956/commits/2ea4aaf9f9dfefa5b5f19c7d9338f8ad7af759f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7956/commits/57abf737f29e24753d3d5451bbe296948d79d44f
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/neovim/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/applications/editors/neovim/default.nix | 28 ++++++++++++++++++--
+ 1 file changed, 26 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/neovim/default.nix b/pkgs/applications/editors/neovim/default.nix
-index 477f9bc85694..ea16f490d0ad 100644
+index ea16f490d0ad..c2116aa4157e 100644
 --- a/pkgs/applications/editors/neovim/default.nix
 +++ b/pkgs/applications/editors/neovim/default.nix
-@@ -14,13 +14,12 @@ stdenv.mkDerivation rec {
+@@ -1,6 +1,5 @@
+ { stdenv, fetchgit, fetchurl, unzip, callPackage, ncurses, gettext, pkgconfig,
+-cmake, pkgs, lpeg, lua, luajit, luaMessagePack, luabitop, libtermkey,
+-libvterm, unibilium }:
++cmake, pkgs, lpeg, lua, luajit, luaMessagePack, luabitop, libtool, perl }:
+ 
+ stdenv.mkDerivation rec {
+   name = "neovim-nightly";
+@@ -33,6 +32,31 @@ stdenv.mkDerivation rec {
+     };
    };
  
-   libmsgpack = stdenv.mkDerivation rec {
--    version = "0.5.9";
-+    version = "1.1.0";
-     name = "libmsgpack-${version}";
++  libvterm = stdenv.mkDerivation rec {
++    version = "latest";
++    name = "libvterm-${version}";
++
++    src = fetchgit {
++      url = "https://github.com/neovim/libvterm";
++      rev = "20ad1396c178c72873aeeb2870bd726f847acb70";
++      sha256 = "85314aafc3d599537e363b0b9ca1254fca45c943b29fb23548de919e25395044";
++    };
++
++    buildInputs = [ libtool perl ];
++
++    installPhase = ''
++      make install PREFIX=$out
++    '';
++
++    meta = with stdenv.lib; {
++      description = "neovim fork of libvterm";
++      homepage = https://github.com/neovim/libvterm;
++      maintainers = [ maintainers.matthiasbeyer ];
++      license = licenses.mit;
++      platforms = platforms.all;
++    };
++  };
++
+   enableParallelBuilding = true;
  
--    src = fetchgit {
--      rev = "ecf4b09acd29746829b6a02939db91dfdec635b4";
--      url = "https://github.com/msgpack/msgpack-c";
--      sha256 = "076ygqgxrc3vk2l20l8x2cgcv05py3am6mjjkknr418pf8yav2ww";
-+    src = fetchurl {
-+      url = "https://github.com/msgpack/msgpack-c/archive/cpp-${version}.tar.gz";
-+      sha256 = "0a73dmhk0jhwcip1wkvz50cyxsi3alzm6ak187xdai0zdxcck6cd";
-     };
- 
-     buildInputs = [ cmake ];
+   buildInputs = [
