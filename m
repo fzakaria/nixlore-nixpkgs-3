@@ -1,19 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add makeWrapperArgs argument to buildPythonPackage
-Date: Sat, 23 May 2015 19:58:11 +0000
-Message-ID: <7936.c104939852@nixpkgs.nixlore.dev>
-In-Reply-To: <7936@nixpkgs.nixlore.dev>
-References: <7936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [WIP] Add services file for taskwarrior server service
+Date: Sat, 23 May 2015 20:26:25 +0000
+Message-ID: <7771.c104942115@nixpkgs.nixlore.dev>
+In-Reply-To: <7771@nixpkgs.nixlore.dev>
+References: <7771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7936#issuecomment-104939852
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7771#issuecomment-104942115
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would be really nice to separate this work in two PRs:
+> No problem. I'll try to build it on my machine but it will take one or two days
 
-1) documentation and semantic variables, big :+1: 
-
-2) setEnvVar support -> I think we should just expose something like `pythonWrapperArgs = [ "--set MANPATH /"]` as a general solution to pass flags to the wrapper scripts.
+Would be nice. But why would that take so long? Or do you mean your build server or something like that?
