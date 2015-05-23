@@ -1,15 +1,38 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] updating bitcoin to 0.10.2
-Date: Sat, 23 May 2015 10:56:04 +0000
-Message-ID: <7951.merged.1432378564@nixpkgs.nixlore.dev>
-In-Reply-To: <7951@nixpkgs.nixlore.dev>
-References: <7951@nixpkgs.nixlore.dev>
+Subject: Re: postfix
+Date: Sat, 23 May 2015 10:57:02 +0000
+Message-ID: <7915.c104882091@nixpkgs.nixlore.dev>
+In-Reply-To: <7915@nixpkgs.nixlore.dev>
+References: <7915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7951
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7915#issuecomment-104882091
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 85e82df10317fb6492c2f429baa76e3235464a9a.
+I see ... yes, fixing that issue needs a modification of the existing config rather than appending to it. You are right.
+
+Personally, I use spamassasin via procmail:
+```
+environment.etc = [
+  {
+    target = "procmailrc";
+    source = pkgs.writeText "procmailrc" ''
+      # generated global procmail configuration -- do not edit
+
+      DEFAULT="/var/spool/mail/$LOGNAME"
+      DROPPRIVS="yes"
+
+      :0fw
+      * < 512000
+      | ${pkgs.spamassassin}/bin/spamc
+    '';
+  }
+];
+
+services.postfix.extraConfig = ''
+  mailbox_command = ${pkgs.procmail}/bin/procmail
+'';
+```
