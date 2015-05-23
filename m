@@ -1,51 +1,33 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] Update: neovim
-Date: Sat, 23 May 2015 18:17:29 +0000
-Message-ID: <7956.patch.83e34b07f845@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] neovim: update for latest nightly
+Date: Sat, 23 May 2015 18:17:30 +0000
+Message-ID: <7956.patch.57b84ad7e43d@nixpkgs.nixlore.dev>
 In-Reply-To: <7956@nixpkgs.nixlore.dev>
 References: <7956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7956/commits/83e34b07f84531b0c49e6899ba4e5325147f8e1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7956/commits/57b84ad7e43ddd21163ff8bd3556bfe3ad091190
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/neovim/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/applications/editors/neovim/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/neovim/default.nix b/pkgs/applications/editors/neovim/default.nix
-index 1c1c050b0000..76f918610dbe 100644
+index 76f918610dbe..477f9bc85694 100644
 --- a/pkgs/applications/editors/neovim/default.nix
 +++ b/pkgs/applications/editors/neovim/default.nix
-@@ -1,5 +1,6 @@
- { stdenv, fetchgit, fetchurl, unzip, callPackage, ncurses, gettext, pkgconfig,
--cmake, pkgs, lpeg, lua, luajit, luaMessagePack, luabitop }:
-+cmake, pkgs, lpeg, lua, luajit, luaMessagePack, luabitop, libtermkey,
-+libvterm, unibilium }:
- 
- stdenv.mkDerivation rec {
-   name = "neovim-nightly";
-@@ -8,8 +9,8 @@ stdenv.mkDerivation rec {
+@@ -9,8 +9,8 @@ stdenv.mkDerivation rec {
  
    src = fetchgit {
      url = "https://github.com/neovim/neovim";
--    rev = "68fcd8b696dae33897303c9f8265629a31afbf17";
--    sha256 = "0hxkcy641jpn4qka44gfvhmb6q3dkjx6lvn9748lcl2gx2d36w4i";
-+    rev = "8c27b0dd45731b1eb70edeafd9729b4d25b07f87";
-+    sha256 = "5df4ed304451cab35619c5b8c55fe165997f2a3f4aacb68706f77222daa8cd18";
+-    rev = "8c27b0dd45731b1eb70edeafd9729b4d25b07f87";
+-    sha256 = "5df4ed304451cab35619c5b8c55fe165997f2a3f4aacb68706f77222daa8cd18";
++    rev = "8ef5a61dd6bcaa24d26e450041bcba821fa3dbc7";
++    sha256 = "3bc707febe8bedc430b79a9c3d3717abc93d85ded33bcc32268e4f49f75635ff";
    };
  
    libmsgpack = stdenv.mkDerivation rec {
-@@ -46,6 +47,9 @@ stdenv.mkDerivation rec {
-     luaMessagePack
-     luabitop
-     libmsgpack
-+    libtermkey
-+    libvterm
-+    unibilium
-   ];
-   nativeBuildInputs = [ gettext ];
- 
