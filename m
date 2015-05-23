@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [WIP] Add services file for taskwarrior server service
-Date: Sat, 23 May 2015 17:35:10 +0000
-Message-ID: <7771.c104928858@nixpkgs.nixlore.dev>
-In-Reply-To: <7771@nixpkgs.nixlore.dev>
-References: <7771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotNET packages
+Date: Sat, 23 May 2015 18:08:23 +0000
+Message-ID: <7955.c104933440@nixpkgs.nixlore.dev>
+In-Reply-To: <7955@nixpkgs.nixlore.dev>
+References: <7955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7771#issuecomment-104928858
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7955#issuecomment-104933440
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can _someone_ please test-build this? I fail hardly, I cannot rebase onto lastest channel-unstable because my system does not build with it, I cannot rebase on an older version because I'd need to change my whole systems configuration for it... waaaah!
+:+1: exciting, thanks!
