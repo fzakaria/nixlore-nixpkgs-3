@@ -1,15 +1,15 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "spwhitt" <spwhitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Proposed plan to package the dotNET ecosystem in Nix [Discussion]
-Date: Fri, 22 May 2015 23:28:31 +0000
-Message-ID: <7938.c104801013@nixpkgs.nixlore.dev>
-In-Reply-To: <7938@nixpkgs.nixlore.dev>
-References: <7938@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gtk3: fix on Darwin
+Date: Sat, 23 May 2015 00:12:36 +0000
+Message-ID: <7950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7938#issuecomment-104801013
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7950
+X-GitHub-Login: spwhitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@codyopel, funny I touched this package twice and didn't notice that llvm was enabled by default.  Agree that's probably not a good idea.  Can we get AOT compiling without LLVM though?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7950
+base-commit: 1dc671956b97e0c2e0b6df01cb542c26490bf8a7
