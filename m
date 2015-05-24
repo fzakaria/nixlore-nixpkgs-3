@@ -1,15 +1,22 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "mdorman" <mdorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix midori; was building but not working.
-Date: Sun, 24 May 2015 20:26:30 +0000
-Message-ID: <7975.merged.1432499190@nixpkgs.nixlore.dev>
-In-Reply-To: <7975@nixpkgs.nixlore.dev>
-References: <7975@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Fix SHA for pasystray.
+Date: Sun, 24 May 2015 20:45:59 +0000
+Message-ID: <7976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7975
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7976
+X-GitHub-Login: mdorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-14.12 as 92c52c3297d8dfaa43bd21f7044b7e7783f7b2b5.
+I presume there's something about how github creates the .zip files such
+that they can change SHA.
+
+Please note: this is a very outdated version of pasystray---I don't know
+if that's intentional, but perhaps a better strategy would be to update
+it wholesale.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7976
+base-commit: f42d2503d797af88054fb3ebed66307092fdcc59
