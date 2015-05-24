@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python.gevent broken since upgrading to Python 2.7.9
-Date: Sat, 23 May 2015 12:36:47 +0000
-Message-ID: <5782.c104888863@nixpkgs.nixlore.dev>
-In-Reply-To: <5782@nixpkgs.nixlore.dev>
-References: <5782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-ng: hoogleLocal support
+Date: Sun, 24 May 2015 13:56:10 +0000
+Message-ID: <5908.c105019498@nixpkgs.nixlore.dev>
+In-Reply-To: <5908@nixpkgs.nixlore.dev>
+References: <5908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5782#issuecomment-104888863
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5908#issuecomment-105019498
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-42d9fe8b09768b59ac55c2a3aaeea1174eaa393a upgrades gevent, @ocharles could you test again? I'd love to be able to reproduce this, then I can go fix boto if it's still a problem :)
+Ping?
