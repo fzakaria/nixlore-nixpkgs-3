@@ -1,15 +1,27 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xbomb: add version 2.2b
-Date: Sun, 24 May 2015 18:22:56 +0000
-Message-ID: <7972.merged.1432491776@nixpkgs.nixlore.dev>
-In-Reply-To: <7972@nixpkgs.nixlore.dev>
-References: <7972@nixpkgs.nixlore.dev>
+Subject: system.copySystemConfiguration = true; is broken
+Date: Sun, 24 May 2015 18:31:18 +0000
+Message-ID: <7974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7972
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7974
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 72550060dca43f923d0a0cb3fc16c944d71eeb65.
+when I have it in my config, I get:
+
+building Nix...
+building the system configuration...
+these derivations will be built:
+  /nix/store/mjbzg37h0bbmx3q1frvpi8zs9yqdd0cm-nixos-15.06.git.5b27d9bM.drv
+building path(s) ‘/nix/store/nszq7y1qshvlys6nsb8z2cf0kmpkwdid-nixos-15.06.git.5b27d9bM’
+cp: cannot stat '/etc/nixos/configuration.nix': No such file or directory
+builder for ‘/nix/store/mjbzg37h0bbmx3q1frvpi8zs9yqdd0cm-nixos-15.06.git.5b27d9bM.drv’ failed with exit code 1
+error: build of ‘/nix/store/mjbzg37h0bbmx3q1frvpi8zs9yqdd0cm-nixos-15.06.git.5b27d9bM.drv’ failed
+
+same happens on 14.12.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/7974
