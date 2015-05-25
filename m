@@ -1,17 +1,21 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Login fails with lightdm
-Date: Mon, 25 May 2015 10:59:14 +0000
-Message-ID: <7902.c105205833@nixpkgs.nixlore.dev>
-In-Reply-To: <7902@nixpkgs.nixlore.dev>
-References: <7902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchurl: allow adding meta info; fetchFrom*: add meta.homepage
+Date: Mon, 25 May 2015 11:21:39 +0000
+Message-ID: <7973.c105213473@nixpkgs.nixlore.dev>
+In-Reply-To: <7973@nixpkgs.nixlore.dev>
+References: <7973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7902#issuecomment-105205833
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7973#issuecomment-105213473
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, I think it must be some weird bug. Because I'm now able to login with lightdm 1.15.0. I was debugging which env variables the daemon passed to the child, seemed alright. Then suddenly I wasn't able to reproduce this probem anymore :(
+Did you read the commit message?
 
-Let's wait for lightdm 1.15 to hit the new unstable release, and I'l try to reproduce again.
+1) This costs nothing.
+2) Allows adding homepages in mass. I have a WIP branch
+https://github.com/NixOS/nixpkgs/compare/master...oxij:emacs-packages-cleanup
+that does this to all the emacs packages.
+3) All that assumes we want packages to have nice metas.
