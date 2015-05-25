@@ -1,15 +1,19 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Export & Compare NixOS configurations.
-Date: Mon, 25 May 2015 05:01:29 +0000
-Message-ID: <7092.c105126434@nixpkgs.nixlore.dev>
-In-Reply-To: <7092@nixpkgs.nixlore.dev>
-References: <7092@nixpkgs.nixlore.dev>
+Subject: Re: RFC: Harden(ed) NixOS
+Date: Mon, 25 May 2015 16:01:21 +0000
+Message-ID: <7220.c105256921@nixpkgs.nixlore.dev>
+In-Reply-To: <7220@nixpkgs.nixlore.dev>
+References: <7220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7092#issuecomment-105126434
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7220#issuecomment-105256921
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like the feature reported as broken in https://github.com/NixOS/nixpkgs/issues/7974 actually gets us one step closer to the goal of this ticket.
+I have pushed a preliminary branch with some work I did a few weeks ago - `nixos/hardened` - but it still needs work, but it's a start, and mostly touches the NixOS-specific stuff before touching stdenv etc.
+
+There are some obviously wrong commits in here, looking back on it, so I'll review them.
+
+If anyone wants, they're free to make PRs to this branch - just tag the pr with `security` and mark me as the owner to merge it.
