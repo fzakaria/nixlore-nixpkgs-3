@@ -1,31 +1,47 @@
-From: "Igor Pashev" <pashev.igor@gmail.com>
+From: "wavewave" <wavewave@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Pillow requires lcms2 with python2.7 too
-Date: Mon, 25 May 2015 19:16:00 +0000
-Message-ID: <7992.patch.d88f704516a4@nixpkgs.nixlore.dev>
-In-Reply-To: <7992@nixpkgs.nixlore.dev>
-References: <7992@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] nixos-container: support user-defined extra binds
+Date: Mon, 25 May 2015 19:35:12 +0000
+Message-ID: <7993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7992/commits/d88f704516a4759c9af2502a93f237076bb9fc6a
-X-GitHub-Login: ip1981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7993
+X-GitHub-Login: wavewave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+in this pull request, I implemented a new feature of declarative nixos-container, user-defined extra binding directories, in addition to `/nix/store`, `/nix/var`...  
+This function enables data communication between host and containers, and the host effectively works as nfs server and containers works as nfs clients. It is quite useful for developing multiple server deployment on a single machine.
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 47ec86b41ad6..b9a1eaf32ed9 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8477,7 +8477,7 @@ let
- 
-     buildInputs = with self; [
-       pkgs.freetype pkgs.libjpeg pkgs.zlib pkgs.libtiff pkgs.libwebp pkgs.tcl ]
--      ++ optionals (isPy26 || isPy33 || isPyPy) [ pkgs.lcms2 ]
-+      ++ optionals (isPy26 || isPy27 || isPy33 || isPyPy) [ pkgs.lcms2 ]
-       ++ optionals (isPyPy) [ pkgs.tk pkgs.xlibs.libX11 ];
- 
-     # NOTE: we use LCMS_ROOT as WEBP root since there is not other setting for webp.
+A directory in the host can be bound to a directory in the container as specified in the `extraBinds` attribute, whose value is a list of binding specifications. Each binding specification has `host`, `container` and `isReadOnly` attributes. `host` is the host directory, `container` is the directory mounted in the container and `isReadOnly` is a boolean attribute specifying whether the directory in the container will be read-only or not. 
+
+The following is some example container setup in `/etc/nixos/configuration.nix`
+
+```
+containers.foo = 
+    { privateNetwork = true;
+      hostAddress = "192.168.100.10";
+      localAddress = "192.168.100.11";
+      autoStart = true;
+      extraBinds = [ { host="/home/wavewave/www";
+                       container="/webroot";
+                       isReadOnly = true; }
+                     { host="/home/wavewave/temp";
+                       container="/home/wavewave/temp";
+                       isReadOnly = false; }
+                   ];
+      config =
+        {config, pkgs, ...}:
+        { networking.firewall.enable = false;
+          services.openssh.enable = true;     
+          services.lighttpd = {
+            enable = true;
+            document-root = "/webroot";
+          };      
+        };
+    };
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7993
+base-commit: e8ebf051a9ecd812df563fd45bdf607e882da814
