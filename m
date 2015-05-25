@@ -1,39 +1,25 @@
-From: "fro_ozen" <fro_ozen@gmx.de>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Update alock to version 20150418
-Date: Mon, 25 May 2015 21:54:39 +0000
-Message-ID: <7994.patch.a6531b084e14@nixpkgs.nixlore.dev>
-In-Reply-To: <7994@nixpkgs.nixlore.dev>
-References: <7994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP: Emacs Packages
+Date: Mon, 25 May 2015 22:03:29 +0000
+Message-ID: <7986.c105325080@nixpkgs.nixlore.dev>
+In-Reply-To: <7986@nixpkgs.nixlore.dev>
+References: <7986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7994/commits/a6531b084e141f12c345cff65fb0fd9afd42baa2
-X-GitHub-Login: froozen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7986#issuecomment-105325080
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/screensavers/alock/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Hope this is not yet another case of silent package update.
 
-diff --git a/pkgs/misc/screensavers/alock/default.nix b/pkgs/misc/screensavers/alock/default.nix
-index c2405c9c380f..9083a90f6f51 100644
---- a/pkgs/misc/screensavers/alock/default.nix
-+++ b/pkgs/misc/screensavers/alock/default.nix
-@@ -2,13 +2,13 @@
- , libX11, pam, libgcrypt, libXrender, imlib2 }:
- 
- stdenv.mkDerivation rec {
--  date = "20141209";
-+  date = "20150418";
-   name = "alock-${date}";
- 
-   src = fetchgit {
-     url = https://github.com/Arkq/alock;
--    rev = "5ab7e6014faa1659c2d55bf9734bfa3ce7137443";
--    sha256 = "07wf3vxh54ncxslp3zf8m7szpqbissxf8q9rs5zgvg333zdqd49s";
-+    rev = "69b547602d965733d415f877eb59d05966bd158d";
-+    sha256 = "c1f00bf90c966b2b76e00061cc4b54a3c0bc6547e788731ab694b43f55a216ab";
-   };
- 
-   preConfigure = "autoreconf -fvi";
+No, this is yet another problem with the HTTP client library I'm using. The lesson is, "shell out to curl". :)
+
+> The + prevents with pkgs.emacsPackages; [ ido-completing-read+ ]. with pkgs.emacsPackages; [ "ido-completing-read+" ] doesn't work either. No fault in the PR, but maybe a mangled name could be additionally provided, for convenience.
+
+I already mangle package names with `@` in them (`@` -> `at`). I forgot some of the package names have `+`; I'll just add the same sort of mangling rule.
+
+> I'm using a couple of marmalade packages. Probably not within the scope of this PR, but mentioning for completeness
+
+Unfortunately, I can't track Marmalade. In order to have reproducible builds, I need the package repository to either keep old versions or point to the upstream source. ELPA does the former and MELPA does the latter. Marmalade does neither; packagers just upload tarballs ad-hoc, so there will never be a way for me to package Marmalade. (At least, not without falling prey to the silent update problem again.) This PR doesn't interfere with installing Marmalade packages through Emacs as usual, though. I also kept all the packages from Nixpkgs that weren't in MELPA, but in the long-term I think we should pressure maintainers to get their packages on MELPA (lower maintenance cost for us).
