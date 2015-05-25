@@ -1,47 +1,76 @@
-From: "wavewave" <wavewave@users.noreply.github.com>
+From: "Ian-Woo Kim" <ianwookim@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] nixos-container: support user-defined extra binds
-Date: Mon, 25 May 2015 19:35:12 +0000
-Message-ID: <7993@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] extraBindsRO/extraBindsRW
+Date: Mon, 25 May 2015 19:35:13 +0000
+Message-ID: <7993.patch.cac38c8664fd@nixpkgs.nixlore.dev>
+In-Reply-To: <7993@nixpkgs.nixlore.dev>
+References: <7993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7993/commits/cac38c8664fd60f4076061c16a44355e103d9d29
 X-GitHub-Login: wavewave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-in this pull request, I implemented a new feature of declarative nixos-container, user-defined extra binding directories, in addition to `/nix/store`, `/nix/var`...  
-This function enables data communication between host and containers, and the host effectively works as nfs server and containers works as nfs clients. It is quite useful for developing multiple server deployment on a single machine.
-
-A directory in the host can be bound to a directory in the container as specified in the `extraBinds` attribute, whose value is a list of binding specifications. Each binding specification has `host`, `container` and `isReadOnly` attributes. `host` is the host directory, `container` is the directory mounted in the container and `isReadOnly` is a boolean attribute specifying whether the directory in the container will be read-only or not. 
-
-The following is some example container setup in `/etc/nixos/configuration.nix`
-
-```
-containers.foo = 
-    { privateNetwork = true;
-      hostAddress = "192.168.100.10";
-      localAddress = "192.168.100.11";
-      autoStart = true;
-      extraBinds = [ { host="/home/wavewave/www";
-                       container="/webroot";
-                       isReadOnly = true; }
-                     { host="/home/wavewave/temp";
-                       container="/home/wavewave/temp";
-                       isReadOnly = false; }
-                   ];
-      config =
-        {config, pkgs, ...}:
-        { networking.firewall.enable = false;
-          services.openssh.enable = true;     
-          services.lighttpd = {
-            enable = true;
-            document-root = "/webroot";
-          };      
-        };
-    };
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/7993
-base-commit: e8ebf051a9ecd812df563fd45bdf607e882da814
+ nixos/modules/virtualisation/containers.nix | 27 +++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+
+diff --git a/nixos/modules/virtualisation/containers.nix b/nixos/modules/virtualisation/containers.nix
+index da39dda85353..512b4ee15ec6 100644
+--- a/nixos/modules/virtualisation/containers.nix
++++ b/nixos/modules/virtualisation/containers.nix
+@@ -127,6 +127,27 @@ in
+                 Wether the container is automatically started at boot-time.
+               '';
+             };
++
++            extraBindsRO = mkOption {
++              type = types.listOf types.str;
++	      default = [];
++	      example = [ "/home/alice" ];
++              description =
++	        ''
++                  An extra list of directories that is bound to the container with read-only permission. 
++                '';
++            };
++
++            extraBindsRW = mkOption {
++              type = types.listOf types.str;
++	      default = [];
++	      example = [ "/home/alice" ];
++              description =
++	        ''
++                  An extra list of directories that is bound to the container with read-only permission. 
++                '';
++            };
++
+           };
+ 
+           config = mkMerge
+@@ -230,12 +251,15 @@ in
+               fi
+             ''}
+ 
++
++
+             # Run systemd-nspawn without startup notification (we'll
+             # wait for the container systemd to signal readiness).
+             EXIT_ON_REBOOT=1 NOTIFY_SOCKET= \
+             exec ${config.systemd.package}/bin/systemd-nspawn \
+               --keep-unit \
+               -M "$INSTANCE" -D "$root" $extraFlags \
++	      $EXTRABINDS \
+               --bind-ro=/nix/store \
+               --bind-ro=/nix/var/nix/db \
+               --bind-ro=/nix/var/nix/daemon-socket \
+@@ -334,6 +358,9 @@ in
+            ${optionalString cfg.autoStart ''
+              AUTO_START=1
+            ''}
++
++           EXTRABINDS="${concatMapStrings (d: " --bind-ro=${d}") cfg.extraBindsRO + concatMapStrings (d: " --bind=${d}") cfg.extraBindsRW}"
++
+           '';
+       }) config.containers;
+ 
