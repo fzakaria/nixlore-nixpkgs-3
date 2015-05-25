@@ -1,15 +1,43 @@
-From: "ericbmerritt" <ericbmerritt@users.noreply.github.com>
+From: "ip1981" <ip1981@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/40] Ocaml enhancements
-Date: Mon, 25 May 2015 18:46:02 +0000
-Message-ID: <7823.c105287430@nixpkgs.nixlore.dev>
-In-Reply-To: <7823@nixpkgs.nixlore.dev>
-References: <7823@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Added mwlib services
+Date: Mon, 25 May 2015 19:15:58 +0000
+Message-ID: <7992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7823#issuecomment-105287430
-X-GitHub-Login: ericbmerritt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7992
+X-GitHub-Login: ip1981
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl fixed and tested this time. Sorry about that.
+Simple local usage:
+
+```
+mwlib = {
+  nserve = {
+    enable = true;
+  };
+
+  qserve = {
+    enable = true;
+  };
+};
+```
+
+For MediaWiki:
+
+```
+  $wgCollectionMWServeURL = 'http://localhost:8899';
+  $wgCollectionFormats = array(
+    'rl' => 'PDF',
+    'odf' => 'ODT',
+  );
+
+  $wgCollectionPortletFormats = array (
+    'odf', 'rl'
+  );
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7992
+base-commit: fb49eaa55335f575c394150cc624b2504cff7011
