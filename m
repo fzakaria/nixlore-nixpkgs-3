@@ -1,15 +1,15 @@
-From: "wkennington" <wkennington@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mkdir $out in development/go-modules/generic/default.nix fails because already there
-Date: Mon, 25 May 2015 01:31:07 +0000
-Message-ID: <7980.c105084373@nixpkgs.nixlore.dev>
-In-Reply-To: <7980@nixpkgs.nixlore.dev>
-References: <7980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotNET packages
+Date: Mon, 25 May 2015 02:07:20 +0000
+Message-ID: <7955.c105091987@nixpkgs.nixlore.dev>
+In-Reply-To: <7955@nixpkgs.nixlore.dev>
+References: <7955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7980#issuecomment-105084373
-X-GitHub-Login: wkennington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7955#issuecomment-105091987
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Where is this the case in the current buildGoPackage as of HEAD?
+@lethalman -- starting to look like something, let me know what you think.
