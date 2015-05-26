@@ -1,17 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP: Emacs Packages
-Date: Tue, 26 May 2015 13:10:12 +0000
-Message-ID: <7986.c105520568@nixpkgs.nixlore.dev>
-In-Reply-To: <7986@nixpkgs.nixlore.dev>
-References: <7986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos-container: support user-defined extra binds
+Date: Tue, 26 May 2015 13:11:40 +0000
+Message-ID: <7993.c105520845@nixpkgs.nixlore.dev>
+In-Reply-To: <7993@nixpkgs.nixlore.dev>
+References: <7993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7986#issuecomment-105520568
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7993#issuecomment-105520845
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hmm. I still think it kinda is, if one applies overrides before instantiating callPackage.
-
-I think we're talking about different things. You're talking about overriding one package in the collection so the other packages in the collection see the overridden version. I'm talking about overriding one package in an isolated way--for example, upgrading one of its dependencies without upgrading that dependency for the in the rest of the collection. The most important feature is the ability to override `mkDerivation`; that lets us inject arbitrary modifications into the generated packages: patches, extra phase hooks, etc.
+@wavewave why current code needs to be changed? Instead of having that lengthy bindMounts option, just pass flags directly. Like you are doing with bindMounts, except without a special format.
