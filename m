@@ -1,15 +1,15 @@
-From: "np" <np@users.noreply.github.com>
+From: "bluescreen303" <bluescreen303@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update docker-py to 1.2.2
-Date: Tue, 26 May 2015 12:48:37 +0000
-Message-ID: <6908.c105513433@nixpkgs.nixlore.dev>
-In-Reply-To: <6908@nixpkgs.nixlore.dev>
-References: <6908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [new] sqldeveloper derivation
+Date: Tue, 26 May 2015 14:07:54 +0000
+Message-ID: <6777.c105536529@nixpkgs.nixlore.dev>
+In-Reply-To: <6777@nixpkgs.nixlore.dev>
+References: <6777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6908#issuecomment-105513433
-X-GitHub-Login: np
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6777#issuecomment-105536529
+X-GitHub-Login: bluescreen303
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at the requirements file for docker-py https://github.com/docker/docker-py/blob/master/requirements.txt makes explicit requirements for these versions.
+@ardumont it seems version 4.1 is out. Luckily the oracle site still has a "previous release" link to the version you packaged, but that will go with the next release. Would be great if you could do an update :)
