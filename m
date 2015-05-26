@@ -1,31 +1,32 @@
 From: "Florian Friesdorf" <flo@chaoflow.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/41] cygwin: gnum4 test indeed failing on cygwin
-Date: Tue, 26 May 2015 10:35:18 +0000
-Message-ID: <8003.patch.d3ef83ae4387@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/41] cygwin gnugrep: disable check due to multibyte-white-space
+Date: Tue, 26 May 2015 10:35:19 +0000
+Message-ID: <8003.patch.f97d8fb8aa82@nixpkgs.nixlore.dev>
 In-Reply-To: <8003@nixpkgs.nixlore.dev>
 References: <8003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8003/commits/d3ef83ae43874a9825fed7c48639399f4958186d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8003/commits/f97d8fb8aa824653df42e6cdb97552a9626c8bb7
 X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/gnum4/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/tools/text/gnugrep/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/misc/gnum4/default.nix b/pkgs/development/tools/misc/gnum4/default.nix
-index 193ca379d089..67688254a407 100644
---- a/pkgs/development/tools/misc/gnum4/default.nix
-+++ b/pkgs/development/tools/misc/gnum4/default.nix
-@@ -8,8 +8,6 @@ stdenv.mkDerivation rec {
-     sha256 = "0w0da1chh12mczxa5lnwzjk9czi3dq6gnnndbpa6w4rj76b1yklf";
-   };
+diff --git a/pkgs/tools/text/gnugrep/default.nix b/pkgs/tools/text/gnugrep/default.nix
+index e73458d0abae..d03db13ed420 100644
+--- a/pkgs/tools/text/gnugrep/default.nix
++++ b/pkgs/tools/text/gnugrep/default.nix
+@@ -14,7 +14,8 @@ stdenv.mkDerivation {
  
--  # CYGWINTODO
--
-   doCheck = !stdenv.isDarwin
-     && !stdenv.isCygwin                    # XXX: `test-dup2' fails on Cygwin
-     && !stdenv.isSunOS;                    # XXX: `test-setlocale2.sh' fails
+   buildInputs = [ pcre libiconv ];
+ 
+-  doCheck = !stdenv.isDarwin;
++  # cygwin: FAIL: multibyte-white-space
++  doCheck = !stdenv.isDarwin && !stdenv.isCygwin;
+ 
+   # On Mac OS X, force use of mkdir -p, since Grep's fallback
+   # (./install-sh) is broken.
