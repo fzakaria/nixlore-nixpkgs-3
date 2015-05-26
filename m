@@ -1,15 +1,17 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "asppsa" <asppsa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GPG_AGENT_INFO and SSH_AUTH_SOCK are not set globally with gnome 3.16 keyring
-Date: Tue, 26 May 2015 08:07:56 +0000
-Message-ID: <7891.c105436049@nixpkgs.nixlore.dev>
-In-Reply-To: <7891@nixpkgs.nixlore.dev>
-References: <7891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fairly complete set of packages for Pure
+Date: Tue, 26 May 2015 08:11:26 +0000
+Message-ID: <8002.c105436681@nixpkgs.nixlore.dev>
+In-Reply-To: <8002@nixpkgs.nixlore.dev>
+References: <8002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7891#issuecomment-105436049
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8002#issuecomment-105436681
+X-GitHub-Login: asppsa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bendlas if I knew how gnome-keyring worked :D As you see from the comments above, I don't have this problem, thought I have a similar system configuration to @DamienCassou
+Because of the lack of packages, I don't think there is a big user-base at the moment.  I do know however that [Karn Kallio](mailto:tierpluspluslists@skami.org) fixed the LLVM dependency back in March (see [here](http://lists.science.uu.nl/pipermail/nix-dev/2015-March/016685.html)), but I guess that he/she doesn't use github.
+
+I can post to the mailing list if you think its appropriate.
