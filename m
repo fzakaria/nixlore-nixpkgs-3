@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RFC: Harden(ed) NixOS
-Date: Mon, 25 May 2015 20:15:33 +0000
-Message-ID: <7220.c105305360@nixpkgs.nixlore.dev>
-In-Reply-To: <7220@nixpkgs.nixlore.dev>
-References: <7220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iniparser: fix Darwin by building static lib
+Date: Tue, 26 May 2015 10:08:47 +0000
+Message-ID: <7246.merged.1432634927@nixpkgs.nixlore.dev>
+In-Reply-To: <7246@nixpkgs.nixlore.dev>
+References: <7246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7220#issuecomment-105305360
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7246
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thoughtpolice looks good to me. I hope to test this later and provide some actually useful feedback if I can.
+Merged into master as cdb14ddafe1940459551203699e93270e1b32168.
