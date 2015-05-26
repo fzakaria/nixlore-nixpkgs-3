@@ -1,15 +1,15 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fairly complete set of packages for Pure
-Date: Tue, 26 May 2015 08:02:37 +0000
-Message-ID: <8002.c105434319@nixpkgs.nixlore.dev>
-In-Reply-To: <8002@nixpkgs.nixlore.dev>
-References: <8002@nixpkgs.nixlore.dev>
+Subject: Re: GPG_AGENT_INFO and SSH_AUTH_SOCK are not set globally with gnome 3.16 keyring
+Date: Tue, 26 May 2015 08:07:56 +0000
+Message-ID: <7891.c105436049@nixpkgs.nixlore.dev>
+In-Reply-To: <7891@nixpkgs.nixlore.dev>
+References: <7891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8002#issuecomment-105434319
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7891#issuecomment-105436049
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you know of any other pure users here? In general the commit looks good to me and I'd be inclined to just merge it if you're the main user of them.
+@bendlas if I knew how gnome-keyring worked :D As you see from the comments above, I don't have this problem, thought I have a similar system configuration to @DamienCassou
