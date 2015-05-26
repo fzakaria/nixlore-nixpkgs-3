@@ -1,8 +1,8 @@
 From: "bluescreen303" <bluescreen303@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Update: Latest sqldeveloper stable
-Date: Tue, 26 May 2015 18:07:23 +0000
-Message-ID: <8010.closed.1432663643@nixpkgs.nixlore.dev>
+Date: Tue, 26 May 2015 18:07:31 +0000
+Message-ID: <8010.reopened.1432663651@nixpkgs.nixlore.dev>
 In-Reply-To: <8010@nixpkgs.nixlore.dev>
 References: <8010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
