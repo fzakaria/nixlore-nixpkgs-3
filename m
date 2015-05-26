@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos-container: support user-defined extra binds
-Date: Tue, 26 May 2015 13:11:40 +0000
-Message-ID: <7993.c105520845@nixpkgs.nixlore.dev>
-In-Reply-To: <7993@nixpkgs.nixlore.dev>
-References: <7993@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update offlineimap 6.5.6 -> 6.5.7
+Date: Tue, 26 May 2015 13:14:45 +0000
+Message-ID: <8006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7993#issuecomment-105520845
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8006
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wavewave why current code needs to be changed? Instead of having that lengthy bindMounts option, just pass flags directly. Like you are doing with bindMounts, except without a special format.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8006
+base-commit: a6724ddd5663b154f4249e1720d495b990560ad7
