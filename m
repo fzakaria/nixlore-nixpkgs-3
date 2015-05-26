@@ -1,72 +1,75 @@
 From: "Allen Nelson" <anelson@narrativescience.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] changed numpy to version 1.9.2, using openblas
-Date: Tue, 26 May 2015 00:42:50 +0000
-Message-ID: <7996.patch.c5caf62f2951@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] put test script in
+Date: Tue, 26 May 2015 00:42:51 +0000
+Message-ID: <7996.patch.1bf801ff2bc4@nixpkgs.nixlore.dev>
 In-Reply-To: <7996@nixpkgs.nixlore.dev>
 References: <7996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7996/commits/c5caf62f2951181906ed32f711442053aaf009eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7996/commits/1bf801ff2bc4cc79214af73a943799949500812c
 X-GitHub-Login: adnelson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-using openblas for numpy and scipy
 ---
- pkgs/top-level/python-packages.nix | 22 ++++++++++++++++++----
- 1 file changed, 18 insertions(+), 4 deletions(-)
+ pkgs/top-level/python-packages.nix | 39 ++++++++++++++++++++----------
+ 1 file changed, 26 insertions(+), 13 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d4c7f8894b18..c511d85e9261 100644
+index c511d85e9261..2e239e62a66a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7818,6 +7818,13 @@ let
+@@ -7818,26 +7818,39 @@ let
      preConfigure = ''
        sed -i 's/-faltivec//' numpy/distutils/system_info.py
        sed -i '0,/from numpy.distutils.core/s//import setuptools;from numpy.distutils.core/' setup.py
-+      # Create a site.cfg with openblas info
-+      cat << EOF > site.cfg
-+      [openblas]
-+      libraries = openblas
-+      library_dirs = ${pkgs.openblas}/lib
-+      include_dirs = ${pkgs.openblas}/include
-+      EOF
+-      # Create a site.cfg with openblas info
+-      cat << EOF > site.cfg
+-      [openblas]
+-      libraries = openblas
+-      library_dirs = ${pkgs.openblas}/lib
+-      include_dirs = ${pkgs.openblas}/include
+-      EOF
      '';
  
-     preBuild = ''
-@@ -9160,12 +9167,12 @@ let
-     version = "1.5.3";
-     # FAIL:test_generate_entry and test_time
-     # both tests fail due to time issue that doesn't seem to matter in practice
--    doCheck = false; 
-+    doCheck = false;
-     src = pkgs.fetchurl {
-       url = "https://github.com/pyblosxom/pyblosxom/archive/v${version}.tar.gz";
-       sha256 = "0de9a7418f4e6d1c45acecf1e77f61c8f96f036ce034493ac67124626fd0d885";
-     };
--  
++    checkPhase = ''
++      runHook preCheck
 +
-     propagatedBuildInputs = with self; [ pygments markdown ];
++      _python=${python}/bin/${python.executable}
++      test_dir=$(mktemp -d /tmp/numpy-test-XXX)
++      install_root=$(mktemp -d /tmp/numpy-test-install-XXX)
++      install_dir="$install_root/lib/${python.libPrefix}/site-packages"
++      mkdir -p $install_dir
++      export PYTHONPATH="$install_dir:$PYTHONPATH"
++
++      $_python setup.py install \
++        --install-lib=$install_dir \
++        --old-and-unmanageable \
++        --prefix="$install_root"
++
++      pushd $test_dir
++      $_python -c 'import numpy; numpy.test("full", verbose=10)'
++      popd
++      rm -r $test_dir
++      rm -r $install_dir
++      runHook postCheck
++  '';
++
+     preBuild = ''
+-      export BLAS=${pkgs.openblas} LAPACK=${pkgs.openblas}
++      export BLAS=${pkgs.atlas} LAPACK=${pkgs.atlas}
+     '';
+ 
+     setupPyBuildFlags = ["--fcompiler='gnu95'"];
+ 
+-    # error: invalid command 'test'
+-    doCheck = false;
+-
+-    buildInputs = with self; [ pkgs.gfortran ];
+-    propagatedBuildInputs = with self; [  pkgs.openblas ];
++    buildInputs = with self; [ pkgs.gfortran nose ];
++    propagatedBuildInputs = with self; [  pkgs.atlas ];
  
      meta = {
-@@ -11193,10 +11200,17 @@ let
-     buildInputs = [ pkgs.gfortran ];
-     propagatedBuildInputs = with self; [ numpy ];
- 
--    # TODO: add ATLAS=${pkgs.atlas}
-+    # Note: BLAS and LAPACK environment variables are set from numpy builder.
-+    # Also note that pkgs.openblas is a dependency of numpy.
-     preConfigure = ''
--      export BLAS=${pkgs.blas} LAPACK=${pkgs.liblapack}
-       sed -i '0,/from numpy.distutils.core/s//import setuptools;from numpy.distutils.core/' setup.py
-+      # Create a site.cfg with openblas info
-+      cat << EOF > site.cfg
-+      [openblas]
-+      libraries = openblas
-+      library_dirs = ${pkgs.openblas}/lib
-+      include_dirs = ${pkgs.openblas}/include
-+      EOF
-     '';
- 
-     setupPyBuildFlags = [ "--fcompiler='gnu95'" ];
+       description = "Scientific tools for Python";
