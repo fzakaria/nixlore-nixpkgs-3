@@ -1,15 +1,26 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Login fails with lightdm
-Date: Tue, 26 May 2015 20:45:54 +0000
-Message-ID: <7902.c105659712@nixpkgs.nixlore.dev>
-In-Reply-To: <7902@nixpkgs.nixlore.dev>
-References: <7902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix #7272 - re-Add modulesPath and add error context on module arguments evaluation.
+Date: Tue, 26 May 2015 21:30:39 +0000
+Message-ID: <7835.c105670492@nixpkgs.nixlore.dev>
+In-Reply-To: <7835@nixpkgs.nixlore.dev>
+References: <7835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7902#issuecomment-105659712
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7835#issuecomment-105670492
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anyway I've read through the code, it's not a PAM problem or regression. I've reproduced this once with 1.15 and then when I started debugging I couldn't reproduce it anymore :(
+Hm, `importArgs` seems pretty ugly to me. I mean, it requires the user to duplicate a function argument that Nix already knows about:
+
+```
+{ config, hydraPath, ... }:
+{
+  importArgs = [ "hydraPath" ];
+}
+```
+
+Here `hydraPath` already appears in the function header, so it _should_ be unnecessary to repeat it.
+
+BTW, why do we need `modulesPath` back?
