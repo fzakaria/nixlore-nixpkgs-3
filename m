@@ -1,17 +1,23 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP: Emacs Packages
-Date: Tue, 26 May 2015 02:41:11 +0000
-Message-ID: <7986.c105367538@nixpkgs.nixlore.dev>
-In-Reply-To: <7986@nixpkgs.nixlore.dev>
-References: <7986@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ddclient: Set SSL_CERT_FILE environment variable
+Date: Tue, 26 May 2015 03:49:29 +0000
+Message-ID: <7998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7986#issuecomment-105367538
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7998
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that most of my concerns can be summarized as "split that blob into pieces" since the core `recipe` part of it is pretty awesome (so awesome, in fact, that I got kinda exited about this).
+Otherwise connection to SSL hosts fails like this:
 
-I see no problem leaving this PR open.
+```
+May 26 06:44:05 kbuilder ddclient[17084]: WARNING:  cannot connect to dynamicdns.park-your-domain.com:443 socket:
+    IO::Socket::IP configuration failed SSL connect attempt failed with unknown error
+    error:14090086:SSL routines:SSL3_GET_SERVER_CERTIFICATE:certificate verify failed
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/7998
+base-commit: 255c0903a1ac10a2b2518c343ac4613918075615
