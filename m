@@ -1,18 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "asppsa" <asppsa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Can't reconnect to machine after hibernation in a test
-Date: Tue, 26 May 2015 11:23:37 +0000
-Message-ID: <8005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fairly complete set of packages for Pure
+Date: Tue, 26 May 2015 11:50:58 +0000
+Message-ID: <8002.c105497995@nixpkgs.nixlore.dev>
+In-Reply-To: <8002@nixpkgs.nixlore.dev>
+References: <8002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8005
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8002#issuecomment-105497995
+X-GitHub-Login: asppsa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow-up to #6679. I've tried to write a test to check if hibernation works in NixOS. However, there's a problem: after hibernation and (successful) resume, I can't reconnect to the virtual machine from the testing script, which causes it to hang. Any ideas how to do this?
-
-See https://github.com/abbradar/nixpkgs/commit/b98d16a839e0bcebc50f84608f2ab29994df39f4 for the actual test, you would also need https://github.com/abbradar/nixpkgs/commit/d7adc7375c559c42a0d7f6e63a5cefac23869aaf to make it work.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/8005
+Thanks!  Yep, I tested them.
