@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cron: hardening with Canary, PIE, Full RELRO and FORTIFY_SOURCE
-Date: Tue, 26 May 2015 10:25:08 +0000
-Message-ID: <7210.c105481908@nixpkgs.nixlore.dev>
-In-Reply-To: <7210@nixpkgs.nixlore.dev>
-References: <7210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Wine: add several dependencies
+Date: Wed, 27 May 2015 12:30:30 +0000
+Message-ID: <7234.c105890005@nixpkgs.nixlore.dev>
+In-Reply-To: <7234@nixpkgs.nixlore.dev>
+References: <7234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7210#issuecomment-105481908
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7234#issuecomment-105890005
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is an effort underway to modify gcc's default configuration so that these flags are used to compile (almost) all packages. Personally, I'd prefer not to merge those flags into all kinds of builds separately until then. I don't feel strongly about it, though.
+I revisited this and think this should be redone adding all optional dependencies and `withX` flags with reasonable defaults. Unfortunately, scripts for Wine are a bit complex now and I don't have time to do things properly until somewhere June. Closing for now.
