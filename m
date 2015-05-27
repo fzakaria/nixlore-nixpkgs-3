@@ -1,15 +1,23 @@
-From: "codyopel" <codyopel@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lv2bm init at git-2015-04-10
-Date: Wed, 27 May 2015 22:45:42 +0000
-Message-ID: <8021.c106101561@nixpkgs.nixlore.dev>
-In-Reply-To: <8021@nixpkgs.nixlore.dev>
-References: <8021@nixpkgs.nixlore.dev>
+Subject: openssh authentification passphrase request
+Date: Wed, 27 May 2015 23:17:35 +0000
+Message-ID: <8028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8021#issuecomment-106101561
-X-GitHub-Login: codyopel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8028
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You might as well use the git revision, I didn't see that they added a commit to fix creating the install directory, and linking.
+Ever since I switched to unstable, when I git push I get a popup with the above title.
+@codyopel gave me the tip to
+
+```
+unset SSH_ASKPASS
+```
+
+in my bashrc and that got rid of the popup for a few days, and then it came back.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/8028
