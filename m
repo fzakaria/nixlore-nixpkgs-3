@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Login fails with lightdm
-Date: Wed, 27 May 2015 18:39:48 +0000
-Message-ID: <7902.closed.1432751988@nixpkgs.nixlore.dev>
-In-Reply-To: <7902@nixpkgs.nixlore.dev>
-References: <7902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Simple EC2 user-data VM test
+Date: Wed, 27 May 2015 18:50:31 +0000
+Message-ID: <8013.c106033831@nixpkgs.nixlore.dev>
+In-Reply-To: <8013@nixpkgs.nixlore.dev>
+References: <8013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7902
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8013#issuecomment-106033831
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+(anyone else outside of the cc list is obviously welcome to give feedback too :smile:)
