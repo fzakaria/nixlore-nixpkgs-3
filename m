@@ -1,45 +1,23 @@
-From: "Aycan iRiCAN" <iricanaycan@gmail.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Added web-mode for emacs
-Date: Wed, 27 May 2015 02:27:44 +0000
-Message-ID: <8012.patch.2a133686787f@nixpkgs.nixlore.dev>
-In-Reply-To: <8012@nixpkgs.nixlore.dev>
-References: <8012@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Simple EC2 user-data VM test
+Date: Wed, 27 May 2015 06:15:19 +0000
+Message-ID: <8013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8012/commits/2a133686787fe220c16daec8e49af463624677c7
-X-GitHub-Login: aycanirican
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8013
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/emacs-packages.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+This is a first pass at creating a VM test (which will soon become a handful of VM tests once I incorporate this with [my other userdata work](https://github.com/NixOS/nixpkgs/pull/7370)). It's not terrible but not quite in a mergeable state. I'm looking for feedback on the approach and hints for how to do it better.
 
-diff --git a/pkgs/top-level/emacs-packages.nix b/pkgs/top-level/emacs-packages.nix
-index 1f3386aa9cb3..b393d6891557 100644
---- a/pkgs/top-level/emacs-packages.nix
-+++ b/pkgs/top-level/emacs-packages.nix
-@@ -1201,6 +1201,22 @@ let self = _self // overrides;
-     };
-   };
- 
-+  web-mode = melpaBuild rec {
-+    pname   = "web-mode";
-+    version = "11.1.12";
-+    src = fetchFromGitHub {
-+      owner  = "fxbois";
-+      repo   = pname;
-+      rev    = "67259f16bfaec5c006a53533b8feeba7771e1365";
-+      sha256 = "16zcnwm7wnbl1xbsx7rr5rr697ax141akfx2lknwirx18vqmkijj";
-+    };
-+    
-+    meta = {
-+      description = "Web template editing mode for emacs";
-+      license = gpl2;
-+    };
-+  };
-+  
-   weechat = melpaBuild rec {
-     pname   = "weechat.el";
-     version = "0.2.2";
+cc @edolstra @rbvermaa @cstrahan 
+
+I'll add comments on individual files to explain why I'm doing things.
+
+Once I get the basics ironed out in this test (shouldn't take long I hope!), I plan to make a separate PR for #7370 that not only adds the functionality but adds tests to here that ensure that the new user-data format works properly while not breaking the current user-data format.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8013
+base-commit: bb3db4e6534d26b0be2d3ef8113e8b34463a80d0
