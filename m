@@ -1,66 +1,40 @@
-From: "Bart Brouns" <bart@magnetopon.nl>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lv2bm init at git-2015-04-10
-Date: Wed, 27 May 2015 18:58:54 +0000
-Message-ID: <8021.patch.0cb17b0505f7@nixpkgs.nixlore.dev>
-In-Reply-To: <8021@nixpkgs.nixlore.dev>
-References: <8021@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update mediainfo{-gui} and dependencies
+Date: Wed, 27 May 2015 19:06:01 +0000
+Message-ID: <8022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8021/commits/0cb17b0505f7a8aa522a7901d93190b50099b73e
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8022
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/lv2bm/default.nix | 27 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/applications/audio/lv2bm/default.nix
+- mediainfo{-gui} 0.7.73 -> 0.7.74
+- libmediainfo    0.7.73 -> 0.7.74
 
-diff --git a/pkgs/applications/audio/lv2bm/default.nix b/pkgs/applications/audio/lv2bm/default.nix
-new file mode 100644
-index 000000000000..32a4f255abee
---- /dev/null
-+++ b/pkgs/applications/audio/lv2bm/default.nix
-@@ -0,0 +1,27 @@
-+{ stdenv, fetchFromGitHub, glib, lilv, lv2, pkgconfig, serd, sord, sratom }:
-+
-+stdenv.mkDerivation rec {
-+  name = "lv2bm-${version}";
-+  version = "git-2015-04-10";
-+
-+  src = fetchFromGitHub {
-+    owner = "portalmod";
-+    repo = "lv2bm";
-+    rev = "08681624fc13eb700ec2b5cabedbffdf095e28b3";
-+    sha256 = "11pi97jy4f4c3vsaizc8a6sw9hnhnanj6y1fil33yd9x7f8f0kbj";
-+  };
-+
-+  buildInputs = [ glib lilv lv2 pkgconfig serd sord sratom ];
-+
-+  installPhase = ''
-+    make install PREFIX=$out
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/portalmod/lv2bm;
-+    description = "A benchmark tool for LV2 plugins";
-+    license = licenses.gpl3;
-+    maintainers = [ maintainers.magnetophon ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 368ec616654a..a52e04ef6e98 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11655,6 +11655,8 @@ let
-     gtk = gtk2;
-   };
- 
-+  lv2bm = callPackage ../applications/audio/lv2bm { };
-+
-   lynx = callPackage ../applications/networking/browsers/lynx { };
- 
-   lyx = callPackage ../applications/misc/lyx { };
+From the mediainfo ChangeLog:
+
+```
+Version 0.7.74, 2015-05-25
+
++ FIMS: Preliminary version (not for production)
++ D-10 audio: display of real bitrate beside the encoded bitrate
++ VC-3: detection of CDP packets (608/708 captions), created by Nexio, inside the VC-3 private data
++ AES3: generic term AES3 replaced by more precise SMPTE ST numbers (302, 331, 337)
++ NUT: basic detection
++ FFV1: more parsing of the bitstream, support of any version of FFV1 in MOV and Matroska
++ DPX: color space and frame rate
+x #B906, Matroska: duration was missing if Info block is at the end of the file
+x #B908, AC-3: bit depth removed
+x #P86, MPEG-4: moov_trak_edts_elst Atom was ignoring version of the atom
+x Dolby E: the MXF channel count value was sometimes reported instead of the real channel count
+x VorbisComment: WAVEFORMATEXTENSIBLE_CHANNEL_MASK "0X" ("x" in uppercase) is accepted now
+x EBUCore: TotalProgrammeDuration was wrongly filled with IdentClockStart value
+x EBUCore: Source/Material moved from timecodeStart to timecodeTrack
+x MPEG-4: info is missing for some streams in some specific cases
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8022
+base-commit: 369f1a24f8c3c42ce8e84afa7c94b46b33d43e40
