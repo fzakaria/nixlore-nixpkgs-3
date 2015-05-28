@@ -1,40 +1,31 @@
-From: =?utf-8?q?Cillian_de_R=C3=B3iste?= <deroiste@syslab.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] mednafen: fix src url (sourceforge -> mednafen.fobby.net)
-Date: Thu, 28 May 2015 18:01:11 +0000
-Message-ID: <8043.patch.0575243db26c@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] deadbeef: fix patch checksum
+Date: Thu, 28 May 2015 18:01:12 +0000
+Message-ID: <8043.patch.e87797893eb0@nixpkgs.nixlore.dev>
 In-Reply-To: <8043@nixpkgs.nixlore.dev>
 References: <8043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8043/commits/0575243db26c7843f69987235aef77e8bceca190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8043/commits/e87797893eb01d873126c84a7a19163335f48e15
 X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also bump the minor version 0.9.38.5 -> 0.9.38.6
-
-(cherry picked from commit 75f880b1d18667e99b3453385460b0d2bf8fe0e7)
 ---
- pkgs/misc/emulators/mednafen/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/audio/deadbeef/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/misc/emulators/mednafen/default.nix b/pkgs/misc/emulators/mednafen/default.nix
-index 825968c61631..ba26c44305bd 100644
---- a/pkgs/misc/emulators/mednafen/default.nix
-+++ b/pkgs/misc/emulators/mednafen/default.nix
-@@ -7,11 +7,11 @@
- stdenv.mkDerivation rec {
+diff --git a/pkgs/applications/audio/deadbeef/default.nix b/pkgs/applications/audio/deadbeef/default.nix
+index 410ddb4c6f12..d1828016de31 100644
+--- a/pkgs/applications/audio/deadbeef/default.nix
++++ b/pkgs/applications/audio/deadbeef/default.nix
+@@ -84,7 +84,7 @@ stdenv.mkDerivation rec {
  
-   name = "mednafen-${version}";
--  version = "0.9.38.5";
-+  version = "0.9.38.6";
+   patches = [ (fetchpatch {
+                 url = "https://github.com/Alexey-Yakovenko/deadbeef/commit/e7725ea73fa1bd279a3651704870156bca8efea8.patch";
+-                sha256 = "0a04l2607y3swcq9b1apffl1chdwj38jwfiizxcfmdbia4a0qlyg";
++                sha256 = "1530w968zyvcm9c8k57889n125k7a1kk3ydinjm398n07gypd599";
+               })
+             ];
  
-   src = fetchurl {
--    url = "http://downloads.sourceforge.net/project/mednafen/Mednafen/${version}/${name}.tar.bz2";
--    sha256 = "1s1qwwlhkxr0vhzvlc1m0ib9lj7cws3cldm2mbjz4b421nxfdi8h";
-+    url = "http://mednafen.fobby.net/releases/files/${name}.tar.bz2";
-+    sha256 = "0ivy0vqy1cjd5namn4bdm9ambay6rdccjl9x5418mjyqdhydlq4l";
-   };
- 
-   buildInputs = with stdenv.lib;
