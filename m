@@ -1,55 +1,71 @@
-From: "Tuomas Tynkkynen" <tuomas.tynkkynen@iki.fi>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] xrdb: Use mcpp as the preprocessor
-Date: Thu, 28 May 2015 18:01:07 +0000
-Message-ID: <8043.patch.6300b4717b72@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] all-packages: warn when using deprecated attributes
+Date: Thu, 28 May 2015 18:01:08 +0000
+Message-ID: <8043.patch.8e8e23de337d@nixpkgs.nixlore.dev>
 In-Reply-To: <8043@nixpkgs.nixlore.dev>
 References: <8043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8043/commits/6300b4717b72941af093a0c3ff7efb4f14d0ed7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8043/commits/8e8e23de337d3140eb2e17694696b8e000d2e0d6
 X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Close #9501, fixes #9480.
+The aliases are split into two groups, as mass-renaming is anticipated.
+Also added fold markers as in the rest of file.
+https://github.com/NixOS/nixpkgs/issues/9456
 
-By default, xrdb uses GCC as the preprocessor at runtime for X resource files.
-However, gcc is a large dependency, so replace it with mcpp, a much smaller
-preprocessor (currently under a megabyte on i686).
-
-Arch Linux already does this as well, so this should be relatively safe:
-https://projects.archlinux.org/svntogit/packages.git/tree/trunk/PKGBUILD?h=packages/xorg-xrdb
-
-(cherry picked from commit 6b866a37fc62321b42a6dd82f058d5c152c1c6e7)
+(cherry picked from commit c53018c9a17f878f37b390c0bb21845df81be868)
 ---
- pkgs/servers/x11/xorg/overrides.nix | 4 ++++
- pkgs/top-level/all-packages.nix     | 2 +-
- 2 files changed, 5 insertions(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 22 +++++++++++++++++-----
+ 1 file changed, 17 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index 71185643a9e6..2036e62ee945 100644
---- a/pkgs/servers/x11/xorg/overrides.nix
-+++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -421,4 +421,8 @@ in
-     outputs = [ "out" "doc" ];
-   };
- 
-+  xrdb = attrs: attrs // {
-+    configureFlags = "--with-cpp=${args.mcpp}/bin/mcpp";
-+  };
-+
- }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bfc211310b42..57a50ed6970a 100644
+index 57a50ed6970a..5c28db96d936 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9359,7 +9359,7 @@ let
-   xorg = recurseIntoAttrs (import ../servers/x11/xorg/default.nix {
-     inherit clangStdenv fetchurl fetchgit fetchpatch stdenv pkgconfig intltool freetype fontconfig
-       libxslt expat libpng zlib perl mesa_drivers spice_protocol
--      dbus libuuid openssl gperf m4 libevdev tradcpp libinput makeWrapper autoreconfHook
-+      dbus libuuid openssl gperf m4 libevdev tradcpp libinput mcpp makeWrapper autoreconfHook
-       autoconf automake libtool xmlto asciidoc flex bison python mtdev pixman;
-     bootstrap_cmds = if stdenv.isDarwin then darwin.bootstrap_cmds else null;
-     mesa = mesa_noglu;
+@@ -15255,8 +15255,13 @@ let
+ 
+   mg = callPackage ../applications/editors/mg { };
+ 
+-
+-  # Attributes for backward compatibility.
++}
++  ### Aliases to attributes converted to the dashed-style.
++  // lib.mapAttrs (name: builtins.trace
++    ( "Warning: using a deprecated attribute '${name}'."
++    + " CamelCase and under_scores are replaced by dashed-names"
++    + " to match the nix-env names better."))
++{ # warnings since 2015-09
+   adobeReader = adobe-reader;
+   arduino_core = arduino-core;  # added 2015-02-04
+   asciidocFull = asciidoc-full;  # added 2014-06-22
+@@ -15265,8 +15270,6 @@ let
+   lttngTools = lttng-tools;  # added 2014-07-31
+   lttngUst = lttng-ust;  # added 2014-07-31
+   jquery_ui = jquery-ui;  # added 2014-09-07
+-  youtubeDL = youtube-dl;  # added 2014-10-26
+-  youtube-dl = pythonPackages.youtube-dl; # added 2015-06-07
+   rdiff_backup = rdiff-backup;  # added 2014-11-23
+   htmlTidy = html-tidy;  # added 2014-12-06
+   libtidy = html-tidy;  # added 2014-12-21
+@@ -15274,8 +15277,17 @@ let
+   sqliteInteractive = sqlite-interactive;  # added 2014-12-06
+   nfsUtils = nfs-utils;  # added 2014-12-06
+   buildbotSlave = buildbot-slave;  # added 2014-12-09
+-  cool-old-term = cool-retro-term; # added 2015-01-31
+   rssglx = rss-glx; #added 2015-03-25
++
++}
++  ### Other attribute aliases for backward compatibility.
++  // lib.mapAttrs
++      (name: builtins.trace "Warning: using a deprecated attribute '${name}'.")
++{ # warnings since 2015-09
++  youtubeDL = youtube-dl;  # added 2014-10-26
++  youtube-dl = pythonPackages.youtube-dl; # added 2015-06-07
++  cool-old-term = cool-retro-term; # added 2015-01-31
++
+   haskell-ng = haskell;                 # 2015-04-19
+   haskellngPackages = haskellPackages;  # 2015-04-19
+   inherit (haskell.compiler) jhc uhc;   # 2015-05-15
