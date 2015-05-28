@@ -1,59 +1,42 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] ghc-7.10.2: enable documentation builds by passing the required XML/XSLT toolchain
-Date: Thu, 28 May 2015 18:01:42 +0000
-Message-ID: <8043.patch.d690c8c2ead0@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] haskell-generic-builder: stop pre-pending "haskell-" to package names
+Date: Thu, 28 May 2015 18:01:43 +0000
+Message-ID: <8043.patch.8011ceec4466@nixpkgs.nixlore.dev>
 In-Reply-To: <8043@nixpkgs.nixlore.dev>
 References: <8043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8043/commits/d690c8c2ead06e71a127130c8881bc2adceb67f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8043/commits/8011ceec4466070deca3fe8e3514f22d805d2dfe
 X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes https://github.com/NixOS/nixpkgs/issues/9265.
+A derivation of the Hackage package "foo" is called "haskell-foo" if it is a
+library, but only "foo" if it is an executable (without a library). This
+distinction used to be fine when Haskell packages where visible to operations
+like "nix-env -qa" or "nix-env -i", but after our switch to Haskell NG it has
+no more purpose. Consequently, this patch removes the name prefix from all
+Haskell packages -- every Haskell package is now called exactly like it's
+called on Hackage.
 
-Also, pass a hscolour binary to get source code links in the generated Haddock
-documentation: closes https://github.com/NixOS/nixpkgs/issues/2985.
+Closes https://github.com/NixOS/nixpkgs/pull/9538.
 
-(cherry picked from commit dea5d87e42b3f595407430a9a39b7cea4f51a7e7)
+(cherry picked from commit 4a8797d8276aa1bd9c09d1f591eef1bd04adf2ec)
 ---
- pkgs/development/compilers/ghc/7.10.2.nix | 6 ++++--
- pkgs/top-level/haskell-packages.nix       | 2 +-
- 2 files changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/haskell-modules/generic-builder.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/ghc/7.10.2.nix b/pkgs/development/compilers/ghc/7.10.2.nix
-index 834639380a50..73fcd788c74f 100644
---- a/pkgs/development/compilers/ghc/7.10.2.nix
-+++ b/pkgs/development/compilers/ghc/7.10.2.nix
-@@ -1,4 +1,6 @@
--{ stdenv, fetchurl, fetchpatch, ghc, perl, gmp, ncurses, libiconv, binutils, coreutils }:
-+{ stdenv, fetchurl, fetchpatch, ghc, perl, gmp, ncurses, libiconv, binutils, coreutils
-+, libxml2, libxslt, docbook_xsl, docbook_xml_dtd_45, docbook_xml_dtd_42, hscolour
-+}:
+diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+index f76719a3117c..c04d8fdb409a 100644
+--- a/pkgs/development/haskell-modules/generic-builder.nix
++++ b/pkgs/development/haskell-modules/generic-builder.nix
+@@ -130,7 +130,7 @@ in
+ assert allPkgconfigDepends != [] -> pkgconfig != null;
  
- let
+ stdenv.mkDerivation ({
+-  name = "${optionalString (hasActiveLibrary && pname != "ghcjs") "haskell-"}${pname}-${version}";
++  name = "${pname}-${version}";
  
-@@ -24,7 +26,7 @@ stdenv.mkDerivation rec {
-     sha256 = "1x8m4rp2v7ydnrz6z9g8x7z3x3d3pxhv2pixy7i7hkbqbdsp7kal";
-   };
+   pos = builtins.unsafeGetAttrPos "pname" args;
  
--  buildInputs = [ ghc perl ];
-+  buildInputs = [ ghc perl libxml2 libxslt docbook_xsl docbook_xml_dtd_45 docbook_xml_dtd_42 hscolour ];
- 
-   enableParallelBuilding = true;
- 
-diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index dbf108686b34..cb8c53ad06c7 100644
---- a/pkgs/top-level/haskell-packages.nix
-+++ b/pkgs/top-level/haskell-packages.nix
-@@ -31,7 +31,7 @@ rec {
-     ghc784 = callPackage ../development/compilers/ghc/7.8.4.nix ({ ghc = compiler.ghc742Binary; } // stdenv.lib.optionalAttrs stdenv.isDarwin {
-       libiconv = pkgs.darwin.libiconv;
-     });
--    ghc7102 = callPackage ../development/compilers/ghc/7.10.2.nix ({ ghc = compiler.ghc784; } // stdenv.lib.optionalAttrs stdenv.isDarwin {
-+    ghc7102 = callPackage ../development/compilers/ghc/7.10.2.nix ({ ghc = compiler.ghc784; inherit (packages.ghc784) hscolour; } // stdenv.lib.optionalAttrs stdenv.isDarwin {
-       libiconv = pkgs.darwin.libiconv;
-     });
-     ghcHEAD = callPackage ../development/compilers/ghc/head.nix ({ inherit (packages.ghc784) ghc alex happy; } // stdenv.lib.optionalAttrs stdenv.isDarwin {
