@@ -1,36 +1,31 @@
-From: "Hoang Xuan Phu" <phuhimself@phunehehe.net>
+From: "Aycan iRiCAN" <iricanaycan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] add note about using profiledHaskellPackages
-Date: Thu, 28 May 2015 18:01:09 +0000
-Message-ID: <8043.patch.986bce5d83ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] cabal2nix: fixed sha256 hash (cherry picked from commit 523cd395c711278cbb52b51d866474f548195843)
+Date: Thu, 28 May 2015 18:01:10 +0000
+Message-ID: <8043.patch.5fba4c5df2d0@nixpkgs.nixlore.dev>
 In-Reply-To: <8043@nixpkgs.nixlore.dev>
 References: <8043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8043/commits/986bce5d83ff97c4ec2b05dd94f054660968e27c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8043/commits/5fba4c5df2d042acd4c87b7ba6919e73863348d4
 X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4f4bf1f79c682afb56625fa38c64755304177c95)
 ---
- doc/haskell-users-guide.xml | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/tools/haskell/cabal2nix/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/doc/haskell-users-guide.xml b/doc/haskell-users-guide.xml
-index 35eac42e0cfb..501e2de8c8da 100644
---- a/doc/haskell-users-guide.xml
-+++ b/doc/haskell-users-guide.xml
-@@ -600,6 +600,12 @@ $ nix-shell &quot;&lt;nixpkgs&gt;&quot; -A haskellPackages.bar.env
+diff --git a/pkgs/development/tools/haskell/cabal2nix/default.nix b/pkgs/development/tools/haskell/cabal2nix/default.nix
+index 60a56ec523ac..eb0a7c5add90 100644
+--- a/pkgs/development/tools/haskell/cabal2nix/default.nix
++++ b/pkgs/development/tools/haskell/cabal2nix/default.nix
+@@ -12,7 +12,7 @@ mkDerivation rec {
+   src = fetchgit {
+     url = "http://github.com/NixOS/cabal2nix.git";
+     rev = "560fb2b1d22f4c995a526529bb034bd183e85a31";
+-    sha256 = "0qaa0l23lc8677wvbgz327yvfg2pxxmvrxga6568ra5kgdy4204c";
++    sha256 = "1pyjy9kb8g18g6shlg7vnyaspa892zaq4hqvmqvdbxrlf24vg0wp";
+     deepClone = true;
    };
- }
- </programlisting>
-+    <para>
-+        Then, replace instances of <literal>haskellPackages</literal> in the
-+        <literal>cabal2nix</literal>-generated <literal>default.nix</literal>
-+        or <literal>shell.nix</literal> files with
-+        <literal>profiledHaskellPackages</literal>.
-+    </para>
-   </section>
-   <section xml:id="how-to-override-package-versions-in-a-compiler-specific-package-set">
-     <title>How to override package versions in a compiler-specific
+   isLibrary = false;
