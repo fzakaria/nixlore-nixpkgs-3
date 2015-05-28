@@ -1,15 +1,20 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gitolite-shell: No such file or directory
-Date: Thu, 28 May 2015 12:36:08 +0000
-Message-ID: <8020.c106296444@nixpkgs.nixlore.dev>
-In-Reply-To: <8020@nixpkgs.nixlore.dev>
-References: <8020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] locate: option includeStore
+Date: Thu, 28 May 2015 12:43:41 +0000
+Message-ID: <8036.c106298728@nixpkgs.nixlore.dev>
+In-Reply-To: <8036@nixpkgs.nixlore.dev>
+References: <8036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8020#issuecomment-106296444
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8036#issuecomment-106298728
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Lassulus see #7340
+It definitedly gave an error on my system:
+
+```
+error: The option value `services.locate.includeStore' in `/home/eelco/Dev/nixpkgs-stable/nixos/modules/misc/locate.nix' is not a boolean.
+(use ‘--show-trace’ to show detailed location information)
+```
