@@ -1,60 +1,50 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] Fix tests that use the Valgrind docs
-Date: Thu, 28 May 2015 18:01:26 +0000
-Message-ID: <8043.patch.a882eaa16861@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] Fix NFSv4 test
+Date: Thu, 28 May 2015 18:01:27 +0000
+Message-ID: <8043.patch.07c2ffa70ddf@nixpkgs.nixlore.dev>
 In-Reply-To: <8043@nixpkgs.nixlore.dev>
 References: <8043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8043/commits/a882eaa16861b475dd6b1735f2f71bba66f7eedd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8043/commits/07c2ffa70ddf29ce33de027e66d06157f426eb15
 X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1852e65776b7789f9cd4f48f248112740ec4692f)
+http://hydra.nixos.org/build/25349071
+(cherry picked from commit ea7b5bb8b0462a01fc5288eb94dca0b0d779bd2b)
 ---
- nixos/tests/firefox.nix | 2 +-
- nixos/tests/kde4.nix    | 2 +-
- nixos/tests/proxy.nix   | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/services/network-filesystems/nfsd.nix | 5 +----
+ nixos/tests/nfs.nix                                 | 2 +-
+ 2 files changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/tests/firefox.nix b/nixos/tests/firefox.nix
-index 67a2779afc24..1bdabe93fec1 100644
---- a/nixos/tests/firefox.nix
-+++ b/nixos/tests/firefox.nix
-@@ -14,7 +14,7 @@ import ./make-test.nix ({ pkgs, ... }: {
-   testScript =
-     ''
-       $machine->waitForX;
--      $machine->execute("firefox file://${pkgs.valgrind}/share/doc/valgrind/html/index.html &");
-+      $machine->execute("firefox file://${pkgs.valgrind.doc}/share/doc/valgrind/html/index.html &");
-       $machine->waitForWindow(qr/Valgrind/);
-       $machine->sleep(40); # wait until Firefox has finished loading the page
-       $machine->screenshot("screen");
-diff --git a/nixos/tests/kde4.nix b/nixos/tests/kde4.nix
-index 981813ba2bda..dc61658cd1c4 100644
---- a/nixos/tests/kde4.nix
-+++ b/nixos/tests/kde4.nix
-@@ -15,7 +15,7 @@ import ./make-test.nix ({ pkgs, ... }: {
+diff --git a/nixos/modules/services/network-filesystems/nfsd.nix b/nixos/modules/services/network-filesystems/nfsd.nix
+index 33b7ec3d9f1c..f1838224098b 100644
+--- a/nixos/modules/services/network-filesystems/nfsd.nix
++++ b/nixos/modules/services/network-filesystems/nfsd.nix
+@@ -88,10 +88,7 @@ in
  
-       services.httpd.enable = true;
-       services.httpd.adminAddr = "foo@example.org";
--      services.httpd.documentRoot = "${pkgs.valgrind}/share/doc/valgrind/html";
-+      services.httpd.documentRoot = "${pkgs.valgrind.doc}/share/doc/valgrind/html";
+     environment.systemPackages = [ pkgs.nfs-utils ];
  
-       services.xserver.displayManager.kdm.enable = true;
-       services.xserver.displayManager.kdm.extraConfig =
-diff --git a/nixos/tests/proxy.nix b/nixos/tests/proxy.nix
-index 1653c9b2fda7..b43ce1b8e680 100644
---- a/nixos/tests/proxy.nix
-+++ b/nixos/tests/proxy.nix
-@@ -7,7 +7,7 @@ let
+-    environment.etc = singleton
+-      { source = exports;
+-        target = "exports";
+-      };
++    environment.etc.exports.source = exports;
  
-     { services.httpd.enable = true;
-       services.httpd.adminAddr = "foo@example.org";
--      services.httpd.documentRoot = "${pkgs.valgrind}/share/doc/valgrind/html";
-+      services.httpd.documentRoot = "${pkgs.valgrind.doc}/share/doc/valgrind/html";
-       networking.firewall.allowedTCPPorts = [ 80 ];
-     };
+     boot.kernelModules = [ "nfsd" ];
  
+diff --git a/nixos/tests/nfs.nix b/nixos/tests/nfs.nix
+index 963776dd2acf..24f6e0f2ed95 100644
+--- a/nixos/tests/nfs.nix
++++ b/nixos/tests/nfs.nix
+@@ -6,7 +6,7 @@ let
+     { config, pkgs, ... }:
+     { fileSystems = pkgs.lib.mkVMOverride
+         [ { mountPoint = "/data";
+-            device = "server:${if version == 4 then "/" else "/data"}";
++            device = "server:/data";
+             fsType = "nfs";
+             options = "vers=${toString version}";
+           }
