@@ -1,59 +1,39 @@
-From: "Nicolas Barbey" <nicolas.a.barbey@gmail.com>
+From: "Kamil Chmielewski" <kamil.chm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] fuseiso: init at 20070708
-Date: Thu, 28 May 2015 18:02:27 +0000
-Message-ID: <8043.patch.1b0f19eab4e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] bleujeans: fix hanging on connect screen
+Date: Thu, 28 May 2015 18:02:28 +0000
+Message-ID: <8043.patch.8ca86055d59d@nixpkgs.nixlore.dev>
 In-Reply-To: <8043@nixpkgs.nixlore.dev>
 References: <8043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8043/commits/1b0f19eab4e92c16585f46fa62d62f9ab1d16db3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8043/commits/8ca86055d59df64a1fbe37cc89eb322650276aee
 X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b4215fdda5dfc99842149623ca1060827209eefd)
+(cherry picked from commit 4b522294c87b22b50f1b6597a9761b9085745d99)
 ---
- pkgs/tools/filesystems/fuseiso/default.nix | 19 +++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 21 insertions(+)
- create mode 100644 pkgs/tools/filesystems/fuseiso/default.nix
+ .../networking/browsers/mozilla-plugins/bluejeans/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/filesystems/fuseiso/default.nix b/pkgs/tools/filesystems/fuseiso/default.nix
-new file mode 100644
-index 000000000000..161425ad137b
---- /dev/null
-+++ b/pkgs/tools/filesystems/fuseiso/default.nix
-@@ -0,0 +1,19 @@
-+{ stdenv, fetchurl, pkgconfig, fuse, zlib, glib }:
-+
-+stdenv.mkDerivation rec {
-+  name = "fuseiso-20070708";
-+
-+  src = fetchurl {
-+    url = "http://sourceforge.net/projects/fuseiso/files/fuseiso/20070708/fuseiso-20070708.tar.bz2";
-+    sha1 = "fe142556ad35dd7e5dc31a16183232a6e2da7692";  
-+  };
-+
-+  buildInputs = [ pkgconfig fuse zlib glib ];
-+
-+  meta = {
-+    homepage = http://sourceforge.net/projects/fuseiso;
-+    description = "FUSE module to mount ISO filesystem images";
-+    platforms = stdenv.lib.platforms.linux;
-+    license = stdenv.lib.licenses.gpl2;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8f1b9838049f..cd9db514d58a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1575,6 +1575,8 @@ let
+diff --git a/pkgs/applications/networking/browsers/mozilla-plugins/bluejeans/default.nix b/pkgs/applications/networking/browsers/mozilla-plugins/bluejeans/default.nix
+index c61b0e8a70c9..65f9ef50f778 100644
+--- a/pkgs/applications/networking/browsers/mozilla-plugins/bluejeans/default.nix
++++ b/pkgs/applications/networking/browsers/mozilla-plugins/bluejeans/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, xorg, gtk, glib, gdk_pixbuf, dpkg, libXext, libXfixes
+-, libXrender, libuuid, libXrandr, libXcomposite
++, libXrender, libuuid, libXrandr, libXcomposite, libpulseaudio
+ }:
  
-   fsfs = callPackage ../tools/filesystems/fsfs { };
+ with stdenv.lib;
+@@ -10,7 +10,7 @@ let
+     [gtk glib stdenv.cc.cc];
  
-+  fuseiso = callPackage ../tools/filesystems/fuseiso { };
-+
-   fuse_zip = callPackage ../tools/filesystems/fuse-zip { };
+   rpathPlugin = makeLibraryPath
+-    [ stdenv.cc.cc gtk glib xorg.libX11 gdk_pixbuf libXext libXfixes libXrender libXrandr libuuid libXcomposite ];
++    [ stdenv.cc.cc gtk glib xorg.libX11 gdk_pixbuf libXext libXfixes libXrender libXrandr libuuid libXcomposite libpulseaudio ];
  
-   fuse_exfat = callPackage ../tools/filesystems/fuse-exfat { };
+ in
+ 
