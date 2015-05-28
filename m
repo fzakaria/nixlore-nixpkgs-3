@@ -1,67 +1,59 @@
-From: "Peter Simons" <simons@cryp.to>
+From: "Rok Garbas" <rok@garbas.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] haskell-bloomfilter: patch to fix build on 32 bit platforms
-Date: Thu, 28 May 2015 18:01:55 +0000
-Message-ID: <8043.patch.0b57105c123a@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] pythonPackages.scikitlearn: apply patch for doctests on i686 and skip one test
+Date: Thu, 28 May 2015 18:01:56 +0000
+Message-ID: <8043.patch.1de04e8d7c31@nixpkgs.nixlore.dev>
 In-Reply-To: <8043@nixpkgs.nixlore.dev>
 References: <8043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8043/commits/0b57105c123ac9d21b15df985c3ed9f859aab411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8043/commits/1de04e8d7c31865e094a86de302d5dde2b18b0ac
 X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2b71e4643e33c427c26efc16b69765170b292cca)
+fixes #9472
+related scikit-learn/scikit-learn/#5198, scikit-learn/scikit-learn/#5197
 ---
- .../haskell-modules/configuration-common.nix  |  3 ++
- .../patches/bloomfilter-fix-on-32bit.patch    | 28 +++++++++++++++++++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/haskell-modules/patches/bloomfilter-fix-on-32bit.patch
+ pkgs/top-level/python-packages.nix | 21 +++++++++++++--------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index ce9f3c09089e..b0b93e2d5300 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1013,4 +1013,7 @@ self: super: {
-   # https://github.com/GaloisInc/DSA/issues/1
-   DSA = dontCheck super.DSA;
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 28579b1b2400..6c13de70d7e1 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12465,21 +12465,26 @@ let
  
-+  # https://github.com/bos/bloomfilter/issues/7
-+  bloomfilter = appendPatch super.bloomfilter ./patches/bloomfilter-fix-on-32bit.patch;
+ 
+   scikitlearn = buildPythonPackage rec {
+-    name = "scikit-learn-0.16.1";
++    name = "scikit-learn-${version}";
++    version = "0.16.1";
+ 
+     src = pkgs.fetchurl {
+-      url = "https://pypi.python.org/packages/source/s/scikit-learn/${name}.tar.gz";
+-      sha256 = "1r761qmsq2mnl8sapplbx0ipj6i7ppr2cmz009q5rjana0liwwn0";
++      url = "https://github.com/scikit-learn/scikit-learn/archive/${version}.tar.gz";
++      sha256 = "140skabifgc7lvvj873pnzlwx0ni6q8qkrsyad2ccjb3h8rxzkih";
+     };
+ 
+     buildInputs = with self; [ nose pillow pkgs.gfortran pkgs.glibcLocales ];
+     propagatedBuildInputs = with self; [ numpy scipy pkgs.openblas ];
+ 
+-    # doctests fail on i686
+-    # https://github.com/NixOS/nixpkgs/issues/9472
+-    # https://github.com/scikit-learn/scikit-learn/issues/5177
+-    patchPhase = ''
+-      substituteInPlace setup.cfg --replace 'with-doctest = 1' 'with-doctest = 0'
++    patches = [
++      (pkgs.fetchurl {
++        url = "https://patch-diff.githubusercontent.com/raw/scikit-learn/scikit-learn/pull/5197.patch";
++        sha256 = "1b261wcvim6s0sqmd20jylwz09g5bh3xzhagjlslmv4q50qxpvkg";
++      })
++    ];
 +
- }
-diff --git a/pkgs/development/haskell-modules/patches/bloomfilter-fix-on-32bit.patch b/pkgs/development/haskell-modules/patches/bloomfilter-fix-on-32bit.patch
-new file mode 100644
-index 000000000000..7b32dcb4ab6f
---- /dev/null
-+++ b/pkgs/development/haskell-modules/patches/bloomfilter-fix-on-32bit.patch
-@@ -0,0 +1,28 @@
-+From 35d972b3dc5056110d55315f2256d9c5046299c7 Mon Sep 17 00:00:00 2001
-+From: Peter Simons <simons@cryp.to>
-+Date: Tue, 1 Sep 2015 17:58:36 +0200
-+Subject: [PATCH] Revert "Fix maximum sizing calculation."
-+
-+This reverts commit 44b01ba38b4fcdb5a85f44fa2f3af1f29cde8f40. The change breaks
-+this package on 32 bit platforms. See https://github.com/bos/bloomfilter/issues/7
-+for further details.
-+---
-+ Data/BloomFilter/Easy.hs | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/Data/BloomFilter/Easy.hs b/Data/BloomFilter/Easy.hs
-+index 5143c6e..a349168 100644
-+--- a/Data/BloomFilter/Easy.hs
-++++ b/Data/BloomFilter/Easy.hs
-+@@ -72,7 +72,7 @@ safeSuggestSizing capacity errRate
-+             minimum [((-k) * cap / log (1 - (errRate ** (1 / k))), k)
-+                      | k <- [1..100]]
-+         roundedBits = nextPowerOfTwo (ceiling bits)
-+-    in if roundedBits <= 0 || roundedBits > 0xffffffff
-++    in if roundedBits <= 0
-+        then Left  "capacity too large to represent"
-+        else Right (roundedBits, truncate hashes)
-+ 
-+-- 
-+2.5.1
-+
++    postPatch = optionalString (stdenv.isi686 && isPy3k) ''
++      sed -i -e "s|test_standard_scaler_numerical_stability|_skip_test_standard_scaler_numerical_stability|g" sklearn/preprocessing/tests/test_data.py
+     '';
+ 
+     buildPhase = ''
