@@ -1,42 +1,52 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] root: fix build by -lX11
-Date: Thu, 28 May 2015 18:01:17 +0000
-Message-ID: <8043.patch.2a237e7ab31a@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] desktop and xmonad wrappers: preferLocalBuild
+Date: Thu, 28 May 2015 18:01:18 +0000
+Message-ID: <8043.patch.95e761660b4a@nixpkgs.nixlore.dev>
 In-Reply-To: <8043@nixpkgs.nixlore.dev>
 References: <8043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8043/commits/2a237e7ab31adfc251b32928ad50149344ff8b01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8043/commits/95e761660b4a2fc4c5d758a565e35326483e10c2
 X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The pkgconfig change didn't help, but I'd leave it in.
+Also no substitution.
 
-(cherry picked from commit a839a48b0ac1aef11faa812eb6648e6449cd0bc0)
+(cherry picked from commit b92c4a51e634783ddbe68ac768bcc2dc1163562d)
 ---
- pkgs/applications/science/misc/root/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ nixos/modules/services/x11/display-managers/default.nix | 6 +++++-
+ pkgs/applications/window-managers/xmonad/wrapper.nix    | 4 ++++
+ 2 files changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/science/misc/root/default.nix b/pkgs/applications/science/misc/root/default.nix
-index 57d9fc40ab50..e61cb557e123 100644
---- a/pkgs/applications/science/misc/root/default.nix
-+++ b/pkgs/applications/science/misc/root/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, fetchpatch, cmake, mesa, gfortran
-+{ stdenv, fetchurl, fetchpatch, cmake, pkgconfig, mesa, gfortran
- , libX11,libXpm, libXft, libXext, zlib }:
+diff --git a/nixos/modules/services/x11/display-managers/default.nix b/nixos/modules/services/x11/display-managers/default.nix
+index 7e05cd84be64..991043d73c6d 100644
+--- a/nixos/modules/services/x11/display-managers/default.nix
++++ b/nixos/modules/services/x11/display-managers/default.nix
+@@ -161,7 +161,11 @@ let
+       exit 0
+     '';
  
- stdenv.mkDerivation rec {
-@@ -10,7 +10,9 @@ stdenv.mkDerivation rec {
-     sha256 = "1bkiggcyya39a794d3d2rzzmmkbdymf86hbqhh0l1pl4f38xvp6i";
-   };
- 
--  buildInputs = [ cmake gfortran mesa libX11 libXpm libXft libXext zlib ];
-+  buildInputs = [ cmake pkgconfig gfortran mesa libX11 libXpm libXft libXext zlib ];
+-  mkDesktops = names: pkgs.runCommand "desktops" {}
++  mkDesktops = names: pkgs.runCommand "desktops"
++    { # trivial derivation
++      preferLocalBuild = true;
++      allowSubstitutes = false;
++    }
+     ''
+       mkdir -p $out
+       ${concatMapStrings (n: ''
+diff --git a/pkgs/applications/window-managers/xmonad/wrapper.nix b/pkgs/applications/window-managers/xmonad/wrapper.nix
+index cb02a214d5bb..e8dc0b1fdac7 100644
+--- a/pkgs/applications/window-managers/xmonad/wrapper.nix
++++ b/pkgs/applications/window-managers/xmonad/wrapper.nix
+@@ -13,4 +13,8 @@ in stdenv.mkDerivation {
+       --set NIX_GHC "${xmonadEnv}/bin/ghc" \
+       --set XMONAD_XMESSAGE "${xmessage}/bin/xmessage"
+   '';
 +
-+  NIX_CFLAGS_LINK = "-lX11";
- 
-   # CMAKE_INSTALL_RPATH_USE_LINK_PATH is set to FALSE in
-   # <rootsrc>/cmake/modules/RootBuildOptions.cmake.
++  # trivial derivation
++  preferLocalBuild = true;
++  allowSubstitutes = false;
+ }
