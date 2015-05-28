@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python 2.7.9 urlopen error [SSL: CERTIFICATE_VERIFY_FAILED]
-Date: Thu, 28 May 2015 05:38:42 +0000
-Message-ID: <7124.c106180477@nixpkgs.nixlore.dev>
-In-Reply-To: <7124@nixpkgs.nixlore.dev>
-References: <7124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesos-slave: Docker optional & IP address configurable
+Date: Thu, 28 May 2015 09:42:56 +0000
+Message-ID: <7302.c106250291@nixpkgs.nixlore.dev>
+In-Reply-To: <7302@nixpkgs.nixlore.dev>
+References: <7302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7124#issuecomment-106180477
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7302#issuecomment-106250291
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How can I reproduce?
+[![LGTM](http://lgtm.in/p/Ikvr4yRWp)](http://lgtm.in/i/Ikvr4yRWp)
