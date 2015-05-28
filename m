@@ -1,32 +1,42 @@
-From: =?utf-8?q?Cillian_de_R=C3=B3iste?= <cillian.deroiste@gmail.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] calf: fix src URL (sourceforge->calf-studio-gear.org)
-Date: Thu, 28 May 2015 18:01:01 +0000
-Message-ID: <8043.patch.8f826c395dc8@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] scikit-learn: fix i686 build failures
+Date: Thu, 28 May 2015 18:01:02 +0000
+Message-ID: <8043.patch.2ea19c724146@nixpkgs.nixlore.dev>
 In-Reply-To: <8043@nixpkgs.nixlore.dev>
 References: <8043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8043/commits/8f826c395dc88d6eda24ff70aec42917a2ee5196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8043/commits/2ea19c7241460e654fd8276d4a79de39927db295
 X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2c5e423a7765f3c5236ff473a7919418db6fcc87)
----
- pkgs/applications/audio/calf/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Currently i686 builds fail because a couple of doctests fail.
+The values are correct, but the dtype is missing.
+This commit disables doctests.
 
-diff --git a/pkgs/applications/audio/calf/default.nix b/pkgs/applications/audio/calf/default.nix
-index 5f6538ec4bcb..4ba086d88482 100644
---- a/pkgs/applications/audio/calf/default.nix
-+++ b/pkgs/applications/audio/calf/default.nix
-@@ -6,7 +6,7 @@ stdenv.mkDerivation rec {
-   version = "0.0.60";
+(cherry picked from commit 46e51883d89818744500ddc3f800990ce3c1a0c6)
+Signed-off-by: Domen Kožar <domen@dev.si>
+---
+ pkgs/top-level/python-packages.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7535b1449ef1..c01205ef7a9b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12471,6 +12471,13 @@ let
+     buildInputs = with self; [ nose pillow pkgs.gfortran pkgs.glibcLocales ];
+     propagatedBuildInputs = with self; [ numpy scipy pkgs.openblas ];
  
-   src = fetchurl {
--    url = "mirror://sourceforge/calf/${name}.tar.gz";
-+    url = "http://calf-studio-gear.org/files/${name}.tar.gz";
-     sha256 = "019fwg00jv217a5r767z7szh7vdrarybac0pr2sk26xp81kibrx9";
-   };
- 
++    # doctests fail on i686
++    # https://github.com/NixOS/nixpkgs/issues/9472
++    # https://github.com/scikit-learn/scikit-learn/issues/5177
++    patchPhase = ''
++      substituteInPlace setup.cfg --replace 'with-doctest = 1' 'with-doctest = 0'
++    '';
++
+     buildPhase = ''
+       ${self.python.executable} setup.py build_ext -i --fcompiler='gnu95'
+     '';
