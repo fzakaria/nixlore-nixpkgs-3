@@ -1,220 +1,172 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] coq-ssreflect: refactor
-Date: Thu, 28 May 2015 18:44:18 +0000
-Message-ID: <8044.patch.524b7fe178e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] coq-mathcomp: refactor
+Date: Thu, 28 May 2015 18:44:19 +0000
+Message-ID: <8044.patch.01571ab2d796@nixpkgs.nixlore.dev>
 In-Reply-To: <8044@nixpkgs.nixlore.dev>
 References: <8044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8044/commits/524b7fe178e7ff909d9eef1e8fab78e227076de7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8044/commits/01571ab2d796d136987c8759fe9b7347ea9a7720
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/coq-modules/ssreflect/1.5.nix | 42 -----------------
- .../coq-modules/ssreflect/default.nix         | 47 +++++--------------
- .../coq-modules/ssreflect/generic.nix         | 46 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               | 15 +++---
- 4 files changed, 66 insertions(+), 84 deletions(-)
- delete mode 100644 pkgs/development/coq-modules/ssreflect/1.5.nix
- create mode 100644 pkgs/development/coq-modules/ssreflect/generic.nix
+ pkgs/development/coq-modules/mathcomp/1.5.nix | 26 -----------
+ .../coq-modules/mathcomp/default.nix          | 43 +++++++------------
+ .../coq-modules/mathcomp/generic.nix          | 33 ++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 +-
+ 4 files changed, 52 insertions(+), 54 deletions(-)
+ delete mode 100644 pkgs/development/coq-modules/mathcomp/1.5.nix
+ create mode 100644 pkgs/development/coq-modules/mathcomp/generic.nix
 
-diff --git a/pkgs/development/coq-modules/ssreflect/1.5.nix b/pkgs/development/coq-modules/ssreflect/1.5.nix
+diff --git a/pkgs/development/coq-modules/mathcomp/1.5.nix b/pkgs/development/coq-modules/mathcomp/1.5.nix
 deleted file mode 100644
-index 7c16b43ba8cb..000000000000
---- a/pkgs/development/coq-modules/ssreflect/1.5.nix
+index c984bab49171..000000000000
+--- a/pkgs/development/coq-modules/mathcomp/1.5.nix
 +++ /dev/null
-@@ -1,42 +0,0 @@
--{stdenv, fetchurl, coq}:
--
--assert coq.coq-version == "8.5";
+@@ -1,26 +0,0 @@
+-{stdenv, fetchurl, coq, ssreflect}:
 -
 -stdenv.mkDerivation {
 -
--  name = "coq-ssreflect-1.5-8.5b2";
+-  name = "coq-mathcomp-1.5-8.5b2";
 -
 -  src = fetchurl {
--    url = http://ssr.msr-inria.inria.fr/FTP/ssreflect-1.5.coq85beta2.tar.gz;
--    sha256 = "084l9xd5vgb8jml0dkm66g8cil5rsf04w821pjhn2qk9mdbwaagf";
+-    url = http://ssr.msr-inria.inria.fr/FTP/mathcomp-1.5.coq85beta2.tar.gz;
+-    sha256 = "03bnq44ym43x8shi7whc02l0g5vy6rx8f1imjw478chlgwcxazqy";
 -  };
 -
--  buildInputs = [ coq.ocaml coq.camlp5 ];
--  propagatedBuildInputs = [ coq ];
+-  propagatedBuildInputs = [ coq ssreflect ];
 -
 -  enableParallelBuilding = true;
 -
--  patches = [ ./threads.patch ];
--
--  postPatch = ''
--    # Permit building of the ssrcoq statically-bound executable
--    sed -i 's/^#-custom/-custom/' Make
--    sed -i 's/^#SSRCOQ/SSRCOQ/' Make
--  '';
--
 -  installFlags = "COQLIB=$(out)/lib/coq/${coq.coq-version}/";
--
--  postInstall = ''
--    mkdir -p $out/bin
--    cp -p bin/ssrcoq $out/bin
--    cp -p bin/ssrcoq.byte $out/bin
--  '';
 -
 -  meta = with stdenv.lib; {
 -    homepage = http://ssr.msr-inria.inria.fr/;
 -    license = licenses.cecill-b;
--    maintainers = with maintainers; [ vbgl jwiegley ];
+-    maintainers = [ maintainers.vbgl maintainers.jwiegley ];
 -    platforms = coq.meta.platforms;
+-    hydraPlatforms = [];
 -  };
 -
 -}
-diff --git a/pkgs/development/coq-modules/ssreflect/default.nix b/pkgs/development/coq-modules/ssreflect/default.nix
-index bb91c3e270b6..a0b0d951c0df 100644
---- a/pkgs/development/coq-modules/ssreflect/default.nix
-+++ b/pkgs/development/coq-modules/ssreflect/default.nix
-@@ -1,48 +1,27 @@
--{ stdenv, fetchurl, coq
--, graphviz, withDoc ? true
+diff --git a/pkgs/development/coq-modules/mathcomp/default.nix b/pkgs/development/coq-modules/mathcomp/default.nix
+index 9ebfba98d836..7c34e186717c 100644
+--- a/pkgs/development/coq-modules/mathcomp/default.nix
++++ b/pkgs/development/coq-modules/mathcomp/default.nix
+@@ -1,35 +1,24 @@
+-{ stdenv, fetchurl, coq, ssreflect
+-, graphviz, ocaml, withDoc ? true
 -}:
-+{ callPackage, fetchurl, coq }:
- 
--assert coq.coq-version == "8.4";
-+if coq.coq-version == "8.4" then
++{ callPackage, coq, fetchurl }:
  
 -stdenv.mkDerivation {
--
--  name = "coq-ssreflect-1.5";
-+callPackage ./generic.nix {
++let src = 
++  if coq.coq-version == "8.4" then
  
-   src = fetchurl {
-     url = http://ssr.msr-inria.inria.fr/FTP/ssreflect-1.5.tar.gz;
-     sha256 = "0hm1ha7sxqfqhc7iwhx6zdz3nki4rj5nfd3ab24hmz8v7mlpinds";
-   };
+-  name = "coq-mathcomp-1.5";
++    fetchurl {
++      url = http://ssr.msr-inria.inria.fr/FTP/mathcomp-1.5.tar.gz;
++      sha256 = "1297svwi18blrlyd8vsqilar2h5nfixlvlifdkbx47aljq4m5bam";
++    }
  
--  nativeBuildInputs = stdenv.lib.optionals withDoc [ graphviz ];
--  buildInputs = [ coq.ocaml coq.camlp5 ];
--  propagatedBuildInputs = [ coq ];
--
+-  src = fetchurl {
+-    url = http://ssr.msr-inria.inria.fr/FTP/mathcomp-1.5.tar.gz;
+-    sha256 = "1297svwi18blrlyd8vsqilar2h5nfixlvlifdkbx47aljq4m5bam";
+-  };
++  else if coq.coq-version == "8.5" then
+ 
+-  nativeBuildInputs = stdenv.lib.optionals withDoc [ graphviz ocaml ];
+-  propagatedBuildInputs = [ coq ssreflect ];
++    fetchurl {
++      url = http://ssr.msr-inria.inria.fr/FTP/mathcomp-1.5.coq85beta2.tar.gz;
++      sha256 = "03bnq44ym43x8shi7whc02l0g5vy6rx8f1imjw478chlgwcxazqy";
++    }
+ 
 -  enableParallelBuilding = true;
--
--  patchPhase = ''
--    # Permit building of the ssrcoq statically-bound executable
--    sed -i 's/^#-custom/-custom/' Make
--    sed -i 's/^#SSRCOQ/SSRCOQ/' Make
--  '';
--
++  else throw "No mathcomp package for Coq version ${coq.coq-version}";
+ 
 -  buildFlags = stdenv.lib.optionalString withDoc "doc";
-+}
- 
+-
 -  installFlags = "COQLIB=$(out)/lib/coq/${coq.coq-version}/";
-+else if coq.coq-version == "8.5" then
- 
--  postInstall = ''
--    mkdir -p $out/bin
--    cp -p bin/ssrcoq $out/bin
--    cp -p bin/ssrcoq.byte $out/bin
--  '' + stdenv.lib.optionalString withDoc ''
--    mkdir -p $out/share/doc/coq/${coq.coq-version}/user-contrib/Ssreflect/
--    cp -r html $out/share/doc/coq/${coq.coq-version}/user-contrib/Ssreflect/
+-
+-  postInstall = stdenv.lib.optionalString withDoc ''
+-    make -f Makefile.coq install-doc DOCDIR=$out/share/coq/${coq.coq-version}/
 -  '';
-+callPackage ./generic.nix {
- 
+-
 -  meta = with stdenv.lib; {
 -    homepage = http://ssr.msr-inria.inria.fr/;
 -    license = licenses.cecill-b;
--    maintainers = with maintainers; [ vbgl jwiegley ];
+-    maintainers = [ maintainers.vbgl maintainers.jwiegley ];
 -    platforms = coq.meta.platforms;
-+  src = fetchurl {
-+    url = http://ssr.msr-inria.inria.fr/FTP/ssreflect-1.5.coq85beta2.tar.gz;
-+    sha256 = "084l9xd5vgb8jml0dkm66g8cil5rsf04w821pjhn2qk9mdbwaagf";
-   };
+-    hydraPlatforms = [];
+-  };
++in
  
-+  patches = [ ./threads.patch ];
-+
++callPackage ./generic.nix {
++  inherit src;
  }
-+
-+else throw "No ssreflect package for Coq version ${coq.coq-version}"
-diff --git a/pkgs/development/coq-modules/ssreflect/generic.nix b/pkgs/development/coq-modules/ssreflect/generic.nix
+diff --git a/pkgs/development/coq-modules/mathcomp/generic.nix b/pkgs/development/coq-modules/mathcomp/generic.nix
 new file mode 100644
-index 000000000000..dffa895da5fc
+index 000000000000..3748152b68a7
 --- /dev/null
-+++ b/pkgs/development/coq-modules/ssreflect/generic.nix
-@@ -0,0 +1,46 @@
-+{ stdenv, fetchurl, coq
-+, graphviz, withDoc ? true
-+, src, patches ? []
++++ b/pkgs/development/coq-modules/mathcomp/generic.nix
+@@ -0,0 +1,33 @@
++{ stdenv, fetchurl, coq, ssreflect
++, graphviz, ocamlPackages, withDoc ? true
++, src
 +}:
 +
 +stdenv.mkDerivation {
 +
-+  name = "coq-${coq.coq-version}-ssreflect-1.5";
++  name = "coq-${coq.coq-version}-mathcomp-1.5";
 +
 +  inherit src;
 +
-+  nativeBuildInputs = stdenv.lib.optionals withDoc [ graphviz ];
-+  buildInputs = [ coq.ocaml coq.camlp5 ];
-+  propagatedBuildInputs = [ coq ];
++  nativeBuildInputs = stdenv.lib.optionals withDoc
++    ([ graphviz ] ++ (with ocamlPackages; [ ocaml camlp5_transitional ]));
++  propagatedBuildInputs = [ ssreflect ];
 +
 +  enableParallelBuilding = true;
-+
-+  inherit patches;
-+
-+  postPatch = ''
-+    # Permit building of the ssrcoq statically-bound executable
-+    sed -i 's/^#-custom/-custom/' Make
-+    sed -i 's/^#SSRCOQ/SSRCOQ/' Make
-+  '';
 +
 +  buildFlags = stdenv.lib.optionalString withDoc "doc";
 +
 +  installFlags = "COQLIB=$(out)/lib/coq/${coq.coq-version}/";
 +
-+  postInstall = ''
-+    mkdir -p $out/bin
-+    cp -p bin/ssrcoq $out/bin
-+    cp -p bin/ssrcoq.byte $out/bin
-+  '' + stdenv.lib.optionalString withDoc ''
-+    mkdir -p $out/share/doc/coq/${coq.coq-version}/user-contrib/Ssreflect/
-+    cp -r html $out/share/doc/coq/${coq.coq-version}/user-contrib/Ssreflect/
++  postInstall = stdenv.lib.optionalString withDoc ''
++    make -f Makefile.coq install-doc DOCDIR=$out/share/coq/${coq.coq-version}/
 +  '';
 +
 +  meta = with stdenv.lib; {
 +    homepage = http://ssr.msr-inria.inria.fr/;
 +    license = licenses.cecill-b;
-+    maintainers = with maintainers; [ vbgl jwiegley ];
++    maintainers = [ maintainers.vbgl maintainers.jwiegley ];
 +    platforms = coq.meta.platforms;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bc4a490902da..ef80fcd5e088 100644
+index ef80fcd5e088..0959b25fad51 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -14090,19 +14090,18 @@ let
+@@ -14048,6 +14048,8 @@ let
  
-   mkCoqPackages_8_5 = self: let callPackage = newScope self; in rec {
+   mkCoqPackages_8_4 = self: let callPackage = newScope self; in {
  
--    mathcomp = callPackage ../development/coq-modules/mathcomp/1.5.nix {
--      coq = coq_8_5;
--      ssreflect = ssreflect;
--    };
 +    inherit callPackage;
- 
--    ssreflect = callPackage ../development/coq-modules/ssreflect/1.5.nix {
--      coq = coq_8_5;
--    };
-+    coq = coq_8_5;
 +
-+    mathcomp = callPackage ../development/coq-modules/mathcomp/1.5.nix { };
-+
-+    ssreflect = callPackage ../development/coq-modules/ssreflect { };
+     bedrock = callPackage ../development/coq-modules/bedrock {};
  
-   };
+     contribs =
+@@ -14094,7 +14096,7 @@ let
  
-   coqPackages = recurseIntoAttrs (mkCoqPackages_8_4 coqPackages);
--  coqPackages_8_5 = recurseIntoAttrs (mkCoqPackages_8_5 coqPackages);
-+  coqPackages_8_5 = recurseIntoAttrs (mkCoqPackages_8_5 coqPackages_8_5);
+     coq = coq_8_5;
  
-   cvc3 = callPackage ../applications/science/logic/cvc3 {};
-   cvc4 = callPackage ../applications/science/logic/cvc4 {};
+-    mathcomp = callPackage ../development/coq-modules/mathcomp/1.5.nix { };
++    mathcomp = callPackage ../development/coq-modules/mathcomp { };
+ 
+     ssreflect = callPackage ../development/coq-modules/ssreflect { };
+ 
