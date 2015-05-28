@@ -1,15 +1,23 @@
-From: "rushmorem" <rushmorem@users.noreply.github.com>
+From: "ragnard" <ragnard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Proposal: Set HOME enviroment variable to current build directory in build phases
-Date: Thu, 28 May 2015 13:52:28 +0000
-Message-ID: <8037.c106319198@nixpkgs.nixlore.dev>
-In-Reply-To: <8037@nixpkgs.nixlore.dev>
-References: <8037@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] azul-zulu: New package
+Date: Thu, 28 May 2015 15:03:56 +0000
+Message-ID: <8041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8037#issuecomment-106319198
-X-GitHub-Login: rushmorem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8041
+X-GitHub-Login: ragnard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra If the variable was made optional, would it be OK for you otherwise? What are your views on this?
+This PR adds support for the Azul Zulu JVM [1](http://www.azulsystems.com/products/zulu). Azul Zulu is a certified build of OpenJDK, providing binaries for Linux, Windows and OSX. It's appealing as it is a solid build of OpenJDK available for download without the hurdles of Oracle JDK.
+
+I've tested this on some of my work JVM code (clojure) and I've also been able to run IntelliJ.
+
+I'd like to get some more eyes on this and would appreciate people testing it with various Java apps. Also, we should be able to support OSX/Windows binaries are provided, but I don't have easy access to those environments.
+
+Ping @shlevy @edolstra as you're maintainers of OpenJDK and can probably provide more insight around JVM/openjdk oddities that I might've missed.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8041
+base-commit: 53ff1909cde8e757b566a693fe65b352654692dd
