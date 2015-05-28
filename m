@@ -1,52 +1,60 @@
-From: "Andrew Kelley" <superjoe30@gmail.com>
+From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] ffmpeg: 2.7.1 -> 2.7.2
-Date: Thu, 28 May 2015 18:02:29 +0000
-Message-ID: <8043.patch.dbc05b1db285@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] qalculate-gtk: init at 0.9.7
+Date: Thu, 28 May 2015 18:02:30 +0000
+Message-ID: <8043.patch.3821cfa33c00@nixpkgs.nixlore.dev>
 In-Reply-To: <8043@nixpkgs.nixlore.dev>
 References: <8043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8043/commits/dbc05b1db2854d4ae630aa5065ae996698582a25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8043/commits/3821cfa33c00f578f5ac4c9c95e9f708fb3117b3
 X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9dd6f4f6cea709b4c57cc4d00616b8122a6f4ae1)
+(cherry picked from commit 6b42cd852a5ac50117f9d59564fa6a6e23cd9dc3)
 ---
- pkgs/development/libraries/ffmpeg-full/default.nix | 4 ++--
- pkgs/development/libraries/ffmpeg/2.7.nix          | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ .../science/math/qalculate-gtk/default.nix    | 20 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/applications/science/math/qalculate-gtk/default.nix
 
-diff --git a/pkgs/development/libraries/ffmpeg-full/default.nix b/pkgs/development/libraries/ffmpeg-full/default.nix
-index 263943411e83..dd8a3aef8d46 100644
---- a/pkgs/development/libraries/ffmpeg-full/default.nix
-+++ b/pkgs/development/libraries/ffmpeg-full/default.nix
-@@ -231,11 +231,11 @@ assert x11grabExtlib -> libX11 != null && libXv != null;
+diff --git a/pkgs/applications/science/math/qalculate-gtk/default.nix b/pkgs/applications/science/math/qalculate-gtk/default.nix
+new file mode 100644
+index 000000000000..6bc5d874bc0d
+--- /dev/null
++++ b/pkgs/applications/science/math/qalculate-gtk/default.nix
+@@ -0,0 +1,20 @@
++{ stdenv, fetchurl, intltool, pkgconfig, libqalculate, gtk, gnome2 }:
++stdenv.mkDerivation rec {
++  name = "qalculate-gtk-${version}";
++  version = "0.9.7";
++
++  src = fetchurl {
++    url = "mirror://sourceforge/qalculate/${name}.tar.gz";
++    sha256 = "0b986x5yny9vrzgxlbyg80b23mxylxv2zz8ppd9svhva6vi8xsm4";
++  };
++
++  nativeBuildInputs = [ intltool pkgconfig ];
++  buildInputs = [ libqalculate gtk gnome2.libglade gnome2.libgnome gnome2.scrollkeeper ];
++
++  meta = with stdenv.lib; {
++    description = "The ultimate desktop calculator";
++    homepage = http://qalculate.sourceforge.net;
++    maintainers = with maintainers; [ gebner ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cd9db514d58a..e076326fc9b5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2786,6 +2786,8 @@ let
  
- stdenv.mkDerivation rec {
-   name = "ffmpeg-${version}";
--  version = "2.7.1";
-+  version = "2.7.2";
+   ocz-ssd-guru = callPackage ../tools/misc/ocz-ssd-guru { };
  
-   src = fetchurl {
-     url = "https://www.ffmpeg.org/releases/${name}.tar.bz2";
--    sha256 = "087pyx1wxvniq3wgj6z80wrb7ampwwsmwndmr7lymzhm4iyvj1vy";
-+    sha256 = "1wlygd0jp34dk4qagi4h9psn4yk8zgyj7zy9lrpm5332mm87bsvw";
++  qalculate-gtk = callPackage ../applications/science/math/qalculate-gtk { };
++
+   qastools = callPackage ../tools/audio/qastools {
+     qt = qt4;
    };
- 
-   patchPhase = ''patchShebangs .'';
-diff --git a/pkgs/development/libraries/ffmpeg/2.7.nix b/pkgs/development/libraries/ffmpeg/2.7.nix
-index 3e4708fdf466..105239c48c9c 100644
---- a/pkgs/development/libraries/ffmpeg/2.7.nix
-+++ b/pkgs/development/libraries/ffmpeg/2.7.nix
-@@ -1,7 +1,7 @@
- { callPackage, ... } @ args:
- 
- callPackage ./generic.nix (args // rec {
--  version = "${branch}.1";
-+  version = "${branch}.2";
-   branch = "2.7";
--  sha256 = "087pyx1wxvniq3wgj6z80wrb7ampwwsmwndmr7lymzhm4iyvj1vy";
-+  sha256 = "1wlygd0jp34dk4qagi4h9psn4yk8zgyj7zy9lrpm5332mm87bsvw";
- })
