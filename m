@@ -1,54 +1,55 @@
-From: "Daniel Fox Franke" <dfoxfranke@gmail.com>
+From: "Tuomas Tynkkynen" <tuomas.tynkkynen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] policycoreutils: fix i686-linux compilation error, closes #9544
-Date: Thu, 28 May 2015 18:01:06 +0000
-Message-ID: <8043.patch.c6e2c62fe4a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] xrdb: Use mcpp as the preprocessor
+Date: Thu, 28 May 2015 18:01:07 +0000
+Message-ID: <8043.patch.6300b4717b72@nixpkgs.nixlore.dev>
 In-Reply-To: <8043@nixpkgs.nixlore.dev>
 References: <8043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8043/commits/c6e2c62fe4a78ef786448ddda813596590a3f91c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8043/commits/6300b4717b72941af093a0c3ff7efb4f14d0ed7f
 X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds a patch to quiet a compiler warning which would be harmless
-except that it breaks the build due to use of -Werror.
-See http://hydra.nixos.org/build/25151888/nixlog/1
----
- pkgs/os-specific/linux/policycoreutils/default.nix   |  2 ++
- .../linux/policycoreutils/fix-printf-type.patch      | 12 ++++++++++++
- 2 files changed, 14 insertions(+)
- create mode 100644 pkgs/os-specific/linux/policycoreutils/fix-printf-type.patch
+Close #9501, fixes #9480.
 
-diff --git a/pkgs/os-specific/linux/policycoreutils/default.nix b/pkgs/os-specific/linux/policycoreutils/default.nix
-index 4eb8394a4d34..1933523d9c2d 100644
---- a/pkgs/os-specific/linux/policycoreutils/default.nix
-+++ b/pkgs/os-specific/linux/policycoreutils/default.nix
-@@ -12,6 +12,8 @@ stdenv.mkDerivation rec {
-     sha256 = "0y9l9k60iy21hj0lcvfdfxs1fxydg6d3pxp9rhy7hwr4y5vgh6dq";
+By default, xrdb uses GCC as the preprocessor at runtime for X resource files.
+However, gcc is a large dependency, so replace it with mcpp, a much smaller
+preprocessor (currently under a megabyte on i686).
+
+Arch Linux already does this as well, so this should be relatively safe:
+https://projects.archlinux.org/svntogit/packages.git/tree/trunk/PKGBUILD?h=packages/xorg-xrdb
+
+(cherry picked from commit 6b866a37fc62321b42a6dd82f058d5c152c1c6e7)
+---
+ pkgs/servers/x11/xorg/overrides.nix | 4 ++++
+ pkgs/top-level/all-packages.nix     | 2 +-
+ 2 files changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+index 71185643a9e6..2036e62ee945 100644
+--- a/pkgs/servers/x11/xorg/overrides.nix
++++ b/pkgs/servers/x11/xorg/overrides.nix
+@@ -421,4 +421,8 @@ in
+     outputs = [ "out" "doc" ];
    };
  
-+  patches = [ ./fix-printf-type.patch ];
++  xrdb = attrs: attrs // {
++    configureFlags = "--with-cpp=${args.mcpp}/bin/mcpp";
++  };
 +
-   postPatch = ''
-     # Fix references to libsepol.a
-     find . -name Makefile -exec sed -i 's,[^ ]*/libsepol.a,${libsepol}/lib/libsepol.a,g' {} \;
-diff --git a/pkgs/os-specific/linux/policycoreutils/fix-printf-type.patch b/pkgs/os-specific/linux/policycoreutils/fix-printf-type.patch
-new file mode 100644
-index 000000000000..6ab2d6dccc73
---- /dev/null
-+++ b/pkgs/os-specific/linux/policycoreutils/fix-printf-type.patch
-@@ -0,0 +1,12 @@
-+diff -Nru policycoreutils-2.4/setfiles/restore.c policycoreutils-2.4.new/setfiles/restore.c
-+--- policycoreutils-2.4/setfiles/restore.c	2015-02-02 09:38:10.000000000 -0500
-++++ policycoreutils-2.4.new/setfiles/restore.c	2015-08-29 20:44:13.693023222 -0400
-+@@ -118,7 +118,7 @@
-+ 		r_opts->count++;
-+ 		if (r_opts->count % STAR_COUNT == 0) {
-+ 			if (r_opts->progress == 1) {
-+-				fprintf(stdout, "\r%luk", (size_t) r_opts->count / STAR_COUNT );
-++				fprintf(stdout, "\r%zuk", (size_t) r_opts->count / STAR_COUNT );
-+ 			} else {
-+ 				if (r_opts->nfile > 0) {
-+ 					progress = (r_opts->count < r_opts->nfile) ? (100.0 * r_opts->count / r_opts->nfile) : 100;
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bfc211310b42..57a50ed6970a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9359,7 +9359,7 @@ let
+   xorg = recurseIntoAttrs (import ../servers/x11/xorg/default.nix {
+     inherit clangStdenv fetchurl fetchgit fetchpatch stdenv pkgconfig intltool freetype fontconfig
+       libxslt expat libpng zlib perl mesa_drivers spice_protocol
+-      dbus libuuid openssl gperf m4 libevdev tradcpp libinput makeWrapper autoreconfHook
++      dbus libuuid openssl gperf m4 libevdev tradcpp libinput mcpp makeWrapper autoreconfHook
+       autoconf automake libtool xmlto asciidoc flex bison python mtdev pixman;
+     bootstrap_cmds = if stdenv.isDarwin then darwin.bootstrap_cmds else null;
+     mesa = mesa_noglu;
