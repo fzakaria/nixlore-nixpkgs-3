@@ -1,47 +1,59 @@
-From: "William A. Kennington III" <william@wkennington.com>
+From: "Nicolas Barbey" <nicolas.a.barbey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] nvidia: 352.30 -> 352.41
-Date: Thu, 28 May 2015 18:02:26 +0000
-Message-ID: <8043.patch.55c0a2ec2bd0@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] fuseiso: init at 20070708
+Date: Thu, 28 May 2015 18:02:27 +0000
+Message-ID: <8043.patch.1b0f19eab4e9@nixpkgs.nixlore.dev>
 In-Reply-To: <8043@nixpkgs.nixlore.dev>
 References: <8043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8043/commits/55c0a2ec2bd08dc96059df83d86bba80ccc83257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8043/commits/1b0f19eab4e92c16585f46fa62d62f9ab1d16db3
 X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dc506110c10d2308bfb87b6bf1f45d86f5e3e2e1)
+(cherry picked from commit b4215fdda5dfc99842149623ca1060827209eefd)
 ---
- pkgs/os-specific/linux/nvidia-x11/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/filesystems/fuseiso/default.nix | 19 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 21 insertions(+)
+ create mode 100644 pkgs/tools/filesystems/fuseiso/default.nix
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index cbd9a19777e5..1f581eb6de97 100644
---- a/pkgs/os-specific/linux/nvidia-x11/default.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
-@@ -12,7 +12,7 @@ assert (!libsOnly) -> kernel != null;
+diff --git a/pkgs/tools/filesystems/fuseiso/default.nix b/pkgs/tools/filesystems/fuseiso/default.nix
+new file mode 100644
+index 000000000000..161425ad137b
+--- /dev/null
++++ b/pkgs/tools/filesystems/fuseiso/default.nix
+@@ -0,0 +1,19 @@
++{ stdenv, fetchurl, pkgconfig, fuse, zlib, glib }:
++
++stdenv.mkDerivation rec {
++  name = "fuseiso-20070708";
++
++  src = fetchurl {
++    url = "http://sourceforge.net/projects/fuseiso/files/fuseiso/20070708/fuseiso-20070708.tar.bz2";
++    sha1 = "fe142556ad35dd7e5dc31a16183232a6e2da7692";  
++  };
++
++  buildInputs = [ pkgconfig fuse zlib glib ];
++
++  meta = {
++    homepage = http://sourceforge.net/projects/fuseiso;
++    description = "FUSE module to mount ISO filesystem images";
++    platforms = stdenv.lib.platforms.linux;
++    license = stdenv.lib.licenses.gpl2;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8f1b9838049f..cd9db514d58a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1575,6 +1575,8 @@ let
  
- let
+   fsfs = callPackage ../tools/filesystems/fsfs { };
  
--  versionNumber = "352.30";
-+  versionNumber = "352.41";
++  fuseiso = callPackage ../tools/filesystems/fuseiso { };
++
+   fuse_zip = callPackage ../tools/filesystems/fuse-zip { };
  
-   # Policy: use the highest stable version as the default (on our master).
-   inherit (stdenv.lib) makeLibraryPath;
-@@ -28,12 +28,12 @@ stdenv.mkDerivation {
-     if stdenv.system == "i686-linux" then
-       fetchurl {
-         url = "http://us.download.nvidia.com/XFree86/Linux-x86/${versionNumber}/NVIDIA-Linux-x86-${versionNumber}.run";
--        sha256 = "1qrjvf41zk50hw7gjiwg9jxwgpaarlwm019py4wfqgjgb1cbhgjn";
-+        sha256 = "1qzn6dhkrpkx015f7y9adafn7fmz7zbxbczzf9930li8pgvmmz5k";
-       }
-     else if stdenv.system == "x86_64-linux" then
-       fetchurl {
-         url = "http://us.download.nvidia.com/XFree86/Linux-x86_64/${versionNumber}/NVIDIA-Linux-x86_64-${versionNumber}-no-compat32.run";
--        sha256 = "1h7ghmykhdyy3n853s8yjzc0qbh50qb2kc0khz672b1rna4wqyhg";
-+        sha256 = "1k9hmmn5x9snzyggx23km64kjdqjh2kva090ha6mlayyyxrclz56";
-       }
-     else throw "nvidia-x11 does not support platform ${stdenv.system}";
- 
+   fuse_exfat = callPackage ../tools/filesystems/fuse-exfat { };
