@@ -1,61 +1,32 @@
 From: "Eelco Dolstra" <eelco.dolstra@logicblox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] programs.ssh.knownHosts: Use attribute name
-Date: Thu, 28 May 2015 18:01:37 +0000
-Message-ID: <8043.patch.11761d2117b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] Doh
+Date: Thu, 28 May 2015 18:01:38 +0000
+Message-ID: <8043.patch.42b95b2a3272@nixpkgs.nixlore.dev>
 In-Reply-To: <8043@nixpkgs.nixlore.dev>
 References: <8043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8043/commits/11761d2117b675629122e35e8e94175d8f394813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8043/commits/42b95b2a32721e78bff69e07d6be32f044bacd0b
 X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows writing:
-
-  programs.ssh.knownHosts."10.1.2.3".publicKey = "bar";
-
-instead of
-
-  programs.ssh.knownHosts = [ { hostNames = [ "10.1.2.3" ]; publicKey = "bar"; } ];
-
-(cherry picked from commit f6eece6f8f4aac8598aed0fbc8bfc2a621f33633)
+(cherry picked from commit 79a8a9327d836d51ed6d9f2752e7bb232e9890d8)
 ---
- nixos/modules/programs/ssh.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/applications/office/mmex/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/programs/ssh.nix b/nixos/modules/programs/ssh.nix
-index 87a00497621a..cf7ef455eb85 100644
---- a/nixos/modules/programs/ssh.nix
-+++ b/nixos/modules/programs/ssh.nix
-@@ -21,7 +21,7 @@ let
-   knownHosts = map (h: getAttr h cfg.knownHosts) (attrNames cfg.knownHosts);
+diff --git a/pkgs/applications/office/mmex/default.nix b/pkgs/applications/office/mmex/default.nix
+index 0a28ff9db700..c45eb7d53d0c 100644
+--- a/pkgs/applications/office/mmex/default.nix
++++ b/pkgs/applications/office/mmex/default.nix
+@@ -8,7 +8,7 @@ in
+   stdenv.mkDerivation {
+     name = "money-manager-ex-${version}";
  
-   knownHostsText = flip (concatMapStringsSep "\n") knownHosts
--    (h:
-+    (h: assert h.hostNames != [];
-       concatStringsSep "," h.hostNames + " "
-       + (if h.publicKey != null then h.publicKey else readFile h.publicKeyFile)
-     );
-@@ -102,7 +102,7 @@ in
- 
-       knownHosts = mkOption {
-         default = {};
--        type = types.loaOf (types.submodule {
-+        type = types.loaOf (types.submodule ({ name, ... }: {
-           options = {
-             hostNames = mkOption {
-               type = types.listOf types.str;
-@@ -136,7 +136,10 @@ in
-               '';
-             };
-           };
--        });
-+          config = {
-+            hostNames = mkDefault [ name ];
-+          };
-+        }));
-         description = ''
-           The set of system-wide known SSH hosts.
-         '';
+-    src = fetchurl {
++    src = fetchsvn {
+       url = "https://moneymanagerex.svn.sourceforge.net/svnroot/moneymanagerex/tags/releases/${version}";
+       sha256 = "0mby1p01fyxk5pgd7h3919q91r10zbfk16rfz1kbchqxqz87x4jq";
+     };
