@@ -1,15 +1,15 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Update tribler
-Date: Tue, 26 May 2015 10:35:50 +0000
-Message-ID: <5418.c105483481@nixpkgs.nixlore.dev>
-In-Reply-To: <5418@nixpkgs.nixlore.dev>
-References: <5418@nixpkgs.nixlore.dev>
+Subject: Re: mysql-workbench refers to /bin/bash
+Date: Thu, 28 May 2015 16:41:47 +0000
+Message-ID: <5226.closed.1432831307@nixpkgs.nixlore.dev>
+In-Reply-To: <5226@nixpkgs.nixlore.dev>
+References: <5226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5418#issuecomment-105483481
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5226
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Where are we at? Can we merge, close? See also #7012
+Closed.
