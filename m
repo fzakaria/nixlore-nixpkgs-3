@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] added cmake flag to prevent autodetection of SDK directory
-Date: Thu, 28 May 2015 10:02:54 +0000
-Message-ID: <8023.c106257409@nixpkgs.nixlore.dev>
-In-Reply-To: <8023@nixpkgs.nixlore.dev>
-References: <8023@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] more cygwin fixes
+Date: Thu, 28 May 2015 10:11:30 +0000
+Message-ID: <8035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8023#issuecomment-106257409
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8035
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti, there was a general attempt along these lines https://github.com/NixOS/nixpkgs/pull/7141, but no successful one so far AFAIK.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8035
+base-commit: 831d597bfab70bf2952f9573b2cacc9d1c56de1c
