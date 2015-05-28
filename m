@@ -1,15 +1,15 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sane: Fix evaluation on ARM.
-Date: Tue, 26 May 2015 10:47:27 +0000
-Message-ID: <6216.c105485724@nixpkgs.nixlore.dev>
-In-Reply-To: <6216@nixpkgs.nixlore.dev>
-References: <6216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] Cygwin hooks for stdenvNative and cygwin fixes for various packages
+Date: Thu, 28 May 2015 08:17:31 +0000
+Message-ID: <6101.c106225709@nixpkgs.nixlore.dev>
+In-Reply-To: <6101@nixpkgs.nixlore.dev>
+References: <6101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6216#issuecomment-105485724
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6101#issuecomment-106225709
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we resolve this?
+"if" was used instead of "stdenv.lib.optional/stdenv.lib.optionals/stdenv.lib.optionalString" to not trigger stdenv rebuild.
