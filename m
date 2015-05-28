@@ -1,31 +1,15 @@
-From: "Sami BOUHLEL" <sami.bouhlel@predictix.com>
+From: "thinkpad20" <thinkpad20@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] added support for boto 2.38.0
-Date: Thu, 28 May 2015 20:35:18 +0000
-Message-ID: <8048.patch.fb310a6998fa@nixpkgs.nixlore.dev>
-In-Reply-To: <8048@nixpkgs.nixlore.dev>
-References: <8048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Liblapack atlas dependency optional
+Date: Thu, 28 May 2015 20:40:36 +0000
+Message-ID: <8042.c106589507@nixpkgs.nixlore.dev>
+In-Reply-To: <8042@nixpkgs.nixlore.dev>
+References: <8042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8048/commits/fb310a6998fa39162fba94ddd205177a3c59710d
-X-GitHub-Login: Bsami
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8042#issuecomment-106589507
+X-GitHub-Login: thinkpad20
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b95c90efab3f..542555fdebd6 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1298,7 +1298,7 @@ let
- 
-     src = pkgs.fetchurl {
-       url = "https://github.com/boto/boto/archive/${version}.tar.gz";
--      sha256 = "f2659f9b9d4f183a997ad0fc87f99f8cd3998df887fdadd3b776dada2b1df550";
-+      sha256 = "0l7m3lmxmnknnz9svzc7z26rklwckzwqgz6hgackl62gkndryrgj";
-     };
- 
-     checkPhase = ''
+@peti I could easily change to a two-file solution, but I just don't see the benefit to it. What's the argument for having two almost identical files, beyond the fact that almost no other package does it (which sounds mostly like argumentum ad populum)? DRY is one of the more important tenets of software engineering after all...
