@@ -1,147 +1,51 @@
 From: "Rok Garbas" <rok@garbas.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] cygwin: patch boehm-gc on cygwin
-Date: Thu, 28 May 2015 10:11:34 +0000
-Message-ID: <8035.patch.8bebcd5d4084@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] cygwin: for 2.7.10 export-PyNode_SizeOf patch not needed anymore
+Date: Thu, 28 May 2015 10:11:35 +0000
+Message-ID: <8035.patch.93d507cac874@nixpkgs.nixlore.dev>
 In-Reply-To: <8035@nixpkgs.nixlore.dev>
 References: <8035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8035/commits/8bebcd5d40841baf7c8908606f6a6b46ae23605f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8035/commits/93d507cac874df274992c6038a07ca91994fc6d9
 X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/boehm-gc/cygwin.patch           | 108 ++++++++++++++++++
- .../libraries/boehm-gc/default.nix            |   2 +
- 2 files changed, 110 insertions(+)
- create mode 100644 pkgs/development/libraries/boehm-gc/cygwin.patch
+ .../python/2.7/2.7.5-export-PyNode_SizeOf.patch     | 13 -------------
+ .../development/interpreters/python/2.7/default.nix |  1 -
+ 2 files changed, 14 deletions(-)
+ delete mode 100644 pkgs/development/interpreters/python/2.7/2.7.5-export-PyNode_SizeOf.patch
 
-diff --git a/pkgs/development/libraries/boehm-gc/cygwin.patch b/pkgs/development/libraries/boehm-gc/cygwin.patch
-new file mode 100644
-index 000000000000..25c6b9f06f31
---- /dev/null
-+++ b/pkgs/development/libraries/boehm-gc/cygwin.patch
-@@ -0,0 +1,108 @@
-+--- gc-7.2/include/gc.h	2014-06-01 19:00:48.000000000 +0200
-++++ gc-7.2/include/gc.h	2015-05-27 12:55:42.248984200 +0200
-+@@ -1386,7 +1386,14 @@
-+ /* THREAD_LOCAL_ALLOC defined and the initial allocation call is not    */
-+ /* to GC_malloc() or GC_malloc_atomic().                                */
-+ 
-+-#ifdef __CYGWIN32__
-++#ifdef __CYGWIN__
-++#ifdef __x86_64__
-++  extern int __data_start__[], __data_end__[], __bss_start__[], __bss_end__[];
-++#define GC_DATASTART (__data_start__ < __bss_start__ ?\
-++                      (void *)__data_start__ : (void *)__bss_start__)
-++#define GC_DATAEND (__data_end__ < __bss_end__ ?\
-++                      (void *)__data_end__ : (void *)__bss_end__)
-++#else
-+   /* Similarly gnu-win32 DLLs need explicit initialization from the     */
-+   /* main program, as does AIX.                                         */
-+   extern int _data_start__[], _data_end__[], _bss_start__[], _bss_end__[];
-+@@ -1394,6 +1401,7 @@
-+                        (void *)_data_start__ : (void *)_bss_start__)
-+ # define GC_DATAEND (_data_end__ > _bss_end__ ? \
-+                      (void *)_data_end__ : (void *)_bss_end__)
-++#endif
-+ # define GC_INIT_CONF_ROOTS GC_add_roots(GC_DATASTART, GC_DATAEND); \
-+                                  GC_gcollect() /* For blacklisting. */
-+         /* Required at least if GC is in a DLL.  And doesn't hurt. */
-+--- gc-7.2/include/private/gcconfig.h	2014-06-01 19:00:48.000000000 +0200
-++++ gc-7.2/include/private/gcconfig.h	2015-05-27 12:46:01.864338700 +0200
-+@@ -441,10 +441,20 @@
-+ #   endif
-+ #   define mach_type_known
-+ # endif
-+-# if defined(__CYGWIN32__) || defined(__CYGWIN__)
-++# if defined(__CYGWIN32__)
-+ #   define I386
-+ #   define CYGWIN32
-+ #   define mach_type_known
-++#if defined(__CYGWIN__)
-++#  if defined(__LP64__)
-++#    define X86_64
-++#    define mach_type_known
-++#  else
-++#    define I386
-++#  endif
-++#  define CYGWIN32
-++#  define mach_type_known
-++#endif
-+ # endif
-+ # if defined(__MINGW32__) && !defined(mach_type_known)
-+ #   define I386
-+@@ -511,6 +521,16 @@
-+ #    define mach_type_known
-+ # endif
-+ 
-++#if defined(__CYGWIN__)
-++#  if defined(__LP64__)
-++#    define X86_64
-++#    define mach_type_known
-++#  else
-++#    define I386
-++#  endif
-++#  define CYGWIN32
-++#  define mach_type_known
-++#endif
-+ /* Feel free to add more clauses here */
-+ 
-+ /* Or manually define the machine type here.  A machine type is         */
-+@@ -2279,6 +2299,20 @@
-+ #       define GWW_VDB
-+ #       define DATAEND  /* not needed */
-+ #   endif
-++
-++#   ifdef CYGWIN32
-++#       define OS_TYPE "CYGWIN32"
-++#       define DATASTART ((ptr_t)GC_DATASTART)  /* From gc.h */
-++#       define DATAEND   ((ptr_t)GC_DATAEND)
-++#       define ALIGNMENT 8
-++#       undef STACK_GRAN
-++#       define STACK_GRAN 0x10000
-++#       ifdef USE_MMAP
-++#         define NEED_FIND_LIMIT
-++#         define USE_MMAP_ANON
-++#       endif
-++#   endif
-++
-+ # endif /* X86_64 */
-+ 
-+ # ifdef HEXAGON
-+--- gc-7.2/os_dep.c	2015-05-27 12:25:29.097698800 +0200
-++++ gc-7.2/os_dep.c	2015-05-27 12:48:23.714600800 +0200
-+@@ -764,10 +764,16 @@
-+     /* gcc version of boehm-gc).                                        */
-+     GC_API int GC_CALL GC_get_stack_base(struct GC_stack_base *sb)
-+     {
-++# ifdef __x86_64__
-++      PNT_TIB pTib = NtCurrentTeb();
-++      void * _tlsbase = pTib->StackBase;
-++      /*void * _tlsbase = NtCurrentTeb()->pTib.StackBase;*/
-++      /*extern void * _tlsbase __asm__ ("%gs:8");*/
-++# else
-+       void * _tlsbase;
-+-
-+       __asm__ ("movl %%fs:4, %0"
-+                : "=r" (_tlsbase));
-++# endif
-+       sb -> mem_base = _tlsbase;
-+       return GC_SUCCESS;
-+     }
-diff --git a/pkgs/development/libraries/boehm-gc/default.nix b/pkgs/development/libraries/boehm-gc/default.nix
-index d71440a61d87..158f4b227dd3 100644
---- a/pkgs/development/libraries/boehm-gc/default.nix
-+++ b/pkgs/development/libraries/boehm-gc/default.nix
-@@ -8,6 +8,8 @@ stdenv.mkDerivation rec {
-     sha256 = "119x7p1cqw40mpwj80xfq879l9m1dkc7vbc1f3bz3kvkf8bf6p16";
-   };
+diff --git a/pkgs/development/interpreters/python/2.7/2.7.5-export-PyNode_SizeOf.patch b/pkgs/development/interpreters/python/2.7/2.7.5-export-PyNode_SizeOf.patch
+deleted file mode 100644
+index e5efd6266902..000000000000
+--- a/pkgs/development/interpreters/python/2.7/2.7.5-export-PyNode_SizeOf.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-For the parser extension
+-
+---- origsrc/Include/node.h	2013-05-11 22:32:41.000000000 -0500
+-+++ src/Include/node.h	2013-06-04 02:55:03.949347500 -0500
+-@@ -21,7 +21,7 @@ PyAPI_FUNC(int) PyNode_AddChild(node *n,
+-                                       char *str, int lineno, int col_offset);
+- PyAPI_FUNC(void) PyNode_Free(node *n);
+- #ifndef Py_LIMITED_API
+--Py_ssize_t _PyNode_SizeOf(node *n);
+-+PyAPI_FUNC(Py_ssize_t) _PyNode_SizeOf(node *n);
+- #endif
+- 
+- /* Node access functions */
+diff --git a/pkgs/development/interpreters/python/2.7/default.nix b/pkgs/development/interpreters/python/2.7/default.nix
+index eebd4514571e..e67c26829984 100644
+--- a/pkgs/development/interpreters/python/2.7/default.nix
++++ b/pkgs/development/interpreters/python/2.7/default.nix
+@@ -51,7 +51,6 @@ let
+       ./2.7.3-dylib.patch
+       ./2.7.3-getpath-exe-extension.patch
+       ./2.7.3-no-libm.patch
+-      ./2.7.5-export-PyNode_SizeOf.patch
+     ];
  
-+  patches = if stdenv.isCygwin then [ ./cygwin.patch ] else null;
-+
-   configureFlags =
-     [ "--enable-cplusplus" ]
-     ++ lib.optional enableLargeConfig "--enable-large-config";
+   preConfigure = ''
