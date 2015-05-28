@@ -1,45 +1,27 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "thinkpad20" <thinkpad20@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] ssreflect, mathcomp: better package names
-Date: Thu, 28 May 2015 18:44:20 +0000
-Message-ID: <8044.patch.cd3a7d5be6f9@nixpkgs.nixlore.dev>
-In-Reply-To: <8044@nixpkgs.nixlore.dev>
-References: <8044@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Test suites and working OSX builds for numpy and scipy
+Date: Thu, 28 May 2015 18:56:19 +0000
+Message-ID: <8045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8044/commits/cd3a7d5be6f9ae699fd4d1f3f4101fa31ba96ed6
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8045
+X-GitHub-Login: thinkpad20
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/coq-modules/mathcomp/generic.nix  | 2 +-
- pkgs/development/coq-modules/ssreflect/generic.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+Depends on #8042.
 
-diff --git a/pkgs/development/coq-modules/mathcomp/generic.nix b/pkgs/development/coq-modules/mathcomp/generic.nix
-index 3748152b68a7..56838734b6d3 100644
---- a/pkgs/development/coq-modules/mathcomp/generic.nix
-+++ b/pkgs/development/coq-modules/mathcomp/generic.nix
-@@ -5,7 +5,7 @@
- 
- stdenv.mkDerivation {
- 
--  name = "coq-${coq.coq-version}-mathcomp-1.5";
-+  name = "coq-mathcomp-1.5-${coq.coq-version}";
- 
-   inherit src;
- 
-diff --git a/pkgs/development/coq-modules/ssreflect/generic.nix b/pkgs/development/coq-modules/ssreflect/generic.nix
-index dffa895da5fc..e208f1cc25a8 100644
---- a/pkgs/development/coq-modules/ssreflect/generic.nix
-+++ b/pkgs/development/coq-modules/ssreflect/generic.nix
-@@ -5,7 +5,7 @@
- 
- stdenv.mkDerivation {
- 
--  name = "coq-${coq.coq-version}-ssreflect-1.5";
-+  name = "coq-ssreflect-1.5-${coq.coq-version}";
- 
-   inherit src;
- 
+This does a few things:
+- No longer using `doCheck = false` for numpy and scipy. Wrote a `checkPhase` that will run through the test suites of these apps.
+- Creating a `site.cfg` which will instruct numpy/scipy to use atlas.
+  - This is essential for OS X, because the way that the dependency checker for numpy works (see [here](https://github.com/numpy/numpy/blob/467d4e16d77a2e7c131aac53c639e82b754578c7/numpy/distutils/system_info.py#L1509)), it will prioritize the impure detection of the `Accelerate` framework over the `BLAS` and `LAPACK` directives that the current derivation uses.
+- Using `atlasWithLapack` as input.
+  - This is preferable because, in the existing nixpkgs, liblapack depends on atlas anyway, which means that not only was this expensive dependency being built, it wasn't even being used.
+  - If no lapack is present in atlas, numpy will not find it on its own (or I haven't figured out how to make it), but if atlas is built with lapack, it will find it OK.
+  - Using `openblas` as we have done previously causes segfaults in numpy's test suite.
+- Both packages build successfully (including of course their test suites) on OS X.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8045
+base-commit: 2927efe62e02f3a397b105c7c7d7ae77f43d4d01
