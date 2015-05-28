@@ -1,37 +1,31 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "William A. Kennington III" <william@wkennington.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] opencv3: unbreak build (set "-DWITH_IPP=OFF")
-Date: Thu, 28 May 2015 18:01:58 +0000
-Message-ID: <8043.patch.c228f1b55992@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] syncthing: Fix top-level expression
+Date: Thu, 28 May 2015 18:01:59 +0000
+Message-ID: <8043.patch.02a7cb17e671@nixpkgs.nixlore.dev>
 In-Reply-To: <8043@nixpkgs.nixlore.dev>
 References: <8043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8043/commits/c228f1b559925e7e53092321b1929bb72dbc5e7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8043/commits/02a7cb17e671fb6c106c8209ad7eca3ff2443a87
 X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OpenCV tries to download IPP itself at build time. That doesn't work
-well with nix.
-
-(cherry picked from commit fe85ba58061356aff60ac6d6d1f8adf4a20361b2)
 ---
- pkgs/development/libraries/opencv/3.x.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/opencv/3.x.nix b/pkgs/development/libraries/opencv/3.x.nix
-index eae31df47964..eed77b9113a4 100644
---- a/pkgs/development/libraries/opencv/3.x.nix
-+++ b/pkgs/development/libraries/opencv/3.x.nix
-@@ -18,6 +18,10 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 45b9dc0252a1..e758474e7fc1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12883,7 +12883,7 @@ let
  
-   nativeBuildInputs = [ cmake pkgconfig ];
+   symlinks = callPackage ../tools/system/symlinks { };
  
-+  # TODO: Pre-download IPP so that OpenCV doesn't try to download it itself
-+  # (which fails).
-+  cmakeFlags = [ "-DWITH_IPP=OFF" ];
-+
-   enableParallelBuilding = true;
+-  syncthing = callPackage ../applications/networking/syncthing { };
++  syncthing = (callPackage ../applications/networking/syncthing { }).bin // { outputs = [ "bin" ]; };
  
-   meta = {
+   # linux only by now
+   synergy = callPackage ../applications/misc/synergy { };
