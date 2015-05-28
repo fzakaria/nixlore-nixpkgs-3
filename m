@@ -1,40 +1,52 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] libvdpau: security update 1.1 -> 1.1.1
-Date: Thu, 28 May 2015 18:02:02 +0000
-Message-ID: <8043.patch.c992f4464418@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] nvidia-x11: don't install libvdpau* that we have already
+Date: Thu, 28 May 2015 18:02:03 +0000
+Message-ID: <8043.patch.e0ce2921eec8@nixpkgs.nixlore.dev>
 In-Reply-To: <8043@nixpkgs.nixlore.dev>
 References: <8043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8043/commits/c992f44644184bd75482f643bbb78802ba96ee09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8043/commits/e0ce2921eec8cd3cba62847cc14afc77d2de9be8
 X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CVE-2015-{5198,5199,5200}
+Besides being redundant to inject libvdpau via LD_LIBRARY_PATH,
+currently the drivers come with a vulnerable version.
+https://devtalk.nvidia.com/default/topic/873035
 
-(cherry picked from commit 5d5c053f6886ddbf1b1b45d1de87e5336b94280b)
+(cherry picked from commit 1464a4de57a07bd10827283c3d41b03bea9cc63d)
 ---
- pkgs/development/libraries/libvdpau/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/nvidia-x11/builder-legacy340.sh | 3 +++
+ pkgs/os-specific/linux/nvidia-x11/builder.sh           | 3 +++
+ 2 files changed, 6 insertions(+)
 
-diff --git a/pkgs/development/libraries/libvdpau/default.nix b/pkgs/development/libraries/libvdpau/default.nix
-index a6da96dc863e..6c5d5a91ad88 100644
---- a/pkgs/development/libraries/libvdpau/default.nix
-+++ b/pkgs/development/libraries/libvdpau/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, pkgconfig, xorg }:
+diff --git a/pkgs/os-specific/linux/nvidia-x11/builder-legacy340.sh b/pkgs/os-specific/linux/nvidia-x11/builder-legacy340.sh
+index 07cc1a85de0b..d0eec0f7403b 100755
+--- a/pkgs/os-specific/linux/nvidia-x11/builder-legacy340.sh
++++ b/pkgs/os-specific/linux/nvidia-x11/builder-legacy340.sh
+@@ -107,6 +107,9 @@ installPhase() {
+     #patchelf --set-rpath $out/lib:$glPath $out/lib/libvdpau_nvidia.so.*.*
+     #patchelf --set-rpath $cudaPath $out/lib/libcuda.so.*.*
+     #patchelf --set-rpath $openclPath $out/lib/libnvidia-opencl.so.*.*
++
++    # we distribute these separately in `libvdpau`
++    rm "$out"/lib/libvdpau{.*,_trace.*}
+ }
  
- stdenv.mkDerivation rec {
--  name = "libvdpau-1.1";
-+  name = "libvdpau-1.1.1";
  
-   src = fetchurl {
--    url = "http://people.freedesktop.org/~aplattner/vdpau/${name}.tar.gz";
--    sha256 = "069r4qc934xw3z20hpmg0gx0al7fl1kdik1r46x2dgr0ya1yg95f";
-+    url = "http://people.freedesktop.org/~aplattner/vdpau/${name}.tar.bz2";
-+    sha256 = "857a01932609225b9a3a5bf222b85e39b55c08787d0ad427dbd9ec033d58d736";
-   };
+diff --git a/pkgs/os-specific/linux/nvidia-x11/builder.sh b/pkgs/os-specific/linux/nvidia-x11/builder.sh
+index 1198208c9da8..ba65089a4f73 100755
+--- a/pkgs/os-specific/linux/nvidia-x11/builder.sh
++++ b/pkgs/os-specific/linux/nvidia-x11/builder.sh
+@@ -122,6 +122,9 @@ installPhase() {
  
-   buildInputs = with xorg; [ pkgconfig dri2proto libXext ];
+     # For simplicity and dependency reduction, don't support the gtk3 interface.
+     rm $out/lib/libnvidia-gtk3.*
++
++    # we distribute these separately in `libvdpau`
++    rm "$out"/lib/libvdpau{.*,_trace.*}
+ }
+ 
+ 
