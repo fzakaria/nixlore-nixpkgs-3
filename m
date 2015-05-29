@@ -1,15 +1,20 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Updated: io.js from v1.6.4 to v.2.1.0
-Date: Fri, 29 May 2015 20:47:47 +0000
-Message-ID: <8063.merged.1432932467@nixpkgs.nixlore.dev>
-In-Reply-To: <8063@nixpkgs.nixlore.dev>
-References: <8063@nixpkgs.nixlore.dev>
+Subject: Samba and it's dependencies
+Date: Fri, 29 May 2015 20:48:08 +0000
+Message-ID: <8067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8063
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8067
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 02895e82111c87f3e22703be4eb6b9469eb0e092.
+Why do we have `ceph`, `openldap`, `cups` etc. enabled by default in `samba4`?
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/all-packages.nix#L8975
+That makes a big overhead on desktop systems, where ceph and openldap are not needed in general.
+I think it's better to disable them from current `samba4` pkg. And make smth like `samba_full` instead of `samba_light`.
+cc @wkennington @rickynils @vcunat @edolstra @oxij @edwtjo
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/8067
