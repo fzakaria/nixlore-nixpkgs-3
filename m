@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] Cygwin hooks for stdenvNative and cygwin fixes for various packages
-Date: Thu, 28 May 2015 09:09:38 +0000
-Message-ID: <6101.c106242708@nixpkgs.nixlore.dev>
-In-Reply-To: <6101@nixpkgs.nixlore.dev>
-References: <6101@nixpkgs.nixlore.dev>
+Subject: Re: GHC on MacOSX Yosemite can't include <math.h> because it lives in /usr/include, which isn't searched
+Date: Fri, 29 May 2015 12:12:50 +0000
+Message-ID: <6390.c106785072@nixpkgs.nixlore.dev>
+In-Reply-To: <6390@nixpkgs.nixlore.dev>
+References: <6390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6101#issuecomment-106242708
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6390#issuecomment-106785072
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see; github doesn't notify participants when you add or change PR commits.
+I wonder what the state of this issue is? Would it be possible to document the problem (and the current solution) on https://nixos.org/wiki/Haskell?
+
+Does anyone feel strongly about keeping this ticket open?
