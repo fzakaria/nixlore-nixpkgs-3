@@ -1,73 +1,27 @@
-From: "Bart Brouns" <bart@magnetopon.nl>
+From: "nckx" <nckx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] init ladspaPlugins-git at git-2015-03-04
-Date: Fri, 29 May 2015 10:48:18 +0000
-Message-ID: <8055.patch.1b4e5121549d@nixpkgs.nixlore.dev>
-In-Reply-To: <8055@nixpkgs.nixlore.dev>
-References: <8055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Update: neovim
+Date: Fri, 29 May 2015 11:13:56 +0000
+Message-ID: <7956.c106777006@nixpkgs.nixlore.dev>
+In-Reply-To: <7956@nixpkgs.nixlore.dev>
+References: <7956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8055/commits/1b4e5121549d84a6573de39c361d47cadad56157
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7956#issuecomment-106777006
+X-GitHub-Login: nckx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/audio/ladspa-plugins/git.nix | 32 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 +++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/applications/audio/ladspa-plugins/git.nix
+@matthiasbeyer:
 
-diff --git a/pkgs/applications/audio/ladspa-plugins/git.nix b/pkgs/applications/audio/ladspa-plugins/git.nix
-new file mode 100644
-index 000000000000..e9ab932a88e4
---- /dev/null
-+++ b/pkgs/applications/audio/ladspa-plugins/git.nix
-@@ -0,0 +1,32 @@
-+{ stdenv, fetchgit, automake, autoreconfHook, fftw, gettext, ladspaH, libxml2, pkgconfig, perl, perlPackages }:
-+
-+stdenv.mkDerivation {
-+  name = "swh-plugins-git-2015-03-04";
-+
-+  src = fetchgit {
-+    url = https://github.com/swh/ladspa.git;
-+    rev = "4b8437e8037cace3d5bf8ce6d1d1da0182aba686";
-+    sha256 = "7d9aa13a064903b330bd52e35c1f810f1c8a253ea5eb4e5a3a69a051af03150e";
-+  };
-+
-+  buildInputs = [ automake autoreconfHook fftw gettext ladspaH libxml2 pkgconfig perl perlPackages.XMLParser ];
-+
-+  patchPhase = ''
-+    patchShebangs .
-+    patchShebangs ./metadata/
-+    cp ${automake}/share/automake-*/mkinstalldirs .
-+  '';
-+
-+  configurePhase = ''
-+    autoreconf -i
-+    ./configure --prefix=$out
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    homepage = http://plugin.org.uk/;
-+    description = "LADSPA format audio plugins";
-+    license = licenses.gpl2;
-+    maintainers = [ maintainers.magnetophon ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6c675ec15235..4c6df0c5c4eb 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11581,6 +11581,10 @@ let
-     fftw = fftwSinglePrec;
-   };
- 
-+  ladspaPlugins-git = callPackage ../applications/audio/ladspa-plugins/git.nix {
-+    fftw = fftwSinglePrec;
-+  };
-+
-   ladspa-sdk = callPackage ../applications/audio/ladspa-sdk { };
- 
-   caps = callPackage ../applications/audio/caps { };
+I'd started a similar patch mere hours before, which I admittedly spent my sweet time testing and merging. The forking silliness also ~~pi~~threw me off. Rename your forks, people...
+
+Relevant differences:
+- The package is now named `neovim-${date}`, as it should be. Versions should start with a number or Nix won't treat them as such. No "latest" or "nightly", I'm afraid.
+- It only bundles neovim's `libvterm`, but uses `libmsgpack` and `unibilium` from nixpkgs. I also got the `<glib.h>` error. No idea how I solved it.
+
+If you have the cycles to spare, you can update to af15a20 and try it out. Let me know what breaks; I've been too gentle to it so far.
+
+> Unfortunately, I cannot build due to a build error (which shouldn't occour, I guess). Can you reproduce?
+
+For future reference: the build fails because the attribute `licenses.lgpl-3` that you used in `unibilium` doesn't exist. It's either `lgpl3` or `lgpl3Plus`.
