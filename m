@@ -1,15 +1,15 @@
-From: "Havvy" <Havvy@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update io.js
-Date: Fri, 29 May 2015 09:17:40 +0000
-Message-ID: <7907.c106753420@nixpkgs.nixlore.dev>
-In-Reply-To: <7907@nixpkgs.nixlore.dev>
-References: <7907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Debian package list typo fix! s/wheezy/jessie/
+Date: Fri, 29 May 2015 09:17:46 +0000
+Message-ID: <8053.c106753452@nixpkgs.nixlore.dev>
+In-Reply-To: <8053@nixpkgs.nixlore.dev>
+References: <8053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7907#issuecomment-106753420
-X-GitHub-Login: Havvy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8053#issuecomment-106753452
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Openssl 1.0.2a has been packaged. Taking my hand at this again.
+[merged](http://git.io/vk4aC)
