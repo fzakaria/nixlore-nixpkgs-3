@@ -1,15 +1,19 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "Havvy" <Havvy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tetraproc: add missing Xorg libs & ensure Jack is in PATH
-Date: Fri, 29 May 2015 18:18:07 +0000
-Message-ID: <8058.merged.1432923487@nixpkgs.nixlore.dev>
-In-Reply-To: <8058@nixpkgs.nixlore.dev>
-References: <8058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Updated: io.js from v1.6.4 to v.2.1.0
+Date: Fri, 29 May 2015 19:07:09 +0000
+Message-ID: <8063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8058
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8063
+X-GitHub-Login: Havvy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7621bea14229e847f40e45edcf89ca2d5ff4ad81.
+Thanks for all the hard word for people who've updated dependencies (http-parser, libuv, and openssl) to make this possible.
+
+Closes #9707
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8063
+base-commit: 84208c3d0001c9a3f5d79d7512a2eeec07fd0d47
