@@ -1,17 +1,15 @@
-From: "nckx" <nckx@users.noreply.github.com>
+From: "adnelson" <adnelson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Update: neovim
-Date: Fri, 29 May 2015 20:02:26 +0000
-Message-ID: <7956.c106919593@nixpkgs.nixlore.dev>
-In-Reply-To: <7956@nixpkgs.nixlore.dev>
-References: <7956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Liblapack atlas dependency optional
+Date: Fri, 29 May 2015 20:18:13 +0000
+Message-ID: <8042.c106924661@nixpkgs.nixlore.dev>
+In-Reply-To: <8042@nixpkgs.nixlore.dev>
+References: <8042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7956#issuecomment-106919593
-X-GitHub-Login: nckx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8042#issuecomment-106924661
+X-GitHub-Login: adnelson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> At least, your changes look much more complex (so I think they are much more flexible) as mine!
-
-:grinning:
+@peti OK, so I put all for permutations (two versions, with/out atlas) in `all-packages.nix`, and kept `liblapack` and `liblapack_3_5_0`, as defaulting to having atlas as a dependency.
