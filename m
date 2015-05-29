@@ -1,15 +1,15 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Waking from suspend did not work
-Date: Thu, 28 May 2015 19:09:14 +0000
-Message-ID: <7271.c106568746@nixpkgs.nixlore.dev>
-In-Reply-To: <7271@nixpkgs.nixlore.dev>
-References: <7271@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild fails with "gitolite-init Fatal: fingerprinting failed for..."
+Date: Fri, 29 May 2015 01:18:57 +0000
+Message-ID: <7340.c106647846@nixpkgs.nixlore.dev>
+In-Reply-To: <7340@nixpkgs.nixlore.dev>
+References: <7340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7271#issuecomment-106568746
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7340#issuecomment-106647846
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also this guideline: http://kernelnewbies.org/FoundBug
+The keydir should be in your gitolite datadir, which is /var/lib/gitolite in the default settings.
