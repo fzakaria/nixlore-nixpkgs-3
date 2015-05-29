@@ -1,15 +1,15 @@
-From: "svenkeidel" <svenkeidel@users.noreply.github.com>
+From: "thinkpad20" <thinkpad20@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zeal: add xcb-util-keysyms to buildInputs
-Date: Thu, 28 May 2015 23:12:33 +0000
-Message-ID: <8009.c106624376@nixpkgs.nixlore.dev>
-In-Reply-To: <8009@nixpkgs.nixlore.dev>
-References: <8009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Liblapack atlas dependency optional
+Date: Fri, 29 May 2015 02:47:23 +0000
+Message-ID: <8042.c106663972@nixpkgs.nixlore.dev>
+In-Reply-To: <8042@nixpkgs.nixlore.dev>
+References: <8042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8009#issuecomment-106624376
-X-GitHub-Login: svenkeidel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8042#issuecomment-106663972
+X-GitHub-Login: thinkpad20
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For some reason it worked for me without xcb-util-keysyms. But the project lists xcb-util-keysyms as an official [dependency](https://github.com/zealdocs/zeal#requirements), so I guess it is ok. I'm good with the change.
+@peti I think it's a bit unfortunate that you're not addressing my arguments in favor of consolidation: I'm not trying to pick a fight; I just struggle to think of what advantage there is in maintaining two identical files over having one. I'd be happy to hear what those advantages are. But at the end of the day the silly thing is that a piece of beneficial functionality would be held hostage over a point such as this. So I've restored the original configuration, albeit with the cmake modification that my earlier pull request had and other functionality changes I described.
