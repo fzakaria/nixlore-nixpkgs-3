@@ -1,18 +1,19 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "codyopel" <codyopel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-unstable hasn't updated for 14 days
-Date: Fri, 29 May 2015 12:10:17 +0000
-Message-ID: <8057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tetraproc: add missing Xorg libs & ensure Jack is in PATH
+Date: Fri, 29 May 2015 12:57:40 +0000
+Message-ID: <8058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8057
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8058
+X-GitHub-Login: codyopel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The last successful update occurred on [May 15](https://github.com/NixOS/nixpkgs-channels/tree/nixos-unstable), commit f93a8ee1105f4cc3770ce339a8c1a4acea3b2fb6.
+Fixes certain UI elements such as sliders not working.
 
-http://hydra.nixos.org/job/nixos/trunk-combined/tested seems to suggest that `vm-test-run-installer-simpleLabels` is the culprit, but there might be more.
+@magnetophon
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/8057
+GitHub: https://github.com/NixOS/nixpkgs/pull/8058
+base-commit: 27ffee363163f710bf526a7853c4dd2a475fe580
