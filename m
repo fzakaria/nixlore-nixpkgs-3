@@ -1,15 +1,15 @@
-From: "wkennington" <wkennington@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update mediainfo{-gui} and dependencies
-Date: Fri, 29 May 2015 07:57:13 +0000
-Message-ID: <8022.merged.1432886233@nixpkgs.nixlore.dev>
-In-Reply-To: <8022@nixpkgs.nixlore.dev>
-References: <8022@nixpkgs.nixlore.dev>
+Subject: Re: libncurses.so.5 link disappeared from ncurses derivation after "staging" merge
+Date: Fri, 29 May 2015 08:05:44 +0000
+Message-ID: <7810.c106736484@nixpkgs.nixlore.dev>
+In-Reply-To: <7810@nixpkgs.nixlore.dev>
+References: <7810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8022
-X-GitHub-Login: wkennington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7810#issuecomment-106736484
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 035273f813cd11f10c08b5d83644ae4e45c37faa.
+@wkennington, thank you for fixing this issue!
