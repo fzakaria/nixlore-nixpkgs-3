@@ -1,51 +1,20 @@
-From: "Benjamin Staffin" <ben@folsomlabs.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-mesos-exporter: Fix misplaced dependencies
-Date: Sat, 30 May 2015 19:04:27 +0000
-Message-ID: <8076.patch.c40c1be7987e@nixpkgs.nixlore.dev>
-In-Reply-To: <8076@nixpkgs.nixlore.dev>
-References: <8076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Interactive `env` for developing Agda packages, and misc cleanup
+Date: Sat, 30 May 2015 19:51:53 +0000
+Message-ID: <8077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8076/commits/c40c1be7987e0609fac5308e58cb672104418110
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8077
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-goPackages.mesos-stats doesn't actually have any dependencies of its
-own; the mesos_exporter app does.
----
- .../monitoring/prometheus/mesos_exporter/default.nix        | 6 +++++-
- pkgs/top-level/go-packages.nix                              | 2 --
- 2 files changed, 5 insertions(+), 3 deletions(-)
+- The first commit is what @Fuuzetsu wanted in the comments for https://github.com/NixOS/nixpkgs/pull/7769.
+- The second commit makes the unreadable diff but has no effect on the evaluated expression.
+- The third commit does just what it says it does.
+- The forth commit is the only part that needs real testing. hence the [WIP]. Since I believe no package used added `null`s that `preprocess` would removed, travis should hopefully move quickly.
 
-diff --git a/pkgs/servers/monitoring/prometheus/mesos_exporter/default.nix b/pkgs/servers/monitoring/prometheus/mesos_exporter/default.nix
-index 5a62a46823bc..fec66af2469a 100644
---- a/pkgs/servers/monitoring/prometheus/mesos_exporter/default.nix
-+++ b/pkgs/servers/monitoring/prometheus/mesos_exporter/default.nix
-@@ -12,7 +12,11 @@ goPackages.buildGoPackage rec {
-     sha256 = "059az73j717gd960g4jigrxnvqrjh9jw1c324xpwaafa0bf10llm";
-   };
- 
--  buildInputs = [ goPackages.mesos-stats ];
-+  buildInputs = [
-+    goPackages.mesos-stats
-+    goPackages.prometheus.client_golang
-+    goPackages.glog
-+  ];
- 
-   meta = with lib; {
-     description = "Export Mesos metrics to Prometheus";
-diff --git a/pkgs/top-level/go-packages.nix b/pkgs/top-level/go-packages.nix
-index 63df1012afdd..9af04081000d 100644
---- a/pkgs/top-level/go-packages.nix
-+++ b/pkgs/top-level/go-packages.nix
-@@ -1674,8 +1674,6 @@ let
-       repo = "mesos_stats";
-       sha256 = "18ggyjf4nyn77gkn16wg9krp4dsphgzdgcr3mdflv6mvbr482ar4";
-     };
--
--    propagatedBuildInputs = [ prometheus.client_golang glog ];
-   };
- 
-   mgo = buildGoPackage rec {
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8077
+base-commit: 4c898aad5115b8e2967003b9b78cb9f4ff8f3843
