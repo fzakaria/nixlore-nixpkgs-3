@@ -1,25 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [WIP] Crashplan 3.6.4 -> 3.7.0 bump
-Date: Tue, 26 May 2015 10:32:53 +0000
-Message-ID: <5827.c105483089@nixpkgs.nixlore.dev>
-In-Reply-To: <5827@nixpkgs.nixlore.dev>
-References: <5827@nixpkgs.nixlore.dev>
+Subject: Re: systemd-timesyncd timesync services crashes with failed assertion
+Date: Sun, 31 May 2015 05:19:03 +0000
+Message-ID: <5913.c107128581@nixpkgs.nixlore.dev>
+In-Reply-To: <5913@nixpkgs.nixlore.dev>
+References: <5913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5827#issuecomment-105483089
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5913#issuecomment-107128581
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It doesn't start yet.
-
-On Tue, 26 May 2015 12:16 Mateusz Kowalczyk notifications@github.com
-wrote:
-
-> Presumably @sztupi https://github.com/sztupi is not available, can we
-> either merge or close?
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/pull/5827#issuecomment-105477707.
+I don't know what that directory does but it is created in the upstream systemd-tmpfiles configuration, which wedoesn't use. I suppose we should.
