@@ -1,18 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: openafs build broken
-Date: Sun, 31 May 2015 06:52:25 +0000
-Message-ID: <8083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Interactive `env` for developing Agda packages, and misc cleanup
+Date: Sun, 31 May 2015 07:34:41 +0000
+Message-ID: <8077.c107138639@nixpkgs.nixlore.dev>
+In-Reply-To: <8077@nixpkgs.nixlore.dev>
+References: <8077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8083
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8077#issuecomment-107138639
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's an unclosed `"` in the preconfigure phase: https://github.com/NixOS/nixpkgs/blob/master/pkgs/servers/openafs-client/default.nix#L38, which causes this to fail.
-
-I still can't get it to build, due, I believe (though I cannot find the mailing list post to confirm this) that this is due to a buggy version of openafs. Version 1.6.11 with kernel 4.0 works fine for me, however.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/8083
+Looks like build was killed for taking too long.
