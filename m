@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Interactive `env` for developing Agda packages, and misc cleanup
-Date: Sun, 31 May 2015 08:43:34 +0000
-Message-ID: <8077.c107146057@nixpkgs.nixlore.dev>
-In-Reply-To: <8077@nixpkgs.nixlore.dev>
-References: <8077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] linux/stdenv: Fixups to accomodate boostrap-tools changes and ssl in fetchurl
+Date: Sun, 31 May 2015 09:09:15 +0000
+Message-ID: <8082.c107148776@nixpkgs.nixlore.dev>
+In-Reply-To: <8082@nixpkgs.nixlore.dev>
+References: <8082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8077#issuecomment-107146057
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8082#issuecomment-107148776
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For people interested in Agda, there seems to be an important regression: http://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.AgdaStdlib.x86_64-linux
++1, having tls support in fetching is important as we don't know how users get the hash and they might use an incorrect sha. If we decide to use insecure fetchurl, we should fix it's message not to report the hash, but to rather instruct to use nix-prefetch-url.
