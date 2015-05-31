@@ -1,62 +1,53 @@
-From: "Nikolay Amiantov" <ab@fmap.me>
+From: "rzetterberg" <rzetterberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox: build with pulseaudio support
-Date: Sun, 31 May 2015 11:54:37 +0000
-Message-ID: <8087.patch.a5ef949af060@nixpkgs.nixlore.dev>
-In-Reply-To: <8087@nixpkgs.nixlore.dev>
-References: <8087@nixpkgs.nixlore.dev>
+Subject: nixos-unstable: nixos-rebuild switch --upgrade fails with "This does not look like a tar archive"
+Date: Sun, 31 May 2015 12:09:27 +0000
+Message-ID: <8088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8087/commits/a5ef949af0607dfc08687fca94829ca8adcfc096
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8088
+X-GitHub-Login: rzetterberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/firefox/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix                           | 3 ++-
- 2 files changed, 4 insertions(+), 3 deletions(-)
+### Problem description
 
-diff --git a/pkgs/applications/networking/browsers/firefox/default.nix b/pkgs/applications/networking/browsers/firefox/default.nix
-index 727f89fe6687..04536ac5e951 100644
---- a/pkgs/applications/networking/browsers/firefox/default.nix
-+++ b/pkgs/applications/networking/browsers/firefox/default.nix
-@@ -3,7 +3,7 @@
- , freetype, fontconfig, file, alsaLib, nspr, nss, libnotify
- , yasm, mesa, sqlite, unzip, makeWrapper, pysqlite
- , hunspell, libevent, libstartup_notification, libvpx
--, cairo, gstreamer, gst_plugins_base, icu
-+, cairo, gstreamer, gst_plugins_base, icu, libpulseaudio
- , enableGTK3 ? false
- , debugBuild ? false
- , # If you want the resulting program to call itself "Firefox" instead
-@@ -35,6 +35,7 @@ stdenv.mkDerivation rec {
-       xlibs.libXext xlibs.xextproto sqlite unzip makeWrapper
-       hunspell libevent libstartup_notification libvpx cairo
-       gstreamer gst_plugins_base icu
-+      libpulseaudio # only headers are needed
-     ]
-     ++ lib.optional enableGTK3 gtk3;
- 
-@@ -64,7 +65,6 @@ stdenv.mkDerivation rec {
-       "--disable-necko-wifi" # maybe we want to enable this at some point
-       "--disable-installer"
-       "--disable-updater"
--      "--disable-pulseaudio"
-     ]
-     ++ lib.optional enableGTK3 "--enable-default-toolkit=cairo-gtk3"
-     ++ (if debugBuild then [ "--enable-debug" "--enable-profiling"]
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f2630b2f79b6..e02c11bb66cb 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12886,7 +12886,8 @@ let
-          );
-       libs = [ gstreamer gst_plugins_base ] ++ lib.optionals (cfg.enableQuakeLive or false)
-              (with xlibs; [ stdenv.cc libX11 libXxf86dga libXxf86vm libXext libXt alsaLib zlib ])
--             ++ lib.optional (enableAdobeFlash && (cfg.enableAdobeFlashDRM or false)) hal-flash;
-+             ++ lib.optional (enableAdobeFlash && (cfg.enableAdobeFlashDRM or false)) hal-flash
-+             ++ lib.optional (config.pulseaudio or false) libpulseaudio;
-       gst_plugins = [ gst_plugins_base gst_plugins_good gst_plugins_bad gst_plugins_ugly gst_ffmpeg ];
-       gtk_modules = [ libcanberra ];
-     };
+I'm running NixOS unstable and was going to update today, so I ran: 
+
+``` bash
+$ sudo nix-channel --update
+$ sudo nixos-rebuild switch --upgrade
+downloading Nix expressions from ‘https://nixos.org/releases/nixos/unstable/nixos-15.06pre62649.f93a8ee/nixexprs.tar.xz’...
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+unpacking channels...
+/nix/store/j7ghngyylfkl64xx1js6f2dfix48fw7g-xz-5.2.0/bin/xz: (stdin): File format not recognized
+/nix/store/s16y2pk8lljsm37b55h2dsl6gpbsb62g-gnutar-1.27.1/bin/tar: This does not look like a tar archive
+/nix/store/s16y2pk8lljsm37b55h2dsl6gpbsb62g-gnutar-1.27.1/bin/tar: Exiting with failure status due to previous errors
+builder for ‘/nix/store/5df6zfj6qx8hcgqz4qhrqcagdgl5cw2s-nixos-15.06pre62649.f93a8ee.drv’ failed with exit code 2
+error: build of ‘/nix/store/5df6zfj6qx8hcgqz4qhrqcagdgl5cw2s-nixos-15.06pre62649.f93a8ee.drv’ failed
+cannot unpack the channels at /run/current-system/sw/bin/nix-channel line 150.
+```
+### What I have tried so far
+
+I have been searching for other issues on github with similiar problem and found #7669. I tried the remove channel-cache workaround, but that didn't help. 
+### My specifications
+
+``` bash
+$ nixos-version 
+15.05pre61665.4c01e6d (Dingo)
+$ sudo nix-channel --list
+nixos https://nixos.org/channels/nixos-unstable
+$ nix-env --version
+nix-env (Nix) 1.8
+$ curl --version
+curl 7.42.0 (x86_64-unknown-linux-gnu) libcurl/7.42.0 OpenSSL/1.0.1m zlib/1.2.8 libssh2/1.4.3
+Protocols: dict file ftp ftps gopher http https imap imaps pop3 pop3s rtsp scp sftp smb smbs smtp smtps telnet tftp 
+Features: IPv6 Largefile NTLM NTLM_WB SSL libz TLS-SRP UnixSockets 
+```
+
+I can provide more information and testing upon request
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/8088
