@@ -1,15 +1,16 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "codyopel" <codyopel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add QmidiNet: a MIDI network gateway application
-Date: Sun, 31 May 2015 22:27:52 +0000
-Message-ID: <7937.merged.1433111272@nixpkgs.nixlore.dev>
-In-Reply-To: <7937@nixpkgs.nixlore.dev>
-References: <7937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ardour: give it all the libs it asks for. ardour3: bugfix
+Date: Sun, 31 May 2015 23:22:18 +0000
+Message-ID: <8029.c107256729@nixpkgs.nixlore.dev>
+In-Reply-To: <8029@nixpkgs.nixlore.dev>
+References: <8029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7937
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8029#issuecomment-107256729
+X-GitHub-Login: codyopel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8297b6a125da2e916e5f9d6a35e4725c45068677.
+@magnetophon @cillianderoiste 
+Out of curiosity is ardour3 still necessary?
