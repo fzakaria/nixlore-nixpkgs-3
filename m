@@ -1,15 +1,17 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] init MBdistortion at v1.1
-Date: Sun, 31 May 2015 13:39:09 +0000
-Message-ID: <8073.merged.1433079549@nixpkgs.nixlore.dev>
-In-Reply-To: <8073@nixpkgs.nixlore.dev>
-References: <8073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] snort: Fix version (download error)
+Date: Sun, 31 May 2015 15:04:15 +0000
+Message-ID: <8089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8073
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8089
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e6ce11f0bd0eb5e9a65a83c7e7eea93fa06dcc3a.
+Fixes #8065 for me. (currently building locally... hopefully I can rebuild my system _now_, after beeing unable to build it for ... I guess 4 weeks now).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8089
+base-commit: bd62b7cd006e5cea4f442d341dd3236afa338df1
