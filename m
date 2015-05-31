@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-mesos-exporter: Fix misplaced dependencies
-Date: Sun, 31 May 2015 11:29:05 +0000
-Message-ID: <8076.merged.1433071745@nixpkgs.nixlore.dev>
-In-Reply-To: <8076@nixpkgs.nixlore.dev>
-References: <8076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jaaa: refactor needed by libclthreads refactor
+Date: Sun, 31 May 2015 11:53:32 +0000
+Message-ID: <8086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8076
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8086
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64c948573838ec8b5929c54ae52853c4bf2b3546.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8086
+base-commit: 64c948573838ec8b5929c54ae52853c4bf2b3546
