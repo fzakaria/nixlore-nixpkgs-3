@@ -1,50 +1,21 @@
-From: "Bart Brouns" <bart@magnetopon.nl>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jaaa: refactor needed by libclthreads refactor
-Date: Sun, 31 May 2015 11:53:33 +0000
-Message-ID: <8086.patch.77fc22e67995@nixpkgs.nixlore.dev>
-In-Reply-To: <8086@nixpkgs.nixlore.dev>
-References: <8086@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefox: optionally enable pulseaudio
+Date: Sun, 31 May 2015 11:54:36 +0000
+Message-ID: <8087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8086/commits/77fc22e6799585260427400f00aa20ef2a13d91d
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8087
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/jaaa/default.nix | 14 +-------------
- 1 file changed, 1 insertion(+), 13 deletions(-)
+This is a workaround for https://github.com/kinetiknz/cubeb/issues/51 for me; the issue is very specific so I agree we may decide to leave it be. OTOH native support sounds nice to have anyway.
 
-diff --git a/pkgs/applications/audio/jaaa/default.nix b/pkgs/applications/audio/jaaa/default.nix
-index 0f29ce34cacf..0b8f8863d6c7 100644
---- a/pkgs/applications/audio/jaaa/default.nix
-+++ b/pkgs/applications/audio/jaaa/default.nix
-@@ -13,18 +13,6 @@ stdenv.mkDerivation rec {
-     alsaLib libclthreads libclxclient libX11 libXft libXrender fftwFloat jack2 zita-alsa-pcmi
-   ];
- 
--  NIX_CFLAGS_COMPILE = [
--    "-I${xlibs.xproto}/include"
--    "-I${libX11}/include"
--    "-I${libXft}/include"
--    "-I${freetype}/include"
--    "-I${fontconfig}/include"
--    "-I${libXrender}/include"
--    "-I${xlibs.renderproto}/include"
--    "-I${alsaLib}/include"
--    "-I${zita-alsa-pcmi}/include"
--  ];
--
-   makeFlags = [
-     "PREFIX=$(out)"
-     "SUFFIX=''"
-@@ -38,7 +26,7 @@ stdenv.mkDerivation rec {
-     homepage = http://kokkinizita.linuxaudio.org/linuxaudio/index.html;
-     description = "JACK and ALSA Audio Analyser";
-     license = licenses.gpl2;
--    maintainers = with maintainers; [ magnetophon ];
-+    maintainers = [ maintainers.magnetophon ];
-     platforms = platforms.linux;
-   };
- }
+This would increase firefox's closure size with libpulseaudio, but if it's an issue it can be reduced to just headers and only for building -- Firefox doesn't link to it (I guess this should be done after split outputs merge, if I remember correctly it allows things like this). Also pulseaudio won't actually be used unless `config.pulseaudio` is set.
+
+cc @edolstra
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8087
+base-commit: 6a3b25dbd3e1f3a7257bc34e97d51254392484c2
