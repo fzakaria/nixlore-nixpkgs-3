@@ -1,33 +1,15 @@
-From: "codygman" <codygman@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix #7279, attribute interpreterName missing
-Date: Sun, 31 May 2015 23:59:56 +0000
-Message-ID: <7691.c107261081@nixpkgs.nixlore.dev>
-In-Reply-To: <7691@nixpkgs.nixlore.dev>
-References: <7691@nixpkgs.nixlore.dev>
+Subject: Re: Unify the nixos and nixpkgs channel structures?
+Date: Mon, 01 Jun 2015 06:08:13 +0000
+Message-ID: <7659.c107319344@nixpkgs.nixlore.dev>
+In-Reply-To: <7659@nixpkgs.nixlore.dev>
+References: <7659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7691#issuecomment-107261081
-X-GitHub-Login: codygman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7659#issuecomment-107319344
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I fixed this same issue by changing:
-
-```
-nixpkgs http://nixos.org/channels/nixpkgs-unstable
-```
-
-to:
-
-```
-nixos https://nixos.org/channels/nixos-unstable
-```
-
-using:
-
-```
-nix-channel --remove nixpkgs
-
-nix-channel --add https://nixos.org/channels/nixos-unstable nixos
-```
+One nice thing about haskell-ng is you can repeatedly override the package set. Nixpkgs, on the other hand, defines a override function `applyGlobalOverrides` only temporary for integrating the config. Now I'm even more strongly in the camp that we should add a `overrideNg` that works exactly like haskell-ng, and deprecate `nixpkgs.pkgs`.
