@@ -1,16 +1,15 @@
-From: "codyopel" <codyopel@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ardour: give it all the libs it asks for. ardour3: bugfix
-Date: Sun, 31 May 2015 23:22:18 +0000
-Message-ID: <8029.c107256729@nixpkgs.nixlore.dev>
-In-Reply-To: <8029@nixpkgs.nixlore.dev>
-References: <8029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP extend gitolite module to allow declarative configuration.
+Date: Mon, 01 Jun 2015 01:43:24 +0000
+Message-ID: <7949.c107278925@nixpkgs.nixlore.dev>
+In-Reply-To: <7949@nixpkgs.nixlore.dev>
+References: <7949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8029#issuecomment-107256729
-X-GitHub-Login: codyopel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7949#issuecomment-107278925
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@magnetophon @cillianderoiste 
-Out of curiosity is ardour3 still necessary?
+I changed all the type.path to either path or string. So you can now specify most of the new values via a string or a path.
