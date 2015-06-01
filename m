@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-unstable hasn't updated for 14 days
-Date: Mon, 01 Jun 2015 14:09:32 +0000
-Message-ID: <8057.c107504695@nixpkgs.nixlore.dev>
-In-Reply-To: <8057@nixpkgs.nixlore.dev>
-References: <8057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Update Mopidy & plugins
+Date: Mon, 01 Jun 2015 14:15:07 +0000
+Message-ID: <8100.merged.1433168107@nixpkgs.nixlore.dev>
+In-Reply-To: <8100@nixpkgs.nixlore.dev>
+References: <8100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8057#issuecomment-107504695
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8100
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think that error is due to 1e98da6d992522ae26bc37bb670b09805f44b762
+Merged into master as d8e5067126703bdac53382237c26b905f917b64c.
