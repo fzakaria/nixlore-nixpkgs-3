@@ -1,15 +1,15 @@
-From: "wkennington" <wkennington@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] linux/make-bootstrap-tools: Add support for a real XZ and HTTPS in curl
-Date: Mon, 01 Jun 2015 01:55:51 +0000
-Message-ID: <8081.c107280494@nixpkgs.nixlore.dev>
-In-Reply-To: <8081@nixpkgs.nixlore.dev>
-References: <8081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Interactive `env` for developing Agda packages, and misc cleanup
+Date: Mon, 01 Jun 2015 02:51:53 +0000
+Message-ID: <8077.c107289049@nixpkgs.nixlore.dev>
+In-Reply-To: <8077@nixpkgs.nixlore.dev>
+References: <8077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8081#issuecomment-107280494
-X-GitHub-Login: wkennington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8077#issuecomment-107289049
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will now need to be merged into staging as the fixes for grep require a mass rebuild.
+Ok, build all the Agda libs myself so I'm removing the WIP.
