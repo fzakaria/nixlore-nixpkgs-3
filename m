@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nckx" <nckx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fontconfig: font names fonts instead of strings
-Date: Mon, 01 Jun 2015 17:08:20 +0000
-Message-ID: <8114.c107641529@nixpkgs.nixlore.dev>
-In-Reply-To: <8114@nixpkgs.nixlore.dev>
-References: <8114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minitube: new package
+Date: Mon, 01 Jun 2015 17:26:04 +0000
+Message-ID: <8118.c107645811@nixpkgs.nixlore.dev>
+In-Reply-To: <8118@nixpkgs.nixlore.dev>
+References: <8118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8114#issuecomment-107641529
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8118#issuecomment-107645811
+X-GitHub-Login: nckx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What might be done is some kind of validation during the build to check the string resolves to a valid available font.
+Indeed, when I tried pasting the offending URL into VLC proper I could manually trust the cert. From then on, that particular video also plays fine in Minitube*.
+
+Then I open the next video, and it fails all over again...
+
+\* So it must be something stateful I can hack around. I just don't know where to start.
