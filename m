@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnutls: set certificate location
-Date: Mon, 01 Jun 2015 19:41:22 +0000
-Message-ID: <8121.c107681008@nixpkgs.nixlore.dev>
-In-Reply-To: <8121@nixpkgs.nixlore.dev>
-References: <8121@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Prometheus: update to 0.14.0
+Date: Mon, 01 Jun 2015 19:49:33 +0000
+Message-ID: <8122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8121#issuecomment-107681008
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8122
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Forgot to link [upstream docs](http://gnutls.org/manual/html_node/Installing-for-a-software-distribution.html).
+Blog post: http://prometheus.io/blog/2015/06/01/advanced-service-discovery/
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8122
+base-commit: 0f5140c0c3be897c7c2d841f94cb2cb253f850a7
