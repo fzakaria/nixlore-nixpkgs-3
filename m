@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim plugins: refactor and regenerate
-Date: Mon, 01 Jun 2015 20:42:02 +0000
-Message-ID: <8110.c107700835@nixpkgs.nixlore.dev>
-In-Reply-To: <8110@nixpkgs.nixlore.dev>
-References: <8110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnutls: set certificate location
+Date: Mon, 01 Jun 2015 20:42:33 +0000
+Message-ID: <8121.c107700945@nixpkgs.nixlore.dev>
+In-Reply-To: <8121@nixpkgs.nixlore.dev>
+References: <8121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8110#issuecomment-107700835
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8121#issuecomment-107700945
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nckx I know that feel, bro :hand:
+I didn't want to poke now through the source and search what to patch, so I just did this quick fix. We use `$SSL_CERT_FILE` in openssl and curl, for example, so I guess the (security) implications of that were considered already.
