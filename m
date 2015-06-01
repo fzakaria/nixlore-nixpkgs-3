@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Interactive `env` for developing Agda packages, and misc cleanup
-Date: Mon, 01 Jun 2015 02:51:53 +0000
-Message-ID: <8077.c107289049@nixpkgs.nixlore.dev>
-In-Reply-To: <8077@nixpkgs.nixlore.dev>
-References: <8077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] why3: update from 0.85 to 0.86.1
+Date: Mon, 01 Jun 2015 03:52:36 +0000
+Message-ID: <8104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8077#issuecomment-107289049
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8104
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, build all the Agda libs myself so I'm removing the WIP.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8104
+base-commit: 13cc88f273f0cb6d13e39ecf61775c29dde6d21c
