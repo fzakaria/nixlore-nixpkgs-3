@@ -1,15 +1,15 @@
-From: "Havvy" <Havvy@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iojs: Update to 1.8.1
-Date: Tue, 19 May 2015 21:48:46 +0000
-Message-ID: <7508.closed.1432072126@nixpkgs.nixlore.dev>
-In-Reply-To: <7508@nixpkgs.nixlore.dev>
-References: <7508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] added hwinfo
+Date: Mon, 01 Jun 2015 15:09:00 +0000
+Message-ID: <7479.merged.1433171340@nixpkgs.nixlore.dev>
+In-Reply-To: <7479@nixpkgs.nixlore.dev>
+References: <7479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7508
-X-GitHub-Login: Havvy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7479
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 80dd602c48c5f152b8c348d8b337f9b0d9461971.
