@@ -1,37 +1,36 @@
 From: "codyopel" <codyopel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] mopidy-moped: 0.5.0 -> 0.6.0
-Date: Mon, 01 Jun 2015 00:14:48 +0000
-Message-ID: <8100.patch.42be3c60975f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] mopidy-mopify: 1.4.1 -> 1.5.1
+Date: Mon, 01 Jun 2015 00:14:49 +0000
+Message-ID: <8100.patch.846fa0b7e459@nixpkgs.nixlore.dev>
 In-Reply-To: <8100@nixpkgs.nixlore.dev>
 References: <8100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8100/commits/42be3c60975f890276875c802b96c0faeafbccff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8100/commits/846fa0b7e45991513da4ff037006b1ec46a72eec
 X-GitHub-Login: codyopel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/mopidy-moped/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/applications/audio/mopidy-mopify/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/mopidy-moped/default.nix b/pkgs/applications/audio/mopidy-moped/default.nix
-index a96a5c9d8985..6bf73c021857 100644
---- a/pkgs/applications/audio/mopidy-moped/default.nix
-+++ b/pkgs/applications/audio/mopidy-moped/default.nix
-@@ -2,12 +2,11 @@
- 
+diff --git a/pkgs/applications/audio/mopidy-mopify/default.nix b/pkgs/applications/audio/mopidy-mopify/default.nix
+index 4616d3f7c64c..770a1a79556c 100644
+--- a/pkgs/applications/audio/mopidy-mopify/default.nix
++++ b/pkgs/applications/audio/mopidy-mopify/default.nix
+@@ -3,11 +3,11 @@
  pythonPackages.buildPythonPackage rec {
-   name = "mopidy-moped-${version}";
--
--  version = "0.5.0";
-+  version = "0.6.0";
+   name = "mopidy-mopify-${version}";
+ 
+-  version = "1.4.1";
++  version = "1.5.1";
  
    src = fetchurl {
-     url = "https://github.com/martijnboland/moped/archive/v${version}.tar.gz";
--    sha256 = "1bkx0c4yi48nxm1vzacdil9scn0ilwkbd1rgiga34p77lcg16qb2";
-+    sha256 = "0xff8y1kc7rwwsd7ppgbvywf6i8lchjwbxjisfl1kmilwsb166yr";
+     url = "https://github.com/dirkgroenen/mopidy-mopify/archive/${version}.tar.gz";
+-    sha256 = "1i752vnkgqfps5vym63rbsh1xm141z8r68d80bi076zr6zbzdjj9";
++    sha256 = "0hhdss4i5436dj37pndxk81a4g3g8f6zqjyv04lhpqcww01290as";
    };
  
    propagatedBuildInputs = [ mopidy ];
