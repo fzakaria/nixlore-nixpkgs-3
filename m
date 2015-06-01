@@ -1,16 +1,17 @@
-From: "EPashkin" <EPashkin@users.noreply.github.com>
+From: "nckx" <nckx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Default consoleFont don't show UTF-8 characters
-Date: Mon, 01 Jun 2015 19:49:48 +0000
-Message-ID: <8107.c107683925@nixpkgs.nixlore.dev>
-In-Reply-To: <8107@nixpkgs.nixlore.dev>
-References: <8107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim plugins: refactor and regenerate
+Date: Mon, 01 Jun 2015 19:55:42 +0000
+Message-ID: <8110.c107686063@nixpkgs.nixlore.dev>
+In-Reply-To: <8110@nixpkgs.nixlore.dev>
+References: <8110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8107#issuecomment-107683925
-X-GitHub-Login: EPashkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8110#issuecomment-107686063
+X-GitHub-Login: nckx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the font.
-Good, it's a fonts problem, not console itself.
+That diff. My eyes.
+
+I'm more than OK with it if it simplifies updates. Why the change to `fetchgit` though? Scripting?
