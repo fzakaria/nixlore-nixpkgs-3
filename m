@@ -1,31 +1,33 @@
-From: "Emil Rangden" <emil.rangden@chas.se>
+From: "nckx" <nckx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] add linux to platforms
-Date: Mon, 01 Jun 2015 14:17:12 +0000
-Message-ID: <8117.patch.ee8ac5198694@nixpkgs.nixlore.dev>
-In-Reply-To: <8117@nixpkgs.nixlore.dev>
-References: <8117@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] minitube: new package
+Date: Mon, 01 Jun 2015 14:44:30 +0000
+Message-ID: <8118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8117/commits/ee8ac51986949522a51418b5ce650aaf2fe82da0
-X-GitHub-Login: monocell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8118
+X-GitHub-Login: nckx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/crackxls/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+[Minitube](flavio.tordini.org/minitube) is a pretty wrapper around (Phonon/)VLC for watching YouTube videos without having to deal with the human junkyard that is youtube.com.
 
-diff --git a/pkgs/tools/security/crackxls/default.nix b/pkgs/tools/security/crackxls/default.nix
-index ba2bee2ffc2f..c593650dbd45 100644
---- a/pkgs/tools/security/crackxls/default.nix
-+++ b/pkgs/tools/security/crackxls/default.nix
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
-   meta = with stdenv.lib; {
-     homepage = https://github.com/GavinSmith0123/crackxls2003/;
-     description = "Used to break the encryption on old Microsoft Excel and Microsoft Word files";
--    platforms = platforms.none;
-+    platforms = platforms.linux;
-     license = licenses.gpl3;
-   };
- }
+Unfortunately, it doesn't work:
+```
+gnutls tls client error: cannot load trusted Certificate Authorities: An unimplemented or disabled feature has been requested.
+gnutls tls session error: Certificate verification failure (0x0042)
+gnutls tls session error:  * Certificate not verified
+gnutls tls session error:  * Signer not found
+core tls session error: TLS client session handshake error
+http access error: cannot establish HTTP/TLS session
+core input error: open of `https://r2---sn-cxab5jvh-cg06.googlevideo.com/<hilarious_cat_video>' failed
+core input error: Your input can't be opened
+core input error: VLC is unable to open the MRL 'https://r2---sn-cxab5jvh-cg06.googlevideo.com/<hilarious_cat_video>'. Check the log for details.
+gnutls tls client error: cannot load trusted Certificate Authorities: An unimplemented or disabled feature has been requested.
+Phonon error: "No active input"  Phonon::NormalError  
+```
+Any kind souls with knowledge?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8118
+base-commit: d8e5067126703bdac53382237c26b905f917b64c
