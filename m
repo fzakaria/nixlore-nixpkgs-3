@@ -1,15 +1,15 @@
-From: "anderspapitto" <anderspapitto@users.noreply.github.com>
+From: "polynomial" <polynomial@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] Fixes and improvements for cross-building to Windows
-Date: Sun, 31 May 2015 05:46:29 +0000
-Message-ID: <7334.c107129459@nixpkgs.nixlore.dev>
-In-Reply-To: <7334@nixpkgs.nixlore.dev>
-References: <7334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] MySQL Replication
+Date: Mon, 01 Jun 2015 17:32:10 +0000
+Message-ID: <7198.c107648100@nixpkgs.nixlore.dev>
+In-Reply-To: <7198@nixpkgs.nixlore.dev>
+References: <7198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7334#issuecomment-107129459
-X-GitHub-Login: anderspapitto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7198#issuecomment-107648100
+X-GitHub-Login: polynomial
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aszlig is this branch in a functional state (are you using it personally)? I'd like to play around with cross-building some stuff on nixos, and this seems to be the best starting point I can find.
+Hoping I can get some feedback on how to move this forward. Any suggestions would be appreciated (:
