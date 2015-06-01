@@ -1,15 +1,15 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pencil: v2.0.10 -> v2.0.11
-Date: Mon, 01 Jun 2015 08:20:21 +0000
-Message-ID: <8052.closed.1433146821@nixpkgs.nixlore.dev>
-In-Reply-To: <8052@nixpkgs.nixlore.dev>
-References: <8052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] i2c-tools, read-edid: New packages
+Date: Mon, 01 Jun 2015 12:04:06 +0000
+Message-ID: <7880.c107416609@nixpkgs.nixlore.dev>
+In-Reply-To: <7880@nixpkgs.nixlore.dev>
+References: <7880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8052
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7880#issuecomment-107416609
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@7c6f434c (and others), ping.
