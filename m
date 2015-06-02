@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GHC 7.6.x can't run Haddock on Darwin
-Date: Tue, 02 Jun 2015 13:33:46 +0000
-Message-ID: <8129.c107954200@nixpkgs.nixlore.dev>
-In-Reply-To: <8129@nixpkgs.nixlore.dev>
-References: <8129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hostname error check for fetch-ec2 job
+Date: Tue, 02 Jun 2015 14:18:48 +0000
+Message-ID: <8126.c107970552@nixpkgs.nixlore.dev>
+In-Reply-To: <8126@nixpkgs.nixlore.dev>
+References: <8126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8129#issuecomment-107954200
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8126#issuecomment-107970552
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, please test those builds with a copy of Nixpkgs that has no changes except the `useCpphs ? true` one. Un-installing any packages prior to the testing is unnecessary, though; they won't affect the build.
+That hostname code also doesn't seem to apply very often, unless you build custom EC2 images, since hostname defaults to `nixos`. Not sure if it should...
