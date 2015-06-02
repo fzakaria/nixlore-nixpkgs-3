@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "rushmorem" <rushmorem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] New package: prometheus-nginx-exporter
-Date: Tue, 02 Jun 2015 15:41:59 +0000
-Message-ID: <8120.merged.1433259719@nixpkgs.nixlore.dev>
-In-Reply-To: <8120@nixpkgs.nixlore.dev>
-References: <8120@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [WIP] NixOS Modules: Aurora Scheduler and Thermos Executor
+Date: Tue, 02 Jun 2015 16:01:30 +0000
+Message-ID: <8132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8120
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8132
+X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 546f8edae64fba772dc10b4155f9d0389bb1099d.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8132
+base-commit: 9395a4c645530d17e21b76f46384954d2417a668
