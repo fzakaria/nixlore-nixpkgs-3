@@ -1,15 +1,19 @@
-From: "mhwombat" <mhwombat@users.noreply.github.com>
+From: "monocell" <monocell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_nix-build_fails_when_"src"_contains_Unicode_characters,_i.e?= =?utf-8?q?._"src_=3D_/tmp/cr=C3=A9at=C3=BAr"?=
-Date: Tue, 02 Jun 2015 11:43:15 +0000
-Message-ID: <8123.c107925009@nixpkgs.nixlore.dev>
-In-Reply-To: <8123@nixpkgs.nixlore.dev>
-References: <8123@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fix crackxls libgsf dependency and naming problem
+Date: Tue, 02 Jun 2015 12:30:05 +0000
+Message-ID: <8128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8123#issuecomment-107925009
-X-GitHub-Login: mhwombat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8128
+X-GitHub-Login: monocell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I exit nix-shell before running nix-build. (I just use nix-shell to try things out). Sorry for the confusion.
+Without pkgconfig crackxls wouldn't find libgsf which is optional but useful.
+Also the v in the name prevents nix from recognizing the version part.
+Sorry for the sloppiness.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8128
+base-commit: ba809cf9a3aa2aefe9721e003c07d53767f2032b
