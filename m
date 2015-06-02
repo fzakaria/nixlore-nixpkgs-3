@@ -1,15 +1,18 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "MasseGuillaume" <MasseGuillaume@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hostname error check for fetch-ec2 job
-Date: Tue, 02 Jun 2015 14:26:12 +0000
-Message-ID: <8126.c107972399@nixpkgs.nixlore.dev>
-In-Reply-To: <8126@nixpkgs.nixlore.dev>
-References: <8126@nixpkgs.nixlore.dev>
+Subject: intellij plugins
+Date: Tue, 02 Jun 2015 15:00:00 +0000
+Message-ID: <8130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8126#issuecomment-107972399
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8130
+X-GitHub-Login: MasseGuillaume
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rbvermaa when I was just building an image (run that VM test in [my PR](https://github.com/NixOS/nixpkgs/pull/8013)) it wasn't getting run because nothing building the image was explicitly setting hostname to be empty, so it defaulted to `nixos` and skipped the hostname code.
+I would be really helpful to be able to define what plugins we want
+
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/idea/default.nix
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/8130
