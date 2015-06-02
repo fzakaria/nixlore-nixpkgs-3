@@ -1,15 +1,19 @@
-From: "cransom" <cransom@users.noreply.github.com>
+From: "adnelson" <adnelson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hostname error check for fetch-ec2 job
-Date: Tue, 02 Jun 2015 16:02:10 +0000
-Message-ID: <8126.c108001051@nixpkgs.nixlore.dev>
-In-Reply-To: <8126@nixpkgs.nixlore.dev>
-References: <8126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] removing lingering dependence on atlas with numpy
+Date: Tue, 02 Jun 2015 16:03:44 +0000
+Message-ID: <8133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8126#issuecomment-108001051
-X-GitHub-Login: cransom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8133
+X-GitHub-Login: adnelson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue I ran into was that if you had a very long domain-name (potentially misconfigured due to another admin thinking it is a search domain list) in the dhcp option set, it would fail and the instance wouldn't properly initialize.  It's not common, but not being able to log in to debug caused pain.
+@peti @domenkozar 
+
+Wah wah. I had changed numpy to depend on `atlasWithLapack`, but still had `atlas` listed as a `propagatedBuildInput`, so it was still being built twice. This fixes that by having the `numpy-scipy-support.nix` expression re-export atlas, so that if in the future atlas gets changed again, there won't be a need to change it in multiple places here.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8133
+base-commit: 546f8edae64fba772dc10b4155f9d0389bb1099d
