@@ -1,15 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd-timesyncd timesync services crashes with failed assertion
-Date: Sun, 31 May 2015 05:19:03 +0000
-Message-ID: <5913.c107128581@nixpkgs.nixlore.dev>
-In-Reply-To: <5913@nixpkgs.nixlore.dev>
-References: <5913@nixpkgs.nixlore.dev>
+Subject: Re: haskell-ng: extend generic-builder to export shell-hook and $configureFlags
+Date: Tue, 02 Jun 2015 09:57:21 +0000
+Message-ID: <5916.c107903651@nixpkgs.nixlore.dev>
+In-Reply-To: <5916@nixpkgs.nixlore.dev>
+References: <5916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5913#issuecomment-107128581
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5916#issuecomment-107903651
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know what that directory does but it is created in the upstream systemd-tmpfiles configuration, which wedoesn't use. I suppose we should.
+cc self
