@@ -1,17 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Use mktemp to create temporary files to hold ssh host keys and authorized keys
-Date: Tue, 02 Jun 2015 19:10:47 +0000
-Message-ID: <6732.c108061411@nixpkgs.nixlore.dev>
-In-Reply-To: <6732@nixpkgs.nixlore.dev>
-References: <6732@nixpkgs.nixlore.dev>
+Subject: Re: systemd: update to 227
+Date: Tue, 02 Jun 2015 20:09:43 +0000
+Message-ID: <6671.c108082123@nixpkgs.nixlore.dev>
+In-Reply-To: <6671@nixpkgs.nixlore.dev>
+References: <6671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6732#issuecomment-108061411
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6671#issuecomment-108082123
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Granted it is all a little academic since any rogue process can download the private ssh keys right from the metadata server.
-
-@oconnorr you can restrict access to the metadata service via `iptables` based on user. I've been meaning to package the functionality up for EC2's metadata service, and I'm sure we could carry over the same rule to GCE.
+Yup, can confirm that the issue doesn't exist anymore on the latest systemd-219 branch.
