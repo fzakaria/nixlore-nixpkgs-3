@@ -1,17 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GHC 7.6.x can't run Haddock on Darwin
-Date: Tue, 02 Jun 2015 13:02:23 +0000
-Message-ID: <8129.c107946741@nixpkgs.nixlore.dev>
-In-Reply-To: <8129@nixpkgs.nixlore.dev>
-References: <8129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix crackxls libgsf dependency and naming problem
+Date: Tue, 02 Jun 2015 13:02:28 +0000
+Message-ID: <8128.merged.1433250148@nixpkgs.nixlore.dev>
+In-Reply-To: <8128@nixpkgs.nixlore.dev>
+References: <8128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8129#issuecomment-107946741
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8128
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The generic builder has the ability to use cpphs. Would that help?
-
-Also, we have this wrapper script (`pkgs/development/haskell-modules/gcc-clang-wrapper.sh`) that's used to compile ghc itself. Maybe we should be using that stuff during normal builds, too?
+Merged into master as f9c6921f0a65494fa5beedb7799fa06ee54ee3b6.
