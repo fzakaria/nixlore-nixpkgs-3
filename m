@@ -1,44 +1,35 @@
-From: "Emil Rangden" <emil.rangden@chas.se>
+From: "codedmart" <codedmart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fix crackxls libgsf dependency
-Date: Tue, 02 Jun 2015 12:30:06 +0000
-Message-ID: <8128.patch.6eb4fdeb4d87@nixpkgs.nixlore.dev>
-In-Reply-To: <8128@nixpkgs.nixlore.dev>
-References: <8128@nixpkgs.nixlore.dev>
+Subject: GHC 7.6.x can't run Haddock on Darwin
+Date: Tue, 02 Jun 2015 12:41:29 +0000
+Message-ID: <8129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8128/commits/6eb4fdeb4d87847f7196115043ffd11dd7ee2985
-X-GitHub-Login: monocell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8129
+X-GitHub-Login: codedmart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/crackxls/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+When trying to install random-1.1 on darwin it fails with
 
-diff --git a/pkgs/tools/security/crackxls/default.nix b/pkgs/tools/security/crackxls/default.nix
-index c593650dbd45..37e3e048a767 100644
---- a/pkgs/tools/security/crackxls/default.nix
-+++ b/pkgs/tools/security/crackxls/default.nix
-@@ -1,17 +1,17 @@
--{ stdenv, fetchgit, autoconf, automake, openssl, libgsf }:
-+{ stdenv, fetchgit, pkgconfig, autoconf, automake, openssl, libgsf, gmp }:
- 
- stdenv.mkDerivation rec {
- 
-   name = "crackxls-${version}";
--  version = "v0.4";
-+  version = "0.4";
- 
-   src = fetchgit {
-     url = https://github.com/GavinSmith0123/crackxls2003.git;
--    rev = "refs/tags/${version}";
-+    rev = "refs/tags/v${version}";
-     sha256 = "0q5jl7hcds3f0rhly3iy4fhhbyh9cdrfaw7zdrazzf1wswwhyssz";
-   };
- 
--  buildInputs = [ openssl libgsf automake autoconf ];
-+  buildInputs = [ pkgconfig autoconf automake openssl libgsf gmp ];
- 
-   installPhase =
-   ''
+```
+haddockPhase
+Running Haddock for random-1.1...
+Running hscolour for random-1.1...
+Preprocessing library random-1.1...
+Preprocessing test suite 'TestRandomRs' for random-1.1...
+Preprocessing test suite 'TestRandomIOs' for random-1.1...
+Preprocessing test suite 'T7936' for random-1.1...
+Preprocessing library random-1.1...
+Warning: The documentation for the following packages are not installed. No
+links will be generated to these packages: rts-1.0
+
+System/Random.hs:2:2: parse error on input `#'
+Haddock coverage:
+builder for ‘/nix/store/5k6hmnivpjxpfnn1q220zps5czbban16-haskell-random-1.1.drv’ failed with exit code 1
+```
+
+as per @peti putting `doHaddock = false;` to the expression of `random` in pkgs/development/haskell-modules/hackage-packages.nix works as a workaround.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/8129
