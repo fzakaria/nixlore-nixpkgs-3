@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Where is Nixpkgs user documentation?
-Date: Tue, 02 Jun 2015 15:27:09 +0000
-Message-ID: <8131.c107990601@nixpkgs.nixlore.dev>
-In-Reply-To: <8131@nixpkgs.nixlore.dev>
-References: <8131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] New package: prometheus-nginx-exporter
+Date: Tue, 02 Jun 2015 15:41:59 +0000
+Message-ID: <8120.merged.1433259719@nixpkgs.nixlore.dev>
+In-Reply-To: <8120@nixpkgs.nixlore.dev>
+References: <8120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8131#issuecomment-107990601
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8120
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd like to see the nixpkgs manual be the nixpkgs manual... the contributing part can be a chapter. So also user guides about how to use certain packages should fit there.
+Merged into master as 546f8edae64fba772dc10b4155f9d0389bb1099d.
