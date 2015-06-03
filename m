@@ -1,15 +1,15 @@
-From: "KaiSforza" <KaiSforza@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim_configurable: change python version detection
-Date: Wed, 03 Jun 2015 19:53:57 +0000
-Message-ID: <8125.c108595728@nixpkgs.nixlore.dev>
-In-Reply-To: <8125@nixpkgs.nixlore.dev>
-References: <8125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Make polkit optional for a minimal gui system
+Date: Wed, 03 Jun 2015 20:32:36 +0000
+Message-ID: <8147.c108606798@nixpkgs.nixlore.dev>
+In-Reply-To: <8147@nixpkgs.nixlore.dev>
+References: <8147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8125#issuecomment-108595728
-X-GitHub-Login: KaiSforza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8147#issuecomment-108606798
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any input on this?
+This inspired me to easily cut a few MBs from it 36194332e (I'll push it to staging soon).
