@@ -1,18 +1,15 @@
-From: "monocell" <monocell@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Spotify broken by libgcrypt upgrade
-Date: Wed, 03 Jun 2015 14:25:00 +0000
-Message-ID: <8156@nixpkgs.nixlore.dev>
+Subject: Re: Spotify broken by libgcrypt upgrade
+Date: Wed, 03 Jun 2015 14:27:37 +0000
+Message-ID: <8156.c108453540@nixpkgs.nixlore.dev>
+In-Reply-To: <8156@nixpkgs.nixlore.dev>
+References: <8156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8156
-X-GitHub-Login: monocell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8156#issuecomment-108453540
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-a71f78acf71b4063be1912b8655ce53acb48f24e removed the older libgcrypt version, but the current spotify client seems to depend on libgcrypt.so.11. Pretending with libgcrypt.so.20 produces an error like: `... libgcrypt.so.11: version `GCRYPT_1.2' not found ...`
-
-Would it be ok to keep the old library as well, or do we make no concessions on account of disgusting binary blobs?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/8156
+@monocell if anything depends on an older version of a lib it's ok to readd it. Feel free to make a PR to reintroduce the older version and let spotify use it. cc @wkennington
