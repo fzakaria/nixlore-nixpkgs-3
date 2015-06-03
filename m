@@ -1,15 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] linux/make-bootstrap-tools: Add support for a real XZ and HTTPS in curl
-Date: Wed, 03 Jun 2015 09:12:38 +0000
-Message-ID: <8081.c108261019@nixpkgs.nixlore.dev>
-In-Reply-To: <8081@nixpkgs.nixlore.dev>
-References: <8081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Adds antimony 0.8.0b CAD program
+Date: Wed, 03 Jun 2015 09:14:09 +0000
+Message-ID: <8094.c108261627@nixpkgs.nixlore.dev>
+In-Reply-To: <8094@nixpkgs.nixlore.dev>
+References: <8094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8081#issuecomment-108261019
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8094#issuecomment-108261627
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I built this and the 2nd PR on my ARMv7 board. Here's one more patch that's needed for the cross tools to build correctly: https://github.com/dezgeg/nixpkgs/commit/6d0f474ca30539ba85ccb4ac70b9512f6b1c7eea.
+So what PR should one look at for review? :) Also please package stable versions, is that beta really necessary?
