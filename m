@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "datakurre" <datakurre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: ATLAS on OSX
-Date: Wed, 03 Jun 2015 06:42:53 +0000
-Message-ID: <8146.c108212244@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jun 2015 06:46:05 +0000
+Message-ID: <8146.c108212741@nixpkgs.nixlore.dev>
 In-Reply-To: <8146@nixpkgs.nixlore.dev>
 References: <8146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8146#issuecomment-108212244
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8146#issuecomment-108212741
+X-GitHub-Login: datakurre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In your place I would just try again; perhaps you'll get more lucky. I rather think we should purge atlas from default dependencies, as build-time auto-tuning goes against nix principles.
+Thanks. That was already second trial. I stopped the first one after a day. Now I'm trying to set cpuInfo (in atlas/default.nix) to match my CPU and see if I have better luck.
+
+https://github.com/matthew-brett/math-atlas/wiki/ATLAS-configure-step
