@@ -1,8 +1,8 @@
 From: "sofuture" <sofuture@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] add package for go tool stringer
-Date: Wed, 03 Jun 2015 14:21:37 +0000
-Message-ID: <8140.closed.1433341297@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jun 2015 14:21:39 +0000
+Message-ID: <8140.reopened.1433341299@nixpkgs.nixlore.dev>
 In-Reply-To: <8140@nixpkgs.nixlore.dev>
 References: <8140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
