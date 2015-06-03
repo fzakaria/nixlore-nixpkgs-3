@@ -1,23 +1,29 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SDDM fails to start
-Date: Wed, 03 Jun 2015 15:22:43 +0000
-Message-ID: <8143.c108481128@nixpkgs.nixlore.dev>
-In-Reply-To: <8143@nixpkgs.nixlore.dev>
-References: <8143@nixpkgs.nixlore.dev>
+Subject: Re: Boot messages no longer shown during boot
+Date: Wed, 03 Jun 2015 17:37:14 +0000
+Message-ID: <8139.c108539712@nixpkgs.nixlore.dev>
+In-Reply-To: <8139@nixpkgs.nixlore.dev>
+References: <8139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8143#issuecomment-108481128
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8139#issuecomment-108539712
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have it working for me too, hm. One idea I can think of is:
+Try just getting rid of the efi insmods, and then separately try removing
+the gfxpayload=keep. I have a feeling it's the gfx payload.
 
-1) Recompile SDDM with "-g"
-2) Replace helper with a script running `gdbserver` on the helper.
-3) Start SDDM
-4) Connect to `gdb` from the other terminal
-5) Trace-trace-trace; we can at least find a particular place where it exits.
+On Wed, Jun 3, 2015, 03:52 Tuomas Tynkkynen notifications@github.com
+wrote:
 
-We have proper user and home created by NixOS, but maybe there's a permissions problem or something else...
+> Bah, I thought I tried to revert 159fed4
+> https://github.com/NixOS/nixpkgs/commit/159fed47bcfab67d36d4959fb3ac952a7ad9128c
+> already, but reverting that fixes it on Virtualbox. Still, it sounds weird
+> that booting via the 'All configurations' menu and not the default entry
+> changes things.
+> 
+> —
+> Reply to this email directly or view it on GitHub
+> https://github.com/NixOS/nixpkgs/issues/8139#issuecomment-108296593.
