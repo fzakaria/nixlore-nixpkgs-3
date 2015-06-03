@@ -1,15 +1,15 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "KaiSforza" <KaiSforza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Adds antimony 0.8.0b CAD program
-Date: Wed, 03 Jun 2015 18:51:11 +0000
-Message-ID: <8094.c108572887@nixpkgs.nixlore.dev>
-In-Reply-To: <8094@nixpkgs.nixlore.dev>
-References: <8094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim_configurable: change python version detection
+Date: Wed, 03 Jun 2015 19:53:57 +0000
+Message-ID: <8125.c108595728@nixpkgs.nixlore.dev>
+In-Reply-To: <8125@nixpkgs.nixlore.dev>
+References: <8125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8094#issuecomment-108572887
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8125#issuecomment-108595728
+X-GitHub-Login: KaiSforza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm, that it builds and works fine on top of the current unstable-channel, https://github.com/NixOS/nixpkgs-channels/commit/f93a8ee1105f4cc3770ce339a8c1a4acea3b2fb6
+Any input on this?
