@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "ts468" <ts468@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix dd-agent buildInputs to include pythonPackages.psutil
-Date: Wed, 03 Jun 2015 07:11:10 +0000
-Message-ID: <8119.merged.1433315470@nixpkgs.nixlore.dev>
-In-Reply-To: <8119@nixpkgs.nixlore.dev>
-References: <8119@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add Calamares: A distribution independent installer framework.
+Date: Wed, 03 Jun 2015 07:20:53 +0000
+Message-ID: <8150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8119
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8150
+X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23c845f526e987cb33c7410eb5e95cceb13716e5.
+Replaces #6285.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8150
+base-commit: 50e9fa5719b233c6c679033871a20427fd619949
