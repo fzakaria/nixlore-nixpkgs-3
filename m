@@ -1,15 +1,16 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unify the nixos and nixpkgs channel structures?
-Date: Thu, 04 Jun 2015 07:28:11 +0000
-Message-ID: <7659.c108765053@nixpkgs.nixlore.dev>
-In-Reply-To: <7659@nixpkgs.nixlore.dev>
-References: <7659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Added peru package.
+Date: Thu, 04 Jun 2015 15:52:37 +0000
+Message-ID: <7599.c108943375@nixpkgs.nixlore.dev>
+In-Reply-To: <7599@nixpkgs.nixlore.dev>
+References: <7599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7659#issuecomment-108765053
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7599#issuecomment-108943375
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/unisonweb/platform/blob/topic/nix2/env.nix#L22-L28 This is an example for what I have to do instead because the override I described above doesn't exist.
+I'm simply not working with an up-to-date enough version of nixpkgs to perform what is requested here.
+This `fetchFromGithub` is a good proposition, but it simply does not exist in my version of nixpkgs.
