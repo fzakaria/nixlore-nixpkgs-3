@@ -1,18 +1,15 @@
-From: "polynomial" <polynomial@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] Add Elasticsearch Cloud AWS Plugin
-Date: Thu, 04 Jun 2015 22:03:11 +0000
-Message-ID: <8181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add the tewi font
+Date: Thu, 04 Jun 2015 22:15:54 +0000
+Message-ID: <8180.c109070894@nixpkgs.nixlore.dev>
+In-Reply-To: <8180@nixpkgs.nixlore.dev>
+References: <8180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8181
-X-GitHub-Login: polynomial
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8180#issuecomment-109070894
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This plugin allows elasticsearch to use AWS for backups and
-configuration.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/8181
-base-commit: 6d5a742c2ea7c940345f96457b133d049f495d51
+Nice looking font! I haven't seen it before.
