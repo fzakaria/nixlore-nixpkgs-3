@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: Fix systemd warning
-Date: Thu, 04 Jun 2015 15:43:37 +0000
-Message-ID: <8175.c108940792@nixpkgs.nixlore.dev>
-In-Reply-To: <8175@nixpkgs.nixlore.dev>
-References: <8175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python-packages: updates requests2 2.6.0 to 2.7.0
+Date: Thu, 04 Jun 2015 15:59:23 +0000
+Message-ID: <8172.c108947079@nixpkgs.nixlore.dev>
+In-Reply-To: <8172@nixpkgs.nixlore.dev>
+References: <8172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8175#issuecomment-108940792
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8172#issuecomment-108947079
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Tested? Travis failed because of timelimit.
