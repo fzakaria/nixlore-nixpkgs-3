@@ -1,31 +1,62 @@
-From: "Spencer Whitt" <sw@swhitt.me>
+From: "Anders Papitto" <anderspapitto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] libdvbpsi: enable on Darwin
-Date: Thu, 04 Jun 2015 06:53:19 +0000
-Message-ID: <8169.patch.9636001cd3ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] make a wrapper so that dunst can find dbus-launch
+Date: Thu, 04 Jun 2015 06:53:20 +0000
+Message-ID: <8169.patch.c0e5c0ec00c6@nixpkgs.nixlore.dev>
 In-Reply-To: <8169@nixpkgs.nixlore.dev>
 References: <8169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8169/commits/9636001cd3ad2d18341fd9f573c1099596607b54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8169/commits/c0e5c0ec00c6d6d0870e702e8768afbd61f29d74
 X-GitHub-Login: anderspapitto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libdvbpsi/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Prior to this change, the following would fail
+  nix-shell --pure -p dunst --command dunst
+while this would succeed
+  nix-shell --pure -p dunst -p dbus_daemon --command dunst
 
-diff --git a/pkgs/development/libraries/libdvbpsi/default.nix b/pkgs/development/libraries/libdvbpsi/default.nix
-index 6af8e7a415e2..f8b9e9ecef90 100644
---- a/pkgs/development/libraries/libdvbpsi/default.nix
-+++ b/pkgs/development/libraries/libdvbpsi/default.nix
-@@ -12,7 +12,7 @@ stdenv.mkDerivation {
-   meta = {
-     description = "A simple library designed for decoding and generation of MPEG TS and DVB PSI tables according to standards ISO/IEC 13818 and ITU-T H.222.0";
-     homepage = http://www.videolan.org/developers/libdvbpsi.html ;
--    platforms = stdenv.lib.platforms.linux;
-+    platforms = stdenv.lib.platforms.unix;
-     license = stdenv.lib.licenses.lgpl21;
-   };
+because dunst tries to execve 'dbus-launch'. The same issue hit if dunst
+was used inside a (user) systemd service (which is what I actually care
+about).
+---
+ pkgs/applications/misc/dunst/default.nix | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/dunst/default.nix b/pkgs/applications/misc/dunst/default.nix
+index 33371c93b866..c398c3c43d00 100644
+--- a/pkgs/applications/misc/dunst/default.nix
++++ b/pkgs/applications/misc/dunst/default.nix
+@@ -1,6 +1,7 @@
+-{ stdenv, fetchurl, coreutils , unzip, which, pkgconfig , dbus
+-, freetype, xdg_utils , libXext, glib, pango , cairo, libX11, libnotify
+-, libxdg_basedir , libXScrnSaver, xproto, libXinerama , perl, gdk_pixbuf
++{ stdenv, fetchurl, coreutils, unzip, which, pkgconfig, dbus
++, freetype, xdg_utils, libXext, glib, pango, cairo, libX11, libnotify
++, libxdg_basedir, libXScrnSaver, xproto, libXinerama, perl, gdk_pixbuf
++, dbus_daemon, makeWrapper
+ }:
  
+ stdenv.mkDerivation rec {
+@@ -15,7 +16,7 @@ stdenv.mkDerivation rec {
+   buildInputs =
+   [ coreutils unzip which pkgconfig dbus freetype libnotify gdk_pixbuf
+     xdg_utils libXext glib pango cairo libX11 libxdg_basedir
+-    libXScrnSaver xproto libXinerama perl];
++    libXScrnSaver xproto libXinerama perl dbus_daemon makeWrapper ];
+ 
+   buildPhase = ''
+     export VERSION=${version};
+@@ -23,6 +24,11 @@ stdenv.mkDerivation rec {
+     make dunst;
+   '';
+ 
++  postFixup = ''
++    wrapProgram "$out/bin/dunst" \
++      --prefix PATH : '${dbus_daemon}/bin'
++  '';
++
+   meta = {
+     description = "lightweight and customizable notification daemon";
+     homepage = http://www.knopwob.org/dunst/;
