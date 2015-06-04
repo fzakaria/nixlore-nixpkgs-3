@@ -1,15 +1,15 @@
 From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZFS calls rm with wrong path
+Subject: Re: [PATCH 0/1] zfs: Fix systemd warning
 Date: Thu, 04 Jun 2015 15:43:33 +0000
-Message-ID: <8171.closed.1433432613@nixpkgs.nixlore.dev>
-In-Reply-To: <8171@nixpkgs.nixlore.dev>
-References: <8171@nixpkgs.nixlore.dev>
+Message-ID: <8175.merged.1433432613@nixpkgs.nixlore.dev>
+In-Reply-To: <8175@nixpkgs.nixlore.dev>
+References: <8175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8175
 X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 08d4e4ce18fdce1082316621320619ad85726891.
