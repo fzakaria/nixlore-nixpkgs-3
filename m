@@ -1,37 +1,32 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/43] haskellPackages.bindings-levmar: build with openblas
-Date: Thu, 04 Jun 2015 23:05:37 +0000
-Message-ID: <8182.patch.406428d6a464@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/43] haskellPackages.hmatrix: remove impure openblas path
+Date: Thu, 04 Jun 2015 23:05:38 +0000
+Message-ID: <8182.patch.661ce66483b8@nixpkgs.nixlore.dev>
 In-Reply-To: <8182@nixpkgs.nixlore.dev>
 References: <8182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8182/commits/406428d6a4641f0a1a05e58a3b09f7d183059cfd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8182/commits/661ce66483b8f8850f50452531e34e5b7d553389
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/development/haskell-modules/configuration-common.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index dbb7aadb4a2b..7f55abc4ddab 100644
+index 7f55abc4ddab..03359133a5f4 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -124,6 +124,14 @@ self: super: {
+@@ -122,6 +122,9 @@ self: super: {
+   hmatrix = overrideCabal super.hmatrix (drv: {
+     configureFlags = (drv.configureFlags or []) ++ [ "-fopenblas" ];
      extraLibraries = [ pkgs.openblasCompat ];
++    preConfigure = ''
++      sed -i hmatrix.cabal -e 's@/usr/lib/openblas/lib@${pkgs.openblasCompat}/lib@'
++    '';
    });
  
-+  bindings-levmar = overrideCabal super.bindings-levmar (drv: {
-+    preConfigure = ''
-+      sed -i bindings-levmar.cabal \
-+          -e 's,extra-libraries: lapack blas,extra-libraries: openblas,'
-+    '';
-+    extraLibraries = [ pkgs.openblas ];
-+  });
-+
-   # The Haddock phase fails for one reason or another.
-   attoparsec-conduit = dontHaddock super.attoparsec-conduit;
-   base-noprelude = dontHaddock super.base-noprelude;
+   bindings-levmar = overrideCabal super.bindings-levmar (drv: {
