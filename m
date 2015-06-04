@@ -1,15 +1,17 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to install with syslinux instead of grub
-Date: Thu, 28 May 2015 12:37:48 +0000
-Message-ID: <2845.c106296962@nixpkgs.nixlore.dev>
-In-Reply-To: <2845@nixpkgs.nixlore.dev>
-References: <2845@nixpkgs.nixlore.dev>
+Subject: Re: ati_unfree fails to compile with newer kernel versions
+Date: Thu, 04 Jun 2015 15:16:25 +0000
+Message-ID: <2912.c108931782@nixpkgs.nixlore.dev>
+In-Reply-To: <2912@nixpkgs.nixlore.dev>
+References: <2912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2845#issuecomment-106296962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2912#issuecomment-108931782
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not longer interested in this issue, so it could be closed. Don't know whether you guys want to leave it open, though!
+This issue remains for 3.19 and 4.0.
+
+I'm still running 3.18 because of this. I hope there is some progress going on?
