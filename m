@@ -1,87 +1,72 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/43] Build numpy and scipy with openblas
-Date: Thu, 04 Jun 2015 23:05:29 +0000
-Message-ID: <8182.patch.bfe106cfa661@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/43] qrupdate: build with openblas
+Date: Thu, 04 Jun 2015 23:05:30 +0000
+Message-ID: <8182.patch.fa290cb741cb@nixpkgs.nixlore.dev>
 In-Reply-To: <8182@nixpkgs.nixlore.dev>
 References: <8182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8182/commits/bfe106cfa6613c4ab5c6b7aa6a0650e11bc63267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8182/commits/fa290cb741cb23a04024f09e2018d5ea7bc0e3a3
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #6772.
+Replaces ATLAS and LAPACK with OpenBLAS. Also builds both static and
+shared libraries. (Octave upstream recommends the shared library.)
 ---
- .../python-modules/numpy-scipy-support.nix         | 14 +++++++-------
- pkgs/top-level/python-packages.nix                 |  6 +++---
- 2 files changed, 10 insertions(+), 10 deletions(-)
+ .../libraries/qrupdate/default.nix            | 31 +++++++++++--------
+ 1 file changed, 18 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/numpy-scipy-support.nix b/pkgs/development/python-modules/numpy-scipy-support.nix
-index 22be22633c20..915b27cb4cd3 100644
---- a/pkgs/development/python-modules/numpy-scipy-support.nix
-+++ b/pkgs/development/python-modules/numpy-scipy-support.nix
-@@ -3,14 +3,14 @@
-   python,
-   # Name of package (e.g. numpy or scipy)
-   pkgName,
--  # Atlas math library
--  atlas
-+  # OpenBLAS math library
-+  openblas
+diff --git a/pkgs/development/libraries/qrupdate/default.nix b/pkgs/development/libraries/qrupdate/default.nix
+index 465ec7eebb2b..aaa9ab8a61ad 100644
+--- a/pkgs/development/libraries/qrupdate/default.nix
++++ b/pkgs/development/libraries/qrupdate/default.nix
+@@ -1,29 +1,34 @@
+ { stdenv
+ , fetchurl
+ , gfortran
+-, liblapack
++, openblas
  }:
+ stdenv.mkDerivation {
+   name = "qrupdate-1.1.2";
+   src = fetchurl {
+     url = mirror://sourceforge/qrupdate/qrupdate-1.1.2.tar.gz ;
+-    sha256 = "024f601685phcm1pg8lhif3lpy5j9j0k6n0r46743g4fvh8wg8g2";  			
++    sha256 = "024f601685phcm1pg8lhif3lpy5j9j0k6n0r46743g4fvh8wg8g2";
+   };
+-  
+-  configurePhase = ''
+-    export PREFIX=$out
+-    sed -i -e 's,^BLAS=.*,BLAS=-L${liblapack}/lib -L${liblapack.blas} -lcblas -lf77blas -latlas,' \
+-      -e 's,^LAPACK=.*,LAPACK=-L${liblapack}/lib -llapack -lcblas -lf77blas -latlas,' \
+-      Makeconf
+-  '';
++
++  configurePhase =
++    ''
++      export PREFIX=$out
++      sed -i -e 's,^BLAS=.*,BLAS=-L${openblas}/lib -lopenblas,' \
++          -e 's,^LAPACK=.*,LAPACK=-L${openblas}/lib -lopenblas,' \
++          Makeconf
++    ''
++    + stdenv.lib.optionalString openblas.blas64
++    ''
++      sed -i Makeconf -e '/^FFLAGS=.*/ s/$/-fdefault-integer-8/'
++    '';
  
- {
--  # Re-export atlas here so that it can be sure that the same one will be used
-+  # Re-export openblas here so that it can be sure that the same one will be used
-   # in the propagatedBuildInputs.
--  inherit atlas;
-+  inherit openblas;
+   doCheck = true;
  
-   # First "install" the package, then import what was installed, and call the
-   # .test() function, which will run the test suite.
-@@ -48,9 +48,9 @@
-   preBuild = ''
-     echo "Creating site.cfg file..."
-     cat << EOF > site.cfg
--    [atlas]
--    include_dirs = ${atlas}/include
--    library_dirs = ${atlas}/lib
-+    [openblas]
-+    include_dirs = ${openblas}/include
-+    library_dirs = ${openblas}/lib
-     EOF
-   '';
+   checkTarget = "test";
+ 
+-  buildTarget = "lib";
++  buildFlags = [ "lib" "solib" ];
++
++  installTargets = "install";
+ 
+-  installTarget = "install-staticlib";
+-  
+-  buildInputs = [ gfortran liblapack ];
++  buildInputs = [ gfortran openblas ];
  }
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a5ad7e46f4f2..80931ecfe1f6 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7798,7 +7798,7 @@ let
-   numpy = let
-     support = import ../development/python-modules/numpy-scipy-support.nix {
-       inherit python;
--      atlas = pkgs.atlasWithLapack;
-+      openblas = pkgs.openblasCompat;
-       pkgName = "numpy";
-     };
-   in buildPythonPackage ( rec {
-@@ -7821,7 +7821,7 @@ let
-     setupPyBuildFlags = ["--fcompiler='gnu95'"];
- 
-     buildInputs = [ pkgs.gfortran self.nose ];
--    propagatedBuildInputs = [ support.atlas ];
-+    propagatedBuildInputs = [ support.openblas ];
- 
-     meta = {
-       description = "Scientific tools for Python";
-@@ -11260,7 +11260,7 @@ let
-   scipy = let
-     support = import ../development/python-modules/numpy-scipy-support.nix {
-       inherit python;
--      atlas = pkgs.atlasWithLapack;
-+      openblas = pkgs.openblasCompat;
-       pkgName = "numpy";
-     };
-   in buildPythonPackage rec {
