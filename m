@@ -1,32 +1,31 @@
 From: "Spencer Whitt" <sw@swhitt.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] bandwidth: clang fix
-Date: Thu, 04 Jun 2015 06:53:16 +0000
-Message-ID: <8169.patch.90b1eddc042a@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] ent: clang fix
+Date: Thu, 04 Jun 2015 06:53:17 +0000
+Message-ID: <8169.patch.4e788d8eb6ed@nixpkgs.nixlore.dev>
 In-Reply-To: <8169@nixpkgs.nixlore.dev>
 References: <8169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8169/commits/90b1eddc042a3d2353d61f247d8735142c2392bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8169/commits/4e788d8eb6ed1fc9cfe3c94744cb491140d1a0ed
 X-GitHub-Login: anderspapitto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/bandwidth/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/tools/misc/ent/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/tools/misc/bandwidth/default.nix b/pkgs/tools/misc/bandwidth/default.nix
-index 35b13448b59d..ff5e47336d3c 100644
---- a/pkgs/tools/misc/bandwidth/default.nix
-+++ b/pkgs/tools/misc/bandwidth/default.nix
-@@ -19,7 +19,8 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/tools/misc/ent/default.nix b/pkgs/tools/misc/ent/default.nix
+index d6ad7f1d26b0..71b4ec338df3 100644
+--- a/pkgs/tools/misc/ent/default.nix
++++ b/pkgs/tools/misc/ent/default.nix
+@@ -14,6 +14,8 @@ stdenv.mkDerivation rec {
  
-   buildInputs = [ nasm ];
+   buildInputs = [ unzip ];
  
--  buildFlags = [ arch ];
-+  buildFlags = [ arch ]
-+    ++ stdenv.lib.optionals stdenv.cc.isClang [ "CC=clang" "LD=clang" ];
- 
++  buildFlags = if stdenv.cc.isClang then [ "CC=clang" ] else null;
++
    installPhase = ''
      mkdir -p $out/bin
+     cp ent $out/bin/
