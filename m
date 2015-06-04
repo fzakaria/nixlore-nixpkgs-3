@@ -1,70 +1,87 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/43] R: build with openblas
-Date: Thu, 04 Jun 2015 23:05:28 +0000
-Message-ID: <8182.patch.e729a88474da@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/43] Build numpy and scipy with openblas
+Date: Thu, 04 Jun 2015 23:05:29 +0000
+Message-ID: <8182.patch.bfe106cfa661@nixpkgs.nixlore.dev>
 In-Reply-To: <8182@nixpkgs.nixlore.dev>
 References: <8182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8182/commits/e729a88474da9e6cccd111a5f7c71f164ab8d784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8182/commits/bfe106cfa6613c4ab5c6b7aa6a0650e11bc63267
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #6393.
+Fixes #6772.
 ---
- pkgs/applications/science/math/R/default.nix | 12 ++++++------
- pkgs/top-level/all-packages.nix              |  1 +
- 2 files changed, 7 insertions(+), 6 deletions(-)
+ .../python-modules/numpy-scipy-support.nix         | 14 +++++++-------
+ pkgs/top-level/python-packages.nix                 |  6 +++---
+ 2 files changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/applications/science/math/R/default.nix b/pkgs/applications/science/math/R/default.nix
-index d0adb3382079..72de0677e73a 100644
---- a/pkgs/applications/science/math/R/default.nix
-+++ b/pkgs/applications/science/math/R/default.nix
-@@ -1,7 +1,7 @@
--{ stdenv, fetchurl, blas, bzip2, gfortran, liblapack, libX11, libXmu, libXt
-+{ stdenv, fetchurl, bzip2, gfortran, libX11, libXmu, libXt
- , libjpeg, libpng, libtiff, ncurses, pango, pcre, perl, readline, tcl
- , texLive, tk, xz, zlib, less, texinfo, graphviz, icu, pkgconfig, bison
--, imake, which, jdk, atlas
-+, imake, which, jdk, openblas
- , withRecommendedPackages ? true
+diff --git a/pkgs/development/python-modules/numpy-scipy-support.nix b/pkgs/development/python-modules/numpy-scipy-support.nix
+index 22be22633c20..915b27cb4cd3 100644
+--- a/pkgs/development/python-modules/numpy-scipy-support.nix
++++ b/pkgs/development/python-modules/numpy-scipy-support.nix
+@@ -3,14 +3,14 @@
+   python,
+   # Name of package (e.g. numpy or scipy)
+   pkgName,
+-  # Atlas math library
+-  atlas
++  # OpenBLAS math library
++  openblas
  }:
  
-@@ -13,10 +13,10 @@ stdenv.mkDerivation rec {
-     sha256 = "0dagyqgvi8i3nw158qi2zpwm04s4ffzvnmk5niaksvxs30zrbbpm";
-   };
+ {
+-  # Re-export atlas here so that it can be sure that the same one will be used
++  # Re-export openblas here so that it can be sure that the same one will be used
+   # in the propagatedBuildInputs.
+-  inherit atlas;
++  inherit openblas;
  
--  buildInputs = [ blas bzip2 gfortran liblapack libX11 libXmu libXt
-+  buildInputs = [ bzip2 gfortran libX11 libXmu libXt
-     libXt libjpeg libpng libtiff ncurses pango pcre perl readline tcl
-     texLive tk xz zlib less texinfo graphviz icu pkgconfig bison imake
--    which jdk atlas
-+    which jdk openblas
-   ];
+   # First "install" the package, then import what was installed, and call the
+   # .test() function, which will run the test suite.
+@@ -48,9 +48,9 @@
+   preBuild = ''
+     echo "Creating site.cfg file..."
+     cat << EOF > site.cfg
+-    [atlas]
+-    include_dirs = ${atlas}/include
+-    library_dirs = ${atlas}/lib
++    [openblas]
++    include_dirs = ${openblas}/include
++    library_dirs = ${openblas}/lib
+     EOF
+   '';
+ }
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a5ad7e46f4f2..80931ecfe1f6 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7798,7 +7798,7 @@ let
+   numpy = let
+     support = import ../development/python-modules/numpy-scipy-support.nix {
+       inherit python;
+-      atlas = pkgs.atlasWithLapack;
++      openblas = pkgs.openblasCompat;
+       pkgName = "numpy";
+     };
+   in buildPythonPackage ( rec {
+@@ -7821,7 +7821,7 @@ let
+     setupPyBuildFlags = ["--fcompiler='gnu95'"];
  
-   patches = [ ./no-usr-local-search-paths.patch ];
-@@ -25,8 +25,8 @@ stdenv.mkDerivation rec {
-     configureFlagsArray=(
-       --disable-lto
-       --with${stdenv.lib.optionalString (!withRecommendedPackages) "out"}-recommended-packages
--      --with-blas="-L${atlas}/lib -lf77blas -latlas"
--      --with-lapack="-L${liblapack}/lib -llapack"
-+      --with-blas="-L${openblas}/lib -lopenblas"
-+      --with-lapack="-L${openblas}/lib -lopenblas"
-       --with-readline
-       --with-tcltk --with-tcl-config="${tcl}/lib/tclConfig.sh" --with-tk-config="${tk}/lib/tkConfig.sh"
-       --with-cairo
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0e96c04b7d83..9f95e32e9511 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8556,6 +8556,7 @@ let
-   R = callPackage ../applications/science/math/R {
-     inherit (xlibs) libX11 libXt;
-     texLive = texLiveAggregationFun { paths = [ texLive texLiveExtra ]; };
-+    openblas = openblasCompat;
-     withRecommendedPackages = false;
-   };
+     buildInputs = [ pkgs.gfortran self.nose ];
+-    propagatedBuildInputs = [ support.atlas ];
++    propagatedBuildInputs = [ support.openblas ];
  
+     meta = {
+       description = "Scientific tools for Python";
+@@ -11260,7 +11260,7 @@ let
+   scipy = let
+     support = import ../development/python-modules/numpy-scipy-support.nix {
+       inherit python;
+-      atlas = pkgs.atlasWithLapack;
++      openblas = pkgs.openblasCompat;
+       pkgName = "numpy";
+     };
+   in buildPythonPackage rec {
