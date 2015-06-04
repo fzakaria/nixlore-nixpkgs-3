@@ -1,41 +1,83 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/43] julia03: use system patchelf
-Date: Thu, 04 Jun 2015 23:05:15 +0000
-Message-ID: <8182.patch.adcdec2e7090@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/43] suitesparse: build shared libraries
+Date: Thu, 04 Jun 2015 23:05:16 +0000
+Message-ID: <8182.patch.e36b3ec0a56c@nixpkgs.nixlore.dev>
 In-Reply-To: <8182@nixpkgs.nixlore.dev>
 References: <8182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8182/commits/adcdec2e70905a35c99bd2ba0991dbdd13280f38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8182/commits/e36b3ec0a56c3b06152a205a46804733b88695d6
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/julia/0.3.nix | 5 -----
- 1 file changed, 5 deletions(-)
+ pkgs/development/compilers/julia/0.3.nix      | 19 +++----------------
+ .../science/math/suitesparse/default.nix      | 12 ++++++++++++
+ 2 files changed, 15 insertions(+), 16 deletions(-)
 
 diff --git a/pkgs/development/compilers/julia/0.3.nix b/pkgs/development/compilers/julia/0.3.nix
-index dc51441bb171..c7cda2749248 100644
+index c7cda2749248..62a1f4f98cc5 100644
 --- a/pkgs/development/compilers/julia/0.3.nix
 +++ b/pkgs/development/compilers/julia/0.3.nix
-@@ -18,7 +18,6 @@ let
-   dsfmt_ver = "2.2";
-   grisu_ver = "1.1.1";
-   arpack_ver = "3.1.5";
--  patchelf_ver = "0.8";
-   utf8proc_ver = "1.1.6";
+@@ -63,7 +63,6 @@ stdenv.mkDerivation rec {
+   makeFlags =
+     [
+       "USE_SYSTEM_PATCHELF=1"
+-      "USE_SYSTEM_OPENBLAS=1"
+       "USE_SYSTEM_BLAS=1"
+       "USE_SYSTEM_LAPACK=1"
+       "ARCH=${arch}"
+@@ -122,25 +121,13 @@ stdenv.mkDerivation rec {
+   '';
  
-   dsfmt_src = fetchurl {
-@@ -35,10 +34,6 @@ let
-     md5 = "d84e1b6108d9ee67c0d21aba7099e953";
-     name = "arpack-ng-${arpack_ver}.tar.gz";
-   };
--  patchelf_src = fetchurl {
--    url = "http://hydra.nixos.org/build/1524660/download/2/patchelf-${patchelf_ver}.tar.bz2";
--    md5 = "5087261514b4b5814a39c3d3a36eb6ef";
--  };
-   utf8proc_src = fetchurl {
-     url = "http://www.public-software-group.org/pub/projects/utf8proc/v${utf8proc_ver}/utf8proc-v${utf8proc_ver}.tar.gz";
-     md5 = "2462346301fac2994c34f5574d6c3ca7";
+   preBuild = ''
++    # Link dynamically loaded shared libraries into output so they are found at runtime.
+     mkdir -p "$out/lib"
+     ln -s "${openblas}/lib/libopenblas.so" "$out/lib/libblas.so"
+     ln -s "${openblas}/lib/libopenblas.so" "$out/lib/liblapack.so"
+-
+-    mkdir -p usr/lib
+-
+-    echo "$out"
+-    mkdir -p "$out/lib"
+-    (
+-    cd "$(mktemp -d)"
+-    for i in "${suitesparse}"/lib/lib*.a; do
+-      ar -x $i
+-    done
+-    gcc *.o --shared -o "$out/lib/libsuitesparse.so"
+-    )
+-    cp "$out/lib/libsuitesparse.so" usr/lib
++    ln -s "${suitesparse}/lib/libsuitesparse.so" "$out/lib/libsuitesparse.so"
+     for i in umfpack cholmod amd camd colamd spqr; do
+-      ln -s libsuitesparse.so "$out"/lib/lib$i.so;
+-      ln -s libsuitesparse.so "usr"/lib/lib$i.so;
++      ln -s libsuitesparse.so "$out/lib/lib$i.so";
+     done
+   '';
+ 
+diff --git a/pkgs/development/libraries/science/math/suitesparse/default.nix b/pkgs/development/libraries/science/math/suitesparse/default.nix
+index af9396ad9004..f30db472b0de 100644
+--- a/pkgs/development/libraries/science/math/suitesparse/default.nix
++++ b/pkgs/development/libraries/science/math/suitesparse/default.nix
+@@ -36,6 +36,18 @@ stdenv.mkDerivation {
+   NIX_CFLAGS = "-fPIC";
+ 
+   postInstall = ''
++    # Build and install shared library
++    (
++        cd "$(mktemp -d)"
++        for i in "$out"/lib/lib*.a; do
++          ar -x $i
++        done
++        gcc *.o --shared -o "$out/lib/libsuitesparse.so"
++    )
++    for i in umfpack cholmod amd camd colamd spqr; do
++      ln -s libsuitesparse.so "$out"/lib/lib$i.so;
++    done
++
+     # Install documentation
+     outdoc=$out/share/doc/${name}
+     mkdir -p $outdoc
