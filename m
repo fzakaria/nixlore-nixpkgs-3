@@ -1,15 +1,15 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Move Loxodo package and add an icon
-Date: Thu, 04 Jun 2015 09:26:04 +0000
-Message-ID: <8168.merged.1433409964@nixpkgs.nixlore.dev>
-In-Reply-To: <8168@nixpkgs.nixlore.dev>
-References: <8168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Make polkit optional for a minimal gui system
+Date: Thu, 04 Jun 2015 09:28:56 +0000
+Message-ID: <8147.c108805866@nixpkgs.nixlore.dev>
+In-Reply-To: <8147@nixpkgs.nixlore.dev>
+References: <8147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8168
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8147#issuecomment-108805866
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4938d892729c8aa47edf5d11d0e80fb64cf7d20e.
+@edolstra: it fails to configure, searching for 185 or 17. The only newer one is 24, but I see even Arch uses polkit with 17. (Our default `spidermonkey` attribute is even older than all these.)
