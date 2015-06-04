@@ -1,38 +1,42 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/43] jags: build with openblas
-Date: Thu, 04 Jun 2015 23:05:43 +0000
-Message-ID: <8182.patch.4fb98dd6a760@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/43] Update release notes about OpenBLAS
+Date: Thu, 04 Jun 2015 23:05:44 +0000
+Message-ID: <8182.patch.c02dd4a7260f@nixpkgs.nixlore.dev>
 In-Reply-To: <8182@nixpkgs.nixlore.dev>
 References: <8182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8182/commits/4fb98dd6a760315f5219e15d599200271d890ef3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8182/commits/c02dd4a7260f36901088830ae23d9723968ed066
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/math/jags/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ nixos/doc/manual/release-notes/rl-unstable.xml | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/pkgs/applications/science/math/jags/default.nix b/pkgs/applications/science/math/jags/default.nix
-index 785c2460bb49..9d70d2686911 100644
---- a/pkgs/applications/science/math/jags/default.nix
-+++ b/pkgs/applications/science/math/jags/default.nix
-@@ -1,4 +1,4 @@
--{stdenv, fetchurl, gfortran, liblapack, blas}:
-+{stdenv, fetchurl, gfortran, openblas}:
+diff --git a/nixos/doc/manual/release-notes/rl-unstable.xml b/nixos/doc/manual/release-notes/rl-unstable.xml
+index cf67014a69dd..fcbf6ed0addc 100644
+--- a/nixos/doc/manual/release-notes/rl-unstable.xml
++++ b/nixos/doc/manual/release-notes/rl-unstable.xml
+@@ -153,6 +153,19 @@ nix-env -f &quot;&lt;nixpkgs&gt;&quot; -iA haskellPackages.cabal-install
+   </para>
+ </listitem>
  
- stdenv.mkDerivation rec {
-   name = "JAGS-3.4.0";
-@@ -6,7 +6,8 @@ stdenv.mkDerivation rec {
-     url = "mirror://sourceforge/mcmc-jags/${name}.tar.gz";
-     sha256 = "0ayqsz9kkmbss7mxlwr34ch2z1vsb65lryjzqpprab1ccyiaksib";
-   };
--  buildInputs = [gfortran liblapack blas];
-+  buildInputs = [gfortran openblas];
-+  configureFlags = [ "--with-blas=-lopenblas" "--with-lapack=-lopenblas" ];
++<listitem>
++  <para>
++    The OpenBLAS library has been updated to version
++    <literal>0.2.14</literal>. Support for the
++    <literal>x86_64-darwin</literal> platform was added. Dynamic
++    architecture detection was enabled; OpenBLAS now selects
++    microarchitecture-optimized routines at runtime, so optimal
++    performance is achieved without the need to rebuild OpenBLAS
++    locally. OpenBLAS has replaced ATLAS in most packages which use an
++    optimized BLAS or LAPACK implementation.
++ </para>
++</listitem>
++
+ </itemizedlist>
+ </para>
  
-   meta = {
-     description = "Just Another Gibbs Sampler";
