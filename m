@@ -1,36 +1,37 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/43] pythonPackages.cvxopt: build with openblas
-Date: Thu, 04 Jun 2015 23:05:40 +0000
-Message-ID: <8182.patch.29db05132b5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/43] gnuapl: latest version doesn't require liblapack
+Date: Thu, 04 Jun 2015 23:05:41 +0000
+Message-ID: <8182.patch.089f9d6486b9@nixpkgs.nixlore.dev>
 In-Reply-To: <8182@nixpkgs.nixlore.dev>
 References: <8182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8182/commits/29db05132b5e0921e3fae35d62c30634e85a271f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8182/commits/089f9d6486b9c0d5f27b116468ca131697ef8e16
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/development/interpreters/gnu-apl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c05aff22a5d6..cb649a2ec972 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1011,7 +1011,12 @@ let
-       sha256 = "f856ea2e9e2947abc1a6557625cc6b0e45228984f397a90c420b2f468dc4cb97";
-     };
-     doCheck = false;
--    buildInputs = with pkgs; [ liblapack blas ];
-+    buildInputs = with pkgs; [ openblasCompat ];
-+    preConfigure = ''
-+      export CVXOPT_BLAS_LIB_DIR=${pkgs.openblasCompat}/lib
-+      export CVXOPT_BLAS_LIB=openblas
-+      export CVXOPT_LAPACK_LIB=openblas
-+    '';
-     meta = {
-       homepage = "http://cvxopt.org/";
-       description = "Python Software for Convex Optimization";
+diff --git a/pkgs/development/interpreters/gnu-apl/default.nix b/pkgs/development/interpreters/gnu-apl/default.nix
+index 687b7319cf48..444621614071 100644
+--- a/pkgs/development/interpreters/gnu-apl/default.nix
++++ b/pkgs/development/interpreters/gnu-apl/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, liblapack, readline, gettext, ncurses }:
++{ stdenv, fetchurl, readline, gettext, ncurses }:
+ 
+ stdenv.mkDerivation rec {
+   name = "gnu-apl-${version}";
+@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
+     sha256 = "0h4diq3wfbdwxp5nm0z4b0p1zq13lwip0y7v28r9v0mbbk8xsfh1";
+   };
+ 
+-  buildInputs = [ liblapack readline gettext ncurses ];
++  buildInputs = [ readline gettext ncurses ];
+ 
+   postInstall = ''
+     cp -r support-files/ $out/share/doc/
