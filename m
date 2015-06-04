@@ -1,28 +1,16 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "dfoxfranke" <dfoxfranke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nix-prefetch-hg command does not work on darwin
-Date: Thu, 04 Jun 2015 16:27:22 +0000
-Message-ID: <8174.c108957276@nixpkgs.nixlore.dev>
-In-Reply-To: <8174@nixpkgs.nixlore.dev>
-References: <8174@nixpkgs.nixlore.dev>
+Subject: Respect settings from ~/.pam_environment
+Date: Thu, 04 Jun 2015 16:34:20 +0000
+Message-ID: <8177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8174#issuecomment-108957276
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8177
+X-GitHub-Login: dfoxfranke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i guess you can override web.certs in hgrc file like explained here:
+The file `~/.pam_environment` is convenient way to control environment variables because it gets used regardless of how the user session is initiated: you don't have to repeat yourself across `.bash_profile`, `.bashrc`, `.xsessionrc`, etc. Unfortunately, anything you set in this file gets trampled by /etc/profile when it sources `/nix/store/set-environment`. Please have this script check whether the environment variables it controls are already set, and if so leave them alone.
 
-```
-https://mercurial.selenic.com/wiki/CACertificates
-```
-
-but it would be nice to provide some default that "just" works like we did for
-git via GIT_SSL_CAINFO.
-
-anybody has any idea how this works in marcurial?
-
-## 
-
-Rok Garbas - http://www.garbas.si
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/8177
