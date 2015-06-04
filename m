@@ -1,40 +1,36 @@
 From: "Thomas Tuegel" <ttuegel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/43] pythonPackages.scikitlearn: build with openblas
-Date: Thu, 04 Jun 2015 23:05:39 +0000
-Message-ID: <8182.patch.bc3217251e4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/43] pythonPackages.cvxopt: build with openblas
+Date: Thu, 04 Jun 2015 23:05:40 +0000
+Message-ID: <8182.patch.29db05132b5e@nixpkgs.nixlore.dev>
 In-Reply-To: <8182@nixpkgs.nixlore.dev>
 References: <8182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8182/commits/bc3217251e4fb8dd9d648b41d963d8804a0d8f67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8182/commits/29db05132b5e0921e3fae35d62c30634e85a271f
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/top-level/python-packages.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 80931ecfe1f6..c05aff22a5d6 100644
+index c05aff22a5d6..cb649a2ec972 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11298,15 +11298,14 @@ let
+@@ -1011,7 +1011,12 @@ let
+       sha256 = "f856ea2e9e2947abc1a6557625cc6b0e45228984f397a90c420b2f468dc4cb97";
      };
- 
-     buildInputs = with self; [ nose pillow pkgs.gfortran pkgs.glibcLocales ];
--    propagatedBuildInputs = with self; [ numpy scipy pkgs.atlas ];
-+    propagatedBuildInputs = with self; [ numpy scipy pkgs.openblas ];
- 
-     buildPhase = ''
--      export ATLAS=${pkgs.atlas}
-       ${self.python.executable} setup.py build_ext -i --fcompiler='gnu95'
-     '';
- 
-     checkPhase = ''
--      LC_ALL="en_US.UTF-8" HOME=$TMPDIR ATLAS="" nosetests
-+      LC_ALL="en_US.UTF-8" HOME=$TMPDIR OMP_NUM_THREADS=1 nosetests
-     '';
- 
+     doCheck = false;
+-    buildInputs = with pkgs; [ liblapack blas ];
++    buildInputs = with pkgs; [ openblasCompat ];
++    preConfigure = ''
++      export CVXOPT_BLAS_LIB_DIR=${pkgs.openblasCompat}/lib
++      export CVXOPT_BLAS_LIB=openblas
++      export CVXOPT_LAPACK_LIB=openblas
++    '';
      meta = {
+       homepage = "http://cvxopt.org/";
+       description = "Python Software for Convex Optimization";
