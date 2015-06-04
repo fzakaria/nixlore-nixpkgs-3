@@ -1,17 +1,20 @@
-From: "michelk" <michelk@users.noreply.github.com>
+From: "richardlarocque" <richardlarocque@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] r-modules: regenerate cran packages
-Date: Thu, 04 Jun 2015 06:27:49 +0000
-Message-ID: <8154.c108748828@nixpkgs.nixlore.dev>
-In-Reply-To: <8154@nixpkgs.nixlore.dev>
-References: <8154@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kodi: Enable RTMP support
+Date: Thu, 04 Jun 2015 06:32:07 +0000
+Message-ID: <8167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8154#issuecomment-108748828
-X-GitHub-Login: michelk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8167
+X-GitHub-Login: richardlarocque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As I said in the email, I'm not really happy with the Wiki: (a) only online available, (b) sparse editor support, (c) mediawiki markup, (d) no git comfort, (e) no github comfort.
+Ports over similar XBMC changes from
+d221fd91a3d156bb3cdb4789ee8e068d0641ee8d.
 
-I would love to see documentation either in `README.md`s like it's done for example in the contrib area of [spacemacs](https://github.com/syl20bnr/spacemacs/tree/master/contrib) or an approach similar to [haskelldocumentation](https://github.com/commercialhaskell/haskelldocumentation).
+I've tested this against my locally installed nixpkgs (f93a8ee), but not against master.  There was one trivial rebase conflict.  I'm pretty sure this is safe, but I apologize in advance if there are any silly typos or other issues in here.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8167
+base-commit: a714ddcbd588432906497347b9613b6a32fca920
