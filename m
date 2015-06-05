@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GHC on MacOSX Yosemite can't include <math.h> because it lives in /usr/include, which isn't searched
-Date: Thu, 04 Jun 2015 15:54:30 +0000
-Message-ID: <6390.c108944405@nixpkgs.nixlore.dev>
-In-Reply-To: <6390@nixpkgs.nixlore.dev>
-References: <6390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add package: khard
+Date: Fri, 05 Jun 2015 20:31:04 +0000
+Message-ID: <6314.c109431703@nixpkgs.nixlore.dev>
+In-Reply-To: <6314@nixpkgs.nixlore.dev>
+References: <6314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6390#issuecomment-108944405
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6314#issuecomment-109431703
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Wiki page is going to be replaced by the "user-guide" document soon.
+Waiting for the patches in #7872 , which partly fixes this package.
