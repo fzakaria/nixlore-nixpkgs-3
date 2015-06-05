@@ -1,15 +1,15 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] updated digikam to version 4.10.0
-Date: Fri, 05 Jun 2015 15:53:55 +0000
-Message-ID: <7875.merged.1433519635@nixpkgs.nixlore.dev>
-In-Reply-To: <7875@nixpkgs.nixlore.dev>
-References: <7875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotNET packages
+Date: Fri, 05 Jun 2015 16:20:17 +0000
+Message-ID: <7955.c109350345@nixpkgs.nixlore.dev>
+In-Reply-To: <7955@nixpkgs.nixlore.dev>
+References: <7955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7875
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7955#issuecomment-109350345
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c17aa9d3c61d55435e90db9c919f3e4bd9dee3a4.
+I'd like to ask you one thing. Because it's a lot of commits, and not all of them are useful or relevant anymore, those might break a git bisect. Would you please squash in a single commit?
