@@ -1,23 +1,17 @@
 From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: buildRustPackage fetch-builder.sh fails if package doesn't contain Cargo.lock
-Date: Fri, 05 Jun 2015 15:43:54 +0000
-Message-ID: <8186.c109335148@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jun 2015 15:52:08 +0000
+Message-ID: <8186.c109338852@nixpkgs.nixlore.dev>
 In-Reply-To: <8186@nixpkgs.nixlore.dev>
 References: <8186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8186#issuecomment-109335148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8186#issuecomment-109338852
 X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, I just checked that with a recent version of `nixpkgs` (where `fetch-builder.sh` doesn't even exist anymore), there is a more user-friendly error message shown when a package doesn't include `Cargo.lock` (explaining why it is needed):
+BTW, if upstream refuses to include `Cargo.lock`, we can always generate the file ourselves and add it to `nixpkgs`, and then copy it into the output of `src` attribute.
 
-```
-Using rust registry from /nix/store/2fd4haxsw3j7d1gjbqn6p3x3vq8jp6mg-rustRegistry-2015-05-19-6280837
-ERROR: The Cargo.lock file doesn't exist
-
-Cargo.lock is needed to make sure that depsSha256 doesn't change
-when the registry is updated.
-```
+Or even simpler, we could just create a patch that simply creates `Cargo.lock`, and then just apply it to the sources like any other patch. However, this may need further changes to `buildRustPackage`, to make sure that it applies all patches before downloading dependencies (probably we just need to add `patchPhase` to the list of phases in `fetchcargo.nix`).
