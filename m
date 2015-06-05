@@ -1,30 +1,43 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Use mktemp to create temporary files to hold ssh host keys and authorized keys
-Date: Fri, 05 Jun 2015 07:04:23 +0000
-Message-ID: <6732.c109183050@nixpkgs.nixlore.dev>
-In-Reply-To: <6732@nixpkgs.nixlore.dev>
-References: <6732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add service: mpdscribble
+Date: Fri, 05 Jun 2015 20:14:04 +0000
+Message-ID: <6806.c109427483@nixpkgs.nixlore.dev>
+In-Reply-To: <6806@nixpkgs.nixlore.dev>
+References: <6806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6732#issuecomment-109183050
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6806#issuecomment-109427483
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@copumpkin that's a great idea!
+Updated.
 
-On Tue, Jun 2, 2015, 9:10 PM Daniel Peebles notifications@github.com
-wrote:
+Rebased onto latest master and added some more fixes. I don't have any syntax error or something anymore.
 
-> Granted it is all a little academic since any rogue process can download
-> the private ssh keys right from the metadata server.
-> 
-> @oconnorr https://github.com/oconnorr you can restrict access to the
-> metadata service via iptables based on user. I've been meaning to package
-> the functionality up for EC2's metadata service, and I'm sure we could
-> carry over the same rule to GCE.
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/pull/6732#issuecomment-108061411.
+Here is my service file for my `configuration.nix`:
+``` nix
+{
+  services.mpdscribble = {
+    enable = true;
+    mpdHost = "localhost";
+    mpdPort = 6600;
+
+    lastfm = {
+      enable = true;
+      username = "<your username>";
+      passwort = "<your password md5>";
+      journal  = /home/m/.mpdscribble.service.cache;
+    };
+  };
+}
+```
+Unfortunately, it does not build:
+```
+building Nix...
+building the system configuration...
+warning: dumping very large path (> 256 MiB); this may run out of memory
+error: file ‘/home/m/.gnupg/S.dirmngr’ has an unsupported type
+(use ‘--show-trace’ to show detailed location information)
+```
