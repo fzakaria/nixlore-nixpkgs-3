@@ -1,16 +1,35 @@
-From: "unjordy" <unjordy@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: buildRustPackage fetch-builder.sh fails if package doesn't contain Cargo.lock
-Date: Fri, 05 Jun 2015 09:24:43 +0000
-Message-ID: <8186@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild should use nix.* options when building nixpkgs
+Date: Fri, 05 Jun 2015 09:57:44 +0000
+Message-ID: <8160.c109241922@nixpkgs.nixlore.dev>
+In-Reply-To: <8160@nixpkgs.nixlore.dev>
+References: <8160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8186
-X-GitHub-Login: unjordy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8160#issuecomment-109241922
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The buildRustPackage builder script fetch-builder.sh fails with `rm: cannot remove 'Cargo.lock': No such file or directory` if the package it's building doesn't include a Cargo.lock file. According to the Cargo documentation, this file is usually included in source trees for executables, but not for libraries. It looks like right now we depend on rewriting the Cargo.lock file for deterministic builds. As a workaround when Cargo.lock is absent, would it make sense to have the builder run `cargo update` against the local rustRegistry and use the generated Cargo.lock file in the build?
+Yes I agree. Basically nixos-rebuild should first only update nix.conf
+(easiest is to overwrite the file during the run) and test that nix still
+works with that config before running the system build. Then it can revert
+the file before updating the system.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/8186
+Even better of course would be providing the new config via an environment
+variable but I don't think that works via nix-daemon.
+
+On Thu, Jun 4, 2015, 12:16 AM Carter Charbonneau notifications@github.com
+wrote:
+
+> Currently, nixos-rebuild puts them into /etc/nix/nix.conf for nix's next
+> invocation. For most of the options, this is fine (if sub-optimal), but for
+> the chroot options (buildUseChroot and chrootDirs) these options make
+> another build of nixpkgs necessary (using --option for nixos-rebuild
+> _should_ work, but they didn't). This recently bit me in #2387
+> https://github.com/NixOS/nixpkgs/issues/2387.
+> 
+> —
+> Reply to this email directly or view it on GitHub
+> https://github.com/NixOS/nixpkgs/issues/8160.
