@@ -1,18 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "ragnard" <ragnard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: .tnix file extension for nix files whose only purpose is to be copied elsewhere?
-Date: Fri, 05 Jun 2015 13:52:17 +0000
-Message-ID: <8190@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wrk: Update from 3.1.2 to 4.0.0 (master)
+Date: Fri, 05 Jun 2015 14:15:56 +0000
+Message-ID: <8191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8190
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8191
+X-GitHub-Login: ragnard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm trying to systematize our common wisdom about when it's okay to see `<nixpkgs>` and other `NIX_PATH` paths in nixpkgs. It seems like it's okay iff the file is going to get copied into a target filesystem. `import` could refuse to load such files, or issue warnings if it does. Someone could grep for `<path>` in nixpkgs periodically and make sure it only appears in .tnix files.
-
-Is that silly?
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/8190
+GitHub: https://github.com/NixOS/nixpkgs/pull/8191
+base-commit: a70d0275e27d5a26719cd53fa279a854819caf16
