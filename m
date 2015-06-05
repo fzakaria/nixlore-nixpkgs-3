@@ -1,15 +1,18 @@
 From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eval-config.nix: Set modulePath to the path to NixOS modules
-Date: Fri, 05 Jun 2015 13:48:14 +0000
-Message-ID: <8189.c109297480@nixpkgs.nixlore.dev>
-In-Reply-To: <8189@nixpkgs.nixlore.dev>
-References: <8189@nixpkgs.nixlore.dev>
+Subject: .tnix file extension for nix files whose only purpose is to be copied elsewhere?
+Date: Fri, 05 Jun 2015 13:52:17 +0000
+Message-ID: <8190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8189#issuecomment-109297480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8190
 X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That one seems far more complicated and scary, to my uneducated eye.
+I'm trying to systematize our common wisdom about when it's okay to see `<nixpkgs>` and other `NIX_PATH` paths in nixpkgs. It seems like it's okay iff the file is going to get copied into a target filesystem. `import` could refuse to load such files, or issue warnings if it does. Someone could grep for `<path>` in nixpkgs periodically and make sure it only appears in .tnix files.
+
+Is that silly?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/8190
