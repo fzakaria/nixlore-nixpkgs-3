@@ -1,18 +1,15 @@
-From: "jtanguy" <jtanguy@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: i3 build is broken
-Date: Thu, 04 Jun 2015 23:43:37 +0000
-Message-ID: <7957.c109094590@nixpkgs.nixlore.dev>
-In-Reply-To: <7957@nixpkgs.nixlore.dev>
-References: <7957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotNET packages
+Date: Fri, 05 Jun 2015 06:38:18 +0000
+Message-ID: <7955.c109177023@nixpkgs.nixlore.dev>
+In-Reply-To: <7955@nixpkgs.nixlore.dev>
+References: <7955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7957#issuecomment-109094590
-X-GitHub-Login: jtanguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7955#issuecomment-109177023
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Weird. I didn't have all those errors. Even weirder, now it builds and the tests passes on my machine, on latest unstable (I just cleared the channel cache and `nixos-rebuild` my system).
-
-However, now that I take a look back to my `/etc/nixos/configuration.nix` I have `which` in my `environment.systemPackages`, followed by a comment "Required by i3", but I don't remember why I put that there.
-Maybe that could be a part of the problem?
+At least on my setup, the `etc/` should not be there. See for instance http://hydra.nixos.org/build/22681642/contents/1 how are laid out the contents of the `cacert` package.
