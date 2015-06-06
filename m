@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] An importable modulesPath, once again
-Date: Sat, 06 Jun 2015 22:43:48 +0000
-Message-ID: <8204.c109655059@nixpkgs.nixlore.dev>
-In-Reply-To: <8204@nixpkgs.nixlore.dev>
-References: <8204@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_nix-build_fails_when_"src"_contains_Unicode_characters,_i.e?= =?utf-8?q?._"src_=3D_/tmp/cr=C3=A9at=C3=BAr"?=
+Date: Sat, 06 Jun 2015 22:57:17 +0000
+Message-ID: <8123.c109656511@nixpkgs.nixlore.dev>
+In-Reply-To: <8123@nixpkgs.nixlore.dev>
+References: <8123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8204#issuecomment-109655059
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8123#issuecomment-109656511
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also related to #7835.
+`nix-build` can't cope with the Unicode characters in `src`. This is a bug in Nix, IMHO.
