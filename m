@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "anderspapitto" <anderspapitto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_nix-build_fails_when_"src"_contains_Unicode_characters,_i.e?= =?utf-8?q?._"src_=3D_/tmp/cr=C3=A9at=C3=BAr"?=
-Date: Sat, 06 Jun 2015 22:57:17 +0000
-Message-ID: <8123.c109656511@nixpkgs.nixlore.dev>
-In-Reply-To: <8123@nixpkgs.nixlore.dev>
-References: <8123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Include sound samples in Dirt output
+Date: Sat, 06 Jun 2015 23:02:53 +0000
+Message-ID: <8179.c109656814@nixpkgs.nixlore.dev>
+In-Reply-To: <8179@nixpkgs.nixlore.dev>
+References: <8179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8123#issuecomment-109656511
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8179#issuecomment-109656814
+X-GitHub-Login: anderspapitto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix-build` can't cope with the Unicode characters in `src`. This is a bug in Nix, IMHO.
+@copumpkin yes, much larger than the binary itself. Is multiple outputs an existing feature which you would like me to use?
