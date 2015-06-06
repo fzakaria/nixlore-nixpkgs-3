@@ -1,39 +1,19 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] added zopfli package
-Date: Sat, 06 Jun 2015 22:38:10 +0000
-Message-ID: <8199.c109654890@nixpkgs.nixlore.dev>
-In-Reply-To: <8199@nixpkgs.nixlore.dev>
-References: <8199@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] An importable modulesPath, once again
+Date: Sat, 06 Jun 2015 22:42:12 +0000
+Message-ID: <8204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8199#issuecomment-109654890
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8204
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright ;) thanks
+This is the simplest way I can think of to make it happen and work the way it used to (which doesn't seem that bad). Alternative to #8189 and should resolve #8188.
 
-On Sun, Jun 7, 2015 at 12:33 AM Arseniy Seroka notifications@github.com
-wrote:
+This feels like an extremely noisy problem that has a dozen valid solutions. @edolstra @shlevy @nbp probably care the most. I'm building my functionality on top of this but will swap out something else if people prefer it. I mostly just want to put this problem behind us and move on :smile:
 
-> That's an extra work with super low priority. So do it if you want to. But
-> better hack on something useful :)
-> 
-> On 7 June 2015 01:30:49 Bob van der Linden notifications@github.com
-> wrote:
-> 
-> > Thanks for merging!
-> > 
-> > Would a PR with extra lines in meta removed of various nix files be
-> > desirable? I could look into scripting this, but I'm not sure such a huge
-> > change is wanted.
-> > 
-> > ---
-> > 
-> > Reply to this email directly or view it on GitHub:
-> > https://github.com/NixOS/nixpkgs/pull/8199#issuecomment-109654685
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/pull/8199#issuecomment-109654782.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8204
+base-commit: 09b95b88a5e4c59d17f44da4c5418bbf2bebddf2
