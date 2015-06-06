@@ -1,15 +1,15 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [new] Add apvlv pdf reader
-Date: Sat, 06 Jun 2015 19:58:17 +0000
-Message-ID: <8202.merged.1433620697@nixpkgs.nixlore.dev>
-In-Reply-To: <8202@nixpkgs.nixlore.dev>
-References: <8202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix firefox-bin icon path
+Date: Sat, 06 Jun 2015 21:14:35 +0000
+Message-ID: <8166.c109650428@nixpkgs.nixlore.dev>
+In-Reply-To: <8166@nixpkgs.nixlore.dev>
+References: <8166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8202
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8166#issuecomment-109650428
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 423c6666289bdf29bcfd7d8771c6d4fd926ff67c.
+Thank you!
