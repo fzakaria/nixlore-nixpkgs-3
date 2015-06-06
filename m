@@ -1,15 +1,16 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dotNET packages
-Date: Sat, 06 Jun 2015 19:22:46 +0000
-Message-ID: <7955.c109638706@nixpkgs.nixlore.dev>
+Date: Sat, 06 Jun 2015 21:40:03 +0000
+Message-ID: <7955.c109652665@nixpkgs.nixlore.dev>
 In-Reply-To: <7955@nixpkgs.nixlore.dev>
 References: <7955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7955#issuecomment-109638706
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7955#issuecomment-109652665
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yay, thank you!
+w00t w00t!!! :)
+thanks a lot for your help & guidance @lethalman
