@@ -1,17 +1,18 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/43] Numerical computing overhaul
-Date: Sun, 07 Jun 2015 18:51:59 +0000
-Message-ID: <8182.c109788200@nixpkgs.nixlore.dev>
-In-Reply-To: <8182@nixpkgs.nixlore.dev>
-References: <8182@nixpkgs.nixlore.dev>
+Subject: We need different flavors of qemu
+Date: Sun, 07 Jun 2015 19:04:13 +0000
+Message-ID: <8210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8182#issuecomment-109788200
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8210
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just added two commits to switch Octave and its dependencies to OpenBLAS.
+For VM tests on a headless machine, it's frustrating to have to wait for llvm -> clang -> mesa -> SDL -> qemu to build when they're completely unused. On the other hand, if someone is doing live VM work on a   "headful" machine, they'll probably want the graphics stuff.
 
-A quick `grep` reveals that only a few packages still require ATLAS, so I'll go for broke and switch them all.
+@wkennington agrees!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/8210
