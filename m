@@ -1,17 +1,15 @@
-From: "qknight" <qknight@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kstars - INDI Drivers directory
-Date: Thu, 07 May 2015 10:14:01 +0000
-Message-ID: <714.c99803818@nixpkgs.nixlore.dev>
-In-Reply-To: <714@nixpkgs.nixlore.dev>
-References: <714@nixpkgs.nixlore.dev>
+Subject: Re: binutils update to 2.23.2 breaks builds
+Date: Sun, 07 Jun 2015 07:51:47 +0000
+Message-ID: <909.c109714984@nixpkgs.nixlore.dev>
+In-Reply-To: <909@nixpkgs.nixlore.dev>
+References: <909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/714#issuecomment-99803818
-X-GitHub-Login: qknight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/909#issuecomment-109714984
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i must have assumed that the software is broken because of that, maybe it is just a issue for computer-controllable telescope stuff then.
-
-thanks
+@edolstra: I remove 15.06 milestone for this, assuming you don't insist on it.
