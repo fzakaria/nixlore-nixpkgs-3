@@ -1,38 +1,17 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] SDL: make libcap a propagated build input
-Date: Sun, 07 Jun 2015 06:16:03 +0000
-Message-ID: <8205.patch.6cf5c30194d6@nixpkgs.nixlore.dev>
-In-Reply-To: <8205@nixpkgs.nixlore.dev>
-References: <8205@nixpkgs.nixlore.dev>
+Subject: Re: Boot messages no longer shown during boot
+Date: Sun, 07 Jun 2015 07:17:43 +0000
+Message-ID: <8139.c109707492@nixpkgs.nixlore.dev>
+In-Reply-To: <8139@nixpkgs.nixlore.dev>
+References: <8139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8205/commits/6cf5c30194d6574a4d1b3b1070cc497103425fb6
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8139#issuecomment-109707492
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/SDL/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+I confirm both issues on legacy bios, i.e. the grub screen is shown until X starts, and text-mode console doesn't appear (it's unusable even after X starts!), and grub complains about the missing modules.
 
-diff --git a/pkgs/development/libraries/SDL/default.nix b/pkgs/development/libraries/SDL/default.nix
-index 3e00b21ad43e..a9f31ead351c 100644
---- a/pkgs/development/libraries/SDL/default.nix
-+++ b/pkgs/development/libraries/SDL/default.nix
-@@ -25,13 +25,14 @@ stdenv.mkDerivation rec {
- 
-   # Since `libpulse*.la' contain `-lgdbm', PulseAudio must be propagated.
-   propagatedNativeBuildInputs =
-+    stdenv.lib.optional stdenv.isLinux libcap ++
-     stdenv.lib.optionals x11Support [ x11 libXrandr ] ++
-     stdenv.lib.optional alsaSupport alsaLib ++
-     stdenv.lib.optional pulseaudioSupport libpulseaudio;
- 
-   buildInputs = let
-     notMingw = !(stdenv ? cross) || stdenv.cross.libc != "msvcrt";
--  in stdenv.lib.optional stdenv.isLinux libcap
-+  in []
-     ++ (stdenv.lib.optional notMingw audiofile);
- 
-   nativeBuildInputs = [ pkgconfig ] ++
+Please, be careful about grub changes, as those may be rather difficult to roll back.
