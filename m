@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/postfix: make symlink /var/mail -> /var/spool/mail
-Date: Sun, 07 Jun 2015 17:12:44 +0000
-Message-ID: <8206.c109777038@nixpkgs.nixlore.dev>
-In-Reply-To: <8206@nixpkgs.nixlore.dev>
-References: <8206@nixpkgs.nixlore.dev>
+Subject: Re: Boot messages no longer shown during boot
+Date: Sun, 07 Jun 2015 17:14:52 +0000
+Message-ID: <8139.closed.1433697292@nixpkgs.nixlore.dev>
+In-Reply-To: <8139@nixpkgs.nixlore.dev>
+References: <8139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8206#issuecomment-109777038
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8139
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti: Thanks for the review/merge. I cherry-picked it to release-14.12.
+Closed.
