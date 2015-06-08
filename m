@@ -1,15 +1,17 @@
-From: "wkennington" <wkennington@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] install-cd: Include nixos-artwork to fix installer tests
-Date: Mon, 08 Jun 2015 21:42:57 +0000
-Message-ID: <8232.merged.1433799777@nixpkgs.nixlore.dev>
-In-Reply-To: <8232@nixpkgs.nixlore.dev>
-References: <8232@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos: added gitit service
+Date: Mon, 08 Jun 2015 22:16:33 +0000
+Message-ID: <8238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8232
-X-GitHub-Login: wkennington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8238
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7464908ae482dfca7251ce23241d3f0c000d92d6.
+Waiting for gitit to have it's pandoc updated.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8238
+base-commit: bd003198b374c445caa56bd710eb93a01ae733ae
