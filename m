@@ -1,25 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Explicit version attributes
-Date: Mon, 08 Jun 2015 03:48:31 +0000
-Message-ID: <8214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Interactive `env` for developing Agda packages, and misc cleanup
+Date: Mon, 08 Jun 2015 06:39:12 +0000
+Message-ID: <8077.c109880936@nixpkgs.nixlore.dev>
+In-Reply-To: <8077@nixpkgs.nixlore.dev>
+References: <8077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8214
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8077#issuecomment-109880936
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tons of packages already do something along the lines of
-
-``` nix
-zomgPackage rec {
-  version = "1.4.5";
-  name = "foo-${version}';
-}
-```
-
-Unfortunately, `nix-env` and friends are jumping through hoops with poor heuristics for what makes a package name and what's a version. Can we just make `version` into an optional field that `nix-env` will pay attention to if present? Then we can slowly start transitioning all packages to the new system and eventually stop telling people not to put hyphens in their versions.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/8214
+Hey all, any feedback on this? At least the first 2 commits should be pretty uncontroversial.
