@@ -1,15 +1,15 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotNET packages
-Date: Sun, 07 Jun 2015 22:36:29 +0000
-Message-ID: <7955.c109808419@nixpkgs.nixlore.dev>
-In-Reply-To: <7955@nixpkgs.nixlore.dev>
-References: <7955@nixpkgs.nixlore.dev>
+Subject: Re: Proposed plan to package the dotNET ecosystem in Nix [Discussion]
+Date: Mon, 08 Jun 2015 01:51:39 +0000
+Message-ID: <7938.c109825780@nixpkgs.nixlore.dev>
+In-Reply-To: <7938@nixpkgs.nixlore.dev>
+References: <7938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7955#issuecomment-109808419
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7938#issuecomment-109825780
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Np! Does this mean #7938 can also be closed?
+Closing as #7955 was merged
