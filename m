@@ -1,15 +1,15 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zopfli: removed roconnor as a maintainer
-Date: Mon, 08 Jun 2015 21:20:54 +0000
-Message-ID: <8237.merged.1433798454@nixpkgs.nixlore.dev>
-In-Reply-To: <8237@nixpkgs.nixlore.dev>
-References: <8237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] install-cd: Include nixos-artwork to fix installer tests
+Date: Mon, 08 Jun 2015 21:42:57 +0000
+Message-ID: <8232.merged.1433799777@nixpkgs.nixlore.dev>
+In-Reply-To: <8232@nixpkgs.nixlore.dev>
+References: <8232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8237
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8232
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e35c9afcff6ca110aa42c29cee17858f774054ae.
+Merged into master as 7464908ae482dfca7251ce23241d3f0c000d92d6.
