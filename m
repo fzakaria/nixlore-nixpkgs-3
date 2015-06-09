@@ -1,114 +1,31 @@
-From: "Robbin C" <robbinch33@gmail.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] aacgain: Use more up-to-date upstream repository.
-Date: Tue, 09 Jun 2015 09:22:10 +0000
-Message-ID: <8241.patch.c3f9dd6cdd1b@nixpkgs.nixlore.dev>
-In-Reply-To: <8241@nixpkgs.nixlore.dev>
-References: <8241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/43] Numerical computing overhaul
+Date: Tue, 09 Jun 2015 10:13:50 +0000
+Message-ID: <8182.c110301516@nixpkgs.nixlore.dev>
+In-Reply-To: <8182@nixpkgs.nixlore.dev>
+References: <8182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8241/commits/c3f9dd6cdd1b29326790cd6839cee4abf21aa77f
-X-GitHub-Login: robbinch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8182#issuecomment-110301516
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use more up-to-date upstream repostiory, which allows for a cleaner
-build. It includes mp4v2 and faad, which will be built statically and
-linked to the resulting binary.
----
- pkgs/applications/audio/aacgain/default.nix | 65 ++++++---------------
- 1 file changed, 19 insertions(+), 46 deletions(-)
+i've tested this on darwin. looks like clang (from xcode) does not support `USE_OPENMP=1` option for openblas. i get 
 
-diff --git a/pkgs/applications/audio/aacgain/default.nix b/pkgs/applications/audio/aacgain/default.nix
-index 3f1c67a2a618..69cc798ec0f9 100644
---- a/pkgs/applications/audio/aacgain/default.nix
-+++ b/pkgs/applications/audio/aacgain/default.nix
-@@ -1,61 +1,34 @@
--{ stdenv, fetchFromGitHub, unzip, m4, libtool, automake, autoconf, mp3gain, mp4v2, faad2 }:
-+{ stdenv, fetchFromGitHub }:
- 
- stdenv.mkDerivation {
--  name = "aacgain-1.9";
--  srcs = [
--    (fetchFromGitHub {
--      owner = "mecke";
--      repo = "aacgain";
--      rev = "4a7d59d78eadbbd5413e905af8f91fe9184ce7a8";
--      sha256 = "0y25avgmm1xpbggvkhby1a7v9wmhsp3wmp74q06sf8ph8xsfajw4";
--    })
--    mp3gain.src
--    mp4v2.src
--    faad2.src
--  ];
--
--  buildInputs = [ unzip m4 libtool automake autoconf ];
--
--  setSourceRoot = "sourceRoot=`pwd`";
--
--  postUnpack = ''
--    cd $sourceRoot
--    # mp3gain does not unzip to its own directory, so move files accordingly.
--    mkdir mp3gain
--    find . -type f -maxdepth 1 -exec mv {} mp3gain/ \;
--    mv mpglibDBL mp3gain/
--
--    mv aacgain-* aacgain
--    mv faad2-* faad2
--    mv mp4v2-* mp4v2
--  '';
--
--  patchPhase = ''
--    cd $sourceRoot
--    patch -p2 -N < aacgain/linux/mp3gain.patch
--  '';
-+  name = "aacgain-1.9.0";
-+  src = fetchFromGitHub {
-+    owner = "mulx";
-+    repo = "aacgain";
-+    rev = "7c29dccd878ade1301710959aeebe87a8f0828f5";
-+    sha256 = "07hl432vsscqg01b6wr99qmsj4gbx0i02x4k565432y6zpfmaxm0";
-+  };
- 
-   configurePhase = ''
--    cd $sourceRoot/mp4v2
-+    cd mp4v2
-+    ./configure
-+
-+    cd ../faad2
-     ./configure
- 
--    cd $sourceRoot/faad2
-+    cd ..
-     ./configure
-   '';
- 
-   buildPhase = ''
--    cd $sourceRoot/mp4v2
-+    cd mp4v2
-     make libmp4v2.la
- 
--    cd $sourceRoot/faad2/libfaad
--    make
-+    cd ../faad2
-+    make LDFLAGS=-static
- 
--    cd $sourceRoot/aacgain/linux
--    sh prepare.sh
--    mkdir build
--    cd build
--    ../../../configure
--    make
-+    cd ..
-+    make   
-   '';
- 
-   installPhase = ''
-@@ -65,7 +38,7 @@ stdenv.mkDerivation {
- 
-   meta = {
-     description = "ReplayGain for AAC files";
--    homepage = https://github.com/mecke/aacgain.git;
-+    homepage = https://github.com/mulx/aacgain;
-     license = stdenv.lib.licenses.gpl2;
-     platforms = stdenv.lib.platforms.linux;
-     maintainers = [ stdenv.lib.maintainers.robbinch ];
+```
+building path(s) ‘/nix/store/w3jgr6926p0hn0b8shj96hkh1y5v7wqj-openblas-0.2.14’
+unpacking sources
+unpacking source archive /nix/store/arpi0lqjwfaj4xg4yfri16w0s3jvp53q-openblas-0.2.14.tar.gz
+source root is xianyi-OpenBLAS-2b0d8a8
+patching sources
+configuring
+no configure script, doing nothing
+building
+make flags: SHELL=/nix/store/sl3scf6za8b9bpr4ynfkfh6sqn3rcdvl-bash-4.3-p33/bin/bash DYNAMIC_ARCH=1 NUM_THREADS=64 MACOSX_DEPLOYMENT_TARGET=10.9 FC=gfortran CC=clang PREFIX="$(out)" BINARY=64 USE_OPENMP=1 INTERFACE64=0   
+Makefile.system:379: *** OpenBLAS: Clang didn't support OpenMP yet..  Stop.
+```
+
+without `USE_OPENMP=1` option openblas builds fine on darwin.
+i've only tested `nix-build -A pythonPackages.scipy`.
