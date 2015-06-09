@@ -1,19 +1,15 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-pomodoro: Fix build for 3.16
-Date: Tue, 09 Jun 2015 12:06:04 +0000
-Message-ID: <8243.c110332436@nixpkgs.nixlore.dev>
-In-Reply-To: <8243@nixpkgs.nixlore.dev>
-References: <8243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] An importable modulesPath, once again
+Date: Tue, 09 Jun 2015 12:32:16 +0000
+Message-ID: <8204.c110340481@nixpkgs.nixlore.dev>
+In-Reply-To: <8204@nixpkgs.nixlore.dev>
+References: <8204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8243#issuecomment-110332436
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8204#issuecomment-110340481
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-try to put that in your `configuration.nix`
-
-```
-services.xserver.desktopManager.gnome3.sessionPath = with pkgs.gnome3_16; [ pomodoro ];
-```
+Couldn't you use the `-I` command line argument?  I am not sure I understand your problem with the `<nixpkgs/…>` notation.
