@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "adevress" <adevress@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixbld workers should be used in order
-Date: Tue, 09 Jun 2015 21:11:19 +0000
-Message-ID: <8253.closed.1433884279@nixpkgs.nixlore.dev>
-In-Reply-To: <8253@nixpkgs.nixlore.dev>
-References: <8253@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] New expression for the davix toolkit
+Date: Tue, 09 Jun 2015 21:29:06 +0000
+Message-ID: <8255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8253
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8255
+X-GitHub-Login: adevress
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Add the davix toolkit to nixpkgs.
+
+Davix is a toolkit (API + tools ) for remote I/O based on HTTP/WebDav/S3 used in the HEP / scientific big data domain
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8255
+base-commit: 95def7e4f03b19295060dcfd27a8c97c48baadd7
