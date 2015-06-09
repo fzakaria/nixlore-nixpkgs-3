@@ -1,15 +1,15 @@
-From: "anderspapitto" <anderspapitto@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Encrypted root filesystem regression
-Date: Tue, 09 Jun 2015 05:30:02 +0000
-Message-ID: <7859.c110228958@nixpkgs.nixlore.dev>
-In-Reply-To: <7859@nixpkgs.nixlore.dev>
-References: <7859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Update: neovim
+Date: Tue, 09 Jun 2015 19:20:42 +0000
+Message-ID: <7956.c110472647@nixpkgs.nixlore.dev>
+In-Reply-To: <7956@nixpkgs.nixlore.dev>
+References: <7956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7859#issuecomment-110228958
-X-GitHub-Login: anderspapitto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7956#issuecomment-110472647
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for anyone else who needs to work around this before the channel updates, it's enough to cherry-pick fd588f9
+guys ... tnx for this! loving it!
