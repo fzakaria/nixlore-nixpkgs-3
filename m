@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minitube: new package
-Date: Tue, 09 Jun 2015 18:53:12 +0000
-Message-ID: <8118.c110463457@nixpkgs.nixlore.dev>
-In-Reply-To: <8118@nixpkgs.nixlore.dev>
-References: <8118@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix pythonPackages.networkx
+Date: Tue, 09 Jun 2015 18:54:51 +0000
+Message-ID: <8251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8118#issuecomment-110463457
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8251
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for a nice package :-) though I slightly miss the configurability of vlc.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8251
+base-commit: e1af50c4c4c0332136283e9231f0a32ac11f2b90
