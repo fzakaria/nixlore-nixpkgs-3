@@ -1,19 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] An importable modulesPath, once again
-Date: Tue, 09 Jun 2015 13:18:56 +0000
-Message-ID: <8204.c110354288@nixpkgs.nixlore.dev>
-In-Reply-To: <8204@nixpkgs.nixlore.dev>
-References: <8204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-pomodoro: Fix build for 3.16
+Date: Tue, 09 Jun 2015 13:41:40 +0000
+Message-ID: <8243.c110360484@nixpkgs.nixlore.dev>
+In-Reply-To: <8243@nixpkgs.nixlore.dev>
+References: <8243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8204#issuecomment-110354288
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8243#issuecomment-110360484
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nbp anyway, can we split the discussion into two parts?
-1. whether this is a "good" (or simple, at least) way to get `modulesPath` back
-2. whether people should want `modulesPath` going forward
-
-Both @shlevy and @edolstra seem to be okay with 1. I still have some work to do to convince Eelco at least of 2, but that can happen later (or I can be convinced that it isn't useful), but I'd rather not hold up 1 for that. Do you have a view on that?
+I managed to build and gnome's tweak tool shows me the extension (after logging out and back in). But I have no pomodoro widget in the top bar and the tweak tool tells me "Error loading extension".
