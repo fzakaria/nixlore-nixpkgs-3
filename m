@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_encountered_with_`_called_with_unexpected_argument_?= =?utf-8?q?=E2=80=98extension=E2=80=99_`_when_I_use_this_cutting_edge_vers?= =?utf-8?q?ion?=
-Date: Tue, 09 Jun 2015 17:12:17 +0000
-Message-ID: <8245.closed.1433869937@nixpkgs.nixlore.dev>
-In-Reply-To: <8245@nixpkgs.nixlore.dev>
-References: <8245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] httpie: bump version to fix ImportError
+Date: Tue, 09 Jun 2015 17:19:08 +0000
+Message-ID: <8250.merged.1433870348@nixpkgs.nixlore.dev>
+In-Reply-To: <8250@nixpkgs.nixlore.dev>
+References: <8250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8245
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8250
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as d362ef845eff354c502ec5b2ee396d78bfc85377.
