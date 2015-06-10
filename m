@@ -1,31 +1,20 @@
-From: "Robbin C" <robbinch33@gmail.com>
+From: "adevress" <adevress@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dvd-slideshow: Removed dot at the end.
-Date: Wed, 10 Jun 2015 09:58:37 +0000
-Message-ID: <8263.patch.9d749881d689@nixpkgs.nixlore.dev>
-In-Reply-To: <8263@nixpkgs.nixlore.dev>
-References: <8263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] New expression for the davix toolkit
+Date: Wed, 10 Jun 2015 10:08:57 +0000
+Message-ID: <8255.c110679905@nixpkgs.nixlore.dev>
+In-Reply-To: <8255@nixpkgs.nixlore.dev>
+References: <8255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8263/commits/9d749881d68949107b127cbf44843ed9a1ea2de8
-X-GitHub-Login: robbinch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8255#issuecomment-110679905
+X-GitHub-Login: adevress
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/dvd-slideshow/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Hi pSub,
 
-diff --git a/pkgs/applications/video/dvd-slideshow/default.nix b/pkgs/applications/video/dvd-slideshow/default.nix
-index 94e19cb73274..a6197c2e6e13 100644
---- a/pkgs/applications/video/dvd-slideshow/default.nix
-+++ b/pkgs/applications/video/dvd-slideshow/default.nix
-@@ -60,7 +60,7 @@ in stdenv.mkDerivation rec {
-   '';
- 
-   meta = {
--    description = "Suite of command line programs that creates a slideshow-style video from groups of pictures.";
-+    description = "Suite of command line programs that creates a slideshow-style video from groups of pictures";
-     homepage = http://dvd-slideshow.sourceforge.net/wiki/Main_Page;
-     license = stdenv.lib.licenses.gpl2;
-     platforms = stdenv.lib.platforms.linux;
+I addressed your comments.
+
+The 0.4.1 is still not ready for now, it has portability problems.
+I am in contact with developper.
