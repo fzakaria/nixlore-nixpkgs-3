@@ -1,15 +1,19 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wavegain: Use fetchFromGitHub instead of fetchgit.
-Date: Wed, 10 Jun 2015 10:53:15 +0000
-Message-ID: <8264.merged.1433933595@nixpkgs.nixlore.dev>
-In-Reply-To: <8264@nixpkgs.nixlore.dev>
-References: <8264@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dfc: 3.0.4 -> 3.0.5
+Date: Wed, 10 Jun 2015 11:21:42 +0000
+Message-ID: <8265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8264
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8265
+X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1144c5b450965c3482dcac2de6c080de57453b6.
+Cc maintainers: @qknight 
+
+Successfully built locally.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8265
+base-commit: 62d62b658835d675f483d1ff78517216f75bcc5d
