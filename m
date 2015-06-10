@@ -1,43 +1,43 @@
 From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Update package 'fira' to version 4.103.
-Date: Wed, 10 Jun 2015 22:09:05 +0000
-Message-ID: <8280.patch.50bf92623df5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Update package 'fira-mono' to version 3.203.
+Date: Wed, 10 Jun 2015 22:09:06 +0000
+Message-ID: <8280.patch.3b95f897359c@nixpkgs.nixlore.dev>
 In-Reply-To: <8280@nixpkgs.nixlore.dev>
 References: <8280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8280/commits/50bf92623df5ec88de6fb63d8a83ba6e39049f03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8280/commits/3b95f897359cb63270a0c34df300a5f447dd15d0
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/fira/default.nix | 8 ++++----
+ pkgs/data/fonts/fira-mono/default.nix | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/data/fonts/fira/default.nix b/pkgs/data/fonts/fira/default.nix
-index 151c945ee9e6..6646fcb86b18 100644
---- a/pkgs/data/fonts/fira/default.nix
-+++ b/pkgs/data/fonts/fira/default.nix
+diff --git a/pkgs/data/fonts/fira-mono/default.nix b/pkgs/data/fonts/fira-mono/default.nix
+index 92d6b1e25b5c..a01f2a624249 100644
+--- a/pkgs/data/fonts/fira-mono/default.nix
++++ b/pkgs/data/fonts/fira-mono/default.nix
 @@ -1,16 +1,16 @@
  { stdenv, fetchurl, unzip }:
  
  stdenv.mkDerivation rec {
--  name = "fira-4.1";
-+  name = "fira-4.103";
+-  name = "fira-mono-3.2";
++  name = "fira-mono-3.203";
  
    src = fetchurl {
--    url = "http://www.carrois.com/downloads/fira_4_1/FiraFonts4100.zip";
--    sha256 = "0mqmmq1m2p0hb0x4mr74gghqr75iglilah7psfb3vdc80fc9h6yk";
-+    url = http://www.carrois.com/downloads/fira_4_1/FiraFonts4103.zip;
-+    sha256 = "1nw5icg3134qq2qfspvj2kclsv3965szby2lfcr65imf7lj4k52z";
+-    url = http://www.carrois.com/downloads/fira_mono_3_2/FiraMonoFonts3200.zip;
+-    sha256 = "0g3i54q8czf3vylgasj62w2n7l1a2yrbyibjlx1qk3awh7fr1r7p";
++    url = http://www.carrois.com/downloads/fira_mono_3_2/FiraMonoFonts3203.zip;
++    sha256 = "0qaplpmsqys42a49x8d15ca2gqw1v6a6k2d56ja1j38dmr2qmpv4";
    };
  
-   buildInputs = [unzip];
+   buildInputs = [ unzip ];
    phases = [ "unpackPhase" "installPhase" ];
--  sourceRoot = "FiraFonts4100";
-+  sourceRoot = "FiraFonts4103";
+-  sourceRoot = "FiraMonoFonts3200";
++  sourceRoot = "FiraMonoFonts3203";
  
    installPhase = ''
      mkdir -p $out/share/fonts/opentype
