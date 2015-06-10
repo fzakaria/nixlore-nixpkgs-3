@@ -1,15 +1,18 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: 2.4.1 -> 2.4.2
-Date: Wed, 10 Jun 2015 19:40:14 +0000
-Message-ID: <8273.merged.1433965214@nixpkgs.nixlore.dev>
-In-Reply-To: <8273@nixpkgs.nixlore.dev>
-References: <8273@nixpkgs.nixlore.dev>
+Subject: Swap partition should be encrypted
+Date: Wed, 10 Jun 2015 19:44:53 +0000
+Message-ID: <8277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8273
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8277
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 59d98da246aae09e75226e52e1a57a6e1bd88bdf.
+At least optionally, and probably by default.
+
+http://askubuntu.com/a/313574
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/8277
