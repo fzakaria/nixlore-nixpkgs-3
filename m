@@ -1,32 +1,32 @@
 From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] fix libtermkey on darwin
-Date: Wed, 10 Jun 2015 08:09:14 +0000
-Message-ID: <8261.patch.b137400905e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] fix unibilium on darwin
+Date: Wed, 10 Jun 2015 08:09:15 +0000
+Message-ID: <8261.patch.0f7bdd7cef50@nixpkgs.nixlore.dev>
 In-Reply-To: <8261@nixpkgs.nixlore.dev>
 References: <8261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8261/commits/b137400905e06bb4d6adac3e614fc0f229e94b66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8261/commits/0f7bdd7cef5070891a492483512ddaa57fd98e7e
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libtermkey/default.nix | 3 ++-
+ pkgs/development/libraries/unibilium/default.nix | 3 ++-
  1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/libtermkey/default.nix b/pkgs/development/libraries/libtermkey/default.nix
-index e5965a10f67b..c59542fdfed4 100644
---- a/pkgs/development/libraries/libtermkey/default.nix
-+++ b/pkgs/development/libraries/libtermkey/default.nix
-@@ -10,7 +10,8 @@ stdenv.mkDerivation rec {
-     sha256 = "085mdshgqsn76gfnnzfns7awv6lals9mgv5a6bybd9f9aj7lvrm5";
+diff --git a/pkgs/development/libraries/unibilium/default.nix b/pkgs/development/libraries/unibilium/default.nix
+index 663432f8ec86..369e271191f1 100644
+--- a/pkgs/development/libraries/unibilium/default.nix
++++ b/pkgs/development/libraries/unibilium/default.nix
+@@ -12,7 +12,8 @@ stdenv.mkDerivation rec {
+     sha256 = "143j7qrqjxxmdf3yzhn6av2qwiyjjk4cnskkgz6ir2scjfd5gvja";
    };
  
 -  makeFlags = [ "PREFIX=$(out)" ];
 +  makeFlags = [ "PREFIX=$(out)" ]
 +    ++ stdenv.lib.optional stdenv.isDarwin "LIBTOOL=${libtool}/bin/libtool";
  
-   buildInputs = [ libtool pkgconfig ncurses ];
+   buildInputs = [ libtool pkgconfig ];
  
