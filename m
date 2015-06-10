@@ -1,8 +1,8 @@
 From: "rbvermaa" <rbvermaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Allow allowing local access to mysqld socket
-Date: Wed, 10 Jun 2015 08:19:23 +0000
-Message-ID: <7378.closed.1433924363@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jun 2015 08:25:35 +0000
+Message-ID: <7378.reopened.1433924735@nixpkgs.nixlore.dev>
 In-Reply-To: <7378@nixpkgs.nixlore.dev>
 References: <7378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
