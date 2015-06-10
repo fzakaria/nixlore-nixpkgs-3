@@ -1,36 +1,38 @@
-From: "Anders Lundstedt" <anders@anderslundstedt.se>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mediatomb: fix hardcoded paths
-Date: Wed, 10 Jun 2015 00:35:56 +0000
-Message-ID: <8258.patch.d5b8dda0436a@nixpkgs.nixlore.dev>
-In-Reply-To: <8258@nixpkgs.nixlore.dev>
-References: <8258@nixpkgs.nixlore.dev>
+Subject: grub + encrypted disks and other quirks
+Date: Wed, 10 Jun 2015 01:00:31 +0000
+Message-ID: <8259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8258/commits/d5b8dda0436a20c186728890dd0edf43c8911669
-X-GitHub-Login: anderslundstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8259
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/mediatomb.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The commit 159fed47bcfab67d36d4959fb3ac952a7ad9128c made encrypted root somewhat less usable because
 
-diff --git a/nixos/modules/services/misc/mediatomb.nix b/nixos/modules/services/misc/mediatomb.nix
-index 23227548039c..3f70bceb23b9 100644
---- a/nixos/modules/services/misc/mediatomb.nix
-+++ b/nixos/modules/services/misc/mediatomb.nix
-@@ -49,10 +49,10 @@ let
-     </server>
-     <import hidden-files="no">
-       <scripting script-charset="UTF-8">
--        <common-script>/nix/store/cngbzn39vidd6jm4wgzxfafqll74ybfa-mediatomb-0.12.1/share/mediatomb/js/common.js</common-script>
--        <playlist-script>/nix/store/cngbzn39vidd6jm4wgzxfafqll74ybfa-mediatomb-0.12.1/share/mediatomb/js/playlists.js</playlist-script>
-+        <common-script>${pkgs.mediatomb}/share/mediatomb/js/common.js</common-script>
-+        <playlist-script>${pkgs.mediatomb}/share/mediatomb/js/playlists.js</playlist-script>
-         <virtual-layout type="builtin">
--          <import-script>/nix/store/cngbzn39vidd6jm4wgzxfafqll74ybfa-mediatomb-0.12.1/share/mediatomb/js/import.js</import-script>
-+          <import-script>${pkgs.mediatomb}/share/mediatomb/js/import.js</import-script>
-         </virtual-layout>
-       </scripting>
-       <mappings>
+```
+set gfxpayload=keep
+```
+
+line leaves GRUB background where one expects to see an early console with a password prompt from initrd for the encrypted disk(s). I think the abstract grandmother would expect to actually see that prompt there.
+
+That's not to mention that with that it is now impossible to see any early boot errors until KMS kicks in (which for my laptop is at around 60% of the wall boot time), since they are, too, hidden behind the absolutely useless picture.
+
+And not to mention that
+
+```
+gfxmode=auto
+```
+
+makes the font in GRUB so small on my screen that I won't be able to do anything in GRUB without a magnifying glass when the need arises.
+
+And not to mention that the same commit makes my non-EFI system barf something not pretty to the screen just before the picture is loaded.
+
+I simply reverted that change locally (because f*ck EFI, MBR FTW!), but I suppose it actually makes a difference for some poor EFI users.
+
+/cc @wkennington
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/8259
