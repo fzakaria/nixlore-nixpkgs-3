@@ -1,15 +1,15 @@
-From: "qknight" <qknight@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dfc: 3.0.4 -> 3.0.5
-Date: Wed, 10 Jun 2015 18:46:05 +0000
-Message-ID: <8265.merged.1433961965@nixpkgs.nixlore.dev>
-In-Reply-To: <8265@nixpkgs.nixlore.dev>
-References: <8265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: 2.4.1 -> 2.4.2
+Date: Wed, 10 Jun 2015 19:40:14 +0000
+Message-ID: <8273.merged.1433965214@nixpkgs.nixlore.dev>
+In-Reply-To: <8273@nixpkgs.nixlore.dev>
+References: <8273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8265
-X-GitHub-Login: qknight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8273
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a398088ec67d4217704c21e49d26ab735b86fecb.
+Merged into master as 59d98da246aae09e75226e52e1a57a6e1bd88bdf.
