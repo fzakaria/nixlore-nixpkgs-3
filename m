@@ -1,15 +1,17 @@
-From: "adevress" <adevress@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] New expression for the davix toolkit
-Date: Wed, 10 Jun 2015 21:56:18 +0000
-Message-ID: <8255.c110928424@nixpkgs.nixlore.dev>
-In-Reply-To: <8255@nixpkgs.nixlore.dev>
-References: <8255@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Version updates of 'fira' and 'fira-mono'.
+Date: Wed, 10 Jun 2015 22:09:04 +0000
+Message-ID: <8280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8255#issuecomment-110928424
-X-GitHub-Login: adevress
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8280
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's ok for you pSub ?
+Updates these packages to version 4.103 and 3.203, respectively.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8280
+base-commit: 93ddc18a59bec4107a00c2c26ac144fdf68ebd15
