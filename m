@@ -1,15 +1,15 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "flosse" <flosse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Update: neovim
-Date: Tue, 09 Jun 2015 19:20:42 +0000
-Message-ID: <7956.c110472647@nixpkgs.nixlore.dev>
-In-Reply-To: <7956@nixpkgs.nixlore.dev>
-References: <7956@nixpkgs.nixlore.dev>
+Subject: Re: Encrypted root filesystem regression
+Date: Wed, 10 Jun 2015 00:20:17 +0000
+Message-ID: <7859.c110541197@nixpkgs.nixlore.dev>
+In-Reply-To: <7859@nixpkgs.nixlore.dev>
+References: <7859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7956#issuecomment-110472647
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7859#issuecomment-110541197
+X-GitHub-Login: flosse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-guys ... tnx for this! loving it!
+thx @anderspapitto
