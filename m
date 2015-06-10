@@ -1,19 +1,15 @@
-From: "adevress" <adevress@users.noreply.github.com>
+From: "christianlask" <christianlask@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] New expression for the davix toolkit
-Date: Wed, 10 Jun 2015 12:38:26 +0000
-Message-ID: <8255.c110733747@nixpkgs.nixlore.dev>
-In-Reply-To: <8255@nixpkgs.nixlore.dev>
-References: <8255@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xcape: bump to latest revision
+Date: Wed, 10 Jun 2015 12:39:08 +0000
+Message-ID: <8267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8255#issuecomment-110733747
-X-GitHub-Login: adevress
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8267
+X-GitHub-Login: christianlask
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
-- Fixs from comments
-- correct a sha256 issue
-
-ready for review
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8267
+base-commit: 8e63e9bfbe2790de93fb134397bcbd9b8c0e82c3
