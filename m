@@ -1,20 +1,37 @@
-From: "maurer" <maurer@users.noreply.github.com>
+From: "pmahoney" <pmahoney@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add miscellaneous OCaml Packages
-Date: Thu, 11 Jun 2015 19:32:09 +0000
-Message-ID: <8291.c111254227@nixpkgs.nixlore.dev>
-In-Reply-To: <8291@nixpkgs.nixlore.dev>
-References: <8291@nixpkgs.nixlore.dev>
+Subject: Re: Mariadb failing on darwin
+Date: Thu, 11 Jun 2015 19:34:40 +0000
+Message-ID: <8155.c111254672@nixpkgs.nixlore.dev>
+In-Reply-To: <8155@nixpkgs.nixlore.dev>
+References: <8155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8291#issuecomment-111254227
-X-GitHub-Login: maurer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8155#issuecomment-111254672
+X-GitHub-Login: pmahoney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl:
-I've added version numbers (oops) and myself as maintainer.
+Now I get to
 
-In the case of bitstring, would you reccomend that I make a package pointing at a git snapshot then? My end goal is to build a package which depends both on cohttp and bitstring, and the cohttp derivation currently has a minimum OCaml version of 4.02.
+```
+Scanning dependencies of target mysql
+[ 88%] Building CXX object client/CMakeFiles/mysql.dir/completion_hash.cc.o
+[ 88%] Building CXX object client/CMakeFiles/mysql.dir/mysql.cc.o
+[ 88%] Building CXX object client/CMakeFiles/mysql.dir/readline.cc.o
+[ 88%] Building CXX object client/CMakeFiles/mysql.dir/__/sql/sql_string.cc.o
+make[2]: *** No rule to make target '/nix/store/a13gd3pv849zwsdyn2abgjldnxsx63p1-ncurses-5.9/lib/libcurses.so', needed by 'client/mysql'.  Stop.
+CMakeFiles/Makefile2:6795: recipe for target 'client/CMakeFiles/mysql.dir/all' failed
+make[1]: *** [client/CMakeFiles/mysql.dir/all] Error 2
+Makefile:146: recipe for target 'all' failed
+make: *** [all] Error 2
+```
 
-As far as fixing ocamlbuild goes, the OCaml maintainers [think this is hard](http://caml.inria.fr/mantis/view.php?id=6605) and have punted on it until sometime after the release of 4.02.2. Their suggested solution, putting camlp4 into the compiler directory, is not really nix-compatible, and would require me to modify deeper/more important packages (e.g. the ocaml package). I agree that it would be nice to have a fixed ocamlbuild, but that seems to leave the realm of packaging and go into working on OCaml's tooling.
+Which in fact does not exist (it's a symlink to a nonexistent file).
+
+```
+$ ls -l /nix/store/a13gd3pv849zwsdyn2abgjldnxsx63p1-ncurses-5.9/lib/
+
+libcurses.so -> libncursesw.so
+libcursesw.so -> libncursesw.so
+```
