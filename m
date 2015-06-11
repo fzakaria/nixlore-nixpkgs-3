@@ -1,59 +1,69 @@
 From: "Matthew Maurer" <maurer@matthewmaurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] Add faillib
-Date: Thu, 11 Jun 2015 17:33:14 +0000
-Message-ID: <8292.patch.81088a889f39@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] Added uuidm package
+Date: Thu, 11 Jun 2015 17:33:15 +0000
+Message-ID: <8292.patch.0c585c2fa927@nixpkgs.nixlore.dev>
 In-Reply-To: <8292@nixpkgs.nixlore.dev>
 References: <8292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8292/commits/81088a889f39622d1769e59aa19c9aefccb3a89c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8292/commits/0c585c2fa9276c904fbbf4001b1611bc8313984d
 X-GitHub-Login: maurer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/faillib/default.nix         | 20 +++++++++++++++++++
+ .../ocaml-modules/uuidm/default.nix           | 30 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/faillib/default.nix
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/uuidm/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/faillib/default.nix b/pkgs/development/ocaml-modules/faillib/default.nix
+diff --git a/pkgs/development/ocaml-modules/uuidm/default.nix b/pkgs/development/ocaml-modules/uuidm/default.nix
 new file mode 100644
-index 000000000000..79cecd2e5b01
+index 000000000000..9034f819eedf
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/faillib/default.nix
-@@ -0,0 +1,20 @@
-+{stdenv, buildOcaml, fetchurl, herelib, camlp4}:
++++ b/pkgs/development/ocaml-modules/uuidm/default.nix
+@@ -0,0 +1,30 @@
++{stdenv, fetchurl, ocaml, findlib}:
 +
-+buildOcaml rec {
-+  minimumSupportedOcamlVersion = "4.02";
-+  name = "faillib";
-+  version = "111.17.00";
-+
++let
++  version = "0.9.5";
++in 
++ 
++stdenv.mkDerivation {
++  name = "uuidm-${version}"; 
 +  src = fetchurl {
-+    url = "https://github.com/janestreet/faillib/archive/${version}.tar.gz";
-+    sha256 = "12dvaxkmgf7yzzvbadcyk1n17llgh6p8qr33867d21npaljy7l9v"; 
++    url = " http://erratique.ch/software/uuidm/releases/uuidm-${version}.tbz";
++    sha256 = "03bgxs119bphv9ggg97nsl5m61s43ixgby05hhggv16iadx9zndm";
 +  };
 +
-+  propagatedBuildInputs = [ camlp4 herelib ];
++  unpackCmd = "tar -xf $curSrc";
++
++  buildInputs = [ocaml findlib];
++
++  configurePhase = "ocaml setup.ml -configure --destdir $prefix";
++  buildPhase = "ocaml setup.ml -build";
++  installPhase = "ocaml setup.ml -install";
++
++  createFindlibDestdir = true;
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://ocaml.janestreet.com/;
-+    description = "Library for dealing with failure in OCaml";
-+    license = licenses.asl20;
++    description = "Uuidm is an OCaml module implementing 128 bits universally unique identifiers version 3, 5 (name based with MD5, SHA-1 hashing) and 4 (random based) according to RFC 4122.";
++    homepage = http://erratique.ch/software/uuidm;
++    license = licenses.bsd3;
++    platforms = ocaml.meta.platforms;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0db79729e786..69fa04659852 100644
+index 69fa04659852..f55b1b9de874 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4258,6 +4258,8 @@ let
-       lwt = ocaml_lwt;
-     };
+@@ -4490,6 +4490,8 @@ let
  
-+    faillib = callPackage ../development/ocaml-modules/faillib { };
+     utop = callPackage ../development/tools/ocaml/utop { };
+ 
++    uuidm = callPackage ../development/ocaml-modules/uuidm { };
 +
-     fieldslib = callPackage ../development/ocaml-modules/fieldslib { };
+     sawja = callPackage ../development/ocaml-modules/sawja { };
  
-     fileutils = callPackage ../development/ocaml-modules/fileutils { };
+     uucd = callPackage ../development/ocaml-modules/uucd { };
