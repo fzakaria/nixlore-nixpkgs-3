@@ -1,61 +1,15 @@
-From: "Matthew Maurer" <maurer@matthewmaurer.org>
+From: "maurer" <maurer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] Add piqi ocaml bindings
-Date: Thu, 11 Jun 2015 17:33:16 +0000
-Message-ID: <8292.patch.d311fd61a748@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] Merge branch 'llvm-rtti' into bap
+Date: Thu, 11 Jun 2015 17:33:17 +0000
+Message-ID: <8292.patch.6bbfac07a7b3@nixpkgs.nixlore.dev>
 In-Reply-To: <8292@nixpkgs.nixlore.dev>
 References: <8292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8292/commits/d311fd61a748887c6ec96e56ee0cb324f83eef8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8292/commits/6bbfac07a7b3bf0b56195d0a3a853cf481043ad6
 X-GitHub-Login: maurer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/piqi-ocaml/default.nix      | 23 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/piqi-ocaml/default.nix
-
-diff --git a/pkgs/development/ocaml-modules/piqi-ocaml/default.nix b/pkgs/development/ocaml-modules/piqi-ocaml/default.nix
-new file mode 100644
-index 000000000000..dd6af4d9bf59
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/piqi-ocaml/default.nix
-@@ -0,0 +1,23 @@
-+{stdenv, fetchurl, ocaml, findlib, piqi, ulex, easy-format, xmlm, base64, camlp4}:
-+
-+stdenv.mkDerivation rec {
-+  name    = "piqi-ocaml";
-+  version = "0.7.4";
-+ 
-+  src = fetchurl {
-+    url = "https://github.com/alavrik/piqi-ocaml/archive/v${version}.tar.gz";
-+    sha256 = "064c74f031l847q6s1vilj77n7h7i84jn8c83yid9nha3dssaf7m";
-+  };
-+
-+  buildInputs = [ocaml findlib piqi base64 camlp4];
-+
-+  createFindlibDestdir = true;
-+
-+  installPhase = "DESTDIR=$out make install";
-+
-+  meta = with stdenv.lib; {
-+    homepage = http://piqi.org;
-+    description = "Piqi (/pɪki/) is a universal schema language and a collection of tools built around it. These are the ocaml bindings.";
-+    license = licenses.asl20;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f55b1b9de874..9996c21e988c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4415,6 +4415,7 @@ let
-     ounit = callPackage ../development/ocaml-modules/ounit { };
- 
-     piqi = callPackage ../development/ocaml-modules/piqi { };
-+    piqi-ocaml = callPackage ../development/ocaml-modules/piqi-ocaml { };
- 
-     re2 = callPackage ../development/ocaml-modules/re2 { };
- 
+[nixlore: commit 6bbfac07a7b3bf0b56195d0a3a853cf481043ad6 is a merge and has no patch of its own.]
