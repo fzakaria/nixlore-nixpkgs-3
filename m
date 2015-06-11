@@ -1,160 +1,67 @@
 From: "Matthew Maurer" <maurer@matthewmaurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] Added ocaml bitstring library
-Date: Thu, 11 Jun 2015 17:33:10 +0000
-Message-ID: <8292.patch.3e76f1022ad6@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] Made ulex 4.02.1 safe
+Date: Thu, 11 Jun 2015 17:33:11 +0000
+Message-ID: <8292.patch.062f9d04f9ae@nixpkgs.nixlore.dev>
 In-Reply-To: <8292@nixpkgs.nixlore.dev>
 References: <8292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8292/commits/3e76f1022ad68ed40e1252c44220101fd022635e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8292/commits/062f9d04f9ae0e73cf13b813d623629b29632a61
 X-GitHub-Login: maurer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/bitstring/camlp4.patch      | 67 +++++++++++++++++++
- .../ocaml-modules/bitstring/default.nix       | 23 +++++++
- .../ocaml-modules/bitstring/meta.patch        | 15 +++++
- pkgs/top-level/all-packages.nix               |  2 +
- 4 files changed, 107 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/bitstring/camlp4.patch
- create mode 100644 pkgs/development/ocaml-modules/bitstring/default.nix
- create mode 100644 pkgs/development/ocaml-modules/bitstring/meta.patch
+ .../ocaml-modules/ulex/camlp4.patch           | 20 +++++++++++++++++++
+ .../ocaml-modules/ulex/default.nix            |  6 ++++--
+ 2 files changed, 24 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/ocaml-modules/ulex/camlp4.patch
 
-diff --git a/pkgs/development/ocaml-modules/bitstring/camlp4.patch b/pkgs/development/ocaml-modules/bitstring/camlp4.patch
+diff --git a/pkgs/development/ocaml-modules/ulex/camlp4.patch b/pkgs/development/ocaml-modules/ulex/camlp4.patch
 new file mode 100644
-index 000000000000..981934038267
+index 000000000000..7b729fbc352c
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/bitstring/camlp4.patch
-@@ -0,0 +1,67 @@
-+diff -rupN ocaml-bitstring-2.0.4.orig/camlp4.patch ocaml-bitstring-2.0.4/camlp4.patch
-+--- ocaml-bitstring-2.0.4.orig/camlp4.patch	1970-01-01 01:00:00.000000000 +0100
-++++ ocaml-bitstring-2.0.4/camlp4.patch	2015-06-10 20:06:54.016000000 +0200
-+@@ -0,0 +1,31 @@
-++--- Makefile.in	2015-06-10 20:05:26.603000000 +0200
-+++++ ../bs-old/Makefile.in	2013-05-14 17:42:32.000000000 +0200
-++@@ -40,10 +40,10 @@
-++ enable_coverage = @enable_coverage@
-++ 
-++ OCAMLCFLAGS	= -g
-++-OCAMLCPACKAGES	= -package camlp4
-+++OCAMLCPACKAGES	=
-++ OCAMLCLIBS	= -linkpkg
-++ OCAMLOPTFLAGS	=
-++-OCAMLOPTPACKAGES = -package camlp4
-+++OCAMLOPTPACKAGES =
-++ OCAMLOPTLIBS	= -linkpkg
-++ 
-++ ifneq ($(enable_coverage),no)
-++@@ -110,13 +110,12 @@
-++ 	  -I +camlp4 -pp camlp4of -c $<
-++ 
-++ pa_bitstring.cmo: pa_bitstring.ml bitstring.cma bitstring_persistent.cma
-++-	$(OCAMLFIND) ocamlc $(OCAMLCPACKAGES) \
-++-	  bitstring.cma -I +camlp4 dynlink.cma camlp4lib.cma \
-+++	$(OCAMLFIND) ocamlc bitstring.cma -I +camlp4 dynlink.cma camlp4lib.cma \
-++ 	  -pp camlp4of -c $< -o $@
-++ 
-++ bitstring-objinfo: bitstring_objinfo.cmo bitstring.cma bitstring_persistent.cma
-++ 	$(OCAMLFIND) ocamlc -I +camlp4 unix.cma dynlink.cma camlp4lib.cma \
-++-	  $(OCAMLCPACKAGES) $(OCAMLCLIBS) \
-+++	  $(OCAMLCLIBS) \
-++ 	  bitstring.cma bitstring_persistent.cma \
-++ 	  $< -o $@
-++ 
-+diff -rupN ocaml-bitstring-2.0.4.orig/Makefile.in ocaml-bitstring-2.0.4/Makefile.in
-+--- ocaml-bitstring-2.0.4.orig/Makefile.in	2013-05-14 17:42:32.000000000 +0200
-++++ ocaml-bitstring-2.0.4/Makefile.in	2015-06-10 20:05:26.603000000 +0200
-+@@ -40,10 +40,10 @@ pkg_extlib	= @OCAML_PKG_extlib@
-+ enable_coverage = @enable_coverage@
++++ b/pkgs/development/ocaml-modules/ulex/camlp4.patch
+@@ -0,0 +1,20 @@
++diff -rupN ulex-1.1.orig/Makefile ulex-1.1/Makefile
++--- ulex-1.1.orig/Makefile	2015-06-10 21:31:17.605000000 +0200
+++++ ulex-1.1/Makefile	2015-06-10 21:33:57.077000000 +0200
++@@ -2,7 +2,7 @@ VERSION=1.1
++ # Don't forget to change META file as well
 + 
-+ OCAMLCFLAGS	= -g
-+-OCAMLCPACKAGES	=
-++OCAMLCPACKAGES	= -package camlp4
-+ OCAMLCLIBS	= -linkpkg
-+ OCAMLOPTFLAGS	=
-+-OCAMLOPTPACKAGES =
-++OCAMLOPTPACKAGES = -package camlp4
-+ OCAMLOPTLIBS	= -linkpkg
++ ALL=pa_ulex.cma ulexing.cma
++-OCAMLBUILD=ocamlbuild -byte-plugin
+++OCAMLBUILD=ocamlbuild -use-ocamlfind -byte-plugin
 + 
-+ ifneq ($(enable_coverage),no)
-+@@ -110,12 +110,13 @@ bitstring_persistent.cmi: bitstring_pers
-+ 	  -I +camlp4 -pp camlp4of -c $<
-+ 
-+ pa_bitstring.cmo: pa_bitstring.ml bitstring.cma bitstring_persistent.cma
-+-	$(OCAMLFIND) ocamlc bitstring.cma -I +camlp4 dynlink.cma camlp4lib.cma \
-++	$(OCAMLFIND) ocamlc $(OCAMLCPACKAGES) \
-++	  bitstring.cma -I +camlp4 dynlink.cma camlp4lib.cma \
-+ 	  -pp camlp4of -c $< -o $@
-+ 
-+ bitstring-objinfo: bitstring_objinfo.cmo bitstring.cma bitstring_persistent.cma
-+ 	$(OCAMLFIND) ocamlc -I +camlp4 unix.cma dynlink.cma camlp4lib.cma \
-+-	  $(OCAMLCLIBS) \
-++	  $(OCAMLCPACKAGES) $(OCAMLCLIBS) \
-+ 	  bitstring.cma bitstring_persistent.cma \
-+ 	  $< -o $@
-+ 
-diff --git a/pkgs/development/ocaml-modules/bitstring/default.nix b/pkgs/development/ocaml-modules/bitstring/default.nix
-new file mode 100644
-index 000000000000..f412104fed77
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/bitstring/default.nix
-@@ -0,0 +1,23 @@
-+{stdenv, fetchurl, buildOcaml, time}:
-+
-+buildOcaml rec {
-+  name = "bitstring";
-+  version = "2.0.4"; 
-+  src = fetchurl {
-+    url = "http://bitstring.googlecode.com/files/ocaml-bitstring-${version}.tar.gz";
-+    sha256 = "0mapzn2ls5qcrzjm1az50lqjj76ldkmz4fbv2phc9w6smab50qy5";
-+  };
-+
-+  patches = [ ./camlp4.patch ./meta.patch ];
-+
-+  buildInputs = [time];
-+
-+  createFindlibDestdir = true;
-+  hasSharedObjects = true;
-+
-+  meta = with stdenv.lib; {
-+    description = "The ocaml-bitstring project adds Erlang-style bitstrings and matching over bitstrings as a syntax extension and library for OCaml.";
-+    homepage = http://code.google.com/p/bitstring/;
-+    license = licenses.lgpl21Plus;
-+  };
-+}
-diff --git a/pkgs/development/ocaml-modules/bitstring/meta.patch b/pkgs/development/ocaml-modules/bitstring/meta.patch
-new file mode 100644
-index 000000000000..78f44cbe15f5
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/bitstring/meta.patch
-@@ -0,0 +1,15 @@
-+diff -rupN ocaml-bitstring-2.0.4/META.in ocaml-bitstring-2.0.4.new/META.in
-+--- ocaml-bitstring-2.0.4/META.in	2013-05-14 17:42:32.000000000 +0200
-++++ ocaml-bitstring-2.0.4.new/META.in	2015-06-11 17:26:11.674000000 +0200
-+@@ -15,8 +15,8 @@ package "persistent" (
-+ 
-+ package "syntax" (
-+   version = "@PACKAGE_VERSION@"
-+-  requires = "camlp4"
-++  requires = "camlp4, bitstring.persistent, bitstring"
-+   description = "Syntax extension: bitstring operators"
-+-  archive(syntax,preprocessor) = "-parser o -parser op -printer p unix.cma bitstring.cma bitstring_persistent.cma pa_bitstring.cmo"
-+-  archive(syntax,toploop) = "unix.cma bitstring.cma bitstring_persistent.cma pa_bitstring.cmo"
-++  archive(syntax,preprocessor) = "-parser o -parser op -printer p pa_bitstring.cmo"
-++  archive(syntax,toploop) = "pa_bitstring.cmo"
-+ )
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 991928ae5db2..4a23e287e417 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4151,6 +4151,8 @@ let
++ all::
++ 	$(OCAMLBUILD) $(ALL)
++diff -rupN ulex-1.1.orig/_tags ulex-1.1/_tags
++--- ulex-1.1.orig/_tags	2015-06-10 21:31:17.605000000 +0200
+++++ ulex-1.1/_tags	2015-06-10 21:32:09.380000000 +0200
++@@ -1,3 +1,4 @@
+++true: package(camlp4)
++ "pa_ulex.ml": camlp4orf, use_camlp4
++ <test.*> or "custom_ulexing.ml": use_ulex
++ # true: use_ulex
+diff --git a/pkgs/development/ocaml-modules/ulex/default.nix b/pkgs/development/ocaml-modules/ulex/default.nix
+index 28950078f39e..6e1925fa0532 100644
+--- a/pkgs/development/ocaml-modules/ulex/default.nix
++++ b/pkgs/development/ocaml-modules/ulex/default.nix
+@@ -1,4 +1,4 @@
+-{stdenv, fetchurl, ocaml, findlib }:
++{stdenv, fetchurl, ocaml, findlib, camlp4}:
  
-     bolt = callPackage ../development/ocaml-modules/bolt { };
+ let
+   ocaml_version = (builtins.parseDrvName ocaml.name).version;
+@@ -17,7 +17,9 @@ stdenv.mkDerivation {
  
-+    bitstring = callPackage ../development/ocaml-modules/bitstring { };
+   createFindlibDestdir = true;
+ 
+-  buildInputs = [ocaml findlib];
++  buildInputs = [ocaml findlib camlp4];
 +
-     camlidl = callPackage ../development/tools/ocaml/camlidl { };
++  patches = [ ./camlp4.patch ];
  
-     camlp4 =
+   buildFlags = "all all.opt";
+ 
