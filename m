@@ -1,15 +1,15 @@
-From: "eduarrrd" <eduarrrd@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Add dfilemanager/dfm
-Date: Thu, 11 Jun 2015 23:12:24 +0000
-Message-ID: <8283.c111303823@nixpkgs.nixlore.dev>
+Date: Thu, 11 Jun 2015 23:23:14 +0000
+Message-ID: <8283.c111305095@nixpkgs.nixlore.dev>
 In-Reply-To: <8283@nixpkgs.nixlore.dev>
 References: <8283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8283#issuecomment-111303823
-X-GitHub-Login: eduarrrd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8283#issuecomment-111305095
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jagajaga Well, I guess that commit access means your opinion prevails. Fixed. (Not sure where your comment disappeared to ... maybe b/c forced commit rewrite?)
+@hmm, strange that it disappeared.
