@@ -1,42 +1,50 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] fix glsurf
-Date: Thu, 11 Jun 2015 22:29:07 +0000
-Message-ID: <8296.patch.5beebaca58d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] bolt: fix build with OCaml 4.02
+Date: Thu, 11 Jun 2015 22:29:08 +0000
+Message-ID: <8296.patch.ca48e509465d@nixpkgs.nixlore.dev>
 In-Reply-To: <8296@nixpkgs.nixlore.dev>
 References: <8296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8296/commits/5beebaca58d071a1fa0e0a92e15cbecbcf192ff5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8296/commits/ca48e509465d08690472d9ab3f7242184c12b886
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/math/glsurf/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/bolt/default.nix | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/science/math/glsurf/default.nix b/pkgs/applications/science/math/glsurf/default.nix
-index 1439d327d6ec..2c09f572d125 100644
---- a/pkgs/applications/science/math/glsurf/default.nix
-+++ b/pkgs/applications/science/math/glsurf/default.nix
+diff --git a/pkgs/development/ocaml-modules/bolt/default.nix b/pkgs/development/ocaml-modules/bolt/default.nix
+index 9b0efd816bdc..61c3d6f23b40 100644
+--- a/pkgs/development/ocaml-modules/bolt/default.nix
++++ b/pkgs/development/ocaml-modules/bolt/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetchdarcs, ocaml, findlib,  lablgl, camlimages, mesa, freeglut, ocaml_mysql, mlgmp, mpfr, gmp, libtiff, libjpeg, libpng, giflib }:
-+{ stdenv, fetchdarcs, ocaml, findlib,  lablgl, camlimages, mesa, freeglut, ocaml_mysql, mysql, mlgmp, mpfr, gmp, libtiff, libjpeg, libpng, giflib }:
+-{ stdenv, fetchurl, ocaml, findlib, which }:
++{ stdenv, fetchurl, ocaml, findlib, which, camlp4 }:
  
- let
-   ocaml_version = (builtins.parseDrvName ocaml.name).version;
-@@ -10,11 +10,11 @@ stdenv.mkDerivation {
-   src = fetchdarcs {
-     url = "http://lama.univ-savoie.fr/~raffalli/GlSurf";
-     rev = "3.3";
--    sha256 = ""; md5="";
-+    sha256 = "0ljvvzz31j7l8rvsv63x1kj70nhw3al3k294m79hpmwjvym1mzfa";
+ let inherit (stdenv.lib) getVersion versionAtLeast; in
+ 
+@@ -14,7 +14,20 @@ stdenv.mkDerivation rec {
+     sha256 = "1c807wrpxra9sbb34lajhimwra28ldxv04m570567lh2b04n38zy";
    };
  
-   buildInputs = [ ocaml findlib freeglut mesa
--  	          lablgl camlimages ocaml_mysql mlgmp mpfr gmp
-+  	          lablgl camlimages ocaml_mysql mysql.lib mlgmp mpfr gmp
- 		  libtiff libjpeg libpng giflib ];
+-  buildInputs = [ ocaml findlib which ];
++  buildInputs = [ ocaml findlib which camlp4 ];
++
++  patchPhase = ''
++    patch myocamlbuild.ml <<EOF
++70,74c70
++<         let camlp4of =
++<           try
++<             let path_bin = Filename.concat (Sys.getenv "PATH_OCAML_PREFIX") "bin" in
++<             Filename.concat path_bin "camlp4of"
++<           with _ -> "camlp4of" in
++---
++>         let camlp4of = "camlp4of" in
++EOF
++  '';
  
-   installPhase = ''
+   # The custom `configure` script does not expect the --prefix
+   # option. Installation is handled by ocamlfind.
