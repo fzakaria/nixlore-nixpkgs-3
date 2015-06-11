@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: 2.7.9 -> 2.7.10
-Date: Thu, 11 Jun 2015 08:24:06 +0000
-Message-ID: <8218.merged.1434011046@nixpkgs.nixlore.dev>
-In-Reply-To: <8218@nixpkgs.nixlore.dev>
-References: <8218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Neovim darwin
+Date: Thu, 11 Jun 2015 08:43:31 +0000
+Message-ID: <8261.c111043865@nixpkgs.nixlore.dev>
+In-Reply-To: <8261@nixpkgs.nixlore.dev>
+References: <8261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8218
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8261#issuecomment-111043865
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-14.12 as 310427c49f89eb2a3a6635890f7a443fefcb8b56.
+I rebased, now it includes python support from master
