@@ -1,17 +1,15 @@
-From: "pmahoney" <pmahoney@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mariadb failing on darwin
-Date: Thu, 11 Jun 2015 19:12:30 +0000
-Message-ID: <8155.c111245901@nixpkgs.nixlore.dev>
-In-Reply-To: <8155@nixpkgs.nixlore.dev>
-References: <8155@nixpkgs.nixlore.dev>
+Subject: Re: termite doesn't build on 15.06
+Date: Thu, 11 Jun 2015 19:27:50 +0000
+Message-ID: <8141.c111253415@nixpkgs.nixlore.dev>
+In-Reply-To: <8141@nixpkgs.nixlore.dev>
+References: <8141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8155#issuecomment-111245901
-X-GitHub-Login: pmahoney
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8141#issuecomment-111253415
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gridaphobe Did you run "patchPhase"? I assume you're using something like `nix-shell -A mariadb` to debug this?  It's that `prePatch` script in mariabd that changes `/usr/bin/libtool` to `libtool` so that the cmake hook won't later change it to `/var/empty`.
-
-Still not building though...
+It does build on Hydra in the latest unstable channel (514a9fd). Can you still reproduce the problem?
