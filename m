@@ -1,94 +1,63 @@
 From: "Matthew Maurer" <maurer@matthewmaurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] piqi: init at 0.6.12
-Date: Thu, 11 Jun 2015 17:31:43 +0000
-Message-ID: <8291.patch.1d79d840b126@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] ocaml-faillib: init at 111.17.00
+Date: Thu, 11 Jun 2015 17:31:44 +0000
+Message-ID: <8291.patch.289e2a10dbb2@nixpkgs.nixlore.dev>
 In-Reply-To: <8291@nixpkgs.nixlore.dev>
 References: <8291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8291/commits/1d79d840b126ccebb21e4cd5ff1022d81141fab5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8291/commits/289e2a10dbb26c368aa9b82229b17ea545b6d93d
 X-GitHub-Login: maurer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/piqi/default.nix            | 30 +++++++++++++++++++
- .../piqi/no-ocamlpath-override.patch          | 17 +++++++++++
+ .../ocaml-modules/faillib/default.nix         | 24 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
- 3 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/piqi/default.nix
- create mode 100644 pkgs/development/ocaml-modules/piqi/no-ocamlpath-override.patch
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/faillib/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/piqi/default.nix b/pkgs/development/ocaml-modules/piqi/default.nix
+diff --git a/pkgs/development/ocaml-modules/faillib/default.nix b/pkgs/development/ocaml-modules/faillib/default.nix
 new file mode 100644
-index 000000000000..7cca68c4f795
+index 000000000000..98acc8032e3f
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/piqi/default.nix
-@@ -0,0 +1,30 @@
-+{stdenv, fetchurl, ocaml, findlib, camlp4, which, ulex, easy-format, ocaml_optcomp, xmlm, base64}:
++++ b/pkgs/development/ocaml-modules/faillib/default.nix
+@@ -0,0 +1,24 @@
++{stdenv, buildOcaml, fetchurl, herelib, camlp4}:
 +
-+stdenv.mkDerivation rec {
-+  version = "0.6.12";
-+  name    = "piqi-${version}";
-+ 
++buildOcaml rec {
++  minimumSupportedOcamlVersion = "4.00";
++  name = "faillib";
++  version = "111.17.00";
++
 +  src = fetchurl {
-+    url = "https://github.com/alavrik/piqi/archive/v${version}.tar.gz";
-+    sha256 = "1ifnawnblvibf5rgp6gr4f20266dckfrlryikg1iiq3dx2wfl7f8";
++    url = "https://github.com/janestreet/faillib/archive/${version}.tar.gz";
++    sha256 = "12dvaxkmgf7yzzvbadcyk1n17llgh6p8qr33867d21npaljy7l9v"; 
 +  };
 +
-+  buildInputs = [ocaml findlib camlp4 which ocaml_optcomp base64];
-+  propagatedBuildInputs = [ulex xmlm easy-format];
++  propagatedBuildInputs = [ camlp4 herelib ];
 +
-+  patches = [ ./no-ocamlpath-override.patch ];
-+
-+  createFindlibDestdir = true;
-+
-+  installPhase = ''
-+    make install;
-+    make ocaml-install;
-+  '';
++  doCheck = true;
++  checkPhase = "make test";
 +
 +  meta = with stdenv.lib; {
-+    homepage = http://piqi.org;
-+    description = "Universal schema language and a collection of tools built around it.";
++    homepage = https://ocaml.janestreet.com/;
++    description = "Library for dealing with failure in OCaml";
 +    license = licenses.asl20;
 +    maintainers = [ maintainers.maurer ];
 +  };
 +}
-diff --git a/pkgs/development/ocaml-modules/piqi/no-ocamlpath-override.patch b/pkgs/development/ocaml-modules/piqi/no-ocamlpath-override.patch
-new file mode 100644
-index 000000000000..bf85a42551c0
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/piqi/no-ocamlpath-override.patch
-@@ -0,0 +1,17 @@
-+diff -rupN piqi-0.6.12.orig/make/Makefile.ocaml piqi-0.6.12/make/Makefile.ocaml
-+--- piqi-0.6.12.orig/make/Makefile.ocaml	2015-03-13 13:35:19.000000000 +0100
-++++ piqi-0.6.12/make/Makefile.ocaml	2015-06-10 21:19:57.231000000 +0200
-+@@ -1,13 +1,5 @@
-+ OCAMLMAKEFILE := $(PIQI_ROOT)/make/OCamlMakefile
-+ 
-+-
-+-OCAMLPATH := $(PIQI_BUILD)/lib/ocaml
-+-ifeq ($(SYSTEM),$(filter $(SYSTEM),mingw mingw64))
-+-OCAMLPATH := $(shell cygpath -w $(OCAMLPATH))
-+-endif
-+-export OCAMLPATH
-+-
-+-
-+ # make sure camlp4o produces pretty-printed text instead of AST
-+ export CAMLP4_O = $(CAMLP4)o -printer o
-+ 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a3d44ea65239..2d4577efd4cf 100644
+index 2d4577efd4cf..9ff13ba10c40 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4478,6 +4478,8 @@ let
+@@ -4326,6 +4326,8 @@ let
+       lwt = ocaml_lwt;
+     };
  
-     ounit = callPackage ../development/ocaml-modules/ounit { };
- 
-+    piqi = callPackage ../development/ocaml-modules/piqi { };
++    faillib = callPackage ../development/ocaml-modules/faillib { };
 +
-     re2 = callPackage ../development/ocaml-modules/re2 { };
+     fieldslib = callPackage ../development/ocaml-modules/fieldslib { };
  
-     tyxml = callPackage ../development/ocaml-modules/tyxml { };
+     fileutils = callPackage ../development/ocaml-modules/fileutils { };
