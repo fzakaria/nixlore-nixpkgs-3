@@ -1,15 +1,18 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "pmahoney" <pmahoney@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Chromium: Update and build fixes.
-Date: Thu, 11 Jun 2015 18:31:19 +0000
-Message-ID: <8290.c111233172@nixpkgs.nixlore.dev>
-In-Reply-To: <8290@nixpkgs.nixlore.dev>
-References: <8290@nixpkgs.nixlore.dev>
+Subject: Re: Mariadb failing on darwin
+Date: Thu, 11 Jun 2015 18:36:05 +0000
+Message-ID: <8155.c111234469@nixpkgs.nixlore.dev>
+In-Reply-To: <8155@nixpkgs.nixlore.dev>
+References: <8155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8290#issuecomment-111233172
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8155#issuecomment-111234469
+X-GitHub-Login: pmahoney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, `stable` and `beta` are building now, only `dev` bails out with [an error](https://headcounter.org/hydra/build/702174/nixlog/2).
+Getting a little farther disabling TokuDB
+
+https://github.com/Homebrew/homebrew/commit/a14984cd174fb01221a3cb3058732b4f4855e428
+https://mariadb.com/kb/en/mariadb/enabling-tokudb/
