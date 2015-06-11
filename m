@@ -1,15 +1,17 @@
-From: "ts468" <ts468@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Samba: fix missing dependencies for building sambaFull
-Date: Thu, 11 Jun 2015 14:15:32 +0000
-Message-ID: <8269.c111151149@nixpkgs.nixlore.dev>
-In-Reply-To: <8269@nixpkgs.nixlore.dev>
-References: <8269@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Python trollius darwin
+Date: Thu, 11 Jun 2015 14:15:35 +0000
+Message-ID: <8287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8269#issuecomment-111151149
-X-GitHub-Login: ts468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8287
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Phew! I don't really know what they are needed for. But apparently sambaFull, especially the kerberos related stuff, wouldn't build without it.
+This way we can run some of the tests.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8287
+base-commit: fbfdc71e1ffd555fe47eff8ff28688308feaac99
