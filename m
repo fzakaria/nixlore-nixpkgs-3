@@ -1,114 +1,93 @@
 From: "Matthew Maurer" <maurer@matthewmaurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] Patch optcomp to work with camlp4 split in 4.02
-Date: Thu, 11 Jun 2015 17:33:12 +0000
-Message-ID: <8292.patch.4a2a2c16a56b@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] Added the piqi package
+Date: Thu, 11 Jun 2015 17:33:13 +0000
+Message-ID: <8292.patch.888e405542c3@nixpkgs.nixlore.dev>
 In-Reply-To: <8292@nixpkgs.nixlore.dev>
 References: <8292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8292/commits/4a2a2c16a56b625d25c02dc38ddf5551e4d01665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8292/commits/888e405542c328ad9b7864aed2998fdc54701f7e
 X-GitHub-Login: maurer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also http://caml.inria.fr/mantis/view.php?id=6605
-tl;dr ocamlbuild doesn't yet interact well with split camlp4
-The included patch adds an extra tag which causes it to emit proper include directories.
 ---
- .../ocaml-modules/optcomp/camlp4.patch        | 73 +++++++++++++++++++
- .../ocaml-modules/optcomp/default.nix         |  1 +
- 2 files changed, 74 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/optcomp/camlp4.patch
+ .../ocaml-modules/piqi/default.nix            | 29 +++++++++++++++++++
+ .../piqi/no-ocamlpath-override.patch          | 17 +++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 3 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/piqi/default.nix
+ create mode 100644 pkgs/development/ocaml-modules/piqi/no-ocamlpath-override.patch
 
-diff --git a/pkgs/development/ocaml-modules/optcomp/camlp4.patch b/pkgs/development/ocaml-modules/optcomp/camlp4.patch
+diff --git a/pkgs/development/ocaml-modules/piqi/default.nix b/pkgs/development/ocaml-modules/piqi/default.nix
 new file mode 100644
-index 000000000000..709f2a6d50a7
+index 000000000000..89f65030275d
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/optcomp/camlp4.patch
-@@ -0,0 +1,73 @@
-+diff -rupN optcomp-1.6.orig/myocamlbuild.ml optcomp-1.6.new/myocamlbuild.ml
-+--- optcomp-1.6.orig/myocamlbuild.ml	2015-06-10 21:37:34.532000000 +0200
-++++ optcomp-1.6.new/myocamlbuild.ml	2015-06-10 22:28:40.706000000 +0200
-+@@ -324,8 +324,9 @@ module MyOCamlbuildFindlib = struct
++++ b/pkgs/development/ocaml-modules/piqi/default.nix
+@@ -0,0 +1,29 @@
++{stdenv, fetchurl, ocaml, findlib, camlp4, which, ulex, easy-format, ocaml_optcomp, xmlm, base64}:
++
++stdenv.mkDerivation rec {
++  name    = "piqi";
++  version = "0.6.12";
 + 
-+   (* This lists all supported packages. *)
-+   let find_packages () =
-+-    List.map before_space (split_nl & run_and_read "ocamlfind list")
-++    List.map before_space (split_nl & run_and_read (exec_from_conf "ocamlfind" ^ " list"))
++  src = fetchurl {
++    url = "https://github.com/alavrik/piqi/archive/v${version}.tar.gz";
++    sha256 = "1ifnawnblvibf5rgp6gr4f20266dckfrlryikg1iiq3dx2wfl7f8";
++  };
++
++  buildInputs = [ocaml findlib camlp4 which ocaml_optcomp base64];
++  propagatedBuildInputs = [ulex xmlm easy-format];
++
++  patches = [ ./no-ocamlpath-override.patch ];
++
++  createFindlibDestdir = true;
++
++  installPhase = ''
++    make install;
++    make ocaml-install;
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = http://piqi.org;
++    description = "Piqi (/pɪki/) is a universal schema language and a collection of tools built around it.";
++    license = licenses.asl20;
++  };
++}
+diff --git a/pkgs/development/ocaml-modules/piqi/no-ocamlpath-override.patch b/pkgs/development/ocaml-modules/piqi/no-ocamlpath-override.patch
+new file mode 100644
+index 000000000000..bf85a42551c0
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/piqi/no-ocamlpath-override.patch
+@@ -0,0 +1,17 @@
++diff -rupN piqi-0.6.12.orig/make/Makefile.ocaml piqi-0.6.12/make/Makefile.ocaml
++--- piqi-0.6.12.orig/make/Makefile.ocaml	2015-03-13 13:35:19.000000000 +0100
+++++ piqi-0.6.12/make/Makefile.ocaml	2015-06-10 21:19:57.231000000 +0200
++@@ -1,13 +1,5 @@
++ OCAMLMAKEFILE := $(PIQI_ROOT)/make/OCamlMakefile
 + 
-++  let camlp4_path = String.trim (run_and_read (exec_from_conf "ocamlfind" ^ " query camlp4"))
-+ 
-+   (* Mock to list available syntaxes. *)
-+   let find_syntaxes () = ["camlp4o"; "camlp4r"]
-+@@ -418,7 +419,13 @@ module MyOCamlbuildFindlib = struct
-+           flag ["ocaml"; "package(threads)"; "doc"] (S[A "-I"; A "+threads"]);
-+           flag ["ocaml"; "package(threads)"; "link"] (S[A "-thread"]);
-+           flag ["ocaml"; "package(threads)"; "infer_interface"] (S[A "-thread"]);
 +-
-++          
-++          (* Avoid hardcoded +camlp4 refs *)
-++          flag ["ocaml"; "use_camlp4_custom"; "compile"] (S[A "-I"; A camlp4_path;
-++                                                            A "-I"; A (camlp4_path ^ "/Camlp4Parsers");
-++                                                            A "-I"; A (camlp4_path ^ "/Camlp4Filters");
-++                                                            A "-I"; A (camlp4_path ^ "/Camlp4Printers");
-++                                                            ]); 
-+       | _ ->
-+           ()
-+ end
-+diff -rupN optcomp-1.6.orig/myocamlbuild.ml.rej optcomp-1.6.new/myocamlbuild.ml.rej
-+--- optcomp-1.6.orig/myocamlbuild.ml.rej	1970-01-01 01:00:00.000000000 +0100
-++++ optcomp-1.6.new/myocamlbuild.ml.rej	2015-06-10 22:29:47.739000000 +0200
-+@@ -0,0 +1,28 @@
-++--- myocamlbuild.ml	2015-06-10 21:37:34.532000000 +0200
-+++++ myocamlbuild.ml	2015-06-10 22:15:56.422000000 +0200
-++@@ -324,8 +327,9 @@ module MyOCamlbuildFindlib = struct
-++ 
-++   (* This lists all supported packages. *)
-++   let find_packages () =
-++-    List.map before_space (split_nl & run_and_read "ocamlfind list")
-+++    List.map before_space (split_nl & run_and_read (exec_from_conf "ocamlfind" ^ " list"))
-++ 
-+++  let camlp4_path = String.trim (run_and_read (exec_from_conf "ocamlfind" ^ " query camlp4"))
-++ 
-++   (* Mock to list available syntaxes. *)
-++   let find_syntaxes () = ["camlp4o"; "camlp4r"]
-++@@ -418,7 +430,13 @@ module MyOCamlbuildFindlib = struct
-++           flag ["ocaml"; "package(threads)"; "doc"] (S[A "-I"; A "+threads"]);
-++           flag ["ocaml"; "package(threads)"; "link"] (S[A "-thread"]);
-++           flag ["ocaml"; "package(threads)"; "infer_interface"] (S[A "-thread"]);
-++-
-+++          
-+++          (* Avoid hardcoded +camlp4 refs *)
-+++          flag ["ocaml"; "use_camlp4_custom"; "compile"] (S[A "-I"; A camlp4_path;
-+++                                                            A "-I"; A (camlp4_path ^ "/Camlp4Parsers");
-+++                                                            A "-I"; A (camlp4_path ^ "/Camlp4Filters");
-+++                                                            A "-I"; A (camlp4_path ^ "/Camlp4Printers");
-+++                                                            ]); 
-++       | _ ->
-++           ()
-++ end
-+diff -rupN optcomp-1.6.orig/_tags optcomp-1.6.new/_tags
-+--- optcomp-1.6.orig/_tags	2015-06-10 21:37:34.531000000 +0200
-++++ optcomp-1.6.new/_tags	2015-06-10 22:28:58.404000000 +0200
-+@@ -1,7 +1,7 @@
-+ # -*- conf -*-
++-OCAMLPATH := $(PIQI_BUILD)/lib/ocaml
++-ifeq ($(SYSTEM),$(filter $(SYSTEM),mingw mingw64))
++-OCAMLPATH := $(shell cygpath -w $(OCAMLPATH))
++-endif
++-export OCAMLPATH
++-
++-
++ # make sure camlp4o produces pretty-printed text instead of AST
++ export CAMLP4_O = $(CAMLP4)o -printer o
 + 
-+ <src/pa_optcomp.ml>: syntax_camlp4o
-+-<src/optcomp_{o,r}.*>: use_camlp4_full
-++<src/optcomp_{o,r}.*>: use_camlp4_full, use_camlp4_custom
-+ 
-+ # OASIS_START
-+ # DO NOT EDIT (digest: 54f80de4770febb3be98588ec0abde0d)
-diff --git a/pkgs/development/ocaml-modules/optcomp/default.nix b/pkgs/development/ocaml-modules/optcomp/default.nix
-index b134a842c5c0..24a867e4dc5f 100644
---- a/pkgs/development/ocaml-modules/optcomp/default.nix
-+++ b/pkgs/development/ocaml-modules/optcomp/default.nix
-@@ -11,6 +11,7 @@ stdenv.mkDerivation {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4a23e287e417..0db79729e786 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4412,6 +4412,8 @@ let
  
-   buildInputs = [ocaml findlib camlp4];
+     ounit = callPackage ../development/ocaml-modules/ounit { };
  
-+  patches = [ ./camlp4.patch ];
++    piqi = callPackage ../development/ocaml-modules/piqi { };
++
+     re2 = callPackage ../development/ocaml-modules/re2 { };
  
-   meta =  {
-     homepage = https://github.com/diml/optcomp;
+     tyxml = callPackage ../development/ocaml-modules/tyxml { };
