@@ -1,41 +1,43 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] mldonkey: move package out of ocamlPackages
-Date: Thu, 11 Jun 2015 22:29:02 +0000
-Message-ID: <8296.patch.af3f91085a0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/11] OCaml-4.02: fix ocamlbuild
+Date: Thu, 11 Jun 2015 22:29:03 +0000
+Message-ID: <8296.patch.d440059e7d82@nixpkgs.nixlore.dev>
 In-Reply-To: <8296@nixpkgs.nixlore.dev>
 References: <8296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8296/commits/af3f91085a0c7b8f8b9a7c0cdd780463d4fc473d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8296/commits/d440059e7d828518735134aed8826da5214e6efa
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-as it does not provides any library but only an executable program
+This addresses the issue described at http://caml.inria.fr/mantis/view.php?id=6605
 ---
- pkgs/top-level/all-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/ocaml/4.02.1.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e7d5caa44718..d520d202dada 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4380,8 +4380,6 @@ let
+diff --git a/pkgs/development/compilers/ocaml/4.02.1.nix b/pkgs/development/compilers/ocaml/4.02.1.nix
+index 6f4cce522e46..d70fe3384e03 100644
+--- a/pkgs/development/compilers/ocaml/4.02.1.nix
++++ b/pkgs/development/compilers/ocaml/4.02.1.nix
+@@ -9,6 +9,10 @@ assert useX11 -> !stdenv.isArm && !stdenv.isMips;
+ let
+    useNativeCompilers = !stdenv.isMips;
+    inherit (stdenv.lib) optionals optionalString;
++   patchOcamlBuild = fetchurl {
++     url = https://github.com/ocaml/ocaml/pull/117.patch;
++     sha256 = "0x2cdn2sgzq29qzqg5y2ial0jqy8gjg5a7jf8qqch55dc4vkyjw0";
++   };
+ in
  
-     mezzo = callPackage ../development/compilers/mezzo { };
+ stdenv.mkDerivation rec {
+@@ -24,6 +28,8 @@ stdenv.mkDerivation rec {
+     sha256 = "1p7lqvh64xpykh99014mz21q8fs3qyjym2qazhhbq8scwldv1i38";
+   };
  
--    mldonkey = callPackage ../applications/networking/p2p/mldonkey { };
--
-     mlgmp =  callPackage ../development/ocaml-modules/mlgmp { };
- 
-     ocaml_batteries = callPackage ../development/ocaml-modules/batteries { };
-@@ -11876,6 +11874,8 @@ let
- 
-   mjpg-streamer = callPackage ../applications/video/mjpg-streamer { };
- 
-+  mldonkey = callPackage ../applications/networking/p2p/mldonkey { };
++  patches = [ patchOcamlBuild ];
 +
-   mmex = callPackage ../applications/office/mmex { };
- 
-   moc = callPackage ../applications/audio/moc { };
+   prefixKey = "-prefix ";
+   configureFlags = optionals useX11 [ "-x11lib" x11lib
+                                       "-x11include" x11inc ];
