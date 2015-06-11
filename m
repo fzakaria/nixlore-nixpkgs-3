@@ -1,69 +1,61 @@
 From: "Matthew Maurer" <maurer@matthewmaurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] Added uuidm package
-Date: Thu, 11 Jun 2015 17:33:15 +0000
-Message-ID: <8292.patch.0c585c2fa927@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] Add piqi ocaml bindings
+Date: Thu, 11 Jun 2015 17:33:16 +0000
+Message-ID: <8292.patch.d311fd61a748@nixpkgs.nixlore.dev>
 In-Reply-To: <8292@nixpkgs.nixlore.dev>
 References: <8292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8292/commits/0c585c2fa9276c904fbbf4001b1611bc8313984d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8292/commits/d311fd61a748887c6ec96e56ee0cb324f83eef8e
 X-GitHub-Login: maurer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/uuidm/default.nix           | 30 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/uuidm/default.nix
+ .../ocaml-modules/piqi-ocaml/default.nix      | 23 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/piqi-ocaml/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/uuidm/default.nix b/pkgs/development/ocaml-modules/uuidm/default.nix
+diff --git a/pkgs/development/ocaml-modules/piqi-ocaml/default.nix b/pkgs/development/ocaml-modules/piqi-ocaml/default.nix
 new file mode 100644
-index 000000000000..9034f819eedf
+index 000000000000..dd6af4d9bf59
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/uuidm/default.nix
-@@ -0,0 +1,30 @@
-+{stdenv, fetchurl, ocaml, findlib}:
++++ b/pkgs/development/ocaml-modules/piqi-ocaml/default.nix
+@@ -0,0 +1,23 @@
++{stdenv, fetchurl, ocaml, findlib, piqi, ulex, easy-format, xmlm, base64, camlp4}:
 +
-+let
-+  version = "0.9.5";
-+in 
++stdenv.mkDerivation rec {
++  name    = "piqi-ocaml";
++  version = "0.7.4";
 + 
-+stdenv.mkDerivation {
-+  name = "uuidm-${version}"; 
 +  src = fetchurl {
-+    url = " http://erratique.ch/software/uuidm/releases/uuidm-${version}.tbz";
-+    sha256 = "03bgxs119bphv9ggg97nsl5m61s43ixgby05hhggv16iadx9zndm";
++    url = "https://github.com/alavrik/piqi-ocaml/archive/v${version}.tar.gz";
++    sha256 = "064c74f031l847q6s1vilj77n7h7i84jn8c83yid9nha3dssaf7m";
 +  };
 +
-+  unpackCmd = "tar -xf $curSrc";
-+
-+  buildInputs = [ocaml findlib];
-+
-+  configurePhase = "ocaml setup.ml -configure --destdir $prefix";
-+  buildPhase = "ocaml setup.ml -build";
-+  installPhase = "ocaml setup.ml -install";
++  buildInputs = [ocaml findlib piqi base64 camlp4];
 +
 +  createFindlibDestdir = true;
 +
++  installPhase = "DESTDIR=$out make install";
++
 +  meta = with stdenv.lib; {
-+    description = "Uuidm is an OCaml module implementing 128 bits universally unique identifiers version 3, 5 (name based with MD5, SHA-1 hashing) and 4 (random based) according to RFC 4122.";
-+    homepage = http://erratique.ch/software/uuidm;
-+    license = licenses.bsd3;
-+    platforms = ocaml.meta.platforms;
++    homepage = http://piqi.org;
++    description = "Piqi (/pɪki/) is a universal schema language and a collection of tools built around it. These are the ocaml bindings.";
++    license = licenses.asl20;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 69fa04659852..f55b1b9de874 100644
+index f55b1b9de874..9996c21e988c 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4490,6 +4490,8 @@ let
+@@ -4415,6 +4415,7 @@ let
+     ounit = callPackage ../development/ocaml-modules/ounit { };
  
-     utop = callPackage ../development/tools/ocaml/utop { };
+     piqi = callPackage ../development/ocaml-modules/piqi { };
++    piqi-ocaml = callPackage ../development/ocaml-modules/piqi-ocaml { };
  
-+    uuidm = callPackage ../development/ocaml-modules/uuidm { };
-+
-     sawja = callPackage ../development/ocaml-modules/sawja { };
+     re2 = callPackage ../development/ocaml-modules/re2 { };
  
-     uucd = callPackage ../development/ocaml-modules/uucd { };
