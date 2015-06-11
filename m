@@ -1,21 +1,41 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] OCaml-4.02: fix ocamlbuild rules for camlp4
-Date: Thu, 11 Jun 2015 22:29:01 +0000
-Message-ID: <8296@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] mldonkey: move package out of ocamlPackages
+Date: Thu, 11 Jun 2015 22:29:02 +0000
+Message-ID: <8296.patch.af3f91085a0c@nixpkgs.nixlore.dev>
+In-Reply-To: <8296@nixpkgs.nixlore.dev>
+References: <8296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8296/commits/af3f91085a0c7b8f8b9a7c0cdd780463d4fc473d
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some OCaml packages do not build with OCaml-4.02 because they expect the `camlp4` library to be installed in the same directory as the compiler, which is not the case in `nixpkgs`.
-
-This issue has been known for some time. See #4398.
-
-A patch has been proposed upstream but did not receive much attention. This PR brings this patch into `nixpkgs`.
-
+as it does not provides any library but only an executable program
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/8296
-base-commit: 59faa759dade5c629409d683e72523548c40f554
+ pkgs/top-level/all-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e7d5caa44718..d520d202dada 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4380,8 +4380,6 @@ let
+ 
+     mezzo = callPackage ../development/compilers/mezzo { };
+ 
+-    mldonkey = callPackage ../applications/networking/p2p/mldonkey { };
+-
+     mlgmp =  callPackage ../development/ocaml-modules/mlgmp { };
+ 
+     ocaml_batteries = callPackage ../development/ocaml-modules/batteries { };
+@@ -11876,6 +11874,8 @@ let
+ 
+   mjpg-streamer = callPackage ../applications/video/mjpg-streamer { };
+ 
++  mldonkey = callPackage ../applications/networking/p2p/mldonkey { };
++
+   mmex = callPackage ../applications/office/mmex { };
+ 
+   moc = callPackage ../applications/audio/moc { };
