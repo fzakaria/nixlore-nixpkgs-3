@@ -1,17 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add package for django-pipeline
-Date: Fri, 12 Jun 2015 15:54:22 +0000
-Message-ID: <8310.c111533998@nixpkgs.nixlore.dev>
-In-Reply-To: <8310@nixpkgs.nixlore.dev>
-References: <8310@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_attribute_=E2=80=98gtk3=5F16=E2=80=99_missing,_at_"/etc/nix?= =?utf-8?q?os/configuration.nix"?=
+Date: Fri, 12 Jun 2015 16:04:52 +0000
+Message-ID: <8311.c111536754@nixpkgs.nixlore.dev>
+In-Reply-To: <8311@nixpkgs.nixlore.dev>
+References: <8311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8310#issuecomment-111533998
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8311#issuecomment-111536754
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sigh. Build log went over length limit.
-
-This seems to be a quite frequent occurrence these days.
+10x. rebuilding.
