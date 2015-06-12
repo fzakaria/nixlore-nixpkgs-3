@@ -1,19 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: termite doesn't build on 15.06
-Date: Fri, 12 Jun 2015 19:34:03 +0000
-Message-ID: <8141.c111595825@nixpkgs.nixlore.dev>
-In-Reply-To: <8141@nixpkgs.nixlore.dev>
-References: <8141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Steam: use native NixOS libraries instead of Steam Runtime
+Date: Fri, 12 Jun 2015 20:19:14 +0000
+Message-ID: <8299.c111603525@nixpkgs.nixlore.dev>
+In-Reply-To: <8299@nixpkgs.nixlore.dev>
+References: <8299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8141#issuecomment-111595825
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8299#issuecomment-111603525
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat I'm rebuilding from that commit now, but there's a lot of stuff I'm not getting in binary form: http://nixpaste.noip.me/i6S_63RU?nix
-
-Am I doing it wrong?
-
-Why is this a different hash than in https://nixos.org/releases/nixos/unstable/nixos-15.06pre64030.e1af50c/  ?
+You forgot to add `pkgs/tools/networking/network-manager/libnl-3.2.25.patch`.
