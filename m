@@ -1,37 +1,31 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ocaml-menhir: update from 20130116 to 20140422
-Date: Fri, 12 Jun 2015 13:13:36 +0000
-Message-ID: <8308.patch.ed5cecf0b409@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] frama-c: fix hash
+Date: Fri, 12 Jun 2015 13:13:37 +0000
+Message-ID: <8308.patch.d6712e39557b@nixpkgs.nixlore.dev>
 In-Reply-To: <8308@nixpkgs.nixlore.dev>
 References: <8308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8308/commits/ed5cecf0b40928078961154709ee88e3707da533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8308/commits/d6712e39557bab87bc8e1a2b004b809813e4754f
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/menhir/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/analysis/frama-c/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/ocaml-modules/menhir/default.nix b/pkgs/development/ocaml-modules/menhir/default.nix
-index 0a73f8aa04a7..5cf2f97e4b74 100644
---- a/pkgs/development/ocaml-modules/menhir/default.nix
-+++ b/pkgs/development/ocaml-modules/menhir/default.nix
-@@ -5,11 +5,11 @@ let
- in
- 
- stdenv.mkDerivation {
--  name = "menhir-20130116";
-+  name = "menhir-20140422";
+diff --git a/pkgs/development/tools/analysis/frama-c/default.nix b/pkgs/development/tools/analysis/frama-c/default.nix
+index b7c71475d6c5..2132d1e19b47 100644
+--- a/pkgs/development/tools/analysis/frama-c/default.nix
++++ b/pkgs/development/tools/analysis/frama-c/default.nix
+@@ -8,7 +8,7 @@ stdenv.mkDerivation rec {
  
    src = fetchurl {
--    url = http://pauillac.inria.fr/~fpottier/menhir/menhir-20130116.tar.gz;
--    sha256 = "65cd9e4f813c62697c60c344963ca11bd461169f574ba3a866c2691541cb4682";
-+    url = http://pauillac.inria.fr/~fpottier/menhir/menhir-20140422.tar.gz;
-+    sha256 = "1ki1f2id6a14h9xpv2k8yb6px7dyw8cvwh39csyzj4qpzx7wia0d";
+     url    = "http://frama-c.com/download/frama-c-${slang}-${version}.tar.gz";
+-    sha256 = "0wackacnnpxnh3612ld68bal8b1dm9cdsi180lw42bsyks03h5mn";
++    sha256 = "0zask160vj8bxgc07dzxj5hqbdp6gz5g00j6za5397961imxhxaq";
    };
  
-   buildInputs = [ocaml findlib];
+   why2 = fetchurl {
