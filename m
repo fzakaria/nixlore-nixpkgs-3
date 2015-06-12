@@ -1,17 +1,16 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Steam: use native NixOS libraries instead of Steam Runtime
-Date: Fri, 12 Jun 2015 09:11:36 +0000
-Message-ID: <8299.c111423436@nixpkgs.nixlore.dev>
-In-Reply-To: <8299@nixpkgs.nixlore.dev>
-References: <8299@nixpkgs.nixlore.dev>
+Subject: nix.daemonNiceLevel has no effect on nix-daemon
+Date: Fri, 12 Jun 2015 09:17:03 +0000
+Message-ID: <8303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8299#issuecomment-111423436
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8303
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't checked all your PR yet. But am I right, that now we have to include libraries in pkg for games everytime we will be unable to launch one of them? If that is true, I disagree with such enhancement... 
+The configuration options `nix.daemonNiceLevel` and `nix.daemonIONiceLevel` have no observable effect on my machine: `nixos-unstable` at 15.06pre64030.e1af50c.
 
-Can you explain what steam runtime is in our case?
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/8303
