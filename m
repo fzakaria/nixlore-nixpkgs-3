@@ -1,90 +1,74 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/14] glew-1.10: add package
-Date: Fri, 12 Jun 2015 01:24:04 +0000
-Message-ID: <8299.patch.f8bf2326a4da@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/14] udev-182: add package (stripped, last version providing libudev.so.0)
+Date: Fri, 12 Jun 2015 01:24:05 +0000
+Message-ID: <8299.patch.c865eb56ab1a@nixpkgs.nixlore.dev>
 In-Reply-To: <8299@nixpkgs.nixlore.dev>
 References: <8299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8299/commits/f8bf2326a4da0aceb6d892e29fccb385dc97d199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8299/commits/c865eb56ab1a4b47724bfb604bcc7430473ec350
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/glew/1.10.nix | 52 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  1 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/libraries/glew/1.10.nix
+ pkgs/os-specific/linux/udev/182.nix | 34 +++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix     |  3 +++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/udev/182.nix
 
-diff --git a/pkgs/development/libraries/glew/1.10.nix b/pkgs/development/libraries/glew/1.10.nix
+diff --git a/pkgs/os-specific/linux/udev/182.nix b/pkgs/os-specific/linux/udev/182.nix
 new file mode 100644
-index 000000000000..8f153baf6cd5
+index 000000000000..fcf06e3e8990
 --- /dev/null
-+++ b/pkgs/development/libraries/glew/1.10.nix
-@@ -0,0 +1,52 @@
-+{ stdenv, fetchurl, mesa_glu, x11, libXmu, libXi }:
++++ b/pkgs/os-specific/linux/udev/182.nix
+@@ -0,0 +1,34 @@
++{ stdenv, fetchurl, pkgconfig
++, pciutils, utillinux, kmod, usbutils, gperf
++}:
 +
-+with stdenv.lib;
++assert stdenv ? glibc;
 +
 +stdenv.mkDerivation rec {
-+  name = "glew-1.10.0";
++  name = "udev-182";
 +
 +  src = fetchurl {
-+    url = "mirror://sourceforge/glew/${name}.tgz";
-+    sha256 = "01zki46dr5khzlyywr3cg615bcal32dazfazkf360s1znqh17i4r";
++    url = "mirror://kernel/linux/utils/kernel/hotplug/${name}.tar.bz2";
++    sha256 = "143qvm0kij26j2l5icnch4x38fajys6li7j0c5mpwi6kqmc8hqx0";
 +  };
 +
-+  nativeBuildInputs = [ x11 libXmu libXi ];
-+  propagatedNativeBuildInputs = [ mesa_glu ]; # GL/glew.h includes GL/glu.h
++  nativeBuildInputs = [ pkgconfig ];
 +
-+  patchPhase = ''
-+    sed -i 's|lib64|lib|' config/Makefile.linux
-+    ${optionalString (stdenv ? cross) ''
-+    sed -i -e 's/\(INSTALL.*\)-s/\1/' Makefile
-+    ''}
-+  '';
++  buildInputs = [ utillinux kmod usbutils #glib gobjectIntrospection
++                  gperf
++                ];
 +
-+  buildFlags = [ "all" ];
-+  installFlags = [ "install.all" ];
++  configureFlags = [ "--with-pci-ids-path=${pciutils}/share/pci.ids"
++                     "--disable-gudev"
++                     "--disable-introspection"
++                   ];
 +
-+  preInstall = ''
-+    export GLEW_DEST="$out"
-+  '';
-+
-+  postInstall = ''
-+    mkdir -pv $out/share/doc/glew
-+    mkdir -p $out/lib/pkgconfig
-+    cp glew*.pc $out/lib/pkgconfig
-+    cp -r README.txt LICENSE.txt doc $out/share/doc/glew
-+  '';
-+
-+  crossAttrs.makeFlags = [
-+    "CC=${stdenv.cross.config}-gcc"
-+    "LD=${stdenv.cross.config}-gcc"
-+    "AR=${stdenv.cross.config}-ar"
-+    "STRIP="
-+  ] ++ optional (stdenv.cross.libc == "msvcrt") "SYSTEM=mingw"
-+    ++ optional (stdenv.cross.libc == "libSystem") "SYSTEM=darwin";
++  NIX_LDFLAGS = [ "-lrt" ];
 +
 +  meta = with stdenv.lib; {
-+    description = "An OpenGL extension loading library for C(++)";
-+    homepage = http://glew.sourceforge.net/;
-+    license = licenses.free; # different files under different licenses
-+      #["BSD" "GLX" "SGI-B" "GPL2"]
-+    platforms = platforms.mesaPlatforms;
++    homepage = http://www.kernel.org/pub/linux/utils/kernel/hotplug/udev.html;
++    description = "Udev manages the /dev filesystem";
++    platforms = platforms.linux;
++    license = licenses.gpl2;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ea926a80dac4..a70ce3e0d3b0 100644
+index a70ce3e0d3b0..c40301eeb4c6 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -6292,6 +6292,7 @@ let
-   libgit2_0_21 = callPackage ../development/libraries/git2/0.21.nix { };
+@@ -10286,6 +10286,9 @@ let
+   udev = pkgs.systemd;
+   eudev = callPackage ../os-specific/linux/eudev {};
  
-   glew = callPackage ../development/libraries/glew { };
-+  glew110 = callPackage ../development/libraries/glew/1.10.nix { };
- 
-   glfw = glfw3;
-   glfw2 = callPackage ../development/libraries/glfw/2.x.nix { };
++  # libudev.so.0
++  udev182 = callPackage ../os-specific/linux/udev/182.nix { };
++
+   udisks1 = callPackage ../os-specific/linux/udisks/1-default.nix { };
+   udisks2 = callPackage ../os-specific/linux/udisks/2-default.nix { };
+   udisks = udisks1;
