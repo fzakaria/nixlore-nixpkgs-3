@@ -1,16 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nix.daemonNiceLevel has no effect on nix-daemon
-Date: Fri, 12 Jun 2015 09:17:03 +0000
-Message-ID: <8303@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos: Add sinopia, npm registry server
+Date: Fri, 12 Jun 2015 09:27:49 +0000
+Message-ID: <8304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8303
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8304
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The configuration options `nix.daemonNiceLevel` and `nix.daemonIONiceLevel` have no observable effect on my machine: `nixos-unstable` at 15.06pre64030.e1af50c.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/8303
+GitHub: https://github.com/NixOS/nixpkgs/pull/8304
+base-commit: 9395a4c645530d17e21b76f46384954d2417a668
