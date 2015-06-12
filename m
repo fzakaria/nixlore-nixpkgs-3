@@ -1,23 +1,90 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] Steam: use native NixOS libraries instead of Steam Runtime
-Date: Fri, 12 Jun 2015 01:24:03 +0000
-Message-ID: <8299@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] glew-1.10: add package
+Date: Fri, 12 Jun 2015 01:24:04 +0000
+Message-ID: <8299.patch.f8bf2326a4da@nixpkgs.nixlore.dev>
+In-Reply-To: <8299@nixpkgs.nixlore.dev>
+References: <8299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8299/commits/f8bf2326a4da0aceb6d892e29fccb385dc97d199
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This switches off steam-runtime and instead provides all needed libraries from NixOS. I've redone all dependencies anew, so some are missing now (e.g. dpkg -- why was it needed in the first place?). Steam requires some legacy dependencies which I've added, too (stripped down as much as possible).
-
-I've also dropped `udev-145` (it wasn't even building!) and added `udev-182`, which is, to my knowledge, the last version which provides `libudev.so.0`.
-
-That change allows us to drop ugly PulseAudio workaround and prevent other problems like this in the future, but as a price, breakages would be more often as `nixpkgs` is constantly updated (this wouldn't be a problem for stable releases, I think). Also, this change _will_ break some games, as I've specified only packages which were required to run Steam and a few games that I was able to test.
-
-It would be nice if other Steam users would test this on their games and report any missing libraries and/or other problems. @jagajaga?
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/8299
-base-commit: fa53fbe086d720998709428f944ef682c6944f6d
+ pkgs/development/libraries/glew/1.10.nix | 52 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  1 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/libraries/glew/1.10.nix
+
+diff --git a/pkgs/development/libraries/glew/1.10.nix b/pkgs/development/libraries/glew/1.10.nix
+new file mode 100644
+index 000000000000..8f153baf6cd5
+--- /dev/null
++++ b/pkgs/development/libraries/glew/1.10.nix
+@@ -0,0 +1,52 @@
++{ stdenv, fetchurl, mesa_glu, x11, libXmu, libXi }:
++
++with stdenv.lib;
++
++stdenv.mkDerivation rec {
++  name = "glew-1.10.0";
++
++  src = fetchurl {
++    url = "mirror://sourceforge/glew/${name}.tgz";
++    sha256 = "01zki46dr5khzlyywr3cg615bcal32dazfazkf360s1znqh17i4r";
++  };
++
++  nativeBuildInputs = [ x11 libXmu libXi ];
++  propagatedNativeBuildInputs = [ mesa_glu ]; # GL/glew.h includes GL/glu.h
++
++  patchPhase = ''
++    sed -i 's|lib64|lib|' config/Makefile.linux
++    ${optionalString (stdenv ? cross) ''
++    sed -i -e 's/\(INSTALL.*\)-s/\1/' Makefile
++    ''}
++  '';
++
++  buildFlags = [ "all" ];
++  installFlags = [ "install.all" ];
++
++  preInstall = ''
++    export GLEW_DEST="$out"
++  '';
++
++  postInstall = ''
++    mkdir -pv $out/share/doc/glew
++    mkdir -p $out/lib/pkgconfig
++    cp glew*.pc $out/lib/pkgconfig
++    cp -r README.txt LICENSE.txt doc $out/share/doc/glew
++  '';
++
++  crossAttrs.makeFlags = [
++    "CC=${stdenv.cross.config}-gcc"
++    "LD=${stdenv.cross.config}-gcc"
++    "AR=${stdenv.cross.config}-ar"
++    "STRIP="
++  ] ++ optional (stdenv.cross.libc == "msvcrt") "SYSTEM=mingw"
++    ++ optional (stdenv.cross.libc == "libSystem") "SYSTEM=darwin";
++
++  meta = with stdenv.lib; {
++    description = "An OpenGL extension loading library for C(++)";
++    homepage = http://glew.sourceforge.net/;
++    license = licenses.free; # different files under different licenses
++      #["BSD" "GLX" "SGI-B" "GPL2"]
++    platforms = platforms.mesaPlatforms;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ea926a80dac4..a70ce3e0d3b0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6292,6 +6292,7 @@ let
+   libgit2_0_21 = callPackage ../development/libraries/git2/0.21.nix { };
+ 
+   glew = callPackage ../development/libraries/glew { };
++  glew110 = callPackage ../development/libraries/glew/1.10.nix { };
+ 
+   glfw = glfw3;
+   glfw2 = callPackage ../development/libraries/glfw/2.x.nix { };
