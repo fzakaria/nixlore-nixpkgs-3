@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Weird fontforge dependency in NixOS headless image
-Date: Fri, 12 Jun 2015 12:06:41 +0000
-Message-ID: <8301.c111470178@nixpkgs.nixlore.dev>
-In-Reply-To: <8301@nixpkgs.nixlore.dev>
-References: <8301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Steam: use native NixOS libraries instead of Steam Runtime
+Date: Fri, 12 Jun 2015 12:07:52 +0000
+Message-ID: <8299.c111470945@nixpkgs.nixlore.dev>
+In-Reply-To: <8299@nixpkgs.nixlore.dev>
+References: <8299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8301#issuecomment-111470178
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8299#issuecomment-111470945
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a reason we build DejaVu from source anyway? The project provides pre-built TTFs for download.
+Nice, let's do that. I'll get on it later today. Meanwhile it would be nice if you could test your games with this and report if something is missing.
