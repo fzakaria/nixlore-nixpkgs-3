@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: numpy with openblas doesn't seem to actually use openblas
-Date: Fri, 12 Jun 2015 13:06:27 +0000
-Message-ID: <6772.closed.1434114387@nixpkgs.nixlore.dev>
-In-Reply-To: <6772@nixpkgs.nixlore.dev>
-References: <6772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos: some improvements for dnscrypt-proxy
+Date: Fri, 12 Jun 2015 13:20:08 +0000
+Message-ID: <6702.c111490554@nixpkgs.nixlore.dev>
+In-Reply-To: <6702@nixpkgs.nixlore.dev>
+References: <6702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6772
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6702#issuecomment-111490554
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Bump.
