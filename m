@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Steam: use native NixOS libraries instead of Steam Runtime
-Date: Fri, 12 Jun 2015 10:56:11 +0000
-Message-ID: <8299.c111448846@nixpkgs.nixlore.dev>
-In-Reply-To: <8299@nixpkgs.nixlore.dev>
-References: <8299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add qt decrypt ssl traffic option
+Date: Fri, 12 Jun 2015 11:11:11 +0000
+Message-ID: <8201.c111454853@nixpkgs.nixlore.dev>
+In-Reply-To: <8201@nixpkgs.nixlore.dev>
+References: <8201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8299#issuecomment-111448846
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8201#issuecomment-111454853
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would expect steam runtime contents is independent of the games you install.
+merged [here](http://git.io/vI5r3)
