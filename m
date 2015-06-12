@@ -1,30 +1,34 @@
-From: "Yochai" <yochai@titat.info>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/14] steam-chrootenv: added libdrm
-Date: Fri, 12 Jun 2015 01:24:14 +0000
-Message-ID: <8299.patch.0edcf7802e98@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/14] steam-chrootenv: added corefonts
+Date: Fri, 12 Jun 2015 01:24:15 +0000
+Message-ID: <8299.patch.a7177216c62a@nixpkgs.nixlore.dev>
 In-Reply-To: <8299@nixpkgs.nixlore.dev>
 References: <8299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8299/commits/0edcf7802e98d8f2c1d6acebfc41e9a1d62f9ae9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8299/commits/a7177216c62a5ea626df8fc86d8ed1ff5c2b7591
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/steam/chrootenv.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/games/steam/chrootenv.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/games/steam/chrootenv.nix b/pkgs/games/steam/chrootenv.nix
-index cbf5b92760b3..b4542d4ed741 100644
+index b4542d4ed741..5cc050f9401e 100644
 --- a/pkgs/games/steam/chrootenv.nix
 +++ b/pkgs/games/steam/chrootenv.nix
-@@ -33,6 +33,7 @@ buildFHSUserEnv {
-       # Not formally in runtime but needed by some games
-       gst_all_1.gstreamer
-       gst_all_1.gst-plugins-ugly
-+      libdrm
- 
-       steamPackages.steam-runtime-wrapped
-     ];
+@@ -14,8 +14,10 @@ buildFHSUserEnv {
+       # Games' dependencies
+       xlibs.xrandr
+       which
+-      # needed by gdialog, including in the steam-runtime
++      # Needed by gdialog, including in the steam-runtime
+       perl
++      # Problems with text visibility in some games
++      corefonts
+     ]
+     ++ lib.optional withJava   jdk
+     ++ lib.optional withPrimus primus
