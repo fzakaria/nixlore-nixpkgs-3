@@ -1,19 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Steam: use native NixOS libraries instead of Steam Runtime
-Date: Fri, 12 Jun 2015 12:05:23 +0000
-Message-ID: <8299.c111469476@nixpkgs.nixlore.dev>
-In-Reply-To: <8299@nixpkgs.nixlore.dev>
-References: <8299@nixpkgs.nixlore.dev>
+Subject: Re: Weird fontforge dependency in NixOS headless image
+Date: Fri, 12 Jun 2015 12:06:41 +0000
+Message-ID: <8301.c111470178@nixpkgs.nixlore.dev>
+In-Reply-To: <8301@nixpkgs.nixlore.dev>
+References: <8301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8299#issuecomment-111469476
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8301#issuecomment-111470178
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, I think opt-in is unneeded. If no steam runtime then no steam runtime.
-
-We need `libappindicator` to display steam in a tray, I miss that :)
-
-Let's add all common libraries now and after that add libs only when we have to, ok?
+Is there a reason we build DejaVu from source anyway? The project provides pre-built TTFs for download.
