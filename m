@@ -1,18 +1,15 @@
-From: "Pamelloes" <Pamelloes@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: patchShebangs doesn't patch files with dos newlines
-Date: Fri, 12 Jun 2015 22:04:00 +0000
-Message-ID: <8317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makemkv: 1.9.2 -> 1.9.3
+Date: Fri, 12 Jun 2015 22:41:22 +0000
+Message-ID: <8315.merged.1434148882@nixpkgs.nixlore.dev>
+In-Reply-To: <8315@nixpkgs.nixlore.dev>
+References: <8315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8317
-X-GitHub-Login: Pamelloes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8315
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I spent several hours today trying to determine why patchShebangs was missing some critical files. Turns out they had dos newlines. While changing the newlines in the files directly (my current solution) works well enough, it would be much better if the script would be able to handle the dos newlines directly.
-
-I have tested and can repeat this on OS X 10.10.4 running nixpkgs unstable. I might test on a nixos machine later—I will edit with the results.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/8317
+Merged into master as 29dc0342af11bb41596dd52c49e5f2ab325bbc76.
