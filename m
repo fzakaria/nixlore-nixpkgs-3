@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [WIP] Add services file for taskwarrior server service
-Date: Fri, 12 Jun 2015 16:50:31 +0000
-Message-ID: <7771.c111554359@nixpkgs.nixlore.dev>
-In-Reply-To: <7771@nixpkgs.nixlore.dev>
-References: <7771@nixpkgs.nixlore.dev>
+Subject: Re: grub install in /dev/disk/by-id/ gives error
+Date: Sat, 13 Jun 2015 08:08:26 +0000
+Message-ID: <8030.c111686072@nixpkgs.nixlore.dev>
+In-Reply-To: <8030@nixpkgs.nixlore.dev>
+References: <8030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7771#issuecomment-111554359
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8030#issuecomment-111686072
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased onto latest master.
+sorry, pebcac.
