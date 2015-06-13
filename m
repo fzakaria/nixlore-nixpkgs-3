@@ -1,28 +1,22 @@
 From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fontconfig ignoring fonts installed with nix-env
-Date: Sat, 13 Jun 2015 00:11:17 +0000
-Message-ID: <8318@nixpkgs.nixlore.dev>
+Subject: Re: fontconfig ignoring fonts installed with nix-env
+Date: Sat, 13 Jun 2015 00:12:25 +0000
+Message-ID: <8318.c111645323@nixpkgs.nixlore.dev>
+In-Reply-To: <8318@nixpkgs.nixlore.dev>
+References: <8318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8318#issuecomment-111645323
 X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Not on NixOS.)
+By the way, my system fontconfig (which includes `~/.config/fontconfig/fonts.conf` and is told there to check the `~/.nix-profile/share/fonts` directory) works fine:
 
-I’m not really sure why but, well, fontconfig ignores my `~/.nix-profile/share/fonts`.
 ``` Console
-› /nix/store/bc3sk492zcv744qfj8nnrlbw9yl6gmnk-fontconfig-2.11.1/bin/fc-cache -v | grep nix-profile
-›
+› fc-cache -v | grep nix-profile
+/home/kirrun/.nix-profile/share/fonts: skipping, existing cache is valid: 0 fonts, 1 dirs
+/home/kirrun/.nix-profile/share/fonts/opentype: skipping, existing cache is valid: 7 fonts, 0 dirs
+Re-scanning /home/kirrun/.nix-profile/share/fonts: caching, new cache contents: 0 fonts, 1 dirs
 ```
-even though its config tells it to look there:
-``` Console
-› cat /nix/store/bc3sk492zcv744qfj8nnrlbw9yl6gmnk-fontconfig-2.11.1/etc/fonts/fonts.conf | grep nix-profile                                                                               <1>
-<dir>~/.nix-profile/lib/X11/fonts</dir><dir>~/.nix-profile/share/fonts</dir><dir>/nix/var/nix/profiles/default/lib/X11/fonts</dir><dir>/nix/var/nix/profiles/default/share/fonts</dir></fontconfig>
-```
-Any ideas?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/8318
