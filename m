@@ -1,15 +1,19 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fontconfig ignoring fonts installed with nix-env
-Date: Sat, 13 Jun 2015 10:42:05 +0000
-Message-ID: <8318.c111697633@nixpkgs.nixlore.dev>
-In-Reply-To: <8318@nixpkgs.nixlore.dev>
-References: <8318@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] sqlite: cherry-pick stable updates to release-14.12 branch
+Date: Sat, 13 Jun 2015 10:56:22 +0000
+Message-ID: <8319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8318#issuecomment-111697633
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8319
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kirelagin I haven't understood the difference between the first comment and the second.
+Making PR to see if anything breaks.
+
+This unbreaks xulrunner, which requires at least sqlite 3.8.9.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8319
+base-commit: 04efac258b9eaa53606867aaead4520175a407ee
