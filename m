@@ -1,19 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sqlite: cherry-pick stable updates to release-14.12 branch
-Date: Sat, 13 Jun 2015 11:01:29 +0000
-Message-ID: <8319.c111698329@nixpkgs.nixlore.dev>
-In-Reply-To: <8319@nixpkgs.nixlore.dev>
-References: <8319@nixpkgs.nixlore.dev>
+Subject: Re: fontconfig ignoring fonts installed with nix-env
+Date: Sat, 13 Jun 2015 12:01:10 +0000
+Message-ID: <8318.c111702244@nixpkgs.nixlore.dev>
+In-Reply-To: <8318@nixpkgs.nixlore.dev>
+References: <8318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8319#issuecomment-111698329
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8318#issuecomment-111702244
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doh, travis fails with something unrelated:
-
-```
-error: attribute ‘interpreterName’ missing, at /nix/store/pg2x8qwja3i243qyyrldypjwgmsbw88y-nixpkgs-15.06pre63766.8e56452/nixpkgs/pkgs/development/web/nodejs/build-node-package.nix:7:16
-```
+@lethalman The first one uses `fc-cache` from the nix store, the second one uses the system `fc-cache` (this is not NixOS). I’m just trying to say that the directory is there and the fonts are visible. I don’t understand why fontconfig from the store doesn’t even try to read the directory, since it’s clearly told to do so in its config.
