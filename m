@@ -1,15 +1,15 @@
 From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: grub install in /dev/disk/by-id/ gives error
-Date: Sat, 13 Jun 2015 08:08:26 +0000
-Message-ID: <8030.closed.1434182906@nixpkgs.nixlore.dev>
-In-Reply-To: <8030@nixpkgs.nixlore.dev>
-References: <8030@nixpkgs.nixlore.dev>
+Subject: Re: system.copySystemConfiguration = true; is broken
+Date: Sat, 13 Jun 2015 08:10:04 +0000
+Message-ID: <7974.c111686117@nixpkgs.nixlore.dev>
+In-Reply-To: <7974@nixpkgs.nixlore.dev>
+References: <7974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7974#issuecomment-111686117
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Tested again on e1af50c, same problem.
