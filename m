@@ -1,15 +1,17 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Weird fontforge dependency in NixOS headless image
-Date: Sat, 13 Jun 2015 16:13:53 +0000
-Message-ID: <8301.c111726601@nixpkgs.nixlore.dev>
-In-Reply-To: <8301@nixpkgs.nixlore.dev>
-References: <8301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Steam: use native NixOS libraries instead of Steam Runtime
+Date: Sat, 13 Jun 2015 16:36:13 +0000
+Message-ID: <8299.c111727619@nixpkgs.nixlore.dev>
+In-Reply-To: <8299@nixpkgs.nixlore.dev>
+References: <8299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8301#issuecomment-111726601
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8299#issuecomment-111727619
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not opposed to it building from source, as it seems to reduce the space of how things can vary. I'm just opposed to needing to do that for a headless image. I'll load minimal.nix into my EC2 image, but it doesn't feel like a very discoverable/sustainable way of doing things.
+> after all, I don't have any statistics on libraries' authors breaking APIs of existing soversions.
+
+http://upstream-tracker.org looks nice for reviewing API and ABI differences; I sometimes check it before pushing non-maintenance updates (and ABI is what interests us in this case, IMO).
