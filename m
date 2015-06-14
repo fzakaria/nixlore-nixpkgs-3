@@ -1,72 +1,89 @@
 From: "lassulus" <lass@aidsballs.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] add pkgs: sqlite-amalgamation
-Date: Sun, 14 Jun 2015 22:19:09 +0000
-Message-ID: <8338.patch.769003fe9ce8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] add pkgs: fmod42416
+Date: Sun, 14 Jun 2015 22:19:10 +0000
+Message-ID: <8338.patch.808f0ffb7fe5@nixpkgs.nixlore.dev>
 In-Reply-To: <8338@nixpkgs.nixlore.dev>
 References: <8338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8338/commits/769003fe9ce8d9377075bfbf8e5b55df77a0a760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8338/commits/808f0ffb7fe52ea98230f9e3c9a84ad5fd4d3ad6
 X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/sqlite-amalgamation/default.nix | 33 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/libraries/sqlite-amalgamation/default.nix
+ pkgs/development/libraries/fmod/4.24.16.nix | 50 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 +
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/libraries/fmod/4.24.16.nix
 
-diff --git a/pkgs/development/libraries/sqlite-amalgamation/default.nix b/pkgs/development/libraries/sqlite-amalgamation/default.nix
+diff --git a/pkgs/development/libraries/fmod/4.24.16.nix b/pkgs/development/libraries/fmod/4.24.16.nix
 new file mode 100644
-index 000000000000..2ee3b6f2ecbb
+index 000000000000..d1768d656b4d
 --- /dev/null
-+++ b/pkgs/development/libraries/sqlite-amalgamation/default.nix
-@@ -0,0 +1,33 @@
-+{ lib, stdenv, fetchurl, unzip }:
++++ b/pkgs/development/libraries/fmod/4.24.16.nix
+@@ -0,0 +1,50 @@
++{ stdenv, fetchurl }:
 +
-+stdenv.mkDerivation {
-+  name = "sqlite-amalgamation-201505302257";
++assert (stdenv.system == "x86_64-linux") || (stdenv.system == "i686-linux");
++let
++  bits = stdenv.lib.optionalString (stdenv.system == "x86_64-linux") "64";
 +
-+  src = fetchurl {
-+    url = "https://www.sqlite.org/snapshot/sqlite-amalgamation-201505302257.zip";
-+    sha256 = "0488wjrpnxd61g7pcka6fckx0q8yl1k26i6q5hrmkm92qcpml76h";
-+  };
++  libPath = stdenv.lib.makeLibraryPath
++    [ stdenv.cc.libc stdenv.cc.cc ] + ":${stdenv.cc.cc}/lib64";
++  patchLib = x: "patchelf --set-rpath ${libPath} ${x}";
 +
-+  phases = [ "unpackPhase" "buildPhase" ];
++  src =
++    (if (bits == "64") then
++      fetchurl {
++        url = "http://www.fmod.org/download/fmodex/api/Linux/fmodapi42416linux64.tar.gz";
++        sha256 = "0hkwlzchzzgd7fanqznbv5bs53z2qy8iiv9l2y77l4sg1jwmlm6y";
++      }
++    else
++      fetchurl {
++        url = "http://www.fmod.org/download/fmodex/api/Linux/fmodapi42416linux.tar.gz";
++        sha256 = "13diw3ax2slkr99mwyjyc62b8awc30k0z08cvkpk2p3i1j6f85m5";
++      }
++    );
++in
++stdenv.mkDerivation rec {
++  inherit src;
 +
-+  buildInputs = [ unzip ];
++  name    = "fmod-${version}";
++  version = "4.24.16";
 +
-+  unpackPhase = ''
-+    unzip $src
-+  '';
++  dontStrip = true;
++  buildPhase = "true";
++  installPhase = ''
++    mkdir -p $out/lib $out/include/fmodex
 +
-+  buildPhase = ''
-+    mkdir -p $out
-+    cp sqlite3.c $out/
-+    cp sqlite3.h $out/
-+    cp sqlite3ext.h $out/
-+    cp shell.c $out/
++    cd api/inc && cp * $out/include/fmodex && cd ../lib
++    cp libfmodex${bits}-${version}.so $out/lib/libfmodex.so
++    cp libfmodex${bits}L-${version}.so $out/lib/libfmodexL.so
++
++    ${patchLib "$out/lib/libfmodex.so"}
++    ${patchLib "$out/lib/libfmodexL.so"}
 +  '';
 +
 +  meta = {
-+    homepage = http://www.sqlite.org/;
-+    description = "A single C code file, named sqlite3.c, that contains all C code for the core SQLite library and the FTS3 and RTREE extensions";
-+    platforms = stdenv.lib.platforms.unix;
-+    maintainers = [ lib.maintainers.lassulus ];
++    description = "Programming library and toolkit for the creation and playback of interactive audio";
++    homepage    = "http://www.fmod.org/";
++    license     = stdenv.lib.licenses.unfreeRedistributable;
++    platforms   = stdenv.lib.platforms.linux;
++    maintainers = [ stdenv.lib.maintainers.lassulus ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1f326977b8fd..73a205580b1c 100644
+index 73a205580b1c..88a2aa934917 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7999,6 +7999,8 @@ let
+@@ -6059,6 +6059,8 @@ let
  
-   sqlite3_analyzer = lowPrio (callPackage ../development/libraries/sqlite/sqlite3_analyzer.nix { });
+   fmod = callPackage ../development/libraries/fmod { };
  
-+  sqlite-amalgamation = callPackage ../development/libraries/sqlite-amalgamation { };
++  fmod42416 = callPackage ../development/libraries/fmod/4.24.16.nix { };
 +
-   sqlite-interactive = appendToName "interactive" (sqlite.override { interactive = true; });
+   freeimage = callPackage ../development/libraries/freeimage { };
  
-   sqlcipher = lowPrio (callPackage ../development/libraries/sqlcipher {
+   freetts = callPackage ../development/libraries/freetts { };
