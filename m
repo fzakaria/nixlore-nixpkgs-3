@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING.md: initial
-Date: Fri, 12 Jun 2015 20:15:49 +0000
-Message-ID: <7237.c111603014@nixpkgs.nixlore.dev>
-In-Reply-To: <7237@nixpkgs.nixlore.dev>
-References: <7237@nixpkgs.nixlore.dev>
+Subject: Re: Export & Compare NixOS configurations.
+Date: Sun, 14 Jun 2015 01:07:12 +0000
+Message-ID: <7092.c111766603@nixpkgs.nixlore.dev>
+In-Reply-To: <7092@nixpkgs.nixlore.dev>
+References: <7092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7237#issuecomment-111603014
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7092#issuecomment-111766603
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @domenkozar
+See also https://github.com/NixOS/nix/issues/553#issuecomment-111754848.
