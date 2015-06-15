@@ -1,15 +1,17 @@
-From: "flosse" <flosse@users.noreply.github.com>
+From: "adevress" <adevress@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vimPlugins.vim-addon-nix: error when opening a .nix file
-Date: Mon, 15 Jun 2015 10:49:46 +0000
-Message-ID: <8328.c112016705@nixpkgs.nixlore.dev>
-In-Reply-To: <8328@nixpkgs.nixlore.dev>
-References: <8328@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_HDF5:_Add_support_for_C++_bindings,_no_suppleme?= =?utf-8?q?ntar_dependency,_enabl=E2=80=A6?=
+Date: Mon, 15 Jun 2015 12:52:29 +0000
+Message-ID: <8316.c112057094@nixpkgs.nixlore.dev>
+In-Reply-To: <8316@nixpkgs.nixlore.dev>
+References: <8316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8328#issuecomment-112016705
-X-GitHub-Login: flosse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8316#issuecomment-112057094
+X-GitHub-Login: adevress
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-same here
+Any news on this guys ?
+
+Do you have any way to overcome this travis limitation ?
