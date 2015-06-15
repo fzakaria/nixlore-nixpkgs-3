@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Allow custom tags to be set for datadog monitoring
-Date: Mon, 15 Jun 2015 15:51:11 +0000
-Message-ID: <8159.c112116907@nixpkgs.nixlore.dev>
-In-Reply-To: <8159@nixpkgs.nixlore.dev>
-References: <8159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpg123: 1.19.0 -> 1.22.2
+Date: Mon, 15 Jun 2015 16:24:54 +0000
+Message-ID: <8323.merged.1434385494@nixpkgs.nixlore.dev>
+In-Reply-To: <8323@nixpkgs.nixlore.dev>
+References: <8323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8159#issuecomment-112116907
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8323
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you remove the `types.uniq` ? Clutters the type uselessly.
+Merged into master as 82fe884dc05dc6ef3f01ea2f9e429f9d2da533ef.
