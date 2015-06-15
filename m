@@ -1,15 +1,15 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GPG_AGENT_INFO and SSH_AUTH_SOCK are not set globally with gnome 3.16 keyring
-Date: Mon, 15 Jun 2015 12:16:49 +0000
-Message-ID: <7891.c112040829@nixpkgs.nixlore.dev>
-In-Reply-To: <7891@nixpkgs.nixlore.dev>
-References: <7891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] i2c-tools, read-edid: New packages
+Date: Mon, 15 Jun 2015 15:55:46 +0000
+Message-ID: <7880.c112118712@nixpkgs.nixlore.dev>
+In-Reply-To: <7880@nixpkgs.nixlore.dev>
+References: <7880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7891#issuecomment-112040829
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7880#issuecomment-112118712
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lethalman do you have a file `~/.config/autostart/gnome-keyring-ssh.desktop`? See http://askubuntu.com/questions/162850/how-to-disable-the-keyring-for-ssh-and-gpg
+@dezgeg: Thanks for adding the comment. Built locally, pushed to master.
