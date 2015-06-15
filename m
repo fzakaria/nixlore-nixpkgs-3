@@ -1,15 +1,25 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "berdario" <berdario@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] R updates
-Date: Mon, 15 Jun 2015 18:31:57 +0000
-Message-ID: <8298.merged.1434393117@nixpkgs.nixlore.dev>
-In-Reply-To: <8298@nixpkgs.nixlore.dev>
-References: <8298@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Add support for Windows in ansible
+Date: Mon, 15 Jun 2015 18:37:55 +0000
+Message-ID: <8349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8298
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8349
+X-GitHub-Login: berdario
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b667cb6163b4f832178263566543d2bcef94239a.
+FYI, I cannot test the disabling of windowsSupport:
+
+if I try to run
+
+`nix-env -f '<nixpkgs>' -iA ansible --arg windowsSupport false`
+or even
+`nix-env -f '<nixpkgs>' -iA ansible --arg windowsSupport \"false\"`
+
+The result is always that ansible is built with pywinrm as a dependency
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8349
+base-commit: 046ba6b7db940c8f70ee6fca0de28464febe4a4d
