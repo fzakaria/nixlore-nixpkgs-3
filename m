@@ -1,17 +1,16 @@
-From: "adevress" <adevress@users.noreply.github.com>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_HDF5:_Add_support_for_C++_bindings,_no_suppleme?= =?utf-8?q?ntar_dependency,_enabl=E2=80=A6?=
-Date: Mon, 15 Jun 2015 12:52:29 +0000
-Message-ID: <8316.c112057094@nixpkgs.nixlore.dev>
-In-Reply-To: <8316@nixpkgs.nixlore.dev>
-References: <8316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rmlint: 2.1.0 -> 2.2.0
+Date: Mon, 15 Jun 2015 13:21:04 +0000
+Message-ID: <8268.c112067534@nixpkgs.nixlore.dev>
+In-Reply-To: <8268@nixpkgs.nixlore.dev>
+References: <8268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8316#issuecomment-112057094
-X-GitHub-Login: adevress
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8268#issuecomment-112067534
+X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any news on this guys ?
-
-Do you have any way to overcome this travis limitation ?
+Why ?
+The pull request is marked as "can be automatically merged", there should be no conflict, and Travis' build passed.
