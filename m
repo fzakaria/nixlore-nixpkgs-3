@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "andrewrk" <andrewrk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add libgroove package
-Date: Mon, 15 Jun 2015 22:46:01 +0000
-Message-ID: <8335.merged.1434408361@nixpkgs.nixlore.dev>
-In-Reply-To: <8335@nixpkgs.nixlore.dev>
-References: <8335@nixpkgs.nixlore.dev>
+Subject: Re: vimPlugins.vim-addon-nix: error when opening a .nix file
+Date: Tue, 16 Jun 2015 00:48:46 +0000
+Message-ID: <8328.c112246411@nixpkgs.nixlore.dev>
+In-Reply-To: <8328@nixpkgs.nixlore.dev>
+References: <8328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8335
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8328#issuecomment-112246411
+X-GitHub-Login: andrewrk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28a586de4d8e1ed859d8cab859ce9d3bf8387ed2.
+@jagajaga with your vim configuration, is `gvim` available? It is not available for me.
+
+Here is my configuration so far: https://github.com/andrewrk/dotfiles
