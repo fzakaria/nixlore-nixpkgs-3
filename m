@@ -1,20 +1,28 @@
-From: "dfoxfranke" <dfoxfranke@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: chromium: illegible PDF font rendering
-Date: Tue, 16 Jun 2015 18:56:11 +0000
-Message-ID: <8360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] added drive package
+Date: Tue, 16 Jun 2015 18:57:33 +0000
+Message-ID: <8350.c112528623@nixpkgs.nixlore.dev>
+In-Reply-To: <8350@nixpkgs.nixlore.dev>
+References: <8350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8360
-X-GitHub-Login: dfoxfranke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8350#issuecomment-112528623
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the embedded PDF reader in chromium 43, no antialiasing or subpixel rendering is being applied to fonts. This makes documents illegible except at very high zoom levels.
+Yes, I'm stuck on `grpc`, which is failing for me and also on Hydra: https://hydra.nixos.org/build/22490000/nixlog/1/tail-reload
 
-This behavior just appeared with the new nix packaging of chromium 43. Reverting to chromium 41 (which as of this writing is still what's appearing on the unstable channel) makes the problem go away.
+It seems grpc needs to depend on gcloud-golang, but gcloud-golang already depends on grpc.
+I tried to include the source of gcloud-golang, like oauth2 does:
 
-All the PDFs I've looked at so far which show this problem were in Comptuer Modern Roman, generated from LaTeX sources. I haven't verified whether it extends to other fonts.
+```
+    extraSrcs = [
+      { inherit (gcloud-golang) src goPackagePath; }
+    ];
+```
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/8360
+But that causes other problems.
+
+Is there a way to depend on only a subPackage of gcloud-golang? Or should this be solved another way?
