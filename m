@@ -1,17 +1,15 @@
-From: "andrewrk" <andrewrk@users.noreply.github.com>
+From: "KaiSforza" <KaiSforza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vimPlugins.vim-addon-nix: error when opening a .nix file
-Date: Tue, 16 Jun 2015 00:48:46 +0000
-Message-ID: <8328.c112246411@nixpkgs.nixlore.dev>
-In-Reply-To: <8328@nixpkgs.nixlore.dev>
-References: <8328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libevent Remove python dependency
+Date: Tue, 16 Jun 2015 01:41:11 +0000
+Message-ID: <8257.c112256808@nixpkgs.nixlore.dev>
+In-Reply-To: <8257@nixpkgs.nixlore.dev>
+References: <8257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8328#issuecomment-112246411
-X-GitHub-Login: andrewrk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8257#issuecomment-112256808
+X-GitHub-Login: KaiSforza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jagajaga with your vim configuration, is `gvim` available? It is not available for me.
-
-Here is my configuration so far: https://github.com/andrewrk/dotfiles
+Updated so it merges.
