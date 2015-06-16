@@ -1,15 +1,15 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wpa_supplicant: fix CVE-2015-4143
-Date: Tue, 16 Jun 2015 15:37:30 +0000
-Message-ID: <8359.c112473866@nixpkgs.nixlore.dev>
-In-Reply-To: <8359@nixpkgs.nixlore.dev>
-References: <8359@nixpkgs.nixlore.dev>
+Subject: Re: TIFF security vulnerabilities
+Date: Tue, 16 Jun 2015 16:11:55 +0000
+Message-ID: <8093.c112482438@nixpkgs.nixlore.dev>
+In-Reply-To: <8093@nixpkgs.nixlore.dev>
+References: <8093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8359#issuecomment-112473866
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8093#issuecomment-112482438
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @MarcWeber @utdemir @wkennington
+There's an update in staging f40c885a34c that claims to fix the problems (in upstream changelog), except for 9330 and 9655 which aren't mentioned.
