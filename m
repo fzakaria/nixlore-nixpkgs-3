@@ -1,15 +1,17 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chromium: Disable the hidden closed-source Hotword module by default
-Date: Tue, 16 Jun 2015 15:29:55 +0000
-Message-ID: <8358.c112470987@nixpkgs.nixlore.dev>
-In-Reply-To: <8358@nixpkgs.nixlore.dev>
-References: <8358@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wpa_supplicant: fix CVE-2015-4143
+Date: Tue, 16 Jun 2015 15:36:43 +0000
+Message-ID: <8359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8358#issuecomment-112470987
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8359
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the report, will remove it on Thursday.
+see http://www.openwall.com/lists/oss-security/2015/05/09/6
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8359
+base-commit: e37340b49a874e7fd5357fbc0f001d6e642903a0
