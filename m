@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Merge pure-darwin stdenv
-Date: Wed, 17 Jun 2015 19:55:52 +0000
-Message-ID: <8363.c112927813@nixpkgs.nixlore.dev>
-In-Reply-To: <8363@nixpkgs.nixlore.dev>
-References: <8363@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add the pythonPackages.pysftp derivation
+Date: Wed, 17 Jun 2015 20:33:17 +0000
+Message-ID: <8373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8363#issuecomment-112927813
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8373
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat nix itself knows to look for them in a derivation. It allows the new Mac OS sandboxing mechanism to be selectively broken in the occasional cases when we need to be impure.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8373
+base-commit: bbe4307715129f5b0f83b36f6ebdf06246ef02da
