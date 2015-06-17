@@ -1,23 +1,19 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: window-managers are not where documentation requires
-Date: Wed, 17 Jun 2015 03:57:44 +0000
-Message-ID: <8364@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libuv: 1.5.0 -> 1.6.1
+Date: Wed, 17 Jun 2015 06:01:21 +0000
+Message-ID: <8365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8364
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8365
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the nixpkgs manual, [it is said](http://nixos.org/nixpkgs/manual/#sec-hierarchy):
+Consists mostly of bugfixes. Builds locally. Should be API-compatible with 1.5. Any chance of getting this backported into the next stable snapshot?
 
-```
-If it’s a desktop environment (including window managers):
-    desktops (e.g. kde, gnome, enlightenment)
-```
-
-but 37 window-managers are in `applications/window-managers`. Should I change the documentation to reflect this?
+cc @cstrahan
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/8364
+GitHub: https://github.com/NixOS/nixpkgs/pull/8365
+base-commit: af21595ecaf0003496933b46beb9c841d828ca4e
