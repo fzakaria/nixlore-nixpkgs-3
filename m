@@ -1,15 +1,15 @@
 From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Failing grub1 installer tests block channel update
-Date: Wed, 17 Jun 2015 12:01:26 +0000
-Message-ID: <8355.c112773204@nixpkgs.nixlore.dev>
-In-Reply-To: <8355@nixpkgs.nixlore.dev>
-References: <8355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update scrolls client (src hash change)
+Date: Wed, 17 Jun 2015 13:02:31 +0000
+Message-ID: <8361.merged.1434546151@nixpkgs.nixlore.dev>
+In-Reply-To: <8361@nixpkgs.nixlore.dev>
+References: <8361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8355#issuecomment-112773204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8361
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think @edolstra enabled that test to be part of the blocking suite. We can remove it again until it passes
+Merged into master as 101cdcc11add5496b2d4cc8ceb238fcb0d18e6ec.
