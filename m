@@ -1,25 +1,17 @@
-From: "wkennington" <wkennington@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Mesa updates
-Date: Wed, 17 Jun 2015 18:46:12 +0000
-Message-ID: <8369.c112911264@nixpkgs.nixlore.dev>
+Date: Wed, 17 Jun 2015 18:54:00 +0000
+Message-ID: <8369.c112912979@nixpkgs.nixlore.dev>
 In-Reply-To: <8369@nixpkgs.nixlore.dev>
 References: <8369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8369#issuecomment-112911264
-X-GitHub-Login: wkennington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8369#issuecomment-112912979
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How is this not "stable"? None of their releases have ever been marked as
-stable as far as I am aware.
+Mesa calls .0 versions "development release". They call the others bug-fix or something.
 
-On Wed, Jun 17, 2015, 11:02 Vladimír Čunát notifications@github.com wrote:
-
-> Personally, I don't think we should default to mesa versions that aren't
-> considered stable by upstream.
-> 
-> —
-> Reply to this email directly or view it on GitHub
-> https://github.com/NixOS/nixpkgs/pull/8369#issuecomment-112895586.
+> People who are concerned with stability and reliability should stick with a previous release or wait for .1
