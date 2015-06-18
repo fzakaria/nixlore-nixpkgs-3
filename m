@@ -1,19 +1,23 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: isabelle: version 2014 no longer available to download
-Date: Thu, 18 Jun 2015 17:28:56 +0000
-Message-ID: <8391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Merge pure-darwin stdenv
+Date: Thu, 18 Jun 2015 17:34:26 +0000
+Message-ID: <8363.c113229736@nixpkgs.nixlore.dev>
+In-Reply-To: <8363@nixpkgs.nixlore.dev>
+References: <8363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8391
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8363#issuecomment-113229736
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jwiegley, you seem to be the guy for this job.
-I have tried to update the nix expression for Isabelle2015, but the update is not trivial (java paths, polyml paths, etc).
+On NixOS I'm getting
 
-Not really urgent to me, but nobody will be able to install this package now that it has been removed from upstream.
+```
+error: derivation 'foobar.drv' requested impure path ‘/dev/zero’, but it was not in allowed-impure-host-deps (‘/bin/usr/bin’)
+```
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/8391
+so now I'm testing it with that list conditionally enabled on Darwin only.
+
+EDIT: it's probable that just some simple `nix.conf` tweaks are needed, but I prefer to be conservative for now.
