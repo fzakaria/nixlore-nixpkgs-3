@@ -1,18 +1,21 @@
-From: "travisbhartwell" <travisbhartwell@users.noreply.github.com>
+From: "4z3" <4z3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Pulseaudio equalizer "qpaeq" has missing run-time dependencies
-Date: Thu, 18 Jun 2015 14:01:42 +0000
-Message-ID: <8384@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pkg highlight: fix conf_dir
+Date: Thu, 18 Jun 2015 14:10:20 +0000
+Message-ID: <8385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8384
-X-GitHub-Login: travisbhartwell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8385
+X-GitHub-Login: 4z3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pulseaudio ships an equalizer, `qpaeq`.  This is written in Python using PyQt4.  Unfortunately, as it ships, it cannot be run because the package doesn't depend on Python or PyQt4 and thus, even with those installed, it cannot find them on the path.
-
-Since no other equalizer (that I could find) is available, it would be nice if this could be used, if even in a separate package.
+This patch fixes an issue locating the default configuration directory:
+``` console
+$ strace highlight </dev/null 2>&1 | fgrep etc/highlight
+stat("/nix/store/vksc49amxai7jzdmc1mdr90926jp81zk-highlight-3.18/etc/highlightfiletypes.conf", 0x7ffd4c801df0) = -1 ENOENT (No such file or directory)
+```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/8384
+GitHub: https://github.com/NixOS/nixpkgs/pull/8385
+base-commit: 43a8793555f6d55777f3c3b30ba9367bf1a7f285
