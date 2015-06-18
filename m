@@ -1,15 +1,18 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "travisbhartwell" <travisbhartwell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darktable: update 1.6.6 -> 1.6.7
-Date: Thu, 18 Jun 2015 13:57:50 +0000
-Message-ID: <8383.merged.1434635870@nixpkgs.nixlore.dev>
-In-Reply-To: <8383@nixpkgs.nixlore.dev>
-References: <8383@nixpkgs.nixlore.dev>
+Subject: Pulseaudio equalizer "qpaeq" has missing run-time dependencies
+Date: Thu, 18 Jun 2015 14:01:42 +0000
+Message-ID: <8384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8383
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8384
+X-GitHub-Login: travisbhartwell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43a8793555f6d55777f3c3b30ba9367bf1a7f285.
+Pulseaudio ships an equalizer, `qpaeq`.  This is written in Python using PyQt4.  Unfortunately, as it ships, it cannot be run because the package doesn't depend on Python or PyQt4 and thus, even with those installed, it cannot find them on the path.
+
+Since no other equalizer (that I could find) is available, it would be nice if this could be used, if even in a separate package.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/8384
