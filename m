@@ -1,15 +1,15 @@
-From: "wkennington" <wkennington@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wpa_supplicant: fix CVE-2015-4143
-Date: Thu, 18 Jun 2015 03:35:41 +0000
-Message-ID: <8359.merged.1434598541@nixpkgs.nixlore.dev>
-In-Reply-To: <8359@nixpkgs.nixlore.dev>
-References: <8359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ~/.xprofile and ~/.xsession can be symbolic links
+Date: Thu, 18 Jun 2015 04:12:39 +0000
+Message-ID: <8370.c113029178@nixpkgs.nixlore.dev>
+In-Reply-To: <8370@nixpkgs.nixlore.dev>
+References: <8370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8359
-X-GitHub-Login: wkennington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8370#issuecomment-113029178
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f63b5e89e108a2a02668a1f59681080ab80cee2.
+Thanks for reviewing it. I don't know why I had a problem with that :-(. Sorry.
