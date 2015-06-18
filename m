@@ -1,17 +1,17 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "mbakke" <mbakke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Merge pure-darwin stdenv
-Date: Thu, 18 Jun 2015 21:10:23 +0000
-Message-ID: <8363.c113290921@nixpkgs.nixlore.dev>
-In-Reply-To: <8363@nixpkgs.nixlore.dev>
-References: <8363@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Add maim and slop
+Date: Thu, 18 Jun 2015 21:59:21 +0000
+Message-ID: <8394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8363#issuecomment-113290921
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8394
+X-GitHub-Login: mbakke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat are you reacting to my "holy shit!"? That was just me being incredulous that this is finally getting merged :smile: I am very excited!
+X11 screenshot utilities.
 
-The `trivial-bootstrap.sh` thing seemed like the only extraneous thing.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8394
+base-commit: 5e63669520dc1ac22a16ddd7fef468f38ca0b221
