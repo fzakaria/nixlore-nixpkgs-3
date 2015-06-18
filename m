@@ -1,15 +1,16 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "Make it possible to boot NixOS from a SCSI Disk on KVM"
-Date: Thu, 18 Jun 2015 07:56:28 +0000
-Message-ID: <8371.c113067327@nixpkgs.nixlore.dev>
-In-Reply-To: <8371@nixpkgs.nixlore.dev>
-References: <8371@nixpkgs.nixlore.dev>
+Subject: xdg_utils: missing/impure runtime dependencies
+Date: Thu, 18 Jun 2015 08:10:44 +0000
+Message-ID: <8377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8371#issuecomment-113067327
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8377
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why did you revert? I think it made sense anyway, no?
+The `xdg-open` script uses `which` to find executables, but `which` is not one of its dependencies.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/8377
