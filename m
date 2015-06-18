@@ -1,15 +1,15 @@
-From: "lucabrunox" <lucabrunox@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "Make it possible to boot NixOS from a SCSI Disk on KVM"
-Date: Thu, 18 Jun 2015 09:58:01 +0000
-Message-ID: <8371.c113096709@nixpkgs.nixlore.dev>
-In-Reply-To: <8371@nixpkgs.nixlore.dev>
-References: <8371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] groovebasin package
+Date: Thu, 18 Jun 2015 10:08:31 +0000
+Message-ID: <8353.c113098620@nixpkgs.nixlore.dev>
+In-Reply-To: <8353@nixpkgs.nixlore.dev>
+References: <8353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8371#issuecomment-113096709
-X-GitHub-Login: lucabrunox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8353#issuecomment-113098620
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rushmorem yeah I saw that late, thanks.
+@andrewrk i kicked travis to rerun. lets see. otherwise the only comment i have is if you can add yourself as a maintainer.
