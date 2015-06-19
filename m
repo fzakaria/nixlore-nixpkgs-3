@@ -1,28 +1,19 @@
-From: "andrewrk" <andrewrk@users.noreply.github.com>
+From: "anderspapitto" <anderspapitto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: perl warning: setting locale failed
-Date: Fri, 19 Jun 2015 08:36:39 +0000
-Message-ID: <8398@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dont test i3
+Date: Fri, 19 Jun 2015 08:47:46 +0000
+Message-ID: <8399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8398
-X-GitHub-Login: andrewrk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8399
+X-GitHub-Login: anderspapitto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When some perl scripts are run, this warning message is outputted:
+i3 has sporadically failed to build for over a month due to something pointless with the test (https://github.com/NixOS/nixpkgs/issues/7957). I don't know the perl to fix it, but until someone does so, I think it's best to disable tests and allow it to continue to build. I've witnessed this causing some issues for newcomers.
 
-```
-perl: warning: Setting locale failed.
-perl: warning: Please check that your locale settings:
-    LANGUAGE = (unset),
-    LC_ALL = (unset),
-    LANG = "en_US.utf8"
-    are supported and installed on your system.
-perl: warning: Falling back to the standard locale ("C").
-```
-
-Here's my nix configuration: https://github.com/andrewrk/dotfiles/blob/e3bf84568abe49af84c5bb45c0954d3a1d5f73fa/nixconfigs/configuration.nix
+This is the patch I've been using locally.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/8398
+GitHub: https://github.com/NixOS/nixpkgs/pull/8399
+base-commit: 7720c7d75fac24827c365a1565a1c950c6576984
