@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Wrap the python scripts in lxc
-Date: Fri, 19 Jun 2015 12:49:39 +0000
-Message-ID: <8151.reopened.1434718179@nixpkgs.nixlore.dev>
-In-Reply-To: <8151@nixpkgs.nixlore.dev>
-References: <8151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add maim and slop
+Date: Fri, 19 Jun 2015 14:22:20 +0000
+Message-ID: <8394.merged.1434723740@nixpkgs.nixlore.dev>
+In-Reply-To: <8394@nixpkgs.nixlore.dev>
+References: <8394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8151
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8394
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as fc26e89159563cf1d46aa612e909c4ab05362704.
