@@ -1,15 +1,15 @@
 From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bump version of taskwarrior 2.4.0 -> 2.4.4
-Date: Fri, 19 Jun 2015 03:52:07 +0000
-Message-ID: <8397.merged.1434685927@nixpkgs.nixlore.dev>
-In-Reply-To: <8397@nixpkgs.nixlore.dev>
-References: <8397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pinentry: 0.9.1 -> 0.9.4
+Date: Fri, 19 Jun 2015 06:36:33 +0000
+Message-ID: <8382.merged.1434695793@nixpkgs.nixlore.dev>
+In-Reply-To: <8382@nixpkgs.nixlore.dev>
+References: <8382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8382
 X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 574fa865c0461eddeab2a6d7049ae6451f964984.
+Merged into master as fe03404ade9fac65cf74f8175b00c6d1f5906ba6.
