@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "lucabrunox" <lucabrunox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add miscellaneous OCaml Packages
-Date: Fri, 19 Jun 2015 16:18:38 +0000
-Message-ID: <8291.c113562547@nixpkgs.nixlore.dev>
-In-Reply-To: <8291@nixpkgs.nixlore.dev>
-References: <8291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Wrap the python scripts in lxc
+Date: Fri, 19 Jun 2015 16:51:52 +0000
+Message-ID: <8151.merged.1434732712@nixpkgs.nixlore.dev>
+In-Reply-To: <8151@nixpkgs.nixlore.dev>
+References: <8151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8291#issuecomment-113562547
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8151
+X-GitHub-Login: lucabrunox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@maurer, would you like to test the camlp4/ocamlbuild fix? If you confirm that it works, I’ll merge the corresponding PR and this one. Thanks for your contribution.
+Merged into master as f914a39d5750666a479b82bc37c0ebf9c613561f.
