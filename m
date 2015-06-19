@@ -1,17 +1,16 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "Havvy" <Havvy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chromium: Disable the hidden closed-source Hotword module by default
-Date: Fri, 19 Jun 2015 18:27:33 +0000
-Message-ID: <8358.c113598300@nixpkgs.nixlore.dev>
-In-Reply-To: <8358@nixpkgs.nixlore.dev>
-References: <8358@nixpkgs.nixlore.dev>
+Subject: Update libuv to v1.6.1
+Date: Fri, 19 Jun 2015 18:27:34 +0000
+Message-ID: <8416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8358#issuecomment-113598300
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8416
+X-GitHub-Login: Havvy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, needed to fix a bit more, current evaluation is:
+Needed for io.js 2.3.0.
 
-https://headcounter.org/hydra/eval/176023
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/8416
