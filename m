@@ -1,8 +1,8 @@
 From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Wrap the python scripts in lxc
-Date: Fri, 19 Jun 2015 12:47:12 +0000
-Message-ID: <8151.closed.1434718032@nixpkgs.nixlore.dev>
+Date: Fri, 19 Jun 2015 12:49:39 +0000
+Message-ID: <8151.reopened.1434718179@nixpkgs.nixlore.dev>
 In-Reply-To: <8151@nixpkgs.nixlore.dev>
 References: <8151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
