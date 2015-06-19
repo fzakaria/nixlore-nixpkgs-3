@@ -1,17 +1,18 @@
-From: "travisbhartwell" <travisbhartwell@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] atom: 0.187.0 -> 1.0.0
-Date: Fri, 19 Jun 2015 21:55:12 +0000
-Message-ID: <8421.c113655047@nixpkgs.nixlore.dev>
-In-Reply-To: <8421@nixpkgs.nixlore.dev>
-References: <8421@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git-cola: update from 2.1.1 to 2.2.1
+Date: Fri, 19 Jun 2015 22:01:33 +0000
+Message-ID: <8424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8421#issuecomment-113655047
-X-GitHub-Login: travisbhartwell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8424
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I forgot to cc the maintainer.
+From [monitor.nixpkgs.org](http://monitor.nixos.org/vulnerable?mc=&c=&vulnerable=on&outdated=on&outdated_minor=on&outdated_major=on&m=Bob+van+der+Linden).
+Potentially fixes CVE-2012-0845, CVE-2012-1150, CVE-2014-9365.
 
-cc @offlinehacker
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8424
+base-commit: 7720c7d75fac24827c365a1565a1c950c6576984
