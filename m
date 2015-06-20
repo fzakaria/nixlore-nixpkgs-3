@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "andrewrk" <andrewrk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Not getting binaries from the zalora repo for OSX 10.10
-Date: Sat, 20 Jun 2015 05:54:18 +0000
-Message-ID: <8419.c113713149@nixpkgs.nixlore.dev>
-In-Reply-To: <8419@nixpkgs.nixlore.dev>
-References: <8419@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] liblaxjson: init at 1.0.5
+Date: Sat, 20 Jun 2015 06:36:28 +0000
+Message-ID: <8430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8419#issuecomment-113713149
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8430
+X-GitHub-Login: andrewrk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Fuuzetsu thanks, I will
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8430
+base-commit: a00d5998dad4aa2c86fb2caeccebe0fc248c391d
