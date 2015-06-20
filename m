@@ -1,15 +1,15 @@
-From: "jgeerds" <jgeerds@users.noreply.github.com>
+From: "dpausp" <dpausp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k9copy: init at 3.0.3
-Date: Sat, 20 Jun 2015 16:56:10 +0000
-Message-ID: <8435.c113789715@nixpkgs.nixlore.dev>
-In-Reply-To: <8435@nixpkgs.nixlore.dev>
-References: <8435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: 1.6.0 -> 1.6.2
+Date: Sat, 20 Jun 2015 16:59:36 +0000
+Message-ID: <8406.closed.1434819576@nixpkgs.nixlore.dev>
+In-Reply-To: <8406@nixpkgs.nixlore.dev>
+References: <8406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8435#issuecomment-113789715
-X-GitHub-Login: jgeerds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8406
+X-GitHub-Login: dpausp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you please also define `meta.platforms` ? (e.g. `platforms = platforms.linux`)
+Closed without merging.
