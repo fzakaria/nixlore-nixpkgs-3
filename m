@@ -1,44 +1,30 @@
-From: "Tuomas Tynkkynen" <tuomas.tynkkynen@iki.fi>
+From: "travisbhartwell" <travisbhartwell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] travis-nox-review-pr: Try to detect if the build ran out of memory
-Date: Sat, 20 Jun 2015 18:18:50 +0000
-Message-ID: <8436.patch.d78d168096fb@nixpkgs.nixlore.dev>
-In-Reply-To: <8436@nixpkgs.nixlore.dev>
-References: <8436@nixpkgs.nixlore.dev>
+Subject: cannot use fail2ban out of the box
+Date: Sat, 20 Jun 2015 19:34:26 +0000
+Message-ID: <8437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8436/commits/d78d168096fbbf39a7a6604a38844f8a8b2b8bb1
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8437
+X-GitHub-Login: travisbhartwell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Travis builds sometimes fail because Travis doesn't have much memory.
-When it happens, the failure reason is often hard to see in the logs and
-is confusing (especially for new contributors).
+Even though fail2ban ships with a ssh jail configured, there is no way to enable it, at least that I could figure out.  I had to add the following to my configuration.nix to get it working:
 
-Try to detect OOM errors in dmesg and give a warning when it happens.
+``` Nix
+     services.fail2ban.jails.ssh-iptables =
+      ''
+        enabled  = true
+        filter   = sshd
+        action   = iptables[name=SSH, port=ssh, protocol=tcp]
+        maxretry = 5
+      '';
+```
+
+The only difference between this and what is shipped is the `enabled = true` line.  It would be awesome to add a configuration option to enable this, perhaps something like `services.fail2ban.jails.ssh-iptables.enable = true` that would add that line for you.
+
+It seems pointless to ship it as is, if what you have to do to use a configuration for ssh is to repeat what is already being put in the jails.conf file.
+
 ---
- maintainers/scripts/travis-nox-review-pr.sh | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
-
-diff --git a/maintainers/scripts/travis-nox-review-pr.sh b/maintainers/scripts/travis-nox-review-pr.sh
-index 3c3f9151d837..545499557479 100755
---- a/maintainers/scripts/travis-nox-review-pr.sh
-+++ b/maintainers/scripts/travis-nox-review-pr.sh
-@@ -31,7 +31,15 @@ elif [[ $1 == build ]]; then
-         echo "=== Not a pull request"
-     else
-         echo "=== Checking PR"
--        nox-review pr ${TRAVIS_PULL_REQUEST}
-+
-+        if ! nox-review pr ${TRAVIS_PULL_REQUEST}; then
-+            if sudo dmesg | egrep 'Out of memory|Killed process' > /tmp/oom-log; then
-+                echo "=== The build failed due to running out of memory:"
-+                cat /tmp/oom-log
-+                echo "=== Please disregard the result of this Travis build."
-+            fi
-+            exit 1
-+        fi
-     fi
-     # echo "=== Checking tarball creation"
-     # nix-build pkgs/top-level/release.nix -A tarball
+GitHub: https://github.com/NixOS/nixpkgs/issues/8437
