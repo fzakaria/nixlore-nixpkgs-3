@@ -1,15 +1,19 @@
-From: "fluffynukeit" <fluffynukeit@users.noreply.github.com>
+From: "doshitan" <doshitan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] atom-shell: renamed to electron and updated 0.19.1 -> 0.28.2
-Date: Sat, 20 Jun 2015 01:51:35 +0000
-Message-ID: <8422.c113695261@nixpkgs.nixlore.dev>
-In-Reply-To: <8422@nixpkgs.nixlore.dev>
-References: <8422@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] steam: add xrandr binary to env
+Date: Sat, 20 Jun 2015 01:56:41 +0000
+Message-ID: <8426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8422#issuecomment-113695261
-X-GitHub-Login: fluffynukeit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8426
+X-GitHub-Login: doshitan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would be completely on board if you want to update the maintainers list to list yourself as the maintainer.
+Games utilizing LWJGL >= 2.4 && < 3.0 need this as the framework parses
+display information from the command line output of xrandr[1](https://github.com/LWJGL/lwjgl/blob/46f602f0c680a92349b4185f886609200d614990/src/java/org/lwjgl/opengl/XRandR.java#L72) on Linux.
+There are a number of LWJGL games on Steam currently.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8426
+base-commit: a00d5998dad4aa2c86fb2caeccebe0fc248c391d
