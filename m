@@ -1,10 +1,12 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnugrep: fix cross-compilation (buildInputs -> nativeBuildInputs)
-Date: Sat, 20 Jun 2015 10:32:13 +0000
-Message-ID: <8433@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnugrep: fix cross-compilation (buildInputs -> nativeBuildInputs)
+Date: Sat, 20 Jun 2015 10:32:14 +0000
+Message-ID: <8433.patch.cb95512943c7@nixpkgs.nixlore.dev>
+In-Reply-To: <8433@nixpkgs.nixlore.dev>
+References: <8433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8433/commits/cb95512943c7e4eb1c5de4236fe270054d1494a1
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,26 +29,24 @@ Instead of this (current) build error:
   checking whether we are using the GNU C compiler... no
   configure: error: in `/tmp/nix-build-gnugrep-2.21-armv7l-unknown-linux-gnueabi.drv-4/grep-2.21':
   configure: error: C compiler cannot create executables
-  See`config.log' for more details
+  See `config.log' for more details
 
 config.log shows that it failed due to host glibc being used instead of target
 glibc.
-
 ---
+ pkgs/tools/text/gnugrep/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Questions:
-- The gnugrep expression seems to have had this buildInput for a long time. How did you NixOS + ARM users out there bootstrap this thing (without this fix)?
-- According to the NixOS wiki[1],
-
-```
-nativeBuildInputs: derivations built for the build system (native builds), needed for the actual cross-build.
-buildInputs: derivations built for the host-system (to be run in the target), needed for the actual cross-build.
-```
-
-Well that sounds to me like the opposite of what's really happening; cross-compiling gnugrep fails because host glibc is picked up from buildInputs. To fix it I had to change it to nativeBuildInputs. Confused :-/  Well, it could be a special case since it's the _cross-compiler_ that fails... I don't know.
-
-[1] https://nixos.org/wiki/CrossCompiling
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/8433
-base-commit: e3927f6b928952921296754804c90ed554b941ac
+diff --git a/pkgs/tools/text/gnugrep/default.nix b/pkgs/tools/text/gnugrep/default.nix
+index d03db13ed420..12b2b69853f8 100644
+--- a/pkgs/tools/text/gnugrep/default.nix
++++ b/pkgs/tools/text/gnugrep/default.nix
+@@ -12,7 +12,7 @@ stdenv.mkDerivation {
+ 
+   patches = [ ./cve-2015-1345.patch ];
+ 
+-  buildInputs = [ pcre libiconv ];
++  nativeBuildInputs = [ pcre libiconv ];
+ 
+   # cygwin: FAIL: multibyte-white-space
+   doCheck = !stdenv.isDarwin && !stdenv.isCygwin;
