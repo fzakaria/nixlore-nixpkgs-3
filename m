@@ -1,17 +1,21 @@
-From: "flosse" <flosse@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k9copy: init at 3.0.3
-Date: Sat, 20 Jun 2015 18:07:20 +0000
-Message-ID: <8435.c113797769@nixpkgs.nixlore.dev>
-In-Reply-To: <8435@nixpkgs.nixlore.dev>
-References: <8435@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] travis-nox-review-pr: Try to detect if the build ran out of memory
+Date: Sat, 20 Jun 2015 18:18:49 +0000
+Message-ID: <8436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8435#issuecomment-113797769
-X-GitHub-Login: flosse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/8436
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could you please also define `meta.platforms`?
+Travis builds sometimes fail because Travis doesn't have much memory.
+When it happens, the failure reason is often hard to see in the logs and
+is confusing (especially for new contributors).
 
-sure
+Try to detect OOM errors in dmesg and give a warning when it happens.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/8436
+base-commit: 8e7b1f2ac2e261d5a644fef860a0d050ea227c06
